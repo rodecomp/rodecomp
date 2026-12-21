@@ -1470,6 +1470,8 @@ static int LZ4_compress_destSize_extState (LZ4_stream_t* state, const char* src,
 }
 
 
+// OFFSET: 0x006E8190
+// FUNCTION: fn_49929
 int LZ4_compress_destSize(const char* src, char* dst, int* srcSizePtr, int targetDstSize)
 {
 #if (LZ4_HEAPMODE)
@@ -1518,6 +1520,8 @@ static size_t LZ4_stream_t_alignment(void)
 #endif
 }
 
+// OFFSET: 0x006F31F0
+// FUNCTION: fn_49928
 LZ4_stream_t* LZ4_initStream (void* buffer, size_t size)
 {
     DEBUGLOG(5, "LZ4_initStream");
@@ -1530,12 +1534,16 @@ LZ4_stream_t* LZ4_initStream (void* buffer, size_t size)
 
 /* resetStream is now deprecated,
  * prefer initStream() which is more general */
+// OFFSET: 0x006F3360
+// FUNCTION: fn_49927
 void LZ4_resetStream (LZ4_stream_t* LZ4_stream)
 {
     DEBUGLOG(5, "LZ4_resetStream (ctx:%p)", LZ4_stream);
     MEM_INIT(LZ4_stream, 0, sizeof(LZ4_stream_t_internal));
 }
 
+// OFFSET: 0x006F33A0
+// FUNCTION: fn_49926
 void LZ4_resetStream_fast(LZ4_stream_t* ctx) {
     LZ4_prepareTable(&(ctx->internal_donotuse), 0, byU32);
 }
@@ -1552,6 +1560,8 @@ int LZ4_freeStream (LZ4_stream_t* LZ4_stream)
 
 
 #define HASH_UNIT sizeof(reg_t)
+// OFFSET: 0x006F3230
+// FUNCTION: fn_49925
 int LZ4_loadDict (LZ4_stream_t* LZ4_dict, const char* dictionary, int dictSize)
 {
     LZ4_stream_t_internal* dict = &LZ4_dict->internal_donotuse;
@@ -1594,6 +1604,8 @@ int LZ4_loadDict (LZ4_stream_t* LZ4_dict, const char* dictionary, int dictSize)
     return (int)dict->dictSize;
 }
 
+// OFFSET: 0x006E8060
+// FUNCTION: fn_49924
 void LZ4_attach_dictionary(LZ4_stream_t* workingStream, const LZ4_stream_t* dictionaryStream)
 {
     const LZ4_stream_t_internal* dictCtx = (dictionaryStream == NULL) ? NULL :
@@ -1727,6 +1739,8 @@ int LZ4_compress_fast_continue (LZ4_stream_t* LZ4_stream,
 
 
 /* Hidden debug function, to force-test external dictionary mode */
+// OFFSET: 0x006EE180
+// FUNCTION: fn_49923
 int LZ4_compress_forceExtDict (LZ4_stream_t* LZ4_dict, const char* source, char* dest, int srcSize)
 {
     LZ4_stream_t_internal* streamPtr = &LZ4_dict->internal_donotuse;
@@ -1754,6 +1768,8 @@ int LZ4_compress_forceExtDict (LZ4_stream_t* LZ4_dict, const char* source, char*
  *         one can therefore call LZ4_compress_fast_continue() right after.
  * @return : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
  */
+// OFFSET: 0x006F3420
+// FUNCTION: fn_49922
 int LZ4_saveDict (LZ4_stream_t* LZ4_dict, char* safeBuffer, int dictSize)
 {
     LZ4_stream_t_internal* const dict = &LZ4_dict->internal_donotuse;
@@ -1792,6 +1808,8 @@ typedef enum { decode_full_block = 0, partial_decode = 1 } earlyEnd_directive;
  * does not know end of input
  * presumes input is well formed
  * note : will consume at least one byte */
+// OFFSET: 0x006F3510
+// FUNCTION: fn_49921
 size_t read_long_length_no_check(const BYTE** pp)
 {
     size_t b, l = 0;
@@ -2415,6 +2433,8 @@ static int LZ4_decompress_safe_partial_withPrefix64k(const char* source, char* d
 }
 
 /* Another obsolete API function, paired with the previous one. */
+// OFFSET: 0x006EF340
+// FUNCTION: fn_49920
 int LZ4_decompress_fast_withPrefix64k(const char* source, char* dest, int originalSize)
 {
     return LZ4_decompress_unsafe_generic(
@@ -2497,6 +2517,8 @@ int LZ4_decompress_safe_doubleDict(const char* source, char* dest, int compresse
 /*===== streaming decompression functions =====*/
 
 #if !defined(LZ4_STATIC_LINKING_ONLY_DISABLE_MEMORY_ALLOCATION)
+// OFFSET: 0x006EEDA0
+// FUNCTION: fn_49919
 LZ4_streamDecode_t* LZ4_createStreamDecode(void)
 {
     LZ4_STATIC_ASSERT(sizeof(LZ4_streamDecode_t) >= sizeof(LZ4_streamDecode_t_internal));
@@ -2517,6 +2539,8 @@ int LZ4_freeStreamDecode (LZ4_streamDecode_t* LZ4_stream)
  *  Loading a size of 0 is allowed (same effect as no dictionary).
  * @return : 1 if OK, 0 if error
  */
+// OFFSET: 0x006F3470
+// FUNCTION: fn_49918
 int LZ4_setStreamDecode (LZ4_streamDecode_t* LZ4_streamDecode, const char* dictionary, int dictSize)
 {
     LZ4_streamDecode_t_internal* lz4sd = &LZ4_streamDecode->internal_donotuse;
@@ -2543,6 +2567,8 @@ int LZ4_setStreamDecode (LZ4_streamDecode_t* LZ4_streamDecode, const char* dicti
  * @return : minimum ring buffer size,
  *           or 0 if there is an error (invalid maxBlockSize).
  */
+// OFFSET: 0x006EEDB0
+// FUNCTION: fn_49917
 int LZ4_decoderRingBufferSize(int maxBlockSize)
 {
     if (maxBlockSize < 0) return 0;
@@ -2600,6 +2626,8 @@ int LZ4_decompress_safe_continue (LZ4_streamDecode_t* LZ4_streamDecode, const ch
     return result;
 }
 
+// OFFSET: 0x006EEEE0
+// FUNCTION: fn_49916
 LZ4_FORCE_O2 int
 LZ4_decompress_fast_continue (LZ4_streamDecode_t* LZ4_streamDecode,
                         const char* source, char* dest, int originalSize)
@@ -2649,6 +2677,8 @@ Advanced decoding functions :
     the dictionary must be explicitly provided within parameters
 */
 
+// OFFSET: 0x006F2500
+// FUNCTION: fn_49915
 int LZ4_decompress_safe_usingDict(const char* source, char* dest, int compressedSize, int maxOutputSize, const char* dictStart, int dictSize)
 {
     if (dictSize==0)
@@ -2664,6 +2694,8 @@ int LZ4_decompress_safe_usingDict(const char* source, char* dest, int compressed
     return LZ4_decompress_safe_forceExtDict(source, dest, compressedSize, maxOutputSize, dictStart, (size_t)dictSize);
 }
 
+// OFFSET: 0x006F1810
+// FUNCTION: fn_49914
 int LZ4_decompress_safe_partial_usingDict(const char* source, char* dest, int compressedSize, int targetOutputSize, int dstCapacity, const char* dictStart, int dictSize)
 {
     if (dictSize==0)
@@ -2679,6 +2711,8 @@ int LZ4_decompress_safe_partial_usingDict(const char* source, char* dest, int co
     return LZ4_decompress_safe_partial_forceExtDict(source, dest, compressedSize, targetOutputSize, dstCapacity, dictStart, (size_t)dictSize);
 }
 
+// OFFSET: 0x006EF220
+// FUNCTION: fn_49913
 int LZ4_decompress_fast_usingDict(const char* source, char* dest, int originalSize, const char* dictStart, int dictSize)
 {
     if (dictSize==0 || dictStart+dictSize == dest)
@@ -2698,22 +2732,32 @@ int LZ4_compress_limitedOutput(const char* source, char* dest, int inputSize, in
 {
     return LZ4_compress_default(source, dest, inputSize, maxOutputSize);
 }
+// OFFSET: 0x006E80A0
+// FUNCTION: fn_49912
 int LZ4_compress(const char* src, char* dest, int srcSize)
 {
     return LZ4_compress_default(src, dest, srcSize, LZ4_compressBound(srcSize));
 }
+// OFFSET: 0x006EECD0
+// FUNCTION: fn_49911
 int LZ4_compress_limitedOutput_withState (void* state, const char* src, char* dst, int srcSize, int dstSize)
 {
     return LZ4_compress_fast_extState(state, src, dst, srcSize, dstSize, 1);
 }
+// OFFSET: 0x006EECF0
+// FUNCTION: fn_49910
 int LZ4_compress_withState (void* state, const char* src, char* dst, int srcSize)
 {
     return LZ4_compress_fast_extState(state, src, dst, srcSize, LZ4_compressBound(srcSize), 1);
 }
+// OFFSET: 0x006EECB0
+// FUNCTION: fn_49909
 int LZ4_compress_limitedOutput_continue (LZ4_stream_t* LZ4_stream, const char* src, char* dst, int srcSize, int dstCapacity)
 {
     return LZ4_compress_fast_continue(LZ4_stream, src, dst, srcSize, dstCapacity, 1);
 }
+// OFFSET: 0x006E8120
+// FUNCTION: fn_49908
 int LZ4_compress_continue (LZ4_stream_t* LZ4_stream, const char* source, char* dest, int inputSize)
 {
     return LZ4_compress_fast_continue(LZ4_stream, source, dest, inputSize, LZ4_compressBound(inputSize), 1);
@@ -2725,10 +2769,14 @@ They are only provided here for compatibility with older user programs.
 - LZ4_uncompress is totally equivalent to LZ4_decompress_fast
 - LZ4_uncompress_unknownOutputSize is totally equivalent to LZ4_decompress_safe
 */
+// OFFSET: 0x006F34D0
+// FUNCTION: fn_49907
 int LZ4_uncompress (const char* source, char* dest, int outputSize)
 {
     return LZ4_decompress_fast(source, dest, outputSize);
 }
+// OFFSET: 0x006F34E0
+// FUNCTION: fn_49906
 int LZ4_uncompress_unknownOutputSize (const char* source, char* dest, int isize, int maxOutputSize)
 {
     return LZ4_decompress_safe(source, dest, isize, maxOutputSize);
@@ -2738,6 +2786,8 @@ int LZ4_uncompress_unknownOutputSize (const char* source, char* dest, int isize,
 
 int LZ4_sizeofStreamState(void) { return sizeof(LZ4_stream_t); }
 
+// OFFSET: 0x006F3380
+// FUNCTION: fn_49905
 int LZ4_resetStreamState(void* state, char* inputBuffer)
 {
     (void)inputBuffer;
@@ -2755,6 +2805,8 @@ void* LZ4_create (char* inputBuffer)
 }
 #endif
 
+// OFFSET: 0x006F34C0
+// FUNCTION: fn_49904
 char* LZ4_slideInputBuffer (void* state)
 {
     /* avoid const char * -> char * conversion warning */
