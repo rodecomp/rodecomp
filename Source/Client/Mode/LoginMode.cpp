@@ -1432,7 +1432,7 @@ void CLoginMode::Update() {
   g_timeScheduler->Process();
   g_asyncWorkMgr->Update(1000);
   g_ggHashMgr->VerifyPendingFiles();
-  if (g_launchPassCommandLine) {
+  if (g_session.m_launchPassCommandLine) {
     g_stoveMgr->RunCallback();
   }
 
@@ -2432,7 +2432,7 @@ void CLoginMode::ShowLoginError(int code, int argument) {
     message = LookupMessage(MSI_WITHDREW_USERS);
     break;
   case REFUSE_SSO_AUTH_INVALID_USER:
-    if (g_launchPassCommandLine) {
+    if (g_session.m_launchPassCommandLine) {
       std::string url;
       if (g_stoveMgr->m_environment == 1) {
         const char* loginUrl = "https://member.gate8.com/auth/login/by_game?redirect_url=https%3A%2F%2Fro.game.gate8.com%2Faccount%2Fingamepopup&access_token=";
@@ -3781,8 +3781,8 @@ void CLoginMode::OnChangeState(int value) {
         packet.version = g_serviceFlag07;
         packet.clientType = static_cast<unsigned char>(GetClientType());
         std::strncpy(packet.mac, GetMacAddress().c_str(), sizeof(packet.mac));
-        std::strncpy(packet.name, g_launchAccountPassword, std::strlen(g_launchAccountPassword));
-        packet.name[std::strlen(g_launchAccountPassword)] = '\0';
+        std::strncpy(packet.name, g_session.m_launchAccountPassword, std::strlen(g_session.m_launchAccountPassword));
+        packet.name[std::strlen(g_session.m_launchAccountPassword)] = '\0';
         char hostName[100];
         gethostname(hostName, sizeof(hostName));
         hostent* resolved = gethostbyname(hostName);

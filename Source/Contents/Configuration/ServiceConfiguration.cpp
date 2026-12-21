@@ -78,9 +78,6 @@ const char* g_servicePort = "";
 // GLOBAL: gl_24671
 const char* g_serviceOverrideKey = "";
 
-// GLOBAL: gl_24974
-char g_launchServerName[24];
-
 // GLOBAL: gl_25024
 std::vector<std::string> g_loadingScreens;
 
@@ -209,7 +206,7 @@ void InitializeServiceStrings(char* protection) {
   switch (g_serviceMode) {
   case ServerPrimary:
   default: {
-    if (std::strstr(g_launchServerName, OBFUSCATE_TEXT("Dev", 0x3F5315DFE32B4FAFULL))) {
+    if (std::strstr(g_session.m_launchServerName, OBFUSCATE_TEXT("Dev", 0x3F5315DFE32B4FAFULL))) {
       g_clientExeName = OBFUSCATE_BYTES_TEXT("RagnarokQM.exe", 0x33832D4D3FDFBDBFULL);
       g_patcherExeName = OBFUSCATE_BYTES_TEXT("PatchupQM.exe", 0x7D750DADBDE9C3F1ULL);
       g_runPatcherMessage = OBFUSCATE_TEXT("Please run RagnarokQM.exe", 0xED5143E7C1B39315ULL);
@@ -449,7 +446,7 @@ void InitializeServiceConfiguration() {
   switch (g_serviceMode) {
   case ServerPrimary: {
     g_serviceFlag07 = 19;
-    if (std::strstr(g_launchServerName, OBFUSCATE_BYTES_TEXT("Dev", 0xE51B29334D353B81ULL))) {
+    if (std::strstr(g_session.m_launchServerName, OBFUSCATE_BYTES_TEXT("Dev", 0xE51B29334D353B81ULL))) {
       g_serviceOverrideKey = OBFUSCATE_TEXT("kro-qm-1a.ragnarok.co.kr:6900", 0x8F3F2FA959977F9FULL);
       StringFormat(g_serviceAddress, sizeof(g_serviceAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x7FE563BD3FB7F925ULL), OBFUSCATE_TEXT("kro-qm-agency.ragnarok.co.kr:6951", 0x8B3FA35B5BDDDF89ULL));
     } else {
@@ -462,7 +459,7 @@ void InitializeServiceConfiguration() {
   }
   case ServerSakray: {
     g_serviceFlag07 = 29;
-    if (std::strstr(g_launchServerName, "QmSakray")) {
+    if (std::strstr(g_session.m_launchServerName, "QmSakray")) {
       g_serviceOverrideKey = OBFUSCATE_TEXT("kro-qm-2a.ragnarok.co.kr:6900", 0x45E3F103CBB5F157ULL);
       StringFormat(g_serviceAddress, sizeof(g_serviceAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x2F2701A7E56D3D89ULL), OBFUSCATE_TEXT("kro-qm-1a.ragnarok.co.kr:6951", 0x2D33791F67AD47DFULL));
     } else {

@@ -3274,7 +3274,7 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       soundMgr->PlayWave(OBFUSCATE_TEXT_NAMED("버튼소리.wav", 0x452FEF0D7FC95565ULL, soundName), 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       if (this->passwordEdit->Length() >= 6 && this->idEdit->Length() >= 4) {
         g_modeMgr.currentMode->SendMsg(LMM_SET_STATE_GET_EMAIL_ADDRESS, LOGIN_STATE_CONNECT_AGENCY, 0, 0, 0);
-        StringFormat(g_launchAccountPassword, 24, static_cast<std::size_t>(-1), "%s", this->idEdit->Text());
+        StringFormat(g_session.m_launchAccountPassword, 24, static_cast<std::size_t>(-1), "%s", this->idEdit->Text());
         CMode* passwordMode = g_modeMgr.currentMode;
         passwordMode->SendMsg(LMM_PASSWORD, reinterpret_cast<int>(this->passwordEdit->Text()), 0, 0, 0);
         CMode* idMode = g_modeMgr.currentMode;
@@ -3938,7 +3938,7 @@ void UISelectServerWnd::OnCreate(int width, int height) {
   }
 
   for (int i = 0; i < 4; ++i) {
-    if (!g_launchPassCommandLine && ids[i] == ID_SELECT_REPLAY) {
+    if (!g_session.m_launchPassCommandLine && ids[i] == ID_SELECT_REPLAY) {
       continue;
     }
 

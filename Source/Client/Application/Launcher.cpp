@@ -593,24 +593,12 @@ char* g_commandLine;
 // GLOBAL: gl_26186
 std::unordered_set<DWORD> s_threadIds;
 
-// GLOBAL: gl_25076
-char g_launchAccountPassword[24];
-
-// GLOBAL: gl_25077
-char g_launchAccountSex;
-
-// GLOBAL: gl_25078
-bool g_launchPassCommandLine;
-
 enum LaunchServerKind : char {
   LAUNCH_SERVER_KIND_UNKNOWN_2 = 2,
 };
 
 // GLOBAL: gl_25446
 char g_launchServerKind;
-
-// GLOBAL: gl_25447
-bool g_launchFromPc;
 
 // GLOBAL: gl_25388
 bool g_windowDragging;
@@ -626,12 +614,12 @@ POINT g_windowDragStart;
 HANDLE StartClientProcess(char* program) {
   char commandLine[1024];
   std::memset(commandLine, 0, sizeof(commandLine));
-  if (g_launchPassCommandLine) {
+  if (g_session.m_launchPassCommandLine) {
     StringFormat(commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), "%s %s", program, g_commandLine);
   } else if (g_session.m_launchAccountEnabled) {
     StringFormat(
-      commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), "%s %s %s %c %s", program, g_session.m_loginErrorText, g_launchAccountPassword,
-      g_launchAccountSex, g_launchServerName
+      commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), "%s %s %s %c %s", program, g_session.m_loginErrorText, g_session.m_launchAccountPassword,
+      g_session.m_launchAccountSex, g_session.m_launchServerName
     );
   } else {
     StringFormat(commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), program);
@@ -850,7 +838,7 @@ void ShutdownManagers() {
   DestroyEffectMgr();
   CReassemblyPacketMgr::DestroyInstance();
   CThemidaMgr::Destroy();
-  if (g_launchPassCommandLine && g_stoveMgr != nullptr) {
+  if (g_session.m_launchPassCommandLine && g_stoveMgr != nullptr) {
     delete g_stoveMgr;
     g_stoveMgr = nullptr;
   }
@@ -881,7 +869,7 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   if (std::strstr(g_commandLine, "/stove_sandbox") || std::strstr(g_commandLine, "/stove_live")) {
-    g_launchPassCommandLine = true;
+    g_session.m_launchPassCommandLine = true;
     g_stoveMgr = new (std::nothrow) CStoveMgr;
     if (!g_stoveMgr->m_initialized) {
       std::string message = OBFUSCATE_ARRAY("CStoveMgr::CreateInstance()", 0x9B5B959B954D9333ULL, char).Text();
@@ -1116,7 +1104,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
       server = dev.Text();
     }
 
-    StringFormat(g_launchServerName, sizeof(g_launchServerName), static_cast<std::size_t>(-1), server);
+    StringFormat(g_session.m_launchServerName, sizeof(g_session.m_launchServerName), static_cast<std::size_t>(-1), server);
   }
 
   const std::array<char, 6> rocSource = OBFUSCATE_SOURCE_ARRAY_CHAR("1roc1", 0xE3FB23537D2785BFULL);
@@ -1125,12 +1113,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   const std::array<char, 15> stoveSandboxSource = OBFUSCATE_SOURCE_ARRAY_CHAR("/stove_sandbox", 0x1FDB81175D1557E3ULL);
   EncryptedName<sizeof(stoveSandboxSource), 0x1FDB81175D1557E3ULL>& stoveSandbox = OBFUSCATE_DECRYPT_NAME(0x1FDB81175D1557E3ULL, stoveSandboxSource);
   if (std::strstr(commandLine, stoveSandbox.Text())) {
-    g_launchPassCommandLine = true;
+    g_session.m_launchPassCommandLine = true;
   } else {
     const std::array<char, 12> stoveLiveSource = OBFUSCATE_SOURCE_ARRAY_CHAR("/stove_live", 0x732B390D63FD47D7ULL);
     EncryptedName<sizeof(stoveLiveSource), 0x732B390D63FD47D7ULL>& stoveLive = OBFUSCATE_DECRYPT_NAME(0x732B390D63FD47D7ULL, stoveLiveSource);
     if (std::strstr(commandLine, stoveLive.Text())) {
-      g_launchPassCommandLine = true;
+      g_session.m_launchPassCommandLine = true;
     }
   }
 
@@ -1138,7 +1126,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   EncryptedName<sizeof(manifestSource), 0xB7A76BF9CD41F99FULL>& manifest = OBFUSCATE_DECRYPT_NAME(0xB7A76BF9CD41F99FULL, manifestSource);
   WIN32_FIND_DATAA manifestData;
   HANDLE manifestFind = FindFirstFileA(manifest.Text(), &manifestData);
-  if ((g_launchPassCommandLine && manifestFind == INVALID_HANDLE_VALUE) || (!g_launchPassCommandLine && manifestFind != INVALID_HANDLE_VALUE)) {
+  if ((g_session.m_launchPassCommandLine && manifestFind == INVALID_HANDLE_VALUE) || (!g_session.m_launchPassCommandLine && manifestFind != INVALID_HANDLE_VALUE)) {
     FindClose(manifestFind);
     const std::array<char, 12> captionSource = OBFUSCATE_SOURCE_ARRAY_CHAR("stove error", 0x71A509DB43792991ULL);
     EncryptedName<sizeof(captionSource), 0x71A509DB43792991ULL>& caption = OBFUSCATE_DECRYPT_NAME(0x71A509DB43792991ULL, captionSource);
@@ -1150,7 +1138,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   }
 
   FindClose(manifestFind);
-  if (!g_launchPassCommandLine) {
+  if (!g_session.m_launchPassCommandLine) {
     const std::array<char, 4> accountMarkerSource = OBFUSCATE_SOURCE_ARRAY_CHAR("-t:", 0xB3CF9BEB7963DB89ULL);
     EncryptedName<sizeof(accountMarkerSource), 0xB3CF9BEB7963DB89ULL>& accountMarker = OBFUSCATE_DECRYPT_NAME(0xB3CF9BEB7963DB89ULL, accountMarkerSource);
     if (std::strstr(commandLine, accountMarker.Text()) && !g_replayMode) {
@@ -1180,12 +1168,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 
       const std::array<char, 10> nonPaySource = OBFUSCATE_SOURCE_ARRAY_CHAR("NonPayRag", 0x8BBF792B47E72173ULL);
       EncryptedName<sizeof(nonPaySource), 0x8BBF792B47E72173ULL>& nonPay = OBFUSCATE_DECRYPT_NAME(0x8BBF792B47E72173ULL, nonPaySource);
-      if (std::strstr(g_launchServerName, nonPay.Text())) {
+      if (std::strstr(g_session.m_launchServerName, nonPay.Text())) {
         g_launchServerKind = LAUNCH_SERVER_KIND_UNKNOWN_2;
       } else {
         const std::array<char, 6> eventSource = OBFUSCATE_SOURCE_ARRAY_CHAR("Event", 0x9B9D51AD3515F779ULL);
         EncryptedName<sizeof(eventSource), 0x9B9D51AD3515F779ULL>& event = OBFUSCATE_DECRYPT_NAME(0x9B9D51AD3515F779ULL, eventSource);
-        if (std::strstr(g_launchServerName, event.Text())) {
+        if (std::strstr(g_session.m_launchServerName, event.Text())) {
           g_launchServerKind = LAUNCH_SERVER_KIND_UNKNOWN_2;
         }
       }
@@ -1249,7 +1237,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   const std::array<char, 10> accountSource = OBFUSCATE_SOURCE_ARRAY_CHAR("/account:", 0x072D2D872D259D5BULL);
   EncryptedName<sizeof(accountSource), 0x072D2D872D259D5BULL>& account = OBFUSCATE_DECRYPT_NAME(0x072D2D872D259D5BULL, accountSource);
   account.Text();
-  g_launchFromPc = std::strstr(commandLine, "pc") != nullptr;
+  g_session.m_launchFromPc = std::strstr(commandLine, "pc") != nullptr;
   char protection[64];
   std::memset(protection, 0, sizeof(protection));
   const std::array<char, 9> dataGrfSource = OBFUSCATE_SOURCE_ARRAY_CHAR("data.grf", 0x875FCDF1E7A1795FULL);
@@ -1465,7 +1453,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   if (g_restartClient) {
     const std::array<char, 4> devServerSource = OBFUSCATE_SOURCE_ARRAY_CHAR("Dev", 0x4B755DB19953E311ULL);
     EncryptedName<sizeof(devServerSource), 0x4B755DB19953E311ULL>& devServer = OBFUSCATE_DECRYPT_NAME(0x4B755DB19953E311ULL, devServerSource);
-    if (std::strstr(g_launchServerName, devServer.Text())) {
+    if (std::strstr(g_session.m_launchServerName, devServer.Text())) {
       if (g_serviceMode == ServerPrimary) {
       const std::array<char, 62> parametersSource = OBFUSCATE_SOURCE_ARRAY_CHAR("http://admtools.gnjoy.com/gamestarter/devro.asp?GameCode=4011", 0xFD69A9B3F311818DULL);
         EncryptedName<sizeof(parametersSource), 0xFD69A9B3F311818DULL>& parameters = OBFUSCATE_DECRYPT_NAME(0xFD69A9B3F311818DULL, parametersSource);

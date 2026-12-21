@@ -15,9 +15,6 @@ bool AcquireInstanceMutex(HANDLE* mutex);
 void ShutdownManagers();
 
 extern char* g_commandLine;
-extern char g_launchAccountPassword[24];
-extern char g_launchAccountSex;
-extern bool g_launchPassCommandLine;
 extern bool g_windowDragging;
 extern RECT g_windowDragRect;
 extern POINT g_windowDragStart;

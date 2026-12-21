@@ -8755,7 +8755,7 @@ void CGameMode::Initialize(const char* name) {
   }
 
   if (g_session.AreInventoryCategoriesEmpty()) {
-    if (g_launchPassCommandLine) {
+    if (g_session.m_launchPassCommandLine) {
       this->SendMsg(MM_STOVE_AUTHENTICATION, STOVE_OPERATION_UNKNOWN_1, 0, 0, 0);
       g_stoveMgr->FetchAllProducts();
     } else {
@@ -10788,7 +10788,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
   case TT_PROBABILITY_TEST: {
     this->recordItemPickups = this->recordItemPickups == 0;
     const std::string server("Dev");
-    if (g_serviceMode == ServerPrimary && server.compare(g_launchServerName) != 0) {
+    if (g_serviceMode == ServerPrimary && server.compare(g_session.m_launchServerName) != 0) {
       break;
     }
 

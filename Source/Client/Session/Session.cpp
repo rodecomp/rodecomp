@@ -2934,14 +2934,14 @@ void CSession::LoadExternalSettings() {
   case ServiceKorea:
     switch (g_serviceMode) {
     case ServerSakray: {
-        const char* fileName = std::strstr(g_launchServerName, "QmSakray") != nullptr ? "Lua Files\\service_korea\\ExternalSettings_kr_sak_qm" : "Lua Files\\service_korea\\ExternalSettings_kr_sak";
+        const char* fileName = std::strstr(g_session.m_launchServerName, "QmSakray") != nullptr ? "Lua Files\\service_korea\\ExternalSettings_kr_sak_qm" : "Lua Files\\service_korea\\ExternalSettings_kr_sak";
       this->m_hotkeyScript->Load(fileName, true, false);
     } break;
     case ServerLocal:
       this->m_hotkeyScript->Load("Lua Files\\service_korea\\ExternalSettings_kr_indoor", true, false);
       break;
     default:
-      if (g_serviceMode == ServerPrimary && std::strstr(g_launchServerName, "Dev") != nullptr) {
+      if (g_serviceMode == ServerPrimary && std::strstr(g_session.m_launchServerName, "Dev") != nullptr) {
         this->m_hotkeyScript->Load("Lua Files\\service_korea\\ExternalSettings_kr_qm", true, false);
       } else {
         this->m_hotkeyScript->Load("Lua Files\\service_korea\\ExternalSettings_kr", true, false);

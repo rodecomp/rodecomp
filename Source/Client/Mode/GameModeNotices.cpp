@@ -3787,7 +3787,7 @@ struct TypedItemListPacket {
 // FUNCTION: fn_21619
 void CGameMode::ReceiveTypedItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const TypedItemListPacket*>(data);
-  if (g_launchPassCommandLine) {
+  if (g_session.m_launchPassCommandLine) {
     return;
   }
 
@@ -4979,7 +4979,7 @@ struct StovePurchaseResultPacket {
 // OFFSET: 0x00D6B5C0
 // FUNCTION: fn_22069
 void CGameMode::ReceiveStovePurchaseResult(const unsigned char* data) {
-  if (!g_launchPassCommandLine) {
+  if (!g_session.m_launchPassCommandLine) {
     return;
   }
 
