@@ -4968,6 +4968,8 @@ BasicExcelWorksheet* BasicExcel::AddWorksheet(const char* name, int sheetIndex)
 // Index starts from 0.
 // Worksheet is added to the last position if sheetIndex == -1.
 // Returns a pointer to the worksheet if successful, 0 if otherwise.
+// OFFSET: 0x00C8C490
+// FUNCTION: fn_48970
 BasicExcelWorksheet* BasicExcel::AddWorksheet(const wchar_t* name, int sheetIndex)
 {
    size_t maxWorksheets = yesheets_.size();
