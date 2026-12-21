@@ -209,7 +209,8 @@ int UIWindowMgr::DoModal(UIWindow* window) {
 
   this->modalResponse = 0;
   this->modalWindows.emplace_back(window);
-  return WaitModal(this);
+  const int response = WaitModal(this);
+  return response;
 }
 
 // OFFSET: 0x00A901E0
