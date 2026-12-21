@@ -22,6 +22,27 @@ namespace {
   static_assert(sizeof(ExecutableDigestPacket) == 18);
 }
 
+// OFFSET: 0x00D8E0F0
+// FUNCTION: fn_49004
+int CLoginMode::ComputeExecutableDigest(unsigned char* digest) {
+  MD5State md5;
+  md5.Init();
+  char filename[MAX_PATH];
+  GetModuleFileNameA(g_instance, filename, MAX_PATH);
+  FILE* file = std::fopen(filename, "rb");
+  if (file) {
+    unsigned char buffer[1024];
+    while (!std::feof(file)) {
+      const int bytes = std::fread(buffer, 1, sizeof(buffer), file);
+      md5.Append(buffer, bytes);
+    }
+    md5.Finish(digest);
+    return TRUE;
+  }
+
+  return FALSE;
+}
+
 // OFFSET: 0x00D8D790
 // FUNCTION: fn_22267
 void CLoginMode::SendExecutableDigest() {
@@ -31,21 +52,9 @@ void CLoginMode::SendExecutableDigest() {
 
   ExecutableDigestPacket packet;
   packet.id = ID_CA_EXE_HASHCHECK;
-  MD5State md5;
-  md5.Init();
-  char filename[MAX_PATH];
-  GetModuleFileNameA(g_instance, filename, MAX_PATH);
-  FILE* file = std::fopen(filename, "rb");
-  if (!file) {
+  if (!this->ComputeExecutableDigest(packet.digest)) {
     return;
   }
-
-  unsigned char buffer[1024];
-  while (!std::feof(file)) {
-    const int bytes = std::fread(buffer, 1, sizeof(buffer), file);
-    md5.Append(buffer, bytes);
-  }
-  md5.Finish(packet.digest);
 
   if (g_serviceType == ServiceKorea) {
     if (g_serviceMode == ServerSakray) {
