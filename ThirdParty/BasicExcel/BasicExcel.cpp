@@ -2433,6 +2433,8 @@ namespace YExcel
 {
 using namespace YCompoundFiles;
 /************************************************************************************************************/
+// OFFSET: 0x00C86370
+// FUNCTION: fn_49720
 Record::Record() : dataSize_(0), recordSize_(4) {};
 Record::~Record() {};
 // OFFSET: 0x00C95490
@@ -3033,6 +3035,8 @@ size_t Workbook::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C871A0
+// FUNCTION: fn_49721
 Workbook::Window1::Window1() : Record(),
    horizontalPos_(0x78), verticalPos_(0x78), width_(0x3B1F), height_(0x2454),
    options_(0x38), activeWorksheetIndex_(0), firstVisibleTabIndex_(0), selectedWorksheetNo_(1),
@@ -3258,6 +3262,8 @@ size_t Workbook::BoundSheet::RecordSize() {return (recordSize_ = DataSize()+4);}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C86A30
+// FUNCTION: fn_49722
 Workbook::SharedStringTable::SharedStringTable() : Record(),
    stringsTotal_(0), uniqueStringsTotal_(0) {code_ = CODE::SST; dataSize_ = 8; recordSize_ = 12;}
 // OFFSET: 0x00C95FC0
@@ -3453,6 +3459,8 @@ size_t Workbook::SharedStringTable::RecordSize()
    return (recordSize_ = dataSize + 4*(dataSize/8224 + 1));
 }
 /************************************************************************************************************/
+// OFFSET: 0x00C85030
+// FUNCTION: fn_49723
 Workbook::ExtSST::ExtSST() : Record(),
    stringsTotal_(0), streamPos_(0), firstStringPos_(0), unused_(0)
 {
@@ -3604,6 +3612,8 @@ size_t Worksheet::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C85C70
+// FUNCTION: fn_49724
 Worksheet::Index::Index() : Record(),
    unused1_(0), firstUsedRowIndex_(0), firstUnusedRowIndex_(0), unused2_(0)
    {code_ = CODE::INDEX; dataSize_ = 16; recordSize_ = 20; DBCellPos_.resize(1);}
@@ -3656,6 +3666,8 @@ size_t Worksheet::Index::RecordSize()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C84F70
+// FUNCTION: fn_49725
 Worksheet::Dimensions::Dimensions() : Record(),
    firstUsedRowIndex_(0), lastUsedRowIndexPlusOne_(0),
    firstUsedColIndex_(0), lastUsedColIndexPlusOne_(0),
@@ -3687,6 +3699,8 @@ size_t Worksheet::Dimensions::Write(char* data)
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C83F20
+// FUNCTION: fn_49726
 Worksheet::CellTable::RowBlock::CellBlock::Blank::Blank() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0) {code_ = CODE::BLANK; dataSize_ = 6; recordSize_ = 10;}
 // OFFSET: 0x00C93BF0
@@ -3710,6 +3724,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Blank::Write(char* data)
    return Record::Write(data);
 }
 
+// OFFSET: 0x00C84100
+// FUNCTION: fn_49727
 Worksheet::CellTable::RowBlock::CellBlock::BoolErr::BoolErr() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), value_(0), error_(0)
    {code_ = CODE::BOOLERR; dataSize_ = 8; recordSize_ = 12;}
@@ -3738,6 +3754,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::BoolErr::Write(char* data)
    return Record::Write(data);
 }
 
+// OFFSET: 0x00C85DB0
+// FUNCTION: fn_49728
 Worksheet::CellTable::RowBlock::CellBlock::LabelSST::LabelSST() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), SSTRecordIndex_(0)
    {code_ = CODE::LABELSST; dataSize_ = 10; recordSize_ = 14;}
@@ -3764,6 +3782,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::LabelSST::Write(char* data)
    return Record::Write(data);
 }
 
+// OFFSET: 0x00C85F70
+// FUNCTION: fn_49729
 Worksheet::CellTable::RowBlock::CellBlock::MulBlank::MulBlank() : Record(),
    rowIndex_(0), firstColIndex_(0), lastColIndex_(0)
    {code_ = CODE::MULBLANK; dataSize_ = 10; recordSize_ = 14;}
@@ -3821,6 +3841,8 @@ void Worksheet::CellTable::RowBlock::CellBlock::MulRK::XFRK::Write(char* data)
    LittleEndian::Write(data, RKValue_, 2, 4);
 }
 
+// OFFSET: 0x00C86030
+// FUNCTION: fn_49730
 Worksheet::CellTable::RowBlock::CellBlock::MulRK::MulRK() : Record(),
    rowIndex_(0), firstColIndex_(0), lastColIndex_(0) {code_ = CODE::MULRK; dataSize_ = 10; recordSize_ = 14;}
 // OFFSET: 0x00C94F00
@@ -3864,6 +3886,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulRK::RecordSize()
    return (recordSize_ = dataSize + 4*(dataSize/8224 + 1));
 }
 
+// OFFSET: 0x00C860F0
+// FUNCTION: fn_49731
 Worksheet::CellTable::RowBlock::CellBlock::Number::Number() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), value_(0) {code_ = CODE::NUMBER; dataSize_ = 14; recordSize_ = 18;}
 // OFFSET: 0x00C95050
@@ -3894,6 +3918,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Number::Write(char* data)
    return Record::Write(data);
 }
 
+// OFFSET: 0x00C862B0
+// FUNCTION: fn_49732
 Worksheet::CellTable::RowBlock::CellBlock::RK::RK() : Record(),
    rowIndex_(0), colIndex_(0), XFRecordIndex_(0), value_(0) {code_ = CODE::RK; dataSize_ = 10; recordSize_ = 14;}
 // OFFSET: 0x00C953D0
@@ -4042,6 +4068,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::RecordSize()
    return (recordSize_);
 }
 
+// OFFSET: 0x00C83AB0
+// FUNCTION: fn_49733
 Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::Array() : Record(),
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0),
    options_(0), unused_(0)
@@ -4085,6 +4113,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Array::RecordSize()
    return (recordSize_ = dataSize + 4*(dataSize/8224 + 1));
 }
 
+// OFFSET: 0x00C86BC0
+// FUNCTION: fn_49734
 Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::ShrFmla() : Record(),
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0),
    unused_(0)
@@ -4126,6 +4156,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla::RecordSize()
    return (recordSize_ = dataSize + 4*(dataSize/8224 + 1));
 }
 
+// OFFSET: 0x00C86B00
+// FUNCTION: fn_49735
 Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::ShrFmla1() : Record(),
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0),
    unused_(0)
@@ -4167,6 +4199,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::ShrFmla1::RecordSize(
    return (recordSize_ = dataSize + 4*(dataSize/8224 + 1));
 }
 
+// OFFSET: 0x00C870E0
+// FUNCTION: fn_49736
 Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Table() : Record(),
    firstRowIndex_(0), lastRowIndex_(0), firstColIndex_(0), lastColIndex_(0), options_(0),
    inputCellRowIndex_(0), inputCellColIndex_(0),
@@ -4205,6 +4239,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Formula::Table::Write(char* da
    return Record::Write(data);
 }
 
+// OFFSET: 0x00C86D40
+// FUNCTION: fn_49737
 Worksheet::CellTable::RowBlock::CellBlock::Formula::String::String() : Record()
    {code_ = CODE::STRING; dataSize_ = 0; recordSize_ = 4;}
 // OFFSET: 0x00C96590
@@ -4486,6 +4522,8 @@ short Worksheet::CellTable::RowBlock::CellBlock::ColIndex()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C84EA0
+// FUNCTION: fn_49738
 Worksheet::CellTable::RowBlock::DBCell::DBCell() : Record(),
    firstRowOffset_(0) {code_ = CODE::DBCELL; dataSize_ = 4; recordSize_ = 8;}
 // OFFSET: 0x00C94180
@@ -4643,6 +4681,8 @@ size_t Worksheet::CellTable::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C87270
+// FUNCTION: fn_49739
 Worksheet::Window2::Window2() : Record(),
    options_(1718), firstVisibleRowIndex_(0), firstVisibleColIndex_(0), gridLineColourIndex_(64),
    unused1_(0), magnificationFactorPageBreakPreview_(0), magnificationFactorNormalView_(0), unused2_(0)
