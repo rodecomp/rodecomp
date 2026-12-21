@@ -13,6 +13,7 @@ class UILapineUpgradeBox_IngredientListWnd;
 class UILapineUpgradeBox_IngredientInfoWnd : public UIFrameWnd {
 public:
   UILapineUpgradeBox_IngredientInfoWnd();
+  ~UILapineUpgradeBox_IngredientInfoWnd() override;
 
   void Move(int x, int y) override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
