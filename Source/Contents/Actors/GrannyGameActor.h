@@ -43,6 +43,7 @@ public:
   CTexture* UpdateEmblemTexture();
   void MakeCorpse() override;
   bool OnProcess() override;
+  bool UpdateAnimation();
 
   /* 0410 */ CTexture* emblemTexture;
   /* 0414 */ C3dGrannyModelRes* model;

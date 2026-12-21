@@ -113,6 +113,7 @@ public:
   ~CGrannyCorpse3d() override;
   bool OnProcess() override;
   void Render(int argument) override;
+  bool UpdateAnimation();
 
   /* 0010 */ vector3d position;
   /* 001C */ C3dGrannyModelRes* model;
@@ -3544,6 +3545,34 @@ bool CGrannyCorpse3d::OnProcess() {
   return true;
 }
 
+// OFFSET: 0x00CC5B30
+// FUNCTION: fn_49234
+bool C3dGrannyGameActor::UpdateAnimation() {
+  this->clock = GrannyGetSystemSeconds();
+  const float elapsed = GrannyGetSecondsElapsed(&this->lastClock, &this->clock) * 2.0f;
+  this->motionProgress += elapsed;
+  this->model->Animate(this->motionProgress, this->instance);
+  this->lastClock = this->clock;
+
+  if (this->motion == 2 && this->controls[2] != nullptr && !(GrannyGetControlDurationLeft(this->controls[2]) > 0.0f)) {
+    this->motion = 0;
+    this->controls[this->motion] = this->model->PlayAnimation(0, this->instance, this->controls[0], 0);
+  }
+
+  return true;
+}
+
+// OFFSET: 0x00CC5C00
+// FUNCTION: fn_49235
+bool CGrannyCorpse3d::UpdateAnimation() {
+  this->clock = GrannyGetSystemSeconds();
+  const float elapsed = GrannyGetSecondsElapsed(&this->startClock, &this->clock) * 2.0f;
+  this->animationTime += elapsed;
+  this->model->Animate(this->animationTime, this->instance);
+  this->startClock = this->clock;
+  return true;
+}
+
 // OFFSET: 0x00CC7D50
 // FUNCTION: fn_21188
 void C3dGrannyGameActor::SetAction(unsigned animation, int, int repeat) {
@@ -3893,11 +3922,7 @@ void CGrannyCorpse3d::Render(int argument) {
   std::uint16_t* indices = nullptr;
   RenderCommand* command;
 
-  this->clock = GrannyGetSystemSeconds();
-  const float elapsed = GrannyGetSecondsElapsed(&this->startClock, &this->clock) * 2.0f;
-  this->animationTime += elapsed;
-  this->model->Animate(this->animationTime, this->instance);
-  this->startClock = this->clock;
+  this->UpdateAnimation();
 
   CWorld* scene = g_modeMgr.GetGameMode()->scene;
   const float sine = ClientSine(static_cast<int>(this->angle));
@@ -4047,16 +4072,7 @@ int ReturnZero() {
 // FUNCTION: fn_21182
 void C3dGrannyGameActor::Render(int argument) {
   this->litPositions.clear();
-  this->clock = GrannyGetSystemSeconds();
-  const float elapsed = GrannyGetSecondsElapsed(&this->lastClock, &this->clock) * 2.0f;
-  this->motionProgress += elapsed;
-  this->model->Animate(this->motionProgress, this->instance);
-  this->lastClock = this->clock;
-
-  if (this->motion == 2 && this->controls[2] != nullptr && !(GrannyGetControlDurationLeft(this->controls[2]) > 0.0f)) {
-    this->motion = 0;
-    this->controls[this->motion] = this->model->PlayAnimation(0, this->instance, this->controls[0], 0);
-  }
+  this->UpdateAnimation();
 
   GrannyActorLight light;
   light.direction = g_weatherEffect.GetWindDirection();
