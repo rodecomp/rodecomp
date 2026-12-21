@@ -29,3 +29,12 @@ inline std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(shared_pt
   shared_ptr(std::move(_Right)).swap(*this);
   return *this;
 }
+
+template <>
+// OFFSET: 0x0056B2C0
+// FUNCTION: fn_49437
+inline std::unique_ptr<CTextureDX7>::~unique_ptr() noexcept {
+  if (get()) {
+    get_deleter()(get());
+  }
+}
