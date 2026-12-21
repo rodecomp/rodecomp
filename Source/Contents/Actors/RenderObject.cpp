@@ -114,6 +114,8 @@ public:
   bool OnProcess() override;
   void Render(int argument) override;
   bool UpdateAnimation();
+  void Load();
+  void Unload();
 
   /* 0010 */ vector3d position;
   /* 001C */ C3dGrannyModelRes* model;
@@ -3629,6 +3631,12 @@ CGrannyCorpse3d::CGrannyCorpse3d(const char* name) {
   this->instance = nullptr;
   this->control = nullptr;
   std::strcpy(this->name, name);
+  this->Load();
+}
+
+// OFFSET: 0x00CC5810
+// FUNCTION: fn_49481
+void CGrannyCorpse3d::Load() {
   this->model = nullptr;
   for (int mesh = 0; mesh < 30; ++mesh) {
     this->commands[mesh] = nullptr;
@@ -3650,11 +3658,18 @@ CGrannyCorpse3d::CGrannyCorpse3d(const char* name) {
 }
 
 CGrannyCorpse3d::~CGrannyCorpse3d() {
+  this->Unload();
+}
+
+// OFFSET: 0x00CC57A0
+// FUNCTION: fn_49482
+void CGrannyCorpse3d::Unload() {
   this->model->FreeControl(this->control);
   for (int mesh = 0; mesh < 30; ++mesh) {
-    if (this->commands[mesh] != nullptr) {
-      this->commands[mesh]->FreeVertices();
-      delete this->commands[mesh];
+    RenderCommand* command = this->commands[mesh];
+    if (command != nullptr) {
+      command->FreeVertices();
+      delete command;
       this->commands[mesh] = nullptr;
       delete this->vertices[mesh];
       this->vertices[mesh] = nullptr;
