@@ -1,5 +1,14 @@
 #pragma once
 
+#include <list>
+
+template <>
+// OFFSET: 0x006573A0
+// FUNCTION: fn_49397
+inline std::list<unsigned long>::~list() noexcept {
+  this->_Tidy();
+}
+
 #include <vector>
 template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
 template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
