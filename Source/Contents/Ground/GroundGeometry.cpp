@@ -182,8 +182,8 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const int topIndex = record.tiles[0];
 
       if (topIndex >= 0 && topIndex < resource.tileCount) {
-        GroundQuad& tile = this->tiles[topIndex];
         const GroundTileRecord& tileRecord = resource.tiles[topIndex];
+        GroundQuad& tile = this->tiles[topIndex];
         tile.color = tileRecord.color;
         tile.texture = g_texMgr.Load(resource.textureNames[tileRecord.texture], 0, false, true, false);
         SetPoint(tile.vertices[0].position, static_cast<float>(column - this->width / 2) * this->cellSize, cell.heights[0], static_cast<float>(row - this->height / 2) * this->cellSize);
