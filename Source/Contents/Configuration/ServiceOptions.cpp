@@ -68,8 +68,10 @@ extern "C" {
 #include <windows.h>
 #include <timeapi.h>
 
+// OFFSET: 0x004057F0
+// FUNCTION: fn_49145
 // GLOBAL: gl_24579
-ServiceOptions g_serviceOptions;
+ServiceOptions g_serviceOptions{};
 
 // GLOBAL: gl_25022
 float g_serviceOptionJitterScale = 400.0f;
