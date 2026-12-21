@@ -13,6 +13,7 @@ public:
   void Paint() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
+  void SetItem(int itemId, bool identified);
 
 protected:
   /* 0080 */ ITEM_INFO m_item;
