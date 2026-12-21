@@ -32,6 +32,13 @@ constexpr std::vector<UITagButton *, std::allocator<UITagButton *>>::~vector() n
   this->_Tidy();
 }
 
+// OFFSET: 0x009B75C0
+// FUNCTION: fn_49398
+template <>
+constexpr std::vector<UITagListBox::STagInfoV2>::~vector() noexcept {
+  this->_Tidy();
+}
+
 // OFFSET: 0x009B7670
 // FUNCTION: fn_13865
 template <>
