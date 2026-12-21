@@ -174,5 +174,7 @@ CRmaRes::CRmaRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044BFB0
+// FUNCTION: fn_48930
 // GLOBAL: gl_25547
 CRmaRes g_rmaPrototype("rma", "model\\");
