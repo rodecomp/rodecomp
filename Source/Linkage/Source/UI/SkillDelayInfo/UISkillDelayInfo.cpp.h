@@ -1,5 +1,10 @@
 #pragma once
 
+#include <map>
+
+template <>
+inline std::map<int, long>::_Mybase::~_Tree() noexcept;
+
 #include <string>
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
@@ -20,7 +25,6 @@
 #include <algorithm>
 #include <cstring>
 #include <iterator>
-#include <map>
 #include <vector>
 #include "Resource/MSGSTRINGID.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
@@ -182,6 +186,14 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,long> > 
   this->_Orphan_all();
   _Erase_tree(_Al, _Myhead->_Parent);
   std::allocator<std::_Tree_node<std::pair<int const ,long>,void *> >::value_type::_Freenode0(_Al, _Myhead);
+}
+
+template <>
+// OFFSET: 0x00A71490
+// FUNCTION: fn_49435
+inline std::map<int, long>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
 }
 
 template <>
