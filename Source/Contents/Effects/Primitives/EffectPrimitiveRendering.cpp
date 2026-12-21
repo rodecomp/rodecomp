@@ -2041,8 +2041,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
 
       vector3d vecB;
       vecB.y = -this->state.slots[ec].distance * g_sinTable[static_cast<std::int16_t>(this->state.slots[ec].height[j + 1])] * this->state.slots[ec].vecTNow.x;
-      vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
       vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+      vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
 
       std::int16_t angle;
       {
@@ -2069,8 +2069,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
           angle = 180;
         }
       }
-      vecA += this->state.slots[ec].vecBNow;
       vecB += this->state.slots[ec].vecBNow;
+      vecA += this->state.slots[ec].vecBNow;
       angle += 90;
 
       if (angle >= 360) {
@@ -2080,10 +2080,9 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
       for (int i = 0; i <= 3; ++i) {
         const float radius = this->state.slots[ec].maxHeight;
         const float tx = radius * g_cosTable[i * 120];
-        const float rz = tx * g_sinTable[angle];
         const float ry = radius * g_sinTable[i * 120] - 5.0f;
-        vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + rz);
-        vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + rz);
+        vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
+        vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
 
         if (i > 0) {
           const int alpha = this->state.slots[ec].alphaB - j * 10;
@@ -2111,10 +2110,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
           const float radius = this->state.slots[ec].maxHeight * g_effectIconRadius;
           const float tx = radius * g_cosTable[i * 120];
           const float ry = radius * g_sinTable[i * 120] - 5.0f;
-          const float rx = tx * g_cosTable[angle];
-          const float rz = tx * g_sinTable[angle];
-          vec2.Set(vecA.x + rx, vecA.y + ry, vecA.z + rz);
-          vec4.Set(vecB.x + rx, vecB.y + ry, vecB.z + rz);
+          vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
+          vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
 
           if (i > 0) {
             const int alpha = static_cast<int>(static_cast<float>(this->state.slots[ec].alphaB - j * 10) * 0.5f);
@@ -7409,32 +7406,35 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
 
 
   for (int i = 0; i < 4; ++i) {
+    const float z0 = vec[i][0].z;
     SetVector(
       rotVec[i][0],
       vec[i][0].x * this->state.rotTransform.values[0] + vec[i][0].y * this->state.rotTransform.values[3] +
-        vec[i][0].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+        z0 * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
       vec[i][0].x * this->state.rotTransform.values[1] + vec[i][0].y * this->state.rotTransform.values[4] +
-        vec[i][0].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+        z0 * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
       vec[i][0].x * this->state.rotTransform.values[2] + vec[i][0].y * this->state.rotTransform.values[5] +
-        vec[i][0].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+        z0 * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
     );
+    const float z1 = vec[i][1].z;
     SetVector(
       rotVec[i][1],
       vec[i][1].x * this->state.rotTransform.values[0] + vec[i][1].y * this->state.rotTransform.values[3] +
-        vec[i][1].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+        z1 * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
       vec[i][1].x * this->state.rotTransform.values[1] + vec[i][1].y * this->state.rotTransform.values[4] +
-        vec[i][1].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+        z1 * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
       vec[i][1].x * this->state.rotTransform.values[2] + vec[i][1].y * this->state.rotTransform.values[5] +
-        vec[i][1].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+        z1 * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
     );
+    const float z2 = vec[i][2].z;
     SetVector(
       rotVec[i][2],
       vec[i][2].x * this->state.rotTransform.values[0] + vec[i][2].y * this->state.rotTransform.values[3] +
-        vec[i][2].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+        z2 * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
       vec[i][2].x * this->state.rotTransform.values[1] + vec[i][2].y * this->state.rotTransform.values[4] +
-        vec[i][2].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+        z2 * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
       vec[i][2].x * this->state.rotTransform.values[2] + vec[i][2].y * this->state.rotTransform.values[5] +
-        vec[i][2].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+        z2 * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
     );
 
     this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[i][0]);
