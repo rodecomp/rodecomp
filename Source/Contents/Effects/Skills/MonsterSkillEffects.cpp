@@ -3180,26 +3180,31 @@ void CRandomOptEffect::OnProcess() {
 // FUNCTION: fn_07373
 void CRandomOptEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CParticle* particle = *it;
-    if (!particle) {
-      continue;
-    }
-
-    const int texPart = particle->columnIndex;
-    if (texPart <= 0) {
-      continue;
-    }
-
-    ParticleQuad quad;
-    quad.billboard = false;
-    quad.unused = false;
-    quad.depth = true;
-    quad.top = 0.0f;
-    quad.bottom = 1.0f;
-    quad.left = static_cast<float>(texPart - 1) / 21.0f;
-    quad.right = static_cast<float>(texPart) / 21.0f;
-    particle->Render(quad);
+    this->RenderParticle(*it);
   }
+}
+
+// OFFSET: 0x007214E0
+// FUNCTION: fn_49231
+void CRandomOptEffect::RenderParticle(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const int texPart = particle->columnIndex;
+  if (texPart <= 0) {
+    return;
+  }
+
+  ParticleQuad quad;
+  quad.billboard = false;
+  quad.unused = false;
+  quad.depth = true;
+  quad.top = 0.0f;
+  quad.bottom = 1.0f;
+  quad.left = static_cast<float>(texPart - 1) / 21.0f;
+  quad.right = static_cast<float>(texPart) / 21.0f;
+  particle->Render(quad);
 }
 
 // OFFSET: 0x00721560
@@ -4168,14 +4173,7 @@ void CSevereRainStorm::SpawnParticles() {
     break;
   case EF_DIAMOND_STORM:
     if (this->elapsedFrames % 5 == 0) {
-      vector3d position = this->positionVector;
-      position.x = (static_cast<float>(ClampedRandom(451)) - 225.0f) * 0.1f + position.x;
-      position.z = (static_cast<float>(ClampedRandom(451)) - 225.0f) * 0.1f + position.z;
-
-      CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-      CEZ2STRParticle* emitter = particle;
-      particle->Open(std::string("diamond_storm\\diamond_storm\\diamond_storm.str"));
-      this->emitters.push_back(std::move(emitter));
+      this->SpawnDiamondStorm();
     }
     break;
   case EF_CROSS_RAIN:
@@ -4253,6 +4251,19 @@ void CSevereRainStorm::SpawnCrossRain() {
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
   CEZ2STRParticle* emitter = particle;
   particle->Load(std::string("IMPERIAL_GUARD\\IG_CROSS_RAIN\\new_crossrain\\new_cross_rain\\new_cross_rain.str"));
+  this->emitters.push_back(std::move(emitter));
+}
+
+// OFFSET: 0x00725FB0
+// FUNCTION: fn_49229
+void CSevereRainStorm::SpawnDiamondStorm() {
+  vector3d position = this->positionVector;
+  position.x = (static_cast<float>(ClampedRandom(451)) - 225.0f) * 0.1f + position.x;
+  position.z = (static_cast<float>(ClampedRandom(451)) - 225.0f) * 0.1f + position.z;
+
+  CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
+  CEZ2STRParticle* emitter = particle;
+  particle->Open(std::string("diamond_storm\\diamond_storm\\diamond_storm.str"));
   this->emitters.push_back(std::move(emitter));
 }
 

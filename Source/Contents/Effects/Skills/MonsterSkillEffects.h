@@ -419,6 +419,7 @@ public:
   void Close() override;
   void Init();
   void UpdateParticle(CParticle* particle);
+  void RenderParticle(CParticle* particle);
 
   /* 00CC */ EffectOffset offsets[2];
   /* 00E4 */ std::vector<CParticle*> particles;
@@ -509,6 +510,7 @@ public:
   void SpawnParticles();
   void SpawnCrossRain();
   void SpawnCrossRainDrop();
+  void SpawnDiamondStorm();
   void SpawnGrenades();
   void SpawnBombardHits();
   void SpawnCrystalRain();
