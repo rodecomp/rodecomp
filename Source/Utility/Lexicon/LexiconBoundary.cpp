@@ -150,8 +150,8 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       unsigned char bytes[4];
     } node = {};
 
-    while (*scan && !failed) {
-      const unsigned char ch = *scan;
+    unsigned char ch;
+    while ((ch = *scan) != 0 && !failed) {
       const unsigned int type = this->flags[ch];
       if (!(type & 1) && !(ch == '.' && run && scan[-1] > 0x7F)) {
         if (type & word) {
@@ -186,7 +186,7 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
           do {
             ++scan;
             ++run;
-          } while (scan < end && (this->flags[*scan] & 0x10));
+          } while (scan < end && HaveType(this->flags, *scan, 0x10));
           continue;
         } else if (type & 0x20) {
           while (scan < end && (this->flags[*scan] & 0x20)) {
@@ -208,7 +208,7 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
             if (lengths[output]) {
               lengths[++output] = 0;
             }
-            run = ch == '\r' && scan + 1 < end && scan[1] == '\n' ? 2 : 1;
+            run = *scan == '\r' && scan + 1 < end && scan[1] == '\n' ? 2 : 1;
           }
           goto emit;
         } else {
@@ -231,8 +231,9 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       node.bytes[2] = *entry++ & 0x3F;
       node.bytes[1] = *entry++;
       node.bytes[0] = *entry++;
-      const int size = data[node.offset];
-      if (size < 0x20 && data[node.offset + 1] == *scan) {
+      int size;
+      unsigned char letter;
+      if ((size = data[node.offset]) < 0x20 && data[node.offset + 1] == *scan) {
         ++node.offset;
         for (int index = 0; index < size; ++index) {
           if (data[node.offset++] != *scan) {
@@ -243,7 +244,7 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
           ++scan;
           const unsigned char marker = data[node.offset];
           if (marker < 0x20) {
-            if ((marker & 2) && !(this->flags[*scan] & 0x100)) {
+            if ((marker & 2) && !HaveType(this->flags, *scan, 0x100)) {
               positions[count++] = run;
               positions[count] = 0;
             }
@@ -254,15 +255,16 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
             ++node.offset;
           }
         }
-      } else if (size == *scan) {
+      } else if ((letter = data[node.offset]) < *scan) {
+      } else if (letter == *scan) {
         ++run;
         ++scan;
         entry = data + node.offset + 1;
-        if ((*entry & 0x80) && !(this->flags[*scan] & 0x100)) {
+        if ((*entry & 0x80) && !HaveType(this->flags, *scan, 0x100)) {
           positions[count++] = run;
           positions[count] = 0;
         }
-      } else if (size > *scan) {
+      } else {
         break;
       }
     }
@@ -273,9 +275,9 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       int chosen = 0;
       int best = 0;
       int longest = 0;
-      if (count == 1 && !MatchLexicon(data, reinterpret_cast<int>(start), start + positions[0], end, 0)) {
+      if (count == 1 && !this->MatchLexicon(data, start, start + positions[0], end, 0)) {
         for (int index = 1; index < positions[0]; ++index) {
-          if (index + MatchLexicon(data, reinterpret_cast<int>(start), start + index, end, 0) > positions[0]) {
+          if (index + this->MatchLexicon(data, start, start + index, end, 0) > positions[0]) {
             positions[0] = static_cast<unsigned char>(index);
             break;
           }
@@ -283,11 +285,10 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       } else {
         for (int index = count - 1; index >= 0; --index) {
           const int first = positions[index];
-          const int second = MatchLexicon(data, reinterpret_cast<int>(start), start + first, end, 0);
-          const int larger = second > first ? second : first;
-          if (first + second > best || (first + second == best && larger <= longest)) {
+          const int second = this->MatchLexicon(data, start, start + first, end, 0);
+          if (first + second > best || (first + second == best && (second > first ? second : first) <= longest)) {
             best = first + (second > 1 ? second : 1);
-            longest = larger;
+            longest = second > first ? second : first;
             chosen = index;
           }
         }
@@ -295,46 +296,39 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       run = positions[chosen];
     }
     if (run == 1) {
-      scan = start + 1;
-      if ((this->flags[*start] & 1) && scan < end && *scan != 0xEC) {
-        while (scan < end && (this->flags[*scan] & 0x2100)) {
+      scan = start;
+      if (HaveType(this->flags, *scan, 0x1) && ++scan < end && *scan != 0xEC) {
+        while (scan < end && HaveType(this->flags, *scan, 0x2100)) {
           ++scan;
           ++run;
         }
-      } else if (*start == '\r' && scan < end && *scan == '\n') {
+      } else if (*start == '\r' && start + 1 < end && start[1] == '\n') {
         run = 2;
       }
     }
 
   emit:
-    if (start > text) {
-      const unsigned char current = *start;
-      const unsigned char previous = start[-1];
-      if (this->Matches(previous, current, static_cast<unsigned char>(options))) {
-        if (output && !lengths[output]) {
-          lengths[output - 1] += run;
-        } else {
-          lengths[output] += run;
-        }
-        goto advance;
+    if (start > text && this->Matches(start[-1], *start, static_cast<unsigned char>(options))) {
+      if (output && !lengths[output]) {
+        lengths[output - 1] += run;
+      } else {
+        lengths[output] += run;
       }
-      const unsigned int type = this->flags[current];
-      if ((this->flags[previous] & type) &&
-          ((run == 1 && !(type & 0x10) && !((type & 0x1000) && start + 1 < end && (this->flags[start[1]] & 1))) ||
-           lengths[output] == 1 || (output && !lengths[output] && lengths[output - 1] == 1))) {
-        if (lengths[output]) {
-          lengths[output] += run;
-        } else {
-          lengths[output - 1] += run;
-        }
-        goto advance;
+    } else if (start > text && (this->flags[start[-1]] & this->flags[*start]) &&
+               ((run == 1 && !HaveType(this->flags, *start, 0x10) &&
+                 !(HaveType(this->flags, *start, 0x1000) && start + 1 < end && HaveType(this->flags, start[1], 0x1))) ||
+                lengths[output] == 1 || (output && !lengths[output] && lengths[output - 1] == 1))) {
+      if (lengths[output]) {
+        lengths[output] += run;
+      } else {
+        lengths[output - 1] += run;
       }
+    } else {
+      if (lengths[output]) {
+        ++output;
+      }
+      lengths[output] = run;
     }
-    if (lengths[output]) {
-      ++output;
-    }
-    lengths[output] = run;
-  advance:
     start += run;
     if (output == capacity) {
       lengths[output] = 0;

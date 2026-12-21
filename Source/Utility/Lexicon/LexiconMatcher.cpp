@@ -2,7 +2,7 @@
 
 // OFFSET: 0x00AC48E0
 // FUNCTION: fn_17631
-int __stdcall MatchLexicon(const unsigned char* data, int, const unsigned char* text, const unsigned char* end, int) {
+int LexiconBoundary::MatchLexicon(const unsigned char* data, const unsigned char*, const unsigned char* text, const unsigned char* end, int) {
   const unsigned char* walk;
   const unsigned char* entry;
   bool failed = false;
