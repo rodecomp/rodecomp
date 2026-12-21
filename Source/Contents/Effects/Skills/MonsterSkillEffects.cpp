@@ -1618,9 +1618,10 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
         dying->offset = offset;
       }
 
-      AbyssParticle& entry = this->particles[id];
+      AbyssParticle entry;
       entry.kind = ABYSS_PARTICLE_LOOP;
       entry.emitter = dying;
+      this->particles[id] = entry;
       return;
     }
     this->ProcessEmitter(emitter);
