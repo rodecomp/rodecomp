@@ -89,9 +89,21 @@ UITextButton::UITextButton() : UIButton() {
 // FUNCTION: fn_11110
 UITextButton::~UITextButton() = default;
 
+// OFFSET: 0x00870B20
+// FUNCTION: fn_49351
+UIImgMenu::~UIImgMenu() = default;
+
+// OFFSET: 0x00871B10
+// FUNCTION: fn_49350
+UIString::~UIString() = default;
+
 // OFFSET: 0x00871BA0
 // FUNCTION: fn_48577
 UITVBitmapButton::~UITVBitmapButton() = default;
+
+// OFFSET: 0x00871BF0
+// FUNCTION: fn_49352
+UITVTextButton::~UITVTextButton() = default;
 
 namespace {
   // INLINED

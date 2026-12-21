@@ -50,6 +50,7 @@ public:
 class UIItemTagOnMail : public UIItemTagCtrl {
 public:
   UIItemTagOnMail();
+  ~UIItemTagOnMail() override;
   bool CanInsertTag(const std::string& name, int width) override;
   void AddTagButton(UIWindow* button) override;
   void SetLines(const std::vector<std::string>& lines);
@@ -62,6 +63,7 @@ public:
 class UIItemTagOnMegaPhone : public UIItemTagCtrl {
 public:
   UIItemTagOnMegaPhone();
+  ~UIItemTagOnMegaPhone() override;
   bool CanInsertTag(const std::string& name, int width) override;
   void AddTagButton(UIWindow* button) override;
   void RemoveTagChild(UIWindow* child) override;

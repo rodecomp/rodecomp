@@ -11,6 +11,7 @@ class UITVTextButton : public UIButton {
 
 public:
   UITVTextButton();
+  ~UITVTextButton() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;

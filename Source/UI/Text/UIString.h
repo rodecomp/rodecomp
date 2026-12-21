@@ -8,6 +8,7 @@
 class UIString : public UIWindow {
 public:
   UIString();
+  ~UIString() override;
   void Paint() override;
   void ResetCursor(int x, int y) override;
   void OnLBtnUp(int x, int y) override;

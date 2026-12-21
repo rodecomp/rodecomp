@@ -8,6 +8,7 @@
 class UIImgMenu : public UIWindow {
 public:
   UIImgMenu();
+  ~UIImgMenu() override;
 
   int ItemAt(int x, int y);
   void Move(int x, int y) override;
