@@ -29,6 +29,7 @@ public:
   virtual void SetSpeed(float speed);
   void CopyVolumes(const std::list<ModelVolume*>& source);
   void Fade();
+  void DrawBounds(const float* matrix);
 
   // INLINED
   vector3d GetPosition() const {
