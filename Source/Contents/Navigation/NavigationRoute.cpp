@@ -1235,7 +1235,7 @@ int CNavigationManager::AddWrappedRouteLines(int kind, std::pair<int, int> posit
     std::wstring part(wide + 11 * index, wide + end);
     WideCharToMultiByte(CP_ACP, 0, part.c_str(), -1, line, 40, nullptr, nullptr);
     linePosition.second = position.second + 14 * index;
-    NaviRouteLine routeLine(kind, linePosition.first, linePosition.second, line, 0xDCDCDC, 0xCB6B54);
+    NaviRouteLine routeLine(kind, linePosition, line, 0xDCDCDC, 0xCB6B54);
     this->routeLines.push_back(routeLine);
   }
 
@@ -1517,7 +1517,7 @@ bool CNavigationManager::LoadTargetPreview() {
 
 // OFFSET: 0x00B9CC50
 // FUNCTION: fn_50041
-bool CNavigationManager::BuildRouteLinesFor(NavigationTarget target, std::pair<int, int> position, int size) {
+bool CNavigationManager::BuildRouteLinesFor(NavigationTarget target, int x, int y, int size) {
   this->ClearRouteNodes();
   if (!target.object) {
     return false;
@@ -1527,22 +1527,22 @@ bool CNavigationManager::BuildRouteLinesFor(NavigationTarget target, std::pair<i
   char text[50];
   std::memset(text, 0, sizeof(text));
   if (target.type == NAVIGATION_TARGET_MAP) {
-    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, {position.first + 1, position.second + 3}, static_cast<CNaviInfo*>(target.object)->GetTitle());
+    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + 3), static_cast<CNaviInfo*>(target.object)->GetTitle());
   } else if (target.type == NAVIGATION_TARGET_NPC) {
     CNavi_Object* npc = static_cast<CNavi_Object*>(target.object);
-    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, {position.first + 1, position.second + 3}, npc->GetName());
+    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + 1, y + 3), npc->GetName());
     std::sprintf(text, "( %d %d )", npc->GetCell().first, npc->GetCell().second);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, position.first + size - 58, position.second + size - 73, text, 0xDCDCDC, 0xCB6B54));
-    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, {position.first + 1, position.second + 3}, npc->GetInfo()->GetTitle());
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + size - 58, y + size - 73), text, 0xDCDCDC, 0xCB6B54));
+    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + 3), npc->GetInfo()->GetTitle());
   } else if (target.type == NAVIGATION_TARGET_MOB) {
     CNavi_Object* mob = static_cast<CNavi_Object*>(target.object);
-    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, {position.first + 1, position.second + 3}, mob->GetName());
+    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + 1, y + 3), mob->GetName());
     if (mob->GetType() == NAVIGATION_OBJECT_BOSS_MOB) {
       std::sprintf(text, LookupMessage(MSI_NAVIGATION_LEVEL_D_BOSS), mob->GetCell().first);
     } else {
       std::sprintf(text, LookupMessage(MSI_NAVIGATION_LEVEL_D_NORMAL), mob->GetCell().first);
     }
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, position.first + 1, position.second + size - 15, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + 1, y + size - 15), text, 0xDCDCDC, 0xCB6B54));
     const int attributes = mob->GetCell().second;
     const unsigned int property = static_cast<unsigned char>(attributes >> 16);
     const unsigned int propertyLevel = property / 20;
@@ -1571,7 +1571,7 @@ bool CNavigationManager::BuildRouteLinesFor(NavigationTarget target, std::pair<i
     }
     const char* propertyText = LookupMessage(message);
     std::sprintf(text, propertyText, propertyLevel);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, position.first + size - 44, position.second + 18, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + size - 44, y + 18), text, 0xDCDCDC, 0xCB6B54));
 
     if (race == RC_UNDEAD) {
       message = MSI_NAVIGATION_RACE1;
@@ -1593,7 +1593,7 @@ bool CNavigationManager::BuildRouteLinesFor(NavigationTarget target, std::pair<i
       message = race == RC_DRAGON ? MSI_NAVIGATION_RACE9 : MSI_NAVIGATION_RACE0;
     }
     std::sprintf(text, LookupMessage(message));
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, position.first + size - 37, position.second + 34, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + size - 37, y + 34), text, 0xDCDCDC, 0xCB6B54));
 
     const int scale = (attributes >> 8) & 0xFF;
     if (scale == 1) {
@@ -1602,59 +1602,60 @@ bool CNavigationManager::BuildRouteLinesFor(NavigationTarget target, std::pair<i
       message = scale == 2 ? MSI_NAVIGATION_SCALE2 : MSI_NAVIGATION_SCALE0;
     }
     std::sprintf(text, LookupMessage(message));
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, position.first + size - 25, position.second + 50, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + size - 25, y + 50), text, 0xDCDCDC, 0xCB6B54));
 
     const int count = mob->GetFlag();
     if (count > 0) {
       std::string quantity(LookupMessage(MSI_NAVIGATION_NUM5));
-      if (count >= 100) {
+      if (count > 99) {
         quantity = LookupMessage(MSI_NAVIGATION_NUM1);
-      } else if (count >= 50) {
+      } else if (count > 49 && count < 100) {
         quantity = LookupMessage(MSI_NAVIGATION_NUM2);
-      } else if (count >= 20) {
+      } else if (count > 19 && count < 50) {
         quantity = LookupMessage(MSI_NAVIGATION_NUM3);
-      } else if (count >= 5) {
+      } else if (count > 4 && count < 20) {
         quantity = LookupMessage(MSI_NAVIGATION_NUM4);
       }
       std::sprintf(text, LookupMessage(MSI_NAVIGATION_NUM), quantity.c_str());
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, position.first + 1, position.second + size - 30, text, 0xDCDCDC, 0xCB6B54));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(x + 1, y + size - 30), text, 0xDCDCDC, 0xCB6B54));
     }
-    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, {position.first + 1, position.second + 3}, mob->GetInfo()->GetTitle());
+    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + 3), mob->GetInfo()->GetTitle());
   } else if (target.type == NAVIGATION_TARGET_ROUTE_NODE) {
     CNavi_Link* link = static_cast<CNavi_Link*>(target.object);
     if (link->GetType() == NAVIGATION_OBJECT_SCROLL) {
       std::sprintf(text, LookupMessage(MSI_NAVIGATION_MOVECLICK), link->GetLinkedInfo()->GetTitle());
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + 3, text, 0xDCDCDC, 0xCB6B54));
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 15, link->GetLinkedInfo()->GetTitle(), 0xDCDCDC, 0xCB6B54));
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 45, LookupMessage(MSI_NAVIGATION_NPCMOVE), 0xDCDCDC, 0xCB6B54));
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 30, LookupMessage(MSI_NAVIGATION_NPCCLICK), 0xDCDCDC, 0xCB6B54));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + 3), text, 0xDCDCDC, 0xCB6B54));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 15), link->GetLinkedInfo()->GetTitle(), 0xDCDCDC, 0xCB6B54));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 45), LookupMessage(MSI_NAVIGATION_NPCMOVE), 0xDCDCDC, 0xCB6B54));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 30), LookupMessage(MSI_NAVIGATION_NPCCLICK), 0xDCDCDC, 0xCB6B54));
     } else {
-      this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, {position.first + 1, position.second + 3}, link->GetInfo()->GetTitle());
+      this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + 3), link->GetInfo()->GetTitle());
       std::sprintf(text, "%s (%d %d)", link->GetInfo()->GetName(), link->GetCell().first, link->GetCell().second);
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 15, text, 0xDCDCDC, 0xCB6B54));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 15), text, 0xDCDCDC, 0xCB6B54));
       const int type = link->GetType();
       if (type == NAVIGATION_OBJECT_NPC_WARP) {
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 45, LookupMessage(MSI_NAVIGATION_NPCMOVE), 0xDCDCDC, 0xCB6B54));
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 30, LookupMessage(MSI_NAVIGATION_NPCCLICK), 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 45), LookupMessage(MSI_NAVIGATION_NPCMOVE), 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 30), LookupMessage(MSI_NAVIGATION_NPCCLICK), 0xDCDCDC, 0xCB6B54));
       } else if (type == NAVIGATION_OBJECT_UNKNOWN_202 || type == NAVIGATION_OBJECT_UNKNOWN_203 || type == NAVIGATION_OBJECT_SERVICE_WARP) {
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 45, LookupMessage(MSI_NAVIGATION_NPCMOVE), 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 45), LookupMessage(MSI_NAVIGATION_NPCMOVE), 0xDCDCDC, 0xCB6B54));
         std::sprintf(text, LookupMessage(MSI_NAVIGATION_S_MOVE), link->GetLinkedInfo()->GetName());
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 30, text, 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 30), text, 0xDCDCDC, 0xCB6B54));
       } else if (type == NAVIGATION_OBJECT_AIRSHIP) {
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 45, LookupMessage(MSI_NAVIGATION_PLANEMOVE), 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 45), LookupMessage(MSI_NAVIGATION_PLANEMOVE), 0xDCDCDC, 0xCB6B54));
         std::sprintf(text, LookupMessage(MSI_NAVIGATION_S_MOVE), link->GetLinkedInfo()->GetTitle());
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 30, text, 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 30), text, 0xDCDCDC, 0xCB6B54));
       } else {
-        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 45, LookupMessage(MSI_NAVIGATION_WARPUSE), 0xDCDCDC, 0xCB6B54));
+        this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 45), LookupMessage(MSI_NAVIGATION_WARPUSE), 0xDCDCDC, 0xCB6B54));
       }
     }
   } else if (target.type == NAVIGATION_TARGET_CELL) {
-    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, {position.first + 1, position.second + 3}, static_cast<CNaviInfo*>(target.object)->GetTitle());
-    if (target.cell.first < 0) {
-      target.cell = this->data.GetCell();
+    this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + 3), static_cast<CNaviInfo*>(target.object)->GetTitle());
+    std::pair<int, int> cell = target.cell;
+    if (cell.first < 0) {
+      cell = this->data.GetCell();
     }
-    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGETPOINT_D_D), target.cell.first, target.cell.second);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, position.first + 1, position.second + size - 15, text, 0xDCDCDC, 0xCB6B54));
+    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGETPOINT_D_D), cell.first, cell.second);
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(x + 1, y + size - 15), text, 0xDCDCDC, 0xCB6B54));
   }
   return true;
 }
@@ -1715,12 +1716,12 @@ bool CNavigationManager::BuildTargetRouteLines() {
     CNavi_Object* npc = static_cast<CNavi_Object*>(object);
     this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(141, 46), npc->GetName());
     std::sprintf(text, "( %d %d )", npc->GetCell().first, npc->GetCell().second);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 149, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(142, 149), text, 0xDCDCDC, 0xCB6B54));
   } else if (type == NAVIGATION_TARGET_MOB) {
     CNavi_Object* mob = static_cast<CNavi_Object*>(object);
     this->AddWrappedRouteLines(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(141, 46), mob->GetName());
     std::sprintf(text, "Lv. %d", mob->GetCell().first);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 77, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(142, 77), text, 0xDCDCDC, 0xCB6B54));
 
     const int attributes = mob->GetCell().second;
     const unsigned int property = static_cast<unsigned char>(attributes >> 16);
@@ -1750,7 +1751,7 @@ bool CNavigationManager::BuildTargetRouteLines() {
     }
     const char* propertyText = LookupMessage(message);
     std::sprintf(text, propertyText, propertyLevel);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 93, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(142, 93), text, 0xDCDCDC, 0xCB6B54));
 
     if (race == RC_UNDEAD) {
       message = MSI_NAVIGATION_RACE1;
@@ -1772,7 +1773,7 @@ bool CNavigationManager::BuildTargetRouteLines() {
       message = race == RC_DRAGON ? MSI_NAVIGATION_RACE9 : MSI_NAVIGATION_RACE0;
     }
     std::sprintf(text, LookupMessage(message));
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 109, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(142, 109), text, 0xDCDCDC, 0xCB6B54));
 
     const int scale = (attributes >> 8) & 0xFF;
     if (scale == 1) {
@@ -1781,16 +1782,16 @@ bool CNavigationManager::BuildTargetRouteLines() {
       message = scale == 2 ? 2274 : 2275;
     }
     std::sprintf(text, LookupMessage(message));
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 125, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(142, 125), text, 0xDCDCDC, 0xCB6B54));
 
     if (mob->GetType() == NAVIGATION_OBJECT_BOSS_MOB) {
       const char* boss = LookupMessage(MSI_NAVIGATION_BOSS);
-      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, 142, 149, boss, 0xC8C8C8, 0xFF));
+      this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_OBJECT, std::pair<int, int>(142, 149), boss, 0xC8C8C8, 0xFF));
     }
   } else if (type == NAVIGATION_TARGET_CELL) {
     this->AddWrappedRouteLines(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(141, 46), static_cast<CNaviInfo*>(object)->GetName());
     std::sprintf(text, "( %d %d )", this->currentTarget.cell.first, this->currentTarget.cell.second);
-    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, 142, 149, text, 0xDCDCDC, 0xCB6B54));
+    this->routeLines.push_back(NaviRouteLine(NAVIGATION_PREVIEW_MAP, std::pair<int, int>(142, 149), text, 0xDCDCDC, 0xCB6B54));
   }
   return true;
 }

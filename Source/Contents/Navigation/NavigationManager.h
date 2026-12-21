@@ -207,9 +207,9 @@ struct NaviDataEntry {
 struct NaviRouteLine {
   // OFFSET: 0x00B92950
   // FUNCTION: fn_19552
-  NaviRouteLine(int kind, int x, int y, const char* text, int color, int shadowColor) {
+  NaviRouteLine(int kind, std::pair<int, int> position, const char* text, int color, int shadowColor) {
     this->kind = kind;
-    this->position = std::make_pair(x, y);
+    this->position = position;
     this->text = text;
     this->color = color;
     this->shadowColor = shadowColor;
@@ -596,7 +596,7 @@ public:
   bool SetDestinationMap(std::string mapName, int x, int y);
   int RecordDestination(std::string name, int x, int y);
   bool LoadTargetPreview();
-  bool BuildRouteLinesFor(NavigationTarget target, std::pair<int, int> position, int size);
+  bool BuildRouteLinesFor(NavigationTarget target, int x, int y, int size);
   bool CollectReachableLinks(std::string mapName, int x, int y, std::vector<NaviLink>& links);
   bool BuildTargetRouteLines();
   bool RouteToSavedTarget(std::pair<int, int> cell);
