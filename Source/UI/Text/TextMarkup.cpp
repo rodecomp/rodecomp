@@ -21,6 +21,8 @@ const std::string g_naviTagBegin = "<NAVI>";
 // GLOBAL: gl_24594
 const std::string g_naviTagEnd = "</NAVI>";
 
+// OFFSET: 0x0049D740
+// FUNCTION: fn_48953
 // GLOBAL: gl_25480
 static const std::string g_itemLinkTagOpen = "<ITEML>";
 

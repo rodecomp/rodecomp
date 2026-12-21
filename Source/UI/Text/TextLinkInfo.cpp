@@ -6,9 +6,13 @@
 #include <string>
 #include <vector>
 
+// OFFSET: 0x0049DA50
+// FUNCTION: fn_48951
 // GLOBAL: gl_25478
 static const std::string g_infoTagBegin = "<INFO>";
 
+// OFFSET: 0x0049DA20
+// FUNCTION: fn_48952
 // GLOBAL: gl_25479
 static const std::string g_infoTagEnd = "</INFO>";
 
