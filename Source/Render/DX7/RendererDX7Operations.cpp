@@ -133,6 +133,39 @@ unsigned int DeviceOwnerDX7Handle::PackColor(int red, int green, int blue) const
   return 0;
 }
 
+// OFFSET: 0x0055B670
+// FUNCTION: fn_48989
+void CRendererDX7::DrawHighAlphaRefQueue() {
+  std::sort(this->highAlphaRefQueue.begin(), this->highAlphaRefQueue.end());
+  for (auto it = this->highAlphaRefQueue.begin(); it != this->highAlphaRefQueue.end(); ++it) {
+    RenderCommand* command = it->primitive;
+    this->BindTexture(static_cast<CTextureDX7*>(command->texture));
+    command->Draw(reinterpret_cast<int>(this->device));
+  }
+}
+
+// OFFSET: 0x0055BB50
+// FUNCTION: fn_48990
+void CRendererDX7::DrawNoDepthCustomBlendQueue() {
+  for (auto it = this->noDepthCustomBlendQueue.begin(); it != this->noDepthCustomBlendQueue.end(); ++it) {
+    if (RenderCommand* command = it->primitive) {
+      this->BindTexture(static_cast<CTextureDX7*>(command->texture));
+      this->SetTextureMode(command->textureMode);
+      if (it->depth >= 0.99f) {
+        this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
+        this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
+      } else {
+        this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, command->sourceBlend);
+        this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, command->destinationBlend);
+      }
+
+      command->Draw(reinterpret_cast<int>(this->device));
+    }
+  }
+
+  this->SetTextureMode(TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA);
+}
+
 // OFFSET: 0x0055C110
 // FUNCTION: fn_45496
 void CRendererDX7::DrawTopmostQueue() {
@@ -293,13 +326,7 @@ void CRendererDX7::FlushRenderList() {
     DWORD reference = 0;
     this->device->GetRenderState(D3DRENDERSTATE_ALPHAREF, &reference);
     this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, 207);
-    std::sort(this->highAlphaRefQueue.begin(), this->highAlphaRefQueue.end());
-    for (auto it = this->highAlphaRefQueue.begin(); it != this->highAlphaRefQueue.end(); ++it) {
-      RenderCommand* command = it->primitive;
-      this->BindTexture(static_cast<CTextureDX7*>(command->texture));
-      command->Draw(reinterpret_cast<int>(this->device));
-    }
-
+    this->DrawHighAlphaRefQueue();
     this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, reference);
   }
   this->device->SetRenderState(D3DRENDERSTATE_FOGENABLE, FALSE);
@@ -343,23 +370,7 @@ void CRendererDX7::FlushRenderList() {
     command->Draw(reinterpret_cast<int>(this->device));
   }
 
-  for (auto it = this->noDepthCustomBlendQueue.begin(); it != this->noDepthCustomBlendQueue.end(); ++it) {
-    if (RenderCommand* command = it->primitive) {
-      this->BindTexture(static_cast<CTextureDX7*>(command->texture));
-      this->SetTextureMode(command->textureMode);
-      if (it->depth >= 0.99f) {
-        this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
-        this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
-      } else {
-        this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, command->sourceBlend);
-        this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, command->destinationBlend);
-      }
-
-      command->Draw(reinterpret_cast<int>(this->device));
-    }
-  }
-
-  this->SetTextureMode(TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA);
+  this->DrawNoDepthCustomBlendQueue();
   this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
   this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
   this->device->SetTextureStageState(0, D3DTSS_MIPFILTER, D3DTFP_NONE);
