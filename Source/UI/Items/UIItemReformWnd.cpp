@@ -47,6 +47,16 @@ struct PACKET_CZ_ITEM_REFORM {
 };
 #pragma pack(pop)
 
+// OFFSET: 0x005FC340
+// FUNCTION: fn_49329
+UIItemReformWnd::~UIItemReformWnd() {
+  if (this->detailMsg) {
+    g_windowMgr.Schedule(this->detailMsg);
+  }
+  std::int16_t packet = ID_CZ_CLOSE_REFORM_UI;
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet), &packet);
+}
+
 // OFFSET: 0x005FC010
 // FUNCTION: fn_04095
 UIItemReformWnd::UIItemReformWnd()

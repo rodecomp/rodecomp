@@ -73,6 +73,7 @@ public:
 
 class UIItemReformWnd : public UIFrameWnd {
 public:
+  ~UIItemReformWnd() override;
   UIItemReformWnd();
 
   void OnCreate(int width, int height) override;
