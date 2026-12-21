@@ -17,6 +17,7 @@ const char* LookupMessage(int id);
 void InsertMessage(int id, const char* text);
 int FindMessageId(const char* name);
 char* DecodeMessageRot(char* str);
+void ClearMessageTable();
 void ImportMessageTable();
 bool IsObfuscatedMessage(int id);
 const char* GetMessageString(int id);

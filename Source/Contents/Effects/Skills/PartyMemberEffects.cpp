@@ -97,11 +97,22 @@ bool CRollingCutterRagEffect::OnProcess() {
   return true;
 }
 
+// OFFSET: 0x00CAA740
+// FUNCTION: fn_49053
+CRagEffect* EffectActor::CreateEffect(int effectId) {
+  switch (effectId) {
+  case EF_ROLLINGCAST:
+    return new CRollingCutterRagEffect();
+  case EF_KR_CHOP_CHOP_WHIRLWIND:
+    return new CWhirlwindEffect();
+  default:
+    return new CRagEffect();
+  }
+}
+
 // OFFSET: 0x00CADD60
 // FUNCTION: fn_21069
 CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rotation) {
-  CRagEffect* effect;
-
   if (effectId == EF_POISONREACT2) {
     this->effectLaunched = 1;
   } else if (effectId < 0) {
@@ -112,18 +123,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rot
 
   RecordLaunch(effectId);
 
-  switch (effectId) {
-  case EF_ROLLINGCAST:
-    effect = new CRollingCutterRagEffect();
-    break;
-  case EF_KR_CHOP_CHOP_WHIRLWIND:
-    effect = new CWhirlwindEffect();
-    break;
-  default:
-    effect = new CRagEffect();
-    break;
-  }
-
+  CRagEffect* effect = this->CreateEffect(effectId);
   if (!effect) {
     return nullptr;
   }

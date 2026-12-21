@@ -5037,10 +5037,16 @@ void InsertMessageRow(std::vector<const char*>& row) {
   }
 }
 
+// OFFSET: 0x00B00720
+// FUNCTION: fn_49050
+void ClearMessageTable() {
+  g_messageStrings.clear();
+}
+
 // OFFSET: 0x00B00E40
 // FUNCTION: fn_18374
 void ImportMessageTable() {
-  g_messageStrings.clear();
+  ClearMessageTable();
   g_messageTableObject.LoadCsv("msgstringtable.csv", TransformFields, InsertMessageRow);
 }
 
