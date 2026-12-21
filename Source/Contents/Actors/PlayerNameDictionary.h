@@ -24,6 +24,8 @@ public:
 
 private:
   void QueueRequest(std::uint32_t id);
+  void ExpireRequests();
+  std::uint32_t PopRequestableId();
 
   struct Entry {
     /* 0000 */ std::string name;

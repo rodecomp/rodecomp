@@ -59,6 +59,46 @@ void CPlayerNameDictionary::Set(std::uint32_t id, std::string name) {
   }
 }
 
+// OFFSET: 0x0060ADD0
+// FUNCTION: fn_48997
+void CPlayerNameDictionary::ExpireRequests() {
+  while (!this->m_requests.empty()) {
+    const Request request = this->m_requests.front();
+    if (timeGetTime() < request.tick + 10000u) {
+      break;
+    }
+
+    this->m_requests.pop_front();
+  }
+}
+
+// OFFSET: 0x0060B1F0
+// FUNCTION: fn_48998
+std::uint32_t CPlayerNameDictionary::PopRequestableId() {
+  std::uint32_t id;
+  while (true) {
+    if (this->m_pending.empty()) {
+      return 0;
+    }
+
+    id = this->m_pending.front();
+    bool ready = false;
+    const std::map<std::uint32_t, Entry>::const_iterator cached = this->m_names.find(id);
+    if (cached == this->m_names.end() || cached->second.IsExpired()) {
+      const auto end = this->m_requests.end();
+      const auto outstanding = std::find_if(this->m_requests.begin(), end, [id](const Request& request) { return id == request.id; });
+      if (end == outstanding) {
+        ready = true;
+      }
+    }
+
+    this->m_pending.pop_front();
+    if (ready) {
+      return id;
+    }
+  }
+}
+
 // OFFSET: 0x0060B2E0
 // FUNCTION: fn_04263
 void CPlayerNameDictionary::Clear() {
@@ -84,38 +124,8 @@ bool CPlayerNameDictionary::Contains(std::uint32_t id) const {
 // OFFSET: 0x0060B470
 // FUNCTION: fn_04265
 void CPlayerNameDictionary::Update() {
-  while (!this->m_requests.empty()) {
-    const Request request = this->m_requests.front();
-    if (timeGetTime() < request.tick + 10000u) {
-      break;
-    }
-
-    this->m_requests.pop_front();
-  }
-
-  std::uint32_t id;
-  while (true) {
-    if (this->m_pending.empty()) {
-      return;
-    }
-
-    id = this->m_pending.front();
-    bool ready = false;
-    const std::map<std::uint32_t, Entry>::const_iterator cached = this->m_names.find(id);
-    if (cached == this->m_names.end() || cached->second.IsExpired()) {
-      const auto end = this->m_requests.end();
-      const auto outstanding = std::find_if(this->m_requests.begin(), end, [id](const Request& request) { return id == request.id; });
-      if (end == outstanding) {
-        ready = true;
-      }
-    }
-
-    this->m_pending.pop_front();
-    if (ready) {
-      break;
-    }
-  }
-
+  this->ExpireRequests();
+  const std::uint32_t id = this->PopRequestableId();
   if (id != 0) {
     PACKET_CZ_REQNAME_BYGID2 packet;
     packet.packetType = ID_CZ_REQNAME_BYGID2;
