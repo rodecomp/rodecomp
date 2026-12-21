@@ -33,6 +33,9 @@ __declspec(noinline) int Intersects(const float* ray, const OrientedBounds& boun
     } else if (-distance - radius > 0.0f || radius - distance < 0.0f) return 0;
   }
   {
+    const float deltaX = bounds.center[0] - ray[0];
+    const float deltaY = bounds.center[1] - ray[1];
+    const float deltaZ = bounds.center[2] - ray[2];
     const float d0 = bounds.v.x;
     const float d1 = bounds.v.y;
     const float d2 = bounds.v.z;
