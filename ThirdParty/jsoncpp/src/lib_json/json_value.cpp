@@ -59,6 +59,8 @@ ValueAllocator::~ValueAllocator()
 class DefaultValueAllocator : public ValueAllocator
 {
 public:
+   // OFFSET: 0x006E0A10
+   // FUNCTION: fn_50034
    virtual ~DefaultValueAllocator()
    {
    }
