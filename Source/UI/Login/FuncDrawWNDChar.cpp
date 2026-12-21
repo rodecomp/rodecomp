@@ -62,8 +62,7 @@ void FuncDrawWNDChar::Draw(bool option) {
         continue;
       }
 
-      offset.x += body.x;
-      offset.y += body.y;
+      offset = offset + body;
     } else if (this->IsHeadgearLayer(layer)) {
       if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).act) {
         this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).act->Frame(this->m_action, this->m_motion), option);
