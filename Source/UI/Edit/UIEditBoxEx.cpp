@@ -606,9 +606,13 @@ void CUIEditBoxEx::SetText(const std::string& text) {
   this->edit->SetText(text.c_str());
 }
 
+// OFFSET: 0x00489E80
+// FUNCTION: fn_49258
 // STRING: st_16839
 static const std::string s_editExItemLinkOpen = "<ITEML>";
 
+// OFFSET: 0x00489E20
+// FUNCTION: fn_49259
 // STRING: st_16840
 static const std::string s_editExItemLinkClose = "</ITEML>";
 
