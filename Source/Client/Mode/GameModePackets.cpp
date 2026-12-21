@@ -23053,7 +23053,7 @@ struct PACKET_ZC_OPEN_UI_ASSISTANT_BUYING {
 
 struct PACKET_ZC_CONFIG_NOTIFY2 {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char type;
+  /* 0002 */ bool type;
   /* 0003 */ bool flag;
 };
 
@@ -23266,7 +23266,7 @@ struct PACKET_ZC_OPEN_UI_ASSISTANT_VENDING {
 
 struct PACKET_ZC_CONFIG_NOTIFY3 {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char type;
+  /* 0002 */ bool type;
   /* 0003 */ bool flag;
   /* 0004 */ bool value;
 };
@@ -23338,7 +23338,7 @@ struct PACKET_ZC_RUNE_REWARD_RESULT {
 
 struct PACKET_ZC_CONFIG_NOTIFY4 {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char type;
+  /* 0002 */ bool type;
   /* 0003 */ bool flag;
   /* 0004 */ bool value;
   /* 0005 */ bool option;
@@ -23391,7 +23391,7 @@ struct PACKET_ZC_BROADCAST_ITEMREFINING_RESULT2 {
 
 struct PACKET_ZC_CONFIG_NOTIFY5 {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char type;
+  /* 0002 */ bool type;
   /* 0003 */ bool flag;
   /* 0004 */ bool value;
   /* 0005 */ bool option;
