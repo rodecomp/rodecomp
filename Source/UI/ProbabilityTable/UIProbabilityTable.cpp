@@ -26,8 +26,12 @@
 #include <string>
 #include <string_view>
 
+// OFFSET: 0x00496D70
+// FUNCTION: fn_48949
 // GLOBAL: gl_25157
 static const std::string g_probabilityHighlightBegin = "^FF0000<B>";
+// OFFSET: 0x00496D30
+// FUNCTION: fn_48950
 // GLOBAL: gl_25158
 static const std::string g_probabilityHighlightEnd = "^000000</B>";
 
