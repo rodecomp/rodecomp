@@ -174,8 +174,7 @@ void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  float offsetXHolder[1] = {radius * g_cosTable[tilt] * cosine};
-  const float& offsetX = offsetXHolder[0];
+  const float offsetX = radius * g_cosTable[tilt] * cosine;
   const float height = radius * g_sinTable[tilt];
   const float offsetZ = radius * g_cosTable[tilt] * sine;
 
@@ -184,7 +183,8 @@ void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
-  points[1].x = points[0].x + offsetX;
+  points[1].x = points[0].x;
+  points[1].x += offsetX;
   points[1].y = 0.0f - height;
   points[1].z = offsetZ + points[0].z;
   auto& vertices = particle->vertices;
@@ -297,8 +297,7 @@ void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  float offsetXHolder[1] = {radius * g_cosTable[tilt] * cosine};
-  const float& offsetX = offsetXHolder[0];
+  const float offsetX = radius * g_cosTable[tilt] * cosine;
   const float height = radius * g_sinTable[tilt];
   const float offsetZ = radius * g_cosTable[tilt] * sine;
 
@@ -307,7 +306,8 @@ void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
-  points[1].x = points[0].x + offsetX;
+  points[1].x = points[0].x;
+  points[1].x += offsetX;
   points[1].y = 0.0f - height;
   points[1].z = offsetZ + points[0].z;
   auto& vertices = particle->vertices;
