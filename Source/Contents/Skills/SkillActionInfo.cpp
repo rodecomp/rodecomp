@@ -13,6 +13,17 @@
 #include <string>
 #include <utility>
 
+// OFFSET: 0x00E1DF80
+// FUNCTION: fn_49007
+bool IsFourthJobSkill(unsigned int skillId) {
+  if (skillId - NW_P_F_I <= SH_HYUN_ROK_SPIRIT_POWER - NW_P_F_I ||
+      skillId - DK_DRAGONIC_BREATH <= BO_MAYHEMIC_THORNS - DK_DRAGONIC_BREATH ||
+      skillId - DR_ENRAGE_WOLF <= AT_NATURE_AID - DR_ENRAGE_WOLF) {
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x00E13A20
 // FUNCTION: fn_23824
 std::string CSession::GetRobeActName(int job, int unused, int sex, int robe, unsigned char riding, int costumeJob) {
@@ -1128,7 +1139,7 @@ void CSession::GetSkillActionInfo(int skillId, int& effectId, int& motion, int v
     effectId = EF_BEGINSPELL4;
     return;
   default:
-    if (static_cast<unsigned int>(skillId - 5401) <= 106 || static_cast<unsigned int>(skillId - 6001) <= 5 || static_cast<unsigned int>(skillId - 6525) <= 81) {
+    if (IsFourthJobSkill(skillId)) {
       effectId = EF_NONE;
     }
     {
@@ -2264,7 +2275,7 @@ void CSession::GetSkillActionInfo2(int skillId, int& effectId, int& motion) {
     return;
   }
 
-  if (static_cast<unsigned int>(skillId - 5401) <= 106 || static_cast<unsigned int>(skillId - 6001) <= 5 || static_cast<unsigned int>(skillId - 6525) <= 81) {
+  if (IsFourthJobSkill(skillId)) {
     effectId = EF_NONE;
   }
 
