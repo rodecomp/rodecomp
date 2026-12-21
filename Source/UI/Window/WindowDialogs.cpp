@@ -200,6 +200,18 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
   return ID_OK;
 }
 
+// OFFSET: 0x00A8F930
+// FUNCTION: fn_49184
+int UIWindowMgr::DoModal(UIWindow* window) {
+  if (!window) {
+    return ID_CANCEL;
+  }
+
+  this->modalResponse = 0;
+  this->modalWindows.emplace_back(window);
+  return WaitModal(this);
+}
+
 // OFFSET: 0x00A901E0
 // FUNCTION: fn_17153
 int UIWindowMgr::Confirm(

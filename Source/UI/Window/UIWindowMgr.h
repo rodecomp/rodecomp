@@ -667,6 +667,7 @@ public:
   void AddMessageBox(
     const char* text, int type, int defaultAccept, int unused, int timeout, const char* caption, int width, int height, const char* icon, bool track
   );
+  int DoModal(UIWindow* window);
   int RunModal(UIWindow* window);
   int RunEmailAddress();
   void DismissTransient();
