@@ -9692,24 +9692,26 @@ void CGameMode::FollowHoverActor() {
   if (timeGetTime() - g_followUpdateTick > 1000) {
     g_followUpdateTick = timeGetTime();
     std::array<int, 2> cell;
-    cell[0] = actor->movementState[5];
-    int closestX = cell[0];
-    cell[1] = actor->destCellY;
-    int closestY = cell[1];
-    if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
-      if (!this->IsValidCell(cell[0], cell[1])) {
-        if (!this->GetClosestValidCell(&closestX, &closestY)) {
-          return;
+    {
+      cell[0] = actor->movementState[5];
+      int closestX = cell[0];
+      cell[1] = actor->destCellY;
+      int closestY = cell[1];
+      if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
+        if (!this->IsValidCell(cell[0], cell[1])) {
+          if (!this->GetClosestValidCell(&closestX, &closestY)) {
+            return;
+          }
+          cell[0] = closestX;
+          cell[1] = closestY;
         }
-        cell[0] = closestX;
-        cell[1] = closestY;
+        if (g_windowMgr.menuWnd != nullptr) {
+          g_windowMgr.CloseWindow(WID_MENUWND);
+        }
+        this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, cell[0], cell[1], 0, 0, 0, 0);
+      } else {
+        this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, cell[0], cell[1], 0, 0, 0, 0);
       }
-      if (g_windowMgr.menuWnd != nullptr) {
-        g_windowMgr.CloseWindow(WID_MENUWND);
-      }
-      this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, cell[0], cell[1], 0, 0, 0, 0);
-    } else {
-      this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, cell[0], cell[1], 0, 0, 0, 0);
     }
   }
 }
