@@ -1074,6 +1074,10 @@ CUIExchangeUI::CUIExchangeUI()
       lockButton(nullptr), tradeButton(nullptr), cancelButton(nullptr) {
 }
 
+// OFFSET: 0x00A16FE0
+// FUNCTION: fn_49362
+CUIExchangeUI::~CUIExchangeUI() = default;
+
 // OFFSET: 0x00A16E10
 // FUNCTION: fn_15283
 ExchangeUI::CUIItem::CUIItem() : CUIListItem(), slotBackground(nullptr), itemIcon(nullptr), quantityText(nullptr), itemNameText(nullptr) {

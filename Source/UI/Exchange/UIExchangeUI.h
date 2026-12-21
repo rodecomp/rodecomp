@@ -69,6 +69,7 @@ public:
   /* 0134 */ std::string zenyText;
 
   __declspec(noinline) CUIExchangeUI();
+  ~CUIExchangeUI() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
