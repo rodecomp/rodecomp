@@ -155,7 +155,8 @@ struct GameModeReplayPacket {
 };
 
 struct GameModeReplayValueRecord {
-  /* 0000 */ std::uint32_t header;
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t recordType;
   /* 0004 */ std::uint16_t length;
   /* 0006 */ int value;
 };
@@ -3494,7 +3495,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_ADD_EXCHANGE_ITEM), &packet);
     if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
       GameModeReplayValueRecord record;
-      record.header = ReplayUiRecordHeader(REPLAY_UI_EXCHANGE_ITEM_COUNT);
+      record.packetType = 0x08AE;
+      record.recordType = REPLAY_UI_EXCHANGE_ITEM_COUNT;
       record.length = 10;
       record.value = this->exchangeItemCnt;
       Replay::Instance().Record(record.length, &record, 0x2A, 0);
@@ -4846,52 +4848,53 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         path = "english\\BA_frostjoke.txt";
       }
     }
-    if (file.Open(path, 0, true, false)) {
-      const int size = static_cast<int>(file.GetSize());
-      char* data = new char[size + 1];
-      file.Read(data, size);
-      data[size] = 0;
-      file.Close();
-      std::string currentLine;
-      currentLine = "";
-      std::vector<std::string> lines;
-      signed char line = 0;
-      unsigned int length = 0;
-      int selected;
-      if (argument1 == 0) {
-        selected = std::rand() % 114 + 1;
-      } else if (argument1 == 1) {
-        selected = std::rand() % 117 + 1;
-      }
-      char text[0x100];
-      for (int index = 0; index < size; ++index) {
-        const char value = data[index];
-        if (value == '\r') {
-          line = static_cast<signed char>(static_cast<unsigned char>(line) + 1);
-        }
-        if (line == selected) {
-          if (value != '\r' && value != '\n' && value != '\t') {
-            text[length++] = value;
-            text[length] = 0;
-          }
-        } else if (line == selected + 1) {
-          break;
-        }
-      }
-      if (data != nullptr) {
-        delete[] data;
-      }
-      char message[0x16A];
-      std::sprintf(message, "%s : %s", g_session.DecodePlayerName(), DecodeMessageRot(text));
-      message[0x169] = 0;
-      const std::size_t messageLength = std::strlen(message);
-      g_windowMgr.ClearChatInputText();
-      unsigned char packet[0x400];
-      const std::uint16_t header[2] = {ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE, static_cast<std::uint16_t>(messageLength + 5)};
-      std::memcpy(packet, header, sizeof(header));
-      std::memcpy(packet + 4, message, messageLength + 1);
-      GetRagConnection().Send(static_cast<std::uint16_t>(messageLength + 5), packet);
+    if (!file.Open(path, 0, true, false)) {
+      break;
     }
+    const int size = static_cast<int>(file.GetSize());
+    char* data = new char[size + 1];
+    file.Read(data, size);
+    data[size] = 0;
+    file.Close();
+    std::string currentLine;
+    currentLine = "";
+    std::vector<std::string> lines;
+    signed char line = 0;
+    unsigned int length = 0;
+    int selected;
+    if (argument1 == 0) {
+      selected = std::rand() % 114 + 1;
+    } else if (argument1 == 1) {
+      selected = std::rand() % 117 + 1;
+    }
+    char text[0x100];
+    for (int index = 0; index < size; ++index) {
+      const char value = data[index];
+      if (value == '\r') {
+        line = static_cast<signed char>(static_cast<unsigned char>(line) + 1);
+      }
+      if (line == selected) {
+        if (value != '\r' && value != '\n' && value != '\t') {
+          text[length++] = value;
+          text[length] = 0;
+        }
+      } else if (line == selected + 1) {
+        break;
+      }
+    }
+    if (data != nullptr) {
+      delete[] data;
+    }
+    char message[0x16A];
+    std::sprintf(message, "%s : %s", g_session.DecodePlayerName(), DecodeMessageRot(text));
+    message[0x169] = 0;
+    const std::size_t messageLength = std::strlen(message);
+    g_windowMgr.ClearChatInputText();
+    unsigned char packet[0x400];
+    const std::uint16_t header[2] = {ID_CZ_MOVE_ITEM_FROM_BODY_TO_STORE, static_cast<std::uint16_t>(messageLength + 5)};
+    std::memcpy(packet, header, sizeof(header));
+    std::memcpy(packet + 4, message, messageLength + 1);
+    GetRagConnection().Send(static_cast<std::uint16_t>(messageLength + 5), packet);
     break;
   }
   case MM_JOIN_FRIEND: {
@@ -5129,6 +5132,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     if (count == 0) {
       std::memset(packet + 8, 0, 1);
+      GetRagConnection().Send(*reinterpret_cast<const std::int16_t*>(packet + 2), packet);
+      break;
     }
     GetRagConnection().Send(*reinterpret_cast<const std::int16_t*>(packet + 2), packet);
     break;
@@ -5519,10 +5524,11 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     } else {
       item = g_session.GetSwapCostumeItem(argument1);
     }
-    if (item.itemIndex && item.quantity > 0) {
-      const PACKET_CZ_REQ_REMOVE_SWQP_EQUIPITEM packet{ID_CZ_REQ_REMOVE_SWQP_EQUIPITEM, static_cast<std::uint16_t>(item.itemIndex)};
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+    if (!item.itemIndex || item.quantity <= 0) {
+      break;
     }
+    const PACKET_CZ_REQ_REMOVE_SWQP_EQUIPITEM packet{ID_CZ_REQ_REMOVE_SWQP_EQUIPITEM, static_cast<std::uint16_t>(item.itemIndex)};
+    GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
     break;
   }
   case MM_SWAP_EQUIPMENT: {
