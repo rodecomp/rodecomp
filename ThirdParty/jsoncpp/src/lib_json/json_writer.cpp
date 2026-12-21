@@ -195,6 +195,8 @@ Writer::~Writer()
 // Class FastWriter
 // //////////////////////////////////////////////////////////////////
 
+// OFFSET: 0x006E47A0
+// FUNCTION: fn_49949
 FastWriter::FastWriter()
    : yamlCompatiblityEnabled_( false )
 {
@@ -580,6 +582,8 @@ StyledWriter::normalizeEOL( const std::string &text )
 // Class StyledStreamWriter
 // //////////////////////////////////////////////////////////////////
 
+// OFFSET: 0x006E4820
+// FUNCTION: fn_49948
 StyledStreamWriter::StyledStreamWriter( std::string indentation )
    : document_(NULL)
    , rightMargin_( 74 )
@@ -588,6 +592,8 @@ StyledStreamWriter::StyledStreamWriter( std::string indentation )
 }
 
 
+// OFFSET: 0x006E63D0
+// FUNCTION: fn_49947
 void
 StyledStreamWriter::write( std::ostream &out, const Value &root )
 {
@@ -720,6 +726,8 @@ StyledStreamWriter::writeArrayValue( const Value &value )
 }
 
 
+// OFFSET: 0x006E4E90
+// FUNCTION: fn_49946
 bool 
 StyledStreamWriter::isMultineArray( const Value &value )
 {
@@ -873,6 +881,8 @@ StyledStreamWriter::normalizeEOL( const std::string &text )
 }
 
 
+// OFFSET: 0x006E4A70
+// FUNCTION: fn_49945
 std::ostream& operator<<( std::ostream &sout, const Value &root )
 {
    Json::StyledStreamWriter writer;
