@@ -376,6 +376,8 @@ void CompoundFile::Header::Read(char* block)
    Initialize();
 }
 
+// OFFSET: 0x00C91330
+// FUNCTION: fn_49966
 void CompoundFile::Header::Initialize()
 {
    bigBlockSize_ = (size_t)pow(2.0, log2BigBlockSize_);        // Calculate each big block size.
@@ -807,6 +809,8 @@ int CompoundFile::DirectoryList(vector<vector<wchar_t> >& list, const wchar_t* p
 
 
 /************************* File Functions ***************************/
+// OFFSET: 0x00C92130
+// FUNCTION: fn_49971
 int CompoundFile::MakeFile(const wchar_t* path)
 // PURPOSE: Create a new file in the compound file.
 // PROMISE: File will not be created if it is already present or
@@ -907,6 +911,8 @@ int CompoundFile::ReadFile(const wchar_t* path, char* data)
    return SUCCESS;
 }
 
+// OFFSET: 0x00C97720
+// FUNCTION: fn_49974
 int CompoundFile::ReadFile(const wchar_t* path, vector<char>& data)
 // PURPOSE: Read a file's data in the compound file.
 // PROMISE: Returns the small blocks of data stored by the Root Entry if path = "\".
@@ -989,6 +995,8 @@ bool CompoundFile::Open(const char* filename, ios_base::openmode mode)
    return ret;
 }
 
+// OFFSET: 0x00C8D2B0
+// FUNCTION: fn_49958
 int CompoundFile::ChangeDirectory(const char* path)
 {
    size_t pathLength = strlen(path);
@@ -1000,6 +1008,8 @@ int CompoundFile::ChangeDirectory(const char* path)
    return ret;
 }
 
+// OFFSET: 0x00C91EA0
+// FUNCTION: fn_49969
 int CompoundFile::MakeDirectory(const char* path)
 {
    size_t pathLength = strlen(path);
@@ -1042,6 +1052,8 @@ int CompoundFile::PresentWorkingDirectory(vector<char>& path)
    return ret;
 }
 
+// OFFSET: 0x00C98000
+// FUNCTION: fn_49979
 int CompoundFile::RemoveDirectory(const char* path)
 {
    size_t pathLength = strlen(path);
@@ -1053,6 +1065,8 @@ int CompoundFile::RemoveDirectory(const char* path)
    return ret;
 }
 
+// OFFSET: 0x00C8ED90
+// FUNCTION: fn_49964
 int CompoundFile::DelTree(const char* path)
 {
    size_t pathLength = strlen(path);
@@ -1064,6 +1078,8 @@ int CompoundFile::DelTree(const char* path)
    return ret;
 }
 
+// OFFSET: 0x00C92000
+// FUNCTION: fn_49970
 int CompoundFile::MakeFile(const char* path)
 {
    size_t pathLength = strlen(path);
@@ -1075,6 +1091,8 @@ int CompoundFile::MakeFile(const char* path)
    return ret;
 }
 
+// OFFSET: 0x00C980E0
+// FUNCTION: fn_49980
 int CompoundFile::RemoveFile(const char* path)
 {
    size_t pathLength = strlen(path);
@@ -1086,6 +1104,8 @@ int CompoundFile::RemoveFile(const char* path)
    return ret;
 }
 
+// OFFSET: 0x00C8FE30
+// FUNCTION: fn_49965
 int CompoundFile::FileSize(const char* path, size_t& size)
 {
    size_t pathLength = strlen(path);
@@ -1096,6 +1116,8 @@ int CompoundFile::FileSize(const char* path, size_t& size)
    delete[] wpath;
    return ret;
 }
+// OFFSET: 0x00C976B0
+// FUNCTION: fn_49973
 int CompoundFile::ReadFile(const char* path, char* data)
 {
    size_t pathLength = strlen(path);
@@ -1106,6 +1128,8 @@ int CompoundFile::ReadFile(const char* path, char* data)
    delete[] wpath;
    return ret;
 }
+// OFFSET: 0x00C97620
+// FUNCTION: fn_49972
 int CompoundFile::ReadFile(const char* path, vector<char>& data)
 {
    size_t pathLength = strlen(path);
@@ -2001,6 +2025,8 @@ void CompoundFile::FreeBlocks(vector<size_t>& indices, bool isBig)
 }
 
 /*********************** Inaccessible Properties Functions ***************************/
+// OFFSET: 0x00C91D00
+// FUNCTION: fn_49968
 void CompoundFile::LoadProperties()
 // PURPOSE: Load properties information for compound file.
 {
@@ -2601,6 +2627,8 @@ YEOF::YEOF() : Record() {code_ = CODE::YEOF; dataSize_ = 0; recordSize_ = 4;}
 
 /************************************************************************************************************/
 SmallString::SmallString() : wname_(0), name_(0) {};
+// OFFSET: 0x00C89F00
+// FUNCTION: fn_49957
 SmallString::~SmallString() {Reset();}
 // OFFSET: 0x00C86C80
 // FUNCTION: fn_20520
@@ -2660,6 +2688,8 @@ const SmallString& SmallString::operator=(const wchar_t* str)
    wcscpy(wname_, str);
    return *this;
 }
+// OFFSET: 0x00C98770
+// FUNCTION: fn_49981
 void SmallString::Reset()
 {
    if (name_) {delete[] name_; name_ = 0;}
@@ -2736,7 +2766,11 @@ size_t SmallString::Write(char* data)
    }
    return bytesWrite;
 }
+// OFFSET: 0x00C8E7A0
+// FUNCTION: fn_49962
 size_t SmallString::DataSize() {return (unicode_ == 0) ? StringSize()+2 : StringSize()*2+2;}
+// OFFSET: 0x00C97F00
+// FUNCTION: fn_49977
 size_t SmallString::RecordSize() {return DataSize();}
 // OFFSET: 0x00C99800
 // FUNCTION: fn_49828
@@ -2930,6 +2964,8 @@ size_t LargeString::Write(char* data)
    }
    return bytesWrite;
 }
+// OFFSET: 0x00C8E390
+// FUNCTION: fn_49960
 size_t LargeString::DataSize()
 {
    size_t dataSize = StringSize() + 3;
@@ -2937,6 +2973,8 @@ size_t LargeString::DataSize()
    if (phonetic_) dataSize += 4 + phonetic_;
    return dataSize;
 }
+// OFFSET: 0x00C97D30
+// FUNCTION: fn_49975
 size_t LargeString::RecordSize() {return DataSize();}
 // OFFSET: 0x00C997E0
 // FUNCTION: fn_49827
@@ -3639,6 +3677,8 @@ size_t Worksheet::Write(char* data)
 
    return bytesWritten;
 }
+// OFFSET: 0x00C8E990
+// FUNCTION: fn_49963
 size_t Worksheet::DataSize()
 {
    size_t dataSize = 0;
@@ -3650,6 +3690,8 @@ size_t Worksheet::DataSize()
    dataSize += eof_.RecordSize();
    return dataSize;
 }
+// OFFSET: 0x00C97FB0
+// FUNCTION: fn_49978
 size_t Worksheet::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
@@ -4672,6 +4714,8 @@ size_t Worksheet::CellTable::RowBlock::Write(char* data)
    bytesWritten += dbcell_.Write(data+bytesWritten);
    return bytesWritten;
 }
+// OFFSET: 0x00C8E420
+// FUNCTION: fn_49961
 size_t Worksheet::CellTable::RowBlock::DataSize()
 {
    size_t dataSize = 0;
@@ -4684,6 +4728,8 @@ size_t Worksheet::CellTable::RowBlock::DataSize()
    dataSize += dbcell_.RecordSize();
    return dataSize;
 }
+// OFFSET: 0x00C97DE0
+// FUNCTION: fn_49976
 size_t Worksheet::CellTable::RowBlock::RecordSize() {return DataSize();}
 /************************************************************************************************************/
 
@@ -4718,6 +4764,8 @@ size_t Worksheet::CellTable::Write(char* data)
    }
    return bytesWritten;
 }
+// OFFSET: 0x00C8E050
+// FUNCTION: fn_49959
 size_t Worksheet::CellTable::DataSize()
 {
    size_t dataSize = 0;
@@ -4772,6 +4820,8 @@ size_t Worksheet::Window2::Write(char* data)
 
 /************************************************************************************************************/
 // Returns true if the supplied rk value contains an integer.
+// OFFSET: 0x00C915A0
+// FUNCTION: fn_49967
 bool IsRKValueAnInteger(int rkValue)
 {
    return (rkValue & 2);
