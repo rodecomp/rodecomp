@@ -256,3 +256,10 @@ constexpr void std::_Destroy_range<std::allocator<GameSettingsOption> >(std::_Al
     std::allocator_traits<std::allocator<GameSettingsOption> >::destroy(_Al, std::_Unfancy(_First));
   }
 }
+
+template <>
+// OFFSET: 0x005598E0
+// FUNCTION: fn_49402
+inline std::list<std::pair<const int, bool>>::~list() noexcept {
+  this->_Tidy();
+}

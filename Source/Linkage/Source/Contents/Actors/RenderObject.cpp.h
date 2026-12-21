@@ -1,5 +1,11 @@
 #pragma once
 
+#include <list>
+
+struct ActorPickInfo;
+template <>
+inline std::list<ActorPickInfo*>::~list() noexcept;
+
 #include "Contents/Actors/Npc.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -87,3 +93,9 @@ InstantValueTree::_Find_lower_bound<int>(const int&) const;
 extern template void std::list<CGameObject*>::push_back(CGameObject*&&);
 template std::string::basic_string(const std::string&);
 
+template <>
+// OFFSET: 0x00ADA620
+// FUNCTION: fn_49403
+inline std::list<ActorPickInfo*>::~list() noexcept {
+  this->_Tidy();
+}
