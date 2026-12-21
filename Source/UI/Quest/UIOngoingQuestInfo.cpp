@@ -775,6 +775,26 @@ void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItem
   }
 }
 
+// OFFSET: 0x00A4FBF0
+// FUNCTION: fn_49495
+template <>
+OngoingQuestInfo::CUIRewardItem* CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::CreateItem() {
+  OngoingQuestInfo::CUIRewardItem* item = new OngoingQuestInfo::CUIRewardItem();
+  item->SetSize(this->itemWidth, this->rowHeight);
+  item->Show(WINDOW_HIDDEN);
+  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
+  item->SetOnHover([this](CUIListItem* listItem) {
+    for (OngoingQuestInfo::CUIRewardItem* other : this->items) {
+      other->SetHighlighted(other == listItem);
+    }
+  });
+  item->SetOnPress([this](CUIListItem* listItem) {
+    this->SelectItem(listItem);
+  });
+  this->AddChild(item);
+  return item;
+}
+
 // OFFSET: 0x00A53A90
 // FUNCTION: fn_16233
 template <>
@@ -797,20 +817,7 @@ void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItem
     }
     this->items.resize(count);
     for (OngoingQuestInfo::CUIRewardItem*& slot : this->items) {
-      OngoingQuestInfo::CUIRewardItem* item = new OngoingQuestInfo::CUIRewardItem();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (OngoingQuestInfo::CUIRewardItem* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        this->SelectItem(listItem);
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 

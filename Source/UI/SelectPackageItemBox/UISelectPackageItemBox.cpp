@@ -226,6 +226,26 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
   }
 }
 
+// OFFSET: 0x00A69070
+// FUNCTION: fn_49497
+template <>
+SelectPackageItemBox::CUIItemInfo* CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::CreateItem() {
+  SelectPackageItemBox::CUIItemInfo* item = new SelectPackageItemBox::CUIItemInfo();
+  item->SetSize(this->itemWidth, this->rowHeight);
+  item->Show(WINDOW_HIDDEN);
+  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
+  item->SetOnHover([this](CUIListItem* listItem) {
+    for (SelectPackageItemBox::CUIItemInfo* other : this->items) {
+      other->SetHighlighted(other == listItem);
+    }
+  });
+  item->SetOnPress([this](CUIListItem* listItem) {
+    this->SelectItem(listItem);
+  });
+  this->AddChild(item);
+  return item;
+}
+
 // OFFSET: 0x00A6D1A0
 // FUNCTION: fn_16670
 template <>
@@ -248,25 +268,32 @@ void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::AddNewItem() {
     }
     this->items.resize(count);
     for (SelectPackageItemBox::CUIItemInfo*& slot : this->items) {
-      SelectPackageItemBox::CUIItemInfo* item = new SelectPackageItemBox::CUIItemInfo();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (SelectPackageItemBox::CUIItemInfo* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        this->SelectItem(listItem);
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 
   this->scrollBar->SetTotal(this->geometry.height);
   this->scrollBar->SetVisible(this->geometry.height);
+}
+
+// OFFSET: 0x00A691E0
+// FUNCTION: fn_49498
+template <>
+SelectPackageItemBox::CUITabInfo* CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::CreateItem() {
+  SelectPackageItemBox::CUITabInfo* item = new SelectPackageItemBox::CUITabInfo();
+  item->SetSize(this->itemWidth, this->rowHeight);
+  item->Show(WINDOW_HIDDEN);
+  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
+  item->SetOnHover([this](CUIListItem* listItem) {
+    for (SelectPackageItemBox::CUITabInfo* other : this->items) {
+      other->SetHighlighted(other == listItem);
+    }
+  });
+  item->SetOnPress([this](CUIListItem* listItem) {
+    this->SelectItem(listItem);
+  });
+  this->AddChild(item);
+  return item;
 }
 
 // OFFSET: 0x00A6D400
@@ -291,20 +318,7 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
     }
     this->items.resize(count);
     for (SelectPackageItemBox::CUITabInfo*& slot : this->items) {
-      SelectPackageItemBox::CUITabInfo* item = new SelectPackageItemBox::CUITabInfo();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (SelectPackageItemBox::CUITabInfo* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        this->SelectItem(listItem);
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 
