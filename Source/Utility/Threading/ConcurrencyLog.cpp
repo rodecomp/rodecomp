@@ -34,10 +34,7 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
     ++writer->lineCount;
   }
 
-  TimerLock* lock = &writer->lock;
-  if (lock->initialized != 0) {
-    EnterCriticalSection(lock);
-  }
+  ScopedTimerLock guard(&writer->lock);
 
   va_list arguments;
   va_start(arguments, format);
@@ -50,8 +47,9 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
 
   if (writer->xorKey != 0) {
     for (int index = 0; index < static_cast<int>(length); ++index) {
-      writer->xorKey += 2;
-      writer->buffer[index] ^= static_cast<char>(writer->xorKey + 0x43);
+      const int key = writer->xorKey + 2;
+      writer->xorKey = key;
+      writer->buffer[index] ^= static_cast<char>(key + 0x43);
     }
   } else {
     sub_E97C60(&writer->cipher, length, reinterpret_cast<unsigned char*>(writer->buffer), reinterpret_cast<unsigned char*>(writer->buffer));
@@ -59,10 +57,6 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
 
   DWORD written;
   WriteFile(writer->file, writer->buffer, length, &written, nullptr);
-
-  if (lock->initialized != 0) {
-    LeaveCriticalSection(lock);
-  }
   return true;
 }
 
