@@ -14,6 +14,7 @@ public:
   CThrowItemEffect();
   ~CThrowItemEffect() override;
   void Open() override;
+  void UpdateParticle(CParticle* target);
   void OnProcess() override;
   void Render() override;
   void Close() override;

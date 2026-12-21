@@ -499,6 +499,78 @@ bool CThrowItemEffect::IsAlive() {
   return !this->IsFinished();
 }
 
+// OFFSET: 0x00B7E2B0
+// FUNCTION: fn_49192
+void CThrowItemEffect::UpdateParticle(CParticle* target) {
+  if (target != nullptr && this->launchDelay <= this->frame) {
+    float& angle = target->speedParameter;
+    float& rotation = target->angle;
+    float& offsetX = target->offsetX;
+    float& offsetY = target->offsetY;
+    float& offsetZ = target->offsetZ;
+
+    if (target->columnIndex == 0) {
+      rotation = static_cast<float>(static_cast<int>(rotation + 45.0f) % 360);
+    } else {
+      this->trailAlpha -= target->columnIndex != 1 ? 25 : 150;
+      target->alpha = this->trailAlpha;
+      target->offset = this->trail;
+      rotation = this->trailRotation;
+    }
+
+    const float progress = static_cast<float>(this->frame) / static_cast<float>(this->travelFrames);
+    float height = 0.0f;
+
+    if (progress > 1.05f) {
+      target->alpha = std::ranges::max(target->alpha - 20, 0);
+    } else {
+      const float radius = angle / target->animationParameter;
+      const int index = target->phaseParameter;
+      const vector3d delta{angle * g_cosTable[index], radius * this->heightDelta, angle * g_sinTable[index]};
+      const vector3d moved{delta.x + offsetX, delta.y + offsetY, delta.z + offsetZ};
+      target->offset = moved;
+      height = g_sinTable[-static_cast<int>(progress * -180.0f)] * this->arcHeight;
+    }
+
+    this->trail = target->offset;
+    this->trailRotation = rotation;
+    this->trailAlpha = target->alpha;
+
+    if (target->alpha > 0) {
+      matrix view;
+      std::memcpy(view.values, g_identityMatrix, sizeof(view.values));
+      view.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
+      view.AppendYRotation(rotation / 180.0f * 3.141592f);
+
+      matrix scale;
+      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+      scale.SetScale(target->scale, target->scale, 1.0f);
+
+      matrix translate;
+      std::memcpy(translate.values, g_identityMatrix, sizeof(translate.values));
+      vector3d offset = target->offset;
+      offset.y -= height;
+      translate.MakeTranslate(offset.x, offset.y, offset.z);
+
+      matrix rotationMatrix;
+      rotationMatrix.Compose(scale, view);
+
+      matrix transform;
+      transform.Compose(rotationMatrix, translate);
+      target->transform = transform;
+
+      if (this->id == EF_THROW_HAPPOKUNAI && target->rowIndex == 0 && target->columnIndex == 0) {
+        CRenderObject* object = FindRenderObject(this->actor);
+
+        if (object != nullptr) {
+          float& objectAngle = object->render.angle;
+          objectAngle = static_cast<float>(static_cast<int>(objectAngle + 45.0f) % 360);
+        }
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00B7DE70
 // FUNCTION: fn_19236
 void CThrowItemEffect::OnProcess() {
