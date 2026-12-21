@@ -3,6 +3,8 @@
 // GLOBAL: gl_24850
 static std::uniform_int_distribution<int> g_scheduleIntervalDistribution(30, 300);
 
+// OFFSET: 0x004C5660
+// FUNCTION: fn_48936
 // GLOBAL: gl_24851
 std::mt19937 g_scheduleRandomEngine{std::random_device{}()};
 
