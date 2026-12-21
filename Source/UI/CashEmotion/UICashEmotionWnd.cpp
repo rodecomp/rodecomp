@@ -99,9 +99,7 @@ public:
   // INLINED
   explicit UICashEmotionPack_Search() : UICashEmotionPack() {
   }
-  // INLINED
-  ~UICashEmotionPack_Search() override {
-  }
+  ~UICashEmotionPack_Search() override;
   void Paint() override;
 
   int SetResults(const char* title, const std::vector<std::pair<int, int>>& results);
@@ -161,9 +159,7 @@ protected:
 class UICashEmotionScrollWnd : public UIScrollWnd {
 public:
   __declspec(noinline) UICashEmotionScrollWnd(int width, int height, unsigned char cached);
-  // INLINED
-  ~UICashEmotionScrollWnd() override {
-  }
+  ~UICashEmotionScrollWnd() override;
   void OnCreate(int width, int height) override;
   void UpdateScrollRange() override;
 
@@ -2086,6 +2082,16 @@ void UICashEmotionPack_Search::Paint() {
 // FUNCTION: fn_46544
 UICashEmotionPack_Search_Normal::UICashEmotionPack_Search_Normal() {
   this->m_action = new (std::nothrow) CCashEmotionAction_Play();
+}
+
+// OFFSET: 0x007C3860
+// FUNCTION: fn_49015
+UICashEmotionScrollWnd::~UICashEmotionScrollWnd() {
+}
+
+// OFFSET: 0x007C57E0
+// FUNCTION: fn_49017
+UICashEmotionPack_Search::~UICashEmotionPack_Search() {
 }
 
 // OFFSET: 0x007CB2C0
