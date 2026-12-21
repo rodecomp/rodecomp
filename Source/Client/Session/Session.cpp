@@ -2651,6 +2651,18 @@ void CSession::FlagCartItem(std::uint32_t id) {
   }
 }
 
+// OFFSET: 0x00DFBD10
+// FUNCTION: fn_48987
+BOOL CSession::IsBuyingStoreItem(int itemId) {
+  for (auto it = this->inventoryFilterIds.begin(); it != this->inventoryFilterIds.end(); ++it) {
+    if (*it == itemId) {
+      return TRUE;
+    }
+  }
+
+  return FALSE;
+}
+
 // OFFSET: 0x00DFC170
 // FUNCTION: fn_23596
 void CSession::CollectFilteredMerchantMyShopItems() {
@@ -2660,16 +2672,17 @@ void CSession::CollectFilteredMerchantMyShopItems() {
     ITEM_INFO item = this->GetInventoryItemAt(i);
     if (item.itemIndex > 0) {
       const int itemId = std::atoi(item.itemId.c_str());
-      if (std::find(this->inventoryFilterIds.begin(), this->inventoryFilterIds.end(), itemId) != this->inventoryFilterIds.end()) {
+      if (this->IsBuyingStoreItem(itemId)) {
         this->m_merchantMyShopItems.push_back(item);
       }
     }
   }
 }
 
-// INLINED
-static std::uint32_t FindListedPrice(const std::list<ITEM_INFO>& items, int itemId) {
-  for (auto it = items.begin(); it != items.end(); ++it) {
+// OFFSET: 0x00DFBD40
+// FUNCTION: fn_48988
+std::uint32_t CSession::GetMerchantMirrorItemPrice(int itemId) {
+  for (auto it = this->m_merchantMirrorItems.begin(); it != this->m_merchantMirrorItems.end(); ++it) {
     if (std::atoi(it->itemId.c_str()) == itemId) {
       return it->price;
     }
@@ -2684,7 +2697,7 @@ void CSession::RefreshMerchantMyShopItems() {
   this->CollectFilteredMerchantMyShopItems();
   for (auto it = this->m_merchantMyShopItems.begin(); it != this->m_merchantMyShopItems.end();) {
     const int itemId = std::atoi(it->itemId.c_str());
-    const std::uint32_t value = FindListedPrice(this->m_merchantMirrorItems, itemId);
+    const std::uint32_t value = this->GetMerchantMirrorItemPrice(itemId);
     if (value == 0xFFFFFFFF) {
       it = this->m_merchantMyShopItems.erase(it);
     } else {
@@ -6569,25 +6582,49 @@ constexpr void std::_Sort_unchecked<char * *, RswNameLess>(char * * _First, char
   }
 }
 
+// OFFSET: 0x00DE9750
+// FUNCTION: fn_48986
+BOOL CSession::LoadBgmFileNameTable() {
+  std::vector<char*> tokens;
+  this->m_bgmFileNames.clear();
+  this->m_bgmFileNames.reserve(512);
+  const bool result = this->m_tableLoader.LoadTokens(tokens, "mp3NameTable.txt", COMMON_OBJECT_TOKENS_HASH);
+  for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
+    this->m_bgmFileNames.push_back(std::make_pair(token[0], token[1]));
+  }
+  std::sort(this->m_bgmFileNames.begin(), this->m_bgmFileNames.end(), BgmFileNameLess());
+  return result;
+}
+
+// OFFSET: 0x00DE5B80
+// FUNCTION: fn_48985
+BOOL CSession::LoadIndoorRswTable() {
+  this->m_tableLoader.LoadTokens(this->m_indoorRswNames, "indoorRswTable.txt", COMMON_OBJECT_TOKENS_HASH);
+  std::sort(this->m_indoorRswNames.begin(), this->m_indoorRswNames.end(), RswNameLess());
+  return TRUE;
+}
+
+// OFFSET: 0x00DE4C40
+// FUNCTION: fn_48984
+BOOL CSession::LoadBuyingStoreItemList() {
+  std::vector<char*> tokens;
+  this->inventoryFilterIds.clear();
+  this->inventoryFilterIds.reserve(512);
+  const bool result = this->m_tableLoader.LoadTokens(tokens, "BuyingStoreItemList.txt", COMMON_OBJECT_TOKENS_HASH);
+  for (auto it = tokens.begin(); it != tokens.end(); ++it) {
+    this->inventoryFilterIds.push_back(std::atoi(*it));
+  }
+  return result;
+}
+
 // OFFSET: 0x00DF33B0
 // FUNCTION: fn_23506
 void CSession::LoadSessionTables() {
   CSession* session = this;
   ++g_sessionTableLoadCount;
   session->InitJobHitWaveName();
-  {
-    std::vector<char*> tokens;
-    session->m_bgmFileNames.clear();
-    session->m_bgmFileNames.reserve(512);
-    session->m_tableLoader.LoadTokens(tokens, "mp3NameTable.txt", COMMON_OBJECT_TOKENS_HASH);
-    for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
-      session->m_bgmFileNames.push_back(std::make_pair(token[0], token[1]));
-    }
-    std::sort(session->m_bgmFileNames.begin(), session->m_bgmFileNames.end(), BgmFileNameLess());
-  }
-
-  session->m_tableLoader.LoadTokens(session->m_indoorRswNames, "indoorRswTable.txt", COMMON_OBJECT_TOKENS_HASH);
-  std::sort(session->m_indoorRswNames.begin(), session->m_indoorRswNames.end(), RswNameLess());
+  session->LoadBgmFileNameTable();
+  session->LoadIndoorRswTable();
   session->LoadMapViewParameters();
   session->InitSkillEffectIds();
   ImportMessageTable();
@@ -6620,15 +6657,7 @@ void CSession::LoadSessionTables() {
     session->equippedItems[index].Reset();
   }
 
-  {
-    std::vector<char*> buyingStoreItems;
-    session->inventoryFilterIds.clear();
-    session->inventoryFilterIds.reserve(512);
-    session->m_tableLoader.LoadTokens(buyingStoreItems, "BuyingStoreItemList.txt", COMMON_OBJECT_TOKENS_HASH);
-    for (auto it = buyingStoreItems.begin(); it != buyingStoreItems.end(); ++it) {
-      session->inventoryFilterIds.push_back(std::atoi(*it));
-    }
-  }
+  session->LoadBuyingStoreItemList();
 
   session->mapPositionsScaled = 0;
   session->m_mapPosListCount = -1;

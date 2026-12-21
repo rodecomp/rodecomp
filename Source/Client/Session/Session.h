@@ -1332,6 +1332,9 @@ public:
   const std::vector<std::string>* GetMapViewParameters(const char* rswName, int* found);
   void LoadLuaDataFiles();
   BOOL LoadMapViewParameters();
+  BOOL LoadBgmFileNameTable();
+  BOOL LoadIndoorRswTable();
+  BOOL LoadBuyingStoreItemList();
   void InitCommandTables();
   void InitJobKeyNames();
   void InitResourceNameTables();
@@ -1428,7 +1431,9 @@ public:
   void FlagInventoryItem(std::uint32_t id);
   void FlagMerchantShopItem(std::uint32_t id);
   void FlagCartItem(std::uint32_t id);
+  BOOL IsBuyingStoreItem(int itemId);
   void CollectFilteredMerchantMyShopItems();
+  std::uint32_t GetMerchantMirrorItemPrice(int itemId);
   void RefreshMerchantMyShopItems();
   bool IsPartyRecommendTarget(std::uint32_t aid);
   int GetBodyStyle(int job, int style, int renderJob);
