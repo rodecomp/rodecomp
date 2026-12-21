@@ -456,29 +456,34 @@ void CMapSkyMgr::Apply(const std::string& mapName) {
 
   this->ApplyBackgroundColor(sky);
 
-  {
-    unsigned char drawStar = 0;
-    this->m_script->Call("IsDrawStar", "s>b", sky.c_str(), &drawStar);
-    if (drawStar == 1) {
-      g_weatherEffect.Play(WEATHER_EFFECT_STARS);
-    }
-  }
-
+  this->ApplyStars(sky);
   this->CreateClouds(sky);
+  this->ApplyOldClouds(sky);
+  this->ApplyBackgroundFog(sky);
+}
 
-  {
-    int oldCount = 0;
-    this->m_script->Call("GetOldCloudTypeNum", "s>d", sky.c_str(), &oldCount);
-    for (int index = 1; index <= oldCount; ++index) {
-      int info = -1;
-      this->m_script->Call("GetOldCloudInfo", "sd>d", sky.c_str(), index, &info);
-      if (info != -1) {
-        g_weatherEffect.Play(static_cast<char>(info));
-      }
+// OFFSET: 0x005B9A80
+// FUNCTION: fn_48981
+void CMapSkyMgr::ApplyOldClouds(const std::string& mapName) {
+  int oldCount = 0;
+  this->m_script->Call("GetOldCloudTypeNum", "s>d", mapName.c_str(), &oldCount);
+  for (int index = 1; index <= oldCount; ++index) {
+    int info = -1;
+    this->m_script->Call("GetOldCloudInfo", "sd>d", mapName.c_str(), index, &info);
+    if (info != -1) {
+      g_weatherEffect.Play(static_cast<char>(info));
     }
   }
+}
 
-  this->ApplyBackgroundFog(sky);
+// OFFSET: 0x005B9BF0
+// FUNCTION: fn_48982
+void CMapSkyMgr::ApplyStars(const std::string& mapName) {
+  unsigned char drawStar = 0;
+  this->m_script->Call("IsDrawStar", "s>b", mapName.c_str(), &drawStar);
+  if (drawStar == 1) {
+    g_weatherEffect.Play(WEATHER_EFFECT_STARS);
+  }
 }
 
 // GLOBAL: gl_24480

@@ -83,6 +83,8 @@ public:
   void Unused();
   void CreateClouds(const std::string& mapName);
   void Apply(const std::string& mapName);
+  void ApplyOldClouds(const std::string& mapName);
+  void ApplyStars(const std::string& mapName);
 
 private:
   /* 0004 */ LuaScript* m_script;
