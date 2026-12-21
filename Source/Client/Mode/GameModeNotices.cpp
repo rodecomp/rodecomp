@@ -7570,6 +7570,22 @@ struct EquipItemUpdatePacket {
 };
 #pragma pack(pop)
 
+// OFFSET: 0x00D5AB00
+// FUNCTION: fn_49137
+void CGameMode::CommitRefreshedItem(ITEM_INFO& item, long long location, long long position) {
+  if (0 == location) {
+    g_session.UpdateInventoryItem(item, 1);
+  } else if (location == 1) {
+    g_session.SetEquippedItem(static_cast<unsigned int>(position), item);
+  } else if (location == 2) {
+    g_session.SetCostumeItem(static_cast<unsigned int>(position), item);
+  }
+
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_ITEMCOLLECTIONWND)) {
+    window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 1, 0, 0);
+  }
+}
+
 // OFFSET: 0x00D6D850
 // FUNCTION: fn_22091
 void CGameMode::RefreshInventoryOrEquipItem(std::uint16_t itemId, unsigned char damaged, std::uint16_t refine, ItemCardSlots cards, ItemSlotOptions options) {
@@ -7635,18 +7651,7 @@ void CGameMode::RefreshInventoryOrEquipItem2(const unsigned char* data) {
   }
   item.grade = packet->grade;
 
-  const long long position = slot;
-  if (0 == lookup) {
-    g_session.UpdateInventoryItem(item, 1);
-  } else if (lookup == 1) {
-    g_session.SetEquippedItem(static_cast<unsigned int>(position), item);
-  } else if (lookup == 2) {
-    g_session.SetCostumeItem(static_cast<unsigned int>(position), item);
-  }
-
-  if (UIWindow* window = g_windowMgr.LookupWindow(WID_ITEMCOLLECTIONWND)) {
-    window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 1, 0, 0);
-  }
+  this->CommitRefreshedItem(item, lookup, slot);
 }
 
 #pragma pack(push, 1)

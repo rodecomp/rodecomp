@@ -411,6 +411,7 @@ public:
   void SpawnSkillWarningPlanes(std::uint32_t aid, std::uint16_t skillId, int level, std::int16_t x, std::int16_t y, int duration);
   void ReceiveRodexMailDeleteResult(int mailId, int result);
   void ReceiveItemReward2(const unsigned char* data);
+  void ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uint16_t value);
   void ReceiveItemReward(const unsigned char* data);
   void ReceiveWindow181Message(const unsigned char* packet);
   void ReceiveNamedResultNotice(const unsigned char* packet);
@@ -657,6 +658,7 @@ public:
   void ReceiveWhisper(const unsigned char* data);
   void RefreshInventoryOrEquipItem(std::uint16_t itemId, unsigned char damaged, std::uint16_t refine, ItemCardSlots cards, ItemSlotOptions options);
   void RefreshInventoryOrEquipItem2(const unsigned char* data);
+  void CommitRefreshedItem(ITEM_INFO& item, long long location, long long position);
   void ReceiveRankingList(const unsigned char* data);
   void ApplyStatusIcons(int level, unsigned int flags);
   void ReceiveGuildStorageLogItems(const unsigned char* data);

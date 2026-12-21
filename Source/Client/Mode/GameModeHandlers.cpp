@@ -2434,8 +2434,9 @@ void CGameMode::ReceiveAchievementResult(unsigned char result, int id) {
   }
 }
 
-// INLINED
-static void ApplyItemReward(ITEM_INFO reward, std::uint16_t value, unsigned char result) {
+// OFFSET: 0x00D5A380
+// FUNCTION: fn_49143
+void CGameMode::ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uint16_t value) {
   switch (result) {
   case MAIL_ATTACH_SUCCESS:
     g_session.AddStackedItem(reward);
@@ -2490,7 +2491,7 @@ void CGameMode::ReceiveItemReward2(const unsigned char* data) {
     item.grade = packet->grade;
   }
 
-  ApplyItemReward(item, packet->value, packet->result);
+  this->ApplyItemReward(item, packet->result, packet->value);
 }
 
 // OFFSET: 0x00D684C0
