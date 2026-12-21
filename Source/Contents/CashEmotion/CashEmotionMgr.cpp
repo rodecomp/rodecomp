@@ -830,8 +830,9 @@ bool CCashEmotionMgr::AddEmotion(int packId, int emotionId, const char* name, in
   return inserted;
 }
 
-// INLINED
-__forceinline void CCashEmotionMgr::AddSearchKey(const char* key, int packId, int emotionId) {
+// OFFSET: 0x0059BB20
+// FUNCTION: fn_48924
+__forceinline void CCashEmotionMgr::AddSearchKey(int packId, int emotionId, const char* key) {
   if (!key || std::strlen(key) == 0) {
     return;
   }
@@ -855,7 +856,7 @@ void CCashEmotionMgr::InsertEmotion(const int packId, const int emotionId, int a
   std::string name = FormatOwnedString("%s_%s", baseName, packName);
   this->AddEmotion(packId, emotionId, name.c_str(), actionIndex, frameIndex, actFile, sprFile);
 
-  this->AddSearchKey(name.c_str(), packId, emotionId);
+  this->AddSearchKey(packId, emotionId, name.c_str());
 
   if (std::strlen(baseName) > 1) {
     this->AddShortcut(baseName + 1, packId, emotionId);
@@ -1269,7 +1270,7 @@ int CCashEmotionMgr::InsertEmotionMsgListTable(lua_State* state) {
   for (int index = 5; index < count + 5; ++index) {
     std::string name = raw ? static_cast<const std::string&>(std::string(luaL_checkstring(state, index))) : FromUtf8(luaL_checkstring(state, index), g_textCodePage);
 
-    g_cashEmotionMgr->AddSearchKey(name.c_str(), packId, emotionId);
+    g_cashEmotionMgr->AddSearchKey(packId, emotionId, name.c_str());
 
     if (name.find('/') == 0) {
       name.erase(name.begin());
