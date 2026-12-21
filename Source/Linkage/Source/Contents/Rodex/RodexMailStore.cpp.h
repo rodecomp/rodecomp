@@ -1,8 +1,20 @@
 #pragma once
 
-#include "Contents/Rodex/RodexMailStore.h"
+#include <cstdint>
 #include <new>
 #include <map>
+
+struct RodexMail;
+
+template <>
+// OFFSET: 0x007FE2A0
+// FUNCTION: fn_49470
+inline std::map<std::int64_t, RodexMail, std::greater<std::int64_t>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+#include "Contents/Rodex/RodexMailStore.h"
 
 template <>
 // OFFSET: 0x007FE4A0
