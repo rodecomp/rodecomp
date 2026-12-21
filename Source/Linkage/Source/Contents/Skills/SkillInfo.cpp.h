@@ -42,6 +42,29 @@
 #include <vector>
 
 template <>
+// OFFSET: 0x005AFD60
+// FUNCTION: fn_49467
+inline std::map<int, std::function<CEfstAction*()>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
+// OFFSET: 0x005AFDC0
+// FUNCTION: fn_49468
+inline std::map<int, std::function<CSkillObjectAction*()>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
+// OFFSET: 0x005AFE20
+// FUNCTION: fn_49469
+inline std::map<int, std::function<CSkillAction*()>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+template <>
 // OFFSET: 0x0077C680
 // FUNCTION: fn_08433
 std::_Tree_val<std::_Tree_simple_types<std::pair<const int,std::function<CEfstAction * __cdecl(void)>>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,std::function<CEfstAction * __cdecl(void)>>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
