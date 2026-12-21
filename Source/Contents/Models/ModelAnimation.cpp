@@ -107,12 +107,13 @@ void LegacyScaleTrack::Sample(int, matrix& output) const {
   }
 }
 
-// INLINED
-static void Lerp(ModelRotationKey& result, float amount, const ModelRotationKey& a, const ModelRotationKey& b) {
+// OFFSET: 0x00541A50
+// FUNCTION: fn_49186
+void ModelRotationKey::Lerp(float amount, const ModelRotationKey& a, const ModelRotationKey& b) {
   const float previous = 1.0f - amount;
-  result.x = previous * a.x + amount * b.x;
-  result.y = previous * a.y + amount * b.y;
-  result.z = previous * a.z + amount * b.z;
+  this->x = previous * a.x + amount * b.x;
+  this->y = previous * a.y + amount * b.y;
+  this->z = previous * a.z + amount * b.z;
 }
 
 // OFFSET: 0x00540C60
@@ -163,7 +164,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   }
 
   ModelRotationKey result;
-  Lerp(result, amount, first, second);
+  result.Lerp(amount, first, second);
   scale.SetScale(result.x, result.y, result.z);
   output = scale;
 }
@@ -230,8 +231,9 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
   output.values[11] = position.z;
 }
 
-// INLINED
-static void Slerp(ModelRotationKey& result, float amount, ModelRotationKey& a, ModelRotationKey& b, int) {
+// OFFSET: 0x00541870
+// FUNCTION: fn_49185
+void ModelRotationKey::Slerp(float amount, ModelRotationKey& a, ModelRotationKey& b, int) {
   float dot = a.y * b.y + a.x * b.x + a.z * b.z + a.w * b.w;
 
   if (dot < 0.0f) {
@@ -264,10 +266,10 @@ static void Slerp(ModelRotationKey& result, float amount, ModelRotationKey& a, M
     secondWeight = ClientSin(amount * 3.141592f);
   }
 
-  result.x = firstWeight * a.x + secondWeight * b.x;
-  result.y = firstWeight * a.y + secondWeight * b.y;
-  result.z = firstWeight * a.z + secondWeight * b.z;
-  result.w = firstWeight * a.w + secondWeight * b.w;
+  this->x = firstWeight * a.x + secondWeight * b.x;
+  this->y = firstWeight * a.y + secondWeight * b.y;
+  this->z = firstWeight * a.z + secondWeight * b.z;
+  this->w = firstWeight * a.w + secondWeight * b.w;
 }
 
 // OFFSET: 0x005407A0
@@ -310,7 +312,7 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
     }
 
     ModelRotationKey result{0, 0, 0, 0, 1};
-    Slerp(result, amount, a, b, 0);
+    result.Slerp(amount, a, b, 0);
     rotation.MakeRotation(result);
   }
 

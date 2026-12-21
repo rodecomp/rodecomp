@@ -66,6 +66,8 @@ struct ModelRotationKey {
     return *this;
   }
 
+  void Lerp(float amount, const ModelRotationKey& a, const ModelRotationKey& b);
+  void Slerp(float amount, ModelRotationKey& a, ModelRotationKey& b, int spins);
   void Interpolate(float amount, const ModelRotationKey& first, const ModelRotationKey& second, int spins);
   /* 0000 */ int frame;
   /* 0004 */ float x;
@@ -86,6 +88,7 @@ struct ModelTextureKey {
 class CFile;
 
 struct ModelTextureChannels {
+  ~ModelTextureChannels();
   void Sample(float frame, ModelTextureTransform& output);
   void Read(CFile& file);
 

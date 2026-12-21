@@ -88,6 +88,12 @@ static_assert(sizeof(ModelFaceRecordV1) == 20);
 static_assert(sizeof(ModelFaceRecord) == 24);
 static_assert(sizeof(ModelVolumeRecordV1) == 36);
 static_assert(sizeof(ModelVolumeRecord) == 40);
+
+// OFFSET: 0x00756CF0
+// FUNCTION: fn_49187
+ModelTextureChannels::~ModelTextureChannels() {
+}
+
 // OFFSET: 0x00755630
 // FUNCTION: fn_07985
 ModelNode::ModelNode() : model(nullptr), parent(nullptr), mesh(nullptr), alpha(255) {
