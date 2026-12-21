@@ -1041,8 +1041,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           std::string confirm;
           const int price = g_session.GetPurchaseItemTotalPrice();
           if (amount > 0) {
-            const int charged = price - amount;
             const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
+            const int charged = price - amount;
             confirm = static_cast<const std::string&>(FormatOwnedString(message, charged, amount));
           } else {
             const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
