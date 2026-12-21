@@ -119,7 +119,7 @@ template __forceinline std::set<unsigned int>::_Mybase::~_Tree() noexcept;
 template __forceinline std::map<int, int>::_Mybase::~_Tree() noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Erase_head(std::allocator<std::_Tree_node<unsigned int, void*>>&) noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>&) noexcept;
-template void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
+template __declspec(noinline) void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
 template __forceinline std::set<unsigned int>::~set() noexcept;
 template __forceinline std::map<int, int>::~map() noexcept;
 template std::string fmt::format<const char*&, int&>(fmt::format_string<const char*&, int&>, const char*&, int&);
@@ -142,6 +142,21 @@ inline std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const
     this->_Mycont->_Erase_head(this->_Al);
   }
 }
+
+using EquipmentDefinitionPair = std::pair<const std::uint64_t, EquipmentPropertyDefinition*>;
+using EquipmentDefinitionGuard = std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<EquipmentDefinitionPair, void*>>,
+    std::_Tree_val<std::_Tree_simple_types<EquipmentDefinitionPair>>>;
+
+template <>
+// OFFSET: 0x006A4290
+// FUNCTION: fn_49223
+inline EquipmentDefinitionGuard::~_Tree_head_scoped_ptr() {
+  if (this->_Mycont) {
+    this->_Mycont->_Erase_head(this->_Al);
+  }
+}
+
+template EquipmentDefinitionGuard::~_Tree_head_scoped_ptr();
 template std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
 
