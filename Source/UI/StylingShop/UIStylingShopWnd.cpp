@@ -24,6 +24,22 @@
 #include <mbstring.h>
 #include "Resource/MSGSTRINGID.h"
 
+// OFFSET: 0x008238A0
+// FUNCTION: fn_49287
+UIAccessoryShowCase::~UIAccessoryShowCase() = default;
+
+// OFFSET: 0x00823900
+// FUNCTION: fn_49288
+UIBasicStylingWnd::~UIBasicStylingWnd() = default;
+
+
+// OFFSET: 0x00823A30
+// FUNCTION: fn_49290
+UIMyStyleWnd::~UIMyStyleWnd() {
+  this->SaveLikeList();
+}
+
+
 // OFFSET: 0x00823BA0
 // FUNCTION: fn_48541
 UIStylingShopButton::~UIStylingShopButton() = default;

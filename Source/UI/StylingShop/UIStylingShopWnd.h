@@ -42,6 +42,7 @@ enum StylingAccessorySlot : int {
 
 class UIDisplayCharacter : public UIWindow {
 public:
+  ~UIDisplayCharacter() override;
   UIDisplayCharacter();
   explicit UIDisplayCharacter(bool hideFavoriteButton);
   __declspec(noinline) void LoadSessionStyle();
@@ -151,6 +152,7 @@ class UIStylingShopButton;
 
 class UIStylingShopWnd : public UIFrameWnd {
 public:
+  ~UIStylingShopWnd() override;
   UIStylingShopWnd();
 
   /* 00B4 */ UIBitmapButton* m_buyButton;
@@ -199,6 +201,7 @@ class UIStaticBitmap;
 
 class UIAccessoryShowCase : public UIScrollWnd {
 public:
+  ~UIAccessoryShowCase() override;
   // OFFSET: 0x00822D70
   // FUNCTION: fn_46528
   UIAccessoryShowCase(int width, int height) : UIScrollWnd(width, height, 0), m_itemFrames() {
@@ -216,6 +219,7 @@ public:
 
 class UIBasicStylingWnd : public UIStylingshopTabParentWnd {
 public:
+  ~UIBasicStylingWnd() override;
   UIBasicStylingWnd();
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -229,6 +233,7 @@ class UISlotOfMyStyleWnd;
 
 class UIMyStyleWnd : public UIStylingshopTabParentWnd {
 public:
+  ~UIMyStyleWnd() override;
   UIMyStyleWnd();
   bool IsBuyable() const;
   void RemoveSelectedStyle();
