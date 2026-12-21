@@ -31,6 +31,7 @@ class UIBitmapEditCtrl;
 class UINavigationV4Wnd : public UIFrameWnd {
 public:
   UINavigationV4Wnd();
+  ~UINavigationV4Wnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
@@ -89,6 +90,7 @@ class UIStaticBitmap;
 class UINavigationroadiconWnd : public UIFrameWnd {
 public:
   UINavigationroadiconWnd();
+  ~UINavigationroadiconWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnUp(int x, int y) override;
@@ -101,6 +103,7 @@ public:
 class UINavigationRuideWnd : public UIFrameWnd {
 public:
   UINavigationRuideWnd();
+  ~UINavigationRuideWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;

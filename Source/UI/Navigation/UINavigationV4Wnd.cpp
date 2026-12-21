@@ -119,6 +119,27 @@ UINavigationroadiconWnd::UINavigationroadiconWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x005C2C90
+// FUNCTION: fn_49379
+UIListBox_NaviSearch::~UIListBox_NaviSearch() {
+}
+
+// OFFSET: 0x005C2CF0
+// FUNCTION: fn_49380
+UINavigationRuideWnd::~UINavigationRuideWnd() {
+  this->routeList->Clear();
+}
+
+// OFFSET: 0x005C2D60
+// FUNCTION: fn_49381
+UINavigationV4Wnd::~UINavigationV4Wnd() {
+}
+
+// OFFSET: 0x005C2DC0
+// FUNCTION: fn_49382
+UINavigationroadiconWnd::~UINavigationroadiconWnd() {
+}
+
 // OFFSET: 0x005C3340
 // FUNCTION: fn_03554
 void UIListBox_NaviSearch::Clear() {

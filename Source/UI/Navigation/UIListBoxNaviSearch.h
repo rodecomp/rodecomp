@@ -8,6 +8,7 @@
 class UIListBox_NaviSearch : public UIListBox {
 public:
   UIListBox_NaviSearch();
+  ~UIListBox_NaviSearch() override;
 
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
