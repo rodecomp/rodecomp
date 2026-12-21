@@ -172,6 +172,17 @@ void CCheckAttendanceMgr::SetEndDate(int date) {
   this->m_config1 = date;
 }
 
+// OFFSET: 0x006715E0
+// FUNCTION: fn_49003
+bool CCheckAttendanceMgr::InsertReward(int day, int item, int count) {
+  const auto result = this->m_rewards.insert(std::make_pair(day, lcReward(item, count)));
+  if (!result.second) {
+    return false;
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00671740
 // FUNCTION: fn_46714
 void CCheckAttendanceMgr::SetStartDate(int date) {
@@ -235,7 +246,7 @@ int CCheckAttendanceMgr::L_InsertCheckAttendanceReward(lua_State* state) {
     return 2;
   }
 
-  if (!g_checkAttendanceMgr->m_rewards.insert(std::make_pair(day, lcReward(item, count))).second) {
+  if (!g_checkAttendanceMgr->InsertReward(day, item, count)) {
     lua_pushboolean(state, 0);
     lua_pushstring(state, FormatOwnedString("[InsertCheckAttendanceReward] Check RewardInfo : %d [%s] %d", day, item, count).c_str());
     return 2;

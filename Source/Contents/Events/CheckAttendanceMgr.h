@@ -36,6 +36,7 @@ public:
   bool IsInAttendancePeriod(int date) const;
   void SetStartDate(int date);
   void SetEndDate(int date);
+  bool InsertReward(int day, int item, int count);
   bool Init();
   bool Load();
   bool LoadLocal(std::string suffix);
