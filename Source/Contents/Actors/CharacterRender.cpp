@@ -35,6 +35,8 @@
 #include <vector>
 #include <windows.h>
 
+constexpr float robeTopLayerThreshold = 320.0f;
+
 // GLOBAL: gl_25256
 static int g_headAnchorOffsetX;
 
@@ -68,6 +70,345 @@ CCharacterRender::CCharacterRender(int width, int renderHeight)
 // FUNCTION: fn_10101
 CCharacterRender::~CCharacterRender() = default;
 
+// OFFSET: 0x0080D7B0
+// FUNCTION: fn_10102
+bool CCharacterRender::ProjectCell(
+  int unused, int layer, float scale, const SpriteFrameCell& cell, float x, float y, const float* position, float shift, float& bottomDepth,
+  float& topDepth, const SpriteRleImage& image, SpriteQuad& quad, SpriteCellBounds& bounds, SpriteColor& color, int offsetX, int offsetY, bool flags
+) const {
+  const float depthBias = scale / g_heightScale * g_cameraScaleX;
+  const double scaleY = scale * cell.scaleY;
+  const float top = (cell.y + offsetY) * scaleY + y;
+  const float bottom = ((static_cast<short>(image.doubleHeight) + 1) * image.height + cell.y + offsetY) * scaleY + y + 1.0;
+  const double scaleX = scale * cell.scaleX;
+  float left;
+  float right;
+
+  if (cell.mirrored & 1) {
+    left = ((static_cast<short>(image.doubleWidth) + 1) * image.width + cell.x + offsetX) * scaleX + x;
+    right = (offsetX + cell.x) * scaleX + x + 1.0;
+    if (top >= g_renderer->viewport.height || bottom <= 0.0f || right >= g_renderer->viewport.width || left <= 0.0f) {
+      return false;
+    }
+  } else {
+    left = (cell.x + offsetX) * scaleX + x;
+    right = ((static_cast<short>(image.doubleWidth) + 1) * image.width + cell.x + offsetX) * scaleX + x + 1.0;
+    if (top >= g_renderer->viewport.height || bottom <= 0.0f || left >= g_renderer->viewport.width || right <= 0.0f) {
+      return false;
+    }
+  }
+
+  bottomDepth = 1.0f / ((bottom - y) * g_tangent + position[2]) + (layer + 3) * g_cameraScaleY + depthBias;
+  topDepth = 1.0f / ((top - y) * g_tangent + position[2]) + (layer + 3) * g_cameraScaleY + depthBias;
+  quad.top = top;
+  quad.left = left + shift;
+  quad.bottom = bottom;
+  quad.right = right + shift;
+  quad.bottomRhw = bottomDepth;
+  quad.topRhw = topDepth;
+  quad.angle = static_cast<float>(cell.rotation);
+  bounds.left = static_cast<int>(left);
+  bounds.top = static_cast<int>(top);
+  bounds.right = static_cast<int>(right);
+  bounds.bottom = static_cast<int>(bottom);
+  color.alpha = static_cast<std::uint8_t>(static_cast<std::uint8_t>(cell.color >> 24) * 255.0f / 255.0f);
+  color.red = static_cast<std::uint8_t>(GetRValue(cell.color) * 255.0f / 255.0f);
+  color.green = static_cast<std::uint8_t>(GetGValue(cell.color) * 255.0f / 255.0f);
+  color.blue = static_cast<std::uint8_t>(GetBValue(cell.color) * 255.0f / 255.0f);
+  quad.colorChannels = color;
+
+  return true;
+}
+
+// OFFSET: 0x0080DAA0
+// FUNCTION: fn_10103
+void CCharacterRender::OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) const {
+  switch (layer) {
+  case SPRITE_LAYER_HEAD_LOW:
+    if (g_cameraDistance < robeTopLayerThreshold) {
+      quad.bottomRhw = bottomDepth + 0.000027f;
+      quad.topRhw = topDepth + 0.000027f;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = topDepth;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_TOP:
+    if (g_cameraDistance < robeTopLayerThreshold) {
+      quad.bottomRhw = bottomDepth + 0.00004f;
+      quad.topRhw = 0.0001f + topDepth;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = 0.000045f + topDepth;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_MID: {
+    float& bottom = quad.bottomRhw;
+    float& top = quad.topRhw;
+    if (g_cameraDistance < robeTopLayerThreshold) {
+      topDepth += 0.00003f;
+      bottomDepth += 0.00003f;
+    }
+    bottom = bottomDepth;
+    top = topDepth;
+    break;
+  }
+  }
+}
+
+// OFFSET: 0x0080DF70
+// FUNCTION: fn_10105
+void CCharacterRender::RenderRobeCommands(
+  std::list<CharacterRenderDrawItem>& commands, bool drawOnTop, const void*, int& layer, const float* position, float x, float y, float scale,
+  float shift, float
+) {
+  if (this->robe <= 0 || this->isHelmRobe == 1 || (this->actionIndex >= 64 && this->actionIndex <= 71)
+      || (this->bodyBlend == -1 && this->bodyCellX == -1 && this->bodyCellY == -1)) {
+    return;
+  }
+
+  if (this->DrawOnTop() == drawOnTop) {
+    std::string sprName = g_session.GetRobeSprName(
+      this->job, this->headJob, this->appearance[0], this->robe, this->riding, this->bodyCostume
+    );
+    std::string actName = g_session.GetRobeActName(
+      this->job, this->headJob, this->appearance[0], this->robe, this->riding, this->bodyCostume
+    );
+    if (!ResourceMgr::Instance().Exists(sprName) || !ResourceMgr::Instance().Exists(actName)) {
+      return;
+    }
+
+    CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName));
+    CActRes* act = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName));
+    const ActionFrame& actionFrame = act->Frame(this->actionIndex, this->frameIndex);
+    for (int index = 0; index < actionFrame.cellCount; ++index) {
+      const SpriteFrameCell& cell = act->Frame(this->actionIndex, this->frameIndex).Cell(index);
+      if (cell.image == -1) {
+        continue;
+      }
+
+      reinterpret_cast<unsigned char*>(&const_cast<SpriteFrameCell&>(cell).color)[3] =
+        static_cast<unsigned char>(g_session.GetRobeAlpha(this->robe));
+      const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
+
+      SpriteQuad quad;
+      SpriteCellBounds bounds;
+      SpriteColor color;
+      float bottomDepth;
+      float topDepth;
+      this->ProjectCell(
+        layer, layer, scale, cell, x, y, position, shift, bottomDepth, topDepth, *image, quad, bounds, color, 0, 0,
+        !drawOnTop
+      );
+
+      const float top = topDepth;
+      const float bottom = bottomDepth;
+      if (!drawOnTop && g_modeMgr.GetGameMode()->camera->camera.pitch >= -40.0f) {
+        quad.bottomRhw = bottom - 0.0000065f;
+        quad.topRhw = top - 0.0000065f;
+      }
+      if (this->actionIndex >= 58 && this->actionIndex <= 61) {
+        quad.bottomRhw = quad.bottomRhw + 0.0000065f;
+        quad.topRhw = quad.topRhw + 0.0000065f;
+      }
+      if (drawOnTop && g_session.IsTopLayerRobe(this->robe)) {
+        if (g_cameraDistance < 320.0f) {
+          quad.bottomRhw = bottom + 0.000251f;
+          quad.topRhw = top + 0.000251f;
+        } else {
+          quad.bottomRhw = bottom + 0.00011f;
+          quad.topRhw = top + 0.00011f;
+        }
+      }
+
+      quad.image = image;
+      CharacterRenderDrawItem item;
+      item.command = this->BuildSpriteQuad(quad, sprite->palette, 1, 0.0f, 0.0f);
+      item.flags = 1;
+      commands.push_back(item);
+    }
+  }
+
+  ++layer;
+}
+
+// OFFSET: 0x0080E4D0
+// FUNCTION: fn_10107
+void CCharacterRender::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) const {
+  switch (layer) {
+  case SPRITE_LAYER_HEAD:
+    switch (this->upperHeadgear) {
+    case ACCESSORY_RABBIT_HEAD_DRESS:
+      if (g_cameraDistance < 32.0f) {
+        quad.bottomRhw = bottomDepth - 0.000008f;
+        quad.topRhw = topDepth - 0.000008f;
+      } else {
+        quad.bottomRhw = bottomDepth - 0.0000005f;
+        quad.topRhw = topDepth - 0.0000005f;
+      }
+      break;
+    default:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.000025f;
+        quad.topRhw = topDepth + 0.000025f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_TOP:
+    if (g_cameraDistance < robeTopLayerThreshold) {
+      quad.bottomRhw = bottomDepth + 0.00004f;
+      quad.topRhw = 0.0001f + topDepth;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = 0.000045f + topDepth;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_MID:
+    if (this->upperHeadgear == ACCESSORY_BELIEVERS_CAP) {
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.00035f;
+        quad.bottomRhw += bottomDepth;
+        quad.topRhw = 0.0006f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00001f;
+        quad.bottomRhw += bottomDepth;
+        quad.topRhw = 0.00015f + topDepth;
+      }
+      break;
+    }
+
+    switch (this->middleHeadgear) {
+    case ACCESSORY_LOVE_CHEEK:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.00025f + bottomDepth;
+        quad.topRhw = 0.0001f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00005f + bottomDepth;
+        quad.topRhw = 0.00005f + topDepth;
+      }
+      break;
+    case ACCESSORY_CHARLESTON_ANTENNA:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.00009f;
+        quad.topRhw = topDepth - 0.00005f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    case ACCESSORY_LITTLE_AQUARIUM:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.000027f + 0.0004f;
+        quad.topRhw = topDepth + 0.000027f + 0.0007f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00007f;
+        quad.topRhw = topDepth + 0.00017f;
+      }
+      break;
+    case ACCESSORY_C_BLACK_CAT:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.0002f;
+        quad.topRhw = topDepth + 0.0002f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00004f;
+        quad.topRhw = topDepth + 0.00006f;
+      }
+      break;
+    default:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.00003f;
+        quad.topRhw = topDepth + 0.00003f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_LOW:
+    switch (this->lowerHeadgear) {
+    case ACCESSORY_JACK_CASTLE_BAT:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00019f + bottomDepth;
+        quad.topRhw = 0.00019f + topDepth;
+      }
+      break;
+    case ACCESSORY_WORG_IN_MOUTH:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00013f + bottomDepth;
+        quad.topRhw = 0.00013f + topDepth;
+      }
+      break;
+    case ACCESSORY_FLYING_GALAPAGO:
+    case ACCESSORY_WHISTLE:
+    case ACCESSORY_C_PORING_SOAP_PIPE:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00019f + bottomDepth;
+        quad.topRhw = 0.00019f + topDepth;
+      }
+      break;
+    case ACCESSORY_SURVIVE_ORB:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.0008f;
+        quad.topRhw = topDepth + 0.0008f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00019f;
+        quad.topRhw = topDepth + 0.00019f;
+      }
+      break;
+    default:
+      if (g_cameraDistance < robeTopLayerThreshold) {
+        quad.bottomRhw = bottomDepth + 0.000027f;
+        quad.topRhw = topDepth + 0.000027f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    }
+    break;
+  default:
+    quad.bottomRhw = bottomDepth;
+    quad.topRhw = topDepth;
+    break;
+  }
+
+  bool enabled = false;
+  double nearOffset = 0.0;
+  double farOffset = 0.0;
+  g_session.m_hotkeyScript->Call("OffsetItemPos_GetUppingBottomItem", "d>bll", this->lowerHeadgear, &enabled, &nearOffset, &farOffset);
+
+  if (layer == SPRITE_LAYER_HEAD_LOW && enabled == true) {
+    if (0.0 == nearOffset) {
+      nearOffset = 0.00025;
+    }
+    if (0.0 == farOffset) {
+      farOffset = 0.0001;
+    }
+
+    if (g_cameraDistance < robeTopLayerThreshold) {
+      quad.bottomRhw = static_cast<float>(bottomDepth + nearOffset);
+      quad.topRhw = static_cast<float>(topDepth + nearOffset);
+    } else {
+      quad.bottomRhw = static_cast<float>(bottomDepth + farOffset);
+      quad.topRhw = static_cast<float>(topDepth + farOffset);
+    }
+  }
+}
+
 // OFFSET: 0x008105A0
 // FUNCTION: fn_10108
 std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char trackBounds, char* boundsUpdated) {
@@ -76,9 +417,9 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   const vector3d& worldPosition = this->position;
   vector3d position;
   position.x = worldPosition.x * view[0] + worldPosition.y * view[3] + worldPosition.z * view[6] + view[9];
-  float depthBias = 0.0f;
   position.y = worldPosition.x * view[1] + worldPosition.y * view[4] + worldPosition.z * view[7] + view[10];
   position.z = worldPosition.x * view[2] + worldPosition.y * view[5] + worldPosition.z * view[8] + view[11];
+  float depthBias = 0.0f;
 
   this->screenX = 0.0f;
   this->screenY = 0.0f;
