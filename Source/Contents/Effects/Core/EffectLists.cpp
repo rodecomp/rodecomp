@@ -90,6 +90,27 @@
 
 #include "Contents/Effects/Core/EffectAllocator.h"
 
+template <>
+// OFFSET: 0x00B1CE30
+// FUNCTION: fn_49454
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, std::vector<CEffect*>>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+// OFFSET: 0x00B1D0D0
+// FUNCTION: fn_49455
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, std::vector<CEffect*>>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // OFFSET: 0x00B25750
 // FUNCTION: fn_18783
 __declspec(noinline) CEffect* EffectLists::Find(int actor, int id) const {
