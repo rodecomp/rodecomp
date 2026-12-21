@@ -1314,6 +1314,7 @@ public:
   float GetNpcLocationRadius(int job, unsigned char riding);
   void ClearStoreSearchResults();
   int GetRidingJob(int job);
+  int GetChickenJob(int job);
   int GetJobMountType(int job);
   void InitNpcLocationRadius();
   int GetSpriteJob(int job, int costumeJob, bool spriteIndex);

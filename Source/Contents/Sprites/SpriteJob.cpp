@@ -34,6 +34,51 @@ int CSession::GetJobMountType(int job) {
   }
 }
 
+// OFFSET: 0x00E31360
+// FUNCTION: fn_48996
+int CSession::GetChickenJob(int job) {
+  switch (job) {
+  case JT_KNIGHT:
+    return JT_CHICKEN;
+  case JT_CRUSADER:
+    return JT_CHICKEN2;
+  case JT_KNIGHT_H:
+    return JT_CHICKEN_H;
+  case JT_RUNE_KNIGHT:
+    return JT_RUNE_CHICKEN;
+  case JT_RUNE_KNIGHT_H:
+    return JT_RUNE_CHICKEN_H;
+  case JT_RUNE_KNIGHT_B:
+    return JT_RUNE_CHICKEN_B;
+  case JT_DRAGON_KNIGHT:
+    return JT_DRAGON_KNIGHT_CHICKEN;
+  case JT_ROYAL_GUARD:
+    return JT_ROYAL_CHICKEN;
+  case JT_ROYAL_GUARD_H:
+    return JT_ROYAL_CHICKEN_H;
+  case JT_ROYAL_GUARD_B:
+    return JT_ROYAL_CHICKEN_B;
+  case JT_IMPERIAL_GUARD:
+    return JT_IMPERIAL_GUARD_CHICKEN;
+  case JT_RANGER:
+    return JT_WOLF_RANGER;
+  case JT_RANGER_H:
+    return JT_WOLF_RANGER_H;
+  case JT_RANGER_B:
+    return JT_WOLF_RANGER_B;
+  case JT_WINDHAWK:
+    return JT_WOLF_WINDHAWK;
+  case JT_CRUSADER_H:
+    return JT_CHICKEN2_H;
+  case JT_KNIGHT_B:
+    return JT_CHICKEN_B;
+  case JT_CRUSADER_B:
+    return JT_CHICKEN2_B;
+  }
+
+  return job;
+}
+
 // OFFSET: 0x00E2EE70
 // FUNCTION: fn_24152
 int CSession::GetSpriteJob(int job, int costumeJob, bool spriteIndex) {
@@ -94,62 +139,7 @@ int CSession::GetSpriteJob(int job, int costumeJob, bool spriteIndex) {
   if (mount == 1) {
     costumeJob = g_session.GetRidingJob(costumeJob);
   } else if (mount == 2) {
-    switch (costumeJob) {
-    case JT_KNIGHT:
-      costumeJob = JT_CHICKEN;
-      break;
-    case JT_CRUSADER:
-      costumeJob = JT_CHICKEN2;
-      break;
-    case JT_KNIGHT_H:
-      costumeJob = JT_CHICKEN_H;
-      break;
-    case JT_RUNE_KNIGHT:
-      costumeJob = JT_RUNE_CHICKEN;
-      break;
-    case JT_RUNE_KNIGHT_H:
-      costumeJob = JT_RUNE_CHICKEN_H;
-      break;
-    case JT_RUNE_KNIGHT_B:
-      costumeJob = JT_RUNE_CHICKEN_B;
-      break;
-    case JT_DRAGON_KNIGHT:
-      costumeJob = JT_DRAGON_KNIGHT_CHICKEN;
-      break;
-    case JT_ROYAL_GUARD:
-      costumeJob = JT_ROYAL_CHICKEN;
-      break;
-    case JT_ROYAL_GUARD_H:
-      costumeJob = JT_ROYAL_CHICKEN_H;
-      break;
-    case JT_ROYAL_GUARD_B:
-      costumeJob = JT_ROYAL_CHICKEN_B;
-      break;
-    case JT_IMPERIAL_GUARD:
-      costumeJob = JT_IMPERIAL_GUARD_CHICKEN;
-      break;
-    case JT_RANGER:
-      costumeJob = JT_WOLF_RANGER;
-      break;
-    case JT_RANGER_H:
-      costumeJob = JT_WOLF_RANGER_H;
-      break;
-    case JT_RANGER_B:
-      costumeJob = JT_WOLF_RANGER_B;
-      break;
-    case JT_WINDHAWK:
-      costumeJob = JT_WOLF_WINDHAWK;
-      break;
-    case JT_CRUSADER_H:
-      costumeJob = JT_CHICKEN2_H;
-      break;
-    case JT_KNIGHT_B:
-      costumeJob = JT_CHICKEN_B;
-      break;
-    case JT_CRUSADER_B:
-      costumeJob = JT_CHICKEN2_B;
-      break;
-    }
+    costumeJob = g_session.GetChickenJob(costumeJob);
   } else {
     if (job == JT_MADOGEAR || job == JT_MADOGEAR_H || job == JT_MADOGEAR_B || job == JT_MEISTER_MADOGEAR) {
       switch (costumeJob) {
