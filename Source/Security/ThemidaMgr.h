@@ -77,7 +77,8 @@ struct ThemidaKeyEncoderB {
     return static_cast<unsigned char>(mask[index] ^ mask[index + 1] ^ bytes[i]);
   }
 
-  // INLINED
+  // OFFSET: 0x0076ED60
+  // FUNCTION: fn_49779
   unsigned int DecodeBytes() const {
     unsigned int value;
     unsigned char* output = reinterpret_cast<unsigned char*>(&value);

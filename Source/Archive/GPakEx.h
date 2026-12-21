@@ -84,7 +84,8 @@ namespace GPakEx {
     unsigned int size() const {
       return this->m_words.size();
     }
-    // INLINED
+    // OFFSET: 0x0065B700
+    // FUNCTION: fn_49778
     void resize(unsigned int size) {
       this->m_words.resize(size);
     }
