@@ -207,24 +207,44 @@ CNpc::~CNpc() {
   this->CloseGaugeWindows();
 }
 
+// OFFSET: 0x00DA1F10
+// FUNCTION: fn_49275
 CBlowEffect::~CBlowEffect() = default;
 
+// OFFSET: 0x00DA1F60
+// FUNCTION: fn_49276
 CBlurPC::~CBlurPC() = default;
 
+// OFFSET: 0x00DA2090
+// FUNCTION: fn_49278
 CHalluNPC::~CHalluNPC() = default;
 
+// OFFSET: 0x00DA20E0
+// FUNCTION: fn_49280
 CHalluPC2::~CHalluPC2() = default;
 
+// OFFSET: 0x00DA2130
+// FUNCTION: fn_49279
 CHalluPC::~CHalluPC() = default;
 
+// OFFSET: 0x00DA2180
+// FUNCTION: fn_49281
 CHalluPlant::~CHalluPlant() = default;
 
+// OFFSET: 0x00DA2310
+// FUNCTION: fn_49284
 CSoundMaker::~CSoundMaker() = default;
 
+// OFFSET: 0x00DA1FB0
+// FUNCTION: fn_49277
 CCorpse::~CCorpse() = default;
 
+// OFFSET: 0x00DA21D0
+// FUNCTION: fn_49282
 CMasterChaser::~CMasterChaser() = default;
 
+// OFFSET: 0x00DA22C0
+// FUNCTION: fn_49283
 CNumEffect::~CNumEffect() = default;
 
 // OFFSET: 0x00DA3340
