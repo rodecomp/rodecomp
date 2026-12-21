@@ -29,9 +29,7 @@ __declspec(noinline) UIStaticItem_Illust::~UIStaticItem_Illust() {
 void UIStaticItem::SetItem(int itemId, bool identified) {
   this->m_item.SetItemId(itemId);
   this->m_item.identified = identified;
-  std::string path = this->m_item.ResourcePath();
-  path.insert(0, "유저인터페이스\\collection\\", 26);
-  path.append(".bmp", 4);
+  std::string path = "유저인터페이스\\collection\\" + std::string(this->m_item.ResourcePath()) + ".bmp";
   auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
   if (!bitmap) {
     bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\collection\\사과.bmp")));
