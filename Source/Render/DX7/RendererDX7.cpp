@@ -2,6 +2,11 @@
 
 #include <timeapi.h>
 
+// OFFSET: 0x005599E0
+// FUNCTION: fn_49340
+CRendererDX7::~CRendererDX7() {
+}
+
 // OFFSET: 0x0055FAA0
 // FUNCTION: fn_45908
 void CRendererDX7::ResetFrameRate() {

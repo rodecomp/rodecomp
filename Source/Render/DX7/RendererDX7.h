@@ -13,6 +13,7 @@ struct IDirect3DDevice7;
 class CRendererDX7 : public CRenderer {
 public:
   CRendererDX7();
+  ~CRendererDX7() override;
 
   /* 025C */ unsigned samples;
   /* 0260 */ unsigned time;
