@@ -183,7 +183,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       type = SPRITE_LAYER_HEAD_LOW;
     }
 
-    if (actions[type] == nullptr || sprites[type] == nullptr || type == SPRITE_LAYER_WEAPON || type == SPRITE_LAYER_WEAPON_EFFECT || type == SPRITE_LAYER_SHIELD) {
+    if ((*(actions.begin() + type)) == nullptr || (*(sprites.begin() + type)) == nullptr || type == SPRITE_LAYER_WEAPON || type == SPRITE_LAYER_WEAPON_EFFECT || type == SPRITE_LAYER_SHIELD) {
       continue;
     }
 
@@ -194,20 +194,20 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       cellIndex = GetSlotLayer(type);
     }
     const int frameIndex = this->frameIndex;
-    if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
+    if (frameIndex >= static_cast<int>((*(actions.begin() + type))->FrameCount(this->actionIndex))) {
       continue;
     }
 
-    const ActionFrame* frame = &actions[type]->Frame(this->actionIndex, frameIndex);
+    const ActionFrame* frame = &(*(actions.begin() + type))->Frame(this->actionIndex, frameIndex);
     switch (type) {
       case SPRITE_LAYER_HEAD_LOW:
       case SPRITE_LAYER_HEAD_TOP:
       case SPRITE_LAYER_HEAD_MID:
       case SPRITE_LAYER_ROBE: {
         const int headCount = actions[SPRITE_LAYER_HEAD]->FrameCount(this->actionIndex);
-        const int layerCount = actions[type]->FrameCount(this->actionIndex);
+        const int layerCount = (*(actions.begin() + type))->FrameCount(this->actionIndex);
         if (headCount > 0 && layerCount > 0 && headCount < layerCount && layerCount % headCount == 0) {
-          frame = &actions[type]->Frame(this->actionIndex, this->frameIndex * (layerCount / headCount));
+          frame = &(*(actions.begin() + type))->Frame(this->actionIndex, this->frameIndex * (layerCount / headCount));
         }
         break;
       }
@@ -220,7 +220,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     int offsetX = 0;
     int offsetY = 0;
-    const SpriteRleImage* image = sprites[type]->images[cell->imageType][cell->image];
+    const SpriteRleImage* image = (*(sprites.begin() + type))->images[cell->imageType][cell->image];
     if (g_session.IsDoramJob(this->job) == true) {
       int doramX = 0;
       int doramY = 0;
@@ -257,12 +257,12 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       case SPRITE_LAYER_ROBE: {
         const ActionFrame* layerFrame = frame;
         int syncedIndex = 0;
-        const ActionFrame* synced = g_session.GetSyncedFrame(actions[1], actions[type], this->actionIndex, this->frameIndex, 0, &syncedIndex);
+        const ActionFrame* synced = g_session.GetSyncedFrame(actions[1], (*(actions.begin() + type)), this->actionIndex, this->frameIndex, 0, &syncedIndex);
         if (synced && syncedIndex != this->frameIndex) {
           layerFrame = synced;
           cell = &synced->Cell(cellIndex);
           if (cell->image != -1) {
-            image = sprites[type]->images[cell->imageType][cell->image];
+            image = (*(sprites.begin() + type))->images[cell->imageType][cell->image];
           }
         }
 
@@ -328,7 +328,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       this->renderBounds.Include(&quad.top);
     }
 
-    CSprRes* typeSprite = sprites[type];
+    CSprRes* typeSprite = (*(sprites.begin() + type));
     const std::uint32_t* palette = typeSprite->palette;
     switch (type) {
       case SPRITE_LAYER_BODY:
