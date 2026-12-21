@@ -9,7 +9,8 @@ class BrowserClientSite;
 
 class BrowserDocumentUI final : public IDocHostUIHandler {
 public:
-  // INLINED
+  // OFFSET: 0x00AB1240
+  // FUNCTION: fn_49756
   explicit BrowserDocumentUI(BrowserClientSite* site) : unknown_0004(0), m_site(site) {
   }
   ~BrowserDocumentUI();

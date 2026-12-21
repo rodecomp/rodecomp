@@ -8,7 +8,8 @@ class BrowserClientSite;
 
 class BrowserInPlaceFrame final : public IOleInPlaceFrame {
 public:
-  // INLINED
+  // OFFSET: 0x00AB1260
+  // FUNCTION: fn_49757
   explicit BrowserInPlaceFrame(BrowserClientSite* site) : unknown_0004(0), m_site(site) {
   }
   ~BrowserInPlaceFrame();

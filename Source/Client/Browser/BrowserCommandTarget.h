@@ -9,7 +9,8 @@ class BrowserClientSite;
 
 class BrowserCommandTarget final : public IOleCommandTarget {
 public:
-  // INLINED
+  // OFFSET: 0x00AB1200
+  // FUNCTION: fn_49754
   explicit BrowserCommandTarget(BrowserClientSite* site) : unknown_0004(0), m_site(site) {
   }
   ~BrowserCommandTarget();

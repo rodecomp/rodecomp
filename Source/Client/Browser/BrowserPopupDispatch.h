@@ -8,7 +8,8 @@ class BrowserClientSite;
 
 class BrowserPopupDispatch final : public IDispatch {
 public:
-  // INLINED
+  // OFFSET: 0x00AB1220
+  // FUNCTION: fn_49755
   explicit BrowserPopupDispatch(BrowserClientSite* site) : m_dispatchState(0), m_site(site) {
   }
   ~BrowserPopupDispatch();
