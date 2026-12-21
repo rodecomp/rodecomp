@@ -24752,6 +24752,23 @@ void CGameMode::ReceiveTalkboxChatContents(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D3CAF0
+// FUNCTION: fn_49147
+void CGameMode::ReceivePetEggList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = static_cast<unsigned int>(packet->length - 4) >> 1;
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_PETEGGLISTWND);
+  window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
+  for (int i = 0; i < count; ++i) {
+    const std::int16_t *index = reinterpret_cast<const std::int16_t*>(packet + 1) + i;
+    ITEM_INFO item = g_session.LookupClientItemByIdentity(*index);
+    if (item.itemIndex) {
+      window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), item.itemIndex, 0, 0);
+    }
+  }
+  window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
+}
+
 // OFFSET: 0x00D3C390
 // FUNCTION: fn_48708
 void CGameMode::ReceivePcPurchaseItemList(const unsigned char* data) {
