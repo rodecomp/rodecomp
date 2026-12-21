@@ -16,7 +16,8 @@
 #include <cstdint>
 #include <cstring>
 
-// INLINED
+// OFFSET: 0x00E4A8F0
+// FUNCTION: fn_49285
 CGraffiSkill::~CGraffiSkill() {
   delete this->m_canvas;
 }
