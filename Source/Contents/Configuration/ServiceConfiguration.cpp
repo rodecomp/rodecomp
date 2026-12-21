@@ -141,11 +141,9 @@ void LoadEtcInfo();
 void InitializeLanguage();
 void InitializeServiceConfiguration();
 
-// OFFSET: 0x00ACFF90
-// FUNCTION: fn_17808
-void InitializeServiceStrings(char* protection) {
-  LoadEtcInfo();
-
+// OFFSET: 0x00AD0E10
+// FUNCTION: fn_49510
+void InitializeService() {
   switch (g_serviceType) {
   case ServiceKorea:
     InitializeServiceConfiguration();
@@ -177,6 +175,14 @@ void InitializeServiceStrings(char* protection) {
   }
 
   InitializeLanguage();
+}
+
+// OFFSET: 0x00ACFF90
+// FUNCTION: fn_17808
+void InitializeServiceStrings(char* protection) {
+  LoadEtcInfo();
+
+  InitializeService();
 
   if (g_serviceType == ServiceKorea || g_serviceType == ServiceIndonesia) {
     g_serviceFlag05 = true;
