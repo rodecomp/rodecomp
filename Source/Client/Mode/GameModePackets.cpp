@@ -9046,23 +9046,20 @@ struct MiniMapEffectMarkerPacket {
 };
 #pragma pack(pop)
 
-// GLOBAL: gl_25132
-std::map<int, MiniMapEffectMarker> g_miniMapEffectMarkers;
-
 // OFFSET: 0x00D244B0
 // FUNCTION: fn_21667
 __declspec(noinline) void CGameMode::AddMiniMapEffectMarker(const unsigned char* packet) {
   const MiniMapEffectMarkerPacket* marker = reinterpret_cast<const MiniMapEffectMarkerPacket*>(packet);
   const int key = marker->key;
-  auto found = g_miniMapEffectMarkers.find(key);
-  if (found != g_miniMapEffectMarkers.end()) {
+  auto found = g_session.miniMapEffectMarkers.find(key);
+  if (found != g_session.miniMapEffectMarkers.end()) {
     found->second.x = marker->x;
     found->second.y = marker->y;
     found->second.count = 0x78;
     return;
   }
 
-  g_miniMapEffectMarkers.insert({marker->key, {0x78, marker->x, marker->y}});
+  g_session.miniMapEffectMarkers.insert({marker->key, {0x78, marker->x, marker->y}});
 }
 
 struct ActorMessage32 {

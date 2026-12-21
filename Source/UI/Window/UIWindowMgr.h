@@ -796,7 +796,6 @@ struct RenderDiagnostic {
 };
 
 extern RenderDiagnostic g_renderDiagnostic;
-extern std::vector<int> g_listTitleLines;
 
 void __fastcall RefreshItemWindows(UIWindowMgr* mgr);
 

@@ -2,6 +2,7 @@
 #include "File/File.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Resource/World/WorldResource.h"
+#include "Contents/Map/MapSkyMgr.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Resource/ResourceMgr.h"
 
@@ -9,11 +10,6 @@
 #include <cstdio>
 #include <cstring>
 #include <tuple>
-
-// STATIC: 0x016FDA64
-// GLOBAL: gl_24387
-
-WorldLighting g_worldLighting{};
 
 namespace {
   struct WorldModelFileRecord {
@@ -347,9 +343,9 @@ bool C3dWorldRes::Load(const char* name) {
   }
 
   input.Close();
-  SetLightColor(g_worldLighting.ambient, this->ambient);
-  SetLightColor(g_worldLighting.diffuse, this->diffuse);
-  SetLightColor(g_worldLighting.secondaryDiffuse, this->diffuse);
+  SetLightColor(&g_weatherEffect.fog.r, this->ambient);
+  SetLightColor(&g_weatherEffect.color.r, this->diffuse);
+  SetLightColor(g_weatherEffect.targetColor, this->diffuse);
 
   return true;
 }

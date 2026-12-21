@@ -3105,7 +3105,7 @@ void UIListBoxTitle::Paint() {
   for (int index = first; index < static_cast<int>(end); ++index) {
     if (index == this->selected) {
       this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->selectionColor);
-    } else if (g_listTitleLines.end() != std::find(g_listTitleLines.begin(), g_listTitleLines.end(), this->lines[index].id)) {
+    } else if (g_session.achievementIds.end() != std::find(g_session.achievementIds.begin(), g_session.achievementIds.end(), this->lines[index].id)) {
       this->FillRegion(0, (index - first) * this->lineHeight, this->geometry.width, this->lineHeight - 1, this->titleColor);
     }
 

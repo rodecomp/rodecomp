@@ -154,13 +154,23 @@ struct SessionRecord6178Entry {
 };
 
 struct SessionRecord6178 {
-  /* 0000 */ unsigned char padding_0000 = 0;
+  /* 0000 */ unsigned char expanded = 0;
   /* 0001 */ unsigned char completed = 0;
   /* 0004 */ int id = -1;
   /* 0008 */ std::string title;
   /* 0020 */ std::vector<SessionRecord6178Entry> objectives;
 
   SessionRecord6178& operator=(const SessionRecord6178&) = default;
+
+  // OFFSET: 0x007BA340
+  // FUNCTION: fn_48595
+  ~SessionRecord6178() = default;
+};
+
+struct MiniMapEffectMarker {
+  /* 0000 */ int count;
+  /* 0004 */ int x;
+  /* 0008 */ int y;
 };
 
 struct RobeAlpha {
@@ -718,7 +728,7 @@ public:
   /* 5C18 */ std::uint32_t m_monsterInfoActorId;
   /* 5C1C */ int replayPacketMode;
   /* 5C20 */ long long m_bankBalance;
-  /* 5C28 */ std::map<int, unsigned long long> actorEffectStates;
+  /* 5C28 */ std::map<int, MiniMapEffectMarker> miniMapEffectMarkers;
   /* 5C30 */ int m_buyingStoreMode;
   /* 5C34 */ int m_buyingStoreDbNumber;
   /* 5C38 */ int m_buyingStoreNoPermission;

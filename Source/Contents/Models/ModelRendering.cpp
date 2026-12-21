@@ -203,7 +203,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   float lightColor[3];
   std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
   float ambient[3];
-  std::memcpy(ambient, g_worldLighting.ambient, sizeof(ambient));
+  std::memcpy(ambient, g_weatherEffect.fog, sizeof(ambient));
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();

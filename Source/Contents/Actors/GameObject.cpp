@@ -3704,8 +3704,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_C_MARKER:
       this->SendMsg(this, AM_DELETE_EFFECT, EF_C_MAKER_1, 0, 0, 0, 0, 0);
       if (on) {
-        auto marker = g_miniMapEffectMarkers.find(static_cast<int>(this->render.accountId));
-        if (marker == g_miniMapEffectMarkers.end() && g_effectMgr->HasAllocator(EF_C_MAKER)) {
+        auto marker = g_session.miniMapEffectMarkers.find(static_cast<int>(this->render.accountId));
+        if (marker == g_session.miniMapEffectMarkers.end() && g_effectMgr->HasAllocator(EF_C_MAKER)) {
           g_effectMgr->Spawn(this->render.accountId, EF_C_MAKER, this->placement.position, 0, -1, 0, 0);
         }
         if (g_effectMgr->HasAllocator(EF_C_MAKER_1)) {

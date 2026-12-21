@@ -322,10 +322,10 @@ void CGameMode::DrawMiniMap() {
     this->DrawMiniMapMarker(view, column, row, 5, "유저인터페이스\\map\\map_arrow.bmp", MINIMAP_MARKER_PLAYER, 0xFFFFFFFF, false);
   }
 
-  for (auto it = g_miniMapEffectMarkers.begin(); it != g_miniMapEffectMarkers.end();) {
+  for (auto it = g_session.miniMapEffectMarkers.begin(); it != g_session.miniMapEffectMarkers.end();) {
     this->DrawMiniMapMarker(view, it->second.x, it->second.y, 2, std::string(""), MINIMAP_MARKER_SQUARE, 0xFFFF0000, false);
     if (--it->second.count <= 0) {
-      it = g_miniMapEffectMarkers.erase(it);
+      it = g_session.miniMapEffectMarkers.erase(it);
     } else {
       ++it;
     }

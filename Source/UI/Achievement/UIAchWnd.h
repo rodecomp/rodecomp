@@ -284,23 +284,6 @@ public:
   __declspec(noinline) void SelectTab(int group, int sub);
 };
 
-struct AchTracingCondition {
-  /* 0000 */ std::string text;
-  /* 0018 */ unsigned char completed;
-};
-
-struct AchTracingEntry {
-  /* 0000 */ unsigned char expanded;
-  /* 0001 */ unsigned char pinned;
-  /* 0004 */ int id;
-  /* 0008 */ std::string name;
-  /* 0020 */ std::vector<AchTracingCondition> conditions;
-
-  // OFFSET: 0x007BA340
-  // FUNCTION: fn_48595
-  ~AchTracingEntry() = default;
-};
-
 struct AchTracingWndInfo;
 
 class UIAchTracingWnd : public UIFrameWnd {
@@ -317,7 +300,5 @@ public:
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 };
-
-extern std::vector<AchTracingEntry> g_achievementTracking;
 
 #endif

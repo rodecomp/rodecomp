@@ -26,9 +26,6 @@
 #include <cstring>
 #include <new>
 
-// GLOBAL: gl_25003
-std::vector<AchTracingEntry> g_achievementTracking;
-
 #pragma pack(push, 1)
 struct PACKET_CZ_REQ_ACH_REWARD {
   /* 0000 */ std::int16_t packetType;
@@ -1125,38 +1122,38 @@ void UIAchTracingWnd::Paint() {
   }
 
   for (int pass = 0; pass < 2; ++pass) {
-    for (unsigned int index = 0; index < g_achievementTracking.size(); ++index) {
+    for (unsigned int index = 0; index < g_session.trackedAchievements.size(); ++index) {
       if (pass == 0) {
-        if (g_achievementTracking[index].pinned == 1) {
+        if (g_session.trackedAchievements[index].completed == 1) {
           continue;
         }
-      } else if (g_achievementTracking[index].pinned != 1) {
+      } else if (g_session.trackedAchievements[index].completed != 1) {
         continue;
       }
 
       this->toggleButtons[index]->Enable(1);
       this->openButtons[index]->Enable(1);
-      this->toggleButtons[index]->SetLabel(FormatOwnedString("● [%s]", g_achievementTracking[index].name.c_str()));
+      this->toggleButtons[index]->SetLabel(FormatOwnedString("● [%s]", g_session.trackedAchievements[index].title.c_str()));
       this->toggleButtons[index]->ResizeToText();
       this->toggleButtons[index]->Move(10, y);
       UITextButton* toggleButton = this->toggleButtons[index];
-      toggleButton->m_value = g_achievementTracking[index].id;
+      toggleButton->m_value = g_session.trackedAchievements[index].id;
       this->openButtons[index]->Move(this->geometry.width - 20, y);
       UITextButton* openButton = this->openButtons[index];
-      openButton->m_value = g_achievementTracking[index].id;
+      openButton->m_value = g_session.trackedAchievements[index].id;
 
-      if (!g_achievementTracking[index].expanded) {
+      if (!g_session.trackedAchievements[index].expanded) {
         this->DrawTextAt(this->toggleButtons[index]->geometry.width + 16, y + 1,
-          FormatOwnedString("(+%d)", g_achievementTracking[index].conditions.size()).c_str(), 0, 0, 12, 0xFFFFFF, 1, 0
+          FormatOwnedString("(+%d)", g_session.trackedAchievements[index].objectives.size()).c_str(), 0, 0, 12, 0xFFFFFF, 1, 0
         );
         this->DrawTextAt(this->toggleButtons[index]->geometry.width + 15, y,
-          FormatOwnedString("(+%d)", g_achievementTracking[index].conditions.size()).c_str(), 0, 0, 12, 0, 1, 0
+          FormatOwnedString("(+%d)", g_session.trackedAchievements[index].objectives.size()).c_str(), 0, 0, 12, 0, 1, 0
         );
       }
 
       y += 15;
-      if (g_achievementTracking[index].expanded == 1) {
-        for (auto conditionIt = g_achievementTracking[index].conditions.begin(); conditionIt != g_achievementTracking[index].conditions.end(); ++conditionIt) {
+      if (g_session.trackedAchievements[index].expanded == 1) {
+        for (auto conditionIt = g_session.trackedAchievements[index].objectives.begin(); conditionIt != g_session.trackedAchievements[index].objectives.end(); ++conditionIt) {
           this->DrawTextAt(21, y + 1, conditionIt->text.c_str(), 0, 0, 12, 0, 0, 0);
           const std::uint32_t color = conditionIt->completed ? 0xDFF6F : 0xFFFFFF;
           this->DrawTextAt(20, y, conditionIt->text.c_str(), 0, 0, 12, color, 0, 0);
@@ -1182,10 +1179,10 @@ int UIAchTracingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
   case UM_TEXT_LBTN_UP:
     switch (argument1) {
     case ID_TOGGLE_TRACKED_ACHIEVEMENT: {
-      auto it = std::find_if(g_achievementTracking.begin(), g_achievementTracking.end(), [argument2](AchTracingEntry entry) {
+      auto it = std::find_if(g_session.trackedAchievements.begin(), g_session.trackedAchievements.end(), [argument2](SessionRecord6178 entry) {
         return argument2 == entry.id;
       });
-      if (it != g_achievementTracking.end()) {
+      if (it != g_session.trackedAchievements.end()) {
         it->expanded = !it->expanded;
         this->Invalidate();
         return 0;

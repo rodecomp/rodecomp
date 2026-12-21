@@ -1190,13 +1190,6 @@ static_assert(sizeof(CGameMode) == 0x670);
 
 void SendPacketHeader(std::uint16_t packetType);
 void SendPacketHeader2(std::uint16_t packetType);
-struct MiniMapEffectMarker {
-  /* 0000 */ int count;
-  /* 0004 */ int x;
-  /* 0008 */ int y;
-};
-
-extern std::map<int, MiniMapEffectMarker> g_miniMapEffectMarkers;
 extern char g_pendingWhisperCount;
 extern unsigned char g_gameModePacketBuffer[0x10000];
 extern std::string g_gameModeNamelessTag;

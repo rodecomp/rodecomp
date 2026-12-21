@@ -150,7 +150,7 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
 void GroundGeometry::DrawLit(const float* matrix, const int* rectangle, bool clip) {
   vector3d ambient;
   EffectPoint corners[4];
-  std::memcpy(&ambient, g_worldLighting.ambient, sizeof(ambient));
+  std::memcpy(&ambient, g_weatherEffect.fog, sizeof(ambient));
   int row = rectangle[1];
 
   while (row <= rectangle[3]) {
