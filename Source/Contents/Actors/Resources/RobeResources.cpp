@@ -55,8 +55,11 @@ std::string EquipmentResourceMgr::GetRobeResourceName(int type, int job, int sex
     }
 
     if (!ResourceMgr::Instance().Exists(path.c_str())) {
+      const char* sexSuffix = sexName.c_str();
+      const char* jobStem = jobName.c_str();
+      const char* sexDirectory = sexName.c_str();
       path.assign(FormatOwnedString(
-        "sprite\\로브\\%s\\%s\\%s_%s.%s", robeName.c_str(), sexName.c_str(), jobName.c_str(), sexName.c_str(), g_equipmentResourceExtensions[1]
+        "sprite\\로브\\%s\\%s\\%s_%s.%s", robeName.c_str(), sexDirectory, jobStem, sexSuffix, g_equipmentResourceExtensions[1]
       ));
     }
   } else {
