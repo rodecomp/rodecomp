@@ -94,6 +94,13 @@
 #include <windows.h>
 #include <timeapi.h>
 
+template <>
+// OFFSET: 0x006C0250
+// FUNCTION: fn_49460
+inline std::_Func_class<void>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+
 namespace {
 #pragma pack(push, 1)
   struct DropRecord {
