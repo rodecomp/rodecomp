@@ -3626,7 +3626,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_titleBar->Move(0, 0);
   {
     CUITitleBar* titleBar = this->m_titleBar;
-    titleBar->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x078333BB9725B7C9ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x8F1B5BFD5F6175B5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x8B3FEB5B8BD5C3C3ULL)));
+    titleBar->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x078333BB9725B7C9ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x8F1B5BFD5F6175B5ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x8B3FEB5B8BD5C3C3ULL, char)));
   }
   this->AddChild(this->m_titleBar);
 
@@ -3634,12 +3634,12 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   title->SetSize(100, 17);
   title->Move(18, 0);
   {
-    title->SetText(OBFUSCATE_TEXT("게임 설정", 0x0BEB63A5C905B3A7ULL));
+    title->SetText(OBFUSCATE_ARRAY_TEXT("게임 설정", 0x0BEB63A5C905B3A7ULL, char));
   }
   title->SetFitText(0);
   title->SetAlign(0, 6);
   {
-    title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x8B65CD61012B5931ULL)));
+    title->SetFont(std::string(OBFUSCATE_ARRAY_TEXT("Gulim", 0x8B65CD61012B5931ULL, char)));
   }
   title->SetFontHeight(12);
   title->SetBold(0);
@@ -3657,7 +3657,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   baseButton->disabled = 0;
   baseButton->Invalidate();
   {
-    baseButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xF7530137154D8FE5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x69FD1D9733D3CFC1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xF5657D1F3DE5CDC7ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x1FDB81175D1557E3ULL)));
+    baseButton->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xF7530137154D8FE5ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x69FD1D9733D3CFC1ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xF5657D1F3DE5CDC7ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x1FDB81175D1557E3ULL, char)));
   }
   this->m_titleBar->AddChild(baseButton);
 
@@ -3668,7 +3668,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   closeButton->disabled = 0;
   closeButton->Invalidate();
   {
-    closeButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xE3FB23537D2785BFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xB7A76BF9CD41F99FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x732B390D63FD47D7ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x71A509DB43792991ULL)));
+    closeButton->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xE3FB23537D2785BFULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xB7A76BF9CD41F99FULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x732B390D63FD47D7ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x71A509DB43792991ULL, char)));
   }
   this->m_titleBar->SetSecondButton(closeButton);
 
@@ -3704,13 +3704,13 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   basicButton->Invalidate();
   basicButton->SetId(0);
   {
-    std::string label(OBFUSCATE_TEXT("기본 설정", 0xDD69EDFFA18F537DULL));
+    std::string label(OBFUSCATE_ARRAY_TEXT("기본 설정", 0xDD69EDFFA18F537DULL, char));
     basicButton->SetText(label);
   }
   basicButton->SetFitText(0);
   basicButton->SetAlign(6, 6);
   {
-    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0x8BBF792B47E72173ULL));
+    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0x8BBF792B47E72173ULL, char));
     basicButton->SetFont(font);
   }
   basicButton->SetFontHeight(12);
@@ -3729,13 +3729,13 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   effectButton->Invalidate();
   effectButton->SetId(1);
   {
-    std::string label(OBFUSCATE_TEXT("이펙트 설정", 0xB3CF9BEB7963DB89ULL));
+    std::string label(OBFUSCATE_ARRAY_TEXT("이펙트 설정", 0xB3CF9BEB7963DB89ULL, char));
     effectButton->SetText(label);
   }
   effectButton->SetFitText(0);
   effectButton->SetAlign(6, 6);
   {
-    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB5D7B5AF4FEDFF57ULL));
+    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0xB5D7B5AF4FEDFF57ULL, char));
     effectButton->SetFont(font);
   }
   effectButton->SetFontHeight(12);
@@ -3754,13 +3754,13 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   controlButton->Invalidate();
   controlButton->SetId(2);
   {
-    std::string label(OBFUSCATE_TEXT("컨트롤 설정", 0x9B9D51AD3515F779ULL));
+    std::string label(OBFUSCATE_ARRAY_TEXT("컨트롤 설정", 0x9B9D51AD3515F779ULL, char));
     controlButton->SetText(label);
   }
   controlButton->SetFitText(0);
   controlButton->SetAlign(6, 6);
   {
-    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0x038535BB092533B7ULL));
+    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0x038535BB092533B7ULL, char));
     controlButton->SetFont(font);
   }
   controlButton->SetFontHeight(12);
@@ -3779,13 +3779,13 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   graphicsButton->Invalidate();
   graphicsButton->SetId(3);
   {
-    std::string label(OBFUSCATE_SOURCE_TEXT("그래픽 설정", 0xFB2BC75769E777D3ULL));
+    std::string label(OBFUSCATE_ARRAY_TEXT("그래픽 설정", 0xFB2BC75769E777D3ULL, char));
     graphicsButton->SetText(label);
   }
   graphicsButton->SetFitText(0);
   graphicsButton->SetAlign(6, 6);
   {
-    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0x91493751EF33B5FDULL));
+    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0x91493751EF33B5FDULL, char));
     graphicsButton->SetFont(font);
   }
   graphicsButton->SetFontHeight(12);
@@ -3804,13 +3804,13 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   etcButton->Invalidate();
   etcButton->SetId(4);
   {
-    std::string label(OBFUSCATE_TEXT("기타 설정", 0x6BC977B3B5993503ULL));
+    std::string label(OBFUSCATE_ARRAY_TEXT("기타 설정", 0x6BC977B3B5993503ULL, char));
     etcButton->SetText(label);
   }
   etcButton->SetFitText(0);
   etcButton->SetAlign(6, 6);
   {
-    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB5F3F779237315F3ULL));
+    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0xB5F3F779237315F3ULL, char));
     etcButton->SetFont(font);
   }
   etcButton->SetFontHeight(12);
@@ -3832,10 +3832,10 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   }
   {
     CUIImageButton* button = this->m_pageContainer;
-    std::string inactive(OBFUSCATE_TEXT("유저인터페이스\\btn_reset.bmp", 0x875FCDF1E7A1795FULL));
-    std::string pressed(OBFUSCATE_TEXT("유저인터페이스\\btn_reset_a.bmp", 0xB96B77B7255F8569ULL));
-    std::string hover(OBFUSCATE_TEXT("유저인터페이스\\btn_reset_b.bmp", 0x9BE3EF737387AD79ULL));
-    std::string normal(OBFUSCATE_TEXT("유저인터페이스\\btn_reset.bmp", 0x67DD5BAB1919D9D1ULL));
+    std::string inactive(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset.bmp", 0x875FCDF1E7A1795FULL, char));
+    std::string pressed(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset_a.bmp", 0xB96B77B7255F8569ULL, char));
+    std::string hover(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset_b.bmp", 0x9BE3EF737387AD79ULL, char));
+    std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset.bmp", 0x67DD5BAB1919D9D1ULL, char));
     button->SetImages(normal, hover, pressed, inactive);
   }
   this->AddChild(this->m_pageContainer);
@@ -3851,10 +3851,10 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   }
   {
     CUIImageButton* button = this->m_applyButton;
-    std::string inactive(OBFUSCATE_TEXT("유저인터페이스\\btn_apply.bmp", 0x11CB35636377DD07ULL));
-    std::string pressed(OBFUSCATE_TEXT("유저인터페이스\\btn_apply_a.bmp", 0x79DF094DD9616575ULL));
-    std::string hover(OBFUSCATE_TEXT("유저인터페이스\\btn_apply_b.bmp", 0x9D8F2D37BFFD61B7ULL));
-    std::string normal(OBFUSCATE_TEXT("유저인터페이스\\btn_apply.bmp", 0x072D2D872D259D5BULL));
+    std::string inactive(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply.bmp", 0x11CB35636377DD07ULL, char));
+    std::string pressed(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply_a.bmp", 0x79DF094DD9616575ULL, char));
+    std::string hover(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply_b.bmp", 0x9D8F2D37BFFD61B7ULL, char));
+    std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply.bmp", 0x072D2D872D259D5BULL, char));
     button->SetImages(normal, hover, pressed, inactive);
   }
   this->AddChild(this->m_applyButton);
@@ -3870,10 +3870,10 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   }
   {
     CUIImageButton* button = this->m_closeButton;
-    std::string inactive(OBFUSCATE_TEXT("유저인터페이스\\btn_close.bmp", 0x1F1D51274373C1FDULL));
-    std::string pressed(OBFUSCATE_TEXT("유저인터페이스\\btn_close_a.bmp", 0x3D371F5B0F7F9327ULL));
-    std::string hover(OBFUSCATE_TEXT("유저인터페이스\\btn_close_b.bmp", 0x6BF729E30729CF29ULL));
-    std::string normal(OBFUSCATE_TEXT("유저인터페이스\\btn_close.bmp", 0x4755C1355575FD37ULL));
+    std::string inactive(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close.bmp", 0x1F1D51274373C1FDULL, char));
+    std::string pressed(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close_a.bmp", 0x3D371F5B0F7F9327ULL, char));
+    std::string hover(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close_b.bmp", 0x6BF729E30729CF29ULL, char));
+    std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close.bmp", 0x4755C1355575FD37ULL, char));
     button->SetImages(normal, hover, pressed, inactive);
   }
   this->AddChild(this->m_closeButton);
