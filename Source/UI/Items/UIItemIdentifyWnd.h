@@ -26,9 +26,7 @@ public:
   /* 00EC */ ItemIdentifyWndInfo* m_placement;
 
   UIItemIdentifyWnd();
-  // INLINED
-  ~UIItemIdentifyWnd() override {
-  }
+  ~UIItemIdentifyWnd() override;
   void StoreInfo() override;
   void Paint() override;
   void OnCreate(int width, int height) override;

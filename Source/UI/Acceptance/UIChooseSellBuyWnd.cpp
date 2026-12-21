@@ -251,6 +251,10 @@ static const char bookmarkKeySuffixText[] = "\\BookMark";
 // GLOBAL: gl_24751
 const char* g_bookmarkKeySuffix = bookmarkKeySuffixText;
 
+// OFFSET: 0x008CAE00
+// FUNCTION: fn_49265
+UIItemIdentifyWnd::~UIItemIdentifyWnd() = default;
+
 // OFFSET: 0x0047F080
 // FUNCTION: fn_49188
 // GLOBAL: gl_25459

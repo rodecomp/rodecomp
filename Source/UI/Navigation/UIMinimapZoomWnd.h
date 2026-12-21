@@ -12,6 +12,7 @@ class UIBitmapButton;
 
 class UIMinimapZoomWnd : public UIFrameWnd {
 public:
+  ~UIMinimapZoomWnd() override;
   UIMinimapZoomWnd();
   bool IsTransmitMouseInput() override;
   void Paint() override;
