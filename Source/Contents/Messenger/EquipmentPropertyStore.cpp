@@ -109,15 +109,6 @@ EquipmentProperties::CEquipmentProperties* EquipmentProperties::CEquipmentProper
   return this;
 }
 
-template <>
-// OFFSET: 0x007701E0
-// FUNCTION: fn_48931
-std::_List_node_emplace_op2<std::allocator<std::_List_node<CSkillInfo, void*>>>::~_List_node_emplace_op2() {
-  if (this->_Ptr != pointer{}) {
-    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
-  }
-}
-
 // OFFSET: 0x00696020
 // FUNCTION: fn_05738
 EquipmentProperties::CEquipmentProperties::CEquipmentProperties(const CEquipmentProperties& other) = default;
