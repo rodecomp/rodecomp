@@ -1,5 +1,16 @@
 #pragma once
 
+#include <list>
+
+struct AnimatedModelNode;
+
+template <>
+// OFFSET: 0x00755EE0
+// FUNCTION: fn_49427
+inline std::list<AnimatedModelNode*>::~list() noexcept {
+  this->_Tidy();
+}
+
 #include "Client/Application/ErrorDialog.h"
 #include "File/File.h"
 #include "Render/DeviceContext/DCSurface.h"
