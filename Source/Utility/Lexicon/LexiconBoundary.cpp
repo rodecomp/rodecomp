@@ -117,7 +117,7 @@ bool LexiconBoundary::InitializeLexicon() {
 unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length, unsigned char* lengths, unsigned int capacity, unsigned int options) {
   const unsigned char* data = this->serializer->buffer;
   const unsigned char* start = text;
-  const unsigned char split = (options >> 1) & 1;
+  const bool split = (options & 2) != 0;
   if (!data) {
     this->InitializeLexicon();
     data = this->serializer->buffer;
@@ -128,15 +128,11 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
   if (!capacity || !text || !lengths) {
     return 0;
   }
-  if (!length) {
-    length = static_cast<int>(std::strlen(reinterpret_cast<const char*>(text)));
-  }
-
-  const unsigned char* end = text + length;
-  const unsigned int punctuation = (split << 10) + 0x70;
-  const unsigned int word = ((split ^ 1) << 10) + 2;
+  const unsigned char* end = text + (length ? length : static_cast<int>(std::strlen(reinterpret_cast<const char*>(text))));
   unsigned char output = 0;
   lengths[output] = 0;
+  const unsigned int punctuation = (split << 10) + 0x70;
+  const unsigned int word = ((!split) << 10) + 2;
   while (*start && start < end && output < capacity) {
     unsigned char positions[100];
     unsigned char count = 0;
