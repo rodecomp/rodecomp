@@ -272,6 +272,58 @@ CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::~CUIListBo
 }
 
 namespace EnchantUI {
+// OFFSET: 0x009F7E60
+// FUNCTION: fn_49294
+CUIEnchantItem::~CUIEnchantItem() = default;
+
+// OFFSET: 0x009F8060
+// FUNCTION: fn_49295
+CUIIngredient::~CUIIngredient() = default;
+
+// OFFSET: 0x009F80C0
+// FUNCTION: fn_49296
+CUIMainPage::~CUIMainPage() = default;
+
+// OFFSET: 0x009F8120
+// FUNCTION: fn_49297
+CUINormal::~CUINormal() = default;
+
+// OFFSET: 0x009F8190
+// FUNCTION: fn_49298
+CUINormalPerfect::~CUINormalPerfect() = default;
+
+// OFFSET: 0x009F81E0
+// FUNCTION: fn_49299
+CUINormalRandom::~CUINormalRandom() = default;
+
+// OFFSET: 0x009F8280
+// FUNCTION: fn_49300
+CUISlot0::~CUISlot0() = default;
+
+// OFFSET: 0x009F8230
+// FUNCTION: fn_49301
+CUIReset::~CUIReset() = default;
+
+// OFFSET: 0x009F82F0
+// FUNCTION: fn_49302
+CUISlot1::~CUISlot1() = default;
+
+// OFFSET: 0x009F8360
+// FUNCTION: fn_49303
+CUISlot2::~CUISlot2() = default;
+
+// OFFSET: 0x009F83D0
+// FUNCTION: fn_49304
+CUISlot3::~CUISlot3() = default;
+
+// OFFSET: 0x009F85B0
+// FUNCTION: fn_49305
+CUITargetItem::~CUITargetItem() = default;
+
+// OFFSET: 0x009F8600
+// FUNCTION: fn_49306
+CUIUpgrade::~CUIUpgrade() = default;
+
 // OFFSET: 0x009F9CE0
 // FUNCTION: fn_14816
 void CUIEnchantItem::OnCreate(int width, int height) {
