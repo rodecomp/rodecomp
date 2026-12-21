@@ -13071,13 +13071,13 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     }
     for (unsigned index = 0; index < descriptions.size(); ++index) {
       if (g_inlineCharset) {
-        std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), descriptions[index]);
+        std::sprintf(text, "%s%s", g_serverLanguage->Prefix(true), *(descriptions.begin() + index));
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), 26, 0, 0);
       } else {
         if (g_serviceType == ServiceIndonesia) {
-          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(descriptions[index]), 24, 0, 0);
+          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(*(descriptions.begin() + index)), 24, 0, 0);
         } else {
-          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(descriptions[index]), 26, 0, 0);
+          this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(*(descriptions.begin() + index)), 26, 0, 0);
         }
       }
     }
@@ -13244,7 +13244,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     }
     this->m_viewer->Clear();
     for (unsigned index = 0; index < lines.size(); ++index) {
-      this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(lines[index].c_str()), 26, 0, 0);
+      this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>((lines.begin() + index)->c_str()), 26, 0, 0);
     }
     this->Invalidate();
     g_windowMgr.Promote(this);
