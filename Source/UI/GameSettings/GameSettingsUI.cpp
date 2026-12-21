@@ -75,6 +75,70 @@ std::map<TALKTYPE, int> g_optionHotkeys = {{TT_HIDE_PLAYER_ON_OFF, 59}, {TT_HIDE
 // GLOBAL: gl_25229
 bool g_restartClient;
 
+// OFFSET: 0x00A3D610
+// FUNCTION: fn_49307
+GameSettingsUI::CUIBasicPage::~CUIBasicPage() = default;
+
+// OFFSET: 0x00A3D670
+// FUNCTION: fn_49308
+GameSettingsUI::CUIComboItem::~CUIComboItem() = default;
+
+// OFFSET: 0x00A3D720
+// FUNCTION: fn_49309
+GameSettingsUI::CUIGraphicsPage::~CUIGraphicsPage() = default;
+
+// OFFSET: 0x00A3D7D0
+// FUNCTION: fn_49310
+GameSettingsUI::CUIGroupEmblem::~CUIGroupEmblem() = default;
+
+// OFFSET: 0x00A3D830
+// FUNCTION: fn_49311
+GameSettingsUI::CUIGroupFullscreen::~CUIGroupFullscreen() = default;
+
+// OFFSET: 0x00A3D890
+// FUNCTION: fn_49312
+GameSettingsUI::CUIGroupGraphics::~CUIGroupGraphics() = default;
+
+// OFFSET: 0x00A3D970
+// FUNCTION: fn_49313
+GameSettingsUI::CUIGroupGraphicsAPI::~CUIGroupGraphicsAPI() = default;
+
+// OFFSET: 0x00A3D9D0
+// FUNCTION: fn_49314
+GameSettingsUI::CUIGroupLogInOut::~CUIGroupLogInOut() = default;
+
+// OFFSET: 0x00A3DA30
+// FUNCTION: fn_49315
+GameSettingsUI::CUIGroupProcessPriority::~CUIGroupProcessPriority() = default;
+
+// OFFSET: 0x00A3DA90
+// FUNCTION: fn_49316
+GameSettingsUI::CUIGroupRodexSpam::~CUIGroupRodexSpam() = default;
+
+// OFFSET: 0x00A3DAF0
+// FUNCTION: fn_49317
+GameSettingsUI::CUIGroupSkin::~CUIGroupSkin() = default;
+
+// OFFSET: 0x00A3DB50
+// FUNCTION: fn_49318
+GameSettingsUI::CUIGroupSound::~CUIGroupSound() = default;
+
+// OFFSET: 0x00A3DC10
+// FUNCTION: fn_49319
+GameSettingsUI::CUIGroupTextureDetailLevel::~CUIGroupTextureDetailLevel() = default;
+
+// OFFSET: 0x00A3DC70
+// FUNCTION: fn_49321
+GameSettingsUI::CUIGroupTrilinear::~CUIGroupTrilinear() = default;
+
+// OFFSET: 0x00A3DCD0
+// FUNCTION: fn_49320
+GameSettingsUI::CUIListPage::~CUIListPage() = default;
+
+// OFFSET: 0x00A3DD30
+// FUNCTION: fn_49322
+GameSettingsUI::CUIOptionItem::~CUIOptionItem() = default;
+
 // OFFSET: 0x00A2C3C0
 // FUNCTION: fn_15400
 void GameSettingsUI::CUIGroupSkin::OnCreate(int width, int height) {

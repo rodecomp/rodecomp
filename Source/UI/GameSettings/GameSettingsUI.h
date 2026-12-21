@@ -81,6 +81,7 @@ public:
 
 class CUIGroupEmblem : public CUIGroup {
 public:
+  ~CUIGroupEmblem() override;
   __declspec(noinline) CUIGroupEmblem();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -97,6 +98,7 @@ public:
 
 class CUIGroupFullscreen : public CUIGroup {
 public:
+  ~CUIGroupFullscreen() override;
   __declspec(noinline) CUIGroupFullscreen();
   bool IsModified();
   void OnCreate(int width, int height) override;
@@ -111,6 +113,7 @@ public:
 
 class CUIGroupGraphics : public CUIGroup {
 public:
+  ~CUIGroupGraphics() override;
   __declspec(noinline) CUIGroupGraphics();
   bool IsModified();
   void OnCreate(int width, int height) override;
@@ -135,6 +138,7 @@ public:
 
 class CUIGroupGraphicsAPI : public CUIGroup {
 public:
+  ~CUIGroupGraphicsAPI() override;
   __declspec(noinline) CUIGroupGraphicsAPI();
   bool IsModified();
   void OnCreate(int width, int height) override;
@@ -152,6 +156,7 @@ public:
 
 class CUIGroupLogInOut : public CUIGroup {
 public:
+  ~CUIGroupLogInOut() override;
   __declspec(noinline) CUIGroupLogInOut();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -168,6 +173,7 @@ public:
 
 class CUIGroupProcessPriority : public CUIGroup {
 public:
+  ~CUIGroupProcessPriority() override;
   __declspec(noinline) CUIGroupProcessPriority();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -185,6 +191,7 @@ public:
 
 class CUIGroupRodexSpam : public CUIGroup {
 public:
+  ~CUIGroupRodexSpam() override;
   __declspec(noinline) CUIGroupRodexSpam();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -200,6 +207,7 @@ public:
 
 class CUIGroupSkin : public CUIGroup {
 public:
+  ~CUIGroupSkin() override;
   __declspec(noinline) CUIGroupSkin();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -213,6 +221,7 @@ public:
 
 class CUIGroupSound : public CUIGroup {
 public:
+  ~CUIGroupSound() override;
   __declspec(noinline) CUIGroupSound();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -251,6 +260,7 @@ public:
 
 class CUIGroupTextureDetailLevel : public CUIGroup {
 public:
+  ~CUIGroupTextureDetailLevel() override;
   __declspec(noinline) CUIGroupTextureDetailLevel();
   bool IsModified();
   void OnCreate(int width, int height) override;
@@ -263,6 +273,7 @@ public:
 
 class CUIGroupTrilinear : public CUIGroup {
 public:
+  ~CUIGroupTrilinear() override;
   __declspec(noinline) CUIGroupTrilinear();
   bool IsModified();
   void OnCreate(int width, int height) override;
@@ -289,6 +300,7 @@ public:
 
 class CUIBasicPage : public CUIPage {
 public:
+  ~CUIBasicPage() override;
   __declspec(noinline) CUIBasicPage();
   void OnCreate(int width, int height) override;
 
@@ -302,6 +314,7 @@ public:
 
 class CUIGraphicsPage : public CUIPage {
 public:
+  ~CUIGraphicsPage() override;
   __declspec(noinline) CUIGraphicsPage();
   bool HasPendingChanges();
   void OnCreate(int width, int height) override;
@@ -320,6 +333,7 @@ public:
 
 class CUIListPage : public CUIControl {
 public:
+  ~CUIListPage() override;
   __declspec(noinline) CUIListPage();
   void OnCreate(int width, int height) final;
   void OnInit() final;
@@ -337,6 +351,7 @@ public:
 
 class CUIComboItem : public CUIListItem {
 public:
+  ~CUIComboItem() override;
   CUIComboItem();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -346,6 +361,7 @@ public:
 
 class CUIOptionItem : public CUIListItem {
 public:
+  ~CUIOptionItem() override;
   CUIOptionItem();
   void OnCreate(int width, int height) override;
   void OnInit() override;
