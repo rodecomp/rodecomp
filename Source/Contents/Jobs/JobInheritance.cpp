@@ -3261,10 +3261,8 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
       static_cast<CAMachineEffect*>(machine)->PlayAttack();
     }
     CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-    g_soundMgr->PlayWave(
-      "effect\\MT_A_MACHINE.wav", target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z,
-      250, 40, 1.0f, 0
-    );
+    const vector3d position = {target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z};
+    g_soundMgr->PlayWave("effect\\MT_A_MACHINE.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
     break;
   }
   case SU_SVG_SPIRIT:
