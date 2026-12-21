@@ -113,6 +113,8 @@
 #include "Utility/Math/ClientAngles.h"
 #include "Contents/Camera/Camera.h"
 
+// OFFSET: 0x004CCFF0
+// FUNCTION: fn_49190
 // GLOBAL: gl_25441
 static const std::string g_whisperItemLinkTag = "<ITEML>";
 
