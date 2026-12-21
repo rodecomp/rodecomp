@@ -97,6 +97,7 @@ public:
 
 class UIChangeMaterialWnd_List : public UIFrameWnd {
 public:
+  ~UIChangeMaterialWnd_List() override;
   UIChangeMaterialWnd_List();
 
   void Paint() override;

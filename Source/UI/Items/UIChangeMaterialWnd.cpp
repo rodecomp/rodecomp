@@ -56,6 +56,10 @@ struct ChangeMaterialPacketItem {
 static_assert(sizeof(ChangeMaterialPacket) == 0xC);
 static_assert(sizeof(ChangeMaterialPacketItem) == 4);
 
+// OFFSET: 0x005E09B0
+// FUNCTION: fn_49342
+UIChangeMaterialWnd_List::~UIChangeMaterialWnd_List() = default;
+
 // OFFSET: 0x005E08D0
 // FUNCTION: fn_48926
 __declspec(noinline) UIChangeMaterialWnd::~UIChangeMaterialWnd() {
