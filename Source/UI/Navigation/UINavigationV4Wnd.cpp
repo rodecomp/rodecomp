@@ -289,31 +289,7 @@ void UINavigationV4Wnd::StoreInfo() {
 // OFFSET: 0x005C7140
 // FUNCTION: fn_03597
 void UINavigationroadiconWnd::OnLBtnUp(int x, int y) {
-  int slot = 0;
-  if (y >= 25 && y <= 55) {
-    if (x >= 11 && x <= 41) {
-      slot = 1;
-    } else if (x >= 47 && x <= 77) {
-      slot = 2;
-    } else if (x >= 83 && x <= 113) {
-      slot = 3;
-    } else if (x >= 119 && x <= 149) {
-      slot = 4;
-    }
-  }
-
-  if (slot == 0 && y >= 63 && y <= 91) {
-    if (x >= 11 && x <= 41) {
-      slot = 5;
-    } else if (x >= 47 && x <= 77) {
-      slot = 6;
-    } else if (x >= 83 && x <= 113) {
-      slot = 7;
-    } else if (x >= 119 && x <= 149) {
-      slot = 8;
-    }
-  }
-
+  const int slot = this->SlotAt(x, y);
   if (slot >= 1 && slot <= 8) {
     if (g_windowMgr.navigationWnd) {
       g_windowMgr.navigationWnd->SendMsg(nullptr, UM_SETCURITEM, slot, 0, 0, 0);
@@ -325,6 +301,42 @@ void UINavigationroadiconWnd::OnLBtnUp(int x, int y) {
 
   this->Invalidate();
   UIFrameWnd::OnLBtnUp(x, y);
+}
+
+// OFFSET: 0x005C3270
+// FUNCTION: fn_49012
+int UINavigationroadiconWnd::SlotAt(int x, int y) {
+  if (y >= 25 && y <= 55) {
+    if (x >= 11 && x <= 41) {
+      return 1;
+    }
+    if (x >= 47 && x <= 77) {
+      return 2;
+    }
+    if (x >= 83 && x <= 113) {
+      return 3;
+    }
+    if (x >= 119 && x <= 149) {
+      return 4;
+    }
+  }
+
+  if (y >= 63 && y <= 91) {
+    if (x >= 11 && x <= 41) {
+      return 5;
+    }
+    if (x >= 47 && x <= 77) {
+      return 6;
+    }
+    if (x >= 83 && x <= 113) {
+      return 7;
+    }
+    if (x >= 119 && x <= 149) {
+      return 8;
+    }
+  }
+
+  return -1;
 }
 
 // OFFSET: 0x005C6CC0
