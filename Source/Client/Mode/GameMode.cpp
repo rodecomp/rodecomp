@@ -7517,13 +7517,9 @@ void CGameMode::OpenWordDisplay(CGameActor* actor) {
   actor->actorTitleWindow = window;
 }
 
-// OFFSET: 0x00CFF070
-// FUNCTION: fn_21435
-void CGameMode::ShowNoticeBalloon(const std::vector<std::string>* lines) {
-  if (!lines || lines->empty()) {
-    return;
-  }
-
+// OFFSET: 0x00CF0250
+// FUNCTION: fn_49238
+__forceinline UIBroadcastBalloon* CGameMode::EnsureNoticeBalloon() {
   if (!this->noticeBalloon) {
     this->noticeBalloon = new UIBroadcastBalloon();
     this->noticeBalloon->SetSize(g_renderer->viewport.width, 50);
@@ -7531,7 +7527,17 @@ void CGameMode::ShowNoticeBalloon(const std::vector<std::string>* lines) {
     g_windowMgr.AddRenderedFront(this->noticeBalloon);
   }
 
-  UIBroadcastBalloon* balloon = this->noticeBalloon;
+  return this->noticeBalloon;
+}
+
+// OFFSET: 0x00CFF070
+// FUNCTION: fn_21435
+void CGameMode::ShowNoticeBalloon(const std::vector<std::string>* lines) {
+  if (!lines || lines->empty()) {
+    return;
+  }
+
+  UIBroadcastBalloon* balloon = this->EnsureNoticeBalloon();
   if (!balloon) {
     return;
   }

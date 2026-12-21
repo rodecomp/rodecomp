@@ -538,6 +538,7 @@ public:
   void ClearGroundAlphaCheck();
   void SetDragIds(int source, int id);
   void EnsureNameBalloon(UINameBalloonText*& balloon);
+  UIBroadcastBalloon* EnsureNoticeBalloon();
   void ShowNoticeBalloon(const std::vector<std::string>* lines);
   void UpdateBalloons();
   void ChangeZoneServer(std::string mapName, int x, int y, int ip, int port, std::string host);
