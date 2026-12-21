@@ -306,8 +306,8 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
   emit:
     bool newSegment = start <= text;
     if (!newSegment) {
-      const unsigned char current = *start;
-      const unsigned char previous = start[-1];
+      const unsigned int current = *start;
+      const unsigned int previous = start[-1];
       if (this->Matches(previous, current, static_cast<unsigned char>(options))) {
         if (output && !lengths[output]) {
           lengths[output - 1] += run;
