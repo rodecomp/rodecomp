@@ -219,6 +219,8 @@ bool Block::Insert(size_t index, const char* block)
    }
 }
 
+// OFFSET: 0x00C8F990
+// FUNCTION: fn_49858
 bool Block::Erase(size_t index)
 // PURPOSE: Erase a block of data in the opened file at the index position.
 // EXPLAIN: index is from [0..].
@@ -957,6 +959,8 @@ int CompoundFile::WriteFile(const wchar_t* path, const vector<char>& data, size_
 }
 
 /*************ANSI char compound file, directory and file functions******************/
+// OFFSET: 0x00C8DB10
+// FUNCTION: fn_49857
 bool CompoundFile::Create(const char* filename)
 {
    size_t filenameLength = strlen(filename);
@@ -968,6 +972,8 @@ bool CompoundFile::Create(const char* filename)
    return ret;
 }
 
+// OFFSET: 0x00C929B0
+// FUNCTION: fn_49856
 bool CompoundFile::Open(const char* filename, ios_base::openmode mode)
 {
    size_t filenameLength = strlen(filename);
@@ -1001,6 +1007,8 @@ int CompoundFile::MakeDirectory(const char* path)
    return ret;
 }
 
+// OFFSET: 0x00C92FC0
+// FUNCTION: fn_49855
 int CompoundFile::PresentWorkingDirectory(char* path)
 {
    size_t pathLength = strlen(path);
@@ -1104,6 +1112,8 @@ int CompoundFile::ReadFile(const char* path, vector<char>& data)
    delete[] wpath;
    return ret;
 }
+// OFFSET: 0x00C9F410
+// FUNCTION: fn_49854
 int CompoundFile::WriteFile(const char* path, char* data, size_t size)
 {
    size_t pathLength = strlen(path);
@@ -4945,6 +4955,8 @@ BasicExcelWorksheet* BasicExcel::GetWorksheet(size_t sheetIndex)
 
 // Get a pointer to an Excel worksheet that has given ANSI name.
 // Returns 0 if there is no Excel worksheet with the given name.
+// OFFSET: 0x00C90F00
+// FUNCTION: fn_49853
 BasicExcelWorksheet* BasicExcel::GetWorksheet(const char* name)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -4958,6 +4970,8 @@ BasicExcelWorksheet* BasicExcel::GetWorksheet(const char* name)
 
 // Get a pointer to an Excel worksheet that has given Unicode name.
 // Returns 0 if there is no Excel worksheet with the given name.
+// OFFSET: 0x00C90FB0
+// FUNCTION: fn_49852
 BasicExcelWorksheet* BasicExcel::GetWorksheet(const wchar_t* name)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -5092,6 +5106,8 @@ bool BasicExcel::DeleteWorksheet(size_t sheetIndex)
 
 // Delete an Excel worksheet that has given ANSI name.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C8F470
+// FUNCTION: fn_49851
 bool BasicExcel::DeleteWorksheet(const char* name)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -5105,6 +5121,8 @@ bool BasicExcel::DeleteWorksheet(const char* name)
 
 // Delete an Excel worksheet that has given Unicode name.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C8F510
+// FUNCTION: fn_49850
 bool BasicExcel::DeleteWorksheet(const wchar_t* name)
 {
    size_t maxWorksheets = worksheets_.size();
@@ -5147,6 +5165,8 @@ wchar_t* BasicExcel::GetUnicodeSheetName(size_t sheetIndex)
 // Get the worksheet name at the given index.
 // Index starts from 0.
 // Returns false if name is in Unicode format.
+// OFFSET: 0x00C90BE0
+// FUNCTION: fn_49849
 bool BasicExcel::GetSheetName(size_t sheetIndex, char* name)
 {
    if (!(workbook_.boundSheets_[sheetIndex].name_.unicode_ & 1))
@@ -5160,6 +5180,8 @@ bool BasicExcel::GetSheetName(size_t sheetIndex, char* name)
 // Get the worksheet name at the given index.
 // Index starts from 0.
 // Returns false if name is in Ansi format.
+// OFFSET: 0x00C90C20
+// FUNCTION: fn_49848
 bool BasicExcel::GetSheetName(size_t sheetIndex, wchar_t* name)
 {
    if (workbook_.boundSheets_[sheetIndex].name_.unicode_ & 1)
@@ -5173,6 +5195,8 @@ bool BasicExcel::GetSheetName(size_t sheetIndex, wchar_t* name)
 // Rename an Excel worksheet at the given index to the given ANSI name.
 // Index starts from 0.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C983D0
+// FUNCTION: fn_49847
 bool BasicExcel::RenameWorksheet(size_t sheetIndex, const char* to)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -5192,6 +5216,8 @@ bool BasicExcel::RenameWorksheet(size_t sheetIndex, const char* to)
 // Rename an Excel worksheet at the given index to the given Unicode name.
 // Index starts from 0.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C98490
+// FUNCTION: fn_49846
 bool BasicExcel::RenameWorksheet(size_t sheetIndex, const wchar_t* to)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -5210,6 +5236,8 @@ bool BasicExcel::RenameWorksheet(size_t sheetIndex, const wchar_t* to)
 
 // Rename an Excel worksheet that has given ANSI name to another ANSI name.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C98560
+// FUNCTION: fn_49845
 bool BasicExcel::RenameWorksheet(const char* from, const char* to)
 {
    size_t maxWorksheets = yesheets_.size();
@@ -5232,6 +5260,8 @@ bool BasicExcel::RenameWorksheet(const char* from, const char* to)
 
 // Rename an Excel worksheet that has given Unicode name to another Unicode name.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C98660
+// FUNCTION: fn_49844
 bool BasicExcel::RenameWorksheet(const wchar_t* from, const wchar_t* to)
 {
    size_t maxWorksheets = worksheets_.size();
@@ -5822,6 +5852,8 @@ wchar_t* BasicExcelWorksheet::GetUnicodeSheetName()
 
 // Get the current worksheet name.
 // Returns false if name is in Unicode format.
+// OFFSET: 0x00C90C60
+// FUNCTION: fn_49843
 bool BasicExcelWorksheet::GetSheetName(char* name)
 {
    if (!(excel_->workbook_.boundSheets_[sheetIndex_].name_.unicode_ & 1))
@@ -5834,6 +5866,8 @@ bool BasicExcelWorksheet::GetSheetName(char* name)
 
 // Get the current worksheet name.
 // Returns false if name is in Ansi format.
+// OFFSET: 0x00C90CA0
+// FUNCTION: fn_49842
 bool BasicExcelWorksheet::GetSheetName(wchar_t* name)
 {
    if (excel_->workbook_.boundSheets_[sheetIndex_].name_.unicode_ & 1)
@@ -5846,6 +5880,8 @@ bool BasicExcelWorksheet::GetSheetName(wchar_t* name)
 
 // Rename current Excel worksheet to another ANSI name.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C98230
+// FUNCTION: fn_49841
 bool BasicExcelWorksheet::Rename(const char* to)
 {
    size_t maxWorksheets = excel_->workbook_.boundSheets_.size();
@@ -5861,6 +5897,8 @@ bool BasicExcelWorksheet::Rename(const char* to)
 
 // Rename current Excel worksheet to another Unicode name.
 // Returns true if successful, false if otherwise.
+// OFFSET: 0x00C98300
+// FUNCTION: fn_49840
 bool BasicExcelWorksheet::Rename(const wchar_t* to)
 {
    size_t maxWorksheets = excel_->workbook_.boundSheets_.size();
@@ -6124,6 +6162,8 @@ bool BasicExcelCell::Get(int& val) const
 
 // Get a double value.
 // Returns false if cell does not contain a double or an integer.
+// OFFSET: 0x00C90820
+// FUNCTION: fn_49839
 bool BasicExcelCell::Get(double& val) const
 {
    if (type_ == DOUBLE)
@@ -6141,6 +6181,8 @@ bool BasicExcelCell::Get(double& val) const
 
 // Get an ANSI string.
 // Returns false if cell does not contain an ANSI string.
+// OFFSET: 0x00C90860
+// FUNCTION: fn_49838
 bool BasicExcelCell::Get(char* str) const
 {
    if (type_ == STRING)
@@ -6154,6 +6196,8 @@ bool BasicExcelCell::Get(char* str) const
 
 // Get an Unicode string.
 // Returns false if cell does not contain an Unicode string.
+// OFFSET: 0x00C908A0
+// FUNCTION: fn_49837
 bool BasicExcelCell::Get(wchar_t* str) const
 {
    if (type_ == WSTRING)
