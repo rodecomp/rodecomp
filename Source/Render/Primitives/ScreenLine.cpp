@@ -98,8 +98,8 @@ void UIRoMapWnd::DrawDashedArrow(
 
   if (progress < g_projectionDepthNumerator) {
     const float size = static_cast<float>(headSize);
-    const ScreenPoint tipBase = {(side.x * 0.5f + next.x) - static_cast<float>(thickness) * direction.x,
-                                 (side.y * 0.5f + next.y) - static_cast<float>(thickness) * direction.y};
+    const ScreenPoint center = side * 0.5f + next;
+    const ScreenPoint tipBase = {center.x - static_cast<float>(thickness) * direction.x, center.y - static_cast<float>(thickness) * direction.y};
     const ScreenPoint reach = {size * direction.x * 2.0f, size * direction.y * 2.0f};
     const ScreenPoint p1 = {tipBase.x + size * normal.x, tipBase.y + size * normal.y};
     const ScreenPoint p3 = p1 + reach;
