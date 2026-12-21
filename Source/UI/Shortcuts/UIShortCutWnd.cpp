@@ -86,12 +86,6 @@ struct MemorialDungeonCommandPacket {
 #pragma pack(pop)
 }
 
-// GLOBAL: gl_24888
-static bool g_subChatMiniFirstCollapsed;
-
-// GLOBAL: gl_24889
-static bool g_subChatMiniSecondCollapsed;
-
 // OFFSET: 0x009122B0
 // FUNCTION: fn_12528
 UIShortCutWnd::UIShortCutWnd()
@@ -980,9 +974,9 @@ void UIWindowCallBtnWnd::Paint() {
 // OFFSET: 0x00930550
 // FUNCTION: fn_12683
 void UISubChatMiniWnd::Paint() {
-  const char* firstName = g_subChatMiniFirstCollapsed ? "유저인터페이스\\basic_interface\\st_a.tga" : "유저인터페이스\\basic_interface\\st_b.tga";
+  const char* firstName = g_windowMgr.onStSubChat ? "유저인터페이스\\basic_interface\\st_a.tga" : "유저인터페이스\\basic_interface\\st_b.tga";
   auto* first = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(firstName)));
-  const char* secondName = g_subChatMiniSecondCollapsed ? "유저인터페이스\\basic_interface\\bt_a.tga" : "유저인터페이스\\basic_interface\\bt_b.tga";
+  const char* secondName = g_windowMgr.battleSubChatEnabled ? "유저인터페이스\\basic_interface\\bt_a.tga" : "유저인터페이스\\basic_interface\\bt_b.tga";
   auto* second = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(secondName)));
   this->DrawBitmap(0, 0, first, false);
   this->DrawBitmap(this->m_rowHeight, 0, second, false);
@@ -992,9 +986,9 @@ void UISubChatMiniWnd::Paint() {
 // FUNCTION: fn_12701
 void UISubChatMiniWnd::OnLBtnDown(int x, int) {
   if (x > 0 && x <= this->m_rowHeight) {
-    g_subChatMiniFirstCollapsed = !g_subChatMiniFirstCollapsed;
+    g_windowMgr.onStSubChat = !g_windowMgr.onStSubChat;
   } else {
-    g_subChatMiniSecondCollapsed = !g_subChatMiniSecondCollapsed;
+    g_windowMgr.battleSubChatEnabled = !g_windowMgr.battleSubChatEnabled;
   }
   this->SendMsg(this, UM_COMMAND, ID_APPLY, 0, 0, 0);
   this->Invalidate();
