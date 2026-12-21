@@ -22,6 +22,14 @@ extern "C" {
 template std::map<int, std::map<int, SelectPackageTab>>::_Mybase::~_Tree() noexcept;
 
 template <>
+// OFFSET: 0x0061E410
+// FUNCTION: fn_49424
+std::map<int, std::map<int, SelectPackageTab>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+template <>
 // OFFSET: 0x0061E8B0
 // FUNCTION: fn_04441
 inline SelectPackageTab & std::map<int,SelectPackageTab,std::less<int>,std::allocator<std::pair<int const ,SelectPackageTab> > >::operator[](int const & _Keyval) {
