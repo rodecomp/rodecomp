@@ -182,8 +182,8 @@ public:
   void InsertGradeType(int gradeId, int index, int value);
   void InsertGradeFailType(int gradeId, int index, int value);
   void InsertItemList(int listId, int itemId, int count);
-  void InsertRuneDescription(int tagId, int runeSetId, int index, std::string description);
-  void InsertRuneGrade(int tagId, int runeSetId, int grade, int count);
+  void InsertRuneDescription(int tagId, std::int64_t runeSetId, int index, std::string description);
+  void InsertRuneGrade(int tagId, std::int64_t runeSetId, int grade, int count);
   void InsertRuneSlot(int tagId, std::int64_t runeSetId, int runeId);
   void SetRuneName(int tagId, int type, std::int64_t runeId, const std::string& name);
   void SetRuneUpGrade(int tagId, std::int64_t runeSetId, int gradeType, int gradeFailType);

@@ -926,8 +926,9 @@ inline void CRuneSystemMgr::InsertItemList(int listId, int itemId, int count) {
   this->m_itemLists[listId].emplace_back(itemId, count);
 }
 
-// INLINED
-inline void CRuneSystemMgr::InsertRuneDescription(int tagId, int runeSetId, int index, std::string description) {
+// OFFSET: 0x007662C0
+// FUNCTION: fn_49255
+void CRuneSystemMgr::InsertRuneDescription(int tagId, std::int64_t runeSetId, int index, std::string description) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet) {
     if (index >= 0 && index <= 5) {
@@ -938,8 +939,9 @@ inline void CRuneSystemMgr::InsertRuneDescription(int tagId, int runeSetId, int 
   }
 }
 
-// INLINED
-inline void CRuneSystemMgr::InsertRuneGrade(int tagId, int runeSetId, int grade, int count) {
+// OFFSET: 0x00766410
+// FUNCTION: fn_49256
+void CRuneSystemMgr::InsertRuneGrade(int tagId, std::int64_t runeSetId, int grade, int count) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
   if (runeSet) {
     if (grade < 15) {
