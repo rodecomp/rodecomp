@@ -1,5 +1,6 @@
 #include "Utility/Lexicon/LexiconBoundary.h"
 
+#include "Utility/Lexicon/LexiconMatcher.h"
 #include "Utility/Lexicon/LexiconSerializer.h"
 #include "File/File.h"
 
@@ -109,6 +110,242 @@ bool LexiconBoundary::InitializeLexicon() {
   this->serializer->Load("..\\ftwrk.lex");
   std::memcpy(this->flags, g_lexiconByteClasses, sizeof(this->flags));
   return this->serializer != nullptr;
+}
+
+// OFFSET: 0x00AC4050
+// FUNCTION: fn_48972
+unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length, unsigned char* lengths, unsigned int capacity, unsigned int options) {
+  const unsigned char* data = this->serializer->buffer;
+  const unsigned char* start = text;
+  const unsigned char split = (options >> 1) & 1;
+  if (!data) {
+    this->InitializeLexicon();
+    data = this->serializer->buffer;
+    if (!data) {
+      return 0;
+    }
+  }
+  if (!capacity || !text || !lengths) {
+    return 0;
+  }
+  if (!length) {
+    length = static_cast<int>(std::strlen(reinterpret_cast<const char*>(text)));
+  }
+
+  const unsigned char* end = text + length;
+  const unsigned int punctuation = (split << 10) | 0x70;
+  const unsigned int word = ((split ^ 1) << 10) | 2;
+  unsigned char output = 0;
+  lengths[output] = 0;
+  while (*start && start < end && output < capacity) {
+    unsigned char positions[100];
+    unsigned char count = 0;
+    positions[0] = 0;
+    unsigned char run = 0;
+    bool failed = false;
+    const unsigned char* scan = start;
+    const unsigned char* entry = data;
+    union {
+      unsigned int offset;
+      unsigned char bytes[4];
+    } node = {};
+
+    while (*scan && !failed) {
+      const unsigned char ch = *scan;
+      const unsigned int type = this->flags[ch];
+      if (!(type & 1) && !(ch == '.' && run && scan[-1] > 0x7F)) {
+        if (type & word) {
+          if (run) {
+            goto emit;
+          }
+          if (lengths[output]) {
+            lengths[++output] = 0;
+          }
+          do {
+            ++scan;
+            ++run;
+          } while (scan < end && (this->flags[*scan] & word));
+        } else if (type & punctuation) {
+          if (run) {
+            goto emit;
+          }
+          if (lengths[output]) {
+            lengths[++output] = 0;
+          }
+          do {
+            ++scan;
+            ++run;
+          } while (scan < end && (this->flags[*scan] & type));
+        } else if (type & 0x10) {
+          if (run) {
+            goto emit;
+          }
+          if (lengths[output]) {
+            lengths[++output] = 0;
+          }
+          do {
+            ++scan;
+            ++run;
+          } while (scan < end && (this->flags[*scan] & 0x10));
+          continue;
+        } else if (type & 0x20) {
+          while (scan < end && (this->flags[*scan] & 0x20)) {
+            ++scan;
+            ++run;
+          }
+        } else if (ch == ' ') {
+          ++scan;
+          ++run;
+          if (*scan == 0xE6 && scan > text + 1 && (this->flags[scan[-2]] & 1)) {
+            ++scan;
+            ++run;
+          }
+        } else if (ch == 0xE6) {
+          ++scan;
+          ++run;
+        } else if (ch < 0x20) {
+          if (!run) {
+            if (lengths[output]) {
+              lengths[++output] = 0;
+            }
+            run = ch == '\r' && scan + 1 < end && scan[1] == '\n' ? 2 : 1;
+          }
+          goto emit;
+        } else {
+          ++scan;
+          ++run;
+          continue;
+        }
+        while (*scan == ' ') {
+          ++scan;
+          ++run;
+        }
+        if (run) {
+          goto emit;
+        }
+      }
+
+      if (*entry & 0x40) {
+        break;
+      }
+      node.bytes[2] = *entry++ & 0x3F;
+      node.bytes[1] = *entry++;
+      node.bytes[0] = *entry++;
+      const unsigned int size = data[node.offset];
+      if (size < 0x20 && data[node.offset + 1] == *scan) {
+        ++node.offset;
+        for (unsigned int index = 0; index < size; ++index) {
+          if (data[node.offset++] != *scan) {
+            failed = true;
+            break;
+          }
+          ++run;
+          ++scan;
+          const unsigned char marker = data[node.offset];
+          if (marker < 0x20) {
+            if ((marker & 2) && !(this->flags[*scan] & 0x100)) {
+              positions[count++] = run;
+              positions[count] = 0;
+            }
+            if (marker & 4) {
+              entry = data + node.offset + 1;
+              break;
+            }
+            ++node.offset;
+          }
+        }
+      } else if (size == *scan) {
+        ++run;
+        ++scan;
+        entry = data + node.offset + 1;
+        if ((*entry & 0x80) && !(this->flags[*scan] & 0x100)) {
+          positions[count++] = run;
+          positions[count] = 0;
+        }
+      } else if (size > *scan) {
+        break;
+      }
+    }
+
+    if (!count) {
+      run = 1;
+    } else {
+      int chosen = 0;
+      int best = 0;
+      int longest = 0;
+      if (count == 1 && !MatchLexicon(data, reinterpret_cast<int>(start), start + positions[0], end, 0)) {
+        for (int index = 1; index < positions[0]; ++index) {
+          if (index + MatchLexicon(data, reinterpret_cast<int>(start), start + index, end, 0) > positions[0]) {
+            positions[0] = static_cast<unsigned char>(index);
+            break;
+          }
+        }
+      } else {
+        for (int index = count - 1; index >= 0; --index) {
+          const int first = positions[index];
+          const int second = MatchLexicon(data, reinterpret_cast<int>(start), start + first, end, 0);
+          const int larger = second > first ? second : first;
+          if (first + second > best || (first + second == best && larger <= longest)) {
+            best = first + (second > 1 ? second : 1);
+            longest = larger;
+            chosen = index;
+          }
+        }
+      }
+      run = positions[chosen];
+    }
+    if (run == 1) {
+      scan = start + 1;
+      if ((this->flags[*start] & 1) && scan < end && *scan != 0xEC) {
+        while (scan < end && (this->flags[*scan] & 0x2100)) {
+          ++scan;
+          ++run;
+        }
+      } else if (*start == '\r' && scan < end && *scan == '\n') {
+        run = 2;
+      }
+    }
+
+  emit:
+    if (start > text) {
+      const unsigned char current = *start;
+      const unsigned char previous = start[-1];
+      if (this->Matches(previous, current, static_cast<unsigned char>(options))) {
+        if (output && !lengths[output]) {
+          lengths[output - 1] += run;
+        } else {
+          lengths[output] += run;
+        }
+        goto advance;
+      }
+      const unsigned int type = this->flags[current];
+      if ((this->flags[previous] & type) &&
+          ((run == 1 && !(type & 0x10) && !((type & 0x1000) && start + 1 < end && (this->flags[start[1]] & 1))) ||
+           lengths[output] == 1 || (output && !lengths[output] && lengths[output - 1] == 1))) {
+        if (lengths[output]) {
+          lengths[output] += run;
+        } else {
+          lengths[output - 1] += run;
+        }
+        goto advance;
+      }
+    }
+    if (lengths[output]) {
+      ++output;
+    }
+    lengths[output] = run;
+  advance:
+    start += run;
+    if (output == capacity) {
+      lengths[output] = 0;
+      break;
+    }
+  }
+  if (lengths[output]) {
+    ++output;
+  }
+  lengths[output] = 0;
+  return output;
 }
 
 // OFFSET: 0x00AC3FF0

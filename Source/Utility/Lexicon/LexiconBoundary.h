@@ -14,6 +14,7 @@ struct LexiconBoundary {
   /* 0004 */ std::uint32_t flags[256];
 
   bool InitializeLexicon();
+  unsigned int SegmentText(const unsigned char* text, int length, unsigned char* lengths, unsigned int capacity, unsigned int options);
   bool Matches(unsigned char previous, unsigned char current, unsigned char options) const;
 };
 
