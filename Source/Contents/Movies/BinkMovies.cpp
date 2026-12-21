@@ -98,44 +98,52 @@ void NamedBinkMovie::AddPosition(MoviePosition position) {
   this->positions.push_back(position);
 }
 
+// OFFSET: 0x007B0670
+// FUNCTION: fn_49061
+void NamedBinkMovie::Update() {
+  if (!this->decoder || this->name.empty()) {
+    return;
+  }
+
+  if (this->decoder->Update() == true) {
+    CTexture* texture = g_texMgr.Load(this->name.c_str(), 0, false, true, false);
+
+    if (texture) {
+      this->decoder->CopyTo(texture);
+    }
+  }
+
+  if (this->positions.empty()) {
+    return;
+  }
+
+  CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
+  if (player) {
+    const float* playerPosition = &player->placement.position.x;
+    float nearest = 250.0f;
+
+    for (std::list<MoviePosition>::const_iterator position = this->positions.begin(); position != this->positions.end(); ++position) {
+      const float x = position->x - playerPosition[0];
+      const float y = position->y - playerPosition[1];
+      const float z = position->z - playerPosition[2];
+      const float distance = SquareRoot((y * y + x * x) + z * z);
+      nearest = std::min(nearest, distance);
+    }
+
+    if (this->radius > nearest) {
+      BinkSetVolume(this->decoder->Handle(), 0, static_cast<int>((static_cast<float>(g_soundMgr->sampleVolume) / this->radius) * (this->radius - nearest)) * 256);
+    } else {
+      BinkSetVolume(this->decoder->Handle(), 0, 0);
+    }
+  }
+}
+
 // OFFSET: 0x007B04F0
 // FUNCTION: fn_09166
 void BinkMovies::Update() {
   for (NamedBinkMovie* movie : this->m_movies) {
-    if (!movie || !movie->decoder || movie->name.empty()) {
-      continue;
-    }
-
-    if (movie->decoder->Update() == true) {
-      CTexture* texture = g_texMgr.Load(movie->name.c_str(), 0, false, true, false);
-
-      if (texture) {
-        movie->decoder->CopyTo(texture);
-      }
-    }
-
-    if (movie->positions.empty()) {
-      continue;
-    }
-
-    CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-    if (player) {
-      const float* playerPosition = &player->placement.position.x;
-      float nearest = 250.0f;
-
-      for (std::list<MoviePosition>::const_iterator position = movie->positions.begin(); position != movie->positions.end(); ++position) {
-        const float x = position->x - playerPosition[0];
-        const float y = position->y - playerPosition[1];
-        const float z = position->z - playerPosition[2];
-        const float distance = SquareRoot((y * y + x * x) + z * z);
-        nearest = std::min(nearest, distance);
-      }
-
-      if (movie->radius > nearest) {
-        BinkSetVolume(movie->decoder->Handle(), 0, static_cast<int>((static_cast<float>(g_soundMgr->sampleVolume) / movie->radius) * (movie->radius - nearest)) * 256);
-      } else {
-        BinkSetVolume(movie->decoder->Handle(), 0, 0);
-      }
+    if (movie) {
+      movie->Update();
     }
   }
 }

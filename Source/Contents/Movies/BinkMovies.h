@@ -18,6 +18,7 @@ struct NamedBinkMovie {
   ~NamedBinkMovie();
   std::string Name() const;
   bool Open(std::string fileName, int loop);
+  void Update();
   void AddPosition(MoviePosition position);
   /* 0000 */ std::string name;
   /* 0018 */ BinkMovie* decoder;
