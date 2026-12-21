@@ -1697,43 +1697,7 @@ void CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::AddNe
     }
     this->items.resize(count);
     for (AdventureGuide::CUIItemInfo*& slot : this->items) {
-      AdventureGuide::CUIItemInfo* item = new AdventureGuide::CUIItemInfo();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (AdventureGuide::CUIItemInfo* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        if (this->layoutFlag) {
-          return;
-        }
-        for (AdventureGuide::CUIItemInfo* other : this->items) {
-          if (listItem != other) {
-            other->SetSelected(0);
-          }
-        }
-        listItem->SetSelected(1);
-        if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-          return;
-        }
-        AdventureGuide::CUIItemInfo* selectedItem = dynamic_cast<AdventureGuide::CUIItemInfo*>(listItem);
-        if (!selectedItem) {
-          return;
-        }
-        this->selected = selectedItem->index;
-        if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-          auto node = this->data.begin();
-          for (int remaining = static_cast<int>(this->selected); remaining > 0; --remaining) {
-            ++node;
-          }
-          this->onSelect(selectedItem, *node);
-        }
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 
@@ -1763,43 +1727,7 @@ void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>:
     }
     this->items.resize(count);
     for (AdventureGuide::CUIMonsterInfo*& slot : this->items) {
-      AdventureGuide::CUIMonsterInfo* item = new AdventureGuide::CUIMonsterInfo();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (AdventureGuide::CUIMonsterInfo* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        if (this->layoutFlag) {
-          return;
-        }
-        for (AdventureGuide::CUIMonsterInfo* other : this->items) {
-          if (listItem != other) {
-            other->SetSelected(0);
-          }
-        }
-        listItem->SetSelected(1);
-        if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-          return;
-        }
-        AdventureGuide::CUIMonsterInfo* selectedItem = dynamic_cast<AdventureGuide::CUIMonsterInfo*>(listItem);
-        if (!selectedItem) {
-          return;
-        }
-        this->selected = selectedItem->index;
-        if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-          auto node = this->data.begin();
-          for (int remaining = static_cast<int>(this->selected); remaining > 0; --remaining) {
-            ++node;
-          }
-          this->onSelect(selectedItem, *node);
-        }
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 
@@ -1829,43 +1757,7 @@ void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::Add
     }
     this->items.resize(count);
     for (AdventureGuide::CUIQuestInfo*& slot : this->items) {
-      AdventureGuide::CUIQuestInfo* item = new AdventureGuide::CUIQuestInfo();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (AdventureGuide::CUIQuestInfo* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        if (this->layoutFlag) {
-          return;
-        }
-        for (AdventureGuide::CUIQuestInfo* other : this->items) {
-          if (listItem != other) {
-            other->SetSelected(0);
-          }
-        }
-        listItem->SetSelected(1);
-        if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-          return;
-        }
-        AdventureGuide::CUIQuestInfo* selectedItem = dynamic_cast<AdventureGuide::CUIQuestInfo*>(listItem);
-        if (!selectedItem) {
-          return;
-        }
-        this->selected = selectedItem->index;
-        if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-          auto node = this->data.begin();
-          for (int remaining = static_cast<int>(this->selected); remaining > 0; --remaining) {
-            ++node;
-          }
-          this->onSelect(selectedItem, *node);
-        }
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 
@@ -1895,43 +1787,7 @@ void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::AddNewItem
     }
     this->items.resize(count);
     for (AdventureGuide::CUITabInfo*& slot : this->items) {
-      AdventureGuide::CUITabInfo* item = new AdventureGuide::CUITabInfo();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (AdventureGuide::CUITabInfo* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        if (this->layoutFlag) {
-          return;
-        }
-        for (AdventureGuide::CUITabInfo* other : this->items) {
-          if (listItem != other) {
-            other->SetSelected(0);
-          }
-        }
-        listItem->SetSelected(1);
-        if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-          return;
-        }
-        AdventureGuide::CUITabInfo* selectedItem = dynamic_cast<AdventureGuide::CUITabInfo*>(listItem);
-        if (!selectedItem) {
-          return;
-        }
-        this->selected = selectedItem->index;
-        if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-          auto node = this->data.begin();
-          for (int remaining = static_cast<int>(this->selected); remaining > 0; --remaining) {
-            ++node;
-          }
-          this->onSelect(selectedItem, *node);
-        }
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 

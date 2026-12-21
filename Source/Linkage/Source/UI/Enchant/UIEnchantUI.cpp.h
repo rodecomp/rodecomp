@@ -269,3 +269,8 @@ inline void std::_Func_class<void,EnchantUI::CUITargetItem *,ITEM_INFO const &>:
     _Right._Reset_move(std::move(_Temp));
   }
 }
+
+template <>
+__declspec(noinline) EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CreateItem();
+template <>
+__declspec(noinline) EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::CreateItem();
