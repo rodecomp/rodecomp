@@ -304,22 +304,30 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
     }
 
   emit:
-    if (start > text && this->Matches(start[-1], *start, static_cast<unsigned char>(options))) {
-      if (output && !lengths[output]) {
-        lengths[output - 1] += run;
+    bool newSegment = start <= text;
+    if (!newSegment) {
+      const unsigned char current = *start;
+      const unsigned char previous = start[-1];
+      if (this->Matches(previous, current, static_cast<unsigned char>(options))) {
+        if (output && !lengths[output]) {
+          lengths[output - 1] += run;
+        } else {
+          lengths[output] += run;
+        }
+      } else if ((this->flags[previous] & this->flags[current]) &&
+                 ((run == 1 && !HaveType(this->flags, current, 0x10) &&
+                   !(HaveType(this->flags, current, 0x1000) && start + 1 < end && HaveType(this->flags, start[1], 0x1))) ||
+                  lengths[output] == 1 || (output && !lengths[output] && lengths[output - 1] == 1))) {
+        if (lengths[output]) {
+          lengths[output] += run;
+        } else {
+          lengths[output - 1] += run;
+        }
       } else {
-        lengths[output] += run;
+        newSegment = true;
       }
-    } else if (start > text && (this->flags[start[-1]] & this->flags[*start]) &&
-               ((run == 1 && !HaveType(this->flags, *start, 0x10) &&
-                 !(HaveType(this->flags, *start, 0x1000) && start + 1 < end && HaveType(this->flags, start[1], 0x1))) ||
-                lengths[output] == 1 || (output && !lengths[output] && lengths[output - 1] == 1))) {
-      if (lengths[output]) {
-        lengths[output] += run;
-      } else {
-        lengths[output - 1] += run;
-      }
-    } else {
+    }
+    if (newSegment) {
       if (lengths[output]) {
         ++output;
       }
