@@ -14,6 +14,8 @@ template<> void LittleEndian::ReadString<char>(const char* buffer, char* str, in
 
 /********************************** Start of Class Block *************************************/
 // PURPOSE: Manage a file by treating it as blocks of data of a certain size.
+// OFFSET: 0x00C83FD0
+// FUNCTION: fn_49936
 Block::Block() : filename_(0), blockSize_(512), indexEnd_(0), fileSize_(0)
 {}
 
@@ -450,6 +452,8 @@ void CompoundFile::Property::Read(char* block)
 /********************************** End of Class Property ************************************/
 
 /********************************** Start of Class PropertyTree **********************************/
+// OFFSET: 0x00C86250
+// FUNCTION: fn_49935
 CompoundFile::PropertyTree::PropertyTree() {};
 
 // OFFSET: 0x00C89AD0
@@ -2616,6 +2620,8 @@ SmallString::SmallString(const SmallString& s) :
        wcscpy(wname_, s.wname_);
    }
 }
+// OFFSET: 0x00C8A900
+// FUNCTION: fn_49934
 SmallString& SmallString::operator=(const SmallString& s)
 {
    Reset();
@@ -2758,6 +2764,8 @@ LargeString::~LargeString() {};
 LargeString::LargeString(const LargeString& s) :
    wname_(s.wname_), name_(s.name_),
    unicode_(s.unicode_), richtext_(s.richtext_), phonetic_(s.phonetic_) {};
+// OFFSET: 0x00C8A680
+// FUNCTION: fn_49933
 LargeString& LargeString::operator=(const LargeString& s)
 {
    unicode_ = s.unicode_;
@@ -2767,6 +2775,8 @@ LargeString& LargeString::operator=(const LargeString& s)
    wname_ = s.wname_;
    return *this;
 }
+// OFFSET: 0x00C8A740
+// FUNCTION: fn_49932
 const LargeString& LargeString::operator=(const char* str)
 {
    unicode_ = 0;
@@ -2778,6 +2788,8 @@ const LargeString& LargeString::operator=(const char* str)
    strcpy(&*(name_.begin()), str);
    return *this;
 }
+// OFFSET: 0x00C8A7D0
+// FUNCTION: fn_49931
 const LargeString& LargeString::operator=(const wchar_t* str)
 {
    unicode_ = 1;
@@ -5000,6 +5012,8 @@ BasicExcelWorksheet* BasicExcel::GetWorksheet(const wchar_t* name)
 // Index starts from 0.
 // Worksheet is added to the last position if sheetIndex == -1.
 // Returns a pointer to the worksheet if successful, 0 if otherwise.
+// OFFSET: 0x00C8BF70
+// FUNCTION: fn_49930
 BasicExcelWorksheet* BasicExcel::AddWorksheet(int sheetIndex)
 {
    size_t sheetNo = yesheets_.size() + 1;
