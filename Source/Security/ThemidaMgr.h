@@ -24,24 +24,29 @@ struct ThemidaKeyEncoderA {
     output[0] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(tail >> 8) ^ static_cast<unsigned char>(head);
     output[1] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(tail >> 16);
     output[2] = static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail >> 24);
-    output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_key[8];
+    output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_data[3];
     return value;
+  }
+
+  // INLINED
+  static unsigned char MaskedByte(const unsigned char* bytes, const unsigned char* mask, std::size_t i) {
+    const std::size_t index = i % 4;
+    return static_cast<unsigned char>(mask[index] ^ mask[index + 1] ^ bytes[i]);
   }
 
   // INLINED
   unsigned int DecodeBytes() const {
     unsigned int value;
     unsigned char* output = reinterpret_cast<unsigned char*>(&value);
-    const unsigned char* key = this->m_key;
+    for (int i = 0; i < 4; ++i) {
+      output[i] = MaskedByte(this->m_data, this->m_key, i);
+    }
 
-    output[0] = static_cast<unsigned char>(key[1] ^ key[5] ^ key[0]);
-    output[1] = static_cast<unsigned char>(key[1] ^ key[2] ^ key[6]);
-    output[2] = static_cast<unsigned char>(key[2] ^ key[3] ^ key[7]);
-    output[3] = static_cast<unsigned char>(key[3] ^ key[4] ^ key[8]);
     return value;
   }
 
-  /* 0000 */ unsigned char m_key[9];
+  /* 0000 */ unsigned char m_key[5];
+  /* 0005 */ unsigned char m_data[4];
 };
 
 struct ThemidaKeyEncoderB {
@@ -62,33 +67,29 @@ struct ThemidaKeyEncoderB {
     output[0] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(tail >> 8) ^ static_cast<unsigned char>(head);
     output[1] = static_cast<unsigned char>(head >> 8) ^ static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(tail >> 16);
     output[2] = static_cast<unsigned char>(head >> 16) ^ static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail >> 24);
-    output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_key[8];
+    output[3] = static_cast<unsigned char>(head >> 24) ^ static_cast<unsigned char>(tail) ^ this->m_data[3];
     return value;
+  }
+
+  // INLINED
+  static unsigned char MaskedByte(const unsigned char* bytes, const unsigned char* mask, std::size_t i) {
+    const std::size_t index = i % 4;
+    return static_cast<unsigned char>(mask[index] ^ mask[index + 1] ^ bytes[i]);
   }
 
   // INLINED
   unsigned int DecodeBytes() const {
     unsigned int value;
     unsigned char* output = reinterpret_cast<unsigned char*>(&value);
-    const unsigned char* key = this->m_key;
+    for (int i = 0; i < 4; ++i) {
+      output[i] = MaskedByte(this->m_data, this->m_key, i);
+    }
 
-    unsigned char bytes[4];
-    bytes[0] = key[0];
-    bytes[0] ^= key[1] ^ key[5];
-    bytes[1] = key[6];
-    bytes[1] ^= key[1] ^ key[2];
-    bytes[2] = key[7];
-    bytes[3] = key[8];
-    bytes[3] ^= key[3] ^ key[4];
-    bytes[2] ^= key[2] ^ key[3];
-    output[0] = bytes[0];
-    output[1] = bytes[1];
-    output[2] = bytes[2];
-    output[3] = bytes[3];
     return value;
   }
 
-  /* 0000 */ unsigned char m_key[9];
+  /* 0000 */ unsigned char m_key[5];
+  /* 0005 */ unsigned char m_data[4];
 };
 
 inline constexpr unsigned int ThemidaKeyMagic = 0x50525443;
