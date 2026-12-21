@@ -16,3 +16,10 @@ inline void std::_List_node<ClanRelation,void *>::_Free_non_head<std::allocator<
     _Freenode(_Al, _Pnode);
   }
 }
+
+template <>
+// OFFSET: 0x00ADEEE0
+// FUNCTION: fn_49217
+inline std::list<ClanRelation>::~list() noexcept {
+  this->_Tidy();
+}
