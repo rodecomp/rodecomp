@@ -610,9 +610,8 @@ static __forceinline void ProcessConeForParticle(CHealEffect* effect, CParticle*
   }
 
   const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
-  int angle = static_cast<int>(step * segment + particle->angle);
   volatile int circle = 360;
-  angle %= circle;
+  int angle = static_cast<int>(step * segment + particle->angle) % circle;
 
   const int tilt = particle->phaseParameter;
   const float cosTilt = g_cosTable[tilt];
