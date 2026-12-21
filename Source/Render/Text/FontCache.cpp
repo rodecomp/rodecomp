@@ -33,6 +33,8 @@ namespace {
   }
 }
 
+// OFFSET: 0x00405400
+// FUNCTION: fn_48927
 // GLOBAL: gl_24541
 FontCache g_fontCache;
 
