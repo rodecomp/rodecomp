@@ -171,6 +171,9 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned long>>>::_No
   return _Newnode;
 }
 
+// OFFSET: 0x00954940
+// FUNCTION: fn_49219
+template std::map<int, GuildMemberManageEntry>::~map() noexcept;
 template <>
 // OFFSET: 0x00965E10
 // FUNCTION: fn_13146
