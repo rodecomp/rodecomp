@@ -16,6 +16,7 @@ class UIEditCtrl;
 class UIReputeWnd : public UIFrameWnd {
 public:
   UIReputeWnd();
+  ~UIReputeWnd() override;
   bool IsFrameWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
