@@ -4,6 +4,7 @@
 
 #include <cstdarg>
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <fstream>
 
@@ -428,6 +429,60 @@ bool JsonCppLoader::GetReputeInfoData(std::map<int, ReputeInfoRecord>* out) {
       this->Fail("중복키가 입력되었습니다. (key : %s)", name.c_str());
       return false;
     }
+  }
+
+  return this->succeeded;
+}
+
+// OFFSET: 0x0050EBF0
+// FUNCTION: fn_49001
+bool JsonCppLoader::GetSelectPackageItemData(std::map<std::string, std::vector<std::vector<SelectPackageItemRecord>>>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  if (this->document.object_range().end() == this->document.find("SelectPackageItemData")) {
+    this->Fail("키에 해당하는 데이터가 없습니다. (key : %s)", "SelectPackageItemData");
+    return false;
+  }
+
+  for (const auto& member : this->document["SelectPackageItemData"].object_range()) {
+    const std::string name = member.key();
+    jsoncons::json node = member.value();
+
+    std::vector<std::vector<SelectPackageItemRecord>> groups;
+    std::size_t count = node.size();
+    for (const auto& item : node.object_range()) {
+      jsoncons::json value = item.value();
+      if (value.is_array()) {
+        continue;
+      }
+      --count;
+    }
+    groups.resize(count);
+
+    for (const auto& item : node.object_range()) {
+      const std::string key = item.key();
+      jsoncons::json value = item.value();
+      if (!value.is_array()) {
+        continue;
+      }
+
+      std::vector<SelectPackageItemRecord> items;
+      SelectPackageItemRecord record;
+      for (const auto& element : value.array_range()) {
+        this->GetStringValue(element, "item", &record.item);
+        this->GetIntValue(element, "cnt", &record.cnt);
+        this->GetIntValue(element, "hour", &record.hour);
+        this->GetBoolValue(element, "guid", &record.guid);
+        this->GetIntValue(element, "refine", &record.refine);
+        this->GetStringValue(element, "randomOption", &record.randomOption);
+        items.push_back(record);
+      }
+      groups[atoi(key.c_str())] = items;
+    }
+    out->insert(std::map<std::string, std::vector<std::vector<SelectPackageItemRecord>>>::value_type(name, groups));
   }
 
   return this->succeeded;

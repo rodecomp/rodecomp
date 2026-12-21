@@ -12,6 +12,16 @@
 
 struct EZ2STREffectRecord;
 
+struct SelectPackageItemRecord {
+  /* 0000 */ std::string item;
+  /* 0018 */ int cnt;
+  /* 001C */ int hour;
+  /* 0020 */ bool guid;
+  /* 0024 */ int refine;
+  /* 0028 */ std::string randomOption;
+  /* 0040 */ bool enabled;
+};
+
 class JsonCppLoader {
 public:
   JsonCppLoader();
@@ -36,6 +46,7 @@ public:
   bool GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* out);
   bool GetReputeGroupData(std::map<int, ReputeGroupRecord>* out);
   bool GetReputeInfoData(std::map<int, ReputeInfoRecord>* out);
+  bool GetSelectPackageItemData(std::map<std::string, std::vector<std::vector<SelectPackageItemRecord>>>* out);
 private:
   JsonCppLoader(const JsonCppLoader&) = delete;
 public:
