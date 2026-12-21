@@ -532,14 +532,16 @@ std::vector<int> CCashEmotionMgr::SortOwnedPacks(const char* filter) {
   return this->SortPacks(this->m_ownedPacks, filter);
 }
 
-// INLINED
-static __forceinline void AddName(CashEmotionFileNames& names, int id, const char* key) {
+// OFFSET: 0x0059C380
+// FUNCTION: fn_49233
+void CCashEmotionMgr::AddName(CashEmotionFileNames& names, int id, const char* key) {
   names.emplace(id, static_cast<const char*>(key));
 }
 
-// INLINED
-static __forceinline int AddFileName(
-  std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator, std::string& lowered
+// OFFSET: 0x0059C280
+// FUNCTION: fn_49232
+int CCashEmotionMgr::AddFileName(
+  std::string& lowered, std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator
 ) {
   int id = generator();
   auto existing = names.find(id);
@@ -549,7 +551,7 @@ static __forceinline int AddFileName(
 
   auto inserted = ids.emplace(lowered, id);
   if (inserted.second == true) {
-    AddName(names, id, inserted.first->first.c_str());
+    this->AddName(names, id, inserted.first->first.c_str());
     return id;
   }
 
@@ -570,7 +572,7 @@ int CCashEmotionMgr::RegisterFileName(
   if (ids.end() != found) {
     result = found->second;
   } else if (add == true) {
-    result = AddFileName(ids, names, nextId, lowered);
+    result = this->AddFileName(lowered, ids, names, nextId);
   } else {
     result = -1;
   }

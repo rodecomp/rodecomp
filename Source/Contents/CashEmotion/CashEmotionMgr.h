@@ -236,6 +236,8 @@ public:
   void RefreshCommands();
   int GetActFilePath(const char* name, bool add);
   int GetSprFilePath(const char* name, bool add);
+  void AddName(CashEmotionFileNames& names, int id, const char* key);
+  int AddFileName(std::string& lowered, std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> generator);
   int RegisterFileName(std::unordered_map<std::string, int>& ids, CashEmotionFileNames& names, std::function<int()> nextId, const char* name, bool add);
   bool AddEmotion(int packId, int emotionId, const char* name, int actionIndex, int frameIndex, const char* actFile, const char* sprFile);
   void LoadScripts();
