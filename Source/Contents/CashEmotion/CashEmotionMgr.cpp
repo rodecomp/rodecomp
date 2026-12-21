@@ -77,6 +77,24 @@ extern "C" {
 #include <utility>
 #include <windows.h>
 
+template <>
+// OFFSET: 0x00596B20
+// FUNCTION: fn_49440
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<std::pair<int, Timestamp>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+template <>
+// OFFSET: 0x00597AA0
+// FUNCTION: fn_49441
+inline std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<int, Timestamp>, void*>>>::~_List_node_emplace_op2() {
+  if (this->_Ptr != pointer{}) {
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // STATIC: 0x013896C4
 // GLOBAL: gl_24350
 CCashEmotionMgr* g_cashEmotionMgr = nullptr;
