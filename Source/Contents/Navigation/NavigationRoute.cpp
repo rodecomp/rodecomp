@@ -1290,7 +1290,11 @@ static_assert(sizeof(NavigationDestinationRecord) == 0x2C);
 // OFFSET: 0x00B9C480
 // FUNCTION: fn_49509
 int CNavigationManager::RecordDestination(std::string name, int x, int y) {
-  if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
+  if (Replay::Instance().state != REPLAY_STATE_RECORDING) {
+    return 0;
+  }
+
+  {
     char packet[100] = {};
     NavigationDestinationRecord record = {};
     record.header = ReplayUiRecordHeader(REPLAY_UI_NAVIGATION_DESTINATION);
@@ -1303,8 +1307,6 @@ int CNavigationManager::RecordDestination(std::string name, int x, int y) {
     Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, 0x29, 0);
     return sizeof(record);
   }
-
-  return 0;
 }
 
 // OFFSET: 0x00B9E290
