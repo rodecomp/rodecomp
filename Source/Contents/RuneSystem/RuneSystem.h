@@ -173,6 +173,7 @@ public:
   // OFFSET: 0x00766690
   // FUNCTION: fn_46510
   void InsertDecomItem(int itemId) { this->m_decomItems.push_back(itemId); }
+  void InsertDecomType(int type, int itemId, int minCount, int maxCount, int percent);
   void InsertGradeType(int gradeId, int index, int value);
   void InsertGradeFailType(int gradeId, int index, int value);
   void InsertItemList(int listId, int itemId, int count);

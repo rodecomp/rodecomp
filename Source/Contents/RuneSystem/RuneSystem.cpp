@@ -1309,9 +1309,10 @@ int AddItemDecom(lua_State* state) {
   return 2;
 }
 
-// INLINED
-static void AddDecomTypeItem(int type, int itemId, int minCount, int maxCount, int percent) {
-  g_runeSystemMgr->m_decomTypes[type].emplace_back(itemId, minCount, maxCount, percent);
+// OFFSET: 0x007667C0
+// FUNCTION: fn_49244
+void CRuneSystemMgr::InsertDecomType(int type, int itemId, int minCount, int maxCount, int percent) {
+  this->m_decomTypes[type].emplace_back(itemId, minCount, maxCount, percent);
 }
 
 // OFFSET: 0x0076AC70
@@ -1360,7 +1361,7 @@ int AddItemDecomType(lua_State* state) {
     return 2;
   }
 
-  AddDecomTypeItem(typeValue, itemId, minCount, maxCount, percent);
+  g_runeSystemMgr->InsertDecomType(typeValue, itemId, minCount, maxCount, percent);
   lua_pushboolean(state, 1);
   lua_pushstring(state, FormatOwnedString("good").c_str());
   return 2;
