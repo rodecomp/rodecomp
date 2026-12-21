@@ -275,8 +275,9 @@ CEffect* EffectLists::At(int id, unsigned index) const {
   return found->second[index];
 }
 
-// INLINED
-static void IndexEffect(EffectLists* lists, CEffect* effect) {
+// OFFSET: 0x00B247D0
+// FUNCTION: fn_48965
+void EffectLists::IndexEffect(CEffect* effect) {
   const int id = effect->id;
   switch (id) {
   case EF_EMITTER:
@@ -286,7 +287,7 @@ static void IndexEffect(EffectLists* lists, CEffect* effect) {
   case EF_NEW_RANGEDATTACK:
   case EF_WIND_EFFECT:
     {
-      std::vector<CEffect*>& list = lists->indexed[static_cast<int>(id)];
+      std::vector<CEffect*>& list = this->indexed[static_cast<int>(id)];
       list.push_back(effect);
     }
     break;
@@ -297,7 +298,7 @@ static void IndexEffect(EffectLists* lists, CEffect* effect) {
 // FUNCTION: fn_18771
 void EffectLists::Add(int actor, CEffect* effect) {
   this->active[actor].push_back(effect);
-  IndexEffect(this, effect);
+  this->IndexEffect(effect);
 }
 
 // OFFSET: 0x00B24A40

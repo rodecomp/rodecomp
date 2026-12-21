@@ -42,6 +42,7 @@ public:
   CEffect* At(int id, unsigned index) const;
   bool Has(int actor, int id) const;
   bool HasAllocator(int id) const;
+  void IndexEffect(CEffect* effect);
   void Add(int actor, CEffect* effect);
   void Retire(CEffect* effect, unsigned char removeActive);
   void Retire(int actor, int id);
