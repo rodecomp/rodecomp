@@ -7486,6 +7486,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
         window->Move((g_renderer->viewport.width - 342) / 2, (g_renderer->viewport.height - 412) / 2);
       }
       this->AddRendered(window);
+      g_snapMgr.Add(window);
     }
     window->Show(WINDOW_VISIBLE);
     break;
