@@ -1,4 +1,5 @@
 #include "Resource/Json/JsonCppLoader.h"
+#include "Contents/Effects/EffectResourceSwitcher.h"
 
 #include <jsoncons_ext/bson/bson.hpp>
 
@@ -434,6 +435,56 @@ bool JsonCppLoader::GetReputeInfoData(std::map<int, ReputeInfoRecord>* out) {
   return this->succeeded;
 }
 
+// INLINED
+static __forceinline bool GetDoubleValue(JsonCppLoader* loader, const jsoncons::json& node, const std::string& key, double* out) {
+  const jsoncons::json value = loader->GetValue(key, node, jsoncons::json_type::double_value);
+  if (value.is_null() == true) {
+    loader->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", key.c_str());
+    return false;
+  }
+
+  *out = value.as<double>();
+  return true;
+}
+
+// OFFSET: 0x0050C2A0
+// FUNCTION: fn_00896
+bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  if (this->document.object_range().end() == this->document.find("EZ2STREffect")) {
+    this->Fail("키에 해당하는 데이터가 없습니다. (key : %s)", "EZ2STREffect");
+    return false;
+  }
+
+  for (const auto& member : this->document["EZ2STREffect"].object_range()) {
+    const std::string name = member.key();
+    const jsoncons::json node = member.value();
+    EZ2STREffectRecord record;
+    this->GetStringValue(node, "FilePath", &record.name);
+    GetDoubleValue(this, node, "PosX", &record.offsetX);
+    GetDoubleValue(this, node, "PosY", &record.offsetY);
+    this->GetBoolValue(node, "IsInfinite", &record.infinite);
+    this->GetBoolValue(node, "IsFloor", &record.floor);
+    this->GetBoolValue(node, "IsAboveUI", &record.aboveUi);
+    this->GetStringValue(node, "SoundPath", &record.soundPath);
+    this->GetBoolValue(node, "IsSoundLoop", &record.soundLoop);
+    this->GetIntValue(node, "QuakeDelay", &record.quakeDelay);
+    this->GetIntValue(node, "StartDelayTime", &record.startDelayTime);
+    this->GetBoolValue(node, "IsToGround", &record.toGround);
+
+    if (!out->insert(std::pair<std::string, EZ2STREffectRecord>(name, record)).second) {
+      this->Fail("중복키가 입력되었습니다. (key : %s)", name.c_str());
+      return false;
+    }
+  }
+
+  return this->succeeded;
+}
+
 // OFFSET: 0x0050EBF0
 // FUNCTION: fn_49001
 bool JsonCppLoader::GetSelectPackageItemData(std::map<std::string, std::vector<std::vector<SelectPackageItemRecord>>>* out) {
@@ -455,10 +506,10 @@ bool JsonCppLoader::GetSelectPackageItemData(std::map<std::string, std::vector<s
     std::size_t count = node.size();
     for (const auto& item : node.object_range()) {
       jsoncons::json value = item.value();
-      if (value.is_array()) {
+      if (!value.is_array()) {
+        --count;
         continue;
       }
-      --count;
     }
     groups.resize(count);
 
