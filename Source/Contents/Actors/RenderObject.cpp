@@ -5431,17 +5431,8 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   int castEffect;
   int motion;
   g_session.GetSkillActionInfo2(skillId, castEffect, motion);
-  switch (skillId) {
-  case CR_ACIDDEMONSTRATION:
-  case NC_BOOSTKNUCKLE:
-  case NC_PILEBUNKER:
-  case KO_HUUMARANKA:
-    break;
-  default:
-    if (!CSkillActionMgr::GetInstance()->KeepSkillAttackSpeed(skillId)) {
-      this->SetModifyFactorOfmotionSpeed(attackSpeed);
-    }
-    break;
+  if (!this->KeepsSkillAttackSpeed(skillId)) {
+    this->SetModifyFactorOfmotionSpeed(attackSpeed);
   }
 
   if (!this->KeepsSkillMotion(skillId, type)) {
