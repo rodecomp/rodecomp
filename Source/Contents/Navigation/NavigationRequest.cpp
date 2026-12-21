@@ -374,6 +374,17 @@ CNavi_Object* CNaviInfo::FindMobByIndex(int index) {
   return nullptr;
 }
 
+// OFFSET: 0x00B8E4A0
+// FUNCTION: fn_48962
+CNavi_Object* CNaviInfo::FindMobByTitle(std::string title) {
+  for (std::vector<CNavi_Object*>::iterator it = this->mobs.begin(); it != this->mobs.end(); ++it) {
+    if (title == std::string((*it)->GetTitle())) {
+      return *it;
+    }
+  }
+  return nullptr;
+}
+
 // OFFSET: 0x00B8E770
 // FUNCTION: fn_19482
 std::vector<NaviLink> CNavi_Object::CopyLinks() const {

@@ -389,6 +389,7 @@ public:
   CNavi_Object* FindNpc(unsigned int key, bool byId);
   CNavi_Object* FindNpcAt(int cellX, int cellY);
   CNavi_Object* FindMobByName(const char* name);
+  CNavi_Object* FindMobByTitle(std::string title);
   std::vector<CNavi_Object*>* Npcs();
   int LinkCount() const;
   int MobCount() const;
