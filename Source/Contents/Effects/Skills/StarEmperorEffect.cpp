@@ -130,13 +130,13 @@ void CStarEmperorEffect::BuildSphere() {
         u3 = right;
       }
       particle->vertices[3].u = u3;
-      float& v3 = particle->vertices[3].v;
+      auto& vertex3 = particle->vertices[3];
       if (bottom < 0.0f) {
-        v3 = 0.0f;
+        vertex3.v = 0.0f;
       } else if (bottom > 1.0f) {
-        v3 = 1.0f;
+        vertex3.v = 1.0f;
       } else {
-        v3 = bottom;
+        vertex3.v = bottom;
       }
 
       matrix corners[4];
