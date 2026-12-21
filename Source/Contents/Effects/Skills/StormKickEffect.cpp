@@ -477,35 +477,27 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     const float radius = particle->animationParameter;
     const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
     const int tilt = tilt0;
-    float offsetX;
-    float vertical;
-    float offsetZ;
-    vertical = radius * g_sinTable[tilt];
-    offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
-    offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
+    const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
+    const float vertical = radius * g_sinTable[tilt];
+    const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
 
     EffectPoint corners[4];
-    const float innerXArr[1] = {g_cosTable[angle] * particle->scale};
-    const float& innerX = innerXArr[0];
-    float innerY = particle->speedParameter;
-    innerY = -innerY;
-    const float innerZArr[1] = {g_sinTable[angle] * particle->scale};
-    const float& innerZ = innerZArr[0];
-    const float outerX = innerX + offsetX;
-    const float outerY = innerY - vertical;
-    const float outerZ = offsetZ + innerZ;
-
-    corners[3].x = innerX;
-    corners[3].y = innerY;
-    corners[3].z = innerZ;
-    corners[1] = EffectPoint(outerX, outerY, outerZ);
-
-    particle->vertices[3].x = corners[3].x;
-    particle->vertices[3].y = corners[3].y;
-    particle->vertices[3].z = corners[3].z;
-    particle->vertices[1].x = corners[1].x;
-    particle->vertices[1].y = corners[1].y;
-    particle->vertices[1].z = corners[1].z;
+    EffectPoint& base = corners[3];
+    EffectPoint& edge = corners[1];
+    const vector3d start = {g_cosTable[angle] * particle->scale, -particle->speedParameter, g_sinTable[angle] * particle->scale};
+    base.x = start.x;
+    base.z = start.z;
+    base.y = start.y;
+    particle->vertices[3].x = base.x;
+    particle->vertices[3].y = base.y;
+    particle->vertices[3].z = base.z;
+    const vector3d end = {start.x + offsetX, start.y - vertical, offsetZ + start.z};
+    edge.x = end.x;
+    edge.y = end.y;
+    edge.z = end.z;
+    particle->vertices[1].x = edge.x;
+    particle->vertices[1].y = edge.y;
+    particle->vertices[1].z = edge.z;
     if (segment != 0) {
       particle->vertices[0].x = this->lastPoints[1].x;
       particle->vertices[0].y = this->lastPoints[1].y;
