@@ -15,14 +15,6 @@ namespace {
     }
   };
 
-  struct GroupMatches {
-    const int& group;
-
-    bool operator()(const ShortcutCooldownRecord& record) const {
-      return record.id == group;
-    }
-  };
-
   struct SlotMatches {
     const int& slot;
 

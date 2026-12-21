@@ -130,25 +130,26 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       if (!g_session.IsHomunculusSkill(skill.id) && !g_session.IsMercenarySkill(skill.id)) {
         record = std::find_if(records.begin(), records.end(), CooldownIdMatches{skill.id});
       } else {
-        const int group = 9999;
-        record = std::find_if(records.begin(), records.end(), GroupMatches{group});
+        record = std::find(records.begin(), records.end(), 9999);
       }
 
       if (record != records.end()) {
         const auto previous = FindCooldownState(record->main, value.slot);
-        auto erasePrevious = [&]() {
-          if (previous != record->main.end()) {
-            record->main.erase(previous);
-          }
-        };
-        erasePrevious();
+        if (previous != record->main.end()) {
+          record->main.erase(previous);
+        }
       }
 
       g_session.AssignShortcut(1, 0, 0, value.slot, static_cast<int>(bank));
       Refresh(window);
     }
   } else {
-    if (value.source == DRAG_ITEM_STORAGE || value.source == DRAG_ITEM_MERCHANT_INVENTORY) {
+    if (value.source == DRAG_ITEM_STORAGE) {
+      g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+      return;
+    }
+    if (value.source == DRAG_ITEM_MERCHANT_INVENTORY) {
+      g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       return;
     }
 

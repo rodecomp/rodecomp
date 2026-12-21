@@ -33,6 +33,11 @@ struct ShortcutCooldownRecord {
   // OFFSET: 0x00D05200
   // FUNCTION: fn_21564
   ~ShortcutCooldownRecord() = default;
+
+  // INLINED
+  bool operator==(int id) const {
+    return this->id == id;
+  }
 };
 
 // INLINED
