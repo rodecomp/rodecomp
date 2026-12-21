@@ -40,6 +40,12 @@ struct EnchantOptionInfo {
   /* 0040 */ bool isUpgrade = false;
 };
 
+struct EnchantResetInfo {
+  /* 0000 */ bool enabled;
+  /* 0008 */ uint64_t rate;
+  /* 0010 */ EnchantPerfectInfo require;
+};
+
 struct EnchantInfo {
   // INLINED
   __forceinline EnchantInfo() = default;
@@ -49,10 +55,7 @@ struct EnchantInfo {
   /* 0010 */ uint32_t condition2;
   /* 0014 */ bool approveRandomOption;
   /* 0018 */ std::vector<int> slots;
-  /* 0024 */ uint8_t padding_0024[0x4];
-  /* 0028 */ bool resetEnabled;
-  /* 0030 */ uint64_t resetRate;
-  /* 0038 */ EnchantPerfectInfo reset;
+  /* 0028 */ EnchantResetInfo reset;
   /* 0048 */ std::string caution;
   /* 0060 */ std::map<uint32_t, EnchantOptionInfo> options;
 };
@@ -142,14 +145,15 @@ static_assert(offsetof(EnchantOptionInfo, perfectEnchants) == 0x28);
 static_assert(offsetof(EnchantOptionInfo, randomUpgrades) == 0x30);
 static_assert(offsetof(EnchantOptionInfo, perfectUpgrades) == 0x38);
 static_assert(offsetof(EnchantOptionInfo, isUpgrade) == 0x40);
+static_assert(sizeof(EnchantResetInfo) == 0x20);
+static_assert(offsetof(EnchantResetInfo, rate) == 0x08);
+static_assert(offsetof(EnchantResetInfo, require) == 0x10);
 static_assert(sizeof(EnchantInfo) == 0x68);
 static_assert(offsetof(EnchantInfo, condition1) == 0x0C);
 static_assert(offsetof(EnchantInfo, condition2) == 0x10);
 static_assert(offsetof(EnchantInfo, approveRandomOption) == 0x14);
 static_assert(offsetof(EnchantInfo, slots) == 0x18);
-static_assert(offsetof(EnchantInfo, resetEnabled) == 0x28);
-static_assert(offsetof(EnchantInfo, resetRate) == 0x30);
-static_assert(offsetof(EnchantInfo, reset) == 0x38);
+static_assert(offsetof(EnchantInfo, reset) == 0x28);
 static_assert(offsetof(EnchantInfo, caution) == 0x48);
 static_assert(offsetof(EnchantInfo, options) == 0x60);
 static_assert(sizeof(CEnchantMgr) == 0x38);

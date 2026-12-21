@@ -1493,8 +1493,8 @@ void CUIUpgradePerfect::OnSelectEnchant(CUIEnchantItem* item, const CEnchantItem
 // OFFSET: 0x00A072E0
 // FUNCTION: fn_15011
 bool CUIReset::LoadEnchantList() {
-  this->SetCost(this->enchantInfo->reset);
-  if (!this->enchantInfo->resetEnabled) {
+  this->SetCost(this->enchantInfo->reset.require);
+  if (!this->enchantInfo->reset.enabled) {
     {
       CUIImageButton* button = this->enchantButton;
       button->disabled = 1;

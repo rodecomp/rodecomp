@@ -387,10 +387,10 @@ void CEnchantMgr::SetRequire(uint64_t group, uint32_t optionKey, uint64_t cost, 
 // OFFSET: 0x00684D80
 // FUNCTION: fn_46500
 void CEnchantMgr::SetReset(uint64_t group, bool enabled, uint64_t rate, uint64_t cost, const std::map<std::string, int>& materials) {
-  m_enchants[group].resetEnabled = enabled;
-  m_enchants[group].resetRate = rate;
-  m_enchants[group].reset.cost = cost;
-  m_enchants[group].reset.materials = ConvertMaterials(materials);
+  m_enchants[group].reset.enabled = enabled;
+  m_enchants[group].reset.rate = rate;
+  m_enchants[group].reset.require.cost = cost;
+  m_enchants[group].reset.require.materials = ConvertMaterials(materials);
 }
 
 // OFFSET: 0x00684E50
