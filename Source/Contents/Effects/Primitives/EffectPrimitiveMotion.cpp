@@ -6992,13 +6992,8 @@ void CEffectPrim::PrimGI1Heights() {
 void CEffectPrim::PrimGI4Heights() {
   int sample;
   int index;
-  int middle;
-  int step;
 
   this->placement.position = this->state.master->placement.position;
-
-  middle = (21 - 1) / 2;
-  step = 90 / middle;
 
   for (index = 0; index < 4; ++index) {
     if (this->state.slots[index].life == 1) {
@@ -7033,7 +7028,7 @@ void CEffectPrim::PrimGI4Heights() {
           angle = (this->state.slots[index].process * 2 + index * 90) % 360;
         }
 
-        limit = 90 + (sample - middle) * step;
+        limit = sample * 9;
 
         this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
         this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
@@ -7937,11 +7932,6 @@ void CEffectPrim::PrimSphereWind() {
 void CEffectPrim::PrimTeleportation2() {
   int sample;
   int index;
-  int middle;
-  int step;
-
-  middle = (21 - 1) / 2;
-  step = 90 / middle;
 
   for (index = 0; index < 4; ++index) {
     int angle;
@@ -7985,7 +7975,7 @@ void CEffectPrim::PrimTeleportation2() {
             angle = (this->state.slots[index].process * 3 + index * 90) % 360;
           }
 
-          limit = 90 + (sample - middle) * step;
+          limit = sample * 9;
 
           this->state.slots[index].height[sample] = this->state.slots[index].maxHeight;
           this->state.slots[index].height[sample] += this->state.slots[index].maxHeight * g_sinTable[limit] * 0.3f * g_sinTable[angle];
@@ -8084,12 +8074,13 @@ void CEffectPrim::PrimGIExplosion() {
 
       for (int value = 0; value < 21; ++value) {
         if (this->state.slots[index].flag1[value] == 0) {
+          const float& maxHeight = this->state.slots[index].maxHeight;
           if (this->state.slots[index].process <= 90) {
-            this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9] * g_sinTable[this->state.slots[index].process];
+            this->state.slots[index].height[value] = g_sinTable[value * 9] * maxHeight * g_sinTable[this->state.slots[index].process];
           }
 
-          if (this->state.slots[index].height[value] > this->state.slots[index].maxHeight * g_sinTable[value * 9]) {
-            this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9];
+          if (this->state.slots[index].height[value] > g_sinTable[value * 9] * maxHeight) {
+            this->state.slots[index].height[value] = g_sinTable[value * 9] * maxHeight;
             this->state.slots[index].flag1[value] = 1;
           }
 
