@@ -2456,6 +2456,8 @@ using namespace YCompoundFiles;
 // OFFSET: 0x00C86370
 // FUNCTION: fn_49720
 Record::Record() : dataSize_(0), recordSize_(4) {};
+// OFFSET: 0x00C89C10
+// FUNCTION: fn_49865
 Record::~Record() {};
 // OFFSET: 0x00C95490
 // FUNCTION: fn_20685
