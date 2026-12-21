@@ -17,6 +17,8 @@ template<> void LittleEndian::ReadString<char>(const char* buffer, char* str, in
 Block::Block() : filename_(0), blockSize_(512), indexEnd_(0), fileSize_(0)
 {}
 
+// OFFSET: 0x00C8DA70
+// FUNCTION: fn_49833
 bool Block::Create(const wchar_t* filename)
 // PURPOSE: Create a new block file and open it.
 // PURPOSE: If file is present, truncate it and then open it.
@@ -164,6 +166,8 @@ bool Block::Swap(size_t index1, size_t index2)
    else return false;
 }
 
+// OFFSET: 0x00C924B0
+// FUNCTION: fn_49832
 bool Block::Move(size_t from, size_t to)
 // PURPOSE: Move a block of data in the opened file from an index position to another index position.
 // EXPLAIN: from and to are from [0..].
@@ -558,6 +562,8 @@ bool CompoundFile::Close()
    return file_.Close();
 }
 
+// OFFSET: 0x00C91580
+// FUNCTION: fn_49831
 bool CompoundFile::IsOpen()
 // PURPOSE: Check if the compound file is still opened.
 // PROMISE: Return true if file is still opened, false if otherwise.
@@ -1399,6 +1405,8 @@ bool CompoundFile::LoadHeader()
    return true;
 }
 
+// OFFSET: 0x00C98FD0
+// FUNCTION: fn_49830
 void CompoundFile::SaveHeader()
 // PURPOSE: Save header information for compound file.
 {
@@ -1861,6 +1869,8 @@ void CompoundFile::ExpandBATArray(bool isBig)
    }
 }
 
+// OFFSET: 0x00C915B0
+// FUNCTION: fn_49829
 void CompoundFile::LinkBlocks(size_t from, size_t to, bool isBig)
 // PURPOSE: Link one BAT index to another.
 // EXPLAIN: isBig is true if property uses big blocks, false if it uses small blocks.
@@ -2710,6 +2720,8 @@ size_t SmallString::Write(char* data)
 }
 size_t SmallString::DataSize() {return (unicode_ == 0) ? StringSize()+2 : StringSize()*2+2;}
 size_t SmallString::RecordSize() {return DataSize();}
+// OFFSET: 0x00C99800
+// FUNCTION: fn_49828
 size_t SmallString::StringSize()
 {
    if (unicode_ == 0)
@@ -2725,6 +2737,8 @@ size_t SmallString::StringSize()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C85EF0
+// FUNCTION: fn_49836
 LargeString::LargeString() : unicode_(-1), richtext_(0), phonetic_(0) {};
 LargeString::~LargeString() {};
 // OFFSET: 0x00C85E70
@@ -2900,6 +2914,8 @@ size_t LargeString::DataSize()
    return dataSize;
 }
 size_t LargeString::RecordSize() {return DataSize();}
+// OFFSET: 0x00C997E0
+// FUNCTION: fn_49827
 size_t LargeString::StringSize()
 {
    if (unicode_ & 1) return wname_.size() * SIZEOFWCHAR_T;
@@ -3580,6 +3596,8 @@ size_t Worksheet::Read(const char* data)
    bytesRead += eof_.RecordSize();
    return bytesRead;
 }
+// OFFSET: 0x00C9E980
+// FUNCTION: fn_49826
 size_t Worksheet::Write(char* data)
 {
    size_t bytesWritten = 0;
@@ -3830,11 +3848,15 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::MulBlank::RecordSize()
 
 Worksheet::CellTable::RowBlock::CellBlock::MulRK::XFRK::XFRK() :
    XFRecordIndex_(0), RKValue_(0) {};
+// OFFSET: 0x00C97350
+// FUNCTION: fn_49825
 void Worksheet::CellTable::RowBlock::CellBlock::MulRK::XFRK::Read(const char* data)
 {
    LittleEndian::Read(data, XFRecordIndex_, 0, 2);
    LittleEndian::Read(data, RKValue_, 2, 4);
 }
+// OFFSET: 0x00C9EBA0
+// FUNCTION: fn_49824
 void Worksheet::CellTable::RowBlock::CellBlock::MulRK::XFRK::Write(char* data)
 {
    LittleEndian::Write(data, XFRecordIndex_, 0, 2);
@@ -4658,6 +4680,8 @@ size_t Worksheet::CellTable::Read(const char* data)
    }
    return bytesRead;
 }
+// OFFSET: 0x00C9C3B0
+// FUNCTION: fn_49823
 size_t Worksheet::CellTable::Write(char* data)
 {
    size_t bytesWritten = 0;
@@ -4902,6 +4926,8 @@ bool BasicExcel::SaveAs(const char* filename)
 }
 
 // Total number of Excel worksheets in current Excel workbook.
+// OFFSET: 0x00C90DC0
+// FUNCTION: fn_49822
 size_t BasicExcel::GetTotalWorkSheets()
 {
    return worksheets_.size();
@@ -5093,6 +5119,8 @@ bool BasicExcel::DeleteWorksheet(const wchar_t* name)
 // Get the worksheet name at the given index.
 // Index starts from 0.
 // Returns 0 if name is in Unicode format.
+// OFFSET: 0x00C908E0
+// FUNCTION: fn_49821
 char* BasicExcel::GetAnsiSheetName(size_t sheetIndex)
 {
    if (!(workbook_.boundSheets_[sheetIndex].name_.unicode_ & 1))
@@ -5105,6 +5133,8 @@ char* BasicExcel::GetAnsiSheetName(size_t sheetIndex)
 // Get the worksheet name at the given index.
 // Index starts from 0.
 // Returns 0 if name is in Ansi format.
+// OFFSET: 0x00C90DF0
+// FUNCTION: fn_49820
 wchar_t* BasicExcel::GetUnicodeSheetName(size_t sheetIndex)
 {
    if (workbook_.boundSheets_[sheetIndex].name_.unicode_ & 1)
@@ -5263,6 +5293,8 @@ size_t BasicExcel::Read(const char* data, size_t dataSize)
    return bytesRead;
 }
 
+// OFFSET: 0x00C9BCE0
+// FUNCTION: fn_49819
 size_t BasicExcel::Write(char* data)
 {
    size_t bytesWritten = 0;
@@ -5276,6 +5308,8 @@ size_t BasicExcel::Write(char* data)
    return bytesWritten;
 }
 
+// OFFSET: 0x00C8D030
+// FUNCTION: fn_49818
 void BasicExcel::AdjustStreamPositions()
 {
 //  AdjustExtSSTPositions();
@@ -5283,6 +5317,8 @@ void BasicExcel::AdjustStreamPositions()
    AdjustDBCellPositions();
 }
 
+// OFFSET: 0x00C8C950
+// FUNCTION: fn_49817
 void BasicExcel::AdjustBoundSheetBOFPositions()
 {
    size_t offset = workbook_.RecordSize();
@@ -5750,6 +5786,8 @@ void BasicExcel::UpdateWorksheets()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C83EB0
+// FUNCTION: fn_49835
 BasicExcelWorksheet::BasicExcelWorksheet(BasicExcel* excel, size_t sheetIndex) :
    excel_(excel), sheetIndex_(sheetIndex)
 {
@@ -5758,6 +5796,8 @@ BasicExcelWorksheet::BasicExcelWorksheet(BasicExcel* excel, size_t sheetIndex) :
 
 // Get the current worksheet name.
 // Returns 0 if name is in Unicode format.
+// OFFSET: 0x00C90910
+// FUNCTION: fn_49816
 char* BasicExcelWorksheet::GetAnsiSheetName()
 {
    if (!(excel_->workbook_.boundSheets_[sheetIndex_].name_.unicode_ & 1))
@@ -5769,6 +5809,8 @@ char* BasicExcelWorksheet::GetAnsiSheetName()
 
 // Get the current worksheet name.
 // Returns 0 if name is in Ansi format.
+// OFFSET: 0x00C90E20
+// FUNCTION: fn_49815
 wchar_t* BasicExcelWorksheet::GetUnicodeSheetName()
 {
    if (excel_->workbook_.boundSheets_[sheetIndex_].name_.unicode_ & 1)
@@ -5934,6 +5976,8 @@ BasicExcelCell* BasicExcelWorksheet::Cell(size_t row, size_t col)
 
 // Erase content of a cell. row and col starts from 0.
 // Returns true if successful, false if row or col exceeds range.
+// OFFSET: 0x00C8FAF0
+// FUNCTION: fn_49814
 bool BasicExcelWorksheet::EraseCell(size_t row, size_t col)
 {
    if (row<maxRows_ && col<maxCols_)
@@ -6051,6 +6095,8 @@ void BasicExcelWorksheet::UpdateCells()
 /************************************************************************************************************/
 
 /************************************************************************************************************/
+// OFFSET: 0x00C83E30
+// FUNCTION: fn_49834
 BasicExcelCell::BasicExcelCell() : type_(UNDEFINED) {};
 
 // Get type of value stored in current Excel cell.
@@ -6120,6 +6166,8 @@ bool BasicExcelCell::Get(wchar_t* str) const
 }
 
 // Return length of ANSI or Unicode string (excluding null character).
+// OFFSET: 0x00C90D80
+// FUNCTION: fn_49813
 size_t BasicExcelCell::GetStringLength() const
 {
    if (type_ == STRING) return str_.size() - 1;
