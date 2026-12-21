@@ -76,6 +76,8 @@ public:
   }
   // OFFSET: 0x009BFE80
   // FUNCTION: fn_49272
+  // OFFSET: 0x009C08C0
+  // FUNCTION: fn_13979
   ~CUIControl() override {
   }
   bool CanHitTest() override;

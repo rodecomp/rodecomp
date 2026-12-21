@@ -47,7 +47,10 @@ class UIRoMapWnd;
 
 struct CKafraMoveMapServiceInfo {
   CKafraMoveMapServiceInfo();
-  // INLINED
+  // OFFSET: 0x00913CF0
+  // FUNCTION: fn_49271
+  // OFFSET: 0x00915250
+  // FUNCTION: fn_12555
   virtual ~CKafraMoveMapServiceInfo() {}
 
   void Build(std::string mapName);

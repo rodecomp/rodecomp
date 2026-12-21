@@ -65,6 +65,8 @@ UIChatHisBox::~UIChatHisBox() {
 
 // OFFSET: 0x008718E0
 // FUNCTION: fn_49395
+// OFFSET: 0x008740F0
+// FUNCTION: fn_11177
 UIServerListBox::~UIServerListBox() = default;
 
 // OFFSET: 0x0087BB00
@@ -563,6 +565,8 @@ UIListBox2::UIListBox2() : UIListBox(), fontFamily(0), fontHeight(12), bold(0), 
 
 // OFFSET: 0x00870FD0
 // FUNCTION: fn_49394
+// OFFSET: 0x00873600
+// FUNCTION: fn_11155
 UIListBox2::~UIListBox2() = default;
 
 // OFFSET: 0x0089BC80

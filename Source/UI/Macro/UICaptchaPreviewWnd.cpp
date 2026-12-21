@@ -31,6 +31,8 @@ struct MacroDetectorImageReceivedPacket {
 
 // OFFSET: 0x007ED0A0
 // FUNCTION: fn_49390
+// OFFSET: 0x007ED1B0
+// FUNCTION: fn_09806
 __declspec(noinline) UICaptchaPreviewWnd::~UICaptchaPreviewWnd() {
   if (this->m_imageData) {
     delete[] this->m_imageData;

@@ -53,6 +53,8 @@ CUIMacroReport::CUIMacroReport()
 
 // OFFSET: 0x00A47950
 // FUNCTION: fn_49363
+// OFFSET: 0x00A479B0
+// FUNCTION: fn_16097
 CUIMacroReport::~CUIMacroReport() = default;
 
 // OFFSET: 0x00A47A30

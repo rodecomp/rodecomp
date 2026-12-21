@@ -10,6 +10,8 @@
 
 // OFFSET: 0x00E4A960
 // FUNCTION: fn_49359
+// OFFSET: 0x00E4ACD0
+// FUNCTION: fn_24264
 CMandraAttackEffect::~CMandraAttackEffect() {
 }
 

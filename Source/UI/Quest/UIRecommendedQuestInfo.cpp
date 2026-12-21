@@ -16,14 +16,20 @@
 
 // OFFSET: 0x00A58910
 // FUNCTION: fn_49370
+// OFFSET: 0x00A58A30
+// FUNCTION: fn_16343
 RecommendedQuestInfo::CUIQuestInfo::~CUIQuestInfo() = default;
 
 // OFFSET: 0x00A58970
 // FUNCTION: fn_49371
+// OFFSET: 0x00A58AA0
+// FUNCTION: fn_16344
 CUIRecommendedQuestInfo::~CUIRecommendedQuestInfo() = default;
 
 // OFFSET: 0x00A589C0
 // FUNCTION: fn_49372
+// OFFSET: 0x00A58B10
+// FUNCTION: fn_16345
 RecommendedQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;
 
 // OFFSET: 0x00A568E0

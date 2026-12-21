@@ -416,10 +416,14 @@ CUITime::CUITime() : CUIControl(), text(nullptr) {
 
 // OFFSET: 0x00A77720
 // FUNCTION: fn_49378
+// OFFSET: 0x00A77850
+// FUNCTION: fn_16876
 CUISkillDelayInfo::~CUISkillDelayInfo() {
 }
 
 namespace SkillDelayInfo {
+// OFFSET: 0x00A77770
+// FUNCTION: fn_49273
 // OFFSET: 0x00A778C0
 // FUNCTION: fn_16877
 CUITime::~CUITime() = default;

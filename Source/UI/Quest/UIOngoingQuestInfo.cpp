@@ -27,22 +27,32 @@
 
 // OFFSET: 0x00A55140
 // FUNCTION: fn_49365
+// OFFSET: 0x00A55300
+// FUNCTION: fn_16294
 OngoingQuestInfo::CUIContents::~CUIContents() = default;
 
 // OFFSET: 0x00A551F0
 // FUNCTION: fn_49366
+// OFFSET: 0x00A553E0
+// FUNCTION: fn_16296
 OngoingQuestInfo::CUIRewardItem::~CUIRewardItem() = default;
 
 // OFFSET: 0x00A551A0
 // FUNCTION: fn_49367
+// OFFSET: 0x00A55370
+// FUNCTION: fn_16295
 CUIOngoingQuestInfo::~CUIOngoingQuestInfo() = default;
 
 // OFFSET: 0x00A55240
 // FUNCTION: fn_49368
+// OFFSET: 0x00A55450
+// FUNCTION: fn_16297
 OngoingQuestInfo::CUIRewards::~CUIRewards() = default;
 
 // OFFSET: 0x00A552A0
 // FUNCTION: fn_49369
+// OFFSET: 0x00A554C0
+// FUNCTION: fn_16298
 OngoingQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;
 
 // OFFSET: 0x00A4F580

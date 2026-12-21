@@ -1573,6 +1573,8 @@ UIAchTV::~UIAchTV() = default;
 
 // OFFSET: 0x007B2C90
 // FUNCTION: fn_49338
+// OFFSET: 0x007B33B0
+// FUNCTION: fn_09197
 UIAchSummaryWnd::~UIAchSummaryWnd() {
 }
 

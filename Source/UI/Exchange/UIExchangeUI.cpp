@@ -1076,6 +1076,8 @@ CUIExchangeUI::CUIExchangeUI()
 
 // OFFSET: 0x00A16FE0
 // FUNCTION: fn_49362
+// OFFSET: 0x00A170A0
+// FUNCTION: fn_15284
 CUIExchangeUI::~CUIExchangeUI() = default;
 
 // OFFSET: 0x00A16E10

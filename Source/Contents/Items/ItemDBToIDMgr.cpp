@@ -15,6 +15,8 @@ CItemDBToIDMgr::CItemDBToIDMgr() {
 void CItemDBToIDMgr::Init() {
 }
 
+// OFFSET: 0x006C7460
+// FUNCTION: fn_49264
 // OFFSET: 0x006C74D0
 // FUNCTION: fn_06418
 CItemDBToIDMgr::~CItemDBToIDMgr() {

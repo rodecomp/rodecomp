@@ -121,22 +121,30 @@ UINavigationroadiconWnd::UINavigationroadiconWnd()
 
 // OFFSET: 0x005C2C90
 // FUNCTION: fn_49379
+// OFFSET: 0x005C2F40
+// FUNCTION: fn_03547
 UIListBox_NaviSearch::~UIListBox_NaviSearch() {
 }
 
 // OFFSET: 0x005C2CF0
 // FUNCTION: fn_49380
+// OFFSET: 0x005C2FC0
+// FUNCTION: fn_03548
 UINavigationRuideWnd::~UINavigationRuideWnd() {
   this->routeList->Clear();
 }
 
 // OFFSET: 0x005C2D60
 // FUNCTION: fn_49381
+// OFFSET: 0x005C3040
+// FUNCTION: fn_03549
 UINavigationV4Wnd::~UINavigationV4Wnd() {
 }
 
 // OFFSET: 0x005C2DC0
 // FUNCTION: fn_49382
+// OFFSET: 0x005C30C0
+// FUNCTION: fn_03550
 UINavigationroadiconWnd::~UINavigationroadiconWnd() {
 }
 
@@ -1819,6 +1827,8 @@ void UINavigationV4Wnd::SetRoadIcon(int slot) {
 
 // OFFSET: 0x005C2E10
 // FUNCTION: fn_49389
+// OFFSET: 0x005C3130
+// FUNCTION: fn_03551
 UIPrivateAirplaneWnd::~UIPrivateAirplaneWnd() {
   this->m_buttons.clear();
 }

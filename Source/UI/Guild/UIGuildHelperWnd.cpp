@@ -62,6 +62,8 @@ UIGuildBanReasonDescWnd::UIGuildBanReasonDescWnd() {
 
 // OFFSET: 0x00954CD0
 // FUNCTION: fn_49355
+// OFFSET: 0x00955890
+// FUNCTION: fn_13020
 UICreateGuildWnd::~UICreateGuildWnd() = default;
 
 // OFFSET: 0x00954D30

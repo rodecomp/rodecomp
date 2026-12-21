@@ -19,6 +19,8 @@ inline CSyncObject::CSyncObject(CRITICAL_SECTION* criticalSection) : m_criticalS
 
 // OFFSET: 0x00AEE1F0
 // FUNCTION: fn_49274
+// OFFSET: 0x00AEE560
+// FUNCTION: fn_18172
 inline CSyncObject::~CSyncObject() {
   LeaveCriticalSection(this->m_criticalSection);
 }

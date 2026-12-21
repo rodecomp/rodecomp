@@ -67,6 +67,8 @@ int g_guildTotalInfoColumnWidths[4] = {151, 82, 70, 70};
 
 // OFFSET: 0x00954F40
 // FUNCTION: fn_49386
+// OFFSET: 0x00955B80
+// FUNCTION: fn_13026
 UIGuildMemberManageWnd::~UIGuildMemberManageWnd() = default;
 
 // OFFSET: 0x00480440

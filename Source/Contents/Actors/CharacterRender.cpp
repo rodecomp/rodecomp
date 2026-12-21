@@ -62,6 +62,8 @@ CCharacterRender::CCharacterRender(int width, int renderHeight)
   this->drawShadow = 1;
 }
 
+// OFFSET: 0x0080D6D0
+// FUNCTION: fn_49267
 // OFFSET: 0x0080D730
 // FUNCTION: fn_10101
 CCharacterRender::~CCharacterRender() = default;

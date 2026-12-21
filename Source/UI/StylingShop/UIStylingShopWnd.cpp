@@ -26,14 +26,20 @@
 
 // OFFSET: 0x008238A0
 // FUNCTION: fn_49287
+// OFFSET: 0x00823FA0
+// FUNCTION: fn_10304
 UIAccessoryShowCase::~UIAccessoryShowCase() = default;
 
 // OFFSET: 0x00823900
 // FUNCTION: fn_49288
+// OFFSET: 0x00824020
+// FUNCTION: fn_10305
 UIBasicStylingWnd::~UIBasicStylingWnd() = default;
 
 // OFFSET: 0x00823970
 // FUNCTION: fn_49289
+// OFFSET: 0x00824120
+// FUNCTION: fn_10307
 UIDisplayCharacter::~UIDisplayCharacter() {
   this->m_jobs.clear();
 }
@@ -41,6 +47,8 @@ UIDisplayCharacter::~UIDisplayCharacter() {
 
 // OFFSET: 0x00823A30
 // FUNCTION: fn_49290
+// OFFSET: 0x008241F0
+// FUNCTION: fn_10308
 UIMyStyleWnd::~UIMyStyleWnd() {
   this->SaveLikeList();
 }
@@ -52,6 +60,8 @@ struct PACKET_CZ_CLOSE_UI_STYLINGSHOP {
 
 // OFFSET: 0x00823BF0
 // FUNCTION: fn_49291
+// OFFSET: 0x00824460
+// FUNCTION: fn_10313
 UIStylingShopWnd::~UIStylingShopWnd() {
   PACKET_CZ_CLOSE_UI_STYLINGSHOP packet;
   packet.packetType = ID_CZ_CLOSE_UI_STYLINGSHOP;

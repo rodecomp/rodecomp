@@ -53,6 +53,8 @@ struct PACKET_CZ_ITEM_REFORM {
 
 // OFFSET: 0x005FC340
 // FUNCTION: fn_49329
+// OFFSET: 0x005FC4C0
+// FUNCTION: fn_04100
 UIItemReformWnd::~UIItemReformWnd() {
   if (this->detailMsg) {
     g_windowMgr.Schedule(this->detailMsg);

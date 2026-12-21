@@ -1535,11 +1535,15 @@ UIRuneSystemWnd::UIRuneSystemWnd() : UIFrameWnd(0), m_nextTick(0) {
 
 // OFFSET: 0x00815800
 // FUNCTION: fn_49292
+// OFFSET: 0x00815F00
+// FUNCTION: fn_10152
 UIRuneSetinfoList::~UIRuneSetinfoList() {
 }
 
 // OFFSET: 0x00815900
 // FUNCTION: fn_49293
+// OFFSET: 0x008160C0
+// FUNCTION: fn_10155
 UIRuneSystem_ActiveWnd::~UIRuneSystem_ActiveWnd() {
 }
 

@@ -84,6 +84,8 @@ CGndRiser::CGndRiser() {
 
 // OFFSET: 0x00DA2000
 // FUNCTION: fn_49392
+// OFFSET: 0x00DA24C0
+// FUNCTION: fn_22368
 CGndRiser::~CGndRiser() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode) {
@@ -218,42 +220,62 @@ CNpc::~CNpc() {
 
 // OFFSET: 0x00DA1F10
 // FUNCTION: fn_49275
+// OFFSET: 0x00DA2370
+// FUNCTION: fn_22365
 CBlowEffect::~CBlowEffect() = default;
 
 // OFFSET: 0x00DA1F60
 // FUNCTION: fn_49276
+// OFFSET: 0x00DA23E0
+// FUNCTION: fn_22366
 CBlurPC::~CBlurPC() = default;
 
 // OFFSET: 0x00DA2090
 // FUNCTION: fn_49278
+// OFFSET: 0x00DA2560
+// FUNCTION: fn_22369
 CHalluNPC::~CHalluNPC() = default;
 
 // OFFSET: 0x00DA20E0
 // FUNCTION: fn_49280
+// OFFSET: 0x00DA25D0
+// FUNCTION: fn_22370
 CHalluPC2::~CHalluPC2() = default;
 
 // OFFSET: 0x00DA2130
 // FUNCTION: fn_49279
+// OFFSET: 0x00DA2640
+// FUNCTION: fn_22371
 CHalluPC::~CHalluPC() = default;
 
 // OFFSET: 0x00DA2180
 // FUNCTION: fn_49281
+// OFFSET: 0x00DA26B0
+// FUNCTION: fn_22372
 CHalluPlant::~CHalluPlant() = default;
 
 // OFFSET: 0x00DA2310
 // FUNCTION: fn_49284
+// OFFSET: 0x00DA2830
+// FUNCTION: fn_22376
 CSoundMaker::~CSoundMaker() = default;
 
 // OFFSET: 0x00DA1FB0
 // FUNCTION: fn_49277
+// OFFSET: 0x00DA2450
+// FUNCTION: fn_22367
 CCorpse::~CCorpse() = default;
 
 // OFFSET: 0x00DA21D0
 // FUNCTION: fn_49282
+// OFFSET: 0x00DA2720
+// FUNCTION: fn_22373
 CMasterChaser::~CMasterChaser() = default;
 
 // OFFSET: 0x00DA22C0
 // FUNCTION: fn_49283
+// OFFSET: 0x00DA27C0
+// FUNCTION: fn_22375
 CNumEffect::~CNumEffect() = default;
 
 // OFFSET: 0x00DA3340

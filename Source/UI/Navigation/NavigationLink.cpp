@@ -76,6 +76,8 @@ namespace LineCutter {
 
     // OFFSET: 0x00837550
     // FUNCTION: fn_49393
+    // OFFSET: 0x008378E0
+    // FUNCTION: fn_10447
     ~UIText() override {
     }
 

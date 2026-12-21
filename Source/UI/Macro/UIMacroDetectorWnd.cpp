@@ -28,6 +28,8 @@ static_assert(sizeof(CaptchaAnswerPacket) == 18);
 
 // OFFSET: 0x007ED120
 // FUNCTION: fn_49391
+// OFFSET: 0x007ED240
+// FUNCTION: fn_09807
 __declspec(noinline) UIMacroDetectorWnd::~UIMacroDetectorWnd() {
   if (this->m_imageData) {
     delete[] this->m_imageData;

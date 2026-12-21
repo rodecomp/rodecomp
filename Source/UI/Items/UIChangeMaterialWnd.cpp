@@ -58,6 +58,8 @@ static_assert(sizeof(ChangeMaterialPacketItem) == 4);
 
 // OFFSET: 0x005E09B0
 // FUNCTION: fn_49342
+// OFFSET: 0x005E0F90
+// FUNCTION: fn_03869
 UIChangeMaterialWnd_List::~UIChangeMaterialWnd_List() = default;
 
 // OFFSET: 0x005E08D0

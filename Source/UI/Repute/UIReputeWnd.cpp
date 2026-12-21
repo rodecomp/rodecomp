@@ -36,6 +36,8 @@ UIReputeWnd::UIReputeWnd()
 
 // OFFSET: 0x0060F050
 // FUNCTION: fn_49341
+// OFFSET: 0x0060F0F0
+// FUNCTION: fn_04311
 UIReputeWnd::~UIReputeWnd() = default;
 
 // OFFSET: 0x0060F170

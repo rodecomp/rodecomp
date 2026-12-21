@@ -493,6 +493,8 @@ CSkillActionMgr* g_skillActionMgr;
 
 // OFFSET: 0x005B00C0
 // FUNCTION: fn_49263
+// OFFSET: 0x005AF400
+// FUNCTION: fn_03325
 CSkillActionMgr::~CSkillActionMgr() = default;
 
 // INLINED

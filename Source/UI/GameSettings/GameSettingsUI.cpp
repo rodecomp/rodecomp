@@ -77,66 +77,98 @@ bool g_restartClient;
 
 // OFFSET: 0x00A3D610
 // FUNCTION: fn_49307
+// OFFSET: 0x00A3DE40
+// FUNCTION: fn_15910
 GameSettingsUI::CUIBasicPage::~CUIBasicPage() = default;
 
 // OFFSET: 0x00A3D670
 // FUNCTION: fn_49308
+// OFFSET: 0x00A3DEB0
+// FUNCTION: fn_15911
 GameSettingsUI::CUIComboItem::~CUIComboItem() = default;
 
 // OFFSET: 0x00A3D720
 // FUNCTION: fn_49309
+// OFFSET: 0x00A3DFA0
+// FUNCTION: fn_15913
 GameSettingsUI::CUIGraphicsPage::~CUIGraphicsPage() = default;
 
 // OFFSET: 0x00A3D7D0
 // FUNCTION: fn_49310
+// OFFSET: 0x00A3E080
+// FUNCTION: fn_15915
 GameSettingsUI::CUIGroupEmblem::~CUIGroupEmblem() = default;
 
 // OFFSET: 0x00A3D830
 // FUNCTION: fn_49311
+// OFFSET: 0x00A3E0F0
+// FUNCTION: fn_15916
 GameSettingsUI::CUIGroupFullscreen::~CUIGroupFullscreen() = default;
 
 // OFFSET: 0x00A3D890
 // FUNCTION: fn_49312
+// OFFSET: 0x00A3E160
+// FUNCTION: fn_15917
 GameSettingsUI::CUIGroupGraphics::~CUIGroupGraphics() = default;
 
 // OFFSET: 0x00A3D970
 // FUNCTION: fn_49313
+// OFFSET: 0x00A3E260
+// FUNCTION: fn_15918
 GameSettingsUI::CUIGroupGraphicsAPI::~CUIGroupGraphicsAPI() = default;
 
 // OFFSET: 0x00A3D9D0
 // FUNCTION: fn_49314
+// OFFSET: 0x00A3E2D0
+// FUNCTION: fn_15919
 GameSettingsUI::CUIGroupLogInOut::~CUIGroupLogInOut() = default;
 
 // OFFSET: 0x00A3DA30
 // FUNCTION: fn_49315
+// OFFSET: 0x00A3E340
+// FUNCTION: fn_15920
 GameSettingsUI::CUIGroupProcessPriority::~CUIGroupProcessPriority() = default;
 
 // OFFSET: 0x00A3DA90
 // FUNCTION: fn_49316
+// OFFSET: 0x00A3E3B0
+// FUNCTION: fn_15921
 GameSettingsUI::CUIGroupRodexSpam::~CUIGroupRodexSpam() = default;
 
 // OFFSET: 0x00A3DAF0
 // FUNCTION: fn_49317
+// OFFSET: 0x00A3E420
+// FUNCTION: fn_15922
 GameSettingsUI::CUIGroupSkin::~CUIGroupSkin() = default;
 
 // OFFSET: 0x00A3DB50
 // FUNCTION: fn_49318
+// OFFSET: 0x00A3E490
+// FUNCTION: fn_15923
 GameSettingsUI::CUIGroupSound::~CUIGroupSound() = default;
 
 // OFFSET: 0x00A3DC10
 // FUNCTION: fn_49319
+// OFFSET: 0x00A3E570
+// FUNCTION: fn_15925
 GameSettingsUI::CUIGroupTextureDetailLevel::~CUIGroupTextureDetailLevel() = default;
 
 // OFFSET: 0x00A3DC70
 // FUNCTION: fn_49321
+// OFFSET: 0x00A3E5E0
+// FUNCTION: fn_15926
 GameSettingsUI::CUIGroupTrilinear::~CUIGroupTrilinear() = default;
 
 // OFFSET: 0x00A3DCD0
 // FUNCTION: fn_49320
+// OFFSET: 0x00A3E650
+// FUNCTION: fn_15927
 GameSettingsUI::CUIListPage::~CUIListPage() = default;
 
 // OFFSET: 0x00A3DD30
 // FUNCTION: fn_49322
+// OFFSET: 0x00A3E6C0
+// FUNCTION: fn_15928
 GameSettingsUI::CUIOptionItem::~CUIOptionItem() = default;
 
 // OFFSET: 0x00A2C3C0

@@ -90,6 +90,8 @@ UIItemTagOnChat::~UIItemTagOnChat() = default;
 
 // OFFSET: 0x00870F00
 // FUNCTION: fn_49335
+// OFFSET: 0x00873500
+// FUNCTION: fn_11153
 UIItemTagOnMail::~UIItemTagOnMail() {
   this->ClearTags();
 }

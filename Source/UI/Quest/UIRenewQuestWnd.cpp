@@ -79,6 +79,8 @@ UINpcSprWnd::UINpcSprWnd()
 
 // OFFSET: 0x007F9130
 // FUNCTION: fn_49268
+// OFFSET: 0x007F91B0
+// FUNCTION: fn_09932
 UINpcSprWnd::~UINpcSprWnd() {
   this->m_mapName.clear();
 }
@@ -613,6 +615,8 @@ UIRenewDetailQuestInfoWnd::UIRenewDetailQuestInfoWnd()
 
 // OFFSET: 0x007FB5C0
 // FUNCTION: fn_49349
+// OFFSET: 0x007FB630
+// FUNCTION: fn_09958
 UIRenewDetailQuestInfoWnd::~UIRenewDetailQuestInfoWnd() = default;
 
 // OFFSET: 0x007FB6C0
@@ -747,6 +751,8 @@ UIRenewQuestScrollBar::UIRenewQuestScrollBar() : UIScrollBar() {
 
 // OFFSET: 0x007FC0D0
 // FUNCTION: fn_49354
+// OFFSET: 0x007FC320
+// FUNCTION: fn_09970
 UIRenewQuestScrollBar::~UIRenewQuestScrollBar() = default;
 
 // OFFSET: 0x007FBFD0

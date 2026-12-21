@@ -51,6 +51,8 @@ UIEditctrlWnd::UIEditctrlWnd()
 
 // OFFSET: 0x0099B2B0
 // FUNCTION: fn_49336
+// OFFSET: 0x0099B450
+// FUNCTION: fn_13553
 UIMiniMapWnd::~UIMiniMapWnd() {
   this->questCheckBox = nullptr;
   this->townCheckBox = nullptr;

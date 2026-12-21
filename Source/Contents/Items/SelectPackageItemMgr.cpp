@@ -23,6 +23,8 @@ CSelectPackageItemMgr::CSelectPackageItemMgr() {
 
 // OFFSET: 0x0061E7E0
 // FUNCTION: fn_49343
+// OFFSET: 0x0061EAE0
+// FUNCTION: fn_04444
 CSelectPackageItemMgr::~CSelectPackageItemMgr() = default;
 
 // OFFSET: 0x0061EC30

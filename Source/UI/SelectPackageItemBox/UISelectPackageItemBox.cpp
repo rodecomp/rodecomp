@@ -32,16 +32,22 @@
 
 // OFFSET: 0x00A6F700
 // FUNCTION: fn_49374
+// OFFSET: 0x00A6F7F0
+// FUNCTION: fn_16774
 SelectPackageItemBox::CUIItemInfo::~CUIItemInfo() {
 }
 
 // OFFSET: 0x00A6F750
 // FUNCTION: fn_49376
+// OFFSET: 0x00A6F860
+// FUNCTION: fn_16775
 CUISelectPackageItemBox::~CUISelectPackageItemBox() {
 }
 
 // OFFSET: 0x00A6F7A0
 // FUNCTION: fn_49377
+// OFFSET: 0x00A6F8D0
+// FUNCTION: fn_16776
 SelectPackageItemBox::CUITabInfo::~CUITabInfo() {
 }
 

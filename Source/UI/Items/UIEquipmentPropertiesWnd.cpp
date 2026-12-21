@@ -47,6 +47,8 @@ EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::CUIItemEquipmentProperti
 
 // OFFSET: 0x00A0ED10
 // FUNCTION: fn_49361
+// OFFSET: 0x00A0EE20
+// FUNCTION: fn_15154
 EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::~CUIItemEquipmentPropertiesLine() = default;
 
 template <>

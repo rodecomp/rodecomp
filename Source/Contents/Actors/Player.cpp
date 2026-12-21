@@ -4393,6 +4393,8 @@ CPlayer::CPlayer() {
 
 // OFFSET: 0x00DB5120
 // FUNCTION: fn_49358
+// OFFSET: 0x00DB5170
+// FUNCTION: fn_22661
 CPlayer::~CPlayer() = default;
 
 // OFFSET: 0x00DB5340

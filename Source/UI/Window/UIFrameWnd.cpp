@@ -89,6 +89,8 @@ UIFrameWnd::~UIFrameWnd() = default;
 
 // OFFSET: 0x008A4F10
 // FUNCTION: fn_49332
+// OFFSET: 0x008A6180
+// FUNCTION: fn_11693
 UIHomunInfoWnd::~UIHomunInfoWnd() {
   if (this->feedConfirmation) {
     g_windowMgr.Schedule(this->feedConfirmation);

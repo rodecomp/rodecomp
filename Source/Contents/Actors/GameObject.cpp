@@ -4679,6 +4679,8 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
 
 // OFFSET: 0x00CA8F40
 // FUNCTION: fn_49357
+// OFFSET: 0x00CA92D0
+// FUNCTION: fn_21004
 CMousePointer::~CMousePointer() {
 }
 

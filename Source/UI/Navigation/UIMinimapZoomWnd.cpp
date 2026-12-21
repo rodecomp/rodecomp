@@ -9,5 +9,7 @@ UIMinimapZoomWnd::UIMinimapZoomWnd()
 
 // OFFSET: 0x008CB190
 // FUNCTION: fn_49337
+// OFFSET: 0x008CD110
+// FUNCTION: fn_12035
 UIMinimapZoomWnd::~UIMinimapZoomWnd() = default;
 

@@ -253,6 +253,8 @@ const char* g_bookmarkKeySuffix = bookmarkKeySuffixText;
 
 // OFFSET: 0x008CAE00
 // FUNCTION: fn_49265
+// OFFSET: 0x008CCCC0
+// FUNCTION: fn_12027
 UIItemIdentifyWnd::~UIItemIdentifyWnd() = default;
 
 // OFFSET: 0x0047F080

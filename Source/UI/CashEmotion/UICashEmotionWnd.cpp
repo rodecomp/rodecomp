@@ -883,6 +883,8 @@ UICashEmotionListWnd::UICashEmotionListWnd()
 
 // OFFSET: 0x007C6FD0
 // FUNCTION: fn_49330
+// OFFSET: 0x007C70D0
+// FUNCTION: fn_09404
 UICashEmotionListWnd::~UICashEmotionListWnd() {
   g_cashEmotionMgr->selectedPackId = -1;
   g_timeScheduler->RemoveSchedulesByKey(7);

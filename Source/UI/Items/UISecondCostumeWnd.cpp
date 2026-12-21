@@ -272,6 +272,8 @@ bool UISecondCostumeWnd::NeedsFrameRefresh() {
 
 // OFFSET: 0x00947AD0
 // FUNCTION: fn_49396
+// OFFSET: 0x009483C0
+// FUNCTION: fn_12875
 UISecondCostumeWnd::~UISecondCostumeWnd() {
   this->m_entries[0].clear();
   this->m_entries[1].clear();

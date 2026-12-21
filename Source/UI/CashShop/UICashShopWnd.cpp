@@ -107,6 +107,8 @@ __declspec(noinline) UICashShopWnd::~UICashShopWnd() {
 
 // OFFSET: 0x007CDFB0
 // FUNCTION: fn_49348
+// OFFSET: 0x007CE3F0
+// FUNCTION: fn_09527
 UICashShopWnd_CartItem::~UICashShopWnd_CartItem() = default;
 
 // OFFSET: 0x007CE110

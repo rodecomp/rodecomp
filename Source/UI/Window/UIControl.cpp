@@ -3266,6 +3266,8 @@ CUIRegisterMgr::CUIRegisterMgr() {
 
 // OFFSET: 0x009EB560
 // FUNCTION: fn_49323
+// OFFSET: 0x009EB670
+// FUNCTION: fn_14554
 CUIRegisterMgr::~CUIRegisterMgr() {
   if (this->SaveTemporary()) {
     std::remove(g_uiInfoPath);
@@ -3528,10 +3530,14 @@ CUIAdventureGuide::CUIAdventureGuide()
 
 // OFFSET: 0x009DA130
 // FUNCTION: fn_49324
+// OFFSET: 0x009DA760
+// FUNCTION: fn_14287
 CUIAdventureGuide::~CUIAdventureGuide() = default;
 
 // OFFSET: 0x009DA180
 // FUNCTION: fn_49325
+// OFFSET: 0x009DA7D0
+// FUNCTION: fn_14288
 AdventureGuide::CUICharacterInfo::~CUICharacterInfo() = default;
 
 class TitleBarHelper : public CUITitleBar {

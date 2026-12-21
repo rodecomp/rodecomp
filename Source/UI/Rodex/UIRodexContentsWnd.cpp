@@ -85,6 +85,8 @@ UIRodexContentsWnd::UIRodexContentsWnd()
 
 // OFFSET: 0x00801E30
 // FUNCTION: fn_49353
+// OFFSET: 0x00801ED0
+// FUNCTION: fn_10016
 UIRodexContentsWnd::~UIRodexContentsWnd() {
 }
 

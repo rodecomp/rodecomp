@@ -381,6 +381,8 @@ std::uint32_t MessengerMember::Deserialize(const std::vector<unsigned char>& dat
   return offset;
 }
 
+// OFFSET: 0x00738500
+// FUNCTION: fn_49269
 // OFFSET: 0x00738590
 // FUNCTION: fn_07667
 UIDragMiniPartyWnd::~UIDragMiniPartyWnd() = default;
@@ -648,6 +650,8 @@ UIJobIconButton::UIJobIconButton() : UIBitmapButton() {
   this->offline = 0;
 }
 
+// OFFSET: 0x00739390
+// FUNCTION: fn_49266
 // OFFSET: 0x007393E0
 // FUNCTION: fn_07686
 UIJobIconButton::~UIJobIconButton() = default;
@@ -2159,6 +2163,8 @@ UIMiniPartyInfoWnd::UIMiniPartyInfoWnd()
 
 // OFFSET: 0x00740090
 // FUNCTION: fn_49347
+// OFFSET: 0x007400F0
+// FUNCTION: fn_07727
 UIMiniPartyInfoWnd::~UIMiniPartyInfoWnd() = default;
 
 // OFFSET: 0x00740250

@@ -417,6 +417,8 @@ CUIProbabilityTable::CUIProbabilityTable()
 
 // OFFSET: 0x00A4D9D0
 // FUNCTION: fn_49364
+// OFFSET: 0x00A4DAA0
+// FUNCTION: fn_16193
 CUIProbabilityTable::~CUIProbabilityTable() = default;
 
 // OFFSET: 0x00A4DC90

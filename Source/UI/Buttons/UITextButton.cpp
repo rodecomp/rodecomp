@@ -91,10 +91,14 @@ UITextButton::~UITextButton() = default;
 
 // OFFSET: 0x00870B20
 // FUNCTION: fn_49351
+// OFFSET: 0x00873130
+// FUNCTION: fn_11146
 UIImgMenu::~UIImgMenu() = default;
 
 // OFFSET: 0x00871B10
 // FUNCTION: fn_49350
+// OFFSET: 0x008743B0
+// FUNCTION: fn_11182
 UIString::~UIString() = default;
 
 // OFFSET: 0x00871BA0
@@ -103,6 +107,8 @@ UITVBitmapButton::~UITVBitmapButton() = default;
 
 // OFFSET: 0x00871BF0
 // FUNCTION: fn_49352
+// OFFSET: 0x008744D0
+// FUNCTION: fn_11184
 UITVTextButton::~UITVTextButton() = default;
 
 namespace {

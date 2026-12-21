@@ -34,7 +34,10 @@ struct RoMapMarker {
 class CFlyingShipRouteInfo {
 public:
   CFlyingShipRouteInfo();
-  // INLINED
+  // OFFSET: 0x00913C90
+  // FUNCTION: fn_49270
+  // OFFSET: 0x009151D0
+  // FUNCTION: fn_12554
   virtual ~CFlyingShipRouteInfo() {}
 
   bool IsRouteMap(std::string mapName);

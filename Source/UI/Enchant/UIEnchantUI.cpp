@@ -274,54 +274,80 @@ CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::~CUIListBo
 namespace EnchantUI {
 // OFFSET: 0x009F7E60
 // FUNCTION: fn_49294
+// OFFSET: 0x009F8A50
+// FUNCTION: fn_14785
 CUIEnchantItem::~CUIEnchantItem() = default;
 
 // OFFSET: 0x009F8060
 // FUNCTION: fn_49295
+// OFFSET: 0x009F8B20
+// FUNCTION: fn_14788
 CUIIngredient::~CUIIngredient() = default;
 
 // OFFSET: 0x009F80C0
 // FUNCTION: fn_49296
+// OFFSET: 0x009F8B90
+// FUNCTION: fn_14789
 CUIMainPage::~CUIMainPage() = default;
 
 // OFFSET: 0x009F8120
 // FUNCTION: fn_49297
+// OFFSET: 0x009F8C00
+// FUNCTION: fn_14790
 CUINormal::~CUINormal() = default;
 
 // OFFSET: 0x009F8190
 // FUNCTION: fn_49298
+// OFFSET: 0x009F8C80
+// FUNCTION: fn_14791
 CUINormalPerfect::~CUINormalPerfect() = default;
 
 // OFFSET: 0x009F81E0
 // FUNCTION: fn_49299
+// OFFSET: 0x009F8CF0
+// FUNCTION: fn_14792
 CUINormalRandom::~CUINormalRandom() = default;
 
 // OFFSET: 0x009F8280
 // FUNCTION: fn_49300
+// OFFSET: 0x009F8DD0
+// FUNCTION: fn_14794
 CUISlot0::~CUISlot0() = default;
 
 // OFFSET: 0x009F8230
 // FUNCTION: fn_49301
+// OFFSET: 0x009F8D60
+// FUNCTION: fn_14793
 CUIReset::~CUIReset() = default;
 
 // OFFSET: 0x009F82F0
 // FUNCTION: fn_49302
+// OFFSET: 0x009F8E50
+// FUNCTION: fn_14795
 CUISlot1::~CUISlot1() = default;
 
 // OFFSET: 0x009F8360
 // FUNCTION: fn_49303
+// OFFSET: 0x009F8ED0
+// FUNCTION: fn_14796
 CUISlot2::~CUISlot2() = default;
 
 // OFFSET: 0x009F83D0
 // FUNCTION: fn_49304
+// OFFSET: 0x009F8F50
+// FUNCTION: fn_14797
 CUISlot3::~CUISlot3() = default;
 
 // OFFSET: 0x009F85B0
 // FUNCTION: fn_49305
+// OFFSET: 0x009F9190
+// FUNCTION: fn_14801
 CUITargetItem::~CUITargetItem() = default;
 
 // OFFSET: 0x009F8600
 // FUNCTION: fn_49306
+// OFFSET: 0x009F9200
+// FUNCTION: fn_14802
 CUIUpgrade::~CUIUpgrade() = default;
 
 // OFFSET: 0x009F9CE0

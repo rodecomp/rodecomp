@@ -69,6 +69,8 @@ UIMacroUserInfoWnd::UIMacroUserInfoWnd()
 
 // OFFSET: 0x007EEF60
 // FUNCTION: fn_49328
+// OFFSET: 0x007EF0F0
+// FUNCTION: fn_09837
 UIMacroReporterWnd::~UIMacroReporterWnd() {
   for (auto it = this->m_rows.begin(); it != this->m_rows.end(); ++it) {
     this->RemoveChild(it->first, 1);

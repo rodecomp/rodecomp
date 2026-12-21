@@ -945,18 +945,26 @@ namespace AdventureGuide {
 
 // OFFSET: 0x009DA1E0
 // FUNCTION: fn_49384
+// OFFSET: 0x009DA870
+// FUNCTION: fn_14290
 CUIIntro::~CUIIntro() = default;
 
 // OFFSET: 0x009DA240
 // FUNCTION: fn_49385
+// OFFSET: 0x009DA8E0
+// FUNCTION: fn_14291
 CUIItem::~CUIItem() = default;
 
 // OFFSET: 0x009DA420
 // FUNCTION: fn_49326
+// OFFSET: 0x009DAA20
+// FUNCTION: fn_14294
 CUIMonster::~CUIMonster() = default;
 
 // OFFSET: 0x009DA530
 // FUNCTION: fn_49327
+// OFFSET: 0x009DAB90
+// FUNCTION: fn_14297
 CUIQuest::~CUIQuest() = default;
 
 // OFFSET: 0x009D8F50

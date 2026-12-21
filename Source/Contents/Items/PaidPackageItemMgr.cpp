@@ -21,6 +21,8 @@ CPaidPackageItemMgr::CPaidPackageItemMgr() {
 
 // OFFSET: 0x006D2D40
 // FUNCTION: fn_49345
+// OFFSET: 0x006D2DC0
+// FUNCTION: fn_06535
 CPaidPackageItemMgr::~CPaidPackageItemMgr() = default;
 
 // OFFSET: 0x006D2D30
