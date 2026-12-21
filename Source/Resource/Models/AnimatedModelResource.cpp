@@ -445,10 +445,12 @@ bool C3dGrannyModelRes::Load(const char* name) {
 }
 
 // INLINED
-C3dAnimModelRes::C3dAnimModelRes(const char* extension, const char* prefix) {
+C3dAnimModelRes::C3dAnimModelRes(const char* extension, const char* prefix) : origin{0.0f, 0.0f, 0.0f} {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044CEC0
+// FUNCTION: fn_49183
 // GLOBAL: gl_25558
 C3dAnimModelRes g_rsxPrototype("rsx", "model\\");
 
