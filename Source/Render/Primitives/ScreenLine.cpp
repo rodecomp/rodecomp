@@ -326,9 +326,6 @@ void UIRoMapWnd::DrawArrow(
   }
 }
 
-// GLOBAL: gl_24803
-std::uint32_t g_worldMapNameColor;
-
 // OFFSET: 0x00918D70
 // FUNCTION: fn_12596
 void UIRoMapWnd::DrawSelectedMapPreview() {
@@ -342,7 +339,7 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
     const int left = record->screenArea.left;
     const int top = record->screenArea.top;
     const int bottom = record->screenArea.bottom;
-    this->DrawRoundedOutline(left, top, right - left, bottom - top, g_worldMapNameColor);
+    this->DrawRoundedOutline(left, top, right - left, bottom - top, g_worldViewMgr.dungeonSelectTextColor);
   }
 
   {
@@ -351,7 +348,7 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
     const int left = record->area.left;
     const int top = record->area.top;
     const int bottom = record->area.bottom;
-    this->DrawRoundedOutline(left, top, right - left, bottom - top, g_worldMapNameColor);
+    this->DrawRoundedOutline(left, top, right - left, bottom - top, g_worldViewMgr.dungeonSelectTextColor);
   }
 
   {
