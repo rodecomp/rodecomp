@@ -646,3 +646,12 @@ inline auto std::_Hash<std::_Uset_traits<unsigned int,std::_Uhash_compare<unsign
 
   return {_List._Make_iter(_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release())), true};
 }
+
+template <>
+// OFFSET: 0x004EFFE0
+// FUNCTION: fn_49428
+constexpr std::_Tidy_guard<std::vector<char>>::~_Tidy_guard() {
+  if (_Target) {
+    _Target->_Tidy();
+  }
+}
