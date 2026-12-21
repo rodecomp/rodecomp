@@ -66,6 +66,10 @@ public:
   const char* GetResName() const;
   int GetTagId() const;
   int GetActiveType() const;
+  void SetActive(std::uint8_t active);
+  void SetName(const std::string& name);
+  void SetId(std::int64_t id);
+  void SetResName(const std::string& resName);
 };
 
 #pragma pack(push, 1)

@@ -101,6 +101,30 @@ bool RuneData::IsSame(const RuneData& other) const {
   return this->m_id == other.m_id && this->m_tagId == other.m_tagId;
 }
 
+// OFFSET: 0x00768740
+// FUNCTION: fn_49251
+void RuneData::SetActive(std::uint8_t active) {
+  this->m_active = active;
+}
+
+// OFFSET: 0x00768750
+// FUNCTION: fn_49252
+void RuneData::SetName(const std::string& name) {
+  this->m_name = name;
+}
+
+// OFFSET: 0x00768790
+// FUNCTION: fn_49253
+void RuneData::SetId(std::int64_t id) {
+  this->m_id = id;
+}
+
+// OFFSET: 0x00768930
+// FUNCTION: fn_49254
+void RuneData::SetResName(const std::string& resName) {
+  this->m_resName = resName;
+}
+
 // OFFSET: 0x007660C0
 // FUNCTION: fn_08112
 void CRuneSystemMgr::AddRune(int tagId, int type, std::int64_t id, const std::string& resName, int activeType) {
@@ -116,9 +140,9 @@ void CRuneSystemMgr::AddRune(int tagId, int type, std::int64_t id, const std::st
     rune = new RuneSetData();
   }
 
-  rune->m_id = id;
+  rune->SetId(id);
   rune->m_tagId = tagId;
-  rune->m_resName = resName;
+  rune->SetResName(resName);
   rune->m_activeType = activeType;
   tag->m_runes[type].push_back(rune);
 }
@@ -585,7 +609,7 @@ void CRuneSystemMgr::Reset() {
     for (int type = 0; type < 2; ++type) {
       for (std::vector<RuneData*>::iterator runeIt = tag->m_runes[type].begin(); tag->m_runes[type].end() != runeIt; ++runeIt) {
         if (*runeIt) {
-          (*runeIt)->m_active = false;
+          (*runeIt)->SetActive(false);
           if (type == 0) {
             RuneSetData* runeSet = dynamic_cast<RuneSetData*>(*runeIt);
             runeSet->m_grade = 0;
@@ -829,7 +853,7 @@ int CRuneSystemMgr::SetRuneGrade(int tagId, int type, std::int64_t id, int grade
     return RUNE_GRADE_UPDATE_RUNE_NOT_FOUND;
   }
 
-  rune->m_active = true;
+  rune->SetActive(true);
   if (type == 0) {
     RuneSetData* runeSet = static_cast<RuneSetData*>(rune);
     const int oldGrade = runeSet->m_grade;
@@ -939,7 +963,7 @@ void CRuneSystemMgr::InsertRuneSlot(int tagId, std::int64_t runeSetId, int runeI
 void CRuneSystemMgr::SetRuneName(int tagId, int type, std::int64_t runeId, const std::string& name) {
   RuneData* rune = this->FindRune(tagId, type, runeId, nullptr);
   if (rune) {
-    rune->m_name = name;
+    rune->SetName(name);
   }
 }
 
