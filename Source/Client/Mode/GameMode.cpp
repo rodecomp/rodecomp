@@ -7142,16 +7142,112 @@ static_assert(offsetof(GameModeUiKindTextMessage, text) == 0x0E);
 static_assert(offsetof(GameModeUiNavigationMessage, id) == 0x32);
 static_assert(offsetof(GameModeUiDestinationMessage, y) == 0x28);
 static_assert(offsetof(GameModeUiDragMessage, options) == 0x178);
-// INLINED
-static void StartReplayNavigation(const GameModeUiNavigationMessage* navigation) {
+// OFFSET: 0x00CE8990
+// FUNCTION: fn_49023
+void CGameMode::ReceiveUiEditTexts(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(values->values[0]));
+  if (window != nullptr) {
+    window->RestoreEditTexts(reinterpret_cast<const unsigned char*>(&values->values[1]));
+  }
+}
+
+// OFFSET: 0x00CE89C0
+// FUNCTION: fn_49024
+void CGameMode::ReceiveUiExchangeItemCount(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  this->exchangeItemCnt = values->values[0];
+}
+
+// OFFSET: 0x00CE89E0
+// FUNCTION: fn_49025
+void CGameMode::ReceiveUiModeMessage(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  this->SendMsg(values->values[0], values->values[1], values->values[2], values->values[3], 0);
+  this->SendMsg(MM_CANCEL_USE_SKILL, 0, 0, 0, 0);
+}
+
+// OFFSET: 0x00CE8A20
+// FUNCTION: fn_49026
+void CGameMode::ReceiveUiWhisper(const unsigned char* message) {
+  const GameModeUiWhisperMessage* whisper = reinterpret_cast<const GameModeUiWhisperMessage*>(message);
+  this->lastWhisperName.assign(whisper->target, std::strlen(whisper->target));
+  this->lastWhisper.assign(whisper->text, std::strlen(whisper->text));
+}
+
+// OFFSET: 0x00CE8A70
+// FUNCTION: fn_49027
+void CGameMode::ReceiveUiStartNavigation(const unsigned char* message) {
+  const GameModeUiNavigationMessage* navigation = reinterpret_cast<const GameModeUiNavigationMessage*>(message);
   g_navigationManager.StartNavigation(
     std::string(navigation->name), navigation->kind, navigation->mode, navigation->flag, navigation->x, navigation->y, navigation->id
   );
 }
 
-// INLINED
-static void SetReplayDestination(const GameModeUiDestinationMessage* destination) {
+// OFFSET: 0x00CE8B10
+// FUNCTION: fn_49028
+void CGameMode::ReceiveUiNavigationStates(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  std::vector<char> states(values->length - 6, 0);
+  std::memcpy(&states[0], values->values, states.size());
+  g_windowMgr.CloseWindow(WID_COMBOBOXWND);
+  g_navigationManager.LoadStates(states);
+  if (g_windowMgr.navigationWnd != nullptr) {
+    g_windowMgr.navigationWnd->FillRouteGroups();
+  }
+}
+
+// OFFSET: 0x00CE8C30
+// FUNCTION: fn_49029
+void CGameMode::ReceiveUiNavigationDestination(const unsigned char* message) {
+  const GameModeUiDestinationMessage* destination = reinterpret_cast<const GameModeUiDestinationMessage*>(message);
   g_navigationManager.SetDestinationMap(std::string(destination->mapName), destination->x, destination->y);
+}
+
+// OFFSET: 0x00CE8CC0
+// FUNCTION: fn_49031
+void CGameMode::ReceiveUiWindowValues(unsigned char* message) {
+  GameModeUiMessage* values = reinterpret_cast<GameModeUiMessage*>(message);
+  if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND) {
+    values->values[1] = ID_CANCEL;
+  }
+  if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND_MODE_1) {
+    return;
+  }
+  UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(values->values[0]));
+  if (window != nullptr) {
+    window->SendMsg(nullptr, values->values[5], values->values[1], values->values[2], values->values[3], values->values[4]);
+  }
+}
+
+// OFFSET: 0x00CE8D20
+// FUNCTION: fn_49033
+void CGameMode::ReceiveUiNavigationMessage(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  if (values->values[0] == WID_NAVIGATIONV4WND && g_windowMgr.navigationWnd != nullptr) {
+    g_windowMgr.navigationWnd->SendMsg(nullptr, values->values[1], values->values[2], reinterpret_cast<std::intptr_t>(&values->values[3]), 0, 0);
+  }
+}
+
+// OFFSET: 0x00CE8D60
+// FUNCTION: fn_49034
+void CGameMode::ReceiveUiStoreTitle(const unsigned char* message) {
+  const GameModeUiKindTextMessage* text = reinterpret_cast<const GameModeUiKindTextMessage*>(message);
+  switch (text->kind) {
+  case WID_MERCHANTSHOPMAKEWND_MODE_1:
+    g_session.storeTitle.assign(text->text, std::strlen(text->text));
+    break;
+  case WID_MERCHANTSHOPMAKEWND:
+    g_session.storeTitle.assign(text->text, std::strlen(text->text));
+    break;
+  }
+}
+
+// OFFSET: 0x00CE8DC0
+// FUNCTION: fn_49035
+void CGameMode::ReceiveUiOpenWindow(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  g_windowMgr.EnsureWindow(values->values[0]);
 }
 
 // OFFSET: 0x00CCF680
@@ -7175,15 +7271,11 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
   case REPLAY_UI_DROP:
     this->ReceiveUiDragMessage(message);
     break;
-  case REPLAY_UI_EDIT_TEXTS: {
-    UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(values->values[0]));
-    if (window != nullptr) {
-      window->RestoreEditTexts(reinterpret_cast<const unsigned char*>(&values->values[1]));
-    }
+  case REPLAY_UI_EDIT_TEXTS:
+    this->ReceiveUiEditTexts(message);
     break;
-  }
   case REPLAY_UI_EXCHANGE_ITEM_COUNT:
-    this->exchangeItemCnt = values->values[0];
+    this->ReceiveUiExchangeItemCount(message);
     break;
   case REPLAY_UI_CHATROOM_SETTINGS: {
     char buffer[200];
@@ -7200,66 +7292,32 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
     break;
   }
   case REPLAY_UI_MODE_MESSAGE:
-    this->SendMsg(values->values[0], values->values[1], values->values[2], values->values[3], 0);
-    this->SendMsg(MM_CANCEL_USE_SKILL, 0, 0, 0, 0);
+    this->ReceiveUiModeMessage(message);
     break;
-  case REPLAY_UI_WHISPER: {
-    const GameModeUiWhisperMessage* whisper = reinterpret_cast<const GameModeUiWhisperMessage*>(message);
-    this->lastWhisperName.assign(whisper->target, std::strlen(whisper->target));
-    this->lastWhisper.assign(whisper->text, std::strlen(whisper->text));
+  case REPLAY_UI_WHISPER:
+    this->ReceiveUiWhisper(message);
     break;
-  }
-  case REPLAY_UI_STORE_TITLE: {
-    const GameModeUiKindTextMessage* text = reinterpret_cast<const GameModeUiKindTextMessage*>(message);
-    switch (text->kind) {
-    case WID_MERCHANTSHOPMAKEWND_MODE_1:
-      g_session.storeTitle.assign(text->text, std::strlen(text->text));
-      break;
-    case WID_MERCHANTSHOPMAKEWND:
-      g_session.storeTitle.assign(text->text, std::strlen(text->text));
-      break;
-    }
+  case REPLAY_UI_STORE_TITLE:
+    this->ReceiveUiStoreTitle(message);
     break;
-  }
   case REPLAY_UI_NAVIGATION_MESSAGE:
-    if (values->values[0] == WID_NAVIGATIONV4WND && g_windowMgr.navigationWnd != nullptr) {
-      g_windowMgr.navigationWnd->SendMsg(nullptr, values->values[1], values->values[2], reinterpret_cast<std::intptr_t>(&values->values[3]), 0, 0);
-    }
+    this->ReceiveUiNavigationMessage(message);
     break;
   case REPLAY_UI_OPEN_WINDOW:
-    g_windowMgr.EnsureWindow(values->values[0]);
+    this->ReceiveUiOpenWindow(message);
     break;
-  case REPLAY_UI_START_NAVIGATION: {
-    StartReplayNavigation(reinterpret_cast<const GameModeUiNavigationMessage*>(message));
+  case REPLAY_UI_START_NAVIGATION:
+    this->ReceiveUiStartNavigation(message);
     break;
-  }
-  case REPLAY_UI_NAVIGATION_STATES: {
-    std::vector<char> states(values->length - 6, 0);
-    std::memcpy(&states[0], values->values, states.size());
-    g_windowMgr.CloseWindow(WID_COMBOBOXWND);
-    g_navigationManager.LoadStates(states);
-    if (g_windowMgr.navigationWnd != nullptr) {
-      g_windowMgr.navigationWnd->FillRouteGroups();
-    }
+  case REPLAY_UI_NAVIGATION_STATES:
+    this->ReceiveUiNavigationStates(message);
     break;
-  }
-  case REPLAY_UI_NAVIGATION_DESTINATION: {
-    SetReplayDestination(reinterpret_cast<const GameModeUiDestinationMessage*>(message));
+  case REPLAY_UI_NAVIGATION_DESTINATION:
+    this->ReceiveUiNavigationDestination(message);
     break;
-  }
-  case REPLAY_UI_WINDOW_VALUES: {
-    if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND) {
-      values->values[1] = ID_CANCEL;
-    }
-    if (values->values[1] == ID_OK && values->values[0] == WID_MERCHANTSHOPMAKEWND_MODE_1) {
-      break;
-    }
-    UIWindow* window = g_windowMgr.LookupWindow(static_cast<WindowId>(values->values[0]));
-    if (window != nullptr) {
-      window->SendMsg(nullptr, values->values[5], values->values[1], values->values[2], values->values[3], values->values[4]);
-    }
+  case REPLAY_UI_WINDOW_VALUES:
+    this->ReceiveUiWindowValues(message);
     break;
-  }
   case REPLAY_UI_CLOSE_WINDOW:
     g_windowMgr.CloseWindowExcept251(values->values[0]);
     break;
@@ -7508,18 +7566,7 @@ void CGameMode::End() {
   g_renderer->ClearFrame();
   g_renderer->atlas.Clear();
   g_windowMgr.SaveShortcutItems();
-  char subKey[512];
-  std::strcpy(subKey, g_subKey);
-  std::strcat(subKey, "\\NameBaloon");
-  std::strcat(subKey, "\\");
-  std::strcat(subKey, g_session.m_serverName.c_str());
-  HKEY key;
-  DWORD disposition = 0;
-  if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
-    DWORD value = g_serviceOptions.Get(TT_NAME_ABOVE_HEAD_ON_OFF) != 0;
-    RegSetValueExA(key, "POS", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&value), sizeof(value));
-    RegCloseKey(key);
-  }
+  this->SaveNameBalloonPosToReg();
 
   if (this->canRotateView) {
     g_outdoorCameraPitch = g_cameraPitch;
@@ -8013,8 +8060,9 @@ std::uint32_t g_gameTickInterval = 12000;
 // GLOBAL: gl_25332
 int g_window315Enabled = 1;
 
-// INLINED
-inline void CGameMode::InitNameBalloonPosFromReg() {
+// OFFSET: 0x00CD5D10
+// FUNCTION: fn_49018
+void CGameMode::InitNameBalloonPosFromReg() {
   char subKey[512];
   std::strcpy(subKey, g_subKey);
   std::strcat(subKey, "\\NameBaloon");
@@ -8032,6 +8080,23 @@ inline void CGameMode::InitNameBalloonPosFromReg() {
       g_serviceOptions.Set(TT_NAME_ABOVE_HEAD_ON_OFF, position == 1);
       RegCloseKey(valueKey);
     }
+  }
+}
+
+// OFFSET: 0x00CED920
+// FUNCTION: fn_49019
+void CGameMode::SaveNameBalloonPosToReg() {
+  char subKey[512];
+  std::strcpy(subKey, g_subKey);
+  std::strcat(subKey, "\\NameBaloon");
+  std::strcat(subKey, "\\");
+  std::strcat(subKey, g_session.m_serverName.c_str());
+  HKEY key;
+  DWORD disposition = 0;
+  if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
+    DWORD value = g_serviceOptions.Get(TT_NAME_ABOVE_HEAD_ON_OFF) != 0;
+    RegSetValueExA(key, "POS", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&value), sizeof(value));
+    RegCloseKey(key);
   }
 }
 
@@ -8655,6 +8720,16 @@ static std::string MapFileName(const char* name) {
   return std::string(name);
 }
 
+// OFFSET: 0x00CD6CC0
+// FUNCTION: fn_49021
+void CGameMode::StartSchedules() {
+  std::uint64_t now = _Xtime_get_ticks();
+  g_timeScheduler->AddSchedule(new CCheckGDISchedule(now, 60000, SCHEDULE_RANDOM_INTERVAL));
+  CPingLiveSchedule* ping = new CPingLiveSchedule(now, 5000);
+  g_session.m_pingLiveSchedule = ping->serial;
+  g_timeScheduler->AddSchedule(ping);
+}
+
 // OFFSET: 0x00CDDA50
 // FUNCTION: fn_21320
 void CGameMode::Initialize(const char* name) {
@@ -8747,11 +8822,7 @@ void CGameMode::Initialize(const char* name) {
   }
 
   if (g_replayAnimationScaling == 0) {
-    std::uint64_t now = _Xtime_get_ticks();
-    g_timeScheduler->AddSchedule(new CCheckGDISchedule(now, 60000, SCHEDULE_RANDOM_INTERVAL));
-    CPingLiveSchedule* ping = new CPingLiveSchedule(now, 5000);
-    g_session.m_pingLiveSchedule = ping->serial;
-    g_timeScheduler->AddSchedule(ping);
+    this->StartSchedules();
   }
 
   if (g_session.AreInventoryCategoriesEmpty()) {
@@ -9631,6 +9702,45 @@ void CGameMode::FollowHoverActor() {
   }
 }
 
+// OFFSET: 0x00CE1E70
+// FUNCTION: fn_49022
+void CGameMode::UpdateCursorOffset(ActorPickInfo* pick, int handled) {
+  this->cursorOffsetX = 0.0f;
+  this->cursorOffsetY = 0.0f;
+  if (handled == MOUSE_INPUT_UNHANDLED) {
+    const std::intptr_t mode = this->skillUseType;
+    g_session.UpdateMonsterInfoEnabled(mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL);
+    if (pick) {
+      int eligible = 0;
+      int offset;
+      if (this->skillId == AM_POTIONPITCHER) {
+        offset = g_session.IsCompanionJob(pick->job) && pick->kind == ACTOR_PICK_COMPANION;
+      } else {
+        if (g_session.monsterInfoEnabled && g_session.IsMonsterClass(pick->job)) {
+          eligible = 1;
+        } else if (g_serviceOptions.Get(TT_ITEM_SNAP_ON_OFF) && pick->kind == ACTOR_PICK_ITEM) {
+          eligible = 1;
+        }
+        offset = 0;
+        switch (pick->kind) {
+        case ACTOR_PICK_PET:
+        case ACTOR_PICK_COMPANION:
+          break;
+        default:
+          offset = eligible;
+          break;
+        }
+      }
+      if (offset) {
+        const float bottom = pick->corners[1].y;
+        const float halfHeight = (pick->corners[0].y - bottom) * g_depthAverageHalf;
+        this->cursorOffsetX = (pick->corners[0].x - pick->corners[1].x) * g_depthAverageHalf + pick->corners[1].x - static_cast<float>(g_mouse.x);
+        this->cursorOffsetY = halfHeight + bottom - static_cast<float>(g_mouse.y);
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00CE0B80
 // FUNCTION: fn_21330
 void CGameMode::ProcessInput() {
@@ -9685,40 +9795,7 @@ void CGameMode::ProcessInput() {
     this->OpenActorMenu(pick, handled);
   }
 
-  this->cursorOffsetX = 0.0f;
-  this->cursorOffsetY = 0.0f;
-  if (handled == MOUSE_INPUT_UNHANDLED) {
-    const std::intptr_t mode = this->skillUseType;
-    g_session.UpdateMonsterInfoEnabled(mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL);
-    if (pick) {
-      int offset;
-      if (this->skillId == AM_POTIONPITCHER) {
-        offset = g_session.IsCompanionJob(pick->job) && pick->kind == ACTOR_PICK_COMPANION;
-      } else {
-        int eligible = 0;
-        if (g_session.monsterInfoEnabled && g_session.IsMonsterClass(pick->job)) {
-          eligible = 1;
-        } else if (g_serviceOptions.Get(TT_ITEM_SNAP_ON_OFF) && pick->kind == ACTOR_PICK_ITEM) {
-          eligible = 1;
-        }
-        offset = 0;
-        switch (pick->kind) {
-        case ACTOR_PICK_PET:
-        case ACTOR_PICK_COMPANION:
-          break;
-        default:
-          offset = eligible;
-          break;
-        }
-      }
-      if (offset) {
-        const float bottom = pick->corners[1].y;
-        const float halfHeight = (pick->corners[0].y - bottom) * g_depthAverageHalf;
-        this->cursorOffsetX = (pick->corners[0].x - pick->corners[1].x) * g_depthAverageHalf + pick->corners[1].x - static_cast<float>(g_mouse.x);
-        this->cursorOffsetY = halfHeight + bottom - static_cast<float>(g_mouse.y);
-      }
-    }
-  }
+  this->UpdateCursorOffset(pick, handled);
 
   this->MarkWorldOcclusion();
   if (this->isPlayerDead == 0 && (this->isOnQuest == 0 || this->scene->player->actorWindows[3] != 0) && !blocker && g_windowMgr.itemStoreWnd == nullptr &&

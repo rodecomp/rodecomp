@@ -270,6 +270,9 @@ public:
   void InitializeCamera();
   void ReloadScene();
   void InitNameBalloonPosFromReg();
+  void SaveNameBalloonPosToReg();
+  void StartSchedules();
+  void UpdateCursorOffset(ActorPickInfo* pick, int handled);
   void InitializeState();
   __declspec(noinline) std::string GetMapResource(unsigned int index);
   void RequestPlayerAction(int target, int argument);
@@ -1001,6 +1004,17 @@ public:
   void ReceivePartyItemPickupNotice(const unsigned char* packet);
   void ProcessUiMessage(unsigned char* message);
   void ReceiveUiDragMessage(const unsigned char* message);
+  void ReceiveUiEditTexts(const unsigned char* message);
+  void ReceiveUiExchangeItemCount(const unsigned char* message);
+  void ReceiveUiModeMessage(const unsigned char* message);
+  void ReceiveUiWhisper(const unsigned char* message);
+  void ReceiveUiStartNavigation(const unsigned char* message);
+  void ReceiveUiNavigationStates(const unsigned char* message);
+  void ReceiveUiNavigationDestination(const unsigned char* message);
+  void ReceiveUiWindowValues(unsigned char* message);
+  void ReceiveUiNavigationMessage(const unsigned char* message);
+  void ReceiveUiStoreTitle(const unsigned char* message);
+  void ReceiveUiOpenWindow(const unsigned char* message);
   void PlayItemUseEffect(int itemId, std::uint32_t aid);
   void ReceiveAddQuest64(const unsigned char* data);
   void ReceiveAddQuest(const unsigned char* data);
