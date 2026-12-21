@@ -457,6 +457,8 @@ public:
   // FUNCTION: fn_49613
   // OFFSET: 0x009DBEA0
   // FUNCTION: fn_49614
+  // OFFSET: 0x00A6FD80
+  // FUNCTION: fn_49615
   void ClearData() {
     this->data.clear();
     this->selected = static_cast<unsigned int>(-1);
