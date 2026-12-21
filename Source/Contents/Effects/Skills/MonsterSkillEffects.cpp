@@ -2182,7 +2182,8 @@ void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
   int indexedCount = spriteResource->indexedCount;
   for (int index = 0; index < indexedCount; ++index) {
     std::vector<SpriteRleImage*> images = spriteResource->images[index];
-    for (SpriteRleImage* image : images) {
+    for (auto it = images.begin(); it != images.end(); ++it) {
+      SpriteRleImage* image = *it;
       if (image != nullptr) {
         std::string imageInfo;
         imageInfo += " w:" + std::to_string(image->width) + ", h:" + std::to_string(image->height) +
