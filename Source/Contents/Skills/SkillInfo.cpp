@@ -491,7 +491,8 @@ __forceinline CSkillObjectAction* CreateSkillObjectAction(CSkillActionMgr* mgr, 
 // GLOBAL: gl_24640
 CSkillActionMgr* g_skillActionMgr;
 
-// INLINED
+// OFFSET: 0x005B00C0
+// FUNCTION: fn_49263
 CSkillActionMgr::~CSkillActionMgr() = default;
 
 // INLINED
