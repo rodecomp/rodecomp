@@ -1644,8 +1644,12 @@ void UINavigationV4Wnd::OnLBtnUp(int x, int y) {
   }
 }
 
+// OFFSET: 0x00411660
+// FUNCTION: fn_48960
 // GLOBAL: gl_25052
 static const std::string g_windowNaviLinkTag = "<NAVIL>";
+// OFFSET: 0x00411600
+// FUNCTION: fn_48961
 // GLOBAL: gl_25053
 static const std::string g_windowNaviLinkCloseTag = "</NAVIL>";
 
