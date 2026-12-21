@@ -11,6 +11,7 @@
 #include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Resource/ResourceMgr.h"
+#include "Resource/World/TerrainResource.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
 #include "Render/Textures/Texture.h"
@@ -1067,7 +1068,7 @@ __declspec(noinline) bool CNaviData::CollectLinksTo(CNaviInfo* target, std::vect
 
 // OFFSET: 0x00B89970
 // FUNCTION: fn_19388
-int CNaviData::DestinationCount() const {
+__declspec(noinline) int CNaviData::DestinationCount() const {
   return static_cast<int>(this->destinations.size());
 }
 
@@ -1512,6 +1513,45 @@ bool CNavigationManager::LoadTargetPreview() {
     this->previewTexture = g_texMgr.Load("유저인터페이스\\navigation_interface\\NoImage.bmp", 0, false, true, false);
   }
   return true;
+}
+
+
+// OFFSET: 0x00B9D860
+// FUNCTION: fn_50043
+bool CNavigationManager::CollectReachableLinks(std::string mapName, int x, int y, std::vector<NaviLink>& links) {
+  bool found = false;
+  if (!this->data.DestinationCount() || mapName.empty()) {
+    return false;
+  }
+  CNaviInfo* info = this->FindObject(mapName.c_str());
+  if (!info) {
+    return false;
+  }
+  C3dAttr terrain;
+  MovementRouteInterpolation route;
+  std::string filename(mapName);
+  filename += ".gat";
+  if (!terrain.Load(filename.c_str()) || !terrain.Walkable(x, y)) {
+    return false;
+  }
+  this->pathFinder.SetAttr(&terrain);
+  links.clear();
+  for (auto it = info->LinksBegin(); it != info->LinksEnd(); ++it) {
+    if (this->pathFinder.FindPath(1, x, y, 8, 8, (*it)->GetCell().first, (*it)->GetCell().second, 10, route, 15)) {
+      NaviLink entry{*it, static_cast<int>(route.points.size())};
+      links.push_back(entry);
+      for (auto next = (*it)->LinksBegin(); next != (*it)->LinksEnd(); ++next) {
+        entry.link = next->link;
+        entry.cost = static_cast<int>(route.points.size());
+        links.push_back(entry);
+      }
+      found = true;
+      break;
+    }
+    this->pathFinder.Reset();
+  }
+  this->pathFinder.Reset();
+  return found;
 }
 
 // OFFSET: 0x00BA02F0

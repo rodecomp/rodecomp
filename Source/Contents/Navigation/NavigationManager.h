@@ -596,6 +596,8 @@ public:
   bool SetDestinationMap(std::string mapName, int x, int y);
   int RecordDestination(std::string name, int x, int y);
   bool LoadTargetPreview();
+  bool BuildRouteLinesFor(NavigationTarget target, std::pair<int, int> position, int size);
+  bool CollectReachableLinks(std::string mapName, int x, int y, std::vector<NaviLink>& links);
   bool BuildTargetRouteLines();
   bool RouteToSavedTarget(std::pair<int, int> cell);
   void SetRouteOptions(unsigned char mode);
