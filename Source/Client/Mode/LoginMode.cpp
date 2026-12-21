@@ -2633,7 +2633,7 @@ void CLoginMode::ReceiveAcceptLogin(const AcceptLoginPacket* packet, int version
 
   {
     unsigned char digest[16] = {};
-    ComputeLoginDigest(digest, std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(packet), offsetof(AcceptLoginPacket, body)));
+    ComputeLoginDigest(digest, std::span<const char>(reinterpret_cast<const char*>(packet), offsetof(AcceptLoginPacket, body)));
     g_pakRegistry.ApplyAuxiliary(std::span<const std::uint8_t>(digest));
     SecureZeroMemory(digest, sizeof(digest));
   }
@@ -3481,8 +3481,7 @@ void CLoginMode::OnChangeState(int value) {
       constexpr std::array<char, 44> source = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0xF3CB6F7711A71B6DULL);
       this->wallpaperName = std::string(OBFUSCATE_DECRYPT(0xF3CB6F7711A71B6DULL, source));
     } else {
-      constexpr std::array<char, 43> source = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL);
-      this->wallpaperName = std::string(OBFUSCATE_DECRYPT(0x839B27DF8F5967B3ULL, source));
+      this->wallpaperName = std::string(OBFUSCATE_TEXT("유저인터페이스\\login_interface\\warning.bmp", 0x839B27DF8F5967B3ULL));
     }
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     if (g_replayMode) {
@@ -3501,8 +3500,7 @@ void CLoginMode::OnChangeState(int value) {
     window->Move(UIX(120), UIY(90));
     constexpr std::array<char, 13> disagreeSource = OBFUSCATE_SOURCE("btn_disagree", 0x9FED7DA189490D5DULL);
     window->SendMsg(nullptr, UM_ADD_BUTTON, ID_CLOSE, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x9FED7DA189490D5DULL, disagreeSource)), 0, 0);
-    constexpr std::array<char, 10> agreeSource = OBFUSCATE_SOURCE("btn_agree", 0x452FEF0D7FC95565ULL);
-    window->SendMsg(nullptr, UM_ADD_BUTTON, ID_NEXT, reinterpret_cast<std::intptr_t>(OBFUSCATE_DECRYPT(0x452FEF0D7FC95565ULL, agreeSource)), 0, 0);
+    window->SendMsg(nullptr, UM_ADD_BUTTON, ID_NEXT, reinterpret_cast<std::intptr_t>([] { constexpr auto crypted = OBFUSCATE_SOURCE("btn_agree", 0x452FEF0D7FC95565ULL); constexpr std::array<char, sizeof(crypted.data)> source0 = crypted; constexpr std::array<char, sizeof(crypted.data)> source1 = source0; thread_local EncryptedName<sizeof(source1), 0x452FEF0D7FC95565ULL> name(source1); return name.Text(); }()), 0, 0);
     if (g_serviceType == ServiceIndonesia) {
       window->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(GetLicenceText()), 0, 53, 0);
     } else {
@@ -3530,7 +3528,8 @@ void CLoginMode::OnChangeState(int value) {
   DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() \
   DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_8()
       DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64()
-      DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64() DEAD_INLINE_STEP_64()
+      DEAD_INLINE_STEP_8() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1()
+      DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1() DEAD_INLINE_STEP_1()
 #undef DEAD_INLINE_STEP_64
 #undef DEAD_INLINE_STEP_8
 #undef DEAD_INLINE_STEP_1
@@ -3540,12 +3539,10 @@ void CLoginMode::OnChangeState(int value) {
     ConnectionEndpoint endpoint{};
     if (!std::strstr(g_session.m_launchServerName, "Dev")) {
       const int port = rand() % 3 + 6951;
-      constexpr std::array<char, 26> hostSource = OBFUSCATE_SOURCE("kro-agency.ragnarok.co.kr", 0x7941D76335CFA14FULL);
-      const char* hostText = OBFUSCATE_DECRYPT(0x7941D76335CFA14FULL, hostSource);
-      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s:%d", 0x7321C3814F8799E1ULL), hostText, port);
+      const char* hostText = OBFUSCATE_DECRYPT(0x7941D76335CFA14FULL, OBFUSCATE_SOURCE_ARRAY_CHAR("kro-agency.ragnarok.co.kr", 0x7941D76335CFA14FULL));
+      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("%s:%d", 0x7321C3814F8799E1ULL), hostText, port);
     } else {
-      constexpr std::array<char, 34> hostSource = OBFUSCATE_SOURCE("kro-qm-agency.ragnarok.co.kr:6951", 0x7115D9F973F913C9ULL);
-      const char* hostText = OBFUSCATE_DECRYPT(0x7115D9F973F913C9ULL, hostSource);
+      const char* hostText = [] { constexpr auto crypted = OBFUSCATE_SOURCE("kro-qm-agency.ragnarok.co.kr:6951", 0x7115D9F973F913C9ULL); constexpr std::array<char, sizeof(crypted.data)> source0 = crypted; constexpr std::array<char, sizeof(crypted.data)> source1 = source0; thread_local EncryptedName<sizeof(source1), 0x7115D9F973F913C9ULL> name(source1); return name.Text(); }();
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0xCB1D253B7FE1F563ULL), hostText);
     }
 
@@ -3558,9 +3555,9 @@ void CLoginMode::OnChangeState(int value) {
       std::memcpy(packet.code, code.Text(), sizeof(packet.code));
       StringFormat(packet.name, sizeof(packet.name), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x234977DDB54BC71DULL), this->m_accountId);
       char password[33] = {};
-      StringFormat(password, sizeof(password), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0xEF6D1D893F2B2DC5ULL), this->m_password);
+      StringFormat(password, sizeof(password), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY("%s", 0xEF6D1D893F2B2DC5ULL, char).Text(), this->m_password);
       DecryptRijndael256(password, packet.password);
-      StringFormat(packet.extra, sizeof(packet.extra), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x39A39F87DD5F535BULL), this->loginExtra);
+      StringFormat(packet.extra, sizeof(packet.extra), static_cast<std::size_t>(-1), [] { constexpr auto crypted = OBFUSCATE_SOURCE("%s", 0x39A39F87DD5F535BULL); constexpr std::array<char, sizeof(crypted.data)> source0 = crypted; thread_local EncryptedName<sizeof(source0), 0x39A39F87DD5F535BULL> name(source0); return name.Text(); }(), this->loginExtra);
       GetRagConnection().Send(sizeof(packet), &packet);
       this->otpStarted = timeGetTime();
       this->waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
@@ -3612,7 +3609,7 @@ void CLoginMode::OnChangeState(int value) {
     this->wallpaperName = g_loginWallpaperName;
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     UISelectServerWnd* window = static_cast<UISelectServerWnd*>(g_windowMgr.EnsureWindow(WID_SELECTSERVERWND));
-    window->SendMsg(nullptr, UM_SET_TARGET, LMM_SELECTSVR, reinterpret_cast<std::intptr_t>(OBFUSCATE_BYTES_TEXT("NUMSERVER", 0x6FE153231D879777ULL)), 0, 0);
+    window->SendMsg(nullptr, UM_SET_TARGET, LMM_SELECTSVR, reinterpret_cast<std::intptr_t>(OBFUSCATE_ARRAY("NUMSERVER", 0x6FE153231D879777ULL, char).Text()), 0, 0);
     for (int i = 0; i < this->serverCount; ++i) {
       const ServerAddress2& server = this->serverList[i];
       char text[64];
@@ -3731,9 +3728,9 @@ void CLoginMode::OnChangeState(int value) {
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     ConnectionEndpoint endpoint;
     if (!std::strstr(g_session.m_launchServerName, "Dev")) {
-      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x33133B977BCD03CDULL), OBFUSCATE_ARRAY_TEXT("kro-acc1.ragnarok.co.kr:6900", 0x2FEB8739E5975BD1ULL, char));
+      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x33133B977BCD03CDULL), [] { constexpr auto crypted = OBFUSCATE_SOURCE("kro-acc1.ragnarok.co.kr:6900", 0x2FEB8739E5975BD1ULL); constexpr std::array<char, sizeof(crypted.data)> source0 = crypted; constexpr std::array<char, sizeof(crypted.data)> source1 = source0; constexpr std::array<char, sizeof(crypted.data)> source2 = source1; constexpr std::array<char, sizeof(crypted.data)> source3 = source2; thread_local EncryptedName<sizeof(source3), 0x2FEB8739E5975BD1ULL> name(source3); return name.Text(); }());
     } else {
-      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x6BA1C1132F033B75ULL), OBFUSCATE_ARRAY_TEXT("kro-qm-1a.ragnarok.co.kr:6900", 0xA12DAB392545D72FULL, char));
+      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_DECRYPT(0x6BA1C1132F033B75ULL, OBFUSCATE_SOURCE_ARRAY_CHAR("%s", 0x6BA1C1132F033B75ULL)), OBFUSCATE_ARRAY_TEXT("kro-qm-1a.ragnarok.co.kr:6900", 0xA12DAB392545D72FULL, char));
     }
 
     this->connectionReady = GetRagConnection().Connect(endpoint);
@@ -3767,7 +3764,7 @@ void CLoginMode::OnChangeState(int value) {
         const char* ip;
         hostent* resolved = gethostbyname(hostName);
         if (resolved == nullptr) {
-          ip = OBFUSCATE_ARRAY_TEXT("111.111.111.111", 0x4F637DC51307B759ULL, char);
+          ip = OBFUSCATE_ARRAY("111.111.111.111", 0x4F637DC51307B759ULL, char).Text();
         } else {
           ip = inet_ntoa(*reinterpret_cast<in_addr*>(resolved->h_addr_list[0]));
         }
@@ -3919,7 +3916,7 @@ void CLoginMode::OnChangeState(int value) {
       DWORD disposition = 0;
       HKEY key;
       if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, keyName, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
-        RegSetValueExA(key, OBFUSCATE_BYTES_TEXT("CASH_CATEGORY", 0x8D1D0FF1AF2B13F7ULL), 0, REG_DWORD, reinterpret_cast<const BYTE*>(&category), sizeof(category));
+        RegSetValueExA(key, [] { constexpr auto crypted = OBFUSCATE_SOURCE("CASH_CATEGORY", 0x8D1D0FF1AF2B13F7ULL); constexpr std::array<char, sizeof(crypted.data)> source0 = crypted; constexpr std::array<char, sizeof(crypted.data)> source1 = source0; thread_local EncryptedName<sizeof(source1), 0x8D1D0FF1AF2B13F7ULL> name(source1); return name.Text(); }(), 0, REG_DWORD, reinterpret_cast<const BYTE*>(&category), sizeof(category));
         RegCloseKey(key);
       }
 
@@ -3965,7 +3962,7 @@ void CLoginMode::OnChangeState(int value) {
     const unsigned char flags = g_serviceOptions.Get(TT_BOLD_NAME_TYPE_ON_OFF);
     g_session.SetServiceFlags(flags, flags);
     ReplayFileList::Instance().SetReplay(&Replay::Instance());
-    this->wallpaperName = std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\login_interface\\warning2.bmp", 0x4F99DF03C3EF31B7ULL, char));
+    this->wallpaperName = std::string([] { constexpr auto crypted = OBFUSCATE_SOURCE("유저인터페이스\\login_interface\\warning2.bmp", 0x4F99DF03C3EF31B7ULL); constexpr std::array<char, sizeof(crypted.data)> source0 = crypted; constexpr std::array<char, sizeof(crypted.data)> source1 = source0; thread_local EncryptedName<sizeof(source1), 0x4F99DF03C3EF31B7ULL> name(source1); return name.Text(); }());
     g_windowMgr.SetBackgroundSurface(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->wallpaperName.c_str()))));
     g_windowMgr.EnsureWindow(WID_NOTICECONFIRMWND)->SendMsg(nullptr, UM_SET_TARGET, LMM_SELECT_REPLAY_DATA, 0, 0, 0);
     break;
@@ -4012,7 +4009,7 @@ void CLoginMode::OnChangeState(int value) {
   case LOGIN_STATE_PLAY_REPLAY: {
     std::string key = GenerateRandomKey(47, std::random_device{}());
     unsigned char digest[16] = {};
-    ComputeLoginDigest(digest, { reinterpret_cast<const std::uint8_t*>(key.data()), key.size() });
+    ComputeLoginDigest(digest, key);
     g_pakRegistry.ApplyAuxiliary(std::span<const std::uint8_t>(digest));
     SecureZeroMemory(digest, sizeof(digest));
     g_windowMgr.CloseWindow(WID_ROULLETTEWND);
@@ -4042,7 +4039,7 @@ void CLoginMode::OnChangeState(int value) {
   }
   case LOGIN_STATE_SELECT_MAP: {
     UISelectServerWnd* window = static_cast<UISelectServerWnd*>(g_windowMgr.EnsureWindow(WID_SELECTSERVERWND));
-    window->SendMsg(nullptr, UM_SET_TARGET, LMM_SELECT_MAP, reinterpret_cast<std::intptr_t>(OBFUSCATE_BYTES_TEXT("NUMZONE", 0x9171997D6963C9F7ULL)), 0, 0);
+    window->SendMsg(nullptr, UM_SET_TARGET, LMM_SELECT_MAP, reinterpret_cast<std::intptr_t>(OBFUSCATE_STRING("NUMZONE", 0x9171997D6963C9F7ULL).Text()), 0, 0);
     for (unsigned int i = 0; i < this->mapStates.size(); ++i) {
       char mapName[16];
       std::strncpy(mapName, g_session.GatName2RswName(reinterpret_cast<const char*>(&this->mapStates[i].data)), sizeof(mapName));

@@ -52,8 +52,8 @@ void DeriveAuxiliaryKey(const std::uint8_t* digest, std::uint8_t* key) {
 
 // OFFSET: 0x0061D5B0
 // FUNCTION: fn_04430
-void ComputeLoginDigest(std::span<std::uint8_t, 16> digest, std::span<const std::uint8_t> data) {
-  GenerateLoginDigest(digest, data);
+void ComputeLoginDigest(std::span<std::uint8_t, 16> digest, std::span<const char> data) {
+  GenerateLoginDigest(digest, std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(data.data()), data.size()));
 }
 
 // OFFSET: 0x0061D5D0
