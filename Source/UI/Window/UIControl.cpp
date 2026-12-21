@@ -47,6 +47,27 @@
 #include <windows.h>
 
 template <>
+// OFFSET: 0x007CC350
+// FUNCTION: fn_49447
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<UIWindow* const, tagPOINT>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+// OFFSET: 0x007CC3A0
+// FUNCTION: fn_49448
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<UIWindow* const, tagPOINT>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
+template <>
 // OFFSET: 0x009EB400
 // FUNCTION: fn_49417
 inline std::map<int, std::function<CUIFrameWnd*()>>::_Mybase::~_Tree() noexcept {

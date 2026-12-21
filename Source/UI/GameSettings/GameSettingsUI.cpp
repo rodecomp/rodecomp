@@ -67,6 +67,27 @@ int g_textureFiltering;
 // GLOBAL: gl_24964
 int g_textureDetailLevel;
 
+template <>
+// OFFSET: 0x00A3D280
+// FUNCTION: fn_49445
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const TALKTYPE, int>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+// OFFSET: 0x00A3D4E0
+// FUNCTION: fn_49446
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const TALKTYPE, int>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    _Alnode_traits::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 // OFFSET: 0x00495460
 // FUNCTION: fn_48394
 // GLOBAL: gl_25086
