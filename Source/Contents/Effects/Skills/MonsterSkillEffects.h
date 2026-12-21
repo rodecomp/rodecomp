@@ -418,6 +418,7 @@ public:
   void SetParticleTexture(std::string name) override;
   void Close() override;
   void Init();
+  void UpdateParticle(CParticle* particle);
 
   /* 00CC */ EffectOffset offsets[2];
   /* 00E4 */ std::vector<CParticle*> particles;

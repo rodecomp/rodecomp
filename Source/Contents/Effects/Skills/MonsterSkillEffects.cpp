@@ -3146,6 +3146,20 @@ bool CRandomOptEffect::IsAlive() {
   return true;
 }
 
+// OFFSET: 0x00721370
+// FUNCTION: fn_49230
+__forceinline void CRandomOptEffect::UpdateParticle(CParticle* particle) {
+  if (particle) {
+    const int angle = static_cast<int>(static_cast<float>(particle->rowIndex) + particle->angle + 3.0f);
+    particle->angle = static_cast<float>(angle);
+
+    matrix rotation;
+    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.MakeYRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
+    particle->transform = rotation;
+  }
+}
+
 // OFFSET: 0x00721270
 // FUNCTION: fn_07372
 void CRandomOptEffect::OnProcess() {
@@ -3156,16 +3170,7 @@ void CRandomOptEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
 
-    if (particle) {
-      const int angle = static_cast<int>(
-          static_cast<float>(particle->rowIndex) + particle->angle + 3.0f);
-      particle->angle = static_cast<float>(angle);
-
-      matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
-      rotation.MakeYRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
-      particle->transform = rotation;
-    }
+    this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;
   }
