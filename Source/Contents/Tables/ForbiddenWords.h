@@ -21,6 +21,7 @@ struct ForbiddenWords {
   bool Load(const char* name);
   bool Allows(const char* text) const;
   bool Contains(const char* text) const;
+  bool CheckAndMask(char* text) const;
   void Mask(char* text, std::string* value = nullptr) const;
 };
 

@@ -133,6 +133,22 @@ bool ForbiddenWords::Contains(const char* text) const {
   return !this->Allows(text);
 }
 
+// GLOBAL: gl_29985
+std::string g_maskedForbiddenText;
+
+// OFFSET: 0x00AE5F30
+// FUNCTION: fn_48928
+bool ForbiddenWords::CheckAndMask(char* text) const {
+  if (!g_forbiddenWords.Allows(text)) {
+    {
+      std::string masked = "";
+      g_forbiddenWords.Mask(text, &masked);
+    }
+    g_maskedForbiddenText = text;
+  }
+  return true;
+}
+
 // OFFSET: 0x00AE6050
 // FUNCTION: fn_18061
 void ForbiddenWords::Mask(char* text, std::string* value) const {
