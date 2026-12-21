@@ -215,3 +215,10 @@ inline void std::_Func_class<void,RenewQuestUI::CUIQuestItem *,unsigned long con
 }
 
 template __forceinline const char* EncryptedName<45, 0x87E3D1C50D572DEFULL>::Text();
+
+template <>
+// OFFSET: 0x009BEED0
+// FUNCTION: fn_49429
+inline std::_Func_class<CUIFrameWnd*>::~_Func_class() noexcept {
+  this->_Tidy();
+}
