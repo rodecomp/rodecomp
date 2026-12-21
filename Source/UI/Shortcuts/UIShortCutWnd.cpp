@@ -1236,7 +1236,9 @@ UINewChatWnd::UINewChatWnd() : UIFrameWnd(0) {
 
 // OFFSET: 0x00914350
 // FUNCTION: fn_49333
-UINewChatWnd::~UINewChatWnd() = default;
+UINewChatWnd::~UINewChatWnd() {
+  SaveChatWndInfo();
+}
 
 // OFFSET: 0x00933D60
 // FUNCTION: fn_12738
