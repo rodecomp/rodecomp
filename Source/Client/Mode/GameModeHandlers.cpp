@@ -536,6 +536,44 @@ struct PACKET_ZC_NOTIFY_CLAN_CHAT {
   /* 0004 */ char memberName[24];
   /* 001C */ char message[1];
 };
+
+struct PACKET_ZC_PARTY_CONFIG {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char refuseInvite;
+};
+
+struct PACKET_ZC_PC_PURCHASE_RESULT {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char result;
+};
+
+struct PACKET_ZC_PLAY_NPC_BGM {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ char name[24];
+};
+
+struct PACKET_ZC_REFUSE_ENTER_ROOM {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char result;
+};
+
+struct PACKET_ZC_SEARCH_STORE_INFO_FAILED {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char reason;
+};
+
+struct PACKET_ZC_SETTING_WHISPER_PC {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char type;
+  /* 0003 */ unsigned char result;
+};
+
+struct PACKET_ZC_SETTING_WHISPER_PC2 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ char name[24];
+  /* 001A */ unsigned char type;
+  /* 001B */ unsigned char result;
+};
 #pragma pack(pop)
 
 #if defined(_WIN32) && !defined(_WIN64)
@@ -575,6 +613,13 @@ static_assert(sizeof(PACKET_ZC_MSG_STATE_CHANGE3) == 0x1D);
 static_assert(sizeof(PACKET_ZC_NOTIFY_EFFECT4) == 0x12);
 static_assert(sizeof(PACKET_ZC_SELECTCART) == 9);
 static_assert(sizeof(PACKET_ZC_NOTIFY_CLAN_CHAT) == 0x1D);
+static_assert(sizeof(PACKET_ZC_PARTY_CONFIG) == 0x3);
+static_assert(sizeof(PACKET_ZC_PC_PURCHASE_RESULT) == 0x3);
+static_assert(sizeof(PACKET_ZC_PLAY_NPC_BGM) == 0x1A);
+static_assert(sizeof(PACKET_ZC_REFUSE_ENTER_ROOM) == 0x3);
+static_assert(sizeof(PACKET_ZC_SEARCH_STORE_INFO_FAILED) == 0x3);
+static_assert(sizeof(PACKET_ZC_SETTING_WHISPER_PC) == 0x4);
+static_assert(sizeof(PACKET_ZC_SETTING_WHISPER_PC2) == 0x1C);
 struct GroundSkillSpawnData {
   /* 0000 */ std::uint32_t aid;
   /* 0004 */ std::uint32_t owner;
@@ -813,8 +858,9 @@ void CGameMode::ReceivePartyBookingUpdate(const unsigned char* packet) {
 
 // OFFSET: 0x00D3B9A0
 // FUNCTION: fn_21787
-void CGameMode::ReceiveToggleNotice(const unsigned char* packet) {
-  g_session.replaySessionFlag = packet[2];
+void CGameMode::ReceiveToggleNotice(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_PARTY_CONFIG*>(data);
+  g_session.replaySessionFlag = packet->refuseInvite;
   const char* message = LookupMessage(g_session.replaySessionFlag == 0 ? MSI_INVITE_PARTY_ACCEPT : MSI_INVITE_PARTY_REFUSE);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x64FFFF, 0, 0, 0);
 }
@@ -906,8 +952,9 @@ void CGameMode::ReceiveItem1718BasicList(const unsigned char* packet) {
 
 // OFFSET: 0x00D3C4F0
 // FUNCTION: fn_21793
-void CGameMode::ReceiveItem1718Result(const unsigned char* packet) {
-  switch (packet[2]) {
+void CGameMode::ReceiveItem1718Result(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_RESULT*>(data);
+  switch (packet->result) {
   case PURCHASE_SUCCEED:
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_SECCESS)), 0xFFFF00, 0, 0, 0);
@@ -1075,9 +1122,10 @@ void CGameMode::PlayBgm(unsigned char type, std::string name) {
 
 // OFFSET: 0x00D3D0F0
 // FUNCTION: fn_21799
-void CGameMode::ReceiveNpcBgm(const unsigned char* packet) {
+void CGameMode::ReceiveNpcBgm(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_PLAY_NPC_BGM*>(data);
   if (g_serviceOptions.Get(TT_MUSIC_ON_OFF)) {
-    const std::string path = std::string("bgm\\") + reinterpret_cast<const char*>(packet + 2) + std::string(".mp3");
+    const std::string path = std::string("bgm\\") + packet->name + std::string(".mp3");
     g_soundMgr->PlayStream(path.c_str(), 1, true);
     g_soundMgr->secondaryEnabled = 1;
   }
@@ -1288,10 +1336,11 @@ void CGameMode::ReceiveBookOpen(const unsigned char* packet) {
 
 // OFFSET: 0x00D3DF40
 // FUNCTION: fn_21807
-void CGameMode::ReceiveChatRoomEntryFailure(const unsigned char* packet) {
+void CGameMode::ReceiveChatRoomEntryFailure(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REFUSE_ENTER_ROOM*>(data);
   this->isWaitingEnterRoom = 0;
 
-  switch (packet[2]) {
+  switch (packet->result) {
   case ENTERROOM_FULL:
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_TOO_MANY_PEOPLE_IN_ROOM)), 0xFF, 0, 0, 0);
@@ -1622,21 +1671,23 @@ void CGameMode::ReceiveStatusNotice(const unsigned char* packet) {
 
 // OFFSET: 0x00D40080
 // FUNCTION: fn_21816
-void CGameMode::ReceiveWindow181Message(const unsigned char* packet) {
+void CGameMode::ReceiveWindow181Message(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SEARCH_STORE_INFO_FAILED*>(data);
   UIWindow* window = g_windowMgr.LookupWindow(WID_SEARCH_STORE_INFO);
   if (window) {
-    window->SendMsg(nullptr, UM_REFRESH, 1, packet[2], 0, 0);
+    window->SendMsg(nullptr, UM_REFRESH, 1, packet->reason, 0, 0);
   }
 }
 
 // OFFSET: 0x00D40120
 // FUNCTION: fn_21817
-void CGameMode::ReceiveNamedResultNotice(const unsigned char* packet) {
+void CGameMode::ReceiveNamedResultNotice(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SETTING_WHISPER_PC2*>(data);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  std::string name(reinterpret_cast<const char*>(packet + 2));
-  switch (packet[26]) {
+  std::string name(packet->name);
+  switch (packet->type) {
   case WT_EXCLUDE_WHISPER:
-    switch (packet[27]) {
+    switch (packet->result) {
     case WHISPER_SETTING_SUCCEED:
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>((name + LookupMessage(MSI_TO_BLOCK_WHISPER)).c_str()), 0xFFFF, 0, 0, 0);
       break;
@@ -1649,7 +1700,7 @@ void CGameMode::ReceiveNamedResultNotice(const unsigned char* packet) {
     }
     break;
   case WT_INCLUDE_WHISPER:
-    switch (packet[27]) {
+    switch (packet->result) {
     case WHISPER_SETTING_SUCCEED:
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>((name + LookupMessage(MSI_TO_UNBLOCK_WHISPER)).c_str()), 0xFFFF, 0, 0, 0);
       break;
@@ -1666,11 +1717,12 @@ void CGameMode::ReceiveNamedResultNotice(const unsigned char* packet) {
 
 // OFFSET: 0x00D40360
 // FUNCTION: fn_21818
-void CGameMode::ReceiveWhisperFilterResult(const unsigned char* packet) {
+void CGameMode::ReceiveWhisperFilterResult(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SETTING_WHISPER_PC*>(data);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  switch (packet[2]) {
+  switch (packet->type) {
   case WT_EXCLUDE_WHISPER:
-    switch (packet[3]) {
+    switch (packet->result) {
     case WHIPSER_SETTING_FAILED:
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>((this->refuseWhisperName + LookupMessage(MSI_WHISPERIGNOREFAILED1)).c_str()), 0xFFFF, 0, 0, 0);
       break;
@@ -1680,7 +1732,7 @@ void CGameMode::ReceiveWhisperFilterResult(const unsigned char* packet) {
     }
     break;
   case WT_INCLUDE_WHISPER:
-    switch (packet[3]) {
+    switch (packet->result) {
     case WHISPER_SETTING_SUCCEED:
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>((this->refuseWhisperName + LookupMessage(MSI_WHISPERNOIGNORESUCCESS)).c_str()), 0xFFFF, 0, 0, 0);
       break;
