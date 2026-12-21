@@ -904,6 +904,8 @@ Reader::getFormatedErrorMessages() const
 }
 
 
+// OFFSET: 0x006DAA30
+// FUNCTION: fn_48971
 std::istream& operator>>( std::istream &sin, Value &root )
 {
     Json::Reader reader;
