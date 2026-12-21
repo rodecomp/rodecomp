@@ -1817,6 +1817,12 @@ void UINavigationV4Wnd::SetRoadIcon(int slot) {
   g_navigationManager.BuildGridLabels();
 }
 
+// OFFSET: 0x005C2E10
+// FUNCTION: fn_49389
+UIPrivateAirplaneWnd::~UIPrivateAirplaneWnd() {
+  this->m_buttons.clear();
+}
+
 // OFFSET: 0x005C5E50
 // FUNCTION: fn_03583
 void UIPrivateAirplaneWnd::OnCreate(int, int) {

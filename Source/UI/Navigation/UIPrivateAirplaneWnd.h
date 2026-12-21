@@ -17,6 +17,7 @@ public:
   // OFFSET: 0x005C29C0
   // FUNCTION: fn_46534
   UIPrivateAirplaneWnd() : UIFrameWnd(0) {}
+  ~UIPrivateAirplaneWnd() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
   void Paint() override;
