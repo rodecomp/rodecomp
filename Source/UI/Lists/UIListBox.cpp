@@ -54,6 +54,19 @@ UIListBox::UIListBox() : UIWindow(0) {
 UIServerListBox::UIServerListBox() : UIListBox(), balloon(nullptr) {
 }
 
+// OFFSET: 0x00871040
+// FUNCTION: fn_11105
+UIListBox::~UIListBox() = default;
+
+// OFFSET: 0x008704D0
+// FUNCTION: fn_11101
+UIChatHisBox::~UIChatHisBox() {
+}
+
+// OFFSET: 0x008718E0
+// FUNCTION: fn_49395
+UIServerListBox::~UIServerListBox() = default;
+
 // OFFSET: 0x0087BB00
 // FUNCTION: fn_11251
 void UIScrollBar::Configure(int x, int y, int length, int vertical, int arrowLength, int thickness) {
@@ -547,6 +560,10 @@ void UIListBoxID::AddLine(const char* text, int id) {
 // FUNCTION: fn_11054
 UIListBox2::UIListBox2() : UIListBox(), fontFamily(0), fontHeight(12), bold(0), italic(0) {
 }
+
+// OFFSET: 0x00870FD0
+// FUNCTION: fn_49394
+UIListBox2::~UIListBox2() = default;
 
 // OFFSET: 0x0089BC80
 // FUNCTION: fn_45602

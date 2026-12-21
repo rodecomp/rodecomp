@@ -59,6 +59,7 @@ public:
 class UIServerListBox : public UIListBox {
 public:
   UIServerListBox();
+  ~UIServerListBox() override;
   void OnMouseHover(int x, int y) override;
 
   /* 00D4 */ std::vector<std::string> balloonTexts;
@@ -68,6 +69,7 @@ public:
 class UIListBox2 : public UIListBox {
 public:
   UIListBox2();
+  ~UIListBox2() override;
   void Paint() override;
   void SetFont(int family, int height, unsigned char bold, unsigned char italic);
 

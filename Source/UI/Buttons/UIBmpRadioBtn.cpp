@@ -1,5 +1,4 @@
 #include "UI/Buttons/UIBmpRadioBtn.h"
-#include "UI/Lists/UIChatHisBox.h"
 
 // OFFSET: 0x0086C590
 // FUNCTION: fn_11028
@@ -24,12 +23,3 @@ UICaptchaImage::UICaptchaImage() : UIWindow(0) {
 UICaptchaImage::~UICaptchaImage() {
   this->m_bitmap.Unload();
 }
-
-// OFFSET: 0x008704D0
-// FUNCTION: fn_11101
-UIChatHisBox::~UIChatHisBox() {
-}
-
-// OFFSET: 0x00871040
-// FUNCTION: fn_11105
-UIListBox::~UIListBox() = default;
