@@ -87,6 +87,14 @@ UICntWnd::~UICntWnd() = default;
 // FUNCTION: fn_11678
 UIFrameWnd::~UIFrameWnd() = default;
 
+// OFFSET: 0x008A4F10
+// FUNCTION: fn_49332
+UIHomunInfoWnd::~UIHomunInfoWnd() {
+  if (this->feedConfirmation) {
+    g_windowMgr.Schedule(this->feedConfirmation);
+  }
+}
+
 // OFFSET: 0x008A5050
 // FUNCTION: fn_11679
 __declspec(noinline) UILoginWnd::~UILoginWnd() = default;

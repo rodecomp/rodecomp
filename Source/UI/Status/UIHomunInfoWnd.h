@@ -15,6 +15,7 @@ class UINormalMB;
 class UIHomunInfoWnd : public UIFrameWnd {
 public:
   UIHomunInfoWnd();
+  ~UIHomunInfoWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
