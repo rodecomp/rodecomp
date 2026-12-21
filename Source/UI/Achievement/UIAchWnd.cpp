@@ -119,6 +119,38 @@ void UIAchListWnd::Create(int width, int height, int rows) {
   this->Resize(width, height);
 }
 
+// OFFSET: 0x007B3AD0
+// FUNCTION: fn_49758
+void UIAchTab::Create(int tabWidth, int groupHeight, int subHeight, unsigned char tabState, std::uint32_t selectedGroupColor, std::uint32_t groupColor,
+                      std::uint32_t selectedSubColor, std::uint32_t subColor) {
+  this->OnCreate(0, 0);
+  this->tabWidth = tabWidth;
+  this->groupHeight = groupHeight;
+  this->subHeight = subHeight;
+  this->tabState = tabState;
+  if (selectedGroupColor == 0) {
+    selectedGroupColor = 0x9C1810;
+  }
+  this->selectedGroupColor = selectedGroupColor;
+  if (groupColor == 0) {
+    groupColor = 0x9C6B5A;
+  }
+  this->groupColor = groupColor;
+  if (selectedSubColor == 0) {
+    selectedSubColor = 0x9B6A59;
+  }
+  this->selectedSubColor = selectedSubColor;
+  if (subColor == 0) {
+    subColor = 0x9B6A59;
+  }
+  this->subColor = subColor;
+  this->ClearGroups();
+
+  this->scrollBar = new UIAchScrollBar();
+  this->scrollBar->Configure(this->scrollBarX, 0, 1, this->visibleSubs * this->subHeight);
+  this->AddChild(this->scrollBar);
+}
+
 // OFFSET: 0x007B3DA0
 // FUNCTION: fn_09209
 void UIAchTab::DrawGroup(int group) {

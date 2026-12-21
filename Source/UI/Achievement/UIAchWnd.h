@@ -137,6 +137,8 @@ public:
   }
 
   void ClearGroups();
+  void Create(int tabWidth, int groupHeight, int subHeight, unsigned char tabState, std::uint32_t selectedGroupColor, std::uint32_t groupColor,
+              std::uint32_t selectedSubColor, std::uint32_t subColor);
   void DrawGroup(int group);
   void NotifySelection(int group, int sub);
   std::string Label(int group, int sub);
