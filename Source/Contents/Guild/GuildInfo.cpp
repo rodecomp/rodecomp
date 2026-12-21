@@ -10,6 +10,8 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
+// OFFSET: 0x004A8870
+// FUNCTION: fn_48933
 // GLOBAL: gl_25465
 GuildInfo g_guildInfo;
 
