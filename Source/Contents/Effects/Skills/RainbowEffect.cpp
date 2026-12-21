@@ -65,18 +65,18 @@ void CRainbowEffect::UpdateBandVertices(CParticle* particle) {
   float ratio = 1.0f - static_cast<float>(band) * 0.05f;
   float flat = particle->scale * g_cosTable[angle] * ratio;
   float rise = particle->scale * g_sinTable[angle] * ratio;
-  float x0[1] = {g_cosTable[particle->phaseParameter] * flat};
-  points[0].y = rise * 2.0f;
-  float z0[1] = {g_sinTable[particle->phaseParameter] * flat};
-  points[0].x = x0[0];
-  points[0].z = z0[0];
+  const vector3d outer = {g_cosTable[particle->phaseParameter] * flat, rise * 2.0f, g_sinTable[particle->phaseParameter] * flat};
+  points[0].x = outer.x;
+  points[0].y = outer.y;
+  points[0].z = outer.z;
 
   ratio = 1.0f - static_cast<float>(band + 1) * 0.05f;
   flat = particle->scale * g_cosTable[angle] * ratio;
   rise = particle->scale * g_sinTable[angle] * ratio;
-  points[1].y = rise * 2.0f;
-  points[1].x = g_cosTable[particle->phaseParameter] * flat;
-  points[1].z = g_sinTable[particle->phaseParameter] * flat;
+  const vector3d inner = {g_cosTable[particle->phaseParameter] * flat, rise * 2.0f, g_sinTable[particle->phaseParameter] * flat};
+  points[1].x = inner.x;
+  points[1].y = inner.y;
+  points[1].z = inner.z;
 
   if (particle->columnIndex != 0) {
     particle->vertices[0].x = points[1].x;

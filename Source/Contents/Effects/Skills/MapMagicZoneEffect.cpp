@@ -320,8 +320,7 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
     const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
-    const float offsetXValues[1] = {wave * g_cosTable[particle->phaseParameter] * cosine};
-    const float& offsetX = offsetXValues[0];
+    const float offsetX = wave * g_cosTable[particle->phaseParameter] * cosine;
     const float offsetZ = wave * g_cosTable[particle->phaseParameter] * sine;
     const float rise = wave * g_sinTable[particle->phaseParameter];
     EffectPoint points[2];
@@ -332,7 +331,8 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
     points[1].z = innerZ;
     points[1].y = 0.0f;
     EffectPoint& outer = points[0];
-    outer.x = points[1].x + offsetX;
+    outer.x = points[1].x;
+    outer.x += offsetX;
     outer.y = 0.0f - rise;
     outer.z = offsetZ + points[1].z;
     RenderVertex& vertex1 = particle->vertices[1];

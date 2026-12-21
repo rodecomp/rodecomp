@@ -458,8 +458,7 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float reachXValues[1] = {height * g_cosTable[tilt] * cosine};
-  const float& reachX = reachXValues[0];
+  const float reachX = height * g_cosTable[tilt] * cosine;
   const float rise = height * g_sinTable[tilt];
   const float reachZ = height * g_cosTable[tilt] * sine;
 
@@ -468,7 +467,8 @@ void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
-  points[1].x = points[0].x + reachX;
+  points[1].x = points[0].x;
+  points[1].x += reachX;
   points[1].y = 0.0f - rise;
   points[1].z = reachZ + points[0].z;
 
@@ -517,8 +517,7 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float reachXValues[1] = {height * g_cosTable[tilt] * cosine};
-  const float& reachX = reachXValues[0];
+  const float reachX = height * g_cosTable[tilt] * cosine;
   const float rise = height * g_sinTable[tilt];
   const float reachZ = height * g_cosTable[tilt] * sine;
 
@@ -527,7 +526,8 @@ void CHealEffect::UpdateConeParticle(CParticle* particle) {
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
-  points[1].x = points[0].x + reachX;
+  points[1].x = points[0].x;
+  points[1].x += reachX;
   points[1].y = 0.0f - rise;
   points[1].z = reachZ + points[0].z;
 
