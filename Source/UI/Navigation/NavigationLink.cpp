@@ -193,55 +193,101 @@ void DestroyNavigationLinkParser() {
   }
 }
 
+// OFFSET: 0x0047A850
+// FUNCTION: fn_49067
 // GLOBAL: gl_25500
 static const std::string g_parserItemLinkTag = "<ITEML>";
+// OFFSET: 0x0047A7F0
+// FUNCTION: fn_49068
 // GLOBAL: gl_25501
 static const std::string g_parserItemLinkCloseTag = "</ITEML>";
+// OFFSET: 0x0047A950
+// FUNCTION: fn_49069
 // GLOBAL: gl_25506
 static const std::string g_parserMessageTag = "<MSG>";
+// OFFSET: 0x0047A920
+// FUNCTION: fn_49070
 // GLOBAL: gl_25507
 static const std::string g_parserMessageCloseTag = "</MSG>";
 // STRING: st_13792
 static const std::string g_parserMessageIdPrefix = "MSI_";
 // STRING: st_13793
 static const std::string g_parserLineBreakTag = "<NR>";
+// OFFSET: 0x0047AA00
+// FUNCTION: fn_49071
 // GLOBAL: gl_25498
 static const std::string g_parserNaviLinkTag = "<NAVIL>";
+// OFFSET: 0x0047A9A0
+// FUNCTION: fn_49072
 // GLOBAL: gl_25499
 static const std::string g_parserNaviLinkCloseTag = "</NAVIL>";
 
+// OFFSET: 0x0047B1D0
+// FUNCTION: fn_49073
 // GLOBAL: gl_24818
 static const std::string g_urlTag = "<URL>";
+// OFFSET: 0x0047B1A0
+// FUNCTION: fn_49074
 // GLOBAL: gl_24819
 static const std::string g_urlCloseTag = "</URL>";
+// OFFSET: 0x0047B040
+// FUNCTION: fn_49075
 // GLOBAL: gl_24820
 static const std::string g_naviTag = "<NAVI>";
+// OFFSET: 0x0047B010
+// FUNCTION: fn_49076
 // GLOBAL: gl_24821
 static const std::string g_naviCloseTag = "</NAVI>";
+// OFFSET: 0x0047B110
+// FUNCTION: fn_49077
 // GLOBAL: gl_24822
 static const std::string g_infoTag = "<INFO>";
+// OFFSET: 0x0047B0E0
+// FUNCTION: fn_49078
 // GLOBAL: gl_24823
 static const std::string g_infoCloseTag = "</INFO>";
+// OFFSET: 0x0047AE90
+// FUNCTION: fn_49079
 // GLOBAL: gl_24824
 static const std::string g_itemTag = "<ITEM>";
+// OFFSET: 0x0047AE60
+// FUNCTION: fn_49080
 // GLOBAL: gl_24825
 static const std::string g_itemCloseTag = "</ITEM>";
+// OFFSET: 0x0047AE00
+// FUNCTION: fn_49081
 // GLOBAL: gl_24826
 static const std::string g_itemLinkTag = "<ITEML>";
+// OFFSET: 0x0047ADA0
+// FUNCTION: fn_49082
 // GLOBAL: gl_24827
 static const std::string g_itemLinkCloseTag = "</ITEML>";
+// OFFSET: 0x0047AF00
+// FUNCTION: fn_49083
 // GLOBAL: gl_24828
 static const std::string g_messageTag = "<MSG>";
+// OFFSET: 0x0047AED0
+// FUNCTION: fn_49084
 // GLOBAL: gl_24829
 static const std::string g_messageCloseTag = "</MSG>";
+// OFFSET: 0x0047AFB0
+// FUNCTION: fn_49085
 // GLOBAL: gl_24830
 static const std::string g_naviLinkTag = "<NAVIL>";
+// OFFSET: 0x0047AF50
+// FUNCTION: fn_49086
 // GLOBAL: gl_24831
 static const std::string g_naviLinkCloseTag = "</NAVIL>";
+// OFFSET: 0x0047B170
+// FUNCTION: fn_49087
 // GLOBAL: gl_24832
 static const std::string g_tipBoxTag = "<TIPBOX>";
+// OFFSET: 0x0047B140
+// FUNCTION: fn_49088
 // GLOBAL: gl_24833
 static const std::string g_tipBoxCloseTag = "</TIPBOX>";
+// OFFSET: 0x0047B0B0
+// FUNCTION: fn_49089
 // GLOBAL: gl_24834
 static const std::string g_questTag = "<QUEST>";
 // GLOBAL: gl_24835
