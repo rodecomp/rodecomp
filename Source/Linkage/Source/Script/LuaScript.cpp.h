@@ -47,6 +47,16 @@ template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](int&&);
 template __declspec(noinline) std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
 template __declspec(noinline) MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
 
+extern template void std::vector<std::string>::_Tidy() noexcept;
+
+// OFFSET: 0x00912C80
+// FUNCTION: fn_49411
+template std::map<std::string, MiniMapPosition>::_Mybase::~_Tree() noexcept;
+
+// OFFSET: 0x00912CE0
+// FUNCTION: fn_49412
+template std::map<std::string, std::vector<std::string>>::_Mybase::~_Tree() noexcept;
+
 
 template <>
 // OFFSET: 0x00942130
