@@ -44,6 +44,11 @@ public:
 };
 #pragma pack(pop)
 
+// OFFSET: 0x00636920
+// FUNCTION: fn_04711
+inline CSchedule::~CSchedule() {
+}
+
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CSchedulerIDAlocator) == 0x8);
 static_assert(sizeof(CSchedule) == 0x30);

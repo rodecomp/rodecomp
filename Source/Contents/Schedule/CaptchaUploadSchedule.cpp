@@ -34,11 +34,6 @@ CCaptchaUploadSchedule::~CCaptchaUploadSchedule() {
   }
 }
 
-// OFFSET: 0x00636920
-// FUNCTION: fn_04711
-CSchedule::~CSchedule() {
-}
-
 // OFFSET: 0x006369E0
 // FUNCTION: fn_04714
 void CCaptchaUploadSchedule::Process(const std::uint64_t& now) {
