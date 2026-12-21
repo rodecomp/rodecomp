@@ -11307,9 +11307,13 @@ void CGameMode::ReceiveChatRoomMemberList(const unsigned char* data) {
   this->chatRoom = info;
 }
 
+// OFFSET: 0x004CD110
+// FUNCTION: fn_49176
 // GLOBAL: gl_25381
 std::string g_gameModeNamelessTag = "<NAMELESS>";
 
+// OFFSET: 0x004CD790
+// FUNCTION: fn_49177
 // GLOBAL: gl_25955
 std::string g_guildMemberNamelessTag = "<NAMELESS>";
 

@@ -15,6 +15,8 @@
 #include <intrin.h>
 #include <vector>
 
+// OFFSET: 0x004AE390
+// FUNCTION: fn_49175
 // STATIC: 0x016D5780
 // GLOBAL: gl_24382
 std::unordered_map<int, std::string, MessageIdHash> g_messageStrings;

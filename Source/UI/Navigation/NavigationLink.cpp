@@ -290,6 +290,8 @@ static const std::string g_tipBoxCloseTag = "</TIPBOX>";
 // FUNCTION: fn_49089
 // GLOBAL: gl_24834
 static const std::string g_questTag = "<QUEST>";
+// OFFSET: 0x0047B080
+// FUNCTION: fn_49174
 // GLOBAL: gl_24835
 static const std::string g_questCloseTag = "</QUEST>";
 
