@@ -93,6 +93,8 @@ void CJobCodeForItem::AddJobCode(unsigned long code, Jobs... jobs) {
 // FUNCTION: fn_06443
 // OFFSET: 0x006C9A00
 // FUNCTION: fn_06444
+// OFFSET: 0x006C9B30
+// FUNCTION: fn_49013
 template <typename... Jobs>
 void CJobCodeForItem::AddJobGroup(unsigned int group, Jobs... jobs) {
   std::set<JobId> jobSet = {jobs...};
