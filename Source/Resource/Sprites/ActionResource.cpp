@@ -317,5 +317,7 @@ CActRes::CActRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044BEC0
+// FUNCTION: fn_49044
 // GLOBAL: gl_25546
 CActRes g_actPrototype("act", "sprite\\");

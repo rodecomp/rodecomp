@@ -79,6 +79,8 @@ CImfRes::CImfRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044CD20
+// FUNCTION: fn_49047
 // GLOBAL: gl_25557
 CImfRes g_imfPrototype("imf", "imf\\");
 

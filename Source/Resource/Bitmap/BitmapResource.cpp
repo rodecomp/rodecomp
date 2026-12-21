@@ -508,5 +508,7 @@ CGifRes::CGifRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044C540
+// FUNCTION: fn_49046
 // GLOBAL: gl_25553
 CGifRes g_gifPrototype("gif", "texture\\");

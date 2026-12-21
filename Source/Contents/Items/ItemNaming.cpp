@@ -18,15 +18,23 @@
 
 static_assert(sizeof(ReplayTaggedRecordHeader) == 6);
 
+// OFFSET: 0x0042BBC0
+// FUNCTION: fn_49041
 // GLOBAL: gl_24725
 std::map<int, ItemMoveInfo> g_itemMoveInfo;
 
+// OFFSET: 0x0042BC20
+// FUNCTION: fn_49042
 // GLOBAL: gl_24726
 std::map<int, std::vector<const char*>> g_metalProcessItems;
 
+// OFFSET: 0x0042BB00
+// FUNCTION: fn_49040
 // GLOBAL: gl_24675
 std::map<int, ItemCardName> g_itemCardNames;
 
+// OFFSET: 0x0042BAA0
+// FUNCTION: fn_49039
 // GLOBAL: gl_24727
 std::map<int, std::vector<const char*>> g_bookItemNames;
 
@@ -424,6 +432,8 @@ finished:
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Contents/Items/ItemInfoMgr.h"
 
+// OFFSET: 0x0042BC80
+// FUNCTION: fn_49043
 // GLOBAL: gl_24730
 CCommonObject g_tableStorage;
 

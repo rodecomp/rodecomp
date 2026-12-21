@@ -56,5 +56,7 @@ CPaletteRes::CPaletteRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044D6F0
+// FUNCTION: fn_49051
 // GLOBAL: gl_25562
 CPaletteRes g_palPrototype("pal", "palette\\");

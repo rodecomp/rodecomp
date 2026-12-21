@@ -23,6 +23,8 @@
 #include <cstdio>
 #include <string>
 
+// OFFSET: 0x0047FBE0
+// FUNCTION: fn_49054
 // GLOBAL: gl_25023
 std::map<int, bool> g_partyBookingJobs;
 

@@ -1214,6 +1214,8 @@ C3dModelResV1::C3dModelResV1(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044D090
+// FUNCTION: fn_49048
 // GLOBAL: gl_25560
 C3dModelResV1 g_rsmPrototype("rsm", "model\\");
 struct ModelFaceHeader {
@@ -1685,5 +1687,7 @@ C3dModelResV2::C3dModelResV2(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044D110
+// FUNCTION: fn_49049
 // GLOBAL: gl_25561
 C3dModelResV2 g_rsm2Prototype("rsm2", "model\\");

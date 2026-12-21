@@ -9,6 +9,8 @@
 // GLOBAL: gl_24840
 CSimpleStringMgr* g_simpleStringMgr = nullptr;
 
+// OFFSET: 0x004645F0
+// FUNCTION: fn_49052
 // GLOBAL: gl_24863
 static CCommonObject g_simpleStringObject;
 

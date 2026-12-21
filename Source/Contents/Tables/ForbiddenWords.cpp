@@ -13,6 +13,8 @@
 // GLOBAL: gl_24641
 ForbiddenWords g_forbiddenWords;
 
+// OFFSET: 0x004A94F0
+// FUNCTION: fn_49056
 // GLOBAL: gl_24642
 static CCommonObject g_forbiddenWordsObject;
 

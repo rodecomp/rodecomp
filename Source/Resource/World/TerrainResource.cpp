@@ -88,5 +88,7 @@ C3dAttr::C3dAttr(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044C1A0
+// FUNCTION: fn_49045
 // GLOBAL: gl_25548
 C3dAttr g_gatPrototype("gat", "");
