@@ -328,12 +328,9 @@ bool EffectLists::Init() {
   return this->RegisterAllocators() != false;
 }
 
-// OFFSET: 0x00B24A50
-// FUNCTION: fn_18774
-CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
-  CEffect* effect = nullptr;
-  bool allowed = true;
-
+// OFFSET: 0x00B3A560
+// FUNCTION: fn_49597
+bool EffectLists::CanSpawn(int actor, int id) {
   if (id < 0 || id > kEffectIdLimit) {
     bool special = false;
     switch (id) {
@@ -385,13 +382,22 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
     }
 
     if (!special) {
-      allowed = false;
+      return false;
     }
   }
 
-  if (allowed && (id == EF_LEVEL150 || id == EF_LEVEL150_SUB) && this->Find(actor, EF_LEVEL99)) {
-    allowed = false;
+  if ((id == EF_LEVEL150 || id == EF_LEVEL150_SUB) && this->Find(actor, EF_LEVEL99)) {
+    return false;
   }
+
+  return true;
+}
+
+// OFFSET: 0x00B24A50
+// FUNCTION: fn_18774
+CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
+  CEffect* effect = nullptr;
+  const bool allowed = this->CanSpawn(actor, id);
 
   const bool instanced = allowed && instance > 0;
 
