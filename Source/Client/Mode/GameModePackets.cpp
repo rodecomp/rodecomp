@@ -6815,9 +6815,8 @@ void CGameMode::ApplyStatusChange(
         break;
       case EFST_CASH_PLUSEXP:
       {
-        const int minutes = remaining / kMsPerMinute;
-        if (minutes > 0) {
-          const std::string text = FormatOwnedString(LookupMessage(MSI_PLUSEXP_VALUE), minutes, value1);
+        if (static_cast<int>(remaining / kMsPerMinute) > 0) {
+          const std::string text = FormatOwnedString(LookupMessage(MSI_PLUSEXP_VALUE), static_cast<int>(remaining / kMsPerMinute), value1);
           std::strcpy(message, text.c_str());
         } else {
           std::strcpy(message, "");
@@ -6853,9 +6852,8 @@ void CGameMode::ApplyStatusChange(
         break;
       case EFST_CASH_PLUSONLYJOBEXP:
       {
-        const int minutes = remaining / kMsPerMinute;
-        if (minutes > 0) {
-          const std::string text = FormatOwnedString(LookupMessage(MSI_JOBPLUSEXP_VALUE), minutes, value1);
+        if (static_cast<int>(remaining / kMsPerMinute) > 0) {
+          const std::string text = FormatOwnedString(LookupMessage(MSI_JOBPLUSEXP_VALUE), static_cast<int>(remaining / kMsPerMinute), value1);
           std::strcpy(message, text.c_str());
         } else {
           std::strcpy(message, "");
