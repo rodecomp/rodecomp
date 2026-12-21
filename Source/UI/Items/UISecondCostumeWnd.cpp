@@ -270,6 +270,15 @@ bool UISecondCostumeWnd::NeedsFrameRefresh() {
   return true;
 }
 
+// OFFSET: 0x00947AD0
+// FUNCTION: fn_49396
+UISecondCostumeWnd::~UISecondCostumeWnd() {
+  this->m_entries[0].clear();
+  this->m_entries[1].clear();
+  this->m_entries[2].clear();
+  this->m_entries[3].clear();
+}
+
 // OFFSET: 0x00946FB0
 // FUNCTION: fn_12857
 UISecondCostumeWnd::UISecondCostumeWnd()

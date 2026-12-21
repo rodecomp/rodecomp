@@ -30,6 +30,7 @@ struct SecondCostumeEntry {
 class UISecondCostumeWnd : public UIFrameWnd {
 public:
   UISecondCostumeWnd();
+  ~UISecondCostumeWnd() override;
   bool NeedsFrameRefresh() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
