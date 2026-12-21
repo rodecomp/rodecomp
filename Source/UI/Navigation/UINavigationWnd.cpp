@@ -39,9 +39,6 @@ namespace {
   };
 }
 
-// GLOBAL: gl_24610
-int g_navigationMode;
-
 // OFFSET: 0x00911620
 // FUNCTION: fn_45713
 UINavigationWnd::UINavigationWnd() : UIFrameWnd(0) {
@@ -298,7 +295,7 @@ void UINavigationWnd::RefreshRouteList() {
   this->m_searchPanel->Invalidate();
 
   const int nodeCount = g_navigationManager.NodeCount();
-  if (g_navigationMode != NAVIGATION_ROUTE_LIST_MODE_SHOW_ROUTE) {
+  if (g_navigationManager.viewMode != NAVIGATION_ROUTE_LIST_MODE_SHOW_ROUTE) {
     return;
   }
 
