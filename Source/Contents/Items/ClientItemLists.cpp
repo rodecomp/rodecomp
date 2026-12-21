@@ -1956,6 +1956,32 @@ int CSession::IsFriendNameDifferent(const char* name) {
   return 0;
 }
 
+// OFFSET: 0x00DD7C30
+// FUNCTION: fn_49553
+void CSession::PutExchangeItem(ITEM_INFO item) {
+  bool merged = false;
+  for (int index = 0; index < 10; ++index) {
+    if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].itemIndex == item.itemIndex) {
+      this->m_exchangeItems[index].quantity += item.quantity;
+      merged = true;
+      break;
+    }
+  }
+
+  if (!merged) {
+    for (int i = 0; i < 10; ++i) {
+      if (this->m_exchangeItems[i].quantity == 0) {
+        this->m_exchangeItems[i] = item;
+        break;
+      }
+    }
+  }
+
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
+    window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  }
+}
+
 // OFFSET: 0x00DFCBB0
 // FUNCTION: fn_23600
 __declspec(safebuffers) bool CSession::AddExchangeItem(ITEM_INFO item) {
@@ -1971,31 +1997,7 @@ __declspec(safebuffers) bool CSession::AddExchangeItem(ITEM_INFO item) {
   }
 
   this->RemoveInventoryItem(item.itemIndex, item.quantity);
-
-  {
-    ITEM_INFO added = item;
-    bool merged = false;
-    for (int index = 0; index < 10; ++index) {
-      if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].itemIndex == added.itemIndex) {
-        this->m_exchangeItems[index].quantity += added.quantity;
-        merged = true;
-        break;
-      }
-    }
-
-    if (!merged) {
-      for (int i = 0; i < 10; ++i) {
-        if (this->m_exchangeItems[i].quantity == 0) {
-          this->m_exchangeItems[i] = added;
-          break;
-        }
-      }
-    }
-
-    if (UIWindow* window = g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
-      window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-    }
-  }
+  this->PutExchangeItem(item);
 
   return true;
 }

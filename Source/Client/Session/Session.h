@@ -1199,6 +1199,7 @@ public:
   void RemoveItem1758ByItemId(ITEM_INFO& item);
   __declspec(noinline) void RemoveInventoryItem(std::uint32_t id, int quantity);
   bool AddExchangeItem(ITEM_INFO item);
+  void PutExchangeItem(ITEM_INFO item);
   bool RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate);
   bool RemoveMerchantShopItem(const ITEM_INFO& item);
   bool RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh);
