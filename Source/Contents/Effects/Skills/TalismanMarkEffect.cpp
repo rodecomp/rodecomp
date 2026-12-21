@@ -37,6 +37,8 @@ __forceinline vector3d TransformPoint(const matrix& transform, const vector3d po
 }
 }
 
+// OFFSET: 0x004466E0
+// FUNCTION: fn_48937
 // GLOBAL: gl_24871
 static const std::array<std::string, 4> s_talismanStartEffects = {
   "SOUL_ASCETIC\\EFST_T_XXXX_GOD\\blue_dragon_start.str",
@@ -45,6 +47,8 @@ static const std::array<std::string, 4> s_talismanStartEffects = {
   "SOUL_ASCETIC\\EFST_T_XXXX_GOD\\black_tortoise_start.str",
 };
 
+// OFFSET: 0x00446940
+// FUNCTION: fn_48939
 // GLOBAL: gl_24873
 static const std::array<std::string, 4> s_talismanEndEffects = {
   "SOUL_ASCETIC\\EFST_T_XXXX_GOD\\blue_dragon_end.str",
@@ -53,6 +57,8 @@ static const std::array<std::string, 4> s_talismanEndEffects = {
   "SOUL_ASCETIC\\EFST_T_XXXX_GOD\\black_tortoise_end.str",
 };
 
+// OFFSET: 0x00446B80
+// FUNCTION: fn_48940
 // GLOBAL: gl_24872
 static const std::array<std::string, 4> s_talismanLoopEffects = {
   "SOUL_ASCETIC\\EFST_T_XXXX_GOD\\blue_dragon_loop.str",
