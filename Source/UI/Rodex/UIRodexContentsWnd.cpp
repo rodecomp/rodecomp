@@ -43,8 +43,12 @@
 #include <cstring>
 #include <map>
 
+// OFFSET: 0x004763F0
+// FUNCTION: fn_48958
 // GLOBAL: gl_25979
 static const std::string g_rodexNaviLinkBegin = "<NAVIL>";
+// OFFSET: 0x00476390
+// FUNCTION: fn_48959
 // GLOBAL: gl_25980
 static const std::string g_rodexNaviLinkEnd = "</NAVIL>";
 

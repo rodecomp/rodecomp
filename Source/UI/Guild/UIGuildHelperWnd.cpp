@@ -26,9 +26,13 @@
 #include <windows.h>
 #include <timeapi.h>
 
+// OFFSET: 0x00480320
+// FUNCTION: fn_48956
 // GLOBAL: gl_24878
 static const std::string s_itemLinkOpening = "<ITEML>";
 
+// OFFSET: 0x004802C0
+// FUNCTION: fn_48957
 // GLOBAL: gl_24879
 static const std::string s_itemLinkClosing = "</ITEML>";
 
