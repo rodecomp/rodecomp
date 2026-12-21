@@ -94,6 +94,20 @@ static_assert(sizeof(PACKET_CZ_QUEST_STATUS_REQ_BUFFER) == 0x800);
 // GLOBAL: gl_24837
 CRenewQuestMgr* g_renewQuestMgr;
 
+template <>
+// OFFSET: 0x00676A50
+// FUNCTION: fn_49478
+inline std::map<unsigned int, RenewQuestOngoingInfo>::_Mybase::~_Tree() noexcept {
+  this->_Get_scary()->_Erase_head(this->_Getal());
+}
+
+template <>
+// OFFSET: 0x00676AB0
+// FUNCTION: fn_49479
+inline std::map<unsigned int, RenewQuestRecommendedInfo>::_Mybase::~_Tree() noexcept {
+  this->_Get_scary()->_Erase_head(this->_Getal());
+}
+
 // OFFSET: 0x006765C0
 // FUNCTION: fn_05420
 RenewQuestInfo::RenewQuestInfo()
