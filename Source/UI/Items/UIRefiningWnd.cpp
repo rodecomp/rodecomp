@@ -263,6 +263,16 @@ int UIRefiningWnd::SlotAt(int x, int y) {
   return index;
 }
 
+// OFFSET: 0x007F5550
+// FUNCTION: fn_49243
+int UIRefiningWnd::SelectedMaterialSuccessRate() {
+  if (this->item.itemIndex > 0 && this->materials.size() > 0 && this->selectedMaterial >= 0 &&
+      this->materials.size() > static_cast<unsigned>(this->selectedMaterial)) {
+    return this->materials[this->selectedMaterial].successRate;
+  }
+  return 0;
+}
+
 // INLINED
 static bool LacksItems(int required, const ITEM_INFO& item) {
   return required > item.quantity;
@@ -402,10 +412,7 @@ void UIRefiningWnd::ApplyResult() {
 
     {
       UIRefining_BtnAgain* button = this->againButton;
-      button->remainingCount = this->item.itemIndex > 0 && this->materials.size() > 0 && this->selectedMaterial >= 0 &&
-          this->materials.size() > static_cast<unsigned>(this->selectedMaterial)
-        ? this->materials[this->selectedMaterial].successRate
-        : 0;
+      button->remainingCount = this->SelectedMaterialSuccessRate();
       button->Invalidate();
     }
 

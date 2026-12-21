@@ -119,6 +119,7 @@ public:
   int SlotAt(int x, int y);
   void Reset();
   std::uint32_t SelectedMaterialValue();
+  int SelectedMaterialSuccessRate();
   void ApplyResult();
   void SetState(int state, int result);
   void ApplyItem(int id, int count, const RefiningMaterial* materials, int catalystCount);
