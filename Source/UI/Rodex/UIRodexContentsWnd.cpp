@@ -83,6 +83,11 @@ UIRodexContentsWnd::UIRodexContentsWnd()
   this->m_hasLineBreak = false;
 }
 
+// OFFSET: 0x00801E30
+// FUNCTION: fn_49353
+UIRodexContentsWnd::~UIRodexContentsWnd() {
+}
+
 // OFFSET: 0x00801F80
 // FUNCTION: fn_10017
 ITEM_INFO UIRodexContentsWnd::GetItemAtPoint(int x, int y) {

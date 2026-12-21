@@ -15,6 +15,7 @@ class UIBasicButton;
 class UIRodexContentsWnd : public UIFrameWnd {
 public:
   UIRodexContentsWnd();
+  ~UIRodexContentsWnd() override;
 
   void Paint() override;
   void OnCreate(int width, int height) override;
