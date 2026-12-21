@@ -83,7 +83,7 @@ void UIRoMapWnd::DrawDashedArrow(
       ScreenPoint p2;
       ScreenPoint p3;
       p0 = current;
-      p1 = current + side;
+      p1 = {current.x + side.x, current.y + side.y};
       p2 = next;
       p3 = next + side;
       if (PointDistance(current, visibleEnd) < 100.0f) {
