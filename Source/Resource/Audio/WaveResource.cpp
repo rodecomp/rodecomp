@@ -89,14 +89,11 @@ void CWave::Unload() {
 }
 
 // INLINED
-void RegisterWaveResource(ResourceMgr& resourceMgr, CWave& prototype) {
-  resourceMgr.Register("wav", "wav\\", &prototype);
-}
-
-// INLINED
 CWave::CWave(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
+// OFFSET: 0x0044E060
+// FUNCTION: fn_45419
 // GLOBAL: gl_24585
 CWave g_wavePrototype("wav", "wav\\");

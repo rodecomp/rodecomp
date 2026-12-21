@@ -20,8 +20,6 @@ public:
   /* 0114 */ int milesAllocated;
 };
 
-void RegisterWaveResource(ResourceMgr& resourceMgr, CWave& prototype);
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CWave) == 0x118);
 static_assert(offsetof(CWave, data) == 0x110);
