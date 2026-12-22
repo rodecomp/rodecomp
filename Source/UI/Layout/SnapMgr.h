@@ -14,6 +14,7 @@ public:
   void Add(UIWindow* window);
   void Remove(UIWindow* window);
   void Clear();
+  bool IsRoot(const SnapObject* object) const;
   bool IsRoot(const UIWindow* window) const;
   bool Contains(const UIWindow* window) const;
   bool Connected(UIWindow* from, UIWindow* to);

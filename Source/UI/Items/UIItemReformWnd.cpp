@@ -266,6 +266,13 @@ void UIItemReformWnd_List::Paint() {
   }
 }
 
+// OFFSET: 0x005FCCA0
+// FUNCTION: fn_51817
+unsigned int UIItemReformWnd_List::IndexAt(int y) const {
+  const unsigned int count = this->items.size();
+  return std::max(0u, std::min(y / this->itemHeight + this->scrollPosition, count - 1));
+}
+
 // OFFSET: 0x005FDA60
 // FUNCTION: fn_04117
 void UIItemReformWnd_List::OnLBtnUp(int x, int y) {
@@ -386,6 +393,13 @@ void UIItemReformWnd_List::UpdateScrollBar() {
   if (this->parent) {
     this->parent->Invalidate();
   }
+}
+
+// OFFSET: 0x005FEAD0
+// FUNCTION: fn_51820
+void UIItemReformWnd_Item::SetItem(ITEM_INFO* item) {
+  this->item = item;
+  this->Invalidate();
 }
 
 // OFFSET: 0x005FDEA0

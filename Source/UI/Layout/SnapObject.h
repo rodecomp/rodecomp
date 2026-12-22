@@ -11,6 +11,8 @@ public:
   virtual ~SnapObject();
   int AdjacentSide(const SnapObject& other) const;
   bool Overlaps(int start, int otherStart, int end, int otherEnd) const;
+  void AddEdge(SnapObject* object, int side);
+  void Link(SnapObject* object, int side);
   void Remove(SnapObject* object);
   bool Contains(SnapObject* target);
   bool ContainsUpward(SnapObject* target);

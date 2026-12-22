@@ -38,6 +38,7 @@ public:
   /* 00C8 */ UIScrollBar* scrollBar;
   /* 00CC */ std::vector<ITEM_INFO> items;
 
+  unsigned int IndexAt(int y) const;
   void UpdateScrollBar();
 };
 
@@ -49,6 +50,8 @@ public:
   void Paint() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
+
+  void SetItem(ITEM_INFO* item);
 
   /* 007C */ ITEM_INFO* item;
 };

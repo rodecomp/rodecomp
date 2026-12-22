@@ -65,9 +65,11 @@ CSnapMgr::~CSnapMgr() {
   this->Clear();
 }
 
-// INLINED
+// OFFSET: 0x007E2B70
+// FUNCTION: fn_51800
 SnapObject* CSnapMgr::Find(const UIWindow* window) const {
-  for (SnapObject* object : this->objects) {
+  for (auto entry = this->objects.begin(); entry != this->objects.end(); ++entry) {
+    SnapObject* object = *entry;
     if (object->window == window) {
       return object;
     }
@@ -108,6 +110,16 @@ void CSnapMgr::Add(UIWindow* window) {
   object->window = window;
   this->UpdateLinks(object);
   this->objects.push_back(object);
+}
+
+// OFFSET: 0x007E2D00
+// FUNCTION: fn_51804
+bool CSnapMgr::IsRoot(const SnapObject* object) const {
+  if (!this->root) {
+    return false;
+  }
+
+  return this->root == object;
 }
 
 // OFFSET: 0x007E2D20
@@ -230,6 +242,25 @@ int SnapObject::AdjacentSide(const SnapObject& other) const {
   }
 
   return -1;
+}
+
+// OFFSET: 0x007E28E0
+// FUNCTION: fn_51806
+void SnapObject::AddEdge(SnapObject* object, int side) {
+  if (side != -1) {
+    this->edges[side].push_back(object);
+  }
+}
+
+// OFFSET: 0x007E2900
+// FUNCTION: fn_51811
+void SnapObject::Link(SnapObject* object, int side) {
+  this->Remove(object);
+  object->Remove(this);
+  if (side != -1) {
+    this->edges[side].push_back(object);
+    object->AddEdge(this, g_snapOppositeSide[side]);
+  }
 }
 
 // OFFSET: 0x007E34C0
