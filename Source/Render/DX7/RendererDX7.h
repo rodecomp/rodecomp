@@ -62,6 +62,13 @@ public:
   void DrawTopmostCustomBlendQueue();
   void DrawHighAlphaRefQueue();
   void DrawNoDepthCustomBlendQueue();
+  void DrawNoDepthAlphaQueue();
+  void DrawAlphaQueue();
+  void DrawDepthSortedAdditiveQueue();
+  void DrawAdditiveQueue();
+  void DrawNoDepthAdditiveQueue();
+  void DrawPostOpaqueQueue();
+  void DrawCustomBlendQueue();
   void FlushRenderList();
   void BindTexture(CTextureDX7* texture);
   void BindLightmap(CTextureDX7* lightmap);
