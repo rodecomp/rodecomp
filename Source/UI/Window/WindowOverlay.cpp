@@ -214,3 +214,51 @@ int UIFrameWnd::DrawWrappedItemName(int x, int y, int width, const ITEM_INFO* it
     x, y, width, breaks, buffer, highlight, static_cast<std::uint32_t>(highlightColor), color, family, lineHeight
   );
 }
+
+// OFFSET: 0x008D1B20
+// FUNCTION: fn_51901
+int UIFrameWnd::DrawClippedItemName(int x, int y, const ITEM_INFO* item, int width, std::uint32_t color, int family, int height, char option) {
+  std::vector<const char*> breaks;
+  char buffer[256];
+  std::memset(buffer, 0, sizeof(buffer));
+  char* highlight = nullptr;
+  int remaining = sizeof(buffer);
+  int highlightColor;
+  {
+    char* cursor = buffer;
+    this->BuildItemName(item, &highlightColor, &breaks, &cursor, &remaining, &highlight, 0, option);
+  }
+
+  const char* text = buffer;
+  int offset = 0;
+  auto it = breaks.begin();
+  while (it != breaks.end()) {
+    const char* end = *it;
+    const bool highlighted = text == highlight;
+    int bytes = static_cast<int>(end - text);
+    if (bytes != 0) {
+      if (highlighted) {
+        this->DrawShadowedText(offset + x, y, text, bytes, static_cast<std::uint32_t>(highlightColor), 0xE0E0E0, 0, 12, 0);
+      } else if (item->damaged) {
+        this->DrawShadowedText(offset + x, y, text, bytes, color, 0x5050FA, 0, 12, 0);
+      } else {
+        std::uint32_t card = ItemCardColor(item);
+        if (card == 0x00ADFF2F) {
+          card = 0x00669900;
+        }
+        color = (card >> 16 & 0xFF) | ((card & 0xFF) << 16) | (card & 0x0000FF00);
+        std::string fitted = this->FitDisplayText(width - offset, text, family, height, 0);
+        if (width > offset + this->TextWidth(fitted.c_str(), 0, family, height, 0, 0)) {
+          this->DrawShadowedText(offset + x, y, text, bytes, color, 0xFFFFFF, 0, 12, 0);
+        } else {
+          this->DrawShadowedText(offset + x, y, fitted.c_str(), 0, color, 0xFFFFFF, 0, 12, 0);
+          break;
+        }
+      }
+      offset += this->TextWidth(text, bytes, 0, 12, 0, 0);
+      text = end;
+    }
+    ++it;
+  }
+  return offset;
+}

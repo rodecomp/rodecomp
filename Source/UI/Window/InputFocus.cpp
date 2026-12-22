@@ -1,5 +1,6 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIWindow.h"
+#include "UI/Window/WindowId.h"
 
 // OFFSET: 0x00AA9B40
 // FUNCTION: fn_17256
@@ -84,6 +85,27 @@ void UIWindowMgr::FocusNext() {
 // FUNCTION: fn_17197
 bool UIWindowMgr::IsLastFocus(UIWindow* value) {
   return value && value->parent->NextFocusable(value) == nullptr;
+}
+
+// OFFSET: 0x00A96F90
+// FUNCTION: fn_51903
+bool UIWindowMgr::IsBlockedByMacroCheck(const int& id) {
+  if (this->macroBlackListCheckWnd) {
+    switch (id) {
+    case WID_ITEMWND:
+    case WID_EQUIPWND:
+    case WID_MENUWND:
+    case WID_MERCHANTITEMWND:
+    case WID_ESCOPTIONWND:
+    case WID_NAVIGATIONV4WND:
+    case WID_BANKWND:
+    case WID_RODEXINBOXWND:
+    case WID_BANK_NEWWND:
+      return true;
+    }
+  }
+
+  return false;
 }
 
 // OFFSET: 0x00AA9DC0

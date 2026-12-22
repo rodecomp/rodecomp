@@ -654,6 +654,7 @@ public:
   UIWindow* CreateLayoutWindow(int id);
   RECT GetMiniPartyUsableArea();
   __declspec(noinline) UIWindow* FindSnapExcludedWindow(int cell);
+  void BroadcastMsg3();
   void Schedule(UIWindow* window);
   __declspec(noinline) void AddRendered(UIWindow* window);
   void RegisterWindow(UIWindow* window);
@@ -684,6 +685,8 @@ public:
   CWebBrowser* CreateBrowser(int width, int height);
   CWebBrowser* EnsureSpecialBrowser(int width, int height);
   CWebBrowser* FindBrowser(HWND window);
+  SavedWindowRectangle* FindSavedRectangle(int id);
+  int FirstWindowInHistory();
   void RemoveBrowser(HWND window);
   bool CloseWindow(int id);
   void CloseWindowExcept251(int id);
@@ -742,6 +745,7 @@ public:
   void FocusLast();
   void FocusNext();
   bool IsLastFocus(UIWindow* value);
+  bool IsBlockedByMacroCheck(const int& id);
   void FocusPrevious();
   void RefreshFocus(UIWindow* const& excludedRoot);
   void SetPressedWindowRoot(UIWindow* window);

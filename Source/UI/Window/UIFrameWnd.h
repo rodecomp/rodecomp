@@ -52,6 +52,7 @@ public:
     const std::vector<const char*>* breaks
   );
   int DrawFittedItemName(int x, int y, const ITEM_INFO* item, std::uint32_t color, int unused, int unused2, char option);
+  int DrawClippedItemName(int x, int y, const ITEM_INFO* item, int width, std::uint32_t color, int family, int height, char option);
   void SplitHighlightText(
     const char* text, const char* highlight, const int& highlightColor, const int& color, const std::vector<const char*>& breaks,
     std::vector<FrameTextSegment>& segments

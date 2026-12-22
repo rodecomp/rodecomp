@@ -88,3 +88,10 @@ UIWindow* UIWindowMgr::CreateLayoutWindow(int id) {
 
   return window;
 }
+
+// OFFSET: 0x00A91920
+// FUNCTION: fn_51904
+SavedWindowRectangle* UIWindowMgr::FindSavedRectangle(int id) {
+  const auto found = this->savedRectangles.find(id);
+  return found != this->savedRectangles.end() ? found->second : nullptr;
+}

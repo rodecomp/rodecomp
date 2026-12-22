@@ -17,6 +17,7 @@ struct RenderQueues;
 struct BitmapImage;
 class FontCache;
 struct tagRECT;
+struct tagPOINT;
 struct tagSIZE;
 struct ActionFrame;
 class CSprRes;
@@ -137,6 +138,7 @@ public:
   void BroadcastMsg3();
   void PropagateMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4);
   __declspec(noinline) void ToScreen(int& x, int& y) const;
+  tagPOINT ScreenToParent(int x, int y) const;
   void PlaceBeside(UIWindow* anchor);
   bool CalculateUIPosNearSide(UIWindow* anchor);
   UIWindow* FindUid(std::uint32_t uid);

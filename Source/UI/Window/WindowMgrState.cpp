@@ -164,6 +164,16 @@ __declspec(noinline) void UIWindowMgr::NotifyItemWindows(int accountId, int lowe
   }
 }
 
+// OFFSET: 0x00A91970
+// FUNCTION: fn_51905
+int UIWindowMgr::FirstWindowInHistory() {
+  const auto first = this->windowHistory.begin();
+  if (first != this->windowHistory.end()) {
+    return *first;
+  }
+  return -1;
+}
+
 // OFFSET: 0x00A91C10
 // FUNCTION: fn_17169
 int UIWindowMgr::GetRenderedWindowIds(int* ids) {

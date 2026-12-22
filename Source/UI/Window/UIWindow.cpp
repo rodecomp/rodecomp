@@ -846,6 +846,20 @@ void UIWindow::ToScreen(int& x, int& y) const {
   }
 }
 
+// OFFSET: 0x00A7D8B0
+// FUNCTION: fn_51900
+POINT UIWindow::ScreenToParent(int x, int y) const {
+  int left = 0;
+  int top = 0;
+
+  for (const UIWindow* node = this->parent; node; node = node->parent) {
+    left += node->geometry.x;
+    top += node->geometry.y;
+  }
+
+  return {x - left, y - top};
+}
+
 // OFFSET: 0x00A7AA90
 // FUNCTION: fn_16925
 void UIWindow::PlaceBeside(UIWindow* anchor) {
