@@ -59,6 +59,12 @@ bool UIWindowMgr::IsDropDownChild(const UIWindow* window) {
   return this->dropDownBoxWnd->HasChild(window);
 }
 
+// OFFSET: 0x00A96DB0
+// FUNCTION: fn_52130
+bool UIWindowMgr::IsFirstFocus(UIWindow* value) {
+  return value && value->parent->PreviousFocusable(value) == nullptr;
+}
+
 // OFFSET: 0x00A96E60
 // FUNCTION: fn_17194
 bool UIWindowMgr::IsHoverParentVisible() {
@@ -127,6 +133,18 @@ int UIWindowMgr::Window4F250Ready() {
     return false;
   }
   return true;
+}
+
+// OFFSET: 0x00A973B0
+// FUNCTION: fn_52131
+bool UIWindowMgr::HasNpcInputWindow() {
+  return this->choose3Wnd || this->chooseWarpWnd || this->npcEditDialogWnd || this->npcTextEditDialogWnd;
+}
+
+// OFFSET: 0x00A973E0
+// FUNCTION: fn_52132
+bool UIWindowMgr::OpensWhisperWindow(bool isFriend) {
+  return (g_session.m_autoOpenWhisperWindow != 0 && !isFriend) || (g_session.m_autoOpenFriendWhisperWindow != 0 && isFriend);
 }
 
 // OFFSET: 0x00A97410
