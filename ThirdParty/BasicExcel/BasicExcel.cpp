@@ -1,5 +1,8 @@
 #include "BasicExcel.hpp"
 
+#include <cstdio>
+#include <cstdlib>
+
 using namespace std;
 
 namespace YCompoundFiles
@@ -4413,6 +4416,8 @@ Worksheet::CellTable::RowBlock::CellBlock::CellBlock() :
 // OFFSET: 0x00C89190
 // FUNCTION: fn_20552
 Worksheet::CellTable::RowBlock::CellBlock::~CellBlock() {};
+// OFFSET: 0x00C93E10
+// FUNCTION: fn_52303
 size_t Worksheet::CellTable::RowBlock::CellBlock::Read(const char* data)
 {
    size_t bytesRead = 0;
@@ -4492,6 +4497,8 @@ size_t Worksheet::CellTable::RowBlock::CellBlock::Write(char* data)
    }
    return bytesWritten;
 }
+// OFFSET: 0x00C8DEA0
+// FUNCTION: fn_52284
 size_t Worksheet::CellTable::RowBlock::CellBlock::DataSize()
 {
    switch (type_)
@@ -4586,6 +4593,8 @@ short Worksheet::CellTable::RowBlock::CellBlock::RowIndex()
    }
    abort();
 }
+// OFFSET: 0x00C8D6D0
+// FUNCTION: fn_52281
 short Worksheet::CellTable::RowBlock::CellBlock::ColIndex()
 {
    switch (type_)
@@ -4876,6 +4885,8 @@ int GetIntegerFromRKValue(int rkValue)
 }
 
 // Convert a double to a rk value.
+// OFFSET: 0x00C90BB0
+// FUNCTION: fn_52294
 int GetRKValueFromDouble(double value)
 {
    union
@@ -4884,22 +4895,11 @@ int GetRKValueFromDouble(double value)
        double doublevalue_;
    } intdouble;
 
-   bool isMultiplied = false;
-   int testVal1 = value;
-   testVal1 *= 100;
-   int testVal2 = value * 100;
-   if (testVal1!=testVal2)
-   {
-       isMultiplied = true;
-       value *= 100;
-   }
-
    intdouble.doublevalue_ = value;
    intdouble.intvalue_ >>= 34;
 
    int rkValue = intdouble.intvalue_;
    rkValue <<= 2;
-   rkValue |= isMultiplied;
    return rkValue;
 }
 
@@ -4916,11 +4916,7 @@ int GetRKValueFromInteger(int value)
 // Returns true if the supplied double can be stored as a rk value.
 bool CanStoreAsRKValue(double value)
 {
-   int testVal1 = value * 100;
-   testVal1 *= 100;
-   int testVal2 = value * 10000;
-   if (testVal1!=testVal2) return false;
-   else return true;
+   return true;
 }
 
 /************************************************************************************************************/
@@ -4971,6 +4967,9 @@ bool BasicExcel::Load(const char* filename)
        file_.ReadFile("Workbook", data);
        Read(&*(data.begin()), data.size());
        UpdateYExcelWorksheet();
+
+       memset(filename_, 0, sizeof(filename_));
+       strcpy(filename_, filename);
        return true;
    }
    else return false;
@@ -6000,6 +5999,8 @@ bool BasicExcelWorksheet::Rename(const wchar_t* to)
    return true;
 }
 
+// OFFSET: 0x00C932F0
+// FUNCTION: fn_52299
 void BasicExcelWorksheet::Print(ostream& os, char delimiter, char textQualifier)
 {
    for (size_t r=0; r<maxRows_; ++r)
@@ -6233,6 +6234,8 @@ int BasicExcelCell::Type() const {return type_;}
 
 // Get an integer value.
 // Returns false if cell does not contain an integer or a double.
+// OFFSET: 0x00C907B0
+// FUNCTION: fn_52287
 bool BasicExcelCell::Get(int& val) const
 {
    if (type_ == INT)
@@ -6243,6 +6246,16 @@ bool BasicExcelCell::Get(int& val) const
    else if (type_ == DOUBLE)
    {
        val = (int)dval_;
+       return true;
+   }
+   else if (type_ == STRING)
+   {
+       if (str_.empty())
+       {
+           val = 0;
+           return true;
+       }
+       val = atoi(&*(str_.begin()));
        return true;
    }
    else return false;
@@ -6331,8 +6344,8 @@ double BasicExcelCell::GetDouble() const
 const char* BasicExcelCell::GetString() const
 {
    vector<char> str(str_.size());
-   if (!str.empty() && Get(&*(str.begin()))) return &*(str_.begin());
-   else return 0;
+   Get(&*(str.begin()));
+   return &*(str_.begin());
 }
 
 // Get an Unicode string.
@@ -6340,8 +6353,8 @@ const char* BasicExcelCell::GetString() const
 const wchar_t* BasicExcelCell::GetWString() const
 {
    vector<wchar_t> wstr(wstr_.size());
-   if (!wstr.empty() && Get(&*(wstr.begin()))) return &*(wstr_.begin());
-   else return 0;
+   Get(&*(wstr.begin()));
+   return &*(wstr_.begin());
 }
 
 // Set content of current Excel cell to an integer.
@@ -6351,12 +6364,16 @@ void BasicExcelCell::Set(int val)
 }
 
 // Set content of current Excel cell to a double.
+// OFFSET: 0x00C993D0
+// FUNCTION: fn_52304
 void BasicExcelCell::Set(double val)
 {
    SetDouble(val);
 }
 
 // Set content of current Excel cell to an ANSI string.
+// OFFSET: 0x00C99530
+// FUNCTION: fn_52305
 void BasicExcelCell::Set(const char* str)
 {
    SetString(str);
@@ -6373,8 +6390,26 @@ void BasicExcelCell::Set(const wchar_t* str)
 // Set content of current Excel cell to an integer.
 void BasicExcelCell::SetInteger(int val)
 {
-   type_ = INT;
-   ival_ = val;
+   if (val >= 0 && val <= 500000000)
+   {
+       type_ = INT;
+       ival_ = val;
+   }
+   else
+   {
+       char str[260] = {};
+       sprintf_s(str, sizeof(str), "%d", val);
+
+       size_t length = strlen(str);
+       if (length > 0)
+       {
+           type_ = STRING;
+           str_ = vector<char>(length+1);
+           strcpy(&*(str_.begin()), str);
+           wstr_.clear();
+       }
+       else EraseContents();
+   }
 }
 
 // Set content of current Excel cell to a double.
@@ -6427,6 +6462,8 @@ void BasicExcelCell::EraseContents()
    wstr_.clear();
 }
 
+// OFFSET: 0x00C8AF50
+// FUNCTION: fn_52277
 ostream& operator<<(ostream& os, const BasicExcelCell& cell)
 {
    switch (cell.Type())
@@ -6445,10 +6482,6 @@ ostream& operator<<(ostream& os, const BasicExcelCell& cell)
 
        case BasicExcelCell::STRING:
            os << cell.GetString();
-           break;
-
-       case BasicExcelCell::WSTRING:
-           os << static_cast<const void*>(cell.GetWString());
            break;
    }
    return os;

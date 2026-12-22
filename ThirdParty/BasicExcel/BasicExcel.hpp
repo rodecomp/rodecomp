@@ -1171,7 +1171,8 @@ public:
    Workbook workbook_;                     
    std::vector<Worksheet> worksheets_;         
    std::vector<BasicExcelWorksheet> yesheets_;
-   unsigned char unknown_04A0[0x108];
+   char filename_[260];
+   int unknown_05A4;
 };
 
 class BasicExcelWorksheet
