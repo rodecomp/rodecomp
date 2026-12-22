@@ -16,7 +16,7 @@ public:
   void LoadSkin(bool resolveSkin) override;
 
   __declspec(noinline) void SetImages(const std::string& top, const std::string& middle, const std::string& bottom);
-  void SetImage(const std::string& name);
+  __declspec(noinline) void SetImage(const std::string& name);
 
 
   /* 0080 */ unsigned char resizable;

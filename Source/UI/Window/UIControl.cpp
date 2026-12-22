@@ -1779,6 +1779,21 @@ void CUIHScrollBar::SetButtonImages(const std::string& left, const std::string& 
   this->Invalidate();
 }
 
+// OFFSET: 0x009EE5C0
+// FUNCTION: fn_51000
+void CUIHScrollBar::SetThumbImage(const std::string& name) {
+  this->trackLength = this->geometry.width - this->downButton->geometry.width - this->upButton->geometry.width;
+
+  CBitmapRes* image = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(name));
+  if (image) {
+    this->thumb->Resize(image->image.width, image->image.height);
+    this->thumb->Move(this->upButton->geometry.width, 0);
+    this->thumb->Show(WINDOW_VISIBLE);
+    this->thumb->SetImage(name);
+  }
+  this->Invalidate();
+}
+
 // OFFSET: 0x009EE510
 // FUNCTION: fn_14607
 void CUIHScrollBar::SetThumbImages(const std::string& top, const std::string& middle, const std::string& bottom) {
