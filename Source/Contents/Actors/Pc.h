@@ -103,6 +103,7 @@ public:
   CRes* GetEquipSprite(int slot) const;
   int JobActionBase(int state);
   int GetMotionFrameCount(int state);
+  int GetActionBase(int state);
   void OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth);
   void ResetAppearance();
   void CloseGaugeWindow();
@@ -319,6 +320,7 @@ public:
 
   void PlayMotion(int repeat);
   void ReleaseMeshes();
+  void ResetAppearance();
   void ReleaseGaugeAndShadow();
   void UpdateGaugeWindow();
   granny_world_pose* UpdateAnimation(C3dGrannyModelRes* model);
@@ -344,7 +346,8 @@ public:
   /* 044C */ int accessory2;
   /* 0450 */ int accessory3;
   /* 0454 */ int shield;
-  /* 0458 */ unsigned char padding_0458[8];
+  /* 0458 */ unsigned char padding_0458[4];
+  /* 045C */ int unknown_045C;
   /* 0460 */ std::string headPaletteName;
   /* 0478 */ UIPcGage* gaugeWindow;
   /* 047C */ int pkRank;

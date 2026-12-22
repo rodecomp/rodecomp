@@ -63,6 +63,7 @@
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/SpritePixels.h"
 #include "Render/Textures/Texture.h"
+#include "Render/Textures/TextureCache.h"
 #include "Resource/Models/GrannyModelResource.h"
 #include "Resource/Bitmap/PaletteResource.h"
 #include "Resource/ResourceMgr.h"
@@ -1018,6 +1019,24 @@ void CPc::CloseGaugeWindow() {
     g_windowMgr.Schedule(this->gaugeWindow);
     this->gaugeWindow = nullptr;
   }
+}
+
+// OFFSET: 0x00DAB730
+// FUNCTION: fn_51815
+void CGrannyPc::ResetAppearance() {
+  this->gaugeWindow = nullptr;
+  this->headPalette = 0;
+  this->shield = 0;
+  this->honor = 0;
+  this->virtue = 0;
+  this->guildId = 0;
+  this->headDir = 0;
+  this->unknown_045C = 0;
+  this->pkRank = 0;
+  this->pkTotal = 0;
+  this->render.isCharacter = 1;
+  this->shadowTexture = g_texMgr.CreateTexture(35, 35, 1, false, false);
+  this->attachmentPositions.resize(4900);
 }
 
 // OFFSET: 0x00DAB850
@@ -2070,6 +2089,24 @@ CRes* CPc::GetEquipAction(unsigned slot) const {
   return nullptr;
 }
 
+// OFFSET: 0x00DAA550
+// FUNCTION: fn_51813
+int CPc::GetActionBase(int state) {
+  if (this->render.animationSequenceActive) {
+    return this->render.sequenceFinished ? this->render.sequenceAnimations[4] : this->render.sequenceAnimations[this->render.sequenceIndex];
+  }
+
+  if (this->render.timedSequenceActive || this->render.frameSequenceActive) {
+    return this->render.sequenceFinished ? this->render.sequenceFinishAnimation : this->render.sequenceAnimation;
+  }
+
+  if (this->GetMonsterTransformJob() > 0) {
+    return this->ActionBase(state);
+  }
+
+  return this->JobActionBase(state);
+}
+
 // OFFSET: 0x00DAA5F0
 // FUNCTION: fn_22573
 int GetSlotLayer(int slot) {
@@ -2231,14 +2268,7 @@ int CPc::GetMotionFrameCount(int state) {
     return 0;
   }
 
-  if (!this->render.animationSequenceActive && !this->render.timedSequenceActive && !this->render.frameSequenceActive) {
-    if (this->GetMonsterTransformJob() > 0) {
-      this->ActionBase(state);
-    } else {
-      this->JobActionBase(state);
-    }
-  }
-
+  this->GetActionBase(state);
   this->Get8Dir(this->render.angle);
   return action->FrameCount(this->render.previousAnimation);
 }
