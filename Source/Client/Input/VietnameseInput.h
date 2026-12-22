@@ -48,6 +48,7 @@ public:
   int Release();
   int Compose(char key, unsigned short* output, int* replaced);
   int SetMode(int type);
+  void SetState(int state);
   int ChangeMode(int type);
   int IsComposeKey(char key);
   void Reset(int resetMode);

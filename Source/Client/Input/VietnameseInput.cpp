@@ -133,6 +133,14 @@ CVietnameseInput::CVietnameseInput() {
   this->m_mode = nullptr;
 }
 
+// OFFSET: 0x00AFBD30
+// FUNCTION: fn_52236
+void CVietnameseInput::SetState(int state) {
+  if (this->m_state != state) {
+    this->m_state = state;
+  }
+}
+
 // OFFSET: 0x00AFBD50
 // FUNCTION: fn_51160
 int CVietnameseInput::ChangeMode(int type) {
