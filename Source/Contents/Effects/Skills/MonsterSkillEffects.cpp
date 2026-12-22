@@ -2916,9 +2916,9 @@ CPneumaticusProcellaEffect::CPneumaticusProcellaEffect() : CEffect(EF_PNEUMATICU
 CPneumaticusProcellaEffect::~CPneumaticusProcellaEffect() {
 }
 
-// OFFSET: 0x0071FE40
-// FUNCTION: fn_07354
-void CPneumaticusProcellaEffect::Open() {
+// OFFSET: 0x0071FDB0
+// FUNCTION: fn_52047
+double CPneumaticusProcellaEffect::Scale() const {
   double scale;
   switch (this->effectLevel) {
   case 1:
@@ -2944,6 +2944,13 @@ void CPneumaticusProcellaEffect::Open() {
     break;
   }
 
+  return scale;
+}
+
+// OFFSET: 0x0071FE40
+// FUNCTION: fn_07354
+void CPneumaticusProcellaEffect::Open() {
+  double scale = this->Scale();
   this->emitter =
       static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
   if (this->emitter) {
@@ -3560,6 +3567,61 @@ void CServantWeaponEffect::SetSignShot(int column) {
   this->emitters[2][column] = emitter;
 }
 
+// OFFSET: 0x007234A0
+// FUNCTION: fn_52049
+void CServantWeaponEffect::Shoot(int skill) {
+  std::list<int> frames;
+  for (int column = 0; column < 5; ++column) {
+    CEZ2STRParticle* emitter = this->emitters[0][column];
+    if (emitter != nullptr) {
+      const int frame = emitter->elapsedFrames;
+      frames.push_back(frame);
+    }
+  }
+  frames.sort();
+
+  for (int column = 0; column < 5; ++column) {
+    CEZ2STRParticle* emitter = this->emitters[0][column];
+    if (emitter != nullptr && frames.back() == emitter->elapsedFrames) {
+      FreeParticle(emitter);
+      this->emitters[0][column] = nullptr;
+      switch (skill) {
+      case DK_SERVANTWEAPON_ATK:
+      case DK_SERVANT_W_DEMOL:
+        this->SetShoot(column);
+        break;
+      case DK_SERVANT_W_SIGN:
+        this->SetSignShot(column);
+        break;
+      case DK_SERVANT_W_PHANTOM:
+        this->SetPhantomShot(column);
+        break;
+      }
+      return;
+    }
+  }
+
+  for (int column = 0; column < 5; ++column) {
+    if (this->emitters[1][column] != nullptr) {
+      FreeParticle(this->emitters[1][column]);
+      this->emitters[1][column] = nullptr;
+      switch (skill) {
+      case DK_SERVANTWEAPON_ATK:
+      case DK_SERVANT_W_DEMOL:
+        this->SetShoot(column);
+        break;
+      case DK_SERVANT_W_SIGN:
+        this->SetSignShot(column);
+        break;
+      case DK_SERVANT_W_PHANTOM:
+        this->SetPhantomShot(column);
+        break;
+      }
+      return;
+    }
+  }
+}
+
 // OFFSET: 0x007233D0
 // FUNCTION: fn_07399
 void CServantWeaponNewEffect::Close() {
@@ -3906,8 +3968,9 @@ void CNewCloudKillEffect::ResetMistParticle(CParticle* particle) {
   particle->speedParameter = static_cast<float>(ClampedRandom(30)) * 0.01f + 0.05f;
 }
 
-// INLINED
-static void ResetCircleParticle(CParticle* particle) {
+// OFFSET: 0x0071DB30
+// FUNCTION: fn_52051
+void CNewCloudKillEffect::ResetCircleParticle(CParticle* particle) {
   particle->alpha = 0xFF;
   particle->angle = 0.0f;
   particle->elapsedFrames = 60;
@@ -4647,6 +4710,26 @@ static void FollowGalaxyOwner(const CSevereRainStorm* effect, CEZ2STRParticle* e
 
   vector3d viewPosition{
       position.y * view.values[3] + position.x * view.values[0] + position.z * view.values[6] + view.values[9],
+      position.x * view.values[1] + position.y * view.values[4] + position.z * view.values[7] + view.values[10],
+      position.x * view.values[2] + position.y * view.values[5] + position.z * view.values[8] + view.values[11]};
+  viewPosition = Add(viewPosition, emitter->offset);
+  emitter->position = TransformServantPoint(inverse, viewPosition);
+  emitter->Process(0.0f, 0.0f, 0.0f);
+}
+
+// OFFSET: 0x00725310
+// FUNCTION: fn_52054
+void CSevereRainStorm::FollowOwner(CEZ2STRParticle* emitter) {
+  if (!emitter) {
+    return;
+  }
+
+  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+  const vector3d position = this->positionVector;
+
+  vector3d viewPosition{
+      position.x * view.values[0] + position.y * view.values[3] + position.z * view.values[6] + view.values[9],
       position.x * view.values[1] + position.y * view.values[4] + position.z * view.values[7] + view.values[10],
       position.x * view.values[2] + position.y * view.values[5] + position.z * view.values[8] + view.values[11]};
   viewPosition = Add(viewPosition, emitter->offset);

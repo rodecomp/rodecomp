@@ -393,6 +393,7 @@ public:
   void OnProcess() override;
   void Render() override;
   void Close() override;
+  double Scale() const;
 
   /* 00CC */ CEZ2STRParticle* emitter;
   /* 00D0 */ std::vector<CEZ2STRParticle*> emitters;
@@ -484,6 +485,7 @@ public:
   void SetSignShot(int column);
   void SetLoop(int column);
   void AddWeapon();
+  void Shoot(int skill);
   int WeaponCount();
   void ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column);
   void RenderEmitter(CEZ2STRParticle* emitter);
@@ -522,6 +524,7 @@ public:
   void Close() override;
   bool IsAlive() override;
 
+  void FollowOwner(CEZ2STRParticle* emitter);
   void SpawnParticles();
   void SpawnCrossRain();
   void SpawnCrossRainDrop();
@@ -601,6 +604,7 @@ public:
   void CreateLightningParticle();
   void CreateSmokeParticles();
   void ResetMistParticle(CParticle* particle);
+  void ResetCircleParticle(CParticle* particle);
   void ResetCloudParticle(CParticle* particle);
   void ResetLightning(CParticle* particle);
   void ResetSmokeParticle(CParticle* particle);
