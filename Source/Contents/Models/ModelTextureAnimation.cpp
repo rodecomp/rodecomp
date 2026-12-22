@@ -1,5 +1,16 @@
+#include "Contents/Models/ModelAnimation.h"
 #include "Contents/Models/ModelNode.h"
 #include "File/File.h"
+
+// OFFSET: 0x00540240
+// FUNCTION: fn_52173
+void ModelTextureChannels::Add(int channel, int frame, float value) {
+  std::vector<ModelTextureKey>& keys = this->channels[channel];
+  ModelTextureKey key;
+  key.frame = static_cast<int>(static_cast<float>(frame));
+  key.value = value;
+  keys.push_back(key);
+}
 
 // OFFSET: 0x00540EA0
 // FUNCTION: fn_01727
@@ -31,6 +42,23 @@ void ModelTextureChannels::Sample(float frame, ModelTextureTransform& output) {
       const float amount = (frame - static_cast<float>(previous)) / static_cast<float>(keys[next].frame - previous);
       *targets[channel] = (1.0f - amount) * keys[next - 1].value + amount * keys[next].value;
     }
+  }
+}
+
+// OFFSET: 0x005410D0
+// FUNCTION: fn_52175
+void LegacyPositionTrack::Read(CFile& file) {
+  int count;
+  file.Read(&count, sizeof(count));
+  for (int i = 0; i < count; ++i) {
+    ModelRotationKey input;
+    file.Read(&input, sizeof(input));
+    ModelPositionKey key;
+    key.frame = input.frame;
+    key.x = input.x;
+    key.y = input.y;
+    key.z = input.z;
+    this->push_back(key);
   }
 }
 
@@ -67,6 +95,18 @@ void ModelKeyList3::Read(CFile& file) {
     ModelRotationKey key{0, 0.0f, 0.0f, 0.0f, 1.0f};
     file.Read(&key, sizeof(key));
     this->emplace_back(key);
+  }
+}
+
+// OFFSET: 0x005412E0
+// FUNCTION: fn_52177
+void LegacyScaleTrack::Read(CFile& file) {
+  int count;
+  file.Read(&count, sizeof(count));
+  for (int i = 0; i < count; ++i) {
+    ModelScaleKey key;
+    file.Read(&key, sizeof(key));
+    this->push_back(key);
   }
 }
 

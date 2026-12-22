@@ -23,6 +23,7 @@ struct ModelTextureTransform;
 struct ModelPositionKey {
   // INLINED
   ModelPositionKey() {}
+  ModelPositionKey(int frame, float x, float y, float z);
 
   void Lerp(float amount, const ModelPositionKey& a, const ModelPositionKey& b);
 
@@ -104,6 +105,7 @@ struct ModelTextureChannels {
   void Sample(float frame, ModelTextureTransform& output);
   void Read(CFile& file);
   void Write(CFile& file);
+  void Add(int channel, int frame, float value);
 
   /* 0000 */ std::map<int, std::vector<ModelTextureKey>> channels;
 };

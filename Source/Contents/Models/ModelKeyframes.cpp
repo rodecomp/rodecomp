@@ -69,11 +69,17 @@ struct ModelQuaternionKeys : std::vector<ModelQuaternionKey> {
 
 struct ModelScaleKeysV2 : std::vector<ModelVectorKey> {
   ModelScaleKeysV2& operator=(const ModelScaleKeysV2& other);
+  void Add(int frame, float x, float y, float z);
 };
 
 // OFFSET: 0x0053FB40
 // FUNCTION: fn_01711
 ModelQuaternionKey::ModelQuaternionKey() : frame(0), x(0.0f), y(0.0f), z(0.0f), w(1.0f) {
+}
+
+// OFFSET: 0x0053FB70
+// FUNCTION: fn_52165
+ModelPositionKey::ModelPositionKey(int frame, float x, float y, float z) : frame(frame), x(x), y(y), z(z) {
 }
 
 // OFFSET: 0x0053FF20
@@ -147,6 +153,17 @@ void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, 
 // FUNCTION: fn_52112
 void ModelKeyList3::Add(ModelRotationKey& key) {
   this->emplace_back(key);
+}
+
+// OFFSET: 0x005401E0
+// FUNCTION: fn_52169
+void ModelScaleKeysV2::Add(int frame, float x, float y, float z) {
+  ModelVectorKey key;
+  key.frame = frame;
+  key.x = x;
+  key.y = y;
+  key.z = z;
+  this->push_back(key);
 }
 
 // OFFSET: 0x005402D0
