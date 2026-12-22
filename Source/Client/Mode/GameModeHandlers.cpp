@@ -883,8 +883,8 @@ void CGameMode::ReceivePendingResult(const unsigned char* packet) {
   switch (value->result) {
   case ERROR_TYPE_NONE:
   case ERROR_TYPE_PURCHASE_PARTIAL:
-    g_session.m_pendingAid = value->cashPoints;
-    g_session.m_pendingGid = value->kafraPoints;
+    g_session.m_cashPoints = value->cashPoints;
+    g_session.m_kafraPoints = value->kafraPoints;
     if (g_windowMgr.itemShopWnd) {
       g_windowMgr.itemShopWnd->Invalidate();
     }
@@ -3231,8 +3231,8 @@ void CGameMode::ReceivePendingItem1718List(const unsigned char* packet) {
     g_session.AddShopItem(item, 0);
   }
 
-  g_session.m_pendingAid = value->cashPoints;
-  g_session.m_pendingGid = value->kafraPoints;
+  g_session.m_cashPoints = value->cashPoints;
+  g_session.m_kafraPoints = value->kafraPoints;
   this->isOnQuest = 1;
 
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);

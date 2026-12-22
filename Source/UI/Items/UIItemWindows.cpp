@@ -957,7 +957,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("한 번에 10개 이상 구매 할 수 없습니다."), 0xFF, 0, 0, 0);
         break;
       }
-      budget = g_session.m_pendingAid + g_session.m_pendingGid;
+      budget = g_session.m_cashPoints + g_session.m_kafraPoints;
     }
 
     const int cost = total + drag.quantity * drag.price;
@@ -1012,8 +1012,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         if (amount < 0) {
           amount = 0;
         }
-        if (amount > g_session.m_pendingGid) {
-          amount = g_session.m_pendingGid;
+        if (amount > g_session.m_kafraPoints) {
+          amount = g_session.m_kafraPoints;
         }
         if (amount > g_session.GetPurchaseItemTotalPrice()) {
           amount = g_session.GetPurchaseItemTotalPrice();
@@ -1028,8 +1028,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         }
 
         const int total = g_session.GetPurchaseItemTotalPrice();
-        if (g_session.m_pendingGid + g_session.m_pendingAid >= total) {
-          if (amount == 0 && g_session.m_pendingAid < total) {
+        if (g_session.m_kafraPoints + g_session.m_cashPoints >= total) {
+          if (amount == 0 && g_session.m_cashPoints < total) {
             if (g_windowMgr.Confirm(LookupMessage(MSI_BUY_TO_FREE_POINT), 0, true, false, 0, "메시지", 280, 120, 0)) {
               return 0;
             }
@@ -1071,8 +1071,8 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         if (amount < 0) {
           amount = 0;
         }
-        if (amount > g_session.m_pendingGid) {
-          amount = g_session.m_pendingGid;
+        if (amount > g_session.m_kafraPoints) {
+          amount = g_session.m_kafraPoints;
         }
 
         _itoa(amount, applyText, 10);
@@ -8528,12 +8528,12 @@ void UIItemShopWnd::Paint() {
     }
 
     char text[352];
-    const int aid = g_session.m_pendingAid;
+    const int aid = g_session.m_cashPoints;
     const char* player = g_session.DecodePlayerName();
     int length = sprintf(text, LookupMessage(message), this->ClipTextToWidth(player, 100, 0, 12, 0), aid);
     this->DrawTextAt(12, this->geometry.height - 21, text, length, 0, 12, 0, 0, 0);
 
-    length = sprintf(text, LookupMessage(MSI_POINT_SHOP2), this->ClipTextToWidth(g_session.DecodePlayerName(), 100, 0, 12, 0), g_session.m_pendingGid);
+    length = sprintf(text, LookupMessage(MSI_POINT_SHOP2), this->ClipTextToWidth(g_session.DecodePlayerName(), 100, 0, 12, 0), g_session.m_kafraPoints);
     this->DrawTextAt(12, this->geometry.height - this->bottomPadding - 21, text, length, 0, 12, 0, 0, 0);
   }
 }
