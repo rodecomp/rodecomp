@@ -57,6 +57,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void DrawCharacter();
   void UpdateFavoriteButton(const bool& favorite);
+  void SetHighlighted(bool highlighted);
   void SetStyle(int head, int job, int bodyStyle, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe);
   void SelectNextJob();
   void SelectPreviousJob();
@@ -133,6 +134,7 @@ public:
   explicit UIStylingshopTabParentWnd() : UIWindow(0), m_display(nullptr), m_showInfo(nullptr) {
   }
   ~UIStylingshopTabParentWnd() override;
+  void SetHighlighted(bool highlighted);
   void UpdateFavoriteButton(const bool& favorite);
   bool IsBuyable() const;
   bool IsTabVisible(unsigned int index) const;

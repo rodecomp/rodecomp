@@ -600,6 +600,26 @@ void UIStylingShopWnd::RefreshFavoriteButton() {
   }
 }
 
+// OFFSET: 0x00824590
+// FUNCTION: fn_52020
+void UIDisplayCharacter::SetHighlighted(bool highlighted) {
+  const char* name = "유저인터페이스\\styleshop\\shadow_chr_off.bmp";
+  if (highlighted == true) {
+    name = "유저인터페이스\\styleshop\\shadow_chr_on.bmp";
+  }
+
+  this->shadowBitmapName = name;
+  this->Invalidate();
+}
+
+// OFFSET: 0x008245C0
+// FUNCTION: fn_52024
+void UIStylingshopTabParentWnd::SetHighlighted(bool highlighted) {
+  if (this->m_display) {
+    this->m_display->SetHighlighted(highlighted);
+  }
+}
+
 // OFFSET: 0x008245F0
 // FUNCTION: fn_49016
 void UIDisplayCharacter::UpdateFavoriteButton(const bool& favorite) {
