@@ -102,6 +102,9 @@ public:
   CRes* GetEquipAction(unsigned slot) const;
   CRes* GetEquipSprite(int slot) const;
   int JobActionBase(int state);
+  void OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth);
+  void ResetAppearance();
+  void CloseGaugeWindow();
   CRes* LoadFirstJobAction();
   CRes* LoadFirstJobSprite();
   bool IsTopLayerRobe();
@@ -312,6 +315,7 @@ public:
 
   void PlayMotion(int repeat);
   void ReleaseMeshes();
+  void ReleaseGaugeAndShadow();
   void UpdateGaugeWindow();
   granny_world_pose* UpdateAnimation(C3dGrannyModelRes* model);
   void RenderModel(const matrix& view, const GrannyPcLight& light, C3dGrannyModelRes* model, int layer, C3dGrannyModelRes* animation);

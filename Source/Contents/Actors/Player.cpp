@@ -105,37 +105,7 @@ CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
   this->outlineColor = 0;
   this->equipSprites.resize(9, nullptr);
   this->equipActions.resize(9, nullptr);
-  this->gaugeWindow = nullptr;
-  this->headPalette = 0;
-  this->shield = 0;
-  this->honor = 0;
-  this->virtue = 0;
-  this->guildId = 0;
-  this->headDir = 0;
-  this->shoe[0] = 0;
-  this->renderWithoutLayer = 0;
-  this->pkRank = 0;
-  this->pkTotal = 0;
-  this->render.isCharacter = 1;
-  this->robe = -1;
-  this->blend = -1;
-  this->layerCellX = -1;
-  this->layerCellY = -1;
-  this->msgEffect = nullptr;
-  this->pkState = 0;
-  this->bodyStyle = 0;
-  this->appearanceJob = 0;
-  this->alternateDoramAppearance[0] = 0;
-  this->isHelmRobe = false;
-  this->appearanceFlags = 0;
-  this->madogearType = MADOGEAR_TYPE_NONE;
-  this->arrowEffectSuppressed = false;
-  this->extentLeft = 0.0f;
-  this->extentTop = 0.0f;
-  this->extentRight = 0.0f;
-  this->extentBottom = 0.0f;
-  this->weapon = 0;
-  this->secondaryWeapon = 0;
+  this->ResetAppearance();
 }
 
 // OFFSET: 0x00DA7BA0
@@ -149,10 +119,7 @@ CPc::~CPc() {
       this->equipActions[i]->Unlock();
     }
   }
-  if (this->gaugeWindow != nullptr) {
-    g_windowMgr.Schedule(this->gaugeWindow);
-    this->gaugeWindow = nullptr;
-  }
+  this->CloseGaugeWindow();
 }
 
 // OFFSET: 0x00DA7CA0
@@ -1001,6 +968,98 @@ void CPc::DrawRobe(bool drawOnTop, int, int* order, const float* position, float
   }
 
   ++*order;
+}
+
+// OFFSET: 0x00DA8230
+// FUNCTION: fn_51338
+void CPc::OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) {
+  switch (layer) {
+  case SPRITE_LAYER_HEAD_LOW:
+    if (g_cameraDistance < 320.0f) {
+      quad.bottomRhw = bottomDepth + 0.000027f;
+      quad.topRhw = topDepth + 0.000027f;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = topDepth;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_TOP:
+    if (g_cameraDistance < 320.0f) {
+      quad.bottomRhw = bottomDepth + 0.00004f;
+      quad.topRhw = 0.0001f + topDepth;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = 0.000045f + topDepth;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_MID: {
+    float& bottom = quad.bottomRhw;
+    float& top = quad.topRhw;
+    if (g_cameraDistance < 320.0f) {
+      topDepth += 0.00003f;
+      bottomDepth += 0.00003f;
+    }
+    bottom = bottomDepth;
+    top = topDepth;
+    break;
+  }
+  }
+}
+
+// OFFSET: 0x00DAB6C0
+// FUNCTION: fn_51339
+void CGrannyPc::ReleaseGaugeAndShadow() {
+  if (this->gaugeWindow) {
+    g_windowMgr.Schedule(this->gaugeWindow);
+    this->gaugeWindow = nullptr;
+  }
+
+  delete this->shadowTexture;
+}
+
+// OFFSET: 0x00DAB700
+// FUNCTION: fn_51340
+void CPc::CloseGaugeWindow() {
+  if (this->gaugeWindow) {
+    g_windowMgr.Schedule(this->gaugeWindow);
+    this->gaugeWindow = nullptr;
+  }
+}
+
+// OFFSET: 0x00DAB850
+// FUNCTION: fn_51341
+void CPc::ResetAppearance() {
+  this->gaugeWindow = nullptr;
+  this->headPalette = 0;
+  this->shield = 0;
+  this->honor = 0;
+  this->virtue = 0;
+  this->guildId = 0;
+  this->headDir = 0;
+  this->shoe[0] = 0;
+  this->renderWithoutLayer = 0;
+  this->pkRank = 0;
+  this->pkTotal = 0;
+  this->render.isCharacter = 1;
+  this->robe = -1;
+  this->blend = -1;
+  this->layerCellX = -1;
+  this->layerCellY = -1;
+  this->msgEffect = nullptr;
+  this->pkState = 0;
+  this->bodyStyle = 0;
+  this->appearanceJob = 0;
+  this->alternateDoramAppearance[0] = 0;
+  this->isHelmRobe = false;
+  this->appearanceFlags = 0;
+  this->madogearType = MADOGEAR_TYPE_NONE;
+  this->arrowEffectSuppressed = false;
+  this->extentLeft = 0.0f;
+  this->extentTop = 0.0f;
+  this->extentRight = 0.0f;
+  this->extentBottom = 0.0f;
+  this->weapon = 0;
+  this->secondaryWeapon = 0;
 }
 
 // OFFSET: 0x00DA8C80
