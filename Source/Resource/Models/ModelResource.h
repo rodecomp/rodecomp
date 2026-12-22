@@ -37,6 +37,8 @@ struct ModelScaleKey {
     std::memcpy(this, &other, sizeof(*this));
     return *this;
   }
+
+  void Interpolate(float amount, const ModelScaleKey& first, const ModelScaleKey& second, int spins);
   /* 0000 */ int frame;
   /* 0004 */ float scaleX;
   /* 0008 */ float scaleY;
@@ -113,6 +115,7 @@ inline ModelTextureChannels::~ModelTextureChannels() {
 
 struct ModelKeyList1 : std::vector<ModelRotationKey> {
   void Read(CFile& file);
+  void Write(CFile& file);
 };
 
 struct ModelKeyList2 : std::vector<ModelRotationKey> {
@@ -121,10 +124,12 @@ struct ModelKeyList2 : std::vector<ModelRotationKey> {
 
 struct ModelKeyList3 : std::vector<ModelRotationKey> {
   void Read(CFile& file);
+  void Write(CFile& file);
 };
 
 struct ModelKeyList4 : std::vector<ModelRotationKey> {
   void Read(CFile& file);
+  void Write(CFile& file);
 };
 
 struct ModelPositionKeyList : std::vector<ModelPositionKey> {};

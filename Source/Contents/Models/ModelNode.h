@@ -75,6 +75,7 @@ public:
   void Initialize(const ModelNode& resource) override;
   void Animate(double frame) override;
   void Draw(const float* matrix, unsigned char reversed, bool clip, unsigned char commandMode) override;
+  bool TransformTexture(int texture, float& u, float& v);
 
   /* 008C */ matrix resourceTransform;
   /* 00BC */ matrix localTransform;

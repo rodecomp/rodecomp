@@ -100,6 +100,36 @@ void ModelTextureChannels::Read(CFile& file) {
   }
 }
 
+// OFFSET: 0x00541610
+// FUNCTION: fn_51907
+void ModelKeyList1::Write(CFile& file) {
+  int count = static_cast<int>(this->size());
+  file.Write(&count, sizeof(count));
+  for (unsigned i = 0; i < this->size(); ++i) {
+    file.Write(&(*this)[i], sizeof(ModelRotationKey));
+  }
+}
+
+// OFFSET: 0x005416A0
+// FUNCTION: fn_51909
+void ModelKeyList3::Write(CFile& file) {
+  int count = static_cast<int>(this->size());
+  file.Write(&count, sizeof(count));
+  for (unsigned i = 0; i < this->size(); ++i) {
+    file.Write(&(*this)[i], sizeof(ModelRotationKey));
+  }
+}
+
+// OFFSET: 0x00541730
+// FUNCTION: fn_51911
+void ModelKeyList4::Write(CFile& file) {
+  int count = static_cast<int>(this->size());
+  file.Write(&count, sizeof(count));
+  for (unsigned i = 0; i < this->size(); ++i) {
+    file.Write(&(*this)[i], sizeof(ModelRotationKey));
+  }
+}
+
 // OFFSET: 0x005417C0
 // FUNCTION: fn_51401
 void ModelTextureChannels::Write(CFile& file) {

@@ -72,3 +72,45 @@ void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, 
   this->z = firstWeight * first.z + secondWeight * second.z;
   this->w = firstWeight * first.w + secondWeight * second.w;
 }
+
+// OFFSET: 0x00541CD0
+// FUNCTION: fn_51916
+void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const ModelScaleKey& second, int spins) {
+  this->scaleX = static_cast<float>(1.0 - amount) * first.scaleX + amount * second.scaleX;
+  this->scaleY = static_cast<float>(1.0 - amount) * first.scaleY + amount * second.scaleY;
+  this->scaleZ = static_cast<float>(1.0 - amount) * first.scaleZ + amount * second.scaleZ;
+
+  float magnitude = first.y * second.y;
+  magnitude += first.x * second.x;
+  magnitude += first.z * second.z;
+  magnitude += first.w * second.w;
+  bool flip = false;
+  if (magnitude < 0.0f) {
+    magnitude = -magnitude;
+    flip = true;
+  }
+  constexpr float epsilon = 0.000001f;
+  float firstWeight;
+  float secondWeight;
+
+  if (epsilon > 1.0 - static_cast<double>(magnitude)) {
+    secondWeight = amount;
+    firstWeight = static_cast<float>(1.0 - static_cast<double>(amount));
+  } else {
+    const float angle = static_cast<float>(std::acos(static_cast<double>(magnitude)));
+    const float denominator = ClientSin(angle);
+    const float phase = (static_cast<float>(spins) * 3.141592f + angle) * amount;
+
+    firstWeight = ClientSin(angle - phase) / denominator;
+    secondWeight = ClientSin(phase) / denominator;
+  }
+
+  if (flip) {
+    secondWeight = -secondWeight;
+  }
+
+  this->x = first.x * firstWeight + second.x * secondWeight;
+  this->y = secondWeight * second.y + firstWeight * first.y;
+  this->z = firstWeight * first.z + secondWeight * second.z;
+  this->w = firstWeight * first.w + secondWeight * second.w;
+}

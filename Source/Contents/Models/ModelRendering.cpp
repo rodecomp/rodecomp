@@ -60,6 +60,27 @@ __forceinline void TransformModelUV(float& u, float& v, const ModelTextureTransf
   v = resultV;
 }
 
+// OFFSET: 0x00AB6D40
+// FUNCTION: fn_51920
+bool C3dNodeV2::TransformTexture(int texture, float& u, float& v) {
+  const auto found = this->textureTransforms.find(texture);
+  if (found == this->textureTransforms.end()) {
+    return false;
+  }
+
+  const ModelTextureTransform& transform = found->second;
+  const float cosineU = ClientCos(transform.values[4]) * (u - g_depthAverageHalf);
+  const float rotatedU = cosineU - ClientSin(transform.values[4]) * (v - g_depthAverageHalf);
+  const float resultU = rotatedU * transform.values[2] + g_depthAverageHalf + transform.values[0];
+  const float sineV = ClientSin(transform.values[4]) * (u - g_depthAverageHalf);
+  const float rotatedV = sineV + ClientCos(transform.values[4]) * (v - g_depthAverageHalf);
+  const float resultV = rotatedV * transform.values[3] + g_depthAverageHalf + transform.values[1];
+
+  u = resultU;
+  v = resultV;
+  return true;
+}
+
 // OFFSET: 0x00AB7D40
 // FUNCTION: fn_17499
 void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, unsigned char commandMode) {
