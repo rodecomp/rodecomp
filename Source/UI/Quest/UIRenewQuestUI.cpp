@@ -102,18 +102,6 @@ void RenewQuestUI::CUIQuestItem::OnMouseLeave() {
   this->Invalidate();
 }
 
-// OFFSET: 0x00A5C170
-// FUNCTION: fn_16431
-template <>
-void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::ClearItems() {
-  for (RenewQuestUI::CUIQuestItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
 // OFFSET: 0x00A63F60
 // FUNCTION: fn_16444
 template <>

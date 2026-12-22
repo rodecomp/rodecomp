@@ -79,30 +79,6 @@ template <>
 CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::~CUIListBoxEx() {
 }
 
-// OFFSET: 0x00A693D0
-// FUNCTION: fn_16659
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::ClearItems() {
-  for (SelectPackageItemBox::CUIItemInfo* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
-// OFFSET: 0x00A69430
-// FUNCTION: fn_16660
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::ClearItems() {
-  for (SelectPackageItemBox::CUITabInfo* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
 // OFFSET: 0x00A694F0
 // FUNCTION: fn_16661
 void CUISelectPackageItemBox::Initialize() {

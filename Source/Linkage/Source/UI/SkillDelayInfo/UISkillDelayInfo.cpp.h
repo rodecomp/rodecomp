@@ -224,3 +224,5 @@ inline auto std::_Tree<std::_Tmap_traits<int,long,std::less<int>,std::allocator<
 
   return _Newroot;
 }
+
+template void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::ClearItems();

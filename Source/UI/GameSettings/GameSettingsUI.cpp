@@ -1942,61 +1942,6 @@ struct UIRegistration {
 // FUNCTION: fn_45545
 static UIRegistration s_registration(10014, CreateGameSettingsUI);
 
-// OFFSET: 0x00A1BFD0
-// FUNCTION: fn_15374
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::ClearItems() {
-  for (GameSettingsUI::CUIComboItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
-// OFFSET: 0x00A1C030
-// FUNCTION: fn_15375
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::ClearItems() {
-  for (GameSettingsUI::CUIComboItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
-// OFFSET: 0x00A1C090
-// FUNCTION: fn_15376
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::ClearItems() {
-  for (GameSettingsUI::CUIComboItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
-// OFFSET: 0x00A1C0F0
-// FUNCTION: fn_15377
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::ClearItems() {
-  for (GameSettingsUI::CUIComboItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
-// OFFSET: 0x00A1C150
-// FUNCTION: fn_15378
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::ClearItems() {
-  for (GameSettingsUI::CUIOptionItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
 // OFFSET: 0x00A43B00
 // FUNCTION: fn_16044
 bool GameSettingsUI::CUIListPage::SetOptionChecked(int id) {

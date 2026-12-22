@@ -400,6 +400,26 @@ public:
   // FUNCTION: fn_14811
   // OFFSET: 0x00A08DE0
   // FUNCTION: fn_15032
+  // OFFSET: 0x00A1BFD0
+  // FUNCTION: fn_15374
+  // OFFSET: 0x00A1C030
+  // FUNCTION: fn_15375
+  // OFFSET: 0x00A1C090
+  // FUNCTION: fn_15376
+  // OFFSET: 0x00A1C0F0
+  // FUNCTION: fn_15377
+  // OFFSET: 0x00A1C150
+  // FUNCTION: fn_15378
+  // OFFSET: 0x00A4FDE0
+  // FUNCTION: fn_16223
+  // OFFSET: 0x00A5C170
+  // FUNCTION: fn_16431
+  // OFFSET: 0x00A693D0
+  // FUNCTION: fn_16659
+  // OFFSET: 0x00A69430
+  // FUNCTION: fn_16660
+  // OFFSET: 0x00A71950
+  // FUNCTION: fn_16806
   void ClearItems() {
     for (T* item : this->items) {
       this->RemoveChild(item, 1);

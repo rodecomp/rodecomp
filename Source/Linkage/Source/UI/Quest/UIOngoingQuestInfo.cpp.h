@@ -128,3 +128,5 @@ inline void std::_Func_class<void,OngoingQuestInfo::CUIRewardItem *,OngoingQuest
     _Right._Reset_move(std::move(_Temp));
   }
 }
+
+template void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::ClearItems();

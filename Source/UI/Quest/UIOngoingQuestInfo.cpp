@@ -104,18 +104,6 @@ struct UIRegistration {
 // FUNCTION: fn_45552
 static UIRegistration s_ongoingQuestRegistered(10009, CreateOngoingQuestInfo);
 
-// OFFSET: 0x00A4FDE0
-// FUNCTION: fn_16223
-template <>
-void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::ClearItems() {
-  for (OngoingQuestInfo::CUIRewardItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
 // OFFSET: 0x00A4FE70
 // FUNCTION: fn_16224
 void CUIOngoingQuestInfo::Initialize() {

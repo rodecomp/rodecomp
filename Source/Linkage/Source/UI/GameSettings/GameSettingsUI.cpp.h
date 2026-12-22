@@ -464,3 +464,9 @@ inline void std::_Func_class<void,GameSettingsUI::CUIOptionItem *,enum TALKTYPE 
     _Right._Reset_move(std::move(_Temp));
   }
 }
+
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::ClearItems();

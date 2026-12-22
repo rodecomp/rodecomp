@@ -244,3 +244,6 @@ inline void std::_Func_class<void,SelectPackageItemBox::CUITabInfo *,SelectPacka
     _Right._Reset_move(std::move(_Temp));
   }
 }
+
+template void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::ClearItems();
+template void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::ClearItems();

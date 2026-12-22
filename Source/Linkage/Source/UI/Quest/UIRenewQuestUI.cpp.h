@@ -223,3 +223,5 @@ template <>
 inline std::_Func_class<CUIFrameWnd*>::~_Func_class() noexcept {
   this->_Tidy();
 }
+
+template void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::ClearItems();

@@ -77,18 +77,6 @@ struct UIRegistration {
 // FUNCTION: fn_45556
 static UIRegistration s_skillDelayInfoRegistered(10030, CreateSkillDelayInfo);
 
-// OFFSET: 0x00A71950
-// FUNCTION: fn_16806
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::ClearItems() {
-  for (SkillDelayInfo::CUIDelayItem* item : this->items) {
-    this->RemoveChild(item, 1);
-  }
-
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-}
-
 // OFFSET: 0x00A719E0
 // FUNCTION: fn_16807
 void CUISkillDelayInfo::Initialize() {
