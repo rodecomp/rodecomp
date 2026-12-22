@@ -15,6 +15,8 @@ public:
   static void Destroy();
 
   bool IsValid();
+  bool VerifyList();
+  void DestroyHash();
   bool VerifyFile(const char* filename);
   bool VerifyBuffer(const char* name, const unsigned char* buf, unsigned int size);
   void VerifyPendingFiles();

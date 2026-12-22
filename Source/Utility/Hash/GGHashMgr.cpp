@@ -17,6 +17,9 @@ CGGHashMgr* g_ggHashMgr = nullptr;
 // STRING: st_02588
 static const char g_ggHashMgrSource[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Security Solution\\GGHash\\CGGHashMgr.cpp";
 
+// STRING: st_02587
+static const char g_ggHashListErrorFormat[] = "%s ( List : %d )";
+
 // STRING: st_02589
 static const char g_ggHashErrorFormat[] = "%s ( %d )";
 
@@ -77,6 +80,20 @@ bool CGGHashMgr::VerifyBuffer(const char* name, const unsigned char* buf, unsign
   return false;
 }
 
+// OFFSET: 0x0076BA60
+// FUNCTION: fn_51818
+bool CGGHashMgr::VerifyList() {
+  NSyncObject lock(&this->m_lock);
+  if (!this->m_hash->Check()) {
+    const DWORD error = this->m_hash->GetError();
+    CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
+    manager->SetError(g_ggHashMgrSource, 0x42, std::string(FormatString(g_ggHashListErrorFormat, LookupMessage(MSI_CHEAT_HASHFILE), error)));
+    return false;
+  }
+
+  return true;
+}
+
 // OFFSET: 0x0076BB50
 // FUNCTION: fn_08195
 void CGGHashMgr::VerifyPendingFiles() {
@@ -132,6 +149,15 @@ bool CGGHashMgr::Create() {
   }
 
   return false;
+}
+
+// OFFSET: 0x0076BEC0
+// FUNCTION: fn_51822
+void CGGHashMgr::DestroyHash() {
+  if (this->m_hash) {
+    delete this->m_hash;
+    this->m_hash = nullptr;
+  }
 }
 
 // OFFSET: 0x0076BEE0

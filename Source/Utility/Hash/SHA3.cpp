@@ -35,6 +35,22 @@ SHA3::SHA3(int bits) : blockSize(200 - 2 * (bits / 8)), digestBits(bits) {
   this->Reset();
 }
 
+// OFFSET: 0x0061B5E0
+// FUNCTION: fn_51824
+std::string SHA3::operator()(const std::string& text) {
+  this->Reset();
+  this->Add(reinterpret_cast<const unsigned char*>(text.c_str()), text.size());
+  return this->GetHash();
+}
+
+// OFFSET: 0x0061B690
+// FUNCTION: fn_51827
+std::string SHA3::operator()(const unsigned char* data, unsigned int length) {
+  this->Reset();
+  this->Add(data, length);
+  return this->GetHash();
+}
+
 // OFFSET: 0x0061B740
 // FUNCTION: fn_04423
 void SHA3::Add(const unsigned char* data, unsigned int length) {

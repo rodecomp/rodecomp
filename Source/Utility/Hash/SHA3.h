@@ -15,6 +15,8 @@ struct SHA3 {
 
   SHA3(int bits);
 
+  std::string operator()(const std::string& text);
+  std::string operator()(const unsigned char* data, unsigned int length);
   void Add(const unsigned char* data, unsigned int length);
   bool GetHash(unsigned char* hash, unsigned int size);
   std::string GetHash();
