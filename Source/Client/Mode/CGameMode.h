@@ -282,6 +282,8 @@ public:
   void FollowHoverActor();
   void SendPendingStatPoints();
   void AddSceneObject(CGameObject* object);
+  CGameActor* CreateGameActor(int job);
+  void CreateMousePointer();
   __declspec(noinline) void SendMousePointerPosition(float x, float y, int value);
   void InitializeChatLog();
   void WriteChatLog(const char* text);

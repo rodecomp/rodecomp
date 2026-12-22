@@ -30,6 +30,10 @@ public:
   int GlobalInteger(const char* name);
   std::string GlobalString(const char* name);
   bool HasTable(const char* name);
+  bool HasTable(int keyType, const void* key);
+  bool GlobalBoolean(const char* name);
+  void ClearStack();
+  lua_State* CreateThread(int* reference);
   std::list<int> TableKeys(std::string_view name);
   int TableInteger(std::string table, int keyType, const void* key);
   std::string TableString(std::string table, int keyType, const void* key);

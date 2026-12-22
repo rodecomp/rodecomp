@@ -1211,6 +1211,31 @@ endwhile:
   return true;
 }
 
+// OFFSET: 0x00AFD1B0
+// FUNCTION: fn_51851
+void LuaScript::ClearStack() {
+  if (this->m_state) {
+    lua_settop(this->m_state, 0);
+  }
+}
+
+// OFFSET: 0x00AFD240
+// FUNCTION: fn_51852
+bool LuaScript::GlobalBoolean(const char* name) {
+  if (!this->m_state) {
+    return false;
+  }
+
+  lua_getglobal(this->m_state, name);
+  if (!lua_isboolean(this->m_state, -1)) {
+    return false;
+  }
+
+  const bool value = lua_toboolean(this->m_state, -1) != 0;
+  lua_pop(this->m_state, 1);
+  return value;
+}
+
 // OFFSET: 0x00AFD2A0
 // FUNCTION: fn_18329
 int LuaScript::GlobalInteger(const char* name) {
@@ -1335,6 +1360,42 @@ std::string LuaScript::TableString(std::string table, int keyType, const void* k
   }
 
   return value;
+}
+
+// OFFSET: 0x00AFDBF0
+// FUNCTION: fn_51853
+bool LuaScript::HasTable(int keyType, const void* key) {
+  if (this->m_state) {
+    if (keyType == LUA_TABLE_KEY_INTEGER) {
+      lua_pushnumber(this->m_state, reinterpret_cast<std::intptr_t>(key));
+    } else if (keyType == LUA_TABLE_KEY_STRING) {
+      lua_pushstring(this->m_state, static_cast<const char*>(key));
+    }
+
+    lua_gettable(this->m_state, -2);
+    if (lua_type(this->m_state, -1) == LUA_TTABLE) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// OFFSET: 0x00AFDE10
+// FUNCTION: fn_51854
+lua_State* LuaScript::CreateThread(int* reference) {
+  lua_State* state = this->m_state;
+  if (!state) {
+    state = luaL_newstate();
+  }
+
+  lua_State* thread = lua_newthread(state);
+  if (!thread) {
+    return nullptr;
+  }
+
+  *reference = luaL_ref(this->m_state, LUA_REGISTRYINDEX);
+  return thread;
 }
 
 // OFFSET: 0x00A91200

@@ -116,24 +116,9 @@ void CSaintCastingEffect::Close() {
   this->particles.clear();
 }
 
-// OFFSET: 0x00B752B0
-// FUNCTION: fn_19163
-void CSaintCastingEffect::Open() {
-  CWorld* world = g_modeMgr.GetGameMode()->scene;
-  const vector3d& player = world->player->placement.position;
-
-  switch (this->id) {
-  case EF_BEGINSPELL:
-  case EF_BEGINSPELL6:
-  case EF_COUPLECASTING:
-  case EF_BLUECASTING:
-  case EF_DARKCASTING:
-  case EF_HOMUNCASTING:
-  case EF_GREENCASTING:
-    g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
-    break;
-  }
-
+// OFFSET: 0x00B75170
+// FUNCTION: fn_51855
+void CSaintCastingEffect::AddRings() {
   switch (this->id) {
   case EF_BEGINSPELL:
     this->AddRing("effect\\ring_yellow.tga", 0);
@@ -163,7 +148,11 @@ void CSaintCastingEffect::Open() {
     this->AddRing("effect\\ring_white.tga", 0);
     break;
   }
+}
 
+// OFFSET: 0x00B75490
+// FUNCTION: fn_51856
+void CSaintCastingEffect::SetEffectLifetime() {
   switch (this->id) {
   case EF_BEGINSPELL:
   case EF_BEGINSPELL6:
@@ -180,6 +169,28 @@ void CSaintCastingEffect::Open() {
     this->effectLifetime = 60;
     break;
   }
+}
+
+// OFFSET: 0x00B752B0
+// FUNCTION: fn_19163
+void CSaintCastingEffect::Open() {
+  CWorld* world = g_modeMgr.GetGameMode()->scene;
+  const vector3d& player = world->player->placement.position;
+
+  switch (this->id) {
+  case EF_BEGINSPELL:
+  case EF_BEGINSPELL6:
+  case EF_COUPLECASTING:
+  case EF_BLUECASTING:
+  case EF_DARKCASTING:
+  case EF_HOMUNCASTING:
+  case EF_GREENCASTING:
+    g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
+    break;
+  }
+
+  this->AddRings();
+  this->SetEffectLifetime();
 }
 
 // OFFSET: 0x00B756A0

@@ -21,6 +21,8 @@ public:
   void Close() override;
   bool IsAlive() override;
   void AddRing(const char* texture, int alpha);
+  void AddRings();
+  void SetEffectLifetime();
   static void __stdcall SetRingColor(CParticle* particle, int effectId);
   static void __stdcall InitializeRing(CParticle* particle, int effectId);
   void UpdateParticle(CParticle* particle);

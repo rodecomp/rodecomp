@@ -39,6 +39,8 @@
 #include "Contents/Movies/BinkMovies.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/Sound/SoundMgr.h"
+#include "Contents/Actors/MousePointer.h"
+#include "Contents/Actors/Npc.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Actors/ActorPickNode.h"
 #include "Client/Input/Mouse.h"
@@ -970,6 +972,21 @@ void CGameMode::ApplyMapFog(int enabled) {
   }
 }
 
+// OFFSET: 0x00CD8CE0
+// FUNCTION: fn_51849
+CGameActor* CGameMode::CreateGameActor(int job) {
+  CGameActor* actor = nullptr;
+  if (g_session.IsPlayerJob(job)) {
+    actor = new CPc;
+  } else if (g_session.IsNpcJob(job) == true) {
+    actor = new CNpc;
+  } else if (job > JT_MON_BEGIN) {
+    actor = new CNpc;
+  }
+
+  return actor;
+}
+
 // OFFSET: 0x00CD8E00
 // FUNCTION: fn_21305
 void CGameMode::SpawnGrannyCorpse(float x, float y, float z, float angle, const char* name) {
@@ -979,6 +996,13 @@ void CGameMode::SpawnGrannyCorpse(float x, float y, float z, float angle, const 
   corpse->position.z = z;
   corpse->angle = angle;
   this->scene->objects.push_back(corpse);
+}
+
+// OFFSET: 0x00CD8EB0
+// FUNCTION: fn_51850
+void CGameMode::CreateMousePointer() {
+  this->mousePointer = new CMousePointer();
+  this->scene->objects.push_back(this->mousePointer);
 }
 
 // OFFSET: 0x00CD8F30

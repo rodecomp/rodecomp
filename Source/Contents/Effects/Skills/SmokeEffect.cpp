@@ -64,6 +64,28 @@ void CSmokeEffect::OnProcess() {
   }
 }
 
+// OFFSET: 0x00B765F0
+// FUNCTION: fn_51857
+void CSmokeEffect::InitializeParticle(CSpriteParticle* particle) {
+  if (particle) {
+    particle->SetSprite("이팩트\\굴뚝연기.spr");
+    particle->SetAction("이팩트\\굴뚝연기.act");
+    particle->scale = 1.5f;
+    particle->spin = 0.75f;
+    particle->frameDelay = static_cast<float>(std::ranges::max(rand() % 3, 0) + 3) / 10.0f;
+    particle->elapsedFrames = 0;
+    particle->velocity.x = 0.0f;
+    particle->velocity.y = 0.0f;
+    particle->velocity.z = 0.0f;
+    particle->flags = 1;
+    particle->alpha = 255;
+    matrix& rotation = particle->rotation;
+    rotation.IsIdentity();
+    rotation.MakeXRotation(static_cast<float>(std::ranges::max(rand() % 30, 0) + 75) / 180.0f * 3.141592f);
+    rotation.AppendYRotation(static_cast<float>(std::ranges::max(rand() % 360, 0)) / 180.0f * 3.141592f);
+  }
+}
+
 // OFFSET: 0x00B76A70
 // FUNCTION: fn_46187
 __forceinline void CSmokeEffect::UpdateParticle(CSpriteParticle* particle) {

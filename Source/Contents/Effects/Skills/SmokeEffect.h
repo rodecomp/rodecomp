@@ -23,6 +23,7 @@ public:
   /* 00D0 */ std::vector<CSpriteParticle*> particles;
 
 private:
+  void InitializeParticle(CSpriteParticle* particle);
   void UpdateParticle(CSpriteParticle* particle);
   void RenderParticle(CSpriteParticle* particle);
 };
