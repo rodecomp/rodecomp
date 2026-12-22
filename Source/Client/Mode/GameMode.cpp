@@ -11118,3 +11118,30 @@ void PrintChatTrace(const char* format, ...) {
   va_end(arguments);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
 }
+
+#pragma pack(push, 1)
+struct WindowCommandPacket {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint32_t reserved;
+  /* 0006 */ WindowId windowId;
+  /* 000A */ int command;
+  /* 000E */ int argument1;
+  /* 0012 */ int argument2;
+  /* 0016 */ int argument3;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00CE8380
+// FUNCTION: fn_51335
+void CGameMode::ForwardWindowCommand(WindowCommandPacket* packet) {
+  if (packet->command == ID_OK && packet->windowId == WID_MERCHANTSHOPMAKEWND) {
+    packet->command = ID_CANCEL;
+  }
+  if (packet->command == ID_OK && packet->windowId == WID_MERCHANTSHOPMAKEWND_MODE_1) {
+    return;
+  }
+
+  if (UIWindow* window = g_windowMgr.LookupWindow(packet->windowId)) {
+    window->SendMsg(nullptr, UM_COMMAND, packet->command, packet->argument1, packet->argument2, packet->argument3);
+  }
+}

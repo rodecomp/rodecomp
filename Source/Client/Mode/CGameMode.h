@@ -41,6 +41,7 @@ struct RenewQuestOngoingInfo;
 struct ActorPickInfo;
 struct TextureRegion;
 struct MovementRouteInterpolation;
+struct WindowCommandPacket;
 struct vector3d;
 struct ItemCardSlots;
 struct ItemSlotOptions;
@@ -469,6 +470,9 @@ public:
   std::uint32_t FindChatRoomActorId(std::uint32_t key);
   std::string ActorName(std::uint32_t id);
   std::uint32_t ActorNameColor(int job, std::uint32_t aid);
+  void ForwardWindowCommand(WindowCommandPacket* packet);
+  void ShowMerchantItemShop(const std::vector<ITEM_INFO>& items, std::uint64_t value, std::uint64_t argument);
+  void SetMerchantPurchaseItems(const std::vector<ITEM_INFO>& items, std::uint64_t value);
   std::vector<char> BuildStoredActorRecord(CGameActor* actor, int unused);
   int ReadReplaySkillEffects(const std::vector<unsigned char>& data);
   int CanDropItem();
