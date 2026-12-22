@@ -148,13 +148,8 @@ public:
 };
 
 struct RuneSetInfoLine {
-  // INLINED
-  RuneSetInfoLine(std::string value, std::uint32_t lineColor, bool lineBold, int lineX) {
-    this->color = lineColor;
-    this->bold = lineBold;
-    this->text = value;
-    this->x = lineX;
-  }
+  RuneSetInfoLine();
+  RuneSetInfoLine(std::string value, std::uint32_t lineColor, bool lineBold, int lineX);
   ~RuneSetInfoLine() = default;
 
   /* 0000 */ std::string text;

@@ -2561,6 +2561,22 @@ int UIRuneSystemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
   return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
 }
 
+// OFFSET: 0x00814330
+// FUNCTION: fn_52351
+RuneSetInfoLine::RuneSetInfoLine(std::string value, std::uint32_t lineColor, bool lineBold, int lineX) {
+  this->bold = lineBold;
+  this->color = lineColor;
+  this->text = value;
+  this->x = lineX;
+}
+
+// OFFSET: 0x008143D0
+// FUNCTION: fn_52352
+RuneSetInfoLine::RuneSetInfoLine() {
+  this->bold = false;
+  this->color = 0;
+}
+
 // OFFSET: 0x00814440
 // FUNCTION: fn_10128
 UIDecomlist::UIDecomlist() : UIRuneSetList() {
