@@ -5965,27 +5965,31 @@ __forceinline void CGameMode::ReadRodexMail(bool* found, RodexMailMap::iterator*
     RodexMailMap::iterator& mailIt = *mail;
     g_rodexMailStore->currentMailId = mailId;
     g_rodexMailStore->inboxType = type;
+    bool exists = false;
     switch (type) {
     case MAIL_INBOX_NORMAL:
       mailIt = g_rodexMailStore->m_mails0.find(mailId);
       if (mailIt != g_rodexMailStore->m_mails0.end()) {
-        *found = true;
+        exists = true;
       }
       break;
     case MAIL_INBOX_ACCOUNT:
       mailIt = g_rodexMailStore->m_mails1.find(mailId);
       if (mailIt != g_rodexMailStore->m_mails1.end()) {
-        *found = true;
+        exists = true;
       }
       break;
     case MAIL_INBOX_RETURNED:
       mailIt = g_rodexMailStore->m_mails2.find(mailId);
       if (mailIt != g_rodexMailStore->m_mails2.end()) {
-        *found = true;
+        exists = true;
       }
       break;
     }
 
+    if (exists) {
+      *found = true;
+    }
     if (*found == true) {
       if (!mailIt->second.isRead) {
         --g_rodexMailStore->unreadCount;
