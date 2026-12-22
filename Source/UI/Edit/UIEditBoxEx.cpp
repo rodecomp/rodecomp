@@ -14,6 +14,14 @@
 // GLOBAL: gl_29987
 static const std::string s_editExLowerItemLinkClose = "</iteml>";
 
+// OFFSET: 0x009E4110
+// FUNCTION: fn_51249
+CUIEditCtrlEx::~CUIEditCtrlEx() = default;
+
+// OFFSET: 0x009E4080
+// FUNCTION: fn_51250
+CUIEditBoxEx::~CUIEditBoxEx() = default;
+
 // OFFSET: 0x009E4310
 // FUNCTION: fn_14429
 bool CUIEditBoxEx::IsEditable() {

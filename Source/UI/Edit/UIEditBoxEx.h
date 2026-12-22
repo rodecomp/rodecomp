@@ -21,6 +21,7 @@ struct EditLine {
 class CUIEditCtrlEx : public UIEditCtrl3 {
 public:
   CUIEditCtrlEx();
+  ~CUIEditCtrlEx() override;
   CUIEditCtrlEx(const CUIEditCtrlEx& other);
   void SetAlignment(int value);
   void Paint() override;
@@ -73,6 +74,7 @@ public:
         edit(nullptr), onSubmit() {
   }
 
+  ~CUIEditBoxEx() override;
   void Resize(int width, int height) override;
   bool IsEditable() override;
   UIWindow* GetEditWindow() override;
