@@ -569,7 +569,7 @@ void CSession::ClearItemQuantities() {
     this->selectionItems[index].quantity = 0;
   }
 
-  this->achievementResult = 0;
+  this->rodexAttachedWeight = 0;
 }
 
 // OFFSET: 0x00E082D0

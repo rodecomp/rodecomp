@@ -1048,7 +1048,7 @@ std::vector<char> CSession::BuildStatusReplayPacket() {
   data->accountId = this->m_aid;
   data->enabled = 1;
   data->total = 9999;
-  data->mode = this->replayPacketMode;
+  data->mode = this->cartType;
   return packet;
 }
 
@@ -1340,7 +1340,7 @@ std::vector<unsigned char> CSession::BuildCharacterReplayRecords() {
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_ASPD, &this->m_aspd, sizeof(this->m_aspd)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_ATK1, &this->m_atk1, sizeof(this->m_atk1)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_MDEF1, &this->m_mdef1, sizeof(this->m_mdef1)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_PLUS_ASPD, &this->m_sp36, sizeof(this->m_sp36)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_PLUS_ASPD, &this->m_plusAspd, sizeof(this->m_plusAspd)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_DEF1, &this->m_def1, sizeof(this->m_def1)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_DEF2, &this->m_def2, sizeof(this->m_def2)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHARACTER_ATK2, &this->m_atk2, sizeof(this->m_atk2)));
@@ -1467,7 +1467,7 @@ std::vector<unsigned char> CSession::BuildStatsReplayRecords() {
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_INTELLIGENCE_BONUS, &this->intelligenceBonus, sizeof(this->intelligenceBonus)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_DEXTERITY_BONUS, &this->dexterityBonus, sizeof(this->dexterityBonus)));
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_STATS_LUCK_BONUS, &this->luckBonus, sizeof(this->luckBonus)));
-  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_STORE_ITEM_LIMIT, &this->storeItemLimit, sizeof(this->storeItemLimit)));
+  AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_STORE_ITEM_LIMIT, &this->attackRange, sizeof(this->attackRange)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_WEIGHT, &this->m_weight, sizeof(this->m_weight)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_MAX_WEIGHT, &this->m_maxWeight, sizeof(this->m_maxWeight)));
   AppendBytes(records, BuildReplayTaggedRecord(REPLAY_CHUNK_STATS_RANDOM_STAT_INDEX_A, &this->randomStatIndexA, sizeof(this->randomStatIndexA)));

@@ -2137,7 +2137,7 @@ void CGameMode::ChangeZoneServer(std::string mapName, int x, int y, int ip, int 
   g_session.ClearStoreSearchResults();
   g_session.ClearShortcutSlots();
   g_session.ClearSecondaryShortcutSlots();
-  g_session.playerAppearanceState = 0;
+  g_session.dressUpState = 0;
   g_session.ResetInventoryItems();
   g_session.ClearPartyMembers();
   std::string name = mapName;
@@ -2600,7 +2600,7 @@ void CGameMode::ReceiveWhisperResult(unsigned char kind, int argument) {
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0xFFFF, 2, reinterpret_cast<std::intptr_t>(copied.c_str()), 0);
     }
-    if (g_session.m_whisperRecord != 0) {
+    if (g_session.m_autoSaveChat != 0) {
       this->WriteChatLog(message.c_str());
     }
     return;
@@ -2627,7 +2627,7 @@ void CGameMode::ReceiveWhisperResult(unsigned char kind, int argument) {
   default: {
     const std::string text = "(" + this->lastWhisperName + ")" + LookupMessage(MSI_NOT_EXIST_CHARACTER);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xFFFF, 2, 0, 0);
-    if (g_session.m_whisperRecord != 0) {
+    if (g_session.m_autoSaveChat != 0) {
       this->WriteChatLog(text.c_str());
     }
     return;
@@ -6055,7 +6055,7 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
     g_session.InvalidateWindowFrames();
     break;
   case SP_36:
-    g_session.m_sp36 = packet->value;
+    g_session.m_plusAspd = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_POW:
@@ -6928,8 +6928,8 @@ void CGameMode::ApplyStatusChange(
         }
         break;
       case EFST_OVERHEAT:
-        g_session.nameValidationTick = timeGetTime();
-        g_session.minimumNameLength = value2 == 0 ? value1 : 0;
+        g_session.overheatTick = timeGetTime();
+        g_session.overheatLimitPoint = value2 == 0 ? value1 : 0;
         if (value1 == 0) {
           for (std::vector<ActiveSkillEffect>::iterator it = g_activeSkillEffects.begin(); it != g_activeSkillEffects.end();) {
             if (it->id == EFST_OVERHEAT) {
@@ -7787,7 +7787,7 @@ __declspec(noinline) void CGameMode::ReceiveActorColorChat(const unsigned char* 
     actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(text), color, 0, 0, 0, 0);
   }
 
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     this->WriteChatLog(text);
   }
 }
@@ -9457,7 +9457,7 @@ void CGameMode::ReceiveBroadcastText(const unsigned char* data) {
   }
   if (!g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.data()), 0xFF9DFF, 5, 0, 0);
-    if (g_session.m_whisperRecord != 0) {
+    if (g_session.m_autoSaveChat != 0) {
       this->WriteChatLog(text.data());
     }
   }
@@ -9502,7 +9502,7 @@ void CGameMode::ReceiveActorBroadcastText(const unsigned char* data) {
     const std::int64_t value = reinterpret_cast<std::intptr_t>(text.data());
     actor->SendMsg(nullptr, AM_CHAT, value, 0, 0, 0, 0, 0);
   }
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     this->WriteChatLog(text.data());
   }
 }
@@ -11616,7 +11616,7 @@ void CGameMode::ReceiveActorChat(const unsigned char* data) {
       actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(text.data()), 0, 0, 0, 0, 0);
     }
   }
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     this->WriteChatLog(text.data());
   }
 }
@@ -11662,7 +11662,7 @@ void CGameMode::ReceivePartyChat(const unsigned char* data) {
       actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(text.data()), 0, 0, 0, 0, 0);
     }
   }
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     this->WriteChatLog(text.data());
   }
 }
@@ -11871,7 +11871,7 @@ void CGameMode::ReceiveGuildChat(const unsigned char* data) {
   }
   if (!g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.data()), 0xB4FFB4, 4, 0, 0);
-    if (g_session.m_whisperRecord != 0) {
+    if (g_session.m_autoSaveChat != 0) {
       this->WriteChatLog(text.data());
     }
   }
@@ -13936,7 +13936,7 @@ void CGameMode::ReceiveBroadcast(const unsigned char* packet) {
     this->scene->player->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>((text.empty() ? nullptr : &text[0])), 0, 0, 0, 0, 0);
   }
 
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     this->WriteChatLog(text.empty() ? nullptr : &text[0]);
   }
 }
@@ -24301,7 +24301,7 @@ void CGameMode::ReceiveGuildMemberPosition(const unsigned char* data) {
 // FUNCTION: fn_48517
 void CGameMode::ReceiveAttackRange(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_ATTACK_RANGE*>(data);
-  g_session.storeItemLimit = packet->range;
+  g_session.attackRange = packet->range;
 }
 
 // OFFSET: 0x00D34250
@@ -25511,7 +25511,7 @@ void CGameMode::ProcessIncomingPackets() {
       } else if (!g_serviceOptions.Get(TT_NOTALKMSG_ON_OFF) && !g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 1, 0, 0);
       }
-      if (g_session.m_whisperRecord) {
+      if (g_session.m_autoSaveChat) {
         this->WriteChatLog(message);
       }
       break;
@@ -27162,7 +27162,7 @@ void CGameMode::ProcessIncomingPackets() {
         if (g_windowMgr.equipWnd) {
           g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
         }
-        if (g_session.replayPacketMode <= 0) {
+        if (g_session.cartType <= 0) {
           g_session.ClearMerchantShopItems();
           g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
         }
@@ -27192,7 +27192,7 @@ void CGameMode::ProcessIncomingPackets() {
         if (g_windowMgr.equipWnd) {
           g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
         }
-        if (g_session.replayPacketMode <= 0) {
+        if (g_session.cartType <= 0) {
           g_session.ClearMerchantShopItems();
           g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
         }
@@ -27522,7 +27522,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_ATTACK_FAILURE_FOR_DISTANCE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE*>(g_gameModePacketBuffer);
-      g_session.storeItemLimit = packet->range;
+      g_session.attackRange = packet->range;
       if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->targetId)) {
         const int x = packet->targetX;
         const int y = packet->targetY;
@@ -30225,7 +30225,7 @@ void CGameMode::ReceivePartyMemberHp2(const unsigned char* data) {
 // FUNCTION: fn_50896
 void CGameMode::ReceiveAttackFailureForDistance(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE*>(data);
-  g_session.storeItemLimit = packet->range;
+  g_session.attackRange = packet->range;
   if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->targetId)) {
     actor->SendMsg(nullptr, AM_CORRECT_POS, packet->targetX, packet->targetY, 0, 0, 0, 0);
   }
@@ -30290,7 +30290,7 @@ void CGameMode::ReceiveSeekParty(const unsigned char* data) {
   } else if (!g_serviceOptions.Get(TT_NOTALKMSG_ON_OFF) && !g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 1, 0, 0);
   }
-  if (g_session.m_whisperRecord) {
+  if (g_session.m_autoSaveChat) {
     this->WriteChatLog(message);
   }
 }

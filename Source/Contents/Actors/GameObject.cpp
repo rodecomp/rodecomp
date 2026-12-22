@@ -3784,7 +3784,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_DRESS_UP:
       if (g_session.m_aid == this->render.accountId) {
-        g_session.playerAppearanceState = static_cast<int>(d);
+        g_session.dressUpState = static_cast<int>(d);
       }
       this->mountedState = static_cast<int>(d);
       this->SetSprJob(this->GetEffectiveJob(-1));

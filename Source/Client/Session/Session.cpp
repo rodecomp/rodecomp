@@ -2226,7 +2226,7 @@ void CSession::SetItem1768Quantity(int index, int quantity) {
 // OFFSET: 0x00DFF4B0
 // FUNCTION: fn_23618
 void CSession::SetReplayPacketMode(int value) {
-  this->replayPacketMode = value;
+  this->cartType = value;
   if (UIWindow* window = g_windowMgr.equipWnd) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
@@ -2943,7 +2943,7 @@ void CSession::InvalidateWindowFrames() {
 // OFFSET: 0x00DF9510
 // FUNCTION: fn_48658
 bool CSession::IsPlayerSkillMode() const {
-  return this->playerSkillMode != 0;
+  return this->shapeShift != 0;
 }
 
 // OFFSET: 0x00DE3670
@@ -3347,7 +3347,7 @@ void CSession::Init() {
   this->partyBlocked = 0;
   this->m_timeAttackMode = TIME_ATTACK_STATIC;
   this->m_hotkeyPage = 0;
-  this->m_whisperRecord = 0;
+  this->m_autoSaveChat = 0;
   this->mapPropertyId = 0;
   g_mapPropertyMgr->Clear();
   g_activeSkillEffects.clear();
@@ -3453,7 +3453,7 @@ void CSession::Init() {
     this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
   }
 
-  this->replayPacketMode = 0;
+  this->cartType = 0;
   this->m_monsterInfoActorId = 0;
   this->m_skipPriceWarning = true;
   this->m_buyingStoreMode = 0;
@@ -3465,7 +3465,7 @@ void CSession::Init() {
     this->selectionItems[index].Reset();
   }
 
-  this->achievementResult = 0;
+  this->rodexAttachedWeight = 0;
   this->m_mileageWndActive = 0;
   this->m_mileageWndPoint = 0;
   this->m_mileageWndElapsed = 0;
@@ -3480,7 +3480,7 @@ void CSession::Init() {
   this->achievementIds.clear();
   this->jobTitle = 0;
   this->trackedAchievements.clear();
-  this->playerAppearanceState = 0;
+  this->dressUpState = 0;
   this->m_bodyCostume = 0;
   this->m_lastIntervalTime = timeGetTime();
   this->automaticSkillHotkey = 0;
@@ -3556,7 +3556,7 @@ void CSession::InitVariables() {
   this->m_flee2 = 0;
   this->m_critical = 0;
   this->m_aspd = 0;
-  this->m_sp36 = 0;
+  this->m_plusAspd = 0;
 
   this->m_exp = 0;
   this->m_jobExp = 0;
@@ -3573,7 +3573,7 @@ void CSession::InitVariables() {
   this->m_score1 = -1;
   this->m_score2 = -1;
   this->chatFont = 0;
-  this->storeItemLimit = 20;
+  this->attackRange = 20;
   this->selectedCharacterSlot = 0;
 
   this->equippedArrowIndex = 0;
@@ -3599,7 +3599,7 @@ void CSession::InitVariables() {
   this->lowMemory = memoryStatus.dwTotalPhys < 0x9B72EC0 ? 1 : 0;
 
   std::memset(this->m_blockedCharacters, 0, sizeof(this->m_blockedCharacters));
-  this->replayPacketMode = 0;
+  this->cartType = 0;
 
   std::map<int, int>& traitStats = this->m_traitStats;
   traitStats[0xE7] = 0;
@@ -4383,8 +4383,8 @@ SessionShopMapDtor::~SessionShopMapDtor() {
 // FUNCTION: fn_22763
 CSession::CSession()
   : m_launchPassCommandLine(false), m_channelCopId(CHANNEL_COP_GRAVITY), showCameraInfo(0), m_priorityClass(32), m_pingLiveSchedule(0),
-    m_lastReceiveTick(0), m_lastSendTick(0), m_gameOptionFlag(false), m_genderChangeBlocked(false), m_itemSlotActive(true),
-    playerSkillMode(0), m_startTimeTicks(0), m_loginTimeTicks(0), sessionIndex(-1) {
+    m_lastReceiveTick(0), m_lastSendTick(0), m_rodexSpamFilter(false), m_genderChangeBlocked(false), m_itemSlotActive(true),
+    shapeShift(0), m_startTimeTicks(0), m_loginTimeTicks(0), sessionIndex(-1) {
   this->skyMapNames.clear();
   CItemInfoMgr::Create();
   CSpecialPopupMgr::Create();

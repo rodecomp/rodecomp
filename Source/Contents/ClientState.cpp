@@ -117,7 +117,7 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_STATS_STORE_ITEM_LIMIT:
-      std::memcpy(&this->storeItemLimit, data.data() + offset, header.bytes);
+      std::memcpy(&this->attackRange, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_STATS_WEIGHT:
@@ -1277,7 +1277,7 @@ std::uint32_t CSession::ReadReplayCharacter(const std::vector<unsigned char>& da
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_CHARACTER_PLUS_ASPD:
-      std::memcpy(&this->m_sp36, data.data() + offset, header.bytes);
+      std::memcpy(&this->m_plusAspd, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_CHARACTER_DEF1:

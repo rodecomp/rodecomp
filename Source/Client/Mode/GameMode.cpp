@@ -4018,7 +4018,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
         break;
       }
-      if (g_session.replayPacketMode <= 0) {
+      if (g_session.cartType <= 0) {
         char message[256];
         std::sprintf(message, LookupMessage(MSI_MUST_EQUIP_CART));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
@@ -4032,7 +4032,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
         break;
       }
-      if (g_session.replayPacketMode <= 0) {
+      if (g_session.cartType <= 0) {
         char message[256];
         std::sprintf(message, LookupMessage(MSI_MUST_EQUIP_CART));
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 11, 0, 0);
@@ -7594,7 +7594,7 @@ void CGameMode::End() {
     g_indoorCameraDistance = g_cameraDistance;
   }
 
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     this->CloseWhisperRecord();
   }
   g_effectMgr->Clear();
@@ -8827,7 +8827,7 @@ void CGameMode::Initialize(const char* name) {
   this->chatLogLines = 0;
   this->strikeCount = 0;
   this->periodicTicks.resize(6);
-  if (g_session.m_whisperRecord && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED)) {
+  if (g_session.m_autoSaveChat && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED)) {
     char message[256];
     std::sprintf(message, "Now Auto chat Save System is ENABLED.");
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, 0, 0, 0);
@@ -9997,8 +9997,8 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
       break;
     }
     char text[128];
-    g_session.m_whisperRecord = 1 - g_session.m_whisperRecord;
-    if (g_session.m_whisperRecord != 0) {
+    g_session.m_autoSaveChat = 1 - g_session.m_autoSaveChat;
+    if (g_session.m_autoSaveChat != 0) {
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) != 0) {
         char directory[2048];
@@ -10906,10 +10906,10 @@ static __forceinline void FormatArrowTooltip(std::string& extra, std::uint32_t& 
 
 // INLINED
 static __forceinline void FormatOverheatTooltip(std::string& extra) {
-  if (timeGetTime() - g_session.nameValidationTick > 10000) {
-    g_session.minimumNameLength = 0;
-  } else if (g_session.minimumNameLength != 0) {
-    extra = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_OVERHEAT_LIMIT_POINT), g_session.minimumNameLength));
+  if (timeGetTime() - g_session.overheatTick > 10000) {
+    g_session.overheatLimitPoint = 0;
+  } else if (g_session.overheatLimitPoint != 0) {
+    extra = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_OVERHEAT_LIMIT_POINT), g_session.overheatLimitPoint));
   }
 }
 

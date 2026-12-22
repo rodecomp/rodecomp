@@ -258,7 +258,7 @@ int UIBasicInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       }
       break;
     case BASICINFO_BUTTON_MERCHANT:
-      if (!g_windowMgr.LookupWindow(WID_MERGEITEMWND) && !g_windowMgr.CloseWindow(WID_MERCHANTITEMWND) && g_session.replayPacketMode > 0) {
+      if (!g_windowMgr.LookupWindow(WID_MERGEITEMWND) && !g_windowMgr.CloseWindow(WID_MERCHANTITEMWND) && g_session.cartType > 0) {
         g_windowMgr.EnsureWindow(WID_MERCHANTITEMWND);
       }
       break;

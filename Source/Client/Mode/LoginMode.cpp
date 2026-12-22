@@ -2149,7 +2149,7 @@ void CLoginMode::Initialize(const char* name) {
   g_entryQueueMgr->current = nullptr;
   g_session.ClearShortcutSlots();
   g_session.ClearSecondaryShortcutSlots();
-  g_session.playerAppearanceState = 0;
+  g_session.dressUpState = 0;
   this->serverCount = 0;
   this->characterCount = 0;
   this->loginResponseReceived = false;

@@ -2238,7 +2238,7 @@ void CGameMode::ReceiveGameOptions(int count, const GameOptionEntry* entries) {
   for (int i = 0; i < count; ++i) {
     switch (entries[i].id) {
     case USER_CONFIG_RODEX_SPAM_FILTER:
-      g_session.m_gameOptionFlag = entries[i].value != 0;
+      g_session.m_rodexSpamFilter = entries[i].value != 0;
       break;
     }
   }
@@ -2612,9 +2612,9 @@ void CGameMode::ReceiveGameOptionResult(int command, int result, int enabled) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_FAIL)), 0x64FFFF, 0, 0, 0);
     }
 
-    g_session.m_gameOptionFlag = enabled != 0;
+    g_session.m_rodexSpamFilter = enabled != 0;
     g_windowMgr.RefreshGameSettings();
-    if (!g_session.m_gameOptionFlag) {
+    if (!g_session.m_rodexSpamFilter) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_ON)), 0x64FFFF, 0, 0, 0);
     } else {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_OFF)), 0x64FFFF, 0, 0, 0);
@@ -2774,7 +2774,7 @@ void CGameMode::ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uin
   case MAIL_ATTACH_SUCCESS:
     g_session.AddStackedItem(reward);
     g_session.RemoveInventoryItem(reward.itemIndex, reward.quantity);
-    g_session.achievementResult = value;
+    g_session.rodexAttachedWeight = value;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     break;
   case MAIL_ATTACH_OVERWEIGHT:
@@ -2854,7 +2854,7 @@ void CGameMode::ReceiveItemReward(const unsigned char* data) {
     item.placeEtcTab = packet->bound;
     g_session.AddStackedItem(item);
     g_session.RemoveInventoryItem(packet->index, packet->quantity);
-    g_session.achievementResult = packet->value;
+    g_session.rodexAttachedWeight = packet->value;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     break;
   }

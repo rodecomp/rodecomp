@@ -3467,7 +3467,7 @@ void CPlayer::UpdatePendingAction() {
 
     float distance = target->CalcDist(this->placement.position.x, this->placement.position.y, this->placement.position.z);
     distance = this->AdjustFollowDistance(target, distance);
-    const bool inRange = static_cast<float>(g_session.storeItemLimit * 5) + 5.5f >= distance;
+    const bool inRange = static_cast<float>(g_session.attackRange * 5) + 5.5f >= distance;
     if ((this->destCellX != column || this->destCellZ != row) && !inRange) {
       const std::uint32_t delay = this->proceedType != PT_ATTACK_2 ? 450 : 1200;
       const bool elapsed = timeGetTime() > this->tickOfMoveForAttack + delay;
@@ -3483,7 +3483,7 @@ void CPlayer::UpdatePendingAction() {
         mode->CellCenter(cellX, cellY, x, z);
       }
       this->ApplyFollowOffset(target, x, z, &cellY, &cellX);
-      mode->FindWalkableCellToward(this->placement.position.x, this->placement.position.z, x, z, cellX, cellY, g_session.storeItemLimit);
+      mode->FindWalkableCellToward(this->placement.position.x, this->placement.position.z, x, z, cellX, cellY, g_session.attackRange);
       if ((this->destCellX != cellX || this->destCellZ != cellY) && state != ST_ATTACK &&
           this->isAttackRequest == 0 && elapsed) {
         this->destCellX = cellX;
@@ -3641,7 +3641,7 @@ void CPlayer::UpdatePendingAction() {
     mode->WorldCell(skill->placement.position.x, skill->placement.position.z, cellX, cellY);
     int range = mode->GetSkillAttackRange(this->skillId, this->skillUseLevel);
     if (mode->SendMsg(MM_GET_SKILL_USE_TYPE, 0, 0, 0, 0) == 0 && range < 5 && this->skillId != HT_REMOVETRAP) {
-      range = g_session.storeItemLimit > 5 ? g_session.storeItemLimit : 5;
+      range = g_session.attackRange > 5 ? g_session.attackRange : 5;
     }
     float x;
     float z;
@@ -4012,7 +4012,7 @@ void CPlayer::ReapplySkillEffects() {
       this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, 0, 0, 0, 0);
       break;
     case EFST_ON_PUSH_CART:
-      this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, g_session.replayPacketMode, 0, 0, 0);
+      this->SendMsg(nullptr, AM_STATUS_CHANGE, type, 1, g_session.cartType, 0, 0, 0);
       break;
     case EFST_TELEKINESIS_INTENSE:
       while (this->HasId(EF_WL_TELEKINESIS_INTENSE)) {
@@ -4903,8 +4903,8 @@ void CPlayer::Initialize() {
     g_session.m_headPalette, g_session.m_bodyStyle, g_session.m_jobFlags
   );
   this->SetSprRobe(g_session.m_robe, 0);
-  if (g_session.playerAppearanceState != 0) {
-    const int value = g_session.playerAppearanceState;
+  if (g_session.dressUpState != 0) {
+    const int value = g_session.dressUpState;
     this->SendMsg(nullptr, AM_STATUS_CHANGE, EFST_DRESS_UP, 1, value, 0, 0, 0);
   }
   this->bodyState = bodyState;

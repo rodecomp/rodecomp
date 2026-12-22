@@ -375,7 +375,7 @@ void CGameMode::ReceiveStatus(const unsigned char* data) {
   g_session.InvalidateWindowFrames();
   g_session.m_aspd = packet->values[12];
   g_session.InvalidateWindowFrames();
-  g_session.m_sp36 = packet->values[13];
+  g_session.m_plusAspd = packet->values[13];
   g_session.InvalidateWindowFrames();
   if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.statusWnd)) {
     window->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
@@ -555,7 +555,7 @@ void CGameMode::ReceiveStatusChangeAck(const unsigned char* data) {
     g_session.InvalidateWindowFrames();
     break;
   case SP_36:
-    g_session.m_sp36 = packet->value;
+    g_session.m_plusAspd = packet->value;
     g_session.InvalidateWindowFrames();
     break;
   case SP_JOBLEVEL:
@@ -2282,7 +2282,7 @@ void CGameMode::ReceiveStackedItemReturn(const unsigned char* packet) {
   const auto* result = reinterpret_cast<const StackedItemReturnPacket*>(packet);
   if (result->result == 1) {
     g_session.ReturnStackedItem(result->index, result->count);
-    g_session.achievementResult = result->value;
+    g_session.rodexAttachedWeight = result->value;
   } else {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_WND_OVERFULL)), 0x64FFFF, 0, 0, 0);
   }
@@ -6236,7 +6236,7 @@ void CGameMode::ReceiveActorStateChange3(const unsigned char* data) {
     if (g_windowMgr.equipWnd) {
       g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
-    if (g_session.replayPacketMode <= 0) {
+    if (g_session.cartType <= 0) {
       g_session.ClearMerchantShopItems();
       g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
     }
@@ -6268,7 +6268,7 @@ void CGameMode::ReceiveActorStateChange(const unsigned char* data) {
     if (g_windowMgr.equipWnd) {
       g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
-    if (g_session.replayPacketMode <= 0) {
+    if (g_session.cartType <= 0) {
       g_session.ClearMerchantShopItems();
       g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
     }
@@ -8860,7 +8860,7 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
         balloon->AddMessage(1, balloonMessage);
       }
     }
-    if (g_session.m_whisperRecord != 0) {
+    if (g_session.m_autoSaveChat != 0) {
       this->WriteChatLog(prefix.c_str());
     }
   }

@@ -722,14 +722,14 @@ void CSession::LoadRobeAlpha() {
 // OFFSET: 0x00E010B0
 // FUNCTION: fn_23646
 int CSession::SetPlayerSkillMode(int value) {
-  this->playerSkillMode = value;
+  this->shapeShift = value;
   return value;
 }
 
 // OFFSET: 0x00DDBB50
 // FUNCTION: fn_23359
 int CSession::GetPlayerSkillMode() const {
-  return this->playerSkillMode;
+  return this->shapeShift;
 }
 
 // OFFSET: 0x00E01670

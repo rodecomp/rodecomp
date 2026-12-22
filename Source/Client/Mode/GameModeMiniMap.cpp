@@ -105,7 +105,7 @@ void MiniMapNoOp() {
 // OFFSET: 0x00CCFF10
 // FUNCTION: fn_21249
 void CGameMode::CloseWhisperRecord() {
-  if (g_session.m_whisperRecord != 0) {
+  if (g_session.m_autoSaveChat != 0) {
     if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) != 0) {
       char path[256];
       char backup[256];

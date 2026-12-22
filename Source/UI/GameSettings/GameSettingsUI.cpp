@@ -937,10 +937,10 @@ void CUIGroupProcessPriority::Refresh() {
 // FUNCTION: fn_16038
 void CUIGroupRodexSpam::Refresh() {
   auto* const onButton = this->m_onButton;
-  onButton->checked = g_session.m_gameOptionFlag;
+  onButton->checked = g_session.m_rodexSpamFilter;
   onButton->Invalidate();
   auto* const offButton = this->m_offButton;
-  offButton->checked = !g_session.m_gameOptionFlag;
+  offButton->checked = !g_session.m_rodexSpamFilter;
   offButton->Invalidate();
 }
 

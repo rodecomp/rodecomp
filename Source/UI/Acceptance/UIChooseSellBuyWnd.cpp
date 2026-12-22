@@ -2325,7 +2325,7 @@ const char* UIEquipWnd::OptionOffTooltip() {
   } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
     tooltip = LookupMessage(MSI_DRAGONOFF);
   }
-  if (g_session.replayPacketMode > 0) {
+  if (g_session.cartType > 0) {
     if (tooltip) {
       tooltip = LookupMessage(MSI_TOOLTIP_OF_OPTIONOFF_BTN);
     } else {
@@ -3348,7 +3348,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     this->m_viewButton->Move(width / 2 - 18, this->IsEquipViewHidden() * 230 + viewButtonY);
     const int& otherX = this->geometry.width / 2 - 14;
     const int bottom = height - this->contentOffset;
-    this->m_otherButton->Move(otherX, g_session.replayPacketMode > 0 ? bottom - 60 : bottom + 170);
+    this->m_otherButton->Move(otherX, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
     this->Invalidate();
     break;
   }
@@ -3373,7 +3373,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
       bool enabled = false;
       std::string notice("");
-      if (g_session.replayPacketMode > 0) {
+      if (g_session.cartType > 0) {
         enabled = true;
       }
       if (IsRidingPeco(g_session.m_jobFlags)) {
@@ -3426,7 +3426,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       const int bottom = this->geometry.height - this->contentOffset;
       const int otherX = half - 14;
       this->m_viewButton->Move(half - 18, this->IsEquipViewHidden() * 230 + bottom - 40);
-      this->m_otherButton->Move(otherX, bottom + (g_session.replayPacketMode > 0 ? -60 : 170));
+      this->m_otherButton->Move(otherX, bottom + (g_session.cartType > 0 ? -60 : 170));
       this->Invalidate();
       break;
     }
@@ -3462,7 +3462,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       break;
     case ID_EQUIP_OPTION_OPEN:
       if ((g_replayAnimationScaling == 0 || Replay::Instance().header.options.Get(ReplayRecordOption::Item) != 0) && !g_windowMgr.LookupWindow(WID_MERGEITEMWND) &&
-          !g_windowMgr.CloseWindow(WID_MERCHANTITEMWND) && g_session.replayPacketMode > 0) {
+          !g_windowMgr.CloseWindow(WID_MERCHANTITEMWND) && g_session.cartType > 0) {
         g_windowMgr.EnsureWindow(WID_MERCHANTITEMWND);
       }
       break;
@@ -3642,9 +3642,9 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), 1, 0);
     this->m_otherButton->SetBitmap((prefix + "btn_items_on" + ".bmp").c_str(), 2, 0);
     this->m_otherButton->SetSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
-    this->m_otherButton->Move(x, g_session.replayPacketMode > 0 ? bottom - 60 : bottom + 170);
+    this->m_otherButton->Move(x, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
     this->m_otherButton->SetId(ID_EQUIP_OPTION_OPEN);
-    this->m_otherButton->SetTooltip(g_session.replayPacketMode > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : "");
+    this->m_otherButton->SetTooltip(g_session.cartType > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : "");
     this->AddChild(this->m_otherButton);
   }
 
@@ -5174,7 +5174,7 @@ int UInCash_CallWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 // FUNCTION: fn_12393
 void UIEquipWnd::UpdateCharacterView(int reset) {
   CMode* mode = g_modeMgr.currentMode;
-  if (!reset && g_session.replayPacketMode > 0) {
+  if (!reset && g_session.cartType > 0) {
     mode->SendMsg(MM_REQ_CARTOFF, UNINSTALLATION_CART, 0, 0, 0);
     return;
   }
@@ -5973,7 +5973,7 @@ void UIComboBoxIDWnd::OnCreate(int width, int height) {
 // OFFSET: 0x008D9F20
 // FUNCTION: fn_12139
 bool UIEquipWnd::IsEquipViewHidden() const {
-  if (g_session.replayPacketMode > 0) {
+  if (g_session.cartType > 0) {
     return false;
   }
 
