@@ -2451,3 +2451,7 @@ void UIString::SetText(int width, int height, std::string text) {
 }
 
 
+
+// OFFSET: 0x00871C50
+// FUNCTION: fn_51276
+UITabControl::~UITabControl() = default;

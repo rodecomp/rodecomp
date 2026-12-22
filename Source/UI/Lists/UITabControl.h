@@ -11,6 +11,7 @@ class UIEditCtrl;
 class UITabControl : public UIWindow {
 public:
   UITabControl();
+  ~UITabControl() override;
   int TabCount();
   int TabOffset(int count) const;
   int TabAt(int x, int y);
