@@ -3563,9 +3563,9 @@ std::uint32_t CSession::GetItemNameColor(const ITEM_INFO& item) const {
 // FUNCTION: fn_24166
 int CSession::CountDistinctCostumeItems() const {
   int count = 0;
-  std::vector<std::uint32_t> itemIds;
+  std::vector<int> itemIds;
   for (int i = 0; i < 10; ++i) {
-    const int itemId = this->costumeItems[i].itemIndex;
+    const std::uint32_t itemId = this->costumeItems[i].itemIndex;
     if (itemId != ITEMID_NONE && std::find(itemIds.begin(), itemIds.end(), itemId) == itemIds.end()) {
       itemIds.push_back(itemId);
       ++count;
@@ -3579,9 +3579,9 @@ int CSession::CountDistinctCostumeItems() const {
 // FUNCTION: fn_24167
 int CSession::CountDistinctEquippedItems() const {
   int count = 0;
-  std::vector<std::uint32_t> itemIds;
+  std::vector<int> itemIds;
   for (int i = 0; i < 10; ++i) {
-    const int itemId = this->equippedItems[i].itemIndex;
+    const std::uint32_t itemId = this->equippedItems[i].itemIndex;
     if (itemId != ITEMID_NONE && std::find(itemIds.begin(), itemIds.end(), itemId) == itemIds.end()) {
       itemIds.push_back(itemId);
       ++count;
