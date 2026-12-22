@@ -168,6 +168,7 @@ public:
   void Paint() override;
   __declspec(noinline) void AddLine(std::string text, std::uint32_t color, bool bold);
   __declspec(noinline) void ClearLines();
+  __forceinline void UpdateScroll();
 
   /* 00C0 */ std::vector<RuneSetInfoLine> m_lines;
 };

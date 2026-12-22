@@ -525,6 +525,15 @@ void UIRune_Info::UpdateActivation() {
   this->Invalidate();
 }
 
+// OFFSET: 0x0081E890
+// FUNCTION: fn_50880
+void UIRuneSetinfoList::UpdateScroll() {
+  const int visible = (this->geometry.height - 60) / 15;
+  const int total = static_cast<int>(this->m_lines.size());
+  this->SetRange(std::max(total - visible, 0), visible, total);
+  this->SetPosition(0);
+}
+
 // OFFSET: 0x0081D580
 // FUNCTION: fn_10221
 int UIRuneSetList::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t, std::intptr_t, std::intptr_t) {
@@ -731,11 +740,7 @@ void UIRuneSet_Info::RefreshDescription() {
     this->m_infoList->AddLine("", 0, false);
   }
 
-  UIRuneSetinfoList* list = this->m_infoList;
-  const int visible = (list->geometry.height - 60) / 15;
-  const int total = static_cast<int>(list->m_lines.size());
-  list->SetRange(std::max(total - visible, 0), visible, total);
-  list->SetPosition(0);
+  this->m_infoList->UpdateScroll();
 }
 
 // OFFSET: 0x0081CF60
