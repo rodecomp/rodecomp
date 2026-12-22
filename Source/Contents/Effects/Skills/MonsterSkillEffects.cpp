@@ -2035,6 +2035,21 @@ CItemDropEffect::CItemDropEffect()
   this->emitters.reserve(this->emitterCount);
 }
 
+// OFFSET: 0x00719320
+// FUNCTION: fn_50872
+void CItemDropEffect::UpdatePosition() {
+  g_modeMgr.GetGameMode()->scene->GetItemByAID(this->actor);
+  this->position.x = this->CEffect::position[0];
+  this->position.y = this->CEffect::position[1];
+  this->position.z = this->CEffect::position[2];
+  for (std::size_t i = 0; i < this->emitters.size(); ++i) {
+    CEZ2STRParticle* emitter = this->emitters[i];
+    if (emitter) {
+      emitter->position = this->position;
+    }
+  }
+}
+
 // OFFSET: 0x00719400
 // FUNCTION: fn_07307
 void CItemDropEffect::Open() {

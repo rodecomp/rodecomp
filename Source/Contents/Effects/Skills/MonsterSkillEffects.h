@@ -623,6 +623,7 @@ public:
   void Close() override;
   void InitEvents() override;
   void OpenEmitters();
+  void UpdatePosition();
 
   /* 00CC */ int padding_00CC;
   /* 00D0 */ int emitterCount;
