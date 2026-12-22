@@ -20,10 +20,9 @@ CCheckGDISchedule::CCheckGDISchedule(const std::uint64_t& timestamp, const std::
     : CSchedule(timestamp, interval, scheduleType, ++g_schedulerSerial, 4) {
 }
 
-// OFFSET: 0x00BA81B0
-// FUNCTION: fn_19718
-void CCheckGDISchedule::Process(const std::uint64_t& now) {
-  this->CSchedule::Process(now);
+// OFFSET: 0x00BA8150
+// FUNCTION: fn_50934
+bool CCheckGDISchedule::IsTampered() {
   if (GetRagConnection().CheckConnectionRuntime()) {
     bool hooked = false;
     HMODULE gdi32 = LoadLibraryA("GDI32.dll");
@@ -35,8 +34,18 @@ void CCheckGDISchedule::Process(const std::uint64_t& now) {
       FreeLibrary(gdi32);
     }
     if (!hooked && !IsDebuggerPresent()) {
-      return;
+      return false;
     }
+  }
+  return true;
+}
+
+// OFFSET: 0x00BA81B0
+// FUNCTION: fn_19718
+void CCheckGDISchedule::Process(const std::uint64_t& now) {
+  this->CSchedule::Process(now);
+  if (!this->IsTampered()) {
+    return;
   }
 
   if (g_serviceType != ServiceKorea) {

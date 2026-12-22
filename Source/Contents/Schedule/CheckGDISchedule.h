@@ -7,6 +7,7 @@ class CCheckGDISchedule : public CSchedule {
 public:
   CCheckGDISchedule(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType);
   void Process(const std::uint64_t& now) override;
+  bool IsTampered();
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
