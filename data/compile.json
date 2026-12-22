@@ -1281,6 +1281,7 @@
   "Source/Utility/Math/RadialGrid.cpp": 0,
   "Source/Utility/Math/RayTriangle.cpp": 0,
   "Source/Utility/Random/RandomBytes.cpp": 0,
+  "Source/Utility/Random/SequenceRandomGenerator.cpp": 0,
   "Source/Utility/Text/Base64.cpp": 0,
   "Source/Utility/Text/FormatString.cpp": 0,
   "Source/Utility/Text/GroupedInteger.cpp": 0,
