@@ -144,7 +144,7 @@ void UINewSelectCharWnd::UpdateDeleteButton() {
 // OFFSET: 0x007D4D40
 // FUNCTION: fn_48724
 void UINewSelectCharWnd::DrawCharacter(const CharacterInfo* info, const CharSlotInfo& slotInfo) {
-  const int sex = info->sex == 99 ? static_cast<int>(g_session.m_sex) : info->sex;
+  const int sex = info->sex == 99 ? g_session.m_sex : info->sex;
   FuncDrawWNDChar(
     this, slotInfo.x, slotInfo.y, sex, info->job, info->job, info->bodyCostume, info->head, info->accessory, info->accessory2, info->accessory3, info->robe,
     0, 0, info->bodyStyle, info->headPalette, slotInfo.action, slotInfo.frame, this->m_lastTick

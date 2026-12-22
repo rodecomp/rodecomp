@@ -72,7 +72,7 @@ void UITagListBox::Paint() {
   }
   const int limit = (this->geometry.height / divisor + first);
   const int end =
-    static_cast<int>(std::min(static_cast<unsigned>(limit), static_cast<unsigned>(this->lines.size())));
+    static_cast<int>(std::min(static_cast<unsigned>(limit), this->lines.size()));
   std::uint32_t color = 0;
 
   for (int index = 0; index < first; ++index) {
@@ -88,14 +88,14 @@ void UITagListBox::Paint() {
     for (int index = first; index < end; ++index) {
       const std::string& line = this->lines[index];
       this->DrawColoredText(
-        3, (index - first) * this->lineHeight + 4, line.c_str(), static_cast<unsigned>(line.size()), color, 0, 12, false
+        3, (index - first) * this->lineHeight + 4, line.c_str(), line.size(), color, 0, 12, false
       );
     }
   } else {
     for (int index = first; index < end; ++index) {
       const std::string& line = this->lines[index];
       this->DrawOutlinedText(
-        3, (index - first) * this->lineHeight + 4, line.c_str(), static_cast<unsigned>(line.size()), 0, 0xFFFFFF, 0, 12, 0, 0
+        3, (index - first) * this->lineHeight + 4, line.c_str(), line.size(), 0, 0xFFFFFF, 0, 12, 0, 0
       );
     }
   }
@@ -391,7 +391,7 @@ __forceinline void UITagListBox::AppendTaggedText(const char* text, int width) {
 // FUNCTION: fn_13881
 void UITagListBox::AppendText(std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   char* text = reinterpret_cast<char*>(argument1);
-  const int width = static_cast<int>(argument2);
+  const int width = argument2;
   std::vector<std::string> lines;
   const int lineWidth = width == 0 ? 35 : width;
 
@@ -713,7 +713,7 @@ void UITagListBox::AppendTaggedLines(std::string text, std::vector<STagInfoV2>& 
 std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineCount) {
   std::pair<unsigned int, int> position;
   position.first = position.second = 0;
-  const unsigned int count = static_cast<unsigned int>(this->lines.size());
+  const unsigned int count = this->lines.size();
   const unsigned int start = count - lineCount;
   int bytes = 0;
   for (unsigned int index = start; index < count; ++index) {

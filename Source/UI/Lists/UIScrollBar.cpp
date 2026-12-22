@@ -1523,7 +1523,7 @@ void UIChatHisBox::Paint() {
     this->parent->SendMsg(this, UM_CHILD_CHANGED, 0, 0, 0, 0);
   }
 
-  const unsigned int lineCount = static_cast<unsigned int>(this->lines.size());
+  const unsigned int lineCount = this->lines.size();
   const int top = this->topLine;
   const unsigned int visible = static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top);
   const unsigned int end = lineCount < visible ? lineCount : visible;
@@ -1568,7 +1568,7 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->scrollRow = previous - 1 + this->geometry.height / this->itemHeight;
     } else {
-      this->scrollRow = previous + static_cast<int>(a);
+      this->scrollRow = previous + a;
     }
 
     if (this->scrollRow < 0) {
@@ -2329,19 +2329,19 @@ void UIChatHisBox::RewrapLinkLines(std::vector<std::string>& wrapped, int mode) 
     std::size_t position = remaining.find(close);
     while (position != std::string::npos) {
       ++position;
-      offset += static_cast<unsigned int>(position);
+      offset += position;
       remaining = remaining.substr(position);
       position = remaining.find(close);
     }
 
     position = remaining.find(open);
     if (position != std::string::npos) {
-      offset += static_cast<unsigned int>(position);
+      offset += position;
       remaining = remaining.substr(position);
       std::string tail = remaining.substr(1);
       position = tail.find(open);
       while (position != std::string::npos) {
-        offset += static_cast<unsigned int>(position);
+        offset += position;
         remaining = tail;
         tail = remaining.substr(1);
         position = tail.find(open);

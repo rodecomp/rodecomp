@@ -12,7 +12,7 @@ int UIEmailAddressWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     return UIFrameWnd::SendMsg(sender, message, a, b, c, d);
   }
 
-  g_windowMgr.modalResponse = static_cast<int>(a);
+  g_windowMgr.modalResponse = a;
   if (a == ID_OK) {
     CMode* mode = g_modeMgr.currentMode;
     mode->SendMsg(LMM_SET_EMAIL_ADDRESS, reinterpret_cast<int>(this->m_edit->Text()), 0, 0, 0);

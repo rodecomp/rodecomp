@@ -761,7 +761,7 @@ int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
     return 0;
   }
   case UM_SETSTATE:
-    this->m_race = static_cast<int>(argument1);
+    this->m_race = argument1;
     [[fallthrough]];
   default:
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
