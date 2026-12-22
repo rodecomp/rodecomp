@@ -7520,9 +7520,8 @@ int UIItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
       item.Assign(drag);
-      CSession* lists = &g_session;
-      lists->MergeShopItem(item);
-      lists->RemoveStorageItem(item);
+      g_session.MergeShopItem(item);
+      g_session.RemoveStorageItem(item);
       if (g_windowMgr.itemSellWnd) {
         g_windowMgr.itemSellWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
@@ -9883,9 +9882,8 @@ int UIItemSellWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     ITEM_INFO item;
     item.Assign(drag);
     if (g_session.HasShopItemIdentity(drag.id)) {
-      CSession* lists = &g_session;
-      lists->AddStorageItem(item);
-      lists->ReduceShopItemQuantity(item);
+      g_session.AddStorageItem(item);
+      g_session.ReduceShopItemQuantity(item);
       if (g_windowMgr.itemShopWnd) {
         g_windowMgr.itemShopWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
