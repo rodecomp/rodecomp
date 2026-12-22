@@ -32,6 +32,7 @@ public:
 class UICustomGageBar : public UIWindow {
 public:
   __declspec(noinline) UICustomGageBar();
+  ~UICustomGageBar() override;
 
   /* 007C */ int value;
   /* 0080 */ int maximum;
@@ -103,6 +104,8 @@ public:
     this->fontHeight = 12;
     this->scrollPos = 0;
   }
+
+  ~UIAchTab() override;
 
   /* 007C */ int selectedGroup;
   /* 0080 */ int selectedSub;
@@ -176,6 +179,7 @@ public:
 class UIToolTipBitmapWnd : public UIWindow {
 public:
   UIToolTipBitmapWnd();
+  ~UIToolTipBitmapWnd() override;
 
   /* 007C */ std::string tooltip;
   /* 0094 */ CBitmapRes* bitmap;
@@ -224,6 +228,7 @@ public:
 class UIAchUpperWnd : public UIWindow {
 public:
   UIAchUpperWnd();
+  ~UIAchUpperWnd() override;
   void SetCompletionCounts(int completed, int total);
   void SetLevelPoints(int points, int total);
 

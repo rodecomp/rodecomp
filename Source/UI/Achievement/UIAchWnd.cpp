@@ -1641,3 +1641,19 @@ UICustomGageBar::UICustomGageBar()
 UIToolTipBitmapWnd::UIToolTipBitmapWnd()
     : UIWindow(0), bitmap(nullptr), itemId(0), iconX(0), iconY(0) {
 }
+
+// OFFSET: 0x007B2F10
+// FUNCTION: fn_51230
+UICustomGageBar::~UICustomGageBar() = default;
+
+// OFFSET: 0x007B2D50
+// FUNCTION: fn_51231
+UIAchTab::~UIAchTab() = default;
+
+// OFFSET: 0x007B2F70
+// FUNCTION: fn_51232
+UIToolTipBitmapWnd::~UIToolTipBitmapWnd() = default;
+
+// OFFSET: 0x007B2DD0
+// FUNCTION: fn_51233
+UIAchUpperWnd::~UIAchUpperWnd() = default;
