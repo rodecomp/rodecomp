@@ -46,6 +46,8 @@ constexpr std::vector<myGPack::PakEntry>::~vector() noexcept;
 #include <span>
 #include <xhash>
 #include <zlib.h>
+extern template std::vector<unsigned char>::vector(const std::size_t, const std::allocator<unsigned char>&);
+template void std::vector<unsigned char>::_Buy_nonzero(const std::size_t);
 template __declspec(noinline) void std::vector<unsigned char>::_Change_array(unsigned char* const, const std::size_t, const std::size_t);
 
 using PakDecryptCallable = bool (*)(std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>);

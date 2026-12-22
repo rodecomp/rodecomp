@@ -448,14 +448,6 @@ std::string std::format<int&, const char*, int&>(const std::_Fmt_string<int&, co
 }
 
 template <>
-// OFFSET: 0x005EEE30
-// FUNCTION: fn_04002
-constexpr std::vector<unsigned char,std::allocator<unsigned char> >::vector(const size_type _Count, const allocator_type& _Al)
-    : _Mypair(std::_One_then_variadic_args_t{}, _Al) {
-  _Construct_n_copies_of_ty(_Count, std::_Value_init_tag{});
-}
-
-template <>
 // OFFSET: 0x00CEDEE0
 // FUNCTION: fn_21372
 inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,int> > >::_Extract(_Unchecked_const_iterator _Where) noexcept -> _Nodeptr {
