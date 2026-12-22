@@ -399,7 +399,7 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
         break;
       case EZ_ANIMATION_PING_PONG: {
         int last = clip->textureCount - 1;
-        int frame = static_cast<int>(static_cast<float>(elapsed) * key->transform.anidelta + transform.aniframe);
+        int frame = static_cast<int>(elapsed * key->transform.anidelta + transform.aniframe);
         int bounce = frame / last;
         if (bounce & 1) {
           frame = (bounce + 1) * last - frame;
@@ -414,7 +414,7 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
         transform.aniframe = frame;
         const float count = static_cast<float>(clip->textureCount);
         if (frame >= count) {
-          transform.aniframe = frame - static_cast<float>(static_cast<int>(frame / count)) * count;
+          transform.aniframe = frame - static_cast<int>(frame / count) * count;
         }
         break;
       }
@@ -747,7 +747,7 @@ void CEZ2STRParticle::Advance(float amount) {
     return;
   }
 
-  const int count = static_cast<int>(static_cast<float>(this->m_data->maximumFrame) * amount);
+  const int count = static_cast<int>(this->m_data->maximumFrame * amount);
   for (int i = 0; i < count; ++i) {
     this->Process(0.0f, -80.0f, 0.0f);
   }

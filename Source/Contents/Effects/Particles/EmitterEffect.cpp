@@ -117,7 +117,7 @@ bool CEmitterEffect::IsAlive() {
 // FUNCTION: fn_19016
 void CEmitterEffect::OnProcess() {
   if (!this->emissionStopped) {
-    const float rate = static_cast<float>(static_cast<int>(RandomRange(this->rateMin, this->rateMax))) * this->timeScale;
+    const float rate = static_cast<int>(RandomRange(this->rateMin, this->rateMax)) * this->timeScale;
     int spawn = static_cast<int>(rate);
     float carry = rate - static_cast<float>(spawn) + this->emitCarry;
     this->emitCarry = carry;
