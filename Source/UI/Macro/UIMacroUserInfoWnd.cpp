@@ -444,6 +444,14 @@ int UIMacroUserInfoWnd::SendMsg(
   return this->UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
 }
 
+// OFFSET: 0x007F2610
+// FUNCTION: fn_50871
+void UIMacroUserInfoWnd::SetUser(std::string name, unsigned short job) {
+  this->m_name = name;
+  this->m_message = g_session.GetJobName(job, -1);
+  this->Invalidate();
+}
+
 // OFFSET: 0x007F26C0
 // FUNCTION: fn_09858
 void UIMacroReporterWnd::StoreInfo() {
@@ -851,11 +859,7 @@ int UIMacroReporterWnd::SendMsg(
     if (!g_windowMgr.CloseWindow(WID_MACROUSERINFOWND)) {
       UIMacroUserInfoWnd* info = static_cast<UIMacroUserInfoWnd*>(g_windowMgr.EnsureWindow(WID_MACROUSERINFOWND));
       info->Move(this->geometry.x + 15, this->geometry.y + row * 22 + 78);
-      const unsigned short job = entry->reportValue;
-      std::string name = entry->name;
-      info->m_name = name;
-      info->m_message = g_session.GetJobName(job, -1);
-      info->Invalidate();
+      info->SetUser(entry->name, entry->reportValue);
     }
     break;
   }
