@@ -8243,7 +8243,7 @@ void UIItemPurchaseWnd::Paint() {
     this->DrawItemSlotFrame(40, i * 32 + 17);
   }
 
-  int visible = 0;
+  unsigned visible = 0;
   int index = 0;
 
   for (auto it = this->items.begin(); it != this->items.end(); ++it, ++index) {
