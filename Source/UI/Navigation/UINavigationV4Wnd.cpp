@@ -168,19 +168,12 @@ void UIListBox_NaviSearch::AddIconLine(int icon, const char* text) {
 // OFFSET: 0x005C3230
 // FUNCTION: fn_51955
 bool UINavigationV4Wnd::IsMouseOver() {
-  if (g_mouse.x < this->geometry.x) {
-    return false;
+  const int x = g_mouse.x;
+  const int y = g_mouse.y;
+  if (x >= this->geometry.x && x < this->geometry.x + this->geometry.width && y >= this->geometry.y && y < this->geometry.y + this->geometry.height) {
+    return true;
   }
-  if (g_mouse.x >= this->geometry.x + this->geometry.width) {
-    return false;
-  }
-  if (g_mouse.y < this->geometry.y) {
-    return false;
-  }
-  if (g_mouse.y >= this->geometry.y + this->geometry.height) {
-    return false;
-  }
-  return true;
+  return false;
 }
 
 // OFFSET: 0x005C3340
