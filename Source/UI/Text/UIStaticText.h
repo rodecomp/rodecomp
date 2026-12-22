@@ -63,6 +63,7 @@ public:
 class UIStaticText3 : public UIStaticText {
 public:
   UIStaticText3();
+  ~UIStaticText3() override;
   void Paint() override;
   void SetTextCentered(const char* value, unsigned char outlineValue, int);
 

@@ -421,3 +421,7 @@ void UIStaticText::SetTextWithinWidth(const char* value, int outlineValue) {
 // FUNCTION: fn_10677
 UIStaticText3::UIStaticText3() : UIStaticText(), textX(0) {
 }
+
+// OFFSET: 0x00851D90
+// FUNCTION: fn_51313
+UIStaticText3::~UIStaticText3() = default;
