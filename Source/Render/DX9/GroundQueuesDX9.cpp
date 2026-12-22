@@ -8,6 +8,7 @@
 #include "Render/Primitives/TextureQuad.h"
 
 #include <algorithm>
+#include <tuple>
 #include <bit>
 #include <cstdint>
 
@@ -72,15 +73,8 @@ void CRendererDX9::DrawLightmappedQueue() {
   ScopedDeviceStateDX9 restoreDual = this->device->CaptureState();
   this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATEALPHA_ADDCOLOR);
   auto& queue = this->lightmappedFirst;
-  std::sort(queue.begin(), queue.end(), [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
-    const auto first = left->texture;
-    const auto second = right->texture;
-
-    if (first != second) {
-      return first < second;
-    }
-
-    return left->lightmap < right->lightmap;
+  std::sort(queue.begin(), queue.end(), [](const auto& left, const auto& right) {
+    return std::tie(left->texture, left->lightmap) < std::tie(right->texture, right->lightmap);
   });
 
   for (LightmappedPrimitive*& command : queue) {

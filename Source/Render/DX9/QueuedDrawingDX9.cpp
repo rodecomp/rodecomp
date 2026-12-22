@@ -6,6 +6,7 @@
 #include "Render/DX9/TextureDX9.h"
 
 #include <algorithm>
+#include <tuple>
 #include <bit>
 #include <cstdint>
 
@@ -32,12 +33,8 @@ void CRendererDX9::DrawAuxiliaryQueue() {
   }
 
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
-  std::sort(queue.begin(), queue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
-    if (left->texture != right->texture) {
-      return left->texture < right->texture;
-    }
-
-    return left->lightmap < right->lightmap;
+  std::sort(queue.begin(), queue.end(), [](const auto& left, const auto& right) {
+    return std::tie(left->texture, left->lightmap) < std::tie(right->texture, right->lightmap);
   });
   this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
   this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
