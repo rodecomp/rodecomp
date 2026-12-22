@@ -135,19 +135,19 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
   const unsigned int word = ((!split) << 10) + 2;
   while (*start && start < end && output < capacity) {
     unsigned char positions[100];
+    const unsigned char* scan = start;
     unsigned char count = 0;
     positions[0] = 0;
     unsigned char run = 0;
     bool failed = false;
     const unsigned char* entry = data;
-    const unsigned char* scan = start;
     union {
       unsigned int offset;
       unsigned char bytes[4];
     } node = {};
 
-    unsigned char ch;
-    while ((ch = *scan) != 0 && !failed) {
+    while (*scan && !failed) {
+      const unsigned char ch = *scan;
       const unsigned int type = this->flags[ch];
       if (!(type & 1) && !(ch == '.' && run && scan[-1] > 0x7F)) {
         if (type & word) {
@@ -172,7 +172,36 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
             ++scan;
             ++run;
           } while (scan < end && (this->flags[*scan] & type));
-        } else if (type & 0x10) {
+        } else if (!(type & 0x10)) {
+          if (type & 0x20) {
+            while (scan < end && (this->flags[*scan] & 0x20)) {
+              ++scan;
+              ++run;
+            }
+          } else if (ch == ' ') {
+            ++scan;
+            ++run;
+            if (*scan == 0xE6 && scan > text + 1 && (this->flags[scan[-2]] & 1)) {
+              ++scan;
+              ++run;
+            }
+          } else if (ch == 0xE6) {
+            ++scan;
+            ++run;
+          } else if (ch >= 0x20) {
+            ++scan;
+            ++run;
+            continue;
+          } else {
+            if (!run) {
+              if (lengths[output]) {
+                lengths[++output] = 0;
+              }
+              run = *scan == '\r' && scan + 1 < end && scan[1] == '\n' ? 2 : 1;
+            }
+            goto emit;
+          }
+        } else {
           if (run) {
             goto emit;
           }
@@ -183,33 +212,6 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
             ++scan;
             ++run;
           } while (scan < end && HaveType(this->flags, *scan, 0x10));
-          continue;
-        } else if (type & 0x20) {
-          while (scan < end && (this->flags[*scan] & 0x20)) {
-            ++scan;
-            ++run;
-          }
-        } else if (ch == ' ') {
-          ++scan;
-          ++run;
-          if (*scan == 0xE6 && scan > text + 1 && (this->flags[scan[-2]] & 1)) {
-            ++scan;
-            ++run;
-          }
-        } else if (ch == 0xE6) {
-          ++scan;
-          ++run;
-        } else if (ch < 0x20) {
-          if (!run) {
-            if (lengths[output]) {
-              lengths[++output] = 0;
-            }
-            run = *scan == '\r' && scan + 1 < end && scan[1] == '\n' ? 2 : 1;
-          }
-          goto emit;
-        } else {
-          ++scan;
-          ++run;
           continue;
         }
         while (*scan == ' ') {
