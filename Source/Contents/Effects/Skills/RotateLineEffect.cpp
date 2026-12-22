@@ -92,8 +92,8 @@ void CRotateLineEffect::UpdateVertices(CParticle* particle) {
     return;
   }
   const int segment = particle->columnIndex;
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 21.0f);
-  int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  const int step = static_cast<int>(particle->angleParameter / 21.0f);
+  int angle = static_cast<int>(step * segment + particle->angle) % 360;
   if (particle->angleParameter == 360 && segment == 20) {
     angle = static_cast<int>(particle->angle);
   }
@@ -142,7 +142,7 @@ __forceinline void UpdateVerticesInlined(CRotateLineEffect* self, CParticle* par
     const int segment = particle->columnIndex;
     const int& particleSpread = particle->angleParameter;
     const float& particleAngle = particle->angle;
-    int index = static_cast<int>(static_cast<float>(static_cast<int>(particleSpread / 21.0f) * segment) + particleAngle) % 360;
+    int index = static_cast<int>(static_cast<int>(particleSpread / 21.0f) * segment + particleAngle) % 360;
     if (particleSpread == 360 && segment == 20) {
       index = static_cast<int>(particleAngle);
     }
@@ -232,8 +232,8 @@ __forceinline void UpdateParticleInlined(CRotateLineEffect* self, CParticle* par
 __forceinline void UpdateVerticesForParticle(CRotateLineEffect* self, CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
-    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 21.0f);
-    int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+    const int step = static_cast<int>(particle->angleParameter / 21.0f);
+    int angle = static_cast<int>(step * segment + particle->angle) % 360;
     if (particle->angleParameter == 360 && segment == 20) {
       angle = static_cast<int>(particle->angle);
     }

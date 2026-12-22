@@ -172,7 +172,7 @@ static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CPa
     const int index = particle->columnIndex;
     const int span = particle->angleParameter;
     const float rotation = particle->angle;
-    int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(span) / 21.0f) * index) + rotation) % 360;
+    int angle = static_cast<int>(static_cast<int>(span / 21.0f) * index + rotation) % 360;
     if (span == 360 && index == 20) {
       angle = static_cast<int>(rotation);
     }
@@ -267,8 +267,8 @@ void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
   }
 
   const int segment = particle->columnIndex;
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 21.0f);
-  int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  const int step = static_cast<int>(particle->angleParameter / 21.0f);
+  int angle = static_cast<int>(step * segment + particle->angle) % 360;
   if (particle->angleParameter == 360 && segment == 20) {
     angle = static_cast<int>(particle->angle);
   }
@@ -358,8 +358,8 @@ void CRotateBgEffect::UpdateSegment(CParticle* particle) {
   }
 
   const int segment = particle->columnIndex;
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 21.0f);
-  int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+  const int step = static_cast<int>(particle->angleParameter / 21.0f);
+  int angle = static_cast<int>(step * segment + particle->angle) % 360;
   if (particle->angleParameter == 360 && segment == 20) {
     angle = static_cast<int>(particle->angle);
   }

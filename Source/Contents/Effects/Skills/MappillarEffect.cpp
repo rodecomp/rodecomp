@@ -36,7 +36,7 @@ static __forceinline void UpdateParticleInlined(CMappillarEffect* effect, CParti
   }
 
   const float speed = particle->speedParameter;
-  int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * particle->columnIndex) + particle->angle) % 360;
+  int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * particle->columnIndex + particle->angle) % 360;
   if (particle->columnIndex == 20) {
     angle = static_cast<int>(particle->angle);
   }

@@ -88,7 +88,7 @@ void CMapChainEffect::UpdateParticleGeometry(CParticle* particle) {
   }
 
   const int segment = particle->columnIndex;
-  const int index = static_cast<int>(static_cast<float>(static_cast<int>(particle->angleParameter / 20.0f) * segment) + particle->angle) % 360;
+  const int index = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
   MapChainPoint points[4];
 
   const int tilt = particle->phaseParameter;
@@ -211,7 +211,7 @@ void CMapChainEffect::OnProcess() {
       particle->transform = rotation;
 
       const int segment = particle->columnIndex;
-      const int index = static_cast<int>(static_cast<float>(static_cast<int>(particle->angleParameter / 20.0f) * segment) + particle->angle) % 360;
+      const int index = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
 
       MapChainPoint points[4];
 
@@ -289,7 +289,7 @@ void CMapChainEffect::UpdateParticle(CParticle* particle) {
   particle->transform = rotation;
 
   const int segment = particle->columnIndex;
-  const int index = static_cast<int>(static_cast<float>(static_cast<int>(particle->angleParameter / 20.0f) * segment) + particle->angle) % 360;
+  const int index = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
 
   {
     MapChainPoint points[4];
