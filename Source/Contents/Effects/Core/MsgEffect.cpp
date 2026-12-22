@@ -89,6 +89,20 @@ CMsgEffect::~CMsgEffect() {
   }
 }
 
+// OFFSET: 0x00E4B960
+// FUNCTION: fn_52246
+void CMsgEffect::NotifyOwner() {
+  if (this->m_owner != nullptr) {
+    this->m_owner->SendMsg(this, AM_MSGEFFECT_DEAD, 0, 0, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00E4B680
+// FUNCTION: fn_52247
+bool CMsgEffect::HidesSummon() {
+  return g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF);
+}
+
 // OFFSET: 0x00E4B8B0
 // FUNCTION: fn_24272
 vector2d& vector2d::Normalize() {
