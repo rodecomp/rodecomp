@@ -938,6 +938,14 @@ public:
   void ReceiveUseItemAck2(const unsigned char* data);
   void ReceiveGuildJoinAck(const unsigned char* data);
   void ReceivePetProperty(unsigned char* data);
+  void ReceiveOpenStoreAck2(unsigned char result);
+  void ReceiveActorNameAck(const unsigned char* data);
+  void ReceiveInventoryNormalListOld2(const unsigned char* data);
+  void ReceiveInventoryNormalListOld3(const unsigned char* data);
+  void ReceiveMapProperty2(const unsigned char* data);
+  void ReceiveMapInfoNotice(const unsigned char* data);
+  void ReceiveOpenStoreRequest(const unsigned char* data);
+  void ReceiveGuildCreateResult(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);

@@ -25079,6 +25079,246 @@ void CGameMode::ReceiveNormalSystemMessage(const unsigned char* data) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xFFFF, 0, 0, 0);
 }
 
+// OFFSET: 0x00D1D2F0
+// FUNCTION: fn_51141
+void CGameMode::ReceiveOpenStoreAck2(unsigned char result) {
+  switch (result) {
+  case OPENSTORE2_SUCCESS:
+    if (UIWindow *window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMMYSHOPWND)) {
+      window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    }
+    if (UIMerchantShopMakeWnd *window = static_cast<UIMerchantShopMakeWnd *>(g_windowMgr.EnsureWindow(WID_MERCHANTSHOPMAKEWND))) {
+      window->PrintSellList();
+    }
+    g_windowMgr.CloseWindow(WID_MERCHANTSHOPMAKEWND);
+    this->isOnQuest = 1;
+    break;
+  case OPENSTORE2_FAILED:
+    this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
+    g_windowMgr.CloseWindow(WID_MERCHANTITEMSHOPWND);
+    g_windowMgr.CloseWindow(WID_MERCHANTITEMPURCHASEWND);
+    g_session.ClearItems1760And1748();
+    g_session.ClearMerchantPurchaseItems();
+    g_windowMgr.Confirm(LookupMessage(MSI_MERCHANTSHOP_MAKING_FAIL), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.CloseWindow(WID_MERCHANTSHOPMAKEWND);
+    break;
+  case OPENSTORE2_NOVENDING:
+    this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
+    g_windowMgr.CloseWindow(WID_MERCHANTITEMSHOPWND);
+    g_windowMgr.CloseWindow(WID_MERCHANTITEMPURCHASEWND);
+    g_session.ClearItems1760And1748();
+    g_session.ClearMerchantPurchaseItems();
+    g_windowMgr.CloseWindow(WID_MERCHANTSHOPMAKEWND);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MERCHANTSHOP_FAIL_POSITION)), 0xFF, 0, 0, 0);
+    break;
+  }
+}
+
+// OFFSET: 0x00D1D9D0
+// FUNCTION: fn_51142
+void CGameMode::ReceiveActorNameAck(const unsigned char* data) {
+  const ActorNamePacket *packet = reinterpret_cast<const ActorNamePacket *>(data);
+  this->nameCard.SetName(packet->aid, std::string(packet->name, packet->name + 24).c_str());
+  if (packet->aid == g_session.petGid) {
+    sprintf(g_session.petName, packet->name);
+    if (UIPetInfoWnd *window = g_windowMgr.petInfoWnd) {
+      window->nameEdit->SetText(packet->name);
+    }
+  }
+}
+
+// OFFSET: 0x00D32FF0
+// FUNCTION: fn_51144
+void CGameMode::ReceiveInventoryNormalListOld2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_session.KeepEquipment();
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemRecord);
+  const CardItemRecord *records = reinterpret_cast<const CardItemRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    ITEM_INFO item;
+    item.itemType = records[i].type;
+    item.location = 0;
+    item.itemIndex = records[i].index;
+    item.wearLocation = records[i].location;
+    item.quantity = records[i].amount;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = records[i].cards[card];
+    }
+    item.SetItemId(records[i].itemId);
+    item.identified = records[i].identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    g_session.UpdateInventoryItem(item, 0);
+  }
+  RefreshItemWindows(&g_windowMgr);
+}
+
+// OFFSET: 0x00D33150
+// FUNCTION: fn_51145
+void CGameMode::ReceiveInventoryNormalListOld3(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_session.KeepEquipment();
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemExpiryRecord);
+  const CardItemExpiryRecord *entries = reinterpret_cast<const CardItemExpiryRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    ITEM_INFO item;
+    item.itemType = entries[i].base.type;
+    item.location = 0;
+    item.itemIndex = entries[i].base.index;
+    item.wearLocation = entries[i].base.location;
+    item.quantity = entries[i].base.amount;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = entries[i].base.cards[card];
+    }
+    item.SetItemId(entries[i].base.itemId);
+    item.identified = entries[i].base.identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    item.expireTime = entries[i].expireTime;
+    g_session.UpdateInventoryItem(item, 0);
+  }
+  RefreshItemWindows(&g_windowMgr);
+}
+
+// OFFSET: 0x00D343C0
+// FUNCTION: fn_51146
+void CGameMode::ReceiveMapProperty2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MAPPROPERTY2*>(data);
+  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
+  g_session.mapPropertyId = packet->type;
+  if (packet->type == MAPTYPE_PENALTY_FREEPKZONE || packet->type == MAPTYPE_NOPENALTY_FREEPKZONE) {
+    this->scene->isPKZone = 1;
+    this->forcedAttack = 1;
+  } else if (packet->type != MAPTYPE_PKSERVER && packet->type != MAPTYPE_PVPSERVER) {
+    if (g_session.GetMapProperty09() || packet->type == MAPTYPE_AGIT_SIEGEV15 ||
+        packet->type == MAPTYPE_AGIT) {
+      this->scene->isSiegeMode = 1;
+      g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
+    } else if (packet->type == MAPTYPE_BATTLEFIELD) {
+      this->scene->isBattleFieldMode = 1;
+      this->scene->isPKZone = 1;
+    }
+  }
+  if (g_session.GetMapProperty0F()) {
+    g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
+  }
+  if (!g_statusRefreshSuppressed) {
+    g_modeMgr.GetGameMode()->scene->player->ReapplySkillEffects();
+  }
+  switch (packet->type) {
+  case MAPTYPE_PENALTY_FREEPKZONE:
+  case MAPTYPE_NOPENALTY_FREEPKZONE:
+  case MAPTYPE_EVENT_GUILDWAR:
+  case MAPTYPE_AGIT:
+  case MAPTYPE_DUNGEON2:
+  case MAPTYPE_PKSERVER:
+  case MAPTYPE_TURBOTRACK:
+  case MAPTYPE_PORINGBATTLE:
+  case MAPTYPE_AGIT_SIEGEV15:
+  case MAPTYPE_BATTLEFIELD:
+  case MAPTYPE_SIEGE_LOWLEVEL:
+  case MAPTYPE_UNKNOWN_31:
+  case MAPTYPE_UNKNOWN_32:
+    this->scene->isPvpMap = true;
+    break;
+  }
+}
+
+// OFFSET: 0x00D50280
+// FUNCTION: fn_51147
+void CGameMode::ReceiveMapInfoNotice(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MAPINFO*>(data);
+  switch (packet->type) {
+  case TELEPORT_IMPOSSIBLE_AREA:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_IMPOSSIBLE_TELEPORT_AREA)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_IMPOSSIBLE_TELEPORT_AREA)), 0xFF, 0, 0, 0);
+    break;
+  case TELEPORT_POSSIBLE_AREA:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_POSSIBLE_TELEPORT_AREA)), 0xFFFF00, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_POSSIBLE_TELEPORT_AREA)), 0xFFFF00, 0, 0, 0);
+    break;
+  case IMPOSSIBLE_AREA_SKILL:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_IMPOSSIBLE_SKILL_AREA)), 0xFFFF00, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_IMPOSSIBLE_SKILL_AREA)), 0xFFFF00, 0, 0, 0);
+    break;
+  case IMPOSSIBLE_AREA_USEITEM:
+    this->waitingUseItemAck = 0;
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_IMPOSSIBLE_USEITEM_AREA)), 0xFFFF00, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_IMPOSSIBLE_USEITEM_AREA)), 0xFFFF00, 0, 0, 0);
+    break;
+  }
+}
+
+// OFFSET: 0x00D504B0
+// FUNCTION: fn_51148
+void CGameMode::ReceiveOpenStoreRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_OPENSTORE*>(data);
+  CGameMode *mode = g_modeMgr.GetGameMode();
+  if (mode) {
+    const ModeDragState* drag = &mode->drag;
+    if (drag && drag->source) {
+      this->SendMsg(MM_REQ_CLOSESTORE, 0, 0, 0, 0);
+      return;
+    }
+  }
+
+  const int slots = packet->slots;
+  if (slots < 3) {
+    g_session.m_vendingSlotCount = 3;
+  } else {
+    g_session.m_vendingSlotCount = slots > 13 ? 13 : slots;
+  }
+  g_session.ClearMerchantPurchaseSavedItems();
+  if (g_windowMgr.chatRoomWnd || g_windowMgr.chatRoomMakeWnd) {
+    g_windowMgr.Confirm(LookupMessage(MSI_CANT_OPEN_STORE_WHILE_CHAT), 0, true, false, 0, "메시지", 280, 120, 0);
+    this->SendMsg(MM_REQ_CLOSESTORE, 0, 0, 0, 0);
+    return;
+  } else if (UIMerchantShopMakeWnd *window = static_cast<UIMerchantShopMakeWnd *>(g_windowMgr.EnsureWindow(WID_MERCHANTSHOPMAKEWND))) {
+    window->AddActionButton();
+  }
+}
+
+// OFFSET: 0x00D517B0
+// FUNCTION: fn_51149
+void CGameMode::ReceiveGuildCreateResult(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_RESULT_MAKE_GUILD*>(data);
+  switch (packet->result) {
+  case GM_SUCCESS:
+    {
+      const char* text = LookupMessage(MSI_GUILD_MAKE_SUCCESS);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+    }
+    g_windowMgr.CloseWindow(WID_GUILDTIPWND);
+    g_windowMgr.CloseWindow(WID_CREATEGUILDWND_MODE_0);
+    g_windowMgr.CloseWindow(WID_GUILDHELPERWND);
+    break;
+  case GM_ALREADY_MEMBER:
+    {
+      const char* text = LookupMessage(MSI_GUILD_MAKE_ALREADY_MEMBER);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    }
+    break;
+  case GM_GUILD_EXIST:
+    {
+      const char* text = LookupMessage(MSI_GUILD_MAKE_GUILD_EXIST);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    }
+    break;
+  case GM_NONE_ITEM:
+    {
+      const char* text = LookupMessage(MSI_GUILD_MAKE_GUILD_NONE_ITEM);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    }
+    break;
+  case GM_NOT_PERMITTED_MAP:
+    {
+      const char* text = LookupMessage(MSI_GUILD_MAKE_GUILD_NOT_PERMITTED_MAP);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    }
+    break;
+  }
+}
+
 // OFFSET: 0x00D32980
 // FUNCTION: fn_48621
 void CGameMode::ReceiveMsgSkill(const unsigned char* data) {
