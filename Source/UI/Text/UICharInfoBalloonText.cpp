@@ -18,3 +18,8 @@ void UICharInfoBalloonText::Paint() {
     }
   }
 }
+
+// OFFSET: 0x00914000
+// FUNCTION: fn_51312
+UICharInfoBalloonText::~UICharInfoBalloonText() = default;
+

@@ -8,6 +8,7 @@ public:
   // OFFSET: 0x009111F0
   // FUNCTION: fn_45714
   UICharInfoBalloonText() : UITransBalloonText() {}
+  ~UICharInfoBalloonText() override;
   void Paint() override;
 };
 

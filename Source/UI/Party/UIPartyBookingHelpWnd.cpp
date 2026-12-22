@@ -60,3 +60,8 @@ int UIPartyBookingHelpWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
 UIPartyBookingHelpWnd::UIPartyBookingHelpWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x009143C0
+// FUNCTION: fn_51292
+UIPartyBookingHelpWnd::~UIPartyBookingHelpWnd() = default;
+

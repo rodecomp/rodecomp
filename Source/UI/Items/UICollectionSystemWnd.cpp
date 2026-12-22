@@ -121,3 +121,8 @@ int CUICollectionSystemWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std
   }
   return 0;
 }
+
+// OFFSET: 0x00913D70
+// FUNCTION: fn_51262
+CUICollectionSystemWnd::~CUICollectionSystemWnd() = default;
+

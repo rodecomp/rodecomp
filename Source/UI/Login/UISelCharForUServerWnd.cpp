@@ -287,3 +287,8 @@ void UISelCharForUServerWnd::UpdateCharInfoBalloon(int x, int y, std::uint32_t c
   g_windowMgr.Schedule(this->characterInfoBalloon);
   this->characterInfoBalloon = nullptr;
 }
+
+// OFFSET: 0x009147C0
+// FUNCTION: fn_51284
+UISelCharForUServerWnd::~UISelCharForUServerWnd() = default;
+

@@ -78,3 +78,8 @@ int UIRebirthWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 // FUNCTION: fn_12521
 UIRebirthWnd::UIRebirthWnd() : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x00914460
+// FUNCTION: fn_51304
+UIRebirthWnd::~UIRebirthWnd() = default;
+

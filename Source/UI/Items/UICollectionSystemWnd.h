@@ -11,6 +11,7 @@ class CSprRes;
 class CUICollectionSystemWnd : public UIFrameWnd {
 public:
   CUICollectionSystemWnd();
+  ~CUICollectionSystemWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnProcess() override;

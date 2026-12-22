@@ -171,3 +171,8 @@ UIQuickSlotWnd::UIQuickSlotWnd()
     this->m_entries[i].count = 0;
   }
 }
+
+// OFFSET: 0x00914410
+// FUNCTION: fn_51298
+UIQuickSlotWnd::~UIQuickSlotWnd() = default;
+
