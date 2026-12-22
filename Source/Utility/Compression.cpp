@@ -28,6 +28,24 @@ namespace utility {
     return length;
   }
 
+  // OFFSET: 0x0057C760
+  // FUNCTION: fn_52300
+  int CompressLz4(std::span<const std::uint8_t> input, void* output, std::uint32_t outputSize) {
+    const std::uint32_t bound = LZ4_compressBound(static_cast<int>(input.size()));
+    if (bound == 0 || outputSize < bound) {
+      return -1;
+    }
+
+    const int result = LZ4_compress_default(
+      reinterpret_cast<const char*>(input.data()), static_cast<char*>(output), static_cast<int>(input.size()), static_cast<int>(outputSize)
+    );
+    if (result == 0) {
+      return -1;
+    }
+
+    return result;
+  }
+
   // OFFSET: 0x0057C7A0
   // FUNCTION: fn_52085
   int CompressZlib(std::span<const std::uint8_t> input, std::vector<std::uint8_t>& output) {
