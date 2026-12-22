@@ -67,6 +67,10 @@ UIMacroUserInfoWnd::UIMacroUserInfoWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x007EF080
+// FUNCTION: fn_51285
+UIMacroUserInfoWnd::~UIMacroUserInfoWnd() = default;
+
 // OFFSET: 0x007EEF60
 // FUNCTION: fn_49328
 // OFFSET: 0x007EF0F0

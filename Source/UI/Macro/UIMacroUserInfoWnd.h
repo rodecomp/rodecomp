@@ -19,6 +19,7 @@ class UITextButton;
 class UIMacroUserInfoWnd : public UIFrameWnd {
 public:
   UIMacroUserInfoWnd();
+  ~UIMacroUserInfoWnd() override;
   bool IsTransmitMouseInput() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
