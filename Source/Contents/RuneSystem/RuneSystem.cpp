@@ -115,7 +115,7 @@ CRuneSystemMgr::~CRuneSystemMgr() {
 // FUNCTION: fn_51595
 CTagData::~CTagData() {
   for (int type = 0; type < 2; ++type) {
-    for (std::vector<RuneData*>::iterator runeIt = this->m_runes[type].begin(); this->m_runes[type].end() != runeIt; ++runeIt) {
+    for (std::vector<RuneData*>::iterator runeIt = this->m_runes[type].begin(); runeIt != this->m_runes[type].end(); ++runeIt) {
       if (*runeIt) {
         delete *runeIt;
       }
