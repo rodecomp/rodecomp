@@ -187,6 +187,38 @@ CNavi_Link* CNaviData::FindLinkByName(const char* name) {
   return nullptr;
 }
 
+// OFFSET: 0x00B88720
+// FUNCTION: fn_51745
+CNavi_Object* CNaviData::FindObject(int id, unsigned short kinds) {
+  if (id < 10000) {
+    return nullptr;
+  }
+
+  const std::vector<CNaviInfo*>::iterator end = this->destinations.end();
+  for (std::vector<CNaviInfo*>::iterator it = this->destinations.begin(); it != end; ++it) {
+    if (0 < (kinds & 0x1)) {
+      CNavi_Object* npc = (*it)->FindNpc(id, true);
+      if (npc != nullptr) {
+        return npc;
+      }
+    }
+    if (0 < (kinds & 0x10)) {
+      CNavi_Object* mob = (*it)->FindMob(id, true);
+      if (mob != nullptr) {
+        return mob;
+      }
+    }
+    if (0 < (kinds & 0x100)) {
+      CNavi_Link* link = (*it)->FindLink(id, true);
+      if (link != nullptr) {
+        return reinterpret_cast<CNavi_Object*>(link);
+      }
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00B88840
 // FUNCTION: fn_19377
 CNavi_Link* CNaviData::FindLink(unsigned int key, bool byId) {
@@ -234,6 +266,18 @@ __declspec(noinline) bool CNavi_Object::IsNamed(const char* name) const {
     return false;
   }
   return this->name == std::string(name);
+}
+
+// OFFSET: 0x00B8D1F0
+// FUNCTION: fn_51746
+bool CNaviInfo::HasName(const std::string& name) const {
+  return this->name == name;
+}
+
+// OFFSET: 0x00B8D230
+// FUNCTION: fn_51747
+bool CNaviInfo::IsSameMap(const CNaviInfo& other) const {
+  return this->name == other.name;
 }
 
 // OFFSET: 0x00B8D390

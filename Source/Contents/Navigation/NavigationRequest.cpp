@@ -277,6 +277,28 @@ CNavi_Link* CNaviInfo::FindLink(unsigned int key, bool byId) {
   return key >= this->links.size() ? nullptr : this->links[key];
 }
 
+// OFFSET: 0x00B8DFA0
+// FUNCTION: fn_51736
+CNavi_Link* CNaviInfo::FindLink(const CNavi_Link* link) {
+  for (CNavi_Link* candidate : this->links) {
+    if (candidate == link) {
+      return candidate;
+    }
+  }
+  return nullptr;
+}
+
+// OFFSET: 0x00B8DFD0
+// FUNCTION: fn_51737
+CNavi_Link* CNaviInfo::FindLinkAt(int cellX, int cellY) {
+  for (CNavi_Link* link : this->links) {
+    if (link->cell.first == cellX && link->cell.second == cellY) {
+      return link;
+    }
+  }
+  return nullptr;
+}
+
 // OFFSET: 0x00B8E640
 // FUNCTION: fn_19478
 CNavi_Object* CNaviInfo::FindNpc(unsigned int key, bool byId) {
@@ -289,6 +311,23 @@ CNavi_Object* CNaviInfo::FindNpc(unsigned int key, bool byId) {
   return key >= this->npcs.size() ? nullptr : this->npcs[key];
 }
 
+// OFFSET: 0x00B8E6A0
+// FUNCTION: fn_51738
+CNavi_Object* CNaviInfo::FindNpc(const CNavi_Object* npc) {
+  for (CNavi_Object* candidate : this->npcs) {
+    if (candidate == npc) {
+      return candidate;
+    }
+  }
+  return nullptr;
+}
+
+// OFFSET: 0x00B8E6D0
+// FUNCTION: fn_51739
+CNavi_Object* CNaviInfo::FindNpcByName(const char* name) {
+  return FindNaviObjectByName(name, this->npcs);
+}
+
 // OFFSET: 0x00B8E6F0
 // FUNCTION: fn_19479
 CNavi_Object* CNaviInfo::FindNpcAt(int cellX, int cellY) {
@@ -298,6 +337,18 @@ CNavi_Object* CNaviInfo::FindNpcAt(int cellX, int cellY) {
     }
   }
   return nullptr;
+}
+
+// OFFSET: 0x00B8E730
+// FUNCTION: fn_51740
+std::vector<CNavi_Object*>::iterator CNaviInfo::NpcsBegin() {
+  return this->npcs.begin();
+}
+
+// OFFSET: 0x00B8E740
+// FUNCTION: fn_51741
+std::vector<CNavi_Object*>::iterator CNaviInfo::NpcsEnd() {
+  return this->npcs.end();
 }
 
 // OFFSET: 0x00B8E750
@@ -333,6 +384,12 @@ bool NavigationTarget::operator>(const NavigationTarget& other) const {
   return std::strcmp(this->name.c_str(), other.name.c_str()) > 0;
 }
 
+// OFFSET: 0x00B8D870
+// FUNCTION: fn_51742
+bool NavigationTarget::operator<(const NavigationTarget& other) const {
+  return std::strcmp(this->name.c_str(), other.name.c_str()) < 0;
+}
+
 // OFFSET: 0x00B8DEA0
 // FUNCTION: fn_19459
 int CNaviInfo::GetType() const {
@@ -355,6 +412,23 @@ CNavi_Object* CNaviInfo::FindMob(unsigned int key, bool byId) {
     return nullptr;
   }
   return key >= this->mobs.size() ? nullptr : this->mobs[key];
+}
+
+// OFFSET: 0x00B8E3E0
+// FUNCTION: fn_51743
+CNavi_Object* CNaviInfo::FindMob(const CNavi_Object* mob) {
+  for (CNavi_Object* candidate : this->mobs) {
+    if (candidate == mob) {
+      return candidate;
+    }
+  }
+  return nullptr;
+}
+
+// OFFSET: 0x00B8E440
+// FUNCTION: fn_51744
+std::vector<CNavi_Object*>::iterator CNaviInfo::MobsEnd() {
+  return this->mobs.end();
 }
 
 // OFFSET: 0x00B8E450

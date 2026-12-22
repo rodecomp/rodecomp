@@ -67,6 +67,40 @@ void CNavigationManager::ClearData() {
   this->data.Clear();
 }
 
+// OFFSET: 0x00B97080
+// FUNCTION: fn_51748
+bool CNavigationManager::IsRouteView() const {
+  return this->viewMode == NAVIGATION_VIEW_ROUTE;
+}
+
+// OFFSET: 0x00B971E0
+// FUNCTION: fn_51749
+bool CNavigationManager::IsMapPreview() const {
+  return this->previewType == NAVIGATION_PREVIEW_MAP;
+}
+
+// OFFSET: 0x00B971F0
+// FUNCTION: fn_51750
+bool CNavigationManager::IsObjectPreview() const {
+  return this->previewType == NAVIGATION_PREVIEW_OBJECT;
+}
+
+// OFFSET: 0x00B97400
+// FUNCTION: fn_51751
+bool CNavigationManager::IsInsideArea(int left, int bottom, int right, int top, int x, int y) const {
+  return left < x && right > x && top < y && bottom > y;
+}
+
+// OFFSET: 0x00B97430
+// FUNCTION: fn_51752
+void CNavigationManager::MeasureLinks(int x, int y, const std::vector<CNavi_Link*>& links, std::vector<NaviLink>& out) const {
+  out.clear();
+  for (std::vector<CNavi_Link*>::const_iterator it = links.begin(), end = links.end(); it != end; ++it) {
+    const int cost = std::abs((*it)->GetCell().first - x) + std::abs((*it)->GetCell().second - y);
+    out.push_back(NaviLink{*it, cost});
+  }
+}
+
 // OFFSET: 0x00B97090
 // FUNCTION: fn_19596
 bool CNavigationManager::IsCurrentTarget(const char* name) const {
@@ -1128,6 +1162,33 @@ std::string CNavigationManager::StateMapName(int index, int* distance) {
   int stateType = current.type;
   *distance = stateType == NAVIGATION_TARGET_MOB ? static_cast<CNavi_Object*>(current.object)->GetFlag() : (stateType == NAVIGATION_TARGET_NPC ? 10000 : 0);
   return name;
+}
+
+// OFFSET: 0x00B96580
+// FUNCTION: fn_51753
+CNaviInfo* CNavigationManager::GetTargetMap(const NavigationTarget& target) const {
+  if (target.object == nullptr) {
+    return nullptr;
+  }
+
+  if (target.type == NAVIGATION_TARGET_CELL || target.type == NAVIGATION_TARGET_MAP) {
+    return static_cast<CNaviInfo*>(target.object);
+  }
+  if (target.type == NAVIGATION_TARGET_NPC || target.type == NAVIGATION_TARGET_MOB || target.type == NAVIGATION_TARGET_ROUTE_NODE) {
+    return static_cast<CNavi_Object*>(target.object)->GetInfo();
+  }
+
+  return nullptr;
+}
+
+// OFFSET: 0x00B965C0
+// FUNCTION: fn_51754
+int CNavigationManager::GetTargetFlag(const NavigationTarget& target) const {
+  if (target.type == NAVIGATION_TARGET_MOB) {
+    return static_cast<CNavi_Object*>(target.object)->GetFlag();
+  }
+
+  return target.type == NAVIGATION_TARGET_NPC ? 10000 : 0;
 }
 
 // OFFSET: 0x00B96520

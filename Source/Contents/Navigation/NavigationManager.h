@@ -277,9 +277,18 @@ public:
   virtual CNavi_Link* FindLinkAt(std::pair<int, int> target);
   virtual CNavi_Link* FindLinkTo(int x, int y);
 
+  CNavi_Object& operator=(const CNavi_Object& other);
+
   bool HasId(const unsigned int& id) const;
+  bool HasCell(const std::pair<int, int>& cell) const;
+  bool IsSameObject(const CNavi_Object& other) const;
   bool IsNamed(const char* name) const;
   bool IsNamed2(const char* name) const;
+  bool NameContains(const std::string& text) const;
+  bool NameContains(const char* text) const;
+  bool operator<(const CNavi_Object& other) const;
+  bool IsFollowedBy(const CNavi_Object& other) const;
+  bool SetCell(int x, int y);
   std::vector<NaviLink> CopyLinks() const;
 };
 
@@ -297,6 +306,15 @@ public:
   /* 0088 */ int depth;
   /* 008C */ std::vector<NaviLink> linkedLinks;
 
+  CNavi_Link& operator=(const CNavi_Link& other);
+
+  bool HasCell(const std::pair<int, int>& cell) const;
+  bool IsSameLink(const CNavi_Link& other) const;
+  bool NameContains(const std::string& text) const;
+  bool NameContains(const char* text) const;
+  bool operator<(const CNavi_Link& other) const;
+  bool IsFollowedBy(const CNavi_Link& other) const;
+  NaviLink GetLinkedLink(int index) const;
   CNaviInfo* GetLinkedInfo() const;
   const char* GetLinkedName() const;
   std::pair<int, int> GetLinkedCell() const;
@@ -381,7 +399,13 @@ public:
 
   void ClearObjects();
 
+  bool HasName(const std::string& name) const;
+  bool IsSameMap(const CNaviInfo& other) const;
   bool HasName(const char* name) const;
+  bool NameContains(const std::string& text) const;
+  bool NameContains(const char* text) const;
+  bool operator<(const CNaviInfo& other) const;
+  bool operator>(const CNaviInfo& other) const;
   bool AddNpc(CNavi_Object* npc);
   bool AddMob(CNavi_Object* mob);
   bool AddLink(CNavi_Link* link);
@@ -396,8 +420,14 @@ public:
   int GetIndex() const;
   int GetCellX() const;
   CNavi_Link* FindLink(unsigned int key, bool byId);
+  CNavi_Link* FindLink(const CNavi_Link* link);
+  CNavi_Link* FindLinkAt(int cellX, int cellY);
   CNavi_Object* FindNpc(unsigned int key, bool byId);
+  CNavi_Object* FindNpc(const CNavi_Object* npc);
+  CNavi_Object* FindNpcByName(const char* name);
   CNavi_Object* FindNpcAt(int cellX, int cellY);
+  std::vector<CNavi_Object*>::iterator NpcsBegin();
+  std::vector<CNavi_Object*>::iterator NpcsEnd();
   CNavi_Object* FindMobByName(const char* name);
   CNavi_Object* FindMobByTitle(std::string title);
   std::vector<CNavi_Object*>* Npcs();
@@ -408,7 +438,12 @@ public:
   int GetType() const;
   std::vector<CNavi_Link*>* Links();
   CNavi_Object* FindMob(unsigned int key, bool byId);
+  CNavi_Object* FindMob(const CNavi_Object* mob);
+  std::vector<CNavi_Object*>::iterator MobsEnd();
   std::vector<CNavi_Object*>* Mobs();
+  void SortLinks();
+  void SortMobs();
+  void SortNpcs();
   CNavi_Object* FindMobByIndex(int index);
   bool IsSearchable(const char* name) const;
   void CollectTargets(int type, std::vector<NavigationTarget>& out);
@@ -473,6 +508,7 @@ struct NavigationTarget {
   ~NavigationTarget();
 
   bool operator>(const NavigationTarget& other) const;
+  bool operator<(const NavigationTarget& other) const;
 
   /* 0000 */ int type;
   /* 0004 */ void* object;
@@ -506,6 +542,7 @@ public:
   __declspec(noinline) bool AddObject(CNavi_Link* link);
   CNavi_Link* FindLinkByName(const char* name);
   CNavi_Link* FindLink(unsigned int key, bool byId);
+  CNavi_Object* FindObject(int id, unsigned short kinds);
   bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side);
   bool SelectFinalEntry(int index, int* best, bool direct);
   int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
@@ -542,6 +579,13 @@ public:
   void ClearData();
   bool IsCurrentTarget(const char* name) const;
   int GetCurrentTargetType() const;
+  bool IsRouteView() const;
+  bool IsMapPreview() const;
+  bool IsObjectPreview() const;
+  bool IsInsideArea(int left, int bottom, int right, int top, int x, int y) const;
+  void MeasureLinks(int x, int y, const std::vector<CNavi_Link*>& links, std::vector<NaviLink>& out) const;
+  CNaviInfo* GetTargetMap(const NavigationTarget& target) const;
+  int GetTargetFlag(const NavigationTarget& target) const;
   int SaveCurrentTarget();
   CNaviInfo* FindObject(const char* name) const;
   std::pair<int, int> GetMapCell(const char* name) const;

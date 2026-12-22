@@ -1,15 +1,155 @@
 #include "Contents/Navigation/NavigationManager.h"
 
+#include <algorithm>
+#include <cstring>
+
 // OFFSET: 0x00B8CF70
 // FUNCTION: fn_19432
 bool CNavi_Object::HasId(const unsigned int& id) const {
   return static_cast<unsigned int>(this->id) == id;
 }
 
+// OFFSET: 0x00B8CE40
+// FUNCTION: fn_51708
+CNavi_Link& CNavi_Link::operator=(const CNavi_Link& other) {
+  this->type = other.type;
+  this->index = other.index;
+  this->name = other.name;
+  this->title = other.title;
+  this->cell = other.cell;
+  this->linkedInfo = other.linkedInfo;
+  this->linkedCell = other.linkedCell;
+  this->links = other.links;
+  this->linkedLinks = other.linkedLinks;
+  return *this;
+}
+
+// OFFSET: 0x00B8CF00
+// FUNCTION: fn_51709
+CNavi_Object& CNavi_Object::operator=(const CNavi_Object& other) {
+  this->type = other.type;
+  this->index = other.index;
+  this->name = other.name;
+  this->cell = other.cell;
+  this->info = other.info;
+  this->links = other.links;
+  return *this;
+}
+
+// OFFSET: 0x00B8CF90
+// FUNCTION: fn_51710
+bool CNavi_Link::HasCell(const std::pair<int, int>& cell) const {
+  return this->cell == cell;
+}
+
+// OFFSET: 0x00B8CFC0
+// FUNCTION: fn_51712
+bool CNavi_Link::IsSameLink(const CNavi_Link& other) const {
+  if (this->cell != other.cell || this->linkedCell != other.linkedCell) {
+    return false;
+  }
+  if (this->info == nullptr || std::strcmp(this->info->name.c_str(), other.info->name.c_str()) != 0) {
+    return false;
+  }
+  if (this->linkedInfo == nullptr) {
+    return false;
+  }
+
+  return std::strcmp(this->linkedInfo->name.c_str(), other.linkedInfo->name.c_str()) == 0;
+}
+
 // OFFSET: 0x00B8D270
 // FUNCTION: fn_19434
 bool CNaviInfo::HasName(const char* name) const {
   return std::strcmp(this->name.c_str(), name) == 0;
+}
+
+// OFFSET: 0x00B8D2E0
+// FUNCTION: fn_51713
+bool CNavi_Object::HasCell(const std::pair<int, int>& cell) const {
+  return this->cell == cell;
+}
+
+// OFFSET: 0x00B8D310
+// FUNCTION: fn_51715
+bool CNavi_Object::IsSameObject(const CNavi_Object& other) const {
+  if (this->cell != other.cell || this->info == nullptr) {
+    return false;
+  }
+
+  return std::strcmp(this->info->name.c_str(), other.info->name.c_str()) == 0;
+}
+
+// OFFSET: 0x00B8D4B0
+// FUNCTION: fn_51716
+bool CNavi_Link::NameContains(const std::string& text) const {
+  return std::strstr(this->name.c_str(), text.c_str()) != nullptr;
+}
+
+// OFFSET: 0x00B8D4E0
+// FUNCTION: fn_51718
+bool CNavi_Link::NameContains(const char* text) const {
+  return std::strstr(this->name.c_str(), text) != nullptr;
+}
+
+// OFFSET: 0x00B8D510
+// FUNCTION: fn_51719
+bool CNaviInfo::NameContains(const std::string& text) const {
+  return std::strstr(this->name.c_str(), text.c_str()) != nullptr;
+}
+
+// OFFSET: 0x00B8D540
+// FUNCTION: fn_51720
+bool CNaviInfo::NameContains(const char* text) const {
+  return std::strstr(this->name.c_str(), text) != nullptr;
+}
+
+// OFFSET: 0x00B8D570
+// FUNCTION: fn_51722
+bool CNavi_Object::NameContains(const std::string& text) const {
+  return std::strstr(this->name.c_str(), text.c_str()) != nullptr;
+}
+
+// OFFSET: 0x00B8D5A0
+// FUNCTION: fn_51723
+bool CNavi_Object::NameContains(const char* text) const {
+  return std::strstr(this->name.c_str(), text) != nullptr;
+}
+
+// OFFSET: 0x00B8D5D0
+// FUNCTION: fn_51725
+bool CNavi_Link::operator<(const CNavi_Link& other) const {
+  return std::strcmp(this->name.c_str(), other.name.c_str()) < 0;
+}
+
+// OFFSET: 0x00B8D630
+// FUNCTION: fn_51726
+bool CNaviInfo::operator<(const CNaviInfo& other) const {
+  return std::strcmp(this->name.c_str(), other.name.c_str()) < 0;
+}
+
+// OFFSET: 0x00B8D690
+// FUNCTION: fn_51727
+bool CNavi_Object::operator<(const CNavi_Object& other) const {
+  return std::strcmp(this->name.c_str(), other.name.c_str()) < 0;
+}
+
+// OFFSET: 0x00B8D750
+// FUNCTION: fn_51728
+bool CNavi_Link::IsFollowedBy(const CNavi_Link& other) const {
+  return std::strcmp(other.name.c_str(), this->name.c_str()) > 0;
+}
+
+// OFFSET: 0x00B8D7B0
+// FUNCTION: fn_51729
+bool CNaviInfo::operator>(const CNaviInfo& other) const {
+  return std::strcmp(other.name.c_str(), this->name.c_str()) < 0;
+}
+
+// OFFSET: 0x00B8D810
+// FUNCTION: fn_51730
+bool CNavi_Object::IsFollowedBy(const CNavi_Object& other) const {
+  return std::strcmp(other.name.c_str(), this->name.c_str()) > 0;
 }
 
 // OFFSET: 0x00B8E5F0
@@ -52,6 +192,16 @@ int CNavi_Link::GetId() const {
 // FUNCTION: fn_19460
 int CNavi_Link::GetDepth() const {
   return this->depth;
+}
+
+// OFFSET: 0x00B8DEC0
+// FUNCTION: fn_51731
+NaviLink CNavi_Link::GetLinkedLink(int index) const {
+  if (index < 0 || this->linkedLinks.size() <= static_cast<unsigned int>(index)) {
+    return NaviLink{nullptr, 0};
+  }
+
+  return this->linkedLinks[index];
 }
 
 // OFFSET: 0x00B8E8F0
@@ -282,6 +432,18 @@ std::pair<int, int> CNavi_Link::GetLinkedCell() const {
   return this->linkedCell;
 }
 
+// OFFSET: 0x00B90430
+// FUNCTION: fn_51732
+bool CNavi_Object::SetCell(int x, int y) {
+  if (x < 0 || y < 0) {
+    return false;
+  }
+
+  this->cell.first = x;
+  this->cell.second = y;
+  return true;
+}
+
 // OFFSET: 0x00B90470
 // FUNCTION: fn_19510
 void CNavi_Link::SetType(int type) {
@@ -354,4 +516,22 @@ int CNavi_Link::LinkCount() const {
 // FUNCTION: fn_19519
 int CNavi_Object::LinkCount() const {
   return static_cast<int>(this->links.size());
+}
+
+// OFFSET: 0x00B90540
+// FUNCTION: fn_51733
+void CNaviInfo::SortLinks() {
+  std::sort(this->links.begin(), this->links.end());
+}
+
+// OFFSET: 0x00B90570
+// FUNCTION: fn_51734
+void CNaviInfo::SortMobs() {
+  std::sort(this->mobs.begin(), this->mobs.end());
+}
+
+// OFFSET: 0x00B905A0
+// FUNCTION: fn_51735
+void CNaviInfo::SortNpcs() {
+  std::sort(this->npcs.begin(), this->npcs.end());
 }
