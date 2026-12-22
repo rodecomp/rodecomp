@@ -53,6 +53,12 @@ UIBitmapButton::~UIBitmapButton() = default;
 // FUNCTION: fn_10698
 UISpriteButton::~UISpriteButton() = default;
 
+// OFFSET: 0x00851C10
+// FUNCTION: fn_10697
+UISpriteButton2::~UISpriteButton2() {
+  this->m_target = nullptr;
+}
+
 // OFFSET: 0x00851A80
 // FUNCTION: fn_45650
 UINoneVisibleButton::~UINoneVisibleButton() = default;

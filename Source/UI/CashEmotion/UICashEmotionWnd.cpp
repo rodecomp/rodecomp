@@ -2700,12 +2700,6 @@ UISpriteButton::UISpriteButton() : UIButton() {
   this->spriteMode = 1;
 }
 
-// OFFSET: 0x00851C10
-// FUNCTION: fn_10697
-UISpriteButton2::~UISpriteButton2() {
-  this->m_target = nullptr;
-}
-
 // OFFSET: 0x0085CF90
 // FUNCTION: fn_10810
 void UIHeadsprButton::Paint() {
