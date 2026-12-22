@@ -3863,8 +3863,8 @@ void CGameMode::ReceiveGraffitiSkillEntry(const unsigned char* data) {
     this->SpawnGroundSkill(packet->aid, packet->creatorId, packet->skillId, packet->x, packet->y, packet->job, packet->visible, packet->level, packet->range);
     return;
   }
-  const int textLength = packet->length - offsetof(PACKET_ZC_SKILL_ENTRY5, text);
-  if (textLength > 0) {
+  const std::size_t textLength = packet->length - offsetof(PACKET_ZC_SKILL_ENTRY5, text);
+  if (static_cast<int>(textLength) > 0) {
     CGraffiSkill* skill = new CGraffiSkill;
     skill->SendMsg(nullptr, AM_SETMASTERGID, packet->aid, 0, 0, 0, 0, 0);
     const int address = reinterpret_cast<int>(packet->text);
