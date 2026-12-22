@@ -669,7 +669,7 @@ void UISeekPartyListWnd::InitRegionFilter() {
 
         SeekPartyMapEntry entry;
         entry.name = info.name;
-        entry.color = (static_cast<unsigned char>(info.blue) << 16) | (static_cast<unsigned char>(info.green) << 8) | static_cast<unsigned char>(info.red);
+        entry.color = RGB(info.red, info.green, info.blue);
         maps.push_back(SeekPartyMapEntry(entry));
       }
     }

@@ -2088,7 +2088,7 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
         rgb.blue = static_cast<unsigned char>(g_hexDigits[glyphStart[5]] * 16 + g_hexDigits[glyphStart[6]]);
         rgb.green = static_cast<unsigned char>(g_hexDigits[glyphStart[3]] * 16 + g_hexDigits[glyphStart[4]]);
         rgb.red = static_cast<unsigned char>(g_hexDigits[glyphStart[1]] * 16 + g_hexDigits[glyphStart[2]]);
-        const unsigned int color = (((rgb.blue << 8) | rgb.green) << 8) | rgb.red;
+        const unsigned int color = RGB(rgb.red, rgb.green, rgb.blue);
 
         if (color != 0) {
           extent = (extent - this->TextWidth("^000000", 7, 0, 12, 0, 0));

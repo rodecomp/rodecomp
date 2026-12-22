@@ -1227,7 +1227,7 @@ void CCreateLineInfo::ApplyFont(std::string tag) {
       const unsigned char red = static_cast<unsigned char>(color >> 16);
       const unsigned char green = static_cast<unsigned char>(color >> 8);
       const unsigned char blue = static_cast<unsigned char>(color);
-      this->m_color = (((blue << 8) | green) << 8) | red;
+      this->m_color = RGB(red, green, blue);
     }
   }
 

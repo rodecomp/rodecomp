@@ -60,9 +60,7 @@ void UITagListBox::Paint() {
       this->parent->Invalidate();
     }
   } else {
-    this->ClearSurface(
-      (this->backgroundRed & 255) | ((this->backgroundGreen & 255) << 8) | ((this->backgroundBlue & 255) << 16)
-    );
+    this->ClearSurface(RGB(this->backgroundRed, this->backgroundGreen, this->backgroundBlue));
   }
 
   const int first = this->topLine;

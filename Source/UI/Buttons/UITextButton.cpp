@@ -1963,7 +1963,7 @@ void UIListBoxNavi::Paint() {
       this->parent->Invalidate();
     }
   } else {
-    this->ClearSurface((this->backgroundRed & 255) | ((this->backgroundGreen & 255) << 8) | ((this->backgroundBlue & 255) << 16));
+    this->ClearSurface(RGB(this->backgroundRed, this->backgroundGreen, this->backgroundBlue));
   }
 
   const int first = this->topLine;
@@ -2315,7 +2315,7 @@ void UIChatHisBox::OnCreate(int width, int height) {
 // OFFSET: 0x0088C530
 // FUNCTION: fn_11371
 void UIMemberListBox::Paint() {
-  this->ClearSurface((this->backgroundRed & 255) | ((this->backgroundGreen & 255) << 8) | ((this->backgroundBlue & 255) << 16));
+  this->ClearSurface(RGB(this->backgroundRed, this->backgroundGreen, this->backgroundBlue));
 
   const int first = this->topLine;
   const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), this->lines.size());

@@ -431,7 +431,7 @@ void UISeekPartyMBWnd::LoadRegionMaps() {
         }
         SeekPartyMapEntry option;
         option.name = mapInfo.name;
-        option.color = (static_cast<unsigned char>(mapInfo.blue) << 16) | (static_cast<unsigned char>(mapInfo.green) << 8) | static_cast<unsigned char>(mapInfo.red);
+        option.color = RGB(mapInfo.red, mapInfo.green, mapInfo.blue);
         maps.push_back(SeekPartyMapEntry(option));
       }
     }
