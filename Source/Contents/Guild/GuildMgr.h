@@ -56,7 +56,7 @@ public:
   /* 0010 */ CGuildEmblemReqBundle* m_reqBundle;
   /* 0014 */ std::set<std::string> m_invalidEmblems;
   /* 001C */ ReceivedEmblem m_receivedEmblem;
-  /* 0030 */ int m_timeout;
+  /* 0030 */ std::uint32_t m_maxEmblemSize;
 };
 
 extern CGuildMgr* g_guildMgr;
@@ -71,7 +71,7 @@ static_assert(offsetof(CGuildMgr, m_reqBundle) == 0x10);
 static_assert(offsetof(CGuildMgr, m_invalidEmblems) == 0x14);
 static_assert(offsetof(CGuildMgr, m_receivedEmblem) == 0x1C);
 static_assert(offsetof(CGuildMgr, m_receivedEmblem) + offsetof(CGuildMgr::ReceivedEmblem, data) == 0x24);
-static_assert(offsetof(CGuildMgr, m_timeout) == 0x30);
+static_assert(offsetof(CGuildMgr, m_maxEmblemSize) == 0x30);
 #endif
 
 #endif

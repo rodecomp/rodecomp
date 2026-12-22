@@ -8,7 +8,7 @@ CGuildMgr* g_guildMgr = nullptr;
 
 // OFFSET: 0x0065D760
 // FUNCTION: fn_46445
-CGuildMgr::CGuildMgr() : m_reqBundle(nullptr), m_timeout(0xC800) {
+CGuildMgr::CGuildMgr() : m_reqBundle(nullptr), m_maxEmblemSize(0xC800) {
   this->m_initialized = false;
   this->m_reqBundle = new (std::nothrow) CGuildEmblemReqBundle();
   if (this->m_reqBundle) {
