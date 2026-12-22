@@ -1784,7 +1784,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   this->background->Move(0, 0);
   {
     // GLOBAL: gl_25281
-    this->background->SetImage(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enchantUI.bmp", 0x33133B977BCD03CDULL));
+    this->background->SetImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enchantUI.bmp", 0x33133B977BCD03CDULL)));
   }
   this->AddChild(this->background);
 
@@ -1795,7 +1795,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
     // GLOBAL: gl_25284
     // GLOBAL: gl_25283
     // GLOBAL: gl_25282
-    this->titleBar->SetImages(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x2FEB8739E5975BD1ULL), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x6BA1C1132F033B75ULL), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0xA12DAB392545D72FULL));
+    this->titleBar->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x2FEB8739E5975BD1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x6BA1C1132F033B75ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0xA12DAB392545D72FULL)));
   }
   this->AddChild(this->titleBar);
 
@@ -1807,7 +1807,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   title->SetAlign(0, 6);
   {
     // GLOBAL: gl_25285
-    title->SetFont(OBFUSCATE_TEXT("Gulim", 0x234977DDB54BC71DULL));
+    title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x234977DDB54BC71DULL)));
   }
   title->SetFontHeight(12);
   title->SetBold(0);
@@ -1831,7 +1831,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
     // GLOBAL: gl_25288
     // GLOBAL: gl_25287
     // GLOBAL: gl_25286
-    closeButton->SetImages(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xEF6D1D893F2B2DC5ULL), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x39A39F87DD5F535BULL), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x6FE153231D879777ULL), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xA597A7E7492B39D5ULL));
+    closeButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xEF6D1D893F2B2DC5ULL)), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x39A39F87DD5F535BULL), OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x6FE153231D879777ULL), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xA597A7E7492B39D5ULL)));
   }
   this->titleBar->SetSecondButton(closeButton);
 
@@ -1848,7 +1848,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
     // GLOBAL: gl_25292
     // GLOBAL: gl_25291
     // GLOBAL: gl_25290
-    this->targetList->SetImages(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0xFFABE3D5D1BBEF73ULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_press.bmp", 0x0399459DAF454F0FULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_over.bmp", 0xD5A78DB38D8DAFABULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0x8783C33941E15117ULL));
+    this->targetList->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0xFFABE3D5D1BBEF73ULL)), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_press.bmp", 0x0399459DAF454F0FULL), OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear_over.bmp", 0xD5A78DB38D8DAFABULL), std::string(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\bg_enc_gear.bmp", 0x8783C33941E15117ULL)));
   }
   {
     auto* const list = this->targetList;
