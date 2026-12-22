@@ -19,6 +19,8 @@ public:
   }
   virtual ~CConfigMgr();
 
+  bool InitializeTimer();
+
   static bool Create();
   static void Update();
   static void Destroy();
@@ -30,6 +32,8 @@ public:
 };
 
 extern CConfigMgr* g_configMgr;
+
+BOOL ReadPerformanceCounter(LARGE_INTEGER* counter);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CConfigMgr) == 0x20);
