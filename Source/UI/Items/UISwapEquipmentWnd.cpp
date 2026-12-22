@@ -321,14 +321,44 @@ void UISwapEquipmentWnd::SetSlotValue(int index, int value) {
   }
 }
 
-// INLINED
-static __forceinline int SwapEquipmentSlotAt(int x, int y, int width, int height) {
+// OFFSET: 0x008318D0
+// FUNCTION: fn_51440
+void UISwapEquipmentWnd::SetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop) {
+  const int job = g_session.m_job;
+  const int sex = g_session.GetCurrentSex();
+  const int robe = this->weaponView;
+
+  if (g_session.IsDoramJob(g_session.GetDisplayJob()) != true && robe > 0) {
+    int layer = 2;
+    if (g_session.IsTopLayerRobe(-1)) {
+      layer = 7;
+    }
+    *robeOnTop = g_session.IsRobeDrawOnTop(0, 0, false);
+    actNames[layer] = actNames[0] = g_session.GetRobeActName(job, job, sex, robe, 0, g_session.m_bodyCostume);
+    sprNames[layer] = sprNames[0] = g_session.GetRobeSprName(job, job, sex, robe, 0, g_session.m_bodyCostume);
+  }
+
+  actNames[1] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(job, sex, g_session.m_bodyCostume, 0));
+  sprNames[1] = static_cast<const std::string&>(g_session.GetBodySprName(job, sex, g_session.m_bodyCostume, 0));
+  actNames[3] = static_cast<const std::string&>(g_session.GetHeadActName(job, sex, &g_session.m_head));
+  sprNames[3] = static_cast<const std::string&>(g_session.GetHeadSprName(job, sex, &g_session.m_head));
+  actNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->bottomAccessory));
+  sprNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->bottomAccessory));
+  actNames[5] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->midAccessory));
+  sprNames[5] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->midAccessory));
+  actNames[6] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->topAccessory));
+  sprNames[6] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->topAccessory));
+}
+
+// OFFSET: 0x00830340
+// FUNCTION: fn_51439
+int UISwapEquipmentWnd::SlotAtPoint(int x, int y) {
   int slot = -1;
-  if (y > height || y < 22 || y > 151) {
+  if (y > this->geometry.height || y < 22 || y > 151) {
     return -1;
   }
 
-  if ((x >= 6 && x < 106) || (x >= 170 && x < width - 6)) {
+  if ((x >= 6 && x < 106) || (x >= 170 && x < this->geometry.width - 6)) {
     slot = (y - 22) / 26;
     if (x >= 170) {
       if (slot == 0) {
@@ -363,7 +393,7 @@ static __forceinline int SwapEquipmentSlotAt(int x, int y, int width, int height
 // OFFSET: 0x00830400
 // FUNCTION: fn_10392
 ITEM_INFO UISwapEquipmentWnd::ItemAtPoint(int x, int y) {
-  const int slot = SwapEquipmentSlotAt(x, y, this->geometry.width, this->geometry.height);
+  const int slot = this->SlotAtPoint(x, y);
   return this->GetSlotItem(slot);
 }
 
