@@ -40,12 +40,14 @@ private:
   /* 0008 */ std::vector<UCHAR> m_keyObject;
 
 public:
+  ~RC4();
   bool Initialize(std::span<UCHAR> secret);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(std::vector<UCHAR>) == 12);
 static_assert(sizeof(AES) == 36);
+static_assert(sizeof(RC4) == 20);
 #endif
 
 #endif

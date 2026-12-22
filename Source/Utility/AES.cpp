@@ -2,6 +2,19 @@
 
 #include <cstring>
 
+// OFFSET: 0x0061AD80
+// FUNCTION: fn_51957
+RC4::~RC4() {
+  if (m_key != nullptr) {
+    BCryptDestroyKey(m_key);
+    m_key = nullptr;
+  }
+  if (m_algorithm != nullptr) {
+    BCryptCloseAlgorithmProvider(m_algorithm, 0);
+    m_algorithm = nullptr;
+  }
+}
+
 // OFFSET: 0x0061AE00
 // FUNCTION: fn_04417
 AES::~AES() {
