@@ -63,6 +63,15 @@ float GroundGeometry::WaterLevel(int column, int row) const {
   return 0.0f;
 }
 
+// OFFSET: 0x00AC1410
+// FUNCTION: fn_52073
+CTexture* GroundBase::WaterTexture() {
+  if (!this->waterTexture) {
+    this->UpdateWater();
+  }
+  return this->waterTexture;
+}
+
 // OFFSET: 0x00AC1430
 // FUNCTION: fn_17581
 void GroundGeometry::UpdateWater() {

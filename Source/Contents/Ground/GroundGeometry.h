@@ -84,6 +84,7 @@ public:
   virtual void UpdateWater();
 
   void SpatialCell(float x, float z, int& column, int& row) const;
+  CTexture* WaterTexture();
   void SetWater(float level, int type, int animation, int pitch, int phase, float height);
 
   /* 0004 */ class C3dAttr* terrain;
