@@ -36,7 +36,7 @@ void CUISubTab::OnCreate(int width, int height) {
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
   this->labelText->SetAlign(6, 6);
-  this->labelText->SetFont(OBFUSCATE_SOURCE_TEXT_NAMED("Gulim", 0xB127A19D775BF751ULL, fontName));
+  this->labelText->SetFont(OBFUSCATE_KEY_TEXT_NAMED("Gulim", 0xB127A19D775BF751ULL, fontName));
   this->labelText->SetFontHeight(12);
   this->labelText->SetBold(1);
   this->labelText->SetColor(0x5F3C2C);
@@ -47,7 +47,7 @@ void CUISubTab::OnCreate(int width, int height) {
   this->stampImage = new CUIStaticImage();
   this->stampImage->SetSize(40, 26);
   this->stampImage->Move(58, 0);
-  this->stampImage->SetImage(OBFUSCATE_TEXT_NAMED("유저인터페이스\\AdventureGuide\\stamp_completed_sub.bmp", 0x0F61499B4973EB5DULL, stampName));
+  this->stampImage->SetImage(OBFUSCATE_KEY_TEXT_NAMED("유저인터페이스\\AdventureGuide\\stamp_completed_sub.bmp", 0x0F61499B4973EB5DULL, stampName));
   this->AddChild(this->stampImage);
 }
 
@@ -62,7 +62,7 @@ void CUITab::OnCreate(int width, int height) {
   this->labelText->SetAlign(6, 6);
   {
     CUIStaticText* text = this->labelText;
-    text->SetFont(OBFUSCATE_BYTES_TEXT("Gulim", 0x91493751EF33B5FDULL));
+    text->SetFont(OBFUSCATE_KEY_TEXT("Gulim", 0x91493751EF33B5FDULL));
   }
   this->labelText->SetFontHeight(12);
   this->labelText->SetBold(1);
@@ -81,7 +81,7 @@ void CUITabInfo::OnCreate(int width, int height) {
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
   this->titleText->SetAlign(0, 6);
-  this->titleText->SetFont(OBFUSCATE_TEXT_NAMED("Gulim", 0xCD8F077123FB7D6FULL, fontName));
+  this->titleText->SetFont(OBFUSCATE_KEY_TEXT_NAMED("Gulim", 0xCD8F077123FB7D6FULL, fontName));
   this->titleText->SetFontHeight(12);
   this->titleText->SetBold(1);
   this->titleText->SetColor(0x815A48);
@@ -95,7 +95,7 @@ void CUITabInfo::OnCreate(int width, int height) {
   this->descriptionText->SetText("");
   this->descriptionText->SetFitText(1);
   this->descriptionText->SetAlign(0, 6);
-  this->descriptionText->SetFont(OBFUSCATE_TEXT_NAMED("Gulim", 0x9949BFD527532943ULL, fontName));
+  this->descriptionText->SetFont(OBFUSCATE_KEY_TEXT_NAMED("Gulim", 0x9949BFD527532943ULL, fontName));
   this->descriptionText->SetFontHeight(12);
   this->descriptionText->SetBold(0);
   this->descriptionText->SetColor(0x2A435D);
