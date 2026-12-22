@@ -362,6 +362,10 @@ UIExchangeWnd::UIExchangeWnd()
   this->m_moneyText = "";
 }
 
+// OFFSET: 0x008CAB40
+// FUNCTION: fn_51205
+UIExchangeWnd::~UIExchangeWnd() = default;
+
 // OFFSET: 0x008CAC40
 // FUNCTION: fn_11997
 UIItemCollectionWnd::~UIItemCollectionWnd() {
@@ -7861,6 +7865,10 @@ UISkillDescribeWnd::UISkillDescribeWnd()
     : UIFrameWnd(0), m_text(nullptr) {
 }
 
+// OFFSET: 0x008CB970
+// FUNCTION: fn_51201
+UISkillDescribeWnd::~UISkillDescribeWnd() = default;
+
 // OFFSET: 0x008C9430
 // FUNCTION: fn_11981
 UITipboxWnd::UITipboxWnd()
@@ -10230,6 +10238,10 @@ UIItemCompositionWnd::UIItemCompositionWnd()
     : UIItemIdentifyWnd(), m_compositionPlacement(nullptr) {
 }
 
+// OFFSET: 0x008CAD70
+// FUNCTION: fn_51202
+UIItemCompositionWnd::~UIItemCompositionWnd() = default;
+
 // OFFSET: 0x008C90E0
 // FUNCTION: fn_11976
 UISpellListWnd::UISpellListWnd() : UIItemIdentifyWnd() {
@@ -10297,6 +10309,10 @@ int UIPetEggListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 UIMakingArrowListWnd::UIMakingArrowListWnd()
     : UIItemIdentifyWnd() {
 }
+
+// OFFSET: 0x008CB090
+// FUNCTION: fn_51203
+UIMakingArrowListWnd::~UIMakingArrowListWnd() = default;
 
 // OFFSET: 0x008D4320
 // FUNCTION: fn_12107
@@ -10383,6 +10399,10 @@ void UILoadingWnd::OnCreate(int, int) {
 UIPetEggListWnd::UIPetEggListWnd()
     : UIItemIdentifyWnd() {
 }
+
+// OFFSET: 0x008CB650
+// FUNCTION: fn_51204
+UIPetEggListWnd::~UIPetEggListWnd() = default;
 
 // OFFSET: 0x008D1E80
 // FUNCTION: fn_12096
