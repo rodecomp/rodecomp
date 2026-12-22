@@ -1818,3 +1818,19 @@ CMsgEffect* CGameMode::SpawnMsgEffect(int effectId, const vector3d* position, st
 
   return effect;
 }
+
+// OFFSET: 0x00AC7430
+// FUNCTION: fn_52078
+void CWorld::AddModel(C3dActor* model) {
+  this->models.push_back(model);
+  InterlockedIncrement(&this->pending);
+}
+
+// OFFSET: 0x00ACC490
+// FUNCTION: fn_52086
+void CWorld::WorldCellCenter(const float& x, const float& z, float& centerX, float& centerZ) const {
+  int column = 0;
+  int row = 0;
+  g_modeMgr.GetGameMode()->WorldCell(x + g_depthAverageHalf, z + g_depthAverageHalf, column, row);
+  g_modeMgr.GetGameMode()->CellCenter(column, row, centerX, centerZ);
+}
