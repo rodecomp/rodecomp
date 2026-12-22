@@ -7701,6 +7701,10 @@ UINotifyLevelUpWnd::UINotifyLevelUpWnd()
 // FUNCTION: fn_48434
 UINotifyLevelUpWnd::~UINotifyLevelUpWnd() = default;
 
+// OFFSET: 0x00A8A110
+// FUNCTION: fn_51352
+UINotifyJobLevelUpWnd::~UINotifyJobLevelUpWnd() = default;
+
 // OFFSET: 0x008C87D0
 // FUNCTION: fn_11960
 UINotifyQuestWnd::UINotifyQuestWnd()
