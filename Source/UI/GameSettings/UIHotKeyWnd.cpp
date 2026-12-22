@@ -416,15 +416,12 @@ void UIHotKeyWnd::Paint() {
       const int textX = (keyColumnWidth - textWidth) / 2;
       const int column = visibleRow / this->m_rowsPerPage;
       const int rowY = this->m_rowHeight * (visibleRow % this->m_rowsPerPage) + this->m_verticalMargin + this->m_tabHeight + this->m_titleHeight;
-      const int halfWidth = this->geometry.width / 2;
-
-      const int backgroundX = column ? this->geometry.width - keyColumnWidth - this->m_horizontalMargin
-                                     : halfWidth - keyColumnWidth;
-      const int keyX = column ? halfWidth : this->m_horizontalMargin;
+      const int backgroundX = column == 0 ? this->geometry.width / 2 - keyColumnWidth : this->geometry.width - keyColumnWidth - this->m_horizontalMargin;
+      const int keyX = column == 0 ? this->m_horizontalMargin : this->geometry.width / 2;
 
       const std::uint32_t color = this->m_tab != HOTKEY_TAB_SKILL_BAR_1 ? (this->m_tab != HOTKEY_TAB_SKILL_BAR_2 ? 0xDFFFFE : 0xEFD6FF) : 0xFFEFD6;
 
-      this->FillRegion(backgroundX, rowY, this->m_keyColumnWidth, this->m_rowHeight - 1, color);
+      this->FillRegion(backgroundX, rowY, keyColumnWidth, this->m_rowHeight - 1, color);
 
       if (visibleRow == this->m_selectedRow) {
         this->FillRegion(keyX + 1, rowY, this->geometry.width / 2 - this->m_horizontalMargin - 1, 19, 0xE1E1FF);
