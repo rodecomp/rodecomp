@@ -7590,6 +7590,20 @@ ITEM_INFO UIItemIdentifyWnd::GetSelectedItem(int* found) {
   return this->GetItem(this->m_selected, found);
 }
 
+// OFFSET: 0x008D7420
+// FUNCTION: fn_52336
+bool UIItemIdentifyWnd::GetItemIndices(std::uint16_t* indices) {
+  if (indices == nullptr) {
+    return false;
+  }
+
+  std::list<ITEM_INFO>::iterator end = this->m_items.end();
+  for (std::list<ITEM_INFO>::iterator item = this->m_items.begin(); item != end; ++item) {
+    *indices++ = static_cast<std::uint16_t>(item->itemIndex);
+  }
+  return true;
+}
+
 // OFFSET: 0x0090A0E0
 // FUNCTION: fn_12413
 void UIWhisperWnd::StoreInfo() {

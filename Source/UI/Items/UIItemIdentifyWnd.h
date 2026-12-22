@@ -39,6 +39,7 @@ public:
   int ItemAt(int x, int y);
   ITEM_INFO GetItem(int index, int* found);
   ITEM_INFO GetSelectedItem(int* found);
+  bool GetItemIndices(std::uint16_t* indices);
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 };
 
