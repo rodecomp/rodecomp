@@ -1,4 +1,36 @@
 #include "Contents/Actors/ActorStateFlags.h"
+#include "Contents/Actors/ActorEnums.h"
+#include "Utility/Cipher/EncryptedName.h"
+#include "Utility/Cipher/Obfuscate.h"
+
+// OFFSET: 0x00AF7AA0
+// FUNCTION: fn_51988
+std::string ActorStateName(int state) {
+  switch (state) {
+  case ST_STAND:
+    return OBFUSCATE_TEXT("ST_STAND", 0xC70319B5EB61598FULL);
+  case ST_MOVE:
+    return OBFUSCATE_TEXT("ST_MOVE", 0x271B45771F83DD9FULL);
+  case ST_ATTACK:
+    return OBFUSCATE_TEXT("ST_ATTACK", 0x8783C33941E15117ULL);
+  case ST_DEAD:
+    return OBFUSCATE_TEXT("ST_DEAD", 0xD5A78DB38D8DAFABULL);
+  case ST_DAMAGE:
+    return OBFUSCATE_TEXT("ST_DAMAGE", 0x0399459DAF454F0FULL);
+  case ST_PICKUP:
+    return OBFUSCATE_TEXT("ST_PICKUP", 0xFFABE3D5D1BBEF73ULL);
+  case ST_SKILL:
+    return OBFUSCATE_TEXT("ST_SKILL", 0xA597A7E7492B39D5ULL);
+  case ST_BEGIN_SKILL:
+    return OBFUSCATE_TEXT("ST_BEGIN_SKILL", 0x49D33529F1556333ULL);
+  case ST_ATTACK2:
+    return OBFUSCATE_TEXT("ST_ATTACK2", 0x792FFD1325418FB5ULL);
+  case ST_ATTACKWAIT:
+    return OBFUSCATE_TEXT("ST_ATTACKWAIT", 0xF15F8785CDE369BFULL);
+  default:
+    return std::to_string(state);
+  }
+}
 
 // OFFSET: 0x00DF96E0
 // FUNCTION: fn_23522
