@@ -74,6 +74,7 @@ struct RotationQuaternion {
 };
 
 RotationQuaternion SlerpQuaternion(double amount, const RotationQuaternion& first, const RotationQuaternion& second);
+void EulerToQuaternion(RotationQuaternion& result, float yaw, float pitch, float roll);
 void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation);
 void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion);
 float QuaternionDot(const RotationQuaternion& first, const RotationQuaternion& second);

@@ -200,6 +200,22 @@ void matrix::SetScale(float x, float y, float z) {
   this->values[8] = z;
 }
 
+// OFFSET: 0x005528C0
+// FUNCTION: fn_51721
+void EulerToQuaternion(RotationQuaternion& result, float yaw, float pitch, float roll) {
+  const float sinYaw = ClientSin(yaw * 0.5f);
+  const float sinPitch = ClientSin(pitch * 0.5f);
+  const float sinRoll = ClientSin(roll * 0.5f);
+  const float cosYaw = ClientCos(yaw * 0.5f);
+  const float cosPitch = ClientCos(pitch * 0.5f);
+  const float cosRoll = ClientCos(roll * 0.5f);
+
+  result.x = sinRoll * cosPitch * cosYaw - cosRoll * sinPitch * sinYaw;
+  result.y = cosRoll * sinPitch * cosYaw + sinRoll * cosPitch * sinYaw;
+  result.z = cosRoll * cosPitch * sinYaw - sinRoll * sinPitch * cosYaw;
+  result.w = cosRoll * cosPitch * cosYaw + sinRoll * sinPitch * sinYaw;
+}
+
 // OFFSET: 0x005529C0
 // FUNCTION: fn_02014
 void matrix::AppendScale(float x, float y, float z) {
