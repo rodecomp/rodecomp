@@ -246,7 +246,7 @@ EquipmentProperties::CEquipmentInfo* EquipmentProperties::CEquipmentPropertiesMg
 
 // OFFSET: 0x006AC4C0
 // FUNCTION: fn_06177
-int GetEquipLocationMask(const unsigned int& location) {
+int GetEquipLocationMask(const int& location) {
   int mask = 0;
   switch (location) {
   case EQUIP_LOCATION_HEAD_LOW:
@@ -1161,7 +1161,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEnumVar() {
       if (!this->loadValid) {
         continue;
       }
-      std::vector<unsigned int> values;
+      std::vector<int> values;
       if (lua_type(state, -1) == LUA_TTABLE) {
         lua_pushnil(state);
         while (lua_next(state, -2) != 0) {
@@ -3370,7 +3370,7 @@ int CheckJobGroup2(lua_State* state) {
 // OFFSET: 0x006BCE30
 // FUNCTION: fn_06276
 int GetCategoryJob(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int count = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -3613,7 +3613,7 @@ int GetCategoryJob(lua_State* state) {
 // OFFSET: 0x006BD3C0
 // FUNCTION: fn_06277
 int GetEquipArmorLv(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -3636,7 +3636,7 @@ int GetEquipArmorLv(lua_State* state) {
 // OFFSET: 0x006BDCE0
 // FUNCTION: fn_06280
 int GetEquipWeaponLv(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -3721,7 +3721,7 @@ SessionEntry00A4* CSession::FindSkillTreePosition(std::string jobName, int skill
 // OFFSET: 0x006BEA40
 // FUNCTION: fn_06287
 int GetSkillLevel(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -3741,7 +3741,7 @@ int GetSkillLevel(lua_State* state) {
 // OFFSET: 0x006BEC30
 // FUNCTION: fn_06288
 int GetPlayerValue(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -3755,7 +3755,7 @@ int GetPlayerValue(lua_State* state) {
 
   std::map<int, int>& traitStats = g_session.m_traitStats;
   int value = 0;
-  switch (static_cast<int>(args[0])) {
+  switch (args[0]) {
   case SP_BASELEVEL:
     value = g_session.m_level;
     break;
@@ -3825,7 +3825,7 @@ int GetPlayerValue(lua_State* state) {
 // OFFSET: 0x006BEFA0
 // FUNCTION: fn_06289
 int GetWeaponClass(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -3838,7 +3838,8 @@ int GetWeaponClass(lua_State* state) {
   }
 
   EquipmentProperties::CEquipmentPropertiesMgr* mgr = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
-  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindProperty1(args[0]);
+  const int itemId = args[0];
+  EquipmentProperties::CEquipmentWearable* wearable = mgr->FindProperty1(itemId);
   int value;
   if (wearable != nullptr) {
     const int result = wearable->GetValue(1);
@@ -4791,7 +4792,7 @@ ClientMessengerSelf* ClientMessengerSelf::Self69ACC0() {
 // OFFSET: 0x006BD660
 // FUNCTION: fn_06278
 int GetEquipGrade(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -4821,7 +4822,7 @@ int GetEquipGrade(lua_State* state) {
 // OFFSET: 0x006BDF80
 // FUNCTION: fn_06281
 int GetEquipItemId(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -4846,7 +4847,7 @@ int GetEquipItemId(lua_State* state) {
 // OFFSET: 0x006BE6F0
 // FUNCTION: fn_06286
 int GetEquipRefine(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -4928,7 +4929,7 @@ int EquipmentProperties::CEquipmentPropertiesMgr::GetGradeBonus(const int& first
 // OFFSET: 0x006BD9D0
 // FUNCTION: fn_06279
 int GetEquipTempValue(lua_State* state) {
-  std::vector<unsigned int> args;
+  std::vector<int> args;
   int number = 0;
   for (int index = -1; index < 0; ++index) {
     if (!lua_isnumber(state, index)) {
@@ -4941,7 +4942,8 @@ int GetEquipTempValue(lua_State* state) {
   }
 
   std::unordered_map<int, EquipmentValueC> values = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDisplayValues();
-  auto found = values.find(args[0]);
+  const int variable = args[0];
+  auto found = values.find(variable);
   lua_pushnumber(state, (values.end() != found ? found->second : EquipmentValueC{}).value);
   return 1;
 }
