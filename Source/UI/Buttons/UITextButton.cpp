@@ -89,6 +89,10 @@ UITextButton::UITextButton() : UIButton() {
 // FUNCTION: fn_11110
 UITextButton::~UITextButton() = default;
 
+// OFFSET: 0x00870B90
+// FUNCTION: fn_51354
+UIItemMoveInfo::~UIItemMoveInfo() = default;
+
 // OFFSET: 0x00870B20
 // FUNCTION: fn_49351
 // OFFSET: 0x00873130

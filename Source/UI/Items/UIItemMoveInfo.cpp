@@ -5,7 +5,3 @@
 UIItemMoveInfo::UIItemMoveInfo()
     : UITextButton(), m_item() {
 }
-
-// OFFSET: 0x00870B90
-// FUNCTION: fn_51354
-UIItemMoveInfo::~UIItemMoveInfo() = default;
