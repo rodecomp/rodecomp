@@ -530,6 +530,8 @@ public:
   int GetCurrentTargetType() const;
   int SaveCurrentTarget();
   CNaviInfo* FindObject(const char* name) const;
+  std::pair<int, int> GetMapCell(const char* name) const;
+  bool SetSavedDestination(std::pair<int, int> cell);
   std::string SelectedNodeText();
   std::string SubDestinationText();
   std::string DestinationText();

@@ -1262,6 +1262,45 @@ void CNavigationManager::ShowSearchNotice() {
   }
 }
 
+// OFFSET: 0x00B96530
+// FUNCTION: fn_50887
+std::pair<int, int> CNavigationManager::GetMapCell(const char* name) const {
+  if (!name) {
+    return std::pair<int, int>(-1, -1);
+  }
+
+  CNaviInfo* info = this->FindObject(name);
+  return std::pair<int, int>(info->GetCellX(), info->GetCellY());
+}
+
+// OFFSET: 0x00BA0B60
+// FUNCTION: fn_50888
+bool CNavigationManager::SetSavedDestination(std::pair<int, int> cell) {
+  if (this->savedTarget.object == nullptr) {
+    return false;
+  }
+
+  CNaviInfo* info;
+  std::pair<int, int> destination(-1, -1);
+  if (this->savedTarget.type == NAVIGATION_TARGET_NPC) {
+    CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
+    info = object->GetInfo();
+    destination = object->GetCell();
+  } else if (this->savedTarget.type == NAVIGATION_TARGET_MOB) {
+    info = static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo();
+  } else if (this->savedTarget.type == NAVIGATION_TARGET_MAP) {
+    info = static_cast<CNaviInfo*>(this->savedTarget.object);
+  } else if (this->savedTarget.type == NAVIGATION_TARGET_CELL) {
+    info = static_cast<CNaviInfo*>(this->savedTarget.object);
+    destination = cell;
+  } else {
+    return false;
+  }
+
+  this->data.SetDestination(info, destination.first, destination.second);
+  return true;
+}
+
 // OFFSET: 0x00B9DBD0
 // FUNCTION: fn_19625
 bool CNavigationManager::SelectNodeState() {
@@ -1278,9 +1317,7 @@ bool CNavigationManager::SelectNodeState() {
   this->currentTarget = NavigationTarget();
   this->LoadTargetPreview();
   this->ClearRouteNodes();
-  if (this->data.GetInfo() && !this->data.GetInfo()->IsSearchable(this->data.GetInfo()->GetName())) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_NOT_SEARCH_INMAP_MSG)), 0x0A0AFF, 0, 0, 0);
-  }
+  this->ShowSearchNotice();
   return false;
 }
 
@@ -2143,30 +2180,7 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         const int* route = reinterpret_cast<const int*>(buffer.data());
         const int routeX = route[2];
         const int routeY = route[3];
-        if (this->savedTarget.object != nullptr) {
-          std::pair<int, int> cell(-1, -1);
-          const int type = this->savedTarget.type;
-          CNaviInfo* info;
-          bool found = true;
-          if (type == NAVIGATION_TARGET_NPC) {
-            CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
-            info = object->GetInfo();
-            cell = object->GetCell();
-          } else if (type == NAVIGATION_TARGET_MOB) {
-            info = static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo();
-          } else if (type == NAVIGATION_TARGET_MAP) {
-            info = static_cast<CNaviInfo*>(this->savedTarget.object);
-          } else if (type != NAVIGATION_TARGET_CELL) {
-            found = false;
-          } else {
-            info = static_cast<CNaviInfo*>(this->savedTarget.object);
-            cell.first = routeX;
-            cell.second = routeY;
-          }
-          if (found) {
-            this->data.SetDestination(info, cell.first, cell.second);
-          }
-        }
+        this->SetSavedDestination(std::pair<int, int>(routeX, routeY));
 
         CGameMode* mode = g_modeMgr.GetGameMode();
         if (mode) {
