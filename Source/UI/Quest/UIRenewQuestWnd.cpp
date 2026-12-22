@@ -193,6 +193,10 @@ UIOngoingQuestScrollWnd::UIOngoingQuestScrollWnd(int width, int height)
   static_cast<UIWindow*>(this)->OnCreate(width, height);
 }
 
+// OFFSET: 0x007F9B40
+// FUNCTION: fn_51293
+UIOngoingQuestScrollWnd::~UIOngoingQuestScrollWnd() = default;
+
 // OFFSET: 0x007F9C30
 // FUNCTION: fn_09942
 void Nullsub254() {}

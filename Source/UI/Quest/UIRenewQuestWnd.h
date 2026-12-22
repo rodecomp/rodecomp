@@ -52,6 +52,7 @@ public:
 class UIOngoingQuestScrollWnd : public UIScrollWnd {
 public:
   __declspec(noinline) UIOngoingQuestScrollWnd(int width, int height);
+  ~UIOngoingQuestScrollWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnWheel(int delta) override;
