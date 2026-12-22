@@ -147,15 +147,7 @@ public:
   void ResetSlots();
   bool SetItem(const ITEM_INFO& item);
 
-  // INLINED
-  void LoadTarget(EnchantInfo* info, uint64_t targetGroup, const ITEM_INFO& item) {
-    this->ResetSlots();
-    if (info && this->SetItem(item)) {
-      this->group = targetGroup;
-      this->enchantInfo = info;
-      this->UpdateEnchantInfo();
-    }
-  }
+  __forceinline void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
 
   __declspec(noinline) int FindEmptySlot();
   __declspec(noinline) std::optional<EnchantOptionInfo*> FindOption(uint32_t key);
@@ -240,11 +232,7 @@ public:
 
   void OnInit() override;
 
-  // INLINED
-  void LoadTarget(EnchantInfo* info, uint64_t targetGroup, const ITEM_INFO& item) {
-    this->firstPage->LoadTarget(info, targetGroup, item);
-    this->secondPage->LoadTarget(info, targetGroup, item);
-  }
+  __forceinline void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
 };
 
 class CUINormal : public CUIMainPage {

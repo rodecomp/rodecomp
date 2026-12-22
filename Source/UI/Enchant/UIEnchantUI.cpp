@@ -1012,9 +1012,9 @@ CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::~CUIListBoxEx() {
 // OFFSET: 0x00A05970
 // FUNCTION: fn_14978
 void CUIEnchantUI::OnSelectTarget(EnchantUI::CUITargetItem* item, const ITEM_INFO& info) {
-  this->normalPage->LoadTarget(this->enchantInfo, this->group, *item->itemIcon->GetItemInfo());
-  this->upgradePage->LoadTarget(this->enchantInfo, this->group, *item->itemIcon->GetItemInfo());
-  this->resetPage->LoadTarget(this->enchantInfo, this->group, *item->itemIcon->GetItemInfo());
+  this->normalPage->LoadTarget(this->group, this->enchantInfo, *item->itemIcon->GetItemInfo());
+  this->upgradePage->LoadTarget(this->group, this->enchantInfo, *item->itemIcon->GetItemInfo());
+  this->resetPage->LoadTarget(this->group, this->enchantInfo, *item->itemIcon->GetItemInfo());
   this->Invalidate();
 }
 
@@ -1228,6 +1228,24 @@ void CUIReset::UpdateEnchantInfo() {
 }
 
 namespace EnchantUI {
+// OFFSET: 0x00A066A0
+// FUNCTION: fn_50931
+void CUIEnchantPage::LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item) {
+  this->ResetSlots();
+  if (info && this->SetItem(item)) {
+    this->group = targetGroup;
+    this->enchantInfo = info;
+    this->UpdateEnchantInfo();
+  }
+}
+
+// OFFSET: 0x00A066F0
+// FUNCTION: fn_50932
+void CUIMainPage::LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item) {
+  this->firstPage->LoadTarget(targetGroup, info, item);
+  this->secondPage->LoadTarget(targetGroup, info, item);
+}
+
 // OFFSET: 0x00A06800
 // FUNCTION: fn_15004
 void CUIEnchantPage::ResetSlots() {
