@@ -21,6 +21,7 @@ public:
   bool Create(HKEY parent, const char* subKey);
   bool Open(HKEY parent, const char* subKey);
   bool Query(const char* name, DWORD expectedType, BYTE* data, DWORD size);
+  bool QuerySize(const char* name, DWORD* size);
   bool Set(const char* name, DWORD type, const BYTE* data, DWORD size);
 };
 

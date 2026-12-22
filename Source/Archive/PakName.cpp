@@ -20,6 +20,12 @@ namespace myGPack {
   void PakName::Assign(const char* name) {
     std::strcpy(this->m_name, name);
     _strlwr(this->m_name);
+    this->UpdateHash();
+  }
+
+  // OFFSET: 0x00AECF40
+  // FUNCTION: fn_52043
+  void PakName::UpdateHash() {
     const std::size_t length = std::strlen(this->m_name);
     std::uint32_t hash = 5381;
 

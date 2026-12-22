@@ -14,6 +14,7 @@ public:
   ~PakRegistry();
   bool Add(const char* filename);
   bool Exists(const char* filename, bool looseOnly) const;
+  bool ExistsLoose(const char* filename) const;
   void* Read(const char* filename, std::uint32_t* size, bool option = false);
   __declspec(noinline) void* ReadArchive(const char* filename, std::uint32_t* size);
   void* ReadLooseResource(const char* filename, std::uint32_t* size);

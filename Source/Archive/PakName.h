@@ -27,6 +27,7 @@ namespace myGPack {
     PakName();
     explicit PakName(const char* name);
     __declspec(noinline) void Assign(const char* name);
+    void UpdateHash();
     bool operator==(const PakName& other) const;
     bool operator!=(const PakName& other) const;
     bool operator<(const PakName& other) const;

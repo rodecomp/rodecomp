@@ -23,6 +23,15 @@ bool RegistryKey::Query(const char* name, DWORD expectedType, BYTE* data, DWORD 
   return type == expectedType;
 }
 
+// OFFSET: 0x00AED090
+// FUNCTION: fn_52046
+bool RegistryKey::QuerySize(const char* name, DWORD* size) {
+  if (this->handle == nullptr || RegQueryValueExA(this->handle, name, nullptr, nullptr, nullptr, size) != ERROR_SUCCESS) {
+    return false;
+  }
+  return true;
+}
+
 // OFFSET: 0x00AED0C0
 // FUNCTION: fn_18153
 bool RegistryKey::Set(const char* name, DWORD type, const BYTE* data, DWORD size) {

@@ -82,16 +82,20 @@ bool PakRegistry::Exists(const char* filename, bool looseOnly) const {
     }
   }
 
-  {
-    WIN32_FIND_DATAA information;
-    HANDLE search = FindFirstFileA(filename, &information);
-    if (search == INVALID_HANDLE_VALUE) {
-      return false;
-    }
+  return this->ExistsLoose(filename);
+}
 
-    FindClose(search);
-    return true;
+// OFFSET: 0x00AEA190
+// FUNCTION: fn_52045
+bool PakRegistry::ExistsLoose(const char* filename) const {
+  WIN32_FIND_DATAA information;
+  HANDLE search = FindFirstFileA(filename, &information);
+  if (search == INVALID_HANDLE_VALUE) {
+    return false;
   }
+
+  FindClose(search);
+  return true;
 }
 
 // OFFSET: 0x00AEA1F0
