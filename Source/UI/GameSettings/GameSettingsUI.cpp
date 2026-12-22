@@ -384,41 +384,6 @@ void CUIComboBox<T, D>::SetButton(int width, int height, const std::string& norm
   }
 }
 
-// OFFSET: 0x00A34590
-// FUNCTION: fn_15411
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
-// OFFSET: 0x00A345A0
-// FUNCTION: fn_15412
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
-// OFFSET: 0x00A345B0
-// FUNCTION: fn_15413
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
-// OFFSET: 0x00A345C0
-// FUNCTION: fn_15414
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
-// OFFSET: 0x00A345D0
-// FUNCTION: fn_15415
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
 // OFFSET: 0x00A345E0
 // FUNCTION: fn_15416
 template <>

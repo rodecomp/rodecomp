@@ -138,13 +138,6 @@ void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItem
   this->AddChild(this->scrollBar);
 }
 
-// OFFSET: 0x00A539F0
-// FUNCTION: fn_16231
-template <>
-void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
 // OFFSET: 0x00A53A00
 // FUNCTION: fn_16232
 template <>

@@ -136,20 +136,6 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
   this->AddChild(this->scrollBar);
 }
 
-// OFFSET: 0x00A6D060
-// FUNCTION: fn_16666
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
-// OFFSET: 0x00A6D070
-// FUNCTION: fn_16667
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
 // OFFSET: 0x00A6D080
 // FUNCTION: fn_16668
 template <>

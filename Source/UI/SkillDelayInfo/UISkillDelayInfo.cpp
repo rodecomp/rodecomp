@@ -182,13 +182,6 @@ void CUITime::OnCreate(int width, int height) {
 
 }
 
-// OFFSET: 0x00A75C80
-// FUNCTION: fn_16812
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-}
-
 // OFFSET: 0x00A75C90
 // FUNCTION: fn_16813
 template <>
