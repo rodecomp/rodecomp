@@ -51,6 +51,7 @@ public:
   UILapineUpgradeBox_IngredientInfoWnd* FindSelected();
   void SetIngredient(int id);
   void AddMaterial(int id);
+  __forceinline bool SelectItem(std::uint32_t identity);
   __forceinline bool RemoveItem(int itemIndex);
 
   /* 00B4 */ UIBitmapButton* closeButton;

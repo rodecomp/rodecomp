@@ -509,6 +509,35 @@ void UILapineUpgradeBoxWnd::AddMaterial(int id) {
   materials.push_back(material);
 }
 
+// OFFSET: 0x006050F0
+// FUNCTION: fn_51138
+bool UILapineUpgradeBoxWnd::SelectItem(std::uint32_t identity) {
+  ITEM_INFO owned = g_session.LookupClientItemByIdentity(identity);
+  if (owned.itemIndex <= 0) {
+    return false;
+  }
+
+  {
+    std::vector<const char*> breaks;
+    char name[260];
+    std::memset(name, 0, sizeof(name));
+    char* highlight = nullptr;
+    int remaining = sizeof(name);
+    char* cursor = name;
+    int highlightColor;
+    this->BuildItemName(&owned, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
+
+    if (owned.identified == 1 && owned.optionCount != 0) {
+      sprintf_s(name, sizeof(name), LookupMessage(MSI_EA6), name, owned.optionCount);
+    }
+
+    owned.SetName(name);
+  }
+  this->item = owned;
+  this->Invalidate();
+  return true;
+}
+
 // OFFSET: 0x006052F0
 // FUNCTION: fn_04220
 bool UILapineUpgradeBox_IngredientListWnd::AddIngredient(std::uint32_t identity) {
@@ -630,33 +659,6 @@ bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identi
   return true;
 }
 
-// INLINED
-static void SelectItem(UILapineUpgradeBoxWnd* window, std::uint32_t identity) {
-  ITEM_INFO owned = g_session.LookupClientItemByIdentity(identity);
-  if (owned.itemIndex <= 0) {
-    return;
-  }
-
-  {
-    std::vector<const char*> breaks;
-    char name[260];
-    std::memset(name, 0, sizeof(name));
-    char* highlight = nullptr;
-    int remaining = sizeof(name);
-    char* cursor = name;
-    int highlightColor;
-    window->BuildItemName(&owned, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
-
-    if (owned.identified == 1 && owned.optionCount != 0) {
-      sprintf_s(name, sizeof(name), LookupMessage(MSI_EA6), name, owned.optionCount);
-    }
-
-    owned.SetName(name);
-  }
-  window->item = owned;
-  window->Invalidate();
-}
-
 // OFFSET: 0x006041E0
 // FUNCTION: fn_04215
 int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -692,7 +694,7 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     break;
   case UM_ADDITEM:
     if (this->item.itemIndex <= 0 && this->ingredientList->CanUseIngredient(static_cast<std::uint32_t>(a)) == 1) {
-      SelectItem(this, static_cast<std::uint32_t>(a));
+      this->SelectItem(static_cast<std::uint32_t>(a));
       return 0;
     }
     break;
