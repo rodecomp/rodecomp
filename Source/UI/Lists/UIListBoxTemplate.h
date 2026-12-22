@@ -55,6 +55,7 @@ class CUIPage;
 class CUISubTab : public CUIListItem {
 public:
   CUISubTab();
+  ~CUISubTab() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
 

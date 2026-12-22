@@ -1524,6 +1524,10 @@ namespace AdventureGuide {
 CUISubTab::CUISubTab() : CUIListItem(), labelText(nullptr), stampImage(nullptr), id(0), questId(0) {
 }
 
+// OFFSET: 0x009DA600
+// FUNCTION: fn_51327
+CUISubTab::~CUISubTab() = default;
+
 // OFFSET: 0x009D9550
 // FUNCTION: fn_14282
 CUITab::CUITab()
