@@ -123,7 +123,8 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds) {
   this->oriented.w.z = axes.m[2][2];
   Normalize(reinterpret_cast<BoundsCorner&>(this->oriented.w));
 
-  for (std::list<ModelVolume*>::iterator it = this->volumes.begin(); it != this->volumes.end(); it++) {
+  std::list<ModelVolume*>::iterator it;
+  for (it = this->volumes.begin(); it != this->volumes.end(); it++) {
     ModelVolume* volume = *it;
     volume->transform.MakeXRotation(Radians(volume->rotation.values[0]));
     volume->transform.AppendYRotation(Radians(volume->rotation.values[1]));
@@ -133,23 +134,23 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds) {
     matrix combined;
     combined.Compose(volume->transform, this->transform);
 
-    const float* size = volume->size.values;
+    const ModelVolumeVector& size = volume->size;
     ZeroVector3d corner;
-    corner.Set(-size[0], -size[1], -size[2]);
+    corner.Set(-size.values[0], -size.values[1], -size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[0]), corner, combined);
-    corner.Set(size[0], -size[1], -size[2]);
+    corner.Set(size.values[0], -size.values[1], -size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[1]), corner, combined);
-    corner.Set(size[0], size[1], -size[2]);
+    corner.Set(size.values[0], size.values[1], -size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[2]), corner, combined);
-    corner.Set(-size[0], size[1], -size[2]);
+    corner.Set(-size.values[0], size.values[1], -size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[3]), corner, combined);
-    corner.Set(-size[0], -size[1], size[2]);
+    corner.Set(-size.values[0], -size.values[1], size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[4]), corner, combined);
-    corner.Set(size[0], -size[1], size[2]);
+    corner.Set(size.values[0], -size.values[1], size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[5]), corner, combined);
-    corner.Set(size[0], size[1], size[2]);
+    corner.Set(size.values[0], size.values[1], size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[6]), corner, combined);
-    corner.Set(-size[0], size[1], size[2]);
+    corner.Set(-size.values[0], size.values[1], size.values[2]);
     TransformCorner(reinterpret_cast<vector3d&>(volume->corners[7]), corner, combined);
   }
 
@@ -159,19 +160,22 @@ __forceinline void C3dActor::FinishBounds(const BoundingBox& bounds) {
 // OFFSET: 0x00AB9660
 // FUNCTION: fn_17512
 void C3dActorV1::UpdateBounds() {
-  BoundingBox bounds = {{100000, 100000, 100000}, {-100000, -100000, -100000}};
+  BoundingBox bounds;
+  bounds.minimum = vector3d{100000, 100000, 100000};
+  bounds.maximum = vector3d{-100000, -100000, -100000};
   matrix identity;
   identity.Identity();
   this->root->AccumulateBounds(&bounds.minimum.x, identity);
-  this->offset.x = -(bounds.maximum.x + bounds.minimum.x) * 0.5f;
+  this->offset.x = -(bounds.minimum.x + bounds.maximum.x) * 0.5f;
   this->offset.y = -bounds.maximum.y;
-  this->offset.z = -(bounds.maximum.z + bounds.minimum.z) * 0.5f;
-  this->transform.MakeTranslate(this->offset.x, this->offset.y, this->offset.z);
-  this->transform.AppendScale(this->scale.x, this->scale.y, this->scale.z);
-  this->transform.AppendYRotation(Radians(this->rotation.y));
-  this->transform.AppendXRotation(Radians(this->rotation.x));
-  this->transform.AppendZRotation(Radians(this->rotation.z));
-  this->transform.AppendTranslate(&this->position.x);
+  this->offset.z = -(bounds.minimum.z + bounds.maximum.z) * 0.5f;
+  matrix& placement = this->transform;
+  placement.MakeTranslate(this->offset.x, this->offset.y, this->offset.z);
+  placement.AppendScale(this->scale.x, this->scale.y, this->scale.z);
+  placement.AppendYRotation(Radians(this->rotation.y));
+  placement.AppendXRotation(Radians(this->rotation.x));
+  placement.AppendZRotation(Radians(this->rotation.z));
+  placement.AppendTranslate(&this->position.x);
   this->FinishBounds<false>(bounds);
 }
 
@@ -182,7 +186,7 @@ void C3dActorV2::UpdateBounds() {
   matrix identity;
   identity.Identity();
 
-  for (std::list<C3dNodeV2*>::iterator it = this->roots.begin(); it != this->roots.end(); it++) {
+  for (std::list<C3dNodeV2*>::iterator it = this->roots.begin(); it != this->roots.end(); ++it) {
     C3dNodeV2* node = *it;
     node->AccumulateBounds(&bounds.minimum.x, identity);
   }
