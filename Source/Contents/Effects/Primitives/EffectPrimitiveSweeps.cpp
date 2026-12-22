@@ -543,103 +543,131 @@ void CEffectPrim::RenderArcWalls(matrix& wtm) {
 // OFFSET: 0x00BF2AC0
 // FUNCTION: fn_19991
 void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
-  ZeroVector3d lastBottom;
-  ZeroVector3d currentBottom;
-  ZeroVector3d lastTop;
-  ZeroVector3d currentTop;
-  int count = 0;
+  ZeroVector3d vec1;
+  ZeroVector3d vec2;
+  ZeroVector3d vec3;
+  ZeroVector3d vec4;
+  ZeroVector3d vecA;
+  ZeroVector3d vecB;
+  int rpCnt = 0;
   ZeroVector3d bottoms[20];
   ZeroVector3d bottomsCopy[20];
   ZeroVector3d tops[20];
   ZeroVector3d topsCopy[20];
+  float radius;
+  short angle;
+  int alpha;
+  float rx;
+  float rz;
+  float ry;
+  float heightR[21];
+  float distXR[21];
+  float distZR[21];
+  float tx;
+  int ec;
+  int i;
+  int j;
+  float speed;
 
-  for (int layer = 0; layer < 4; ++layer) {
-    float jitterY[21];
-    float jitterX[21];
-    float jitterZ[21];
-    for (int i = 0; i < this->state.slots[layer].vecTNow.y; ++i) {
-      jitterY[i] = static_cast<float>(Random(7)) * 0.1f - 0.3f;
-      jitterX[i] = static_cast<float>(Random(7)) * 0.1f - 0.3f;
-      jitterZ[i] = static_cast<float>(Random(7)) * 0.1f - 0.3f;
+  for (ec = 0; ec < 4; ++ec) {
+    for (i = 0; i < this->state.slots[ec].vecTNow.y; ++i) {
+      heightR[i] = Random(7) * 0.1f - 0.3f;
+      distXR[i] = Random(7) * 0.1f - 0.3f;
+      distZR[i] = Random(7) * 0.1f - 0.3f;
     }
 
-    if (this->state.slots[layer].life != 1 || this->state.slots[layer].alphaB <= 0 || this->state.slots[layer].process <= 0) {
-      continue;
-    }
-
-    for (int i = 0; i < this->state.slots[layer].vecTNow.y; ++i) {
-      float height1 = this->state.slots[layer].height[i];
-      float radius1 = 0.0f;
-      if (height1 > 0.0f) {
-        radius1 += height1 / 90.0f * this->state.slots[layer].distance;
-      }
-      vector3d start;
-      vector3d end;
-      const float depth = -this->state.slots[layer].distance;
-      start.y = depth * g_sinTable[static_cast<short>(height1)] * this->state.slots[layer].vecTNow.x;
-      start.x = radius1 * g_cosTable[this->state.slots[layer].riseAngle];
-      start.z = radius1 * g_sinTable[this->state.slots[layer].riseAngle];
-      start.y += jitterY[i] - 2.0f;
-      start.x += jitterX[i];
-      start.z += jitterZ[i];
-      float height2 = this->state.slots[layer].height[i + 1];
-      const float radius2 = height2 > 0.0f ? 0.0f + height2 / 90.0f * this->state.slots[layer].distance : 0.0f;
-      short facing = static_cast<short>(height2);
-      end.x = g_cosTable[this->state.slots[layer].riseAngle] * radius2 + jitterX[i + 1];
-      end.z = g_sinTable[this->state.slots[layer].riseAngle] * radius2 + jitterZ[i + 1];
-      end.y = depth * g_sinTable[facing] * this->state.slots[layer].vecTNow.x + (jitterY[i + 1] - 2.0f);
-      this->Get_Angle(start.x - end.x, start.z - end.z, &facing);
-      start += this->state.slots[layer].vecBNow;
-      end += this->state.slots[layer].vecBNow;
-      facing += 90;
-      if (facing >= 360) {
-        facing -= 360;
-      }
-
-      if (i > 0 && i < 19) {
-        for (int ring = 0, turn = 0; turn <= 360; ++ring, turn += 120) {
-          const float rise = this->state.slots[layer].maxHeight * g_sinTable[turn];
-          const float radial = this->state.slots[layer].maxHeight * g_cosTable[turn];
-          const float dx = radial * g_cosTable[facing];
-          const float dz = radial * g_sinTable[facing];
-          currentBottom.x = start.x + dx;
-          currentBottom.y = start.y + rise;
-          currentBottom.z = start.z + dz;
-          currentTop.x = end.x + dx;
-          currentTop.y = end.y + rise;
-          currentTop.z = end.z + dz;
-          if (ring > 0) {
-            const int alpha = this->state.slots[layer].alphaB - i * 5;
-            if (alpha > 0 && layer == 0) {
-              if (this->state.slots[0].fullDisplayAngle == 3) {
-                this->RenderTeiRect(&count, static_cast<short>(alpha), currentBottom, currentTop, lastTop, lastBottom,
-                                    wtm, 0, 0, 1, 255, static_cast<unsigned char>(Random(51)),
-                                    static_cast<unsigned char>(Random(26) + 100), 0.0f, 1.0f, 0.0f, 1.0f, 0);
-              } else {
-                this->RenderTeiRect(&count, static_cast<short>(alpha), currentBottom, currentTop, lastTop, lastBottom,
-                                    wtm, 0, 0, 1, 255, static_cast<unsigned char>(i * 3),
-                                    static_cast<unsigned char>(i * 3), 0.0f, 1.0f, 0.0f, 1.0f, 0);
-              }
-            }
-          }
-          lastBottom = currentBottom;
-          lastTop = currentTop;
+    if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0 && this->state.slots[ec].process > 0) {
+      for (j = 0; j < this->state.slots[ec].vecTNow.y; ++j) {
+        const float height1 = this->state.slots[ec].height[j];
+        speed = 0.0f;
+        if (height1 > 0.0f) {
+          rx = height1 / 90.0f;
+          rx *= this->state.slots[ec].distance;
+          speed += rx;
         }
 
-        if (layer != 0) {
-          int alpha = this->state.slots[layer].alphaB;
-          if (layer == 1) {
-            alpha /= 3;
-          } else if (layer == 2) {
-            alpha /= 2;
+        angle = static_cast<short>(height1);
+        vecA.y = -this->state.slots[ec].distance * g_sinTable[angle] * this->state.slots[ec].vecTNow.x;
+        vecA.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
+        vecA.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+        vecA.y += heightR[j] - 2.0f;
+        vecA.x += distXR[j];
+        vecA.z += distZR[j];
+
+        const float height2 = this->state.slots[ec].height[j + 1];
+        speed = 0.0f;
+        if (height2 > 0.0f) {
+          rx = height2 / 90.0f;
+          rx *= this->state.slots[ec].distance;
+          speed += rx;
+        }
+
+        angle = static_cast<short>(height2);
+        vecB.y = -this->state.slots[ec].distance * g_sinTable[angle] * this->state.slots[ec].vecTNow.x;
+        vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
+        vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+        vecB.y += heightR[j + 1] - 2.0f;
+        vecB.x += distXR[j + 1];
+        vecB.z += distZR[j + 1];
+
+        this->Get_Angle(vecA.x - vecB.x, vecA.z - vecB.z, &angle);
+
+        vecA += this->state.slots[ec].vecBNow;
+        vecB += this->state.slots[ec].vecBNow;
+
+        angle += 90;
+        if (angle >= 360) {
+          angle -= 360;
+        }
+
+        if (j > 0 && j < 19) {
+          for (i = 0; i <= 3; ++i) {
+            radius = this->state.slots[ec].maxHeight;
+            rx = radius * g_cosTable[i * 120];
+            ry = radius * g_sinTable[i * 120];
+            tx = rx;
+            rx = tx * g_cosTable[angle];
+            rz = tx * g_sinTable[angle];
+
+            vec2 = vecA;
+            vec2.x += rx;
+            vec2.y += ry;
+            vec2.z += rz;
+
+            vec4 = vecB;
+            vec4.x += rx;
+            vec4.y += ry;
+            vec4.z += rz;
+
+            if (i > 0) {
+              alpha = this->state.slots[ec].alphaB - j * 5;
+              if (alpha > 0 && ec == 0) {
+                if (this->state.slots[ec].fullDisplayAngle == 3) {
+                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, Random(51), Random(26) + 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                } else {
+                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, j * 3, j * 3, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                }
+              }
+            }
+
+            vec1 = vec2;
+            vec3 = vec4;
           }
-          this->RenderTeiRect(&count, static_cast<short>(alpha), currentBottom, currentTop, tops[i], bottoms[i],
-                              wtm, 0, 0, 1, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        } else {
-          bottoms[i] = currentBottom;
-          bottomsCopy[i] = currentBottom;
-          tops[i] = currentTop;
-          topsCopy[i] = currentTop;
+
+          if (ec != 0) {
+            alpha = this->state.slots[ec].alphaB;
+            if (ec == 1) {
+              alpha /= 3;
+            } else if (ec == 2) {
+              alpha /= 2;
+            }
+            this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, tops[j], bottoms[j], wtm, 0, 0, 1, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          } else {
+            bottoms[j] = vec2;
+            bottomsCopy[j] = vec2;
+            tops[j] = vec4;
+            topsCopy[j] = vec4;
+          }
         }
       }
     }
