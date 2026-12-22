@@ -913,6 +913,7 @@ public:
   bool AddShopName(std::string name, int shopId);
   int SetPlayerSkillMode(int value);
   void SetElementalGid(int value);
+  void SetSessionIndex(int value);
   int GetElementalSize() const;
   void RequestBasicInfoRefresh();
   void PreloadCommonSprites();
@@ -930,6 +931,7 @@ public:
   void LoadRobeAlpha();
   void LoadDamageSkinSettings();
   BOOL LoadExceptionMinimapNameTable();
+  BOOL LoadMapObjectLightTable();
   BOOL LoadMapNameTable();
   BOOL LoadMapPosTable();
   BOOL ScaleMapPositions();
@@ -1032,6 +1034,7 @@ public:
   bool EquipInventoryItem(const ITEM_INFO& item, const char* name);
   bool UnequipItem(int location, std::uint32_t identity);
   bool OnItemEquipped(ITEM_INFO& item);
+  void AddSellItem(const ITEM_INFO& item);
   bool EquipCostumeItem(const ITEM_INFO& item, const char* name);
   bool UnequipCostumeItem(int location);
   bool EquipAlternateCostumeItem(const ITEM_INFO& item);
@@ -1178,6 +1181,7 @@ public:
   void GetPetFriendlyStateString(int friendly, char* buffer);
   int GetPetHungryState(int hunger);
   void GetPetHungryStateString(int hunger, char* buffer);
+  const char* GetPetHungryStateKey(int state) const;
   int GetPetEmotionNumber(int job, int action, int hungerLevel);
   void ClearItemSelection();
   bool IsDoramJob(int job) const;
@@ -1226,11 +1230,13 @@ public:
   __declspec(noinline) void RemoveInventoryItem(std::uint32_t id, int quantity);
   bool AddExchangeItem(ITEM_INFO item);
   void PutExchangeItem(ITEM_INFO item);
+  void PutItemSlot(ITEM_INFO item);
   bool RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char alternate);
   bool RemoveMerchantShopItem(const ITEM_INFO& item);
   bool RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigned char refresh);
   void RemoveMerchantPurchaseItem(ITEM_INFO& item);
   void RemoveMerchantHopeToSellItem(const ITEM_INFO& item);
+  void RemoveMerchantMirrorItem(const ITEM_INFO& item);
   void RemoveItem1718ByItemId(const ITEM_INFO& item);
   void RemoveShopItem(const ITEM_INFO& item);
   void RemoveItem1720ByName(const ITEM_INFO& item);

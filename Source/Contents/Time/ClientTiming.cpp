@@ -871,6 +871,28 @@ void CSession::LoadDamageSkinSettings() {
   g_session.m_hotkeyScript->Call("GetDamageMillionUnit", "d>d", this->m_damageSkinIndex, &this->m_damageMillionUnit);
 }
 
+struct MapObjectLightLess {
+  // INLINED
+  bool operator()(const MapObjectLightEntry& left, const MapObjectLightEntry& right) const {
+    return std::strcmp(left.name, right.name) < 0;
+  }
+};
+
+// OFFSET: 0x00DE5230
+// FUNCTION: fn_52057
+BOOL CSession::LoadMapObjectLightTable() {
+  std::vector<char*> tokens;
+  this->m_mapObjectLights.clear();
+  this->m_mapObjectLights.reserve(512);
+  const bool result = this->m_tableLoader.LoadTokens(tokens, "mapObjLightTable.txt", COMMON_OBJECT_TOKENS_HASH);
+  for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
+    const bool enabled = std::strcmp("off", token[1]) != 0;
+    this->m_mapObjectLights.push_back(MapObjectLightEntry{token[0], enabled});
+  }
+  std::sort(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), MapObjectLightLess());
+  return result;
+}
+
 // OFFSET: 0x00DE53C0
 // FUNCTION: fn_23491
 BOOL CSession::LoadExceptionMinimapNameTable() {

@@ -1035,6 +1035,12 @@ void CSession::RequestBasicInfoRefresh() {
   }
 }
 
+// OFFSET: 0x00E49280
+// FUNCTION: fn_52060
+void CSession::SetSessionIndex(int value) {
+  this->sessionIndex = value;
+}
+
 // OFFSET: 0x00E49290
 // FUNCTION: fn_24232
 void CSession::SetElementalGid(int value) {

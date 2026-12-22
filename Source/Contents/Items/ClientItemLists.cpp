@@ -1142,6 +1142,19 @@ bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
   return true;
 }
 
+// OFFSET: 0x00DD6E90
+// FUNCTION: fn_52050
+void CSession::AddSellItem(const ITEM_INFO& item) {
+  for (auto it = this->m_sellItems.begin(); it != this->m_sellItems.end(); ++it) {
+    if (it->itemId == item.itemId) {
+      it->quantity += item.quantity;
+      return;
+    }
+  }
+
+  this->m_sellItems.push_back(item);
+}
+
 // OFFSET: 0x00DFC9B0
 // FUNCTION: fn_23599
 bool CSession::OnItemEquipped(ITEM_INFO& item) {
@@ -1736,6 +1749,20 @@ void CSession::RemoveMerchantHopeToSellItem(const ITEM_INFO& item) {
   }
 }
 
+// OFFSET: 0x00DDA970
+// FUNCTION: fn_52056
+void CSession::RemoveMerchantMirrorItem(const ITEM_INFO& item) {
+  for (auto it = this->m_merchantMirrorItems.begin(); it != this->m_merchantMirrorItems.end(); ++it) {
+    if (it->itemIndex == item.itemIndex) {
+      it->quantity -= item.quantity;
+      if (it->quantity <= 0) {
+        this->m_merchantMirrorItems.erase(it);
+      }
+      return;
+    }
+  }
+}
+
 // OFFSET: 0x00DDA9C0
 // FUNCTION: fn_23345
 void CSession::RemoveItem1718ByItemId(const ITEM_INFO& item) {
@@ -1941,6 +1968,32 @@ void CSession::PutExchangeItem(ITEM_INFO item) {
     for (int i = 0; i < 10; ++i) {
       if (this->m_exchangeItems[i].quantity == 0) {
         this->m_exchangeItems[i] = item;
+        break;
+      }
+    }
+  }
+
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
+    window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00DD7D20
+// FUNCTION: fn_52053
+void CSession::PutItemSlot(ITEM_INFO item) {
+  bool merged = false;
+  for (int index = 0; index < 10; ++index) {
+    if (this->m_itemSlots[index].quantity != 0 && this->m_itemSlots[index].itemIndex == item.itemIndex) {
+      this->m_itemSlots[index].quantity += item.quantity;
+      merged = true;
+      break;
+    }
+  }
+
+  if (!merged) {
+    for (int i = 0; i < 10; ++i) {
+      if (this->m_itemSlots[i].quantity == 0) {
+        this->m_itemSlots[i] = item;
         break;
       }
     }

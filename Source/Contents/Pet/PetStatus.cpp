@@ -109,6 +109,24 @@ void CSession::GetPetHungryStateString(int hunger, char* buffer) {
   std::memcpy(buffer, unknownStateText, sizeof(unknownStateText));
 }
 
+// OFFSET: 0x00E0B110
+// FUNCTION: fn_52058
+const char* CSession::GetPetHungryStateKey(int state) const {
+  switch (state) {
+  case 1:
+    return "bit_hungry";
+  case 2:
+    return "noting";
+  case 3:
+    return "full";
+  case 4:
+    return "so_full";
+  case 0:
+  default:
+    return "hungry";
+  }
+}
+
 // OFFSET: 0x00E12830
 // FUNCTION: fn_23817
 int CSession::GetPetEmotionNumber(int job, int action, int hungerLevel) {
