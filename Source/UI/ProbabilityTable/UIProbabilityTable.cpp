@@ -113,6 +113,39 @@ bool UnusedTrueA47F10() {
   return true;
 }
 
+// OFFSET: 0x00A48810
+// FUNCTION: fn_52251
+template <>
+std::optional<ProbabilityTable::CItemData*> CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A4DB20
+// FUNCTION: fn_52252
+template <>
+int CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::EmplaceData(ProbabilityTable::CItemData&& value, bool refresh) {
+  this->data.push_back(std::move(value));
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
+
+// OFFSET: 0x00A4C040
+// FUNCTION: fn_52253
+template <>
+void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::HighlightItem(CUIListItem* item) {
+  for (ProbabilityTable::CUIItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A47FA0
 // FUNCTION: fn_16108
 template <>

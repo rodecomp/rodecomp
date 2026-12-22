@@ -456,6 +456,7 @@ public:
   bool RebindIndex(int index);
   std::optional<D*> SelectedData();
   void HighlightItem(CUIListItem* item);
+  int EmplaceData(D&& value, bool refresh);
   // OFFSET: 0x00A36CF0
   // FUNCTION: fn_15442
   // OFFSET: 0x00A36DD0
