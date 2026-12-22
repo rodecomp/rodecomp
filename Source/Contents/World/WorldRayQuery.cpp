@@ -161,6 +161,32 @@ int WorldRayQuery::Intersects(const float* bounds) const {
   return 1;
 }
 
+// OFFSET: 0x00AC76D0
+// FUNCTION: fn_51378
+void WorldRayQuery::Collect(const WorldRay& ray, WorldSpatialTree* root) {
+  this->origin = ray.origin;
+  this->direction = ray.direction;
+  this->limit = ray.limit;
+
+  if (root) {
+    for (int index = 0; index < 4; ++index) {
+      if (root->children[index] && this->Intersects(root->children[index]->minimum)) {
+        this->CollectNode(root->children[index], 1);
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00AC7C30
+// FUNCTION: fn_51379
+int WorldRayQuery::IntersectsNode(const WorldSpatialTree* node) const {
+  if (!node) {
+    return 0;
+  }
+
+  return this->Intersects(node->minimum);
+}
+
 // OFFSET: 0x00AC7750
 // FUNCTION: fn_17658
 void WorldRayQuery::Collect(const float* ray, WorldSpatialTree* root) {
