@@ -142,7 +142,7 @@ void UITextButton::Configure(const char* text, std::uint32_t color, int family, 
   this->m_height = height;
   this->m_outline = outline;
   this->m_underline = underline;
-  const auto extent = static_cast<std::uint32_t>(height) * static_cast<std::uint32_t>(std::strlen(text));
+  const auto extent = static_cast<std::uint32_t>(height) * std::strlen(text);
   const int newHeight = height + 2;
   this->UIWindow::Resize(static_cast<int>(extent / 2) + 4 * outline + 12, newHeight);
   this->OnCreate(static_cast<int>(extent / 2) + 4 * outline + 12, newHeight);
@@ -1968,7 +1968,7 @@ void UIListBoxNavi::Paint() {
 
   const int first = this->topLine;
   const int limit = ((this->geometry.height / this->lineHeight - this->bottomMargin) + first);
-  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), static_cast<unsigned>(this->lines.size())));
+  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), this->lines.size()));
   std::uint32_t color = 0;
 
   for (int index = first; index < end; ++index) {
@@ -1984,7 +1984,7 @@ void UIListBoxNavi::Paint() {
 
     const int x = (3 - this->horizontalOffset);
     const int y = (row * this->lineHeight);
-    this->DrawColoredText(x, y, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), color, 0, 12, false);
+    this->DrawColoredText(x, y, this->lines[index].c_str(), this->lines[index].size(), color, 0, 12, false);
 
     if (this->lineColors[index] == 1) {
       color = 0;
@@ -2485,7 +2485,7 @@ void UIComboBox::Paint() {
   this->DrawBitmap(this->geometry.width - rightDown->image.width, this->geometry.height - rightDown->image.height, rightDown, false);
 
   const int first = this->topLine;
-  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), static_cast<unsigned>(this->lines.size()));
+  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), this->lines.size());
 
   for (int index = first; index < static_cast<int>(end); ++index) {
     const int row = index - first;
@@ -3086,7 +3086,7 @@ void UIListBoxID::Paint() {
   }
 
   const int first = this->topLine;
-  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), static_cast<unsigned>(this->lines.size()));
+  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), this->lines.size());
   std::uint32_t color = 0;
 
   for (int index = first; index < static_cast<int>(end); ++index) {
@@ -3098,7 +3098,7 @@ void UIListBoxID::Paint() {
     const int y = (index - first) * this->lineHeight;
     this->DrawColoredText(
       x, y, this->lines[index].text.c_str(),
-      static_cast<unsigned>(this->lines[index].text.size()), color, 0, 12, false
+      this->lines[index].text.size(), color, 0, 12, false
     );
   }
 }
@@ -3156,7 +3156,7 @@ void UIComboBoxID::Paint() {
 
   const int first = this->topLine;
   const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first),
-    static_cast<unsigned>(this->lines.size()));
+    this->lines.size());
 
   for (int index = first; index < static_cast<int>(end); ++index) {
     if (index == this->selected) {
@@ -3183,7 +3183,7 @@ void UIItemStoreComboBox::Paint() {
   char path[260];
   const int first = this->topLine;
   const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first),
-    static_cast<unsigned>(this->lines.size()));
+    this->lines.size());
 
   for (int index = first; index < static_cast<int>(end); ++index) {
     if (index == this->selected) {
@@ -3221,7 +3221,7 @@ void UIListBox2::Paint() {
 
   const int first = this->topLine;
   const int limit = ((this->geometry.height / this->lineHeight - this->bottomMargin) + first);
-  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), static_cast<unsigned>(this->lines.size())));
+  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), this->lines.size()));
   std::uint32_t color = this->textColor;
 
   for (int index = first; index < end; ++index) {
@@ -3239,7 +3239,7 @@ void UIListBox2::Paint() {
     }
 
     this->DrawStyledColoredText(
-      x, y, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), color, this->fontFamily, this->fontHeight, this->bold, this->italic, false
+      x, y, this->lines[index].c_str(), this->lines[index].size(), color, this->fontFamily, this->fontHeight, this->bold, this->italic, false
     );
   }
 }
@@ -3489,7 +3489,7 @@ void UIChatHisBox2::Paint() {
   this->ClearSurface(RGB(this->backgroundRed, this->backgroundGreen, this->backgroundBlue));
 
   const int top = this->topLine;
-  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + top), static_cast<unsigned>(this->lines.size()));
+  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size());
 
   FontCache& fonts = g_fontCache;
   for (int index = top; index < static_cast<int>(end); ++index) {
@@ -3518,7 +3518,7 @@ void UIChatHisBox3::Paint() {
   }
 
   const int top = this->topLine;
-  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + top), static_cast<unsigned>(this->lines.size()));
+  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size());
 
   FontCache& fonts = g_fontCache;
   for (int index = top; index < static_cast<int>(end); ++index) {

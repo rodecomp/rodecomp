@@ -50,7 +50,7 @@ UIBalloonOpenBtn::~UIBalloonOpenBtn() {
 int UIBalloonOpenBtn::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   if (message == UM_COMMAND && argument1 == ID_OPEN_BALLOON) {
     if (argument2 > 0) {
-      this->m_balloonId = static_cast<int>(argument2);
+      this->m_balloonId = argument2;
     }
 
     if (this->m_balloon == nullptr) {
@@ -66,7 +66,7 @@ int UIBalloonOpenBtn::SendMsg(UIWindow* sender, int message, std::intptr_t argum
         return 0;
       }
 
-      this->m_balloon->m_fontMode = static_cast<std::int8_t>(g_session.chatFont);
+      this->m_balloon->m_fontMode = g_session.chatFont;
       this->m_balloon->m_richText = 1;
       this->m_balloon->SetLine("", popup->m_color);
       for (auto it = popup->m_descriptions.begin(); it != popup->m_descriptions.end(); ++it) {
