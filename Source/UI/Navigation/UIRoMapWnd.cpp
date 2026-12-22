@@ -135,6 +135,12 @@ bool UIRoMapWnd::PopulateFieldNames(int x, int y) {
   return !this->fieldNames.empty();
 }
 
+// OFFSET: 0x00917070
+// FUNCTION: fn_51100
+int UIRoMapWnd::CenteredTextX(std::string text, int fontHeight, int bold, int left, int right) {
+  return std::abs(static_cast<int>(static_cast<float>(this->TextWidth(text.c_str(), 0, 0, fontHeight, bold, 0) - left - right) * g_depthAverageHalf));
+}
+
 // OFFSET: 0x00919B50
 // FUNCTION: fn_12598
 void UIRoMapWnd::DrawHoverTooltip() {
@@ -196,11 +202,6 @@ void UIRoMapWnd::DrawHoverTooltip() {
   this->DrawRoundedOutline(x, y, maxWidth, height, 0xFFFFFF);
 }
 
-// INLINED
-static int CenteredTextX(UIWindow& window, std::string text, int left, int right, int fontHeight, unsigned char bold) {
-  return std::abs(static_cast<int>(static_cast<float>(window.TextWidth(text.c_str(), 0, 0, fontHeight, bold, 0) - right - left) * g_depthAverageHalf));
-}
-
 // OFFSET: 0x00919E00
 // FUNCTION: fn_12599
 void UIRoMapWnd::DrawMapNames() {
@@ -222,7 +223,7 @@ void UIRoMapWnd::DrawMapNames() {
       continue;
     }
 
-    const int x = CenteredTextX(*this, name, area[0], area[2], fontHeight, 0);
+    const int x = this->CenteredTextX(name, fontHeight, 0, area[0], area[2]);
     const int y = area[1] + 2;
     this->DrawTextAt(x + 1, y + 1, name.c_str(), 0, 0, fontHeight, outline, 0, 0);
     this->DrawTextAt(x, y, name.c_str(), 0, 0, fontHeight, color, 0, 0);
@@ -263,7 +264,7 @@ void UIRoMapWnd::DrawFieldLabels() {
         continue;
       }
 
-      const int x = CenteredTextX(*this, name, area[0], area[2], townHeight, 0);
+      const int x = this->CenteredTextX(name, townHeight, 0, area[0], area[2]);
       const int y = townHeight + 2 + area[1];
       this->DrawTextAt(x + 1, y + 1, name.c_str(), 0, 0, townHeight, townOutline, 0, 0);
       this->DrawTextAt(x, y, name.c_str(), 0, 0, townHeight, townColor, 0, 0);
@@ -294,7 +295,7 @@ void UIRoMapWnd::DrawFieldLabels() {
         levelY = y - levelHeight - 3;
       }
 
-      const int x = CenteredTextX(*this, name, field->left, field->right, fieldHeight, 0);
+      const int x = this->CenteredTextX(name, fieldHeight, 0, field->left, field->right);
       this->DrawTextAt(x + 1, y + 1, name.c_str(), 0, 0, fieldHeight, fieldShadow, 0, 0);
       this->DrawTextAt(x - 1, y - 1, name.c_str(), 0, 0, fieldHeight, fieldShadow, 0, 0);
       this->DrawTextAt(x, y, name.c_str(), 0, 0, fieldHeight, fieldColor, 0, 0);
@@ -303,7 +304,7 @@ void UIRoMapWnd::DrawFieldLabels() {
         continue;
       }
 
-      const int levelX = CenteredTextX(*this, name, field->left, field->right, levelHeight, 1);
+      const int levelX = this->CenteredTextX(name, levelHeight, 1, field->left, field->right);
       this->DrawOutlinedText(levelX, levelY, name.c_str(), 0, levelColor, levelOutline, 0, levelHeight, 1, 0);
     }
   }
