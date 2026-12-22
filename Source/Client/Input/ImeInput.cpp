@@ -142,3 +142,13 @@ const char* CLanguageBase::Candidate(int index) const {
 
   return "";
 }
+
+// OFFSET: 0x00ACD4B0
+// FUNCTION: fn_52069
+void CLanguageBase::CancelComposition() {
+  HIMC context = ImmGetContext(hWnd);
+  if (context) {
+    ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_CANCEL, 0);
+    ImmReleaseContext(hWnd, context);
+  }
+}

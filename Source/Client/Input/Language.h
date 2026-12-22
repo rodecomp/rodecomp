@@ -59,6 +59,7 @@ struct CLanguageBase {
   void ReadCompositionResult();
   void ReadCompositionCursor();
   void ReadCandidateList();
+  void CancelComposition();
   __declspec(noinline) void Insert(const char* value);
   void InsertText(const char* value);
   void ResetInput();
