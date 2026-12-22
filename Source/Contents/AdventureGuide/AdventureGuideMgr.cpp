@@ -1294,7 +1294,12 @@ void CAdventureGuideMgr::GetEntryList(std::list<std::pair<int, AdventureGuideEnt
     return;
   }
 
-  std::copy((*entries)->begin(), (*entries)->end(), std::back_inserter(out));
+  std::for_each((*entries)->begin(), (*entries)->end(), [&out](const std::pair<const int, AdventureGuideEntry>& entry) {
+    if (entry.second.IsAvailable(entry.first)) {
+      out.push_back(std::make_pair(entry.first, entry.second));
+    }
+  });
+
   out.sort([](const std::pair<int, AdventureGuideEntry>& lhs, const std::pair<int, AdventureGuideEntry>& rhs) {
     return lhs.second.minLevel < rhs.second.minLevel;
   });
