@@ -25,8 +25,11 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   __declspec(noinline) void CreateControls();
   void SelectSameItems(int id);
+  void DrawSlotFrames();
   int ItemIdOf(int id);
   __declspec(noinline) int ItemAt(int x, int y);
+  void UpdateItemQuantity(int id, int quantity);
+  void CancelMerge();
   void FitToGrid(int width, int height);
   bool RequestMerge();
   __declspec(noinline) void UpdateScroll();

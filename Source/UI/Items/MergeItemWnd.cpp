@@ -90,6 +90,15 @@ __declspec(noinline) CMergeItemWnd::~CMergeItemWnd() {
 }
 
 
+// OFFSET: 0x007DF350
+// FUNCTION: fn_50836
+void CMergeItemWnd::DrawSlotFrames() {
+  for (int index = 0; index < this->m_visibleCount; ++index) {
+    const int columns = (this->geometry.width - this->m_marginRight - this->m_gridLeft) / this->m_cellSize;
+    this->DrawItemSlotFrame(this->m_cellSize * (index % columns) + this->m_gridLeft, this->m_cellSize * (index / columns) + this->m_gridTop);
+  }
+}
+
 // OFFSET: 0x007DF3D0
 // FUNCTION: fn_09663
 int CMergeItemWnd::ItemIdOf(int id) {
@@ -145,10 +154,7 @@ void CMergeItemWnd::Paint() {
   this->DrawTitleBar(true, LookupMessage(MSI_MERGE_ITEM), 0);
   this->FillRegion(0, 17, this->geometry.width, this->geometry.height, RGB(red, green, blue));
 
-  for (int index = 0; index < this->m_visibleCount; ++index) {
-    const int columns = (this->geometry.width - this->m_marginRight - this->m_gridLeft) / this->m_cellSize;
-    this->DrawItemSlotFrame(this->m_cellSize * (index % columns) + this->m_gridLeft, this->m_cellSize * (index / columns) + this->m_gridTop);
-  }
+  this->DrawSlotFrames();
 
   const int first = this->m_scrollRow * this->m_columns;
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
@@ -253,6 +259,15 @@ int CMergeItemWnd::ItemAt(int x, int y) {
   return -1;
 }
 
+// OFFSET: 0x007DFE50
+// FUNCTION: fn_50837
+void CMergeItemWnd::UpdateItemQuantity(int id, int quantity) {
+  ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
+  g_session.RemoveInventoryItem(item.itemIndex, item.quantity);
+  item.quantity = quantity;
+  g_session.AddInventoryItem(item, 1);
+}
+
 // OFFSET: 0x007DFF10
 // FUNCTION: fn_09672
 void CMergeItemWnd::UpdateScroll() {
@@ -343,6 +358,15 @@ void CMergeItemWnd::FitToGrid(int width, int height) {
   g_windowMgr.StoreSnapRectangle(this);
 }
 
+// OFFSET: 0x007E0190
+// FUNCTION: fn_50838
+void CMergeItemWnd::CancelMerge() {
+  MergeItemCancelPacket packet;
+  packet.id = ID_CZ_CANCEL_MERGE_ITEM;
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
+  g_windowMgr.CloseWindow(WID_MERGEITEMWND);
+}
+
 // OFFSET: 0x007E01E0
 // FUNCTION: fn_09675
 int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t) {
@@ -363,26 +387,18 @@ int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std:
     this->FitToGrid(this->geometry.width, this->geometry.height);
     break;
   }
-  case UM_REFRESH: {
-    ITEM_INFO item = g_session.LookupClientItemByIdentity(argument1);
-    g_session.RemoveInventoryItem(item.itemIndex, item.quantity);
-    item.quantity = argument2;
-    g_session.AddInventoryItem(item, 1);
+  case UM_REFRESH:
+    this->UpdateItemQuantity(argument1, argument2);
     break;
-  }
   case UM_COMMAND:
     switch (argument1) {
     case ID_OK:
       this->RequestMerge();
       break;
     case ID_CANCEL:
-    case ID_CLOSE: {
-      MergeItemCancelPacket packet;
-      packet.id = ID_CZ_CANCEL_MERGE_ITEM;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-      g_windowMgr.CloseWindow(WID_MERGEITEMWND);
+    case ID_CLOSE:
+      this->CancelMerge();
       break;
-    }
     }
     break;
   case UM_RESIZE:
