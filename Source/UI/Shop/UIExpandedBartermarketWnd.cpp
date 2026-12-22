@@ -1200,3 +1200,11 @@ void UIExpandedBartermarketWnd::Paint() {
     }
   }
 }
+
+// OFFSET: 0x00844F10
+// FUNCTION: fn_51296
+UIExpandedBarterItemPurchaseWnd::~UIExpandedBarterItemPurchaseWnd() = default;
+
+// OFFSET: 0x00844FC0
+// FUNCTION: fn_51297
+UIExpandedBartermarketWnd::~UIExpandedBartermarketWnd() = default;

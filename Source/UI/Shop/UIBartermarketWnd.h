@@ -18,6 +18,7 @@ class UIResizer;
 class UIExpandedBarterItemPurchaseWnd : public UIFrameWnd {
 public:
   UIExpandedBarterItemPurchaseWnd();
+  ~UIExpandedBarterItemPurchaseWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -51,6 +52,7 @@ public:
 class UIExpandedBartermarketWnd : public UIFrameWnd {
 public:
   UIExpandedBartermarketWnd();
+  ~UIExpandedBartermarketWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
   void Paint() override;
