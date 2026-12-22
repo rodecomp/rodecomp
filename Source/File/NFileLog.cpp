@@ -158,7 +158,7 @@ __forceinline void NFileLog::Append(const char* file, int line, const char* mess
     index = 0;
   }
 
-  this->BuildFileName(filename, sizeof(filename), index, year, month, day);
+  this->BuildFileName(filename, sizeof(filename), index, currentTime.wYear, currentTime.wMonth, currentTime.wDay);
 
   FILE* output = nullptr;
   if (fopen_s(&output, filename, "a") == 0 && output != nullptr) {
