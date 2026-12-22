@@ -96,10 +96,7 @@ void CThrowItemEffect::InitKunaiParticle(CParticle* particle) {
   particle->angle = 330.0f;
   particle->speedParameter = 1.5f;
   particle->alpha = 255;
-  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
-  particle->offsetX = offset.x;
-  particle->offsetY = offset.y;
-  particle->offsetZ = offset.z;
+  particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
   particle->destinationBlend = 6;
   if (this->sourceActor == 0) {
     const vector3d source = {this->position[0] - 8.0f, this->position[1], this->position[2]};
@@ -111,7 +108,7 @@ void CThrowItemEffect::InitKunaiParticle(CParticle* particle) {
 
 // OFFSET: 0x00B7D770
 // FUNCTION: fn_50841
-void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
+__forceinline void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
   this->effectLifetime = 200;
   this->arcHeight = 10.0f;
   particle->SetTexture("effect\\coin_a.bmp");
@@ -268,20 +265,9 @@ void CThrowItemEffect::Open() {
         }
         break;
       }
-      case EF_THROW_MULTIPLE_COIN: {
-        this->effectLifetime = 200;
-        this->arcHeight = 10.0f;
-        particle->SetTexture("effect\\coin_a.bmp");
-        particle->scale = 2.5f;
-        particle->SetColor(255, 200, 0);
-        particle->angle = 330.0f;
-        particle->speedParameter = 2.0f;
-        particle->alpha = 255;
-        const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
-        particle->destinationBlend = 6;
-        particle->offset = offset;
+      case EF_THROW_MULTIPLE_COIN:
+        this->InitCoinParticle(particle);
         break;
-      }
       case EF_KAIHOU:
         if (CGameActor* owner = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
           if (owner->charmType == CHARM_TYPE_WATER) {
@@ -383,44 +369,12 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
     particle->SetTexture("유저인터페이스\\item\\쿠나이_화.bmp");
     this->InitSpinParticle(particle);
     particle->speedParameter = 1.0f;
-  case EF_THROW_HAPPOKUNAI: {
-    this->effectLifetime = 200;
-    this->arcHeight = 1.0f;
-    particle->SetTexture("유저인터페이스\\item\\쿠나이_독.bmp");
-    particle->scale = 3.0f;
-    particle->SetColor(255, 200, 255);
-    particle->angle = 330.0f;
-    particle->speedParameter = 1.5f;
-    particle->alpha = 255;
-    particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
-    particle->destinationBlend = 6;
-    if (this->sourceActor == 0) {
-      const vector3d source = {this->position[0] - 8.0f, this->position[1], this->position[2]};
-      this->sourcePosition[1] = source.y;
-      this->sourcePosition[2] = source.z;
-      this->sourcePosition[0] = source.x;
-    }
+  case EF_THROW_HAPPOKUNAI:
+    this->InitKunaiParticle(particle);
     break;
-  }
-  case EF_THROW_MULTIPLE_COIN: {
-    this->effectLifetime = 200;
-    this->arcHeight = 10.0f;
-    particle->SetTexture("effect\\coin_a.bmp");
-    particle->scale = 2.5f;
-    particle->SetColor(255, 200, 0);
-    particle->angle = 330.0f;
-    particle->speedParameter = 2.0f;
-    particle->alpha = 255;
-    vector3d offset;
-    offset.x = this->position[0];
-    offset.y = this->position[1] - 8.0f;
-    offset.z = this->position[2];
-    particle->destinationBlend = 6;
-    particle->offsetX = offset.x;
-    particle->offsetY = offset.y;
-    particle->offsetZ = offset.z;
+  case EF_THROW_MULTIPLE_COIN:
+    this->InitCoinParticle(particle);
     break;
-  }
   case EF_KAIHOU:
     if (CGameActor* owner = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
       if (owner->charmType == CHARM_TYPE_WATER) {
@@ -793,35 +747,7 @@ void CVolcanoEffect::AddRings() {
       }
       }
 
-      switch (this->id) {
-      case EF_GANBANTEIN:
-      case EF_LANDPROTECTOR:
-      case EF_GUMGANG6:
-        particle->SetTexture("effect\\ring_white.tga");
-        break;
-      case EF_VOLCANO:
-      case EF_GUMGANG7:
-        particle->SetTexture("effect\\ring_red.tga");
-        break;
-      case EF_DELUGE:
-      case EF_GUMGANG5:
-        particle->SetTexture("effect\\ring_blue.tga");
-        break;
-      case EF_VIOLENTGALE:
-        particle->SetTexture("effect\\magic_green.tga");
-        break;
-      case EF_GUMGANG2:
-      case EF_GUMGANG3:
-      case EF_GUMGANG8:
-        particle->SetTexture("effect\\ring_yellow.tga");
-        break;
-      case EF_GUMGANG4:
-        particle->SetTexture("effect\\ring_purple.tga");
-        break;
-      case EF_GUMGANG9:
-        particle->SetTexture("effect\\ring_brown.tga");
-        break;
-      }
+      this->SetRingTexture(particle, this->id);
 
       particle->InitParticleQuad(particle->vertices);
       this->particles.push_back(particle);
@@ -1043,22 +969,6 @@ void CVolcanoEffect::RenderParticle(CParticle* particle) {
 // FUNCTION: fn_19245
 void CVolcanoEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CParticle* particle = *it;
-    if (!particle || particle->columnIndex <= 0) {
-      continue;
-    }
-
-    particle->destinationBlend = 6;
-
-    const int segment = particle->columnIndex;
-    ParticleQuad quad;
-    quad.billboard = false;
-    quad.unused = false;
-    quad.depth = true;
-    quad.top = 0.0f;
-    quad.bottom = 1.0f;
-    quad.left = static_cast<float>(segment - 1) / 21.0f;
-    quad.right = static_cast<float>(segment) / 21.0f;
-    particle->Render(quad);
+    this->RenderParticle(*it);
   }
 }
