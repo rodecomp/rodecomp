@@ -80,6 +80,8 @@ template void CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemDat
 template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::ClearItems();
 template void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::ClearItems();
 template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::ClearItems();
+template int CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::AddData(const AdventureGuide::CQuestInfo& value, bool refresh);
+template int CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::AddData(const Guide_Intro::Contents& value, bool refresh);
 
 // OFFSET: 0x009C2D90
 // FUNCTION: fn_13999
@@ -408,7 +410,7 @@ void CUIIntro::OnInit() {
   }
 
   for (const auto& entry : intro.texts) {
-    this->contents->data.push_back(entry.second);
+    this->contents->AddData(entry.second, false);
   }
 
   this->contents->UpdateScrollBar();
@@ -621,6 +623,19 @@ void CUIItem::LoadPage(int type, int id) {
   this->navigationButton->Show(WINDOW_HIDDEN);
 }
 
+// OFFSET: 0x009E0850
+// FUNCTION: fn_52297
+void CUIItem::ShowButtons(int visible) {
+  this->findButton->Show(visible);
+  this->navigationButton->Show(visible);
+}
+
+// OFFSET: 0x009E0880
+// FUNCTION: fn_52310
+void CUIMonster::ShowButtons(int visible) {
+  this->navigationButton->Show(visible);
+}
+
 // OFFSET: 0x009DDE50
 // FUNCTION: fn_14350
 void CUIMonster::LoadPage(int, int) {
@@ -638,7 +653,7 @@ void CUIQuest::LoadPage(int type, int id) {
     data.id = key;
     data.contents = content;
     data.type = type;
-    this->questList->data.push_back(data);
+    this->questList->AddData(data, false);
     if (type == ADVENTURE_GUIDE_EPISODE && !g_renewQuestMgr->IsNewQuest(content.questId)) {
       g_renewQuestMgr->AddStatusRequest(content.questId);
     }

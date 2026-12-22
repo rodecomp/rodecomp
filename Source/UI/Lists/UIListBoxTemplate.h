@@ -715,6 +715,10 @@ public:
   // FUNCTION: fn_51107
   // OFFSET: 0x00A55530
   // FUNCTION: fn_49611
+  // OFFSET: 0x009DB150
+  // FUNCTION: fn_52292
+  // OFFSET: 0x009DB040
+  // FUNCTION: fn_52289
   int AddData(const D& value, bool refresh) {
     this->data.push_back(value);
     if (refresh) {

@@ -113,6 +113,7 @@ public:
   void OnSelectItem(CUIItemInfo* item, const CItemData& data);
   void RequestNavigation();
   void SearchNavigation();
+  void ShowButtons(int visible);
 
   /* 0080 */ CUIListBoxEx<CUIItemInfo, CItemData>* itemList;
   /* 0084 */ CUIImageButton* findButton;
@@ -137,6 +138,7 @@ public:
   void OnSelectMonster(CUIMonsterInfo* item, const CMonsterData& data);
   void BindMonster(CUIMonsterInfo* item, const CMonsterData& data);
   void SearchNavigation();
+  void ShowButtons(int visible);
 
   /* 0080 */ CUIListBoxEx<CUIMonsterInfo, CMonsterData>* monsterList;
   /* 0084 */ CUIImageButton* navigationButton;
