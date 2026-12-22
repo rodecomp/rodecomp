@@ -786,14 +786,24 @@ void UIEditCtrl_Custom::DrawLabel(int x, int y, const char* text) {
     return;
   }
 
-  const unsigned char bold = this->labelBold;
-  const std::uint32_t color = this->textColor;
+  this->DrawOutlinedLabel(x, y, text, this->textColor, outline, 0, 0, 12, this->labelBold);
+}
+
+// OFFSET: 0x0089E4A0
+// FUNCTION: fn_52176
+void UIEditCtrl_Custom::DrawOutlinedLabel(
+  int x, int y, const char* text, std::uint32_t color, std::uint32_t outline, int length, int family, int height, unsigned char bold
+) {
+  if (length > 0) {
+    length = static_cast<int>(std::strlen(text));
+  }
+
   TextContext context(*this->geometry.surface);
-  context.SetFont(0, 12, bold, 0);
+  context.SetFont(family, height, bold, 0);
   context.SetColor(color);
-  context.Draw(x, y, text, 0);
+  context.Draw(x, y, text, length);
   context.SetColor(outline);
-  context.Draw(x - 1, y, text, 0);
+  context.Draw(x - 1, y, text, length);
 }
 
 // OFFSET: 0x0087E1F0
