@@ -590,15 +590,16 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
   }
 
   for (int i = 0; i != 4; ++i) {
-    const float rotated = vertices[i].y * cosine + vertices[i].x * sine;
-    auto& screen = this->m_screen;
-    const float dx = vertices[i].x * cosine - vertices[i].y * sine;
-    vertices[i].x = (dx + (transform->x - 320.0f)) * scale + screen.x;
+    const float x = vertices[i].x;
+    const float y = vertices[i].y;
+    const float rotatedX = x * cosine - y * sine;
+    const float rotatedY = x * sine + y * cosine;
+    vertices[i].x = (rotatedX + (transform->x - 320.0f)) * scale + this->m_screen.x;
     if (g_session.IsScreenShakeActive()) {
-      const float shake = screenY - screen.y;
-      vertices[i].y = (screen.y - ((transform->y - 240.0f) + rotated) * scale) + (shake + shake);
+      const float shake = screenY - this->m_screen.y;
+      vertices[i].y = (this->m_screen.y - ((transform->y - 240.0f) + rotatedY) * scale) + (shake + shake);
     } else {
-      vertices[i].y = ((transform->y - 240.0f) + rotated) * scale + screen.y;
+      vertices[i].y = ((transform->y - 240.0f) + rotatedY) * scale + this->m_screen.y;
     }
   }
 
