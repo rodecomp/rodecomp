@@ -337,7 +337,7 @@ void EquipmentProperties::CEquipmentAttachable::Load(bool force) {
     if (lua_type(state, -1) == LUA_TTABLE) {
       this->CallOnStartEquip(state);
       lua_getfield(state, -1, "OnStartPretendEquip");
-      this->m_owner->m_pretend |= lua_type(state, -1) == LUA_TBOOLEAN;
+      this->m_owner->AddPretend(lua_type(state, -1) == LUA_TBOOLEAN);
       lua_settop(state, -2);
     }
     lua_settop(state, -2);
@@ -547,12 +547,24 @@ void EquipmentProperties::CEquipment::NotifyProperties(const COLORREF& color, bo
   }
 }
 
+// OFFSET: 0x0068D240
+// FUNCTION: fn_52207
+void EquipmentProperties::CEquipment::AddPretend(bool pretend) {
+  this->m_pretend |= pretend;
+}
+
+// OFFSET: 0x0068D270
+// FUNCTION: fn_52210
+void EquipmentProperties::CEquipment::SetInfo(CEquipmentInfo* info) {
+  this->m_info = info;
+}
+
 // OFFSET: 0x0068A420
 // FUNCTION: fn_05604
 EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* item) : CEquipment(), m_active(true) {
   this->m_id = std::atoi(item->itemId.c_str());
   this->m_type = item->wearLocation;
-  this->m_info = CEquipmentPropertiesMgr::GetInstance()->FindEquipmentInfo(this->m_id);
+  this->SetInfo(CEquipmentPropertiesMgr::GetInstance()->FindEquipmentInfo(this->m_id));
   const EquipSlots slots = g_session.GetEquipSlots(this->m_type);
   this->inventoryIndex = std::get<0>(slots);
 
