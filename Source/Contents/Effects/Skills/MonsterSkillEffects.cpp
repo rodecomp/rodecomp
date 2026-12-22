@@ -208,8 +208,7 @@ bool CSprArrowEffect::IsAlive() {
 // OFFSET: 0x0070C800
 // FUNCTION: fn_07138
 void CSprArrowEffect::OnProcess() {
-  const float ticks =
-      static_cast<float>(static_cast<double>(timeGetTime() - static_cast<unsigned int>(this->startTick)) / 24.0);
+  const float ticks = static_cast<float>((timeGetTime() - static_cast<unsigned int>(this->startTick)) / 24.0);
   float delay = this->delayFrames;
   if (ticks < delay) {
     return;
@@ -2471,7 +2470,7 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
   int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
   angle %= 360;
   particle->angle = static_cast<float>(angle);
-  particle->alpha = static_cast<int>(static_cast<float>(particle->elapsedFrames) * 4.25f);
+  particle->alpha = static_cast<int>(particle->elapsedFrames * 4.25f);
 
   matrix rotation;
   rotation.MakeZRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
@@ -3071,9 +3070,9 @@ void CRandomOptEffect::Init() {
       if (particle) {
         const int segment = particle->columnIndex;
         const float height = g_sinTable[segment * 9] * particle->speedParameter;
-        const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
+        const int step = static_cast<int>(particle->angleParameter / 20.0f);
         const int angle =
-            static_cast<int>(static_cast<float>(step * segment) + particle->angle) %
+            static_cast<int>(step * segment + particle->angle) %
             360;
         const float cosine = g_cosTable[angle];
         const float sine = g_sinTable[angle];
@@ -3150,7 +3149,7 @@ bool CRandomOptEffect::IsAlive() {
 // FUNCTION: fn_49230
 __forceinline void CRandomOptEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
-    const int angle = static_cast<int>(static_cast<float>(particle->rowIndex) + particle->angle + 3.0f);
+    const int angle = static_cast<int>(particle->rowIndex + particle->angle + 3.0f);
     particle->angle = static_cast<float>(angle);
 
     matrix rotation;
@@ -5144,7 +5143,7 @@ void CCylinderEffect::UpdateParticle(CParticle* particle) {
   particle->vertices[3].y = back.bottom.y;
   particle->vertices[3].z = back.bottom.z;
 
-  angle = static_cast<float>(static_cast<double>(particle->speedParameter) + baseAngle);
+  angle = static_cast<float>(particle->speedParameter + baseAngle);
 }
 
 // OFFSET: 0x0070FC80
@@ -5186,7 +5185,7 @@ void CCylinderEffect::OnProcess() {
     particle->vertices[3].y = back.bottom.y;
     particle->vertices[3].z = back.bottom.z;
 
-    angle = static_cast<float>(static_cast<double>(particle->speedParameter) + baseAngle);
+    angle = static_cast<float>(particle->speedParameter + baseAngle);
   }
 }
 
