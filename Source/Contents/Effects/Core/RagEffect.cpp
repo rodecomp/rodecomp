@@ -19794,6 +19794,93 @@ void CRagEffect::TexturedClassChange(char kind) {
   this->lastPrim->InitSegment();
 }
 
+// OFFSET: 0x00C39270
+// FUNCTION: fn_50850
+__declspec(safebuffers) void CRagEffect::Sight2() {
+  this->placement.position = this->parent->placement.position;
+  const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
+  RenderVertex vertex{0.0f, 0.0f, 0.0f, 0.0f, 0u, 0xFF000000u, 0.0f, 0.0f};
+  g_renderer->Project(&this->parent->placement.position.x, view, vertex);
+  this->tlvertX = vertex.x;
+  this->tlvertY = vertex.y;
+  if (this->stateCnt % 2 == 0) {
+    const int angle = static_cast<int>(this->stateCnt * -5.0f);
+    const float sine = ClientSine(angle);
+    const float cosine = ClientCosine(angle);
+    GetRadian(angle);
+    const float radius = 15.0f;
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->state.duration = 20;
+    vector3d& upper = this->lastPrim->state.deltaPos2;
+    upper.x = radius * sine;
+    upper.y = -20.0f;
+    upper.z = -radius * cosine;
+    this->lastPrim->state.deltaPosAccel.y = 0.1f;
+    this->lastPrim->state.animSpeed = 3;
+    this->lastPrim->state.size = 2.5f;
+    this->lastPrim->state.sizeSpeed = -0.1f;
+    this->lastPrim->state.alpha = 50.0f;
+    this->lastPrim->state.alphaSpeed = -3.0f;
+    this->lastPrim->SetSpriteName("이팩트\\Sight.spr");
+    this->lastPrim->SetActionName("이팩트\\Sight.act");
+    this->lastPrim->InitSegment();
+  }
+}
+
+// OFFSET: 0x00C1E290
+// FUNCTION: fn_50851
+bool CRagEffect::KingsGrace() {
+  this->placement.position = this->parent->placement.position;
+  if (this->stateCnt == 0) {
+    const vector3d offset = {0.0f, 0.0f, 0.0f};
+    for (int angle = 0; angle < 360; angle += 90) {
+      this->lastPrim = this->LaunchEffectPrim(PP_GLOW_DISC, offset);
+      this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+      this->lastPrim->state.duration = this->duration;
+      this->lastPrim->state.slots[0].life = 1;
+      this->lastPrim->state.slots[0].height[0] = 0.0f;
+      this->lastPrim->state.slots[0].height[1] = 0.0f;
+      this->lastPrim->state.slots[0].height[2] = 0.0f;
+      this->lastPrim->state.slots[0].height[3] = 0.0f;
+      this->lastPrim->state.slots[0].height[4] = 0.0f;
+      this->lastPrim->state.slots[0].height[5] = 0.0f;
+      this->lastPrim->state.slots[0].height[6] = static_cast<float>(angle);
+      this->lastPrim->state.slots[0].height[7] = -8.0f;
+      this->lastPrim->state.slots[0].height[8] = 0.0f;
+      this->lastPrim->state.slots[0].height[9] = 0.0f;
+      this->lastPrim->state.slots[0].height[10] = 0.0f;
+      this->lastPrim->state.slots[0].distance = 8.0f;
+      this->lastPrim->state.slots[0].flag1[0] = 1;
+      this->lastPrim->state.slots[0].alphaB = 0;
+      this->lastPrim->state.slots[0].process = 0;
+      this->lastPrim->state.totalTexture = 1;
+      this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+      this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\lg_kings_grace.tga", 0, false, true, false);
+    }
+  }
+  return true;
+}
+
+// OFFSET: 0x00C6E280
+// FUNCTION: fn_50852
+void CRagEffect::BubbleSpiralPair() {
+  CopyVector(this->placement.position, this->parent->placement.position);
+  if (this->stateCnt == 0) {
+    this->BubbleSpiralKind(45, "", 0);
+    this->BubbleSpiralKind(25, "", 0);
+  }
+}
+
+// OFFSET: 0x00C6E2D0
+// FUNCTION: fn_50853
+void CRagEffect::BeginSpellFireRing() {
+  CopyVector(this->placement.position, this->parent->placement.position);
+  if (this->stateCnt == 0) {
+    PlayEffectWaveAt(*this, "effect\\EF_BeginSpell.wav", 0.0f);
+    this->QuadRingStackSized("effect\\YBfire_01.bmp", 6);
+  }
+}
+
 // OFFSET: 0x00C213C0
 // FUNCTION: fn_20087
 bool CRagEffect::OnProcess3() {

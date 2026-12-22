@@ -533,6 +533,10 @@ struct CRagEffect : CRenderObject {
   virtual void Init(EffectActor* parent, int id, vector3d deltaPos);
   void LoadScene(const char* name);
   virtual int GetDuration();
+  void Sight2();
+  bool KingsGrace();
+  void BubbleSpiralPair();
+  void BeginSpellFireRing();
   virtual void SetStateDuration(int duration);
 
   /* 0138 */ EffectActor* parent;
