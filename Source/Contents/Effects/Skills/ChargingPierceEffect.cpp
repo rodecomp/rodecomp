@@ -193,6 +193,23 @@ bool CChargingPierceNewEffect::IsAlive() {
   return this->ActorExists();
 }
 
+// OFFSET: 0x00703830
+// FUNCTION: fn_50915
+void CChargingPierceEffect::CreateSpark(int index, int) {
+  if (!this->sparks[index]) {
+    CParticle* spark = CreateParticle(&this->positionVector, 0x101);
+    spark->effectId = this->id;
+    spark->columnIndex = 1;
+    spark->rowIndex = 0;
+    spark->groupIndex = 1;
+    spark->SetTexture("effect\\new_chargingpierce\\cha_orb.bmp");
+    spark->scale = 1.5f;
+    spark->depthOffset = 0.035f;
+    spark->InitParticleQuad(spark->vertices);
+    this->sparks[index] = spark;
+  }
+}
+
 // OFFSET: 0x00703DC0
 // FUNCTION: fn_07030
 void CChargingPierceEffect::OnProcess() {

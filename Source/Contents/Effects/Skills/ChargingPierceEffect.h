@@ -38,6 +38,7 @@ public:
   bool IsAlive() override;
 
   int ActiveCount();
+  void CreateSpark(int index, int count);
   __declspec(noinline) void SetCount(std::uint64_t count);
   __declspec(noinline) void UpdateParticle(CEZ2STRParticle* particle, int index);
 
