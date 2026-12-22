@@ -8096,7 +8096,8 @@ void CEffectPrim::PrimGIExplosion() {
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
-  if (this->state.master == nullptr) {
+  CRagEffect* const mp = this->state.master;
+  if (mp == nullptr) {
     return false;
   }
 
