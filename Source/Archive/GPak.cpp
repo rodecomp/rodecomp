@@ -639,6 +639,18 @@ unsigned int GPakEx::CiphertextLength(unsigned int blockSize, unsigned int lengt
   return rounded - rounded % blockSize;
 }
 
+// OFFSET: 0x00642D10
+// FUNCTION: fn_52190
+unsigned int GPakEx::CipherModeBase::BlockSize() const {
+  return this->m_cipher->BlockSize();
+}
+
+// OFFSET: 0x00642D20
+// FUNCTION: fn_52192
+unsigned int GPakEx::CipherModeBase::KeyLength() const {
+  return this->m_cipher->KeyLength();
+}
+
 // OFFSET: 0x00642D30
 // FUNCTION: fn_51642
 void GPakEx::IncrementCounterByOne(std::uint8_t* counter, unsigned int size) {

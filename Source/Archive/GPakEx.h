@@ -163,6 +163,8 @@ namespace GPakEx {
     virtual void ResizeBuffers();
     virtual void ProcessData(const std::uint8_t* input, std::uint8_t* output, unsigned int length) = 0;
 
+    unsigned int BlockSize() const;
+    unsigned int KeyLength() const;
     unsigned int CiphertextLength(unsigned int length, bool pad) const;
     unsigned int Process(std::span<const std::uint8_t> input, std::span<std::uint8_t> output, bool pad);
     void SetKey(std::span<const std::uint8_t> key);
