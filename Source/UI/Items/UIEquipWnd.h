@@ -17,6 +17,8 @@ class UIEquipWnd : public UIFrameWnd {
 public:
   UIEquipWnd();
   const char* OptionOffTooltip();
+  const char* CartTooltip();
+  bool IsCartHidden() const;
   bool IsEquipViewHidden() const;
   int DamageSkinSlotAt(int x, int y) const;
   bool NeedsFrameRefresh() override;

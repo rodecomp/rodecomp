@@ -24,6 +24,7 @@ public:
   ~UIItemCollectionWnd() override;
   bool MatchesDisplayedItem(const ITEM_INFO& item) const;
   bool MatchesItemCards(const ITEM_INFO& item) const;
+  void HideCloseButton();
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
 
@@ -94,6 +95,7 @@ class UIItemCollection_ComparisonWnd : public UIItemCollectionWnd {
 public:
   UIItemCollection_ComparisonWnd();
   ~UIItemCollection_ComparisonWnd() override;
+  void MoveBesideItem();
   void OnCreate(int width, int height) override;
   void Move(int x, int y) override;
   void OnLBtnDown(int x, int y) override;
@@ -106,6 +108,7 @@ class UICombinedCardItemCollection_ComparisonWnd : public UIItemCollectionWnd {
 public:
   UICombinedCardItemCollection_ComparisonWnd();
   ~UICombinedCardItemCollection_ComparisonWnd() override;
+  void MoveBesideItem();
   void OnCreate(int width, int height) override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnUp(int x, int y) override;

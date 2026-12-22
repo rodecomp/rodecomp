@@ -1941,6 +1941,91 @@ void UISelectCartWnd::OnLBtnDown(int x, int y) {
   }
 }
 
+// OFFSET: 0x008D9E30
+// FUNCTION: fn_52061
+void UISelectCartWnd::CartPosition(int index, int type, int* x, int* y) {
+  *x = (index % 5) * 70;
+  *y = (index / 5) * 82 + 28;
+  switch (type) {
+  case CART_TYPE_HANDCART:
+  case CART_TYPE_HANDCART_1:
+    *y -= 13;
+    break;
+  case CART_TYPE_HANDCART_3:
+    *x += 18;
+    *y -= 10;
+    break;
+  case CART_TYPE_HANDCART_4:
+    *x += 15;
+    *y -= 5;
+    break;
+  case CART_TYPE_HANDCART_5:
+  case CART_TYPE_HANDCART_6:
+  case CART_TYPE_HANDCART_7:
+  case CART_TYPE_HANDCART_8:
+    *x += 13;
+    break;
+  case CART_TYPE_GIFT_BOX:
+    *y = (index / 5) * 82 + 15;
+    break;
+  case CART_TYPE_PORING_CARGO:
+    *x += 16;
+    *y -= 13;
+    break;
+  case CART_TYPE_PORING:
+    *y = (index / 5) * 82 + 5;
+    break;
+  case CART_TYPE_MAGIC:
+    *x += 4;
+    *y -= 10;
+    break;
+  }
+}
+
+// OFFSET: 0x008F6810
+// FUNCTION: fn_52063
+void UISelectCartWnd::ResizeForCount(int count) {
+  if (count != 0) {
+    this->Resize(this->geometry.width, ((count - 1) / 5 + 1) * 98);
+  }
+}
+
+// OFFSET: 0x008D9CE0
+// FUNCTION: fn_52065
+const char* UIEquipWnd::CartTooltip() {
+  return g_session.cartType > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : "";
+}
+
+// OFFSET: 0x008D9FD0
+// FUNCTION: fn_52068
+bool UIEquipWnd::IsCartHidden() const {
+  return g_session.cartType <= 0;
+}
+
+// OFFSET: 0x008DA360
+// FUNCTION: fn_52072
+void UIItemCollectionWnd::HideCloseButton() {
+  this->m_closeButton->Enable(0);
+}
+
+// OFFSET: 0x008D3A50
+// FUNCTION: fn_52074
+void UICombinedCardItemCollection_ComparisonWnd::MoveBesideItem() {
+  UIWindow* window = g_windowMgr.LookupWindow(WID_COMBINEDCARDITEMCOLLECTIONWND);
+  if (window) {
+    this->UIFrameWnd::Move(window->geometry.x - window->geometry.width, window->geometry.y);
+  }
+}
+
+// OFFSET: 0x008D3A80
+// FUNCTION: fn_52076
+void UIItemCollection_ComparisonWnd::MoveBesideItem() {
+  UIWindow* window = g_windowMgr.LookupWindow(WID_ITEMCOLLECTIONWND);
+  if (window) {
+    UIFrameWnd::Move(window->geometry.x - window->geometry.width, window->geometry.y);
+  }
+}
+
 // OFFSET: 0x008CE2C0
 // FUNCTION: fn_12069
 void UISelectCartWnd::AddCart(int index, int type) {
@@ -2012,9 +2097,7 @@ void UISelectCartWnd::RefreshCartTypes() {
   }
 
   const int count = static_cast<int>(this->cartTypes.size());
-  if (count != 0) {
-    this->Resize(this->geometry.width, ((count - 1) / 5 + 1) * 98);
-  }
+  this->ResizeForCount(count);
 }
 
 // OFFSET: 0x008CE990
@@ -2032,9 +2115,7 @@ void UISelectCartWnd::SetCartTypes(const char* types, int count, int context) {
   for (std::vector<int>::iterator cart = this->cartTypes.begin(); cart != this->cartTypes.end(); ++cart, ++index) {
     this->AddCart(index, *cart);
   }
-  if (count != 0) {
-    this->Resize(this->geometry.width, ((count - 1) / 5 + 1) * 98);
-  }
+  this->ResizeForCount(count);
 }
 
 // OFFSET: 0x008F3860
@@ -2937,10 +3018,7 @@ int UICombinedCardItemCollection_ComparisonWnd::SendMsg(UIWindow* sender, int me
     return this->UIItemCollectionWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 
-  UIWindow* window = g_windowMgr.LookupWindow(WID_COMBINEDCARDITEMCOLLECTIONWND);
-  if (window) {
-    this->UIFrameWnd::Move(window->geometry.x - window->geometry.width, window->geometry.y);
-  }
+  this->MoveBesideItem();
   return 0;
 }
 
@@ -3153,10 +3231,7 @@ int UIItemCollection_ComparisonWnd::SendMsg(UIWindow* sender, int message, std::
     return this->UIItemCollectionWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 
-  UIWindow* window = g_windowMgr.LookupWindow(WID_ITEMCOLLECTIONWND);
-  if (window) {
-    UIFrameWnd::Move(window->geometry.x - window->geometry.width, window->geometry.y);
-  }
+  this->MoveBesideItem();
   return 0;
 }
 
@@ -3651,7 +3726,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_otherButton->SetSize(this->m_otherButton->BitmapWidth(), this->m_otherButton->BitmapHeight());
     this->m_otherButton->Move(x, g_session.cartType > 0 ? bottom - 60 : bottom + 170);
     this->m_otherButton->SetId(ID_EQUIP_OPTION_OPEN);
-    this->m_otherButton->SetTooltip(g_session.cartType > 0 ? LookupMessage(MSI_OPENCARTWINDOW) : "");
+    this->m_otherButton->SetTooltip(this->CartTooltip());
     this->AddChild(this->m_otherButton);
   }
 

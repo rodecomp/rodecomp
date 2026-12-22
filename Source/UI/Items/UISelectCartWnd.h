@@ -18,6 +18,8 @@ public:
   void OnLBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void AddCart(int index, int type);
+  void CartPosition(int index, int type, int* x, int* y);
+  void ResizeForCount(int count);
   void RefreshCartTypes();
   void SelectCart(int id);
   void SetCartTypes(const char* types, int count, int context);
