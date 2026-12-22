@@ -959,8 +959,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       const float backRightX = backRight.x;
       backRight.x = backRightX * rotCos;
       backRight.y = backRightX * rotSin + this->state.slots[ec].height[0];
-      const int backLeftRaw = side[0] + 180;
-      const int backLeftAngle = backLeftRaw >= 360 ? backLeftRaw - 360 : backLeftRaw;
+      const int backLeftAngle = side[0] + 180 >= 360 ? side[0] + 180 - 360 : side[0] + 180;
       vector3d backLeft;
       backLeft.x = this->state.slots[ec].maxHeight * g_cosTable[backLeftAngle];
       backLeft.z = this->state.slots[ec].maxHeight * g_sinTable[backLeftAngle];
@@ -1080,52 +1079,57 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
         angle -= 360;
       }
 
-      int leftAngle = angle - 25;
-      if (leftAngle < 0) {
-        leftAngle += 360;
-      }
-      int rightAngle = angle + 25;
-      if (rightAngle >= 360) {
-        rightAngle -= 360;
+      int side[2];
+      side[0] = angle - 25;
+      int turn = side[0];
+      if (turn < 0) {
+        turn += 360;
       }
       vector3d left;
-      left.x = this->state.slots[ec].maxHeight * g_cosTable[leftAngle];
-      left.z = this->state.slots[ec].maxHeight * g_sinTable[leftAngle];
-      const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
-      const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
+      left.x = this->state.slots[ec].maxHeight * g_cosTable[turn];
+      left.z = this->state.slots[ec].maxHeight * g_sinTable[turn];
       const float leftX = left.x;
-      left.x = leftX * rotCos;
-      left.y = leftX * rotSin + this->state.slots[ec].height[0];
+      left.x = leftX * g_cosTable[this->state.slots[ec].rotStart];
+      left.y = leftX * g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].height[0];
+      side[1] = angle + 25;
+      turn = side[1];
+      if (turn >= 360) {
+        turn -= 360;
+      }
       vector3d right;
-      right.x = this->state.slots[ec].maxHeight * g_cosTable[rightAngle];
-      right.z = this->state.slots[ec].maxHeight * g_sinTable[rightAngle];
+      right.x = this->state.slots[ec].maxHeight * g_cosTable[turn];
+      right.z = this->state.slots[ec].maxHeight * g_sinTable[turn];
       const float rightX = right.x;
-      right.x = rightX * rotCos;
-      right.y = rightX * rotSin + this->state.slots[ec].height[0];
-      const int high = angle + 25;
-      const int low = angle - 25;
-      const int backRightAngle = high - 180 < 0 ? high - 180 + 360 : high - 180;
+      right.x = rightX * g_cosTable[this->state.slots[ec].rotStart];
+      right.y = rightX * g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].height[0];
+      side[1] -= 180;
+      if (side[1] < 0) {
+        side[1] += 360;
+      }
       vector3d backRight;
-      backRight.x = this->state.slots[ec].maxHeight * g_cosTable[backRightAngle];
-      backRight.z = this->state.slots[ec].maxHeight * g_sinTable[backRightAngle];
+      backRight.x = this->state.slots[ec].maxHeight * g_cosTable[side[1]];
+      backRight.z = this->state.slots[ec].maxHeight * g_sinTable[side[1]];
       const float backRightX = backRight.x;
-      backRight.x = backRightX * rotCos;
-      backRight.y = backRightX * rotSin + this->state.slots[ec].height[0];
-      const int backLeftAngle = low + 180 >= 360 ? low + 180 - 360 : low + 180;
+      backRight.x = backRightX * g_cosTable[this->state.slots[ec].rotStart];
+      backRight.y = backRightX * g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].height[0];
+      side[0] += 180;
+      if (side[0] >= 360) {
+        side[0] -= 360;
+      }
       vector3d backLeft;
-      backLeft.x = this->state.slots[ec].maxHeight * g_cosTable[backLeftAngle];
-      backLeft.z = this->state.slots[ec].maxHeight * g_sinTable[backLeftAngle];
+      backLeft.x = this->state.slots[ec].maxHeight * g_cosTable[side[0]];
+      backLeft.z = this->state.slots[ec].maxHeight * g_sinTable[side[0]];
       const float backLeftX = backLeft.x;
-      backLeft.x = backLeftX * rotCos;
-      backLeft.y = backLeftX * rotSin + this->state.slots[ec].height[0];
+      backLeft.x = backLeftX * g_cosTable[this->state.slots[ec].rotStart];
+      backLeft.y = backLeftX * g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].height[0];
 
       float remain = dist;
       int dir = this->state.slots[ec].riseAngle;
       vector3d bend0{};
       if (dist > firstBendDistance) {
+        bend0.x = g_cosTable[dir] * g_fireflyGroundOffset;
+        bend0.z = g_sinTable[dir] * g_fireflyGroundOffset;
         remain = dist - firstBendDistance;
-        bend0.x = g_cosTable[dir] * firstBendDistance;
-        bend0.z = g_sinTable[dir] * firstBendDistance;
       }
       vector3d bend1{};
       if (dist > 33.0f) {
