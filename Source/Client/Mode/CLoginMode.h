@@ -384,6 +384,7 @@ public:
   void SubD97EF0(int);
   void SubD97F00(int);
   void OpenAccountRegistration();
+  bool SetSessionFlag(int value);
   void ReceiveLoginErrorDetail(const LoginErrorDetailPacket* packet);
   void ReceiveLoginError(const LoginErrorPacket* packet);
   void ReceiveBillingInfo(const unsigned char* packet);

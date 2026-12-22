@@ -1673,6 +1673,13 @@ void CLoginMode::ReceiveAckEncryption(const unsigned char* packet) {
   );
 }
 
+// OFFSET: 0x00D9CFB0
+// FUNCTION: fn_51402
+bool CLoginMode::SetSessionFlag(int value) {
+  g_session.SetFlag(value);
+  return true;
+}
+
 // OFFSET: 0x00D9CFD0
 // FUNCTION: fn_22315
 void CLoginMode::ReceiveLoginErrorDetail(const LoginErrorDetailPacket* packet) {
