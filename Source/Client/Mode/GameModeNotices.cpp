@@ -1269,7 +1269,7 @@ void CGameMode::ReceiveGuildAgitList(const unsigned char* packet) {
   GuildInfo* guildInfo = &g_guildInfo;
 
   guildInfo->ClearAgitIds();
-  const int count = header->length - 4;
+  const int count = header->length - sizeof(VariablePacketHeader);
   for (int i = 0; i < count; ++i) {
     unsigned char value[1];
     memcpy_s(value, sizeof(value), packet + sizeof(VariablePacketHeader) + i, sizeof(value));
@@ -1459,7 +1459,7 @@ void CGameMode::ReceiveItem1784List(const unsigned char* data) {
     return;
   }
 
-  const unsigned int count = (packet->length - 6) / sizeof(Item1784Entry);
+  const unsigned int count = (packet->length - offsetof(Item1784ListPacket, entries)) / sizeof(Item1784Entry);
   g_session.ClearInventoryCategoryItems(9);
   char name[256];
   std::memset(name, 0, sizeof(name));
@@ -1919,7 +1919,7 @@ void CGameMode::OpenServiceWindow(unsigned char type) {
       AccountRequestPacket request;
       request.id = ID_CZ_REQ_BANKING_CHECK;
       request.aid = g_session.m_aid;
-      GetRagConnection().Send(6, &request);
+      GetRagConnection().Send(sizeof(request), &request);
     }
     break;
   case SERVICE_WINDOW_STYLING:
@@ -4492,7 +4492,7 @@ struct RodexMailListHeader {
 // FUNCTION: fn_22043
 void CGameMode::ReceiveRodexMailList(const unsigned char* packet) {
   const RodexMailListHeader* header = reinterpret_cast<const RodexMailListHeader*>(packet);
-  int offset = 5;
+  int offset = sizeof(RodexMailListHeader);
   while (header->length > offset) {
     const RodexMailListEntry* entry = reinterpret_cast<const RodexMailListEntry*>(packet + offset);
     RodexMailMap* mails = nullptr;
@@ -4532,7 +4532,7 @@ void CGameMode::ReceiveRodexMailList(const unsigned char* packet) {
       mails->insert(std::make_pair(entry->mailId, mail));
     }
 
-    offset += entry->titleLength + 0x29;
+    offset += entry->titleLength + offsetof(RodexMailListEntry, title);
   }
 
   if (packet[4] == 1) {
@@ -4575,7 +4575,7 @@ struct Window227EntriesPacket {
 // FUNCTION: fn_22116
 void CGameMode::ReceiveStatusChangeList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const StatusChangeListPacket*>(data);
-  const int count = (packet->length - 9u) >> 1;
+  const int count = (packet->length - offsetof(StatusChangeListPacket, values)) / sizeof(std::uint16_t);
   const std::uint16_t* values = packet->values;
   for (int index = 0; index < count; ++index) {
     this->ApplyStatusChange(packet->aid, packet->on, 0x37F, 0, values[index], 0, 0, 0, 0);
@@ -4616,7 +4616,7 @@ void CGameMode::ReceiveStatusChangeExtended(const unsigned char* data) {
 // FUNCTION: fn_22137
 void CGameMode::ReceiveWindow227Entries(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const Window227EntriesPacket*>(data);
-  const unsigned int count = (packet->length - 4u) >> 1;
+  const unsigned int count = (packet->length - offsetof(Window227EntriesPacket, entries)) / sizeof(std::uint16_t);
   if (count == 0) {
     PacketIdOnly request;
     request.id = ID_CZ_CANCEL_MERGE_ITEM;
@@ -5706,7 +5706,7 @@ struct QuestHuntUpdatePacket2 {
 // FUNCTION: fn_21851
 void CGameMode::ReceiveQuestHuntUpdate(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const QuestHuntUpdatePacket*>(data);
-  const int count = (packet->length - 6) / sizeof(QuestHuntUpdateEntry);
+  const int count = (packet->length - offsetof(QuestHuntUpdatePacket, entries)) / sizeof(QuestHuntUpdateEntry);
   std::vector<std::string> notices;
   CRenewQuestMgr* manager;
   for (int i = 0; i < count; ++i) {
@@ -5755,7 +5755,7 @@ void CGameMode::ReceiveQuestHuntUpdate(const unsigned char* data) {
 // FUNCTION: fn_21852
 void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const QuestHuntUpdatePacket2*>(data);
-  const int count = (packet->length - 6) / sizeof(QuestHuntUpdateEntry2);
+  const int count = (packet->length - offsetof(QuestHuntUpdatePacket2, entries)) / sizeof(QuestHuntUpdateEntry2);
   std::vector<std::string> notices;
   CRenewQuestMgr* manager;
   for (int i = 0; i < count; ++i) {
@@ -7319,7 +7319,7 @@ void CGameMode::ReceiveGuildPositionUpdate(const unsigned char* data) {
     return;
   }
 
-  const int count = (packet->length - 4) / sizeof(GuildPositionUpdateEntry);
+  const int count = (packet->length - offsetof(GuildPositionUpdatePacket, entries)) / sizeof(GuildPositionUpdateEntry);
   for (int i = 0; i < count; ++i) {
     GuildPositionUpdateEntry position = packet->entries[i];
     char name[25];
@@ -7598,7 +7598,7 @@ void CGameMode::ReceivePartyRoster(const unsigned char* packet) {
 // FUNCTION: fn_22124
 void CGameMode::ReceivePartyInfo2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PartyRosterListPacket*>(data);
-  int remaining = (packet->length - 0x1C) / sizeof(PartyRosterRecord50);
+  int remaining = (packet->length - offsetof(PartyRosterListPacket, entries)) / sizeof(PartyRosterRecord50);
   std::vector<PartyRosterEntry> members;
   const PartyRosterRecord50* entries = packet->entries;
   if (remaining >= 1) {
