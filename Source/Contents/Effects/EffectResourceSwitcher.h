@@ -43,6 +43,7 @@ public:
 // INLINED
   __forceinline CEZ2STREffectMgr() {
   }
+  ~CEZ2STREffectMgr() override;
 
   /* 0004 */ std::map<std::string, EZ2STREffectInfo> effects;
 

@@ -39,6 +39,11 @@ inline std::map<std::string, EZ2STREffectRecord>::_Mybase::~_Tree() noexcept {
 EffectResourceSwitcher::EffectResourceSwitcher() : CEffect(EF_NONE), active(0), effect(nullptr), spawnPosition{0.0f, 0.0f, 0.0f} {
 }
 
+// OFFSET: 0x005A1D20
+// FUNCTION: fn_51206
+CEZ2STREffectMgr::~CEZ2STREffectMgr() {
+}
+
 // OFFSET: 0x005A2090
 // FUNCTION: fn_03082
 void EffectResourceSwitcher::RetireEffects() {
