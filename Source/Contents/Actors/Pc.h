@@ -102,6 +102,7 @@ public:
   CRes* GetEquipAction(unsigned slot) const;
   CRes* GetEquipSprite(int slot) const;
   int JobActionBase(int state);
+  int GetMotionFrameCount(int state);
   void OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth);
   void ResetAppearance();
   void CloseGaugeWindow();

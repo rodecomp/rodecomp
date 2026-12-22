@@ -2223,6 +2223,26 @@ CRes* CPc::LoadFirstJobSprite() {
   return ResourceMgr::Instance().Load(name.c_str());
 }
 
+// OFFSET: 0x00DAABF0
+// FUNCTION: fn_51386
+int CPc::GetMotionFrameCount(int state) {
+  CActRes* action = this->GetActRes();
+  if (!action) {
+    return 0;
+  }
+
+  if (!this->render.animationSequenceActive && !this->render.timedSequenceActive && !this->render.frameSequenceActive) {
+    if (this->GetMonsterTransformJob() > 0) {
+      this->ActionBase(state);
+    } else {
+      this->JobActionBase(state);
+    }
+  }
+
+  this->Get8Dir(this->render.angle);
+  return action->FrameCount(this->render.previousAnimation);
+}
+
 // OFFSET: 0x00DAAD80
 // FUNCTION: fn_22577
 __declspec(noinline) int CPc::JobActionBase(int state) {
