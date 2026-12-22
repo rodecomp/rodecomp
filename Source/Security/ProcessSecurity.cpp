@@ -171,6 +171,15 @@ int ProcessModuleApi::EnumerateModulesToolhelp(DWORD processId, ProcessModuleCal
   return result;
 }
 
+// OFFSET: 0x00AEA9D0
+// FUNCTION: fn_51455
+int ProcessModuleApi::EnumerateModules(DWORD processId, ProcessModuleCallback callback, void* argument) {
+  if (IsLegacyWindows() == TRUE) {
+    return this->EnumerateModulesToolhelp(processId, callback, argument);
+  }
+
+  return this->EnumerateModulesPsapi(processId, callback, argument);
+}
 
 // OFFSET: 0x00AEABD0
 // FUNCTION: fn_51459
@@ -205,6 +214,31 @@ int ProcessModuleApi::EnumerateModulesPsapi(DWORD processId, ProcessModuleCallba
   return result;
 }
 
+// OFFSET: 0x00AEAD30
+// FUNCTION: fn_51463
+int ProcessModuleApi::FindModuleToolhelp(DWORD processId, DWORD moduleId, MODULEENTRY32* output, DWORD size) {
+  MODULEENTRY32 entry = {};
+  const HANDLE snapshot = reinterpret_cast<decltype(&CreateToolhelp32Snapshot)>(this->createSnapshot)(TH32CS_SNAPMODULE, processId);
+  if (snapshot == INVALID_HANDLE_VALUE) {
+    GetLastError();
+    return 0;
+  }
+
+  entry.dwSize = sizeof(entry);
+  BOOL found = reinterpret_cast<decltype(&Module32First)>(this->moduleFirst)(snapshot, &entry);
+  while (found && entry.th32ModuleID != moduleId) {
+    found = reinterpret_cast<decltype(&Module32Next)>(this->moduleNext)(snapshot, &entry);
+  }
+
+  int result = 0;
+  if (found) {
+    std::memcpy(output, &entry, size);
+    result = 1;
+  }
+
+  CloseHandle(snapshot);
+  return result;
+}
 
 // OFFSET: 0x00AEAE10
 // FUNCTION: fn_51466
