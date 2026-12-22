@@ -59,6 +59,8 @@ public:
   virtual ~RuneData();
 
   bool IsSame(const RuneData& other) const;
+  bool HasTagId(int tagId) const;
+  bool NameContains(std::string text) const;
   std::int64_t GetId() const;
   int IsActive() const;
   std::uint8_t GetActiveState() const;
@@ -203,6 +205,7 @@ public:
   int GetGradeValue(RuneSetData* runeSet);
   RuneData* FindRune(int tagId, int type, std::int64_t id, unsigned int* index);
   RuneSetData* GetRuneSet(int tagId, int runeSetId);
+  RuneSetReward* GetRuneSetReward(int tagId, int runeSetId);
   int GetSelectTag() const;
   std::vector<Decom_ItemInfo>* FindDecomType(int typeId);
   DecomTypes* FindItemDecom(int itemId);

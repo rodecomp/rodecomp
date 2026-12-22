@@ -898,6 +898,37 @@ int CRuneSystemMgr::SetRuneGrade(int tagId, int type, std::int64_t id, int grade
   return RUNE_GRADE_UPDATE_NO_INCREASE;
 }
 
+// OFFSET: 0x00766A90
+// FUNCTION: fn_51598
+RuneSetReward* CRuneSystemMgr::GetRuneSetReward(int tagId, int runeSetId) {
+  CTagData* tag = this->GetTag(tagId);
+  if (!tag) {
+    return nullptr;
+  }
+
+  RuneSetData* runeSet = static_cast<RuneSetData*>(tag->FindRune(0, runeSetId, nullptr));
+  if (!runeSet) {
+    return nullptr;
+  }
+
+  return &runeSet->m_reward;
+}
+
+// OFFSET: 0x00768100
+// FUNCTION: fn_51617
+bool RuneData::NameContains(std::string text) const {
+  if (this->m_name.find(text) != std::string::npos) {
+    return true;
+  }
+  return false;
+}
+
+// OFFSET: 0x00768230
+// FUNCTION: fn_51620
+bool RuneData::HasTagId(int tagId) const {
+  return this->m_tagId == tagId;
+}
+
 // OFFSET: 0x00768A00
 // FUNCTION: fn_08161
 bool CRuneSystemMgr::SetRewardStep(int tagId, std::int64_t id, int step) {
