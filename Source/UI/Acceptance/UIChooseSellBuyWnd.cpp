@@ -10289,7 +10289,9 @@ UISpellListWnd::UISpellListWnd() : UIItemIdentifyWnd() {
 int UIPetEggListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
   switch (message) {
   case UM_ADDITEM: {
-    const ITEM_INFO item = g_session.LookupClientItemByIdentity(static_cast<std::uint32_t>(argument2));
+    const char* itemName = reinterpret_cast<const char*>(argument1);
+    const std::uint32_t identity = static_cast<std::uint32_t>(argument2);
+    const ITEM_INFO item = g_session.LookupClientItemByIdentity(identity);
     this->m_items.push_back(item);
     this->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     return 0;
@@ -10307,7 +10309,7 @@ int UIPetEggListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->m_scroll = previous + this->m_rows - 1;
     } else {
-      this->m_scroll = previous + static_cast<int>(argument1);
+      this->m_scroll += static_cast<int>(argument1);
     }
     if (previous != this->m_scroll) {
       this->UpdateScroll();
