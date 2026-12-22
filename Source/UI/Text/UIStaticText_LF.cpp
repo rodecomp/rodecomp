@@ -61,3 +61,8 @@ void UIStaticText_LF::SetText(std::string text) {
   this->Resize(this->geometry.width, height);
   this->Invalidate();
 }
+
+// OFFSET: 0x00947C20
+// FUNCTION: fn_51315
+UIStaticText_LF::~UIStaticText_LF() = default;
+
