@@ -329,6 +329,7 @@ public:
   void EraseLinkedLink(std::vector<NaviLink>::iterator& it);
   CNavi_Link();
   CNavi_Link(int type, int index, const char* name, const char* title, tagPOINT cell, CNaviInfo* info, CNaviInfo* linkedInfo, tagPOINT linkedCell);
+  CNavi_Link(int type, const CNavi_Object* object, CNaviInfo* linkedInfo, std::pair<int, int> linkedCell);
 
   ~CNavi_Link() override;
   int GetId() const override;

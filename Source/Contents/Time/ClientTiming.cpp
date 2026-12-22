@@ -99,6 +99,24 @@ CNavi_Link::CNavi_Link(
   this->depth = 0;
 }
 
+// OFFSET: 0x00B8C3D0
+// FUNCTION: fn_51821
+CNavi_Link::CNavi_Link(int type, const CNavi_Object* object, CNaviInfo* linkedInfo, std::pair<int, int> linkedCell) : linkedCell(0, 0) {
+  this->type = type;
+  this->index = object->GetIndex();
+  if (object->GetName()) {
+    this->name = object->GetName();
+  }
+  if (object->GetTitle()) {
+    this->title = object->GetTitle();
+  }
+  this->cell = object->GetCell();
+  this->info = object->GetInfo();
+  this->linkedInfo = linkedInfo;
+  this->linkedCell = linkedCell;
+  this->depth = 0;
+}
+
 // OFFSET: 0x00B8C5E0
 // FUNCTION: fn_19424
 CNaviInfo::CNaviInfo(int index, const char* name, const char* title, int cellX, int cellY, int type) {
@@ -527,6 +545,17 @@ void CSession::SetHotkeySkillLevel(std::uint32_t skillLevel, int index) {
   this->hotkeySkillLevels[index] = skillLevel;
 }
 
+// OFFSET: 0x00E26560
+// FUNCTION: fn_51826
+void CSession::UppercaseAndPrint(std::string& text) {
+  for (char* cursor = text.data(); *cursor; ++cursor) {
+    if (islower(*cursor)) {
+      *cursor -= 'a' - 'A';
+    }
+  }
+  puts(text.c_str());
+}
+
 // OFFSET: 0x00E08750
 // FUNCTION: fn_23766
 SessionRecord6144 CSession::FindAchievementRecord(int key) const {
@@ -569,6 +598,32 @@ void CSession::RefreshTrackedAchievement(int id) {
         found->objectives[i].completed = value == info.rewards[i].targetCount;
       }
     }
+  }
+}
+
+// OFFSET: 0x00E00230
+// FUNCTION: fn_51823
+void CSession::SetExchangeItem(ITEM_INFO item) {
+  bool found = false;
+  for (int index = 0; index < 10; ++index) {
+    if (this->m_exchangeItems[index].quantity != 0 && this->m_exchangeItems[index].itemIndex == item.itemIndex) {
+      this->m_exchangeItems[index].quantity = item.quantity;
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
+    for (int index = 0; index < 10; ++index) {
+      if (this->m_exchangeItems[index].quantity == 0) {
+        this->m_exchangeItems[index] = item;
+        break;
+      }
+    }
+  }
+
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
+    window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
 }
 

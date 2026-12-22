@@ -879,6 +879,7 @@ public:
   void SetHotkeyDescription(const char* description, int index);
   void SetHotkeyDescription(const char* description, std::uint32_t skillLevel, int index);
   void SetHotkeySkillLevel(std::uint32_t skillLevel, int index);
+  void UppercaseAndPrint(std::string& text);
   std::int32_t MemberColor(int index);
   SessionShop* FindShop(const int& shopId);
   int FindShopId(std::string name);
@@ -903,6 +904,7 @@ public:
   void AssignItemShortcut(std::uint32_t id, int slot);
   void ClearAdditionalShortcutSkills();
   bool IsPetAccessory(int itemId);
+  void SetExchangeItem(ITEM_INFO item);
   void AddItemSlot(ITEM_INFO item);
   SessionShop* GetShop(int shopId);
   void SetShopFlag(int shopId, char flag);
