@@ -15,6 +15,7 @@ public:
   DeviceOwnerDX9& operator=(const DeviceOwnerDX9&) = delete;
   HRESULT Initialize(HWND window, UINT adapter);
   HRESULT CreateDevice(UINT adapter);
+  HRESULT Reset();
   bool SelectFullscreenMode(DWORD adapter, UINT width, UINT height, D3DFORMAT format);
   __declspec(noinline) HRESULT AcquireBackBuffer();
   void SetInitialStates();

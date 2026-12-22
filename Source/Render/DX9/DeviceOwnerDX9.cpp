@@ -196,6 +196,20 @@ HRESULT DeviceOwnerDX9::Initialize(HWND value, UINT selectedAdapter) {
   return D3D_OK;
 }
 
+// OFFSET: 0x0054C260
+// FUNCTION: fn_51698
+HRESULT DeviceOwnerDX9::Reset() {
+  if (!this->device) {
+    return static_cast<HRESULT>(0x8200000Eu);
+  }
+
+  if (this->presentation.Windowed == TRUE) {
+    return this->device->ResetEx(&this->presentation, nullptr);
+  }
+
+  return this->device->ResetEx(&this->presentation, &this->displayMode);
+}
+
 // OFFSET: 0x0054C2A0
 // FUNCTION: fn_01919
 void DeviceOwnerDX9::SetInitialStates() {
