@@ -229,7 +229,7 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
         const WORD sourceAlpha = static_cast<WORD>(input[column] >> 24);
         const BYTE blue = GetBValue(destination[column]) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
         const BYTE green = GetGValue(destination[column]) * (255 - sourceAlpha) / 255 + GetGValue(input[column]) * sourceAlpha / 255;
-        const BYTE red = GetRValue(destination[column]) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
+        const auto red = GetRValue(destination[column]) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
         destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (blue << 16) + (green << 8) + red;
       } else if (input[column] != 0xFFFF00FF) {
         destination[column] = input[column] - 0x01000000;
