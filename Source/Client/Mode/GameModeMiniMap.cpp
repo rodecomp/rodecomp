@@ -918,17 +918,15 @@ void CGameMode::RefreshMiniMapTooltips() {
 // OFFSET: 0x00CD0B30
 // FUNCTION: fn_21254
 void CGameMode::UpdateMiniMapTooltip() {
-  int id = this->miniMapIllustration.id;
-  if (id > ILLUSTRATION_MULTI_CENTER - 1) {
+  if (this->miniMapIllustration.id > ILLUSTRATION_MULTI_CENTER - 1 || this->miniMapIllustration.id == ILLUSTRATION_CLEAR) {
     this->RefreshMiniMapTooltips();
-    id = this->miniMapIllustration.id;
-    if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
-      g_windowMgr.CloseWindow(WID_ILLUSTWND);
+    if (this->miniMapIllustration.id != ILLUSTRATION_CLEAR) {
+      return;
     }
-  } else if (id == ILLUSTRATION_CLEAR) {
-    this->RefreshMiniMapTooltips();
-    id = this->miniMapIllustration.id;
-    if (id == ILLUSTRATION_CLEAR && g_windowMgr.illustWnd != nullptr) {
+  }
+
+  if (this->miniMapIllustration.id == ILLUSTRATION_CLEAR) {
+    if (g_windowMgr.illustWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_ILLUSTWND);
     }
   } else if (this->miniMapIllustration.text.size() != 0) {
@@ -938,10 +936,10 @@ void CGameMode::UpdateMiniMapTooltip() {
       g_miniMapTooltipId = this->miniMapIllustration.id;
       std::sprintf(g_miniMapTooltipText, this->miniMapIllustration.text.c_str());
     } else {
-      if (id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapIllustration.text.c_str()) == 0) {
+      if (this->miniMapIllustration.id == g_miniMapTooltipId && std::strcmp(g_miniMapTooltipText, this->miniMapIllustration.text.c_str()) == 0) {
         return;
       }
-      g_miniMapTooltipId = id;
+      g_miniMapTooltipId = this->miniMapIllustration.id;
       std::sprintf(g_miniMapTooltipText, this->miniMapIllustration.text.c_str());
     }
 
