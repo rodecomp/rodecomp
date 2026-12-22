@@ -19,6 +19,7 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UISpriteButton.h"
+#include "UI/Buttons/UITextureButton.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Status/UIBasicInfoWnd.h"
@@ -35,6 +36,10 @@ UIButton::UIButton() : UIWindow(0) {
 // OFFSET: 0x00851340
 // FUNCTION: fn_10690
 UIButton::~UIButton() = default;
+
+// OFFSET: 0x00851E80
+// FUNCTION: fn_51349
+UITextureButton::~UITextureButton() = default;
 
 // OFFSET: 0x00851560
 // FUNCTION: fn_45636

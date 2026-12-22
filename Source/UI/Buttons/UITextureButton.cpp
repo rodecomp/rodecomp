@@ -23,10 +23,6 @@ UITextureButton::UITextureButton()
   this->toggled = 0;
 }
 
-// OFFSET: 0x00851E80
-// FUNCTION: fn_51349
-UITextureButton::~UITextureButton() = default;
-
 // OFFSET: 0x0085E070
 // FUNCTION: fn_10822
 void UITextureButton::Paint() {
