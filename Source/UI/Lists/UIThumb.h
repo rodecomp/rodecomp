@@ -44,6 +44,7 @@ public:
 
 class CUIHThumb : public CUIVThumb {
 public:
+  ~CUIHThumb() override;
   CUIHThumb();
   void Paint() override;
   void OnLBtnDown(int x, int y) override;

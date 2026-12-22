@@ -10,6 +10,7 @@
 
 class CUIStaticText : public CUIControl {
 public:
+  ~CUIStaticText() override;
   CUIStaticText();
 
   void OnMouseHover(int x, int y) override;

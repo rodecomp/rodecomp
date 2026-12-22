@@ -3307,3 +3307,27 @@ void TitleBarHelper::ToggleParentHeight() {
     g_snapMgr.MoveEdge(this->parent, 0, delta, 3);
   }
 }
+
+// OFFSET: 0x009ED910
+// FUNCTION: fn_51277
+CUIHThumb::~CUIHThumb() = default;
+
+// OFFSET: 0x009C0030
+// FUNCTION: fn_51314
+CUIStaticText::~CUIStaticText() = default;
+
+// OFFSET: 0x009C00C0
+// FUNCTION: fn_51317
+CUITextViewer::~CUITextViewer() = default;
+
+// OFFSET: 0x009BFFA0
+// FUNCTION: fn_51320
+CUIStaticImage::~CUIStaticImage() = default;
+
+// OFFSET: 0x009C0150
+// FUNCTION: fn_51321
+CUITitleBar::~CUITitleBar() = default;
+
+// OFFSET: 0x00A44030
+// FUNCTION: fn_51322
+CUIEditBox::~CUIEditBox() = default;

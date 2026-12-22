@@ -298,6 +298,7 @@ public:
 
 class CUIStaticImage : public CUIControl {
 public:
+  ~CUIStaticImage() override;
   // OFFSET: 0x009BE0C0
   // FUNCTION: fn_13945
   explicit CUIStaticImage() : CUIControl(), image(), tooltip(), transparent(0), scale(100), imageName() {
@@ -322,6 +323,7 @@ public:
 
 class CUITitleBar : public CUIControl {
 public:
+  ~CUITitleBar() override;
   // INLINED
   explicit CUITitleBar()
       : CUIControl(), resizable(1), left(), middle(), right(), leftName(), middleName(), rightName(), savedParentHeight(), titleText(nullptr),
@@ -359,6 +361,7 @@ class CUIEditCtrl;
 
 class CUIEditBox : public CUIControl {
 public:
+  ~CUIEditBox() override;
   // INLINED
   explicit CUIEditBox()
       : CUIControl(), backgroundColor(0xF7F7F7), borderColor(0xC6C6C6), borderWidth(1), editLeft(0), editTop(0), editRight(0), editBottom(0),

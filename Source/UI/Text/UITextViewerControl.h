@@ -14,6 +14,7 @@ class CUIVScrollBar;
 
 class CUITextViewer : public CUIControl {
 public:
+  ~CUITextViewer() override;
   // OFFSET: 0x009BE300
   // FUNCTION: fn_13947
   CUITextViewer()
