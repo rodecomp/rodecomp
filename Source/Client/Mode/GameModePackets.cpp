@@ -29980,15 +29980,14 @@ void CGameMode::ReceiveSeekParty(const unsigned char* data) {
 void CGameMode::ReceiveServerTime(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_TIME*>(data);
   if (g_pingLogEnabled) {
-    std::FILE* file = std::fopen("PingLog.txt", "at");
+    FILE *file = fopen("PingLog.txt", "at");
     if (file) {
-      const std::uint32_t tick = g_pingLogTicks.front();
-      const int elapsed = static_cast<int>(tick - g_pingLogFirstTick);
-      std::fprintf(file, "%10.2f\t%10d\n", static_cast<float>(elapsed) / 1000.0f, timeGetTime() - tick);
-      std::fclose(file);
+      fprintf(file, "%10.2f\t%10d\n", static_cast<float>(g_pingLogTicks.front() - g_pingLogFirstTick) / 1000.0f, timeGetTime() - g_pingLogTicks.front());
+      fclose(file);
     }
     g_pingLogTicks.pop_front();
   }
+
   if (this->serverTimeSyncCount == 0) {
     g_session.SetServerTime(packet->time);
   } else {
@@ -30004,15 +30003,21 @@ void CGameMode::ReceiveServerTime(const unsigned char* data) {
 void CGameMode::ReceiveWearEquipItemAck2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_WEAR_EQUIP_ACK*>(data);
   this->waitingWearEquipAck = timeGetTime() - 2000;
-  if (packet->result == 0) {
+  switch (packet->result) {
+  case ITEM_EQUIP_ACK_OK: {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
     if (item.itemIndex > 0) {
-      item.wearLocation = packet->wearLocation;
       item.sprite = packet->wItemSpriteNumber;
+      item.wearLocation = packet->wearLocation;
       g_session.OnItemEquipped(item);
     }
-  } else if (packet->result == 1) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID)), 0xFF, 7, 0, 0);
+    break;
+  }
+  case ITEM_EQUIP_ACK_FAILLEVEL: {
+    const char* text = LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 7, 0, 0);
+    return;
+  }
   }
 }
 
@@ -30021,15 +30026,23 @@ void CGameMode::ReceiveWearEquipItemAck2(const unsigned char* data) {
 void CGameMode::ReceiveWearEquipItemAck(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_WEAR_EQUIP_ACK*>(data);
   this->waitingWearEquipAck = timeGetTime() - 2000;
-  if (packet->result == 1) {
+  switch (packet->result) {
+  case ACK_REQ_EQUIP_FAILURE:
+  case ACK_REQ_EQUIP_FAILURE_LEVEL:
+    {
+      const char* text = LookupMessage(MSI_CAN_NOT_EQUIP_ITEM);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 7, 0, 0);
+    }
+    break;
+  case ACK_REQ_EQUIP_SUCCESS: {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
     if (item.itemIndex > 0) {
-      item.wearLocation = packet->wearLocation;
       item.sprite = packet->wItemSpriteNumber;
+      item.wearLocation = packet->wearLocation;
       g_session.OnItemEquipped(item);
     }
-  } else if (packet->result == 0 || packet->result == 2) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM)), 0xFF, 7, 0, 0);
+    break;
+  }
   }
 }
 
@@ -30111,29 +30124,29 @@ void CGameMode::ReceivePartyJoinRequest(const unsigned char* data) {
 // OFFSET: 0x00D51670
 // FUNCTION: fn_50907
 void CGameMode::ReceiveGuildJoinRequest(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const GuildInvitationPacket*>(data);
-  char name[25] = {};
-  std::memcpy(name, packet->name, sizeof(packet->name));
-  if (g_forbiddenWords.Contains(name)) {
-    std::string masked;
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_JOIN_GUILD*>(data);
+  char name[25];
+  std::memcpy(name, packet->guildName, 24);
+  name[24] = 0;
+  if (g_forbiddenWords.Contains(name) == true) {
+    std::string masked("");
     g_forbiddenWords.Mask(name, &masked);
   }
-  UIWindow* window = g_windowMgr.EnsureWindow(WID_JOINGUILDACCEPTWND);
-  window->SendMsg(nullptr, UM_SET_JOIN_GUILD_MSG, packet->aid, reinterpret_cast<std::intptr_t>(name), 0, 0);
+  g_windowMgr.EnsureWindow(WID_JOINGUILDACCEPTWND)->SendMsg(nullptr, UM_SET_JOIN_GUILD_MSG, packet->guildId, reinterpret_cast<std::intptr_t>(name), 0, 0);
 }
 
 // OFFSET: 0x00D51530
 // FUNCTION: fn_50908
 void CGameMode::ReceiveGuildAllyRequest(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const GuildInvitationPacket*>(data);
-  char name[25] = {};
-  std::memcpy(name, packet->name, sizeof(packet->name));
-  if (g_forbiddenWords.Contains(name)) {
-    std::string masked;
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_JOIN_GUILD*>(data);
+  char name[25];
+  std::memcpy(name, packet->guildName, 24);
+  name[24] = 0;
+  if (g_forbiddenWords.Contains(name) == true) {
+    std::string masked("");
     g_forbiddenWords.Mask(name, &masked);
   }
-  UIWindow* window = g_windowMgr.EnsureWindow(WID_ALLYGUILDACCEPTWND);
-  window->SendMsg(nullptr, UM_SET_ALLY_GUILD_MSG, packet->aid, reinterpret_cast<std::intptr_t>(name), 0, 0);
+  g_windowMgr.EnsureWindow(WID_ALLYGUILDACCEPTWND)->SendMsg(nullptr, UM_SET_ALLY_GUILD_MSG, packet->guildId, reinterpret_cast<std::intptr_t>(name), 0, 0);
 }
 
 // OFFSET: 0x00D31560
@@ -30144,11 +30157,11 @@ void CGameMode::ReceiveItemThrowAck(const unsigned char* data) {
     this->isWaitingCancelExchangeItem = 0;
     g_session.ResetSlots();
   }
+
   ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
   if (item.itemIndex > 0 && packet->count > 0) {
-    const std::string name = item.DisplayName(0);
-    const std::string message = FormatOwnedString(LookupMessage(MSI_DROP_ITEM), name.c_str(), packet->count);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0xFFFF00, 6, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_DROP_ITEM), item.DisplayName(0).c_str(), packet->count).c_str()),
+                           0xFFFF00, 6, 0, 0);
   }
   g_session.RemoveInventoryItem(packet->index, packet->count);
   this->waitingItemThrowAck = 0;
