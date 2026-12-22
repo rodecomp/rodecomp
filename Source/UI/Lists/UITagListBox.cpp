@@ -352,19 +352,7 @@ int UITagListBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
   case UM_SCROLLHORZPAGEUP:
   case UM_SCROLLHORZPAGEDOWN: {
     UIListBox::SendMsg(sender, message, argument1, argument2, argument3, argument4);
-    const int offset = this->horizontalOffset;
-    for (unsigned int index = 0; index < this->m_tagWindows.size(); ++index) {
-      UITagButton* tag = this->m_tagWindows[index];
-      if (tag) {
-        const int line = tag->m_value;
-        if (line >= this->topLine && line < this->geometry.height / this->lineHeight - this->bottomMargin + this->topLine) {
-          tag->Enable(1);
-          tag->Move(tag->geometry.x - this->horizontalOffset + offset, (line - this->topLine) * this->lineHeight + 3);
-        } else {
-          tag->Enable(0);
-        }
-      }
-    }
+    this->MoveTagButtons();
     break;
   }
   case UM_TEXT_LBTN_UP:
@@ -673,16 +661,33 @@ __forceinline int UITagListBox::WrappedLineLength(const char* text, int length, 
   return static_cast<int>(current - text);
 }
 
-namespace {
-  // INLINED
-  int LineEnd(int end, const std::vector<UITagListBox::STagInfoV2>& tags) {
-    for (std::size_t index = 0; index < tags.size(); ++index) {
-      if (end > tags[index].startOffset && end < tags[index].endOffset) {
-        return tags[index].startOffset;
+// OFFSET: 0x009B9C60
+// FUNCTION: fn_52083
+int UITagListBox::LineEnd(int end, const std::vector<STagInfoV2>& tags) const {
+  for (std::size_t index = 0; index < tags.size(); ++index) {
+    if (end > tags[index].startOffset && end < tags[index].endOffset) {
+      return tags[index].startOffset;
+    }
+  }
+
+  return end;
+}
+
+// OFFSET: 0x009BC440
+// FUNCTION: fn_52090
+void UITagListBox::MoveTagButtons() {
+  const int offset = this->horizontalOffset;
+  for (unsigned int index = 0; index < this->m_tagWindows.size(); ++index) {
+    UITagButton* tag = this->m_tagWindows[index];
+    if (tag) {
+      const int line = tag->m_value;
+      if (line >= this->topLine && line < this->geometry.height / this->lineHeight - this->bottomMargin + this->topLine) {
+        tag->Enable(1);
+        tag->Move(tag->geometry.x - this->horizontalOffset + offset, (line - this->topLine) * this->lineHeight + 3);
+      } else {
+        tag->Enable(0);
       }
     }
-
-    return end;
   }
 }
 
@@ -694,7 +699,7 @@ void UITagListBox::AppendTaggedLines(std::string text, std::vector<STagInfoV2>& 
   std::size_t position = 0;
   while (text.size() > position) {
     const char* start = buffer + position;
-    position = LineEnd(this->WrappedLineLength(start, static_cast<int>(text.size() - position), width) + static_cast<int>(position), tags);
+    position = this->LineEnd(this->WrappedLineLength(start, static_cast<int>(text.size() - position), width) + static_cast<int>(position), tags);
 
     std::string line(start, buffer + position);
     this->AddLine(line.c_str());

@@ -49,6 +49,8 @@ public:
   void SetTagButtonData(UITagButton* button, std::string data, int type);
   static __forceinline std::string __stdcall ItemName(int id);
   void AppendTaggedText(const char* text, int width);
+  int LineEnd(int end, const std::vector<STagInfoV2>& tags) const;
+  void MoveTagButtons();
   int WrappedLineLength(const char* text, int length, int width) const;
   std::pair<unsigned int, int> FindTagPosition(int offset, int lineCount);
   std::string StripColorTokens(TextSpan text);
