@@ -1,5 +1,6 @@
 #include "Utility/Text/TextEscapes.h"
 #include "Client/Application/ApplicationWindow.h"
+#include "Utility/Text/FormatString.h"
 
 #include <cstring>
 #include <windows.h>
@@ -18,6 +19,23 @@ void DecodeTextEscapes(std::string& text) {
   for (std::size_t position = text.find("\\\""); position != std::string::npos; position = text.find("\\\"")) {
     text.replace(position, 2, "\"");
   }
+}
+
+// OFFSET: 0x00AF4370
+// FUNCTION: fn_51979
+std::string FormatHexBytes(const char* bytes) {
+  if (bytes == nullptr) {
+    return "";
+  }
+
+  const int length = static_cast<int>(std::strlen(bytes));
+  std::string result = "";
+  result += FormatOwnedString("0x%02x", static_cast<unsigned char>(bytes[0]));
+  for (int index = 1; index < length; ++index) {
+    result += FormatOwnedString(", 0x%02x", static_cast<unsigned char>(bytes[index]));
+  }
+
+  return result;
 }
 
 // OFFSET: 0x00AF4520
