@@ -46,7 +46,7 @@ int UIChatHisBox::Number(std::string text) {
 int UIChatHisBox::DecodeCards(std::vector<std::int32_t>& fields, const char* text, int& position, const char& delimiter, const int& length, int field) {
   std::string value("");
   int count = 1;
-  std::vector<unsigned int> cards;
+  std::vector<int> cards;
   bool done = false;
 
   while (++position < length + 1) {
@@ -81,7 +81,7 @@ int UIChatHisBox::DecodeCards(std::vector<std::int32_t>& fields, const char* tex
 
 // OFFSET: 0x00893720
 // FUNCTION: fn_11506
-void UIChatHisBox::DecodeOptions(std::vector<unsigned int>& options, const char* text, int& position, const int& length, const char& separator,
+void UIChatHisBox::DecodeOptions(std::vector<int>& options, const char* text, int& position, const int& length, const char& separator,
                                  const char& recordSeparator) {
   std::string value("");
 
@@ -138,7 +138,7 @@ void UIChatHisBox::DecodeItemLinkFields(const std::string& text, std::vector<std
   strcpy_s(buffer, size, text.c_str());
   std::string value("");
   int optionCount = 0;
-  std::vector<unsigned int> options;
+  std::vector<int> options;
   int cardCount = 0;
   fields.resize(260);
   fields[6] = -1;
