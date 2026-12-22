@@ -655,3 +655,8 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   );
   this->AddChild(this->description);
 }
+
+// OFFSET: 0x00A776C0
+// FUNCTION: fn_51302
+SkillDelayInfo::CUIDelayItem::~CUIDelayItem() = default;
+

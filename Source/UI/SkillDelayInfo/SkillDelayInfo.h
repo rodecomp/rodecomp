@@ -37,6 +37,7 @@ public:
 class CUIDelayItem : public CUIListItem {
 public:
   __declspec(noinline) CUIDelayItem();
+  ~CUIDelayItem() override;
   CUITime* AddTime();
   void OnCreate(int width, int height) override;
   void OnInit() override;
