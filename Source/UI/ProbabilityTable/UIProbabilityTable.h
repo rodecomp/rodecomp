@@ -29,6 +29,7 @@ public:
 class CUIItem : public CUIListItem {
 public:
   __declspec(noinline) CUIItem();
+  ~CUIItem() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;

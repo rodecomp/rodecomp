@@ -184,6 +184,10 @@ namespace ProbabilityTable {
 CUIItem::CUIItem() : CUIListItem(), nameText(nullptr), probabilityText(nullptr), backgroundColor(0xFFFFFFFF) {
 }
 
+// OFFSET: 0x00A4D980
+// FUNCTION: fn_51344
+CUIItem::~CUIItem() = default;
+
 // OFFSET: 0x00A48A70
 // FUNCTION: fn_16118
 void CUIItem::OnCreate(int width, int height) {
