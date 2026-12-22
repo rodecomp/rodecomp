@@ -377,6 +377,7 @@
   "Source/Client/Application/ErrorDialog.cpp": 0,
   "Source/Client/Application/LaunchInfo.cpp": 0,
   "Source/Client/Application/Launcher.cpp": 0,
+  "Source/Client/Application/ReassemblySerialOutput.cpp": 0,
   "Source/Client/Application/Registry.cpp": 0,
   "Source/Client/Application/RegistryKey.cpp": 0,
   "Source/Client/Application/Timer.cpp": 0,
