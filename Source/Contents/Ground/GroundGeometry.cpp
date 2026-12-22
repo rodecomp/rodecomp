@@ -26,6 +26,23 @@ namespace {
     /* 0024 */ NormalVector side1;
   };
 
+  enum GroundDirection {
+    NORTHWEST,
+    NORTH,
+    NORTHEAST,
+    WEST,
+    EAST,
+    SOUTHWEST,
+    SOUTH,
+    SOUTHEAST,
+    DIRECTION_COUNT,
+  };
+
+  struct GroundNeighbor {
+    /* 0000 */ const GroundCell* cell;
+    /* 0004 */ const CellNormals* normals;
+  };
+
   // INLINED
   void NormalizeGroundNormal(float* vector) {
     const float length = SquareRoot(vector[1] * vector[1] + vector[0] * vector[0] + vector[2] * vector[2]);
@@ -182,8 +199,8 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const int topIndex = record.tiles[0];
 
       if (topIndex >= 0 && topIndex < resource.tileCount) {
-        const GroundTileRecord& tileRecord = resource.tiles[topIndex];
         GroundQuad& tile = this->tiles[topIndex];
+        const GroundTileRecord& tileRecord = resource.tiles[topIndex];
         tile.color = tileRecord.color;
         tile.texture = g_texMgr.Load(resource.textureNames[tileRecord.texture], 0, false, true, false);
         SetPoint(tile.vertices[0].position, static_cast<float>(column - this->width / 2) * this->cellSize, cell.heights[0], static_cast<float>(row - this->height / 2) * this->cellSize);
@@ -239,8 +256,8 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
         const int sideIndex = record.tiles[2];
 
         if (sideIndex >= 0 && sideIndex < resource.tileCount) {
-          GroundQuad& tile = this->tiles[sideIndex];
           const GroundTileRecord& tileRecord = resource.tiles[sideIndex];
+          GroundQuad& tile = this->tiles[sideIndex];
           tile.color = tileRecord.color;
           tile.texture = g_texMgr.Load(resource.textureNames[tileRecord.texture], 0, false, true, false);
           SetPoint(tile.vertices[0].position, static_cast<float>(column - this->width / 2 + 1) * this->cellSize, record.heights[3], static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
@@ -271,171 +288,149 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const CellNormals& cellNormals = normals[index];
       NormalVector smooth[4];
       VertexColor color;
-      const GroundCell* northwest;
-      const CellNormals* northwestNormals;
+      GroundNeighbor neighbors[DIRECTION_COUNT];
 
       if (column >= 1 && row >= 1) {
         const int neighbor = (row - 1) * this->width + column - 1;
-        northwest = &cells[neighbor];
-        northwestNormals = &normals[neighbor];
+        neighbors[NORTHWEST].cell = &cells[neighbor];
+        neighbors[NORTHWEST].normals = &normals[neighbor];
       } else {
-        northwestNormals = nullptr;
-        northwest = nullptr;
+        neighbors[NORTHWEST].normals = nullptr;
+        neighbors[NORTHWEST].cell = nullptr;
       }
-
-      const GroundCell* north;
-      const CellNormals* northNormals;
 
       if (row >= 1) {
         const int neighbor = (row - 1) * this->width + column;
-        north = &cells[neighbor];
-        northNormals = &normals[neighbor];
+        neighbors[NORTH].cell = &cells[neighbor];
+        neighbors[NORTH].normals = &normals[neighbor];
       } else {
-        northNormals = nullptr;
-        north = nullptr;
+        neighbors[NORTH].normals = nullptr;
+        neighbors[NORTH].cell = nullptr;
       }
-
-      const GroundCell* northeast;
-      const CellNormals* northeastNormals;
 
       if (column < this->width - 1 && row >= 1) {
         const int neighbor = (row - 1) * this->width + column + 1;
-        northeast = &cells[neighbor];
-        northeastNormals = &normals[neighbor];
+        neighbors[NORTHEAST].cell = &cells[neighbor];
+        neighbors[NORTHEAST].normals = &normals[neighbor];
       } else {
-        northeastNormals = nullptr;
-        northeast = nullptr;
+        neighbors[NORTHEAST].normals = nullptr;
+        neighbors[NORTHEAST].cell = nullptr;
       }
-
-      const GroundCell* west;
-      const CellNormals* westNormals;
 
       if (column >= 1) {
         const int neighbor = row * this->width + column - 1;
-        west = &cells[neighbor];
-        westNormals = &normals[neighbor];
+        neighbors[WEST].cell = &cells[neighbor];
+        neighbors[WEST].normals = &normals[neighbor];
       } else {
-        westNormals = nullptr;
-        west = nullptr;
+        neighbors[WEST].normals = nullptr;
+        neighbors[WEST].cell = nullptr;
       }
-
-      const GroundCell* east;
-      const CellNormals* eastNormals;
 
       if (column < this->width - 1) {
         const int neighbor = row * this->width + column + 1;
-        east = &cells[neighbor];
-        eastNormals = &normals[neighbor];
+        neighbors[EAST].cell = &cells[neighbor];
+        neighbors[EAST].normals = &normals[neighbor];
       } else {
-        eastNormals = nullptr;
-        east = nullptr;
+        neighbors[EAST].normals = nullptr;
+        neighbors[EAST].cell = nullptr;
       }
 
-      const GroundCell* southwest;
-      const CellNormals* southwestNormals;
-
-      if (column >= 1 && row + 1 < this->height) {
+      if (column >= 1 && row < this->height - 1) {
         const int neighbor = (row + 1) * this->width + column - 1;
-        southwest = &cells[neighbor];
-        southwestNormals = &normals[neighbor];
+        neighbors[SOUTHWEST].cell = &cells[neighbor];
+        neighbors[SOUTHWEST].normals = &normals[neighbor];
       } else {
-        southwestNormals = nullptr;
-        southwest = nullptr;
+        neighbors[SOUTHWEST].normals = nullptr;
+        neighbors[SOUTHWEST].cell = nullptr;
       }
-
-      const GroundCell* south;
-      const CellNormals* southNormals;
 
       if (row < this->height - 1) {
         const int neighbor = (row + 1) * this->width + column;
-        south = &cells[neighbor];
-        southNormals = &normals[neighbor];
+        neighbors[SOUTH].cell = &cells[neighbor];
+        neighbors[SOUTH].normals = &normals[neighbor];
       } else {
-        southNormals = nullptr;
-        south = nullptr;
+        neighbors[SOUTH].normals = nullptr;
+        neighbors[SOUTH].cell = nullptr;
       }
-
-      const GroundCell* southeast;
-      const CellNormals* southeastNormals;
 
       if (column < this->width - 1 && row < this->height - 1) {
         const int neighbor = (row + 1) * this->width + column + 1;
-        southeast = &cells[neighbor];
-        southeastNormals = &normals[neighbor];
+        neighbors[SOUTHEAST].cell = &cells[neighbor];
+        neighbors[SOUTHEAST].normals = &normals[neighbor];
       } else {
-        southeastNormals = nullptr;
-        southeast = nullptr;
+        neighbors[SOUTHEAST].normals = nullptr;
+        neighbors[SOUTHEAST].cell = nullptr;
       }
 
       SetPoint(smooth[0].values, 0.0f, 0.0f, 0.0f);
       Add(smooth[0].values, cellNormals.faces[0].values);
 
-      if (north && north->heights[2] == cell.heights[0]) {
-        Add(smooth[0].values, northNormals->faces[0].values);
-        Add(smooth[0].values, northNormals->faces[1].values);
+      if (neighbors[NORTH].cell && neighbors[NORTH].cell->heights[2] == cell.heights[0]) {
+        Add(smooth[0].values, neighbors[NORTH].normals->faces[0].values);
+        Add(smooth[0].values, neighbors[NORTH].normals->faces[1].values);
       }
 
-      if (west && west->heights[1] == cell.heights[0]) {
-        Add(smooth[0].values, westNormals->faces[0].values);
-        Add(smooth[0].values, westNormals->faces[1].values);
+      if (neighbors[WEST].cell && neighbors[WEST].cell->heights[1] == cell.heights[0]) {
+        Add(smooth[0].values, neighbors[WEST].normals->faces[0].values);
+        Add(smooth[0].values, neighbors[WEST].normals->faces[1].values);
       }
 
-      if (northwest && northwest->heights[3] == cell.heights[0]) {
-        Add(smooth[0].values, northwestNormals->faces[1].values);
+      if (neighbors[NORTHWEST].cell && neighbors[NORTHWEST].cell->heights[3] == cell.heights[0]) {
+        Add(smooth[0].values, neighbors[NORTHWEST].normals->faces[1].values);
       }
 
       SetPoint(smooth[1].values, 0.0f, 0.0f, 0.0f);
       Add(smooth[1].values, cellNormals.faces[0].values);
       Add(smooth[1].values, cellNormals.faces[1].values);
 
-      if (east && east->heights[0] == cell.heights[1]) {
-        Add(smooth[1].values, eastNormals->faces[0].values);
+      if (neighbors[EAST].cell && neighbors[EAST].cell->heights[0] == cell.heights[1]) {
+        Add(smooth[1].values, neighbors[EAST].normals->faces[0].values);
       }
 
-      if (north && north->heights[3] == cell.heights[1]) {
-        Add(smooth[1].values, northNormals->faces[1].values);
+      if (neighbors[NORTH].cell && neighbors[NORTH].cell->heights[3] == cell.heights[1]) {
+        Add(smooth[1].values, neighbors[NORTH].normals->faces[1].values);
       }
 
-      if (northeast && northeast->heights[2] == cell.heights[1]) {
-        Add(smooth[1].values, northeastNormals->faces[0].values);
-        Add(smooth[1].values, northeastNormals->faces[1].values);
+      if (neighbors[NORTHEAST].cell && neighbors[NORTHEAST].cell->heights[2] == cell.heights[1]) {
+        Add(smooth[1].values, neighbors[NORTHEAST].normals->faces[0].values);
+        Add(smooth[1].values, neighbors[NORTHEAST].normals->faces[1].values);
       }
 
       SetPoint(smooth[2].values, 0.0f, 0.0f, 0.0f);
       Add(smooth[2].values, cellNormals.faces[0].values);
       Add(smooth[2].values, cellNormals.faces[1].values);
 
-      if (west && west->heights[3] == cell.heights[2]) {
-        Add(smooth[2].values, westNormals->faces[1].values);
+      if (neighbors[WEST].cell && neighbors[WEST].cell->heights[3] == cell.heights[2]) {
+        Add(smooth[2].values, neighbors[WEST].normals->faces[1].values);
       }
 
-      if (south && south->heights[0] == cell.heights[2]) {
-        Add(smooth[2].values, southNormals->faces[0].values);
+      if (neighbors[SOUTH].cell && neighbors[SOUTH].cell->heights[0] == cell.heights[2]) {
+        Add(smooth[2].values, neighbors[SOUTH].normals->faces[0].values);
       }
 
-      if (southwest && southwest->heights[1] == cell.heights[2]) {
-        Add(smooth[2].values, southwestNormals->faces[0].values);
-        Add(smooth[2].values, southwestNormals->faces[1].values);
+      if (neighbors[SOUTHWEST].cell && neighbors[SOUTHWEST].cell->heights[1] == cell.heights[2]) {
+        Add(smooth[2].values, neighbors[SOUTHWEST].normals->faces[0].values);
+        Add(smooth[2].values, neighbors[SOUTHWEST].normals->faces[1].values);
       }
 
       SetPoint(smooth[3].values, 0.0f, 0.0f, 0.0f);
       Add(smooth[3].values, cellNormals.faces[0].values);
 
-      if (east && east->heights[2] == cell.heights[3]) {
-        Add(smooth[3].values, eastNormals->faces[0].values);
-        Add(smooth[3].values, eastNormals->faces[1].values);
+      if (neighbors[EAST].cell && neighbors[EAST].cell->heights[2] == cell.heights[3]) {
+        Add(smooth[3].values, neighbors[EAST].normals->faces[0].values);
+        Add(smooth[3].values, neighbors[EAST].normals->faces[1].values);
       }
 
-      if (south && south->heights[1] == cell.heights[3]) {
-        Add(smooth[3].values, southNormals->faces[0].values);
-        Add(smooth[3].values, southNormals->faces[1].values);
+      if (neighbors[SOUTH].cell && neighbors[SOUTH].cell->heights[1] == cell.heights[3]) {
+        Add(smooth[3].values, neighbors[SOUTH].normals->faces[0].values);
+        Add(smooth[3].values, neighbors[SOUTH].normals->faces[1].values);
       }
 
-      if (southeast && southeast->heights[0] == cell.heights[3]) {
-        Add(smooth[3].values, southeastNormals->faces[0].values);
+      if (neighbors[SOUTHEAST].cell && neighbors[SOUTHEAST].cell->heights[0] == cell.heights[3]) {
+        Add(smooth[3].values, neighbors[SOUTHEAST].normals->faces[0].values);
       }
 
-      if (cells[index].top) {
+      if (cell.top) {
         for (int corner = 0; corner < 4; ++corner) {
           float* normal = smooth[corner].values;
           NormalizeGroundNormal(normal);
@@ -452,13 +447,13 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
             color.value = cells[index].top->color;
             break;
           case 1:
-            source = east;
+            source = neighbors[EAST].cell;
             break;
           case 2:
-            source = south;
+            source = neighbors[SOUTH].cell;
             break;
           case 3:
-            source = southeast;
+            source = neighbors[SOUTHEAST].cell;
             break;
           }
 
@@ -485,11 +480,11 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           switch (corner) {
           case 0:
           case 2:
-            source = south;
+            source = neighbors[SOUTH].cell;
             break;
           case 1:
           case 3:
-            source = southeast;
+            source = neighbors[SOUTHEAST].cell;
             break;
           }
 
@@ -516,11 +511,11 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
           switch (corner) {
           case 0:
           case 2:
-            source = southeast;
+            source = neighbors[SOUTHEAST].cell;
             break;
           case 1:
           case 3:
-            source = east;
+            source = neighbors[EAST].cell;
             break;
           }
 
