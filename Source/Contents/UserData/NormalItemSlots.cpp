@@ -365,15 +365,9 @@ int NCashWndInfo::IsValid() const {
 // OFFSET: 0x009A5C90
 // FUNCTION: fn_51677
 int NavigationWindowInfo::IsValid() const {
-  if (this->width <= 0 || (this->expanded && this->x > 272) || (!this->expanded && this->x > 228)) {
-    return 0;
-  }
-  if (this->height <= 0 || this->x > 338) {
-    return 0;
-  }
-
-  return this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 &&
-         this->y <= g_renderer->viewport.height - this->height;
+  const bool expanded = this->expanded;
+  const bool validSize = this->width > 0 && ((expanded && this->x <= 272) || (!expanded && this->x <= 228)) && this->height > 0 && this->x <= 338;
+  return validSize && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 && this->y <= g_renderer->viewport.height - this->height;
 }
 
 // OFFSET: 0x009A5D00
