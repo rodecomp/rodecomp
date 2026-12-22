@@ -66,6 +66,7 @@ public:
 class UIMonsterGage : public UIPcGage {
 public:
   UIMonsterGage();
+  ~UIMonsterGage() override;
   void Paint() override;
   void SetMode(int mode);
 

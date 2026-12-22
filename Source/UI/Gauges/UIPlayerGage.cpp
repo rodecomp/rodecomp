@@ -52,6 +52,10 @@ UIMonsterGage::UIMonsterGage() {
   this->displayMode = 1;
 }
 
+// OFFSET: 0x00871320
+// FUNCTION: fn_51328
+UIMonsterGage::~UIMonsterGage() = default;
+
 // OFFSET: 0x00882450
 // FUNCTION: fn_11304
 bool UIPlayerGage::NeedsFrameRefresh() {
