@@ -122,6 +122,18 @@ bool RuneData::IsSame(const RuneData& other) const {
   return this->m_id == other.m_id && this->m_tagId == other.m_tagId;
 }
 
+// OFFSET: 0x00765AC0
+// FUNCTION: fn_51596
+bool RuneData::HasId(const int& id) const {
+  return this->m_id == id;
+}
+
+// OFFSET: 0x00765AE0
+// FUNCTION: fn_51597
+bool RuneData::operator==(const RuneData& other) const {
+  return this->m_id == other.m_id && this->m_tagId == other.m_tagId;
+}
+
 // OFFSET: 0x00768740
 // FUNCTION: fn_49251
 void RuneData::SetActive(std::uint8_t active) {

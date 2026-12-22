@@ -61,6 +61,8 @@ public:
   bool IsSame(const RuneData& other) const;
   bool HasTagId(int tagId) const;
   bool NameContains(std::string text) const;
+  bool operator==(const RuneData& other) const;
+  bool HasId(const int& id) const;
   std::int64_t GetId() const;
   int IsActive() const;
   std::uint8_t GetActiveState() const;
