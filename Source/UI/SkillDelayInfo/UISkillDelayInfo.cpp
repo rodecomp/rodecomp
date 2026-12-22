@@ -46,6 +46,28 @@ struct SkillDelayInfoSelectCallback {
   void operator()(CUIListItem* const& item);
 };
 
+// OFFSET: 0x00A71B00
+// FUNCTION: fn_52282
+template <>
+std::optional<SkillDelayInfo::CDelayItemData*> CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A75CD0
+// FUNCTION: fn_52285
+template <>
+void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::HighlightItem(CUIListItem* item) {
+  for (SkillDelayInfo::CUIDelayItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A71140
 // FUNCTION: fn_16799
 template <>
@@ -332,9 +354,24 @@ int CUISkillDelayInfo::SendMsg(UIWindow* sender, int message, std::intptr_t argu
   return 0;
 }
 
-// INLINED
-static void AddDelayItem(CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>* list, SkillDelayInfo::CDelayItemData&& item) {
-  list->data.push_back(std::move(item));
+// OFFSET: 0x00A77930
+// FUNCTION: fn_52288
+template <>
+int CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::EmplaceData(SkillDelayInfo::CDelayItemData&& value, bool refresh) {
+  this->data.push_back(std::move(value));
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
+
+// OFFSET: 0x00A77A40
+// FUNCTION: fn_52291
+const char* CUISkillDelayInfo::GetSkillNote(int skillId) {
+  if (skillId != SO_EL_ACTION) {
+    return nullptr;
+  }
+  return LookupMessage(MSI_SKILL_DELAY_INFO_SO_EL_ACTION);
 }
 
 // OFFSET: 0x00A781C0
@@ -357,8 +394,7 @@ void CUISkillDelayInfo::SetSkill(void* skill) {
   std::vector<std::map<int, long>> delays;
   g_session.LoadSkillDelayList(skillId, delays, skillFlag);
   for (unsigned int index = 0; index < delays.size(); ++index) {
-    auto* list = this->delayList;
-    AddDelayItem(list, SkillDelayInfo::CDelayItemData{static_cast<int>(index), delays[index]});
+    this->delayList->EmplaceData(SkillDelayInfo::CDelayItemData{static_cast<int>(index), delays[index]}, false);
   }
   this->delayList->UpdateScrollBar();
 
@@ -372,10 +408,8 @@ void CUISkillDelayInfo::SetSkill(void* skill) {
     }
     this->description->AddLine(LookupMessage(MSI_SKILL_DELAY_FLAG_NOREDUCT));
   }
-  if (skillId == SO_EL_ACTION) {
-    if (const char* message = LookupMessage(MSI_SKILL_DELAY_INFO_SO_EL_ACTION)) {
-      this->description->AddLine(message);
-    }
+  if (const char* note = this->GetSkillNote(skillId)) {
+    this->description->AddLine(note);
   }
 
   this->delayList->Resize(this->delayList->geometry.width, this->delayList->data.size() * this->delayList->rowHeight + this->delayList->itemY);
@@ -659,4 +693,3 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
 // OFFSET: 0x00A776C0
 // FUNCTION: fn_51302
 SkillDelayInfo::CUIDelayItem::~CUIDelayItem() = default;
-
