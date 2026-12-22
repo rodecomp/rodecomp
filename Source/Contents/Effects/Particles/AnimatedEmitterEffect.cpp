@@ -20,6 +20,11 @@ CAnimatedEmitterEffect::CAnimatedEmitterEffect() {
   this->count = 4;
 }
 
+// OFFSET: 0x006F9FF0
+// FUNCTION: fn_51324
+CAnimatedEmitterEffect::~CAnimatedEmitterEffect() {
+}
+
 // OFFSET: 0x006FA0F0
 // FUNCTION: fn_06890
 void CAnimatedEmitterEffect::Open() {
