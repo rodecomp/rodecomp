@@ -15,6 +15,8 @@
 #include "UI/Text/UIBroadcastBalloon.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "Contents/Schedule/Schedule.h"
+#include "Contents/Events/ShowRankingScheduler.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Cipher/CryptName.h"
@@ -160,6 +162,37 @@ struct CategoryProductsCallback {
 struct ConfirmPurchaseCallback {
   void operator()(Stove::PCSDK::CallbackResult callbackResult, bool purchased, int productCount, unsigned int count, int remainingCount, int resultCode) const;
 };
+
+// VTABLE: vt_01960
+class CUpdateWindowScheduler : public CSchedule {
+public:
+  CUpdateWindowScheduler(const std::uint64_t& timestamp, const std::int64_t& interval, const WindowId& windowId, UIWindow* window, const int& scheduleType);
+  void Process(const std::uint64_t& now) override;
+
+  /* 0030 */ UIWindow* window;
+  /* 0034 */ WindowId windowId;
+};
+
+#if defined(_WIN32) && !defined(_WIN64)
+static_assert(sizeof(CUpdateWindowScheduler) == 0x38);
+#endif
+
+// OFFSET: 0x0063A600
+// FUNCTION: fn_51398
+CUpdateWindowScheduler::CUpdateWindowScheduler(const std::uint64_t& timestamp, const std::int64_t& interval, const WindowId& windowId, UIWindow* window, const int& scheduleType)
+    : CSchedule(timestamp, interval, scheduleType, ++g_schedulerSerial, 0), window(window), windowId(windowId) {
+}
+
+// OFFSET: 0x0063A740
+// FUNCTION: fn_51399
+void CUpdateWindowScheduler::Process(const std::uint64_t&) {
+  UIWindow* current = g_windowMgr.LookupWindow(this->windowId);
+  if (current && current == this->window) {
+    current->SendMsg(nullptr, 60, 0, 0, 0, 0);
+  }
+
+  this->active = false;
+}
 
 // OFFSET: 0x0063A780
 // FUNCTION: fn_04771
