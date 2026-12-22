@@ -347,7 +347,7 @@ void CSkillAction_DR_WERERAPTOR::OnSkillEffect(int level, CGameActor* source, CG
   }
 
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("wereraptor", 0xD3755DD95F47A909ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("wereraptor", 0xD3755DD95F47A909ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x00620190
@@ -446,7 +446,7 @@ void CSkillAction_DR_HUNGER::OnSkillEffect(int level, CGameActor* source, CGameA
   }
 
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("hunger_target", 0x3375B1C7DBB5FD55ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("hunger_target", 0x3375B1C7DBB5FD55ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x00620BE0
@@ -457,7 +457,7 @@ void CSkillAction_DR_HUNGER::OnSkillHit(CGameActor* source, CGameActor* target, 
   }
 
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("hunger", 0x1D6D75EDE7CD311FULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("hunger", 0x1D6D75EDE7CD311FULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x00620DE0
@@ -550,10 +550,10 @@ void CSkillAction_DR_FLICKING_TONADO::OnSkillEffect(int level, CGameActor* sourc
   }
 
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("flicking_tonado", 0x2FF3C5036D070127ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("flicking_tonado", 0x2FF3C5036D070127ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 
   effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("flicking_tonado_bottom", 0x17359BF953C367B3ULL, bottomName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("flicking_tonado_bottom", 0x17359BF953C367B3ULL, bottomName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x00621C00
@@ -583,7 +583,7 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
   const bool horizontal = (direction & 1) != 0;
 
   const std::string effectName(
-    horizontal ? std::string(OBFUSCATE_TEXT_NAMED("low_flight_horizon", 0x8B65CD61012B5931ULL, horizonName)) : std::string(OBFUSCATE_TEXT_NAMED("low_flight_vertical", 0xF7530137154D8FE5ULL, verticalName))
+    horizontal ? std::string(OBFUSCATE_KEY_TEXT_NAMED("low_flight_horizon", 0x8B65CD61012B5931ULL, horizonName)) : std::string(OBFUSCATE_KEY_TEXT_NAMED("low_flight_vertical", 0xF7530137154D8FE5ULL, verticalName))
   );
 
   EffectLists* effects = g_effectMgr;
@@ -602,7 +602,7 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
   }
 
   effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("low_flight_bottom", 0x69FD1D9733D3CFC1ULL, bottomName)), ZeroVector3d(), 0, -1, 0, 0)) {
+  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("low_flight_bottom", 0x69FD1D9733D3CFC1ULL, bottomName)), ZeroVector3d(), 0, -1, 0, 0)) {
     effect->SetDelay(static_cast<int>(scale));
   }
 }
@@ -631,7 +631,7 @@ void CSkillAction_DR_NATURE_SHIELD::OnSkillCast(int level, CGameActor* source) {
 // FUNCTION: fn_04504
 void CSkillAction_DR_NATURE_SHIELD::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   EffectLists* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("nature_shield", 0xF5657D1F3DE5CDC7ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("nature_shield", 0xF5657D1F3DE5CDC7ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
 // OFFSET: 0x00622440
@@ -664,11 +664,11 @@ int CEfstAction_GROUND_GROW::GetEffectId(int efstId, int argument4) {
   }
 
   const auto full = []() {
-    return OBFUSCATE_TEXT_NAMED("full", 0x078333BB9725B7C9ULL, fullName);
+    return OBFUSCATE_KEY_TEXT_NAMED("full", 0x078333BB9725B7C9ULL, fullName);
   };
   std::string suffix = step == 11 ? std::string(full()) : std::format("{:02}", step);
 
-  return CEZ2STREffectMgr::GetInstance()->EffectId(std::string(OBFUSCATE_TEXT_NAMED("ground_grow_", 0x8F1B5BFD5F6175B5ULL, prefixName)) + suffix);
+  return CEZ2STREffectMgr::GetInstance()->EffectId(std::string(OBFUSCATE_KEY_TEXT_NAMED("ground_grow_", 0x8F1B5BFD5F6175B5ULL, prefixName)) + suffix);
 }
 
 // OFFSET: 0x00622920
@@ -686,7 +686,7 @@ EfstActionMessage CEfstAction_NATURE_PROTECTION::GetEfstEndMessage() {
 // OFFSET: 0x00622980
 // FUNCTION: fn_04511
 int CEfstAction_NATURE_PROTECTION::GetEffectId(int efstId, int argument4) {
-  return CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_ARRAY_TEXT("nature_protection", 0x8B3FEB5B8BD5C3C3ULL, char));
+  return CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("nature_protection", 0x8B3FEB5B8BD5C3C3ULL));
 }
 
 // OFFSET: 0x00622B20
@@ -722,7 +722,7 @@ int CEfstAction_THUNDERING_ROD::GetEffectId(int efstId, int argument4) {
   const int step = argument4 - 1;
   if (step >= 0 && step < 6) {
     std::string suffix = std::format("{:02}", step);
-    return CEZ2STREffectMgr::GetInstance()->EffectId(std::string(OBFUSCATE_TEXT_NAMED("thundering_rod_", 0x0BEB63A5C905B3A7ULL, prefixName)) + suffix);
+    return CEZ2STREffectMgr::GetInstance()->EffectId(std::string(OBFUSCATE_KEY_TEXT_NAMED("thundering_rod_", 0x0BEB63A5C905B3A7ULL, prefixName)) + suffix);
   }
 
   return -1;
@@ -743,7 +743,7 @@ EfstActionMessage CEfstAction_THUNDERING_ROD_MAX::GetEfstEndMessage() {
 // OFFSET: 0x00622E30
 // FUNCTION: fn_04518
 int CEfstAction_THUNDERING_ROD_MAX::GetEffectId(int efstId, int argument4) {
-  return CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_ARRAY_TEXT("thundering_rod_full", 0x9B17C9EFDBB39F2FULL, char));
+  return CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_rod_full", 0x9B17C9EFDBB39F2FULL));
 }
 
 // OFFSET: 0x00622FD0
