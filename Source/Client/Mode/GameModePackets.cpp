@@ -11726,46 +11726,51 @@ static_assert(sizeof(EffectNumberPacket) == 0xE);
 // FUNCTION: fn_21764
 void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
   const EffectNumberPacket* packet = reinterpret_cast<const EffectNumberPacket*>(data);
-  auto& sceneRef = this->scene;
-  if (g_session.m_isPvpZone == 0 && sceneRef->isPKZone == 0) {
+  if (g_session.m_isPvpZone == 0 && this->scene->isPKZone == 0) {
     return;
   }
 
   CGameActor* actor;
-  if (packet->aid == g_session.m_aid && (actor = sceneRef->player) != nullptr) {
-    if (packet->count == 1) {
-      if (static_cast<CPlayer*>(actor)->pkRank != 1) {
-        g_session.m_timeAttackStart = timeGetTime();
-      }
-    } else {
+  if (packet->aid == g_session.m_aid && this->scene->player != nullptr) {
+    actor = this->scene->player;
+    if (packet->count == 1 && this->scene->player->pkRank != 1) {
+      g_session.m_timeAttackStart = timeGetTime();
+    } else if (packet->count != 1) {
       g_session.m_timeAttackStart = 0;
     }
 
-    const int previous = sceneRef->player->pkRank;
-    const int count = packet->count;
-    if (previous != count) {
-      if (previous > 10 && count <= 10) {
+    if (this->scene->player->pkRank != packet->count) {
+      if (this->scene->player->pkRank > 10 && packet->count <= 10) {
         char text[256];
-        std::sprintf(text, LookupMessage(MSI_RANK_IN_TEN), g_session.DecodePlayerName(), count);
+        std::sprintf(text, LookupMessage(MSI_RANK_IN_TEN), g_session.DecodePlayerName(), packet->count);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
-      } else if (previous <= 10 && count > 10) {
+      } else if (this->scene->player->pkRank <= 10 && packet->count > 10) {
         char text[256];
-        std::sprintf(text, LookupMessage(MSI_RANK_OUT_TEN), g_session.DecodePlayerName(), count);
+        std::sprintf(text, LookupMessage(MSI_RANK_OUT_TEN), g_session.DecodePlayerName(), packet->count);
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
       }
-      g_soundMgr->PlayWave("effect\\number_change.wav", sceneRef->player->placement.position.x, 0.0f, sceneRef->player->placement.position.z, 250, 40, 1.0f, 0);
+      const vector3d& position = this->scene->player->placement.position;
+      g_soundMgr->PlayWave("effect\\number_change.wav", position.x, 0.0f, position.z, 250, 40, 1.0f, 0);
     }
-    sceneRef->player->pkTotal = packet->value;
-    sceneRef->player->pkRank = packet->count;
+    this->scene->player->pkTotal = packet->value;
+    this->scene->player->pkRank = packet->count;
   } else {
-    actor = sceneRef->GetGameActorByAID(packet->aid);
+    actor = this->scene->GetGameActorByAID(packet->aid);
     const std::uint32_t state = actor->GetStateFlags();
     if (IsCloaking(state) || IsHiding(state) || IsInvisible(state)) {
       return;
     }
   }
 
-  if (!IsAdminAccount(actor->render.accountId) || g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED)) {
+  if (!IsAdminAccount(actor->render.accountId)) {
+    actor->SendMsg(nullptr, AM_CHANGE_RANK, packet->value, packet->count, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
+    if (packet->count <= 10) {
+      if (CRagEffect* effect = actor->LaunchEffect(EF_TOPRANK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, packet->count, 0, 0);
+      }
+    }
+  } else if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED)) {
     actor->SendMsg(nullptr, AM_CHANGE_RANK, packet->value, packet->count, 0, 0, 0, 0);
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
     if (packet->count <= 10) {
