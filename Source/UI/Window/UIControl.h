@@ -96,6 +96,7 @@ public:
   void ApplySkin(bool value) override;
   virtual void LoadSkin(bool value);
 
+  void DrawSkinFrame(int x, int y, int width, int height, unsigned short alpha, const std::string& imagePrefix);
   bool IsPointInside(int x, int y);
   UIWindow* FindChildById(int id);
 
