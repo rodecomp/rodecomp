@@ -452,9 +452,7 @@ int UIMyStyleWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       }
       break;
     case ID_SLOT:
-      if (this->geometry.visible) {
-        this->m_selectedSlot = argument2 / (this->geometry.width / 2);
-      }
+      this->SelectSlotAt(argument2, argument3);
 
       for (int i = 0; i < 2; ++i) {
         if (this->m_slots[i]) {
@@ -583,17 +581,20 @@ void UIDisplayCharacter::CopyStyle(const UIDisplayCharacter* other) {
   this->Invalidate();
 }
 
-// INLINED
-static bool IsSavedStyle(UIMyStyleWnd* myStyle, UIDisplayCharacter* display) {
+// OFFSET: 0x00825B80
+// FUNCTION: fn_51526
+bool UISlotOfMyStyleWnd::IsSameStyle(const UIDisplayCharacter* display) const {
+  return this->m_display->head == display->head && this->m_display->headPalette == display->headPalette && this->m_display->bodyStyle == display->bodyStyle &&
+         this->m_display->topAccessory == display->topAccessory && this->m_display->middleAccessory == display->middleAccessory &&
+         this->m_display->bottomAccessory == display->bottomAccessory && this->m_display->job == display->job;
+}
+
+// OFFSET: 0x00825C00
+// FUNCTION: fn_51528
+bool UIMyStyleWnd::IsSavedStyle(const UIDisplayCharacter* display) const {
   for (int i = 0; i < 2; ++i) {
-    UISlotOfMyStyleWnd* slot = myStyle->m_slots[i];
-    if (slot) {
-      UIDisplayCharacter* saved = slot->m_display;
-      if (saved->head == display->head && saved->headPalette == display->headPalette && saved->bodyStyle == display->bodyStyle &&
-          saved->topAccessory == display->topAccessory && saved->middleAccessory == display->middleAccessory && saved->bottomAccessory == display->bottomAccessory &&
-          saved->job == display->job) {
-        return true;
-      }
+    if (this->m_slots[i] && this->m_slots[i]->IsSameStyle(display)) {
+      return true;
     }
   }
   return false;
@@ -617,7 +618,7 @@ void UIStylingShopWnd::RefreshFavoriteButton() {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
       UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(it->second);
       UIDisplayCharacter* display = visibleTab->m_display;
-      const bool favorite = IsSavedStyle(myStyle, display);
+      const bool favorite = myStyle->IsSavedStyle(display);
       visibleTab->UpdateFavoriteButton(favorite);
     }
   }
@@ -636,13 +637,7 @@ void UIDisplayCharacter::UpdateFavoriteButton(const bool& favorite) {
   while (it != shop->m_tabs.end()) {
     if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
       UIMyStyleWnd* myStyle = static_cast<UIMyStyleWnd*>(it->second);
-      full = true;
-      for (int i = 0; i < 2; ++i) {
-        if (!myStyle->m_slots[i]) {
-          full = false;
-          break;
-        }
-      }
+      full = myStyle->IsFull();
       break;
     }
     ++it;
@@ -930,13 +925,7 @@ void UIShowInfoWnd::ArrangeCheckBoxes(const int& layout) {
 // FUNCTION: fn_10378
 __declspec(noinline) void UIAccessoryShowCase::ToggleStylingAccessory(int itemId, int slot) {
   UIStylingShopWnd* shop = static_cast<UIStylingShopWnd*>(g_windowMgr.LookupWindow(WID_STYLINGSHOPWND));
-  auto it = shop->m_tabs.begin();
-  for (; it != shop->m_tabs.end(); ++it) {
-    if (it->first->geometry.id == STYLINGSHOP_TAB_ACCESSORY) {
-      break;
-    }
-  }
-  UIStylingshopTabParentWnd* tab = it != shop->m_tabs.end() ? it->second : nullptr;
+  UIStylingshopTabParentWnd* tab = shop->GetAccessoryTab();
 
   ITEM_DESC desc = FindItemDescription(itemId);
   UIDisplayCharacter* display;
@@ -952,24 +941,10 @@ __declspec(noinline) void UIAccessoryShowCase::ToggleStylingAccessory(int itemId
     }
     break;
   case STYLING_ACCESSORY_MID:
-    display = tab->m_display;
-    if (desc.viewId != display->middleAccessory) {
-      display->middleAccessoryItemId = itemId;
-      display->middleAccessory = desc.viewId;
-    } else {
-      display->middleAccessoryItemId = 0;
-      display->middleAccessory = 0;
-    }
+    tab->m_display->ToggleMiddleAccessory(desc.viewId, itemId);
     break;
   case STYLING_ACCESSORY_LOW:
-    display = tab->m_display;
-    if (desc.viewId != display->bottomAccessory) {
-      display->bottomAccessoryItemId = itemId;
-      display->bottomAccessory = desc.viewId;
-    } else {
-      display->bottomAccessoryItemId = 0;
-      display->bottomAccessory = 0;
-    }
+    tab->m_display->ToggleBottomAccessory(desc.viewId, itemId);
     break;
   }
 
@@ -1458,7 +1433,9 @@ UIMyStyleWnd::UIMyStyleWnd() : UIStylingshopTabParentWnd(), m_selectedSlot(0), m
 void UIMyStyleWnd::RemoveSelectedStyle() {
   bool sent = false;
   UISlotOfMyStyleWnd* slot = this->m_slots[this->m_selectedSlot];
-  if (slot && slot->m_showInfo) sent = slot->m_showInfo->SendStyleChange();
+  if (slot) {
+    sent = slot->SendStyleChange();
+  }
   if (sent == true) {
     this->RemoveChild(this->m_slots[this->m_selectedSlot], 1);
     this->m_slots[this->m_selectedSlot] = nullptr;
@@ -2602,3 +2579,83 @@ UIAccessoryCusWnd::~UIAccessoryCusWnd() = default;
 // OFFSET: 0x00823B40
 // FUNCTION: fn_51308
 UISlotOfMyStyleWnd::~UISlotOfMyStyleWnd() = default;
+
+// OFFSET: 0x00825700
+// FUNCTION: fn_51538
+bool UIStylingshopTabParentWnd::SendStyleChange() {
+  if (this->m_showInfo) {
+    return this->m_showInfo->SendStyleChange();
+  }
+  return false;
+}
+
+// OFFSET: 0x00826400
+// FUNCTION: fn_51540
+UIStylingshopTabParentWnd* UIStylingShopWnd::GetAccessoryTab() {
+  for (auto it = this->m_tabs.begin(); it != this->m_tabs.end(); ++it) {
+    if (it->first->geometry.id == STYLINGSHOP_TAB_ACCESSORY) {
+      return it->second;
+    }
+  }
+  return nullptr;
+}
+
+// OFFSET: 0x00826470
+// FUNCTION: fn_51542
+void UIMyStyleWnd::SelectSlotAt(const int& x, const int&) {
+  if (this->geometry.visible) {
+    this->m_selectedSlot = x / (this->geometry.width / 2);
+  }
+}
+
+// OFFSET: 0x00827850
+// FUNCTION: fn_51544
+bool UIMyStyleWnd::IsFull() const {
+  for (int i = 0; i < 2; ++i) {
+    if (!this->m_slots[i]) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// OFFSET: 0x00827870
+// FUNCTION: fn_51548
+bool UIStylingShopWnd::IsMyStyleFull() {
+  for (auto it = this->m_tabs.begin(); it != this->m_tabs.end(); ++it) {
+    if (it->first->geometry.id == STYLINGSHOP_TAB_FAVORITE) {
+      return static_cast<UIMyStyleWnd*>(it->second)->IsFull();
+    }
+  }
+  return false;
+}
+
+// OFFSET: 0x0082E020
+// FUNCTION: fn_51556
+void UIDisplayCharacter::ToggleBottomAccessory(const int& accessory, const int& itemId) {
+  if (accessory != this->bottomAccessory) {
+    this->bottomAccessoryItemId = itemId;
+    this->bottomAccessory = accessory;
+  } else {
+    this->bottomAccessoryItemId = 0;
+    this->bottomAccessory = 0;
+  }
+}
+
+// OFFSET: 0x0082E060
+// FUNCTION: fn_51564
+void UIStylingShopWnd::SetPreviewStyle(const UIDisplayCharacter* other) {
+  this->m_preview->CopyStyle(other);
+}
+
+// OFFSET: 0x0082E070
+// FUNCTION: fn_51577
+void UIDisplayCharacter::ToggleMiddleAccessory(const int& accessory, const int& itemId) {
+  if (accessory != this->middleAccessory) {
+    this->middleAccessoryItemId = itemId;
+    this->middleAccessory = accessory;
+  } else {
+    this->middleAccessoryItemId = 0;
+    this->middleAccessory = 0;
+  }
+}

@@ -57,6 +57,8 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void DrawCharacter();
   void UpdateFavoriteButton(const bool& favorite);
+  void ToggleMiddleAccessory(const int& accessory, const int& itemId);
+  void ToggleBottomAccessory(const int& accessory, const int& itemId);
 
   /* 007C */ const char* shadowBitmapName;
   /* 0080 */ int slotNumber;
@@ -130,6 +132,7 @@ public:
   void UpdateFavoriteButton(const bool& favorite);
   bool IsBuyable() const;
   bool IsTabVisible(unsigned int index) const;
+  bool SendStyleChange();
 
   /* 007C */ UIDisplayCharacter* m_display;
   /* 0080 */ UIShowInfoWnd* m_showInfo;
@@ -169,6 +172,9 @@ public:
   void SetBuyEnabled(bool enabled);
   bool RefreshBuyButton();
   int IsFavoriteVisible();
+  UIStylingshopTabParentWnd* GetAccessoryTab();
+  bool IsMyStyleFull();
+  void SetPreviewStyle(const UIDisplayCharacter* other);
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 };
 
@@ -241,6 +247,9 @@ public:
   bool IsBuyable() const;
   void RemoveSelectedStyle();
   bool AddStyle(UIDisplayCharacter* display);
+  bool IsSavedStyle(const UIDisplayCharacter* display) const;
+  bool IsFull() const;
+  void SelectSlotAt(const int& x, const int& y);
   void LoadLikeList();
   void SaveLikeList();
   void OnCreate(int width, int height) override;
@@ -259,6 +268,7 @@ public:
   UISlotOfMyStyleWnd();
   ~UISlotOfMyStyleWnd() override;
   void GetStyleText(char* text);
+  bool IsSameStyle(const UIDisplayCharacter* display) const;
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
