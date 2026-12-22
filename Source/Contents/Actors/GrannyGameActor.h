@@ -30,6 +30,7 @@ struct GrannyActorLight {
 class C3dGrannyGameActor : public CGameActor {
 public:
   explicit C3dGrannyGameActor(const char* name);
+  ~C3dGrannyGameActor() override;
   void SetAction(unsigned animation, int motion, int repeat) override;
   void ProcessMotion() override;
   void ProcessMotionWithDist() override;

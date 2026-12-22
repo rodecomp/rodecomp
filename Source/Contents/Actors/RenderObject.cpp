@@ -3495,6 +3495,34 @@ C3dGrannyGameActor::C3dGrannyGameActor(const char* name) {
   this->litPositions.resize(4900);
 }
 
+// OFFSET: 0x00CC5280
+// FUNCTION: fn_51102
+C3dGrannyGameActor::~C3dGrannyGameActor() {
+  for (int index = 0; index < 20; ++index) {
+    if (this->controls[index] != nullptr) {
+      GrannyFreeControl(this->controls[index]);
+      this->controls[index] = nullptr;
+    }
+  }
+
+  for (int mesh = 0; mesh < 30; ++mesh) {
+    RenderCommand* command = this->commands[mesh];
+    if (command != nullptr) {
+      command->FreeVertices();
+      delete command;
+      this->commands[mesh] = nullptr;
+    }
+    if (this->vertices[mesh] != nullptr) {
+      delete[] this->vertices[mesh];
+      this->vertices[mesh] = nullptr;
+    }
+  }
+
+  GrannyFreeModelInstance(this->instance);
+  delete this->emblemTexture;
+  delete this->texture;
+}
+
 // OFFSET: 0x00CC7ED0
 // FUNCTION: fn_21189
 void C3dGrannyGameActor::SetSprAct(int job, int value, int) {
