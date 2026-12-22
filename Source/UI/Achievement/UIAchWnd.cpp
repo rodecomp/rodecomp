@@ -232,6 +232,15 @@ bool UIAchTab::HitTestTab(int x, int y, int* a, int* b) {
   return true;
 }
 
+// OFFSET: 0x007B3C40
+// FUNCTION: fn_52066
+void UICustomGageBar::Create(int width, int height, int newValue, int newMaximum) {
+  this->OnCreate(width, height);
+  this->Resize(width, height);
+  this->value = newValue;
+  this->maximum = newMaximum;
+}
+
 // OFFSET: 0x007B3C80
 // FUNCTION: fn_50884
 void UIToolTipBitmapWnd::DrawItem(int itemId, int x, int y) {
@@ -246,6 +255,16 @@ void UIToolTipBitmapWnd::DrawItem(int itemId, int x, int y) {
   if (icon) {
     this->DrawBitmap(x, y, icon, true);
   }
+}
+
+// OFFSET: 0x007B4440
+// FUNCTION: fn_52070
+int UIAchSummaryWnd::GaugeMaximum(int index) {
+  if (index >= this->visibleCount) {
+    return 0;
+  }
+
+  return this->gauges[index]->maximum;
 }
 
 // OFFSET: 0x007B4470

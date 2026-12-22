@@ -47,6 +47,7 @@ public:
   // INLINED
   void SetMaximum(int newMaximum) { this->maximum = newMaximum; }
 
+  void Create(int width, int height, int newValue, int newMaximum);
   void Paint() override;
   void OnMouseHover(int x, int y) override;
 };
@@ -264,6 +265,7 @@ public:
 
   int GaugeValue(int index) const;
   __declspec(noinline) void UpdateInfo();
+  int GaugeMaximum(int index);
 
   void Show(int visible) override;
   void OnCreate(int width, int height) override;
