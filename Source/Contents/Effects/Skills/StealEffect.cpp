@@ -38,9 +38,9 @@ void CSteal::SpawnParticles() {
   for (int i = 0; i < 10; ++i) {
     const int life = this->effectLifetime;
     const int yawRoll = rand() % 360;
-    const int yaw = yawRoll >= 0 ? yawRoll : 0;
+    const float yaw = static_cast<float>(yawRoll >= 0 ? yawRoll : 0);
     const int pitchRoll = rand() % 100;
-    const int pitch = (pitchRoll >= 0 ? pitchRoll : 0) - 50;
+    const float pitch = static_cast<float>((pitchRoll >= 0 ? pitchRoll : 0) - 50);
 
     const int frameDelayRoll = rand() % 50;
     const float frameDelay = static_cast<float>((frameDelayRoll >= 0 ? frameDelayRoll : 0) + 50) / 100.0f;
@@ -56,8 +56,8 @@ void CSteal::SpawnParticles() {
     const float fadeStart = static_cast<float>(life - life / 3);
 
     matrix rotation;
-    rotation.MakeYRotation(GetRadian(static_cast<int>(static_cast<float>(yaw))));
-    rotation.AppendXRotation(GetRadian(static_cast<int>(static_cast<float>(pitch))));
+    rotation.MakeYRotation(GetRadian(static_cast<int>(yaw)));
+    rotation.AppendXRotation(GetRadian(static_cast<int>(pitch)));
 
     const int distanceRoll = rand() % 4;
     const int distance = (distanceRoll >= 0 ? distanceRoll : 0) + 4;
@@ -81,8 +81,8 @@ void CSteal::SpawnParticles() {
 
     float* params = &particle->animationParameter;
     params[0] = shrink;
-    params[1] = static_cast<float>(yaw);
-    params[2] = static_cast<float>(pitch);
+    params[1] = yaw;
+    params[2] = pitch;
     params[3] = lift;
     params[4] = liftStep;
     params[5] = scaleStep;

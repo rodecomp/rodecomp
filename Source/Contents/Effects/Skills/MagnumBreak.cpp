@@ -175,7 +175,7 @@ void CMagnumBreak::OnProcess() {
     this->fadeStep = static_cast<float>(-(this->alpha / (this->effectLifetime - this->frame)));
   }
 
-  this->alpha = static_cast<int>(static_cast<float>(this->alpha) + this->fadeStep);
+  this->alpha = static_cast<int>(this->alpha + this->fadeStep);
   if (static_cast<float>(this->alpha) < 0.0f) {
     this->alpha = 0;
   } else if (this->alpha > 255) {
@@ -188,7 +188,7 @@ void CMagnumBreak::OnProcess() {
 __forceinline void CMagnumBreak::RenderWave(CParticle* wave) {
   CMagnumBreak::UpdateWave(wave);
   const float column = static_cast<float>(wave->columnIndex / 36);
-  const float row = static_cast<float>(static_cast<int>((static_cast<float>(wave->rowIndex) + 90.0f) / 36.0f));
+  const float row = static_cast<float>(static_cast<int>((wave->rowIndex + 90.0f) / 36.0f));
   ParticleQuad quad;
   quad.billboard = false;
   quad.unused = false;
@@ -229,7 +229,7 @@ void CMagnumBreak::UpdateWave(CParticle* particle) {
   const int spin = static_cast<int>(particle->animationParameters[1]);
   const float yaw0 = GetRadian(spin + yaw);
   const float pitch0 = GetRadian(pitch);
-  const float yaw1 = GetRadian(static_cast<int>(static_cast<float>(yaw + 36) + 0.25f + static_cast<float>(spin)));
+  const float yaw1 = GetRadian(static_cast<int>(yaw + 36 + 0.25f + spin));
   const float pitch1 = GetRadian(pitch + 36);
   const float scale = particle->scale;
 

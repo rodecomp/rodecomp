@@ -91,8 +91,8 @@ __forceinline void CRichManKim::UpdateParticle(CParticle* particle) {
     const int index = this->angleIndex;
 
     float& width = particle->animationParameters[0];
-    const float height = static_cast<float>(static_cast<double>(particle->animationParameter) - static_cast<double>(g_cosTable[index]) * 0.08);
-    const float stretch = static_cast<float>(static_cast<double>(g_cosTable[index]) * 0.003 + static_cast<double>(width));
+    const float height = static_cast<float>(particle->animationParameter - g_cosTable[index] * 0.08);
+    const float stretch = static_cast<float>(g_cosTable[index] * 0.003 + width);
     particle->animationParameter = height;
     width = stretch;
 

@@ -91,7 +91,7 @@ short CThrowItemEffect::CalculateTrajectoryOffset(CParticle* particle) {
   short offset = 0;
 
   if (this->id == EF_THROW_HAPPOKUNAI) {
-    offset = static_cast<short>(static_cast<short>(360 / this->projectileCount) * particle->rowIndex);
+    offset = static_cast<short>(360 / this->projectileCount * particle->rowIndex);
   }
 
   return offset;
@@ -670,10 +670,10 @@ void CThrowItemEffect::InitTrajectory(CParticle* particle) {
   const float deltaZ = this->sourcePosition[2] - this->position[2];
   this->heightDelta = this->sourcePosition[1] - this->position[1];
 
-  const unsigned short heading = static_cast<unsigned short>(static_cast<int>(DirectionAngle(deltaX, deltaZ)));
+  const unsigned short heading = static_cast<unsigned short>(DirectionAngle(deltaX, deltaZ));
   int offset = 0;
   if (this->id == EF_THROW_HAPPOKUNAI) {
-    offset = static_cast<unsigned short>(static_cast<short>(360 / this->projectileCount) * static_cast<short>(particle->rowIndex));
+    offset = static_cast<unsigned short>(360 / this->projectileCount * particle->rowIndex);
   }
 
   particle->phaseParameter = static_cast<short>(heading + offset) % 360;
@@ -900,8 +900,7 @@ void CVolcanoEffect::OnProcess() {
 
       const int segment = particle->columnIndex;
       const float radius = g_sinTable[segment * 9] * particle->speedParameter;
-      const int angle =
-        static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) + particle->angle) % 360;
+      const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
       const float spread = radius * g_cosTable[tilt];
