@@ -34,6 +34,7 @@ public:
   CSkillInfo Lookup(std::uint32_t id);
   CSkillInfo* FindInSkills(std::uint32_t id);
   CSkillInfo GetAt(int position);
+  std::uint32_t IndexKey(std::uint32_t id);
   std::optional<CSkillInfo*> FindIndexed(int id);
   bool UpdatePending(const CSkillInfo& value);
   CSkillInfo Pending(std::uint32_t id);

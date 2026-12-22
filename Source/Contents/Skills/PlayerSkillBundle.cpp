@@ -81,16 +81,7 @@ CSkillInfo CPlayerSkillBundle::Lookup(std::uint32_t id) {
     return CSkillInfo(-1);
   }
 
-  std::uint32_t key;
-  switch (id) {
-  case AT_PRIMAL_CLAW:
-  case AT_FERAL_CLAW:
-    key = ResolveSkillId(id);
-    break;
-  default:
-    key = id;
-    break;
-  }
+  const std::uint32_t key = this->IndexKey(id);
   const auto entry = this->index.find(key);
   if (entry != this->index.end() && entry->second->IsValid()) {
     return *entry->second;
@@ -350,6 +341,18 @@ void CPlayerSkillBundle::ResetFirstLevelChange() {
   const auto entry = this->levelChanges.begin();
   if (entry != this->levelChanges.end()) {
     entry->second.previous = 0;
+  }
+}
+
+// OFFSET: 0x00771B10
+// FUNCTION: fn_51666
+std::uint32_t CPlayerSkillBundle::IndexKey(std::uint32_t id) {
+  switch (id) {
+  case AT_PRIMAL_CLAW:
+  case AT_FERAL_CLAW:
+    return ResolveSkillId(id);
+  default:
+    return id;
   }
 }
 
