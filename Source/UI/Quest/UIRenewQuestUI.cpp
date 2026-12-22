@@ -763,6 +763,18 @@ static void SetClickHandler(CUIImageButton* button, std::function<void()> handle
 }
 
 // INLINED
+static void SetButtonDisabled(CUIButton* button, unsigned char disabled) {
+  button->disabled = disabled;
+  button->Invalidate();
+}
+
+// INLINED
+static void SetTitleText(CUITitleBar* titleBar, CUIStaticText* text) {
+  titleBar->titleText = text;
+  titleBar->AddChild(text);
+}
+
+// INLINED
 static void SetButtonText(CUITextButton* button, const char* value) {
   button->SetText(value);
 }
@@ -792,16 +804,13 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   title->SetColor(0);
   title->SetShadow(0, 0xFFFFFF);
   title->SetOutline(0, 0xFFFFFF);
-  CUITitleBar* titleBar = this->titleBar;
-  titleBar->titleText = title;
-  titleBar->AddChild(title);
+  SetTitleText(this->titleBar, title);
 
   CUIImageButton* systemButton = new CUIImageButton();
   systemButton->SetSize(11, 11);
   systemButton->Move(3, 3);
   SetClickHandler(systemButton, [this]() { this->OnCallback6(); });
-  systemButton->disabled = 0;
-  systemButton->Invalidate();
+  SetButtonDisabled(systemButton, 0);
   systemButton->SetImages(
     OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x891B232D09451965ULL, char).Text(),
     OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xEF6D1D893F2B2DC5ULL, char).Text(),
@@ -826,8 +835,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   processButton->SetSize(30, 100);
   processButton->Move(0, 0);
   processButton->SetOnClick([this]() { this->OnProcessTabClick(); });
-  processButton->disabled = 0;
-  processButton->Invalidate();
+  SetButtonDisabled(processButton, 0);
   processButton->SetText("");
   processButton->SetFitText(0);
   processButton->SetAlign(0, 0);
@@ -849,8 +857,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   recommendedButton->SetSize(30, 100);
   recommendedButton->Move(0, 101);
   recommendedButton->SetOnClick([this]() { this->OnRecommendedTabClick(); });
-  recommendedButton->disabled = 0;
-  recommendedButton->Invalidate();
+  SetButtonDisabled(recommendedButton, 0);
   SetButtonText(recommendedButton, "");
   recommendedButton->SetFitText(0);
   recommendedButton->SetAlign(0, 0);
@@ -872,8 +879,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   holdButton->SetSize(30, 100);
   holdButton->Move(0, 202);
   holdButton->SetOnClick([this]() { this->OnHoldTabClick(); });
-  holdButton->disabled = 0;
-  holdButton->Invalidate();
+  SetButtonDisabled(holdButton, 0);
   holdButton->SetText("");
   holdButton->SetFitText(0);
   holdButton->SetAlign(0, 0);
@@ -895,8 +901,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   waitButton->SetSize(30, 100);
   waitButton->Move(0, 303);
   waitButton->SetOnClick([this]() { this->OnWaitTabClick(); });
-  waitButton->disabled = 0;
-  waitButton->Invalidate();
+  SetButtonDisabled(waitButton, 0);
   waitButton->SetText("");
   waitButton->SetFitText(0);
   waitButton->SetAlign(0, 0);
@@ -918,9 +923,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->checkBox->SetSize(10, 10);
   this->checkBox->Move(38, 448);
   this->checkBox->SetOnCheck([this](bool checked) { this->RecordWindowFlag(checked); });
-  CUICheckBox* checkBox = this->checkBox;
-  checkBox->disabled = 0;
-  checkBox->Invalidate();
+  SetButtonDisabled(this->checkBox, 0);
   this->checkBox->SetImages(
     OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7DE349D717D7F123ULL, char).Text(),
     OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\checkbox_on.bmp", 0x0F15B16B5BAFD57FULL, char).Text(),
@@ -948,9 +951,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->closeButton->SetSize(42, 20);
   this->closeButton->Move(327, 442);
   this->closeButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_RENEWQUESTUI); });
-  CUIImageButton* closeButton = this->closeButton;
-  closeButton->disabled = 0;
-  closeButton->Invalidate();
+  SetButtonDisabled(this->closeButton, 0);
   this->closeButton->SetImages(
     OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\btn_close.bmp", 0xCB1D253B7FE1F563ULL, char).Text(),
     OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\btn_close_b.bmp", 0x793F370985ED674FULL, char).Text(),
@@ -986,8 +987,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   allButton->SetSize(26, 22);
   allButton->Move(0, 0);
   allButton->SetOnClick([this]() { this->OnCallback50(); });
-  allButton->disabled = 0;
-  allButton->Invalidate();
+  SetButtonDisabled(allButton, 0);
   allButton->SetId(0);
   allButton->SetText("");
   allButton->SetFitText(0);
@@ -1010,8 +1010,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   normalButton->SetSize(26, 22);
   normalButton->Move(31, 0);
   normalButton->SetOnClick([this]() { this->OnCallback56(); });
-  normalButton->disabled = 0;
-  normalButton->Invalidate();
+  SetButtonDisabled(normalButton, 0);
   normalButton->SetId(2);
   normalButton->SetText("");
   normalButton->SetFitText(0);
@@ -1044,8 +1043,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   subButton->SetSize(26, 22);
   subButton->Move(62, 0);
   subButton->SetOnClick([this]() { this->OnPanelButton(); });
-  subButton->disabled = 0;
-  subButton->Invalidate();
+  SetButtonDisabled(subButton, 0);
   subButton->SetId(3);
   subButton->SetText("");
   subButton->SetFitText(0);
@@ -1078,8 +1076,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   dailyButton->SetSize(26, 22);
   dailyButton->Move(93, 0);
   dailyButton->SetOnClick([this]() { this->OnCallback43(); });
-  dailyButton->disabled = 0;
-  dailyButton->Invalidate();
+  SetButtonDisabled(dailyButton, 0);
   dailyButton->SetId(4);
   dailyButton->SetText("");
   dailyButton->SetFitText(0);
@@ -1112,8 +1109,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   eventButton->SetSize(26, 22);
   eventButton->Move(124, 0);
   eventButton->SetOnClick([this]() { this->OnCallback74(); });
-  eventButton->disabled = 0;
-  eventButton->Invalidate();
+  SetButtonDisabled(eventButton, 0);
   eventButton->SetId(5);
   eventButton->SetText("");
   eventButton->SetFitText(0);
@@ -1146,8 +1142,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   etcButton->SetSize(26, 22);
   etcButton->Move(155, 0);
   etcButton->SetOnClick([this]() { this->OnCallback80(); });
-  etcButton->disabled = 0;
-  etcButton->Invalidate();
+  SetButtonDisabled(etcButton, 0);
   etcButton->SetId(1);
   etcButton->SetText("");
   etcButton->SetFitText(0);
@@ -1201,9 +1196,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
     this->searchText = this->searchEdit->edit->Text();
     this->UpdateQuestLists(RENEW_QUEST_LIST_ALL);
   });
-  CUIImageButton* searchButton = this->searchButton;
-  searchButton->disabled = 0;
-  searchButton->Invalidate();
+  SetButtonDisabled(this->searchButton, 0);
   this->searchButton->SetImages(
     // OFFSET: 0x00A5BBD0
     // FUNCTION: fn_16425
