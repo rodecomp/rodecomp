@@ -980,3 +980,10 @@ bool UINavigationWnd::ClearHistory() {
 // OFFSET: 0x009142D0
 // FUNCTION: fn_51290
 UINavigationWnd::~UINavigationWnd() = default;
+
+// OFFSET: 0x00916070
+// FUNCTION: fn_51529
+void UINavigationWnd::SetSearchLineColor(int line, std::uint32_t color) {
+  this->m_searchPanel->SetLineColor(line, color);
+  this->m_searchPanel->Invalidate();
+}

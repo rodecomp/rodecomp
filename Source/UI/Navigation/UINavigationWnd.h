@@ -27,6 +27,7 @@ class UINavigationWnd : public UIFrameWnd {
 public:
   UINavigationWnd();
   ~UINavigationWnd() override;
+  void SetSearchLineColor(int line, std::uint32_t color);
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
