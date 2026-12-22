@@ -571,7 +571,7 @@ ITEM_INFO CSession::FindFilteredInventoryItem(std::uint32_t id) const {
 long long CSession::GetMerchantHopeToSellItemTotalPrice() const {
   long long total = 0;
   for (auto it = this->m_merchantHopeToSellItems.begin(); it != this->m_merchantHopeToSellItems.end(); ++it) {
-    total += static_cast<long long>(static_cast<int>(it->realPrice)) * it->quantity;
+    total += static_cast<long long>(it->realPrice) * it->quantity;
   }
 
   return total;
