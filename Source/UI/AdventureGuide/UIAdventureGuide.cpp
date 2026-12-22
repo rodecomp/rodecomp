@@ -249,6 +249,17 @@ inline void CRenewQuestMgr::AddStatusRequest(unsigned int id) {
   this->m_statusRequests.insert(static_cast<unsigned int>(id));
 }
 
+// OFFSET: 0x009DAE00
+// FUNCTION: fn_51406
+template <>
+int CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::AddData(const AdventureGuide::CItemData& value, bool refresh) {
+  this->data.push_back(value);
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
+
 namespace AdventureGuide {
 
 // OFFSET: 0x009DC0B0
@@ -603,7 +614,7 @@ void CUIItem::LoadPage(int type, int id) {
     data.id = key;
     data.entry = entry;
     data.type = type;
-    this->itemList->data.push_back(data);
+    this->itemList->AddData(data, false);
   }
   this->itemList->UpdateScrollBar();
   this->findButton->Show(WINDOW_HIDDEN);
