@@ -94,6 +94,15 @@ template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::Create(i
 template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Create(int width, int itemHeight, int visibleItems);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectIndex(int index);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectIndex(int index);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectIndex(int index);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectIndex(int index);
+template int CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::AddData(const TALKTYPE& value, bool refresh);
 
 
 // OFFSET: 0x00A1AD60

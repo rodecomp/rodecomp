@@ -487,8 +487,15 @@ public:
       this->onSelect(selectedItem, *node);
     }
   }
-  // INLINED
-  bool SelectIndex(int index) {
+  // OFFSET: 0x00A43320
+  // FUNCTION: fn_51119
+  // OFFSET: 0x00A432C0
+  // FUNCTION: fn_51116
+  // OFFSET: 0x00A43260
+  // FUNCTION: fn_51113
+  // OFFSET: 0x00A43200
+  // FUNCTION: fn_51110
+  __forceinline bool SelectIndex(int index) {
     this->scrollBar->SetPosition(this->rowHeight * index);
     auto it = std::find_if(this->items.begin(), this->items.end(), [index](T* item) { return index == item->index; });
     if (it != this->items.end()) {
@@ -697,6 +704,8 @@ public:
   // FUNCTION: fn_49606
   // OFFSET: 0x00A3EED0
   // FUNCTION: fn_49607
+  // OFFSET: 0x00A3EFE0
+  // FUNCTION: fn_51107
   // OFFSET: 0x00A55530
   // FUNCTION: fn_49611
   int AddData(const D& value, bool refresh) {

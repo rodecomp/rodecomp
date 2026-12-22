@@ -40,6 +40,7 @@ public:
   unsigned int Selected() const;
   __declspec(noinline) void UpdateListHeight();
   void Create(int width, int itemHeight, int visibleItems);
+  __forceinline bool SelectIndex(int index);
   void SetItemBinder(std::function<void(T*, const D&)> binder);
   // INLINED
   void SetOnSelect(std::function<void(T*, const D&)> handler) {
@@ -123,6 +124,7 @@ public:
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Refresh() override;
+  void ApplyMode();
   int GetPendingBackend();
   void LoadAdapters();
   void LoadModes();

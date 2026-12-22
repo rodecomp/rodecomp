@@ -285,6 +285,18 @@ template <class T, class D> void SetScrollStep(CUIListBoxEx<T, D>* list, int ste
   list->scrollBar->step = step;
 }
 
+// OFFSET: 0x00A43080
+// FUNCTION: fn_51109
+// OFFSET: 0x00A430E0
+// FUNCTION: fn_51112
+// OFFSET: 0x00A43140
+// FUNCTION: fn_51115
+// OFFSET: 0x00A431A0
+// FUNCTION: fn_51118
+template <class T, class D> bool CUIComboBox<T, D>::SelectIndex(int index) {
+  return this->listBox->SelectIndex(index);
+}
+
 // OFFSET: 0x00A1C1B0
 // FUNCTION: fn_15379
 // OFFSET: 0x00A1CC90
@@ -563,12 +575,7 @@ void CUIGroupGraphics::LoadAdapters() {
   const auto found = std::find_if(data.begin(), data.end(), [this](const RenderAdapter& adapter) { return this->m_pendingAdapter.Matches(adapter); });
   const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
-  CUIListBoxEx<CUIComboItem, RenderAdapter>* list = this->m_adapterCombo->listBox;
-  list->scrollBar->SetPosition(list->rowHeight * index);
-  const auto item = std::find_if(list->items.begin(), list->items.end(), [index](CUIComboItem* candidate) { return index == candidate->index; });
-  if (item != list->items.end()) {
-    list->SelectItem(*item);
-  }
+  this->m_adapterCombo->SelectIndex(index);
 }
 
 // OFFSET: 0x00A427A0
@@ -599,12 +606,7 @@ void CUIGroupGraphics::LoadModes() {
   }
   const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
-  CUIListBoxEx<CUIComboItem, DisplayMode>* list = this->m_modeCombo->listBox;
-  list->scrollBar->SetPosition(list->rowHeight * index);
-  const auto item = std::find_if(list->items.begin(), list->items.end(), [index](CUIComboItem* candidate) { return index == candidate->index; });
-  if (item != list->items.end()) {
-    list->SelectItem(*item);
-  }
+  this->m_modeCombo->SelectIndex(index);
 }
 
 // OFFSET: 0x00A3F950
@@ -644,12 +646,7 @@ void CUIGroupGraphicsAPI::LoadBackends() {
   const auto found = std::find_if(data.begin(), data.end(), [this](const RenderBackend& backend) { return this->m_pendingBackend == backend.identity; });
   const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
-  CUIListBoxEx<CUIComboItem, RenderBackend>* list = this->m_combo->listBox;
-  list->scrollBar->SetPosition(list->rowHeight * index);
-  const auto item = std::find_if(list->items.begin(), list->items.end(), [index](CUIComboItem* candidate) { return index == candidate->index; });
-  if (item != list->items.end()) {
-    list->SelectItem(*item);
-  }
+  this->m_combo->SelectIndex(index);
 }
 
 // OFFSET: 0x00A3FAC0
@@ -2692,6 +2689,29 @@ void CUIGameSettingsUI::ResetToDefaults() {
   }
 }
 
+// OFFSET: 0x00A42E90
+// FUNCTION: fn_51104
+void GameSettingsUI::CUIGroupGraphics::ApplyMode() {
+  this->m_adapter = this->m_pendingAdapter;
+  this->m_mode = this->m_pendingMode;
+  switch (g_configuredRenderBackend) {
+  case RENDER_BACKEND_DX7:
+    strncpy_s(g_deviceName, sizeof(g_deviceName), this->m_pendingAdapter.description.c_str(), _TRUNCATE);
+    std::memcpy(g_guidDevice, &this->m_pendingAdapter.renderGuid, sizeof(GUID));
+    std::memcpy(g_guidDriver, &this->m_pendingAdapter.drawGuid, sizeof(GUID));
+    g_configuredDeviceCount = this->m_adapterCombo->listBox->selected;
+    g_configuredModeCount = this->m_modeCombo->listBox->selected;
+    break;
+  case RENDER_BACKEND_DX9:
+    g_configuredDeviceGuid = this->m_pendingAdapter.deviceGuid;
+    strncpy_s(g_configuredDeviceName, sizeof(g_configuredDeviceName), this->m_pendingAdapter.deviceName.c_str(), _TRUNCATE);
+    break;
+  }
+  g_configuredScreenWidth = this->m_pendingMode.width;
+  g_configuredScreenHeight = this->m_pendingMode.height;
+  g_configuredBitsPerPixel = this->m_pendingMode.bitsPerPixel;
+}
+
 // OFFSET: 0x00A40900
 // FUNCTION: fn_15978
 void GameSettingsUI::CUIGraphicsPage::ApplySettings() {
@@ -2700,25 +2720,7 @@ void GameSettingsUI::CUIGraphicsPage::ApplySettings() {
     graphicsApi->m_backend = graphicsApi->m_pendingBackend;
     g_configuredRenderBackend = graphicsApi->m_pendingBackend;
 
-    CUIGroupGraphics* graphics = this->m_graphics;
-    graphics->m_adapter = graphics->m_pendingAdapter;
-    graphics->m_mode = graphics->m_pendingMode;
-    switch (g_configuredRenderBackend) {
-    case RENDER_BACKEND_DX7:
-      strncpy_s(g_deviceName, sizeof(g_deviceName), graphics->m_pendingAdapter.description.c_str(), _TRUNCATE);
-      std::memcpy(g_guidDevice, &graphics->m_pendingAdapter.renderGuid, sizeof(GUID));
-      std::memcpy(g_guidDriver, &graphics->m_pendingAdapter.drawGuid, sizeof(GUID));
-      g_configuredDeviceCount = graphics->m_adapterCombo->listBox->selected;
-      g_configuredModeCount = graphics->m_modeCombo->listBox->selected;
-      break;
-    case RENDER_BACKEND_DX9:
-      g_configuredDeviceGuid = graphics->m_pendingAdapter.deviceGuid;
-      strncpy_s(g_configuredDeviceName, sizeof(g_configuredDeviceName), graphics->m_pendingAdapter.deviceName.c_str(), _TRUNCATE);
-      break;
-    }
-    g_configuredScreenWidth = graphics->m_pendingMode.width;
-    g_configuredScreenHeight = graphics->m_pendingMode.height;
-    g_configuredBitsPerPixel = graphics->m_pendingMode.bitsPerPixel;
+    this->m_graphics->ApplyMode();
     g_configuredFullscreen = this->m_fullscreen->m_onButton->checked;
     g_restartClient = true;
     GetRagConnection().Close();
