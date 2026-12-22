@@ -7861,7 +7861,7 @@ __declspec(noinline) void CGameMode::ReceiveFormattedMessage(const unsigned char
 struct ParaResultEntry {
   /* 0000 */ int itemId;
   /* 0004 */ std::int16_t quantity;
-  /* 0006 */ int location;
+  /* 0006 */ int price;
   /* 000A */ unsigned char refine;
   /* 000B */ int card0;
   /* 000F */ int card1;
@@ -7884,8 +7884,8 @@ __declspec(noinline) void CGameMode::ReceiveParaItemResult(unsigned char success
     ITEM_INFO item;
     item.SetItemId(entry->itemId);
     item.quantity = entry->quantity;
-    item.price = entry->location;
-    item.realPrice = entry->location;
+    item.price = entry->price;
+    item.realPrice = entry->price;
     item.refiningLevel = entry->refine;
     item.cards[0] = entry->card0;
     item.cards[1] = entry->card1;
@@ -13127,7 +13127,7 @@ void CGameMode::ReceiveExpChange(const unsigned char* packet) {
 struct ParaResultRecord {
   /* 0000 */ int itemId;
   /* 0004 */ std::int16_t quantity;
-  /* 0006 */ int location;
+  /* 0006 */ int price;
 };
 #pragma pack(pop)
 
@@ -13192,8 +13192,8 @@ void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
     const ParaResultRecord record = records[i];
     RawItemBasic item = {};
     _itoa(record.itemId, item.itemId, 10);
-    item.price = record.location;
-    item.realPrice = record.location;
+    item.price = record.price;
+    item.realPrice = record.price;
     item.id = -1;
     item.identified = 1;
     window->AddItem(item, record.quantity);
@@ -14073,7 +14073,7 @@ struct NpcStandEntryPacket {
   /* 0025 */ unsigned char posDir[3];
   /* 0028 */ unsigned char xSize;
   /* 0029 */ unsigned char ySize;
-  /* 002A */ std::uint16_t actorFlags;
+  /* 002A */ std::uint16_t level;
 };
 #pragma pack(pop)
 
@@ -14460,7 +14460,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
       const int guildVersion = packet->shield;
       ApplyNpcGuild(actor, guildId, guildVersion, false);
     }
-    actor->characterLevel = packet->actorFlags;
+    actor->characterLevel = packet->level;
   } else {
     actor = this->NewActor(packet->job);
     entry.appearanceVariant = 0;
@@ -14478,7 +14478,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
       const std::uint32_t guildId = (accessory2 << 16) | accessory3;
       ApplyNpcGuild(actor, guildId, guildVersion, true);
     }
-    actor->characterLevel = packet->actorFlags;
+    actor->characterLevel = packet->level;
   }
 }
 
@@ -23521,11 +23521,11 @@ struct PACKET_ZC_PROGRESSBAR_UNIT {
 
 struct PACKET_ZC_PARTY_REQ_MASTER_TO_JOIN {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::uint32_t cid;
+  /* 0002 */ std::uint32_t characterId;
+  /* 0006 */ std::uint32_t accountId;
   /* 000A */ char name[24];
-  /* 0022 */ std::uint16_t job;
-  /* 0024 */ std::uint16_t level;
+  /* 0022 */ std::uint16_t level;
+  /* 0024 */ std::uint16_t job;
 };
 
 struct PACKET_ZC_CHANGE_ITEM_OPTION {
@@ -26470,8 +26470,8 @@ void CGameMode::ProcessIncomingPackets() {
       strncpy(name, packet->name, 24);
       name[24] = 0;
       g_requestJoinPartyMgr->Add(
-          packet->cid, packet->aid, name,
-          packet->job, packet->level);
+          packet->accountId, packet->characterId, name,
+          packet->level, packet->job);
       break;
     }
     case ID_ZC_ACK_REQ_JOIN_GROUP:

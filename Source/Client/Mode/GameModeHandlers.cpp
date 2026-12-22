@@ -251,7 +251,7 @@ struct ItemRewardPacket {
   /* 001F */ ItemRewardOption options[5];
   /* 0038 */ std::uint16_t value;
   /* 003A */ unsigned char bound;
-  /* 003B */ int expireTime;
+  /* 003B */ int location;
 };
 
 struct ItemRewardPacket2 {
@@ -267,7 +267,7 @@ struct ItemRewardPacket2 {
   /* 001E */ ItemRewardOption options[5];
   /* 0037 */ std::uint16_t value;
   /* 0039 */ unsigned char bound;
-  /* 003A */ int expireTime;
+  /* 003A */ int location;
   /* 003E */ unsigned char refine;
   /* 003F */ unsigned char grade;
 };
@@ -2544,7 +2544,7 @@ void CGameMode::ReceiveItemReward2(const unsigned char* data) {
         ++count;
       }
     }
-    item.location = packet->expireTime;
+    item.location = packet->location;
     item.optionCount = count;
     for (std::int64_t index = 0; index < item.optionCount; ++index) {
       item.options[index] = packet->options[index];
@@ -2574,9 +2574,9 @@ void CGameMode::ReceiveItemReward(const unsigned char* data) {
       item.cards[card] = packet->cards[card];
     }
     const int optionCount = CountItemRandomOptions(packet->options);
-    const int expireTime = packet->expireTime;
+    const int location = packet->location;
     item.optionCount = optionCount;
-    item.location = expireTime;
+    item.location = location;
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = packet->options[index];
     }

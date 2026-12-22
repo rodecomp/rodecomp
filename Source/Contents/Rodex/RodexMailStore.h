@@ -25,9 +25,9 @@ struct RodexMailItem {
   /* 0006 */ unsigned char identified;
   /* 0007 */ unsigned char damaged;
   /* 0008 */ std::uint32_t cards[4];
-  /* 0018 */ std::uint32_t expireTime;
+  /* 0018 */ std::uint32_t location;
   /* 001C */ unsigned char type;
-  /* 001D */ std::uint16_t bindType;
+  /* 001D */ std::uint16_t viewSprite;
   /* 001F */ std::uint16_t wearState;
   /* 0021 */ ItemOptionRecord options[5];
   /* 003A */ unsigned char refine;

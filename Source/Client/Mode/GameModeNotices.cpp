@@ -215,27 +215,27 @@ struct ItemSlotAddOptionsPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ int itemId;
   /* 0006 */ unsigned char type;
-  /* 0007 */ int slot;
+  /* 0007 */ int quantity;
   /* 000B */ unsigned char identified;
   /* 000C */ unsigned char damaged;
   /* 000D */ unsigned char refine;
   /* 000E */ std::uint32_t cards[4];
   /* 001E */ ItemSlotOption options[5];
-  /* 0037 */ std::uint32_t expireTime;
-  /* 003B */ std::uint16_t bindType;
+  /* 0037 */ std::uint32_t location;
+  /* 003B */ std::uint16_t viewSprite;
 };
 
 struct ItemSlotAddGradePacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ int itemId;
   /* 0006 */ unsigned char type;
-  /* 0007 */ int slot;
+  /* 0007 */ int quantity;
   /* 000B */ unsigned char identified;
   /* 000C */ unsigned char damaged;
   /* 000D */ std::uint32_t cards[4];
   /* 001D */ ItemSlotOption options[5];
-  /* 0036 */ std::uint32_t expireTime;
-  /* 003A */ std::uint16_t bindType;
+  /* 0036 */ std::uint32_t location;
+  /* 003A */ std::uint16_t viewSprite;
   /* 003C */ unsigned char refine;
   /* 003D */ unsigned char grade;
 };
@@ -2172,19 +2172,19 @@ void CGameMode::IgnoreRemovedPacket16(const unsigned char*) {
 // FUNCTION: fn_22078
 void CGameMode::ReceiveItemSlotAddOptions(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemSlotAddOptionsPacket*>(data);
-  if (packet->slot < 0) {
+  if (packet->quantity < 0) {
     g_modeMgr.currentMode->SendMsg(MM_CANCEL_EXCHANGE_ITEM, 0, 0, 0, 0);
   }
 
   if (packet->itemId == ITEMID_NONE) {
-    g_session.SetOtherExchangeMoney(packet->slot);
+    g_session.SetOtherExchangeMoney(packet->quantity);
     return;
   }
 
   ITEM_INFO item;
   item.itemType = packet->type;
   item.SetItemId(packet->itemId);
-  item.quantity = packet->slot;
+  item.quantity = packet->quantity;
   item.damaged = packet->damaged;
   item.identified = packet->identified;
   item.refiningLevel = packet->refine;
@@ -2196,8 +2196,8 @@ void CGameMode::ReceiveItemSlotAddOptions(const unsigned char* data) {
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = packet->options[index];
   }
-  item.location = packet->expireTime;
-  item.sprite = packet->bindType;
+  item.location = packet->location;
+  item.sprite = packet->viewSprite;
   g_session.AddItemSlot(item);
 }
 
@@ -2205,19 +2205,19 @@ void CGameMode::ReceiveItemSlotAddOptions(const unsigned char* data) {
 // FUNCTION: fn_22079
 void CGameMode::ReceiveItemSlotAddGrade(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemSlotAddGradePacket*>(data);
-  if (packet->slot < 0) {
+  if (packet->quantity < 0) {
     g_modeMgr.currentMode->SendMsg(MM_CANCEL_EXCHANGE_ITEM, 0, 0, 0, 0);
   }
 
   if (packet->itemId == ITEMID_NONE) {
-    g_session.SetOtherExchangeMoney(packet->slot);
+    g_session.SetOtherExchangeMoney(packet->quantity);
     return;
   }
 
   ITEM_INFO item;
   item.itemType = packet->type;
   item.SetItemId(packet->itemId);
-  item.quantity = packet->slot;
+  item.quantity = packet->quantity;
   item.damaged = packet->damaged;
   item.identified = packet->identified;
   item.refiningLevel = packet->refine;
@@ -2229,8 +2229,8 @@ void CGameMode::ReceiveItemSlotAddGrade(const unsigned char* data) {
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = packet->options[index];
   }
-  item.location = packet->expireTime;
-  item.sprite = packet->bindType;
+  item.location = packet->location;
+  item.sprite = packet->viewSprite;
   item.grade = packet->grade;
   g_session.AddItemSlot(item);
 }
@@ -5489,7 +5489,7 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
 
       ITEM_INFO item;
       item.itemType = mail->second.attachments.items[i].type;
-      item.location = mail->second.attachments.items[i].expireTime;
+      item.location = mail->second.attachments.items[i].location;
       item.quantity = mail->second.attachments.items[i].quantity;
       item.cards[0] = mail->second.attachments.items[i].cards[0];
       item.cards[1] = mail->second.attachments.items[i].cards[1];
@@ -5500,7 +5500,7 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
       item.damaged = mail->second.attachments.items[i].damaged;
       item.refiningLevel = mail->second.attachments.items[i].refine;
       item.bindOnEquip = mail->second.attachments.items[i].wearState;
-      item.sprite = mail->second.attachments.items[i].bindType;
+      item.sprite = mail->second.attachments.items[i].viewSprite;
       item.optionCount = CountItemSlotOptions(mail->second.attachments.items[i].options);
       for (long long option = 0; option < item.optionCount; ++option) {
         item.options[option] = mail->second.attachments.items[i].options[option];
