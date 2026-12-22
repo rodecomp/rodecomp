@@ -1,4 +1,5 @@
 #include "Contents/Actors/ActorEnums.h"
+#include "Contents/Actors/EffectActors.h"
 #include "Render/Projection/RenderProjection.h"
 #include "Client/Mode/GameModeResultEnums.h"
 #include "Client/Mode/ModeDragState.h"
@@ -11143,5 +11144,44 @@ void CGameMode::ForwardWindowCommand(WindowCommandPacket* packet) {
 
   if (UIWindow* window = g_windowMgr.LookupWindow(packet->windowId)) {
     window->SendMsg(nullptr, UM_COMMAND, packet->command, packet->argument1, packet->argument2, packet->argument3);
+  }
+}
+
+// OFFSET: 0x00CDBC90
+// FUNCTION: fn_51370
+void CGameMode::LaunchNumberEffect(const vector3d& position, int value, std::uint32_t color, std::uint32_t masterGid) {
+  if (value > 9999) {
+    value = 9999;
+  }
+  if (value < 0) {
+    value = 0;
+  }
+
+  int digitCount = 1;
+  if (value > 999) {
+    digitCount = 4;
+  } else if (value > 99) {
+    digitCount = 3;
+  } else if (value > 9) {
+    digitCount = 2;
+  }
+
+  int digits[4];
+  digits[0] = value % 10;
+  value /= 10;
+  digits[1] = value % 10;
+  value /= 10;
+  digits[2] = value % 10;
+  value /= 10;
+  digits[3] = value;
+
+  for (int i = 0; i < digitCount; ++i) {
+    CNumEffect* effect = new CNumEffect;
+    if (effect) {
+      this->scene->objects.push_back(effect);
+      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), digits[i], (digitCount - 1) * 4 - i * 8, 0, 0, 0);
+      effect->render.color = color;
+      effect->SendMsg(nullptr, AM_SETMASTERGID, masterGid, 0, 0, 0, 0, 0);
+    }
   }
 }

@@ -30810,3 +30810,41 @@ void CGameMode::ReceiveExchangeCancel(const unsigned char* data) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_IS_CANCELED)), 0xFF, 0, 0, 0);
 }
 
+// OFFSET: 0x00D075D0
+// FUNCTION: fn_51371
+void CGameMode::AddGroundItem(
+  std::uint32_t aid, int itemId, unsigned char identified, std::int16_t count, std::int16_t column, std::int16_t row, unsigned char subColumn, unsigned char subRow
+) {
+  ItemFallEntry entry = {};
+  entry.count = count;
+  entry.aid = aid;
+  entry.column = column;
+  entry.row = row;
+  entry.subColumn = subColumn;
+  entry.subRow = subRow;
+  _itoa(itemId, entry.itemId, 10);
+  entry.falling = 1;
+  entry.identified = identified;
+
+  CItem* item = this->scene->GetItemByAID(aid);
+  if (!item) {
+    item = new CItem;
+    this->scene->objects.push_back(item);
+    this->scene->items.push_back(item);
+  }
+
+  item->SendMsg(nullptr, AM_INITSTANDENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
+}
+
+// OFFSET: 0x00D19F40
+// FUNCTION: fn_51372
+void CGameMode::ReceiveSkillInfoList3(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = (static_cast<std::uint16_t>(packet->length) - 4u) / sizeof(SkillListEntry);
+  std::vector<SkillListEntry> skills;
+  for (int i = 0; i < count; ++i) {
+    skills.push_back(reinterpret_cast<const SkillListEntry*>(packet + 1)[i]);
+  }
+  this->ReceiveSkillList(static_cast<std::int16_t>(packet->packetType), skills);
+}
+
