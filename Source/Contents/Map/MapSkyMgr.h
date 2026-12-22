@@ -49,7 +49,9 @@ public:
   void StopDarken();
   void Fireworks();
   void Maple();
+  void StopMaple();
   void Sakura();
+  void StopSakura();
   void Snow();
   void StartLightning();
   void StopLightning();

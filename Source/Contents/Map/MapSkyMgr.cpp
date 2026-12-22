@@ -300,10 +300,26 @@ void CWeatherEffect::ApplyMapWeather(std::string mapName) {
 void CWeatherEffect::Unused() {
 }
 
+// OFFSET: 0x00C7C020
+// FUNCTION: fn_52227
+void CWeatherEffect::StopMaple() {
+  if (this->effect) {
+    this->effect->SetStateDuration(this->effect->stateCnt + 300);
+  }
+}
+
 // OFFSET: 0x00C7C040
 // FUNCTION: fn_20376
 void CWeatherEffect::StopDarken() {
   this->darken = 0;
+}
+
+// OFFSET: 0x00C7C050
+// FUNCTION: fn_52229
+void CWeatherEffect::StopSakura() {
+  if (this->effect) {
+    this->effect->SetStateDuration(this->effect->stateCnt + 300);
+  }
 }
 
 // OFFSET: 0x00C7C070
