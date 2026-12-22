@@ -965,6 +965,48 @@ void CVolcanoEffect::RenderParticle(CParticle* particle) {
   particle->Render(quad);
 }
 
+// OFFSET: 0x00B7F8F0
+// FUNCTION: fn_51869
+void CVolcanoEffect::UpdateAlpha(CParticle* particle, int id) {
+  int fadeIn;
+  int fadeOut;
+  switch (id) {
+  case EF_GANBANTEIN:
+    fadeIn = 20;
+    fadeOut = 8;
+    break;
+  case EF_VOLCANO:
+  case EF_DELUGE:
+  case EF_VIOLENTGALE:
+  case EF_LANDPROTECTOR:
+  case EF_GUMGANG2:
+    fadeIn = 20;
+    fadeOut = 2;
+    break;
+  case EF_GUMGANG3:
+  case EF_GUMGANG4:
+    fadeIn = 10;
+    fadeOut = 2;
+    break;
+  case EF_GUMGANG5:
+  case EF_GUMGANG6:
+  case EF_GUMGANG7:
+  case EF_GUMGANG8:
+  case EF_GUMGANG9:
+    fadeIn = 20;
+    fadeOut = 5;
+    break;
+  }
+
+  int alpha = particle->alpha;
+  if (particle->elapsedFrames > 10) {
+    alpha = std::max(0, alpha - fadeOut);
+  } else {
+    alpha += fadeIn;
+  }
+  particle->alpha = alpha;
+}
+
 // OFFSET: 0x00B7F7B0
 // FUNCTION: fn_19245
 void CVolcanoEffect::Render() {

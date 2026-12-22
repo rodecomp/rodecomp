@@ -33,6 +33,7 @@ public:
   ~ResourceMgr();
   static ResourceMgr& Instance();
   void Register(const char* extension, const char* prefix, CRes* prototype);
+  const char* GetExtension(const char* name) const;
   int FindType(const char* extension) const;
   CRes* Find(int type, const char* name) const;
   CRes* Load(const char* name);
@@ -45,6 +46,8 @@ public:
   void ClearUnused();
   void ClearExpired();
   void UpdateTransient();
+  void MissingFile(const char* name);
+  void WriteNames(const char* path) const;
   const char* Resolve(const char* name) const;
   std::string ResolveMapName(const char* name) const;
   std::string AddResourcePrefix(const char* name, const char* prefix) const;

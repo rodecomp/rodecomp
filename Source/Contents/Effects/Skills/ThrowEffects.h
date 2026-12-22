@@ -58,6 +58,7 @@ public:
   void AddRings();
   void SetRingTexture(CParticle* particle, int id);
   void RenderParticle(CParticle* particle);
+  void UpdateAlpha(CParticle* particle, int id);
 
   /* 00CC */ vector3d lastInner;
   /* 00D8 */ vector3d lastOuter;

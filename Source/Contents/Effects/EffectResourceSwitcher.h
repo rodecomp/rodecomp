@@ -83,6 +83,7 @@ public:
 
   void Start();
   void SetNames(const std::string& source, const std::string& target);
+  void Switch();
   void RetireEffects();
 };
 

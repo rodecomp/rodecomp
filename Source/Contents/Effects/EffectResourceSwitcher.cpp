@@ -265,6 +265,20 @@ void EffectResourceSwitcher::SetDelay(int argument) {
 void CEffect::SetResource(int) {
 }
 
+// OFFSET: 0x005A2550
+// FUNCTION: fn_51868
+void EffectResourceSwitcher::Switch() {
+  CEZ2STREffectEx* previous = this->effect;
+  this->sourceName = this->targetName;
+  this->targetName = "";
+  EffectLists* effectMgr = g_effectMgr;
+  this->effect = static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
+  this->active = 0;
+  if (previous) {
+    previous->EndLoop(0);
+  }
+}
+
 // OFFSET: 0x006FFA20
 // FUNCTION: fn_06968
 void CEZ2STREffectEx::Open() {

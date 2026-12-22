@@ -1,3 +1,4 @@
+#include "Client/Application/ErrorDialog.h"
 #include "File/ResourcePath.h"
 #include "Resource/ResourceFailures.h"
 #include "Resource/ResourceMgr.h"
@@ -93,6 +94,13 @@ void ResourceMgr::Register(const char* extension, const char* prefix, CRes* prot
   this->m_prototypes.push_back(prototype);
   this->m_prefixes.push_back(prefix);
   this->m_resources.resize(static_cast<std::size_t>(type) + 1);
+}
+
+// OFFSET: 0x00AEE5C0
+// FUNCTION: fn_51864
+const char* ResourceMgr::GetExtension(const char* name) const {
+  const char* dot = ReverseFindChar(name, '.');
+  return dot ? dot + 1 : nullptr;
 }
 
 // OFFSET: 0x00AEE5E0
@@ -337,6 +345,31 @@ void ResourceMgr::ClearUnused() {
       }
     }
   }
+}
+
+// OFFSET: 0x00AEFD40
+// FUNCTION: fn_51866
+void ResourceMgr::MissingFile(const char* name) {
+  char text[260] = {};
+  sprintf_s(text, sizeof(text), "ResourceError : Can't find file %s\n", name);
+  ShowErrorDialog(text, 0);
+}
+
+// OFFSET: 0x00AEFDE0
+// FUNCTION: fn_51867
+void ResourceMgr::WriteNames(const char* path) const {
+  std::FILE* file = std::fopen(path, "wt");
+  if (!file) {
+    return;
+  }
+
+  for (auto resources = this->m_resources.begin(); resources != this->m_resources.end(); ++resources) {
+    for (auto entry = resources->begin(); entry != resources->end(); ++entry) {
+      std::fprintf(file, "%s\n", entry->second->name.text);
+    }
+  }
+
+  std::fclose(file);
 }
 
 // OFFSET: 0x00AF0910

@@ -396,3 +396,15 @@ __declspec(noinline) void CChargingPierceNewEffect::RenderParticle(CEZ2STRPartic
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
+
+// OFFSET: 0x00704C20
+// FUNCTION: fn_51862
+void CChargingPierceEffect::RenderSpark(CParticle* spark) {
+  if (spark) {
+    const float left = g_textureOffsetX / spark->texture->TextureWidth();
+    const float right = (spark->texture->Width() + g_textureOffsetX) / spark->texture->TextureWidth();
+    const float top = g_textureOffsetY / spark->texture->TextureHeight();
+    const float bottom = (spark->texture->Height() + g_textureOffsetY) / spark->texture->TextureHeight();
+    spark->Render(true, bottom, top, left, right, false, true);
+  }
+}

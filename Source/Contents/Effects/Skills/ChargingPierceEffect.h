@@ -42,6 +42,7 @@ public:
   void CreateSpark(int index, int count);
   __declspec(noinline) void SetCount(std::uint64_t count);
   void UpdateSpark(CParticle* spark, int index);
+  void RenderSpark(CParticle* spark);
   __declspec(noinline) void UpdateParticle(CEZ2STRParticle* particle, int index);
 
   /* 00CC */ ChargingPierceOffset offsets[10];
