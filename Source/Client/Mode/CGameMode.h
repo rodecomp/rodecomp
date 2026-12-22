@@ -531,6 +531,8 @@ public:
   bool FindWalkPath(int startX, int startY, int fractionX, int fractionY, int destX, int destY, MovementRouteInterpolation* route);
   void SetNameBalloonColor(UINameBalloonText* balloon, CGameActor* actor);
   void SendActorInit();
+  void RotatePoint(float centerX, float centerY, float& x, float& y, int angle);
+  void SaveCameraView();
   const CActorNameCard& LookupNameCard(std::uint32_t id);
   std::vector<char> BuildLegacyActorEntryPacket(CGameActor* actor);
   std::vector<char> BuildActorEntryPacket(CGameActor* actor, std::uint16_t packetType);

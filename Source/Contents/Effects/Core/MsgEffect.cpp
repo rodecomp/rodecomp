@@ -53,6 +53,12 @@ CMsgEffect::CMsgEffect() {
   this->origin.y = 0.0f;
   this->origin.z = 0.0f;
   this->m_velocity.x = 0.0f;
+  this->Initialize();
+}
+
+// OFFSET: 0x00E4BCF0
+// FUNCTION: fn_51887
+void CMsgEffect::Initialize() {
   this->m_owner = nullptr;
   this->render.animation = 0;
   this->render.curMotion = 0;

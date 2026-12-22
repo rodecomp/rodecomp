@@ -7578,13 +7578,7 @@ void CGameMode::End() {
   g_windowMgr.SaveShortcutItems();
   this->SaveNameBalloonPosToReg();
 
-  if (this->canRotateView) {
-    g_outdoorCameraPitch = g_cameraPitch;
-    g_outdoorCameraDistance = g_cameraDistance;
-  } else {
-    g_indoorCameraPitch = g_cameraPitch;
-    g_indoorCameraDistance = g_cameraDistance;
-  }
+  this->SaveCameraView();
 
   if (g_session.m_autoSaveChat != 0) {
     this->CloseWhisperRecord();
@@ -9012,6 +9006,29 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
 
     this->SetNameBalloonColor(this->itemNameBalloon, actor);
     this->PlaceWindowAtActor(this->itemNameBalloon, actor);
+  }
+}
+
+// OFFSET: 0x00CEC9F0
+// FUNCTION: fn_51877
+void CGameMode::RotatePoint(float centerX, float centerY, float& x, float& y, int angle) {
+  const float cosine = ClientCosine(angle);
+  const float sine = ClientSine(angle);
+  const float rotatedX = (x - centerX) * cosine - (y - centerY) * sine + centerX;
+  const float rotatedY = (y - centerY) * cosine + (x - centerX) * sine + centerY;
+  x = rotatedX;
+  y = rotatedY;
+}
+
+// OFFSET: 0x00CECA60
+// FUNCTION: fn_51879
+void CGameMode::SaveCameraView() {
+  if (this->canRotateView) {
+    g_outdoorCameraPitch = g_cameraPitch;
+    g_outdoorCameraDistance = g_cameraDistance;
+  } else {
+    g_indoorCameraPitch = g_cameraPitch;
+    g_indoorCameraDistance = g_cameraDistance;
   }
 }
 

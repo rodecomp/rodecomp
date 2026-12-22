@@ -5662,6 +5662,13 @@ static bool QuestState(const OngoingQuestEntry* entry) {
   return entry->state;
 }
 
+// OFFSET: 0x00D59F90
+// FUNCTION: fn_51881
+std::tm ToLocalTime(__time32_t value) {
+  const __time32_t time = std::max<__time32_t>(0, value);
+  return *_localtime32(&time);
+}
+
 // OFFSET: 0x00D6C510
 // FUNCTION: fn_22082
 void CGameMode::ReceiveOngoingQuestList(const unsigned char* data) {

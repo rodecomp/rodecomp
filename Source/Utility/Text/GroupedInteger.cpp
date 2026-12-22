@@ -2,6 +2,9 @@
 
 #include <cstdio>
 #include <cstring>
+#include <format>
+#include <string>
+#include <string_view>
 
 namespace {
   // OFFSET: 0x00AF8730
@@ -34,6 +37,20 @@ namespace {
 
     output[written - 1] = '\0';
   }
+}
+
+// OFFSET: 0x00AF4E00
+// FUNCTION: fn_51888
+std::string FormatByteSize(std::uint64_t bytes, unsigned int precision) {
+  const std::string_view units[] = {"Bytes", "KB", "MB", "GB", "TB"};
+  double value = static_cast<double>(bytes);
+  unsigned int unit = 0;
+  while (value >= 1024.0 && unit < 4) {
+    value /= 1024.0;
+    ++unit;
+  }
+
+  return std::format("{:.{}f} {}", value, unit == 0 ? 0 : precision, units[unit]);
 }
 
 // OFFSET: 0x00AF60E0
