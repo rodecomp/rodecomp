@@ -5493,6 +5493,7 @@ __forceinline void CEZ2STREffect::RenderParticle(CEZ2STRParticle* particle) {
     return;
   }
 
+  bool overlayVisible = true;
   switch (this->id) {
   case EF_GRADE_ENCHANT_INTRO:
   case EF_UI_ENCHANT_INTRO_YELLOW:
@@ -5511,16 +5512,18 @@ __forceinline void CEZ2STREffect::RenderParticle(CEZ2STRParticle* particle) {
     this->overlayColor += 0x10000000;
     break;
   default:
-    goto draw;
+    overlayVisible = false;
+    break;
   }
 
-  if (this->overlayColor >= 0xAA000000u) {
-    this->overlayColor = 0xAA000000u;
+  if (overlayVisible) {
+    if (this->overlayColor >= 0xAA000000u) {
+      this->overlayColor = 0xAA000000u;
+    }
+
+    DrawBlendedRectangle(0, 0, g_renderer->viewport.width, g_renderer->viewport.height, this->overlayColor);
   }
 
-  DrawBlendedRectangle(0, 0, g_renderer->viewport.width, g_renderer->viewport.height, this->overlayColor);
-
-draw:
   particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
 }
 

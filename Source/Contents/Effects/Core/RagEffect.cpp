@@ -13016,26 +13016,25 @@ void CRagEffect::SuperAngel(char type, int dummy) {
 void CRagEffect::WarpZone() {
   if (this->stateCnt == 145) {
     this->stateCnt = 0;
-  } else if (this->stateCnt != 0) {
-    goto check_cadence;
   }
 
-  g_modeMgr.GetGameMode();
-  this->lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
-  this->lastPrim->state.duration = 158;
-  this->lastPrim->state.pattern |= 1;
-  this->lastPrim->state.radius = 15.0f;
-  this->lastPrim->state.deltaPos2.y -= 1.0f;
-  this->lastPrim->state.latitude = 90.0f;
-  this->lastPrim->state.alpha = 0.0f;
-  this->lastPrim->state.maxAlpha = 128.0f;
-  this->lastPrim->state.alphaSpeed = this->lastPrim->state.maxAlpha / 10.0f;
-  this->lastPrim->state.fadeOutCnt = this->lastPrim->state.duration - 10;
-  this->lastPrim->InitSegment();
-  this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
-  this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_down.tga", 0, false, true, false);
+  if (this->stateCnt == 0) {
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->state.duration = 158;
+    this->lastPrim->state.pattern |= 1;
+    this->lastPrim->state.radius = 15.0f;
+    this->lastPrim->state.deltaPos2.y -= 1.0f;
+    this->lastPrim->state.latitude = 90.0f;
+    this->lastPrim->state.alpha = 0.0f;
+    this->lastPrim->state.maxAlpha = 128.0f;
+    this->lastPrim->state.alphaSpeed = this->lastPrim->state.maxAlpha / 10.0f;
+    this->lastPrim->state.fadeOutCnt = this->lastPrim->state.duration - 10;
+    this->lastPrim->InitSegment();
+    this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+    this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\alpha_down.tga", 0, false, true, false);
+  }
 
-check_cadence:
   if (this->stateCnt % 28 == 0 && this->stateCnt < 117) {
     this->lastPrim = this->LaunchEffectPrim(PP_3DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
     this->lastPrim->state.duration = 80;
