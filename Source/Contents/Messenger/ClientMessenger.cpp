@@ -4338,6 +4338,17 @@ int CLuaInstance::GetInt(int& value, int index) {
   return (type != LUA_TNIL) + 1;
 }
 
+// OFFSET: 0x0069D3D0
+// FUNCTION: fn_52067
+int CLuaInstance::GetUInt(unsigned int& value, int index) {
+  const int type = lua_type(this->m_state, index);
+  if (type == LUA_TNUMBER) {
+    value = static_cast<unsigned int>(lua_tonumber(this->m_state, index));
+    return 0;
+  }
+  return (type != LUA_TNIL) + 1;
+}
+
 // OFFSET: 0x00CD6EA0
 // FUNCTION: fn_51441
 bool CGameMode::IsCellClear(int x, int y) {
