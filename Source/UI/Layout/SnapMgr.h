@@ -25,6 +25,9 @@ public:
   __forceinline bool RootContainsAbove(SnapObject* target);
   void MoveConnected(UIWindow* window, int dx, int dy);
   void MoveEdge(UIWindow* window, int dx, int dy, int side);
+  void MoveGroup(UIWindow* window, int dx, int dy);
+  bool AtTop(SnapObject* object);
+  bool AtBottom(SnapObject* object, int dy);
 
   /* 0004 */ SnapObject* root;
   /* 0008 */ std::list<SnapObject*> objects;

@@ -10,6 +10,7 @@ public:
   SnapObject();
   virtual ~SnapObject();
   int AdjacentSide(const SnapObject& other) const;
+  bool Overlaps(int start, int otherStart, int end, int otherEnd) const;
   void Remove(SnapObject* object);
   bool Contains(SnapObject* target);
   bool ContainsUpward(SnapObject* target);
