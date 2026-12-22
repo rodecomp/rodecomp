@@ -1170,10 +1170,10 @@ void CRagEffect::SprayPond() {
       this->lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
       this->lastPrim->state.pattern = 2;
       this->lastPrim->state.duration = 130;
-      this->lastPrim->state.transform.MakeYRotation(GetRadian(static_cast<int>(static_cast<float>(angle) + 22.5f)));
+      this->lastPrim->state.transform.MakeYRotation(GetRadian(static_cast<int>(angle + 22.5f)));
       const vector3d edge = RotatedForward(this->lastPrim->state.transform.values, 12.2f);
       this->lastPrim->state.deltaPos2 = vector3d{edge.x + 0.0f, edge.y - 2.0f, edge.z + 0.0f};
-      this->lastPrim->state.rotTransform.MakeYRotation(GetRadian(static_cast<int>(static_cast<float>(angle + 90) + 22.5f)));
+      this->lastPrim->state.rotTransform.MakeYRotation(GetRadian(static_cast<int>(angle + 90 + 22.5f)));
       this->lastPrim->state.alpha = 120.0f;
       this->lastPrim->state.widthSize = 5.0f;
       this->lastPrim->state.heightSize = 2.7f;
@@ -1186,10 +1186,10 @@ void CRagEffect::SprayPond() {
     for (int angle = 0; angle < 360; angle += 45) {
       this->lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
       this->lastPrim->state.duration = 30;
-      this->lastPrim->state.transform.MakeYRotation(GetRadian(static_cast<int>(static_cast<float>(angle) + 22.5f)));
+      this->lastPrim->state.transform.MakeYRotation(GetRadian(static_cast<int>(angle + 22.5f)));
       MatrixMult(this->lastPrim->state.deltaPos2, vector3d{0.0f, 0.0f, 13.8f}, this->lastPrim->state.transform.values);
       this->lastPrim->state.rotTransform.MakeZRotation(GetRadian(90));
-      this->lastPrim->state.rotTransform.AppendYRotation(GetRadian(static_cast<int>(static_cast<float>(angle + 90) + 22.5f)));
+      this->lastPrim->state.rotTransform.AppendYRotation(GetRadian(static_cast<int>(angle + 90 + 22.5f)));
       this->lastPrim->state.alpha = 100.0f;
       this->lastPrim->state.fadeOutCnt = 0;
       this->lastPrim->state.widthSize = 5.5f;
@@ -1558,7 +1558,7 @@ bool CRagEffect::ProcessEZ2STR(float x, float y, float z) {
         float frame = current->aniframe += key->transform.anidelta;
 
         if (current->aniframe >= static_cast<float>(clip->textureCount)) {
-          ratio = static_cast<float>(static_cast<int>(frame / static_cast<float>(clip->textureCount)));
+          ratio = static_cast<float>(static_cast<int>(frame / clip->textureCount));
           frame -= ratio * static_cast<float>(clip->textureCount);
 
           current->aniframe = frame;
@@ -1570,7 +1570,7 @@ bool CRagEffect::ProcessEZ2STR(float x, float y, float z) {
 
         if (frame < 0.0f) {
           frame -= ratio * static_cast<float>(clip->textureCount);
-          ratio = static_cast<float>(static_cast<int>(frame / static_cast<float>(clip->textureCount)));
+          ratio = static_cast<float>(static_cast<int>(frame / clip->textureCount));
 
           if (frame < 0.0f) {
             frame += static_cast<float>(clip->textureCount);
@@ -8360,7 +8360,7 @@ void CRagEffect::SpriteRing(char kind) {
   for (int i = 0; i < 4; ++i) {
     this->lastPrim->state.slots[i].life = 1;
     this->lastPrim->state.slots[i].rotStart =
-      static_cast<std::int16_t>(static_cast<std::int16_t>(this->stateCnt * 4 + i) * 45);
+      static_cast<std::int16_t>((this->stateCnt * 4 + i) * 45);
     this->lastPrim->state.slots[i].height[0] = 0.3f;
     this->lastPrim->state.slots[i].vecBNow.x = 0.0f;
     this->lastPrim->state.slots[i].vecBNow.y = -5.0f;
@@ -9018,7 +9018,7 @@ void CRagEffect::ScatterItemIcons(char kind) {
     this->lastPrim->state.slots[i].fullDisplayAngle = static_cast<std::int16_t>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[i].alphaB = 0;
     this->lastPrim->state.slots[i].flag1[0] = 0;
-    this->lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(static_cast<std::int16_t>(this->duration) - 50);
+    this->lastPrim->state.slots[i].rotStart = static_cast<std::int16_t>(this->duration - 50);
     this->lastPrim->state.slots[i].vecBNow.x = static_cast<float>(ClampedRandomAtZero(160) - 80);
     this->lastPrim->state.slots[i].vecBNow.z = static_cast<float>(ClampedRandomAtZero(160) - 80);
     C3dAttr* terrain = g_modeMgr.GetGameMode()->scene->terrain;
@@ -11220,7 +11220,7 @@ void CRagEffect::Waterfall(const char* name, char flag, char tall, char variant)
         this->lastPrim->state.slots[index].distance = static_cast<float>(18 + index);
       }
 
-      this->lastPrim->state.slots[index].flag1[2] = static_cast<char>(static_cast<int>(this->param[0]));
+      this->lastPrim->state.slots[index].flag1[2] = static_cast<char>(this->param[0]);
 
       int slot = index;
       for (int height = 0; height < 20; ++height) {
@@ -11589,7 +11589,7 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
 
   if (this->stateCnt % 5 == 0 && this->stateCnt < 20) {
     for (int i = 0; i < 8; ++i) {
-      const int angle = static_cast<int>(static_cast<float>(i) * -45.0f);
+      const int angle = static_cast<int>(i * -45.0f);
       const float sine = ClientSine(angle);
       const float cosine = ClientCosine(angle);
       GetRadian(angle);
@@ -11599,8 +11599,8 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
       const float reach = static_cast<float>(this->stateCnt / 5) + 5.0f;
       SetVector(this->lastPrim->state.deltaPos2, reach * sine, static_cast<float>(this->stateCnt / 3 - 20), -reach * cosine);
       SetVector(
-        this->lastPrim->state.speed3d, static_cast<float>(static_cast<double>(sine)), 0.0f,
-        static_cast<float>(static_cast<double>(cosine) * -1.0)
+        this->lastPrim->state.speed3d, static_cast<float>(sine * 1.0), 0.0f,
+        static_cast<float>(cosine * -1.0)
       );
       this->lastPrim->state.animSpeed = ClampedRandom(2) + 3;
       this->lastPrim->state.size = 2.5f - static_cast<float>(this->stateCnt) / 10.0f;
@@ -11608,9 +11608,9 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
       this->lastPrim->state.deltaPosAccel.x = 0.0f;
       this->lastPrim->state.deltaPosAccel.y = 0.0f;
       this->lastPrim->state.deltaPosAccel.z = 0.0f;
-      this->lastPrim->state.changeSpeed3d.x = static_cast<float>(static_cast<double>(sine) * 0.5);
+      this->lastPrim->state.changeSpeed3d.x = static_cast<float>(sine * 0.5);
       this->lastPrim->state.changeSpeed3d.y = 0.0f;
-      this->lastPrim->state.changeSpeed3d.z = static_cast<float>(static_cast<double>(cosine) * -0.5);
+      this->lastPrim->state.changeSpeed3d.z = static_cast<float>(cosine * -0.5);
       this->lastPrim->state.changePoint = 35 - this->stateCnt;
       this->lastPrim->state.changeAccel3d.x = -0.004f;
       this->lastPrim->state.changeAccel3d.y = 0.0f;
@@ -11622,7 +11622,7 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
     }
 
     for (int i = 0; i < 8; ++i) {
-      const int angle = static_cast<int>(static_cast<float>(i) * -45.0f);
+      const int angle = static_cast<int>(i * -45.0f);
       const float sine = ClientSine(angle);
       const float cosine = ClientCosine(angle);
       GetRadian(angle);
@@ -11632,14 +11632,14 @@ __declspec(safebuffers) void CRagEffect::Sightrasher() {
       const float reach = static_cast<float>(this->stateCnt / 5) + 5.0f;
       SetVector(this->lastPrim->state.deltaPos2, reach * sine, 0.0f, -reach * cosine);
       SetVector(
-        this->lastPrim->state.speed3d, static_cast<float>(static_cast<double>(sine)), 0.0f,
-        static_cast<float>(static_cast<double>(cosine) * -1.0)
+        this->lastPrim->state.speed3d, static_cast<float>(sine * 1.0), 0.0f,
+        static_cast<float>(cosine * -1.0)
       );
       this->lastPrim->state.animSpeed = 3;
       this->lastPrim->state.size = 1.0f - static_cast<float>(this->stateCnt) / 30.0f;
       this->lastPrim->state.alpha = static_cast<float>((75 - this->stateCnt) * 2);
-      this->lastPrim->state.changeSpeed3d.x = static_cast<float>(static_cast<double>(sine) * 0.5);
-      this->lastPrim->state.changeSpeed3d.z = static_cast<float>(static_cast<double>(cosine) * -0.5);
+      this->lastPrim->state.changeSpeed3d.x = static_cast<float>(sine * 0.5);
+      this->lastPrim->state.changeSpeed3d.z = static_cast<float>(cosine * -0.5);
       this->lastPrim->state.changePoint = 35 - this->stateCnt;
       this->lastPrim->state.changeAccel3d.x = -0.004f;
       this->lastPrim->state.changeAccel3d.z = 0.004f;
@@ -12143,7 +12143,7 @@ void CRagEffect::Bubble_Drop() {
   this->lastPrim->state.slots[0].fullDisplayAngle = static_cast<short>(ClampedRandom(360));
   this->lastPrim->state.slots[0].flag1[0] = 0;
   this->lastPrim->state.slots[0].flag1[2] = FIELD_PANEL_REVERSED_BLUE;
-  this->lastPrim->state.slots[0].flag1[4] = static_cast<char>(static_cast<int>(count));
+  this->lastPrim->state.slots[0].flag1[4] = static_cast<char>(count);
 
   this->lastPrim->state.slots[1].life = 1;
   this->lastPrim->state.slots[1].alphaB = 0;
@@ -12314,7 +12314,7 @@ void CRagEffect::TANJI2() {
   this->lastPrim->state.slots[0].life = 1;
   this->lastPrim->state.slots[0].process = -15;
   this->lastPrim->state.slots[0].maxHeight = SquareRoot(dx * dx + dz * dz);
-  this->lastPrim->state.slots[0].distance = static_cast<float>(static_cast<int>(this->count)) * 0.4f + 2.0f;
+  this->lastPrim->state.slots[0].distance = static_cast<int>(this->count) * 0.4f + 2.0f;
   this->lastPrim->state.slots[0].height[8] = 0.0f;
   this->lastPrim->state.slots[0].alphaB = 5;
   this->lastPrim->state.slots[0].vecBNow.x = this->placement.position.x;
@@ -14827,7 +14827,7 @@ void CRagEffect::TANJI() {
   this->lastPrim->state.slots[0].life = 1;
   this->lastPrim->state.slots[0].process = -15;
   this->lastPrim->state.slots[0].maxHeight = SquareRoot(dx * dx + dz * dz);
-  this->lastPrim->state.slots[0].distance = static_cast<float>(static_cast<int>(this->count)) * 0.4f + 2.0f;
+  this->lastPrim->state.slots[0].distance = static_cast<int>(this->count) * 0.4f + 2.0f;
   this->lastPrim->state.slots[0].height[8] = 0.0f;
   this->lastPrim->state.slots[0].alphaB = 5;
   this->lastPrim->state.slots[0].vecBNow.x = this->placement.position.x;
@@ -15278,7 +15278,7 @@ __declspec(safebuffers) void CRagEffect::Sight() {
     return;
   }
 
-  const int angle = static_cast<int>(static_cast<float>(this->stateCnt) * -5.0f);
+  const int angle = static_cast<int>(this->stateCnt * -5.0f);
   const float sine = ClientSine(angle);
   const float cosine = ClientCosine(angle);
   GetRadian(angle);
