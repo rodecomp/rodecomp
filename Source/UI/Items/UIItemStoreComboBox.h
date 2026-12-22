@@ -6,6 +6,7 @@
 
 class UIItemStoreComboBox : public UIComboBoxEx {
 public:
+  ~UIItemStoreComboBox() override;
   UIItemStoreComboBox();
   void OnCreate(int width, int height) override;
   void Paint() override;

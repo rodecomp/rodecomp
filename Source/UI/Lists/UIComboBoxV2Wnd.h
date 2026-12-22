@@ -11,6 +11,7 @@ class UIComboBoxEx;
 
 class UIComboBoxV2Wnd : public UIWindow {
 public:
+  ~UIComboBoxV2Wnd() override;
   UIComboBoxV2Wnd();
   void Paint() override;
   void OnLBtnUp(int x, int y) override;

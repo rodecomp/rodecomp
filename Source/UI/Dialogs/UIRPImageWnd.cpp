@@ -5,3 +5,7 @@
 UIRPImageWnd::UIRPImageWnd(std::string imageName, int imageCount)
     : UIWindow(1), m_imageName(imageName), m_imageCount(imageCount) {
 }
+
+// OFFSET: 0x00871770
+// FUNCTION: fn_51246
+UIRPImageWnd::~UIRPImageWnd() = default;

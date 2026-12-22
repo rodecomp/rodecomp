@@ -20,6 +20,7 @@ public:
 
 class UIChatHisBox3 : public UIChatHisBox2 {
 public:
+  ~UIChatHisBox3() override;
   UIChatHisBox3();
   void Paint() override;
   void OnCreate(int width, int height) override;
@@ -32,6 +33,7 @@ public:
 
 class UIMemberListBox : public UIChatHisBox2 {
 public:
+  ~UIMemberListBox() override;
   UIMemberListBox();
   void Paint() override;
   void OnLBtnDown(int x, int y) override;

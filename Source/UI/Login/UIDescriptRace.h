@@ -28,6 +28,7 @@ struct UIDescriptRaceText {
 // VTABLE: vt_00998
 class UIDescriptRace : public UIBitmapButton {
 public:
+  ~UIDescriptRace() override;
   explicit UIDescriptRace(int race);
   void OnCreate(int width, int height) override;
   void OnLBtnDown(int x, int y) override;

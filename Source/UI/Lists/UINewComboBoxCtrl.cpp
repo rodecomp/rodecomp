@@ -18,3 +18,7 @@ void UINewComboBoxCtrl::Clear() {
 void UINewComboBoxCtrl::AddOption(std::string text) {
   this->items.push_back(text);
 }
+
+// OFFSET: 0x00871420
+// FUNCTION: fn_51271
+UINewComboBoxCtrl::~UINewComboBoxCtrl() = default;

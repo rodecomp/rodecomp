@@ -61,3 +61,7 @@ void UIItemStoreComboBoxWnd::OnCreate(int, int) {
 // FUNCTION: fn_11048
 UIItemStoreComboBoxWnd::UIItemStoreComboBoxWnd() : UIComboBoxDefWnd(), pink(0) {
 }
+
+// OFFSET: 0x00870C40
+// FUNCTION: fn_51267
+UIItemStoreComboBox::~UIItemStoreComboBox() = default;

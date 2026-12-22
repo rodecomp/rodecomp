@@ -500,3 +500,11 @@ void CLanguageBase::RefreshComposition() {
   *fmt::format_to_n(converted, sizeof(converted) - 1, "{}{}", this->text, this->candidate).out = 0;
   this->SuggestChatCommand(converted);
 }
+
+// OFFSET: 0x00870470
+// FUNCTION: fn_51274
+UIChatHisBox3::~UIChatHisBox3() = default;
+
+// OFFSET: 0x008712C0
+// FUNCTION: fn_51275
+UIMemberListBox::~UIMemberListBox() = default;

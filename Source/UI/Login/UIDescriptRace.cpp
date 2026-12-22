@@ -48,3 +48,7 @@ int UIDescriptRace::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
 
   return 0;
 }
+
+// OFFSET: 0x00870980
+// FUNCTION: fn_51280
+UIDescriptRace::~UIDescriptRace() = default;

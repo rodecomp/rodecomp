@@ -786,3 +786,7 @@ int UITextViewEX::AddWords(std::string text, int attached, int red, int green, i
 // FUNCTION: fn_11040
 UIComboBox_BmpWnd::UIComboBox_BmpWnd() : UIComboBoxDefWnd() {
 }
+
+// OFFSET: 0x00870910
+// FUNCTION: fn_51272
+UIComboBox_BmpWnd::~UIComboBox_BmpWnd() = default;

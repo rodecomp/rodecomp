@@ -48,6 +48,7 @@ public:
 
 class UINewComboBoxCtrl : public UIWindow {
 public:
+  ~UINewComboBoxCtrl() override;
   UINewComboBoxCtrl();
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -89,6 +90,7 @@ public:
 
 class UIComboBox_BmpWnd : public UIComboBoxDefWnd {
 public:
+  ~UIComboBox_BmpWnd() override;
   UIComboBox_BmpWnd();
   void Paint() override;
   void Create(int width, int height, const char* path, const char* name);

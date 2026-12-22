@@ -31,3 +31,7 @@ void UIComboBoxV2Wnd::Initialize(int width, int height, std::string prefix) {
   this->AddChild(this->list);
   this->SetSize(width, height);
 }
+
+// OFFSET: 0x008708B0
+// FUNCTION: fn_51273
+UIComboBoxV2Wnd::~UIComboBoxV2Wnd() = default;
