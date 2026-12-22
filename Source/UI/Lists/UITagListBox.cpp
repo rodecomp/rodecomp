@@ -151,7 +151,7 @@ void UITagListBox::DecodeItemFields(const std::string& text, std::vector<int>& f
   strcpy_s(buffer, size, text.c_str());
   std::string value("");
   int optionCount = 0;
-  std::vector<unsigned int> options;
+  std::vector<int> options;
   int cardIndex = 0;
   fields.resize(260);
   fields[6] = -1;
@@ -272,7 +272,7 @@ bool UITagListBox::ItemFromFields(const std::vector<int>& fields, ITEM_INFO& ite
 
 // OFFSET: 0x009BACD0
 // FUNCTION: fn_13885
-void UITagListBox::DecodeValues(std::vector<unsigned int>& values, const char* text, int& position, const int& end, const char& separator, const char& alternate) {
+void UITagListBox::DecodeValues(std::vector<int>& values, const char* text, int& position, const int& end, const char& separator, const char& alternate) {
   std::string value = "";
 
   for (;;) {
@@ -298,7 +298,7 @@ void UITagListBox::DecodeValues(std::vector<unsigned int>& values, const char* t
 int UITagListBox::DecodeCards(std::vector<int>& fields, const char* text, int& position, const char& separator, const int& end, int index) {
   std::string value = "";
   int count = 1;
-  std::vector<unsigned int> cards;
+  std::vector<int> cards;
   bool done = false;
 
   while (++position < end + 1) {
