@@ -840,6 +840,18 @@ const char* CSession::GetAttrWaveName(int element) {
   }
 }
 
+// OFFSET: 0x00DDC240
+// FUNCTION: fn_50889
+std::string CSession::GetBodyPalName() {
+  return g_equipmentResourceMgr->GetBodyPalName(this->m_job, this->cachedSex, this->m_bodyStyle, 0, 0, 0);
+}
+
+// OFFSET: 0x00DDD200
+// FUNCTION: fn_50890
+std::string CSession::GetBodyImfName() {
+  return g_equipmentResourceMgr->GetBodyImfName(this->m_job, this->cachedSex, this->m_head, this->m_bodyCostume);
+}
+
 // OFFSET: 0x00DDC1D0
 // FUNCTION: fn_23364
 std::string CSession::GetBodyPalName(int job, int sex, int palette, int costumeJob, int costume, int unused) {
