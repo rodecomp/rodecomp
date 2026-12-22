@@ -9749,17 +9749,14 @@ bool CRagEffect::FirePillarBomb() {
 // OFFSET: 0x00C3D100
 // FUNCTION: fn_20114
 bool CRagEffect::ProcessEZ2STRAtTarget() {
-  CRenderObject& parent = *this->parent;
-  this->deltaPos2 = parent.placement.position;
-  parent.placement.position = this->deltaPos;
+  this->deltaPos2 = this->parent->placement.position;
+  this->parent->placement.position = this->deltaPos;
   if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-    CRenderObject& restored = *this->parent;
-    restored.placement.position = this->deltaPos2;
+    this->parent->placement.position = this->deltaPos2;
     return false;
   }
 
-  CRenderObject& restored = *this->parent;
-  restored.placement.position = this->deltaPos2;
+  this->parent->placement.position = this->deltaPos2;
   return true;
 }
 
@@ -24433,7 +24430,9 @@ void CRagEffect::TerrainMagicCircle() {
 // OFFSET: 0x00C3DC90
 // FUNCTION: fn_48859
 void CRagEffect::TopRank() {
-  this->placement.position = this->parent->placement.position;
+  this->placement.position.x = this->parent->placement.position.x;
+  this->placement.position.y = this->parent->placement.position.y;
+  this->placement.position.z = this->parent->placement.position.z;
   if (this->stateCnt == 9998) {
     this->stateCnt = 0;
   }
@@ -24449,12 +24448,13 @@ void CRagEffect::TopRank() {
       this->lastPrim->state.red = 250;
       this->lastPrim->state.blue = (10 - this->count) * 25;
       this->lastPrim->state.green = (10 - this->count) * 25;
+      this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
     } else {
       this->lastPrim->state.red = 0;
       this->lastPrim->state.blue = 0;
       this->lastPrim->state.green = 250;
+      this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
     }
-    this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
     this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\LockOn128.tga", 0, false, true, false);
   }
   this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
