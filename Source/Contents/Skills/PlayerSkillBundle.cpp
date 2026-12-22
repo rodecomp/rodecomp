@@ -237,6 +237,20 @@ CSkillInfo* CPlayerSkillBundle::FindGrouped(std::uint32_t id) {
   return nullptr;
 }
 
+// OFFSET: 0x00771EA0
+// FUNCTION: fn_51667
+int CPlayerSkillBundle::FindGroup(std::uint32_t id) const {
+  for (const auto& group : this->groups) {
+    for (const CSkillInfo& skill : group.second) {
+      if (id == skill.id) {
+        return group.first;
+      }
+    }
+  }
+
+  return -1;
+}
+
 // OFFSET: 0x00771DA0
 // FUNCTION: fn_08291
 std::list<CSkillInfo>& CPlayerSkillBundle::Group(int group) {

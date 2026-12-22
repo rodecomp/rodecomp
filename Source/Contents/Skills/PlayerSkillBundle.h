@@ -46,6 +46,7 @@ public:
   void AddGrouped(int group, const CSkillInfo& value);
   void ClearGroups();
   CSkillInfo* FindGrouped(std::uint32_t id);
+  int FindGroup(std::uint32_t id) const;
   std::list<CSkillInfo>& Group(int group);
   void ForEachGrouped(std::function<bool(const CSkillInfo&)> callback);
   int GroupSize(int group) const;
