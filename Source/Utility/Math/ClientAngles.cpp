@@ -975,7 +975,10 @@ void matrix::MakeViewRotation(const vector3d& viewDir) {
 // OFFSET: 0x005566A0
 // FUNCTION: fn_51471
 void matrix::MakeYAxisBasis(vector3d direction) {
-  Normalize(direction);
+  const float scale = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
+  direction.x *= scale;
+  direction.y *= scale;
+  direction.z *= scale;
 
   const vector3d forward{0.0f, 0.0f, 1.0f};
   vector3d right;
