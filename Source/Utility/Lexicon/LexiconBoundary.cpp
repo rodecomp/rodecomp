@@ -130,7 +130,7 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
   }
   const unsigned char* end = text + (length ? length : static_cast<int>(std::strlen(reinterpret_cast<const char*>(text))));
   unsigned char output = 0;
-  lengths[output] = 0;
+  lengths[0] = 0;
   const unsigned int punctuation = (split << 10) + 0x70;
   const unsigned int word = ((!split) << 10) + 2;
   while (*start && start < end && output < capacity) {
@@ -225,9 +225,10 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       if (*entry & 0x40) {
         break;
       }
-      node.bytes[2] = *entry++ & 0x3F;
-      node.bytes[1] = *entry++;
-      node.bytes[0] = *entry++;
+      node.bytes[2] = entry[0] & 0x3F;
+      node.bytes[1] = entry[1];
+      node.bytes[0] = entry[2];
+      entry += 3;
       int size;
       unsigned char letter;
       if ((size = data[node.offset]) < 0x20 && data[node.offset + 1] == *scan) {
@@ -278,13 +279,14 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
             break;
           }
         }
+        chosen = 0;
       } else {
         for (int index = count - 1; index >= 0; --index) {
-          const int first = positions[index];
-          const int second = this->MatchLexicon(data, start, start + first, end, 0);
-          if (first + second > best || (first + second == best && (second > first ? second : first) <= longest)) {
-            best = first + (second > 1 ? second : 1);
-            longest = second > first ? second : first;
+          const int second = this->MatchLexicon(data, start, start + positions[index], end, 0);
+          if (positions[index] + second > best ||
+              (positions[index] + second == best && (second > positions[index] ? second : positions[index]) <= longest)) {
+            best = positions[index] + (second > 1 ? second : 1);
+            longest = second > positions[index] ? second : positions[index];
             chosen = index;
           }
         }
@@ -306,11 +308,12 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
     }
 
   emit:
-    bool newSegment = start <= text;
-    if (!newSegment) {
+    bool newSegment = true;
+    if (start > text) {
       const int current = *start;
       const int previous = start[-1];
       if (this->Matches(previous, current, static_cast<unsigned char>(options))) {
+        newSegment = false;
         if (output && !lengths[output]) {
           lengths[output - 1] += run;
         } else {
@@ -320,13 +323,12 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
                  ((run == 1 && !HaveType(this->flags, current, 0x10) &&
                    !(HaveType(this->flags, current, 0x1000) && start + 1 < end && HaveType(this->flags, start[1], 0x1))) ||
                   lengths[output] == 1 || (output && !lengths[output] && lengths[output - 1] == 1))) {
+        newSegment = false;
         if (lengths[output]) {
           lengths[output] += run;
         } else {
           lengths[output - 1] += run;
         }
-      } else {
-        newSegment = true;
       }
     }
     if (newSegment) {
