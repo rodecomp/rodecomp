@@ -20,6 +20,17 @@
 #include <bit>
 #include <cstdint>
 
+struct LightmappedPrimitiveTextureLess {
+  // INLINED
+  bool operator()(const LightmappedPrimitive* left, const LightmappedPrimitive* right) const {
+    if (left->texture == right->texture) {
+      return left->lightmap < right->lightmap;
+    }
+
+    return left->texture < right->texture;
+  }
+};
+
 // OFFSET: 0x0055A360
 // FUNCTION: fn_02079
 void CRenderer::ClearFrame() {
@@ -310,15 +321,7 @@ void CRendererDX7::FlushRenderList() {
     if (g_multitexture) {
       this->device->SetRenderState(D3DRENDERSTATE_COLORKEYENABLE, FALSE);
       this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATEALPHA_ADDCOLOR);
-      std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
-        const CTexture* first = left->texture;
-        const CTexture* second = right->texture;
-        if (first != second) {
-          return first < second;
-        }
-
-        return left->lightmap < right->lightmap;
-      });
+      std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), LightmappedPrimitiveTextureLess());
 
       for (auto it = this->lightmappedFirst.begin(); it != this->lightmappedFirst.end(); ++it) {
         LightmappedPrimitive* command = *it;
@@ -438,15 +441,7 @@ void CRendererDX7::FlushRenderList() {
 // OFFSET: 0x0055BD60
 // FUNCTION: fn_51696
 void CRendererDX7::DrawLightmappedQueue() {
-  std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
-    const CTexture* first = left->texture;
-    const CTexture* second = right->texture;
-    if (first != second) {
-      return first < second;
-    }
-
-    return left->lightmap < right->lightmap;
-  });
+  std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), LightmappedPrimitiveTextureLess());
 
   for (auto it = this->lightmappedFirst.begin(); it != this->lightmappedFirst.end(); ++it) {
     LightmappedPrimitive* command = *it;
