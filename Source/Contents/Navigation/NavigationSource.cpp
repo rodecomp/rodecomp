@@ -186,6 +186,12 @@ CNaviInfo::~CNaviInfo() {
   this->cellX = 0;
   this->cellY = 0;
 
+  this->ClearObjects();
+}
+
+// OFFSET: 0x00B8DD00
+// FUNCTION: fn_51514
+void CNaviInfo::ClearObjects() {
   for (std::vector<CNavi_Object*>::iterator it = this->npcs.begin(); it != this->npcs.end(); ++it) {
     if (*it != nullptr) {
       delete *it;
@@ -1143,6 +1149,12 @@ CNavi_Link* CNavigationManager::GetNode(int index) const {
     return this->nodes[index];
   }
   return nullptr;
+}
+
+// OFFSET: 0x00B96950
+// FUNCTION: fn_51501
+CNavi_Link* CNavigationManager::GetSelectedLink() const {
+  return this->GetNode(this->selectedNode);
 }
 
 // OFFSET: 0x00B96F20

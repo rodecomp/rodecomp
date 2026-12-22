@@ -307,6 +307,8 @@ public:
   void AddLinkedLink(const NaviLink& link);
   void ClearLinkedLinks();
   int LinkedLinkCount() const;
+  CNavi_Link* FindLinkedLinkTo(int x, int y);
+  void EraseLinkedLink(std::vector<NaviLink>::iterator& it);
   CNavi_Link();
   CNavi_Link(int type, int index, const char* name, const char* title, tagPOINT cell, CNaviInfo* info, CNaviInfo* linkedInfo, tagPOINT linkedCell);
 
@@ -376,6 +378,8 @@ class CNaviInfo {
 public:
   __declspec(noinline) CNaviInfo(int index, const char* name, const char* title, int cellX, int cellY, int type);
   ~CNaviInfo();
+
+  void ClearObjects();
 
   bool HasName(const char* name) const;
   bool AddNpc(CNavi_Object* npc);
@@ -496,6 +500,8 @@ public:
   std::pair<int, int> GetCell();
   void Clear();
   void ClearAll();
+  void ClearVisited();
+  CNaviInfo* GetDestination(unsigned int index) const;
   __declspec(noinline) bool AddDestination(CNaviInfo* info);
   __declspec(noinline) bool AddObject(CNavi_Link* link);
   CNavi_Link* FindLinkByName(const char* name);
@@ -594,17 +600,20 @@ public:
   bool UpdateSearchResults();
   int FindNodePath(unsigned int index);
   void SelectNodePath(std::string name);
+  int GetSelectedPathState(int index) const;
   int GetRouteResult() const;
   NavigationTarget GetState(int index) const;
   std::string StateMapName(int index, int* distance);
   bool GetRouteFlag() const;
   int GetSelectedNode() const;
   CNavi_Link* GetNode(int index) const;
+  CNavi_Link* GetSelectedLink() const;
   void ResetCurrentTarget();
   int AddWrappedRouteLines(int kind, std::pair<int, int> position, const char* text);
   bool SelectState(int index);
   bool SelectNodeState();
   bool SetDestinationMap(std::string mapName, int x, int y);
+  int RecordRoute(std::string name, int type, unsigned char mode, bool flag, int x, int y, int id);
   int RecordDestination(std::string name, int x, int y);
   bool LoadTargetPreview();
   bool BuildRouteLinesFor(NavigationTarget target, int x, int y, int size);

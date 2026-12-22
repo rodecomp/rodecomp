@@ -159,6 +159,19 @@ std::vector<NaviLink>::iterator CNavi_Object::LinksBegin() {
   return this->links.begin();
 }
 
+// OFFSET: 0x00B8DB60
+// FUNCTION: fn_51519
+CNavi_Link* CNavi_Link::FindLinkedLinkTo(int x, int y) {
+  for (std::vector<NaviLink>::iterator it = this->linkedLinks.begin(); it != this->linkedLinks.end(); ++it) {
+    CNavi_Link* link = it->link;
+    if (link->linkedCell.first == x && link->linkedCell.second == y) {
+      return link;
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00B8DBB0
 // FUNCTION: fn_19447
 CNavi_Link* CNavi_Link::FindLinkAt(std::pair<int, int> target) {
@@ -225,6 +238,12 @@ void CNavi_Link::ClearLinks() {
 // FUNCTION: fn_19453
 void CNavi_Object::ClearLinks() {
   this->links.clear();
+}
+
+// OFFSET: 0x00B8DD90
+// FUNCTION: fn_51520
+void CNavi_Link::EraseLinkedLink(std::vector<NaviLink>::iterator& it) {
+  it = this->linkedLinks.erase(it);
 }
 
 // OFFSET: 0x00B8DDE0

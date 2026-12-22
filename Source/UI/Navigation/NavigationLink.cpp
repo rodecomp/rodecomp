@@ -835,6 +835,24 @@ CCreateLineInfo::~CCreateLineInfo() {
   }
 }
 
+// OFFSET: 0x00837960
+// FUNCTION: fn_51521
+std::pair<bool, std::uint32_t> ParseHexColor(const char* text) {
+  if (text) {
+    char* end = nullptr;
+    const unsigned long value = std::strtol(text, &end, 16);
+    if (end > text && end - text == 6) {
+      const unsigned char red = static_cast<unsigned char>(value >> 16);
+      const unsigned char green = static_cast<unsigned char>(value >> 8);
+      const unsigned char blue = static_cast<unsigned char>(value);
+      const std::uint32_t color = RGB(red, green, blue);
+      return std::make_pair(true, color);
+    }
+  }
+
+  return std::make_pair(false, 0u);
+}
+
 // OFFSET: 0x008379D0
 // FUNCTION: fn_10448
 bool CCreateLineInfo::CompareTag(std::string text, std::string keyword, bool exactMatch, bool caseSensitive) {
@@ -1222,14 +1240,10 @@ void CCreateLineInfo::ApplyFont(std::string tag) {
     const std::string value = tag.substr(position, tag.size() - position);
     char digits[7] = {};
     std::sscanf(value.c_str(), "%*[^=]=%6s", digits);
-    char* end = nullptr;
-    const unsigned long color = std::strtol(digits, &end, 16);
-    if (end > digits && end - digits == 6) {
+    const std::pair<bool, std::uint32_t> color = ParseHexColor(digits);
+    if (color.first) {
       changed = true;
-      const unsigned char red = static_cast<unsigned char>(color >> 16);
-      const unsigned char green = static_cast<unsigned char>(color >> 8);
-      const unsigned char blue = static_cast<unsigned char>(color);
-      this->m_color = RGB(red, green, blue);
+      this->m_color = color.second;
     }
   }
 
@@ -1265,6 +1279,33 @@ std::pair<std::uint32_t, std::uint32_t> LinkColors(int type) {
   default:
     return std::make_pair(0xF4934Au, 0xFF7864u);
   }
+}
+
+// OFFSET: 0x0083A490
+// FUNCTION: fn_51522
+UIWindow* CCreateLineInfo::CreateEmotionWindow(int group, int id, int loops) {
+  CashEmotionData* data = g_cashEmotionMgr->GetEmotionData(group, id);
+  if (!data) {
+    return nullptr;
+  }
+
+  const char* sprite = g_cashEmotionMgr->GetSprFileName(data->actId);
+  if (!sprite) {
+    return nullptr;
+  }
+
+  const char* action = g_cashEmotionMgr->GetPackName(data->sprId);
+  if (!action) {
+    return nullptr;
+  }
+
+  UIEmotion* emotion = new UIEmotion(sprite, action);
+  emotion->SetSize(50, 50);
+  emotion->m_animation = data->actionIndex;
+  emotion->Invalidate();
+  emotion->m_maxLoops = loops;
+  emotion->m_loops = 1;
+  return emotion;
 }
 
 // OFFSET: 0x0083A5F0
@@ -1636,27 +1677,22 @@ std::string CCreateLineInfo::NextCharacter(std::string text) {
   return std::string(begin, end);
 }
 
-// INLINED
-static int ParseColorCode(CCreateLineInfo& info, int index) {
-  const std::string code = info.m_text.substr(index + 1, 6);
-  const char* digits = code.c_str();
-  if (!digits) {
+// OFFSET: 0x0083BC80
+// FUNCTION: fn_51523
+int CCreateLineInfo::ParseColorCode(int index) {
+  if (this->m_text.at(index) != '^') {
     return index;
   }
 
-  char* end = nullptr;
-  const unsigned long value = std::strtol(digits, &end, 16);
-  if (end <= digits || end - digits != 6) {
+  const std::string code = this->m_text.substr(index + 1, 6);
+  const std::pair<bool, std::uint32_t> color = ParseHexColor(code.c_str());
+  if (!color.first) {
     return index;
   }
 
-  const unsigned char red = static_cast<unsigned char>(value >> 16);
-  const unsigned char green = static_cast<unsigned char>(value >> 8);
-  const unsigned char blue = static_cast<unsigned char>(value);
-  const std::uint32_t color = (((blue << 8) | green) << 8) | red;
-  info.m_newSegment = true;
-  info.m_defaultColor = color;
-  info.m_color = color;
+  this->m_newSegment = true;
+  this->m_defaultColor = color.second;
+  this->m_color = color.second;
   return index + 7;
 }
 
@@ -1664,10 +1700,7 @@ static int ParseColorCode(CCreateLineInfo& info, int index) {
 // FUNCTION: fn_10495
 int CCreateLineInfo::ParseTag(int index) {
   int next = index;
-  if (this->m_text.at(next) == '^') {
-    next = ParseColorCode(*this, index);
-  }
-
+  next = this->ParseColorCode(next);
   if (index != next) {
     return next;
   }
@@ -1925,7 +1958,7 @@ UIItemImage::~UIItemImage() = default;
 
 // OFFSET: 0x00836D40
 // FUNCTION: fn_10435
-UIEmotion::UIEmotion(const char* sprite, const char* action) : UIWindow(0), m_animation(0), m_frame(0), m_maxLoops(0) {
+__forceinline UIEmotion::UIEmotion(const char* sprite, const char* action) : UIWindow(0), m_animation(0), m_frame(0), m_maxLoops(0) {
   this->m_sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprite));
   this->m_action = static_cast<CActRes*>(ResourceMgr::Instance().Load(action));
   this->m_startTime = timeGetTime();
