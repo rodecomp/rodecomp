@@ -14,8 +14,7 @@ NAsyncWorkMgr::NAsyncWorkMgr(std::uint32_t workers) : m_workerCount(workers), m_
 // OFFSET: 0x00731530
 // FUNCTION: fn_07549
 NAsyncWorkMgr::~NAsyncWorkMgr() {
-  this->DestroyWorkers();
-  this->DestroyQueues();
+  this->Destroy();
 }
 
 // OFFSET: 0x00731700
@@ -81,6 +80,13 @@ bool NAsyncWorkMgr::Initialize(std::uint32_t workers) {
   }
 
   return true;
+}
+
+// OFFSET: 0x007318B0
+// FUNCTION: fn_50935
+void NAsyncWorkMgr::Destroy() {
+  this->DestroyWorkers();
+  this->DestroyQueues();
 }
 
 // OFFSET: 0x00731920
