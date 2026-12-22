@@ -763,7 +763,7 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     break;
   case UM_COMMAND: {
     CMode* mode = g_modeMgr.currentMode;
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     switch (a) {
     case ID_CLOSE: {
       mode = g_modeMgr.currentMode;
@@ -839,14 +839,14 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
   case UM_SET_BUYING_SHOP_ZENY: {
     char* grouped = text + sizeof(text) - 160;
     char* noticeText = text + sizeof(text) - 80;
-    std::sprintf(noticeText, LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_LIMITZENY), FormatGroupedInteger(static_cast<int>(a), grouped, 80));
+    std::sprintf(noticeText, LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_LIMITZENY), FormatGroupedInteger(a, grouped, 80));
     this->notice->SetTextAutoWidth(noticeText);
     this->notice->Move(12, this->geometry.height - 26);
-    this->buyingZeny = static_cast<int>(a);
+    this->buyingZeny = a;
     return 0;
   }
   case UM_SETNAID:
-    this->offlineStoreId = static_cast<int>(a);
+    this->offlineStoreId = a;
     return 0;
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
@@ -4769,7 +4769,7 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         }
       } else {
         CSkillInfo skill = this->GetSkillByIndex(index);
-        if (g_skillUpgradeId == static_cast<int>(skill.id) && skill.available != 0) {
+        if (g_skillUpgradeId == skill.id && skill.available != 0) {
           g_modeMgr.currentMode->SendMsg(MM_UPGRADE_SKILLLEVEL, skill.id, 0, 0, 0);
         }
       }
@@ -5787,7 +5787,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
     return 0;
   }
   case UM_COMMAND: {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     CMode* mode = g_modeMgr.currentMode;
     switch (a) {
     case ID_OK:
@@ -5795,7 +5795,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
         int sum = 0;
         for (std::list<ITEM_INFO>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
           if (it->itemIndex > 0) {
-            sum += static_cast<int>(it->realPrice) * it->quantity;
+            sum += it->realPrice * it->quantity;
           }
         }
         if (sum > g_windowMgr.buyingShopItemsWnd->buyingZeny) {
@@ -6005,7 +6005,7 @@ int UIMerchantItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     this->buyingZeny = a;
     char grouped[80];
     char text[80];
-    std::sprintf(text, LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_LIMITZENY), FormatGroupedInteger(static_cast<int>(a), grouped, 80));
+    std::sprintf(text, LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_LIMITZENY), FormatGroupedInteger(a, grouped, 80));
     this->notice->SetTextAutoWidth(text);
     this->notice->Move(12, this->geometry.height - 21);
     return 0;
@@ -7490,7 +7490,7 @@ int UIItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_COMMAND: {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     if (a == ID_CHECK) {
       if (g_replayAnimationScaling != 0) {
         UICheckBox* box = this->checkBox;
@@ -9011,7 +9011,7 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     }
     break;
   case UM_TAB:
-    this->categoryFilter = static_cast<int>(a);
+    this->categoryFilter = a;
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     break;
   case UM_RESIZE: {
@@ -9156,7 +9156,7 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
   }
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
-    ModeDragState& drag = static_cast<CGameMode*>(mode)->drag;
+    ModeDragState& drag = mode->drag;
     switch (drag.source) {
     case DRAG_ITEM_EQUIP:
       mode->SendMsg(MM_TAKE_OFF_EQUIP, drag.slot, 0, 0, 0);
@@ -9901,7 +9901,7 @@ int UIItemSellWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     return 0;
   }
   case UM_COMMAND: {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     CMode* mode = g_modeMgr.currentMode;
     switch (a) {
     case ID_OK:
@@ -10602,7 +10602,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       }
     }
     if (a > 0 && this->mode == MERCHANT_SHOP_VENDING) {
-      int index = static_cast<int>(a) - 1;
+      int index = a - 1;
       PriceColors colors;
       if (this->editIndex >= index) {
         --this->editIndex;
@@ -10647,7 +10647,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->scroll = previous + this->minimumRows - 1;
     } else {
-      this->scroll += static_cast<int>(a);
+      this->scroll += a;
     }
     if (previous != this->scroll) {
       this->UpdateScrollBar();
@@ -10716,7 +10716,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         mode->SendMsg(MM_REQ_OPENSTORE, reinterpret_cast<std::intptr_t>(this->titleEdit->Text()), 0, 0, 0);
         g_windowMgr.CloseWindow(WID_MERCHANTSHOPMAKEWND);
       }
-      this->RecordResponse(185, static_cast<int>(b), static_cast<int>(c), static_cast<int>(d));
+      this->RecordResponse(185, b, c, d);
       break;
     }
     case ID_CHECK:
@@ -10895,7 +10895,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         for (std::int64_t i = 0; i < g_session.GetNumMerchantPurchaseSavedItems(); ++i) {
           ITEM_INFO item = g_session.GetMerchantPurchaseSavedItemInfoBySequence(static_cast<int>(i));
           const std::int64_t quantity = item.quantity;
-          const std::int64_t price = static_cast<int>(item.realPrice);
+          const std::int64_t price = item.realPrice;
           total += price * quantity;
         }
         if (total > 0x7FFFFFFF) {

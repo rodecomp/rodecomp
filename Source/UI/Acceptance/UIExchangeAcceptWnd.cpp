@@ -107,7 +107,7 @@ int UIExchangeAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     return 0;
   }
   case UM_COMMAND:
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     switch (a) {
     case ID_OK:
       g_windowMgr.CloseWindow(WID_EXCHANGEACCEPTWND);
