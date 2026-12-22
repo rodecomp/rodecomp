@@ -2,6 +2,7 @@
 #include "File/File.h"
 #include "File/ResourcePath.h"
 #include "Archive/PakRegistry.h"
+#include "Network/TextEncoding.h"
 #include "Render/DeviceContext/DCSurface.h"
 
 #include <cstring>
@@ -152,6 +153,16 @@ void CFile::Close() {
     g_pakRegistry.Free(this->m_data);
     this->m_data = nullptr;
   }
+}
+
+// OFFSET: 0x0057B980
+// FUNCTION: fn_51807
+std::vector<unsigned char> CFile::GetUtf8Text() const {
+  std::vector<unsigned char> result;
+  std::string text = ToUtf8(std::string(static_cast<const char*>(this->m_data), this->m_size), g_textCodePage);
+  result.assign(text.begin(), text.end());
+  result.push_back(0);
+  return result;
 }
 
 // OFFSET: 0x0057BB20

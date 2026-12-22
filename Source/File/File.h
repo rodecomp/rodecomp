@@ -3,6 +3,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 #include <windows.h>
 
 class CRenderSystemBase;
@@ -45,6 +46,7 @@ public:
   bool Seek(std::uint32_t distance, DWORD origin);
   void* ReadPtr(std::uint32_t bytes);
   bool IsEOF() const;
+  std::vector<unsigned char> GetUtf8Text() const;
   __declspec(noinline) void Close();
 
 protected:
