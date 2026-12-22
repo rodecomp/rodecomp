@@ -26,6 +26,7 @@ public:
   void OnCreate(int width, int height) override;
   void Resize(int width, int height) override;
   virtual void AddText(const char* text, std::uint32_t color);
+  void AddTextWrapped(const char* text, std::uint32_t color, const char* prefix);
 
   /* 0130 */ int autoScroll;
   /* 0134 */ int fontHeight;

@@ -85,6 +85,23 @@ std::vector<unsigned char> UIMakeTargetProcessWnd::GetReplayData() {
   return records;
 }
 
+// OFFSET: 0x009A0AD0
+// FUNCTION: fn_51848
+bool UIMakeTargetProcessWnd::AcceptsMaterials() const {
+  switch (this->makeType) {
+  case ITEMID_FLAME_HEART:
+  case ITEMID_MISTIC_FROZEN:
+  case ITEMID_ROUGH_WIND:
+  case ITEMID_GREAT_NATURE:
+  case ITEMID_IRON:
+  case ITEMID_STEEL:
+  case ITEMID_STAR_CRUMB:
+    return false;
+  }
+
+  return true;
+}
+
 // OFFSET: 0x009A09E0
 // FUNCTION: fn_13603
 ITEM_INFO UIMakeTargetProcessWnd::GetItemAt(int x, int y) {

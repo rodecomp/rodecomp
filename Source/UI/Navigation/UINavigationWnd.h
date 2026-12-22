@@ -42,6 +42,7 @@ public:
   bool LoadRoute(int index);
   bool ClearHistory();
   void ResetRouteColors();
+  void AnimatePreview();
   void RestoreSearch();
 
 protected:

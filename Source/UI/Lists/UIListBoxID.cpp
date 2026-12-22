@@ -49,6 +49,17 @@ void UIListBoxID::Configure(int x, int y, int width, int height, unsigned char t
   this->OnSize(width, height);
 }
 
+// OFFSET: 0x008806A0
+// FUNCTION: fn_51845
+int UIListBoxID::LineAt(int x, int y) const {
+  if (x < 0 || y < 0 || x >= this->geometry.width || y >= this->geometry.height) {
+    return -1;
+  }
+
+  const int index = this->topLine + y / this->lineHeight;
+  return index >= 0 && static_cast<unsigned>(index) < this->lines.size() ? index : -1;
+}
+
 // OFFSET: 0x00886070
 // FUNCTION: fn_11322
 void UIComboBoxID::OnCreate(int width, int height) {

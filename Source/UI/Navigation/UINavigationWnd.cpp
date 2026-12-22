@@ -287,6 +287,23 @@ void UIRoMapWnd::RefreshWorldMapLevels() {
   }
 }
 
+// OFFSET: 0x00916E90
+// FUNCTION: fn_51847
+void UINavigationWnd::AnimatePreview() {
+  // GLOBAL: gl_30430
+  static int s_lastPreviewTime;
+  if (!g_navigationManager.expandedMap && g_navigationManager.previewType == NAVIGATION_PREVIEW_OBJECT) {
+    const int now = timeGetTime() % 1000;
+    const int elapsed = now - s_lastPreviewTime;
+    if (elapsed > 100) {
+      s_lastPreviewTime = now;
+      this->Invalidate();
+    } else if (elapsed < 0) {
+      s_lastPreviewTime = 0;
+    }
+  }
+}
+
 // OFFSET: 0x00916F30
 // FUNCTION: fn_51377
 void UINavigationWnd::ResetRouteColors() {

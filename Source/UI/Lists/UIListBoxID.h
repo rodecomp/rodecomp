@@ -38,6 +38,8 @@ public:
   virtual void Clear();
   virtual void Refresh();
 
+  int LineAt(int x, int y) const;
+
   /* 007C */ int backgroundColor[3];
   /* 0088 */ std::map<int, IdListLine> lines;
   /* 0090 */ int selected;

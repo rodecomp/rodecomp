@@ -24,6 +24,7 @@
 #include "UI/Window/WindowManagerWindows.h"
 
 #include <algorithm>
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <mbstring.h>
@@ -121,6 +122,28 @@ void UIListBox::Configure(int x, int y, int width, int height, unsigned char val
   this->Move(x, y);
   this->OnCreate(width, height);
   this->OnSize(width, height);
+}
+
+// OFFSET: 0x00874E50
+// FUNCTION: fn_51846
+void UIChatHisBox3::AddTextWrapped(const char* text, std::uint32_t color, const char* prefix) {
+  const int width = this->geometry.width - this->fontHeight * static_cast<int>(std::strlen(prefix)) * 2;
+  std::vector<std::string> lines;
+  std::vector<bool> breaks;
+  this->WrapTextWithBreaks(text, &lines, &breaks, width);
+  for (unsigned int index = 0; index < lines.size(); ++index) {
+    const std::size_t length = std::strlen(lines[index].c_str());
+    char* line = new char[length + 1];
+    std::strcpy(line, lines[index].c_str());
+    line[length] = 0;
+    if (line[length - 2] == '\r') {
+      line[length - 2] = 0;
+    }
+
+    char* buffer = new char[std::strlen(line) + std::strlen(prefix) + 1];
+    std::sprintf(buffer, "%s%s", prefix, line);
+    this->AddText(buffer, color);
+  }
 }
 
 // OFFSET: 0x00886840
