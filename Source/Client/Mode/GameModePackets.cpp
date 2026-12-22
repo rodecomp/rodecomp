@@ -29999,7 +29999,39 @@ void CGameMode::ReceiveServerTime(const unsigned char* data) {
   g_session.AddPingSample(timeGetTime() - this->syncRequestTick);
 }
 
+// OFFSET: 0x00D3EE20
+// FUNCTION: fn_50904
+void CGameMode::ReceiveWearEquipItemAck2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_WEAR_EQUIP_ACK*>(data);
+  this->waitingWearEquipAck = timeGetTime() - 2000;
+  if (packet->result == 0) {
+    ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
+    if (item.itemIndex > 0) {
+      item.wearLocation = packet->wearLocation;
+      item.sprite = packet->wItemSpriteNumber;
+      g_session.OnItemEquipped(item);
+    }
+  } else if (packet->result == 1) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID)), 0xFF, 7, 0, 0);
+  }
+}
 
+// OFFSET: 0x00D3EF30
+// FUNCTION: fn_50905
+void CGameMode::ReceiveWearEquipItemAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_WEAR_EQUIP_ACK*>(data);
+  this->waitingWearEquipAck = timeGetTime() - 2000;
+  if (packet->result == 1) {
+    ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
+    if (item.itemIndex > 0) {
+      item.wearLocation = packet->wearLocation;
+      item.sprite = packet->wItemSpriteNumber;
+      g_session.OnItemEquipped(item);
+    }
+  } else if (packet->result == 0 || packet->result == 2) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CAN_NOT_EQUIP_ITEM)), 0xFF, 7, 0, 0);
+  }
+}
 
 // OFFSET: 0x00D51880
 // FUNCTION: fn_50906
@@ -30075,4 +30107,49 @@ void CGameMode::ReceivePartyJoinRequest(const unsigned char* data) {
   }
   g_session.partyName.assign(name, strlen(name));
   g_windowMgr.EnsureWindow(WID_JOINPARTYACCEPTWND)->SendMsg(nullptr, UM_SET_JOIN_PARTY_MSG, packet->aid, reinterpret_cast<std::intptr_t>(name), 0, 0);
+}
+// OFFSET: 0x00D51670
+// FUNCTION: fn_50907
+void CGameMode::ReceiveGuildJoinRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const GuildInvitationPacket*>(data);
+  char name[25] = {};
+  std::memcpy(name, packet->name, sizeof(packet->name));
+  if (g_forbiddenWords.Contains(name)) {
+    std::string masked;
+    g_forbiddenWords.Mask(name, &masked);
+  }
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_JOINGUILDACCEPTWND);
+  window->SendMsg(nullptr, UM_SET_JOIN_GUILD_MSG, packet->aid, reinterpret_cast<std::intptr_t>(name), 0, 0);
+}
+
+// OFFSET: 0x00D51530
+// FUNCTION: fn_50908
+void CGameMode::ReceiveGuildAllyRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const GuildInvitationPacket*>(data);
+  char name[25] = {};
+  std::memcpy(name, packet->name, sizeof(packet->name));
+  if (g_forbiddenWords.Contains(name)) {
+    std::string masked;
+    g_forbiddenWords.Mask(name, &masked);
+  }
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_ALLYGUILDACCEPTWND);
+  window->SendMsg(nullptr, UM_SET_ALLY_GUILD_MSG, packet->aid, reinterpret_cast<std::intptr_t>(name), 0, 0);
+}
+
+// OFFSET: 0x00D31560
+// FUNCTION: fn_50910
+void CGameMode::ReceiveItemThrowAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ITEM_THROW_ACK*>(data);
+  if (this->isWaitingCancelExchangeItem) {
+    this->isWaitingCancelExchangeItem = 0;
+    g_session.ResetSlots();
+  }
+  ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
+  if (item.itemIndex > 0 && packet->count > 0) {
+    const std::string name = item.DisplayName(0);
+    const std::string message = FormatOwnedString(LookupMessage(MSI_DROP_ITEM), name.c_str(), packet->count);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0xFFFF00, 6, 0, 0);
+  }
+  g_session.RemoveInventoryItem(packet->index, packet->count);
+  this->waitingItemThrowAck = 0;
 }
