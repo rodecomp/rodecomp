@@ -571,6 +571,19 @@ __declspec(noinline) void UILapineUpgradeBox_IngredientInfoWnd::SetItem(std::uin
   this->Invalidate();
 }
 
+// OFFSET: 0x00605690
+// FUNCTION: fn_50870
+bool UILapineUpgradeBoxWnd::RemoveItem(int itemIndex) {
+  if (this->item.itemIndex != itemIndex) {
+    return false;
+  }
+
+  this->item = ITEM_INFO();
+  this->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(""), 0, 0, 0);
+  this->Invalidate();
+  return true;
+}
+
 // OFFSET: 0x00605750
 // FUNCTION: fn_04222
 bool UILapineUpgradeBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
@@ -644,11 +657,6 @@ static void SelectItem(UILapineUpgradeBoxWnd* window, std::uint32_t identity) {
   window->Invalidate();
 }
 
-// INLINED
-static void ClearItem(UILapineUpgradeBoxWnd* window) {
-  window->item = ITEM_INFO();
-}
-
 // OFFSET: 0x006041E0
 // FUNCTION: fn_04215
 int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -689,10 +697,7 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     }
     break;
   case UM_DECITEM:
-    if (this->item.itemIndex != 0 && this->item.itemIndex == a) {
-      ClearItem(this);
-      this->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(""), 0, 0, 0);
-      this->Invalidate();
+    if (this->item.itemIndex != 0 && this->RemoveItem(a)) {
       this->ingredientList->AddIngredient(static_cast<std::uint32_t>(a));
       return 0;
     }

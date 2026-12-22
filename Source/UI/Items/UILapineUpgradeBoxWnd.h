@@ -51,7 +51,7 @@ public:
   UILapineUpgradeBox_IngredientInfoWnd* FindSelected();
   void SetIngredient(int id);
   void AddMaterial(int id);
-  // INLINED
+  __forceinline bool RemoveItem(int itemIndex);
 
   /* 00B4 */ UIBitmapButton* closeButton;
   /* 00B8 */ UIBitmapButton* upgradeButton;
