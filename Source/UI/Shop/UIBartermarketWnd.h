@@ -38,6 +38,7 @@ public:
   __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
   bool IsInEntryArea(int x, int y);
+  bool ExceedsItemLimit(int count, int added);
 
   /* 00B4 */ std::list<BarterMarketEntry> entries;
   /* 00BC */ UIResizer* resizer;

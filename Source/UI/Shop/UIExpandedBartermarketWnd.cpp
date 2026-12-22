@@ -187,6 +187,12 @@ bool UIExpandedBartermarketWnd::IsInEntryArea(int x, int y) {
   return x >= 40 && x < this->geometry.width - 20 && y >= 17 && this->rowCount * 64 + 17 > y;
 }
 
+// OFFSET: 0x00846920
+// FUNCTION: fn_51589
+bool UIExpandedBarterItemPurchaseWnd::ExceedsItemLimit(int count, int added) {
+  return count + added > 30000;
+}
+
 // OFFSET: 0x00845F60
 // FUNCTION: fn_10578
 std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryAt(int x, int y) {
@@ -460,7 +466,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
     }
 
     const int value = g_expandedBarterMarketItemMgr->GetValueById(mode->drag.barterId);
-    if (mode->drag.quantity + value > 30000) {
+    if (this->ExceedsItemLimit(mode->drag.quantity, value)) {
       char buffer[200];
       std::memset(buffer, 0, sizeof(buffer));
       StringFormat(buffer, sizeof(buffer), static_cast<std::size_t>(-1), LookupMessage(MSI_EXCHANGE_ITEM_CNT), 30000);
@@ -1016,7 +1022,7 @@ bool UIExpandedBarterItemPurchaseWnd::Purchase() {
   }
 
   for (std::map<std::string, int>::iterator it = totals.begin(); it != totals.end(); ++it) {
-    if (it->second + this->GetInventoryItemCount(std::atoi(it->first.c_str())) > 30000) {
+    if (this->ExceedsItemLimit(it->second, this->GetInventoryItemCount(std::atoi(it->first.c_str())))) {
       g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
       const std::string text = FormatOwnedString(LookupMessage(MSI_LIMIT_HAVE_ITEM_CNT), 30000);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 255, 0, 0, 0);
