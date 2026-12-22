@@ -27,6 +27,7 @@ class UIHairBitmap : public UIBitmapButton {
 public:
   using UIBitmapButton::UIBitmapButton;
   UIHairBitmap();
+  ~UIHairBitmap() override;
 
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;
@@ -57,6 +58,7 @@ protected:
 class UINewMakeCharWnd : public UIFrameWnd {
 public:
   UINewMakeCharWnd();
+  ~UINewMakeCharWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnProcess() override;

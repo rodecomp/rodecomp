@@ -136,6 +136,14 @@ UINewMakeCharWnd::UINewMakeCharWnd()
   this->genderButtonStorage = 0;
 }
 
+// OFFSET: 0x007DA030
+// FUNCTION: fn_51282
+UIHairBitmap::~UIHairBitmap() = default;
+
+// OFFSET: 0x007DA0D0
+// FUNCTION: fn_51283
+UINewMakeCharWnd::~UINewMakeCharWnd() = default;
+
 // OFFSET: 0x007DA080
 // FUNCTION: fn_48545
 UIHairStyleButton::~UIHairStyleButton() = default;
