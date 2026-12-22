@@ -30748,3 +30748,17 @@ void CGameMode::ReceiveItemThrowAck(const unsigned char* data) {
   g_session.RemoveInventoryItem(packet->index, packet->count);
   this->waitingItemThrowAck = 0;
 }
+
+// OFFSET: 0x00D24620
+// FUNCTION: fn_51143
+void CGameMode::ReceiveExchangeCancel(const unsigned char* data) {
+  this->isWaitingAddExchangeItem = 0;
+  this->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
+  g_windowMgr.CloseWindow(WID_EXCHANGEUI);
+  g_windowMgr.CloseWindow(WID_EXCHANGEACCEPTWND);
+  this->isWaitingCancelExchangeItem = 0;
+  g_session.ResetSlots();
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DEAL_IS_CANCELED)), 0xFF, 0, 0, 0);
+}
+
