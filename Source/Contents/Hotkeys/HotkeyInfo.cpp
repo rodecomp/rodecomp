@@ -30,6 +30,12 @@ bool CSession::SkillUsesPercentSp(int id) const {
   return id == AB_ANCILLA || id == SO_EL_CURE || id == DR_HUNGER;
 }
 
+// OFFSET: 0x00E1E000
+// FUNCTION: fn_52098
+BOOL CSession::IsBlank(char character) const {
+  return character == ' ' || character == '\t';
+}
+
 // OFFSET: 0x00822440
 // FUNCTION: fn_51922
 std::string SkillTooltip(bool percent, const char* hotkey, const char* name, int level, int sp) {

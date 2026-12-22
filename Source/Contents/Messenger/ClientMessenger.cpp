@@ -3701,6 +3701,18 @@ __declspec(noinline) CSkillInfo* CSession::FindGroupedSkill(std::uint32_t id) {
   return this->m_skillBundle.FindGrouped(id);
 }
 
+// OFFSET: 0x00E16520
+// FUNCTION: fn_52095
+SessionEntry00A4* CSession::FindSkillTreePosition(std::string jobName, int skillId) {
+  for (auto it = this->m_skillTreePositions.begin(); it != this->m_skillTreePositions.end(); ++it) {
+    if (it->first == jobName && it->second.skillId == skillId) {
+      return &it->second;
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x006BEA40
 // FUNCTION: fn_06287
 int GetSkillLevel(lua_State* state) {

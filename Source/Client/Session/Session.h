@@ -35,6 +35,7 @@ class UIWindowMgr;
 class CActRes;
 class CFile;
 class CGameActor;
+class CRes;
 class CRenderObject;
 class LuaScript;
 struct HotkeyInfo;
@@ -247,7 +248,9 @@ struct SubChatWndInfo {
 
 struct SessionEntry00A4 {
   /* 0000 */ std::string name;
-  /* 0018 */ unsigned char skillIdPositionAndMaxLevel[0x0C];
+  /* 0018 */ int skillId;
+  /* 001C */ int position;
+  /* 0020 */ int maxLevel;
   /* 0024 */ std::vector<int> values;
 };
 
@@ -282,6 +285,7 @@ public:
   int HotkeyCount(int tab) const;
   int HotkeyIndex(int tab, int index) const;
   bool SkillUsesPercentSp(int id) const;
+  BOOL IsBlank(char character) const;
   std::string ShortcutFilename(std::uint32_t identifier) const;
   bool HasEmotionHotkeyChanges() const;
   void SaveEmotionHotkeys() const;
@@ -884,6 +888,7 @@ public:
   SessionShop* FindShop(const int& shopId);
   int FindShopId(std::string name);
   CSkillInfo* FindGroupedSkill(std::uint32_t id);
+  SessionEntry00A4* FindSkillTreePosition(std::string jobName, int skillId);
   void AddFriend(MessengerMember& member);
   void AddPartyMember(MessengerMember& member);
   void ClearFriends();
@@ -915,8 +920,11 @@ public:
   void SetElementalGid(int value);
   void SetSessionIndex(int value);
   int GetElementalSize() const;
+  CRes* LoadAccessoryAction(int sex, std::string accessoryName);
+  CRes* LoadAccessorySprite(int sex, std::string accessoryName);
   void RequestBasicInfoRefresh();
   void PreloadCommonSprites();
+  void ReloadCommonSprites();
   void UnflagInventoryItem(int id);
   void UnflagMerchantShopItem(int id);
   void UnflagCartItem(int id);

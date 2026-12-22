@@ -1,5 +1,6 @@
 #include "Contents/Skills/ClientSkills.h"
 #include "Contents/Actors/GameActor.h"
+#include "Contents/Actors/Resources/EquipmentResourceMgr.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
@@ -19,6 +20,7 @@
 #include "Contents/World/World.h"
 #include "File/File.h"
 #include "Network/TextEncoding.h"
+#include "Resource/ResourceMgr.h"
 #include "Script/LuaScript.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -166,6 +168,22 @@ CSkillInfo CSession::LookupAdditionalSkill(std::uint32_t id) const {
   }
 
   return CSkillInfo(-1);
+}
+
+// OFFSET: 0x00E087E0
+// FUNCTION: fn_52079
+CRes* CSession::LoadAccessoryAction(int sex, std::string accessoryName) {
+  EquipmentResourceMgr* const mgr = g_equipmentResourceMgr;
+  const std::string name = mgr->GetNamedAccessoryResourceName(0, sex, accessoryName);
+  return ResourceMgr::Instance().Load(name.c_str());
+}
+
+// OFFSET: 0x00E16620
+// FUNCTION: fn_52081
+CRes* CSession::LoadAccessorySprite(int sex, std::string accessoryName) {
+  EquipmentResourceMgr* const mgr = g_equipmentResourceMgr;
+  const std::string name = mgr->GetNamedAccessoryResourceName(1, sex, accessoryName);
+  return ResourceMgr::Instance().Load(name.c_str());
 }
 
 // OFFSET: 0x00E088A0
