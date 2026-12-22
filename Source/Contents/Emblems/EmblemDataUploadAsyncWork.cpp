@@ -34,7 +34,7 @@ CEmblemDataUploadAsyncWork::CEmblemDataUploadAsyncWork()
 
 // OFFSET: 0x005EC260
 // FUNCTION: fn_46405
-__declspec(noinline) CEmblemDataUploadAsyncWork::~CEmblemDataUploadAsyncWork() = default;
+CEmblemDataUploadAsyncWork::~CEmblemDataUploadAsyncWork() = default;
 
 // OFFSET: 0x005EC6F0
 // FUNCTION: fn_03981

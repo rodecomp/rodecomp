@@ -60,7 +60,7 @@ CAsyncWorkMgr::CAsyncWorkMgr(std::uint32_t workers) : NAsyncWorkMgr(workers), m_
 
 // OFFSET: 0x00573A30
 // FUNCTION: fn_46364
-__declspec(noinline) CAsyncWorkMgr::~CAsyncWorkMgr() {
+CAsyncWorkMgr::~CAsyncWorkMgr() {
   this->DestroyQueues();
   this->DestroyPools();
 }

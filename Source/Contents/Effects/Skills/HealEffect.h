@@ -25,7 +25,7 @@ enum HealParticleKind : int {
 class CHealEffect : public CEffect {
 public:
   CHealEffect();
-  __declspec(noinline) ~CHealEffect() override;
+  ~CHealEffect() override;
 
   void Open() override;
   void OnProcess() override;

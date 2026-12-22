@@ -12,7 +12,7 @@ class CParticle;
 class CFortuneKiss : public CEffect {
 public:
   CFortuneKiss();
-  __declspec(noinline) ~CFortuneKiss() override;
+  ~CFortuneKiss() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;

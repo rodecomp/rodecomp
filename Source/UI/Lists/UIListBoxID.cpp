@@ -18,7 +18,7 @@ UIComboBoxID::UIComboBoxID() {
 
 // OFFSET: 0x00870800
 // FUNCTION: fn_46472
-__declspec(noinline) UIComboBoxID::~UIComboBoxID() = default;
+UIComboBoxID::~UIComboBoxID() = default;
 
 // OFFSET: 0x00871120
 // FUNCTION: fn_11106

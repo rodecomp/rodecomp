@@ -29,7 +29,7 @@ CSteal::CSteal() : CEffect(EF_STEAL), particles() {
 
 // OFFSET: 0x00B4CCA0
 // FUNCTION: fn_18967
-__declspec(noinline) CSteal::~CSteal() {
+CSteal::~CSteal() {
 }
 
 // OFFSET: 0x00B4CDF0

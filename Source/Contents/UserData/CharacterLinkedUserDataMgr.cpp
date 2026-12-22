@@ -21,7 +21,7 @@ CCharacterLinkedUserDataMgr::CCharacterLinkedUserDataMgr()
 
 // OFFSET: 0x005E5CE0
 // FUNCTION: fn_46470
-__declspec(noinline) CCharacterLinkedUserDataMgr::~CCharacterLinkedUserDataMgr() = default;
+CCharacterLinkedUserDataMgr::~CCharacterLinkedUserDataMgr() = default;
 
 // OFFSET: 0x005E5DD0
 // FUNCTION: fn_03923

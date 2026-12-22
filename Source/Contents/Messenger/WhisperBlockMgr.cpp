@@ -18,7 +18,7 @@ CWhisperBlockMgr::CWhisperBlockMgr() : m_tracking(false), m_changes(0) {
 
 // OFFSET: 0x00610F00
 // FUNCTION: fn_46471
-__declspec(noinline) CWhisperBlockMgr::~CWhisperBlockMgr() = default;
+CWhisperBlockMgr::~CWhisperBlockMgr() = default;
 
 // OFFSET: 0x00611040
 // FUNCTION: fn_04325

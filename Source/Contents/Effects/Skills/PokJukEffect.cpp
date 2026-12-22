@@ -43,7 +43,7 @@ CPokJukEffect::CPokJukEffect() : CEffect(EF_POKJUK) {
 
 // OFFSET: 0x00B6F320
 // FUNCTION: fn_46075
-__declspec(noinline) CPokJukEffect::~CPokJukEffect() {
+CPokJukEffect::~CPokJukEffect() {
 }
 
 // OFFSET: 0x00B6F6C0

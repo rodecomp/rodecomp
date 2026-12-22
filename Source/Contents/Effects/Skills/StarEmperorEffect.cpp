@@ -23,7 +23,7 @@ CStarEmperorEffect::CStarEmperorEffect() : CEffect(EF_NONE), sphere(), rings() {
 
 // OFFSET: 0x0072BC80
 // FUNCTION: fn_46128
-__declspec(noinline) CStarEmperorEffect::~CStarEmperorEffect() {
+CStarEmperorEffect::~CStarEmperorEffect() {
 }
 
 // INLINED

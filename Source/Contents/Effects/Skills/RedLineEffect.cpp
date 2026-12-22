@@ -33,7 +33,7 @@ CRedLineEffect::CRedLineEffect() : CEffect(EF_REDLINE) {
 
 // OFFSET: 0x00B71690
 // FUNCTION: fn_46050
-__declspec(noinline) CRedLineEffect::~CRedLineEffect() {
+CRedLineEffect::~CRedLineEffect() {
 }
 
 // OFFSET: 0x00B71770

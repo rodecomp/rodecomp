@@ -46,7 +46,7 @@ UIHotkeyGuideWnd::UIHotkeyGuideWnd()
 
 // OFFSET: 0x00966920
 // FUNCTION: fn_45757
-__declspec(noinline) UIHotkeyGuideWnd::~UIHotkeyGuideWnd() = default;
+UIHotkeyGuideWnd::~UIHotkeyGuideWnd() = default;
 
 // OFFSET: 0x009664F0
 // FUNCTION: fn_13156

@@ -31,7 +31,7 @@ CCherryBlossomEffect::CCherryBlossomEffect() : CEffect(EF_CHERRYBLOSSOM) {
 
 // OFFSET: 0x00B43A70
 // FUNCTION: fn_46010
-__declspec(noinline) CCherryBlossomEffect::~CCherryBlossomEffect() {
+CCherryBlossomEffect::~CCherryBlossomEffect() {
 }
 
 // OFFSET: 0x00B43B50

@@ -19,7 +19,7 @@ CSaintCastingEffect::CSaintCastingEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B74E70
 // FUNCTION: fn_46160
-__declspec(noinline) CSaintCastingEffect::~CSaintCastingEffect() {
+CSaintCastingEffect::~CSaintCastingEffect() {
 }
 
 // OFFSET: 0x00B754F0

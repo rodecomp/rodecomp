@@ -21,7 +21,7 @@ __forceinline UIStaticItem::~UIStaticItem() {
 
 // OFFSET: 0x00871A80
 // FUNCTION: fn_46582
-__declspec(noinline) UIStaticItem_Illust::~UIStaticItem_Illust() {
+UIStaticItem_Illust::~UIStaticItem_Illust() {
 }
 
 // OFFSET: 0x0087BFF0

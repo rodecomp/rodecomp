@@ -17,7 +17,7 @@ CMappillarEffect::CMappillarEffect()
 
 // OFFSET: 0x00B4B930
 // FUNCTION: fn_45989
-__declspec(noinline) CMappillarEffect::~CMappillarEffect() {
+CMappillarEffect::~CMappillarEffect() {
 }
 
 // INLINED

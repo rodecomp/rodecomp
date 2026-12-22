@@ -31,7 +31,7 @@ CCellRangeEffect::CCellRangeEffect() : CEffect(EF_NONE), cellSize(5.0f) {
 
 // OFFSET: 0x00B430D0
 // FUNCTION: fn_45946
-__declspec(noinline) CCellRangeEffect::~CCellRangeEffect() {
+CCellRangeEffect::~CCellRangeEffect() {
 }
 
 // OFFSET: 0x00B431B0

@@ -45,7 +45,7 @@ CCheckAttendanceMgr::CCheckAttendanceMgr() : m_config0(0), m_config1(0) {
 
 // OFFSET: 0x00670F00
 // FUNCTION: fn_46422
-__declspec(noinline) CCheckAttendanceMgr::~CCheckAttendanceMgr() = default;
+CCheckAttendanceMgr::~CCheckAttendanceMgr() = default;
 
 // OFFSET: 0x00671040
 // FUNCTION: fn_05349

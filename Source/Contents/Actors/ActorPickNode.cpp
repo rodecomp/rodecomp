@@ -202,7 +202,7 @@ int g_worldViewDrawn;
 
 // OFFSET: 0x00ADAEA0
 // FUNCTION: fn_45884
-__declspec(noinline) CView::~CView() {
+CView::~CView() {
   if (this->skyBox) {
     delete this->skyBox;
   }

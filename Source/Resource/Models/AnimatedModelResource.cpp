@@ -318,7 +318,7 @@ C3dGrannyModelRes::C3dGrannyModelRes() {
 
 // OFFSET: 0x00756740
 // FUNCTION: fn_45857
-__declspec(noinline) C3dGrannyModelRes::~C3dGrannyModelRes() {
+C3dGrannyModelRes::~C3dGrannyModelRes() {
   if (this->instance) {
     this->Release();
   }

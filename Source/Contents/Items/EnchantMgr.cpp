@@ -96,7 +96,7 @@ __forceinline CItemDBToIDMgr* ItemDbToIdMgr() {
 
 // OFFSET: 0x00681880
 // FUNCTION: fn_47480
-__declspec(noinline) CEnchantMgr::~CEnchantMgr() {
+CEnchantMgr::~CEnchantMgr() {
 }
 
 // OFFSET: 0x00682920

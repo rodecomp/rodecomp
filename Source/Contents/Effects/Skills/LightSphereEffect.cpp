@@ -26,7 +26,7 @@ CLightSphereEffect::CLightSphereEffect() : CEffect(EF_NONE), spheres(), rays() {
 
 // OFFSET: 0x00B6CA90
 // FUNCTION: fn_46110
-__declspec(noinline) CLightSphereEffect::~CLightSphereEffect() {
+CLightSphereEffect::~CLightSphereEffect() {
 }
 
 // OFFSET: 0x00B6CB90

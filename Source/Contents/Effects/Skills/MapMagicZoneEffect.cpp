@@ -35,7 +35,7 @@ CMapMagicZoneEffect::CMapMagicZoneEffect() : CEffect(EF_MAP_MAGICZONE), spinners
 
 // OFFSET: 0x00B6DB90
 // FUNCTION: fn_46118
-__declspec(noinline) CMapMagicZoneEffect::~CMapMagicZoneEffect() {
+CMapMagicZoneEffect::~CMapMagicZoneEffect() {
 }
 
 // OFFSET: 0x00B6DCB0

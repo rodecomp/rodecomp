@@ -28,7 +28,7 @@
 
 // OFFSET: 0x00A8A0C0
 // FUNCTION: fn_45790
-__declspec(noinline) UIEmotionWnd::~UIEmotionWnd() = default;
+UIEmotionWnd::~UIEmotionWnd() = default;
 
 // OFFSET: 0x008A2980
 // FUNCTION: fn_11644

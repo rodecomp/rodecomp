@@ -19,7 +19,7 @@ CEvilsPawEffect::CEvilsPawEffect()
 
 // OFFSET: 0x006FEB10
 // FUNCTION: fn_46141
-__declspec(noinline) CEvilsPawEffect::~CEvilsPawEffect() {
+CEvilsPawEffect::~CEvilsPawEffect() {
 }
 
 // OFFSET: 0x006FEC10

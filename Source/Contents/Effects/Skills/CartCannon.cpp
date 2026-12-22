@@ -28,7 +28,7 @@ CCartCannon::CCartCannon() : CEffect(EF_NONE) {
 
 // OFFSET: 0x006FA9C0
 // FUNCTION: fn_46164
-__declspec(noinline) CCartCannon::~CCartCannon() {
+CCartCannon::~CCartCannon() {
 }
 
 // OFFSET: 0x006FAA80

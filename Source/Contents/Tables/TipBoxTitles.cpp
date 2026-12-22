@@ -76,7 +76,7 @@ CTipBoxMgr::CTipBoxMgr()
 
 // OFFSET: 0x007AC220
 // FUNCTION: fn_46456
-__declspec(noinline) CTipBoxMgr::~CTipBoxMgr() = default;
+CTipBoxMgr::~CTipBoxMgr() = default;
 
 // OFFSET: 0x007AC710
 // FUNCTION: fn_09122

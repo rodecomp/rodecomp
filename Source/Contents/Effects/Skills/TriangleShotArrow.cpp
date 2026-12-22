@@ -29,7 +29,7 @@ CTriangleShotArrow::CTriangleShotArrow() : CEffect(EF_NONE) {
 
 // OFFSET: 0x0072EDC0
 // FUNCTION: fn_46011
-__declspec(noinline) CTriangleShotArrow::~CTriangleShotArrow() {
+CTriangleShotArrow::~CTriangleShotArrow() {
 }
 
 // OFFSET: 0x0072EE80

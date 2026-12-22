@@ -13,7 +13,7 @@ CMagnumBreak::CMagnumBreak() : CEffect(EF_MAGNUMBREAK), fadeStep(16.933333f), fa
 
 // OFFSET: 0x00B499D0
 // FUNCTION: fn_45968
-__declspec(noinline) CMagnumBreak::~CMagnumBreak() {
+CMagnumBreak::~CMagnumBreak() {
 }
 
 // OFFSET: 0x00B49AD0

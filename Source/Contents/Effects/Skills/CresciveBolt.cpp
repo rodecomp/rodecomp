@@ -18,7 +18,7 @@ CCresciveBolt::CCresciveBolt() : CEffect(EF_CRESCIVEBOLT), particle(nullptr) {
 
 // OFFSET: 0x0070AB40
 // FUNCTION: fn_46196
-__declspec(noinline) CCresciveBolt::~CCresciveBolt() {
+CCresciveBolt::~CCresciveBolt() {
 }
 
 // OFFSET: 0x0070AC00

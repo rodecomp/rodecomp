@@ -18,7 +18,7 @@ CStormCannonEffect::CStormCannonEffect() : CEffect(EF_STORM_CANNON), direction({
 
 // OFFSET: 0x0072CE80
 // FUNCTION: fn_46079
-__declspec(noinline) CStormCannonEffect::~CStormCannonEffect() {
+CStormCannonEffect::~CStormCannonEffect() {
 }
 
 // OFFSET: 0x0072CF60

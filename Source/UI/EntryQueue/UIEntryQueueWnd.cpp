@@ -82,7 +82,7 @@ __declspec(noinline) UIEntryQueueListBox::UIEntryQueueListBox() : UIListBox() {
 
 // OFFSET: 0x00BA4370
 // FUNCTION: fn_46368
-__declspec(noinline) UIEntryQueueListBox::~UIEntryQueueListBox() {
+UIEntryQueueListBox::~UIEntryQueueListBox() {
 }
 
 // OFFSET: 0x00BA4490
@@ -122,7 +122,7 @@ UIEntryQueueRequestWnd::UIEntryQueueRequestWnd()
 
 // OFFSET: 0x00BA4820
 // FUNCTION: fn_46460
-__declspec(noinline) UIEntryQueueRequestWnd::~UIEntryQueueRequestWnd() = default;
+UIEntryQueueRequestWnd::~UIEntryQueueRequestWnd() = default;
 
 // INLINED
 static int QueueWindowLeft() {
@@ -264,7 +264,7 @@ UIEntryQueueStandByWnd::UIEntryQueueStandByWnd()
 
 // OFFSET: 0x00BA5620
 // FUNCTION: fn_46465
-__declspec(noinline) UIEntryQueueStandByWnd::~UIEntryQueueStandByWnd() = default;
+UIEntryQueueStandByWnd::~UIEntryQueueStandByWnd() = default;
 
 // OFFSET: 0x00BA5700
 // FUNCTION: fn_19698
@@ -374,7 +374,7 @@ UIEntryQueueWnd::UIEntryQueueWnd() : UIFrameWnd(0) {
 
 // OFFSET: 0x00BA60C0
 // FUNCTION: fn_46462
-__declspec(noinline) UIEntryQueueWnd::~UIEntryQueueWnd() = default;
+UIEntryQueueWnd::~UIEntryQueueWnd() = default;
 
 // OFFSET: 0x00BA6180
 // FUNCTION: fn_50936

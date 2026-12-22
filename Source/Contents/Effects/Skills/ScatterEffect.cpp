@@ -16,7 +16,7 @@ CScatterEffect::CScatterEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B75D90
 // FUNCTION: fn_46040
-__declspec(noinline) CScatterEffect::~CScatterEffect() {
+CScatterEffect::~CScatterEffect() {
 }
 
 // OFFSET: 0x00B75E70

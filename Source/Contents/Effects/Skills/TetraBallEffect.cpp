@@ -18,7 +18,7 @@ CTetraBallEffect::CTetraBallEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x0072E710
 // FUNCTION: fn_46173
-__declspec(noinline) CTetraBallEffect::~CTetraBallEffect() {
+CTetraBallEffect::~CTetraBallEffect() {
 }
 
 // OFFSET: 0x0072E7D0

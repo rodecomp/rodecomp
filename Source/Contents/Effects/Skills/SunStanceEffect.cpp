@@ -17,7 +17,7 @@ CSunStanceEffect::CSunStanceEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x0072D640
 // FUNCTION: fn_07492
-__declspec(noinline) CSunStanceEffect::~CSunStanceEffect() {
+CSunStanceEffect::~CSunStanceEffect() {
 }
 
 // OFFSET: 0x0072D790

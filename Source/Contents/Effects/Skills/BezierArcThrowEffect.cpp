@@ -81,7 +81,7 @@ CWindBomb::CWindBomb(const std::string& name) : CBezierArcThrowEffect(name) {}
 
 // OFFSET: 0x007AAFE0
 // FUNCTION: fn_46016
-__declspec(noinline) CBezierArcThrowEffect::~CBezierArcThrowEffect() {
+CBezierArcThrowEffect::~CBezierArcThrowEffect() {
 }
 
 // OFFSET: 0x007AB290

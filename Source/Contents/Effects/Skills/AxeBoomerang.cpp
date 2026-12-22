@@ -28,7 +28,7 @@ CAxeBoomerang::CAxeBoomerang() : CEffect(EF_NONE) {
 
 // OFFSET: 0x006F58D0
 // FUNCTION: fn_46149
-__declspec(noinline) CAxeBoomerang::~CAxeBoomerang() {
+CAxeBoomerang::~CAxeBoomerang() {
 }
 
 // OFFSET: 0x006F5990

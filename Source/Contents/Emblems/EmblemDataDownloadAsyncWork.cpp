@@ -32,7 +32,7 @@ CEmblemDataDownloadAsyncWork::CEmblemDataDownloadAsyncWork()
 
 // OFFSET: 0x005E9F00
 // FUNCTION: fn_46404
-__declspec(noinline) CEmblemDataDownloadAsyncWork::~CEmblemDataDownloadAsyncWork() = default;
+CEmblemDataDownloadAsyncWork::~CEmblemDataDownloadAsyncWork() = default;
 
 // OFFSET: 0x005EA350
 // FUNCTION: fn_03966

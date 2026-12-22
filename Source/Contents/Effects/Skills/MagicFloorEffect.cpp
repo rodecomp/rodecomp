@@ -18,7 +18,7 @@ CMagicFloorEffect::CMagicFloorEffect() : CEffect(EF_MAGIC_FLOOR) {
 
 // OFFSET: 0x00B48300
 // FUNCTION: fn_45960
-__declspec(noinline) CMagicFloorEffect::~CMagicFloorEffect() {
+CMagicFloorEffect::~CMagicFloorEffect() {
 }
 
 // OFFSET: 0x00B48400

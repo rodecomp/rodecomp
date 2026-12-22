@@ -48,7 +48,7 @@ CJupitelThunderStormEffect::CJupitelThunderStormEffect() : CEffect(EF_HN_JUPITEL
 
 // OFFSET: 0x00706030
 // FUNCTION: fn_46250
-__declspec(noinline) CJupitelThunderStormEffect::~CJupitelThunderStormEffect() {
+CJupitelThunderStormEffect::~CJupitelThunderStormEffect() {
 }
 
 // OFFSET: 0x00706110

@@ -39,7 +39,7 @@ CShadowExceed::CShadowExceed() : CEffect(EF_SHADOW_EXCEED), finishSpawned(0) {
 
 // OFFSET: 0x00727D80
 // FUNCTION: fn_46094
-__declspec(noinline) CShadowExceed::~CShadowExceed() {
+CShadowExceed::~CShadowExceed() {
 }
 
 // OFFSET: 0x00727E60

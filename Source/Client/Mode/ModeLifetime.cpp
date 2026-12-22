@@ -16,5 +16,5 @@ int CSession::SetServiceFlags(int first, int second) {
 
 // OFFSET: 0x00AD53C0
 // FUNCTION: fn_17822
-__declspec(noinline) CMode::~CMode() {
+CMode::~CMode() {
 }

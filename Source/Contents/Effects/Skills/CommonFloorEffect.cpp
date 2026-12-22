@@ -23,7 +23,7 @@ CCommonFloorEffect::CCommonFloorEffect() : CEffect(EF_RA_UNLIMIT) {
 
 // OFFSET: 0x006FD7E0
 // FUNCTION: fn_46137
-__declspec(noinline) CCommonFloorEffect::~CCommonFloorEffect() {
+CCommonFloorEffect::~CCommonFloorEffect() {
 }
 
 // OFFSET: 0x006FD8C0

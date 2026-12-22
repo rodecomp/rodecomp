@@ -12,7 +12,7 @@ class CParticle;
 class CLevel99Orb1Effect : public CEffect {
 public:
   CLevel99Orb1Effect();
-  __declspec(noinline) ~CLevel99Orb1Effect() override;
+  ~CLevel99Orb1Effect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;

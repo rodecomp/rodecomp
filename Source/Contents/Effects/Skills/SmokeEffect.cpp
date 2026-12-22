@@ -16,7 +16,7 @@ CSmokeEffect::CSmokeEffect() : CEffect(EF_SMOKE), visibleCount(1) {
 
 // OFFSET: 0x00B76460
 // FUNCTION: fn_46093
-__declspec(noinline) CSmokeEffect::~CSmokeEffect() {
+CSmokeEffect::~CSmokeEffect() {
 }
 
 // OFFSET: 0x00B76540

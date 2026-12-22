@@ -12,7 +12,7 @@ class CSpriteParticle;
 class CPowderingEffect : public CEffect {
 public:
   CPowderingEffect();
-  __declspec(noinline) ~CPowderingEffect() override;
+  ~CPowderingEffect() override;
 
   void Open() override;
   void OnProcess() override;

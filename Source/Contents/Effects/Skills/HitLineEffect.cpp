@@ -18,7 +18,7 @@ CHitLineEffect::CHitLineEffect() : CEffect(EF_HITLINE) {
 
 // OFFSET: 0x00704E10
 // FUNCTION: fn_46202
-__declspec(noinline) CHitLineEffect::~CHitLineEffect() {
+CHitLineEffect::~CHitLineEffect() {
 }
 
 // OFFSET: 0x00705040

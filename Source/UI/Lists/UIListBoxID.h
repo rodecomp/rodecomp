@@ -65,7 +65,7 @@ public:
 class UIComboBoxID : public UIListBoxID {
 public:
   UIComboBoxID();
-  __declspec(noinline) ~UIComboBoxID() override;
+  ~UIComboBoxID() override;
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
   void Paint() override;

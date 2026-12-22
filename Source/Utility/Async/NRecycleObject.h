@@ -108,7 +108,7 @@ public:
   // FUNCTION: fn_46385
   // OFFSET: 0x005766D0
   // FUNCTION: fn_46371
-  __declspec(noinline) ~NRecycleObjectPool() override {
+  ~NRecycleObjectPool() override {
     for (auto object = this->m_objects.begin(); object != this->m_objects.end(); ++object) {
       delete *object;
     }

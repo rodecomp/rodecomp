@@ -53,7 +53,7 @@ public:
 class UIEntryQueueRequestWnd : public UIFrameWnd {
 public:
   UIEntryQueueRequestWnd();
-  __declspec(noinline) ~UIEntryQueueRequestWnd() override;
+  ~UIEntryQueueRequestWnd() override;
   void OnDestroy() override;
   void OnProcess() override;
   void Paint() override;
@@ -76,7 +76,7 @@ public:
 class UIEntryQueueStandByWnd : public UIFrameWnd {
 public:
   UIEntryQueueStandByWnd();
-  __declspec(noinline) ~UIEntryQueueStandByWnd() override;
+  ~UIEntryQueueStandByWnd() override;
   void OnDestroy() override;
   void OnProcess() override;
   void Paint() override;
@@ -101,7 +101,7 @@ public:
 class UIEntryQueueWnd : public UIFrameWnd {
 public:
   UIEntryQueueWnd();
-  __declspec(noinline) ~UIEntryQueueWnd() override;
+  ~UIEntryQueueWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;

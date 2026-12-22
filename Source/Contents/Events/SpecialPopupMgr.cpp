@@ -24,7 +24,7 @@ CSpecialPopupMgr::CSpecialPopupMgr() {
 
 // OFFSET: 0x007A75A0
 // FUNCTION: fn_46426
-__declspec(noinline) CSpecialPopupMgr::~CSpecialPopupMgr() = default;
+CSpecialPopupMgr::~CSpecialPopupMgr() = default;
 
 // OFFSET: 0x007A7610
 // FUNCTION: fn_46427

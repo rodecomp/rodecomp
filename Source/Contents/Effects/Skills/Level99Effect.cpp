@@ -15,7 +15,7 @@ CLevel99Effect::CLevel99Effect() : CEffect(EF_LEVEL99) {
 
 // OFFSET: 0x00B6A150
 // FUNCTION: fn_46121
-__declspec(noinline) CLevel99Effect::~CLevel99Effect() {
+CLevel99Effect::~CLevel99Effect() {
 }
 
 // OFFSET: 0x00B6A250

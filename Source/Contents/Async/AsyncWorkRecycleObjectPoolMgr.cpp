@@ -26,7 +26,7 @@ CAsyncWorkRecycleObjectPoolMgr::CAsyncWorkRecycleObjectPoolMgr() : m_registered(
 
 // OFFSET: 0x00577400
 // FUNCTION: fn_46369
-__declspec(noinline) CAsyncWorkRecycleObjectPoolMgr::~CAsyncWorkRecycleObjectPoolMgr() {
+CAsyncWorkRecycleObjectPoolMgr::~CAsyncWorkRecycleObjectPoolMgr() {
   this->DeletePools();
 }
 

@@ -18,7 +18,7 @@ CBindTrapEffect::CBindTrapEffect() : CEffect(EF_NONE), particles() {
 
 // OFFSET: 0x006FB400
 // FUNCTION: fn_46167
-__declspec(noinline) CBindTrapEffect::~CBindTrapEffect() {
+CBindTrapEffect::~CBindTrapEffect() {
 }
 
 // OFFSET: 0x006FB4E0

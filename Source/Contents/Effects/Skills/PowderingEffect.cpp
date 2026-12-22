@@ -38,7 +38,7 @@ CPowderingEffect::CPowderingEffect() : CEffect(EF_NONE), particleGridSize(0) {
 
 // OFFSET: 0x00708FB0
 // FUNCTION: fn_46153
-__declspec(noinline) CPowderingEffect::~CPowderingEffect() {
+CPowderingEffect::~CPowderingEffect() {
 }
 
 // OFFSET: 0x007090B0

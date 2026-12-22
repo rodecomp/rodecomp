@@ -117,10 +117,10 @@ ModelNode::~ModelNode() {
 __forceinline ModelNodeV1::ModelNodeV1() = default;
 // OFFSET: 0x00756A20
 // FUNCTION: fn_45858
-__declspec(noinline) ModelNodeV1::~ModelNodeV1() = default;
+ModelNodeV1::~ModelNodeV1() = default;
 // OFFSET: 0x00756AA0
 // FUNCTION: fn_45859
-__declspec(noinline) ModelNodeV2::~ModelNodeV2() = default;
+ModelNodeV2::~ModelNodeV2() = default;
 // OFFSET: 0x007553E0
 // FUNCTION: fn_07982
 __declspec(noinline) C3dModelRes::C3dModelRes() : major(0), shade(0), alpha(255) {

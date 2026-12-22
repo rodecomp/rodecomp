@@ -42,7 +42,7 @@ CMCStoreInfoBackupLoadAsyncWork::CMCStoreInfoBackupLoadAsyncWork()
 
 // OFFSET: 0x00607E10
 // FUNCTION: fn_46406
-__declspec(noinline) CMCStoreInfoBackupLoadAsyncWork::~CMCStoreInfoBackupLoadAsyncWork() = default;
+CMCStoreInfoBackupLoadAsyncWork::~CMCStoreInfoBackupLoadAsyncWork() = default;
 
 // OFFSET: 0x00608270
 // FUNCTION: fn_04244
@@ -107,7 +107,7 @@ CMCStoreInfoBackupSaveAsyncWork::CMCStoreInfoBackupSaveAsyncWork()
 
 // OFFSET: 0x00609080
 // FUNCTION: fn_46407
-__declspec(noinline) CMCStoreInfoBackupSaveAsyncWork::~CMCStoreInfoBackupSaveAsyncWork() = default;
+CMCStoreInfoBackupSaveAsyncWork::~CMCStoreInfoBackupSaveAsyncWork() = default;
 
 // OFFSET: 0x00609520
 // FUNCTION: fn_04250

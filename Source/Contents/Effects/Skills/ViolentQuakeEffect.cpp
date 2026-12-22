@@ -37,7 +37,7 @@ CViolentQuakeEffect::CViolentQuakeEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x0072F560
 // FUNCTION: fn_46234
-__declspec(noinline) CViolentQuakeEffect::~CViolentQuakeEffect() {
+CViolentQuakeEffect::~CViolentQuakeEffect() {
 }
 
 // OFFSET: 0x0072F640

@@ -60,7 +60,7 @@ UIAchievementWnd::UIAchievementWnd() : UIFrameWnd(0) {
 
 // OFFSET: 0x007B2E80
 // FUNCTION: fn_09192
-__declspec(noinline) UIAchievementWnd::~UIAchievementWnd() {
+UIAchievementWnd::~UIAchievementWnd() {
 }
 
 // OFFSET: 0x007B37F0
@@ -1571,7 +1571,7 @@ UIAchListWnd::UIAchListWnd() : UIWindow(0), rowHeight(0), rowCount(0), firstRow(
 
 // OFFSET: 0x007B2BC0
 // FUNCTION: fn_46398
-__declspec(noinline) UIAchListWnd::~UIAchListWnd() {
+UIAchListWnd::~UIAchListWnd() {
   if (this->buttons) {
     delete[] this->buttons;
   }

@@ -27,7 +27,7 @@ __forceinline void CGlassWall::CloseScreenEffect() {
 
 // OFFSET: 0x00B44660
 // FUNCTION: fn_46009
-__declspec(noinline) CGlassWall::~CGlassWall() {
+CGlassWall::~CGlassWall() {
   this->CloseScreenEffect();
 }
 

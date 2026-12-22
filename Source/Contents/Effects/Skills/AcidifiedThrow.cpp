@@ -44,7 +44,7 @@ CAcidifiedThrow::CAcidifiedThrow() : CEffect(EF_NONE) {
 
 // OFFSET: 0x006F35C0
 // FUNCTION: fn_46014
-__declspec(noinline) CAcidifiedThrow::~CAcidifiedThrow() {
+CAcidifiedThrow::~CAcidifiedThrow() {
 }
 
 // OFFSET: 0x006F3680

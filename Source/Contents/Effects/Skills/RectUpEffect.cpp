@@ -26,7 +26,7 @@ CRectUpEffect::CRectUpEffect() : CEffect(EF_POWER_OF_GAIA) {
 
 // OFFSET: 0x00709FF0
 // FUNCTION: fn_46073
-__declspec(noinline) CRectUpEffect::~CRectUpEffect() {
+CRectUpEffect::~CRectUpEffect() {
 }
 
 // OFFSET: 0x0070A410

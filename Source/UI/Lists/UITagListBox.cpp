@@ -819,5 +819,5 @@ UITagListBox::UITagListBox() : UIListBox(), m_tagWindows() {
 
 // OFFSET: 0x009B7840
 // FUNCTION: fn_46545
-__declspec(noinline) UITagListBox::~UITagListBox() {
+UITagListBox::~UITagListBox() {
 }

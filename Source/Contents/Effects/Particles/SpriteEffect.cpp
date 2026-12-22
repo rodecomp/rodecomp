@@ -30,7 +30,7 @@ CSpriteEffect::CSpriteEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B788C0
 // FUNCTION: fn_46249
-__declspec(noinline) CSpriteEffect::~CSpriteEffect() {
+CSpriteEffect::~CSpriteEffect() {
 }
 
 // OFFSET: 0x00B78B00

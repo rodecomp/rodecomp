@@ -76,7 +76,7 @@ CLevel150Effect::CLevel150Effect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B464A0
 // FUNCTION: fn_45949
-__declspec(noinline) CLevel150Effect::~CLevel150Effect() {
+CLevel150Effect::~CLevel150Effect() {
 }
 
 // OFFSET: 0x00B465A0
@@ -429,7 +429,7 @@ CLevel150SubEffect::CLevel150SubEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B476F0
 // FUNCTION: fn_45956
-__declspec(noinline) CLevel150SubEffect::~CLevel150SubEffect() {
+CLevel150SubEffect::~CLevel150SubEffect() {
 }
 
 // OFFSET: 0x00B477D0

@@ -30,7 +30,7 @@ CChampionMonsterMgr::CChampionMonsterMgr() {
 
 // OFFSET: 0x00ADDD90
 // FUNCTION: fn_46438
-__declspec(noinline) CChampionMonsterMgr::~CChampionMonsterMgr() = default;
+CChampionMonsterMgr::~CChampionMonsterMgr() = default;
 
 // OFFSET: 0x00ADDE00
 // FUNCTION: fn_46439

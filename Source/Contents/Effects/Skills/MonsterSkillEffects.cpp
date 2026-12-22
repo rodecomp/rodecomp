@@ -136,7 +136,7 @@ CRootTwistEffect::CRootTwistEffect() : CEffect(EF_SU_SV_ROOTTWIST) {
 
 // OFFSET: 0x0070C1D0
 // FUNCTION: fn_46289
-__declspec(noinline) CRootTwistEffect::~CRootTwistEffect() {
+CRootTwistEffect::~CRootTwistEffect() {
 }
 
 // INLINED
@@ -363,7 +363,7 @@ CSpriteMableEffect::CSpriteMableEffect() : CEffect(EF_SPRITEMABLE) {
 
 // OFFSET: 0x0070CF20
 // FUNCTION: fn_46291
-__declspec(noinline) CSpriteMableEffect::~CSpriteMableEffect() {
+CSpriteMableEffect::~CSpriteMableEffect() {
 }
 
 // OFFSET: 0x0070D040
@@ -430,7 +430,7 @@ CStemSpearEffect::CStemSpearEffect() : CEffect(EF_SU_SV_STEMSPEAR_EFFECT) {
 
 // OFFSET: 0x0070D380
 // FUNCTION: fn_46293
-__declspec(noinline) CStemSpearEffect::~CStemSpearEffect() {
+CStemSpearEffect::~CStemSpearEffect() {
 }
 
 // OFFSET: 0x0070D4A0
@@ -500,7 +500,7 @@ CSvgSpiritEffect::CSvgSpiritEffect() : CEffect(EF_SU_SVG_SPIRIT_EFFECT), emitter
 
 // OFFSET: 0x0070D8C0
 // FUNCTION: fn_46294
-__declspec(noinline) CSvgSpiritEffect::~CSvgSpiritEffect() {
+CSvgSpiritEffect::~CSvgSpiritEffect() {
 }
 
 // OFFSET: 0x0070D690
@@ -598,7 +598,7 @@ CTunaPartyEffect::CTunaPartyEffect() : CEffect(EF_TUNAPARTY) {
 
 // OFFSET: 0x0070DD70
 // FUNCTION: fn_46295
-__declspec(noinline) CTunaPartyEffect::~CTunaPartyEffect() {
+CTunaPartyEffect::~CTunaPartyEffect() {
 }
 
 // OFFSET: 0x0070DF30
@@ -623,7 +623,7 @@ CCurseOfCubeEffect::CCurseOfCubeEffect()
 
 // OFFSET: 0x0070E160
 // FUNCTION: fn_46296
-__declspec(noinline) CCurseOfCubeEffect::~CCurseOfCubeEffect() {
+CCurseOfCubeEffect::~CCurseOfCubeEffect() {
 }
 
 // OFFSET: 0x0070EE70
@@ -695,7 +695,7 @@ CWarningPlaneEffect::CWarningPlaneEffect() : CEffect(EF_WARNING_PLANE), fadingIn
 
 // OFFSET: 0x0070F160
 // FUNCTION: fn_46301
-__declspec(noinline) CWarningPlaneEffect::~CWarningPlaneEffect() {
+CWarningPlaneEffect::~CWarningPlaneEffect() {
 }
 
 // OFFSET: 0x0070F240
@@ -871,7 +871,7 @@ CDancingKnifeEffect::CDancingKnifeEffect() : CEffect(EF_DANCING_KNIFE) {
 
 // OFFSET: 0x00710170
 // FUNCTION: fn_46311
-__declspec(noinline) CDancingKnifeEffect::~CDancingKnifeEffect() {
+CDancingKnifeEffect::~CDancingKnifeEffect() {
 }
 
 // OFFSET: 0x00710830
@@ -907,7 +907,7 @@ CEternalSlashAttackEffect::CEternalSlashAttackEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00710B60
 // FUNCTION: fn_46312
-__declspec(noinline) CEternalSlashAttackEffect::~CEternalSlashAttackEffect() {
+CEternalSlashAttackEffect::~CEternalSlashAttackEffect() {
 }
 
 // OFFSET: 0x00710C80
@@ -993,7 +993,7 @@ CEternalSlashCountEffect::CEternalSlashCountEffect() : CEffect(EF_ETERNAL_SLASH_
 
 // OFFSET: 0x00711190
 // FUNCTION: fn_46313
-__declspec(noinline) CEternalSlashCountEffect::~CEternalSlashCountEffect() {
+CEternalSlashCountEffect::~CEternalSlashCountEffect() {
 }
 
 // OFFSET: 0x00711280
@@ -1219,7 +1219,7 @@ CFootprintEffect::CFootprintEffect() : CEffect(EF_FOOTPRINT), stepDistance(50.0)
 
 // OFFSET: 0x007121C0
 // FUNCTION: fn_46319
-__declspec(noinline) CFootprintEffect::~CFootprintEffect() {
+CFootprintEffect::~CFootprintEffect() {
 }
 
 // OFFSET: 0x007123C0
@@ -1948,7 +1948,7 @@ CHawkVumerangEffect::CHawkVumerangEffect()
 
 // OFFSET: 0x00718620
 // FUNCTION: fn_07295
-__declspec(noinline) CHawkVumerangEffect::~CHawkVumerangEffect() {
+CHawkVumerangEffect::~CHawkVumerangEffect() {
 }
 
 // OFFSET: 0x007187F0
@@ -3358,7 +3358,7 @@ CServantWeaponNewEffect::CServantWeaponNewEffect() : CEffect(EF_DK_SERVANTWEAPON
 
 // OFFSET: 0x00722830
 // FUNCTION: fn_07391
-__declspec(noinline) CServantWeaponNewEffect::~CServantWeaponNewEffect() {
+CServantWeaponNewEffect::~CServantWeaponNewEffect() {
 }
 
 // OFFSET: 0x00722A70
@@ -3772,7 +3772,7 @@ CSevereRainStorm::CSevereRainStorm() : CEffect(EF_NONE) {
 
 // OFFSET: 0x007251C0
 // FUNCTION: fn_07411
-__declspec(noinline) CSevereRainStorm::~CSevereRainStorm() {
+CSevereRainStorm::~CSevereRainStorm() {
 }
 
 // OFFSET: 0x0071D650
@@ -4594,7 +4594,7 @@ CCrimsonArrowEffect::CCrimsonArrowEffect() : CEffect(EF_NONE), emitter(nullptr) 
 
 // OFFSET: 0x0070B880
 // FUNCTION: fn_46287
-__declspec(noinline) CCrimsonArrowEffect::~CCrimsonArrowEffect() {
+CCrimsonArrowEffect::~CCrimsonArrowEffect() {
 }
 
 // OFFSET: 0x0070B940

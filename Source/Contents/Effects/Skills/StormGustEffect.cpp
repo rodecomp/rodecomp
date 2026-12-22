@@ -23,7 +23,7 @@ CStormGustEffect::CStormGustEffect() : CEffect(EF_STORMGUST) {
 
 // OFFSET: 0x00B7A940
 // FUNCTION: fn_46035
-__declspec(noinline) CStormGustEffect::~CStormGustEffect() {
+CStormGustEffect::~CStormGustEffect() {
 }
 
 // OFFSET: 0x00B7AA20

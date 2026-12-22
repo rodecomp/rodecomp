@@ -19,7 +19,7 @@ static vector3d operator+(const vector3d& a, const vector3d& b) {
 
 // OFFSET: 0x00702960
 // FUNCTION: fn_46186
-__declspec(noinline) CFuumaShouakuEffect::~CFuumaShouakuEffect() {
+CFuumaShouakuEffect::~CFuumaShouakuEffect() {
 }
 
 // OFFSET: 0x007028C0

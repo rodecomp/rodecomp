@@ -39,7 +39,7 @@ CStormKickEffect::CStormKickEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B7B3F0
 // FUNCTION: fn_46017
-__declspec(noinline) CStormKickEffect::~CStormKickEffect() {
+CStormKickEffect::~CStormKickEffect() {
 }
 
 // OFFSET: 0x00B7BE30

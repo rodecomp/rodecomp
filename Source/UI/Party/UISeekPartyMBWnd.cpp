@@ -279,7 +279,7 @@ UISeekPartyMBWnd::UISeekPartyMBWnd()
 
 // OFFSET: 0x009146D0
 // FUNCTION: fn_12542
-__declspec(noinline) UISeekPartyMBWnd::~UISeekPartyMBWnd() = default;
+UISeekPartyMBWnd::~UISeekPartyMBWnd() = default;
 
 // OFFSET: 0x009273B0
 // FUNCTION: fn_12650

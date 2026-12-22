@@ -44,7 +44,7 @@ static_assert(sizeof(UITreeNode) == 0x194);
 class UITreeView : public UIWindow {
 public:
   UITreeView();
-  __declspec(noinline) ~UITreeView() override;
+  ~UITreeView() override;
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
   void Paint() override;

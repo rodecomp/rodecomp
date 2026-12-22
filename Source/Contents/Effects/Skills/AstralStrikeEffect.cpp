@@ -32,7 +32,7 @@ CAstralStrikeEffect::CAstralStrikeEffect() : CEffect(EF_ASTRAL_STRIKE) {
 
 // OFFSET: 0x006F48D0
 // FUNCTION: fn_46102
-__declspec(noinline) CAstralStrikeEffect::~CAstralStrikeEffect() {
+CAstralStrikeEffect::~CAstralStrikeEffect() {
 }
 
 // OFFSET: 0x006F49D0

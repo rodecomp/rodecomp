@@ -29,7 +29,7 @@ struct NewSkillListValue {
 class UINewSkillListWnd : public UIFrameWnd {
 public:
   UINewSkillListWnd();
-  __declspec(noinline) ~UINewSkillListWnd() override;
+  ~UINewSkillListWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;

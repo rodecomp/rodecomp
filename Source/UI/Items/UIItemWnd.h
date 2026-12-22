@@ -15,7 +15,7 @@ class UITabControl;
 class UIItemWnd : public UIItemBaseWnd {
 public:
   UIItemWnd();
-  __declspec(noinline) ~UIItemWnd() override;
+  ~UIItemWnd() override;
   // INLINED
   bool NeedsFrameRefresh() override {
     return true;

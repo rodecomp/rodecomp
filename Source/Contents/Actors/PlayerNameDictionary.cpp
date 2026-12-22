@@ -29,7 +29,7 @@ CPlayerNameDictionary::CPlayerNameDictionary() {
 
 // OFFSET: 0x0060A9D0
 // FUNCTION: fn_04256
-__declspec(noinline) CPlayerNameDictionary::~CPlayerNameDictionary() {
+CPlayerNameDictionary::~CPlayerNameDictionary() {
 }
 
 // OFFSET: 0x0060B010

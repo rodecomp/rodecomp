@@ -25,7 +25,7 @@ CBash::CBash() : CEffect(EF_BASH), screenX(0.0f), screenY(0.0f) {
 
 // OFFSET: 0x00B41EA0
 // FUNCTION: fn_46007
-__declspec(noinline) CBash::~CBash() {
+CBash::~CBash() {
 }
 
 // OFFSET: 0x00B42270

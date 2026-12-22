@@ -31,7 +31,7 @@ CWindEffect::CWindEffect() : CEffect(EF_WIND_EFFECT) {
 
 // OFFSET: 0x00730410
 // FUNCTION: fn_46086
-__declspec(noinline) CWindEffect::~CWindEffect() {
+CWindEffect::~CWindEffect() {
 }
 
 // OFFSET: 0x00730510

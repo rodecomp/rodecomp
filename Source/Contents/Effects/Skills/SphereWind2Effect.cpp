@@ -33,7 +33,7 @@ CSphereWind2Effect::CSphereWind2Effect() : CEffect(EF_BABY) {
 
 // OFFSET: 0x00B76E90
 // FUNCTION: fn_46042
-__declspec(noinline) CSphereWind2Effect::~CSphereWind2Effect() {
+CSphereWind2Effect::~CSphereWind2Effect() {
 }
 
 // OFFSET: 0x00B77340

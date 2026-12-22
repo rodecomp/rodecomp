@@ -15,7 +15,7 @@ CRotateLineEffect::CRotateLineEffect() : CEffect(EF_NONE), scale(0), angle(0), s
 
 // OFFSET: 0x00B74280
 // FUNCTION: fn_46072
-__declspec(noinline) CRotateLineEffect::~CRotateLineEffect() {
+CRotateLineEffect::~CRotateLineEffect() {
 }
 
 // OFFSET: 0x00B74360

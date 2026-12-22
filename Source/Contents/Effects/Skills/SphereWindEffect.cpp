@@ -21,7 +21,7 @@ CSphereWindEffect::CSphereWindEffect()
 
 // OFFSET: 0x00B77D20
 // FUNCTION: fn_46048
-__declspec(noinline) CSphereWindEffect::~CSphereWindEffect() {
+CSphereWindEffect::~CSphereWindEffect() {
 }
 
 // OFFSET: 0x00B781E0

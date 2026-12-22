@@ -54,7 +54,7 @@ public:
   __forceinline CUIRadioButton(CheckBoxInitTag) : CUICheckBox(), onSelect() {
   }
   CUIRadioButton();
-  __declspec(noinline) ~CUIRadioButton() override;
+  ~CUIRadioButton() override;
   void SetOnSelect(std::function<void(CUIRadioButton*)> callback);
   void OnLBtnDown(int x, int y) override;
 };

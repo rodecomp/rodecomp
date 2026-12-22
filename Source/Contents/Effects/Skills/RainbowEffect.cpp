@@ -19,7 +19,7 @@ CRainbowEffect::CRainbowEffect() : CEffect(EF_RAINBOW) {
 
 // OFFSET: 0x00B70850
 // FUNCTION: fn_46055
-__declspec(noinline) CRainbowEffect::~CRainbowEffect() {
+CRainbowEffect::~CRainbowEffect() {
 }
 
 // OFFSET: 0x00B70930

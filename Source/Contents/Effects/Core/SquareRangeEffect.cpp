@@ -14,7 +14,7 @@ CSquareRangeEffect::CSquareRangeEffect() : CEffect(EF_NONE), size(1.0f), resize(
 
 // OFFSET: 0x00B4C670
 // FUNCTION: fn_46220
-__declspec(noinline) CSquareRangeEffect::~CSquareRangeEffect() {
+CSquareRangeEffect::~CSquareRangeEffect() {
 }
 
 // OFFSET: 0x00B4C750

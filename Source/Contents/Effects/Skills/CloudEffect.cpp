@@ -59,7 +59,7 @@ CCloud::CCloud()
 
 // OFFSET: 0x006FBAE0
 // FUNCTION: fn_46097
-__declspec(noinline) CCloud::~CCloud() {
+CCloud::~CCloud() {
 }
 
 // OFFSET: 0x006FBBA0

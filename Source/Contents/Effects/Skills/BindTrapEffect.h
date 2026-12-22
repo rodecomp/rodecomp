@@ -11,7 +11,7 @@ class CParticle;
 class CBindTrapEffect : public CEffect {
 public:
   CBindTrapEffect();
-  __declspec(noinline) ~CBindTrapEffect() override;
+  ~CBindTrapEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;

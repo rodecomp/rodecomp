@@ -26,7 +26,7 @@ CItemReformMgr::CItemReformMgr() : m_maxMaterials(6) {
 
 // OFFSET: 0x005F9A80
 // FUNCTION: fn_46473
-__declspec(noinline) CItemReformMgr::~CItemReformMgr() {
+CItemReformMgr::~CItemReformMgr() {
 }
 
 // OFFSET: 0x005F9350

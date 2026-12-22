@@ -25,7 +25,7 @@ CRotateBgEffect::CRotateBgEffect()
 
 // OFFSET: 0x00B72430
 // FUNCTION: fn_46061
-__declspec(noinline) CRotateBgEffect::~CRotateBgEffect() {
+CRotateBgEffect::~CRotateBgEffect() {
 }
 
 // OFFSET: 0x00B72530

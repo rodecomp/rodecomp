@@ -61,7 +61,7 @@ UICheckAttendanceWnd::UICheckAttendanceWnd()
 
 // OFFSET: 0x007DC9B0
 // FUNCTION: fn_45754
-__declspec(noinline) UICheckAttendanceWnd::~UICheckAttendanceWnd() {
+UICheckAttendanceWnd::~UICheckAttendanceWnd() {
 }
 
 // OFFSET: 0x007DCBD0
@@ -118,7 +118,7 @@ UICheckAttendanceWnd_Banner::UICheckAttendanceWnd_Banner()
 
 // OFFSET: 0x007DCA00
 // FUNCTION: fn_45755
-__declspec(noinline) UICheckAttendanceWnd_Banner::~UICheckAttendanceWnd_Banner() {
+UICheckAttendanceWnd_Banner::~UICheckAttendanceWnd_Banner() {
 }
 
 namespace {

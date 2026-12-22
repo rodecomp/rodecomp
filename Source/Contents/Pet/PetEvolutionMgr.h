@@ -31,7 +31,7 @@ public:
   CPetEvolutionMgr();
   // OFFSET: 0x006729D0
   // FUNCTION: fn_46424
-  __declspec(noinline) virtual ~CPetEvolutionMgr() {
+  virtual ~CPetEvolutionMgr() {
     this->m_recipes.clear();
     this->m_notes.clear();
     this->m_autoFeeding.clear();

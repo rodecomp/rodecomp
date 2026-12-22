@@ -772,5 +772,5 @@ UISeekPartyListWnd::UISeekPartyListWnd()
 
 // OFFSET: 0x00914620
 // FUNCTION: fn_45683
-__declspec(noinline) UISeekPartyListWnd::~UISeekPartyListWnd() {
+UISeekPartyListWnd::~UISeekPartyListWnd() {
 }

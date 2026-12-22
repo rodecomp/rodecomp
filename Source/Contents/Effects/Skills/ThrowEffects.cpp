@@ -25,7 +25,7 @@ CThrowItemEffect::CThrowItemEffect()
 
 // OFFSET: 0x00B7CBE0
 // FUNCTION: fn_46327
-__declspec(noinline) CThrowItemEffect::~CThrowItemEffect() {
+CThrowItemEffect::~CThrowItemEffect() {
 }
 
 // OFFSET: 0x00B7CCC0

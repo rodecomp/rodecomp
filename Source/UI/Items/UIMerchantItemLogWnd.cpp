@@ -44,7 +44,7 @@ UIMerchantItemLogWnd::lcData::~lcData() = default;
 
 // OFFSET: 0x0099E260
 // FUNCTION: fn_45768
-__declspec(noinline) UIMerchantItemLogWnd::~UIMerchantItemLogWnd() {
+UIMerchantItemLogWnd::~UIMerchantItemLogWnd() {
   this->items.clear();
 }
 

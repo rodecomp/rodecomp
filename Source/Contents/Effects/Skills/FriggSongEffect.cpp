@@ -26,7 +26,7 @@ CFriggSongEffect::CFriggSongEffect() : CEffect(EF_WM_FRIGG_SONG) {
 
 // OFFSET: 0x00701C60
 // FUNCTION: fn_46106
-__declspec(noinline) CFriggSongEffect::~CFriggSongEffect() {
+CFriggSongEffect::~CFriggSongEffect() {
 }
 
 // OFFSET: 0x00701D40

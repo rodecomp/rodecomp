@@ -1445,7 +1445,7 @@ UIAccBitmapButton::~UIAccBitmapButton() = default;
 
 // OFFSET: 0x00823AA0
 // FUNCTION: fn_10297
-__declspec(noinline) UIShowInfoWnd::~UIShowInfoWnd() {
+UIShowInfoWnd::~UIShowInfoWnd() {
 }
 
 // OFFSET: 0x00823180

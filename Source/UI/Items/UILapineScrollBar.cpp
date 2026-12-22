@@ -382,7 +382,7 @@ UILapineScrollBar::UILapineScrollBar() : UIScrollBar() {
 
 // OFFSET: 0x005FF370
 // FUNCTION: fn_04143
-__declspec(noinline) UIIngredientInfoWnd::~UIIngredientInfoWnd() = default;
+UIIngredientInfoWnd::~UIIngredientInfoWnd() = default;
 
 struct LapineCombineClosePacket {
   /* 0000 */ short id;

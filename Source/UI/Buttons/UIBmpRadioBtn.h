@@ -69,7 +69,7 @@ public:
   // INLINED
   UIBmpRadioBtn2() : UIBmpRadioBtn() {
   }
-  __declspec(noinline) ~UIBmpRadioBtn2() override;
+  ~UIBmpRadioBtn2() override;
   void Invalidate() override;
   void OnMouseEnter() override;
   void OnMouseLeave() override;

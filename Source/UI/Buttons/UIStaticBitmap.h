@@ -8,7 +8,7 @@
 class UIStaticBitmap : public UIWindow {
 public:
   UIStaticBitmap();
-  __declspec(noinline) ~UIStaticBitmap() override;
+  ~UIStaticBitmap() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;

@@ -17,7 +17,7 @@ UITagButton::UITagButton() : UITextButton(), item(), m_strings() {
 
 // OFFSET: 0x009B5370
 // FUNCTION: fn_45780
-__declspec(noinline) UITagButton::~UITagButton() = default;
+UITagButton::~UITagButton() = default;
 
 // OFFSET: 0x009B54A0
 // FUNCTION: fn_13844

@@ -98,7 +98,7 @@ UIItemTagOnMail::~UIItemTagOnMail() {
 
 // OFFSET: 0x00870F70
 // FUNCTION: fn_49334
-__declspec(noinline) UIItemTagOnMegaPhone::~UIItemTagOnMegaPhone() {
+UIItemTagOnMegaPhone::~UIItemTagOnMegaPhone() {
   this->ClearTags();
 }
 

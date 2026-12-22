@@ -17,7 +17,7 @@ CGuildMgr::CGuildMgr() : m_reqBundle(nullptr), m_maxEmblemSize(0xC800) {
 
 // OFFSET: 0x0065DBC0
 // FUNCTION: fn_46446
-__declspec(noinline) CGuildMgr::~CGuildMgr() {
+CGuildMgr::~CGuildMgr() {
   this->ReleaseEmblemRequestBundle();
 }
 

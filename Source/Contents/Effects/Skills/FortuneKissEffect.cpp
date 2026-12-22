@@ -15,7 +15,7 @@ CFortuneKiss::CFortuneKiss() : CEffect(EF_BOTTOM_FORTUNEKISS), angle(0), particl
 
 // OFFSET: 0x00701440
 // FUNCTION: fn_46184
-__declspec(noinline) CFortuneKiss::~CFortuneKiss() {
+CFortuneKiss::~CFortuneKiss() {
 }
 
 // OFFSET: 0x00701520

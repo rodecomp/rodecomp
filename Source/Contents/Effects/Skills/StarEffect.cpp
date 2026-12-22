@@ -35,7 +35,7 @@ CStarEffect::CStarEffect() : CEffect(EF_CLOUD9), unknown_00FC(0) {
 
 // OFFSET: 0x00B79D20
 // FUNCTION: fn_46026
-__declspec(noinline) CStarEffect::~CStarEffect() {
+CStarEffect::~CStarEffect() {
 }
 
 // OFFSET: 0x00B79ED0

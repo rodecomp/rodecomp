@@ -74,7 +74,7 @@ CTalismanMarkEffect::CTalismanMarkEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x0072DEF0
 // FUNCTION: fn_46033
-__declspec(noinline) CTalismanMarkEffect::~CTalismanMarkEffect() {
+CTalismanMarkEffect::~CTalismanMarkEffect() {
 }
 
 // OFFSET: 0x0072DFD0

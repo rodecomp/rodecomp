@@ -28,7 +28,7 @@ CSoulUnityEffect::CSoulUnityEffect() : CEffect(EF_SOUL_UNITY) {
 
 // OFFSET: 0x0072B0E0
 // FUNCTION: fn_07466
-__declspec(noinline) CSoulUnityEffect::~CSoulUnityEffect() {
+CSoulUnityEffect::~CSoulUnityEffect() {
 }
 
 // OFFSET: 0x0072B230

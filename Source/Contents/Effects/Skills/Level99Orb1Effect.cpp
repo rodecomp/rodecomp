@@ -39,7 +39,7 @@ CLevel99Orb1Effect::CLevel99Orb1Effect() : CEffect(EF_LEVEL99_ORB1) {
 
 // OFFSET: 0x00B6B2B0
 // FUNCTION: fn_46229
-__declspec(noinline) CLevel99Orb1Effect::~CLevel99Orb1Effect() {
+CLevel99Orb1Effect::~CLevel99Orb1Effect() {
 }
 
 // OFFSET: 0x00B6B390

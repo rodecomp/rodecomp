@@ -120,7 +120,7 @@ class UIBarGraphPlayerAP : public UIBarGraphPlayer {
 public:
   explicit UIBarGraphPlayerAP() : UIBarGraphPlayer() {
   }
-  __declspec(noinline) ~UIBarGraphPlayerAP() override;
+  ~UIBarGraphPlayerAP() override;
 
   void Paint() override;
 };

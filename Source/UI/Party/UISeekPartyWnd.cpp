@@ -31,7 +31,7 @@ UISeekPartyWnd::UISeekPartyWnd() : UIFrameWnd(0) {
 
 // OFFSET: 0x00914770
 // FUNCTION: fn_45687
-__declspec(noinline) UISeekPartyWnd::~UISeekPartyWnd() {
+UISeekPartyWnd::~UISeekPartyWnd() {
 }
 
 // OFFSET: 0x009281A0

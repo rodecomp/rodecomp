@@ -69,7 +69,7 @@ CHealSp::CHealSp() : CEffect(EF_HEALSP) {
 
 // OFFSET: 0x00B45200
 // FUNCTION: fn_18896
-__declspec(noinline) CHealSp::~CHealSp() {
+CHealSp::~CHealSp() {
 }
 
 // OFFSET: 0x00B45370

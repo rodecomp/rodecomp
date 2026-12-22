@@ -19,7 +19,7 @@ CMultiTexParticle::CMultiTexParticle(vector3d position, int flags) : CParticle(p
 
 // OFFSET: 0x00707E80
 // FUNCTION: fn_46098
-__declspec(noinline) CMultiTexParticle::~CMultiTexParticle() {
+CMultiTexParticle::~CMultiTexParticle() {
 }
 
 // OFFSET: 0x00707F60
@@ -135,7 +135,7 @@ CNyanggrassEffect::CNyanggrassEffect() : CEffect(EF_NONE), gridSize(0) {
 
 // OFFSET: 0x007082F0
 // FUNCTION: fn_46099
-__declspec(noinline) CNyanggrassEffect::~CNyanggrassEffect() {
+CNyanggrassEffect::~CNyanggrassEffect() {
 }
 
 // OFFSET: 0x007083D0

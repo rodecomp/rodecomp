@@ -54,7 +54,7 @@ CAMachineEffect::CAMachineEffect() : CEffect(EF_NONE), state(A_MACHINE_ATTACK_WA
 
 // OFFSET: 0x006F6770
 // FUNCTION: fn_46157
-__declspec(noinline) CAMachineEffect::~CAMachineEffect() {
+CAMachineEffect::~CAMachineEffect() {
 }
 
 // OFFSET: 0x006F6A00

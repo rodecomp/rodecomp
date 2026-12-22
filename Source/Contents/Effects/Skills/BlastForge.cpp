@@ -49,7 +49,7 @@ CBlastForge::CBlastForge() : CEffect(EF_NONE), openToggle(0), startTime(timeGetT
 
 // OFFSET: 0x006F7400
 // FUNCTION: fn_46145
-__declspec(noinline) CBlastForge::~CBlastForge() {
+CBlastForge::~CBlastForge() {
 }
 
 // OFFSET: 0x006F74C0

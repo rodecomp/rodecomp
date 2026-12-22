@@ -176,7 +176,7 @@ public:
 
 class CUIEditCtrl : public UIEditCtrl3 {
 public:
-  __declspec(noinline) ~CUIEditCtrl() override;
+  ~CUIEditCtrl() override;
   void Paint() override;
   void Invalidate() override;
   void DrawBlinkingCaret(const std::uint32_t& color) override;
@@ -215,7 +215,7 @@ public:
 class UIChatEditCtrl : public UIEditCtrl {
 public:
   UIChatEditCtrl();
-  __declspec(noinline) ~UIChatEditCtrl() override;
+  ~UIChatEditCtrl() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;

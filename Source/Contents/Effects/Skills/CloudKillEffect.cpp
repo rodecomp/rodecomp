@@ -38,7 +38,7 @@ CCloudKillEffect::CCloudKillEffect() : CEffect(EF_CLOUD_KILL) {
 
 // OFFSET: 0x006FC600
 // FUNCTION: fn_06924
-__declspec(noinline) CCloudKillEffect::~CCloudKillEffect() {
+CCloudKillEffect::~CCloudKillEffect() {
 }
 
 // OFFSET: 0x006FC7D0

@@ -21,7 +21,7 @@ CSoulCollectEffect::CSoulCollectEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x0072A2A0
 // FUNCTION: fn_07456
-__declspec(noinline) CSoulCollectEffect::~CSoulCollectEffect() {
+CSoulCollectEffect::~CSoulCollectEffect() {
 }
 
 // OFFSET: 0x0072A580

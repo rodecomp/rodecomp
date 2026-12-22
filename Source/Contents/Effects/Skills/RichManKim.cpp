@@ -15,7 +15,7 @@ CRichManKim::CRichManKim() : CEffect(EF_BOTTOM_RICHMANKIM), angleIndex(0) {
 
 // OFFSET: 0x0070B080
 // FUNCTION: fn_46177
-__declspec(noinline) CRichManKim::~CRichManKim() {
+CRichManKim::~CRichManKim() {
 }
 
 // OFFSET: 0x0070B160

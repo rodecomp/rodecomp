@@ -17,7 +17,7 @@ CClimaxEffect::CClimaxEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x007068B0
 // FUNCTION: fn_46251
-__declspec(noinline) CClimaxEffect::~CClimaxEffect() {
+CClimaxEffect::~CClimaxEffect() {
 }
 
 // OFFSET: 0x00706AD0

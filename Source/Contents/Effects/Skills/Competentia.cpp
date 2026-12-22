@@ -45,7 +45,7 @@ CCompetentia::CCompetentia() : CEffect(EF_COMPETENTIA_EFFECT) {
 
 // OFFSET: 0x007089B0
 // FUNCTION: fn_46134
-__declspec(noinline) CCompetentia::~CCompetentia() {
+CCompetentia::~CCompetentia() {
 }
 
 // OFFSET: 0x00708A90

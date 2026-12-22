@@ -60,7 +60,7 @@ UIRegisterPartyWnd::UIRegisterPartyWnd()
 
 // OFFSET: 0x007BB420
 // FUNCTION: fn_45802
-__declspec(noinline) UIRegisterPartyWnd::~UIRegisterPartyWnd() = default;
+UIRegisterPartyWnd::~UIRegisterPartyWnd() = default;
 
 // OFFSET: 0x007C2440
 // FUNCTION: fn_09326
@@ -352,7 +352,7 @@ UIApplyForPartyWnd::UIApplyForPartyWnd()
 
 // OFFSET: 0x007BB280
 // FUNCTION: fn_45801
-__declspec(noinline) UIApplyForPartyWnd::~UIApplyForPartyWnd() = default;
+UIApplyForPartyWnd::~UIApplyForPartyWnd() = default;
 
 // OFFSET: 0x007C2400
 // FUNCTION: fn_09325
@@ -541,7 +541,7 @@ UIAdvenPartyBoardWnd::UIAdvenPartyBoardWnd()
 
 // OFFSET: 0x007BB220
 // FUNCTION: fn_45800
-__declspec(noinline) UIAdvenPartyBoardWnd::~UIAdvenPartyBoardWnd() = default;
+UIAdvenPartyBoardWnd::~UIAdvenPartyBoardWnd() = default;
 
 // OFFSET: 0x007C23C0
 // FUNCTION: fn_09324

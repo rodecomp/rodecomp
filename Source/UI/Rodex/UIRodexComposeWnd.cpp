@@ -275,7 +275,7 @@ UIRodexComposeWnd::UIRodexComposeWnd()
 
 // OFFSET: 0x007FEFE0
 // FUNCTION: fn_45808
-__declspec(noinline) UIRodexComposeWnd::~UIRodexComposeWnd() {
+UIRodexComposeWnd::~UIRodexComposeWnd() {
   if (this->m_tagCtrl) {
     this->m_tagCtrl->ClearTags();
     delete this->m_tagCtrl;

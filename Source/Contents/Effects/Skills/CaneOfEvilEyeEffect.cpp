@@ -33,7 +33,7 @@ CCaneOfEvilEyeEffect::CCaneOfEvilEyeEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x006F8800
 // FUNCTION: fn_46161
-__declspec(noinline) CCaneOfEvilEyeEffect::~CCaneOfEvilEyeEffect() {
+CCaneOfEvilEyeEffect::~CCaneOfEvilEyeEffect() {
 }
 
 // OFFSET: 0x006F8900

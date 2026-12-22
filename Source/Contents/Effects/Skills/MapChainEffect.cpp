@@ -18,7 +18,7 @@ CMapChainEffect::CMapChainEffect()
 
 // OFFSET: 0x00B4AAB0
 // FUNCTION: fn_45980
-__declspec(noinline) CMapChainEffect::~CMapChainEffect() {
+CMapChainEffect::~CMapChainEffect() {
 }
 
 // OFFSET: 0x00B4AB90

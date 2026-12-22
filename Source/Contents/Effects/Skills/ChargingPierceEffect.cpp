@@ -49,7 +49,7 @@ CChargingPierceNewEffect::CChargingPierceNewEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x007032D0
 // FUNCTION: fn_07019
-__declspec(noinline) CChargingPierceNewEffect::~CChargingPierceNewEffect() {
+CChargingPierceNewEffect::~CChargingPierceNewEffect() {
 }
 
 // OFFSET: 0x00703490

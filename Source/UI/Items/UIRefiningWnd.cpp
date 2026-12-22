@@ -90,7 +90,7 @@ UIRefiningWnd::UIRefiningWnd()
 
 // OFFSET: 0x007F4D20
 // FUNCTION: fn_46430
-__declspec(noinline) UIRefiningWnd::~UIRefiningWnd() = default;
+UIRefiningWnd::~UIRefiningWnd() = default;
 
 // OFFSET: 0x007F4A70
 // FUNCTION: fn_09891

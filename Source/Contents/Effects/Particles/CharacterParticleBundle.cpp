@@ -94,7 +94,7 @@ CharacterParticleBundle::CharacterParticleBundle() : CEffect(EF_NONE), startTime
 
 // OFFSET: 0x005A31F0
 // FUNCTION: fn_03126
-__declspec(noinline) CharacterParticleBundle::~CharacterParticleBundle() {
+CharacterParticleBundle::~CharacterParticleBundle() {
 }
 
 // OFFSET: 0x005A3360

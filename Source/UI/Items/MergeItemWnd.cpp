@@ -86,7 +86,7 @@ void CMergeItemWnd::SelectSameItems(int id) {
 
 // OFFSET: 0x007DEEA0
 // FUNCTION: fn_46370
-__declspec(noinline) CMergeItemWnd::~CMergeItemWnd() {
+CMergeItemWnd::~CMergeItemWnd() {
 }
 
 

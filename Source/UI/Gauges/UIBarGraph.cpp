@@ -53,7 +53,7 @@ TableBox::~TableBox() = default;
 
 // OFFSET: 0x0086FF40
 // FUNCTION: fn_45785
-__declspec(noinline) UIBarGraph2::~UIBarGraph2() = default;
+UIBarGraph2::~UIBarGraph2() = default;
 
 // OFFSET: 0x0086FFA0
 // FUNCTION: fn_11097
@@ -61,11 +61,11 @@ __declspec(noinline) UIBarGraph3::~UIBarGraph3() = default;
 
 // OFFSET: 0x008A4CC0
 // FUNCTION: fn_45788
-__declspec(noinline) UIBarGraph4::~UIBarGraph4() = default;
+UIBarGraph4::~UIBarGraph4() = default;
 
 // OFFSET: 0x00870040
 // FUNCTION: fn_45787
-__declspec(noinline) UIBarGraphHomun::~UIBarGraphHomun() = default;
+UIBarGraphHomun::~UIBarGraphHomun() = default;
 
 // OFFSET: 0x008700F0
 // FUNCTION: fn_11098

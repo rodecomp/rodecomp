@@ -66,12 +66,12 @@ UILapineUpgradeBox_IngredientInfoWnd::UILapineUpgradeBox_IngredientInfoWnd()
 
 // OFFSET: 0x00603220
 // FUNCTION: fn_49339
-__declspec(noinline) UILapineUpgradeBox_IngredientInfoWnd::~UILapineUpgradeBox_IngredientInfoWnd() {
+UILapineUpgradeBox_IngredientInfoWnd::~UILapineUpgradeBox_IngredientInfoWnd() {
 }
 
 // OFFSET: 0x006030E0
 // FUNCTION: fn_46399
-__declspec(noinline) UILapineUpgradeBoxWnd::~UILapineUpgradeBoxWnd() {
+UILapineUpgradeBoxWnd::~UILapineUpgradeBoxWnd() {
   this->item = ITEM_INFO();
 
   LapineUpgradeClosePacket packet;

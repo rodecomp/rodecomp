@@ -21,7 +21,7 @@ CFlowerCastingEffect::CFlowerCastingEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B66790
 // FUNCTION: fn_46002
-__declspec(noinline) CFlowerCastingEffect::~CFlowerCastingEffect() {
+CFlowerCastingEffect::~CFlowerCastingEffect() {
 }
 
 // OFFSET: 0x00B66870

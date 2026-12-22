@@ -19,7 +19,7 @@ CRotateItemEffect::CRotateItemEffect() : CEffect(EF_NONE), alpha(0), angle(0) {
 
 // OFFSET: 0x00B738D0
 // FUNCTION: fn_46069
-__declspec(noinline) CRotateItemEffect::~CRotateItemEffect() {
+CRotateItemEffect::~CRotateItemEffect() {
 }
 
 // OFFSET: 0x00B739B0

@@ -15,7 +15,7 @@ CEvilLandEffect::CEvilLandEffect() : CEffect(EF_EVILLAND), particles() {
 
 // OFFSET: 0x006FE410
 // FUNCTION: fn_46238
-__declspec(noinline) CEvilLandEffect::~CEvilLandEffect() {
+CEvilLandEffect::~CEvilLandEffect() {
 }
 
 // OFFSET: 0x006FE4F0
