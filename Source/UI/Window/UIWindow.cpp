@@ -1248,6 +1248,22 @@ void UIWindow::DrawVerticalText(int x, int y, const char* text, unsigned bytes, 
   }
 }
 
+// OFFSET: 0x00A84700
+// FUNCTION: fn_51404
+void UIWindow::DrawTextWithBackground(int x, int y, const char* text, int bytes, int family, int height, std::uint32_t color, std::uint32_t background) {
+  if (bytes == 0) {
+    bytes = static_cast<int>(std::strlen(text));
+  }
+
+  TextContext context(*this->geometry.surface);
+  context.SetFont(family, height, 0, 0);
+  context.SetColor(color);
+  context.SetBackgroundColor(background);
+  context.SetBackgroundMode(OPAQUE);
+  context.Draw(x, y, text, bytes);
+  context.SetBackgroundMode(TRANSPARENT);
+}
+
 // OFFSET: 0x00A847C0
 // FUNCTION: fn_17012
 void UIWindow::DrawCenteredText(int x, int y, const char* text, int width, int family, int height, std::uint32_t color, unsigned char bold) {

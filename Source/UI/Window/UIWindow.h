@@ -173,6 +173,7 @@ public:
     unsigned char italic
   );
   void DrawVerticalText(int x, int y, const char* text, unsigned bytes, int family, int height, std::uint32_t color, unsigned char bold);
+  void DrawTextWithBackground(int x, int y, const char* text, int bytes, int family, int height, std::uint32_t color, std::uint32_t background);
   void DrawCenteredText(int x, int y, const char* text, int width, int family, int height, std::uint32_t color, unsigned char bold);
   void DrawColoredText(int x, int y, const char* text, unsigned bytes, std::uint32_t& color, int family, int height, bool shadow);
   void DrawRightColoredText(int right, int y, const char* text, unsigned bytes, std::uint32_t& color, int family, int height);
