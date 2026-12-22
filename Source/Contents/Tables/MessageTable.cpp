@@ -4996,18 +4996,19 @@ int FindMessageId(const char* name) {
     return 4698;
   }
 
-  int id = 0;
-  while (true) {
+  return FindMessageName(name);
+}
+
+// OFFSET: 0x00B003D0
+// FUNCTION: fn_52144
+int FindMessageName(const char* name) {
+  for (int id = 0; id < 4699; ++id) {
     if (messageNames[id] && std::strcmp(messageNames[id], name) == 0) {
-      break;
-    }
-    if (++id >= 4699) {
-      id = 4698;
-      break;
+      return id;
     }
   }
 
-  return id;
+  return 4698;
 }
 
 // OFFSET: 0x00B00890
