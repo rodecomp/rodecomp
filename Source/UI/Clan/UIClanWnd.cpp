@@ -21,6 +21,10 @@
 #include <cstring>
 #include <windows.h>
 
+// OFFSET: 0x0084CCD0
+// FUNCTION: fn_51240
+UIClanInfoManageWnd::~UIClanInfoManageWnd() = default;
+
 // OFFSET: 0x0084CBD0
 // FUNCTION: fn_10625
 UIClanInfoManageWnd::UIClanInfoManageWnd() : UIClanWnd(), m_emblem(nullptr) {}

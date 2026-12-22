@@ -29,6 +29,7 @@ protected:
 class UIClanInfoManageWnd : public UIClanWnd {
 public:
   UIClanInfoManageWnd();
+  ~UIClanInfoManageWnd() override;
   void CreateTitle();
   void OnCreate(int width, int height) override;
   void OnLBtnDown(int x, int y) override;
