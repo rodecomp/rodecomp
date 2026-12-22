@@ -48,6 +48,7 @@ std::string SkillTooltip(bool percent, const char* hotkey, const char* name, int
 std::string SkillTooltipPercent(const char* hotkey, const char* name, int level, int sp, int ap);
 std::string SkillTooltipFlat(const char* hotkey, const char* name, int level, int sp, int ap);
 std::string SkillTooltip(const char* hotkey, const char* name, int level, int sp, int ap, bool percent);
+std::string SkillUseText(bool percent, const char* name, int level, int sp);
 bool SkillUsesPercentSp(int id);
 
 #if defined(_WIN32) && !defined(_WIN64)

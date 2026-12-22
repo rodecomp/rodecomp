@@ -60,6 +60,16 @@ std::string SkillTooltipFlat(const char* hotkey, const char* name, int level, in
   return FormatOwnedString("%s %s Use Lv %d (Sp : %d)", hotkey, name, level, sp);
 }
 
+// OFFSET: 0x008225E0
+// FUNCTION: fn_51983
+std::string SkillUseText(bool percent, const char* name, int level, int sp) {
+  if (percent) {
+    return FormatOwnedString("%s Use Lv %d (Sp : %d%%)", name, level, sp);
+  }
+
+  return FormatOwnedString("%s Use Lv %d (Sp : %d)", name, level, sp);
+}
+
 // OFFSET: 0x00822660
 // FUNCTION: fn_10280
 std::string SkillUseTextPercent(const char* name, int level, int sp, int ap) {
