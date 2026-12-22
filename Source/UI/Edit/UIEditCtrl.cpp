@@ -571,40 +571,6 @@ void UIEditCtrl3::DrawBlinkingCaret(const std::uint32_t& color) {
   this->DrawTextAt(1, 0, "|", 0, 0, 12, color, 0, 0);
 }
 
-// OFFSET: 0x00856F10
-// FUNCTION: fn_10757
-void UIEditCtrl3::PlaceTags(const int& x, const int& y, const int& firstLine, const int& endLine, const int& line, const int&) {
-  for (auto it = this->entries.begin(); it != this->entries.end(); ++it) {
-    for (unsigned index = 0; index < it->size(); ++index) {
-      UIItemTagButton* tag = (*it)[index];
-
-      if (tag->line < firstLine || tag->line > endLine - 1) {
-        tag->Move(-100, -100);
-      } else if (line == tag->line) {
-        tag->Move(x - 1 + tag->column, y);
-      }
-    }
-  }
-}
-
-// OFFSET: 0x00856FB0
-// FUNCTION: fn_10758
-void UIEditCtrl::DrawSelectionAt(int x, int y, int width) {
-  if (x < 3) {
-    width += x - 3;
-  }
-  const int right = this->geometry.width;
-  if (x < 3) {
-    x = 3;
-  }
-
-  if (x < right && width > 0) {
-    unsigned red, green, blue;
-    g_skinInfo.PaletteChannels(6, 2, red, green, blue);
-    this->FillRegion(x, y, x + width > right ? right - x : width, 14, RGB(red, green, blue));
-  }
-}
-
 // OFFSET: 0x00857040
 // FUNCTION: fn_10759
 void UIEditCtrl::DrawSelection(int x, int width) {

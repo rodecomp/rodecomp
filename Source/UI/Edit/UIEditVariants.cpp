@@ -448,17 +448,20 @@ static const char caret_pipe[] = "|";
 void UIEditCtrl3::PaintText() {
   int x = 3;
   if (this->invalidatesParent == 0 && this->firstVisible != 0) {
-    x = 3 - this->TextWidth(this->text.c_str(), this->firstVisible, 0, 12, 0, 0);
+    const int hidden = this->MeasureText(this->text, this->firstVisible);
+    x -= hidden;
   }
 
-  std::string display = "";
+  std::string display;
   std::uint32_t color = this->textColor;
-  if (g_windowMgr.GetHoverWindow() == this) {
+  UIWindow* hover = g_windowMgr.GetHoverWindow();
+  if (hover == this) {
     this->Synchronize();
   }
 
   const char* prefix = g_serverLanguage->Prefix(false);
-  display = prefix + this->text;
+  const std::string& text = this->text;
+  display = prefix + text;
 
   int width = this->geometry.width - 6;
   if (this->scrollEnabled != 0) {
@@ -484,10 +487,11 @@ void UIEditCtrl3::PaintText() {
     return;
   }
 
-  int offset = 0;
-  const int rows = this->geometry.height / this->lineHeight;
+  const int& lineHeight = this->lineHeight;
+  const int rows = this->geometry.height / lineHeight;
   const int first = this->firstVisibleLine;
   const int last = std::min<std::size_t>(rows + first, this->wrappedLines.size());
+  int offset = 0;
 
   for (int line = 0; line < first; ++line) {
     offset += static_cast<int>(std::strlen(this->wrappedLines[line].c_str()));
@@ -509,13 +513,13 @@ void UIEditCtrl3::PaintText() {
           begin = 0;
         }
 
-        startX = begin != 0 ? this->TextWidth(this->wrappedLines[line].c_str(), begin, 0, 12, 0, 0) : 0;
+        startX = begin != 0 ? this->MeasureText(this->wrappedLines[line], begin) : 0;
 
         int length = static_cast<int>(std::strlen(this->wrappedLines[line].c_str()));
         if (this->lineBreaks[line]) {
           length -= 2;
         }
-        endX = this->TextWidth(this->wrappedLines[line].c_str(), length, 0, 12, 0, 0);
+        endX = this->MeasureText(this->wrappedLines[line], length);
       }
 
       if (selectionEnd <= offset) {
@@ -527,22 +531,10 @@ void UIEditCtrl3::PaintText() {
         if (std::strlen(this->wrappedLines[line].c_str()) == end && this->lineBreaks[line]) {
           end -= 2;
         }
-        endX = end != 0 ? this->TextWidth(this->wrappedLines[line].c_str(), end, 0, 12, 0, 0) : 0;
+        endX = end != 0 ? this->MeasureText(this->wrappedLines[line], end) : 0;
       }
 
-      int span = endX - startX;
-      int left = x + startX;
-      if (left < 3) {
-        span += left - 3;
-        left = 3;
-      }
-
-      const int windowWidth = this->geometry.width;
-      if (left < windowWidth && span > 0) {
-        unsigned red, green, blue;
-        g_skinInfo.PaletteChannels(6, 2, red, green, blue);
-        this->FillRegion(left, y, left + span > windowWidth ? windowWidth - left : span, 14, RGB(red, green, blue));
-      }
+      this->DrawSelectionAt(x + startX, y, endX - startX);
     }
 
     int tagOffset = 0;
@@ -568,17 +560,7 @@ void UIEditCtrl3::PaintText() {
 
     this->DrawTextAt(x, tagOffset + y, buffer, 0, 0, 12, color, 0, 0);
 
-    for (auto entry = this->entries.cbegin(); entry != this->entries.cend(); ++entry) {
-      for (std::size_t index = 0; index < entry->size(); ++index) {
-        UIItemTagButton* button = (*entry)[index];
-        const int buttonLine = button->line;
-        if (buttonLine < first || buttonLine > last - 1) {
-          button->Move(-100, -100);
-        } else if (line == buttonLine) {
-          button->Move(button->column + x - 1, y);
-        }
-      }
-    }
+    this->PlaceTags(x, y, first, last, line, this->lineCount);
 
     if (buffer) {
       delete[] buffer;
@@ -627,7 +609,7 @@ void UIEditCtrl3::PaintText() {
       this->previousLineLength = caretColumn;
     }
 
-    int caretX = caretColumn != 0 ? this->TextWidth(this->wrappedLines[this->textY].c_str(), caretColumn, 0, 12, 0, 0) : 0;
+    int caretX = caretColumn != 0 ? this->MeasureText(this->wrappedLines[this->textY], caretColumn) : 0;
 
     int readingColumn = reading - offset;
     if (readingColumn < 0) {
@@ -638,10 +620,9 @@ void UIEditCtrl3::PaintText() {
       readingColumn -= 2;
     }
 
-    const std::string& readingLine = this->wrappedLines[this->textY];
-    const int readingX = readingColumn != 0 ? this->TextWidth(readingLine.c_str(), readingColumn, 0, 12, 0, 0) : 0;
+    const int readingX = readingColumn != 0 ? this->MeasureText(this->wrappedLines[this->textY], readingColumn) : 0;
 
-    if (g_serverLanguage->candidate.size() != 0) {
+    if (!g_serverLanguage->candidate.empty()) {
       int gap = readingX - caretX;
       if (gap < 2) {
         gap = 2;
@@ -656,8 +637,9 @@ void UIEditCtrl3::PaintText() {
       this->caretPixelX = caretX;
     }
 
-    if ((timeGetTime() / 500 & 1) == 0 && (!g_windowMgr.IsHoverOnWindow01C8Button() || g_windowMgr.inputSuggestionsEnabled)) {
-      this->DrawTextAt(x - 2 + caretX, (wrapped - first + this->textY) * this->lineHeight, caret_pipe, 0, 0, 12, color, 0, 0);
+    const DWORD now = timeGetTime();
+    if ((now / 500 & 1) == 0 && (!g_windowMgr.IsHoverOnWindow01C8Button() || g_windowMgr.inputSuggestionsEnabled)) {
+      this->DrawTextAt(x - 2 + caretX, (wrapped - first + this->textY) * lineHeight, caret_pipe, 0, 0, 12, color, 0, 0);
 
       if (this->manualScroll == 0) {
         if (this->movingUp != 0) {
@@ -703,13 +685,13 @@ void UIEditCtrl3::PaintText() {
     this->previousLineText = new char[length + 1];
     std::strcpy(this->previousLineText, this->wrappedLines[this->textY - 1].c_str());
   } else if ((this->wrappedLines.size() == 1 || (this->wrappedLines.size() > 1 && this->textY == 0)) && this->lineBreaks[0]) {
-    const std::size_t length = std::strlen(this->wrappedLines[0].c_str());
+    const std::size_t length = std::strlen(this->wrappedLines.begin()->c_str());
     if (this->previousLineText) {
       delete[] this->previousLineText;
       this->previousLineText = nullptr;
     }
     this->previousLineText = new char[length + 1];
-    std::strcpy(this->previousLineText, this->wrappedLines[0].c_str());
+    std::strcpy(this->previousLineText, this->wrappedLines.begin()->c_str());
   }
 
   if (this->wrappedLines.size() > 1 && static_cast<unsigned>(this->textY) < this->wrappedLines.size() - 1) {
@@ -721,13 +703,13 @@ void UIEditCtrl3::PaintText() {
     this->nextLineText = new char[length + 1];
     std::strcpy(this->nextLineText, this->wrappedLines[this->textY + 1].c_str());
   } else if (this->wrappedLines.size() == 1 && this->lineBreaks[0]) {
-    const std::size_t length = std::strlen(this->wrappedLines[0].c_str());
+    const std::size_t length = std::strlen(this->wrappedLines.begin()->c_str());
     if (this->nextLineText) {
       delete[] this->nextLineText;
       this->nextLineText = nullptr;
     }
     this->nextLineText = new char[length + 1];
-    std::strcpy(this->nextLineText, this->wrappedLines[0].c_str());
+    std::strcpy(this->nextLineText, this->wrappedLines.begin()->c_str());
   }
 
   this->UpdateScrollBar();
@@ -853,6 +835,38 @@ void UIEditCtrl4::PaintText() {
   }
 
   this->UpdateLinks();
+}
+
+// OFFSET: 0x00856F10
+// FUNCTION: fn_10757
+void UIEditCtrl3::PlaceTags(const int& x, const int& y, const int& firstLine, const int& endLine, const int& line, const int&) {
+  for (auto it = this->entries.begin(); it != this->entries.end(); ++it) {
+    for (unsigned index = 0; index < it->size(); ++index) {
+      UIItemTagButton* tag = (*it)[index];
+
+      if (tag->line < firstLine || tag->line > endLine - 1) {
+        tag->Move(-100, -100);
+      } else if (line == tag->line) {
+        tag->Move(x - 1 + tag->column, y);
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00856FB0
+// FUNCTION: fn_10758
+void UIEditCtrl::DrawSelectionAt(int x, int y, int width) {
+  if (x < 3) {
+    width += x - 3;
+    x = 3;
+  }
+  const int right = this->geometry.width;
+
+  if (x < right && width > 0) {
+    unsigned red, green, blue;
+    g_skinInfo.PaletteChannels(6, 2, red, green, blue);
+    this->FillRegion(x, y, x + width > right ? right - x : width, 14, RGB(red, green, blue));
+  }
 }
 
 // OFFSET: 0x00869800
