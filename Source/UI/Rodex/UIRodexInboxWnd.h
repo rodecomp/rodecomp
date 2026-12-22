@@ -52,6 +52,7 @@ struct RodexMailEntryLess {
 class UIRodexInboxWnd : public UIItemWnd {
 public:
   UIRodexInboxWnd();
+  ~UIRodexInboxWnd() override;
   bool NeedsFrameRefresh() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
