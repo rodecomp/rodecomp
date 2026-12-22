@@ -51,33 +51,6 @@ EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::CUIItemEquipmentProperti
 // FUNCTION: fn_15154
 EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::~CUIItemEquipmentPropertiesLine() = default;
 
-template <>
-void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::SelectItem(CUIListItem* item) {
-  if (this->layoutFlag) {
-    return;
-  }
-  for (EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* other : this->items) {
-    if (other != item) {
-      other->SetSelected(0);
-    }
-  }
-  item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
-    return;
-  }
-  EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* selectedItem =
-      dynamic_cast<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine*>(item);
-  if (!selectedItem) {
-    return;
-  }
-  this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-    auto node = this->data.begin();
-    std::advance(node, static_cast<int>(this->selected));
-    this->onSelect(selectedItem, *node);
-  }
-}
-
 // OFFSET: 0x00A08BF0
 // FUNCTION: fn_49489
 template <>

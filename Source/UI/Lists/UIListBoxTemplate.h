@@ -356,7 +356,42 @@ public:
     this->selected = static_cast<unsigned int>(-1);
   }
   bool RebindIndex(int index);
-  void SelectItem(CUIListItem* item);
+  // OFFSET: 0x00A36CF0
+  // FUNCTION: fn_15442
+  // OFFSET: 0x00A36DD0
+  // FUNCTION: fn_15443
+  // OFFSET: 0x00A36EB0
+  // FUNCTION: fn_15444
+  // OFFSET: 0x00A36F90
+  // FUNCTION: fn_15445
+  // OFFSET: 0x00A64160
+  // FUNCTION: fn_16445
+  void SelectItem(CUIListItem* item) {
+    if (this->layoutFlag) {
+      return;
+    }
+    for (T* other : this->items) {
+      if (item != other) {
+        other->SetSelected(0);
+      }
+    }
+    item->SetSelected(1);
+    if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+      return;
+    }
+    T* selectedItem = dynamic_cast<T*>(item);
+    if (!selectedItem) {
+      return;
+    }
+    this->selected = selectedItem->index;
+    if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+      auto node = this->data.begin();
+      for (int count = static_cast<int>(this->selected); count > 0; --count) {
+        ++node;
+      }
+      this->onSelect(selectedItem, *node);
+    }
+  }
   // INLINED
   bool SelectIndex(int index) {
     this->scrollBar->SetPosition(this->rowHeight * index);
@@ -387,30 +422,7 @@ public:
         other->SetHighlighted(other == listItem);
       }
     });
-    item->SetOnPress([this](CUIListItem* listItem) {
-      if (this->layoutFlag) {
-        return;
-      }
-      for (T* other : this->items) {
-        if (listItem != other) {
-          other->SetSelected(0);
-        }
-      }
-      listItem->SetSelected(1);
-      if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-        return;
-      }
-      T* selectedItem = dynamic_cast<T*>(listItem);
-      if (!selectedItem) {
-        return;
-      }
-      this->selected = selectedItem->index;
-      if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-        auto node = this->data.begin();
-        std::advance(node, static_cast<int>(this->selected));
-        this->onSelect(selectedItem, *node);
-      }
-    });
+    item->SetOnPress([this](CUIListItem* listItem) { this->SelectItem(listItem); });
     this->AddChild(item);
     return item;
   }

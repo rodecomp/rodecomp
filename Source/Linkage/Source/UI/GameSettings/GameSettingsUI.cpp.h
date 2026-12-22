@@ -70,6 +70,10 @@ inline std::function<void __cdecl(GameSettingsUI::CUIOptionItem *,TALKTYPE const
   return *this;
 }
 
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectItem(CUIListItem*);
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectItem(CUIListItem*);
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectItem(CUIListItem*);
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectItem(CUIListItem*);
 template __declspec(noinline) std::list<RenderAdapter>::~list() noexcept;
 template __declspec(noinline) std::list<DisplayMode>::~list() noexcept;
 template __declspec(noinline) std::list<RenderBackend>::~list() noexcept;

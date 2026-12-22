@@ -172,40 +172,6 @@ void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::OnScroll(int posit
   }
 }
 
-// OFFSET: 0x00A64160
-// FUNCTION: fn_16445
-template <>
-__declspec(noinline) void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectItem(CUIListItem* item) {
-  if (this->layoutFlag) {
-    return;
-  }
-  for (RenewQuestUI::CUIQuestItem* other : this->items) {
-    if (item != other) {
-      other->SetSelected(0);
-    }
-  }
-  item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
-    return;
-  }
-  RenewQuestUI::CUIQuestItem* selectedItem = dynamic_cast<RenewQuestUI::CUIQuestItem*>(item);
-  if (!selectedItem) {
-    return;
-  }
-  this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-    auto node = this->data.begin();
-    int count = static_cast<int>(this->selected);
-    if (count > 0) {
-      do {
-        ++node;
-        --count;
-      } while (count > 0);
-    }
-    this->onSelect(selectedItem, *node);
-  }
-}
-
 class CQuestItemSelector {
 public:
   void SetHighlighted(CUIListItem* const& item);
