@@ -238,15 +238,15 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
             quad.angle = static_cast<float>(cell.rotation) + this->state.roll;
             this->DrawQuad(quad, sprite->palette, 0x101, 0.0f, 0.0f, 0);
 
-            const float baseX = slot.vecBPre.x;
+            const vector3d* previous[1] = {&slot.vecBPre};
             const float glowTop = top - 2.0f;
             quad.top = slot.vecBPre.y + glowTop;
             const float glowBottom = bottom + 2.0f;
             quad.bottom = slot.vecBPre.y + glowBottom;
             const float glowLeft = left - 2.0f;
-            quad.left = glowLeft + baseX;
+            quad.left = previous[0]->x + glowLeft;
             const float glowRight = right + 2.0f;
-            quad.right = glowRight + baseX;
+            quad.right = previous[0]->x + glowRight;
             quad.bottomRhw = 1.0f / ((bottom - screenY) * g_tangent + depth) + 0.0002f;
             quad.topRhw = 1.0f / ((top - screenY) * g_tangent + depth) + 0.0002f;
             quad.image = image;
