@@ -87,6 +87,10 @@ UICntWnd::~UICntWnd() = default;
 // FUNCTION: fn_11678
 UIFrameWnd::~UIFrameWnd() = default;
 
+// OFFSET: 0x008A5430
+// FUNCTION: fn_51351
+UINoticeWnd::~UINoticeWnd() = default;
+
 // OFFSET: 0x008A4F10
 // FUNCTION: fn_49332
 // OFFSET: 0x008A6180

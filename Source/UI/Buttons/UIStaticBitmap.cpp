@@ -1,3 +1,4 @@
+#include "UI/Buttons/UISlotBitmap.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Render/DeviceContext/DeviceContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
@@ -23,6 +24,10 @@ UIStaticBitmap::UIStaticBitmap() : UIWindow(0) {
 // OFFSET: 0x00851D20
 // FUNCTION: fn_45645
 UIStaticBitmap::~UIStaticBitmap() = default;
+
+// OFFSET: 0x00851B90
+// FUNCTION: fn_51348
+UISlotBitmap::~UISlotBitmap() = default;
 
 // OFFSET: 0x00865740
 // FUNCTION: fn_10930

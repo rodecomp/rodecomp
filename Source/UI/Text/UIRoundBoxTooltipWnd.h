@@ -25,6 +25,11 @@ public:
 
 class UIRoundBoxTooltipWnd : public UIFrameWnd {
 public:
+  // OFFSET: 0x0099A0C0
+  // FUNCTION: fn_51342
+  ~UIRoundBoxTooltipWnd() override {
+  }
+
   UIRoundBoxTooltipWnd();
   void OnCreate(int width, int height) override;
   void Paint() override;

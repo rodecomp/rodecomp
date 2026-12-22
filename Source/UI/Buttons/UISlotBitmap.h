@@ -7,6 +7,7 @@ class UIBitmapButton;
 
 class UISlotBitmap : public UIStaticBitmap {
 public:
+  ~UISlotBitmap() override;
   UISlotBitmap(int slot);
   UISlotBitmap(int slot, unsigned char flag);
   void OnCreate(int width, int height) override;

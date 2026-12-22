@@ -7,6 +7,7 @@ class UIScrollBar;
 
 class UINoticeWnd : public UIFrameWnd {
 public:
+  ~UINoticeWnd() override;
   UINoticeWnd();
 
   void OnCreate(int width, int height) override;

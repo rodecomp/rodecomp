@@ -17,6 +17,11 @@ class CUIStaticText;
 namespace ExchangeUI {
 class CUIItem : public CUIListItem {
 public:
+  // OFFSET: 0x00A17050
+  // FUNCTION: fn_51343
+  ~CUIItem() override {
+  }
+
   /* 00E8 */ CUIStaticImage* slotBackground;
   /* 00EC */ CUIGameItem* itemIcon;
   /* 00F0 */ CUIStaticText* quantityText;

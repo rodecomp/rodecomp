@@ -106,6 +106,11 @@ class CUITabButton;
 
 class CUITab : public CUIControl {
 public:
+  // OFFSET: 0x009F84A0
+  // FUNCTION: fn_51345
+  ~CUITab() override {
+  }
+
   CUITab();
 
   void Paint() override;
