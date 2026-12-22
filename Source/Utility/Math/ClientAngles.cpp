@@ -958,18 +958,18 @@ void matrix::MakeViewRotation(const vector3d& viewDir) {
   Normalize(right);
   Normalize(up);
 
-  m[0][0] = right.x;
-  m[1][0] = right.y;
-  m[2][0] = right.z;
-  m[0][1] = up.x;
-  m[1][1] = up.y;
-  m[2][1] = up.z;
-  m[0][2] = viewDir.x;
-  m[1][2] = viewDir.y;
-  m[2][2] = viewDir.z;
-  m[3][0] = 0.0f;
-  m[3][1] = 0.0f;
-  m[3][2] = 0.0f;
+  v11 = right.x;
+  v21 = right.y;
+  v31 = right.z;
+  v41 = 0.0f;
+  v12 = up.x;
+  v22 = up.y;
+  v32 = up.z;
+  v42 = 0.0f;
+  v13 = viewDir.x;
+  v23 = viewDir.y;
+  v33 = viewDir.z;
+  v43 = 0.0f;
 }
 
 // OFFSET: 0x005566A0
