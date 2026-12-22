@@ -381,36 +381,12 @@ int UICostumeChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
   }
 
   switch (argument1) {
-  case STYLINGSHOP_BUTTON_JOB_PREV: {
-    UIDisplayCharacter* display = this->m_display;
-    if (display->m_jobs.size() >= 2) {
-      std::map<int, int>::iterator it = display->m_jobs.find(display->job);
-      if (it == display->m_jobs.end()) {
-        it = --display->m_jobs.end();
-      }
-      if (it == display->m_jobs.begin()) {
-        it = --display->m_jobs.end();
-      } else {
-        --it;
-      }
-      display->job = it->first;
-    }
+  case STYLINGSHOP_BUTTON_JOB_PREV:
+    this->m_display->SelectPreviousJob();
     break;
-  }
-  case STYLINGSHOP_BUTTON_JOB_NEXT: {
-    UIDisplayCharacter* display = this->m_display;
-    if (display->m_jobs.size() >= 2) {
-      std::map<int, int>::iterator it = display->m_jobs.find(display->job);
-      if (it != display->m_jobs.end()) {
-        ++it;
-      }
-      if (it == display->m_jobs.end()) {
-        it = display->m_jobs.begin();
-      }
-      display->job = it->first;
-    }
+  case STYLINGSHOP_BUTTON_JOB_NEXT:
+    this->m_display->SelectNextJob();
     break;
-  }
   }
 
   this->Invalidate();
@@ -928,17 +904,9 @@ __declspec(noinline) void UIAccessoryShowCase::ToggleStylingAccessory(int itemId
   UIStylingshopTabParentWnd* tab = shop->GetAccessoryTab();
 
   ITEM_DESC desc = FindItemDescription(itemId);
-  UIDisplayCharacter* display;
   switch (slot) {
   case STYLING_ACCESSORY_TOP:
-    display = tab->m_display;
-    if (desc.viewId != display->topAccessory) {
-      display->topAccessoryItemId = itemId;
-      display->topAccessory = desc.viewId;
-    } else {
-      display->topAccessoryItemId = 0;
-      display->topAccessory = 0;
-    }
+    tab->m_display->ToggleTopAccessory(desc.viewId, itemId);
     break;
   case STYLING_ACCESSORY_MID:
     tab->m_display->ToggleMiddleAccessory(desc.viewId, itemId);
@@ -2658,4 +2626,73 @@ void UIDisplayCharacter::ToggleMiddleAccessory(const int& accessory, const int& 
     this->middleAccessoryItemId = 0;
     this->middleAccessory = 0;
   }
+}
+
+// OFFSET: 0x0082E4A0
+// FUNCTION: fn_51585
+void UIDisplayCharacter::ToggleTopAccessory(const int& accessory, const int& itemId) {
+  if (accessory != this->topAccessory) {
+    this->topAccessoryItemId = itemId;
+    this->topAccessory = accessory;
+  } else {
+    this->topAccessoryItemId = 0;
+    this->topAccessory = 0;
+  }
+}
+
+// OFFSET: 0x0082E4E0
+// FUNCTION: fn_51591
+void UIStylingshopTabParentWnd::SetTabVisible(unsigned int index, bool visible) {
+  if (index <= 4) {
+    this->tabVisible[index] = visible;
+  }
+}
+
+// OFFSET: 0x0082E740
+// FUNCTION: fn_51592
+void UIDisplayCharacter::SetStyle(int head, int job, int bodyStyle, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe) {
+  this->robe = robe;
+  this->head = head;
+  this->job = job;
+  this->headPalette = headPalette;
+  this->bodyStyle = bodyStyle;
+  this->topAccessory = topAccessory;
+  this->middleAccessory = middleAccessory;
+  this->bottomAccessory = bottomAccessory;
+}
+
+// OFFSET: 0x0082E790
+// FUNCTION: fn_51593
+void UIDisplayCharacter::SelectNextJob() {
+  if (this->m_jobs.size() < 2) {
+    return;
+  }
+
+  std::map<int, int>::iterator it = this->m_jobs.find(this->job);
+  if (it != this->m_jobs.end()) {
+    ++it;
+  }
+  if (it == this->m_jobs.end()) {
+    it = this->m_jobs.begin();
+  }
+  this->job = it->first;
+}
+
+// OFFSET: 0x0082ECF0
+// FUNCTION: fn_51594
+void UIDisplayCharacter::SelectPreviousJob() {
+  if (this->m_jobs.size() < 2) {
+    return;
+  }
+
+  std::map<int, int>::iterator it = this->m_jobs.find(this->job);
+  if (it == this->m_jobs.end()) {
+    it = --this->m_jobs.end();
+  }
+  if (it == this->m_jobs.begin()) {
+    it = --this->m_jobs.end();
+  } else {
+    --it;
+  }
+  this->job = it->first;
 }

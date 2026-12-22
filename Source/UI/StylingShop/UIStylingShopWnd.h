@@ -57,6 +57,10 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void DrawCharacter();
   void UpdateFavoriteButton(const bool& favorite);
+  void SetStyle(int head, int job, int bodyStyle, int headPalette, int topAccessory, int middleAccessory, int bottomAccessory, int robe);
+  void SelectNextJob();
+  void SelectPreviousJob();
+  void ToggleTopAccessory(const int& accessory, const int& itemId);
   void ToggleMiddleAccessory(const int& accessory, const int& itemId);
   void ToggleBottomAccessory(const int& accessory, const int& itemId);
 
@@ -132,6 +136,7 @@ public:
   void UpdateFavoriteButton(const bool& favorite);
   bool IsBuyable() const;
   bool IsTabVisible(unsigned int index) const;
+  void SetTabVisible(unsigned int index, bool visible);
   bool SendStyleChange();
 
   /* 007C */ UIDisplayCharacter* m_display;
