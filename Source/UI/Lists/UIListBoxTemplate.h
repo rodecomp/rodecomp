@@ -492,6 +492,10 @@ public:
   // FUNCTION: fn_49093
   // OFFSET: 0x009C10C0
   // FUNCTION: fn_49094
+  // OFFSET: 0x009F93D0
+  // FUNCTION: fn_14806
+  // OFFSET: 0x009F9570
+  // FUNCTION: fn_14807
   // OFFSET: 0x00A08BF0
   // FUNCTION: fn_49489
   // OFFSET: 0x00A1B820
@@ -512,6 +516,8 @@ public:
   // FUNCTION: fn_49497
   // OFFSET: 0x00A691E0
   // FUNCTION: fn_49498
+  // OFFSET: 0x00A71760
+  // FUNCTION: fn_49499
   T* CreateItem() {
     T* item = new T();
     item->SetSize(this->itemWidth, this->rowHeight);

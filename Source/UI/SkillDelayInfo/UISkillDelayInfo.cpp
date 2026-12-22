@@ -170,50 +170,6 @@ void CUITime::OnCreate(int width, int height) {
 
 }
 
-// OFFSET: 0x00A71760
-// FUNCTION: fn_49499
-template <>
-SkillDelayInfo::CUIDelayItem* CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::CreateItem() {
-  SkillDelayInfo::CUIDelayItem* item = new SkillDelayInfo::CUIDelayItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (SkillDelayInfo::CUIDelayItem* row : this->items) {
-      row->SetHighlighted(listItem == row);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    if (this->layoutFlag) {
-      return;
-    }
-    for (SkillDelayInfo::CUIDelayItem* row : this->items) {
-      if (listItem != row) {
-        row->SetSelected(false);
-      }
-    }
-
-    listItem->SetSelected(true);
-    if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-      return;
-    }
-    SkillDelayInfo::CUIDelayItem* delayItem = dynamic_cast<SkillDelayInfo::CUIDelayItem*>(listItem);
-    if (!delayItem) {
-      return;
-    }
-    this->selected = delayItem->index;
-    if (this->onSelect && delayItem->index >= 0 && static_cast<unsigned int>(delayItem->index) < this->data.size()) {
-      auto node = this->data.begin();
-      for (int index = delayItem->index; index > 0; --index) {
-        ++node;
-      }
-      this->onSelect(delayItem, *node);
-    }
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A75D20
 // FUNCTION: fn_16814
 template <>

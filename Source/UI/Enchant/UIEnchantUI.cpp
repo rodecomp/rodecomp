@@ -46,47 +46,6 @@ template <class T, class D> void CUIListBoxEx<T, D>::OnCreate(int width, int hei
   this->AddChild(this->scrollBar);
 }
 
-// OFFSET: 0x009F93D0
-// FUNCTION: fn_14806
-template <>
-EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CreateItem() {
-  EnchantUI::CUIEnchantItem* item = new EnchantUI::CUIEnchantItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (EnchantUI::CUIEnchantItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    if (this->layoutFlag) {
-      return;
-    }
-    for (EnchantUI::CUIEnchantItem* other : this->items) {
-      if (listItem != other) {
-        other->SetSelected(0);
-      }
-    }
-    listItem->SetSelected(1);
-    if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-      return;
-    }
-    EnchantUI::CUIEnchantItem* selectedItem = dynamic_cast<EnchantUI::CUIEnchantItem*>(listItem);
-    if (!selectedItem) {
-      return;
-    }
-    this->selected = selectedItem->index;
-    if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-      auto node = this->data.begin();
-      std::advance(node, static_cast<int>(this->selected));
-      this->onSelect(selectedItem, *node);
-    }
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A01FB0
 // FUNCTION: fn_14836
 template <>
@@ -140,47 +99,6 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::Resiz
   this->scrollBar->SetVisible(this->geometry.height);
   this->scrollBar->SetPosition(this->scrollBar->position);
   this->rebind = 1;
-}
-
-// OFFSET: 0x009F9570
-// FUNCTION: fn_14807
-template <>
-EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::CreateItem() {
-  EnchantUI::CUITargetItem* item = new EnchantUI::CUITargetItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (EnchantUI::CUITargetItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    if (this->layoutFlag) {
-      return;
-    }
-    for (EnchantUI::CUITargetItem* other : this->items) {
-      if (listItem != other) {
-        other->SetSelected(0);
-      }
-    }
-    listItem->SetSelected(1);
-    if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
-      return;
-    }
-    EnchantUI::CUITargetItem* selectedItem = dynamic_cast<EnchantUI::CUITargetItem*>(listItem);
-    if (!selectedItem) {
-      return;
-    }
-    this->selected = selectedItem->index;
-    if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
-      auto node = this->data.begin();
-      std::advance(node, static_cast<int>(this->selected));
-      this->onSelect(selectedItem, *node);
-    }
-  });
-  this->AddChild(item);
-  return item;
 }
 
 // OFFSET: 0x00A020C0
