@@ -68,6 +68,7 @@ public:
   void DrawAdditiveQueue();
   void DrawNoDepthAdditiveQueue();
   void DrawPostOpaqueQueue();
+  void DrawLightmappedQueue();
   void DrawCustomBlendQueue();
   void FlushRenderList();
   void BindTexture(CTextureDX7* texture);

@@ -435,6 +435,30 @@ void CRendererDX7::FlushRenderList() {
   this->device->SetTextureStageState(0, D3DTSS_MIPFILTER, D3DTFP_NONE);
 }
 
+// OFFSET: 0x0055BD60
+// FUNCTION: fn_51696
+void CRendererDX7::DrawLightmappedQueue() {
+  std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
+    const CTexture* first = left->texture;
+    const CTexture* second = right->texture;
+    if (first != second) {
+      return first < second;
+    }
+
+    return left->lightmap < right->lightmap;
+  });
+
+  for (auto it = this->lightmappedFirst.begin(); it != this->lightmappedFirst.end(); ++it) {
+    LightmappedPrimitive* command = *it;
+
+    if (command->vertexCount > 0) {
+      this->BindTexture(static_cast<CTextureDX7*>(command->texture));
+      this->BindLightmap(static_cast<CTextureDX7*>(command->lightmap));
+      command->DrawLightmapped(this->device);
+    }
+  }
+}
+
 // OFFSET: 0x0055CFC0
 // FUNCTION: fn_02095
 std::uint32_t CRenderer::BlendColor(std::uint32_t base, std::uint32_t overlay) {
