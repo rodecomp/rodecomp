@@ -15,10 +15,6 @@
 #include <cstdlib>
 #include <cstring>
 
-struct EmptyElectricEffectDestructor {
-  ~EmptyElectricEffectDestructor();
-};
-
 // INLINED
 static void SetParticleIndices(CParticle& particle, int group, int column, int row) {
   particle.columnIndex = column;
@@ -55,11 +51,6 @@ static short HeadingFromVector(float x, float z) {
   const float nz = z / length;
   const float nx = x / length;
   return HeadingOf(nx, nz);
-}
-
-// OFFSET: 0x00B4E7A0
-// FUNCTION: fn_45993
-EmptyElectricEffectDestructor::~EmptyElectricEffectDestructor() {
 }
 
 // OFFSET: 0x00B4E7B0
