@@ -58,15 +58,15 @@ CEmotionSaleExpireSchedule::CEmotionSaleExpireSchedule(const std::uint64_t& time
 // FUNCTION: fn_04723
 void CEmotionSaleExpireSchedule::Process(const std::uint64_t& now) {
   CSchedule::Process(now);
-  CashEmotionPackRefresh refresh = g_cashEmotionMgr->RefreshUnownedPacks();
-  if (refresh.changed) {
+  std::pair<bool, int> refresh = g_cashEmotionMgr->RefreshUnownedPacks();
+  if (refresh.first) {
     UICashEmotionListWnd* window = g_windowMgr.cashEmotionListWnd;
     if (window) {
       window->RefreshPackLists();
       window->RefreshSelection();
     }
   }
-  const int nextTime = refresh.nextTime;
+  const int nextTime = refresh.second;
   if (nextTime != 0x7FFFFFFF) {
     int current = g_cashEmotionMgr->GetServerTime();
     if (current < nextTime) {

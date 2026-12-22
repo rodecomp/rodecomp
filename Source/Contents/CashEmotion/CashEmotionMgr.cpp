@@ -1069,7 +1069,7 @@ void CCashEmotionMgr::RemoveOwnedPack(int packId, bool refresh, bool clearExpiry
 
 // OFFSET: 0x0059C860
 // FUNCTION: fn_02979
-CashEmotionPackRefresh CCashEmotionMgr::RefreshUnownedPacks() {
+std::pair<bool, int> CCashEmotionMgr::RefreshUnownedPacks() {
   bool changed = false;
   const unsigned int now = this->ToServerTime(_time32(nullptr));
 

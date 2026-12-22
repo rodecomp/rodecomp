@@ -9046,8 +9046,8 @@ void CGameMode::RefreshEmotionSaleSchedule() {
     return;
   }
 
-  const CashEmotionPackRefresh refresh = manager->RefreshUnownedPacks();
-  const int expiry = refresh.nextTime;
+  const std::pair<bool, int> refresh = manager->RefreshUnownedPacks();
+  const int expiry = refresh.second;
   if (expiry < 0x7FFFFFFF) {
     const std::chrono::system_clock::time_point current = std::chrono::system_clock::from_time_t(manager->GetServerTime());
     const std::uint64_t now = current.time_since_epoch().count();

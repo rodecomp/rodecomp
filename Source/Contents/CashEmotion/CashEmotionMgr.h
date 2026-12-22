@@ -126,11 +126,6 @@ struct CashEmotionSpecialHash {
   }
 };
 
-struct CashEmotionPackRefresh {
-  /* 0000 */ bool changed;
-  /* 0004 */ int nextTime;
-};
-
 using CashEmotionTable = std::unordered_map<int, CashEmotionData, CashEmotionKeyHash>;
 using CashEmotionFileNames = std::unordered_map<int, std::string, CashEmotionKeyHash>;
 
@@ -215,7 +210,7 @@ public:
   bool IsOwnedPack(int packId);
   bool IsUnownedPack(int packId);
   void RemoveOwnedPack(int packId, bool refresh, bool clearExpiry);
-  CashEmotionPackRefresh RefreshUnownedPacks();
+  std::pair<bool, int> RefreshUnownedPacks();
   void SetServerTime(int param);
   void SetServerTimeZone(short serverBias);
   bool RemoveExpiredPacks();
