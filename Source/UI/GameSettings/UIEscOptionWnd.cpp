@@ -145,3 +145,8 @@ int UIEscOptionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
   }
   return 0;
 }
+
+// OFFSET: 0x00914050
+// FUNCTION: fn_51258
+UIEscOptionWnd::~UIEscOptionWnd() = default;
+
