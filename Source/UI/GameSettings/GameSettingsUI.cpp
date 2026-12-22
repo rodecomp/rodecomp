@@ -384,61 +384,6 @@ void CUIComboBox<T, D>::SetButton(int width, int height, const std::string& norm
   }
 }
 
-// OFFSET: 0x00A345E0
-// FUNCTION: fn_15416
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
-// OFFSET: 0x00A34620
-// FUNCTION: fn_15417
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
-// OFFSET: 0x00A34660
-// FUNCTION: fn_15418
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
-// OFFSET: 0x00A346A0
-// FUNCTION: fn_15419
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
-// OFFSET: 0x00A346E0
-// FUNCTION: fn_15420
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
 // OFFSET: 0x00A354A0
 // FUNCTION: fn_15427
 template <>

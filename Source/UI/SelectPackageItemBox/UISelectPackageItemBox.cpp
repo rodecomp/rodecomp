@@ -136,28 +136,6 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
   this->AddChild(this->scrollBar);
 }
 
-// OFFSET: 0x00A6D080
-// FUNCTION: fn_16668
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
-// OFFSET: 0x00A6D0C0
-// FUNCTION: fn_16669
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
 // OFFSET: 0x00A69070
 // FUNCTION: fn_49497
 template <>

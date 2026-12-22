@@ -182,17 +182,6 @@ void CUITime::OnCreate(int width, int height) {
 
 }
 
-// OFFSET: 0x00A75C90
-// FUNCTION: fn_16813
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
 // OFFSET: 0x00A71760
 // FUNCTION: fn_49499
 template <>

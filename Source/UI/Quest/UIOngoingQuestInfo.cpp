@@ -138,17 +138,6 @@ void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItem
   this->AddChild(this->scrollBar);
 }
 
-// OFFSET: 0x00A53A00
-// FUNCTION: fn_16232
-template <>
-void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::OnWheel(int value) {
-  if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
-    this->scrollBar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
-  }
-}
-
 // OFFSET: 0x00A53F80
 // FUNCTION: fn_16236
 template <>

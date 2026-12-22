@@ -350,8 +350,26 @@ public:
   // FUNCTION: fn_14835
   // OFFSET: 0x00A0CE70
   // FUNCTION: fn_15038
+  // OFFSET: 0x00A345E0
+  // FUNCTION: fn_15416
+  // OFFSET: 0x00A34620
+  // FUNCTION: fn_15417
+  // OFFSET: 0x00A34660
+  // FUNCTION: fn_15418
+  // OFFSET: 0x00A346A0
+  // FUNCTION: fn_15419
+  // OFFSET: 0x00A346E0
+  // FUNCTION: fn_15420
+  // OFFSET: 0x00A53A00
+  // FUNCTION: fn_16232
   // OFFSET: 0x00A638A0
   // FUNCTION: fn_16438
+  // OFFSET: 0x00A6D080
+  // FUNCTION: fn_16668
+  // OFFSET: 0x00A6D0C0
+  // FUNCTION: fn_16669
+  // OFFSET: 0x00A75C90
+  // FUNCTION: fn_16813
   void OnWheel(int value) override {
     if (!this->scrollBar->dragging && this->scrollBar->total > this->scrollBar->visible) {
       this->scrollBar->OnWheel(value);
