@@ -22,6 +22,7 @@ public:
   void DefDecryptBlock(const char* in, char* result);
   void Xor(unsigned char* destination, const unsigned char* source);
   void Encrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
+  void Decrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
 
   // INLINED
   inline int GetKeyLength() const {
