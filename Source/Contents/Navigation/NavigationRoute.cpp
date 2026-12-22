@@ -2254,3 +2254,7 @@ void CNavigationManager::ResumeRoute() {
     }
   }
 }
+
+// OFFSET: 0x00B92FC0
+// FUNCTION: fn_51238
+UIPayConfirmWnd::~UIPayConfirmWnd() = default;

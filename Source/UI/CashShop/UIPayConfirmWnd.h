@@ -12,6 +12,7 @@ public:
   // INLINED
   UIPayConfirmWnd() : UIMessageBox() {
   }
+  ~UIPayConfirmWnd() override;
 
   void Configure(const std::string& text, int itemId);
   void Paint() override;
