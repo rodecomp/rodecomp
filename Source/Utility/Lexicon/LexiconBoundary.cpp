@@ -138,6 +138,12 @@ LexiconBoundary::~LexiconBoundary() {
   delete this->serializer;
 }
 
+// OFFSET: 0x00AC4A20
+// FUNCTION: fn_51941
+bool LexiconBoundary::HasFlag(unsigned char character, std::uint32_t mask) const {
+  return (this->flags[character] & mask) != 0;
+}
+
 // OFFSET: 0x00AC4A40
 // FUNCTION: fn_17632
 bool LexiconBoundary::InitializeLexicon() {

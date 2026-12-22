@@ -9,6 +9,19 @@
 #include <imm.h>
 #include <intrin.h>
 
+// OFFSET: 0x00ACE090
+// FUNCTION: fn_51934
+void CLanguageBase::ReadCompositionCursor() {
+  HIMC context = ImmGetContext(hWnd);
+  if (!context) {
+    this->candidate.resize(0);
+    return;
+  }
+
+  ImmGetCompositionStringA(context, GCS_CURSORPOS, &this->compositionCursor, sizeof(this->compositionCursor));
+  ImmReleaseContext(hWnd, context);
+}
+
 // OFFSET: 0x00ACE0F0
 // FUNCTION: fn_49055
 void CLanguageBase::ReadCompositionResult() {

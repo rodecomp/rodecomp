@@ -22,6 +22,20 @@ CLoginMode* CModeMgr::GetLoginMode() {
   return this->state == 0 ? static_cast<CLoginMode*>(this->currentMode) : nullptr;
 }
 
+// OFFSET: 0x00AD6470
+// FUNCTION: fn_51936
+CPlayer* CModeMgr::GetPlayer() {
+  CGameMode* mode = this->GetGameMode();
+  return mode ? mode->Player() : nullptr;
+}
+
+// OFFSET: 0x00AD6490
+// FUNCTION: fn_51937
+CWorld* CModeMgr::GetWorld() {
+  CGameMode* mode = this->GetGameMode();
+  return mode ? mode->scene : nullptr;
+}
+
 // OFFSET: 0x00AD6820
 // FUNCTION: fn_17846
 void CModeMgr::Run(int mode, const char* name) {

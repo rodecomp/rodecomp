@@ -236,3 +236,9 @@ void WorldRayQuery::CollectNode(WorldSpatialTree* node, int depth) {
     }
   }
 }
+
+// OFFSET: 0x00AC8070
+// FUNCTION: fn_51944
+void WorldRayQuery::ClearNodes() {
+  this->nodes.erase(this->nodes.begin(), this->nodes.end());
+}

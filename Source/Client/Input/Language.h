@@ -57,8 +57,10 @@ struct CLanguageBase {
   void SetServicePrefix(std::string prefix);
   void DeleteSelection();
   void ReadCompositionResult();
+  void ReadCompositionCursor();
   void ReadCandidateList();
   __declspec(noinline) void Insert(const char* value);
+  void InsertText(const char* value);
   void ResetInput();
   void Select(int anchor, int cursor);
   void Selection(int& anchor, int& cursor) const;

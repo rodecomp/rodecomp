@@ -5,6 +5,8 @@
 
 class CGameMode;
 class CLoginMode;
+class CPlayer;
+class CWorld;
 
 struct CModeMgr {
   /* 0000 */ int running;
@@ -16,6 +18,8 @@ struct CModeMgr {
 
   CGameMode* GetGameMode();
   CLoginMode* GetLoginMode();
+  CPlayer* GetPlayer();
+  CWorld* GetWorld();
   void Quit();
   void Run(int mode, const char* name);
   void Switch(int mode, const char* name);

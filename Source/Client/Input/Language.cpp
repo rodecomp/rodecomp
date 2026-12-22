@@ -63,6 +63,13 @@ void CLanguageBase::Insert(const char* value) {
   this->AppendInput(value);
 }
 
+// OFFSET: 0x00ACD400
+// FUNCTION: fn_51932
+void CLanguageBase::InsertText(const char* value) {
+  this->DeleteSelection();
+  this->AppendInput(value);
+}
+
 // OFFSET: 0x00ACF590
 // FUNCTION: fn_17797
 void CLanguageBase::Select(int anchor, int cursor) {

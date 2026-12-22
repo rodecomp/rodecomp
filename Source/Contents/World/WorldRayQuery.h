@@ -21,6 +21,7 @@ struct WorldRayQuery {
 
   WorldRayQuery();
   ~WorldRayQuery();
+  void ClearNodes();
   __declspec(noinline) int Intersects(const float* bounds) const;
   void Collect(const float* ray, WorldSpatialTree* root);
   void Collect(const WorldRay& ray, WorldSpatialTree* root);
