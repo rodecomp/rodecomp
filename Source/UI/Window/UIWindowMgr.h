@@ -806,6 +806,9 @@ public:
   void ResetWindowStates();
   void SendEmotion(int index);
   void SendEmotionHotkey(int index);
+  void BroadcastMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4);
+  void ClearBackgroundSurface(int unused);
+  void BroadcastDelete();
 };
 
 extern UIWindowMgr g_windowMgr;
