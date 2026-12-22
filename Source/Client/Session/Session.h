@@ -891,6 +891,7 @@ public:
   int FindShopId(std::string name);
   CSkillInfo* FindGroupedSkill(std::uint32_t id);
   SessionEntry00A4* FindSkillTreePosition(std::string jobName, int skillId);
+  CSkillInfo* FindOwnedSkill(std::uint32_t id);
   void AddFriend(MessengerMember& member);
   void AddPartyMember(MessengerMember& member);
   void ClearFriends();

@@ -871,6 +871,29 @@ CSkillInfo CSession::HomunSkillAt(int index) const {
   return CSkillInfo(-1);
 }
 
+// INLINED
+static inline bool IsSkillInRange(std::uint32_t id, std::uint32_t first, std::uint32_t last) {
+  return id >= first && id < last;
+}
+
+// OFFSET: 0x00E12A70
+// FUNCTION: fn_52233
+CSkillInfo* CSession::FindOwnedSkill(std::uint32_t id) {
+  if (IsSkillInRange(id, HOMUN_BEGIN, HOMUN_LAST)) {
+    return g_session.FindHomunSkill(id);
+  }
+
+  if (IsSkillInRange(id, MERCENARY_BEGIN, MERCENARY_LAST) || IsSkillInRange(id, ELEMENTAL_BEGIN, EM_EL_DEADLY_POISON + 1)) {
+    return g_session.FindMercSkill(id);
+  }
+
+  if (IsSkillInRange(id, GD_APPROVAL, GD_LAST)) {
+    return g_session.FindAdditionalSkill(id);
+  }
+
+  return g_session.m_skillBundle.FindInSkills(id);
+}
+
 // OFFSET: 0x00E251C0
 // FUNCTION: fn_23902
 __declspec(noinline) void CSession::NotifyHomunSkillWindows() {
