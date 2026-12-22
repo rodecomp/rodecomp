@@ -368,6 +368,28 @@ void CUIRenewQuestUI::SelectQuest(unsigned int questId) {
   g_windowMgr.Confirm(text.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
 }
 
+// OFFSET: 0x00A5C330
+// FUNCTION: fn_52315
+template <>
+std::optional<unsigned long*> CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A638E0
+// FUNCTION: fn_52317
+template <>
+void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::HighlightItem(CUIListItem* item) {
+  for (RenewQuestUI::CUIQuestItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A599F0
 // FUNCTION: fn_16366
 template <>
