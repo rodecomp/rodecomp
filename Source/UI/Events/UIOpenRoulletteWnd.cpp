@@ -59,3 +59,7 @@ int UIOpenRoulletteWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
 UIOpenRoulletteWnd::UIOpenRoulletteWnd()
     : UIFrameWnd(0) {
 }
+
+// OFFSET: 0x009479C0
+// FUNCTION: fn_51255
+UIOpenRoulletteWnd::~UIOpenRoulletteWnd() = default;

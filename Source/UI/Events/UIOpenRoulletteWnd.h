@@ -6,6 +6,7 @@
 class UIOpenRoulletteWnd : public UIFrameWnd {
 public:
   UIOpenRoulletteWnd();
+  ~UIOpenRoulletteWnd() override;
   void OnProcess() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
