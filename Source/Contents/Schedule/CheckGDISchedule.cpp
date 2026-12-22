@@ -20,6 +20,11 @@ CCheckGDISchedule::CCheckGDISchedule(const std::uint64_t& timestamp, const std::
     : CSchedule(timestamp, interval, scheduleType, ++g_schedulerSerial, 4) {
 }
 
+// OFFSET: 0x00BA8050
+// FUNCTION: fn_51229
+CCheckGDISchedule::~CCheckGDISchedule() {
+}
+
 // OFFSET: 0x00BA8150
 // FUNCTION: fn_50934
 bool CCheckGDISchedule::IsTampered() {
