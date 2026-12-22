@@ -593,14 +593,15 @@ void CSvgSpiritEffect::OnProcess() {
 
     CSpriteParticle* emitter = this->emitter;
     const float speed = emitter->frameDelay;
+    const vector3d unit = direction * inverse;
     vector3d velocity;
-    velocity.x = direction.x * inverse * speed + emitter->velocity.x;
-    velocity.z = direction.z * inverse * speed + emitter->velocity.z;
-    velocity.y = direction.y * inverse * speed + emitter->velocity.y;
+    velocity.x = unit.x * speed + emitter->velocity.x;
+    velocity.z = unit.z * speed + emitter->velocity.z;
+    velocity.y = unit.y * speed + emitter->velocity.y;
     emitter->velocity = velocity;
 
-    const vector3d position = {this->position[0] + emitter->velocity.x, this->position[1] - 10.0f, this->position[2] + emitter->velocity.z};
-    this->emitter->position = position;
+    const vector3d offset{emitter->velocity.x, -10.0f, emitter->velocity.z};
+    this->emitter->position = Add(offset, this->positionVector);
 
     if (this->frame >= 10) {
       this->emitter->alpha -= 40;
