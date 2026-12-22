@@ -25,6 +25,10 @@ UIComboBoxID::~UIComboBoxID() = default;
 UIListBoxID::~UIListBoxID() {
 }
 
+// OFFSET: 0x00871230
+// FUNCTION: fn_51357
+UIListBoxTitle::~UIListBoxTitle() = default;
+
 // OFFSET: 0x0087B5F0
 // FUNCTION: fn_11244
 void UIComboBoxID::Configure(int x, int y, int width, int height, unsigned char transparent) {
