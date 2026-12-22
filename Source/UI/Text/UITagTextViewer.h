@@ -43,6 +43,7 @@ namespace TagTextViewer {
 class UITagTextViewer : public TagTextViewer::UIScroll {
 public:
   UITagTextViewer();
+  ~UITagTextViewer() override;
   void Resize(int width, int height) override;
   void OnProcess() override;
   void Paint() override;
