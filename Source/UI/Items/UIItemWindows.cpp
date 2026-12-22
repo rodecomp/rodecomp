@@ -2233,7 +2233,6 @@ void UISkillListWnd::Paint() {
 
     int shade;
     if (it->level != 0) {
-      int levelX;
       if (CSkillInfo::UsesLevel(static_cast<int>(it->id))) {
         std::sprintf(text, g_serviceType == ServiceBrazil ? "Nv :" : "Lv :");
         this->DrawTextAt(x + 84, top + 17, text, 0, 0, 12, 0, 0, 0);
@@ -2248,16 +2247,15 @@ void UISkillListWnd::Paint() {
         std::sprintf(text, "%2d", skillLevel);
         this->DrawTextAt(x + 109, top + 17, text, 0, 0, 12, skillLevel != it->level ? 0xFF : 0, 0, 0);
         std::sprintf(text, "/ %2d", it->level);
-        levelX = 128;
+        this->DrawTextAt(x + 128, top + 17, text, 0, 0, 12, 0, 0, 0);
       } else {
         if (g_serviceType == ServiceBrazil) {
           std::sprintf(text, "Nv : %d", it->level);
         } else {
           std::sprintf(text, "Lv : %d", it->level);
         }
-        levelX = 73;
+        this->DrawTextAt(x + 73, top + 17, text, 0, 0, 12, 0, 0, 0);
       }
-      this->DrawTextAt(levelX + x, top + 17, text, 0, 0, 12, 0, 0, 0);
 
       if (it->type == SKILLTYPE_PASSIVE) {
         std::sprintf(text, LookupMessage(MSI_PASSIVE));
