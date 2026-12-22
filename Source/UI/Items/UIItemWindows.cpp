@@ -1044,26 +1044,27 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
               return 0;
             }
           }
-
-          std::string confirm;
-          const int price = g_session.GetPurchaseItemTotalPrice();
-          if (amount > 0) {
-            const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
-            const int charged = price - amount;
-            confirm = static_cast<const std::string&>(FormatOwnedString(message, charged, amount));
-          } else {
-            const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
-            confirm = static_cast<const std::string&>(FormatOwnedString(message, price));
-          }
-
-          if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
-            g_windowMgr.SetFocus(this->quantityEdit);
-            this->quantityEdit->SetText("0");
-            mode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
-            this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          }
         } else {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
+          return 0;
+        }
+
+        std::string confirm;
+        const int price = g_session.GetPurchaseItemTotalPrice();
+        if (amount > 0) {
+          const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
+          const int charged = price - amount;
+          confirm = static_cast<const std::string&>(FormatOwnedString(message, charged, amount));
+        } else {
+          const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
+          confirm = static_cast<const std::string&>(FormatOwnedString(message, price));
+        }
+
+        if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
+          g_windowMgr.SetFocus(this->quantityEdit);
+          this->quantityEdit->SetText("0");
+          mode->SendMsg(MM_REQ_BUY_CASH_POINT, amount, 0, 0, 0);
+          this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
         return 0;
       } else {
