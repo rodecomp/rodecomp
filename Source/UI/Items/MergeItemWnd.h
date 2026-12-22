@@ -26,6 +26,8 @@ public:
   __declspec(noinline) void CreateControls();
   void SelectSameItems(int id);
   void SetItems(const std::int16_t* ids, int count);
+  void ShowItemTooltip(int x, int y, int id);
+  void Scroll(int rows);
   void DrawSlotFrames();
   void DrawItems();
   int ItemIdOf(int id);

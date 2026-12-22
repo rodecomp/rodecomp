@@ -233,18 +233,7 @@ void CMergeItemWnd::OnLBtnDown(int x, int y) {
 // OFFSET: 0x007DFBA0
 // FUNCTION: fn_09668
 void CMergeItemWnd::OnMouseHover(int x, int y) {
-  const int id = this->ItemAt(x, y);
-  int screenY = y;
-  int screenX = x;
-  ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
-  if (item.itemIndex > 0) {
-    this->ToScreen(screenX, screenY);
-    const int quantity = item.quantity;
-    std::string text = FormatOwnedString(LookupMessage(MSI_EA2), item.DisplayName(0).c_str(), quantity);
-    const auto color = g_session.GetItemNameColor(item);
-    CMode* mode = g_modeMgr.currentMode;
-    mode->ShowTooltip(text.c_str(), screenX, screenY, color, 0, 1);
-  }
+  this->ShowItemTooltip(x, y, this->ItemAt(x, y));
 }
 
 // OFFSET: 0x007DFD00
@@ -395,6 +384,30 @@ void CMergeItemWnd::CancelMerge() {
   g_windowMgr.CloseWindow(WID_MERGEITEMWND);
 }
 
+// OFFSET: 0x007E07C0
+// FUNCTION: fn_51373
+void CMergeItemWnd::ShowItemTooltip(int x, int y, int id) {
+  ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
+  if (item.itemIndex > 0) {
+    this->ToScreen(x, y);
+    const int quantity = item.quantity;
+    std::string text = FormatOwnedString(LookupMessage(MSI_EA2), item.DisplayName(0).c_str(), quantity);
+    const auto color = g_session.GetItemNameColor(item);
+    CMode* mode = g_modeMgr.currentMode;
+    mode->ShowTooltip(text.c_str(), x, y, color, 0, 1);
+  }
+}
+
+// OFFSET: 0x007E0900
+// FUNCTION: fn_51374
+void CMergeItemWnd::Scroll(int rows) {
+  if (rows != 0) {
+    this->m_scrollRow += rows;
+    this->UpdateScroll();
+    this->Invalidate();
+  }
+}
+
 // OFFSET: 0x007E06B0
 // FUNCTION: fn_51037
 void CMergeItemWnd::SetItems(const std::int16_t* ids, int count) {
@@ -439,11 +452,7 @@ int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std:
     }
     break;
   case UM_SCROLLVERT:
-    if (argument1 != 0) {
-      this->m_scrollRow += argument1;
-      this->UpdateScroll();
-      this->Invalidate();
-    }
+    this->Scroll(argument1);
     break;
   case UM_TOGGLEPUSH:
     this->SelectSameItems(argument1);
