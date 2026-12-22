@@ -35,6 +35,7 @@ class UIStaticBitmap;
 class UICashShopWnd_Banner : public UIWindow {
 public:
   UICashShopWnd_Banner();
+  ~UICashShopWnd_Banner() override;
   void OnProcess() override;
   void Paint() override;
   void ResetCursor(int x, int y) override;

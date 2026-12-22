@@ -89,6 +89,10 @@ UICashShopWnd_Banner::UICashShopWnd_Banner()
     : UIWindow(0), m_index(0), m_lastTick(timeGetTime()) {
 }
 
+// OFFSET: 0x007CDED0
+// FUNCTION: fn_51326
+UICashShopWnd_Banner::~UICashShopWnd_Banner() = default;
+
 // OFFSET: 0x007CD800
 // FUNCTION: fn_09513
 UICashShopWnd_Cart::UICashShopWnd_Cart()
