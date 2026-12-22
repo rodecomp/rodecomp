@@ -958,6 +958,17 @@ int UISubChatMiniWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
   return 0;
 }
 
+// OFFSET: 0x00916F50
+// FUNCTION: fn_51093
+void UIWindowCallBtnWnd::CreateButton(int width, const char* text, int id) {
+  UIBasicButton* button = new UIBasicButton();
+  button->Configure(width, text);
+  button->Move(0, 0);
+  button->SetId(id);
+  this->AddChild(button);
+  this->Resize(button->geometry.width, button->geometry.height);
+}
+
 // OFFSET: 0x0093CAB0
 // FUNCTION: fn_12763
 int UIWindowCallBtnWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::intptr_t, std::intptr_t, std::intptr_t) {
@@ -1206,6 +1217,11 @@ UIMemorialDunWnd::~UIMemorialDunWnd() = default;
 // FUNCTION: fn_12530
 UISubChatMiniWnd::UISubChatMiniWnd()
     : UIFrameWnd(0), rowCount(2), m_rowHeight(32), m_offsetY(32) {
+}
+
+// OFFSET: 0x009124E0
+// FUNCTION: fn_51092
+UIWindowCallBtnWnd::UIWindowCallBtnWnd() : UIFrameWnd(0) {
 }
 
 // OFFSET: 0x00911700
