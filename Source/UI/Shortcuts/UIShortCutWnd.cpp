@@ -92,6 +92,8 @@ UIShortCutWnd::UIShortCutWnd()
     : UIFrameWnd(0), m_decrease(nullptr), m_increase(nullptr) {
 }
 
+// OFFSET: 0x009148A0
+// FUNCTION: fn_50892
 // OFFSET: 0x00915D90
 // FUNCTION: fn_12577
 UIShortCutWnd::~UIShortCutWnd() = default;
