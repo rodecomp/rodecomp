@@ -1,4 +1,6 @@
 #include "Client/Mode/GameModeEnums.h"
+#include "UI/Items/UIItemCollectionWnd.h"
+#include "UI/Status/UIPetInfoWnd.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Schedule/TimeScheduler.h"
 #include "Client/Mode/ModeMessage.h"
@@ -1322,6 +1324,52 @@ void CGameMode::ReceiveHomunculusInfo2(const unsigned char* data) {
   if ((state == 1 || state == 5 || state == 10) && notified != state) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_HOMUN_HUNGRY)), 0xFF, 0, 0, 0);
     notified = packet->hunger;
+  }
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_PROPERTY_PET {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ char name[24];
+  /* 001A */ unsigned char modified;
+  /* 001B */ std::int16_t level;
+  /* 001D */ std::int16_t fullness;
+  /* 001F */ std::int16_t relationship;
+  /* 0021 */ std::uint16_t itemId;
+  /* 0023 */ std::int16_t job;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D3DAE0
+// FUNCTION: fn_51137
+void CGameMode::ReceivePetProperty(unsigned char* data) {
+  auto* packet = reinterpret_cast<PACKET_ZC_PROPERTY_PET*>(data);
+  g_session.petJob = packet->job;
+  std::int16_t &value = packet->level;
+  if (value < 10000) {
+    sprintf(g_session.petName, packet->name);
+    g_session.petPreviousHunger = g_session.petHunger;
+    g_session.petHunger = packet->fullness;
+    g_session.m_petFriendly = packet->relationship;
+    g_session.petAccessory = packet->itemId;
+    if (UIPetInfoWnd *window = g_windowMgr.petInfoWnd) {
+      window->UpdateFriendlyGauge();
+      window->nameEdit->SetText(g_session.petName);
+      window->Invalidate();
+    }
+    g_session.m_petNameModified = packet->modified;
+    g_session.petLevel = value;
+  } else {
+    value -= 10000;
+    if (UIItemCollectionWnd *window = static_cast<UIItemCollectionWnd *>(g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND))) {
+      window->m_petLevel = value;
+      window->m_petHunger = packet->fullness;
+      window->m_petFriendly = packet->relationship;
+      window->m_petAccessory = packet->itemId;
+      window->m_petRenamed = packet->modified;
+      sprintf(reinterpret_cast<char *>(window->m_petName), packet->name);
+      window->SendMsg(nullptr, UM_SETTEXT, 0, 0, 0, 0);
+    }
   }
 }
 

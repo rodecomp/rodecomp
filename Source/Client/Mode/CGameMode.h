@@ -937,6 +937,7 @@ public:
   void ReceiveMvpItemThrown(const unsigned char* data);
   void ReceiveUseItemAck2(const unsigned char* data);
   void ReceiveGuildJoinAck(const unsigned char* data);
+  void ReceivePetProperty(unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
