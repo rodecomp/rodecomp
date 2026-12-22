@@ -4004,29 +4004,7 @@ bool UIWindowMgr::CloseWindow(int id) {
     break;
   case WID_HOTKEYWND: case WID_RELOADLUASCRIPTWND: case WID_QUIKSLOTWND: case WID_BATTLEFIELD_DESCRIBEWND: case WID_BATTLEFIELD_STATUSWND: case WID_BATTLEFIELD_HELPWND: case WID_UNKNOWN_171: case WID_SEARCH_STORE_INFO: case WID_SHOWINFO_TESTLAYER: case WID_EXMACRO_SETUPWND:
     if (this->LookupWindow(windowId)) {
-      if (UIWindow* found = this->LookupWindow(windowId)) {
-        switch (id) {
-        case WID_HOTKEYWND:
-          this->Schedule(this->hotkeyWnd);
-          this->hotkeyWnd = nullptr;
-          break;
-        case WID_JOINTO_BATTLEFIELDWND:
-        case WID_RELOADLUASCRIPTWND:
-        case WID_QUIKSLOTWND:
-        case WID_BATTLEFIELD_DESCRIBEWND:
-        case WID_BATTLEFIELD_STATUSWND:
-        case WID_BATTLEFIELD_HELPWND:
-        case WID_UNKNOWN_171:
-        case WID_SHOWINFO_TESTLAYER:
-        case WID_EXMACRO_SETUPWND:
-          this->Schedule(found);
-          break;
-        case WID_SEARCH_STORE_INFO:
-          this->Schedule(found);
-          g_session.ClearStoreSearchResults();
-          break;
-        }
-      }
+      this->CloseLookedUpWindow(windowId);
       closed = true;
     }
     break;
