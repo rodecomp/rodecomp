@@ -1358,10 +1358,7 @@ void UIMyStyleWnd::SaveLikeList() {
     UISlotOfMyStyleWnd* slot = this->m_slots[i];
     if (slot != nullptr) {
       memset(slotText, 0, sizeof(slotText));
-      memset(formatted, 0, sizeof(formatted));
-      UIDisplayCharacter* display = slot->m_display;
-      sprintf_s(formatted, "characterName:%s\nslotNum:%d\nheadPaletteNum:%d\nheadStyle:%d\nbodyStyle:%d\nbodyPaletteNum:%d\ntopAccNum:%d\nmidAccNum:%d\nbottomAccNum:%d\nRobe:%d\n*\n", g_session.DecodePlayerName(), display->slotNumber, display->headPalette, display->head, display->job, display->bodyStyle, display->topAccessory, display->middleAccessory, display->bottomAccessory, display->robe);
-      strcpy_s(slotText, sizeof(slotText), formatted);
+      slot->GetStyleText(slotText);
       likeList += slotText;
     }
   }
@@ -1371,6 +1368,16 @@ void UIMyStyleWnd::SaveLikeList() {
     fprintf(fp, likeList.c_str());
     fclose(fp);
   }
+}
+
+// OFFSET: 0x00825EF0
+// FUNCTION: fn_51036
+void UISlotOfMyStyleWnd::GetStyleText(char* text) {
+  char formatted[512];
+  memset(formatted, 0, sizeof(formatted));
+  UIDisplayCharacter* display = this->m_display;
+  sprintf_s(formatted, "characterName:%s\nslotNum:%d\nheadPaletteNum:%d\nheadStyle:%d\nbodyStyle:%d\nbodyPaletteNum:%d\ntopAccNum:%d\nmidAccNum:%d\nbottomAccNum:%d\nRobe:%d\n*\n", g_session.DecodePlayerName(), display->slotNumber, display->headPalette, display->head, display->job, display->bodyStyle, display->topAccessory, display->middleAccessory, display->bottomAccessory, display->robe);
+  strcpy_s(text, 512, formatted);
 }
 
 // OFFSET: 0x008261E0
