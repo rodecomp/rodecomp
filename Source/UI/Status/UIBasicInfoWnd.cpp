@@ -379,6 +379,16 @@ int UIBasicInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
   return 0;
 }
 
+// OFFSET: 0x009974D0
+// FUNCTION: fn_52178
+void UIBasicInfoWnd::DrawHighTier() {
+  if (this->geometry.height == this->collapsedHeight) {
+    this->DrawCollapsed();
+  } else if (this->geometry.height == this->expandedHeight) {
+    this->DrawExpanded();
+  }
+}
+
 // OFFSET: 0x009974F0
 // FUNCTION: fn_13487
 void UIBasicInfoWnd::DrawExpanded() {
@@ -637,11 +647,7 @@ void UIBasicInfoWnd::Paint() {
   char text[128];
 
   if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
-    if (this->geometry.height == this->collapsedHeight) {
-      this->DrawCollapsed();
-    } else if (this->geometry.height == this->expandedHeight) {
-      this->DrawExpanded();
-    }
+    this->DrawHighTier();
     return;
   }
 

@@ -33,6 +33,7 @@ public:
 
   void SetHeight(int height);
   void RefreshLayout();
+  void DrawHighTier();
   void DrawExpanded();
   void DrawCollapsed();
 
