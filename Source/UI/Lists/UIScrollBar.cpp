@@ -2388,6 +2388,58 @@ void UIChatHisBox::RewrapLinkLines(std::vector<std::string>& wrapped, int mode) 
   }
 }
 
+// OFFSET: 0x00894DC0
+// FUNCTION: fn_52127
+void UIChatHisBox::JoinSplitLinkLines(std::vector<std::string>& lines) {
+  std::string remaining = "";
+  for (unsigned int line = 0; line < lines.size(); ++line) {
+    remaining = lines[line];
+    unsigned int offset = 0;
+    std::size_t position = remaining.find(g_itemLinkTagEnd);
+    while (position != std::string::npos) {
+      offset += position + g_itemLinkTagEnd.size();
+      remaining = remaining.substr(position + g_itemLinkTagEnd.size());
+      position = remaining.find(g_itemLinkTagEnd);
+    }
+
+    position = remaining.find(g_itemLinkTagBegin.substr(0, 2));
+    if (position != std::string::npos) {
+      offset += position;
+      remaining = remaining.substr(position);
+      if (line + 1 < lines.size()) {
+        remaining.append(lines[line + 1]);
+        lines[line + 1].swap(remaining);
+        lines[line] = lines[line].substr(0, offset);
+      }
+    }
+  }
+
+  remaining.clear();
+  const std::string open = "<";
+  const std::string close = ">";
+  for (unsigned int line = 0; line < lines.size(); ++line) {
+    remaining = lines[line];
+    unsigned int offset = 0;
+    std::size_t position = remaining.find(close);
+    while (position != std::string::npos) {
+      offset += position + close.size();
+      remaining = remaining.substr(position + close.size());
+      position = remaining.find(close);
+    }
+
+    position = remaining.find(open);
+    if (position != std::string::npos) {
+      offset += position;
+      remaining = remaining.substr(position);
+      if (line + 1 < lines.size()) {
+        remaining.append(lines[line + 1]);
+        lines[line + 1].swap(remaining);
+        lines[line] = lines[line].substr(0, offset);
+      }
+    }
+  }
+}
+
 // OFFSET: 0x0089DC30
 // FUNCTION: fn_11598
 void UIChatHisBox::AddItemLinkLine(const char* text, std::uint32_t& color, int mode) {
