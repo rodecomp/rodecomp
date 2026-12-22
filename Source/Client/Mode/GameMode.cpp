@@ -8282,13 +8282,7 @@ void CGameMode::InitializeState() {
     }
   }
 
-  if (g_replayAnimationScaling != 1) {
-    PACKET_CZ_NOTIFY_ACTORINIT packet;
-    packet.packetType = ID_CZ_NOTIFY_ACTORINIT;
-    GetRagConnection().Send(2, &packet);
-    GetRagConnection().ResetDeferred();
-    g_session.SetOption(5, 1);
-  }
+  this->SendActorInit();
 
   this->SendSyncRequest(true);
   g_weatherEffect.ResetEffect();
@@ -9115,12 +9109,29 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
       this->itemNameBalloon->SetIcon("", 0);
     }
 
-    UINameBalloonText* balloon = this->itemNameBalloon;
-    if (balloon) {
-      balloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
-      balloon->m_outlineColor = 0;
-    }
+    this->SetNameBalloonColor(this->itemNameBalloon, actor);
     this->PlaceWindowAtActor(this->itemNameBalloon, actor);
+  }
+}
+
+// OFFSET: 0x00CECAB0
+// FUNCTION: fn_50929
+void CGameMode::SendActorInit() {
+  if (g_replayAnimationScaling != 1) {
+    PACKET_CZ_NOTIFY_ACTORINIT packet;
+    packet.packetType = ID_CZ_NOTIFY_ACTORINIT;
+    GetRagConnection().Send(2, &packet);
+    GetRagConnection().ResetDeferred();
+    g_session.SetOption(5, 1);
+  }
+}
+
+// OFFSET: 0x00CECB10
+// FUNCTION: fn_50930
+void CGameMode::SetNameBalloonColor(UINameBalloonText* balloon, CGameActor* actor) {
+  if (balloon && actor) {
+    balloon->m_textColor = this->ActorNameColor(actor->GetEffectiveJob(-1), actor->render.accountId);
+    balloon->m_outlineColor = 0;
   }
 }
 

@@ -455,6 +455,8 @@ public:
   std::uint32_t FindChatRoomActorId(std::uint32_t key);
   std::string ActorName(std::uint32_t id);
   std::uint32_t ActorNameColor(int job, std::uint32_t aid);
+  void SetNameBalloonColor(UINameBalloonText* balloon, CGameActor* actor);
+  void SendActorInit();
   const CActorNameCard& LookupNameCard(std::uint32_t id);
   std::vector<char> BuildLegacyActorEntryPacket(CGameActor* actor);
   std::vector<char> BuildActorEntryPacket(CGameActor* actor, std::uint16_t packetType);
