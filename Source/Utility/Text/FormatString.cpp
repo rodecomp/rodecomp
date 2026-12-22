@@ -1,4 +1,8 @@
+#include <winsock2.h>
+
+#include "Network/NIPAddr.h"
 #include "Utility/Text/FormatString.h"
+#include "Utility/Text/SourceMessage.h"
 #include "Utility/Threading/NSyncObject.h"
 
 #include <array>
@@ -72,6 +76,28 @@ const char* FormatString(const char* format, ...) {
   va_end(args);
 
   return s_buffer.GetBuffer();
+}
+
+// OFFSET: 0x00734550
+// FUNCTION: fn_51755
+const char* FormatAddress(const NIPAddr& address) {
+  // GLOBAL: gl_30415
+  static ThreadSafeBuffer s_addressBuffer;
+  in_addr value;
+  value.s_addr = address.address;
+  StringFormat(s_addressBuffer.GetBuffer(), 2048, static_cast<std::size_t>(-1), "%s", inet_ntoa(value));
+
+  return s_addressBuffer.GetBuffer();
+}
+
+// OFFSET: 0x00734630
+// FUNCTION: fn_51756
+const char* FormatSourceMessage(const SourceMessage& message) {
+  // GLOBAL: gl_30416
+  static ThreadSafeBuffer s_messageBuffer;
+  StringFormat(s_messageBuffer.GetBuffer(), 2048, static_cast<std::size_t>(-1), "%s\n%s(%d)", message.text.c_str(), message.file.c_str(), message.line);
+
+  return s_messageBuffer.GetBuffer();
 }
 
 // OFFSET: 0x00AF62D0
