@@ -422,6 +422,44 @@ void Replay::CloseFile() {
   }
 }
 
+// OFFSET: 0x00B83F60
+// FUNCTION: fn_51369
+__forceinline bool Replay::ReadHeader() {
+  if (!this->file) {
+    return false;
+  }
+
+  std::fseek(this->file, 100, SEEK_SET);
+  std::memset(&this->header, 0, 0xC);
+  std::fread(&this->header, 0xC, 1, this->file);
+  if (this->header.signature != 0x52414705u && this->header.signature != 0x51404605u) {
+    return false;
+  }
+
+  ReplaySection section;
+  bool reading = true;
+  for (int index = 0; reading && index <= 0x1A; ++index) {
+    std::fread(&section, sizeof(section), 1, this->file);
+    if (section.id < 0 || section.id > 0x1A) {
+      reading = false;
+    } else {
+      this->sections[section.id].id = section.id;
+      this->sections[section.id].bytes = section.bytes;
+      this->sections[section.id].fileOffset = section.fileOffset;
+      section.id = 0;
+      section.bytes = 0;
+      section.fileOffset = 0;
+    }
+  }
+
+  if (this->ParseMetadata(this->ReadSection(2)) == 0xFFFFFFFFu) {
+    std::memset(&this->header, 0, sizeof(this->header));
+    return false;
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00B84340
 // FUNCTION: fn_19314
 std::uint32_t Replay::Duration() const {
@@ -869,33 +907,8 @@ __forceinline bool Replay::OpenFile(const char* path, int mode, int, int) {
     return false;
   }
 
-  std::fseek(this->file, 100, SEEK_SET);
-  std::memset(&this->header, 0, 0xC);
-  std::fread(&this->header, 0xC, 1, this->file);
-  if (this->header.signature == 0x52414705u || this->header.signature == 0x51404605u) {
-    ReplaySection section;
-
-    bool reading = true;
-
-    for (int index = 0; reading && index <= 0x1A; ++index) {
-      std::fread(&section, sizeof(section), 1, this->file);
-      if (section.id < 0 || section.id > 0x1A) {
-        reading = false;
-      } else {
-        this->sections[section.id].id = section.id;
-        this->sections[section.id].bytes = section.bytes;
-        this->sections[section.id].fileOffset = section.fileOffset;
-        section.id = 0;
-        section.bytes = 0;
-        section.fileOffset = 0;
-      }
-    }
-
-    if (this->ParseMetadata(this->ReadSection(2)) == 0xFFFFFFFFu) {
-      std::memset(&this->header, 0, sizeof(this->header));
-    } else {
-      return true;
-    }
+  if (this->ReadHeader()) {
+    return true;
   }
 
   if (this->file) {
