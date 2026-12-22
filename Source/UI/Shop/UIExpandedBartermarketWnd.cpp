@@ -175,10 +175,22 @@ void UIExpandedBartermarketWnd::DrawHoverRegion(int x, int y) {
   this->FillRegion(x + 32, y + 2, this->geometry.width - 90, 60, RGB(hoverRed, hoverGreen, hoverBlue));
 }
 
+// OFFSET: 0x008468A0
+// FUNCTION: fn_51581
+bool UIExpandedBarterItemPurchaseWnd::IsInEntryArea(int x, int y) {
+  return x >= 40 && x < this->geometry.width - 20 && y >= 17 && this->rowCount * 64 + 17 > y;
+}
+
+// OFFSET: 0x008468E0
+// FUNCTION: fn_51587
+bool UIExpandedBartermarketWnd::IsInEntryArea(int x, int y) {
+  return x >= 40 && x < this->geometry.width - 20 && y >= 17 && this->rowCount * 64 + 17 > y;
+}
+
 // OFFSET: 0x00845F60
 // FUNCTION: fn_10578
 std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
+  if (!this->IsInEntryArea(x, y)) {
     return std::make_pair(false, BarterMarketEntry());
   }
 
@@ -199,7 +211,7 @@ std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryAt(i
 // OFFSET: 0x00846110
 // FUNCTION: fn_10579
 std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
+  if (!this->IsInEntryArea(x, y)) {
     return std::make_pair(false, BarterMarketEntry());
   }
 
@@ -219,7 +231,7 @@ std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryAt(int x, 
 // OFFSET: 0x008462C0
 // FUNCTION: fn_10580
 std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryOrChunkAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
+  if (!this->IsInEntryArea(x, y)) {
     return std::make_pair(false, BarterMarketEntry());
   }
 
@@ -257,7 +269,7 @@ std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryOrCh
 // OFFSET: 0x00846590
 // FUNCTION: fn_10581
 std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryOrChunkAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
+  if (!this->IsInEntryArea(x, y)) {
     return std::make_pair(false, BarterMarketEntry());
   }
 
@@ -659,15 +671,16 @@ int UIExpandedBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intpt
   return 0;
 }
 
-// INLINED
+// OFFSET: 0x00845E80
+// FUNCTION: fn_51568
 __forceinline int UIExpandedBarterItemPurchaseWnd::GetEntryIndexAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
+  if (!this->IsInEntryArea(x, y)) {
     return -1;
   }
 
   const int row = (y - 17) / 64;
-  int index = 0;
   int visible = 0;
+  int index = 0;
   for (std::list<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it, ++index) {
     if (index >= this->firstRow) {
       if (visible == row) {
@@ -700,15 +713,16 @@ void UIExpandedBarterItemPurchaseWnd::OnLBtnDown(int x, int y) {
   }
 }
 
-// INLINED
+// OFFSET: 0x00845EF0
+// FUNCTION: fn_51575
 __forceinline int UIExpandedBartermarketWnd::GetEntryIndexAt(int x, int y) {
-  if (x < 40 || x >= this->geometry.width - 20 || y < 17 || this->rowCount * 64 + 17 <= y) {
+  if (!this->IsInEntryArea(x, y)) {
     return -1;
   }
 
   const int row = (y - 17) / 64;
-  int index = 0;
   int visible = 0;
+  int index = 0;
   for (std::list<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it, ++index) {
     if (index >= this->firstRow) {
       if (visible == row) {

@@ -37,6 +37,7 @@ public:
   __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
   __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
+  bool IsInEntryArea(int x, int y);
 
   /* 00B4 */ std::list<BarterMarketEntry> entries;
   /* 00BC */ UIResizer* resizer;
@@ -68,6 +69,7 @@ public:
   __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
   __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
+  bool IsInEntryArea(int x, int y);
 
   /* 00B4 */ std::list<BarterMarketEntry> entries;
   /* 00BC */ UIResizer* resizer;
