@@ -2252,6 +2252,10 @@ UICashEmotionPiece::UICashEmotionPiece()
     : UIWindow(0), m_packId(0), m_emotionId(0), m_button(nullptr), m_hoverable(false), m_hovered(false) {
 }
 
+// OFFSET: 0x007CBA70
+// FUNCTION: fn_51236
+UICashEmotionPiece::~UICashEmotionPiece() = default;
+
 // OFFSET: 0x007CBB30
 // FUNCTION: fn_09481
 void UICashEmotionPiece::Set(int packId, int emotionId, bool showTooltip, bool hoverable, bool locked) {
