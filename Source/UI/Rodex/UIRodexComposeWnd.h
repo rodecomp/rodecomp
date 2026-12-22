@@ -42,6 +42,7 @@ public:
   void OnRBtnDown(int x, int y) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  bool IsNumericText(const char* value);
   void InsertItemTag(const ITEM_INFO& item);
   void InsertSkillTag(int tagId);
   ITEM_INFO GetItemAtPoint(int x, int y);

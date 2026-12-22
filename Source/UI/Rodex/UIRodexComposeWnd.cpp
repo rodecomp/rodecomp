@@ -101,6 +101,19 @@ ITEM_INFO UIRodexComposeWnd::GetItemAtPoint(int x, int y) {
   return ITEM_INFO(0);
 }
 
+// OFFSET: 0x007FF5F0
+// FUNCTION: fn_52212
+bool UIRodexComposeWnd::IsNumericText(const char* value) {
+  std::string text(value);
+  for (auto it = text.begin(); it != text.end(); ++it) {
+    if ((*it < '0' || *it > '9') && *it != ' ') {
+      return false;
+    }
+  }
+
+  return true;
+}
+
 // OFFSET: 0x007FF710
 // FUNCTION: fn_10003
 void UIRodexComposeWnd::InsertItemTag(const ITEM_INFO& item) {
