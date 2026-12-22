@@ -639,6 +639,14 @@ void CThrowItemEffect::Render() {
   }
 }
 
+// OFFSET: 0x00B7E6C0
+// FUNCTION: fn_52272
+void CThrowItemEffect::RenderParticle(CParticle* particle) {
+  if (particle) {
+    particle->Render(true, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
+  }
+}
+
 // OFFSET: 0x00B7E700
 // FUNCTION: fn_19238
 void CThrowItemEffect::InitTrajectory(CParticle* particle) {
