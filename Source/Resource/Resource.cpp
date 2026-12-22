@@ -88,3 +88,11 @@ std::uint32_t CRes::Unlock() {
 const char* CRes::GetName() {
   return this->name.text;
 }
+
+// OFFSET: 0x00AF0C00
+// FUNCTION: fn_51408
+void CRes::SetName(const char* name, int type) {
+  this->name.Assign(name);
+  this->type = type;
+  this->lastUse = timeGetTime();
+}

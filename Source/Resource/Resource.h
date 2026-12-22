@@ -31,6 +31,7 @@ public:
   std::uint32_t Lock();
   std::uint32_t Unlock();
   const char* GetName();
+  void SetName(const char* name, int type);
 
   /* 0004 */ std::uint32_t references;
   /* 0008 */ std::uint32_t lastUse;
