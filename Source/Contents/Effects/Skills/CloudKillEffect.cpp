@@ -128,7 +128,42 @@ bool CCloudKillEffect::IsAlive() {
 
 // OFFSET: 0x006FD440
 // FUNCTION: fn_46273
-__forceinline void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
+void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const vector3d& origin = *reinterpret_cast<const vector3d*>(&particle->originX);
+  vector3d pos = {origin.x + this->position[0], origin.y + this->position[1], origin.z + this->position[2]};
+  const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
+  auto& frameDelay = particle->frameDelay;
+  const float speed = particle->acceleration + frameDelay;
+  frameDelay = speed;
+  const float* values = particle->rotation.values;
+  vector3d velocity = {values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9],
+                       values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10],
+                       values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
+  velocity += particle->velocity;
+  particle->velocity = velocity;
+  pos += particle->velocity;
+  particle->position = pos;
+  const float& spin = particle->spin;
+  particle->angle = spin + particle->angle;
+  const float& animationParameter = particle->animationParameter;
+  float fade = animationParameter;
+  const float alpha = static_cast<float>(particle->alpha);
+  const int age = particle->elapsedFrames;
+  if (age == fadeFrame) {
+    fade = -(alpha / static_cast<float>(this->spriteLifetimeFrames - age));
+  }
+  const float level = alpha + fade;
+  const float positive = level < 0.0f ? 0.0f : level;
+  particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
+  particle->animationParameter = fade;
+}
+
+// INLINED
+__forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* particle) {
   if (!particle) {
     return;
   }
@@ -253,7 +288,7 @@ void CCloudKillEffect::OnProcess() {
       FreeParticle(particle);
       this->sprites.erase(it++);
     } else {
-      this->UpdateSprite(particle);
+      this->UpdateSpriteForProcess(particle);
       ++particle->elapsedFrames;
       ++it;
     }

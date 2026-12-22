@@ -24,6 +24,8 @@ public:
   void UpdateSprite(CSpriteParticle* particle);
   // INLINED
   void UpdateParticleForProcess(CSpriteParticle* particle);
+  // INLINED
+  void UpdateSpriteForProcess(CSpriteParticle* particle);
   void RenderParticle(CParticle* particle);
   void RenderSprite(CParticle* particle);
 
