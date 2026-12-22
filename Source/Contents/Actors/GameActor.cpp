@@ -1227,3 +1227,39 @@ void CGameActor::CreateHallucinationPc(
 bool CGameActor::HasActiveMercenaryAI() {
   return this->merAI && this->merAI->state;
 }
+
+// OFFSET: 0x00CAD970
+// FUNCTION: fn_51989
+const char* CRenderObject::GetSpriteName() {
+  if (!this->render.sprite) {
+    return nullptr;
+  }
+
+  return this->render.sprite->GetName();
+}
+
+// OFFSET: 0x00CC4C50
+// FUNCTION: fn_51990
+void CGameActor::ClearTetraBalls(int effectId) {
+  switch (effectId) {
+  case EF_TETRA_FIRE:
+    this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_FIRE, 0, 0, 0, 0, 0);
+    break;
+  case EF_TETRA_WATER:
+    this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_WATER, 0, 0, 0, 0, 0);
+    break;
+  case EF_TETRA_WIND:
+    this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_WIND, 0, 0, 0, 0, 0);
+    break;
+  case EF_TETRA_GROUND:
+    this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI_GROUND, 0, 0, 0, 0, 0);
+    break;
+  }
+
+  this->movementState[0] = 0;
+  this->movementState[1] = 0;
+  this->movementState[2] = 0;
+  this->movementState[3] = 0;
+  this->movementState[4] = 0;
+  this->movementState[5] = 0;
+}

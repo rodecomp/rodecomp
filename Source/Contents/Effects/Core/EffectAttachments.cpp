@@ -20,3 +20,15 @@ bool EffectActor::Contains(const CRagEffect* effect) const {
 bool EffectActor::EffectVisible() const {
   return this->render.visible != 0 && this->render.enabled != 0;
 }
+
+// OFFSET: 0x00CB4030
+// FUNCTION: fn_51991
+CRagEffect* EffectActor::FindEffect(int id) const {
+  for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
+    if (*it && (*it)->type == id) {
+      return *it;
+    }
+  }
+
+  return nullptr;
+}

@@ -106,6 +106,7 @@ public:
   void SetInstantValue(int key, std::int64_t value);
   int GetInstant(int key) const;
   const char* GetActName();
+  const char* GetSpriteName();
   __declspec(noinline) CActRes* GetActRes();
   void SetFrameSequence(
     int animation, int firstFrame, int lastFrame, int finishAnimation, int finishFrame, int timed, std::uint32_t duration, int loop

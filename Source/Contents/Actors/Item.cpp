@@ -176,6 +176,31 @@ int CItem::GetGradeDropEffect(int grade) const {
   return gradeEffectId;
 }
 
+// OFFSET: 0x00D8B4C0
+// FUNCTION: fn_51992
+int CItem::GetRandomOptionEffect(int count) const {
+  int effect = -1;
+  switch (count) {
+  case 1:
+    effect = EF_RANDOMOPT_SILVER;
+    break;
+  case 2:
+    effect = EF_RANDOMOPT_BLUE;
+    break;
+  case 3:
+    effect = EF_DROPITEM_YELLOW;
+    break;
+  case 4:
+    effect = EF_DROPITEM_PURPLE;
+    break;
+  case 5:
+    effect = EF_RANDOMOPT_ORANGE;
+    break;
+  }
+
+  return effect;
+}
+
 // OFFSET: 0x00D8B720
 // FUNCTION: fn_22252
 void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {

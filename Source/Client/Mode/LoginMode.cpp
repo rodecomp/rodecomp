@@ -392,6 +392,12 @@ void CLoginMode::ReceiveNotifyError(const LoginMessagePacket* packet) {
   this->pendingCursorType = LOGIN_STATE_LOGIN;
 }
 
+// OFFSET: 0x00D8D310
+// FUNCTION: fn_51994
+void CLoginMode::ReportLoginError(int argument, int code) {
+  this->ShowLoginError(code, argument);
+}
+
 // OFFSET: 0x00D8D330
 // FUNCTION: fn_48737
 void CLoginMode::ReceiveShutdownNotify(const ShutdownNoticePacket* packet) {

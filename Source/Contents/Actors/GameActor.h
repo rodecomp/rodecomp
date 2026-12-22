@@ -339,6 +339,7 @@ public:
   void AddMoveDistance(const vector3d& previous, int unused);
   void AdjustDummyDirection(int& direction);
   void SetAccel(float value);
+  void ClearTetraBalls(int effectId);
   int MountedJob(int job, std::uint32_t flags);
   void CreateHallucinationPc(int job, int sex, int head, const vector3d* position, int alpha, int weapon, int shield, int bodyPalette);
 };

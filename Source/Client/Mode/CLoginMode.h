@@ -429,6 +429,7 @@ public:
   void ReceiveRecoverOverweightPenalty(const IntValuePacket* packet);
   void ReceiveRefuseZoneEnter(const unsigned char* packet);
   void PollNetworkStatus();
+  void ReportLoginError(int argument, int code);
   void SetKeycryptErrorInfo(const char* text);
   char* MakeTickText(char* output, int length);
 };
