@@ -6,6 +6,17 @@
 #include <ctime>
 #include <io.h>
 
+// OFFSET: 0x00732D60
+// FUNCTION: fn_51757
+NFileLog::NFileLog(const char* directoryName, const char* filePrefix, bool enabled)
+    : enabled(enabled), fileIndex(0), fileSize(0) {
+  this->initialized = false;
+  InitializeCriticalSection(&this->criticalSection);
+  if (this->Initialize(directoryName, filePrefix)) {
+    this->initialized = true;
+  }
+}
+
 // OFFSET: 0x00732E70
 // FUNCTION: fn_07589
 bool NFileLog::Initialize(const char* directoryName, const char* filePrefix) {
@@ -89,5 +100,23 @@ void NFileLog::DeleteExpiredLogs(const char* directoryName, const char* prefix, 
       }
     } while (FindNextFileA(search, &found));
     FindClose(search);
+  }
+}
+
+// OFFSET: 0x007337E0
+// FUNCTION: fn_51759
+bool NFileLog::IsEnabled() const {
+  if (!this) {
+    return false;
+  }
+
+  return this->enabled;
+}
+
+// OFFSET: 0x007337F0
+// FUNCTION: fn_51760
+void NFileLog::SetEnabled(bool enabled) {
+  if (this) {
+    this->enabled = enabled;
   }
 }

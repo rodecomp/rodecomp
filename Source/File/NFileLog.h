@@ -11,10 +11,14 @@ public:
     DeleteCriticalSection(&this->criticalSection);
   }
 
+  NFileLog(const char* directoryName, const char* filePrefix, bool enabled);
+  bool IsEnabled() const;
+  void SetEnabled(bool enabled);
   bool Initialize(const char* directoryName, const char* prefix);
   void DeleteExpiredLogs(const char* directoryName, const char* prefix, unsigned days);
 
-  /* 0004 */ std::uint32_t padding_0004;
+  /* 0004 */ bool initialized;
+  /* 0005 */ bool enabled;
   /* 0008 */ CRITICAL_SECTION criticalSection;
   /* 0020 */ char directory[1024];
   /* 0420 */ char prefix[1024];
