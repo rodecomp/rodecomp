@@ -406,6 +406,7 @@
   "Source/Client/Input/ImeHelper.cpp": 0,
   "Source/Client/Input/ImeInput.cpp": 0,
   "Source/Client/Input/InputCharset.cpp": 0,
+  "Source/Client/Input/KeyboardSecurity.cpp": 0,
   "Source/Contents/Actors/ActorComdatAnchors.cpp": 4,
   "Source/Contents/Actors/ActorNameCard.cpp": 4,
   "Source/Client/Input/Language.cpp": 0,
