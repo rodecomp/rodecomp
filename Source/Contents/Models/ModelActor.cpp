@@ -50,11 +50,12 @@ C3dActorV1::~C3dActorV1() {
 C3dActorV2::C3dActorV2() : framesPerSecond(0), duration(0), startTick(GetTickCount()) {
 }
 
-// INLINED
+// OFFSET: 0x00AB6590
+// FUNCTION: fn_52355
 C3dActorV2::~C3dActorV2() {
-  for (C3dNodeV2*& root : this->roots) {
-    delete root;
-    root = nullptr;
+  for (auto it = this->roots.begin(); it != this->roots.end(); ++it) {
+    delete *it;
+    *it = nullptr;
   }
 
   this->roots.clear();
