@@ -8,7 +8,7 @@
 #include "Utility/Text/FormatString.h"
 #include <vector>
 
-template __declspec(noinline) void std::vector<BitmapTabEntry>::clear() noexcept;
+template void std::vector<BitmapTabEntry>::clear() noexcept;
 
 
 template <>

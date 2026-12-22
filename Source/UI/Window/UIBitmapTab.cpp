@@ -15,6 +15,12 @@ static void DrawTabBitmap(UIWindow* window, int& y, const char* format, int suff
   }
 }
 
+// OFFSET: 0x0084EBD0
+// FUNCTION: fn_52357
+UIBitmapTab::UIBitmapTab() : UIWindow(false) {
+  this->tabs.clear();
+}
+
 // OFFSET: 0x0085BBC0
 // FUNCTION: fn_10797
 void UIBitmapTab::Paint() {
