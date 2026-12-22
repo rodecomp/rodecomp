@@ -10,12 +10,15 @@
 #include "Contents/Items/ItemLink.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Lists/UIChatHisBox.h"
+#include "UI/Lists/UIComboBox.h"
 #include "UI/Lists/UIListBox.h"
 #include "UI/Lists/UIListBoxID.h"
 #include "UI/Lists/UIMemberListBox.h"
 #include "Render/Text/FontCache.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Navigation/NavigationLink.h"
+#include "UI/Navigation/UIListBoxNavi.h"
+#include "UI/SelectPackageItemBox/UIPackageBoxNameList.h"
 #include "UI/Text/PixelTextWrapping.h"
 #include "UI/Text/TextTags.h"
 #include "UI/Window/WindowManagerWindows.h"
@@ -57,6 +60,20 @@ UIServerListBox::UIServerListBox() : UIListBox(), balloon(nullptr) {
 // OFFSET: 0x00871040
 // FUNCTION: fn_11105
 UIListBox::~UIListBox() = default;
+
+// OFFSET: 0x008711A0
+// FUNCTION: fn_51362
+UIListBoxNavi::~UIListBoxNavi() {
+  this->lineColors.clear();
+}
+
+// OFFSET: 0x00871480
+// FUNCTION: fn_51365
+UIPackageBoxNameList::~UIPackageBoxNameList() = default;
+
+// OFFSET: 0x008705B0
+// FUNCTION: fn_51356
+UIComboBox::~UIComboBox() = default;
 
 // OFFSET: 0x008704D0
 // FUNCTION: fn_11101
