@@ -67,6 +67,7 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Math/Vector3d.h"
 #include "Utility/Text/FormatString.h"
+#include "Utility/Text/LanguageCharset.h"
 
 #include <algorithm>
 #include <cstdint>
@@ -3675,4 +3676,164 @@ void CGameMode::ReceiveSearchStoreItemsOld(const unsigned char* packet) {
   if (window) {
     window->SendMsg(nullptr, UM_REFRESH, 1, 184, 0, 0);
   }
+}
+
+// OFFSET: 0x00D3E680
+// FUNCTION: fn_50859
+void CGameMode::ReceiveCoupleRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_COUPLE*>(data);
+  char name[25];
+  strncpy(name, packet->name, 24);
+  name[24] = 0;
+  this->lastCoupleIds[0] = packet->aid;
+  this->lastCoupleIds[1] = packet->gid;
+  g_windowMgr.EnsureWindow(WID_COUPLEACCEPTWND)->SendMsg(nullptr, UM_SET_COUPLE_MSG, static_cast<int>(packet->gid), reinterpret_cast<std::intptr_t>(name), 0,
+                                       0);
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_DELETE_FRIENDS {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t aid;
+  /* 0006 */ std::uint32_t cid;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D3E700
+// FUNCTION: fn_51419
+void CGameMode::ReceiveFriendDeleted(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_DELETE_FRIENDS*>(data);
+  if (g_session.RemoveFriendByCharacterId(packet->cid)) {
+    g_session.RefreshMessengerGroupWindow();
+  }
+}
+
+// OFFSET: 0x00D3F3A0
+// FUNCTION: fn_51420
+void CGameMode::ReceiveCashShopUpdate(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SE_CASHSHOP_OPEN2*>(data);
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_CASHSHOP_WND)) {
+    window->SendMsg(nullptr, UM_UPDATE_CASHSHOP_BALANCE, packet->cashPoints, packet->kafraPoints, 0, 0);
+  }
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_SSILIST_ITEM_CLICK_ACK {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::int16_t x;
+  /* 0004 */ std::int16_t y;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D3F840
+// FUNCTION: fn_51421
+void CGameMode::ReceiveSearchStorePosition(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SSILIST_ITEM_CLICK_ACK*>(data);
+  g_session.storeSearchX = packet->x;
+  g_session.storeSearchY = packet->y;
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_SAY_DIALOG2 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t length;
+  /* 0004 */ int npcId;
+  /* 0008 */ unsigned char type;
+  /* 0009 */ char text[1];
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D3F860
+// FUNCTION: fn_51422
+void CGameMode::ReceiveSayDialog2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SAY_DIALOG2*>(data);
+  this->isOnQuest = 1;
+  this->lastNaid = packet->npcId;
+  unsigned int length = packet->length - 9;
+  char text[0x803];
+  if (g_serviceType == ServiceGermany) {
+    sprintf(text, "|%02x", LanguageCharset(31));
+    memcpy(text + 3, packet->text, length);
+    length += 3;
+  } else {
+    memcpy(text, packet->text, length);
+  }
+  text[length] = 0;
+  g_windowMgr.EnsureWindow(WID_SAYDIALOGWND_OVERLAY)->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(text), packet->npcId, 0, 0);
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_SAY_DIALOG {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t length;
+  /* 0004 */ int npcId;
+  /* 0008 */ char text[1];
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D3F940
+// FUNCTION: fn_51423
+void CGameMode::ReceiveSayDialog(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SAY_DIALOG*>(data);
+  this->isOnQuest = 1;
+  this->lastNaid = packet->npcId;
+  unsigned int length = packet->length - 8;
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_SAYDIALOGWND);
+  char text[0x803];
+  if (g_serviceType == ServiceGermany) {
+    sprintf(text, "|%02x", LanguageCharset(31));
+    memcpy(text + 3, packet->text, length);
+    length += 3;
+  } else {
+    memcpy(text, packet->text, length);
+  }
+  text[length] = 0;
+  window->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(text), packet->npcId, 0, 0);
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_SHOWDIGIT {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char type;
+  /* 0003 */ int value;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D405A0
+// FUNCTION: fn_51424
+void CGameMode::ReceiveShowDigit(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SHOWDIGIT*>(data);
+  switch (packet->type) {
+  case SHOW_DIGIT_STATIC:
+    g_session.m_timeAttackCountdown = packet->value * 1000;
+    g_session.m_timeAttackMode = TIME_ATTACK_STATIC;
+    break;
+  case SHOW_DIGIT_COUNTDOWN:
+    g_session.m_timeAttackCountdown = timeGetTime() + packet->value * 1000;
+    g_session.m_timeAttackMode = TIME_ATTACK_ELAPSED;
+    break;
+  case SHOW_DIGIT_ELAPSED:
+    g_session.m_timeAttackCountdown = timeGetTime() - packet->value * 1000;
+    g_session.m_timeAttackMode = TIME_ATTACK_REMAINING;
+    break;
+  case SHOW_DIGIT_FRAME_COUNTDOWN:
+    g_session.m_timeAttackCountdown = packet->value * 30 + 29;
+    g_session.m_timeAttackMode = TIME_ATTACK_FRAME_COUNTDOWN;
+    break;
+  }
+  g_session.m_timeAttackVisible = 1;
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_SKILLINFO_DELETE {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t skillId;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D40680
+// FUNCTION: fn_51425
+void CGameMode::ReceiveSkillDeleted(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SKILLINFO_DELETE*>(data);
+  g_session.RemoveSkill(packet->skillId);
 }

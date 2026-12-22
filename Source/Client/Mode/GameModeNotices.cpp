@@ -8955,3 +8955,138 @@ void CGameMode::ReceiveStoreResult(unsigned char kind, unsigned char result) {
 
   g_windowMgr.CloseWaitDBSaveWindow();
 }
+
+enum DisconnectCharacterResult : unsigned char {
+  DISCONNECT_CHARACTER_FAILED = 0,
+  DISCONNECT_CHARACTER_SUCCESS = 1,
+};
+
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_DISCONNECT_CHARACTER {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D1C230
+// FUNCTION: fn_51410
+void CGameMode::ReceiveDisconnectCharacterAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_DISCONNECT_CHARACTER*>(data);
+  char text[80];
+  sprintf(text, LookupMessage(packet->result == DISCONNECT_CHARACTER_FAILED ? MSI_FAIL_DISCONNECT_CHARACTER : MSI_SUCCESS_DISCONNECT_CHARACTER));
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x32FF, 0, 0, 0);
+}
+
+// OFFSET: 0x00D496B0
+// FUNCTION: fn_51427
+void CGameMode::ReceiveGuildMenuInterfaceAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
+  g_guildInfo.guildTabBitmask = packet->value;
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_REQ_ALLY_GUILD {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char answer;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D4A430
+// FUNCTION: fn_51428
+void CGameMode::ReceiveGuildAllyAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_ALLY_GUILD*>(data);
+  switch (packet->answer) {
+  case REQALLYGUILD_ALREADY_ALLIED: {
+    const char* text = LookupMessage(MSI_REQALLYGUILD_ALREADY_ALLIED);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    break;
+  }
+  case REQALLYGUILD_REJECT: {
+    const char* text = LookupMessage(MSI_REQALLYGUILD_REJECT);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    break;
+  }
+  case REQALLYGUILD_ACCEPT: {
+    const char* text = LookupMessage(MSI_REQALLYGUILD_ACCEPT);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+    break;
+  }
+  case REQALLYGUILD_OVERSIZE: {
+    const char* text = LookupMessage(MSI_REQALLYGUILD_OVERSIZE);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    break;
+  }
+  case REQMYGUILD_OVERSIZE: {
+    const char* text = LookupMessage(MSI_REQALLYMYGUILD_OVERSIZE);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    break;
+  }
+  case REQALLYGUILD_DISABLE: {
+    const char* text = LookupMessage(MSI_GUILD_ALLY_REQUEST_DISABLE);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    break;
+  }
+  }
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub {
+  /* 0000 */ int aid;
+  /* 0004 */ int gid;
+  /* 0008 */ int position;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D4A4D0
+// FUNCTION: fn_51429
+void CGameMode::ReceiveGuildMemberPositionChangeAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub);
+  for (int i = 0; i < count; ++i) {
+    const PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub* record = reinterpret_cast<const PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub*>(packet + 1) + i;
+    g_guildInfo.ChangeMemberPosition(record->aid, record->gid, record->position);
+    if (record->position == 0) {
+      g_guildInfo.SetMasterCharacterId(record->gid);
+    }
+  }
+  if (UIWindow* window = g_windowMgr.LookupWindow(WID_GUILDMEMBERMANAGEWND)) {
+    window->SendMsg(nullptr, UM_SET_DISABLE, 0, 0, 0, 0);
+  }
+  g_windowMgr.RefreshGuildWindows();
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_REQ_HOSTILE_GUILD {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D4A5C0
+// FUNCTION: fn_51430
+void CGameMode::ReceiveGuildHostileAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_HOSTILE_GUILD*>(data);
+  switch (packet->result) {
+  case RESULT_HOSTILE_SUCCESS: {
+    const char* text = LookupMessage(MSI_HOSTILE_GUILD_SUCCEESS);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+    break;
+  }
+  case RESULT_HOSTILE_OVERSIZE: {
+    const char* text = LookupMessage(MSI_TOO_MANY_HOSTILE_GUILD);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    break;
+  }
+  case RESULT_HOSTILE_ALREADY_HOSTILE: {
+    const char* text = LookupMessage(MSI_ALREADY_REGISTERED_HOSTILE_GUILD);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    break;
+  }
+  case RESULT_HOSTILE_DISABLE: {
+    const char* text = LookupMessage(MSI_GUILD_HOSTILE_REQUEST_DISABLE);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    break;
+  }
+  }
+}

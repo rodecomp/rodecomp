@@ -22727,7 +22727,7 @@ struct PACKET_ZC_UPDATE_MAPINFO {
 
 struct PACKET_ZC_NOTIFY_MAPPROPERTY {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t property;
+  /* 0002 */ std::int16_t property;
 };
 
 struct PACKET_ZC_PROPERTY_PET {
@@ -30895,3 +30895,162 @@ void CGameMode::ReceiveSkillSelectRequest(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D1A070
+// FUNCTION: fn_51409
+void CGameMode::ReceiveSkillInfoUpdate3(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SKILLINFO_UPDATE3*>(data);
+  this->ReceiveSkillUpdate(packet->id, packet->level, packet->sp, packet->upFlag, packet->range, packet->inf, packet->level2);
+}
+
+// OFFSET: 0x00D1DE70
+// FUNCTION: fn_51411
+void CGameMode::ReceiveActorNameByGid(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ActorNamePacket*>(data);
+  SetPlayerName(packet->aid, std::string(packet->name, packet->name + sizeof(packet->name)).c_str());
+}
+
+// OFFSET: 0x00D203B0
+// FUNCTION: fn_51412
+void CGameMode::ReceiveCartItemAdded(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ADD_ITEM_TO_CART*>(data);
+  ITEM_INFO item;
+  item.itemIndex = packet->index;
+  item.quantity = packet->amount;
+  item.SetItemId(packet->itemId);
+  item.identified = packet->identified;
+  item.damaged = packet->damaged;
+  item.refiningLevel = packet->refine;
+  for (int card = 0; card < 4; ++card) {
+    item.cards[card] = packet->cards.cards[card];
+  }
+  g_session.AddMerchantShopItem(item);
+}
+
+// OFFSET: 0x00D21810
+// FUNCTION: fn_51413
+void CGameMode::ReceiveBarterMarketItemInfo(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_barterMarketItemMgr->Clear();
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_NPC_BARTER_MARKET_ITEMINFO_sub);
+  for (int i = 0; i < count; ++i) {
+    const PACKET_ZC_NPC_BARTER_MARKET_ITEMINFO_sub entry = reinterpret_cast<const PACKET_ZC_NPC_BARTER_MARKET_ITEMINFO_sub*>(packet + 1)[i];
+    BarterMarketItem item;
+    char itemName[33] = {};
+    _itoa(entry.nameId, itemName, 10);
+    item.name = itemName;
+    item.value = entry.amount;
+    item.itemType = entry.type;
+    item.currencyItemId = entry.currencyNameId;
+    item.currencyAmount = entry.currencyAmount;
+    item.flag_24 = true;
+    item.amount = entry.weight / 10;
+    item.flag_38 = entry.amount == -1;
+    item.id = entry.index;
+    g_barterMarketItemMgr->PushItem(item);
+  }
+  g_windowMgr.EnsureWindow(WID_BARTERMARKETWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  g_windowMgr.EnsureWindow(WID_BARTERITEMPURCHASEWND)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+}
+
+// OFFSET: 0x00D26860
+// FUNCTION: fn_51414
+void CGameMode::ReceiveQuestDeleted(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_DEL_QUEST*>(data);
+  std::string title = g_renewQuestMgr->GetOngoingQuest(packet->questId).m_title;
+  CRenewQuestMgr* manager = g_renewQuestMgr;
+  unsigned int id = packet->questId;
+  manager->m_ongoingQuests.erase(id);
+  manager->UpdateQuestWindows();
+  std::string message = FormatOwnedString(LookupMessage(MSI_DELETE_QUEST), title.c_str());
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), 0xFFFF, 19, 0, 0);
+}
+
+// OFFSET: 0x00D26B00
+// FUNCTION: fn_51415
+void CGameMode::ReceiveCartItemDeleted(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_DELETE_ITEM_FROM_STORE*>(data);
+  ITEM_INFO item;
+  item.itemIndex = packet->index;
+  item.quantity = packet->amount;
+  g_session.RemoveCartItem(item);
+  this->inventoryChanged = 1;
+}
+
+// OFFSET: 0x00D2C090
+// FUNCTION: fn_51416
+void CGameMode::ReceiveActorHighJump(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_POSITION_TO_GROUPM*>(data);
+  vector3d position{0.0f, 0.0f, 0.0f};
+  g_modeMgr.GetGameMode()->CellCenter(packet->xPos, packet->yPos, position.x, position.z);
+  position.y = this->scene->terrain->Height(position.x, position.z);
+  if (packet->aid == g_session.m_aid) {
+    CPlayer* player = this->scene->player;
+    player->damageDest = {position.x, position.z};
+    this->scene->player->placement.position = position;
+  } else if (CGameActor* actor = static_cast<CGameActor*>(this->scene->GetGameActorByAID(packet->aid))) {
+    actor->damageDest = {position.x, position.z};
+    actor->placement.position = position;
+  }
+}
+
+// OFFSET: 0x00D34320
+// FUNCTION: fn_51417
+void CGameMode::ReceivePartyMemberHp(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_HP_TO_GROUPM*>(data);
+  if (g_session.IsMercenaryAid(packet->aid)) {
+    return;
+  }
+  if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->aid)) {
+    actor->SendMsg(nullptr, AM_UPDATEGAGE, packet->hp, packet->maxHp, 0, 0, 0, 0);
+  }
+  if (g_windowMgr.messengerGroupWnd) {
+    g_windowMgr.messengerGroupWnd->SendMsg(nullptr, UM_COMMAND, ID_UPDATE_MEMBER_HP, static_cast<int>(packet->aid), packet->hp, packet->maxHp);
+  }
+  g_windowMgr.NotifyItemWindows(static_cast<int>(packet->aid), packet->hp, packet->maxHp);
+}
+
+// OFFSET: 0x00D34510
+// FUNCTION: fn_51418
+void CGameMode::ReceiveMapPropertyNotice(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MAPPROPERTY*>(data);
+  g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
+  if (packet->property == MAPPROPERTY_FREEPVPZONE) {
+    this->scene->isPKZone = 1;
+  } else if (packet->property == MAPPROPERTY_EVENTPVPZONE) {
+    this->scene->isEventPVPMode = 1;
+  } else if (packet->property == MAPPROPERTY_PKSERVERZONE) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PKZONE)), 0x9B9BFF, 0, 0, 0);
+  } else if (packet->property == MAPPROPERTY_PVPSERVERZONE) {
+    this->scene->isPKZone = 1;
+  } else if (packet->property == MAPPROPERTY_AGITZONE) {
+    this->scene->isSiegeMode = 1;
+    g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
+  }
+  if (g_session.GetMapProperty0F()) {
+    g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, 1);
+  }
+  if (g_serviceType) {
+    g_mapPropertyMgr->Clear();
+  }
+}
+
+// OFFSET: 0x00D428F0
+// FUNCTION: fn_51426
+void CGameMode::ReceiveSkillInfoList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  const int count = (static_cast<std::uint16_t>(packet->length) - sizeof(PacketLengthHeader)) / sizeof(SkillListRecord);
+  std::vector<SkillListEntry> skills;
+  for (int i = 0; i < count; ++i) {
+    const SkillListRecord* record = reinterpret_cast<const SkillListRecord*>(packet + 1) + i;
+    SkillListEntry entry = {};
+    entry.id = record->id;
+    entry.type = record->type;
+    entry.level = record->level;
+    entry.spCost = record->spCost;
+    entry.range = record->range;
+    entry.upgradable = record->upgradable;
+    entry.learnedLevel = record->level;
+    skills.push_back(entry);
+  }
+  this->ReceiveSkillList(static_cast<std::int16_t>(packet->packetType), skills);
+}
