@@ -10,6 +10,7 @@ public:
   CEmbedFont();
   virtual ~CEmbedFont();
   void Reset();
+  void SetRootUrl(const char* url);
   int LoadModule();
   int UnloadModule();
   int DeleteEmbeddedFont(HANDLE fontReference, ULONG flags, ULONG* status);

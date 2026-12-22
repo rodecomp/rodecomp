@@ -229,3 +229,11 @@ int CEmbedFont::LoadEmbeddedFont(HANDLE* fontReference, ULONG flags, ULONG* priv
   }
   return 0;
 }
+
+// OFFSET: 0x00ADD730
+// FUNCTION: fn_52092
+void CEmbedFont::SetRootUrl(const char* url) {
+  if (url != nullptr) {
+    std::strcpy(this->m_rootUrl, url);
+  }
+}
