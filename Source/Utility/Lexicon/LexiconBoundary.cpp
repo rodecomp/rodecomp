@@ -139,8 +139,8 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
     positions[0] = 0;
     unsigned char run = 0;
     bool failed = false;
-    const unsigned char* scan = start;
     const unsigned char* entry = data;
+    const unsigned char* scan = start;
     union {
       unsigned int offset;
       unsigned char bytes[4];
@@ -269,7 +269,7 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
     if (!count) {
       run = 1;
     } else {
-      int chosen = 0;
+      unsigned char chosen = 0;
       int best = 0;
       int longest = 0;
       if (count == 1 && !this->MatchLexicon(data, start, start + positions[0], end, 0)) {
