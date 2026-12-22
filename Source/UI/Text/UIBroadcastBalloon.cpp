@@ -12,6 +12,10 @@
 UIBroadcastBalloon::UIBroadcastBalloon() : UIWindow(0) {
 }
 
+// OFFSET: 0x007C2C50
+// FUNCTION: fn_51310
+UIBroadcastBalloon::~UIBroadcastBalloon() = default;
+
 // OFFSET: 0x007C2D70
 // FUNCTION: fn_09333
 void UIBroadcastBalloon::AddMessage(int category, const BroadcastBalloonMessage& message) {

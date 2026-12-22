@@ -52,6 +52,7 @@ struct BroadcastBalloonMessage {
 class UIBroadcastBalloon : public UIWindow {
 public:
   UIBroadcastBalloon();
+  ~UIBroadcastBalloon() override;
   void Paint() override;
   bool CanHitTest() override;
   void OnProcess() override;
