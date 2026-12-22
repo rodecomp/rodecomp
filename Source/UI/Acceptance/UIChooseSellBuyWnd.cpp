@@ -3526,16 +3526,19 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       TakeoffEquipAllPacket packet;
       if (this->m_page == EQUIPMENT_PAGE_COSTUME) {
         packet.location = 0x3F7C00;
+        packet.packetType = ID_CZ_REQ_TAKEOFF_EQUIP_ALL2;
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        UIBitmapButton* button = this->unequipButton;
+        button->SetDisabled(1);
+        button->Invalidate();
       } else if (this->m_page == EQUIPMENT_PAGE_NORMAL) {
         packet.location = 0x83FF;
-      } else {
-        break;
+        packet.packetType = ID_CZ_REQ_TAKEOFF_EQUIP_ALL2;
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        UIBitmapButton* button = this->unequipButton;
+        button->SetDisabled(1);
+        button->Invalidate();
       }
-      packet.packetType = ID_CZ_REQ_TAKEOFF_EQUIP_ALL2;
-      GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      UIBitmapButton* button = this->unequipButton;
-      button->SetDisabled(1);
-      button->Invalidate();
       break;
     }
     case ID_EQUIPMENT_PROPERTIES:
