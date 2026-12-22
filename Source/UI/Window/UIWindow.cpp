@@ -410,6 +410,12 @@ bool UIWindow::NeedsFrameRefresh() {
   return false;
 }
 
+// OFFSET: 0x00A81D10
+// FUNCTION: fn_52129
+bool UIWindow::IsPointInBounds(int left, int top, int right, int bottom, int x, int y) const {
+  return left < x && right > x && bottom > y && top < y;
+}
+
 // OFFSET: 0x00A81D40
 // FUNCTION: fn_16987
 void UIWindow::Move(int x, int y) {
@@ -1110,6 +1116,25 @@ int UIWindow::Contains(const UIWindow* window) const {
   }
 
   return 0;
+}
+
+// OFFSET: 0x00A7B2B0
+// FUNCTION: fn_52128
+std::string ReverseText(const char* text) {
+  std::string reversed;
+  char buffer[255];
+  const char* end = text + std::strlen(text);
+  while (text < end) {
+    const char* last = CharPrevExA(static_cast<WORD>(g_textCodePage), text, end, 0);
+    reversed += last;
+    const std::size_t length = std::strlen(text) - std::strlen(last);
+    std::strcpy(buffer, text);
+    buffer[length] = '\0';
+    text = buffer;
+    end = buffer + length;
+  }
+
+  return reversed;
 }
 
 // OFFSET: 0x00A7B3F0

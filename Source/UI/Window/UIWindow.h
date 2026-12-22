@@ -141,6 +141,7 @@ public:
   tagPOINT ScreenToParent(int x, int y) const;
   void PlaceBeside(UIWindow* anchor);
   bool CalculateUIPosNearSide(UIWindow* anchor);
+  bool IsPointInBounds(int left, int top, int right, int bottom, int x, int y) const;
   UIWindow* FindUid(std::uint32_t uid);
   // INLINED
   int Height() const {
