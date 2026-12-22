@@ -1576,6 +1576,29 @@ static std::shared_ptr<AES> __stdcall CreateHeaderCipher(const PakObfuscated<Pak
   return cipher;
 }
 
+struct PakByteRandom {
+  /* 0000 */ std::ranlux24 m_engine;
+  /* 00CC */ std::uniform_int_distribution<int> m_distribution;
+
+  // INLINED
+  explicit PakByteRandom(unsigned int seed) : m_engine(seed), m_distribution(0, 255) {
+  }
+
+  // INLINED
+  std::uint8_t Next() {
+    return static_cast<std::uint8_t>(this->m_distribution(this->m_engine));
+  }
+};
+
+// OFFSET: 0x00655C60
+// FUNCTION: fn_52055
+void FillAuxiliaryRandomBytes(std::span<std::uint8_t> bytes, unsigned int seed) {
+  PakByteRandom random(seed);
+  for (std::uint8_t& byte : bytes) {
+    byte = random.Next();
+  }
+}
+
 // OFFSET: 0x00655A30
 // FUNCTION: fn_05068
 bool PakHeaderDecryptor::Decrypt(std::shared_ptr<AES>& cipher, const PakObfuscated<PakKeyMaterial>& key, int mode, int ivSource) const {
