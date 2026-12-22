@@ -1786,8 +1786,7 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
   }
 
   std::memcpy(header, data, sizeof(PakAuxiliaryHeader));
-  const std::uint8_t version = header->version;
-  if (version > 1) {
+  if (header->version > 1) {
     return false;
   }
 
@@ -1822,7 +1821,11 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
     return false;
   }
 
-  return XxHash32(output.data(), 0x60, 0) == source.header->checksum;
+  if (XxHash32(output.data(), output.size(), 0) != source.header->checksum) {
+    return false;
+  }
+
+  return true;
 }
 
 // OFFSET: 0x00659B60
