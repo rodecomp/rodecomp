@@ -35,3 +35,19 @@ void UIComboBoxV2Wnd::Initialize(int width, int height, std::string prefix) {
 // OFFSET: 0x008708B0
 // FUNCTION: fn_51273
 UIComboBoxV2Wnd::~UIComboBoxV2Wnd() = default;
+
+// OFFSET: 0x0089F5D0
+// FUNCTION: fn_52168
+void UIComboBoxV2Wnd::Clear() {
+  this->list->Clear();
+  this->list->Resize(this->list->geometry.width, 20);
+  this->list->SendMsg(nullptr, UM_SETCURITEM, -1, 0, 0, 0);
+}
+
+// OFFSET: 0x008A2660
+// FUNCTION: fn_52172
+void UIComboBoxV2Wnd::AddOption(std::string text, std::uint32_t color) {
+  this->list->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(text.c_str()), color, 0, 0);
+  const int count = static_cast<int>(this->list->lines.size());
+  this->list->Resize(this->list->geometry.width, count < 1 ? 16 : count * 16);
+}
