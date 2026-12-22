@@ -379,7 +379,7 @@ void CUIEnchantPage::OnSelectEnchant(CUIEnchantItem* item, const CEnchantItemDat
 
 // OFFSET: 0x009F9710
 // FUNCTION: fn_14808
-CUIEnchantUI* CreateEnchantUI() {
+CUIFrameWnd* CreateEnchantUI() {
   return new CUIEnchantUI();
 }
 
