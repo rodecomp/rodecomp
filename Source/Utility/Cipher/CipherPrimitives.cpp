@@ -2008,8 +2008,9 @@ unsigned char HareNextByte(HareContext* context) {
   context->boxes[other][context->box][context->position] = context->boxes[other][context->box][left];
   context->boxes[other][context->box][left] = swap;
 
-  if (++context->position == 0) {
-    ++context->box;
+  context->position = (context->position + 1) % 256;
+  if (context->position == 0) {
+    context->box = (context->box + 1) % 256;
   }
 
   if (context->box > 3) {
@@ -2849,9 +2850,9 @@ int TurtleSetKey(const unsigned char* key, int keyLength, KeyedBoxContext* conte
   }
 
   context->blockSize = blockSize;
-  context->startRounds[0] = 0;
+  context->startRounds[3] = boxCount / 4 * 3;
+  context->startRounds[2] = boxCount / 4 * 2;
   context->startRounds[1] = boxCount / 4;
-  context->startRounds[2] = 2 * (boxCount / 4);
-  context->startRounds[3] = 3 * (boxCount / 4);
+  context->startRounds[0] = 0;
   return 0;
 }
