@@ -1542,20 +1542,50 @@ unsigned int* CryptonSetKey(const unsigned int* input, unsigned int keyBits) {
 // OFFSET: 0x00B0BDD0
 // FUNCTION: fn_18399
 void StoreLittleEndian32(unsigned int value, unsigned char* bytes) {
-  *bytes++ = static_cast<unsigned char>(value);
-  *bytes++ = static_cast<unsigned char>(value >> 8);
-  *bytes++ = static_cast<unsigned char>(value >> 16);
-  *bytes = static_cast<unsigned char>(value >> 24);
+  union {
+    unsigned int all;
+    unsigned char bytes[4];
+  } half;
+  half.all = value;
+  *bytes++ = half.bytes[0];
+  *bytes++ = half.bytes[1];
+  *bytes++ = half.bytes[2];
+  *bytes = half.bytes[3];
+}
+
+// OFFSET: 0x00B0BE00
+// FUNCTION: fn_51891
+void StoreLittleEndian16(unsigned int value, unsigned char* bytes) {
+  union {
+    unsigned int all;
+    unsigned char bytes[2];
+  } quarter;
+  quarter.all = value;
+  *bytes++ = quarter.bytes[0];
+  *bytes = quarter.bytes[1];
 }
 
 // OFFSET: 0x00B0C3D0
 // FUNCTION: fn_18400
 unsigned int LoadLittleEndian32(const unsigned char* bytes) {
-  unsigned char b0 = *bytes++;
-  unsigned char b1 = *bytes++;
-  unsigned char b2 = *bytes++;
-  unsigned char b3 = *bytes;
-  return ((((static_cast<unsigned int>(b3) << 8) | b2) << 8 | b1) << 8) | b0;
+  union {
+    unsigned int all;
+    unsigned char bytes[4];
+  } half;
+  half.bytes[0] = *bytes++;
+  half.bytes[1] = *bytes++;
+  half.bytes[2] = *bytes++;
+  half.bytes[3] = *bytes;
+  return half.all;
+}
+
+// OFFSET: 0x00B0C400
+// FUNCTION: fn_51893
+unsigned int FealCombineSubkeys(const unsigned int* subkeys) {
+  unsigned char bytes[4];
+  StoreLittleEndian16(*subkeys++, bytes);
+  StoreLittleEndian16(*subkeys, bytes + 2);
+  return LoadLittleEndian32(bytes);
 }
 
 // OFFSET: 0x00B0C440
@@ -1608,6 +1638,28 @@ unsigned int FealF(unsigned int alpha, unsigned int beta) {
   result.bytes[2] = f2;
   result.bytes[0] = FealS0(a.bytes[0], f1);
   result.bytes[3] = FealS1(a.bytes[3], f2);
+  return result.all;
+}
+
+// OFFSET: 0x00B0BE20
+// FUNCTION: fn_51895
+unsigned int FealFK(unsigned int alpha, unsigned int beta) {
+  unsigned char f1;
+  unsigned char f2;
+  union {
+    unsigned int all;
+    unsigned char bytes[4];
+  } result, a, b;
+  a.all = alpha;
+  b.all = beta;
+  f1 = a.bytes[1] ^ a.bytes[0];
+  f2 = a.bytes[2] ^ a.bytes[3];
+  f1 = FealS1(f1, f2 ^ b.bytes[0]);
+  f2 = FealS0(f2, f1 ^ b.bytes[1]);
+  result.bytes[1] = f1;
+  result.bytes[2] = f2;
+  result.bytes[0] = FealS0(a.bytes[0], f1 ^ b.bytes[2]);
+  result.bytes[3] = FealS1(a.bytes[3], f2 ^ b.bytes[3]);
   return result.all;
 }
 
@@ -1809,6 +1861,17 @@ int ShaTransform(const unsigned char* state, int i, unsigned int* digest) {
   digest[4] = h4 + e;
 
   return 0;
+}
+
+// OFFSET: 0x00B11970
+// FUNCTION: fn_51898
+unsigned int SealGamma(const unsigned char* key, int index) {
+  unsigned int digest[5];
+  int block = index / 5;
+  int word = index % 5;
+
+  ShaTransform(key, block, digest);
+  return digest[word];
 }
 
 // OFFSET: 0x00B11B80

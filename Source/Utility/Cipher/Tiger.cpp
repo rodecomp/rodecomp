@@ -364,3 +364,45 @@ typedef unsigned char byte;
 void TigerCompress(const std::uint64_t* block, std::uint64_t* state) {
   tiger_compress_macro(((const word32*)block), ((word32*)state));
 }
+
+// OFFSET: 0x00B13BB0
+// FUNCTION: fn_51899
+void TigerHash(const std::uint64_t* data, word32 length, std::uint64_t* state) {
+  word32 i;
+  word32 j;
+  byte temp[64];
+
+  state[0] = 0x0123456789ABCDEFULL;
+  state[1] = 0xFEDCBA9876543210ULL;
+  state[2] = 0xF096A5B4C3B2E187ULL;
+
+  for (i = length; i >= 64; i -= 64) {
+    TigerCompress(data, state);
+    data += 8;
+  }
+
+  for (j = 0; j < i; j++) {
+    temp[j] = reinterpret_cast<const byte*>(data)[j];
+  }
+
+  temp[j++] = 0x01;
+  for (; j & 7; j++) {
+    temp[j] = 0;
+  }
+
+  if (j > 56) {
+    for (; j < 64; j++) {
+      temp[j] = 0;
+    }
+    TigerCompress(reinterpret_cast<const std::uint64_t*>(temp), state);
+    j = 0;
+  }
+
+  for (; j < 56; j++) {
+    temp[j] = 0;
+  }
+
+  reinterpret_cast<word32*>(&temp[56])[0] = length << 3;
+  reinterpret_cast<word32*>(&temp[56])[1] = 0;
+  TigerCompress(reinterpret_cast<const std::uint64_t*>(temp), state);
+}
