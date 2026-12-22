@@ -10804,7 +10804,8 @@ void CRagEffect::SkyCloud(char kind) {
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
     this->lastPrim->state.slots[index].process = 0;
-    this->lastPrim->state.slots[index].height[7] = static_cast<float>(kind);
+    const float kindValue = static_cast<float>(kind);
+    this->lastPrim->state.slots[index].height[7] = kindValue;
     this->lastPrim->state.slots[index].fullDisplayAngle = 45;
 
     if (kind == 0) {
