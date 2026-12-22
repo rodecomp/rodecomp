@@ -3849,7 +3849,7 @@ void CGameMode::ReceiveItemIdentificationList(const unsigned char* packet) {
   unsigned int count = p->length - 4;
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMIDENTIFYWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
-  count >>= 1;
+  count /= sizeof(std::int16_t);
   for (unsigned int index = 0; index < count; ++index) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(p->indices[index]);
     if (item.itemIndex != 0) {
@@ -3882,7 +3882,7 @@ void CGameMode::ReceiveCardCompositionItemList(const unsigned char* packet) {
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOMPOSITIONWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   window->SendMsg(nullptr, UM_SET_CARD_ITEM_INDEX, this->cardItemIndex, 0, 0, 0);
-  count >>= 1;
+  count /= sizeof(std::int16_t);
   for (unsigned int index = 0; index < count; ++index) {
     ITEM_INFO item = g_session.LookupClientItemByIdentity(p->indices[index]);
     if (item.itemIndex != 0) {
@@ -24760,7 +24760,7 @@ void CGameMode::ReceiveMsgSkill(const unsigned char* data) {
 // FUNCTION: fn_48439
 void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_GUILD_EMBLEM_IMG*>(data);
-  g_session.SetCompressedEmblemImage(reinterpret_cast<const unsigned char*>(packet + 1), packet->length - 12, packet->guildId, packet->emblemVersion);
+  g_session.SetCompressedEmblemImage(reinterpret_cast<const unsigned char*>(packet + 1), packet->length - static_cast<int>(sizeof(PACKET_ZC_GUILD_EMBLEM_IMG)), packet->guildId, packet->emblemVersion);
   if (g_guildInfo.m_guildId == packet->guildId) {
     this->scene->player->SetGuildInfo(packet->guildId, packet->emblemVersion);
     if (g_windowMgr.guildInfoManageWnd) {
@@ -24845,7 +24845,7 @@ void CGameMode::ReceivePcPurchaseItemList(const unsigned char* data) {
 void CGameMode::ReceiveNpcMarketItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.ClearTradeItems();
-  const int count = static_cast<unsigned int>(packet->length - 4) / 15;
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(PACKET_ZC_NPC_MARKET_OPEN_sub);
   for (int i = 0; i < count; ++i) {
     const PACKET_ZC_NPC_MARKET_OPEN_sub entry = reinterpret_cast<const PACKET_ZC_NPC_MARKET_OPEN_sub*>(packet + 1)[i];
     RawItemBasic item = {};
