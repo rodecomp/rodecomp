@@ -479,6 +479,23 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
   return effect;
 }
 
+// OFFSET: 0x00B24950
+// FUNCTION: fn_51946
+CEffect* EffectLists::Create(int id) {
+  const auto allocator = this->allocators.find(id);
+  if (allocator == this->allocators.end()) {
+    return nullptr;
+  }
+
+  return allocator->second->Create();
+}
+
+// OFFSET: 0x00B24A10
+// FUNCTION: fn_51950
+void EffectLists::ResetIndexed() {
+  this->indexed.clear();
+}
+
 // OFFSET: 0x00B25370
 // FUNCTION: fn_51489
 void EffectLists::ClearIndexed() {
