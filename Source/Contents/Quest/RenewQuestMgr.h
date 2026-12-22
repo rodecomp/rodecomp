@@ -133,6 +133,7 @@ struct RenewQuestRecommendedInfo : RenewQuestInfo {
 
 struct RenewQuestFilter {
   RenewQuestFilter(std::string_view name, std::list<std::string>&& icons) : m_name(name), m_icons(std::move(icons)) {}
+  RenewQuestFilter(RenewQuestFilter&&) = default;
 
   /* 0000 */ std::string m_name;
   /* 0018 */ std::list<std::string> m_icons;

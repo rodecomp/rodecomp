@@ -49,23 +49,23 @@ std::string EquipmentResourceMgr::GetRobeResourceName(int type, int job, int sex
 
   const char* extension = g_equipmentResourceExtensions[type];
   if (type == 1) {
-    path.assign(FormatOwnedString("sprite\\로브\\%s\\%s.%s", robeName.c_str(), robeName.c_str(), extension));
+    path.assign(static_cast<const std::string&>(FormatOwnedString("sprite\\로브\\%s\\%s.%s", robeName.c_str(), robeName.c_str(), extension)));
     if (g_session.IsDoramJob(job)) {
-      path.assign(FormatOwnedString("sprite\\로브\\%s\\%s_Doram.%s", robeName.c_str(), robeName.c_str(), g_equipmentResourceExtensions[1]));
+      path.assign(static_cast<const std::string&>(FormatOwnedString("sprite\\로브\\%s\\%s_Doram.%s", robeName.c_str(), robeName.c_str(), g_equipmentResourceExtensions[1])));
     }
 
     if (!ResourceMgr::Instance().Exists(path.c_str())) {
       const char* sexSuffix = sexName.c_str();
       const char* jobStem = jobName.c_str();
       const char* sexDirectory = sexName.c_str();
-      path.assign(FormatOwnedString(
+      path.assign(static_cast<const std::string&>(FormatOwnedString(
         "sprite\\로브\\%s\\%s\\%s_%s.%s", robeName.c_str(), sexDirectory, jobStem, sexSuffix, g_equipmentResourceExtensions[1]
-      ));
+      )));
     }
   } else {
-    path.assign(FormatOwnedString(
+    path.assign(static_cast<const std::string&>(FormatOwnedString(
       "sprite\\로브\\%s\\%s\\%s_%s.%s", robeName.c_str(), sexName.c_str(), jobName.c_str(), sexName.c_str(), extension
-    ));
+    )));
   }
 
   return path;
