@@ -154,3 +154,8 @@ int UIMileageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
 UIMileageWnd::UIMileageWnd()
     : UIFrameWnd(0), m_startTime(0), m_point(0), m_remaining(0), m_bonus(1), m_tooltip("") {
 }
+
+// OFFSET: 0x009477E0
+// FUNCTION: fn_51237
+UIMileageWnd::~UIMileageWnd() = default;
+

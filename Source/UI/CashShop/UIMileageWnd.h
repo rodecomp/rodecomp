@@ -9,6 +9,7 @@
 class UIMileageWnd : public UIFrameWnd {
 public:
   UIMileageWnd();
+  ~UIMileageWnd() override;
   void Paint() override;
   void OnProcess() override;
   void OnLBtnDown(int x, int y) override;
