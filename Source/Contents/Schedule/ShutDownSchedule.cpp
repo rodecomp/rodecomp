@@ -3,6 +3,7 @@
 
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Tables/MessageTable.h"
+#include "Contents/Events/ShowRankingScheduler.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -19,6 +20,13 @@ double s_shutDownNoticeSeconds[6] = {
   180.0,
   60.0,
 };
+
+// OFFSET: 0x00BA8B30
+// FUNCTION: fn_52203
+CShutDownSchedule::CShutDownSchedule(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType)
+    : CSchedule(timestamp, interval, scheduleType, ++g_schedulerSerial, 0) {
+  this->noticeIndex = 0;
+}
 
 // OFFSET: 0x00BA8CC0
 // FUNCTION: fn_19730

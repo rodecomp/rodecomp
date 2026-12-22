@@ -8,6 +8,8 @@
 class Timestamp {
 public:
   Timestamp(int year, int month, int day, int hour, int minute, int second, int daylight);
+  __declspec(noinline) Timestamp() : seconds(0) {
+  }
   Timestamp(__time32_t value);
   ~Timestamp();
   void Set(__time32_t value);
