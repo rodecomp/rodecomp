@@ -10,6 +10,7 @@ public:
   UIImgMenu();
   ~UIImgMenu() override;
 
+  void Configure(int width, int height, int horizontal, int count, std::string name);
   int ItemAt(int x, int y);
   void Move(int x, int y) override;
   void Paint() override;

@@ -517,6 +517,27 @@ void UIScrollBar::Paint() {
   }
 }
 
+// OFFSET: 0x0087B840
+// FUNCTION: fn_51387
+void UIImgMenu::Configure(int width, int height, int horizontal, int count, std::string name) {
+  this->horizontal = horizontal;
+  this->count = count;
+  this->bitmapName = name + ".bmp";
+  this->baseName = name;
+  width += 3;
+  height += 3;
+  this->pressedItems = new bool[count];
+  this->disabledItems = new bool[count];
+  for (int i = 0; i < count; ++i) {
+    this->pressedItems[i] = false;
+    this->disabledItems[i] = false;
+  }
+
+  UIWindow::Resize(width, height);
+  this->OnCreate(width, height);
+  this->OnSize(width, height);
+}
+
 // OFFSET: 0x0087BAA0
 // FUNCTION: fn_11250
 void UIScrollBar::Configure(int x, int y, int vertical, int length) {
