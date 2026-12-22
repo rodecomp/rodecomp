@@ -2129,10 +2129,262 @@ int SealGenerate(const SealContext* key, unsigned int in, unsigned int* out) {
   return 0;
 }
 
+// OFFSET: 0x00B0BEB0
+// FUNCTION: fn_51841
+void SnefruHash512(unsigned int* output, const unsigned int* input) {
+  unsigned int x[16];
+  unsigned int i;
+  unsigned int value;
+  const unsigned int* sbox;
+  const unsigned int* shift;
 
+  for (i = 0; i < 16; ++i) {
+    x[i] = input[i];
+  }
 
+  for (sbox = g_snefruSboxes + 256; sbox <= g_snefruSboxes + 3840; sbox += 512) {
+    for (shift = g_snefruShifts; shift < g_snefruShifts + 4; ++shift) {
+      for (i = 0; i < 16; ++i) {
+        value = ((i >> 1) & 1) ? sbox[x[i] & 0xFF] : sbox[-256 + (x[i] & 0xFF)];
+        x[(i + 17) & 15] ^= value;
+        x[(i + 15) & 15] ^= value;
+      }
+      for (i = 0; i < 16; ++i) {
+        x[i] = _rotr(x[i], static_cast<int>(*shift));
+      }
+    }
+  }
 
+  output[0] = input[0] ^ x[15];
+  output[1] = input[1] ^ x[14];
+  output[2] = input[2] ^ x[13];
+  output[3] = input[3] ^ x[12];
+}
 
+// OFFSET: 0x00B0C1A0
+// FUNCTION: fn_51842
+void SnefruHash512Loop(unsigned int* output, const unsigned int* input) {
+  unsigned int x[16];
+  unsigned int i;
+  unsigned int value;
+  unsigned int sboxIndex;
+  const unsigned int* shift;
+
+  for (i = 0; i < 16; ++i) {
+    x[i] = input[i];
+  }
+
+  for (sboxIndex = 0; sboxIndex < 16; sboxIndex += 2) {
+    for (shift = g_snefruLoopShifts; shift < g_snefruLoopShifts + 4; ++shift) {
+      for (i = 0; i < 16; ++i) {
+        value = g_snefruSboxes[(((i >> 1) & 1) + sboxIndex) * 256 + (x[i] & 0xFF)];
+        x[(i + 17) & 15] ^= value;
+        x[(i + 15) & 15] ^= value;
+      }
+      for (i = 0; i < 16; ++i) {
+        x[i] = _rotr(x[i], static_cast<int>(*shift));
+      }
+    }
+  }
+
+  output[0] = input[0] ^ x[15];
+  output[1] = input[1] ^ x[14];
+  output[2] = input[2] ^ x[13];
+  output[3] = input[3] ^ x[12];
+}
+
+// OFFSET: 0x00B0C4E0
+// FUNCTION: fn_51839
+void SaferDecryptBlock(const unsigned char* input, const unsigned char* subKeys, unsigned char* output) {
+  unsigned char x[8];
+  unsigned char y[8];
+  unsigned char p0;
+  unsigned char p1;
+  unsigned char p2;
+  unsigned char p3;
+  unsigned char q0;
+  unsigned char q2;
+  unsigned char r1;
+  unsigned char s;
+  unsigned int rounds;
+  unsigned int round;
+  unsigned int i;
+  const unsigned char* key;
+
+  rounds = subKeys[0];
+  if (rounds > 13) {
+    rounds = 13;
+  }
+
+  key = subKeys + rounds * 16;
+  x[0] = input[0] ^ key[1];
+  x[1] = static_cast<unsigned char>(input[1] - key[2]);
+  x[2] = static_cast<unsigned char>(input[2] - key[3]);
+  x[3] = input[3] ^ key[4];
+  x[4] = input[4] ^ key[5];
+  x[5] = static_cast<unsigned char>(input[5] - key[6]);
+  x[6] = static_cast<unsigned char>(input[6] - key[7]);
+  x[7] = input[7] ^ key[8];
+
+  for (round = 0; round < rounds; ++round) {
+    key -= 16;
+    r1 = static_cast<unsigned char>(x[4] - x[5]);
+    s = static_cast<unsigned char>(x[6] - x[7]);
+    p0 = static_cast<unsigned char>((x[2] - x[3]) - s);
+    q0 = static_cast<unsigned char>((x[0] - x[1]) - r1);
+    y[0] = static_cast<unsigned char>(q0 - p0);
+    p1 = static_cast<unsigned char>(s - p0);
+    y[2] = static_cast<unsigned char>(r1 - q0 - p1);
+    q2 = static_cast<unsigned char>((x[1] - (x[0] - x[1])) - (x[5] - r1));
+    p2 = static_cast<unsigned char>((x[3] - (x[2] - x[3])) - (x[7] - s));
+    p3 = static_cast<unsigned char>((x[7] - s) - p2);
+    y[4] = static_cast<unsigned char>(q2 - p2);
+    y[6] = static_cast<unsigned char>((x[5] - r1) - q2 - p3);
+    y[1] = static_cast<unsigned char>(p0 - y[0]);
+    y[3] = static_cast<unsigned char>(p1 - y[2]);
+    y[5] = static_cast<unsigned char>(p2 - y[4]);
+    y[7] = static_cast<unsigned char>(p3 - y[6]);
+    x[0] = g_saferLogTable[static_cast<unsigned char>(y[0] - key[9])] ^ key[1];
+    x[1] = static_cast<unsigned char>(g_saferExpTable[y[1] ^ key[10]] - key[2]);
+    x[2] = static_cast<unsigned char>(g_saferExpTable[y[2] ^ key[11]] - key[3]);
+    x[3] = g_saferLogTable[static_cast<unsigned char>(y[3] - key[12])] ^ key[4];
+    x[4] = g_saferLogTable[static_cast<unsigned char>(y[4] - key[13])] ^ key[5];
+    x[5] = static_cast<unsigned char>(g_saferExpTable[y[5] ^ key[14]] - key[6]);
+    x[6] = static_cast<unsigned char>(g_saferExpTable[y[6] ^ key[15]] - key[7]);
+    x[7] = g_saferLogTable[static_cast<unsigned char>(y[7] - key[16])] ^ key[8];
+  }
+
+  for (i = 0; i < 8; ++i) {
+    output[i] = x[i];
+  }
+}
+
+// OFFSET: 0x00B0C6A0
+// FUNCTION: fn_51838
+void SaferEncryptBlock(const unsigned char* input, const unsigned char* subKeys, unsigned char* output) {
+  unsigned char x[8];
+  unsigned char y[8];
+  unsigned char p0;
+  unsigned char p1;
+  unsigned char p2;
+  unsigned char p3;
+  unsigned char q0;
+  unsigned char q2;
+  unsigned char r1;
+  unsigned char r3;
+  unsigned char s;
+  unsigned int rounds;
+  unsigned int round;
+  unsigned int i;
+  const unsigned char* key;
+
+  rounds = subKeys[0];
+  if (rounds > 13) {
+    rounds = 13;
+  }
+
+  key = subKeys;
+  for (i = 0; i < 8; ++i) {
+    x[i] = input[i];
+  }
+
+  for (round = 0; round < rounds; ++round) {
+    y[0] = static_cast<unsigned char>(g_saferExpTable[x[0] ^ key[1]] + key[9]);
+    y[1] = g_saferLogTable[static_cast<unsigned char>(x[1] + key[2])] ^ key[10];
+    y[2] = g_saferLogTable[static_cast<unsigned char>(x[2] + key[3])] ^ key[11];
+    y[3] = static_cast<unsigned char>(g_saferExpTable[x[3] ^ key[4]] + key[12]);
+    y[4] = static_cast<unsigned char>(g_saferExpTable[x[4] ^ key[5]] + key[13]);
+    y[5] = g_saferLogTable[static_cast<unsigned char>(x[5] + key[6])] ^ key[14];
+    y[6] = g_saferLogTable[static_cast<unsigned char>(x[6] + key[7])] ^ key[15];
+    y[7] = static_cast<unsigned char>(g_saferExpTable[x[7] ^ key[8]] + key[16]);
+    p0 = static_cast<unsigned char>(y[0] + y[1]);
+    q0 = static_cast<unsigned char>(y[0] + p0);
+    p1 = static_cast<unsigned char>(y[2] + y[3]);
+    p2 = static_cast<unsigned char>(y[4] + y[5]);
+    q2 = static_cast<unsigned char>(y[4] + p2);
+    p3 = static_cast<unsigned char>(y[6] + y[7]);
+    r1 = static_cast<unsigned char>(y[2] + p1 + q0);
+    q0 = static_cast<unsigned char>(q0 + r1);
+    p1 = static_cast<unsigned char>(p1 + p0);
+    r3 = static_cast<unsigned char>(y[6] + p3 + q2);
+    s = static_cast<unsigned char>(p3 + p2);
+    q2 = static_cast<unsigned char>(q2 + r3 + q0);
+    r3 = static_cast<unsigned char>(r3 + r1);
+    p2 = static_cast<unsigned char>(p2 + s + p0 + p1);
+    s = static_cast<unsigned char>(s + p1);
+    x[0] = static_cast<unsigned char>(q0 + q2);
+    x[1] = q2;
+    x[2] = static_cast<unsigned char>(p2 + p0 + p1);
+    x[3] = p2;
+    x[4] = static_cast<unsigned char>(r3 + r1);
+    x[5] = r3;
+    x[6] = static_cast<unsigned char>(s + p1);
+    x[7] = s;
+    key += 16;
+  }
+
+  output[0] = x[0] ^ key[1];
+  output[1] = static_cast<unsigned char>(x[1] + key[2]);
+  output[2] = static_cast<unsigned char>(x[2] + key[3]);
+  output[3] = x[3] ^ key[4];
+  output[4] = x[4] ^ key[5];
+  output[5] = static_cast<unsigned char>(x[5] + key[6]);
+  output[6] = static_cast<unsigned char>(x[6] + key[7]);
+  output[7] = x[7] ^ key[8];
+}
+
+// OFFSET: 0x00B0C850
+// FUNCTION: fn_51835
+void SaferExpandKey(const unsigned char* key1, const unsigned char* key2, unsigned int keyLength, int mode, unsigned char* output) {
+  unsigned char a[9];
+  unsigned char b[9];
+  unsigned int rounds;
+  unsigned int round;
+  unsigned int i;
+  unsigned int index;
+  const unsigned char* constants;
+  unsigned char* subKey;
+
+  rounds = 13;
+  if (keyLength < 14) {
+    rounds = keyLength;
+  }
+
+  output[0] = static_cast<unsigned char>(rounds);
+  a[8] = 0;
+  b[8] = 0;
+  for (i = 0; i < 8; ++i) {
+    a[i] = static_cast<unsigned char>(key1[i] >> 3 | key1[i] << 5);
+    b[i] = key2[i];
+    output[i + 1] = key2[i];
+    a[8] ^= a[i];
+    b[8] ^= b[i];
+  }
+
+  constants = g_saferExpTable + 19;
+  subKey = output + 9;
+  index = 3;
+  for (round = 0; round < rounds; ++round) {
+    for (i = 0; i < 9; ++i) {
+      a[i] = static_cast<unsigned char>(a[i] >> 2 | a[i] << 6);
+      b[i] = static_cast<unsigned char>(b[i] >> 2 | b[i] << 6);
+    }
+    if (mode == 0) {
+      for (i = 0; i < 8; ++i) {
+        subKey[i] = static_cast<unsigned char>(a[i] + g_saferExpTable[constants[i]]);
+        subKey[i + 8] = static_cast<unsigned char>(b[i] + g_saferExpTable[constants[i + 9]]);
+      }
+    } else {
+      for (i = 0; i < 8; ++i) {
+        subKey[i] = static_cast<unsigned char>(a[(index - 2 + i) % 9] + g_saferExpTable[constants[i]]);
+        subKey[i + 8] = static_cast<unsigned char>(b[(index - 1 + i) % 9] + g_saferExpTable[constants[i + 9]]);
+      }
+    }
+    constants += 18;
+    index += 2;
+    subKey += 16;
+  }
+}
 
 // OFFSET: 0x00B0CD50
 // FUNCTION: fn_51834
