@@ -13,6 +13,7 @@ enum IllustrationWindowInfo : int {
 class UIIllustWnd : public UIFrameWnd {
 public:
   UIIllustWnd();
+  ~UIIllustWnd() override;
   bool CanHitTest() override;
   void OnCreate(int width, int height) override;
   void OnDestroy() override;
@@ -29,6 +30,7 @@ protected:
 class UIMultiIllustWnd : public UIFrameWnd {
 public:
   UIMultiIllustWnd();
+  ~UIMultiIllustWnd() override;
   bool CanHitTest() override;
   void OnCreate(int width, int height) override;
   void OnDestroy() override;

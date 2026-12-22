@@ -247,3 +247,11 @@ bool UIIllustWnd::CanHitTest() {
 bool UIMultiIllustWnd::CanHitTest() {
   return this->m_titled != 0 || this->m_closable != 0;
 }
+
+// OFFSET: 0x0096CA10
+// FUNCTION: fn_51265
+UIIllustWnd::~UIIllustWnd() = default;
+
+// OFFSET: 0x0096CA70
+// FUNCTION: fn_51266
+UIMultiIllustWnd::~UIMultiIllustWnd() = default;
