@@ -1698,6 +1698,60 @@ void SendUdp(const char* host, unsigned short port, const char* data, int size) 
   }
 }
 
+// OFFSET: 0x00D9B6B0
+// FUNCTION: fn_52311
+int CLoginMode::SendKeycryptErrorInfo() {
+  if (this->keycryptErrorInfo.empty() || g_session.m_aid == 0) {
+    return 0;
+  }
+
+  char message[4096];
+  _itoa(g_session.m_aid, message, 10);
+  std::strcat(message, OBFUSCATE_TEXT("\n", 0x5DE7712FAB613F75ULL));
+  char* end = message + std::strlen(message);
+  std::memcpy(end, this->keycryptErrorInfo.c_str(), this->keycryptErrorInfo.size() + 1);
+  end += this->keycryptErrorInfo.size() + 1;
+  SendUdp(OBFUSCATE_TEXT("nplog.ragnarok.co.id", 0x81F58DED5D470D01ULL), 6001, message, end - message);
+  return 1;
+}
+
+// OFFSET: 0x00D8DB90
+// FUNCTION: fn_52312
+void CLoginMode::ConnectAccountServer() {
+  ConnectionEndpoint endpoint;
+  std::strcpy(endpoint.address, g_serviceHost);
+  endpoint.port = std::atoi(g_servicePort);
+  StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), "%s", g_serviceOverrideKey);
+  if (g_serviceMode == ServerStage) {
+    switch (g_serviceType) {
+    case ServiceThai:
+      SecureZeroMemory(&endpoint, sizeof(endpoint));
+      if (g_session.GetOption(0x12) == 1) {
+        StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("thro-zone01c.gnjoy.in.th:50001", 0xDB27CB557D038759ULL));
+      } else {
+        StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("thro-zone-t1.gnjoy.in.th:50001", 0x3FA3AFA7035DE3FFULL));
+      }
+      break;
+    case ServiceAmerica:
+      SecureZeroMemory(&endpoint, sizeof(endpoint));
+      if (g_session.GetOption(0x12) == 1) {
+        StringFormat(endpoint.address, sizeof(endpoint.address), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("128.241.92.211", 0x87E3D1C50D572DEFULL));
+      } else {
+        StringFormat(endpoint.address, sizeof(endpoint.address), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("128.241.92.212", 0x51BB39B763BBBD8DULL));
+      }
+      endpoint.port = 6800;
+      break;
+    case ServiceIndonesia:
+      SecureZeroMemory(&endpoint, sizeof(endpoint));
+      StringFormat(endpoint.address, sizeof(endpoint.address), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("202.93.25.104", 0xADC51BF9C98B413DULL));
+      endpoint.port = 6900;
+      break;
+    }
+  }
+
+  this->connectionReady = GetRagConnection().Connect(endpoint);
+}
+
 // OFFSET: 0x00D9CE50
 // FUNCTION: fn_51840
 void CLoginMode::SetKeycryptErrorInfo(const char* text) {

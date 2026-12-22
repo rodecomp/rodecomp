@@ -431,6 +431,8 @@ public:
   void PollNetworkStatus();
   void ReportLoginError(int argument, int code);
   void SetKeycryptErrorInfo(const char* text);
+  int SendKeycryptErrorInfo();
+  void ConnectAccountServer();
   char* MakeTickText(char* output, int length);
 };
 
