@@ -106,7 +106,7 @@ using RodexMailTree =
   std::_Tree<std::_Tmap_traits<std::int64_t, RodexMail, std::greater<std::int64_t>, std::allocator<std::pair<const std::int64_t, RodexMail>>, false>>;
 extern template std::_Tree_find_result<std::_Tree_node<std::pair<const std::int64_t, RodexMail>, void*>*>
 RodexMailTree::_Find_lower_bound<std::int64_t>(const std::int64_t&) const;
-extern template decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, std::uint32_t&>(std::string&, std::uint32_t&);
+extern template decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
 extern template std::list<BroadcastBalloonLine>::~list();
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const std::int64_t, RodexMail>, void*>*>
 RodexMailTree::_Find_lower_bound<std::int64_t>(const std::int64_t&) const;

@@ -3029,7 +3029,7 @@ void CGameMode::ReceiveDdukddakBoxTest(const unsigned char* packet) {
 // FUNCTION: fn_21795
 void CGameMode::ReceiveBroadcastBalloonNotice(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PCBANG_EFFECT*>(packet);
-  std::uint32_t color = 0x62B0FF;
+  const int color = 0x62B0FF;
   std::string text = FormatOwnedString(LookupMessage(MSI_PCBANG_EVENT), value->exp, value->drop, value->death);
   if (g_serviceType == ServiceBrazil) {
     text = LookupMessage(MSI_BILLING_2);
