@@ -720,7 +720,7 @@ CUIEquipmentPropertiesWnd::~CUIEquipmentPropertiesWnd() {
 
 // OFFSET: 0x00A08D60
 // FUNCTION: fn_15031
-CUIEquipmentPropertiesWnd* CreateEquipmentPropertiesWnd() {
+CUIFrameWnd* CreateEquipmentPropertiesWnd() {
   return new CUIEquipmentPropertiesWnd();
 }
 
