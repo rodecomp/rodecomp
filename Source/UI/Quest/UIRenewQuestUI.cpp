@@ -328,7 +328,7 @@ void CUIRenewQuestUI::SelectQuest(unsigned int questId) {
     if (node != data.end()) {
       this->tab->SelectPage(page);
       auto* listBox = page->list;
-      const int index = static_cast<int>(std::distance(data.begin(), node));
+      const int index = std::distance(data.begin(), node);
 
       listBox->scrollBar->SetPosition(listBox->rowHeight * index);
 

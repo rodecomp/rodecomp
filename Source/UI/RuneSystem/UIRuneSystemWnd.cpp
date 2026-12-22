@@ -2041,7 +2041,7 @@ void UIRuneSet_Info::Paint() {
   CBitmapRes* runeSetBitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path.c_str())));
   if (this->m_runeSet->GetActiveState()) {
     this->DrawBitmap(118, 191, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
-    this->DrawBitmap(118, 191, static_cast<CBitmapRes*>(runeSetBitmap), true);
+    this->DrawBitmap(118, 191, runeSetBitmap, true);
     for (int slot = 0; slot < 6; ++slot) {
       if (!this->m_runeSet->m_slots[slot]) {
         this->DrawBitmap(
@@ -2069,7 +2069,7 @@ void UIRuneSet_Info::Paint() {
     }
   } else {
     this->DrawBitmap(118, 149, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\bg_runeset.bmp"))), true);
-    this->DrawBitmap(118, 149, static_cast<CBitmapRes*>(runeSetBitmap), true);
+    this->DrawBitmap(118, 149, runeSetBitmap, true);
   }
 
   const std::uint32_t tab = this->m_tab->geometry.state;
@@ -2103,7 +2103,7 @@ void UIRuneSet_Info::Paint() {
         g_session.IconPath(item.itemId.c_str(), iconPath, 1);
         CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(iconPath)));
         if (icon) {
-          this->DrawBitmap(rewardX[index], rewardY[index], static_cast<CBitmapRes*>(icon), true);
+          this->DrawBitmap(rewardX[index], rewardY[index], icon, true);
         }
       }
 

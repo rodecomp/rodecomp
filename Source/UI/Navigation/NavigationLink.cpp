@@ -1544,7 +1544,7 @@ int CCreateLineInfo::ParseItemImage(int index) {
   }
 
   this->m_newSegment = true;
-  return index + static_cast<int>(match[0].length());
+  return index + match[0].length();
 }
 
 // OFFSET: 0x0083C890

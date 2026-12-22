@@ -452,7 +452,7 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       next = previous + this->m_visibleRows - 1;
     } else {
-      next = static_cast<int>(argument1) + previous;
+      next = argument1 + previous;
     }
 
     this->m_firstRow = next;
@@ -465,14 +465,14 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
   }
   case UM_COMBOBOX_SELECTED:
     if (sender == this->m_regionCombo) {
-      this->SelectRegion(static_cast<int>(argument1) + 1);
-      this->m_region = static_cast<int>(argument1);
+      this->SelectRegion(argument1 + 1);
+      this->m_region = argument1;
     } else if (sender == this->m_mapCombo) {
-      this->m_mapIndex = static_cast<int>(argument1);
+      this->m_mapIndex = argument1;
     } else if (sender == this->m_jobCategoryCombo) {
-      this->SelectJobCategory(static_cast<int>(argument1));
+      this->SelectJobCategory(argument1);
     } else if (sender == this->m_jobCombo) {
-      this->m_jobCategoryChanged = static_cast<int>(argument1) + 1;
+      this->m_jobCategoryChanged = argument1 + 1;
     }
     break;
   default:

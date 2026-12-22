@@ -69,17 +69,17 @@ void UIQuestDisplay::Paint() {
 
     std::string description = info.m_descriptions.empty() ? std::string("") : info.summary;
     description = StripColorCodes(description.c_str(), description.size());
-    description = static_cast<const std::string&>(DisplayUrlTextTag(description));
-    description = static_cast<const std::string&>(DisplayNavigationTextTag(description));
-    description = static_cast<const std::string&>(DisplayTipBoxTextTag(description));
-    description = static_cast<const std::string&>(DisplayItemTextTag(description));
-    description = static_cast<const std::string&>(RemoveTextLinkInfo(description));
+    description = DisplayUrlTextTag(description);
+    description = DisplayNavigationTextTag(description);
+    description = DisplayTipBoxTextTag(description);
+    description = DisplayItemTextTag(description);
+    description = RemoveTextLinkInfo(description);
     if (g_windowMgr.chatWnd) {
       description = g_windowMgr.chatWnd->ConvertChat(description);
     }
     NavigationLinkParser* parser = g_navigationLinkParser;
     description = parser->DisplayNavigationLink(description);
-    description = static_cast<const std::string&>(DisplayQuestTextTag(description));
+    description = DisplayQuestTextTag(description);
 
     if (std::strlen(description.c_str()) > 30) {
       description = this->TruncateText(description.c_str(), 30);
@@ -112,17 +112,17 @@ void UIQuestDisplay::Paint() {
         }
 
         hunt = StripColorCodes(hunt.c_str(), hunt.size());
-        description = static_cast<const std::string&>(DisplayUrlTextTag(description));
-        description = static_cast<const std::string&>(DisplayNavigationTextTag(description));
-        description = static_cast<const std::string&>(DisplayTipBoxTextTag(description));
-        description = static_cast<const std::string&>(DisplayItemTextTag(description));
-        description = static_cast<const std::string&>(RemoveTextLinkInfo(description));
+        description = DisplayUrlTextTag(description);
+        description = DisplayNavigationTextTag(description);
+        description = DisplayTipBoxTextTag(description);
+        description = DisplayItemTextTag(description);
+        description = RemoveTextLinkInfo(description);
         if (g_windowMgr.chatWnd) {
           description = g_windowMgr.chatWnd->ConvertChat(description);
         }
         NavigationLinkParser* linkParser = g_navigationLinkParser;
         description = linkParser->DisplayNavigationLink(description);
-        description = static_cast<const std::string&>(DisplayQuestTextTag(description));
+        description = DisplayQuestTextTag(description);
 
         if (info.m_huntMaxCount[index] > 0) {
           if (info.m_huntKillCount[index] != info.m_huntMaxCount[index]) {

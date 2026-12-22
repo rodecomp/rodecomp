@@ -88,7 +88,7 @@ int UIShowWarpWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
   }
 
   case UM_COMMAND:
-    this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
+    this->RecordResponse(argument1, argument2, argument3, argument4);
     if (argument1 == ID_CLOSE) {
       g_windowMgr.CloseWindow(WID_SHOWWARPWND);
     }

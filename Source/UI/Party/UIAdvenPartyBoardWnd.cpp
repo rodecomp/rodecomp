@@ -292,7 +292,7 @@ int UIRegisterPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
   switch (message) {
   case UM_COMBOBOX_SELECTED:
     if (sender == this->types) {
-      this->selectedType = static_cast<int>(a);
+      this->selectedType = a;
     }
 
     return 0;
@@ -487,7 +487,7 @@ void UIApplyForPartyWnd::OnMouseHover(int x, int y) {
 int UIApplyForPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_COMMAND:
-    switch (static_cast<int>(a)) {
+    switch (a) {
     case ID_CLOSE:
       g_windowMgr.CloseWindow(WID_APPLYFORPARTYWND);
       break;
@@ -933,7 +933,7 @@ void UIAdvenPartyBoardWnd::ResetSearch() {
 // OFFSET: 0x007C0420
 // FUNCTION: fn_09312
 int UIAdvenPartyBoardWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  const int value = static_cast<int>(a);
+  const int value = a;
 
   switch (message) {
   case UM_SETINFO:
@@ -979,7 +979,7 @@ int UIAdvenPartyBoardWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
       break;
     case ID_SELECT_PARTY_LISTING: {
-      const auto& info = this->rows[static_cast<int>(b)]->info;
+      const auto& info = this->rows[b]->info;
 
       if (info.accountId == g_session.m_aid) {
         g_windowMgr.CloseWindow(WID_APPLYFORPARTYWND);
@@ -994,7 +994,7 @@ int UIAdvenPartyBoardWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         auto* window = static_cast<UIApplyForPartyWnd*>(g_windowMgr.EnsureWindow(WID_APPLYFORPARTYWND));
 
         if (window) {
-          window->SetInfo(this->rows[static_cast<int>(b)]->info);
+          window->SetInfo(this->rows[b]->info);
           g_windowMgr.Promote(window);
         }
       }
