@@ -486,6 +486,12 @@ std::vector<int> CCashEmotionMgr::GetPackEmotions(int packId) {
   return result;
 }
 
+// OFFSET: 0x00599F40
+// FUNCTION: fn_52209
+int CCashEmotionMgr::GetLocalTime() const {
+  return _time32(nullptr);
+}
+
 // OFFSET: 0x00599F50
 // FUNCTION: fn_51488
 CashEmotionCommand* CCashEmotionMgr::FindShortcut(const std::string& name) {

@@ -218,6 +218,7 @@ public:
   bool IsUnownedPack(int packId);
   void RemoveOwnedPack(int packId, bool refresh, bool clearExpiry);
   std::pair<bool, int> RefreshUnownedPacks();
+  int GetLocalTime() const;
   void SetServerTime(int param);
   short GetLocalBias();
   void SetServerTimeZone(short serverBias);
