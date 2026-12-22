@@ -308,11 +308,7 @@ UIGuildInfoManageWnd::UIGuildInfoManageWnd()
 // OFFSET: 0x00954E40
 // FUNCTION: fn_51106
 UIGuildInfoManageWnd::~UIGuildInfoManageWnd() {
-  if (this->m_emblemData) {
-    delete[] this->m_emblemData;
-    this->m_emblemData = 0;
-    this->m_emblemSize = 0;
-  }
+  this->ReleaseEmblemData();
 }
 
 // OFFSET: 0x00953B00
@@ -776,6 +772,23 @@ void UIGuildBanishedMemberWnd::UpdateScroll() {
   this->m_scrollBar->Invalidate();
 }
 
+// OFFSET: 0x009573B0
+// FUNCTION: fn_51458
+GuildInfo::Unknown00ECEntry UIGuildBanishedMemberWnd::BanishedMemberAt(int index, int* found) {
+  int current = 0;
+  *found = 1;
+  GuildInfo::Unknown00ECEntry result;
+
+  for (auto member = g_guildInfo.bannedMembers.begin(); member != g_guildInfo.bannedMembers.end(); ++member, ++current) {
+    if (index == current) {
+      return *member;
+    }
+  }
+
+  *found = 0;
+  return result;
+}
+
 // OFFSET: 0x00957760
 // FUNCTION: fn_45689
 int UIGuildBanishedMemberWnd::MemberIndexAt(int x, int y) {
@@ -878,6 +891,23 @@ void UIGuildTotalInfoWnd::UpdateScroll() {
   }
 
   this->m_scrollBar->Invalidate();
+}
+
+// OFFSET: 0x00957600
+// FUNCTION: fn_51461
+GuildTotalInfoEntry UIGuildTotalInfoWnd::GuildAt(int index, int* found) {
+  int current = 0;
+  *found = 1;
+  GuildTotalInfoEntry result;
+
+  for (auto guild = g_guildInfo.guildList.begin(); guild != g_guildInfo.guildList.end(); ++guild, ++current) {
+    if (index == current) {
+      return *guild;
+    }
+  }
+
+  *found = 0;
+  return result;
 }
 
 // OFFSET: 0x00957970
@@ -1089,6 +1119,17 @@ void UIGuildInfoManageWnd::HideAgitMenu() {
   if (this->m_agitMenu && this->m_agitMenu->geometry.visible) {
     this->m_agitMenu->Show(WINDOW_HIDDEN);
     this->m_agitMenu->m_agitIndex = -1;
+    this->Invalidate();
+  }
+}
+
+// OFFSET: 0x00965460
+// FUNCTION: fn_51465
+void UIGuildInfoManageWnd::ShowAgitMenu(int x, int y) {
+  if (this->m_agitMenu) {
+    this->m_agitMenu->Move(x, y);
+    this->m_agitMenu->Show(WINDOW_VISIBLE);
+    this->m_agitMenu->m_agitIndex = this->m_agitList->selected;
     this->Invalidate();
   }
 }
@@ -1563,6 +1604,16 @@ void UIGuildPositionManageWnd::Paint() {
       return;
     }
     ++drawn;
+  }
+}
+
+// OFFSET: 0x00956820
+// FUNCTION: fn_51454
+void UIGuildInfoManageWnd::ReleaseEmblemData() {
+  if (this->m_emblemData) {
+    delete[] this->m_emblemData;
+    this->m_emblemData = 0;
+    this->m_emblemSize = 0;
   }
 }
 
@@ -3130,11 +3181,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
 // OFFSET: 0x00960F90
 // FUNCTION: fn_48378
 void UIGuildInfoManageWnd::CompressEmblem(const char* name) {
-  if (this->m_emblemData) {
-    delete[] this->m_emblemData;
-    this->m_emblemData = 0;
-    this->m_emblemSize = 0;
-  }
+  this->ReleaseEmblemData();
 
   char path[128];
   std::sprintf(path, "..\\emblem\\%s", name);

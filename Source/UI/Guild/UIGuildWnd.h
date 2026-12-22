@@ -98,6 +98,7 @@ public:
   void UpdateScroll();
 
 protected:
+  GuildInfo::Unknown00ECEntry BanishedMemberAt(int index, int* found);
   int MemberIndexAt(int x, int y);
 
   /* 00D0 */ UIStaticText* m_names[11];
@@ -124,12 +125,14 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
 protected:
+  void ReleaseEmblemData();
   void DrawEmblem();
   void RefreshEmblemFiles();
   void CompressEmblem(const char* name);
 
   void RefreshAgitList();
   void HideAgitMenu();
+  void ShowAgitMenu(int x, int y);
 
   /* 00D0 */ UIBitmapButton* m_editButton;
   /* 00D4 */ UIBitmapButton* m_disbandButton;
@@ -295,6 +298,7 @@ public:
   void UpdateScroll();
 
 protected:
+  GuildTotalInfoEntry GuildAt(int index, int* found);
   int GuildIndexAt(int x, int y);
 
   /* 00D0 */ UIStaticText* m_rows[12];
