@@ -433,6 +433,7 @@ public:
   void Render() override;
   bool IsAlive() override;
   void Close() override;
+  void OpenLights(int count);
   void RenderParticle(CParticle* particle);
   void ProcessCoin(CParticle* coin);
   void ProcessParticle(CParticle* particle);
@@ -470,6 +471,7 @@ public:
   void SetSignShot(int column);
   void SetLoop(int column);
   void AddWeapon();
+  int WeaponCount();
   void ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column);
   void RenderEmitter(CEZ2STRParticle* emitter);
 

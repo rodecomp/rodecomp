@@ -3231,6 +3231,31 @@ static void SetTransform(CParticle* particle, const matrix transform) {
   particle->transform = transform;
 }
 
+// OFFSET: 0x00721710
+// FUNCTION: fn_50874
+void CRichsCoinEffect::OpenLights(int) {
+  int count = this->coinCount;
+  if (count > 5) {
+    count -= 5;
+    for (int i = 0; i < count; ++i) {
+      CParticle* particle = CreateParticle(&this->positionVector, 5);
+      if (particle) {
+        particle->SetTexture("effect\\rl_richs_coin_b\\light.bmp");
+        particle->animationParameter = static_cast<float>(i * 72) / 180.0f * 3.141592f - 10.0f;
+        particle->animationParameters[0] = 0.0f;
+        particle->scale = 1.5f;
+        matrix scale;
+        std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+        scale.SetScale(1.5f, 1.5f, 1.0f);
+        SetTransform(particle, scale);
+        particle->alpha = 70;
+        particle->InitParticleQuad(particle->vertices);
+        this->coins.push_back(particle);
+      }
+    }
+  }
+}
+
 // OFFSET: 0x007218D0
 // FUNCTION: fn_07377
 void CRichsCoinEffect::Open() {
@@ -3250,25 +3275,7 @@ void CRichsCoinEffect::Open() {
     }
   }
 
-  if (this->coinCount > 5) {
-    const int lights = this->coinCount - 5;
-    for (int i = 0; i < lights; ++i) {
-      CParticle* particle = CreateParticle(&this->positionVector, 5);
-      if (particle) {
-        particle->SetTexture("effect\\rl_richs_coin_b\\light.bmp");
-        particle->animationParameter = static_cast<float>(i * 72) / 180.0f * 3.141592f - 10.0f;
-        particle->animationParameters[0] = 0.0f;
-        particle->scale = 1.5f;
-        matrix scale;
-        std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
-        scale.SetScale(1.5f, 1.5f, 1.0f);
-        SetTransform(particle, scale);
-        particle->alpha = 70;
-        particle->InitParticleQuad(particle->vertices);
-        this->coins.push_back(particle);
-      }
-    }
-  }
+  this->OpenLights(this->coinCount);
 }
 
 // OFFSET: 0x00721AE0
@@ -3615,6 +3622,18 @@ void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter, unsigned int
   emitter->position = Transformed(inverse, viewPosition);
   emitter->Process(0.0f, 0.0f, 0.0f);
   ++emitter->elapsedFrames;
+}
+
+// OFFSET: 0x00723770
+// FUNCTION: fn_50875
+int CServantWeaponEffect::WeaponCount() {
+  int count = 0;
+  for (int column = 0; column < 5; ++column) {
+    if (this->emitters[0][column] != nullptr || this->emitters[1][column] != nullptr) {
+      ++count;
+    }
+  }
+  return count;
 }
 
 // OFFSET: 0x00724100
