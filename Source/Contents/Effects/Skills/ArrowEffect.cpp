@@ -110,7 +110,7 @@ void CArrowEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64
   if (message == AM_SETPOS) {
     const char* sprite;
     const char* action;
-    switch (static_cast<std::int64_t>(static_cast<std::uint64_t>(e))) {
+    switch (e) {
       case JT_PARASITE:
       case JT_G_PARASITE:
         action = "몬스터\\PARASITE_BULLET.act";

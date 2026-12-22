@@ -46,7 +46,7 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
       }
     } else if (flags & RSF_SECONDARY) {
       this->secondaryAlphaQueue.push_back({first(), primitive});
-    } else if (static_cast<unsigned char>(primitive->depthFlags) == 1) {
+    } else if (primitive->depthTest == 1) {
       this->alphaTestedQueue.push_back({first(), primitive});
     } else {
       this->alphaQueue.push_back({first(), primitive});

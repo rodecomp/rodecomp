@@ -301,9 +301,7 @@ void CSpriteParticle::Draw(char mode) {
       destinationBlend = 6;
     }
     primitive->destinationBlend = destinationBlend;
-    using SubmitWithInt = void (CRenderer::*)(RenderCommand*, int);
-    auto submitWithInt = reinterpret_cast<SubmitWithInt>(&CRenderer::Submit);
-    (g_renderer->*submitWithInt)(primitive, this->flags);
+    g_renderer->Submit(primitive, this->flags);
   }
 }
 

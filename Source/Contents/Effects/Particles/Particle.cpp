@@ -968,7 +968,7 @@ void CParticle::SetTexture(std::string name) {
 // OFFSET: 0x00B40200
 // FUNCTION: fn_18845
 void CParticle::SetRenderFlag(unsigned char value) {
-  *reinterpret_cast<unsigned char*>(&this->primitive.depthFlags) = value;
+  this->primitive.depthTest = value;
 }
 
 // OFFSET: 0x00B40210

@@ -136,7 +136,7 @@ void GroundGeometry::DrawWaterCell(
   }
   SetWaterTextureCoordinates(*primitive, column, row, g_projectionDepthNumerator);
 
-  *reinterpret_cast<unsigned char*>(&primitive->depthFlags) = 1;
+  primitive->depthTest = 1;
   primitive->texture = this->waterSurfaces[partition].texture;
   g_renderer->Submit(primitive, 1);
 }
