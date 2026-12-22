@@ -727,7 +727,7 @@ void UIChatHisBox::Clear() {
 void UIChatHisBox::PlaceNaviLinks(int line) {
   const int top = this->topLine;
   const unsigned int end = std::min(
-    static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top), static_cast<unsigned int>(this->lines.size())
+    static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size()
   );
 
   for (auto it = this->naviLinks.begin(); it != this->naviLinks.end(); ++it) {
@@ -1242,19 +1242,19 @@ int UITabControl::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 // OFFSET: 0x0087CD70
 // FUNCTION: fn_11257
 void UIChatHisBox::DropOldestLines() {
-  unsigned int half = static_cast<unsigned int>(this->lines.size()) / 2;
+  unsigned int half = this->lines.size() / 2;
   for (unsigned int index = 0; index < half; ++index) {
     this->lines[index] = this->lines[index + half];
   }
   this->lines.resize(half);
 
-  half = static_cast<unsigned int>(this->lineColors.size()) / 2;
+  half = this->lineColors.size() / 2;
   for (int index = 0; index < static_cast<int>(half); ++index) {
     this->lineColors[index] = this->lineColors[index + half];
   }
   this->lineColors.resize(half);
 
-  half = static_cast<unsigned int>(this->history.size()) / 2;
+  half = this->history.size() / 2;
   for (unsigned int index = 0; index < half; ++index) {
     this->history[index] = this->history[index + half];
   }
@@ -1266,7 +1266,7 @@ void UIChatHisBox::DropOldestLines() {
 // OFFSET: 0x0087D080
 // FUNCTION: fn_11259
 void UIChatHisBox::ShiftNaviLinks() {
-  const unsigned int half = static_cast<unsigned int>(this->lines.size()) / 2;
+  const unsigned int half = this->lines.size() / 2;
   std::list<std::vector<UINaviLinkButton*>>::iterator row = this->naviLinks.begin();
   while (row != this->naviLinks.end()) {
     bool removed = false;
@@ -1319,19 +1319,19 @@ void UIChatHisBox::ResetContents() {
 // OFFSET: 0x0087CC30
 // FUNCTION: fn_11256
 void UIChatHisBox::DropOldestRecords() {
-  unsigned int half = static_cast<unsigned int>(this->historyTexts.size()) / 2;
+  unsigned int half = this->historyTexts.size() / 2;
   for (unsigned int index = 0; index < half; ++index) {
     this->historyTexts[index] = this->historyTexts[index + half];
   }
   this->historyTexts.resize(half);
 
-  half = static_cast<unsigned int>(this->historyColors.size()) / 2;
+  half = this->historyColors.size() / 2;
   for (int index = 0; index < static_cast<int>(half); ++index) {
     this->historyColors[index] = this->historyColors[index + half];
   }
   this->historyColors.resize(half);
 
-  half = static_cast<unsigned int>(this->historyItemIds.size()) / 2;
+  half = this->historyItemIds.size() / 2;
   for (unsigned int index = 0; index < half; ++index) {
     this->historyItemIds[index] = this->historyItemIds[index + half];
   }
@@ -1343,7 +1343,7 @@ void UIChatHisBox::DropOldestRecords() {
 // OFFSET: 0x0087CEC0
 // FUNCTION: fn_11258
 void UIChatHisBox::ShiftItemTags() {
-  const unsigned int half = static_cast<unsigned int>(this->lines.size()) / 2;
+  const unsigned int half = this->lines.size() / 2;
   std::list<std::vector<UIItemTagButton*>>::iterator row = this->itemTags.begin();
   while (row != this->itemTags.end()) {
     bool removed = false;
@@ -1498,7 +1498,7 @@ int UITreeView::LayoutNodes(std::list<UITreeNode*>& nodes, int x, int y) {
 void UIChatHisBox::PlaceItemTags(int line) {
   const int top = this->topLine;
   const unsigned int end = std::min(
-    static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top), static_cast<unsigned int>(this->lines.size())
+    static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size()
   );
 
   for (auto it = this->itemTags.begin(); it != this->itemTags.end(); ++it) {
@@ -2035,7 +2035,7 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
     std::size_t begin = remaining.find(g_itemLinkTagBegin.c_str(), 0, g_itemLinkTagBegin.size());
 
     if (close != std::string::npos && begin == std::string::npos) {
-      position += static_cast<unsigned>(g_itemLinkTagEnd.size());
+      position += g_itemLinkTagEnd.size();
       remaining = original;
       remaining = remaining.substr(position);
       return true;
@@ -2044,7 +2044,7 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
     close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
 
     while (begin != std::string::npos) {
-      position += static_cast<unsigned>(begin);
+      position += begin;
       remaining = remaining.substr(begin + g_itemLinkTagBegin.size());
       begin = remaining.find(g_itemLinkTagBegin.c_str(), 0, g_itemLinkTagBegin.size());
       close = remaining.find(g_itemLinkTagEnd.c_str(), 0, g_itemLinkTagEnd.size());
@@ -2055,14 +2055,14 @@ bool UIChatHisBox::Next(std::string& remaining, std::string& encoded, unsigned& 
         std::string name("");
 
         if (!this->Name(encoded, name)) {
-          position += static_cast<unsigned>(encoded.size()) + static_cast<unsigned>(g_itemLinkTagEnd.size()) + static_cast<unsigned>(g_itemLinkTagBegin.size());
+          position += encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size();
           remaining = remaining.substr(position);
           return true;
         }
 
         remaining = remaining.substr(position + encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size());
       } else {
-        position += static_cast<unsigned>(g_itemLinkTagBegin.size());
+        position += g_itemLinkTagBegin.size();
       }
     }
   }
@@ -2095,7 +2095,7 @@ std::string UIChatHisBox::Convert(const std::string& text) {
     if (this->Name(encoded, name)) {
       name = this->BracketName(name);
       result += name;
-      position += static_cast<unsigned>(encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size());
+      position += encoded.size() + g_itemLinkTagBegin.size() + g_itemLinkTagEnd.size();
     }
 
     previous = position;
@@ -2151,7 +2151,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
           button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->horizontalOffset;
           result += ItemTagButtonLabel(button);
         }
-        position += static_cast<unsigned>(encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size());
+        position += encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size();
         continue;
       }
     }
@@ -2162,7 +2162,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
     if (this->ItemFromLinkFields(fields, item)) {
       const std::string label = this->BracketName(item.DisplayName(0));
       if (label.size() + result.size() > std::strlen(lineText)) {
-        previous += static_cast<unsigned>(prefix.size());
+        previous += prefix.size();
         break;
       }
 
@@ -2190,7 +2190,7 @@ std::string UIChatHisBox::RenderItemLinks(const char* lineText, std::string& sou
       button->line = static_cast<int>(this->lines.size());
       button->column = this->TextWidth(result.c_str(), 0, 0, 12, 0, 0) - this->horizontalOffset;
       result += label;
-      position += static_cast<unsigned>(encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size());
+      position += encoded.size() + g_itemLinkTagEnd.size() + g_itemLinkTagBegin.size();
     }
   }
 

@@ -177,7 +177,7 @@ void UIListBoxEx::Paint() {
 // OFFSET: 0x00898EB0
 // FUNCTION: fn_11553
 int UIListBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  const int value = static_cast<int>(a);
+  const int value = a;
 
   switch (message) {
   case UM_SETCURITEM:
