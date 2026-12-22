@@ -20,6 +20,7 @@
 #include "Contents/World/World.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
+#include "Script/LuaScript.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Chat/UINewChatWnd.h"
@@ -38,6 +39,7 @@
 
 #include <cstdint>
 #include <cstring>
+#include <map>
 #include <new>
 #include <string>
 
@@ -52,6 +54,44 @@ UISwapEquipmentWnd::UISwapEquipmentWnd()
 // OFFSET: 0x0082F600
 // FUNCTION: fn_48531
 UISwapEquipmentWnd::~UISwapEquipmentWnd() = default;
+
+// OFFSET: 0x0082F720
+// FUNCTION: fn_52121
+void UISwapEquipmentWnd::GetLayerOrder(int* order) {
+  for (int index = 0; index < 8; ++index) {
+    order[index] = index;
+  }
+
+  std::map<int, int> layers;
+  for (int layer = 4; layer <= 6; ++layer) {
+    int view = 0;
+    int type = 0;
+    switch (layer) {
+    case 4:
+      view = this->bottomAccessory;
+      type = 4;
+      break;
+    case 5:
+      view = this->midAccessory;
+      type = 3;
+      break;
+    case 6:
+      view = this->topAccessory;
+      type = 2;
+      break;
+    }
+
+    int priority = -1;
+    g_session.m_hotkeyScript->Call("GetLayerPriority", "ddd>d", 0, type, view, &priority);
+    const std::pair<int, int> entry(priority, layer);
+    layers.insert(entry);
+  }
+
+  int* output = &order[4];
+  for (std::map<int, int>::iterator layer = layers.begin(); layer != layers.end(); ++layer, ++output) {
+    *output = layer->second;
+  }
+}
 
 // OFFSET: 0x0082F990
 // FUNCTION: fn_10390

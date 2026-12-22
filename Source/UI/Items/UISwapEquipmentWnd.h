@@ -49,6 +49,7 @@ public:
   void SetSlotValue(int index, int value);
   void SetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop);
   void DrawCharacter();
+  void GetLayerOrder(int* order);
   void DrawSlotIcon(int x, int y, const char* id, unsigned char identified);
   void DrawEquipmentSlots();
 
