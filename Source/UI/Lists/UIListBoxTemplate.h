@@ -635,6 +635,26 @@ public:
   // FUNCTION: fn_14843
   // OFFSET: 0x00A029C0
   // FUNCTION: fn_14844
+  // OFFSET: 0x00A0D3F0
+  // FUNCTION: fn_15042
+  // OFFSET: 0x00A36170
+  // FUNCTION: fn_15437
+  // OFFSET: 0x00A36370
+  // FUNCTION: fn_15438
+  // OFFSET: 0x00A36570
+  // FUNCTION: fn_15439
+  // OFFSET: 0x00A36770
+  // FUNCTION: fn_15440
+  // OFFSET: 0x00A36970
+  // FUNCTION: fn_15441
+  // OFFSET: 0x00A53F80
+  // FUNCTION: fn_16236
+  // OFFSET: 0x00A63F60
+  // FUNCTION: fn_16444
+  // OFFSET: 0x00A6DB80
+  // FUNCTION: fn_16676
+  // OFFSET: 0x00A6DD80
+  // FUNCTION: fn_16677
   void OnScroll(int position) {
     if (this->items.empty()) {
       return;
