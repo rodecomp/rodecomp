@@ -1,6 +1,9 @@
 #include "Contents/Effects/Particles/EZ2STREffectEx.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Camera/Camera.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Render/Renderer.h"
@@ -52,6 +55,14 @@ float ScreenAngle(const float* from, const float* to, const float* matrix) {
 
   const float angle = static_cast<float>(std::acos(static_cast<double>(dx / length))) / 3.141592f * 180.0f;
   return fromScreen[1] > toScreen[1] ? 360.0f - angle : angle;
+}
+
+// OFFSET: 0x006FF880
+// FUNCTION: fn_51638
+float QuarterScreenAngle(const float* from, const float* to) {
+  const float angle = ScreenAngle(from, to, g_modeMgr.GetGameMode()->camera->AlternateView(0.0f).values);
+  const float result = static_cast<float>(static_cast<int>(angle + 45.0f) / 90 * 90) - g_modeMgr.GetGameMode()->camera->camera.yaw;
+  return result < 360.0f ? result + 360.0f : result;
 }
 
 // OFFSET: 0x006FFA00

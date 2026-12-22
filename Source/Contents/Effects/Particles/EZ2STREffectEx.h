@@ -39,6 +39,7 @@ public:
 };
 
 float ScreenAngle(const float* from, const float* to, const float* matrix);
+float QuarterScreenAngle(const float* from, const float* to);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(CEZ2STREffectEx, emitter) == 0xCC);
