@@ -95,7 +95,7 @@ int UINoteWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, s
     }
     break;
   case UM_SETINFO:
-    this->m_scroll->SetNote(LookupMessage(static_cast<int>(argument1)));
+    this->m_scroll->SetNote(LookupMessage(argument1));
     this->Invalidate();
     break;
   }

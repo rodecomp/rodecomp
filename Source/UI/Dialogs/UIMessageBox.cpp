@@ -2826,7 +2826,7 @@ int UIReplayControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 // OFFSET: 0x008C3110
 // FUNCTION: fn_11822
 bool UIReplayControlWnd::RefreshInfo() {
-  const int elapsed = static_cast<int>(Replay::Instance().elapsed) / 1000;
+  const int elapsed = Replay::Instance().elapsed / 1000;
   const int totalMinutes = elapsed / 60;
   const int seconds = elapsed % 60;
   const int hours = totalMinutes / 60;
@@ -3798,7 +3798,7 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   } break;
   case UM_COMMAND:
     if (a == ID_OK || a == ID_CLOSE) {
-      this->RecordResponse(static_cast<int>(a), b, c, d);
+      this->RecordResponse(a, b, c, d);
     }
 
     switch (a) {

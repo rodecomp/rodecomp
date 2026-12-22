@@ -236,7 +236,7 @@ void UIEntryQueueRequestWnd::OnProcess() {
 // FUNCTION: fn_19695
 int UIEntryQueueRequestWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   if (message == UM_COMMAND) {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     switch (a) {
     case ENTRYQUEUE_REQUEST_ACCEPT:
       g_entryQueueMgr->SendAdmissionReply(ENTRYQUEUE_LOBBY_REPLY_ACCEPT);
@@ -329,7 +329,7 @@ void UIEntryQueueStandByWnd::OnProcess() {
 // FUNCTION: fn_19702
 int UIEntryQueueStandByWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   if (message == UM_COMMAND) {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     switch (a) {
     case ENTRYQUEUE_STANDBY_CANCEL:
       g_entryQueueMgr->SendCancel();
@@ -564,7 +564,7 @@ int UIEntryQueueWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
       return 0;
     case ENTRYQUEUE_BUTTON_CLOSE:
     case ID_CLOSE:
-      this->RecordResponse(static_cast<int>(a), b, c, d);
+      this->RecordResponse(a, b, c, d);
       g_windowMgr.CloseWindow(WID_JOINTO_BATTLEFIELDWND);
       return 0;
     default:
@@ -583,7 +583,7 @@ int UIEntryQueueWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     return 0;
   case UM_LIST_SELECTION:
     if (this->m_list) {
-      const int value = this->m_list->EntryValue(static_cast<int>(b));
+      const int value = this->m_list->EntryValue(b);
       std::map<unsigned int, EntryQueueInfo*>::iterator it = g_entryQueueList.find(value);
       if (it != g_entryQueueList.end() && it->second) {
         this->SelectQueue(it->second);

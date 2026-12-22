@@ -52,7 +52,7 @@ void UIEditCtrl::Synchronize() {
         next = CharNextExA(static_cast<WORD>(g_textCodePage), next, 0);
       }
 
-      const auto tail = static_cast<std::uint32_t>(std::strlen(next));
+      const auto tail = std::strlen(next);
       this->firstVisible = static_cast<int>(
         std::min(static_cast<std::uint32_t>(this->firstVisible + (this->cursor - previousCursor)), static_cast<std::uint32_t>(this->cursor) - tail)
       );

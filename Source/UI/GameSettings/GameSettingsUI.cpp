@@ -561,7 +561,7 @@ void CUIGroupGraphics::LoadAdapters() {
   }
 
   const auto found = std::find_if(data.begin(), data.end(), [this](const RenderAdapter& adapter) { return this->m_pendingAdapter.Matches(adapter); });
-  const int index = found != data.end() ? static_cast<int>(std::distance(data.begin(), found)) : 0;
+  const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
   CUIListBoxEx<CUIComboItem, RenderAdapter>* list = this->m_adapterCombo->listBox;
   list->scrollBar->SetPosition(list->rowHeight * index);
@@ -3080,7 +3080,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
 // FUNCTION: fn_15986
 void CUIGameSettingsUI::OnInit() {
   this->Move((g_renderer->viewport.width - this->geometry.width) / 2, (g_renderer->viewport.height - this->geometry.height) / 2);
-  static_cast<CUITitleBar*>(this->m_titleBar)->SetTitle(LookupMessage(MSI_GAME_SETTING));
+  this->m_titleBar->SetTitle(LookupMessage(MSI_GAME_SETTING));
   static_cast<CUITextButton*>(this->m_tab->FindChildById(0))->SetText(LookupMessage(MSI_GAME_SETTINGS_TAB_BASIC));
   static_cast<CUITextButton*>(this->m_tab->FindChildById(1))->SetText(LookupMessage(MSI_GAME_SETTINGS_TAB_EFFECT));
   static_cast<CUITextButton*>(this->m_tab->FindChildById(2))->SetText(LookupMessage(MSI_GAME_SETTINGS_TAB_CONTROL));
