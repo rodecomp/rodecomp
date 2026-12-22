@@ -47,6 +47,15 @@ void ImeHelper::Stop() {
   }
 }
 
+// OFFSET: 0x00AFB330
+// FUNCTION: fn_51999
+void ImeHelper::DestroyInstance() {
+  if (s_instance) {
+    delete s_instance;
+    s_instance = nullptr;
+  }
+}
+
 // OFFSET: 0x00AFB5D0
 // FUNCTION: fn_18304
 void ImeHelper::Notify() {

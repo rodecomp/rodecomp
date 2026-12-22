@@ -48,6 +48,12 @@ public:
   static ImeHelper* s_instance;
 
   ImeHelper();
+  // INLINED
+  ~ImeHelper() {
+    this->Stop();
+  }
+
+  static void DestroyInstance();
 
   bool Start();
   void Stop();
