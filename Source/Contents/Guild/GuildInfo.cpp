@@ -10,6 +10,9 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
+
+#include <cstring>
+
 // OFFSET: 0x004A8870
 // FUNCTION: fn_48933
 // GLOBAL: gl_25465
@@ -97,6 +100,20 @@ int GuildInfo::GetMemberAccountId(const char* name) {
 // FUNCTION: fn_18036
 int GuildInfo::GetAgitId(int index) {
   return this->agitIds[index];
+}
+
+// OFFSET: 0x00AE4400
+// FUNCTION: fn_51432
+GuildInfo::Member GuildInfo::GetMember(int accountId) {
+  for (auto it = this->m_members.begin(); it != this->m_members.end(); ++it) {
+    if (accountId == it->accountId) {
+      return *it;
+    }
+  }
+
+  Member member;
+  std::memset(&member, 0, sizeof(member));
+  return member;
 }
 
 // OFFSET: 0x00AE4690

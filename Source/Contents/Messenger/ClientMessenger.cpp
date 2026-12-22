@@ -1,5 +1,7 @@
 #include "Network/Packets/NoticeEnums.h"
+#include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeDragState.h"
+#include "Client/Mode/ModeMessage.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
@@ -4312,6 +4314,66 @@ int CLuaInstance::GetInt(int& value, int index) {
   return (type != LUA_TNIL) + 1;
 }
 
+// OFFSET: 0x00CD6EA0
+// FUNCTION: fn_51441
+bool CGameMode::IsCellClear(int x, int y) {
+  const TerrainHeightCell* cell = this->scene->terrain->CellAt(x, y);
+  if (cell == nullptr || cell->type == TERRAIN_CELL_CLIFF || cell->type != TERRAIN_CELL_BLOCKED) {
+    return true;
+  }
+  return false;
+}
+
+// OFFSET: 0x00CD6F00
+// FUNCTION: fn_51443
+bool CGameMode::IsLineClear(int x1, int y1, int x2, int y2, bool walkableOnly) {
+  const int distanceX = std::abs(x2 - x1);
+  const int distanceY = std::abs(y2 - y1);
+  if (distanceX < 2 && distanceY < 2) {
+    return true;
+  }
+
+  if (distanceX > distanceY) {
+    if (x1 > x2) {
+      std::swap(x1, x2);
+      std::swap(y1, y2);
+    }
+
+    const int length = x2 - x1;
+    const float slope = static_cast<float>(y2 - y1) / static_cast<float>(length);
+    for (int i = 1; i < length; ++i) {
+      const int x = x1 + i;
+      const int y = static_cast<int>(static_cast<float>(i) * slope + static_cast<float>(y1));
+      if (!this->IsCellClear(x, y)) {
+        return false;
+      }
+      if (walkableOnly && this->IsUnwalkableCell(x, y)) {
+        return false;
+      }
+    }
+  } else {
+    if (y1 > y2) {
+      std::swap(x1, x2);
+      std::swap(y1, y2);
+    }
+
+    const int length = y2 - y1;
+    const float slope = static_cast<float>(x2 - x1) / static_cast<float>(length);
+    for (int i = 1; i < length; ++i) {
+      const int x = static_cast<int>(static_cast<float>(i) * slope + static_cast<float>(x1));
+      const int y = y1 + i;
+      if (!this->IsCellClear(x, y)) {
+        return false;
+      }
+      if (walkableOnly && this->IsUnwalkableCell(x, y)) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00CD7180
 // FUNCTION: fn_21291
 bool CGameMode::IsAllowedPair(int kind, int value) {
@@ -4389,6 +4451,26 @@ bool CGameMode::IsWithinRange(const int& x1, const int& y1, const int& x2, const
   return std::abs(x1 - x2) <= range && std::abs(y1 - y2) <= range;
 }
 
+// OFFSET: 0x00CD73F0
+// FUNCTION: fn_51445
+bool CGameMode::IsWalkableCell(int x, int y) {
+  const TerrainHeightCell* cell = this->scene->terrain->CellAt(x, y);
+  if (cell == nullptr || cell->type == TERRAIN_CELL_BLOCKED || cell->type == TERRAIN_CELL_CLIFF) {
+    return false;
+  }
+  return true;
+}
+
+// OFFSET: 0x00CD7450
+// FUNCTION: fn_51448
+bool CGameMode::IsUnwalkableCell(int x, int y) {
+  const TerrainHeightCell* cell = this->scene->terrain->CellAt(x, y);
+  if (cell == nullptr || cell->type == TERRAIN_CELL_BLOCKED || cell->type == TERRAIN_CELL_CLIFF) {
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x00CD74B0
 // FUNCTION: fn_21293
 bool CGameMode::IsRegisterCell(int x, int y) {
@@ -4415,6 +4497,12 @@ bool CGameMode::HasPendingItemPickup(int value) {
     }
   }
   return false;
+}
+
+// OFFSET: 0x00CD7590
+// FUNCTION: fn_51450
+bool CGameMode::IsReplayMessage(int message, int value) {
+  return message == MM_USE_SKILL && value == TARGET_SELECTION_SKILL_CAPTURE;
 }
 
 // OFFSET: 0x00CD75B0

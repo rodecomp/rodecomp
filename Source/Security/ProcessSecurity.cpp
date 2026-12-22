@@ -3,11 +3,64 @@
 #include <cstdarg>
 #include <cstring>
 #include <io.h>
+#include <psapi.h>
 
 // OFFSET: 0x00AEA5B0
 // FUNCTION: fn_18120
 int ProcessModuleApi::Bad() const {
   return this->bad;
+}
+
+// INLINED
+inline ProcessModuleApi::ProcessModuleApi() {
+  const BOOL legacy = IsLegacyWindows();
+  this->bad = 1;
+  if (legacy == TRUE) {
+    this->usePsapi = 0;
+    this->library = LoadLibraryA("kernel32.dll");
+    if (this->library != nullptr) {
+      this->enumProcessModules = nullptr;
+      this->getModuleFileName = nullptr;
+      this->createSnapshot = GetProcAddress(this->library, "CreateToolhelp32Snapshot");
+      this->moduleFirst = GetProcAddress(this->library, "Module32First");
+      this->moduleNext = GetProcAddress(this->library, "Module32Next");
+      this->processFirst = GetProcAddress(this->library, "Process32First");
+      this->processNext = GetProcAddress(this->library, "Process32Next");
+      if (this->createSnapshot && this->moduleFirst && this->moduleNext && this->processFirst && this->processNext) {
+        this->bad = 0;
+      }
+    }
+  } else {
+    this->usePsapi = 1;
+    this->library = LoadLibraryA("psapi.dll");
+    if (this->library != nullptr) {
+      this->enumProcessModules = GetProcAddress(this->library, "EnumProcessModules");
+      this->getModuleFileName = GetProcAddress(this->library, "GetModuleFileNameExA");
+      this->createSnapshot = nullptr;
+      this->moduleFirst = nullptr;
+      this->moduleNext = nullptr;
+      this->processFirst = nullptr;
+      this->processNext = nullptr;
+      if (this->enumProcessModules && this->getModuleFileName) {
+        this->bad = 0;
+      }
+    }
+  }
+
+  if (!IsLegacyWindows()) {
+    this->SetDebugPrivilege(1);
+  }
+}
+
+// INLINED
+inline ProcessModuleApi::~ProcessModuleApi() {
+  if (this->library) {
+    FreeLibrary(this->library);
+  }
+
+  if (!IsLegacyWindows()) {
+    this->SetDebugPrivilege(0);
+  }
 }
 
 // OFFSET: 0x00AEA780
@@ -66,7 +119,7 @@ failure:
 
 // OFFSET: 0x00AEA820
 // FUNCTION: fn_18123
-BOOL __stdcall SetDebugPrivilege(int enabled) {
+BOOL ProcessModuleApi::SetDebugPrivilege(int enabled) {
   BOOL result = FALSE;
   HMODULE module = nullptr;
   FARPROC openToken;
@@ -93,6 +146,74 @@ BOOL __stdcall SetDebugPrivilege(int enabled) {
   }
 
   return result;
+}
+
+// OFFSET: 0x00AEA8F0
+// FUNCTION: fn_51453
+int ProcessModuleApi::EnumerateModulesToolhelp(DWORD processId, ProcessModuleCallback callback, void* argument) {
+  int result = 0;
+  MODULEENTRY32 entry = {};
+  const HANDLE snapshot = reinterpret_cast<decltype(&CreateToolhelp32Snapshot)>(this->createSnapshot)(TH32CS_SNAPMODULE, processId);
+  if (snapshot == INVALID_HANDLE_VALUE) {
+    GetLastError();
+    return 0;
+  }
+
+  entry.dwSize = sizeof(entry);
+  if (reinterpret_cast<decltype(&Module32First)>(this->moduleFirst)(snapshot, &entry)) {
+    do {
+      callback(entry.hModule, argument);
+    } while (reinterpret_cast<decltype(&Module32Next)>(this->moduleNext)(snapshot, &entry));
+    result = 1;
+  }
+
+  CloseHandle(snapshot);
+  return result;
+}
+
+// OFFSET: 0x00AEABD0
+// FUNCTION: fn_51459
+int ProcessModuleApi::EnumerateModulesPsapi(DWORD processId, ProcessModuleCallback callback, void* argument) {
+  DWORD needed = 0;
+  int result = 0;
+  DWORD count = 0x100;
+  const HANDLE process = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ, FALSE, processId);
+  if (process == nullptr) {
+    return 0;
+  }
+
+  HMODULE* modules = new HMODULE[count];
+  BOOL loaded;
+  while ((loaded = reinterpret_cast<decltype(&EnumProcessModules)>(this->enumProcessModules)(process, modules, count * sizeof(HMODULE), &needed)) != FALSE &&
+         count < needed) {
+    delete[] modules;
+    count += 6;
+    modules = new HMODULE[count];
+  }
+
+  if (loaded == FALSE || count != 0) {
+    const int total = needed / sizeof(HMODULE);
+    for (int index = 0; index < total; ++index) {
+      callback(modules[index], argument);
+    }
+    result = 1;
+  }
+
+  CloseHandle(process);
+  delete[] modules;
+  return result;
+}
+
+// OFFSET: 0x00AEAE10
+// FUNCTION: fn_51466
+ProcessModuleApi* ProcessModuleApi::Instance() {
+  // GLOBAL: gl_30408
+  static ProcessModuleApi api;
+  if (api.bad) {
+    return nullptr;
+  }
+
+  return &api;
 }
 
 // OFFSET: 0x00AEB050

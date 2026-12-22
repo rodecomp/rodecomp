@@ -323,10 +323,15 @@ public:
   void ReceiveZoneServerChange(const char* mapName, std::int16_t x, std::int16_t y, int ip, std::int16_t port);
   void RequestLocalMapMove(const char* mapName, std::uint16_t x, std::uint16_t y);
   bool CanFindPath(int sx, int sy, int cellX, int cellY, int dx, int dy);
+  bool IsCellClear(int x, int y);
+  bool IsLineClear(int x1, int y1, int x2, int y2, bool walkableOnly);
   bool IsAllowedPair(int kind, int value);
   bool IsWithinRange(const int& x1, const int& y1, const int& x2, const int& y2, int range);
+  bool IsWalkableCell(int x, int y);
+  bool IsUnwalkableCell(int x, int y);
   bool IsRegisterCell(int x, int y);
   bool HasPendingItemPickup(int value);
+  bool IsReplayMessage(int message, int value);
   bool IsValidCell(int x, int y);
   bool GetClosestValidCell(int* x, int* y);
   void ReceiveActorNameAll(const ActorNameAllPacket* packet);

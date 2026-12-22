@@ -146,6 +146,7 @@ public:
   void RemoveRelatedGuild(int guildId, int relation);
   int GetMemberAccountId(const char* name);
   int GetAgitId(int index);
+  Member GetMember(int accountId);
   int CountRelatedGuilds(int relation);
   int GetAgitCount();
   void Init();

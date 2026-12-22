@@ -624,6 +624,32 @@ namespace myGPack {
     return offset;
   }
 
+  // OFFSET: 0x005F52C0
+  // FUNCTION: fn_51434
+  std::uint64_t CGPakUpdate::GetFreeSize() const {
+    std::uint64_t size = 0;
+    for (const PakFreeBlock& block : this->m_freeBlocks) {
+      size += block.first;
+    }
+
+    return size;
+  }
+
+  // OFFSET: 0x005F5350
+  // FUNCTION: fn_51435
+  void CGPakUpdate::CollectAuxiliary(std::vector<std::uint8_t>& output) {
+    for (auto source = this->m_sources.begin(); source != this->m_sources.end(); ++source) {
+      (*source)->ReadAuxiliary(output);
+      if (output.size() != 0) {
+        break;
+      }
+    }
+
+    if (output.size() == 0) {
+      output = this->m_auxiliary;
+    }
+  }
+
   // OFFSET: 0x005F53D0
   // FUNCTION: fn_04019
   bool CGPakUpdate::Commit(CNotifier* notifier) {
@@ -677,17 +703,7 @@ namespace myGPack {
     }
 
     std::vector<std::uint8_t> auxiliary;
-
-    for (auto source = this->m_sources.begin(); source != this->m_sources.end(); ++source) {
-      (*source)->ReadAuxiliary(auxiliary);
-      if (auxiliary.size() != 0) {
-        break;
-      }
-    }
-
-    if (auxiliary.size() == 0) {
-      auxiliary = this->m_auxiliary;
-    }
+    this->CollectAuxiliary(auxiliary);
 
     const std::uint32_t auxiliarySize = static_cast<std::uint32_t>(auxiliary.size());
     PakTableHeader header;

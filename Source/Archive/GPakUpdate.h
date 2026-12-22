@@ -50,12 +50,14 @@ namespace myGPack {
 
     bool Open(const char* filename);
     bool Commit(CNotifier* notifier);
+    std::uint64_t GetFreeSize() const;
     void Close();
 
   protected:
     bool RemoveObsoleteEntries();
     void BuildFreeBlocks();
     std::uint64_t Allocate(std::uint32_t size);
+    void CollectAuxiliary(std::vector<std::uint8_t>& output);
     bool CopyEntry(const PakName& name);
     void AddSource(CGPakRead* source);
 

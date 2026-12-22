@@ -36,6 +36,7 @@ public:
                std::function<void(std::vector<const char*>&, std::any)> insert, std::any context);
   std::vector<std::string> TransformFields(const std::vector<std::string>& fields);
   void AddString(STR_TYPE type, const char* key, const char* value);
+  void InsertFields(const std::vector<const char*>& fields, std::any type);
   const char* GetString(const char* key);
   const char* GetStringOrEmpty(const char* key) const;
 

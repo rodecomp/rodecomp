@@ -47,6 +47,16 @@ void CSimpleStringMgr::Destroy() {
   }
 }
 
+// OFFSET: 0x007A96C0
+// FUNCTION: fn_51438
+void CSimpleStringMgr::InsertFields(const std::vector<const char*>& fields, std::any type) {
+  const int count = static_cast<int>(fields.size());
+  if (count >= 2) {
+    const STR_TYPE table = std::any_cast<STR_TYPE>(type);
+    this->AddString(table, fields[0], fields[count - 1]);
+  }
+}
+
 // OFFSET: 0x007A9C00
 // FUNCTION: fn_48554
 const char* CSimpleStringMgr::GetStringOrEmpty(const char* key) const {
@@ -115,12 +125,7 @@ std::vector<std::string> CSimpleStringMgr::TransformFields(const std::vector<std
 void CSimpleStringMgr::Init() {
   this->LoadCsv("simplemsg\\msg_emotion.csv",
                 [this](const std::vector<std::string>& fields) { return this->TransformFields(fields); },
-                [this](const std::vector<const char*>& fields, std::any context) {
-                  std::any type = context;
-                  if (static_cast<int>(fields.size()) >= 2) {
-                    this->AddString(std::any_cast<STR_TYPE>(type), fields.front(), fields.back());
-                  }
-                },
+                [this](const std::vector<const char*>& fields, std::any context) { this->InsertFields(fields, context); },
                 STR_TYPE_EMOTION);
 }
 
