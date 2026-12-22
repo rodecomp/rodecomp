@@ -4146,8 +4146,8 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
 // OFFSET: 0x00CD6E40
 // FUNCTION: fn_21290
 __declspec(noinline) void CGameMode::NotifyItemBounds() {
-  if (this->itemWindow) {
-    this->itemWindow->Invalidate();
+  if (this->playerGaugeWindow) {
+    this->playerGaugeWindow->Invalidate();
   }
   if (g_windowMgr.messengerGroupWnd) {
     g_windowMgr.messengerGroupWnd->SendMsg(nullptr, UM_COMMAND, ID_UPDATE_MEMBER_HP, g_session.m_aid, 0, 0);

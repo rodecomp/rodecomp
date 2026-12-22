@@ -1931,50 +1931,50 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     return 0;
   }
   case MM_TOGGLE_PLAYERGAGE: {
-    if (this->itemWindow != nullptr) {
-      g_windowMgr.Schedule(this->itemWindow);
-      this->itemWindow = nullptr;
+    if (this->playerGaugeWindow != nullptr) {
+      g_windowMgr.Schedule(this->playerGaugeWindow);
+      this->playerGaugeWindow = nullptr;
     } else {
-      this->itemWindow = new UIPlayerGage;
-      this->itemWindow->SetFirstValues([] { return static_cast<std::int64_t>(g_session.hp); }, [] { return static_cast<std::int64_t>(g_session.maxHp); });
-      this->itemWindow->SetSecondValues([] { return static_cast<std::int64_t>(g_session.m_sp); }, [] { return static_cast<std::int64_t>(g_session.m_maxSp); });
+      this->playerGaugeWindow = new UIPlayerGage;
+      this->playerGaugeWindow->SetFirstValues([] { return static_cast<std::int64_t>(g_session.hp); }, [] { return static_cast<std::int64_t>(g_session.maxHp); });
+      this->playerGaugeWindow->SetSecondValues([] { return static_cast<std::int64_t>(g_session.m_sp); }, [] { return static_cast<std::int64_t>(g_session.m_maxSp); });
       if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
-        this->itemWindow->SetFourthValues(
+        this->playerGaugeWindow->SetFourthValues(
           [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE8)); }, [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE9)); }
         );
-        this->itemWindow->SetSize(60, 13);
+        this->playerGaugeWindow->SetSize(60, 13);
         CGameActor* player = this->scene->player;
         const int y = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale + static_cast<float>(player->render.screenY));
-        this->itemWindow->Move(player->render.screenX - 30, y);
-        g_windowMgr.AddRenderedFront(this->itemWindow);
+        this->playerGaugeWindow->Move(player->render.screenX - 30, y);
+        g_windowMgr.AddRenderedFront(this->playerGaugeWindow);
       } else {
-        this->itemWindow->SetFourthValues(nullptr, nullptr);
-        this->itemWindow->SetSize(60, 9);
+        this->playerGaugeWindow->SetFourthValues(nullptr, nullptr);
+        this->playerGaugeWindow->SetSize(60, 9);
         CGameActor* player = this->scene->player;
         const int y = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale + static_cast<float>(player->render.screenY));
-        this->itemWindow->Move(player->render.screenX - 30, y);
-        g_windowMgr.AddRenderedFront(this->itemWindow);
+        this->playerGaugeWindow->Move(player->render.screenX - 30, y);
+        g_windowMgr.AddRenderedFront(this->playerGaugeWindow);
       }
     }
     return 0;
   }
   case MM_REFRESH_PLAYERGAGE: {
-    if (this->itemWindow == nullptr)
+    if (this->playerGaugeWindow == nullptr)
       return 0;
-    this->itemWindow->SetFirstValues([] { return static_cast<std::int64_t>(g_session.hp); }, [] { return static_cast<std::int64_t>(g_session.maxHp); });
-    this->itemWindow->SetSecondValues([] { return static_cast<std::int64_t>(g_session.m_sp); }, [] { return static_cast<std::int64_t>(g_session.m_maxSp); });
+    this->playerGaugeWindow->SetFirstValues([] { return static_cast<std::int64_t>(g_session.hp); }, [] { return static_cast<std::int64_t>(g_session.maxHp); });
+    this->playerGaugeWindow->SetSecondValues([] { return static_cast<std::int64_t>(g_session.m_sp); }, [] { return static_cast<std::int64_t>(g_session.m_maxSp); });
     if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true) {
-      this->itemWindow->SetFourthValues(
+      this->playerGaugeWindow->SetFourthValues(
         [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE8)); }, [] { return static_cast<std::int64_t>(g_session.GetTraitStat(0xE9)); }
       );
-      this->itemWindow->Resize(60, 13);
+      this->playerGaugeWindow->Resize(60, 13);
     } else {
-      this->itemWindow->SetFourthValues(nullptr, nullptr);
-      this->itemWindow->Resize(60, 9);
+      this->playerGaugeWindow->SetFourthValues(nullptr, nullptr);
+      this->playerGaugeWindow->Resize(60, 9);
     }
     CPlayer* player = this->scene->player;
     const int y = static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * player->render.distanceScale + static_cast<float>(player->render.screenY));
-    this->itemWindow->Move(player->render.screenX - 30, y);
+    this->playerGaugeWindow->Move(player->render.screenX - 30, y);
     return 0;
   }
   case MM_REQ_SELL: {
@@ -5671,7 +5671,7 @@ CGameMode::CGameMode()
   this->mousePointer = nullptr;
   this->replayPauseTick = 0;
   this->isDragAllowed = 0;
-  this->itemWindow = nullptr;
+  this->playerGaugeWindow = nullptr;
   this->sameMapMove = 0;
 }
 
@@ -8199,7 +8199,7 @@ void CGameMode::InitializeState() {
   this->skillBalloon = nullptr;
   this->skillHintBalloon = nullptr;
   this->isSkillBalloonPlaced = 0;
-  this->itemWindow = nullptr;
+  this->playerGaugeWindow = nullptr;
   this->statusIconTooltip = nullptr;
   this->hoveredStatusIconId = -1;
   this->balloonActorId = 0;

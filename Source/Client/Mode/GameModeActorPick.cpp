@@ -458,15 +458,15 @@ void CGameMode::UpdateBalloons() {
     }
   }
 
-  if (this->itemWindow) {
+  if (this->playerGaugeWindow) {
     CPlayer* player = this->scene->player;
     const int x = player->render.screenX - 30;
     const int y = player->render.screenY;
     const int offset = static_cast<int>(static_cast<float>(ScreenRatioY(12)) * player->render.distanceScale);
     if (g_session.IsScreenShakeActive()) {
-      this->itemWindow->Move(x, y - offset);
+      this->playerGaugeWindow->Move(x, y - offset);
     } else {
-      this->itemWindow->Move(x, y + offset);
+      this->playerGaugeWindow->Move(x, y + offset);
     }
   }
 

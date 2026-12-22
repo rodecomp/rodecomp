@@ -188,7 +188,7 @@ public:
   /* 0294 */ char coupleName[0x18];
   /* 02AC */ UINameBalloonText* nameBalloon;
   /* 02B0 */ UINameBalloonText* itemNameBalloon;
-  /* 02B4 */ UIPlayerGage* itemWindow;
+  /* 02B4 */ UIPlayerGage* playerGaugeWindow;
   /* 02B8 */ UITransBalloonText* skillBalloon;
   /* 02BC */ UITransBalloonText* skillHintBalloon;
   /* 02C0 */ int isSkillBalloonPlaced;
