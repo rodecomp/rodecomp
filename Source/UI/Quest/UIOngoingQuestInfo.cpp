@@ -81,12 +81,6 @@ CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>
       selectionFlag(1), rebind(0) {
 }
 
-// OFFSET: 0x00A4F7F0
-// FUNCTION: fn_16218
-template <>
-CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::~CUIListBoxEx() {
-}
-
 // OFFSET: 0x00A4FD60
 // FUNCTION: fn_16222
 CUIOngoingQuestInfo* CreateOngoingQuestInfo() {

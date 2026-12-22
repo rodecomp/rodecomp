@@ -311,7 +311,22 @@ public:
 template <class T, class D> class CUIListBoxEx : public CUIControl {
 public:
   CUIListBoxEx();
-  ~CUIListBoxEx() override;
+  // OFFSET: 0x00A08680
+  // FUNCTION: fn_15026
+  // OFFSET: 0x00A1A1C0
+  // FUNCTION: fn_15348
+  // OFFSET: 0x00A1A320
+  // FUNCTION: fn_15349
+  // OFFSET: 0x00A1A480
+  // FUNCTION: fn_15350
+  // OFFSET: 0x00A1A5E0
+  // FUNCTION: fn_15351
+  // OFFSET: 0x00A1A740
+  // FUNCTION: fn_15352
+  // OFFSET: 0x00A4F7F0
+  // FUNCTION: fn_16218
+  ~CUIListBoxEx() override {
+  }
   void SetListSize(int width, int height, int itemWidth, int rowHeight);
   void OnCreate(int width, int height) override;
   // OFFSET: 0x009D23D0

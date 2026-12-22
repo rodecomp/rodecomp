@@ -2687,36 +2687,6 @@ void CUIGameSettingsUI::ResetToDefaults() {
   }
 }
 
-// OFFSET: 0x00A1A1C0
-// FUNCTION: fn_15348
-template <>
-CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::~CUIListBoxEx() {
-}
-
-// OFFSET: 0x00A1A320
-// FUNCTION: fn_15349
-template <>
-CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::~CUIListBoxEx() {
-}
-
-// OFFSET: 0x00A1A480
-// FUNCTION: fn_15350
-template <>
-CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::~CUIListBoxEx() {
-}
-
-// OFFSET: 0x00A1A5E0
-// FUNCTION: fn_15351
-template <>
-CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::~CUIListBoxEx() {
-}
-
-// OFFSET: 0x00A1A740
-// FUNCTION: fn_15352
-template <>
-CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::~CUIListBoxEx() {
-}
-
 // OFFSET: 0x00A40900
 // FUNCTION: fn_15978
 void GameSettingsUI::CUIGraphicsPage::ApplySettings() {

@@ -78,12 +78,6 @@ CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string
       selected(static_cast<unsigned int>(-1)), selectionFlag(1), rebind(0), onSelect(), binder() {
 }
 
-// OFFSET: 0x00A08680
-// FUNCTION: fn_15026
-template <>
-CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::~CUIListBoxEx() {
-}
-
 // OFFSET: 0x00A08E70
 // FUNCTION: fn_15033
 void CUIEquipmentPropertiesWnd::Initialize() {
