@@ -456,13 +456,13 @@ void UIEditCtrl::PaintText() {
 
 // OFFSET: 0x00858D50
 // FUNCTION: fn_10768
-__declspec(noinline) int UIEditCtrl::Length() const {
+int UIEditCtrl::Length() const {
   return static_cast<int>(g_windowMgr.GetHoverWindow() == this ? g_serverLanguage->text.size() : this->text.size());
 }
 
 // OFFSET: 0x00858D20
 // FUNCTION: fn_10767
-__declspec(noinline) const char* UIEditCtrl::Text() {
+const char* UIEditCtrl::Text() {
   if (g_windowMgr.GetHoverWindow() == this) {
     this->Synchronize();
   }
@@ -501,7 +501,7 @@ int UIEditCtrl::HasNaviLinkTag(const std::string& text) {
 
 // OFFSET: 0x00865DD0
 // FUNCTION: fn_10937
-__declspec(noinline) void UIEditCtrl::Background(int red, int green, int blue) {
+void UIEditCtrl::Background(int red, int green, int blue) {
   this->red = red;
   this->green = green;
   this->blue = blue;
@@ -530,7 +530,7 @@ void UIEditCtrl3::SetTagColor(std::uint32_t color) {
 
 // OFFSET: 0x008542B0
 // FUNCTION: fn_45635
-__declspec(noinline) void UIEditCtrl3::ClearTags() {
+void UIEditCtrl3::ClearTags() {
   for (auto entry = this->entries.begin(); entry != this->entries.end();) {
     for (unsigned index = 0; index < entry->size(); ++index) {
       this->RemoveChild((*entry)[index], 1);
@@ -551,7 +551,7 @@ void UIEditCtrl::TextColor(std::uint32_t primary, std::uint32_t secondary) {
 
 // OFFSET: 0x00868570
 // FUNCTION: fn_10960
-__declspec(noinline) void UIEditCtrl::TextColor(int red, int green, int blue, std::uint32_t secondary) {
+void UIEditCtrl::TextColor(int red, int green, int blue, std::uint32_t secondary) {
   this->textColor = RGB(red, green, blue);
   this->secondColor = secondary;
   this->Invalidate();

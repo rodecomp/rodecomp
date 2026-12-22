@@ -147,7 +147,7 @@ void GroundBase::DrawGrid(const float*, int, int, std::uint32_t) const {
 
 // OFFSET: 0x00AC1720
 // FUNCTION: fn_17589
-__declspec(noinline) void GroundGeometry::DrawGridDecal(
+void GroundGeometry::DrawGridDecal(
   const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv
 ) const {
   DrawDecal(*this, matrix, column, row, color, texture, uv, 3.0517578e-05f);

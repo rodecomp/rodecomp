@@ -136,7 +136,7 @@ void CashEmotionCommand::Add(int packId, int emotionId) {
 
 // OFFSET: 0x00592420
 // FUNCTION: fn_02851
-__declspec(noinline) CashEmotionEntry CashEmotionCommand::Get(int index) const {
+CashEmotionEntry CashEmotionCommand::Get(int index) const {
   if (index < 0 || static_cast<std::size_t>(index) >= this->entries.size()) {
     return CashEmotionEntry(-1, -1);
   }
