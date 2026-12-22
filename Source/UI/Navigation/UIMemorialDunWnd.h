@@ -10,6 +10,7 @@ class UIBasicButton;
 class UIMemorialDunWnd : public UIFrameWnd {
 public:
   UIMemorialDunWnd();
+  ~UIMemorialDunWnd() override;
   void Move(int x, int y) override;
   void OnCreate(int width, int height) override;
   void Paint() override;

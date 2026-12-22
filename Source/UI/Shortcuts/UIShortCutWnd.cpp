@@ -1198,6 +1198,10 @@ UIMemorialDunWnd::UIMemorialDunWnd()
     : UIFrameWnd(0), m_partyButton(nullptr) {
 }
 
+// OFFSET: 0x009141C0
+// FUNCTION: fn_50891
+UIMemorialDunWnd::~UIMemorialDunWnd() = default;
+
 // OFFSET: 0x00912460
 // FUNCTION: fn_12530
 UISubChatMiniWnd::UISubChatMiniWnd()
