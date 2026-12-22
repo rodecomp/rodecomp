@@ -113,7 +113,13 @@ UINewSelectCharWnd::UINewSelectCharWnd() : UIFrameWnd(0) {
   this->m_slotMoveSource = -1;
 }
 
-UINewSelectCharWnd::~UINewSelectCharWnd() = default;
+// OFFSET: 0x007D4900
+// FUNCTION: fn_51101
+UINewSelectCharWnd::~UINewSelectCharWnd() {
+  delete[] this->m_charSlotInfos;
+  delete[] this->m_slotStatus;
+  delete[] this->m_slotShorts;
+}
 
 // OFFSET: 0x007D4840
 // FUNCTION: fn_09582
