@@ -41,6 +41,11 @@ UITextViewer::UITextViewer() : UIListBox(), splitTipLinks(0), outline(0), bold(0
 
 UITextViewer::~UITextViewer() = default;
 
+// OFFSET: 0x0086EF70
+// FUNCTION: fn_51389
+UITextViewEX::UITextViewEX() {
+}
+
 // OFFSET: 0x008872A0
 // FUNCTION: fn_11334
 void UITextViewer::OnCreate(int width, int height) {

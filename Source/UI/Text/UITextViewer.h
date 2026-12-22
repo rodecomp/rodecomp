@@ -70,6 +70,7 @@ private:
 
 class UITextViewEX : public UITextViewer {
 public:
+  UITextViewEX();
   void Configure(int x, int y, int width, int height, unsigned char transparent) override;
   void OnCreate(int width, int height) override;
   void Paint() override;
