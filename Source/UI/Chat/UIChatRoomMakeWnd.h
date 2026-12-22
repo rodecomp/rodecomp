@@ -50,8 +50,8 @@ public:
   /* 00F4 */ int m_type;
   /* 00F8 */ std::vector<std::string> m_limitLabels;
   /* 0104 */ std::vector<std::string> m_typeLabels;
-  /* 0110 */ std::vector<std::uint32_t> m_limits;
-  /* 011C */ std::vector<std::uint32_t> m_types;
+  /* 0110 */ std::vector<int> m_limits;
+  /* 011C */ std::vector<int> m_types;
 };
 
 class UIChatRoomChangeWnd : public UIChatRoomMakeWnd {
