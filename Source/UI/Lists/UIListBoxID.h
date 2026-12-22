@@ -56,6 +56,7 @@ public:
 
 class UIListBoxTitle : public UIListBoxID {
 public:
+  ~UIListBoxTitle() override;
   UIListBoxTitle();
   void Paint() override;
 

@@ -24,3 +24,7 @@ void UIListBoxNavi::AddLine(const char* text) {
   this->contentWidth = std::max(this->contentWidth, width);
   this->Refresh();
 }
+
+// OFFSET: 0x008711A0
+// FUNCTION: fn_51362
+UIListBoxNavi::~UIListBoxNavi() = default;

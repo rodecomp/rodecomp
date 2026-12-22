@@ -18,6 +18,7 @@ public:
 
 class UIItemStoreComboBoxWnd : public UIComboBoxDefWnd {
 public:
+  ~UIItemStoreComboBoxWnd() override;
   UIItemStoreComboBoxWnd();
   void OnCreate(int width, int height) override;
   void Paint() override;

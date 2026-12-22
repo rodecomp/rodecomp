@@ -8,6 +8,7 @@ class UIItemMoveInfo : public UITextButton {
   friend class UIItemCollectionWnd;
 
 public:
+  ~UIItemMoveInfo() override;
   UIItemMoveInfo();
   void Paint() override;
   void OnMouseHover(int x, int y) override;

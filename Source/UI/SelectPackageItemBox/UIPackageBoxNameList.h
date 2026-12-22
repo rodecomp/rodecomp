@@ -5,6 +5,7 @@
 
 class UIPackageBoxNameList : public UIListBox {
 public:
+  ~UIPackageBoxNameList() override;
   UIPackageBoxNameList();
   void OnLBtnDown(int x, int y) override;
 };

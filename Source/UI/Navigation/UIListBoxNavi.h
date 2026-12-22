@@ -8,6 +8,7 @@
 
 class UIListBoxNavi : public UIListBox {
 public:
+  ~UIListBoxNavi() override;
   UIListBoxNavi();
   void Paint() override;
   void OnLBtnDown(int x, int y) override;

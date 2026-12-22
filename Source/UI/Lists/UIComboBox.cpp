@@ -170,3 +170,7 @@ int UIComboBoxID::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 // FUNCTION: fn_11033
 UIComboBox::UIComboBox() : UIListBox(), targetId(10041) {
 }
+
+// OFFSET: 0x008705B0
+// FUNCTION: fn_51356
+UIComboBox::~UIComboBox() = default;
