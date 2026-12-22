@@ -1481,6 +1481,82 @@ void UIWindowMgr::BroadcastDelete() {
   }
 }
 
+// OFFSET: 0x00A8BFF0
+// FUNCTION: fn_52199
+bool UIWindowMgr::CancelWindow(WindowId id) {
+  UIWindow* window = g_windowMgr.LookupWindow(id);
+  if (!window) {
+    return false;
+  }
+
+  switch (id) {
+  case WID_ITEMSHOPWND:
+  case WID_ITEMPURCHASEWND:
+  case WID_ITEMSELLWND:
+  case WID_CHOOSESELLBUYWND:
+  case WID_MERCHANTSHOPMAKEWND:
+  case WID_MERCHANTITEMPURCHASEWND:
+  case WID_ITEMSELLWND2:
+  case WID_MERCHANTSHOPMAKEWND_MODE_1:
+  case WID_MERCHANTITEMPURCHASEWND_MODE_1:
+    if (g_replayAnimationScaling == 0) {
+      window->SendMsg(nullptr, UM_COMMAND, ID_CANCEL, 0, 0, 0);
+    }
+    return true;
+  case WID_BATTLEMSGOPTIONWND:
+  case WID_SEARCH_STORE_INFO:
+  case WID_NCASHWND:
+  case WID_NAVIGATIONV4WND:
+  case WID_STYLINGSHOPWND:
+  case WID_REQUESTJOINPARTYWND:
+    window->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
+    return true;
+  case WID_BALLOONOPENBTN:
+  case WID_WAITDBSAVEWND:
+    return true;
+  }
+  return false;
+}
+
+// OFFSET: 0x00A8C1C0
+// FUNCTION: fn_52202
+bool UIWindowMgr::HasActiveBrowser() {
+  const auto end = this->browsers.end();
+  for (auto it = this->browsers.begin(); it != end; ++it) {
+    if (it->second && it->second->cursorState != 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// OFFSET: 0x00A96DE0
+// FUNCTION: fn_52206
+bool UIWindowMgr::NotifyHoverParent() {
+  if (!this->chatWnd || !this->hoverWindow) {
+    return false;
+  }
+
+  UIWindow* parent = this->hoverWindow->parent;
+  if (!parent || this->hoverWindow->geometry.x == -100) {
+    return false;
+  }
+
+  const auto isRetained = [this](const UIWindow* window) {
+    for (auto it = this->retainedWindows.begin(); it != this->retainedWindows.end(); ++it) {
+      if (it->second == window) {
+        return true;
+      }
+    }
+    return false;
+  };
+  if (parent == this->chatWnd->m_tabControl || isRetained(parent)) {
+    parent->SendMsg(this->hoverWindow, UM_DEFPUSH, 1, 0, 0, 0);
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x00A8C150
 // FUNCTION: fn_17129
 __declspec(noinline) void UIWindowMgr::ShowWindows189(unsigned char show) {

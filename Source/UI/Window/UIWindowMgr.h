@@ -815,6 +815,9 @@ public:
   bool ProcessDialogCharacter(int character, int unused);
   void BroadcastToggle(int argument);
   void BroadcastMouseCheck(int x, int y);
+  bool CancelWindow(WindowId id);
+  bool HasActiveBrowser();
+  bool NotifyHoverParent();
 };
 
 extern UIWindowMgr g_windowMgr;
