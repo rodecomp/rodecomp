@@ -114,8 +114,9 @@ BOOL CSession::LoadMapPosTable() {
   return true;
 }
 
-// INLINED
-static __forceinline void ScaleMapRect(MapPosRect* rect) {
+// OFFSET: 0x00DD7F50
+// FUNCTION: fn_51981
+void CSession::ScaleMapRect(MapPosRect* rect) {
   if (!rect) {
     return;
   }
@@ -133,12 +134,12 @@ static __forceinline void ScaleMapRect(MapPosRect* rect) {
 BOOL CSession::ScaleMapPositions() {
   for (int index = 0; index < this->m_mapPosListCount; ++index) {
     for (std::map<std::string, MapPosEntry>::iterator it = this->m_mapPosLists[index].begin(); it != this->m_mapPosLists[index].end(); ++it) {
-      ScaleMapRect(&it->second.rect);
+      this->ScaleMapRect(&it->second.rect);
     }
   }
 
   for (std::map<int, MapPosEntry>::iterator it = this->m_mapPosBounds.begin(); it != this->m_mapPosBounds.end(); ++it) {
-    ScaleMapRect(&it->second.rect);
+    this->ScaleMapRect(&it->second.rect);
   }
 
   return TRUE;

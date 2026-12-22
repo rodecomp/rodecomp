@@ -932,6 +932,7 @@ public:
   BOOL LoadMapNameTable();
   BOOL LoadMapPosTable();
   BOOL ScaleMapPositions();
+  void ScaleMapRect(MapPosRect* rect);
   BOOL InitFogParameterTable();
   void SetCostumeItem(unsigned int index, const ITEM_INFO& item);
   void SetEquippedItem(unsigned int index, const ITEM_INFO& item);
