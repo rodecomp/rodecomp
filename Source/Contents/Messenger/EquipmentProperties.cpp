@@ -166,6 +166,19 @@ __declspec(noinline) EquipmentPropertyStore& EquipmentProperties::CEquipment::Ge
   return this->m_properties;
 }
 
+// GLOBAL: gl_30461
+const int g_armorRefiningDefense[21] = {0, 1, 2, 3, 4, 6, 8, 10, 12, 15, 18, 21, 24, 28, 32, 36, 40, 45, 50, 55, 60};
+
+// OFFSET: 0x0068C150
+// FUNCTION: fn_52082
+int GetArmorRefiningDefense(int level) {
+  if (level >= 1 && level <= 20) {
+    return g_armorRefiningDefense[level];
+  }
+
+  return 0;
+}
+
 // OFFSET: 0x0068C100
 // FUNCTION: fn_05629
 int EquipmentProperties::CEquipmentAttachable::GetType() {
