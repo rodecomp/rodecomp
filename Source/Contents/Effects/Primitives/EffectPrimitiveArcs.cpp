@@ -94,9 +94,9 @@ void CEffectPrim::RenderGroundArcGlow(matrix& wtm) {
       if (i > 0) {
         int texture;
         if (this->state.slots[ec].alphaT == 10) {
-          texture = this->state.slots[ec].process / 3 % static_cast<int>(this->state.totalTexture);
+          texture = this->state.slots[ec].process / 3 % this->state.totalTexture;
         } else {
-          texture = this->state.slots[ec].process % static_cast<int>(this->state.totalTexture);
+          texture = this->state.slots[ec].process % this->state.totalTexture;
           this->state.size = TEI_RECT_WHITE_ALPHA_BLEND;
           this->RenderTeiRect(&rpCnt, i - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, prevB, curB, curT, prevT, wtm, static_cast<char>(texture));
         }
@@ -196,7 +196,7 @@ void CEffectPrim::RenderGroundArc(matrix& wtm) {
       if (i > 0) {
         this->RenderTeiRect(
           &rpCnt, i - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, prevB, curB, curT, prevT, wtm,
-          static_cast<char>(this->state.slots[ec].process % static_cast<int>(this->state.totalTexture))
+          static_cast<char>(this->state.slots[ec].process % this->state.totalTexture)
         );
       }
 
@@ -249,7 +249,7 @@ void CEffectPrim::RenderGroundArc2(matrix& wtm) {
       if (i > 0) {
         this->RenderTeiRect(
           &rpCnt, i - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, prevB, curB, curT, prevT, wtm,
-          static_cast<char>(this->state.slots[ec].process % static_cast<int>(this->state.totalTexture))
+          static_cast<char>(this->state.slots[ec].process % this->state.totalTexture)
         );
       }
 
@@ -317,7 +317,7 @@ void CEffectPrim::RenderGroundArcStep(matrix& wtm) {
       if (i > 0) {
         this->RenderTeiRect(
           &rpCnt, i - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, prevB, curB, curT, prevT, wtm,
-          static_cast<char>(this->state.slots[ec].process % static_cast<int>(this->state.totalTexture))
+          static_cast<char>(this->state.slots[ec].process % this->state.totalTexture)
         );
       }
 

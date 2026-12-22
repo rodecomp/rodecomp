@@ -200,7 +200,7 @@ void CEffectPrim::RenderTrailingArc(matrix& wtm) {
       continue;
     }
 
-    const int texture = this->state.slots[ec].process % static_cast<int>(this->state.totalTexture);
+    const int texture = this->state.slots[ec].process % this->state.totalTexture;
     const int step = this->state.slots[ec].fullDisplayAngle / 20;
     int i = 0;
     for (int offset = 0; offset <= this->state.slots[ec].fullDisplayAngle; offset += step) {

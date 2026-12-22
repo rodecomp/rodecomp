@@ -345,7 +345,7 @@ bool CEffectPrim::PrimTextureSpin() {
       this->state.slots[index].height[1] += 1.0f;
     }
 
-    const float frames = static_cast<float>(static_cast<int>(this->state.totalTexture));
+    const float frames = static_cast<float>(this->state.totalTexture);
     if (this->state.slots[index].height[1] >= frames) {
       this->state.slots[index].height[1] -= frames;
     }
@@ -372,7 +372,7 @@ void CEffectPrim::PrimScrollTexture() {
     }
 
     slot.height[1] += 1.0f;
-    if (slot.height[1] >= static_cast<int>(this->state.totalTexture)) {
+    if (slot.height[1] >= this->state.totalTexture) {
       slot.height[1] = 0.0f;
     }
 
@@ -400,7 +400,7 @@ void CEffectPrim::PrimFrameFade() {
 
     if (++this->state.slots[index].process % frameDelay == 0) {
       ++this->state.slots[index].flag1[0];
-      const int frames = static_cast<int>(this->state.totalTexture);
+      const int frames = this->state.totalTexture;
       if (this->state.slots[index].flag1[0] >= frames) {
         this->state.slots[index].flag1[0] = static_cast<char>(frames - 1);
         this->state.slots[index].alphaB -= 15;
@@ -642,7 +642,7 @@ void CEffectPrim::PrimFrameScroll() {
     }
 
     slot.height[1] += 1.0f;
-    if (slot.height[1] >= static_cast<int>(this->state.totalTexture)) {
+    if (slot.height[1] >= this->state.totalTexture) {
       slot.height[1] = 0.0f;
     }
 
@@ -666,7 +666,7 @@ void CEffectPrim::PrimFramePhase() {
     }
 
     slot.height[1] += 1.0f;
-    if (slot.height[1] >= static_cast<int>(this->state.totalTexture)) {
+    if (slot.height[1] >= this->state.totalTexture) {
       slot.height[1] = 0.0f;
     }
 
@@ -981,7 +981,7 @@ void CEffectPrim::PrimTextureFrames() {
 
     if (slot.life == 1 && ++slot.process > 0) {
       slot.height[1] += 1.0f;
-      if (slot.height[1] >= static_cast<int>(this->state.totalTexture)) {
+      if (slot.height[1] >= this->state.totalTexture) {
         slot.height[1] = 0.0f;
       }
     }
@@ -1218,7 +1218,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
   }
 
   if ((this->state.pattern & 2u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.chCnt = ClampedRandom(8) + 12;
       this->state.deltaPos3.x = static_cast<float>(ClampedRandom(5) + 5) / 100.0f;
       this->state.deltaPos3.z = static_cast<float>(ClampedRandom(5) + 5) / 100.0f;
@@ -1236,7 +1236,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
   }
 
   if ((this->state.pattern & 4u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.speed = static_cast<float>(ClampedRandom(35) + 15) / 100.0f;
       this->state.longitude = (this->state.longitude - 40.0f) + static_cast<float>(ClampedRandom(80));
       this->state.latitude = (this->state.latitude - 40.0f) + static_cast<float>(ClampedRandom(80));
@@ -1247,7 +1247,7 @@ bool CEffectPrim::Prim3DSlotParticle() {
   }
 
   if ((this->state.pattern & 8u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.longitude = (this->state.longitude - 5.0f) + static_cast<float>(ClampedRandom(10));
       this->state.latitude = (this->state.latitude - 5.0f) + static_cast<float>(ClampedRandom(10));
       this->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));

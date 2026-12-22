@@ -547,7 +547,7 @@ struct CRagEffect : CRenderObject {
   /* 0168 */ int type;
   /* 016C */ int level;
   /* 0170 */ std::uint32_t flag;
-  /* 0174 */ std::uint32_t count;
+  /* 0174 */ int count;
   /* 0178 */ std::int32_t stateCnt;
   /* 017C */ int duration;
   /* 0180 */ vector3d deltaPos{0.0f, 0.0f, 0.0f};

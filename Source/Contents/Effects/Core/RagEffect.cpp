@@ -269,9 +269,9 @@ __declspec(safebuffers) void CRagEffect::Endure() {
     this->lastPrim->state.heightSpeed = -5.0f;
     this->lastPrim->state.chCnt = this->lastPrim->state.duration - 35;
     EffectPrimitiveState& shrinkWidth = this->lastPrim->state;
-    shrinkWidth.widthAccel = -shrinkWidth.widthSpeed / static_cast<int>(shrinkWidth.chCnt);
+    shrinkWidth.widthAccel = -shrinkWidth.widthSpeed / shrinkWidth.chCnt;
     EffectPrimitiveState& shrinkHeight = this->lastPrim->state;
-    shrinkHeight.heightAccel = -shrinkHeight.heightSpeed / static_cast<int>(shrinkHeight.chCnt);
+    shrinkHeight.heightAccel = -shrinkHeight.heightSpeed / shrinkHeight.chCnt;
     this->lastPrim->state.alpha = 0.0f;
     this->lastPrim->state.alphaSpeed = this->lastPrim->state.maxAlpha / 20.0f;
     this->lastPrim->state.fadeOutCnt = this->lastPrim->state.duration - this->lastPrim->state.duration / 3;
@@ -8166,7 +8166,7 @@ void CRagEffect::FrostSplash(int, int) {
   this->lastPrim->state.size = 4.0f;
 
   for (int index = 0; index < 4; ++index) {
-    this->lastPrim->state.slots[index].fullDisplayAngle = static_cast<std::int16_t>(static_cast<int>(this->param[1]));
+    this->lastPrim->state.slots[index].fullDisplayAngle = static_cast<std::int16_t>(this->param[1]);
     this->lastPrim->state.slots[index].fullDisplayAngle %= 360;
     const std::int16_t angle = this->lastPrim->state.slots[index].fullDisplayAngle;
 
@@ -8174,7 +8174,7 @@ void CRagEffect::FrostSplash(int, int) {
       this->param[0] = 10.0f;
     }
 
-    this->lastPrim->state.slots[index].riseAngle = static_cast<std::int16_t>(static_cast<int>(this->param[0]));
+    this->lastPrim->state.slots[index].riseAngle = static_cast<std::int16_t>(this->param[0]);
     const float scale = static_cast<float>(this->lastPrim->state.slots[index].riseAngle) / 10.0f;
     unsigned color = static_cast<unsigned>(this->param[2]);
     color %= 1000000;
@@ -9100,7 +9100,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
   EffectPrimitiveState& particle = prim->state;
   particle.renderFlag = 5;
   particle.duration = this->duration;
-  if (static_cast<int>(particle.totalTexture) > 0) {
+  if (particle.totalTexture > 0) {
     particle.textures = new CTexture*[particle.totalTexture];
     if (particle.textures != nullptr) {
       particle.textures[0] = g_texMgr.Load(name, 0, false, true, false);
@@ -10343,7 +10343,7 @@ void CRagEffect::NapalmFragments() {
   this->lastPrim->state.animSpeed = 2;
   this->lastPrim->state.totalTexture = 8;
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
-  for (int index = 0; index < static_cast<int>(this->lastPrim->state.totalTexture); ++index) {
+  for (int index = 0; index < this->lastPrim->state.totalTexture; ++index) {
     char name[128];
     std::sprintf(name, "effect\\폭발%d.TGA", index + 1);
     this->lastPrim->state.textures[index] = g_texMgr.Load(name, 0, false, true, false);
@@ -11815,7 +11815,7 @@ void CRagEffect::FireArrow() {
   }
 
   const int frame = this->stateCnt;
-  if (frame >= 12 && (frame - 12) % 10 == 0 && frame - 12 < static_cast<int>(this->count)) {
+  if (frame >= 12 && (frame - 12) % 10 == 0 && frame - 12 < this->count) {
     this->lastPrim = this->LaunchEffectPrim(PP_3DCROSSTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->lastPrim->state.duration = 70;
     this->lastPrim->state.pattern = 0x14;
@@ -11949,7 +11949,7 @@ void CRagEffect::BlitzBeat() {
     }
   }
 
-  if (this->stateCnt <= 35 || this->stateCnt % 3 != 0 || g_blitzBeatCount >= static_cast<int>(this->count)) {
+  if (this->stateCnt <= 35 || this->stateCnt % 3 != 0 || g_blitzBeatCount >= this->count) {
     return;
   }
 
@@ -12314,7 +12314,7 @@ void CRagEffect::TANJI2() {
   this->lastPrim->state.slots[0].life = 1;
   this->lastPrim->state.slots[0].process = -15;
   this->lastPrim->state.slots[0].maxHeight = SquareRoot(dx * dx + dz * dz);
-  this->lastPrim->state.slots[0].distance = static_cast<int>(this->count) * 0.4f + 2.0f;
+  this->lastPrim->state.slots[0].distance = this->count * 0.4f + 2.0f;
   this->lastPrim->state.slots[0].height[8] = 0.0f;
   this->lastPrim->state.slots[0].alphaB = 5;
   this->lastPrim->state.slots[0].vecBNow.x = this->placement.position.x;
@@ -12787,7 +12787,7 @@ void CRagEffect::IceArrow() {
   if (this->stateCnt >= 12) {
     const int frameOffset = this->stateCnt - 12;
     int interval = 10;
-    if (frameOffset % interval == 0 && frameOffset < static_cast<int>(this->count)) {
+    if (frameOffset % interval == 0 && frameOffset < this->count) {
       this->lastPrim = this->LaunchEffectPrim(PP_3DCROSSTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
       this->lastPrim->state.duration = 70;
       this->lastPrim->state.pattern = 20;
@@ -14827,7 +14827,7 @@ void CRagEffect::TANJI() {
   this->lastPrim->state.slots[0].life = 1;
   this->lastPrim->state.slots[0].process = -15;
   this->lastPrim->state.slots[0].maxHeight = SquareRoot(dx * dx + dz * dz);
-  this->lastPrim->state.slots[0].distance = static_cast<int>(this->count) * 0.4f + 2.0f;
+  this->lastPrim->state.slots[0].distance = this->count * 0.4f + 2.0f;
   this->lastPrim->state.slots[0].height[8] = 0.0f;
   this->lastPrim->state.slots[0].alphaB = 5;
   this->lastPrim->state.slots[0].vecBNow.x = this->placement.position.x;
@@ -15235,7 +15235,7 @@ void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
     } else {
       const int count = static_cast<int>(first);
-      this->count = static_cast<std::uint32_t>(count > 50 ? 50 : count);
+      this->count = count > 50 ? 50 : count;
     }
     break;
   case AM_SETPOS:
@@ -21563,7 +21563,7 @@ bool CRagEffect::OnProcess3() {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\풍인.wav", 0.0f);
     }
-    for (int index = 0; index < static_cast<int>(this->count); ++index) {
+    for (int index = 0; index < this->count; ++index) {
       this->TexturedSlashWave("effect\\270바람.tga", index % 2);
     }
     break;
@@ -21654,7 +21654,7 @@ bool CRagEffect::OnProcess3() {
       this->tlvertX = vertex.x;
       this->tlvertY = vertex.y;
       if (this->stateCnt % 2 == 0) {
-        const int angle = static_cast<int>(static_cast<float>(this->stateCnt) * -5.0f);
+        const int angle = static_cast<int>(this->stateCnt * -5.0f);
         const float sine = ClientSine(angle);
         const float cosine = ClientCosine(angle);
         GetRadian(angle);
@@ -22195,7 +22195,7 @@ bool CRagEffect::OnProcess3() {
     if ((this->parent->render.flags & 0x40000) == 0) {
       this->parent->render.flags += 0x40000;
       if (this->stateCnt <= 200) {
-        this->parent->render.tintPhase = static_cast<unsigned char>(static_cast<float>(this->stateCnt) * 0.125f);
+        this->parent->render.tintPhase = static_cast<unsigned char>(this->stateCnt * 0.125f);
       } else {
         this->parent->render.tintPhase = 25;
       }
@@ -22442,7 +22442,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_AB_OFFERTORIUM_RING:
-    if (!this->ProcessEZ2STR(0.0f, -5.0f - static_cast<float>(static_cast<CGameActor*>(this->parent)->MountHeightOffset()), 0.0f)) {
+    if (!this->ProcessEZ2STR(0.0f, -5.0f - static_cast<CGameActor*>(this->parent)->MountHeightOffset(), 0.0f)) {
       return false;
     }
     break;

@@ -197,7 +197,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
   matrix.AppendYRotation(radian);
 
   if ((this->state.pattern & 2u) != 0) {
-    this->state.v1 = static_cast<float>(static_cast<int>(this->state.chCnt)) / 10.0f;
+    this->state.v1 = this->state.chCnt / 10.0f;
     this->state.v2 = this->state.v1 + 1.0f;
 
     if (++this->state.chCnt == 10) {
@@ -280,16 +280,15 @@ bool CEffectPrim::MoveEffectPrimitive() {
   this->ProcessAlpha();
 
   if (this->state.stateCnt % this->state.animSpeed == 0) {
-    const auto totalTexture = this->state.totalTexture;
-    const auto next = this->render.curMotion + 1u;
+    const int next = this->render.curMotion + 1;
     this->render.curMotion = next;
 
     if (this->state.repeatAnim == 0) {
-      if (next == totalTexture) {
+      if (next == this->state.totalTexture) {
         return false;
       }
     } else {
-      this->render.curMotion = static_cast<int>(next) % static_cast<int>(totalTexture);
+      this->render.curMotion = next % this->state.totalTexture;
     }
   }
 
@@ -425,7 +424,7 @@ bool CEffectPrim::Prim3DCylinder() {
   this->ProcessAlpha();
 
   if (this->state.stateCnt % this->state.animSpeed == 0) {
-    const int total = static_cast<int>(this->state.totalTexture);
+    const int total = this->state.totalTexture;
     ++this->render.curMotion;
 
     if (this->state.repeatAnim == 0) {
@@ -476,7 +475,7 @@ bool CEffectPrim::Prim3DCylinderHalf() {
   this->ProcessAlpha();
 
   if (this->state.stateCnt % this->state.animSpeed == 0) {
-    const int total = static_cast<int>(this->state.totalTexture);
+    const int total = this->state.totalTexture;
     ++this->render.curMotion;
 
     if (this->state.repeatAnim == 0) {
@@ -509,7 +508,7 @@ __declspec(noinline) void CEffectPrim::AdvanceEffectPrimitive() {
   this->state.deltaPos += this->state.speed3d;
   this->placement.position = this->state.deltaPos + this->state.orgPos;
 
-  if ((this->state.pattern & 1u) != 0 && this->state.stateCnt == static_cast<int>(this->state.chCnt)) {
+  if ((this->state.pattern & 1u) != 0 && this->state.stateCnt == this->state.chCnt) {
     this->state.accel = 0;
     this->state.speed = 0;
   }
@@ -1154,7 +1153,7 @@ void CEffectPrim::PrimEffectTexture_Ani() {
       if (this->state.slots[index].process % frameTicks == 0) {
         this->state.slots[index].flag1[0]++;
 
-        if (this->state.slots[index].flag1[0] >= static_cast<int>(this->state.totalTexture)) {
+        if (this->state.slots[index].flag1[0] >= this->state.totalTexture) {
           this->state.slots[index].flag1[0] = 0;
         }
       }
@@ -2455,7 +2454,7 @@ bool CEffectPrim::Prim3DParticle() {
   }
 
   if ((this->state.pattern & 2u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.chCnt = ClampedRandom(8) + 12;
       this->state.deltaPos3.x = static_cast<float>(ClampedRandom(5) + 5) / 100.0f;
       this->state.deltaPos3.z = static_cast<float>(ClampedRandom(5) + 5) / 100.0f;
@@ -2473,7 +2472,7 @@ bool CEffectPrim::Prim3DParticle() {
   }
 
   if ((this->state.pattern & 4u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.speed = static_cast<float>(ClampedRandom(35) + 15) / 100.0f;
       this->state.longitude = (this->state.longitude - 40.0f) + static_cast<float>(ClampedRandom(80));
       this->state.latitude = (this->state.latitude - 40.0f) + static_cast<float>(ClampedRandom(80));
@@ -2484,7 +2483,7 @@ bool CEffectPrim::Prim3DParticle() {
   }
 
   if ((this->state.pattern & 8u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.longitude = (this->state.longitude - 5.0f) + static_cast<float>(ClampedRandom(10));
       this->state.latitude = (this->state.latitude - 5.0f) + static_cast<float>(ClampedRandom(10));
       this->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));
@@ -2682,7 +2681,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   rotation.AppendYRotation(yaw);
 
   if ((this->state.pattern & 2u) != 0) {
-    this->state.v1 = static_cast<int>(this->state.chCnt) / 10.0f;
+    this->state.v1 = this->state.chCnt / 10.0f;
     this->state.v2 = this->state.v1 + 1.0f;
 
     if (++this->state.chCnt == 10) {
@@ -2774,7 +2773,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
         return false;
       }
     } else {
-      this->render.curMotion = static_cast<int>(next) % static_cast<int>(totalTexture);
+      this->render.curMotion = static_cast<int>(next) % totalTexture;
     }
   }
 
@@ -2817,7 +2816,7 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
   }
 
   if ((this->state.pattern & 2u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.chCnt = ClampedRandom(8) + 12;
       this->state.deltaPos3.x = static_cast<float>(ClampedRandom(5) + 5) / 100.0f;
       this->state.deltaPos3.z = static_cast<float>(ClampedRandom(5) + 5) / 100.0f;
@@ -2835,7 +2834,7 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
   }
 
   if ((this->state.pattern & 4u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.speed = static_cast<float>(ClampedRandom(35) + 15) / 100.0f;
       this->state.longitude = (this->state.longitude - 40.0f) + static_cast<float>(ClampedRandom(80));
       this->state.latitude = (this->state.latitude - 40.0f) + static_cast<float>(ClampedRandom(80));
@@ -2846,7 +2845,7 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
   }
 
   if ((this->state.pattern & 8u) != 0) {
-    if (this->state.stateCnt % static_cast<int>(this->state.chCnt) == 0) {
+    if (this->state.stateCnt % this->state.chCnt == 0) {
       this->state.longitude = (this->state.longitude - g_fireflyModeFive) + static_cast<float>(ClampedRandom(10));
       this->state.latitude = (this->state.latitude - g_fireflyModeFive) + static_cast<float>(ClampedRandom(10));
       this->state.transform.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));
@@ -4468,7 +4467,7 @@ void CEffectPrim::PrimAnimatedFlash() {
     slot.process = process;
     if (process % 4 == 0) {
       ++slot.flag1[0];
-      if (slot.flag1[0] >= static_cast<int>(this->state.totalTexture)) {
+      if (slot.flag1[0] >= this->state.totalTexture) {
         slot.flag1[0] = 0;
       }
     }
@@ -5979,7 +5978,7 @@ bool CEffectPrim::Move2DPrimitive() {
   particle.widthSpeed += particle.widthAccel;
   particle.heightSpeed = particle.heightAccel + particle.heightSpeed;
 
-  if ((particle.pattern & 2u) != 0 && particle.stateCnt >= static_cast<int>(particle.chCnt)) {
+  if ((particle.pattern & 2u) != 0 && particle.stateCnt >= particle.chCnt) {
     particle.widthAccel = 0.0f;
     particle.widthSpeed = 0.0f;
     particle.heightAccel = 0.0f;
@@ -6030,7 +6029,7 @@ bool CEffectPrim::Move2DPrimitive() {
     this->state.blue = 0;
   }
 
-  if ((particle.pattern & 8u) != 0 && particle.stateCnt % static_cast<int>(particle.chCnt) == 0) {
+  if ((particle.pattern & 8u) != 0 && particle.stateCnt % particle.chCnt == 0) {
     particle.longitude = static_cast<float>(ClampedRandom(16)) + (particle.longitude - 8.0f);
     particle.chCnt = ClampedRandom(10) + 10;
   }
@@ -6039,7 +6038,7 @@ bool CEffectPrim::Move2DPrimitive() {
 
   if (particle.stateCnt % particle.animSpeed == 0) {
     const auto next = this->render.curMotion + 1u;
-    const int total = static_cast<int>(particle.totalTexture);
+    const int total = particle.totalTexture;
     this->render.curMotion = next;
 
     if (particle.repeatAnim == 0) {
@@ -6288,7 +6287,7 @@ bool CEffectPrim::PrimFloatingMotes() {
 bool CEffectPrim::AnimTexture() {
   if (this->state.stateCnt % this->state.animSpeed == 0) {
     ++this->render.curMotion;
-    const int total = static_cast<int>(this->state.totalTexture);
+    const int total = this->state.totalTexture;
 
     if (this->state.repeatAnim == 0) {
       if (this->render.curMotion == total) {

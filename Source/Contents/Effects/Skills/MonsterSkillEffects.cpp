@@ -5275,10 +5275,10 @@ void CGravityControlEffect::OnProcess() {
 // FUNCTION: fn_07282
 void CGaleStorm::SpawnArrow() {
   vector3d position = *&this->positionVector;
-  const int spanX = static_cast<int>(this->count) * 5 + 1;
+  const int spanX = this->count * 5 + 1;
   const int offsetX = spanX == 0 ? 0 : ClampedRandom(spanX);
   position.x = static_cast<float>(offsetX) - static_cast<float>(this->count * 5) * 0.5f + position.x;
-  const int spanZ = static_cast<int>(this->count) * 5 + 1;
+  const int spanZ = this->count * 5 + 1;
   const int offsetZ = spanZ == 0 ? 0 : ClampedRandom(spanZ);
   position.z = static_cast<float>(offsetZ) - static_cast<float>(this->count * 5) * 0.5f + position.z;
 
@@ -5298,10 +5298,10 @@ void CGaleStorm::SpawnArrow() {
 // FUNCTION: fn_07283
 void CGaleStorm::SpawnStorm() {
   vector3d position = this->positionVector;
-  const int spanX = static_cast<int>(this->count) * 5 + 1;
+  const int spanX = this->count * 5 + 1;
   const int offsetX = spanX == 0 ? 0 : ClampedRandom(spanX);
   position.x = static_cast<float>(offsetX) - static_cast<float>(this->count * 5) * 0.5f + position.x;
-  const int spanZ = static_cast<int>(this->count) * 5 + 1;
+  const int spanZ = this->count * 5 + 1;
   const int offsetZ = spanZ == 0 ? 0 : ClampedRandom(spanZ);
   position.z = static_cast<float>(offsetZ) - static_cast<float>(this->count * 5) * 0.5f + position.z;
 

@@ -2114,7 +2114,7 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
           vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
 
           if (i > 0) {
-            const int alpha = static_cast<int>(static_cast<float>(this->state.slots[ec].alphaB - j * 10) * 0.5f);
+            const int alpha = static_cast<int>((this->state.slots[ec].alphaB - j * 10) * 0.5f);
 
             if (alpha > 0 && this->state.slots[ec].alphaT == 3) {
               this->RenderTeiRect(&rpCnt, alpha, vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -3622,7 +3622,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpiralBlades(matrix& wtm) {
         break;
       case SPIRAL_BLADE_TORCH_RED:
         this->RenderTeiRect(
-          &rpCnt, slot.alphaB, p2, p1, p4, p3, wtm, 0, static_cast<short>(i + slot.flag1[0]) % static_cast<int>(this->state.totalTexture), 1, 255, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          &rpCnt, slot.alphaB, p2, p1, p4, p3, wtm, 0, static_cast<short>(i + slot.flag1[0]) % this->state.totalTexture, 1, 255, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0
         );
         break;
       }

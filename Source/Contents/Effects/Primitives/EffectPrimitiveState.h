@@ -419,7 +419,7 @@ struct EffectPrimitiveState {
   /* 01C8 */ unsigned char useRenderFlag[4];
   /* 01CC */ std::uint32_t type;
   /* 01D0 */ int count;
-  /* 01D4 */ std::uint32_t chCnt;
+  /* 01D4 */ int chCnt;
   /* 01D8 */ int colorCycleIndex;
   /* 01DC */ std::uint32_t pattern;
   /* 01E0 */ int stateCnt;
@@ -431,7 +431,7 @@ struct EffectPrimitiveState {
   /* 01F8 */ int validAngle;
   /* 01FC */ std::uint32_t RGBCycleCnt;
   /* 0200 */ int changePoint;
-  /* 0204 */ unsigned totalTexture;
+  /* 0204 */ int totalTexture;
   /* 0208 */ std::uint32_t playWaveType;
   /* 020C */ unsigned char notifyCounts[40];
   /* 0234 */ std::uint32_t RGBCycleDelay;
