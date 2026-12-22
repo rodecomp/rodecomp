@@ -105,6 +105,29 @@ void TagTextViewer::UIScroll::OnWheel(int delta) {
   }
 }
 
+// OFFSET: 0x0083EF90
+// FUNCTION: fn_50996
+bool UITagTextViewer::FitHeight(int minimum) {
+  int height = this->m_font.fontHeight + 8;
+  if (!this->m_positions.empty()) {
+    for (std::map<UIWindow*, TagTextViewer::Position>::const_iterator it = this->m_positions.begin(); it != this->m_positions.end(); it++) {
+      if (it->second.y > static_cast<float>(height)) {
+        height = static_cast<int>(it->second.y);
+      }
+    }
+    height += this->m_font.fontHeight + 5;
+  }
+
+  height = std::max(height, minimum);
+  if (this->geometry.height == height) {
+    return false;
+  }
+
+  this->Resize(this->geometry.width, height);
+  this->UpdateScroll();
+  return true;
+}
+
 // OFFSET: 0x0083F030
 // FUNCTION: fn_10528
 void TagTextViewer::UIScroll::UpdateScroll() {

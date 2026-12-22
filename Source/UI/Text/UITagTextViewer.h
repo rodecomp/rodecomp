@@ -50,6 +50,7 @@ public:
   void SetAlign(unsigned char align);
   virtual void Clear();
   void AddText(const std::string& text);
+  bool FitHeight(int minimum);
   void Layout();
 
   /* 008C */ std::uint32_t m_backgroundColor;
