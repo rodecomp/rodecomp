@@ -11209,3 +11209,12 @@ void CGameMode::ClearExpiredSprites() {
     g_renderer->atlas.ClearExpired();
   }
 }
+
+// OFFSET: 0x00CE4570
+// FUNCTION: fn_51390
+void CGameMode::RefreshRegisteredWindows() {
+  if (timeGetTime() > this->windowInvalidateTick + 1000) {
+    g_windowMgr.InvalidateRegisteredWindows();
+    this->windowInvalidateTick = timeGetTime();
+  }
+}
