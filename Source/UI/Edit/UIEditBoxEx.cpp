@@ -332,6 +332,30 @@ void CUIEditBoxEx::SetAlignment(int value) {
   this->edit->SetAlignment(value);
 }
 
+// OFFSET: 0x009E60F0
+// FUNCTION: fn_50971
+void CUIEditBoxEx::SetPlaceholder(const std::string& value, std::uint32_t color) {
+  this->edit->SetPlaceholder(value, color);
+}
+
+// OFFSET: 0x009E61E0
+// FUNCTION: fn_50975
+void CUIEditCtrlEx::SetPlaceholder(const std::string& value, std::uint32_t color) {
+  if (this->text == this->placeholder) {
+    if (value != this->placeholder) {
+      this->SetText(value.c_str());
+    }
+    if (color != this->placeholderColor) {
+      this->TextColor(GetRValue(color), GetGValue(color), GetBValue(color), 0xFFFFFFFF);
+    }
+  }
+
+  this->placeholder = value;
+  this->placeholderColor = color;
+  this->RefreshPlaceholder();
+  this->selectedAll = 1;
+}
+
 // OFFSET: 0x009E60D0
 // FUNCTION: fn_14452
 void CUIEditBoxEx::SetBackgroundColor(std::uint32_t color) {

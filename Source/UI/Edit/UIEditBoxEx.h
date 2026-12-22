@@ -33,6 +33,7 @@ public:
 
 
   __declspec(noinline) void RefreshPlaceholder();
+  __forceinline void SetPlaceholder(const std::string& value, std::uint32_t color);
   void HandleKeyDown(int key, std::intptr_t lparam);
   void ResetDragState();
   void DrawCaret(int x, int y);
@@ -83,6 +84,7 @@ public:
   void SetCursor(std::size_t position);
   int Length();
   void SetAlignment(int value);
+  void SetPlaceholder(const std::string& value, std::uint32_t color);
   void SetBackgroundColor(std::uint32_t color);
   void SetTextColor(std::uint32_t color);
   void SetHighlight(int value);
