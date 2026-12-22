@@ -121,7 +121,7 @@ public:
   /* 0188 */ UIWindow* sceneNameWindow;
   /* 018C */ UIWindow* actorTitleWindow;
   /* 0190 */ char hitWaveName[0x80];
-  /* 0210 */ std::uint16_t characterLevel;
+  /* 0210 */ std::int16_t characterLevel;
   /* 0212 */ unsigned char padding_0212[0x02];
   /* 0214 */ vector3d accel;
   /* 0220 */ MovementRouteInterpolation route;
@@ -138,8 +138,8 @@ public:
   /* 025C */ int job;
   /* 0260 */ int sex;
   /* 0264 */ UIWindow* actorWindows[5];
-  /* 0278 */ int freezeEndTick;
-  /* 027C */ int petEmotionStartTick;
+  /* 0278 */ std::uint32_t freezeEndTick;
+  /* 027C */ std::uint32_t petEmotionStartTick;
   /* 0280 */ std::uint32_t skillRechargeEndTick;
   /* 0284 */ std::uint32_t skillRechargeStartTick;
   /* 0288 */ int chatWidth;
@@ -162,8 +162,8 @@ public:
   /* 02CD */ unsigned char padding_02CD[0x03];
   struct DamageDestPair { float x; float z; };
   /* 02D0 */ DamageDestPair damageDest;
-  /* 02D8 */ int effectLaunchCnt;
-  /* 02DC */ int vanishTime;
+  /* 02D8 */ std::uint32_t effectLaunchCnt;
+  /* 02DC */ std::uint32_t vanishTime;
   /* 02E0 */ int actorType;
   /* 02E4 */ int isGroupMemberVisible;
   /* 02E8 */ int guildId;

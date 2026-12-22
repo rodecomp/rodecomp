@@ -52,7 +52,7 @@ struct RenderObjectState {
   /* 0070 */ int state;
   /* 0074 */ std::uint32_t previousState;
   /* 0078 */ int spriteOffsetX;
-  /* 007C */ std::uint32_t spriteAngle;
+  /* 007C */ int spriteAngle;
   /* 0080 */ int depthLayer;
   /* 0084 */ std::uint32_t overrideColor;
   /* 0088 */ std::uint32_t started;
@@ -144,7 +144,7 @@ struct RenderObjectState {
   /* 0101 */ unsigned char padding_0101[3];
   /* 0104 */ CSprRes* sprite;
   /* 0108 */ CActRes* action;
-  /* 010C */ std::uint32_t spriteJob;
+  /* 010C */ int spriteJob;
   /* 0110 */ std::uint32_t accountId;
   /* 0114 */ unsigned char specialMotionLocked;
   /* 0115 */ unsigned char padding_0115[3];

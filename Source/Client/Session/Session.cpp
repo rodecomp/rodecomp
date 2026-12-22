@@ -2042,7 +2042,7 @@ bool CSession::IsPartyRecommendTarget(std::uint32_t aid) {
     return false;
   }
 
-  return 50 >= static_cast<std::int16_t>(actor->characterLevel) && g_session.IsBabyJob(aid) != true && static_cast<unsigned>(aid - JT_NOVICE_H) > 20;
+  return 50 >= actor->characterLevel && g_session.IsBabyJob(aid) != true && static_cast<unsigned>(aid - JT_NOVICE_H) > 20;
 }
 
 // OFFSET: 0x00E2F710

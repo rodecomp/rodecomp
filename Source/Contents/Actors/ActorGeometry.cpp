@@ -179,7 +179,7 @@ bool CRenderObject::PrepareSprite(
   quad->right = right + shift;
   quad->bottomRhw = *bottomDepth;
   quad->topRhw = *topDepth;
-  quad->angle = static_cast<float>(cell.rotation + static_cast<int>(this->render.spriteAngle));
+  quad->angle = static_cast<float>(cell.rotation + this->render.spriteAngle);
   bounds->left = static_cast<int>(left);
   bounds->top = static_cast<int>(top);
   bounds->right = static_cast<int>(right);

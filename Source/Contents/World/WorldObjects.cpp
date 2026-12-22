@@ -895,7 +895,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
       balloon->m_outlineColor = 0;
     }
 
-    if (!actor->IsPlayerClass(actor->GetEffectiveJob(-1)) && static_cast<short>(actor->characterLevel) > 0 && g_session.IsMonsterActor(actor)) {
+    if (!actor->IsPlayerClass(actor->GetEffectiveJob(-1)) && actor->characterLevel > 0 && g_session.IsMonsterActor(actor)) {
       const short difference = static_cast<short>(g_session.m_level - actor->characterLevel);
       if (difference < -10) {
         balloon->m_textColor = 0xFF;

@@ -122,16 +122,16 @@ void CGameActor::RegisterPos() {
 // OFFSET: 0x00CB0FD0
 // FUNCTION: fn_21097
 bool CGameActor::ProcessState() {
-  if (static_cast<std::uint32_t>(this->freezeEndTick) > 0 && timeGetTime() > static_cast<std::uint32_t>(this->freezeEndTick)) {
+  if (this->freezeEndTick > 0 && timeGetTime() > this->freezeEndTick) {
     this->render.isMotionFreezed = false;
     this->freezeEndTick = 0;
   }
 
-  if (static_cast<std::uint32_t>(this->vanishTime) > 0) {
-    if (timeGetTime() > static_cast<std::uint32_t>(this->vanishTime)) {
+  if (this->vanishTime > 0) {
+    if (timeGetTime() > this->vanishTime) {
       return false;
     }
-    const unsigned int alpha = (static_cast<std::uint32_t>(this->vanishTime) - timeGetTime()) >> 1;
+    const unsigned int alpha = (this->vanishTime - timeGetTime()) >> 1;
     this->render.colorChannels.alpha = alpha > 255 ? 255 : static_cast<unsigned char>(alpha);
   }
 
@@ -169,8 +169,8 @@ bool CGameActor::ProcessState() {
   case ST_STAND:
     if (this->render.motionType == 1 && this->render.isMotionFinished) {
       this->SetState(ST_STAND, 1);
-    } else if (this->objectType == NPC_PET_TYPE && this->render.accountId == g_session.petGid && static_cast<std::uint32_t>(this->petEmotionStartTick) > 0 &&
-               timeGetTime() > static_cast<std::uint32_t>(this->petEmotionStartTick) + 3000) {
+    } else if (this->objectType == NPC_PET_TYPE && this->render.accountId == g_session.petGid && this->petEmotionStartTick > 0 &&
+               timeGetTime() > this->petEmotionStartTick + 3000) {
       if (rand() % 100 < 25) {
         const int hungry = g_session.GetPetHungryState(g_session.petHunger);
         const int friendly = g_session.GetPetFriendlyState(g_session.m_petFriendly);
@@ -689,7 +689,7 @@ void CGameActor::UpdateStateEffects() {
   }
 
   const std::uint64_t now = timeGetTime();
-  if (IsSightActive(this->stateFlags) && static_cast<unsigned>(this->effectLaunchCnt) >= static_cast<unsigned>(EffectLifetime(EF_SIGHT))) {
+  if (IsSightActive(this->stateFlags) && this->effectLaunchCnt >= static_cast<unsigned>(EffectLifetime(EF_SIGHT))) {
     this->effectLaunchCnt = 0;
     CRagEffect* effect = this->LaunchEffect(EF_SIGHT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
@@ -697,7 +697,7 @@ void CGameActor::UpdateStateEffects() {
     }
   }
 
-  if (IsRuwachActive(this->stateFlags) && static_cast<unsigned>(this->effectLaunchCnt) >= static_cast<unsigned>(EffectLifetime(EF_RUWACH))) {
+  if (IsRuwachActive(this->stateFlags) && this->effectLaunchCnt >= static_cast<unsigned>(EffectLifetime(EF_RUWACH))) {
     this->effectLaunchCnt = 0;
     CRagEffect* effect = this->LaunchEffect(EF_RUWACH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
@@ -742,12 +742,12 @@ void CGameActor::ProcessMotionWithDist() {
 // OFFSET: 0x00CB18E0
 // FUNCTION: fn_21098
 bool CGameActor::UpdateFadeOut() {
-  if (static_cast<std::uint32_t>(this->vanishTime) > 0) {
-    if (timeGetTime() > static_cast<std::uint32_t>(this->vanishTime)) {
+  if (this->vanishTime > 0) {
+    if (timeGetTime() > this->vanishTime) {
       return false;
     }
 
-    const std::uint32_t remaining = (static_cast<std::uint32_t>(this->vanishTime) - timeGetTime()) / 2;
+    const std::uint32_t remaining = (this->vanishTime - timeGetTime()) / 2;
     this->render.colorChannels.alpha = static_cast<unsigned char>(remaining > 0xFF ? 0xFF : remaining);
   }
 

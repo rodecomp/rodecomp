@@ -1150,7 +1150,7 @@ void CPc::ApplyLayerEffects(
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x64FFFFFF;
     jitter.image = image;
-    jitter.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
+    jitter.angle = static_cast<float>(cell->rotation + this->render.spriteAngle);
     this->DrawQuad(jitter, palette, 5, 0.0f, 0.0f, 0);
 
     wave = g_sinTable[this->render.wavePhase];
@@ -1171,7 +1171,7 @@ void CPc::ApplyLayerEffects(
     jitter.topRhw = jitterTopRhw;
     jitter.color = 0x78FFFFFF;
     jitter.image = image;
-    jitter.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
+    jitter.angle = static_cast<float>(cell->rotation + this->render.spriteAngle);
     this->DrawQuad(jitter, palette, 5, 0.0f, 0.0f, 0);
   }
 
@@ -1182,7 +1182,7 @@ void CPc::ApplyLayerEffects(
       factor = g_renderer->ScaleDistance(distance);
       factor = g_session.GetSkillFactor(this->GetEffectiveJob(-1)) * factor * (static_cast<float>(step) * 0.01f + 1.0f);
       const float shift =
-        g_renderer->UiScaleX() * (static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) * this->render.scale) * factor;
+        g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * factor;
       const float top = static_cast<float>(static_cast<double>(cell->y + offsetY) * factor * cell->scaleY * scale + screenY);
       const float bottom = static_cast<float>(
         static_cast<double>((static_cast<short>(image->doubleHeight) + 1) * image->height + cell->y + offsetY) * factor * cell->scaleY *
@@ -1223,7 +1223,7 @@ void CPc::ApplyLayerEffects(
       } else if ((this->render.flags & 0x80000) != 0) {
         jitter.color = (alpha << 24) + 0x56405;
       }
-      jitter.angle = static_cast<float>(cell->rotation + static_cast<int>(this->render.spriteAngle));
+      jitter.angle = static_cast<float>(cell->rotation + this->render.spriteAngle);
       this->DrawQuad(jitter, palette, 5, 0.0f, 0.0f, 0);
     }
   }
@@ -2165,7 +2165,7 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
   const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
   this->render.distanceScale = distanceScale / g_heightScale;
   const float scale =
-    g_renderer->UiScaleX() * (static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) * this->render.scale) * this->render.distanceScale;
+    g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
 
   RenderBounds bounds;
   bounds.left = static_cast<float>(g_renderer->viewport.width);
@@ -5667,7 +5667,7 @@ void CGrannyPc::SendMsg(
 // OFFSET: 0x00DAC080
 // FUNCTION: fn_22592
 bool CGrannyPc::ProcessState() {
-  if (static_cast<std::uint32_t>(this->freezeEndTick) > 0 && timeGetTime() > static_cast<std::uint32_t>(this->freezeEndTick)) {
+  if (this->freezeEndTick > 0 && timeGetTime() > this->freezeEndTick) {
     this->render.isMotionFreezed = false;
     this->freezeEndTick = 0;
   }
@@ -5720,7 +5720,7 @@ bool CGrannyPc::ProcessState() {
 // OFFSET: 0x00DAC200
 // FUNCTION: fn_22593
 bool CPc::ProcessState() {
-  if (static_cast<std::uint32_t>(this->freezeEndTick) > 0 && timeGetTime() > static_cast<std::uint32_t>(this->freezeEndTick)) {
+  if (this->freezeEndTick > 0 && timeGetTime() > this->freezeEndTick) {
     this->render.isMotionFreezed = false;
     this->freezeEndTick = 0;
   }
