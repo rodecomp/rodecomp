@@ -46,6 +46,8 @@ enum ChatMessageCategory : std::intptr_t {
 
 class UINewChatWnd : public UIFrameWnd {
 public:
+  int HandleCase_detachdrag(UIWindow* sender, std::intptr_t a, UIWindow* window);
+
   UINewChatWnd();
   ~UINewChatWnd() override;
 

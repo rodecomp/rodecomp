@@ -71,6 +71,20 @@ void UINewChatWnd::SetStickOn(unsigned char enabled) {
   this->Invalidate();
 }
 
+// INLINED
+__forceinline int UINewChatWnd::HandleCase_detachdrag(UIWindow* sender, std::intptr_t a, UIWindow* window) {
+    if (sender != this) {
+      int x = 0;
+      int y = 0;
+      this->ToScreen(x, y);
+      g_windowMgr.ReleaseCapture();
+      window->Move(x, y);
+      window->OnLBtnDown(g_mouse.x - this->m_tabWidth * a - x, g_mouse.y - y);
+    }
+    this->ApplyHeaderLayout();
+  return 0;
+}
+
 // OFFSET: 0x00936360
 // FUNCTION: fn_12750
 int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -84,7 +98,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   switch (message) {
   case UM_RESOLVE_PLAYER_TAGS:
     for (std::map<int, SubChatWndInfo>::iterator it = g_session.m_noSubChatWnds.begin(); it != g_session.m_noSubChatWnds.end(); ++it) {
-      static_cast<UIChatHisBox*>(this->m_tabs[it->first])->ResolvePlayerTags(reinterpret_cast<const char*>(a));
+      const char* textArr[1] = {reinterpret_cast<const char*>(a)};
+      static_cast<UIChatHisBox*>((*(&this->m_tabs))[it->first])->ResolvePlayerTags(textArr[0]);
     }
     return 0;
   case UM_DETACH_CHAT_TAB: {
@@ -98,7 +113,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     }
     int detached = static_cast<int>(g_session.m_subChatWnds.size());
     g_session.m_subChatWnds[detached] = found->second;
-    const int key = found->first;
+    int keyArr[1] = {found->first};
+    const int& key = keyArr[0];
     names.erase(found);
     if (key != names.size()) {
       std::map<int, SubChatWndInfo> saved(names);
@@ -135,15 +151,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     }
     this->RefreshTabs(true);
 
-    if (sender != this) {
-      int x = 0;
-      int y = 0;
-      this->ToScreen(x, y);
-      g_windowMgr.ReleaseCapture();
-      window->Move(x, y);
-      window->OnLBtnDown(g_mouse.x - this->m_tabWidth * a - x, g_mouse.y - y);
-    }
-    this->ApplyHeaderLayout();
+    this->HandleCase_detachdrag(sender, a, window);
     return 0;
   }
   case UM_ATTACH_CHAT_TAB: {
@@ -254,15 +262,17 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     return 0;
   case UM_DELETE_WHISPER_NAME: {
     std::string name(reinterpret_cast<const char*>(a));
-    const int count = static_cast<int>(this->m_whisperEdit->history.size());
-    int index = 0;
+    int countIndex[2] = {static_cast<int>(this->m_whisperEdit->history.size()), 0};
+    const int& count = countIndex[0];
+    int& index = countIndex[1];
     auto it = this->m_whisperEdit->history.begin();
     if (it == this->m_whisperEdit->history.end()) {
       return 0;
     }
     do {
       if (*it == name) {
-        UIWhisperEditCtrl* whisper = this->m_whisperEdit;
+        UIWhisperEditCtrl* whisperArr[1] = {this->m_whisperEdit};
+        UIWhisperEditCtrl*& whisper = whisperArr[0];
         whisper->history.erase(it);
         if (this->m_whisperEdit->historyIndex == index) {
           this->m_whisperEdit->historyIndex = count - 1;
@@ -297,12 +307,14 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       this->Invalidate();
       return 0;
     case CHAT_MENU_WHISPER_HISTORY: {
-      const int count = static_cast<int>(this->m_whisperEdit->history.size());
+      std::vector<std::string>* historyPtr = &this->m_whisperEdit->history;
+      int countArr[1] = {static_cast<int>(historyPtr->size())};
+      const int& count = countArr[0];
       if (a >= 0 && a <= count) {
         if (a == count) {
           this->m_whisperEdit->SetText("");
         } else {
-          this->m_whisperEdit->SetText(this->m_whisperEdit->history[a].c_str());
+          this->m_whisperEdit->SetText((*historyPtr)[a].c_str());
         }
         this->m_whisperEdit->historyIndex = a;
       }
@@ -489,7 +501,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       char buffer[0x16A];
       std::memset(buffer, 0, sizeof(buffer));
       std::string text(this->m_chatEdit->Text());
-      const std::size_t lineEnd = text.find('\n', 0);
+      std::size_t lineEndArr[1] = {text.find(10, 0)};
+      const std::size_t& lineEnd = lineEndArr[0];
       if (lineEnd != std::string::npos) {
         text = text.substr(0, lineEnd);
       }
@@ -565,7 +578,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     case ID_ADD_CHAT_TAB: {
       int noSubCount = static_cast<int>(g_session.m_noSubChatWnds.size());
       int subCount = static_cast<int>(g_session.m_subChatWnds.size());
-      const int total = noSubCount + subCount;
+      int totalArr[1] = {noSubCount + subCount};
+      const int& total = totalArr[0];
       if (total == this->m_maxTabs) {
         g_windowMgr.Confirm(LookupMessage(MSI_FAILED_ADD_TAB), 0, true, false, 0, "메시지", 280, 120, 0);
         break;
@@ -693,7 +707,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     UIListBox* tab = static_cast<UIListBox*>(this->m_tabs[this->m_currentTab]);
     if (tab != nullptr && tab->verticalOverflow != 0) {
       if (HIBYTE(GetKeyState(VK_CONTROL))) {
-        const int lines = tab->LineCount();
+        int linesArr[1] = {tab->LineCount()};
+        const int& lines = linesArr[0];
         tab->SendMsg(nullptr, UM_SCROLLVERT, lines, 0, 0, 0);
       } else {
         tab->SendMsg(nullptr, UM_SCROLLVERTPAGEDOWN, 0, 0, 0, 0);
@@ -705,7 +720,8 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     UIListBox* tab = static_cast<UIListBox*>(this->m_tabs[this->m_currentTab]);
     if (tab != nullptr && tab->verticalOverflow != 0) {
       if (HIBYTE(GetKeyState(VK_CONTROL))) {
-        const int lines = tab->LineCount();
+        int linesArr[1] = {tab->LineCount()};
+        const int& lines = linesArr[0];
         tab->SendMsg(nullptr, UM_SCROLLVERT, -lines, 0, 0, 0);
       } else {
         tab->SendMsg(nullptr, UM_SCROLLVERTPAGEUP, 0, 0, 0, 0);
