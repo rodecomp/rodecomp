@@ -24,6 +24,28 @@
 #include <utility>
 #include <vector>
 
+namespace {
+  // INLINED
+  int RandomInRange(int minimum, int maximum) {
+    const int range = maximum + 1;
+    if (range == 0) {
+      return 0;
+    }
+
+    return std::ranges::max(rand() % range, minimum);
+  }
+
+  // INLINED
+  int RandomSigned(int maximum) {
+    const int positive = RandomInRange(0, 1);
+    int value = RandomInRange(1, maximum);
+    if (positive == 0) {
+      value = -value;
+    }
+    return value;
+  }
+}
+
 struct EZ2STREmitter;
 
 template <>
@@ -169,6 +191,21 @@ void CharacterParticleBundle::Close() {
     FreeParticle(particle);
   }
   this->particles.clear();
+}
+
+// OFFSET: 0x005A38E0
+// FUNCTION: fn_52217
+RadialGridPoint CChopChopClawMarks::PickRingPoint(int radius) {
+  const std::vector<RadialGridPoint>& ring = this->GetRing(radius);
+  while (true) {
+    RadialGridPoint point{static_cast<float>(RandomSigned(radius)), static_cast<float>(RandomSigned(radius))};
+    const auto found = std::find_if(ring.begin(), ring.end(), [&point](const RadialGridPoint& candidate) {
+      return candidate.x == point.x && candidate.y == point.y;
+    });
+    if (found != ring.end()) {
+      return RadialGridPoint(point.x * 5.0f, point.y * 5.0f);
+    }
+  }
 }
 
 // OFFSET: 0x005A3A10

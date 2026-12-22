@@ -41,6 +41,7 @@ public:
   void UpdateParticlePosition(CEZ2STRParticle* particle) override;
 
   const std::vector<RadialGridPoint>& GetRing(int radius);
+  RadialGridPoint PickRingPoint(int radius);
   void SpawnParticle();
 
   /* 00E8 */ long long lastSpawnTime = 0;
