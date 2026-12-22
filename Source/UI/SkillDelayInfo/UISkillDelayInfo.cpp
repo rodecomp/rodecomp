@@ -200,19 +200,6 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A75F80
-// FUNCTION: fn_16815
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::LoadSkin(bool resolveSkin) {
-  this->normalImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
-  this->hoverImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
-  this->pressedImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
-  this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
-  for (SkillDelayInfo::CUIDelayItem* item : this->items) {
-    item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  }
-}
-
 // OFFSET: 0x00A76190
 // FUNCTION: fn_16816
 template <>
@@ -224,64 +211,6 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
   this->scrollBar->SetVisible(this->geometry.height);
   this->scrollBar->SetPosition(this->scrollBar->position);
   this->rebind = 1;
-}
-
-// OFFSET: 0x00A76210
-// FUNCTION: fn_16817
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::OnScroll(int position) {
-  if (this->items.empty()) {
-    return;
-  }
-  if (this->data.size() == 0) {
-    for (SkillDelayInfo::CUIDelayItem* item : this->items) {
-      item->index = -1;
-      item->Show(WINDOW_HIDDEN);
-    }
-    return;
-  }
-
-  const int first = this->items.front()->index;
-  unsigned int row = position / this->rowHeight;
-  if (first != -1) {
-    if (first < static_cast<int>(row)) {
-      if (row - first < static_cast<unsigned int>(this->items.size())) {
-        std::rotate(this->items.begin(), this->items.begin() + (row - first), this->items.end());
-      }
-    } else if (first > static_cast<int>(row)) {
-      const unsigned int distance = first - row;
-      if (distance < static_cast<unsigned int>(this->items.size())) {
-        std::rotate(this->items.begin(), this->items.end() - distance, this->items.end());
-      }
-    }
-  }
-
-  auto it = this->items.begin();
-  for (int y = this->itemY - position % this->rowHeight; y < this->geometry.height; y += this->rowHeight, ++it, ++row) {
-    if (it == this->items.end() || row >= this->data.size()) {
-      break;
-    }
-    SkillDelayInfo::CUIDelayItem* item = *it;
-    if (item) {
-      if (this->rebind || row != static_cast<unsigned int>(item->index)) {
-        item->index = row;
-        if (this->binder) {
-          auto node = this->data.begin();
-          std::advance(node, static_cast<int>(row));
-          this->binder(item, *node);
-        }
-      }
-      item->SetSelected(row == this->selected);
-      item->Move(this->itemX, y);
-      item->Show(WINDOW_VISIBLE);
-    }
-  }
-
-  for (const auto end = this->items.end(); it != end; ++it) {
-    SkillDelayInfo::CUIDelayItem* item = *it;
-    item->index = -1;
-    item->Show(WINDOW_HIDDEN);
-  }
 }
 
 // OFFSET: 0x00A768F0

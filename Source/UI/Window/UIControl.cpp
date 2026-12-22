@@ -1779,58 +1779,6 @@ void CUIListBox<AdventureGuide::CUITab>::LoadSkin(bool resolveSkin) {
   }
 }
 
-// OFFSET: 0x009D3780
-// FUNCTION: fn_14032
-template <>
-void CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::LoadSkin(bool resolveSkin) {
-  this->NormalImage() = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
-  this->hoverImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
-  this->pressedImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
-  this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
-  for (AdventureGuide::CUIItemInfo* item : this->items) {
-    item->SetImageResources(this->NormalImage(), this->hoverImage, this->pressedImage, this->disabledImage);
-  }
-}
-
-// OFFSET: 0x009D3990
-// FUNCTION: fn_14033
-template <>
-void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::LoadSkin(bool resolveSkin) {
-  this->NormalImage() = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
-  this->hoverImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
-  this->pressedImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
-  this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
-  for (AdventureGuide::CUIMonsterInfo* item : this->items) {
-    item->SetImageResources(this->NormalImage(), this->hoverImage, this->pressedImage, this->disabledImage);
-  }
-}
-
-// OFFSET: 0x009D3BA0
-// FUNCTION: fn_14034
-template <>
-void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::LoadSkin(bool resolveSkin) {
-  this->NormalImage() = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
-  this->hoverImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
-  this->pressedImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
-  this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
-  for (AdventureGuide::CUIQuestInfo* item : this->items) {
-    item->SetImageResources(this->NormalImage(), this->hoverImage, this->pressedImage, this->disabledImage);
-  }
-}
-
-// OFFSET: 0x009D3DB0
-// FUNCTION: fn_14035
-template <>
-void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::LoadSkin(bool resolveSkin) {
-  this->NormalImage() = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
-  this->hoverImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
-  this->pressedImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
-  this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
-  for (AdventureGuide::CUITabInfo* item : this->items) {
-    item->SetImageResources(this->NormalImage(), this->hoverImage, this->pressedImage, this->disabledImage);
-  }
-}
-
 // OFFSET: 0x009D40B0
 // FUNCTION: fn_14039
 template <>

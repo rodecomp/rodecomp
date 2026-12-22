@@ -535,7 +535,31 @@ public:
   void Resize(int width, int height) override {
     UIWindow::Resize(width, height);
   }
-  void LoadSkin(bool resolveSkin) override;
+  // OFFSET: 0x009D3780
+  // FUNCTION: fn_14032
+  // OFFSET: 0x009D3990
+  // FUNCTION: fn_14033
+  // OFFSET: 0x009D3BA0
+  // FUNCTION: fn_14034
+  // OFFSET: 0x009D3DB0
+  // FUNCTION: fn_14035
+  // OFFSET: 0x00A022A0
+  // FUNCTION: fn_14839
+  // OFFSET: 0x00A024B0
+  // FUNCTION: fn_14840
+  // OFFSET: 0x00A0D160
+  // FUNCTION: fn_15040
+  // OFFSET: 0x00A75F80
+  // FUNCTION: fn_16815
+  void LoadSkin(bool resolveSkin) override {
+    this->normalImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
+    this->hoverImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
+    this->pressedImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
+    this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
+    for (T* item : this->items) {
+      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
+    }
+  }
 
   // OFFSET: 0x00A04B30
   // FUNCTION: fn_14963
@@ -655,6 +679,8 @@ public:
   // FUNCTION: fn_16676
   // OFFSET: 0x00A6DD80
   // FUNCTION: fn_16677
+  // OFFSET: 0x00A76210
+  // FUNCTION: fn_16817
   void OnScroll(int position) {
     if (this->items.empty()) {
       return;
