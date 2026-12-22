@@ -30878,3 +30878,20 @@ void CGameMode::ReceiveSkillInfoUpdate2(const unsigned char* data) {
       packet->level);
 }
 
+// OFFSET: 0x00D427C0
+// FUNCTION: fn_51405
+void CGameMode::ReceiveSkillSelectRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SKILL_SELECT_REQUEST*>(data);
+  unsigned int count = (packet->length - sizeof(PACKET_ZC_SKILL_SELECT_REQUEST)) / sizeof(std::uint16_t);
+  if (count == 0) {
+    return;
+  }
+  if (UIWindow* window = g_windowMgr.EnsureWindow(WID_SPELLLISTWND)) {
+    window->SendMsg(nullptr, UM_SETCHOOSE, packet->why, 0, 0, 0);
+    const std::uint16_t* skills = reinterpret_cast<const std::uint16_t*>(packet + 1);
+    for (; count; --count, ++skills) {
+      window->SendMsg(nullptr, UM_ADDITEM, *skills, 0, 0, 0);
+    }
+  }
+}
+

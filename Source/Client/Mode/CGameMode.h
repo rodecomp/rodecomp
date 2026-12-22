@@ -470,6 +470,7 @@ public:
   std::uint32_t FindChatRoomActorId(std::uint32_t key);
   std::string ActorName(std::uint32_t id);
   std::uint32_t ActorNameColor(int job, std::uint32_t aid);
+  void ReceiveSkillSelectRequest(const unsigned char* data);
   void RefreshRegisteredWindows();
   void DrawTimeAttack();
   void ClearExpiredSprites();
