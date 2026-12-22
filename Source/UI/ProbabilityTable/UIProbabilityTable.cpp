@@ -127,6 +127,26 @@ template <>
 CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::~CUIListBoxEx() {
 }
 
+// OFFSET: 0x00A48550
+// FUNCTION: fn_52171
+template <>
+ProbabilityTable::CUIItem* CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::CreateItem() {
+  ProbabilityTable::CUIItem* item = new ProbabilityTable::CUIItem();
+  item->SetSize(this->itemWidth, this->rowHeight);
+  item->Show(WINDOW_HIDDEN);
+  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
+  item->SetOnHover([this](CUIListItem* listItem) {
+    for (ProbabilityTable::CUIItem* other : this->items) {
+      other->SetHighlighted(other == listItem);
+    }
+  });
+  item->SetOnPress([this](CUIListItem* listItem) {
+    this->SelectItem(listItem);
+  });
+  this->AddChild(item);
+  return item;
+}
+
 // OFFSET: 0x00A486C0
 // FUNCTION: fn_16114
 CUIFrameWnd* CreateProbabilityTable() {
@@ -254,20 +274,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNe
     }
     this->items.resize(count);
     for (ProbabilityTable::CUIItem*& slot : this->items) {
-      ProbabilityTable::CUIItem* item = new ProbabilityTable::CUIItem();
-      item->SetSize(this->itemWidth, this->rowHeight);
-      item->Show(WINDOW_HIDDEN);
-      item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-      item->SetOnHover([this](CUIListItem* listItem) {
-        for (ProbabilityTable::CUIItem* other : this->items) {
-          other->SetHighlighted(other == listItem);
-        }
-      });
-      item->SetOnPress([this](CUIListItem* listItem) {
-        this->SelectItem(listItem);
-      });
-      this->AddChild(item);
-      slot = item;
+      slot = this->CreateItem();
     }
   }
 
