@@ -26,25 +26,6 @@ void CUserHotkeyMgr::SaveUserHotkeys() {
 
 // OFFSET: 0x005F8B20
 // FUNCTION: fn_04064
-__declspec(noinline) void CUserHotkeyMgr::ChangeUserHotkey(int tab, int index, int key1, int key2, const std::string& description) {
+void CUserHotkeyMgr::ChangeUserHotkey(int tab, int index, int key1, int key2, const std::string& description) {
   g_session.m_hotkeyScript->Call("ChangeUserHotKey", "ddsdd", tab + 1, index, description.c_str(), key1, key2);
-}
-
-// OFFSET: 0x005BD660
-// FUNCTION: fn_03473
-void CAccountLinkedUserDataMgr::LoadUserHotkeyTab(Json::Value& values, int tab) {
-  Json::Value entries = values;
-
-  for (auto item = entries.begin(); item != entries.end(); ++item) {
-    if ((*item).isObject()) {
-      int index = (*item).get("index", "-1").asInt();
-      int key1 = (*item).get("key1", "-1").asInt();
-      int key2 = (*item).get("key2", "-1").asInt();
-      std::string description = FromUtf8((*item).get("desc", "").asString(), g_textCodePage);
-
-      if (index != -1 || description.empty()) {
-        g_userHotkeyMgr->ChangeUserHotkey(tab, index, key1, key2, description);
-      }
-    }
-  }
 }

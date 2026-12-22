@@ -58,7 +58,7 @@ std::vector<const char*>& EnsureItemDescriptionLines(int id, std::map<int, std::
 
 // OFFSET: 0x006D5890
 // FUNCTION: fn_06579
-__declspec(noinline) ITEM_DESC& FindItemDescription(int id) {
+ITEM_DESC& FindItemDescription(int id) {
   return FindItemDescription(id, g_itemDescriptions);
 }
 
@@ -72,14 +72,6 @@ ITEM_DESC& EnsureItemDescription(int id, std::map<int, ITEM_DESC>& values) {
 
   const auto inserted = values.insert({id, ITEM_DESC()});
   return inserted.first->second;
-}
-
-// OFFSET: 0x00DDD280
-// FUNCTION: fn_23382
-void CSession::IconPath(const char* id, char* output, int identified) {
-  const ITEM_DESC& value = FindItemDescription(std::atoi(id));
-  const char* resource = identified != 0 ? value.identifiedResource : value.unidentifiedResource;
-  std::sprintf(output, "유저인터페이스\\item\\%s.bmp", resource);
 }
 
 // OFFSET: 0x006D5730

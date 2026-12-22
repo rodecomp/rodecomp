@@ -21,18 +21,6 @@ inline EncryptedName<14, 0xB5F3F779237315F3ULL>::EncryptedName(const char (&sour
   }
 }
 
-// OFFSET: 0x00E3D300
-// FUNCTION: fn_24186
-bool CSession::IsSecondJob(int job) {
-  return job >= JT_RUNE_KNIGHT_2ND && job < JT_SECOND_JOB_END;
-}
-
-// OFFSET: 0x00E0A3A0
-// FUNCTION: fn_23795
-__declspec(noinline) std::string CSession::GetBodyJobName(int job) {
-  return this->m_bodyJobNames[job];
-}
-
 // INLINED
 static std::string SexNameOf(int sex) {
   return g_session.GetSexName(sex);

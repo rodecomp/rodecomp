@@ -531,14 +531,6 @@ __declspec(noinline) void UIDragMiniPartyWnd::SetGaugeValues(int current, int ma
   this->gauge->SetValues(current, maximum);
 }
 
-// OFFSET: 0x0089BCC0
-// FUNCTION: fn_11577
-void UIPcGage::SetValues(int current, int maximum) {
-  this->current = current;
-  this->maximum = maximum;
-  this->Invalidate();
-}
-
 // OFFSET: 0x0089C360
 // FUNCTION: fn_11586
 void UIPcGage::SetLimits(int first, int second) {
@@ -2135,12 +2127,6 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
   return 0;
 }
 
-// OFFSET: 0x0089CFD0
-// FUNCTION: fn_11596
-void UIGage::SetColor(std::uint32_t color) {
-  this->colors[1] = color;
-}
-
 // OFFSET: 0x0073FD90
 // FUNCTION: fn_07719
 void UIMessengerGroupWnd::StoreInfo() {
@@ -2184,16 +2170,5 @@ void UIWindowMgr::MoveTransient(int x, int y) {
   UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
   if (transient && transient->member.valid) {
     transient->Move(x - transient->dragStartX, y - transient->dragStartY);
-  }
-}
-
-// OFFSET: 0x00AA9E90
-// FUNCTION: fn_17262
-__declspec(noinline) void UIWindowMgr::RetireTransientWindow() {
-  UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
-  if (transient && transient->member.valid) {
-    transient->geometry.state = 1;
-    this->Schedule(this->transientWnd);
-    this->transientWnd = nullptr;
   }
 }

@@ -35,22 +35,6 @@ __declspec(noinline) void TraceSelection(int selection) {
   WriteSelectionTrace(trace);
 }
 
-// OFFSET: 0x00E3D290
-// FUNCTION: fn_24184
-__declspec(noinline) unsigned char CSession::IsAllyActor(std::uint32_t aid, int job) {
-  CGameActor* actor = this->FindGameActor(aid);
-  if (actor) {
-    switch (actor->objectType) {
-    case NPC_TYPE:
-    case NPC_EVT_TYPE:
-    case NPC_DISGUISED_TYPE:
-      return 1;
-    }
-  }
-
-  return this->IsNpcJob(job);
-}
-
 // OFFSET: 0x00CD3400
 // FUNCTION: fn_21263
 std::uint32_t CGameMode::FindChatRoomActorId(std::uint32_t key) {

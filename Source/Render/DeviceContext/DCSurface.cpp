@@ -139,17 +139,6 @@ std::uint32_t RenderSystemHolder::Width() const {
   return this->system ? this->system->Width() : 0;
 }
 
-// OFFSET: 0x00E30A50
-// FUNCTION: fn_24169
-int CSession::DefaultRenderBackend() {
-  const int value = this->m_hotkeyScript->GlobalInteger("RenderSystemDefault");
-  int result = 0;
-  if (value > 0) {
-    result = value;
-  }
-  return result;
-}
-
 // OFFSET: 0x0056A6A0
 // FUNCTION: fn_02293
 HRESULT RenderSystemHolder::Initialize(int backend, HWND window) {

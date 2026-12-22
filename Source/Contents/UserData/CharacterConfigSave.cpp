@@ -10,30 +10,6 @@
 #include <json/value.h>
 #include <json/writer.h>
 
-// OFFSET: 0x00DE0E40
-// FUNCTION: fn_23474
-int CSession::UseLevel(int id) const {
-  const auto key = static_cast<std::uint32_t>(id);
-
-  if (key - 1u <= 0x1F3D) {
-    return this->m_skillBundle.skillValues[key];
-  }
-
-  if (id > 10000) {
-    return this->extendedSkillLevels[key - 10000u];
-  }
-
-  if (this->IsHomunculusSkill(key)) {
-    const int index = id - 8000;
-
-    if (index > -1) {
-      return this->m_homunSkillLevels[index];
-    }
-  }
-
-  return 0;
-}
-
 namespace {
 
 struct UseSkillLevelAppender {

@@ -5,12 +5,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 
-// OFFSET: 0x00DDE340
-// FUNCTION: fn_23394
-__declspec(noinline) std::string CSession::GetBodyActionResourceName(int job, int sex, int costumeJob, int costume) {
-  return g_equipmentResourceMgr->GetBodyResourceName(0, job, sex, costumeJob, costume);
-}
-
 // OFFSET: 0x00DAAC70
 // FUNCTION: fn_22576
 int SpriteRidingOffset(const ActionFrame* frame, unsigned animation, unsigned motion, int job, int sex, int costumeJob) {

@@ -8,7 +8,7 @@
 
 // OFFSET: 0x00A81C90
 // FUNCTION: fn_16985
-__declspec(noinline) bool UIWindow::IsDescendantOf(const UIWindow* ancestor) const {
+bool UIWindow::IsDescendantOf(const UIWindow* ancestor) const {
   for (const UIWindow* node = this->parent; node; node = node->parent) {
     if (node == ancestor) {
       return true;
@@ -16,42 +16,6 @@ __declspec(noinline) bool UIWindow::IsDescendantOf(const UIWindow* ancestor) con
   }
 
   return false;
-}
-
-// OFFSET: 0x00A8C200
-// FUNCTION: fn_17130
-__forceinline void UIWindowMgr::ForgetWindowReferences(UIWindow* removed) {
-  if (this->inputWindow && (this->inputWindow == removed || this->inputWindow->IsDescendantOf(removed))) {
-    this->inputWindow = nullptr;
-  }
-
-  if (this->hoverWindow && (this->hoverWindow == removed || this->hoverWindow->IsDescendantOf(removed))) {
-    this->hoverWindow = nullptr;
-  }
-
-  if (this->previousMouseWnd && (this->previousMouseWnd == removed || this->previousMouseWnd->IsDescendantOf(removed))) {
-    this->previousMouseWnd = nullptr;
-  }
-
-  if (this->dropDownBoxWnd && this->dropDownBoxWnd == removed) {
-    this->dropDownBoxWnd = nullptr;
-  }
-
-  if (this->keyboardCommandRootWnd && (this->keyboardCommandRootWnd == removed || this->keyboardCommandRootWnd->IsDescendantOf(removed))) {
-    this->keyboardCommandRootWnd = nullptr;
-  }
-}
-
-// OFFSET: 0x00AA5E90
-// FUNCTION: fn_17226
-void UIWindowMgr::DeferDeletion(UIWindow* window) {
-  if (!window) {
-    return;
-  }
-
-  this->ForgetWindowReferences(window);
-  this->deferredDeletion.insert(window);
-  window->Show(WINDOW_HIDDEN);
 }
 
 // OFFSET: 0x00AA8F30

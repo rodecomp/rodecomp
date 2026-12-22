@@ -565,12 +565,6 @@ void UIBasicSkillCtrl::OnMouseHover(int, int) {
   }
 }
 
-// OFFSET: 0x00A8B9D0
-// FUNCTION: fn_17125
-void UIWindowMgr::AddRendered(UIWindow* window) {
-  this->rendered.push_back(window);
-}
-
 // OFFSET: 0x00891CC0
 // FUNCTION: fn_11457
 void UIServerListBox::OnMouseHover(int x, int y) {

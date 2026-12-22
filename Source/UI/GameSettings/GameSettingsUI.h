@@ -426,7 +426,7 @@ public:
   void OnEtcTabClick();
   void OnGraphicsTabClick();
   void RefreshOption(int id);
-  __declspec(noinline) void RefreshOptions();
+  void RefreshOptions();
   void RefreshHotkeyLabels();
   void ResetToDefaults();
 

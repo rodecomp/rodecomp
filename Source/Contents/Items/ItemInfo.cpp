@@ -177,41 +177,6 @@ void ITEM_INFO::Reset() {
   this->productId = 0;
 }
 
-// OFFSET: 0x00DDD4E0
-// FUNCTION: fn_23386
-ITEM_INFO CSession::LookupClientItem(int id, unsigned char requireIdentified) const {
-  const std::list<ITEM_INFO>& values = this->m_inventoryItems;
-  if (values.empty()) {
-    return ITEM_INFO(0);
-  }
-
-  for (auto it = values.begin(); it != values.end(); ++it) {
-    if (std::atoi(it->itemId.c_str()) == id && (!requireIdentified || it->identified != 0)) {
-      return *it;
-    }
-  }
-
-  return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00DDD5A0
-// FUNCTION: fn_23387
-ITEM_INFO CSession::LookupClientItemByIdentity(std::uint32_t id) const {
-  const std::list<ITEM_INFO>& values = this->m_inventoryItems;
-  if (values.empty()) {
-    return ITEM_INFO(0);
-  }
-
-  auto it = values.begin();
-  for (; it != values.end(); ++it) {
-    if (it->itemIndex == id) {
-      break;
-    }
-  }
-
-  return it != values.end() ? *it : ITEM_INFO(0);
-}
-
 // OFFSET: 0x006D5450
 // FUNCTION: fn_06570
 ITEM_INFO& ITEM_INFO::AssignBasic(const RawItemBasic& item) {

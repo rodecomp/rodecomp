@@ -60,7 +60,7 @@ public:
   void DrawBattleFieldIcon();
   void DrawHourlyBanner();
   void DrawOverlays();
-  __declspec(noinline) void ClearFrame();
+  void ClearFrame();
   void ReserveQueues(unsigned count);
   void ClearQueues();
   int DrawBackBufferText(int x, int y, const char* text, COLORREF color);

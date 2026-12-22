@@ -1341,7 +1341,7 @@ void CSession::ClearMerchantShopItems() {
 
 // OFFSET: 0x00DD8940
 // FUNCTION: fn_23317
-__declspec(noinline) void CSession::ClearMerchantMyShopItems() {
+void CSession::ClearMerchantMyShopItems() {
   this->m_merchantMyShopItems.erase(this->m_merchantMyShopItems.begin(), this->m_merchantMyShopItems.end());
 }
 
@@ -1897,18 +1897,6 @@ ITEM_INFO CSession::FindItemByIdentity(std::uint32_t identity, int location) {
   }
 
   return ITEM_INFO(0);
-}
-
-// OFFSET: 0x00E49F40
-// FUNCTION: fn_24247
-void CSession::SetMerchantMyShopItems(int count, const short* ids) {
-  this->ClearMerchantMyShopItems();
-  for (int i = 0; i < count; ++i) {
-    const ITEM_INFO item = g_session.LookupClientItemByIdentity(ids[i]);
-    if (item.itemIndex > 0) {
-      this->m_merchantMyShopItems.push_back(item);
-    }
-  }
 }
 
 // OFFSET: 0x00DF9560

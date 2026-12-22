@@ -56,7 +56,7 @@ public:
   CGameActor* GetGameActorByAID(std::uint32_t aid) const;
   ActorHealth GetActorHealth(std::uint32_t aid) const;
   CGameActor* GetGameActorByAidIncludeMe(std::uint32_t aid) const;
-  __declspec(noinline) CSkill* GetSkillByAID(std::uint32_t aid) const;
+  CSkill* GetSkillByAID(std::uint32_t aid) const;
   CItem* GetItemByAID(std::uint32_t aid) const;
   CGameActor* GetActorByGID(int gid) const;
   void RemovePcPos(std::uint32_t aid, bool notify);

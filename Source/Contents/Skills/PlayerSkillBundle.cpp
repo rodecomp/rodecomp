@@ -72,31 +72,7 @@ CSkillInfo* CPlayerSkillBundle::Find(std::uint32_t id) {
   return entry != this->skills.end() ? &*entry : nullptr;
 }
 
-__declspec(noinline) std::uint32_t ResolveSkillId(std::uint32_t id);
-
-// OFFSET: 0x00CACF20
-// FUNCTION: fn_21049
-std::uint32_t ResolveSkillId(std::uint32_t id) {
-  if (g_session.GetPlayerSkillMode() != 1 || (id != AT_PRIMAL_CLAW && id != AT_FERAL_CLAW)) {
-    return id;
-  }
-
-  if (g_session.HasSkillEffect(EFST_ALPHA_CLAW_READY)) {
-    const std::optional<CSkillInfo*> skill = g_session.m_skillBundle.FindIndexed(AT_ALPHA_CLAW);
-    if (skill && (*skill)->IsValid()) {
-      return AT_ALPHA_CLAW;
-    }
-  }
-
-  if (g_session.HasSkillEffect(EFST_FERAL_CLAW_READY)) {
-    const std::optional<CSkillInfo*> skill = g_session.m_skillBundle.FindIndexed(AT_FERAL_CLAW);
-    if (skill && (*skill)->IsValid()) {
-      return AT_FERAL_CLAW;
-    }
-  }
-
-  return id;
-}
+std::uint32_t ResolveSkillId(std::uint32_t id);
 
 // OFFSET: 0x007716B0
 // FUNCTION: fn_08280

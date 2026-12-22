@@ -1,4 +1,7 @@
 #include "Client/Application/Launcher.h"
+#include "Client/Mode/CGameMode.h"
+#include "UI/Window/UIWindow.h"
+#include "Client/Mode/ModeMgr.h"
 #include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Emblems/GuildEmblemReqBundle.h"
@@ -96,6 +99,20 @@ std::string CGuildMgr::EmblemFilename(std::uint32_t guild, std::uint32_t revisio
   std::stringstream name;
   name << g_session.m_accountName << "_" << guild << "_" << (revision + 0x7FFFFFFFu) << ".ebm";
   return name.str();
+}
+
+// OFFSET: 0x0065EE50
+// FUNCTION: fn_05180
+void CGuildMgr::RefreshEmblem(std::uint32_t guild) {
+  if (g_modeMgr.GetGameMode()) {
+    g_modeMgr.GetGameMode()->RefreshNotificationWindows(guild);
+  }
+
+  UIWindow* window = g_windowMgr.LookupWindow(WID_GUILDINFOMANAGEWND);
+
+  if (window) {
+    window->Invalidate();
+  }
 }
 
 // OFFSET: 0x0065EEA0

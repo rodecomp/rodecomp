@@ -101,6 +101,33 @@ static_assert(sizeof(ReplayMetadataTag) == 6);
 static_assert(sizeof(ReplayRecordHeader) == 10);
 static_assert(sizeof(ReplayStatusPacket) == 29);
 static_assert(offsetof(ReplayStatusPacket, mode) == 17);
+// OFFSET: 0x00B84570
+// FUNCTION: fn_19317
+float Replay::DelayScale() const {
+  if (0.25f == this->speed) {
+    return 4.0f;
+  }
+  if (0.5f == this->speed) {
+    return 2.0f;
+  }
+  if (1.0f == this->speed) {
+    return 1.0f;
+  }
+  if (2.0f == this->speed) {
+    return 0.5f;
+  }
+  if (4.0f == this->speed) {
+    return 0.25f;
+  }
+  if (8.0f == this->speed) {
+    return 0.125f;
+  }
+  if (16.0f == this->speed) {
+    return 0.0625f;
+  }
+  return 1.0f;
+}
+
 // OFFSET: 0x00E3DBA0
 // FUNCTION: fn_24195
 std::vector<unsigned char> CSession::BuildEntryQueueReplayRecords() {

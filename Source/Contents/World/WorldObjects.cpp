@@ -1,4 +1,5 @@
 #include "Client/Mode/CGameMode.h"
+#include "Contents/Actors/GrannyCorpse.h"
 #include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Jobs/JobId.h"
 #include "Network/Packets/NoticeEnums.h"
@@ -728,24 +729,6 @@ CSkill* CWorld::GetSkillByAID(std::uint32_t aid) const {
   return nullptr;
 }
 
-// OFFSET: 0x00B3C350
-// FUNCTION: fn_18807
-CRenderObject* FindRenderObject(std::uint32_t aid) {
-  CWorld* scene = g_modeMgr.GetGameMode()->scene;
-
-  if (g_session.m_aid == aid) {
-    return static_cast<CRenderObject*>(scene->player);
-  }
-
-  CRenderObject* actor = scene->GetGameActorByAID(aid);
-
-  if (!actor) {
-    actor = scene->GetSkillByAID(aid);
-  }
-
-  return actor;
-}
-
 // OFFSET: 0x00CD76A0
 // FUNCTION: fn_21296
 __declspec(safebuffers) bool CGameMode::LaunchTargetEffect(int effectId, CGameActor* source, CGameActor* target, int argument) {
@@ -985,6 +968,17 @@ void CGameMode::ApplyMapFog(int enabled) {
   } else {
     g_renderer->SetFog(0);
   }
+}
+
+// OFFSET: 0x00CD8E00
+// FUNCTION: fn_21305
+void CGameMode::SpawnGrannyCorpse(float x, float y, float z, float angle, const char* name) {
+  CGrannyCorpse3d* corpse = new CGrannyCorpse3d(name);
+  corpse->position.x = x;
+  corpse->position.y = y;
+  corpse->position.z = z;
+  corpse->angle = angle;
+  this->scene->objects.push_back(corpse);
 }
 
 // OFFSET: 0x00CD8F30

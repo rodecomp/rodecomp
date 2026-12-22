@@ -156,27 +156,6 @@ void CShowRankingScheduler::Show() {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("==========================================="), color, 0, 0, 0);
 }
 
-// OFFSET: 0x00E493E0
-// FUNCTION: fn_24235
-void CSession::SetShowRankingSchedule(bool show, const void* data) {
-  CSchedule* existing = g_timeScheduler->FindSchedule(this->m_showRankingSchedule);
-  if (show == true) {
-    if (existing == nullptr) {
-      std::uint64_t now = _Xtime_get_ticks();
-      CShowRankingScheduler* ranking = new CShowRankingScheduler(now, 1000, SCHEDULE_FIXED_INTERVAL);
-      if (ranking != nullptr) {
-        ranking->delay = 3000;
-        ranking->SetData(data);
-        ranking->Process(now);
-        this->m_showRankingSchedule = ranking->serial;
-        g_timeScheduler->AddSchedule(ranking);
-      }
-    }
-  } else if (existing != nullptr) {
-    existing->active = false;
-  }
-}
-
 // OFFSET: 0x00D18AB0
 // FUNCTION: fn_21599
 void CSession::SetTraitStat(int type, int value) {

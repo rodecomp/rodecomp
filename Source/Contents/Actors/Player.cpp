@@ -591,12 +591,6 @@ void CPc::SetModifyFactorOfmotionSpeed(int value) {
   this->render.motionSpeedScale = this->CalcMotionSpeedScale(value);
 }
 
-// OFFSET: 0x00DDD190
-// FUNCTION: fn_23381
-__declspec(noinline) std::string CSession::GetBodyImfName(int job, int sex, int head, int costumeJob) {
-  return g_equipmentResourceMgr->GetBodyImfName(job, sex, head, costumeJob);
-}
-
 // OFFSET: 0x00DB0500
 // FUNCTION: fn_22617
 void CGrannyPc::SetImfFileName() {

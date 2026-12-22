@@ -154,12 +154,6 @@ int CSession::GetDisplayJob() {
   return job;
 }
 
-// OFFSET: 0x00E0A430
-// FUNCTION: fn_23796
-__declspec(noinline) std::string CSession::GetSexName(int sex) {
-  return this->m_sexNames[sex];
-}
-
 // OFFSET: 0x00DDD100
 // FUNCTION: fn_23380
 std::string CSession::GetImfName(int job) {

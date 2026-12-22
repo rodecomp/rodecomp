@@ -10,17 +10,6 @@
 #include "Security/ThemidaMgr.h"
 #include "UI/Window/UIWindowMgr.h"
 
-// OFFSET: 0x0055A360
-// FUNCTION: fn_02079
-void CRenderer::ClearFrame() {
-  g_effectMgr->ClearRetired();
-  this->ClearQueues();
-  this->commands.Rewind();
-  this->primitives.Rewind();
-  this->lightmapped.Rewind();
-  this->vertices.Rewind();
-}
-
 // OFFSET: 0x00565970
 // FUNCTION: fn_02222
 // VIRTUALIZED: emulated 0x02772E52

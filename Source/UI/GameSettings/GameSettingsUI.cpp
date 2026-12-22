@@ -1257,33 +1257,6 @@ void UIWindowMgr::ToggleGameSettingsTab4() {
   settings->SelectTab4();
 }
 
-// OFFSET: 0x00AAB070
-// FUNCTION: fn_17277
-void UIWindowMgr::RefreshGameSettingOption(int option) {
-  CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI));
-  if (settings) {
-    settings->RefreshOption(option);
-  }
-}
-
-// OFFSET: 0x00AAB090
-// FUNCTION: fn_17278
-void UIWindowMgr::RefreshGameSettings() {
-  CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI));
-  if (settings) {
-    settings->RefreshOptions();
-  }
-}
-
-// OFFSET: 0x00AAB0B0
-// FUNCTION: fn_17279
-void UIWindowMgr::RefreshGameSettingHotkeys() {
-  CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI));
-  if (settings) {
-    settings->RefreshHotkeyLabels();
-  }
-}
-
 // OFFSET: 0x00A1BF50
 // FUNCTION: fn_15373
 CUIFrameWnd* CreateGameSettingsUI() {
@@ -1318,7 +1291,7 @@ bool GameSettingsUI::CUIListPage::SetOptionChecked(int id) {
 
 // OFFSET: 0x00A43590
 // FUNCTION: fn_16031
-__declspec(noinline) void CUIGameSettingsUI::RefreshOption(int id) {
+void CUIGameSettingsUI::RefreshOption(int id) {
   for (GameSettingsUI::CUIListPage* page : this->m_pages) {
     if (page->SetOptionChecked(id)) {
       return;

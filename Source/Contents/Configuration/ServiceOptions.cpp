@@ -655,7 +655,7 @@ void GameSettings::ToggleOption(int id) {
 
 // OFFSET: 0x006C29A0
 // FUNCTION: fn_06324
-__declspec(noinline) int SetOption(const char* name, bool value) {
+int SetOption(const char* name, bool value) {
   if (IsNullOrEmpty(name)) {
     return TT_UNKNOWN;
   }
@@ -701,7 +701,7 @@ bool ServiceOptions::Set(int id, bool value) {
 
 // OFFSET: 0x006C1900
 // FUNCTION: fn_06320
-__declspec(noinline) void GameSettings::ApplyScriptOption(int id, const char* key) {
+void GameSettings::ApplyScriptOption(int id, const char* key) {
   for (const GameSettingsOption& option : this->options) {
     if (id != option.id) {
       continue;
@@ -741,165 +741,6 @@ int g_viewportHeight = 768;
 
 // GLOBAL: gl_24767
 const GUID g_defaultDrawGuidDX7 = {};
-
-// OFFSET: 0x00DFE4E0
-// FUNCTION: fn_23604
-void CSession::LoadOptionInfo() {
-  g_session.m_hotkeyScript->Call("SetCmdOnOffList", "");
-  ResourceExists("OptionInfo.lua", 1);
-  g_textureFiltering = this->GetOptionInteger("Trilinear", 0);
-
-  const int effectVolume = this->GetOptionInteger("Effect_Volume", 100);
-  CSoundMgr* soundMgr = g_soundMgr;
-  soundMgr->SetVolume(this->GetOptionInteger("Bgm_Volume", 100));
-  soundMgr = g_soundMgr;
-  soundMgr->SetTargetVolume(soundMgr->Volume());
-  g_soundMgr->SetSampleVolume(effectVolume);
-  g_soundMgr->Set3DVolume(effectVolume);
-
-  this->m_autoOpenWhisperWindow = this->GetOptionInteger("AutoOpen1to1Window", 1);
-  this->m_autoOpenFriendWhisperWindow = this->GetOptionInteger("AutoOpen1to1Window_Friend", 1);
-  this->m_whisperOpenSound = this->GetOptionInteger("PlaySound_Open1to1Window", 1);
-  this->m_simplifiedSkillList = this->GetOptionInteger("Simplicity_SkillList", 0);
-  this->m_showSkillDescription = this->GetOptionInteger("Show_SkillDescript", 0);
-  g_windowMgr.chatModeChanged = this->GetOptionInteger("ChangeChatMode", 1) != 0;
-  this->m_lockMouse = this->GetOptionInteger("LockMouse", 0) != 0;
-  this->m_channelCopId = this->GetOptionInteger("ChannelCopID", CHANNEL_COP_GRAVITY);
-
-  g_outdoorCameraPitch = this->GetOptionFloat("Outdoor_ViewLatitude", -45.0f);
-  g_outdoorCameraDistance = this->GetOptionFloat("Outdoor_ViewDistance", 300.0f);
-  g_indoorCameraPitch = this->GetOptionFloat("Indoor_ViewLatitude", -45.0f);
-  g_indoorCameraDistance = this->GetOptionFloat("Indoor_ViewDistance", 300.0f);
-  const float maxIndoorDistance = g_cameraBaseDistance;
-
-  if (g_indoorCameraPitch < -55.0f) {
-    g_indoorCameraPitch = -55.0f;
-  } else if (g_indoorCameraPitch > -35.0f) {
-    g_indoorCameraPitch = -35.0f;
-  }
-
-  if (g_indoorCameraDistance < g_cameraMinDistance) {
-    g_indoorCameraDistance = g_cameraMinDistance;
-  }
-
-  if (g_indoorCameraDistance > maxIndoorDistance) {
-    g_indoorCameraDistance = maxIndoorDistance;
-  }
-
-  Singleton<CGameSettingsMgr>::GetInstance();
-  ::SetOption(LookupMessage(MSI_EXPAND_SIGHT), this->GetOptionInteger(LookupMessage(MSI_EXPAND_SIGHT), 0) != 0);
-  g_serviceOptionJitterScale = g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF) ? 480.0f : 400.0f;
-
-  if (g_outdoorCameraPitch < -65.0f) {
-    g_outdoorCameraPitch = -65.0f;
-  } else if (g_outdoorCameraPitch > -25.0f) {
-    g_outdoorCameraPitch = -25.0f;
-  }
-
-  if (g_outdoorCameraDistance < g_cameraMinDistance) {
-    g_outdoorCameraDistance = g_cameraMinDistance;
-  }
-
-  if (g_outdoorCameraDistance > g_serviceOptionJitterScale) {
-    g_outdoorCameraDistance = g_serviceOptionJitterScale;
-  }
-
-  g_skinInfo.m_name = this->GetOptionString("SkinName", "<Basic Skin>");
-  this->monsterInfoEnabled = g_serviceOptions.Get(TT_ATTACK_SNAP_ON_OFF);
-  g_session.m_showBattleFieldIcon = this->GetOptionInteger("ShowBattleFieldIcon", 1) != 0;
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(ConfineCursor, "MouseExclusive");
-
-  const int resetPolicy = this->RenderSystemResetPolicy();
-  const int defaultBackend = this->DefaultRenderBackend();
-  g_renderSystemReset = this->GetOptionInteger("RenderSystemReset", 1);
-
-  if (resetPolicy != g_renderSystemReset) {
-    g_configuredRenderBackend = defaultBackend;
-    g_renderSystemReset = resetPolicy;
-    g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
-  } else {
-    g_configuredRenderBackend = this->GetOptionInteger("RENDERSYSTEM", defaultBackend);
-    g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
-  }
-  strncpy_s(g_configuredDeviceName, sizeof(g_configuredDeviceName), this->GetOptionString("DX9DEVICENAME", "").c_str(), _TRUNCATE);
-
-  g_configuredFullscreen = this->GetOptionInteger("ISFULLSCREENMODE", 0);
-  g_configuredScreenWidth = this->GetOptionInteger("WIDTH", 1024);
-  g_configuredScreenHeight = this->GetOptionInteger("HEIGHT", 768);
-  g_configuredOldWidth = this->GetOptionInteger("OLD_WIDTH", 0);
-  g_configuredOldHeight = this->GetOptionInteger("OLD_HEIGHT", 0);
-
-  if (static_cast<unsigned int>(g_configuredScreenHeight) < 664) {
-    g_configuredScreenWidth = 1024;
-    g_configuredScreenHeight = 768;
-  }
-
-  g_viewportWidth = g_configuredScreenWidth;
-  g_viewportHeight = g_configuredScreenHeight;
-  g_configuredBitsPerPixel = this->GetOptionInteger("BITPERPIXEL", 16);
-
-  OSVERSIONINFOA version = {};
-  version.dwOSVersionInfoSize = sizeof(version);
-  GetVersionExA(&version);
-
-  if (version.dwMajorVersion >= 6 && version.dwMinorVersion >= 2) {
-    g_configuredBitsPerPixel = 32;
-  }
-
-  g_configuredDeviceCount = this->GetOptionInteger("DEVICECNT", 0);
-  g_configuredModeCount = this->GetOptionInteger("MODECNT", 0);
-
-  g_effectDetailLevel = this->GetOptionInteger("SPRITEMODE", SPRITE_QUALITY_HIGH);
-  switch (g_effectDetailLevel) {
-  case SPRITE_QUALITY_LOW:
-    g_spriteHalfWidth = 1;
-    g_spriteHalfHeight = 1;
-    break;
-  case SPRITE_QUALITY_MEDIUM:
-    g_spriteHalfHeight = 1;
-    break;
-  default:
-    g_spriteHalfWidth = 0;
-    g_spriteHalfHeight = 0;
-    break;
-  }
-
-  g_textureDetailLevel = this->GetOptionInteger("TEXTUREMODE", TEXTURE_QUALITY_HIGH);
-  switch (g_textureDetailLevel) {
-  case TEXTURE_QUALITY_LOW:
-    g_textureReduction = 4;
-    break;
-  case TEXTURE_QUALITY_MEDIUM:
-    g_textureReduction = 2;
-    break;
-  default:
-    g_textureReduction = 1;
-    break;
-  }
-
-  this->m_lockItemDrop = this->GetOptionInteger("bLockItemDropFromItemWnd", 0) != 0;
-  this->m_skipPriceWarning = this->GetOptionInteger("bWarningPriceCheck", 0) == 0;
-  this->m_muteSellSound = this->GetOptionInteger("bSoundEffectInItemSellWnd", 0) == 0;
-  this->m_guildMemberListSort = this->GetOptionInteger("bGuildMemberListSort", 1) != 0;
-  this->m_blockPrivateTab = this->GetOptionInteger("bBlockPrivateTab", 0) != 0;
-  this->m_itemDefaultSort = this->GetOptionInteger("bItemDefaultSort", 0) != 0;
-  this->m_itemAscendingOrder = this->GetOptionInteger("bItemAscendingOrder", 0) != 0;
-  this->m_itemDescendingOrder = this->GetOptionInteger("bItemDescendingOrder", 0) != 0;
-  this->m_showMenuIcon = this->GetOptionInteger("bShowMenuIcon", 1) != 0;
-
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0xF3, LookupMessage(MSI_EMBLEM_FRAME));
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10B, "bExtendDamage");
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10C, "bShowMapName");
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10D, "bShowOnlyMineFootprint");
-
-  this->m_damageSkinIndex = this->GetOptionInteger("DamageSkin", 0);
-  this->m_damageSkinMode = this->GetOptionInteger("DamageDir", 0);
-  this->m_priorityClass = this->GetOptionInteger("PriorityClass", 32);
-
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10A, "bSummonTranslucent");
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x109, "bHidePlayer");
-  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10E, "bQuickSlot");
-}
 
 // OFFSET: 0x00E01770
 // FUNCTION: fn_23651

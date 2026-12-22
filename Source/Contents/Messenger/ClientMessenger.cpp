@@ -3943,12 +3943,6 @@ void CSession::AddPartyMember(MessengerMember& member) {
   }
 }
 
-// OFFSET: 0x00DD87C0
-// FUNCTION: fn_48665
-void CSession::ClearSellItems() {
-  this->m_sellItems.erase(this->m_sellItems.begin(), this->m_sellItems.end());
-}
-
 // OFFSET: 0x00DD87E0
 // FUNCTION: fn_23312
 void CSession::ClearFriends() {
@@ -4045,40 +4039,6 @@ MessengerMember CSession::PartyByName(const char* name) const {
   }
 
   return MessengerMember(0);
-}
-
-// OFFSET: 0x00DD8000
-// FUNCTION: fn_23301
-void CSession::SetPartyDead(std::uint32_t accountId, int dead) {
-  for (MessengerMember& member : this->m_partyMembers) {
-    if (member.accountId == accountId) {
-      member.dead = dead;
-      return;
-    }
-  }
-}
-
-// OFFSET: 0x00DD8030
-// FUNCTION: fn_23302
-void CSession::SetPartyJobLevel(std::uint32_t accountId, std::uint16_t job, std::uint16_t level) {
-  for (MessengerMember& member : this->m_partyMembers) {
-    if (member.accountId == accountId) {
-      member.job = job;
-      member.level = level;
-      return;
-    }
-  }
-}
-
-// OFFSET: 0x00DD8070
-// FUNCTION: fn_23303
-void CSession::SetPartyLeader(std::uint32_t accountId, int leader) {
-  for (MessengerMember& member : this->m_partyMembers) {
-    if (member.accountId == accountId) {
-      member.leader = leader;
-      return;
-    }
-  }
 }
 
 // OFFSET: 0x00CD3780
@@ -4476,12 +4436,6 @@ bool CGameMode::IsValidCell(int x, int y) {
   return this->CanFindPath(column, row, subColumn, subRow, x, y) && !this->IsRegisterCell(x, y);
 }
 
-// OFFSET: 0x00DD85A0
-// FUNCTION: fn_23308
-void ClearMemberFlags(std::uint32_t* flags) {
-  *flags &= ~0x40u;
-}
-
 // OFFSET: 0x00DD85B0
 // FUNCTION: fn_23309
 void CSession::ResetEquipment() {
@@ -4491,22 +4445,6 @@ void CSession::ResetEquipment() {
   this->RequestBasicInfoRefresh();
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->Clear();
   g_windowMgr.InvalidateFrames();
-}
-
-// OFFSET: 0x00DD8750
-// FUNCTION: fn_23311
-void CSession::ResetSlots() {
-  this->exchangeMoney = 0;
-  this->m_exchangeItems[0].quantity = 0;
-  this->m_exchangeItems[1].quantity = 0;
-  this->m_exchangeItems[2].quantity = 0;
-  this->m_exchangeItems[3].quantity = 0;
-  this->m_exchangeItems[4].quantity = 0;
-  this->m_exchangeItems[5].quantity = 0;
-  this->m_exchangeItems[6].quantity = 0;
-  this->m_exchangeItems[7].quantity = 0;
-  this->m_exchangeItems[8].quantity = 0;
-  this->m_exchangeItems[9].quantity = 0;
 }
 
 // OFFSET: 0x00DDF8B0
@@ -4585,72 +4523,6 @@ int CSession::GetNumShopItems() const {
 // FUNCTION: fn_23440
 int CSession::GetNumCartItems() const {
   return static_cast<int>(this->m_cartItems.size());
-}
-
-// OFFSET: 0x00DD8380
-// FUNCTION: fn_23305
-void CSession::ClearAllInventoryCategories() {
-  for (int index = 0; index < 11; ++index) {
-    this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
-  }
-}
-
-// OFFSET: 0x00DD8450
-// FUNCTION: fn_23306
-void CSession::KeepEquipment() {
-  for (auto entry = this->m_inventoryItems.begin(); entry != this->m_inventoryItems.end();) {
-    switch (entry->itemType) {
-    case TYPE_ARMOR:
-    case TYPE_WEAPON:
-    case TYPE_BOW:
-    case TYPE_BOTHHAND:
-    case TYPE_ARMORTM:
-    case TYPE_ARMORTB:
-    case TYPE_ARMORMB:
-    case TYPE_ARMORTMB:
-    case TYPE_GUN:
-      ++entry;
-      break;
-    default:
-      entry = this->m_inventoryItems.erase(entry);
-      break;
-    }
-  }
-
-  RefreshItemWindows(&g_windowMgr);
-}
-
-// OFFSET: 0x00DD8540
-// FUNCTION: fn_23307
-void CSession::ClearTradeItems() {
-  this->m_purchaseItems.erase(this->m_purchaseItems.begin(), this->m_purchaseItems.end());
-  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
-  this->m_shopItems.erase(this->m_shopItems.begin(), this->m_shopItems.end());
-}
-
-// OFFSET: 0x00DD8660
-// FUNCTION: fn_23310
-void CSession::RemoveEquipment() {
-  for (auto entry = this->m_inventoryItems.begin(); entry != this->m_inventoryItems.end();) {
-    switch (entry->itemType) {
-    case TYPE_ARMOR:
-    case TYPE_WEAPON:
-    case TYPE_BOW:
-    case TYPE_BOTHHAND:
-    case TYPE_ARMORTM:
-    case TYPE_ARMORTB:
-    case TYPE_ARMORMB:
-    case TYPE_ARMORTMB:
-    case TYPE_GUN:
-      entry = this->m_inventoryItems.erase(entry);
-      break;
-    default:
-      ++entry;
-      break;
-    }
-  }
-
-  RefreshItemWindows(&g_windowMgr);
 }
 
 

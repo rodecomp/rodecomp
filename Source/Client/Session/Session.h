@@ -1173,14 +1173,14 @@ public:
   bool IsSpecialMonsterJob(int job) const;
   bool IsRestrictedCharacterSlot(int value) const;
   bool ResetCharacterSlotState();
-  __declspec(noinline) bool IsSecondJob(int job);
+  bool IsSecondJob(int job);
   void UpdateBodyStyle(int job, int style, int renderJob);
   std::string GetBodyJobName(int job);
   char* ConvertTooltipText(const char* source, char* output) const;
   void SetCompressedEmblemImage(const void* data, std::size_t size, std::uint32_t guildId, int version);
   int MercSkillLevel(int skillId) const;
   __declspec(noinline) int HomunSkillLevel(int skillId) const;
-  __declspec(noinline) int UseLevel(int id) const;
+  int UseLevel(int id) const;
   int SkillLevel(int id) const;
   CGameActor* FindGameActor(std::uint32_t aid) const;
   int GetPetTargetAid() const;

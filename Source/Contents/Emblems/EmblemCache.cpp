@@ -64,17 +64,3 @@ void __stdcall CGuildMgr::ReceiveEmblem(std::uint16_t state, std::uint32_t guild
 void CGuildMgr::UpdateEmblemRequests() {
   this->m_reqBundle->Update();
 }
-
-// OFFSET: 0x0065EE50
-// FUNCTION: fn_05180
-void CGuildMgr::RefreshEmblem(std::uint32_t guild) {
-  if (g_modeMgr.GetGameMode()) {
-    g_modeMgr.GetGameMode()->RefreshNotificationWindows(guild);
-  }
-
-  UIWindow* window = g_windowMgr.LookupWindow(WID_GUILDINFOMANAGEWND);
-
-  if (window) {
-    window->Invalidate();
-  }
-}

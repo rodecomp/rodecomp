@@ -1,4 +1,5 @@
 #include "Render/DX7/RenderSystemDX7.h"
+#include "Contents/Effects/Core/EffectLists.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/CGameMode.h"
@@ -18,6 +19,17 @@
 #include <algorithm>
 #include <bit>
 #include <cstdint>
+
+// OFFSET: 0x0055A360
+// FUNCTION: fn_02079
+void CRenderer::ClearFrame() {
+  g_effectMgr->ClearRetired();
+  this->ClearQueues();
+  this->commands.Rewind();
+  this->primitives.Rewind();
+  this->lightmapped.Rewind();
+  this->vertices.Rewind();
+}
 
 // OFFSET: 0x0055EC10
 // FUNCTION: fn_02114

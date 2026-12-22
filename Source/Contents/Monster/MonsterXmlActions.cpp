@@ -25,16 +25,6 @@ bool IsMonsterJob(int job) {
   return std::find(g_monsterJobs.begin(), g_monsterJobs.end(), job) != g_monsterJobs.end();
 }
 
-// OFFSET: 0x00DFA390
-// FUNCTION: fn_23572
-__declspec(noinline) int CSession::IsAdminSubMode(int subMode) {
-  if (IsAdminAccount(this->m_aid) && subMode == ADMIN_SUBMODE_PRIVILEGED) {
-    return 1;
-  }
-
-  return 0;
-}
-
 // OFFSET: 0x00E09B50
 // FUNCTION: fn_23789
 void CSession::GetMonsterSkillInfo(const char* monster, int skill, int* action, int* loopType) {

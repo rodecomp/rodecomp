@@ -154,7 +154,7 @@ public:
   std::vector<unsigned char> BuildMetadata();
   std::uint32_t ParseMetadata(const std::vector<unsigned char>& data);
   float AnimationScale() const;
-  __declspec(noinline) float DelayScale() const;
+  float DelayScale() const;
   bool SetState(int state);
   void UpdateDuration();
   bool WriteFinalSection();

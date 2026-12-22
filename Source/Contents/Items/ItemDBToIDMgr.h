@@ -8,7 +8,7 @@
 
 class CItemDBToIDMgr : public Singleton<CItemDBToIDMgr> {
 public:
-  __declspec(noinline) CItemDBToIDMgr();
+  CItemDBToIDMgr();
   virtual ~CItemDBToIDMgr();
 
   static CItemDBToIDMgr* GetInstance();

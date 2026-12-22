@@ -44,13 +44,3 @@ int CItemDBToIDMgr::GetItemID(std::string itemDBName) {
 
   return static_cast<int>(lua_tonumber(state, -1));
 }
-
-// OFFSET: 0x00E5CE60
-// FUNCTION: fn_24373
-CItemDBToIDMgr* CItemDBToIDMgr::GetInstance() {
-  if (!g_itemDbToIdMgr) {
-    g_itemDbToIdMgr = new (std::nothrow) CItemDBToIDMgr;
-  }
-
-  return g_itemDbToIdMgr;
-}

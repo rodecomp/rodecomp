@@ -1,4 +1,19 @@
 #include "Client/Session/Session.h"
+#include "Contents/Items/ItemType.h"
+#include "Resource/ResourcePreload.h"
+#include "Contents/Skin/SkinMgr.h"
+#include "UI/Events/UIRoulletteWnd.h"
+#include "Render/Textures/TextureCache.h"
+#include "UI/GameSettings/GameSettingsUI.h"
+#include "Render/DX7/RenderSystemDX7.h"
+#include "Contents/Quest/RenewQuestMgr.h"
+#include "File/ResourcePath.h"
+#include "Contents/Navigation/NavigationManager.h"
+#include "Render/DeviceContext/DCSurface.h"
+#include "Contents/Emblems/GuildEmblemReqBundle.h"
+#include "Contents/Configuration/GameSettingsMgr.h"
+#include "Contents/Camera/Camera.h"
+#include "Client/Input/Language.h"
 #include "Client/Session/MemorialDungeonState.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/GameSettings/TalkType.h"
@@ -133,6 +148,223 @@ public:
   /* 0000 */ std::vector<std::string> tokens;
 };
 
+// OFFSET: 0x00DD8000
+// FUNCTION: fn_23301
+void CSession::SetPartyDead(std::uint32_t accountId, int dead) {
+  for (MessengerMember& member : this->m_partyMembers) {
+    if (member.accountId == accountId) {
+      member.dead = dead;
+      return;
+    }
+  }
+}
+
+// OFFSET: 0x00DD8030
+// FUNCTION: fn_23302
+void CSession::SetPartyJobLevel(std::uint32_t accountId, std::uint16_t job, std::uint16_t level) {
+  for (MessengerMember& member : this->m_partyMembers) {
+    if (member.accountId == accountId) {
+      member.job = job;
+      member.level = level;
+      return;
+    }
+  }
+}
+
+// OFFSET: 0x00DD8070
+// FUNCTION: fn_23303
+void CSession::SetPartyLeader(std::uint32_t accountId, int leader) {
+  for (MessengerMember& member : this->m_partyMembers) {
+    if (member.accountId == accountId) {
+      member.leader = leader;
+      return;
+    }
+  }
+}
+
+// OFFSET: 0x00DD8380
+// FUNCTION: fn_23305
+void CSession::ClearAllInventoryCategories() {
+  for (int index = 0; index < 11; ++index) {
+    this->inventoryCategories[index].erase(this->inventoryCategories[index].begin(), this->inventoryCategories[index].end());
+  }
+}
+
+// OFFSET: 0x00DD8450
+// FUNCTION: fn_23306
+void CSession::KeepEquipment() {
+  for (auto entry = this->m_inventoryItems.begin(); entry != this->m_inventoryItems.end();) {
+    switch (entry->itemType) {
+    case TYPE_ARMOR:
+    case TYPE_WEAPON:
+    case TYPE_BOW:
+    case TYPE_BOTHHAND:
+    case TYPE_ARMORTM:
+    case TYPE_ARMORTB:
+    case TYPE_ARMORMB:
+    case TYPE_ARMORTMB:
+    case TYPE_GUN:
+      ++entry;
+      break;
+    default:
+      entry = this->m_inventoryItems.erase(entry);
+      break;
+    }
+  }
+
+  RefreshItemWindows(&g_windowMgr);
+}
+
+// OFFSET: 0x00DD8540
+// FUNCTION: fn_23307
+void CSession::ClearTradeItems() {
+  this->m_purchaseItems.erase(this->m_purchaseItems.begin(), this->m_purchaseItems.end());
+  this->m_storageItems.erase(this->m_storageItems.begin(), this->m_storageItems.end());
+  this->m_shopItems.erase(this->m_shopItems.begin(), this->m_shopItems.end());
+}
+
+// OFFSET: 0x00DD85A0
+// FUNCTION: fn_23308
+void ClearMemberFlags(std::uint32_t* flags) {
+  *flags &= ~0x40u;
+}
+
+// OFFSET: 0x00DD8660
+// FUNCTION: fn_23310
+void CSession::RemoveEquipment() {
+  for (auto entry = this->m_inventoryItems.begin(); entry != this->m_inventoryItems.end();) {
+    switch (entry->itemType) {
+    case TYPE_ARMOR:
+    case TYPE_WEAPON:
+    case TYPE_BOW:
+    case TYPE_BOTHHAND:
+    case TYPE_ARMORTM:
+    case TYPE_ARMORTB:
+    case TYPE_ARMORMB:
+    case TYPE_ARMORTMB:
+    case TYPE_GUN:
+      entry = this->m_inventoryItems.erase(entry);
+      break;
+    default:
+      ++entry;
+      break;
+    }
+  }
+
+  RefreshItemWindows(&g_windowMgr);
+}
+
+// OFFSET: 0x00DD8750
+// FUNCTION: fn_23311
+void CSession::ResetSlots() {
+  this->exchangeMoney = 0;
+  this->m_exchangeItems[0].quantity = 0;
+  this->m_exchangeItems[1].quantity = 0;
+  this->m_exchangeItems[2].quantity = 0;
+  this->m_exchangeItems[3].quantity = 0;
+  this->m_exchangeItems[4].quantity = 0;
+  this->m_exchangeItems[5].quantity = 0;
+  this->m_exchangeItems[6].quantity = 0;
+  this->m_exchangeItems[7].quantity = 0;
+  this->m_exchangeItems[8].quantity = 0;
+  this->m_exchangeItems[9].quantity = 0;
+}
+
+// OFFSET: 0x00DD87C0
+// FUNCTION: fn_48665
+void CSession::ClearSellItems() {
+  this->m_sellItems.erase(this->m_sellItems.begin(), this->m_sellItems.end());
+}
+
+// OFFSET: 0x00DDD190
+// FUNCTION: fn_23381
+std::string CSession::GetBodyImfName(int job, int sex, int head, int costumeJob) {
+  return g_equipmentResourceMgr->GetBodyImfName(job, sex, head, costumeJob);
+}
+
+// OFFSET: 0x00DDD280
+// FUNCTION: fn_23382
+void CSession::IconPath(const char* id, char* output, int identified) {
+  const ITEM_DESC& value = FindItemDescription(std::atoi(id));
+  const char* resource = identified != 0 ? value.identifiedResource : value.unidentifiedResource;
+  std::sprintf(output, "유저인터페이스\\item\\%s.bmp", resource);
+}
+
+// OFFSET: 0x00DDD4E0
+// FUNCTION: fn_23386
+ITEM_INFO CSession::LookupClientItem(int id, unsigned char requireIdentified) const {
+  const std::list<ITEM_INFO>& values = this->m_inventoryItems;
+  if (values.empty()) {
+    return ITEM_INFO(0);
+  }
+
+  for (auto it = values.begin(); it != values.end(); ++it) {
+    if (std::atoi(it->itemId.c_str()) == id && (!requireIdentified || it->identified != 0)) {
+      return *it;
+    }
+  }
+
+  return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDD5A0
+// FUNCTION: fn_23387
+ITEM_INFO CSession::LookupClientItemByIdentity(std::uint32_t id) const {
+  const std::list<ITEM_INFO>& values = this->m_inventoryItems;
+  if (values.empty()) {
+    return ITEM_INFO(0);
+  }
+
+  auto it = values.begin();
+  for (; it != values.end(); ++it) {
+    if (it->itemIndex == id) {
+      break;
+    }
+  }
+
+  return it != values.end() ? *it : ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDE340
+// FUNCTION: fn_23394
+std::string CSession::GetBodyActionResourceName(int job, int sex, int costumeJob, int costume) {
+  return g_equipmentResourceMgr->GetBodyResourceName(0, job, sex, costumeJob, costume);
+}
+
+// OFFSET: 0x00DE0E40
+// FUNCTION: fn_23474
+int CSession::UseLevel(int id) const {
+  const auto key = static_cast<std::uint32_t>(id);
+
+  if (key - 1u <= 0x1F3D) {
+    return this->m_skillBundle.skillValues[key];
+  }
+
+  if (id > 10000) {
+    return this->extendedSkillLevels[key - 10000u];
+  }
+
+  if (this->IsHomunculusSkill(key)) {
+    const int index = id - 8000;
+
+    if (index > -1) {
+      return this->m_homunSkillLevels[index];
+    }
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00DFA390
+// FUNCTION: fn_23572
+int CSession::IsAdminSubMode(int subMode) {
+  if (IsAdminAccount(this->m_aid) && subMode == ADMIN_SUBMODE_PRIVILEGED) {
+    return 1;
+  }
+
+  return 0;
+}
+
 // OFFSET: 0x00DFCD80
 // FUNCTION: fn_23601
 int CTokenizer::TokenCount() const {
@@ -159,6 +391,177 @@ int CSession::MercSkillLevel(int skillId) const {
   return 0;
 }
 
+// OFFSET: 0x00DFE4E0
+// FUNCTION: fn_23604
+void CSession::LoadOptionInfo() {
+  g_session.m_hotkeyScript->Call("SetCmdOnOffList", "");
+  ResourceExists("OptionInfo.lua", 1);
+  g_textureFiltering = this->GetOptionInteger("Trilinear", 0);
+
+  const int effectVolume = this->GetOptionInteger("Effect_Volume", 100);
+  CSoundMgr* soundMgr = g_soundMgr;
+  soundMgr->SetVolume(this->GetOptionInteger("Bgm_Volume", 100));
+  soundMgr = g_soundMgr;
+  soundMgr->SetTargetVolume(soundMgr->Volume());
+  g_soundMgr->SetSampleVolume(effectVolume);
+  g_soundMgr->Set3DVolume(effectVolume);
+
+  this->m_autoOpenWhisperWindow = this->GetOptionInteger("AutoOpen1to1Window", 1);
+  this->m_autoOpenFriendWhisperWindow = this->GetOptionInteger("AutoOpen1to1Window_Friend", 1);
+  this->m_whisperOpenSound = this->GetOptionInteger("PlaySound_Open1to1Window", 1);
+  this->m_simplifiedSkillList = this->GetOptionInteger("Simplicity_SkillList", 0);
+  this->m_showSkillDescription = this->GetOptionInteger("Show_SkillDescript", 0);
+  g_windowMgr.chatModeChanged = this->GetOptionInteger("ChangeChatMode", 1) != 0;
+  this->m_lockMouse = this->GetOptionInteger("LockMouse", 0) != 0;
+  this->m_channelCopId = this->GetOptionInteger("ChannelCopID", CHANNEL_COP_GRAVITY);
+
+  g_outdoorCameraPitch = this->GetOptionFloat("Outdoor_ViewLatitude", -45.0f);
+  g_outdoorCameraDistance = this->GetOptionFloat("Outdoor_ViewDistance", 300.0f);
+  g_indoorCameraPitch = this->GetOptionFloat("Indoor_ViewLatitude", -45.0f);
+  g_indoorCameraDistance = this->GetOptionFloat("Indoor_ViewDistance", 300.0f);
+  const float maxIndoorDistance = g_cameraBaseDistance;
+
+  if (g_indoorCameraPitch < -55.0f) {
+    g_indoorCameraPitch = -55.0f;
+  } else if (g_indoorCameraPitch > -35.0f) {
+    g_indoorCameraPitch = -35.0f;
+  }
+
+  if (g_indoorCameraDistance < g_cameraMinDistance) {
+    g_indoorCameraDistance = g_cameraMinDistance;
+  }
+
+  if (g_indoorCameraDistance > maxIndoorDistance) {
+    g_indoorCameraDistance = maxIndoorDistance;
+  }
+
+  Singleton<CGameSettingsMgr>::GetInstance();
+  ::SetOption(LookupMessage(MSI_EXPAND_SIGHT), this->GetOptionInteger(LookupMessage(MSI_EXPAND_SIGHT), 0) != 0);
+  g_serviceOptionJitterScale = g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF) ? 480.0f : 400.0f;
+
+  if (g_outdoorCameraPitch < -65.0f) {
+    g_outdoorCameraPitch = -65.0f;
+  } else if (g_outdoorCameraPitch > -25.0f) {
+    g_outdoorCameraPitch = -25.0f;
+  }
+
+  if (g_outdoorCameraDistance < g_cameraMinDistance) {
+    g_outdoorCameraDistance = g_cameraMinDistance;
+  }
+
+  if (g_outdoorCameraDistance > g_serviceOptionJitterScale) {
+    g_outdoorCameraDistance = g_serviceOptionJitterScale;
+  }
+
+  g_skinInfo.m_name = this->GetOptionString("SkinName", "<Basic Skin>");
+  this->monsterInfoEnabled = g_serviceOptions.Get(TT_ATTACK_SNAP_ON_OFF);
+  g_session.m_showBattleFieldIcon = this->GetOptionInteger("ShowBattleFieldIcon", 1) != 0;
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(ConfineCursor, "MouseExclusive");
+
+  const int resetPolicy = this->RenderSystemResetPolicy();
+  const int defaultBackend = this->DefaultRenderBackend();
+  g_renderSystemReset = this->GetOptionInteger("RenderSystemReset", 1);
+
+  if (resetPolicy != g_renderSystemReset) {
+    g_configuredRenderBackend = defaultBackend;
+    g_renderSystemReset = resetPolicy;
+    g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
+  } else {
+    g_configuredRenderBackend = this->GetOptionInteger("RENDERSYSTEM", defaultBackend);
+    g_configuredDeviceGuid = this->GetOptionGuid("DX9DEVICEID", g_defaultDrawGuidDX7);
+  }
+  strncpy_s(g_configuredDeviceName, sizeof(g_configuredDeviceName), this->GetOptionString("DX9DEVICENAME", "").c_str(), _TRUNCATE);
+
+  g_configuredFullscreen = this->GetOptionInteger("ISFULLSCREENMODE", 0);
+  g_configuredScreenWidth = this->GetOptionInteger("WIDTH", 1024);
+  g_configuredScreenHeight = this->GetOptionInteger("HEIGHT", 768);
+  g_configuredOldWidth = this->GetOptionInteger("OLD_WIDTH", 0);
+  g_configuredOldHeight = this->GetOptionInteger("OLD_HEIGHT", 0);
+
+  if (static_cast<unsigned int>(g_configuredScreenHeight) < 664) {
+    g_configuredScreenWidth = 1024;
+    g_configuredScreenHeight = 768;
+  }
+
+  g_viewportWidth = g_configuredScreenWidth;
+  g_viewportHeight = g_configuredScreenHeight;
+  g_configuredBitsPerPixel = this->GetOptionInteger("BITPERPIXEL", 16);
+
+  OSVERSIONINFOA version = {};
+  version.dwOSVersionInfoSize = sizeof(version);
+  GetVersionExA(&version);
+
+  if (version.dwMajorVersion >= 6 && version.dwMinorVersion >= 2) {
+    g_configuredBitsPerPixel = 32;
+  }
+
+  g_configuredDeviceCount = this->GetOptionInteger("DEVICECNT", 0);
+  g_configuredModeCount = this->GetOptionInteger("MODECNT", 0);
+
+  g_effectDetailLevel = this->GetOptionInteger("SPRITEMODE", SPRITE_QUALITY_HIGH);
+  switch (g_effectDetailLevel) {
+  case SPRITE_QUALITY_LOW:
+    g_spriteHalfWidth = 1;
+    g_spriteHalfHeight = 1;
+    break;
+  case SPRITE_QUALITY_MEDIUM:
+    g_spriteHalfHeight = 1;
+    break;
+  default:
+    g_spriteHalfWidth = 0;
+    g_spriteHalfHeight = 0;
+    break;
+  }
+
+  g_textureDetailLevel = this->GetOptionInteger("TEXTUREMODE", TEXTURE_QUALITY_HIGH);
+  switch (g_textureDetailLevel) {
+  case TEXTURE_QUALITY_LOW:
+    g_textureReduction = 4;
+    break;
+  case TEXTURE_QUALITY_MEDIUM:
+    g_textureReduction = 2;
+    break;
+  default:
+    g_textureReduction = 1;
+    break;
+  }
+
+  this->m_lockItemDrop = this->GetOptionInteger("bLockItemDropFromItemWnd", 0) != 0;
+  this->m_skipPriceWarning = this->GetOptionInteger("bWarningPriceCheck", 0) == 0;
+  this->m_muteSellSound = this->GetOptionInteger("bSoundEffectInItemSellWnd", 0) == 0;
+  this->m_guildMemberListSort = this->GetOptionInteger("bGuildMemberListSort", 1) != 0;
+  this->m_blockPrivateTab = this->GetOptionInteger("bBlockPrivateTab", 0) != 0;
+  this->m_itemDefaultSort = this->GetOptionInteger("bItemDefaultSort", 0) != 0;
+  this->m_itemAscendingOrder = this->GetOptionInteger("bItemAscendingOrder", 0) != 0;
+  this->m_itemDescendingOrder = this->GetOptionInteger("bItemDescendingOrder", 0) != 0;
+  this->m_showMenuIcon = this->GetOptionInteger("bShowMenuIcon", 1) != 0;
+
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0xF3, LookupMessage(MSI_EMBLEM_FRAME));
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10B, "bExtendDamage");
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10C, "bShowMapName");
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10D, "bShowOnlyMineFootprint");
+
+  this->m_damageSkinIndex = this->GetOptionInteger("DamageSkin", 0);
+  this->m_damageSkinMode = this->GetOptionInteger("DamageDir", 0);
+  this->m_priorityClass = this->GetOptionInteger("PriorityClass", 32);
+
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10A, "bSummonTranslucent");
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x109, "bHidePlayer");
+  Singleton<CGameSettingsMgr>::GetInstance()->ApplyScriptOption(0x10E, "bQuickSlot");
+}
+
+// OFFSET: 0x00E0A3A0
+// FUNCTION: fn_23795
+std::string CSession::GetBodyJobName(int job) {
+  return this->m_bodyJobNames[job];
+}
+
+// OFFSET: 0x00E0A430
+// FUNCTION: fn_23796
+std::string CSession::GetSexName(int sex) {
+  return this->m_sexNames[sex];
+}
+
 // OFFSET: 0x00E13B00
 // FUNCTION: fn_23826
 int CSession::GetCurrentSex() {
@@ -183,6 +586,66 @@ void CSession::ClearItemSelection() {
       it->selected = 0;
     }
   }
+}
+
+// OFFSET: 0x00E2F9F0
+// FUNCTION: fn_24162
+int CSession::GetMaxBaseLevel(int job) const {
+  if (g_session.IsTreeGroupThree(job) == true) {
+    return g_session.m_maxBaseLevel4th;
+  }
+  if (g_session.IsTreeGroupTwo(job)) {
+    return g_session.m_maxLevel;
+  }
+  if (g_session.IsSuperNovice2Job(job)) {
+    return g_session.m_maxBaseLevelExtend2;
+  }
+  if (g_session.IsExpandedJob(job)) {
+    return g_session.m_maxBaseLevelUpperJob;
+  }
+  return g_session.IsDoramJob(job) == true ? g_session.m_maxBaseLevelDoram
+                                           : g_session.m_maxBaseLevel;
+}
+
+// OFFSET: 0x00E2FA80
+// FUNCTION: fn_24163
+int CSession::GetMaxJobLevel(int job) const {
+  if (g_session.IsSuperNoviceJob(job)) {
+    return g_session.m_maxJobLevelSuperNovice;
+  }
+  if ((job >= JT_KNIGHT_H && job < JT_NOVICE_B) || job == JT_GUNSLINGER || job == JT_NINJA || job == JT_GUNSLINGER_B || job == JT_NINJA_B ||
+      job == JT_DRUID || job == JT_DRUID_B) {
+    return g_session.m_maxJobLevel2nd;
+  }
+  if (job == JT_NOVICE || job == JT_NOVICE_B || job == JT_NOVICE_H) {
+    return g_session.m_maxJobLevelNovice;
+  }
+  if (g_session.IsTreeGroupThree(job) == true) {
+    return g_session.m_maxJobLevel4th;
+  }
+  if (g_session.IsTreeGroupTwo(job)) {
+    return g_session.m_maxJobLevel3rd;
+  }
+  if (!g_session.IsExpandedJob(job)) {
+    if (g_session.IsDoramJob(job) == true) {
+      return g_session.m_maxJobLevelDoram;
+    }
+    if (!g_session.IsSuperNovice2Job(job)) {
+      return g_session.m_maxJobLevelBase;
+    }
+  }
+  return g_session.m_maxJobLevelUpperJob;
+}
+
+// OFFSET: 0x00E30A50
+// FUNCTION: fn_24169
+int CSession::DefaultRenderBackend() {
+  const int value = this->m_hotkeyScript->GlobalInteger("RenderSystemDefault");
+  int result = 0;
+  if (value > 0) {
+    result = value;
+  }
+  return result;
 }
 
 // OFFSET: 0x00E3CFF0
@@ -263,6 +726,28 @@ bool CSession::IsSpecialMonsterJob(int job) const {
   default:
     return false;
   }
+}
+
+// OFFSET: 0x00E3D290
+// FUNCTION: fn_24184
+unsigned char CSession::IsAllyActor(std::uint32_t aid, int job) {
+  CGameActor* actor = this->FindGameActor(aid);
+  if (actor) {
+    switch (actor->objectType) {
+    case NPC_TYPE:
+    case NPC_EVT_TYPE:
+    case NPC_DISGUISED_TYPE:
+      return 1;
+    }
+  }
+
+  return this->IsNpcJob(job);
+}
+
+// OFFSET: 0x00E3D300
+// FUNCTION: fn_24186
+bool CSession::IsSecondJob(int job) {
+  return job >= JT_RUNE_KNIGHT_2ND && job < JT_SECOND_JOB_END;
 }
 
 // OFFSET: 0x00E3D320

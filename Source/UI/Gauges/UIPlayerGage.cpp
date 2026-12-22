@@ -77,6 +77,14 @@ void UIPlayerGage::SetFourthValues(std::function<std::int64_t()> current, std::f
   this->m_fourthMaximum = maximum;
 }
 
+// OFFSET: 0x0089BCC0
+// FUNCTION: fn_11577
+void UIPcGage::SetValues(int current, int maximum) {
+  this->current = current;
+  this->maximum = maximum;
+  this->Invalidate();
+}
+
 // OFFSET: 0x0089BCF0
 // FUNCTION: fn_11578
 void UIPlayerGage::SetFirstValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum) {
@@ -212,4 +220,10 @@ void UIPlayerGage::Paint() {
       }
       return;
   }
+}
+
+// OFFSET: 0x0089CFD0
+// FUNCTION: fn_11596
+void UIGage::SetColor(std::uint32_t color) {
+  this->colors[1] = color;
 }

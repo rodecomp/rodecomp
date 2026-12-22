@@ -1349,6 +1349,13 @@ int CGameMode::TerrainWidth() const {
   return this->scene->terrain->width;
 }
 
+// OFFSET: 0x00CD5510
+// FUNCTION: fn_21282
+void CGameMode::PlayerCell(int* column, int* row) const {
+  const auto* player = static_cast<const CRenderObject*>(this->scene->player);
+  this->WorldCell(player->placement.position.x, player->placement.position.z, *column, *row);
+}
+
 // OFFSET: 0x00CD5550
 // FUNCTION: fn_21283
 std::string CGameMode::LocationText() {

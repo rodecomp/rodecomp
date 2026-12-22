@@ -1030,6 +1030,16 @@ std::pair<bool, std::string> InitializeManagers() {
   return std::pair<bool, std::string>(true, std::string(GoodResultName()().Text()));
 }
 
+// OFFSET: 0x00E5CE60
+// FUNCTION: fn_24373
+CItemDBToIDMgr* CItemDBToIDMgr::GetInstance() {
+  if (!g_itemDbToIdMgr) {
+    g_itemDbToIdMgr = new (std::nothrow) CItemDBToIDMgr;
+  }
+
+  return g_itemDbToIdMgr;
+}
+
 // OFFSET: 0x00E5D390
 // FUNCTION: fn_24380
 // VIRTUALIZED: emulated 0x027E280E

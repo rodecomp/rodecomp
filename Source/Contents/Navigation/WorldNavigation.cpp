@@ -20,13 +20,6 @@ bool CNavigationManager::PlayerCell(int* column, int* row) {
   return true;
 }
 
-// OFFSET: 0x00CD5510
-// FUNCTION: fn_21282
-__declspec(noinline) void CGameMode::PlayerCell(int* column, int* row) const {
-  const auto* player = static_cast<const CRenderObject*>(this->scene->player);
-  this->WorldCell(player->placement.position.x, player->placement.position.z, *column, *row);
-}
-
 // OFFSET: 0x00CCFBD0
 // FUNCTION: fn_51199
 bool CGameMode::FindWalkPath(int startX, int startY, int fractionX, int fractionY, int destX, int destY, MovementRouteInterpolation* route) {

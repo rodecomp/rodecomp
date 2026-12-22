@@ -1,4 +1,7 @@
 #include "Contents/Effects/Core/EffectLists.h"
+#include "Contents/Actors/Skill.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/World/World.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Particles/CharacterParticleBundle.h"
@@ -5659,4 +5662,22 @@ void EffectLists::LoadMapEffectScript(bool reload) {
     ReadEffectScriptV2(name);
     break;
   }
+}
+
+// OFFSET: 0x00B3C350
+// FUNCTION: fn_18807
+CRenderObject* FindRenderObject(std::uint32_t aid) {
+  CWorld* scene = g_modeMgr.GetGameMode()->scene;
+
+  if (g_session.m_aid == aid) {
+    return static_cast<CRenderObject*>(scene->player);
+  }
+
+  CRenderObject* actor = scene->GetGameActorByAID(aid);
+
+  if (!actor) {
+    actor = scene->GetSkillByAID(aid);
+  }
+
+  return actor;
 }

@@ -1,4 +1,7 @@
 #include "Client/Mode/ModeMessage.h"
+#include "Contents/Events/ShowRankingScheduler.h"
+#include "Contents/Guild/GuildInfo.h"
+#include "Contents/Schedule/TimeScheduler.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/CombatTypes.h"
 #include "Contents/Effects/Core/EffectTypes.h"
@@ -299,6 +302,27 @@ void CSession::SetJob(int job) {
 
   this->InvalidateWindowFrames();
   this->RefreshSkillTree();
+}
+
+// OFFSET: 0x00E493E0
+// FUNCTION: fn_24235
+void CSession::SetShowRankingSchedule(bool show, const void* data) {
+  CSchedule* existing = g_timeScheduler->FindSchedule(this->m_showRankingSchedule);
+  if (show == true) {
+    if (existing == nullptr) {
+      std::uint64_t now = _Xtime_get_ticks();
+      CShowRankingScheduler* ranking = new CShowRankingScheduler(now, 1000, SCHEDULE_FIXED_INTERVAL);
+      if (ranking != nullptr) {
+        ranking->delay = 3000;
+        ranking->SetData(data);
+        ranking->Process(now);
+        this->m_showRankingSchedule = ranking->serial;
+        g_timeScheduler->AddSchedule(ranking);
+      }
+    }
+  } else if (existing != nullptr) {
+    existing->active = false;
+  }
 }
 
 // OFFSET: 0x00E497F0
@@ -1392,4 +1416,16 @@ void CSession::InitSkillEffectIds() {
   this->skillFollowEffects[key] = 2325;
   key = 8044;
   this->skillFollowEffects[key] = 2342;
+}
+
+// OFFSET: 0x00E49F40
+// FUNCTION: fn_24247
+void CSession::SetMerchantMyShopItems(int count, const short* ids) {
+  this->ClearMerchantMyShopItems();
+  for (int i = 0; i < count; ++i) {
+    const ITEM_INFO item = g_session.LookupClientItemByIdentity(ids[i]);
+    if (item.itemIndex > 0) {
+      this->m_merchantMyShopItems.push_back(item);
+    }
+  }
 }

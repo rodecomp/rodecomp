@@ -12,7 +12,7 @@ public:
   UIGage();
   ~UIGage() override;
   bool CanHitTest() override;
-  __declspec(noinline) void SetColor(std::uint32_t color);
+  void SetColor(std::uint32_t color);
 
   /* 007C */ std::uint32_t colors[8];
 };
@@ -22,7 +22,7 @@ public:
   UIPcGage();
   ~UIPcGage() override;
   void Paint() override;
-  __declspec(noinline) void SetValues(int current, int maximum);
+  void SetValues(int current, int maximum);
   void SetLimits(int first, int second);
 
   /* 009C */ int displayMode;

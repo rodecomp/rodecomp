@@ -1,5 +1,6 @@
 #include "Utility/Math/ClientAngles.h"
 #include "Contents/Actors/Npc.h"
+#include "Contents/Movement/TerrainPathSearch.h"
 #include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Render/Projection/RenderProjection.h"
@@ -10,6 +11,7 @@
 #include "Contents/CombatTypes.h"
 #include "Contents/Skills/SkillId.h"
 #include "Network/Packets/NoticeEnums.h"
+#include "Contents/Actors/GrannyCorpse.h"
 #include "Contents/Actors/GrannyGameActor.h"
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/Actors/ActorPickNode.h"
@@ -109,34 +111,6 @@ struct CharacterRenderDrawItem {
 // GLOBAL: gl_24798
 int g_multiHitInterval = 200;
 
-class CGrannyCorpse3d : public CGameObject {
-public:
-  explicit CGrannyCorpse3d(const char* name);
-  ~CGrannyCorpse3d() override;
-  bool OnProcess() override;
-  void Render(int argument) override;
-  bool UpdateAnimation();
-  void Load();
-  void Unload();
-
-  /* 0010 */ vector3d position;
-  /* 001C */ C3dGrannyModelRes* model;
-  /* 0020 */ granny_model_instance* instance;
-  /* 0024 */ granny_control* control;
-  /* 0028 */ RenderCommand* commands[30];
-  /* 00A0 */ RenderVertex* vertices[30];
-  /* 0118 */ granny_system_clock clock;
-  /* 0128 */ granny_system_clock startClock;
-  /* 0138 */ float animationTime;
-  /* 013C */ unsigned char padding_013C[4];
-  /* 0140 */ int tick;
-  /* 0144 */ float angle;
-  /* 0148 */ unsigned char alpha;
-  /* 0149 */ unsigned char padding_0149[3];
-  /* 014C */ unsigned brightness;
-  /* 0150 */ char name[0x108];
-};
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(C3dGrannyGameActor, model) == 0x414);
 static_assert(offsetof(C3dGrannyGameActor, motionProgress) == 0x52C);
@@ -159,6 +133,57 @@ static_assert(offsetof(CGrannyCorpse3d, alpha) == 0x148);
 static_assert(offsetof(CGrannyCorpse3d, startClock) == 0x128);
 static_assert(sizeof(CGrannyCorpse3d) == 0x258);
 #endif
+
+// OFFSET: 0x00CAB610
+// FUNCTION: fn_21028
+bool CGameActor::FindRoute(int startX, int startY, int fractionX, int fractionY, int destX, int destY, int speed) {
+  float scaledSpeed = 0.0f;
+  MovementRouteInterpolation& route = this->route;
+  bool found;
+  if (g_replayAnimationScaling != 0) {
+    scaledSpeed = Replay::Instance().DelayScale() * static_cast<float>(speed);
+    found = g_pathFinder.FindPath(this->routeStartTick, startX, startY, fractionX, fractionY, destX, destY, static_cast<int>(scaledSpeed), route, this->objectType);
+  } else {
+    found = g_pathFinder.FindPath(this->routeStartTick, startX, startY, fractionX, fractionY, destX, destY, speed, route, this->objectType);
+  }
+
+  if (found) {
+    std::uint32_t endTick;
+    route.EndTick(&endTick);
+    const std::uint32_t now = g_session.GetServerTime();
+    if (endTick <= now) {
+      const int retrySpeed = g_replayAnimationScaling != 0 ? static_cast<int>(scaledSpeed) * 10 / 13 : speed * 10 / 13;
+      this->routeStartTick = now;
+      found = g_pathFinder.FindPath(now, startX, startY, fractionX, fractionY, destX, destY, retrySpeed, route, this->objectType);
+    }
+  }
+
+  return found;
+}
+
+// OFFSET: 0x00CACF20
+// FUNCTION: fn_21049
+std::uint32_t ResolveSkillId(std::uint32_t id) {
+  if (g_session.GetPlayerSkillMode() != 1 || (id != AT_PRIMAL_CLAW && id != AT_FERAL_CLAW)) {
+    return id;
+  }
+
+  if (g_session.HasSkillEffect(EFST_ALPHA_CLAW_READY)) {
+    const std::optional<CSkillInfo*> skill = g_session.m_skillBundle.FindIndexed(AT_ALPHA_CLAW);
+    if (skill && (*skill)->IsValid()) {
+      return AT_ALPHA_CLAW;
+    }
+  }
+
+  if (g_session.HasSkillEffect(EFST_FERAL_CLAW_READY)) {
+    const std::optional<CSkillInfo*> skill = g_session.m_skillBundle.FindIndexed(AT_FERAL_CLAW);
+    if (skill && (*skill)->IsValid()) {
+      return AT_FERAL_CLAW;
+    }
+  }
+
+  return id;
+}
 
 // OFFSET: 0x00CAFDC0
 // FUNCTION: fn_21089
@@ -3847,17 +3872,6 @@ void CGrannyCorpse3d::Unload() {
   }
 
   GrannyFreeModelInstance(this->instance);
-}
-
-// OFFSET: 0x00CD8E00
-// FUNCTION: fn_21305
-__declspec(noinline) void CGameMode::SpawnGrannyCorpse(float x, float y, float z, float angle, const char* name) {
-  CGrannyCorpse3d* corpse = new CGrannyCorpse3d(name);
-  corpse->position.x = x;
-  corpse->position.y = y;
-  corpse->position.z = z;
-  corpse->angle = angle;
-  this->scene->objects.push_back(corpse);
 }
 
 // OFFSET: 0x00CC8230
