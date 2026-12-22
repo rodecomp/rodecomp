@@ -223,6 +223,18 @@ void RenewQuestUI::CUIQuestItem::OnSimpleView(bool simpleView) {
   }
 }
 
+// OFFSET: 0x00A663C0
+// FUNCTION: fn_52122
+CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>* CUIRenewQuestUI::GetQuestListBox(int type) {
+  for (RenewQuestUI::CUIQuestList* list : this->questLists) {
+    if (list->type == type) {
+      return list->list;
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00A66C70
 // FUNCTION: fn_16622
 void RenewQuestUI::CUIQuestItem::OnInit() {
