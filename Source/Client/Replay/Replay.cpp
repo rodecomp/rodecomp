@@ -1,5 +1,6 @@
 #include "File/CommonObject.h"
 #include "Client/Replay/Replay.h"
+#include "Network/Packets/PacketLengths.h"
 #include "UI/GameSettings/TalkType.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
@@ -521,6 +522,31 @@ void Replay::ResetFile() {
   this->fileMode = REPLAY_FILE_NONE;
   this->file = nullptr;
   this->fileOffset = 0;
+}
+
+// OFFSET: 0x00B847D0
+// FUNCTION: fn_51150
+unsigned char Replay::AllowsPacket(std::uint16_t id) const {
+  if (ID_CC_REPLAYPACKET == id) {
+    return 1;
+  }
+
+  if (g_packetLengths.IsRecorded(id)) {
+    switch (id) {
+    case ID_ZC_NOTIFY_CHAT:
+    case ID_ZC_NOTIFY_PLAYERCHAT:
+    case ID_ZC_WHISPER:
+    case ID_ZC_NOTIFY_CHAT_PARTY:
+    case ID_ZC_GUILD_CHAT:
+    case ID_ZC_BATTLEFIELD_CHAT:
+    case ID_ZC_ALLY_CHAT:
+      return this->header.options.Get(ReplayRecordOption::Chatting);
+    default:
+      return 1;
+    }
+  }
+
+  return 0;
 }
 
 // OFFSET: 0x00B84930
