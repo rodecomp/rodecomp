@@ -27537,7 +27537,7 @@ void CGameMode::ProcessIncomingPackets() {
       switch (packet->result) {
       case ITEMIDENTIFY_SUCCESS: {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_IDENTIFY_SUCCEESS)), 0xFFFF00, 0, 0, 0);
-        ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
+        ITEM_INFO item = g_session.LookupClientItemByIdentity(static_cast<std::int16_t>(packet->index));
         item.identified = 1;
         g_session.UpdateInventoryItem(item, 1);
         break;
