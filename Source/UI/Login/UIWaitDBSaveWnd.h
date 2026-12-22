@@ -8,6 +8,26 @@
 class CActRes;
 class CSprRes;
 
+class CWaitTimer {
+public:
+  CWaitTimer();
+  static bool CreateInstance();
+  static void DestroyInstance();
+  std::uint32_t RemainingTime();
+  void Start(std::uint32_t duration);
+
+  /* 0000 */ bool m_initialized;
+  /* 0001 */ bool unknown_0001;
+  /* 0004 */ std::uint32_t unknown_0004;
+  /* 0008 */ std::uint32_t m_duration;
+  /* 000C */ std::uint32_t m_remainingTime;
+  /* 0010 */ std::uint32_t m_endTime;
+};
+
+static_assert(sizeof(CWaitTimer) == 0x14);
+
+extern CWaitTimer* g_waitTimer;
+
 class UIWaitDBSaveWnd : public UIWindow {
 public:
   UIWaitDBSaveWnd();
