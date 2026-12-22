@@ -80,6 +80,7 @@ public:
 class UICombinedCardItemCollectionWnd : public UIItemCollectionWnd {
 public:
   UICombinedCardItemCollectionWnd();
+  ~UICombinedCardItemCollectionWnd() override;
   void OnCreate(int width, int height) override;
   void Move(int x, int y) override;
   void StoreInfo() override;

@@ -7911,6 +7911,12 @@ UICombinedCardItemCollectionWnd::UICombinedCardItemCollectionWnd()
     : UIItemCollectionWnd(), m_cardPlacement(nullptr) {
 }
 
+// OFFSET: 0x008CA7B0
+// FUNCTION: fn_51103
+UICombinedCardItemCollectionWnd::~UICombinedCardItemCollectionWnd() {
+  g_windowMgr.CloseWindow(WID_COMBINEDCARDITEMCOLLECTION_COMPARISONWND);
+}
+
 // OFFSET: 0x008C75D0
 // FUNCTION: fn_11934
 UICombinedCardItemCollection_ComparisonWnd::UICombinedCardItemCollection_ComparisonWnd()
