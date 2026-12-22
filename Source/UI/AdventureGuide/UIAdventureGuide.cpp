@@ -708,11 +708,14 @@ void CUIListBox<AdventureGuide::CUITab>::SelectItem(CUIListItem* item) {
   }
 }
 
-// INLINED
-template <class T> static __forceinline bool SelectListItem(CUIListBox<T>* list, T* item) {
+// OFFSET: 0x009E0820
+// FUNCTION: fn_51383
+// OFFSET: 0x009E07F0
+// FUNCTION: fn_51382
+template <class T> bool CUIListBox<T>::SelectListItem(T* item) {
   if (item) {
-    list->SelectItem(item);
-    if (item != list->selected) {
+    this->SelectItem(item);
+    if (item != this->selected) {
       return true;
     }
   }
@@ -727,7 +730,7 @@ template <class T> __forceinline bool CUIListBox<T>::SelectFirstItem() {
   if (this->items.empty()) {
     return false;
   }
-  return SelectListItem(this, this->items.front());
+  return this->SelectListItem(this->items.front());
 }
 
 // OFFSET: 0x009DC950

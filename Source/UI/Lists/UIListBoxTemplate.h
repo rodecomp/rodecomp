@@ -249,6 +249,7 @@ public:
   void LoadSkin(bool resolveSkin) override;
 
   void SelectItem(CUIListItem* item);
+  bool SelectListItem(T* item);
   bool SelectFirstItem();
   T* CreateItem();
 
