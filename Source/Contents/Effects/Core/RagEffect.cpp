@@ -9479,12 +9479,14 @@ static __forceinline void LaunchRippleRings(CRagEffect& effect, const char* name
 void CRagEffect::AlphaDownRipples(const char* name, char kind) {
   if (this->stateCnt == 99999998) {
     this->stateCnt = 0;
-  } else if (this->stateCnt == 1) {
-    LaunchRippleRings(*this, name, kind, 11.0f, 0, 0.0f);
-  }
+  } else {
+    if (this->stateCnt == 1) {
+      LaunchRippleRings(*this, name, kind, 11.0f, 0, 0.0f);
+    }
 
-  if (this->stateCnt == 2) {
-    LaunchRippleRings(*this, name, kind, 4.0f, 1, 0.2f);
+    if (this->stateCnt == 2) {
+      LaunchRippleRings(*this, name, kind, 4.0f, 1, 0.2f);
+    }
   }
 
   if (this->stateCnt == 0) {
