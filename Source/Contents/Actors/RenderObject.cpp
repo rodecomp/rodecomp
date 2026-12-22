@@ -1583,9 +1583,11 @@ void CGameActor::SetState(int state, bool resetPosition) {
   switch (state) {
   case ST_AUTOCOUNTER:
     if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1))) {
-      const std::int64_t weapon = this->GetWeapon();
-      g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, weapon);
-      this->SetAction(action, 4, MT_ONETIME);
+      if (g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
+        this->SetAction(action, 4, MT_ONETIME);
+      } else {
+        this->SetAction(action, 4, MT_ONETIME);
+      }
       this->render.isMotionFreezed = true;
     } else {
       this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
