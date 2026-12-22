@@ -12,6 +12,22 @@ static const unsigned char s_defaultAesChain[32] = {
   0x3D, 0xAF, 0xBA, 0x42, 0x9D, 0x9E, 0xB4, 0x30, 0xB4, 0x22, 0xDA, 0x80, 0x2C, 0x9F, 0xAC, 0x41,
 };
 
+// OFFSET: 0x00617D60
+// FUNCTION: fn_51375
+void EncryptRijndael192(const char* input, char* output) {
+  CRijndael cipher;
+  cipher.MakeKey(reinterpret_cast<const char*>(s_defaultAesKey), reinterpret_cast<const char*>(s_defaultAesChain), 24, 24);
+  cipher.EncryptBlock(input, output);
+}
+
+// OFFSET: 0x00617E00
+// FUNCTION: fn_51376
+void EncryptRijndael256(const char* input, char* output) {
+  CRijndael cipher;
+  cipher.MakeKey(reinterpret_cast<const char*>(s_defaultAesKey), reinterpret_cast<const char*>(s_defaultAesChain), 32, 32);
+  cipher.EncryptBlock(input, output);
+}
+
 // OFFSET: 0x00617EA0
 // FUNCTION: fn_04399
 void DecryptRijndael192(const char* input, char* output) {
