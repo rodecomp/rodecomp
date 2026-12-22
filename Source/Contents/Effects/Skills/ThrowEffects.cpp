@@ -139,20 +139,7 @@ short CThrowItemEffect::CalculateTrajectoryOffset(CParticle* particle) {
 // OFFSET: 0x00B7CD30
 // FUNCTION: fn_19230
 void CThrowItemEffect::Open() {
-  switch (this->id) {
-  case EF_THROW_HAPPOKUNAI:
-    this->projectileCount = 8;
-    break;
-  case EF_THROW_MULTIPLE_COIN:
-    this->projectileCount = 10;
-    break;
-  case EF_KAIHOU:
-    if (CGameActor* owner = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
-      this->projectileCount = owner->charmCount;
-      this->trailCount = 1;
-    }
-    break;
-  }
+  this->InitProjectileCount();
 
   for (int row = 0; row < this->projectileCount; ++row) {
     for (int column = 0; column < this->trailCount; ++column) {
@@ -634,14 +621,7 @@ void CThrowItemEffect::OnProcess() {
         transform.Compose(rotationMatrix, translate);
         target->transform = transform;
 
-        if (this->id == EF_THROW_HAPPOKUNAI && target->rowIndex == 0 && target->columnIndex == 0) {
-          CRenderObject* object = FindRenderObject(this->actor);
-
-          if (object != nullptr) {
-            float& objectAngle = object->render.angle;
-            objectAngle = static_cast<float>(static_cast<int>(objectAngle + 45.0f) % 360);
-          }
-        }
+        this->RotateOwner(target);
       }
     }
 
@@ -682,6 +662,38 @@ void CThrowItemEffect::InitTrajectory(CParticle* particle) {
       this->travelFrames = step;
       return;
     }
+  }
+}
+
+// OFFSET: 0x00B7E800
+// FUNCTION: fn_52027
+void CThrowItemEffect::RotateOwner(CParticle* particle) {
+  if (this->id == EF_THROW_HAPPOKUNAI && particle->rowIndex == 0 && particle->columnIndex == 0) {
+    CRenderObject* object = FindRenderObject(this->actor);
+
+    if (object != nullptr) {
+      float& objectAngle = object->render.angle;
+      objectAngle = static_cast<float>(static_cast<int>(objectAngle + 45.0f) % 360);
+    }
+  }
+}
+
+// OFFSET: 0x00B7E860
+// FUNCTION: fn_52033
+void CThrowItemEffect::InitProjectileCount() {
+  switch (this->id) {
+  case EF_THROW_HAPPOKUNAI:
+    this->projectileCount = 8;
+    break;
+  case EF_THROW_MULTIPLE_COIN:
+    this->projectileCount = 10;
+    break;
+  case EF_KAIHOU:
+    if (CGameActor* owner = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
+      this->projectileCount = owner->charmCount;
+      this->trailCount = 1;
+    }
+    break;
   }
 }
 

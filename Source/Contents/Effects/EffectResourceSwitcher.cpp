@@ -392,6 +392,23 @@ static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
   result.z += m[11];
 }
 
+// OFFSET: 0x006FF5C0
+// FUNCTION: fn_51943
+void CEZ2STREffectEx::UpdateParticle(CEZ2STRParticle* particle) {
+  if (particle) {
+    const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
+    const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
+    vector3d position = this->positionVector;
+    vector3d viewPosition;
+    TransformToView(viewPosition, position, view);
+    viewPosition.x += particle->offsetX;
+    viewPosition.y -= particle->offsetY;
+    MatrixMult(position, viewPosition, inverse);
+    particle->position = position;
+    particle->Process(0.0f, 0.0f, 0.0f);
+  }
+}
+
 // OFFSET: 0x006FFC60
 // FUNCTION: fn_06970
 void CEZ2STREffectEx::OnProcess() {
@@ -410,18 +427,7 @@ void CEZ2STREffectEx::OnProcess() {
     this->positionVector = position;
   }
 
-  if (CEZ2STRParticle* emitter = this->emitter) {
-    const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-    const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
-    vector3d position = this->positionVector;
-    vector3d viewPosition;
-    TransformToView(viewPosition, position, view);
-    viewPosition.x += emitter->offsetX;
-    viewPosition.y -= emitter->offsetY;
-    MatrixMult(position, viewPosition, inverse);
-    emitter->position = position;
-    static_cast<CEZ2STRParticle*>(emitter)->Process(0.0f, 0.0f, 0.0f);
-  }
+  this->UpdateParticle(this->emitter);
 
   if (this->emitter->m_repeatFrame == 1 && this->emitter->m_frame == 1) {
     this->frame = this->frameStep;

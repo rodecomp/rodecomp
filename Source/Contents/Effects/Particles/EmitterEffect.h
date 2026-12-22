@@ -25,6 +25,8 @@ public:
   virtual void InitParticle(CParticle* particle);
   virtual void UpdateParticle(CParticle* particle);
 
+  int GetSpawnCount();
+  void EmitParticles();
   void MoveParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
   void SetCount(int value);

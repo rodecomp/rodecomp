@@ -33,6 +33,38 @@ CEmitterEffect::CEmitterEffect()
 CEmitterEffect::~CEmitterEffect() {
 }
 
+// OFFSET: 0x00B4FEB0
+// FUNCTION: fn_52014
+int CEmitterEffect::GetSpawnCount() {
+  const float rate = static_cast<int>(RandomRange(this->rateMin, this->rateMax)) * this->timeScale;
+  int spawn = static_cast<int>(rate);
+  float carry = rate - static_cast<float>(spawn) + this->emitCarry;
+  this->emitCarry = carry;
+
+  if (carry > 1.0f) {
+    const int whole = static_cast<int>(carry);
+    spawn += whole;
+    this->emitCarry = carry - static_cast<float>(whole);
+  }
+
+  return spawn;
+}
+
+// OFFSET: 0x00B4FF40
+// FUNCTION: fn_52016
+void CEmitterEffect::EmitParticles() {
+  const int spawn = this->GetSpawnCount();
+  for (int i = 0; i < spawn; ++i) {
+    CParticle* particle = this->pool.Acquire();
+    if (particle) {
+      this->InitParticle(particle);
+      if (this->fixedAlpha == 1) {
+        particle->alpha = this->alpha;
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00B50010
 // FUNCTION: fn_19011
 void CEmitterEffect::Close() {
@@ -117,26 +149,7 @@ bool CEmitterEffect::IsAlive() {
 // FUNCTION: fn_19016
 void CEmitterEffect::OnProcess() {
   if (!this->emissionStopped) {
-    const float rate = static_cast<int>(RandomRange(this->rateMin, this->rateMax)) * this->timeScale;
-    int spawn = static_cast<int>(rate);
-    float carry = rate - static_cast<float>(spawn) + this->emitCarry;
-    this->emitCarry = carry;
-
-    if (carry > 1.0f) {
-      const int whole = static_cast<int>(carry);
-      spawn += whole;
-      this->emitCarry = carry - static_cast<float>(whole);
-    }
-
-    for (int i = 0; i < spawn; ++i) {
-      CParticle* particle = this->pool.Acquire();
-      if (particle) {
-        this->InitParticle(particle);
-        if (this->fixedAlpha == 1) {
-          particle->alpha = this->alpha;
-        }
-      }
-    }
+    this->EmitParticles();
   }
 
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {

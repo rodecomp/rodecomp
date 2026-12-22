@@ -29,6 +29,7 @@ public:
   void EnableGroundRender() override;
 
   unsigned char IsFinished();
+  void UpdateParticle(CEZ2STRParticle* particle);
   void EndLoop(unsigned char fadeOut);
 
   /* 00CC */ CEZ2STRParticle* emitter;

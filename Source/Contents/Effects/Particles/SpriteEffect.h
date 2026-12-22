@@ -20,6 +20,7 @@ public:
   bool IsAlive() override;
 
   void SetupParticle(CSpriteParticle* particle);
+  void SetScreenOffset(CSpriteParticle* particle, float offsetX, float offsetY);
 
   /* 00CC */ std::vector<CSpriteParticle*> particles;
 };

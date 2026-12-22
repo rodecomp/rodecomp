@@ -30,6 +30,8 @@ public:
   void InitCoinParticle(CParticle* particle);
   void InitSpinParticle(CParticle* particle);
   void InitTrajectory(CParticle* particle);
+  void RotateOwner(CParticle* particle);
+  void InitProjectileCount();
   short CalculateTrajectoryOffset(CParticle* particle);
 
   /* 00CC */ int travelFrames;
