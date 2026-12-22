@@ -334,7 +334,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       const GroundCell* southwest;
       const CellNormals* southwestNormals;
 
-      if (column >= 1 && row < this->height - 1) {
+      if (column >= 1 && row + 1 < this->height) {
         const int neighbor = (row + 1) * this->width + column - 1;
         southwest = &cells[neighbor];
         southwestNormals = &normals[neighbor];
