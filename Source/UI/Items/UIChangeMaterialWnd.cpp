@@ -65,8 +65,7 @@ UIChangeMaterialWnd_List::~UIChangeMaterialWnd_List() = default;
 // OFFSET: 0x005E08D0
 // FUNCTION: fn_48926
 UIChangeMaterialWnd::~UIChangeMaterialWnd() {
-  ChangeMaterialPacket packet = {ID_CZ_ITEMLISTWIN_RES, sizeof(ChangeMaterialPacket), 0, 0};
-  GetRagConnection().Send(packet.length, &packet);
+  this->SendCancel();
 }
 
 // OFFSET: 0x005E12A0
@@ -269,6 +268,13 @@ void UIChangeMaterialWnd_List::UpdateScrollBar() {
   if (this->parent) {
     this->parent->Invalidate();
   }
+}
+
+// OFFSET: 0x005E3AD0
+// FUNCTION: fn_51951
+void UIChangeMaterialWnd::SendCancel() {
+  ChangeMaterialPacket packet = {ID_CZ_ITEMLISTWIN_RES, sizeof(ChangeMaterialPacket), 0, 0};
+  GetRagConnection().Send(packet.length, &packet);
 }
 
 // OFFSET: 0x005E3B20
