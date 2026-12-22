@@ -70,8 +70,9 @@ int CSession::HotkeyIndex(int tab, int index) const {
   return index;
 }
 
-// INLINED
-static int HiddenHotkeyCount(int tab, int count) {
+// OFFSET: 0x00E08FC0
+// FUNCTION: fn_52221
+int CSession::HiddenHotkeyCount(int tab, int count) const {
   if (tab != HOTKEY_TAB_INTERFACE) {
     return 0;
   }
@@ -86,12 +87,60 @@ static int HiddenHotkeyCount(int tab, int count) {
   return hidden;
 }
 
+// OFFSET: 0x00E24D80
+// FUNCTION: fn_52223
+bool CSession::IsHiddenHotkey(int tab, int index) const {
+  if (tab == HOTKEY_TAB_INTERFACE) {
+    if (index == HK_BATTLEFIELDWND) {
+      return true;
+    }
+    if (index == HK_PARTY_RECRUIT) {
+      return true;
+    }
+    if (index == HK_PARTY_BOOKING_LIST) {
+      return true;
+    }
+    if (index == HK_EXMACRO_SETUPWND) {
+      return true;
+    }
+    if (index == HK_TWITTERWND) {
+      return true;
+    }
+    if (index == HK_HUNTINGQUEST_INFO_ONOFF) {
+      return true;
+    }
+    if (index == HK_HIDDEN_62) {
+      return true;
+    }
+    if (index == HK_HIDDEN_64) {
+      return true;
+    }
+    if (index == HK_HIDDEN_66) {
+      return true;
+    }
+    if (index == HK_HIDDEN_65) {
+      return true;
+    }
+    if (index == HK_HIDDEN_67) {
+      return true;
+    }
+    if (index == HK_BUTTONS_RELOCATE) {
+      return true;
+    }
+    if (index == HK_MENUICON_HIDE) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 // OFFSET: 0x00E0A4C0
 // FUNCTION: fn_23797
 int CSession::HotkeyCount(int tab) const {
   int count = 0;
   if (g_session.m_hotkeyScript->Call("GetOriginalHotKeyListSize", "d>d", tab + 1, &count)) {
-    return count - HiddenHotkeyCount(tab, count);
+    return count - this->HiddenHotkeyCount(tab, count);
   }
 
   return count;

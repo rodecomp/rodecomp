@@ -283,6 +283,8 @@ public:
   unsigned BaseJob(unsigned job) const;
   HotkeyInfo GetHotkeyInfo(int tab, int index) const;
   int HotkeyCount(int tab) const;
+  int HiddenHotkeyCount(int tab, int count) const;
+  bool IsHiddenHotkey(int tab, int index) const;
   int HotkeyIndex(int tab, int index) const;
   bool SkillUsesPercentSp(int id) const;
   BOOL IsBlank(char character) const;
