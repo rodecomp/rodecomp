@@ -1529,17 +1529,6 @@ void CGameActor::SetSprJob(int) {
 void CGameActor::SetSprWeapon(std::int64_t) {
 }
 
-// INLINED
-static bool HasEffectOfType(const std::list<CRagEffect*>& effects, int type) {
-  for (auto it = effects.begin(); it != effects.end(); ++it) {
-    if (*it && (*it)->type == type) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
 // OFFSET: 0x00CC2E50
 // FUNCTION: fn_21153
 void CGameActor::SetState(int state, bool resetPosition) {
@@ -1709,10 +1698,10 @@ void CGameActor::SetState(int state, bool resetPosition) {
     } else {
       this->render.sequenceInterval = 10;
       this->SetAnimationSequence(action, 0, action, 0, action, 0, action, 1, action, 1, 1, 3000, 0);
-      while (HasEffectOfType(this->effectList, EF_LANDBODY)) {
+      while (this->HasId(EF_LANDBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LANDBODY, 0, 0, 0, 0, 0);
       }
-      while (HasEffectOfType(this->effectList, EF_JUMPBODY)) {
+      while (this->HasId(EF_JUMPBODY)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_JUMPBODY, 0, 0, 0, 0, 0);
       }
       this->LaunchEffect(EF_JUMPBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -1869,10 +1858,10 @@ void CGameActor::SetState(int state, bool resetPosition) {
   case ST_RL_FALLEN_ANGEL:
     this->render.sequenceInterval = 20;
     this->SetAnimationSequence(action, 0, action, 0, action, 0, action, 1, action, 1, 1, 3000, 0);
-    while (HasEffectOfType(this->effectList, EF_LANDBODY)) {
+    while (this->HasId(EF_LANDBODY)) {
       this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_LANDBODY, 0, 0, 0, 0, 0);
     }
-    while (HasEffectOfType(this->effectList, EF_JUMPBODY1)) {
+    while (this->HasId(EF_JUMPBODY1)) {
       this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_JUMPBODY1, 0, 0, 0, 0, 0);
     }
     this->LaunchEffect(EF_JUMPBODY1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -2430,6 +2419,18 @@ AiMessage* CGameActor::GetResMsg2AI(int index) {
 // FUNCTION: fn_21061
 bool CGameActor::HasShapeShift() {
   return this->shapeShift != SHAPESHIFT_NONE;
+}
+
+// OFFSET: 0x00CADBE0
+// FUNCTION: fn_21062
+bool EffectActor::HasId(int id) const {
+  for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
+    if (*it && (*it)->type == id) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 // OFFSET: 0x00CAE500
@@ -5475,7 +5476,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       this->SendMsg(nullptr, AM_DELETE_BURNING_EFFECT, 0, 0, 0, 0, 0, 0);
       break;
     case OPT1_IMPRISON:
-      while (HasEffectOfType(this->effectList, EF_BOTTOM_BASILICA2)) {
+      while (this->HasId(EF_BOTTOM_BASILICA2)) {
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_BOTTOM_BASILICA2, 0, 0, 0, 0, 0);
       }
       break;
@@ -5560,7 +5561,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
     if (this->render.accountId == g_session.m_aid) {
       g_playerPoisoned = 1;
     }
-    if (!HasEffectOfType(this->effectList, EF_BLACKBODY)) {
+    if (!this->HasId(EF_BLACKBODY)) {
       this->render.colorLocked = 1;
       color.green = 0x80;
       color.red = 0xFF;
