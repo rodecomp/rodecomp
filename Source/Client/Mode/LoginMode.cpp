@@ -2949,17 +2949,15 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   switch (event) {
   case MM_SOCKETERROR:
     GetRagConnection().Close();
-    if (g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), 0, true, true, 0, "메시지", 280, 120, 0) == ID_CONNECTION_FAILED_UNUSED_269) {
-      return 0;
+    if (g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), 0, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+      g_charServerAccountIdPending = 0;
+      this->pendingCursorType = LOGIN_STATE_LOGIN;
     }
-    g_charServerAccountIdPending = 0;
-    this->pendingCursorType = LOGIN_STATE_LOGIN;
-    return 0;
-  resetToLogin:
+    break;
   case LMM_RESET_TO_LOGIN:
     g_charServerAccountIdPending = 0;
     this->pendingCursorType = LOGIN_STATE_LOGIN;
-    return 0;
+    break;
   case LMM_SEND_CHARACTER_AUTH_CODE: {
     unsigned char* buffer = static_cast<unsigned char*>(_malloca(0x14));
     if (buffer) {
@@ -2973,7 +2971,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       this->waitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
       _freea(buffer);
     }
-    return 0;
+    break;
   }
   case MM_QUERYCHARICTORINFO:
     for (int i = 0; i < this->characterCount; ++i) {
@@ -2981,54 +2979,56 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
         return reinterpret_cast<int>(&this->characters[i]);
       }
     }
-    return 0;
+    break;
   case MM_COMMAND:
     switch (argument1) {
     case LMM_SELECTCHARACTER:
       this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
-      return 0;
+      break;
     case LMM_DELETE_CHARACTER:
       this->pendingCursorType = LOGIN_STATE_REQUEST_DELETE_CHARACTER;
-      return 0;
+      break;
     case LMM_MAKECHARACTER:
       this->pendingCursorType = LOGIN_STATE_CREATE_CHARACTER;
-      return 0;
+      break;
     case LMM_TRANSFERCHARACTER:
       this->pendingCursorType = LOGIN_STATE_REQUEST_SELECT_CHARACTER;
-      return 0;
+      break;
     case LMM_CANCEL:
       if (this->cursorType == LOGIN_STATE_SELECT_CHARACTER) {
         g_windowMgr.Shutdown();
         GetRagConnection().Close();
         this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
       }
-      return 0;
+      break;
     default:
-      return 0;
+      break;
     }
+    break;
   case LMM_DISPATCH_CHARACTER_SLOT_ACTION:
     switch (this->noticeCommands[argument1]) {
     case LOGIN_NOTICE_RESERVE_CHANGE_CHARACTER_SLOT:
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_NEWSELECTCHARWND)) {
         window->SendMsg(nullptr, UM_COMMAND, SELECTCHAR_BUTTON_SLOT_MOVE_BEGIN, 0, 0, 0);
       }
-      return 0;
+      break;
     case LOGIN_NOTICE_CHARACTER_SLOT_CHANGE:
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_NEWSELECTCHARWND)) {
         window->SendMsg(nullptr, UM_COMMAND, SELECTCHAR_BUTTON_SLOT_MOVE_CONFIRM, 0, 0, 0);
       }
-      return 0;
+      break;
     case LOGIN_NOTICE_CHANGE_CHARACTER_NAME:
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_NEWSELECTCHARWND)) {
         window->SendMsg(nullptr, UM_COMMAND, ID_CHANGE_NAME, 0, 0, 0);
       }
-      return 0;
+      break;
     default:
-      return 0;
+      break;
     }
+    break;
   case LMM_QUERY_LAST_CHARACTER_INFO:
     if (this->characterCount == 0) {
-      return 0;
+      break;
     }
     return reinterpret_cast<int>(&this->characters[this->characterCount - 1]);
   case LMM_SEND_LOGIN_AUTH_CODE: {
@@ -3042,11 +3042,11 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
     this->waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
     this->waitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
-    return 0;
+    break;
   }
   case LMM_CONNECT_TO_ACSVR:
     this->pendingCursorType = LOGIN_STATE_CONNECT_ACCOUNT_SERVER;
-    return 0;
+    break;
   case LMM_SET_STATE_GET_EMAIL_ADDRESS:
     this->pendingCursorType = argument1;
   case LMM_GET_EMAIL_ADDRESS:
@@ -3054,12 +3054,12 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   case LMM_SET_EMAIL_ADDRESS:
     g_windowMgr.InvalidateAll();
     strcpy(this->billingInfo, reinterpret_cast<const char*>(argument1));
-    return 0;
+    break;
   case LMM_GET_MAKING_CHAR_NAME:
     return reinterpret_cast<int>(&this->makingCharNameFirstByte);
   case LMM_SET_MAKING_CHAR_NAME:
     strcpy(reinterpret_cast<char*>(&this->makingCharNameFirstByte), reinterpret_cast<const char*>(argument1));
-    return 0;
+    break;
   case LMM_GET_CHAR_PARAM:
     return reinterpret_cast<int>(this->charParams);
   case LMM_SET_CHAR_PARAM: {
@@ -3072,18 +3072,18 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     this->charParams[5] = values[5];
     this->characterParameter7 = values[6];
     this->characterParameter8 = values[7];
-    return 0;
+    break;
   }
   case LMM_PASSWORD:
     strcpy(this->m_password, reinterpret_cast<const char*>(argument1));
-    return 0;
+    break;
   case LMM_ID:
     strcpy(this->m_accountId, reinterpret_cast<const char*>(argument1));
     strcpy(g_session.m_selectedAccountText, reinterpret_cast<const char*>(argument1));
-    return 0;
+    break;
   case LMM_SET_AUTH_CODE:
     strcpy(this->m_authCode, reinterpret_cast<const char*>(argument1));
-    return 0;
+    break;
   case LMM_SELECT_CHARACTER: {
     g_session.selectedCharacterSlot = g_charInfo.slot;
     g_windowMgr.LoadShortcutItems();
@@ -3162,7 +3162,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
         return 0;
       }
     }
-    return 0;
+    break;
   }
   case LMM_GOTOSELECTACCOUNT:
     if (argument2 == 201) {
@@ -3170,7 +3170,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       return 0;
     }
     this->pendingCursorType = LOGIN_STATE_SELECT_ACCOUNT;
-    return 0;
+    break;
   case LMM_SELECTACCOUNT:
     this->selectedAccount = argument1;
     g_session.m_selectedAccount = argument1;
@@ -3192,19 +3192,21 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_session.IgnoreText(suffix);
     }
     this->pendingCursorType = (g_serviceType == ServiceThai || g_serviceType == ServicePhilippine) ? LOGIN_STATE_RESET_LOGIN : LOGIN_STATE_LOGIN;
-    return 0;
+    break;
   case LMM_SELECTACCOUNT2:
     this->selectedSecondaryAccount = argument1;
     this->accountInfo.clear();
     TraceSelectionRange(this->selectedAccount, this->selectedSecondaryAccount);
     this->pendingCursorType = LOGIN_STATE_LOGIN;
-    return 0;
+    break;
   case LMM_GOTO_LOGIN:
     GetRagConnection().Close();
-    goto resetToLogin;
+    g_charServerAccountIdPending = 0;
+    this->pendingCursorType = LOGIN_STATE_LOGIN;
+    break;
   case LMM_SET_LOGIN_EXTRA:
     strcpy(this->loginExtra, reinterpret_cast<const char*>(argument1));
-    return 0;
+    break;
   case LMM_DISCONNECT_ACSVR:
     GetRagConnection().Close();
     if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 0, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
@@ -3216,7 +3218,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   case LMM_SELECTSVR: {
     this->selectedServer = argument1;
     if (argument1 == -1) {
-      return 0;
+      break;
     }
 
     ServerAddress2* servers = this->serverList;
@@ -3241,11 +3243,11 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
 
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_CONNECT_TO_PAY_SERVER), 0, true, false, 0, "메시지", 280, 120, 0);
     this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
-    return 0;
+    break;
   }
   case LMM_SENDCHARINFO:
     this->pendingCursorType = LOGIN_STATE_REQUEST_CREATE_CHARACTER;
-    return 0;
+    break;
   case LMM_CANCEL:
     if (this->cursorType == LOGIN_STATE_SELECT_SERVER || this->cursorType == LOGIN_STATE_SELECT_REPLAY) {
       GetRagConnection().Close();
@@ -3296,22 +3298,22 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       std::sprintf(output, LookupMessage(MSI_CHARACTER_INFO));
       break;
     }
-    return 0;
+    break;
   }
   case LMM_SELECT_REPLAY_DATA:
     GetRagConnection().m_replayMode = 1;
     this->pendingCursorType = LOGIN_STATE_SELECT_REPLAY;
-    return 0;
+    break;
   case LMM_START_REPLAY:
     g_session.SetFlag(Replay::Instance().header.sessionSyncValue);
     this->pendingCursorType = LOGIN_STATE_PLAY_REPLAY;
-    return 0;
+    break;
   case LMM_REPLAY_SELECT_SERVER:
     GetRagConnection().m_replayMode = 0;
     g_session.m_aid = ReplayFileList::Instance().selectionState;
     g_session.SetFlag(ReplayFileList::Instance().dialogState);
     this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
-    return 0;
+    break;
   case LMM_SELECT_MAP:
     if (argument1 != -1) {
       MapStateEntry entry;
@@ -3320,7 +3322,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       this->mapStates.push_back(entry);
       this->pendingCursorType = LOGIN_STATE_REQUEST_SELECT_MAP;
     }
-    return 0;
+    break;
   default:
     return CMode::SendMsg(event, argument1, argument2, argument3, 0);
   }
