@@ -5694,7 +5694,10 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     hitCount = 1;
   }
 
-  int level = skillId == KN_PIERCE ? hitCount : info->level;
+  int level = info->level;
+  if (skillId == KN_PIERCE) {
+    level = hitCount;
+  }
   const int damage = info->damage / hitCount;
   this->hitTargetAid = info->targetAid;
 
@@ -6330,7 +6333,13 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
       target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
       return true;
     }
-  } else if (skillId == SO_CLOUD_KILL || skillId == NPC_CLOUD_KILL || skillId == SU_SV_ROOTTWIST_ATK || skillId == GN_CARTCANNON) {
+  } else if (skillId == SO_CLOUD_KILL) {
+    return true;
+  } else if (skillId == NPC_CLOUD_KILL) {
+    return true;
+  } else if (skillId == SU_SV_ROOTTWIST_ATK) {
+    return true;
+  } else if (skillId == GN_CARTCANNON) {
     return true;
   }
   return false;
@@ -6355,6 +6364,8 @@ bool CGameActor::SendSplashEndureSkillDamage(CGameActor* target, int skillId, in
 // OFFSET: 0x00CCC7F0
 // FUNCTION: fn_48692
 bool CGameActor::KeepsSkillMotion(int skillId, int type) {
+  bool found = false;
+  bool result = false;
   switch (skillId) {
   case NV_TRICKDEAD:
   case MO_TRIPLEATTACK:
@@ -6369,12 +6380,17 @@ bool CGameActor::KeepsSkillMotion(int skillId, int type) {
   case LG_OVERBRAND_BRANDISH:
   case SJ_NEWMOONKICK:
   case ABC_CHAIN_REACTION_SHOT_ATK:
-    return true;
+    found = true;
+    result = true;
+    break;
   case NC_ARMSCANNON:
-    return type == DMG_MULTI_HIT;
+    found = true;
+    result = type == DMG_MULTI_HIT;
+    break;
   default:
-    return CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type);
+    break;
   }
+  return found ? result : CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type);
 }
 
 // OFFSET: 0x00CAF8F0
