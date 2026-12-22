@@ -1872,6 +1872,24 @@ void MistyDecryptBlock(const unsigned int* ek, const unsigned int* cipher, unsig
   plain[1] = d1;
 }
 
+// OFFSET: 0x00B12C20
+// FUNCTION: fn_52110
+void MistySetKey(unsigned int* ek, const unsigned int* key) {
+  unsigned int words[4] = {key[0], key[1], key[2], key[3]};
+  int i;
+
+  for (i = 0; i < 4; i++) {
+    ek[2 * i] = ((words[i] & 0xFF) << 8) + ((words[i] >> 8) & 0xFF);
+    ek[2 * i + 1] = (((words[i] >> 16) & 0xFF) << 8) + (words[i] >> 24);
+  }
+
+  for (i = 0; i < 8; i++) {
+    ek[i + 8] = MistyFI(ek[i], ek[(i + 1) % 8]);
+    ek[i + 16] = ek[i + 8] & 0x1FF;
+    ek[i + 24] = ek[i + 8] >> 9;
+  }
+}
+
 // OFFSET: 0x00B12C00
 // FUNCTION: fn_51819
 void MistyClearKey(unsigned int* ek) {
@@ -2836,5 +2854,42 @@ int TurtleDecryptBlock(unsigned char* block, const KeyedBoxContext* context) {
     block[half + i] ^= buffer[i];
   }
 
+  return 0;
+}
+
+// OFFSET: 0x00B15240
+// FUNCTION: fn_52108
+int TurtleSetKey(const unsigned char* key, int keyLength, KeyedBoxContext* context, int blockSize) {
+  HareContext hare;
+  int boxCount;
+  int i;
+  int j;
+  unsigned char other;
+  unsigned char swap;
+
+  if (blockSize < 4 || blockSize > 8 || !context || !key) {
+    return -1;
+  }
+
+  boxCount = blockSize * blockSize;
+  HareSetKey(key, keyLength, &hare);
+  for (i = 0; i < boxCount; i++) {
+    for (j = 0; j < 256; j++) {
+      context->boxes[i][j] = static_cast<unsigned char>(j);
+    }
+
+    for (j = 0; j < 256; j++) {
+      other = HareNextByte(&hare);
+      swap = context->boxes[i][j];
+      context->boxes[i][j] = context->boxes[i][other];
+      context->boxes[i][other] = swap;
+    }
+  }
+
+  context->blockSize = blockSize;
+  context->startRounds[0] = 0;
+  context->startRounds[1] = boxCount / 4;
+  context->startRounds[2] = 2 * (boxCount / 4);
+  context->startRounds[3] = 3 * (boxCount / 4);
   return 0;
 }
