@@ -134,6 +134,8 @@ struct ColoredTextSegment {
   explicit ColoredTextSegment(std::uint32_t color) : color(color) {
   }
 
+  ColoredTextSegment(const ColoredTextSegment&) = default;
+
   std::vector<char> prefix;
   std::uint32_t color;
   std::vector<char> text;
