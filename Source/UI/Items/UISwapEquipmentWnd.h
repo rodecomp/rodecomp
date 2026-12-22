@@ -47,6 +47,7 @@ public:
   __declspec(noinline) ITEM_INFO GetSlotItem(int slot);
   void SetSlotValue(int index, int value);
   void DrawCharacter();
+  void DrawSlotIcon(int x, int y, const char* id, unsigned char identified);
   void DrawEquipmentSlots();
 
 protected:
