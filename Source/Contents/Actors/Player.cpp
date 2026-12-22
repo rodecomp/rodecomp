@@ -535,6 +535,31 @@ int CPlayer::AngleToDirection(float angle) {
   return (static_cast<int>(angle) + 180) / 45 % 8;
 }
 
+// OFFSET: 0x00DB5220
+// FUNCTION: fn_50881
+bool CPlayer::IsInFollowRange(CGameActor* target, int range) {
+  if (target && range > 0) {
+    float distance = target->CalcDist(this->placement.position.x, this->placement.position.y, this->placement.position.z);
+    distance = this->AdjustFollowDistance(target, distance);
+    return distance <= static_cast<float>(range * 5) + 5.5f;
+  }
+
+  return false;
+}
+
+// OFFSET: 0x00DB5910
+// FUNCTION: fn_50882
+void CPlayer::ProcessPreengagedMove() {
+  if (this->isPreengageStateOfMove != 0 && this->IsSpecialState(this->render.state)) {
+    const int cellX = this->preengageXOfMove;
+    const int cellY = this->preengageYOfMove;
+    this->isPreengageStateOfMove = 0;
+    this->preengageXOfMove = -1;
+    this->preengageYOfMove = -1;
+    this->SendMsg(nullptr, AM_REQ_MOVE_PRIMITIVE, cellX, cellY, 0, 0, 0, 0);
+  }
+}
+
 // OFFSET: 0x00DB52B0
 // FUNCTION: fn_22663
 bool CPlayer::IsSpecialState(int state) const {
@@ -5811,14 +5836,7 @@ void CPlayer::SetState(int state, bool resetPosition) {
     this->destCellZ = -1;
   }
 
-  if (this->isPreengageStateOfMove != 0 && this->IsSpecialState(this->render.state)) {
-    const int cellX = this->preengageXOfMove;
-    const int cellY = this->preengageYOfMove;
-    this->isPreengageStateOfMove = 0;
-    this->preengageXOfMove = -1;
-    this->preengageYOfMove = -1;
-    this->SendMsg(nullptr, AM_REQ_MOVE_PRIMITIVE, cellX, cellY, 0, 0, 0, 0);
-  }
+  this->ProcessPreengagedMove();
 
   if (state == ST_DEAD) {
     CGameMode* mode = g_modeMgr.GetGameMode();
