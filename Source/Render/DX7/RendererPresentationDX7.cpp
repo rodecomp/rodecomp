@@ -84,3 +84,25 @@ int CRenderer::DrawBackBufferText(int x, int y, const char* text, COLORREF color
   TextOutA(context.Dc(), x, y, text, static_cast<int>(std::strlen(text)));
   return 0;
 }
+
+// OFFSET: 0x0055D200
+// FUNCTION: fn_51697
+SIZE CRenderer::MeasureText(const char* text, int length, int family, int height, unsigned char bold) {
+  if (!text) {
+    return SIZE{};
+  }
+
+  if (!length) {
+    length = static_cast<int>(std::strlen(text));
+    if (!length) {
+      return SIZE{};
+    }
+  }
+
+  CDCSurface surface(GetRenderSystemHolder()->BackBufferSurface());
+  TextContext context(surface);
+  context.SetFont(family, height, bold, 0);
+  SIZE size;
+  context.Measure(text, length, &size);
+  return size;
+}

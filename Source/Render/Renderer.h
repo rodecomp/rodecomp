@@ -63,6 +63,7 @@ public:
   void ClearFrame();
   void ReserveQueues(unsigned count);
   void ClearQueues();
+  SIZE MeasureText(const char* text, int length, int family, int height, unsigned char bold);
   int DrawBackBufferText(int x, int y, const char* text, COLORREF color);
   /* 0004 */ RendererViewport viewport;
   /* 0038 */ unsigned frame;
