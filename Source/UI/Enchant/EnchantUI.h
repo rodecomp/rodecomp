@@ -72,6 +72,7 @@ public:
   /* 00EC */ CUIStaticText* name;
 
   int GetItemId() const;
+  __forceinline void SetItemId(int itemId);
   void OnCreate(int width, int height) override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;

@@ -1065,15 +1065,7 @@ void CUIEnchantItem::SetFrozen(bool frozen) {
 // OFFSET: 0x00A05860
 // FUNCTION: fn_14977
 void CUIEnchantPage::UpdateEnchantItem(CUIEnchantItem* item, const CEnchantItemData& data) {
-  const int itemId = data.itemId;
-  {
-    ITEM_INFO info;
-    info.SetItemId(itemId);
-    info.identified = 1;
-    item->itemIcon->SetItem(info);
-    item->name->SetText(info.DisplayName(0));
-  }
-
+  item->SetItemId(data.itemId);
   item->SetFrozen(data.frozen);
 }
 
@@ -1399,6 +1391,16 @@ void CUISlot::SetCard(int card) {
   radioButton->tooltip = this->itemIcon->name;
   this->description->Clear();
   this->description->AddLine(cardInfo.DisplayName(0));
+}
+
+// OFFSET: 0x00A077E0
+// FUNCTION: fn_50885
+void CUIEnchantItem::SetItemId(int itemId) {
+  ITEM_INFO info;
+  info.SetItemId(itemId);
+  info.identified = 1;
+  this->itemIcon->SetItem(info);
+  this->name->SetText(info.DisplayName(0));
 }
 
 // OFFSET: 0x00A079E0
