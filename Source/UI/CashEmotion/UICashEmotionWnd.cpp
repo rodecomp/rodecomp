@@ -190,6 +190,8 @@ public:
   void Refresh(const char* filter) override;
   const char* Filter() override;
 
+  void Create(int width, int height);
+
 protected:
   /* 00B0 */ std::vector<UICashEmotionPiece*> m_items;
   /* 00BC */ ICashEmotionAction* m_selectAction;
@@ -206,6 +208,8 @@ public:
   void Refresh(const char* filter) override;
   const char* Filter() override;
 
+  void Create(int width, int height);
+  UICashEmotionPack* FindPack(std::list<UICashEmotionPack*>& packs, int packId);
   __declspec(noinline) void UpdateExpiry(int packId, Timestamp* expiry);
 
 protected:
@@ -224,6 +228,7 @@ public:
   void Refresh(const char* filter) override;
   const char* Filter() override;
 
+  void Create(int width, int height);
   void AddResults(char type, const std::vector<std::pair<int, int>>& results, int& y);
 
 protected:
@@ -443,6 +448,12 @@ UICashEmotionListChildWnd_Basic::~UICashEmotionListChildWnd_Basic() {
   SafeDelete(this->m_playAction);
 }
 
+// OFFSET: 0x007C40F0
+// FUNCTION: fn_52087
+void UICashEmotionListChildWnd_Basic::Create(int width, int height) {
+  this->OnCreate(width, height);
+}
+
 // OFFSET: 0x007C4100
 // FUNCTION: fn_09351
 const char* UICashEmotionListChildWnd_Basic::Filter() {
@@ -563,6 +574,19 @@ __declspec(noinline) UICashEmotionListChildWnd_Purchase::~UICashEmotionListChild
   this->m_items.clear();
 }
 
+// OFFSET: 0x007C4CC0
+// FUNCTION: fn_52093
+void UICashEmotionListChildWnd_Purchase::Create(int width, int height) {
+  this->OnCreate(width, height);
+}
+
+// OFFSET: 0x007C4CD0
+// FUNCTION: fn_52096
+UICashEmotionPack* UICashEmotionListChildWnd_Purchase::FindPack(std::list<UICashEmotionPack*>& packs, int packId) {
+  auto it = std::find_if(packs.begin(), packs.end(), [packId](UICashEmotionPack* item) { return packId == item->packId; });
+  return it != packs.end() ? *it : nullptr;
+}
+
 // OFFSET: 0x007C4D10
 // FUNCTION: fn_09366
 const char* UICashEmotionListChildWnd_Purchase::Filter() {
@@ -596,8 +620,7 @@ __declspec(noinline) void UICashEmotionListChildWnd_Purchase::Refresh(const char
     }
 
     int height;
-    auto it = std::find_if(unused.begin(), unused.end(), [packId](UICashEmotionPack* item) { return packId == item->packId; });
-    UICashEmotionPack* pack = it != unused.end() ? *it : nullptr;
+    UICashEmotionPack* pack = this->FindPack(unused, packId);
     if (pack) {
       unused.remove(pack);
       height = pack->geometry.height;
@@ -685,6 +708,12 @@ __declspec(noinline) UICashEmotionListChildWnd_Search::~UICashEmotionListChildWn
   delete this->m_action;
   this->m_action = nullptr;
   this->m_items.clear();
+}
+
+// OFFSET: 0x007C5970
+// FUNCTION: fn_52100
+void UICashEmotionListChildWnd_Search::Create(int width, int height) {
+  this->OnCreate(width, height);
 }
 
 // OFFSET: 0x007C5980
