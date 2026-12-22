@@ -349,6 +349,7 @@ public:
 class UIRuneSystemWnd : public UIFrameWnd {
 public:
   UIRuneSystemWnd();
+  ~UIRuneSystemWnd() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
   void Paint() override;

@@ -1544,6 +1544,15 @@ UIRuneSystemTab::UIRuneSystemTab() : UIWindow(0), m_count(4), m_label("유저인
   this->geometry.state = 0;
 }
 
+// OFFSET: 0x00815870
+// FUNCTION: fn_51117
+UIRuneSystemWnd::~UIRuneSystemWnd() {
+  RuneSystemOpenPacket packet;
+  packet.id = ID_CZ_RUNE_UI_OPEN;
+  packet.open = 0;
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
+}
+
 // OFFSET: 0x00814D40
 // FUNCTION: fn_10137
 UIRuneSystemWnd::UIRuneSystemWnd() : UIFrameWnd(0), m_nextTick(0) {
