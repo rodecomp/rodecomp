@@ -14716,8 +14716,8 @@ void CGameMode::ReceiveActorMoveEntryLegacy(const unsigned char* data) {
   std::int64_t bossFlag = 0;
   if (packet->isBoss) {
     bossFlag = 0;
-    if (actor->hpGaugeFlags <= 0) {
-      actor->hpGaugeFlags = packet->isBoss;
+    if (actor->isBoss <= 0) {
+      actor->isBoss = packet->isBoss;
       bossFlag = 1;
     }
   }
@@ -14852,8 +14852,8 @@ void CGameMode::SpawnMovingActor(
   std::int64_t bossFlag = 0;
   if (isBoss) {
     bossFlag = 0;
-    if (actor->hpGaugeFlags <= 0) {
-      actor->hpGaugeFlags = isBoss;
+    if (actor->isBoss <= 0) {
+      actor->isBoss = isBoss;
       bossFlag = 1;
     }
   }
@@ -15703,8 +15703,8 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   std::int64_t bossFlag = 0;
   if (packet->isBoss) {
     bossFlag = 0;
-    if (actor->hpGaugeFlags <= 0) {
-      actor->hpGaugeFlags = packet->isBoss;
+    if (actor->isBoss <= 0) {
+      actor->isBoss = packet->isBoss;
       bossFlag = 1;
     }
   }
@@ -16763,8 +16763,8 @@ void CGameMode::SpawnStandingActor(
   }
 
   int bossFlag = 0;
-  if (isBoss && actor->hpGaugeFlags <= 0) {
-    actor->hpGaugeFlags = isBoss;
+  if (isBoss && actor->isBoss <= 0) {
+    actor->isBoss = isBoss;
     bossFlag = 1;
   }
   actor->characterLevel = level;
@@ -17044,8 +17044,8 @@ void CGameMode::SpawnStateActor(
   std::int64_t bossFlag = 0;
   if (isBoss) {
     bossFlag = 0;
-    if (actor->hpGaugeFlags <= 0) {
-      actor->hpGaugeFlags = isBoss;
+    if (actor->isBoss <= 0) {
+      actor->isBoss = isBoss;
       bossFlag = 1;
     }
   }
@@ -17534,8 +17534,8 @@ void CGameMode::ReceiveActorStateEntryLegacy(const unsigned char* data) {
   std::int64_t bossFlag = 0;
   if (packet->isBoss) {
     bossFlag = 0;
-    if (actor->hpGaugeFlags <= 0) {
-      actor->hpGaugeFlags = packet->isBoss;
+    if (actor->isBoss <= 0) {
+      actor->isBoss = packet->isBoss;
       bossFlag = 1;
     }
   }

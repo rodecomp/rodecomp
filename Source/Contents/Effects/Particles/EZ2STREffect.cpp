@@ -1669,7 +1669,7 @@ bool CEZ2STREffect::IsVisible() {
     return false;
   }
 
-  if (actor->hpGaugeFlags > 0) {
+  if (actor->isBoss > 0) {
     return actor->EffectVisible();
   }
 

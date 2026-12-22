@@ -521,7 +521,7 @@ void CGameActor::ResetState() {
   this->hasHp = 0;
   this->maxHp = 0;
   this->hpGaugeWindow = nullptr;
-  this->hpGaugeFlags = 0;
+  this->isBoss = 0;
   this->hasSp = 0;
   this->spGaugeValue = 0;
   this->mountedState = 0;

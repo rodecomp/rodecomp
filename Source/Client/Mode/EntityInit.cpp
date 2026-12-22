@@ -106,7 +106,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     ActorMoveEntryPacket* entry = reinterpret_cast<ActorMoveEntryPacket*>(packet.data());
     entry->hp = actor->GetGaugeCurrent();
     entry->maxHp = actor->GetGaugeMaximum();
-    entry->isBoss = actor->hpGaugeFlags;
+    entry->isBoss = actor->isBoss;
     entry->moveStartTime = actor->routeStartTick;
 
     int metadata = 0;
@@ -187,7 +187,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     ActorStandEntryPacket* entry = reinterpret_cast<ActorStandEntryPacket*>(packet.data());
     entry->hp = actor->GetGaugeCurrent();
     entry->maxHp = actor->GetGaugeMaximum();
-    entry->isBoss = actor->hpGaugeFlags;
+    entry->isBoss = actor->isBoss;
 
     const int direction = (static_cast<int>(actor->render.angle) + 180) / 45 % 8;
     auto& destCellX = actor->movementState[5];

@@ -9091,7 +9091,7 @@ __forceinline void CGameMode::ShowHoverActorName(CGameActor* actor) {
 
     if (g_session.IsMonsterActor(actor) == 1) {
       this->itemNameBalloon->SetName(
-        card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? 0 : actor->hpGaugeFlags
+        card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? 0 : actor->isBoss
       );
     } else {
       this->itemNameBalloon->SetName(card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, 0);

@@ -173,7 +173,7 @@ public:
   /* 02F8 */ int hasHp;
   /* 02FC */ int maxHp;
   /* 0300 */ UIMonsterGage* hpGaugeWindow;
-  /* 0304 */ unsigned char hpGaugeFlags;
+  /* 0304 */ unsigned char isBoss;
   /* 0305 */ unsigned char hasSp;
   /* 0306 */ unsigned char padding_0306[2];
   /* 0308 */ int spGaugeValue;
@@ -383,7 +383,7 @@ static_assert(offsetof(CGameActor, damageDest.x) == 0x2D0);
 static_assert(offsetof(CGameActor, damageDest.z) == 0x2D4);
 static_assert(offsetof(CGameActor, effectLaunchCnt) == 0x2D8);
 static_assert(offsetof(CGameActor, emblemVersion) == 0x2EC);
-static_assert(offsetof(CGameActor, hpGaugeFlags) == 0x304);
+static_assert(offsetof(CGameActor, isBoss) == 0x304);
 static_assert(offsetof(CGameActor, homunAI) == 0x30C);
 static_assert(offsetof(CGameActor, statusEffects) == 0x37C);
 static_assert(offsetof(CGameActor, msgEffectList) == 0x3B0);
