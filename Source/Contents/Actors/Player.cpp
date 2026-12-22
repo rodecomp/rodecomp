@@ -2092,19 +2092,19 @@ CRes* CPc::GetEquipAction(unsigned slot) const {
 // OFFSET: 0x00DAA550
 // FUNCTION: fn_51813
 int CPc::GetActionBase(int state) {
+  int action;
   if (this->render.animationSequenceActive) {
-    return this->render.sequenceFinished ? this->render.sequenceAnimations[4] : this->render.sequenceAnimations[this->render.sequenceIndex];
+    action = this->render.sequenceFinished ? this->render.sequenceAnimations[4] : this->render.sequenceAnimations[this->render.sequenceIndex];
+  } else if (this->render.timedSequenceActive) {
+    action = this->render.sequenceFinished ? this->render.sequenceFinishAnimation : this->render.sequenceAnimation;
+  } else if (this->render.frameSequenceActive) {
+    action = this->render.sequenceFinished ? this->render.sequenceFinishAnimation : this->render.sequenceAnimation;
+  } else if (this->GetMonsterTransformJob() > 0) {
+    action = this->ActionBase(state);
+  } else {
+    action = this->JobActionBase(state);
   }
-
-  if (this->render.timedSequenceActive || this->render.frameSequenceActive) {
-    return this->render.sequenceFinished ? this->render.sequenceFinishAnimation : this->render.sequenceAnimation;
-  }
-
-  if (this->GetMonsterTransformJob() > 0) {
-    return this->ActionBase(state);
-  }
-
-  return this->JobActionBase(state);
+  return action;
 }
 
 // OFFSET: 0x00DAA5F0
