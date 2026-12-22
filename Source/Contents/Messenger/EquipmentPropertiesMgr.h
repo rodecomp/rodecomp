@@ -205,6 +205,7 @@ namespace EquipmentProperties {
     int GetRefiningBonus(const int& first, const unsigned int& second, const unsigned int& third);
     __declspec(noinline) void SetCurrentEquipment(CEquipment* equipment);
     void RefreshPretend();
+    void NotifyWindow();
     __declspec(noinline) void RefreshShop();
     void Rebuild();
     void GetDescriptions(const int& group, std::list<std::string>& lines);

@@ -3031,9 +3031,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::AddExpansion(const int& kind,
   equipment->Load(load);
   this->EquipItem(equipment->GetId(), load);
 
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006B6E10
@@ -3058,9 +3056,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RemoveExpansion(const int& ki
     expansions.erase(found);
   }
 
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006B7020
@@ -3090,9 +3086,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshExpansion(const int& k
     }
   }
 
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006B7390
@@ -3119,9 +3113,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshShop() {
     }
   }
   this->shopId = shopId;
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006B7530
@@ -3169,6 +3161,12 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshPretend() {
     this->m_dirty |= entry.second->IsPretend();
   }
 
+  this->NotifyWindow();
+}
+
+// OFFSET: 0x006B77F0
+// FUNCTION: fn_52216
+void EquipmentProperties::CEquipmentPropertiesMgr::NotifyWindow() {
   if (this->notifyWindow != nullptr) {
     this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
@@ -5159,9 +5157,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& ma
     delete wearable;
     wearables.erase(found);
   }
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006B71F0
@@ -5184,9 +5180,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshWearable(const std::ui
     }
   }
 
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006B1000
@@ -5505,9 +5499,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipWearable(const ITEM_INFO
       this->EquipItem(attachable.GetId(), notify);
     }
   }
-  if (this->notifyWindow != nullptr) {
-    this->notifyWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-  }
+  this->NotifyWindow();
 }
 
 // OFFSET: 0x006AD910
