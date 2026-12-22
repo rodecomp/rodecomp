@@ -1677,6 +1677,52 @@ void CGameMode::ReceiveItemEffectResult(const unsigned char* data) {
   }
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_REQ_JOIN_GUILD {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char answer;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D4AFA0
+// FUNCTION: fn_51129
+void CGameMode::ReceiveGuildJoinAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_JOIN_GUILD*>(data);
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  switch (packet->answer) {
+  case REQJOINGUILD_ALREADY_OTHERGUILDM:
+    {
+      const char* text = LookupMessage(MSI_CHARACTER_IS_ALREADY_IN_GUILD);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    }
+    break;
+  case REQJOINGUILD_REJECT:
+    {
+      const char* text = LookupMessage(MSI_CHARACTER_REJECT_JOIN_GUILD);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    }
+    break;
+  case REQJOINGUILD_ACCEPT:
+    {
+      const char* text = LookupMessage(MSI_CHARACTER_ACCEPT_JOIN_GUILD);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 4, 0, 0);
+    }
+    break;
+  case REQJOINGUILD_OVERSIZE:
+    {
+      const char* text = LookupMessage(MSI_TOO_MANY_PEOPLE_IN_GUILD);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    }
+    break;
+  case REQJOINGUILD_NOTEXIST_USER:
+    {
+      const char* text = LookupMessage(MSI_JOINGUILD_NOTEXIST_USER);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 4, 0, 0);
+    }
+    break;
+  }
+}
+
 // OFFSET: 0x00D691A0
 // FUNCTION: fn_22045
 void CGameMode::ReceiveCharacterRenameResult(const unsigned char* packet) {
@@ -1924,6 +1970,46 @@ void CGameMode::ReceiveCashEmotion(const unsigned char* data) {
   const int first = packet->packId;
   const int second = packet->emotionId;
   actor->SendMsg(nullptr, AM_CASH_EMOTION, first, second, 0, 0, 0, 0);
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_CASH_EMOTION_PURCHASE_RESULT {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t packId;
+  /* 0004 */ unsigned char result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D1BD00
+// FUNCTION: fn_51120
+void CGameMode::ReceiveCashEmotionPurchaseResult(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_PURCHASE_RESULT*>(data);
+  switch (packet->result) {
+  case CASH_EMOTION_PURCHASE_INSUFFICIENT_NYANGVINE:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 0xFF, 0, 0, 0);
+    break;
+  case CASH_EMOTION_PURCHASE_SALE_EXPIRED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_DATE")), 0xFF, 0, 0, 0);
+    this->RefreshEmotionSaleSchedule();
+    break;
+  case CASH_EMOTION_PURCHASE_ALREADY_PURCHASED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_ALREADY_BUY")), 0xFF, 0, 0, 0);
+    break;
+  case CASH_EMOTION_PURCHASE_OTHER_SALE_PURCHASED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_ANOTHER_SALE_BUY")), 0xFF, 0, 0, 0);
+    break;
+  case CASH_EMOTION_PURCHASE_BASIC_SKILL_LEVEL_TOO_LOW:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 0xFF, 0,
+                           0, 0);
+    break;
+  case CASH_EMOTION_PURCHASE_SALE_NOT_STARTED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_NOT_YET_SALE_START_TIME")), 0xFF, 0, 0, 0);
+    this->RefreshEmotionSaleSchedule();
+    break;
+  default:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_UNKNOWN")), 0xFF, 0, 0, 0);
+    break;
+  }
 }
 
 // OFFSET: 0x00D1BE00
@@ -2247,6 +2333,37 @@ void CGameMode::ReceiveBuyingStoreResult(const BuyingStoreResultPacket* packet) 
       std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_PERMISSON_WARNING_MSG));
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
     }
+  }
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_REMEMBER_WARPPOINT {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ unsigned char result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D1D570
+// FUNCTION: fn_51121
+void CGameMode::ReceiveWarpPointRememberAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REMEMBER_WARPPOINT*>(data);
+  switch (packet->result) {
+  case WARPPOINT_SUCCESS:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_WARPPOINTSTORED)), 0xFFFF00, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_WARPPOINTSTORED)), 0xFFFF00, 0, 0, 0);
+    break;
+  case WARPPOINT_LOW_LEVEL:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTENOUGHSKILLLEVEL)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTENOUGHSKILLLEVEL)), 0xFF, 0, 0, 0);
+    break;
+  case WARPPOINT_NOT_LEARNED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL)), 0xFF, 0, 0, 0);
+    break;
+  case WARPPOINT_NOT_LEARNED_LV2:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL2)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL2)), 0xFF, 0, 0, 0);
+    break;
   }
 }
 
@@ -3725,6 +3842,207 @@ void CGameMode::ReceiveStorageNormalListOld(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
   g_session.RefreshItem1738Window();
+}
+
+#pragma pack(push, 1)
+struct EquipItemRecord {
+  /* 0000 */ std::int16_t index;
+  /* 0002 */ int itemId;
+  /* 0006 */ unsigned char type;
+  /* 0007 */ unsigned char identified;
+  /* 0008 */ std::uint16_t location;
+  /* 000A */ std::uint16_t wearState;
+  /* 000C */ unsigned char damaged;
+  /* 000D */ unsigned char refine;
+  /* 000E */ int cards[4];
+};
+
+struct StorageEquipItemRecord {
+  /* 0000 */ std::int16_t index;
+  /* 0002 */ int itemId;
+  /* 0006 */ unsigned char type;
+  /* 0007 */ std::uint16_t location;
+  /* 0009 */ std::uint16_t wearState;
+  /* 000B */ unsigned char refine;
+  /* 000C */ int cards[4];
+  /* 001C */ std::uint32_t expireTime;
+  /* 0020 */ std::uint16_t bindOnEquip;
+  /* 0022 */ std::uint16_t look;
+  /* 0024 */ unsigned char identified : 1;
+  /* 0024 */ unsigned char damaged : 1;
+  /* 0024 */ unsigned char placeEtcTab : 1;
+};
+
+struct StorageNormalItemRecord {
+  /* 0000 */ std::int16_t index;
+  /* 0002 */ int itemId;
+  /* 0006 */ unsigned char type;
+  /* 0007 */ std::int16_t amount;
+  /* 0009 */ std::uint16_t location;
+  /* 000B */ int cards[4];
+  /* 001B */ std::uint32_t expireTime;
+  /* 001F */ unsigned char identified : 1;
+  /* 001F */ unsigned char placeEtcTab : 1;
+};
+
+struct CardItemRecord {
+  /* 0000 */ std::int16_t index;
+  /* 0002 */ int itemId;
+  /* 0006 */ unsigned char type;
+  /* 0007 */ unsigned char identified;
+  /* 0008 */ std::int16_t amount;
+  /* 000A */ std::uint16_t location;
+  /* 000C */ int cards[4];
+};
+
+struct CardItemExpiryRecord {
+  /* 0000 */ CardItemRecord base;
+  /* 001C */ std::uint32_t expireTime;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D46180
+// FUNCTION: fn_51122
+void CGameMode::ReceiveStorageEquipListOld(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(EquipItemRecord);
+  const EquipItemRecord *records = reinterpret_cast<const EquipItemRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    ITEM_INFO item;
+    item.itemType = records[i].type;
+    item.location = records[i].location;
+    item.itemIndex = records[i].index;
+    item.wearLocation = records[i].wearState;
+    item.quantity = 1;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = records[i].cards[card];
+    }
+    item.SetItemId(records[i].itemId);
+    item.identified = records[i].identified;
+    item.damaged = records[i].damaged;
+    item.refiningLevel = records[i].refine;
+    g_session.AddCartItem(item, 0);
+  }
+  g_session.RefreshItem1738Window();
+}
+
+// OFFSET: 0x00D462E0
+// FUNCTION: fn_51123
+void CGameMode::ReceiveStorageItemListEquip(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(StorageEquipItemRecord);
+  for (int i = 0; i < count; ++i) {
+    const StorageEquipItemRecord *record = reinterpret_cast<const StorageEquipItemRecord*>(packet + 1) + i;
+    ITEM_INFO item;
+    item.itemType = record->type;
+    item.location = record->location;
+    item.itemIndex = record->index;
+    item.wearLocation = record->wearState;
+    item.quantity = 1;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = record->cards[card];
+    }
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = record->damaged;
+    item.refiningLevel = record->refine;
+    item.expireTime = record->expireTime;
+    item.bindOnEquip = record->bindOnEquip;
+    item.sprite = record->look;
+    item.placeEtcTab = record->placeEtcTab;
+    g_session.AddCartItem(item, 0);
+  }
+  g_session.RefreshItem1738Window();
+}
+
+// OFFSET: 0x00D46D90
+// FUNCTION: fn_51124
+void CGameMode::ReceiveStorageItemListNormal(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(StorageNormalItemRecord);
+  for (int i = 0; i < count; ++i) {
+    const StorageNormalItemRecord *record = reinterpret_cast<const StorageNormalItemRecord*>(packet + 1) + i;
+    ITEM_INFO item;
+    item.itemType = record->type;
+    item.location = 0;
+    item.itemIndex = record->index;
+    item.wearLocation = record->location;
+    item.quantity = record->amount;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = record->cards[card];
+    }
+    item.SetItemId(record->itemId);
+    item.identified = record->identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    item.expireTime = record->expireTime;
+    item.placeEtcTab = record->placeEtcTab;
+    g_session.AddCartItem(item, 0);
+  }
+  g_session.RefreshItem1738Window();
+}
+
+// OFFSET: 0x00D472E0
+// FUNCTION: fn_51125
+void CGameMode::ReceiveStorageNormalListOld2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemRecord);
+  const CardItemRecord *records = reinterpret_cast<const CardItemRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    ITEM_INFO item;
+    item.itemType = records[i].type;
+    item.location = 0;
+    item.itemIndex = records[i].index;
+    item.wearLocation = records[i].location;
+    item.quantity = records[i].amount;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = records[i].cards[card];
+    }
+    item.SetItemId(records[i].itemId);
+    item.identified = records[i].identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    g_session.AddCartItem(item, 0);
+  }
+  g_session.RefreshItem1738Window();
+}
+
+// OFFSET: 0x00D47440
+// FUNCTION: fn_51126
+void CGameMode::ReceiveStorageNormalListOld3(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemExpiryRecord);
+  const CardItemExpiryRecord *entries = reinterpret_cast<const CardItemExpiryRecord*>(packet + 1);
+  for (int i = 0; i < count; ++i) {
+    ITEM_INFO item;
+    item.itemType = entries[i].base.type;
+    item.location = 0;
+    item.itemIndex = entries[i].base.index;
+    item.wearLocation = entries[i].base.location;
+    item.quantity = entries[i].base.amount;
+    for (int card = 0; card < 4; ++card) {
+      item.cards[card] = entries[i].base.cards[card];
+    }
+    item.SetItemId(entries[i].base.itemId);
+    item.identified = entries[i].base.identified;
+    item.damaged = 0;
+    item.refiningLevel = 0;
+    item.expireTime = entries[i].expireTime;
+    g_session.AddCartItem(item, 0);
+  }
+  g_session.RefreshItem1738Window();
+}
+
+// OFFSET: 0x00D476E0
+// FUNCTION: fn_51127
+void CGameMode::ReceiveMvpItemThrown(const unsigned char* data) {
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_YOU_THROW_MVPITEM)), 0xFF, 0, 0, 0);
 }
 
 // OFFSET: 0x00D6DEF0
@@ -6091,6 +6409,42 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
     g_windowMgr.questDisplayWnd->Invalidate();
   }
   g_renewQuestMgr->UpdateOngoingQuestInfo();
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_USE_ITEM_ACK2 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint16_t index;
+  /* 0004 */ int itemId;
+  /* 0008 */ std::uint32_t aid;
+  /* 000C */ std::int16_t amount;
+  /* 000E */ unsigned char result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D480E0
+// FUNCTION: fn_51128
+void CGameMode::ReceiveUseItemAck2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_USE_ITEM_ACK2*>(data);
+  if (packet->aid == g_session.m_aid) {
+    this->waitingUseItemAck = 0;
+    if (packet->result) {
+      ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
+      if (item.itemIndex > 0) {
+        g_session.RemoveInventoryItem(packet->index,
+                                 item.quantity - packet->amount);
+        if (atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+          this->yggdrasilUsePending = 0;
+        }
+      }
+    } else if (packet->itemId == ITEMID_CHANGE_GENDER_CARD) {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_USE_ITEM_FAILED)), 0xFF, 0, 0, 0);
+    }
+  }
+  if (packet->result) {
+    this->PlayItemUseEffect(packet->itemId,
+                            packet->aid);
+  }
 }
 
 #pragma pack(push, 1)

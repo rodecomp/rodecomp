@@ -927,6 +927,16 @@ public:
   void ReceivePlayerMove(const unsigned char* data);
   void ReceivePartyInfoChange(const unsigned char* data);
   void ReceiveNormalSystemMessage(const unsigned char* data);
+  void ReceiveCashEmotionPurchaseResult(const unsigned char* data);
+  void ReceiveWarpPointRememberAck(const unsigned char* data);
+  void ReceiveStorageEquipListOld(const unsigned char* data);
+  void ReceiveStorageItemListEquip(const unsigned char* data);
+  void ReceiveStorageItemListNormal(const unsigned char* data);
+  void ReceiveStorageNormalListOld2(const unsigned char* data);
+  void ReceiveStorageNormalListOld3(const unsigned char* data);
+  void ReceiveMvpItemThrown(const unsigned char* data);
+  void ReceiveUseItemAck2(const unsigned char* data);
+  void ReceiveGuildJoinAck(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
