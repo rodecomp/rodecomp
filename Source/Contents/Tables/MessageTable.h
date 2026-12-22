@@ -17,6 +17,7 @@ const char* LookupMessage(int id);
 void InsertMessage(int id, const char* text);
 const char* GetMessageName(int id);
 int FindMessageId(const char* name);
+int FindMessageId(const std::string& name);
 int FindMessageName(const char* name);
 char* DecodeMessageRot(char* str);
 void ClearMessageTable();
