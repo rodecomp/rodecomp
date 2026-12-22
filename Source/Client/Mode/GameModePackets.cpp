@@ -13877,23 +13877,7 @@ void CGameMode::ReceiveItem1748List2(const unsigned char* packet) {
     items.push_back(item);
   }
 
-  const std::int32_t value8 = p->venderId;
-  const std::int32_t value4 = p->aid;
-  g_session.ClearMerchantMirrorItems();
-  g_session.ClearMerchantHopeToSellItems();
-  for (ITEM_INFO item : items) {
-    g_session.AddMerchantMirrorItem(item);
-  }
-
-  if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMSHOPWND)) {
-    window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-    window->SendMsg(nullptr, UM_SETNAID, value4, 0, 0, 0);
-  }
-  if (UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMPURCHASEWND)) {
-    window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-    window->SendMsg(nullptr, UM_SETNAID, value4, value8, 0, 0);
-  }
-  this->isOnQuest = 1;
+  this->ShowMerchantItemShop(items, p->aid, p->venderId);
 }
 
 #pragma pack(push, 1)
@@ -14015,21 +13999,7 @@ void CGameMode::ReceiveItem1758StoreList(const unsigned char* packet) {
     items.push_back(item);
   }
 
-  if (g_replayAnimationScaling != 0) {
-    g_modeMgr.GetGameMode()->SendMsg(MM_REQ_OPENSTORE, 0, 0, 0, 0);
-  }
-
-  g_session.ClearMerchantPurchaseItems();
-  if (items.size() == 0) {
-    this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
-    g_windowMgr.CloseWindow(WID_MERCHANTITEMSHOPWND);
-    g_windowMgr.CloseWindow(WID_MERCHANTITEMPURCHASEWND);
-    g_session.ClearItems1760And1748();
-  } else {
-    for (ITEM_INFO item : items) {
-      g_session.AddMerchantPurchaseItem(item);
-    }
-  }
+  this->SetMerchantPurchaseItems(items, p->aid);
 }
 
 #pragma pack(push, 1)
