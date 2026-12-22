@@ -53,6 +53,7 @@ public:
   std::string ResolveMapName(const char* name) const;
   std::string AddResourcePrefix(const char* name, const char* prefix) const;
   void LoadAliases(int option);
+  char* ToLower(char* text) const;
 
 private:
   /* 0000 */ std::map<const char*, int, ResourceExtensionLess> m_extensions;

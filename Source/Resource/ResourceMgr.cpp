@@ -36,16 +36,15 @@ unsigned char g_lowercaseTable[256] = {
   0xEA, 0xEB, 0xEC, 0xED, 0xEE, 0xEF, 0xF0, 0xF1, 0xF2, 0xF3, 0xF4, 0xF5, 0xF6, 0xF7, 0xF8, 0xF9, 0xFA, 0xFB, 0xFC, 0xFD, 0xFE, 0xFF,
 };
 
-namespace {
-  // INLINED
-  char* ToLower(char* text) {
-    unsigned char* temp = reinterpret_cast<unsigned char*>(text);
-    while (*temp) {
-      *temp = g_lowercaseTable[*temp];
-      ++temp;
-    }
-    return text;
+// OFFSET: 0x00AF0750
+// FUNCTION: fn_52013
+char* ResourceMgr::ToLower(char* text) const {
+  unsigned char* temp = reinterpret_cast<unsigned char*>(text);
+  while (*temp) {
+    *temp = g_lowercaseTable[*temp];
+    ++temp;
   }
+  return text;
 }
 
 // OFFSET: 0x00AEDA40
@@ -154,7 +153,7 @@ bool ResourceMgr::Exists(const char* name) {
 
   char normalized[260] = "";
   strncpy_s(normalized, sizeof(normalized), name, _TRUNCATE);
-  ToLower(normalized);
+  this->ToLower(normalized);
   const char* dot = ReverseFindChar(normalized, '.');
   const int type = this->FindType(dot ? dot + 1 : nullptr);
   if (type < 0) {
@@ -181,7 +180,7 @@ __forceinline CRes* ResourceMgr::LoadNamed(const char* name) {
     CSyncObject lock(&this->m_lock);
     char normalized[260] = "";
     StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
-    ToLower(normalized);
+    this->ToLower(normalized);
     const char* dot = ReverseFindChar(normalized, '.');
     const int type = this->FindType(dot ? dot + 1 : nullptr);
     if (type < 0) {
@@ -234,7 +233,7 @@ CRes* ResourceMgr::Load(const char* name) {
     CSyncObject lock(&this->m_lock);
     char normalized[260] = "";
     StringFormat(normalized, sizeof(normalized), _TRUNCATE, "%s", name);
-    ToLower(normalized);
+    this->ToLower(normalized);
     const char* dot = ReverseFindChar(normalized, '.');
     const int type = this->FindType(dot ? dot + 1 : nullptr);
     if (type < 0) {

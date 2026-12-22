@@ -27,7 +27,7 @@ bool ResourceMgr::Exists(std::string name) {
 
     char normalized[260] = "";
     strncpy_s(normalized, sizeof(normalized), text, _TRUNCATE);
-    ToLower(normalized);
+    ::ToLower(normalized);
 
     const char* dot = ReverseFindChar(normalized, '.');
     const int type = this->FindType(dot ? dot + 1 : nullptr);
