@@ -94,6 +94,7 @@ public:
   void SendRankingRequest();
   void SetQueueName(const char* name);
   void SetCharacterName(const char* name);
+  void DeleteEntries();
   void OnApplyResult(const EntryQueueApplyResult* packet);
   void OnCancelResult(const EntryQueueNotice* notice);
   void ResetCurrent(int unused);

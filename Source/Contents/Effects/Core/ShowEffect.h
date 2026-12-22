@@ -5,7 +5,10 @@
 
 #include "Contents/Effects/Core/EffectTypes.h"
 
+#include <cstdint>
 #include <map>
+
+class CRenderObject;
 
 class CShowEffect : public CEffect {
 public:
@@ -16,6 +19,8 @@ public:
   void Add(int tag, int effectId);
   void Remove(int tag);
   unsigned Count() const;
+  bool HasEffect(int tag) const;
+  CRenderObject* FindActor(std::uint32_t actorId) const;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

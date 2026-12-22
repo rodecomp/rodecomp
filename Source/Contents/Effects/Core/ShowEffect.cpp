@@ -9,27 +9,6 @@
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/World/World.h"
 
-namespace {
-  // INLINED
-  CRenderObject* FindActor(std::uint32_t actorId) {
-    if (!g_modeMgr.GetGameMode()) {
-      return nullptr;
-    }
-
-    CWorld* world = g_modeMgr.GetGameMode()->scene;
-    if (!world) {
-      return nullptr;
-    }
-
-    return world->GetGameActorByAID(actorId);
-  }
-
-  // INLINED
-  bool HasEffect(const std::map<int, RagEffectID>& effects, int tag) {
-    return effects.find(tag) != effects.end();
-  }
-}
-
 // OFFSET: 0x00729400
 // FUNCTION: fn_07441
 CShowEffect::CShowEffect() : CEffect(EF_SHOW_EFFECT), effects() {
@@ -39,7 +18,7 @@ CShowEffect::CShowEffect() : CEffect(EF_SHOW_EFFECT), effects() {
 // FUNCTION: fn_07446
 void CShowEffect::Add(int tag, int effectId) {
   const std::uint32_t actorId = this->actor;
-  if (HasEffect(this->effects, tag) || g_effectMgr->Find(actorId, effectId)) {
+  if (this->HasEffect(tag) || g_effectMgr->Find(actorId, effectId)) {
     return;
   }
 
@@ -74,7 +53,7 @@ void CShowEffect::Close() {
   }
 
   const std::uint32_t actorId = this->actor;
-  CRenderObject* target = FindActor(actorId);
+  CRenderObject* target = this->FindActor(actorId);
 
   for (auto it = this->effects.begin(); this->effects.end() != it; ++it) {
     if (target) {
@@ -87,20 +66,41 @@ void CShowEffect::Close() {
   this->effects.clear();
 }
 
+// OFFSET: 0x007299F0
+// FUNCTION: fn_52018
+CRenderObject* CShowEffect::FindActor(std::uint32_t actorId) const {
+  if (!g_modeMgr.GetGameMode()) {
+    return nullptr;
+  }
+
+  CWorld* world = g_modeMgr.GetGameMode()->scene;
+  if (!world) {
+    return nullptr;
+  }
+
+  return world->GetGameActorByAID(actorId);
+}
+
 // OFFSET: 0x00729A30
 // FUNCTION: fn_07448
 unsigned CShowEffect::Count() const {
   return this->effects.size();
 }
 
+// OFFSET: 0x00729A40
+// FUNCTION: fn_52022
+bool CShowEffect::HasEffect(int tag) const {
+  return this->effects.find(tag) != this->effects.end();
+}
+
 // OFFSET: 0x00729A90
 // FUNCTION: fn_07449
 void CShowEffect::Remove(int tag) {
-  if (!HasEffect(this->effects, tag)) {
+  if (!this->HasEffect(tag)) {
     return;
   }
 
-  CRenderObject* target = FindActor(this->actor);
+  CRenderObject* target = this->FindActor(this->actor);
   if (!target) {
     return;
   }

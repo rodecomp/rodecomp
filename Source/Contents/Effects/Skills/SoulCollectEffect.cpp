@@ -59,6 +59,19 @@ __forceinline void CSoulCollectEffect::AddParticlePair() {
   }
 }
 
+// OFFSET: 0x0072A530
+// FUNCTION: fn_52025
+void CSoulCollectEffect::RemoveParticlePair() {
+  if (this->particles.size() != 0) {
+    for (int layer = 0; layer < 2; ++layer) {
+      auto last = this->particles.end();
+      --last;
+      FreeParticle(*last);
+      this->particles.erase(last);
+    }
+  }
+}
+
 // OFFSET: 0x0072A5F0
 // FUNCTION: fn_07460
 void CSoulCollectEffect::Open() {
@@ -74,14 +87,7 @@ void CSoulCollectEffect::Open() {
     }
   } else if (current > count) {
     for (int index = 0; index < current - this->effectLevel; ++index) {
-      if (this->particles.size() != 0) {
-        for (int layer = 0; layer < 2; ++layer) {
-          auto last = this->particles.end();
-          --last;
-          FreeParticle(*last);
-          this->particles.erase(last);
-        }
-      }
+      this->RemoveParticlePair();
     }
   }
 }

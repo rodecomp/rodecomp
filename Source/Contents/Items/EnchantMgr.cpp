@@ -99,10 +99,16 @@ __forceinline CItemDBToIDMgr* ItemDbToIdMgr() {
 CEnchantMgr::~CEnchantMgr() {
 }
 
+// OFFSET: 0x00682900
+// FUNCTION: fn_52034
+bool CEnchantMgr::IsOverweight() const {
+  return g_session.m_weight * 100 / g_session.m_maxWeight >= 70;
+}
+
 // OFFSET: 0x00682920
 // FUNCTION: fn_50878
 bool CEnchantMgr::CheckOverweight() {
-  const bool overweight = g_session.m_weight * 100 / g_session.m_maxWeight >= 70;
+  const bool overweight = this->IsOverweight();
   if (overweight) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
   }
@@ -122,7 +128,7 @@ void CEnchantMgr::SendCloseEnchant() {
 // OFFSET: 0x00683BC0
 // FUNCTION: fn_05544
 void CEnchantMgr::OpenEnchant(uint64_t group) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
+  if (this->IsOverweight()) {
     if (g_windowMgr.LookupWindow(WID_ENCHANTUI)) {
       g_windowMgr.CloseWindow(WID_ENCHANTUI);
     }

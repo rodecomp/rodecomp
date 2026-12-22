@@ -92,6 +92,7 @@ public:
                          const std::map<std::string, int>& materials);
   void ApproveRandomOption(uint64_t group, bool approve);
   bool CallScript(const std::string& name);
+  bool IsOverweight() const;
   bool CheckOverweight();
   EnchantInfo* GetEnchantInfo(uint64_t group);
   std::map<int, int> ConvertMaterials(std::map<std::string, int> materials);

@@ -31,6 +31,7 @@ public:
   ~CShowRankingScheduler() override = default;
   void Process(const std::uint64_t& now) override;
 
+  void AddListedId(std::uint32_t id);
   void SetData(const void* data);
   void Show();
 

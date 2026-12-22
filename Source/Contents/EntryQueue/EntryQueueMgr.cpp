@@ -44,11 +44,7 @@ std::map<unsigned int, EntryQueueInfo*> g_entryQueueList;
 // OFFSET: 0x00BA1CD0
 // FUNCTION: fn_46480
 CEntryQueueMgr::~CEntryQueueMgr() {
-  for (std::map<unsigned int, EntryQueueInfo*>::iterator it = g_entryQueueList.begin(); it != g_entryQueueList.end(); ++it) {
-    if (it->second) {
-      delete it->second;
-    }
-  }
+  this->DeleteEntries();
 }
 
 // OFFSET: 0x00BA1F80
@@ -148,6 +144,16 @@ void CEntryQueueMgr::SetQueueName(const char* name) {
 // FUNCTION: fn_19666
 void CEntryQueueMgr::SetCharacterName(const char* name) {
   std::memcpy(this->characterName.text, name, sizeof(this->characterName.text));
+}
+
+// OFFSET: 0x00BA2290
+// FUNCTION: fn_52029
+void CEntryQueueMgr::DeleteEntries() {
+  for (std::map<unsigned int, EntryQueueInfo*>::iterator it = g_entryQueueList.begin(); it != g_entryQueueList.end(); ++it) {
+    if (it->second) {
+      delete it->second;
+    }
+  }
 }
 
 // OFFSET: 0x00BA2310
