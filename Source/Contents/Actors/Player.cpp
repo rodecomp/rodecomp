@@ -888,6 +888,121 @@ void CPc::SetSex(int value) {
   );
 }
 
+// OFFSET: 0x00DA81E0
+// FUNCTION: fn_51094
+void CPc::UpdateRidingPalette() {
+  const int job = this->GetEffectiveJob(-1);
+  if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
+    this->render.bodyPalette = 0;
+    if (job <= JT_THIEF_H) {
+      this->render.bodyPalette = 1;
+    }
+  } else {
+    const int bodyJob = g_session.GetBodyStyleJob(job);
+    this->render.bodyPalette = bodyJob >= JT_NOVICE_H && bodyJob <= JT_THIEF_H ? 1 : 0;
+  }
+}
+
+// OFFSET: 0x00DA8330
+// FUNCTION: fn_51095
+void CPc::DrawRobe(bool drawOnTop, int, int* order, const float* position, float x, float y, float distanceScale, float scale, float) {
+  if (this->robe <= 0 || this->isHelmRobe == true || (this->render.previousAnimation >= 64 && this->render.previousAnimation <= 71) ||
+      (this->blend == -1 && this->layerCellX == -1 && this->layerCellY == -1)) {
+    return;
+  }
+
+  if (this->IsDrawOnTop() == drawOnTop) {
+    if (this->sex == 0 && (this->GetEffectiveJob(-1) == JT_MADOGEAR || this->GetEffectiveJob(-1) == JT_MADOGEAR_H || this->GetEffectiveJob(-1) == JT_MADOGEAR_B)) {
+      return;
+    }
+
+    std::string sprName = g_session.GetRobeSprName(
+      this->GetEffectiveJob(-1), this->appearanceJob, this->sex, this->robe, this->isRiding, this->GetBodyCostume()
+    );
+    std::string actName = g_session.GetRobeActName(
+      this->GetEffectiveJob(-1), this->appearanceJob, this->sex, this->robe, this->isRiding, this->GetBodyCostume()
+    );
+    if (!ResourceMgr::Instance().Exists(sprName.c_str()) || !ResourceMgr::Instance().Exists(actName.c_str())) {
+      return;
+    }
+
+    CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName.c_str()));
+    CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName.c_str()));
+    if (!sprite || !action) {
+      return;
+    }
+
+    int frameIndex = this->render.curMotion;
+    int baseFrame = this->render.curMotion;
+    const int animation = this->render.previousAnimation;
+    if ((animation >= 0 && animation < 8) || (animation >= 16 && animation <= 22)) {
+      baseFrame = 0;
+    }
+
+    g_session.GetSyncedFrame(
+      static_cast<CActRes*>(this->GetEquipAction(1)), action, animation, baseFrame, this->render.motionStartTime, &frameIndex
+    );
+    const ActionFrame& frame = action->Frame(this->render.previousAnimation, frameIndex);
+    for (int index = 0; index < frame.cellCount; ++index) {
+      const SpriteFrameCell& cell = frame.Cell(index);
+      if (cell.image == -1) {
+        continue;
+      }
+
+      reinterpret_cast<unsigned char*>(&const_cast<SpriteFrameCell&>(cell).color)[3] =
+        static_cast<unsigned char>(g_session.GetRobeAlpha(this->robe));
+      const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
+
+      float bottomRhw;
+      float topRhw;
+      SpriteQuad quad;
+      tagRECT box;
+      std::uint32_t quadColor;
+      this->PrepareSprite(
+        *order, *order, distanceScale, cell, x, y, position, scale, &bottomRhw, &topRhw,
+        image, &quad, &box, &quadColor, 0, 0, !drawOnTop
+      );
+      if (!drawOnTop && g_modeMgr.GetGameMode()->camera->camera.pitch >= -40.0f) {
+        quad.bottomRhw = bottomRhw - 0.0000065f;
+        quad.topRhw = topRhw - 0.0000065f;
+      }
+
+      if (this->render.previousAnimation >= 58 && this->render.previousAnimation <= 61) {
+        quad.bottomRhw += 0.0000065f;
+        quad.topRhw += 0.0000065f;
+      }
+
+      if (drawOnTop && g_session.IsTopLayerRobe(this->robe)) {
+        if (g_cameraDistance < 320.0f) {
+          quad.bottomRhw = bottomRhw + 0.000251f;
+          quad.topRhw = topRhw + 0.000251f;
+        } else {
+          quad.bottomRhw = bottomRhw + 0.00011f;
+          quad.topRhw = topRhw + 0.00011f;
+        }
+      }
+
+      if (this->hover.translucentOther[0] == 1) {
+        quad.color = static_cast<unsigned char>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)) << 24 |
+                     (quad.color & 0xFFFFFF);
+      }
+
+      quad.image = image;
+      int blend = this->blend;
+      this->ApplyLayerEffects(
+        &quad, &cell, 0, &box, scale, bottomRhw, bottomRhw, topRhw, x, y, sprite->palette, image, &blend, 0, 0
+      );
+      if (g_session.IsScreenShakeActive()) {
+        this->DrawFlippedQuad(quad, sprite->palette, blend, x, y, 0);
+      } else {
+        this->DrawQuad(quad, sprite->palette, blend, 0.0f, 0.0f, 0);
+      }
+    }
+  }
+
+  ++*order;
+}
+
 // OFFSET: 0x00DA8C80
 // FUNCTION: fn_22566
 void CPc::RenderBodyOutline(int layer, const float* position, float x, float y, float distanceScale, float scale, float depth, std::uint32_t color) {
@@ -1105,6 +1220,174 @@ const ActionFrame& CPc::SelectStanceFrame(int layer, CActRes* actRes, int* anima
   }
 
   return current;
+}
+
+// OFFSET: 0x00DA9410
+// FUNCTION: fn_51096
+void CPc::OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) {
+  switch (layer) {
+  case SPRITE_LAYER_HEAD:
+    if (g_cameraDistance < 320.0f) {
+      quad.bottomRhw = bottomDepth + 0.000006f;
+      quad.topRhw = topDepth + 0.000006f;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = topDepth;
+    }
+    break;
+  case SPRITE_LAYER_WEAPON:
+    quad.bottomRhw = bottomDepth + 0.00006f;
+    quad.topRhw = topDepth + 0.00006f;
+    break;
+  case SPRITE_LAYER_HEAD_TOP:
+    if (g_cameraDistance < 320.0f) {
+      quad.bottomRhw = bottomDepth + 0.00004f;
+      quad.topRhw = 0.0001f + topDepth;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = 0.000045f + topDepth;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_MID:
+    if (this->accessory2 == ACCESSORY_BELIEVERS_CAP) {
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = 0.00035f;
+        quad.bottomRhw += bottomDepth;
+        quad.topRhw = 0.0006f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00001f;
+        quad.bottomRhw += bottomDepth;
+        quad.topRhw = 0.00015f + topDepth;
+      }
+      break;
+    }
+
+    switch (this->accessory3) {
+    case ACCESSORY_LOVE_CHEEK:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = 0.00025f + bottomDepth;
+        quad.topRhw = 0.0001f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00005f + bottomDepth;
+        quad.topRhw = 0.00005f + topDepth;
+      }
+      break;
+    case ACCESSORY_CHARLESTON_ANTENNA:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = bottomDepth + 0.00009f;
+        quad.topRhw = topDepth - 0.00005f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    case ACCESSORY_LITTLE_AQUARIUM:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = bottomDepth + 0.000027f + 0.0004f;
+        quad.topRhw = topDepth + 0.000027f + 0.0007f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00007f;
+        quad.topRhw = topDepth + 0.00017f;
+      }
+      break;
+    case ACCESSORY_C_BLACK_CAT:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = bottomDepth + 0.0002f;
+        quad.topRhw = topDepth + 0.0002f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00004f;
+        quad.topRhw = topDepth + 0.00006f;
+      }
+      break;
+    default:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = bottomDepth + 0.00003f;
+        quad.topRhw = topDepth + 0.00003f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    }
+    break;
+  case SPRITE_LAYER_HEAD_LOW:
+    switch (this->accessory) {
+    case ACCESSORY_JACK_CASTLE_BAT:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00019f + bottomDepth;
+        quad.topRhw = 0.00019f + topDepth;
+      }
+      break;
+    case ACCESSORY_WORG_IN_MOUTH:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00013f + bottomDepth;
+        quad.topRhw = 0.00013f + topDepth;
+      }
+      break;
+    case ACCESSORY_FLYING_GALAPAGO:
+    case ACCESSORY_WHISTLE:
+    case ACCESSORY_C_PORING_SOAP_PIPE:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = 0.0008f + bottomDepth;
+        quad.topRhw = 0.0008f + topDepth;
+      } else {
+        quad.bottomRhw = 0.00019f + bottomDepth;
+        quad.topRhw = 0.00019f + topDepth;
+      }
+      break;
+    case ACCESSORY_SURVIVE_ORB:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = bottomDepth + 0.0008f;
+        quad.topRhw = topDepth + 0.0008f;
+      } else {
+        quad.bottomRhw = bottomDepth + 0.00019f;
+        quad.topRhw = topDepth + 0.00019f;
+      }
+      break;
+    default:
+      if (g_cameraDistance < 320.0f) {
+        quad.bottomRhw = bottomDepth + 0.000027f;
+        quad.topRhw = topDepth + 0.000027f;
+      } else {
+        quad.bottomRhw = bottomDepth;
+        quad.topRhw = topDepth;
+      }
+      break;
+    }
+    break;
+  default:
+    quad.bottomRhw = bottomDepth;
+    quad.topRhw = topDepth;
+    break;
+  }
+
+  bool enabled = false;
+  double nearOffset = 0.0;
+  double farOffset = 0.0;
+  g_session.m_hotkeyScript->Call("OffsetItemPos_GetUppingBottomItem", "d>bll", this->accessory, &enabled, &nearOffset, &farOffset);
+
+  if (layer == SPRITE_LAYER_HEAD_LOW && enabled == true) {
+    if (0.0 == nearOffset) {
+      nearOffset = 0.00025;
+    }
+    if (0.0 == farOffset) {
+      farOffset = 0.0001;
+    }
+
+    if (g_cameraDistance < 320.0f) {
+      quad.bottomRhw = static_cast<float>(bottomDepth + nearOffset);
+      quad.topRhw = static_cast<float>(topDepth + nearOffset);
+    } else {
+      quad.bottomRhw = static_cast<float>(bottomDepth + farOffset);
+      quad.topRhw = static_cast<float>(topDepth + farOffset);
+    }
+  }
 }
 
 // OFFSET: 0x00DA99A0
@@ -1751,6 +2034,142 @@ int CPc::GetMonsterTransformJob() {
   return CGameActor::GetMonsterTransformJob();
 }
 
+// OFFSET: 0x00DAA620
+// FUNCTION: fn_51097
+CRes* CPc::LoadFirstJobAction() {
+  int job = 0;
+  switch (this->GetEffectiveJob(-1)) {
+    case JT_KNIGHT:
+    case JT_CRUSADER:
+    case JT_KNIGHT_H:
+    case JT_CRUSADER_H:
+      job = JT_SWORDMAN;
+      break;
+    case JT_WIZARD:
+    case JT_SAGE:
+    case JT_WIZARD_H:
+    case JT_SAGE_H:
+      job = JT_MAGICIAN;
+      break;
+    case JT_BLACKSMITH:
+    case JT_ALCHEMIST:
+    case JT_BLACKSMITH_H:
+    case JT_ALCHEMIST_H:
+      job = JT_MERCHANT;
+      break;
+    case JT_HUNTER:
+    case JT_BARD:
+    case JT_DANCER:
+    case JT_HUNTER_H:
+    case JT_BARD_H:
+    case JT_DANCER_H:
+      job = JT_ARCHER;
+      break;
+    case JT_PRIEST:
+    case JT_MONK:
+    case JT_PRIEST_H:
+    case JT_MONK_H:
+      job = JT_ACOLYTE;
+      break;
+    case JT_ASSASSIN:
+    case JT_ROGUE:
+    case JT_ASSASSIN_H:
+    case JT_ROGUE_H:
+      job = JT_THIEF;
+      break;
+    case JT_DEATHKNIGHT:
+    case JT_COLLECTOR:
+      job = JT_4W_SAILOR;
+      break;
+    case JT_STAR_B:
+    case JT_LINKER_B:
+    case JT_STAR_EMPEROR_B:
+    case JT_SOUL_REAPER_B:
+      job = 275;
+      break;
+    case JT_STAR:
+    case JT_LINKER:
+    case JT_STAR_EMPEROR:
+    case JT_SOUL_REAPER:
+    case JT_SKY_EMPEROR:
+    case JT_SOUL_ASCETIC:
+    case JT_SKY_EMPEROR2:
+      job = JT_4W_KID;
+      break;
+  }
+
+  const std::string name = g_session.GetBodyActionResourceName(job, this->sex, this->bodyStyle, 0);
+  return ResourceMgr::Instance().Load(name.c_str());
+}
+
+// OFFSET: 0x00DAA890
+// FUNCTION: fn_51098
+CRes* CPc::LoadFirstJobSprite() {
+  int job = 0;
+  switch (this->GetEffectiveJob(-1)) {
+    case JT_KNIGHT:
+    case JT_CRUSADER:
+    case JT_KNIGHT_H:
+    case JT_CRUSADER_H:
+      job = JT_SWORDMAN;
+      break;
+    case JT_WIZARD:
+    case JT_SAGE:
+    case JT_WIZARD_H:
+    case JT_SAGE_H:
+      job = JT_MAGICIAN;
+      break;
+    case JT_BLACKSMITH:
+    case JT_ALCHEMIST:
+    case JT_BLACKSMITH_H:
+    case JT_ALCHEMIST_H:
+      job = JT_MERCHANT;
+      break;
+    case JT_HUNTER:
+    case JT_BARD:
+    case JT_DANCER:
+    case JT_HUNTER_H:
+    case JT_BARD_H:
+    case JT_DANCER_H:
+      job = JT_ARCHER;
+      break;
+    case JT_PRIEST:
+    case JT_MONK:
+    case JT_PRIEST_H:
+    case JT_MONK_H:
+      job = JT_ACOLYTE;
+      break;
+    case JT_ASSASSIN:
+    case JT_ROGUE:
+    case JT_ASSASSIN_H:
+    case JT_ROGUE_H:
+      job = JT_THIEF;
+      break;
+    case JT_DEATHKNIGHT:
+    case JT_COLLECTOR:
+      job = JT_4W_SAILOR;
+      break;
+    case JT_STAR_B:
+    case JT_LINKER_B:
+    case JT_STAR_EMPEROR_B:
+    case JT_SOUL_REAPER_B:
+      job = 275;
+      break;
+    case JT_STAR:
+    case JT_LINKER:
+    case JT_STAR_EMPEROR:
+    case JT_SOUL_REAPER:
+    case JT_SKY_EMPEROR:
+    case JT_SOUL_ASCETIC:
+    case JT_SKY_EMPEROR2:
+      job = JT_4W_KID;
+      break;
+  }
+
+  const std::string name = g_session.GetBodySprName(job, this->sex, 0, 0);
+  return ResourceMgr::Instance().Load(name.c_str());
+}
+
 // OFFSET: 0x00DAAD80
 // FUNCTION: fn_22577
 __declspec(noinline) int CPc::JobActionBase(int state) {
@@ -1865,6 +2284,14 @@ CRes* CPc::GetEquipSprite(int slot) const {
 // FUNCTION: fn_22580
 std::int64_t CGrannyPc::GetWeapon() {
   return this->weaponPair;
+}
+
+// OFFSET: 0x00DAB170
+// FUNCTION: fn_51099
+bool CPc::IsTopLayerRobe() {
+  bool isTopLayer = false;
+  g_session.m_hotkeyScript->Call("IsTopLayer", "d>b", this->robe, &isTopLayer);
+  return isTopLayer;
 }
 
 // OFFSET: 0x00DAB250

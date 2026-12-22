@@ -102,6 +102,12 @@ public:
   CRes* GetEquipAction(unsigned slot) const;
   CRes* GetEquipSprite(int slot) const;
   int JobActionBase(int state);
+  CRes* LoadFirstJobAction();
+  CRes* LoadFirstJobSprite();
+  bool IsTopLayerRobe();
+  void UpdateRidingPalette();
+  void OffsetAccessoryLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth);
+  void DrawRobe(bool drawOnTop, int argument, int* order, const float* position, float x, float y, float distanceScale, float scale, float depth);
   bool IsCostumeOutfit() const;
   int GetDualWieldWeaponType(int first, int second);
   bool HasAppearanceOverride();
