@@ -36,6 +36,8 @@ public:
   CWorldViewField(WorldViewArea area, const std::string& name, const std::string& fieldName, const std::string& description);
   CWorldViewField(WorldViewArea area, const char* name, const char* fieldName, const char* description);
 
+  bool Contains(int x, int y) const;
+
   union {
     /* 0000 */ WorldViewArea area = {0, 0, 0, 0, 0};
     struct {
@@ -89,6 +91,7 @@ public:
 class CWorldViewWorld {
 public:
   CWorldViewWorld();
+  CWorldViewWorld(const std::string& name, const std::string& imageName);
   CWorldViewWorld(const char* name, const char* imageName);
   ~CWorldViewWorld();
 

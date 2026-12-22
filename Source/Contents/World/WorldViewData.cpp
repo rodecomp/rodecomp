@@ -63,7 +63,7 @@ void CWorldViewMap::ClearFields() {
 CWorldViewField* CWorldViewMap::FieldAt(int x, int y) {
   for (auto it = this->fields.begin(); it != this->fields.end(); ++it) {
     CWorldViewField* field = *it;
-    if (AreaContains(field->left, field->top, field->right, field->bottom, x, y)) {
+    if (field->Contains(x, y)) {
       return field;
     }
   }
@@ -76,9 +76,22 @@ __forceinline bool CWorldViewMap::Contains(int x, int y) const {
   return AreaContains(this->left, this->top, this->right, this->bottom, x, y);
 }
 
+// OFFSET: 0x00613EE0
+// FUNCTION: fn_51947
+bool CWorldViewField::Contains(int x, int y) const {
+  return AreaContains(this->left, this->top, this->right, this->bottom, x, y);
+}
+
 // OFFSET: 0x00612D50
 // FUNCTION: fn_46316
 CWorldViewWorld::CWorldViewWorld() = default;
+
+// OFFSET: 0x00612B90
+// FUNCTION: fn_51948
+CWorldViewWorld::CWorldViewWorld(const std::string& name, const std::string& imageName) {
+  this->name = name;
+  this->imageName = imageName;
+}
 
 // OFFSET: 0x00612C70
 // FUNCTION: fn_04345
@@ -175,7 +188,7 @@ CWorldViewMap* CWorldViewWorld::FindMapAt(unsigned int& mapIndex, int x, int y) 
     const CWorldViewMap* map = maps[index];
     if (map->id < 100 && !map->fields.empty()) {
       const CWorldViewField* first = map->fields.front();
-      if (AreaContains(first->left, first->top, first->right, first->bottom, x, y)) {
+      if (first->Contains(x, y)) {
         mapIndex = index;
         return this->maps[index];
       }
@@ -266,7 +279,7 @@ CWorldViewMap* CWorldViewWorld::MapAt(unsigned int& mapIndex, int x, int y) {
         }
       } else {
         const CWorldViewField* first = this->maps[index]->fields.front();
-        if (AreaContains(first->left, first->top, first->right, first->bottom, x, y)) {
+        if (first->Contains(x, y)) {
           mapIndex = index;
           return this->maps[index];
         }
