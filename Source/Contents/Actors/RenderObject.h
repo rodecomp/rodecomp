@@ -90,6 +90,10 @@ public:
   );
   int HoverHeight();
   void ScaleByPulse(float& scale) const;
+  void ApplySpinAngle(float& angle) const;
+  void ApplyStretch(float& top, float& bottom, float& left, float& right) const;
+  void UpdateDirectionalAnimation();
+  void ConvertPaletteToGray(class CPaletteRes* palette);
   void ScaleByFadePulse(float& scale) const;
   __declspec(noinline) void DrawPulseOutline(
     const SpriteFrameCell& cell, const tagRECT* box, float offset, float bottomRhw, float topRhw,

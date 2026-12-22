@@ -60,6 +60,7 @@
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/Models/GrannyModelResource.h"
+#include "Resource/Bitmap/PaletteResource.h"
 #include "Resource/Bitmap/EmblemResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
@@ -767,6 +768,94 @@ void CRenderObject::DrawStatusOverlays(SpriteQuad quad, const std::uint32_t* pal
 
   if ((this->render.flags & 0x40000) != 0) {
     this->DrawTintedQuad(quad, 255, 5, 5, palette);
+  }
+}
+
+// OFFSET: 0x00CAB150
+// FUNCTION: fn_51329
+void CGameActor::CloseActorTitleWindow() {
+  if (this->actorTitleWindow) {
+    g_windowMgr.Schedule(this->actorTitleWindow);
+    this->actorTitleWindow = nullptr;
+  }
+}
+
+// OFFSET: 0x00CAF030
+// FUNCTION: fn_51330
+void CGameActor::OpenWordDisplay() {
+  g_modeMgr.GetGameMode()->OpenWordDisplay(this);
+}
+
+// OFFSET: 0x00CAFDD0
+// FUNCTION: fn_51331
+void CRenderObject::ConvertPaletteToGray(CPaletteRes* palette) {
+  std::uint8_t gray[1024];
+  for (int index = 0; index < 256; ++index) {
+    const int source = palette->palette[index];
+    const int color = ((source & 0x1F) << 3) + ((source & 0x3E0) << 6) + ((source & 0x7C00) << 9) - 0x01000000;
+    gray[index * 4 + 3] = static_cast<std::uint8_t>(color >> 24);
+    const std::uint8_t value = static_cast<std::uint8_t>(((color >> 16) % 256 + (color >> 8) % 256 + color % 256) / 3);
+    gray[index * 4] = value;
+    gray[index * 4 + 1] = value;
+    gray[index * 4 + 2] = value;
+  }
+
+  ConvertSpritePalette(palette->palette, gray, 256);
+}
+
+// OFFSET: 0x00CAFEC0
+// FUNCTION: fn_51332
+void CRenderObject::UpdateDirectionalAnimation() {
+  this->render.previousAnimation = this->render.animation + this->Get8Dir(this->render.angle);
+}
+
+// OFFSET: 0x00CC1580
+// FUNCTION: fn_51333
+void CRenderObject::ApplySpinAngle(float& angle) const {
+  if ((this->render.flags & 0x40) != 0) {
+    const short phase = this->render.effectPhase;
+    if (phase <= 36) {
+      angle = 180.0f - g_sinTable[90 + phase * 5] * 180.0f;
+      if (angle >= 360.0f) {
+        angle -= 360.0f;
+      }
+    } else {
+      angle = 0.0f;
+    }
+  }
+}
+
+// OFFSET: 0x00CC1AE0
+// FUNCTION: fn_51334
+void CRenderObject::ApplyStretch(float& top, float& bottom, float&, float&) const {
+  if ((this->render.flags & 0x80) != 0) {
+    const short phase = this->render.effectPhase;
+    float factor = 0.0f;
+    if (phase <= 18) {
+      factor = g_sinTable[phase * 5] * 0.3f;
+    } else if (phase <= 20) {
+      factor = 0.3f;
+    } else if (phase <= 23) {
+      factor = static_cast<float>(23 - phase) * 0.1f;
+    }
+    factor *= bottom - top;
+    top -= factor;
+    bottom -= factor;
+  }
+
+  if ((this->render.flags & 0x20) != 0) {
+    const short phase = this->render.effectPhase;
+    float factor = 1.0f;
+    if (phase <= 3) {
+      factor = (100.0f - static_cast<float>(phase) * 20.0f) * 0.01f;
+    } else if (phase <= 33) {
+      int remainder = std::rand() % 6;
+      if (remainder < 0) {
+        remainder = 0;
+      }
+      factor = 0.4f - static_cast<float>(remainder) * 0.01f;
+    }
+    top += (bottom - top) * (1.0f - factor);
   }
 }
 
@@ -1881,7 +1970,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     break;
   }
 
-  this->render.previousAnimation = this->Get8Dir(this->render.angle) + this->render.animation;
+  this->UpdateDirectionalAnimation();
   const int previous = this->render.state;
   if (previous == ST_STAND || previous == ST_SIT) {
     this->render.previousState = previous;
@@ -5110,10 +5199,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       if (!g_session.IsGuildMemberAccount(this->render.accountId)) {
         this->ClearSiegeNameWindow();
       }
-      if (this->actorTitleWindow) {
-        g_windowMgr.Schedule(this->actorTitleWindow);
-        this->actorTitleWindow = nullptr;
-      }
+      this->CloseActorTitleWindow();
     } else {
       if (notify) {
         this->SendMsg(nullptr, AM_MAKE_SMOKE_FFECT, 0, 0, 0, 0, 0, 0);
@@ -5165,10 +5251,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       if (!g_session.IsGuildMemberAccount(this->render.accountId)) {
         this->ClearSiegeNameWindow();
       }
-      if (this->actorTitleWindow) {
-        g_windowMgr.Schedule(this->actorTitleWindow);
-        this->actorTitleWindow = nullptr;
-      }
+      this->CloseActorTitleWindow();
     } else {
       this->render.visible = 1;
       this->render.enabled = 1;
@@ -5297,10 +5380,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       if (!g_session.IsGuildMemberAccount(this->render.accountId)) {
         this->ClearSiegeNameWindow();
       }
-      if (this->actorTitleWindow) {
-        g_windowMgr.Schedule(this->actorTitleWindow);
-        this->actorTitleWindow = nullptr;
-      }
+      this->CloseActorTitleWindow();
     } else {
       this->render.visible = 1;
       this->render.shadowVisible = 1;

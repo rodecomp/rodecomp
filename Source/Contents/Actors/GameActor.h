@@ -315,6 +315,8 @@ public:
   void UpdateStateEffects();
   void ReleaseAttachments();
   void ClearSiegeNameWindow();
+  void CloseActorTitleWindow();
+  void OpenWordDisplay();
   void RefreshGuildEmblemWindow();
   void NotifyCellMove(const float* x, const float* z);
   void ProcessDamageMessages();
