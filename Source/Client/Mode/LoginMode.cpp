@@ -104,6 +104,7 @@
 #include <windows.h>
 #include <shellapi.h>
 #include <iphlpapi.h>
+#include <nb30.h>
 #include <new>
 #include <random>
 #include <timeapi.h>
@@ -4115,4 +4116,65 @@ void CLoginMode::OnChangeState(int value) {
   default:
     break;
   }
+}
+
+#pragma pack(push, 1)
+struct PcBangLoginPacket {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::uint32_t version;
+  /* 0006 */ char name[24];
+  /* 001E */ char password[24];
+  /* 0036 */ unsigned char clientType;
+  /* 0037 */ char ip[16];
+  /* 0047 */ char mac[13];
+};
+#pragma pack(pop)
+
+struct AdapterStatusBuffer {
+  /* 0000 */ ADAPTER_STATUS status;
+  /* 003C */ NAME_BUFFER names[30];
+};
+
+// GLOBAL: gl_30424
+AdapterStatusBuffer g_adapterStatus;
+
+// OFFSET: 0x00D9B210
+// FUNCTION: fn_51832
+void CLoginMode::SendPcBangLogin() {
+  PcBangLoginPacket packet;
+  packet.id = ID_CA_LOGIN_PCBANG;
+  packet.version = g_serviceFlag07;
+  std::memcpy(packet.name, this->m_accountId, sizeof(packet.name));
+  std::memcpy(packet.password, this->m_password, sizeof(packet.password));
+  packet.clientType = static_cast<unsigned char>(GetClientType());
+
+  NCB ncb;
+  std::memset(&ncb, 0, sizeof(ncb));
+  ncb.ncb_command = NCBRESET;
+  ncb.ncb_lana_num = 0;
+  Netbios(&ncb);
+  std::memset(&ncb, 0, sizeof(ncb));
+  ncb.ncb_command = NCBASTAT;
+  ncb.ncb_lana_num = 0;
+  std::strcpy(reinterpret_cast<char*>(ncb.ncb_callname), "*               ");
+  ncb.ncb_buffer = reinterpret_cast<unsigned char*>(&g_adapterStatus);
+  ncb.ncb_length = sizeof(g_adapterStatus);
+  if (Netbios(&ncb) == NRC_GOODRET) {
+    sprintf(packet.mac, OBFUSCATE_TEXT("%02x%02x%02x%02x%02x%02x\n", 0x454D31872BB3EDCBULL), g_adapterStatus.status.adapter_address[0],
+            g_adapterStatus.status.adapter_address[1], g_adapterStatus.status.adapter_address[2], g_adapterStatus.status.adapter_address[3],
+            g_adapterStatus.status.adapter_address[4], g_adapterStatus.status.adapter_address[5]);
+  } else {
+    std::strcpy(packet.mac, OBFUSCATE_TEXT("111111111111", 0xE33F2FF779878559ULL));
+  }
+
+  char hostName[100];
+  gethostname(hostName, sizeof(hostName));
+  hostent* resolved = gethostbyname(hostName);
+  if (resolved == nullptr) {
+    std::strcpy(packet.ip, OBFUSCATE_TEXT("111.111.111.111", 0xF15F8785CDE369BFULL));
+  } else {
+    std::strcpy(packet.ip, inet_ntoa(*reinterpret_cast<in_addr*>(resolved->h_addr_list[0])));
+  }
+
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
 }
