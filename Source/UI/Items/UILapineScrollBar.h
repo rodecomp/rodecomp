@@ -29,8 +29,7 @@ public:
   // FUNCTION: fn_46541
   UILapineUpgradeBox_IngredientListWnd(int width, int height)
       : UIScrollWnd(width, height, 0), minRefine(0), maxRefine(20) {
-    this->UIWindow::Resize(width, height);
-    static_cast<UIWindow*>(this)->OnCreate(width, height);
+    this->Create(width, height);
   }
   ~UILapineUpgradeBox_IngredientListWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
@@ -38,6 +37,7 @@ public:
   void Paint() override;
   void OnWheel(int argument) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
+  void Create(int width, int height);
   UILapineUpgradeBox_IngredientInfoWnd* FindSelected();
   bool AddIngredient(std::uint32_t identity);
   bool CanUseIngredient(std::uint32_t identity);
@@ -69,6 +69,8 @@ public:
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   unsigned char AddIngredient(std::uint32_t id);
+  void Create(int width, int height);
+  UIIngredientInfoWnd* FindSelected();
   bool TransferIngredient(std::uint32_t id, int quantity);
   bool CanUseIngredient(std::uint32_t identity);
 

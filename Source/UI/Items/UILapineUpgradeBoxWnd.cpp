@@ -81,6 +81,13 @@ UILapineUpgradeBoxWnd::~UILapineUpgradeBoxWnd() {
   connection.Send(packetSize, &packet);
 }
 
+// OFFSET: 0x006035A0
+// FUNCTION: fn_51954
+void UILapineUpgradeBox_IngredientListWnd::Create(int width, int height) {
+  this->UIWindow::Resize(width, height);
+  this->OnCreate(width, height);
+}
+
 // OFFSET: 0x006035D0
 // FUNCTION: fn_04193
 void UILapineUpgradeBoxWndNoop() {}

@@ -30,6 +30,13 @@
 #include <windows.h>
 #include <timeapi.h>
 
+// OFFSET: 0x005FF7D0
+// FUNCTION: fn_51953
+void UILapineBox_IngredientListWnd::Create(int width, int height) {
+  this->UIWindow::Resize(width, height);
+  this->OnCreate(width, height);
+}
+
 // OFFSET: 0x005FF800
 // FUNCTION: fn_04148
 void UILapineScrollBarNoop() {}
@@ -134,8 +141,7 @@ void UILapineBox_IngredientListWnd::Paint() {
 // FUNCTION: fn_45447
 UILapineBox_IngredientListWnd::UILapineBox_IngredientListWnd(int width, int height)
     : UIScrollWnd(width, height, 0), minRefine(0), maxRefine(20) {
-  this->UIWindow::Resize(width, height);
-  static_cast<UIWindow*>(this)->OnCreate(width, height);
+  this->Create(width, height);
 }
 
 // OFFSET: 0x005FF820

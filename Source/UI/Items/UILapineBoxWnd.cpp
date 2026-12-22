@@ -45,6 +45,19 @@ UILapineBoxWnd::UILapineBoxWnd()
       moveButton(nullptr), ingredientList(nullptr), ingredientId(0), noticeTick(0), noticeDuration(3000), waiting(0) {
 }
 
+// OFFSET: 0x00602580
+// FUNCTION: fn_51952
+UIIngredientInfoWnd* UILapineBox_IngredientListWnd::FindSelected() {
+  for (auto it = this->items.begin(); it != this->items.end(); ++it) {
+    UIIngredientInfoWnd* entry = *it;
+    if (entry->selected == 1) {
+      return entry;
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x006025B0
 // FUNCTION: fn_46616
 bool UILapineBox_IngredientListWnd::TransferIngredient(std::uint32_t id, int quantity) {
