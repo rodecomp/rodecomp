@@ -8,6 +8,12 @@ class UICashEmotionSprBtn : public UISpriteButton2 {
 
 public:
   UICashEmotionSprBtn(UIWindow* target);
+
+  // OFFSET: 0x007CC8D0
+  // FUNCTION: fn_51367
+  ~UICashEmotionSprBtn() override {
+  }
+
   void Paint() override;
   void OnMouseHover(int x, int y) override;
 
