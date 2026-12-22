@@ -83,24 +83,25 @@ int CSession::AddAchievementJobTitle(int id) {
   return value;
 }
 
-// INLINED
-static SessionRecord6144* FindOrRegisterAchievement(std::map<int, SessionRecord6144>& achievements, int id) {
-  auto record = achievements.find(id);
-  if (record != achievements.end()) {
+// OFFSET: 0x00E25A70
+// FUNCTION: fn_51586
+SessionRecord6144* CSession::FindOrRegisterAchievement(int id) {
+  auto record = this->achievements.find(id);
+  if (record != this->achievements.end()) {
     return &record->second;
   }
 
   SessionRecord6144 initial;
-  achievements.insert(std::make_pair(id, initial));
-  achievements[id].registered = 1;
-  return &achievements[id];
+  this->achievements.insert(std::make_pair(id, initial));
+  this->achievements[id].registered = 1;
+  return &this->achievements[id];
 }
 
 // OFFSET: 0x00E06580
 // FUNCTION: fn_23737
 bool CSession::ToggleTrackedAchievement(int id) {
   auto found = std::find_if(this->trackedAchievements.begin(), this->trackedAchievements.end(), [id](SessionRecord6178 record) { return id == record.id; });
-  SessionRecord6144* progress = FindOrRegisterAchievement(this->achievements, id);
+  SessionRecord6144* progress = this->FindOrRegisterAchievement(id);
   if (!progress) {
     return false;
   }

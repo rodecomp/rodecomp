@@ -163,6 +163,20 @@ bool CSession::IsNavigationActive() {
   return true;
 }
 
+// OFFSET: 0x00DFA840
+// FUNCTION: fn_51579
+int CSession::IsItemSlotListFull() {
+  int count = 0;
+
+  for (int i = 0; i < 10; ++i) {
+    if (this->m_itemSlots[i].quantity) {
+      ++count;
+    }
+  }
+
+  return count == 10;
+}
+
 // OFFSET: 0x00DFA8D0
 // FUNCTION: fn_23580
 bool CSession::HasJobShieldSprite(int job, int shield) const {
@@ -1822,6 +1836,26 @@ bool CSession::IsCostumeJob(int job) const {
   case JT_HANBOK:
   case JT_OKTOBERFEST:
   case JT_SUMMER2:
+    return true;
+  default:
+    return false;
+  }
+}
+
+// OFFSET: 0x00E1E1B0
+// FUNCTION: fn_51582
+bool CSession::IsKagerouOboroClass(int job) const {
+  switch (job) {
+  case JT_KAGEROU:
+  case JT_OBORO:
+  case JT_FROG_KAGEROU:
+  case JT_FROG_OBORO:
+  case JT_KAGEROU_B:
+  case JT_OBORO_B:
+  case JT_FROG_KAGEROU_B:
+  case JT_FROG_OBORO_B:
+  case JT_SHINKIRO:
+  case JT_SHIRANUI:
     return true;
   default:
     return false;
