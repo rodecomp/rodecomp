@@ -935,7 +935,6 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
 
       int side[2];
       side[0] = angle - 15;
-      side[1] = angle + 15;
       const int leftAngle = side[0] < 0 ? side[0] + 360 : side[0];
       vector3d left;
       left.x = this->state.slots[ec].maxHeight * g_cosTable[leftAngle];
@@ -945,6 +944,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
       left.y = leftX * g_sinTable[this->state.slots[ec].rotStart] + this->state.slots[ec].height[0];
       const float rotCos = g_cosTable[this->state.slots[ec].rotStart];
       const float rotSin = g_sinTable[this->state.slots[ec].rotStart];
+      side[1] = angle + 15;
       const int rightAngle = side[1] >= 360 ? side[1] - 360 : side[1];
       vector3d right;
       right.x = this->state.slots[ec].maxHeight * g_cosTable[rightAngle];
