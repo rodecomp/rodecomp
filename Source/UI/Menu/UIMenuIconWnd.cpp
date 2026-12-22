@@ -507,3 +507,8 @@ int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
   return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
 }
+
+// OFFSET: 0x0084A560
+// FUNCTION: fn_51286
+UIMenuIconWnd::~UIMenuIconWnd() = default;
+

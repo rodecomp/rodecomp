@@ -35,6 +35,7 @@ public:
 class UIMenuIconWnd : public UIFrameWnd {
 public:
   UIMenuIconWnd();
+  ~UIMenuIconWnd() override;
 
   /* 00B4 */ std::map<int, UIButton*> menuButtons;
   /* 00BC */ std::map<int, UIButton*> notificationButtons;
