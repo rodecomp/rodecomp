@@ -17,6 +17,7 @@
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIPadding.h"
+#include "UI/Window/UIProgressBar.h"
 #include "UI/Text/UIStaticTextControl.h"
 #include "UI/Text/UITextViewerControl.h"
 #include "UI/Lists/UIVScrollBar.h"
@@ -1849,6 +1850,54 @@ void CUIHScrollBar::SetThumbImages(const std::string& top, const std::string& mi
 // FUNCTION: fn_14536
 bool CUIPadding::CanHitTest() {
   return false;
+}
+
+// OFFSET: 0x009EAB80
+// FUNCTION: fn_52348
+void CUIProgressBar::Paint() {
+  if (this->background) {
+    this->DrawBitmap(0, 0, this->background, false);
+  } else {
+    this->ClearSurface(0xFFFF00FF);
+  }
+
+  CBitmapRes* bar = this->bar;
+  if (!bar) {
+    return;
+  }
+
+  switch (this->direction) {
+  case PROGRESS_HORIZONTAL: {
+    const int filled = this->percent * bar->image.width / 100;
+    const int x = this->background ? (this->background->image.width - bar->image.width) / 2 : 0;
+    const int y = this->background ? (this->background->image.height - bar->image.height) / 2 : 0;
+    this->DrawBitmapRegion(x, y, bar, false, false, 0, 0, filled, bar->image.height);
+    break;
+  }
+  case PROGRESS_VERTICAL: {
+    const int empty = (100 - this->percent) * bar->image.height / 100;
+    const int x = this->background ? (this->background->image.width - bar->image.width) / 2 : 0;
+    const int y = this->background ? (this->background->image.height - bar->image.height) / 2 : 0;
+    this->DrawBitmapRegion(x, y + empty, bar, false, false, 0, empty, bar->image.width, bar->image.height);
+    break;
+  }
+  }
+}
+
+// OFFSET: 0x009EACD0
+// FUNCTION: fn_52349
+void CUIProgressBar::LoadSkin(bool resolveSkin) {
+  this->background = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->backgroundName, resolveSkin));
+  this->bar = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->barName, resolveSkin));
+}
+
+// OFFSET: 0x009EADC0
+// FUNCTION: fn_52350
+void CUIProgressBar::SetImages(const std::string& background, const std::string& bar) {
+  this->backgroundName = background;
+  this->barName = bar;
+  this->LoadSkin(false);
+  this->Invalidate();
 }
 
 // OFFSET: 0x009EAE20
