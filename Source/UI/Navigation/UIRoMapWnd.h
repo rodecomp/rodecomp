@@ -118,6 +118,11 @@ public:
   __declspec(noinline) void RefreshPartyRecords();
   bool AddRelatedName(std::string map, std::string name);
   __declspec(noinline) bool LocateRecord(WorldViewRecord& record);
+  bool IsSelectedArea(const WorldViewArea& area) const;
+  int MapPositionListAt(int x, int y) const;
+  float ElapsedSeconds();
+  bool IsKafraServiceMap(std::string mapName);
+  void HoverRecordAt(int x, int y);
 
 private:
   /* 00B4 */ std::list<WorldViewRecord> m_records;

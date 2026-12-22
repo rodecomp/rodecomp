@@ -495,6 +495,83 @@ void UIRoMapWnd::DrawRecordFaces(int) {
   }
 }
 
+// OFFSET: 0x00916EF0
+// FUNCTION: fn_51858
+bool UIRoMapWnd::IsSelectedArea(const WorldViewArea& area) const {
+  const WorldViewRecord* selected = this->selectedRecord;
+  if (selected != nullptr && area.left == selected->area.left && area.right == selected->area.right && area.top == selected->area.top &&
+      area.bottom == selected->area.bottom) {
+    return true;
+  }
+
+  return false;
+}
+
+// OFFSET: 0x0091C600
+// FUNCTION: fn_51859
+int UIRoMapWnd::MapPositionListAt(int x, int y) const {
+  const WorldViewRecord* selected = this->selectedRecord;
+  if (selected != nullptr && selected->area.left < x && selected->area.right > x && selected->area.top < y && selected->area.bottom > y) {
+    return -1;
+  }
+
+  for (std::map<int, MapPosEntry>::iterator it = g_session.m_mapPosBounds.begin(); it != g_session.m_mapPosBounds.end(); ++it) {
+    const MapPosRect& rect = it->second.rect;
+    if (rect.left < x && rect.right > x && rect.top < y && rect.bottom > y) {
+      return it->first;
+    }
+  }
+
+  return -1;
+}
+
+// OFFSET: 0x0091C6B0
+// FUNCTION: fn_51860
+float UIRoMapWnd::ElapsedSeconds() {
+  if (this->m_resetTime == 1) {
+    this->m_lastTime = timeGetTime();
+    this->m_resetTime = 0;
+  }
+
+  const std::uint32_t now = timeGetTime();
+  const std::uint32_t delta = now - this->m_lastTime;
+  this->m_lastTime = now;
+  return static_cast<float>(delta) / 1000.0f;
+}
+
+// OFFSET: 0x0091E730
+// FUNCTION: fn_51861
+bool UIRoMapWnd::IsKafraServiceMap(std::string mapName) {
+  return g_kafraServiceMapList.find(mapName) != g_kafraServiceMapList.end();
+}
+
+// OFFSET: 0x00940D00
+// FUNCTION: fn_51863
+void UIRoMapWnd::HoverRecordAt(int x, int y) {
+  const int currentWorld = g_worldViewMgr.currentWorld;
+  this->hoveredRecord = nullptr;
+  for (auto it = this->m_records.begin(); it != this->m_records.end(); ++it) {
+    if (currentWorld == it->worldIndex && it->area.left < x && it->area.right > x && it->area.top < y && it->area.bottom > y) {
+      this->hoveredRecord = &*it;
+      break;
+    }
+  }
+
+  this->Invalidate();
+}
+
+// OFFSET: 0x00933D00
+// FUNCTION: fn_51865
+void CFlyingShipRouteInfo::Reset() {
+  if (this->m_moving) {
+    this->routeReset = 1;
+    this->segmentIndex = 0;
+    this->travelledDistance = 0.0f;
+    this->m_moving = 0;
+    this->m_routeBuilt = 0;
+  }
+}
+
 // OFFSET: 0x0091E670
 // FUNCTION: fn_45669
 bool UIRoMapWnd::AddRelatedName(std::string map, std::string name) {

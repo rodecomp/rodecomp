@@ -46,6 +46,7 @@ public:
   __declspec(noinline) bool UpdateRoute(WorldViewRecord* record);
   void UpdateAnimation(UIRoMapWnd* wnd, float elapsed);
   void Update(UIRoMapWnd* wnd, float elapsed);
+  void Reset();
 
   /* 0004 */ std::vector<RoMapMarker> entries;
   /* 0010 */ int unknown_0010;
