@@ -198,6 +198,7 @@ public:
   void Apply() override;
   void Refresh() override;
   void OnSelect(CUIRadioButton* button);
+  void SetPriority(int priorityClass);
 
   /* 0084 */ CUIRadioButton* m_highButton;
   /* 0088 */ CUIStaticText* m_highText;
@@ -216,6 +217,7 @@ public:
   void Apply() override;
   void Refresh() override;
   void OnSelect(CUIRadioButton* button);
+  void SetSpamAllowed(bool allowed);
 
   /* 0084 */ CUIRadioButton* m_onButton;
   /* 0088 */ CUIStaticText* m_onText;

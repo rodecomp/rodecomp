@@ -273,6 +273,39 @@ template <class T, class D> int CUIComboBox<T, D>::AddItem(const D& value, bool 
   return index;
 }
 
+// OFFSET: 0x00A3E7A0
+// FUNCTION: fn_52222
+template <>
+int CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::AddItem(const RenderAdapter& value, bool refresh) {
+  const int index = this->listBox->AddData(value, false);
+  if (refresh) {
+    this->UpdateListHeight();
+  }
+  return index;
+}
+
+// OFFSET: 0x00A3E880
+// FUNCTION: fn_52224
+template <>
+int CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::AddItem(const DisplayMode& value, bool refresh) {
+  const int index = this->listBox->AddData(value, false);
+  if (refresh) {
+    this->UpdateListHeight();
+  }
+  return index;
+}
+
+// OFFSET: 0x00A3E980
+// FUNCTION: fn_52226
+template <>
+int CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::AddItem(const RenderBackend& value, bool refresh) {
+  const int index = this->listBox->AddData(value, false);
+  if (refresh) {
+    this->UpdateListHeight();
+  }
+  return index;
+}
+
 // INLINED
 template <class T, class D> void SetListSize(CUIListBoxEx<T, D>* list, int width, int height, int itemWidth, int rowHeight) {
   list->itemWidth = itemWidth;
@@ -582,7 +615,7 @@ void CUIGroupGraphics::LoadAdapters() {
 
   const std::vector<RenderAdapter> adapters = EnumerateRenderAdapters(this->GetPendingBackend());
   for (const RenderAdapter& adapter : adapters) {
-    this->m_adapterCombo->listBox->AddData(adapter, false);
+    this->m_adapterCombo->AddItem(adapter, false);
   }
   this->m_adapterCombo->UpdateListHeight();
 
@@ -604,7 +637,7 @@ void CUIGroupGraphics::LoadModes() {
 
   const std::vector<DisplayMode> modes = EnumerateDisplayModes(this->GetPendingBackend(), this->m_pendingAdapter.ordinal);
   for (const DisplayMode& mode : modes) {
-    this->m_modeCombo->listBox->AddData(mode, false);
+    this->m_modeCombo->AddItem(mode, false);
   }
   this->m_modeCombo->UpdateListHeight();
 
@@ -653,7 +686,7 @@ void CUIGroupGraphicsAPI::LoadBackends() {
 
   const std::vector<RenderBackend> backends = EnumerateRenderBackends();
   for (const RenderBackend& backend : backends) {
-    this->m_combo->listBox->AddData(backend, false);
+    this->m_combo->AddItem(backend, false);
   }
   this->m_combo->UpdateListHeight();
 
@@ -783,6 +816,21 @@ void CUIGroupLogInOut::SetEnabled(bool enabled) {
   g_serviceOptions.Set(TT_LOGINOUT_ON_OFF, enabled);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(enabled ? MSI_LOGINOUT_ON : MSI_LOGINOUT_OFF)), 0x64FFFF, 0, 0, 0);
+}
+
+// OFFSET: 0x00A3F620
+// FUNCTION: fn_52228
+void CUIGroupProcessPriority::SetPriority(int priorityClass) {
+  g_session.m_priorityClass = priorityClass;
+  const HANDLE process = GetCurrentProcess();
+  SetPriorityClass(process, priorityClass);
+}
+
+// OFFSET: 0x00A3F640
+// FUNCTION: fn_52230
+void CUIGroupRodexSpam::SetSpamAllowed(bool allowed) {
+  RodexSpamOptionPacket packet = {0x0B93, USER_CONFIG_RODEX_SPAM_FILTER, !allowed};
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(static_cast<std::int16_t>(packet.id)), &packet);
 }
 
 // OFFSET: 0x00A3F6B0
