@@ -26,8 +26,13 @@
 #include "UI/Status/UIHomunInfoWnd.h"
 #include "UI/Login/UILoginOTPWnd.h"
 #include "UI/Login/UILoginWnd.h"
+#include "UI/Login/UIMakeCharWnd.h"
+#include "UI/Login/UISelectServerWnd.h"
 #include "UI/Dialogs/UIMessageBox.h"
+#include "UI/Dialogs/UIMessageBoxAutoreturn.h"
+#include "UI/Dialogs/UITalkboxTrapInputWnd.h"
 #include "UI/Status/UIPetInfoWnd.h"
+#include "UI/Status/UIMerInfoWnd.h"
 #include "UI/Dialogs/UINormalMB.h"
 #include "UI/Monster/UIMonsterInfoWnd.h"
 #include "Client/Mode/ModeMgr.h"
@@ -36,6 +41,8 @@
 #include "Client/Input/InputCharset.h"
 #include "Client/Input/Mouse.h"
 #include "UI/Replay/UIReplayListBox.h"
+#include "UI/Replay/UIReplayControlWnd.h"
+#include "UI/Replay/UISelectReplayDataWnd.h"
 #include "UI/Replay/UIReplayRECControlWnd.h"
 #include "UI/Dialogs/UINoticeWnd.h"
 #include "UI/Window/UIFrameWnd.h"
@@ -105,9 +112,25 @@ UIHomunInfoWnd::~UIHomunInfoWnd() {
 // FUNCTION: fn_11679
 __declspec(noinline) UILoginWnd::~UILoginWnd() = default;
 
+// OFFSET: 0x008A50F0
+// FUNCTION: fn_51358
+UIMakeCharWnd::~UIMakeCharWnd() = default;
+
+// OFFSET: 0x008A5190
+// FUNCTION: fn_51366
+UIMerInfoWnd::~UIMerInfoWnd() = default;
+
 // OFFSET: 0x008A5220
 // FUNCTION: fn_11680
 __declspec(noinline) UIMessageBox::~UIMessageBox() = default;
+
+// OFFSET: 0x008A52E0
+// FUNCTION: fn_51350
+UIMessageBoxAutoreturn::~UIMessageBoxAutoreturn() = default;
+
+// OFFSET: 0x008A5390
+// FUNCTION: fn_51361
+UIMonsterInfoWnd::~UIMonsterInfoWnd() = default;
 
 // OFFSET: 0x008A54C0
 // FUNCTION: fn_11681
@@ -121,6 +144,10 @@ UIPetInfoWnd::~UIPetInfoWnd() {
 // FUNCTION: fn_48546
 UIReplayButton::~UIReplayButton() = default;
 
+// OFFSET: 0x008A55D0
+// FUNCTION: fn_51363
+UIReplayControlWnd::~UIReplayControlWnd() = default;
+
 // OFFSET: 0x008A5660
 // FUNCTION: fn_48547
 UIReplayListBox::~UIReplayListBox() = default;
@@ -131,6 +158,18 @@ __declspec(noinline) UIReplayRECControlWnd::~UIReplayRECControlWnd() {
   this->recordStart = 0;
   this->mode = 0;
 }
+
+// OFFSET: 0x008A5760
+// FUNCTION: fn_51364
+UISelectReplayDataWnd::~UISelectReplayDataWnd() = default;
+
+// OFFSET: 0x008A57F0
+// FUNCTION: fn_51360
+UISelectServerWnd::~UISelectServerWnd() = default;
+
+// OFFSET: 0x008A5890
+// FUNCTION: fn_51353
+UITalkboxTrapInputWnd::~UITalkboxTrapInputWnd() = default;
 
 // OFFSET: 0x005C4640
 // FUNCTION: fn_03570
