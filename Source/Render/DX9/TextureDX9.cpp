@@ -12,6 +12,7 @@
 #include <atlbase.h>
 #include <cstring>
 #include <memory>
+#include <tuple>
 #include <wrl/client.h>
 
 namespace {
@@ -182,10 +183,7 @@ bool CTextureDX9::Create(int width, int height, int format) {
 
   const bool renderTarget = this->m_renderTarget;
   DWORD usage = renderTarget ? 0 : D3DUSAGE_DYNAMIC;
-  UINT size[2];
-  const UINT* adjusted = this->m_owner->AdjustTextureDimensions(size, width, height);
-  this->m_textureWidth = adjusted[0];
-  this->m_textureHeight = adjusted[1];
+  std::tie(this->m_textureWidth, this->m_textureHeight) = this->m_owner->AdjustTextureDimensions(width, height);
   this->m_format = format;
   UINT levels;
 

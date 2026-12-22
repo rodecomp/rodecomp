@@ -5,6 +5,8 @@
 #include "Render/DX9/SurfaceDX9.h"
 #include "Render/DX9/TextureDX9.h"
 
+#include <utility>
+
 class DeviceOwnerDX9 {
 public:
   DeviceOwnerDX9();
@@ -17,7 +19,7 @@ public:
   __declspec(noinline) HRESULT AcquireBackBuffer();
   void SetInitialStates();
 
-  UINT* AdjustTextureDimensions(UINT* output, UINT width, UINT height) const;
+  std::pair<UINT, UINT> AdjustTextureDimensions(UINT width, UINT height) const;
   bool CanAutoGenerateMipmaps(D3DFORMAT format) const;
   HRESULT Close();
   void UpdateMipmapFiltering();

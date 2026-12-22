@@ -58,7 +58,7 @@ bool DisplayModeSelectorDX9::Select(D3DSCANLINEORDERING ordering) {
 
 // OFFSET: 0x0054B980
 // FUNCTION: fn_01910
-UINT* DeviceOwnerDX9::AdjustTextureDimensions(UINT* output, UINT width, UINT height) const {
+std::pair<UINT, UINT> DeviceOwnerDX9::AdjustTextureDimensions(UINT width, UINT height) const {
   const auto roundUp = [](UINT value) {
     --value;
     value |= value >> 1;
@@ -87,9 +87,7 @@ UINT* DeviceOwnerDX9::AdjustTextureDimensions(UINT* output, UINT width, UINT hei
     }
   }
 
-  output[0] = width;
-  output[1] = height;
-  return output;
+  return {width, height};
 }
 
 // OFFSET: 0x0054BD10
