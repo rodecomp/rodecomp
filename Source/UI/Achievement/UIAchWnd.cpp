@@ -267,6 +267,14 @@ void UIAchievementWnd::CreateTab() {
   this->tab->SetLabel(LookupMessage(MSI_ACHIEVEMENT_TAB_ACHIEVEMENT), 6, -1);
 }
 
+// OFFSET: 0x007B5070
+// FUNCTION: fn_50844
+void UIAchievementWnd::SetTabLabel(int messageId, int group, int sub, bool always) {
+  if (this->tab && (always || g_achievementMgr->GetAchievementCount(group, sub) > 0)) {
+    this->tab->SetLabel(LookupMessage(messageId), group, sub);
+  }
+}
+
 // OFFSET: 0x007B52E0
 // FUNCTION: fn_09214
 void UIAchUpperWnd::OnCreate(int, int) {
