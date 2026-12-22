@@ -39,6 +39,7 @@ public:
   void FillRouteList();
   bool LoadRoute(int index);
   bool ClearHistory();
+  void RestoreSearch();
 
 protected:
   void DrawRouteLabels(int activeLabel);

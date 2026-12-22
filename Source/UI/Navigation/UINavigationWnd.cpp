@@ -901,6 +901,22 @@ std::string UINavigationWnd::MobAmountText(int flag) {
   return kind;
 }
 
+// OFFSET: 0x0091EB10
+// FUNCTION: fn_51011
+void UINavigationWnd::RestoreSearch() {
+  this->m_titleBar->SetText(g_navigationManager.searchText.c_str());
+  this->m_searchType->Select(g_navigationManager.searchType);
+  this->FillRouteList();
+  this->RefreshRouteList();
+  if (g_navigationManager.viewMode == NAVIGATION_VIEW_INACTIVE) {
+    g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);
+  }
+  this->RefreshHeaderTexts(g_navigationManager.viewMode);
+  this->ApplyMinimized();
+  g_navigationManager.LoadTargetPreview();
+  this->Invalidate();
+}
+
 // OFFSET: 0x0093D620
 // FUNCTION: fn_12769
 void UINavigationWnd::FillRouteList() {
