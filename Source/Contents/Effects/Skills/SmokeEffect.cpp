@@ -113,12 +113,18 @@ __forceinline void CSmokeEffect::UpdateParticle(CSpriteParticle* particle) {
   }
 }
 
+// OFFSET: 0x00B76DC0
+// FUNCTION: fn_51388
+void CSmokeEffect::RenderParticle(CSpriteParticle* particle) {
+  if (particle && particle->columnIndex < this->visibleCount) {
+    particle->Draw(1);
+  }
+}
+
 // OFFSET: 0x00B76D80
 // FUNCTION: fn_19180
 void CSmokeEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    if (*it && (*it)->columnIndex < this->visibleCount) {
-      (*it)->Draw(1);
-    }
+    this->RenderParticle(*it);
   }
 }

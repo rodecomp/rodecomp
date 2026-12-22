@@ -24,6 +24,7 @@ public:
 
 private:
   void UpdateParticle(CSpriteParticle* particle);
+  void RenderParticle(CSpriteParticle* particle);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
