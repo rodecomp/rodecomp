@@ -146,6 +146,18 @@ bool RuneData::operator==(const RuneData& other) const {
   return this->m_id == other.m_id && this->m_tagId == other.m_tagId;
 }
 
+// OFFSET: 0x00765B40
+// FUNCTION: fn_51993
+bool RuneData::operator<(const RuneData& other) const {
+  return this->m_name < other.m_name;
+}
+
+// OFFSET: 0x00765BA0
+// FUNCTION: fn_51995
+bool RuneData::operator>(const RuneData& other) const {
+  return this->m_name > other.m_name;
+}
+
 // OFFSET: 0x00768740
 // FUNCTION: fn_49251
 void RuneData::SetActive(std::uint8_t active) {

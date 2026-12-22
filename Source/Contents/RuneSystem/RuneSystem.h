@@ -59,6 +59,8 @@ public:
   virtual ~RuneData();
 
   bool IsSame(const RuneData& other) const;
+  bool operator<(const RuneData& other) const;
+  bool operator>(const RuneData& other) const;
   bool HasTagId(int tagId) const;
   bool NameContains(std::string text) const;
   bool operator==(const RuneData& other) const;
