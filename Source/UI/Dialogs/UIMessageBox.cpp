@@ -1050,17 +1050,21 @@ void UIMerInfoWnd::OnCreate(int, int) {
     this->AddChild(this->button);
   }
 
-  this->hpBar = new UIBarGraphPlayer();
-  this->hpBar->SetValues([]() -> std::int64_t { return g_session.m_mercenaryHp; }, []() -> std::int64_t { return g_session.m_mercenaryMaxHp; });
-  this->hpBar->SetSize(85, 9);
-  this->hpBar->Move(117, 73);
-  this->AddChild(this->hpBar);
+  {
+    this->hpBar = new UIBarGraphPlayer();
+    this->hpBar->SetValues([]() -> std::int64_t { return g_session.m_mercenaryHp; }, []() -> std::int64_t { return g_session.m_mercenaryMaxHp; });
+    this->hpBar->SetSize(85, 9);
+    this->hpBar->Move(117, 73);
+    this->AddChild(this->hpBar);
+  }
 
-  this->spBar = new UIBarGraphPlayer();
-  this->spBar->SetValues([]() -> std::int64_t { return g_session.m_mercenarySp; }, []() -> std::int64_t { return g_session.m_mercenaryMaxSp; });
-  this->spBar->SetSize(85, 9);
-  this->spBar->Move(117, 88);
-  this->AddChild(this->spBar);
+  {
+    this->spBar = new UIBarGraphPlayer();
+    this->spBar->SetValues([]() -> std::int64_t { return g_session.m_mercenarySp; }, []() -> std::int64_t { return g_session.m_mercenaryMaxSp; });
+    this->spBar->SetSize(85, 9);
+    this->spBar->Move(117, 88);
+    this->AddChild(this->spBar);
+  }
 
   this->m_message0 = ID_CLOSE;
 }
