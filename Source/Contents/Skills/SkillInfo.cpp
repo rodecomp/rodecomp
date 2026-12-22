@@ -317,6 +317,7 @@ public:
 
 class CSkillAction_DK_DRAGONIC_PIERCE : public CSkillAction {
 public:
+  int GetDirection(float angle);
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
@@ -630,6 +631,24 @@ int CSkillAction_DK_MADNESS_CRUSHER::GetSkillAttackMotion() {
 // FUNCTION: fn_08478
 int CSkillAction_DK_DRAGONIC_PIERCE::GetSkillAttackMotion() {
   return 2;
+}
+
+// OFFSET: 0x00781AB0
+// FUNCTION: fn_51910
+int CSkillAction_DK_DRAGONIC_PIERCE::GetDirection(float angle) {
+  if (angle > 60.0f && angle <= 120.0f) {
+    return 0;
+  }
+  if (angle > 120.0f && angle <= 240.0f) {
+    return 1;
+  }
+  if (angle > 240.0f && angle <= 300.0f) {
+    return 2;
+  }
+  if ((angle > 300.0f && angle <= 360.0f) || (angle >= 0.0f && angle <= 60.0f)) {
+    return 3;
+  }
+  return -1;
 }
 
 // OFFSET: 0x00780830
