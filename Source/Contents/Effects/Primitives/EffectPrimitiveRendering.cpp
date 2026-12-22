@@ -7570,77 +7570,55 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
   int rpCnt = 0;
   float uVal = 0.0f;
 
-  vec[0][0].x = -this->state.size;
-  vec[0][0].y = -this->state.size;
-  vec[0][0].z = 0;
-  vec[0][1].x = 0;
-  vec[0][1].y = 0;
-  vec[0][1].z = this->state.heightSize;
-  vec[0][2].x = this->state.size;
-  vec[0][2].y = -this->state.size;
-  vec[0][2].z = 0;
+  vec[0][0] = vector3d{-this->state.size, -this->state.size, 0.0f};
+  vec[0][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
+  vec[0][2] = vector3d{this->state.size, -this->state.size, 0.0f};
 
-  vec[1][0].x = -this->state.size;
-  vec[1][0].y = -this->state.size;
-  vec[1][0].z = 0;
-  vec[1][1].x = 0;
-  vec[1][1].y = 0;
-  vec[1][1].z = this->state.heightSize;
-  vec[1][2].x = -this->state.size;
-  vec[1][2].y = this->state.size;
-  vec[1][2].z = 0;
+  vec[1][0] = vector3d{-this->state.size, -this->state.size, 0.0f};
+  vec[1][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
+  vec[1][2] = vector3d{-this->state.size, this->state.size, 0.0f};
 
-  vec[2][0].x = -this->state.size;
-  vec[2][0].y = this->state.size;
-  vec[2][0].z = 0;
-  vec[2][1].x = 0;
-  vec[2][1].y = 0;
-  vec[2][1].z = this->state.heightSize;
-  vec[2][2].x = this->state.size;
-  vec[2][2].y = this->state.size;
-  vec[2][2].z = 0;
+  vec[2][0] = vector3d{-this->state.size, this->state.size, 0.0f};
+  vec[2][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
+  vec[2][2] = vector3d{this->state.size, this->state.size, 0.0f};
 
-  vec[3][0].x = this->state.size;
-  vec[3][0].y = this->state.size;
-  vec[3][0].z = 0;
-  vec[3][1].x = 0;
-  vec[3][1].y = 0;
-  vec[3][1].z = this->state.heightSize;
-  vec[3][2].x = this->state.size;
-  vec[3][2].y = -this->state.size;
-  vec[3][2].z = 0;
-
+  vec[3][0] = vector3d{this->state.size, this->state.size, 0.0f};
+  vec[3][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
+  vec[3][2] = vector3d{this->state.size, -this->state.size, 0.0f};
 
   for (int i = 0; i < 4; ++i) {
-    const float z0 = vec[i][0].z;
+    const float x0 = vec[i][0].x;
+    const float y0 = vec[i][0].y;
     SetVector(
       rotVec[i][0],
-      vec[i][0].x * this->state.rotTransform.values[0] + vec[i][0].y * this->state.rotTransform.values[3] +
-        z0 * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
-      vec[i][0].x * this->state.rotTransform.values[1] + vec[i][0].y * this->state.rotTransform.values[4] +
-        z0 * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
-      vec[i][0].x * this->state.rotTransform.values[2] + vec[i][0].y * this->state.rotTransform.values[5] +
-        z0 * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+      x0 * this->state.rotTransform.values[0] + y0 * this->state.rotTransform.values[3] +
+        vec[i][0].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+      x0 * this->state.rotTransform.values[1] + y0 * this->state.rotTransform.values[4] +
+        vec[i][0].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+      x0 * this->state.rotTransform.values[2] + y0 * this->state.rotTransform.values[5] +
+        vec[i][0].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
     );
-    const float z1 = vec[i][1].z;
+    const float x1 = vec[i][1].x;
+    const float y1 = vec[i][1].y;
     SetVector(
       rotVec[i][1],
-      vec[i][1].x * this->state.rotTransform.values[0] + vec[i][1].y * this->state.rotTransform.values[3] +
-        z1 * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
-      vec[i][1].x * this->state.rotTransform.values[1] + vec[i][1].y * this->state.rotTransform.values[4] +
-        z1 * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
-      vec[i][1].x * this->state.rotTransform.values[2] + vec[i][1].y * this->state.rotTransform.values[5] +
-        z1 * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+      x1 * this->state.rotTransform.values[0] + y1 * this->state.rotTransform.values[3] +
+        vec[i][1].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+      x1 * this->state.rotTransform.values[1] + y1 * this->state.rotTransform.values[4] +
+        vec[i][1].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+      x1 * this->state.rotTransform.values[2] + y1 * this->state.rotTransform.values[5] +
+        vec[i][1].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
     );
-    const float z2 = vec[i][2].z;
+    const float x2 = vec[i][2].x;
+    const float y2 = vec[i][2].y;
     SetVector(
       rotVec[i][2],
-      vec[i][2].x * this->state.rotTransform.values[0] + vec[i][2].y * this->state.rotTransform.values[3] +
-        z2 * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
-      vec[i][2].x * this->state.rotTransform.values[1] + vec[i][2].y * this->state.rotTransform.values[4] +
-        z2 * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
-      vec[i][2].x * this->state.rotTransform.values[2] + vec[i][2].y * this->state.rotTransform.values[5] +
-        z2 * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
+      x2 * this->state.rotTransform.values[0] + y2 * this->state.rotTransform.values[3] +
+        vec[i][2].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
+      x2 * this->state.rotTransform.values[1] + y2 * this->state.rotTransform.values[4] +
+        vec[i][2].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
+      x2 * this->state.rotTransform.values[2] + y2 * this->state.rotTransform.values[5] +
+        vec[i][2].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
     );
 
     this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[i][0]);
@@ -7655,14 +7633,14 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
 
     this->state.triangles[rpCnt].vertices[2] = ProjectedVertex(wtm, this->placement.position + rotVec[i][2]);
     this->state.triangles[rpCnt].vertices[2].diffuse = this->state.argb;
-    this->state.triangles[rpCnt].vertices[2].u = uVal + 0.2f;
+    uVal += 0.2f;
+    this->state.triangles[rpCnt].vertices[2].u = uVal;
     this->state.triangles[rpCnt].vertices[2].v = 1.0f;
     this->state.triangles[rpCnt].texture = this->state.textures[0];
 
     if (this->state.triangles[rpCnt].Visible()) {
       g_renderer->SubmitTriangle(this->state.triangles[rpCnt++], 1);
     }
-    uVal += 0.2f;
   }
 }
 
