@@ -1480,7 +1480,7 @@ void CUIUpgradePerfect::OnSelectEnchant(CUIEnchantItem* item, const CEnchantItem
     const int baseItemId = this->slots[this->selectedSlot]->GetItemId();
     auto base = (*option)->perfectUpgrades.find(baseItemId);
     if (base != (*option)->perfectUpgrades.end()) {
-      auto& enchants = base->second;
+      auto& enchants = base->second.enchants;
       const int itemId = item->GetItemId();
       auto it = enchants.find(itemId);
       if (it != enchants.end()) {
@@ -1706,11 +1706,11 @@ bool CUIUpgradePerfect::LoadEnchantList() {
 
   const int baseItemId = this->slots[this->selectedSlot]->GetItemId();
   auto base = upgrades.find(baseItemId);
-  if (base == upgrades.end() || base->second.size() == 0) {
+  if (base == upgrades.end() || base->second.enchants.size() == 0) {
     return false;
   }
 
-  for (const auto& entry : base->second) {
+  for (const auto& entry : base->second.enchants) {
     const bool lackZeny = g_session.m_zeny < entry.second.cost;
     const bool lackMaterial = std::any_of(entry.second.materials.begin(), entry.second.materials.end(), [](const std::pair<const int, int>& material) {
       return static_cast<unsigned int>(g_session.GetInventoryItemCount(material.first)) < static_cast<unsigned int>(material.second);

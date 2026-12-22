@@ -676,8 +676,8 @@ void CEnchantMgr::AddPerfectUpgradeEnchant(uint64_t group, uint32_t optionKey, c
     return;
   }
 
-  m_enchants[group].options[optionKey].perfectUpgrades[baseItemId][itemId].cost = cost;
-  m_enchants[group].options[optionKey].perfectUpgrades[baseItemId][itemId].materials = ConvertMaterials(materials);
+  m_enchants[group].options[optionKey].perfectUpgrades[baseItemId].enchants[itemId].cost = cost;
+  m_enchants[group].options[optionKey].perfectUpgrades[baseItemId].enchants[itemId].materials = ConvertMaterials(materials);
 }
 
 // OFFSET: 0x006827B0

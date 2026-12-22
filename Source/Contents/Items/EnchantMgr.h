@@ -21,6 +21,10 @@ struct EnchantRandomUpgradeInfo {
   /* 0010 */ std::map<int, uint64_t> rates;
 };
 
+struct EnchantPerfectUpgradeInfo {
+  /* 0000 */ std::map<int, EnchantPerfectInfo> enchants;
+};
+
 struct EnchantOptionInfo {
   // OFFSET: 0x00680010
   // FUNCTION: fn_05524
@@ -36,7 +40,7 @@ struct EnchantOptionInfo {
   /* 0020 */ std::map<uint32_t, std::map<int, uint64_t>> enchants;
   /* 0028 */ std::map<int, EnchantPerfectInfo> perfectEnchants;
   /* 0030 */ std::map<int, EnchantRandomUpgradeInfo> randomUpgrades;
-  /* 0038 */ std::map<int, std::map<int, EnchantPerfectInfo>> perfectUpgrades;
+  /* 0038 */ std::map<int, EnchantPerfectUpgradeInfo> perfectUpgrades;
   /* 0040 */ bool isUpgrade = false;
 };
 
@@ -137,6 +141,7 @@ static_assert(sizeof(EnchantRandomUpgradeInfo) == 0x18);
 static_assert(sizeof(EnchantPerfectInfo) == 0x10);
 static_assert(offsetof(EnchantPerfectInfo, materials) == 0x08);
 static_assert(offsetof(EnchantRandomUpgradeInfo, rates) == 0x10);
+static_assert(sizeof(EnchantPerfectUpgradeInfo) == 0x08);
 static_assert(sizeof(EnchantOptionInfo) == 0x48);
 static_assert(offsetof(EnchantOptionInfo, successRate) == 0x10);
 static_assert(offsetof(EnchantOptionInfo, gradeBonus) == 0x18);

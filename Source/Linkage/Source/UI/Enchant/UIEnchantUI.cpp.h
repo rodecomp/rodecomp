@@ -63,8 +63,8 @@ inline EnchantUI::CUISlot * & std::map<int,EnchantUI::CUISlot *,std::less<int>,s
 extern template char* std::_UIntegral_to_buff<char, unsigned int>(char*, unsigned int);
 extern template std::vector<int>::~vector();
 template __declspec(noinline) std::map<int, EnchantPerfectInfo>::iterator std::map<int, EnchantPerfectInfo>::_Mybase::find(const int&);
-template __declspec(noinline) std::map<int, std::map<int, EnchantPerfectInfo>>::iterator
-std::map<int, std::map<int, EnchantPerfectInfo>>::_Mybase::find(const int&);
+template __declspec(noinline) std::map<int, EnchantPerfectUpgradeInfo>::iterator
+std::map<int, EnchantPerfectUpgradeInfo>::_Mybase::find(const int&);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::OnCreate(int, int);
 template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::OnCreate(int, int);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::Paint();
