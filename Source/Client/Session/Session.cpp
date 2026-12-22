@@ -2609,6 +2609,28 @@ int CSession::ScrambleValue(int value, int key) {
   return result;
 }
 
+// OFFSET: 0x00DDAF00
+// FUNCTION: fn_52124
+int CSession::DecodeDigits(const std::string& text) {
+  std::string value = text;
+  value.erase(value.size() - 4, 1);
+
+  std::map<char, char> digits;
+  digits['0'] = '4';
+  digits['1'] = '5';
+  digits['2'] = '6';
+  digits['3'] = '0';
+  digits['4'] = '7';
+  digits['5'] = '9';
+  digits['6'] = '2';
+  digits['7'] = '3';
+  digits['8'] = '1';
+  digits['9'] = '8';
+  std::transform(value.begin(), value.end(), value.begin(), [&](char digit) { return digits[digit]; });
+
+  return std::atoi(value.c_str());
+}
+
 // OFFSET: 0x00DDB580
 // FUNCTION: fn_23354
 void CSession::RemovePartyMemberByName(const char* name) {

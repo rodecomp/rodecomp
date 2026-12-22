@@ -1449,6 +1449,7 @@ public:
   ITEM_INFO* FindInventoryItem(int id);
   ITEM_INFO* LookupInventoryItemByItemId(int itemId, bool identifiedOnly);
   int ScrambleValue(int value, int key);
+  int DecodeDigits(const std::string& text);
   ITEM_INFO* FindInventoryCategoryItem(int list, int itemId);
   int GetHpPercent() const;
   int GetSpPercent() const;
