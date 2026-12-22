@@ -331,13 +331,13 @@ bool CEffectPrim::PrimTextureSpin() {
     this->state.slots[index].process = process;
 
     if (this->state.slots[index].height[2] == 0.0f) {
-      this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart + 6);
+      this->state.slots[index].rotStart += 6;
       if (this->state.slots[index].rotStart >= 360) {
-        this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart - 360);
+        this->state.slots[index].rotStart -= 360;
       }
-      this->state.slots[index].riseAngle = static_cast<std::int16_t>(this->state.slots[index].riseAngle + 3);
+      this->state.slots[index].riseAngle += 3;
       if (this->state.slots[index].riseAngle >= 360) {
-        this->state.slots[index].riseAngle = static_cast<std::int16_t>(this->state.slots[index].riseAngle - 360);
+        this->state.slots[index].riseAngle -= 360;
       }
     }
 
@@ -366,7 +366,7 @@ void CEffectPrim::PrimScrollTexture() {
       continue;
     }
 
-    slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 2);
+    slot.alphaB += 2;
     if (slot.alphaB > 255) {
       slot.alphaB = 255;
     }
@@ -403,7 +403,7 @@ void CEffectPrim::PrimFrameFade() {
       const int frames = static_cast<int>(this->state.totalTexture);
       if (this->state.slots[index].flag1[0] >= frames) {
         this->state.slots[index].flag1[0] = static_cast<char>(frames - 1);
-        this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB - 15);
+        this->state.slots[index].alphaB -= 15;
       }
     }
 
@@ -426,9 +426,9 @@ void CEffectPrim::PrimRiseFollow() {
       continue;
     }
 
-    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart + 5);
+    this->state.slots[index].rotStart += 5;
     if (this->state.slots[index].rotStart > 100) {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB - 2);
+      this->state.slots[index].alphaB -= 2;
       this->state.slots[index].rotStart = 100;
     }
 
@@ -463,16 +463,16 @@ void CEffectPrim::PrimRandomSpin() {
       continue;
     }
 
-    slot.fullDisplayAngle = static_cast<std::int16_t>(slot.fullDisplayAngle - 10);
+    slot.fullDisplayAngle -= 10;
     if (slot.fullDisplayAngle < 0) {
-      slot.fullDisplayAngle = static_cast<std::int16_t>(slot.fullDisplayAngle + 360);
+      slot.fullDisplayAngle += 360;
     }
 
     if (process == 1) {
       const int angle = std::rand() % 360;
       slot.rotStart = static_cast<std::int16_t>(angle >= 0 ? angle : 0);
     } else if (process <= 10) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 10);
+      slot.alphaB += 10;
     } else if (process > 100 && --slot.alphaB < 0) {
       slot.alphaB = 0;
       slot.life = 0;
@@ -490,13 +490,13 @@ void CEffectPrim::PrimHeightRamp() {
 
     const int process = this->state.slots[index].process + 1;
     this->state.slots[index].process = process;
-    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart + 1);
+    this->state.slots[index].rotStart += 1;
     if (this->state.slots[index].rotStart >= 360) {
-      this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart - 360);
+      this->state.slots[index].rotStart -= 360;
     }
 
     if (process >= 125) {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB - 15);
+      this->state.slots[index].alphaB -= 15;
       if (this->state.slots[index].alphaB < 0) {
         this->state.slots[index].alphaB = 0;
       }
@@ -585,12 +585,12 @@ void CEffectPrim::PrimFlashFade() {
     ++slot.process;
 
     if (slot.process <= 15) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 13);
+      slot.alphaB += 13;
       if (slot.alphaB > 255) {
         slot.alphaB = 255;
       }
     } else if (slot.process > 20) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 3);
+      slot.alphaB -= 3;
       if (slot.alphaB < 0) {
         slot.life = 0;
         slot.alphaB = 0;
@@ -827,14 +827,14 @@ bool CEffectPrim::PrimOrbitFade() {
     }
 
     if (++this->state.slots[index].process < 10) {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 25);
+      this->state.slots[index].alphaB += 25;
     }
     if (this->state.slots[index].alphaB >= 255) {
       this->state.slots[index].alphaB = 255;
     }
 
     if (this->state.slots[index].vecBNow.y >= 0.0f) {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB - 15);
+      this->state.slots[index].alphaB -= 15;
     } else {
       this->state.slots[index].vecBNow.y += this->state.slots[index].maxHeight;
     }
@@ -1025,7 +1025,7 @@ void CEffectPrim::PrimBreathingWave() {
     }
 
     if (this->state.slots[index].distance >= 4.0f) {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB - 3);
+      this->state.slots[index].alphaB -= 3;
       if (this->state.slots[index].alphaB <= 0) {
         this->state.slots[index].alphaB = 0;
         if (process < this->state.duration - 30) {
@@ -1038,9 +1038,9 @@ void CEffectPrim::PrimBreathingWave() {
         }
       }
     } else if (this->state.slots[index].alphaT == 22) {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 5);
+      this->state.slots[index].alphaB += 5;
     } else {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 10);
+      this->state.slots[index].alphaB += 10;
     }
 
     for (int point = 0; point < 21; ++point) {
@@ -1074,7 +1074,7 @@ bool CEffectPrim::PrimDriftingRings() {
     const std::int16_t angle = slot.rotStart;
     std::int16_t heading = static_cast<std::int16_t>(angle + 345);
     if (heading >= 360) {
-      heading = static_cast<std::int16_t>(heading - 360);
+      heading -= 360;
     }
     slot.vecTNow.x += g_cosTable[heading];
     slot.vecTNow.z += g_sinTable[heading];
@@ -1083,7 +1083,7 @@ bool CEffectPrim::PrimDriftingRings() {
     }
 
     if (process < 10) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 25);
+      slot.alphaB += 25;
       int limit = 250;
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
         limit = 125;
@@ -1092,9 +1092,9 @@ bool CEffectPrim::PrimDriftingRings() {
         slot.alphaB = static_cast<std::int16_t>(limit);
       }
     } else {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 10);
+      slot.alphaB -= 10;
       if (slot.alphaB < 0) {
-        slot.riseAngle = static_cast<std::int16_t>(slot.riseAngle - 20);
+        slot.riseAngle -= 20;
         slot.alphaB = 0;
         slot.process = 0;
         slot.distance -= 0.4f;
