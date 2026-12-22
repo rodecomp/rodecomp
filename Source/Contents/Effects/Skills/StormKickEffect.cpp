@@ -154,7 +154,7 @@ void CStormKickEffect::UpdateStorm(CParticle* particle) {
   const int segment = particle->columnIndex;
   float radius = particle->speedParameter;
   const float height = segment * motion[0] + depth;
-  int angle = static_cast<int>(static_cast<float>(segment * 45) + particle->angle);
+  int angle = static_cast<int>(segment * 45 + particle->angle);
   angle = angle % 360;
   if (segment > 0) {
     for (int step = 1; step <= segment; ++step) {

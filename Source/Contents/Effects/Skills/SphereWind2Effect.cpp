@@ -152,8 +152,8 @@ static __forceinline void StoreSegment(EffectPoint (&lastPoints)[2], CParticle* 
 void CSphereWind2Effect::UpdateSegmentVertices(CParticle* particle) {
   if (particle && particle->elapsedFrames > 0) {
     const int texPart = particle->columnIndex;
-    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-    const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
+    const int step = static_cast<int>(particle->angleParameter / 20.0f);
+    const int pitch = static_cast<int>(step * texPart + particle->angle) % 360;
 
     EffectPoint points[4];
     const int angle = particle->phaseParameter;
@@ -191,8 +191,8 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
   spin = rotation;
 
   const int angle = particle->phaseParameter;
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-  const int pitch = static_cast<int>(static_cast<float>(step * texPart) + rotation) % 360;
+  const int step = static_cast<int>(particle->angleParameter / 20.0f);
+  const int pitch = static_cast<int>(step * texPart + rotation) % 360;
 
   EffectPoint points[4];
   points[0].x = scale * g_cosTable[angle] * g_cosTable[pitch];
@@ -241,8 +241,8 @@ void CSphereWind2Effect::OnProcess() {
       }
 
       const int angle = particle->phaseParameter;
-      const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-      const int pitch = static_cast<int>(static_cast<float>(step * texPart) + particle->angle) % 360;
+      const int step = static_cast<int>(particle->angleParameter / 20.0f);
+      const int pitch = static_cast<int>(step * texPart + particle->angle) % 360;
 
       EffectPoint points[4];
       const float cosAngle = g_cosTable[angle];

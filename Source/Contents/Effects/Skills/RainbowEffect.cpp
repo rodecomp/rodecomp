@@ -57,8 +57,8 @@ void CRainbowEffect::UpdateBandVertices(CParticle* particle) {
   }
 
   const int band = particle->rowIndex;
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-  const int angle = static_cast<int>(static_cast<float>(step * particle->columnIndex) + particle->angle) % 360;
+  const int step = static_cast<int>(particle->angleParameter / 20.0f);
+  const int angle = static_cast<int>(step * particle->columnIndex + particle->angle) % 360;
 
   EffectPoint points[4];
 
@@ -182,8 +182,8 @@ void CRainbowEffect::OnProcess() {
       particle->transform = rotation;
 
       const int band = particle->rowIndex;
-      const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-      const int angle = static_cast<int>(static_cast<float>(step * particle->columnIndex) + spinAngle) % 360;
+      const int step = static_cast<int>(particle->angleParameter / 20.0f);
+      const int angle = static_cast<int>(step * particle->columnIndex + spinAngle) % 360;
 
       EffectPoint points[4];
 
@@ -284,8 +284,8 @@ void CRainbowEffect::UpdateBand(CParticle* particle) {
   particle->transform = CameraYawRotation();
 
   const int band = particle->rowIndex;
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-  const int angle = static_cast<int>(static_cast<float>(step * particle->columnIndex) + particle->angle) % 360;
+  const int step = static_cast<int>(particle->angleParameter / 20.0f);
+  const int angle = static_cast<int>(step * particle->columnIndex + particle->angle) % 360;
 
   {
     EffectPoint points[4];

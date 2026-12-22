@@ -104,7 +104,7 @@ void CMagicFloorEffect::UpdateRingVertices(CParticle* particle) {
   const int segment = particle->columnIndex;
   float radius = particle->speedParameter;
   const float height = segment * motion[0] + depth;
-  int angle = static_cast<int>(static_cast<float>(segment * 45) + particle->angle);
+  int angle = static_cast<int>(segment * 45 + particle->angle);
   angle = angle % 360;
   if (segment > 0) {
     for (int step = 1; step <= segment; ++step) {
@@ -168,7 +168,7 @@ __forceinline void CMagicFloorEffect::ResetFloor(CParticle* particle) {
   particle->position.z = this->position[2];
   particle->scale = this->scaleParameter;
   particle->angle = static_cast<float>(this->baseAngle);
-  particle->phaseParameter = static_cast<int>(static_cast<float>(particle->rowIndex) * this->rotationParameter);
+  particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
   particle->alpha = this->baseAlpha;
   particle->sourceBlend = 5;
   particle->destinationBlend = 7;
@@ -258,10 +258,7 @@ __forceinline void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
 
     const int segment = particle->columnIndex;
     const float radius = particle->animationParameter;
-    const int angle =
-      static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(sweep) / 20.0f) * segment) +
-                       particle->angle) %
-      360;
+    const int angle = static_cast<int>(static_cast<int>(sweep / 20.0f) * segment + particle->angle) % 360;
     const int tilt = particle->phaseParameter;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];

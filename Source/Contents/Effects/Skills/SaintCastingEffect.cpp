@@ -228,10 +228,7 @@ void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
   const int segment = particle->columnIndex;
   const float radius =
     particle->speedParameter * g_sinTable[segment * 9] * 0.3f * g_sinTable[wave] + particle->speedParameter;
-  const int angle =
-    static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) +
-                     particle->angle) %
-    360;
+  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
   const float spread = radius * g_cosTable[tilt];
@@ -313,10 +310,7 @@ static __forceinline void UpdateParticleInlined(CSaintCastingEffect* effect, CPa
   const int segment = particle->columnIndex;
   const float radius =
     particle->speedParameter * g_sinTable[segment * 9] * 0.3f * g_sinTable[wave] + particle->speedParameter;
-  const int angle =
-    static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * segment) +
-                     particle->angle) %
-    360;
+  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
   const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
   const float height = radius * g_sinTable[tilt];
   const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
