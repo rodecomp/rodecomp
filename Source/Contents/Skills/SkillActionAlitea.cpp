@@ -1800,22 +1800,20 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
   const float deltaY = targetPosition.y - sourcePosition.y;
   const float deltaZ = targetPosition.z - sourcePosition.z;
   const float inverseLength = 1.0f / SquareRoot(deltaY * deltaY + deltaX * deltaX + deltaZ * deltaZ);
-  const float forwardX = deltaX * inverseLength * 35.0f;
-  const float forwardY = deltaY * inverseLength * 35.0f;
-  const float forwardZ = deltaZ * inverseLength * 35.0f;
+  vector3d forward = {deltaX * inverseLength * 35.0f, deltaY * inverseLength * 35.0f, deltaZ * inverseLength * 35.0f};
 
-  vector3d right = {forwardY * 0.0f - forwardZ, forwardZ * 0.0f - forwardX * 0.0f, forwardX - forwardY * 0.0f};
+  vector3d right = {forward.y * 0.0f - forward.z, forward.z * 0.0f - forward.x * 0.0f, forward.x - forward.y * 0.0f};
   right *= 1.0f / SquareRoot(right.y * right.y + right.x * right.x + right.z * right.z);
   right *= 7.5f;
 
   int row = 0;
   int count = 1;
   for (int alpha = 150; alpha < 525; alpha += 125) {
-    const float advance = static_cast<float>(row + 1) / g_masterReachDistance;
+    const float advance = static_cast<float>(row + 1) / 3.0f;
     const float shift = static_cast<float>(row);
-    const float baseX = (forwardX * advance + sourcePosition.x) - right.x * shift;
-    const float baseY = (forwardY * advance + sourcePosition.y) - right.y * shift;
-    const float baseZ = (forwardZ * advance + sourcePosition.z) - right.z * shift;
+    const float baseX = (forward.x * advance + sourcePosition.x) - right.x * shift;
+    const float baseY = (forward.y * advance + sourcePosition.y) - right.y * shift;
+    const float baseZ = (forward.z * advance + sourcePosition.z) - right.z * shift;
 
     for (int column = 0; column < count; ++column) {
       const int skip = std::rand() % 2;
@@ -1824,9 +1822,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       }
 
       const int pick = std::rand() % 3;
-      const float offset = g_featherOffsets[pick >= 0 ? pick : 0];
+      const float& offset = g_featherOffsets[pick >= 0 ? pick : 0];
       const float step = static_cast<float>(column);
-      const vector3d position = {right.x * step + baseX + offset * forwardX, right.y * step + baseY + offset * forwardY, right.z * step + baseZ + offset * forwardZ};
+      const vector3d position = {right.x * step + baseX + offset * forward.x, right.y * step + baseY + offset * forward.y, right.z * step + baseZ + offset * forward.z};
       int jitter = std::rand() % 101;
       if (jitter < 0) {
         jitter = 0;
