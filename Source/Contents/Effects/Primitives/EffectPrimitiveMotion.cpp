@@ -3064,7 +3064,7 @@ bool CEffectPrim::PrimAcidDemon() {
       if (ec == 3) {
         slots[ec].rotStart = static_cast<std::int16_t>(slots[3].rotStart + (2 + ClampedRandom(2)));
       } else {
-        slots[ec].rotStart = static_cast<std::int16_t>(slots[ec].rotStart + (4 + ClampedRandom(3)));
+        slots[ec].rotStart += 4 + ClampedRandom(3);
       }
 
       if (slots[ec].rotStart >= 360) {
@@ -4474,9 +4474,9 @@ void CEffectPrim::PrimAnimatedFlash() {
     }
 
     if (process < 30) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 10);
+      slot.alphaB += 10;
     } else if (process > 80) {
-      slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 3);
+      slot.alphaB -= 3;
     }
 
     if (slot.alphaB >= 255) {
@@ -4558,9 +4558,9 @@ void CEffectPrim::PrimSpinFade() {
     }
 
     const int turn = std::rand() % 3;
-    this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart + (turn >= 0 ? turn : 0) + 3);
+    this->state.slots[index].rotStart += (turn >= 0 ? turn : 0) + 3;
     if (this->state.slots[index].rotStart >= 360) {
-      this->state.slots[index].rotStart = static_cast<std::int16_t>(this->state.slots[index].rotStart - 360);
+      this->state.slots[index].rotStart -= 360;
     }
 
     if (this->state.slots[index].flag1[5] == 1) {
@@ -4597,18 +4597,18 @@ void CEffectPrim::PrimExpandPulse() {
 
     if (this->state.slots[index].process >= 11 && this->state.slots[index].process <= 20) {
       if (this->state.slots[index].flag1[1] == 16) {
-        this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 15);
+        this->state.slots[index].alphaB += 15;
       } else if (this->state.slots[index].flag1[1] == 24) {
         if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-          this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 8);
+          this->state.slots[index].alphaB += 8;
         } else {
-          this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 15);
+          this->state.slots[index].alphaB += 15;
         }
       } else {
-        this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB + 15);
+        this->state.slots[index].alphaB += 15;
       }
     } else {
-      this->state.slots[index].alphaB = static_cast<std::int16_t>(this->state.slots[index].alphaB - 5);
+      this->state.slots[index].alphaB -= 5;
       if (this->state.slots[index].alphaB <= 0) {
         this->state.slots[index].alphaB = 0;
       }
@@ -4708,7 +4708,7 @@ void CEffectPrim::PrimWaveSpin() {
     }
 
     slot.distance = Advanced(this->state.accel != 99.0f ? 0.3f : 0.1f, slot.distance);
-    slot.riseAngle = static_cast<std::int16_t>(slot.riseAngle - 1);
+    slot.riseAngle -= 1;
     if (this->state.accel != 99.0f) {
       if (slot.riseAngle < 40) {
         slot.riseAngle = 40;
@@ -4719,15 +4719,15 @@ void CEffectPrim::PrimWaveSpin() {
 
     if (process > 10) {
       if (slot.alphaT == 2) {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 8);
+        slot.alphaB -= 8;
       } else if (slot.alphaT == 3) {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 5);
+        slot.alphaB -= 5;
       } else if (slot.alphaT == 4) {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 5);
+        slot.alphaB -= 5;
       } else if (5 == slot.alphaT) {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 4);
+        slot.alphaB -= 4;
       } else {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB - 2);
+        slot.alphaB -= 2;
       }
 
       if (slot.alphaB <= 0) {
@@ -4735,9 +4735,9 @@ void CEffectPrim::PrimWaveSpin() {
       }
     } else {
       if (slot.alphaT == 1) {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 10);
+        slot.alphaB += 10;
       } else {
-        slot.alphaB = static_cast<std::int16_t>(slot.alphaB + 20);
+        slot.alphaB += 20;
       }
     }
 

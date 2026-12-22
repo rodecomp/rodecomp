@@ -17445,7 +17445,7 @@ void CPc::UpdateFootprints(int kind) {
 
   std::int16_t angle = static_cast<std::int16_t>(direction + 135);
   if (angle >= 360) {
-    angle = static_cast<std::int16_t>(angle - 360);
+    angle -= 360;
   }
 
   if (kind == 1) {

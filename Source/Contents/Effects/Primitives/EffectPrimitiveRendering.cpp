@@ -3664,7 +3664,7 @@ void CEffectPrim::RenderTube(matrix& wtm) {
       }
       short side = static_cast<short>(heading + 90);
       if (side >= 360) {
-        side = static_cast<short>(side - 360);
+        side -= 360;
       }
 
       vector3d end;
@@ -4010,7 +4010,7 @@ __declspec(safebuffers) void CEffectPrim::RenderBladeTrail(matrix& wtm) {
       const vector3d p4 = Sum(base, vec4);
 
       if (trail > 0) {
-        alpha = static_cast<short>(alpha + 20 * (-5 - trail));
+        alpha += 20 * (-5 - trail);
         if (alpha < 0) {
           alpha = 0;
         }

@@ -70,7 +70,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     vec4 += slot.vecBNow;
 
     for (int drop = 0, turn = 0; drop < 72; drop += 2, ++turn) {
-      const short spin = static_cast<short>(static_cast<short>(turn * 45 + slot.process) % 360);
+      const short spin = static_cast<short>(turn * 45 + slot.process) % 360;
       const float offsetX = g_cosTable[spin] * 10.0f;
       vector3d corner1;
       vector3d corner2;
@@ -162,7 +162,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   vec4.z = slot.vecBNow.z + vec4.z;
 
   for (int drop = 0, turn = 0; drop < 72; drop += 2, ++turn) {
-    const short spin = static_cast<short>(static_cast<short>(turn * 45 + slot.process) % 360);
+    const short spin = static_cast<short>(turn * 45 + slot.process) % 360;
     const float offsetX = g_cosTable[spin] * 10.0f;
     vector3d corner1;
     vector3d corner2;
