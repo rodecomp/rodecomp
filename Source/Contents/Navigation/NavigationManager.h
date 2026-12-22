@@ -565,6 +565,7 @@ public:
   void RequestPrivateAirship(std::string mapName, int itemId);
   bool SavedTargetText(char* out, int size);
   int RequestRoute(std::pair<int, int> cell);
+  std::pair<int, int> MapCellToView(CNaviInfo* info, int cellX, int cellY, float size) const;
   NaviCell* MapCellToView(NaviCell* out, const char* mapName, int cellX, int cellY, float size);
   std::string RouteText();
   __declspec(noinline) void ShowRouteResult(int result, int mode);
@@ -582,6 +583,7 @@ public:
   bool AddState(const std::vector<std::string>& tokens);
   bool ParseFlags(const char* text, bool* first, bool* second, bool* third);
   NaviCell ParseCell(const char* text);
+  std::vector<char> WriteLink(CNavi_Link* link);
   std::vector<char> WriteTarget(NavigationTarget target);
   std::vector<char> WriteObject(CNavi_Object* object);
   std::vector<unsigned char> WriteReplayState();

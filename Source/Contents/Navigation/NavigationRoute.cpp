@@ -335,6 +335,20 @@ void CNavigationManager::RequestPrivateAirship(std::string mapName, int itemId) 
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
 }
 
+// OFFSET: 0x00B97DD0
+// FUNCTION: fn_51527
+__forceinline std::pair<int, int> CNavigationManager::MapCellToView(CNaviInfo* info, int cellX, int cellY, float size) const {
+  std::pair<int, int> view(-1, -1);
+  if (info) {
+    int offsetX;
+    int offsetY;
+    const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), size);
+    view.first = static_cast<int>(cellX * scale + offsetX);
+    view.second = static_cast<int>(static_cast<int>(size) - (cellY * scale + offsetY));
+  }
+  return view;
+}
+
 // OFFSET: 0x00B97E90
 // FUNCTION: fn_19603
 NaviCell* CNavigationManager::MapCellToView(NaviCell* out, const char* mapName, int cellX, int cellY, float size) {
@@ -846,9 +860,11 @@ struct NaviStateDataRecord {
 
 static_assert(sizeof(NaviStateListRecord) == 4);
 static_assert(sizeof(NaviStateDataRecord) == 0x20);
+}
 
-// INLINED
-__forceinline std::vector<char> WriteLink(CNavi_Link* link) {
+// OFFSET: 0x00B94440
+// FUNCTION: fn_51525
+__forceinline std::vector<char> CNavigationManager::WriteLink(CNavi_Link* link) {
   std::vector<char> buffer;
   if (link != nullptr) {
     const int type = link->GetType();
@@ -882,12 +898,12 @@ __forceinline std::vector<char> WriteLink(CNavi_Link* link) {
     offset += length;
     std::memcpy(&reinterpret_cast<NaviLinkedMapRecord*>(buffer.data() + offset)->cellX, &linkedCell, sizeof(linkedCell));
     length = static_cast<std::int16_t>(linkedMap.size());
-    reinterpret_cast<NaviLinkedMapRecord*>(buffer.data() + offset)->nameLength = length;
-    offset += 10;
+    offset += 8;
+    reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
+    offset += 2;
     std::memcpy(buffer.data() + offset, linkedMap.c_str(), length);
   }
   return buffer;
-}
 }
 
 // OFFSET: 0x00B99CE0
@@ -903,7 +919,7 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
   append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_ROUTE_SIDE, &this->routeSide, 4));
 
   for (std::size_t i = 0; i < this->nodes.size(); ++i) {
-    const std::vector<char> buffer = WriteLink(this->nodes[i]);
+    const std::vector<char> buffer = this->WriteLink(this->nodes[i]);
     append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_NODE, buffer.data(), static_cast<std::uint32_t>(buffer.size())));
   }
 
@@ -1487,19 +1503,6 @@ NavigationTarget CNavigationManager::ChooseTarget(int nodeIndex) {
   return this->currentTarget;
 }
 
-// INLINED
-static __forceinline std::pair<int, int> PreviewCell(const CNavigationManager* manager, CNaviInfo* info, int cellX, int cellY) {
-  std::pair<int, int> view(-1, -1);
-  if (info) {
-    int offsetX;
-    int offsetY;
-    const float scale = manager->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), 126.0f);
-    view.first = static_cast<int>(cellX * scale + offsetX);
-    view.second = static_cast<int>(126.0f - (cellY * scale + offsetY));
-  }
-  return view;
-}
-
 // OFFSET: 0x00B9FBB0
 // FUNCTION: fn_19632
 bool CNavigationManager::LoadTargetPreview() {
@@ -1605,11 +1608,11 @@ bool CNavigationManager::LoadTargetPreview() {
       if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE || targetType == NAVIGATION_TARGET_CELL) {
         if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE) {
           CNavi_Object* target = static_cast<CNavi_Object*>(this->currentTarget.object);
-          this->previewCell = PreviewCell(this, target->GetInfo(), target->GetCell().first, target->GetCell().second);
+          this->previewCell = this->MapCellToView(target->GetInfo(), target->GetCell().first, target->GetCell().second, 126.0f);
         } else if (this->currentTarget.cell.first < 0) {
-          this->previewCell = PreviewCell(this, this->data.GetInfo(), this->data.GetCell().first, this->data.GetCell().second);
+          this->previewCell = this->MapCellToView(this->data.GetInfo(), this->data.GetCell().first, this->data.GetCell().second, 126.0f);
         } else {
-          this->previewCell = PreviewCell(this, static_cast<CNaviInfo*>(this->currentTarget.object), this->currentTarget.cell.first, this->currentTarget.cell.second);
+          this->previewCell = this->MapCellToView(static_cast<CNaviInfo*>(this->currentTarget.object), this->currentTarget.cell.first, this->currentTarget.cell.second, 126.0f);
         }
       }
     }

@@ -219,35 +219,8 @@ void CChargingPierceEffect::CreateSpark(int index, int) {
 // FUNCTION: fn_07030
 void CChargingPierceEffect::OnProcess() {
   for (int index = 0; index < 10; ++index) {
-    const vector3d& offset = this->offsets[index];
-
     if (CParticle* spark = this->sparks[index]) {
-      float height = -10.0f;
-      if (CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
-        height = -10.0f - static_cast<float>(actor->MountType() ? 3 : 0);
-      }
-
-      matrix rotation;
-      rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
-      rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
-
-      const vector3d local{offset.x + 0.0f, height + offset.y, offset.z + 0.0f};
-      vector3d rotated;
-      MatrixMult(rotated, local, rotation.values);
-
-      matrix scaling;
-      scaling.SetScale(spark->scale, spark->scale, 1.0f);
-      matrix billboard;
-      billboard.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
-      billboard.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
-      matrix translation;
-      const vector3d moved{rotated.x + this->position[0], rotated.y + this->position[1], rotated.z + this->position[2]};
-      translation.MakeTranslate(moved.x, moved.y, moved.z);
-      matrix first;
-      first.Compose(scaling, billboard);
-      matrix result;
-      result.Compose(first, translation);
-      spark->transform = result;
+      this->UpdateSpark(spark, index);
     }
 
     if (CEZ2STRParticle* emitter = this->emitters[index]) {
@@ -323,6 +296,42 @@ __declspec(noinline) void CChargingPierceEffect::UpdateParticle(CEZ2STRParticle*
   particle->position.z = worldPos.z;
   particle->Process(0.0f, 0.0f, 0.0f);
   ++particle->elapsedFrames;
+}
+
+// OFFSET: 0x00704770
+// FUNCTION: fn_51524
+__forceinline void CChargingPierceEffect::UpdateSpark(CParticle* spark, int index) {
+  if (!spark) {
+    return;
+  }
+
+  float height = -10.0f;
+  if (CGameActor* actor = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
+    height = -10.0f - static_cast<float>(actor->MountType() ? 3 : 0);
+  }
+
+  matrix rotation;
+  rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
+  rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
+
+  const vector3d& offset = this->offsets[index];
+  const vector3d local{offset.x + 0.0f, height + offset.y, offset.z + 0.0f};
+  vector3d rotated;
+  MatrixMult(rotated, local, rotation.values);
+
+  matrix scaling;
+  scaling.SetScale(spark->scale, spark->scale, 1.0f);
+  matrix billboard;
+  billboard.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
+  billboard.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
+  matrix translation;
+  const vector3d moved{rotated.x + this->position[0], rotated.y + this->position[1], rotated.z + this->position[2]};
+  translation.MakeTranslate(moved.x, moved.y, moved.z);
+  matrix first;
+  first.Compose(scaling, billboard);
+  matrix result;
+  result.Compose(first, translation);
+  spark->transform = result;
 }
 
 // OFFSET: 0x00704360
