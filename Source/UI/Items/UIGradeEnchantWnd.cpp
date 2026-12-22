@@ -56,6 +56,10 @@ struct GradeEnchantClosePacket {
 };
 #pragma pack(pop)
 
+// OFFSET: 0x007E6CC0
+// FUNCTION: fn_51264
+UIGradeEnchantWnd::~UIGradeEnchantWnd() = default;
+
 // OFFSET: 0x007E68F0
 // FUNCTION: fn_09738
 UIGradeEnchantWnd::UIGradeEnchantWnd()
