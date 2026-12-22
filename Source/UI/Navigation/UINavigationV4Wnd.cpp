@@ -94,6 +94,15 @@
 #include <windows.h>
 #include <timeapi.h>
 
+// GLOBAL: gl_25180
+static int s_navigationBodyFrame = 0;
+// GLOBAL: gl_25181
+static int s_navigationAccessoryFrame0 = 0;
+// GLOBAL: gl_25182
+static int s_navigationAccessoryFrame1 = 0;
+// GLOBAL: gl_25183
+static int s_navigationAccessoryFrame2 = 0;
+
 // OFFSET: 0x005C27E0
 // FUNCTION: fn_03535
 UIListBox_NaviSearch::UIListBox_NaviSearch() : UIListBox() {
@@ -713,16 +722,8 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   static DWORD accessoryTime1 = now;
   // GLOBAL: gl_25179
   static DWORD accessoryTime2 = now;
-  // GLOBAL: gl_25180
-  static int bodyFrame = 0;
-  // GLOBAL: gl_25181
-  static int accessoryFrame0 = 0;
-  // GLOBAL: gl_25182
-  static int accessoryFrame1 = 0;
-  // GLOBAL: gl_25183
-  static int accessoryFrame2 = 0;
 
-  bodyFrame = 0;
+  s_navigationBodyFrame = 0;
   const int bodyCount = static_cast<int>(bodyFrames->size());
   const int bodyElapsed = static_cast<int>(now - bodyTime);
   if (bodyElapsed / (owner->animationDuration / bodyCount) >= bodyCount) {
@@ -735,7 +736,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     if (sprites[8] && actions[8]) {
       const std::vector<ActionFrame>* robeFrames = &actions[8]->Animation(0).frames;
       if (robeFrames && !robeFrames->empty()) {
-        const ActionFrame* robeFrame = &(*robeFrames)[bodyFrame];
+        const ActionFrame* robeFrame = &(*robeFrames)[s_navigationBodyFrame];
         if (robeFrame) {
           owner->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[8], robeFrame, offsetX, offsetY, scale, nullptr);
         }
@@ -754,7 +755,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     bodyPalette = palette->palette;
   }
 
-  const ActionFrame* body = &(*bodyFrames)[bodyFrame];
+  const ActionFrame* body = &(*bodyFrames)[s_navigationBodyFrame];
   owner->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[0], body, offsetX, offsetY, 1.0f, bodyPalette);
 
   actions[1] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetHeadActName(look.job, look.sex, &look.head)));
@@ -763,7 +764,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     const std::vector<ActionFrame>* headFrames = &actions[1]->Animation(0).frames;
     if (headFrames) {
       const std::uint32_t* headPalette = nullptr;
-      const ActionFrame* headFrame = &(*headFrames)[bodyFrame];
+      const ActionFrame* headFrame = &(*headFrames)[s_navigationBodyFrame];
       const int headX = body->anchors[0].x - headFrame->anchors[0].x;
       const int headY = body->anchors[0].y - headFrame->anchors[0].y;
       if (look.headPalette > 0) {
@@ -792,7 +793,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         }
 
         const ActionAnchor* anchor = &frame->anchors[0];
-        accessoryFrame0 = 0;
+        s_navigationAccessoryFrame0 = 0;
         const int accessoryX = body->anchors[0].x - anchor->x;
         const int accessoryY = body->anchors[0].y - anchor->y;
         owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[2], frame, offsetX, offsetY, scale, nullptr);
@@ -815,7 +816,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         }
 
         const ActionAnchor* anchor = &frame->anchors[0];
-        accessoryFrame1 = 0;
+        s_navigationAccessoryFrame1 = 0;
         const int accessoryX = body->anchors[0].x - anchor->x;
         const int accessoryY = body->anchors[0].y - anchor->y;
         owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[3], frame, offsetX, offsetY, scale, nullptr);
@@ -838,7 +839,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         }
 
         const ActionAnchor* anchor = &frame->anchors[0];
-        accessoryFrame2 = 0;
+        s_navigationAccessoryFrame2 = 0;
         const int accessoryX = body->anchors[0].x - anchor->x;
         const int accessoryY = body->anchors[0].y - anchor->y;
         owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[4], frame, offsetX, offsetY, scale, nullptr);
