@@ -49,14 +49,18 @@ struct matrix {
   void SetScale(float x, float y, float z);
   void AppendScale(float x, float y, float z);
   void AppendTranslate(const float* position);
+  void PrependScale(float x, float y, float z);
+  void PrependTranslate(const float* position);
   void MakeNormalized(const matrix& source);
   void Compose(const matrix& first, const matrix& second);
   void MakeInverse(const matrix& source);
   void MakeInverseScaled(const matrix& source);
   void MakeView(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right);
   void MakeView(const vector3d& from, const vector3d& at, int roll);
+  void MakeViewRotation(const vector3d& viewDir);
   void MakeWorld(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right);
   void MakeWorld(const vector3d& from, const vector3d& at, int roll);
+  void MakeYAxisBasis(vector3d direction);
   void MakeRotation(const ModelRotationKey& key);
   ModelQuaternionKey GetRotation() const;
   void LookAt(const vector3d& from, const vector3d& at, const vector3d& worldUp);

@@ -56,6 +56,49 @@ namespace {
     values[10] += rotation[10];
     values[11] += rotation[11];
   }
+
+  // INLINED
+  __forceinline void Prepend(float* values, const matrix& transform) {
+    const float* rotation = transform.values;
+    float x[3];
+    float y[3];
+    float z[3];
+    for (unsigned column = 0; column < 3; ++column) {
+      x[column] = values[column];
+      y[column] = values[column + 3];
+      z[column] = values[column + 6];
+    }
+
+    for (unsigned row = 0, index = 0; row < 3; ++row, index += 3) {
+      float sum0 = x[0] * rotation[index];
+      sum0 += y[0] * rotation[index + 1];
+      sum0 += z[0] * rotation[index + 2];
+      values[index] = sum0;
+      float sum1 = x[1] * rotation[index];
+      sum1 += y[1] * rotation[index + 1];
+      sum1 += z[1] * rotation[index + 2];
+      values[index + 1] = sum1;
+      float sum2 = x[2] * rotation[index];
+      sum2 += y[2] * rotation[index + 1];
+      sum2 += z[2] * rotation[index + 2];
+      values[index + 2] = sum2;
+    }
+
+    float translation0 = x[0] * rotation[9];
+    translation0 += y[0] * rotation[10];
+    translation0 += z[0] * rotation[11];
+    values[9] += translation0;
+
+    float translation1 = x[1] * rotation[9];
+    translation1 += y[1] * rotation[10];
+    translation1 += z[1] * rotation[11];
+    values[10] += translation1;
+
+    float translation2 = x[2] * rotation[9];
+    translation2 += y[2] * rotation[10];
+    translation2 += z[2] * rotation[11];
+    values[11] += translation2;
+  }
 }
 
 // OFFSET: 0x00555360
@@ -718,6 +761,22 @@ void matrix::MakeView(const vector3d& from, const vector3d& viewDir, const vecto
   m[3][2] = -m[3][2];
 }
 
+// OFFSET: 0x00555830
+// FUNCTION: fn_51457
+void matrix::PrependScale(float x, float y, float z) {
+  matrix scale;
+  scale.SetScale(x, y, z);
+  Prepend(this->values, scale);
+}
+
+// OFFSET: 0x00555AF0
+// FUNCTION: fn_51460
+void matrix::PrependTranslate(const float* position) {
+  matrix translation;
+  translation.MakeTranslate(position[0], position[1], position[2]);
+  Prepend(this->values, translation);
+}
+
 // OFFSET: 0x00554900
 // FUNCTION: fn_51451
 void vector3d::SetThirdColumn(const matrix& source) {
@@ -865,4 +924,62 @@ void matrix::MakeView(const vector3d& from, const vector3d& at, int roll) {
 
   this->MakeView(from, viewDir, up, right);
   this->AppendZRotation(static_cast<float>(roll));
+}
+
+// OFFSET: 0x00556850
+// FUNCTION: fn_51472
+void matrix::MakeViewRotation(const vector3d& viewDir) {
+  vector3d up, right;
+  if (viewDir.x == 0.0f && viewDir.z == 0.0f) {
+    right.x = 1.0f;
+    right.y = 0.0f;
+    right.z = 0.0f;
+  } else {
+    CrossProduct(right, g_worldUp, viewDir);
+  }
+
+  CrossProduct(up, viewDir, right);
+  Normalize(right);
+  Normalize(up);
+
+  m[0][0] = right.x;
+  m[1][0] = right.y;
+  m[2][0] = right.z;
+  m[0][1] = up.x;
+  m[1][1] = up.y;
+  m[2][1] = up.z;
+  m[0][2] = viewDir.x;
+  m[1][2] = viewDir.y;
+  m[2][2] = viewDir.z;
+  m[3][0] = 0.0f;
+  m[3][1] = 0.0f;
+  m[3][2] = 0.0f;
+}
+
+// OFFSET: 0x005566A0
+// FUNCTION: fn_51471
+void matrix::MakeYAxisBasis(vector3d direction) {
+  Normalize(direction);
+
+  const vector3d forward{0.0f, 0.0f, 1.0f};
+  vector3d right;
+  CrossProduct(right, direction, forward);
+  Normalize(right);
+
+  vector3d viewDir;
+  CrossProduct(viewDir, right, direction);
+  Normalize(viewDir);
+
+  m[0][0] = right.x;
+  m[0][1] = right.y;
+  m[0][2] = right.z;
+  m[1][0] = direction.x;
+  m[1][1] = direction.y;
+  m[1][2] = direction.z;
+  m[2][0] = viewDir.x;
+  m[2][1] = viewDir.y;
+  m[2][2] = viewDir.z;
+  m[3][0] = 0.0f;
+  m[3][1] = 0.0f;
+  m[3][2] = 0.0f;
 }

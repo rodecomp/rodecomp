@@ -314,6 +314,7 @@ struct CEffectPrim : CRenderObject {
   void Get_Angle(float x, float y, std::int16_t* angle);
   void Prim3DLine();
   void Prim3DShineLight();
+  void Prim3DSpline();
   bool PrimBottomSpr();
   bool PrimSMA2();
   void RenderTeiStrip(int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char tn);

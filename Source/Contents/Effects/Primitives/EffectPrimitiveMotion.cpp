@@ -8116,6 +8116,26 @@ void CEffectPrim::Prim3DShineLight() {
   this->ProcessAlpha();
 }
 
+// OFFSET: 0x00BB8A40
+// FUNCTION: fn_51481
+void CEffectPrim::Prim3DSpline() {
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+
+  const vector3d start{ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x, this->state.orgPos.y,
+    this->state.orgPos.z - ClientCosine(static_cast<int>(this->state.longitude)) * this->state.radius};
+  const vector3d end{ClientSine(static_cast<int>(this->state.longitude + this->state.longSpeed)) * this->state.radius + this->state.orgPos.x, this->state.orgPos.y,
+    this->state.orgPos.z - ClientCosine(static_cast<int>(this->state.longitude + this->state.longSpeed)) * this->state.radius};
+
+  this->state.segPos[0] = start;
+  this->state.segPos[1] = {end.x, end.y + this->state.heightSpeed, end.z};
+  this->state.segPos[2] = {start.x, start.y - this->state.size, start.z};
+  this->state.segPos[3] = {end.x, end.y + this->state.heightSpeed - this->state.size, end.z};
+  this->ProcessAlpha();
+  this->ShiftSegment();
+  this->state.longitude = this->state.longSpeed + this->state.longitude;
+  this->state.deltaPos2.y += this->state.heightSpeed;
+}
+
 // OFFSET: 0x00BBB070
 // FUNCTION: fn_51482
 bool CEffectPrim::PrimBottomSpr() {
