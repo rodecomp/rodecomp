@@ -1,5 +1,6 @@
 #include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/ClientAngles.h"
+#include "Utility/Math/RayTriangle.h"
 #include "Utility/Math/Vector3d.h"
 
 #include "Contents/Effects/Primitives/EffectPrim.h"
@@ -15,6 +16,9 @@
 // STATIC: 0x01312438
 // GLOBAL: gl_21913
 float g_identityMatrix[12] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
+
+// GLOBAL: gl_30407
+vector3d g_worldUp = {0.0f, 1.0f, 0.0f};
 
 namespace {
   // INLINED
@@ -712,4 +716,153 @@ void matrix::MakeView(const vector3d& from, const vector3d& viewDir, const vecto
   m[3][0] = -m[3][0];
   m[3][1] = -m[3][1];
   m[3][2] = -m[3][2];
+}
+
+// OFFSET: 0x00554900
+// FUNCTION: fn_51451
+void vector3d::SetThirdColumn(const matrix& source) {
+  this->x = source.values[2];
+  this->y = source.values[5];
+  this->z = source.values[8];
+}
+
+// OFFSET: 0x005556D0
+// FUNCTION: fn_51456
+void matrix::MakeNormalized(const matrix& source) {
+  const float firstScale = SquareRoot(source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
+  const float secondScale = SquareRoot(source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
+  const float thirdScale = SquareRoot(source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
+
+  values[0] = source.values[0] / firstScale;
+  values[1] = source.values[1] / secondScale;
+  values[2] = source.values[2] / thirdScale;
+  values[3] = source.values[3] / firstScale;
+  values[4] = source.values[4] / secondScale;
+  values[5] = source.values[5] / thirdScale;
+  values[6] = source.values[6] / firstScale;
+  values[7] = source.values[7] / secondScale;
+  values[8] = source.values[8] / thirdScale;
+  values[9] = source.values[9] / firstScale;
+  values[10] = source.values[10] / secondScale;
+  values[11] = source.values[11] / thirdScale;
+}
+
+// OFFSET: 0x00555D90
+// FUNCTION: fn_51462
+float QuaternionDot(const RotationQuaternion& first, const RotationQuaternion& second) {
+  return first.w * second.w + first.x * second.x + first.y * second.y + first.z * second.z;
+}
+
+// OFFSET: 0x00555DE0
+// FUNCTION: fn_51464
+void QuaternionMultiply(RotationQuaternion& result, const RotationQuaternion& first, const RotationQuaternion& second) {
+  result.x = first.x * second.w + first.y * second.z - first.z * second.y + first.w * second.x;
+  result.y = first.y * second.w - first.x * second.z + first.z * second.x + first.w * second.y;
+  result.z = first.x * second.y - first.y * second.x + first.z * second.w + first.w * second.z;
+  result.w = -first.x * second.x - first.y * second.y - first.z * second.z + first.w * second.w;
+}
+
+// OFFSET: 0x00556010
+// FUNCTION: fn_51467
+void QuaternionToAxisAngle(vector3d& axis, float& angle, const RotationQuaternion& quaternion) {
+  angle = std::acos(quaternion.w) * 2.0f;
+  if (angle == 0.0f) {
+    axis.x = 0.0f;
+    axis.y = 0.0f;
+    axis.z = 0.0f;
+  } else {
+    axis.x = quaternion.x / ClientSin(angle / 2.0f);
+    axis.y = quaternion.y / ClientSin(angle / 2.0f);
+    axis.z = quaternion.z / ClientSin(angle / 2.0f);
+  }
+}
+
+// OFFSET: 0x00556540
+// FUNCTION: fn_51469
+void AxisAngleToQuaternion(RotationQuaternion& result, const vector3d& axis, const float& angle) {
+  if (angle == 0.0f) {
+    result.x = 0.0f;
+    result.y = 0.0f;
+    result.z = 0.0f;
+    result.w = 1.0f;
+  } else {
+    result.x = ClientSin(angle / 2.0f) * axis.x;
+    result.y = ClientSin(angle / 2.0f) * axis.y;
+    result.z = ClientSin(angle / 2.0f) * axis.z;
+    result.w = ClientCos(angle / 2.0f);
+  }
+}
+
+// OFFSET: 0x00556610
+// FUNCTION: fn_51470
+float SquaredDistanceToLine(const ray3d& ray, const vector3d& point) {
+  vector3d offset{point.x - ray.origin.x, point.y - ray.origin.y, point.z - ray.origin.z};
+  const float along = DotProduct(ray.direction, offset);
+  offset.x -= ray.direction.x * along;
+  offset.y -= ray.direction.y * along;
+  offset.z -= ray.direction.z * along;
+  return DotProduct(offset, offset);
+}
+
+// OFFSET: 0x00556A10
+// FUNCTION: fn_51473
+void matrix::MakeWorld(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right) {
+  m[0][0] = right.x;
+  m[0][1] = right.y;
+  m[0][2] = right.z;
+  m[1][0] = up.x;
+  m[1][1] = up.y;
+  m[1][2] = up.z;
+  m[2][0] = viewDir.x;
+  m[2][1] = viewDir.y;
+  m[2][2] = viewDir.z;
+  m[3][0] = from.x;
+  m[3][1] = from.y;
+  m[3][2] = from.z;
+}
+
+// OFFSET: 0x00556320
+// FUNCTION: fn_51468
+void matrix::MakeWorld(const vector3d& from, const vector3d& at, int roll) {
+  vector3d up, right, viewDir;
+  viewDir = vector3d{at.x - from.x, at.y - from.y, at.z - from.z};
+  Normalize(viewDir);
+
+  if (viewDir.x == 0.0f && viewDir.z == 0.0f) {
+    right.x = 1.0f;
+    right.y = 0.0f;
+    right.z = 0.0f;
+  } else {
+    CrossProduct(right, g_worldUp, viewDir);
+  }
+  Normalize(right);
+
+  CrossProduct(up, viewDir, right);
+  Normalize(up);
+
+  this->MakeWorld(from, viewDir, up, right);
+  this->AppendZRotation(static_cast<float>(roll));
+}
+
+// OFFSET: 0x00556B80
+// FUNCTION: fn_51474
+void matrix::MakeView(const vector3d& from, const vector3d& at, int roll) {
+  vector3d up, right, viewDir;
+  viewDir = vector3d{at.x - from.x, at.y - from.y, at.z - from.z};
+  Normalize(viewDir);
+
+  if (viewDir.x == 0.0f && viewDir.z == 0.0f) {
+    right.x = 1.0f;
+    right.y = 0.0f;
+    right.z = 0.0f;
+  } else {
+    CrossProduct(right, g_worldUp, viewDir);
+  }
+
+  CrossProduct(up, viewDir, right);
+  Normalize(right);
+  Normalize(up);
+
+  this->MakeView(from, viewDir, up, right);
+  this->AppendZRotation(static_cast<float>(roll));
 }

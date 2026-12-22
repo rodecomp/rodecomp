@@ -49,10 +49,14 @@ struct matrix {
   void SetScale(float x, float y, float z);
   void AppendScale(float x, float y, float z);
   void AppendTranslate(const float* position);
+  void MakeNormalized(const matrix& source);
   void Compose(const matrix& first, const matrix& second);
   void MakeInverse(const matrix& source);
   void MakeInverseScaled(const matrix& source);
   void MakeView(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right);
+  void MakeView(const vector3d& from, const vector3d& at, int roll);
+  void MakeWorld(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right);
+  void MakeWorld(const vector3d& from, const vector3d& at, int roll);
   void MakeRotation(const ModelRotationKey& key);
   ModelQuaternionKey GetRotation() const;
   void LookAt(const vector3d& from, const vector3d& at, const vector3d& worldUp);
@@ -68,6 +72,10 @@ struct RotationQuaternion {
 RotationQuaternion SlerpQuaternion(double amount, const RotationQuaternion& first, const RotationQuaternion& second);
 void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation);
 void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion);
+float QuaternionDot(const RotationQuaternion& first, const RotationQuaternion& second);
+void QuaternionMultiply(RotationQuaternion& result, const RotationQuaternion& first, const RotationQuaternion& second);
+void QuaternionToAxisAngle(vector3d& axis, float& angle, const RotationQuaternion& quaternion);
+void AxisAngleToQuaternion(RotationQuaternion& result, const vector3d& axis, const float& angle);
 
 // INLINED
 inline void matrix::Identity() {

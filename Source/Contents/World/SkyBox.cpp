@@ -4,6 +4,7 @@
 
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Models/ModelActor.h"
+#include "Contents/World/WorldModelView.h"
 #include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/TextureCache.h"
@@ -11,6 +12,7 @@
 #include "Resource/ResourceMgr.h"
 #include "Utility/Math/AffineMatrix.h"
 
+#include <cmath>
 #include <cstdio>
 
 namespace {
@@ -42,6 +44,23 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
     new (command) RenderPrimitive;
 
     return command;
+  }
+};
+
+struct plane3d {
+  /* 0000 */ float x;
+  /* 0004 */ float y;
+  /* 0008 */ float z;
+  /* 000C */ float w;
+
+  // INLINED
+  plane3d() {}
+  // INLINED
+  void Set(float nx, float ny, float nz, float nw) {
+    x = nx;
+    y = ny;
+    z = nz;
+    w = nw;
   }
 };
 
@@ -368,6 +387,49 @@ FlareElement CLensFlare::MakeElement(int type, float distance, float size, float
   element.green = green;
   element.blue = blue;
   return element;
+}
+
+// OFFSET: 0x0075E010
+// FUNCTION: fn_51475
+bool CSkyCube::IsVertexVisible(float horizontal, float vertical, vector3d position, const matrix& camera, SkyCubeVertex vertex) {
+  ModelViewPlanes view;
+  plane3d viewPlanes[6];
+  viewPlanes[0].Set(-horizontal, 0.0f, 1.0f, 0.0f);
+  viewPlanes[1].Set(horizontal, 0.0f, 1.0f, 0.0f);
+  viewPlanes[2].Set(0.0f, -vertical, 1.0f, 0.0f);
+  viewPlanes[3].Set(0.0f, vertical, 1.0f, 0.0f);
+  viewPlanes[4].Set(0.0f, 0.0f, 1.0f, -10.0f);
+  viewPlanes[5].Set(0.0f, 0.0f, -1.0f, 1500.0f);
+
+  const float* matrix = camera.values;
+  for (int i = 0; i < 6; ++i) {
+    const plane3d& plane = viewPlanes[i];
+    float* out = view.planes[i];
+
+    out[0] = plane.x * matrix[0] + plane.y * matrix[1] + plane.z * matrix[2];
+    out[1] = plane.x * matrix[3] + plane.y * matrix[4] + plane.z * matrix[5];
+    out[2] = plane.x * matrix[6] + plane.y * matrix[7] + plane.z * matrix[8];
+    out[3] = plane.x * matrix[9] + plane.y * matrix[10] + plane.z * matrix[11] + plane.w;
+
+    PlaneNormal& normal = view.normals[i];
+    const float ny = view.planes[i][1];
+    const float nz = view.planes[i][2];
+    normal.x = view.planes[i][0];
+    normal.y = ny;
+    normal.z = nz;
+  }
+
+  const vector3d center{position.x + vertex.x, position.y + vertex.y, position.z + vertex.z};
+  for (int i = 0; i < 6; ++i) {
+    const float radius = std::fabs(view.normals[i].x) + std::fabs(view.normals[i].y) + std::fabs(view.normals[i].z);
+    const float distance = view.normals[i].x * center.x + view.normals[i].y * center.y + view.normals[i].z * center.z + view.planes[i][3];
+
+    if (!(distance > radius) && !(distance > -radius)) {
+      return false;
+    }
+  }
+
+  return true;
 }
 
 // OFFSET: 0x0075E530

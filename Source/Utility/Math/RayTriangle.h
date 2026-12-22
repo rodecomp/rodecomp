@@ -9,5 +9,6 @@ struct ray3d {
 };
 
 int IntersectRayTriangle(const ray3d& ray, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance);
+float SquaredDistanceToLine(const ray3d& ray, const vector3d& point);
 
 #endif

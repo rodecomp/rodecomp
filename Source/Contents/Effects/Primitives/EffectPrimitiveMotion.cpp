@@ -8093,6 +8093,114 @@ void CEffectPrim::PrimGIExplosion() {
   }
 }
 
+// OFFSET: 0x00BB6F10
+// FUNCTION: fn_51478
+void CEffectPrim::Prim3DLine() {
+  this->placement.position.y += 5.0f;
+}
+
+// OFFSET: 0x00BB8800
+// FUNCTION: fn_51480
+void CEffectPrim::Prim3DShineLight() {
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
+  this->state.speed += this->state.accel;
+  Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
+  this->state.deltaPos += this->state.speed3d;
+  this->placement.position = this->state.deltaPos + this->state.orgPos;
+
+  if ((this->state.pattern & 1u) != 0 && this->state.stateCnt >= this->state.chCnt) {
+    this->state.accel = 0;
+    this->state.speed = 0;
+  }
+
+  this->ProcessAlpha();
+}
+
+// OFFSET: 0x00BBB070
+// FUNCTION: fn_51482
+bool CEffectPrim::PrimBottomSpr() {
+  FollowMaster(*this);
+
+  for (int ec = 0; ec < 1; ++ec) {
+    if (this->state.slots[ec].life == 1) {
+      ++this->state.slots[ec].process;
+
+      if (this->state.slots[ec].flag1[4] == 1) {
+        FollowMaster(*this);
+      } else {
+        this->placement.position = this->state.slots[ec].vecBPre;
+      }
+    }
+  }
+
+  if ((this->state.pattern & 0x20) != 0) {
+    CGameMode* mode = g_modeMgr.GetGameMode();
+    this->state.roll = this->render.angle - mode->camera->camera.yaw;
+  }
+
+  this->ProcessAlpha();
+  this->ShiftSegment();
+  return this->AnimMotion() != 0;
+}
+
+// OFFSET: 0x00BC1910
+// FUNCTION: fn_51483
+bool CEffectPrim::PrimSMA2() {
+  for (int index = 0; index < 4; ++index) {
+    if (this->state.slots[index].life == 1) {
+      this->state.slots[index].process += 1;
+      this->state.slots[index].rotStart += index + 3;
+
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
+      }
+
+      if (this->state.slots[index].process >= this->state.duration - 40) {
+        this->state.slots[index].alphaB -= 5;
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+      } else if (this->state.slots[index].process < 40) {
+        this->state.slots[index].alphaB += 5;
+
+        if (this->state.slots[index].alphaB > 180) {
+          this->state.slots[index].alphaB = 180;
+        }
+      }
+
+      if (this->state.deltaPos2.x > 50.0f) {
+        if (this->state.slots[index].alphaB > 200.0f - (this->state.deltaPos2.x - 50.0f) * 5.0f) {
+          this->state.slots[index].alphaB = static_cast<std::int16_t>(200.0f - (this->state.deltaPos2.x - 50.0f) * 5.0f);
+        }
+
+        if (this->state.slots[index].alphaB < 0) {
+          this->state.slots[index].alphaB = 0;
+        }
+      }
+
+      for (int value = 0; value < 21; ++value) {
+        if (this->state.slots[index].flag1[value] == 0) {
+          if (this->state.slots[index].process <= 90) {
+            this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9] * g_sinTable[this->state.slots[index].process];
+          }
+
+          if (this->state.slots[index].height[value] > this->state.slots[index].maxHeight * g_sinTable[value * 9]) {
+            this->state.slots[index].height[value] = this->state.slots[index].maxHeight * g_sinTable[value * 9];
+            this->state.slots[index].flag1[value] = 1;
+          }
+
+          if (this->state.slots[index].height[value] < 0.0f) {
+            this->state.slots[index].height[value] = 0;
+          }
+        }
+      }
+    }
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
@@ -8243,7 +8351,7 @@ bool CEffectPrim::OnProcess() {
       this->state.deltaPos2.y += this->state.heightSpeed;
     } break;
     case PP_3DLINE:
-      this->placement.position.y = this->placement.position.y + 5.0f;
+      this->Prim3DLine();
       break;
     case PP_3DPARTICLE_NOMASTER:
       if (!this->Prim3DParticleNoMaster()) {

@@ -3,6 +3,8 @@
 
 #include <cstddef>
 
+struct matrix;
+
 struct vector3d {
   /* 0000 */ float x;
   /* 0004 */ float y;
@@ -13,6 +15,7 @@ struct vector3d {
   vector3d& operator-=(const vector3d& rhs);
   vector3d& operator*=(const float& f);
   vector3d operator*(const float& f);
+  void SetThirdColumn(const matrix& source);
 };
 
 // INLINED

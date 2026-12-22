@@ -976,6 +976,171 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   }
 }
 
+// OFFSET: 0x00BE3B50
+// FUNCTION: fn_51477
+__declspec(safebuffers) void CEffectPrim::RenderTeiStrip(
+  int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char tn
+) {
+  if (*rpCnt >= 510) {
+    return;
+  }
+
+  int alpha = alphaB;
+  int blend = 2;
+  int red = 255;
+  int green = 255;
+  int blue = 255;
+  float textureU = 1.0f;
+
+  switch (static_cast<int>(this->state.size)) {
+  case TEI_RECT_WHITE_ALPHA_BLEND:
+    blend = 6;
+    break;
+  case TEI_RECT_PALE_RED:
+    red = 255;
+    green = 175;
+    blue = 175;
+    break;
+  case TEI_RECT_PALE_BLUE_ALPHA_BLEND:
+    red = 195;
+    green = 195;
+    blue = 255;
+    blend = 6;
+    break;
+  case TEI_RECT_FAINT_WHITE_ALPHA_BLEND:
+    alpha = 80;
+    blend = 6;
+    break;
+  case TEI_RECT_SOFT_BLUE:
+    red = 100;
+    green = 100;
+    blue = 255;
+    break;
+  case TEI_RECT_SOFT_RED:
+    red = 255;
+    green = 100;
+    blue = 100;
+    break;
+  case TEI_RECT_SOFT_GREEN:
+    red = 100;
+    green = 255;
+    blue = 100;
+    break;
+  case TEI_RECT_PALE_YELLOW:
+    red = 255;
+    green = 255;
+    blue = 170;
+    break;
+  case TEI_RECT_MUTED_GREEN:
+    red = 140;
+    green = 210;
+    blue = 140;
+    break;
+  case TEI_RECT_ROSE_PINK:
+    red = 255;
+    green = 89;
+    blue = 182;
+    break;
+  case TEI_RECT_LAVENDER_BLUE:
+    red = 170;
+    green = 170;
+    blue = 255;
+    break;
+  case TEI_RECT_DARK_GRAY_ALPHA_BLEND:
+    red = 50;
+    green = 50;
+    blue = 50;
+    blend = 6;
+    break;
+  case TEI_RECT_MAGENTA_ALPHA_BLEND:
+    red = 255;
+    green = 50;
+    blue = 255;
+    blend = 6;
+    break;
+  case TEI_RECT_BLUE_ALPHA_BLEND:
+    red = 120;
+    green = 120;
+    blue = 255;
+    blend = 6;
+    break;
+  case TEI_RECT_BRIGHT_GREEN:
+    red = 10;
+    green = 255;
+    blue = 10;
+    break;
+  case TEI_RECT_LIME_GREEN:
+    red = 20;
+    green = 255;
+    blue = 20;
+    break;
+  case TEI_RECT_ICE_WHITE_CROPPED:
+    red = 250;
+    green = 250;
+    blue = 255;
+    textureU = 0.9f;
+    blend = 6;
+    break;
+  default:
+    break;
+  }
+
+  const std::uint32_t color = (((((alpha << 8) + red) << 8) + green) << 8) + blue;
+  float top = static_cast<float>(texPart) / 21.0f;
+  if (texPart == 0) {
+    top = 0.0f;
+  }
+  const float bottom = static_cast<float>(texPart + 1) / 21.0f;
+
+  const vector3d& position = this->placement.position;
+  vec1 += position;
+  vec2 += position;
+  vec3 += position;
+  vec4 += position;
+
+  this->state.triangles[*rpCnt].sourceBlend = 5;
+  this->state.triangles[*rpCnt].destinationBlend = blend;
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[0]) = TransformVert(wtm, vec1);
+  this->state.triangles[*rpCnt].vertices[0].diffuse = color;
+  this->state.triangles[*rpCnt].vertices[0].u = textureU;
+  this->state.triangles[*rpCnt].vertices[0].v = top;
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[1]) = TransformVert(wtm, vec2);
+  this->state.triangles[*rpCnt].vertices[1].diffuse = color;
+  this->state.triangles[*rpCnt].vertices[1].u = textureU;
+  this->state.triangles[*rpCnt].vertices[1].v = bottom;
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[2]) = TransformVert(wtm, vec3);
+  this->state.triangles[*rpCnt].vertices[2].diffuse = color;
+  this->state.triangles[*rpCnt].vertices[2].u = 0.0f;
+  this->state.triangles[*rpCnt].vertices[2].v = bottom;
+  this->state.triangles[*rpCnt].texture = this->state.textures[tn];
+
+  if (this->state.triangles[*rpCnt].Visible()) {
+    g_renderer->SubmitTriangle(this->state.triangles[*rpCnt], this->state.renderFlag);
+    ++*rpCnt;
+  }
+
+  this->state.triangles[*rpCnt].sourceBlend = 5;
+  this->state.triangles[*rpCnt].destinationBlend = blend;
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[0]) = TransformVert(wtm, vec4);
+  this->state.triangles[*rpCnt].vertices[0].diffuse = color;
+  this->state.triangles[*rpCnt].vertices[0].u = 0.0f;
+  this->state.triangles[*rpCnt].vertices[0].v = top;
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[1]) = TransformVert(wtm, vec3);
+  this->state.triangles[*rpCnt].vertices[1].diffuse = color;
+  this->state.triangles[*rpCnt].vertices[1].u = 0.0f;
+  this->state.triangles[*rpCnt].vertices[1].v = bottom;
+  reinterpret_cast<RagEffectFaceVertex&>(this->state.triangles[*rpCnt].vertices[2]) = TransformVert(wtm, vec1);
+  this->state.triangles[*rpCnt].vertices[2].diffuse = color;
+  this->state.triangles[*rpCnt].vertices[2].u = textureU;
+  this->state.triangles[*rpCnt].vertices[2].v = top;
+  this->state.triangles[*rpCnt].texture = this->state.textures[tn];
+
+  if (this->state.triangles[*rpCnt].Visible()) {
+    g_renderer->SubmitTriangle(this->state.triangles[*rpCnt], this->state.renderFlag);
+    ++*rpCnt;
+  }
+}
+
 // OFFSET: 0x00BE4C60
 // FUNCTION: fn_19924
 __declspec(safebuffers) void CEffectPrim::RenderTeiRect(

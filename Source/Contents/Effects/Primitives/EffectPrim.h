@@ -312,6 +312,11 @@ struct CEffectPrim : CRenderObject {
   void Initialize(CRagEffect& master, int type, vector3d deltaPos);
   void GetColorOverride(unsigned char* red, unsigned char* green, unsigned char* blue);
   void Get_Angle(float x, float y, std::int16_t* angle);
+  void Prim3DLine();
+  void Prim3DShineLight();
+  bool PrimBottomSpr();
+  bool PrimSMA2();
+  void RenderTeiStrip(int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char tn);
 
   /* 0138 */ EffectPrimitiveState state;
 };
