@@ -1516,7 +1516,7 @@ CUIListBox<CUISubTab>* CUITab::CreateSubTabList() {
 
 // OFFSET: 0x009C1230
 // FUNCTION: fn_13986
-CUIAdventureGuide* CreateAdventureGuide() {
+CUIFrameWnd* CreateAdventureGuide() {
   return new CUIAdventureGuide();
 }
 
