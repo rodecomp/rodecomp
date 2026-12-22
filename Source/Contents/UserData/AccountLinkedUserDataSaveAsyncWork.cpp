@@ -24,13 +24,13 @@ namespace {
 // OFFSET: 0x00410F40
 // FUNCTION: fn_49148
 // GLOBAL: gl_25601
-const char* g_accountLinkedUserDataSavePoolName = OBFUSCATE_TEXT("AccountLinkedUserData_Save", 0x1D6D75EDE7CD311FULL);
+const char* g_accountLinkedUserDataSavePoolName = OBFUSCATE_KEY_TEXT("AccountLinkedUserData_Save", 0x1D6D75EDE7CD311FULL);
 
 // OFFSET: 0x005BDAA0
 // FUNCTION: fn_03478
 CAccountLinkedUserDataSaveAsyncWork::CAccountLinkedUserDataSaveAsyncWork()
     : NAsyncWork(g_accountLinkedUserDataSavePoolName), m_accountId(0),
-      m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x59278F63D79F3DA1ULL)), sourceFile, 26) {
+      m_diagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0x59278F63D79F3DA1ULL)), sourceFile, 26) {
 }
 
 // OFFSET: 0x005BDD80
@@ -52,7 +52,7 @@ void CAccountLinkedUserDataSaveAsyncWork::Bind(std::uint32_t accountId, std::str
   this->m_url = url;
   this->m_token = token;
   this->m_data = data;
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x812BE72BCD5707B7ULL)), sourceFile, 54);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0x812BE72BCD5707B7ULL)), sourceFile, 54);
 }
 
 // OFFSET: 0x005BE210
@@ -62,15 +62,15 @@ bool CAccountLinkedUserDataSaveAsyncWork::Execute() {
   StringFormat(accountId, sizeof(accountId), _TRUNCATE, "%lu", this->m_accountId);
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0x93E7A3A1F587CDC5ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x2FF3C5036D070127ULL), name, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("data", 0x17359BF953C367B3ULL), this->m_data, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x93E7A3A1F587CDC5ULL), this->m_token, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x2FF3C5036D070127ULL), name, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("data", 0x17359BF953C367B3ULL), this->m_data, 4);
 
   if (handler.Perform() != 0) {
-    this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("fail", 0x91651D81F559F971ULL)), sourceFile, 102);
+    this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("fail", 0x91651D81F559F971ULL)), sourceFile, 102);
   } else {
-    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_BYTES_TEXT("good", 0x73D1674B61DF7B0BULL)), sourceFile, 106);
+    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_KEY_TEXT("good", 0x73D1674B61DF7B0BULL)), sourceFile, 106);
   }
 
   return false;
