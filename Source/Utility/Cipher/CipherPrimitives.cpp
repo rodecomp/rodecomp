@@ -860,10 +860,7 @@ unsigned char g_saferLogTable[256];
 
 struct KeyedBoxContext {
   /* 0000 */ int blockSize;
-  /* 0004 */ int padding_0004;
-  /* 0008 */ int padding_0008;
-  /* 000C */ int padding_000C;
-  /* 0010 */ int startRound;
+  /* 0004 */ int startRounds[4];
   /* 0014 */ unsigned char boxes[1][256];
 };
 
@@ -884,6 +881,15 @@ struct CastKey {
 };
 
 static_assert(sizeof(CastKey) == 0x84);
+
+struct HareContext {
+  /* 0000 */ unsigned char box;
+  /* 0001 */ unsigned char position;
+  /* 0004 */ int bank;
+  /* 0008 */ unsigned char boxes[2][4][256];
+};
+
+static_assert(sizeof(HareContext) == 0x808);
 
 // GLOBAL: gl_25067
 static int g_keyedBoxRound;
@@ -1981,6 +1987,52 @@ void BuildKeyedBoxes(unsigned char* boxes, const unsigned char* key, int keyLeng
   }
 }
 
+// OFFSET: 0x00B11A70
+// FUNCTION: fn_51938
+int HareSetKey(const unsigned char* key, int keyLength, HareContext* context) {
+  if (context && key) {
+    BuildKeyedBoxes(context->boxes[0][0], key, keyLength, 4);
+    BuildKeyedBoxes(context->boxes[1][0], key, keyLength, 4);
+    context->bank = 0;
+    context->box = 0;
+    context->position = 0;
+    return 0;
+  }
+
+  return -1;
+}
+
+// OFFSET: 0x00B11AC0
+// FUNCTION: fn_51939
+unsigned char HareNextByte(HareContext* context) {
+  int bank = context->bank;
+  int other = 1 - bank;
+  unsigned char left = context->box;
+  unsigned char right = context->position;
+  unsigned char swap;
+
+  left ^= context->boxes[bank][0][right];
+  right ^= context->boxes[bank][1][left];
+  left ^= context->boxes[bank][2][right];
+  right ^= context->boxes[bank][3][left];
+
+  swap = context->boxes[other][context->box][context->position];
+  context->boxes[other][context->box][context->position] = context->boxes[other][context->box][left];
+  context->boxes[other][context->box][left] = swap;
+
+  if (++context->position == 0) {
+    ++context->box;
+  }
+
+  if (context->box > 3) {
+    context->box = 0;
+    context->position = 0;
+    context->bank = other;
+  }
+
+  return right;
+}
+
 // OFFSET: 0x00B120B0
 // FUNCTION: fn_18412
 void SboxEncryptBlock(unsigned char* block, const unsigned short* key) {
@@ -2700,4 +2752,81 @@ void SealSetKey(SealContext* context, const unsigned char* key) {
 void SealResynchronize(SealContext* context, unsigned int counter) {
   context->counter = counter;
   context->position = 1024;
+}
+
+// OFFSET: 0x00B14E40
+// FUNCTION: fn_51940
+int TurtleEncryptBlock(unsigned char* block, const KeyedBoxContext* context) {
+  int half;
+  int i;
+  unsigned char buffer[8];
+
+  if (!context || !block) {
+    return -1;
+  }
+
+  half = context->blockSize / 2;
+
+  g_keyedBoxRound = 0;
+  KeyedBoxFeistel(block, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[half + i] ^= buffer[i];
+  }
+
+  KeyedBoxFeistel(block + half, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[i] ^= buffer[i];
+  }
+
+  KeyedBoxFeistel(block, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[half + i] ^= buffer[i];
+  }
+
+  KeyedBoxFeistel(block + half, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[i] ^= buffer[i];
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00B149E0
+// FUNCTION: fn_51942
+int TurtleDecryptBlock(unsigned char* block, const KeyedBoxContext* context) {
+  int half;
+  int i;
+  unsigned char buffer[8];
+
+  if (!context || !block) {
+    return -1;
+  }
+
+  half = context->blockSize / 2;
+
+  g_keyedBoxRound = context->startRounds[3];
+  KeyedBoxFeistel(block + half, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[i] ^= buffer[i];
+  }
+
+  g_keyedBoxRound = context->startRounds[2];
+  KeyedBoxFeistel(block, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[half + i] ^= buffer[i];
+  }
+
+  g_keyedBoxRound = context->startRounds[1];
+  KeyedBoxFeistel(block + half, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[i] ^= buffer[i];
+  }
+
+  g_keyedBoxRound = 0;
+  KeyedBoxFeistel(block, buffer, half, context);
+  for (i = 0; i < half; i++) {
+    block[half + i] ^= buffer[i];
+  }
+
+  return 0;
 }
