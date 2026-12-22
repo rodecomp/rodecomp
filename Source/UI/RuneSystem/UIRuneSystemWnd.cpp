@@ -2197,7 +2197,7 @@ void UIRune_Decom::Paint() {
         icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\item\\사과.bmp")));
       }
       if (icon) {
-        this->DrawBitmap(x + 7, y, static_cast<CBitmapRes*>(icon), true);
+        this->DrawBitmap(x + 7, y, icon, true);
       }
 
       const int percent = this->m_decomList->data()[index].m_percent;

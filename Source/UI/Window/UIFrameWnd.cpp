@@ -699,11 +699,11 @@ int UICntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intpt
     return 0;
   case UM_SET_COUNT: {
     char buffer[16];
-    this->m_edit->SetText(_itoa(static_cast<int>(a), buffer, 10));
+    this->m_edit->SetText(_itoa(a, buffer, 10));
     return 0;
   }
   case UM_SET_TARGET:
-    this->m_event = static_cast<int>(a);
+    this->m_event = a;
     return 0;
   case UM_COMMAND:
     if (a == ID_OK) {
@@ -980,7 +980,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   case UM_ROLE_CHANGE: {
     std::map<std::string, int>::iterator it = this->memberRoles.find(reinterpret_cast<const char*>(a));
     if (it != this->memberRoles.end()) {
-      this->memberRoles[reinterpret_cast<const char*>(a)] = static_cast<int>(b);
+      this->memberRoles[reinterpret_cast<const char*>(a)] = b;
     }
     this->memberList->Clear();
     for (it = this->memberRoles.begin(); it != this->memberRoles.end(); ++it) {
@@ -1007,7 +1007,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     this->memberRoles.erase(this->memberRoles.begin(), this->memberRoles.end());
     break;
   case UM_ADDMEMBER: {
-    this->memberRoles[reinterpret_cast<const char*>(a)] = static_cast<int>(b);
+    this->memberRoles[reinterpret_cast<const char*>(a)] = b;
     int color = 0;
     if (b == CHAT_ROOM_ROLE_OWNER) {
       color = 0x808000;
@@ -1073,7 +1073,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     }
 
     for (unsigned index = 0; index < lines.size(); ++index) {
-      this->history->AddText(lines[index].c_str(), static_cast<int>(b), name);
+      this->history->AddText(lines[index].c_str(), b, name);
     }
     break;
   }

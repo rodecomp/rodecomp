@@ -1190,7 +1190,7 @@ int UIWindow::ColoredTextWidth(const char* text, unsigned bytes, int family, int
   }
 
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
     if (!bytes) {
       return 0;
     }

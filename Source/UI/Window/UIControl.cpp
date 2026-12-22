@@ -2880,7 +2880,7 @@ const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family
     return text;
   }
 
-  const int width = this->TextWidth(text, static_cast<unsigned>(std::strlen(text)), family, height, bold, 0);
+  const int width = this->TextWidth(text, std::strlen(text), family, height, bold, 0);
   int ellipsisWidth;
   {
     TextContext context(*this->geometry.surface);

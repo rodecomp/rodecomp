@@ -1329,18 +1329,18 @@ int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       std::strcpy(detail, reinterpret_cast<const char*>(argument3));
     }
     const char* text = reinterpret_cast<const char*>(argument1);
-    this->m_chatBox->AddLinkRecord(text, static_cast<int>(argument2), detail);
+    this->m_chatBox->AddLinkRecord(text, argument2, detail);
     if (_mbsstr(reinterpret_cast<const unsigned char*>(text), reinterpret_cast<const unsigned char*>(s_chatItemLinkOpening.c_str())) != nullptr) {
-      this->m_chatBox->AddText(text, static_cast<int>(argument2), detail);
+      this->m_chatBox->AddText(text, argument2, detail);
     } else {
-      this->m_chatBox->AddTextWrapped(text, static_cast<int>(argument2), detail);
+      this->m_chatBox->AddTextWrapped(text, argument2, detail);
     }
     return 0;
   }
   case UM_RESIZE:
     if (g_session.m_canDragWnd != 0 && argument1 == 7) {
-      int width = static_cast<int>(argument2);
-      int height = static_cast<int>(argument3);
+      int width = argument2;
+      int height = argument3;
       if (width > 512) {
         width = 512;
       }

@@ -634,8 +634,8 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       break;
     }
 
-    int width = static_cast<int>(b);
-    int height = static_cast<int>(c);
+    int width = b;
+    int height = c;
     if (width > 320) {
       width = 320;
     }
@@ -733,8 +733,8 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
   case UM_RESIZE: {
     if (a == 7) {
-      int width = b <= 320 ? static_cast<int>(b) : 320;
-      int height = c <= 336 ? static_cast<int>(c) : 336;
+      int width = b <= 320 ? b : 320;
+      int height = c <= 336 ? c : 336;
       if (width < 232) {
         width = 232;
       }
@@ -782,14 +782,14 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 void UIBartermarketWnd::OnCreate(int width, int height) {
   this->resizer = new UIResizer();
   this->resizer->SetSize(16, 16);
-  static_cast<UIResizer*>(this->resizer)->SetDirection(7);
-  static_cast<UIResizer*>(this->resizer)->SetBitmapName("유저인터페이스\\btn_resize.bmp");
+  this->resizer->SetDirection(7);
+  this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
-  static_cast<UIResizer*>(this->resizer)->SetColors(0xFFFF00FF, 0xFFFF00FF);
+  this->resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  static_cast<UIScrollBar*>(this->scrollBar)->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->bottomPadding - 17);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->bottomPadding - 17);
   this->AddChild(this->scrollBar);
 
   this->columns = 1;

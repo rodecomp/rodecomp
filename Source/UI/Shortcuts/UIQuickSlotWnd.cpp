@@ -94,7 +94,7 @@ void UIQuickSlotWnd::OnMouseHover(int x, int y) {
       const int level = this->m_entries[this->m_selected].count;
       const int sp = skill.UseSpAmount(level);
       const int ap = skill.UseApAmount(level);
-      if (g_session.SkillUsesPercentSp(static_cast<int>(skill.id))) {
+      if (g_session.SkillUsesPercentSp(skill.id)) {
         text = SkillUseTextPercent(skill.DisplayName(), level, sp, ap);
       } else {
         text = SkillUseTextFlat(skill.DisplayName(), level, sp, ap);
