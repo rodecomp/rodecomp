@@ -735,6 +735,16 @@ void CUIGroupSound::SetBgmVolume(int volume) {
   this->m_bgmSlider->SetThumbTooltip(std::to_string(g_soundMgr->Volume()));
 }
 
+// OFFSET: 0x00A3F480
+// FUNCTION: fn_50933
+void CUIGroupSound::SetEffectEnabled(bool enabled) {
+  this->m_effectSlider->SetTransparent(!enabled);
+  CUIVScrollBar* const slider = this->m_effectSlider;
+  slider->dragging = !enabled;
+  slider->Invalidate();
+  g_serviceOptions.Set(TT_EFFECT_SOUND_ON_OFF, enabled);
+}
+
 // OFFSET: 0x00A3F4C0
 // FUNCTION: fn_15944
 void CUIGroupSound::SetEffectVolume(int volume) {
@@ -768,12 +778,7 @@ void CUIGroupSound::OnBgmMute(bool muted) {
 // OFFSET: 0x00A3F6D0
 // FUNCTION: fn_15949
 void CUIGroupSound::OnEffectMute(bool muted) {
-  const bool enabled = !muted;
-  this->m_effectSlider->SetTransparent(!enabled);
-  CUIVScrollBar* const slider = this->m_effectSlider;
-  slider->dragging = !enabled;
-  slider->Invalidate();
-  g_serviceOptions.Set(TT_EFFECT_SOUND_ON_OFF, enabled);
+  this->SetEffectEnabled(!muted);
 }
 
 // OFFSET: 0x00A400F0
