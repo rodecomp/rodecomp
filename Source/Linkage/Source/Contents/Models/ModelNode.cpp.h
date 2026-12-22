@@ -22,6 +22,10 @@ std::_Tree<std::_Tmap_traits<int, ModelTextureTransform, std::less<int>, std::al
   scary->_Erase_head(this->_Getal());
 }
 
+// OFFSET: 0x00AB62A0
+// FUNCTION: fn_48622
+template std::map<int, ModelTextureTransform>::~map() noexcept;
+
 // OFFSET: 0x00AB62F0
 // FUNCTION: fn_17468
 template <>

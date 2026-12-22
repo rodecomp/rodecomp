@@ -26,13 +26,6 @@ struct ModelTextureTransform {
   /* 0000 */ float values[5];
 };
 
-class ModelTextureTransformTrack : public std::map<int, ModelTextureTransform> {
-public:
-  // OFFSET: 0x00AB62A0
-  // FUNCTION: fn_48622
-  ~ModelTextureTransformTrack() = default;
-};
-
 class C3dNode {
 public:
   C3dNode();
@@ -89,7 +82,7 @@ public:
   /* 00F8 */ ModelRotationTrack rotationKeys;
   /* 0104 */ ModelPositionTrack positionKeys;
   /* 0110 */ std::map<int, ModelTextureChannels> textureKeys;
-  /* 0118 */ ModelTextureTransformTrack textureTransforms;
+  /* 0118 */ std::map<int, ModelTextureTransform> textureTransforms;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
