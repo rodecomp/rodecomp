@@ -797,8 +797,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
               CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
               if (homun != nullptr && homun->HasActiveHomunculusAI()) {
                 AiMessage message = {};
-                message.type = ATTACK_OBJECT_CMD;
                 message.target = aid;
+                message.type = ATTACK_OBJECT_CMD;
                 homun->SetResMsg2AI(&message, 0);
               }
             } else if (g_session.attackHomunEnemy != 0 && g_session.homunEnemyGid == aid) {
