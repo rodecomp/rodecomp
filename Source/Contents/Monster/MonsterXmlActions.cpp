@@ -7,9 +7,6 @@
 #include <cstring>
 #include <vector>
 
-// GLOBAL: gl_24750
-std::vector<int> g_adminAccountIds;
-
 // OFFSET: 0x00AD1BE0
 // FUNCTION: fn_17812
 __declspec(noinline) bool IsAdminAccount(int aid) {

@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_ITEMS_ITEMREFORMMGR_H
 
 #include "Script/LuaInstance.h"
+#include "Utility/Singleton.h"
 
 #include <cstdint>
 #include <map>
@@ -39,7 +40,7 @@ struct ItemReformInfo {
   ItemReformInfo& operator=(ItemReformInfo&& other) = default;
 };
 
-class CItemReformMgr {
+class CItemReformMgr : public Singleton<CItemReformMgr> {
 public:
   CItemReformMgr();
   virtual ~CItemReformMgr();

@@ -2,10 +2,11 @@
 #define RAGNAROK_SOURCE_CONTENTS_ITEMS_ITEMDBTOIDMGR_H
 
 #include "Script/LuaInstance.h"
+#include "Utility/Singleton.h"
 
 #include <string>
 
-class CItemDBToIDMgr {
+class CItemDBToIDMgr : public Singleton<CItemDBToIDMgr> {
 public:
   __declspec(noinline) CItemDBToIDMgr();
   virtual ~CItemDBToIDMgr();

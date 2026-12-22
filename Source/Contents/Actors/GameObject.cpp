@@ -91,15 +91,12 @@ namespace {
   class CGameObjectIDGenerator {
   public:
     virtual ~CGameObjectIDGenerator();
+    /* 0008 */ std::uint64_t nextIdentity = 0;
   };
 
   // GLOBAL: gl_25444
   CGameObjectIDGenerator g_gameObjectIdGenerator;
 }
-
-// STATIC: 0x0135EF80
-// GLOBAL: gl_21923
-std::uint64_t CGameObject::s_nextIdentity = 0;
 
 // GLOBAL: gl_24538
 float g_cotangent = 0.16f;
@@ -125,7 +122,7 @@ struct PrimitivePoolAccess : RenderPrimitivePool {
 
 // OFFSET: 0x00CA8600
 // FUNCTION: fn_20989
-CGameObject::CGameObject() : identity(++s_nextIdentity) {
+CGameObject::CGameObject() : identity(++g_gameObjectIdGenerator.nextIdentity) {
 }
 // OFFSET: 0x00CA8730
 // FUNCTION: fn_20991

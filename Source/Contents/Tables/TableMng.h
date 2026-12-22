@@ -1,32 +1,9 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_TABLES_TABLEMNG_H
 #define RAGNAROK_SOURCE_CONTENTS_TABLES_TABLEMNG_H
 
-#include <cstring>
+#include "Contents/EntryQueue/EntryQueueMgr.h"
+
 #include <map>
-
-struct EntryQueueInfo {
-  EntryQueueInfo() {
-    std::memset(this, 0, sizeof(EntryQueueInfo));
-  }
-
-  /* 0000 */ unsigned int id;
-  /* 0004 */ char name[260];
-  /* 0108 */ char description[260];
-  /* 020C */ int minLevel;
-  /* 0210 */ int maxLevel;
-  /* 0214 */ unsigned char queueFlagA;
-  /* 0215 */ unsigned char queueFlagB;
-  /* 0216 */ unsigned char queueFlagC;
-  /* 0217 */ unsigned char queueFlagD;
-  /* 0218 */ unsigned char limitType;
-  /* 021C */ int limitValue;
-  /* 0220 */ int limitValueEnd;
-  /* 0224 */ char detailsText[260];
-  /* 0328 */ char rulesText[260];
-  /* 042C */ char rewardText[260];
-  /* 0530 */ char extraText[260];
-  /* 0634 */ char bitmapName[260];
-};
 
 // VTABLE: vt_01823
 class CTableMng {

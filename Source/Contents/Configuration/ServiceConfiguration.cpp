@@ -78,6 +78,12 @@ const char* g_servicePort = "";
 // GLOBAL: gl_24671
 const char* g_serviceOverrideKey = "";
 
+// GLOBAL: gl_24750
+std::vector<int> g_adminAccountIds;
+
+// GLOBAL: gl_24759
+std::vector<int> g_monsterJobs;
+
 // GLOBAL: gl_25024
 std::vector<std::string> g_loadingScreens;
 

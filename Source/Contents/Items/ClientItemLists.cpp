@@ -184,25 +184,6 @@ static_assert(sizeof(ItemAddGradePacket) == 0x3A);
 static_assert(sizeof(ItemListRecord) == 0x22);
 #endif
 
-namespace EquipmentProperties {
-class CEquipment {
-public:
-  virtual ~CEquipment();
-  virtual void Load(bool force);
-  virtual void Clear();
-  int& GetId();
-};
-
-class CEquipmentAttachable : public CEquipment {};
-
-class CEquipmentWearable : public CEquipment {
-public:
-  bool IsActive();
-  bool UpdateActive();
-  std::vector<CEquipmentAttachable>& GetAttachables();
-};
-}
-
 // OFFSET: 0x00AA6440
 // FUNCTION: fn_17229
 void __fastcall RefreshItemWindows(UIWindowMgr* mgr) {

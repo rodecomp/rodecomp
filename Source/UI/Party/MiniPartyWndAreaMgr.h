@@ -6,8 +6,9 @@
 #include <windows.h>
 
 #include "UI/Party/MiniPartyGrid.h"
+#include "Utility/Singleton.h"
 
-class CMiniPartyWndAreaMgr {
+class CMiniPartyWndAreaMgr : public Singleton<CMiniPartyWndAreaMgr> {
 public:
   static CMiniPartyWndAreaMgr* Instance();
 

@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_SKILLS_SKILLINFO_H
 
 #include "Utility/Math/Vector3d.h"
+#include "Utility/Singleton.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -757,7 +758,7 @@ public:
 };
 
 // VTABLE: vt_00159
-class CSkillActionMgr {
+class CSkillActionMgr : public Singleton<CSkillActionMgr> {
 public:
   /* 0004 */ std::map<int, std::function<CSkillAction*()>> m_skillActions;
   /* 000C */ std::map<int, std::function<CEfstAction*()>> m_efstActions;

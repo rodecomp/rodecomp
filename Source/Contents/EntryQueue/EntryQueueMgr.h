@@ -15,7 +15,7 @@ struct EntryQueueInfo {
     std::memset(this, 0, sizeof(EntryQueueInfo));
   }
 
-  /* 0000 */ int id;
+  /* 0000 */ unsigned int id;
   /* 0004 */ char name[0x104];
   /* 0108 */ char displayName[0x104];
   /* 020C */ int minLevel;

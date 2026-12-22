@@ -3,6 +3,7 @@
 
 #include "Script/LuaScript.h"
 #include "Utility/Math/Vector3d.h"
+#include "Utility/Singleton.h"
 
 #include <new>
 #include <string>
@@ -72,7 +73,7 @@ public:
   /* 0058 */ int counter;
 };
 
-class CMapSkyMgr {
+class CMapSkyMgr : public Singleton<CMapSkyMgr> {
 public:
   __declspec(noinline) CMapSkyMgr();
   virtual ~CMapSkyMgr();

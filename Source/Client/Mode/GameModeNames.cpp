@@ -11,9 +11,6 @@
 #include <cstdio>
 #include <cstring>
 
-// GLOBAL: gl_24759
-std::vector<int> g_monsterJobs;
-
 struct SelectionTraceText {
   char text[8];
 };

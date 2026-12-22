@@ -1828,50 +1828,6 @@ bool CSession::IsCostumeJob(int job) const {
   }
 }
 
-namespace EquipmentProperties {
-class CEquipmentProperties;
-
-class CEquipment {
-public:
-  virtual ~CEquipment();
-  virtual void Load(bool force) = 0;
-  virtual void Clear();
-  virtual int GetType() = 0;
-  virtual int GetValue(const int& key);
-  int& GetId();
-
-  /* 0004 */ int m_id;
-  /* 0008 */ void* m_info;
-  /* 000C */ EquipmentPropertyStore m_properties;
-  /* 0034 */ bool m_pretend;
-};
-
-class CEquipmentAttachable : public CEquipment {
-public:
-  void Load(bool force) override;
-  int GetType() override;
-  CEquipment* GetOwner();
-
-  /* 0038 */ int m_slotIndex;
-  /* 003C */ CEquipment* m_owner;
-};
-
-class CEquipmentWearable : public CEquipment {
-public:
-  void Load(bool force) override;
-  void Clear() override;
-  int GetType() override;
-  std::vector<CEquipmentAttachable>& GetAttachables();
-  bool IsActive();
-
-  /* 0038 */ bool m_active;
-  /* 003C */ int m_type;
-  /* 0040 */ int equippedItemIndex;
-  /* 0044 */ std::vector<CEquipmentAttachable> m_attachables;
-  /* 0050 */ std::list<CEquipmentProperties*> m_children;
-};
-}
-
 // OFFSET: 0x00E24B30
 // FUNCTION: fn_23899
 bool CSession::UnequipCostumeItem(int location) {

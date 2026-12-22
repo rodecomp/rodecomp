@@ -473,11 +473,11 @@ __declspec(noinline) void CNavigationManager::ShowRouteResult(int result, int mo
     g_windowMgr.Confirm(message.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
     if (mode == NAVIGATION_RESULT_DISPLAY_UNKNOWN_4) {
       const int count = static_cast<int>(g_navigationManager.nodes.size());
-      CNavi_Object* node = count == 0 ? nullptr : g_navigationManager.nodes[0];
+      CNavi_Link* node = count == 0 ? nullptr : g_navigationManager.nodes[0];
       std::string text(LookupMessage(MSI_NAVIGATION_PRINT_ITEM));
       text += node->GetName();
       text += " ";
-      text += static_cast<CNavi_Link*>(node)->GetLinkedName();
+      text += node->GetLinkedName();
       g_windowMgr.Confirm(text.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
     }
   }
@@ -495,7 +495,7 @@ std::string CNavigationManager::SelectedNodeText() {
       return this->selectedNodeText;
     }
 
-    CNavi_Object* node = this->nodes[this->selectedNode];
+    CNavi_Link* node = this->nodes[this->selectedNode];
     std::sprintf(buffer, "%s %d %d...", node->GetInfo()->GetName(), node->GetCell().first, node->GetCell().second);
     this->selectedNodeText.assign(buffer, std::strlen(buffer));
     return this->selectedNodeText;
@@ -542,7 +542,7 @@ std::string CNavigationManager::DestinationText() {
       return std::string(buffer);
     }
 
-    CNavi_Object* node = this->nodes[this->selectedNode];
+    CNavi_Link* node = this->nodes[this->selectedNode];
     std::sprintf(buffer, "%s %d %d", node->GetInfo()->GetName(), node->GetCell().first, node->GetCell().second);
     this->destinationText = buffer;
     return this->destinationText;

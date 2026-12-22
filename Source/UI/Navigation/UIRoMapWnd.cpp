@@ -674,7 +674,7 @@ void CKafraMoveMapServiceInfo::Draw(UIRoMapWnd* wnd) {
   for (int i = 0; i < count; ++i) {
     RoMapMarker from = this->current;
     RoMapMarker to = this->markers[i];
-    targets.insert(std::pair<std::string, RoMapMarker>(to.name, to));
+    targets.insert(std::pair<const std::string, RoMapMarker>(to.name, to));
     if (to.name == "izlude.rsw") {
       from.center.x = static_cast<float>(from.area.right);
       to.center.x = to.width * 0.8f + static_cast<float>(to.area.left);
@@ -721,7 +721,7 @@ void UIRoMapWnd::DrawKafraMarkers(float elapsed) {
   for (int i = 0; i < count; ++i) {
     RoMapMarker from = this->m_kafraMarkers.current;
     RoMapMarker to = this->m_kafraMarkers.markers[i];
-    targets.insert(std::pair<std::string, RoMapMarker>(to.name, to));
+    targets.insert(std::pair<const std::string, RoMapMarker>(to.name, to));
     if (to.name == "izlude.rsw") {
       from.center.x = static_cast<float>(from.area.right);
       to.center.x = to.width * 0.8f + static_cast<float>(to.area.left);

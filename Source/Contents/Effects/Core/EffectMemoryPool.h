@@ -25,6 +25,13 @@ class CEffectMemoryPool : public IEffectMemoryPool {
   public:
   /* 0004 */ std::deque<T*> m_free;
 
+  // INLINED
+  ~CEffectMemoryPool() override {
+    for (auto it = this->m_free.begin(); it != this->m_free.end(); ++it) {
+      delete *it;
+    }
+  }
+
   CParticle* Alloc() override;
   void Free(CParticle* particle) override;
 };

@@ -34,6 +34,16 @@ public:
   explicit CUIComboBox()
       : CUIControl(), display(), button(), dropDownButton(), listBox(nullptr), width(), itemHeight(0), visibleItems(1), onSelect(), onChange() {
   }
+  // INLINED
+  ~CUIComboBox() override {
+    if (this->listBox != nullptr) {
+      if (g_windowMgr.IsDropDownChild(this->listBox)) {
+        g_windowMgr.CloseDropDown();
+      }
+      delete this->listBox;
+      this->listBox = nullptr;
+    }
+  }
 
   void Paint() override;
   int AddItem(const D& value, bool refresh);

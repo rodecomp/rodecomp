@@ -3,6 +3,7 @@
 
 #include "Contents/Messenger/EquipmentPropertyStore.h"
 #include "Script/LuaInstance.h"
+#include "Utility/Singleton.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -155,7 +156,7 @@ namespace EquipmentProperties {
 
   struct CEquipmentInfo;
 
-  class CEquipmentPropertiesMgr {
+  class CEquipmentPropertiesMgr : public Singleton<CEquipmentPropertiesMgr> {
   public:
     /* 0004 */ CLuaInstance script;
     /* 000C */ bool loadValid;

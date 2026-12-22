@@ -13,7 +13,7 @@
 #include "UI/Window/WindowManagerWindows.h"
 
 struct SkillIdHash {
-  std::size_t operator()(const int& id) const;
+  std::size_t operator()(const int& id) const noexcept;
 };
 
 class CPlayerSkillBundle {

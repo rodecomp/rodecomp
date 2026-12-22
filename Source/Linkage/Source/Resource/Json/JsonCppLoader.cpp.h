@@ -974,7 +974,7 @@ template <>
 template <>
 // OFFSET: 0x00510870
 // FUNCTION: fn_00905
-inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,EZ2STREffectRecord> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>&& _Val) -> std::pair<_Nodeptr, bool> {
+inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,EZ2STREffectRecord> >,0> >::_Emplace<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>>(std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>&& _Val) -> std::pair<_Nodeptr, bool> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Loc;
   _Nodeptr _Inserted;
@@ -985,6 +985,6 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   }
 
   _Check_grow_by_1();
-  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>>(_Val))._Release();
+  _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>>(_Val))._Release();
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }

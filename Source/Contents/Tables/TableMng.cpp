@@ -132,12 +132,12 @@ bool CTableMng::ReadEntryQueueXls(void* excelPtr) {
       goto fail_row;
     }
     if (cell->Type() == 3) {
-      strcpy_s(info->description, sizeof(info->description), cell->GetString());
+      strcpy_s(info->displayName, sizeof(info->displayName), cell->GetString());
     } else if (cell->Type() == 4) {
       wchar_t wbuf[260];
       memset(wbuf, 0, sizeof(wbuf));
       wcscpy_s(wbuf, 260, cell->GetWString());
-      WideCharToMultiByte(CP_ACP, 0, wbuf, -1, info->description, sizeof(info->description), nullptr, nullptr);
+      WideCharToMultiByte(CP_ACP, 0, wbuf, -1, info->displayName, sizeof(info->displayName), nullptr, nullptr);
     }
 
     cell = sheet->Cell(row, 3);
@@ -199,12 +199,12 @@ bool CTableMng::ReadEntryQueueXls(void* excelPtr) {
       goto fail_row;
     }
     if (cell->Type() == 3) {
-      strcpy_s(info->detailsText, sizeof(info->detailsText), cell->GetString());
+      strcpy_s(info->description, sizeof(info->description), cell->GetString());
     } else if (cell->Type() == 4) {
       wchar_t wbuf[260];
       memset(wbuf, 0, sizeof(wbuf));
       wcscpy_s(wbuf, 260, cell->GetWString());
-      WideCharToMultiByte(CP_ACP, 0, wbuf, -1, info->detailsText, sizeof(info->detailsText), nullptr, nullptr);
+      WideCharToMultiByte(CP_ACP, 0, wbuf, -1, info->description, sizeof(info->description), nullptr, nullptr);
     }
 
     cell = sheet->Cell(row, 13);
@@ -298,7 +298,7 @@ bool CTableMng::ReadEntryQueueBinary() {
 
     ReadFile(file, &info->id, 4, &bytesRead, nullptr);
     ReadFile(file, info->name, 0x104, &bytesRead, nullptr);
-    ReadFile(file, info->description, 0x104, &bytesRead, nullptr);
+    ReadFile(file, info->displayName, 0x104, &bytesRead, nullptr);
     ReadFile(file, &info->minLevel, 4, &bytesRead, nullptr);
     ReadFile(file, &info->maxLevel, 4, &bytesRead, nullptr);
     ReadFile(file, &info->queueFlagA, 1, &bytesRead, nullptr);
@@ -308,7 +308,7 @@ bool CTableMng::ReadEntryQueueBinary() {
     ReadFile(file, &info->limitType, 1, &bytesRead, nullptr);
     ReadFile(file, &info->limitValue, 4, &bytesRead, nullptr);
     ReadFile(file, &info->limitValueEnd, 4, &bytesRead, nullptr);
-    ReadFile(file, info->detailsText, 0x104, &bytesRead, nullptr);
+    ReadFile(file, info->description, 0x104, &bytesRead, nullptr);
     ReadFile(file, info->rulesText, 0x104, &bytesRead, nullptr);
     ReadFile(file, info->rewardText, 0x104, &bytesRead, nullptr);
     ReadFile(file, info->extraText, 0x104, &bytesRead, nullptr);
@@ -406,7 +406,7 @@ bool CTableMng::WriteEntryQueueXls() {
               if (cell != nullptr) {
                 wchar_t wbuf[260];
                 memset(wbuf, 0, sizeof(wbuf));
-                MultiByteToWideChar(CP_ACP, 0, it->second->description, -1, wbuf, 260);
+                MultiByteToWideChar(CP_ACP, 0, it->second->displayName, -1, wbuf, 260);
                 cell->SetWString(wbuf);
               }
 
@@ -459,7 +459,7 @@ bool CTableMng::WriteEntryQueueXls() {
               if (cell != nullptr) {
                 wchar_t wbuf[260];
                 memset(wbuf, 0, sizeof(wbuf));
-                MultiByteToWideChar(CP_ACP, 0, it->second->detailsText, -1, wbuf, 260);
+                MultiByteToWideChar(CP_ACP, 0, it->second->description, -1, wbuf, 260);
                 cell->SetWString(wbuf);
               }
 

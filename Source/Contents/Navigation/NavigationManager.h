@@ -284,8 +284,13 @@ public:
 };
 
 // VTABLE: vt_01778
-class CNavi_Link : public CNavi_Object {
+class CNavi_Link : private CNavi_Object {
 public:
+  using CNavi_Object::HasId;
+  using CNavi_Object::cell;
+  using CNavi_Object::id;
+  using CNavi_Object::info;
+
   /* 007C */ CNaviInfo* linkedInfo;
   /* 0080 */ std::pair<int, int> linkedCell;
   /* 0088 */ int depth;

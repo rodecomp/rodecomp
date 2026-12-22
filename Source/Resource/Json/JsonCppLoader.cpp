@@ -476,7 +476,7 @@ bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* o
     this->GetIntValue(node, "StartDelayTime", &record.startDelayTime);
     this->GetBoolValue(node, "IsToGround", &record.toGround);
 
-    if (!out->insert(std::pair<std::string, EZ2STREffectRecord>(name, record)).second) {
+    if (!out->insert(std::pair<const std::string, EZ2STREffectRecord>(name, record)).second) {
       this->Fail("중복키가 입력되었습니다. (key : %s)", name.c_str());
       return false;
     }
