@@ -32,6 +32,11 @@ CEZ2STREffect::CEZ2STREffect()
     : CEffect(EF_NONE), particle(nullptr), name("빨간포션.str"), fadePulse(0), overlayColor(0), followCamera(0), cameraAngle(0.0), jobScaled(0) {
 }
 
+// OFFSET: 0x00B51950
+// FUNCTION: fn_51207
+CEZ2STREffect::~CEZ2STREffect() {
+}
+
 // OFFSET: 0x00B51D60
 // FUNCTION: fn_19036
 float GetHatEffectOffsetX(int id, const char* name) {

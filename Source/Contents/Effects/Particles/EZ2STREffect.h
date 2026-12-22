@@ -14,6 +14,7 @@ class CGameActor;
 class CEZ2STREffect : public CEffect {
 public:
   CEZ2STREffect();
+  ~CEZ2STREffect() override;
   void SetRenderFunc(ParticleSubmit argument) override;
   void Open() override;
   void OnProcess() override;
