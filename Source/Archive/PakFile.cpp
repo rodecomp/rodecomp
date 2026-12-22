@@ -88,6 +88,13 @@ namespace myGPack {
   CReadPakFile::CReadPakFile() : m_handle(INVALID_HANDLE_VALUE), m_size(0) {
   }
 
+// OFFSET: 0x005EF790
+// FUNCTION: fn_51479
+  void CGPakUpdate::AddSource(CGPakRead* source) {
+    this->m_sources.push_front(source);
+    source->CollectNames(this->m_names);
+  }
+
   // OFFSET: 0x005EF850
   // FUNCTION: fn_04013
   void CGPakUpdate::Close() {
@@ -590,7 +597,7 @@ namespace myGPack {
 
   // OFFSET: 0x005F51B0
   // FUNCTION: fn_04017
-  void CGPakRead::CollectNames(std::set<std::string>& names) const {
+  __declspec(noinline) void CGPakRead::CollectNames(std::set<std::string>& names) const {
     for (const PakEntry& entry : this->m_entries) {
       if (std::strrchr(entry.name.m_name, '.')) {
         const char* name = entry.name.m_name;

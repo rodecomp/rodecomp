@@ -57,6 +57,7 @@ namespace myGPack {
     void BuildFreeBlocks();
     std::uint64_t Allocate(std::uint32_t size);
     bool CopyEntry(const PakName& name);
+    void AddSource(CGPakRead* source);
 
     /* 0148 */ std::list<CGPakRead*> m_sources;
     /* 0150 */ std::set<std::string> m_names;
