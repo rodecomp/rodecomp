@@ -26,11 +26,21 @@ struct CaptchaAnswerPacket {
 static_assert(sizeof(CaptchaAnswerPacket) == 18);
 }
 
+// OFFSET: 0x007ECF50
+// FUNCTION: fn_09805
+UIMacroDetectorWnd::UIMacroDetectorWnd()
+    : UIFrameWnd(0), m_button(nullptr), m_imageData(nullptr), m_imageSize(0), m_imageReceived(0), remainingAttempts(0), totalDuration(0),
+      startTick(0), messageDuration(0), m_lastAnswer(), message(), lastCountdownTick(0), messageTick(3000), m_image(nullptr), m_editCtrl(nullptr) {
+  std::memset(this->m_captchaKey, 0, sizeof(this->m_captchaKey));
+  g_windowMgr.CloseWindow(WID_ESCOPTIONWND);
+  g_windowMgr.CloseWindow(WID_CHOOSEWARPWND);
+}
+
 // OFFSET: 0x007ED120
 // FUNCTION: fn_49391
 // OFFSET: 0x007ED240
 // FUNCTION: fn_09807
-__declspec(noinline) UIMacroDetectorWnd::~UIMacroDetectorWnd() {
+UIMacroDetectorWnd::~UIMacroDetectorWnd() {
   if (this->m_imageData) {
     delete[] this->m_imageData;
     this->m_imageData = nullptr;

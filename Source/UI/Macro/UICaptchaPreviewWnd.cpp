@@ -29,11 +29,17 @@ struct MacroDetectorImageReceivedPacket {
 #pragma pack(pop)
 }
 
+// OFFSET: 0x007ECEC0
+// FUNCTION: fn_09804
+UICaptchaPreviewWnd::UICaptchaPreviewWnd() : UIFrameWnd(0), m_image(nullptr), m_imageData(nullptr), m_imageSize(0), m_imageReceived(0) {
+  std::memset(this->m_captchaKey, 0, sizeof(this->m_captchaKey));
+}
+
 // OFFSET: 0x007ED0A0
 // FUNCTION: fn_49390
 // OFFSET: 0x007ED1B0
 // FUNCTION: fn_09806
-__declspec(noinline) UICaptchaPreviewWnd::~UICaptchaPreviewWnd() {
+UICaptchaPreviewWnd::~UICaptchaPreviewWnd() {
   if (this->m_imageData) {
     delete[] this->m_imageData;
     this->m_imageData = nullptr;
