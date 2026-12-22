@@ -22,6 +22,7 @@ enum SkillListTab : int {
 class UISkillListWnd : public UIFrameWnd {
 public:
   UISkillListWnd();
+  ~UISkillListWnd() override;
   bool NeedsFrameRefresh() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;

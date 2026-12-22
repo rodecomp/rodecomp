@@ -12,6 +12,7 @@ class UIStaticText;
 class UIMerchantItemPurchaseWnd : public UIItemBaseWnd {
 public:
   UIMerchantItemPurchaseWnd(int value);
+  ~UIMerchantItemPurchaseWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;

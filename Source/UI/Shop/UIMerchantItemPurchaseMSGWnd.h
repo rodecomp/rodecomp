@@ -9,6 +9,7 @@ class UIStaticText;
 class UIMerchantItemPurchaseMSGWnd : public UIFrameWnd {
 public:
   UIMerchantItemPurchaseMSGWnd();
+  ~UIMerchantItemPurchaseMSGWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void SetPurchase(int value, int amount);

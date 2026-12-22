@@ -13,6 +13,7 @@ class UIStaticText;
 class UIMerchantItemShopWnd : public UIItemBaseWnd {
 public:
   UIMerchantItemShopWnd(int value);
+  ~UIMerchantItemShopWnd() override;
   std::vector<unsigned char> GetReplayData() override;
   void StoreInfo() override;
   void OnProcess() override;

@@ -13,6 +13,7 @@ class UIStaticText;
 class UIItemShopWnd2 : public UIItemBaseWnd {
 public:
   UIItemShopWnd2();
+  ~UIItemShopWnd2() override;
   void StoreInfo() override;
   void Paint() override;
   void OnMouseHover(int x, int y) override;

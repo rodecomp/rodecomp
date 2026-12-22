@@ -14,6 +14,7 @@ class UIStaticText;
 class UIItemStoreFindWnd : public UIItemBaseWnd {
 public:
   UIItemStoreFindWnd();
+  ~UIItemStoreFindWnd() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;

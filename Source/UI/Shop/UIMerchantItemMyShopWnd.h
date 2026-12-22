@@ -14,6 +14,7 @@ class UIStaticText;
 class UIMerchantItemMyShopWnd : public UIItemBaseWnd {
 public:
   UIMerchantItemMyShopWnd(int value);
+  ~UIMerchantItemMyShopWnd() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;

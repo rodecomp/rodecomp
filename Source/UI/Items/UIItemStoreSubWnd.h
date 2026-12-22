@@ -13,6 +13,7 @@ class UIStaticText;
 class UIItemStoreSubWnd : public UIItemBaseWnd {
 public:
   UIItemStoreSubWnd();
+  ~UIItemStoreSubWnd() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;

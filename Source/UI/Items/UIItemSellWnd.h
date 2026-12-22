@@ -12,6 +12,7 @@ class UIItemSellWnd : public UIItemBaseWnd {
 public:
   std::vector<unsigned char> GetReplayData() override;
   UIItemSellWnd();
+  ~UIItemSellWnd() override;
   void StoreInfo() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;

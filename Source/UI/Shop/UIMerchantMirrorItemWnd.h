@@ -17,6 +17,7 @@ class UIMerchantMirrorItemWnd : public UIItemBaseWnd {
 public:
   std::vector<unsigned char> GetReplayData() override;
   UIMerchantMirrorItemWnd(int value);
+  ~UIMerchantMirrorItemWnd() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   void StoreInfo() override;

@@ -20,6 +20,7 @@ class UIScrollBar;
 class UIMerchantShopMakeWnd : public UIFrameWnd {
 public:
   explicit UIMerchantShopMakeWnd(int mode);
+  ~UIMerchantShopMakeWnd() override;
   std::vector<unsigned char> GetReplayData() override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
