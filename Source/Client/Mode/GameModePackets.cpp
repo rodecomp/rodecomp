@@ -12857,6 +12857,9 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
   CEffect* effect;
   if (skillId == CD_FRAMEN) {
     effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_PRAMEN_CAST, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+    if (effect) {
+      effect->SetLifeTime(delay);
+    }
   } else {
     const int delayFrames = delay / 16;
     target->SendMsg(nullptr, AM_MAKE_MAGIC_TARGET, 0x3C, delayFrames, 0, 0, 0, 0);
@@ -12869,16 +12872,15 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
       const float speed = target->render.speed;
       EffectLists* effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      const int lifeTime = static_cast<int>(speed * 150.0f + 200.0f) + delay;
+      const int extraTime = static_cast<int>(speed * 150.0f + 200.0f);
       if (effect) {
-        effect->SetLifeTime(lifeTime);
+        effect->SetLifeTime(extraTime + delay);
       }
       effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (!effect) {
-        return;
+      if (effect) {
+        effect->SetLifeTime(extraTime + delay);
       }
-      delay = lifeTime;
       break;
     }
     case WL_JACKFROST:
@@ -12892,6 +12894,9 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
     case RA_AIMEDBOLT:
       target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
       effect = g_effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_TARGET_LOOP, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (effect) {
+        effect->SetLifeTime(delay);
+      }
       break;
     case NC_FLAMELAUNCHER:
       if (CRagEffect* ragEffect = source->LaunchEffect(EF_FIRETHROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
@@ -12902,10 +12907,6 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
     default:
       return;
     }
-  }
-
-  if (effect) {
-    effect->SetLifeTime(delay);
   }
 }
 
