@@ -455,6 +455,63 @@ void LexiconSerializer::Serialize() {
   }
 }
 
+// OFFSET: 0x00AC4C60
+// FUNCTION: fn_51878
+bool LexiconSerializer::Contains(const char* text) const {
+  const unsigned char* word = reinterpret_cast<const unsigned char*>(text);
+  const unsigned char* entry = this->buffer;
+  std::uint32_t next = 0;
+  unsigned char* bytes = reinterpret_cast<unsigned char*>(&next);
+
+  while (*word) {
+    if (*entry & 0x40) {
+      return false;
+    }
+
+    bytes[2] = *entry++ & 0x3F;
+    bytes[1] = *entry++;
+    bytes[0] = *entry++;
+    const unsigned char length = this->buffer[next];
+    if (length < 0x20 && this->buffer[next + 1] == *word) {
+      ++next;
+      unsigned char index = 0;
+      while (true) {
+        if (index >= length) {
+          return false;
+        }
+
+        if (this->buffer[next++] != *word) {
+          return false;
+        }
+
+        ++word;
+        if (*word == 0) {
+          return this->buffer[next] < 0x20 && (this->buffer[next] & 2);
+        }
+
+        if (this->buffer[next] < 0x20) {
+          if (this->buffer[next] & 4) {
+            break;
+          }
+          ++next;
+        }
+        ++index;
+      }
+      entry = &this->buffer[next + 1];
+    } else {
+      const unsigned char* node = &this->buffer[next];
+      if (length == *word) {
+        ++word;
+        if (*word == 0 && (node[1] & 0x80)) {
+          return true;
+        }
+        entry = node + 1;
+      }
+    }
+  }
+
+  return false;
+}
 
 // OFFSET: 0x00AC4D40
 // FUNCTION: fn_17633
