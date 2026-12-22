@@ -845,6 +845,25 @@ void UITextureButton::VisitChildren() {
   );
 }
 
+// OFFSET: 0x00858890
+// FUNCTION: fn_51447
+int UIEditCtrl3::WrappedTextHeight() {
+  std::string display;
+  const char* prefix = g_serverLanguage->Prefix(false);
+  display = prefix + this->text;
+
+  int width = this->geometry.width - 6;
+  if (this->scrollEnabled != 0) {
+    width += 3 - this->scrollBar->geometry.width;
+  }
+
+  std::vector<std::string> lines;
+  std::vector<bool> breaks;
+  this->WrapTextWithBreaks(display.c_str(), &lines, &breaks, width);
+  this->WrapLines(lines);
+  return static_cast<int>(lines.size()) * this->lineHeight;
+}
+
 // OFFSET: 0x00858BE0
 // FUNCTION: fn_10765
 int UISpriteButton::FrameHeight(int action, int frame) {

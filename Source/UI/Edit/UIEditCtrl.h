@@ -139,6 +139,7 @@ public:
   std::string PlaceLineLinks(const char* line, std::string& text, const int* lineIndex);
   void WrapText(std::vector<std::string>& lines, const std::string& text);
   void WrapLines(std::vector<std::string>& lines);
+  int WrappedTextHeight();
   std::string TakePendingText();
   void SetTagColor(std::uint32_t color);
   void ClearTags();
