@@ -120,8 +120,6 @@ public:
   /* 0110 */ std::string searchText;
 };
 
-template <>
-void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddNewItem();
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RenewQuestUI::CUIQuestItem) == 0x110);

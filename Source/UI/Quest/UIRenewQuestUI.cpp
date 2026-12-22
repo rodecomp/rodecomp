@@ -1218,36 +1218,6 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->Select(allButton);
 }
 
-// OFFSET: 0x00A63930
-// FUNCTION: fn_16439
-template <>
-void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddNewItem() {
-  if (this->itemWidth <= 0 || this->rowHeight <= 0) {
-    return;
-  }
-
-  const auto end = this->items.end();
-  for (auto it = this->items.begin(); it != end; ++it) {
-    this->RemoveChild(*it, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-
-  if (this->geometry.height >= this->rowHeight) {
-    unsigned count = static_cast<unsigned>(this->geometry.height / this->rowHeight) + 1;
-    if (this->geometry.height % this->rowHeight >= 2) {
-      ++count;
-    }
-    this->items.resize(count);
-    for (RenewQuestUI::CUIQuestItem*& slot : this->items) {
-      slot = this->CreateItem();
-    }
-  }
-
-  this->scrollBar->SetTotal(this->geometry.height);
-  this->scrollBar->SetVisible(this->geometry.height);
-}
-
 // OFFSET: 0x00A659B0
 // FUNCTION: fn_16597
 RenewQuestUI::CUIQuestItem::CUIQuestItem()

@@ -425,15 +425,5 @@ public:
   /* 00FC */ CUIImageButton* m_closeButton;
 };
 
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::AddNewItem();
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::AddNewItem();
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::AddNewItem();
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::AddNewItem();
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::AddNewItem();
 
 #endif

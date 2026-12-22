@@ -98,10 +98,6 @@ public:
   /* 00F0 */ int packageId;
 };
 
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::AddNewItem();
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::AddNewItem();
 
 
 #if defined(_WIN32) && !defined(_WIN64)
