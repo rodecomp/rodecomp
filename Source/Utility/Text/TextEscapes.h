@@ -6,5 +6,6 @@
 void DecodeTextEscapes(std::string& text);
 std::string FormatHexBytes(const char* bytes);
 bool CopyTextToClipboard(std::string text);
+std::string RemoveEscapeCharacters(const std::string& text);
 
 #endif
