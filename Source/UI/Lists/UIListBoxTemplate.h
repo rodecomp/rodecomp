@@ -394,6 +394,14 @@ public:
     }
   }
 
+  // OFFSET: 0x009C12B0
+  // FUNCTION: fn_13987
+  // OFFSET: 0x009C1310
+  // FUNCTION: fn_13988
+  // OFFSET: 0x009C1370
+  // FUNCTION: fn_13989
+  // OFFSET: 0x009C13D0
+  // FUNCTION: fn_13990
   // OFFSET: 0x009F9890
   // FUNCTION: fn_14810
   // OFFSET: 0x009F98F0
@@ -525,10 +533,12 @@ public:
     return this->data.size() - 1;
   }
 
+  // OFFSET: 0x009DBE20
+  // FUNCTION: fn_49613
+  // OFFSET: 0x009DBEA0
+  // FUNCTION: fn_49614
   // OFFSET: 0x00A051E0
   // FUNCTION: fn_14971
-  // OFFSET: 0x00A662D0
-  // FUNCTION: fn_16614
   // OFFSET: 0x00A3F7C0
   // FUNCTION: fn_49608
   // OFFSET: 0x00A3F840
@@ -537,12 +547,14 @@ public:
   // FUNCTION: fn_49610
   // OFFSET: 0x00A55670
   // FUNCTION: fn_49612
-  // OFFSET: 0x009DBE20
-  // FUNCTION: fn_49613
-  // OFFSET: 0x009DBEA0
-  // FUNCTION: fn_49614
+  // OFFSET: 0x00A662D0
+  // FUNCTION: fn_16614
+  // OFFSET: 0x00A6FD00
+  // FUNCTION: fn_16781
   // OFFSET: 0x00A6FD80
   // FUNCTION: fn_49615
+  // OFFSET: 0x00A77A80
+  // FUNCTION: fn_46631
   void ClearData() {
     this->data.clear();
     this->selected = static_cast<unsigned int>(-1);

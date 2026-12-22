@@ -534,15 +534,6 @@ void CUISelectPackageItemBox::OnOk() {
   }
 }
 
-// OFFSET: 0x00A6FD00
-// FUNCTION: fn_16781
-template <>
-__declspec(noinline) void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::ClearData() {
-  this->data.clear();
-  this->selected = static_cast<unsigned int>(-1);
-  this->UpdateScrollBar();
-}
-
 // OFFSET: 0x00A6FE00
 // FUNCTION: fn_45493
 void CUISelectPackageItemBox::OnClose() {
