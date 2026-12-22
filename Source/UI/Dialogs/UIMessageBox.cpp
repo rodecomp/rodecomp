@@ -2628,6 +2628,29 @@ std::vector<unsigned char> UIChatRoomWnd::GetReplayData() {
   return records;
 }
 
+// OFFSET: 0x008AB070
+// FUNCTION: fn_52123
+void UILoginWnd::CreateChannelButtons() {
+  const std::string path(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\", 0xB7FD8F670FC7B96BULL, pathName));
+  const char* names[2][3] = {
+    {"win_transbtn", "win_transbtn", "win_transbtn"},
+    {"win_transbtn", "win_transbtn", "win_transbtn"},
+  };
+  const int ids[2] = {ID_B_GRAVITY, ID_B_HANGAME};
+  const int positions[2][2] = {{1, 1}, {141, 1}};
+
+  for (int index = 0; index < 2; ++index) {
+    UIBitmapButton* button = new UIBitmapButton();
+    button->SetBitmap((path + names[index][0] + OBFUSCATE_TEXT_NAMED(".bmp", 0xE7978FB5A94DD7FDULL, normalExtension)).c_str(), 0, 0);
+    button->SetBitmap((path + names[index][1] + OBFUSCATE_TEXT_NAMED(".bmp", 0xD97D5DBDBB2F2709ULL, overExtension)).c_str(), 1, 0);
+    button->SetBitmap((path + names[index][2] + OBFUSCATE_TEXT_NAMED(".bmp", 0xED796785D1DF137FULL, pressExtension)).c_str(), 2, 0);
+    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
+    button->Move(positions[index][0], positions[index][1]);
+    button->SetId(ids[index]);
+    this->AddChild(button);
+  }
+}
+
 // OFFSET: 0x008ABDB0
 // FUNCTION: fn_11728
 void UILoginWnd::LoadLogin() {
