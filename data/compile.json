@@ -1286,6 +1286,7 @@
   "Source/Utility/Text/GuidParse.cpp": 0,
   "Source/Utility/Text/HexString.cpp": 0,
   "Source/Utility/Text/LanguageCharset.cpp": 0,
+  "Source/Utility/Text/NameValidator.cpp": 0,
   "Source/Utility/Text/StringUtil.cpp": 0,
   "Source/Utility/Text/TextEscapes.cpp": 0,
   "Source/Utility/Text/TextTokens.cpp": 0,

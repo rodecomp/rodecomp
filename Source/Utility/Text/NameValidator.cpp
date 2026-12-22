@@ -1,0 +1,47 @@
+#include "Utility/Text/NameValidator.h"
+
+// OFFSET: 0x00BA7C00
+// FUNCTION: fn_52231
+bool NameValidator::IsDigit(unsigned char character) {
+  return character >= '0' && character <= '9';
+}
+
+// OFFSET: 0x00BA7C20
+// FUNCTION: fn_52232
+bool NameValidator::IsLatin(unsigned char character) {
+  return (character >= 'A' && character <= 'Z') || (character >= 'a' && character <= 'z');
+}
+
+// OFFSET: 0x00BA7C40
+// FUNCTION: fn_52235
+bool NameValidator::IsCyrillic(unsigned char character) {
+  return character >= 0xC0 || character == 0xA8 || character == 0xB8;
+}
+
+// OFFSET: 0x00BA7C60
+// FUNCTION: fn_52237
+bool NameValidator::IsSpace(unsigned char character) {
+  return character == ' ';
+}
+
+// OFFSET: 0x00BA7C70
+// FUNCTION: fn_52239
+bool NameValidator::IsLatinName(std::string name) {
+  for (std::string::iterator it = name.begin(); it != name.end(); ++it) {
+    if (!this->IsLatin(*it) && !this->IsDigit(*it)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// OFFSET: 0x00BA7D10
+// FUNCTION: fn_52241
+bool NameValidator::IsCyrillicName(std::string name) {
+  for (std::string::iterator it = name.begin(); it != name.end(); ++it) {
+    if (!this->IsCyrillic(*it) && !this->IsDigit(*it)) {
+      return false;
+    }
+  }
+  return true;
+}
