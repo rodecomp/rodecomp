@@ -448,6 +448,22 @@ int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std:
   return 0;
 }
 
+// OFFSET: 0x007DF480
+// FUNCTION: fn_50847
+bool CMergeItemWnd::CollectSelected(std::vector<std::uint16_t>& ids) {
+  for (UICheckBox* item : this->m_items) {
+    if (item != nullptr && item->geometry.state != CHECKBOX_UNCHECKED) {
+      ids.push_back(static_cast<std::uint16_t>(item->m_message));
+    }
+  }
+
+  if (ids.size() < this->m_minSelection) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SELECT_ITEM_TO_MERGE)), 0xFF, 0, 0, 0);
+    return false;
+  }
+  return true;
+}
+
 // OFFSET: 0x007E04B0
 // FUNCTION: fn_09676
 bool CMergeItemWnd::RequestMerge() {

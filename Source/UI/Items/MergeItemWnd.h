@@ -32,6 +32,7 @@ public:
   void UpdateItemQuantity(int id, int quantity);
   void CancelMerge();
   void FitToGrid(int width, int height);
+  bool CollectSelected(std::vector<std::uint16_t>& ids);
   bool RequestMerge();
   __declspec(noinline) void UpdateScroll();
 
