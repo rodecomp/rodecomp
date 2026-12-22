@@ -62,7 +62,7 @@ CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::~CUI
 
 // OFFSET: 0x00A718D0
 // FUNCTION: fn_16805
-CUISkillDelayInfo* CreateSkillDelayInfo() {
+CUIFrameWnd* CreateSkillDelayInfo() {
   return new CUISkillDelayInfo();
 }
 
