@@ -47,13 +47,18 @@ void CUIEditCtrlEx::RefreshPlaceholder() {
   }
 }
 
+// OFFSET: 0x009E43F0
+// FUNCTION: fn_51763
+void CUIEditCtrlEx::ResetSelection() {
+  this->drawOutline = 0;
+  this->outlineColor = 0;
+  this->Invalidate();
+}
+
 // OFFSET: 0x009E43D0
 // FUNCTION: fn_14431
 void CUIEditBoxEx::ResetSelection() {
-  CUIEditCtrlEx* edit = this->edit;
-  edit->drawOutline = 0;
-  edit->outlineColor = 0;
-  edit->Invalidate();
+  this->edit->ResetSelection();
 }
 
 // OFFSET: 0x009E45E0
@@ -140,6 +145,12 @@ int CUIEditCtrlEx::TrailingOffsetFitting(const std::string& text, int width) {
 // FUNCTION: fn_14439
 int CUIEditBoxEx::Length() {
   return this->edit->Length();
+}
+
+// OFFSET: 0x009E4B30
+// FUNCTION: fn_51768
+int CUIEditCtrlEx::TextAreaWidth() const {
+  return this->multiline != 0 ? this->geometry.width - this->scrollBar->geometry.width : this->geometry.width;
 }
 
 // OFFSET: 0x009E4B50
@@ -571,6 +582,15 @@ int CUIEditCtrlEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   }
 }
 
+// OFFSET: 0x009E62C0
+// FUNCTION: fn_51770
+void CUIEditBoxEx::SetDisabled(bool value) {
+  if (CUIEditCtrlEx* edit = dynamic_cast<CUIEditCtrlEx*>(this->GetEditWindow())) {
+    edit->disabled = value;
+    edit->Invalidate();
+  }
+}
+
 // OFFSET: 0x009E6300
 // FUNCTION: fn_14453
 void CUIEditBoxEx::SetFocus() {
@@ -690,7 +710,7 @@ void CUIEditCtrlEx::PaintText() {
     this->selectedAll = 0;
   }
 
-  const int width = this->multiline != 0 ? this->geometry.width - this->scrollBar->geometry.width : this->geometry.width;
+  const int width = this->TextAreaWidth();
 
   if (this->lines.empty()) {
     int x = this->horizontalPadding;

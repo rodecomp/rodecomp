@@ -36,6 +36,8 @@ public:
   __declspec(noinline) void RefreshPlaceholder();
   __forceinline void SetPlaceholder(const std::string& value, std::uint32_t color);
   void HandleKeyDown(int key, std::intptr_t lparam);
+  void ResetSelection();
+  int TextAreaWidth() const;
   void ResetDragState();
   void DrawCaret(int x, int y);
   void PaintText() override;
@@ -97,6 +99,7 @@ public:
   void SetMask(char value);
   void SetText(const std::string& text);
   void SetFocus();
+  void SetDisabled(bool value);
   void SetOnSubmit(std::function<void()> handler);
 
   /* 0080 */ std::uint32_t backgroundColor;
