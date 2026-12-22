@@ -8,6 +8,7 @@
 #include <cstdint>
 
 class CTexture;
+struct IDirect3DDevice7;
 
 struct RenderVertex {
   /* 0000 */ float x;
@@ -100,7 +101,7 @@ struct RenderCommand {
   void FreeVertices();
   void AllocateTriangles(std::uint32_t triangleCount);
   void SetPosition(std::uint32_t index, const float* position);
-  void Draw(int unused);
+  void Draw(IDirect3DDevice7* device);
 };
 
 struct RenderPrimitive : RenderCommand {

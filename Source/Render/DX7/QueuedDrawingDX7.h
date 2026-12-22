@@ -38,7 +38,7 @@ inline void CRendererDX7::BindLightmap(CTextureDX7* lightmap) {
 struct RenderCommandTextureLess {
   // INLINED
   bool operator()(const RenderCommand* left, const RenderCommand* right) const {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
+    return left->texture < right->texture;
   }
 };
 

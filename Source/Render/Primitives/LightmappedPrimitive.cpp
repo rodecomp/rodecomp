@@ -75,13 +75,13 @@ LightmappedPrimitive& LightmappedPrimitive::operator=(const LightmappedPrimitive
 
 // OFFSET: 0x00569480
 // FUNCTION: fn_02258
-void LightmappedPrimitive::DrawLightmapped(int unused) {
+void LightmappedPrimitive::DrawLightmapped(IDirect3DDevice7* device) {
   g_renderer->DrawLightmappedPrimitive(this);
 }
 
 // OFFSET: 0x00569490
 // FUNCTION: fn_02259
-void LightmappedCommand::DrawAuxiliary(int unused) {
+void LightmappedCommand::DrawAuxiliary(IDirect3DDevice7* device) {
   g_renderer->DrawAuxiliaryPrimitive(this);
 }
 

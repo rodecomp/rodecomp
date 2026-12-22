@@ -9,6 +9,7 @@
 #include <vector>
 
 class CTexture;
+struct IDirect3DDevice7;
 
 enum LightmappedQueue : int {
   LIGHTMAPPED_QUEUE_FIRST = 0,
@@ -36,7 +37,7 @@ struct LightmappedCommand {
   // INLINED
   explicit LightmappedCommand(int) {
   }
-  void DrawAuxiliary(int unused);
+  void DrawAuxiliary(IDirect3DDevice7* device);
   void ApplyAuxiliaryDepthAlpha();
 
   /* 0000 */ LightmappedVertex* vertices;
@@ -56,7 +57,7 @@ struct LightmappedPrimitive : LightmappedCommand {
   LightmappedPrimitive();
   LightmappedPrimitive(const LightmappedPrimitive& other);
   LightmappedPrimitive& operator=(const LightmappedPrimitive& other);
-  void DrawLightmapped(int unused);
+  void DrawLightmapped(IDirect3DDevice7* device);
   void ApplyDepthAlpha();
 
   /* 001C */ LightmappedVertex quad[4];

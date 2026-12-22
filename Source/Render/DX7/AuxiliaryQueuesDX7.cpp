@@ -12,10 +12,10 @@ void CRendererDX7::DrawAuxiliaryQueue() {
 
   std::sort(this->auxiliaryQueue.begin(), this->auxiliaryQueue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
     if (left->texture == right->lightmap) {
-      return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
+      return left->lightmap < right->lightmap;
     }
 
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
+    return left->texture < right->texture;
   });
   this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
   this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
@@ -38,7 +38,7 @@ void CRendererDX7::DrawAuxiliaryQueue() {
     if (command->vertexCount > 0) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->BindLightmap(static_cast<CTextureDX7*>(command->lightmap));
-      command->DrawAuxiliary(reinterpret_cast<int>(this->device));
+      command->DrawAuxiliary(this->device);
     }
   }
 
