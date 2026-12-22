@@ -24741,6 +24741,61 @@ void CGameMode::ReceiveMakingItemList(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D34600
+// FUNCTION: fn_50833
+void CGameMode::ReceiveActorMove(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MOVE*>(data);
+  ActorMoveRoute path;
+  path.tick = packet->moveStartTime;
+  DecodeSrcDst(packet->moveData, &path.srcX, &path.srcY, &path.dstX, &path.dstY, &path.subX, &path.subY);
+  CRenderObject *actor = this->scene->GetGameActorByAID(packet->gid);
+  g_session.SyncServerTime(path.tick);
+  if (actor) {
+    const int pathAddress = reinterpret_cast<int>(&path);
+    actor->SendMsg(nullptr, AM_MOVE, pathAddress, 0, 0, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D3EDC0
+// FUNCTION: fn_50834
+void CGameMode::ReceiveTakeOffEquipAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_TAKEOFF_EQUIP_ACK*>(data);
+  this->waitingTakeoffEquipAck = timeGetTime() - 2000;
+  if (packet->flag && packet->wearLocation) {
+    if (g_session.IsCostumeLocation(packet->wearLocation)) {
+      g_session.UnequipCostumeItem(packet->wearLocation);
+    } else {
+      g_session.UnequipItem(packet->wearLocation, 0);
+    }
+  }
+}
+
+// OFFSET: 0x00D495A0
+// FUNCTION: fn_50835
+void CGameMode::ReceiveGuildDisorganizeResult(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
+  switch (packet->value) {
+  case DISRESULT_SUCCESS:
+    g_session.ClearAdditionalShortcutSkills();
+    g_guildInfo.Init();
+    g_windowMgr.CloseWindow(WID_GUILDWND);
+    {
+      const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_SUCCESS);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    }
+    break;
+  case DISRESULT_INVALIDKEY:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISORGANIZE_GUILD_INVALIDKEY)), 0xFFFF, 0, 0, 0);
+    break;
+  case DISRESULT_MEMBEREXIST:
+    {
+      const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_MEMBEREXIST);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+    }
+    break;
+  }
+}
+
 // OFFSET: 0x00D32980
 // FUNCTION: fn_48621
 void CGameMode::ReceiveMsgSkill(const unsigned char* data) {
@@ -25062,19 +25117,9 @@ void CGameMode::ProcessIncomingPackets() {
       GetRagConnection().Send(sizeof(packet), packet);
       break;
     }
-    case ID_ZC_NOTIFY_MOVE: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_MOVE*>(g_gameModePacketBuffer);
-      ActorMoveRoute path;
-      path.tick = packet->moveStartTime;
-      DecodeSrcDst(packet->moveData, &path.srcX, &path.srcY, &path.dstX, &path.dstY, &path.subX, &path.subY);
-      CRenderObject *actor = this->scene->GetGameActorByAID(packet->gid);
-      g_session.SyncServerTime(path.tick);
-      if (actor) {
-        const int pathAddress = reinterpret_cast<int>(&path);
-        actor->SendMsg(nullptr, AM_MOVE, pathAddress, 0, 0, 0, 0, 0);
-      }
+    case ID_ZC_NOTIFY_MOVE:
+      this->ReceiveActorMove(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_NOTIFY_PLAYERMOVE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_PLAYERMOVE*>(g_gameModePacketBuffer);
       ActorMoveRoute path;
@@ -25736,18 +25781,9 @@ void CGameMode::ProcessIncomingPackets() {
       }
       break;
     }
-    case ID_ZC_REQ_TAKEOFF_EQUIP_ACK: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_TAKEOFF_EQUIP_ACK*>(g_gameModePacketBuffer);
-      this->waitingTakeoffEquipAck = timeGetTime() - 2000;
-      if (packet->flag && packet->wearLocation) {
-        if (g_session.IsCostumeLocation(packet->wearLocation)) {
-          g_session.UnequipCostumeItem(packet->wearLocation);
-        } else {
-          g_session.UnequipItem(packet->wearLocation, 0);
-        }
-      }
+    case ID_ZC_REQ_TAKEOFF_EQUIP_ACK:
+      this->ReceiveTakeOffEquipAck(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_REQ_TAKEOFF_EQUIP_ACK2: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_TAKEOFF_EQUIP_ACK*>(g_gameModePacketBuffer);
       this->waitingTakeoffEquipAck = timeGetTime() - 2000;
@@ -27397,30 +27433,9 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_ACK_BAN_GUILD_SSO:
       this->ReceiveGuildMemberExpelled(g_gameModePacketBuffer);
       break;
-    case ID_ZC_ACK_DISORGANIZE_GUILD_RESULT: {
-      const auto* packet = reinterpret_cast<const ValuePacket*>(g_gameModePacketBuffer);
-      switch (packet->value) {
-      case DISRESULT_SUCCESS:
-        g_session.ClearAdditionalShortcutSkills();
-        g_guildInfo.Init();
-        g_windowMgr.CloseWindow(WID_GUILDWND);
-        {
-          const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_SUCCESS);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
-        }
-        break;
-      case DISRESULT_INVALIDKEY:
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISORGANIZE_GUILD_INVALIDKEY)), 0xFFFF, 0, 0, 0);
-        break;
-      case DISRESULT_MEMBEREXIST:
-        {
-          const char* text = LookupMessage(MSI_DISORGANIZE_GUILD_MEMBEREXIST);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
-        }
-        break;
-      }
+    case ID_ZC_ACK_DISORGANIZE_GUILD_RESULT:
+      this->ReceiveGuildDisorganizeResult(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_ACK_DISORGANIZE_GUILD: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_DISORGANIZE_GUILD*>(g_gameModePacketBuffer);
       char reason[41];
