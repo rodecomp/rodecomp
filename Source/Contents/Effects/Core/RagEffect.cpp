@@ -14452,9 +14452,10 @@ void CRagEffect::QuadRingStack(const char* name) {
   this->lastPrim->state.slots[1].riseAngle = 90;
   this->lastPrim->state.slots[1].vecBNow.y = 0.0f;
 
+  int slot1 = 1;
   for (int height = 0; height < 21; ++height) {
-    this->lastPrim->state.slots[1].height[height] = 0.0f;
-    this->lastPrim->state.slots[1].flag1[height] = 0;
+    this->lastPrim->state.slots[slot1].height[height] = 0.0f;
+    this->lastPrim->state.slots[slot1].flag1[height] = 0;
   }
 
   int slot2 = 2;
