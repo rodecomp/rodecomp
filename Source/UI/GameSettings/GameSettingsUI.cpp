@@ -459,6 +459,19 @@ __declspec(noinline) GameSettingsUI::CUIOptionItem::CUIOptionItem()
     : CUIListItem(), m_check(nullptr), m_runButton(nullptr), m_label(nullptr), m_description(nullptr), m_optionId(static_cast<TALKTYPE>(300)) {
 }
 
+// OFFSET: 0x00A1F1C0
+// FUNCTION: fn_52343
+template <>
+std::optional<TALKTYPE*> CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
 // OFFSET: 0x00A1F210
 // FUNCTION: fn_15384
 template <>
