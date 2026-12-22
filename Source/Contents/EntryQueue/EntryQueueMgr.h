@@ -89,6 +89,7 @@ public:
 
   void SendAdmissionReply(int result);
   void SendApply(std::uint16_t type, const char* name);
+  void SendAdmissionReply(const char* name, std::uint8_t result);
   void SendCancel();
   void SendRankingRequest();
   void SetQueueName(const char* name);
@@ -113,6 +114,7 @@ extern std::map<unsigned int, EntryQueueInfo*> g_entryQueueList;
 
 bool CreateEntryQueueMgr();
 void DestroyEntryQueueMgr();
+void ReadEntryQueueList();
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(EntryQueueInfo) == 0x738);

@@ -73,6 +73,24 @@ void CEntryQueueMgr::SendAdmissionReply(int result) {
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
 }
 
+#pragma pack(push, 1)
+struct EntryQueueAdmissionReplyPacket {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::uint8_t result;
+  /* 0003 */ char queueName[24];
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00BA1F10
+// FUNCTION: fn_51042
+void CEntryQueueMgr::SendAdmissionReply(const char* name, std::uint8_t result) {
+  EntryQueueAdmissionReplyPacket packet;
+  packet.id = ID_CZ_REPLY_ENTRY_QUEUE_ADMISSION;
+  strcpy_s(packet.queueName, sizeof(packet.queueName), name);
+  packet.result = result;
+  GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
+}
+
 // OFFSET: 0x00BA2030
 // FUNCTION: fn_19661
 void CEntryQueueMgr::SendApply(std::uint16_t type, const char* name) {
@@ -112,6 +130,12 @@ void DestroyEntryQueueMgr() {
     delete g_entryQueueMgr;
     g_entryQueueMgr = nullptr;
   }
+}
+
+// OFFSET: 0x00BA21A0
+// FUNCTION: fn_51043
+void ReadEntryQueueList() {
+  g_session.m_hotkeyScript->Call("ReadEntryQueueList", "");
 }
 
 // OFFSET: 0x00BA2250
@@ -296,7 +320,7 @@ void CEntryQueueMgr::OnNotify(const EntryQueueNotice* notice) {
 // FUNCTION: fn_46482
 CEntryQueueMgr::CEntryQueueMgr() : current(nullptr), ready(0) {
   std::memset(&this->queueName, 0, sizeof(this->queueName) + sizeof(this->characterName));
-  g_session.m_hotkeyScript->Call("ReadEntryQueueList", "");
+  ReadEntryQueueList();
 }
 
 // OFFSET: 0x00BA1DF0
