@@ -13,6 +13,7 @@ class UINormalMB : public UIFrameWnd {
 
 public:
   UINormalMB();
+  ~UINormalMB() override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   // OFFSET: 0x00CFE370

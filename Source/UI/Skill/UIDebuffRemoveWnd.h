@@ -8,6 +8,7 @@ class UIBasicButton;
 class UIDebuffRemoveWnd : public UIFrameWnd {
 public:
   UIDebuffRemoveWnd();
+  ~UIDebuffRemoveWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
