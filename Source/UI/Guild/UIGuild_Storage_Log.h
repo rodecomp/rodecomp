@@ -14,6 +14,7 @@ class UITabControl;
 class UIGuild_Storage_Log : public UIFrameWnd {
 public:
   UIGuild_Storage_Log();
+  ~UIGuild_Storage_Log() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;

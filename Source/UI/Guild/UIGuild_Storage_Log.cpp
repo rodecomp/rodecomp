@@ -38,6 +38,23 @@ UIGuild_Storage_Log::UIGuild_Storage_Log() : UIFrameWnd(0) {
   initCounts();
 }
 
+// OFFSET: 0x00947700
+// FUNCTION: fn_51108
+UIGuild_Storage_Log::~UIGuild_Storage_Log() {
+  this->m_category = 0;
+  g_session.guildStorageAllLogs.clear();
+  g_session.guildStorageDepositLogs.clear();
+  g_session.guildStorageWithdrawLogs.clear();
+  this->m_rowFlags.clear();
+  this->m_offset = 0;
+  this->m_state = 1;
+  this->m_logTextHeight = 0;
+  this->m_page = 1;
+  this->m_pageCounts[0] = 1;
+  this->m_pageCounts[1] = 1;
+  this->m_pageCounts[2] = 1;
+}
+
 // INLINED
 static unsigned PreviousOffset(int state, const unsigned& offset) {
   if (state == 11) {
