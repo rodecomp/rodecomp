@@ -489,6 +489,7 @@ public:
   void ReceiveSayDialog(const unsigned char* data);
   void ReceiveShowDigit(const unsigned char* data);
   void ReceiveSkillDeleted(const unsigned char* data);
+  void ReceiveGraffitiSkillEntry(const unsigned char* data);
   void ReceiveSkillInfoList(const unsigned char* data);
   void ReceiveGuildMenuInterfaceAck(const unsigned char* data);
   void ReceiveGuildAllyAck(const unsigned char* data);

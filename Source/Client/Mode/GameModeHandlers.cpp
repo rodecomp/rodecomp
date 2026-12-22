@@ -3837,3 +3837,41 @@ void CGameMode::ReceiveSkillDeleted(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_SKILLINFO_DELETE*>(data);
   g_session.RemoveSkill(packet->skillId);
 }
+
+#pragma pack(push, 1)
+struct PACKET_ZC_SKILL_ENTRY5 {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ std::uint32_t aid;
+  /* 0008 */ std::uint32_t creatorId;
+  /* 000C */ int skillId;
+  /* 0010 */ std::uint16_t x;
+  /* 0012 */ std::uint16_t y;
+  /* 0014 */ int job;
+  /* 0018 */ unsigned char visible;
+  /* 0019 */ unsigned char level;
+  /* 001A */ unsigned char range;
+  /* 001B */ char text[1];
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D41100
+// FUNCTION: fn_51431
+void CGameMode::ReceiveGraffitiSkillEntry(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SKILL_ENTRY5*>(data);
+  if (packet->job != UNT_GRAFFITI) {
+    this->SpawnGroundSkill(packet->aid, packet->creatorId, packet->skillId, packet->x, packet->y, packet->job, packet->visible, packet->level, packet->range);
+    return;
+  }
+  const int textLength = packet->length - offsetof(PACKET_ZC_SKILL_ENTRY5, text);
+  if (textLength > 0) {
+    CGraffiSkill* skill = new CGraffiSkill;
+    skill->SendMsg(nullptr, AM_SETMASTERGID, packet->aid, 0, 0, 0, 0, 0);
+    const int address = reinterpret_cast<int>(packet->text);
+    const int x = static_cast<std::int16_t>(packet->x);
+    const int y = static_cast<std::int16_t>(packet->y);
+    skill->SendMsg(nullptr, AM_SET_SKILL, address, x, y, 0, 0, 0);
+    this->scene->objects.push_back(skill);
+    this->scene->skills.push_back(skill);
+  }
+}
