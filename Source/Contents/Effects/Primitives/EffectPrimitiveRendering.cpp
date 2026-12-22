@@ -5363,8 +5363,9 @@ __declspec(safebuffers) void CEffectPrim::RenderGroundBubbles(matrix& wtm) {
   }
 }
 
-// INLINED
-static __forceinline void GuardPoint(int Rx, int Ry, float sn2, float cs2, float sn1, float cs1, vector3d& vecA, vector3d& vecM) {
+// OFFSET: 0x00BAE540
+// FUNCTION: fn_51924
+void CEffectPrim::GuardPoint(int Rx, int Ry, float sn2, float cs2, float sn1, float cs1, vector3d& vecA, vector3d& vecM) {
   float Rz;
 
   vecA.y = Ry * sn2;

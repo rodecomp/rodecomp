@@ -235,6 +235,7 @@ struct CEffectPrim : CRenderObject {
   void RenderLayeredGlow(matrix& wtm);
   void RenderTwinGlowSquares(matrix& wtm);
   void RenderSphereCage(matrix& wtm);
+  void GuardPoint(int Rx, int Ry, float sn2, float cs2, float sn1, float cs1, vector3d& vecA, vector3d& vecM);
   void RenderGroundBubbles(matrix& wtm);
   void RenderHaloLayers(matrix& wtm);
   void RenderLightningArc(matrix& wtm);
