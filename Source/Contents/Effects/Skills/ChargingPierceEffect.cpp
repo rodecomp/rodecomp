@@ -317,7 +317,8 @@ __forceinline void CChargingPierceEffect::UpdateSpark(CParticle* spark, int inde
   const vector3d& offset = this->offsets[index];
   const vector3d local{offset.x + 0.0f, height + offset.y, offset.z + 0.0f};
   vector3d rotated;
-  MatrixMult(rotated, local, rotation.values);
+  const auto& rotationValues = rotation.values;
+  MatrixMult(rotated, local, rotationValues);
 
   matrix scaling;
   scaling.SetScale(spark->scale, spark->scale, 1.0f);
