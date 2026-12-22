@@ -375,6 +375,7 @@
   "Source/Client/Application/ApplicationWindow.cpp": 0,
   "Source/Client/Application/ClientOptions.cpp": 0,
   "Source/Client/Application/ErrorDialog.cpp": 0,
+  "Source/Client/Application/GitRevisionOutput.cpp": 0,
   "Source/Client/Application/LaunchInfo.cpp": 0,
   "Source/Client/Application/Launcher.cpp": 0,
   "Source/Client/Application/ReassemblySerialOutput.cpp": 0,
