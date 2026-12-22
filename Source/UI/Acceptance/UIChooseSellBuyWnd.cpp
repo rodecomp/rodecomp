@@ -6726,6 +6726,68 @@ void UInCashWnd::OnCreate(int width, int height) {
   this->m_otherScroll->Show(WINDOW_HIDDEN);
 }
 
+// INLINED
+void UInCashWnd::RefreshPages() {
+  this->m_pageCount = (g_session.GetInventoryCategorySize(this->m_tab) + 7) / 8;
+  if (this->m_pageCount < 1) {
+    this->m_pageCount = 1;
+  }
+  this->m_page = 1;
+  this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
+}
+
+// INLINED
+void UInCashWnd::ScrollVert(std::intptr_t argument1) {
+  if (g_session.GetNumPurchaseItems() < 4) {
+    return;
+  }
+  if (argument1 < 0) {
+    --this->m_firstOther;
+  } else if (argument1 > 0) {
+    ++this->m_firstOther;
+  }
+  if (this->m_firstOther < 0) {
+    this->m_firstOther = 0;
+  }
+  if (this->m_firstOther > g_session.GetNumPurchaseItems() - 3) {
+    this->m_firstOther = g_session.GetNumPurchaseItems() - 3;
+  }
+  this->m_otherScroll->SetPosition(this->m_firstOther);
+  this->m_otherScroll->Invalidate();
+}
+
+// INLINED
+void UInCashWnd::ResetCart() {
+  this->m_totalPrice = 0;
+  g_session.ClearPurchaseItems();
+  this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
+  this->m_firstOther = 0;
+  this->m_otherScroll->SetPosition(0);
+  this->m_otherScroll->Invalidate();
+  this->m_otherScroll->Show(WINDOW_HIDDEN);
+  this->Invalidate();
+}
+
+// INLINED
+void UInCashWnd::ScrollPageUp() {
+  --this->m_firstOther;
+  if (this->m_firstOther < 0) {
+    this->m_firstOther = 0;
+  }
+  this->m_otherScroll->SetPosition(this->m_firstOther);
+  this->m_otherScroll->Invalidate();
+}
+
+// INLINED
+void UInCashWnd::ScrollPageDown() {
+  ++this->m_firstOther;
+  if (this->m_firstOther > std::min(g_session.GetNumPurchaseItems() - 3, 4)) {
+    this->m_firstOther = std::min(g_session.GetNumPurchaseItems() - 3, 4);
+  }
+  this->m_otherScroll->SetPosition(this->m_firstOther);
+  this->m_otherScroll->Invalidate();
+}
+
 // OFFSET: 0x00908260
 // FUNCTION: fn_12391
 int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
@@ -6780,49 +6842,19 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
   }
 
   case UM_REFRESH_PAGES:
-    this->m_pageCount = (g_session.GetInventoryCategorySize(this->m_tab) + 7) / 8;
-    if (this->m_pageCount < 1) {
-      this->m_pageCount = 1;
-    }
-    this->m_page = 1;
-    this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
+    this->RefreshPages();
     break;
 
   case UM_SCROLLVERT:
-    if (g_session.GetNumPurchaseItems() < 4) {
-      break;
-    }
-    if (argument1 < 0) {
-      --this->m_firstOther;
-    } else if (argument1 > 0) {
-      ++this->m_firstOther;
-    }
-    if (this->m_firstOther < 0) {
-      this->m_firstOther = 0;
-    }
-    if (this->m_firstOther > g_session.GetNumPurchaseItems() - 3) {
-      this->m_firstOther = g_session.GetNumPurchaseItems() - 3;
-    }
-    this->m_otherScroll->SetPosition(this->m_firstOther);
-    this->m_otherScroll->Invalidate();
+    this->ScrollVert(argument1);
     break;
 
   case UM_SCROLLVERTPAGEUP:
-    --this->m_firstOther;
-    if (this->m_firstOther < 0) {
-      this->m_firstOther = 0;
-    }
-    this->m_otherScroll->SetPosition(this->m_firstOther);
-    this->m_otherScroll->Invalidate();
+    this->ScrollPageUp();
     break;
 
   case UM_SCROLLVERTPAGEDOWN:
-    ++this->m_firstOther;
-    if (this->m_firstOther > std::min(g_session.GetNumPurchaseItems() - 3, 4)) {
-      this->m_firstOther = std::min(g_session.GetNumPurchaseItems() - 3, 4);
-    }
-    this->m_otherScroll->SetPosition(this->m_firstOther);
-    this->m_otherScroll->Invalidate();
+    this->ScrollPageDown();
     break;
 
   case UM_REFRESH: {
@@ -6847,14 +6879,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
   case UM_COMMAND:
     switch (argument1) {
     case ID_RESET_CART:
-      this->m_totalPrice = 0;
-      g_session.ClearPurchaseItems();
-      this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
-      this->m_firstOther = 0;
-      this->m_otherScroll->SetPosition(0);
-      this->m_otherScroll->Invalidate();
-      this->m_otherScroll->Show(WINDOW_HIDDEN);
-      this->Invalidate();
+      this->ResetCart();
       break;
 
     case ID_BUY: {

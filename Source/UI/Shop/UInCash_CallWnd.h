@@ -54,6 +54,11 @@ public:
   void OnRBtnDown(int x, int y) override;
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  void RefreshPages();
+  void ScrollVert(std::intptr_t argument1);
+  void ResetCart();
+  void ScrollPageUp();
+  void ScrollPageDown();
   ITEM_INFO ItemAt(int x, int y);
   void DrawItems();
 
