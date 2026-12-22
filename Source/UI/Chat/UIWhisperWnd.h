@@ -18,6 +18,11 @@ struct WhisperWndInfo;
 
 class UIWhisperWnd : public UIFrameWnd {
 public:
+  // OFFSET: 0x008CBD70
+  // FUNCTION: fn_51239
+  ~UIWhisperWnd() override {
+  }
+
   UIWhisperWnd();
 
   /* 00B4 */ std::string m_target;

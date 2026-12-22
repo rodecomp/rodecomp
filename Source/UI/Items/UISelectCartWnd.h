@@ -7,6 +7,11 @@
 
 class UISelectCartWnd : public UIFrameWnd {
 public:
+  // OFFSET: 0x008CB910
+  // FUNCTION: fn_51270
+  ~UISelectCartWnd() override {
+  }
+
   UISelectCartWnd();
   void OnCreate(int width, int height) override;
   void Paint() override;
