@@ -58,6 +58,7 @@ public:
   unsigned int GetAuthCounter();
   void SetHwnd(HWND window);
   bool Initialize();
+  void ReleaseGameLib();
   void IncrementCounter();
   void SetError(const char* file, int line, std::string message);
   void Send(const char* text);

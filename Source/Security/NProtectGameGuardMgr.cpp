@@ -49,13 +49,7 @@ public:
 // OFFSET: 0x0076C3E0
 // FUNCTION: fn_45544
 CNProtectGameGuardMgr::~CNProtectGameGuardMgr() {
-  void* gameLib = this->m_gameLib;
-  if (gameLib) {
-    CloseNPGameMon();
-    ::operator delete(gameLib, 1);
-    this->m_gameLib = nullptr;
-  }
-
+  this->ReleaseGameLib();
   DeleteCriticalSection(&this->m_lock);
 }
 
@@ -134,6 +128,17 @@ bool CNProtectGameGuardMgr::Create() {
   }
 
   return true;
+}
+
+// OFFSET: 0x0076CE70
+// FUNCTION: fn_52295
+void CNProtectGameGuardMgr::ReleaseGameLib() {
+  void* gameLib = this->m_gameLib;
+  if (gameLib) {
+    CloseNPGameMon();
+    ::operator delete(gameLib, 1);
+    this->m_gameLib = nullptr;
+  }
 }
 
 // OFFSET: 0x0076CEA0
