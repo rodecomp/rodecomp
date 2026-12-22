@@ -8904,54 +8904,6 @@ void CGameMode::Initialize(const char* name) {
   this->isInitializing = 0;
 }
 
-// OFFSET: 0x00D07030
-// FUNCTION: fn_21580
-void CGameMode::ReceiveSkillList(int packetType, const std::vector<SkillListEntry>& skills) {
-  if (packetType == ID_ZC_SKILLINFO_LIST || packetType == ID_ZC_SKILLINFO_LIST3) {
-    g_session.m_skillBundle.skills.clear();
-  } else if (packetType == ID_ZC_HOSKILLINFO_LIST) {
-    g_session.m_homunSkills.clear();
-  } else if (packetType == ID_ZC_MER_SKILLINFO_LIST) {
-    g_session.m_mercSkills.clear();
-  }
-
-  for (auto entry = skills.begin(); entry != skills.end(); ++entry) {
-    CSkillInfo skill;
-    if ((entry->id >= 1 && entry->id < 7999) || g_session.IsHomunculusSkill(entry->id) || g_session.IsMercenarySkill(entry->id)) {
-      skill.id = entry->id;
-      skill.type = entry->type;
-      skill.level = entry->level;
-      skill.spCost = entry->spCost;
-      skill.upgradable = entry->upgradable;
-      skill.range = entry->range;
-      skill.name = skill.IdName();
-      skill.learnedLevel = entry->learnedLevel;
-      skill.apCost = skill.UseApAmount(entry->level);
-      g_session.m_skillBundle.ApplyLevelChange(skill);
-      if (packetType == ID_ZC_SKILLINFO_LIST || packetType == ID_ZC_SKILLINFO_LIST3) {
-        g_session.UpdateSkill(skill, 0, 0);
-      } else if (packetType == ID_ZC_HOSKILLINFO_LIST) {
-        g_session.UpdateHomunSkill(skill, 0);
-      } else if (packetType == ID_ZC_MER_SKILLINFO_LIST) {
-        g_session.UpdateMercSkill(skill, 0);
-      }
-    }
-  }
-
-  if (packetType == ID_ZC_SKILLINFO_LIST || packetType == ID_ZC_SKILLINFO_LIST3) {
-    g_session.NotifySkillWindows();
-  } else if (packetType == ID_ZC_HOSKILLINFO_LIST) {
-    g_session.NotifyHomunSkillWindows();
-  } else if (packetType == ID_ZC_MER_SKILLINFO_LIST) {
-    g_session.NotifyMercSkillWindows();
-  }
-
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->RefreshPretend();
-}
-
 // OFFSET: 0x00D07250
 // FUNCTION: fn_21581
 void CGameMode::ReceiveSkillUpdate(
