@@ -13,7 +13,7 @@
 
 // INLINED
 static const char* RenewSetupSubKey() {
-  return OBFUSCATE_TEXT("Software\\Gravity Soft\\RenewSetup", 0xC52FB5FBB94FF917ULL);
+  return OBFUSCATE_KEY_TEXT("Software\\Gravity Soft\\RenewSetup", 0xC52FB5FBB94FF917ULL);
 }
 
 // OFFSET: 0x004D2360
@@ -45,10 +45,10 @@ int ReadSetup() {
     type = REG_DWORD;
     size = sizeof(int);
 
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("SHOWTIPSATSTARTUP", 0x0BEB63A5C905B3A7ULL), nullptr, &type, reinterpret_cast<BYTE*>(&g_window315Enabled),
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("SHOWTIPSATSTARTUP", 0x0BEB63A5C905B3A7ULL), nullptr, &type, reinterpret_cast<BYTE*>(&g_window315Enabled),
                      &size);
 
-    if (RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("TRILINEARFILTER", 0x8B3FEB5B8BD5C3C3ULL), nullptr, &type,
+    if (RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("TRILINEARFILTER", 0x8B3FEB5B8BD5C3C3ULL), nullptr, &type,
                          reinterpret_cast<BYTE*>(&g_textureFiltering), &size) != ERROR_SUCCESS) {
       g_textureFiltering = 0;
     }
@@ -59,15 +59,15 @@ int ReadSetup() {
 
     type = REG_SZ;
     size = sizeof(g_deviceName);
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("DEVICENAME", 0xF7530137154D8FE5ULL), nullptr, &type, reinterpret_cast<BYTE*>(g_deviceName), &size);
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("DEVICENAME", 0xF7530137154D8FE5ULL), nullptr, &type, reinterpret_cast<BYTE*>(g_deviceName), &size);
 
     type = REG_BINARY;
     size = sizeof(g_guidDevice);
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("GUIDDEVICE", 0x8B65CD61012B5931ULL), nullptr, &type, g_guidDevice, &size);
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("GUIDDEVICE", 0x8B65CD61012B5931ULL), nullptr, &type, g_guidDevice, &size);
 
     type = REG_BINARY;
     size = sizeof(g_guidDriver);
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("GUIDDRIVER", 0xF5657D1F3DE5CDC7ULL), nullptr, &type, g_guidDriver, &size);
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("GUIDDRIVER", 0xF5657D1F3DE5CDC7ULL), nullptr, &type, g_guidDriver, &size);
 
     RegCloseKey(settingsKey);
   }
@@ -76,26 +76,26 @@ int ReadSetup() {
     type = REG_DWORD;
     size = sizeof(int);
 
-    RegQueryValueExA(settingsKey, OBFUSCATE_SOURCE_TEXT("SOUNDMODE", 0x69FD1D9733D3CFC1ULL), nullptr, &type, reinterpret_cast<BYTE*>(&g_soundConfiguration.mode),
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("SOUNDMODE", 0x69FD1D9733D3CFC1ULL), nullptr, &type, reinterpret_cast<BYTE*>(&g_soundConfiguration.mode),
                      &size);
 
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("SPEAKERTYPE", 0x7FCD77F9C7CBD14DULL), nullptr, &type,
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("SPEAKERTYPE", 0x7FCD77F9C7CBD14DULL), nullptr, &type,
                      reinterpret_cast<BYTE*>(&g_soundConfiguration.speakerType), &size);
 
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("DIGITALRATETYPE", 0xCB3FBD4183DB8323ULL), nullptr, &type,
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("DIGITALRATETYPE", 0xCB3FBD4183DB8323ULL), nullptr, &type,
                      reinterpret_cast<BYTE*>(&g_soundConfiguration.digitalRateType), &size);
 
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("DIGITALBITSTYPE", 0x7FC1015DFFCF6D19ULL), nullptr, &type,
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("DIGITALBITSTYPE", 0x7FC1015DFFCF6D19ULL), nullptr, &type,
                      reinterpret_cast<BYTE*>(&g_soundConfiguration.digitalBitsType), &size);
 
-    if (RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("NUMSAMPLETYPE", 0x0753A7E1EFA9E139ULL), nullptr, &type,
+    if (RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("NUMSAMPLETYPE", 0x0753A7E1EFA9E139ULL), nullptr, &type,
                          reinterpret_cast<BYTE*>(&g_soundConfiguration.numSampleType), &size) != ERROR_SUCCESS) {
       g_soundConfiguration.numSampleType = SOUND_SAMPLES_16;
     }
 
     type = REG_SZ;
     size = sizeof(g_soundConfiguration.providerName);
-    RegQueryValueExA(settingsKey, OBFUSCATE_TEXT("PROVIDERNAME", 0x3F557BE333F95F6DULL), nullptr, &type,
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("PROVIDERNAME", 0x3F557BE333F95F6DULL), nullptr, &type,
                      reinterpret_cast<BYTE*>(g_soundConfiguration.providerName), &size);
 
     RegCloseKey(settingsKey);
