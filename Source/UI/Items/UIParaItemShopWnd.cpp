@@ -549,13 +549,12 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       const ModeDragState& drag = mode->drag;
       ITEM_INFO item;
       item.Assign(drag);
-      CSession* lists = &g_session;
       if (item.uniqueItem == 1) {
-        lists->RemovePurchaseItem(item);
-        lists->MergeShopItem(item);
+        g_session.RemovePurchaseItem(item);
+        g_session.MergeShopItem(item);
       } else {
-        lists->RemoveItem1720ByName(item);
-        lists->MergeItem1718ByName(item);
+        g_session.RemoveItem1720ByName(item);
+        g_session.MergeItem1718ByName(item);
       }
 
       dynamic_cast<UIParaItemPurchaseWnd*>(g_windowMgr.LookupWindow(WID_PARAITEMPURCHASEWND))->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);

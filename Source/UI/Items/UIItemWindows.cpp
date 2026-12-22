@@ -5431,23 +5431,21 @@ int UIMerchantMirrorItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     ModeDragState& drag = mode->drag;
     ITEM_INFO item;
     item.Assign(drag);
-    CSession* lists = &g_session;
-
     switch (drag.source) {
     case DRAG_VENDING_PURCHASE_LIST:
       if (g_session.GetMerchantPurchaseSavedItemNum(drag.id)) {
-        lists->AddMerchantMyShopItem(item, MERCHANT_MIRROR_VENDING, 1);
-        lists->RemoveMerchantPurchaseSavedItem(item, 0);
+        g_session.AddMerchantMyShopItem(item, MERCHANT_MIRROR_VENDING, 1);
+        g_session.RemoveMerchantPurchaseSavedItem(item, 0);
       }
       break;
     case DRAG_BUYINGSTORE_PURCHASE_LIST:
-      if (lists->AddMerchantMyShopItem(item, this->mode, 1)) {
-        lists->RemoveMerchantPurchaseSavedItem(item, this->mode != MERCHANT_MIRROR_VENDING);
+      if (g_session.AddMerchantMyShopItem(item, this->mode, 1)) {
+        g_session.RemoveMerchantPurchaseSavedItem(item, this->mode != MERCHANT_MIRROR_VENDING);
       }
       break;
     case DRAG_BUYINGSTORE_ITEM_PURCHASE:
-      lists->AddMerchantMyShopItem(item, this->mode, 1);
-      lists->RemoveMerchantHopeToSellItem(item);
+      g_session.AddMerchantMyShopItem(item, this->mode, 1);
+      g_session.RemoveMerchantHopeToSellItem(item);
       if (g_windowMgr.buyingShopPurchaseWnd) {
         static_cast<UIWindow*>(g_windowMgr.buyingShopPurchaseWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
@@ -5556,9 +5554,8 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     ITEM_INFO item;
     item.Assign(drag);
     if (g_session.HasShopItemIdentity(drag.id)) {
-      CSession* lists = &g_session;
-      lists->AddStorageItem(item);
-      lists->ReduceShopItemQuantity(item);
+      g_session.AddStorageItem(item);
+      g_session.ReduceShopItemQuantity(item);
       if (g_windowMgr.itemShopWnd2) {
         g_windowMgr.itemShopWnd2->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
@@ -7156,7 +7153,7 @@ void UIItemStoreWnd::OnCreate(int width, int height) {
   this->sortCombo->AddOption(LookupMessage(MSI_ASCENDING_ORDER), 0);
   this->sortCombo->AddOption(LookupMessage(MSI_DESENDING_ORDER), 0);
 
-  const bool* sortModes = &g_session.m_itemDefaultSort;
+  const bool* sortModes = g_session.m_itemSortModes;
   for (int index = 0; index < 3; ++index) {
     if (sortModes[index] == true) {
       this->sortCombo->Select(index);
@@ -7408,9 +7405,8 @@ int UIItemShopWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
       item.Assign(drag);
-      CSession* lists = &g_session;
-      lists->MergeShopItem(item);
-      lists->RemoveStorageItem(item);
+      g_session.MergeShopItem(item);
+      g_session.RemoveStorageItem(item);
       if (g_windowMgr.itemSellWnd2) {
         g_windowMgr.itemSellWnd2->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
@@ -7984,7 +7980,7 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     return 0;
   case UM_COMBOBOX_SELECTED:
     if (sender == this->sortCombo) {
-      bool* sortModes = &g_session.m_itemDefaultSort;
+      bool* sortModes = g_session.m_itemSortModes;
       int index = 0;
       do {
         sortModes[index] = index == a;
