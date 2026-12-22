@@ -74,3 +74,7 @@ int UINavigationHelpWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::i
 UINavigationHelpWnd::UINavigationHelpWnd()
     : UIFrameWnd(0), m_viewer(nullptr), helpState(0) {
 }
+
+// OFFSET: 0x00914280
+// FUNCTION: fn_51289
+UINavigationHelpWnd::~UINavigationHelpWnd() = default;

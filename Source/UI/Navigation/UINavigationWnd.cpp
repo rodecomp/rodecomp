@@ -970,3 +970,7 @@ bool UINavigationWnd::ClearHistory() {
   this->m_history.clear();
   return true;
 }
+
+// OFFSET: 0x009142D0
+// FUNCTION: fn_51290
+UINavigationWnd::~UINavigationWnd() = default;

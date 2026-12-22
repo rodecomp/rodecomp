@@ -64,3 +64,7 @@ void UIMiniBtnWnd::Toggle() {
 // FUNCTION: fn_12516
 UIMiniBtnWnd::UIMiniBtnWnd() : UIFrameWnd(0), m_windowId(-1) {
 }
+
+// OFFSET: 0x00914210
+// FUNCTION: fn_51235
+UIMiniBtnWnd::~UIMiniBtnWnd() = default;

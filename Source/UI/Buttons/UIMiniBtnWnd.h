@@ -8,6 +8,7 @@
 class UIMiniBtnWnd : public UIFrameWnd {
 public:
   UIMiniBtnWnd();
+  ~UIMiniBtnWnd() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void SetImages(const char* activeImage, const char* inactiveImage);
