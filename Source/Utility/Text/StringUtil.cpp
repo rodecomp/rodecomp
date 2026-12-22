@@ -105,10 +105,110 @@ unsigned int CountCharacters(WORD codePage, const char* text, const char* end) {
   return count;
 }
 
+// OFFSET: 0x0058A520
+// FUNCTION: fn_51533
+unsigned int CountUtf8Characters(const char* text, const char* end) {
+  if (text == nullptr) {
+    return 0;
+  }
+
+  unsigned int count = 0;
+  while (*text != '\0' && (end == nullptr || text < end)) {
+    if ((*text & 0xC0) != 0x80) {
+      ++count;
+    }
+    ++text;
+  }
+  return count;
+}
+
+// OFFSET: 0x0058A570
+// FUNCTION: fn_51534
+unsigned int GetWholeCharacterLength(WORD codePage, const char* text, const char* end) {
+  if (text == nullptr) {
+    return 0;
+  }
+
+  const char* current = text;
+  while (*current != '\0' && (end == nullptr || current < end)) {
+    const char* next = CharNextExA(codePage, current, 0);
+    if (end != nullptr && end < next) {
+      break;
+    }
+    current = next;
+  }
+  return current - text;
+}
+
+// OFFSET: 0x0058A5C0
+// FUNCTION: fn_51535
+const char* NextUtf8Character(const char* text) {
+  if (text == nullptr) {
+    return nullptr;
+  }
+
+  do {
+    if (*text == '\0') {
+      break;
+    }
+    ++text;
+  } while ((*text & 0xC0) == 0x80);
+  return text;
+}
+
+// OFFSET: 0x0058A5F0
+// FUNCTION: fn_51536
+const char* PreviousUtf8Character(const char* begin, const char* text) {
+  if (text == nullptr) {
+    return nullptr;
+  }
+
+  do {
+    if (begin == text) {
+      break;
+    }
+    --text;
+  } while ((*text & 0xC0) == 0x80);
+  return text;
+}
+
 // OFFSET: 0x0058A620
 // FUNCTION: fn_02758
 bool ContainsText(const std::string& text, std::string_view pattern) {
   return text.find(pattern) != std::string::npos;
+}
+
+// OFFSET: 0x0058A650
+// FUNCTION: fn_51537
+std::string GetFileNameWithoutExtension(const std::string& path) {
+  std::string name = GetFileName(path);
+  RemoveExtension(name);
+  return name;
+}
+
+// OFFSET: 0x0058A740
+// FUNCTION: fn_51539
+std::string GetDirectoryName(const std::string& path) {
+  std::size_t position = path.find_last_of("\\/");
+  if (position != std::string::npos) {
+    return path.substr(0, position);
+  }
+  return "";
+}
+
+// OFFSET: 0x0058A7F0
+// FUNCTION: fn_51541
+std::string GetExtension(const std::string& path) {
+  std::size_t position = path.rfind('.');
+  if (position == std::string::npos) {
+    return std::string();
+  }
+
+  std::size_t separator = path.find_last_of("\\/");
+  if (separator != std::string::npos && position < separator) {
+    return std::string();
+  }
+  return path.substr(position);
 }
 
 // OFFSET: 0x0058A8F0
@@ -125,6 +225,64 @@ std::string GetFileName(const std::string& path) {
 // FUNCTION: fn_02761
 bool IsNullOrEmpty(const char* text) {
   return text == nullptr || std::strlen(text) == 0;
+}
+
+// OFFSET: 0x0058AB20
+// FUNCTION: fn_51543
+bool IsValidUtf8(std::string_view text) {
+  std::size_t position = 0;
+  while (position < text.size()) {
+    unsigned char byte = text[position++];
+    unsigned int character;
+    unsigned int length;
+    if ((byte & 0x80) == 0) {
+      character = byte & 0x7F;
+      length = 1;
+    } else if ((byte & 0xE0) == 0xC0) {
+      character = byte & 0x1F;
+      length = 2;
+    } else if ((byte & 0xF0) == 0xE0) {
+      character = byte & 0x0F;
+      length = 3;
+    } else if ((byte & 0xF8) == 0xF0) {
+      character = byte & 0x07;
+      length = 4;
+    } else {
+      return false;
+    }
+
+    for (unsigned int index = 1; index < length; ++index) {
+      if (text.size() <= position) {
+        return false;
+      }
+
+      byte = text[position++];
+      if ((byte & 0xC0) != 0x80) {
+        return false;
+      }
+      character = (character << 6) | (byte & 0x3F);
+    }
+
+    if (character > 0x10FFFF) {
+      return false;
+    }
+    if (character >= 0xD800 && character <= 0xDFFF) {
+      return false;
+    }
+    if (character <= 0x7F && length != 1) {
+      return false;
+    }
+    if (character >= 0x80 && character <= 0x7FF && length != 2) {
+      return false;
+    }
+    if (character >= 0x800 && character <= 0xFFFF && length != 3) {
+      return false;
+    }
+    if (character >= 0x10000 && character <= 0x1FFFFF && length != 4) {
+      return false;
+    }
+  }
+  return true;
 }
 
 // OFFSET: 0x0058AC30
@@ -172,6 +330,49 @@ std::vector<std::string> Split(std::string_view text, std::string_view delimiter
   auto parts = text | std::views::split(delimiter) | std::views::transform([](auto&& part) { return std::string_view(part.begin(), part.end()); });
   std::vector<std::string> result(parts.begin(), parts.end());
   return result;
+}
+
+// OFFSET: 0x0058B3A0
+// FUNCTION: fn_51546
+void RemoveExtension(std::string& path) {
+  std::size_t position = path.rfind('.');
+  if (position == std::string::npos) {
+    return;
+  }
+
+  std::size_t separator = path.find_last_of("\\/");
+  if (separator != std::string::npos && position < separator) {
+    return;
+  }
+  path.resize(position);
+}
+
+// OFFSET: 0x0058B430
+// FUNCTION: fn_51554
+void RemoveFileName(std::string& path) {
+  std::size_t position = path.find_last_of("\\/");
+  if (position != std::string::npos) {
+    path.resize(position);
+  }
+}
+
+// OFFSET: 0x0058B480
+// FUNCTION: fn_51562
+void ToLower(std::string& text) {
+  std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+}
+
+// OFFSET: 0x0058B4C0
+// FUNCTION: fn_51573
+std::string ToLowerCopy(std::string text) {
+  ToLower(text);
+  return text;
+}
+
+// OFFSET: 0x0058B5F0
+// FUNCTION: fn_51583
+void ToUpper(std::string& text) {
+  std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 }
 
 // OFFSET: 0x0058B830
