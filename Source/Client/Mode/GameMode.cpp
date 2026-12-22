@@ -7241,6 +7241,30 @@ void CGameMode::ReceiveUiOpenWindow(const unsigned char* message) {
   g_windowMgr.EnsureWindow(values->values[0]);
 }
 
+// OFFSET: 0x00CE8280
+// FUNCTION: fn_51503
+void CGameMode::ReceiveUiChatRoomSettings(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  char buffer[200];
+  std::memset(buffer, 0, sizeof(buffer));
+  std::memcpy(buffer, values->text, values->values[0]);
+  this->chatRoom.title.assign(buffer, std::strlen(buffer));
+  std::memset(buffer, 0, sizeof(buffer));
+  std::memcpy(buffer, values->text + values->values[0], values->values[1]);
+  this->chatRoom.password.assign(buffer, std::strlen(buffer));
+  this->chatRoom.type = values->values[2];
+  this->chatRoom.memberCount = values->values[3];
+  this->chatRoom.memberLimit = values->values[4];
+  this->chatRoom.id = values->values[5];
+}
+
+// OFFSET: 0x00CE83E0
+// FUNCTION: fn_51504
+void CGameMode::ReceiveUiCloseWindow(const unsigned char* message) {
+  const GameModeUiMessage* values = reinterpret_cast<const GameModeUiMessage*>(message);
+  g_windowMgr.CloseWindowExcept251(values->values[0]);
+}
+
 // OFFSET: 0x00CCF680
 // FUNCTION: fn_21244
 void CGameMode::ProcessUiMessage(unsigned char* message) {
@@ -7268,20 +7292,9 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
   case REPLAY_UI_EXCHANGE_ITEM_COUNT:
     this->ReceiveUiExchangeItemCount(message);
     break;
-  case REPLAY_UI_CHATROOM_SETTINGS: {
-    char buffer[200];
-    std::memset(buffer, 0, sizeof(buffer));
-    std::memcpy(buffer, values->text, values->values[0]);
-    this->chatRoom.title.assign(buffer, std::strlen(buffer));
-    std::memset(buffer, 0, sizeof(buffer));
-    std::memcpy(buffer, values->text + values->values[0], values->values[1]);
-    this->chatRoom.password.assign(buffer, std::strlen(buffer));
-    this->chatRoom.type = values->values[2];
-    this->chatRoom.memberCount = values->values[3];
-    this->chatRoom.memberLimit = values->values[4];
-    this->chatRoom.id = values->values[5];
+  case REPLAY_UI_CHATROOM_SETTINGS:
+    this->ReceiveUiChatRoomSettings(message);
     break;
-  }
   case REPLAY_UI_MODE_MESSAGE:
     this->ReceiveUiModeMessage(message);
     break;
@@ -7310,7 +7323,7 @@ void CGameMode::ProcessUiMessage(unsigned char* message) {
     this->ReceiveUiWindowValues(message);
     break;
   case REPLAY_UI_CLOSE_WINDOW:
-    g_windowMgr.CloseWindowExcept251(values->values[0]);
+    this->ReceiveUiCloseWindow(message);
     break;
   }
 }
@@ -8470,11 +8483,10 @@ void CGameMode::ProcessRightButtonDrag() {
 // OFFSET: 0x00CE7CE0
 // FUNCTION: fn_21339
 void CGameMode::ProcessMouseWheel(int requireControl) {
-  if (timeGetTime() - this->wheelTick <= 15) {
+  if (!this->ConsumeWheelDelay(15)) {
     return;
   }
 
-  this->wheelTick = timeGetTime();
   if (g_mouse.wheel == 0 || this->skillUseType != SUT_NOSKILL) {
     return;
   }
@@ -8627,8 +8639,10 @@ struct CashItemSchedulePacket {
 };
 
 static_assert(sizeof(CashItemSchedulePacket) == 2);
-// INLINED
-static unsigned ReadReplayQuestState(CGameMode* mode, const std::vector<unsigned char>& data) {
+
+// OFFSET: 0x00CEBE20
+// FUNCTION: fn_51505
+unsigned CGameMode::ReadReplayQuestState(const std::vector<unsigned char>& data) {
   if (data.empty()) {
     return 0xFFFFFFFFu;
   }
@@ -8650,7 +8664,7 @@ static unsigned ReadReplayQuestState(CGameMode* mode, const std::vector<unsigned
     case REPLAY_CHUNK_QUEST_STATE_END:
       return offset;
     case REPLAY_CHUNK_QUEST_STATE_IS_ON_QUEST:
-      std::memcpy(&mode->isOnQuest, &*(data.begin() + offset), header.size);
+      std::memcpy(&this->isOnQuest, &*(data.begin() + offset), header.size);
       offset += header.size;
       break;
     default:
@@ -8799,7 +8813,7 @@ void CGameMode::Initialize(const char* name) {
     this->ReadReplayActors(Replay::Instance().ReadSection(0xF));
     this->ReadReplayGroundItems(Replay::Instance().ReadSection(0x10));
     this->ReadReplayGroundSkills(Replay::Instance().ReadSection(0x11));
-    ReadReplayQuestState(this, Replay::Instance().ReadSection(0x17));
+    this->ReadReplayQuestState(Replay::Instance().ReadSection(0x17));
     g_navigationManager.LoadReplayState(Replay::Instance().ReadSection(0x18));
     g_windowMgr.LoadReplaySettings(Replay::Instance().ReadSection(0x14));
     g_windowMgr.LoadReplayWindows(Replay::Instance().ReadSection(0x13));
@@ -11215,4 +11229,46 @@ void CGameMode::RefreshRegisteredWindows() {
     g_windowMgr.InvalidateRegisteredWindows();
     this->windowInvalidateTick = timeGetTime();
   }
+}
+
+// OFFSET: 0x00CED720
+// FUNCTION: fn_51506
+bool CGameMode::ConsumeWheelDelay(std::uint32_t delay) {
+  if (timeGetTime() - this->wheelTick > delay) {
+    this->wheelTick = timeGetTime();
+    return true;
+  }
+  return false;
+}
+
+// OFFSET: 0x00CEFEC0
+// FUNCTION: fn_51507
+void WriteLogFile(const char* path, const char* file, int line, const char* format, ...) {
+  char message[0x801];
+  std::memset(message, 0, sizeof(message));
+  va_list arguments;
+  va_start(arguments, format);
+  _vsnprintf(message, 0x800, format, arguments);
+  va_end(arguments);
+  if (std::strrchr(file, '\\') != nullptr) {
+    file = std::strrchr(file, '\\');
+  }
+
+  std::FILE* output = std::fopen(path, "a");
+  if (output != nullptr) {
+    SYSTEMTIME time;
+    GetLocalTime(&time);
+    std::fprintf(
+      output, "%-30s(%04d) %02d-%02d-%02d %02d:%02d:%02d.%03d %s\n", file, line, time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond,
+      time.wMilliseconds, message
+    );
+    std::fclose(output);
+  }
+}
+
+// OFFSET: 0x00CF0860
+// FUNCTION: fn_51508
+void CrashTestInvalidParameter() {
+  char buffer[8];
+  sprintf_s(buffer, "%d, %f, %s", 1234, 56.78f, "abcd");
 }

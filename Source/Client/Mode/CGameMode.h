@@ -500,9 +500,14 @@ public:
   void ReceiveGuildAllyAck(const unsigned char* data);
   void ReceiveGuildMemberPositionChangeAck(const unsigned char* data);
   void ReceiveGuildHostileAck(const unsigned char* data);
+  void ReceiveEncryptionAck(const unsigned char* data);
+  void ReceiveCartOff(const unsigned char* data);
+  void ReceiveStoreClosed(const unsigned char* data);
+  void ReceiveExchangeItemUndo(const unsigned char* data);
   void RefreshRegisteredWindows();
   void DrawTimeAttack();
   void ClearExpiredSprites();
+  bool ConsumeWheelDelay(std::uint32_t delay);
   void ReceiveWhisperAck2(const unsigned char* data);
   void ReceiveGameGuardAuth(const unsigned char* data);
   void ReceiveActorHonor(const unsigned char* data);
@@ -712,6 +717,7 @@ public:
   __declspec(noinline) unsigned ReadReplayGroundItems(const std::vector<unsigned char>& data);
   unsigned ReadReplayActors(const std::vector<unsigned char>& data);
   unsigned ReadReplayGroundSkills(const std::vector<unsigned char>& data);
+  unsigned ReadReplayQuestState(const std::vector<unsigned char>& data);
   void Zc_Skill_Entry2(unsigned char* record);
   void ReceiveGroundSkill8(const unsigned char* record);
   void ReceiveGroundSkill32(const unsigned char* record);
@@ -1156,6 +1162,8 @@ public:
   void ReceiveUiNavigationMessage(const unsigned char* message);
   void ReceiveUiStoreTitle(const unsigned char* message);
   void ReceiveUiOpenWindow(const unsigned char* message);
+  void ReceiveUiChatRoomSettings(const unsigned char* message);
+  void ReceiveUiCloseWindow(const unsigned char* message);
   void PlayItemUseEffect(int itemId, std::uint32_t aid);
   void ReceiveAddQuest64(const unsigned char* data);
   void ReceiveAddQuest(const unsigned char* data);

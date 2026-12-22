@@ -31054,3 +31054,30 @@ void CGameMode::ReceiveSkillInfoList(const unsigned char* data) {
   }
   this->ReceiveSkillList(static_cast<std::int16_t>(packet->packetType), skills);
 }
+
+// OFFSET: 0x00D17D10
+// FUNCTION: fn_51510
+void CGameMode::ReceiveEncryptionAck(const unsigned char*) {
+  ShowErrorDialog("No Packet Encryption !!!", 0);
+}
+
+// OFFSET: 0x00D25830
+// FUNCTION: fn_51511
+void CGameMode::ReceiveCartOff(const unsigned char*) {
+  g_session.ClearMerchantShopItems();
+  g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
+}
+
+// OFFSET: 0x00D265E0
+// FUNCTION: fn_51512
+void CGameMode::ReceiveStoreClosed(const unsigned char*) {
+  g_windowMgr.CloseWindow(WID_ITEMSTOREWND);
+  g_session.ClearCartItems();
+}
+
+// OFFSET: 0x00D29970
+// FUNCTION: fn_51513
+void CGameMode::ReceiveExchangeItemUndo(const unsigned char*) {
+  this->isWaitingCancelExchangeItem = 0;
+  g_session.ResetSlots();
+}
