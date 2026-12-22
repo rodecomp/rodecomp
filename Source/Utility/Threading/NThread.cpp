@@ -101,3 +101,11 @@ void NThread::Resume() {
     this->m_state = NTHREAD_STATE_RUNNING;
   }
 }
+
+// OFFSET: 0x007375A0
+// FUNCTION: fn_52035
+void NThread::Suspend() {
+  if (this->m_state == NTHREAD_STATE_RUNNING && SuspendThread(this->m_handle) != static_cast<DWORD>(-1)) {
+    this->m_state = NTHREAD_STATE_SUSPENDED;
+  }
+}

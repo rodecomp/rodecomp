@@ -17,6 +17,7 @@ public:
   bool Start();
   void Stop();
   void Resume();
+  void Suspend();
 
 protected:
   /* 0004 */ unsigned m_threadId;
