@@ -105,10 +105,20 @@ EquipmentProperties::CEquipmentAttachable::CEquipmentAttachable(const int& id, c
 __declspec(noinline) EquipmentProperties::CEquipmentCombiitem::CEquipmentCombiitem(const int& id) : CEquipment(id) {
 }
 
+// OFFSET: 0x0068B2C0
+// FUNCTION: fn_51228
+EquipmentProperties::CEquipmentCombiitem::~CEquipmentCombiitem() {
+}
+
 // OFFSET: 0x0068A140
 // FUNCTION: fn_05601
 __declspec(noinline) EquipmentProperties::CEquipmentExpansion::CEquipmentExpansion(const int& id, const int& kind) : CEquipment(id), m_kind(kind) {
   this->m_pretend = true;
+}
+
+// OFFSET: 0x0068B330
+// FUNCTION: fn_51227
+EquipmentProperties::CEquipmentExpansion::~CEquipmentExpansion() {
 }
 
 // OFFSET: 0x0068B6C0

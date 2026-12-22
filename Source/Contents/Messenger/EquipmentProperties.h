@@ -191,6 +191,7 @@ namespace EquipmentProperties {
     /* 0038 */ int m_kind;
 
     CEquipmentExpansion(const int& id, const int& kind);
+    ~CEquipmentExpansion() override;
     void Load(bool force) override;
     void Clear() override;
     int GetType() override;
@@ -201,6 +202,7 @@ namespace EquipmentProperties {
   class CEquipmentCombiitem : public CEquipment {
   public:
     explicit CEquipmentCombiitem(const int& id);
+    ~CEquipmentCombiitem() override;
     void Load(bool force) override;
     void Clear() override;
     int GetType() override;
