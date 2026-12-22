@@ -251,6 +251,19 @@ bool JsonCppLoader::GetIntValue(const jsoncons::json& node, const std::string& k
   return true;
 }
 
+// OFFSET: 0x00508620
+// FUNCTION: fn_52275
+bool JsonCppLoader::GetDoubleValue(const jsoncons::json& node, const std::string& key, double* out) {
+  const jsoncons::json value = this->GetValue(key, node, jsoncons::json_type::double_value);
+  if (value.is_null() == true) {
+    this->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", key.c_str());
+    return false;
+  }
+
+  *out = value.as<double>();
+  return true;
+}
+
 // OFFSET: 0x005087D0
 // FUNCTION: fn_00888
 bool JsonCppLoader::GetMapStringIntValue(const jsoncons::json& node, const std::string& key, std::map<std::string, int>* out) {
@@ -469,6 +482,42 @@ bool JsonCppLoader::GetReputeGroupData(std::map<int, ReputeGroupRecord>* out) {
   return this->succeeded;
 }
 
+// OFFSET: 0x0050A7A0
+// FUNCTION: fn_52278
+bool JsonCppLoader::GetStringList(std::list<std::string>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  if (this->document.type() == jsoncons::json_type::array_value) {
+    jsoncons::json values = this->document.array_value();
+    for (auto& value : values.array_range()) {
+      if (value.is_string() == true) {
+        out->push_back(value.as_string());
+      }
+    }
+  }
+
+  return this->succeeded;
+}
+
+// OFFSET: 0x0050A9D0
+// FUNCTION: fn_52283
+bool JsonCppLoader::GetSampleData(JsonSampleRecord* out) {
+  if (!this->loaded) {
+    this->Fail("[초기화가 되어야 합니다.]");
+    return false;
+  }
+
+  this->GetIntValue(this->document, "IntValue", &out->intValue);
+  this->GetStringValue(this->document, "StringValue", &out->stringValue);
+  this->GetIntVectorValue(this->document, "VectorIntValue", &out->intVectorValue);
+  this->GetMapStringBoolValue(this->document, "MapStringBoolValue", &out->boolValues);
+  this->GetMapStringStringValue(this->document, "MapStringStringValue", &out->stringValues);
+  return this->succeeded;
+}
+
 // OFFSET: 0x0050B830
 // FUNCTION: fn_00895
 bool JsonCppLoader::GetReputeInfoData(std::map<int, ReputeInfoRecord>* out) {
@@ -499,18 +548,6 @@ bool JsonCppLoader::GetReputeInfoData(std::map<int, ReputeInfoRecord>* out) {
   return this->succeeded;
 }
 
-// INLINED
-static __forceinline bool GetDoubleValue(JsonCppLoader* loader, const jsoncons::json& node, const std::string& key, double* out) {
-  const jsoncons::json value = loader->GetValue(key, node, jsoncons::json_type::double_value);
-  if (value.is_null() == true) {
-    loader->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", key.c_str());
-    return false;
-  }
-
-  *out = value.as<double>();
-  return true;
-}
-
 // OFFSET: 0x0050C2A0
 // FUNCTION: fn_00896
 bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* out) {
@@ -529,8 +566,8 @@ bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* o
     const jsoncons::json node = member.value();
     EZ2STREffectRecord record;
     this->GetStringValue(node, "FilePath", &record.name);
-    GetDoubleValue(this, node, "PosX", &record.offsetX);
-    GetDoubleValue(this, node, "PosY", &record.offsetY);
+    this->GetDoubleValue(node, "PosX", &record.offsetX);
+    this->GetDoubleValue(node, "PosY", &record.offsetY);
     this->GetBoolValue(node, "IsInfinite", &record.infinite);
     this->GetBoolValue(node, "IsFloor", &record.floor);
     this->GetBoolValue(node, "IsAboveUI", &record.aboveUi);
