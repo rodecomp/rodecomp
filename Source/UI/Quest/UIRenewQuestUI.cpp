@@ -251,6 +251,16 @@ void CUIRenewQuestUI::Initialize() {
   this->OnInit();
 }
 
+// OFFSET: 0x00A5C270
+// FUNCTION: fn_51139
+RenewQuestUI::CUIQuestList* CUIRenewQuestUI::AddQuestList() {
+  RenewQuestUI::CUIQuestList* list = new RenewQuestUI::CUIQuestList();
+  list->SetSize(343, 394);
+  this->AddChild(list);
+  this->questLists.push_back(list);
+  return list;
+}
+
 // OFFSET: 0x00A67E10
 // FUNCTION: fn_16633
 void CUIRenewQuestUI::OnFilterButton(UIWindow* button) {
