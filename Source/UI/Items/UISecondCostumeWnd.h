@@ -18,6 +18,8 @@ struct SecondCostumeEntry {
     this->name = entryName;
     this->value = entryValue;
   }
+  // OFFSET: 0x00947CF0
+  // FUNCTION: fn_51779
   ~SecondCostumeEntry() {
     this->name.clear();
     this->value = 0;
