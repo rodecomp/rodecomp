@@ -121,6 +121,14 @@ EncryptedName<85, 0x3B915119EFD523EFULL>& CashShopReplaceCartItemText::operator(
   OBFUSCATE_STRING_BODY("구입 리스트에는 한 종류의 아이템만 담을 수 있습니다. [%s] 상품으로 교체하시겠습니까?", 0x3B915119EFD523EFULL);
 }
 
+// OFFSET: 0x007CE530
+// FUNCTION: fn_52161
+void UICashShopWnd_Cart::ClearItems() {
+  this->m_cartItems.clear();
+  this->SendMsg(this, UM_SCROLLVERT, 0, 0, 0, 0);
+  this->Invalidate();
+}
+
 // OFFSET: 0x007CE570
 // FUNCTION: fn_09529
 void UICashShopWnd::DragAndDrop(int x, int y, std::intptr_t value) {

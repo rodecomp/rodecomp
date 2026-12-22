@@ -79,6 +79,8 @@ public:
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
+  void ClearItems();
+
   /* 007C */ std::vector<UICashShopWnd_CartItem*> m_slots;
   /* 0088 */ std::vector<ITEM_INFO> m_cartItems;
   /* 0094 */ UIScrollBar_Custom* m_scrollBar;
