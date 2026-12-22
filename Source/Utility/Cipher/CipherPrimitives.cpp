@@ -326,6 +326,39 @@ void Ripemd128Transform(unsigned int* state, const unsigned int* block) {
 #undef RIPEMD128_H
 #undef RIPEMD128_I
 
+// OFFSET: 0x00B0C3A0
+// FUNCTION: fn_51809
+void Ripemd128Init(unsigned int* state) {
+  state[0] = 0x66452A01u;
+  state[1] = 0xEBCDAB79u;
+  state[2] = 0x98BADAFEu;
+  state[3] = 0x10365476u;
+}
+
+// OFFSET: 0x00B0C2A0
+// FUNCTION: fn_51810
+void Ripemd128Finish(unsigned int* state, const unsigned char* data, unsigned int lengthLow, unsigned int lengthHigh) {
+  unsigned int i;
+  unsigned int block[16];
+
+  std::memset(block, 0, sizeof(block));
+
+  for (i = 0; i < (lengthLow & 63); i++) {
+    block[i >> 2] ^= static_cast<unsigned int>(*data++) << (8 * (i & 3));
+  }
+
+  block[(lengthLow >> 2) & 15] ^= 1u << (8 * (lengthLow & 3) + 7);
+
+  if ((lengthLow & 63) > 55) {
+    Ripemd128Transform(state, block);
+    std::memset(block, 0, sizeof(block));
+  }
+
+  block[14] = lengthLow << 3;
+  block[15] = (lengthLow >> 29) | (lengthHigh << 3);
+  Ripemd128Transform(state, block);
+}
+
 #define CRYPTON_BYTE(x, n) (static_cast<unsigned char>((x) >> (8 * n)))
 
 #define CRYPTON_GAMMA_TAU(x, b, m, p, q)                                                                                                                       \
@@ -384,6 +417,39 @@ void CryptonEncryptBlock(const unsigned int* input, unsigned int* output) {
   output[1] = b0[1] ^ g_cryptonEncryptKey[49];
   output[2] = b0[2] ^ g_cryptonEncryptKey[50];
   output[3] = b0[3] ^ g_cryptonEncryptKey[51];
+}
+
+// OFFSET: 0x00B0EA80
+// FUNCTION: fn_51812
+void CryptonDecryptBlock(const unsigned int* input, unsigned int* output) {
+  unsigned int b0[4], b1[4];
+
+  b0[0] = input[0] ^ g_cryptonDecryptKey[0];
+  b0[1] = input[1] ^ g_cryptonDecryptKey[1];
+  b0[2] = input[2] ^ g_cryptonDecryptKey[2];
+  b0[3] = input[3] ^ g_cryptonDecryptKey[3];
+
+  CRYPTON_F0_RND(g_cryptonDecryptKey + 4);
+  CRYPTON_F1_RND(g_cryptonDecryptKey + 8);
+  CRYPTON_F0_RND(g_cryptonDecryptKey + 12);
+  CRYPTON_F1_RND(g_cryptonDecryptKey + 16);
+  CRYPTON_F0_RND(g_cryptonDecryptKey + 20);
+  CRYPTON_F1_RND(g_cryptonDecryptKey + 24);
+  CRYPTON_F0_RND(g_cryptonDecryptKey + 28);
+  CRYPTON_F1_RND(g_cryptonDecryptKey + 32);
+  CRYPTON_F0_RND(g_cryptonDecryptKey + 36);
+  CRYPTON_F1_RND(g_cryptonDecryptKey + 40);
+  CRYPTON_F0_RND(g_cryptonDecryptKey + 44);
+
+  CRYPTON_GAMMA_TAU(b0[0], b1, 0, g_cryptonSboxes[1], g_cryptonSboxes[0]);
+  CRYPTON_GAMMA_TAU(b0[1], b1, 1, g_cryptonSboxes[0], g_cryptonSboxes[1]);
+  CRYPTON_GAMMA_TAU(b0[2], b1, 2, g_cryptonSboxes[1], g_cryptonSboxes[0]);
+  CRYPTON_GAMMA_TAU(b0[3], b1, 3, g_cryptonSboxes[0], g_cryptonSboxes[1]);
+
+  output[0] = b0[0] ^ g_cryptonDecryptKey[48];
+  output[1] = b0[1] ^ g_cryptonDecryptKey[49];
+  output[2] = b0[2] ^ g_cryptonDecryptKey[50];
+  output[3] = b0[3] ^ g_cryptonDecryptKey[51];
 }
 
 #define CRYPTON_MA_0 0x3fcff3fc
@@ -659,6 +725,12 @@ unsigned int MistyFO(const unsigned int* ek, unsigned int input, unsigned char k
   return (t1 << 16) | t0;
 }
 
+// OFFSET: 0x00B12C00
+// FUNCTION: fn_51819
+void MistyClearKey(unsigned int* ek) {
+  std::memset(ek, 0, 32 * sizeof(unsigned int));
+}
+
 // OFFSET: 0x00B11650
 // FUNCTION: fn_18410
 int ShaTransform(const unsigned char* state, int i, unsigned int* digest) {
@@ -814,6 +886,55 @@ void SboxEncryptBlock(unsigned char* block, const unsigned short* key) {
   block[7] = static_cast<unsigned char>(x3 >> 8);
 }
 
+// OFFSET: 0x00B11C70
+// FUNCTION: fn_51814
+void SboxDecryptBlock(unsigned char* block, const unsigned short* key) {
+  unsigned short x0 = static_cast<unsigned short>((block[1] << 8) | block[0]);
+  unsigned short x1 = static_cast<unsigned short>((block[3] << 8) | block[2]);
+  unsigned short x2 = static_cast<unsigned short>((block[5] << 8) | block[4]);
+  unsigned short x3 = static_cast<unsigned short>((block[7] << 8) | block[6]);
+
+  const unsigned short* roundKey = key + 96;
+  unsigned short a;
+  unsigned short b;
+  unsigned short c;
+
+  for (int round = 0; round < 8; ++round) {
+    c = x2 ^ *--roundKey;
+    b = x1 ^ *--roundKey;
+    a = x0 ^ *--roundKey;
+    x3 ^= (g_sboxLookup[(a & 0x36) | (b & 0x6C0) | (c & 0x6900)] & 0xF) | (g_sboxLookup[(a & 0x2980) | (b & 0x9011) | (c & 0x22A)] & 0xCC00) |
+          (g_sboxLookup[(a & 0x8601) | (b & 0x4828) | (c & 0x10C4)] & 0x3300) | (g_sboxLookup[(a & 0x5048) | (b & 0x2106) | (c & 0x8411)] & 0xF0);
+
+    c = x1 ^ *--roundKey;
+    b = x0 ^ *--roundKey;
+    a = x3 ^ *--roundKey;
+    x2 ^= (g_sboxLookup[(a & 0x36) | (b & 0x6C0) | (c & 0x6900)] & 0xF) | (g_sboxLookup[(a & 0x2980) | (b & 0x9011) | (c & 0x22A)] & 0xCC00) |
+          (g_sboxLookup[(a & 0x8601) | (b & 0x4828) | (c & 0x10C4)] & 0x3300) | (g_sboxLookup[(a & 0x5048) | (b & 0x2106) | (c & 0x8411)] & 0xF0);
+
+    c = x0 ^ *--roundKey;
+    b = x3 ^ *--roundKey;
+    a = x2 ^ *--roundKey;
+    x1 ^= (g_sboxLookup[(a & 0x36) | (b & 0x6C0) | (c & 0x6900)] & 0xF) | (g_sboxLookup[(a & 0x2980) | (b & 0x9011) | (c & 0x22A)] & 0xCC00) |
+          (g_sboxLookup[(a & 0x8601) | (b & 0x4828) | (c & 0x10C4)] & 0x3300) | (g_sboxLookup[(a & 0x5048) | (b & 0x2106) | (c & 0x8411)] & 0xF0);
+
+    c = x3 ^ *--roundKey;
+    b = x2 ^ *--roundKey;
+    a = x1 ^ *--roundKey;
+    x0 ^= (g_sboxLookup[(a & 0x36) | (b & 0x6C0) | (c & 0x6900)] & 0xF) | (g_sboxLookup[(a & 0x2980) | (b & 0x9011) | (c & 0x22A)] & 0xCC00) |
+          (g_sboxLookup[(a & 0x8601) | (b & 0x4828) | (c & 0x10C4)] & 0x3300) | (g_sboxLookup[(a & 0x5048) | (b & 0x2106) | (c & 0x8411)] & 0xF0);
+  }
+
+  block[0] = static_cast<unsigned char>(x0);
+  block[1] = static_cast<unsigned char>(x0 >> 8);
+  block[2] = static_cast<unsigned char>(x1);
+  block[3] = static_cast<unsigned char>(x1 >> 8);
+  block[4] = static_cast<unsigned char>(x2);
+  block[5] = static_cast<unsigned char>(x2 >> 8);
+  block[6] = static_cast<unsigned char>(x3);
+  block[7] = static_cast<unsigned char>(x3 >> 8);
+}
+
 // OFFSET: 0x00B124F0
 // FUNCTION: fn_18413
 void BuildSboxLookup() {
@@ -825,6 +946,32 @@ void BuildSboxLookup() {
         g_sboxEntries[j]
                      [((i >> g_sboxBitSelect[j][0]) & 1) | (((i >> g_sboxBitSelect[j][1]) & 1) << 1) | (((i >> g_sboxBitSelect[j][2]) & 1) << 2) |
                       (((i >> g_sboxBitSelect[j][3]) & 1) << 3) | (((i >> g_sboxBitSelect[j][4]) & 1) << 4) | (((i >> g_sboxBitSelect[j][5]) & 1) << 5)];
+  }
+}
+
+// OFFSET: 0x00B12870
+// FUNCTION: fn_51816
+void SboxSetKey(const unsigned char* key, unsigned short* expandedKey) {
+  int i;
+  int j;
+  unsigned char halves[2][8];
+
+  BuildSboxLookup();
+
+  std::strncpy(reinterpret_cast<char*>(halves[0]), reinterpret_cast<const char*>(key), 8);
+  std::strncpy(reinterpret_cast<char*>(halves[1]), reinterpret_cast<const char*>(key + 8), 8);
+
+  for (i = 0; i < 96; i++) {
+    expandedKey[i] = 0;
+  }
+
+  for (i = 0; i < 2; i++) {
+    for (j = 0; j < 32; j++) {
+      SboxEncryptBlock(halves[i], expandedKey);
+      expandedKey[j * 3] ^= halves[i][0] | (halves[i][1] << 8);
+      expandedKey[j * 3 + 1] ^= halves[i][2] | (halves[i][3] << 8);
+      expandedKey[j * 3 + 2] ^= halves[i][4] | (halves[i][5] << 8);
+    }
   }
 }
 
