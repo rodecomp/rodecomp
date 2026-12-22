@@ -781,8 +781,8 @@ void CHealEffect::OnProcess() {
     particlePosition.x = this->position[0];
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
+    const int effectId = this->id;
     if (particle) {
-      const int effectId = this->id;
       UpdateSparkParticle(particle, effectId, particle->elapsedFrames, particle->columnIndex);
     }
     this->UpdateParticleVertices(particle);
