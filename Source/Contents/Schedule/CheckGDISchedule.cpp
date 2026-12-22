@@ -40,18 +40,9 @@ bool CCheckGDISchedule::IsTampered() {
   return true;
 }
 
-// OFFSET: 0x00BA81B0
-// FUNCTION: fn_19718
-void CCheckGDISchedule::Process(const std::uint64_t& now) {
-  this->CSchedule::Process(now);
-  if (!this->IsTampered()) {
-    return;
-  }
-
-  if (g_serviceType != ServiceKorea) {
-    return;
-  }
-
+// OFFSET: 0x00BA82D0
+// FUNCTION: fn_51159
+void CCheckGDISchedule::Punish() {
   const int roll = static_cast<int>((static_cast<double>(std::rand()) / 32767.0) * 5.0 + 1.0);
   if (roll != 2 && roll != 4 && roll != 5) {
     return;
@@ -67,4 +58,19 @@ void CCheckGDISchedule::Process(const std::uint64_t& now) {
 
   GetRagConnection().Close();
   g_modeMgr.Quit();
+}
+
+// OFFSET: 0x00BA81B0
+// FUNCTION: fn_19718
+void CCheckGDISchedule::Process(const std::uint64_t& now) {
+  this->CSchedule::Process(now);
+  if (!this->IsTampered()) {
+    return;
+  }
+
+  if (g_serviceType != ServiceKorea) {
+    return;
+  }
+
+  this->Punish();
 }
