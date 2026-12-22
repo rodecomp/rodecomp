@@ -254,23 +254,29 @@ int ProcessModuleApi::EnumerateModulesPsapi(DWORD processId, ProcessModuleCallba
 // OFFSET: 0x00AEAD30
 // FUNCTION: fn_51463
 int ProcessModuleApi::FindModuleToolhelp(DWORD processId, DWORD moduleId, MODULEENTRY32* output, DWORD size) {
+  BOOL result = FALSE;
+  BOOL found = FALSE;
+  HANDLE snapshot = nullptr;
   MODULEENTRY32 entry = {};
-  const HANDLE snapshot = reinterpret_cast<decltype(&CreateToolhelp32Snapshot)>(this->createSnapshot)(TH32CS_SNAPMODULE, processId);
+
+  snapshot = reinterpret_cast<decltype(&CreateToolhelp32Snapshot)>(this->createSnapshot)(TH32CS_SNAPMODULE, processId);
   if (snapshot == INVALID_HANDLE_VALUE) {
     GetLastError();
-    return 0;
+    return FALSE;
   }
 
   entry.dwSize = sizeof(entry);
-  BOOL found = reinterpret_cast<decltype(&Module32First)>(this->moduleFirst)(snapshot, &entry);
-  while (found && entry.th32ModuleID != moduleId) {
-    found = reinterpret_cast<decltype(&Module32Next)>(this->moduleNext)(snapshot, &entry);
-  }
-
-  int result = 0;
-  if (found) {
-    std::memcpy(output, &entry, size);
-    result = 1;
+  if (reinterpret_cast<decltype(&Module32First)>(this->moduleFirst)(snapshot, &entry)) {
+    do {
+      if (entry.th32ModuleID == moduleId) {
+        std::memcpy(output, &entry, size);
+        found = TRUE;
+        break;
+      }
+    } while (reinterpret_cast<decltype(&Module32Next)>(this->moduleNext)(snapshot, &entry));
+    result = found;
+  } else {
+    result = FALSE;
   }
 
   CloseHandle(snapshot);
