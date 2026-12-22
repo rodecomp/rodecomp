@@ -2192,262 +2192,341 @@ int SealGenerate(const SealContext* key, unsigned int in, unsigned int* out) {
   return 0;
 }
 
+#define SNEFRU_STEP(previous, current, next, sbox)                                                                                                             \
+  entry = sbox[current & 0xFF];                                                                                                                                \
+  previous ^= entry;                                                                                                                                           \
+  next ^= entry
+
+#define SNEFRU_ROTATE(block) block = (block >> rightShift) | (block << leftShift)
+
 // OFFSET: 0x00B0BEB0
 // FUNCTION: fn_51841
 void SnefruHash512(unsigned int* output, const unsigned int* input) {
-  unsigned int x[16];
-  unsigned int i;
-  unsigned int value;
-  const unsigned int* sbox;
-  const unsigned int* shift;
+  unsigned int entry;
+  unsigned int block0 = input[0];
+  unsigned int block1 = input[1];
+  unsigned int block2 = input[2];
+  unsigned int block3 = input[3];
+  unsigned int block4 = input[4];
+  unsigned int block5 = input[5];
+  unsigned int block6 = input[6];
+  unsigned int block7 = input[7];
+  unsigned int block8 = input[8];
+  unsigned int block9 = input[9];
+  unsigned int block10 = input[10];
+  unsigned int block11 = input[11];
+  unsigned int block12 = input[12];
+  unsigned int block13 = input[13];
+  unsigned int block14 = input[14];
+  unsigned int block15 = input[15];
 
-  for (i = 0; i < 16; ++i) {
-    x[i] = input[i];
-  }
+  for (int pass = 0; pass < 8; pass++) {
+    const unsigned int* sbox0 = g_snefruSboxes + 512 * pass;
+    const unsigned int* sbox1 = g_snefruSboxes + 512 * pass + 256;
 
-  for (sbox = g_snefruSboxes + 256; sbox <= g_snefruSboxes + 3840; sbox += 512) {
-    for (shift = g_snefruShifts; shift < g_snefruShifts + 4; ++shift) {
-      for (i = 0; i < 16; ++i) {
-        value = ((i >> 1) & 1) ? sbox[x[i] & 0xFF] : sbox[-256 + (x[i] & 0xFF)];
-        x[(i + 17) & 15] ^= value;
-        x[(i + 15) & 15] ^= value;
-      }
-      for (i = 0; i < 16; ++i) {
-        x[i] = _rotr(x[i], static_cast<int>(*shift));
-      }
+    for (int byteInWord = 0; byteInWord < 4; byteInWord++) {
+      SNEFRU_STEP(block15, block0, block1, sbox0);
+      SNEFRU_STEP(block0, block1, block2, sbox0);
+      SNEFRU_STEP(block1, block2, block3, sbox1);
+      SNEFRU_STEP(block2, block3, block4, sbox1);
+      SNEFRU_STEP(block3, block4, block5, sbox0);
+      SNEFRU_STEP(block4, block5, block6, sbox0);
+      SNEFRU_STEP(block5, block6, block7, sbox1);
+      SNEFRU_STEP(block6, block7, block8, sbox1);
+      SNEFRU_STEP(block7, block8, block9, sbox0);
+      SNEFRU_STEP(block8, block9, block10, sbox0);
+      SNEFRU_STEP(block9, block10, block11, sbox1);
+      SNEFRU_STEP(block10, block11, block12, sbox1);
+      SNEFRU_STEP(block11, block12, block13, sbox0);
+      SNEFRU_STEP(block12, block13, block14, sbox0);
+      SNEFRU_STEP(block13, block14, block15, sbox1);
+      SNEFRU_STEP(block14, block15, block0, sbox1);
+
+      int rightShift = g_snefruShifts[byteInWord];
+      int leftShift = 32 - rightShift;
+
+      SNEFRU_ROTATE(block0);
+      SNEFRU_ROTATE(block1);
+      SNEFRU_ROTATE(block2);
+      SNEFRU_ROTATE(block3);
+      SNEFRU_ROTATE(block4);
+      SNEFRU_ROTATE(block5);
+      SNEFRU_ROTATE(block6);
+      SNEFRU_ROTATE(block7);
+      SNEFRU_ROTATE(block8);
+      SNEFRU_ROTATE(block9);
+      SNEFRU_ROTATE(block10);
+      SNEFRU_ROTATE(block11);
+      SNEFRU_ROTATE(block12);
+      SNEFRU_ROTATE(block13);
+      SNEFRU_ROTATE(block14);
+      SNEFRU_ROTATE(block15);
     }
   }
 
-  output[0] = input[0] ^ x[15];
-  output[1] = input[1] ^ x[14];
-  output[2] = input[2] ^ x[13];
-  output[3] = input[3] ^ x[12];
+  output[0] = input[0] ^ block15;
+  output[1] = input[1] ^ block14;
+  output[2] = input[2] ^ block13;
+  output[3] = input[3] ^ block12;
 }
+
+#undef SNEFRU_STEP
+#undef SNEFRU_ROTATE
 
 // OFFSET: 0x00B0C1A0
 // FUNCTION: fn_51842
 void SnefruHash512Loop(unsigned int* output, const unsigned int* input) {
-  unsigned int x[16];
-  unsigned int i;
-  unsigned int value;
-  unsigned int sboxIndex;
-  const unsigned int* shift;
+  unsigned int block[16];
+  int i;
 
-  for (i = 0; i < 16; ++i) {
-    x[i] = input[i];
+  for (i = 0; i < 16; i++) {
+    block[i] = input[i];
   }
 
-  for (sboxIndex = 0; sboxIndex < 16; sboxIndex += 2) {
-    for (shift = g_snefruLoopShifts; shift < g_snefruLoopShifts + 4; ++shift) {
-      for (i = 0; i < 16; ++i) {
-        value = g_snefruSboxes[(((i >> 1) & 1) + sboxIndex) * 256 + (x[i] & 0xFF)];
-        x[(i + 17) & 15] ^= value;
-        x[(i + 15) & 15] ^= value;
+  for (int pass = 0; pass < 8; pass++) {
+    for (int byteInWord = 0; byteInWord < 4; byteInWord++) {
+      for (i = 0; i < 16; i++) {
+        int next = (i + 1) & 15;
+        int last = (i + 15) & 15;
+        unsigned int entry = g_snefruSboxes[(2 * pass + ((i / 2) & 1)) * 256 + (block[i] & 0xFF)];
+        block[next] ^= entry;
+        block[last] ^= entry;
       }
-      for (i = 0; i < 16; ++i) {
-        x[i] = _rotr(x[i], static_cast<int>(*shift));
+
+      int shift = g_snefruLoopShifts[byteInWord];
+      for (i = 0; i < 16; i++) {
+        block[i] = (block[i] >> shift) | (block[i] << (32 - shift));
       }
     }
   }
 
-  output[0] = input[0] ^ x[15];
-  output[1] = input[1] ^ x[14];
-  output[2] = input[2] ^ x[13];
-  output[3] = input[3] ^ x[12];
+  for (i = 0; i < 4; i++) {
+    output[i] = input[i] ^ block[15 - i];
+  }
 }
+
+#define SAFER_EXP(x) g_saferExpTable[(x) & 0xFF]
+#define SAFER_LOG(x) g_saferLogTable[(x) & 0xFF]
+#define SAFER_ROL(x, n) (static_cast<unsigned char>(static_cast<unsigned int>(x) << (n) | static_cast<unsigned int>((x) & 0xFF) >> (8 - (n))))
+#define SAFER_PHT(x, y)                                                                                                                                        \
+  do {                                                                                                                                                         \
+    (y) += (x);                                                                                                                                                \
+    (x) += (y);                                                                                                                                                \
+  } while (false)
+#define SAFER_IPHT(x, y)                                                                                                                                       \
+  do {                                                                                                                                                         \
+    (x) -= (y);                                                                                                                                                \
+    (y) -= (x);                                                                                                                                                \
+  } while (false)
 
 // OFFSET: 0x00B0C4E0
 // FUNCTION: fn_51839
-void SaferDecryptBlock(const unsigned char* input, const unsigned char* subKeys, unsigned char* output) {
-  unsigned char x[8];
-  unsigned char y[8];
-  unsigned char p0;
-  unsigned char p1;
-  unsigned char p2;
-  unsigned char p3;
-  unsigned char q0;
-  unsigned char q2;
-  unsigned char r1;
-  unsigned char s;
-  unsigned int rounds;
+void SaferDecryptBlock(const unsigned char* input, const unsigned char* key, unsigned char* output) {
+  unsigned char a, b, c, d, e, f, g, h, t;
   unsigned int round;
-  unsigned int i;
-  const unsigned char* key;
 
-  rounds = subKeys[0];
-  if (rounds > 13) {
-    rounds = 13;
+  a = input[0];
+  b = input[1];
+  c = input[2];
+  d = input[3];
+  e = input[4];
+  f = input[5];
+  g = input[6];
+  h = input[7];
+
+  if ((round = *key) > 13) {
+    round = 13;
   }
 
-  key = subKeys + rounds * 16;
-  x[0] = input[0] ^ key[1];
-  x[1] = static_cast<unsigned char>(input[1] - key[2]);
-  x[2] = static_cast<unsigned char>(input[2] - key[3]);
-  x[3] = input[3] ^ key[4];
-  x[4] = input[4] ^ key[5];
-  x[5] = static_cast<unsigned char>(input[5] - key[6]);
-  x[6] = static_cast<unsigned char>(input[6] - key[7]);
-  x[7] = input[7] ^ key[8];
+  key += 8 * (1 + 2 * round);
+  h ^= *key;
+  g -= *--key;
+  f -= *--key;
+  e ^= *--key;
+  d ^= *--key;
+  c -= *--key;
+  b -= *--key;
+  a ^= *--key;
 
-  for (round = 0; round < rounds; ++round) {
-    key -= 16;
-    r1 = static_cast<unsigned char>(x[4] - x[5]);
-    s = static_cast<unsigned char>(x[6] - x[7]);
-    p0 = static_cast<unsigned char>((x[2] - x[3]) - s);
-    q0 = static_cast<unsigned char>((x[0] - x[1]) - r1);
-    y[0] = static_cast<unsigned char>(q0 - p0);
-    p1 = static_cast<unsigned char>(s - p0);
-    y[2] = static_cast<unsigned char>(r1 - q0 - p1);
-    q2 = static_cast<unsigned char>((x[1] - (x[0] - x[1])) - (x[5] - r1));
-    p2 = static_cast<unsigned char>((x[3] - (x[2] - x[3])) - (x[7] - s));
-    p3 = static_cast<unsigned char>((x[7] - s) - p2);
-    y[4] = static_cast<unsigned char>(q2 - p2);
-    y[6] = static_cast<unsigned char>((x[5] - r1) - q2 - p3);
-    y[1] = static_cast<unsigned char>(p0 - y[0]);
-    y[3] = static_cast<unsigned char>(p1 - y[2]);
-    y[5] = static_cast<unsigned char>(p2 - y[4]);
-    y[7] = static_cast<unsigned char>(p3 - y[6]);
-    x[0] = g_saferLogTable[static_cast<unsigned char>(y[0] - key[9])] ^ key[1];
-    x[1] = static_cast<unsigned char>(g_saferExpTable[y[1] ^ key[10]] - key[2]);
-    x[2] = static_cast<unsigned char>(g_saferExpTable[y[2] ^ key[11]] - key[3]);
-    x[3] = g_saferLogTable[static_cast<unsigned char>(y[3] - key[12])] ^ key[4];
-    x[4] = g_saferLogTable[static_cast<unsigned char>(y[4] - key[13])] ^ key[5];
-    x[5] = static_cast<unsigned char>(g_saferExpTable[y[5] ^ key[14]] - key[6]);
-    x[6] = static_cast<unsigned char>(g_saferExpTable[y[6] ^ key[15]] - key[7]);
-    x[7] = g_saferLogTable[static_cast<unsigned char>(y[7] - key[16])] ^ key[8];
+  while (round--) {
+    t = e;
+    e = b;
+    b = c;
+    c = t;
+    t = f;
+    f = d;
+    d = g;
+    g = t;
+    SAFER_IPHT(a, e);
+    SAFER_IPHT(b, f);
+    SAFER_IPHT(c, g);
+    SAFER_IPHT(d, h);
+    SAFER_IPHT(a, c);
+    SAFER_IPHT(e, g);
+    SAFER_IPHT(b, d);
+    SAFER_IPHT(f, h);
+    SAFER_IPHT(a, b);
+    SAFER_IPHT(c, d);
+    SAFER_IPHT(e, f);
+    SAFER_IPHT(g, h);
+    h -= *--key;
+    g ^= *--key;
+    f ^= *--key;
+    e -= *--key;
+    d -= *--key;
+    c ^= *--key;
+    b ^= *--key;
+    a -= *--key;
+    h = SAFER_LOG(h) ^ *--key;
+    g = SAFER_EXP(g) - *--key;
+    f = SAFER_EXP(f) - *--key;
+    e = SAFER_LOG(e) ^ *--key;
+    d = SAFER_LOG(d) ^ *--key;
+    c = SAFER_EXP(c) - *--key;
+    b = SAFER_EXP(b) - *--key;
+    a = SAFER_LOG(a) ^ *--key;
   }
 
-  for (i = 0; i < 8; ++i) {
-    output[i] = x[i];
-  }
+  output[0] = a & 0xFF;
+  output[1] = b & 0xFF;
+  output[2] = c & 0xFF;
+  output[3] = d & 0xFF;
+  output[4] = e & 0xFF;
+  output[5] = f & 0xFF;
+  output[6] = g & 0xFF;
+  output[7] = h & 0xFF;
 }
 
 // OFFSET: 0x00B0C6A0
 // FUNCTION: fn_51838
-void SaferEncryptBlock(const unsigned char* input, const unsigned char* subKeys, unsigned char* output) {
-  unsigned char x[8];
-  unsigned char y[8];
-  unsigned char p0;
-  unsigned char p1;
-  unsigned char p2;
-  unsigned char p3;
-  unsigned char q0;
-  unsigned char q2;
-  unsigned char r1;
-  unsigned char r3;
-  unsigned char s;
-  unsigned int rounds;
+void SaferEncryptBlock(const unsigned char* input, const unsigned char* key, unsigned char* output) {
+  unsigned char a, b, c, d, e, f, g, h, t;
   unsigned int round;
-  unsigned int i;
-  const unsigned char* key;
 
-  rounds = subKeys[0];
-  if (rounds > 13) {
-    rounds = 13;
+  a = input[0];
+  b = input[1];
+  c = input[2];
+  d = input[3];
+  e = input[4];
+  f = input[5];
+  g = input[6];
+  h = input[7];
+
+  if ((round = *key) > 13) {
+    round = 13;
   }
 
-  key = subKeys;
-  for (i = 0; i < 8; ++i) {
-    x[i] = input[i];
+  while (round-- > 0) {
+    a ^= *++key;
+    b += *++key;
+    c += *++key;
+    d ^= *++key;
+    e ^= *++key;
+    f += *++key;
+    g += *++key;
+    h ^= *++key;
+    a = SAFER_EXP(a) + *++key;
+    b = SAFER_LOG(b) ^ *++key;
+    c = SAFER_LOG(c) ^ *++key;
+    d = SAFER_EXP(d) + *++key;
+    e = SAFER_EXP(e) + *++key;
+    f = SAFER_LOG(f) ^ *++key;
+    g = SAFER_LOG(g) ^ *++key;
+    h = SAFER_EXP(h) + *++key;
+    SAFER_PHT(a, b);
+    SAFER_PHT(c, d);
+    SAFER_PHT(e, f);
+    SAFER_PHT(g, h);
+    SAFER_PHT(a, c);
+    SAFER_PHT(e, g);
+    SAFER_PHT(b, d);
+    SAFER_PHT(f, h);
+    SAFER_PHT(a, e);
+    SAFER_PHT(b, f);
+    SAFER_PHT(c, g);
+    SAFER_PHT(d, h);
+    t = b;
+    b = e;
+    e = c;
+    c = t;
+    t = d;
+    d = f;
+    f = g;
+    g = t;
   }
 
-  for (round = 0; round < rounds; ++round) {
-    y[0] = static_cast<unsigned char>(g_saferExpTable[x[0] ^ key[1]] + key[9]);
-    y[1] = g_saferLogTable[static_cast<unsigned char>(x[1] + key[2])] ^ key[10];
-    y[2] = g_saferLogTable[static_cast<unsigned char>(x[2] + key[3])] ^ key[11];
-    y[3] = static_cast<unsigned char>(g_saferExpTable[x[3] ^ key[4]] + key[12]);
-    y[4] = static_cast<unsigned char>(g_saferExpTable[x[4] ^ key[5]] + key[13]);
-    y[5] = g_saferLogTable[static_cast<unsigned char>(x[5] + key[6])] ^ key[14];
-    y[6] = g_saferLogTable[static_cast<unsigned char>(x[6] + key[7])] ^ key[15];
-    y[7] = static_cast<unsigned char>(g_saferExpTable[x[7] ^ key[8]] + key[16]);
-    p0 = static_cast<unsigned char>(y[0] + y[1]);
-    q0 = static_cast<unsigned char>(y[0] + p0);
-    p1 = static_cast<unsigned char>(y[2] + y[3]);
-    p2 = static_cast<unsigned char>(y[4] + y[5]);
-    q2 = static_cast<unsigned char>(y[4] + p2);
-    p3 = static_cast<unsigned char>(y[6] + y[7]);
-    r1 = static_cast<unsigned char>(y[2] + p1 + q0);
-    q0 = static_cast<unsigned char>(q0 + r1);
-    p1 = static_cast<unsigned char>(p1 + p0);
-    r3 = static_cast<unsigned char>(y[6] + p3 + q2);
-    s = static_cast<unsigned char>(p3 + p2);
-    q2 = static_cast<unsigned char>(q2 + r3 + q0);
-    r3 = static_cast<unsigned char>(r3 + r1);
-    p2 = static_cast<unsigned char>(p2 + s + p0 + p1);
-    s = static_cast<unsigned char>(s + p1);
-    x[0] = static_cast<unsigned char>(q0 + q2);
-    x[1] = q2;
-    x[2] = static_cast<unsigned char>(p2 + p0 + p1);
-    x[3] = p2;
-    x[4] = static_cast<unsigned char>(r3 + r1);
-    x[5] = r3;
-    x[6] = static_cast<unsigned char>(s + p1);
-    x[7] = s;
-    key += 16;
-  }
+  a ^= *++key;
+  b += *++key;
+  c += *++key;
+  d ^= *++key;
+  e ^= *++key;
+  f += *++key;
+  g += *++key;
+  h ^= *++key;
 
-  output[0] = x[0] ^ key[1];
-  output[1] = static_cast<unsigned char>(x[1] + key[2]);
-  output[2] = static_cast<unsigned char>(x[2] + key[3]);
-  output[3] = x[3] ^ key[4];
-  output[4] = x[4] ^ key[5];
-  output[5] = static_cast<unsigned char>(x[5] + key[6]);
-  output[6] = static_cast<unsigned char>(x[6] + key[7]);
-  output[7] = x[7] ^ key[8];
+  output[0] = a & 0xFF;
+  output[1] = b & 0xFF;
+  output[2] = c & 0xFF;
+  output[3] = d & 0xFF;
+  output[4] = e & 0xFF;
+  output[5] = f & 0xFF;
+  output[6] = g & 0xFF;
+  output[7] = h & 0xFF;
 }
 
 // OFFSET: 0x00B0C850
 // FUNCTION: fn_51835
-void SaferExpandKey(const unsigned char* key1, const unsigned char* key2, unsigned int keyLength, int mode, unsigned char* output) {
-  unsigned char a[9];
-  unsigned char b[9];
-  unsigned int rounds;
-  unsigned int round;
+void SaferExpandKey(const unsigned char* userKey1, const unsigned char* userKey2, unsigned int rounds, int strengthened, unsigned char* key) {
   unsigned int i;
-  unsigned int index;
-  const unsigned char* constants;
-  unsigned char* subKey;
+  unsigned int j;
+  unsigned char ka[9];
+  unsigned char kb[9];
 
-  rounds = 13;
-  if (keyLength < 14) {
-    rounds = keyLength;
+  if (rounds > 13) {
+    rounds = 13;
   }
 
-  output[0] = static_cast<unsigned char>(rounds);
-  a[8] = 0;
-  b[8] = 0;
-  for (i = 0; i < 8; ++i) {
-    a[i] = static_cast<unsigned char>(key1[i] >> 3 | key1[i] << 5);
-    b[i] = key2[i];
-    output[i + 1] = key2[i];
-    a[8] ^= a[i];
-    b[8] ^= b[i];
+  *key++ = static_cast<unsigned char>(rounds);
+  ka[8] = 0;
+  kb[8] = 0;
+  for (j = 0; j < 8; j++) {
+    ka[8] ^= ka[j] = SAFER_ROL(userKey1[j], 5);
+    kb[8] ^= kb[j] = *key++ = userKey2[j];
   }
 
-  constants = g_saferExpTable + 19;
-  subKey = output + 9;
-  index = 3;
-  for (round = 0; round < rounds; ++round) {
-    for (i = 0; i < 9; ++i) {
-      a[i] = static_cast<unsigned char>(a[i] >> 2 | a[i] << 6);
-      b[i] = static_cast<unsigned char>(b[i] >> 2 | b[i] << 6);
+  for (i = 1; i <= rounds; i++) {
+    for (j = 0; j < 9; j++) {
+      ka[j] = SAFER_ROL(ka[j], 6);
+      kb[j] = SAFER_ROL(kb[j], 6);
     }
-    if (mode == 0) {
-      for (i = 0; i < 8; ++i) {
-        subKey[i] = static_cast<unsigned char>(a[i] + g_saferExpTable[constants[i]]);
-        subKey[i + 8] = static_cast<unsigned char>(b[i] + g_saferExpTable[constants[i + 9]]);
-      }
-    } else {
-      for (i = 0; i < 8; ++i) {
-        subKey[i] = static_cast<unsigned char>(a[(index - 2 + i) % 9] + g_saferExpTable[constants[i]]);
-        subKey[i + 8] = static_cast<unsigned char>(b[(index - 1 + i) % 9] + g_saferExpTable[constants[i + 9]]);
+
+    for (j = 0; j < 8; j++) {
+      if (strengthened) {
+        *key++ = (ka[(j + 2 * i - 1) % 9] + g_saferExpTable[g_saferExpTable[18 * i + j + 1]]) & 0xFF;
+      } else {
+        *key++ = (ka[j] + g_saferExpTable[g_saferExpTable[18 * i + j + 1]]) & 0xFF;
       }
     }
-    constants += 18;
-    index += 2;
-    subKey += 16;
+
+    for (j = 0; j < 8; j++) {
+      if (strengthened) {
+        *key++ = (kb[(j + 2 * i) % 9] + g_saferExpTable[g_saferExpTable[18 * i + j + 10]]) & 0xFF;
+      } else {
+        *key++ = (kb[j] + g_saferExpTable[g_saferExpTable[18 * i + j + 10]]) & 0xFF;
+      }
+    }
+  }
+
+  for (j = 0; j < 9; j++) {
+    ka[j] = kb[j] = 0;
   }
 }
+
+#undef SAFER_EXP
+#undef SAFER_LOG
+#undef SAFER_ROL
+#undef SAFER_PHT
+#undef SAFER_IPHT
 
 // OFFSET: 0x00B0CD50
 // FUNCTION: fn_51834
