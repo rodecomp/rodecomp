@@ -434,3 +434,7 @@ UIAccountLimitedToolWnd::UIAccountLimitedToolWnd()
   SecureZeroMemory(this->m_edits, sizeof(this->m_edits));
   SecureZeroMemory(this->m_buttons, sizeof(this->m_buttons));
 }
+// OFFSET: 0x009475D0
+// FUNCTION: fn_51241
+UIAccountLimitedToolWnd::~UIAccountLimitedToolWnd() = default;
+
