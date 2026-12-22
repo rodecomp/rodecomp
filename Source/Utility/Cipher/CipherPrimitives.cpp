@@ -2541,3 +2541,87 @@ void SaferBuildTables() {
     x = x * 45 % 257;
   }
 }
+
+// OFFSET: 0x00B13B60
+// FUNCTION: fn_51913
+void SealRefillBuffer(SealContext* context) {
+  SealGenerate(context, context->counter, context->keystream);
+  context->counter++;
+  context->position = 0;
+}
+
+// OFFSET: 0x00B13770
+// FUNCTION: fn_51915
+void SealEncrypt(SealContext* context, unsigned int* data, int count) {
+  int i;
+
+  for (i = 0; i < count; i++) {
+    if (context->position >= 1024) {
+      SealRefillBuffer(context);
+    }
+    data[i] ^= context->keystream[context->position];
+    context->position++;
+  }
+}
+
+// OFFSET: 0x00B136F0
+// FUNCTION: fn_51918
+void SealDecrypt(SealContext* context, unsigned int* data, int count) {
+  SealEncrypt(context, data, count);
+}
+
+// OFFSET: 0x00B137F0
+// FUNCTION: fn_51921
+int SealInit(SealContext* context, const unsigned char* key) {
+  int i;
+  unsigned int digest[5];
+
+  for (i = 0; i < 510; i += 5) {
+    ShaTransform(key, i / 5, &context->t[i]);
+  }
+  ShaTransform(key, 510 / 5, digest);
+  for (i = 510; i < 512; i++) {
+    context->t[i] = digest[i - 510];
+  }
+
+  ShaTransform(key, (-1 + 0x1000) / 5, digest);
+  for (i = 0; i < 4; i++) {
+    context->s[i] = digest[i + 1];
+  }
+  for (i = 4; i < 254; i += 5) {
+    ShaTransform(key, (i + 0x1000) / 5, &context->s[i]);
+  }
+  ShaTransform(key, (254 + 0x1000) / 5, digest);
+  for (i = 254; i < 256; i++) {
+    context->s[i] = digest[i - 254];
+  }
+
+  ShaTransform(key, (-2 + 0x2000) / 5, digest);
+  for (i = 0; i < 3; i++) {
+    context->r[i] = digest[i + 2];
+  }
+  for (i = 3; i < 13; i += 5) {
+    ShaTransform(key, (i + 0x2000) / 5, &context->r[i]);
+  }
+  ShaTransform(key, (13 + 0x2000) / 5, digest);
+  for (i = 13; i < 16; i++) {
+    context->r[i] = digest[i - 13];
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00B139A0
+// FUNCTION: fn_51923
+void SealSetKey(SealContext* context, const unsigned char* key) {
+  SealInit(context, key);
+  context->counter = 0;
+  context->position = 1024;
+}
+
+// OFFSET: 0x00B13B90
+// FUNCTION: fn_51926
+void SealResynchronize(SealContext* context, unsigned int counter) {
+  context->counter = counter;
+  context->position = 1024;
+}
