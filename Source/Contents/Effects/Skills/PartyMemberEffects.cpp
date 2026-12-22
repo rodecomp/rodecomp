@@ -2,6 +2,8 @@
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectActor.h"
+#include "Contents/Effects/Core/EffectPrimId.h"
+#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Skills/PartyMemberEffects.h"
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
 #include "Client/Application/LaunchInfo.h"
@@ -13,23 +15,26 @@
 #include "Contents/Actors/Pc.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
+#include "Render/Primitives/RenderQueues.h"
+#include "Render/Textures/TextureCache.h"
 #include "Script/LuaScript.h"
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cstring>
 
+struct CRollingCutterRagEffect : CRagEffect {
+  __declspec(noinline) CRollingCutterRagEffect();
+  ~CRollingCutterRagEffect() override;
+
+  bool OnProcess() override;
+  int GetDuration() override;
+  void LaunchRings(std::int16_t alpha, const char* textureName);
+
+  /* 11CA8 */ int duration;
+  /* 11CAC */ int elapsed;
+};
+
 namespace {
-  struct CRollingCutterRagEffect : CRagEffect {
-    __declspec(noinline) CRollingCutterRagEffect();
-    ~CRollingCutterRagEffect() override;
-
-    bool OnProcess() override;
-    int GetDuration() override;
-
-    /* 11CA8 */ int duration;
-    /* 11CAC */ int elapsed;
-  };
-
   // INLINED
   void RecordLaunch(int effectId) {
     std::uint32_t recent[32];
@@ -59,6 +64,73 @@ int CRollingCutterRagEffect::GetDuration() {
 // FUNCTION: fn_04339
 std::uint32_t CRagEffect::GetStateFlags() {
   return 0;
+}
+
+// OFFSET: 0x00612080
+// FUNCTION: fn_51843
+void CRollingCutterRagEffect::LaunchRings(std::int16_t alpha, const char* textureName) {
+  this->lastPrim = this->LaunchEffectPrim(PP_GI_1, vector3d{0.0f, 0.0f, 0.0f});
+  this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+  this->lastPrim->state.duration = this->duration;
+  this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+  this->lastPrim->state.textures[0] = g_texMgr.Load(textureName, 0, false, true, false);
+  this->lastPrim->state.size = 4.0f;
+
+  this->lastPrim->state.slots[0].life = 1;
+  this->lastPrim->state.slots[0].process = 0;
+  this->lastPrim->state.slots[0].fullDisplayAngle = 360;
+  this->lastPrim->state.slots[0].maxHeight = 20.0f;
+  this->lastPrim->state.slots[0].rotStart = 180;
+  this->lastPrim->state.slots[0].alphaB = alpha + 135;
+  this->lastPrim->state.slots[0].distance = 4.1f;
+  this->lastPrim->state.slots[0].riseAngle = 80;
+  this->lastPrim->state.slots[0].alphaT = 5;
+  this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
+
+  this->lastPrim->state.slots[1].life = 1;
+  this->lastPrim->state.slots[1].process = 0;
+  this->lastPrim->state.slots[1].fullDisplayAngle = 360;
+  this->lastPrim->state.slots[1].maxHeight = 19.0f;
+  this->lastPrim->state.slots[1].rotStart = 270;
+  this->lastPrim->state.slots[1].alphaB = alpha + 90;
+  this->lastPrim->state.slots[1].distance = 4.1f;
+  this->lastPrim->state.slots[1].riseAngle = 80;
+  this->lastPrim->state.slots[1].alphaT = 5;
+  this->lastPrim->state.slots[1].vecBNow.y = 0.0f;
+
+  this->lastPrim->state.slots[2].life = 1;
+  this->lastPrim->state.slots[2].process = 0;
+  this->lastPrim->state.slots[2].fullDisplayAngle = 360;
+  this->lastPrim->state.slots[2].maxHeight = 18.0f;
+  this->lastPrim->state.slots[2].rotStart = 0;
+  this->lastPrim->state.slots[2].alphaB = alpha + 45;
+  this->lastPrim->state.slots[2].distance = 4.1f;
+  this->lastPrim->state.slots[2].riseAngle = 80;
+  this->lastPrim->state.slots[2].alphaT = 5;
+  this->lastPrim->state.slots[2].vecBNow.y = 0.0f;
+
+  this->lastPrim->state.slots[3].life = 1;
+  this->lastPrim->state.slots[3].process = 0;
+  this->lastPrim->state.slots[3].fullDisplayAngle = 360;
+  this->lastPrim->state.slots[3].maxHeight = 17.0f;
+  this->lastPrim->state.slots[3].rotStart = 90;
+  this->lastPrim->state.slots[3].alphaB = alpha;
+  this->lastPrim->state.slots[3].distance = 4.1f;
+  this->lastPrim->state.slots[3].riseAngle = 80;
+  this->lastPrim->state.slots[3].alphaT = 5;
+  this->lastPrim->state.slots[3].vecBNow.y = 0.0f;
+
+  for (int slot = 0; slot < 4; ++slot) {
+    for (int height = 0; height < 21; ++height) {
+      this->lastPrim->state.slots[slot].height[height] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[height] = 0;
+    }
+
+    if (this->duration <= 60) {
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].process = -5 * slot;
+    }
+  }
 }
 
 // OFFSET: 0x00612500
