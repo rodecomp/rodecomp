@@ -29,6 +29,7 @@ public:
   /* 00F0 */ std::vector<CParticle*> sprites;
 
 private:
+  bool IsBaseEffect() const;
   void AddSparkles();
   void UpdateRingVertices(CParticle* particle);
   void UpdateRing(CParticle* particle);

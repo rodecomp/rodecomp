@@ -236,6 +236,12 @@ bool CLevel99Effect::IsAlive() {
   return this->ActorExists();
 }
 
+// OFFSET: 0x00B6ABC0
+// FUNCTION: fn_52186
+bool CLevel99Effect::IsBaseEffect() const {
+  return this->id == EF_LEVEL99;
+}
+
 // OFFSET: 0x00B6ABD0
 // FUNCTION: fn_46124
 __forceinline void CLevel99Effect::UpdateRing(CParticle* particle) {
