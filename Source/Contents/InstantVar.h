@@ -7,7 +7,10 @@
 class CInstantVar {
 public:
   CInstantVar() = default;
-  virtual ~CInstantVar();
+  // OFFSET: 0x00CA8EE0
+  // FUNCTION: fn_20997
+  virtual ~CInstantVar() {
+  }
   void Set(int key, std::int64_t value);
   std::int64_t Get(int key) const;
   void Clear();
