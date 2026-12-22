@@ -5,8 +5,14 @@
 #include <vector>
 
 struct ModelVectorKey {
+  // INLINED
+  ModelVectorKey() {}
+
   /* 0000 */ int frame;
-  /* 0004 */ float value[4];
+  /* 0004 */ float x;
+  /* 0008 */ float y;
+  /* 000C */ float z;
+  /* 0010 */ float w;
 };
 
 static_assert(sizeof(ModelVectorKey) == 20);
@@ -53,6 +59,7 @@ constexpr void std::vector<ModelQuaternionKey,std::allocator<ModelQuaternionKey>
 
 struct ModelPositionKeysV2 : std::vector<ModelVectorKey> {
   ModelPositionKeysV2& operator=(const ModelPositionKeysV2& other);
+  void Add(int frame, float x, float y, float z);
 };
 
 struct ModelQuaternionKeys : std::vector<ModelQuaternionKey> {
@@ -78,6 +85,17 @@ void LegacyPositionTrack::Add(int frame, float x, float y, float z) {
   key.y = y;
   key.z = z;
   this->push_back(key);
+}
+
+// OFFSET: 0x0053FF80
+// FUNCTION: fn_52111
+void ModelPositionKeysV2::Add(int frame, float x, float y, float z) {
+  ModelVectorKey key;
+  key.frame = frame;
+  key.x = x;
+  key.y = y;
+  key.z = z;
+  this->push_back(std::move(key));
 }
 
 // OFFSET: 0x0053FFE0
@@ -123,6 +141,12 @@ void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, 
   key.z = sine * z;
   key.w = ClientCos(angle);
   this->push_back(key);
+}
+
+// OFFSET: 0x005402A0
+// FUNCTION: fn_52112
+void ModelKeyList3::Add(ModelRotationKey& key) {
+  this->emplace_back(key);
 }
 
 // OFFSET: 0x005402D0

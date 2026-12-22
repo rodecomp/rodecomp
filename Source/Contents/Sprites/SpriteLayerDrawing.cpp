@@ -713,6 +713,14 @@ void SpriteLayerRenderer::PrepareLayers() {
   this->LoadLayers();
 }
 
+// OFFSET: 0x00641550
+// FUNCTION: fn_52109
+bool SpriteLayerRenderer::ShouldDrawCell(
+  int layer, const SpriteFrameCell* cell, int cellIndex, SpriteLayerResources resources, const ActionFrame* frame, int animation, int frameIndex
+) const {
+  return cell->image != -1;
+}
+
 // OFFSET: 0x00641570
 // FUNCTION: fn_45590
 bool SpriteLayerRenderer::ShouldDrawLayer(int layer) const {

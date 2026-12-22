@@ -64,25 +64,7 @@ bool ForbiddenWords::Load(const char* name) {
   const bool loaded = g_forbiddenWordsObject.LoadTokens(tokens, name, COMMON_OBJECT_TOKENS_HASH_OR_LINE);
 
   for (std::vector<char*>::iterator it = tokens.begin(); it != tokens.end(); ++it) {
-    char* token = *it;
-    char* cursor = token;
-
-    while (*cursor == ' ' || *cursor == '\t') {
-      ++cursor;
-    }
-
-    char* first = cursor;
-
-    if (*cursor != '\0') {
-      while (*++cursor != '\0') {
-      }
-    }
-
-    *cursor = '\0';
-
-    if (*first != '\0') {
-      this->words.emplace_back(Lowercase(token));
-    }
+    this->Add(*it);
   }
 
   return loaded;
@@ -98,6 +80,29 @@ static const std::string g_forbiddenWordOpenTag = "<iteml>";
 // FUNCTION: fn_49102
 // GLOBAL: gl_24645
 static const std::string g_forbiddenWordCloseTag = "</iteml>";
+
+// OFFSET: 0x00AE6CB0
+// FUNCTION: fn_52106
+void ForbiddenWords::Add(char* token) {
+  char* cursor = token;
+
+  while (*cursor == ' ' || *cursor == '\t') {
+    ++cursor;
+  }
+
+  char* first = cursor;
+
+  if (*cursor != '\0') {
+    while (*++cursor != '\0') {
+    }
+  }
+
+  *cursor = '\0';
+
+  if (*first != '\0') {
+    this->words.emplace_back(Lowercase(token));
+  }
+}
 
 // OFFSET: 0x00AE6D40
 // FUNCTION: fn_18063

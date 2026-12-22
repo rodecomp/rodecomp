@@ -181,6 +181,7 @@ public:
   RenewQuestOngoingInfo* FindOngoingQuest(unsigned int id);
   const RenewQuestRecommendedInfo& GetRecommendedQuest(unsigned int id);
   RenewQuestRecommendedInfo* FindRecommendedQuest(unsigned int id);
+  RenewQuestInfo* FindQuest(bool ongoing, unsigned int id);
   void WriteOngoingQuests(char* buffer);
   int GetOngoingQuestsSize();
   void AddNewQuest(unsigned int id);

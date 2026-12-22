@@ -398,6 +398,16 @@ RenewQuestOngoingInfo* CRenewQuestMgr::FindOngoingQuest(unsigned int id) {
   return nullptr;
 }
 
+// OFFSET: 0x00679A50
+// FUNCTION: fn_52103
+RenewQuestInfo* CRenewQuestMgr::FindQuest(bool ongoing, unsigned int id) {
+  if (!ongoing) {
+    return this->FindRecommendedQuest(id);
+  }
+
+  return this->FindOngoingQuest(id);
+}
+
 // OFFSET: 0x00679AF0
 // FUNCTION: fn_05445
 const RenewQuestRecommendedInfo& CRenewQuestMgr::GetRecommendedQuest(unsigned int id) {

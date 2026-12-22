@@ -76,6 +76,9 @@ public:
   );
   void LoadLayers();
   void PrepareLayers();
+  bool ShouldDrawCell(
+    int layer, const SpriteFrameCell* cell, int cellIndex, SpriteLayerResources resources, const ActionFrame* frame, int animation, int frameIndex
+  ) const;
   bool ShouldDrawLayer(int layer) const;
   std::pair<bool, const ActionFrame*> FindSyncedFrame(int layer, CActRes* action) const;
   int GetLayerBlend(int layer, std::uint32_t color) const;

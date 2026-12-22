@@ -52,6 +52,12 @@ bool CTimeScheduler::Create() {
   return true;
 }
 
+// OFFSET: 0x00BA92D0
+// FUNCTION: fn_52104
+void CTimeScheduler::Clear() {
+  this->RemoveAllSchedules();
+}
+
 // OFFSET: 0x00BA9340
 // FUNCTION: fn_19735
 void CTimeScheduler::Destroy() {

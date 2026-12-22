@@ -123,6 +123,7 @@ struct ModelKeyList2 : std::vector<ModelRotationKey> {
 };
 
 struct ModelKeyList3 : std::vector<ModelRotationKey> {
+  void Add(ModelRotationKey& key);
   void Read(CFile& file);
   void Write(CFile& file);
 };
