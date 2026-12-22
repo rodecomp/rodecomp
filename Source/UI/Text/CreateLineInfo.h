@@ -132,6 +132,9 @@ public:
   int ParseColorCode(int index);
   int ParseTag(int index);
   void ArrangeLines();
+  void AlignCenter(std::vector<UIWindow*>& line, int lineHeight, int y);
+  void AlignLeft(std::vector<UIWindow*>& line, int lineHeight, int y);
+  void AlignRight(std::vector<UIWindow*>& line, int lineHeight, int y);
   void BuildWindows();
   void Rebuild(int unused);
   __declspec(noinline) int LayoutEmotion(int x, const std::string& text);

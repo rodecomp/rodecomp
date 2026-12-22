@@ -1782,6 +1782,49 @@ void CCreateLineInfo::ArrangeLines() {
   this->m_height = y - this->m_lineSpacing;
 }
 
+// OFFSET: 0x0083DB40
+// FUNCTION: fn_52141
+void CCreateLineInfo::AlignCenter(std::vector<UIWindow*>& line, int lineHeight, int y) {
+  int totalWidth = 0;
+  for (auto it = line.begin(); it != line.end(); ++it) {
+    totalWidth += (*it)->geometry.width;
+  }
+  int x = static_cast<unsigned>(this->m_width - totalWidth) / 2;
+  for (auto it = line.begin(); it != line.end(); ++it) {
+    UIWindow* window = *it;
+    if (window) {
+      window->Move(x, lineHeight - window->geometry.height + y);
+      x += window->geometry.width;
+    }
+  }
+}
+
+// OFFSET: 0x0083DBA0
+// FUNCTION: fn_52142
+void CCreateLineInfo::AlignLeft(std::vector<UIWindow*>& line, int lineHeight, int y) {
+  int x = 0;
+  for (auto it = line.begin(); it != line.end(); ++it) {
+    UIWindow* window = *it;
+    if (window) {
+      window->Move(x, lineHeight - window->geometry.height + y);
+      x += window->geometry.width;
+    }
+  }
+}
+
+// OFFSET: 0x0083DBF0
+// FUNCTION: fn_52143
+void CCreateLineInfo::AlignRight(std::vector<UIWindow*>& line, int lineHeight, int y) {
+  int x = this->m_width;
+  for (auto it = line.rbegin(); it != line.rend(); ++it) {
+    UIWindow* window = *it;
+    if (window) {
+      x -= window->geometry.width;
+      window->Move(x, lineHeight - window->geometry.height + y);
+    }
+  }
+}
+
 // OFFSET: 0x0083D360
 // FUNCTION: fn_10497
 std::tuple<bool, std::string, std::string> CCreateLineInfo::SplitLinkInfo(std::string text, int type) {
