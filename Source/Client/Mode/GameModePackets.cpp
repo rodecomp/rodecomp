@@ -2356,7 +2356,7 @@ __declspec(noinline) void CGameMode::ReceiveActorInt64Pair(const unsigned char* 
 // FUNCTION: fn_21670
 __declspec(noinline) void CGameMode::ReceiveItem1740EquipList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
-  const int count = (p->length - 4) / sizeof(StoreEquipRecord);
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(StoreEquipRecord);
   const StoreEquipRecord* records = reinterpret_cast<const StoreEquipRecord*>(p + 1);
   PickupItemOptions options = {0};
   for (int i = 0; i < count; ++i) {
@@ -2377,7 +2377,7 @@ __declspec(noinline) void CGameMode::ReceiveItem1740EquipList(const unsigned cha
 // FUNCTION: fn_21671
 void CGameMode::ReceiveItem1740EquipListOptions(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
-  const int count = (p->length - 4) / sizeof(StoreEquipOptionRecord);
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(StoreEquipOptionRecord);
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
     const StoreEquipOptionRecord* record = &records[i];
@@ -4579,7 +4579,7 @@ void CGameMode::ReceiveActorSkillMessage(const unsigned char* packet) {
 // FUNCTION: fn_21672
 __declspec(noinline) void CGameMode::ReceiveItem1740List(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
-  const int count = static_cast<int>(static_cast<unsigned int>(p->length - 4) / sizeof(StoreNormalRecord));
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(StoreNormalRecord);
   const auto* records = reinterpret_cast<const StoreNormalRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreNormalRecord* record = &records[index];
@@ -4704,7 +4704,7 @@ void CGameMode::ReceiveOpenedVendingItemList(const unsigned char* packet) {
 
   g_session.ClearMerchantPurchaseItems();
 
-  const int count = (p->length - 8) / sizeof(Item1758StoreRecord);
+  const int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_MYITEMLIST)) / sizeof(Item1758StoreRecord);
   if (count == 0) {
     this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
     g_windowMgr.CloseWindow(WID_MERCHANTITEMSHOPWND);
@@ -4757,7 +4757,7 @@ void CGameMode::ReceiveItem1748List(const unsigned char* packet) {
   g_session.ClearMerchantHopeToSellItems();
 
   const Item1748Record* records = reinterpret_cast<const Item1748Record*>(p + 1);
-  const int count = (p->length - 0x0C) / sizeof(Item1748Record);
+  const int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC)) / sizeof(Item1748Record);
   for (int i = 0; i < count; ++i) {
     const Item1748Record record = records[i];
     ITEM_INFO item;
@@ -4854,7 +4854,7 @@ void CGameMode::ReceiveItem1718List(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   g_session.ClearTradeItems();
 
-  const std::int64_t count = (static_cast<std::int64_t>(p->length) - 4) / 19;
+  const std::int64_t count = (static_cast<std::int64_t>(p->length) - sizeof(PacketLengthHeader)) / sizeof(Item1718Record);
   const Item1718Record* record = reinterpret_cast<const Item1718Record*>(p + 1);
 
   for (std::int64_t index = 0; index < count; ++index) {
@@ -7740,7 +7740,7 @@ __declspec(noinline) void CGameMode::ReceiveObjectsDisappear(int count, const st
 // FUNCTION: fn_22171
 __declspec(noinline) void CGameMode::ReceiveWindow107List(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
-  const std::int64_t count = (p->length - 4) / sizeof(UIItemRepairEntry);
+  const std::int64_t count = (p->length - sizeof(PacketLengthHeader)) / sizeof(UIItemRepairEntry);
   if (count == 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
     return;
@@ -13368,7 +13368,7 @@ void CGameMode::ReceiveEquipItemList38(const unsigned char* packet) {
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
   g_session.ResetCostumeItems();
-  const int count = static_cast<unsigned int>(p->length - 4) / 0x26;
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(Item1740EquipRecord);
   const auto* records = reinterpret_cast<const Item1740EquipRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
     const Item1740EquipRecord* record = &records[i];
@@ -13805,7 +13805,7 @@ static_assert(sizeof(Item1758StoreRecord2) == 0x3A);
 // FUNCTION: fn_22161
 void CGameMode::ReceiveItem1748List2(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC*>(packet);
-  const std::int64_t count = (p->length - 0x0C) / sizeof(Item1748Record2);
+  const std::int64_t count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC)) / sizeof(Item1748Record2);
   std::vector<ITEM_INFO> items;
   items.reserve(static_cast<std::size_t>(count));
   for (std::int64_t i = 0; i < count; ++i) {
@@ -13945,7 +13945,7 @@ void CGameMode::ReceiveBroadcast(const unsigned char* packet) {
 // FUNCTION: fn_22162
 void CGameMode::ReceiveItem1758StoreList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_MYITEMLIST*>(packet);
-  const unsigned int count = static_cast<unsigned int>(p->length - 8) / sizeof(Item1758StoreRecord2);
+  const unsigned int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_MYITEMLIST)) / sizeof(Item1758StoreRecord2);
   std::vector<ITEM_INFO> items;
   items.reserve(count);
   for (std::int64_t i = 0; i < count; ++i) {
