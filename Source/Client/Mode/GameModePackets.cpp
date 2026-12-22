@@ -1136,42 +1136,52 @@ __declspec(noinline) void CGameMode::ReceiveFormatStringMessage(const unsigned c
 void CGameMode::IgnorePacket(const unsigned char*) {
 }
 
-namespace {
-  // INLINED
-  template <class T> T ReadAdditionalSkill(const unsigned char* bytes) {
-    T value;
-    std::memcpy(&value, bytes, sizeof(value));
-    return value;
-  }
-}
+#pragma pack(push, 1)
+struct SkillListRecord {
+  /* 0000 */ std::uint16_t id;
+  /* 0002 */ int type;
+  /* 0006 */ std::int16_t level;
+  /* 0008 */ std::int16_t spCost;
+  /* 000A */ std::int16_t range;
+  /* 000C */ char name[24];
+  /* 0024 */ unsigned char upgradable;
+};
+
+struct GuildSkillInfoPacket {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ std::int16_t skillPoint;
+};
+#pragma pack(pop)
+
+static_assert(sizeof(SkillListRecord) == 0x25);
 
 // OFFSET: 0x00D2B5C0
 // FUNCTION: fn_45442
-void CGameMode::ApplyAdditionalSkillPacket(const void* packet) {
+void CGameMode::ApplyAdditionalSkillPacket(const void* data) {
   this->isReqUpgradeSkillLevel = 0;
   g_session.m_additionalSkills.clear();
 
-  const auto* bytes = static_cast<const unsigned char*>(packet);
-
-  const auto length = static_cast<std::uint32_t>(static_cast<int>(ReadAdditionalSkill<std::int16_t>(bytes + 2)) - 6);
-  const int count = static_cast<int>(length / 37);
+  const auto* packet = static_cast<const GuildSkillInfoPacket*>(data);
+  const unsigned int length = packet->length - static_cast<int>(sizeof(GuildSkillInfoPacket));
+  const int count = length / sizeof(SkillListRecord);
   for (int index = 0; index < count; ++index) {
-    const unsigned char* record = bytes + 6 + index * 37;
+    const SkillListRecord* record = reinterpret_cast<const SkillListRecord*>(packet + 1) + index;
     CSkillInfo value;
-    value.level = ReadAdditionalSkill<std::int16_t>(record + 6);
-    value.id = ReadAdditionalSkill<std::uint16_t>(record);
-    value.spCost = static_cast<std::int32_t>(ReadAdditionalSkill<std::int16_t>(record + 8));
-    value.type = ReadAdditionalSkill<std::uint32_t>(record + 2);
-    value.upgradable = record[36];
+    value.level = record->level;
+    value.id = record->id;
+    value.spCost = record->spCost;
+    value.type = record->type;
+    value.upgradable = record->upgradable;
     value.name = value.IdName();
-    value.apCost = value.UseApAmount(ReadAdditionalSkill<std::int16_t>(record + 6));
+    value.apCost = value.UseApAmount(record->level);
 
     if (value.id - 10000u <= 19u) {
       g_session.UpdateAdditionalSkill(value, 1);
     }
   }
 
-  g_session.m_guildSkillPoint = ReadAdditionalSkill<std::int16_t>(bytes + 4);
+  g_session.m_guildSkillPoint = packet->skillPoint;
   g_session.InvalidateWindowFrames();
   if (g_windowMgr.guildSkillWnd) {
     g_windowMgr.guildSkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -3732,13 +3742,21 @@ __declspec(noinline) void CGameMode::ReceiveItemDeletionNotice(const unsigned ch
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_MCSTORE_NOTMOVEITEM_LIST {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ int itemIds[1];
+};
+#pragma pack(pop)
+
 // OFFSET: 0x00D31A40
 // FUNCTION: fn_21735
 __declspec(noinline) void CGameMode::ReceiveItemNameListNotice(const unsigned char* packet) {
-  const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
+  const auto* p = reinterpret_cast<const PACKET_ZC_MCSTORE_NOTMOVEITEM_LIST*>(packet);
   char text[512];
-  const unsigned int count = static_cast<unsigned int>(p->length - 4) >> 2;
-  const int* ids = reinterpret_cast<const int*>(p + 1);
+  const unsigned int count = static_cast<unsigned int>(p->length - 4) / sizeof(int);
+  const int* ids = p->itemIds;
   std::strcpy(text, FindItemDescription(*ids).identifiedName);
   ++ids;
   for (unsigned int index = 1; index < count; ++index, ++ids) {
@@ -8977,6 +8995,12 @@ namespace {
     /* 0008 */ int ranking;
     /* 000C */ int payRate;
   };
+
+  struct PACKET_ZC_POSITION_INFO {
+    /* 0000 */ std::uint16_t packetType;
+    /* 0002 */ std::int16_t length;
+    /* 0004 */ PACKET_ZC_POSITION_INFO_sub entries[1];
+  };
 #pragma pack(pop)
 
 #if defined(_WIN32) && !defined(_WIN64)
@@ -8987,13 +9011,13 @@ namespace {
 // OFFSET: 0x00D510C0
 // FUNCTION: fn_21889
 void CGameMode::ReceiveGuildPositionInfo(const unsigned char* packet) {
-  const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
+  const auto* p = reinterpret_cast<const PACKET_ZC_POSITION_INFO*>(packet);
   GuildInfo* guildInfo = &g_guildInfo;
-  const int count = static_cast<unsigned>(p->length - 4) >> 4;
+  const int count = static_cast<unsigned>(p->length - 4) / sizeof(PACKET_ZC_POSITION_INFO_sub);
   guildInfo->positions.clear();
 
   for (int index = 0; index < count; ++index) {
-    const auto* entry = &reinterpret_cast<const PACKET_ZC_POSITION_INFO_sub*>(p + 1)[index];
+    const auto* entry = &p->entries[index];
     GuildPositionEntry position;
     position.positionId = entry->positionId;
     position.name = guildInfo->m_positions[position.positionId];
@@ -9405,22 +9429,22 @@ static_assert(sizeof(SkillFailurePacket) == 0xE);
 
 namespace {
 #pragma pack(push, 1)
-  struct PACKET_ZC_BROADCAST {
+  struct PACKET_ZC_ALLY_CHAT {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::uint16_t length;
   };
 #pragma pack(pop)
 
 #if defined(_WIN32) && !defined(_WIN64)
-  static_assert(sizeof(PACKET_ZC_BROADCAST) == 0x4);
+  static_assert(sizeof(PACKET_ZC_ALLY_CHAT) == 0x4);
 #endif
 }
 
 // OFFSET: 0x00D21220
 // FUNCTION: fn_21654
 void CGameMode::ReceiveBroadcastText(const unsigned char* data) {
-  const auto* p = reinterpret_cast<const PACKET_ZC_BROADCAST*>(data);
-  const int length = p->length - 4;
+  const auto* p = reinterpret_cast<const PACKET_ZC_ALLY_CHAT*>(data);
+  const int length = p->length - sizeof(PACKET_ZC_ALLY_CHAT);
   if (length <= 0 || length > 361) {
     return;
   }
@@ -11823,11 +11847,18 @@ void CGameMode::ReceiveGuildBanList3(const unsigned char* data) {
   g_windowMgr.RefreshGuildWindows();
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_GUILD_CHAT {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t length;
+};
+#pragma pack(pop)
+
 // OFFSET: 0x00D4D150
 // FUNCTION: fn_21870
 void CGameMode::ReceiveGuildChat(const unsigned char* data) {
-  const auto* p = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int length = static_cast<std::uint16_t>(p->length) - 4;
+  const auto* p = reinterpret_cast<const PACKET_ZC_GUILD_CHAT*>(data);
+  const int length = p->length - sizeof(PACKET_ZC_GUILD_CHAT);
   if (length <= 0 || length > 361) {
     return;
   }
@@ -13875,11 +13906,18 @@ void CGameMode::ReceivePartyMemberLeft(const unsigned char* data) {
   }
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_NOTIFY_PLAYERCHAT {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t length;
+};
+#pragma pack(pop)
+
 // OFFSET: 0x00D373C0
 // FUNCTION: fn_21763
 void CGameMode::ReceiveBroadcast(const unsigned char* packet) {
-  const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
-  const unsigned size = static_cast<std::uint16_t>(p->length) - 4;
+  const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_PLAYERCHAT*>(packet);
+  const unsigned size = p->length - sizeof(PACKET_ZC_NOTIFY_PLAYERCHAT);
   if (size - 1 > 0x168) {
     return;
   }
@@ -17186,10 +17224,17 @@ void CGameMode::ReceiveColorBroadcast(const unsigned char* data) {
   }
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_BROADCAST {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t length;
+};
+#pragma pack(pop)
+
 // OFFSET: 0x00D223F0
 // FUNCTION: fn_21659
 void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
-  const auto* p = reinterpret_cast<const PacketLengthHeader*>(data);
+  const auto* p = reinterpret_cast<const PACKET_ZC_BROADCAST*>(data);
   char senderName[25] = {};
   char head[0x400];
   char text[0x400];
@@ -17199,7 +17244,7 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
   std::memset(body, 0, sizeof(body));
 
   char tag[5] = {};
-  const unsigned int size = std::min<unsigned int>(0x3FF, static_cast<std::uint16_t>(p->length) - 4);
+  const unsigned int size = std::min<unsigned int>(0x3FF, p->length - sizeof(PACKET_ZC_BROADCAST));
   std::memcpy(text, p + 1, size);
   text[size] = '\0';
   const int length = static_cast<int>(std::strlen(text));
@@ -22074,15 +22119,6 @@ struct ShopItemRecord {
   /* 0008 */ unsigned char type;
   /* 0009 */ std::int32_t itemId;
 };
-struct SkillListRecord {
-  /* 0000 */ std::uint16_t id;
-  /* 0002 */ int type;
-  /* 0006 */ std::int16_t level;
-  /* 0008 */ std::int16_t spCost;
-  /* 000A */ std::int16_t range;
-  /* 000C */ char name[24];
-  /* 0024 */ unsigned char upgradable;
-};
 #pragma pack(pop)
 
 // OFFSET: 0x00D24980
@@ -23675,6 +23711,12 @@ struct PACKET_ZC_NOTIFY_WEAPONITEMLIST_sub {
   /* 0007 */ ItemCardSlots slot;
 };
 
+struct PACKET_ZC_REPAIRITEMLIST_sub {
+  /* 0000 */ std::int16_t index;
+  /* 0002 */ int itemId;
+  /* 0006 */ unsigned char padding_0006[0x11];
+};
+
 struct PACKET_ZC_QUEST_UPDATE_sub {
   /* 0000 */ std::uint32_t questId;
   /* 0004 */ int mobId;
@@ -23921,6 +23963,7 @@ static_assert(sizeof(PACKET_ZC_MAKINGITEM_LIST) == 0x6);
 static_assert(sizeof(PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub) == 0xC);
 static_assert(sizeof(PACKET_ZC_MAKABLEITEMLIST_sub) == 0x10);
 static_assert(sizeof(PACKET_ZC_NOTIFY_WEAPONITEMLIST_sub) == 0x17);
+static_assert(sizeof(PACKET_ZC_REPAIRITEMLIST_sub) == 0x17);
 static_assert(sizeof(PACKET_ZC_QUEST_UPDATE_sub) == 0xC);
 static_assert(sizeof(PACKET_ZC_NPC_BARTER_MARKET_ITEMINFO_sub) == 0x19);
 static_assert(sizeof(PACKET_ZC_NPC_MARKET_OPEN_sub) == 0xF);
@@ -24416,15 +24459,15 @@ void CGameMode::ReceiveWeaponItemList(const unsigned char* data) {
 // FUNCTION: fn_48643
 void CGameMode::ReceiveRepairItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / 23;
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_REPAIRITEMLIST_sub);
   if (count == 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
     return;
   }
   g_windowMgr.CloseWindow(WID_ITEMREPAIRWND);
   UIWindow *window = g_windowMgr.EnsureWindow(WID_ITEMREPAIRWND);
-  const unsigned char *record = reinterpret_cast<const unsigned char*>(packet + 1);
-  for (int i = 0; i < count; ++i, record += 23) {
+  const auto* record = reinterpret_cast<const PACKET_ZC_REPAIRITEMLIST_sub*>(packet + 1);
+  for (int i = 0; i < count; ++i, ++record) {
     window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(record), 0, 0, 0);
   }
 }
@@ -24668,7 +24711,7 @@ void CGameMode::ReceiveGuildMemberMapChange(const unsigned char* data) {
 // FUNCTION: fn_48617
 void CGameMode::ReceiveMakingArrowList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  unsigned int count = (static_cast<std::uint16_t>(packet->length) - 4u) >> 2;
+  unsigned int count = (static_cast<std::uint16_t>(packet->length) - sizeof(PacketLengthHeader)) / sizeof(std::uint32_t);
   UIWindow *window = g_windowMgr.EnsureWindow(WID_MAKINGARROWLISTWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   if (count != 0) {
