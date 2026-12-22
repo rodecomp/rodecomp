@@ -319,6 +319,48 @@ void UIChangeMaterialWnd_List::ApplyFilter(std::string text) {
   this->SortItems(true);
 }
 
+// OFFSET: 0x005E2E10
+// FUNCTION: fn_51452
+void UIChangeMaterialWnd::SelectEntry(const MaterialListEntry* entry) {
+  if (!entry) {
+    return;
+  }
+
+  this->m_materials.clear();
+  this->m_resultItem.SetItemId(entry->results.front().itemId);
+  this->m_resultItem.quantity = entry->results.front().count;
+
+  for (auto it = entry->materials.begin(); it != entry->materials.end(); ++it) {
+    ITEM_INFO info;
+    info.SetItemId(it->itemId);
+    info.quantity = it->count;
+    const ITEM_INFO stock = g_session.LookupClientItem(it->itemId, 1);
+    info.itemIndex = stock.itemIndex;
+    info.identified = stock.quantity >= it->count;
+    this->m_materials.push_back(info);
+  }
+
+  if (entry->results.size() > 1) {
+    int total = 0;
+    for (const ChangeMaterialProduct& result : entry->results) {
+      total += result.rate;
+    }
+    this->m_resultAmount = total > 1000 ? total : 1000;
+    this->m_resultText = static_cast<const std::string&>(FormatOwnedString(
+      LookupMessage(MSI_CHANGE_MATERIAL_MESSAGE), ItemDisplayName(entry->results.front().itemId).c_str(), entry->results.front().count,
+      entry->results.back().count
+    ));
+  } else {
+    this->m_resultAmount = entry->results.front().rate;
+    this->m_resultText = "";
+  }
+
+  UIButton* button = this->m_button;
+  button->SetDisabled(entry->state != 1);
+  button->Invalidate();
+  this->Invalidate();
+}
+
 // OFFSET: 0x005E30B0
 // FUNCTION: fn_03892
 void UIChangeMaterialWnd_List::RefreshVisibleEntries() {
@@ -435,42 +477,7 @@ int UIChangeMaterialWnd::SendMsg(
     }
     break;
   case UM_REFRESHITEM:
-    if (argument1 != 0) {
-      auto* entry = reinterpret_cast<MaterialListEntry*>(argument1);
-      this->m_materials.clear();
-      this->m_resultItem.SetItemId(entry->results.front().itemId);
-      this->m_resultItem.quantity = entry->results.front().count;
-
-      for (auto it = entry->materials.begin(); it != entry->materials.end(); ++it) {
-        ITEM_INFO info;
-        info.SetItemId(it->itemId);
-        info.quantity = it->count;
-        const ITEM_INFO stock = g_session.LookupClientItem(it->itemId, 1);
-        info.itemIndex = stock.itemIndex;
-        info.identified = stock.quantity >= it->count;
-        this->m_materials.push_back(info);
-      }
-
-      if (entry->results.size() > 1) {
-        int total = 0;
-        for (const ChangeMaterialProduct& result : entry->results) {
-          total += result.rate;
-        }
-        this->m_resultAmount = total > 1000 ? total : 1000;
-        this->m_resultText = static_cast<const std::string&>(FormatOwnedString(
-          LookupMessage(MSI_CHANGE_MATERIAL_MESSAGE), ItemDisplayName(entry->results.front().itemId).c_str(), entry->results.front().count,
-          entry->results.back().count
-        ));
-      } else {
-        this->m_resultAmount = entry->results.front().rate;
-        this->m_resultText = "";
-      }
-
-      UIButton* button = this->m_button;
-      button->SetDisabled(entry->state != 1);
-      button->Invalidate();
-      this->Invalidate();
-    }
+    this->SelectEntry(reinterpret_cast<const MaterialListEntry*>(argument1));
     break;
   default:
     break;
