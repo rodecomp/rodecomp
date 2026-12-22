@@ -281,6 +281,17 @@ void CUISelectPackageItemBox::OnClose() {
 void CUISelectPackageItemBox::OnSelectItem(SelectPackageItemBox::CUIItemInfo*, const ITEM_INFO&) {
 }
 
+// OFFSET: 0x00A6F940
+// FUNCTION: fn_51407
+template <>
+int CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::AddData(const ITEM_INFO& value, bool refresh) {
+  this->data.push_back(value);
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
+
 namespace SelectPackageItemBox {
 // OFFSET: 0x00A703A0
 // FUNCTION: fn_16784
@@ -316,7 +327,7 @@ void CUISelectPackageItemBox::OnSelectTab(SelectPackageItemBox::CUITabInfo*, con
   }
 
   for (const ITEM_INFO& item : **items) {
-    this->itemList->data.push_back(item);
+    this->itemList->AddData(item, false);
   }
 
   this->itemList->UpdateScrollBar();
