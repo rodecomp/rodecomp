@@ -4660,7 +4660,7 @@ __declspec(noinline) void CGameMode::ReceiveItem1758List(const unsigned char* pa
   g_windowMgr.CloseWindow(WID_MERCHANTMIRRORITEMWND_MODE_1);
   g_session.ClearMerchantPurchaseItems();
 
-  const int count = static_cast<unsigned int>(static_cast<int>(p->length) - 12) / 11u;
+  const int count = (p->length - sizeof(PACKET_ZC_MYITEMLIST_BUYING_STORE)) / sizeof(Item1758Record);
   for (int index = 0; index < count; ++index) {
     const Item1758Record entry = reinterpret_cast<const Item1758Record*>(p + 1)[index];
     ITEM_INFO item;
@@ -5215,7 +5215,7 @@ void CGameMode::ReceiveBuyingStoreItemList(const unsigned char* packet) {
   lists->ClearMerchantHopeToSellItems();
 
   const BuyingStoreItemRecord* record = reinterpret_cast<const BuyingStoreItemRecord*>(p + 1);
-  const unsigned count = (static_cast<int>(p->length) - 16u) / 11;
+  const unsigned count = (p->length - sizeof(PACKET_ZC_ACK_ITEMLIST_BUYING_STORE)) / sizeof(BuyingStoreItemRecord);
   for (int index = 0; index < static_cast<int>(count); ++record) {
     const BuyingStoreItemRecord entry = *record;
     ITEM_INFO item;
@@ -8893,7 +8893,7 @@ void CGameMode::ReceiveEquipWindowMicroscope3(const unsigned char* packet) {
   g_session.ResetEquipped();
   g_session.ResetAlternateCostumeItems();
 
-  const int count = static_cast<unsigned>(p->length - 45) / 41u;
+  const int count = (p->length - sizeof(PACKET_ZC_EQUIPWIN_MICROSCOPE)) / sizeof(StoreEquipRecord);
   const auto* entry = reinterpret_cast<const StoreEquipRecord*>(p + 1);
   for (int index = count; index >= 1; --index, ++entry) {
     ITEM_INFO item;
@@ -13236,7 +13236,7 @@ void CGameMode::ReceiveEquipItemListFlags(const unsigned char* packet) {
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
   g_session.ResetCostumeItems();
-  const int count = static_cast<unsigned int>(p->length - 4) / 0x25;
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(InventoryEquipFlagRecord);
   const auto* records = reinterpret_cast<const InventoryEquipFlagRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
     const InventoryEquipFlagRecord* record = &records[i];
@@ -13282,7 +13282,7 @@ __declspec(noinline) void CGameMode::ReceiveEquipItemList34(const unsigned char*
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
-  const int count = static_cast<unsigned int>(p->length - 4) / 0x22;
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(Item1740Record);
   const auto* records = reinterpret_cast<const Item1740Record*>(p + 1);
   for (int i = 0; i < count; ++i) {
     const Item1740Record* record = &records[i];
@@ -13325,7 +13325,7 @@ void CGameMode::ReceiveEquipItemListOld(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
-  const int count = static_cast<unsigned int>(p->length - 4) / sizeof(Item1740LegacyRecord);
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(Item1740LegacyRecord);
   const auto* records = reinterpret_cast<const Item1740LegacyRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
     const Item1740LegacyRecord* record = &records[i];
@@ -24409,7 +24409,7 @@ void CGameMode::ReceiveCompass(const unsigned char* data) {
 // FUNCTION: fn_48635
 void CGameMode::ReceiveMakableItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const unsigned int count = static_cast<unsigned int>(packet->length - 4) >> 4;
+  const unsigned int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_MAKABLEITEMLIST_sub);
   if (count == 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
     return;
@@ -24440,7 +24440,7 @@ void CGameMode::ReceiveMannerPointGiven(const unsigned char* data) {
 // FUNCTION: fn_48639
 void CGameMode::ReceiveWeaponItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / 23;
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_NOTIFY_WEAPONITEMLIST_sub);
   if (count == 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_MAKE_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
     return;
@@ -24579,7 +24579,7 @@ void CGameMode::ReceiveAutoSpellList(const unsigned char* data) {
 // FUNCTION: fn_48590
 void CGameMode::ReceiveCashEmotionList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_LIST*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 10) / 7;
+  const int count = (packet->length - sizeof(PACKET_ZC_CASH_EMOTION_LIST)) / sizeof(PACKET_ZC_CASH_EMOTION_LIST_sub);
   CCashEmotionMgr *manager = g_cashEmotionMgr;
   if (!manager) {
     return;
@@ -24801,7 +24801,7 @@ void CGameMode::ReceiveTalkboxChatContents(const unsigned char* data) {
 // FUNCTION: fn_49147
 void CGameMode::ReceivePetEggList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) >> 1;
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(std::int16_t);
   UIWindow *window = g_windowMgr.EnsureWindow(WID_PETEGGLISTWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   for (int i = 0; i < count; ++i) {
