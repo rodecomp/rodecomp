@@ -26,6 +26,7 @@ public:
   __declspec(noinline) void CreateControls();
   void SelectSameItems(int id);
   void DrawSlotFrames();
+  void DrawItems();
   int ItemIdOf(int id);
   __declspec(noinline) int ItemAt(int x, int y);
   void UpdateItemQuantity(int id, int quantity);

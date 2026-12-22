@@ -184,6 +184,34 @@ void CMergeItemWnd::Paint() {
   this->DrawButtonBar(2, 0, 1);
 }
 
+// OFFSET: 0x007DF160
+// FUNCTION: fn_50839
+void CMergeItemWnd::DrawItems() {
+  const int first = this->m_scrollRow * this->m_columns;
+  for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
+    (*it)->SetHidden(true);
+  }
+
+  for (int index = 0; index < this->m_visibleCount; ++index) {
+    if (first + index >= this->m_itemCount) {
+      break;
+    }
+
+    const int columns = (this->geometry.width - this->m_marginRight - this->m_gridLeft) / this->m_cellSize;
+    const int x = this->m_cellSize * (index % columns) + this->m_gridLeft;
+    const int y = this->m_cellSize * (index / columns) + this->m_gridTop;
+    UICheckBox* box = this->m_items[first + index];
+    if (box != nullptr) {
+      ITEM_INFO item = g_session.LookupClientItemByIdentity(box->m_message);
+      if (item.itemIndex > 0) {
+        box->SetHidden(false);
+        box->Move(this->m_checkOffsetX + x, this->m_checkOffsetY + y);
+        this->DrawItemAndQuantity(this->m_slotOffsetX + x, this->m_slotOffsetY + y, item, 0, 0);
+      }
+    }
+  }
+}
+
 // OFFSET: 0x007DFB20
 // FUNCTION: fn_09667
 void CMergeItemWnd::OnLBtnDown(int x, int y) {
