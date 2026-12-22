@@ -60,6 +60,7 @@ public:
 class UIAchBalloonText : public UITransBalloonText {
 public:
   UIAchBalloonText();
+  ~UIAchBalloonText() override;
   void Paint() override;
   void SetFontFamily(int mode);
 

@@ -11,6 +11,10 @@
 UITransBalloonText::UITransBalloonText() : UIBalloonText(), m_borderColor(6052956) {
 }
 
+// OFFSET: 0x00851030
+// FUNCTION: fn_51318
+UIAchBalloonText::~UIAchBalloonText() = default;
+
 // OFFSET: 0x0084E8D0
 // FUNCTION: fn_10647
 UIAchBalloonText::UIAchBalloonText() : UITransBalloonText(), m_fontFamily(TEXT_FONT_FAMILY_DEFAULT) {

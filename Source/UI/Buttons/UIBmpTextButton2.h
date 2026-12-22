@@ -21,6 +21,7 @@ struct BmpTextButtonLabel {
 class UIBmpTextButton2 : public UIBitmapButton {
 public:
   UIBmpTextButton2();
+  ~UIBmpTextButton2() override;
   void Paint() override;
   void DrawLabels();
   using UIButton::SetLabel;

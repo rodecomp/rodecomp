@@ -6,6 +6,10 @@
 
 #include <cstddef>
 
+// OFFSET: 0x00851270
+// FUNCTION: fn_51234
+UIBmpTextButton2::~UIBmpTextButton2() = default;
+
 // OFFSET: 0x0084ECB0
 // FUNCTION: fn_10651
 UIBmpTextButton2::UIBmpTextButton2() : UIBitmapButton() {
