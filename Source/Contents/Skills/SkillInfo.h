@@ -770,6 +770,9 @@ public:
 
   static CSkillActionMgr* GetInstance();
 
+  CSkillAction* CreateSkillAction(int skillId);
+  CEfstAction* CreateEfstAction(int efstId);
+  CSkillObjectAction* CreateSkillObjectAction(int skillId);
   __declspec(noinline) bool IsSupportAction(int skillId);
   std::pair<bool, int> GetSkillCastMotion(int skillId);
   std::pair<bool, int> GetSkillAttackMotion(int skillId);

@@ -470,22 +470,25 @@ static __forceinline int ClampedRandom(int range) {
   return value >= 0 ? value : 0;
 }
 
-// INLINED
-__forceinline CSkillAction* CreateSkillAction(CSkillActionMgr* mgr, int skillId) {
-  const auto found = mgr->m_skillActions.find(skillId);
-  return mgr->m_skillActions.end() != found ? found->second() : nullptr;
+// OFFSET: 0x0077B1C0
+// FUNCTION: fn_51623
+CSkillAction* CSkillActionMgr::CreateSkillAction(int skillId) {
+  const auto found = this->m_skillActions.find(skillId);
+  return this->m_skillActions.end() != found ? found->second() : nullptr;
 }
 
-// INLINED
-__forceinline CEfstAction* CreateEfstAction(CSkillActionMgr* mgr, int efstId) {
-  const auto found = mgr->m_efstActions.find(efstId);
-  return mgr->m_efstActions.end() != found ? found->second() : nullptr;
+// OFFSET: 0x0077B120
+// FUNCTION: fn_51628
+CEfstAction* CSkillActionMgr::CreateEfstAction(int efstId) {
+  const auto found = this->m_efstActions.find(efstId);
+  return this->m_efstActions.end() != found ? found->second() : nullptr;
 }
 
-// INLINED
-__forceinline CSkillObjectAction* CreateSkillObjectAction(CSkillActionMgr* mgr, int skillId) {
-  const auto found = mgr->m_skillObjectActions.find(skillId);
-  return mgr->m_skillObjectActions.end() != found ? found->second() : nullptr;
+// OFFSET: 0x0077B170
+// FUNCTION: fn_51632
+CSkillObjectAction* CSkillActionMgr::CreateSkillObjectAction(int skillId) {
+  const auto found = this->m_skillObjectActions.find(skillId);
+  return this->m_skillObjectActions.end() != found ? found->second() : nullptr;
 }
 
 // GLOBAL: gl_24640
@@ -938,7 +941,7 @@ bool IsSupportSkill(int skillId) {
 // OFFSET: 0x0077B4A0
 // FUNCTION: fn_08413
 bool CSkillActionMgr::IsSupportAction(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1210,7 +1213,7 @@ bool CSkillAction_ABC_ABYSS_FLAME_ATK::KeepSkillAttackMotion(int argument) {
 // OFFSET: 0x0077ACC0
 // FUNCTION: fn_08404
 std::pair<bool, int> CSkillActionMgr::GetSkillCastMotion(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   return !action ? std::pair<bool, int>(false, 8) : std::pair<bool, int>(true, action->GetSkillCastMotion());
 }
 
@@ -1235,7 +1238,7 @@ vector3d CellWorldPosition(int column, int row) {
 // OFFSET: 0x0077AEA0
 // FUNCTION: fn_08406
 EfstActionMessage CSkillActionMgr::GetEfstBeginMessage(int efstId) {
-  std::unique_ptr<CEfstAction> action(CreateEfstAction(this, efstId));
+  std::unique_ptr<CEfstAction> action(this->CreateEfstAction(efstId));
   if (!action) {
     return {nullptr, 0xFFFF00};
   }
@@ -1246,7 +1249,7 @@ EfstActionMessage CSkillActionMgr::GetEfstBeginMessage(int efstId) {
 // OFFSET: 0x0077AF80
 // FUNCTION: fn_08407
 EfstActionMessage CSkillActionMgr::GetEfstEndMessage(int efstId) {
-  std::unique_ptr<CEfstAction> action(CreateEfstAction(this, efstId));
+  std::unique_ptr<CEfstAction> action(this->CreateEfstAction(efstId));
   if (!action) {
     return {nullptr, 0xFF};
   }
@@ -1257,7 +1260,7 @@ EfstActionMessage CSkillActionMgr::GetEfstEndMessage(int efstId) {
 // OFFSET: 0x0077B060
 // FUNCTION: fn_08408
 int CSkillActionMgr::GetSkillScopeType(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return 0;
   }
@@ -1268,14 +1271,14 @@ int CSkillActionMgr::GetSkillScopeType(int skillId) {
 // OFFSET: 0x0077B210
 // FUNCTION: fn_08409
 std::pair<bool, int> CSkillActionMgr::GetSkillAttackMotion(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   return !action ? std::pair<bool, int>(false, 7) : std::pair<bool, int>(true, action->GetSkillAttackMotion());
 }
 
 // OFFSET: 0x0077B2E0
 // FUNCTION: fn_08410
 bool CSkillActionMgr::KeepSkillAttackMotion(int skillId, int skillMessageType) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1286,7 +1289,7 @@ bool CSkillActionMgr::KeepSkillAttackMotion(int skillId, int skillMessageType) {
 // OFFSET: 0x0077B3A0
 // FUNCTION: fn_08411
 bool CSkillActionMgr::IsSkillWithoutMotion(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1791,7 +1794,7 @@ void CSkillAction_IQ_BLAZING_FLAME_BLAST::OnSkillEffect(int level, CGameActor* s
 // OFFSET: 0x0077B560
 // FUNCTION: fn_08414
 bool CSkillActionMgr::SuppressAttackSkillArrow(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1802,7 +1805,7 @@ bool CSkillActionMgr::SuppressAttackSkillArrow(int skillId) {
 // OFFSET: 0x0077B620
 // FUNCTION: fn_08415
 bool CSkillActionMgr::SuppressSupportSkillArrow(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1813,7 +1816,7 @@ bool CSkillActionMgr::SuppressSupportSkillArrow(int skillId) {
 // OFFSET: 0x0077B6E0
 // FUNCTION: fn_08416
 bool CSkillActionMgr::UseGroundSkillLastFrame(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1824,7 +1827,7 @@ bool CSkillActionMgr::UseGroundSkillLastFrame(int skillId) {
 // OFFSET: 0x0077B7A0
 // FUNCTION: fn_08417
 bool CSkillActionMgr::KeepSkillAttackSpeed(int skillId) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1835,7 +1838,7 @@ bool CSkillActionMgr::KeepSkillAttackSpeed(int skillId) {
 // OFFSET: 0x0077B860
 // FUNCTION: fn_08418
 bool CSkillActionMgr::OnSkillDamage(int skillId, CGameActor* source, CGameActor* target, int hitIndex) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1847,7 +1850,7 @@ bool CSkillActionMgr::OnSkillDamage(int skillId, CGameActor* source, CGameActor*
 // OFFSET: 0x0077B920
 // FUNCTION: fn_08419
 bool CSkillActionMgr::OnEfstBegin(int efstId, int value1, int value2, int value3, CRenderObject* actor, bool flag) {
-  std::unique_ptr<CEfstAction> action(CreateEfstAction(this, efstId));
+  std::unique_ptr<CEfstAction> action(this->CreateEfstAction(efstId));
   if (!action) {
     return false;
   }
@@ -1859,7 +1862,7 @@ bool CSkillActionMgr::OnEfstBegin(int efstId, int value1, int value2, int value3
 // OFFSET: 0x0077B9F0
 // FUNCTION: fn_08420
 bool CSkillActionMgr::OnSkillCast(int skillId, int level, CGameActor* source) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1871,7 +1874,7 @@ bool CSkillActionMgr::OnSkillCast(int skillId, int level, CGameActor* source) {
 // OFFSET: 0x0077BAB0
 // FUNCTION: fn_08421
 bool CSkillActionMgr::OnTargetSkillCast(int skillId, CGameActor* source, CGameActor* target, int delay) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1883,7 +1886,7 @@ bool CSkillActionMgr::OnTargetSkillCast(int skillId, CGameActor* source, CGameAc
 // OFFSET: 0x0077BB70
 // FUNCTION: fn_08422
 bool CSkillActionMgr::OnGroundSkillCast(int skillId, int castDelay, CGameActor* target, short column, short row) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1895,7 +1898,7 @@ bool CSkillActionMgr::OnGroundSkillCast(int skillId, int castDelay, CGameActor* 
 // OFFSET: 0x0077BC60
 // FUNCTION: fn_08423
 bool CSkillActionMgr::OnEfstEnd(int efstId, int value1, int value2, int value3, CRenderObject* actor) {
-  std::unique_ptr<CEfstAction> action(CreateEfstAction(this, efstId));
+  std::unique_ptr<CEfstAction> action(this->CreateEfstAction(efstId));
   if (!action) {
     return false;
   }
@@ -1907,7 +1910,7 @@ bool CSkillActionMgr::OnEfstEnd(int efstId, int value1, int value2, int value3, 
 // OFFSET: 0x0077BD20
 // FUNCTION: fn_08424
 bool CSkillActionMgr::OnGroundSkillEffect(int skillId, int column, int row, int level, int actor) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1919,7 +1922,7 @@ bool CSkillActionMgr::OnGroundSkillEffect(int skillId, int column, int row, int 
 // OFFSET: 0x0077BE10
 // FUNCTION: fn_08425
 bool CSkillActionMgr::OnSkillHit(int skillId, CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }
@@ -1931,7 +1934,7 @@ bool CSkillActionMgr::OnSkillHit(int skillId, CGameActor* source, CGameActor* ta
 // OFFSET: 0x0077BED0
 // FUNCTION: fn_08426
 bool CSkillActionMgr::OnEfstUpdate(int efstId, int value, int statusValue2, int statusValue3, CRenderObject* actor) {
-  std::unique_ptr<CEfstAction> action(CreateEfstAction(this, efstId));
+  std::unique_ptr<CEfstAction> action(this->CreateEfstAction(efstId));
   if (!action) {
     return false;
   }
@@ -1943,7 +1946,7 @@ bool CSkillActionMgr::OnEfstUpdate(int efstId, int value, int statusValue2, int 
 // OFFSET: 0x0077BF90
 // FUNCTION: fn_08427
 bool CSkillActionMgr::OnSkillObjectRemove(int skillId, CRenderObject* object) {
-  std::unique_ptr<CSkillObjectAction> action(CreateSkillObjectAction(this, skillId));
+  std::unique_ptr<CSkillObjectAction> action(this->CreateSkillObjectAction(skillId));
   if (!action) {
     return false;
   }
@@ -1955,7 +1958,7 @@ bool CSkillActionMgr::OnSkillObjectRemove(int skillId, CRenderObject* object) {
 // OFFSET: 0x0077C050
 // FUNCTION: fn_08428
 bool CSkillActionMgr::OnSkillObjectCreate(int skillId, int level, CRenderObject* object, CGameActor* source) {
-  std::unique_ptr<CSkillObjectAction> action(CreateSkillObjectAction(this, skillId));
+  std::unique_ptr<CSkillObjectAction> action(this->CreateSkillObjectAction(skillId));
   if (!action) {
     return false;
   }
@@ -1967,7 +1970,7 @@ bool CSkillActionMgr::OnSkillObjectCreate(int skillId, int level, CRenderObject*
 // OFFSET: 0x0077C110
 // FUNCTION: fn_08429
 bool CSkillActionMgr::OnSkillEffect(int skillId, int level, CGameActor* source, CGameActor* target) {
-  std::unique_ptr<CSkillAction> action(CreateSkillAction(this, skillId));
+  std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
   if (!action) {
     return false;
   }

@@ -311,19 +311,7 @@ void CPlayerSkillBundle::ApplyLevelChange(CSkillInfo& value) {
     }
   }
 
-  for (auto removedIt = this->removals.begin(); removedIt != this->removals.end(); ++removedIt) {
-    const std::uint32_t removed = *removedIt;
-    const auto change = this->levelChanges.find(removed);
-    if (change != this->levelChanges.end()) {
-      this->levelChanges.erase(change);
-      const auto flag = this->changed.find(removed);
-      if (flag != this->changed.end()) {
-        this->changed.erase(flag);
-      }
-    }
-  }
-
-  this->removals.clear();
+  this->EraseRemovedLevelChanges();
 }
 
 // OFFSET: 0x00770FD0
@@ -412,4 +400,72 @@ void CPlayerSkillBundle::TakePreviousLevel(int& level, int id, int key) {
   } else {
     level = this->levelChanges[key].previous;
   }
+}
+
+// OFFSET: 0x00771050
+// FUNCTION: fn_51636
+void CPlayerSkillBundle::EraseRemovedLevelChanges() {
+  for (auto removedIt = this->removals.begin(); removedIt != this->removals.end(); ++removedIt) {
+    this->EraseLevelChange(*removedIt);
+  }
+
+  this->removals.clear();
+}
+
+// OFFSET: 0x007712C0
+// FUNCTION: fn_51639
+void CPlayerSkillBundle::EraseLevelChange(int id) {
+  const auto change = this->levelChanges.find(id);
+  if (change != this->levelChanges.end()) {
+    this->levelChanges.erase(change);
+    this->EraseChanged(id);
+  }
+}
+
+// OFFSET: 0x00771390
+// FUNCTION: fn_51644
+void CPlayerSkillBundle::EraseChanged(int id) {
+  const auto flag = this->changed.find(id);
+  if (flag != this->changed.end()) {
+    this->changed.erase(flag);
+  }
+}
+
+// OFFSET: 0x007715E0
+// FUNCTION: fn_51648
+CSkillInfo* CPlayerSkillBundle::FindInSkills(std::uint32_t id) {
+  if (this->skills.empty()) {
+    return nullptr;
+  }
+
+  for (CSkillInfo& skill : this->skills) {
+    if (skill.id == id) {
+      return &skill;
+    }
+  }
+  return nullptr;
+}
+
+// OFFSET: 0x00771610
+// FUNCTION: fn_51652
+CSkillInfo CPlayerSkillBundle::GetAt(int position) {
+  if (this->skills.empty()) {
+    return CSkillInfo(-1);
+  }
+
+  int index = 0;
+  for (auto entry = this->skills.begin(); entry != this->skills.end(); ++entry, ++index) {
+    if (index == position) {
+      return *entry;
+    }
+  }
+  return CSkillInfo(-1);
+}
+
+// OFFSET: 0x00771950
+// FUNCTION: fn_51658
+bool CPlayerSkillBundle::HasExtra(std::uint32_t id) {
+  const auto entry = std::find_if(this->extra.begin(), this->extra.end(),
+                                  [id](const CSkillInfo& value) { return id == value.id; });
+  return entry != this->extra.end();
 }

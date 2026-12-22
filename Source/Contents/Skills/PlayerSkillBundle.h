@@ -32,10 +32,13 @@ public:
   void Remove(std::uint32_t id);
   CSkillInfo* Find(std::uint32_t id);
   CSkillInfo Lookup(std::uint32_t id);
+  CSkillInfo* FindInSkills(std::uint32_t id);
+  CSkillInfo GetAt(int position);
   std::optional<CSkillInfo*> FindIndexed(int id);
   bool UpdatePending(const CSkillInfo& value);
   CSkillInfo Pending(std::uint32_t id);
   CSkillInfo* FindExtra(std::uint32_t id);
+  bool HasExtra(std::uint32_t id);
   void ClearExtra();
   bool RemoveExtra(std::uint32_t id);
   void AddExtra(const CSkillInfo& value);
@@ -54,6 +57,9 @@ public:
   void RevertLevelChange(const CSkillInfo& current, CSkillInfo& value);
   void TakePreviousLevel(int& level, int id, int key);
   void ClearLevelChanges();
+  void EraseRemovedLevelChanges();
+  void EraseLevelChange(int id);
+  void EraseChanged(int id);
   void MarkLevelChanges();
   void ResetFirstLevelChange();
   void SetSkillValue(int id, int value);
