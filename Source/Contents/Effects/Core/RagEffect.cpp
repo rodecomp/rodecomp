@@ -15770,7 +15770,7 @@ void CRagEffect::VioletRingCloud(char type) {
     this->lastPrim->state.slots[0].riseAngle = 2;
     this->lastPrim->state.slots[0].alphaT = 3111;
     this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
-    int slot3 = 0;
+    unsigned int slot3 = 0;
     for (i = 0; i < 21; ++i) {
       this->lastPrim->state.slots[slot3].height[i] = 0.0f;
       this->lastPrim->state.slots[slot3].flag1[i] = 1;
@@ -15832,7 +15832,7 @@ void CRagEffect::VioletRingCloud(char type) {
     this->lastPrim->state.slots[0].distance = 9.0f;
     this->lastPrim->state.slots[0].riseAngle = 90;
     this->lastPrim->state.slots[0].alphaT = 0;
-    int slot6 = 0;
+    unsigned int slot6 = 0;
     for (i = 0; i < 21; ++i) {
       this->lastPrim->state.slots[slot6].height[i] = 1.5f;
       this->lastPrim->state.slots[slot6].flag1[i] = 0;
