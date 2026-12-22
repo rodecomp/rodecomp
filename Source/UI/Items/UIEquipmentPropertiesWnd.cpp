@@ -51,36 +51,6 @@ EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::CUIItemEquipmentProperti
 // FUNCTION: fn_15154
 EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::~CUIItemEquipmentPropertiesLine() = default;
 
-// OFFSET: 0x00A0CF00
-// FUNCTION: fn_15039
-template <>
-void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::AddNewItem() {
-  if (this->itemWidth <= 0 || this->rowHeight <= 0) {
-    return;
-  }
-
-  const auto end = this->items.end();
-  for (auto it = this->items.begin(); it != end; ++it) {
-    this->RemoveChild(*it, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-
-  if (this->geometry.height >= this->rowHeight) {
-    unsigned count = static_cast<unsigned>(this->geometry.height / this->rowHeight) + 1;
-    if (this->geometry.height % this->rowHeight >= 2) {
-      ++count;
-    }
-    this->items.resize(count);
-    for (EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine*& slot : this->items) {
-      slot = this->CreateItem();
-    }
-  }
-
-  this->scrollBar->SetTotal(this->geometry.height);
-  this->scrollBar->SetVisible(this->geometry.height);
-}
-
 // OFFSET: 0x00A08410
 // FUNCTION: fn_15021
 bool CUIEquipmentPropertiesWnd::UnusedIsFrameWnd() {

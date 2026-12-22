@@ -92,8 +92,6 @@ public:
   /* 010C */ int skillId;
 };
 
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::AddNewItem();
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(SkillDelayInfo::CDelayItemData) == 0x0C);

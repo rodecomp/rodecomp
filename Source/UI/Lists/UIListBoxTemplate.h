@@ -482,7 +482,42 @@ public:
     }
     return false;
   }
+  // OFFSET: 0x009D26D0
+  // FUNCTION: fn_14023
+  // OFFSET: 0x009D2930
+  // FUNCTION: fn_14024
+  // OFFSET: 0x009D2B90
+  // FUNCTION: fn_14025
+  // OFFSET: 0x009D2DF0
+  // FUNCTION: fn_14026
+  // OFFSET: 0x00A0CF00
+  // FUNCTION: fn_15039
+  // OFFSET: 0x00A53A90
+  // FUNCTION: fn_16233
+  // OFFSET: 0x00A75D20
+  // FUNCTION: fn_16814
   void AddNewItem() {
+    if (this->itemWidth <= 0 || this->rowHeight <= 0) {
+      return;
+    }
+    const auto end = this->items.end();
+    for (auto it = this->items.begin(); it != end; ++it) {
+      this->RemoveChild(*it, 1);
+    }
+    this->items.clear();
+    this->selected = static_cast<unsigned int>(-1);
+
+    if (this->geometry.height >= this->rowHeight) {
+      const unsigned int rows = static_cast<unsigned int>(this->geometry.height / this->rowHeight);
+      const unsigned int extra = this->geometry.height % this->rowHeight >= 2 ? 2 : 1;
+      this->items.resize(rows + extra);
+      for (T*& slot : this->items) {
+        slot = this->CreateItem();
+      }
+    }
+
+    this->scrollBar->SetTotal(this->geometry.height);
+    this->scrollBar->SetVisible(this->geometry.height);
   }
   // OFFSET: 0x009C0C70
   // FUNCTION: fn_49091

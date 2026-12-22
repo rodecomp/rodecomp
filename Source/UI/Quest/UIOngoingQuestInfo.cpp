@@ -660,36 +660,6 @@ CUIScrollWindow::CUIScrollWindow()
 }
 }
 
-// OFFSET: 0x00A53A90
-// FUNCTION: fn_16233
-template <>
-void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::AddNewItem() {
-  if (this->itemWidth <= 0 || this->rowHeight <= 0) {
-    return;
-  }
-
-  const auto end = this->items.end();
-  for (auto it = this->items.begin(); it != end; ++it) {
-    this->RemoveChild(*it, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-
-  if (this->geometry.height >= this->rowHeight) {
-    unsigned count = static_cast<unsigned>(this->geometry.height / this->rowHeight) + 1;
-    if (this->geometry.height % this->rowHeight >= 2) {
-      ++count;
-    }
-    this->items.resize(count);
-    for (OngoingQuestInfo::CUIRewardItem*& slot : this->items) {
-      slot = this->CreateItem();
-    }
-  }
-
-  this->scrollBar->SetTotal(this->geometry.height);
-  this->scrollBar->SetVisible(this->geometry.height);
-}
-
 namespace OngoingQuestInfo {
 // OFFSET: 0x00A54EA0
 // FUNCTION: fn_16291

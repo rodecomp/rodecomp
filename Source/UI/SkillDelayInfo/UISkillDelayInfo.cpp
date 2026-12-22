@@ -170,36 +170,6 @@ void CUITime::OnCreate(int width, int height) {
 
 }
 
-// OFFSET: 0x00A75D20
-// FUNCTION: fn_16814
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::AddNewItem() {
-  if (this->itemWidth <= 0 || this->rowHeight <= 0) {
-    return;
-  }
-
-  const auto end = this->items.end();
-  for (auto it = this->items.begin(); it != end; ++it) {
-    this->RemoveChild(*it, 1);
-  }
-  this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
-
-  if (this->geometry.height >= this->rowHeight) {
-    unsigned int count = static_cast<unsigned int>(this->geometry.height / this->rowHeight) + 1;
-    if (this->geometry.height % this->rowHeight >= 2) {
-      ++count;
-    }
-    this->items.resize(count);
-    for (SkillDelayInfo::CUIDelayItem*& slot : this->items) {
-      slot = this->CreateItem();
-    }
-  }
-
-  this->scrollBar->SetTotal(this->geometry.height);
-  this->scrollBar->SetVisible(this->geometry.height);
-}
-
 // OFFSET: 0x00A768F0
 // FUNCTION: fn_16833
 void SkillDelayInfoFreezeCallback::operator()(CUIListItem* const& item) {
