@@ -85,6 +85,15 @@ __forceinline int UIMiniMapWnd::MapToWindowY(float y, int halfHeight) const {
   return static_cast<int>(this->originY - (y * this->scale + halfHeight));
 }
 
+// OFFSET: 0x0099BA40
+// FUNCTION: fn_52182
+void UIMiniMapWnd::ResetMemos() {
+  for (int index = 0; index < 20; ++index) {
+    this->memoButtons[index]->Move(-100, -100);
+    this->memoButtons[index]->SetTooltip("");
+  }
+}
+
 // OFFSET: 0x0099B540
 // FUNCTION: fn_13554
 void UIMiniMapWnd::AddTownMarks() {
@@ -120,10 +129,7 @@ void UIMiniMapWnd::AddTownMarks() {
 // OFFSET: 0x0099BA80
 // FUNCTION: fn_13555
 int UIMiniMapWnd::LoadMemos() {
-  for (int index = 0; index < 20; ++index) {
-    this->memoButtons[index]->Move(-100, -100);
-    this->memoButtons[index]->SetTooltip("");
-  }
+  this->ResetMemos();
 
   int count = 0;
   const std::string path = FormatOwnedString(g_miniMapMemoPath, g_applicationDirectory, g_session.m_navigationPlayerMap);
