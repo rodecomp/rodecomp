@@ -148,8 +148,7 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
   case UM_UPPUSH: {
     this->caretAtLineEnd = 0;
 
-    unsigned countHolder[1] = {static_cast<unsigned>(this->wrappedLines.size())};
-    const unsigned& count = countHolder[0];
+    const unsigned count = static_cast<unsigned>(this->wrappedLines.size());
     if (count > 1 || (count == 1 && this->lineBreaks[0])) {
       g_serverLanguage->Selection(this->anchor, this->cursor);
       if (this->verticalCursorStep > 0 && this->previousCursor == this->cursor && this->movingUp == 0) {
