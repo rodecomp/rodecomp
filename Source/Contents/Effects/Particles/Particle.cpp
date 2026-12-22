@@ -623,9 +623,11 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
 
     for (int i = 0; i < 4; ++i) {
       vector3d point;
-      point.x = vertices[i].x - screenX;
-      point.y = vertices[i].y - screenY;
+      point.x = vertices[i].x;
+      point.y = vertices[i].y;
       point.z = 0.0f;
+      point.x -= screenX;
+      point.y -= screenY;
       vector3d rotated;
       MatrixMult(rotated, point, rotation.values);
       rotated.x += screenX;
