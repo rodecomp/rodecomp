@@ -40,7 +40,12 @@ public:
   /* 0018 */ int m_altDown;
 };
 
-void NotifyImeHelper();
+class ImeHelper {
+public:
+  bool Start();
+  void Notify();
+};
+
 void HandleImeError(const int* error);
 
 #endif
