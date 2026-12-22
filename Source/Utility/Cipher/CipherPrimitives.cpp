@@ -324,6 +324,12 @@ unsigned short g_sboxLookup[0x10000];
 // GLOBAL: gl_25020
 unsigned char g_fealRotateTable[256];
 
+// GLOBAL: gl_30439
+unsigned int g_fealKeySchedule[19];
+
+// GLOBAL: gl_30440
+unsigned int g_fealWhiteningKey0;
+
 // GLOBAL: gl_30425
 unsigned int g_snefruSboxes[4096] = {
   0x7D8EA231u, 0x8BB72ABAu, 0xD30A00E9u, 0x8D9F4CD6u, 0x927FF9ACu, 0x1CB42E53u, 0x3366E403u, 0xEF8F46A6u,
@@ -1661,6 +1667,76 @@ unsigned int FealFK(unsigned int alpha, unsigned int beta) {
   result.bytes[0] = FealS0(a.bytes[0], f1 ^ b.bytes[2]);
   result.bytes[3] = FealS1(a.bytes[3], f2 ^ b.bytes[3]);
   return result.all;
+}
+
+// OFFSET: 0x00B11210
+// FUNCTION: fn_51896
+void FealSetKey(const unsigned char* key) {
+  union {
+    unsigned int all;
+    unsigned char bytes[4];
+  } result, left, right;
+  left.bytes[0] = key[0];
+  left.bytes[1] = key[1];
+  left.bytes[2] = key[2];
+  left.bytes[3] = key[3];
+  right.bytes[0] = key[4];
+  right.bytes[1] = key[5];
+  right.bytes[2] = key[6];
+  right.bytes[3] = key[7];
+  unsigned int derived = 0;
+  unsigned int x = left.all;
+  unsigned int y = right.all;
+  unsigned char carry = left.bytes[0];
+  unsigned int* schedule = g_fealKeySchedule;
+  int count = 8;
+  while (true) {
+    derived ^= y;
+    unsigned char highByte = x >> 24;
+    unsigned char middleByte = (x >> 16) ^ highByte;
+    unsigned char first = FealS1((x >> 8) ^ carry, derived ^ middleByte);
+    unsigned char second = FealS0(middleByte, (derived >> 8) ^ first);
+    unsigned char third = FealS0(x, (derived >> 16) ^ first);
+    unsigned char fourth = FealS1(highByte, (derived >> 24) ^ second);
+    result.bytes[0] = third;
+    result.bytes[1] = first;
+    result.bytes[2] = second;
+    result.bytes[3] = fourth;
+    right.bytes[0] = third;
+    right.bytes[1] = first;
+    *schedule = right.all;
+    right.bytes[0] = second;
+    right.bytes[1] = fourth;
+    schedule[1] = right.all;
+    schedule += 2;
+    if (--count == 0) {
+      break;
+    }
+    carry = static_cast<unsigned char>(y);
+    derived = x;
+    x = y;
+    y = result.all;
+  }
+  result.bytes[0] = g_fealKeySchedule[8];
+  result.bytes[1] = g_fealKeySchedule[8] >> 8;
+  result.bytes[2] = g_fealKeySchedule[9];
+  result.bytes[3] = g_fealKeySchedule[9] >> 8;
+  g_fealWhiteningKey0 = result.all;
+  result.bytes[0] = g_fealKeySchedule[10];
+  result.bytes[1] = g_fealKeySchedule[10] >> 8;
+  result.bytes[2] = g_fealKeySchedule[11];
+  result.bytes[3] = g_fealKeySchedule[11] >> 8;
+  g_fealKeySchedule[16] = result.all;
+  result.bytes[0] = g_fealKeySchedule[12];
+  result.bytes[1] = g_fealKeySchedule[12] >> 8;
+  result.bytes[2] = g_fealKeySchedule[13];
+  result.bytes[3] = g_fealKeySchedule[13] >> 8;
+  g_fealKeySchedule[17] = result.all;
+  result.bytes[0] = g_fealKeySchedule[14];
+  result.bytes[1] = g_fealKeySchedule[14] >> 8;
+  result.bytes[2] = g_fealKeySchedule[15];
+  result.bytes[3] = g_fealKeySchedule[15] >> 8;
+  g_fealKeySchedule[18] = result.all;
 }
 
 // OFFSET: 0x00B113E0
