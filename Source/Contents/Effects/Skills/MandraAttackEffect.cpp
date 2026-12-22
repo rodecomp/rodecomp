@@ -15,12 +15,18 @@
 CMandraAttackEffect::~CMandraAttackEffect() {
 }
 
-// OFFSET: 0x00E4A4D0
-// FUNCTION: fn_24254
-CMandraAttackEffect::CMandraAttackEffect() {
+// OFFSET: 0x00E4BCC0
+// FUNCTION: fn_51400
+void CMandraAttackEffect::Initialize() {
   this->SetSpriteName("몬스터\\mandragora_atk.spr");
   this->SetActionName("몬스터\\mandragora_atk.act");
   this->startFrame = 0.0f;
+}
+
+// OFFSET: 0x00E4A4D0
+// FUNCTION: fn_24254
+CMandraAttackEffect::CMandraAttackEffect() {
+  this->Initialize();
 }
 
 // OFFSET: 0x00E4C310
