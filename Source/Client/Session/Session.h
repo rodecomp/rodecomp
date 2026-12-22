@@ -1368,6 +1368,7 @@ public:
   void ClearStoreSearchResults();
   int GetRidingJob(int job);
   int GetChickenJob(int job);
+  int GetHighJobOf2nd(int job);
   int GetJobMountType(int job);
   void InitNpcLocationRadius();
   int GetSpriteJob(int job, int costumeJob, bool spriteIndex);

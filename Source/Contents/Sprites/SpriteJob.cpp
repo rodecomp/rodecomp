@@ -79,6 +79,41 @@ int CSession::GetChickenJob(int job) {
   return job;
 }
 
+// OFFSET: 0x00E31580
+// FUNCTION: fn_51987
+int CSession::GetHighJobOf2nd(int job) {
+  switch (job) {
+  case JT_RUNE_KNIGHT_2ND:
+    return JT_RUNE_KNIGHT_H;
+  case JT_MECHANIC_2ND:
+    return JT_MECHANIC_H;
+  case JT_GUILLOTINE_CROSS_2ND:
+    return JT_GUILLOTINE_CROSS_H;
+  case JT_WARLOCK_2ND:
+    return JT_WARLOCK_H;
+  case JT_ARCHBISHOP_2ND:
+    return JT_ARCHBISHOP_H;
+  case JT_RANGER_2ND:
+    return JT_RANGER_H;
+  case JT_ROYAL_GUARD_2ND:
+    return JT_ROYAL_GUARD_H;
+  case JT_GENETIC_2ND:
+    return JT_GENETIC_H;
+  case JT_SHADOW_CHASER_2ND:
+    return JT_SHADOW_CHASER_H;
+  case JT_SORCERER_2ND:
+    return JT_SORCERER_H;
+  case JT_SURA_2ND:
+    return JT_SURA_H;
+  case JT_MINSTREL_2ND:
+    return JT_MINSTREL_H;
+  case JT_WANDERER_2ND:
+    return JT_WANDERER_H;
+  }
+
+  return job;
+}
+
 // OFFSET: 0x00E2EE70
 // FUNCTION: fn_24152
 int CSession::GetSpriteJob(int job, int costumeJob, bool spriteIndex) {
