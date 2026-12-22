@@ -85,6 +85,28 @@ int UIRuneSystem_ActiveWnd::HitTestItem(int x, int y) {
   return -1;
 }
 
+// OFFSET: 0x00816B50
+// FUNCTION: fn_52268
+int UIRuneSystem_tagListWnd::TagIndexAt(int x) const {
+  if (x < 20 || this->geometry.width - 23 < x) {
+    return -1;
+  }
+
+  return (x - 20) / 27;
+}
+
+// OFFSET: 0x00816B90
+// FUNCTION: fn_52269
+int UIRuneSet_Info::SlotAt(int x, int y) const {
+  for (int index = x >= 201; index < 6; index += 2) {
+    if (g_runeSetSlotX[index] < x && g_runeSetSlotX[index] + 90 > x && g_runeSetSlotY[index] < y && g_runeSetSlotY[index] + 120 > y) {
+      return index;
+    }
+  }
+
+  return -1;
+}
+
 // OFFSET: 0x00816BE0
 // FUNCTION: fn_10169
 int UIRune_Decom::HitTestItem(int x, int y) {
@@ -1945,6 +1967,14 @@ void UIRuneSystemWnd::OnCreate(int, int) {
   g_session.CollectCardItems();
 }
 
+// OFFSET: 0x00816C70
+// FUNCTION: fn_52270
+void UIRuneSetList::ResetSelection() {
+  this->m_selected = -1;
+  this->SetScrollPosition(0);
+  this->Invalidate();
+}
+
 // OFFSET: 0x00816CB0
 // FUNCTION: fn_10171
 void UIRuneSet_Info::OnCreate(int, int) {
@@ -2275,6 +2305,15 @@ void UIRune_Decom::Paint() {
       this->DrawTextAt(x - halfWidth + 19, y + 35, text.c_str(), 0, 0, 11, 0x875F51, 0, 0);
     }
   }
+}
+
+// OFFSET: 0x00816910
+// FUNCTION: fn_52271
+void UIRuneSetList::Create(int width, int height) {
+  this->vertical = 1;
+  UIWindow::Resize(width, height);
+  this->OnCreate(width, height);
+  this->OnSize(width, height);
 }
 
 // OFFSET: 0x00816950

@@ -98,6 +98,7 @@ public:
   UIRuneSystem_tagListWnd();
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
+  int TagIndexAt(int x) const;
   void OnMouseHover(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
@@ -121,6 +122,8 @@ public:
   void ScrollBy(int delta);
   void SetScrollPosition(int value);
   void Select(int index);
+  void Create(int width, int height);
+  void ResetSelection();
   __declspec(noinline) void DrawRuneIcon(int x, int y, const char* name, bool active);
 
   /* 00B4 */ int m_itemHeight;
@@ -244,6 +247,7 @@ public:
   __declspec(noinline) void UpdateRewards();
   __declspec(noinline) void Refresh();
   __declspec(noinline) void RefreshDescription();
+  int SlotAt(int x, int y) const;
   void SetRuneSet(RuneSetData* runeSet);
 
   /* 007C */ RuneSetData* m_runeSet;
