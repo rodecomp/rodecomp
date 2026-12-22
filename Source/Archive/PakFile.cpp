@@ -85,7 +85,7 @@ CPakFile* PakFileDeleter::Destroy(unsigned int flags) {
 namespace myGPack {
   // OFFSET: 0x005F7790
   // FUNCTION: fn_04046
-  CReadPakFile::CReadPakFile() : m_handle(INVALID_HANDLE_VALUE), m_size(0) {
+  __declspec(noinline) CReadPakFile::CReadPakFile() : m_handle(INVALID_HANDLE_VALUE), m_size(0) {
   }
 
 // OFFSET: 0x005EF790
@@ -805,8 +805,7 @@ namespace myGPack {
       }
 
       offset += entry.compressedSize;
-      copied += entry.compressedSize;
-      notifier->Notify(copied, total);
+      notifier->Notify(copied += entry.compressedSize, total);
     }
 
     uLongf compressedLength = compressBound(static_cast<uLong>(table.size()));
