@@ -5959,7 +5959,7 @@ struct RodexReadMailPacket {
 #pragma pack(pop)
 
 // INLINED
-static __forceinline void ReadRodexMail(bool* found, RodexMailMap::iterator* mail, const char* text, unsigned char itemCount, unsigned char type, std::int16_t textLength, std::int64_t mailId, std::int64_t zeny) {
+static __forceinline void ReadMail(bool* found, RodexMailMap::iterator* mail, const char* text, unsigned char itemCount, unsigned char type, std::int16_t textLength, std::int64_t mailId, std::int64_t zeny) {
   if (*found == false) {
     RodexMailMap::iterator& mailIt = *mail;
     g_rodexMailStore->currentMailId = mailId;
@@ -6008,6 +6008,12 @@ static __forceinline void ReadRodexMail(bool* found, RodexMailMap::iterator* mai
   }
 }
 
+// OFFSET: 0x00D5A960
+// FUNCTION: fn_51973
+void CGameMode::ReadRodexMail(bool* found, RodexMailMap::iterator* mail, const char* text, unsigned char itemCount, unsigned char type, std::int16_t textLength, std::int64_t mailId, std::int64_t zeny) {
+  ReadMail(found, mail, text, itemCount, type, textLength, mailId, zeny);
+}
+
 // OFFSET: 0x00D6B120
 // FUNCTION: fn_22068
 void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
@@ -6016,7 +6022,7 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
   const char* text = packet->text;
   bool found = false;
   RodexMailMap::iterator mail;
-  ReadRodexMail(&found, &mail, text, packet->itemCount, packet->type, packet->textLength, packet->mailId, packet->zeny);
+  ReadMail(&found, &mail, text, packet->itemCount, packet->type, packet->textLength, packet->mailId, packet->zeny);
   if (found == true) {
     for (long long i = 0; i < packet->itemCount; ++i) {
       memcpy_s(&mail->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
@@ -6043,7 +6049,7 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
       g_session.AddItemToFreeSlot(item);
     }
 
-    ReadRodexMail(&found, nullptr, nullptr, 0, 0, 0, 0, 0);
+    ReadMail(&found, nullptr, nullptr, 0, 0, 0, 0, 0);
   }
 }
 

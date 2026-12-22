@@ -35,6 +35,24 @@ void EffectActor::ReleaseEffects() {
   this->secondEffect = nullptr;
 }
 
+// OFFSET: 0x00CAFC60
+// FUNCTION: fn_51968
+void EffectActor::ResetEffect(int id, bool launch, short red, short green, short blue, int destinationBlend) {
+  while (this->HasId(id)) {
+    const std::int64_t effectId = id;
+    this->SendMsg(nullptr, AM_DELETE_EFFECT, effectId, 0, 0, 0, 0, 0);
+  }
+
+  if (launch) {
+    const vector3d position = this->placement.position;
+    CEffect* effect = g_effectMgr->Spawn(this->render.accountId, id, position, 0, -1, 0, 0);
+    if (effect) {
+      effect->SetColor(red, green, blue);
+      effect->SetDestinationBlend(destinationBlend);
+    }
+  }
+}
+
 // OFFSET: 0x00CAF4B0
 // FUNCTION: fn_21083
 void EffectActor::ResetEffectState() {

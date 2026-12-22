@@ -1,6 +1,7 @@
 #include "Utility/Text/GroupedInteger.h"
 
 #include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <format>
 #include <string>
@@ -51,6 +52,40 @@ std::string FormatByteSize(std::uint64_t bytes, unsigned int precision) {
   }
 
   return std::format("{:.{}f} {}", value, unit == 0 ? 0 : precision, units[unit]);
+}
+
+// OFFSET: 0x00AF5AB0
+// FUNCTION: fn_51967
+int ParseGroupedInteger(const char* text) {
+  int value;
+  const int length = static_cast<int>(std::strlen(text));
+  if (length > 3) {
+    std::string filtered = "";
+    std::string character = "";
+    for (int index = 0; index < length; ++index) {
+      character = text[index];
+      if (std::strcmp(character.c_str(), ",") != 0 && std::strcmp(character.c_str(), "-") != 0) {
+        filtered += text[index];
+      }
+    }
+
+    const int count = static_cast<int>(std::strlen(filtered.c_str()));
+    std::string digits = filtered;
+    if (count > 9) {
+      char* buffer = new char[count];
+      std::strcpy(buffer, digits.c_str());
+      digits.clear();
+      for (int index = 0; index < 9; ++index) {
+        digits += buffer[index];
+      }
+    }
+
+    value = std::atoi(digits.c_str());
+  } else {
+    value = std::atoi(text);
+  }
+
+  return value;
 }
 
 // OFFSET: 0x00AF60E0

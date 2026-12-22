@@ -9,6 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <functional>
 #include <list>
 #include <map>
 #include <string>
@@ -48,6 +49,7 @@ struct ItemSlotOptions;
 struct ReputePointEntry;
 struct GuildStorageLogItem;
 struct RefiningMaterial;
+struct RodexMail;
 
 struct MiniMapMember {
   /* 0000 */ int x;
@@ -533,6 +535,10 @@ public:
   void SendActorInit();
   void RotatePoint(float centerX, float centerY, float& x, float& y, int angle);
   void SaveCameraView();
+  void ReadRodexMail(
+    bool* found, std::map<std::int64_t, RodexMail, std::greater<std::int64_t>>::iterator* mail, const char* text, unsigned char itemCount, unsigned char type,
+    std::int16_t textLength, std::int64_t mailId, std::int64_t zeny
+  );
   const CActorNameCard& LookupNameCard(std::uint32_t id);
   std::vector<char> BuildLegacyActorEntryPacket(CGameActor* actor);
   std::vector<char> BuildActorEntryPacket(CGameActor* actor, std::uint16_t packetType);
