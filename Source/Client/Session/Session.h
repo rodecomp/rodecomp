@@ -1415,6 +1415,7 @@ public:
   std::uint32_t GetItemNameColor(const ITEM_INFO& item) const;
   ITEM_INFO* FindInventoryItemByItemId(int itemId, bool identifiedOnly);
   ITEM_INFO* FindInventoryItem(int id);
+  ITEM_INFO* LookupInventoryItemByItemId(int itemId, bool identifiedOnly);
   ITEM_INFO* FindInventoryCategoryItem(int list, int itemId);
   int GetHpPercent() const;
   int GetSpPercent() const;

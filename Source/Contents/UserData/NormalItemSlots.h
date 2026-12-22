@@ -101,14 +101,21 @@ struct PreviewEquipWndInfo {
   bool IsValid() const;
 };
 
+struct SwapEquipmentWndInfo : WindowPlacement {
+  void Reset();
+  bool IsValid() const;
+};
+
 struct UnusedWndInfoC : WindowPlacement {
   /* 0010 */ int visible;
 
   void Reset();
+  int IsValid() const;
 };
 
 struct UnusedWndInfoD : WindowPlacement {
   void Reset();
+  int IsValid() const;
 };
 
 struct AchTracingWndInfo {
@@ -160,6 +167,7 @@ struct CombinedCardItemCollectionWndInfo : WindowPlacement {
 
 struct UnusedWndInfoA : WindowPlacement {
   void Reset();
+  int IsValid() const;
 };
 
 struct EmotionWndInfo : WindowPlacement {
@@ -266,6 +274,7 @@ struct NavigationWindowInfo {
   /* 000C */ int height;
   /* 0010 */ unsigned char expanded;
 
+  void Reset();
   void Clamp();
 };
 
@@ -391,6 +400,15 @@ struct QuestDisplayInfo {
   int IsValid() const;
 };
 
+struct QuestWndInfo : WindowPlacement {
+  /* 0010 */ int expandedHeight;
+  /* 0014 */ int selectedTab;
+  /* 0018 */ int visible;
+
+  void Reset();
+  int IsValid() const;
+};
+
 struct QuickSlotWndInfo : WindowPlacement {
   void Reset();
   int IsValid() const;
@@ -419,6 +437,7 @@ static_assert(sizeof(GuildWndInfo) == 0x14);
 static_assert(sizeof(UnusedWndInfoB) == 0x18);
 static_assert(sizeof(StatusWndInfo) == 0x1C);
 static_assert(sizeof(UnusedWndInfoC) == 0x14);
+static_assert(sizeof(QuestWndInfo) == 0x1C);
 #endif
 
 extern int g_defaultPlacementWidth;

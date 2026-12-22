@@ -1574,6 +1574,20 @@ ITEM_INFO* CSession::FindInventoryItemByItemId(int itemId, bool identifiedOnly) 
   return FindItemInListByItemId(this->m_inventoryItems, itemId, identifiedOnly);
 }
 
+// OFFSET: 0x00DDD850
+// FUNCTION: fn_51674
+ITEM_INFO* CSession::LookupInventoryItemByItemId(int itemId, bool identifiedOnly) {
+  if (this->m_inventoryItems.size() != 0) {
+    for (ITEM_INFO& item : this->m_inventoryItems) {
+      if (std::atoi(item.itemId.c_str()) == itemId && (!identifiedOnly || item.identified != 0)) {
+        return &item;
+      }
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00DDD8B0
 // FUNCTION: fn_51076
 const char* CSession::GetItemIdText(std::uint32_t id) {

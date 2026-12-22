@@ -127,6 +127,12 @@ int CombinedCardItemCollectionWndInfo::IsValid() const {
          this->y <= g_renderer->viewport.height - this->height;
 }
 
+// OFFSET: 0x009A5350
+// FUNCTION: fn_51625
+int UnusedWndInfoA::IsValid() const {
+  return this->width == 260 && this->height == 175 && this->x >= 0 && this->x <= g_renderer->viewport.width - 260 && this->y >= 0 && this->y <= g_renderer->viewport.height - 175;
+}
+
 // OFFSET: 0x009A53A0
 // FUNCTION: fn_13627
 int EmotionWndInfo::IsValid() const {
@@ -409,6 +415,13 @@ int QuestDisplayInfo::IsValid() const {
   return 1;
 }
 
+// OFFSET: 0x009A5EF0
+// FUNCTION: fn_51626
+int QuestWndInfo::IsValid() const {
+  return this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 && this->y <= g_renderer->viewport.height - this->height &&
+         this->selectedTab >= 0 && this->selectedTab <= 2;
+}
+
 // OFFSET: 0x009A5F30
 // FUNCTION: fn_13664
 int QuickSlotWndInfo::IsValid() const {
@@ -428,6 +441,18 @@ int ReplayRECControlWndInfo::IsValid() const {
 int SayDialogWndInfo::IsValid() const {
   return this->width == 280 && this->height == 180 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 &&
          this->y <= g_renderer->viewport.height - 180;
+}
+
+// OFFSET: 0x009A6070
+// FUNCTION: fn_51629
+int UnusedWndInfoC::IsValid() const {
+  return this->width == 140 && this->height == 30 && this->x >= 0 && this->x <= g_renderer->viewport.width - 140 && this->y >= 0 && this->y <= g_renderer->viewport.height - 30;
+}
+
+// OFFSET: 0x009A60C0
+// FUNCTION: fn_51630
+int UnusedWndInfoD::IsValid() const {
+  return this->width == 140 && this->height == 30 && this->x >= 0 && this->x <= g_renderer->viewport.width - 140 && this->y >= 0 && this->y <= g_renderer->viewport.height - 30;
 }
 
 // OFFSET: 0x009A6110
@@ -489,6 +514,12 @@ bool MacroReporterWndInfo::IsValid() const {
 // FUNCTION: fn_13676
 bool PreviewEquipWndInfo::IsValid() const {
   return this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 && this->y <= g_renderer->viewport.height - 260;
+}
+
+// OFFSET: 0x009A6360
+// FUNCTION: fn_51633
+bool SwapEquipmentWndInfo::IsValid() const {
+  return this->x > 0 && this->y > 0 && this->x <= g_renderer->viewport.width - this->width && this->y <= g_renderer->viewport.height - this->height;
 }
 
 // OFFSET: 0x009A6390
@@ -853,6 +884,16 @@ void NCashWndInfo::Reset() {
   this->height = 508;
 }
 
+// OFFSET: 0x009A6A10
+// FUNCTION: fn_51634
+void NavigationWindowInfo::Reset() {
+  this->x = static_cast<int>(g_renderer->viewport.width * 0.5 - 136.0);
+  this->y = static_cast<int>(g_renderer->viewport.height * 0.5 - 169.0);
+  this->width = 272;
+  this->height = 338;
+  this->expanded = 1;
+}
+
 // OFFSET: 0x009A6A70
 // FUNCTION: fn_13714
 void UnusedWndInfoB::Reset() {
@@ -922,6 +963,18 @@ void PetInfoWndInfo::Reset() {
 // FUNCTION: fn_13721
 void QuestDisplayInfo::Reset() {
   this->visible = 1;
+}
+
+// OFFSET: 0x009A6B70
+// FUNCTION: fn_51635
+void QuestWndInfo::Reset() {
+  this->x = 0;
+  this->y = 120;
+  this->width = 280;
+  this->height = 200;
+  this->expandedHeight = 200;
+  this->selectedTab = 0;
+  this->visible = 0;
 }
 
 // OFFSET: 0x009A6BB0
@@ -1060,6 +1113,15 @@ void PreviewEquipWndInfo::Reset() {
   this->y = static_cast<int>(static_cast<float>(g_renderer->viewport.height - 260) * 0.5f);
 }
 
+// OFFSET: 0x009A6E50
+// FUNCTION: fn_51637
+void SwapEquipmentWndInfo::Reset() {
+  this->width = 280;
+  this->height = 167;
+  this->x = (g_renderer->viewport.width - 280) / 2;
+  this->y = (g_renderer->viewport.height - 177) / 2;
+}
+
 // OFFSET: 0x009A6E90
 // FUNCTION: fn_13737
 void UIWindowMgr::ResetUIRectInfo() {
@@ -1143,14 +1205,7 @@ void UIWindowMgr::ResetUIRectInfo() {
   this->buyingMirrorItemWndInfo2.Reset();
   this->nCashWndInfo.Reset();
   this->replayRecControlWndInfo.Reset();
-
-  NavigationWindowInfo* const navigation = &this->navigationWindowInfo;
-  navigation->x = static_cast<int>(g_renderer->viewport.width * 0.5 - 136.0);
-  navigation->y = static_cast<int>(g_renderer->viewport.height * 0.5 - 169.0);
-  navigation->width = 272;
-  navigation->height = 338;
-  navigation->expanded = 1;
-
+  this->navigationWindowInfo.Reset();
   this->miniMapWndInfo.Reset();
   this->achTracingWndInfo.Reset();
   this->macroReporterWndInfo.Reset();
