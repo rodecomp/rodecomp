@@ -924,7 +924,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     char titleText[80];
     std::sprintf(titleText, format, 0);
     this->title->SetTextAutoWidth(titleText);
-    return 0;
+    break;
   }
   case UM_SETINFO:
     this->saved = reinterpret_cast<ItemPurchaseWndInfo*>(a);
@@ -934,7 +934,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
     this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
-    return 0;
+    break;
   case UM_DROP: {
     CGameMode* mode = g_modeMgr.GetGameMode();
     ModeDragState& drag = mode->drag;
@@ -1008,7 +1008,6 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     return 0;
   }
   case UM_COMMAND: {
-    char applyText[12];
     this->RecordResponse(static_cast<int>(a), b, c, d);
     CMode* mode = g_modeMgr.currentMode;
     switch (a) {
@@ -1050,14 +1049,12 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         }
 
         std::string confirm;
-        const int price = g_session.GetPurchaseItemTotalPrice();
         if (amount > 0) {
-          const char* message = LookupMessage(MSI_BUY_RECONFIRM2_2019);
-          const int charged = price - amount;
-          confirm = static_cast<const std::string&>(FormatOwnedString(message, charged, amount));
+          confirm = static_cast<const std::string&>(
+            FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM2_2019), g_session.GetPurchaseItemTotalPrice() - amount, amount)
+          );
         } else {
-          const char* message = LookupMessage(MSI_BUY_RECONFIRM1_2019);
-          confirm = static_cast<const std::string&>(FormatOwnedString(message, price));
+          confirm = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BUY_RECONFIRM1_2019), g_session.GetPurchaseItemTotalPrice()));
         }
 
         if (g_windowMgr.Confirm(confirm.c_str(), 2, true, true, 0, "메시지", 280, 120, 0) == ID_YES) {
@@ -1077,6 +1074,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       g_windowMgr.CloseWindow(WID_ITEMPURCHASEWND);
       break;
     case ID_APPLY: {
+      char applyText[10];
       if (this->cashShopMode) {
         int amount = std::atoi(this->quantityEdit->Text());
         if (amount < 0) {
@@ -1179,24 +1177,25 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     ItemListChunkHeader header;
     header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN == header.type) {
-      bool scanning = true;
-      while (scanning && static_cast<unsigned>(b) > offset) {
-        header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
-        offset += 6;
-        if (header.type == REPLAY_CHUNK_ITEM_PURCHASE_END) {
-          UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);
-          if (window) {
-            window->SendMsg(nullptr, UM_SETTITLE, 0, 0, 0, 0);
-            window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          }
-
-          this->SendMsg(nullptr, UM_SETTITLE, 0, 0, 0, 0);
-          this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-          scanning = false;
-        } else {
-          offset += header.size;
+    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN != header.type) {
+      break;
+    }
+    bool scanning = true;
+    while (scanning && static_cast<unsigned>(b) > offset) {
+      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      offset += 6;
+      if (header.type == REPLAY_CHUNK_ITEM_PURCHASE_END) {
+        UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);
+        if (window) {
+          window->SendMsg(nullptr, UM_SETTITLE, 0, 0, 0, 0);
+          window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
+
+        this->SendMsg(nullptr, UM_SETTITLE, 0, 0, 0, 0);
+        this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+        scanning = false;
+      } else {
+        offset += header.size;
       }
     }
     break;
