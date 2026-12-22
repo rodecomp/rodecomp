@@ -253,9 +253,9 @@ static void RemoveActive(std::map<int, std::list<CEffect*>>& active, int owner, 
   }
 }
 
-// OFFSET: 0x00B25120
-// FUNCTION: fn_18777
-void EffectLists::Retire(int actor, int id) {
+// OFFSET: 0x00B24460
+// FUNCTION: fn_51485
+void EffectLists::RetireEffect(int actor, int id) {
   if (CEffect* found = this->Find(actor, id)) {
     CEffect* effect = found;
     this->retired.push_back(effect);
@@ -263,12 +263,40 @@ void EffectLists::Retire(int actor, int id) {
   }
 }
 
+// OFFSET: 0x00B24580
+// FUNCTION: fn_51486
+void EffectLists::RetireEffect(CEffect* effect, unsigned char removeActive) {
+  if (effect) {
+    this->retired.push_back(effect);
+
+    if (removeActive == 1) {
+      const int owner = effect->actor;
+      auto found = this->active.find(owner);
+      if (found != this->active.end()) {
+        this->active[owner].remove_if([effect](CEffect* other) { return other == effect; });
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00B246A0
+// FUNCTION: fn_51487
+void EffectLists::RetireEffect(int actor, int instance, int id) {
+  if (actor > 0 && instance > 0) {
+    this->RetireEffect(this->Find(actor, instance, id), 1);
+  }
+}
+
+// OFFSET: 0x00B25120
+// FUNCTION: fn_18777
+void EffectLists::Retire(int actor, int id) {
+  this->RetireEffect(actor, id);
+}
+
 // OFFSET: 0x00B25240
 // FUNCTION: fn_18778
 void EffectLists::Retire(int actor, int instance, int id) {
-  if (actor > 0 && instance > 0) {
-    this->Retire(this->Find(actor, instance, id), 1);
-  }
+  this->RetireEffect(actor, instance, id);
 }
 
 // OFFSET: 0x00B24320
@@ -331,60 +359,66 @@ bool EffectLists::Init() {
   return this->RegisterAllocators() != false;
 }
 
+// OFFSET: 0x00B3A7A0
+// FUNCTION: fn_51490
+bool EffectLists::IsSpecialEffect(int id) {
+  bool special = false;
+  switch (id) {
+  case EF_READYPORTAL:
+  case EF_PORTAL:
+  case EF_LOCKON:
+  case EF_BOTTOM:
+  case EF_BOTTOM2:
+  case EF_FIREPILLARON:
+  case EF_REFINEOK:
+  case EF_REFINEFAIL:
+  case EF_TOPRANK:
+  case EF_PARTY:
+  case EF_STATUS_STATE:
+  case EF_TALK_FROSTJOKE:
+  case EF_TALK_SCREAM:
+  case EF_BLIND:
+  case EF_ANGEL2:
+  case EF_MINI_TETRIS:
+  case EF_ANGEL:
+  case EF_REFLECTBODY:
+  case EF_ASURABODY:
+  case EF_QUAKEBODY:
+  case EF_JUMPBODY:
+  case EF_LANDBODY:
+  case EF_TAE_READY:
+  case EF_DEVIL1:
+  case EF_DEVIL2:
+  case EF_DEVIL3:
+  case EF_DEVIL4:
+  case EF_DEVIL5:
+  case EF_DEVIL6:
+  case EF_DEVIL7:
+  case EF_DEVIL8:
+  case EF_DEVIL9:
+  case EF_DEVIL10:
+  case EF_BLUEBODY:
+  case EF_REDLIGHTBODY:
+  case EF_RED_HIT:
+  case EF_BLUE_HIT:
+  case EF_ANGEL3:
+  case EF_UNDEADBODY:
+  case EF_UNDEADBODY_DEL:
+  case EF_FIREPILLARON2:
+  case EF_JUMPBODY1:
+  case EF_EARTHSHAKER_BODY:
+    special = true;
+    break;
+  }
+
+  return special;
+}
+
 // OFFSET: 0x00B3A560
 // FUNCTION: fn_49597
 bool EffectLists::CanSpawn(int actor, int id) {
   if (id < 0 || id > kEffectIdLimit) {
-    bool special = false;
-    switch (id) {
-    case EF_READYPORTAL:
-    case EF_PORTAL:
-    case EF_LOCKON:
-    case EF_BOTTOM:
-    case EF_BOTTOM2:
-    case EF_FIREPILLARON:
-    case EF_REFINEOK:
-    case EF_REFINEFAIL:
-    case EF_TOPRANK:
-    case EF_PARTY:
-    case EF_STATUS_STATE:
-    case EF_TALK_FROSTJOKE:
-    case EF_TALK_SCREAM:
-    case EF_BLIND:
-    case EF_ANGEL2:
-    case EF_MINI_TETRIS:
-    case EF_ANGEL:
-    case EF_REFLECTBODY:
-    case EF_ASURABODY:
-    case EF_QUAKEBODY:
-    case EF_JUMPBODY:
-    case EF_LANDBODY:
-    case EF_TAE_READY:
-    case EF_DEVIL1:
-    case EF_DEVIL2:
-    case EF_DEVIL3:
-    case EF_DEVIL4:
-    case EF_DEVIL5:
-    case EF_DEVIL6:
-    case EF_DEVIL7:
-    case EF_DEVIL8:
-    case EF_DEVIL9:
-    case EF_DEVIL10:
-    case EF_BLUEBODY:
-    case EF_REDLIGHTBODY:
-    case EF_RED_HIT:
-    case EF_BLUE_HIT:
-    case EF_ANGEL3:
-    case EF_UNDEADBODY:
-    case EF_UNDEADBODY_DEL:
-    case EF_FIREPILLARON2:
-    case EF_JUMPBODY1:
-    case EF_EARTHSHAKER_BODY:
-      special = true;
-      break;
-    }
-
-    if (!special) {
+    if (!this->IsSpecialEffect(id)) {
       return false;
     }
   }
@@ -445,6 +479,13 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
   return effect;
 }
 
+// OFFSET: 0x00B25370
+// FUNCTION: fn_51489
+void EffectLists::ClearIndexed() {
+  this->RetireActor(0);
+  this->indexed.clear();
+}
+
 // OFFSET: 0x00B254C0
 // FUNCTION: fn_18780
 void EffectLists::Clear() {
@@ -453,8 +494,7 @@ void EffectLists::Clear() {
   }
 
   this->active.clear();
-  this->RetireActor(0);
-  this->indexed.clear();
+  this->ClearIndexed();
 
   for (auto effect = this->retired.begin(); effect != this->retired.end(); ++effect) {
     (*effect)->Close();

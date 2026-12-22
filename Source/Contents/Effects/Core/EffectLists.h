@@ -33,6 +33,7 @@ public:
   virtual ~EffectLists();
 
   bool CanSpawn(int actor, int id);
+  bool IsSpecialEffect(int id);
   CEffect* Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance);
   // INLINED
   CEffect* Spawn(int actor, int id, float x, float y, float z, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
@@ -49,6 +50,10 @@ public:
   void Retire(int actor, int id);
   void Retire(int actor, int instance, int id);
   void RetireActor(int actor);
+  void RetireEffect(int actor, int id);
+  void RetireEffect(CEffect* effect, unsigned char removeActive);
+  void RetireEffect(int actor, int instance, int id);
+  void ClearIndexed();
   void Render();
   void Clear();
   void ClearRetired();
