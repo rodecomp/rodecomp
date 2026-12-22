@@ -120,6 +120,29 @@ UITransMenuWnd::UITransMenuWnd() : UIFrameWnd(0) {
   this->m_items.reserve(8);
 }
 
+// OFFSET: 0x00948640
+// FUNCTION: fn_52335
+void UITransMenuWnd::AddItem(const char* text, const int& command, const bool& enabled) {
+  if (std::strlen(text) < sizeof(TransMenuItem::text)) {
+    TransMenuItem item;
+    strcpy_s(item.text, sizeof(item.text), text);
+    item.command = command;
+    item.enabled = enabled;
+    this->m_items.push_back(item);
+
+    int maxWidth = 0;
+    for (unsigned i = 0; i < this->m_items.size(); ++i) {
+      const int width = this->TextWidth(this->m_items[i].text, 0, 0, this->m_lineHeight, 0, 0);
+      this->TextHeight(this->m_items[i].text, 0, 0, this->m_lineHeight, 0, 0);
+      if (maxWidth < width) {
+        maxWidth = width;
+      }
+    }
+
+    this->Resize(maxWidth + this->m_margin, (this->m_margin / 2 + this->m_lineHeight) * static_cast<int>(this->m_items.size()) + this->m_margin * 2);
+  }
+}
+
 // OFFSET: 0x009487A0
 // FUNCTION: fn_12879
 void UITransMenuWnd::ClearItems() {

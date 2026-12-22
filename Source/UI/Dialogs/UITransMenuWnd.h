@@ -23,6 +23,7 @@ public:
   void OnLBtnDown(int x, int y) override;
   void OnMouseMove(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
+  void AddItem(const char* text, const int& command, const bool& enabled);
   void ClearItems();
   void SetCommandEnabled(const int& command, const bool& enabled);
 
