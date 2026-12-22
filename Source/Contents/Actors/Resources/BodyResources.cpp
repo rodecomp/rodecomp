@@ -48,6 +48,12 @@ static std::string BodyJobNameOf(int job) {
   return g_session.GetBodyJobName(job);
 }
 
+// OFFSET: 0x00BAB570
+// FUNCTION: fn_50923
+std::string EquipmentResourceMgr::GetImfName(int job, int) {
+  return g_session.GetImfName(job);
+}
+
 // OFFSET: 0x00BAB5D0
 // FUNCTION: fn_19752
 std::string EquipmentResourceMgr::GetBodyImfName(int job, int sex, int, int costumeJob) {
@@ -108,6 +114,30 @@ std::string EquipmentResourceMgr::GetBodyResourceName(int type, int job, int sex
   }
 
   return result;
+}
+
+// OFFSET: 0x00BABD70
+// FUNCTION: fn_50919
+std::string EquipmentResourceMgr::GetAccessoryName(int id, int) {
+  return g_session.GetAccessoryName(id);
+}
+
+// OFFSET: 0x00BABDD0
+// FUNCTION: fn_50920
+std::string EquipmentResourceMgr::GetBodyJobName(int job, int) {
+  return g_session.GetBodyJobName(job);
+}
+
+// OFFSET: 0x00BABE30
+// FUNCTION: fn_50921
+std::string EquipmentResourceMgr::GetSexName(int sex, int) {
+  return g_session.GetSexName(sex);
+}
+
+// OFFSET: 0x00BABE90
+// FUNCTION: fn_50922
+std::string EquipmentResourceMgr::GetWeaponName(int weapon, int) {
+  return g_session.GetWeaponName(weapon);
 }
 
 // OFFSET: 0x00BABEF0
