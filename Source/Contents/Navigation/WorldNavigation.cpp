@@ -27,6 +27,16 @@ __declspec(noinline) void CGameMode::PlayerCell(int* column, int* row) const {
   this->WorldCell(player->placement.position.x, player->placement.position.z, *column, *row);
 }
 
+// OFFSET: 0x00CCFBD0
+// FUNCTION: fn_51199
+bool CGameMode::FindWalkPath(int startX, int startY, int fractionX, int fractionY, int destX, int destY, MovementRouteInterpolation* route) {
+  if (!route) {
+    return false;
+  }
+
+  return g_pathFinder.FindPath(timeGetTime(), startX, startY, fractionX, fractionY, destX, destY, 150, *route, 15);
+}
+
 // OFFSET: 0x00CCFC10
 // FUNCTION: fn_21245
 bool CGameMode::CanFindPath(int sx, int sy, int cellX, int cellY, int dx, int dy) {
