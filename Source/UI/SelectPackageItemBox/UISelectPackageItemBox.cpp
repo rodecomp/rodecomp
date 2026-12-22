@@ -325,6 +325,17 @@ void CUISelectPackageItemBox::OnClose() {
 void CUISelectPackageItemBox::OnSelectItem(SelectPackageItemBox::CUIItemInfo*, const ITEM_INFO&) {
 }
 
+// OFFSET: 0x00A6FA60
+// FUNCTION: fn_52346
+template <>
+int CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::EmplaceData(SelectPackageItemBox::CTabInfoData&& value, bool refresh) {
+  this->data.push_back(std::move(value));
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
+
 // OFFSET: 0x00A6F940
 // FUNCTION: fn_51407
 template <>
@@ -641,7 +652,7 @@ void CUISelectPackageItemBox::Open(int sourceIndex) {
       const int tabId = tab.first;
       auto* tabList = this->tabList;
       SelectPackageItemBox::CTabInfoData data(this->packageId, tabId, name);
-      tabList->data.push_back(std::move(data));
+      tabList->EmplaceData(std::move(data), false);
     }
     this->tabList->UpdateScrollBar();
   }
