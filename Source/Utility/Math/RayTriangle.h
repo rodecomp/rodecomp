@@ -8,6 +8,13 @@ struct ray3d {
   vector3d direction;
 };
 
+struct segment3d : ray3d {
+  /* 0018 */ float length;
+};
+
+int IntersectSegmentTriangle(
+  const segment3d& segment, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance
+);
 int IntersectRayTriangle(const ray3d& ray, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance);
 float SquaredDistanceToLine(const ray3d& ray, const vector3d& point);
 

@@ -21,6 +21,51 @@ static float Dot(const vector3d& left, const vector3d& right) {
   return left.x * right.x + left.y * right.y + left.z * right.z;
 }
 
+// OFFSET: 0x00553B60
+// FUNCTION: fn_51724
+int IntersectSegmentTriangle(
+  const segment3d& segment, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance
+) {
+  vector3d edge1;
+  vector3d edge2;
+  vector3d pvec;
+  vector3d tvec;
+  vector3d qvec;
+
+  Subtract(edge1, second, first);
+  Subtract(edge2, third, first);
+
+  Cross(pvec, segment.direction, edge2);
+
+  const float determinant = Dot(pvec, edge1);
+  if (determinant > -0.00001f && determinant < 0.00001f) {
+    return false;
+  }
+
+  const float unit = g_projectionDepthNumerator;
+  const float inverse = unit / determinant;
+  Subtract(tvec, segment.origin, first);
+
+  u = Dot(tvec, pvec) * inverse;
+  if (u < 0.0f || u > unit) {
+    return false;
+  }
+
+  Cross(qvec, tvec, edge1);
+
+  v = Dot(qvec, segment.direction) * inverse;
+  if (v < 0.0f || v + u > unit) {
+    return false;
+  }
+
+  distance = Dot(qvec, edge2) * inverse;
+  if (distance > segment.length || distance < 0.0f) {
+    return false;
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00554060
 // FUNCTION: fn_02020
 int IntersectRayTriangle(const ray3d& ray, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance) {
