@@ -529,24 +529,40 @@ void CExpandedBarterMarketItemMgr::RecalculateTotal()
   }
 }
 
+// OFFSET: 0x005D9740
+// FUNCTION: fn_51008
+void CExpandedBarterMarketItemMgr::RestoreItemQuantity(const BarterMarketEntry& entry)
+{
+  for (std::vector<BarterMarketEntry>::iterator found = this->items.begin(); found != this->items.end(); ++found) {
+    if (entry.id == found->id) {
+      if (!found->flag_30) {
+        found->value += entry.value;
+      }
+      return;
+    }
+  }
+  this->items.push_back(entry);
+}
+
+// OFFSET: 0x005D97B0
+// FUNCTION: fn_51004
+void CExpandedBarterMarketItemMgr::AddEntryQuantity(const BarterMarketEntry& entry)
+{
+  for (std::vector<BarterMarketEntry>::iterator found = this->entries.begin(); found != this->entries.end(); ++found) {
+    if (entry.id == found->id) {
+      found->value += entry.value;
+      return;
+    }
+  }
+  this->entries.push_back(entry);
+}
+
 // OFFSET: 0x005D9E30
 // FUNCTION: fn_03761
 void CExpandedBarterMarketItemMgr::RemoveEntry(const BarterMarketEntry& entry)
 {
   RemoveEntryQuantity(entry);
-  std::vector<BarterMarketEntry>::iterator found = this->items.begin();
-  for (; found != this->items.end(); ++found) {
-    if (entry.id == found->id) {
-      break;
-    }
-  }
-  if (found != this->items.end()) {
-    if (!found->flag_30) {
-      found->value += entry.value;
-    }
-  } else {
-    this->items.push_back(entry);
-  }
+  RestoreItemQuantity(entry);
   for (auto it = entry.chunks.begin(); it != entry.chunks.end(); ++it) {
     int count = entry.value;
     alignas(16) BarterChunk16 chunk = *it;
@@ -559,17 +575,7 @@ void CExpandedBarterMarketItemMgr::RemoveEntry(const BarterMarketEntry& entry)
 // FUNCTION: fn_03762
 void CExpandedBarterMarketItemMgr::AddEntry(const BarterMarketEntry& entry)
 {
-  std::vector<BarterMarketEntry>::iterator found = this->entries.begin();
-  for (; found != this->entries.end(); ++found) {
-    if (entry.id == found->id) {
-      break;
-    }
-  }
-  if (found == this->entries.end()) {
-    this->entries.push_back(entry);
-  } else {
-    found->value += entry.value;
-  }
+  AddEntryQuantity(entry);
   TakeItemQuantity(entry);
   for (auto it = entry.chunks.begin(); it != entry.chunks.end(); ++it) {
     int count = entry.value;

@@ -157,6 +157,8 @@ public:
 
 private:
   void RemoveEntryQuantity(const BarterMarketEntry& entry);
+  void AddEntryQuantity(const BarterMarketEntry& entry);
+  void RestoreItemQuantity(const BarterMarketEntry& entry);
   void TakeItemQuantity(const BarterMarketEntry& entry);
   void RemoveChunkQuantity(BarterChunk16 chunk, int count);
   void AddChunkQuantity(BarterChunk16 chunk, int count);
