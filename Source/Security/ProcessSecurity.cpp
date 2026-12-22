@@ -171,6 +171,7 @@ int ProcessModuleApi::EnumerateModulesToolhelp(DWORD processId, ProcessModuleCal
   return result;
 }
 
+
 // OFFSET: 0x00AEABD0
 // FUNCTION: fn_51459
 int ProcessModuleApi::EnumerateModulesPsapi(DWORD processId, ProcessModuleCallback callback, void* argument) {
@@ -203,6 +204,7 @@ int ProcessModuleApi::EnumerateModulesPsapi(DWORD processId, ProcessModuleCallba
   delete[] modules;
   return result;
 }
+
 
 // OFFSET: 0x00AEAE10
 // FUNCTION: fn_51466

@@ -739,6 +739,107 @@ namespace myGPack {
     return true;
   }
 
+  // OFFSET: 0x005F5A10
+  // FUNCTION: fn_51437
+  bool CGPakUpdate::Rebuild(const char* filename, CNotifier* notifier) {
+    if (!notifier) {
+      notifier = &this->m_notifier;
+    }
+
+    CWritePakFile output;
+    if (!output.Open(filename)) {
+      return false;
+    }
+
+    char signature[kPakHeaderSize] = "Event Horizon";
+    if (!output.Write(0, signature, sizeof(signature))) {
+      return false;
+    }
+
+    std::uint64_t offset = kPakHeaderSize;
+    std::vector<std::uint8_t> table;
+    table.reserve(this->m_entries.size() * 101);
+
+    std::set<std::string> names;
+    this->CollectNames(names);
+
+    std::uint64_t copied = 0;
+    std::uint64_t total = 0;
+
+    for (const std::string& name : names) {
+      PakEntry entry;
+      PakName key(name.c_str());
+      if (!this->Find(key, &entry)) {
+        return false;
+      }
+
+      total += entry.compressedSize;
+    }
+
+    for (const std::string& name : names) {
+      PakEntry entry;
+      PakName key(name.c_str());
+      if (!this->Find(key, &entry)) {
+        return false;
+      }
+
+      std::vector<std::uint8_t> buffer(entry.compressedSize);
+      if (!this->ReadEntry(&entry, buffer.data())) {
+        return false;
+      }
+
+      PakEntryRecord record;
+      record.alignedSize = entry.compressedSize;
+      record.compressedSize = entry.compressedSize;
+      record.originalSize = entry.originalSize;
+      record.dataOffset = offset - kPakHeaderSize;
+      record.flags = entry.flags;
+
+      const auto* text = reinterpret_cast<const std::uint8_t*>(entry.name.m_name);
+      table.insert(table.end(), text, text + std::strlen(entry.name.m_name) + 1);
+      const auto* bytes = reinterpret_cast<const std::uint8_t*>(&record);
+      table.insert(table.end(), bytes, bytes + sizeof(record));
+
+      if (!output.Write(offset, buffer.data(), entry.compressedSize)) {
+        return false;
+      }
+
+      offset += entry.compressedSize;
+      copied += entry.compressedSize;
+      notifier->Notify(copied, total);
+    }
+
+    uLongf compressedLength = compressBound(static_cast<uLong>(table.size()));
+    std::vector<std::uint8_t> compressed(compressedLength);
+
+    if (compress(compressed.data(), &compressedLength, table.data(), static_cast<uLong>(table.size())) != Z_OK) {
+      return false;
+    }
+
+    std::vector<std::uint8_t> auxiliary;
+    this->CollectAuxiliary(auxiliary);
+
+    const std::uint32_t auxiliarySize = static_cast<std::uint32_t>(auxiliary.size());
+    PakTableHeader header;
+    header.auxiliarySize = auxiliarySize;
+    header.compressedSize = compressedLength;
+    header.originalSize = static_cast<std::uint32_t>(table.size());
+
+    PakHeaderTable information;
+    if (output.Write(offset, &header, sizeof(header)) && output.Write(offset + sizeof(header), compressed.data(), compressedLength) &&
+        this->m_output.Write(offset + compressedLength + sizeof(header), auxiliary.data(), auxiliarySize)) {
+      information.tableOffset = offset - kPakHeaderSize;
+      information.entryCount = static_cast<std::uint32_t>(names.size());
+      information.version = kPakVersion;
+
+      if (output.Write(kPakHeaderTablePosition, &information, sizeof(information))) {
+        return true;
+      }
+    }
+
+    return false;
+  }
+
   // OFFSET: 0x005F6320
   // FUNCTION: fn_04021
   bool CGPakUpdate::CopyEntry(const PakName& name) {

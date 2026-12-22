@@ -28,7 +28,9 @@ public:
   int Bad() const;
   BOOL SetDebugPrivilege(int enabled);
   int EnumerateModulesToolhelp(DWORD processId, ProcessModuleCallback callback, void* argument);
+  int EnumerateModules(DWORD processId, ProcessModuleCallback callback, void* argument);
   int EnumerateModulesPsapi(DWORD processId, ProcessModuleCallback callback, void* argument);
+  int FindModuleToolhelp(DWORD processId, DWORD moduleId, MODULEENTRY32* output, DWORD size);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

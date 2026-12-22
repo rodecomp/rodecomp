@@ -50,6 +50,7 @@ namespace myGPack {
 
     bool Open(const char* filename);
     bool Commit(CNotifier* notifier);
+    bool Rebuild(const char* filename, CNotifier* notifier);
     std::uint64_t GetFreeSize() const;
     void Close();
 
