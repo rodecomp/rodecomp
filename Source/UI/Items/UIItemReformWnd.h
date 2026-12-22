@@ -15,6 +15,7 @@ class UIBasicButton;
 class UIItemReformWnd_List : public UIFrameWnd {
 public:
   UIItemReformWnd_List();
+  ~UIItemReformWnd_List() override;
   void Move(int x, int y) override;
   void OnCreate(int width, int height) override;
   void Paint() override;

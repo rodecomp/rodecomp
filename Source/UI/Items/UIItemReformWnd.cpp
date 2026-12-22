@@ -51,6 +51,10 @@ struct PACKET_CZ_ITEM_REFORM {
 };
 #pragma pack(pop)
 
+// OFFSET: 0x005FC460
+// FUNCTION: fn_51325
+UIItemReformWnd_List::~UIItemReformWnd_List() = default;
+
 // OFFSET: 0x005FC340
 // FUNCTION: fn_49329
 // OFFSET: 0x005FC4C0
