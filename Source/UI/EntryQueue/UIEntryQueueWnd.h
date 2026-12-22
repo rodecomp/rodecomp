@@ -26,6 +26,7 @@ enum EntryQueueButtonId : int {
 class UIEntryQueueHelpWnd : public UIFrameWnd {
 public:
   UIEntryQueueHelpWnd();
+  ~UIEntryQueueHelpWnd() override;
   void OnCreate(int width, int height) override;
   void OnDestroy() override;
   void OnProcess() override;

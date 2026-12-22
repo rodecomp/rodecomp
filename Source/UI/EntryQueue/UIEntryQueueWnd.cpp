@@ -754,3 +754,7 @@ void UIEntryQueueHelpWnd::OnCreate(int width, int height) {
   this->m_close->SetId(0);
   this->AddChild(this->m_close);
 }
+
+// OFFSET: 0x00BA3990
+// FUNCTION: fn_51254
+UIEntryQueueHelpWnd::~UIEntryQueueHelpWnd() = default;
