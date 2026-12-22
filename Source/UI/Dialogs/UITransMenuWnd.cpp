@@ -3,6 +3,12 @@
 #include "UI/Buttons/UIButton.h"
 #include <cstring>
 
+// OFFSET: 0x00947C80
+// FUNCTION: fn_51248
+UITransMenuWnd::~UITransMenuWnd() {
+  this->m_items.clear();
+}
+
 // OFFSET: 0x0094ED40
 // FUNCTION: fn_12916
 void UITransMenuWnd::Paint() {

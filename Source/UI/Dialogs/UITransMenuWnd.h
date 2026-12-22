@@ -14,6 +14,7 @@ struct TransMenuItem {
 class UITransMenuWnd : public UIFrameWnd {
 public:
   UITransMenuWnd();
+  ~UITransMenuWnd() override;
   void Resize(int width, int height) override;
   void Move(int x, int y) override;
   bool GetTransBoxInfo(void* output) override;
