@@ -259,6 +259,7 @@ public:
   void AddRotatedSpriteCellOverlay(int x, int y, int width, int height, const SpriteRleImage* image, const SpriteFrameCell* cell, const std::uint32_t* palette);
   int DrawTitleBar(bool closeButton, const char* title, int width);
   int DrawTitleBarAt(int x, int width, bool closeButton, const char* title);
+  void DrawFixedTitleBar(bool closeButton, const char* title, bool showTitle);
   void DrawPanelBackground(int y, int width, const char* bitmapName);
   void DrawPanelBackgroundAt(int x, int y, int width, const char* bitmapName);
   void DrawRobeSprite(int job, int sex, int robe, int x, int y, bool overlay, int animation, int frame);

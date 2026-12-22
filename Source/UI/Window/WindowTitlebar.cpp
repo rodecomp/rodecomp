@@ -1,6 +1,7 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
+#include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindow.h"
 
 // OFFSET: 0x008D2CE0
@@ -95,4 +96,29 @@ int UIWindow::DrawTitleBarAt(int x, int width, bool closeButton, const char* tit
   }
 
   return titleHeight;
+}
+
+// OFFSET: 0x008D3000
+// FUNCTION: fn_51782
+void UIWindow::DrawFixedTitleBar(bool closeButton, const char* title, bool showTitle) {
+  this->DrawNamed(0, 0, "유저인터페이스\\basic_interface\\titlebar_fix3.bmp", 0xFFFFFFFF, 0, 0);
+
+  if (showTitle) {
+    UIStaticText* shadow = new UIStaticText();
+    shadow->SetSize(150, 20);
+    shadow->SetText(title, 0);
+    shadow->SetColor(255, 255, 255);
+    shadow->Move(17, 4);
+    this->AddChild(shadow);
+
+    UIStaticText* text = new UIStaticText();
+    text->SetSize(150, 20);
+    text->SetText(title, 0);
+    text->Move(16, 3);
+    this->AddChild(text);
+  }
+
+  if (closeButton) {
+    this->DrawNamed(3, 3, "유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xFFFFFFFF, 0, 0);
+  }
 }

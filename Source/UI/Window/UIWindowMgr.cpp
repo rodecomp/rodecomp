@@ -1820,6 +1820,22 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
   return this->ProcessHotkeyAction(key, pressed);
 }
 
+// OFFSET: 0x00A8C2B0
+// FUNCTION: fn_51780
+void UIWindowMgr::ResetWindowStates() {
+  for (std::list<UIWindow*>::iterator it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+    (*it)->ResetStates();
+  }
+}
+
+// OFFSET: 0x00AA55A0
+// FUNCTION: fn_51781
+void UIWindowMgr::SendEmotion(int index) {
+  if (g_modeMgr.currentMode) {
+    this->SendEmotionHotkey(index);
+  }
+}
+
 // OFFSET: 0x00AA57E0
 // FUNCTION: fn_17224
 void UIWindowMgr::SendEmotionHotkey(int index) {

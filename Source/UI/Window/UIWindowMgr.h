@@ -794,6 +794,8 @@ public:
   void ShowWaitDBSaveWindow();
   void LoadSkillUseLevelRegistry();
   __declspec(noinline) void CloseWaitDBSaveWindow();
+  void ResetWindowStates();
+  void SendEmotion(int index);
   void SendEmotionHotkey(int index);
 };
 
