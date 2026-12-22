@@ -330,6 +330,7 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 
 template __declspec(noinline) vector3d* std::allocator<vector3d>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<vector3d>::_Change_array(vector3d* const, const std::size_t, const std::size_t);
+template __declspec(noinline) vector3d* std::vector<vector3d>::_Ufill(vector3d*, const std::size_t, std::_Value_init_tag);
 
 
 template <>
