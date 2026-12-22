@@ -197,6 +197,12 @@ UIOngoingQuestScrollWnd::UIOngoingQuestScrollWnd(int width, int height)
 // FUNCTION: fn_51293
 UIOngoingQuestScrollWnd::~UIOngoingQuestScrollWnd() = default;
 
+// OFFSET: 0x007F9C20
+// FUNCTION: fn_52197
+void UIOngoingQuestScrollWnd::Create(int width, int height) {
+  this->OnCreate(width, height);
+}
+
 // OFFSET: 0x007F9C30
 // FUNCTION: fn_09942
 void Nullsub254() {}
@@ -500,6 +506,12 @@ UIRecommededQuestScrollWnd::UIRecommededQuestScrollWnd(int width, int height)
 // OFFSET: 0x007FAFF0
 // FUNCTION: fn_48532
 UIRecommededQuestScrollWnd::~UIRecommededQuestScrollWnd() = default;
+
+// OFFSET: 0x007FB0B0
+// FUNCTION: fn_52200
+void UIRecommededQuestScrollWnd::Create(int width, int height) {
+  this->OnCreate(width, height);
+}
 
 // OFFSET: 0x007FB0C0
 // FUNCTION: fn_09951
