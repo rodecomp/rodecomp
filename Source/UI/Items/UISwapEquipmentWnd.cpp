@@ -419,11 +419,7 @@ int UISwapEquipmentWnd::SlotAtPoint(int x, int y) {
     return slot;
   }
 
-  if (x >= 170) {
-    return slot;
-  }
-
-  if (y >= 28 && y <= 52) {
+  if (x < 170 && y >= 28 && y <= 52) {
     slot = 15;
   }
 
