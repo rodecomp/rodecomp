@@ -32,7 +32,7 @@ protected:
   /* 0170 */ int m_state;
   /* 0174 */ int m_logTextHeight;
   /* 0178 */ std::uint32_t m_categoryCounts[3];
-  /* 0184 */ std::vector<std::uint32_t> m_rowFlags;
+  /* 0184 */ std::vector<int> m_rowFlags;
 
   void FillLogRows(const std::vector<GuildStorageLogEntry>& logs, int index);
   void FillRows();
