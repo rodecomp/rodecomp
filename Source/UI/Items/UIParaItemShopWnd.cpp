@@ -403,7 +403,7 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     return 0;
   }
   case UM_COMMAND: {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     CMode* mode = g_modeMgr.currentMode;
     switch (a) {
     case ID_OK: {
@@ -531,7 +531,7 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     this->Move(this->saved->x, this->saved->y);
     return 0;
   case UM_COMMAND:
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     if (a == ID_CHECK) {
       if (g_replayAnimationScaling != 0) {
         UICheckBox* checkBox = this->checkBox;
@@ -634,7 +634,7 @@ int UIParaResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     this->total->SetTextAutoWidth("Total : 0 Zeny");
     return 0;
   case UM_COMMAND: {
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
     CMode* mode = g_modeMgr.currentMode;
     if (a == ID_OK) {
       mode->SendMsg(MM_NPC_MARKET_CLOSE, 0, 0, 0, 0);
@@ -802,7 +802,7 @@ void UIParaItemShopWnd::Paint() {
 
     char price[64];
     std::memset(price, 0, sizeof(price));
-    FormatGroupedInteger(static_cast<int>(it->realPrice), price, sizeof(price));
+    FormatGroupedInteger(it->realPrice, price, sizeof(price));
     std::string text = FormatOwnedString(" %s %s", price, currency.c_str());
     if (it->price != it->realPrice) {
       text = static_cast<const std::string&>(FormatOwnedString(" %d -> %s %s", it->price, price, currency.c_str()));
@@ -912,7 +912,7 @@ void UIParaResultWnd::Paint() {
     std::memset(price, 0, sizeof(price));
     int length;
     if (it->price != it->realPrice) {
-      length = sprintf(text, " %d -> %s Z", it->price, FormatGroupedInteger(static_cast<int>(it->realPrice), price, 64));
+      length = sprintf(text, " %d -> %s Z", it->price, FormatGroupedInteger(it->realPrice, price, 64));
     } else {
       length = sprintf(text, " %s Z", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
     }
