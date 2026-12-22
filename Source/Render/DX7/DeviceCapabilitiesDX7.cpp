@@ -1,9 +1,11 @@
 #include "Client/Application/ErrorDialog.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
+#include "Render/DX7/SurfaceDX7.h"
 #include "Render/DX7/TextureAllocationDX7.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Render/DX7/RendererDX7.h"
 #include "Render/Textures/Texture.h"
+#include "Render/Textures/TextureCache.h"
 #include "UI/GameSettings/GameSettingsUI.h"
 
 // OFFSET: 0x0055D0D0
@@ -69,4 +71,14 @@ CRenderer* DeviceOwnerDX7::CreateRenderer() {
   renderer->SetSize(this->width, this->height);
   this->CalibrateTextureCoordinates();
   return renderer;
+}
+
+// OFFSET: 0x0054A5A0
+// FUNCTION: fn_51694
+CSurface* DeviceOwnerDX7::CreateSurface(std::uint32_t width, std::uint32_t height) {
+  if (width <= this->maxTextureWidth && height <= this->maxTextureHeight) {
+    return g_texMgr.CreateTexture(width, height, TextureFormat::A1R5G5B5, false, false);
+  }
+
+  return new CSurfaceWallpaperDX7(*this, static_cast<int>(this->width), static_cast<int>(this->height));
 }

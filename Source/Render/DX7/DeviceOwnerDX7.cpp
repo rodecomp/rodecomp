@@ -3,12 +3,16 @@
 #include "Render/DX7/DirectDrawEnumeration.h"
 #include "Render/DX7/RenderSystemDX7.h"
 #include "Render/DX7/TextureAllocationDX7.h"
+#include "Render/DeviceContext/DCBitmap.h"
 #include "Render/Textures/Surface.h"
 #include "Render/Renderer.h"
 #include "UI/GameSettings/GameSettingsUI.h"
 
 #include <cstdio>
 #include <cstring>
+
+// GLOBAL: gl_30414
+static std::uint32_t g_transparentPaletteColor = 0x421;
 
 namespace {
   // INLINED
@@ -612,6 +616,18 @@ HRESULT DeviceOwnerDX7::BlitBackBuffer() {
   return this->backBuffer->Blt(&this->source, this->primary, &this->destination, DDBLT_WAIT, nullptr);
 }
 
+// OFFSET: 0x00549820
+// FUNCTION: fn_51685
+void DeviceOwnerDX7::ConvertPalette(std::uint32_t* output, const PALETTEENTRY* palette, int count) {
+  for (const PALETTEENTRY* entry = palette; entry != palette + count; ++entry, ++output) {
+    if (entry->peRed >= 0xFE && entry->peGreen < 4 && entry->peBlue >= 0xFE) {
+      *output = g_transparentPaletteColor;
+    } else {
+      *output = ((((entry->peRed & 0xF8u) + 0x100) << 5) + (entry->peGreen & 0xF8u)) * 4 + (entry->peBlue >> 3);
+    }
+  }
+}
+
 // OFFSET: 0x0054A650
 // FUNCTION: fn_45924
 HRESULT DeviceOwnerDX7::CreateDepthBuffer() {
@@ -637,6 +653,39 @@ HRESULT DeviceOwnerDX7::CreateDepthBuffer() {
   }
 
   return S_OK;
+}
+
+// OFFSET: 0x00549D90
+// FUNCTION: fn_51691
+CDCBitmap* DeviceOwnerDX7::CreateBitmap(int width, int height) {
+  CDCBitmap* bitmap = new CDCBitmap(width, height);
+  bitmap->Fill(nullptr, 0xFFFF00FFu);
+  return bitmap;
+}
+
+// OFFSET: 0x0054A9C0
+// FUNCTION: fn_51692
+HRESULT DeviceOwnerDX7::FlipToGDISurface(int redrawFrame) {
+  if (this->draw && this->fullscreen) {
+    this->draw->FlipToGDISurface();
+
+    if (redrawFrame) {
+      DrawMenuBar(this->window);
+      RedrawWindow(this->window, nullptr, nullptr, RDW_FRAME);
+    }
+  }
+
+  return S_OK;
+}
+
+// OFFSET: 0x0054AE90
+// FUNCTION: fn_51695
+HRESULT DeviceOwnerDX7::RestoreDepthBuffer() {
+  if (this->depthBuffer) {
+    this->depthBuffer->Restore();
+  }
+
+  return this->draw->RestoreAllSurfaces();
 }
 
 // OFFSET: 0x0054AF10

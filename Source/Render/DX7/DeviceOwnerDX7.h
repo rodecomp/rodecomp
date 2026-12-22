@@ -6,6 +6,7 @@
 #include <d3d.h>
 #include <ddraw.h>
 
+class CDCBitmap;
 class CRenderer;
 class CSurface;
 
@@ -25,6 +26,11 @@ public:
   HRESULT RestoreSurfaces();
   HRESULT BlitBackBuffer();
   HRESULT CreateDepthBuffer();
+  void ConvertPalette(std::uint32_t* output, const PALETTEENTRY* palette, int count);
+  CDCBitmap* CreateBitmap(int width, int height);
+  CSurface* CreateSurface(std::uint32_t width, std::uint32_t height);
+  HRESULT FlipToGDISurface(int redrawFrame);
+  HRESULT RestoreDepthBuffer();
   HRESULT Present(bool wait);
   int RestoreLostSurfaces();
   void MarkSurfacesLost();
