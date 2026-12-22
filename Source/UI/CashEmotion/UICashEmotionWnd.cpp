@@ -137,6 +137,7 @@ public:
 
   int SetPack(int packId, bool showTooltip, bool hoverable) override;
 
+  void Select();
   __declspec(noinline) void SetPressed(bool pressed, bool force);
 
 protected:
@@ -250,6 +251,7 @@ public:
 
   void Create(int width, int height);
   UICashEmotionPack_Unpurchase* FindPack(std::list<UICashEmotionPack_Unpurchase*>& packs, int packId);
+  __declspec(noinline) void UpdateExpiry(int packId, Timestamp* expiry);
   void SelectPack(int packId);
 
 protected:
@@ -300,6 +302,7 @@ public:
   __declspec(noinline) void RestartExpirySchedule();
 
   void SetSearchDisabled(bool disabled);
+  void UpdateSaleExpiry(int packId, Timestamp* expiry);
 
 protected:
   /* 00B4 */ CashEmotionListWndInfo* m_placement;
@@ -934,6 +937,21 @@ int UICashEmotionListChildWnd_UnPurchased::SendMsg(UIWindow* sender, int message
   return 0;
 }
 
+// OFFSET: 0x007C6B50
+// FUNCTION: fn_52366
+void UICashEmotionListChildWnd_UnPurchased::UpdateExpiry(int packId, Timestamp* expiry) {
+  auto it = this->m_items.begin();
+  for (; it != this->m_items.end(); ++it) {
+    if (packId == (*it)->packId) {
+      break;
+    }
+  }
+
+  if (this->m_items.end() != it) {
+    (*it)->UpdateExpiry(expiry);
+  }
+}
+
 // OFFSET: 0x007C6CB0
 // FUNCTION: fn_09401
 UICashEmotionListWnd::UICashEmotionListWnd()
@@ -1475,6 +1493,14 @@ void UICashEmotionListWnd::RefreshSelection() {
       this->m_buyButton->Enable(0);
     }
     this->SetPeriod(0);
+  }
+}
+
+// OFFSET: 0x007C8BB0
+// FUNCTION: fn_52368
+void UICashEmotionListWnd::UpdateSaleExpiry(int packId, Timestamp* expiry) {
+  if (this->m_unpurchasedList) {
+    this->m_unpurchasedList->UpdateExpiry(packId, expiry);
   }
 }
 
@@ -2246,17 +2272,13 @@ void UICashEmotionPack_Unpurchase::Paint() {
 // OFFSET: 0x007CB890
 // FUNCTION: fn_09475
 void UICashEmotionPack_Unpurchase::OnLBtnDblClk(int, int) {
-  if (!this->m_pressed && this->parent) {
-    this->parent->SendMsg(this, UM_CASH_EMOTION_SELECT_PACK, this->packId, 0, 0, 0);
-  }
+  this->Select();
 }
 
 // OFFSET: 0x007CB8C0
 // FUNCTION: fn_09476
 void UICashEmotionPack_Unpurchase::OnLBtnDown(int, int) {
-  if (!this->m_pressed && this->parent) {
-    this->parent->SendMsg(this, UM_CASH_EMOTION_SELECT_PACK, this->packId, 0, 0, 0);
-  }
+  this->Select();
 }
 
 // OFFSET: 0x007CB8F0
@@ -2283,11 +2305,17 @@ int UICashEmotionPack_Unpurchase::SendMsg(
     return UICashEmotionPack::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 
+  this->Select();
+
+  return 0;
+}
+
+// OFFSET: 0x007CB9C0
+// FUNCTION: fn_52370
+void UICashEmotionPack_Unpurchase::Select() {
   if (!this->m_pressed && this->parent) {
     this->parent->SendMsg(this, UM_CASH_EMOTION_SELECT_PACK, this->packId, 0, 0, 0);
   }
-
-  return 0;
 }
 
 // OFFSET: 0x007CB9F0
@@ -2422,6 +2450,14 @@ int UICashEmotionPiece::SendMsg(
     return 0;
   default:
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
+  }
+}
+
+// OFFSET: 0x007CBF00
+// FUNCTION: fn_52372
+void UICashEmotionPiece::SetSelected(bool selected) {
+  if (this->m_button) {
+    this->m_button->SetSelected(selected);
   }
 }
 

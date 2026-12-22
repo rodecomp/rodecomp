@@ -21,6 +21,7 @@ public:
   void OnMouseLeave() override;
 
   void Set(int packId, int emotionId, bool showTooltip, bool hoverable, bool locked);
+  void SetSelected(bool selected);
 
 protected:
   /* 007C */ int m_packId;
