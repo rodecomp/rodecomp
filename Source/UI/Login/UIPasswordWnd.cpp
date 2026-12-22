@@ -16,6 +16,10 @@
 // FUNCTION: fn_11965
 UIPasswordWnd::UIPasswordWnd() : UIItemDropCntWnd() {}
 
+// OFFSET: 0x00A8A170
+// FUNCTION: fn_51359
+UISecondPasswordInputWnd::~UISecondPasswordInputWnd() = default;
+
 // OFFSET: 0x0090C970
 // FUNCTION: fn_12451
 void UISecondPasswordInputWnd::SetInputMode(int value) {

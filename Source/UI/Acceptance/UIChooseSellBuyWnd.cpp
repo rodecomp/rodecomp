@@ -7851,6 +7851,10 @@ UIStorePasswordInputWnd::UIStorePasswordInputWnd()
   }
 }
 
+// OFFSET: 0x008CBBC0
+// FUNCTION: fn_11999
+UIStorePasswordInputWnd::~UIStorePasswordInputWnd() = default;
+
 // OFFSET: 0x008C8D40
 // FUNCTION: fn_11972
 UISecondPasswordInputWnd::UISecondPasswordInputWnd()
