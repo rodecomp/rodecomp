@@ -27,10 +27,7 @@ NamedBinkMovie::NamedBinkMovie() : decoder(nullptr), radius(150.0f) {
 // OFFSET: 0x007AFE20
 // FUNCTION: fn_46532
 NamedBinkMovie::~NamedBinkMovie() {
-  if (this->decoder) {
-    delete this->decoder;
-    this->decoder = nullptr;
-  }
+  this->Close();
 }
 
 // INLINED
@@ -45,11 +42,7 @@ __forceinline bool NamedBinkMovie::Open(std::string fileName, int loop) {
     return false;
   }
 
-  if (this->decoder) {
-    delete this->decoder;
-    this->decoder = nullptr;
-  }
-
+  this->Close();
   this->decoder = new (std::nothrow) BinkMovie;
   if (!this->decoder) {
     return false;
@@ -121,6 +114,22 @@ void NamedBinkMovie::Update() {
     }
   }
 
+  this->UpdateVolume();
+}
+
+// OFFSET: 0x007B04F0
+// FUNCTION: fn_09166
+void BinkMovies::Update() {
+  for (NamedBinkMovie* movie : this->m_movies) {
+    if (movie) {
+      movie->Update();
+    }
+  }
+}
+
+// OFFSET: 0x007B07C0
+// FUNCTION: fn_52264
+void NamedBinkMovie::UpdateVolume() {
   if (this->positions.empty()) {
     return;
   }
@@ -146,12 +155,19 @@ void NamedBinkMovie::Update() {
   }
 }
 
-// OFFSET: 0x007B04F0
-// FUNCTION: fn_09166
-void BinkMovies::Update() {
-  for (NamedBinkMovie* movie : this->m_movies) {
-    if (movie) {
-      movie->Update();
-    }
+// OFFSET: 0x007B08D0
+// FUNCTION: fn_52265
+void NamedBinkMovie::Close() {
+  if (this->decoder) {
+    delete this->decoder;
+    this->decoder = nullptr;
   }
+}
+
+// OFFSET: 0x007B0900
+// FUNCTION: fn_52154
+void BinkMovies::DeleteMovies() {
+  std::for_each(this->m_movies.begin(), this->m_movies.end(), [](NamedBinkMovie* movie) {
+    delete movie;
+  });
 }
