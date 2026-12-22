@@ -559,8 +559,10 @@ void UIBasicInfoWnd::DrawCollapsed() {
 void UIBasicInfoWnd::OnCreate(int width, int height) {
   this->AddBaseButton();
 
-  UIBitmapButton* minimizeButton = this->AddMinimizeButton("Alt+V, Ctrl+V", 0);
-  minimizeButton->Move(this->geometry.width - 14, 3);
+  {
+    UIBitmapButton* minimizeButton = this->AddMinimizeButton("Alt+V, Ctrl+V", 0);
+    minimizeButton->Move(this->geometry.width - 14, 3);
+  }
 
   this->nameText = new UIStaticText();
   this->nameText->SetSize(this->geometry.width - 20, 15);
@@ -569,23 +571,27 @@ void UIBasicInfoWnd::OnCreate(int width, int height) {
   this->nameText->SetFont(0, 12, 0, 0);
   this->AddChild(this->nameText);
 
-  this->hpBar = new UIBarGraphPlayer();
-  this->hpBar->SetValues(
-    []() -> std::int64_t { return g_session.hp; },
-    []() -> std::int64_t { return g_session.maxHp; }
-  );
-  this->hpBar->SetSize(135, 9);
-  this->hpBar->Move(-100, -100);
-  this->AddChild(this->hpBar);
+  {
+    this->hpBar = new UIBarGraphPlayer();
+    this->hpBar->SetValues(
+      []() -> std::int64_t { return g_session.hp; },
+      []() -> std::int64_t { return g_session.maxHp; }
+    );
+    this->hpBar->SetSize(135, 9);
+    this->hpBar->Move(-100, -100);
+    this->AddChild(this->hpBar);
+  }
 
-  this->spBar = new UIBarGraphPlayer();
-  this->spBar->SetValues(
-    []() -> std::int64_t { return g_session.m_sp; },
-    []() -> std::int64_t { return g_session.m_maxSp; }
-  );
-  this->spBar->SetSize(135, 9);
-  this->spBar->Move(-100, -100);
-  this->AddChild(this->spBar);
+  {
+    this->spBar = new UIBarGraphPlayer();
+    this->spBar->SetValues(
+      []() -> std::int64_t { return g_session.m_sp; },
+      []() -> std::int64_t { return g_session.m_maxSp; }
+    );
+    this->spBar->SetSize(135, 9);
+    this->spBar->Move(-100, -100);
+    this->AddChild(this->spBar);
+  }
 
   this->apBar = new UIBarGraphPlayerAP();
   this->apBar->SetValues(
