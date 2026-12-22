@@ -1,5 +1,9 @@
 #include "Render/Projection/ScreenGeometry.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Camera/Camera.h"
 #include "Contents/Map/MapSkyMgr.h"
+#include "Contents/World/World.h"
 #include "Render/Primitives/RenderPrimitivePool.h"
 #include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
@@ -7,6 +11,7 @@
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cmath>
+#include <vector>
 
 // INLINED
 static void SetScreenQuadVertex(RenderVertex& vertex, float x, float y, std::uint32_t color, float u, float v) {
@@ -117,6 +122,48 @@ void DrawDashedScreenLine(
     next = current + dashStep;
     distance = PointDistance(start, next);
   } while (length > distance);
+}
+
+// OFFSET: 0x0054E990
+// FUNCTION: fn_51707
+void DrawGroundGrid(vector3d center, int width, int height, std::uint32_t color) {
+  std::vector<ScreenPoint> points;
+  const vector3d origin = center;
+  const int left = static_cast<int>(static_cast<float>(width) * 0.5f);
+  const int right = (width & 1) + left;
+  const int top = static_cast<int>(static_cast<float>(height) * 0.5f);
+  const int bottom = (height & 1) + top;
+
+  for (int row = -top; row <= bottom; ++row) {
+    for (int column = -left; column <= right; ++column) {
+      const float x = static_cast<float>(column * 5) + origin.x;
+      const float z = static_cast<float>(row * 5) + origin.z;
+      const float y = g_modeMgr.GetGameMode()->scene->terrain->Height(x, z);
+      const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+      const vector3d position = {x - 2.5f, y, z - 2.5f};
+      float screenX;
+      float screenY;
+      float reciprocalDepth;
+      g_renderer->ProjectViewport(&position.x, view.values, &screenX, &screenY, &reciprocalDepth);
+      points.push_back(ScreenPoint(screenX, screenY));
+    }
+  }
+
+  for (int column = 0; column <= width; ++column) {
+    const std::size_t first = column;
+    const std::size_t last = column + (width + 1) * height;
+    if (first <= points.size() - 1 && last <= points.size() - 1) {
+      DrawScreenLine(points[first], points[last], 2, nullptr, color);
+    }
+  }
+
+  for (int row = 0; row <= height; ++row) {
+    const std::size_t first = row * (width + 1);
+    const std::size_t last = first + width;
+    if (first <= points.size() - 1 && last <= points.size() - 1) {
+      DrawScreenLine(points[first], points[last], 2, nullptr, color);
+    }
+  }
 }
 
 // OFFSET: 0x00915F60
