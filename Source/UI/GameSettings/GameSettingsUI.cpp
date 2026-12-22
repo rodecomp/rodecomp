@@ -3176,3 +3176,7 @@ void GameSettingsUI::CUIOptionItem::OnClickLabel() {
     }
   }
 }
+
+// OFFSET: 0x00A1AE80
+// FUNCTION: fn_51278
+CUIHScrollBar::~CUIHScrollBar() = default;

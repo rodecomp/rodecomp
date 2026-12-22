@@ -59,6 +59,7 @@ public:
 class CUIHScrollBar : public CUIVScrollBar {
 public:
   CUIHScrollBar();
+  ~CUIHScrollBar() override;
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
   void Paint() override;
