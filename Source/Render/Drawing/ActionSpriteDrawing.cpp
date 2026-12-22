@@ -181,8 +181,8 @@ void CMode::DrawCursor() {
   }
 
   g_windowMgr.SendNotice(UIM_SET_CURSOR_ACTION_FRAME, this->cursorActionFrame, 0, 0, 0, 0);
-  const int y = static_cast<int>(static_cast<float>(g_mouse.y) + this->cursorOffsetY);
-  const int x = static_cast<int>(static_cast<float>(g_mouse.x) + this->cursorOffsetX);
+  const int y = static_cast<int>(g_mouse.y + this->cursorOffsetY);
+  const int x = static_cast<int>(g_mouse.x + this->cursorOffsetX);
   DrawSpriteInl(x, y, action, sprite, this->cursorAction, this->cursorActionFrame, 1.0f, 0.0f, 0xFAFFFFFF, 0x205);
 }
 

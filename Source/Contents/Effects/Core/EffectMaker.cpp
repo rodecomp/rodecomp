@@ -91,7 +91,7 @@ void CEffectMaker::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->elapsedFrames = static_cast<unsigned>(record->delay - static_cast<float>(RandomBelow(24)));
   } else {
     const int jitter = RandomBelow(static_cast<int>(record->delay / 10.0f));
-    this->spawnInterval = static_cast<unsigned>(static_cast<float>(jitter) + record->delay - record->delay / 20.0f);
+    this->spawnInterval = static_cast<unsigned>(jitter + record->delay - record->delay / 20.0f);
     this->elapsedFrames = RandomBelow(static_cast<int>(record->delay + 1.0f));
   }
 

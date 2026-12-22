@@ -383,9 +383,9 @@ std::uint32_t CRenderer::BlendColor(std::uint32_t base, std::uint32_t overlay) {
   const SpriteColor tint = std::bit_cast<SpriteColor>(overlay);
   const float alpha = static_cast<float>(tint.alpha) / 255.0f;
   const float inverse = 1.0f - alpha;
-  color.red = static_cast<std::uint8_t>(static_cast<int>(color.red * inverse + tint.red * alpha));
-  color.green = static_cast<std::uint8_t>(static_cast<int>(tint.green * alpha + color.green * inverse));
-  color.blue = static_cast<std::uint8_t>(static_cast<int>(color.blue * inverse + tint.blue * alpha));
+  color.red = static_cast<std::uint8_t>(color.red * inverse + tint.red * alpha);
+  color.green = static_cast<std::uint8_t>(tint.green * alpha + color.green * inverse);
+  color.blue = static_cast<std::uint8_t>(color.blue * inverse + tint.blue * alpha);
   return std::bit_cast<std::uint32_t>(color);
 }
 

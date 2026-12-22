@@ -292,7 +292,7 @@ bool CMsgEffect::OnProcess() {
         return true;
       }
       const int tick = this->processTick;
-      this->render.curMotion = static_cast<int>(static_cast<float>(tick) / this->render.speed) % frames;
+      this->render.curMotion = static_cast<int>(tick / this->render.speed) % frames;
       if (this->activeMotion == 1) {
         if (this->render.curMotion >= frames - 1) {
           this->activeMotion = 0;
