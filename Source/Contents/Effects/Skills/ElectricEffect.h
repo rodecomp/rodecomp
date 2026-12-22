@@ -11,6 +11,7 @@ class CParticle;
 
 class CElectricEffect : public CEffect {
 public:
+  CElectricEffect();
   ~CElectricEffect() override;
   void Open() override;
   void OnProcess() override;
@@ -27,8 +28,8 @@ public:
 
   /* 00CC */ short angle;
   /* 00CE */ unsigned char padding_00CE[2];
-  /* 00D0 */ vector3d path[2];
-  /* 00E8 */ vector3d lastEdge[2];
+  /* 00D0 */ ZeroVector3d path[2];
+  /* 00E8 */ ZeroVector3d lastEdge[2];
   /* 0100 */ int tick;
   /* 0104 */ std::vector<CParticle*> bolts;
 };

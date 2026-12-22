@@ -1,3 +1,4 @@
+#include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Skills/ElectricEffect.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
@@ -51,6 +52,12 @@ static short HeadingFromVector(float x, float z) {
   const float nz = z / length;
   const float nx = x / length;
   return HeadingOf(nx, nz);
+}
+
+// OFFSET: 0x00B4E6D0
+// FUNCTION: fn_51385
+CElectricEffect::CElectricEffect() : CEffect(EF_NONE) {
+  this->tick = 0;
 }
 
 // OFFSET: 0x00B4E7B0
