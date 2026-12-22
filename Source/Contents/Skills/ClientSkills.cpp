@@ -256,7 +256,7 @@ __declspec(noinline) bool CSession::UpdateSkill(const CSkillInfo& value, unsigne
     } else if (CSkillInfo* extra = this->m_skillBundle.FindExtra(snapshot.id)) {
       update(*extra, snapshot, true, false);
     } else if (snapshot.available) {
-      snapshot.treePosition = UINT32_MAX;
+      snapshot.treePosition = -1;
       snapshot.canPlanLevel = 0;
       this->m_skillBundle.AddExtra(snapshot);
     }

@@ -713,7 +713,7 @@ struct SkillInfoEntry {
   }
 
   /* 0000 */ std::uint32_t skillId;
-  /* 0004 */ std::uint32_t requiredLevel;
+  /* 0004 */ std::int32_t requiredLevel;
 };
 
 class CSkillInfo {
@@ -748,9 +748,9 @@ public:
   /* 0018 */ std::uint32_t upgradable;
   /* 001C */ std::uint32_t range;
   /* 0020 */ const char* name;
-  /* 0024 */ std::uint32_t treePosition;
+  /* 0024 */ std::int32_t treePosition;
   /* 0028 */ std::uint32_t maxLevel;
-  /* 002C */ std::uint32_t canPlanLevel;
+  /* 002C */ std::int32_t canPlanLevel;
   /* 0030 */ std::int16_t learnedLevel;
   /* 0034 */ std::uint32_t apCost;
   /* 0038 */ std::vector<SkillInfoEntry> entries;
