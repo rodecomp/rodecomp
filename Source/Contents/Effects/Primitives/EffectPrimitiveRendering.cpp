@@ -4173,6 +4173,46 @@ void CEffectPrim::RenderFanBeam(matrix& wtm) {
   }
 }
 
+// OFFSET: 0x00BE34D0
+// FUNCTION: fn_50927
+void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
+  ZeroVector3d corners[4];
+  corners[0].y = y;
+  corners[1].y = y;
+  corners[2].y = y;
+  corners[3].y = y;
+  corners[0].x = x;
+  corners[0].z = z;
+  corners[1].x = x + width;
+  corners[1].z = z;
+  corners[2].x = x + width;
+  corners[2].z = z + depth;
+  corners[3].x = x;
+  corners[3].z = z + depth;
+  this->Tei_TowardScreen(corners[0], corners[1], corners[2], corners[3], this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+  this->RenderTeiRect(rpCnt, alpha, static_cast<vector3d&>(corners[0]), static_cast<vector3d&>(corners[1]), static_cast<vector3d&>(corners[2]), static_cast<vector3d&>(corners[3]), wtm, 1, tn, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+}
+
+// OFFSET: 0x00BE3640
+// FUNCTION: fn_50928
+void CEffectPrim::RenderFlatRectAtZero(int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
+  ZeroVector3d corners[4];
+  corners[0].y = 0.0f;
+  corners[1].y = 0.0f;
+  corners[2].y = 0.0f;
+  corners[3].y = 0.0f;
+  corners[0].x = x;
+  corners[0].z = z;
+  corners[1].x = x + width;
+  corners[1].z = z;
+  corners[2].x = x + width;
+  corners[2].z = z - depth;
+  corners[3].x = x;
+  corners[3].z = z - depth;
+  this->Tei_TowardScreen(corners[0], corners[1], corners[2], corners[3], this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+  this->RenderTeiRect(rpCnt, alpha, static_cast<vector3d&>(corners[0]), static_cast<vector3d&>(corners[1]), static_cast<vector3d&>(corners[2]), static_cast<vector3d&>(corners[3]), wtm, 1, tn, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+}
+
 // OFFSET: 0x00BE2DB0
 // FUNCTION: fn_19921
 void CEffectPrim::RenderStackedRings(matrix& wtm) {
