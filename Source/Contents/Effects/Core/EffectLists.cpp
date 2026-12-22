@@ -551,12 +551,9 @@ void EffectLists::SpawnLevel99(CGameActor* actor, unsigned char flag, int extra)
 
   if (aid) {
     effect = this->Find(aid, 0, EF_LEVEL99);
-    if (effect && effect->retained) {
-      goto applyLevel99;
-    }
   }
 
-  {
+  if (!effect || !effect->retained) {
     const auto allocator = this->allocators.find(EF_LEVEL99);
     if (allocator == this->allocators.end()) {
       return;
@@ -579,7 +576,6 @@ void EffectLists::SpawnLevel99(CGameActor* actor, unsigned char flag, int extra)
     this->Add(aid, effect);
   }
 
-applyLevel99:
   effect->SetParticleTexture("effect\\번개3.bmp");
   effect->SetColor(0x50, 0x50, 0xFF);
 }

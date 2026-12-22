@@ -3301,7 +3301,8 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     case ID_EXIT:
       this->SaveLogin();
       if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
-        goto quit;
+        g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
+        g_windowMgr.Schedule(this);
       }
       break;
     case ID_CHECK:
@@ -3351,7 +3352,9 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
       default: {
         g_windowMgr.Confirm(OBFUSCATE_TEXT("unknown account class found!", 0x176F138D5DD7F365ULL), 0, false, false, 0, "메시지", 280, 120, 0);
-        goto quit;
+        g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
+        g_windowMgr.Schedule(this);
+        break;
       }
       }
     }
@@ -3361,11 +3364,6 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
   default:
     return UIFrameWnd::SendMsg(sender, message, a, b, c, d);
   }
-
-quit:
-  g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
-  g_windowMgr.Schedule(this);
-  return 0;
 }
 
 // OFFSET: 0x008BE200

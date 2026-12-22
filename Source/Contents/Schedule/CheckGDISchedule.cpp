@@ -25,21 +25,20 @@ CCheckGDISchedule::CCheckGDISchedule(const std::uint64_t& timestamp, const std::
 void CCheckGDISchedule::Process(const std::uint64_t& now) {
   this->CSchedule::Process(now);
   if (GetRagConnection().CheckConnectionRuntime()) {
+    bool hooked = false;
     HMODULE gdi32 = LoadLibraryA("GDI32.dll");
     if (gdi32 != nullptr) {
       FARPROC proc = GetProcAddress(gdi32, "TextOutW");
       if (proc != reinterpret_cast<FARPROC>(TextOutW)) {
-        FreeLibrary(gdi32);
-        goto perform_check;
+        hooked = true;
       }
       FreeLibrary(gdi32);
     }
-    if (!IsDebuggerPresent()) {
+    if (!hooked && !IsDebuggerPresent()) {
       return;
     }
   }
 
-perform_check:
   if (g_serviceType != ServiceKorea) {
     return;
   }

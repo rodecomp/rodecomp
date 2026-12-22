@@ -198,23 +198,22 @@ void UINameBalloonText::Paint() {
       }
     }
   } else if (this->monsterType != MONSTER_BALLOON_NO_ICON) {
-    const char* name;
+    const char* name = nullptr;
     if (this->monsterType == MONSTER_BALLOON_BOSS) {
       name = "유저인터페이스\\montype_boss.bmp";
     } else if (this->monsterType == MONSTER_BALLOON_MVP) {
       name = "유저인터페이스\\montype_mvp.bmp";
-    } else {
-      goto lines;
     }
 
-    CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
-    if (icon) {
-      this->DrawBitmap(0, 0, icon, true);
-      x += icon->image.width;
+    if (name) {
+      CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+      if (icon) {
+        this->DrawBitmap(0, 0, icon, true);
+        x += icon->image.width;
+      }
     }
   }
 
-lines:
   for (auto line = this->m_lines.begin(); line != this->m_lines.end(); ++line) {
     this->DrawOutlinedText(
       x, y, line->c_str(), static_cast<unsigned>(line->size()), this->m_textColor, this->m_outlineColor, 0, g_nameBalloonFontHeight,

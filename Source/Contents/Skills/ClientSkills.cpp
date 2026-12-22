@@ -399,21 +399,24 @@ bool CSession::EquipAlternateCostumeItem(const ITEM_INFO& item) {
 // OFFSET: 0x00E07930
 // FUNCTION: fn_23747
 void CSession::AddStackedItem(ITEM_INFO item) {
+  bool stacked = false;
   for (int index = 0; index < 5; ++index) {
     if (this->selectionItems[index].quantity != 0 && this->selectionItems[index].itemIndex == item.itemIndex) {
       this->selectionItems[index].quantity += item.quantity;
-      goto refresh;
-    }
-  }
-
-  for (int index = 0; index < 5; ++index) {
-    if (this->selectionItems[index].quantity == 0) {
-      this->selectionItems[index] = item;
+      stacked = true;
       break;
     }
   }
 
-refresh:
+  if (!stacked) {
+    for (int index = 0; index < 5; ++index) {
+      if (this->selectionItems[index].quantity == 0) {
+        this->selectionItems[index] = item;
+        break;
+      }
+    }
+  }
+
   if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.rodexComposeWnd)) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }

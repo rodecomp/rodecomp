@@ -262,9 +262,8 @@ bool CGameActor::ProcessState() {
         this->SetFrameSequence(0x60, 2, 2, 0x60, 2, 1, 3000, 0);
       }
       mode->SetFollowTicks(0, 0);
-      this->lastProcessStateTime = timeGetTime();
-      this->lastServerTime = serverTime;
-      goto applyHeight;
+      moved = 1;
+      break;
     }
 
   case ST_ATTACK:
@@ -406,7 +405,6 @@ bool CGameActor::ProcessState() {
   this->lastProcessStateTime = timeGetTime();
   this->lastServerTime = serverTime;
   if (moved != 0) {
-  applyHeight:
     this->placement.position.y = world->terrain->Height(this->placement.position.x, this->placement.position.z);
     const vector3d& delta = this->positionDelta;
     this->placement.position += delta;
