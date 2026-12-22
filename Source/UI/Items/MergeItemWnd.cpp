@@ -395,26 +395,30 @@ void CMergeItemWnd::CancelMerge() {
   g_windowMgr.CloseWindow(WID_MERGEITEMWND);
 }
 
+// OFFSET: 0x007E06B0
+// FUNCTION: fn_51037
+void CMergeItemWnd::SetItems(const std::int16_t* ids, int count) {
+  this->m_itemCount = count;
+  for (int index = 0; index < this->m_itemCount; ++index) {
+    UICheckBox* box = new UICheckBox();
+    box->SetSize(120, 12);
+    box->SetBitmaps("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp");
+    box->m_message = ids[index];
+    box->SetHidden(true);
+    box->m_notify = 1;
+    this->m_items.push_back(box);
+    this->AddChild(box);
+  }
+  this->FitToGrid(this->geometry.width, this->geometry.height);
+}
+
 // OFFSET: 0x007E01E0
 // FUNCTION: fn_09675
 int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t) {
   switch (message) {
-  case UM_SETINFO: {
-    this->m_itemCount = argument2;
-    const std::int16_t* ids = reinterpret_cast<const std::int16_t*>(argument1);
-    for (int index = 0; index < this->m_itemCount; ++index) {
-      UICheckBox* box = new UICheckBox();
-      box->SetSize(120, 12);
-      box->SetBitmaps("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp");
-      box->m_message = ids[index];
-      box->SetHidden(true);
-      box->m_notify = 1;
-      this->m_items.push_back(box);
-      this->AddChild(box);
-    }
-    this->FitToGrid(this->geometry.width, this->geometry.height);
+  case UM_SETINFO:
+    this->SetItems(reinterpret_cast<const std::int16_t*>(argument1), argument2);
     break;
-  }
   case UM_REFRESH:
     this->UpdateItemQuantity(argument1, argument2);
     break;
