@@ -81,6 +81,12 @@ std::string EquipmentResourceMgr::GetRobeSprName(int robe, int) {
   return name;
 }
 
+// OFFSET: 0x00BAC880
+// FUNCTION: fn_50924
+std::string EquipmentResourceMgr::GetRobeName(int robe, int) {
+  return g_session.GetRobeName(robe);
+}
+
 // OFFSET: 0x00BAC8E0
 // FUNCTION: fn_19757
 std::string EquipmentResourceMgr::GetShieldResourceName(int type, int job, int sex, int shield, int costumeJob) {
