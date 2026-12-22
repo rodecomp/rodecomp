@@ -1674,6 +1674,9 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
     }
     this->ProcessEmitter(emitter);
     break;
+  case ABYSS_PARTICLE_LOOP:
+    this->ProcessEmitter(emitter);
+    break;
   case ABYSS_PARTICLE_DIE:
     if (IsEmitterAlive(emitter) != true) {
       FreeParticle(emitter);
@@ -1682,9 +1685,6 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
       entry.emitter = nullptr;
       return;
     }
-    this->ProcessEmitter(emitter);
-    break;
-  case ABYSS_PARTICLE_LOOP:
     this->ProcessEmitter(emitter);
     break;
   }
@@ -1697,12 +1697,13 @@ __forceinline void CFromTheAbyssEffect::ProcessEmitter(CEZ2STRParticle* emitter)
     return;
   }
 
-  const vector3d origin = *&this->positionVector;
+  const vector3d origin = this->positionVector;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
   vector3d viewPosition = Transformed(view, origin);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
   viewPosition += emitter->offset;
-  emitter->position = Transformed(inverse, viewPosition);
+  vector3d& position = emitter->position;
+  position = Transformed(inverse, viewPosition);
   emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
