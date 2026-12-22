@@ -1037,6 +1037,7 @@ public:
   void ResetAlternateCostumeItems();
   void RestoreSelectionItems();
   void ClearQuickSlots();
+  bool IsSameShortcut(NormalItemSlot slot, unsigned char enabled, int itemId, int value, int unused) const;
   void ClearShortcutSlots();
   void ClearSecondaryShortcutSlots();
   void ClearHotkeySkillLevels();
@@ -1114,6 +1115,10 @@ public:
   int CountDistinctCostumeItems() const;
   int CountDistinctEquippedItems() const;
   int GetDefaultOptionValue(const char* name, int fallback) const;
+  float GetDefaultOptionValue(const char* name, float fallback) const;
+  std::string GetDefaultOptionValue(const char* name, const char* fallback) const;
+  void UpdateExtraSkill(CSkillInfo& value, unsigned char notify);
+  void UpdateGroupedSkill(CSkillInfo value, unsigned char notify);
   int FindActorSkillAnimationValue(int key) const;
   CSkillInfo AdditionalSkillAt(int index) const;
   CSkillInfo HomunSkillAt(int index) const;
@@ -1122,6 +1127,11 @@ public:
   void DeleteProhibitionLog(std::uint32_t aid, std::uint32_t minutes);
   void AddProhibitionLog(std::uint32_t aid, std::uint32_t minutes);
   void LoadProhibitionLog();
+  void SaveProhibitionLog();
+  void WriteProhibitionNumber(CFile& file, int value);
+  const char* GetNavigationMapSubName();
+  const char* GetItemIdText(std::uint32_t id);
+  void SetPlayerInfo(int job, int flag, const char* playerNameKey, int moveSpeed);
   void ResetPetEggAndJob();
   int ProcessEmotionShortcut(const char* text);
   int IsAdminSubMode(int subMode);

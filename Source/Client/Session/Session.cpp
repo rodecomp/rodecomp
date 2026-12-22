@@ -1089,6 +1089,23 @@ ITEM_INFO* CSession::FindInventoryItemByItemId(int itemId, bool identifiedOnly) 
   return FindItemInListByItemId(this->m_inventoryItems, itemId, identifiedOnly);
 }
 
+// OFFSET: 0x00DDD8B0
+// FUNCTION: fn_51076
+const char* CSession::GetItemIdText(std::uint32_t id) {
+  const ITEM_INFO item = this->LookupClientItemByIdentity(id);
+  if (item.itemIndex > 0) {
+    return item.itemId.c_str();
+  }
+
+  for (int index = 0; index < 10; ++index) {
+    if (this->equippedItems[index].quantity == 1 && this->equippedItems[index].itemIndex == id) {
+      return this->equippedItems[index].itemId.c_str();
+    }
+  }
+
+  return "검은물약";
+}
+
 // OFFSET: 0x00DDD9A0
 // FUNCTION: fn_23390
 int CSession::GetInventoryItemCount(int itemId) const {
@@ -1122,6 +1139,15 @@ ITEM_INFO CSession::GetInventoryCategoryItemInfoBySequence(int list, int index) 
   }
 
   return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDF660
+// FUNCTION: fn_51077
+const char* CSession::GetNavigationMapSubName() {
+  std::string map(this->m_navigationPlayerMap);
+  map += ".rsw";
+  CMapInfoMgr* manager = g_mapInfoMgr;
+  return manager->GetSignSubName(map.c_str());
 }
 
 // OFFSET: 0x00DDF7B0
@@ -2409,6 +2435,104 @@ void CSession::SetOtherExchangeMoney(int value) {
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
+}
+
+// OFFSET: 0x00DFFD60
+// FUNCTION: fn_51078
+void CSession::SetPlayerInfo(int job, int flag, const char* playerNameKey, int moveSpeed) {
+  this->m_job = job;
+  switch (job) {
+  case JT_CHICKEN2:
+    this->m_job = JT_CRUSADER;
+    break;
+  case JT_CHICKEN:
+    this->m_job = JT_KNIGHT;
+    break;
+  case JT_CHICKEN_H:
+    this->m_job = JT_KNIGHT_H;
+    break;
+  case JT_CHICKEN_B:
+    this->m_job = JT_KNIGHT_B;
+    break;
+  case JT_STAR2:
+    this->m_job = JT_STAR;
+    break;
+  case JT_CHICKEN2_H:
+    this->m_job = JT_CRUSADER_H;
+    break;
+  case JT_CHICKEN2_B:
+    this->m_job = JT_CRUSADER_B;
+    break;
+  case JT_ROYAL_CHICKEN_H:
+    this->m_job = JT_ROYAL_GUARD_H;
+    break;
+  case JT_ROYAL_CHICKEN_B:
+    this->m_job = JT_ROYAL_GUARD_B;
+    break;
+  case JT_ROYAL_CHICKEN:
+    this->m_job = JT_ROYAL_GUARD;
+    break;
+  case JT_RUNE_CHICKEN_B:
+    this->m_job = JT_RUNE_KNIGHT_B;
+    break;
+  case JT_RUNE_CHICKEN:
+  case JT_RUNE_CHICKEN2:
+  case JT_RUNE_CHICKEN3:
+  case JT_RUNE_CHICKEN4:
+  case JT_RUNE_CHICKEN5:
+    this->m_job = JT_RUNE_KNIGHT;
+    break;
+  case JT_RUNE_CHICKEN_H:
+  case JT_RUNE_CHICKEN2_H:
+  case JT_RUNE_CHICKEN3_H:
+  case JT_RUNE_CHICKEN4_H:
+  case JT_RUNE_CHICKEN5_H:
+    this->m_job = JT_RUNE_KNIGHT_H;
+    break;
+  case JT_WOLF_RANGER:
+    this->m_job = JT_RANGER;
+    break;
+  case JT_WOLF_RANGER_H:
+    this->m_job = JT_RANGER_H;
+    break;
+  case JT_WOLF_RANGER_B:
+    this->m_job = JT_RANGER_B;
+    break;
+  case JT_MADOGEAR:
+    this->m_job = JT_MECHANIC;
+    break;
+  case JT_MADOGEAR_H:
+    this->m_job = JT_MECHANIC_H;
+    break;
+  case JT_MADOGEAR_B:
+    this->m_job = JT_MECHANIC_B;
+    break;
+  case JT_STAR2_B:
+    this->m_job = JT_STAR_B;
+    break;
+  case JT_STAR2_EMPEROR_B:
+    this->m_job = JT_STAR_EMPEROR_B;
+    break;
+  case JT_WOLF_WINDHAWK:
+    this->m_job = JT_WINDHAWK;
+    break;
+  case JT_MEISTER_MADOGEAR:
+    this->m_job = JT_MEISTER;
+    break;
+  case JT_DRAGON_KNIGHT_CHICKEN:
+    this->m_job = JT_DRAGON_KNIGHT;
+    break;
+  case JT_IMPERIAL_GUARD_CHICKEN:
+    this->m_job = JT_IMPERIAL_GUARD;
+    break;
+  case JT_SKY_EMPEROR2:
+    this->m_job = JT_SKY_EMPEROR;
+    break;
+  }
+
+  this->SetFlag(flag);
+  this->m_moveSpeed = moveSpeed;
+  std::strcpy(reinterpret_cast<char*>(this->m_playerNameKey), playerNameKey);
 }
 
 // OFFSET: 0x00E000D0

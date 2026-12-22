@@ -220,6 +220,121 @@ void CSession::RemoveSkill(std::uint32_t id) {
   }
 }
 
+// OFFSET: 0x00E07880
+// FUNCTION: fn_51069
+void CSession::UpdateExtraSkill(CSkillInfo& value, unsigned char notify) {
+  if (CSkillInfo* extra = this->m_skillBundle.FindExtra(value.id)) {
+    extra->level = value.level;
+    std::memcpy(&extra->spCost, &value.spCost, sizeof(extra->spCost));
+    std::memcpy(&extra->range, &value.range, sizeof(extra->range));
+    std::memcpy(&extra->upgradable, &value.upgradable, sizeof(extra->upgradable));
+    std::memcpy(&extra->type, &value.type, sizeof(extra->type));
+    extra->apCost = value.apCost;
+    if (notify == 1) {
+      this->NotifySkillWindows();
+    }
+  } else if (value.available) {
+    value.treePosition = -1;
+    value.canPlanLevel = 0;
+    this->m_skillBundle.AddExtra(value);
+  }
+
+  if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
+    const int saved = this->UseLevel(static_cast<int>(value.id));
+    if (saved <= 0 || saved > value.level) {
+      this->m_skillBundle.SetSkillValue(static_cast<int>(value.id), value.level);
+    }
+  }
+}
+
+// OFFSET: 0x00E07700
+// FUNCTION: fn_51070
+void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
+  if (CSkillInfo* grouped = this->m_skillBundle.FindGrouped(value.id)) {
+    grouped->level = value.level;
+    std::memcpy(&grouped->spCost, &value.spCost, sizeof(grouped->spCost));
+    std::memcpy(&grouped->range, &value.range, sizeof(grouped->range));
+    std::memcpy(&grouped->upgradable, &value.upgradable, sizeof(grouped->upgradable));
+    std::memcpy(&grouped->type, &value.type, sizeof(grouped->type));
+    grouped->learnedLevel = value.learnedLevel;
+    grouped->apCost = value.apCost;
+    if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
+      const int saved = this->UseLevel(static_cast<int>(value.id));
+      if (saved <= 0 || saved > value.level) {
+        this->m_skillBundle.SetSkillValue(static_cast<int>(value.id), value.level);
+      }
+    }
+    if (notify) {
+      this->NotifySkillWindows();
+    }
+  } else if (value.available) {
+    if (CSkillInfo* extra = this->m_skillBundle.FindExtra(value.id)) {
+      extra->level = value.level;
+      std::memcpy(&extra->spCost, &value.spCost, sizeof(extra->spCost));
+      std::memcpy(&extra->range, &value.range, sizeof(extra->range));
+      std::memcpy(&extra->upgradable, &value.upgradable, sizeof(extra->upgradable));
+      std::memcpy(&extra->type, &value.type, sizeof(extra->type));
+      extra->apCost = value.apCost;
+      if (notify == 1) {
+        this->NotifySkillWindows();
+      }
+    } else if (value.available) {
+      value.treePosition = -1;
+      value.canPlanLevel = 0;
+      this->m_skillBundle.AddExtra(value);
+    }
+
+    if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
+      const int saved = this->UseLevel(static_cast<int>(value.id));
+      if (saved <= 0 || saved > value.level) {
+        this->m_skillBundle.SetSkillValue(static_cast<int>(value.id), value.level);
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00E090E0
+// FUNCTION: fn_51071
+float CSession::GetDefaultOptionValue(const char* name, float fallback) const {
+  double value = -1.0;
+  this->m_hotkeyScript->Call("l_GetDefaultOptionValue", "s>l", name, &value);
+  if (value == -1.0) {
+    return fallback;
+  }
+
+  return static_cast<float>(value);
+}
+
+// OFFSET: 0x00E092D0
+// FUNCTION: fn_51072
+std::string CSession::GetDefaultOptionValue(const char* name, const char* fallback) const {
+  const char* value = nullptr;
+  this->m_hotkeyScript->Call("l_GetDefaultOptionValue", "s>s", name, &value);
+  if (!value) {
+    return fallback;
+  }
+
+  if (std::strcmp(value, "-1") == 0) {
+    return fallback;
+  }
+
+  return value;
+}
+
+// OFFSET: 0x00E08640
+// FUNCTION: fn_51073
+bool CSession::IsSameShortcut(NormalItemSlot slot, unsigned char enabled, int itemId, int value, int) const {
+  if (itemId == slot.itemId && value == slot.value && enabled == slot.enabled) {
+    return true;
+  }
+
+  if (!CSkillInfo::UsesLevel(slot.itemId) && itemId == slot.itemId && enabled == slot.enabled) {
+    return true;
+  }
+
+  return false;
+}
+
 // OFFSET: 0x00E07520
 // FUNCTION: fn_23745
 bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify) {
@@ -1043,6 +1158,89 @@ void CSession::FindLatestCompletedAchievements(int* second, int* first) {
       }
     }
   }
+}
+
+// OFFSET: 0x00E25150
+// FUNCTION: fn_51074
+void CSession::WriteProhibitionNumber(CFile& file, int value) {
+  char text[256];
+  std::sprintf(text, "%d", value);
+  file.Write(text, static_cast<int>(std::strlen(text)));
+  file.Write(" - ", 3);
+}
+
+// OFFSET: 0x00E25340
+// FUNCTION: fn_51075
+void CSession::SaveProhibitionLog() {
+  int count = static_cast<int>(this->m_prohibitionLog.size());
+  if (count == 0) {
+    return;
+  }
+
+  CFile file;
+  char path[256];
+  GetCurrentDirectoryA(sizeof(path), path);
+  char* data = std::strstr(path, "\\data");
+  if (data) {
+    std::memcpy(path, path, data - path);
+  }
+  std::strcat(path, "\\ProhibitionLog.gd");
+
+  int length;
+  file.Open(path, 0x1001, true, false);
+  file.Write(&count, 4);
+  for (int index = 0; index < count; ++index) {
+    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].name)) + 1;
+    file.Write(&length, 4);
+    file.Write(this->m_prohibitionLog[index].name, length);
+    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].ownerName)) + 1;
+    file.Write(&length, 4);
+    file.Write(this->m_prohibitionLog[index].ownerName, length);
+    file.Write(&this->m_prohibitionLog[index].aid, 4);
+    file.Write(&this->m_prohibitionLog[index].accountId, 4);
+    file.Write(&this->m_prohibitionLog[index].minutes, 4);
+    file.Write(&this->m_prohibitionLog[index].date, 4);
+    file.Write(&this->m_prohibitionLog[index].time, 4);
+  }
+  file.Close();
+
+  GetCurrentDirectoryA(sizeof(path), path);
+  data = std::strstr(path, "\\data");
+  if (data) {
+    std::memcpy(path, path, data - path);
+  }
+  std::strcat(path, "\\ProhibitionLog.txt");
+
+  file.Open(path, 0x1001, true, false);
+  for (int index = 0; index < count; ++index) {
+    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].name)) + 1;
+    file.Write(this->m_prohibitionLog[index].name, length);
+    file.Write(" - ", 3);
+    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].ownerName)) + 1;
+    file.Write(this->m_prohibitionLog[index].ownerName, length);
+    file.Write(" - ", 3);
+    char number[256];
+    std::sprintf(number, "%d", this->m_prohibitionLog[index].aid);
+    file.Write(number, static_cast<int>(std::strlen(number)));
+    file.Write(" - ", 3);
+    std::sprintf(number, "%d", this->m_prohibitionLog.data()[index].accountId);
+    file.Write(number, static_cast<int>(std::strlen(number)));
+    file.Write(" - ", 3);
+
+    char text[256];
+    const std::uint32_t time = this->m_prohibitionLog[index].time;
+    const std::uint32_t date = this->m_prohibitionLog[index].date;
+    const std::uint32_t year = date >> 16;
+    const int month = static_cast<std::uint8_t>(date >> 8);
+    const int day = static_cast<std::uint8_t>(date);
+    const int hour = static_cast<std::uint8_t>(time >> 16);
+    const int minute = static_cast<std::uint8_t>(time >> 8);
+    const int second = static_cast<std::uint8_t>(time);
+    std::sprintf(text, "%d분채금\t%d년 %d월 %d일\t%d시 %d분 %d초", this->m_prohibitionLog[index].minutes, year, month, day, hour, minute, second);
+    file.Write(text, static_cast<int>(std::strlen(text)));
+    file.Write("\r\n", 2);
+  }
+  file.Close();
 }
 
 // OFFSET: 0x00E19580
