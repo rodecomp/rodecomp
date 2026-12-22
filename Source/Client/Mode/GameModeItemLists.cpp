@@ -42,9 +42,11 @@ namespace {
     /* 0042 */ unsigned char etcTab : 1;
   };
 
-  struct InventoryStartHeader {
-    /* 0000 */ std::int16_t length;
-    /* 0002 */ unsigned char listType;
+  struct InventoryStartPacket {
+    /* 0000 */ std::int16_t id;
+    /* 0002 */ std::int16_t length;
+    /* 0004 */ unsigned char listType;
+    /* 0005 */ char title[1];
   };
 #pragma pack(pop)
 
@@ -235,10 +237,11 @@ void CGameMode::ReceiveEquipListPart(unsigned char listType, int count, const un
 
 // OFFSET: 0x00D44600
 // FUNCTION: fn_21835
-void CGameMode::ReceiveInventoryStart(const unsigned char* packet) {
-  const InventoryStartHeader& header = *reinterpret_cast<const InventoryStartHeader*>(g_gameModePacketBuffer + 2);
-  const int length = header.length - 5;
-  const unsigned char listType = header.listType;
+void CGameMode::ReceiveInventoryStart(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const InventoryStartPacket*>(data);
+  const auto* header = reinterpret_cast<const InventoryStartPacket*>(g_gameModePacketBuffer);
+  const int length = header->length - offsetof(InventoryStartPacket, title);
+  const unsigned char listType = header->listType;
   if (length > 24) {
     return;
   }
@@ -247,7 +250,7 @@ void CGameMode::ReceiveInventoryStart(const unsigned char* packet) {
   case INVTYPE_STORAGE:
   case INVTYPE_GUILD_STORAGE: {
     char title[24] = {};
-    memcpy_s(title, sizeof(title), packet + 5, length);
+    memcpy_s(title, sizeof(title), packet->title, length);
     UIItemStoreWnd* window = static_cast<UIItemStoreWnd*>(g_windowMgr.EnsureWindow(WID_ITEMSTOREWND));
     if (window) {
       const std::size_t titleLength = std::strlen(title);

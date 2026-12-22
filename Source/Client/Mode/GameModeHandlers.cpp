@@ -150,6 +150,15 @@ struct RuneSetGradesPacket : RuneListPacket {
 struct RuneRewardStepsPacket : RuneListPacket {
   /* 0009 */ RuneRewardStepEntry entries[1];
 };
+
+struct RuneDecomposeResultPacket {
+  /* 0000 */ std::uint16_t id;
+  /* 0002 */ int itemIds[8];
+  /* 0022 */ std::int16_t counts[8];
+  /* 0032 */ unsigned char result;
+};
+static_assert(sizeof(RuneDecomposeResultPacket) == 0x33);
+
 struct PackageItemTestEntry {
   /* 0000 */ int itemId;
   /* 0004 */ std::uint16_t rate;
@@ -1969,19 +1978,20 @@ void CGameMode::ReceiveGameOptions(int count, const GameOptionEntry* entries) {
 void CGameMode::ReceiveActorClanName(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ActorClanNamePacket*>(data);
   const char* name = packet->name;
-  const int length = packet->length - 8;
+  const int length = packet->length - offsetof(ActorClanNamePacket, name);
   const std::uint32_t aid = packet->aid;
   this->nameCard.SetValue3(aid, std::string(name, name + length));
 }
 
 // OFFSET: 0x00D66470
 // FUNCTION: fn_22013
-void CGameMode::ReceiveRuneRewardPacket(const unsigned char* packet) {
+void CGameMode::ReceiveRuneRewardPacket(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const RuneDecomposeResultPacket*>(data);
   if (!packet) {
     return;
   }
 
-  switch (packet[0x32]) {
+  switch (packet->result) {
   case RUNE_DECOMPOSE_SUCCESS: {
     CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNE_BROKEN, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     const vector3d offset = {598.0f, 219.0f, 0.0f};
@@ -2059,7 +2069,7 @@ void CGameMode::ReceiveRuneActivation(const unsigned char* data) {
   }
 
   int count = packet->count;
-  const int size = packet->length - 9;
+  const int size = packet->length - sizeof(RuneListPacket);
   if (size != count * sizeof(std::uint32_t)) {
     count = size / sizeof(std::uint32_t);
   }
@@ -2089,7 +2099,7 @@ void CGameMode::ReceiveRuneSetGrades(const unsigned char* data) {
   }
 
   int count = packet->count;
-  const int size = packet->length - 9;
+  const int size = packet->length - sizeof(RuneListPacket);
   if (size != count * sizeof(RuneSetGradeEntry)) {
     count = size / sizeof(RuneSetGradeEntry);
   }

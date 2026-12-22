@@ -4899,7 +4899,7 @@ static_assert(offsetof(ShopItemListPacket, entries) == 5);
 // FUNCTION: fn_22148
 void CGameMode::ReceiveShopItemList(const unsigned char* data) {
   const ShopItemListPacket* packet = reinterpret_cast<const ShopItemListPacket*>(data);
-  const int count = (packet->length - 5) / sizeof(ShopItemPacketEntry);
+  const int count = (packet->length - offsetof(ShopItemListPacket, entries)) / sizeof(ShopItemPacketEntry);
   const int shopId = g_session.FindShopId("");
   if (shopId != -1) {
     g_session.SetShopFlag(shopId, packet->flag != 0);
