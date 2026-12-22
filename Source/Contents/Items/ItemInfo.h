@@ -103,11 +103,15 @@ struct ITEM_INFO {
   void SetCard(const int& card, const int& index);
   int GetItemId() const;
   bool HasSpecialCard() const;
+  bool IsWeddingRing() const;
   bool IsApprenticeItem() const;
   bool IsForgeMaterial() const;
   bool IsElementalStone() const;
   bool IsAboveItemId600() const;
   int Refine(char* output, int& capacity, unsigned char consume) const;
+  void AddWritten(int written, int& total, int& capacity, unsigned char consume) const;
+  int WriteText(char* output, int& capacity, const char* text, unsigned char consume) const;
+  int FormatText(char* output, int& capacity, unsigned char consume, const char* format, ...) const;
   int GetIdDisplayName(char* output, int& capacity, unsigned char consume) const;
   int UnidentifiedName(char* output, int& capacity, unsigned char consume) const;
   const std::vector<const char*>& Description() const;

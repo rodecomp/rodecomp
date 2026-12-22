@@ -474,6 +474,13 @@ bool ITEM_INFO::IsApprenticeItem() const {
   return id - 9001u <= 498u || id - 10000u <= 999u;
 }
 
+// OFFSET: 0x006D88F0
+// FUNCTION: fn_52147
+bool ITEM_INFO::IsWeddingRing() const {
+  const int id = std::atoi(this->itemId.c_str());
+  return id == ITEMID_BRIDEGROOM_RING || id == ITEMID_BRIDE_RING;
+}
+
 // OFFSET: 0x006D8920
 // FUNCTION: fn_06601
 bool ITEM_INFO::IsForgeMaterial() const {
@@ -533,6 +540,17 @@ void ITEM_INFO::SetOption(ItemOptionRecord option, const int& index) {
 void ITEM_INFO::SetCard(const int& card, const int& index) {
   if (index < 4) {
     std::memcpy(&this->cards[index], &card, sizeof(card));
+  }
+}
+
+// OFFSET: 0x006D95B0
+// FUNCTION: fn_52148
+void ITEM_INFO::AddWritten(int written, int& total, int& capacity, unsigned char consume) const {
+  if (written > 0) {
+    total += written;
+    if (consume) {
+      capacity -= written;
+    }
   }
 }
 

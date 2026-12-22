@@ -95,20 +95,21 @@ namespace {
 
     return true;
   }
+}
 
-  // INLINED
-  __forceinline int CopyText(char* output, int& capacity, unsigned char consume, const char* text) {
-    const int error = strncpy_s(output, capacity, text, _TRUNCATE);
-    if (error != 0 && error != 80) {
-      return 0;
-    }
-
-    const int written = !output ? 0 : static_cast<int>(strnlen(output, capacity));
-    if (consume) {
-      capacity -= written;
-    }
-    return written;
+// OFFSET: 0x006D95D0
+// FUNCTION: fn_52149
+__forceinline int ITEM_INFO::WriteText(char* output, int& capacity, const char* text, unsigned char consume) const {
+  const int error = strncpy_s(output, capacity, text, _TRUNCATE);
+  if (error != 0 && error != 80) {
+    return 0;
   }
+
+  const int written = !output ? 0 : static_cast<int>(strnlen(output, capacity));
+  if (consume) {
+    capacity -= written;
+  }
+  return written;
 }
 
 // OFFSET: 0x006D77E0
@@ -158,7 +159,7 @@ int ITEM_INFO::Creator(char* output, int& capacity, unsigned char consume) const
     name = LookupMessage(MSI_NAMELESS_USER);
   }
 
-  return CopyText(output, capacity, consume, name.c_str());
+  return this->WriteText(output, capacity, name.c_str(), consume);
 }
 
 // OFFSET: 0x006D6F50
@@ -319,9 +320,9 @@ namespace {
     const int id = std::atoi(item.itemId.c_str());
     const char* name = FindItemDescription(id, g_itemDescriptions).identifiedName;
     if (name) {
-      return CopyText(output, capacity, consume, name);
+      return item.WriteText(output, capacity, name, consume);
     }
-    return CopyText(output, capacity, consume, g_emptyItemName);
+    return item.WriteText(output, capacity, g_emptyItemName, consume);
   }
 }
 
@@ -538,15 +539,21 @@ int ITEM_INFO::SlotCount() const {
   return FindItemDescription(id, g_itemDescriptions).slots;
 }
 
+// OFFSET: 0x006D7740
+// FUNCTION: fn_52150
+const char* TextIfPositive(int count, const char* text) {
+  return count > 0 ? text : "";
+}
+
 // OFFSET: 0x006D7760
 // FUNCTION: fn_06594
 int ITEM_INFO::UnidentifiedName(char* output, int& capacity, unsigned char consume) const {
   const int id = std::atoi(this->itemId.c_str());
   const ITEM_DESC& desc = FindItemDescription(id, g_itemDescriptions);
   if (desc.unidentifiedName) {
-    return CopyText(output, capacity, consume, desc.unidentifiedName);
+    return this->WriteText(output, capacity, desc.unidentifiedName, consume);
   }
-  return CopyText(output, capacity, consume, " ");
+  return this->WriteText(output, capacity, " ", consume);
 }
 
 // OFFSET: 0x006D3770
@@ -885,18 +892,18 @@ int ITEM_INFO::Element(char* output, int& capacity, unsigned char consume) const
   case ELE_NEUTRAL: {
     const int id = std::atoi(this->itemId.c_str());
     if (id == 2634 || id == 2635) {
-      return CopyText(output, capacity, consume, LookupMessage(MSI_MANUFACTURED_MARRIAGERING_ITEM));
+      return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_MARRIAGERING_ITEM), consume);
     }
-    return CopyText(output, capacity, consume, LookupMessage(MSI_MANUFACTURED_NORMAL_ITEM));
+    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_NORMAL_ITEM), consume);
   }
   case ELE_WATER:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_MANUFACTURED_ICE_ITEM));
+    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_ICE_ITEM), consume);
   case ELE_EARTH:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_MANUFACTURED_EARTH_ITEM));
+    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_EARTH_ITEM), consume);
   case ELE_FIRE:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_MANUFACTURED_FIRE_ITEM));
+    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_FIRE_ITEM), consume);
   case ELE_WIND:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_MANUFACTURED_WIND_ITEM));
+    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_WIND_ITEM), consume);
   default:
     return 0;
   }
@@ -907,14 +914,33 @@ int ITEM_INFO::Element(char* output, int& capacity, unsigned char consume) const
 int ITEM_INFO::Star(char* output, int& capacity, unsigned char consume) const {
   switch (reinterpret_cast<const unsigned char*>(this->cards)[5]) {
   case 5:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_ONE_STARPIECE));
+    return this->WriteText(output, capacity, LookupMessage(MSI_ONE_STARPIECE), consume);
   case 10:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_TWO_STARPIECE));
+    return this->WriteText(output, capacity, LookupMessage(MSI_TWO_STARPIECE), consume);
   case 15:
-    return CopyText(output, capacity, consume, LookupMessage(MSI_THREE_STARPIECE));
+    return this->WriteText(output, capacity, LookupMessage(MSI_THREE_STARPIECE), consume);
   default:
     return 0;
   }
+}
+
+// OFFSET: 0x006D6D00
+// FUNCTION: fn_52151
+int ITEM_INFO::FormatText(char* output, int& capacity, unsigned char consume, const char* format, ...) const {
+  if (!output) {
+    return 0;
+  }
+
+  va_list arguments;
+  va_start(arguments, format);
+  _vsnprintf_s(output, capacity, _TRUNCATE, format, arguments);
+  va_end(arguments);
+
+  const int written = static_cast<int>(strnlen(output, capacity));
+  if (consume) {
+    capacity -= written;
+  }
+  return written;
 }
 
 // OFFSET: 0x006D6D50
