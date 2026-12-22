@@ -416,6 +416,12 @@ void CEnchantMgr::SetSuccessRate(uint64_t group, uint32_t optionKey, uint64_t ra
   m_enchants[group].options[optionKey].successRate = rate;
 }
 
+// OFFSET: 0x00684EE0
+// FUNCTION: fn_52145
+void CEnchantMgr::SetRequest(int16_t packetType, uint64_t group, int16_t index, int16_t slot) {
+  m_request = EnchantRequest{packetType, group, index, slot};
+}
+
 // OFFSET: 0x00686BF0
 // FUNCTION: fn_05568
 int L_AddRandomUpgradeEnchant(lua_State* L) {

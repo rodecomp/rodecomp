@@ -107,6 +107,7 @@ public:
   void SetSlotOrder(uint64_t group, const std::vector<int>& slots);
   void SetSuccessRate(uint64_t group, uint32_t optionKey, uint64_t rate);
   void SetEnchant(uint64_t group, uint32_t optionKey, uint32_t slot, const std::map<std::string, uint64_t>& enchants);
+  void SetRequest(int16_t packetType, uint64_t group, int16_t index, int16_t slot);
   void SendCloseEnchant();
   void OpenEnchant(uint64_t group);
   void HandleEnchantResult(int messageId, int itemId);
