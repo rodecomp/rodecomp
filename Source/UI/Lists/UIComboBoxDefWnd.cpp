@@ -203,7 +203,7 @@ int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
 
     return 0;
   case UM_COMBOBOX_SELECTED: {
-    const int value = static_cast<int>(a);
+    const int value = a;
     if (g_windowMgr.WindowPolicy(3, this->parent->geometry.id) == 0 ||
         value < 0) {
       return 0;
@@ -215,7 +215,7 @@ int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     return 0;
   }
   case UM_CHANGEMSG: {
-    const int value = static_cast<int>(a);
+    const int value = a;
     if (value >= 0) {
       this->label->SetText(LineText(this->list, value), 0);
       this->Invalidate();
@@ -257,7 +257,7 @@ int UIItemStoreComboBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 
     return 0;
   case UM_COMBOBOX_SELECTED: {
-    const int value = static_cast<int>(a);
+    const int value = a;
     if (value < 0) {
       return 0;
     }
@@ -390,7 +390,7 @@ int UINewComboBoxCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     }
 
     this->dropped = false;
-    const int index = static_cast<int>(argument1);
+    const int index = argument1;
     if (index < 0) {
       return 0;
     }

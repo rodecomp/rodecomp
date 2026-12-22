@@ -158,7 +158,7 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     break;
 
   case UM_DOWNPUSH: {
-    const unsigned count = static_cast<unsigned>(this->lines.size());
+    const unsigned count = this->lines.size();
 
     if (count == 0) {
       break;
@@ -194,11 +194,11 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     break;
 
   case UM_SET_CALLER_WID:
-    this->targetId = static_cast<int>(a);
+    this->targetId = a;
     break;
 
   case UM_SETCURITEM:
-    this->selected = static_cast<int>(a);
+    this->selected = a;
 
     if (this->selected < 0) {
       this->selected = 0;
@@ -260,7 +260,7 @@ void UIComboBoxEx::Paint() {
 
   const int top = this->topLine;
   const int end = static_cast<int>(std::min(
-    static_cast<unsigned>((top + (this->geometry.height / this->lineHeight - this->bottomMargin))), static_cast<unsigned>(this->lines.size())
+    static_cast<unsigned>((top + (this->geometry.height / this->lineHeight - this->bottomMargin))), this->lines.size()
   ));
 
   for (int row = top; row < end; ++row) {

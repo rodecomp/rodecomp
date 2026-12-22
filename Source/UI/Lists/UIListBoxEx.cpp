@@ -158,7 +158,7 @@ void UIListBoxEx::Paint() {
 
   const int first = this->topLine;
   const int visible = this->geometry.height / this->lineHeight - this->bottomMargin;
-  const unsigned end = std::min(static_cast<unsigned>(visible + first), static_cast<unsigned>(this->lines.size()));
+  const unsigned end = std::min(static_cast<unsigned>(visible + first), this->lines.size());
 
   for (int index = first; index < static_cast<int>(end); ++index) {
     if (index == this->selected) {
@@ -169,7 +169,7 @@ void UIListBoxEx::Paint() {
     const int y = (index - first) * this->lineHeight;
     std::uint32_t color = this->lines[index].color;
     this->DrawColoredText(
-      x, y, this->lines[index].text.c_str(), static_cast<unsigned>(this->lines[index].text.size()), color, 0, 12, false
+      x, y, this->lines[index].text.c_str(), this->lines[index].text.size(), color, 0, 12, false
     );
   }
 }
@@ -307,7 +307,7 @@ void UIComboBoxEx2::Paint() {
 
   const int firstItem = this->topLine;
   const int end = static_cast<int>(std::min(
-    static_cast<unsigned>((firstItem + (geometryRef.height / this->lineHeight - this->bottomMargin))), static_cast<unsigned>(this->lines.size())
+    static_cast<unsigned>((firstItem + (geometryRef.height / this->lineHeight - this->bottomMargin))), this->lines.size()
   ));
 
   for (int row = firstItem; row < end; ++row) {
