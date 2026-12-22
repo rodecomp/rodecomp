@@ -46,6 +46,15 @@ template <class T, class D> void CUIListBoxEx<T, D>::OnCreate(int width, int hei
   this->AddChild(this->scrollBar);
 }
 
+// OFFSET: 0x00A01F10
+// FUNCTION: fn_51771
+template <>
+void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::HighlightItem(CUIListItem* item) {
+  for (EnchantUI::CUIEnchantItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A01FB0
 // FUNCTION: fn_14836
 template <>
