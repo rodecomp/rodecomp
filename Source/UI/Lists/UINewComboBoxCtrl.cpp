@@ -1,4 +1,5 @@
 #include "UI/Lists/UIComboBoxDefWnd.h"
+#include "UI/Text/UIStaticText.h"
 
 // OFFSET: 0x0086DFE0
 // FUNCTION: fn_11063
@@ -22,3 +23,17 @@ void UINewComboBoxCtrl::AddOption(std::string text) {
 // OFFSET: 0x00871420
 // FUNCTION: fn_51271
 UINewComboBoxCtrl::~UINewComboBoxCtrl() = default;
+
+// OFFSET: 0x00893FB0
+// FUNCTION: fn_52174
+void UINewComboBoxCtrl::ReplaceOption(int index, std::string text) {
+  if (static_cast<unsigned int>(index) <= this->items.size()) {
+    this->items[index] = text;
+    this->label->SetText(text.c_str(), 0);
+    this->Invalidate();
+    this->parent->Invalidate();
+    if (this->Root()) {
+      this->Root()->Invalidate();
+    }
+  }
+}

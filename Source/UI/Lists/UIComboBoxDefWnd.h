@@ -50,6 +50,7 @@ class UINewComboBoxCtrl : public UIWindow {
 public:
   ~UINewComboBoxCtrl() override;
   UINewComboBoxCtrl();
+  void ReplaceOption(int index, std::string text);
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnDblClk(int x, int y) override;
