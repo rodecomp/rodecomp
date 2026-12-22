@@ -198,11 +198,8 @@ int ProcessModuleApi::EnumerateModulesToolhelp(DWORD processId, ProcessModuleCal
 // OFFSET: 0x00AEA9D0
 // FUNCTION: fn_51455
 int ProcessModuleApi::EnumerateModules(DWORD processId, ProcessModuleCallback callback, void* argument) {
-  if (IsLegacyWindows() == TRUE) {
-    return this->EnumerateModulesToolhelp(processId, callback, argument);
-  }
-
-  return this->EnumerateModulesPsapi(processId, callback, argument);
+  return IsLegacyWindows() == TRUE ? this->EnumerateModulesToolhelp(processId, callback, argument)
+                                   : this->EnumerateModulesPsapi(processId, callback, argument);
 }
 
 // OFFSET: 0x00AEABD0
