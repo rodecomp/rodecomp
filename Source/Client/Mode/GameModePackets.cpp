@@ -1328,7 +1328,7 @@ __declspec(noinline) void CGameMode::ReceiveHuntingList(const unsigned char* pac
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   char text[256];
   const unsigned char* data = reinterpret_cast<const unsigned char*>(p + 1);
-  int size = p->length - 4;
+  int size = p->length - sizeof(PacketLengthHeader);
   if (size > 5000) {
     size = 5000;
   }
@@ -3630,7 +3630,7 @@ __declspec(noinline) void CGameMode::ReceiveCashShopBanner(int value1, int value
 // FUNCTION: fn_22188
 __declspec(noinline) void CGameMode::ReceiveWindow308TextEntries(unsigned char* packet) {
   auto* p = reinterpret_cast<WindowTextEntriesPacket*>(packet);
-  const int count = (p->length - 4) / 16;
+  const int count = (p->length - 4) / static_cast<int>(sizeof(ChatTextEntry));
   g_windowMgr.CloseWindow(WID_SHOWWARPWND);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_SHOWWARPWND);
   for (int i = 0; i < count; ++i) {
@@ -11587,7 +11587,7 @@ namespace {
 // FUNCTION: fn_21751
 void CGameMode::ReceiveActorChat(const unsigned char* data) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_CHAT*>(data);
-  const int length = p->length - 8;
+  const int length = p->length - sizeof(PACKET_ZC_NOTIFY_CHAT);
   if (length <= 0 || length > 361) {
     return;
   }
@@ -11639,7 +11639,7 @@ namespace {
 // FUNCTION: fn_21752
 void CGameMode::ReceivePartyChat(const unsigned char* data) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_CHAT_PARTY*>(data);
-  const int length = p->length - 8;
+  const int length = p->length - sizeof(PACKET_ZC_NOTIFY_CHAT_PARTY);
   const auto* message = p + 1;
   if (length <= 0 || length > 361) {
     return;
@@ -17190,7 +17190,7 @@ namespace {
 void CGameMode::ReceiveColorBroadcast(const unsigned char* data) {
   const auto* p = reinterpret_cast<const PACKET_ZC_BROADCAST2*>(data);
   char text[256];
-  std::memcpy(text, p + 1, p->packetLength - 16);
+  std::memcpy(text, p + 1, p->packetLength - sizeof(PACKET_ZC_BROADCAST2));
   const int length = static_cast<int>(std::strlen(text));
   if (g_forbiddenWords.Contains(text)) {
     std::string masked("");
@@ -24870,7 +24870,7 @@ void CGameMode::ReceiveNpcMarketItemList(const unsigned char* data) {
 // FUNCTION: fn_48710
 void CGameMode::ReceiveHuntingQuestInfo(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / 12;
+  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(PACKET_ZC_QUEST_UPDATE_sub);
   const auto* records = reinterpret_cast<const PACKET_ZC_QUEST_UPDATE_sub*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     const RenewQuestOngoingInfo &quest = g_renewQuestMgr->GetOngoingQuest(records[i].questId);
