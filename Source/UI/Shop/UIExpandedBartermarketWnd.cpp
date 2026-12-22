@@ -116,6 +116,27 @@ void UIExpandedBarterItemPurchaseWnd::DrawBackground() {
   this->FillRegion(20, 17, this->geometry.width - 40, this->geometry.height - 46, RGB(red, green, blue));
 }
 
+// OFFSET: 0x00845BC0
+// FUNCTION: fn_50849
+void UIExpandedBartermarketWnd::DrawBackground() {
+  const int leftTiles = (this->geometry.height - 46) / 8 + ((this->geometry.height - 46) % 8 != 0);
+  for (int tile = 0; tile < leftTiles; ++tile) {
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
+    this->DrawBitmap(0, tile * 8 + 17, bitmap, false);
+  }
+  const int rightTiles = (this->geometry.height - 46) / 8 + ((this->geometry.height - 46) % 8 != 0);
+  for (int tile = 0; tile < rightTiles; ++tile) {
+    auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
+    this->DrawBitmap(this->geometry.width - bitmap->image.width, tile * 8 + 17, bitmap, false);
+  }
+
+  unsigned red;
+  unsigned green;
+  unsigned blue;
+  g_skinInfo.PaletteChannels(2, 2, red, green, blue);
+  this->FillRegion(20, 17, this->geometry.width - 40, this->geometry.height - 46, RGB(red, green, blue));
+}
+
 // OFFSET: 0x00845D00
 // FUNCTION: fn_50861
 void UIExpandedBarterItemPurchaseWnd::DrawEntryFrames(const BarterMarketEntry& entry, int row) {
