@@ -1,6 +1,8 @@
 #include "File/NFileLog.h"
 #include "Utility/Text/FormatString.h"
+#include "Utility/Threading/NSyncObject.h"
 
+#include <cstdarg>
 #include <cstdio>
 #include <cstring>
 #include <ctime>
@@ -119,4 +121,86 @@ void NFileLog::SetEnabled(bool enabled) {
   if (this) {
     this->enabled = enabled;
   }
+}
+
+// INLINED
+__forceinline void NFileLog::BuildFileName(char* filename, std::size_t size, int index, int year, int month, int day) {
+  char base[1024]{};
+  StringFormat(base, sizeof(base), static_cast<std::size_t>(-1), "%s\\%s(%04d%02d%02d)", this->directory, this->prefix, year, month, day);
+  if (index == 0) {
+    StringFormat(filename, size, static_cast<std::size_t>(-1), "%s.txt", base);
+  } else {
+    StringFormat(filename, size, static_cast<std::size_t>(-1), "%s-%04d.txt", base, index);
+  }
+}
+
+// INLINED
+__forceinline void NFileLog::Append(const char* file, int line, const char* message) {
+  if (std::strrchr(file, '\\')) {
+    file = std::strrchr(file, '\\') + 1;
+  }
+
+  NSyncObject lock(&this->criticalSection);
+  SYSTEMTIME currentTime{};
+  GetLocalTime(&currentTime);
+
+  char filename[1024]{};
+  int index = this->fileIndex;
+  const int year = currentTime.wYear;
+  const int month = currentTime.wMonth;
+  const int day = currentTime.wDay;
+  if (this->year != year || this->month != month || this->day != day) {
+    this->year = year;
+    this->month = month;
+    this->day = day;
+    this->fileIndex = 0;
+    this->fileSize = 0;
+    index = 0;
+  }
+
+  this->BuildFileName(filename, sizeof(filename), index, year, month, day);
+
+  FILE* output = nullptr;
+  if (fopen_s(&output, filename, "a") == 0 && output != nullptr) {
+    char location[260]{};
+    StringFormat(location, sizeof(location), static_cast<std::size_t>(-1), "%s(%d)", file, line);
+    this->fileSize += std::fprintf(output, "%-30s [%02d-%02d-%02d %02d:%02d:%02d.%03d] %s\n", location, currentTime.wYear, currentTime.wMonth, currentTime.wDay,
+                                   currentTime.wHour, currentTime.wMinute, currentTime.wSecond, currentTime.wMilliseconds, message);
+    if (this->fileSize > 3145728) {
+      ++this->fileIndex;
+      this->fileSize = 0;
+    }
+
+    std::fclose(output);
+    output = nullptr;
+  } else {
+    CreateDirectoryA(this->directory, nullptr);
+  }
+}
+
+
+// OFFSET: 0x00733810
+// FUNCTION: fn_51761
+void NFileLog::WriteLine(const char* file, int line, const char* message) {
+  if (!this || !file || !message) {
+    return;
+  }
+
+  this->Append(file, line, message);
+}
+
+// OFFSET: 0x00733B10
+// FUNCTION: fn_51762
+void NFileLog::Write(const char* file, int line, const char* format, ...) {
+  if (!this || !this->enabled) {
+    return;
+  }
+
+  char message[2048]{};
+  va_list args;
+  va_start(args, format);
+  vsnprintf_s(message, sizeof(message), _TRUNCATE, format, args);
+  va_end(args);
+
+  this->Append(file, line, message);
 }

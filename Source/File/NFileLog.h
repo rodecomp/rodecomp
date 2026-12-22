@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_FILE_NFILELOG_H
 #define RAGNAROK_SOURCE_FILE_NFILELOG_H
 
+#include <cstddef>
 #include <cstdint>
 #include <windows.h>
 
@@ -12,9 +13,14 @@ public:
   }
 
   NFileLog(const char* directoryName, const char* filePrefix, bool enabled);
+  void WriteAlways(const char* file, int line, const char* format, ...);
   bool IsEnabled() const;
   void SetEnabled(bool enabled);
+  void WriteLine(const char* file, int line, const char* message);
+  void Write(const char* file, int line, const char* format, ...);
   bool Initialize(const char* directoryName, const char* prefix);
+  void BuildFileName(char* filename, std::size_t size, int index, int year, int month, int day);
+  void Append(const char* file, int line, const char* message);
   void DeleteExpiredLogs(const char* directoryName, const char* prefix, unsigned days);
 
   /* 0004 */ bool initialized;
