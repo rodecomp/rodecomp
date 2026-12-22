@@ -8222,10 +8222,7 @@ bool CEffectPrim::OnProcess() {
       break;
     case PP_3DSPLINE:
     case PP_3DSPIRAL: {
-      this->state.orgPos = vector3d{
-        this->state.master->placement.position.x + this->state.deltaPos2.x,
-        this->state.master->placement.position.y + this->state.deltaPos2.y,
-        this->state.master->placement.position.z + this->state.deltaPos2.z};
+      this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
       const float x0 = ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x;
       const float y0 = this->state.orgPos.y;
