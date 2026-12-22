@@ -200,20 +200,28 @@ void CEmitterEffect::MoveParticle(CParticle* particle) {
   }
 }
 
+// OFFSET: 0x00B50850
+// FUNCTION: fn_50913
+void CEmitterEffect::RenderParticle(CParticle* particle) {
+  if (particle) {
+    ParticleQuad quad;
+    quad.billboard = this->billboard;
+    quad.unused = false;
+    quad.top = 0.0f;
+    quad.bottom = 1.0f;
+    quad.left = 0.0f;
+    quad.right = 1.0f;
+    quad.depth = this->depth;
+    particle->Render(quad);
+  }
+}
+
 // OFFSET: 0x00B507E0
 // FUNCTION: fn_19017
 void CEmitterEffect::Render() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
     if (CParticle* particle = *it) {
-      ParticleQuad quad;
-      quad.billboard = this->billboard;
-      quad.unused = false;
-      quad.top = 0.0f;
-      quad.bottom = 1.0f;
-      quad.left = 0.0f;
-      quad.right = 1.0f;
-      quad.depth = this->depth;
-      particle->Render(quad);
+      this->RenderParticle(particle);
     }
   }
 }
