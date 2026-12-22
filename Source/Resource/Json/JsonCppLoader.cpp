@@ -634,3 +634,35 @@ bool JsonCppLoader::GetSelectPackageItemData(std::map<std::string, std::vector<s
 
   return this->succeeded;
 }
+
+// OFFSET: 0x0050FD50
+// FUNCTION: fn_52170
+bool JsonCppLoader::GetStringListData(std::vector<std::string>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  jsoncons::json& document = this->document;
+  switch (document.type()) {
+  case jsoncons::json_type::array_value: {
+    const jsoncons::json values = document.array_value();
+    for (const auto& value : values.array_range()) {
+      out->emplace_back(value.as_string());
+    }
+    break;
+  }
+  case jsoncons::json_type::object_value: {
+    const jsoncons::json values = document.object_value();
+    for (const auto& member : values.object_range()) {
+      out->emplace_back(member.value().as_string());
+    }
+    break;
+  }
+  default:
+    this->Fail("invalid object type");
+    break;
+  }
+
+  return this->succeeded;
+}

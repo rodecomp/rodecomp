@@ -73,6 +73,7 @@ public:
   bool GetReputeGroupData(std::map<int, ReputeGroupRecord>* out);
   bool GetReputeInfoData(std::map<int, ReputeInfoRecord>* out);
   bool GetSelectPackageItemData(std::map<std::string, std::vector<std::vector<SelectPackageItemRecord>>>* out);
+  bool GetStringListData(std::vector<std::string>* out);
 private:
   JsonCppLoader(const JsonCppLoader&) = delete;
 public:
