@@ -25319,6 +25319,28 @@ void CGameMode::ReceiveGuildCreateResult(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D1D230
+// FUNCTION: fn_51140
+void CGameMode::ReceivePartyCreateAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_MAKE_GROUP*>(data);
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  switch (packet->result) {
+  case GROUP_MAKE_SUCCEED:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PARTY_MAKE_SUCCEED)), 0xFFFF00, 0, 0, 0);
+    g_windowMgr.EnsureWindow(WID_MESSENGERGROUPWND);
+    break;
+  case GROUP_MAKE_FAILED_SAMENAME:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SAME_PARTY_NAME)), 0xFF, 0, 0, 0);
+    break;
+  case GROUP_MAKE_FAILED_NOPARTY:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOPARTY)), 0xFF, 0, 0, 0);
+    break;
+  case GROUP_MAKE_FAILED_ALEADY_GROUP_MEMBER:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_YOU_ARE_ALREADY_IN_PARTY)), 0xFF, 0, 0, 0);
+    break;
+  }
+}
+
 // OFFSET: 0x00D32980
 // FUNCTION: fn_48621
 void CGameMode::ReceiveMsgSkill(const unsigned char* data) {

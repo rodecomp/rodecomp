@@ -946,6 +946,7 @@ public:
   void ReceiveMapInfoNotice(const unsigned char* data);
   void ReceiveOpenStoreRequest(const unsigned char* data);
   void ReceiveGuildCreateResult(const unsigned char* data);
+  void ReceivePartyCreateAck(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
