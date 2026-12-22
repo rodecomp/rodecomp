@@ -22,6 +22,7 @@ public:
   void Refresh(UIWindow* window);
   void CaptureOrigins(UIWindow* window);
   void ConstrainGroup(UIWindow* window, int& dx, int& dy);
+  __forceinline bool RootContainsAbove(SnapObject* target);
   void MoveConnected(UIWindow* window, int dx, int dy);
   void MoveEdge(UIWindow* window, int dx, int dy, int side);
 

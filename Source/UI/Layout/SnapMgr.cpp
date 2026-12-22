@@ -161,6 +161,28 @@ bool CSnapMgr::Connected(UIWindow* from, UIWindow* to) {
   return first->Connected(second);
 }
 
+// OFFSET: 0x007E2E00
+// FUNCTION: fn_50867
+bool CSnapMgr::RootContainsAbove(SnapObject* target) {
+  return this->root->ContainsAbove(target);
+}
+
+// OFFSET: 0x007E2E70
+// FUNCTION: fn_50868
+bool SnapObject::ContainsAbove(SnapObject* target) {
+  if (this == target) {
+    return false;
+  }
+
+  for (auto next = this->edges[1].begin(); next != this->edges[1].end(); ++next) {
+    if ((*next)->ContainsUpward(target)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 // OFFSET: 0x007E2F60
 // FUNCTION: fn_09715
 bool CSnapMgr::ConnectedToRoot(UIWindow* window) {
@@ -329,21 +351,6 @@ void SnapObject::MoveBranch(int dx, int dy, int side) {
 }
 
 // INLINED
-static __forceinline bool ContainsAbove(SnapObject* self, SnapObject* target) {
-  if (self == target) {
-    return false;
-  }
-
-  for (auto next = self->edges[1].begin(); next != self->edges[1].end(); ++next) {
-    if ((*next)->ContainsUpward(target)) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
-// INLINED
 static __forceinline bool AtTop(SnapObject* object) {
   int up = 0;
   object->AccumulateHeight(up, 1);
@@ -370,7 +377,7 @@ void SnapObject::MoveEdge(int dx, int dy, int side) {
   if (!top) {
     SnapObject* root = g_snapMgr.root;
     if (!root || root != this || bottom) {
-      if (side == 3 && (ContainsAbove(root, this) || bottom)) {
+      if (side == 3 && (g_snapMgr.RootContainsAbove(this) || bottom)) {
         side = g_snapDirection;
         dy = -dy;
       }
