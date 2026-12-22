@@ -125,10 +125,9 @@ int UIEditCtrl3::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
               break;
             }
 
-            int caretHolder[1] = {this->caretPixelX};
-            const int& caretX = caretHolder[0];
-            if (width > caretX) {
-              if (width - caretX > caretX - previousWidth) {
+            int caretX[1] = {this->caretPixelX};
+            if (width > caretX[0]) {
+              if (width - caretX[0] > caretX[0] - previousWidth) {
                 bytes -= length;
               }
               break;
