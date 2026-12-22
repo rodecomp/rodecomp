@@ -85,6 +85,19 @@ __forceinline int UINewChatWnd::HandleCase_detachdrag(UIWindow* sender, std::int
   return 0;
 }
 
+// OFFSET: 0x0091B9C0
+// FUNCTION: fn_52258
+UIChatHisBox* UINewChatWnd::TabWithOption(int option) {
+  int index = 0;
+  for (std::map<int, SubChatWndInfo>::iterator it = g_session.m_noSubChatWnds.begin(); it != g_session.m_noSubChatWnds.end(); ++it, ++index) {
+    if (it->second.options[option]) {
+      return this->m_tabs[index];
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00936360
 // FUNCTION: fn_12750
 int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
