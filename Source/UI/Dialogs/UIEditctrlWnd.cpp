@@ -49,6 +49,10 @@ UIEditctrlWnd::UIEditctrlWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x0099B260
+// FUNCTION: fn_51242
+UIEditctrlWnd::~UIEditctrlWnd() = default;
+
 // OFFSET: 0x0099B2B0
 // FUNCTION: fn_49336
 // OFFSET: 0x0099B450
