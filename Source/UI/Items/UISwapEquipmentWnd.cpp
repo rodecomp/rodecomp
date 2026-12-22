@@ -392,6 +392,22 @@ void UISwapEquipmentWnd::OnCreate(int width, int height) {
   this->AddChild(close);
 }
 
+// OFFSET: 0x00831E30
+// FUNCTION: fn_50883
+bool UISwapBitmapButton::UpdateBitmaps() {
+  if (timeGetTime() - g_session.m_swapEquipmentTick < 10000) {
+    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 0, 0);
+    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 1, 0);
+    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 2, 0);
+    return false;
+  }
+
+  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_normal.bmp", 0, 0);
+  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_over.bmp", 1, 0);
+  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_press.bmp", 2, 0);
+  return true;
+}
+
 // OFFSET: 0x00830970
 // FUNCTION: fn_10395
 void UISwapBitmapButton::Paint() {

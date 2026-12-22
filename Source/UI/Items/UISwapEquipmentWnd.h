@@ -24,6 +24,7 @@ class UISwapBitmapButton : public UIBitmapButton {
 public:
   using UIBitmapButton::UIBitmapButton;
   void Paint() override;
+  bool UpdateBitmaps();
 
   /* 0120 */ std::uint32_t m_textColor;
 };
