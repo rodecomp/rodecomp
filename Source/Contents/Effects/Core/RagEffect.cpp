@@ -15148,12 +15148,11 @@ __declspec(safebuffers) void CRagEffect::SandScatter() {
 
 // OFFSET: 0x00C38D80
 // FUNCTION: fn_20100
-void CRagEffect::SendMsg(
-  CGameObject* sender, int messageLow, int messageHigh, std::int64_t first, int secondLow, int secondHigh, int thirdLow, int thirdHigh
-) {
-  const std::int64_t message = *reinterpret_cast<const std::int64_t*>(&messageLow);
-  const int secondParts[] = {secondLow, secondHigh};
-  const std::int64_t second = std::bit_cast<std::int64_t>(secondParts);
+void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t first, std::int64_t second, std::int64_t third) {
+  LARGE_INTEGER parts;
+  parts.LowPart = static_cast<DWORD>(second);
+  parts.HighPart = static_cast<LONG>(second >> 32);
+  second = parts.QuadPart;
 
   switch (message) {
   case AM_CHILD_DEAD:
@@ -15212,13 +15211,13 @@ void CRagEffect::SendMsg(
         this->placement.position.x = 250.0f;
         this->placement.position.y = 250.0f;
         this->placement.position.z = 250.0f;
-        this->duration = thirdLow;
+        this->duration = static_cast<int>(third);
       } else if (second == EF_MAKEHALLU || second == EF_MAKEHALLU2 || second == EF_MAKEFEINT) {
         this->placement.position.x = 250.0f;
         this->placement.position.y = 250.0f;
         this->placement.position.z = 250.0f;
       } else if (second == EF_SC_ESCAPE) {
-        const float* position = reinterpret_cast<const float*>(static_cast<std::intptr_t>(thirdLow));
+        const float* position = reinterpret_cast<const float*>(static_cast<std::intptr_t>(third));
         this->deltaPos.x = position[0];
         this->deltaPos.y = position[1];
         this->deltaPos.z = position[2];
@@ -15259,7 +15258,7 @@ void CRagEffect::SendMsg(
   case AM_CHANGE_COLOR:
     this->colorChannels[0] = static_cast<std::int32_t>(first);
     this->colorChannels[1] = static_cast<std::int32_t>(second);
-    this->colorChannels[2] = thirdLow;
+    this->colorChannels[2] = static_cast<int>(third);
     break;
   }
 }
@@ -15411,7 +15410,7 @@ void CRagEffect::StatusIconColumn() {
   if (this->count != 0) {
     this->count = 0;
     this->stateCnt = 0;
-    this->SendMsg(nullptr, AM_CHILD_DEAD, 0, 100, 0, 0, 0, 0);
+    this->SendMsg(nullptr, AM_CHILD_DEAD, 100, 0, 0);
   }
 
   if (this->stateCnt != 0) {
@@ -23260,14 +23259,14 @@ bool CRagEffect::OnProcess3() {
     }
     this->TexturedFourRing("effect\\alpha_down.tga", 0);
     this->TexturedFourRing("effect\\alpha_down.tga", 1);
-    this->SendMsg(this, AM_CHANGE_COLOR, 0, 255, 115, 0, 0, 0);
+    this->SendMsg(this, AM_CHANGE_COLOR, 255, 115, 0);
     break;
   case EF_GLOW_BLACK:
     this->Map_MagicZone("effect\\glow04_bk.bmp", 5);
     for (int index = 2; index < 21; index += 2) {
       this->TexturedOrbitDust("effect\\mpa3.tga", index, 2);
     }
-    this->SendMsg(this, AM_CHANGE_COLOR, 0, 255, 115, 0, 0, 0);
+    this->SendMsg(this, AM_CHANGE_COLOR, 255, 115, 0);
     break;
   case EF_WH_WILD_WALK:
     if (this->stateCnt == 0) {

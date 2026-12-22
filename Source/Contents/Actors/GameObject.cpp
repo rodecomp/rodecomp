@@ -1072,7 +1072,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
   switch (message) {
     case AM_MASTER_DEAD:
       for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
-        (*it)->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+        (*it)->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
       }
 
       this->effectList.clear();
@@ -1086,7 +1086,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         }
       }
 
-      this->secondEffect->SendMsg(nullptr, AM_SET_DURATION, 0, c, 0, 0, 0, 0);
+      this->secondEffect->SendMsg(nullptr, AM_SET_DURATION, c, 0, 0);
       break;
 
     case AM_DELETE_MAGIC_TARGET:
@@ -1094,7 +1094,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         const auto end = this->effectList.end();
         const auto it = std::find(this->effectList.begin(), end, this->secondEffect);
         if (it != end) {
-          (*it)->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+          (*it)->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
           this->effectList.erase(it);
         }
 
@@ -1118,7 +1118,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         }
       }
 
-      this->firstEffect->SendMsg(nullptr, AM_SET_DURATION, 0, c, 0, 0, 0, 0);
+      this->firstEffect->SendMsg(nullptr, AM_SET_DURATION, c, 0, 0);
       break;
 
     case AM_DELETE_BEGIN_SPELL:
@@ -1126,7 +1126,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         const auto end = this->effectList.end();
         const auto it = std::find(this->effectList.begin(), end, this->firstEffect);
         if (it != end) {
-          (*it)->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+          (*it)->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
           this->effectList.erase(it);
         }
 
@@ -1164,7 +1164,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         if (!effect) {
           this->effectList.erase(it);
         } else if (effect->type == b) {
-          effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+          effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
           this->effectList.erase(it);
           return;
         }
@@ -1183,7 +1183,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
           this->effectList.erase(it);
         } else if (static_cast<int>(effect->tag) == b &&
                    effect->type == c) {
-          effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+          effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
           this->effectList.erase(it);
           return;
         }
@@ -1196,7 +1196,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         if (!effect) {
           this->effectList.erase(it);
         } else if (effect->type == b) {
-          effect->SendMsg(this, AM_EFFECT_LOOP_COUNT, 0, b, static_cast<int>(c), static_cast<int>(c >> 32), 0, 0);
+          effect->SendMsg(this, AM_EFFECT_LOOP_COUNT, b, c, 0);
         }
       }
       break;
@@ -1428,7 +1428,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MVP: {
     CRagEffect* effect = this->LaunchEffect(EF_MVP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect != nullptr) {
-      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
+      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0);
     }
     break;
   }
@@ -1996,7 +1996,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           if (effectMgr->Spawn(this->render.accountId, hitEffect, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0) == nullptr) {
             CRagEffect* effect = this->LaunchEffect(hitEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
             if (effect != nullptr) {
-              effect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+              effect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
             }
           }
           break;
@@ -2012,9 +2012,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           if (effectMgr->Spawn(this->render.accountId, skillEffect, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0) == nullptr) {
             CRagEffect* effect = this->LaunchEffect(skillEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
             if (effect != nullptr) {
-              effect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+              effect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
               if ((skillEffect == 216 || skillEffect == 217) && attacker != nullptr) {
-                effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&attacker->placement.position), 0, 0, 0, 0);
+                effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&attacker->placement.position), 0, 0);
               }
             }
           }
@@ -2745,7 +2745,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_TWOHANDQUICKEN, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_TWOHANDQUICKEN, 0);
         }
       }
       break;
@@ -2757,7 +2757,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_SPEARQUICKEN, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_SPEARQUICKEN, 0);
         }
       }
       break;
@@ -2834,7 +2834,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR_RESET, EF_OVERTHRUST, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR_RESET, EF_OVERTHRUST, 0);
         }
       }
       break;
@@ -3020,7 +3020,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_OVERTHRUST, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_OVERTHRUST, 0);
         }
       }
       break;
@@ -3032,7 +3032,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect) {
-          effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_ENERGYCOAT, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_ENERGYCOAT, 0);
         }
       }
       break;
@@ -3178,7 +3178,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         vector3d scale{0.0f, 0.0f, 0.0f};
         scale.x = 2.0f;
         if (effect) {
-          effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&scale), 0, 0, 0, 0);
+          effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&scale), 0, 0);
         }
       }
       break;
@@ -3232,7 +3232,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         if (c != 0) {
           CRagEffect* effect = this->LaunchEffect(EF_MAKEHALLU2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
           if (effect) {
-            effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU2, 0, 0, 0);
+            effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU2, 0);
           }
         }
       }
@@ -3749,7 +3749,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (!effect) {
         break;
       }
-      effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_MAKEHALLU, 0);
       return;
     }
     case EFST_SOULLINK:
@@ -4596,7 +4596,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     const int cellY = static_cast<int>(c);
     if (g_session.IsPlayerJob(this->GetEffectiveJob(-1))) {
       if (CRagEffect* effect = this->LaunchEffect(EF_MAKEBLUR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-        effect->SendMsg(nullptr, AM_SETCOUNT, 0, SETCOUNT_EFFECT_COLOR, EF_FASTMOVE, 0, 100, 0);
+        effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_FASTMOVE, 100);
       }
       if (CEffect* fallenAngel = g_effectMgr->Find(this->render.accountId, EF_FALLEN_ANGEL)) {
         vector3d position{0.0f, 0.0f, 0.0f};

@@ -1221,7 +1221,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
       }
 
       if (mode->scene && mode->scene->player && mode->scene->player->skillEffect) {
-        mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+        mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
       }
     }
   } else {

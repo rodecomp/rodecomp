@@ -11,7 +11,7 @@
 // INLINED
 CEffectPrim::~CEffectPrim() {
   if (this->state.master) {
-    this->state.master->SendMsg(this, AM_CHILD_DEAD, 0, 0, 0, 0, 0, 0);
+    this->state.master->SendMsg(this, AM_CHILD_DEAD, 0, 0, 0);
   }
 
   if (this->state.textures) {

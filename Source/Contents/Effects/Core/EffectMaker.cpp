@@ -63,7 +63,7 @@ bool CEffectMaker::OnProcess() {
     this->elapsedFrames = 0;
     CRagEffect* effect = this->LaunchEffect(this->effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect != nullptr) {
-      effect->SendMsg(nullptr, AM_SETPARAM, 0, reinterpret_cast<int>(&this->parameter1), 0, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETPARAM, reinterpret_cast<int>(&this->parameter1), 0, 0);
     }
   }
 

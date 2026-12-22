@@ -1258,7 +1258,7 @@ void CGameMode::ReceiveMillenniumShield(const unsigned char* data) {
   CRagEffect* effect = static_cast<EffectActor*>(actor)->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   if (effect) {
     vector3d position{static_cast<float>(packet->value), 0.0f, 0.0f};
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
   }
 }
 
@@ -4302,7 +4302,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
         position.x = x;
         position.z = z;
         position.y = y;
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
         break;
       } else {
         return;
@@ -4320,7 +4320,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
         position.x = x;
         position.z = z;
         position.y = y;
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
         g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
         g_soundMgr->PlayWave("effect\\invisibility.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
         break;

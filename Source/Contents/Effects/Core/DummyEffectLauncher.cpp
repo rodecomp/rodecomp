@@ -43,7 +43,7 @@ __declspec(safebuffers) void CDummyEffectLauncher::SendMsg(CGameObject* sender, 
       value.z = 0.0f;
       value.x = static_cast<float>(e);
       if (effect != nullptr) {
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<std::intptr_t>(&value), 0, 0, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<std::intptr_t>(&value), 0, 0);
       }
     }
   } else {

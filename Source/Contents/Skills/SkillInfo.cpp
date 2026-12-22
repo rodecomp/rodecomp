@@ -1453,7 +1453,7 @@ void CSkillAction_ABC_CHASING_BREAK::OnSkillEffect(int level, CGameActor* source
   }
 
   if (CRagEffect* effect = static_cast<EffectActor*>(source)->LaunchEffect(EF_ABC_CHASING_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&target->placement.position), 0, 0);
   }
 
   for (int index = 0; index < 8; ++index) {
@@ -1491,7 +1491,7 @@ void CSkillAction_ABC_CHASING_SHOT::OnSkillEffect(int level, CGameActor* source,
   }
 
   if (CRagEffect* effect = static_cast<EffectActor*>(source)->LaunchEffect(EF_ABC_CHASING_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&target->placement.position), 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&target->placement.position), 0, 0);
   }
 
   const vector3d offset{0.0f, 0.0f, 0.0f};

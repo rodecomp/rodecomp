@@ -9,7 +9,7 @@ EffectActor::~EffectActor() {
     for (std::list<CRagEffect*>::iterator it = this->effectList.begin(); it != this->effectList.end(); ++it) {
       if (*it) {
         CRagEffect* effect = *it;
-        effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0, 0, 0, 0);
+        effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
       }
     }
     this->effectList.erase(this->effectList.begin(), this->effectList.end());

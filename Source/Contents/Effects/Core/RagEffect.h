@@ -529,7 +529,7 @@ struct CRagEffect : CRenderObject {
   std::uint32_t GetStateFlags() override;
   virtual bool OnProcess2();
   virtual bool OnProcess3();
-  virtual void SendMsg(CGameObject* sender, int message, int first, std::int64_t second, int third, int fourth, int fifth, int sixth);
+  virtual void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t first, std::int64_t second, std::int64_t third);
   virtual void Init(EffectActor* parent, int id, vector3d deltaPos);
   void LoadScene(const char* name);
   virtual int GetDuration();

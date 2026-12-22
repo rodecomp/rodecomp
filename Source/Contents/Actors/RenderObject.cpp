@@ -1252,7 +1252,7 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
       position.x = x;
       position.z = z;
       position.y = height;
-      effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
     }
     return;
   }
@@ -3752,7 +3752,7 @@ __declspec(safebuffers) void CGameActor::ProcessHitMessage(CGameObject*, const A
       if (this->isCounter != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_AUTOCOUNTER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect != nullptr) {
-          effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
+          effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0);
         }
         this->isCounter = 0;
       }
@@ -4424,7 +4424,7 @@ void CGameActor::SetCharm(int type, int count) {
 
     vector3d position{static_cast<float>(count), 0.0f, 0.0f};
     if (effect != nullptr) {
-      effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
     }
   }
 }
@@ -5444,7 +5444,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   if (ShowsCastEffect(skillId) && level != -2) {
     CRagEffect* effect = this->LaunchEffect(castEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect != nullptr) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, 0, hitCount, 0, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETCOUNT, hitCount, 0, 0);
     }
   }
 
@@ -5506,8 +5506,8 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
 
     CRagEffect* launched = this->LaunchEffect(hitEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (launched != nullptr) {
-      launched->SendMsg(nullptr, AM_SETCOUNT, 0, hitCount, 0, 0, 0, 0);
-      launched->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&targetPos), 0, 0, 0, 0);
+      launched->SendMsg(nullptr, AM_SETCOUNT, hitCount, 0, 0);
+      launched->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&targetPos), 0, 0);
     }
 
     int effect = 0;
@@ -5741,7 +5741,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       CRagEffect* follow = this->LaunchEffect(EF_CHEMICAL2DASH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       if (follow != nullptr) {
         vector3d position = target->placement.position;
-        follow->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+        follow->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
       break;
     }
@@ -5781,7 +5781,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
         CRagEffect* follow = this->LaunchEffect(EF_FIREBALL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (follow != nullptr) {
           vector3d position = target->placement.position;
-          follow->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+          follow->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
         }
       }
       break;

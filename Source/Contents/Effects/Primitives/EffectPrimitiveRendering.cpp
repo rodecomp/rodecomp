@@ -2604,9 +2604,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
         } else {
           extra[1] = 1.0f;
         }
-        LARGE_INTEGER extraAddress;
-        extraAddress.QuadPart = reinterpret_cast<int>(extra);
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), static_cast<int>(extraAddress.LowPart), extraAddress.HighPart, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), reinterpret_cast<int>(extra), 0);
       }
     }
   } else if (slot.flag1[0] == 1) {
@@ -2614,7 +2612,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
     CRagEffect* effect = gameMode->scene->player->LaunchEffect(EF_SMA3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     if (effect) {
       vector3d position = slot.vecBNow;
-      effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
     }
   } else if (slot.flag1[0] == 99) {
     if (slot.process % 8 == 0) {
@@ -2630,9 +2628,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSMA3(matrix&) {
         } else {
           extra[1] = 1.0f;
         }
-        LARGE_INTEGER extraAddress;
-        extraAddress.QuadPart = reinterpret_cast<int>(extra);
-        effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), static_cast<int>(extraAddress.LowPart), extraAddress.HighPart, 0, 0);
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), reinterpret_cast<int>(extra), 0);
       }
     }
   }
@@ -6554,14 +6550,14 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulLink(matrix& wtm) {
 
           if (effect) {
             vector3d position = vecA;
-            effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+            effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
           }
         } else if (auto* actor = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(static_cast<std::uint32_t>(this->state.slots[ec].height[10]))) {
           CRagEffect* effect = actor->LaunchEffect(EF_SOULLIGHT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
 
           if (effect) {
             vector3d position = vecA;
-            effect->SendMsg(nullptr, AM_SETPOS, 0, reinterpret_cast<int>(&position), 0, 0, 0, 0);
+            effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
           }
         }
       }

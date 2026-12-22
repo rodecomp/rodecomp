@@ -322,7 +322,7 @@ void CSession::SetSwapArrowIndex(std::uint32_t value) {
     g_activeSkillEffects.erase(it);
   }
 
-  mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+  mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
 }
 
 // OFFSET: 0x00E49930

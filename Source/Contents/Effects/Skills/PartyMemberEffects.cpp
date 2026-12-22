@@ -160,7 +160,7 @@ CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rot
 CRagEffect* EffectActor::LaunchEffect(int effectId, int duration) {
   CRagEffect* effect = this->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   if (effect) {
-    effect->SendMsg(nullptr, AM_SET_DURATION, 0, duration, 0, 0, 0, 0);
+    effect->SendMsg(nullptr, AM_SET_DURATION, duration, 0, 0);
   }
 
   return effect;

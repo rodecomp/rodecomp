@@ -5955,7 +5955,7 @@ bool CGameMode::ConfirmDraggedItemUse() {
 // FUNCTION: fn_21432
 void CGameMode::RefreshStatusStateEffect(int actorId) {
   if (g_windowMgr.windowVisibilityState != WINDOW_VISIBILITY_HIDDEN && actorId == static_cast<int>(g_session.m_aid)) {
-    this->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+    this->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
   }
 }
 

@@ -2264,7 +2264,7 @@ void CSession::SetEquippedArrowIndex(std::uint32_t value) {
   }
 
   if (mode->scene && mode->scene->player && mode->scene->player->skillEffect) {
-    mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 0, 1, 0, 0, 0, 0);
+    mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
   }
 }
 
