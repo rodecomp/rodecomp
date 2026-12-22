@@ -287,6 +287,7 @@ public:
 class CNavi_Link : private CNavi_Object {
 public:
   using CNavi_Object::HasId;
+  using CNavi_Object::IsNamed;
   using CNavi_Object::cell;
   using CNavi_Object::id;
   using CNavi_Object::info;
@@ -497,6 +498,7 @@ public:
   void ClearAll();
   __declspec(noinline) bool AddDestination(CNaviInfo* info);
   __declspec(noinline) bool AddObject(CNavi_Link* link);
+  CNavi_Link* FindLinkByName(const char* name);
   CNavi_Link* FindLink(unsigned int key, bool byId);
   bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side);
   bool SelectFinalEntry(int index, int* best, bool direct);

@@ -166,6 +166,18 @@ static T* FindNaviObjectWithId(std::vector<T*>& objects, unsigned int id) {
   return nullptr;
 }
 
+// OFFSET: 0x00B888B0
+// FUNCTION: fn_51433
+CNavi_Link* CNaviData::FindLinkByName(const char* name) {
+  for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+    if ((*it)->IsNamed(name)) {
+      return *it;
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00B88840
 // FUNCTION: fn_19377
 CNavi_Link* CNaviData::FindLink(unsigned int key, bool byId) {
@@ -208,7 +220,7 @@ void CNaviData::ClearAll() {
 
 // OFFSET: 0x00B8D0D0
 // FUNCTION: fn_19433
-bool CNavi_Object::IsNamed(const char* name) const {
+__declspec(noinline) bool CNavi_Object::IsNamed(const char* name) const {
   if (name == nullptr) {
     return false;
   }
