@@ -27,6 +27,7 @@ public:
   bool IsAlive() override { return this->m_active; }
 
   void SetTarget(const vector3d& target);
+  vector3d InterpolateArc(vector3d start, vector3d middle, vector3d end, float amount);
 };
 
 class CThunderingOrb : public CBezierArcThrowEffect {

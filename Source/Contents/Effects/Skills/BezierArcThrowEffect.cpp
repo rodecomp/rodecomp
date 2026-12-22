@@ -115,6 +115,16 @@ static __forceinline float BezierWeight(float value) {
 }
 
 
+// OFFSET: 0x007AB1C0
+// FUNCTION: fn_52059
+vector3d CBezierArcThrowEffect::InterpolateArc(vector3d start, vector3d middle, vector3d end, float amount) {
+  const float remaining = 1.0f - amount;
+  const vector3d first = start * BezierWeight(remaining);
+  const vector3d last = end * BezierWeight(amount);
+  const vector3d arc = middle * ((amount + amount) * remaining);
+  return vector3d{arc.x + last.x + first.x, arc.y + last.y + first.y, arc.z + last.z + first.z};
+}
+
 // INLINED
 static __forceinline void StoreBezierPosition(CEZ2STRParticle* particle, float mx, float my, float mz, float lx, float ly, float lz, float fx, float fy, float fz) {
   particle->position.x = mx + lx + fx;

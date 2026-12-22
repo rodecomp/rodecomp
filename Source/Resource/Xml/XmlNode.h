@@ -34,6 +34,7 @@ struct XmlDocument : XmlNode {
   }
   void Reset();
   char* TerminateName(char* begin, char* end);
+  char* ParseElement(XmlNode* parent, char* cursor, char* end);
   char* ParseElements(XmlNode* parent, char* cursor, char* end);
   bool Parse(const char* begin, const char* end);
 

@@ -197,40 +197,7 @@ char* XmlDocument::ParseElements(XmlNode* parent, char* cursor, char* end) {
         continue;
       }
 
-      if (cursor[1] == '?') {
-        while (cursor != last && *cursor != '>') {
-          ++cursor;
-        }
-
-        ++cursor;
-        continue;
-      }
-
-      if (cursor[1] == '!') {
-        while (cursor != last && *cursor != '>') {
-          ++cursor;
-        }
-
-        ++cursor;
-        continue;
-      }
-
-      char* close = cursor;
-      while (close != last && *close != '>') {
-        ++close;
-      }
-
-      char* next = close + 1;
-      XmlNode* node = new XmlNode(this->TerminateName(cursor + 1, end));
-      parent->AppendChild(node);
-
-      if (next[-2] == '/') {
-        cursor = next;
-        continue;
-      }
-
-      node->sourceBegin = cursor;
-      cursor = this->ParseElements(node, next, end);
+      cursor = this->ParseElement(parent, cursor, end);
     } else {
       if (value == '&' && std::strcmp(parent->name, "registrationweb") != 0) {
         while (cursor != end && *cursor != ';') {
@@ -243,6 +210,42 @@ char* XmlDocument::ParseElements(XmlNode* parent, char* cursor, char* end) {
   }
 
   return cursor;
+}
+
+// OFFSET: 0x00AFAD80
+// FUNCTION: fn_52052
+char* XmlDocument::ParseElement(XmlNode* parent, char* cursor, char* end) {
+  char* last = end - 1;
+  if (cursor[1] == '?') {
+    while (cursor != last && *cursor != '>') {
+      ++cursor;
+    }
+
+    return cursor + 1;
+  }
+
+  if (cursor[1] == '!') {
+    while (cursor != last && *cursor != '>') {
+      ++cursor;
+    }
+
+    return cursor + 1;
+  }
+
+  char* close = cursor;
+  while (close != last && *close != '>') {
+    ++close;
+  }
+
+  char* next = close + 1;
+  XmlNode* node = new XmlNode(this->TerminateName(cursor + 1, end));
+  parent->AppendChild(node);
+  if (next[-2] == '/') {
+    return next;
+  }
+
+  node->sourceBegin = cursor;
+  return this->ParseElements(node, next, end);
 }
 
 // OFFSET: 0x00AFAD00
