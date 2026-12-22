@@ -60,6 +60,7 @@ public:
   void DrawTransBox() override;
 
   void AddMessage(int category, const BroadcastBalloonMessage& message);
+  static unsigned int GetMessageLimit(int category);
   void UpdateLayout(BroadcastBalloonMessage& message);
 
 protected:

@@ -22,13 +22,7 @@ void UIBroadcastBalloon::AddMessage(int category, const BroadcastBalloonMessage&
   std::list<BroadcastBalloonMessage>& messages = this->m_messages[static_cast<int>(category)];
   messages.push_back(message);
 
-  unsigned int limit = 3;
-  switch (category) {
-  case BROADCAST_BALLOON_NOTICE:
-    limit = 1;
-    break;
-  }
-  if (limit < messages.size()) {
+  if (GetMessageLimit(category) < messages.size()) {
     messages.pop_front();
   }
 
@@ -83,6 +77,17 @@ void UIBroadcastBalloon::DrawTransBox() {
     }
     y += 7;
   }
+}
+
+// OFFSET: 0x007C32A0
+// FUNCTION: fn_52274
+unsigned int UIBroadcastBalloon::GetMessageLimit(int category) {
+  switch (category) {
+  case BROADCAST_BALLOON_NOTICE:
+    return 1;
+  }
+
+  return 3;
 }
 
 // OFFSET: 0x007C32C0
