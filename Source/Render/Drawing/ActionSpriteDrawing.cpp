@@ -4,9 +4,11 @@
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Client/Mode/CMode.h"
+#include "Client/Session/Session.h"
 #include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/SpriteAtlas.h"
+#include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
@@ -117,6 +119,16 @@ static __forceinline void DrawSpriteInl(
     vertices[3].diffuse = color;
 
     g_renderer->Submit(primitive, flags);
+  }
+}
+
+// OFFSET: 0x00AD5480
+// FUNCTION: fn_52118
+void CMode::DrawQuitBlockedIcon() {
+  if (g_session.quitBlocked == 1 && g_session.quitAllowed != 1) {
+    const int height = g_renderer->viewport.height;
+    const RECT rect = {113, height - 24, 136, height - 1};
+    this->DrawTexture(rect, 0, 0.0999f, 0xEEFFFFFF, g_texMgr.Load("유저인터페이스\\item\\발뭉.bmp", 0, false, true, false), UnitTextureRegion());
   }
 }
 
