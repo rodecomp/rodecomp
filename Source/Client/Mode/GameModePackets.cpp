@@ -17049,10 +17049,11 @@ void CGameMode::SpawnStateActor(
 
   CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
   if (actor) {
+    const int value = reinterpret_cast<int>(&entry);
     if (objectType == PC_TYPE) {
-      actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
+      actor->SendMsg(nullptr, AM_STANDENTRY2, value, 0, 0, 0, 0, 0);
     } else {
-      actor->SendMsg(nullptr, AM_STANDENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
+      actor->SendMsg(nullptr, AM_STANDENTRY, value, 0, 0, 0, 0, 0);
     }
   } else {
     CGameActor* created;
@@ -17100,7 +17101,8 @@ void CGameMode::SpawnStateActor(
       g_session.petAccessory = entry.accessory;
     }
     if (entry.accessory && !actor->GetGdid()) {
-      actor->SetActionName(g_session.GetPetAccActName(entry.accessory));
+      const char* actName = g_session.GetPetAccActName(entry.accessory);
+      actor->SetActionName(actName);
     }
   } else if (objectType == NPC_HO_TYPE && g_session.IsHomunAid(aid)) {
     g_session.homunAlive = 1;
@@ -17131,7 +17133,9 @@ void CGameMode::SpawnStateActor(
   }
   this->ApplyActorStatusEffects(aid, effectState, level, virtue);
   if (objectType == PC_TYPE) {
-    int cell[2] = {entry.cellX, entry.cellY};
+    const int cellX = entry.cellX;
+    const int cellY = entry.cellY;
+    int cell[2] = {cellX, cellY};
     this->scene->AddPcPosFromCell(aid, cell);
   }
 }
