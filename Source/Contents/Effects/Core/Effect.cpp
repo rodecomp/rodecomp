@@ -60,6 +60,19 @@ bool CEffect::RetireIfInactive() {
   return false;
 }
 
+// OFFSET: 0x00B4DFC0
+// FUNCTION: fn_52152
+void CEffect::RemoveEvents(int kind) {
+  auto event = this->events.begin();
+  while (this->events.end() != event) {
+    if (kind == event->kind) {
+      event = this->events.erase(event);
+    } else {
+      ++event;
+    }
+  }
+}
+
 // OFFSET: 0x00B4E0E0
 // FUNCTION: fn_18986
 bool CEffect::IsVisible() {

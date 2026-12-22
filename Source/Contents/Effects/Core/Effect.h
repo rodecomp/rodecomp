@@ -63,6 +63,7 @@ public:
   virtual void EnableGroundRender();
   virtual bool IsVisible();
   void AddEvent(int kind, const char* text, int frame, float argument);
+  void RemoveEvents(int kind);
   void SetActor(std::uint32_t aid);
   void SetSourceActor(std::uint32_t aid);
   void SetEventFrame(int kind, int frame);
