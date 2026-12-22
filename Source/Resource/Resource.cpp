@@ -96,3 +96,9 @@ void CRes::SetName(const char* name, int type) {
   this->type = type;
   this->lastUse = timeGetTime();
 }
+
+// OFFSET: 0x00AF0C30
+// FUNCTION: fn_52012
+void CRes::Touch() {
+  this->lastUse = timeGetTime();
+}
