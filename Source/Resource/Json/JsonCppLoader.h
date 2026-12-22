@@ -22,6 +22,28 @@ struct SelectPackageItemRecord {
   /* 0040 */ bool enabled;
 };
 
+struct NProtectAuthErrorRecord {
+  /* 0000 */ std::vector<int> errorCodes;
+  /* 000C */ int banCount;
+  /* 0010 */ int intervalMinute;
+  /* 0014 */ int blockPeriodDay;
+};
+
+struct SkillInfoRecord {
+  /* 0000 */ std::map<std::string, int> maxLevel;
+  /* 0008 */ std::map<std::string, std::string> type;
+  /* 0010 */ std::map<std::string, std::string> pattern;
+  /* 0018 */ std::map<std::string, std::vector<int>> costSp;
+  /* 0020 */ std::map<std::string, std::vector<int>> range;
+  /* 0028 */ std::map<std::string, std::vector<int>> castFixedDelay;
+  /* 0030 */ std::map<std::string, std::vector<int>> castStatDelay;
+  /* 0038 */ std::map<std::string, std::vector<int>> singlePostDelay;
+  /* 0040 */ std::map<std::string, std::vector<int>> globalPostDelay;
+  /* 0048 */ std::map<std::string, std::vector<int>> data1;
+  /* 0050 */ std::map<std::string, std::vector<int>> data2;
+  /* 0058 */ std::string unknown_0058;
+};
+
 class JsonCppLoader {
 public:
   JsonCppLoader();
@@ -39,10 +61,14 @@ public:
   bool GetIntVectorValue(const jsoncons::json& node, const std::string& key, std::vector<int>* out);
   bool GetDoubleVectorValue(const jsoncons::json& node, const std::string& key, std::vector<double>* out);
   bool GetBoolValue(const jsoncons::json& node, const std::string& key, bool* out);
+  bool Load(const std::string& path);
   bool Load(const std::vector<unsigned char>& buffer, bool bson);
   bool LoadBson(const std::vector<unsigned char>& buffer);
   bool LoadJson(const std::string& path);
   bool LoadJson(const std::vector<unsigned char>& buffer);
+  bool GetMapIntStringData(std::map<int, std::string>* out);
+  bool GetNProtectAuthErrorData(NProtectAuthErrorRecord* out);
+  bool GetSkillInfoData(std::map<std::string, SkillInfoRecord>* out);
   bool GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* out);
   bool GetReputeGroupData(std::map<int, ReputeGroupRecord>* out);
   bool GetReputeInfoData(std::map<int, ReputeInfoRecord>* out);

@@ -8,6 +8,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <regex>
 
 namespace {
   // INLINED
@@ -86,6 +87,29 @@ bool JsonCppLoader::GetStringValue(const jsoncons::json& node, const std::string
   }
 
   *out = value.as<std::string>();
+  return true;
+}
+
+// OFFSET: 0x004F3A60
+// FUNCTION: fn_52158
+bool JsonCppLoader::Load(const std::string& path) {
+  std::smatch match;
+  if (!std::regex_search(path, match, std::regex("(\\w+)(\\.json|\\.bson)"))) {
+    this->Fail("error : JsonCppLoader::Load failed (reason : 지원하지 않는 파일 형식이 전달되었습니다.)");
+    return false;
+  }
+
+  if (match[2].compare(".bson") == 0) {
+    if (!this->LoadBson(path)) {
+      return false;
+    }
+  } else {
+    if (!this->LoadJson(path)) {
+      return false;
+    }
+  }
+
+  this->loaded = true;
   return true;
 }
 
@@ -376,6 +400,46 @@ bool JsonCppLoader::GetBoolValue(const jsoncons::json& node, const std::string& 
   return true;
 }
 
+// OFFSET: 0x0050A020
+// FUNCTION: fn_52159
+bool JsonCppLoader::GetMapIntStringData(std::map<int, std::string>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  for (const auto& member : this->document.object_range()) {
+    const int key = atoi(member.key().c_str());
+    const std::string value = member.value().as_string();
+    (*out)[key] = value;
+  }
+
+  return this->succeeded;
+}
+
+// OFFSET: 0x0050A210
+// FUNCTION: fn_52162
+bool JsonCppLoader::GetNProtectAuthErrorData(NProtectAuthErrorRecord* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  if (this->document.object_range().end() == this->document.find("NProtectGameGuardCSAuthErrorCode")) {
+    this->Fail("키에 해당하는 데이터가 없습니다. (key : %s)", "NProtectGameGuardCSAuthErrorCode");
+    return false;
+  }
+
+  const jsoncons::json node = this->document["NProtectGameGuardCSAuthErrorCode"];
+  NProtectAuthErrorRecord record;
+  this->GetIntVectorValue(node, "ErrorCode", &record.errorCodes);
+  this->GetIntValue(node, "BanCount", &record.banCount);
+  this->GetIntValue(node, "IntervalMinute", &record.intervalMinute);
+  this->GetIntValue(node, "BlockPeriodDay", &record.blockPeriodDay);
+  *out = record;
+  return this->succeeded;
+}
+
 // OFFSET: 0x0050AE30
 // FUNCTION: fn_00894
 bool JsonCppLoader::GetReputeGroupData(std::map<int, ReputeGroupRecord>* out) {
@@ -478,6 +542,38 @@ bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* o
 
     if (!out->insert(std::pair<const std::string, EZ2STREffectRecord>(name, record)).second) {
       this->Fail("중복키가 입력되었습니다. (key : %s)", name.c_str());
+      return false;
+    }
+  }
+
+  return this->succeeded;
+}
+
+// OFFSET: 0x0050E020
+// FUNCTION: fn_52166
+bool JsonCppLoader::GetSkillInfoData(std::map<std::string, SkillInfoRecord>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  for (const auto& member : this->document.object_range()) {
+    const std::string name = member.key();
+    const jsoncons::json node = member.value();
+    SkillInfoRecord record;
+    this->GetMapStringIntValue(node, "SkillMaxLevel", &record.maxLevel);
+    this->GetMapStringStringValue(node, "SkillType", &record.type);
+    this->GetMapStringStringValue(node, "SkillPattern", &record.pattern);
+    this->GetMapStringIntVectorValue(node, "SkillCostSP", &record.costSp);
+    this->GetMapStringIntVectorValue(node, "SkillRange", &record.range);
+    this->GetMapStringIntVectorValue(node, "SkillCastFixedDelay", &record.castFixedDelay);
+    this->GetMapStringIntVectorValue(node, "SkillCastStatDelay", &record.castStatDelay);
+    this->GetMapStringIntVectorValue(node, "SkillSinglePostDelay", &record.singlePostDelay);
+    this->GetMapStringIntVectorValue(node, "SkillGlobalPostDelay", &record.globalPostDelay);
+    this->GetMapStringIntVectorValue(node, "SkillData1", &record.data1);
+    this->GetMapStringIntVectorValue(node, "SkillData2", &record.data2);
+    if (!out->insert(std::pair<const std::string, SkillInfoRecord>(name, record)).second) {
+      this->Fail("중복키가 입력되었습니다. (name : %s)", name.c_str());
       return false;
     }
   }
