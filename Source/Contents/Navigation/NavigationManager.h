@@ -497,6 +497,7 @@ public:
   bool SelectFinalEntry(int index, int* best, bool direct);
   int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
   __declspec(noinline) void ResetLinkDepths();
+  int AddObjectEntries();
   __declspec(noinline) bool CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out);
   bool Search(std::string query, int type, std::vector<NavigationTarget>& out);
   int ParseSearchKind(std::vector<std::string>& tokens);

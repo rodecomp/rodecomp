@@ -59,6 +59,17 @@ bool CNaviData::SelectFinalEntry(int index, int* best, bool direct) {
   return false;
 }
 
+// OFFSET: 0x00B8A890
+// FUNCTION: fn_50937
+int CNaviData::AddObjectEntries() {
+  for (std::vector<CNavi_Link*>::iterator it = this->objects.begin(); it != this->objects.end(); ++it) {
+    (*it)->SetDepth(0);
+    NaviDataEntry entry(-1, *it, 1);
+    this->entries.push_back(entry);
+  }
+  return static_cast<int>(this->entries.size());
+}
+
 // OFFSET: 0x00B89990
 // FUNCTION: fn_19390
 int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
