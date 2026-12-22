@@ -73,6 +73,28 @@ bool UnusedTrueA4F5A0() {
   return true;
 }
 
+// OFFSET: 0x00A4FEC0
+// FUNCTION: fn_52313
+template <>
+std::optional<OngoingQuestInfo::CRewardItemData*> CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A53A40
+// FUNCTION: fn_52314
+template <>
+void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::HighlightItem(CUIListItem* item) {
+  for (OngoingQuestInfo::CUIRewardItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A4F630
 // FUNCTION: fn_16217
 template <>
