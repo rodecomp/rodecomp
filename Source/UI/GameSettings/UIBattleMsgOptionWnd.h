@@ -12,6 +12,7 @@ class UIScrollBar;
 class UIBattleMsgOptionWnd : public UIFrameWnd {
 public:
   UIBattleMsgOptionWnd();
+  ~UIBattleMsgOptionWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
