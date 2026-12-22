@@ -588,6 +588,7 @@ public:
   void MeasureLinks(int x, int y, const std::vector<CNavi_Link*>& links, std::vector<NaviLink>& out) const;
   CNaviInfo* GetTargetMap(const NavigationTarget& target) const;
   int GetTargetFlag(const NavigationTarget& target) const;
+  std::string TrimNameSuffix(std::string name) const;
   int SaveCurrentTarget();
   CNaviInfo* FindObject(const char* name) const;
   std::pair<int, int> GetMapCell(const char* name) const;
