@@ -67,6 +67,50 @@ const char g_playerNameKeyData[] = "가나다라마바사아자차카타파하�
 // GLOBAL: gl_24649
 const char* g_playerNameKey = g_playerNameKeyData;
 
+// OFFSET: 0x00DFBAC0
+// FUNCTION: fn_52041
+bool CSession::IsHighJob(int job) const {
+  if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
+    return true;
+  }
+
+  switch (job) {
+  case JT_PIG_WHITESMITH:
+  case JT_PIG_CREATOR:
+  case JT_FOX_PROF:
+  case JT_FOX_HWIZ:
+  case JT_SHEEP_CHAMP:
+  case JT_DOG_STALKER:
+  case JT_DOG_ASSA_X:
+  case JT_OSTRICH_SNIPER:
+  case JT_OSTRICH_ZIPSI:
+  case JT_OSTRICH_CROWN:
+  case JT_SHEEP_HPRIEST:
+  case JT_PORING_NOVICE_H:
+  case JT_PECO_SWORD_H:
+  case JT_FOX_MAGICIAN_H:
+  case JT_OSTRICH_ARCHER_H:
+  case JT_SHEEP_ACO_H:
+  case JT_PIG_MERCHANT_H:
+  case JT_DOG_THIEF_H:
+  case JT_LION_KNIGHT_H:
+  case JT_LION_CRUSADER_H:
+    return true;
+  default:
+    return false;
+  }
+}
+
+// OFFSET: 0x00DFBB60
+// FUNCTION: fn_52042
+bool CSession::IsClassicJob(int job) const {
+  if (job >= JT_SWORDMAN && job <= JT_DANCER) {
+    return true;
+  }
+
+  return this->IsHighJob(job);
+}
+
 // OFFSET: 0x00DFBC00
 // FUNCTION: fn_23585
 __declspec(noinline) int CSession::IsTreeGroupTwo(int job) const {

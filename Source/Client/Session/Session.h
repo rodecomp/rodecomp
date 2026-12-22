@@ -892,6 +892,7 @@ public:
   int OnlinePartyCount() const;
   MessengerMember FriendAt(int index) const;
   MessengerMember PartyAt(int index) const;
+  MessengerMember* FindPartyMember(std::uint32_t accountId);
   MessengerMember PartyByAccount(std::uint32_t accountId) const;
   MessengerMember PartyByCharacter(std::uint32_t characterId) const;
   MessengerMember PartyByName(const char* name) const;
@@ -1194,6 +1195,7 @@ public:
   int MercSkillLevel(int skillId) const;
   __declspec(noinline) int HomunSkillLevel(int skillId) const;
   int UseLevel(int id) const;
+  BOOL IsDefaultService() const;
   int SkillLevel(int id) const;
   CGameActor* FindGameActor(std::uint32_t aid) const;
   int GetPetTargetAid() const;
@@ -1377,6 +1379,8 @@ public:
   void InitJobSpriteNames();
   const char* GetEFSTImgFileName(int efstId, int type);
   int IsTreeGroupTwo(int job) const;
+  bool IsHighJob(int job) const;
+  bool IsClassicJob(int job) const;
   bool IsTreeGroupThree(int job) const;
   bool IsThirdJobOrHigher(int job);
   std::string GetSexName(int sex);
@@ -1413,8 +1417,10 @@ public:
   ITEM_INFO FindCostumeItem(std::uint32_t id, int* index) const;
   ITEM_INFO FindEquippedItem(std::uint32_t id, int* index) const;
   ITEM_INFO GetExchangeItem(int index) const;
+  ITEM_INFO GetSellItemAt(int index) const;
   int HasSwapEquipmentItem(std::uint32_t id) const;
   const std::vector<std::string>* GetFogParameters(const char* rswName, int* found);
+  int GetExtendedSkillLevel(int skillId) const;
   std::string GetPlayerHeadSprName();
   std::string GetImfName(int job);
   std::string GetBodyImfName(int job, int sex, int head, int costumeJob);
@@ -1433,6 +1439,7 @@ public:
   int GetSpPercent() const;
   bool IsMapObjectLightEnabled(const char* name) const;
   int GetInventoryItemCount(int itemId) const;
+  const char* GetItemResource(const char* itemId, int identified) const;
   ITEM_INFO GetInventoryCategoryItemInfoBySequence(int list, int index) const;
   void AddInventoryCategoryItem(const ITEM_INFO& item, int list);
   int GetCommandId(const char* name) const;
@@ -1441,6 +1448,7 @@ public:
   ITEM_INFO GetItemSlot(int index) const;
   ITEM_INFO GetAlternateEquippedItemAt(int index) const;
   int GetShopItemNumByItemId(const ITEM_INFO& item) const;
+  unsigned char IsUniqueShopItem(const ITEM_INFO& item) const;
   int GetShopItemNumOf(const ITEM_INFO& item) const;
   std::uint16_t GetShopItemPriceFactorByItemId(const ITEM_INFO& item) const;
   std::uint16_t GetShopItemPriceFactor(const ITEM_INFO& item) const;

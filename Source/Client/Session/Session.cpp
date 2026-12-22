@@ -355,6 +355,12 @@ int CSession::UseLevel(int id) const {
   return 0;
 }
 
+// OFFSET: 0x00DFA380
+// FUNCTION: fn_52040
+BOOL CSession::IsDefaultService() const {
+  return g_serviceType == 0;
+}
+
 // OFFSET: 0x00DFA390
 // FUNCTION: fn_23572
 int CSession::IsAdminSubMode(int subMode) {
@@ -1495,6 +1501,26 @@ ITEM_INFO CSession::GetExchangeItem(int index) const {
   return this->m_exchangeItems[index];
 }
 
+// OFFSET: 0x00DDC930
+// FUNCTION: fn_52036
+ITEM_INFO CSession::GetSellItemAt(int index) const {
+  if (this->m_sellItems.size() == 0) {
+    return ITEM_INFO(0);
+  }
+
+  std::list<ITEM_INFO>::const_iterator it = this->m_sellItems.begin();
+  int position = 0;
+  while (it != this->m_sellItems.end()) {
+    if (position == index) {
+      return *it;
+    }
+    ++position;
+    ++it;
+  }
+
+  return ITEM_INFO(0);
+}
+
 // OFFSET: 0x00DDD300
 // FUNCTION: fn_23384
 std::uint16_t CSession::FindInventoryIndexByItemId(int itemId) {
@@ -1686,6 +1712,13 @@ int CSession::GetInventoryItemCount(int itemId) const {
   });
 
   return count;
+}
+
+// OFFSET: 0x00DDD9F0
+// FUNCTION: fn_52038
+const char* CSession::GetItemResource(const char* itemId, int identified) const {
+  const ITEM_DESC& description = FindItemDescription(std::atoi(itemId));
+  return identified ? description.identifiedResource : description.unidentifiedResource;
 }
 
 // OFFSET: 0x00DDF5B0
@@ -2191,6 +2224,18 @@ ITEM_INFO CSession::GetAlternateEquippedItemAt(int index) const {
   }
 
   return ITEM_INFO(0);
+}
+
+// OFFSET: 0x00DDFD00
+// FUNCTION: fn_52039
+unsigned char CSession::IsUniqueShopItem(const ITEM_INFO& item) const {
+  for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
+    if (it->itemIndex == item.itemIndex) {
+      return it->uniqueItem;
+    }
+  }
+
+  return false;
 }
 
 // OFFSET: 0x00DDFD30
@@ -4310,6 +4355,17 @@ const std::vector<std::string>* CSession::GetFogParameters(const char* rswName, 
   }
 
   return &s_defaultFogParameters;
+}
+
+// OFFSET: 0x00DDCD20
+// FUNCTION: fn_52037
+int CSession::GetExtendedSkillLevel(int skillId) const {
+  skillId -= GD_APPROVAL;
+  if (skillId > -1) {
+    return this->extendedSkillLevels[skillId];
+  }
+
+  return 0;
 }
 
 // OFFSET: 0x00DE3410

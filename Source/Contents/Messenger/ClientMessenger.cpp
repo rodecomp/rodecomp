@@ -4011,6 +4011,13 @@ MessengerMember CSession::PartyAt(int index) const {
   return MessengerMember(0);
 }
 
+// OFFSET: 0x00DE05F0
+// FUNCTION: fn_52044
+MessengerMember* CSession::FindPartyMember(std::uint32_t accountId) {
+  const auto member = std::find_if(this->m_partyMembers.begin(), this->m_partyMembers.end(), [accountId](const MessengerMember& value) { return accountId == value.accountId; });
+  return member == this->m_partyMembers.end() ? nullptr : &*member;
+}
+
 // OFFSET: 0x00DE00D0
 // FUNCTION: fn_23452
 MessengerMember CSession::PartyByAccount(std::uint32_t accountId) const {
