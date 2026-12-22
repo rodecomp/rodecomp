@@ -29883,3 +29883,127 @@ void CGameMode::ReceiveUpdateMapInfo(const unsigned char* data) {
   const int row = packet->yPos;
   const_cast<TerrainHeightCell*>(scene->terrain->CellAt(column, row))->type = packet->type;
 }
+
+
+// OFFSET: 0x00D34290
+// FUNCTION: fn_50895
+void CGameMode::ReceivePartyMemberHp2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_HP_TO_GROUPM_R2*>(data);
+  if (g_session.IsCompanionAid(packet->aid)) {
+    return;
+  }
+  if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->aid)) {
+    actor->SendMsg(nullptr, AM_UPDATEGAGE, packet->hp, packet->maxHp, 0, 0, 0, 0);
+  }
+  if (g_windowMgr.messengerGroupWnd) {
+    g_windowMgr.messengerGroupWnd->SendMsg(nullptr, UM_COMMAND, ID_UPDATE_MEMBER_HP, packet->aid, packet->hp, packet->maxHp);
+  }
+  g_windowMgr.NotifyItemWindows(packet->aid, packet->hp, packet->maxHp);
+}
+
+// OFFSET: 0x00D4B6B0
+// FUNCTION: fn_50896
+void CGameMode::ReceiveAttackFailureForDistance(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ATTACK_FAILURE_FOR_DISTANCE*>(data);
+  g_session.storeItemLimit = packet->range;
+  if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->targetId)) {
+    actor->SendMsg(nullptr, AM_CORRECT_POS, packet->targetX, packet->targetY, 0, 0, 0, 0);
+  }
+  this->scene->player->SendMsg(nullptr, AM_CORRECT_POS, packet->sourceX, packet->sourceY, 0, 0, 0, 0);
+  this->scene->player->SendMsg(nullptr, AM_RESUMEPROCEEDATTACK, packet->targetId, 0, 0, 0, 0, 0);
+}
+
+// OFFSET: 0x00D4B790
+// FUNCTION: fn_50898
+void CGameMode::ReceiveAutorunSkill(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_AUTORUN_SKILL*>(data);
+  CSkillInfo skill;
+  skill.level = packet->skillLv;
+  skill.type = packet->skillType;
+  skill.id = packet->skillId;
+  skill.upgradable = packet->upFlag;
+  skill.name = skill.IdName();
+  skill.spCost = packet->skillSp;
+  skill.range = packet->skillRange;
+  skill.apCost = skill.UseApAmount(packet->skillLv);
+  g_session.m_skillBundle.UpdatePending(skill);
+  this->SendMsg(MM_USING_SKILL, reinterpret_cast<int>(&skill), skill.level, 1, -1);
+}
+
+// OFFSET: 0x00D51C40
+// FUNCTION: fn_50899
+void CGameMode::ReceiveGuildMemberStatus(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_CHARSTAT*>(data);
+  g_guildInfo.SetMemberOnline(packet->aid, packet->status);
+  const std::string name = LookupPlayerName(packet->gid);
+  if (!name.empty()) {
+    this->SendMsg(MM_GUILD_MEMBER_STATUS_CHANGE, reinterpret_cast<int>(name.c_str()), packet->status, 0, 0);
+  }
+  if (packet->status == 0) {
+    this->SendMsg(MM_DELETEGUILDPOS, packet->aid, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D51B60
+// FUNCTION: fn_50900
+void CGameMode::ReceiveGuildMemberStatus2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_CHARSTAT2*>(data);
+  g_guildInfo.UpdateMemberStatus(packet->aid, packet->status, packet->gid, packet->sex, packet->classId, packet->level);
+  const std::string name = LookupPlayerName(packet->gid);
+  if (!name.empty()) {
+    this->SendMsg(MM_GUILD_MEMBER_STATUS_CHANGE, reinterpret_cast<int>(name.c_str()), packet->status, 0, 0);
+  }
+  if (packet->status == 0) {
+    this->SendMsg(MM_DELETEGUILDPOS, packet->aid, 0, 0, 0);
+  }
+}
+
+// OFFSET: 0x00D33F40
+// FUNCTION: fn_50901
+void CGameMode::ReceiveSeekParty(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SEEK_PARTY*>(data);
+  char message[256] = {};
+  const char* job = g_session.GetJobName(packet->job, -1);
+  std::sprintf(message, LookupMessage(MSI_SEEK_PARTY_SET), packet->level, packet->name, job);
+  if (g_windowMgr.chatRoomWnd) {
+    g_windowMgr.SendNotice(UIM_PUSH_INTO_CHATROOM, reinterpret_cast<std::intptr_t>(message), 0x222222, 0, 0, 0);
+  } else if (!g_serviceOptions.Get(TT_NOTALKMSG_ON_OFF) && !g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 1, 0, 0);
+  }
+  if (g_session.m_whisperRecord) {
+    this->WriteChatLog(message);
+  }
+}
+
+
+
+
+// OFFSET: 0x00D51880
+// FUNCTION: fn_50906
+void CGameMode::ReceiveResurrection(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_RESURRECTION*>(data);
+  if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->aid)) {
+    actor->SendMsg(nullptr, AM_RESURRECTION, 0, 0, 0, 0, 0, 0);
+  }
+  if (packet->aid == g_session.m_aid) {
+    this->scene->player->SendMsg(nullptr, AM_RESURRECTION, 0, 0, 0, 0, 0, 0);
+    this->isOnQuest = 0;
+    this->isPlayerDead = 0;
+  }
+  MessengerMember member = g_session.PartyByAccount(packet->aid);
+  if (member.valid != 0) {
+    g_session.SetPartyDead(packet->aid, 0);
+    RefreshPartyWindows(&g_session);
+  }
+}
+
+#pragma pack(push, 1)
+struct GuildInvitationPacket {
+  std::uint16_t packetType;
+  std::uint32_t aid;
+  char name[24];
+};
+#pragma pack(pop)
+
+
+
