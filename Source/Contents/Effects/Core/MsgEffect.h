@@ -45,6 +45,7 @@ public:
 class CSummonActorEffect : public CMsgEffect {
 public:
   bool OnProcess() override;
+  void UpdateAlpha();
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

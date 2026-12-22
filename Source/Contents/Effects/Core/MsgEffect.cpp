@@ -1603,12 +1603,18 @@ void CMsgEffect::FollowOwner() {
   }
 }
 
+// OFFSET: 0x00E4F320
+// FUNCTION: fn_50912
+void CSummonActorEffect::UpdateAlpha() {
+  const int alpha = g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF) != 0 ? 0x32 : 0xFF;
+  this->SetColor(alpha, this->render.colorChannels.red, this->render.colorChannels.green, this->render.colorChannels.blue);
+}
+
 // OFFSET: 0x00E4F2D0
 // FUNCTION: fn_24288
 bool CSummonActorEffect::OnProcess() {
   const bool result = this->CMsgEffect::OnProcess();
-  const int alpha = g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF) != 0 ? 0x32 : 0xFF;
-  this->SetColor(alpha, this->render.colorChannels.red, this->render.colorChannels.green, this->render.colorChannels.blue);
+  this->UpdateAlpha();
   return result;
 }
 
