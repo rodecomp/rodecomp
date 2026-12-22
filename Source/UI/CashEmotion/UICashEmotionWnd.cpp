@@ -182,6 +182,7 @@ public:
 class UICashEmotionListChildWnd_Basic : public UICashEmotionListChildWnd_Abstract {
 public:
   __declspec(noinline) UICashEmotionListChildWnd_Basic(int width, int height, unsigned char cached);
+  ~UICashEmotionListChildWnd_Basic() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;
   void Paint() override;
@@ -425,6 +426,20 @@ UICashEmotionListChildWnd_Basic::UICashEmotionListChildWnd_Basic(int width, int 
   this->m_selectAction = new (std::nothrow) CCashEmotionAction_Play();
   this->m_playAction = new (std::nothrow) CCashEmotionAction_Register();
   static_cast<UIWindow*>(this)->OnCreate(width, height);
+}
+
+// OFFSET: 0x007C3EE0
+// FUNCTION: fn_51114
+__declspec(noinline) UICashEmotionListChildWnd_Basic::~UICashEmotionListChildWnd_Basic() {
+  this->m_items.clear();
+  if (this->m_selectAction) {
+    delete this->m_selectAction;
+    this->m_selectAction = nullptr;
+  }
+  if (this->m_playAction) {
+    delete this->m_playAction;
+    this->m_playAction = nullptr;
+  }
 }
 
 // OFFSET: 0x007C4100
