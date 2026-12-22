@@ -5104,7 +5104,7 @@ bool C3dGrannyGameActor::OnProcess() {
 // FUNCTION: fn_21195
 void CGameActor::SpawnDamageDigits(int, int damage, std::uint32_t color, int type) {
   const int value = damage >= 0 ? damage : 0;
-  std::vector<std::uint32_t> digits;
+  std::vector<int> digits;
   int remaining = value;
   if (g_serviceOptions.Get(TT_EXTEND_DAMAGE_ON_OFF)) {
     if (value >= 100000000) {
