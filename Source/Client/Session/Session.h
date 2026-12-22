@@ -1124,6 +1124,7 @@ public:
   CSkillInfo HomunSkillAt(int index) const;
   CSkillInfo MercSkillAt(int index) const;
   int CountProhibitionLog(std::uint32_t aid);
+  int CountProhibitionLog(const char* name) const;
   void DeleteProhibitionLog(std::uint32_t aid, std::uint32_t minutes);
   void AddProhibitionLog(std::uint32_t aid, std::uint32_t minutes);
   void LoadProhibitionLog();
@@ -1410,6 +1411,11 @@ public:
   __declspec(noinline) ITEM_INFO GetInventoryItemAt(int index) const;
   std::uint32_t GetItemNameColor(const ITEM_INFO& item) const;
   ITEM_INFO* FindInventoryItemByItemId(int itemId, bool identifiedOnly);
+  ITEM_INFO* FindInventoryItem(int id);
+  ITEM_INFO* FindInventoryCategoryItem(int list, int itemId);
+  int GetHpPercent() const;
+  int GetSpPercent() const;
+  bool IsMapObjectLightEnabled(const char* name) const;
   int GetInventoryItemCount(int itemId) const;
   ITEM_INFO GetInventoryCategoryItemInfoBySequence(int list, int index) const;
   void AddInventoryCategoryItem(const ITEM_INFO& item, int list);

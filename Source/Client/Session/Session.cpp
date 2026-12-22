@@ -1106,6 +1106,76 @@ const char* CSession::GetItemIdText(std::uint32_t id) {
   return "검은물약";
 }
 
+// OFFSET: 0x00DDC610
+// FUNCTION: fn_51300
+int CSession::GetHpPercent() const {
+  if (this->maxHp <= 0) {
+    return 0;
+  }
+
+  return static_cast<int>(static_cast<std::int64_t>(this->hp) * 100 / this->maxHp);
+}
+
+// OFFSET: 0x00DDC640
+// FUNCTION: fn_51301
+int CSession::GetSpPercent() const {
+  if (this->m_maxSp <= 0) {
+    return 0;
+  }
+
+  return static_cast<int>(static_cast<std::int64_t>(this->m_sp) * 100 / this->m_maxSp);
+}
+
+// OFFSET: 0x00DDD810
+// FUNCTION: fn_51305
+ITEM_INFO* CSession::FindInventoryItem(int id) {
+  if (this->m_inventoryItems.size() == 0) {
+    return nullptr;
+  }
+
+  if (id <= 0) {
+    return nullptr;
+  }
+
+  auto found = std::find_if(this->m_inventoryItems.begin(), this->m_inventoryItems.end(), [id](const ITEM_INFO& item) { return item.itemIndex == id; });
+  if (found != this->m_inventoryItems.end() && found->itemIndex > 0) {
+    return &*found;
+  }
+
+  return nullptr;
+}
+
+// OFFSET: 0x00DDF540
+// FUNCTION: fn_51307
+ITEM_INFO* CSession::FindInventoryCategoryItem(int list, int itemId) {
+  if (list < 0) {
+    return nullptr;
+  }
+
+  if (static_cast<unsigned int>(list) < 11 && this->inventoryCategories[list].size() != 0) {
+    for (std::list<ITEM_INFO>::iterator it = this->inventoryCategories[list].begin(); it != this->inventoryCategories[list].end(); ++it) {
+      if (std::atoi(it->itemId.c_str()) == itemId) {
+        return &*it;
+      }
+    }
+  }
+
+  return nullptr;
+}
+
+// OFFSET: 0x00DF9AC0
+// FUNCTION: fn_51309
+bool CSession::IsMapObjectLightEnabled(const char* name) const {
+  auto found = std::lower_bound(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), name, [](const MapObjectLightEntry& entry, const char* value) {
+    return std::strcmp(entry.name, value) < 0;
+  });
+  if (found != this->m_mapObjectLights.end() && std::strcmp(found->name, name) == 0) {
+    return found->enabled;
+  }
+
+  return true;
+}
+
 // OFFSET: 0x00DDD9A0
 // FUNCTION: fn_23390
 int CSession::GetInventoryItemCount(int itemId) const {
@@ -3301,8 +3371,9 @@ void CSession::LoadExternalSettings() {
   }
 }
 
-// INLINED
-static int GetSystemMilliseconds() {
+// OFFSET: 0x00DDC670
+// FUNCTION: fn_51303
+int GetSystemMilliseconds() {
   SYSTEMTIME systemTime;
   GetSystemTime(&systemTime);
   return ((systemTime.wYear & 0xff) * 32140800 + systemTime.wMonth * 2678400 + systemTime.wDay * 86400 + (systemTime.wHour + 9) * 3600 +

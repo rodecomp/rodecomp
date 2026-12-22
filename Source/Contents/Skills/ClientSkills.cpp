@@ -746,6 +746,21 @@ const char* CSession::DecodePlayerName() const {
   return g_decodedPlayerName;
 }
 
+// OFFSET: 0x00E08E20
+// FUNCTION: fn_51311
+int CSession::CountProhibitionLog(const char* name) const {
+  int matches = 0;
+  const int count = static_cast<int>(this->m_prohibitionLog.size());
+  for (int index = 0; index < count; ++index) {
+    const ProhibitionLogEntry& entry = this->m_prohibitionLog[index];
+    if (std::strcmp(entry.ownerName, this->m_serverName.c_str()) == 0 && std::strcmp(entry.name, name) == 0) {
+      ++matches;
+    }
+  }
+
+  return matches;
+}
+
 // OFFSET: 0x00E08EE0
 // FUNCTION: fn_23773
 ITEM_INFO CSession::GetCostumeItemAt(int index) const {
