@@ -14,6 +14,39 @@
 typedef int(__cdecl* ImeHelperProc)(HWND window, const char* version);
 typedef ImeHelperProc(__stdcall* QueryImeHelperProc)(DWORD command, const char* version);
 
+// GLOBAL: gl_30457
+ImeHelper* ImeHelper::s_instance;
+
+// OFFSET: 0x00AFB280
+// FUNCTION: fn_51998
+ImeHelper::ImeHelper() {
+  if (s_instance == nullptr) {
+    s_instance = this;
+  }
+}
+
+typedef void(__cdecl* ImeStopProc)(const char* version);
+typedef ImeStopProc(__stdcall* QueryImeStopProc)(DWORD command, const char* version);
+
+// OFFSET: 0x00AFB3B0
+// FUNCTION: fn_52000
+void ImeHelper::Stop() {
+  constexpr DWORD SGP_COMMAND_STOP = 0x9000F004;
+  HMODULE module = LoadLibraryA("IMESCHLP");
+  if (module) {
+    QueryImeStopProc query = reinterpret_cast<QueryImeStopProc>(GetProcAddress(module, "QueryIMEHelper"));
+    if (query) {
+      ImeStopProc stop = query(SGP_COMMAND_STOP, "5,01,2600,1832");
+      if (stop) {
+        stop("5,01,2600,1832");
+      }
+
+      FreeLibrary(GetModuleHandleA("IMESCHLP"));
+      OutputDebugStringA("Secure Game Pack이 정상적으로 해제하였습니다");
+    }
+  }
+}
+
 // OFFSET: 0x00AFB5D0
 // FUNCTION: fn_18304
 void ImeHelper::Notify() {
@@ -48,7 +81,7 @@ void HandleImeError(const int* error) {
     break;
   }
 
-  ImeHelper().Notify();
+  ImeHelper::s_instance->Notify();
   GetRagConnection().Close();
   g_modeMgr.Quit();
 }
@@ -101,6 +134,24 @@ bool ImeHelper::Start() {
   }
 
   return true;
+}
+
+// OFFSET: 0x00AFB740
+// FUNCTION: fn_52001
+CVietnameseIme::CVietnameseIme(HWND window) {
+  this->m_window = window;
+  this->m_input = nullptr;
+  this->m_lastCharacter = 0;
+  this->m_enabled = 0;
+}
+
+// OFFSET: 0x00AFB760
+// FUNCTION: fn_52003
+CVietnameseIme::CVietnameseIme() {
+  this->m_window = nullptr;
+  this->m_input = nullptr;
+  this->m_lastCharacter = 0;
+  this->m_enabled = 0;
 }
 
 // OFFSET: 0x00AFB780

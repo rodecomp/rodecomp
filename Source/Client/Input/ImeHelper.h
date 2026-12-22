@@ -16,6 +16,9 @@ class CVietnameseInput;
 
 class CVietnameseIme {
 public:
+  CVietnameseIme();
+  CVietnameseIme(HWND__* window);
+
   int ChangeMode(int type);
   void ReplaceCharacter(int character);
   void ReplaceComposed(int character);
@@ -42,7 +45,12 @@ public:
 
 class ImeHelper {
 public:
+  static ImeHelper* s_instance;
+
+  ImeHelper();
+
   bool Start();
+  void Stop();
   void Notify();
 };
 
