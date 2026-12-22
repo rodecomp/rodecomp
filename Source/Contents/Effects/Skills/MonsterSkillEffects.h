@@ -150,6 +150,7 @@ public:
 class CCylinderEffect : public CEffect {
 public:
   CCylinderEffect();
+  ~CCylinderEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -214,6 +215,7 @@ public:
 class CFallenAngelEffect : public CEffect {
 public:
   CFallenAngelEffect();
+  ~CFallenAngelEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -232,6 +234,7 @@ public:
 class CFloralFlareRoad : public CEffect {
 public:
   CFloralFlareRoad();
+  ~CFloralFlareRoad() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -270,6 +273,7 @@ public:
 class CFootprintStrEffect : public CEffect {
 public:
   CFootprintStrEffect();
+  ~CFootprintStrEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -322,6 +326,7 @@ public:
   };
 
   CFromTheAbyssEffect();
+  ~CFromTheAbyssEffect() override;
   void CreateBall(long long index);
   void KillBall(long long index);
   void UpdateParticle(std::pair<long long, AbyssParticle> particle);
@@ -353,6 +358,7 @@ enum FullScreenEffectQuadrant : int {
 class CFullScreenEffect : public CEffect {
 public:
   CFullScreenEffect();
+  ~CFullScreenEffect() override;
   void Open() override;
   void Render() override;
   bool IsAlive() override;
@@ -367,6 +373,7 @@ public:
 class CPetitioEffect : public CEffect {
 public:
   CPetitioEffect();
+  ~CPetitioEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -381,6 +388,7 @@ public:
 class CPneumaticusProcellaEffect : public CEffect {
 public:
   CPneumaticusProcellaEffect();
+  ~CPneumaticusProcellaEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -393,6 +401,7 @@ public:
 class CRandomHitEffect : public CEffect {
 public:
   CRandomHitEffect();
+  ~CRandomHitEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -410,6 +419,7 @@ public:
 class CRandomOptEffect : public CEffect {
 public:
   CRandomOptEffect();
+  ~CRandomOptEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -428,6 +438,7 @@ public:
 class CRichsCoinEffect : public CEffect {
 public:
   CRichsCoinEffect();
+  ~CRichsCoinEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -446,6 +457,7 @@ public:
 class CSavageImpactEffect : public CEffect {
 public:
   CSavageImpactEffect();
+  ~CSavageImpactEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -461,6 +473,7 @@ public:
 class CServantWeaponEffect : public CEffect {
 public:
   CServantWeaponEffect();
+  ~CServantWeaponEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -530,6 +543,7 @@ public:
 class CGaleStorm : public CEffect {
 public:
   CGaleStorm();
+  ~CGaleStorm() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -554,6 +568,7 @@ public:
 class CJupitelThunderHit : public CEffect {
 public:
   CJupitelThunderHit();
+  ~CJupitelThunderHit() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -617,6 +632,7 @@ public:
 class CItemDropEffect : public CEffect {
 public:
   CItemDropEffect();
+  ~CItemDropEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;

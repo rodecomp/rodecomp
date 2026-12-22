@@ -740,6 +740,11 @@ bool CCylinderEffect::IsAlive() {
 CCylinderEffect::CCylinderEffect() : CEffect(EF_NONE) {
 }
 
+// OFFSET: 0x0070F7A0
+// FUNCTION: fn_51209
+CCylinderEffect::~CCylinderEffect() {
+}
+
 // OFFSET: 0x0070FB50
 // FUNCTION: fn_07193
 void CCylinderEffect::Open() {
@@ -1057,6 +1062,11 @@ void CEternalSlashCountEffect::Render() {
 CFallenAngelEffect::CFallenAngelEffect() : CEffect(EF_FALLEN_ANGEL), emitter(nullptr), startX(0), startY(0), startZ(0) {
 }
 
+// OFFSET: 0x007114B0
+// FUNCTION: fn_51210
+CFallenAngelEffect::~CFallenAngelEffect() {
+}
+
 // OFFSET: 0x00711580
 // FUNCTION: fn_07223
 void CFallenAngelEffect::Open() {
@@ -1134,6 +1144,11 @@ void CFallenAngelEffect::SetPosition(vector3d position) {
 // OFFSET: 0x007118C0
 // FUNCTION: fn_07228
 CFloralFlareRoad::CFloralFlareRoad() : CEffect(EF_FLORAL_FLARE_ROAD) {
+}
+
+// OFFSET: 0x00711940
+// FUNCTION: fn_51211
+CFloralFlareRoad::~CFloralFlareRoad() {
 }
 
 // OFFSET: 0x00711A70
@@ -1360,6 +1375,13 @@ CFootprintStrEffect::CFootprintStrEffect()
       adjustAngle(0), leftFoot(1), lastPosition({0.0f, 0.0f, 0.0f}) {
 }
 
+// OFFSET: 0x00712E30
+// FUNCTION: fn_51212
+CFootprintStrEffect::~CFootprintStrEffect() {
+  this->retained = 1;
+  this->lastPosition = this->positionVector;
+}
+
 // OFFSET: 0x007130E0
 // FUNCTION: fn_07247
 void CFootprintStrEffect::Close() {
@@ -1556,6 +1578,11 @@ CFromTheAbyssEffect::CFromTheAbyssEffect() : CEffect(EF_NONE), maxLevel(5), leve
   this->waves[4] = AbyssWave(0.4f, vector3d{4.3f, -10.0f, 0.0f});
 }
 
+// OFFSET: 0x00714C40
+// FUNCTION: fn_51213
+CFromTheAbyssEffect::~CFromTheAbyssEffect() {
+}
+
 // OFFSET: 0x00715160
 // FUNCTION: fn_07265
 void CFromTheAbyssEffect::Close() {
@@ -1740,6 +1767,11 @@ void CFromTheAbyssEffect::SetLevel(long long level) {
 CFullScreenEffect::CFullScreenEffect() : CEffect(EF_NONE), loaded(1) {
 }
 
+// OFFSET: 0x00716880
+// FUNCTION: fn_51214
+CFullScreenEffect::~CFullScreenEffect() {
+}
+
 // OFFSET: 0x007169A0
 // FUNCTION: fn_07277
 void CFullScreenEffect::Open() {
@@ -1881,6 +1913,11 @@ void CFullScreenEffect::RenderParticle(CParticle* particle) {
 // OFFSET: 0x007176E0
 // FUNCTION: fn_07280
 CGaleStorm::CGaleStorm() : CEffect(EF_GALE_STORM), countLow(5), countHigh(0) {
+}
+
+// OFFSET: 0x00717770
+// FUNCTION: fn_51222
+CGaleStorm::~CGaleStorm() {
 }
 
 // OFFSET: 0x00717DE0
@@ -2040,6 +2077,11 @@ CItemDropEffect::CItemDropEffect()
     : CEffect(EF_NONE), emitterCount(2), soundPath("wav\\effect\\") {
   this->position = vector3d{};
   this->emitters.reserve(this->emitterCount);
+}
+
+// OFFSET: 0x00719200
+// FUNCTION: fn_51224
+CItemDropEffect::~CItemDropEffect() {
 }
 
 // OFFSET: 0x00719320
@@ -2209,6 +2251,11 @@ void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
 // FUNCTION: fn_07318
 CJupitelThunderHit::CJupitelThunderHit() : CEffect(EF_NONE) {
   this->effectLifetime = 250;
+}
+
+// OFFSET: 0x0071B990
+// FUNCTION: fn_51223
+CJupitelThunderHit::~CJupitelThunderHit() {
 }
 
 // OFFSET: 0x0071BAB0
@@ -2752,6 +2799,11 @@ void CNewCloudKillEffect::OnProcess() {
 CPetitioEffect::CPetitioEffect() : CEffect(EF_PETITIO) {
 }
 
+// OFFSET: 0x0071F670
+// FUNCTION: fn_51215
+CPetitioEffect::~CPetitioEffect() {
+}
+
 // OFFSET: 0x0071F750
 // FUNCTION: fn_07346
 void CPetitioEffect::Close() {
@@ -2828,6 +2880,11 @@ __forceinline void CPetitioEffect::RenderEmitter(CEZ2STRParticle* emitter) {
 // OFFSET: 0x0071FBF0
 // FUNCTION: fn_07351
 CPneumaticusProcellaEffect::CPneumaticusProcellaEffect() : CEffect(EF_PNEUMATICUS_PROCELLA) {
+}
+
+// OFFSET: 0x0071FC70
+// FUNCTION: fn_51216
+CPneumaticusProcellaEffect::~CPneumaticusProcellaEffect() {
 }
 
 // OFFSET: 0x0071FE40
@@ -2939,6 +2996,11 @@ void CPneumaticusProcellaEffect::OnProcess() {
 CRandomHitEffect::CRandomHitEffect() : CEffect(EF_NONE), active(true) {
 }
 
+// OFFSET: 0x007204E0
+// FUNCTION: fn_51217
+CRandomHitEffect::~CRandomHitEffect() {
+}
+
 // GLOBAL: gl_24963
 static long long s_randomHitIndex;
 
@@ -3011,6 +3073,11 @@ void CRandomHitEffect::Render() {
 // OFFSET: 0x00720970
 // FUNCTION: fn_07364
 CRandomOptEffect::CRandomOptEffect() : CEffect(EF_NONE) {
+}
+
+// OFFSET: 0x00720A10
+// FUNCTION: fn_51218
+CRandomOptEffect::~CRandomOptEffect() {
 }
 
 // OFFSET: 0x00720AF0
@@ -3224,6 +3291,11 @@ void CRandomOptEffect::RenderParticle(CParticle* particle) {
 CRichsCoinEffect::CRichsCoinEffect() : CEffect(EF_RL_B_TRAP), coinCount(0) {
 }
 
+// OFFSET: 0x00721610
+// FUNCTION: fn_51219
+CRichsCoinEffect::~CRichsCoinEffect() {
+}
+
 // INLINED
 static void SetTransform(CParticle* particle, const matrix transform) {
   particle->transform = transform;
@@ -3310,6 +3382,11 @@ CSavageImpactEffect::CSavageImpactEffect() : CEffect(EF_SAVAGE_IMPACT) {
   this->offset.z = 0.0f;
 }
 
+// OFFSET: 0x007220F0
+// FUNCTION: fn_51220
+CSavageImpactEffect::~CSavageImpactEffect() {
+}
+
 // OFFSET: 0x00722460
 // FUNCTION: fn_07385
 bool CSavageImpactEffect::IsAlive() {
@@ -3349,6 +3426,11 @@ void CSavageImpactEffect::RenderEmitter(CEZ2STRParticle* emitter) {
 // OFFSET: 0x007226A0
 // FUNCTION: fn_07389
 CServantWeaponEffect::CServantWeaponEffect() : CEffect(EF_NONE) {
+}
+
+// OFFSET: 0x007227E0
+// FUNCTION: fn_51221
+CServantWeaponEffect::~CServantWeaponEffect() {
 }
 
 // OFFSET: 0x00722730
