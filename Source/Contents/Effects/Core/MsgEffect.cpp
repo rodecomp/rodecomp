@@ -1446,7 +1446,7 @@ void CMsgEffect::FollowOwner() {
             this->render.depthLayer = 3;
             break;
           default:
-            this->render.depthLayer = static_cast<std::uint32_t>(-3);
+            this->render.depthLayer = -3;
             break;
         }
       }
@@ -1768,7 +1768,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           }
           this->m_digit = this->render.spriteOffsetX = static_cast<int>(d);
           this->m_scale = this->render.scale = 5.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-2);
+          this->render.depthLayer = -2;
           this->render.motionStartTime = timeGetTime();
           break;
 
@@ -1793,7 +1793,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
             }
             this->m_digit = this->render.spriteOffsetX = static_cast<int>(d);
             this->m_scale = this->render.scale = 5.0f;
-            this->render.depthLayer = static_cast<std::uint32_t>(-2);
+            this->render.depthLayer = -2;
             this->render.motionStartTime = timeGetTime();
           }
           break;
@@ -1834,7 +1834,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->m_baseY = this->placement.position.y;
           this->render.curMotion = 0;
           this->m_scale = this->render.scale = 1.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->render.depthLayer = -5;
           break;
 
         case MET_MISS:
@@ -1844,7 +1844,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->m_baseX = this->placement.position.x;
           this->render.curMotion = 0;
           this->m_scale = this->render.scale = 5.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->render.depthLayer = -5;
           break;
 
         case MET_CRITICAL_EFFECT:
@@ -1854,7 +1854,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->m_baseY = this->placement.position.y;
           this->render.curMotion = 1;
           this->m_scale = this->render.scale = 3.0f;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->render.depthLayer = -5;
           this->render.color = 0xFFAAAAAA;
           break;
 
@@ -1869,7 +1869,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           this->placement.position.y -= 12.0f;
           this->m_baseY = this->placement.position.y;
           this->render.curMotion = 0;
-          this->render.depthLayer = static_cast<std::uint32_t>(-5);
+          this->render.depthLayer = -5;
           break;
 
         default:

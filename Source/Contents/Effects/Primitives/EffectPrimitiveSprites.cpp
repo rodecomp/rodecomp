@@ -163,9 +163,9 @@ void CEffectPrim::RenderGroundSprite(matrix& wtm) {
     SpriteQuad quad;
     quad.image = image;
     quad.top = top;
-    quad.left = static_cast<int>(this->render.spriteOffsetX) + left;
+    quad.left = this->render.spriteOffsetX + left;
     quad.bottom = bottom;
-    quad.right = static_cast<int>(this->render.spriteOffsetX) + right;
+    quad.right = this->render.spriteOffsetX + right;
     quad.bottomRhw = 1.0f / (depth - (bottom - screenY) * g_cotangent) + 0.00001f;
     quad.topRhw = 1.0f / (depth - (top - screenY) * g_cotangent) + 0.00001f;
     quad.angle = static_cast<float>(cell.rotation);
