@@ -80,6 +80,7 @@ public:
     int layer, const SpriteFrameCell* cell, int cellIndex, SpriteLayerResources resources, const ActionFrame* frame, int animation, int frameIndex
   ) const;
   bool ShouldDrawLayer(int layer) const;
+  int ResolveLayer(int index, bool& headDrawn, bool& swapped) const;
   std::pair<bool, const ActionFrame*> FindSyncedFrame(int layer, CActRes* action) const;
   int GetLayerBlend(int layer, std::uint32_t color) const;
   void DrawQueuedLayers();

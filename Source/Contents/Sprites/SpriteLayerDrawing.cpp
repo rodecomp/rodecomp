@@ -665,6 +665,30 @@ std::pair<bool, const ActionFrame*> SpriteLayerRenderer::FindSyncedFrame(int lay
   return std::make_pair(false, nullptr);
 }
 
+// OFFSET: 0x00640E60
+// FUNCTION: fn_52163
+int SpriteLayerRenderer::ResolveLayer(int index, bool& headDrawn, bool& swapped) const {
+  int layer = GetSpriteLayerOrder(this->imf, index, this->pc->render.animation, this->pc->render.previousAnimation, this->pc->render.curMotion);
+  if (!headDrawn) {
+    headDrawn = layer == SPRITE_LAYER_HEAD;
+  }
+
+  if (layer == SPRITE_LAYER_BODY) {
+    if (headDrawn == true) {
+      swapped = true;
+      layer = SPRITE_LAYER_HEAD_MID;
+    }
+  } else if (layer == SPRITE_LAYER_HEAD_LOW) {
+    if (swapped == true) {
+      return SPRITE_LAYER_BODY;
+    }
+    layer = SPRITE_LAYER_HEAD_MID;
+  } else if (layer == SPRITE_LAYER_HEAD_MID) {
+    layer = SPRITE_LAYER_HEAD_LOW;
+  }
+  return layer;
+}
+
 // OFFSET: 0x00641390
 // FUNCTION: fn_45588
 int SpriteLayerRenderer::GetLayerBlend(int layer, std::uint32_t color) const {
