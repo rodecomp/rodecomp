@@ -1214,7 +1214,7 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
       this->m_edit->SetText(text);
     }
     if (this->geometry.state == ITEM_DROP_COUNT_CASH_SHOP) {
-      this->m_edit->SetText(IntToString(static_cast<int>(b), 0).c_str());
+      this->m_edit->SetText(IntToString(b, 0).c_str());
     }
     break;
   case UM_SETTEXT:
@@ -1234,7 +1234,7 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     if (g_replayAnimationScaling != 0 && b == 100) {
       this->geometry.state = d;
       mode->isDragAllowed = 0;
-      quantity = static_cast<int>(c);
+      quantity = c;
     }
 
     UIWindow* window;
@@ -4157,7 +4157,7 @@ void UISkillListWnd::UpdateRowButtons() {
     }
 
     if (row < this->visibleRows && this->scroll + row < this->skills.size() && skill.available != 0 && skill.level != 0 &&
-        CSkillInfo::UsesLevel(static_cast<int>(skill.id))) {
+        CSkillInfo::UsesLevel(skill.id)) {
       this->levelButtons[row]->Move(112, y);
       this->levelLabels[row]->Move(192, y);
     } else {
@@ -6513,10 +6513,10 @@ void UIItemPurchaseWnd::OnMouseHover(int x, int y) {
     char price[64];
     if (item.price != item.realPrice) {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %d -> %s %s", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4), item.price,
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                               FormatGroupedInteger(item.realPrice, price, 64), currency));
     } else {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %s %s", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4),
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                               FormatGroupedInteger(item.realPrice, price, 64), currency));
     }
 
     CMode* mode = g_modeMgr.currentMode;
@@ -6538,13 +6538,13 @@ void UIItemSellWnd2::OnMouseHover(int x, int y) {
     std::string text;
     char price[64];
     if (item.price != item.realPrice) {
-      const char* groupedPrice = FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64);
+      const char* groupedPrice = FormatGroupedInteger(item.realPrice, price, 64);
       const char* quantityLabel = LookupMessage(MSI_EA4);
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %d -> %s Zeny", item.DisplayName(0).c_str(), item.quantity,
                                quantityLabel, item.price, groupedPrice));
     } else {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %s Zeny", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4),
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                               FormatGroupedInteger(item.realPrice, price, 64)));
     }
 
     CMode* mode = g_modeMgr.currentMode;
@@ -6571,18 +6571,18 @@ void UIItemSellWnd::OnMouseHover(int x, int y) {
   if (item.price != item.realPrice) {
     if (item.identified == 1 && item.optionCount != 0) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA9), item.DisplayName(0).c_str(), item.optionCount, item.quantity, LookupMessage(MSI_EA4),
-                               item.price, FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), "Zeny"));
+                               item.price, FormatGroupedInteger(item.realPrice, price, 64), "Zeny"));
     } else {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %d -> %s Zeny", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4), item.price,
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                               FormatGroupedInteger(item.realPrice, price, 64)));
     }
   } else {
     if (item.identified == 1 && item.optionCount != 0) {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA10), item.DisplayName(0).c_str(), item.optionCount, item.quantity, LookupMessage(MSI_EA4),
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), "Zeny"));
+                               FormatGroupedInteger(item.realPrice, price, 64), "Zeny"));
     } else {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %s Zeny", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4),
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                               FormatGroupedInteger(item.realPrice, price, 64)));
     }
   }
 
@@ -6609,17 +6609,17 @@ void UIItemShopWnd2::OnMouseHover(int x, int y) {
   if (this->interactionDisabled != 0) {
     if (item.price != item.realPrice) {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %d -> %s Zeny", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4), item.price,
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                               FormatGroupedInteger(item.realPrice, price, 64)));
     } else {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %s Zeny", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4),
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                               FormatGroupedInteger(item.realPrice, price, 64)));
     }
   } else {
     if (item.price != item.realPrice) {
       text = static_cast<const std::string&>(FormatOwnedString("%s %d -> %s Zeny", item.DisplayName(0).c_str(), item.price,
-                               FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                               FormatGroupedInteger(item.realPrice, price, 64)));
     } else {
-      text = static_cast<const std::string&>(FormatOwnedString("%s %s Zeny", item.DisplayName(0).c_str(), FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+      text = static_cast<const std::string&>(FormatOwnedString("%s %s Zeny", item.DisplayName(0).c_str(), FormatGroupedInteger(item.realPrice, price, 64)));
     }
   }
 
@@ -6660,35 +6660,35 @@ void UIItemShopWnd::OnMouseHover(int x, int y) {
       if (item.price != item.realPrice) {
         if (item.identified == 1 && item.optionCount != 0) {
           text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA9), item.DisplayName(0).c_str(), item.optionCount, item.quantity, LookupMessage(MSI_EA4),
-                                   item.price, FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   item.price, FormatGroupedInteger(item.realPrice, price, 64), currency));
         } else {
           text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %d -> %s %s", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4), item.price,
-                                   FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   FormatGroupedInteger(item.realPrice, price, 64), currency));
         }
       } else {
         if (item.identified == 1 && item.optionCount != 0) {
           text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA10), item.DisplayName(0).c_str(), item.optionCount, item.quantity, LookupMessage(MSI_EA4),
-                                   FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   FormatGroupedInteger(item.realPrice, price, 64), currency));
         } else {
           text = static_cast<const std::string&>(FormatOwnedString("%s %d %s %s %s", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4),
-                                   FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   FormatGroupedInteger(item.realPrice, price, 64), currency));
         }
       }
     } else {
       if (item.price != item.realPrice) {
         if (item.identified == 1 && item.optionCount != 0) {
           text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA11), item.DisplayName(0).c_str(), item.optionCount, item.price,
-                                   FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   FormatGroupedInteger(item.realPrice, price, 64), currency));
         } else {
           text = static_cast<const std::string&>(FormatOwnedString("%s %d -> %s %s", item.DisplayName(0).c_str(), item.price,
-                                   FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   FormatGroupedInteger(item.realPrice, price, 64), currency));
         }
       } else {
         if (item.identified == 1 && item.optionCount != 0) {
           text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA12), item.DisplayName(0).c_str(), item.optionCount,
-                                   FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64), currency));
+                                   FormatGroupedInteger(item.realPrice, price, 64), currency));
         } else {
-          text = static_cast<const std::string&>(FormatOwnedString("%s %s %s", item.DisplayName(0).c_str(), FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64),
+          text = static_cast<const std::string&>(FormatOwnedString("%s %s %s", item.DisplayName(0).c_str(), FormatGroupedInteger(item.realPrice, price, 64),
                                    currency));
         }
       }
@@ -6807,14 +6807,14 @@ void UIMerchantItemMyShopWnd::OnMouseHover(int x, int y) {
     std::string text;
     char price[64];
     if (this->buyingShop != 0) {
-      text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_ITEMINFO), item.DisplayName(0).c_str(), FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64),
+      text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_MYSHOPWND_ITEMINFO), item.DisplayName(0).c_str(), FormatGroupedInteger(item.realPrice, price, 64),
                                item.quantity));
     } else {
       if (item.identified == 1 && item.optionCount != 0) {
         text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA8), item.DisplayName(0).c_str(), item.optionCount,
-                                 FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+                                 FormatGroupedInteger(item.realPrice, price, 64)));
       } else {
-        text = static_cast<const std::string&>(FormatOwnedString("%s %s Zeny", item.DisplayName(0).c_str(), FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64)));
+        text = static_cast<const std::string&>(FormatOwnedString("%s %s Zeny", item.DisplayName(0).c_str(), FormatGroupedInteger(item.realPrice, price, 64)));
       }
     }
 
@@ -6840,7 +6840,7 @@ void UIMerchantItemPurchaseWnd::OnMouseHover(int x, int y) {
     int screenX = tooltipX;
     char price[64];
     mode->ShowTooltip(FormatOwnedString("%s %d %s %s Zeny", item.DisplayName(0).c_str(), item.quantity, LookupMessage(MSI_EA4),
-                                 FormatGroupedInteger(static_cast<int>(item.realPrice), price, 64))
+                                 FormatGroupedInteger(item.realPrice, price, 64))
                    .c_str(),
                screenX, screenY, color, 0, 1);
   }
@@ -9659,7 +9659,7 @@ void UIMerchantItemWnd::OnLBtnDown(int x, int y) {
         } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_WHISPER_EDIT) {
           static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemLink(item);
         } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHAT_EDIT) {
-          static_cast<UIChatEditCtrl*>(ChatWindow()->m_chatEdit)->InsertItemLink(item);
+          ChatWindow()->m_chatEdit->InsertItemLink(item);
         } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_RODEX_COMPOSE_EDIT) {
           g_windowMgr.rodexComposeWnd->InsertItemTag(item);
         } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHATROOM_EDIT) {
