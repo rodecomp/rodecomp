@@ -116,9 +116,15 @@ UINewSelectCharWnd::UINewSelectCharWnd() : UIFrameWnd(0) {
 // OFFSET: 0x007D4900
 // FUNCTION: fn_51101
 UINewSelectCharWnd::~UINewSelectCharWnd() {
-  delete[] this->m_charSlotInfos;
-  delete[] this->m_slotStatus;
-  delete[] this->m_slotShorts;
+  if (this->m_charSlotInfos != nullptr) {
+    delete[] this->m_charSlotInfos;
+  }
+  if (this->m_slotStatus != nullptr) {
+    delete[] this->m_slotStatus;
+  }
+  if (this->m_slotShorts != nullptr) {
+    delete[] this->m_slotShorts;
+  }
 }
 
 // OFFSET: 0x007D4840

@@ -112,6 +112,7 @@ protected:
 class UIGuildInfoManageWnd : public UIGuildWnd {
 public:
   UIGuildInfoManageWnd();
+  ~UIGuildInfoManageWnd() override;
   int Tab() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;

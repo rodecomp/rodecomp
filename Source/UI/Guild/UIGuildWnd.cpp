@@ -301,6 +301,16 @@ UIGuildInfoManageWnd::UIGuildInfoManageWnd()
     : UIGuildWnd(), emblemFiles(), emblemMenuEntries(), m_emblemData(0), m_emblemSize(0), m_guildId(g_guildInfo.m_guildId) {
 }
 
+// OFFSET: 0x00954E40
+// FUNCTION: fn_51106
+UIGuildInfoManageWnd::~UIGuildInfoManageWnd() {
+  if (this->m_emblemData) {
+    delete[] this->m_emblemData;
+    this->m_emblemData = 0;
+    this->m_emblemSize = 0;
+  }
+}
+
 // OFFSET: 0x00953B00
 // FUNCTION: fn_12999
 UIGuildMemberManageWnd::UIGuildMemberManageWnd()

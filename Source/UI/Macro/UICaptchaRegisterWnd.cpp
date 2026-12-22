@@ -49,7 +49,7 @@ UICaptchaRegisterWnd::UICaptchaRegisterWnd()
 // FUNCTION: fn_51111
 UICaptchaRegisterWnd::~UICaptchaRegisterWnd() {
   if (this->m_decompressedData) {
-    std::free(this->m_decompressedData);
+    delete[] this->m_decompressedData;
     this->m_decompressedData = nullptr;
   }
 }

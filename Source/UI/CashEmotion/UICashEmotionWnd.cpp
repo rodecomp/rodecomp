@@ -428,18 +428,19 @@ UICashEmotionListChildWnd_Basic::UICashEmotionListChildWnd_Basic(int width, int 
   static_cast<UIWindow*>(this)->OnCreate(width, height);
 }
 
+// INLINED
+template <class T>
+static void SafeDelete(T*& pointer) {
+  delete pointer;
+  pointer = nullptr;
+}
+
 // OFFSET: 0x007C3EE0
 // FUNCTION: fn_51114
-__declspec(noinline) UICashEmotionListChildWnd_Basic::~UICashEmotionListChildWnd_Basic() {
+UICashEmotionListChildWnd_Basic::~UICashEmotionListChildWnd_Basic() {
   this->m_items.clear();
-  if (this->m_selectAction) {
-    delete this->m_selectAction;
-    this->m_selectAction = nullptr;
-  }
-  if (this->m_playAction) {
-    delete this->m_playAction;
-    this->m_playAction = nullptr;
-  }
+  SafeDelete(this->m_selectAction);
+  SafeDelete(this->m_playAction);
 }
 
 // OFFSET: 0x007C4100
