@@ -284,18 +284,19 @@ void EquipmentProperties::CEquipment::AddProperty(const std::string& name, const
 bool EquipmentProperties::CEquipmentWearable::UpdateActive() {
   SessionShop* shop = g_session.FindShop(g_session.FindShopId(""));
   if (shop == nullptr) {
-    const bool changed = this->m_active != true;
-    this->m_active = true;
-    return changed;
+    return this->SetActive(true);
   }
 
   if (shop->items.size() < 1) {
-    const bool changed = this->m_active != true;
-    this->m_active = true;
-    return changed;
+    return this->SetActive(true);
   }
 
-  const bool active = shop->items[0].end() != shop->items[0].find(this->m_id);
+  return this->SetActive(shop->items[0].end() != shop->items[0].find(this->m_id));
+}
+
+// OFFSET: 0x0068D250
+// FUNCTION: fn_52146
+bool EquipmentProperties::CEquipmentWearable::SetActive(bool active) {
   const bool changed = this->m_active != active;
   this->m_active = active;
   return changed;

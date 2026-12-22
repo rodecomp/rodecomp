@@ -186,6 +186,7 @@ namespace EquipmentProperties {
     std::vector<CEquipmentAttachable>& GetAttachables();
     __declspec(noinline) bool IsActive();
     __declspec(noinline) bool UpdateActive();
+    bool SetActive(bool active);
   };
 
   class CEquipmentExpansion : public CEquipment {
