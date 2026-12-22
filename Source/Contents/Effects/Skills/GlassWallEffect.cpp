@@ -137,7 +137,7 @@ __forceinline void CGlassWall::UpdatePanel(CParticle* particle) {
     fade = static_cast<float>(-(previousAlpha / (this->effectLifetime - frame)));
   }
 
-  int alpha = static_cast<int>(static_cast<float>(previousAlpha) + fade);
+  int alpha = static_cast<int>(previousAlpha + fade);
   if (static_cast<float>(alpha) < 0.0f) {
     alpha = 0;
   }

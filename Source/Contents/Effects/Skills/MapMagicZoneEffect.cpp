@@ -198,8 +198,8 @@ static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CPart
 
     const int segment = particle->columnIndex;
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
-    const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+    const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+    const int angle = static_cast<int>(step * segment + particle->angle) % 360;
     float flat = wave * g_cosTable[particle->phaseParameter];
     const float rise = wave * g_sinTable[particle->phaseParameter];
     float offsetX = flat * g_cosTable[angle];
@@ -316,8 +316,8 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
-    const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+    const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+    const int angle = static_cast<int>(step * segment + particle->angle) % 360;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
     const float offsetX = wave * g_cosTable[particle->phaseParameter] * cosine;
@@ -378,8 +378,8 @@ void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
     {
       const int segment = particle->columnIndex;
       const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-      const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / g_fireflyGroundOffset);
-      const int angle = static_cast<int>(static_cast<float>(step * segment) + particle->angle) % 360;
+      const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+      const int angle = static_cast<int>(step * segment + particle->angle) % 360;
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
       const float offsetX = wave * g_cosTable[particle->phaseParameter] * cosine;

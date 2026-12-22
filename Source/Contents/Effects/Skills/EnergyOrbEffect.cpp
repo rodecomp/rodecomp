@@ -156,7 +156,7 @@ __forceinline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
       rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
       rotation.AppendXRotation(3.141592f);
 
-      particle->phaseParameter = static_cast<int>(static_cast<float>(particle->phaseParameter) + particle->animationParameters[0]) % 360;
+      particle->phaseParameter = static_cast<int>(particle->phaseParameter + particle->animationParameters[0]) % 360;
       float pulse = particle->scale * 0.1f * g_sinTable[particle->phaseParameter];
       if (this->mode > 1 && particle->columnIndex == 0) {
         pulse = static_cast<float>(particle->scale * 0.1 + pulse);

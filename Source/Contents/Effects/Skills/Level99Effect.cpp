@@ -241,7 +241,7 @@ bool CLevel99Effect::IsAlive() {
 __forceinline void CLevel99Effect::UpdateRing(CParticle* particle) {
   if (particle) {
     float& baseAngle = particle->angle;
-    const float degrees = static_cast<float>(static_cast<int>(static_cast<float>(particle->rowIndex) + baseAngle + 3.0f));
+    const float degrees = static_cast<float>(static_cast<int>(particle->rowIndex + baseAngle + 3.0f));
     baseAngle = degrees;
 
     matrix rotation;

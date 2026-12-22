@@ -130,7 +130,7 @@ void CBash::UpdateRay(CParticle* particle) {
     step = static_cast<float>(-(alpha / (this->effectLifetime - this->frame)));
   }
 
-  alpha = static_cast<int>(static_cast<float>(alpha) + step);
+  alpha = static_cast<int>(alpha + step);
   if (alpha < 0.0f) {
     alpha = 0;
   }
@@ -157,7 +157,7 @@ void CBash::UpdateSpark(CParticle* particle) {
     step = static_cast<float>(-(oldAlpha / (this->effectLifetime - this->frame)));
   }
 
-  int alpha = static_cast<int>(static_cast<float>(oldAlpha) + step);
+  int alpha = static_cast<int>(oldAlpha + step);
   if (static_cast<float>(alpha) < 0.0f) {
     alpha = 0;
   }

@@ -239,7 +239,7 @@ __forceinline void CPokJukEffect::RenderParticle(CParticle* particle) {
       const float radius = particle->speedParameter - shrink;
       vector3d* corner = corners;
       for (int offset = 0; offset < 360; offset += 90) {
-        int angle = static_cast<int>(static_cast<float>(offset) + rotation);
+        int angle = static_cast<int>(offset + rotation);
         angle = angle % 360;
         *corner = CornerVector(radius * g_cosTable[angle], 0.0f, radius * g_sinTable[angle]);
         ++corner;
