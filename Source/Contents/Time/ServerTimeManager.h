@@ -5,7 +5,15 @@
 
 #include <chrono>
 #include <cstddef>
+#include <ctime>
 #include <string>
+
+enum ServerTimeUnit : int {
+  SERVER_TIME_NANOSECONDS = 0,
+  SERVER_TIME_MICROSECONDS = 1,
+  SERVER_TIME_MILLISECONDS = 2,
+  SERVER_TIME_SECONDS = 3,
+};
 
 // VTABLE: vt_00057
 class ServerTimeManager : public Singleton<ServerTimeManager> {
@@ -33,6 +41,10 @@ public:
   std::chrono::system_clock::time_point* GetCurrentTime(std::chrono::system_clock::time_point* out);
   std::chrono::system_clock::duration* GetAbsoluteTimeAfter(std::chrono::system_clock::duration* out, const std::chrono::milliseconds& after);
   void FormatDateTime(std::string* out);
+  void AddOffset(const std::chrono::seconds& seconds, const std::chrono::minutes& minutes, const std::chrono::hours& hours);
+  bool GetLocalTime(std::tm* out) const;
+  std::chrono::system_clock::duration Absolute(const std::chrono::system_clock::duration& value) const;
+  std::chrono::system_clock::duration GetDifference(const std::chrono::system_clock::time_point& time, int unit);
   void Reset();
   void Update();
 };
