@@ -35,6 +35,32 @@ inline CEnchantMgr* EnchantManager() {
 }
 }
 
+// OFFSET: 0x009F9A90
+// FUNCTION: fn_52331
+template <>
+std::optional<EnchantUI::CEnchantItemData*> CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x009F9AE0
+// FUNCTION: fn_52333
+template <>
+std::optional<ITEM_INFO*> CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
 // OFFSET: 0x009F9B40
 // FUNCTION: fn_14814
 // OFFSET: 0x009F9C10
