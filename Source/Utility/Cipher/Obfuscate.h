@@ -25,6 +25,11 @@ namespace utility {
       return out;
     }
 
+    // INLINED
+    constexpr const char* Data() const {
+      return &this->m_data[0];
+    }
+
     char m_data[Length];
   };
 
@@ -154,5 +159,14 @@ namespace utility {
 
 #define OBFUSCATE_TEXT(text, key) OBFUSCATE_TEXT_NAMED(text, key, name)
 #define OBFUSCATE_SOURCE_TEXT(text, key) OBFUSCATE_SOURCE_TEXT_NAMED(text, key, name)
+
+#define OBFUSCATE_KEY(text, key)                                                                                                                               \
+  []() -> EncryptedName<sizeof(text), key>& {                                                                                                                  \
+    constexpr std::size_t length = sizeof(text);                                                                                                               \
+    constexpr ::utility::Obfuscator<length, key> obfuscator(text);                                                                                             \
+    thread_local EncryptedName<length, key> name(obfuscator);                                                                                                  \
+    return name;                                                                                                                                               \
+  }                                                                                                                                                            \
+  ()
 
 #endif
