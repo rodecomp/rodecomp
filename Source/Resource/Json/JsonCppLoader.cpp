@@ -372,7 +372,7 @@ __declspec(noinline) bool JsonCppLoader::GetIntVectorValue(const jsoncons::json&
       return false;
     }
 
-    out->emplace_back(static_cast<unsigned int>(item.as<int>()));
+    out->push_back(item.as<int>());
   }
 
   return true;
