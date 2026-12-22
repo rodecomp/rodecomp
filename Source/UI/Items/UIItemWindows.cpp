@@ -293,7 +293,7 @@ void UIItemStoreSubWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     return;
   }
 
-  if (static_cast<CGameMode*>(mode)->ConfirmDraggedItemUse()) {
+  if (mode->ConfirmDraggedItemUse()) {
     return;
   }
 
@@ -342,7 +342,7 @@ void UIItemStoreWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     return;
   }
 
-  if (static_cast<CGameMode*>(mode)->ConfirmDraggedItemUse()) {
+  if (mode->ConfirmDraggedItemUse()) {
     return;
   }
 
@@ -3800,7 +3800,7 @@ void UIMerchantItemWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     return;
   }
 
-  if (static_cast<CGameMode*>(mode)->ConfirmDraggedItemUse()) {
+  if (mode->ConfirmDraggedItemUse()) {
     return;
   }
 
@@ -8353,7 +8353,7 @@ void UIItemSellWnd::Paint() {
 
     int nameWidth = 100;
     const int amount = static_cast<int>(it->price);
-    if (amount != static_cast<int>(it->realPrice)) {
+    if (amount != it->realPrice) {
       if (amount >= 10000) {
         nameWidth = 45;
       } else if (amount >= 1000) {
@@ -8378,7 +8378,7 @@ void UIItemSellWnd::Paint() {
 
     int length;
     if (it->price != it->realPrice) {
-      length = sprintf(text, " %d -> %s Zeny", it->price, FormatGroupedInteger(static_cast<int>(it->realPrice), price, 64));
+      length = sprintf(text, " %d -> %s Zeny", it->price, FormatGroupedInteger(it->realPrice, price, 64));
     } else {
       length = sprintf(text, " %s Zeny", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
     }
@@ -8467,7 +8467,7 @@ void UIItemShopWnd::Paint() {
 
     int nameWidth = 100;
     const int amount = static_cast<int>(it->price);
-    if (amount != static_cast<int>(it->realPrice)) {
+    if (amount != it->realPrice) {
       if (amount >= 10000) {
         nameWidth = 45;
       } else if (amount >= 1000) {
@@ -8506,7 +8506,7 @@ void UIItemShopWnd::Paint() {
     char text[64];
     int length;
     if (it->price != it->realPrice) {
-      const char* grouped = FormatGroupedInteger(static_cast<int>(it->realPrice), price, 64);
+      const char* grouped = FormatGroupedInteger(it->realPrice, price, 64);
       length = sprintf(text, " %d -> %s %s", it->price, grouped, currency);
     } else {
       const char* grouped = FormatGroupedInteger(static_cast<int>(it->price), price, 64);
@@ -8709,7 +8709,7 @@ void UIMerchantItemPurchaseWnd::Paint() {
     char text[64];
     int length;
     if (it->price != it->realPrice) {
-      length = sprintf(text, " %d -> %s Zeny", it->price, FormatGroupedInteger(static_cast<int>(it->realPrice), price, 64));
+      length = sprintf(text, " %d -> %s Zeny", it->price, FormatGroupedInteger(it->realPrice, price, 64));
     } else {
       length = sprintf(text, " %s Zeny", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
     }
@@ -9491,7 +9491,7 @@ void UIMerchantItemShopWnd::Paint() {
 
     char text[128];
     if (it->price != it->realPrice) {
-      sprintf(text, " %d -> %s ", it->price, FormatGroupedInteger(static_cast<int>(it->realPrice), price, 128));
+      sprintf(text, " %d -> %s ", it->price, FormatGroupedInteger(it->realPrice, price, 128));
     } else {
       sprintf(text, " %s ", FormatGroupedInteger(static_cast<int>(it->price), price, 128));
     }
@@ -9622,7 +9622,7 @@ void UIItemWnd::OnLBtnDown(int x, int y) {
           } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_WHISPER_EDIT) {
             static_cast<UIChatEditCtrl*>(g_windowMgr.GetHoverWindow())->InsertItemLink(item);
           } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHAT_EDIT) {
-            static_cast<UIChatEditCtrl*>(ChatWindow()->m_chatEdit)->InsertItemLink(item);
+            ChatWindow()->m_chatEdit->InsertItemLink(item);
           } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_RODEX_COMPOSE_EDIT) {
             g_windowMgr.rodexComposeWnd->InsertItemTag(item);
           } else if (g_windowMgr.GetHoverWindow()->geometry.id == ID_CHATROOM_EDIT) {

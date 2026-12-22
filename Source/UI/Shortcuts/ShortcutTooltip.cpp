@@ -80,13 +80,13 @@ void UIShortCutWnd::OnMouseHover(int x, int y) {
         text = shortcut;
       } else {
         int level = slots[static_cast<long long>(index)]->value;
-        if (IsIndexedSkill(static_cast<int>(skill.id)) && skill.level < level) {
+        if (IsIndexedSkill(skill.id) && skill.level < level) {
           level = skill.level;
         }
 
         const int sp = skill.UseSpAmount(level);
         const int ap = skill.UseApAmount(level);
-        if (g_session.SkillUsesPercentSp(static_cast<int>(skill.id))) {
+        if (g_session.SkillUsesPercentSp(skill.id)) {
           text = SkillTooltipPercent(shortcut.c_str(), skill.DisplayName(), level, sp, ap);
         } else {
           text = SkillTooltipFlat(shortcut.c_str(), skill.DisplayName(), level, sp, ap);

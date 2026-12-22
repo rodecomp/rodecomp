@@ -217,10 +217,10 @@ void UIParaResultWnd::OnMouseHover(int x, int y) {
     char price[64];
     std::memset(price, 0, sizeof(price));
     if (item.price != item.realPrice) {
-      const char* amount = FormatGroupedInteger(static_cast<int>(item.realPrice), price, sizeof(price));
+      const char* amount = FormatGroupedInteger(item.realPrice, price, sizeof(price));
       SetPriceChange(text, item.DisplayName(0), item.price, amount);
     } else {
-      const char* amount = FormatGroupedInteger(static_cast<int>(item.realPrice), price, sizeof(price));
+      const char* amount = FormatGroupedInteger(item.realPrice, price, sizeof(price));
       text = static_cast<const std::string&>(FormatOwnedString("%s %s Zeny", item.DisplayName(0).c_str(), amount));
     }
 
