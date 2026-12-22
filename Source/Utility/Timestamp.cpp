@@ -1,5 +1,19 @@
 #include "Utility/Timestamp.h"
 
+// OFFSET: 0x00AE8110
+// FUNCTION: fn_52238
+Timestamp::Timestamp(int year, int month, int day, int hour, int minute, int second, int daylight) {
+  std::tm local{};
+  local.tm_sec = second;
+  local.tm_min = minute;
+  local.tm_hour = hour;
+  local.tm_mday = day;
+  local.tm_mon = month - 1;
+  local.tm_year = year - 1900;
+  local.tm_isdst = daylight;
+  this->seconds = _mktime32(&local);
+}
+
 // OFFSET: 0x00AE8180
 // FUNCTION: fn_18082
 Timestamp::Timestamp(__time32_t value) : seconds(value) {
