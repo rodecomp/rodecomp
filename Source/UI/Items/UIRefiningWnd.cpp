@@ -1315,3 +1315,8 @@ void UIRefiningWnd::Paint() {
   this->DrawButtonBar(2, 0, 1);
   this->DrawTitleBar(false, LookupMessage(MSI_REFINING), 0);
 }
+
+// OFFSET: 0x007F4ED0
+// FUNCTION: fn_51269
+UIRefining_Notice::~UIRefining_Notice() = default;
+

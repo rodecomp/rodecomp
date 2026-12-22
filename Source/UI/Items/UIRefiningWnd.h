@@ -90,6 +90,7 @@ public:
   // OFFSET: 0x007F4B90
   // FUNCTION: fn_46539
   UIRefining_Notice() : UIStaticText(), expireTick(0), autoShown(0), highlight(0) {}
+  ~UIRefining_Notice() override;
   void OnProcess() override;
   void Paint() override;
   __declspec(noinline) void SetNotice(const char* value, int duration, unsigned char highlight);
