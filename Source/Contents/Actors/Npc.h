@@ -33,6 +33,8 @@ public:
   void UpdateMinimapMarker();
   void LaunchPeriodicEffect();
   void UpdateSummonAlpha();
+  bool IsSummon() const;
+  void Init();
 
   /* 0410 */ float boundsLeft;
   /* 0414 */ float boundsTop;
@@ -70,6 +72,7 @@ class CHalluNPC : public CNpc {
 public:
   explicit CHalluNPC(CGameActor* source);
   ~CHalluNPC() override;
+  void Init();
   bool OnProcess() override;
   void SendMsg(
     CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
@@ -88,6 +91,7 @@ class CHalluPlant : public CNpc {
 public:
   CHalluPlant();
   ~CHalluPlant() override;
+  void Init();
   bool OnProcess() override;
   void SendMsg(
     CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g

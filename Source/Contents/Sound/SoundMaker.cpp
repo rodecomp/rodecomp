@@ -57,10 +57,7 @@ namespace {
 // OFFSET: 0x00DA1190
 // FUNCTION: fn_22354
 CCorpse::CCorpse() {
-  this->render.visible = 1;
-  this->render.isLieOnGround = true;
-  this->spriteOffset = 0.0f;
-  this->render.motionStartTime = timeGetTime();
+  this->Init();
 }
 
 // OFFSET: 0x00DA2CF0
@@ -87,18 +84,13 @@ CGndRiser::CGndRiser() {
 // OFFSET: 0x00DA24C0
 // FUNCTION: fn_22368
 CGndRiser::~CGndRiser() {
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  if (mode) {
-    mode->scene->ground->SetGndRiseAmount(0.0f, this->screenX, this->screenY);
-  }
+  this->ResetGroundRise();
 }
 
 // OFFSET: 0x00DA1270
 // FUNCTION: fn_22356
 CHalluNPC::CHalluNPC(CGameActor* source) {
-  this->render.visible = 1;
-  this->render.shadowVisible = 0;
-  this->render.motionStartTime = timeGetTime();
+  this->Init();
   this->SetSexBit(source->sex);
   this->SetActorJob(source->GetEffectiveJob(-1));
   this->isRiding = source->isRiding;
@@ -130,9 +122,7 @@ CHalluNPC::CHalluNPC(CGameActor* source) {
 // OFFSET: 0x00DA1AF0
 // FUNCTION: fn_22359
 CHalluPlant::CHalluPlant() {
-  this->render.visible = 1;
-  this->render.shadowVisible = 0;
-  this->render.motionStartTime = timeGetTime();
+  this->Init();
   this->SetSexBit(0);
   this->SetActorJob(JT_BLUE_PLANT);
   this->isRiding = 0;
@@ -168,22 +158,13 @@ CMasterChaser::CMasterChaser() {
 // OFFSET: 0x00DA1D10
 // FUNCTION: fn_22361
 CNpc::CNpc() {
-  this->playerGaugeWindow = nullptr;
-  this->pcGaugeWindow = nullptr;
-  this->npcState = 0;
-  this->effectTick = timeGetTime();
-  this->appearanceInitialized = 0;
-  this->attachedEffect = nullptr;
-  this->attachedEffectId = QTYPE_NONE;
+  this->Init();
 }
 
 // OFFSET: 0x00DA1DB0
 // FUNCTION: fn_22362
 CNumEffect::CNumEffect() {
-  this->SetSpriteName("이팩트\\숫자.spr");
-  this->SetActionName("이팩트\\숫자.act");
-  this->render.animation = 0;
-  this->render.flatDepth = 1;
+  this->Init();
 }
 
 // OFFSET: 0x00DA1E30
@@ -459,6 +440,22 @@ std::int64_t CPc::GetWeapon() {
   return this->weaponPair;
 }
 
+// OFFSET: 0x00DA2B80
+// FUNCTION: fn_51640
+bool CNpc::IsSummon() const {
+  switch (this->objectType) {
+    case NPC_PET_TYPE:
+    case NPC_HO_TYPE:
+    case NPC_MERSOL_TYPE:
+    case NPC_ELEMENTAL_TYPE:
+    case NPC_ABR_TYPE:
+    case NPC_BIONIC_TYPE:
+      return true;
+  }
+
+  return false;
+}
+
 // OFFSET: 0x00DA2BC0
 // FUNCTION: fn_22384
 void Nullsub492() {
@@ -472,6 +469,15 @@ void Nullsub493() {
 // OFFSET: 0x00DA2BE0
 // FUNCTION: fn_22386
 void Nullsub494() {
+}
+
+// OFFSET: 0x00DA2BF0
+// FUNCTION: fn_51643
+void CGndRiser::ResetGroundRise() {
+  CGameMode* mode = g_modeMgr.GetGameMode();
+  if (mode) {
+    mode->scene->ground->SetGndRiseAmount(0.0f, this->screenX, this->screenY);
+  }
 }
 
 // OFFSET: 0x00DA2C30
@@ -509,15 +515,85 @@ void Nullsub500() {
 void Nullsub501() {
 }
 
+// OFFSET: 0x00DA2D20
+// FUNCTION: fn_51646
+void CBlurPC::Init() {
+  this->render.visible = 1;
+  this->render.shadowVisible = 0;
+  this->render.motionStartTime = timeGetTime();
+}
+
+// OFFSET: 0x00DA2D40
+// FUNCTION: fn_51650
+void CCorpse::Init() {
+  this->render.visible = 1;
+  this->render.isLieOnGround = true;
+  this->spriteOffset = 0.0f;
+  this->render.motionStartTime = timeGetTime();
+}
+
 // OFFSET: 0x00DA2D70
 // FUNCTION: fn_22394
 void Nullsub502() {
+}
+
+// OFFSET: 0x00DA2D80
+// FUNCTION: fn_51655
+void CHalluNPC::Init() {
+  this->render.visible = 1;
+  this->render.shadowVisible = 0;
+  this->render.motionStartTime = timeGetTime();
+}
+
+// OFFSET: 0x00DA2DA0
+// FUNCTION: fn_51664
+void CHalluPC2::Init() {
+  this->render.visible = 1;
+  this->render.shadowVisible = 0;
+  this->render.motionStartTime = timeGetTime();
+}
+
+// OFFSET: 0x00DA2DC0
+// FUNCTION: fn_51669
+void CHalluPC::Init() {
+  this->render.visible = 1;
+  this->render.shadowVisible = 0;
+  this->render.motionStartTime = timeGetTime();
+}
+
+// OFFSET: 0x00DA2DE0
+// FUNCTION: fn_51672
+void CHalluPlant::Init() {
+  this->render.visible = 1;
+  this->render.shadowVisible = 0;
+  this->render.motionStartTime = timeGetTime();
 }
 
 // OFFSET: 0x00DA2E00
 // FUNCTION: fn_22395
 void CMasterChaser::ClearChaseState() {
   this->chaseState = 0;
+}
+
+// OFFSET: 0x00DA2E10
+// FUNCTION: fn_51676
+void CNpc::Init() {
+  this->playerGaugeWindow = nullptr;
+  this->pcGaugeWindow = nullptr;
+  this->npcState = 0;
+  this->effectTick = timeGetTime();
+  this->appearanceInitialized = 0;
+  this->attachedEffect = nullptr;
+  this->attachedEffectId = QTYPE_NONE;
+}
+
+// OFFSET: 0x00DA2E60
+// FUNCTION: fn_51678
+void CNumEffect::Init() {
+  this->SetSpriteName("이팩트\\숫자.spr");
+  this->SetActionName("이팩트\\숫자.act");
+  this->render.animation = 0;
+  this->render.flatDepth = 1;
 }
 
 // OFFSET: 0x00DA3F50
@@ -1268,9 +1344,7 @@ static std::string PaletteNameOf(CPc* source) {
 // FUNCTION: fn_22357
 CHalluPC2::CHalluPC2(CPc* source) {
   this->sourcePc = source;
-  this->render.visible = 1;
-  this->render.shadowVisible = 0;
-  this->render.motionStartTime = timeGetTime();
+  this->Init();
   this->SetSexBit(source->sex);
   this->SetActorJob(source->GetEffectiveJob(-1));
   this->SetShapeShift(source->GetShapeShift());
@@ -1313,9 +1387,7 @@ CHalluPC2::CHalluPC2(CPc* source) {
 // FUNCTION: fn_22353
 CBlurPC::CBlurPC(CPc* source) {
   this->blurSource = source;
-  this->render.visible = 1;
-  this->render.shadowVisible = 0;
-  this->render.motionStartTime = timeGetTime();
+  this->Init();
   this->SetSexBit(source->sex);
   this->SetActorJob(source->GetEffectiveJob(-1));
   this->SetShapeShift(source->GetShapeShift());
@@ -1357,9 +1429,7 @@ CBlurPC::CBlurPC(CPc* source) {
 // FUNCTION: fn_22358
 CHalluPC::CHalluPC(CPc* source) {
   this->sourcePc = source;
-  this->render.visible = 1;
-  this->render.shadowVisible = 0;
-  this->render.motionStartTime = timeGetTime();
+  this->Init();
   this->SetSexBit(source->sex);
   this->SetActorJob(source->GetEffectiveJob(-1));
   this->SetShapeShift(source->GetShapeShift());
@@ -1452,17 +1522,9 @@ void CNpc::LaunchPeriodicEffect() {
 // OFFSET: 0x00DA3CB0
 // FUNCTION: fn_50926
 void CNpc::UpdateSummonAlpha() {
-  switch (this->objectType) {
-    case NPC_PET_TYPE:
-    case NPC_HO_TYPE:
-    case NPC_MERSOL_TYPE:
-    case NPC_ELEMENTAL_TYPE:
-    case NPC_ABR_TYPE:
-    case NPC_BIONIC_TYPE: {
-      const int alpha = g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF) ? 0x3A : this->render.colorChannels.alpha;
-      this->SetColor(alpha, this->render.colorChannels.red, this->render.colorChannels.green, this->render.colorChannels.blue);
-      break;
-    }
+  if (this->IsSummon()) {
+    const int alpha = g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF) ? 0x3A : this->render.colorChannels.alpha;
+    this->SetColor(alpha, this->render.colorChannels.red, this->render.colorChannels.green, this->render.colorChannels.blue);
   }
 }
 
