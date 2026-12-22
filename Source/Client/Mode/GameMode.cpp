@@ -8104,6 +8104,20 @@ void CGameMode::SaveNameBalloonPosToReg() {
   }
 }
 
+// OFFSET: 0x00CEDA60
+// FUNCTION: fn_52062
+void SaveApplicationDirectory() {
+  char subKey[512];
+  std::strcpy(subKey, g_subKey);
+  std::strcat(subKey, "\\");
+  HKEY key;
+  DWORD disposition = 0;
+  if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
+    RegSetValueExA(key, "RAGPATH", 0, REG_SZ, reinterpret_cast<const BYTE*>(g_applicationDirectory), std::strlen(g_applicationDirectory));
+    RegCloseKey(key);
+  }
+}
+
 // OFFSET: 0x00CD5E90
 // FUNCTION: fn_21288
 void CGameMode::InitializeState() {
