@@ -108,6 +108,9 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   int SelectedIndex();
   void SelectQueue(EntryQueueInfo* info);
+  __forceinline bool CanApplyGuild();
+  __forceinline bool CanApplyParty();
+  __forceinline bool CanApplyIndividual();
   bool ConfirmApply(const char* type);
 
   /* 00B4 */ UIBitmapButton* m_applyButtons[3];

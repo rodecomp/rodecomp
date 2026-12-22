@@ -376,6 +376,73 @@ UIEntryQueueWnd::UIEntryQueueWnd() : UIFrameWnd(0) {
 // FUNCTION: fn_46462
 __declspec(noinline) UIEntryQueueWnd::~UIEntryQueueWnd() = default;
 
+// OFFSET: 0x00BA6180
+// FUNCTION: fn_50936
+bool UIEntryQueueWnd::CanApplyGuild() {
+  if (g_session.GetMapProperty13() == 1) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_guildInfo.m_guildId < 1) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_PLZ_GUILDJOIN), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_guildInfo.isMaster == 0) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_GUILDBOSS), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (static_cast<unsigned>(g_entryQueueMgr->current->minLevel) < static_cast<unsigned>(g_guildInfo.onlineMemberCount)) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_OVER_GUILDMEMBER), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  return true;
+}
+
+// OFFSET: 0x00BA6280
+// FUNCTION: fn_50938
+bool UIEntryQueueWnd::CanApplyParty() {
+  if (g_session.GetMapProperty13() == 1) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_session.PartyCount() == 0) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_PLZ_PALTYJOIN), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_session.partyLeader == 0) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_PALTYBOSS), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  const EntryQueueInfo* info = g_entryQueueMgr->current;
+  if (static_cast<unsigned>(info->minLevel) < static_cast<unsigned>(g_session.OnlinePartyCount())) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_OVER_PARTYMEMBER), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  return true;
+}
+
+// OFFSET: 0x00BA6390
+// FUNCTION: fn_50939
+bool UIEntryQueueWnd::CanApplyIndividual() {
+  if (g_session.GetMapProperty13() == 1) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), 0, false, false, 0, "메시지", 280, 120, 0);
+    return false;
+  }
+  return true;
+}
+
 // OFFSET: 0x00BA6410
 // FUNCTION: fn_19706
 int UIEntryQueueWnd::SelectedIndex() {
@@ -495,68 +562,29 @@ int UIEntryQueueWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     int error;
     switch (a) {
     case ENTRYQUEUE_BUTTON_INDIVIDUAL:
-      if (g_session.GetMapProperty13() == 1) {
-        error = MSI_BATTLEFIELD_MSG_NOT_JOINMAP;
-      } else if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
-        error = MSI_BATTLEFIELD_MSG_WAIT_1MM;
-      } else {
-        if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_SINGLE))) {
-          g_entryQueueMgr->SendApply(1, info->name);
-        }
+      if (!this->CanApplyIndividual()) {
         return 0;
       }
-      {
-        const char* text = LookupMessage(error);
-        g_windowMgr.Confirm(text, 0, false, false, 0, "메시지", 280, 120, 0);
+      if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_SINGLE))) {
+        g_entryQueueMgr->SendApply(1, info->name);
       }
       return 0;
     case ENTRYQUEUE_BUTTON_PARTY:
-      if (g_session.GetMapProperty13() == 1) {
-        error = MSI_BATTLEFIELD_MSG_NOT_JOINMAP;
-      } else if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
-        error = MSI_BATTLEFIELD_MSG_WAIT_1MM;
-      } else if (g_session.PartyCount() == 0) {
-        error = MSI_BATTLEFIELD_MSG_PLZ_PALTYJOIN;
-      } else if (g_session.partyLeader == 0) {
-        error = MSI_BATTLEFIELD_MSG_NOT_PALTYBOSS;
-      } else if (EntryQueueInfo* current = g_entryQueueMgr->current; static_cast<unsigned>(current->minLevel) < static_cast<unsigned>(g_session.OnlinePartyCount())) {
-        error = MSI_BATTLEFIELD_MSG_OVER_PARTYMEMBER;
-      } else {
-        if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_PALTY))) {
-          g_entryQueueMgr->SendApply(2, info->name);
-        }
+      if (!this->CanApplyParty()) {
         return 0;
       }
-      {
-        const char* text = LookupMessage(error);
-        g_windowMgr.Confirm(text, 0, false, false, 0, "메시지", 280, 120, 0);
+      if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_PALTY))) {
+        g_entryQueueMgr->SendApply(2, info->name);
       }
       return 0;
-    case ENTRYQUEUE_BUTTON_GUILD: {
-      if (g_session.GetMapProperty13() != 1) {
-        if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
-          error = MSI_BATTLEFIELD_MSG_WAIT_1MM;
-        } else if (g_guildInfo.m_guildId < 1) {
-          error = MSI_BATTLEFIELD_MSG_PLZ_GUILDJOIN;
-        } else if (g_guildInfo.isMaster == 0) {
-          error = MSI_BATTLEFIELD_MSG_NOT_GUILDBOSS;
-        } else if (static_cast<unsigned>(g_entryQueueMgr->current->minLevel) < static_cast<unsigned>(g_guildInfo.onlineMemberCount)) {
-          error = MSI_BATTLEFIELD_MSG_OVER_GUILDMEMBER;
-        } else {
-          if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_GUILD))) {
-            g_entryQueueMgr->SendApply(4, info->name);
-          }
-          return 0;
-        }
-      } else {
-        error = MSI_BATTLEFIELD_MSG_NOT_JOINMAP;
+    case ENTRYQUEUE_BUTTON_GUILD:
+      if (!this->CanApplyGuild()) {
+        return 0;
       }
-      {
-        const char* text = LookupMessage(error);
-        g_windowMgr.Confirm(text, 0, false, false, 0, "메시지", 280, 120, 0);
+      if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_GUILD))) {
+        g_entryQueueMgr->SendApply(4, info->name);
       }
       return 0;
-    }
     case ENTRYQUEUE_BUTTON_HELP:
       if (!g_windowMgr.CloseWindow(WID_ENTRYQUEUEHELPWND)) {
         g_windowMgr.EnsureWindow(WID_ENTRYQUEUEHELPWND);
