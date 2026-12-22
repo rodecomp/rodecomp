@@ -2038,7 +2038,7 @@ void CGameMode::ReceiveWindow17Entries(const unsigned char* packet) {
   this->isOnQuest = 1;
   g_windowMgr.CloseWindow(WID_CHOOSEWND);
   if (UIWindow* window = g_windowMgr.EnsureWindow(WID_CHOOSEWND)) {
-    const int length = p->length - 9;
+    const int length = p->length - sizeof(PACKET_ZC_MENU_LIST);
     std::string text(p->text, length);
     const std::vector<std::string> entries = Split(text, ":");
     for (const std::string& entry : entries) {
@@ -5306,11 +5306,11 @@ void CGameMode::ReceiveFriendList(const unsigned char* packet) {
   g_session.ClearFriends();
 
   const std::int64_t length = p->length;
-  if (length == 4) {
+  if (length == sizeof(PACKET_ZC_FRIENDS_LIST)) {
     return;
   }
 
-  const std::int64_t count = (length - 4) / static_cast<std::int64_t>(sizeof(FriendRecord));
+  const std::int64_t count = (length - sizeof(PACKET_ZC_FRIENDS_LIST)) / sizeof(FriendRecord);
   const FriendRecord* records = reinterpret_cast<const FriendRecord*>(p + 1);
   for (std::int64_t index = 0; index < count; ++index) {
     FriendRecord record;
@@ -9313,7 +9313,7 @@ void CGameMode::ReceiveBarterMarketItemList(const unsigned char* data) {
 
   g_barterMarketItemMgr->Clear();
   const auto* packet = reinterpret_cast<const BarterMarketItemListPacket*>(data);
-  const std::int64_t count = (static_cast<std::int64_t>(packet->length) - 4) / static_cast<std::int64_t>(sizeof(BarterMarketItemRecord));
+  const std::int64_t count = (static_cast<std::int64_t>(packet->length) - sizeof(BarterMarketItemListPacket)) / sizeof(BarterMarketItemRecord);
   for (std::int64_t i = 0; i < count; ++i) {
     BarterMarketItemRecord record;
     memcpy_s(&record, sizeof(record), &reinterpret_cast<const BarterMarketItemRecord*>(packet + 1)[i], sizeof(record));
@@ -9482,7 +9482,7 @@ namespace {
 // FUNCTION: fn_21656
 void CGameMode::ReceiveActorBroadcastText(const unsigned char* data) {
   const auto* p = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_CHAT*>(data);
-  const int length = p->length - 0x20;
+  const int length = p->length - sizeof(PACKET_ZC_BATTLEFIELD_CHAT);
   if (length <= 0 || length > 256) {
     return;
   }
@@ -13151,7 +13151,7 @@ namespace {
 // FUNCTION: fn_21774
 void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NPC_MARKET_PURCHASE_RESULT*>(packet);
-  int count = static_cast<unsigned int>(p->packetLength - 6) / sizeof(ParaResultRecord);
+  int count = (p->packetLength - sizeof(PACKET_ZC_NPC_MARKET_PURCHASE_RESULT)) / sizeof(ParaResultRecord);
   switch (p->result) {
   case PURCHASE_SUCCEED:
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -17113,7 +17113,7 @@ namespace {
 void CGameMode::ReceiveRateInfo(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PERSONAL_INFOMATION*>(packet);
   g_session.m_skillBundle.extraIds.clear();
-  const int count = static_cast<unsigned int>(p->length - 16) / sizeof(RateInfoRecord);
+  const int count = (p->length - sizeof(PACKET_ZC_PERSONAL_INFOMATION)) / sizeof(RateInfoRecord);
   if (count <= 0) {
     return;
   }
@@ -17619,8 +17619,8 @@ void CGameMode::ReceivePartyMemberList(const unsigned char* data) {
   g_session.partyName = partyName;
 
   const int length = packet->length;
-  if (length != 0x1C) {
-    const int count = (length - 0x1C) / 0x2E;
+  if (length != sizeof(PartyMemberListHeader)) {
+    const int count = (length - static_cast<int>(sizeof(PartyMemberListHeader))) / static_cast<int>(sizeof(PartyMemberListEntry));
     for (int index = 0; index < count; ++index) {
       const PartyMemberListEntry entry = reinterpret_cast<const PartyMemberListEntry*>(packet + 1)[index];
       char name[25];
