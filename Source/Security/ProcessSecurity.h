@@ -25,6 +25,10 @@ public:
   ProcessModuleApi();
   ~ProcessModuleApi();
 
+  void Initialize();
+  void InitializeToolhelp();
+  void InitializePsapi();
+  void Release();
   int Bad() const;
   BOOL SetDebugPrivilege(int enabled);
   int EnumerateModulesToolhelp(DWORD processId, ProcessModuleCallback callback, void* argument);
@@ -41,5 +45,6 @@ static_assert(offsetof(ProcessModuleApi, usePsapi) == 0x24);
 int RemoveProtectionTools();
 int LoadLibraryFunctions(HMODULE* module, const char* name, int count, ...);
 BOOL IsLegacyWindows();
+char* ExpandShortPath(const char* path, char* output);
 
 #endif

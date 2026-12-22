@@ -11,54 +11,77 @@ int ProcessModuleApi::Bad() const {
   return this->bad;
 }
 
+// OFFSET: 0x00AEB180
+// FUNCTION: fn_51970
+void ProcessModuleApi::InitializeToolhelp() {
+  this->bad = 1;
+  this->library = LoadLibraryA("kernel32.dll");
+  if (this->library != nullptr) {
+    this->enumProcessModules = nullptr;
+    this->getModuleFileName = nullptr;
+    this->createSnapshot = GetProcAddress(this->library, "CreateToolhelp32Snapshot");
+    this->moduleFirst = GetProcAddress(this->library, "Module32First");
+    this->moduleNext = GetProcAddress(this->library, "Module32Next");
+    this->processFirst = GetProcAddress(this->library, "Process32First");
+    this->processNext = GetProcAddress(this->library, "Process32Next");
+    if (this->createSnapshot && this->moduleFirst && this->moduleNext && this->processFirst && this->processNext) {
+      this->bad = 0;
+    }
+  }
+}
+
+// OFFSET: 0x00AEB330
+// FUNCTION: fn_51971
+void ProcessModuleApi::InitializePsapi() {
+  this->bad = 1;
+  this->library = LoadLibraryA("psapi.dll");
+  if (this->library != nullptr) {
+    this->enumProcessModules = GetProcAddress(this->library, "EnumProcessModules");
+    this->getModuleFileName = GetProcAddress(this->library, "GetModuleFileNameExA");
+    this->createSnapshot = nullptr;
+    this->moduleFirst = nullptr;
+    this->moduleNext = nullptr;
+    this->processFirst = nullptr;
+    this->processNext = nullptr;
+    if (this->enumProcessModules && this->getModuleFileName) {
+      this->bad = 0;
+    }
+  }
+}
+
+// OFFSET: 0x00AEB220
+// FUNCTION: fn_51972
+void ProcessModuleApi::Initialize() {
+  if (IsLegacyWindows() == TRUE) {
+    this->usePsapi = 0;
+    this->InitializeToolhelp();
+  } else {
+    this->usePsapi = 1;
+    this->InitializePsapi();
+  }
+}
+
+// OFFSET: 0x00AEB4F0
+// FUNCTION: fn_51975
+void ProcessModuleApi::Release() {
+  if (this->library) {
+    FreeLibrary(this->library);
+  }
+}
+
 // OFFSET: 0x00AEA430
 // FUNCTION: fn_51906
 ProcessModuleApi::ProcessModuleApi() {
-  const BOOL legacy = IsLegacyWindows();
-  this->bad = 1;
-  if (legacy == TRUE) {
-    this->usePsapi = 0;
-    this->library = LoadLibraryA("kernel32.dll");
-    if (this->library != nullptr) {
-      this->enumProcessModules = nullptr;
-      this->getModuleFileName = nullptr;
-      this->createSnapshot = GetProcAddress(this->library, "CreateToolhelp32Snapshot");
-      this->moduleFirst = GetProcAddress(this->library, "Module32First");
-      this->moduleNext = GetProcAddress(this->library, "Module32Next");
-      this->processFirst = GetProcAddress(this->library, "Process32First");
-      this->processNext = GetProcAddress(this->library, "Process32Next");
-      if (this->createSnapshot && this->moduleFirst && this->moduleNext && this->processFirst && this->processNext) {
-        this->bad = 0;
-      }
-    }
-  } else {
-    this->usePsapi = 1;
-    this->library = LoadLibraryA("psapi.dll");
-    if (this->library != nullptr) {
-      this->enumProcessModules = GetProcAddress(this->library, "EnumProcessModules");
-      this->getModuleFileName = GetProcAddress(this->library, "GetModuleFileNameExA");
-      this->createSnapshot = nullptr;
-      this->moduleFirst = nullptr;
-      this->moduleNext = nullptr;
-      this->processFirst = nullptr;
-      this->processNext = nullptr;
-      if (this->enumProcessModules && this->getModuleFileName) {
-        this->bad = 0;
-      }
-    }
-  }
-
+  this->Initialize();
   if (!IsLegacyWindows()) {
     this->SetDebugPrivilege(1);
   }
 }
 
-// INLINED
-inline ProcessModuleApi::~ProcessModuleApi() {
-  if (this->library) {
-    FreeLibrary(this->library);
-  }
-
+// OFFSET: 0x00AEA550
+// FUNCTION: fn_51982
+ProcessModuleApi::~ProcessModuleApi() {
+  this->Release();
   if (!IsLegacyWindows()) {
     this->SetDebugPrivilege(0);
   }
@@ -267,4 +290,60 @@ BOOL IsLegacyWindows() {
   }
 
   return version.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS;
+}
+
+// OFFSET: 0x00AEB3A0
+// FUNCTION: fn_51977
+char* ExpandShortPath(const char* path, char* output) {
+  char partial[MAX_PATH];
+  WIN32_FIND_DATAA data;
+  const char* source = path;
+  char* target = output;
+  char* current = partial;
+
+  *output = '\0';
+  if (source[1] == ':') {
+    *current++ = *target++ = *source++;
+    *current++ = *target++ = *source++;
+    *target = '\0';
+  }
+
+  if (source[0] == '\\' && source[1] == '\\') {
+    *target++ = *current++ = *source++;
+    *target++ = *current++ = *source++;
+    while (*source != '\\' && *source != '\0') {
+      *current++ = *target++ = *source++;
+    }
+    *target++ = *current++ = *source++;
+    while (*source != '\\' && *source != '\0') {
+      *target++ = *current++ = *source++;
+    }
+    *target = '\0';
+  }
+
+  if (*source == '\\') {
+    *current++ = *source++;
+  }
+
+  while (true) {
+    while (*source != '\\' && *source != '\0') {
+      *current++ = *source++;
+    }
+
+    *current = '\0';
+    const HANDLE find = FindFirstFileA(partial, &data);
+    if (find == INVALID_HANDLE_VALUE) {
+      *output = '\0';
+      return nullptr;
+    }
+
+    FindClose(find);
+    lstrcatA(output, "\\");
+    lstrcatA(output, data.cFileName);
+    if (*source == '\0') {
+      return output;
+    }
+
+    *current++ = *source++;
+  }
 }
