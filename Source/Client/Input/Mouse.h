@@ -14,8 +14,7 @@ enum MouseButtonState : int {
 
 class CMouse {
 public:
-  // INLINED
-  CMouse() {}
+  CMouse();
   virtual ~CMouse();
   void Update();
   void Reset();
@@ -25,21 +24,21 @@ public:
 
   void Message(HWND source, UINT message, WPARAM keys, LPARAM unused);
 
-  /* 0004 */ int x = 0;
-  /* 0008 */ int y = 0;
-  /* 000C */ int deltaX = 0;
-  /* 0010 */ int deltaY = 0;
-  /* 0014 */ int buttons[2] = {};
-  /* 001C */ int wheel = 0;
-  /* 0020 */ int pendingX = 0;
-  /* 0024 */ int pendingY = 0;
-  /* 0028 */ int pendingWheel = 0;
-  /* 002C */ std::uint8_t previousButtons[2] = {};
-  /* 002E */ std::uint8_t pendingButtons[2] = {};
-  /* 0030 */ std::uint32_t pressTicks[2] = {};
-  /* 0038 */ std::uint32_t doubleClickTime = 500;
-  /* 003C */ std::uint8_t active = 1;
-  /* 003D */ std::uint8_t padding_003D[3] = {};
+  /* 0004 */ int x;
+  /* 0008 */ int y;
+  /* 000C */ int deltaX;
+  /* 0010 */ int deltaY;
+  /* 0014 */ int buttons[2];
+  /* 001C */ int wheel;
+  /* 0020 */ int pendingX;
+  /* 0024 */ int pendingY;
+  /* 0028 */ int pendingWheel;
+  /* 002C */ std::uint8_t previousButtons[2];
+  /* 002E */ std::uint8_t pendingButtons[2];
+  /* 0030 */ std::uint32_t pressTicks[2];
+  /* 0038 */ std::uint32_t doubleClickTime;
+  /* 003C */ std::uint8_t active;
+  /* 003D */ std::uint8_t padding_003D[3];
 };
 
 extern CMouse g_mouse;

@@ -6,6 +6,26 @@
 #include <memory>
 #include <new>
 
+// OFFSET: 0x005B7C30
+// FUNCTION: fn_51917
+int CCommonObject::DetectEncoding(const unsigned char* data, unsigned int size) const {
+  if (size >= 2) {
+    if (data[0] == 0xFF && data[1] == 0xFE) {
+      return 5;
+    }
+
+    if (data[0] == 0xFE && data[1] == 0xFF) {
+      return 7;
+    }
+  }
+
+  if (size >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF) {
+    return 3;
+  }
+
+  return 0;
+}
+
 // OFFSET: 0x005B7C90
 // FUNCTION: fn_03417
 void CCommonObject::Clear() {

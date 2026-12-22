@@ -116,6 +116,15 @@ void ModelRotationKey::Lerp(float amount, const ModelRotationKey& a, const Model
   this->z = previous * a.z + amount * b.z;
 }
 
+// OFFSET: 0x00541AC0
+// FUNCTION: fn_51925
+void ModelPositionKey::Lerp(float amount, const ModelPositionKey& a, const ModelPositionKey& b) {
+  const float previous = static_cast<float>(1.0 - amount);
+  this->x = previous * a.x + amount * b.x;
+  this->y = previous * a.y + amount * b.y;
+  this->z = previous * a.z + amount * b.z;
+}
+
 // OFFSET: 0x00540C60
 // FUNCTION: fn_01726
 void ModelScaleTrack::Sample(float frame, matrix& output) const {

@@ -24,6 +24,8 @@ struct ModelPositionKey {
   // INLINED
   ModelPositionKey() {}
 
+  void Lerp(float amount, const ModelPositionKey& a, const ModelPositionKey& b);
+
   /* 0000 */ int frame;
   /* 0004 */ float x;
   /* 0008 */ float y;

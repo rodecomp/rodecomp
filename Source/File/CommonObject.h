@@ -33,6 +33,7 @@ public:
 
   void DecodeField(std::string& field, std::vector<std::string>& row, bool force);
 private:
+  int DetectEncoding(const unsigned char* data, unsigned int size) const;
   bool OpenCsv(const char* name, CFile& file);
   std::vector<std::string> ReadCsvRow(CFile& file, char separator);
   /* 0004 */ std::vector<char*> m_buffers;

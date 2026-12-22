@@ -137,6 +137,15 @@ std::string EquipmentResourceMgr::GetBodyRacePrefix(int job) {
   return "인간족";
 }
 
+// OFFSET: 0x00BABFA0
+// FUNCTION: fn_51912
+std::string EquipmentResourceMgr::GetBodyRaceName(int job) {
+  if (g_session.IsDoramJob(job) == true) {
+    return "Doram";
+  }
+  return "Human";
+}
+
 // OFFSET: 0x00DCAA60
 // FUNCTION: fn_23046
 EncryptedName<14, 0xB5F3F779237315F3ULL>& MagicianBodyPath1() {

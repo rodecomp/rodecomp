@@ -93,6 +93,28 @@ std::string ToUtf8(const std::string& text, UINT codePage) {
   return result;
 }
 
+// OFFSET: 0x00AF64D0
+// FUNCTION: fn_51908
+bool ContainsHangul(const std::string& text) {
+  if (text.size() < 3) {
+    return false;
+  }
+
+  for (std::size_t index = 0; index < text.size() - 2; ++index) {
+    const unsigned char first = text[index];
+    const unsigned char second = text[index + 1];
+    const unsigned char third = text[index + 2];
+    if ((first & 0xF0) == 0xE0 && (second & 0xC0) == 0x80 && (third & 0xC0) == 0x80) {
+      const unsigned int character = ((first & 0x0F) << 12) | ((second & 0x3F) << 6) | (third & 0x3F);
+      if (character >= 0xAC00 && character <= 0xD7A3) {
+        return true;
+      }
+    }
+  }
+
+  return false;
+}
+
 // OFFSET: 0x00AF7110
 // FUNCTION: fn_18257
 void LowercaseText(std::string& text) {
