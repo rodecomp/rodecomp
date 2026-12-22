@@ -165,6 +165,7 @@ public:
   void AddTab(const char* normal, const char* hover, const char* pressed, const int& id, UIStylingshopTabParentWnd* tab, const char* tooltip);
   void RefreshFavoriteButton();
   bool AddToMyStyle();
+  __forceinline void CopyFavoriteStyles(const UIDisplayCharacter* display);
   void SetBuyEnabled(bool enabled);
   bool RefreshBuyButton();
   int IsFavoriteVisible();
