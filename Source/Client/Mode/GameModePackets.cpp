@@ -30005,5 +30005,51 @@ struct GuildInvitationPacket {
 };
 #pragma pack(pop)
 
-
-
+// OFFSET: 0x00D3ED30
+// FUNCTION: fn_50894
+void CGameMode::ReceiveTakeOffEquipAck2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_TAKEOFF_EQUIP_ACK*>(data);
+  this->waitingTakeoffEquipAck = timeGetTime() - 2000;
+  switch (packet->flag) {
+  case TAKEOFF_EQUIP_SUCCESS: {
+    if (packet->wearLocation) {
+      if (g_session.IsCostumeLocation(packet->wearLocation)) {
+        g_session.UnequipCostumeItem(packet->wearLocation);
+      } else {
+        g_session.UnequipItem(packet->wearLocation, 0);
+      }
+    }
+    break;
+  }
+  case TAKEOFF_EQUIP_FORBIDDEN: {
+    const char* text = LookupMessage(MSI_CAN_NOT_EQUIP_ITEM_FORBID);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 7, 0, 0);
+    return;
+  }
+  }
+}
+// OFFSET: 0x00D49510
+// FUNCTION: fn_50877
+void CGameMode::ReceiveGuildDisorganizeReason(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_DISORGANIZE_GUILD*>(data);
+  char reason[41];
+  std::memcpy(reason, packet->reason, 40);
+  reason[40] = 0;
+  char text[1024];
+  sprintf(text, LookupMessage(MSI_DISORGANIZATION_REASON), reason);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 4, 0, 0);
+}
+// OFFSET: 0x00D3EBD0
+// FUNCTION: fn_50909
+void CGameMode::ReceivePartyJoinRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_PARTY_JOIN_REQ*>(data);
+  char name[25];
+  strncpy(name, packet->groupName, 24);
+  name[24] = 0;
+  if (g_forbiddenWords.Contains(name)) {
+    std::string masked("");
+    g_forbiddenWords.Mask(name, &masked);
+  }
+  g_session.partyName.assign(name, strlen(name));
+  g_windowMgr.EnsureWindow(WID_JOINPARTYACCEPTWND)->SendMsg(nullptr, UM_SET_JOIN_PARTY_MSG, packet->aid, reinterpret_cast<std::intptr_t>(name), 0, 0);
+}
