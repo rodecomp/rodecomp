@@ -20,6 +20,7 @@ public:
   void Init(std::uint32_t aid);
   const char* GetTrapModelName();
   void ReleaseModel();
+  void Clear();
   void LaunchGroundEffects(int effectId, int unused, int duration);
   void Render(int argument) override;
   void SetRenderInfo(const float* box, float x, float y);

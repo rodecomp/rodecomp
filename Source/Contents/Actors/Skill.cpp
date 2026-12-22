@@ -97,9 +97,9 @@ void CSkill::Init(std::uint32_t aid) {
   this->m_targets.clear();
 }
 
-// OFFSET: 0x00E4AA30
-// FUNCTION: fn_24259
-CSkill::~CSkill() {
+// OFFSET: 0x00E4B990
+// FUNCTION: fn_51403
+void CSkill::Clear() {
   if (this->actorWindows[0] != 0) {
     g_windowMgr.Schedule(this->actorWindows[0]);
     this->actorWindows[0] = 0;
@@ -112,6 +112,12 @@ CSkill::~CSkill() {
   }
 
   this->m_targets.clear();
+}
+
+// OFFSET: 0x00E4AA30
+// FUNCTION: fn_24259
+CSkill::~CSkill() {
+  this->Clear();
 }
 
 // OFFSET: 0x00E4B400
