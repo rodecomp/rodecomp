@@ -1318,6 +1318,20 @@ bool CCashEmotionMgr::UpdatePurchasedPackExpiry() {
   return false;
 }
 
+// OFFSET: 0x0059D5A0
+// FUNCTION: fn_52153
+void CCashEmotionMgr::UpdatePackTimes(int offset) {
+  for (auto& entry : this->packs) {
+    CashEmotionPack& pack = entry.second;
+    if (pack.originalStartTime != 0) {
+      pack.startTime = pack.originalStartTime - offset;
+    }
+    if (pack.originalEndTime != 0) {
+      pack.endTime = pack.originalEndTime - offset;
+    }
+  }
+}
+
 // OFFSET: 0x0059FC50
 // FUNCTION: fn_03031
 int CCashEmotionMgr::GetServerTime() {

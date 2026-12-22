@@ -224,6 +224,7 @@ public:
   void SetServerTimeZone(short serverBias);
   bool RemoveExpiredPacks();
   bool UpdatePurchasedPackExpiry();
+  void UpdatePackTimes(int offset);
   void ShowMessageBox(const std::string& caption, const std::string& text);
   void ShowErrorMessage(const char* key, int value);
   void EmptyHandler59D040(int argument1, int argument2);
