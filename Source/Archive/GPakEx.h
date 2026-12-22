@@ -24,6 +24,9 @@ namespace GPakEx {
   void XorBuffers(std::uint8_t* buffer, const std::uint8_t* mask, unsigned int length);
   void ByteReverse(std::uint32_t* output, const std::uint32_t* input, unsigned int byteCount);
 
+  unsigned int CiphertextLength(unsigned int blockSize, unsigned int length, bool pad);
+  void IncrementCounterByOne(std::uint8_t* counter, unsigned int size);
+
   class SecureByteBuffer {
   public:
     /* 0000 */ std::vector<std::uint8_t> m_bytes;
@@ -163,6 +166,7 @@ namespace GPakEx {
     unsigned int CiphertextLength(unsigned int length, bool pad) const;
     unsigned int Process(std::span<const std::uint8_t> input, std::span<std::uint8_t> output, bool pad);
     void SetKey(std::span<const std::uint8_t> key);
+    void ResetIV(std::span<const std::uint8_t> iv);
     void SetKeyWithIV(std::span<const std::uint8_t> key, std::span<const std::uint8_t> iv);
   };
 
@@ -191,6 +195,20 @@ namespace GPakEx {
   };
 
   static_assert(sizeof(CBC_Decryption) == 0x2C);
+
+  class CFB_Encryption : public CipherModeBase {
+  public:
+    void ProcessData(const std::uint8_t* input, std::uint8_t* output, unsigned int length) override;
+  };
+
+  static_assert(sizeof(CFB_Encryption) == 0x20);
+
+  class CTR_Base : public CipherModeBase {
+  public:
+    void ProcessData(const std::uint8_t* input, std::uint8_t* output, unsigned int length) override;
+  };
+
+  static_assert(sizeof(CTR_Base) == 0x20);
 
   class CFB_Decryption : public CipherModeBase {
   public:

@@ -619,6 +619,29 @@ unsigned int GPakEx::BlockCipher::AdvancedProcessBlocks(
   return length;
 }
 
+// OFFSET: 0x00642CD0
+// FUNCTION: fn_51641
+unsigned int GPakEx::CiphertextLength(unsigned int blockSize, unsigned int length, bool pad) {
+  if (length == 0) {
+    return pad ? blockSize : 0;
+  }
+  if (pad) {
+    return length + (blockSize - length % blockSize);
+  }
+  const unsigned int rounded = length + blockSize - 1;
+  return rounded - rounded % blockSize;
+}
+
+// OFFSET: 0x00642D30
+// FUNCTION: fn_51642
+void GPakEx::IncrementCounterByOne(std::uint8_t* counter, unsigned int size) {
+  unsigned int carry = 1;
+  while (carry && size != 0) {
+    carry = !++counter[size - 1];
+    --size;
+  }
+}
+
 // OFFSET: 0x00642C80
 // FUNCTION: fn_04828
 __declspec(noinline) unsigned int GPakEx::CipherModeBase::CiphertextLength(unsigned int length, bool pad) const {
@@ -677,6 +700,39 @@ void GPakEx::CFB_Decryption::ProcessData(const std::uint8_t* input, std::uint8_t
   }
   this->m_cipher->ProcessAndXorBlock(this->m_register.data(), input, output);
   this->m_register.swap(this->m_temp);
+}
+
+// OFFSET: 0x00642F70
+// FUNCTION: fn_51645
+void GPakEx::CFB_Encryption::ProcessData(const std::uint8_t* input, std::uint8_t* output, unsigned int length) {
+  const unsigned int blockSize = this->m_cipher->BlockSize();
+  if (length == 0) {
+    return;
+  }
+  this->m_cipher->ProcessAndXorBlock(this->m_register.data(), input, output);
+  if (blockSize < length) {
+    this->m_cipher->AdvancedProcessBlocks(output, PtrAdd(input, blockSize), PtrAdd(output, blockSize), length - blockSize, 0);
+  }
+  memcpy(this->m_register.data(), PtrAdd(output, length - blockSize), blockSize);
+}
+
+// OFFSET: 0x00643000
+// FUNCTION: fn_51647
+void GPakEx::CTR_Base::ProcessData(const std::uint8_t* input, std::uint8_t* output, unsigned int length) {
+  const unsigned int blockSize = this->m_cipher->BlockSize();
+  unsigned int remaining = length / blockSize;
+  while (remaining > 0) {
+    const std::uint8_t low = this->m_register[blockSize - 1];
+    const unsigned int blocks = std::min(remaining, 256U - low);
+    this->m_cipher->AdvancedProcessBlocks(this->m_register.data(), input, output, blocks * blockSize, BlockCipher::InBlockIsCounter);
+    this->m_register[blockSize - 1] = static_cast<std::uint8_t>(low + blocks);
+    if (this->m_register[blockSize - 1] == 0) {
+      IncrementCounterByOne(this->m_register.data(), this->m_register.size() - 1);
+    }
+    remaining -= blocks;
+    input = PtrAdd(input, blocks * blockSize);
+    output = PtrAdd(output, blocks * blockSize);
+  }
 }
 
 // OFFSET: 0x006430F0
@@ -739,6 +795,12 @@ unsigned int GPakEx::CipherModeBase::Process(std::span<const std::uint8_t> input
   return processed;
 }
 
+// OFFSET: 0x006432A0
+// FUNCTION: fn_51649
+void GPakEx::CipherModeBase::ResetIV(std::span<const std::uint8_t> iv) {
+  memcpy(this->m_register.data(), iv.data(), this->m_register.size());
+}
+
 // OFFSET: 0x006432C0
 // FUNCTION: fn_04834
 __declspec(noinline) void GPakEx::CBC_Decryption::ResizeBuffers() {
@@ -771,7 +833,7 @@ void GPakEx::CipherModeBase::SetKey(std::span<const std::uint8_t> key) {
 // FUNCTION: fn_04837
 __declspec(noinline) void GPakEx::CipherModeBase::SetKeyWithIV(std::span<const std::uint8_t> key, std::span<const std::uint8_t> iv) {
   this->m_cipher->SetKey(key);
-  memcpy(this->m_register.data(), iv.data(), this->m_register.size());
+  this->ResetIV(iv);
 }
 
 // OFFSET: 0x006434B0
@@ -1827,6 +1889,19 @@ std::uint32_t Triple32Hash(std::uint32_t value) {
   value *= 0x31848BAB;
   value ^= value >> 14;
   return value;
+}
+
+// OFFSET: 0x00644230
+// FUNCTION: fn_51651
+bool DecryptPlainBody(
+  std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t> input, std::span<std::uint8_t> output
+) {
+  if (input.size() != output.size()) {
+    return false;
+  }
+
+  std::memcpy(output.data(), input.data(), output.size());
+  return true;
 }
 
 // OFFSET: 0x00644260
