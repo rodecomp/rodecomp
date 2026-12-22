@@ -110,6 +110,7 @@ public:
   }
 
   void DrawDamageSkinPage();
+  void DrawCharacter();
   void DrawEquipSlots();
   void RefreshTitleList();
   void NotifyEquipmentChanged();

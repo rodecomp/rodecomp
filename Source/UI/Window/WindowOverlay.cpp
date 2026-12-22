@@ -9,6 +9,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Chat/UIWhisperWnd.h"
 #include "UI/Items/UIEquipWnd.h"
+#include "UI/Login/FuncDrawWNDChar.h"
 #include "UI/Skill/UISkillDescribeWnd.h"
 #include "Utility/Text/FormatString.h"
 
@@ -49,6 +50,32 @@ static void DrawIcon(UIWindow* window, int x, int y, const std::vector<std::stri
   window->DrawBitmap(
     x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("%s.bmp", names[index].c_str()).c_str()))), true
   );
+}
+
+// OFFSET: 0x008D0E20
+// FUNCTION: fn_51613
+void UIEquipWnd::DrawCharacter() {
+  FuncDrawWNDChar(
+    this,
+    this->geometry.width / 2 + 1,
+    149,
+    static_cast<unsigned char>(this->GetSex()),
+    static_cast<short>(this->GetJob()),
+    this->GetJob(),
+    static_cast<short>(this->GetCostumeJob()),
+    static_cast<short>(this->GetHead()),
+    static_cast<short>(this->GetUpperHeadgear()),
+    static_cast<short>(this->GetMiddleHeadgear()),
+    static_cast<short>(this->GetLowerHeadgear()),
+    this->robeId,
+    0,
+    g_session.madogearType,
+    this->bodyStyle,
+    this->headPalette,
+    0,
+    0,
+    this->m_updateTick
+  ).Draw(false);
 }
 
 // OFFSET: 0x008D0F30
