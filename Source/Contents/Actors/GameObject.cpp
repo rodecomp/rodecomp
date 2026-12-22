@@ -1221,9 +1221,9 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
   }
 }
 
-namespace {
-// INLINED
-int TransformSlot(int efst) {
+// OFFSET: 0x00CADAC0
+// FUNCTION: fn_52255
+int CGameActor::TransformSlot(int efst) const {
   switch (efst) {
   case EFST_MONSTER_TRANSFORM:
     return 0;
@@ -1236,6 +1236,7 @@ int TransformSlot(int efst) {
   }
 }
 
+namespace {
 struct PcStandEntry {
   /* 0000 */ std::uint32_t aid;
   /* 0004 */ int job;
@@ -3496,9 +3497,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_KYOUGAKU:
     case EFST_ACTIVE_MONSTER_TRANSFORM: {
       if (c != 0) {
-        this->SetTransformJob(static_cast<int>(d), TransformSlot(static_cast<int>(b)));
+        this->SetTransformJob(static_cast<int>(d), this->TransformSlot(static_cast<int>(b)));
       } else {
-        this->SetTransformJob(-1, TransformSlot(static_cast<int>(b)));
+        this->SetTransformJob(-1, this->TransformSlot(static_cast<int>(b)));
         if (this->render.state == ST_DEAD) {
           this->SetAction(this->WeaponActionBase(3), 4, 1);
         }
@@ -4677,4 +4678,3 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
 // FUNCTION: fn_21004
 CMousePointer::~CMousePointer() {
 }
-

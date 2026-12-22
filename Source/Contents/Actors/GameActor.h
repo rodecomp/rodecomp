@@ -280,6 +280,7 @@ public:
   void ShowPartyMemberEffect(std::uint32_t accountId);
   int GetShapeShiftJob() const;
   void SetTransformJob(int value, int slot);
+  int TransformSlot(int efst) const;
   void SetTetraBall(int index, int on, int value);
   void RemoveTotalDamageNumbers();
   bool SendSplashSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level);
