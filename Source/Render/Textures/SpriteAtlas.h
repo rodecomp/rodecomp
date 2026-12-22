@@ -54,6 +54,8 @@ private:
     std::size_t operator()(const Key& key) const;
   };
   SpriteAtlasPage* Allocate(unsigned category, unsigned width, unsigned height);
+  CTexture* AcquireTexture(unsigned width, unsigned height);
+  void ReleaseTexture(CTexture* texture);
   void ClearSpare();
   /* 0000 */ std::array<std::forward_list<SpriteAtlasPage>, 25> m_classes;
   /* 0064 */ std::unordered_map<Key, SpriteAtlasRecord*, Hash> m_lookup;

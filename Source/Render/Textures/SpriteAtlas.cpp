@@ -66,12 +66,7 @@ void SpriteAtlas::Clear() {
   for (int i = 0; i < 25; ++i) {
     std::forward_list<SpriteAtlasPage>& pages = this->m_classes[i];
     for (SpriteAtlasPage& page : pages) {
-      CTexture* texture = page.texture;
-      if (texture->refCount == 0) {
-        delete texture;
-      } else {
-        this->m_spare.push_back(texture);
-      }
+      this->ReleaseTexture(page.texture);
     }
 
     pages.clear();
@@ -89,6 +84,16 @@ void SpriteAtlas::ClearSpare() {
   }
 
   this->m_spare.clear();
+}
+
+// OFFSET: 0x0056FC90
+// FUNCTION: fn_51717
+void SpriteAtlas::ReleaseTexture(CTexture* texture) {
+  if (texture->refCount == 0) {
+    delete texture;
+  } else {
+    this->m_spare.push_back(texture);
+  }
 }
 
 // OFFSET: 0x0056FCE0
@@ -140,24 +145,29 @@ CTexture* SpriteAtlas::Find(const SpriteRleImage* image, const std::uint32_t* pa
   return nullptr;
 }
 
+// OFFSET: 0x0056F730
+// FUNCTION: fn_51714
+CTexture* SpriteAtlas::AcquireTexture(unsigned width, unsigned height) {
+  if (width <= 256 && height <= 256) {
+    if (this->m_spare.empty()) {
+      return g_texMgr.CreateTexture(256, 256, TextureFormat::A1R5G5B5, false, false);
+    }
+
+    CTexture* texture = this->m_spare.back();
+    this->m_spare.pop_back();
+    return texture;
+  }
+
+  return g_texMgr.CreateTexture(width, height, TextureFormat::A1R5G5B5, false, false);
+}
+
 // OFFSET: 0x0056F830
 // FUNCTION: fn_02406
 SpriteAtlasPage* SpriteAtlas::Allocate(unsigned category, unsigned width, unsigned height) {
   std::forward_list<SpriteAtlasPage>& pages = this->m_classes[category];
   pages.emplace_front();
   SpriteAtlasPage& page = pages.front();
-  CTexture* texture;
-  if (width <= 256 && height <= 256) {
-    if (this->m_spare.empty()) {
-      texture = g_texMgr.CreateTexture(256, 256, TextureFormat::A1R5G5B5, false, false);
-    } else {
-      texture = this->m_spare.back();
-      this->m_spare.pop_back();
-    }
-  } else {
-    texture = g_texMgr.CreateTexture(width, height, TextureFormat::A1R5G5B5, false, false);
-  }
-
+  CTexture* texture = this->AcquireTexture(width, height);
   page.texture = texture;
   texture->Fill(nullptr, 0);
   const std::uint32_t cellWidth = cellSizes[category].width;
@@ -291,12 +301,7 @@ void SpriteAtlas::ClearExpired() {
           this->m_lookup.erase({record.image, record.palette});
         }
 
-        CTexture* texture = it->texture;
-        if (texture->refCount == 0) {
-          delete texture;
-        } else {
-          this->m_spare.push_back(texture);
-        }
+        this->ReleaseTexture(it->texture);
 
         it = pages.erase_after(previous);
       } else {
