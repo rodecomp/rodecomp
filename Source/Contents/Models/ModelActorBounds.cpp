@@ -183,7 +183,8 @@ void C3dActorV2::UpdateBounds() {
   identity.Identity();
 
   for (std::list<C3dNodeV2*>::iterator it = this->roots.begin(); it != this->roots.end(); it++) {
-    (*it)->AccumulateBounds(&bounds.minimum.x, identity);
+    C3dNodeV2* node = *it;
+    node->AccumulateBounds(&bounds.minimum.x, identity);
   }
 
   this->UpdateMatrix();
