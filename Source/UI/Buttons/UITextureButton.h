@@ -10,6 +10,7 @@
 class UITextureButton : public UIButton {
 public:
   UITextureButton();
+  ~UITextureButton() override;
   void Paint() override;
   void OnLBtnUp(int x, int y) override;
   void VisitChildren() override;
