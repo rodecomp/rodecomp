@@ -1168,7 +1168,7 @@ void UIWindowMgr::SelectWhisperName(const char* name) {
     return;
   }
 
-  std::vector<std::string>& names = static_cast<UIWhisperEditCtrl*>(this->chatWnd->m_whisperEdit)->history;
+  std::vector<std::string>& names = this->chatWnd->m_whisperEdit->history;
   for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); ++it) {
     if (*it == name) {
       found = true;
@@ -1181,7 +1181,7 @@ void UIWindowMgr::SelectWhisperName(const char* name) {
     names.push_back(std::string(name));
   }
 
-  static_cast<UIWhisperEditCtrl*>(this->chatWnd->m_whisperEdit)->historyIndex = index;
+  this->chatWnd->m_whisperEdit->historyIndex = index;
   this->chatWnd->SendMsg(this->chatWnd->m_whisperEdit, UM_COMBOBOX_SELECTED, index, 0, 0, 0);
 }
 
@@ -1284,7 +1284,7 @@ void UIWindowMgr::AddWhisperName(const char* name) {
     return;
   }
 
-  std::vector<std::string>& names = static_cast<UIWhisperEditCtrl*>(this->chatWnd->m_whisperEdit)->history;
+  std::vector<std::string>& names = this->chatWnd->m_whisperEdit->history;
   for (std::vector<std::string>::iterator it = names.begin(); it != names.end(); ++it) {
     if (*it == name) {
       return;
@@ -1292,8 +1292,8 @@ void UIWindowMgr::AddWhisperName(const char* name) {
   }
 
   names.push_back(std::string(name));
-  const unsigned count = static_cast<unsigned>(names.size());
-  UIWhisperEditCtrl* whisper = static_cast<UIWhisperEditCtrl*>(this->chatWnd->m_whisperEdit);
+  const unsigned count = names.size();
+  UIWhisperEditCtrl* whisper = this->chatWnd->m_whisperEdit;
   if (static_cast<unsigned>(whisper->historyIndex) >= count - 1) {
     whisper->historyIndex = count;
   }
@@ -4553,7 +4553,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
       g_session.ClearHomunStatus();
       if (CGameMode* mode = g_modeMgr.GetGameMode()) {
         const std::uint32_t aid = g_session.m_homunAid;
-        CGameActor* actor = static_cast<CGameMode*>(mode)->scene->GetGameActorByAID(aid);
+        CGameActor* actor = mode->scene->GetGameActorByAID(aid);
         if (actor) {
           if (actor->HasActiveHomunculusAI()) {
             AiMessage command = {};
@@ -4568,7 +4568,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     if (g_session.mercenaryAlive != 0) {
       g_session.ResetMercenaryStats();
       if (CGameMode* mode = g_modeMgr.GetGameMode()) {
-        CGameActor* actor = static_cast<CGameMode*>(mode)->scene->GetGameActorByAID(g_session.m_mercenaryAid);
+        CGameActor* actor = mode->scene->GetGameActorByAID(g_session.m_mercenaryAid);
         if (actor && actor->HasActiveMercenaryAI()) {
           AiMessage command = {};
           command.type = FOLLOW_CMD;

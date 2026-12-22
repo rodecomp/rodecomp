@@ -1169,7 +1169,7 @@ int UIWindow::TextWidth(const char* text, unsigned bytes, int family, int height
   }
 
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
     if (!bytes) {
       return 0;
     }
@@ -1224,7 +1224,7 @@ void UIWindow::DrawTextAt(int x, int y, const char* text, int bytes, int family,
 // FUNCTION: fn_17011
 void UIWindow::DrawVerticalText(int x, int y, const char* text, unsigned bytes, int family, int height, std::uint32_t color, unsigned char bold) {
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
   }
 
   const char* const end = text + bytes;
@@ -1595,7 +1595,7 @@ int UIWindow::TextHeight(const char* text, unsigned bytes, int family, int heigh
   }
 
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
     if (!bytes) {
       return 0;
     }
@@ -1616,7 +1616,7 @@ int UIWindow::VerticalTextHeight(const char* text, unsigned bytes, int family, i
   }
 
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
     if (!bytes) {
       return 0;
     }
@@ -1654,7 +1654,7 @@ SIZE UIWindow::TextSize(const char* text, unsigned bytes, int family, int height
   }
 
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
     if (!bytes) {
       return size;
     }
@@ -1678,7 +1678,7 @@ SIZE UIWindow::VerticalTextSize(const char* text, unsigned bytes, int family, in
   }
 
   if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
+    bytes = std::strlen(text);
     if (!bytes) {
       return size;
     }
@@ -2554,7 +2554,7 @@ void UIWindow::DrawActionSprite(
 void UIWindow::DrawAlignedText(
   int x, int y, std::string text, int width, int align, std::uint32_t color, int outlineColor, int family, int height, unsigned char bold, unsigned char outlined
 ) {
-  const int textWidth = this->TextWidth(text.c_str(), static_cast<unsigned>(text.size()), family, height, bold, 0);
+  const int textWidth = this->TextWidth(text.c_str(), text.size(), family, height, bold, 0);
   const int drawX = AlignedTextLeft(x, width, textWidth, align);
   int offset = 0;
   const char* current = text.c_str();
