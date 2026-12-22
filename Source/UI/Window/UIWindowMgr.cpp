@@ -4893,6 +4893,11 @@ void UIWindowMgr::BringToFront(int id) {
   }
 }
 
+// INLINED
+static int WindowRight(const UIWindow* window) {
+  return window->geometry.x + window->geometry.width;
+}
+
 // OFFSET: 0x00A978D0
 // FUNCTION: fn_17207
 UIWindow* UIWindowMgr::EnsureWindow(int id) {
@@ -7464,15 +7469,17 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = this->LookupWindow(WID_HOTKEYGUIDEWND);
     }
     break;
-  case WID_VIDEOWND:
-    window = this->LookupWindow(WID_VIDEOWND);
-    if (window == nullptr) {
-      window = new UIVideoWnd();
-      window->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
-      window->Move(0, 0);
-      this->AddRendered(window);
+  case WID_VIDEOWND: {
+    UIVideoWnd* video = static_cast<UIVideoWnd*>(this->LookupWindow(WID_VIDEOWND));
+    if (video == nullptr) {
+      video = new UIVideoWnd();
+      video->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
+      video->Move(0, 0);
+      this->AddRendered(video);
     }
+    window = video;
     break;
+  }
   case WID_MENUICONWND:
     if (this->LookupWindow(WID_MENUICONWND) == nullptr) {
       window = new UIMenuIconWnd();
@@ -7540,7 +7547,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = new UIRenewDetailQuestInfoWnd();
       window->SetSize(342, 412);
       if (UIWindow* quest = this->LookupWindow(WID_RENEWQUESTWND)) {
-        window->Move(quest->geometry.x + quest->geometry.width, quest->geometry.y);
+        window->Move(WindowRight(quest), quest->geometry.y);
       } else {
         window->Move((g_renderer->viewport.width - 342) / 2, (g_renderer->viewport.height - 412) / 2);
       }
@@ -7817,12 +7824,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   if (window) {
     window->SetId(id);
     this->windows[(WindowId&)id] = window;
-    UIWindow* root;
-    UIWindow* parent = window;
-    do {
-      root = parent;
-      parent = root->parent;
-    } while (parent != nullptr);
+    UIWindow* root = window;
+    while (window && root->parent) {
+      root = root->parent;
+    }
     this->keyboardCommandRootWnd = root;
   }
 
