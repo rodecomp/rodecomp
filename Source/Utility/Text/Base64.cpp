@@ -87,6 +87,33 @@ template <typename String> static std::string Encode(String bytes, bool urlSafe)
   return EncodeBase64(reinterpret_cast<const unsigned char*>(bytes.data()), static_cast<unsigned int>(bytes.length()), urlSafe);
 }
 
+// INLINED
+template <typename String, unsigned int lineLength> static std::string EncodeWithLinebreaks(String bytes) {
+  return InsertLinebreaks(EncodeBase64(bytes, false), lineLength);
+}
+
+// INLINED
+template <typename String> static std::string EncodePem(String bytes) {
+  return EncodeWithLinebreaks<String, 64>(bytes);
+}
+
+// INLINED
+template <typename String> static std::string EncodeMime(String bytes) {
+  return EncodeWithLinebreaks<String, 76>(bytes);
+}
+
+// OFFSET: 0x0061A950
+// FUNCTION: fn_51565
+std::string EncodeBase64Mime(const std::string& input) {
+  return EncodeMime(input);
+}
+
+// OFFSET: 0x0061AA30
+// FUNCTION: fn_51571
+std::string EncodeBase64Pem(const std::string& input) {
+  return EncodePem(input);
+}
+
 // OFFSET: 0x00619D70
 // FUNCTION: fn_04413
 std::string EncodeBase64(const std::string& input, bool urlSafe) {
