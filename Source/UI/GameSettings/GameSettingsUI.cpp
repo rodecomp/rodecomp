@@ -314,6 +314,24 @@ template <class T, class D> void CUIComboBox<T, D>::ToggleDropDown() {
   }
 }
 
+// OFFSET: 0x00A36B70
+// FUNCTION: fn_51155
+// OFFSET: 0x00A36BD0
+// FUNCTION: fn_51156
+// OFFSET: 0x00A36C30
+// FUNCTION: fn_51157
+// OFFSET: 0x00A36C90
+// FUNCTION: fn_51158
+template <class T, class D> void CUIComboBox<T, D>::OnListSelect(T* item, const D& value) {
+  g_windowMgr.CloseDropDown();
+  if (this->onChange) {
+    this->onChange(this->display, value);
+  }
+  if (this->onSelect) {
+    this->onSelect(item, value);
+  }
+}
+
 // OFFSET: 0x00A1C1B0
 // FUNCTION: fn_15379
 // OFFSET: 0x00A1CC90
@@ -345,13 +363,7 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
   SetListSize(this->listBox, this->width + 13, this->itemHeight, this->width, this->itemHeight);
   this->listBox->Move(1, 1);
   this->listBox->SetOnSelect([this](T* item, const D& value) {
-    g_windowMgr.CloseDropDown();
-    if (this->onChange) {
-      this->onChange(this->display, value);
-    }
-    if (this->onSelect) {
-      this->onSelect(item, value);
-    }
+    this->OnListSelect(item, value);
   });
 
   this->listBox->scrollBar->SetSize(13, this->itemHeight);

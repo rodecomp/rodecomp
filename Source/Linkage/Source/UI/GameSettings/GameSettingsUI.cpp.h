@@ -94,6 +94,10 @@ template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::Create(i
 template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Create(int width, int itemHeight, int visibleItems);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderAdapter&);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::OnListSelect(GameSettingsUI::CUIComboItem*, const DisplayMode&);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderBackend&);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::OnListSelect(GameSettingsUI::CUIComboItem*, const std::string&);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::ToggleDropDown();
 template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::ToggleDropDown();
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::ToggleDropDown();

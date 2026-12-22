@@ -52,6 +52,7 @@ public:
   void Create(int width, int itemHeight, int visibleItems);
   __forceinline bool SelectIndex(int index);
   __forceinline void ToggleDropDown();
+  __forceinline void OnListSelect(T* item, const D& value);
   void SetItemBinder(std::function<void(T*, const D&)> binder);
   // INLINED
   void SetOnSelect(std::function<void(T*, const D&)> handler) {
