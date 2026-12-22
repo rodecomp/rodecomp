@@ -169,4 +169,14 @@ namespace utility {
   }                                                                                                                                                            \
   ()
 
+#define OBFUSCATE_KEY_TEXT_NAMED(text, key, variable)                                                                                                          \
+  []() {                                                                                                                                                       \
+    constexpr std::size_t length = sizeof(text);                                                                                                               \
+    constexpr ::utility::Obfuscator<length, key> obfuscator(text);                                                                                             \
+    thread_local EncryptedName<length, key> variable(obfuscator);                                                                                              \
+    return variable.Text();                                                                                                                                    \
+  }()
+
+#define OBFUSCATE_KEY_TEXT(text, key) OBFUSCATE_KEY_TEXT_NAMED(text, key, name)
+
 #endif
