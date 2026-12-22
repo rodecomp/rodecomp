@@ -274,6 +274,22 @@ void __stdcall Nullsub435() {
 void __stdcall Nullsub436() {
 }
 
+// OFFSET: 0x00C7CDF0
+// FUNCTION: fn_52107
+void CConnection::SendRaw(int bytes, const void* data) {
+  if (this->m_socket == INVALID_SOCKET) {
+    return;
+  }
+
+  if (this->m_deferred) {
+    this->m_pending.InsertData(bytes, data);
+    return;
+  }
+
+  this->m_output.InsertData(bytes, data);
+  this->Flush();
+}
+
 // OFFSET: 0x00C7CE30
 // FUNCTION: fn_20405
 // VIRTUALIZED: emulated 0x02866FB6

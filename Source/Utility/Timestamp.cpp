@@ -29,6 +29,16 @@ TIMESTAMP_STRUCT Timestamp::ToSqlTimestamp() {
   return result;
 }
 
+// OFFSET: 0x00AE8250
+// FUNCTION: fn_52101
+void Timestamp::Add(int days, int hours, int minutes) {
+  std::tm* local = _localtime32(&this->seconds);
+  local->tm_mday += days;
+  local->tm_hour += hours;
+  local->tm_min += minutes;
+  this->seconds = _mktime32(local);
+}
+
 // OFFSET: 0x00AE8280
 // FUNCTION: fn_18086
 int Timestamp::IsBefore(__time32_t other) const {
@@ -67,10 +77,27 @@ int Timestamp::Month() const {
   return _localtime32(&this->seconds)->tm_mon + 1;
 }
 
+// OFFSET: 0x00AE8330
+// FUNCTION: fn_52102
+void Timestamp::SetNow() {
+  __time32_t now;
+  this->seconds = _time32(&now);
+}
+
 // OFFSET: 0x00AE8350
 // FUNCTION: fn_18092
 int Timestamp::Second() const {
   return _localtime32(&this->seconds)->tm_sec;
+}
+
+// OFFSET: 0x00AE8360
+// FUNCTION: fn_52105
+void Timestamp::GetDate(short* year, short* month, short* day, short* hour) const {
+  const std::tm* local = _localtime32(&this->seconds);
+  *year = static_cast<short>(local->tm_year + 1900);
+  *month = static_cast<short>(local->tm_mon + 1);
+  *day = static_cast<short>(local->tm_mday);
+  *hour = static_cast<short>(local->tm_hour);
 }
 
 // OFFSET: 0x00AE83B0

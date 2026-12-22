@@ -19,6 +19,9 @@ public:
   int Month() const;
   int Second() const;
   int Year() const;
+  void Add(int days, int hours, int minutes);
+  void SetNow();
+  void GetDate(short* year, short* month, short* day, short* hour) const;
   __time32_t SetDate(short year, short month, short day, short hour);
 
   /* 0000 */ __time32_t seconds;
