@@ -12,6 +12,7 @@ public:
   std::string& operator[](int index);
   void Parse(std::istream& input);
   void Parse(const std::string& text);
+  void LowercaseTokens();
   void UppercaseTokens();
 
   /* 0000 */ std::vector<std::string> tokens;

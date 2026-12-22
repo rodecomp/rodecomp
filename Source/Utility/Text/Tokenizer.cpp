@@ -57,6 +57,23 @@ void CTokenizer::Parse(const std::string& text) {
   }
 }
 
+// OFFSET: 0x00AF6DD0
+// FUNCTION: fn_52071
+void CTokenizer::LowercaseTokens() {
+  for (unsigned int index = 0; index < this->tokens.size(); ++index) {
+    std::string& token = this->tokens[index];
+    for (unsigned int position = 0; position < token.size(); ++position) {
+      if (token[position] > 0) {
+        if (std::isupper(token[position]) != 0) {
+          token[position] += 32;
+        }
+      } else {
+        ++position;
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00AF7170
 // FUNCTION: fn_51563
 void CTokenizer::UppercaseTokens() {
