@@ -476,7 +476,7 @@ bool CGameSettingsMgr::LoadSettings() {
 
   this->Init_Func();
 
-  if (!this->script.LoadFile(OBFUSCATE_ARRAY_TEXT("LuaFiles514\\Lua Files\\OptionInfo\\GameSettings.lub", 0x0F41EBBDA32D1B17ULL, char))) {
+  if (!this->script.LoadFile(OBFUSCATE_KEY_TEXT("LuaFiles514\\Lua Files\\OptionInfo\\GameSettings.lub", 0x0F41EBBDA32D1B17ULL))) {
     return false;
   }
   return this->ReadOptionTable();

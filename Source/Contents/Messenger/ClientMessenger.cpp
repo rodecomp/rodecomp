@@ -5090,7 +5090,7 @@ HANDLE g_embedFontFiles;
 // FUNCTION: fn_23337
 void CSession::InitClientData() {
   if (!g_itemInfoMgr->Load()) {
-    const char* caption = OBFUSCATE_TEXT("Error", 0xCD8F077123FB7D6FULL);
+    const char* caption = OBFUSCATE_KEY_TEXT("Error", 0xCD8F077123FB7D6FULL);
     const char* message = []() {
       constexpr auto crypted = OBFUSCATE_SOURCE("ItemInfo file Init", 0x23BBD58F8B5FF5C9ULL);
       constexpr std::array<char, sizeof(crypted.data)> source = crypted;
@@ -5101,21 +5101,21 @@ void CSession::InitClientData() {
   }
 
   if (!g_specialPopupMgr->Init()) {
-    const char* caption = OBFUSCATE_TEXT("Error", 0x17A9E5BF39AD4737ULL);
-    const char* message = OBFUSCATE_TEXT("SPECIALPOPUP file Init", 0x9949BFD527532943ULL);
+    const char* caption = OBFUSCATE_KEY_TEXT("Error", 0x17A9E5BF39AD4737ULL);
+    const char* message = OBFUSCATE_KEY_TEXT("SPECIALPOPUP file Init", 0x9949BFD527532943ULL);
     MessageBoxA(nullptr, message, caption, 0);
   }
 
   if (!g_runeSystemMgr->LoadScripts()) {
-    const char* caption = OBFUSCATE_TEXT("Error", 0xCFF3899D95AF355FULL);
-    const char* message = OBFUSCATE_TEXT("CRuneSystemMgr file Init", 0x13E33FA1A591AB67ULL);
+    const char* caption = OBFUSCATE_KEY_TEXT("Error", 0xCFF3899D95AF355FULL);
+    const char* message = OBFUSCATE_KEY_TEXT("CRuneSystemMgr file Init", 0x13E33FA1A591AB67ULL);
     MessageBoxA(nullptr, message, caption, 0);
   }
 
   static_cast<void>(CTipBoxMgr::Create());
   if (!g_itemTagOwner->RegisterLuaFunctions()) {
-    const char* caption = OBFUSCATE_TEXT("Error", 0x4F99DF03C3EF31B7ULL);
-    const char* message = OBFUSCATE_TEXT("TipBox file Init", 0xE52DF30DCBAF7125ULL);
+    const char* caption = OBFUSCATE_KEY_TEXT("Error", 0x4F99DF03C3EF31B7ULL);
+    const char* message = OBFUSCATE_KEY_TEXT("TipBox file Init", 0xE52DF30DCBAF7125ULL);
     MessageBoxA(nullptr, message, caption, 0);
   }
 

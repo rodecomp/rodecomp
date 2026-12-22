@@ -7,8 +7,21 @@
 #include <cstddef>
 #include <cstdint>
 
+namespace utility {
+
+  template <std::size_t Length, std::uint64_t Key> class Obfuscator;
+
+}
+
 template <std::size_t Length, std::uint64_t Key> class EncryptedName {
 public:
+  // INLINED
+  explicit EncryptedName(const utility::Obfuscator<Length, Key>& source) : m_encrypted(true) {
+    for (std::uint64_t index = 0; index < Length; ++index) {
+      this->m_text[index] = source.Data()[index];
+    }
+  }
+
   // INLINED
   explicit EncryptedName(const char (&source)[Length]) : m_encrypted(true) {
     for (std::uint64_t index = 0; index < Length; ++index) {

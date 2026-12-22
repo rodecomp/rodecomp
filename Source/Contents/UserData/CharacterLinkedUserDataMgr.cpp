@@ -64,9 +64,9 @@ void CCharacterLinkedUserDataMgr::CompleteSave() {
 __declspec(noinline) void CCharacterLinkedUserDataMgr::RefreshUrls() {
   const std::string base = g_session.ResolveAccountServiceBase();
   if (!base.empty()) {
-    this->m_saveUrl = base + OBFUSCATE_TEXT_NAMED("/charconfig/save", 0xD3E5516F89F161D1ULL, savePath);
+    this->m_saveUrl = base + OBFUSCATE_KEY_TEXT_NAMED("/charconfig/save", 0xD3E5516F89F161D1ULL, savePath);
 
-    this->m_loadUrl = base + OBFUSCATE_TEXT_NAMED("/charconfig/load", 0x5FFD7FABB5D1EF57ULL, loadPath);
+    this->m_loadUrl = base + OBFUSCATE_KEY_TEXT_NAMED("/charconfig/load", 0x5FFD7FABB5D1EF57ULL, loadPath);
   }
 }
 

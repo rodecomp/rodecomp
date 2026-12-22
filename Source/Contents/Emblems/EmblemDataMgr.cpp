@@ -61,8 +61,8 @@ void CEmblemDataMgr::RefreshUrls() {
   const std::string base = g_session.ResolveAccountServiceBase();
 
   if (!base.empty()) {
-    this->m_uploadUrl = base + OBFUSCATE_TEXT("/emblem/upload", 0x2FF3C5036D070127ULL);
-    this->m_downloadUrl = base + OBFUSCATE_TEXT("/emblem/download", 0x93E7A3A1F587CDC5ULL);
+    this->m_uploadUrl = base + OBFUSCATE_KEY_TEXT("/emblem/upload", 0x2FF3C5036D070127ULL);
+    this->m_downloadUrl = base + OBFUSCATE_KEY_TEXT("/emblem/download", 0x93E7A3A1F587CDC5ULL);
   }
 }
 
