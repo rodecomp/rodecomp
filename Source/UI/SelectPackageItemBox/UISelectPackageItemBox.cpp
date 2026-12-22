@@ -30,6 +30,10 @@
 #include <iterator>
 #include <new>
 
+// OFFSET: 0x00A68DF0
+// FUNCTION: fn_51263
+CUIGameItemWithNum::~CUIGameItemWithNum() = default;
+
 // OFFSET: 0x00A6F700
 // FUNCTION: fn_49374
 // OFFSET: 0x00A6F7F0

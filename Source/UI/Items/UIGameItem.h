@@ -48,6 +48,7 @@ inline CUIGameItem::CUIGameItem()
 
 class CUIGameItemWithNum : public CUIGameItem {
 public:
+  ~CUIGameItemWithNum() override;
   void Paint() override;
   void SetMode(int mode) override;
 };
