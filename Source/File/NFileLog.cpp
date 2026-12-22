@@ -178,6 +178,21 @@ __forceinline void NFileLog::Append(const char* file, int line, const char* mess
   }
 }
 
+// OFFSET: 0x007334C0
+// FUNCTION: fn_51758
+void NFileLog::WriteAlways(const char* file, int line, const char* format, ...) {
+  if (!this) {
+    return;
+  }
+
+  char message[2048]{};
+  va_list args;
+  va_start(args, format);
+  vsnprintf_s(message, sizeof(message), _TRUNCATE, format, args);
+  va_end(args);
+
+  this->Append(file, line, message);
+}
 
 // OFFSET: 0x00733810
 // FUNCTION: fn_51761
