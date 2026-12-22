@@ -2128,7 +2128,7 @@ int UICashEmotionPack_Search_Normal::SendMsg(
   }
 
   if (this->m_action) {
-    this->m_action->Execute(static_cast<int>(argument1), static_cast<int>(argument2));
+    this->m_action->Execute(argument1, argument2);
   }
 
   return 0;
@@ -2161,7 +2161,7 @@ int UICashEmotionPack_Search_UnPurchased::SendMsg(
     return 0;
   case UM_CASH_EMOTION_ACTIVATE:
     if (this->m_action) {
-      this->m_action->Execute(static_cast<int>(argument1), static_cast<int>(argument2));
+      this->m_action->Execute(argument1, argument2);
       return 0;
     }
     return 0;

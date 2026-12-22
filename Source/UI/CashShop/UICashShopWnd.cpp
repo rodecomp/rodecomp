@@ -896,7 +896,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         });
 
         if (product != this->m_items.end()) {
-          if (static_cast<int>(product->purchaseCount) <= 0) {
+          if (product->purchaseCount <= 0) {
             g_windowMgr.Confirm(LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_DONT_MOVE_CART), 0, true, false, 0, "메시지", 280, 120, 0);
             mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
             break;
@@ -907,7 +907,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
             return atoi(drag->name.c_str()) == atoi(item.itemId.c_str());
           });
 
-          if (entry != cartItems.end() && static_cast<int>(product->purchaseCount) < drag->quantity + entry->quantity) {
+          if (entry != cartItems.end() && product->purchaseCount < drag->quantity + entry->quantity) {
             drag->quantity = product->purchaseCount - entry->quantity;
           }
         }

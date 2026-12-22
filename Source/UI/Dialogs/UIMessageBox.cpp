@@ -887,7 +887,7 @@ void UIMessageBox::OnProcess() {
 int UIMessageBox::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_SET_MODAL:
-    this->modal = static_cast<int>(a);
+    this->modal = a;
     return 0;
   case UM_SETCOUNTMSG:
     this->format = reinterpret_cast<const char*>(a);
@@ -897,10 +897,10 @@ int UIMessageBox::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     this->viewer->SendMsg(nullptr, UM_SETTEXT, a, 38, 0, 0);
     return 0;
   case UM_COMMAND:
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
 
     if (this->modal != 0) {
-      g_windowMgr.modalResponse = static_cast<int>(a);
+      g_windowMgr.modalResponse = a;
     } else {
       switch (a) {
       case ID_OK:
@@ -934,7 +934,7 @@ int UIMessageBoxAutoreturn::SendMsg(UIWindow* sender, int message, std::intptr_t
     return UIFrameWnd::SendMsg(sender, message, a, b, c, d);
   }
 
-  g_windowMgr.modalResponse = static_cast<int>(a);
+  g_windowMgr.modalResponse = a;
   return 0;
 }
 
@@ -1083,7 +1083,7 @@ int UIMerInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   case UM_DEFPUSH:
     break;
   case UM_COMMAND:
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
 
     switch (a) {
     case ID_OK:
@@ -1512,7 +1512,7 @@ int UINoticeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->m_scroll = this->m_scroll + 1;
     } else {
-      this->m_scroll = previous + static_cast<int>(a);
+      this->m_scroll = previous + a;
     }
 
     if (this->m_scroll > this->m_bottomPositions[this->m_index] - 19) {
@@ -2603,8 +2603,8 @@ std::vector<unsigned char> UIChatRoomWnd::GetReplayData() {
   std::vector<unsigned char> records;
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_BEGIN, nullptr, 0));
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_SAVED, this->saved, 16));
-  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_TITLE, this->info.title.data(), static_cast<std::uint32_t>(this->info.title.size())));
-  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_PASSWORD, this->info.password.data(), static_cast<std::uint32_t>(this->info.password.size())));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_TITLE, this->info.title.data(), this->info.title.size()));
+  AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_PASSWORD, this->info.password.data(), this->info.password.size()));
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_TYPE, &this->info.type, 4));
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_MEMBER_COUNT, &this->info.memberCount, 4));
   AppendRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_CHAT_ROOM_MEMBER_LIMIT, &this->info.memberLimit, 4));
@@ -2614,13 +2614,13 @@ std::vector<unsigned char> UIChatRoomWnd::GetReplayData() {
   auto it = this->memberRoles.begin();
   for (; it != end; ++it) {
     if (it->second == CHAT_ROOM_ROLE_OWNER) {
-      AppendRecord(records, MakeChatRoomRecord(0x501E, it->first.data(), static_cast<std::uint32_t>(it->first.size())));
+      AppendRecord(records, MakeChatRoomRecord(0x501E, it->first.data(), it->first.size()));
     }
   }
 
   for (it = this->memberRoles.begin(); it != end; ++it) {
     if (it->second != CHAT_ROOM_ROLE_OWNER) {
-      AppendRecord(records, MakeChatRoomRecord(0x501F, it->first.data(), static_cast<std::uint32_t>(it->first.size())));
+      AppendRecord(records, MakeChatRoomRecord(0x501F, it->first.data(), it->first.size()));
     }
   }
 
@@ -3589,7 +3589,7 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   case UM_DEFPUSH:
     return 0;
   case UM_COMMAND:
-    this->RecordResponse(static_cast<int>(a), b, c, d);
+    this->RecordResponse(a, b, c, d);
 
     switch (a) {
     case ID_OK: {
