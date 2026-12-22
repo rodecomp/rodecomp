@@ -22,12 +22,11 @@ class CEffectMemoryMgr {
 
   // INLINED
   virtual ~CEffectMemoryMgr() {
-    for (auto it = this->m_pools.begin(); it != this->m_pools.end(); ++it) {
-      delete *it;
-    }
+    this->Destroy();
   }
 
   bool Init();
+  void Destroy();
   CParticle* Alloc(int type);
   void Free(int type, CParticle* particle);
 
@@ -200,6 +199,14 @@ bool CreateEffectMemoryMgr() {
   }
 
   return true;
+}
+
+// OFFSET: 0x00B824D0
+// FUNCTION: fn_51560
+void CEffectMemoryMgr::Destroy() {
+  for (auto it = this->m_pools.begin(); it != this->m_pools.end(); ++it) {
+    delete *it;
+  }
 }
 
 namespace {

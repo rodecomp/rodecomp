@@ -4,12 +4,14 @@
 #include <algorithm>
 #include <atlconv.h>
 #include <cctype>
+#include <chrono>
 
 #include <cstdlib>
 #include <cstring>
 #include <cwctype>
 #include <malloc.h>
 #include <oleauto.h>
+#include <thread>
 
 // STATIC: 0x016D3A78
 // GLOBAL: gl_24375
@@ -103,6 +105,28 @@ void LowercaseText(std::string& text) {
       ++index;
     }
   }
+}
+
+// OFFSET: 0x00AF7240
+// FUNCTION: fn_51567
+void ShowExitMessageBox(const char* text, const char* caption, const std::chrono::seconds& timeout) {
+  std::thread closer([&] {
+    std::this_thread::sleep_for(timeout);
+    ExitProcess(1);
+  });
+  MessageBoxA(nullptr, text, caption, MB_OK);
+  closer.detach();
+}
+
+// OFFSET: 0x00AF7340
+// FUNCTION: fn_51572
+void ShowTimedMessageBox(const char* text, const char* caption, const std::chrono::seconds& timeout) {
+  std::thread closer([&] {
+    std::this_thread::sleep_for(timeout);
+    SendMessageA(FindWindowA(nullptr, caption), WM_CLOSE, 0, 0);
+  });
+  MessageBoxA(nullptr, text, caption, MB_OK);
+  closer.detach();
 }
 
 // OFFSET: 0x00AF7450

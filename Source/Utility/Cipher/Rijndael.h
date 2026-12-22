@@ -1,6 +1,8 @@
 #ifndef RAGNAROK_SOURCE_UTILITY_CIPHER_RIJNDAEL_H
 #define RAGNAROK_SOURCE_UTILITY_CIPHER_RIJNDAEL_H
 
+#include <cstddef>
+
 class CRijndael {
 public:
   enum { ECB = 0, CBC = 1, CFB = 2 };
@@ -19,6 +21,7 @@ public:
   void DefEncryptBlock(const char* in, char* result);
   void DefDecryptBlock(const char* in, char* result);
   void Xor(unsigned char* destination, const unsigned char* source);
+  void Encrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
 
   // INLINED
   inline int GetKeyLength() const {
@@ -64,6 +67,7 @@ private:
   static const signed char sm_rcon[30];
   static const int sm_shifts[3][4][2];
   static const char* sm_szErrorMsg1;
+  static const char* sm_szErrorMsg2;
 
   /* 0004 */ bool m_bKeyInit;
   /* 0008 */ int m_Ke[MAX_ROUNDS + 1][MAX_BC];
