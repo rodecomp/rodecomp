@@ -247,7 +247,7 @@ void CRenderObject::ProcessMotion() {
         this->render.sequenceFrame =
           static_cast<unsigned char>(~static_cast<int>(frame * -2.0f / this->render.speed) - this->render.sequenceLast);
       } else {
-        this->render.sequenceFrame = static_cast<unsigned char>(static_cast<int>((frame + frame) / this->render.speed));
+        this->render.sequenceFrame = static_cast<unsigned char>((frame + frame) / this->render.speed);
       }
     }
     if (this->render.sequenceFrame > this->render.sequenceLast) {

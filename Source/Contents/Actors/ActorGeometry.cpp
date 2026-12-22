@@ -200,10 +200,10 @@ bool CRenderObject::PrepareSprite(
     *color = this->render.overrideColor;
   } else {
     unsigned char* channels = reinterpret_cast<unsigned char*>(color);
-    channels[3] = static_cast<std::uint8_t>(static_cast<int>((static_cast<float>(cell.colorChannels.alpha) * alpha) / 255.0f));
-    channels[2] = static_cast<std::uint8_t>(static_cast<int>((static_cast<float>(cell.colorChannels.red) * red) / 255.0f));
-    channels[1] = static_cast<std::uint8_t>(static_cast<int>((static_cast<float>(cell.colorChannels.green) * green) / 255.0f));
-    channels[0] = static_cast<std::uint8_t>(static_cast<int>((static_cast<float>(cell.colorChannels.blue) * blue) / 255.0f));
+    channels[3] = static_cast<std::uint8_t>((static_cast<float>(cell.colorChannels.alpha) * alpha) / 255.0f);
+    channels[2] = static_cast<std::uint8_t>((static_cast<float>(cell.colorChannels.red) * red) / 255.0f);
+    channels[1] = static_cast<std::uint8_t>((static_cast<float>(cell.colorChannels.green) * green) / 255.0f);
+    channels[0] = static_cast<std::uint8_t>((static_cast<float>(cell.colorChannels.blue) * blue) / 255.0f);
   }
   quad->color = *color;
 

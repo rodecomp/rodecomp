@@ -312,7 +312,7 @@ void SpriteLayerRenderer::DrawRobe(bool drawOnTop) {
       image, &quad, &box, &quadColor, 0, 0, !drawOnTop
     );
     if (this->pc->hover.translucentOther[0] == 1) {
-      quad.color = static_cast<std::uint32_t>(static_cast<unsigned char>(static_cast<int>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)))) << 24 |
+      quad.color = static_cast<unsigned char>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)) << 24 |
                    (quad.color & 0xFFFFFF);
     }
 
@@ -568,7 +568,7 @@ void SpriteLayerRenderer::DrawLayer(
     }
 
     if (pcRef->hover.translucentOther[0] == 1) {
-      quad.color = static_cast<std::uint32_t>(static_cast<unsigned char>(static_cast<int>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)))) << 24 |
+      quad.color = static_cast<unsigned char>(static_cast<float>(quad.color >> 24) * (70.0f / 255.0f)) << 24 |
                    (quad.color & 0xFFFFFF);
     }
 

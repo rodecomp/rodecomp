@@ -183,7 +183,7 @@ void CGroundScope::Render(int argument) {
           break;
         }
         case CD_COMPETENTIA: {
-          const std::uint32_t tint = static_cast<unsigned char>(static_cast<int>(static_cast<float>(color >> 24) * 0.6f)) << 24 | 0xFFFFFF;
+          const std::uint32_t tint = static_cast<unsigned char>(static_cast<float>(color >> 24) * 0.6f) << 24 | 0xFFFFFF;
           CTexture* texture = g_texMgr.Load("effect\\competentia\\competentia_cast_bottom\\com_rune_01.tga", 0, false, true, false);
           ground->DrawGridDecal(reinterpret_cast<const float*>(argument), x, y, tint, *texture, uv);
           break;
