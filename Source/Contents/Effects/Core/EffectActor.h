@@ -21,6 +21,7 @@ struct EffectActor : CRenderObject {
   CRagEffect* LaunchEffect(int effectId, vector3d deltaPos, float rotation);
   CRagEffect* LaunchEffect(int effectId, int duration);
   CRagEffect* LaunchTaggedEffect(int effectId, std::uint32_t tag);
+  void LaunchGreenCasting();
 
   /* 0138 */ int launchEffectId;
   /* 013C */ int launchSkillLevel;

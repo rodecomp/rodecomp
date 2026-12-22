@@ -2475,6 +2475,22 @@ void CRagEffect::Entry() {
   }
 }
 
+// OFFSET: 0x00C12EC0
+// FUNCTION: fn_51798
+void CRagEffect::Escape() {
+  vector3d direction = this->parent->placement.position - this->deltaPos;
+  const float step = SquareRoot(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z) * 0.5f;
+  direction *= 1.0f / SquareRoot(direction.x * direction.x + direction.y * direction.y + direction.z * direction.z);
+  this->parent->SetColor(-1, 200, 200, 0);
+  if (this->stateCnt % 5 == 0) {
+    CHalluPC* hallu = new CHalluPC(static_cast<CPc*>(this->parent));
+    hallu->placement.position = this->deltaPos;
+    hallu->SendMsg(this, 0, 200, 200, 0, 0, 0, 0);
+    WorldObjects().push_back(hallu);
+    this->deltaPos += direction * step;
+  }
+}
+
 // OFFSET: 0x00C0E280
 // FUNCTION: fn_20025
 bool CRagEffect::CartRevolution() {
@@ -3314,6 +3330,58 @@ void CRagEffect::TexturedBeam(char flag, const char* name) {
   );
   this->lastPrim->state.slots[0].alphaB = 0;
   this->lastPrim->state.slots[0].flag1[0] = flag;
+}
+
+// OFFSET: 0x00C6F8D0
+// FUNCTION: fn_51805
+void CRagEffect::ElementalOrbitSquares(char kind) {
+  const vector3d& origin = this->parent->placement.position;
+  this->placement.position = origin;
+
+  if (this->stateCnt != 0) {
+    return;
+  }
+
+  int count = static_cast<int>(this->deltaPos.x);
+
+  if (count > 5) {
+    count = 5;
+  } else if (count <= 0) {
+    return;
+  }
+
+  const vector3d offset = {0.0f, 0.0f, 0.0f};
+
+  for (int index = 0; index < count; ++index) {
+    this->lastPrim = this->LaunchEffectPrim(PP_TWIN_FACING_SQUARES, vector3d{offset.x, offset.y, offset.z});
+    this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->state.duration = this->duration;
+    this->lastPrim->state.slots[0].life = 1;
+    this->lastPrim->state.slots[0].height[0] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].height[1] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].height[2] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].height[3] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].height[4] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].height[5] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].height[6] = static_cast<float>(index * 72);
+    this->lastPrim->state.slots[0].height[7] = -15.0f;
+    this->lastPrim->state.slots[0].distance = 1.5f;
+    this->lastPrim->state.slots[0].height[10] = 0.0f;
+    this->lastPrim->state.slots[0].height[6] += static_cast<float>(rand() % 360);
+    if (this->lastPrim->state.slots[0].height[6] >= 360.0f) {
+      this->lastPrim->state.slots[0].height[6] -= 360.0f;
+    }
+    this->lastPrim->state.slots[0].flag1[0] = kind;
+    this->lastPrim->state.slots[0].height[8] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].alphaB = 0;
+    this->lastPrim->state.slots[0].process = 0;
+    this->lastPrim->state.totalTexture = 2;
+    this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+    this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\EI_홍색구슬.bmp", 0, false, true, false);
+    if (kind == ELEMENTAL_ORBIT_FIRE) {
+      this->lastPrim->state.textures[1] = g_texMgr.Load("effect\\구체3.bmp", 0, false, true, false);
+    }
+  }
 }
 
 // OFFSET: 0x00C70980
@@ -8136,6 +8204,12 @@ void CRagEffect::CloudSpread() {
   if (this->stateCnt == 20) {
     PlayEffectWaveAt(*this, "effect\\EF_hit4.wav", 0.0f);
   }
+}
+
+// OFFSET: 0x00C79C90
+// FUNCTION: fn_51808
+void EffectActor::LaunchGreenCasting() {
+  this->LaunchEffect(EF_GREENCASTING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
 }
 
 // OFFSET: 0x00C7A170
@@ -19955,8 +20029,8 @@ bool CRagEffect::OnProcess3() {
     this->TexturedAura("pe_fur1_01.bmp", 1);
     break;
   case EF_SHOCKWAVE2:
-    if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
-      this->InitEZ2STRFrame();
+    if (!this->ShockWave2()) {
+      return false;
     }
     break;
   case EF_FIREWALL2:
@@ -24187,6 +24261,15 @@ bool CRagEffect::ShockWave() {
   return true;
 }
 
+// OFFSET: 0x00C39230
+// FUNCTION: fn_51799
+bool CRagEffect::ShockWave2() {
+  if (!this->ProcessEZ2STR(0.0f, -80.0f, 0.0f)) {
+    this->InitEZ2STRFrame();
+  }
+  return true;
+}
+
 // OFFSET: 0x00C3A740
 // FUNCTION: fn_48853
 void CRagEffect::Smoke() {
@@ -24271,6 +24354,80 @@ void CRagEffect::Teleportation() {
     this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
     this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\ring_blue.tga", 0, false, true, false);
   }
+}
+
+// OFFSET: 0x00C3D620
+// FUNCTION: fn_51801
+void CRagEffect::TerrainVenomDust() {
+  if (this->stateCnt % 5 == 0) {
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->state.duration = 10;
+    this->lastPrim->state.transform.MakeYRotation(GetRadian(ClampedRandom(360)));
+    this->lastPrim->state.transform.MakeXRotation(GetRadian(90));
+    this->lastPrim->state.speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
+    EffectPrimitiveState& moving = this->lastPrim->state;
+    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * g_depthAverageHalf;
+    this->lastPrim->state.size = 0.8f;
+    this->lastPrim->state.rollSpeed = 3.0f;
+    this->lastPrim->state.alpha = 70.0f;
+    this->lastPrim->state.alphaSpeed = this->lastPrim->state.maxAlpha / 10.0f;
+    EffectPrimitiveState& fade = this->lastPrim->state;
+    fade.fadeOutCnt = fade.duration - fade.duration / 5;
+    this->lastPrim->SetSpriteName("이팩트\\particle3.spr");
+    this->lastPrim->SetActionName("이팩트\\particle3.act");
+    this->lastPrim->InitSegment();
+  }
+  this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 4.5f;
+}
+
+// OFFSET: 0x00C3D820
+// FUNCTION: fn_51803
+void CRagEffect::TerrainMagicCircle() {
+  this->placement.position = this->parent->placement.position;
+  if (this->stateCnt == 0) {
+    this->lastPrim = this->LaunchEffectPrim(PP_3DTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->state.duration = this->duration;
+    this->lastPrim->state.longitude = 0.0f;
+    this->lastPrim->state.longSpeed = 0.0f;
+    this->lastPrim->state.roll = 90.0f;
+    this->lastPrim->state.widthSize = 30.0f;
+    this->lastPrim->state.heightSize = 30.0f;
+    this->lastPrim->state.widthSpeed = -1.0f;
+    this->lastPrim->state.heightSpeed = -1.0f;
+    this->lastPrim->state.changePoint = 22;
+    this->lastPrim->state.changeWidthSpeed = 0.0f;
+    this->lastPrim->state.changeHeightSpeed = 0.0f;
+    this->lastPrim->state.changeWidthAccel = 0.0f;
+    this->lastPrim->state.changeHeightAccel = 0.0f;
+    this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+    this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\MagicCircle.bmp", 0, false, true, false);
+  } else {
+    CEffectPrim* circle = this->primList.front();
+    if (circle->state.changePointReached != 0) {
+      if (this->stateCnt >= 2000) {
+        circle->state.changePoint = 1;
+        circle->state.longSpeed = 4.5f;
+        circle->state.changePointReached = 0;
+      } else if (this->stateCnt >= 1500) {
+        circle->state.changePoint = 1998;
+        circle->state.longSpeed = -4.5f;
+        circle->state.changePointReached = 0;
+      } else if (this->stateCnt >= 1000) {
+        circle->state.changePoint = 1498;
+        circle->state.longSpeed = 4.5f;
+        circle->state.changePointReached = 0;
+      } else if (this->stateCnt >= 500) {
+        circle->state.changePoint = 998;
+        circle->state.longSpeed = -4.5f;
+        circle->state.changePointReached = 0;
+      } else if (this->stateCnt >= 300) {
+        circle->state.changePoint = 498;
+        circle->state.longSpeed = 4.5f;
+        circle->state.changePointReached = 0;
+      }
+    }
+  }
+  this->placement.position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z) - 2.0f;
 }
 
 // OFFSET: 0x00C3DC90

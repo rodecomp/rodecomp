@@ -537,6 +537,11 @@ struct CRagEffect : CRenderObject {
   bool KingsGrace();
   void BubbleSpiralPair();
   void BeginSpellFireRing();
+  void Escape();
+  bool ShockWave2();
+  void TerrainVenomDust();
+  void TerrainMagicCircle();
+  void ElementalOrbitSquares(char kind);
   virtual void SetStateDuration(int duration);
 
   /* 0138 */ EffectActor* parent;
