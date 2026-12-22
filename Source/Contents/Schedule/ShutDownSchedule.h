@@ -2,20 +2,20 @@
 #define RAGNAROK_SOURCE_CONTENTS_SCHEDULE_SHUTDOWNSCHEDULE_H
 
 #include "Contents/Schedule/Schedule.h"
+#include "Utility/Timestamp.h"
 
 extern double s_shutDownNoticeSeconds[6];
-
-class Timestamp;
 
 class CShutDownSchedule : public CSchedule {
 public:
   void Process(const std::uint64_t& now) override;
   __declspec(noinline) void UpdateNotice();
 
+  void SetStartTime(__time32_t startTime);
   bool IsInShutdownHours() const;
 
   /* 0030 */ Timestamp* startTime;
-  /* 0034 */ std::uint32_t embeddedTimestamp;
+  /* 0034 */ Timestamp endTime;
   /* 0038 */ int seconds;
   /* 003C */ int noticeIndex;
 };

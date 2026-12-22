@@ -7,6 +7,9 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include "Utility/Timestamp.h"
+
+#include <new>
+
 // GLOBAL: gl_24854
 double s_shutDownNoticeSeconds[6] = {
   1800.0,
@@ -29,6 +32,22 @@ void CShutDownSchedule::UpdateNotice() {
 
     ++this->noticeIndex;
   }
+}
+
+// OFFSET: 0x00BA8D10
+// FUNCTION: fn_52218
+void CShutDownSchedule::SetStartTime(__time32_t startTime) {
+  this->startTime = new (std::nothrow) Timestamp(startTime);
+  if (this->IsInShutdownHours()) {
+    return;
+  }
+
+  const unsigned short day = this->startTime->Day() + 1;
+  const unsigned short month = this->startTime->Month();
+  const unsigned short year = this->startTime->Year();
+  this->endTime.SetDate(year, month, day, 0);
+  this->seconds = static_cast<int>(_difftime32(this->endTime.seconds, this->startTime->seconds));
+  this->UpdateNotice();
 }
 
 // OFFSET: 0x00BA8DF0
