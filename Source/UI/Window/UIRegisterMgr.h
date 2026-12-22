@@ -20,6 +20,7 @@ public:
   CUIFrameWnd* Create(int key);
   void Load();
   bool SaveTemporary();
+  void Save();
 
   /* 0004 */ std::map<int, std::function<CUIFrameWnd*()>> entries;
   /* 000C */ std::map<int, POINT> windowPositions;

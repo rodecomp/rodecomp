@@ -2930,6 +2930,17 @@ const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family
   return text;
 }
 
+// OFFSET: 0x009EB8E0
+// FUNCTION: fn_50869
+void CUIRegisterMgr::Save() {
+  if (this->SaveTemporary()) {
+    std::remove(g_uiInfoPath);
+    if (std::rename(g_uiInfoTempPath, g_uiInfoPath) != 0) {
+      std::remove(g_uiInfoTempPath);
+    }
+  }
+}
+
 // OFFSET: 0x009EBF40
 // FUNCTION: fn_14557
 bool CUIRegisterMgr::SaveTemporary() {
@@ -2990,12 +3001,7 @@ CUIRegisterMgr::CUIRegisterMgr() {
 // OFFSET: 0x009EB670
 // FUNCTION: fn_14554
 CUIRegisterMgr::~CUIRegisterMgr() {
-  if (this->SaveTemporary()) {
-    std::remove(g_uiInfoPath);
-    if (std::rename(g_uiInfoTempPath, g_uiInfoPath) != 0) {
-      std::remove(g_uiInfoTempPath);
-    }
-  }
+  this->Save();
   DeleteCriticalSection(&this->lock);
 }
 
