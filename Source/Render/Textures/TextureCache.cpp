@@ -32,7 +32,8 @@ bool TextureNameLess::operator()(const char* left, const char* right) const {
   return static_cast<unsigned char>(*left) < static_cast<unsigned char>(*right);
 }
 
-// INLINED
+// OFFSET: 0x00571190
+// FUNCTION: fn_51384
 TextureCache::TextureCache() {
 }
 
