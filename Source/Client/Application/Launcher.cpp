@@ -700,6 +700,12 @@ HANDLE StartClientProcess(char* program) {
   return process.hProcess;
 }
 
+// OFFSET: 0x00E580F0
+// FUNCTION: fn_52306
+bool IsApplicationActive() {
+  return g_isAppActive == 1;
+}
+
 // OFFSET: 0x00E5C100
 // FUNCTION: fn_24371
 bool ReplaceClientExecutable(char* executable, const char* update) {
