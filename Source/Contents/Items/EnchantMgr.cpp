@@ -99,6 +99,17 @@ __forceinline CItemDBToIDMgr* ItemDbToIdMgr() {
 __declspec(noinline) CEnchantMgr::~CEnchantMgr() {
 }
 
+// OFFSET: 0x00682920
+// FUNCTION: fn_50878
+bool CEnchantMgr::CheckOverweight() {
+  const bool overweight = g_session.m_weight * 100 / g_session.m_maxWeight >= 70;
+  if (overweight) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  }
+
+  return overweight;
+}
+
 // OFFSET: 0x00682960
 // FUNCTION: fn_05540
 void CEnchantMgr::SendCloseEnchant() {
@@ -205,8 +216,7 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
 // OFFSET: 0x00683C20
 // FUNCTION: fn_05545
 void CEnchantMgr::RequestPerfectEnchant(uint64_t group, int16_t index, int16_t slot, int32_t itemId) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  if (this->CheckOverweight()) {
     return;
   }
 
@@ -223,8 +233,7 @@ void CEnchantMgr::RequestPerfectEnchant(uint64_t group, int16_t index, int16_t s
 // OFFSET: 0x00683D10
 // FUNCTION: fn_05546
 void CEnchantMgr::RequestRandomEnchant(uint64_t group, int16_t index, int16_t slot) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  if (this->CheckOverweight()) {
     return;
   }
 
@@ -240,8 +249,7 @@ void CEnchantMgr::RequestRandomEnchant(uint64_t group, int16_t index, int16_t sl
 // OFFSET: 0x00683E00
 // FUNCTION: fn_05547
 void CEnchantMgr::RequestResetEnchant(uint64_t group, int16_t index) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  if (this->CheckOverweight()) {
     return;
   }
 
@@ -257,8 +265,7 @@ void CEnchantMgr::RequestResetEnchant(uint64_t group, int16_t index) {
 // OFFSET: 0x00683EF0
 // FUNCTION: fn_05548
 void CEnchantMgr::RequestUpgradePerfectEnchant(uint64_t group, int16_t index, int16_t slot, int32_t itemId) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  if (this->CheckOverweight()) {
     return;
   }
 
@@ -276,8 +283,7 @@ void CEnchantMgr::RequestUpgradePerfectEnchant(uint64_t group, int16_t index, in
 // OFFSET: 0x00683FF0
 // FUNCTION: fn_05549
 void CEnchantMgr::RequestUpgradeEnchant(uint64_t group, int16_t index, int16_t slot) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  if (this->CheckOverweight()) {
     return;
   }
 
@@ -294,8 +300,7 @@ void CEnchantMgr::RequestUpgradeEnchant(uint64_t group, int16_t index, int16_t s
 // OFFSET: 0x006840E0
 // FUNCTION: fn_05550
 void CEnchantMgr::RequestUpgradeRandomEnchant(uint64_t group, int16_t index, int16_t slot) {
-  if (g_session.m_weight * 100 / g_session.m_maxWeight >= 70) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ENCHANT_FAILED_OVER_WEIGHT)), 0xFF, 0, 0, 0);
+  if (this->CheckOverweight()) {
     return;
   }
 
