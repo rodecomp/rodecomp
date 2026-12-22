@@ -271,7 +271,7 @@ int UIMerchantItemLogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     ITEM_INFO item(*reinterpret_cast<const ITEM_INFO*>(a));
     this->items.push_back(item);
 
-    const int characterId = static_cast<int>(b);
+    const int characterId = b;
     lcData data;
     data.name = LookupPlayerName(characterId);
     data.time = c;

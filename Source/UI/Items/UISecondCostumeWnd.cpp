@@ -240,8 +240,8 @@ int UISecondCostumeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     return 0;
 
   case UM_COMBOBOX_SELECTED:
-    this->m_tab = static_cast<int>(a);
-    this->RefreshList(static_cast<int>(a));
+    this->m_tab = a;
+    this->RefreshList(a);
     return 0;
 
   default:

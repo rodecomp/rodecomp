@@ -69,7 +69,7 @@ struct UIWeaponRefineRecordHeader {
 // OFFSET: 0x009A4CA0
 // FUNCTION: fn_13619
 int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  int itemId = static_cast<int>(a);
+  int itemId = a;
   ITEM_INFO item;
 
   switch (message) {
@@ -93,14 +93,14 @@ int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     return 0;
 
   case UM_COMMAND: {
-    const int response = static_cast<int>(a);
+    const int response = a;
     this->RecordResponse(response, b, c, this->m_list->selected);
 
     switch (response) {
     case ID_OK: {
       if (g_replayAnimationScaling) {
         UIListBox* replayList = this->m_list;
-        replayList->selected = static_cast<int>(d);
+        replayList->selected = d;
         replayList->Invalidate();
       }
 

@@ -654,7 +654,7 @@ static void ClearItem(UILapineUpgradeBoxWnd* window) {
 int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_REFRESHITEM:
-    this->SetIngredient(static_cast<int>(a));
+    this->SetIngredient(a);
     return 0;
   case UM_COMMAND:
     switch (a) {

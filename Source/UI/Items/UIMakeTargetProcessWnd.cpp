@@ -191,7 +191,7 @@ struct UIMakeTargetProcessRecordHeader {
 int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_SETCURITEM:
-    this->makeType = static_cast<int>(a);
+    this->makeType = a;
     this->Invalidate();
     return 0;
 
@@ -210,7 +210,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
   }
 
   case UM_COMMAND: {
-    const int response = static_cast<int>(a);
+    const int response = a;
     this->RecordResponse(response, b, c, d);
 
     switch (response) {

@@ -247,14 +247,14 @@ int UIItemRepairWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     return 0;
 
   case UM_COMMAND: {
-    const int response = static_cast<int>(a);
+    const int response = a;
     this->RecordResponse(response, b, c, this->m_list->selected);
 
     switch (response) {
     case ID_OK: {
       if (g_replayAnimationScaling) {
         UIListBox* list = this->m_list;
-        list->selected = static_cast<int>(d);
+        list->selected = d;
         list->Invalidate();
       }
 
@@ -340,7 +340,7 @@ int UIMakeTargetResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     return 0;
 
   case UM_SETCURITEM:
-    this->makeType = static_cast<int>(a);
+    this->makeType = a;
     if (b) {
       this->succeeded = true;
     }
