@@ -45,6 +45,15 @@ UICaptchaRegisterWnd::UICaptchaRegisterWnd()
     : UIFrameWnd(0), m_pathText(nullptr), m_fileComboBox(nullptr),
       m_captchaBitmap(nullptr), m_editCtrl(nullptr), registerButton(nullptr), m_selectedFile(), m_decompressedData(nullptr), m_decompressedSize(0) {}
 
+// OFFSET: 0x007EA290
+// FUNCTION: fn_51111
+UICaptchaRegisterWnd::~UICaptchaRegisterWnd() {
+  if (this->m_decompressedData) {
+    std::free(this->m_decompressedData);
+    this->m_decompressedData = nullptr;
+  }
+}
+
 // OFFSET: 0x007EA3B0
 // FUNCTION: fn_09788
 void UICaptchaRegisterWnd::OnCreate(int width, int height) {
