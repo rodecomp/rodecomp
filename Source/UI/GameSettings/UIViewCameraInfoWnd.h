@@ -8,6 +8,7 @@
 class UIViewCameraInfoWnd : public UIFrameWnd {
 public:
   UIViewCameraInfoWnd();
+  ~UIViewCameraInfoWnd() override;
   bool IsTransmitMouseInput() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
