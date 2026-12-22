@@ -26,6 +26,8 @@ public:
   void InitializeParticle(CParticle* particle);
   void InitPotionParticle(CParticle* particle, int kind);
   void InitStoneParticle(CParticle* particle);
+  void InitKunaiParticle(CParticle* particle);
+  void InitCoinParticle(CParticle* particle);
   void InitSpinParticle(CParticle* particle);
   void InitTrajectory(CParticle* particle);
   short CalculateTrajectoryOffset(CParticle* particle);
@@ -54,6 +56,8 @@ public:
   void Close() override;
   bool IsAlive() override;
   void AddRings();
+  void SetRingTexture(CParticle* particle, int id);
+  void RenderParticle(CParticle* particle);
 
   /* 00CC */ vector3d lastInner;
   /* 00D8 */ vector3d lastOuter;

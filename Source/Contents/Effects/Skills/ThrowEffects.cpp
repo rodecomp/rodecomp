@@ -85,6 +85,48 @@ void CThrowItemEffect::InitStoneParticle(CParticle* particle) {
   particle->destinationBlend = 6;
 }
 
+// OFFSET: 0x00B7D6A0
+// FUNCTION: fn_50840
+void CThrowItemEffect::InitKunaiParticle(CParticle* particle) {
+  this->effectLifetime = 200;
+  this->arcHeight = 1.0f;
+  particle->SetTexture("유저인터페이스\\item\\쿠나이_독.bmp");
+  particle->scale = 3.0f;
+  particle->SetColor(255, 200, 255);
+  particle->angle = 330.0f;
+  particle->speedParameter = 1.5f;
+  particle->alpha = 255;
+  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+  particle->offsetX = offset.x;
+  particle->offsetY = offset.y;
+  particle->offsetZ = offset.z;
+  particle->destinationBlend = 6;
+  if (this->sourceActor == 0) {
+    const vector3d source = {this->position[0] - 8.0f, this->position[1], this->position[2]};
+    this->sourcePosition[0] = source.x;
+    this->sourcePosition[1] = source.y;
+    this->sourcePosition[2] = source.z;
+  }
+}
+
+// OFFSET: 0x00B7D770
+// FUNCTION: fn_50841
+void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
+  this->effectLifetime = 200;
+  this->arcHeight = 10.0f;
+  particle->SetTexture("effect\\coin_a.bmp");
+  particle->scale = 2.5f;
+  particle->SetColor(255, 200, 0);
+  particle->angle = 330.0f;
+  particle->speedParameter = 2.0f;
+  particle->alpha = 255;
+  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+  particle->offsetX = offset.x;
+  particle->offsetY = offset.y;
+  particle->offsetZ = offset.z;
+  particle->destinationBlend = 6;
+}
+
 // OFFSET: 0x00B7CD00
 // FUNCTION: fn_46333
 short CThrowItemEffect::CalculateTrajectoryOffset(CParticle* particle) {
@@ -940,6 +982,61 @@ void CVolcanoEffect::OnProcess() {
 
     ++particle->elapsedFrames;
   }
+}
+
+// OFFSET: 0x00B7F090
+// FUNCTION: fn_50842
+void CVolcanoEffect::SetRingTexture(CParticle* particle, int id) {
+  switch (id) {
+  case EF_GANBANTEIN:
+  case EF_LANDPROTECTOR:
+  case EF_GUMGANG6:
+    particle->SetTexture("effect\\ring_white.tga");
+    break;
+  case EF_VOLCANO:
+  case EF_GUMGANG7:
+    particle->SetTexture("effect\\ring_red.tga");
+    break;
+  case EF_DELUGE:
+  case EF_GUMGANG5:
+    particle->SetTexture("effect\\ring_blue.tga");
+    break;
+  case EF_VIOLENTGALE:
+    particle->SetTexture("effect\\magic_green.tga");
+    break;
+  case EF_GUMGANG2:
+  case EF_GUMGANG3:
+  case EF_GUMGANG8:
+    particle->SetTexture("effect\\ring_yellow.tga");
+    break;
+  case EF_GUMGANG4:
+    particle->SetTexture("effect\\ring_purple.tga");
+    break;
+  case EF_GUMGANG9:
+    particle->SetTexture("effect\\ring_brown.tga");
+    break;
+  }
+}
+
+// OFFSET: 0x00B7F860
+// FUNCTION: fn_50843
+void CVolcanoEffect::RenderParticle(CParticle* particle) {
+  if (!particle || particle->columnIndex <= 0) {
+    return;
+  }
+
+  particle->destinationBlend = 6;
+
+  const int segment = particle->columnIndex;
+  ParticleQuad quad;
+  quad.billboard = false;
+  quad.unused = false;
+  quad.depth = true;
+  quad.top = 0.0f;
+  quad.bottom = 1.0f;
+  quad.left = static_cast<float>(segment - 1) / 21.0f;
+  quad.right = static_cast<float>(segment) / 21.0f;
+  particle->Render(quad);
 }
 
 // OFFSET: 0x00B7F7B0
