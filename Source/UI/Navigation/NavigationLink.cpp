@@ -121,6 +121,7 @@ class UIEmotion : public UIWindow {
 public:
   explicit UIEmotion(const char* sprite, const char* action);
   explicit UIEmotion();
+  ~UIEmotion() override;
 
   void OnProcess() override;
   void Paint() override;
@@ -137,6 +138,7 @@ public:
 class UIItemImage : public UIWindow {
 public:
   explicit UIItemImage();
+  ~UIItemImage() override;
 
   // INLINED
   void SetItemId(std::string itemId) {
@@ -1912,6 +1914,14 @@ bool NavigationLinkParser::HasUnownedItemLink(std::string text) {
   }
   return result;
 }
+
+// OFFSET: 0x008374A0
+// FUNCTION: fn_51287
+UIEmotion::~UIEmotion() = default;
+
+// OFFSET: 0x008374F0
+// FUNCTION: fn_51288
+UIItemImage::~UIItemImage() = default;
 
 // OFFSET: 0x00836D40
 // FUNCTION: fn_10435
