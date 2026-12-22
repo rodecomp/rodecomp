@@ -954,6 +954,55 @@ BOOL CSession::InitFogParameterTable() {
   return TRUE;
 }
 
+struct ParameterValuesNameLess {
+  // INLINED
+  bool operator()(const std::pair<std::string, std::vector<int>>& left, const std::pair<std::string, std::vector<int>>& right) const {
+    return std::strcmp(left.first.c_str(), right.first.c_str()) < 0;
+  }
+};
+
+// OFFSET: 0x00E010C0
+// FUNCTION: fn_52266
+bool LoadParameterValues(std::vector<std::pair<std::string, std::vector<int>>>& parameters, const char* path) {
+  parameters.clear();
+  CFile file;
+  if (!file.Open(path, 0, true, false)) {
+    return false;
+  }
+
+  const char* cursor = static_cast<const char*>(file.GetData());
+  const char* end = cursor + file.GetSize();
+  const char* start = cursor;
+  std::string name;
+  std::vector<int> values;
+
+  for (; cursor < end; ++cursor) {
+    switch (*cursor) {
+    case '@':
+      parameters.push_back(std::pair<std::string, std::vector<int>>(name, values));
+      name.erase();
+      values.clear();
+      break;
+    case '#':
+      if (name.empty()) {
+        name.assign(start, cursor);
+      } else {
+        values.push_back(std::atoi(start));
+      }
+      start = cursor + 1;
+      break;
+    case '\n':
+    case '\r':
+      start = cursor + 1;
+      break;
+    }
+  }
+
+  std::sort(parameters.begin(), parameters.end(), ParameterValuesNameLess());
+  file.Close();
+  return true;
+}
+
 // OFFSET: 0x00DE5B40
 // FUNCTION: fn_23493
 void CSession::ClearHomunStatus() {
