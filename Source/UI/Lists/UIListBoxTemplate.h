@@ -457,6 +457,7 @@ public:
   std::optional<D*> SelectedData();
   void HighlightItem(CUIListItem* item);
   int EmplaceData(D&& value, bool refresh);
+  std::optional<D*> DataAt(int index);
   // OFFSET: 0x00A36CF0
   // FUNCTION: fn_15442
   // OFFSET: 0x00A36DD0

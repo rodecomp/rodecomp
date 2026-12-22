@@ -1411,6 +1411,81 @@ void GameSettingsUI::CUIGroupTrilinear::OnInit() {
   this->m_offText->SetText(LookupMessage(MSI_GAME_SETTINGS_OFF));
 }
 
+// OFFSET: 0x00A1F080
+// FUNCTION: fn_52326
+template <>
+std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A1F0D0
+// FUNCTION: fn_52327
+template <>
+std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A1F120
+// FUNCTION: fn_52328
+template <>
+std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A3FBE0
+// FUNCTION: fn_52330
+template <>
+std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::DataAt(int index) {
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A3FC30
+// FUNCTION: fn_52332
+template <>
+std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::DataAt(int index) {
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A3FC80
+// FUNCTION: fn_52334
+template <>
+std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::DataAt(int index) {
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
 // OFFSET: 0x00A193A0
 // FUNCTION: fn_15341
 template <>
