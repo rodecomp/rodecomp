@@ -1416,6 +1416,24 @@ void GameSettingsUI::CUIGroupRodexSpam::OnInit() {
   this->m_offText->SetText(LookupMessage(MSI_GAME_SETTINGS_RODEX_SPAM_ON));
 }
 
+// OFFSET: 0x00A34810
+// FUNCTION: fn_52344
+template <>
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::HighlightItem(CUIListItem* item) {
+  for (GameSettingsUI::CUIComboItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+// OFFSET: 0x00A34860
+// FUNCTION: fn_52345
+template <>
+void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::HighlightItem(CUIListItem* item) {
+  for (GameSettingsUI::CUIOptionItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A41CE0
 // FUNCTION: fn_15998
 void GameSettingsUI::CUIGroupTrilinear::OnInit() {
