@@ -20,6 +20,7 @@ struct CModeMgr {
   CLoginMode* GetLoginMode();
   CPlayer* GetPlayer();
   CWorld* GetWorld();
+  bool IsPlayerState(int value);
   void Quit();
   void Run(int mode, const char* name);
   void Switch(int mode, const char* name);

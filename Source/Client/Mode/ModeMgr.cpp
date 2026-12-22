@@ -3,6 +3,7 @@
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/CLoginMode.h"
+#include "Contents/Actors/Pc.h"
 
 #include <cstring>
 
@@ -34,6 +35,20 @@ CPlayer* CModeMgr::GetPlayer() {
 CWorld* CModeMgr::GetWorld() {
   CGameMode* mode = this->GetGameMode();
   return mode ? mode->scene : nullptr;
+}
+
+// OFFSET: 0x00AD64E0
+// FUNCTION: fn_52134
+bool CModeMgr::IsPlayerState(int value) {
+  CGameMode* mode = this->GetGameMode();
+  if (mode) {
+    CPlayer* player = mode->Player();
+    if (player) {
+      return value == player->render.state;
+    }
+  }
+
+  return false;
 }
 
 // OFFSET: 0x00AD6820
