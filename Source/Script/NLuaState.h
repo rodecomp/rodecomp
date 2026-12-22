@@ -9,6 +9,7 @@ public:
   NLuaState();
   virtual ~NLuaState();
   bool Create();
+  void Close();
 
   // INLINED
   lua_State* GetState() const {

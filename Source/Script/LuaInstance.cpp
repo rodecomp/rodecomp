@@ -46,12 +46,40 @@ bool CLuaInstance::Execute(const std::string& name) {
   return true;
 }
 
+// OFFSET: 0x00522440
+// FUNCTION: fn_52077
+void CLuaInstance::ClearStack() {
+  if (this->m_state) {
+    lua_settop(this->m_state, 0);
+  }
+}
+
 // OFFSET: 0x00522460
 // FUNCTION: fn_01129
 int CLuaInstance::LuaMessageBox(lua_State* state) {
   const std::string text = lua_tostring(state, -1);
   MessageBoxA(nullptr, text.c_str(), "CLuaInstance", MB_OK);
   return 0;
+}
+
+// OFFSET: 0x00522570
+// FUNCTION: fn_52080
+void CLuaInstance::Close() {
+  if (this->m_state) {
+    lua_close(this->m_state);
+    this->m_state = nullptr;
+  }
+}
+
+// OFFSET: 0x00522590
+// FUNCTION: fn_52084
+void CLuaInstance::Create() {
+  this->Close();
+  this->m_state = luaL_newstate();
+  if (this->m_state) {
+    luaL_openlibs(this->m_state);
+    this->RegisterFunctions();
+  }
 }
 
 // OFFSET: 0x005225F0
@@ -91,6 +119,12 @@ bool CLuaInstance::LoadFile(const std::string& path) {
   delete[] buffer;
 
   return false;
+}
+
+// OFFSET: 0x00522840
+// FUNCTION: fn_52091
+void CLuaInstance::RegisterFunctions() {
+  lua_register(this->m_state, "MessageBox", LuaMessageBox);
 }
 
 // OFFSET: 0x00522870

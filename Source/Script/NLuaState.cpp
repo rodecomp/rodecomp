@@ -158,6 +158,15 @@ bool NLuaState::Create() {
   return this->m_state != nullptr;
 }
 
+// OFFSET: 0x00CA4E10
+// FUNCTION: fn_52097
+void NLuaState::Close() {
+  if (this->m_state != nullptr) {
+    lua_close(this->m_state);
+    this->m_state = nullptr;
+  }
+}
+
 // OFFSET: 0x00CA4E30
 // FUNCTION: fn_46481
 NLuaThread::NLuaThread(NLuaState& parent) : m_state(nullptr), m_isValid(false) {

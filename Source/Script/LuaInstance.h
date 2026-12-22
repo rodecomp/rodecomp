@@ -18,7 +18,11 @@ class CLuaInstance {
 public:
   CLuaInstance();
   virtual ~CLuaInstance();
+  void Close();
+  void Create();
+  void RegisterFunctions();
   bool Execute(const std::string& name);
+  void ClearStack();
   bool LoadFile(const std::string& path);
   bool LoadFile(const std::string& path, bool showError);
   void SetGlobal(const std::string& name, bool value);
