@@ -391,8 +391,8 @@ bool CBlurPC::OnProcess() {
     }
   }
 
-  if (this->render.color >= static_cast<std::uint32_t>(this->destCellZ)) {
-    this->render.color -= this->destCellZ;
+  if (this->render.color >= this->fadeStep) {
+    this->render.color -= this->fadeStep;
     return true;
   }
 
@@ -411,9 +411,9 @@ bool CHalluPC2::OnProcess() {
     }
   }
 
-  ++this->preMoveOn;
-  if (this->render.color >= static_cast<std::uint32_t>(this->destCellZ)) {
-    this->render.color -= this->destCellZ;
+  ++this->processCount;
+  if (this->render.color >= this->fadeStep) {
+    this->render.color -= this->fadeStep;
     return true;
   }
 
@@ -629,11 +629,11 @@ void CBlurPC::SendMsg(
     switch (message) {
       case BM_RGB:
         this->SetColor(180, static_cast<int>(b), static_cast<int>(c), static_cast<int>(d));
-        this->destCellZ = 0x8000000;
+        this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
         this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->destCellZ = static_cast<int>(c) << 24;
+        this->fadeStep = static_cast<int>(c) << 24;
         return;
       case BM_MOTIONY: {
         float motionY;
@@ -719,11 +719,11 @@ void CHalluPC2::SendMsg(
     switch (message) {
       case BM_RGB:
         this->SetColor(180, 255, 55, 55);
-        this->destCellZ = 0x8000000;
+        this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
         this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->destCellZ = static_cast<int>(c) << 24;
+        this->fadeStep = static_cast<int>(c) << 24;
         return;
       case BM_MOTIONY: {
         float motionY;
@@ -747,11 +747,11 @@ void CHalluPC::SendMsg(
     switch (message) {
       case BM_RGB:
         this->SetColor(180, static_cast<int>(b), static_cast<int>(c), static_cast<int>(d));
-        this->destCellZ = 0x8000000;
+        this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
         this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->destCellZ = static_cast<int>(c) << 24;
+        this->fadeStep = static_cast<int>(c) << 24;
         return;
       case BM_MOTIONY: {
         float motionY;
@@ -1030,11 +1030,11 @@ void CNpc::SetSprJob(int job) {
 // FUNCTION: fn_22400
 bool CHalluNPC::OnProcess() {
   ++this->processCount;
-  if (this->render.color >= static_cast<std::uint32_t>(this->fadeStep)) {
+  if (this->render.color >= this->fadeStep) {
     if (this->processCount == 110) {
       static_cast<EffectActor*>(static_cast<CRenderObject*>(this))->LaunchEffect(EF_HALLUTIME, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if (static_cast<unsigned>(this->processCount) > 105 && (this->processCount & 3) == 0) {
+    if (this->processCount > 105 && (this->processCount & 3) == 0) {
       this->render.color -= this->fadeStep;
     }
     return true;
@@ -1046,13 +1046,13 @@ bool CHalluNPC::OnProcess() {
 // OFFSET: 0x00DA32B0
 // FUNCTION: fn_22402
 bool CHalluPC::OnProcess() {
-  ++this->preMoveOn;
-  if (this->render.color >= static_cast<std::uint32_t>(this->destCellZ)) {
-    if (this->preMoveOn == 110) {
+  ++this->processCount;
+  if (this->render.color >= this->fadeStep) {
+    if (this->processCount == 110) {
       static_cast<EffectActor*>(static_cast<CRenderObject*>(this))->LaunchEffect(EF_HALLUTIME, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
-    if (static_cast<unsigned>(this->preMoveOn) > 105 && (this->preMoveOn & 3) == 0) {
-      this->render.color -= this->destCellZ;
+    if (this->processCount > 105 && (this->processCount & 3) == 0) {
+      this->render.color -= this->fadeStep;
     }
     return true;
   }
@@ -1299,8 +1299,8 @@ CHalluPC2::CHalluPC2(CPc* source) {
   this->guildId = source->GetGdid();
   this->render.accountId = source->render.accountId;
   this->motionY = 0.0f;
-  this->preMoveOn = 0;
-  this->destCellZ = 0x10000000;
+  this->processCount = 0;
+  this->fadeStep = 0x10000000;
   this->render.bodyPalette = source->render.bodyPalette;
   this->objectName = source->objectName;
   this->robe = 0;
@@ -1344,7 +1344,7 @@ CBlurPC::CBlurPC(CPc* source) {
   this->guildId = source->GetGdid();
   this->render.accountId = source->render.accountId;
   this->motionY = 0.0f;
-  this->destCellZ = 0x10000000;
+  this->fadeStep = 0x10000000;
   this->render.bodyPalette = source->render.bodyPalette;
   this->objectName = source->objectName;
   this->robe = 0;
@@ -1388,8 +1388,8 @@ CHalluPC::CHalluPC(CPc* source) {
   this->guildId = source->GetGdid();
   this->render.accountId = source->render.accountId;
   this->motionY = 0.0f;
-  this->preMoveOn = 0;
-  this->destCellZ = 0x10000000;
+  this->processCount = 0;
+  this->fadeStep = 0x10000000;
   this->render.bodyPalette = source->render.bodyPalette;
   this->objectName = source->objectName;
   this->modelReady = true;

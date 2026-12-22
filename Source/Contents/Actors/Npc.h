@@ -75,11 +75,11 @@ public:
   void Render(int argument) override;
 
   /* 0440 */ float hallucinationOffset;
-  /* 0444 */ int fadeStep;
+  /* 0444 */ std::uint32_t fadeStep;
   /* 0448 */ int padding_0448;
   /* 044C */ int padding_044C;
   /* 0450 */ int padding_0450;
-  /* 0454 */ int processCount;
+  /* 0454 */ std::uint32_t processCount;
 };
 
 class CHalluPlant : public CNpc {

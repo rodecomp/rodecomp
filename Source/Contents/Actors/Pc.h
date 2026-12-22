@@ -174,7 +174,7 @@ public:
   void Render(int argument) override;
 
   /* 04F8 */ float motionY;
-  /* 04FC */ int destCellZ;
+  /* 04FC */ std::uint32_t fadeStep;
   /* 0500 */ unsigned char padding_0500[0x0C];
   /* 050C */ CPc* blurSource;
 };
@@ -190,9 +190,9 @@ public:
   void Render(int argument) override;
 
   /* 04F8 */ float motionY;
-  /* 04FC */ int destCellZ;
+  /* 04FC */ std::uint32_t fadeStep;
   /* 0500 */ unsigned char padding_0500[0x0C];
-  /* 050C */ int preMoveOn;
+  /* 050C */ std::uint32_t processCount;
   /* 0510 */ CPc* sourcePc;
   /* 0514 */ int padding_0514;
 };
@@ -208,9 +208,9 @@ public:
   void Render(int argument) override;
 
   /* 04F8 */ float motionY;
-  /* 04FC */ int destCellZ;
+  /* 04FC */ std::uint32_t fadeStep;
   /* 0500 */ unsigned char padding_0500[0x0C];
-  /* 050C */ int preMoveOn;
+  /* 050C */ std::uint32_t processCount;
   /* 0510 */ CPc* sourcePc;
   /* 0514 */ int padding_0514;
 };
