@@ -996,6 +996,15 @@ bool CUIEnchantUI::CanHitTest() {
   return !EnchantManager()->m_inputBlocked;
 }
 
+// OFFSET: 0x00A01F60
+// FUNCTION: fn_52240
+template <>
+void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::HighlightItem(CUIListItem* item) {
+  for (EnchantUI::CUITargetItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x009F6D40
 // FUNCTION: fn_14766
 template <>
@@ -1255,6 +1264,22 @@ void CUIMainPage::LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM
   this->secondPage->LoadTarget(targetGroup, info, item);
 }
 
+// OFFSET: 0x00A067A0
+// FUNCTION: fn_52242
+void CUIMainPage::SetSlot(int value) {
+  this->firstPage->SetSlot(value);
+  this->secondPage->SetSlot(value);
+}
+
+// OFFSET: 0x00A067D0
+// FUNCTION: fn_52243
+void CUIMainPage::SetPageEnabled(CUIEnchantPage* page, bool enabled) {
+  if (CUITabButton* button = this->tab->FindButton(page)) {
+    button->disabled = !enabled;
+    button->Invalidate();
+  }
+}
+
 // OFFSET: 0x00A06800
 // FUNCTION: fn_15004
 void CUIEnchantPage::ResetSlots() {
@@ -1274,6 +1299,20 @@ void CUIEnchantPage::ResetSlots() {
     button->Invalidate();
   }
   this->SetSlot(-1);
+}
+
+// OFFSET: 0x00A05460
+// FUNCTION: fn_52244
+bool CUISlot::IsEmpty() const {
+  return !this->itemIcon->geometry.visible;
+}
+
+// OFFSET: 0x00A06C20
+// FUNCTION: fn_52245
+void CUISlot::SetDisabled(bool disabled) {
+  CUIRadioButton* radioButton = this->radioButton;
+  radioButton->disabled = disabled;
+  radioButton->Invalidate();
 }
 
 // OFFSET: 0x00A069F0

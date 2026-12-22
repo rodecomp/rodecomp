@@ -235,6 +235,8 @@ public:
   void OnInit() override;
 
   __forceinline void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
+  void SetSlot(int value);
+  void SetPageEnabled(CUIEnchantPage* page, bool enabled);
 };
 
 class CUINormal : public CUIMainPage {
@@ -271,12 +273,14 @@ public:
   /* 0088 */ CUITextViewer* description;
 
   int GetItemId() const;
+  bool IsEmpty() const;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;
   void OnRBtnDown(int x, int y) override;
 
   void SelectSlot(UIWindow* button);
+  void SetDisabled(bool disabled);
   void SetSelected(bool selected);
   void SetCard(int card);
 };
