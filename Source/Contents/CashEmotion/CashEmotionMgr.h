@@ -156,6 +156,11 @@ public:
   __declspec(noinline) void HideSuggestions();
   __declspec(noinline) int FindEmotionId(const char* name);
   int FindEmotionIdByKey(const std::string& name);
+  void AddEmotionId(std::string& name, int id);
+  const char* FindFileName(CashEmotionFileNames& names, int id);
+  CashEmotionCommand* FindShortcut(const std::string& name);
+  CashEmotionCommand* FindCommand(const std::string& name);
+  std::pair<int, int>* FindSearchEntry(const std::string& name);
   void AddSearchKey(int packId, int emotionId, const char* key);
   void ProcessChatCommand(const char* command);
   __declspec(noinline) const char* GetPackName(int packId);
@@ -196,6 +201,7 @@ public:
     const char* text, std::vector<std::pair<int, int>>& basePack, std::vector<std::pair<int, int>>& ownedPacks, std::vector<std::pair<int, int>>& otherPacks
   );
   void AddSearchResult(std::vector<std::pair<int, int>>& results, const std::pair<int, int>& entry);
+  void SortPackIds(std::vector<int>& ids, bool ascending);
   std::vector<int> SortPacks(const std::vector<int>& packs, const char* filter);
   __declspec(noinline) const char* GetSprFileName(int sprId);
   __declspec(noinline) std::vector<int> SortUnownedPacks(const char* filter);
@@ -204,6 +210,7 @@ public:
   int LookupSpecialEmotion(CashEmotionSpecial type);
   int LookupSpecialEmotion(CashEmotionSpecial type, const char* name);
   void AddShortcut(const std::string& name, int packId, int emotionId);
+  bool PlayEmotion(int packId, int emotionId);
   bool PlaySearchedEmotion(const std::string& name);
   bool IsChatProhibitEmotion(int emotionId);
   __declspec(noinline) bool IsPackAvailable(unsigned int now, int packId);
@@ -212,13 +219,17 @@ public:
   void RemoveOwnedPack(int packId, bool refresh, bool clearExpiry);
   std::pair<bool, int> RefreshUnownedPacks();
   void SetServerTime(int param);
+  short GetLocalBias();
   void SetServerTimeZone(short serverBias);
   bool RemoveExpiredPacks();
   bool UpdatePurchasedPackExpiry();
+  void ShowMessageBox(const std::string& caption, const std::string& text);
   void ShowErrorMessage(const char* key, int value);
   void EmptyHandler59D040(int argument1, int argument2);
   __declspec(noinline) int GetServerTime();
   int ToServerTime(int localTime) const;
+  std::string LocalTimeText(const __time32_t* time);
+  std::string UtcTimeText(const __time32_t* time);
   // INLINED
   int BasePackId() const {
     return this->basePackId;

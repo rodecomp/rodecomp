@@ -14,6 +14,7 @@
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "UI/Buttons/UISpriteButton.h"
+#include "UI/Buttons/UITextButton.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Skills/SkillId.h"
@@ -153,9 +154,10 @@ inline bool CashEmotionPackOrder::operator()(const int& left, const int& right) 
   return result > 0;
 }
 
-// INLINED
-static inline void SortPackIds(CCashEmotionMgr* mgr, std::vector<int>& ids, bool ascending) {
-  std::sort(ids.begin(), ids.end(), CashEmotionPackOrder{mgr, ascending});
+// OFFSET: 0x0059D050
+// FUNCTION: fn_51498
+inline void CCashEmotionMgr::SortPackIds(std::vector<int>& ids, bool ascending) {
+  std::sort(ids.begin(), ids.end(), CashEmotionPackOrder{this, ascending});
 }
 
 // OFFSET: 0x00592820
@@ -334,8 +336,7 @@ void CCashEmotionMgr::ProcessChatCommand(const char* command) {
   {
     ++command;
     std::string key(command);
-    auto it = this->m_commands.find(key);
-    actionId = this->m_commands.end() != it ? it->second : nullptr;
+    actionId = this->FindCommand(key);
   }
 
   if (actionId == 0) {
@@ -352,8 +353,9 @@ int CCashEmotionMgr::GetActFilePath(const char* name, bool add) {
   return this->RegisterFileName(this->actIds, this->m_packNames, [this]() { return ++this->m_lastActId; }, name, add);
 }
 
-// INLINED
-static const char* FindFileName(CashEmotionFileNames& names, int id) {
+// OFFSET: 0x0059A560
+// FUNCTION: fn_51493
+const char* CCashEmotionMgr::FindFileName(CashEmotionFileNames& names, int id) {
   auto it = names.find(id);
   if (names.end() == it) {
     return nullptr;
@@ -365,7 +367,7 @@ static const char* FindFileName(CashEmotionFileNames& names, int id) {
 // OFFSET: 0x005998C0
 // FUNCTION: fn_02943
 const char* CCashEmotionMgr::GetPackName(int packId) {
-  return FindFileName(this->m_packNames, packId);
+  return this->FindFileName(this->m_packNames, packId);
 }
 
 // OFFSET: 0x00599930
@@ -394,7 +396,7 @@ std::vector<int> CCashEmotionMgr::FindBaseEmotions(const char* filter) {
       }
     }
 
-    SortPackIds(this, result, true);
+    this->SortPackIds(result, true);
     for (const int& emotionId : others) {
       result.push_back(emotionId);
     }
@@ -484,6 +486,24 @@ std::vector<int> CCashEmotionMgr::GetPackEmotions(int packId) {
   return result;
 }
 
+// OFFSET: 0x00599F50
+// FUNCTION: fn_51488
+CashEmotionCommand* CCashEmotionMgr::FindShortcut(const std::string& name) {
+  auto it = this->m_shortcuts.find(name);
+  return this->m_shortcuts.end() != it ? it->second : nullptr;
+}
+
+// OFFSET: 0x00599F90
+// FUNCTION: fn_51491
+std::pair<int, int>* CCashEmotionMgr::FindSearchEntry(const std::string& name) {
+  auto it = this->m_searchIndex.find(name);
+  if (it != this->m_searchIndex.end()) {
+    return &it->second;
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x0059A010
 // FUNCTION: fn_02950
 int CCashEmotionMgr::GetEarliestExpiry() {
@@ -549,6 +569,13 @@ Timestamp* CCashEmotionMgr::FindExpiry(int packId) {
   }
 
   return nullptr;
+}
+
+// OFFSET: 0x0059A180
+// FUNCTION: fn_51492
+CashEmotionCommand* CCashEmotionMgr::FindCommand(const std::string& name) {
+  auto it = this->m_commands.find(name);
+  return this->m_commands.end() != it ? it->second : nullptr;
 }
 
 // OFFSET: 0x0059A1C0
@@ -688,8 +715,8 @@ std::vector<int> CCashEmotionMgr::SortPacks(const std::vector<int>& packs, const
       }
     }
 
-    SortPackIds(this, matched, true);
-    SortPackIds(this, others, true);
+    this->SortPackIds(matched, true);
+    this->SortPackIds(others, true);
     for (const int& packId : others) {
       matched.push_back(packId);
     }
@@ -697,7 +724,7 @@ std::vector<int> CCashEmotionMgr::SortPacks(const std::vector<int>& packs, const
     return matched;
   } else {
     std::vector<int> result(packs);
-    SortPackIds(this, result, true);
+    this->SortPackIds(result, true);
     return result;
   }
 }
@@ -711,7 +738,18 @@ int CCashEmotionMgr::GetSprFilePath(const char* name, bool add) {
 // OFFSET: 0x0059AC40
 // FUNCTION: fn_02963
 const char* CCashEmotionMgr::GetSprFileName(int sprId) {
-  return FindFileName(this->m_sprNames, sprId);
+  return this->FindFileName(this->m_sprNames, sprId);
+}
+
+// OFFSET: 0x0059AC90
+// FUNCTION: fn_51494
+short CCashEmotionMgr::GetLocalBias() {
+  TIME_ZONE_INFORMATION info;
+  if (GetTimeZoneInformation(&info) == TIME_ZONE_ID_INVALID) {
+    return 0;
+  }
+
+  return static_cast<short>(-info.Bias);
 }
 
 // OFFSET: 0x0059ACE0
@@ -822,6 +860,12 @@ static void InsertShortcut(std::unordered_map<std::string, CashEmotionCommand*>&
   }
 }
 
+// OFFSET: 0x0059B7F0
+// FUNCTION: fn_51495
+void CCashEmotionMgr::AddEmotionId(std::string& name, int id) {
+  this->m_emotionIds.emplace(name, id);
+}
+
 // OFFSET: 0x0059B820
 // FUNCTION: fn_02969
 void CCashEmotionMgr::AddShortcut(const std::string& name, int packId, int emotionId) {
@@ -894,8 +938,7 @@ void CCashEmotionMgr::InsertEmotion(const int packId, const int emotionId, int a
 // FUNCTION: fn_02976
 bool CCashEmotionMgr::PlaySearchedEmotion(const std::string& name) {
   if (this->m_action) {
-    auto found = this->m_searchIndex.find(name);
-    const std::pair<int, int>* emotion = found != this->m_searchIndex.end() ? &found->second : nullptr;
+    const std::pair<int, int>* emotion = this->FindSearchEntry(name);
     if (emotion) {
       return this->m_action->Execute(emotion->first, emotion->second);
     }
@@ -1005,6 +1048,16 @@ bool CCashEmotionMgr::IsOwnedPack(int packId) {
 // FUNCTION: fn_48552
 bool CCashEmotionMgr::IsUnownedPack(int packId) {
   return this->m_unownedPacks.end() != std::find(this->m_unownedPacks.begin(), this->m_unownedPacks.end(), packId);
+}
+
+// OFFSET: 0x0059C580
+// FUNCTION: fn_51496
+bool CCashEmotionMgr::PlayEmotion(int packId, int emotionId) {
+  if (!this->m_action) {
+    return false;
+  }
+
+  return this->m_action->Execute(packId, emotionId);
 }
 
 // OFFSET: 0x0059C5A0
@@ -1148,14 +1201,7 @@ void CCashEmotionMgr::SetServerTime(int param) {
 // OFFSET: 0x0059CE00
 // FUNCTION: fn_02982
 void CCashEmotionMgr::SetServerTimeZone(short serverBias) {
-  TIME_ZONE_INFORMATION info;
-  short localBias;
-  if (GetTimeZoneInformation(&info) == TIME_ZONE_ID_INVALID) {
-    localBias = 0;
-  } else {
-    localBias = static_cast<short>(-info.Bias);
-  }
-  const int offset = (serverBias - localBias) * 60;
+  const int offset = (serverBias - this->GetLocalBias()) * 60;
   this->serverTimezoneOffset = offset;
   for (auto& entry : this->packs) {
     CashEmotionPack& pack = entry.second;
@@ -1168,6 +1214,12 @@ void CCashEmotionMgr::SetServerTimeZone(short serverBias) {
   }
 }
 
+// OFFSET: 0x0059CE90
+// FUNCTION: fn_51497
+void CCashEmotionMgr::ShowMessageBox(const std::string& caption, const std::string& text) {
+  MessageBoxA(nullptr, text.c_str(), caption.c_str(), MB_OK);
+}
+
 // OFFSET: 0x0059CEC0
 // FUNCTION: fn_02983
 void CCashEmotionMgr::ShowErrorMessage(const char* key, int value) {
@@ -1177,7 +1229,7 @@ void CCashEmotionMgr::ShowErrorMessage(const char* key, int value) {
   }
 
   const std::string text = fmt::format(format, value);
-  MessageBoxA(nullptr, text.c_str(), std::string("").c_str(), MB_OK);
+  this->ShowMessageBox("", text);
 }
 
 // OFFSET: 0x0059D040
@@ -1201,6 +1253,38 @@ void CCashEmotionMgr::AcquirePack(int packId, unsigned int expiry) {
     listWnd->RefreshSelection();
     listWnd->RestartExpirySchedule();
   }
+}
+
+// OFFSET: 0x0059D0E0
+// FUNCTION: fn_51499
+std::string CCashEmotionMgr::LocalTimeText(const __time32_t* time) {
+  std::tm date;
+  if (_localtime32_s(&date, time) != 0) {
+    return g_emptyString;
+  }
+
+  char text[64];
+  if (asctime_s(text, sizeof(text), &date) != 0) {
+    return g_emptyString;
+  }
+
+  return text;
+}
+
+// OFFSET: 0x0059D1D0
+// FUNCTION: fn_51500
+std::string CCashEmotionMgr::UtcTimeText(const __time32_t* time) {
+  std::tm date;
+  if (_gmtime32_s(&date, time) != 0) {
+    return g_emptyString;
+  }
+
+  char text[64];
+  if (asctime_s(text, sizeof(text), &date) != 0) {
+    return g_emptyString;
+  }
+
+  return text;
 }
 
 // OFFSET: 0x0059D2C0
@@ -1245,7 +1329,7 @@ int CCashEmotionMgr::ToServerTime(int localTime) const {
 int CCashEmotionMgr::InsertEmotionEnum(lua_State* state) {
   std::string name = FromUtf8(luaL_checkstring(state, 1), g_textCodePage);
   int id = luaL_checkinteger(state, 2);
-  g_cashEmotionMgr->m_emotionIds.emplace(name, id);
+  g_cashEmotionMgr->AddEmotionId(name, id);
   return 1;
 }
 
