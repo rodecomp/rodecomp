@@ -87,9 +87,9 @@ void UISwapEquipmentWnd::GetLayerOrder(int* order) {
     layers.insert(entry);
   }
 
-  int* output = &order[4];
-  for (std::map<int, int>::iterator layer = layers.begin(); layer != layers.end(); ++layer, ++output) {
-    *output = layer->second;
+  int index = 4;
+  for (std::map<int, int>::iterator layer = layers.begin(); layer != layers.end(); ++layer, ++index) {
+    order[index] = layer->second;
   }
 }
 
