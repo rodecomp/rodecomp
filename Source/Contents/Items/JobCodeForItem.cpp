@@ -113,6 +113,11 @@ void CJobCodeForItem::AddJobGroup(unsigned int group, Jobs... jobs) {
 template <>
 CJobCodeForItem* Singleton<CJobCodeForItem>::s_instance = nullptr;
 
+// OFFSET: 0x00662B70
+// FUNCTION: fn_51226
+CJobCodeForItem::~CJobCodeForItem() {
+}
+
 // OFFSET: 0x006CB0A0
 // FUNCTION: fn_06464
 void CJobCodeForItem::InitJobGroups() {

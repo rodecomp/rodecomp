@@ -17,6 +17,8 @@ public:
   /* 0004 */ std::map<unsigned int, std::set<JobId>> m_jobGroups;
   /* 000C */ std::map<unsigned long, std::set<JobId>> m_jobCodes;
 
+  ~CJobCodeForItem() override;
+
   template <typename... Groups>
   void AddJobCodeFromGroups(unsigned long code, Groups... groups);
   template <typename... Jobs>
