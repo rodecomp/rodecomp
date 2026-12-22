@@ -275,6 +275,7 @@ struct NavigationWindowInfo {
   /* 0010 */ unsigned char expanded;
 
   void Reset();
+  int IsValid() const;
   void Clamp();
 };
 

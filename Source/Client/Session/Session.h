@@ -1416,6 +1416,7 @@ public:
   ITEM_INFO* FindInventoryItemByItemId(int itemId, bool identifiedOnly);
   ITEM_INFO* FindInventoryItem(int id);
   ITEM_INFO* LookupInventoryItemByItemId(int itemId, bool identifiedOnly);
+  int ScrambleValue(int value, int key);
   ITEM_INFO* FindInventoryCategoryItem(int list, int itemId);
   int GetHpPercent() const;
   int GetSpPercent() const;
