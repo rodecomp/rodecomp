@@ -65,6 +65,23 @@ ULONG AES::Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR 
   return status < 0 ? static_cast<ULONG>(-1) : result;
 }
 
+// OFFSET: 0x0061AFB0
+// FUNCTION: fn_51958
+bool AES::DeriveKey(std::span<const UCHAR> password, std::span<const UCHAR> salt, std::span<UCHAR> derivedKey, ULONG iterations) {
+  BCRYPT_ALG_HANDLE algorithm = nullptr;
+  if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, BCRYPT_ALG_HANDLE_HMAC_FLAG) < 0) {
+    return false;
+  }
+  if (BCryptDeriveKeyPBKDF2(
+        algorithm, const_cast<PUCHAR>(password.data()), password.size(), const_cast<PUCHAR>(salt.data()), salt.size(), iterations, derivedKey.data(), derivedKey.size(), 0
+      ) < 0) {
+    BCryptCloseAlgorithmProvider(algorithm, 0);
+    return false;
+  }
+  BCryptCloseAlgorithmProvider(algorithm, 0);
+  return true;
+}
+
 // OFFSET: 0x0061B020
 // FUNCTION: fn_51619
 ULONG AES::Encrypt(std::span<const UCHAR> input, std::span<UCHAR> output) {
@@ -94,6 +111,35 @@ ULONG AES::Encrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR 
     m_key, input.empty() ? scratch : const_cast<PUCHAR>(input.data()), input.size(), nullptr, iv, ivSize, output.data(), output.size(), &result, encryptFlags
   );
   return status < 0 ? static_cast<ULONG>(-1) : result;
+}
+
+// OFFSET: 0x0061B0E0
+// FUNCTION: fn_51959
+bool RC4::Initialize(std::span<UCHAR> secret) {
+  if (m_key != nullptr) {
+    BCryptDestroyKey(m_key);
+    m_key = nullptr;
+  }
+  if (m_algorithm != nullptr) {
+    BCryptCloseAlgorithmProvider(m_algorithm, 0);
+    m_algorithm = nullptr;
+  }
+  if (secret.size() < 5 || secret.size() > 256) {
+    return false;
+  }
+  if (BCryptOpenAlgorithmProvider(&m_algorithm, BCRYPT_RC4_ALGORITHM, nullptr, 0) < 0) {
+    return false;
+  }
+  ULONG objectLength = 0;
+  ULONG result = 0;
+  if (BCryptGetProperty(m_algorithm, BCRYPT_OBJECT_LENGTH, reinterpret_cast<PUCHAR>(&objectLength), sizeof(objectLength), &result, 0) < 0) {
+    return false;
+  }
+  m_keyObject.resize(objectLength);
+  if (BCryptGenerateSymmetricKey(m_algorithm, &m_key, m_keyObject.data(), m_keyObject.size(), secret.data(), secret.size(), 0) < 0) {
+    return false;
+  }
+  return true;
 }
 
 // OFFSET: 0x0061B1A0
