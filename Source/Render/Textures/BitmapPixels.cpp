@@ -335,7 +335,7 @@ void CDCBitmap::CopyRegion(
 
       if (alpha) {
         const std::uint32_t target = this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width];
-        const std::int64_t targetAlpha = target >> 24;
+        const std::uint64_t targetAlpha = target >> 24;
         const std::int64_t targetChannels[3] = {GetBValue(target), GetGValue(target), GetRValue(target)};
         const std::int64_t sourceAlpha = input >> 24;
         const std::int64_t sourceChannels[3] = {GetBValue(input), GetGValue(input), GetRValue(input)};
@@ -345,9 +345,9 @@ void CDCBitmap::CopyRegion(
           channels[channel] = static_cast<int>(sourceChannels[channel] * sourceAlpha / 255 + targetChannels[channel] * (255 - sourceAlpha) / 255);
         }
 
-        const std::int64_t outputAlpha = std::max(sourceAlpha, targetAlpha);
+        const std::uint32_t outputAlpha = sourceAlpha < targetAlpha ? targetAlpha : sourceAlpha;
         this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] =
-          static_cast<std::uint32_t>(outputAlpha << 24) + (static_cast<BYTE>(channels[0]) << 16) + (static_cast<BYTE>(channels[1]) << 8) + static_cast<BYTE>(channels[2]);
+          (outputAlpha << 24) + ((channels[0] & 0xFF) << 16) + ((channels[1] & 0xFF) << 8) + (channels[2] & 0xFF);
       } else {
         this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] = input;
       }
