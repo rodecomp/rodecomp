@@ -58,6 +58,7 @@ public:
   bool DecodeItemLink(const std::vector<int>& values, ITEM_INFO& item);
   int HasItemLinkTag(const std::string& text);
   int HasNaviLinkTag(const std::string& text);
+  void ClearLinks();
   // INLINED
   void SetTooltip(const char* text) {
     if (text) {
