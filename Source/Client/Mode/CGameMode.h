@@ -907,6 +907,13 @@ public:
   void ReceiveWhisperBlockList(const unsigned char* data);
   void ReceiveMannerPointAck(const unsigned char* data);
   void ReceiveItemIdentifyAck(const unsigned char* data);
+  void ReceiveSellResult(const unsigned char* data);
+  void ReceiveExchangeItemRequest2(const unsigned char* data);
+  void ReceiveExchangeItemRequest(const unsigned char* data);
+  void ReceiveFriendRequest(const unsigned char* data);
+  void ReceiveRestartAck(const unsigned char* data);
+  void ReceiveCashShopOpen2(const unsigned char* data);
+  void ReceiveWhisperSettingResult(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
