@@ -110,12 +110,18 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,HotkeyIn
   }
 }
 
+// INLINED
+template <>
+template <>
+inline std::pair<int const, HotkeyInfo>::pair(std::tuple<int const&>& _Val1, std::tuple<>&, std::index_sequence<0>, std::index_sequence<>)
+  : first(std::get<0>(_Val1)), second(0, 0) {}
+
 template <>
 template <>
 // OFFSET: 0x0090DEA0
 // FUNCTION: fn_12455
-__declspec(noinline) std::pair<int const, HotkeyInfo>::pair(std::piecewise_construct_t, std::tuple<int const&> _Val1, std::tuple<> _Val2)
-  : first(std::get<0>(_Val1)), second(0, 0) {}
+std::pair<int const, HotkeyInfo>::pair(std::piecewise_construct_t, std::tuple<int const&> _Val1, std::tuple<> _Val2)
+  : pair(_Val1, _Val2, std::index_sequence_for<int const&>{}, std::index_sequence_for<>{}) {}
 
 template <>
 // OFFSET: 0x00914C40
