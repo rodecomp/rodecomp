@@ -11272,3 +11272,32 @@ void CrashTestInvalidParameter() {
   char buffer[8];
   sprintf_s(buffer, "%d, %f, %s", 1234, 56.78f, "abcd");
 }
+
+// VTABLE: vt_01843
+class CrashTestPureVirtualCallBase {
+public:
+  // INLINED
+  CrashTestPureVirtualCallBase() {
+    this->Invoke();
+  }
+
+  // INLINED
+  void Invoke() {
+    this->Run();
+  }
+
+  virtual void Run() = 0;
+};
+
+class CrashTestPureVirtualCallDerived : public CrashTestPureVirtualCallBase {
+public:
+  // INLINED
+  void Run() override {
+  }
+};
+
+// OFFSET: 0x00CF08B0
+// FUNCTION: fn_51509
+void CrashTestPureVirtualCall() {
+  CrashTestPureVirtualCallDerived object;
+}
