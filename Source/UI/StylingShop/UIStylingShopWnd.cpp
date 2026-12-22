@@ -2594,3 +2594,11 @@ void UICostumeChangeWnd::OnCreate(int, int) {
   next->Enable(1);
   this->AddChild(next);
 }
+
+// OFFSET: 0x00823840
+// FUNCTION: fn_51306
+UIAccessoryCusWnd::~UIAccessoryCusWnd() = default;
+
+// OFFSET: 0x00823B40
+// FUNCTION: fn_51308
+UISlotOfMyStyleWnd::~UISlotOfMyStyleWnd() = default;
