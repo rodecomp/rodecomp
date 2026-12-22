@@ -4,6 +4,7 @@
 #include "Utility/Lexicon/LexiconSerializer.h"
 #include "File/File.h"
 
+#include <cstdio>
 #include <cstring>
 
 // GLOBAL: gl_30412
@@ -593,4 +594,31 @@ bool LexiconSerializer::Load(const char* path) {
   }
 
   return result;
+}
+
+// OFFSET: 0x00AC5160
+// FUNCTION: fn_52140
+bool LexiconSerializer::Save(const char* path) {
+  this->header.marker = 0xFF;
+  this->header.majorVersion = 2;
+  this->header.minorVersion = 2;
+  this->header.wordCount = this->wordCount;
+  this->header.nodeCount = this->nodeCount;
+  this->header.total = this->nodeCount + this->wordCount * 2;
+  this->header.size = this->serializedSize;
+  this->header.loaded = true;
+
+  FILE* file = std::fopen(path, "a+b");
+  if (file == nullptr) {
+    return false;
+  }
+
+  if (std::fwrite(&this->header, 1, sizeof(this->header), file) != sizeof(this->header) ||
+      std::fwrite(this->buffer, 1, this->serializedSize, file) != this->serializedSize) {
+    std::fclose(file);
+    return false;
+  }
+
+  std::fclose(file);
+  return true;
 }
