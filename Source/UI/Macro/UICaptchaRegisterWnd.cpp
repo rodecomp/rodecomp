@@ -191,7 +191,6 @@ int UICaptchaRegisterWnd::SendMsg(
     this->m_captchaBitmap->SetBitmap(fullPath.c_str());
     this->m_captchaBitmap->Invalidate();
     this->Invalidate();
-    break;
   }
 
   return this->UIFrameWnd::SendMsg(sender, message, a1, a2, a3, a4);
