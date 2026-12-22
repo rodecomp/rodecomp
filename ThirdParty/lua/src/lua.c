@@ -25,6 +25,8 @@ static const char *progname = LUA_PROGNAME;
 
 
 
+// OFFSET: 0x0053A440
+// FUNCTION: fn_01649
 static void lstop (lua_State *L, lua_Debug *ar) {
   (void)ar;  /* unused arg. */
   lua_sethook(L, NULL, 0, 0);
@@ -32,6 +34,8 @@ static void lstop (lua_State *L, lua_Debug *ar) {
 }
 
 
+// OFFSET: 0x0053A410
+// FUNCTION: fn_01648
 static void laction (int i) {
   signal(i, SIG_DFL); /* if another SIGINT happens before lstop,
                               terminate process (default action) */
@@ -62,6 +66,8 @@ static void l_message (const char *pname, const char *msg) {
 }
 
 
+// OFFSET: 0x0053AA70
+// FUNCTION: fn_01653
 static int report (lua_State *L, int status) {
   if (status && !lua_isnil(L, -1)) {
     const char *msg = lua_tostring(L, -1);
@@ -73,6 +79,8 @@ static int report (lua_State *L, int status) {
 }
 
 
+// OFFSET: 0x0053AB10
+// FUNCTION: fn_01654
 static int traceback (lua_State *L) {
   if (!lua_isstring(L, 1))  /* 'message' not a string? */
     return 1;  /* keep it intact */
@@ -108,6 +116,8 @@ static int docall (lua_State *L, int narg, int clear) {
 }
 
 
+// OFFSET: 0x0053A910
+// FUNCTION: fn_01651
 static void print_version (void) {
   l_message(NULL, LUA_RELEASE "  " LUA_COPYRIGHT);
 }
@@ -131,12 +141,16 @@ static int getargs (lua_State *L, char **argv, int n) {
 }
 
 
+// OFFSET: 0x00539E80
+// FUNCTION: fn_01644
 static int dofile (lua_State *L, const char *name) {
   int status = luaL_loadfile(L, name) || docall(L, 0, 1);
   return report(L, status);
 }
 
 
+// OFFSET: 0x00539F20
+// FUNCTION: fn_01645
 static int dostring (lua_State *L, const char *s, const char *name) {
   int status = luaL_loadbuffer(L, s, strlen(s), name) || docall(L, 0, 1);
   return report(L, status);
@@ -174,6 +188,8 @@ static int incomplete (lua_State *L, int status) {
 }
 
 
+// OFFSET: 0x0053A940
+// FUNCTION: fn_01652
 static int pushline (lua_State *L, int firstline) {
   char buffer[LUA_MAXINPUT];
   char *b = buffer;
@@ -213,6 +229,8 @@ static int loadline (lua_State *L) {
 }
 
 
+// OFFSET: 0x00539FE0
+// FUNCTION: fn_01646
 static void dotty (lua_State *L) {
   int status;
   const char *oldprogname = progname;
@@ -236,6 +254,8 @@ static void dotty (lua_State *L) {
 }
 
 
+// OFFSET: 0x0053A230
+// FUNCTION: fn_01647
 static int handle_script (lua_State *L, char **argv, int n) {
   int status;
   const char *fname;
@@ -337,6 +357,8 @@ struct Smain {
 };
 
 
+// OFFSET: 0x0053A520
+// FUNCTION: fn_01650
 static int pmain (lua_State *L) {
   struct Smain *s = (struct Smain *)lua_touserdata(L, 1);
   char **argv = s->argv;

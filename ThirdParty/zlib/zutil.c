@@ -24,11 +24,15 @@ z_const char * const z_errmsg[10] = {
 };
 
 
+// OFFSET: 0x00E6C270
+// FUNCTION: fn_24994
 const char * ZEXPORT zlibVersion()
 {
     return ZLIB_VERSION;
 }
 
+// OFFSET: 0x00E6C260
+// FUNCTION: fn_24993
 uLong ZEXPORT zlibCompileFlags()
 {
     uLong flags;

@@ -496,7 +496,7 @@ void IgnoreNull() {
 
 // OFFSET: 0x00E5D110
 // FUNCTION: fn_24379
-void RegisterLowercaseName(const char* name) {
+extern "C" void RegisterLowercaseName(const char* name) {
   if (!name) {
     return;
   }

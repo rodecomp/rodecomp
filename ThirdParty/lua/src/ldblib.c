@@ -50,7 +50,10 @@ static int db_setmetatable (lua_State *L) {
 }
 
 
+// OFFSET: 0x005295F0
+// FUNCTION: fn_01326
 static int db_getfenv (lua_State *L) {
+  luaL_checkany(L, 1);
   lua_getfenv(L, 1);
   return 1;
 }
@@ -105,6 +108,8 @@ static void treatstackoption (lua_State *L, lua_State *L1, const char *fname) {
 }
 
 
+// OFFSET: 0x00529660
+// FUNCTION: fn_01328
 static int db_getinfo (lua_State *L) {
   lua_Debug ar;
   int arg;

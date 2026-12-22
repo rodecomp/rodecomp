@@ -659,6 +659,8 @@ static void addinfo (lua_State *L, const char *msg) {
 }
 
 
+// OFFSET: 0x0052A990
+// FUNCTION: fn_01351
 void luaG_errormsg (lua_State *L) {
   if (L->errfunc != 0) {  /* is there an error handling function? */
     StkId errfunc = restorestack(L, L->errfunc);

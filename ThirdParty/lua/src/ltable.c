@@ -163,6 +163,8 @@ static int findindex (lua_State *L, Table *t, StkId key) {
 }
 
 
+// OFFSET: 0x005389F0
+// FUNCTION: fn_01618
 int luaH_next (lua_State *L, Table *t, StkId key) {
   int i = findindex(L, t, key);  /* find original element */
   for (i++; i < t->sizearray; i++) {  /* try first array part */
@@ -342,6 +344,8 @@ void luaH_resizearray (lua_State *L, Table *t, int nasize) {
 }
 
 
+// OFFSET: 0x00538F00
+// FUNCTION: fn_01625
 static void rehash (lua_State *L, Table *t, const TValue *ek) {
   int nasize, na;
   int nums[MAXBITS+1];  /* nums[i] = number of keys between 2^(i-1) and 2^i */
@@ -488,6 +492,8 @@ const TValue *luaH_getstr (Table *t, TString *key) {
 /*
 ** main search function
 */
+// OFFSET: 0x00538720
+// FUNCTION: fn_01613
 const TValue *luaH_get (Table *t, const TValue *key) {
   switch (ttype(key)) {
     case LUA_TNIL: return luaO_nilobject;
@@ -513,6 +519,8 @@ const TValue *luaH_get (Table *t, const TValue *key) {
 }
 
 
+// OFFSET: 0x00538BB0
+// FUNCTION: fn_01620
 TValue *luaH_set (lua_State *L, Table *t, const TValue *key) {
   const TValue *p = luaH_get(t, key);
   t->flags = 0;

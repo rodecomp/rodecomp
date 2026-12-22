@@ -602,16 +602,14 @@ static int jumponcond (FuncState *fs, expdesc *e, int cond) {
 }
 
 
+// OFFSET: 0x005276A0
+// FUNCTION: fn_01301
 void luaK_goiftrue (FuncState *fs, expdesc *e) {
   int pc;  /* pc of last jump */
   luaK_dischargevars(fs, e);
   switch (e->k) {
     case VK: case VKNUM: case VTRUE: {
       pc = NO_JUMP;  /* always true; do nothing */
-      break;
-    }
-    case VFALSE: {
-      pc = luaK_jump(fs);  /* always jump */
       break;
     }
     case VJMP: {
@@ -636,10 +634,6 @@ static void luaK_goiffalse (FuncState *fs, expdesc *e) {
   switch (e->k) {
     case VNIL: case VFALSE: {
       pc = NO_JUMP;  /* always false; do nothing */
-      break;
-    }
-    case VTRUE: {
-      pc = luaK_jump(fs);  /* always jump */
       break;
     }
     case VJMP: {
@@ -790,6 +784,8 @@ void luaK_prefix (FuncState *fs, UnOpr op, expdesc *e) {
 }
 
 
+// OFFSET: 0x00527760
+// FUNCTION: fn_01303
 void luaK_infix (FuncState *fs, BinOpr op, expdesc *v) {
   switch (op) {
     case OPR_AND: {

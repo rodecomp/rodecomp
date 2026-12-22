@@ -258,6 +258,8 @@ static const luaL_Reg syslib[] = {
 
 
 
+// OFFSET: 0x00533180
+// FUNCTION: fn_01536
 LUALIB_API int luaopen_os (lua_State *L) {
   luaL_register(L, LUA_OSLIBNAME, syslib);
   return 1;

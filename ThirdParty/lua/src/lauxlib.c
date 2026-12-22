@@ -615,6 +615,11 @@ static int errfile (lua_State *L, const char *what, int fnameindex) {
 }
 
 
+extern void RegisterLowercaseName (const char *name);
+
+
+// OFFSET: 0x00524B00
+// FUNCTION: fn_01227
 LUALIB_API int luaL_loadfile (lua_State *L, const char *filename) {
   LoadF lf;
   int status, readstatus;
@@ -630,6 +635,7 @@ LUALIB_API int luaL_loadfile (lua_State *L, const char *filename) {
     lf.f = fopen(filename, "r");
     if (lf.f == NULL) return errfile(L, "open", fnameindex);
   }
+  RegisterLowercaseName(filename);
   c = getc(lf.f);
   if (c == '#') {  /* Unix exec. file? */
     lf.extraline = 1;

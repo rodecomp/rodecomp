@@ -117,17 +117,23 @@ void luaX_lexerror (LexState *ls, const char *msg, int token) {
 }
 
 
+// OFFSET: 0x00530200
+// FUNCTION: fn_01461
 void luaX_syntaxerror (LexState *ls, const char *msg) {
   luaX_lexerror(ls, msg, ls->t.token);
 }
 
 
+// OFFSET: 0x005300D0
+// FUNCTION: fn_01458
 TString *luaX_newstring (LexState *ls, const char *str, size_t l) {
   lua_State *L = ls->L;
   TString *ts = luaS_newlstr(L, str, l);
   TValue *o = luaH_setstr(L, ls->fs->h, ts);  /* entry for `str' */
-  if (ttisnil(o))
+  if (ttisnil(o)) {
     setbvalue(o, 1);  /* make sure `str' will not be collected */
+    luaC_checkGC(L);
+  }
   return ts;
 }
 
@@ -236,6 +242,8 @@ static int skip_sep (LexState *ls) {
 }
 
 
+// OFFSET: 0x00530270
+// FUNCTION: fn_01463
 static void read_long_string (LexState *ls, SemInfo *seminfo, int sep) {
   int cont = 0;
   (void)(cont);  /* avoid warnings when `cont' is not used */
@@ -291,6 +299,8 @@ static void read_long_string (LexState *ls, SemInfo *seminfo, int sep) {
 }
 
 
+// OFFSET: 0x00530660
+// FUNCTION: fn_01465
 static void read_string (LexState *ls, int del, SemInfo *seminfo) {
   save_and_next(ls);
   while (ls->current != del) {

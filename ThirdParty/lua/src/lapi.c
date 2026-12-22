@@ -366,6 +366,8 @@ LUA_API lua_Number lua_tonumber (lua_State *L, int idx) {
 }
 
 
+// OFFSET: 0x00523D40
+// FUNCTION: fn_01194
 LUA_API lua_Integer lua_tointeger (lua_State *L, int idx) {
   TValue n;
   const TValue *o = index2adr(L, idx);

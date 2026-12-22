@@ -54,6 +54,8 @@ static int math_cosh (lua_State *L) {
   return 1;
 }
 
+// OFFSET: 0x00530D60
+// FUNCTION: fn_01473
 static int math_tan (lua_State *L) {
   lua_pushnumber(L, tan(luaL_checknumber(L, 1)));
   return 1;
@@ -69,6 +71,8 @@ static int math_asin (lua_State *L) {
   return 1;
 }
 
+// OFFSET: 0x00530E20
+// FUNCTION: fn_01476
 static int math_acos (lua_State *L) {
   lua_pushnumber(L, acos(luaL_checknumber(L, 1)));
   return 1;
@@ -93,6 +97,8 @@ static int math_ceil (lua_State *L) {
   return 1;
 }
 
+// OFFSET: 0x00530F30
+// FUNCTION: fn_01480
 static int math_floor (lua_State *L) {
   lua_pushnumber(L, floor(luaL_checknumber(L, 1)));
   return 1;

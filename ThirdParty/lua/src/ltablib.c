@@ -83,6 +83,8 @@ static int getn (lua_State *L) {
 }
 
 
+// OFFSET: 0x00539620
+// FUNCTION: fn_01633
 static int setn (lua_State *L) {
   luaL_checktype(L, 1, LUA_TTABLE);
 #ifndef luaL_setn
@@ -300,6 +302,8 @@ static const luaL_Reg tab_funcs[] = {
 };
 
 
+// OFFSET: 0x00539D10
+// FUNCTION: fn_01639
 LUALIB_API int luaopen_table (lua_State *L) {
   luaL_register(L, LUA_TABLIBNAME, tab_funcs);
   return 1;

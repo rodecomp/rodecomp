@@ -114,10 +114,10 @@ namespace Concurrency {
 }
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(TimerLock) == 0x1C);
-static_assert(sizeof(LogWriter) == 0x1448);
-static_assert(sizeof(Concurrency::details::Resource) == 0x44);
-static_assert(sizeof(Concurrency::details::ResourceManager) == 0x10);
+static_assert(sizeof(TimerLock) == 0x1C, "");
+static_assert(sizeof(LogWriter) == 0x1448, "");
+static_assert(sizeof(Concurrency::details::Resource) == 0x44, "");
+static_assert(sizeof(Concurrency::details::ResourceManager) == 0x10, "");
 #endif
 
 extern LogContext* g_logContext;

@@ -191,6 +191,8 @@ static int io_open (lua_State *L) {
 ** this function has a separated environment, which defines the
 ** correct __close for 'popen' files
 */
+// OFFSET: 0x0052E730
+// FUNCTION: fn_01424
 static int io_popen (lua_State *L) {
   const char *filename = luaL_checkstring(L, 1);
   const char *mode = luaL_optstring(L, 2, "r");
@@ -242,11 +244,15 @@ static int g_iofile (lua_State *L, int f, const char *mode) {
 }
 
 
+// OFFSET: 0x0052E890
+// FUNCTION: fn_01426
 static int io_input (lua_State *L) {
   return g_iofile(L, IO_INPUT, "r");
 }
 
 
+// OFFSET: 0x0052E8B0
+// FUNCTION: fn_01427
 static int io_output (lua_State *L) {
   return g_iofile(L, IO_OUTPUT, "w");
 }
@@ -476,6 +482,8 @@ static int io_write (lua_State *L) {
 }
 
 
+// OFFSET: 0x0052EB30
+// FUNCTION: fn_01433
 static int f_write (lua_State *L) {
   return g_write(L, tofile(L), 2);
 }

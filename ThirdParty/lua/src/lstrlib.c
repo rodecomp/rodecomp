@@ -86,6 +86,8 @@ static int str_lower (lua_State *L) {
 }
 
 
+// OFFSET: 0x00536A00
+// FUNCTION: fn_01587
 static int str_upper (lua_State *L) {
   size_t l;
   size_t i;
@@ -571,6 +573,8 @@ static int str_find_aux (lua_State *L, int find) {
 }
 
 
+// OFFSET: 0x00536D70
+// FUNCTION: fn_01592
 static int str_find (lua_State *L) {
   return str_find_aux(L, 1);
 }
@@ -623,6 +627,8 @@ static int gmatch (lua_State *L) {
 }
 
 
+// OFFSET: 0x00536E00
+// FUNCTION: fn_01595
 static int gfind_nodef (lua_State *L) {
   return luaL_error(L, LUA_QL("string.gfind") " was renamed to "
                        LUA_QL("string.gmatch"));
@@ -799,7 +805,10 @@ static void addintlen (char *form) {
 }
 
 
+// OFFSET: 0x00536FF0
+// FUNCTION: fn_01597
 static int str_format (lua_State *L) {
+  int top = lua_gettop(L);
   int arg = 1;
   size_t sfl;
   const char *strfrmt = luaL_checklstring(L, arg, &sfl);
@@ -814,7 +823,8 @@ static int str_format (lua_State *L) {
     else { /* format item */
       char form[MAX_FORMAT];  /* to store the format (`%...') */
       char buff[MAX_ITEM];  /* to store the formatted item */
-      arg++;
+      if (++arg > top)
+        luaL_argerror(L, arg, "no value");
       strfrmt = scanformat(L, strfrmt, form);
       switch (*strfrmt++) {
         case 'c': {
