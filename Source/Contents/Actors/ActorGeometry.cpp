@@ -155,21 +155,21 @@ bool CRenderObject::PrepareSprite(
 
   if (this->render.flatDepth != 0) {
     *bottomDepth = (static_cast<float>(unused) * g_cameraScaleY + 0.1f - g_cameraScaleY * 20.0f) +
-                   static_cast<float>(static_cast<int>(this->render.depthLayer)) * g_cameraScaleY;
+                   static_cast<float>(this->render.depthLayer) * g_cameraScaleY;
     *topDepth = (static_cast<float>(unused) * g_cameraScaleY + 0.1f - g_cameraScaleY * 20.0f) +
-                static_cast<float>(static_cast<int>(this->render.depthLayer)) * g_cameraScaleY;
+                static_cast<float>(this->render.depthLayer) * g_cameraScaleY;
   } else {
     const float height = bottom - y;
     const float rise = top - y;
     if (this->render.isLieOnGround) {
-      *bottomDepth = 1.0f / (position[2] - height * g_cotangent) + static_cast<float>(static_cast<int>(this->render.depthLayer) + 3 + layer) * g_cameraScaleY + depthBias;
-      *topDepth = 1.0f / (position[2] - rise * g_cotangent) + static_cast<float>(static_cast<int>(this->render.depthLayer) + 3 + layer) * g_cameraScaleY + depthBias;
+      *bottomDepth = 1.0f / (position[2] - height * g_cotangent) + static_cast<float>(this->render.depthLayer + 3 + layer) * g_cameraScaleY + depthBias;
+      *topDepth = 1.0f / (position[2] - rise * g_cotangent) + static_cast<float>(this->render.depthLayer + 3 + layer) * g_cameraScaleY + depthBias;
     } else if (behind) {
-      *bottomDepth = 1.0f / (height * 0.06f + position[2]) + static_cast<float>(static_cast<int>(this->render.depthLayer) + 3 + layer) * g_cameraScaleY + depthBias;
-      *topDepth = 1.0f / (rise * 0.06f + position[2]) + static_cast<float>(static_cast<int>(this->render.depthLayer) + 3 + layer) * g_cameraScaleY + depthBias;
+      *bottomDepth = 1.0f / (height * 0.06f + position[2]) + static_cast<float>(this->render.depthLayer + 3 + layer) * g_cameraScaleY + depthBias;
+      *topDepth = 1.0f / (rise * 0.06f + position[2]) + static_cast<float>(this->render.depthLayer + 3 + layer) * g_cameraScaleY + depthBias;
     } else {
-      *bottomDepth = 1.0f / (height * g_tangent + position[2]) + static_cast<float>(static_cast<int>(this->render.depthLayer) + 3 + layer) * g_cameraScaleY + depthBias;
-      *topDepth = 1.0f / (rise * g_tangent + position[2]) + static_cast<float>(static_cast<int>(this->render.depthLayer) + 3 + layer) * g_cameraScaleY + depthBias;
+      *bottomDepth = 1.0f / (height * g_tangent + position[2]) + static_cast<float>(this->render.depthLayer + 3 + layer) * g_cameraScaleY + depthBias;
+      *topDepth = 1.0f / (rise * g_tangent + position[2]) + static_cast<float>(this->render.depthLayer + 3 + layer) * g_cameraScaleY + depthBias;
     }
   }
 

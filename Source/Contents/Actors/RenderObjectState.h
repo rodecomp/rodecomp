@@ -51,9 +51,9 @@ struct RenderObjectState {
   /* 006C */ std::uint32_t motionType;
   /* 0070 */ int state;
   /* 0074 */ std::uint32_t previousState;
-  /* 0078 */ std::uint32_t spriteOffsetX;
+  /* 0078 */ int spriteOffsetX;
   /* 007C */ std::uint32_t spriteAngle;
-  /* 0080 */ std::uint32_t depthLayer;
+  /* 0080 */ int depthLayer;
   /* 0084 */ std::uint32_t overrideColor;
   /* 0088 */ std::uint32_t started;
   /* 008C */ std::uint32_t motionStartTime;
