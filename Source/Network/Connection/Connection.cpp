@@ -28,6 +28,12 @@ int CRagConnection::GetPacketSize(int id) {
   return std::max(g_packetLengths.Lookup(id).length, 2);
 }
 
+// OFFSET: 0x00C7C9E0
+// FUNCTION: fn_52279
+bool CRagConnection::IsFixedLengthPacket(int id) {
+  return g_packetLengths.Lookup(id).kind == 1;
+}
+
 // OFFSET: 0x00C7C110
 // FUNCTION: fn_20382
 CConnection::CConnection() : m_socket(INVALID_SOCKET), m_deferred(0), m_sendDeadline(0) {
