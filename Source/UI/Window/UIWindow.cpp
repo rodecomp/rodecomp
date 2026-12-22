@@ -682,27 +682,18 @@ bool UIWindow::Update(int redraw) {
     }
 
     if (this->m_clip != 0) {
-      int x = this->geometry.x;
-      int width = this->geometry.width;
-      width += x < 0 ? x : 0;
-      int sourceX = x < 0 ? -x : 0;
-      x = x < 0 ? 0 : x;
-
-      width = width < this->parent->geometry.width - x ? width : this->parent->geometry.width - x;
-
-      int y = this->geometry.y;
-      int height = this->geometry.height;
-      int sourceY;
-      if (y < 0) {
-        height += y;
-        sourceY = -y;
-        y = 0;
-      } else {
-        sourceY = 0;
+      const int x = this->geometry.x < 0 ? 0 : this->geometry.x;
+      const int sourceX = this->geometry.x < 0 ? -this->geometry.x : 0;
+      int width = this->geometry.x < 0 ? this->geometry.width + this->geometry.x : this->geometry.width;
+      if (this->parent->geometry.width < x + width) {
+        width = this->parent->geometry.width - x;
       }
 
-      if (this->parent->geometry.height < (y + height)) {
-        height = (this->parent->geometry.height - y);
+      const int y = this->geometry.y < 0 ? 0 : this->geometry.y;
+      const int sourceY = this->geometry.y < 0 ? -this->geometry.y : 0;
+      int height = this->geometry.y < 0 ? this->geometry.height + this->geometry.y : this->geometry.height;
+      if (this->parent->geometry.height < y + height) {
+        height = this->parent->geometry.height - y;
       }
 
       if (width > 0 && height > 0) {
