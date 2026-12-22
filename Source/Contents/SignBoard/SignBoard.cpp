@@ -30,6 +30,33 @@ CSignBoardMgr* s_signBoardMgr = nullptr;
 // FUNCTION: fn_46542
 CSignBoardMgr::CSignBoardMgr() : initialized(true) {}
 
+// OFFSET: 0x0081FBD0
+// FUNCTION: fn_52002
+void CSignBoardMgr::ApplyDefaults(const SignBoardInfo& defaults, SignBoardInfo& info) {
+  switch (info.type) {
+  case SIGNBOARD_ICON:
+    info.type = SIGNBOARD_ICON;
+    break;
+  case SIGNBOARD_TEXT:
+    info.type = SIGNBOARD_TEXT;
+    if (info.text == nullptr) {
+      info.text = defaults.text;
+    }
+    if (info.color == nullptr) {
+      info.color = defaults.color;
+    }
+    break;
+  case SIGNBOARD_BITMAP:
+  default:
+    info.type = SIGNBOARD_BITMAP;
+    break;
+  }
+
+  if (info.image == nullptr) {
+    info.image = defaults.image;
+  }
+}
+
 // OFFSET: 0x0081FC30
 // FUNCTION: fn_10244
 bool CreateSignBoardMgr() {
@@ -45,6 +72,12 @@ bool CreateSignBoardMgr() {
     }
   }
   return false;
+}
+
+// OFFSET: 0x0081FCF0
+// FUNCTION: fn_52004
+void CSignBoardMgr::ShrinkEntries() {
+  std::vector<SignBoardInfo>(this->m_entries).swap(this->m_entries);
 }
 
 // OFFSET: 0x0081FE30
@@ -155,28 +188,7 @@ void CSignBoardMgr::LoadList() {
       "GetSignBoardListTable", "d>sddddsss", index, &info.map, &info.column, &info.row, &info.offset, &info.type, &info.image, &info.text,
       &info.color
     );
-    switch (info.type) {
-    case SIGNBOARD_ICON:
-      info.type = SIGNBOARD_ICON;
-      break;
-    case SIGNBOARD_TEXT:
-      info.type = SIGNBOARD_TEXT;
-      if (info.text == nullptr) {
-        info.text = defaults.text;
-      }
-      if (info.color == nullptr) {
-        info.color = defaults.color;
-      }
-      break;
-    case SIGNBOARD_BITMAP:
-    default:
-      info.type = SIGNBOARD_BITMAP;
-      break;
-    }
-
-    if (info.image == nullptr) {
-      info.image = defaults.image;
-    }
+    this->ApplyDefaults(defaults, info);
     info.offset -= 3;
     this->m_entries.push_back(info);
   }

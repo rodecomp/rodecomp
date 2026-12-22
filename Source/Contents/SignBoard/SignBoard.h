@@ -84,10 +84,12 @@ struct SignBoardInfo {
 class CSignBoardMgr {
 public:
   CSignBoardMgr();
-  ~CSignBoardMgr() { std::vector<SignBoardInfo>(this->m_entries).swap(this->m_entries); }
+  ~CSignBoardMgr() { this->ShrinkEntries(); }
 
   void Initialize();
   void LoadList();
+  void ApplyDefaults(const SignBoardInfo& defaults, SignBoardInfo& info);
+  void ShrinkEntries();
 
   /* 0000 */ bool initialized;
   /* 0004 */ std::vector<SignBoardInfo> m_entries;
