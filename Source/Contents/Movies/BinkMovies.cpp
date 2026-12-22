@@ -38,7 +38,8 @@ std::string NamedBinkMovie::Name() const {
   return this->name;
 }
 
-// INLINED
+// OFFSET: 0x007B03C0
+// FUNCTION: fn_51873
 __forceinline bool NamedBinkMovie::Open(std::string fileName, int loop) {
   if (fileName.empty()) {
     return false;

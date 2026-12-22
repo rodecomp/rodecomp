@@ -455,6 +455,7 @@ void LexiconSerializer::Serialize() {
   }
 }
 
+
 // OFFSET: 0x00AC4D40
 // FUNCTION: fn_17633
 std::uint32_t LexiconSerializer::Serialize(LexiconNode* node, std::uint32_t offset, bool terminal) {
