@@ -35,6 +35,7 @@ public:
   void ProcessMotionWithDist() override;
   int GetAttackMotion() override;
   void Unused6860(int value);
+  void LaunchDragonSmoke(int mesh, const struct GrannyPNT332Vertex* source, int argument3, int argument4, int argument5);
   void Unused7950(int value);
   void SetSprAct(int job, int value, int unused) override;
   void Render(int argument) override;

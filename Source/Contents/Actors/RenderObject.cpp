@@ -648,6 +648,21 @@ void CGameActor::SetGroupMemberVisible(int value) {
   this->isGroupMemberVisible = value;
 }
 
+// OFFSET: 0x00CC26F0
+// FUNCTION: fn_50918
+void CGameActor::GetGroundLighting(float& red, float& green, float& blue) {
+  if (g_serviceOptions.Get(TT_LIGHTMAP_ON_OFF)) {
+    CGameMode* mode = g_modeMgr.GetGameMode();
+    GroundGeometry* ground = mode->scene->ground;
+    if (ground->IsNewVer()) {
+      int column;
+      int row;
+      mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
+      ground->Lighting(column, row, red, green, blue);
+    }
+  }
+}
+
 // OFFSET: 0x00CC2780
 // FUNCTION: fn_21140
 void CRenderObject::SetAnimationSpeed(float speed) {
@@ -4110,6 +4125,14 @@ void C3dGrannyGameActor::Render(int argument) {
   }
 }
 
+// OFFSET: 0x00CC6870
+// FUNCTION: fn_50917
+void C3dGrannyGameActor::LaunchDragonSmoke(int mesh, const GrannyPNT332Vertex* source, int, int, int) {
+  if (this->job == JT_ZOMBIE_DRAGON && mesh == 28) {
+    this->LaunchEffect(EF_DRAGONSMOKE, vector3d{source[64].position[0], source[64].position[1], source[64].position[2]}, -this->angle);
+  }
+}
+
 // OFFSET: 0x00CC7180
 // FUNCTION: fn_21186
 void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) {
@@ -4184,9 +4207,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
     matrix world;
     world.Compose(local, view);
 
-    if (this->job == JT_ZOMBIE_DRAGON && mesh == 28) {
-      this->LaunchEffect(EF_DRAGONSMOKE, vector3d{source[64].position[0], source[64].position[1], source[64].position[2]}, -this->angle);
-    }
+    this->LaunchDragonSmoke(mesh, source, 0, 0, 0);
 
     RenderCommand* command;
     const std::uint16_t* index = indices;
@@ -4310,9 +4331,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
       continue;
     }
 
-    if (this->job == JT_ZOMBIE_DRAGON && mesh == 28) {
-      this->LaunchEffect(EF_DRAGONSMOKE, vector3d{source[64].position[0], source[64].position[1], source[64].position[2]}, -this->angle);
-    }
+    this->LaunchDragonSmoke(mesh, source, 0, 0, 0);
 
     const std::uint16_t* meshIndices = indices;
     int vertexCount = 0;

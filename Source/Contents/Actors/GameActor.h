@@ -306,6 +306,7 @@ public:
   void ClearStatusEffectInstance(CGameObject* value);
   void SpawnDamageDigits(int unused, int damage, std::uint32_t color, int type);
   __declspec(noinline) int WeaponActionBase(int weaponType);
+  void GetGroundLighting(float& red, float& green, float& blue);
   int GetShapeShift();
   int MountHeightOffset();
   void ResetState();
