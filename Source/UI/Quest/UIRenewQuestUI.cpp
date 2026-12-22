@@ -1276,26 +1276,6 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->Select(allButton);
 }
 
-// OFFSET: 0x00A5BF80
-// FUNCTION: fn_49496
-template <>
-RenewQuestUI::CUIQuestItem* CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::CreateItem() {
-  RenewQuestUI::CUIQuestItem* item = new RenewQuestUI::CUIQuestItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (RenewQuestUI::CUIQuestItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A63930
 // FUNCTION: fn_16439
 template <>

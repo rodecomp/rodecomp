@@ -51,26 +51,6 @@ EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::CUIItemEquipmentProperti
 // FUNCTION: fn_15154
 EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::~CUIItemEquipmentPropertiesLine() = default;
 
-// OFFSET: 0x00A08BF0
-// FUNCTION: fn_49489
-template <>
-EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::CreateItem() {
-  EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* item = new EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A0CF00
 // FUNCTION: fn_15039
 template <>

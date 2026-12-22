@@ -514,26 +514,6 @@ void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::Resize(int width, in
   this->rebind = 1;
 }
 
-// OFFSET: 0x00A1B820
-// FUNCTION: fn_49490
-template <>
-GameSettingsUI::CUIComboItem* CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::CreateItem() {
-  GameSettingsUI::CUIComboItem* item = new GameSettingsUI::CUIComboItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (GameSettingsUI::CUIComboItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A348B0
 // FUNCTION: fn_15421
 template <>
@@ -560,26 +540,6 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::AddNewItem() {
 
   this->scrollBar->SetTotal(this->geometry.height);
   this->scrollBar->SetVisible(this->geometry.height);
-}
-
-// OFFSET: 0x00A1B990
-// FUNCTION: fn_49491
-template <>
-GameSettingsUI::CUIComboItem* CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::CreateItem() {
-  GameSettingsUI::CUIComboItem* item = new GameSettingsUI::CUIComboItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (GameSettingsUI::CUIComboItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
 }
 
 // OFFSET: 0x00A34AE0
@@ -610,26 +570,6 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::AddNewItem() {
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A1BB00
-// FUNCTION: fn_49492
-template <>
-GameSettingsUI::CUIComboItem* CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::CreateItem() {
-  GameSettingsUI::CUIComboItem* item = new GameSettingsUI::CUIComboItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (GameSettingsUI::CUIComboItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A34D10
 // FUNCTION: fn_15423
 template <>
@@ -658,26 +598,6 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::AddNewItem() {
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A1BC70
-// FUNCTION: fn_49493
-template <>
-GameSettingsUI::CUIComboItem* CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::CreateItem() {
-  GameSettingsUI::CUIComboItem* item = new GameSettingsUI::CUIComboItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (GameSettingsUI::CUIComboItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
-}
-
 // OFFSET: 0x00A34F40
 // FUNCTION: fn_15424
 template <>
@@ -704,26 +624,6 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::AddNewItem() {
 
   this->scrollBar->SetTotal(this->geometry.height);
   this->scrollBar->SetVisible(this->geometry.height);
-}
-
-// OFFSET: 0x00A1BDE0
-// FUNCTION: fn_49494
-template <>
-GameSettingsUI::CUIOptionItem* CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::CreateItem() {
-  GameSettingsUI::CUIOptionItem* item = new GameSettingsUI::CUIOptionItem();
-  item->SetSize(this->itemWidth, this->rowHeight);
-  item->Show(WINDOW_HIDDEN);
-  item->SetImageResources(this->normalImage, this->hoverImage, this->pressedImage, this->disabledImage);
-  item->SetOnHover([this](CUIListItem* listItem) {
-    for (GameSettingsUI::CUIOptionItem* other : this->items) {
-      other->SetHighlighted(other == listItem);
-    }
-  });
-  item->SetOnPress([this](CUIListItem* listItem) {
-    this->SelectItem(listItem);
-  });
-  this->AddChild(item);
-  return item;
 }
 
 // OFFSET: 0x00A35170

@@ -484,14 +484,34 @@ public:
   }
   void AddNewItem() {
   }
-  // OFFSET: 0x009C10C0
-  // FUNCTION: fn_49094
-  // OFFSET: 0x009C0F50
-  // FUNCTION: fn_49093
-  // OFFSET: 0x009C0DE0
-  // FUNCTION: fn_49092
   // OFFSET: 0x009C0C70
   // FUNCTION: fn_49091
+  // OFFSET: 0x009C0DE0
+  // FUNCTION: fn_49092
+  // OFFSET: 0x009C0F50
+  // FUNCTION: fn_49093
+  // OFFSET: 0x009C10C0
+  // FUNCTION: fn_49094
+  // OFFSET: 0x00A08BF0
+  // FUNCTION: fn_49489
+  // OFFSET: 0x00A1B820
+  // FUNCTION: fn_49490
+  // OFFSET: 0x00A1B990
+  // FUNCTION: fn_49491
+  // OFFSET: 0x00A1BB00
+  // FUNCTION: fn_49492
+  // OFFSET: 0x00A1BC70
+  // FUNCTION: fn_49493
+  // OFFSET: 0x00A1BDE0
+  // FUNCTION: fn_49494
+  // OFFSET: 0x00A4FBF0
+  // FUNCTION: fn_49495
+  // OFFSET: 0x00A5BF80
+  // FUNCTION: fn_49496
+  // OFFSET: 0x00A69070
+  // FUNCTION: fn_49497
+  // OFFSET: 0x00A691E0
+  // FUNCTION: fn_49498
   T* CreateItem() {
     T* item = new T();
     item->SetSize(this->itemWidth, this->rowHeight);
