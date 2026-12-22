@@ -81,7 +81,7 @@ void UIWindow::DrawPanelBackgroundAt(int x, int y, int width, const char* bitmap
 // OFFSET: 0x008D0680
 // FUNCTION: fn_12087
 void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool overlay, int animation, int frame) {
-  if (robe < 1) {
+  if (robe <= 0) {
     return;
   }
 
@@ -118,9 +118,9 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
     texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
   }
 
+  const std::uint32_t color = overlay ? this->Color() : 0;
+  const float factor = overlay ? g_session.GetSkillFactor(job) : 1.0f;
   if (overlay) {
-    const std::uint32_t color = this->Color();
-    const float factor = g_session.GetSkillFactor(job);
     this->AddSpriteCellOverlay(
       x, y, reinterpret_cast<int>(action), reinterpret_cast<int>(sprite), image, &cell, factor, 0.0f, color, sprite->palette, 1.0f
     );
