@@ -10,6 +10,7 @@ class UIBarGraphPlayer;
 class UIMerInfoWnd : public UIFrameWnd {
 public:
   UIMerInfoWnd();
+  ~UIMerInfoWnd() override;
 
   void StoreInfo() override;
   void OnCreate(int width, int height) override;

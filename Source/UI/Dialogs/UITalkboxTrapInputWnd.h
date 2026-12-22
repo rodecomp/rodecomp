@@ -20,6 +20,7 @@ struct TalkboxTrapRequest {
 class UITalkboxTrapInputWnd : public UIFrameWnd {
 public:
   UITalkboxTrapInputWnd();
+  ~UITalkboxTrapInputWnd() override;
 
   void OnCreate(int width, int height) override;
   void Paint() override;

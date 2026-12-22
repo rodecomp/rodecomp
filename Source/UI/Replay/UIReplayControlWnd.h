@@ -11,6 +11,7 @@ class UIStaticText;
 class UIReplayControlWnd : public UIFrameWnd {
 public:
   UIReplayControlWnd();
+  ~UIReplayControlWnd() override;
 
   bool NeedsFrameRefresh() override;
   void OnCreate(int width, int height) override;

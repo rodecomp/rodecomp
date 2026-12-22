@@ -22,6 +22,7 @@ struct MonsterInfo {
 class UIMonsterInfoWnd : public UIFrameWnd {
 public:
   UIMonsterInfoWnd();
+  ~UIMonsterInfoWnd() override;
 
   void OnCreate(int width, int height) override;
   void OnMouseHover(int x, int y) override;

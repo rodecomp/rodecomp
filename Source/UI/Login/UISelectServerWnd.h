@@ -10,6 +10,7 @@ class UIServerListBox;
 class UISelectServerWnd : public UIFrameWnd {
 public:
   UISelectServerWnd();
+  ~UISelectServerWnd() override;
 
   void OnCreate(int width, int height) override;
   void OnDestroy() override;
