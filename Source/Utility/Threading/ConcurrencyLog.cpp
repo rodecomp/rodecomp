@@ -157,6 +157,36 @@ __declspec(noinline) char* sub_E93D70(char* text) {
   return text;
 }
 
+// OFFSET: 0x00E94390
+// FUNCTION: fn_52113
+wchar_t* DecodeWideText(wchar_t* text) {
+  TimerLock* lock = sub_E94520();
+  if (lock->initialized != 0) {
+    EnterCriticalSection(lock);
+  }
+  if (text != nullptr && *text == 1) {
+    int key = text[1];
+    key *= 3;
+    text[2] = static_cast<wchar_t>((key + 0x65) ^ text[2]);
+    ++key;
+    key *= 3;
+    text[3] = static_cast<wchar_t>((key + 0x65) ^ text[3]);
+    ++key;
+    const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
+
+    for (int index = 0; index < length; ++index) {
+      key *= 3;
+      text[index] = static_cast<wchar_t>((key + 0x65) ^ text[index + 4]);
+      ++key;
+    }
+    text[length] = L'\0';
+  }
+  if (lock->initialized != 0) {
+    LeaveCriticalSection(lock);
+  }
+  return text;
+}
+
 // OFFSET: 0x00E94520
 // FUNCTION: fn_25561
 TimerLock* sub_E94520() {

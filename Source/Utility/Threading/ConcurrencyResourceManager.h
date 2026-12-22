@@ -127,6 +127,7 @@ void CALLBACK fptc(UINT timerId, UINT message, DWORD_PTR user, DWORD_PTR reserve
 TimerLock* sub_E94520();
 char* sub_E939D0(char* text);
 char* sub_E93D70(char* text);
+wchar_t* DecodeWideText(wchar_t* text);
 bool sub_E916F0(LogWriter* writer, const char* format, ...);
 void sub_E97C60(Rc4State* key, unsigned int length, const unsigned char* input, unsigned char* output);
 
