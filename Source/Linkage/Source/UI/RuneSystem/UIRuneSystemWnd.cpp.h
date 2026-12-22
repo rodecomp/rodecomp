@@ -26,6 +26,22 @@ extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 
 
+template __forceinline RuneSetInfoLine * std::_Uninitialized_move<RuneSetInfoLine *,std::allocator<RuneSetInfoLine> >(RuneSetInfoLine * const,RuneSetInfoLine * const,RuneSetInfoLine *,std::allocator<RuneSetInfoLine> &);
+
+template <>
+// OFFSET: 0x0081F4C0
+// FUNCTION: fn_10237
+constexpr auto std::vector<RuneSetInfoLine,std::allocator<RuneSetInfoLine> >::_Umove(pointer _First, pointer _Last, pointer _Dest) -> pointer {
+  return std::_Uninitialized_move(_First, _Last, _Dest, _Getal());
+}
+
+template <>
+// OFFSET: 0x0081F560
+// FUNCTION: fn_10238
+constexpr void std::vector<RuneSetInfoLine,std::allocator<RuneSetInfoLine> >::_Umove_if_noexcept(pointer _First, pointer _Last, pointer _Dest) {
+  _Umove_if_noexcept1(_First, _Last, _Dest, std::bool_constant<std::disjunction_v<std::is_nothrow_move_constructible<RuneSetInfoLine>, std::negation<std::is_copy_constructible<RuneSetInfoLine>>>>{});
+}
+
 template <>
 template <>
 // OFFSET: 0x00814080
@@ -68,5 +84,3 @@ constexpr auto std::vector<RuneSetInfoLine,std::allocator<RuneSetInfoLine> >::_E
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
-template __forceinline RuneSetInfoLine * std::_Uninitialized_move<RuneSetInfoLine *,std::allocator<RuneSetInfoLine> >(RuneSetInfoLine * const,RuneSetInfoLine * const,RuneSetInfoLine *,std::allocator<RuneSetInfoLine> &);

@@ -127,6 +127,7 @@ struct RuneSetInfoLine {
     this->text = value;
     this->x = lineX;
   }
+  ~RuneSetInfoLine() = default;
 
   /* 0000 */ std::string text;
   /* 0018 */ std::uint32_t color;
