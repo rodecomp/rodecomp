@@ -96,6 +96,8 @@ public:
   void OnLBtnUp(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   int SlotAt(int x, int y);
+  int SlotX(int slot);
+  int SlotY(int slot);
 
   /* 00B4 */ UIStaticBitmap* icon;
 };

@@ -455,6 +455,26 @@ bool UIItemTagCtrl::RemoveInvalidTag(std::list<ItemTagRecord>::iterator& entry) 
   return false;
 }
 
+// OFFSET: 0x0087DE90
+// FUNCTION: fn_51889
+void UIItemTagCtrl::SnapTagSelection(const std::string& prefix, const int& bytes, int) {
+  if (g_windowMgr.rodexComposeWnd && g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
+    return;
+  }
+
+  const int start = static_cast<int>(prefix.size());
+  const int end = start + 2 + bytes;
+  const int cursor = g_serverLanguage->cursor;
+
+  if (cursor > start && cursor < end) {
+    if (start + bytes / 2 + 1 > cursor) {
+      g_serverLanguage->Select(end, end);
+    } else {
+      g_serverLanguage->Select(start, start);
+    }
+  }
+}
+
 // OFFSET: 0x008962C0
 // FUNCTION: fn_11517
 void UIItemTagCtrl::UpdateItemTags() {

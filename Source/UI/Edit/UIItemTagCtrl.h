@@ -24,6 +24,7 @@ public:
   std::string AppendTag(const std::string& name);
   bool SyncTagsWithText();
   bool RemoveInvalidTag(std::list<ItemTagRecord>::iterator& entry);
+  void SnapTagSelection(const std::string& prefix, const int& bytes, int unused);
   void SetTaggedText(const std::string& text, int width);
   void UpdateItemTags();
   unsigned int GetVisibleTagPrefix(std::string& visible, const std::string& text);

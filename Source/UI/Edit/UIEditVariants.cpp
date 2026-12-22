@@ -1161,6 +1161,20 @@ int UIEditCtrl_OldList::SendMsg(UIWindow* sender, int message, std::intptr_t arg
   return 0;
 }
 
+// OFFSET: 0x008656B0
+// FUNCTION: fn_51885
+void UIEditCtrl_OldList::SetBitmapName(const char* name) {
+  this->bitmapName = name;
+}
+
+// OFFSET: 0x0087BB70
+// FUNCTION: fn_51886
+void UIShowAndEditTimeCtrl::Configure() {
+  UIWindow::Resize(70, 18);
+  this->OnCreate(70, 18);
+  this->OnSize(70, 18);
+}
+
 // OFFSET: 0x00886F90
 // FUNCTION: fn_11330
 void UIShowAndEditTimeCtrl::OnCreate(int, int) {

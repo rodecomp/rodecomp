@@ -239,6 +239,7 @@ public:
   void OnWheel(int value) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   __declspec(noinline) void RecallHistory(int step);
+  void SetBitmapName(const char* name);
   /* 011C */ std::string bitmapName;
   /* 0134 */ std::vector<std::string> history;
   /* 0140 */ int historyIndex;
@@ -276,6 +277,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void SetMinute(int value);
   void SetSecond(int value);
+  void Configure();
 
   /* 007C */ UIEditCtrlVarId* fields[2];
 

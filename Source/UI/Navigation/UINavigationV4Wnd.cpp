@@ -157,6 +157,14 @@ UINavigationV4Wnd::~UINavigationV4Wnd() {
 UINavigationroadiconWnd::~UINavigationroadiconWnd() {
 }
 
+// OFFSET: 0x005C31C0
+// FUNCTION: fn_51880
+void UIListBox_NaviSearch::AddIconLine(int icon, const char* text) {
+  this->icons.push_back(icon);
+  this->AddLine(text);
+  this->Invalidate();
+}
+
 // OFFSET: 0x005C3340
 // FUNCTION: fn_03554
 void UIListBox_NaviSearch::Clear() {
@@ -237,6 +245,22 @@ bool UINavigationV4Wnd::DrawPlayerMarker(int x, int y, float size) {
 // FUNCTION: fn_03568
 bool UINavigationV4Wnd::IsListShown() const {
   return this->minimizeCheck->geometry.state != CHECKBOX_UNCHECKED;
+}
+
+// OFFSET: 0x005C45E0
+// FUNCTION: fn_51882
+int UINavigationroadiconWnd::SlotX(int slot) {
+  if (slot >= 1 && slot <= 8) {
+    const int column = slot > 4 ? slot - 4 : slot;
+    return column * 36 - 26;
+  }
+  return 0;
+}
+
+// OFFSET: 0x005C4610
+// FUNCTION: fn_51883
+int UINavigationroadiconWnd::SlotY(int slot) {
+  return slot < 5 ? 24 : 60;
 }
 
 // OFFSET: 0x005C4690
