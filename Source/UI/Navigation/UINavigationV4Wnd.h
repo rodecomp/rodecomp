@@ -56,6 +56,8 @@ public:
   void InsertNavigationLink(std::string name, int x, int y);
   void DrawTargetSprite(int x, int y, int width, int height, const CBitmapRes* background);
   bool DrawPlayerMarker(int x, int y, float size);
+  bool IsMouseOver();
+  int AdvanceAnimation(unsigned long& startTime, unsigned long now, int frameCount, int argument4);
 
   /* 00B4 */ UIWindow* closeButton;
   /* 00B8 */ UIBitmapButton* expandedCloseButton;

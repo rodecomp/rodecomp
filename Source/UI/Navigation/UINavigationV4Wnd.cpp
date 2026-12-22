@@ -165,6 +165,24 @@ void UIListBox_NaviSearch::AddIconLine(int icon, const char* text) {
   this->Invalidate();
 }
 
+// OFFSET: 0x005C3230
+// FUNCTION: fn_51955
+bool UINavigationV4Wnd::IsMouseOver() {
+  if (g_mouse.x < this->geometry.x) {
+    return false;
+  }
+  if (g_mouse.x >= this->geometry.x + this->geometry.width) {
+    return false;
+  }
+  if (g_mouse.y < this->geometry.y) {
+    return false;
+  }
+  if (g_mouse.y >= this->geometry.y + this->geometry.height) {
+    return false;
+  }
+  return true;
+}
+
 // OFFSET: 0x005C3340
 // FUNCTION: fn_03554
 void UIListBox_NaviSearch::Clear() {
@@ -1021,6 +1039,15 @@ void UINavigationV4Wnd::DrawRouteLines(int kind) {
     }
     ++index;
   }
+}
+
+// OFFSET: 0x005CA1C0
+// FUNCTION: fn_51956
+int UINavigationV4Wnd::AdvanceAnimation(unsigned long& startTime, unsigned long now, int frameCount, int argument4) {
+  if (static_cast<int>(now - startTime) / (this->animationDuration / frameCount) >= frameCount) {
+    startTime = now;
+  }
+  return 0;
 }
 
 // OFFSET: 0x005C6C70
