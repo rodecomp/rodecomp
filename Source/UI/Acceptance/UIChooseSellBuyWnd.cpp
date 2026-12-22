@@ -8248,6 +8248,15 @@ UISayDialogWnd::UISayDialogWnd()
   this->m_placement = nullptr;
 }
 
+// OFFSET: 0x008CB820
+// FUNCTION: fn_51105
+UISayDialogWnd::~UISayDialogWnd() {
+  CGameMode* mode = g_modeMgr.GetGameMode();
+  if (mode) {
+    mode->isOnQuest = 0;
+  }
+}
+
 // OFFSET: 0x008E3CD0
 // FUNCTION: fn_12184
 void UINoticeConfirmWnd::OnCreate(int width, int height) {

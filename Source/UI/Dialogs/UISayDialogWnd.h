@@ -14,6 +14,7 @@ struct SayDialogWndInfo;
 class UISayDialogWnd : public UIFrameWnd {
 public:
   UISayDialogWnd();
+  ~UISayDialogWnd() override;
   /* 00B4 */ UITagTextViewer* m_viewer;
   /* 00B8 */ std::list<UIBitmapButton*> m_buttons;
   /* 00C0 */ std::list<UIWindow*> unknown_00C0;
