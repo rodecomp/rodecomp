@@ -110,24 +110,7 @@ int UIGuildTotalInfoWnd::Tab() {
 // OFFSET: 0x0095F860
 // FUNCTION: fn_13080
 void UIGuildWnd::Paint() {
-  const int tab = this->Tab();
-  unsigned red, green, blue;
-  g_skinInfo.PaletteChannels(10, 2, red, green, blue);
-  this->FillRegion(0, 17, this->geometry.width, 24, RGB(red, green, blue));
-
-  for (int x = 1, index = 0; x < 397; x += 66, ++index) {
-    int shade;
-    int tone;
-    if (tab == index) {
-      shade = 2;
-      tone = 2;
-    } else {
-      shade = 14;
-      tone = 6;
-    }
-    g_skinInfo.PaletteChannels(shade, tone, red, green, blue);
-    this->FillRegion(x, 18, 64, 23, RGB(red, green, blue));
-  }
+  this->DrawTabs(this->Tab());
 
   this->DrawTitleBar(false, "", 0);
   unsigned borderRed, borderGreen, borderBlue;
@@ -617,6 +600,28 @@ void UIGuildWnd::StoreInfo() {
     this->m_saved->width = this->geometry.width;
     this->m_saved->height = this->geometry.height;
     this->m_saved->tab = this->Tab();
+  }
+}
+
+// OFFSET: 0x009572E0
+// FUNCTION: fn_50879
+void UIGuildWnd::DrawTabs(int tab) {
+  unsigned red, green, blue;
+  g_skinInfo.PaletteChannels(10, 2, red, green, blue);
+  this->FillRegion(0, 17, this->geometry.width, 24, RGB(red, green, blue));
+
+  for (int x = 1, index = 0; x < 397; x += 66, ++index) {
+    int shade;
+    int tone;
+    if (tab == index) {
+      shade = 2;
+      tone = 2;
+    } else {
+      shade = 14;
+      tone = 6;
+    }
+    g_skinInfo.PaletteChannels(shade, tone, red, green, blue);
+    this->FillRegion(x, 18, 64, 23, RGB(red, green, blue));
   }
 }
 
