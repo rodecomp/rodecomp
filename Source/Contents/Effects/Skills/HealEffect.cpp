@@ -596,26 +596,8 @@ void CHealEffect::ProcessCone(CParticle* particle) {
 }
 
 // INLINED
-static __forceinline void UpdateSparkParticle(CParticle* particle, const int& effectId, const int& age, const int& segment) {
-  CParticle*& spark = particle;
-  spark->angleParameter += 0 <= spark->angleParameter - 5 ? -5 : 355;
-
-  int alpha = spark->alpha;
-  if (age <= 10) {
-    alpha += 15;
-  } else if (effectId != EF_HEAL) {
-    if ((5 - segment) * 7 == age ||
-        36 - segment * 7 == age) {
-      spark->SetTexture("effect\\pok3.tga");
-    } else {
-      spark->SetTexture("effect\\pok1.tga");
-    }
-  }
-  const int faded = alpha - 3;
-  spark->alpha = faded >= 0 ? faded : 0;
-
-  const vector3d offset = {spark->offsetX - 0.0f, spark->offsetY - spark->animationParameter, spark->offsetZ - 0.0f};
-  spark->offset = offset;
+static inline vector3d Subtract(const vector3d& left, const vector3d& right) {
+  return vector3d{left.x - right.x, left.y - right.y, left.z - right.z};
 }
 
 // OFFSET: 0x00B69060
@@ -624,7 +606,22 @@ void CHealEffect::ProcessSpark(CParticle* particle) {
   if (particle) {
     const int age = particle->elapsedFrames;
     const int segment = particle->columnIndex;
-    UpdateSparkParticle(particle, this->id, age, segment);
+    particle->angleParameter += 0 <= particle->angleParameter - 5 ? -5 : 355;
+
+    int alpha = particle->alpha;
+    if (age <= 10) {
+      alpha += 15;
+    } else if (this->id != EF_HEAL) {
+      if ((5 - segment) * 7 == age || 36 - segment * 7 == age) {
+        particle->SetTexture("effect\\pok3.tga");
+      } else {
+        particle->SetTexture("effect\\pok1.tga");
+      }
+    }
+    const int faded = alpha - 3;
+    particle->alpha = faded >= 0 ? faded : 0;
+
+    particle->offset = Subtract(particle->offset, vector3d{0.0f, particle->animationParameter, 0.0f});
   }
   this->UpdateParticleVertices(particle);
 }
@@ -781,11 +778,7 @@ void CHealEffect::OnProcess() {
     particlePosition.x = this->position[0];
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
-    const int effectId = this->id;
-    if (particle) {
-      UpdateSparkParticle(particle, effectId, particle->elapsedFrames, particle->columnIndex);
-    }
-    this->UpdateParticleVertices(particle);
+    this->ProcessSpark(particle);
     ++particle->elapsedFrames;
   }
 }
