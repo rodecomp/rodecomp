@@ -114,6 +114,131 @@ __declspec(noinline) UIWindow* UIWindowMgr::Top() const {
   return this->modalWindows.empty() ? nullptr : this->modalWindows.back();
 }
 
+// OFFSET: 0x00A90D50
+// FUNCTION: fn_52160
+bool UIWindowMgr::ProcessDialogCharacter(int character, int) {
+  if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0) {
+    return false;
+  }
+
+  if (!this->shortCutWnd) {
+    return false;
+  }
+
+  switch (character) {
+  case 'Q':
+  case 'q':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 0, 1, 0, 0);
+    return false;
+  case 'W':
+  case 'w':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 1, 1, 0, 0);
+    return false;
+  case 'E':
+  case 'e':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 2, 1, 0, 0);
+    return false;
+  case 'R':
+  case 'r':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 3, 1, 0, 0);
+    return false;
+  case 'T':
+  case 't':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 4, 1, 0, 0);
+    return false;
+  case 'Y':
+  case 'y':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 5, 1, 0, 0);
+    return false;
+  case 'U':
+  case 'u':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 6, 1, 0, 0);
+    return false;
+  case 'I':
+  case 'i':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 7, 1, 0, 0);
+    return false;
+  case 'O':
+  case 'o':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 8, 1, 0, 0);
+    return false;
+  case 'A':
+  case 'a':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 0, 2, 0, 0);
+    return false;
+  case 'S':
+  case 's':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 1, 2, 0, 0);
+    return false;
+  case 'D':
+  case 'd':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 2, 2, 0, 0);
+    return false;
+  case 'F':
+  case 'f':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 3, 2, 0, 0);
+    return false;
+  case 'G':
+  case 'g':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 4, 2, 0, 0);
+    return false;
+  case 'H':
+  case 'h':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 5, 2, 0, 0);
+    return false;
+  case 'J':
+  case 'j':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 6, 2, 0, 0);
+    return false;
+  case 'K':
+  case 'k':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 7, 2, 0, 0);
+    return false;
+  case 'L':
+  case 'l':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 8, 2, 0, 0);
+    return false;
+  case 'Z':
+  case 'z':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 0, 0, 0, 0);
+    return false;
+  case 'X':
+  case 'x':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 1, 0, 0, 0);
+    return false;
+  case 'C':
+  case 'c':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 2, 0, 0, 0);
+    return false;
+  case 'V':
+  case 'v':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 3, 0, 0, 0);
+    return false;
+  case 'B':
+  case 'b':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 4, 0, 0, 0);
+    return false;
+  case 'N':
+  case 'n':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 5, 0, 0, 0);
+    return false;
+  case 'M':
+  case 'm':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 6, 0, 0, 0);
+    return false;
+  case ',':
+  case '<':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 7, 0, 0, 0);
+    return false;
+  case '.':
+  case '>':
+    this->shortCutWnd->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, 8, 0, 0, 0);
+    return false;
+  default:
+    return false;
+  }
+}
+
 // OFFSET: 0x00A91120
 // FUNCTION: fn_17155
 void UIWindowMgr::RestoreInput() {

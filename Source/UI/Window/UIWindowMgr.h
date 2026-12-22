@@ -812,6 +812,7 @@ public:
   bool IsFirstFocus(UIWindow* value);
   bool HasNpcInputWindow();
   bool OpensWhisperWindow(bool isFriend);
+  bool ProcessDialogCharacter(int character, int unused);
 };
 
 extern UIWindowMgr g_windowMgr;
