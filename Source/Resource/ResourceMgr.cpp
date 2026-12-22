@@ -79,10 +79,24 @@ ResourceMgr& ResourceMgr::Instance() {
   return g_resourceMgr;
 }
 
+// INLINED
+__forceinline void ResourceMgr::ReleaseResources() {
+  this->m_transient.clear();
+  for (std::size_t type = 0; type < this->m_resources.size(); ++type) {
+    auto& resources = this->m_resources[type];
+    for (auto entry = resources.begin(); entry != resources.end(); ++entry) {
+      entry->second->Unload();
+      delete entry->second;
+    }
+
+    resources.clear();
+  }
+}
+
 // OFFSET: 0x00AEE070
 // FUNCTION: fn_18169
 ResourceMgr::~ResourceMgr() {
-  this->UnloadAll();
+  this->ReleaseResources();
   DeleteCriticalSection(&this->m_lock);
 }
 
@@ -292,16 +306,13 @@ __forceinline void ResourceMgr::EraseTransient(CRes* resource) {
 // OFFSET: 0x00AF0680
 // FUNCTION: fn_18189
 void ResourceMgr::UnloadAll() {
-  this->m_transient.clear();
-  for (std::size_t type = 0; type < this->m_resources.size(); ++type) {
-    auto& resources = this->m_resources[type];
-    for (auto entry = resources.begin(); entry != resources.end(); ++entry) {
-      entry->second->Unload();
-      delete entry->second;
-    }
+  this->ReleaseResources();
+}
 
-    resources.clear();
-  }
+// OFFSET: 0x00AF0840
+// FUNCTION: fn_52064
+void ResourceMgr::Clear() {
+  this->ReleaseResources();
 }
 
 // OFFSET: 0x00AF0A10
