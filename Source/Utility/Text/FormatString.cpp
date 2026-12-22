@@ -100,19 +100,6 @@ const char* FormatSourceMessage(const SourceMessage& message) {
   return s_messageBuffer.GetBuffer();
 }
 
-// OFFSET: 0x00AF62D0
-// FUNCTION: fn_18252
-std::string FormatOwnedString(const char* format, ...) {
-  char buffer[4096];
-  va_list arguments;
-
-  va_start(arguments, format);
-  _vsnprintf_s(buffer, sizeof(buffer), _TRUNCATE, format, arguments);
-  va_end(arguments);
-
-  return std::string(buffer);
-}
-
 // OFFSET: 0x00A95590
 // FUNCTION: fn_17181
 std::string IntToString(int value, unsigned int digits) {
