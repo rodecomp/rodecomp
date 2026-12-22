@@ -1254,6 +1254,14 @@ bool CNavigationManager::SelectState(int index) {
   return this->LoadTargetPreview();
 }
 
+// OFFSET: 0x00BA0C30
+// FUNCTION: fn_50886
+void CNavigationManager::ShowSearchNotice() {
+  if (this->data.GetInfo() && !this->data.GetInfo()->IsSearchable(this->data.GetInfo()->GetName())) {
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_NOT_SEARCH_INMAP_MSG)), 0x0A0AFF, 0, 0, 0);
+  }
+}
+
 // OFFSET: 0x00B9DBD0
 // FUNCTION: fn_19625
 bool CNavigationManager::SelectNodeState() {

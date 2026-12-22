@@ -552,6 +552,7 @@ public:
   NaviCell* MapCellToView(NaviCell* out, const char* mapName, int cellX, int cellY, float size);
   std::string RouteText();
   __declspec(noinline) void ShowRouteResult(int result, int mode);
+  void ShowSearchNotice();
   __declspec(noinline) void Reset(bool clearAll);
   __declspec(noinline) void ClearRouteNodes();
   void ClearNodePaths();
