@@ -262,6 +262,7 @@ public:
   /* 008C */ std::vector<std::pair<int, AchievementInfo>> recent;
   /* 0098 */ UITextButton* buttons[2];
 
+  int GaugeValue(int index) const;
   __declspec(noinline) void UpdateInfo();
 
   void Show(int visible) override;

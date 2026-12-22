@@ -22,6 +22,23 @@ UIBasicItemCtrl::~UIBasicItemCtrl() = default;
 // FUNCTION: fn_45653
 UIBasicSkillCtrl::~UIBasicSkillCtrl() = default;
 
+// OFFSET: 0x0087B7D0
+// FUNCTION: fn_51830
+void UIBasicItemCtrl::Configure(unsigned char identified) {
+  this->m_identified = identified;
+  UIWindow::Resize(36, 32);
+  this->OnCreate(36, 32);
+  this->OnSize(36, 32);
+}
+
+// OFFSET: 0x0087B810
+// FUNCTION: fn_51831
+void UIBasicSkillCtrl::Configure() {
+  UIWindow::Resize(24, 24);
+  this->OnCreate(24, 24);
+  this->OnSize(24, 24);
+}
+
 // OFFSET: 0x0089BE60
 // FUNCTION: fn_45638
 void UIBasicItemCtrl::SetItemById(int id, unsigned char identified) {

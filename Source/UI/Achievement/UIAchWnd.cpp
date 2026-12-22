@@ -880,6 +880,16 @@ void UIAchTab::Refresh() {
   this->Invalidate();
 }
 
+// OFFSET: 0x007B41A0
+// FUNCTION: fn_51833
+int UIAchSummaryWnd::GaugeValue(int index) const {
+  if (index >= this->visibleCount) {
+    return 0;
+  }
+
+  return this->gauges[index]->value;
+}
+
 // OFFSET: 0x007B8170
 // FUNCTION: fn_09245
 int UIAchSummaryWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t, std::intptr_t, std::intptr_t) {

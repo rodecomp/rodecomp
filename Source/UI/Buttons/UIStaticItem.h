@@ -13,6 +13,8 @@ public:
   void Paint() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
+  void Configure(const ITEM_INFO& item);
+  void Configure(int itemId, bool identified);
   void SetItem(int itemId, bool identified);
 
 protected:
@@ -23,6 +25,7 @@ class UIStaticItem_Illust : public UIStaticItem {
 public:
   UIStaticItem_Illust();
   ~UIStaticItem_Illust() override;
+  void Configure(const ITEM_INFO& item);
   void Paint() override;
   void OnMouseHover(int x, int y) override;
 };
