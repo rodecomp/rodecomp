@@ -60,6 +60,28 @@ bool UnusedTrueA0F7B0() {
   return true;
 }
 
+// OFFSET: 0x00A10190
+// FUNCTION: fn_52319
+template <>
+std::optional<ExchangeUI::CItemData*> CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A151A0
+// FUNCTION: fn_52320
+template <>
+void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::HighlightItem(CUIListItem* item) {
+  for (ExchangeUI::CUIItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A0F840
 // FUNCTION: fn_15180
 template <>
