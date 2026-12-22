@@ -405,6 +405,12 @@ void UINewSkillListWnd::DrawSkillList() {
   }
 }
 
+// OFFSET: 0x009B02F0
+// FUNCTION: fn_52257
+int UINewSkillListWnd::LastTab() const {
+  return static_cast<int>(this->m_tabs->labels.size()) - 1;
+}
+
 // OFFSET: 0x009B0320
 // FUNCTION: fn_45750
 int UINewSkillListWnd::AddedSkillLevel(int id) {

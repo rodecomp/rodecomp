@@ -57,6 +57,7 @@ public:
   void UpdateScrollBar();
   void LayoutButtons();
   int SkillIndexAt(int x, int y);
+  int LastTab() const;
   int AddedSkillLevel(int id);
   bool HasSkillValue(int id);
   int SkillValueOf(int id);
