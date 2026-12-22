@@ -464,7 +464,8 @@ int CMergeItemWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std:
 // OFFSET: 0x007DF480
 // FUNCTION: fn_50847
 bool CMergeItemWnd::CollectSelected(std::vector<std::uint16_t>& ids) {
-  for (UICheckBox* item : this->m_items) {
+  for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
+    UICheckBox* item = *it;
     if (item != nullptr && item->geometry.state != CHECKBOX_UNCHECKED) {
       ids.push_back(static_cast<std::uint16_t>(item->m_message));
     }
@@ -481,15 +482,7 @@ bool CMergeItemWnd::CollectSelected(std::vector<std::uint16_t>& ids) {
 // FUNCTION: fn_09676
 bool CMergeItemWnd::RequestMerge() {
   std::vector<std::uint16_t> ids;
-  for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
-    UICheckBox* item = *it;
-    if (item != nullptr && item->geometry.state != CHECKBOX_UNCHECKED) {
-      ids.push_back(static_cast<std::uint16_t>(item->m_message));
-    }
-  }
-
-  if (ids.size() < this->m_minSelection) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SELECT_ITEM_TO_MERGE)), 0xFF, 0, 0, 0);
+  if (!this->CollectSelected(ids)) {
     return false;
   }
 
