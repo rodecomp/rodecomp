@@ -128,7 +128,7 @@ inline std::_List_node_emplace_op2<std::allocator<std::_List_node<std::pair<cons
 
 // OFFSET: 0x006BF770
 // FUNCTION: fn_06293
-__declspec(noinline) bool EquipmentPropertyDefinition::IsTwoDimensional() const {
+bool EquipmentPropertyDefinition::IsTwoDimensional() const {
   return this->separatorMode != 0;
 }
 
@@ -176,7 +176,7 @@ EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
 
 // OFFSET: 0x00DDE720
 // FUNCTION: fn_23398
-__declspec(noinline) SessionShop* CSession::FindShop(const int& shopId) {
+SessionShop* CSession::FindShop(const int& shopId) {
   const auto found = this->m_shops.find(shopId);
   if (found == this->m_shops.end()) {
     return nullptr;
@@ -203,7 +203,7 @@ int CSession::FindShopId(std::string name) {
 
 // OFFSET: 0x006AC2A0
 // FUNCTION: fn_06172
-__declspec(noinline) const unsigned int& EquipmentProperties::CEquipmentPropertiesMgr::GetConstantValue(const unsigned int& key) {
+const unsigned int& EquipmentProperties::CEquipmentPropertiesMgr::GetConstantValue(const unsigned int& key) {
   auto found = this->constantValues.find(key);
   if (this->constantValues.end() == found) {
     return key;
@@ -229,7 +229,7 @@ EquipmentProperties::CEquipmentWearable* EquipmentProperties::CEquipmentProperti
 
 // OFFSET: 0x006AC440
 // FUNCTION: fn_06176
-__declspec(noinline) EquipmentProperties::CEquipmentInfo* EquipmentProperties::CEquipmentPropertiesMgr::FindEquipmentInfo(const unsigned int& key) {
+EquipmentProperties::CEquipmentInfo* EquipmentProperties::CEquipmentPropertiesMgr::FindEquipmentInfo(const unsigned int& key) {
   auto found = this->equipmentInfo.find(key);
   if (this->equipmentInfo.end() == found) {
     return nullptr;
@@ -308,7 +308,7 @@ int GetEquipLocationMask(const unsigned int& location) {
 
 // OFFSET: 0x006AC610
 // FUNCTION: fn_06178
-__declspec(noinline) CLuaInstance& EquipmentProperties::CEquipmentPropertiesMgr::GetScript() {
+CLuaInstance& EquipmentProperties::CEquipmentPropertiesMgr::GetScript() {
   return this->script;
 }
 
@@ -892,7 +892,7 @@ int GetNormalThirdJob(int job) {
 
 // OFFSET: 0x006AD500
 // FUNCTION: fn_06184
-__declspec(noinline) EquipmentPropertyDefinition* EquipmentProperties::CEquipmentPropertiesMgr::FindRandomOptionDefinition(const int& key) {
+EquipmentPropertyDefinition* EquipmentProperties::CEquipmentPropertiesMgr::FindRandomOptionDefinition(const int& key) {
   auto found = this->randomOptionDefinitions.find(key);
   if (this->randomOptionDefinitions.end() == found) {
     return nullptr;
@@ -999,7 +999,7 @@ int GetEquipLocationIndex(const int& mask) {
 
 // OFFSET: 0x006AD880
 // FUNCTION: fn_06187
-__declspec(noinline) std::list<unsigned int>* EquipmentProperties::CEquipmentPropertiesMgr::FindSkillGroup(const unsigned int& key) {
+std::list<unsigned int>* EquipmentProperties::CEquipmentPropertiesMgr::FindSkillGroup(const unsigned int& key) {
   auto found = this->skillGroups.find(key);
   if (this->skillGroups.end() == found) {
     return nullptr;
@@ -1015,7 +1015,7 @@ std::unordered_map<int, EquipmentValueC>& EquipmentProperties::CEquipmentPropert
 
 // OFFSET: 0x006B0120
 // FUNCTION: fn_06190
-__declspec(noinline) bool EquipmentProperties::CEquipmentPropertiesMgr::HasFunctionPair(const std::uint64_t& key) {
+bool EquipmentProperties::CEquipmentPropertiesMgr::HasFunctionPair(const std::uint64_t& key) {
   return this->functionPairs.contains(key);
 }
 
@@ -2966,7 +2966,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::GetDescriptions(const int& gr
 
 // OFFSET: 0x006AD4A0
 // FUNCTION: fn_06183
-__declspec(noinline) EquipmentPropertyDefinition* EquipmentProperties::CEquipmentPropertiesMgr::FindDefinition(const std::uint64_t& key) {
+EquipmentPropertyDefinition* EquipmentProperties::CEquipmentPropertiesMgr::FindDefinition(const std::uint64_t& key) {
   auto found = this->m_definitionsByName.find(key);
   if (this->m_definitionsByName.end() == found) {
     return nullptr;
