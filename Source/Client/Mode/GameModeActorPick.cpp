@@ -840,8 +840,8 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
             if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
               AiMessage message = {};
-              message.type = ATTACK_OBJECT_CMD;
               message.target = aid;
+              message.type = ATTACK_OBJECT_CMD;
               mercenary->SetResMsg2AI(&message, 1);
             }
           } else if (g_session.attackMercenaryEnemy != 0 && g_session.mercenaryEnemyGid == aid) {
