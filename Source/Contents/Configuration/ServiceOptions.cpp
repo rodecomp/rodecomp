@@ -77,7 +77,7 @@ ServiceOptions g_serviceOptions{};
 float g_serviceOptionJitterScale = 400.0f;
 
 // GLOBAL: gl_25051
-const char* const g_serviceOptionNames[300] = {
+const char* const g_serviceOptionNames[301] = {
     "TT_NORMAL",
     "TT_BROADCAST",
     "TT_STAT",
@@ -379,6 +379,23 @@ const char* const g_serviceOptionNames[300] = {
     "TT_NO_CHECK_VALID_CELL_FOR_MOVE",
     "TT_3D_SOUND_ON_OFF"
 };
+
+// OFFSET: 0x006BFD30
+// FUNCTION: fn_52179
+const char* GetServiceOptionName(int id) {
+  return g_serviceOptionNames[id];
+}
+
+// OFFSET: 0x006BFDB0
+// FUNCTION: fn_52183
+int FindServiceOptionId(const char* name) {
+  for (int id = 0; id < 301; ++id) {
+    if (g_serviceOptionNames[id] && std::strcmp(g_serviceOptionNames[id], name) == 0) {
+      return id;
+    }
+  }
+  return 300;
+}
 
 // OFFSET: 0x006BFE60
 // FUNCTION: fn_06299
