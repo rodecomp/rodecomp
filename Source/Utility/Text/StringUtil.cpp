@@ -375,6 +375,28 @@ void ToUpper(std::string& text) {
   std::transform(text.begin(), text.end(), text.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 }
 
+// OFFSET: 0x0058B630
+// FUNCTION: fn_51590
+std::string ToUpperCopy(std::string text) {
+  ToUpper(text);
+  return text;
+}
+
+// OFFSET: 0x0058B760
+// FUNCTION: fn_51624
+void Trim(std::string& text, std::string_view characters) {
+  TrimLeft(text, characters);
+  TrimRight(text, characters);
+}
+
+// OFFSET: 0x0058B790
+// FUNCTION: fn_51627
+std::string TrimCopy(std::string_view text, std::string_view characters) {
+  std::string result(text);
+  Trim(result, characters);
+  return result;
+}
+
 // OFFSET: 0x0058B830
 // FUNCTION: fn_02766
 void TrimRight(std::string& text, std::string_view characters) {
@@ -383,6 +405,14 @@ void TrimRight(std::string& text, std::string_view characters) {
     return;
   }
   text.erase(text.find_last_not_of(characters) + 1);
+}
+
+// OFFSET: 0x0058B9A0
+// FUNCTION: fn_51631
+std::string TrimRightCopy(std::string_view text, std::string_view characters) {
+  std::string result(text);
+  TrimRight(result, characters);
+  return result;
 }
 
 // OFFSET: 0x0058BA30

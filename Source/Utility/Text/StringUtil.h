@@ -27,7 +27,11 @@ void RemoveFileName(std::string& path);
 void ToLower(std::string& text);
 std::string ToLowerCopy(std::string text);
 void ToUpper(std::string& text);
+std::string ToUpperCopy(std::string text);
+void Trim(std::string& text, std::string_view characters);
+std::string TrimCopy(std::string_view text, std::string_view characters);
 void TrimRight(std::string& text, std::string_view characters);
+std::string TrimRightCopy(std::string_view text, std::string_view characters);
 void TrimLeft(std::string& text, std::string_view characters);
 
 #endif
