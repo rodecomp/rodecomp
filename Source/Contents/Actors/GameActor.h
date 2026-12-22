@@ -336,6 +336,9 @@ public:
   bool UpdateMaximumValue(std::int64_t value);
   int IsPlayerClass(int job);
   bool UpdateFadeOut();
+  void AddMoveDistance(const vector3d& previous, int unused);
+  void AdjustDummyDirection(int& direction);
+  void SetAccel(float value);
   int MountedJob(int job, std::uint32_t flags);
   void CreateHallucinationPc(int job, int sex, int head, const vector3d* position, int alpha, int weapon, int shield, int bodyPalette);
 };

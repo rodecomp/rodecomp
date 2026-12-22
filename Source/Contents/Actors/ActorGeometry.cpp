@@ -6,7 +6,9 @@
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Ground/GroundGeometry.h"
+#include "Contents/Jobs/JobId.h"
 #include "Contents/World/World.h"
+#include "Network/Packets/NoticeEnums.h"
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Primitives/SpriteQuad.h"
@@ -24,6 +26,32 @@ static_assert(offsetof(tagRECT, top) == 0x4);
 static_assert(offsetof(tagRECT, right) == 0x8);
 static_assert(offsetof(tagRECT, bottom) == 0xC);
 #endif
+
+// OFFSET: 0x00CA93D0
+// FUNCTION: fn_51765
+void CGameActor::AddMoveDistance(const vector3d& previous, int unused) {
+  const float deltaX = this->placement.position.x - previous.x;
+  const float deltaZ = this->placement.position.z - previous.z;
+  this->dist += SquareRoot(deltaZ * deltaZ + deltaX * deltaX);
+}
+
+// OFFSET: 0x00CA9430
+// FUNCTION: fn_51767
+void CGameActor::AdjustDummyDirection(int& direction) {
+  if (this->objectType == NPC_MOB_TYPE) {
+    const int job = this->job;
+    if ((job >= JT_S_DUMMY_100_SMALL && job <= JT_S_DUMMY_100_DORAMP) || (job >= JT_S_DUMMY_SMALL_R10 && job <= JT_S_DUMMY_LARGE_R30)) {
+      direction += 4;
+    }
+  }
+}
+
+// OFFSET: 0x00CA9530
+// FUNCTION: fn_51769
+void CGameActor::SetAccel(float value) {
+  this->accel.x = ClientSine(static_cast<int>(this->render.angle)) * value;
+  this->accel.z = ClientCosine(static_cast<int>(this->render.angle)) * -value;
+}
 
 // OFFSET: 0x00CA9580
 // FUNCTION: fn_21007
