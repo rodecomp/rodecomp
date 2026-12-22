@@ -9,6 +9,7 @@ class UIStaticText;
 class UILoginOTPWnd : public UIFrameWnd {
 public:
   UILoginOTPWnd();
+  ~UILoginOTPWnd() override;
   void OnCreate(int width, int height) override;
   void OnDestroy() override;
   void OnProcess() override;

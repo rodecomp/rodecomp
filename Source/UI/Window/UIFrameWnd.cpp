@@ -730,6 +730,14 @@ UIBank_NewWnd::UIBank_NewWnd()
   this->m_amountEdit = nullptr;
 }
 
+// OFFSET: 0x008A4C20
+// FUNCTION: fn_51295
+UIBank_NewWnd::~UIBank_NewWnd() = default;
+
+// OFFSET: 0x008A4FC0
+// FUNCTION: fn_51281
+UILoginOTPWnd::~UILoginOTPWnd() = default;
+
 // OFFSET: 0x008A35A0
 // FUNCTION: fn_11655
 UIChatRoomWnd::UIChatRoomWnd()

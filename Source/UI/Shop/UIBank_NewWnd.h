@@ -8,6 +8,7 @@ class UIEditCtrl;
 class UIBank_NewWnd : public UIFrameWnd {
 public:
   UIBank_NewWnd();
+  ~UIBank_NewWnd() override;
   bool NeedsFrameRefresh() override;
   void OnCreate(int width, int height) override;
   long long AdjustAmount(int amount);
