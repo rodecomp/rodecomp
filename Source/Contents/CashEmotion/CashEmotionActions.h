@@ -26,6 +26,7 @@ public:
   // INLINED
   CCashEmotionAction_Register() {
   }
+  ~CCashEmotionAction_Register() override;
   bool Execute(int packId, int emotionId) override;
 };
 
@@ -34,6 +35,7 @@ public:
   // INLINED
   CCashEmotionAction_SelectedUnPurchasedPack() {
   }
+  ~CCashEmotionAction_SelectedUnPurchasedPack() override;
   bool Execute(int packId, int argument) override;
 };
 

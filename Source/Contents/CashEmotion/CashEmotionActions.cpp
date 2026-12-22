@@ -149,3 +149,13 @@ CashEmotionEntry CashEmotionCommand::Get(int index) const {
 CashEmotionData::CashEmotionData(int id, int subId, const char* name, int actionIndex, int frameIndex, int actId, int sprId)
     : id(id), subId(subId), name(name), actionIndex(actionIndex), frameIndex(frameIndex), actId(actId), sprId(sprId) {
 }
+
+// OFFSET: 0x007C3E90
+// FUNCTION: fn_51346
+CCashEmotionAction_Register::~CCashEmotionAction_Register() {
+}
+
+// OFFSET: 0x007C8F80
+// FUNCTION: fn_51347
+CCashEmotionAction_SelectedUnPurchasedPack::~CCashEmotionAction_SelectedUnPurchasedPack() {
+}
