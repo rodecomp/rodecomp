@@ -6366,9 +6366,9 @@ bool CGameActor::KeepsSkillMotion(int skillId, int type) {
   }
 }
 
-// OFFSET: 0x00CA8630
-// FUNCTION: fn_20990
-CMousePointer::CMousePointer() {
+// OFFSET: 0x00CAF8F0
+// FUNCTION: fn_51381
+void CMousePointer::Initialize() {
   this->m_remainingFrames = 0;
   this->render.flatDepth = 1;
   this->render.visible = 0;
@@ -6391,4 +6391,10 @@ CMousePointer::CMousePointer() {
   }
 
   static_cast<CRenderObject*>(this)->SetAction(CURSOR_ACTION_WORLD_POINTER, 2, MT_LOOP);
+}
+
+// OFFSET: 0x00CA8630
+// FUNCTION: fn_20990
+CMousePointer::CMousePointer() {
+  this->Initialize();
 }
