@@ -99,6 +99,7 @@ struct ModelTextureChannels {
   ~ModelTextureChannels();
   void Sample(float frame, ModelTextureTransform& output);
   void Read(CFile& file);
+  void Write(CFile& file);
 
   /* 0000 */ std::map<int, std::vector<ModelTextureKey>> channels;
 };
