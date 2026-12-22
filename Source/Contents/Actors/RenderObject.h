@@ -84,9 +84,8 @@ public:
   CSprRes* GetSprite();
   float GetElapsedFrames();
   void SetAnimationSequence(
-    unsigned char animation0, unsigned char frame0, unsigned char animation1, unsigned char frame1,
-    unsigned char animation2, unsigned char frame2, unsigned char animation3, unsigned char frame3,
-    unsigned char animation4, unsigned char frame4, int timed, std::uint32_t duration, int loop
+    int animation0, int frame0, int animation1, int frame1, int animation2, int frame2, int animation3, int frame3, int animation4, int frame4,
+    int timed, std::uint32_t duration, int loop
   );
   int HoverHeight();
   void ScaleByPulse(float& scale) const;
