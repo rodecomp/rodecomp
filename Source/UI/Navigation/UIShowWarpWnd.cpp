@@ -21,6 +21,10 @@ namespace {
   }
 }
 
+// OFFSET: 0x00947BD0
+// FUNCTION: fn_51291
+UIShowWarpWnd::~UIShowWarpWnd() = default;
+
 // OFFSET: 0x0094CA20
 // FUNCTION: fn_12899
 void UIShowWarpWnd::OnCreate(int width, int height) {
