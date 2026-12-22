@@ -396,6 +396,91 @@ void CLanguageBase::KeyDown(unsigned key, LPARAM) {
   }
 }
 
+// OFFSET: 0x00ACEBC0
+// FUNCTION: fn_51605
+void CLanguageArabic::KeyDown(unsigned key, LPARAM unused) {
+  if (!this->arabicInput) {
+    CLanguageBase::KeyDown(key, unused);
+    return;
+  }
+
+  if (HIBYTE(GetKeyState(VK_SHIFT))) {
+    switch (key) {
+    case VK_LEFT:
+      this->MoveBack();
+      break;
+    case VK_RIGHT:
+      this->MoveForward();
+      break;
+    case VK_HOME:
+      this->cursor = static_cast<int>(this->text.size());
+      break;
+    case VK_INSERT:
+      this->Paste();
+      break;
+    case VK_END:
+      this->cursor = 0;
+      break;
+    case VK_DELETE:
+      this->CopySelection();
+      this->DeleteSelection();
+      break;
+    }
+
+    return;
+  }
+
+  if (HIBYTE(GetKeyState(VK_CONTROL))) {
+    switch (key) {
+    case 'X':
+      this->CopySelection();
+      this->DeleteSelection();
+      break;
+    case 'C':
+      this->CopySelection();
+      break;
+    case 'V':
+      this->Paste();
+      break;
+    case 'A':
+      this->anchor = static_cast<int>(this->text.size());
+      this->cursor = 0;
+      if (this->anchor < 0) {
+        this->anchor = 0;
+      }
+      break;
+    }
+
+    return;
+  }
+
+  switch (key) {
+  case VK_DELETE:
+    if (!std::abs(this->cursor - this->anchor)) {
+      this->MoveForward();
+    }
+
+    this->DeleteSelection();
+    break;
+  case VK_LEFT:
+    this->MoveBack();
+    this->anchor = this->cursor;
+    break;
+  case VK_RIGHT:
+    this->MoveForward();
+    this->anchor = this->cursor;
+    break;
+  case VK_HOME:
+    this->cursor = static_cast<int>(this->text.size());
+    this->anchor = this->cursor;
+    break;
+  case VK_END:
+    this->cursor = 0;
+    this->anchor = 0;
+    break;
+  }
+}
+
 // OFFSET: 0x00ACFCE0
 // FUNCTION: fn_17806
 int SubACFCE0() {

@@ -103,6 +103,7 @@ struct CLanguageArabic : CLanguageBase {
 
   CLanguageArabic();
   void Character(unsigned value, LPARAM unused);
+  void KeyDown(unsigned key, LPARAM unused);
   // OFFSET: 0x00ACD200
   // FUNCTION: fn_17757
   ~CLanguageArabic() override = default;
