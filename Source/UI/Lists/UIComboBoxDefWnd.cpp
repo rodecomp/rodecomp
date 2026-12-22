@@ -55,6 +55,10 @@ UIComboBoxDefWnd::UIComboBoxDefWnd()
 // FUNCTION: fn_45656
 UIComboBoxDefWnd::~UIComboBoxDefWnd() = default;
 
+// OFFSET: 0x00870CE0
+// FUNCTION: fn_51355
+UIItemStoreComboBoxWnd::~UIItemStoreComboBoxWnd() = default;
+
 // OFFSET: 0x00885920
 // FUNCTION: fn_11319
 void UIComboBoxDefWnd::OnCreate(int, int) {
