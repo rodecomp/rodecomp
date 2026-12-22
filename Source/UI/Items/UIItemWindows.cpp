@@ -192,6 +192,8 @@ static_assert(sizeof(ItemListChunkHeader) == 6);
 UIEditCtrlWheel::UIEditCtrlWheel() : UIEditCtrl() {
 }
 
+// OFFSET: 0x0096F670
+// FUNCTION: fn_50916
 UIEditCtrlWheel::~UIEditCtrlWheel() = default;
 
 struct ItemTypeNameLess {
