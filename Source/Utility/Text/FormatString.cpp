@@ -163,3 +163,35 @@ std::string IntToSignedString(int value, bool grouped, bool showPlus) {
 
   return text;
 }
+
+// OFFSET: 0x00A95BC0
+// FUNCTION: fn_51984
+std::string Int64ToSignedString(__int64 value, bool, bool showPlus) {
+  char buffer[128] = {};
+  std::sprintf(buffer, "%I64d", value);
+  std::string digits = buffer;
+  std::string text;
+  bool negative = false;
+  if (value < 0) {
+    negative = true;
+  }
+  for (std::size_t i = 0; i < digits.size(); ++i) {
+    std::size_t remaining = digits.size() - i;
+    if (remaining % 3 == 0) {
+      text += std::string(",");
+    }
+    text += digits.at(i);
+  }
+
+  if (text.at(0) == ',') {
+    text.erase(text.begin());
+  }
+
+  if (negative) {
+    text.insert(text.begin(), '-');
+  } else if (showPlus && value != 0) {
+    text.insert(text.begin(), '+');
+  }
+
+  return text;
+}

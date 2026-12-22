@@ -690,6 +690,7 @@ public:
   CWebBrowser* FindBrowser(HWND window);
   SavedWindowRectangle* FindSavedRectangle(int id);
   int FirstWindowInHistory();
+  UIWindow* FindNamedWindow(const char* name);
   void RemoveBrowser(HWND window);
   bool CloseWindow(int id);
   void CloseWindowExcept251(int id);

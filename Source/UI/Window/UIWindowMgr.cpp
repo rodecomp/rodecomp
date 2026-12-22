@@ -1357,6 +1357,13 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
   return 0;
 }
 
+// OFFSET: 0x00A919E0
+// FUNCTION: fn_51978
+UIWindow* UIWindowMgr::FindNamedWindow(const char* name) {
+  const auto found = this->namedWindows.find(name);
+  return found != this->namedWindows.end() ? found->second : nullptr;
+}
+
 // OFFSET: 0x00A8B240
 // FUNCTION: fn_17122
 void UIWindowMgr::AddWhisperName(const char* name) {
