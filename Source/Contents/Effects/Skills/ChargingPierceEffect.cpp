@@ -42,6 +42,11 @@ static __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
 CChargingPierceEffect::CChargingPierceEffect() : CEffect(EF_NONE) {
 }
 
+// OFFSET: 0x00703280
+// FUNCTION: fn_51208
+CChargingPierceEffect::~CChargingPierceEffect() {
+}
+
 // OFFSET: 0x007030F0
 // FUNCTION: fn_07018
 CChargingPierceNewEffect::CChargingPierceNewEffect() : CEffect(EF_NONE) {

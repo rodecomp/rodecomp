@@ -30,6 +30,7 @@ struct ChargingPierceOffset : vector3d {
 class CChargingPierceEffect : public CEffect {
 public:
   CChargingPierceEffect();
+  ~CChargingPierceEffect() override;
 
   void Open() override;
   void OnProcess() override;
