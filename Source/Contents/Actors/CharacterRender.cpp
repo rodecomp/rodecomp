@@ -122,7 +122,7 @@ bool CCharacterRender::ProjectCell(
 
 // OFFSET: 0x0080DAA0
 // FUNCTION: fn_10103
-void CCharacterRender::OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) const {
+__declspec(noinline) void CCharacterRender::OffsetLayerDepth(int layer, SpriteQuad& quad, float bottomDepth, float topDepth) const {
   switch (layer) {
   case SPRITE_LAYER_HEAD_LOW:
     if (g_cameraDistance < robeTopLayerThreshold) {
@@ -142,17 +142,15 @@ void CCharacterRender::OffsetLayerDepth(int layer, SpriteQuad& quad, float botto
       quad.topRhw = 0.000045f + topDepth;
     }
     break;
-  case SPRITE_LAYER_HEAD_MID: {
-    float& bottom = quad.bottomRhw;
-    float& top = quad.topRhw;
+  case SPRITE_LAYER_HEAD_MID:
     if (g_cameraDistance < robeTopLayerThreshold) {
-      topDepth += 0.00003f;
-      bottomDepth += 0.00003f;
+      quad.bottomRhw = bottomDepth + 0.00003f;
+      quad.topRhw = topDepth + 0.00003f;
+    } else {
+      quad.bottomRhw = bottomDepth;
+      quad.topRhw = topDepth;
     }
-    bottom = bottomDepth;
-    top = topDepth;
-    break;
-  }
+    return;
   }
 }
 
@@ -419,7 +417,6 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   position.x = worldPosition.x * view[0] + worldPosition.y * view[3] + worldPosition.z * view[6] + view[9];
   position.y = worldPosition.x * view[1] + worldPosition.y * view[4] + worldPosition.z * view[7] + view[10];
   position.z = worldPosition.x * view[2] + worldPosition.y * view[5] + worldPosition.z * view[8] + view[11];
-  float depthBias = 0.0f;
 
   this->screenX = 0.0f;
   this->screenY = 0.0f;
@@ -525,7 +522,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       type = SPRITE_LAYER_HEAD_LOW;
     }
 
-    if ((*(actions.begin() + type)) == nullptr || (*(sprites.begin() + type)) == nullptr || type == SPRITE_LAYER_WEAPON || type == SPRITE_LAYER_WEAPON_EFFECT || type == SPRITE_LAYER_SHIELD) {
+    if (actions[type] == nullptr || sprites[type] == nullptr || type == SPRITE_LAYER_WEAPON || type == SPRITE_LAYER_WEAPON_EFFECT || type == SPRITE_LAYER_SHIELD) {
       continue;
     }
 
@@ -536,20 +533,20 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       cellIndex = GetSlotLayer(type);
     }
     const int frameIndex = this->frameIndex;
-    if (frameIndex >= static_cast<int>((*(actions.begin() + type))->FrameCount(this->actionIndex))) {
+    if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
       continue;
     }
 
-    const ActionFrame* frame = &(*(actions.begin() + type))->Frame(this->actionIndex, frameIndex);
+    const ActionFrame* frame = &actions[type]->Frame(this->actionIndex, frameIndex);
     switch (type) {
       case SPRITE_LAYER_HEAD_LOW:
       case SPRITE_LAYER_HEAD_TOP:
       case SPRITE_LAYER_HEAD_MID:
       case SPRITE_LAYER_ROBE: {
         const int headCount = actions[SPRITE_LAYER_HEAD]->FrameCount(this->actionIndex);
-        const int layerCount = (*(actions.begin() + type))->FrameCount(this->actionIndex);
+        const int layerCount = actions[type]->FrameCount(this->actionIndex);
         if (headCount > 0 && layerCount > 0 && headCount < layerCount && layerCount % headCount == 0) {
-          frame = &(*(actions.begin() + type))->Frame(this->actionIndex, this->frameIndex * (layerCount / headCount));
+          frame = &actions[type]->Frame(this->actionIndex, this->frameIndex * (layerCount / headCount));
         }
         break;
       }
@@ -562,7 +559,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     int offsetX = 0;
     int offsetY = 0;
-    const SpriteRleImage* image = (*(sprites.begin() + type))->images[cell->imageType][cell->image];
+    const SpriteRleImage* image = sprites[type]->images[cell->imageType][cell->image];
     if (g_session.IsDoramJob(this->job) == true) {
       int doramX = 0;
       int doramY = 0;
@@ -601,12 +598,12 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       case SPRITE_LAYER_ROBE: {
         const ActionFrame* layerFrame = frame;
         int syncedIndex = 0;
-        const ActionFrame* synced = g_session.GetSyncedFrame(actions[1], (*(actions.begin() + type)), this->actionIndex, this->frameIndex, 0, &syncedIndex);
+        const ActionFrame* synced = g_session.GetSyncedFrame(actions[1], actions[type], this->actionIndex, this->frameIndex, 0, &syncedIndex);
         if (synced && syncedIndex != this->frameIndex) {
           layerFrame = synced;
           cell = &synced->Cell(cellIndex);
           if (cell->image != -1) {
-            image = (*(sprites.begin() + type))->images[cell->imageType][cell->image];
+            image = sprites[type]->images[cell->imageType][cell->image];
           }
         }
 
@@ -629,11 +626,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
           offsetY += g_headAnchorOffsetY;
         }
 
-        const float projectionDepthNumerator = g_projectionDepthNumerator;
-        if (projectionDepthNumerator != cell->scaleX) {
+        if (g_projectionDepthNumerator != cell->scaleX) {
           offsetX = static_cast<int>(static_cast<float>(offsetX) / cell->scaleX);
         }
-        if (projectionDepthNumerator != cell->scaleY) {
+        if (g_projectionDepthNumerator != cell->scaleY) {
           offsetY = static_cast<int>(static_cast<float>(offsetY) / cell->scaleY);
         }
         break;
@@ -642,31 +638,29 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
     SpriteQuad quad;
     SpriteCellBounds rect;
-    {
-      float bottomDepth = 0.0f;
-      float topDepth = 0.0f;
-      std::memset(&quad, 0, sizeof(quad));
-      SpriteColor color{};
-      if (!this->ProjectCell(
-            index, spriteLayer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
-            quad, rect, color, offsetX, offsetY, 0
-          )) {
-        continue;
-      }
+    float bottomDepth = 0.0f;
+    float topDepth = 0.0f;
+    std::memset(&quad, 0, sizeof(quad));
+    SpriteColor color{};
+    if (!this->ProjectCell(
+          index, spriteLayer, distanceScale, *cell, this->screenX, this->screenY, &position.x, 0.0f, bottomDepth, topDepth, *image,
+          quad, rect, color, offsetX, offsetY, 0
+        )) {
+      continue;
+    }
 
-      *boundsUpdated = 1;
-      layer = ++spriteLayer;
-      switch (type) {
-        case SPRITE_LAYER_HEAD_LOW:
-        case SPRITE_LAYER_HEAD_TOP:
-        case SPRITE_LAYER_HEAD_MID:
-        case SPRITE_LAYER_ROBE:
-          this->OffsetLayerDepth(type, quad, bottomDepth, topDepth);
-          break;
-        default:
-          this->OffsetAccessoryLayerDepth(type, quad, bottomDepth, topDepth);
-          break;
-      }
+    *boundsUpdated = 1;
+    layer = ++spriteLayer;
+    switch (type) {
+      case SPRITE_LAYER_HEAD_LOW:
+      case SPRITE_LAYER_HEAD_TOP:
+      case SPRITE_LAYER_HEAD_MID:
+      case SPRITE_LAYER_ROBE:
+        this->OffsetLayerDepth(type, quad, bottomDepth, topDepth);
+        break;
+      default:
+        this->OffsetAccessoryLayerDepth(type, quad, bottomDepth, topDepth);
+        break;
     }
 
     quad.image = image;
@@ -674,8 +668,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       this->renderBounds.Include(&quad.top);
     }
 
-    CSprRes* typeSprite = (*(sprites.begin() + type));
-    const std::uint32_t* palette = typeSprite->palette;
+    const std::uint32_t* palette = sprites[type]->palette;
     switch (type) {
       case SPRITE_LAYER_BODY:
         if (this->appearance[2] > 0) {
@@ -750,8 +743,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
   }
 
-  float maxBottom = depthBias;
-  float maxTop = depthBias;
+  float maxBottom = 0.0f;
+  float maxTop = 0.0f;
   for (std::map<int, SpriteLayerQuad>::iterator it = quads.begin(); it != quads.end(); ++it) {
     if (quads.begin() == it) {
       maxBottom = it->second.quad.bottomRhw;
@@ -762,6 +755,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
   }
 
+  float depthBias = 0.0f;
   for (std::map<int, SpriteLayerQuad>::iterator it = quads.begin(); it != quads.end(); ++it) {
     SpriteLayerQuad& entry = it->second;
     entry.quad.bottomRhw = depthBias + maxBottom;
