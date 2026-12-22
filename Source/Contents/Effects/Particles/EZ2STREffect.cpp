@@ -1648,6 +1648,15 @@ void CEZ2STREffect::Close() {
   FreeParticle(this->particle);
 }
 
+// OFFSET: 0x00B51A30
+// FUNCTION: fn_52181
+void CEZ2STREffect::SetScreenShift(float x, float y) {
+  if (CEZ2STRParticle* particle = this->particle) {
+    particle->m_screenShiftX = x;
+    particle->m_screenShiftY = y;
+  }
+}
+
 // OFFSET: 0x00B51CD0
 // FUNCTION: fn_19034
 vector3d CEZ2STREffect::GetWindowOffset() {

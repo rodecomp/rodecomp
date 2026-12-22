@@ -38,6 +38,7 @@ public:
   bool IsVisible() override;
   virtual void InitParticle(CEZ2STRParticle* particle, int id);
 
+  void SetScreenShift(float x, float y);
   bool ApplyHeadOffset(CEZ2STRParticle* particle);
   void ProcessParticle(CEZ2STRParticle* particle);
   void RenderParticle(CEZ2STRParticle* particle);
