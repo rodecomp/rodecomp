@@ -46,6 +46,7 @@ public:
   /* 1098 */ CPriorityQueue openList;
 
   void Clear();
+  std::uint32_t FirstStepTick(std::uint32_t tick, const MovementRouteInterpolation& route, int stepDuration) const;
   __declspec(noinline) void Reset();
   bool CanMove(int startX, int startY, int targetX, int targetY, char flag) const;
   bool Walkable(int column, int row) const;

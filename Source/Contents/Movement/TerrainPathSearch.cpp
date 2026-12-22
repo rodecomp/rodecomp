@@ -1,5 +1,6 @@
 #include "Contents/Movement/TerrainPathSearch.h"
 #include "Resource/World/TerrainResource.h"
+#include "Utility/Math/AffineMatrix.h"
 #include <algorithm>
 #include <cstdlib>
 
@@ -197,4 +198,12 @@ void CPathFinder::Reset() {
 // FUNCTION: fn_17888
 void CPathFinder::SetAttr(C3dAttr* attr) {
   this->attr = attr;
+}
+
+// OFFSET: 0x00AD94A0
+// FUNCTION: fn_52075
+std::uint32_t CPathFinder::FirstStepTick(std::uint32_t tick, const MovementRouteInterpolation& route, int stepDuration) const {
+  const float deltaX = static_cast<float>(route.points[1].x) - route.startX;
+  const float deltaY = static_cast<float>(route.points[1].y) - route.startY;
+  return tick + static_cast<std::uint32_t>(SquareRoot(deltaX * deltaX + deltaY * deltaY) * static_cast<float>(stepDuration));
 }
