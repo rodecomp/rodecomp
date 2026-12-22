@@ -21,6 +21,7 @@ public:
   void DrawStretched(int x, int y, CTexture* texture, std::uint32_t color, int width, int height);
   void DrawNamed(int x, int y, std::string name, std::uint32_t color, int width, int height);
   void DrawNamedScaledRegion(float x, float y, std::string name, std::uint32_t color, int width, int height, float scalePercent, int sourceX, int sourceY);
+  void DrawSolid(int x, int y, int width, int height, std::uint32_t color);
   void SetSolid(int width, int height, std::uint32_t color);
 
   // INLINED

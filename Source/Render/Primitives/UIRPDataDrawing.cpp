@@ -113,6 +113,32 @@ void UIRPData::DrawStretched(int x, int y, CTexture* texture, std::uint32_t colo
   this->m_primitives.push_back(primitive);
 }
 
+// OFFSET: 0x00813390
+// FUNCTION: fn_52225
+void UIRPData::DrawSolid(int x, int y, int width, int height, std::uint32_t color) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  primitive->texture = nullptr;
+  const int right = x + width;
+  const int bottom = y + height;
+  primitive->quad[0].x = static_cast<float>(x);
+  primitive->quad[0].y = static_cast<float>(y);
+  primitive->quad[1].x = static_cast<float>(right);
+  primitive->quad[1].y = static_cast<float>(y);
+  primitive->quad[2].x = static_cast<float>(x);
+  primitive->quad[2].y = static_cast<float>(bottom);
+  primitive->quad[3].x = static_cast<float>(right);
+  primitive->quad[3].y = static_cast<float>(bottom);
+  for (int i = 0; i < 4; ++i) {
+    primitive->quad[i].u = 0.0f;
+    primitive->quad[i].v = 0.0f;
+    primitive->quad[i].z = 0.000001f;
+    primitive->quad[i].rhw = 0.999999f;
+    primitive->quad[i].diffuse = color;
+  }
+
+  this->m_primitives.push_back(primitive);
+}
+
 // OFFSET: 0x008134B0
 // FUNCTION: fn_10122
 void UIRPData::DrawNamed(int x, int y, std::string name, std::uint32_t color, int width, int height) {
