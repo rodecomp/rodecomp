@@ -3994,5 +3994,5 @@ void CSession::InitJobSpriteNames() {
   this->m_jobSpriteNames[404] = OBFUSCATE_ARRAY("KARNOS\\KARNOS", 0x03014749B127914FULL, char).Text();
   // OFFSET: 0x00E2EB40
   // FUNCTION: fn_24148
-  this->m_jobSpriteNames[405] = OBFUSCATE_ARRAY("ALITEA\\ALITEA", 0x85FB93CF2F494179ULL, char).Text();
+  *(&*(this->m_jobSpriteNames.begin() + 405)) = OBFUSCATE_ARRAY("ALITEA\\ALITEA", 0x85FB93CF2F494179ULL, char).Text();
 }
