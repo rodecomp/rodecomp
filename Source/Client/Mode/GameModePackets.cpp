@@ -29975,6 +29975,29 @@ void CGameMode::ReceiveSeekParty(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D39420
+// FUNCTION: fn_50902
+void CGameMode::ReceiveServerTime(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_TIME*>(data);
+  if (g_pingLogEnabled) {
+    std::FILE* file = std::fopen("PingLog.txt", "at");
+    if (file) {
+      const std::uint32_t tick = g_pingLogTicks.front();
+      const int elapsed = static_cast<int>(tick - g_pingLogFirstTick);
+      std::fprintf(file, "%10.2f\t%10d\n", static_cast<float>(elapsed) / 1000.0f, timeGetTime() - tick);
+      std::fclose(file);
+    }
+    g_pingLogTicks.pop_front();
+  }
+  if (this->serverTimeSyncCount == 0) {
+    g_session.SetServerTime(packet->time);
+  } else {
+    g_session.SyncServerTime(packet->time);
+  }
+  ++this->serverTimeSyncCount;
+  this->syncAcknowledged = 1;
+  g_session.AddPingSample(timeGetTime() - this->syncRequestTick);
+}
 
 
 
