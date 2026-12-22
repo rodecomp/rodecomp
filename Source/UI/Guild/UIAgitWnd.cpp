@@ -174,8 +174,7 @@ int UIListBoxAgitMenu::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
 
     char* agitName = nullptr;
-    GuildInfo* guildInfo = &g_guildInfo;
-    uint16_t agitId = static_cast<uint16_t>(guildInfo->GetAgitId(this->m_agitIndex));
+    uint16_t agitId = static_cast<uint16_t>(g_guildInfo.GetAgitId(this->m_agitIndex));
 
     g_session.m_hotkeyScript->Call("get_agit_name", "d>s", agitId, &agitName);
     if (strnlen(agitName, 256) != 0) {

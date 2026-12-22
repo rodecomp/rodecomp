@@ -443,13 +443,9 @@ void CUIVScrollBar::SetVisible(int value) {
 // OFFSET: 0x009F2530
 // FUNCTION: fn_14716
 void CUIVScrollBar::SetPosition(int value) {
-  int zero = 0;
-  const int* clamped = &this->maximum;
-  if (this->maximum >= value) {
-    clamped = value < 0 ? &zero : &value;
-  }
+  const int clamped = std::clamp(value, 0, this->maximum);
   if (!this->dragging) {
-    this->position = *clamped;
+    this->position = clamped;
   }
   this->Show(this->total > this->visible);
   this->UpdateThumb();

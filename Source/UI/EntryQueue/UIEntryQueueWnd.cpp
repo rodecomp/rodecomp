@@ -533,15 +533,14 @@ int UIEntryQueueWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
       }
       return 0;
     case ENTRYQUEUE_BUTTON_GUILD: {
-      GuildInfo* guild = &g_guildInfo;
       if (g_session.GetMapProperty13() != 1) {
         if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
           error = MSI_BATTLEFIELD_MSG_WAIT_1MM;
-        } else if (guild->m_guildId < 1) {
+        } else if (g_guildInfo.m_guildId < 1) {
           error = MSI_BATTLEFIELD_MSG_PLZ_GUILDJOIN;
-        } else if (guild->isMaster == 0) {
+        } else if (g_guildInfo.isMaster == 0) {
           error = MSI_BATTLEFIELD_MSG_NOT_GUILDBOSS;
-        } else if (static_cast<unsigned>(g_entryQueueMgr->current->minLevel) < static_cast<unsigned>(guild->onlineMemberCount)) {
+        } else if (static_cast<unsigned>(g_entryQueueMgr->current->minLevel) < static_cast<unsigned>(g_guildInfo.onlineMemberCount)) {
           error = MSI_BATTLEFIELD_MSG_OVER_GUILDMEMBER;
         } else {
           if (this->ConfirmApply(LookupMessage(MSI_BATTLEFIELD_DOYOU_GUILD))) {

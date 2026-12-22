@@ -215,11 +215,10 @@ __declspec(noinline) std::pair<int, int> UILapineBoxWnd::MaterialPosition(int in
 // OFFSET: 0x00602410
 // FUNCTION: fn_04180
 __declspec(noinline) ITEM_INFO UILapineBoxWnd::ReadMaterial(int x, int y) {
-  const ITEM_INFO* first = &this->items[0];
-  for (unsigned int index = 0, count = this->items.size(); index < count; ++index) {
+  for (unsigned int index = 0; index < this->items.size(); ++index) {
     const auto position = this->MaterialPosition(index);
     if (x >= position.first && x <= position.first + 24 && y >= position.second && y <= position.second + 24) {
-      return first[index];
+      return this->items[index];
     }
   }
   return ITEM_INFO(0);

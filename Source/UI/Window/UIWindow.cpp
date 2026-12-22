@@ -1783,7 +1783,7 @@ const std::string UIWindow::DisplayTextTag(const std::string& source, const std:
 
   std::string result("");
 
-  do {
+  while (position != -1) {
     if (position > 0) {
       result += text.substr(0, position);
     }
@@ -1797,7 +1797,7 @@ const std::string UIWindow::DisplayTextTag(const std::string& source, const std:
       text = tail.substr(close + end.size());
       position = static_cast<int>(text.find(begin));
     }
-  } while (position != -1);
+  }
 
   return result + text;
 }
