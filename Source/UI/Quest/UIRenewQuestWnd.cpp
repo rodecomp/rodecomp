@@ -1087,16 +1087,10 @@ void UIRenewQuestWnd::RefreshQuestLists(int type, unsigned int questId) {
 
   const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
   unsigned int index = 0;
-  const unsigned int count = static_cast<unsigned int>(ids.size());
-  if (count != 0) {
-    const unsigned int* id = ids.data();
-    do {
-      if (questId == *id) {
-        break;
-      }
-      ++index;
-      ++id;
-    } while (index < count);
+  for (; index < ids.size(); ++index) {
+    if (questId == ids[index]) {
+      break;
+    }
   }
 
   this->m_selected = index;

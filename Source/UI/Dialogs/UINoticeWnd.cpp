@@ -27,40 +27,36 @@ void UINoticeWnd::LoadNotice() {
   std::fclose(file);
 
   int lineStarts[9999];
-  std::memset(&lineStarts[1], 0, 9995);
+  std::memset(lineStarts, 0, 9999);
 
   int end = 0;
   lineStarts[0] = 0;
   int lineCount = 1;
-  if (size > 0) {
-    char* cursor = buffer;
-    do {
-      switch (*cursor) {
-      case '\n':
-        if (end != 0) {
-          break;
-        }
-        lineStarts[lineCount] = static_cast<int>(cursor + 1 - buffer);
-        ++lineCount;
-        [[fallthrough]];
-      case '\r':
-        *cursor = 0;
-        break;
-      case '^':
-        if (end == 0 && lineCount > this->m_scrollPositions[this->m_index]) {
-          end = lineCount - 1;
-          if (lineCount < 0) {
-            lineCount = 0;
-          }
-        }
+  for (int i = 0; i < size; ++i) {
+    switch (buffer[i]) {
+    case '\n':
+      if (end != 0) {
         break;
       }
-      ++cursor;
-    } while (--size != 0);
-
-    if (end > 0) {
-      lineCount = end - this->m_scrollPositions[this->m_index];
+      lineStarts[lineCount] = i + 1;
+      ++lineCount;
+      [[fallthrough]];
+    case '\r':
+      buffer[i] = 0;
+      break;
+    case '^':
+      if (end == 0 && lineCount > this->m_scrollPositions[this->m_index]) {
+        end = lineCount - 1;
+        if (lineCount < 0) {
+          lineCount = 0;
+        }
+      }
+      break;
     }
+  }
+
+  if (end > 0) {
+    lineCount = end - this->m_scrollPositions[this->m_index];
   }
 
   --lineCount;

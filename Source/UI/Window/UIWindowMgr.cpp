@@ -1758,18 +1758,17 @@ void UIWindowMgr::SendEmotionHotkey(int index) {
   CMode* mode = g_modeMgr.currentMode;
   if (text[0] != '/') {
     g_windowMgr.chatInputText = text;
-    const int& chatTarget = g_session.m_chatTarget;
-    if (chatTarget == 2) {
+    if (g_session.m_chatTarget == 2) {
       if (g_guildInfo.m_guildId != 0) {
         mode->SendMsg(MM_CHAT_GUILD, 0, 0, 0, 0);
         return;
       }
     } else {
-      if (chatTarget == 1 && g_session.PartyCount() != 0) {
+      if (g_session.m_chatTarget == 1 && g_session.PartyCount() != 0) {
         mode->SendMsg(MM_CHAT_PARTY, 0, 0, 0, 0);
         return;
       }
-      if (chatTarget == 3 && g_clanInfo->m_hasClan) {
+      if (g_session.m_chatTarget == 3 && g_clanInfo->m_hasClan) {
         mode->SendMsg(MM_CHAT_CLAN, 0, 0, 0, 0);
         return;
       }

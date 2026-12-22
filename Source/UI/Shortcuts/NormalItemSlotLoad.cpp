@@ -14,7 +14,6 @@
 void CCharacterLinkedUserDataMgr::LoadNormalItemSlots(Json::Value& data) {
   const Json::Value& root = data;
   NormalItemSlotWindow& saved = g_windowMgr.m_normalItemSlotWindow;
-  bool& itemSlotActive = g_session.ItemSlotActive();
 
   const Json::Value& values = root["NormalItemSlot"];
 
@@ -59,5 +58,5 @@ void CCharacterLinkedUserDataMgr::LoadNormalItemSlots(Json::Value& data) {
   }
 
   const Json::Value& active = root["ItemSlotActive"];
-  itemSlotActive = active.isNull() ? true : active.asBool();
+  g_session.ItemSlotActive() = active.isNull() ? true : active.asBool();
 }

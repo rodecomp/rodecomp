@@ -3366,7 +3366,7 @@ void UITabControl::Paint() {
       this->DrawVerticalTab(index);
     }
 
-    if (this->flags.size() >= static_cast<unsigned>(static_cast<int>(this->labels.size())) && this->flags[index]) {
+    if (this->flags.size() >= this->labels.size() && this->flags[index]) {
       const int offset = this->TabOffset(index);
 
       auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\icon_new.bmp")));
@@ -3417,17 +3417,18 @@ void UITextViewEX::Paint() {
           UIString* text = *buttonIt;
           if (StringText(*text) != "\n") {
             text->Show(WINDOW_VISIBLE);
-            x = text->enabled == 0 ? x : x - 5;
+            if (text->enabled != 0) {
+              x -= 5;
+            }
             if (x < 0) {
               x = 0;
             }
-            const bool hasImage = !StringImage(*text).empty();
-            if (hasImage) {
+            if (!StringImage(*text).empty()) {
               text->Move(x, y - 7);
             } else {
               text->Move(x, y);
             }
-            x = x + 5 + text->geometry.width;
+            x += text->geometry.width + 5;
           }
         } while (++buttonIt != buttonEnd);
       }
@@ -3548,9 +3549,7 @@ void UIString::Paint() {
     return;
   }
 
-  std::uint32_t color = (static_cast<std::uint32_t>(static_cast<unsigned char>(this->blue)) << 16) |
-                        (static_cast<std::uint32_t>(static_cast<unsigned char>(this->green)) << 8) |
-                        static_cast<std::uint32_t>(static_cast<unsigned char>(this->red));
+  std::uint32_t color = RGB(this->red, this->green, this->blue);
 
   const char* cur = this->text.c_str();
   const char* end = cur + this->text.size();

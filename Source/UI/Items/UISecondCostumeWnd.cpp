@@ -24,14 +24,13 @@
 // FUNCTION: fn_45701
 int UISecondCostumeWnd::SelectedEntryValue(int tab) const {
   const std::vector<SecondCostumeEntry>& entries = this->m_entries[tab];
-  const int& selected = this->m_selected[tab];
   if (entries.empty()) {
     return 0;
   }
-  if (entries.size() <= static_cast<unsigned>(selected)) {
+  if (entries.size() <= static_cast<unsigned>(this->m_selected[tab])) {
     return 0;
   }
-  return entries[selected].value;
+  return entries[this->m_selected[tab]].value;
 }
 
 // OFFSET: 0x0094F3B0
