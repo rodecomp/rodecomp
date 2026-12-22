@@ -521,6 +521,57 @@ int RemovePath(std::string path, int depth, bool file) {
   return 0;
 }
 
+// OFFSET: 0x00E57FC0
+// FUNCTION: fn_51668
+void DestroyApplicationWindow() {
+  MSG message;
+  while (PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE)) {
+    if (message.message == WM_KEYDOWN && message.wParam == VK_PROCESSKEY) {
+      g_serverLanguage->ProcessKey(ImmGetVirtualKey(message.hwnd));
+    }
+
+    TranslateMessage(&message);
+    DispatchMessageA(&message);
+  }
+
+  if (g_windowDragging == true) {
+    POINT cursor;
+    GetCursorPos(&cursor);
+    const int deltaX = cursor.x - g_windowDragStart.x;
+    const int deltaY = cursor.y - g_windowDragStart.y;
+    if (deltaX != 0 || deltaY != 0) {
+      const int height = g_windowDragRect.bottom - g_windowDragRect.top;
+      const int width = g_windowDragRect.right - g_windowDragRect.left;
+      MoveWindow(hWnd, g_windowDragRect.left + deltaX, g_windowDragRect.top + deltaY, width, height, TRUE);
+    }
+
+    if (0 == (GetAsyncKeyState(VK_LBUTTON) & 0x8000)) {
+      g_windowDragging = false;
+      if (g_serviceOptions.Get(ServiceOption::ConfineCursor)) {
+        ClipApplicationCursor();
+      }
+    }
+  }
+
+  CoUninitialize();
+  DestroyWindow(hWnd);
+}
+
+// OFFSET: 0x00E58790
+// FUNCTION: fn_51670
+bool IsWindows9x() {
+  OSVERSIONINFOEXA version = {};
+  version.dwOSVersionInfoSize = sizeof(version);
+  if (!GetVersionExA(reinterpret_cast<OSVERSIONINFOA*>(&version))) {
+    version.dwOSVersionInfoSize = sizeof(OSVERSIONINFOA);
+    if (!GetVersionExA(reinterpret_cast<OSVERSIONINFOA*>(&version))) {
+      return false;
+    }
+  }
+
+  return version.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS;
+}
+
 // OFFSET: 0x00E58820
 // FUNCTION: fn_24363
 bool RestartFromCommandLine() {
@@ -610,6 +661,18 @@ RECT g_windowDragRect;
 
 // GLOBAL: gl_24400
 POINT g_windowDragStart;
+
+// OFFSET: 0x00E57A80
+// FUNCTION: fn_51656
+void UpdateDataPak() {
+  myGPack::CGPakUpdate update;
+  if (update.Open("data.grf ")) {
+    update.Commit(nullptr);
+  }
+
+  GetCurrentDirectoryA(sizeof(g_applicationDirectory), g_applicationDirectory);
+  RemovePath(FormatOwnedString("%s%s", g_applicationDirectory, "\\skin\\default"), 1, false);
+}
 
 // OFFSET: 0x00E57E60
 // FUNCTION: fn_24361

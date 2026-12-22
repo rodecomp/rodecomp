@@ -21,6 +21,7 @@ namespace myGPack {
     int EncodeBlock(int rounds, const Block64* roundKeys, Block64 input, Block64* output) const;
     int Decode(const std::uint8_t* input, int length, std::uint8_t* output, int* outputLength, int cycle) const;
     int DecodePrefix(const std::uint8_t* input, int length, std::uint8_t* output, int* outputLength) const;
+    int Encode(const std::uint8_t* input, int length, std::uint8_t* output, int* outputLength, int cycle) const;
 
   private:
     /* 0000 */ Block64 m_roundKeys[16];

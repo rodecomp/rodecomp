@@ -82,13 +82,7 @@ void CNProtectGameGuardMgr::Stop() {
   }
 
   const CNProtectGameGuardMgr::lcCSAuthToken& token = this->m_tokens.front();
-  unsigned int counter;
-  {
-    CNProtectGameGuardMgr* const manager = g_nProtectGameGuardMgr;
-    NSyncObject managerLock(&manager->m_lock);
-    counter = manager->authCounter;
-  }
-
+  const unsigned int counter = g_nProtectGameGuardMgr->GetAuthCounter();
   if (token.id == static_cast<int>(counter) && token.bytes.size() != 0) {
     struct CsAuthPacket {
       /* 0000 */ std::uint16_t id;
@@ -194,6 +188,13 @@ const char* CNProtectGameGuardMgr::GameName() {
     return OBFUSCATE_TEXT("Ragnarok", 0x839B27DF8F5967B3ULL);
   }
   }
+}
+
+// OFFSET: 0x0076D840
+// FUNCTION: fn_51673
+unsigned int CNProtectGameGuardMgr::GetAuthCounter() {
+  NSyncObject lock(&this->m_lock);
+  return this->authCounter;
 }
 
 // OFFSET: 0x0076D8A0

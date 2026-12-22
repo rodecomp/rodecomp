@@ -54,6 +54,7 @@ public:
   void Tick();
   bool HasError();
   std::string ErrorMessage();
+  unsigned int GetAuthCounter();
   void SetHwnd(HWND window);
   bool Initialize();
   void IncrementCounter();
