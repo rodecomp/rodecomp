@@ -532,8 +532,30 @@ public:
     this->AddChild(item);
     return item;
   }
+  // OFFSET: 0x009D40B0
+  // FUNCTION: fn_14039
+  // OFFSET: 0x009D4130
+  // FUNCTION: fn_14040
+  // OFFSET: 0x009D41B0
+  // FUNCTION: fn_14041
+  // OFFSET: 0x009D4230
+  // FUNCTION: fn_14042
+  // OFFSET: 0x00A026C0
+  // FUNCTION: fn_14841
+  // OFFSET: 0x00A02740
+  // FUNCTION: fn_14842
+  // OFFSET: 0x00A0D370
+  // FUNCTION: fn_15041
+  // OFFSET: 0x00A76190
+  // FUNCTION: fn_16816
   void Resize(int width, int height) override {
     UIWindow::Resize(width, height);
+    this->AddNewItem();
+    this->scrollBar->Resize(this->scrollBar->geometry.width, height);
+    this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
+    this->scrollBar->SetVisible(this->geometry.height);
+    this->scrollBar->SetPosition(this->scrollBar->position);
+    this->rebind = 1;
   }
   // OFFSET: 0x009D3780
   // FUNCTION: fn_14032

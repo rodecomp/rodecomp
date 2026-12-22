@@ -200,19 +200,6 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A76190
-// FUNCTION: fn_16816
-template <>
-void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->AddNewItem();
-  this->scrollBar->Resize(this->scrollBar->geometry.width, height);
-  this->scrollBar->SetTotal(this->rowHeight * static_cast<int>(this->data.size()) + this->itemY);
-  this->scrollBar->SetVisible(this->geometry.height);
-  this->scrollBar->SetPosition(this->scrollBar->position);
-  this->rebind = 1;
-}
-
 // OFFSET: 0x00A768F0
 // FUNCTION: fn_16833
 void SkillDelayInfoFreezeCallback::operator()(CUIListItem* const& item) {

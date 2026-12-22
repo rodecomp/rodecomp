@@ -81,19 +81,6 @@ void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::s
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A0D370
-// FUNCTION: fn_15041
-template <>
-void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->AddNewItem();
-  this->scrollBar->Resize(this->scrollBar->geometry.width, height);
-  this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
-  this->scrollBar->SetVisible(this->geometry.height);
-  this->scrollBar->SetPosition(this->scrollBar->position);
-  this->rebind = 1;
-}
-
 // OFFSET: 0x00A08410
 // FUNCTION: fn_15021
 bool CUIEquipmentPropertiesWnd::UnusedIsFrameWnd() {
