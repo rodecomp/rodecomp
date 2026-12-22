@@ -21,13 +21,13 @@ namespace {
 // OFFSET: 0x004163F0
 // FUNCTION: fn_49153
 // GLOBAL: gl_25609
-const char* g_emblemDataDownloadPoolName = OBFUSCATE_TEXT("Emblem_Download", 0x17359BF953C367B3ULL);
+const char* g_emblemDataDownloadPoolName = OBFUSCATE_KEY_TEXT("Emblem_Download", 0x17359BF953C367B3ULL);
 
 // OFFSET: 0x005E9C00
 // FUNCTION: fn_03963
 CEmblemDataDownloadAsyncWork::CEmblemDataDownloadAsyncWork()
     : NAsyncWork(g_emblemDataDownloadPoolName), m_accountId(0), m_guildId(0), m_version(0), m_responseCode(500),
-      m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0xC52FB5FBB94FF917ULL)), sourceFile, 29) {
+      m_diagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0xC52FB5FBB94FF917ULL)), sourceFile, 29) {
 }
 
 // OFFSET: 0x005E9F00
@@ -52,7 +52,7 @@ void CEmblemDataDownloadAsyncWork::Bind(
   this->m_accountName = accountName;
   this->m_guildId = guildId;
   this->m_version = version;
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x93E7A3A1F587CDC5ULL)), sourceFile, 57);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0x93E7A3A1F587CDC5ULL)), sourceFile, 57);
 }
 
 // OFFSET: 0x005EA430
@@ -67,18 +67,18 @@ bool CEmblemDataDownloadAsyncWork::Execute() {
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
 
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x59278F63D79F3DA1ULL), account, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x3375B1C7DBB5FD55ULL), name, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("GDID", 0x1D6D75EDE7CD311FULL), guild, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("Version", 0xD98F03A52D35636DULL), version, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), account, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x3375B1C7DBB5FD55ULL), name, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("GDID", 0x1D6D75EDE7CD311FULL), guild, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("Version", 0xD98F03A52D35636DULL), version, 4);
 
   if (handler.Perform() == 0) {
     this->m_responseCode = static_cast<int>(handler.ResponseCode());
     this->m_response = handler.Response();
-    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_BYTES_TEXT("good", 0x0F0F8B6B8F9D19D1ULL)), sourceFile, 96);
+    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_KEY_TEXT("good", 0x0F0F8B6B8F9D19D1ULL)), sourceFile, 96);
   } else {
-    this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("fail", 0xD3755DD95F47A909ULL)), sourceFile, 105);
+    this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("fail", 0xD3755DD95F47A909ULL)), sourceFile, 105);
   }
 
   return false;
