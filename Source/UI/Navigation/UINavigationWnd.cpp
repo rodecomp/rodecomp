@@ -448,6 +448,14 @@ void UINavigationWnd::RefreshRouteList() {
   }
 }
 
+// OFFSET: 0x00933E10
+// FUNCTION: fn_52256
+void UINavigationWnd::SetHeight(int height) {
+  const int raised = height >= 338 ? height : 338;
+  this->m_saved->height = raised > 338 ? 338 : raised;
+  this->ApplyMinimized();
+}
+
 // OFFSET: 0x0093EB60
 // FUNCTION: fn_12776
 void UINavigationWnd::ApplyMinimized() {
@@ -894,9 +902,7 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     }
   case UM_RESIZE:
     if (argument1 == 7) {
-      const int height = (std::min)(std::ranges::max(static_cast<int>(argument3), 0x152), 0x152);
-      this->m_saved->height = height;
-      this->ApplyMinimized();
+      this->SetHeight(argument3);
     }
     break;
   default:
