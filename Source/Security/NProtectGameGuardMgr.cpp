@@ -190,6 +190,25 @@ const char* CNProtectGameGuardMgr::GameName() {
   }
 }
 
+// OFFSET: 0x0076D5E0
+// FUNCTION: fn_51671
+const char* CNProtectGameGuardMgr::GetInfo() {
+  NSyncObject lock(&this->m_lock);
+  if (this == nullptr) {
+    return OBFUSCATE_TEXT("unknown", 0x793F370985ED674FULL);
+  }
+
+  if (this->m_gameLib == nullptr) {
+    return OBFUSCATE_TEXT("unknown", 0xCB1D253B7FE1F563ULL);
+  }
+
+  if (sub_E92780() == nullptr) {
+    return OBFUSCATE_TEXT("unknown", 0x7115D9F973F913C9ULL);
+  }
+
+  return sub_E92780();
+}
+
 // OFFSET: 0x0076D840
 // FUNCTION: fn_51673
 unsigned int CNProtectGameGuardMgr::GetAuthCounter() {
