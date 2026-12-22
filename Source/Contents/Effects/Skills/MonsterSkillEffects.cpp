@@ -2157,11 +2157,11 @@ void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
   CActRes* actionResource = object->GetActRes();
   CSprRes* spriteResource = object->GetSprite();
 
-  for (int action = 0; action < static_cast<int>(actionResource->animations.size()); ++action) {
+  for (int action = 0; action < static_cast<int>(actionResource->AnimationCount()); ++action) {
     int frameCount = static_cast<int>(actionResource->FrameCount(action));
     for (int frameIndex = 0; frameIndex < frameCount; ++frameIndex) {
       const ActionFrame& frame = actionResource->Frame(action, frameIndex);
-      const int cellCount = static_cast<int>(frame.cells.size());
+      const int cellCount = static_cast<int>(frame.CellCount());
       for (int cellIndex = 0; cellIndex < cellCount; ++cellIndex) {
         std::string info;
         info += std::string(actionResource->GetName()) + " a:" + std::to_string(action) + ", mo:" + std::to_string(frameIndex) +

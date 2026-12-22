@@ -30,6 +30,10 @@ struct ActionFrame {
   ActionFrame() noexcept = default;
   void InitializeCells(unsigned cellCount);
   const SpriteFrameCell& Cell(unsigned index) const;
+  // INLINED
+  unsigned CellCount() const {
+    return this->cells.size();
+  }
 };
 
 struct ActionAnimation {
@@ -51,6 +55,10 @@ public:
   const ActionAnimation& Animation(unsigned index) const;
   const ActionFrame& Frame(unsigned animation, unsigned frame) const;
   unsigned FrameCount(unsigned animation) const;
+  // INLINED
+  unsigned AnimationCount() const {
+    return this->animations.size();
+  }
   float Speed(unsigned index) const;
   const char* Sound(unsigned index) const;
   /* 0110 */ std::vector<ActionAnimation> animations;
