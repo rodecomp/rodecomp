@@ -31,6 +31,7 @@ public:
   void InitJobGroups();
   void InitJobCodes();
   void Init();
+  bool IsArcherOrThief(JobId job);
   bool IsJobAllowed(JobId job, unsigned long code);
 };
 

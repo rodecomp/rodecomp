@@ -398,6 +398,21 @@ void CJobCodeForItem::Init() {
   this->InitJobCodes();
 }
 
+// OFFSET: 0x006CCB40
+// FUNCTION: fn_52164
+bool CJobCodeForItem::IsArcherOrThief(JobId job) {
+  const auto archers = this->m_jobGroups.find(4);
+  if (this->m_jobGroups.end() != archers) {
+    return archers->second.end() != archers->second.find(job);
+  }
+
+  const auto thieves = this->m_jobGroups.find(6);
+  if (this->m_jobGroups.end() != thieves) {
+    return thieves->second.end() != thieves->second.find(job);
+  }
+  return false;
+}
+
 // OFFSET: 0x006CCBE0
 // FUNCTION: fn_06467
 bool CJobCodeForItem::IsJobAllowed(JobId job, unsigned long code) {
