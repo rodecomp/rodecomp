@@ -172,32 +172,6 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A6DA80
-// FUNCTION: fn_16674
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->AddNewItem();
-  this->scrollBar->Resize(this->scrollBar->geometry.width, height);
-  this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
-  this->scrollBar->SetVisible(this->geometry.height);
-  this->scrollBar->SetPosition(this->scrollBar->position);
-  this->rebind = 1;
-}
-
-// OFFSET: 0x00A6DB00
-// FUNCTION: fn_16675
-template <>
-void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->AddNewItem();
-  this->scrollBar->Resize(this->scrollBar->geometry.width, height);
-  this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
-  this->scrollBar->SetVisible(this->geometry.height);
-  this->scrollBar->SetPosition(this->scrollBar->position);
-  this->rebind = 1;
-}
-
 template <class T, class D> struct ListHighlightCallback {
   virtual ~ListHighlightCallback() = default;
 

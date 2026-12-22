@@ -690,19 +690,6 @@ void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItem
   this->scrollBar->SetVisible(this->geometry.height);
 }
 
-// OFFSET: 0x00A53F00
-// FUNCTION: fn_16235
-template <>
-void CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->AddNewItem();
-  this->scrollBar->Resize(this->scrollBar->geometry.width, height);
-  this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
-  this->scrollBar->SetVisible(this->geometry.height);
-  this->scrollBar->SetPosition(this->scrollBar->position);
-  this->rebind = 1;
-}
-
 namespace OngoingQuestInfo {
 // OFFSET: 0x00A54EA0
 // FUNCTION: fn_16291

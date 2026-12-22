@@ -435,15 +435,5 @@ template <>
 void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::AddNewItem();
 template <>
 void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::AddNewItem();
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::Resize(int width, int height);
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::Resize(int width, int height);
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::Resize(int width, int height);
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::Resize(int width, int height);
-template <>
-void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::Resize(int width, int height);
 
 #endif

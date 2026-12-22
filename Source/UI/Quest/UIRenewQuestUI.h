@@ -122,8 +122,6 @@ public:
 
 template <>
 void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddNewItem();
-template <>
-void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::Resize(int width, int height);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RenewQuestUI::CUIQuestItem) == 0x110);
