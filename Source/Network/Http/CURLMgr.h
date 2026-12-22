@@ -12,6 +12,7 @@ class CCURLMgr {
 public:
   CCURLMgr();
   virtual ~CCURLMgr();
+  void Release();
   static bool Initialize();
   static void Shutdown();
   static CCURLMgr* GetInstance();

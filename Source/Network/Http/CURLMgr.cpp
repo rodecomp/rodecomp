@@ -18,11 +18,7 @@ CCURLMgr::CCURLMgr() : m_module(nullptr) {
 // OFFSET: 0x005E8F10
 // FUNCTION: fn_48567
 CCURLMgr::~CCURLMgr() {
-  this->globalCleanup();
-  if (this->m_module) {
-    FreeLibrary(this->m_module);
-    this->m_module = nullptr;
-  }
+  this->Release();
 }
 
 // OFFSET: 0x005E91D0
@@ -68,6 +64,16 @@ bool CCURLMgr::Initialize() {
   }
 
   return true;
+}
+
+// OFFSET: 0x005E9400
+// FUNCTION: fn_51949
+void CCURLMgr::Release() {
+  this->globalCleanup();
+  if (this->m_module) {
+    FreeLibrary(this->m_module);
+    this->m_module = nullptr;
+  }
 }
 
 // OFFSET: 0x005E9420
