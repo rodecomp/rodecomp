@@ -202,6 +202,7 @@ public:
 class CUIUpgradeRandom : public CUIUpgradeEnchantPage {
 public:
   using CUIUpgradeEnchantPage::CUIUpgradeEnchantPage;
+  ~CUIUpgradeRandom() override;
 
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -212,6 +213,7 @@ public:
 class CUIUpgradePerfect : public CUIUpgradeEnchantPage {
 public:
   using CUIUpgradeEnchantPage::CUIUpgradeEnchantPage;
+  ~CUIUpgradePerfect() override;
 
   /* 00B8 */ bool isUpgrade = false;
 

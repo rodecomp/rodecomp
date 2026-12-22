@@ -254,6 +254,7 @@ public:
 class CUITabButton : public CUIImageTextButton {
 public:
   CUITabButton();
+  ~CUITabButton() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
   void OnMouseEnter() override;

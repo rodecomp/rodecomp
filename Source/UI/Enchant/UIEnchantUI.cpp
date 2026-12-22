@@ -1991,3 +1991,15 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   resetButton->page = this->resetPage;
   this->tab->Select(normalButton);
 }
+
+// OFFSET: 0x009F8560
+// FUNCTION: fn_51319
+CUITabButton::~CUITabButton() = default;
+
+// OFFSET: 0x009F86C0
+// FUNCTION: fn_51252
+EnchantUI::CUIUpgradePerfect::~CUIUpgradePerfect() = default;
+
+// OFFSET: 0x009F8720
+// FUNCTION: fn_51251
+EnchantUI::CUIUpgradeRandom::~CUIUpgradeRandom() = default;
