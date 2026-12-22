@@ -11262,6 +11262,83 @@ void CGameMode::RefreshRegisteredWindows() {
   }
 }
 
+// OFFSET: 0x00CED0D0
+// FUNCTION: fn_52213
+char* CGameMode::MakeTickText(char* output, int length) {
+  if (length == 0) {
+    length = 4;
+  }
+
+  char text[20] = {};
+  unsigned int seed = timeGetTime() >> length;
+  seed ^= timeGetTime();
+  _ltoa(seed, text, 16);
+  const int last = static_cast<int>(std::strlen(text)) - 1;
+  int position = last;
+  for (int index = 0; index < length; ++index) {
+    output[index] = position >= 0 ? text[position] : text[last];
+    --position;
+  }
+
+  output[length - 1] = '\0';
+  return output;
+}
+
+// OFFSET: 0x00CD3450
+// FUNCTION: fn_52214
+void CGameMode::RefuseBlockedWhispers() {
+  const std::set<std::string>& names = g_whisperBlockMgr->Names();
+  std::for_each(names.begin(), names.end(), [this](std::string name) { this->ExecuteTalkType(TT_REQ_WHISPER_PC_EX, &name); });
+}
+
+// OFFSET: 0x00CFF510
+// FUNCTION: fn_52215
+void CGameMode::AppendTextFile(const char* name, const char* text, bool stamped) {
+  SYSTEMTIME localTime;
+  GetLocalTime(&localTime);
+  std::uint32_t time = ((localTime.wHour << 8 | static_cast<short>(localTime.wMinute)) << 8) | static_cast<short>(localTime.wSecond);
+
+  CFile file;
+  char path[256];
+  GetCurrentDirectoryA(sizeof(path), path);
+  char* data = std::strstr(path, "\\data");
+  int size = 0;
+  if (data) {
+    std::memcpy(path, path, data - path);
+  }
+  std::strcat(path, "\\");
+  std::strcat(path, name);
+
+  char* buffer;
+  if (file.Open(path, 0, true, false)) {
+    size = file.GetSize();
+    buffer = new char[size];
+    file.Read(buffer, size);
+    file.Close();
+  }
+
+  file.Open(path, 0x1001, true, false);
+  if (size) {
+    file.Write(buffer, size);
+  }
+
+  std::string line = text;
+  if (stamped) {
+    char stamp[256];
+    const int hour = (time >> 16) & 0xFF;
+    const int minute = (time >> 8) & 0xFF;
+    const int second = time & 0xFF;
+    sprintf(stamp, " [%2d : %2d : %2d : %2d] ", hour, minute, second, localTime.wMilliseconds);
+    line += stamp;
+  }
+  line += "\r\n";
+  file.Write(line.c_str(), line.size());
+  file.Close();
+  if (size) {
+    delete[] buffer;
+  }
+}
+
 // OFFSET: 0x00CED720
 // FUNCTION: fn_51506
 bool CGameMode::ConsumeWheelDelay(std::uint32_t delay) {

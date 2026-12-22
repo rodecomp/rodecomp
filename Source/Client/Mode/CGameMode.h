@@ -512,6 +512,9 @@ public:
   void DrawTimeAttack();
   void ClearExpiredSprites();
   bool ConsumeWheelDelay(std::uint32_t delay);
+  char* MakeTickText(char* output, int length);
+  void RefuseBlockedWhispers();
+  void AppendTextFile(const char* name, const char* text, bool stamped);
   void ReceiveWhisperAck2(const unsigned char* data);
   void ReceiveGameGuardAuth(const unsigned char* data);
   void ReceiveActorHonor(const unsigned char* data);
