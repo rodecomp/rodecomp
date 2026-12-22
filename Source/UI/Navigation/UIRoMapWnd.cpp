@@ -550,33 +550,34 @@ bool UIRoMapWnd::LocateRecord(WorldViewRecord& record) {
   return false;
 }
 
-// INLINED
-static bool CreateRecordAt(WorldViewRecord*& record, int x, int y) {
-  if (record) {
-    delete record;
-    record = nullptr;
+// OFFSET: 0x00940B80
+// FUNCTION: fn_51380
+void UIRoMapWnd::SelectRecordAt(int x, int y) {
+  if (this->selectedRecord) {
+    delete this->selectedRecord;
+    this->selectedRecord = nullptr;
   }
 
   unsigned int mapIndex = 0;
   CWorldViewWorld* world = g_worldViewMgr.CurrentWorld();
   if (!world) {
-    return false;
+    return;
   }
 
   CWorldViewField* field = world->FieldAt(mapIndex, x, y);
   if (!field) {
-    return false;
+    return;
   }
 
   const int mapId = world->maps[mapIndex]->id;
-  record = new WorldViewRecord();
-  record->worldIndex = g_worldViewMgr.currentWorld;
-  record->mapIndex = mapId;
-  record->name = field->name;
-  record->area = field->area;
+  this->selectedRecord = new WorldViewRecord();
+  this->selectedRecord->worldIndex = g_worldViewMgr.currentWorld;
+  this->selectedRecord->mapIndex = mapId;
+  this->selectedRecord->name = field->name;
+  this->selectedRecord->area = field->area;
 
-  record->screenArea = world->maps[mapIndex]->area;
-  return true;
+  this->selectedRecord->screenArea = world->maps[mapIndex]->area;
+  this->Invalidate();
 }
 
 // OFFSET: 0x00932920
@@ -603,9 +604,7 @@ void UIRoMapWnd::OnMouseMove(int x, int y) {
 
   this->Invalidate();
 
-  if (CreateRecordAt(this->selectedRecord, x, y)) {
-    this->Invalidate();
-  }
+  this->SelectRecordAt(x, y);
 }
 
 // OFFSET: 0x0091DBB0
