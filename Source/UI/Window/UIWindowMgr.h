@@ -751,6 +751,7 @@ public:
   bool IsLastFocus(UIWindow* value);
   bool IsBlockedByMacroCheck(const int& id);
   void FocusPrevious();
+  UIWindow* GetPreviousFocus();
   void RefreshFocus(UIWindow* const& excludedRoot);
   void SetPressedWindowRoot(UIWindow* window);
   bool IsHoverOnWindow01C8Button();

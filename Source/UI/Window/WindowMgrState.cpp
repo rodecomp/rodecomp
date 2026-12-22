@@ -129,6 +129,18 @@ void UIWindowMgr::BroadcastMouseCheck(int x, int y) {
   }
 }
 
+// OFFSET: 0x00A91700
+// FUNCTION: fn_52133
+UIWindow* UIWindowMgr::GetPreviousFocus() {
+  if (this->hoverWindow) {
+    UIWindow* previous = this->hoverWindow->parent->PreviousFocusable(this->hoverWindow);
+    if (previous && previous->IsEditable()) {
+      return previous;
+    }
+  }
+  return nullptr;
+}
+
 // OFFSET: 0x00A91730
 // FUNCTION: fn_17164
 UIWindow* UIWindowMgr::FindItemWindow(int accountId) {
