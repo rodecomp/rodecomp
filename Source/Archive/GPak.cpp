@@ -107,13 +107,6 @@ namespace {
   char SwapNibbles(char c) {
     return static_cast<char>((c << 4) | ((c >> 4) & 0x0F));
   }
-
-  // INLINED
-  void ModifyString(char* dest, const char* src, std::int32_t size) {
-    for (std::int32_t i = 0; i < size; ++i) {
-      dest[i] = SwapNibbles(src[i]);
-    }
-  }
 }
 
 struct PakLinkNode {
@@ -167,6 +160,20 @@ inline void CGPak::Clear() {
   this->m_tableOffset = 0;
   this->m_tableSize = 0;
   this->m_scratch.clear();
+}
+
+// OFFSET: 0x00AEBD20
+// FUNCTION: fn_51914
+void CGPak::ModifyString(char* dest, const char* src) {
+  this->ModifyString(dest, src, static_cast<std::int32_t>(std::strlen(src) + 1));
+}
+
+// OFFSET: 0x00AEBD70
+// FUNCTION: fn_51919
+void CGPak::ModifyString(char* dest, const char* src, std::int32_t size) {
+  for (std::int32_t i = 0; i < size; ++i) {
+    dest[i] = SwapNibbles(src[i]);
+  }
 }
 
 // OFFSET: 0x00AEBDB0
@@ -247,7 +254,7 @@ bool CGPak::ReadTableV1() {
     cursor += sizeof(std::uint32_t);
     char name[256];
     if (this->m_version < 0x101) {
-      ModifyString(name, reinterpret_cast<const char*>(cursor), static_cast<std::int32_t>(std::strlen(reinterpret_cast<const char*>(cursor)) + 1));
+      this->ModifyString(name, reinterpret_cast<const char*>(cursor));
     } else if (this->m_version <= 0x103) {
       std::int32_t number;
       int decodedLength;
@@ -255,7 +262,7 @@ bool CGPak::ReadTableV1() {
       std::uint8_t key[8];
       char digits[20];
       cursor += 2;
-      ModifyString(name, reinterpret_cast<const char*>(cursor), length - 6);
+      this->ModifyString(name, reinterpret_cast<const char*>(cursor), length - 6);
       if (this->m_version == 0x101) {
         number = 95000 - i * 2 + 1;
       } else {
