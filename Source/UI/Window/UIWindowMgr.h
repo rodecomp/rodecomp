@@ -813,6 +813,8 @@ public:
   bool HasNpcInputWindow();
   bool OpensWhisperWindow(bool isFriend);
   bool ProcessDialogCharacter(int character, int unused);
+  void BroadcastToggle(int argument);
+  void BroadcastMouseCheck(int x, int y);
 };
 
 extern UIWindowMgr g_windowMgr;

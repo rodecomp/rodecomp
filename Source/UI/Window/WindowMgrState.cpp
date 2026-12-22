@@ -111,6 +111,24 @@ UIWindow* UIWindowMgr::GetHoverWindow() {
   return this->hoverWindow;
 }
 
+// OFFSET: 0x00AAADA0
+// FUNCTION: fn_52185
+void UIWindowMgr::BroadcastToggle(int argument) {
+  for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+    if ((*it)->IsFrameWnd()) {
+      (*it)->SendMsg(nullptr, UM_TOGGLEPUSH, argument, 0, 0, 0);
+    }
+  }
+}
+
+// OFFSET: 0x00AAB8E0
+// FUNCTION: fn_52188
+void UIWindowMgr::BroadcastMouseCheck(int x, int y) {
+  for (auto it = this->rendered.rbegin(); it != this->rendered.rend(); ++it) {
+    (*it)->OnMouseCheck(x, y);
+  }
+}
+
 // OFFSET: 0x00A91730
 // FUNCTION: fn_17164
 UIWindow* UIWindowMgr::FindItemWindow(int accountId) {
