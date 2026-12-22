@@ -46,6 +46,8 @@ struct ChangeMaterialRecipe {
       : materials(materials), products(products), type(type) {
   }
 
+  bool HasSameMaterials(const ChangeMaterialRecipe& other) const;
+
   /* 0000 */ std::vector<ChangeMaterialEntry> materials;
   /* 000C */ std::vector<ChangeMaterialProduct> products;
   /* 0018 */ int type;
@@ -69,6 +71,8 @@ struct MaterialKey {
   // INLINED
   __forceinline MaterialKey(const MaterialKey& other) : itemIds(other.itemIds) {
   }
+
+  bool operator<(const MaterialKey& other) const;
 
   /* 0000 */ std::vector<int> itemIds;
 };
@@ -113,6 +117,7 @@ public:
   bool Load();
   // INLINED
   std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess> GetLibrary() const { return this->m_library; }
+  std::pair<unsigned int, std::vector<ChangeMaterialEntry>> FindProducts(std::vector<ChangeMaterialEntry>& materials);
   ChangeMaterialResult InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type);
 
   /* 0000 */ std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess> m_library;

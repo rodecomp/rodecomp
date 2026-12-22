@@ -6,11 +6,7 @@
 // FUNCTION: fn_03955
 CCURLPostHander::CCURLPostHander(std::string url) : m_url(url), m_headers(nullptr), m_last(nullptr), m_form(nullptr), m_easy(nullptr) {
   this->m_enabled = false;
-  this->m_easy = g_curlMgr->easyInit();
-  if (this->m_easy) {
-    this->m_headers = g_curlMgr->slistAppend(this->m_headers, "Content-Type: multipart/form-data");
-    this->m_headers = g_curlMgr->slistAppend(this->m_headers, "Expect: 100-continue");
-    this->m_headers = g_curlMgr->slistAppend(this->m_headers, "Connection: keep-alive");
+  if (this->Open()) {
     this->m_enabled = true;
   }
 }
@@ -18,6 +14,26 @@ CCURLPostHander::CCURLPostHander(std::string url) : m_url(url), m_headers(nullpt
 // OFFSET: 0x005E9710
 // FUNCTION: fn_03956
 CCURLPostHander::~CCURLPostHander() {
+  this->Close();
+}
+
+// OFFSET: 0x005E98A0
+// FUNCTION: fn_51689
+bool CCURLPostHander::Open() {
+  this->m_easy = g_curlMgr->easyInit();
+  if (!this->m_easy) {
+    return false;
+  }
+
+  this->m_headers = g_curlMgr->slistAppend(this->m_headers, "Content-Type: multipart/form-data");
+  this->m_headers = g_curlMgr->slistAppend(this->m_headers, "Expect: 100-continue");
+  this->m_headers = g_curlMgr->slistAppend(this->m_headers, "Connection: keep-alive");
+  return true;
+}
+
+// OFFSET: 0x005E9900
+// FUNCTION: fn_51690
+void CCURLPostHander::Close() {
   if (this->m_easy) {
     g_curlMgr->easyCleanup(this->m_easy);
     this->m_easy = nullptr;

@@ -15,6 +15,7 @@ public:
   static bool Initialize();
   static void Shutdown();
   static CCURLMgr* GetInstance();
+  bool Load();
   std::string ToUtf8(std::string text);
   std::string FromUtf8(std::string text);
 
