@@ -1334,6 +1334,7 @@ public:
   std::vector<unsigned char> BuildEntryQueueReplayRecords();
   std::vector<unsigned char> BuildRenewQuestReplayRecords();
   std::vector<unsigned char> BuildMessengerReplayRecords();
+  std::vector<unsigned char> BuildMapPropertyPacket() const;
   std::vector<char> BuildSkillListReplayPacket(short id);
   void SetHomunculusAutoFeed(bool enabled);
   void SetPetAutoFeed(bool enabled);

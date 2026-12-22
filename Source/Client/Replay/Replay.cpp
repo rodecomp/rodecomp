@@ -77,6 +77,11 @@ struct ReplayStatusPacket {
   /* 0015 */ unsigned char padding_0015[8];
 };
 
+struct ReplayMapPropertyPacket {
+  /* 0000 */ std::uint16_t id;
+  /* 0002 */ std::int16_t type;
+};
+
 struct ReplaySkillInfo {
   /* 0000 */ std::uint16_t id;
   /* 0002 */ int type;
@@ -100,6 +105,7 @@ static_assert(sizeof(ReplaySkillInfoListHeader) == 4);
 static_assert(sizeof(ReplayMetadataTag) == 6);
 static_assert(sizeof(ReplayRecordHeader) == 10);
 static_assert(sizeof(ReplayStatusPacket) == 29);
+static_assert(sizeof(ReplayMapPropertyPacket) == 4);
 static_assert(offsetof(ReplayStatusPacket, mode) == 17);
 // OFFSET: 0x00B84570
 // FUNCTION: fn_19317
@@ -948,6 +954,12 @@ __forceinline bool Replay::OpenFile(const char* path, int mode, int, int) {
   return false;
 }
 
+// OFFSET: 0x00B84850
+// FUNCTION: fn_52117
+bool Replay::IsLive() const {
+  return this->state == REPLAY_STATE_RECORDING || this->state == REPLAY_STATE_IDLE || this->state == REPLAY_STATE_RECORDING_MAP_CHANGE;
+}
+
 // OFFSET: 0x00B84870
 // FUNCTION: fn_49165
 __forceinline bool ReplayFileList::PathExists() {
@@ -1502,6 +1514,16 @@ std::vector<unsigned char> CSession::BuildShopReplayRecords() {
   }
   AppendBytes(records, MakeReplayTaggedRecord(REPLAY_CHUNK_SHOPS_END, nullptr, 0));
   return records;
+}
+
+// OFFSET: 0x00E42540
+// FUNCTION: fn_52120
+std::vector<unsigned char> CSession::BuildMapPropertyPacket() const {
+  std::vector<unsigned char> bytes(sizeof(ReplayMapPropertyPacket), 0);
+  ReplayMapPropertyPacket* packet = reinterpret_cast<ReplayMapPropertyPacket*>(bytes.data());
+  packet->id = ID_ZC_NOTIFY_MAPPROPERTY2;
+  packet->type = static_cast<std::int16_t>(this->mapPropertyId);
+  return bytes;
 }
 
 // OFFSET: 0x00E42600

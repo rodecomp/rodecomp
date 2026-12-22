@@ -328,19 +328,7 @@ void CDCBitmap::CopyRegion(
 
       if (alpha) {
         const std::uint32_t target = this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width];
-        const std::uint64_t targetAlpha = target >> 24;
-        const std::int64_t targetChannels[3] = {GetBValue(target), GetGValue(target), GetRValue(target)};
-        const std::int64_t sourceAlpha = input >> 24;
-        const std::int64_t sourceChannels[3] = {GetBValue(input), GetGValue(input), GetRValue(input)};
-        int channels[3] = {};
-
-        for (std::int64_t channel = 0; channel < 3; ++channel) {
-          channels[channel] = static_cast<int>(sourceChannels[channel] * sourceAlpha / 255 + targetChannels[channel] * (255 - sourceAlpha) / 255);
-        }
-
-        const std::uint32_t outputAlpha = sourceAlpha < targetAlpha ? targetAlpha : sourceAlpha;
-        this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] =
-          (outputAlpha << 24) + ((channels[0] & 0xFF) << 16) + ((channels[1] & 0xFF) << 8) + (channels[2] & 0xFF);
+        this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] = this->BlendPixel(target, input);
       } else {
         this->m_bitmap.pixels[destinationX + destinationY * this->m_bitmap.width] = input;
       }
@@ -351,6 +339,23 @@ void CDCBitmap::CopyRegion(
 // INLINED
 static std::uint32_t PackPixel(unsigned alpha, unsigned red, unsigned green, unsigned blue) {
   return ((((alpha << 8) + static_cast<unsigned char>(red)) << 8) + static_cast<unsigned char>(green) << 8) + static_cast<unsigned char>(blue);
+}
+
+// OFFSET: 0x00547520
+// FUNCTION: fn_52115
+std::uint32_t CDCBitmap::BlendPixel(std::uint32_t target, std::uint32_t source) {
+  const std::uint64_t targetAlpha = target >> 24;
+  const std::int64_t targetChannels[3] = {GetBValue(target), GetGValue(target), GetRValue(target)};
+  const std::int64_t sourceAlpha = source >> 24;
+  const std::int64_t sourceChannels[3] = {GetBValue(source), GetGValue(source), GetRValue(source)};
+  int channels[3] = {};
+
+  for (std::int64_t channel = 0; channel < 3; ++channel) {
+    channels[channel] = static_cast<int>(sourceChannels[channel] * sourceAlpha / 255 + targetChannels[channel] * (255 - sourceAlpha) / 255);
+  }
+
+  const std::uint32_t outputAlpha = sourceAlpha < targetAlpha ? targetAlpha : sourceAlpha;
+  return (outputAlpha << 24) + ((channels[0] & 0xFF) << 16) + ((channels[1] & 0xFF) << 8) + (channels[2] & 0xFF);
 }
 
 // INLINED

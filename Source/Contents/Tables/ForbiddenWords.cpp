@@ -19,6 +19,11 @@ ForbiddenWords g_forbiddenWords;
 // GLOBAL: gl_24642
 static CCommonObject g_forbiddenWordsObject;
 
+// OFFSET: 0x00AE5DD0
+// FUNCTION: fn_52116
+ForbiddenWords::ForbiddenWords() {
+}
+
 // OFFSET: 0x00AE5EE0
 // FUNCTION: fn_48711
 ForbiddenWords::~ForbiddenWords() {
