@@ -508,6 +508,7 @@ public:
   void ReceiveCartOff(const unsigned char* data);
   void ReceiveStoreClosed(const unsigned char* data);
   void ReceiveExchangeItemUndo(const unsigned char* data);
+  void UpdateRegisteredWindows();
   void RefreshRegisteredWindows();
   void DrawTimeAttack();
   void ClearExpiredSprites();

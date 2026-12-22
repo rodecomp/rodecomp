@@ -19,6 +19,12 @@ NIPAddr::NIPAddr(std::string text) {
   this->SetAddress(text);
 }
 
+// OFFSET: 0x00734A50
+// FUNCTION: fn_52155
+NIPAddr::NIPAddr() {
+  this->address = 0;
+}
+
 // OFFSET: 0x00734BD0
 // FUNCTION: fn_07601
 NIPAddr::~NIPAddr() {

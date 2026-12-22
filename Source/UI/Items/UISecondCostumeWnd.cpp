@@ -20,6 +20,12 @@
 #include "Script/LuaScript.h"
 #include "Resource/MSGSTRINGID.h"
 
+// OFFSET: 0x00947320
+// FUNCTION: fn_52157
+SecondCostumeEntry::SecondCostumeEntry() {
+  this->value = 0;
+}
+
 // OFFSET: 0x0094F320
 // FUNCTION: fn_45701
 int UISecondCostumeWnd::SelectedEntryValue(int tab) const {

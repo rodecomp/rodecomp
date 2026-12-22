@@ -476,6 +476,15 @@ void CGameMode::UpdateBalloons() {
   }
 }
 
+// OFFSET: 0x00CE2840
+// FUNCTION: fn_52135
+void CGameMode::UpdateRegisteredWindows() {
+  if (timeGetTime() > this->windowInvalidateTick + 1000) {
+    g_windowMgr.InvalidateRegisteredWindows();
+    this->windowInvalidateTick = timeGetTime();
+  }
+}
+
 // OFFSET: 0x00CE2880
 // FUNCTION: fn_21334
 int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {

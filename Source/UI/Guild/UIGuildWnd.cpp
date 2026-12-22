@@ -613,6 +613,15 @@ void UIGuildInfoManageWnd::OnProcess() {
   }
 }
 
+// OFFSET: 0x009656F0
+// FUNCTION: fn_52156
+void RequestGuildInfo() {
+  g_guildInfo.infoRequested = 1;
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_INFO, 0, 0, 0);
+  g_guildInfo.membersRequested = 1;
+  g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_MEMBERS, 0, 0, 0);
+}
+
 // OFFSET: 0x009656A0
 // FUNCTION: fn_13140
 void UIGuildWnd::StoreInfo() {

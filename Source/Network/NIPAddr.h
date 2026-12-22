@@ -6,6 +6,7 @@
 
 class NIPAddr {
 public:
+  NIPAddr();
   explicit NIPAddr(std::string text);
   virtual ~NIPAddr();
   static std::uint32_t GetHostAddress(unsigned char scope);

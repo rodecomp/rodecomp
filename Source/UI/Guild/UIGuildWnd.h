@@ -64,6 +64,7 @@ enum GuildMemberColumn : int {
 };
 
 bool CompareWideText(const char* left, const char* right);
+void RequestGuildInfo();
 
 class UIGuildWnd : public UIFrameWnd {
 public:
