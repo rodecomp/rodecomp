@@ -295,6 +295,10 @@ UIGuildBanishedMemberWnd::UIGuildBanishedMemberWnd()
     : UIGuildWnd() {
 }
 
+// OFFSET: 0x00954D90
+// FUNCTION: fn_51174
+UIGuildBanishedMemberWnd::~UIGuildBanishedMemberWnd() = default;
+
 // OFFSET: 0x009539C0
 // FUNCTION: fn_12997
 UIGuildInfoManageWnd::UIGuildInfoManageWnd()
@@ -333,6 +337,10 @@ UIGuildMemberManageWnd::UIGuildMemberManageWnd()
 UIGuildNoticeWnd::UIGuildNoticeWnd() : UIGuildWnd() {
 }
 
+// OFFSET: 0x00954FF0
+// FUNCTION: fn_51175
+UIGuildNoticeWnd::~UIGuildNoticeWnd() = default;
+
 // OFFSET: 0x00953D70
 // FUNCTION: fn_13001
 UIGuildPositionManageWnd::UIGuildPositionManageWnd()
@@ -348,6 +356,10 @@ UIGuildPositionManageWnd::UIGuildPositionManageWnd()
   }
 }
 
+// OFFSET: 0x00955050
+// FUNCTION: fn_51178
+UIGuildPositionManageWnd::~UIGuildPositionManageWnd() = default;
+
 // OFFSET: 0x00953E80
 // FUNCTION: fn_13002
 UIGuildSkillWnd::UIGuildSkillWnd() : UIGuildWnd() {
@@ -358,6 +370,10 @@ UIGuildSkillWnd::UIGuildSkillWnd() : UIGuildWnd() {
   this->m_saved = nullptr;
   this->m_scrollTop = 0;
 }
+
+// OFFSET: 0x009550F0
+// FUNCTION: fn_51177
+UIGuildSkillWnd::~UIGuildSkillWnd() = default;
 
 // OFFSET: 0x00956050
 // FUNCTION: fn_13035
@@ -2320,16 +2336,28 @@ UIGuildTipWnd::UIGuildTipWnd()
     : UIFrameWnd(0) {
 }
 
+// OFFSET: 0x00955170
+// FUNCTION: fn_51171
+UIGuildTipWnd::~UIGuildTipWnd() = default;
+
 // OFFSET: 0x00953FC0
 // FUNCTION: fn_13004
 UIGuildTotalInfoWnd::UIGuildTotalInfoWnd()
     : UIGuildWnd() {
 }
 
+// OFFSET: 0x009551C0
+// FUNCTION: fn_51176
+UIGuildTotalInfoWnd::~UIGuildTotalInfoWnd() = default;
+
 // OFFSET: 0x00954120
 // FUNCTION: fn_13006
 UIListBoxAgitMenu::UIListBoxAgitMenu() : UIListBox() {
 }
+
+// OFFSET: 0x009552C0
+// FUNCTION: fn_51173
+UIListBoxAgitMenu::~UIListBoxAgitMenu() = default;
 
 // OFFSET: 0x0095BF90
 // FUNCTION: fn_13064

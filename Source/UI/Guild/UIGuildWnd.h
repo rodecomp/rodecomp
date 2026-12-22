@@ -88,6 +88,7 @@ protected:
 class UIGuildBanishedMemberWnd : public UIGuildWnd {
 public:
   UIGuildBanishedMemberWnd();
+  ~UIGuildBanishedMemberWnd() override;
   int Tab() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -189,6 +190,7 @@ protected:
 class UIGuildNoticeWnd : public UIGuildWnd {
 public:
   UIGuildNoticeWnd();
+  ~UIGuildNoticeWnd() override;
   // INLINED
   int Tab() override {
     return 5;
@@ -207,6 +209,7 @@ protected:
 class UIGuildPositionManageWnd : public UIGuildWnd {
 public:
   UIGuildPositionManageWnd();
+  ~UIGuildPositionManageWnd() override;
   // INLINED
   int Tab() override {
     return 2;
@@ -247,6 +250,7 @@ protected:
 class UIGuildSkillWnd : public UIGuildWnd {
 public:
   UIGuildSkillWnd();
+  ~UIGuildSkillWnd() override;
   int Tab() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -281,6 +285,7 @@ protected:
 class UIGuildTotalInfoWnd : public UIGuildWnd {
 public:
   UIGuildTotalInfoWnd();
+  ~UIGuildTotalInfoWnd() override;
   int Tab() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
