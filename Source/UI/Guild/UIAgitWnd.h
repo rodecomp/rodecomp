@@ -9,6 +9,7 @@
 class UIAgitMessageBox : public UIFrameWnd {
 public:
   UIAgitMessageBox();
+  ~UIAgitMessageBox() override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void InitializeMessageBox(const char* text, int width, int height);
@@ -22,6 +23,7 @@ public:
   // FUNCTION: fn_49682
   UIListBoxAgit() : UIListBox() {
   }
+  ~UIListBoxAgit() override;
   void OnCreate(int width, int height) override;
   void OnLBtnDown(int x, int y) override;
   void OnRBtnDown(int x, int y) override;

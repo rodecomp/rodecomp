@@ -30,6 +30,14 @@ enum AgitMenuAction : std::intptr_t {
   AGIT_MENU_INVEST = 1,
 };
 
+// OFFSET: 0x00954C80
+// FUNCTION: fn_51260
+UIAgitMessageBox::~UIAgitMessageBox() = default;
+
+// OFFSET: 0x00955270
+// FUNCTION: fn_51261
+UIListBoxAgit::~UIListBoxAgit() = default;
+
 // OFFSET: 0x009537B0
 // FUNCTION: fn_12992
 UIAgitMessageBox::UIAgitMessageBox()
