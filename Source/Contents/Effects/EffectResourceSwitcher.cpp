@@ -588,6 +588,28 @@ std::vector<unsigned int> CEZ2STREffectMgr::EffectIds() {
   return ids;
 }
 
+// OFFSET: 0x00700C60
+// FUNCTION: fn_51558
+std::string CEZ2STREffectMgr::EffectName(int id) {
+  auto it = this->effects.cbegin();
+  const auto end = this->effects.cend();
+  while (it != end && id != it->second.id + 10000) {
+    ++it;
+  }
+
+  return it != end ? it->first : "";
+}
+
+// OFFSET: 0x00700E10
+// FUNCTION: fn_51559
+int CEZ2STREffectMgr::LastEffectId() const {
+  if (this->effects.empty()) {
+    return EF_HAT_EFFECT_BASE;
+  }
+
+  return static_cast<int>(this->effects.size()) + 9999;
+}
+
 // OFFSET: 0x00700E30
 // FUNCTION: fn_06991
 bool CEZ2STREffectMgr::Load() {

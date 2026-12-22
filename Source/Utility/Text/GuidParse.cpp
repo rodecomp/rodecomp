@@ -1,4 +1,5 @@
 #include "Utility/Text/GuidParse.h"
+#include "Contents/Configuration/ServiceOptions.h"
 #include "Utility/Text/FormatString.h"
 
 #include <cstdarg>
@@ -26,6 +27,18 @@ int ParseGuid(const char* text, std::size_t bytes, GUID& output, bool braced) {
     &output.Data4[5], &output.Data4[6], &output.Data4[7]
   );
   return count == 11 ? 1 : count == EOF ? -1 : 0;
+}
+
+// OFFSET: 0x00AF8310
+// FUNCTION: fn_51574
+GUID ParseGuid(const std::string& text, bool braced) {
+  GUID parsed;
+
+  if (ParseGuid(text.data(), text.size(), parsed, braced) == 1) {
+    return parsed;
+  }
+
+  return g_defaultDrawGuidDX7;
 }
 
 // OFFSET: 0x00AF75B0

@@ -46,3 +46,20 @@ int ParseHexString(const char* text) {
   }
   return value;
 }
+
+// OFFSET: 0x00AF83B0
+// FUNCTION: fn_51578
+std::string FormatHexString(std::span<const std::uint8_t> data, bool uppercase) {
+  const char lowerDigits[] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f', '\0'};
+  const char upperDigits[] = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'A', 'B', 'C', 'D', 'E', 'F', '\0'};
+  const char* digits = uppercase ? upperDigits : lowerDigits;
+
+  std::string text;
+  text.reserve(data.size() * 2);
+  for (unsigned int index = 0; index < data.size(); ++index) {
+    text += digits[data[index] >> 4];
+    text += digits[data[index] & 0xF];
+  }
+
+  return text;
+}

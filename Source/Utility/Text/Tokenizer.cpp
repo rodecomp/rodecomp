@@ -2,6 +2,7 @@
 #include "Client/Application/ErrorDialog.h"
 #include "Render/DeviceContext/DCSurface.h"
 
+#include <cctype>
 #include <cwctype>
 
 // OFFSET: 0x00AF5970
@@ -53,5 +54,22 @@ void CTokenizer::Parse(const std::string& text) {
   if (state != State::Whitespace && index != 0) {
     token[length] = '\0';
     this->tokens.push_back(std::string(token));
+  }
+}
+
+// OFFSET: 0x00AF7170
+// FUNCTION: fn_51563
+void CTokenizer::UppercaseTokens() {
+  for (unsigned int index = 0; index < this->tokens.size(); ++index) {
+    std::string& token = this->tokens[index];
+    for (unsigned int position = 0; position < token.size(); ++position) {
+      if (token[position] > 0) {
+        if (std::islower(token[position]) != 0) {
+          token[position] -= 32;
+        }
+      } else {
+        ++position;
+      }
+    }
   }
 }
