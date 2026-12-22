@@ -1,3 +1,4 @@
+#include "Utility/Math/ClientAngles.h"
 #include "Contents/Actors/Npc.h"
 #include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
@@ -796,6 +797,41 @@ void CRenderObject::ScaleByPulse(float& scale) const {
 enum SequenceSpriteOverrideType : int {
   SEQUENCE_SPRITE_OVERRIDE_HEADGEAR_CYCLE = 15,
 };
+
+// OFFSET: 0x00CC1490
+// FUNCTION: fn_51130
+CActRes* CRenderObject::GetSequenceActionOverride(int type, int layer) {
+  if (layer == SPRITE_LAYER_BODY) {
+    if (this->render.sequenceMode == ACTOR_SEQUENCE_CYCLE_BODY_SPRITES) {
+      if (++this->render.sequenceReset > 20) {
+        ++this->render.sequenceSpriteIndex;
+        this->render.sequenceReset = 0;
+        if (this->render.sequenceSpriteIndex > 2) {
+          this->render.sequenceSpriteIndex = 0;
+        }
+      }
+      if (this->render.sequenceSpriteIndex == 1) {
+        return static_cast<CActRes*>(ResourceMgr::Instance().Load("sprite\\인간족\\몸통\\남\\몽크_남.act"));
+      }
+      if (this->render.sequenceSpriteIndex == 2) {
+        return static_cast<CActRes*>(ResourceMgr::Instance().Load("sprite\\인간족\\몸통\\남\\로그_남.act"));
+      }
+    } else if (this->render.sequenceMode == ACTOR_SEQUENCE_REVERSE) {
+      return static_cast<CActRes*>(ResourceMgr::Instance().Load("sprite\\인간족\\몸통\\남\\몽크_남.act"));
+    }
+  }
+  if (type == SEQUENCE_SPRITE_OVERRIDE_HEADGEAR_CYCLE && layer == SPRITE_LAYER_HEAD_TOP) {
+    ++this->render.runStartTick;
+    if (this->render.runStartTick >= 40) {
+      this->render.runStartTick = 0;
+    }
+    if (this->render.runStartTick < 20) {
+      return static_cast<CActRes*>(ResourceMgr::Instance().Load("sprite\\악세사리\\남\\남_천사의머리띠.act"));
+    }
+    return static_cast<CActRes*>(ResourceMgr::Instance().Load("sprite\\악세사리\\남\\남_악마의머리띠.act"));
+  }
+  return nullptr;
+}
 
 // OFFSET: 0x00CC1A00
 // FUNCTION: fn_46352
@@ -4063,6 +4099,88 @@ void CGrannyCorpse3d::Render(int argument) {
 void C3dGrannyGameActor::Unused6860(int) {
 }
 
+// GLOBAL: gl_30364
+static std::uint32_t g_groundShadowPixels[35 * 35];
+
+// OFFSET: 0x00CC7960
+// FUNCTION: fn_51132
+void C3dGrannyGameActor::RenderShadow(int argument, vector3d lightDirection, bool cached) {
+  CGameMode* mode = g_modeMgr.GetGameMode();
+  const float sine = ClientSine(static_cast<int>(this->angle) + 90);
+  const float cosine = ClientCosine(static_cast<int>(this->angle) + 90);
+  lightDirection.x = -18.0f;
+  lightDirection.z = -5.0f;
+  lightDirection.y = -5.0f;
+
+  int column;
+  int row;
+  int subColumn;
+  int subRow;
+  if (!cached) {
+    mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
+    float centerX;
+    float centerZ;
+    mode->CellCenter(column, row, centerX, centerZ);
+    const int offsetX = static_cast<int>(this->placement.position.x - centerX);
+    const int offsetZ = static_cast<int>(this->placement.position.z - centerZ);
+
+    std::memset(g_groundShadowPixels, 0, sizeof(g_groundShadowPixels));
+    for (std::vector<ZeroVector3d>::iterator point = this->litPositions.begin(); point != this->litPositions.end(); ++point) {
+      const float x = point->x * 0.35f;
+      const float y = point->y * 0.35f;
+      float rotatedX = x * sine;
+      rotatedX += y * cosine;
+      float rotatedY = x * cosine;
+      rotatedY -= y * sine;
+      const int pixelX = static_cast<int>(rotatedX + 17.0f) + offsetX;
+      const int pixelY = static_cast<int>(rotatedY + 17.0f) + offsetZ;
+      if (pixelX >= 0 && pixelX < 34 && pixelY >= 0 && pixelY < 34) {
+        const int index = pixelY * 35 + pixelX;
+        g_groundShadowPixels[index + 1] |= 0x2F000000;
+        g_groundShadowPixels[index + 35] |= 0x2F000000;
+        g_groundShadowPixels[index] = 0x5F000000;
+      }
+    }
+    this->litPositions.clear();
+    this->texture->Upload(0, 0, 35, 35, g_groundShadowPixels, 0, 0);
+  }
+
+  mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
+  GroundGeometry* ground = mode->scene->ground;
+  column -= 2;
+  row -= 2;
+  const float groundSine = ClientSin(0.0f);
+  const float groundCosine = ClientCos(0.0f);
+
+  for (int i = 0; i < 5; ++i) {
+    const float row0 = static_cast<float>(i) - 2.5f;
+    const float row1 = static_cast<float>(i + 1) - 2.5f;
+    for (int j = 0; j < 5; ++j) {
+      const float column0 = static_cast<float>(j) - 2.5f;
+      const float column1 = static_cast<float>(j + 1) - 2.5f;
+      const float x0 = column0 * groundCosine;
+      const float y0 = column0 * groundSine;
+      const float row0Sine = row0 * groundSine;
+      const float row0Cosine = row0 * groundCosine;
+      const float x1 = column1 * groundCosine;
+      const float y1 = column1 * groundSine;
+      const float row1Sine = row1 * groundSine;
+      const float row1Cosine = row1 * groundCosine;
+      float uv[8];
+      uv[0] = (row0Sine + x0 + 2.5f) / 5.0f;
+      uv[1] = (row0Cosine - y0 + 2.5f) / 5.0f;
+      uv[2] = (row0Sine + x1 + 2.5f) / 5.0f;
+      uv[3] = (row0Cosine - y1 + 2.5f) / 5.0f;
+      uv[4] = (row1Sine + x0 + 2.5f) / 5.0f;
+      uv[5] = (row1Cosine - y0 + 2.5f) / 5.0f;
+      uv[6] = (row1Sine + x1 + 2.5f) / 5.0f;
+      uv[7] = (row1Cosine - y1 + 2.5f) / 5.0f;
+      ground->DrawGridDecal(
+        reinterpret_cast<const float*>(argument), column + j, row + i, 0x70FFFFFF, *this->texture, uv);
+    }
+  }
+}
+
 // OFFSET: 0x00CC7950
 // FUNCTION: fn_21187
 void C3dGrannyGameActor::Unused7950(int) {
@@ -4297,6 +4415,82 @@ CTexture* C3dGrannyGameActor::UpdateEmblemTexture() {
   }
 
   return this->emblemTexture;
+}
+
+// OFFSET: 0x00CC64F0
+// FUNCTION: fn_51131
+void C3dGrannyGameActor::RenderCached(const matrix& view) {
+  if (!this->render.visible || this->render.accountId == INVALID_AID) {
+    return;
+  }
+
+  this->brightness = (this->alpha << 24) + 0xFFFFFF;
+  g_modeMgr.GetGameMode();
+  CView* camera = g_modeMgr.GetGameMode()->camera;
+  matrix rotation;
+  rotation.MakeXRotation(1.570796f);
+  rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
+  vector3d position;
+  position = this->placement.position;
+  position.x -= 2.0f;
+  position.z -= 2.0f;
+  rotation.AppendTranslate(&position.x);
+
+  float screenX;
+  float screenY;
+  float reciprocalDepth;
+  g_renderer->ProjectViewport(&this->placement.position.x, view.values, &screenX, &screenY, &reciprocalDepth);
+
+  float bounds[5];
+  bounds[0] = static_cast<float>(g_renderer->viewport.width);
+  bounds[1] = static_cast<float>(g_renderer->viewport.height);
+  bounds[2] = 0.0f;
+  bounds[3] = 0.0f;
+  bounds[4] = reciprocalDepth;
+
+  for (int mesh = 0; mesh < this->model->instance->meshCount; ++mesh) {
+    const GrannyPNT332Vertex* source = static_cast<const GrannyPNT332Vertex*>(this->model->GetRigidVertices(mesh));
+    if (!source) {
+      source = reinterpret_cast<const GrannyPNT332Vertex*>(this->vertices[mesh]);
+      if (!source) {
+        continue;
+      }
+    }
+
+    if (!this->meshTextures[mesh]) {
+      continue;
+    }
+
+    matrix local;
+    local.Compose(this->meshTransforms[mesh], rotation);
+    matrix world;
+    world.Compose(local, view);
+
+    const std::uint16_t* indices = this->meshIndices[mesh];
+    int vertexCount = 0;
+    RenderCommand* command = this->commands[mesh];
+    for (int triangle = 0; triangle < this->meshTriangleCounts[mesh]; ++triangle) {
+      for (int corner = 0; corner < 3; ++corner) {
+        RenderVertex& output = command->vertices[vertexCount];
+        const int vertexIndex = indices[vertexCount++];
+        const GrannyPNT332Vertex& vertex = source[vertexIndex];
+        position.x = vertex.position[0];
+        position.y = vertex.position[1];
+        position.z = vertex.position[2];
+        g_renderer->Project(&position.x, world.values, output);
+      }
+    }
+
+    command->texture = this->meshTextures[mesh];
+    command->vertexCount = this->meshTriangleCounts[mesh] * 3;
+    g_renderer->Submit(command, 0);
+  }
+
+  if (this->model->ProjectBounds(bounds, view, rotation, &camera->frame.eye.x)) {
+    this->SetRenderInfo(bounds, screenX, screenY);
+  } else {
+    this->SetTlvert(screenX, screenY);
+  }
 }
 
 // OFFSET: 0x00CC68F0

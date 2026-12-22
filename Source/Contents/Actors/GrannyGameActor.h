@@ -42,6 +42,8 @@ public:
   void Render(int argument) override;
   void RenderLit(int argument, const GrannyActorLight& light);
   void RenderShadowed(int argument);
+  void RenderCached(const matrix& view);
+  void RenderShadow(int argument, vector3d lightDirection, bool cached);
   CTexture* UpdateEmblemTexture();
   void MakeCorpse() override;
   bool OnProcess() override;
