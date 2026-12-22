@@ -262,6 +262,17 @@ int CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::AddDat
   return this->data.size() - 1;
 }
 
+// OFFSET: 0x009DAF10
+// FUNCTION: fn_52286
+template <>
+int CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::AddData(const AdventureGuide::CMonsterData& value, bool refresh) {
+  this->data.push_back(value);
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
+
 namespace AdventureGuide {
 
 // OFFSET: 0x009DC0B0
@@ -479,7 +490,7 @@ void CUIMonster::OnInit() {
     CMonsterData data;
     data.name = episode.name;
     data.values = episode.info.values;
-    this->monsterList->data.push_back(data);
+    this->monsterList->AddData(data, false);
   }
   this->monsterList->UpdateScrollBar();
 }
