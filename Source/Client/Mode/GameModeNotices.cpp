@@ -1,4 +1,5 @@
 #include <atlbase.h>
+#include "Contents/Configuration/ServiceEnums.h"
 #include <statreg.h>
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/GameModeResultEnums.h"
@@ -2166,6 +2167,24 @@ void CGameMode::IgnoreRemovedPacket15(const unsigned char*) {
 // OFFSET: 0x00D19EE0
 // FUNCTION: fn_21614
 void CGameMode::IgnoreRemovedPacket16(const unsigned char*) {
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_PROGRESSBAR_UNIT {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t aid;
+  /* 0006 */ std::uint32_t color;
+  /* 000A */ int time;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D19EF0
+// FUNCTION: fn_50856
+void CGameMode::ReceiveActorProgress(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_PROGRESSBAR_UNIT*>(data);
+  if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
+    actor->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(packet->time * 1000), 0, 0, 0, 0, 0);
+  }
 }
 
 // OFFSET: 0x00D6C080
@@ -4468,6 +4487,46 @@ void CGameMode::ReceiveAcceptEnter(const unsigned char* data) {
 }
 
 #pragma pack(push, 1)
+struct PACKET_ZC_ACCEPT_ENTER {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t startTime;
+  /* 0006 */ unsigned char posDir[3];
+  /* 0009 */ unsigned char xSize;
+  /* 000A */ unsigned char ySize;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D1BA90
+// FUNCTION: fn_50911
+void CGameMode::ReceiveAcceptEnterPosition(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACCEPT_ENTER*>(data);
+  g_session.SetServerTime(packet->startTime);
+  const unsigned char *posDir = packet->posDir;
+  g_session.SetPlayerPosition((posDir[0] << 2) | (posDir[1] >> 6), ((posDir[1] & 0x3F) << 4) | (posDir[2] >> 4), posDir[2] & 0xF);
+
+  char mapName[36];
+  sprintf(mapName, "%s.rsw", g_session.m_navigationPlayerMap);
+  g_modeMgr.Switch(1, mapName);
+  GetRagConnection().SetBlock(0);
+
+  if (g_pingLogEnabled) {
+    FILE *file = fopen("PingLog.txt", "at");
+    if (file) {
+      __time32_t now;
+      _time32(&now);
+      fprintf(file, "\n");
+      fprintf(file, "server:%s\n", g_session.m_accountName.c_str());
+      fprintf(file, "ip:%s\n", g_zoneServerEndpoint.address);
+      fprintf(file, "map:%s.gat\n", g_session.m_navigationPlayerMap);
+      fprintf(file, "time:%s\n\n", _ctime32(&now));
+      fclose(file);
+    }
+    g_pingLogTicks.clear();
+    g_pingLogFirstTick = 0;
+  }
+}
+
+#pragma pack(push, 1)
 struct RodexMailListEntry {
   /* 0000 */ std::uint8_t openType;
   /* 0001 */ std::int64_t mailId;
@@ -5798,6 +5857,68 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
     g_windowMgr.questDisplayWnd->Invalidate();
   }
   g_renewQuestMgr->UpdateOngoingQuestInfo();
+}
+
+#pragma pack(push, 1)
+struct ItemUseAckPacket {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t index;
+  /* 0004 */ std::int16_t amount;
+  /* 0006 */ unsigned char result;
+};
+
+struct ValuePacket {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ int value;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D48230
+// FUNCTION: fn_50903
+void CGameMode::ReceiveUseItemAck(const unsigned char* data) {
+  const ItemUseAckPacket *packet = reinterpret_cast<const ItemUseAckPacket *>(data);
+  if (packet->result) {
+    ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
+    if (item.itemIndex > 0) {
+      g_session.RemoveInventoryItem(packet->index, item.quantity - packet->amount);
+      if (item.IsAboveItemId600()) {
+        this->scene->player->SendMsg(nullptr, AM_USEITEM_EFFECT, 0, 0, 0, 0, 0, 0);
+      }
+    }
+  }
+  this->waitingUseItemAck = 0;
+}
+
+// OFFSET: 0x00D48340
+// FUNCTION: fn_50897
+void CGameMode::ReceiveUserCount(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
+  char text[128];
+  if (g_serviceType == ServiceChina && !IsAdminAccount(g_session.m_aid)) {
+    strcpy(text, GetUserCountText(static_cast<std::uint16_t>(packet->value)));
+  } else {
+    sprintf(text, LookupMessage(MSI_NUMPEOPLE), packet->value);
+  }
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
+}
+
+// OFFSET: 0x00D48400
+// FUNCTION: fn_50855
+void CGameMode::ReceiveWaitDialog2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
+  this->isOnQuest = 1;
+  this->lastNaid = packet->value;
+  g_windowMgr.EnsureWindow(WID_SAYDIALOGWND_OVERLAY)->SendMsg(nullptr, UM_ENABLENEXTBUTTON, 0, 0, 0, 0);
+}
+
+// OFFSET: 0x00D48450
+// FUNCTION: fn_50854
+void CGameMode::ReceiveWaitDialog(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
+  this->isOnQuest = 1;
+  this->lastNaid = packet->value;
+  g_windowMgr.EnsureWindow(WID_SAYDIALOGWND)->SendMsg(nullptr, UM_ENABLENEXTBUTTON, 0, 0, 0, 0);
 }
 
 // OFFSET: 0x00D6A0D0
@@ -7502,6 +7623,28 @@ void CGameMode::ReceiveGuildLeave2(const unsigned char* data) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, 4, 0, 0);
   if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->characterId)) {
     static_cast<CGameActor*>(actor)->SetGuildInfo(0, 0);
+  }
+}
+
+#pragma pack(push, 1)
+struct PACKET_ZC_ACK_REQ_DISCONNECT {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::int16_t result;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D4A560
+// FUNCTION: fn_50858
+void CGameMode::ReceiveDisconnectAck(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_DISCONNECT*>(data);
+  switch (packet->result) {
+  case DISCONNECTABLE_STATE:
+    GetRagConnection().Close();
+    this->SendMsg(MM_QUIT, 0, 0, 0, 0);
+    break;
+  case NOTDISCONNECTABLE_STATE:
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_EXIT_NOW)), 0xFF, 0, 0, 0);
+    break;
   }
 }
 

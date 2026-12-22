@@ -1,4 +1,5 @@
 #include "Client/Mode/GameModeEnums.h"
+#include "Client/Mode/ModeMessage.h"
 #include "Client/Mode/GameModeResultEnums.h"
 #include "Client/Mode/CGameMode.h"
 #include "UI/GameSettings/TalkType.h"
@@ -1491,6 +1492,28 @@ void CGameMode::ReceiveBillingInfo(const unsigned char* packet) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFFFF, 0, 0, 0);
 }
 
+#pragma pack(push, 1)
+struct PACKET_ZC_REQ_COUPLE {
+  /* 0000 */ std::int16_t packetType;
+  /* 0002 */ std::uint32_t aid;
+  /* 0006 */ std::uint32_t gid;
+  /* 000A */ char name[24];
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D3E600
+// FUNCTION: fn_50876
+void CGameMode::ReceiveBabyRequest(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_REQ_COUPLE*>(data);
+  char name[25];
+  strncpy(name, packet->name, 24);
+  name[24] = 0;
+  this->lastCoupleIds[0] = packet->aid;
+  this->lastCoupleIds[1] = packet->gid;
+  g_windowMgr.EnsureWindow(WID_BABYACCEPTWND)->SendMsg(nullptr, UM_SET_BABY_MSG, static_cast<int>(packet->gid), reinterpret_cast<std::intptr_t>(name), 0,
+                                       0);
+}
+
 struct ActorMessage32 {
   /* 0000 */ std::string text;
   /* 0018 */ std::string extra;
@@ -1753,6 +1776,28 @@ void CGameMode::ReceiveWhisperFilterResult(const unsigned char* data) {
       break;
     }
     break;
+  }
+}
+
+#pragma pack(push, 1)
+struct DispelPacket {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::uint32_t aid;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D406A0
+// FUNCTION: fn_50893
+void CGameMode::ReceiveSkillDisappear(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  std::vector<std::uint32_t>::iterator it = std::find(this->spriteMirrorActorIds.begin(), this->spriteMirrorActorIds.end(), packet->aid);
+  if (it != this->spriteMirrorActorIds.end()) {
+    if (this->scene->RemoveItem(packet->aid) == true) {
+      this->SendMsg(MM_DELETEREGISTERPOS, packet->aid, 0, 0, 0);
+      this->spriteMirrorActorIds.erase(it);
+    }
+  } else {
+    this->scene->RemoveSkill(packet->aid);
   }
 }
 

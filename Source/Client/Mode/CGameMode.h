@@ -885,6 +885,15 @@ public:
   void ReceiveTakeOffEquipAck(const unsigned char* data);
   void ReceiveGuildDisorganizeResult(const unsigned char* data);
   void ReceiveChatRoomRoleChange(const unsigned char* data);
+  void ReceiveActorProgress(const unsigned char* data);
+  void ReceiveAcceptEnterPosition(const unsigned char* data);
+  void ReceiveUseItemAck(const unsigned char* data);
+  void ReceiveUserCount(const unsigned char* data);
+  void ReceiveWaitDialog2(const unsigned char* data);
+  void ReceiveWaitDialog(const unsigned char* data);
+  void ReceiveDisconnectAck(const unsigned char* data);
+  void ReceiveBabyRequest(const unsigned char* data);
+  void ReceiveSkillDisappear(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
