@@ -4983,6 +4983,12 @@ const char* LookupMessage(int id) {
   return "NO MSG";
 }
 
+// OFFSET: 0x00B00350
+// FUNCTION: fn_52167
+const char* GetMessageName(int id) {
+  return messageNames[id];
+}
+
 // OFFSET: 0x00B00810
 // FUNCTION: fn_18370
 int FindMessageId(const char* name) {
