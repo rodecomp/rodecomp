@@ -33,7 +33,7 @@ template <>
 // OFFSET: 0x0067EA50
 // FUNCTION: fn_05498
 __declspec(noinline) std::pair<int const, EnchantRandomUpgradeInfo>::pair(std::piecewise_construct_t, std::tuple<int const&> _Val1, std::tuple<> _Val2)
-    : first(std::get<0>(_Val1)), second() {}
+    : pair(_Val1, _Val2, std::index_sequence_for<int const&>{}, std::index_sequence_for<>{}) {}
 
 template <>
 // OFFSET: 0x00681C70
@@ -61,7 +61,7 @@ template <>
 // OFFSET: 0x0067EB10
 // FUNCTION: fn_05499
 __declspec(noinline) std::pair<unsigned __int64 const, EnchantInfo>::pair(std::piecewise_construct_t, std::tuple<unsigned __int64 const&> _Val1, std::tuple<> _Val2)
-    : first(std::get<0>(_Val1)), second() {}
+    : pair(_Val1, _Val2, std::index_sequence_for<unsigned __int64 const&>{}, std::index_sequence_for<>{}) {}
 
 template <>
 // OFFSET: 0x00681FE0
