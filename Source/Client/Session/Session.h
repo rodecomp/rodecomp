@@ -1148,6 +1148,14 @@ public:
   CSkillInfo LookupMercSkill(std::uint32_t id) const;
   CSkillInfo LookupAdditionalSkill(std::uint32_t id) const;
   CSkillInfo LookupSkill(std::uint32_t id);
+  CSkillInfo* AdditionalSkillPtrAt(int index);
+  CSkillInfo* FindAdditionalSkill(std::uint32_t id);
+  CSkillInfo* HomunSkillPtrAt(int index);
+  CSkillInfo* FindHomunSkill(std::uint32_t id);
+  CSkillInfo* MercSkillPtrAt(int index);
+  CSkillInfo* FindMercSkill(std::uint32_t id);
+  CSkillInfo* SkillInListAt(std::list<CSkillInfo>& skills, int index);
+  CSkillInfo* FindSkillInList(std::list<CSkillInfo>& skills, std::uint32_t id);
   void NotifySkillWindows();
   void RemoveSkill(std::uint32_t id);
   bool UpdateSkill(const CSkillInfo& value, unsigned char notify);

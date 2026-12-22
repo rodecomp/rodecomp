@@ -1154,6 +1154,88 @@ ITEM_INFO CSession::GetAlternateCostumeItemAt(int index) const {
   return ITEM_INFO(0);
 }
 
+// OFFSET: 0x00E12B50
+// FUNCTION: fn_52015
+CSkillInfo* CSession::AdditionalSkillPtrAt(int index) {
+  if (this->m_additionalSkills.size() <= index) {
+    return nullptr;
+  }
+
+  auto it = this->m_additionalSkills.begin();
+  std::advance(it, index);
+  return &*it;
+}
+
+// OFFSET: 0x00E12B90
+// FUNCTION: fn_52017
+CSkillInfo* CSession::FindAdditionalSkill(std::uint32_t id) {
+  return this->FindSkillInList(this->m_additionalSkills, id);
+}
+
+// OFFSET: 0x00E12BD0
+// FUNCTION: fn_52019
+CSkillInfo* CSession::HomunSkillPtrAt(int index) {
+  if (this->m_homunSkills.size() <= index) {
+    return nullptr;
+  }
+
+  auto it = this->m_homunSkills.begin();
+  std::advance(it, index);
+  return &*it;
+}
+
+// OFFSET: 0x00E12C20
+// FUNCTION: fn_52023
+CSkillInfo* CSession::FindHomunSkill(std::uint32_t id) {
+  return this->FindSkillInList(this->m_homunSkills, id);
+}
+
+// OFFSET: 0x00E12C60
+// FUNCTION: fn_52026
+CSkillInfo* CSession::MercSkillPtrAt(int index) {
+  if (this->m_mercSkills.size() <= index) {
+    return nullptr;
+  }
+
+  auto it = this->m_mercSkills.begin();
+  std::advance(it, index);
+  return &*it;
+}
+
+// OFFSET: 0x00E12CB0
+// FUNCTION: fn_52028
+CSkillInfo* CSession::FindMercSkill(std::uint32_t id) {
+  return this->FindSkillInList(this->m_mercSkills, id);
+}
+
+// OFFSET: 0x00E12CF0
+// FUNCTION: fn_52030
+CSkillInfo* CSession::SkillInListAt(std::list<CSkillInfo>& skills, int index) {
+  if (skills.size() <= index) {
+    return nullptr;
+  }
+
+  auto it = skills.begin();
+  std::advance(it, index);
+  return &*it;
+}
+
+// OFFSET: 0x00E12D30
+// FUNCTION: fn_52031
+CSkillInfo* CSession::FindSkillInList(std::list<CSkillInfo>& skills, std::uint32_t id) {
+  if (skills.size() == 0) {
+    return nullptr;
+  }
+
+  for (CSkillInfo& skill : skills) {
+    if (skill.id == id) {
+      return &skill;
+    }
+  }
+
+  return nullptr;
+}
+
 // OFFSET: 0x00E13000
 // FUNCTION: fn_23822
 void CSession::FindLatestCompletedAchievements(int* second, int* first) {
