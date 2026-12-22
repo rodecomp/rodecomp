@@ -11192,3 +11192,20 @@ void CGameMode::LaunchNumberEffect(const vector3d& position, int value, std::uin
     }
   }
 }
+
+// OFFSET: 0x00CED500
+// FUNCTION: fn_51391
+void CGameMode::DrawTimeAttack() {
+  if (g_session.m_timeAttackVisible) {
+    this->DrawTimeAttackCountdown(g_session.m_timeAttackCountdown, g_session.m_timeAttackMode);
+  }
+}
+
+// OFFSET: 0x00CED6F0
+// FUNCTION: fn_51392
+void CGameMode::ClearExpiredSprites() {
+  if (timeGetTime() > g_spriteAtlasClearTick) {
+    g_spriteAtlasClearTick = timeGetTime() + 15000;
+    g_renderer->atlas.ClearExpired();
+  }
+}

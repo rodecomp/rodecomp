@@ -30819,3 +30819,59 @@ void CGameMode::ReceiveSkillInfoList3(const unsigned char* data) {
   this->ReceiveSkillList(static_cast<std::int16_t>(packet->packetType), skills);
 }
 
+// OFFSET: 0x00D07980
+// FUNCTION: fn_51393
+void CGameMode::ReceiveWhisperAck2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const FeedResultPacket*>(data);
+  this->ReceiveWhisperResult(packet->result, packet->itemId);
+}
+
+// OFFSET: 0x00D085D0
+// FUNCTION: fn_51394
+void CGameMode::ReceiveGameGuardAuth(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
+  g_nProtectGameGuardMgr->ProcessAuth(reinterpret_cast<int>(reinterpret_cast<const unsigned char*>(packet + 1)),
+                                      static_cast<std::uint16_t>(packet->length) - 4);
+}
+
+// OFFSET: 0x00D3B650
+// FUNCTION: fn_51395
+void CGameMode::ReceiveActorHonor(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_PAR_CHANGE_USER*>(data);
+  if (CGameActor *actor = static_cast<CGameActor *>(this->scene->GetGameActorByAID(packet->aid))) {
+    if (packet->varId == SP_MANNER) {
+      actor->SetHonor(packet->count);
+    }
+  }
+}
+
+// OFFSET: 0x00D42830
+// FUNCTION: fn_51396
+void CGameMode::ReceiveActorSkillUpdate(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const DispelPacket*>(data);
+  if (CGameActor *skill = static_cast<CGameActor *>(this->scene->GetSkillByAID(packet->aid))) {
+    if (skill->GetEffectiveJob(-1) > JT_TRAP && skill->GetEffectiveJob(-1) <= JT_TRAP_TALKIEBOX) {
+      skill->SendMsg(nullptr, AM_SKILL_UPDATE, 0, 0, 0, 0, 0, 0);
+    }
+    switch (skill->GetEffectiveJob(-1)) {
+    case UNT_DEEPBLINDTRAP:
+    case UNT_SOLIDTRAP:
+    case UNT_SWIFTTRAP:
+    case UNT_FLAMETRAP:
+      skill->SendMsg(nullptr, AM_SKILL_UPDATE, 0, 0, 0, 0, 0, 0);
+      break;
+    }
+  }
+}
+
+// OFFSET: 0x00D42A70
+// FUNCTION: fn_51397
+void CGameMode::ReceiveSkillInfoUpdate2(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_SKILLINFO_UPDATE2*>(data);
+  this->ReceiveSkillUpdate(
+      packet->id, packet->level,
+      packet->sp, packet->upFlag,
+      packet->range, packet->inf,
+      packet->level);
+}
+

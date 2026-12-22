@@ -470,6 +470,13 @@ public:
   std::uint32_t FindChatRoomActorId(std::uint32_t key);
   std::string ActorName(std::uint32_t id);
   std::uint32_t ActorNameColor(int job, std::uint32_t aid);
+  void DrawTimeAttack();
+  void ClearExpiredSprites();
+  void ReceiveWhisperAck2(const unsigned char* data);
+  void ReceiveGameGuardAuth(const unsigned char* data);
+  void ReceiveActorHonor(const unsigned char* data);
+  void ReceiveActorSkillUpdate(const unsigned char* data);
+  void ReceiveSkillInfoUpdate2(const unsigned char* data);
   void LaunchNumberEffect(const vector3d& position, int value, std::uint32_t color, std::uint32_t masterGid);
   void AddGroundItem(
     std::uint32_t aid, int itemId, unsigned char identified, std::int16_t count, std::int16_t column, std::int16_t row, unsigned char subColumn, unsigned char subRow
