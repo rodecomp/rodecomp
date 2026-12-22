@@ -53,26 +53,22 @@ CThemidaMgr::~CThemidaMgr() {
 // FUNCTION: fn_08237
 unsigned char* ThemidaKeyEncoderA::Generate(const unsigned char* input) {
   PakUniformRandom random(std::random_device{}());
-  char* lastHolder[1] = {reinterpret_cast<char*>(this->m_key) + sizeof(this->m_key)};
-  char* const& last = lastHolder[0];
-  FillRandomBytes(reinterpret_cast<char*>(this->m_key), last, random);
+  std::generate(this->m_key.begin(), this->m_key.end(), std::ref(random));
   for (std::size_t index = 0; index < 4; ++index) {
     this->m_data[index] = MaskedByte(input, this->m_key, index);
   }
-  return this->m_key;
+  return this->m_key.data();
 }
 
 // OFFSET: 0x0076ECC0
 // FUNCTION: fn_08238
 unsigned char* ThemidaKeyEncoderB::Generate(const unsigned char* input) {
   PakUniformRandom random(std::random_device{}());
-  char* lastHolder[1] = {reinterpret_cast<char*>(this->m_key) + sizeof(this->m_key)};
-  char* const& last = lastHolder[0];
-  FillRandomBytes(reinterpret_cast<char*>(this->m_key), last, random);
+  std::generate(this->m_key.begin(), this->m_key.end(), std::ref(random));
   for (std::size_t index = 0; index < 4; ++index) {
     this->m_data[index] = MaskedByte(input, this->m_key, index);
   }
-  return this->m_key;
+  return this->m_key.data();
 }
 
 // OFFSET: 0x0076EDE0

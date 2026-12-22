@@ -4,6 +4,8 @@
 #include "Archive/PakFile.h"
 #include "Archive/PakName.h"
 
+#include <algorithm>
+#include <array>
 #include <bit>
 #include <cstddef>
 #include <cstdint>
@@ -37,9 +39,12 @@ struct PakUniformRandom {
   }
 
   PakUniformRandom(int minimum, int maximum, unsigned int seed);
-};
 
-void FillRandomBytes(char* first, char* last, PakUniformRandom& random);
+  // INLINED
+  int operator()() {
+    return this->m_distribution(this->m_engine);
+  }
+};
 
 namespace myGPack {
 
@@ -76,7 +81,7 @@ namespace myGPack {
 }
 
 template <class T> struct PakObfuscated {
-  /* 0000 */ std::uint8_t m_mask[5];
+  /* 0000 */ std::array<std::uint8_t, 5> m_mask;
   /* 0005 */ std::uint8_t m_data[sizeof(T)];
 
   PakObfuscated() = default;
@@ -103,12 +108,10 @@ template <class T> struct PakObfuscated {
   // FUNCTION: fn_46759
   PakObfuscated& operator=(const T& value) {
     PakUniformRandom random(1, 0xfe, std::random_device{}());
-    char* lastHolder[1] = {reinterpret_cast<char*>(this->m_mask) + sizeof(this->m_mask)};
-    char* const& last = lastHolder[0];
-    FillRandomBytes(reinterpret_cast<char*>(this->m_mask), last, random);
+    std::generate(this->m_mask.begin(), this->m_mask.end(), std::ref(random));
 
     const std::uint8_t* bytes = reinterpret_cast<const std::uint8_t*>(&value);
-    const std::uint8_t* mask = this->m_mask;
+    const std::uint8_t* mask = this->m_mask.data();
     for (std::size_t i = 0; i < sizeof(T); ++i) {
       this->m_data[i] = MaskedByte(bytes, mask, i);
     }
@@ -120,7 +123,7 @@ template <class T> struct PakObfuscated {
   T Unmask() const {
     std::uint8_t bytes[sizeof(T)];
     for (std::size_t i = 0; i < sizeof(T); ++i) {
-      bytes[i] = MaskedByte(this->m_data, this->m_mask, i);
+      bytes[i] = MaskedByte(this->m_data, this->m_mask.data(), i);
     }
 
     return std::bit_cast<T>(bytes);

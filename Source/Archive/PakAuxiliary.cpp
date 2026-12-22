@@ -22,14 +22,6 @@ namespace {
 static_assert(offsetof(PakUniformRandom, m_distribution) == 0x1388);
 #endif
 
-// OFFSET: 0x006563E0
-// FUNCTION: fn_05073
-__declspec(noinline) void FillRandomBytes(char* first, char* last, PakUniformRandom& random) {
-  for (; first != last; ++first) {
-    *first = static_cast<char>(random.m_distribution(random.m_engine));
-  }
-}
-
 // OFFSET: 0x00656C70
 // FUNCTION: fn_05080
 PakAuxiliary::PakAuxiliary()

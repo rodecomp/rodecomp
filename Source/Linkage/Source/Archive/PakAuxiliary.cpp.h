@@ -13,6 +13,11 @@ using PakAuxiliaryCipherGostDecryption =
 using PakAuxiliaryCipherIdea =
   GPakEx::CipherModeFinal<GPakEx::IDEA, GPakEx::DECRYPTION, GPakEx::BlockCipherFinal<GPakEx::DECRYPTION, GPakEx::IDEA::Base>, GPakEx::CBC_Decryption>;
 
+// OFFSET: 0x006563E0
+// FUNCTION: fn_05073
+template void std::generate<std::_Array_iterator<std::uint8_t, 5>, std::reference_wrapper<PakUniformRandom>>(
+    std::_Array_iterator<std::uint8_t, 5>, std::_Array_iterator<std::uint8_t, 5>, std::reference_wrapper<PakUniformRandom>);
+
 template <>
 // OFFSET: 0x006564D0
 // FUNCTION: fn_45535

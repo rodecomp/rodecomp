@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_SECURITY_THEMIDAMGR_H
 #define RAGNAROK_SOURCE_SECURITY_THEMIDAMGR_H
 
+#include <array>
 #include <atomic>
 #include <cstddef>
 #include <unordered_set>
@@ -29,7 +30,7 @@ struct ThemidaKeyEncoderA {
   }
 
   // INLINED
-  static unsigned char MaskedByte(const unsigned char* bytes, const unsigned char* mask, std::size_t i) {
+  static unsigned char MaskedByte(const unsigned char* bytes, const std::array<unsigned char, 5>& mask, std::size_t i) {
     const std::size_t index = i % 4;
     return static_cast<unsigned char>(mask[index] ^ mask[index + 1] ^ bytes[i]);
   }
@@ -45,7 +46,7 @@ struct ThemidaKeyEncoderA {
     return value;
   }
 
-  /* 0000 */ unsigned char m_key[5];
+  /* 0000 */ std::array<unsigned char, 5> m_key;
   /* 0005 */ unsigned char m_data[4];
 };
 
@@ -72,7 +73,7 @@ struct ThemidaKeyEncoderB {
   }
 
   // INLINED
-  static unsigned char MaskedByte(const unsigned char* bytes, const unsigned char* mask, std::size_t i) {
+  static unsigned char MaskedByte(const unsigned char* bytes, const std::array<unsigned char, 5>& mask, std::size_t i) {
     const std::size_t index = i % 4;
     return static_cast<unsigned char>(mask[index] ^ mask[index + 1] ^ bytes[i]);
   }
@@ -89,7 +90,7 @@ struct ThemidaKeyEncoderB {
     return value;
   }
 
-  /* 0000 */ unsigned char m_key[5];
+  /* 0000 */ std::array<unsigned char, 5> m_key;
   /* 0005 */ unsigned char m_data[4];
 };
 

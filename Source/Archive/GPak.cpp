@@ -1611,7 +1611,7 @@ bool PakAuxiliary::Extract(
     PakArchiveKeyRecord record;
     std::uint8_t bytes[sizeof(record)];
     const std::uint8_t* source = found->second.m_data;
-    const std::uint8_t* mask = found->second.m_mask;
+    const std::uint8_t* mask = found->second.m_mask.data();
     std::uint8_t* destination = bytes;
     for (std::size_t i = 0; i < sizeof(record); ++i) {
       *destination++ = source[i] ^ mask[i % 4] ^ mask[i % 4 + 1];
@@ -1780,7 +1780,7 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
       std::memcpy(&record, records.data() + offset, sizeof(record));
       PakObfuscated<PakArchiveKeyRecord> stored;
       PakUniformRandom random(1, 0xfe, std::random_device{}());
-      FillRandomBytes(reinterpret_cast<char*>(stored.m_mask), reinterpret_cast<char*>(stored.m_mask) + sizeof(stored.m_mask), random);
+      std::generate(stored.m_mask.begin(), stored.m_mask.end(), std::ref(random));
       const std::uint8_t* bytes = reinterpret_cast<const std::uint8_t*>(&record);
       for (std::size_t i = 0; i < sizeof(record); ++i) {
         stored.m_data[i] = bytes[i] ^ stored.m_mask[i % 4] ^ stored.m_mask[i % 4 + 1];
