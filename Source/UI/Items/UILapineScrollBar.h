@@ -32,6 +32,7 @@ public:
     this->UIWindow::Resize(width, height);
     static_cast<UIWindow*>(this)->OnCreate(width, height);
   }
+  ~UILapineUpgradeBox_IngredientListWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
   void Paint() override;

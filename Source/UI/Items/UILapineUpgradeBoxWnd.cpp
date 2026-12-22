@@ -126,6 +126,10 @@ void UILapineUpgradeBoxWnd::OnCreate(int, int) {
   this->AddChild(this->selectButton);
 }
 
+// OFFSET: 0x006032B0
+// FUNCTION: fn_51268
+UILapineUpgradeBox_IngredientListWnd::~UILapineUpgradeBox_IngredientListWnd() = default;
+
 // OFFSET: 0x00603A90
 // FUNCTION: fn_04199
 void UILapineUpgradeBox_IngredientListWnd::OnCreate(int width, int height) {
