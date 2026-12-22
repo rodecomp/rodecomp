@@ -1355,6 +1355,12 @@ void CUITitleBar::SetSecondButton(CUIButton* button) {
   }
 }
 
+// OFFSET: 0x009F1960
+// FUNCTION: fn_51449
+void CUITitleBar::CloseParent() {
+  g_windowMgr.CloseWindow(this->parent->geometry.id);
+}
+
 // OFFSET: 0x009ED680
 // FUNCTION: fn_14581
 void CUIEditBox::Paint() {
@@ -1389,6 +1395,12 @@ int CUIEditBox::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 void CUIEditBox::SetBackgroundColor(std::uint32_t color) {
   this->backgroundColor = color;
   this->Invalidate();
+}
+
+// OFFSET: 0x009ED7B0
+// FUNCTION: fn_51444
+void CUIEditBox::SetEditFocus() {
+  g_windowMgr.SetFocus(this->edit);
 }
 
 // OFFSET: 0x009ED7D0
@@ -2014,6 +2026,13 @@ void CUITextViewer::SetScrollBarThumbImage(const std::string& name) {
 // FUNCTION: fn_14535
 void CUITextViewer::SetScrollBarBackground(const std::string& name) {
   this->scrollBar->SetBackground(name);
+}
+
+// OFFSET: 0x009EA970
+// FUNCTION: fn_51442
+void CUITextViewer::SetShadow(bool enabled, std::uint32_t value) {
+  this->shadow = enabled;
+  this->shadowColor = value;
 }
 
 // OFFSET: 0x009E9DD0

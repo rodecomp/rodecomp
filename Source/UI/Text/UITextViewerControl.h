@@ -44,6 +44,7 @@ public:
   void SetScrollBarThumbImages(const std::string& top, const std::string& middle, const std::string& bottom);
   void SetScrollBarThumbImage(const std::string& name);
   void SetScrollBarBackground(const std::string& name);
+  void SetShadow(bool enabled, std::uint32_t value);
   void Clear();
   void AddLine(const std::string& text);
   void AddLineChild(UIWindow* child);
