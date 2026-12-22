@@ -13,6 +13,7 @@
 #include "Resource/Sprites/SpriteResource.h"
 
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <vector>
 
@@ -189,34 +190,31 @@ void CDCBitmap::CopyFrom(int x, int y, int sourceX, int sourceY, int copyWidth, 
 // OFFSET: 0x00547840
 // FUNCTION: fn_01844
 void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int copyHeight, const CDCBitmap& source) {
+  const std::array<std::uint32_t, 2> position = {x, y};
   const auto& sourceBitmap = source.m_bitmap;
   std::uint32_t* pixels = this->m_bitmap.pixels;
   if (!pixels) {
     return;
   }
 
-  const std::uint32_t widthValues[1] = {this->m_bitmap.width};
-  const std::uint32_t& width = widthValues[0];
-  if (x >= width) {
+  if (position[0] >= this->m_bitmap.width) {
     return;
   }
 
-  const std::uint32_t heightValues[1] = {this->m_bitmap.height};
-  const std::uint32_t& height = heightValues[0];
-  if (y >= height) {
+  if (position[1] >= this->m_bitmap.height) {
     return;
   }
 
-  if (x + copyWidth > width) {
-    copyWidth = width - x;
+  if (position[0] + copyWidth > this->m_bitmap.width) {
+    copyWidth = this->m_bitmap.width - position[0];
   }
 
-  if (y + copyHeight > height) {
-    copyHeight = height - y;
+  if (position[1] + copyHeight > this->m_bitmap.height) {
+    copyHeight = this->m_bitmap.height - position[1];
   }
 
   this->m_bitmap.dirty = true;
-  std::uint32_t* destination = pixels + (y * width + x);
+  std::uint32_t* destination = pixels + (position[1] * this->m_bitmap.width + position[0]);
   const std::uint32_t* input = sourceBitmap.pixels;
   const std::uint32_t sourceWidth = sourceBitmap.width;
 
@@ -227,16 +225,11 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
 
     for (int column = 0; column < copyWidth; ++column) {
       if (source.m_alpha == true) {
-        const std::uint32_t targetValues[1] = {destination[column]};
-        const std::uint32_t& target = targetValues[0];
-        const WORD targetLow = static_cast<WORD>(target);
-        const std::uint32_t sourceLowValues[1] = {static_cast<WORD>(input[column])};
-        const std::uint32_t& sourceLow = sourceLowValues[0];
-        const WORD targetAlpha = static_cast<WORD>(target >> 24);
+        const WORD targetAlpha = static_cast<WORD>(destination[column] >> 24);
         const WORD sourceAlpha = static_cast<WORD>(input[column] >> 24);
-        const BYTE blue = GetBValue(target) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
-        const BYTE green = static_cast<BYTE>(targetLow >> 8) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow >> 8) * sourceAlpha / 255;
-        const BYTE red = static_cast<BYTE>(targetLow) * (255 - sourceAlpha) / 255 + static_cast<BYTE>(sourceLow) * sourceAlpha / 255;
+        const BYTE blue = GetBValue(destination[column]) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
+        const BYTE green = GetGValue(destination[column]) * (255 - sourceAlpha) / 255 + GetGValue(input[column]) * sourceAlpha / 255;
+        const BYTE red = GetRValue(destination[column]) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
         destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (blue << 16) + (green << 8) + red;
       } else if (input[column] != 0xFFFF00FF) {
         destination[column] = input[column] - 0x01000000;
