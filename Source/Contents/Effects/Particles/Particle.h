@@ -97,9 +97,14 @@ public:
     /* 0054 */ StarParticleState starState;
     /* 0054 */ float animationValues[21];
   };
-  /* 00A8 */ signed char animationState;
-  /* 00A9 */ signed char frameIndex;
-  /* 00AA */ unsigned char padding_00AA[0x16];
+  union {
+    struct {
+      /* 00A8 */ signed char animationState;
+      /* 00A9 */ signed char frameIndex;
+    };
+    /* 00A8 */ signed char animationStates[21];
+  };
+  /* 00BD */ unsigned char padding_00BD[3];
   /* 00C0 */ float speedParameter;
   /* 00C4 */ float angle;
   /* 00C8 */ int auxiliaryParameter;

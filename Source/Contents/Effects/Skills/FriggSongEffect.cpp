@@ -95,7 +95,7 @@ __forceinline void CFriggSongEffect::SetupParticle(CParticle* particle) {
   particle->phaseParameter = 90;
   particle->angle = static_cast<float>(row * 10);
   particle->scale = static_cast<float>(row) * 0.5f + 2.5f;
-  (&particle->animationParameter)[row] = 0.0f;
+  particle->animationValues[row] = 0.0f;
   particle->elapsedFrames = particle->rowIndex;
   this->UpdateSegmentVertices(particle);
 }

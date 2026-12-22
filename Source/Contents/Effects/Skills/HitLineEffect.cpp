@@ -56,8 +56,8 @@ __forceinline void CHitLineEffect::CreateLines() {
         particle->phaseParameter = angle;
         particle->speedParameter = 14.0f;
         for (int index = 0; index < 21; ++index) {
-          (&particle->animationState)[index] = 0;
-          (&particle->animationParameter)[index] = 0.0f;
+          particle->animationStates[index] = 0;
+          particle->animationValues[index] = 0.0f;
         }
         particle->InitParticleQuad(particle->vertices);
         this->particles.push_back(particle);
@@ -143,7 +143,7 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
     const int phase = particle->phaseParameter;
     const float* animationValues = particle->animationValues;
     for (int index = 0; index < 2; ++index) {
-      const int count = (&particle->animationState)[segment + index];
+      const int count = particle->animationStates[segment + index];
       float distance = 0.0f;
       float factor = g_projectionDepthNumerator;
       for (int step = 0; step < count; ++step) {
@@ -217,7 +217,7 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
     const int phase = particle->phaseParameter;
     for (int index = 0; index < 2; ++index) {
       auto& point = points[index];
-      const int count = (&particle->animationState)[segment + index];
+      const int count = particle->animationStates[segment + index];
       float distance = 0.0f;
       float factor = 1.0f;
       for (int step = 0; step < count; ++step) {
