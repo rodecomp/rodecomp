@@ -170,13 +170,7 @@ CNumEffect::CNumEffect() {
 // OFFSET: 0x00DA1E30
 // FUNCTION: fn_22363
 CSoundMaker::CSoundMaker() {
-  this->file.clear();
-  this->volume = 100.0f;
-  this->range = 1.0f;
-  this->width = 3;
-  this->height = 3;
-  this->radius = SquareRoot(18.0f);
-  this->lastTick = timeGetTime() - 4000u;
+  this->Init();
 }
 
 // OFFSET: 0x00DA2C80
@@ -594,6 +588,18 @@ void CNumEffect::Init() {
   this->SetActionName("이팩트\\숫자.act");
   this->render.animation = 0;
   this->render.flatDepth = 1;
+}
+
+// OFFSET: 0x00DA2E90
+// FUNCTION: fn_51802
+void CSoundMaker::Init() {
+  this->file = "";
+  this->volume = 100.0f;
+  this->range = 1.0f;
+  this->width = 3;
+  this->height = 3;
+  this->radius = SquareRoot(18.0f);
+  this->lastTick = timeGetTime() - 4000u;
 }
 
 // OFFSET: 0x00DA3F50
