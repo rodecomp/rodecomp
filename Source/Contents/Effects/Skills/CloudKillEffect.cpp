@@ -146,23 +146,23 @@ __forceinline void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   particle->velocity = velocity;
   pos += center;
   pos += particle->velocity;
-  auto& r = particle->position;
-  r.y = pos.y;
-  r.x = pos.x;
-  r.z = pos.z;
+  vector3d& position = particle->position;
+  position.y = pos.y;
+  position.x = pos.x;
+  position.z = pos.z;
   const float& spin = particle->spin;
   particle->angle = spin + particle->angle;
+  const float& animationParameter = particle->animationParameter;
+  float fade = animationParameter;
   const float alpha = static_cast<float>(particle->alpha);
   const int age = particle->elapsedFrames;
-  float& animationParameterRef = particle->animationParameter;
-  float fade = animationParameterRef;
   if (age == fadeFrame) {
     fade = -(alpha / static_cast<float>(this->spriteLifetimeFrames - age));
   }
   const float level = alpha + fade;
-  particle->animationParameter = fade;
   const float positive = level < 0.0f ? 0.0f : level;
   particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
+  particle->animationParameter = fade;
 }
 
 // INLINED
