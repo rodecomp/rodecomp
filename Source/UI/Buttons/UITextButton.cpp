@@ -389,13 +389,13 @@ void UIBmpRadioBtn::AddText(int id, int height, std::uint32_t color, bool bold, 
 
   if (x == -1000) {
     const int textWidth =
-      this->TextWidth(this->m_label.c_str(), static_cast<unsigned>(this->m_label.size()), 0, height, bold, 0);
+      this->TextWidth(this->m_label.c_str(), this->m_label.size(), 0, height, bold, 0);
     text.x = static_cast<int>((this->geometry.width - textWidth) * 0.5);
   }
 
   if (y == -1000) {
     const int textHeight =
-      this->TextHeight(this->m_label.c_str(), static_cast<unsigned>(this->m_label.size()), 0, height, bold, 0);
+      this->TextHeight(this->m_label.c_str(), this->m_label.size(), 0, height, bold, 0);
     text.y = static_cast<int>((this->geometry.height - textHeight) * 0.5);
   }
 
@@ -554,7 +554,7 @@ void UIBasicSkillCtrl::OnMouseHover(int, int) {
   const int ap = skill.UseApAmount(skill.level);
   std::string text;
 
-  if (g_session.SkillUsesPercentSp(static_cast<int>(skill.id))) {
+  if (g_session.SkillUsesPercentSp(skill.id)) {
     text = SkillUseTextPercent(skill.DisplayName(), skill.level, sp, ap);
   } else {
     text = SkillUseTextFlat(skill.DisplayName(), skill.level, sp, ap);
@@ -603,7 +603,7 @@ void UIServerListBox::OnMouseHover(int x, int y) {
 // FUNCTION: fn_11456
 void UIMemberListBox::OnMouseHover(int, int y) {
   const int first = this->topLine;
-  const unsigned count = static_cast<unsigned>(this->lines.size());
+  const unsigned count = this->lines.size();
   auto& lineHeightRef = this->lineHeight;
   const int lineHeight = lineHeightRef;
   const unsigned end = this->geometry.height / lineHeight - this->bottomMargin + first;
@@ -2318,7 +2318,7 @@ void UIMemberListBox::Paint() {
   this->ClearSurface((this->backgroundRed & 255) | ((this->backgroundGreen & 255) << 8) | ((this->backgroundBlue & 255) << 16));
 
   const int first = this->topLine;
-  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), static_cast<unsigned>(this->lines.size()));
+  const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first), this->lines.size());
 
   for (int index = first; index < static_cast<int>(end); ++index) {
     const int row = index - first;
@@ -3117,7 +3117,7 @@ void UIListBoxTitle::Paint() {
 
   const int first = this->topLine;
   const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + first),
-    static_cast<unsigned>(this->lines.size()));
+    this->lines.size());
   std::uint32_t color = 0;
 
   for (int index = first; index < static_cast<int>(end); ++index) {
@@ -3131,7 +3131,7 @@ void UIListBoxTitle::Paint() {
     const int y = (index - first) * this->lineHeight;
     this->DrawColoredText(
       x, y, this->lines[index].text.c_str(),
-      static_cast<unsigned>(this->lines[index].text.size()), color, 0, 12, false
+      this->lines[index].text.size(), color, 0, 12, false
     );
   }
 }
@@ -3566,9 +3566,9 @@ void UIString::Paint() {
     while (cur < end) {
       cur = ParseColorCode(SegmentEnd(cur, end), color);
     }
-    this->DrawColoredText(24, 7, this->text.c_str(), static_cast<unsigned>(this->text.size()), color, 0, 12, false);
+    this->DrawColoredText(24, 7, this->text.c_str(), this->text.size(), color, 0, 12, false);
   } else {
-    this->DrawColoredText(0, 0, this->text.c_str(), static_cast<unsigned>(this->text.size()), color, 0, 12, false);
+    this->DrawColoredText(0, 0, this->text.c_str(), this->text.size(), color, 0, 12, false);
   }
 }
 
@@ -3581,7 +3581,7 @@ int UISlotBmpButton::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     break;
 
   case UM_SET_CHARACTER_SLOT_STYLE: {
-    this->m_displayMode = static_cast<int>(argument1);
+    this->m_displayMode = argument1;
     const char* slot = this->m_displayMode == 0 ? "slot2" : "slot";
     const char* img = this->m_inRange ? "img_buy" : "img_";
     const std::string base = fmt::format("유저인터페이스\\select_character_ver3\\{}{}_", img, slot).c_str();

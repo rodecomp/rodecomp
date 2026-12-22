@@ -868,7 +868,7 @@ int UICashEmotionListChildWnd_UnPurchased::SendMsg(UIWindow* sender, int message
   }
   if (this->parent) {
     this->parent->SendMsg(sender, UM_TOGGLEPUSH, argument1, 0, 0, 0);
-    this->SelectPack(static_cast<int>(argument1));
+    this->SelectPack(argument1);
   }
   return 0;
 }
@@ -1641,7 +1641,7 @@ int UICashEmotionMiniWnd::SendMsg(
     break;
 
   case UM_CASH_EMOTION_ACTIVATE:
-    this->Activate(static_cast<int>(argument1), static_cast<int>(argument2));
+    this->Activate(argument1, argument2);
     break;
 
   case UM_COMMAND:
@@ -2023,10 +2023,10 @@ int UICashEmotionPack_Purchase::SendMsg(
     }
     return 0;
   case UM_CASH_EMOTION_ACTIVATE:
-    this->m_purchaseAction->Execute(static_cast<int>(argument1), static_cast<int>(argument2));
+    this->m_purchaseAction->Execute(argument1, argument2);
     return 0;
   case UM_CASH_EMOTION_SELECT:
-    this->m_selectAction->Execute(static_cast<int>(argument1), static_cast<int>(argument2));
+    this->m_selectAction->Execute(argument1, argument2);
     return 0;
   default:
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
