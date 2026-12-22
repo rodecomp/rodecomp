@@ -58,46 +58,21 @@ namespace {
   }
 
   // INLINED
-  __forceinline void Prepend(float* values, const matrix& transform) {
-    const float* rotation = transform.values;
-    float x[3];
-    float y[3];
-    float z[3];
-    for (unsigned column = 0; column < 3; ++column) {
-      x[column] = values[column];
-      y[column] = values[column + 3];
-      z[column] = values[column + 6];
-    }
-
-    for (unsigned row = 0, index = 0; row < 3; ++row, index += 3) {
-      float sum0 = x[0] * rotation[index];
-      sum0 += y[0] * rotation[index + 1];
-      sum0 += z[0] * rotation[index + 2];
-      values[index] = sum0;
-      float sum1 = x[1] * rotation[index];
-      sum1 += y[1] * rotation[index + 1];
-      sum1 += z[1] * rotation[index + 2];
-      values[index + 1] = sum1;
-      float sum2 = x[2] * rotation[index];
-      sum2 += y[2] * rotation[index + 1];
-      sum2 += z[2] * rotation[index + 2];
-      values[index + 2] = sum2;
-    }
-
-    float translation0 = x[0] * rotation[9];
-    translation0 += y[0] * rotation[10];
-    translation0 += z[0] * rotation[11];
-    values[9] += translation0;
-
-    float translation1 = x[1] * rotation[9];
-    translation1 += y[1] * rotation[10];
-    translation1 += z[1] * rotation[11];
-    values[10] += translation1;
-
-    float translation2 = x[2] * rotation[9];
-    translation2 += y[2] * rotation[10];
-    translation2 += z[2] * rotation[11];
-    values[11] += translation2;
+  __forceinline matrix Multiply(const matrix& a, const matrix& b) {
+    matrix result;
+    result.v11 = a.v11*b.v11 + a.v12*b.v21 + a.v13*b.v31;
+    result.v21 = a.v21*b.v11 + a.v22*b.v21 + a.v23*b.v31;
+    result.v31 = a.v31*b.v11 + a.v32*b.v21 + a.v33*b.v31;
+    result.v41 = a.v41*b.v11 + a.v42*b.v21 + a.v43*b.v31 + b.v41;
+    result.v12 = a.v11*b.v12 + a.v12*b.v22 + a.v13*b.v32;
+    result.v22 = a.v21*b.v12 + a.v22*b.v22 + a.v23*b.v32;
+    result.v32 = a.v31*b.v12 + a.v32*b.v22 + a.v33*b.v32;
+    result.v42 = a.v41*b.v12 + a.v42*b.v22 + a.v43*b.v32 + b.v42;
+    result.v13 = a.v11*b.v13 + a.v12*b.v23 + a.v13*b.v33;
+    result.v23 = a.v21*b.v13 + a.v22*b.v23 + a.v23*b.v33;
+    result.v33 = a.v31*b.v13 + a.v32*b.v23 + a.v33*b.v33;
+    result.v43 = a.v41*b.v13 + a.v42*b.v23 + a.v43*b.v33 + b.v43;
+    return result;
   }
 }
 
@@ -782,7 +757,7 @@ void matrix::MakeView(const vector3d& from, const vector3d& viewDir, const vecto
 void matrix::PrependScale(float x, float y, float z) {
   matrix scale;
   scale.SetScale(x, y, z);
-  Prepend(this->values, scale);
+  *this = Multiply(scale, *this);
 }
 
 // OFFSET: 0x00555AF0
@@ -790,7 +765,7 @@ void matrix::PrependScale(float x, float y, float z) {
 void matrix::PrependTranslate(const float* position) {
   matrix translation;
   translation.MakeTranslate(position[0], position[1], position[2]);
-  Prepend(this->values, translation);
+  *this = Multiply(translation, *this);
 }
 
 // OFFSET: 0x00554900
