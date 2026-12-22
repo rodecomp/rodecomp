@@ -44,6 +44,11 @@ struct SkillInfoRecord {
   /* 0058 */ std::string unknown_0058;
 };
 
+struct FormulaRecord {
+  /* 0000 */ int version;
+  /* 0004 */ std::map<std::string, std::vector<std::vector<int>>> data;
+};
+
 class JsonCppLoader {
 public:
   JsonCppLoader();
@@ -68,6 +73,7 @@ public:
   bool LoadJson(const std::vector<unsigned char>& buffer);
   bool GetMapIntStringData(std::map<int, std::string>* out);
   bool GetNProtectAuthErrorData(NProtectAuthErrorRecord* out);
+  bool GetFormulaData(std::map<std::string, FormulaRecord>* out);
   bool GetSkillInfoData(std::map<std::string, SkillInfoRecord>* out);
   bool GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* out);
   bool GetReputeGroupData(std::map<int, ReputeGroupRecord>* out);

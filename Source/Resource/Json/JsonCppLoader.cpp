@@ -549,6 +549,78 @@ bool JsonCppLoader::GetEZ2STREffect(std::map<std::string, EZ2STREffectRecord>* o
   return this->succeeded;
 }
 
+// OFFSET: 0x0050D1B0
+// FUNCTION: fn_52280
+bool JsonCppLoader::GetFormulaData(std::map<std::string, FormulaRecord>* out) {
+  if (!this->loaded) {
+    this->Fail("초기화가 되어야 합니다.");
+    return false;
+  }
+
+  if (this->document.object_range().end() == this->document.find("data")) {
+    this->Fail("키에 해당하는 데이터가 없습니다. (key : %s)", "data");
+    return false;
+  }
+
+  for (const auto& member : this->document["data"].object_range()) {
+    const std::string name = member.key();
+    jsoncons::json node = member.value();
+    FormulaRecord record;
+    this->GetIntValue(node, "FormulaVersion", &record.version);
+
+    const jsoncons::json formulas = this->GetValue("FormulaData", node, jsoncons::json_type::array_value);
+    if (formulas.is_null() == true) {
+      this->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", "FormulaData");
+      return false;
+    }
+
+    if (static_cast<int>(node["FormulaData"].size()) <= record.version) {
+      this->Fail("FormulaVersion 에 맞는 FormulaData 데이터가 없습니다. (key : %d)", record.version);
+      return false;
+    }
+
+    for (const auto& item : node["FormulaData"][record.version].object_range()) {
+      const std::string key = item.key();
+      jsoncons::json value = item.value();
+      if (!value.is_array()) {
+        continue;
+      }
+
+      std::vector<std::vector<int>> rows;
+      std::vector<int> row;
+      for (jsoncons::json& element : value.array_range()) {
+        const jsoncons::json_type type = this->GetValueType(element);
+        if (type == jsoncons::json_type::int64_value) {
+          row.push_back(element.as<int>());
+        } else if (type == jsoncons::json_type::array_value) {
+          row.clear();
+          for (jsoncons::json& cell : element.array_range()) {
+            if (this->GetValueType(cell) != jsoncons::json_type::int64_value) {
+              this->Fail("잘못된 데이터가 입력되었습니다. intValue 가 입력되어야 합니다. (keyName : %s)", name.c_str());
+              return false;
+            }
+
+            row.push_back(cell.as<int>());
+          }
+          rows.push_back(row);
+        } else {
+          this->Fail("잘못된 데이터가 입력되었습니다. intValue 혹은 array 가 입력되어야 합니다. (keyName : %s)", name.c_str());
+          return false;
+        }
+      }
+
+      if (rows.empty() && !row.empty()) {
+        rows.push_back(row);
+      }
+      record.data.insert(std::pair<const std::string, std::vector<std::vector<int>>>(key, rows));
+    }
+
+    out->insert(std::pair<const std::string, FormulaRecord>(name, record));
+  }
+
+  return this->succeeded;
+}
+
 // OFFSET: 0x0050E020
 // FUNCTION: fn_52166
 bool JsonCppLoader::GetSkillInfoData(std::map<std::string, SkillInfoRecord>* out) {
