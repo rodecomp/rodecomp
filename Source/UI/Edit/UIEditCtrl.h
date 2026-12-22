@@ -233,6 +233,7 @@ public:
 class UIEditCtrl_OldList : public UIEditCtrl {
 public:
   UIEditCtrl_OldList();
+  ~UIEditCtrl_OldList() override;
   void Paint() override;
   void OnWheel(int value) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
