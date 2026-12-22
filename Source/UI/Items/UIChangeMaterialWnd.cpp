@@ -271,6 +271,17 @@ void UIChangeMaterialWnd_List::UpdateScrollBar() {
   }
 }
 
+// OFFSET: 0x005E3B20
+// FUNCTION: fn_51476
+void UIChangeMaterialWnd_List::ResetItems() {
+  this->m_pageSize = this->geometry.height / this->rowHeight;
+  this->m_selectedIndex = 0;
+  this->m_scrollOffset = 0;
+  this->m_previousScrollOffset = 0;
+  this->m_scrollBar->Show(WINDOW_HIDDEN);
+  this->m_items.clear();
+}
+
 // OFFSET: 0x005E2B20
 // FUNCTION: fn_03891
 void UIChangeMaterialWnd_List::ApplyFilter(std::string text) {

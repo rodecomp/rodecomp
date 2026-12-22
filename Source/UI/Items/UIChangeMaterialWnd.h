@@ -111,6 +111,7 @@ public:
     override;
 
   void ApplyFilter(std::string text);
+  void ResetItems();
   void SortItems(bool ascending);
   void RefreshVisibleEntries();
   void UpdateScrollBar();
