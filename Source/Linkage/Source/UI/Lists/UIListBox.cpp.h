@@ -27,6 +27,7 @@
 #include <mbstring.h>
 #include <vector>
 
+extern template void std::vector<int>::_Tidy() noexcept;
 extern template std::list<std::vector<UIItemTagButton*>>::~list() noexcept;
 extern template std::list<std::vector<UINaviLinkButton*>>::~list() noexcept;
 

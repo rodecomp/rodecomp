@@ -201,7 +201,7 @@ void UIListBoxNavi::Clear() {
 // OFFSET: 0x0087A390
 // FUNCTION: fn_11232
 void UIListBoxNavi::ResetLineColors() {
-  for (std::vector<std::uint32_t>::iterator color = this->lineColors.begin(); color != this->lineColors.end(); ++color) {
+  for (std::vector<int>::iterator color = this->lineColors.begin(); color != this->lineColors.end(); ++color) {
     *color = 0;
   }
   this->Invalidate();

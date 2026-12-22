@@ -15,7 +15,7 @@ public:
   void AddLine(const char* text) override;
   void Clear() override;
   /* 00D4 */ std::uint32_t defaultLineColor;
-  /* 00D8 */ std::vector<std::uint32_t> lineColors;
+  /* 00D8 */ std::vector<int> lineColors;
   /* 00E4 */ int lineOffset;
 
   void SetDefaultLineColor(std::uint32_t color);
