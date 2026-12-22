@@ -30,6 +30,7 @@ public:
   void InitializePsapi();
   void Release();
   int Bad() const;
+  void TypeEncryptedText(HMODULE module, const BYTE* data, DWORD size);
   BOOL SetDebugPrivilege(int enabled);
   int EnumerateModulesToolhelp(DWORD processId, ProcessModuleCallback callback, void* argument);
   int EnumerateModules(DWORD processId, ProcessModuleCallback callback, void* argument);

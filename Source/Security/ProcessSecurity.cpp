@@ -1,6 +1,9 @@
+#include "Archive/PakCrypto.h"
+#include "Client/Input/InputCharset.h"
 #include "Security/ProcessSecurity.h"
 
 #include <cstdarg>
+#include <cstdio>
 #include <cstring>
 #include <io.h>
 #include <psapi.h>
@@ -9,6 +12,19 @@
 // FUNCTION: fn_18120
 int ProcessModuleApi::Bad() const {
   return this->bad;
+}
+
+// OFFSET: 0x00AEB0E0
+// FUNCTION: fn_52267
+void ProcessModuleApi::TypeEncryptedText(HMODULE module, const BYTE* data, DWORD size) {
+  char secret[256];
+  sprintf(secret, "%x", module);
+
+  char text[1024];
+  myGPack::DecryptPakData(reinterpret_cast<const BYTE*>(secret), std::strlen(secret), data, reinterpret_cast<BYTE*>(text), size);
+  for (DWORD index = 0; index < size - 1; ++index) {
+    g_serverLanguage->Character(text[index], 0);
+  }
 }
 
 // OFFSET: 0x00AEB180
