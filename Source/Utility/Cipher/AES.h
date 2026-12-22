@@ -22,26 +22,7 @@ public:
   void DefDecryptBlock(const char* in, char* result);
   void Xor(unsigned char* destination, const unsigned char* source);
   void Decrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
-
-  // INLINED
-  void Encrypt(const char* in, char* result, std::size_t n) {
-    if (!this->m_bKeyInit) {
-      throw std::exception(sm_szErrorMsg1);
-    }
-
-    if (n == 0 || n % this->m_blockSize != 0) {
-      throw std::exception(sm_szErrorMsg2);
-    }
-
-    int i;
-    const char* pin;
-    char* presult;
-    for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
-      this->EncryptBlock(pin, presult);
-      pin += this->m_blockSize;
-      presult += this->m_blockSize;
-    }
-  }
+  void Encrypt(const char* in, char* result, std::size_t n, int iMode = ECB);
 
   // INLINED
   void DecryptECB(const char* in, char* result, std::size_t n) {

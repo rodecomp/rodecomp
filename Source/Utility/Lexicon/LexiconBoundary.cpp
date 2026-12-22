@@ -6,6 +6,16 @@
 
 #include <cstring>
 
+// GLOBAL: gl_30412
+static std::uint32_t thaiUnicodeTypes[96] = {
+  0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x111, 0x111,
+  0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x91, 0x11, 0x91, 0x11, 0x91,
+  0x11, 0x11, 0x11, 0x11, 0x111, 0x11, 0x111, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x11, 0x1010,
+  0x10, 0x290, 0x10, 0x10, 0x290, 0x290, 0x290, 0x290, 0x310, 0x310, 0x310, 0x1000, 0x1000, 0x0, 0x0, 0x10,
+  0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x2010, 0x410, 0x410, 0x410, 0x410, 0x410, 0x2010, 0x10, 0x10,
+  0x12, 0x12, 0x12, 0x12, 0x12, 0x12, 0x12, 0x12, 0x12, 0x12, 0x1010, 0x1010, 0x310, 0x310, 0x310, 0x20,
+};
+
 // GLOBAL: gl_24545
 std::uint32_t g_lexiconByteClasses[256] = {
   0,        0,        0,         0,        0,        0,        0,        0,        0,        0,         0,         0,        0,        0,        0,
@@ -27,6 +37,32 @@ std::uint32_t g_lexiconByteClasses[256] = {
   0x10001,  0x10001,  0x10001,   0x10001,  0x10001,  0x10001,  0x10001,  0x10001,  0x10001,  0x400,     0x400,     0x101,    0x101,    0x101,    0,
   0,
 };
+
+struct ThaiUnicodeTypes {
+  void Initialize();
+  bool IsThai(unsigned int ch) const;
+  std::uint32_t Type(unsigned char ch) const;
+
+  /* 0000 */ std::uint32_t types[96];
+};
+
+// OFFSET: 0x00AC4B50
+// FUNCTION: fn_51576
+void ThaiUnicodeTypes::Initialize() {
+  std::memcpy(this->types, thaiUnicodeTypes, sizeof(this->types));
+}
+
+// OFFSET: 0x00AC4C00
+// FUNCTION: fn_51584
+bool ThaiUnicodeTypes::IsThai(unsigned int ch) const {
+  return (ch & 0xFF00) == 0x0E00;
+}
+
+// OFFSET: 0x00AC4D20
+// FUNCTION: fn_51614
+std::uint32_t ThaiUnicodeTypes::Type(unsigned char ch) const {
+  return thaiUnicodeTypes[ch];
+}
 
 // INLINED
 static bool HaveType(const std::uint32_t* table, unsigned char ch, std::uint32_t type) {
@@ -380,31 +416,43 @@ int LexiconSerializer::SiblingCount(const LexiconNode* node) const {
   return count;
 }
 
-// INLINED
-static __forceinline std::uint32_t InsertSubWord(LexiconSerializer* lexicon, LexiconNode* node, unsigned char length, std::uint32_t start) {
+// OFFSET: 0x00AC4B70
+// FUNCTION: fn_51580
+__forceinline std::uint32_t LexiconSerializer::InsertSubWord(LexiconNode* node, unsigned char length, std::uint32_t start) {
   LexiconNode* walk = node;
   unsigned char index;
   std::uint32_t next = start;
   bool endWord = false;
 
-  lexicon->buffer[next++] = length;
+  this->buffer[next++] = length;
 
   for (index = 0; index < length; index++) {
-    lexicon->buffer[next++] = walk->value;
+    this->buffer[next++] = walk->value;
     if ((endWord = walk->terminal) == true) {
-      lexicon->buffer[next++] = 2;
+      this->buffer[next++] = 2;
     }
     walk = walk->child;
   }
   if (walk) {
-    if (static_cast<unsigned int>(lexicon->buffer[next - 1]) < 0x20) {
-      lexicon->buffer[next - 1] |= 4;
+    if (static_cast<unsigned int>(this->buffer[next - 1]) < 0x20) {
+      this->buffer[next - 1] |= 4;
     } else {
-      lexicon->buffer[next++] = 4;
+      this->buffer[next++] = 4;
     }
-    next = lexicon->Serialize(walk, next, endWord);
+    next = this->Serialize(walk, next, endWord);
   }
   return next;
+}
+
+// OFFSET: 0x00AC4C20
+// FUNCTION: fn_51588
+void LexiconSerializer::Serialize() {
+  if (this->buffer == nullptr) {
+    this->buffer = new unsigned char[this->nodeCount * 10];
+    if (this->buffer != nullptr) {
+      this->serializedSize = this->Serialize(this->root, 0, false);
+    }
+  }
 }
 
 // OFFSET: 0x00AC4D40
@@ -433,7 +481,7 @@ std::uint32_t LexiconSerializer::Serialize(LexiconNode* node, std::uint32_t offs
     this->buffer[current++] = diff.bytes.b0;
     unsigned char subWordLength = this->UnbranchedLength(walk);
     if (subWordLength > 1) {
-      next = InsertSubWord(this, walk, subWordLength, next);
+      next = this->InsertSubWord(walk, subWordLength, next);
     } else {
       this->buffer[next++] = walk->value;
 

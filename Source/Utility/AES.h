@@ -20,6 +20,11 @@ private:
 
 public:
   ~AES();
+  void Cleanup();
+  void Close();
+  ULONG Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output);
+  ULONG Encrypt(std::span<const UCHAR> input, std::span<UCHAR> output);
+  ULONG Encrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR flags);
   ULONG Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR flags);
   bool Initialize(std::span<UCHAR> secret, std::span<const UCHAR> iv, int mode);
   bool Initialize(std::span<UCHAR> secret, int mode);

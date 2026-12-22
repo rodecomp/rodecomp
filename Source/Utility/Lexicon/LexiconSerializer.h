@@ -36,6 +36,8 @@ struct LexiconSerializer {
   void Destroy(LexiconNode* node);
   unsigned char UnbranchedLength(const LexiconNode* node) const;
   int SiblingCount(const LexiconNode* node) const;
+  std::uint32_t InsertSubWord(LexiconNode* node, unsigned char length, std::uint32_t start);
+  void Serialize();
   std::uint32_t Serialize(LexiconNode* node, std::uint32_t offset, bool terminal);
 };
 

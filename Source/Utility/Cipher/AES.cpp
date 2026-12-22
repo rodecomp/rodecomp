@@ -714,6 +714,45 @@ void CAES::DefEncryptBlock(const char* in, char* result) {
   result[15] = static_cast<char>(sm_S[t2 & 0xFF] ^ tt);
 }
 
+// OFFSET: 0x00B0B480
+// FUNCTION: fn_51622
+void CAES::Encrypt(const char* in, char* result, std::size_t n, int iMode) {
+  if (!this->m_bKeyInit) {
+    throw std::exception(sm_szErrorMsg1);
+  }
+
+  if (n == 0 || n % this->m_blockSize != 0) {
+    throw std::exception(sm_szErrorMsg2);
+  }
+
+  int i;
+  const char* pin;
+  char* presult;
+  if (iMode == CBC) {
+    for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
+      this->Xor(reinterpret_cast<unsigned char*>(this->m_chain), reinterpret_cast<const unsigned char*>(pin));
+      this->EncryptBlock(this->m_chain, presult);
+      std::memcpy(this->m_chain, presult, this->m_blockSize);
+      pin += this->m_blockSize;
+      presult += this->m_blockSize;
+    }
+  } else if (iMode == CFB) {
+    for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
+      this->EncryptBlock(this->m_chain, presult);
+      this->Xor(reinterpret_cast<unsigned char*>(presult), reinterpret_cast<const unsigned char*>(pin));
+      std::memcpy(this->m_chain, presult, this->m_blockSize);
+      pin += this->m_blockSize;
+      presult += this->m_blockSize;
+    }
+  } else {
+    for (i = 0, pin = in, presult = result; i < n / this->m_blockSize; ++i) {
+      this->EncryptBlock(pin, presult);
+      pin += this->m_blockSize;
+      presult += this->m_blockSize;
+    }
+  }
+}
+
 // OFFSET: 0x00B0B610
 // FUNCTION: fn_18397
 void CAES::EncryptBlock(const char* in, char* result) {

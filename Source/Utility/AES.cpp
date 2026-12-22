@@ -15,6 +15,34 @@ AES::~AES() {
   }
 }
 
+// OFFSET: 0x0061AE90
+// FUNCTION: fn_51615
+void AES::Cleanup() {
+  if (m_key != nullptr) {
+    BCryptDestroyKey(m_key);
+    m_key = nullptr;
+  }
+  if (m_algorithm != nullptr) {
+    BCryptCloseAlgorithmProvider(m_algorithm, 0);
+    m_algorithm = nullptr;
+  }
+}
+
+// OFFSET: 0x0061AEC0
+// FUNCTION: fn_51616
+void AES::Close() {
+  this->Cleanup();
+}
+
+// OFFSET: 0x0061AEF0
+// FUNCTION: fn_51618
+ULONG AES::Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output) {
+  ULONG result = 0;
+  const NTSTATUS status =
+    BCryptDecrypt(m_key, const_cast<PUCHAR>(input.data()), input.size(), nullptr, nullptr, 0, output.data(), output.size(), &result, 0);
+  return status < 0 ? static_cast<ULONG>(-1) : result;
+}
+
 // OFFSET: 0x0061AF30
 // FUNCTION: fn_04418
 ULONG AES::Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR flags) {
@@ -33,6 +61,37 @@ ULONG AES::Decrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR 
   UCHAR scratch[16]{};
   const NTSTATUS status = BCryptDecrypt(
     m_key, const_cast<PUCHAR>(input.data()), input.size(), nullptr, iv, ivSize, output.empty() ? scratch : output.data(), output.size(), &result, decryptFlags
+  );
+  return status < 0 ? static_cast<ULONG>(-1) : result;
+}
+
+// OFFSET: 0x0061B020
+// FUNCTION: fn_51619
+ULONG AES::Encrypt(std::span<const UCHAR> input, std::span<UCHAR> output) {
+  ULONG result = 0;
+  const NTSTATUS status =
+    BCryptEncrypt(m_key, const_cast<PUCHAR>(input.data()), input.size(), nullptr, nullptr, 0, output.data(), output.size(), &result, 0);
+  return status < 0 ? static_cast<ULONG>(-1) : result;
+}
+
+// OFFSET: 0x0061B060
+// FUNCTION: fn_51621
+ULONG AES::Encrypt(std::span<const UCHAR> input, std::span<UCHAR> output, UCHAR flags) {
+  const ULONG encryptFlags = flags;
+  PUCHAR iv;
+  ULONG ivSize;
+  if (m_mode == ECB) {
+    iv = nullptr;
+    ivSize = 0;
+  } else {
+    iv = m_iv.data();
+    ivSize = m_iv.size();
+  }
+
+  ULONG result = 0;
+  UCHAR scratch[16]{};
+  const NTSTATUS status = BCryptEncrypt(
+    m_key, input.empty() ? scratch : const_cast<PUCHAR>(input.data()), input.size(), nullptr, iv, ivSize, output.data(), output.size(), &result, encryptFlags
   );
   return status < 0 ? static_cast<ULONG>(-1) : result;
 }
