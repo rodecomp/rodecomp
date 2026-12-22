@@ -11,6 +11,7 @@
 #include <functional>
 #include <list>
 #include <map>
+#include <optional>
 #include <string>
 #include <vector>
 
@@ -453,6 +454,8 @@ public:
     this->selected = static_cast<unsigned int>(-1);
   }
   bool RebindIndex(int index);
+  std::optional<D*> SelectedData();
+  void HighlightItem(CUIListItem* item);
   // OFFSET: 0x00A36CF0
   // FUNCTION: fn_15442
   // OFFSET: 0x00A36DD0

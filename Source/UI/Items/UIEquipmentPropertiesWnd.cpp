@@ -39,6 +39,15 @@ inline CEquipmentPropertiesMgr* EquipmentPropertiesMgr() {
 }
 }
 
+// OFFSET: 0x00A0CEB0
+// FUNCTION: fn_51766
+template <>
+void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::HighlightItem(CUIListItem* item) {
+  for (EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A0EBF0
 // FUNCTION: fn_15152
 EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::CUIItemEquipmentPropertiesLine()
@@ -90,6 +99,19 @@ void CUIEquipmentPropertiesWnd::Initialize() {
   this->OnInit();
   this->SetSkinColors(0, 0, 3, 1);
   this->m_buttonBarStyle = 1;
+}
+
+// OFFSET: 0x00A08ED0
+// FUNCTION: fn_51764
+template <>
+std::optional<std::string*> CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
 }
 
 // OFFSET: 0x00A08F20
