@@ -314,6 +314,14 @@ public:
   ~CUIListBoxEx() override;
   void SetListSize(int width, int height, int itemWidth, int rowHeight);
   void OnCreate(int width, int height) override;
+  // OFFSET: 0x009D23D0
+  // FUNCTION: fn_14013
+  // OFFSET: 0x009D23E0
+  // FUNCTION: fn_14014
+  // OFFSET: 0x009D23F0
+  // FUNCTION: fn_14015
+  // OFFSET: 0x009D2400
+  // FUNCTION: fn_14016
   // OFFSET: 0x00A01E70
   // FUNCTION: fn_14832
   // OFFSET: 0x00A01E80
@@ -344,6 +352,14 @@ public:
     this->ClearSurface(0xFFFF00FF);
   }
 
+  // OFFSET: 0x009D2490
+  // FUNCTION: fn_14019
+  // OFFSET: 0x009D24D0
+  // FUNCTION: fn_14020
+  // OFFSET: 0x009D2510
+  // FUNCTION: fn_14021
+  // OFFSET: 0x009D2550
+  // FUNCTION: fn_14022
   // OFFSET: 0x00A01E90
   // FUNCTION: fn_14834
   // OFFSET: 0x00A01ED0
