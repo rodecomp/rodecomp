@@ -8,6 +8,7 @@ class NLuaState {
 public:
   NLuaState();
   virtual ~NLuaState();
+  bool Create();
 
   // INLINED
   lua_State* GetState() const {
@@ -27,6 +28,7 @@ class NLuaThread {
 public:
   explicit NLuaThread(NLuaState& parent);
   virtual ~NLuaThread();
+  bool Create(NLuaState& parent);
 
   /* 0004 */ lua_State* m_state;
   /* 0008 */ bool m_isValid;
