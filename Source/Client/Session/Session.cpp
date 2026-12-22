@@ -386,6 +386,12 @@ public:
 // GLOBAL: gl_25445
 int g_sessionTableLoadCount;
 
+// OFFSET: 0x00DDE3B0
+// FUNCTION: fn_52125
+int CSession::GetShapeShiftJob() {
+  return ShapeShiftJob(this->shapeShift, this->m_job);
+}
+
 // OFFSET: 0x00DDE860
 // FUNCTION: fn_23401
 int CSession::MercSkillLevel(int skillId) const {

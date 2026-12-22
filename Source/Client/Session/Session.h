@@ -1382,6 +1382,7 @@ public:
   bool HasItemCount(int itemId, int count) const;
   __declspec(noinline) void NormalizeHead(int* head, int job);
   int GetDisplayJob();
+  int GetShapeShiftJob();
   const char* GetHitWaveName(int job);
   const char* GetWeaponHitWaveName(int weapon);
   void InitJobHitWaveName();
