@@ -4,6 +4,15 @@
 #include <cstddef>
 #include <string>
 
+enum NameValidationResult : int {
+  NAME_HAS_SPACE = -64,
+  NAME_MIXED_CHARACTERS = -32,
+  NAME_TOO_LONG = -8,
+  NAME_EMPTY = -2,
+  NAME_LATIN = 2,
+  NAME_CYRILLIC = 4,
+};
+
 class NameValidator {
 public:
   bool IsDigit(unsigned char character);
@@ -12,6 +21,8 @@ public:
   bool IsSpace(unsigned char character);
   bool IsLatinName(std::string name);
   bool IsCyrillicName(std::string name);
+  bool HasSpace(std::string name);
+  int Validate(std::string name);
 
   /* 0000 */ std::size_t minLength;
   /* 0004 */ std::size_t maxLength;

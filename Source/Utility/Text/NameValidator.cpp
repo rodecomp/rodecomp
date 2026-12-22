@@ -45,3 +45,35 @@ bool NameValidator::IsCyrillicName(std::string name) {
   }
   return true;
 }
+
+// OFFSET: 0x00BA7DA0
+// FUNCTION: fn_52337
+bool NameValidator::HasSpace(std::string name) {
+  for (std::string::iterator it = name.begin(); it != name.end(); ++it) {
+    if (this->IsSpace(*it)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+// OFFSET: 0x00BA7E20
+// FUNCTION: fn_52338
+int NameValidator::Validate(std::string name) {
+  if (name.empty()) {
+    return NAME_EMPTY;
+  }
+  if (this->maxLength <= name.size()) {
+    return NAME_TOO_LONG;
+  }
+  if (this->HasSpace(name)) {
+    return NAME_HAS_SPACE;
+  }
+  if (this->IsLatinName(name)) {
+    return NAME_LATIN;
+  }
+  if (this->IsCyrillicName(name)) {
+    return NAME_CYRILLIC;
+  }
+  return NAME_MIXED_CHARACTERS;
+}
