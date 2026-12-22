@@ -2594,6 +2594,19 @@ bool CSession::IsIndoorMapName(const char* name) const {
   return found != this->m_indoorRswNames.end() && std::strcmp(*found, value.c_str()) == 0;
 }
 
+// OFFSET: 0x00DDAD90
+// FUNCTION: fn_52126
+int CSession::UnscrambleValue(int value, int key) {
+  for (int round = key % 6 * 2 + 1; round >= 0; --round) {
+    value ^= ((key & 0xF0000000) >> (round % 28 + 1)) + ((key & 0xF0000) >> (round % 16 + 1)) + ((key & 0xF000) << (round % 16 + 1)) +
+             ((key & 0xF) << (round % 28 + 1)) + ((key & 0xF00000) >> (round % 20 + 1)) + ((key & 0xF00) << (round % 20 + 1)) +
+             ((key & 0xF0) << (round % 24 + 1)) + ((key & 0xF000000) >> (round % 24 + 1));
+    value = ((value & 0xFF00) << 8) + ((value & 0xFF) << 8) + ((value & 0xFF0000) << 8) + ((value & 0xFF000000) >> 24);
+  }
+
+  return value;
+}
+
 // OFFSET: 0x00DDB660
 // FUNCTION: fn_51675
 int CSession::ScrambleValue(int value, int key) {

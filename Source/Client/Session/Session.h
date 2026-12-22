@@ -1449,6 +1449,7 @@ public:
   ITEM_INFO* FindInventoryItemByItemId(int itemId, bool identifiedOnly);
   ITEM_INFO* FindInventoryItem(int id);
   ITEM_INFO* LookupInventoryItemByItemId(int itemId, bool identifiedOnly);
+  int UnscrambleValue(int value, int key);
   int ScrambleValue(int value, int key);
   int DecodeDigits(const std::string& text);
   ITEM_INFO* FindInventoryCategoryItem(int list, int itemId);
