@@ -25,7 +25,7 @@ std::string CGuildMgr::GetEmblemFilename(std::uint32_t guildId) {
 
   std::string filename = this->EmblemFilename(guildId, found->second.m_emblemVersion);
   if (!ResourceMgr::Instance().Load(filename) && g_replayAnimationScaling == 0) {
-    this->m_reqBundle->Add(guildId, this->GetEmblemVersion(guildId));
+    this->RequestEmblem(guildId);
   }
 
   return filename;
@@ -39,6 +39,12 @@ int CGuildMgr::GetEmblemVersion(std::uint32_t guildId) const {
     return 0;
   }
   return it->second.m_emblemVersion;
+}
+
+// OFFSET: 0x0065E690
+// FUNCTION: fn_50995
+void CGuildMgr::RequestEmblem(std::uint32_t guildId) {
+  this->m_reqBundle->Add(guildId, this->GetEmblemVersion(guildId));
 }
 
 // OFFSET: 0x0065E890
