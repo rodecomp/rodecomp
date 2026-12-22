@@ -4885,21 +4885,22 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
 
   for (ec = 0; ec < 4; ec++) {
     if (this->state.slots[ec].life == 1) {
-      for (int i = 10; i != 0; i--) {
+      for (int i = 10; i >= 1; i--) {
         if (this->state.slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || this->state.slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW) {
           Angle = 35;
         } else {
           Angle = 45;
         }
 
-        int step = 10 - i;
+        const int step = 10 - i;
         if (this->state.slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED) {
           Rx = this->state.slots[ec].distance + step;
-        } else {
-          if (this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_RAISED_QUICK_FADE && this->state.slots[ec].flag1[4] != HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW) {
-            step *= 3;
-          }
+        } else if (this->state.slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED_QUICK_FADE) {
           Rx = this->state.slots[ec].distance + step;
+        } else if (this->state.slots[ec].flag1[4] == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW) {
+          Rx = this->state.slots[ec].distance + step;
+        } else {
+          Rx = this->state.slots[ec].distance + step * 3;
         }
 
         cs1 = g_cosTable[Angle];
@@ -4958,10 +4959,11 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
         vec3 = this->state.slots[ec].vecTNow;
         vec4 = this->state.slots[ec].vecTPre;
 
-        vec1.x += this->state.slots[ec].height[0];
-        vec2.x += this->state.slots[ec].height[0];
-        vec3.x += this->state.slots[ec].height[0];
-        vec4.x += this->state.slots[ec].height[0];
+        const float offsetX = this->state.slots[ec].height[0];
+        vec1.x += offsetX;
+        vec2.x += offsetX;
+        vec3.x += offsetX;
+        vec4.x += offsetX;
 
         this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
@@ -5006,10 +5008,11 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
           vec3 = this->state.slots[ec].vecTNow;
           vec4 = this->state.slots[ec].vecTPre;
 
-          vec1.x += this->state.slots[ec].height[0];
-          vec2.x += this->state.slots[ec].height[0];
-          vec3.x += this->state.slots[ec].height[0];
-          vec4.x += this->state.slots[ec].height[0];
+          const float glowOffsetX = this->state.slots[ec].height[0];
+          vec1.x += glowOffsetX;
+          vec2.x += glowOffsetX;
+          vec3.x += glowOffsetX;
+          vec4.x += glowOffsetX;
 
           this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
