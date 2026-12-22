@@ -10,8 +10,7 @@ CGuildMgr* g_guildMgr = nullptr;
 // FUNCTION: fn_46445
 CGuildMgr::CGuildMgr() : m_reqBundle(nullptr), m_maxEmblemSize(0xC800) {
   this->m_initialized = false;
-  this->m_reqBundle = new (std::nothrow) CGuildEmblemReqBundle();
-  if (this->m_reqBundle) {
+  if (this->CreateEmblemRequestBundle()) {
     this->m_initialized = true;
   }
 }
@@ -20,6 +19,13 @@ CGuildMgr::CGuildMgr() : m_reqBundle(nullptr), m_maxEmblemSize(0xC800) {
 // FUNCTION: fn_46446
 __declspec(noinline) CGuildMgr::~CGuildMgr() {
   this->ReleaseEmblemRequestBundle();
+}
+
+// OFFSET: 0x0065E220
+// FUNCTION: fn_50999
+bool CGuildMgr::CreateEmblemRequestBundle() {
+  this->m_reqBundle = new (std::nothrow) CGuildEmblemReqBundle();
+  return this->m_reqBundle != nullptr;
 }
 
 // OFFSET: 0x0065E290

@@ -41,6 +41,7 @@ public:
   static void Destroy();
 
   int GetEmblemVersion(std::uint32_t guildId) const;
+  bool CreateEmblemRequestBundle();
   void RequestEmblem(std::uint32_t guildId);
   std::string GetEmblemFilename(std::uint32_t guildId);
   void SetEmblemVersion(std::uint32_t guildId, int version);
