@@ -154,6 +154,78 @@ void DeviceStateDX9::End() {
   this->textures[1] = nullptr;
 }
 
+// OFFSET: 0x00551430
+// FUNCTION: fn_51700
+HRESULT DeviceStateDX9::GetFVF(DWORD* value) const {
+  if (!value) {
+    return D3DERR_INVALIDCALL;
+  }
+
+  *value = this->fvf;
+  return D3D_OK;
+}
+
+// OFFSET: 0x00551450
+// FUNCTION: fn_51701
+HRESULT DeviceStateDX9::GetRenderState(D3DRENDERSTATETYPE state, DWORD* value) const {
+  if (!value) {
+    return D3DERR_INVALIDCALL;
+  }
+
+  *value = this->render[state];
+  return D3D_OK;
+}
+
+// OFFSET: 0x00551480
+// FUNCTION: fn_51702
+HRESULT DeviceStateDX9::GetSamplerState(UINT stage, D3DSAMPLERSTATETYPE state, DWORD* value) const {
+  if (!value || stage >= 2) {
+    return D3DERR_INVALIDCALL;
+  }
+
+  *value = this->sampler[stage][state];
+  return D3D_OK;
+}
+
+// OFFSET: 0x005514C0
+// FUNCTION: fn_51704
+HRESULT DeviceStateDX9::GetTextureStageState(UINT stage, D3DTEXTURESTAGESTATETYPE state, DWORD* value) const {
+  if (!value || stage >= 2) {
+    return D3DERR_INVALIDCALL;
+  }
+
+  *value = this->textureStage[stage][state];
+  return D3D_OK;
+}
+
+// OFFSET: 0x005515D0
+// FUNCTION: fn_51699
+void DeviceStateDX9::Refresh() {
+  this->device->GetFVF(&this->fvf);
+  for (int state = 0; state < D3DRS_BLENDOPALPHA + 1; ++state) {
+    DWORD result;
+    if (SUCCEEDED(this->device->GetRenderState(static_cast<D3DRENDERSTATETYPE>(state), &result))) {
+      this->render[state] = result;
+    }
+  }
+
+  for (int stage = 0; stage < 2; ++stage) {
+    for (int state = 0; state < 33; ++state) {
+      DWORD result;
+      if (SUCCEEDED(this->device->GetTextureStageState(stage, static_cast<D3DTEXTURESTAGESTATETYPE>(state), &result))) {
+        this->textureStage[stage][state] = result;
+      }
+    }
+
+    for (int state = 0; state < 14; ++state) {
+      DWORD result;
+      if (SUCCEEDED(this->device->GetSamplerState(stage, static_cast<D3DSAMPLERSTATETYPE>(state), &result))) {
+        this->sampler[stage][state] = result;
+      }
+    }
+  }
+}
+
 // OFFSET: 0x005517E0
 // FUNCTION: fn_01999
 HRESULT DeviceStateDX9::SetFVF(DWORD value) {
