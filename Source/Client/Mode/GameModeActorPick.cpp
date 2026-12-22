@@ -430,15 +430,15 @@ void CGameMode::UpdateBalloons() {
       shownSkill = this->skillId;
       std::string text;
       if (shownSkill == TARGET_SELECTION_SKILL_CAPTURE) {
-        text.assign(OBFUSCATE_TEXT("Capture Monster", 0x3FA3AFA7035DE3FFULL));
+        text.assign(OBFUSCATE_KEY_TEXT("Capture Monster", 0x3FA3AFA7035DE3FFULL));
       } else if (shownSkill == TARGET_SELECTION_SKILL_COUPLE) {
-        text = OBFUSCATE_TEXT("Please Marry Me", 0xDB27CB557D038759ULL);
+        text = OBFUSCATE_KEY_TEXT("Please Marry Me", 0xDB27CB557D038759ULL);
       } else if (shownSkill == TARGET_SELECTION_SKILL_BABY) {
-        text = OBFUSCATE_TEXT("Be my Baby", 0x51BB39B763BBBD8DULL);
+        text = OBFUSCATE_KEY_TEXT("Be my Baby", 0x51BB39B763BBBD8DULL);
       } else if (shownSkill == TARGET_SELECTION_SKILL_COLLECTION) {
-        text = OBFUSCATE_TEXT("Capture Monster", 0x87E3D1C50D572DEFULL);
+        text = OBFUSCATE_KEY_TEXT("Capture Monster", 0x87E3D1C50D572DEFULL);
       } else if (g_session.IsAbracadabraSpecialSkill(shownSkill)) {
-        text = OBFUSCATE_TEXT("????", 0xB7AFBD2FD9FD7501ULL);
+        text = OBFUSCATE_KEY_TEXT("????", 0xB7AFBD2FD9FD7501ULL);
       } else {
         text.assign(CSkillInfo::DisplayName(shownSkill));
       }

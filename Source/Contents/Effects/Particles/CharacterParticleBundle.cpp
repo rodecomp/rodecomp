@@ -143,7 +143,7 @@ void CChopChopClawMarks::SpawnParticle() {
     const float x = point.x * 5.0f;
     const float y = point.y * 5.0f;
     // GLOBAL: gl_24875
-    particle->Load(OBFUSCATE_TEXT("DRUID\\KR_CHOP_CHOP\\chop_chop\\chop_chop.str", 0x1D6D75EDE7CD311FULL));
+    particle->Load(OBFUSCATE_KEY_TEXT("DRUID\\KR_CHOP_CHOP\\chop_chop\\chop_chop.str", 0x1D6D75EDE7CD311FULL));
     particle->offset = vector3d{x, y, 0.0f};
     particle->m_angle = static_cast<float>(std::ranges::max(rand() % 360, 0));
     this->particles.push_back(particle);
@@ -198,7 +198,7 @@ const std::vector<RadialGridPoint>& CChopChopClawMarks::GetRing(int radius) {
 // OFFSET: 0x005A3C70
 // FUNCTION: fn_03135
 void CChopChopClawMarks::OnInit() {
-  const int id = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_ARRAY_TEXT("chop_chop", 0x59278F63D79F3DA1ULL, std::uint8_t));
+  const int id = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("chop_chop", 0x59278F63D79F3DA1ULL));
   if (EZ2STREffectInfo* info = CEZ2STREffectMgr::GetInstance()->FindById(id)) {
     const float offsetX = info->offsetX;
     const float offsetY = info->offsetY;
