@@ -869,6 +869,7 @@ public:
   void ReceiveActorMove(const unsigned char* data);
   void ReceiveTakeOffEquipAck(const unsigned char* data);
   void ReceiveGuildDisorganizeResult(const unsigned char* data);
+  void ReceiveChatRoomRoleChange(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);

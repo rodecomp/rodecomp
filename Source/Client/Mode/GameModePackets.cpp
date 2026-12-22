@@ -24796,6 +24796,17 @@ void CGameMode::ReceiveGuildDisorganizeResult(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D3F0D0
+// FUNCTION: fn_50857
+void CGameMode::ReceiveChatRoomRoleChange(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const PACKET_ZC_ROLE_CHANGE*>(data);
+  UIWindow *window = g_windowMgr.EnsureWindow(WID_CHATROOMWND);
+  char name[25];
+  std::memcpy(name, packet->name, 24);
+  name[24] = '\0';
+  window->SendMsg(nullptr, UM_ROLE_CHANGE, reinterpret_cast<std::intptr_t>(name), packet->role, 0, 0);
+}
+
 // OFFSET: 0x00D32980
 // FUNCTION: fn_48621
 void CGameMode::ReceiveMsgSkill(const unsigned char* data) {
@@ -26247,15 +26258,9 @@ void CGameMode::ProcessIncomingPackets() {
       }
       break;
     }
-    case ID_ZC_ROLE_CHANGE: {
-      const auto* packet = reinterpret_cast<const PACKET_ZC_ROLE_CHANGE*>(g_gameModePacketBuffer);
-      UIWindow *window = g_windowMgr.EnsureWindow(WID_CHATROOMWND);
-      char name[25];
-      std::memcpy(name, packet->name, 24);
-      name[24] = '\0';
-      window->SendMsg(nullptr, UM_ROLE_CHANGE, reinterpret_cast<std::intptr_t>(name), packet->role, 0, 0);
+    case ID_ZC_ROLE_CHANGE:
+      this->ReceiveChatRoomRoleChange(g_gameModePacketBuffer);
       break;
-    }
     case ID_ZC_REFUSE_ENTER_ROOM:
       this->ReceiveChatRoomEntryFailure(g_gameModePacketBuffer);
       break;
