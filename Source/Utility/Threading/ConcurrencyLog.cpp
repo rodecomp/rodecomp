@@ -187,6 +187,47 @@ wchar_t* DecodeWideText(wchar_t* text) {
   return text;
 }
 
+// OFFSET: 0x00E94430
+// FUNCTION: fn_52114
+wchar_t* EncodeWideText(const wchar_t* text) {
+  // GLOBAL: gl_30460
+  static wchar_t s_encodedText[2048];
+
+  TimerLock* lock = sub_E94520();
+  if (lock->initialized != 0) {
+    EnterCriticalSection(lock);
+  }
+  const int length = lstrlenW(text);
+  memset(s_encodedText, 0, sizeof(s_encodedText));
+  if (length != 0) {
+    int out = 4;
+    s_encodedText[0] = 1;
+    int key = static_cast<unsigned char>(reinterpret_cast<std::uintptr_t>(text));
+    s_encodedText[1] = static_cast<wchar_t>(key);
+    key *= 3;
+    const int lengthKey = key + 0x65;
+    ++key;
+    key *= 3;
+    const int lowKey = key + 0x65;
+    ++key;
+
+    for (int index = 0; index < length; ++index) {
+      key *= 3;
+      s_encodedText[out] = static_cast<wchar_t>((key + 0x65) ^ text[index]);
+      ++key;
+      ++out;
+    }
+    s_encodedText[out] = L'\0';
+    const int written = out - 4;
+    s_encodedText[2] = static_cast<wchar_t>(written >> 8 ^ lengthKey);
+    s_encodedText[3] = static_cast<wchar_t>(written ^ lowKey);
+  }
+  if (lock->initialized != 0) {
+    LeaveCriticalSection(lock);
+  }
+  return s_encodedText;
+}
+
 // OFFSET: 0x00E94520
 // FUNCTION: fn_25561
 TimerLock* sub_E94520() {
