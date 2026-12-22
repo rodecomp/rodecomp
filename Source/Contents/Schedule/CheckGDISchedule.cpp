@@ -25,20 +25,26 @@ CCheckGDISchedule::CCheckGDISchedule(const std::uint64_t& timestamp, const std::
 CCheckGDISchedule::~CCheckGDISchedule() {
 }
 
+// OFFSET: 0x00BA8110
+// FUNCTION: fn_52193
+bool CCheckGDISchedule::CheckTextOut() {
+  HMODULE gdi32 = LoadLibraryA("GDI32.dll");
+  if (gdi32 != nullptr) {
+    FARPROC proc = GetProcAddress(gdi32, "TextOutW");
+    if (proc != reinterpret_cast<FARPROC>(TextOutW)) {
+      FreeLibrary(gdi32);
+      return false;
+    }
+    FreeLibrary(gdi32);
+  }
+  return true;
+}
+
 // OFFSET: 0x00BA8150
 // FUNCTION: fn_50934
 bool CCheckGDISchedule::IsTampered() {
   if (GetRagConnection().CheckConnectionRuntime()) {
-    bool hooked = false;
-    HMODULE gdi32 = LoadLibraryA("GDI32.dll");
-    if (gdi32 != nullptr) {
-      FARPROC proc = GetProcAddress(gdi32, "TextOutW");
-      if (proc != reinterpret_cast<FARPROC>(TextOutW)) {
-        hooked = true;
-      }
-      FreeLibrary(gdi32);
-    }
-    if (!hooked && !IsDebuggerPresent()) {
+    if (this->CheckTextOut() && !IsDebuggerPresent()) {
       return false;
     }
   }
