@@ -470,6 +470,26 @@ void UISwapEquipmentWnd::OnCreate(int width, int height) {
   this->AddChild(close);
 }
 
+// OFFSET: 0x00831DD0
+// FUNCTION: fn_52276
+int UISwapEquipmentWnd::SlotFlagAtPoint(int x, int y) {
+  if (x >= 251) {
+    return 1;
+  }
+
+  switch (y / 26) {
+  case -1:
+  case 0:
+    return 1;
+  case 1:
+    return 2;
+  case 2:
+    return 4;
+  default:
+    return 8;
+  }
+}
+
 // OFFSET: 0x00831E30
 // FUNCTION: fn_50883
 bool UISwapBitmapButton::UpdateBitmaps() {

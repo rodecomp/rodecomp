@@ -46,6 +46,7 @@ public:
   ITEM_INFO ItemAtPoint(int x, int y);
   __declspec(noinline) ITEM_INFO GetSlotItem(int slot);
   int SlotAtPoint(int x, int y);
+  int SlotFlagAtPoint(int x, int y);
   void SetSlotValue(int index, int value);
   void SetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop);
   void DrawCharacter();
