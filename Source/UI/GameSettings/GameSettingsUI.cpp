@@ -297,6 +297,23 @@ template <class T, class D> bool CUIComboBox<T, D>::SelectIndex(int index) {
   return this->listBox->SelectIndex(index);
 }
 
+// OFFSET: 0x00A1EF40
+// FUNCTION: fn_51133
+// OFFSET: 0x00A1EF90
+// FUNCTION: fn_51134
+// OFFSET: 0x00A1EFE0
+// FUNCTION: fn_51135
+// OFFSET: 0x00A1F030
+// FUNCTION: fn_51136
+template <class T, class D> void CUIComboBox<T, D>::ToggleDropDown() {
+  if (!g_windowMgr.CloseDropDown()) {
+    int x = 0;
+    int y = this->geometry.height - 1;
+    this->ToScreen(x, y);
+    g_windowMgr.ShowDropDown(this, this->listBox, x, y);
+  }
+}
+
 // OFFSET: 0x00A1C1B0
 // FUNCTION: fn_15379
 // OFFSET: 0x00A1CC90
@@ -320,12 +337,7 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
   this->button->SetSize(this->display->geometry.width, this->display->geometry.height);
   this->button->Move(this->display->geometry.x, this->display->geometry.y);
   this->button->SetOnClick([this]() {
-    if (!g_windowMgr.CloseDropDown()) {
-      int x = 0;
-      int y = this->geometry.height - 1;
-      this->ToScreen(x, y);
-      g_windowMgr.ShowDropDown(this, this->listBox, x, y);
-    }
+    this->ToggleDropDown();
   });
   this->AddChild(this->button);
 
@@ -385,12 +397,7 @@ void CUIComboBox<T, D>::SetButton(int width, int height, const std::string& norm
     this->dropDownButton->Move(this->geometry.width - width, 0);
     this->dropDownButton->SetImages(normal, hover, pressed, disabled);
     this->dropDownButton->SetOnClick([this]() {
-      if (!g_windowMgr.CloseDropDown()) {
-        int x = 0;
-        int y = this->geometry.height - 1;
-        this->ToScreen(x, y);
-        g_windowMgr.ShowDropDown(this, this->listBox, x, y);
-      }
+      this->ToggleDropDown();
     });
     this->AddChild(this->dropDownButton);
   }
