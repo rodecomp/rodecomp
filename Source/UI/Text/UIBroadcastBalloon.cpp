@@ -28,18 +28,23 @@ void UIBroadcastBalloon::AddMessage(int category, const BroadcastBalloonMessage&
     messages.pop_front();
   }
 
-  BroadcastBalloonMessage& last = messages.back();
+  this->UpdateLayout(messages.back());
+}
+
+// OFFSET: 0x007C3090
+// FUNCTION: fn_51035
+void UIBroadcastBalloon::UpdateLayout(BroadcastBalloonMessage& message) {
   int width = 0;
   int height = 0;
-  for (const BroadcastBalloonLine& line : last.lines) {
-    const SIZE size = this->TextSize(line.text.c_str(), 0, 0, last.fontHeight, 0, 0);
+  for (const BroadcastBalloonLine& line : message.lines) {
+    const SIZE size = this->TextSize(line.text.c_str(), 0, 0, message.fontHeight, 0, 0);
     if (width < size.cx) {
       width = size.cx;
     }
     height += size.cy;
   }
-  last.width = width + 12;
-  last.height = height + (static_cast<int>(last.lines.size()) + 1) * 4;
+  message.width = width + 12;
+  message.height = height + (static_cast<int>(message.lines.size()) + 1) * 4;
 
   const std::size_t count = this->m_messages.size();
   if (count != 0) {
