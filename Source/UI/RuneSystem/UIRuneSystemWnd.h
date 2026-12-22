@@ -205,6 +205,7 @@ public:
 
 class UIRuneSystem_DecomItemWnd : public UIRuneSystem_ActiveWnd {
 public:
+  UIRuneSystem_DecomItemWnd();
   void Paint() override;
 };
 
@@ -300,8 +301,10 @@ public:
 
 class UIRune_ViewInfo : public UIWindow {
 public:
+  UIRune_ViewInfo();
   void OnCreate(int width, int height) override;
   void Paint() override;
+  void UpdateGauge();
 
   /* 007C */ UIGage_Circle* m_gauge;
 };

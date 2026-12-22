@@ -534,6 +534,21 @@ void UIRuneSetinfoList::UpdateScroll() {
   this->SetPosition(0);
 }
 
+// OFFSET: 0x0081D4F0
+// FUNCTION: fn_50955
+void UIRune_ViewInfo::UpdateGauge() {
+  CRuneSystemMgr::GetInstance()->GetTag(-1)->UpdateActiveCount(1);
+  const int total = CRuneSystemMgr::GetInstance()->GetTag(-1)->GetRuneCount(1);
+  const int active = CRuneSystemMgr::GetInstance()->GetTag(-1)->m_activeCount[1];
+  if (active == 0) {
+    this->m_gauge->m_value = 0;
+  } else {
+    this->m_gauge->m_value = static_cast<int>(static_cast<float>(active) * 100.0f / static_cast<float>(total));
+  }
+  this->m_gauge->Invalidate();
+  this->Invalidate();
+}
+
 // OFFSET: 0x0081D580
 // FUNCTION: fn_10221
 int UIRuneSetList::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t, std::intptr_t, std::intptr_t) {
@@ -1557,6 +1572,11 @@ UIRuneSystem_ActiveWnd::~UIRuneSystem_ActiveWnd() {
 UIRuneSystem_ActiveWnd::UIRuneSystem_ActiveWnd() : UIWindow(0), m_columns(4), m_rows(2), m_listId(-1) {
 }
 
+// OFFSET: 0x00814E60
+// FUNCTION: fn_50953
+UIRuneSystem_DecomItemWnd::UIRuneSystem_DecomItemWnd() {
+}
+
 // OFFSET: 0x00814EE0
 // FUNCTION: fn_10139
 UIRuneSystem_DecomResultWnd::UIRuneSystem_DecomResultWnd()
@@ -1624,6 +1644,11 @@ UIRune_Decom::UIRune_Decom() : UIWindow(0), m_itemName(""), m_itemImagePath("") 
 // OFFSET: 0x008153A0
 // FUNCTION: fn_10143
 UIRune_Info::UIRune_Info() : UIWindow(0), m_rune(nullptr) {
+}
+
+// OFFSET: 0x00815400
+// FUNCTION: fn_50954
+UIRune_ViewInfo::UIRune_ViewInfo() : UIWindow(0) {
 }
 
 // OFFSET: 0x0081D6B0
