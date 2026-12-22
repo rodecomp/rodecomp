@@ -232,6 +232,22 @@ bool UIAchTab::HitTestTab(int x, int y, int* a, int* b) {
   return true;
 }
 
+// OFFSET: 0x007B3C80
+// FUNCTION: fn_50884
+void UIToolTipBitmapWnd::DrawItem(int itemId, int x, int y) {
+  this->iconX = x;
+  this->iconY = y;
+  ITEM_INFO info;
+  info.SetItemId(itemId);
+  char path[260];
+  std::memset(path, 0, sizeof(path));
+  g_session.IconPath(info.itemId.c_str(), path, 1);
+  CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+  if (icon) {
+    this->DrawBitmap(x, y, icon, true);
+  }
+}
+
 // OFFSET: 0x007B4470
 // FUNCTION: fn_09212
 void UIAchievementWnd::CreateTab() {
@@ -686,17 +702,7 @@ void UIToolTipBitmapWnd::Paint() {
 
   const int item = this->itemId;
   if (item > 0) {
-    this->iconX = 20;
-    this->iconY = 15;
-    ITEM_INFO info;
-    info.SetItemId(item);
-    char path[260];
-    std::memset(path, 0, sizeof(path));
-    g_session.IconPath(info.itemId.c_str(), path, 1);
-    CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-    if (icon) {
-      this->DrawBitmap(20, 15, icon, true);
-    }
+    this->DrawItem(item, 20, 15);
   }
 }
 

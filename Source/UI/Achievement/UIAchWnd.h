@@ -184,6 +184,7 @@ public:
   /* 00B4 */ int iconX;
   /* 00B8 */ int iconY;
 
+  __forceinline void DrawItem(int itemId, int x, int y);
   void Paint() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
