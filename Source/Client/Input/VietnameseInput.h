@@ -1,6 +1,12 @@
 #ifndef RAGNAROK_SOURCE_CLIENT_INPUT_VIETNAMESEINPUT_H
 #define RAGNAROK_SOURCE_CLIENT_INPUT_VIETNAMESEINPUT_H
 
+enum VietnameseComposeState : int {
+  VIETNAMESE_COMPOSE_IDLE = 1001,
+  VIETNAMESE_COMPOSE_BASE_PENDING = 1002,
+  VIETNAMESE_COMPOSE_MODIFYING = 1003,
+};
+
 extern unsigned char g_telexToneKeys[6];
 extern unsigned short g_vietLowerChars[74];
 extern unsigned short g_vietUpperChars[74];
@@ -42,6 +48,7 @@ public:
   int Release();
   int Compose(char key, unsigned short* output, int* replaced);
   int SetMode(int type);
+  int ChangeMode(int type);
   int IsComposeKey(char key);
   void Reset(int resetMode);
 

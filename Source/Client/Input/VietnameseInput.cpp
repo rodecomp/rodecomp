@@ -2,14 +2,6 @@
 
 #include <cstring>
 
-namespace {
-  enum VietnameseComposeState : int {
-    VIETNAMESE_COMPOSE_IDLE = 1001,
-    VIETNAMESE_COMPOSE_BASE_PENDING = 1002,
-    VIETNAMESE_COMPOSE_MODIFYING = 1003,
-  };
-}
-
 // GLOBAL: gl_24898
 unsigned char g_telexToneKeys[6] = "sfrxj";
 
@@ -139,6 +131,25 @@ CVietnameseInput::CVietnameseInput() {
   this->m_state = VIETNAMESE_COMPOSE_IDLE;
   this->m_count = 0;
   this->m_mode = nullptr;
+}
+
+// OFFSET: 0x00AFBD50
+// FUNCTION: fn_51160
+int CVietnameseInput::ChangeMode(int type) {
+  if (type == this->m_type) {
+    return 1;
+  }
+
+  if (this->m_mode) {
+    delete this->m_mode;
+  }
+  this->m_type = type;
+  if (type == 0) {
+    this->m_mode = new VNIInputMode;
+  } else if (type == 1) {
+    this->m_mode = new TELEXInputMode;
+  }
+  return this->m_mode != nullptr;
 }
 
 // OFFSET: 0x00AFBE20
