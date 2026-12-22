@@ -94,6 +94,7 @@ struct RenderCommand {
   /* 0024 */ std::uint32_t primitiveType;
 
   RenderCommand();
+  RenderCommand(RenderVertex* vertices, int vertexCount);
   // INLINED
   explicit RenderCommand(int) {
   }

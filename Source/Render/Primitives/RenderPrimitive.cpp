@@ -52,6 +52,22 @@ RenderCommand::RenderCommand() {
   this->primitiveType = D3DPT_TRIANGLELIST;
 }
 
+// OFFSET: 0x00568EF0
+// FUNCTION: fn_51706
+RenderCommand::RenderCommand(RenderVertex* vertices, int vertexCount) {
+  this->vertices = vertices;
+  this->vertexCount = vertexCount;
+  this->texture = nullptr;
+  this->indices = nullptr;
+  this->indexCount = 0;
+  this->depthTest = 1;
+  this->commandMode = 0;
+  this->sourceBlend = 0;
+  this->destinationBlend = 0;
+  this->textureMode = TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA;
+  this->primitiveType = D3DPT_TRIANGLELIST;
+}
+
 namespace {
   struct QuadVertex : RenderVertex {
     // INLINED
