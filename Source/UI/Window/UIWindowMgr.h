@@ -640,6 +640,9 @@ public:
   void ResetUIRectInfo();
   UIWindow* LookupWindow(WindowId id);
   void Promote(UIWindow* window);
+  void SendToBack(UIWindow* window);
+  bool RaiseOverlays();
+  void RaiseCompanion(UIWindow* window);
   void NotifyAcceptWindow(int id);
   void InvalidateFrames();
   UIWindow* FindRenderedUid(std::uint32_t uid);
@@ -754,6 +757,7 @@ public:
   void AddWhisperName(const char* name);
   int ShowWhisperFrom(const char* name, const char* text, int color, std::uint32_t accountId);
   void RefreshFrameSkins();
+  bool IsDropDownVisible();
   bool IsDropDownChild(const UIWindow* window);
   bool HasMiniPartyMember(std::uint32_t accountId);
   bool IsHoverParentVisible();

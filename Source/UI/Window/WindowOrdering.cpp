@@ -245,6 +245,71 @@ __forceinline void UIWindowMgr::Promote(UIWindow* window) {
   }
 }
 
+// OFFSET: 0x00A97510
+// FUNCTION: fn_51928
+void UIWindowMgr::SendToBack(UIWindow* window) {
+  if (!window) {
+    return;
+  }
+
+  const auto end = this->rendered.end();
+  const auto entry = std::find(this->rendered.begin(), end, window);
+
+  if (entry != end) {
+    this->rendered.erase(entry);
+    this->rendered.push_front(window);
+  }
+}
+
+// OFFSET: 0x00A97800
+// FUNCTION: fn_51930
+bool UIWindowMgr::RaiseOverlays() {
+  bool raised = false;
+  auto transientEntry = std::find(this->rendered.begin(), this->rendered.end(), this->privateAirplaneWnd);
+  if (this->rendered.end() != transientEntry) {
+    this->rendered.erase(transientEntry);
+    this->rendered.push_back(this->privateAirplaneWnd);
+    raised = true;
+  }
+
+  auto topEntry = std::find_if(this->rendered.begin(), this->rendered.end(), [](const UIWindow* entry) {
+    return entry->geometry.id == ID_PAY_CONFIRM_WND;
+  });
+  if (this->rendered.end() != topEntry) {
+    RaiseEntry(this, topEntry);
+    return true;
+  }
+
+  return raised;
+}
+
+// OFFSET: 0x00AA2D10
+// FUNCTION: fn_51931
+void UIWindowMgr::RaiseCompanion(UIWindow* window) {
+  if (!window) {
+    return;
+  }
+
+  const int id = window->geometry.id;
+  int companion = -1;
+
+  if (id == WID_ITEMCOLLECTIONWND) {
+    companion = 234;
+  }
+  if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+    companion = 250;
+  }
+
+  if (companion != -1) {
+    for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+      if ((*it)->geometry.id == companion) {
+        RaiseEntry(this, it);
+        break;
+      }
+    }
+  }
+}
+
 // OFFSET: 0x00A969D0
 // FUNCTION: fn_17190
 void UIWindowMgr::InvalidateFrames() {

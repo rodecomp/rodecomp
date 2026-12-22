@@ -39,6 +39,16 @@ UIWindow* UIWindowMgr::Capture() const {
   return this->inputWindow;
 }
 
+// OFFSET: 0x00A96A20
+// FUNCTION: fn_51933
+bool UIWindowMgr::IsDropDownVisible() {
+  if (this->dropDownBoxWnd && this->dropDownBoxWnd->geometry.visible) {
+    return true;
+  }
+
+  return false;
+}
+
 // OFFSET: 0x00A96A40
 // FUNCTION: fn_17191
 bool UIWindowMgr::IsDropDownChild(const UIWindow* window) {

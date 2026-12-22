@@ -545,6 +545,38 @@ bool UIRoMapWnd::IsKafraServiceMap(std::string mapName) {
   return g_kafraServiceMapList.find(mapName) != g_kafraServiceMapList.end();
 }
 
+// OFFSET: 0x0093EF00
+// FUNCTION: fn_51935
+void UIRoMapWnd::DrawMapPositions() {
+  const int listCount = static_cast<int>(g_session.m_mapPosBounds.size());
+  for (int list = 0; list < listCount; ++list) {
+    int index = 0;
+    for (std::map<std::string, MapPosEntry>::iterator it = g_session.m_mapPosLists[list].begin(); it != g_session.m_mapPosLists[list].end(); ++it, ++index) {
+      const MapPosEntry entry = it->second;
+      const int width = entry.rect.right - entry.rect.left;
+      const int height = entry.rect.bottom - entry.rect.top;
+      this->DrawRoundedOutline(entry.rect.left, entry.rect.top, width, height, 0x8F8FBC);
+      std::string name = it->first;
+      if (name.size() > 4) {
+        name.resize(name.size() - 4);
+      }
+
+      const int textOffset = this->TextWidth(name.c_str(), 0, 0, 10, 0, 0) - entry.rect.left - entry.rect.right;
+      int x = textOffset / 2;
+      if (x < 0) {
+        x = -(textOffset / 2);
+      }
+
+      int y = entry.rect.top + 2;
+      if (index % 2 != 0) {
+        y = entry.rect.bottom - 12;
+      }
+
+      this->DrawTextAt(x, y, name.c_str(), 0, 0, 10, 0xFFFFFF, 0, 0);
+    }
+  }
+}
+
 // OFFSET: 0x00940D00
 // FUNCTION: fn_51863
 void UIRoMapWnd::HoverRecordAt(int x, int y) {

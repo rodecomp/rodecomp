@@ -123,6 +123,7 @@ public:
   float ElapsedSeconds();
   bool IsKafraServiceMap(std::string mapName);
   void HoverRecordAt(int x, int y);
+  void DrawMapPositions();
 
 private:
   /* 00B4 */ std::list<WorldViewRecord> m_records;
