@@ -24333,6 +24333,12 @@ void CGameMode::ReceiveNotifyFont(const unsigned char* data) {
   }
 }
 
+// OFFSET: 0x00D25A80
+// FUNCTION: fn_52296
+void CGameMode::ReceiveOpenSelectCart(const unsigned char* data) {
+  g_windowMgr.EnsureWindow(WID_SELECTCARTWND);
+}
+
 // OFFSET: 0x00D25A90
 // FUNCTION: fn_48533
 void CGameMode::ReceiveChangeGuild(const unsigned char* data) {

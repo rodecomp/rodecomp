@@ -927,6 +927,7 @@ public:
   void ReceiveAttackRange(const unsigned char* data);
   void ReceiveNotifyFont(const unsigned char* data);
   void ReceiveChangeGuild(const unsigned char* data);
+  void ReceiveOpenSelectCart(const unsigned char* data);
   void ReceiveNpcSpriteChange(const unsigned char* data);
   void ReceiveMonsterInfo(const unsigned char* data);
   void ReceiveOpenEditDialog(const unsigned char* data);
