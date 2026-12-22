@@ -1,4 +1,8 @@
 #include "Utility/Text/TextEscapes.h"
+#include "Client/Application/ApplicationWindow.h"
+
+#include <cstring>
+#include <windows.h>
 
 // OFFSET: 0x00AF41D0
 // FUNCTION: fn_18244
@@ -14,4 +18,23 @@ void DecodeTextEscapes(std::string& text) {
   for (std::size_t position = text.find("\\\""); position != std::string::npos; position = text.find("\\\"")) {
     text.replace(position, 2, "\"");
   }
+}
+
+// OFFSET: 0x00AF4520
+// FUNCTION: fn_51897
+bool CopyTextToClipboard(std::string text) {
+  if (!text.empty()) {
+    HGLOBAL memory = GlobalAlloc(GHND, text.size() + 1);
+    void* data = GlobalLock(memory);
+    std::memcpy(data, text.c_str(), text.size());
+    GlobalUnWire(memory);
+    if (OpenClipboard(hWnd)) {
+      EmptyClipboard();
+      SetClipboardData(CF_TEXT, memory);
+      CloseClipboard();
+      return true;
+    }
+  }
+
+  return false;
 }

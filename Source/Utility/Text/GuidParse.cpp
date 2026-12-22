@@ -51,3 +51,11 @@ int FormatGuid(char* text, std::size_t bytes, const GUID& value, bool braced) {
     value.Data4[4], value.Data4[5], value.Data4[6], value.Data4[7]
   );
 }
+
+// OFFSET: 0x00AF63B0
+// FUNCTION: fn_51892
+std::string FormatGuid(const GUID& value, bool braced) {
+  char text[40];
+  FormatGuid(text, sizeof(text), value, braced);
+  return text;
+}

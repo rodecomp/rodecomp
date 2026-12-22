@@ -14,5 +14,6 @@ struct RadialGridPoint {
 };
 
 std::vector<RadialGridPoint> GenerateRadialGrid(const RadialGridPoint& center, int radius);
+std::vector<RadialGridPoint> GenerateDiamondGrid(const RadialGridPoint& center, int radius);
 
 #endif

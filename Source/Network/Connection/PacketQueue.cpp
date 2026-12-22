@@ -3,6 +3,13 @@
 #include <algorithm>
 #include <cstring>
 
+// OFFSET: 0x00C7EE90
+// FUNCTION: fn_51894
+CPacketQueue::CPacketQueue(unsigned bytes) {
+  this->m_data = nullptr;
+  this->Init(bytes);
+}
+
 // OFFSET: 0x00C7EF60
 // FUNCTION: fn_20418
 CPacketQueue::CPacketQueue() {

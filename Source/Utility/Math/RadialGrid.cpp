@@ -2,6 +2,27 @@
 #include "UI/Layout/WindowCoordinates.h"
 
 #include <cstdint>
+#include <cstdlib>
+
+// OFFSET: 0x00AF4F50
+// FUNCTION: fn_51890
+std::vector<RadialGridPoint> GenerateDiamondGrid(const RadialGridPoint& center, int radius) {
+  std::vector<RadialGridPoint> points;
+  points.reserve(2 * radius * (radius + 1) + 1);
+  float pointX;
+  float pointY;
+
+  for (int x = -radius; x <= radius; ++x) {
+    const int extent = radius - std::abs(x);
+    for (int y = -extent; y <= extent; ++y) {
+      pointX = static_cast<float>(x) + center.x;
+      pointY = static_cast<float>(y) + center.y;
+      points.emplace_back(pointX, pointY);
+    }
+  }
+
+  return points;
+}
 
 // OFFSET: 0x00AF61A0
 // FUNCTION: fn_18251

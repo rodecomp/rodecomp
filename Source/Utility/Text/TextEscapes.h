@@ -4,5 +4,6 @@
 #include <string>
 
 void DecodeTextEscapes(std::string& text);
+bool CopyTextToClipboard(std::string text);
 
 #endif

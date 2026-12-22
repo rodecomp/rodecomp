@@ -6,6 +6,7 @@
 class CPacketQueue {
 public:
   CPacketQueue();
+  explicit CPacketQueue(unsigned bytes);
   ~CPacketQueue();
   void Init(unsigned bytes);
   int GetSize() const;
