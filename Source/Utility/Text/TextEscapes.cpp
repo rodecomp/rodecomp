@@ -28,10 +28,11 @@ std::string FormatHexBytes(const char* bytes) {
     return "";
   }
 
+  int index = 0;
   const int length = static_cast<int>(std::strlen(bytes));
   std::string result = "";
-  result += FormatOwnedString("0x%02x", static_cast<unsigned char>(bytes[0]));
-  for (int index = 1; index < length; ++index) {
+  result += FormatOwnedString("0x%02x", static_cast<unsigned char>(bytes[index]));
+  for (index = 1; index < length; ++index) {
     result += FormatOwnedString(", 0x%02x", static_cast<unsigned char>(bytes[index]));
   }
 
