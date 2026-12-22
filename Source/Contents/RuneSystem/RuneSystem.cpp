@@ -111,6 +111,18 @@ CRuneSystemMgr::~CRuneSystemMgr() {
   this->m_tags.clear();
 }
 
+// OFFSET: 0x00765920
+// FUNCTION: fn_51595
+CTagData::~CTagData() {
+  for (int type = 0; type < 2; ++type) {
+    for (std::vector<RuneData*>::iterator runeIt = this->m_runes[type].begin(); this->m_runes[type].end() != runeIt; ++runeIt) {
+      if (*runeIt) {
+        delete *runeIt;
+      }
+    }
+  }
+}
+
 // OFFSET: 0x007659C0
 // FUNCTION: fn_08105
 Decom_ItemInfo::~Decom_ItemInfo() {

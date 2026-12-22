@@ -129,15 +129,7 @@ public:
     this->m_activeCount[0] = 0;
   }
 
-  virtual ~CTagData() {
-    for (int type = 0; type < 2; ++type) {
-      for (RuneData* rune : this->m_runes[type]) {
-        if (rune) {
-          delete rune;
-        }
-      }
-    }
-  }
+  virtual ~CTagData();
 
   void Reset();
   void UpdateActiveCount(int type);
