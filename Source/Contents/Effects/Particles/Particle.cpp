@@ -618,21 +618,17 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
     vertices[i].x = x;
   }
 
-  if (this->m_angle > 0.0f || this->m_pitch > 0.0f || this->m_yaw > 0.0f) {
+  if (this->HasScreenRotation()) {
     matrix rotationStorage;
     const matrix& rotation = this->GetScreenRotation(rotationStorage);
 
     for (int i = 0; i < 4; ++i) {
       vector3d point;
-      point.x = vertices[i].x;
-      point.y = vertices[i].y;
-      point.z = 0.0f;
-      point.x -= screenX;
-      point.y -= screenY;
+      point = vector3d{vertices[i].x, vertices[i].y, 0.0f};
+      point -= vector3d{screenX, screenY, 0.0f};
       vector3d rotated;
       MatrixMult(rotated, point, rotation.values);
-      rotated.x += screenX;
-      rotated.y += screenY;
+      rotated += vector3d{screenX, screenY, 0.0f};
       vertices[i].x = rotated.x;
       vertices[i].y = rotated.y;
     }
