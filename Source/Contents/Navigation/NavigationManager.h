@@ -544,6 +544,7 @@ public:
   CNavi_Link* FindLinkByName(const char* name);
   CNavi_Link* FindLink(unsigned int key, bool byId);
   CNavi_Object* FindObject(int id, unsigned short kinds);
+  int FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
   bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side);
   bool SelectFinalEntry(int index, int* best, bool direct);
   int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
