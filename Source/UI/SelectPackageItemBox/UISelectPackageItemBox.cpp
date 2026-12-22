@@ -55,6 +55,50 @@ CUISelectPackageItemBox::~CUISelectPackageItemBox() {
 SelectPackageItemBox::CUITabInfo::~CUITabInfo() {
 }
 
+// OFFSET: 0x00A69550
+// FUNCTION: fn_52260
+template <>
+std::optional<ITEM_INFO*> CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A6D100
+// FUNCTION: fn_52261
+template <>
+void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::HighlightItem(CUIListItem* item) {
+  for (SelectPackageItemBox::CUIItemInfo* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+// OFFSET: 0x00A695A0
+// FUNCTION: fn_52262
+template <>
+std::optional<SelectPackageItemBox::CTabInfoData*> CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+// OFFSET: 0x00A6D150
+// FUNCTION: fn_52263
+template <>
+void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::HighlightItem(CUIListItem* item) {
+  for (SelectPackageItemBox::CUITabInfo* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
 // OFFSET: 0x00A684E0
 // FUNCTION: fn_16646
 template <>
