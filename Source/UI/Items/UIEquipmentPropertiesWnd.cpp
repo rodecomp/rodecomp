@@ -712,3 +712,7 @@ struct UIRegistration {
 // OFFSET: 0x00492C70
 // FUNCTION: fn_45548
 static UIRegistration s_equipmentPropertiesRegistered(10001, CreateEquipmentPropertiesWnd);
+
+// OFFSET: 0x00A08990
+// FUNCTION: fn_51323
+CUIResizer::~CUIResizer() = default;

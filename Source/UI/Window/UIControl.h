@@ -404,6 +404,7 @@ public:
       : CUIControl(), minWidth(0), minHeight(0), maxWidth(0), maxHeight(0), stepX(1), stepY(1), startPosition{0, 0}, startSize{0, 0},
         deltaX(0), deltaY(0), imageName(), onResize(), image() {
   }
+  ~CUIResizer() override;
 
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
