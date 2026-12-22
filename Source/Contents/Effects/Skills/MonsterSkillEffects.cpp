@@ -2069,16 +2069,7 @@ void CItemDropEffect::Open() {
 
   this->OpenEmitters();
   this->InitEvents();
-  g_modeMgr.GetGameMode()->scene->GetItemByAID(this->actor);
-  this->position.x = this->CEffect::position[0];
-  this->position.y = this->CEffect::position[1];
-  this->position.z = this->CEffect::position[2];
-  for (std::size_t i = 0; i < this->emitters.size(); ++i) {
-    CEZ2STRParticle* emitter = this->emitters[i];
-    if (emitter) {
-      emitter->position = this->position;
-    }
-  }
+  this->UpdatePosition();
 }
 
 // OFFSET: 0x00719520
