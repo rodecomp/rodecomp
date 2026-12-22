@@ -186,8 +186,7 @@ __forceinline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
 // INLINED
 static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CParticle* particle) {
   if (particle) {
-    float& spinAngle = particle->angle;
-    spinAngle = static_cast<float>(static_cast<int>(particle->rowIndex + spinAngle + g_masterReachDistance));
+    particle->angle = static_cast<float>(static_cast<int>(particle->rowIndex + particle->angle + 3.0f));
 
     {
       matrix rotation;
