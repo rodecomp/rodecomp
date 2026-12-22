@@ -781,6 +781,10 @@ public:
   bool ShowShortcutWindow(int value);
   void BroadcastMessage21();
   bool HasModalWindow();
+  void SendCancel();
+  void CloseLookedUpWindow(WindowId id);
+  bool IsWindowHotkey();
+  bool IsReplayHotkeyAllowed(int hotkey);
   int TranslateHotkey(int key, int keyData);
   int GetHotkeyBehavior();
   std::vector<unsigned char> SaveReplayWindows();

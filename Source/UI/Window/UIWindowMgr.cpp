@@ -7813,3 +7813,51 @@ void UIWindowMgr::NotifyAcceptWindow(int id) {
     break;
   }
 }
+
+// OFFSET: 0x00A8BA50
+// FUNCTION: fn_51151
+void UIWindowMgr::SendCancel() {
+  if (this->hoverWindow) {
+    this->hoverWindow->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
+    return;
+  }
+
+  if (!this->modalWindows.empty() && this->modalWindows.back()) {
+    this->Top()->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
+    return;
+  }
+
+  for (std::list<UIWindow*>::iterator it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+    if ((*it)->IsFrameWnd()) {
+      (*it)->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
+    }
+  }
+}
+
+// OFFSET: 0x00A8F670
+// FUNCTION: fn_51152
+void UIWindowMgr::CloseLookedUpWindow(WindowId id) {
+  if (UIWindow* found = this->LookupWindow(id)) {
+    switch (id) {
+    case WID_HOTKEYWND:
+      this->Schedule(this->hotkeyWnd);
+      this->hotkeyWnd = nullptr;
+      break;
+    case WID_SEARCH_STORE_INFO:
+      this->Schedule(found);
+      g_session.ClearStoreSearchResults();
+      break;
+    case WID_JOINTO_BATTLEFIELDWND:
+    case WID_RELOADLUASCRIPTWND:
+    case WID_QUIKSLOTWND:
+    case WID_BATTLEFIELD_DESCRIBEWND:
+    case WID_BATTLEFIELD_STATUSWND:
+    case WID_BATTLEFIELD_HELPWND:
+    case WID_UNKNOWN_171:
+    case WID_SHOWINFO_TESTLAYER:
+    case WID_EXMACRO_SETUPWND:
+      this->Schedule(found);
+      break;
+    }
+  }
+}

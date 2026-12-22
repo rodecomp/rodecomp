@@ -1,6 +1,7 @@
 struct RenderSystemHolder;
 __declspec(noinline) RenderSystemHolder* GetRenderSystemHolder();
 
+#include "Script/LuaScript.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Render/Drawing/BitmapDrawing.h"
 #include "UI/Window/UIEnums.h"
@@ -1346,4 +1347,12 @@ int UIWindowMgr::RunEmailAddress() {
 // INLINED
 void DrawBitmapResource(int x, int y, const CBitmapRes* bitmap) {
   g_windowMgr.DrawBitmapResource(x, y, bitmap);
+}
+
+// OFFSET: 0x00A91EA0
+// FUNCTION: fn_51153
+bool UIWindowMgr::IsWindowHotkey() {
+  bool behavior = false;
+  g_session.m_hotkeyScript->Call("IsBeHaviorOfWindow", "d>b", this->GetHotkeyBehavior(), &behavior);
+  return behavior;
 }
