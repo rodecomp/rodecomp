@@ -42,6 +42,7 @@ public:
   void AdvanceDots();
   void ShowTip(int id);
   __declspec(noinline) void TrimAt(std::string& text, const char* marker);
+  void ProcessAnimations();
   void UpdateAnimations();
   void UpdateBlinkingAnimations();
   void UpdateMovingAnimations();

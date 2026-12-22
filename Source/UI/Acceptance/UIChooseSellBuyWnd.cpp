@@ -2302,6 +2302,39 @@ int UIMenuWnd::CountSeparators(int index) {
   return separators;
 }
 
+// OFFSET: 0x008D9AF0
+// FUNCTION: fn_51062
+const char* UIEquipWnd::OptionOffTooltip() {
+  const char* tooltip = nullptr;
+  if (HasFalcon(g_session.m_jobFlags)) {
+    tooltip = LookupMessage(MSI_BIRDOFF);
+  } else if (IsRidingPeco(g_session.m_jobFlags)) {
+    switch (g_session.GetDisplayJob()) {
+    case JT_ROYAL_CHICKEN:
+    case JT_ROYAL_CHICKEN_H:
+    case JT_ROYAL_CHICKEN_B:
+    case JT_IMPERIAL_GUARD_CHICKEN:
+      tooltip = LookupMessage(MSI_ROYAL_CHIKENOFF);
+      break;
+    default:
+      tooltip = LookupMessage(MSI_CHIKENOFF);
+      break;
+    }
+  } else if (IsRidingMadogear(g_session.m_jobFlags)) {
+    tooltip = LookupMessage(MSI_MADOOFF);
+  } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
+    tooltip = LookupMessage(MSI_DRAGONOFF);
+  }
+  if (g_session.replayPacketMode > 0) {
+    if (tooltip) {
+      tooltip = LookupMessage(MSI_TOOLTIP_OF_OPTIONOFF_BTN);
+    } else {
+      tooltip = LookupMessage(MSI_CARTOFF);
+    }
+  }
+  return tooltip;
+}
+
 // OFFSET: 0x008D9D00
 // FUNCTION: fn_12136
 ITEM_INFO UIItemParamChangeDisplayWnd::FindEquippedItem(int location) {
@@ -3596,34 +3629,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_viewButton->SetId(ID_EQUIP_OPTION_OFF);
 
     UIBitmapButton* const viewButton = this->m_viewButton;
-    const char* tooltip = nullptr;
-    if (HasFalcon(g_session.m_jobFlags)) {
-      tooltip = LookupMessage(MSI_BIRDOFF);
-    } else if (IsRidingPeco(g_session.m_jobFlags)) {
-      switch (g_session.GetDisplayJob()) {
-      case JT_ROYAL_CHICKEN:
-      case JT_ROYAL_CHICKEN_H:
-      case JT_ROYAL_CHICKEN_B:
-      case JT_IMPERIAL_GUARD_CHICKEN:
-        tooltip = LookupMessage(MSI_ROYAL_CHIKENOFF);
-        break;
-      default:
-        tooltip = LookupMessage(MSI_CHIKENOFF);
-        break;
-      }
-    } else if (IsRidingMadogear(g_session.m_jobFlags)) {
-      tooltip = LookupMessage(MSI_MADOOFF);
-    } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
-      tooltip = LookupMessage(MSI_DRAGONOFF);
-    }
-    if (g_session.replayPacketMode > 0) {
-      if (tooltip) {
-        tooltip = LookupMessage(MSI_TOOLTIP_OF_OPTIONOFF_BTN);
-      } else {
-        tooltip = LookupMessage(MSI_CARTOFF);
-      }
-    }
-    viewButton->SetTooltip(tooltip);
+    viewButton->SetTooltip(this->OptionOffTooltip());
     this->AddChild(this->m_viewButton);
   }
 
@@ -9579,14 +9585,11 @@ int UISelectCartWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     break;
   }
   case UM_COMMAND:
-    if (a != ID_CLOSE) {
-      const int type = static_cast<int>(a) - 9000;
-      if (std::find(this->cartTypes.begin(), this->cartTypes.end(), type) == this->cartTypes.end()) {
-        return 0;
-      }
-      g_modeMgr.GetGameMode()->SendMsg(MM_SELECT_CART, type, this->selectionContext, 0, 0);
+    if (a == ID_CLOSE) {
+      g_windowMgr.CloseWindow(WID_SELECTCARTWND);
+    } else {
+      this->SelectCart(static_cast<int>(a));
     }
-    g_windowMgr.CloseWindow(WID_SELECTCARTWND);
     break;
   }
   return 0;
@@ -9817,6 +9820,17 @@ void UIWhisperWnd::OnCreate(int, int) {
   this->AddChild(this->m_chatHistory);
 
   this->m_closeButton = this->AddCloseButton("/q", 0);
+}
+
+// OFFSET: 0x008F69C0
+// FUNCTION: fn_51063
+void UISelectCartWnd::SelectCart(int id) {
+  const int type = id - 9000;
+  if (std::find(this->cartTypes.begin(), this->cartTypes.end(), type) == this->cartTypes.end()) {
+    return;
+  }
+  g_modeMgr.GetGameMode()->SendMsg(MM_SELECT_CART, type, this->selectionContext, 0, 0);
+  g_windowMgr.CloseWindow(WID_SELECTCARTWND);
 }
 
 // OFFSET: 0x008F6A30
@@ -10729,6 +10743,14 @@ __forceinline void UITipboxWnd::AdvanceDots() {
   }
 }
 
+// OFFSET: 0x008CEBD0
+// FUNCTION: fn_51064
+void UITipboxWnd::ProcessAnimations() {
+  this->AdvanceDots();
+  this->UpdateAnimations();
+  this->m_frameTime = timeGetTime();
+}
+
 // OFFSET: 0x008F50E0
 // FUNCTION: fn_12301
 void UITipboxWnd::OnProcess() {
@@ -10747,9 +10769,7 @@ void UITipboxWnd::OnProcess() {
   if (g_itemTagOwner->HasImages() == true) {
     this->Invalidate();
   }
-  this->AdvanceDots();
-  this->UpdateAnimations();
-  this->m_frameTime = timeGetTime();
+  this->ProcessAnimations();
 }
 
 // OFFSET: 0x008F8A40
