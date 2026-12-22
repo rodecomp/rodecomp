@@ -287,12 +287,18 @@ void UIRoMapWnd::RefreshWorldMapLevels() {
   }
 }
 
+// OFFSET: 0x00916F30
+// FUNCTION: fn_51377
+void UINavigationWnd::ResetRouteColors() {
+  this->m_searchPanel->ResetLineColors();
+  this->m_searchPanel->Invalidate();
+}
+
 // OFFSET: 0x0093E150
 // FUNCTION: fn_12775
 void UINavigationWnd::RefreshRouteList() {
   this->m_searchPanel->Clear();
-  this->m_searchPanel->ResetLineColors();
-  this->m_searchPanel->Invalidate();
+  this->ResetRouteColors();
 
   const int nodeCount = g_navigationManager.NodeCount();
   if (g_navigationManager.viewMode != NAVIGATION_ROUTE_LIST_MODE_SHOW_ROUTE) {

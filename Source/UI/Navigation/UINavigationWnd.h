@@ -40,6 +40,7 @@ public:
   void FillRouteList();
   bool LoadRoute(int index);
   bool ClearHistory();
+  void ResetRouteColors();
   void RestoreSearch();
 
 protected:
