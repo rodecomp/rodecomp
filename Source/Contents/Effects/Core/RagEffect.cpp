@@ -17631,7 +17631,8 @@ void CRagEffect::TexturedGroundRing(const char* name, char flag, float unused1, 
   this->lastPrim->state.slots[2].riseAngle = 80;
 
   for (int i = 0; i < 21; ++i) {
-    this->lastPrim->state.slots[2].height[i] = 0.0f;
+    float& height = this->lastPrim->state.slots[2].height[i];
+    height = 0.0f;
     this->lastPrim->state.slots[2].flag1[i] = 0;
   }
 
