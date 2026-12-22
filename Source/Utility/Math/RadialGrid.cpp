@@ -1,8 +1,44 @@
 #include "Utility/Math/RadialGrid.h"
 #include "UI/Layout/WindowCoordinates.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdlib>
+
+// OFFSET: 0x0057D6B0
+// FUNCTION: fn_52204
+std::vector<std::pair<int, int>> GenerateCircleCells(int centerX, int centerY, int radius) {
+  std::vector<std::pair<int, int>> cells;
+  const auto plot = [&cells, &centerX, &centerY](int x, int y) {
+    cells.push_back({centerX + x, centerY + y});
+    cells.push_back({centerX + y, centerY + x});
+    cells.push_back({centerX + y, centerY - x});
+    cells.push_back({centerX + x, centerY - y});
+    cells.push_back({centerX - x, centerY - y});
+    cells.push_back({centerX - y, centerY - x});
+    cells.push_back({centerX - y, centerY + x});
+    cells.push_back({centerX - x, centerY + y});
+  };
+
+  int x = 0;
+  int y = radius;
+  float decision = static_cast<float>(3 - 2 * radius);
+  plot(x, y);
+  while (x < y) {
+    ++x;
+    if (decision <= 0.0f) {
+      decision = decision + 4 * x + 6.0f;
+    } else {
+      --y;
+      decision = decision + 4 * (x - y) + 10.0f;
+    }
+    plot(x, y);
+  }
+
+  std::sort(cells.begin(), cells.end());
+  cells.erase(std::unique(cells.begin(), cells.end()), cells.end());
+  return cells;
+}
 
 // OFFSET: 0x00AF4F50
 // FUNCTION: fn_51890
