@@ -9,6 +9,8 @@
 #include "File/File.h"
 #include "Resource/World/TerrainResource.h"
 
+#include <cmath>
+
 // OFFSET: 0x00AC64F0
 // FUNCTION: fn_17651
 CWorld::CWorld() {
@@ -68,6 +70,44 @@ void CWorld::ClearChildren() {
       delete this->spatial.children[index];
       this->spatial.children[index] = nullptr;
     }
+  }
+}
+
+// OFFSET: 0x00AC7460
+// FUNCTION: fn_52048
+void CWorld::MoveToCellEdge(vector3d& position) {
+  const float size = static_cast<float>(this->terrain->cellSize);
+  float offsetX = std::fmod(position.x + 10000.0f, size);
+  float offsetZ = std::fmod(position.z + 10000.0f, size);
+  const float half = size * 0.5f;
+  offsetX = half > offsetX ? -offsetX : size - offsetX;
+  offsetZ = half > offsetZ ? -offsetZ : size - offsetZ;
+
+  const vector3d origin = position;
+  if (std::fabs(offsetX) > std::fabs(offsetZ)) {
+    offsetX = 0.0f;
+    offsetZ = 0.0f > offsetZ ? offsetZ - 0.5f : offsetZ + 0.5f;
+  } else {
+    offsetZ = 0.0f;
+    offsetX = 0.0f > offsetX ? offsetX - 0.5f : offsetX + 0.5f;
+  }
+  position.x += offsetX;
+  position.z += offsetZ;
+  if (this->terrain->CellType(position.x, position.z) == TERRAIN_CELL_BLOCKED) {
+    position = origin;
+    offsetX = std::fmod(position.x + 10000.0f, size);
+    offsetZ = std::fmod(position.z + 10000.0f, size);
+    offsetX = half > offsetX ? -offsetX : size - offsetX;
+    offsetZ = half > offsetZ ? -offsetZ : size - offsetZ;
+    if (std::fabs(offsetX) < std::fabs(offsetZ)) {
+      offsetX = 0.0f;
+      offsetZ = 0.0f > offsetZ ? offsetZ - 0.5f : offsetZ + 0.5f;
+    } else {
+      offsetZ = 0.0f;
+      offsetX = 0.0f > offsetX ? offsetX - 0.5f : offsetX + 0.5f;
+    }
+    position.x += offsetX;
+    position.z += offsetZ;
   }
 }
 

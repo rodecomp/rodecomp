@@ -49,6 +49,7 @@ public:
   void WorldToCell(float x, float z, int& column, int& row) const;
   void Clear();
   void ClearChildren();
+  void MoveToCellEdge(vector3d& position);
   void OnExitFrame();
   void OnProcess();
   bool RemoveItem(std::uint32_t aid);
