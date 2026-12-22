@@ -183,7 +183,7 @@ void UIChangeMaterialWnd_List::Move(int x, int y) {
 // FUNCTION: fn_03883
 void UIChangeMaterialWnd_List::OnLBtnUp(int, int position) {
   const int rowHeight = this->rowHeight;
-  const unsigned int last = static_cast<unsigned int>(this->m_items.size() - 1);
+  const unsigned int last = this->m_items.size() - 1;
   unsigned int index = static_cast<unsigned int>(position / rowHeight + this->m_scrollOffset);
   index = std::min(index, last);
   this->SetSelectedIndex(static_cast<int>(index));
@@ -498,7 +498,7 @@ int UIChangeMaterialWnd_List::SendMsg(
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->m_scrollOffset = previous + 1;
     } else {
-      this->m_scrollOffset = previous + static_cast<int>(argument1);
+      this->m_scrollOffset = previous + argument1;
     }
     if (previous != this->m_scrollOffset) {
       this->UpdateScrollBar();

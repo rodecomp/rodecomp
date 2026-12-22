@@ -105,7 +105,7 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     return 0;
 
   case UM_TAB:
-    select(static_cast<int>(a));
+    select(a);
     this->m_rowFlags.clear();
     this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
     return 0;

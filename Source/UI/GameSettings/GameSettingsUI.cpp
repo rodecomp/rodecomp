@@ -597,7 +597,7 @@ void CUIGroupGraphics::LoadModes() {
     fallback.bitsPerPixel = g_configuredBitsPerPixel;
     found = std::find_if(data.begin(), data.end(), [fallback](const DisplayMode& mode) { return fallback.Matches(mode); });
   }
-  const int index = found != data.end() ? static_cast<int>(std::distance(data.begin(), found)) : 0;
+  const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
   CUIListBoxEx<CUIComboItem, DisplayMode>* list = this->m_modeCombo->listBox;
   list->scrollBar->SetPosition(list->rowHeight * index);
@@ -642,7 +642,7 @@ void CUIGroupGraphicsAPI::LoadBackends() {
   }
 
   const auto found = std::find_if(data.begin(), data.end(), [this](const RenderBackend& backend) { return this->m_pendingBackend == backend.identity; });
-  const int index = found != data.end() ? static_cast<int>(std::distance(data.begin(), found)) : 0;
+  const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
   CUIListBoxEx<CUIComboItem, RenderBackend>* list = this->m_combo->listBox;
   list->scrollBar->SetPosition(list->rowHeight * index);

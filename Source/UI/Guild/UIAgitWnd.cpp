@@ -48,7 +48,7 @@ void UIAgitMessageBox::Paint() {
 // FUNCTION: fn_13122
 int UIAgitMessageBox::SendMsg(UIWindow*, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   if (message == UM_COMMAND) {
-    const int response = static_cast<int>(a);
+    const int response = a;
     this->RecordResponse(response, b, c, d);
     switch (response) {
     case ID_YES:

@@ -325,7 +325,7 @@ int UIBattleMsgOptionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->scrollPosition = previous + (this->m_visibleRows - 1);
     } else {
-      this->scrollPosition = previous + static_cast<int>(a);
+      this->scrollPosition = previous + a;
     }
     if (previous != this->scrollPosition) {
       this->UpdateScrollBar();

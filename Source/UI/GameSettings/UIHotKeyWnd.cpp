@@ -684,11 +684,11 @@ int UIHotKeyWnd::SendMsg(
   switch (message) {
   case UM_TAB: {
     if (g_windowMgr.LookupWindow(WID_HOTKEYGUIDEWND) == sender) {
-      this->m_tabs->SelectTab(static_cast<int>(argument1));
+      this->m_tabs->SelectTab(argument1);
       break;
     }
 
-    const int tab = g_userHotkeyMgr->TabAt(static_cast<int>(argument1));
+    const int tab = g_userHotkeyMgr->TabAt(argument1);
     if (this->m_tab != tab || tab != HOTKEY_TAB_INTERFACE) {
       this->m_prevButton->Enable(0);
       this->m_nextButton->Enable(0);

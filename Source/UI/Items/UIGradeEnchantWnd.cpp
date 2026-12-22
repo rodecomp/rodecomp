@@ -632,7 +632,7 @@ int UIGradeEnchantWnd::SendMsg(
     break;
   case UM_REFRESHITEM:
     if (this->state == GRADEENCHANT_STATE_EMPTY || this->state == GRADEENCHANT_STATE_READY) {
-      const int identity = static_cast<int>(argument1);
+      const int identity = argument1;
       const ITEM_INFO dropped = g_session.LookupClientItemByIdentity(identity);
       if (g_session.HasSwapEquipmentItem(dropped.itemIndex) == 1) {
         g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);

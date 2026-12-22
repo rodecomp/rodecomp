@@ -561,7 +561,7 @@ int UIItemReformWnd_List::SendMsg(
   }
   case UM_REFRESHITEM: {
     this->items.clear();
-    const int reformItemId = static_cast<int>(argument1);
+    const int reformItemId = argument1;
     std::vector<int> baseItems = CItemReformMgr::Instance()->GetReformBaseItems(reformItemId);
     for (std::vector<int>::iterator base = baseItems.begin(); base != baseItems.end(); ++base) {
       ItemReformInfo* info = CItemReformMgr::Instance()->FindReform(reformItemId, *base);
