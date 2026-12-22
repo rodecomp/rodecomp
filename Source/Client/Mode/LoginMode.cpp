@@ -621,8 +621,8 @@ void CLoginMode::ReceiveAcceptEnter(const AcceptEnterPacket* packet) {
   this->slotExtension.code = htonl(this->slotExtension.code);
   this->slotExtension.time1 = htonl(this->slotExtension.time1);
   this->slotExtension.time2 = htonl(this->slotExtension.time2);
-  this->characterCount = (packet->length - 27) / sizeof(CharacterInfo);
-  const int remainder = (packet->length - 27) % sizeof(CharacterInfo);
+  this->characterCount = (packet->length - offsetof(AcceptEnterPacket, characters)) / sizeof(CharacterInfo);
+  const int remainder = (packet->length - offsetof(AcceptEnterPacket, characters)) % sizeof(CharacterInfo);
   memcpy_s(this->characters, sizeof(this->characters), packet->characters, this->characterCount * sizeof(CharacterInfo));
   if (remainder > 0) {
     char text[256];
@@ -728,8 +728,8 @@ void CLoginMode::ReceiveChangeCharacterSlot2(const SecondPasswordStatePacket* pa
 // OFFSET: 0x00D8F040
 // FUNCTION: fn_22278
 void CLoginMode::ReceiveCharacterPage(const CharacterPagePacket* packet) {
-  const unsigned int count = (packet->length - 4) / sizeof(CharacterInfo);
-  if ((packet->length - 4) % sizeof(CharacterInfo) != 0) {
+  const unsigned int count = (packet->length - offsetof(CharacterPagePacket, characters)) / sizeof(CharacterInfo);
+  if ((packet->length - offsetof(CharacterPagePacket, characters)) % sizeof(CharacterInfo) != 0) {
     char text[256];
     memset(text, 0, sizeof(text));
     StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY_TEXT("CHARACTER_INFO2 size error!! CHARACTER_INFO2 size : %d", 0x0399459DAF454F0FULL, char), sizeof(CharacterInfo));
@@ -852,7 +852,7 @@ void CLoginMode::ReceiveCharacterNotSelected(const AcceptEnterNeoUnionPacket* pa
 // OFFSET: 0x00D8F8E0
 // FUNCTION: fn_22280
 __declspec(noinline) void CLoginMode::ReceiveCharacterList(const CharacterListPacket* packet) {
-  this->characterCount = (packet->length - 4) / sizeof(CharacterInfo);
+  this->characterCount = (packet->length - offsetof(CharacterListPacket, characters)) / sizeof(CharacterInfo);
   g_session.characterSlotState = this->characterCount;
   memcpy_s(this->characters, sizeof(this->characters), packet->characters, this->characterCount * sizeof(CharacterInfo));
   this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
@@ -1087,8 +1087,8 @@ void CLoginMode::ReceiveNotAvailableSecondPassword(const SecondPasswordResultPac
 // OFFSET: 0x00D904B0
 // FUNCTION: fn_22284
 void CLoginMode::ReceiveMapStates(const MapStatePacket* packet) {
-  const int count = (packet->length - 4) / sizeof(MapStateInfo);
-  if ((packet->length - 4) % sizeof(MapStateInfo) != 0) {
+  const int count = (packet->length - offsetof(MapStatePacket, states)) / sizeof(MapStateInfo);
+  if ((packet->length - offsetof(MapStatePacket, states)) % sizeof(MapStateInfo) != 0) {
     constexpr std::array<char, 34> source = OBFUSCATE_SOURCE("mismatch MapState size(size = %d)", 0x792FFD1325418FB5ULL);
     char text[256];
     sprintf(text, OBFUSCATE_DECRYPT(0x792FFD1325418FB5ULL, source), sizeof(MapStateInfo));
@@ -1680,7 +1680,7 @@ void CLoginMode::ReceiveLoginErrorDetail(const LoginErrorDetailPacket* packet) {
   std::string message("");
   switch (packet->error) {
   case LOGIN_ERROR_CONNECT_ACCOUNT_SERVER: {
-    const std::size_t length = packet->length - 28;
+    const std::size_t length = packet->length - offsetof(LoginErrorDetailPacket, text);
     SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
     memcpy_s(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText), packet->text, std::min<std::size_t>(sizeof(g_session.m_loginErrorText), length));
     GetRagConnection().Close();
@@ -1753,7 +1753,7 @@ void CLoginMode::ReceiveLoginError(const LoginErrorPacket* packet) {
   std::string message("");
   switch (packet->error) {
   case LOGIN_ERROR_CONNECT_ACCOUNT_SERVER: {
-    const std::size_t length = packet->length - 8;
+    const std::size_t length = packet->length - offsetof(LoginErrorPacket, text);
     SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
     memcpy_s(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText), packet->text, std::min<std::size_t>(sizeof(g_session.m_loginErrorText), length));
     GetRagConnection().Close();
