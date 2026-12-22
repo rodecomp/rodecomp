@@ -819,6 +819,7 @@ public:
   bool CancelWindow(WindowId id);
   bool HasActiveBrowser();
   bool NotifyHoverParent();
+  bool AddBrowser(HWND window, CWebBrowser* browser);
 };
 
 extern UIWindowMgr g_windowMgr;

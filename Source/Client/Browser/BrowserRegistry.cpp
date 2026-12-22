@@ -49,3 +49,17 @@ CWebBrowser* UIWindowMgr::EnsureSpecialBrowser(int width, int height) {
 
   return this->specialBrowser;
 }
+
+// OFFSET: 0x00A954C0
+// FUNCTION: fn_52347
+bool UIWindowMgr::AddBrowser(HWND window, CWebBrowser* browser) {
+  if (this->FindBrowser(window)) {
+    return false;
+  }
+  if (!browser) {
+    return false;
+  }
+
+  this->browsers.insert(std::make_pair(window, browser));
+  return true;
+}
