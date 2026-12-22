@@ -107,7 +107,7 @@ public:
   /* 00F4 */ bool guildMasterNearby;
   /* 00F8 */ int nearbyRange;
   /* 00FC */ bool backgroundFog;
-  /* 00FD */ bool partyRestricted;
+  /* 00FD */ bool isPvpMap;
 };
 
 CRenderObject* FindRenderObject(std::uint32_t aid);
@@ -133,7 +133,7 @@ static_assert(offsetof(CWorld, unindexedActorIds) == 0xEC);
 static_assert(offsetof(CWorld, guildMasterNearby) == 0xF4);
 static_assert(offsetof(CWorld, nearbyRange) == 0xF8);
 static_assert(offsetof(CWorld, backgroundFog) == 0xFC);
-static_assert(offsetof(CWorld, partyRestricted) == 0xFD);
+static_assert(offsetof(CWorld, isPvpMap) == 0xFD);
 static_assert(sizeof(CWorld) == 0x100);
 #endif
 

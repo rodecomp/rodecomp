@@ -25,7 +25,7 @@ bool CSession::IsPvpMap() {
   if (g_modeMgr.GetGameMode()) {
     CWorld* scene = g_modeMgr.GetGameMode()->scene;
     if (scene) {
-      return scene->partyRestricted;
+      return scene->isPvpMap;
     }
   }
 

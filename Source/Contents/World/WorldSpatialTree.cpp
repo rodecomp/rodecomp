@@ -12,7 +12,7 @@
 // OFFSET: 0x00AC64F0
 // FUNCTION: fn_17651
 CWorld::CWorld() {
-  this->partyRestricted = false;
+  this->isPvpMap = false;
   this->serializedSpatial = nullptr;
   this->pending = 0;
   this->ground = nullptr;

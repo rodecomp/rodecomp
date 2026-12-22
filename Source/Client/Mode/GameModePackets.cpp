@@ -28146,7 +28146,7 @@ void CGameMode::ProcessIncomingPackets() {
       case MAPTYPE_SIEGE_LOWLEVEL:
       case MAPTYPE_UNKNOWN_31:
       case MAPTYPE_UNKNOWN_32:
-        this->scene->partyRestricted = true;
+        this->scene->isPvpMap = true;
         break;
       }
       break;
