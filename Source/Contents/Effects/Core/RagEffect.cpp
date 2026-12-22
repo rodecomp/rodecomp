@@ -10887,29 +10887,28 @@ void CRagEffect::SkyCloud(char kind) {
 
     this->lastPrim->state.slots[index].height[8] = static_cast<float>(ClampedRandom(360));
 
-    auto setPanel = [this, index](char panel) { this->lastPrim->state.slots[index].flag1[2] = panel; };
     if (kind == 3) {
-      __assume(kind == 3); setPanel(FIELD_PANEL_PEACH);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PEACH;
     } else if (kind == 5) {
-      __assume(kind == 5); setPanel(FIELD_PANEL_DARK_RED);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_DARK_RED;
     } else if (kind == 7) {
-      __assume(kind == 7); setPanel(FIELD_PANEL_BLACK);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_BLACK;
     } else if (kind == 8) {
-      __assume(kind == 8); setPanel(FIELD_PANEL_PALE_RED);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PALE_RED;
     } else if (kind == 9) {
-      __assume(kind == 9); setPanel(FIELD_PANEL_ANIMATED_WHITE);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_ANIMATED_WHITE;
     } else if (kind == 15) {
-      __assume(kind == 15); setPanel(FIELD_PANEL_LOWERED_WHITE);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_LOWERED_WHITE;
     } else if (kind == 11) {
-      __assume(kind == 11); setPanel(FIELD_PANEL_DARK_RED);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_DARK_RED;
     } else if (kind == 12) {
-      __assume(kind == 12); setPanel(FIELD_PANEL_BLACK);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_BLACK;
     } else if (kind == 13) {
-      __assume(kind == 13); setPanel(FIELD_PANEL_PALE_RED);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PALE_RED;
     } else if (kind == 14) {
-      __assume(kind == 14); setPanel(FIELD_PANEL_INDIGO);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_INDIGO;
     } else {
-      setPanel(FIELD_PANEL_WHITE_ALPHA_BLEND);
+      this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_WHITE_ALPHA_BLEND;
     }
   }
 }
