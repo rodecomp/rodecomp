@@ -16,7 +16,7 @@
 void CRendererDX9::DrawBaseQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
   std::sort(this->preOpaqueQueue.begin(), this->preOpaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
+    return left->texture < right->texture;
   });
 
   for (RenderCommand*& command : this->preOpaqueQueue) {
@@ -49,7 +49,7 @@ void CRendererDX9::DrawLightmapOverlayQueue() {
   this->device->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_ONE);
   this->device->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_SRCALPHA);
   std::sort(this->postOpaqueQueue.begin(), this->postOpaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
+    return left->texture < right->texture;
   });
 
   for (RenderCommand*& command : this->postOpaqueQueue) {
@@ -73,14 +73,14 @@ void CRendererDX9::DrawLightmappedQueue() {
   this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATEALPHA_ADDCOLOR);
   auto& queue = this->lightmappedFirst;
   std::sort(queue.begin(), queue.end(), [](const LightmappedPrimitive* left, const LightmappedPrimitive* right) {
-    const auto first = reinterpret_cast<std::uintptr_t>(left->texture);
-    const auto second = reinterpret_cast<std::uintptr_t>(right->texture);
+    const auto first = left->texture;
+    const auto second = right->texture;
 
     if (first != second) {
       return first < second;
     }
 
-    return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
+    return left->lightmap < right->lightmap;
   });
 
   for (LightmappedPrimitive*& command : queue) {

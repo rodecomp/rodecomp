@@ -33,13 +33,11 @@ void CRendererDX9::DrawAuxiliaryQueue() {
 
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
   std::sort(queue.begin(), queue.end(), [](const LightmappedCommand* left, const LightmappedCommand* right) {
-    const auto first = reinterpret_cast<std::uintptr_t>(left->texture);
-    const auto second = reinterpret_cast<std::uintptr_t>(right->texture);
-    if (first != second) {
-      return first < second;
+    if (left->texture != right->texture) {
+      return left->texture < right->texture;
     }
 
-    return reinterpret_cast<std::uintptr_t>(left->lightmap) < reinterpret_cast<std::uintptr_t>(right->lightmap);
+    return left->lightmap < right->lightmap;
   });
   this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
   this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);

@@ -22,7 +22,7 @@ void CRendererDX9::DrawOpaqueQueues() {
   this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
   this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
   std::sort(this->opaqueQueue.begin(), this->opaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
+    return left->texture < right->texture;
   });
 
   for (RenderCommand* const& command : this->opaqueQueue) {
@@ -35,7 +35,7 @@ void CRendererDX9::DrawOpaqueQueues() {
   this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
   this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
   std::sort(this->secondaryOpaqueQueue.begin(), this->secondaryOpaqueQueue.end(), [](const RenderCommand* left, const RenderCommand* right) {
-    return reinterpret_cast<std::uintptr_t>(left->texture) < reinterpret_cast<std::uintptr_t>(right->texture);
+    return left->texture < right->texture;
   });
 
   for (RenderCommand* const& command : this->secondaryOpaqueQueue) {
