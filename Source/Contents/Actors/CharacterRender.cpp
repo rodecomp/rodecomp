@@ -504,8 +504,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     }
   }
 
-  int spriteLayer = layer;
-  for (int index = 8; index >= 0; --index) {
+  for (int index = 8, spriteLayer = layer; index >= 0; --index) {
     const int actionDir = this->actionIndex - this->actionIndex % 8;
     int type = GetSpriteLayerOrder(imf, index, actionDir, this->actionIndex, this->frameIndex);
     const int order = type;
@@ -513,8 +512,8 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       headSeen = order == SPRITE_LAYER_HEAD;
     }
     if (headSeen == true && type == SPRITE_LAYER_BODY) {
-      ++swapCount;
       type = SPRITE_LAYER_HEAD_LOW;
+      ++swapCount;
     }
     if (swapCount == 1 && order == SPRITE_LAYER_HEAD_LOW) {
       type = SPRITE_LAYER_BODY;
@@ -582,9 +581,11 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
         )));
         const ActionFrame& bodyFrame = bodyAction->Frame(this->actionIndex, this->frameIndex);
         if (frame->anchorCount > 0 && bodyFrame.anchorCount > 0) {
-          if (bodyFrame.anchors[0].attachmentId == frame->anchors[0].attachmentId) {
-            offsetX += bodyFrame.anchors[0].x - frame->anchors[0].x;
-            offsetY += bodyFrame.anchors[0].y - frame->anchors[0].y;
+          const ActionAnchor& anchor = frame->anchors[0];
+          const ActionAnchor& bodyAnchor = bodyFrame.anchors[0];
+          if (anchor.attachmentId == bodyAnchor.attachmentId) {
+            offsetX += bodyAnchor.x - anchor.x;
+            offsetY += bodyAnchor.y - anchor.y;
             g_headAnchorOffsetX = offsetX;
             g_headAnchorOffsetY = offsetY;
           }
@@ -611,9 +612,11 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
         const ActionFrame& bodyFrame = actions[1]->Frame(this->actionIndex, this->frameIndex);
         if (layerFrame->anchorCount > 0 && bodyFrame.anchorCount > 0) {
-          if (layerFrame->anchors[0].attachmentId == bodyFrame.anchors[0].attachmentId) {
-            offsetX += bodyFrame.anchors[0].x - layerFrame->anchors[0].x;
-            offsetY += bodyFrame.anchors[0].y - layerFrame->anchors[0].y;
+          const ActionAnchor& anchor = layerFrame->anchors[0];
+          const ActionAnchor& bodyAnchor = bodyFrame.anchors[0];
+          if (anchor.attachmentId == bodyAnchor.attachmentId) {
+            offsetX += bodyAnchor.x - anchor.x;
+            offsetY += bodyAnchor.y - anchor.y;
           }
         }
 
