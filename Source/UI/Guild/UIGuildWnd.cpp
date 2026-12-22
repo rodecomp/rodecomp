@@ -295,7 +295,7 @@ void UIGuildTotalInfoWnd::OnWheel(int delta) {
 
 // OFFSET: 0x00954020
 // FUNCTION: fn_13005
-__declspec(noinline) UIGuildWnd::UIGuildWnd()
+UIGuildWnd::UIGuildWnd()
     : UIFrameWnd(0), m_saved(nullptr) {
   for (int index = 0; index < 6; ++index) {
     this->m_tabs[index] = nullptr;
@@ -441,7 +441,7 @@ GuildPositionEntry& UIGuildPositionManageWnd::PositionAt(int index, int* found) 
 
 // OFFSET: 0x00957BB0
 // FUNCTION: fn_13042
-__declspec(noinline) CSkillInfo UIGuildSkillWnd::SkillAt(int index) {
+CSkillInfo UIGuildSkillWnd::SkillAt(int index) {
   int current = 0;
   CSkillInfo result(0);
   for (auto skill = this->m_skills.begin(); skill != this->m_skills.end(); ++skill, ++current) {
@@ -622,7 +622,7 @@ void UIGuildWnd::StoreInfo() {
 
 // OFFSET: 0x00957EF0
 // FUNCTION: fn_13053
-__declspec(noinline) void UIGuildWnd::CreateTabs() {
+void UIGuildWnd::CreateTabs() {
   if (this->m_tabs[0]) {
     return;
   }
