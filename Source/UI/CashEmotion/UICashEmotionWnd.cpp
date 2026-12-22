@@ -163,6 +163,7 @@ public:
   void OnCreate(int width, int height) override;
   void UpdateScrollRange() override;
 
+  void Create(int width, int height);
   void AddChild(UIWindow* child);
   void UpdateScrollBars();
 };
@@ -247,6 +248,8 @@ public:
   void Refresh(const char* filter) override;
   const char* Filter() override;
 
+  void Create(int width, int height);
+  UICashEmotionPack_Unpurchase* FindPack(std::list<UICashEmotionPack_Unpurchase*>& packs, int packId);
   void SelectPack(int packId);
 
 protected:
@@ -817,6 +820,19 @@ UICashEmotionListChildWnd_UnPurchased::UICashEmotionListChildWnd_UnPurchased(int
   static_cast<UIWindow*>(this)->OnCreate(width, height);
 }
 
+// OFFSET: 0x007C64D0
+// FUNCTION: fn_52307
+void UICashEmotionListChildWnd_UnPurchased::Create(int width, int height) {
+  this->OnCreate(width, height);
+}
+
+// OFFSET: 0x007C64E0
+// FUNCTION: fn_52308
+UICashEmotionPack_Unpurchase* UICashEmotionListChildWnd_UnPurchased::FindPack(std::list<UICashEmotionPack_Unpurchase*>& packs, int packId) {
+  auto it = std::find_if(packs.begin(), packs.end(), [packId](UICashEmotionPack_Unpurchase* item) { return item->packId == packId; });
+  return it != packs.end() ? *it : nullptr;
+}
+
 // OFFSET: 0x007C6520
 // FUNCTION: fn_09392
 const char* UICashEmotionListChildWnd_UnPurchased::Filter() {
@@ -850,8 +866,7 @@ __declspec(noinline) void UICashEmotionListChildWnd_UnPurchased::Refresh(const c
     }
 
     int height;
-    auto it = std::find_if(unused.begin(), unused.end(), [packId](UICashEmotionPack_Unpurchase* item) { return item->packId == packId; });
-    UICashEmotionPack_Unpurchase* pack = it != unused.end() ? *it : nullptr;
+    UICashEmotionPack_Unpurchase* pack = this->FindPack(unused, packId);
     if (pack) {
       unused.remove(pack);
       height = pack->geometry.height;
@@ -2526,6 +2541,12 @@ void UICashEmotionScrollWnd::AddChild(UIWindow* child) {
     const POINT origin = {window->geometry.x, window->geometry.y};
     this->childOrigins[window] = origin;
   }
+}
+
+// OFFSET: 0x007CC5C0
+// FUNCTION: fn_52309
+void UICashEmotionScrollWnd::Create(int width, int height) {
+  this->OnCreate(width, height);
 }
 
 // OFFSET: 0x007CC5D0
