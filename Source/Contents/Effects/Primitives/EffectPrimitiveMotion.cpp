@@ -546,8 +546,7 @@ unsigned char CEffectPrim::AnimMotion() {
       return false;
     }
   } else {
-    this->render.curMotion =
-      static_cast<std::uint32_t>(static_cast<int>(this->render.curMotion) % static_cast<int>(action->FrameCount(animation)));
+    this->render.curMotion %= static_cast<int>(action->FrameCount(animation));
   }
 
   return true;
@@ -2683,7 +2682,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   rotation.AppendYRotation(yaw);
 
   if ((this->state.pattern & 2u) != 0) {
-    this->state.v1 = static_cast<float>(static_cast<int>(this->state.chCnt)) / 10.0f;
+    this->state.v1 = static_cast<int>(this->state.chCnt) / 10.0f;
     this->state.v2 = this->state.v1 + 1.0f;
 
     if (++this->state.chCnt == 10) {
@@ -2975,7 +2974,8 @@ void CEffectPrim::ShiftSegment() {
 
     level = this->state.alpha / static_cast<float>(this->state.numSegment);
     this->state.records[index].alpha = this->state.alpha - static_cast<float>(index) * level;
-    this->state.records[index].color = (static_cast<std::uint32_t>(static_cast<int>(this->state.records[index].alpha)) << 24) + (static_cast<std::uint32_t>(static_cast<unsigned char>(this->state.red)) << 16) + (static_cast<std::uint32_t>(static_cast<unsigned char>(this->state.green)) << 8) + static_cast<std::uint32_t>(static_cast<unsigned char>(this->state.blue));
+    this->state.records[index].color = (static_cast<int>(this->state.records[index].alpha) << 24) + (static_cast<unsigned char>(this->state.red) << 16) +
+                                        (static_cast<unsigned char>(this->state.green) << 8) + static_cast<unsigned char>(this->state.blue);
 
     level = this->state.size / static_cast<float>(this->state.numSegment);
     this->state.records[index].scale = this->state.size - static_cast<float>(index) * level / 2.0f;
@@ -2991,7 +2991,8 @@ void CEffectPrim::ShiftSegment() {
   this->state.records[0].angle = this->state.longitude;
   std::memcpy(this->state.records[0].matrix, this->state.transform.values, sizeof(this->state.records[0].matrix));
   this->state.records[0].alpha = this->state.alpha;
-  this->state.records[0].color = (static_cast<std::uint32_t>(static_cast<int>(this->state.records[0].alpha)) << 24) + (static_cast<std::uint32_t>(static_cast<unsigned char>(this->state.red)) << 16) + (static_cast<std::uint32_t>(static_cast<unsigned char>(this->state.green)) << 8) + static_cast<std::uint32_t>(static_cast<unsigned char>(this->state.blue));
+  this->state.records[0].color = (static_cast<int>(this->state.records[0].alpha) << 24) + (static_cast<unsigned char>(this->state.red) << 16) +
+                                  (static_cast<unsigned char>(this->state.green) << 8) + static_cast<unsigned char>(this->state.blue);
 }
 
 // INLINED
@@ -3919,7 +3920,7 @@ void CEffectPrim::PrimSTIN4() {
     if (slot.process % 3 == 0) {
       for (int trail = 2; trail > -1; --trail) {
         slots[trail + 1].vecBNow = slots[trail].vecBNow;
-        slots[trail + 1].alphaB = static_cast<std::int16_t>(static_cast<int>(static_cast<float>(slots[trail].alphaB) * 0.8f));
+        slots[trail + 1].alphaB = static_cast<std::int16_t>(slots[trail].alphaB * 0.8f);
         slots[trail + 1].riseAngle = slots[trail].riseAngle;
       }
     }
@@ -5665,7 +5666,7 @@ void CEffectPrim::PrimSTIN3() {
     if (slot.process % 3 == 0) {
       for (int trail = 2; trail > -1; --trail) {
         slots[trail + 1].vecBNow = slots[trail].vecBNow;
-        slots[trail + 1].alphaB = static_cast<std::int16_t>(static_cast<int>(static_cast<float>(slots[trail].alphaB) * 0.8f));
+        slots[trail + 1].alphaB = static_cast<std::int16_t>(slots[trail].alphaB * 0.8f);
         slots[trail + 1].riseAngle = slots[trail].riseAngle;
       }
     }
@@ -7898,7 +7899,7 @@ bool CEffectPrim::PrimSoulLinkLight() {
       angle = 359.0f;
     }
 
-    this->state.slots[index].vecBPre.x = static_cast<float>(static_cast<int>(angle)) / 6.0f - 30.0f;
+    this->state.slots[index].vecBPre.x = static_cast<int>(angle) / 6.0f - 30.0f;
     this->state.slots[index].vecBPre.y = -(g_sinTable[static_cast<int>(angle)] * 20.0f) - 40.0f;
     this->state.slots[index].vecBPre.z = 0.0f;
   }

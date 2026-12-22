@@ -163,14 +163,14 @@ void CEffectPrim::RenderGroundSprite(matrix& wtm) {
     SpriteQuad quad;
     quad.image = image;
     quad.top = top;
-    quad.left = static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) + left;
+    quad.left = static_cast<int>(this->render.spriteOffsetX) + left;
     quad.bottom = bottom;
-    quad.right = static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) + right;
+    quad.right = static_cast<int>(this->render.spriteOffsetX) + right;
     quad.bottomRhw = 1.0f / (depth - (bottom - screenY) * g_cotangent) + 0.00001f;
     quad.topRhw = 1.0f / (depth - (top - screenY) * g_cotangent) + 0.00001f;
     quad.angle = static_cast<float>(cell.rotation);
-    const float alphaScale = static_cast<unsigned char>(static_cast<int>(this->state.alpha)) / 255.0f;
-    quad.color = static_cast<std::uint32_t>(static_cast<unsigned char>(static_cast<int>(alphaScale * static_cast<float>(color >> 24)))) << 24 | (color & 0xFFFFFF);
+    const float alphaScale = static_cast<unsigned char>(this->state.alpha) / 255.0f;
+    quad.color = static_cast<unsigned char>(alphaScale * (color >> 24)) << 24 | (color & 0xFFFFFF);
     this->DrawQuad(quad, sprite->palette, this->state.renderFlag, 0.0f, 0.0f, 0);
   }
 }

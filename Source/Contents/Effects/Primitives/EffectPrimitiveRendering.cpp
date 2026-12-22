@@ -6247,7 +6247,7 @@ void CEffectPrim::RenderRectUp(matrix& wtm) {
       } else if (this->state.slots[ec].height[3] == static_cast<float>(PULSE_RING_OSCILLATING_BLUE_CHANNEL)) {
         r = 255;
         g = 255;
-        b = static_cast<unsigned char>(static_cast<int>(this->state.slots[ec].height[4] + 0.0f + this->state.slots[ec].height[5]));
+        b = static_cast<unsigned char>(this->state.slots[ec].height[4] + 0.0f + this->state.slots[ec].height[5]);
         p = true;
       }
 
@@ -6432,7 +6432,7 @@ void CEffectPrim::RenderSaintWing(matrix& wtm) {
         int alpha = this->state.slots[ec].alphaB;
         if (i % 5 < 4) {
           for (int b = 3; b >= i % 5; --b) {
-            alpha = static_cast<int>(static_cast<float>(alpha) * 0.7f);
+            alpha = static_cast<int>(alpha * 0.7f);
           }
 
           this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -6443,7 +6443,7 @@ void CEffectPrim::RenderSaintWing(matrix& wtm) {
         int alpha = this->state.slots[ec].alphaB;
         if (i % 5 < 4) {
           for (int b = 3; b >= i % 5; --b) {
-            alpha = static_cast<int>(static_cast<float>(alpha) * 0.7f);
+            alpha = static_cast<int>(alpha * 0.7f);
           }
 
           this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec4, vec3, vec2, vec1, wtm, 0, 0, 0, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
