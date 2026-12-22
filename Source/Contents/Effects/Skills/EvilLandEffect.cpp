@@ -31,10 +31,8 @@ void CEvilLandEffect::Close() {
 // OFFSET: 0x006FE530
 // FUNCTION: fn_06948
 void CEvilLandEffect::Open() {
-  const int effectLevel = this->effectLevel;
   CTexture* texture = g_texMgr.Load("effect\\EVILLAND\\demonground.tga", 0, false, true, false);
-  std::vector<CMultiTexParticle*>& particles = this->particles;
-  const float textureEffectLevel = static_cast<float>(effectLevel);
+  const float textureEffectLevel = static_cast<float>(this->effectLevel);
   const float textureStepU = static_cast<float>(texture->ImageWidth()) / static_cast<float>(texture->TextureWidth()) / textureEffectLevel;
   const float textureStepV = static_cast<float>(texture->ImageHeight()) / static_cast<float>(texture->TextureHeight()) / textureEffectLevel;
 
@@ -50,42 +48,32 @@ void CEvilLandEffect::Open() {
         continue;
       }
 
-      auto& particleRef = *particle;
-      const float left = static_cast<float>(column);
-      particle->columnIndex = column;
       particle->effectId = this->id;
       particle->rowIndex = row;
+      particle->columnIndex = column;
       particle->groupIndex = 1;
       particle->texture1 = texture;
       particle->texture2 = alpha;
 
+      const float left = static_cast<float>(column);
+      const float top = static_cast<float>(row);
       const float right = static_cast<float>(column + 1);
       const float bottom = static_cast<float>(row + 1);
-      const float top = static_cast<float>(row);
+      const vector2d corners[4] = {{left, top}, {right, top}, {left, bottom}, {right, bottom}};
 
-      particleRef.uv1[0][0] = left * textureStepU;
-      particleRef.uv2[0][0] = left * alphaStepU;
-      particleRef.uv1[0][1] = top * textureStepV;
-      particleRef.uv2[0][1] = top * alphaStepV;
-
-      particle->uv1[1][0] = right * textureStepU;
-      particle->uv1[1][1] = top * textureStepV;
-      particle->uv2[1][0] = right * alphaStepU;
-      particle->uv2[1][1] = top * alphaStepV;
-
-      particle->uv1[2][0] = left * textureStepU;
-      particle->uv1[2][1] = bottom * textureStepV;
-      particle->uv2[2][0] = left * alphaStepU;
-      particle->uv2[2][1] = bottom * alphaStepV;
-
-      particle->uv1[3][0] = right * textureStepU;
-      particle->uv1[3][1] = bottom * textureStepV;
-      particle->uv2[3][0] = right * alphaStepU;
-      particle->uv2[3][1] = bottom * alphaStepV;
+      for (int i = 0; i < 4; ++i) {
+        auto setTextureUv = [=](int index, const vector2d& corner) {
+          reinterpret_cast<vector2d&>(particle->uv1[index]) = vector2d(corner.x * textureStepU, corner.y * textureStepV);
+        };
+        auto setAlphaUv = [=](int index, const vector2d& corner) {
+          reinterpret_cast<vector2d&>(particle->uv2[index]) = vector2d(corner.x * alphaStepU, corner.y * alphaStepV);
+        };
+        setTextureUv(i, corners[i]);
+        setAlphaUv(i, corners[i]);
+      }
 
       particle->AllocateVertices(4);
-      auto pushParticle = [&]() { particles.push_back(particle); };
-      pushParticle();
+      this->particles.push_back(particle);
     }
   }
 }
