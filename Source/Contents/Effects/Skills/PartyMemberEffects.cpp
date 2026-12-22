@@ -21,6 +21,7 @@
 namespace {
   struct CRollingCutterRagEffect : CRagEffect {
     __declspec(noinline) CRollingCutterRagEffect();
+    ~CRollingCutterRagEffect() override;
 
     bool OnProcess() override;
     int GetDuration() override;
@@ -41,6 +42,11 @@ namespace {
 // OFFSET: 0x00611ED0
 // FUNCTION: fn_04336
 CRollingCutterRagEffect::CRollingCutterRagEffect() : duration(60), elapsed(0) {
+}
+
+// OFFSET: 0x00611F40
+// FUNCTION: fn_51225
+CRollingCutterRagEffect::~CRollingCutterRagEffect() {
 }
 
 // OFFSET: 0x00612000
