@@ -2603,14 +2603,15 @@ bool CSession::IsIndoorMapName(const char* name) const {
 // OFFSET: 0x00DDAD90
 // FUNCTION: fn_52126
 int CSession::UnscrambleValue(int value, int key) {
+  int result = value;
   for (int round = key % 6 * 2 + 1; round >= 0; --round) {
-    value ^= ((key & 0xF0000000) >> (round % 28 + 1)) + ((key & 0xF0000) >> (round % 16 + 1)) + ((key & 0xF000) << (round % 16 + 1)) +
+    result = result ^ (((key & 0xF0000000) >> (round % 28 + 1)) + ((key & 0xF0000) >> (round % 16 + 1)) + ((key & 0xF000) << (round % 16 + 1)) +
              ((key & 0xF) << (round % 28 + 1)) + ((key & 0xF00000) >> (round % 20 + 1)) + ((key & 0xF00) << (round % 20 + 1)) +
-             ((key & 0xF0) << (round % 24 + 1)) + ((key & 0xF000000) >> (round % 24 + 1));
-    value = ((value & 0xFF00) << 8) + ((value & 0xFF) << 8) + ((value & 0xFF0000) << 8) + ((value & 0xFF000000) >> 24);
+             ((key & 0xF0) << (round % 24 + 1)) + ((key & 0xF000000) >> (round % 24 + 1)));
+    result = ((result & 0xFF00) << 8) + ((result & 0xFF) << 8) + ((result & 0xFF0000) << 8) + ((result & 0xFF000000) >> 24);
   }
 
-  return value;
+  return result;
 }
 
 // OFFSET: 0x00DDB660
