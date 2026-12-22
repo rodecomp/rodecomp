@@ -31,6 +31,8 @@ public:
   void UpdateBubblePositions();
   void CloseGaugeWindows();
   void UpdateMinimapMarker();
+  void LaunchPeriodicEffect();
+  void UpdateSummonAlpha();
 
   /* 0410 */ float boundsLeft;
   /* 0414 */ float boundsTop;

@@ -1439,6 +1439,33 @@ void CNpc::UpdateMinimapMarker() {
   }
 }
 
+// OFFSET: 0x00DA3EE0
+// FUNCTION: fn_50925
+void CNpc::LaunchPeriodicEffect() {
+  const int interval = this->xSize * 1000;
+  if (timeGetTime() > this->effectTick + interval) {
+    this->effectTick = timeGetTime();
+    this->LaunchEffect(this->moveSpeed, ZeroVector3d(), 0.0f);
+  }
+}
+
+// OFFSET: 0x00DA3CB0
+// FUNCTION: fn_50926
+void CNpc::UpdateSummonAlpha() {
+  switch (this->objectType) {
+    case NPC_PET_TYPE:
+    case NPC_HO_TYPE:
+    case NPC_MERSOL_TYPE:
+    case NPC_ELEMENTAL_TYPE:
+    case NPC_ABR_TYPE:
+    case NPC_BIONIC_TYPE: {
+      const int alpha = g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF) ? 0x3A : this->render.colorChannels.alpha;
+      this->SetColor(alpha, this->render.colorChannels.red, this->render.colorChannels.green, this->render.colorChannels.blue);
+      break;
+    }
+  }
+}
+
 // OFFSET: 0x00DA3360
 // FUNCTION: fn_22404
 bool CNpc::OnProcess() {
@@ -1461,14 +1488,9 @@ bool CNpc::OnProcess() {
       this->UpdateGaugePositions();
       result = this->ProcessState();
       break;
-    case JT_EFFECTLAUNCHER: {
-      const int interval = this->xSize * 1000;
-      if (timeGetTime() > this->effectTick + interval) {
-        this->effectTick = timeGetTime();
-        this->LaunchEffect(this->moveSpeed, ZeroVector3d(), 0.0f);
-      }
+    case JT_EFFECTLAUNCHER:
+      this->LaunchPeriodicEffect();
       break;
-    }
     default:
       this->ProcessBodyState();
       this->UpdateStateEffects();
@@ -1549,18 +1571,7 @@ bool CNpc::OnProcess() {
 
   this->UpdateMinimapMarker();
 
-  switch (this->objectType) {
-    case NPC_PET_TYPE:
-    case NPC_HO_TYPE:
-    case NPC_MERSOL_TYPE:
-    case NPC_ELEMENTAL_TYPE:
-    case NPC_ABR_TYPE:
-    case NPC_BIONIC_TYPE: {
-      const int alpha = g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF) ? 0x3A : this->render.colorChannels.alpha;
-      this->SetColor(alpha, this->render.colorChannels.red, this->render.colorChannels.green, this->render.colorChannels.blue);
-      break;
-    }
-  }
+  this->UpdateSummonAlpha();
 
   return result;
 }
