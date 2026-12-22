@@ -383,13 +383,15 @@ void CNavigationManager::RequestPrivateAirship(std::string mapName, int itemId) 
 // FUNCTION: fn_51527
 __forceinline std::pair<int, int> CNavigationManager::MapCellToView(CNaviInfo* info, int cellX, int cellY, float size) const {
   std::pair<int, int> view(-1, -1);
-  if (info) {
-    int offsetX;
-    int offsetY;
-    const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), size);
-    view.first = static_cast<int>(cellX * scale + offsetX);
-    view.second = static_cast<int>(static_cast<int>(size) - (cellY * scale + offsetY));
+  if (info == nullptr) {
+    return view;
   }
+
+  int offsetX;
+  int offsetY;
+  const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), size);
+  view.first = static_cast<int>(cellX * scale + offsetX);
+  view.second = static_cast<int>(static_cast<int>(size) - (cellY * scale + offsetY));
   return view;
 }
 
@@ -929,7 +931,7 @@ __forceinline std::vector<char> CNavigationManager::WriteLink(CNavi_Link* link) 
     std::int16_t length = static_cast<std::int16_t>(name.size());
     reinterpret_cast<NaviObjectRecord*>(buffer.data())->nameLength = length;
     std::memcpy(buffer.data() + 0x12, name.c_str(), length);
-    std::size_t offset = length + 0x12;
+    int offset = length + 0x12;
     length = static_cast<std::int16_t>(title.size());
     reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
     offset += 2;
