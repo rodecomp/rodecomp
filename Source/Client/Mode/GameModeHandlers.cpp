@@ -3306,7 +3306,7 @@ static_assert(sizeof(SearchStoreItemPacketOld) == 0x8D);
 // FUNCTION: fn_21814
 void CGameMode::ReceiveSearchStoreItems(const unsigned char* packet) {
   const SearchStorePacketHeader* header = reinterpret_cast<const SearchStorePacketHeader*>(packet);
-  const SearchStoreItemPacket* items = reinterpret_cast<const SearchStoreItemPacket*>(packet + 7);
+  const SearchStoreItemPacket* items = reinterpret_cast<const SearchStoreItemPacket*>(header + 1);
   UIWindow* window = g_windowMgr.LookupWindow(WID_SEARCH_STORE_INFO);
   if (header->reset) {
     if (window) {
@@ -3314,7 +3314,7 @@ void CGameMode::ReceiveSearchStoreItems(const unsigned char* packet) {
     }
     g_session.storeSearchResults.clear();
   }
-  const unsigned int count = (header->length - 7) / sizeof(SearchStoreItemPacket);
+  const unsigned int count = (header->length - sizeof(SearchStorePacketHeader)) / sizeof(SearchStoreItemPacket);
   g_session.m_storeSearchHasNext = header->hasNext;
   g_session.storeSearchCount = header->count;
   for (long long i = 0; i < count; ++i) {
@@ -3354,7 +3354,7 @@ void CGameMode::ReceiveSearchStoreItems(const unsigned char* packet) {
 // FUNCTION: fn_21815
 void CGameMode::ReceiveSearchStoreItemsOld(const unsigned char* packet) {
   const SearchStorePacketHeader* header = reinterpret_cast<const SearchStorePacketHeader*>(packet);
-  const SearchStoreItemPacketOld* next = reinterpret_cast<const SearchStoreItemPacketOld*>(packet + 7);
+  const SearchStoreItemPacketOld* next = reinterpret_cast<const SearchStoreItemPacketOld*>(header + 1);
   UIWindow* window = g_windowMgr.LookupWindow(WID_SEARCH_STORE_INFO);
   if (header->reset) {
     if (window) {
@@ -3362,7 +3362,7 @@ void CGameMode::ReceiveSearchStoreItemsOld(const unsigned char* packet) {
     }
     g_session.storeSearchResults.clear();
   }
-  const int count = (header->length - 7) / sizeof(SearchStoreItemPacketOld);
+  const int count = (header->length - sizeof(SearchStorePacketHeader)) / sizeof(SearchStoreItemPacketOld);
   g_session.m_storeSearchHasNext = header->hasNext;
   g_session.storeSearchCount = header->count;
   for (int i = 0; i < count; ++i, ++next) {

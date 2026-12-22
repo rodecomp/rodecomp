@@ -2,46 +2,48 @@
 #include "Network/Packets/PacketId.h"
 #include "Client/Session/Session.h"
 
-#include <cstring>
+#pragma pack(push, 1)
+struct PACKET_ZC_SKILLINFO_UPDATE {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t skillId;
+  /* 0004 */ std::int16_t level;
+  /* 0006 */ std::int16_t spCost;
+  /* 0008 */ std::int16_t range;
+  /* 000A */ std::uint8_t upgradable;
+};
+#pragma pack(pop)
 
-namespace {
-  // INLINED
-  template <class T> T Read(const unsigned char* bytes) {
-    T value;
-    std::memcpy(&value, bytes, sizeof(value));
-    return value;
-  }
-}
+static_assert(sizeof(PACKET_ZC_SKILLINFO_UPDATE) == 0xB);
 
 // OFFSET: 0x00D42AA0
 // FUNCTION: fn_21829
 void CGameMode::ApplySkillUpdatePacket(const void* packet) {
   this->isReqUpgradeSkillLevel = 0;
 
-  const auto* bytes = static_cast<const unsigned char*>(packet);
+  const auto* update = static_cast<const PACKET_ZC_SKILLINFO_UPDATE*>(packet);
   CSkillInfo value;
 
-  if (Read<std::uint16_t>(bytes) == ID_ZC_SKILLINFO_UPDATE) {
-    value = g_session.m_skillBundle.Lookup(Read<std::uint16_t>(bytes + 2));
-  } else if (Read<std::uint16_t>(bytes) == ID_ZC_HOSKILLINFO_UPDATE) {
-    value = g_session.LookupHomunSkill(Read<std::uint16_t>(bytes + 2));
-  } else if (Read<std::uint16_t>(bytes) == ID_ZC_MER_SKILLINFO_UPDATE) {
-    value = g_session.LookupMercSkill(Read<std::uint16_t>(bytes + 2));
+  if (update->packetType == ID_ZC_SKILLINFO_UPDATE) {
+    value = g_session.m_skillBundle.Lookup(update->skillId);
+  } else if (update->packetType == ID_ZC_HOSKILLINFO_UPDATE) {
+    value = g_session.LookupHomunSkill(update->skillId);
+  } else if (update->packetType == ID_ZC_MER_SKILLINFO_UPDATE) {
+    value = g_session.LookupMercSkill(update->skillId);
   }
 
-  value.id = Read<std::uint16_t>(bytes + 2);
-  value.level = Read<std::int16_t>(bytes + 4);
-  value.spCost = static_cast<std::int32_t>(Read<std::int16_t>(bytes + 6));
-  value.upgradable = bytes[10];
-  value.range = static_cast<std::int32_t>(Read<std::int16_t>(bytes + 8));
-  value.apCost = value.UseApAmount(Read<std::int16_t>(bytes + 4));
+  value.id = update->skillId;
+  value.level = update->level;
+  value.spCost = update->spCost;
+  value.upgradable = update->upgradable;
+  value.range = update->range;
+  value.apCost = value.UseApAmount(update->level);
   g_session.m_skillBundle.ApplyLevelChange(value);
 
-  if (Read<std::uint16_t>(bytes) == ID_ZC_SKILLINFO_UPDATE) {
+  if (update->packetType == ID_ZC_SKILLINFO_UPDATE) {
     g_session.UpdateSkill(value, 1, 0);
-  } else if (Read<std::uint16_t>(bytes) == ID_ZC_HOSKILLINFO_UPDATE) {
+  } else if (update->packetType == ID_ZC_HOSKILLINFO_UPDATE) {
     g_session.UpdateHomunSkill(value, 1);
-  } else if (Read<std::uint16_t>(bytes) == ID_ZC_MER_SKILLINFO_UPDATE) {
+  } else if (update->packetType == ID_ZC_MER_SKILLINFO_UPDATE) {
     g_session.UpdateMercSkill(value, 1);
   }
 }

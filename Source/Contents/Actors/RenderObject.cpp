@@ -2774,16 +2774,18 @@ void CCharacterNpc::SendMsg(
   CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
 ) {
   switch (message) {
-  case AM_INITSTANDENTRY:
+  case AM_INITSTANDENTRY: {
     this->CGameActor::SendMsg(sender, message, b, c, d, e, 0, 0);
-    this->render.visible = g_session.IsVisibleJob(reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b))->job);
-    this->SetGuildInfo(reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b))->guildId, reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b))->guildEmblemVersion);
+    CharacterNpcViewInfo* info = reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b));
+    this->render.visible = g_session.IsVisibleJob(info->job);
+    this->SetGuildInfo(info->guildId, info->guildEmblemVersion);
     if (this->characterRender != nullptr) {
       return;
     }
     this->characterRender = new CCharacterRender(0, 0);
-    FillCharacterNpcRenderPrimary(this, reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b)));
+    FillCharacterNpcRenderPrimary(this, info);
     return;
+  }
   case AM_STANDENTRY:
     this->CGameActor::SendMsg(sender, message, b, c, d, e, 0, 0);
     if (this->characterRender == nullptr) {
