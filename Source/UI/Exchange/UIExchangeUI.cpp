@@ -1086,7 +1086,7 @@ ExchangeUI::CUIItem::CUIItem() : CUIListItem(), slotBackground(nullptr), itemIco
 
 // OFFSET: 0x00A10030
 // FUNCTION: fn_15187
-CUIExchangeUI* CreateExchangeUI() {
+CUIFrameWnd* CreateExchangeUI() {
   return new CUIExchangeUI();
 }
 
