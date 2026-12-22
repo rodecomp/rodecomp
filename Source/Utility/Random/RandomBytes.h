@@ -3,10 +3,13 @@
 
 #include <cstdint>
 #include <span>
+#include <vector>
 
 namespace utility {
 
   void FillRandomBytes(std::span<std::uint8_t> bytes, unsigned int seed);
+  void ShuffleValues(std::vector<std::uint8_t>::iterator first, std::vector<std::uint8_t>::iterator last, unsigned int seed);
+  void ShuffleValues(std::vector<unsigned int>::iterator first, std::vector<unsigned int>::iterator last, unsigned int seed);
 
 }
 

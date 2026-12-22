@@ -5,6 +5,7 @@
 #include "Utility/Hash/SHA3.h"
 
 #include <cstring>
+#include <algorithm>
 #include <random>
 
 namespace {
@@ -32,6 +33,20 @@ namespace utility {
       byte = source.Next();
     }
   }
+}
+
+// OFFSET: 0x0061CD20
+// FUNCTION: fn_51961
+void ShuffleValues(std::vector<std::uint8_t>::iterator first, std::vector<std::uint8_t>::iterator last, unsigned int seed) {
+  std::mt19937 engine(seed);
+  std::shuffle(first, last, engine);
+}
+
+// OFFSET: 0x0061CE20
+// FUNCTION: fn_51962
+void ShuffleValues(std::vector<unsigned int>::iterator first, std::vector<unsigned int>::iterator last, unsigned int seed) {
+  std::mt19937 engine(seed);
+  std::shuffle(first, last, engine);
 }
 
 // OFFSET: 0x0061D450
