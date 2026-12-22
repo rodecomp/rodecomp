@@ -14278,36 +14278,35 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
       created = new CPc;
     }
 
-    actor = created;
-    if (actor && entry.head == 0x2E) {
+    if (created && entry.head == 0x2E) {
       if (g_session.petGid == packet->aid) {
         g_session.petAccessory = entry.accessory;
       }
       if (entry.accessory) {
-        actor->SetActionName(g_session.GetPetAccActName(entry.accessory));
+        created->SetActionName(g_session.GetPetAccActName(entry.accessory));
       }
     }
-    this->scene->objects.push_back(actor);
-    this->scene->actors.push_back(actor);
-    if (actor) {
-      actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<std::intptr_t>(&entry), 0, 0, 0, 0, 0);
-      if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr) {
-        if (!g_session.IsPlayerJobId(actor->GetEffectiveJob(-1))) {
-          if (g_session.IsGuardianJob(actor->GetEffectiveJob(-1))) {
-            this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+    this->scene->objects.push_back(created);
+    this->scene->actors.push_back(created);
+    if (created) {
+      created->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<std::intptr_t>(&entry), 0, 0, 0, 0, 0);
+      if (g_session.GetSiegeMode() && entry.head != 0x2E && created->sceneNameWindow == nullptr) {
+        if (!g_session.IsPlayerJobId(created->GetEffectiveJob(-1))) {
+          if (g_session.IsGuardianJob(created->GetEffectiveJob(-1))) {
+            this->ShowGuildEmblem(created, packet->guildId, packet->guildVersion);
           }
         } else {
-          this->ShowGuildEmblem(actor, packet->guildId, packet->guildVersion);
+          this->ShowGuildEmblem(created, packet->guildId, packet->guildVersion);
         }
       }
-      actor->render.font = packet->font;
+      created->render.font = packet->font;
       if (this->partyPosList.find(packet->aid) != this->partyPosList.end() || this->guildPosList.find(packet->aid) != this->guildPosList.end()) {
-        actor->SetGroupMemberVisible(1);
+        created->SetGroupMemberVisible(1);
       }
     }
   }
 
-  this->ApplyActorStatusEffects(entry.aid, packet->effectState, packet->level, packet->virtue);
+  this->ApplyActorStatusEffects(packet->aid, packet->effectState, packet->level, packet->virtue);
 }
 
 // INLINED
