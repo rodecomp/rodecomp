@@ -897,6 +897,16 @@ public:
   void ReceiveDisconnectAck(const unsigned char* data);
   void ReceiveBabyRequest(const unsigned char* data);
   void ReceiveSkillDisappear(const unsigned char* data);
+  void ReceiveCashEmotionAcquire(const unsigned char* data);
+  void ReceiveCashEmotion(const unsigned char* data);
+  void ReceiveChatRoomCreateAck(const unsigned char* data);
+  void ReceiveActorStateChange3(const unsigned char* data);
+  void ReceiveActorStateChange(const unsigned char* data);
+  void ReceiveStorageNormalListOld(const unsigned char* data);
+  void ReceiveWarpList(const unsigned char* data);
+  void ReceiveWhisperBlockList(const unsigned char* data);
+  void ReceiveMannerPointAck(const unsigned char* data);
+  void ReceiveItemIdentifyAck(const unsigned char* data);
   void ReceiveMsgSkill(const unsigned char* data);
   void ReceiveGuildEmblemImage(const unsigned char* data);
   void ReceiveTalkboxChatContents(const unsigned char* data);
