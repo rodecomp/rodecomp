@@ -556,3 +556,13 @@ constexpr auto std::vector<PartyRosterEntry,std::allocator<PartyRosterEntry> >::
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+
+template <>
+template <>
+// OFFSET: 0x00D03950
+// FUNCTION: fn_21544
+inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> >::emplace_back<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &, int const &>(std::basic_string<char,std::char_traits<char>,std::allocator<char> > & _Val0, int const & _Val1) {
+  reference _Result = _Emplace(_Mypair._Myval2._Myhead, std::forward<std::basic_string<char,std::char_traits<char>,std::allocator<char> > &>(_Val0), std::forward<int const &>(_Val1))->_Myval;
+
+  return _Result;
+}

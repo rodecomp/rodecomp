@@ -9098,3 +9098,86 @@ void CGameMode::ReceiveGuildHostileAck(const unsigned char* data) {
   }
   }
 }
+
+// OFFSET: 0x00D07370
+// FUNCTION: fn_52316
+void CGameMode::ShowBroadcast(std::string text, int fontHeight, std::uint32_t color) {
+  std::string message = text;
+  const std::size_t hashPosition = text.find("#");
+  if (hashPosition != std::string::npos) {
+    message = text.substr(0, hashPosition);
+    const std::size_t colonPosition = text.find(":", hashPosition);
+    if (colonPosition != std::string::npos) {
+      message += text.substr(colonPosition);
+    }
+  }
+
+  const int textColor = ((color & 0xFF) << 16) | (((color >> 8) & 0xFF) << 8) | ((color >> 16) & 0xFF);
+  if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {
+    BroadcastBalloonMessage balloonMessage;
+    balloonMessage.fontHeight = fontHeight;
+    balloonMessage.lines.emplace_back(message, textColor);
+    balloon->AddMessage(0, balloonMessage);
+  }
+
+  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), textColor, 0, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(message.c_str()), textColor, 0, 0, 0);
+}
+
+namespace {
+#pragma pack(push, 1)
+  struct PACKET_ZC_BROADCAST2 {
+    /* 0000 */ std::uint16_t packetType;
+    /* 0002 */ std::uint16_t packetLength;
+    /* 0004 */ unsigned char fontColor[4];
+    /* 0008 */ std::int16_t fontType;
+    /* 000A */ std::int16_t fontSize;
+    /* 000C */ std::int16_t fontAlign;
+    /* 000E */ std::int16_t fontY;
+  };
+#pragma pack(pop)
+
+#if defined(_WIN32) && !defined(_WIN64)
+  static_assert(sizeof(PACKET_ZC_BROADCAST2) == 0x10);
+#endif
+}
+
+// OFFSET: 0x00D21EB0
+// FUNCTION: fn_21658
+void CGameMode::ReceiveColorBroadcast(const unsigned char* data) {
+  const auto* p = reinterpret_cast<const PACKET_ZC_BROADCAST2*>(data);
+  char text[256];
+  std::memcpy(text, p + 1, p->packetLength - sizeof(PACKET_ZC_BROADCAST2));
+  const int length = static_cast<int>(std::strlen(text));
+  if (g_forbiddenWords.Contains(text)) {
+    std::string masked("");
+    g_forbiddenWords.Mask(text, &masked);
+  }
+
+  std::string message(text);
+  const int hashPosition = static_cast<int>(message.find('#'));
+  const int colonPosition = static_cast<int>(message.find(':'));
+  if (hashPosition > 0 && hashPosition < length) {
+    char part[256];
+    std::memcpy(part, text, hashPosition);
+    part[hashPosition] = '\0';
+    message = part;
+    if (colonPosition > 0 && colonPosition < length) {
+      std::memcpy(part, text + colonPosition, length - colonPosition + 1);
+      message += part;
+    }
+  }
+
+  if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {
+    const int color = (p->fontColor[0] << 16) | (p->fontColor[1] << 8) | p->fontColor[2];
+    BroadcastBalloonMessage balloonMessage;
+    balloonMessage.fontHeight = p->fontSize;
+    message = g_windowMgr.chatWnd->ConvertChat(message);
+    balloonMessage.lines.emplace_back(message, color);
+    balloon->AddMessage(0, balloonMessage);
+    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message.c_str()), color, 0x19, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(message.c_str()), color, 0x19, 0, 0);
+  }
+}

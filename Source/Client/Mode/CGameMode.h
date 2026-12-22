@@ -516,6 +516,7 @@ public:
   char* MakeTickText(char* output, int length);
   void RefuseBlockedWhispers();
   void AppendTextFile(const char* name, const char* text, bool stamped);
+  void ShowBroadcast(std::string text, int fontHeight, std::uint32_t color);
   void ReceiveWhisperAck2(const unsigned char* data);
   void ReceiveGameGuardAuth(const unsigned char* data);
   void ReceiveActorHonor(const unsigned char* data);
