@@ -20,13 +20,13 @@ namespace {
 // OFFSET: 0x00412F20
 // FUNCTION: fn_48387
 // GLOBAL: gl_25604
-const char* g_loadPartyListPoolName = OBFUSCATE_BYTES_TEXT("PartyList_Load", 0x07112F85A39F4FABULL);
+const char* g_loadPartyListPoolName = OBFUSCATE_KEY_TEXT("PartyList_Load", 0x07112F85A39F4FABULL);
 
 // OFFSET: 0x005D1640
 // FUNCTION: fn_03698
 CLoadPartyListAsyncWork::CLoadPartyListAsyncWork()
     : NAsyncWork(g_loadPartyListPoolName), m_accountId(0), m_characterId(0), m_page(0), m_filter(CAdvenPartyInfo::Default{}),
-      m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknown", 0x2D33791F67AD47DFULL)), sourceFile, 25) {
+      m_diagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknown", 0x2D33791F67AD47DFULL)), sourceFile, 25) {
 }
 
 // OFFSET: 0x005D19B0
@@ -53,7 +53,7 @@ void CLoadPartyListAsyncWork::Bind(
   this->m_filter = filter;
   this->m_page = page;
   this->m_search = search;
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x936F3D2FFDFD87F5ULL)), sourceFile, 54);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0x936F3D2FFDFD87F5ULL)), sourceFile, 54);
 }
 
 // OFFSET: 0x005D2000
@@ -67,59 +67,59 @@ bool CLoadPartyListAsyncWork::Execute() {
   StringFormat(page, sizeof(page), _TRUNCATE, "%d", this->m_page);
   const std::string world = CCURLMgr::GetInstance()->ToUtf8(this->m_world);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x2F2701A7E56D3D89ULL), character, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x6B3301E1A3079125ULL), account, 4);
-  handler.AddField(OBFUSCATE_SOURCE_TEXT("WorldName", 0x71B7691737C5A1AFULL), world, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xC39FB559A17D3963ULL), this->m_token, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("GID", 0x2F2701A7E56D3D89ULL), character, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x6B3301E1A3079125ULL), account, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x71B7691737C5A1AFULL), world, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0xC39FB559A17D3963ULL), this->m_token, 4);
 
   switch (this->m_search) {
   case AGENCY_LIST_BROWSE: {
-    handler.AddField(OBFUSCATE_BYTES_TEXT("page", 0x2B8725D7E95325F5ULL), page, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("page", 0x2B8725D7E95325F5ULL), page, 4);
     break;
   }
   case AGENCY_LIST_SEARCH: {
     char minimum[10] = {};
     StringFormat(minimum, sizeof(minimum), _TRUNCATE, "%d", this->m_filter.minimumLevel);
-    handler.AddField(OBFUSCATE_BYTES_TEXT("MinLV", 0x899D11BB83695B0DULL), minimum, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("MinLV", 0x899D11BB83695B0DULL), minimum, 4);
     char maximum[10] = {};
     StringFormat(maximum, sizeof(maximum), _TRUNCATE, "%d", this->m_filter.maximumLevel);
-    handler.AddField(OBFUSCATE_BYTES_TEXT("MaxLV", 0xBDADDD87C5A50B6BULL), maximum, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("MaxLV", 0xBDADDD87C5A50B6BULL), maximum, 4);
 
     if (this->m_filter.tanker) {
-      handler.AddField(OBFUSCATE_BYTES_TEXT("Tanker", 0x7989830DE73B9DBDULL), OBFUSCATE_BYTES_TEXT("1", 0x5FFD7FABB5D1EF57ULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Tanker", 0x7989830DE73B9DBDULL), OBFUSCATE_KEY_TEXT("1", 0x5FFD7FABB5D1EF57ULL), 4);
     }
 
     if (this->m_filter.dealer) {
-      handler.AddField(OBFUSCATE_BYTES_TEXT("Dealer", 0xA7471985F93F9BDFULL), OBFUSCATE_BYTES_TEXT("1", 0xF535E561137F138DULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Dealer", 0xA7471985F93F9BDFULL), OBFUSCATE_KEY_TEXT("1", 0xF535E561137F138DULL), 4);
     }
 
     if (this->m_filter.healer) {
-      handler.AddField(OBFUSCATE_BYTES_TEXT("Healer", 0xD3E5516F89F161D1ULL), OBFUSCATE_BYTES_TEXT("1", 0x01E7898D9D235DDFULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Healer", 0xD3E5516F89F161D1ULL), OBFUSCATE_KEY_TEXT("1", 0x01E7898D9D235DDFULL), 4);
     }
 
     if (this->m_filter.assist) {
-      handler.AddField(OBFUSCATE_BYTES_TEXT("Assist", 0x0DF5B33D9F21EB79ULL), OBFUSCATE_BYTES_TEXT("1", 0x9DEFC105A1EB2F71ULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Assist", 0x0DF5B33D9F21EB79ULL), OBFUSCATE_KEY_TEXT("1", 0x9DEFC105A1EB2F71ULL), 4);
     }
 
     if (this->m_filter.type != 0) {
       char type[10] = {};
       StringFormat(type, sizeof(type), _TRUNCATE, "%d", this->m_filter.type);
-      handler.AddField(OBFUSCATE_BYTES_TEXT("Type", 0x6961FF056999A303ULL), type, 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Type", 0x6961FF056999A303ULL), type, 4);
     }
 
     if (!this->m_filter.memo.empty()) {
       std::string memo = CCURLMgr::GetInstance()->ToUtf8(this->m_filter.memo);
-      handler.AddField(OBFUSCATE_BYTES_TEXT("Memo", 0xBD3F430159B551FDULL), memo, 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Memo", 0xBD3F430159B551FDULL), memo, 4);
     }
 
-    handler.AddField(OBFUSCATE_BYTES_TEXT("page", 0xC7FB6DF18577D34BULL), page, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("page", 0xC7FB6DF18577D34BULL), page, 4);
     break;
   }
   }
 
   if (handler.Perform() == 0) {
     this->m_response = CCURLMgr::GetInstance()->FromUtf8(handler.Response());
-    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_BYTES_TEXT("success", 0x5B832361BDA77197ULL)), sourceFile, 138);
+    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_KEY_TEXT("success", 0x5B832361BDA77197ULL)), sourceFile, 138);
   }
 
   return false;
