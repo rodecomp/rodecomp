@@ -30,6 +30,7 @@ __declspec(dllimport) std::int32_t WINAPI BinkShouldSkip(BinkHandle* handle);
 __declspec(dllimport) void WINAPI BinkNextFrame(BinkHandle* handle);
 __declspec(dllimport) std::int32_t WINAPI
 BinkCopyToBuffer(BinkHandle* handle, void* destination, std::int32_t pitch, std::uint32_t height, std::uint32_t x, std::uint32_t y, std::uint32_t flags);
+__declspec(dllimport) void WINAPI BinkGoto(BinkHandle* handle, std::uint32_t frame, std::int32_t flags);
 __declspec(dllimport) std::int32_t WINAPI BinkPause(BinkHandle* handle, std::int32_t pause);
 __declspec(dllimport) void WINAPI BinkSetVolume(BinkHandle* handle, std::uint32_t track, std::int32_t volume);
 __declspec(dllimport) void* WINAPI BinkOpenDirectSound(std::uintptr_t parameter);
