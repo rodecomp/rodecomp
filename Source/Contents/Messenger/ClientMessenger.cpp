@@ -134,6 +134,11 @@ bool EquipmentPropertyDefinition::IsTwoDimensional() const {
   return this->separatorMode != 0;
 }
 
+// OFFSET: 0x006BF780
+// FUNCTION: fn_52099
+bool EquipmentPropertyDefinition::IsValid() const {
+  return this->group != 0 && this->group != -1 && this->id != 0 && this->id != -1;
+}
 
 // OFFSET: 0x006A1AA0
 // FUNCTION: fn_06013

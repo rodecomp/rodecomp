@@ -65,6 +65,7 @@ struct EquipmentPropertyDefinition {
   /* 007C */ int uniqueKeyMode = 0;
 
   bool IsTwoDimensional() const;
+  bool IsValid() const;
 };
 
 struct EquipmentPropertyGroup {
