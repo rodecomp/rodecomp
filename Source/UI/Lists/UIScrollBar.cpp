@@ -114,12 +114,20 @@ UIScrollBar_Custom::UIScrollBar_Custom()
       m_thumbTop(nullptr), m_thumbMiddle(nullptr), m_thumbBottom(nullptr) {
 }
 
+// OFFSET: 0x00871880
+// FUNCTION: fn_51253
+UIScrollBar_Custom::~UIScrollBar_Custom() = default;
+
 // OFFSET: 0x0086F240
 // FUNCTION: fn_11088
 UIZeroQuestScrollBar::UIZeroQuestScrollBar() : UIScrollBar() {
   this->arrowLength = 12;
   this->thickness = 9;
 }
+
+// OFFSET: 0x00871F70
+// FUNCTION: fn_51256
+UIZeroQuestScrollBar::~UIZeroQuestScrollBar() = default;
 
 // OFFSET: 0x00897830
 // FUNCTION: fn_11535

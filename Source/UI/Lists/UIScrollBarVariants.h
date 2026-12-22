@@ -39,6 +39,7 @@ public:
 class UIScrollBar_Custom : public UIScrollBar {
 public:
   UIScrollBar_Custom();
+  ~UIScrollBar_Custom() override;
 
   /* 00B4 */ CBitmapRes* m_trackTop;
   /* 00B8 */ CBitmapRes* m_trackMiddle;
@@ -58,6 +59,7 @@ public:
 class UIZeroQuestScrollBar : public UIScrollBar {
 public:
   UIZeroQuestScrollBar();
+  ~UIZeroQuestScrollBar() override;
 
   void Paint() override;
 };
