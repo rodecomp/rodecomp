@@ -197,6 +197,30 @@ std::pair<bool, BarterMarketItem> UIBarterItemPurchaseWnd::GetBarterItemAt(int x
 }
 
 
+// OFFSET: 0x00841850
+// FUNCTION: fn_52290
+bool UIBarterItemPurchaseWnd::HasInventoryItems(int itemId, int count) {
+  return count <= this->GetInventoryItemCount(itemId);
+}
+
+// OFFSET: 0x00841870
+// FUNCTION: fn_52293
+bool UIBarterItemPurchaseWnd::IsItemArea(int x, int y) const {
+  return x >= 40 && x < this->geometry.width - 20 && y >= 17 && this->visibleRows * 32 + 17 > y;
+}
+
+// OFFSET: 0x008418B0
+// FUNCTION: fn_52298
+bool UIBarterItemPurchaseWnd::IsItemOrPriceArea(int x, int y) const {
+  return x >= 40 && x < this->geometry.width - 20 && y >= 17 && this->visibleRows * 32 + 17 > y;
+}
+
+// OFFSET: 0x008418F0
+// FUNCTION: fn_52301
+bool UIBarterItemPurchaseWnd::ExceedsItemLimit(int owned, int added) const {
+  return owned + added > 30000;
+}
+
 // OFFSET: 0x00841910
 // FUNCTION: fn_10551
 int UIBarterItemPurchaseWnd::GetInventoryItemCount(int itemId) {

@@ -93,6 +93,10 @@ public:
   void OnRBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   bool Purchase();
+  bool HasInventoryItems(int itemId, int count);
+  bool IsItemArea(int x, int y) const;
+  bool IsItemOrPriceArea(int x, int y) const;
+  bool ExceedsItemLimit(int owned, int added) const;
   __declspec(noinline) std::pair<bool, BarterMarketItem> GetBarterItemOrPriceAt(int x, int y);
   __declspec(noinline) std::pair<bool, BarterMarketItem> GetBarterItemAt(int x, int y);
   int GetInventoryItemCount(int itemId);
