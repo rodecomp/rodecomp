@@ -11,8 +11,9 @@ int ProcessModuleApi::Bad() const {
   return this->bad;
 }
 
-// INLINED
-inline ProcessModuleApi::ProcessModuleApi() {
+// OFFSET: 0x00AEA430
+// FUNCTION: fn_51906
+ProcessModuleApi::ProcessModuleApi() {
   const BOOL legacy = IsLegacyWindows();
   this->bad = 1;
   if (legacy == TRUE) {
