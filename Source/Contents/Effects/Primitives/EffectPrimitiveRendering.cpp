@@ -2187,27 +2187,29 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
     }
 
     for (int j = 0; static_cast<float>(j) < this->state.slots[ec].vecTNow.y; ++j) {
+      const float height1 = this->state.slots[ec].height[j];
       float speed = 0.0f;
 
-      if (this->state.slots[ec].height[j] > 0.0f) {
-        speed += this->state.slots[ec].height[j] / 90.0f * this->state.slots[ec].distance;
+      if (height1 > 0.0f) {
+        speed += height1 / 90.0f * this->state.slots[ec].distance;
       }
 
       vector3d vecA;
-      vecA.y = -this->state.slots[ec].distance * g_sinTable[static_cast<std::int16_t>(this->state.slots[ec].height[j])] * this->state.slots[ec].vecTNow.x;
-      vecA.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+      vecA.y = -this->state.slots[ec].distance * g_sinTable[static_cast<std::int16_t>(height1)] * this->state.slots[ec].vecTNow.x;
       vecA.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
+      vecA.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
 
+      const float height2 = this->state.slots[ec].height[j + 1];
       speed = 0.0f;
 
-      if (this->state.slots[ec].height[j + 1] > 0.0f) {
-        speed += this->state.slots[ec].height[j + 1] / 90.0f * this->state.slots[ec].distance;
+      if (height2 > 0.0f) {
+        speed += height2 / 90.0f * this->state.slots[ec].distance;
       }
 
       vector3d vecB;
-      vecB.y = -this->state.slots[ec].distance * g_sinTable[static_cast<std::int16_t>(this->state.slots[ec].height[j + 1])] * this->state.slots[ec].vecTNow.x;
-      vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+      vecB.y = -this->state.slots[ec].distance * g_sinTable[static_cast<std::int16_t>(height2)] * this->state.slots[ec].vecTNow.x;
       vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
+      vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
 
       std::int16_t angle;
       {
@@ -2234,8 +2236,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
           angle = 180;
         }
       }
-      vecB += this->state.slots[ec].vecBNow;
       vecA += this->state.slots[ec].vecBNow;
+      vecB += this->state.slots[ec].vecBNow;
       angle += 90;
 
       if (angle >= 360) {
@@ -2246,8 +2248,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
         const float radius = this->state.slots[ec].maxHeight;
         const float tx = radius * g_cosTable[i * 120];
         const float ry = radius * g_sinTable[i * 120] - 5.0f;
-        vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
         vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
+        vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
 
         if (i > 0) {
           const int alpha = this->state.slots[ec].alphaB - j * 10;
@@ -2275,8 +2277,8 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
           const float radius = this->state.slots[ec].maxHeight * g_effectIconRadius;
           const float tx = radius * g_cosTable[i * 120];
           const float ry = radius * g_sinTable[i * 120] - 5.0f;
-          vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
           vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
+          vec4.Set(vecB.x + (tx * g_cosTable[angle]), vecB.y + ry, vecB.z + (tx * g_sinTable[angle]));
 
           if (i > 0) {
             const int alpha = static_cast<int>((this->state.slots[ec].alphaB - j * 10) * 0.5f);
