@@ -140,6 +140,34 @@ CRootTwistEffect::~CRootTwistEffect() {
 }
 
 // INLINED
+static __forceinline vector3d MakeVector(float x, float y, float z) {
+  vector3d result;
+  result.x = x;
+  result.y = y;
+  result.z = z;
+  return result;
+}
+
+// INLINED
+static __forceinline vector3d Scaled(const vector3d& value, float factor) {
+  return MakeVector(value.x * factor, value.y * factor, value.z * factor);
+}
+
+// INLINED
+static __forceinline vector3d MakePoint(float x, float y, float z) {
+  vector3d position;
+  position.y = y;
+  position.z = z;
+  position.x = x;
+  return position;
+}
+
+// INLINED
+static __forceinline vector3d Translated(const vector3d& offset, const vector3d& base) {
+  return MakePoint(offset.x + base.x, offset.y + base.y, offset.z + base.z);
+}
+
+// INLINED
 static __forceinline vector3d EmitterPosition(const vector3d& offset, const vector3d& base) {
   vector3d position;
   position.y = base.y + offset.y;
@@ -1408,7 +1436,7 @@ vector3d CFootprintStrEffect::GetFootPosition() {
   TransformPoint(direction, rotation, direction);
 
   vector3d point;
-  point = EmitterPosition(direction * static_cast<float>(this->footGap) * static_cast<float>(this->leftFoot ? 1 : -1), this->positionVector);
+  point = Translated(Scaled(direction, static_cast<float>(this->footGap)) * static_cast<float>(this->leftFoot ? 1 : -1), this->positionVector);
   point.y = g_modeMgr.GetGameMode()->scene->terrain->Height(point.x, point.z);
   return point;
 }
