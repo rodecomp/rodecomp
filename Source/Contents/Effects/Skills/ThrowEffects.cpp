@@ -705,6 +705,11 @@ void CThrowItemEffect::InitProjectileCount() {
   }
 }
 
+// OFFSET: 0x00B7E8C0
+// FUNCTION: fn_52353
+CVolcanoEffect::CVolcanoEffect() : CEffect(EF_NONE) {
+}
+
 // INLINED
 static void StartRing(CParticle* particle, float speed, int phase, int angle, int row) {
   particle->alpha = 1;
@@ -912,18 +917,20 @@ void CVolcanoEffect::OnProcess() {
       particle->vertices[1].z = corners[1].z;
 
       if (segment != 0) {
-        particle->vertices[0].x = this->lastOuter.x;
-        particle->vertices[0].y = this->lastOuter.y;
-        particle->vertices[0].z = this->lastOuter.z;
-        particle->vertices[2].x = this->lastInner.x;
-        particle->vertices[2].y = this->lastInner.y;
-        particle->vertices[2].z = this->lastInner.z;
+        particle->vertices[0].x = this->lastPoints[1].x;
+        particle->vertices[0].y = this->lastPoints[1].y;
+        particle->vertices[0].z = this->lastPoints[1].z;
+        particle->vertices[2].x = this->lastPoints[0].x;
+        particle->vertices[2].y = this->lastPoints[0].y;
+        particle->vertices[2].z = this->lastPoints[0].z;
       }
 
-      this->lastInner.x = corners[0].x;
-      this->lastInner.y = corners[0].y;
-      this->lastInner.z = corners[0].z;
-      this->lastOuter = vector3d{corners[1].x, corners[1].y, corners[1].z};
+      this->lastPoints[0].x = corners[0].x;
+      this->lastPoints[0].y = corners[0].y;
+      this->lastPoints[0].z = corners[0].z;
+      this->lastPoints[1].x = corners[1].x;
+      this->lastPoints[1].y = corners[1].y;
+      this->lastPoints[1].z = corners[1].z;
     }
 
     ++particle->elapsedFrames;

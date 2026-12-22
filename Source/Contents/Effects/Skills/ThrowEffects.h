@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_THROWEFFECTS_H
 
 #include "Contents/Effects/Core/Effect.h"
+#include "Contents/Effects/Core/EffectPoint.h"
 #include "Utility/Math/Vector3d.h"
 
 #include <cstddef>
@@ -53,6 +54,7 @@ static_assert(offsetof(CThrowItemEffect, particles) == 0xF8);
 
 class CVolcanoEffect : public CEffect {
 public:
+  CVolcanoEffect();
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -63,12 +65,12 @@ public:
   void RenderParticle(CParticle* particle);
   void UpdateAlpha(CParticle* particle, int id);
 
-  /* 00CC */ vector3d lastInner;
-  /* 00D8 */ vector3d lastOuter;
+  /* 00CC */ EffectPoint lastPoints[2];
   /* 00E4 */ std::vector<CParticle*> particles;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
+static_assert(offsetof(CVolcanoEffect, lastPoints) == 0xCC);
 static_assert(offsetof(CVolcanoEffect, particles) == 0xE4);
 #endif
 
