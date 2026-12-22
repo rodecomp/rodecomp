@@ -27,6 +27,12 @@ void AppendLine(std::vector<std::string>& lines, const char* text) {
   lines.push_back(line);
 }
 
+// OFFSET: 0x009B4390
+// FUNCTION: fn_52119
+void AppendLine(std::vector<std::string>& lines, const std::string& line) {
+  lines.push_back(line);
+}
+
 // OFFSET: 0x009B5100
 // FUNCTION: fn_46536
 inline int HexColorToken(const char* text, const char* end) {

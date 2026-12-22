@@ -6,6 +6,8 @@
 
 void AppendLine(std::vector<std::string>& lines, const char* text);
 
+void AppendLine(std::vector<std::string>& lines, const std::string& line);
+
 void WrapPlainText(const char* text, std::vector<std::string>& lines, int width);
 
 void WrapRichText(
