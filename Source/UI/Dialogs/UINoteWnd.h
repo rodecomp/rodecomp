@@ -13,6 +13,7 @@ public:
   UINoteWnd_Scroll(int width, int height) : UIScrollWnd(width, height, 0), m_text(nullptr) {
     this->SetSize(width, height);
   }
+  ~UINoteWnd_Scroll() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
@@ -25,6 +26,7 @@ public:
 class UINoteWnd : public UIFrameWnd {
 public:
   UINoteWnd();
+  ~UINoteWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;

@@ -9,6 +9,14 @@
 
 #include "Resource/MSGSTRINGID.h"
 
+// OFFSET: 0x00947920
+// FUNCTION: fn_51244
+UINoteWnd_Scroll::~UINoteWnd_Scroll() = default;
+
+// OFFSET: 0x009478D0
+// FUNCTION: fn_51245
+UINoteWnd::~UINoteWnd() = default;
+
 // OFFSET: 0x0094C2D0
 // FUNCTION: fn_12895
 void UINoteWnd::OnCreate(int width, int height) {
