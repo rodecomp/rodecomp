@@ -56,7 +56,7 @@ void UIRequestJoinPartyMgr::Shutdown() {
 
 // OFFSET: 0x007C00F0
 // FUNCTION: fn_09311
-void UIRequestJoinPartyMgr::Add(std::uint32_t accountId, std::uint32_t characterId, const char* name, std::int16_t job, std::int16_t level) {
+void UIRequestJoinPartyMgr::Add(std::uint32_t accountId, std::uint32_t characterId, const char* name, std::int16_t level, std::int16_t job) {
   if (std::find_if(this->m_blocked.begin(), this->m_blocked.end(), [&](std::uint32_t blocked) { return accountId == blocked; }) != this->m_blocked.end()) {
     return;
   }
@@ -65,8 +65,8 @@ void UIRequestJoinPartyMgr::Add(std::uint32_t accountId, std::uint32_t character
   request.accountId = accountId;
   request.characterId = characterId;
   StringFormat(request.name, sizeof(request.name), _TRUNCATE, "%s", name);
-  request.job = job;
   request.level = level;
+  request.job = job;
 
   if (!g_windowMgr.LookupWindow(WID_REQUESTJOINPARTYWND)) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_REQUESTJOINPARTYWND);
