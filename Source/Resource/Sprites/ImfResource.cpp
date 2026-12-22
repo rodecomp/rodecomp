@@ -88,3 +88,37 @@ CImfRes g_imfPrototype("imf", "imf\\");
 // FUNCTION: fn_46566
 ImfData::~ImfData() {
 }
+
+// OFFSET: 0x007503D0
+// FUNCTION: fn_51844
+int CImfRes::Checksum(int maxLayer) const {
+  int* sums = new int[maxLayer];
+  const int weight = maxLayer < 4 ? 2 : 1;
+  int result = 0;
+
+  for (int layer = 0; layer <= maxLayer; ++layer) {
+    int total = 0;
+    sums[layer] = 0;
+
+    for (unsigned int action = 0; action < this->m_imfData[layer].size(); ++action) {
+      for (unsigned int motion = 0; motion < this->m_imfData[layer][action].priority.size(); ++motion) {
+        sums[layer] += this->m_imfData[layer][action].priority[motion];
+        if (this->m_imfData[layer][action].cx[motion] != 0) {
+          total += this->m_imfData[layer][action].cx[motion] * sums[layer];
+        }
+        if (this->m_imfData[layer][action].cy[motion] != 0) {
+          total += this->m_imfData[layer][action].cy[motion] * sums[layer];
+        }
+      }
+    }
+
+    for (int digit = weight * maxLayer; digit >= 0; --digit) {
+      sums[layer] *= 10;
+    }
+
+    sums[layer] += total;
+    result += sums[layer];
+  }
+
+  return result;
+}

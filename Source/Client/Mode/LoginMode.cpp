@@ -1673,6 +1673,52 @@ void CLoginMode::ReceiveAckEncryption(const unsigned char* packet) {
   );
 }
 
+// OFFSET: 0x00D9CDC0
+// FUNCTION: fn_51837
+void SendUdp(const char* host, unsigned short port, const char* data, int size) {
+  const SOCKET udp = socket(AF_INET, SOCK_DGRAM, 0);
+  if (udp != INVALID_SOCKET) {
+    hostent* resolved = gethostbyname(host);
+    if (resolved) {
+      sockaddr_in address;
+      address.sin_family = AF_INET;
+      address.sin_addr = *reinterpret_cast<in_addr*>(resolved->h_addr_list[0]);
+      address.sin_port = htons(port);
+      sendto(udp, data, size, 0, reinterpret_cast<sockaddr*>(&address), sizeof(address));
+    }
+
+    closesocket(udp);
+  }
+}
+
+// OFFSET: 0x00D9CE50
+// FUNCTION: fn_51840
+void CLoginMode::SetKeycryptErrorInfo(const char* text) {
+  this->keycryptErrorInfo = text;
+}
+
+// OFFSET: 0x00D9CEF0
+// FUNCTION: fn_51836
+char* CLoginMode::MakeTickText(char* output, int length) {
+  if (length == 0) {
+    length = 4;
+  }
+
+  char text[20] = {};
+  unsigned int seed = timeGetTime() >> length;
+  seed ^= timeGetTime();
+  _ltoa(seed, text, 16);
+  const int last = static_cast<int>(std::strlen(text)) - 1;
+  int position = last;
+  for (int index = 0; index < length; ++index) {
+    output[index] = position >= 0 ? text[position] : text[last];
+    --position;
+  }
+
+  output[length - 1] = '\0';
+  return output;
+}
+
 // OFFSET: 0x00D9CFB0
 // FUNCTION: fn_51402
 bool CLoginMode::SetSessionFlag(int value) {

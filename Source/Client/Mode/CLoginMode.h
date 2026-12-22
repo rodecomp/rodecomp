@@ -428,6 +428,8 @@ public:
   void ReceiveRecoverOverweightPenalty(const IntValuePacket* packet);
   void ReceiveRefuseZoneEnter(const unsigned char* packet);
   void PollNetworkStatus();
+  void SetKeycryptErrorInfo(const char* text);
+  char* MakeTickText(char* output, int length);
 };
 
 extern int g_charServerAccountIdPending;
@@ -445,6 +447,7 @@ extern int g_isAppActive;
 
 int GetClientType();
 std::string GetMacAddress();
+void SendUdp(const char* host, unsigned short port, const char* data, int size);
 const char* GetUserCountText(unsigned short userCount);
 
 #if defined(_WIN32) && !defined(_WIN64)

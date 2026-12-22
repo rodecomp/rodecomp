@@ -28,6 +28,7 @@ public:
   bool Load(const char* name) override;
 
   void Reset();
+  int Checksum(int maxLayer) const;
   int LayerCount() const;
   int ActionCount(int layer) const;
   int MotionCount(int layer, int action) const;
