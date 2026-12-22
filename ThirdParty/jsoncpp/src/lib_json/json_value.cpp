@@ -110,6 +110,8 @@ static ValueAllocator *&valueAllocator()
    return valueAllocator;
 }
 
+// OFFSET: 0x0042C550
+// FUNCTION: fn_00153
 static struct DummyValueAllocatorInitializer {
    DummyValueAllocatorInitializer() 
    {
