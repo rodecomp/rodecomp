@@ -1813,7 +1813,9 @@ CEffect* CEffectAllocator<EffectResourceSwitcher>::Create() {
 
 }
 
-CGravityControlEffect::~CGravityControlEffect() {
+// OFFSET: 0x00B1D630
+// FUNCTION: fn_51484
+__declspec(noinline) CGravityControlEffect::~CGravityControlEffect() {
 }
 
 // OFFSET: 0x00B3A550
