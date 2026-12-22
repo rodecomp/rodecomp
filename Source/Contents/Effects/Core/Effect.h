@@ -71,6 +71,7 @@ public:
   bool IsFinished() const;
   void UpdateVisibility();
   void Update(std::uint32_t aid);
+  void ProcessEvents();
   bool InRange();
 
   /* 0004 */ int id;

@@ -125,18 +125,9 @@ void CEffect::SetSourceActor(std::uint32_t aid) {
   }
 }
 
-// OFFSET: 0x00B4E3E0
-// FUNCTION: fn_18993
-void CEffect::Update(std::uint32_t aid) {
-  if (CRenderObject* actor = FindRenderObject(aid)) {
-    this->positionVector = actor->placement.position;
-  }
-
-  this->CheckRange();
-  if (this->outsideRange) {
-    return;
-  }
-
+// OFFSET: 0x00B4E1A0
+// FUNCTION: fn_50914
+void CEffect::ProcessEvents() {
   const vector3d player = g_modeMgr.GetGameMode()->scene->player->placement.position;
   for (auto event = this->events.begin(); this->events.end() != event; ++event) {
     if (this->frame != event->frame) {
@@ -155,6 +146,21 @@ void CEffect::Update(std::uint32_t aid) {
       break;
     }
   }
+}
+
+// OFFSET: 0x00B4E3E0
+// FUNCTION: fn_18993
+void CEffect::Update(std::uint32_t aid) {
+  if (CRenderObject* actor = FindRenderObject(aid)) {
+    this->positionVector = actor->placement.position;
+  }
+
+  this->CheckRange();
+  if (this->outsideRange) {
+    return;
+  }
+
+  this->ProcessEvents();
 
   this->OnProcess();
   ++this->frame;
