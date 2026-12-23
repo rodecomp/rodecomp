@@ -17,6 +17,16 @@
 
 #include <algorithm>
 
+// OFFSET: 0x00AA2BF0
+// FUNCTION: fn_52376
+void UIWindowMgr::BroadcastPageDown() {
+  for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+    if ((*it)->IsFrameWnd()) {
+      (*it)->SendMsg(nullptr, UM_PAGEDOWNPUSH, 0, 0, 0, 0);
+    }
+  }
+}
+
 // OFFSET: 0x00AA2C40
 // FUNCTION: fn_51902
 void UIWindowMgr::BroadcastMsg3() {

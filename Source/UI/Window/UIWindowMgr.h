@@ -657,6 +657,7 @@ public:
   UIWindow* CreateLayoutWindow(int id);
   RECT GetMiniPartyUsableArea();
   __declspec(noinline) UIWindow* FindSnapExcludedWindow(int cell);
+  void BroadcastPageDown();
   void BroadcastMsg3();
   void Schedule(UIWindow* window);
   __declspec(noinline) void AddRendered(UIWindow* window);
