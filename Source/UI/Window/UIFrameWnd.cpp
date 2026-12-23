@@ -17,6 +17,7 @@
 #include "UI/Layout/SnapMgr.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Replay/UIReplayButton.h"
 #include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
@@ -337,9 +338,9 @@ int UIFrameWnd::GetWindowType() {
 // FUNCTION: fn_12074
 UIBitmapButton* UIFrameWnd::AddBaseButton() {
   UIBitmapButton* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_on.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_on.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_off.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_on.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_base_on.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(3, 3);
   this->AddChild(button);
@@ -355,9 +356,9 @@ UIBitmapButton* UIFrameWnd::AddBigCloseButton(const char* tooltip, int width) {
   }
 
   UIBitmapButton* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_off.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_on.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_on.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\big_sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - button->BitmapWidth(), 0);
   button->SetId(ID_CLOSE);
@@ -375,9 +376,9 @@ UIBitmapButton* UIFrameWnd::AddCloseButton(const char* tooltip, int width) {
   }
 
   UIBitmapButton* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - 14, 3);
   button->SetId(ID_CLOSE);
@@ -395,9 +396,9 @@ UIBitmapButton* UIFrameWnd::AddMaximizeButton(const char* tooltip, int width) {
   }
 
   UIBitmapButton* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_out.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_over.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_press.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_out.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_over.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_press.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - 28, 3);
   button->SetId(ID_RESTORE_PARTY_LIST);
@@ -414,9 +415,9 @@ UIBitmapButton* UIFrameWnd::AddMinimizeButton(const char* tooltip, int width) {
   }
 
   UIBitmapButton* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_off.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_on.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_on.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_off.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_on.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\sys_mini_on.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(width - 28, 3);
   button->SetId(ID_MINI);
@@ -436,9 +437,9 @@ UIBitmapButton* UIFrameWnd::AddBitmapButton(int id, int x, int y, const char* na
   UIBitmapButton* button = new UIBitmapButton();
   std::string path = "유저인터페이스\\";
   path += name;
-  button->SetBitmap((path + "_out" + ".bmp").c_str(), 0, 0);
-  button->SetBitmap((path + "_over" + ".bmp").c_str(), 1, 0);
-  button->SetBitmap((path + "_press" + ".bmp").c_str(), 2, 0);
+  button->SetBitmap((path + "_out" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap((path + "_over" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap((path + "_press" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(x, y);
   button->SetId(id);
@@ -461,9 +462,9 @@ UIBitmapButton* UIFrameWnd::AddNumberedButton(int id, int x, int y, const char* 
     path += "유저인터페이스\\";
   }
   path += name;
-  button->SetBitmap((path + "_1" + ".bmp").c_str(), 0, 0);
-  button->SetBitmap((path + "_2" + ".bmp").c_str(), 1, 0);
-  button->SetBitmap((path + "_3" + ".bmp").c_str(), 2, 0);
+  button->SetBitmap((path + "_1" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap((path + "_2" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap((path + "_3" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(x, y);
   button->SetId(id);
