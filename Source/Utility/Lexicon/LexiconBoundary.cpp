@@ -410,8 +410,9 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
                ((run == 1 && !HaveType(this->flags, *start, 0x10) &&
                  !(HaveType(this->flags, *start, 0x1000) && start + 1 < end && HaveType(this->flags, *(start + 1), 0x1))) ||
                 (lengths[output] == 1 || (output && lengths[output] == 0 && lengths[output - 1] == 1)))) {
-      if (lengths[output]) {
-        lengths[output] += run;
+      unsigned char& current = lengths[output];
+      if (current) {
+        current += run;
       } else {
         lengths[output - 1] += run;
       }
