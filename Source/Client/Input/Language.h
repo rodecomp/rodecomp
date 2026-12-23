@@ -70,6 +70,7 @@ struct CLanguageBase {
   void AdvanceCursor(int delta);
   void RetreatCursor(int delta);
   void CopySelection();
+  void CutSelection();
   void Paste();
   void MoveBack();
   void MoveForward();

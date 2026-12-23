@@ -146,6 +146,13 @@ void CLanguageBase::CopySelection() {
   CloseClipboard();
 }
 
+// OFFSET: 0x00ACD6A0
+// FUNCTION: fn_52377
+void CLanguageBase::CutSelection() {
+  this->CopySelection();
+  this->DeleteSelection();
+}
+
 // OFFSET: 0x00ACD540
 // FUNCTION: fn_17764
 void CLanguageBase::Paste() {
@@ -329,8 +336,7 @@ void CLanguageBase::KeyDown(unsigned key, LPARAM) {
       this->cursor = 0;
       break;
     case VK_DELETE:
-      this->CopySelection();
-      this->DeleteSelection();
+      this->CutSelection();
       break;
     }
 
@@ -340,8 +346,7 @@ void CLanguageBase::KeyDown(unsigned key, LPARAM) {
   if (HIBYTE(GetKeyState(VK_CONTROL))) {
     switch (key) {
     case 'X':
-      this->CopySelection();
-      this->DeleteSelection();
+      this->CutSelection();
       break;
     case 'C':
       this->CopySelection();
@@ -429,8 +434,7 @@ void CLanguageArabic::KeyDown(unsigned key, LPARAM unused) {
       this->cursor = 0;
       break;
     case VK_DELETE:
-      this->CopySelection();
-      this->DeleteSelection();
+      this->CutSelection();
       break;
     }
 
@@ -440,8 +444,7 @@ void CLanguageArabic::KeyDown(unsigned key, LPARAM unused) {
   if (HIBYTE(GetKeyState(VK_CONTROL))) {
     switch (key) {
     case 'X':
-      this->CopySelection();
-      this->DeleteSelection();
+      this->CutSelection();
       break;
     case 'C':
       this->CopySelection();
