@@ -1494,12 +1494,9 @@ void UIGuildPositionManageWnd::Paint() {
 
   const int cellHeight = g_guildPositionRowHeight - 1;
   int widths[6];
-  widths[0] = g_guildPositionColumnWidths[0];
-  widths[1] = g_guildPositionColumnWidths[1];
-  widths[2] = g_guildPositionColumnWidths[2];
-  widths[3] = g_guildPositionColumnWidths[3];
-  widths[4] = g_guildPositionColumnWidths[4];
-  widths[5] = g_guildPositionColumnWidths[5];
+  for (int i = 0; i < 6; ++i) {
+    widths[i] = g_guildPositionColumnWidths[i];
+  }
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
   for (int row = 0; row < 12; ++row) {
     int x = 0;
@@ -1768,10 +1765,9 @@ void UIGuildTotalInfoWnd::Paint() {
 
   const int cellHeight = g_guildTotalInfoRowHeight - 1;
   int widths[4];
-  widths[0] = g_guildTotalInfoColumnWidths[0];
-  widths[1] = g_guildTotalInfoColumnWidths[1];
-  widths[2] = g_guildTotalInfoColumnWidths[2];
-  widths[3] = g_guildTotalInfoColumnWidths[3];
+  for (int i = 0; i < 4; ++i) {
+    widths[i] = g_guildTotalInfoColumnWidths[i];
+  }
   g_skinInfo.PaletteChannels(2, 2, red, green, blue);
   for (int row = 0; row < 12; ++row) {
     int x = 0;
