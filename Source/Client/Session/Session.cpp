@@ -258,16 +258,9 @@ void CSession::RemoveEquipment() {
 // FUNCTION: fn_23311
 void CSession::ResetSlots() {
   this->exchangeMoney = 0;
-  this->m_exchangeItems[0].quantity = 0;
-  this->m_exchangeItems[1].quantity = 0;
-  this->m_exchangeItems[2].quantity = 0;
-  this->m_exchangeItems[3].quantity = 0;
-  this->m_exchangeItems[4].quantity = 0;
-  this->m_exchangeItems[5].quantity = 0;
-  this->m_exchangeItems[6].quantity = 0;
-  this->m_exchangeItems[7].quantity = 0;
-  this->m_exchangeItems[8].quantity = 0;
-  this->m_exchangeItems[9].quantity = 0;
+  for (int i = 0; i < 10; ++i) {
+    this->m_exchangeItems[i].quantity = 0;
+  }
 }
 
 // OFFSET: 0x00DD87C0
