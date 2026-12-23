@@ -320,12 +320,12 @@ bool CNProtectGameGuardMgr::Initialize() {
   const int status = gameLib->Init();
   if (status != NPGAMEMON_SUCCESS) {
     char message[0x400] = {};
-    StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY_TEXT("GameGuard Error: %lu", 0xCFF3899D95AF355FULL, char), status);
+    StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), OBFUSCATE_KEY("GameGuard Error: %lu", 0xCFF3899D95AF355FULL).Text(), status);
 
     char title[0x100] = {};
-    StringFormat(title, sizeof(title), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY_TEXT("GameGuard Error : %lu", 0xE52DF30DCBAF7125ULL, char), status);
+    StringFormat(title, sizeof(title), static_cast<std::size_t>(-1), OBFUSCATE_KEY("GameGuard Error : %lu", 0xE52DF30DCBAF7125ULL).Text(), status);
 
-    if (std::strstr(g_commandLine, OBFUSCATE_ARRAY_TEXT("ApplyNPGE", 0x4F99DF03C3EF31B7ULL, char)) == nullptr) {
+    if (std::strstr(g_commandLine, OBFUSCATE_KEY("ApplyNPGE", 0x4F99DF03C3EF31B7ULL).Text()) == nullptr) {
       MessageBoxA(hWnd, message, title, 0);
       return false;
     }
