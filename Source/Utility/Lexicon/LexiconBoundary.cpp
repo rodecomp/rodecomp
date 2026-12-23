@@ -75,6 +75,12 @@ static bool HaveType(const std::uint32_t* table, unsigned char ch, std::uint32_t
   return table[ch] & type ? true : false;
 }
 
+// OFFSET: 0x00AC4E90
+// FUNCTION: fn_52727
+std::uint32_t LexiconBoundary::GetFlags(unsigned char character) const {
+  return this->flags[character];
+}
+
 // OFFSET: 0x00AC4EA0
 // FUNCTION: fn_17634
 bool LexiconBoundary::Matches(unsigned char previous, unsigned char current, unsigned char options) const {

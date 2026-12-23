@@ -13,6 +13,7 @@ struct LexiconBoundary {
   /* 0000 */ LexiconSerializer* serializer;
   /* 0004 */ std::uint32_t flags[256];
 
+  std::uint32_t GetFlags(unsigned char character) const;
   bool HasFlag(unsigned char character, std::uint32_t mask) const;
   bool InitializeLexicon();
   unsigned int SegmentText(const unsigned char* text, int length, unsigned char* lengths, unsigned int capacity, unsigned int options);
