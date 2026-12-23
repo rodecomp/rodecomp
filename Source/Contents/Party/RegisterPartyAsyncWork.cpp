@@ -23,13 +23,13 @@ namespace {
 // OFFSET: 0x00413130
 // FUNCTION: fn_48388
 // GLOBAL: gl_25605
-const char* g_registerPartyPoolName = OBFUSCATE_BYTES_TEXT("Register_Party", 0x07112F85A39F4FABULL);
+const char* g_registerPartyPoolName = OBFUSCATE_TEXT("Register_Party", 0x07112F85A39F4FABULL);
 
 // OFFSET: 0x005D3600
 // FUNCTION: fn_03704
 CRegisterPartyAsyncWork::CRegisterPartyAsyncWork()
     : NAsyncWork(g_registerPartyPoolName), m_accountId(0), m_characterId(0), m_info(CAdvenPartyInfo::Default{}),
-      m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x2D33791F67AD47DFULL)), sourceFile, 26) {
+      m_diagnostic(false, std::string(OBFUSCATE_TEXT("unknwon", 0x2D33791F67AD47DFULL)), sourceFile, 26) {
 }
 
 // OFFSET: 0x005D3960
@@ -54,7 +54,7 @@ void CRegisterPartyAsyncWork::Bind(
   this->m_url = url;
   this->m_token = token;
   this->m_info = info;
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x936F3D2FFDFD87F5ULL)), sourceFile, 50);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_TEXT("unknwon", 0x936F3D2FFDFD87F5ULL)), sourceFile, 50);
 }
 
 // OFFSET: 0x005D3F50
