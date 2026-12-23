@@ -20,6 +20,7 @@
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "Contents/Map/MapSkyMgr.h"
@@ -146,9 +147,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->AddCloseButton("", 0);
 
   this->returnTab = new UIBmpRadioBtn();
-  this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", 0);
-  this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", 1);
-  this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", 2);
+  this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", BUTTON_STATE_NORMAL);
+  this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", BUTTON_STATE_HOVER);
+  this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->returnTab->SetLabel(LookupMessage(MSI_RODEX_TAB_RETURN));
   {
     const int textX = static_cast<int>(static_cast<float>(this->returnTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
@@ -162,9 +163,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->returnTab->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
 
   this->accountTab = new UIBmpRadioBtn();
-  this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", 0);
-  this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", 1);
-  this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", 2);
+  this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", BUTTON_STATE_NORMAL);
+  this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", BUTTON_STATE_HOVER);
+  this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->accountTab->SetLabel(LookupMessage(MSI_RODEX_TAB_ADMIN));
   {
     const int textX = static_cast<int>(static_cast<float>(this->accountTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
@@ -178,9 +179,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->accountTab->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
 
   this->mailTab = new UIBmpRadioBtn();
-  this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", 0);
-  this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", 1);
-  this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", 2);
+  this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", BUTTON_STATE_NORMAL);
+  this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", BUTTON_STATE_HOVER);
+  this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->mailTab->SetLabel(LookupMessage(MSI_RODEX_TAB_DEFAULT));
   {
     const int textX = static_cast<int>(static_cast<float>(this->mailTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
@@ -206,9 +207,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   }
 
   this->refreshButton = new UIBitmapButton();
-  this->refreshButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_refresh_out.bmp", 0, 0);
-  this->refreshButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_refresh_over.bmp", 1, 0);
-  this->refreshButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_refresh_press.bmp", 2, 0);
+  this->refreshButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_refresh_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->refreshButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_refresh_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->refreshButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->refreshButton->SetTooltip(LookupMessage(MSI_RODEX_REFRESH));
   this->refreshButton->SetSize(this->refreshButton->BitmapWidth(), this->refreshButton->BitmapHeight());
   this->refreshButton->Move(239, 20);
@@ -216,9 +217,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->AddChild(this->refreshButton);
 
   this->writeButton = new UIBitmapButton();
-  this->writeButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_write_out.bmp", 0, 0);
-  this->writeButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_write_over.bmp", 1, 0);
-  this->writeButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_write_press.bmp", 2, 0);
+  this->writeButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_write_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->writeButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_write_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->writeButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_write_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->writeButton->SetTooltip(LookupMessage(MSI_MAIL_WRITE));
   this->writeButton->SetSize(this->writeButton->BitmapWidth(), this->writeButton->BitmapHeight());
   this->writeButton->Move(268, 18);
@@ -254,9 +255,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
     this->AddChild(this->senderButtons[row]);
 
     this->returnButtons[row] = new UIBitmapButton();
-    this->returnButtons[row]->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_return_out.bmp", 0, 0);
-    this->returnButtons[row]->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_return_over.bmp", 1, 0);
-    this->returnButtons[row]->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_return_press.bmp", 2, 0);
+    this->returnButtons[row]->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_return_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->returnButtons[row]->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_return_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->returnButtons[row]->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_return_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->returnButtons[row]->SetSize(this->returnButtons[row]->BitmapWidth(), this->returnButtons[row]->BitmapHeight());
     this->returnButtons[row]->Move(186, row * 44 + 131);
     this->returnButtons[row]->SetTooltip(LookupMessage(MSI_RODEX_RETURN));
@@ -280,9 +281,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->AddChild(this->deleteButton);
 
   this->previousPageButton = new UIBitmapButton();
-  this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_out.bmp", 0, 0);
-  this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_over.bmp", 1, 0);
-  this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_press.bmp", 2, 0);
+  this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->previousPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_prev_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->previousPageButton->SetTooltip(LookupMessage(MSI_BOOK_PREV));
   this->previousPageButton->SetSize(this->previousPageButton->BitmapWidth(), this->previousPageButton->BitmapHeight());
   this->previousPageButton->Move(246, 374);
@@ -290,9 +291,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->AddChild(this->previousPageButton);
 
   this->nextPageButton = new UIBitmapButton();
-  this->nextPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_next_out.bmp", 0, 0);
-  this->nextPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_next_over.bmp", 1, 0);
-  this->nextPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_next_press.bmp", 2, 0);
+  this->nextPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_next_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->nextPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_next_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->nextPageButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_next_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->nextPageButton->SetTooltip(LookupMessage(MSI_BOOK_NEXT));
   this->nextPageButton->SetSize(this->nextPageButton->BitmapWidth(), this->nextPageButton->BitmapHeight());
   this->nextPageButton->Move(270, 374);
@@ -322,18 +323,18 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->AddChild(this->searchEdit);
 
   this->searchButton = new UIBitmapButton();
-  this->searchButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_search_out.bmp", 0, 0);
-  this->searchButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_search_over.bmp", 1, 0);
-  this->searchButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_search_press.bmp", 2, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_search_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_search_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_search_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->searchButton->SetSize(this->searchButton->BitmapWidth(), this->searchButton->BitmapHeight());
   this->searchButton->Move(264, 65);
   this->searchButton->SetId(ID_SEARCH);
   this->AddChild(this->searchButton);
 
   this->searchTab = new UIBmpRadioBtn();
-  this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", 0);
-  this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", 1);
-  this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", 2);
+  this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_out.bmp", BUTTON_STATE_NORMAL);
+  this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_over.bmp", BUTTON_STATE_HOVER);
+  this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->searchTab->SetLabel(LookupMessage(MSI_RODEX_TAB_SEARCH));
   {
     const int textX = static_cast<int>(static_cast<float>(this->searchTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
