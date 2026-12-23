@@ -293,6 +293,7 @@ struct GrannyPcLight {
 
 class CGrannyPc : public CGameActor {
 public:
+  CGrannyPc();
   bool OnProcess() override;
   void SendMsg(
     CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
@@ -372,7 +373,8 @@ public:
   /* 0F3C */ int motion;
   /* 0F40 */ unsigned char padding_0F40[4];
   /* 0F44 */ char modelName[0x104];
-  /* 1048 */ unsigned char padding_1048[8];
+  /* 1048 */ int unknown_1048;
+  /* 104C */ int unknown_104C;
   /* 1050 */ granny_control* controls[20];
   /* 10A0 */ unsigned char snapFacing;
   /* 10A1 */ unsigned char padding_10A1[3];
@@ -393,6 +395,9 @@ public:
       /* 256C */ matrix attachTransform;
     };
   };
+  /* 259C */ int unknown_259C;
+  /* 25A0 */ int unknown_25A0;
+  /* 25A4 */ int unknown_25A4;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

@@ -100,6 +100,46 @@ unsigned char g_statusRefreshSuppressed;
 // GLOBAL: gl_25150
 static std::uint32_t g_groundShadowPixels[35 * 35];
 
+// OFFSET: 0x00DA73C0
+// FUNCTION: fn_52318
+CGrannyPc::CGrannyPc() {
+  this->unknown_259C = 0;
+  this->unknown_25A0 = 0;
+  this->unknown_25A4 = 0;
+  this->model = nullptr;
+  this->instance = nullptr;
+  this->snapFacing = 1;
+  this->renderFrame = 0;
+  for (int mesh = 0; mesh < 30; ++mesh) {
+    this->vertices[mesh] = nullptr;
+    this->commands[mesh] = nullptr;
+  }
+  for (int layer = 0; layer < 10; ++layer) {
+    for (int mesh = 0; mesh < 30; ++mesh) {
+      this->meshTextures[layer][mesh] = nullptr;
+      this->meshIndices[layer][mesh] = nullptr;
+      this->meshTriangleCounts[layer][mesh] = 0;
+    }
+  }
+  for (int layer = 0; layer < 10; ++layer) {
+    for (int mesh = 0; mesh < 30; ++mesh) {
+      this->layerCommands[layer][mesh] = nullptr;
+      this->layerVertices[layer][mesh] = nullptr;
+    }
+  }
+  for (int layer = 0; layer < 10; ++layer) {
+    this->layerModels[layer] = nullptr;
+  }
+  this->alpha = 255;
+  this->motion = 0;
+  this->unknown_1048 = 0;
+  this->unknown_104C = 0;
+  for (int i = 0; i < 20; ++i) {
+    this->controls[i] = nullptr;
+  }
+  this->ResetAppearance();
+}
+
 // OFFSET: 0x00DA7700
 // FUNCTION: fn_22558
 CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
