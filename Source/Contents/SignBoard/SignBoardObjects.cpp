@@ -169,7 +169,7 @@ bool C3DCooRendering::OnProcess() {
 // OFFSET: 0x00821F50
 // FUNCTION: fn_10270
 bool CIcon::OnProcess() {
-  const float frame = static_cast<float>(static_cast<double>(timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float frame = this->GetElapsedFrames();
   this->render.previousAnimation = this->render.animation;
   this->render.curMotion = static_cast<int>(frame / this->render.speed) % static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation));
   return true;

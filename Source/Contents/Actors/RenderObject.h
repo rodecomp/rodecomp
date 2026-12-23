@@ -5,6 +5,9 @@
 #include "Contents/Actors/RenderObjectState.h"
 #include "Utility/Math/Vector3d.h"
 
+#include <windows.h>
+#include <timeapi.h>
+
 #include <cstddef>
 
 struct SpriteColor;
@@ -83,7 +86,11 @@ public:
   void SetSequenceDeadline(std::uint32_t duration);
   __declspec(noinline) void SetSequenceInterval(unsigned char interval);
   CSprRes* GetSprite();
-  float GetElapsedFrames();
+  // OFFSET: 0x00CAD9A0
+  // FUNCTION: fn_21056
+  float GetElapsedFrames() {
+    return static_cast<float>(static_cast<double>(timeGetTime() - this->render.motionStartTime) / 24.0);
+  }
   void SetAnimationSequence(
     int animation0, int frame0, int animation1, int frame1, int animation2, int frame2, int animation3, int frame3, int animation4, int frame4,
     int timed, std::uint32_t duration, int loop

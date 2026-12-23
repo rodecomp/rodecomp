@@ -118,7 +118,7 @@ void CItem::SubD8B5B0() {
 // OFFSET: 0x00D8B5D0
 // FUNCTION: fn_22250
 bool CItem::OnProcess() {
-  const float elapsed = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float elapsed = this->GetElapsedFrames();
   if (static_cast<int>(elapsed) % 92 < 90) {
     this->render.isSingleColor = 0;
   } else {

@@ -133,11 +133,6 @@ static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
   result.z = v.x * m[2] + v.y * m[5] + v.z * m[8] + m[11];
 }
 
-// INLINED
-static float MsgEffectElapsedFrames(CMsgEffect* effect) {
-  return effect->GetElapsedFrames();
-}
-
 enum DamageDriftDirection : int {
   DAMAGE_DRIFT_NEGATIVE_X_POSITIVE_Z = 0,
   DAMAGE_DRIFT_NEGATIVE_X_NEGATIVE_Z = 2,
@@ -290,7 +285,7 @@ bool CMsgEffect::OnProcess() {
   float elapsed;
   switch (this->m_type) {
     case MET_NUMBER_CRITICAL:
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       MsgEffectDrift(this, elapsed);
       if (this->render.scale > 1.3f) {
@@ -329,7 +324,7 @@ bool CMsgEffect::OnProcess() {
 
     case MET_NUMBER:
     case MET_NUMBER_HALF:
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       MsgEffectDriftStepped(this, elapsed);
       if (this->render.scale > 1.2f) {
@@ -344,7 +339,7 @@ bool CMsgEffect::OnProcess() {
       return true;
 
     case MET_GUARD: {
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       if (this->render.curMotion == 0) {
         CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
@@ -365,7 +360,7 @@ bool CMsgEffect::OnProcess() {
     }
 
     case MET_MISS:
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       this->placement.position.y = this->m_baseY - elapsed * 0.54f;
       this->SetColor(static_cast<int>(250.0f - elapsed * 3.0f), -1, -1, -1);
@@ -377,7 +372,7 @@ bool CMsgEffect::OnProcess() {
       return true;
 
     case MET_NUMBER_TOTAL: {
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       this->placement.position.y = this->m_baseY - elapsed * 0.1f;
       int fade = 0;
@@ -397,7 +392,7 @@ bool CMsgEffect::OnProcess() {
     }
 
     case MET_BLUE_EFFECT: {
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       int fade = 0;
       this->render.curMotion = 0;
@@ -421,7 +416,7 @@ bool CMsgEffect::OnProcess() {
     }
 
     case MET_CRITICAL_EFFECT: {
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       MsgEffectDriftStepped(this, elapsed);
       if (this->render.scale > 1.0f) {
@@ -450,7 +445,7 @@ bool CMsgEffect::OnProcess() {
     case MET_QUEST_MARKER_7:
     case MET_QUEST_MARKER_10: {
       CActRes* action = this->GetActRes();
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       const int frames = static_cast<int>(action->FrameCount(this->render.previousAnimation));
       if (frames == 0) {
         return true;
@@ -464,7 +459,7 @@ bool CMsgEffect::OnProcess() {
     case MET_MVP:
     case MET_LUCKY_EFFECT: {
       CActRes* action = this->GetActRes();
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       const int frames = static_cast<int>(action->FrameCount(this->render.previousAnimation));
       if (frames == 0) {
         return true;
@@ -491,7 +486,7 @@ bool CMsgEffect::OnProcess() {
     }
 
     case MET_ICEBREAKEFFECT: {
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       CActRes* action = this->GetActRes();
       const int frames = static_cast<int>(action->FrameCount(this->render.previousAnimation));
       const float motion = elapsed * 1.2f;
@@ -511,7 +506,7 @@ bool CMsgEffect::OnProcess() {
     case MET_CURSOR_EFFECT:
     case MET_LASSITUDE_EFFECT:
     case MET_MISFORTUNE_EFFECT: {
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       CActRes* action = this->GetActRes();
       const int frames = static_cast<int>(action->FrameCount(this->render.previousAnimation));
       this->render.curMotion = static_cast<int>(elapsed / this->render.speed) % frames;
@@ -523,7 +518,7 @@ bool CMsgEffect::OnProcess() {
       if (this->m_owner == nullptr) {
         return true;
       }
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       {
         const int frame = static_cast<int>(elapsed);
         if (frame % 34 == 0) {
@@ -582,7 +577,7 @@ bool CMsgEffect::OnProcess() {
       if (this->m_type != MET_NUMBER_HEAL) {
         return true;
       }
-      elapsed = MsgEffectElapsedFrames(this);
+      elapsed = this->GetElapsedFrames();
       this->render.previousAnimation = this->render.animation;
       this->placement.position.y = this->m_baseY - elapsed * 0.18f;
       this->SetColor(static_cast<int>(250.0f - elapsed * 2.0f), -1, -1, -1);

@@ -262,7 +262,7 @@ bool CHalluPlant::OnProcess() {
 // OFFSET: 0x00DA3980
 // FUNCTION: fn_22405
 bool CNumEffect::OnProcess() {
-  const float elapsed = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float elapsed = this->GetElapsedFrames();
   this->render.previousAnimation = this->render.animation;
   this->placement.position.y = this->baseHeight - elapsed * 0.18f;
   this->SetColor(static_cast<int>(255.0f - (elapsed + elapsed)), -1, -1, -1);
@@ -656,7 +656,7 @@ void CGndRiser::Render(int) {
 // OFFSET: 0x00DA30B0
 // FUNCTION: fn_22399
 bool CGndRiser::OnProcess() {
-  const float frame = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float frame = this->GetElapsedFrames();
   if (frame > static_cast<float>(this->lifetime)) {
     return false;
   }
@@ -1145,7 +1145,7 @@ bool CHalluPC::OnProcess() {
 // OFFSET: 0x00DA3010
 // FUNCTION: fn_22398
 bool CCorpse::OnProcess() {
-  const float elapsed = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float elapsed = this->GetElapsedFrames();
   this->render.previousAnimation = this->Get8Dir(this->render.angle) + this->render.animation;
   this->render.curMotion = this->GetActRes()->FrameCount(this->render.previousAnimation) - 1;
   this->SetColor(static_cast<int>(255.0f - elapsed), -1, -1, -1);
@@ -1304,7 +1304,7 @@ void CNpc::Render(int argument) {
 // OFFSET: 0x00DA2F00
 // FUNCTION: fn_22396
 bool CBlowEffect::OnProcess() {
-  const float frame = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float frame = this->GetElapsedFrames();
   this->render.previousAnimation = this->render.animation;
   const int frameCount = static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation));
   this->render.curMotion = static_cast<int>(frame / this->render.speed) % frameCount;

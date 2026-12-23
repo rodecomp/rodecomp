@@ -10,7 +10,7 @@
 // OFFSET: 0x00E4C1C0
 // FUNCTION: fn_24281
 bool CDummyEffectLauncher::OnProcess() {
-  const float frame = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  const float frame = this->GetElapsedFrames();
   const float limit = static_cast<float>(this->lifeFrames);
   return !(frame > limit);
 }

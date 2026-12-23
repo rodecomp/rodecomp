@@ -32,7 +32,7 @@ CMandraAttackEffect::CMandraAttackEffect() {
 // OFFSET: 0x00E4C310
 // FUNCTION: fn_24285
 bool CMandraAttackEffect::OnProcess() {
-  float frame = static_cast<float>((timeGetTime() - this->render.motionStartTime) / 24.0);
+  float frame = this->GetElapsedFrames();
   float startFrame = this->startFrame;
   if (startFrame > frame) {
     this->render.visible = 0;
