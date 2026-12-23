@@ -124,16 +124,6 @@ UIEntryQueueRequestWnd::UIEntryQueueRequestWnd()
 // FUNCTION: fn_46460
 UIEntryQueueRequestWnd::~UIEntryQueueRequestWnd() = default;
 
-// INLINED
-static int QueueWindowLeft() {
-  return (g_renderer->viewport.width - 640) / 2 + 185;
-}
-
-// INLINED
-static int QueueWindowTop() {
-  return (g_renderer->viewport.height - 480) / 2 + 180;
-}
-
 // OFFSET: 0x00BA48E0
 // FUNCTION: fn_19691
 bool UIEntryQueueRequestWnd::Create() {
@@ -143,7 +133,7 @@ bool UIEntryQueueRequestWnd::Create() {
   this->SetSize(300, 250);
   this->OnCreate(300, 250);
   this->OnSize(300, 250);
-  this->Move(QueueWindowLeft(), QueueWindowTop());
+  this->Move(UIWindowMgr::CenterOnViewportX(185), UIWindowMgr::CenterOnViewportY(180));
 
   this->m_viewer = new UITextViewer();
   this->m_viewer->Configure(10, 22, 280, 305, 0);
@@ -274,7 +264,7 @@ bool UIEntryQueueStandByWnd::Create() {
   this->SetSize(280, 120);
   this->OnCreate(280, 120);
   this->OnSize(280, 120);
-  this->Move(QueueWindowLeft(), QueueWindowTop());
+  this->Move(UIWindowMgr::CenterOnViewportX(185), UIWindowMgr::CenterOnViewportY(180));
 
   this->m_viewer = new UITextViewer();
   this->m_viewer->Configure(10, 22, 260, 65, 0);

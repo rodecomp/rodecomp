@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_UI_WINDOW_UIWINDOWMGR_H
 
 #include "Contents/UserData/NormalItemSlots.h"
+#include "Render/Renderer.h"
 #include "UI/Layout/SnapRectangle.h"
 #include "UI/Window/WindowId.h"
 
@@ -627,9 +628,21 @@ public:
   void RebuildMiniPartyWindows();
   void RetireMiniPartyWindows();
   void RestoreMiniPartyWindows();
-  static int ScaleToViewportWidth(int value);
-  static int CenterOnViewportX(int x);
-  static int CenterOnViewportY(int y);
+  // OFFSET: 0x00AAADF0
+  // FUNCTION: fn_17272
+  static int ScaleToViewportWidth(int value) {
+    return g_renderer->viewport.width * value / 640;
+  }
+  // OFFSET: 0x00AAAE20
+  // FUNCTION: fn_17273
+  static int CenterOnViewportX(int x) {
+    return (g_renderer->viewport.width - 640) / 2 + x;
+  }
+  // OFFSET: 0x00AAAE40
+  // FUNCTION: fn_17274
+  static int CenterOnViewportY(int y) {
+    return (g_renderer->viewport.height - 480) / 2 + y;
+  }
   void ConfirmActiveDialog();
   void SaveVisibleWindowIds();
   void UpdateNavigationList();

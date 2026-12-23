@@ -716,16 +716,6 @@ __forceinline void UIMessageBox::FormatCountdown() {
   this->messageText = text;
 }
 
-// INLINED
-static int UIX(int x) {
-  return (g_renderer->viewport.width - 640) / 2 + x;
-}
-
-// INLINED
-static int UIY(int y) {
-  return (g_renderer->viewport.height - 480) / 2 + y;
-}
-
 // OFFSET: 0x008A7350
 // FUNCTION: fn_11713
 void UIMessageBox::Configure(
@@ -749,7 +739,7 @@ void UIMessageBox::Configure(
   this->SetSize(width, height);
   this->OnCreate(width, height);
   this->OnSize(width, height);
-  this->Move(UIX(185), UIY(180));
+  this->Move(UIWindowMgr::CenterOnViewportX(185), UIWindowMgr::CenterOnViewportY(180));
   int inset = 0;
 
   if (icon) {
@@ -4140,7 +4130,7 @@ void UIMessageBoxAutoreturn::Configure(const char* text, int timeout) {
   this->SetSize(280, 120);
   this->OnCreate(280, 120);
   this->OnSize(280, 120);
-  this->Move(UIX(185), UIY(180));
+  this->Move(UIWindowMgr::CenterOnViewportX(185), UIWindowMgr::CenterOnViewportY(180));
 
   this->viewer = new UITextViewer();
   this->viewer->Configure(10, 22, 260, 48, 0);

@@ -47,7 +47,7 @@ void UIWordDisplayWnd::OnProcess() {
   this->screenX = screenX;
   const float scale = actor->render.distanceScale;
   const int y = static_cast<int>(screenY - static_cast<float>(g_renderer->viewport.height * 100 / 480) * scale);
-  const int x = static_cast<int>(screenX - static_cast<float>(g_renderer->viewport.width * 5 / 640) * scale);
+  const int x = static_cast<int>(screenX - static_cast<float>(UIWindowMgr::ScaleToViewportWidth(5)) * scale);
   this->Move(x, y);
 }
 

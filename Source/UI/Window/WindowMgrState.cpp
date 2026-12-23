@@ -662,24 +662,6 @@ void UIWindowMgr::LoadUIRectInfo() {
   }
 }
 
-// OFFSET: 0x00AAADF0
-// FUNCTION: fn_17272
-int UIWindowMgr::ScaleToViewportWidth(int value) {
-  return g_renderer->viewport.width * value / 640;
-}
-
-// OFFSET: 0x00AAAE20
-// FUNCTION: fn_17273
-int UIWindowMgr::CenterOnViewportX(int x) {
-  return (g_renderer->viewport.width - 640) / 2 + x;
-}
-
-// OFFSET: 0x00AAAE40
-// FUNCTION: fn_17274
-int UIWindowMgr::CenterOnViewportY(int y) {
-  return (g_renderer->viewport.height - 480) / 2 + y;
-}
-
 // OFFSET: 0x00AAAE60
 // FUNCTION: fn_17275
 void UIWindowMgr::ConfirmActiveDialog() {
@@ -1316,7 +1298,7 @@ int UIWindowMgr::RunEmailAddress() {
 
   UIWindow* window = new UIEmailAddressWnd();
   window->SetSize(280, 48);
-  window->Move((g_renderer->viewport.width - 640) / 2 + 185, (g_renderer->viewport.height - 480) / 2 + 180);
+  window->Move(UIWindowMgr::CenterOnViewportX(185), UIWindowMgr::CenterOnViewportY(180));
   PushRendered(this, window);
 
   if (this->inputWindow) {
