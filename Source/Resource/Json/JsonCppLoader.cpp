@@ -391,15 +391,13 @@ bool JsonCppLoader::GetMapStringIntVectorValue(const jsoncons::json& node, const
 // OFFSET: 0x00509D40
 // FUNCTION: fn_00892
 __declspec(noinline) bool JsonCppLoader::GetIntVectorValue(const jsoncons::json& node, const std::string& key, std::vector<int>* out) {
-  const jsoncons::json value = this->GetValue(key, node, jsoncons::json_type::array_value);
+  jsoncons::json value = this->GetValue(key, node, jsoncons::json_type::array_value);
   if (value.is_null() == true) {
     this->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", key.c_str());
     return false;
   }
 
-  auto range = value.array_range();
-  for (auto it = range.begin(); it != range.end(); ++it) {
-    const jsoncons::json& item = *it;
+  for (const jsoncons::json& item : value.array_range()) {
     if (this->GetValueType(item) != jsoncons::json_type::int64_value) {
       this->Fail("잘못된 데이터가 입력되었습니다. intValue 가 입력되어야 합니다. (keyName : %s)", key.c_str());
       return false;
