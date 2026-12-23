@@ -1786,9 +1786,7 @@ void CCreateLineInfo::ArrangeLines() {
 // FUNCTION: fn_52141
 void CCreateLineInfo::AlignCenter(std::vector<UIWindow*>& line, int lineHeight, int y) {
   int totalWidth = 0;
-  for (auto it = line.begin(); it != line.end(); ++it) {
-    totalWidth += (*it)->geometry.width;
-  }
+  std::for_each(line.begin(), line.end(), [&totalWidth](const UIWindow* window) { totalWidth += window->geometry.width; });
   int x = static_cast<unsigned>(this->m_width - totalWidth) / 2;
   for (auto it = line.begin(); it != line.end(); ++it) {
     UIWindow* window = *it;
