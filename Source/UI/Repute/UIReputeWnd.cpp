@@ -10,6 +10,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Lists/UIComboBoxEx.h"
@@ -71,9 +72,9 @@ void UIReputeWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_searchEdit);
 
   UIBitmapButton* search = new UIBitmapButton();
-  search->SetBitmap("유저인터페이스\\Reputation\\btn_search.bmp", 0, 0);
-  search->SetBitmap("유저인터페이스\\Reputation\\btn_search_over.bmp", 1, 0);
-  search->SetBitmap("유저인터페이스\\Reputation\\btn_search_press.bmp", 2, 0);
+  search->SetBitmap("유저인터페이스\\Reputation\\btn_search.bmp", BUTTON_STATE_NORMAL, 0);
+  search->SetBitmap("유저인터페이스\\Reputation\\btn_search_over.bmp", BUTTON_STATE_HOVER, 0);
+  search->SetBitmap("유저인터페이스\\Reputation\\btn_search_press.bmp", BUTTON_STATE_PRESSED, 0);
   search->SetSize(search->BitmapWidth(), search->BitmapHeight());
   search->SetLabel(LookupMessage(MSI_SEARCH));
   search->Move(336, 25);
@@ -82,9 +83,9 @@ void UIReputeWnd::OnCreate(int width, int height) {
   this->m_message0 = ID_SEARCH;
 
   this->m_prevButton = new UIBitmapButton();
-  this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", 0, 0);
-  this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", 1, 0);
-  this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", 2, 0);
+  this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_prevButton->SetBitmap("유저인터페이스\\Reputation\\arrow_prev.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_prevButton->SetSize(this->m_prevButton->BitmapWidth(), this->m_prevButton->BitmapHeight());
   this->m_prevButton->Move(567, 402);
   this->m_prevButton->Enable(0);
@@ -93,9 +94,9 @@ void UIReputeWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_prevButton);
 
   this->m_nextButton = new UIBitmapButton();
-  this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", 0, 0);
-  this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", 1, 0);
-  this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", 2, 0);
+  this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_nextButton->SetBitmap("유저인터페이스\\Reputation\\arrow_next.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_nextButton->SetSize(this->m_nextButton->BitmapWidth(), this->m_nextButton->BitmapHeight());
   this->m_nextButton->Move(623, 402);
   this->m_nextButton->Enable(0);
