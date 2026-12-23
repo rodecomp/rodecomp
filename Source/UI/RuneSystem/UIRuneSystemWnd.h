@@ -60,6 +60,7 @@ extern const int g_runeSetSlotY[6];
 class UIRuneSetReWard : public UIBitmapButton {
 public:
   UIRuneSetReWard();
+  ~UIRuneSetReWard() override;
 
   void Paint() override;
   void OnMouseHover(int x, int y) override;
@@ -86,6 +87,7 @@ public:
 class UIEquipRuneSetWnd : public UIWindow {
 public:
   UIEquipRuneSetWnd();
+  ~UIEquipRuneSetWnd() override;
 
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
@@ -134,6 +136,7 @@ public:
 class UIRuneList : public UIRuneSetList {
 public:
   UIRuneList();
+  ~UIRuneList() override;
 
   void Paint() override;
   void OnMouseHover(int x, int y) override;
@@ -142,6 +145,7 @@ public:
 class UIDecomlist : public UIRuneSetList {
 public:
   UIDecomlist();
+  ~UIDecomlist() override;
 
   void Paint() override;
   void OnMouseHover(int x, int y) override;
@@ -204,6 +208,7 @@ public:
 class UIRuneSystem_DecomItemWnd : public UIRuneSystem_ActiveWnd {
 public:
   UIRuneSystem_DecomItemWnd();
+  ~UIRuneSystem_DecomItemWnd() override;
   void Paint() override;
 };
 
@@ -232,6 +237,7 @@ public:
 class UIRuneSet_Info : public UIWindow {
 public:
   UIRuneSet_Info();
+  ~UIRuneSet_Info() override;
 
   void OnCreate(int width, int height) override;
   void OnProcess() override;
