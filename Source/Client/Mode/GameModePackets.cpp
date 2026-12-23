@@ -16817,7 +16817,8 @@ void CGameMode::SpawnStandingActor(
 
   if (objectType != PC_TYPE) {
     const std::uint32_t emblemGuildId = (accessory2 << 16) | accessory3;
-    if (emblemGuildId > 0 && !actor->GetGdid()) {
+    const bool needsEmblem = emblemGuildId > 0 && !actor->GetGdid();
+    if (needsEmblem) {
       actor->SetGuildInfo(emblemGuildId, guildVersion);
     }
   }
