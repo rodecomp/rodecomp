@@ -97,12 +97,13 @@ void UIRoMapWnd::DrawDashedArrow(
   if (progress < g_projectionDepthNumerator) {
     const float width = static_cast<float>(thickness);
     const ScreenPoint tip = {side.x * 0.5f + next.x - direction.x * width, side.y * 0.5f + next.y - direction.y * width};
+    const float headX = normal.x * static_cast<float>(headSize);
     const ScreenPoint forward(direction.x * static_cast<float>(headSize), direction.y * static_cast<float>(headSize));
     const ScreenPoint reach = forward * 2.0f;
-    const ScreenPoint headSide(normal.x * static_cast<float>(headSize), normal.y * static_cast<float>(headSize));
-    const ScreenPoint p1 = {tip.x + headSide.x, tip.y + headSide.y};
+    const float headY = normal.y * static_cast<float>(headSize);
+    const ScreenPoint p1 = {tip.x + headX, tip.y + headY};
     const ScreenPoint p3 = {p1.x + reach.x, p1.y + reach.y};
-    const ScreenPoint p0 = {tip.x - headSide.x, tip.y - headSide.y};
+    const ScreenPoint p0 = {tip.x - headX, tip.y - headY};
     const ScreenPoint p2 = {p0.x + reach.x, p0.y + reach.y};
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
