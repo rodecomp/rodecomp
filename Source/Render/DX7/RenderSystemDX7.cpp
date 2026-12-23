@@ -9,6 +9,7 @@
 #include "Render/Device/RenderAdapter.h"
 
 #include <new>
+#include <memory>
 
 // GLOBAL: gl_24503
 DeviceOwnerDX7* g_deviceOwnerDX7;
@@ -185,4 +186,19 @@ bool CRenderSystemDX7::IsWindowed() {
 // FUNCTION: fn_02337
 HRESULT CRenderSystemDX7::Present(bool option) {
   return this->m_device->Present(option);
+}
+
+struct SharedPtrBaseLike {
+  void* ptr;
+  std::_Ref_count_base* rep;
+
+  void Release() noexcept;
+};
+
+// OFFSET: 0x0056B290
+// FUNCTION: fn_52643
+void SharedPtrBaseLike::Release() noexcept {
+  if (this->rep != nullptr) {
+    this->rep->_Decref();
+  }
 }
