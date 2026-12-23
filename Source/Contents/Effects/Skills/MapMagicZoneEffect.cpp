@@ -364,8 +364,7 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
 // FUNCTION: fn_46082
 void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
   if (particle) {
-    float& spinAngle = particle->angle;
-    spinAngle = static_cast<float>(static_cast<int>(particle->rowIndex + spinAngle + g_masterReachDistance));
+    particle->angle = static_cast<float>(static_cast<int>(particle->rowIndex + particle->angle + g_masterReachDistance));
 
     {
       matrix rotation;
