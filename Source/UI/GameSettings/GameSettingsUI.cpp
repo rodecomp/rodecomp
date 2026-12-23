@@ -2681,19 +2681,13 @@ void GameSettingsUI::CUIGroupSkin::OnSelect(CUIComboItem* item, const std::strin
 // OFFSET: 0x00A3F2A0
 // FUNCTION: fn_15941
 void GameSettingsUI::CUIOptionItem::RunFunction() {
-  if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-    Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-  }
-  Singleton<CGameSettingsMgr>::s_instance->RunFunction(this->m_optionId);
+  CGameSettingsMgr::GetInstance()->RunFunction(this->m_optionId);
 }
 
 // OFFSET: 0x00A3F720
 // FUNCTION: fn_15950
 void GameSettingsUI::CUIOptionItem::OnCheck(bool checked) {
-  if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-    Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-  }
-  CGameSettingsMgr* const settings = Singleton<CGameSettingsMgr>::s_instance;
+  CGameSettingsMgr* const settings = CGameSettingsMgr::GetInstance();
   settings->SetOption(this->m_optionId, IsServiceOption(this->m_optionId) ^ checked, false);
 }
 
@@ -2701,10 +2695,7 @@ void GameSettingsUI::CUIOptionItem::OnCheck(bool checked) {
 // FUNCTION: fn_15969
 void GameSettingsUI::CUIListPage::BindOption(CUIOptionItem* item, const TALKTYPE& id) {
   item->m_optionId = id;
-  if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-    Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-  }
-  const std::optional<GameSettingsOption*> found = Singleton<CGameSettingsMgr>::s_instance->FindOption(id);
+  const std::optional<GameSettingsOption*> found = CGameSettingsMgr::GetInstance()->FindOption(id);
   if (!found.has_value()) {
     return;
   }
@@ -2728,10 +2719,7 @@ void GameSettingsUI::CUIListPage::BindOption(CUIOptionItem* item, const TALKTYPE
 // OFFSET: 0x00A42290
 // FUNCTION: fn_16014
 void GameSettingsUI::CUIListPage::LoadOptions(int tab) {
-  if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-    Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-  }
-  const std::list<int> ids = Singleton<CGameSettingsMgr>::s_instance->GetOptionIds(tab);
+  const std::list<int> ids = CGameSettingsMgr::GetInstance()->GetOptionIds(tab);
   for (const int id : ids) {
     this->m_optionList->data.push_back(static_cast<TALKTYPE>(id));
   }
@@ -2772,10 +2760,7 @@ void GameSettingsUI::CUIListPage::RefreshHotkeyLabels() {
 
     const std::string text = this->GetHotkeyText(1, hotkey->second);
     if (text.empty()) {
-      if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-        Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-      }
-      const std::optional<GameSettingsOption*> option = Singleton<CGameSettingsMgr>::s_instance->FindOption(item->m_optionId);
+      const std::optional<GameSettingsOption*> option = CGameSettingsMgr::GetInstance()->FindOption(item->m_optionId);
       if (option.has_value()) {
         std::string& tooltip = item->m_label->tooltipText;
         tooltip = (*option)->tooltip;
@@ -2812,10 +2797,7 @@ void CUIGameSettingsUI::RefreshHotkeyLabels() {
 
       const std::string text = page->GetHotkeyText(1, hotkey->second);
       if (text.empty()) {
-        if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-          Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-        }
-        const std::optional<GameSettingsOption*> option = Singleton<CGameSettingsMgr>::s_instance->FindOption(item->m_optionId);
+        const std::optional<GameSettingsOption*> option = CGameSettingsMgr::GetInstance()->FindOption(item->m_optionId);
         if (option.has_value()) {
           std::string& tooltip = item->m_label->tooltipText;
           tooltip = (*option)->tooltip;
@@ -2837,10 +2819,7 @@ void CUIGameSettingsUI::ResetToDefaults() {
   for (UIWindow* child : this->m_currentPage->m_children) {
     static_cast<GameSettingsUI::CUIGroup*>(child)->Apply();
   }
-  if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-    Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-  }
-  Singleton<CGameSettingsMgr>::s_instance->ResetToDefaults();
+  CGameSettingsMgr::GetInstance()->ResetToDefaults();
   for (UIWindow* child : this->m_currentPage->m_children) {
     static_cast<GameSettingsUI::CUIGroup*>(child)->Refresh();
   }
