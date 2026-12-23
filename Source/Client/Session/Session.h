@@ -1213,6 +1213,7 @@ public:
   BOOL IsDefaultService() const;
   int SkillLevel(int id) const;
   CGameActor* FindGameActor(std::uint32_t aid) const;
+  int LevelTier(int level) const;
   int GetPetTargetAid() const;
   const char* GetJobName(unsigned job, int sex);
   void InitJobNameTable();
@@ -1405,6 +1406,7 @@ public:
   bool IsThirdJobOrHigher(int job);
   std::string GetSexName(int sex);
   std::string GetHeadActName(int job, int sex, int* head);
+  int BaseJobIndex(int category, int job) const;
   std::string GetPlayerHeadActName();
   std::string GetHeadPalName(int head, int job, int sex, int palette);
   std::string GetPlayerHeadPalName();

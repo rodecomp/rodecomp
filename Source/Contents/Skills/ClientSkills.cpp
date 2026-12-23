@@ -821,6 +821,21 @@ int CSession::GetDefaultOptionValue(const char* name, int fallback) const {
   return value == -1 ? fallback : value;
 }
 
+// OFFSET: 0x00E09470
+// FUNCTION: fn_52442
+int CSession::LevelTier(int level) const {
+  if (level > 40) {
+    return 4;
+  }
+  if (level > 20) {
+    return 3;
+  }
+  if (level > 10) {
+    return 2;
+  }
+  return level == 10 ? 2 : 1;
+}
+
 // OFFSET: 0x00E094B0
 // FUNCTION: fn_23777
 int CSession::FindActorSkillAnimationValue(int key) const {

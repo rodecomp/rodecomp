@@ -259,6 +259,54 @@ std::string CSession::GetPlayerHeadActName() {
   return mgr->GetHeadName(0, this->GetDisplayJob(), this->GetCurrentSex(), &this->m_head);
 }
 
+// OFFSET: 0x00DDCE40
+// FUNCTION: fn_52441
+int CSession::BaseJobIndex(int category, int job) const {
+  if (category == 0) {
+    switch (job) {
+    case JT_NOVICE:
+      return 0;
+    case JT_SWORDMAN:
+      return 1;
+    case JT_MAGICIAN:
+      return 2;
+    case JT_ARCHER:
+      return 3;
+    case JT_ACOLYTE:
+      return 4;
+    case JT_MERCHANT:
+      return 5;
+    case JT_THIEF:
+      return 6;
+    case JT_SUPERNOVICE:
+      return 0;
+    case JT_NOVICE_H:
+      return 0;
+    default:
+      return 0;
+    }
+  } else {
+    switch (category) {
+    case 1:
+      return 0;
+    case 2:
+      return 1;
+    case 3:
+      return 2;
+    case 4:
+      return 3;
+    case 5:
+      return 4;
+    case 6:
+      return 5;
+    case 7:
+      return 6;
+    default:
+      return 0;
+    }
+  }
+}
+
 // OFFSET: 0x00DDCEF0
 // FUNCTION: fn_23375
 std::string CSession::GetHeadPalName(int head, int job, int sex, int palette) {
