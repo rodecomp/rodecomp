@@ -79,10 +79,7 @@ namespace {
 // OFFSET: 0x00BB8C50
 // FUNCTION: fn_19785
 bool CEffectPrim::MoveEffectPrimitive() {
-  this->state.orgPos = {
-    this->state.master->placement.position.x + this->state.deltaPos2.x, this->state.master->placement.position.y + this->state.deltaPos2.y,
-    this->state.master->placement.position.z + this->state.deltaPos2.z
-  };
+  this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
   if (this->state.changePoint == this->state.stateCnt) {
     this->state.changePointReached = 1;
@@ -123,6 +120,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
       this->state.speed3d.z = this->state.changeSpeed3d.z;
     }
 
+    this->state.changeAccel3d = {0.0001f, 0.0001f, 0.0001f};
     this->state.changeWidthSpeed = 0.0001f;
     this->state.changeHeightSpeed = 0.0001f;
     this->state.changeSpeed = 0.0001f;
@@ -133,8 +131,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->state.changeAccel3d = {0.0001f, 0.0001f, 0.0001f};
   }
 
-  const vector3d& accel3d = this->state.deltaPosAccel;
-  this->state.speed3d += accel3d;
+  this->state.speed3d += this->state.deltaPosAccel;
   this->state.widthSpeed += this->state.widthAccel;
   this->state.heightSpeed += this->state.heightAccel;
   this->state.longSpeed += this->state.longAccel;
@@ -172,29 +169,28 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->state.heightSpeed = 0;
   }
 
-  struct matrix& matrix = this->state.rotTransform;
   float yaw;
 
   if ((this->state.pattern & 0x200u) != 0) {
-    matrix.MakeZRotation(g_modeMgr.GetGameMode()->camera->camera.pitch);
+    this->state.rotTransform.MakeZRotation(g_modeMgr.GetGameMode()->camera->camera.pitch);
     yaw = this->render.angle;
   } else {
     if ((this->state.pattern & 0x40u) != 0) {
       CGameMode* const mode = g_modeMgr.GetGameMode();
       this->state.longitude = mode->camera->camera.yaw + g_cameraYawOffset;
       this->state.roll = mode->camera->camera.pitch;
-      matrix.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));
-      matrix.AppendZRotation(GetRadian(static_cast<int>(this->state.roll)));
+      this->state.rotTransform.MakeXRotation(GetRadian(static_cast<int>(this->state.latitude)));
+      this->state.rotTransform.AppendZRotation(GetRadian(static_cast<int>(this->state.roll)));
     } else {
-      matrix.MakeZRotation(GetRadian(static_cast<int>(this->state.roll)));
-      matrix.AppendXRotation(GetRadian(static_cast<int>(this->state.latitude)));
+      this->state.rotTransform.MakeZRotation(GetRadian(static_cast<int>(this->state.roll)));
+      this->state.rotTransform.AppendXRotation(GetRadian(static_cast<int>(this->state.latitude)));
     }
 
     yaw = this->state.longitude;
   }
 
   const float radian = GetRadian(static_cast<int>(yaw));
-  matrix.AppendYRotation(radian);
+  this->state.rotTransform.AppendYRotation(radian);
 
   if ((this->state.pattern & 2u) != 0) {
     this->state.v1 = this->state.chCnt / 10.0f;
@@ -216,9 +212,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->state.master->flag = 1;
   }
 
-  const int frame = this->state.stateCnt;
-
-  if ((this->state.pattern & 0x20u) != 0 && frame % static_cast<int>(this->state.type) == 0) {
+  if ((this->state.pattern & 0x20u) != 0 && this->state.stateCnt % static_cast<int>(this->state.type) == 0) {
     this->state.heightSpeed *= -1.0f;
   }
 
