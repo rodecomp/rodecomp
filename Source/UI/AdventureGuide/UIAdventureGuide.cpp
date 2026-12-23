@@ -153,17 +153,13 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->background = new CUIStaticImage();
   this->background->SetSize(750, 468);
   this->background->Move(0, 0);
-  {
-    this->background->SetImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\bg_guide.bmp", 0xB3CF9BEB7963DB89ULL)));
-  }
+  this->background->SetImage(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\bg_guide.bmp", 0xB3CF9BEB7963DB89ULL).Text());
   this->AddChild(this->background);
 
   this->titleBar = new CUITitleBar();
   this->titleBar->SetSize(750, 17);
   this->titleBar->Move(0, 0);
-  {
-    this->titleBar->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x1FDB81175D1557E3ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0xE3FB23537D2785BFULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0xB7A76BF9CD41F99FULL, char)));
-  }
+  this->titleBar->SetImages(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x1FDB81175D1557E3ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0xE3FB23537D2785BFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0xB7A76BF9CD41F99FULL).Text());
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
@@ -172,9 +168,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   title->SetText("");
   title->SetFitText(0);
   title->SetAlign(0, 6);
-  {
-    title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x732B390D63FD47D7ULL)));
-  }
+  title->SetFont(OBFUSCATE_KEY("Gulim", 0x732B390D63FD47D7ULL).Text());
   title->SetFontHeight(12);
   title->SetBold(0);
   title->SetColor(0);
@@ -192,9 +186,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   menuButton->SetOnClick([this]() { this->OnButtonClick(); });
   menuButton->disabled = 0;
   menuButton->Invalidate();
-  {
-    menuButton->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x097389157345A787ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x5F93A1C3A7AD7537ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x610F7DD1EFC1C91BULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xC5995F4B9FE96B89ULL, char)));
-  }
+  menuButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x097389157345A787ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x5F93A1C3A7AD7537ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x610F7DD1EFC1C91BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xC5995F4B9FE96B89ULL).Text());
   this->titleBar->AddChild(menuButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
@@ -203,9 +195,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   closeButton->SetOnClick([this]() { this->OnClose(); });
   closeButton->disabled = 0;
   closeButton->Invalidate();
-  {
-    closeButton->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x6BF729E30729CF29ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x3D371F5B0F7F9327ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x1F1D51274373C1FDULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x5DAD2D25D9259B93ULL, char)));
-  }
+  closeButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x6BF729E30729CF29ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x3D371F5B0F7F9327ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x1F1D51274373C1FDULL).Text(), OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x5DAD2D25D9259B93ULL).Text());
   this->titleBar->SetSecondButton(closeButton);
 
   this->characterInfo = new AdventureGuide::CUICharacterInfo();
@@ -219,9 +209,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
   this->titleText->SetAlign(6, 6);
-  {
-    this->titleText->SetFont(std::string(OBFUSCATE_ARRAY_TEXT("Gulim", 0x9D8F2D37BFFD61B7ULL, char)));
-  }
+  this->titleText->SetFont(OBFUSCATE_KEY("Gulim", 0x9D8F2D37BFFD61B7ULL).Text());
   this->titleText->SetFontHeight(14);
   this->titleText->SetBold(1);
   this->titleText->SetColor(0x89261B);
@@ -256,7 +244,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->tabs->SetOnSelect([this](AdventureGuide::CUITab* tab) { this->OnSelectTab(tab); });
   {
     CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetImages(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x79DF094DD9616575ULL, char), OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_press.bmp", 0x11CB35636377DD07ULL, char), OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_over.bmp", 0x4755C1355575FD37ULL, char), OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x9BE3EF737387AD79ULL, char));
+    tabs->SetImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x79DF094DD9616575ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_press.bmp", 0x11CB35636377DD07ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_over.bmp", 0x4755C1355575FD37ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x9BE3EF737387AD79ULL).Text());
   }
 
   {
@@ -274,15 +262,15 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->tabs->scrollBar->step = 20;
   {
     CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetScrollBarButtonImages(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xB96B77B7255F8569ULL, char), OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x875FCDF1E7A1795FULL, char));
+    tabs->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xB96B77B7255F8569ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x875FCDF1E7A1795FULL).Text());
   }
   {
     CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetScrollBarBackground(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x072D2D872D259D5BULL, char));
+    tabs->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x072D2D872D259D5BULL).Text());
   }
   {
     CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetScrollBarThumbImages(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xF535E561137F138DULL, char), OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xD3E5516F89F161D1ULL, char), OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x5FFD7FABB5D1EF57ULL, char));
+    tabs->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xF535E561137F138DULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xD3E5516F89F161D1ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x5FFD7FABB5D1EF57ULL).Text());
   }
   this->AddChild(this->tabs);
 }
@@ -1155,10 +1143,7 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
   this->nameText->SetAlign(0, 0);
-  {
-    CUIStaticText* name = this->nameText;
-    name->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x192D654D29337BE5ULL)));
-  }
+  this->nameText->SetFont(OBFUSCATE_KEY("Gulim", 0x192D654D29337BE5ULL).Text());
   this->nameText->SetFontHeight(12);
   this->nameText->SetBold(1);
   this->nameText->SetColor(0xCE6B52);
@@ -1170,10 +1155,7 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->descriptionViewer->SetSize(173, 97);
   this->descriptionViewer->Move(165, 26);
   this->descriptionViewer->SetTextOffset(0, 6);
-  {
-    CUITextViewer* description = this->descriptionViewer;
-    description->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB3E307A5F753D5E3ULL)));
-  }
+  this->descriptionViewer->SetFont(OBFUSCATE_KEY("Gulim", 0xB3E307A5F753D5E3ULL).Text());
   this->descriptionViewer->SetFontHeight(12);
   this->descriptionViewer->SetBold(0);
   this->descriptionViewer->SetTextColor(0);
@@ -1183,28 +1165,16 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->descriptionViewer->SetPadding(0, 0, 0, 0);
   this->descriptionViewer->SetScrollBarSize(8, 97);
   this->descriptionViewer->SetScrollStep(20);
-  {
-    CUITextViewer* description = this->descriptionViewer;
-    description->SetScrollBarButtonImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xDB27CB557D038759ULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x3FA3AFA7035DE3FFULL));
-  }
-  {
-    CUITextViewer* description = this->descriptionViewer;
-    description->SetScrollBarBackground(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x87E3D1C50D572DEFULL));
-  }
-  {
-    CUITextViewer* description = this->descriptionViewer;
-    description->SetScrollBarThumbImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x51BB39B763BBBD8DULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xADC51BF9C98B413DULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xDF8117FF49CFF551ULL));
-  }
+  this->descriptionViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xDB27CB557D038759ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x3FA3AFA7035DE3FFULL).Text());
+  this->descriptionViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x87E3D1C50D572DEFULL).Text());
+  this->descriptionViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x51BB39B763BBBD8DULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xADC51BF9C98B413DULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xDF8117FF49CFF551ULL).Text());
   this->AddChild(this->descriptionViewer);
 
   this->optionsViewer = new CUITextViewer();
   this->optionsViewer->SetSize(115, 90);
   this->optionsViewer->Move(338, 26);
   this->optionsViewer->SetTextOffset(0, 8);
-  {
-    CUITextViewer* options = this->optionsViewer;
-    options->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x114901C7E37F6D49ULL)));
-  }
+  this->optionsViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x114901C7E37F6D49ULL).Text());
   this->optionsViewer->SetFontHeight(12);
   this->optionsViewer->SetBold(0);
   this->optionsViewer->SetTextColor(0);
@@ -1214,28 +1184,16 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->optionsViewer->SetPadding(0, 0, 0, 0);
   this->optionsViewer->SetScrollBarSize(8, 90);
   this->optionsViewer->SetScrollStep(20);
-  {
-    CUITextViewer* options = this->optionsViewer;
-    options->SetScrollBarButtonImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x7D5D0F110B6B8371ULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xF715514F5961B75BULL));
-  }
-  {
-    CUITextViewer* options = this->optionsViewer;
-    options->SetScrollBarBackground(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x4191BB5531FD3999ULL));
-  }
-  {
-    CUITextViewer* options = this->optionsViewer;
-    options->SetScrollBarThumbImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xB19D1FA9116F39D3ULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x9569C9C7E70909AFULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xD7A749EB27D5BF6DULL));
-  }
+  this->optionsViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x7D5D0F110B6B8371ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xF715514F5961B75BULL).Text());
+  this->optionsViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x4191BB5531FD3999ULL).Text());
+  this->optionsViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xB19D1FA9116F39D3ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x9569C9C7E70909AFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xD7A749EB27D5BF6DULL).Text());
   this->AddChild(this->optionsViewer);
 
   this->sourcesViewer = new CUITextViewer();
   this->sourcesViewer->SetSize(108, 118);
   this->sourcesViewer->Move(480, 5);
   this->sourcesViewer->SetTextOffset(0, 6);
-  {
-    CUITextViewer* sources = this->sourcesViewer;
-    sources->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB195637DAFCB0D59ULL)));
-  }
+  this->sourcesViewer->SetFont(OBFUSCATE_KEY("Gulim", 0xB195637DAFCB0D59ULL).Text());
   this->sourcesViewer->SetFontHeight(12);
   this->sourcesViewer->SetBold(0);
   this->sourcesViewer->SetTextColor(0);
@@ -1245,18 +1203,9 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->sourcesViewer->SetPadding(0, 0, 0, 0);
   this->sourcesViewer->SetScrollBarSize(8, 118);
   this->sourcesViewer->SetScrollStep(20);
-  {
-    CUITextViewer* sources = this->sourcesViewer;
-    sources->SetScrollBarButtonImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xADADEB4DF7813B55ULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xD9452D81E5CD99C1ULL));
-  }
-  {
-    CUITextViewer* sources = this->sourcesViewer;
-    sources->SetScrollBarBackground(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xFD69A9B3F311818DULL));
-  }
-  {
-    CUITextViewer* sources = this->sourcesViewer;
-    sources->SetScrollBarThumbImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x7F2DFFC1ABE91F2BULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xD98F5345098D630DULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x9B0F234DEFDF7593ULL));
-  }
+  this->sourcesViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xADADEB4DF7813B55ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xD9452D81E5CD99C1ULL).Text());
+  this->sourcesViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xFD69A9B3F311818DULL).Text());
+  this->sourcesViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x7F2DFFC1ABE91F2BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xD98F5345098D630DULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x9B0F234DEFDF7593ULL).Text());
   this->AddChild(this->sourcesViewer);
 }
 
@@ -1271,10 +1220,7 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
   this->nameText->SetAlign(0, 0);
-  {
-    CUIStaticText* name = this->nameText;
-    name->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xEF6D1D893F2B2DC5ULL)));
-  }
+  this->nameText->SetFont(OBFUSCATE_KEY("Gulim", 0xEF6D1D893F2B2DC5ULL).Text());
   this->nameText->SetFontHeight(12);
   this->nameText->SetBold(0);
   this->nameText->SetColor(0xCE6B52);
@@ -1286,10 +1232,7 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->detailsViewer->SetSize(288, 84);
   this->detailsViewer->Move(165, 39);
   this->detailsViewer->SetTextOffset(0, 6);
-  {
-    CUITextViewer* details = this->detailsViewer;
-    details->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x39A39F87DD5F535BULL)));
-  }
+  this->detailsViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x39A39F87DD5F535BULL).Text());
   this->detailsViewer->SetFontHeight(12);
   this->detailsViewer->SetBold(0);
   this->detailsViewer->SetTextColor(0);
@@ -1299,28 +1242,16 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->detailsViewer->SetPadding(0, 0, 0, 0);
   this->detailsViewer->SetScrollBarSize(8, 84);
   this->detailsViewer->SetScrollStep(20);
-  {
-    CUITextViewer* details = this->detailsViewer;
-    details->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x6FE153231D879777ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x33133B977BCD03CDULL)));
-  }
-  {
-    CUITextViewer* details = this->detailsViewer;
-    details->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x2FEB8739E5975BD1ULL)));
-  }
-  {
-    CUITextViewer* details = this->detailsViewer;
-    details->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x6BA1C1132F033B75ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xA12DAB392545D72FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x8783C33941E15117ULL)));
-  }
+  this->detailsViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x6FE153231D879777ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x33133B977BCD03CDULL).Text());
+  this->detailsViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x2FEB8739E5975BD1ULL).Text());
+  this->detailsViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x6BA1C1132F033B75ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xA12DAB392545D72FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x8783C33941E15117ULL).Text());
   this->AddChild(this->detailsViewer);
 
   this->valuesViewer = new CUITextViewer();
   this->valuesViewer->SetSize(108, 118);
   this->valuesViewer->Move(480, 5);
   this->valuesViewer->SetTextOffset(0, 6);
-  {
-    CUITextViewer* values = this->valuesViewer;
-    values->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x271B45771F83DD9FULL)));
-  }
+  this->valuesViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x271B45771F83DD9FULL).Text());
   this->valuesViewer->SetFontHeight(12);
   this->valuesViewer->SetBold(0);
   this->valuesViewer->SetTextColor(0);
@@ -1330,18 +1261,9 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->valuesViewer->SetPadding(0, 0, 0, 0);
   this->valuesViewer->SetScrollBarSize(8, 118);
   this->valuesViewer->SetScrollStep(20);
-  {
-    CUITextViewer* values = this->valuesViewer;
-    values->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xC70319B5EB61598FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x0B8745519B1F95D7ULL)));
-  }
-  {
-    CUITextViewer* values = this->valuesViewer;
-    values->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xA597A7E7492B39D5ULL)));
-  }
-  {
-    CUITextViewer* values = this->valuesViewer;
-    values->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xFFABE3D5D1BBEF73ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x0399459DAF454F0FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xD5A78DB38D8DAFABULL)));
-  }
+  this->valuesViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xC70319B5EB61598FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x0B8745519B1F95D7ULL).Text());
+  this->valuesViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xA597A7E7492B39D5ULL).Text());
+  this->valuesViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xFFABE3D5D1BBEF73ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x0399459DAF454F0FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xD5A78DB38D8DAFABULL).Text());
   this->AddChild(this->valuesViewer);
 }
 
@@ -1351,20 +1273,14 @@ void CUIQuestInfo::OnCreate(int width, int height) {
   this->stampImage = new CUIStaticImage();
   this->stampImage->SetSize(85, 70);
   this->stampImage->Move(250, 10);
-  {
-    CUIStaticImage* stamp = this->stampImage;
-    stamp->SetImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\stamp_completed.bmp", 0xF14F79170939C7F1ULL)));
-  }
+  this->stampImage->SetImage(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\stamp_completed.bmp", 0xF14F79170939C7F1ULL).Text());
   this->AddChild(this->stampImage);
 
   this->titleViewer = new CUITextViewer();
   this->titleViewer->SetSize(360, 57);
   this->titleViewer->Move(25, 13);
   this->titleViewer->SetTextOffset(0, 0);
-  {
-    CUITextViewer* title = this->titleViewer;
-    title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x35E5656B5DEDCD75ULL)));
-  }
+  this->titleViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x35E5656B5DEDCD75ULL).Text());
   this->titleViewer->SetFontHeight(12);
   this->titleViewer->SetBold(1);
   this->titleViewer->SetTextColor(0);
@@ -1374,28 +1290,16 @@ void CUIQuestInfo::OnCreate(int width, int height) {
   this->titleViewer->SetPadding(15, 5, 5, 5);
   this->titleViewer->SetScrollBarSize(8, 87);
   this->titleViewer->SetScrollStep(20);
-  {
-    CUITextViewer* title = this->titleViewer;
-    title->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x4941FD9F21BBB9FDULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xE7978FB5A94DD7FDULL)));
-  }
-  {
-    CUITextViewer* title = this->titleViewer;
-    title->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xB7FD8F670FC7B96BULL)));
-  }
-  {
-    CUITextViewer* title = this->titleViewer;
-    title->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x39FF7FB50DEB998FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x2FE993D1DDE1F197ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xAD075B8DB599F1CDULL)));
-  }
+  this->titleViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x4941FD9F21BBB9FDULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xE7978FB5A94DD7FDULL).Text());
+  this->titleViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xB7FD8F670FC7B96BULL).Text());
+  this->titleViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x39FF7FB50DEB998FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x2FE993D1DDE1F197ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xAD075B8DB599F1CDULL).Text());
   this->AddChild(this->titleViewer);
 
   this->linesViewer = new CUITextViewer();
   this->linesViewer->SetSize(200, 87);
   this->linesViewer->Move(400, 5);
   this->linesViewer->SetTextOffset(0, 6);
-  {
-    CUITextViewer* lines = this->linesViewer;
-    lines->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x2F8B0F37118D157FULL)));
-  }
+  this->linesViewer->SetFont(OBFUSCATE_KEY("Gulim", 0x2F8B0F37118D157FULL).Text());
   this->linesViewer->SetFontHeight(12);
   this->linesViewer->SetBold(1);
   this->linesViewer->SetTextColor(0);
@@ -1405,28 +1309,16 @@ void CUIQuestInfo::OnCreate(int width, int height) {
   this->linesViewer->SetPadding(15, 5, 5, 5);
   this->linesViewer->SetScrollBarSize(8, 87);
   this->linesViewer->SetScrollStep(20);
-  {
-    CUITextViewer* lines = this->linesViewer;
-    lines->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x0F15B16B5BAFD57FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x7DE349D717D7F123ULL)));
-  }
-  {
-    CUITextViewer* lines = this->linesViewer;
-    lines->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x7321C3814F8799E1ULL)));
-  }
-  {
-    CUITextViewer* lines = this->linesViewer;
-    lines->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x7941D76335CFA14FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xCB1D253B7FE1F563ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x7115D9F973F913C9ULL)));
-  }
+  this->linesViewer->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x0F15B16B5BAFD57FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x7DE349D717D7F123ULL).Text());
+  this->linesViewer->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x7321C3814F8799E1ULL).Text());
+  this->linesViewer->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x7941D76335CFA14FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xCB1D253B7FE1F563ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x7115D9F973F913C9ULL).Text());
   this->AddChild(this->linesViewer);
 
   this->statusViewer = new CUITextViewer();
   this->statusViewer->SetSize(360, 13);
   this->statusViewer->Move(25, 73);
   this->statusViewer->SetTextOffset(0, 0);
-  {
-    CUITextViewer* status = this->statusViewer;
-    status->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xE55723712993051DULL)));
-  }
+  this->statusViewer->SetFont(OBFUSCATE_KEY("Gulim", 0xE55723712993051DULL).Text());
   this->statusViewer->SetFontHeight(12);
   this->statusViewer->SetBold(0);
   this->statusViewer->SetTextColor(0);
@@ -2035,9 +1927,7 @@ void CUIMonster::OnCreate(int width, int height) {
   this->monsterList->Move(0, 0);
   this->monsterList->SetOnSelect([this](CUIMonsterInfo* item, const CMonsterData& data) { this->OnSelectMonster(item, data); });
   this->monsterList->SetBinder([this](CUIMonsterInfo* item, const CMonsterData& data) { this->BindMonster(item, data); });
-  {
-    this->monsterList->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\AdventureGuide\\list_3_normal.bmp", 0xE33F2FF779878559ULL, char)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_3_press.bmp", 0xF15F8785CDE369BFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_3_over.bmp", 0x792FFD1325418FB5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_3_normal.bmp", 0x49D33529F1556333ULL)));
-  }
+  this->monsterList->SetImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\list_3_normal.bmp", 0xE33F2FF779878559ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\list_3_press.bmp", 0xF15F8785CDE369BFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\list_3_over.bmp", 0x792FFD1325418FB5ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\list_3_normal.bmp", 0x49D33529F1556333ULL).Text());
   {
     CUIListBoxEx<CUIMonsterInfo, CMonsterData>* monsterList = this->monsterList;
     monsterList->itemX = 0;
@@ -2046,15 +1936,9 @@ void CUIMonster::OnCreate(int width, int height) {
   this->monsterList->scrollBar->SetSize(8, 355);
   this->monsterList->scrollBar->Move(619, 0);
   this->monsterList->scrollBar->step = 20;
-  {
-    this->monsterList->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x01CB4F1DF9D3F931ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xC5B1BBCD9BC9C997ULL)));
-  }
-  {
-    this->monsterList->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xC1BB8111EDD183E1ULL)));
-  }
-  {
-    this->monsterList->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x1767DDE18D779D8BULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x0B23D10F2F49D72BULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x136F2F9915D1DBCFULL)));
-  }
+  this->monsterList->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x01CB4F1DF9D3F931ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xC5B1BBCD9BC9C997ULL).Text());
+  this->monsterList->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xC1BB8111EDD183E1ULL).Text());
+  this->monsterList->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x1767DDE18D779D8BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x0B23D10F2F49D72BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x136F2F9915D1DBCFULL).Text());
   this->monsterList->AddNewItem();
   this->AddChild(this->monsterList);
 
@@ -2067,9 +1951,7 @@ void CUIMonster::OnCreate(int width, int height) {
     button->disabled = 0;
     button->Invalidate();
   }
-  {
-    this->navigationButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\btn_navi_normal.bmp", 0x6BDF334F2BFDAD51ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\btn_navi_press.bmp", 0x674D9F3975573D41ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\btn_navi_over.bmp", 0x79E915E9AF6F55DDULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\btn_navi_disbale.bmp", 0xB7AFBD2FD9FD7501ULL)));
-  }
+  this->navigationButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\btn_navi_normal.bmp", 0x6BDF334F2BFDAD51ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\btn_navi_press.bmp", 0x674D9F3975573D41ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\btn_navi_over.bmp", 0x79E915E9AF6F55DDULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\btn_navi_disbale.bmp", 0xB7AFBD2FD9FD7501ULL).Text());
   this->AddChild(this->navigationButton);
 }
 
