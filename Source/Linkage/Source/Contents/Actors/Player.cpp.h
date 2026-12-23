@@ -330,7 +330,14 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 
 template __declspec(noinline) vector3d* std::allocator<vector3d>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<vector3d>::_Change_array(vector3d* const, const std::size_t, const std::size_t);
-template __declspec(noinline) vector3d* std::vector<vector3d>::_Ufill(vector3d*, const std::size_t, std::_Value_init_tag);
+// INLINED
+template <>
+template <>
+constexpr void std::_Default_allocator_traits<std::allocator<vector3d>>::construct<vector3d>(std::allocator<vector3d>&, vector3d* const _Ptr) {
+  _Ptr->x = 0.0f;
+  _Ptr->y = 0.0f;
+  _Ptr->z = 0.0f;
+}
 
 
 template <>
@@ -394,4 +401,3 @@ inline std::_Tree<std::_Tmap_traits<int,std::pair<int,int>,std::less<int>,std::a
 #include "Utility/Math/Vector3d.h"
 #include <vector>
 
-extern template void std::vector<vector3d>::_Resize_reallocate<std::_Value_init_tag>(const std::size_t, const std::_Value_init_tag&);

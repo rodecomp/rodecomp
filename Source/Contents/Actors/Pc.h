@@ -387,17 +387,7 @@ public:
   /* 2550 */ granny_world_pose* worldPose;
   /* 2554 */ CTexture* shadowTexture;
   /* 2558 */ std::vector<vector3d> attachmentPositions;
-  union {
-    /* 2564 */ GrannyHairPivot hairPivot;
-    struct {
-      /* 2564 */ int attachLayer;
-      /* 2568 */ int padding_2568;
-      /* 256C */ matrix attachTransform;
-    };
-  };
-  /* 259C */ int unknown_259C;
-  /* 25A0 */ int unknown_25A0;
-  /* 25A4 */ int unknown_25A4;
+  /* 2564 */ GrannyHairPivot hairPivot;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
@@ -427,8 +417,7 @@ static_assert(offsetof(CGrannyPc, meshTextures) == 0x10A8);
 static_assert(offsetof(CGrannyPc, meshIndices) == 0x1558);
 static_assert(offsetof(CGrannyPc, meshTriangleCounts) == 0x1A08);
 static_assert(offsetof(CGrannyPc, meshTransforms) == 0x1EB8);
-static_assert(offsetof(CGrannyPc, attachLayer) == 0x2564);
-static_assert(offsetof(CGrannyPc, attachTransform) == 0x256C);
+static_assert(offsetof(CGrannyPc, hairPivot) == 0x2564);
 static_assert(sizeof(CBlurPC) == 0x510);
 static_assert(sizeof(CHalluPC) == 0x518);
 static_assert(sizeof(CHalluPC2) == 0x518);

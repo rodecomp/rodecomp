@@ -103,38 +103,37 @@ static std::uint32_t g_groundShadowPixels[35 * 35];
 // OFFSET: 0x00DA73C0
 // FUNCTION: fn_52318
 CGrannyPc::CGrannyPc() {
-  this->unknown_259C = 0;
-  this->unknown_25A0 = 0;
-  this->unknown_25A4 = 0;
+  int i;
+  int j;
   this->model = nullptr;
   this->instance = nullptr;
   this->snapFacing = 1;
   this->renderFrame = 0;
-  for (int mesh = 0; mesh < 30; ++mesh) {
-    this->vertices[mesh] = nullptr;
-    this->commands[mesh] = nullptr;
+  for (i = 0; i < 30; ++i) {
+    this->vertices[i] = nullptr;
+    this->commands[i] = nullptr;
   }
-  for (int layer = 0; layer < 10; ++layer) {
-    for (int mesh = 0; mesh < 30; ++mesh) {
-      this->meshTextures[layer][mesh] = nullptr;
-      this->meshIndices[layer][mesh] = nullptr;
-      this->meshTriangleCounts[layer][mesh] = 0;
+  for (i = 0; i < 10; ++i) {
+    for (j = 0; j < 30; ++j) {
+      this->meshTextures[i][j] = nullptr;
+      this->meshIndices[i][j] = nullptr;
+      this->meshTriangleCounts[i][j] = 0;
     }
   }
-  for (int layer = 0; layer < 10; ++layer) {
-    for (int mesh = 0; mesh < 30; ++mesh) {
-      this->layerCommands[layer][mesh] = nullptr;
-      this->layerVertices[layer][mesh] = nullptr;
+  for (i = 0; i < 10; ++i) {
+    for (j = 0; j < 30; ++j) {
+      this->layerCommands[i][j] = nullptr;
+      this->layerVertices[i][j] = nullptr;
     }
   }
-  for (int layer = 0; layer < 10; ++layer) {
-    this->layerModels[layer] = nullptr;
+  for (i = 0; i < 10; ++i) {
+    this->layerModels[i] = nullptr;
   }
   this->alpha = 255;
   this->motion = 0;
   this->unknown_1048 = 0;
   this->unknown_104C = 0;
-  for (int i = 0; i < 20; ++i) {
+  for (i = 0; i < 20; ++i) {
     this->controls[i] = nullptr;
   }
   this->ResetAppearance();
@@ -2617,9 +2616,9 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
     }
 
     const matrix* transform;
-    if (layer == this->attachLayer) {
+    if (layer == this->hairPivot.layer) {
       attached = true;
-      transform = &this->attachTransform;
+      transform = &this->hairPivot.transform;
     } else {
       transform = &this->meshTransforms[mesh];
     }
@@ -3407,7 +3406,7 @@ void CGrannyPc::SetSprActFull(int first, int second, int third, std::int64_t wea
 
   if (this->layerModels[1]) {
     this->model->FindHairPivot();
-    this->attachLayer = 1;
+    this->hairPivot.layer = 1;
   }
 }
 
@@ -4918,9 +4917,9 @@ void CGrannyPc::RenderModel(
     }
 
     const matrix* attachment;
-    if (layer == this->attachLayer) {
+    if (layer == this->hairPivot.layer) {
       attached = true;
-      attachment = &this->attachTransform;
+      attachment = &this->hairPivot.transform;
     } else {
       attachment = &transform;
     }

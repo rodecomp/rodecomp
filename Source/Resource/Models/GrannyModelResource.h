@@ -3,6 +3,7 @@
 
 #include "Resource/Models/ModelResource.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -230,10 +231,13 @@ public:
 };
 
 struct GrannyHairPivot {
-  /* 0000 */ int padding_0000;
+  /* 0000 */ int layer;
   /* 0004 */ int mesh;
   /* 0008 */ matrix transform;
+  /* 0038 */ ZeroVector3d position;
 };
+
+static_assert(sizeof(GrannyHairPivot) == 0x44);
 
 class C3dGrannyModelRes : public CRes {
 public:
