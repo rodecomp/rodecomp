@@ -3688,10 +3688,13 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 // OFFSET: 0x008DEC50
 // FUNCTION: fn_12171
 void UIEquipWnd::OnCreate(int width, int height) {
-  const int top = this->m_viewOther != 0 ? 0 : 20;
-  this->contentOffset = top;
-  if (height != top + this->geometry.height) {
-    this->Resize(this->geometry.width, top + this->geometry.height);
+  if (this->m_viewOther == 0) {
+    this->contentOffset = 20;
+  } else {
+    this->contentOffset = 0;
+  }
+  if (height != this->geometry.height + this->contentOffset) {
+    this->Resize(this->geometry.width, this->geometry.height + this->contentOffset);
   }
 
   if (this->m_viewOther == 0) {
@@ -3844,19 +3847,22 @@ void UIEquipWnd::OnCreate(int width, int height) {
 
     const char* labels[4] = {LookupMessage(MSI_DAMAGE_DIR_DEFAULT), LookupMessage(MSI_DAMAGE_DIR_RIGHT), LookupMessage(MSI_DAMAGE_DIR_CENTER), LookupMessage(MSI_DAMAGE_DIR_LEFT)};
     for (int index = 0; index < 4; ++index) {
-      UIWindow*& radio = this->damageSkinButtons[index + 2];
-      radio = new UIRadioBtn();
-      radio->SetSize(60, 12);
+      this->damageSkinButtons[index + 2] = new UIRadioBtn();
+      this->damageSkinButtons[index + 2]->SetSize(60, 12);
       if (index == 0) {
-        radio->Move(8, this->m_contentTop + 20);
+        this->damageSkinButtons[index + 2]->Move(8, this->m_contentTop + 20);
       } else {
-        radio->Move(index * 60 + 28, this->m_contentTop + 20);
+        this->damageSkinButtons[index + 2]->Move(index * 60 + 28, this->m_contentTop + 20);
       }
-      radio->SendMsg(this, UM_SETSTATE, index == this->damageSkinMode ? 1 : 0, 0, 0, 0);
-      static_cast<UIRadioBtn*>(radio)->SetText(labels[index]);
-      static_cast<UIRadioBtn*>(radio)->SetBitmaps("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp");
-      radio->Show(WINDOW_HIDDEN);
-      this->AddChild(radio);
+      if (index == this->damageSkinMode) {
+        this->damageSkinButtons[index + 2]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+      } else {
+        this->damageSkinButtons[index + 2]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+      }
+      static_cast<UIRadioBtn*>(this->damageSkinButtons[index + 2])->SetText(labels[index]);
+      static_cast<UIRadioBtn*>(this->damageSkinButtons[index + 2])->SetBitmaps("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp");
+      this->damageSkinButtons[index + 2]->Show(WINDOW_HIDDEN);
+      this->AddChild(this->damageSkinButtons[index + 2]);
     }
   }
 
