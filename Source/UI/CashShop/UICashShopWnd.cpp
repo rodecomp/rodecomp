@@ -30,6 +30,7 @@
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/UIScrollBarVariants.h"
 #include "UI/Buttons/UIStaticBitmap.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowManagerWindows.h"
@@ -241,10 +242,10 @@ void UICashShopWnd::OnCreate(int, int) {
     }
     if (tab != CASHSHOP_TAB_BARGAIN && tab != CASHSHOP_TAB_SEARCH) {
       button = new UIBmpRadioBtn();
-      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), 0);
-      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), 1);
-      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_on.bmp", tab).c_str(), 2);
-      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_disable.bmp", tab).c_str(), 3);
+      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), BUTTON_STATE_NORMAL);
+      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), BUTTON_STATE_HOVER);
+      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_on.bmp", tab).c_str(), BUTTON_STATE_PRESSED);
+      button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_disable.bmp", tab).c_str(), BUTTON_STATE_DISABLED);
       const auto place = [&tabX](UIWindow* window) { window->Move(tabX, 72); };
       place(button);
       button->m_tooltip = LookupMessage(tooltips[tab]);
@@ -257,45 +258,45 @@ void UICashShopWnd::OnCreate(int, int) {
   }
 
   UIBitmapButton* previous = new UIBitmapButton();
-  previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_off.bmp", 0, 0);
-  previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_off.bmp", 1, 0);
-  previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_on.bmp", 2, 0);
+  previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_off.bmp", BUTTON_STATE_NORMAL, 0);
+  previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_off.bmp", BUTTON_STATE_HOVER, 0);
+  previous->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL_on.bmp", BUTTON_STATE_PRESSED, 0);
   previous->SetSize(previous->BitmapWidth(), previous->BitmapHeight());
   previous->Move(236, 493);
   previous->SetId(ID_PREV_PAGE);
   this->AddChild(previous);
 
   UIBitmapButton* next = new UIBitmapButton();
-  next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_off.bmp", 0, 0);
-  next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_off.bmp", 1, 0);
-  next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_on.bmp", 2, 0);
+  next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_off.bmp", BUTTON_STATE_NORMAL, 0);
+  next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_off.bmp", BUTTON_STATE_HOVER, 0);
+  next->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR_on.bmp", BUTTON_STATE_PRESSED, 0);
   next->SetSize(next->BitmapWidth(), next->BitmapHeight());
   next->Move(290, 493);
   next->SetId(ID_NEXT_PAGE);
   this->AddChild(next);
 
   UIBitmapButton* first = new UIBitmapButton();
-  first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_off.bmp", 0, 0);
-  first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_off.bmp", 1, 0);
-  first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_on.bmp", 2, 0);
+  first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_off.bmp", BUTTON_STATE_NORMAL, 0);
+  first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_off.bmp", BUTTON_STATE_HOVER, 0);
+  first->SetBitmap("유저인터페이스\\cashshop\\bt_arrowL2_on.bmp", BUTTON_STATE_PRESSED, 0);
   first->SetSize(first->BitmapWidth(), first->BitmapHeight());
   first->Move(217, 493);
   first->SetId(ID_FIRST_PAGE);
   this->AddChild(first);
 
   UIBitmapButton* last = new UIBitmapButton();
-  last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_off.bmp", 0, 0);
-  last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_off.bmp", 1, 0);
-  last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_on.bmp", 2, 0);
+  last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_off.bmp", BUTTON_STATE_NORMAL, 0);
+  last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_off.bmp", BUTTON_STATE_HOVER, 0);
+  last->SetBitmap("유저인터페이스\\cashshop\\bt_arrowR2_on.bmp", BUTTON_STATE_PRESSED, 0);
   last->SetSize(last->BitmapWidth(), last->BitmapHeight());
   last->Move(304, 493);
   last->SetId(ID_LAST_PAGE);
   this->AddChild(last);
 
   UIBmpTextButton* charge = new UIBmpTextButton();
-  charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_normal.bmp", 0, 0);
-  charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_press.bmp", 1, 0);
-  charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_press.bmp", 2, 0);
+  charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_press.bmp", BUTTON_STATE_HOVER, 0);
+  charge->SetBitmap("유저인터페이스\\cashshop\\btn_charge_press.bmp", BUTTON_STATE_PRESSED, 0);
   charge->SetSize(charge->BitmapWidth(), charge->BitmapHeight());
   charge->SetText(LookupMessage(MSI_CASHSHOP_CASH_CHARGE));
   charge->Move(654, 46);
@@ -303,9 +304,9 @@ void UICashShopWnd::OnCreate(int, int) {
   this->AddChild(charge);
 
   this->m_refreshButton = new UIBmpTextButton();
-  this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_normal.bmp", 0, 0);
-  this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_press.bmp", 1, 0);
-  this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_press.bmp", 2, 0);
+  this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_press.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_refreshButton->SetBitmap("유저인터페이스\\cashshop\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_refreshButton->SetSize(this->m_refreshButton->BitmapWidth(), this->m_refreshButton->BitmapHeight());
   this->m_refreshButton->SetText(LookupMessage(MSI_CASHSHOP_REFRESH));
   this->m_refreshButton->Move(452, 516);
@@ -321,18 +322,18 @@ void UICashShopWnd::OnCreate(int, int) {
   this->AddChild(this->m_searchEdit);
 
   UIBitmapButton* search = new UIBitmapButton();
-  search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_normal.bmp", 0, 0);
-  search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_over.bmp", 1, 0);
-  search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_press.bmp", 2, 0);
+  search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_over.bmp", BUTTON_STATE_HOVER, 0);
+  search->SetBitmap("유저인터페이스\\cashshop\\btn_searchbar_press.bmp", BUTTON_STATE_PRESSED, 0);
   search->SetSize(search->BitmapWidth(), search->BitmapHeight());
   search->Move(392, 516);
   search->SetId(ID_SEARCH);
   this->AddChild(search);
 
   UIBmpTextButton* buy = new UIBmpTextButton();
-  buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_normal.bmp", 0, 0);
-  buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_press.bmp", 1, 0);
-  buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_press.bmp", 2, 0);
+  buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_press.bmp", BUTTON_STATE_HOVER, 0);
+  buy->SetBitmap("유저인터페이스\\cashshop\\btn_buy_press.bmp", BUTTON_STATE_PRESSED, 0);
   buy->SetSize(buy->BitmapWidth(), buy->BitmapHeight());
   buy->SetText(LookupMessage(MSI_CASHSHOP_ITEM_BUY));
   buy->Move(552, 508);
@@ -375,7 +376,7 @@ void UICashShopWnd::OnCreate(int, int) {
 // FUNCTION: fn_09536
 void UICashShopWnd_Cart::OnCreate(int, int) {
   this->m_scrollBar = new UIScrollBar_Custom();
-  this->m_scrollBar->Configure(this->geometry.width - 7, 0, this->geometry.height, 1, 7, 7);
+  this->m_scrollBar->Configure(this->geometry.width - 7, 0, this->geometry.height, SCROLLBAR_VERTICAL, 7, 7);
   this->m_scrollBar->SetArrowBitmaps("유저인터페이스\\cashshop\\shop_scroll_up.bmp", "유저인터페이스\\cashshop\\shop_scroll_down.bmp");
   this->m_scrollBar->SetThumbBitmaps(
     "유저인터페이스\\cashshop\\shop_bar_up.bmp", "유저인터페이스\\cashshop\\shop_bar_mid.bmp", "유저인터페이스\\cashshop\\shop_bar_down.bmp"
@@ -396,27 +397,27 @@ void UICashShopWnd_Cart::OnCreate(int, int) {
 // FUNCTION: fn_09537
 void UICashShopWnd_CartItem::OnCreate(int, int) {
   UIBitmapButton* close = new UIBitmapButton();
-  close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", 0, 0);
-  close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", 1, 0);
-  close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", 2, 0);
+  close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
+  close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", BUTTON_STATE_HOVER, 0);
+  close->SetBitmap("유저인터페이스\\cashshop\\btn_close.bmp", BUTTON_STATE_PRESSED, 0);
   close->SetSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(161, 2);
   close->SetId(ID_DELETE);
   this->AddChild(close);
 
   UIBitmapButton* plus = new UIBitmapButton();
-  plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_normal.bmp", 0, 0);
-  plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_over.bmp", 1, 0);
-  plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_press.bmp", 2, 0);
+  plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_over.bmp", BUTTON_STATE_HOVER, 0);
+  plus->SetBitmap("유저인터페이스\\cashshop\\btn_plus_press.bmp", BUTTON_STATE_PRESSED, 0);
   plus->SetSize(plus->BitmapWidth(), plus->BitmapHeight());
   plus->Move(82, 29);
   plus->SetId(ID_UP);
   this->AddChild(plus);
 
   UIBitmapButton* minus = new UIBitmapButton();
-  minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_normal.bmp", 0, 0);
-  minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_over.bmp", 1, 0);
-  minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_press.bmp", 2, 0);
+  minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_over.bmp", BUTTON_STATE_HOVER, 0);
+  minus->SetBitmap("유저인터페이스\\cashshop\\btn_minus_press.bmp", BUTTON_STATE_PRESSED, 0);
   minus->SetSize(minus->BitmapWidth(), minus->BitmapHeight());
   minus->Move(82, 38);
   minus->SetId(ID_DOWN);
@@ -427,10 +428,10 @@ void UICashShopWnd_CartItem::OnCreate(int, int) {
 // FUNCTION: fn_09538
 void UICashShopWnd_Item::OnCreate(int, int) {
   this->m_addButton = new UIBmpTextButton();
-  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_normal.bmp", 0, 0);
-  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_press.bmp", 1, 0);
-  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_press.bmp", 2, 0);
-  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_disable.bmp", 3, 0);
+  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_press.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_addButton->SetBitmap("유저인터페이스\\cashshop\\btn_add_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_addButton->SetSize(this->m_addButton->BitmapWidth(), this->m_addButton->BitmapHeight());
   this->m_addButton->SetText(LookupMessage(MSI_BUY));
   this->m_addButton->Move(83, 85);
@@ -759,9 +760,9 @@ void UICashShopWnd_Banner::CreateButtons() {
   int index = 0;
   for (std::vector<std::pair<std::string, std::string>>::iterator entry = this->m_entries.begin(); entry != this->m_entries.end(); ++entry) {
     UIBmpRadioBtn* button = new UIBmpRadioBtn();
-    button->SetBitmap("유저인터페이스\\cashshop\\btn_ad_off.bmp", 0);
-    button->SetBitmap("유저인터페이스\\cashshop\\btn_ad_off.bmp", 1);
-    button->SetBitmap("유저인터페이스\\cashshop\\btn_ad_on.bmp", 2);
+    button->SetBitmap("유저인터페이스\\cashshop\\btn_ad_off.bmp", BUTTON_STATE_NORMAL);
+    button->SetBitmap("유저인터페이스\\cashshop\\btn_ad_off.bmp", BUTTON_STATE_HOVER);
+    button->SetBitmap("유저인터페이스\\cashshop\\btn_ad_on.bmp", BUTTON_STATE_PRESSED);
     button->Move(this->geometry.width + (index - static_cast<int>(this->m_entries.size())) * 12 - 12, 41);
     button->SendMsg(this, UM_SETSTATE, index == this->m_index, 0, 0, 0);
     this->AddChild(button);
