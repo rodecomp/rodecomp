@@ -858,7 +858,7 @@ void CLoginMode::ReceiveCharacterNotSelected(const AcceptEnterNeoUnionPacket* pa
 
 // OFFSET: 0x00D8F8E0
 // FUNCTION: fn_22280
-__declspec(noinline) void CLoginMode::ReceiveCharacterList(const CharacterListPacket* packet) {
+void CLoginMode::ReceiveCharacterList(const CharacterListPacket* packet) {
   this->characterCount = (packet->length - offsetof(CharacterListPacket, characters)) / sizeof(CharacterInfo);
   g_session.characterSlotState = this->characterCount;
   memcpy_s(this->characters, sizeof(this->characters), packet->characters, this->characterCount * sizeof(CharacterInfo));
@@ -2047,7 +2047,7 @@ void CLoginMode::ConnectZoneServer(std::uint32_t gid, std::string mapName, std::
 
 // OFFSET: 0x00D90740
 // FUNCTION: fn_22285
-__declspec(noinline) void CLoginMode::ReceiveNotifyZoneServer(const NotifyZoneServerPacket* packet) {
+void CLoginMode::ReceiveNotifyZoneServer(const NotifyZoneServerPacket* packet) {
   this->ConnectZoneServer(packet->gid, std::string(packet->mapName, packet->mapName + sizeof(packet->mapName)).c_str(), packet->ip, packet->port, "");
 }
 
