@@ -302,6 +302,10 @@ public:
   __declspec(noinline) void RestartExpirySchedule();
 
   void SetSearchDisabled(bool disabled);
+  const char* SearchText();
+  void SetSearchText(const char* text);
+  void EnableBuyButton(int enabled);
+  void StopExpirySchedule();
   void UpdateSaleExpiry(int packId, Timestamp* expiry);
 
 protected:
@@ -997,6 +1001,16 @@ void UICashEmotionListWnd::SetSearchDisabled(bool disabled) {
   }
 }
 
+// OFFSET: 0x007C7220
+// FUNCTION: fn_52408
+const char* UICashEmotionListWnd::SearchText() {
+  if (!this->m_searchEdit) {
+    return nullptr;
+  }
+
+  return this->m_searchEdit->Text();
+}
+
 // OFFSET: 0x007C7240
 // FUNCTION: fn_09405
 UIBitmapButton* UICashEmotionListWnd::CreateButton(int x, int y, int width, int height, int id, const char* format, bool hasDisabled) {
@@ -1451,6 +1465,22 @@ void UICashEmotionListWnd::SetTab(char tab) {
   }
 }
 
+// OFFSET: 0x007C89F0
+// FUNCTION: fn_52409
+void UICashEmotionListWnd::SetSearchText(const char* text) {
+  if (this->m_searchEdit) {
+    this->m_searchEdit->SetText(text ? text : "");
+  }
+}
+
+// OFFSET: 0x007C8A20
+// FUNCTION: fn_52410
+void UICashEmotionListWnd::EnableBuyButton(int enabled) {
+  if (this->m_buyButton) {
+    this->m_buyButton->Enable(enabled);
+  }
+}
+
 // OFFSET: 0x007C8A40
 // FUNCTION: fn_09419
 void UICashEmotionListWnd::StartExpirySchedule() {
@@ -1458,6 +1488,12 @@ void UICashEmotionListWnd::StartExpirySchedule() {
     const std::uint64_t now = _Xtime_get_ticks();
     g_timeScheduler->AddSchedule(new CEmotionPurchaseUseableTimeUISchedule(now, 30000, 1));
   }
+}
+
+// OFFSET: 0x007C8AE0
+// FUNCTION: fn_52411
+void UICashEmotionListWnd::StopExpirySchedule() {
+  g_timeScheduler->RemoveSchedulesByKey(7);
 }
 
 // OFFSET: 0x007C8AF0
