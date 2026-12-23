@@ -156,7 +156,7 @@ void MD5::Transform(unsigned int* state, const unsigned int* input) {
 
 // OFFSET: 0x00402360
 // FUNCTION: fn_00126
-__declspec(noinline) void MD5::Update(const unsigned char* input, unsigned int length) {
+void MD5::Update(const unsigned char* input, unsigned int length) {
   const unsigned int previous = m_byteCount[0];
   m_byteCount[0] = previous + length;
   if (m_byteCount[0] < previous) {
@@ -191,7 +191,7 @@ __declspec(noinline) void MD5::Update(const unsigned char* input, unsigned int l
 
 // OFFSET: 0x00402420
 // FUNCTION: fn_00127
-__declspec(noinline) unsigned char* MD5::Finalize() {
+unsigned char* MD5::Finalize() {
   const unsigned int buffered = m_byteCount[0] & 63;
   unsigned char* padding = m_buffer + buffered;
   *padding++ = 0x80;
@@ -219,7 +219,7 @@ __declspec(noinline) unsigned char* MD5::Finalize() {
 
 // OFFSET: 0x00402520
 // FUNCTION: fn_00128
-__declspec(noinline) unsigned char* MD5::DigestBuffer(const unsigned char* input, unsigned int length, unsigned char* digest) {
+unsigned char* MD5::DigestBuffer(const unsigned char* input, unsigned int length, unsigned char* digest) {
   m_byteCount[0] = 0;
   m_byteCount[1] = 0;
   m_state[0] = 0x67452301;
@@ -254,7 +254,7 @@ unsigned int MD5::HashString(const char* text) {
 
 // OFFSET: 0x00402710
 // FUNCTION: fn_00131
-__declspec(noinline) unsigned int MD5::HashString(const wchar_t* text) {
+unsigned int MD5::HashString(const wchar_t* text) {
   char converted[260];
   WideCharToMultiByte(CP_ACP, 0, text, -1, converted, 260, NULL, NULL);
   return HashString(converted);
@@ -262,7 +262,7 @@ __declspec(noinline) unsigned int MD5::HashString(const wchar_t* text) {
 
 // OFFSET: 0x00402770
 // FUNCTION: fn_00132
-__declspec(noinline) unsigned int MD5::HashFile(const wchar_t* filename) {
+unsigned int MD5::HashFile(const wchar_t* filename) {
   if (filename == NULL || *filename == 0) {
     return 0;
   }
