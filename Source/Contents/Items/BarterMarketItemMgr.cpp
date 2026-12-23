@@ -24,6 +24,27 @@ inline std::multimap<int, ITEM_INFO>::_Mybase::~_Tree() noexcept {
   this->_Get_scary()->_Erase_head(this->_Getal());
 }
 
+struct BarterTreeTempNodeAlloc : std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>> {
+  ~BarterTreeTempNodeAlloc();
+};
+
+// OFFSET: 0x005D7410
+// FUNCTION: fn_52512
+BarterTreeTempNodeAlloc::~BarterTreeTempNodeAlloc() {
+}
+
+// OFFSET: 0x005D7460
+// FUNCTION: fn_52513
+template <>
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>>::~_Tree_temp_node() {
+  if (this->_Ptr) {
+    std::_Destroy_in_place(this->_Ptr->_Left);
+    std::_Destroy_in_place(this->_Ptr->_Parent);
+    std::_Destroy_in_place(this->_Ptr->_Right);
+    std::allocator_traits<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
+  }
+}
+
 struct BarterTreeNode {
   /* 0000 */ BarterTreeNode* left;
   /* 0004 */ BarterTreeNode* parent;
