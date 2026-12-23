@@ -133,24 +133,8 @@ int UIMakeTargetListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
   }
 
   case UM_REPLAY_FRAMED_DATA: {
-#pragma pack(push, 1)
-    struct ReplayTag {
-      /* 0000 */ std::int16_t id;
-      /* 0002 */ std::uint32_t bytes;
-
-      // INLINED
-      ReplayTag() : id(0), bytes(0) {}
-
-      // INLINED
-      ~ReplayTag() {
-        this->id = 0;
-        this->bytes = 0;
-      }
-    };
-#pragma pack(pop)
-
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ReplayTag tag;
+    ReplayTaggedRecordHeader tag;
     std::memcpy(&tag, bytes, sizeof(tag));
     unsigned offset = sizeof(tag);
 
