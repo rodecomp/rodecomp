@@ -67,6 +67,7 @@ public:
   void OnCreate(int width, int height) override;
   bool IsChecked();
   void SetChecked(bool checked, bool notify);
+  void SetButtonImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& disabled);
   void OnSelect(CUIRadioButton* button);
 };
 

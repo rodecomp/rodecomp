@@ -23,6 +23,12 @@ void CUIRadioItem::SetChecked(bool checked, bool notify) {
   button->Invalidate();
 }
 
+// OFFSET: 0x009E9160
+// FUNCTION: fn_52329
+void CUIRadioItem::SetButtonImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& disabled) {
+  this->radioButton->SetImages(normal, hover, pressed, disabled);
+}
+
 // OFFSET: 0x009E90A0
 // FUNCTION: fn_49260
 __forceinline void CUIRadioItem::OnSelect(CUIRadioButton*) {
