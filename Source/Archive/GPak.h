@@ -196,6 +196,7 @@ protected:
   void Clear();
   void ModifyString(char* dest, const char* src);
   void ModifyString(char* dest, const char* src, std::int32_t size);
+  char SwapNibbles(char c);
   bool IsNeverEncrypt(const char* fileName);
   bool ReadTableV1();
   bool ReadTableV2();

@@ -103,10 +103,6 @@ namespace {
   static_assert(sizeof(PakEntryFileV3) == 21);
   static_assert(offsetof(PakEntryFileV3, flags) == 12);
   static_assert(offsetof(PakEntryFileV3, dataOffset) == 13);
-  // INLINED
-  char SwapNibbles(char c) {
-    return static_cast<char>((c << 4) | ((c >> 4) & 0x0F));
-  }
 }
 
 struct PakLinkNode {
@@ -145,6 +141,14 @@ void PakIntrusiveLink::Unlink657820() {
   this->m_next->m_prev = this->m_prev;
 }
 
+// OFFSET: 0x00AEB6F0
+// FUNCTION: fn_52437
+char CGPak::SwapNibbles(char c) {
+  char result = (c >> 4) & 0x0F;
+  result |= c << 4;
+  return result;
+}
+
 // OFFSET: 0x00AEBC00
 // FUNCTION: fn_18130
 void CGPak::Reset() {
@@ -172,7 +176,7 @@ void CGPak::ModifyString(char* dest, const char* src) {
 // FUNCTION: fn_51919
 void CGPak::ModifyString(char* dest, const char* src, std::int32_t size) {
   for (std::int32_t i = 0; i < size; ++i) {
-    dest[i] = SwapNibbles(src[i]);
+    dest[i] = this->SwapNibbles(src[i]);
   }
 }
 
