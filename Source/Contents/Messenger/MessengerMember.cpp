@@ -49,6 +49,7 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Party/UIPartySettingWnd.h"
+#include "UI/Chat/UINewChatWnd.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -799,9 +800,9 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
 
   this->iconModeButtons[0] = this->AddMinimizeButton("", 0);
   this->iconModeButtons[1] = new UIBitmapButton();
-  this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_out.bmp", 0, 0);
-  this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_over.bmp", 1, 0);
-  this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_press.bmp", 2, 0);
+  this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->iconModeButtons[1]->SetBitmap("유저인터페이스\\renewalparty\\btn_titlebar_maximum_press.bmp", BUTTON_STATE_PRESSED, 0);
   {
     UIBitmapButton* maximize = this->iconModeButtons[1];
     maximize->SetSize(maximize->BitmapWidth(), maximize->BitmapHeight());
@@ -820,14 +821,14 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
   for (int index = 0; index < 40; ++index) {
     this->jobIcons[index] = new UIJobIconButton();
     this->jobIcons[index]->SetSize(50, 50);
-    this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", 0, 0);
-    this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", 1, 0);
-    this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", 2, 0);
+    this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_NORMAL, 0);
+    this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_HOVER, 0);
+    this->jobIcons[index]->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_PRESSED, 0);
     this->AddChild(this->jobIcons[index]);
   }
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 17, 1, this->geometry.height - 58);
+  this->scrollBar->Configure(this->geometry.width - 15, 17, SCROLLBAR_VERTICAL, this->geometry.height - 58);
   this->AddChild(this->scrollBar);
   this->mode = MESSENGER_TAB_PARTY;
 
@@ -905,13 +906,13 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
       }
 
       if (useDisabledImage == true) {
-        this->buttons[index]->SetBitmap((prefix + number + "_disable.bmp").c_str(), 0, 0);
-        this->buttons[index]->SetBitmap((prefix + number + "_disable.bmp").c_str(), 1, 0);
-        this->buttons[index]->SetBitmap((prefix + number + "_disable.bmp").c_str(), 2, 0);
+        this->buttons[index]->SetBitmap((prefix + number + "_disable.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+        this->buttons[index]->SetBitmap((prefix + number + "_disable.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+        this->buttons[index]->SetBitmap((prefix + number + "_disable.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       } else {
-        this->buttons[index]->SetBitmap((prefix + number + ".bmp").c_str(), 0, 0);
-        this->buttons[index]->SetBitmap((prefix + number + "_a.bmp").c_str(), 1, 0);
-        this->buttons[index]->SetBitmap((prefix + number + "_b.bmp").c_str(), 2, 0);
+        this->buttons[index]->SetBitmap((prefix + number + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+        this->buttons[index]->SetBitmap((prefix + number + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+        this->buttons[index]->SetBitmap((prefix + number + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       }
 
       this->buttons[index]->SetSize(
@@ -1542,9 +1543,9 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         } else {
           sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), job);
         }
-        this->jobIcons[index]->SetBitmap(path, 0, 0);
-        this->jobIcons[index]->SetBitmap(path, 1, 0);
-        this->jobIcons[index]->SetBitmap(path, 2, 0);
+        this->jobIcons[index]->SetBitmap(path, BUTTON_STATE_NORMAL, 0);
+        this->jobIcons[index]->SetBitmap(path, BUTTON_STATE_HOVER, 0);
+        this->jobIcons[index]->SetBitmap(path, BUTTON_STATE_PRESSED, 0);
         this->jobIcons[index]->Invalidate();
         ++it;
         ++index;
@@ -1577,10 +1578,10 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         button->SetDisabled(1);
         button->Invalidate();
       }
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", 0, 0);
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", 1, 0);
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", 2, 0);
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", 3, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", BUTTON_STATE_NORMAL, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", BUTTON_STATE_HOVER, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", BUTTON_STATE_PRESSED, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_01_disable.bmp", BUTTON_STATE_DISABLED, 0);
       this->buttons[0]->SetTooltip(LookupMessage(MSI_MSG));
     } else {
       {
@@ -1588,9 +1589,9 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         button->SetDisabled(0);
         button->Invalidate();
       }
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_partymaster_01.bmp", 0, 0);
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_partymaster_01_a.bmp", 1, 0);
-      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_partymaster_01_b.bmp", 2, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_partymaster_01.bmp", BUTTON_STATE_NORMAL, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_partymaster_01_a.bmp", BUTTON_STATE_HOVER, 0);
+      this->buttons[0]->SetBitmap("유저인터페이스\\basic_interface\\mesbtn_partymaster_01_b.bmp", BUTTON_STATE_PRESSED, 0);
       this->buttons[0]->SetTooltip(LookupMessage(MSI_ADVENTURER_AGENCY));
     }
     this->LayoutButtons();
@@ -1603,33 +1604,33 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     }
     if (this->selected != -1) {
       if (this->mode == MESSENGER_TAB_FRIEND) {
-        this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_OPEN_1ON1_WINDOW)).c_str(), 7));
-        this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEND_RODEX)).c_str(), 0x3A));
-        this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_DELETE)).c_str(), 0x13));
+        this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_OPEN_1ON1_WINDOW)).c_str(), MENUID_TALKONLYTWO));
+        this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEND_RODEX)).c_str(), MENUID_WRITE_RODEX));
+        this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_DELETE)).c_str(), MENUID_DELETE_WHISPER_NAME));
         MessengerMember member = this->MemberAtIndex(this->selected);
         if (member.valid && !member.offline) {
           if (g_session.partyLeader && !g_session.PartyByName(member.name.c_str()).valid) {
             char text[200];
             sprintf(text, LookupMessage(MSI_REQ_JOIN_PARTY3), member.name.c_str());
-            this->menuItems.push_back(MiniPartyInfoEntry(text, 5));
+            this->menuItems.push_back(MiniPartyInfoEntry(text, MENUID_INVITE_IN_PARTY));
           }
         }
       } else {
         MessengerMember member = this->MemberAtIndex(this->selected);
         if (member.valid) {
-          this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEND_RODEX)).c_str(), 0x3A));
+          this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEND_RODEX)).c_str(), MENUID_WRITE_RODEX));
           if (member.name == g_session.DecodePlayerName()) {
-            this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_LEAVE_PARTY)).c_str(), 9));
+            this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_LEAVE_PARTY)).c_str(), MENUID_LEAVE));
           } else {
-            this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_OPEN_1ON1_WINDOW)).c_str(), 7));
+            this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_OPEN_1ON1_WINDOW)).c_str(), MENUID_TALKONLYTWO));
             if (g_session.partyLeader) {
-              this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_EXPEL)).c_str(), 0));
-              this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_YIELD_PARTYMASTER)).c_str(), 0x2B));
+              this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_EXPEL)).c_str(), MENUID_EXPEL));
+              this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_YIELD_PARTYMASTER)).c_str(), MENUID_YIELD_PARTYMASTER));
             }
           }
           if (!member.offline) {
             this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_MINI_PARTYWND)).c_str(), MENUID_OPEN_MINIPARTY));
-            this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_DELETE_MINI_PARTYWND)).c_str(), 0x3D));
+            this->menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_DELETE_MINI_PARTYWND)).c_str(), MENUID_CLOSE_MINIPARTY));
           }
         }
       }
@@ -1708,7 +1709,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           } else {
             g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
             const char* message = LookupMessage(MSI_CANNOT_YIELD_PARTYMASTER);
-            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 3, 0, 0);
+            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, CHAT_MESSAGE_PARTY, 0, 0);
           }
         }
         break;
