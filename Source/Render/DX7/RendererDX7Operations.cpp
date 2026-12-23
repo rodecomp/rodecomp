@@ -454,6 +454,22 @@ void CRendererDX7::DrawLightmappedQueue() {
   }
 }
 
+// OFFSET: 0x0055D080
+// FUNCTION: fn_52436
+int TextureSizeAt(int index) {
+  switch (index) {
+  case 0:
+    return 32;
+  case 1:
+    return 64;
+  case 2:
+    return 128;
+  case 3:
+    return 256;
+  }
+  return -1;
+}
+
 // OFFSET: 0x0055CFC0
 // FUNCTION: fn_02095
 std::uint32_t CRenderer::BlendColor(std::uint32_t base, std::uint32_t overlay) {
