@@ -403,11 +403,11 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
   this->listBox->scrollBar->Move(this->width, 0);
   SetScrollStep(this->listBox, this->itemHeight);
 
-  this->listBox->SetScrollBarButtonImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll0up.bmp", 0xC5B1BBCD9BC9C997ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll0down.bmp", 0xC1BB8111EDD183E1ULL, char)));
+  this->listBox->SetScrollBarButtonImages(std::string(OBFUSCATE_KEY("유저인터페이스\\scroll0up.bmp", 0xC5B1BBCD9BC9C997ULL).Text()), std::string(OBFUSCATE_KEY("유저인터페이스\\scroll0down.bmp", 0xC1BB8111EDD183E1ULL).Text()));
 
-  this->listBox->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0mid.bmp", 0x1767DDE18D779D8BULL)));
+  this->listBox->SetScrollBarBackground(std::string(OBFUSCATE_KEY("유저인터페이스\\scroll0mid.bmp", 0x1767DDE18D779D8BULL).Text()));
 
-  this->listBox->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_up.bmp", 0xE33F2FF779878559ULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\scroll0bar_mid.bmp", 0xF15F8785CDE369BFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_down.bmp", 0x792FFD1325418FB5ULL)));
+  this->listBox->SetScrollBarThumbImages(std::string(OBFUSCATE_KEY("유저인터페이스\\scroll0bar_up.bmp", 0xE33F2FF779878559ULL).Text()), std::string(OBFUSCATE_KEY("유저인터페이스\\scroll0bar_mid.bmp", 0xF15F8785CDE369BFULL).Text()), std::string(OBFUSCATE_KEY("유저인터페이스\\scroll0bar_down.bmp", 0x792FFD1325418FB5ULL).Text()));
 
   this->listBox->AddNewItem();
 }
@@ -1643,7 +1643,7 @@ void GameSettingsUI::CUIGroupLogInOut::OnInit() {
   this->m_title->SetText(LookupMessage(MSI_GAME_SETTINGS_LOGINOUT));
   this->m_onText->SetText(LookupMessage(MSI_GAME_SETTINGS_ON));
   this->m_offText->SetText(LookupMessage(MSI_GAME_SETTINGS_OFF));
-  this->m_title->SetTooltip(OBFUSCATE_SOURCE_TEXT("/loginout\x0A/li", 0x03772763F96D9DA5ULL));
+  this->m_title->SetTooltip(OBFUSCATE_KEY("/loginout\x0A/li", 0x03772763F96D9DA5ULL).Text());
 }
 
 // OFFSET: 0x00A1F890
@@ -1655,7 +1655,7 @@ void GameSettingsUI::CUIComboItem::OnCreate(int width, int height) {
   this->m_text->SetText("");
   this->m_text->SetFitText(1);
   this->m_text->SetAlign(0, 6);
-  this->m_text->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x49D33529F1556333ULL)));
+  this->m_text->SetFont(OBFUSCATE_KEY("Gulim", 0x49D33529F1556333ULL).Text());
   this->m_text->SetFontHeight(12);
   this->m_text->SetBold(0);
   this->m_text->SetColor(0);
@@ -1693,10 +1693,10 @@ void GameSettingsUI::CUIGroupSkin::OnInit() {
 // OFFSET: 0x00A40560
 // FUNCTION: fn_15976
 void GameSettingsUI::CUIGroupSound::Apply() {
-  this->SetBgmVolume(g_session.GetDefaultOptionValue(OBFUSCATE_SOURCE_TEXT("Bgm_Volume", 0x75ADC57D87EFBD8FULL), 100));
-  this->SetBgmEnabled(g_session.GetDefaultOptionValue(OBFUSCATE_SOURCE_TEXT("/bgm", 0xC517FB932D95BB6DULL), 1) != 0);
-  this->SetEffectVolume(g_session.GetDefaultOptionValue(OBFUSCATE_SOURCE_TEXT("Effect_Volume", 0x23BBD58F8B5FF5C9ULL), 100));
-  const int effect = g_session.GetDefaultOptionValue(OBFUSCATE_SOURCE_TEXT("/sound", 0x0B7109397F6B1387ULL), 1);
+  this->SetBgmVolume(g_session.GetDefaultOptionValue(OBFUSCATE_KEY("Bgm_Volume", 0x75ADC57D87EFBD8FULL).Text(), 100));
+  this->SetBgmEnabled(g_session.GetDefaultOptionValue(OBFUSCATE_KEY("/bgm", 0xC517FB932D95BB6DULL).Text(), 1) != 0);
+  this->SetEffectVolume(g_session.GetDefaultOptionValue(OBFUSCATE_KEY("Effect_Volume", 0x23BBD58F8B5FF5C9ULL).Text(), 100));
+  const int effect = g_session.GetDefaultOptionValue(OBFUSCATE_KEY("/sound", 0x0B7109397F6B1387ULL).Text(), 1);
   const bool enabled = effect != 0;
   this->m_effectSlider->SetTransparent(!enabled);
   CUIVScrollBar* const slider = this->m_effectSlider;
@@ -1866,6 +1866,12 @@ void GameSettingsUI::CUIBasicPage::OnCreate(int width, int height) {
   this->AddChild(this->m_logInOut);
 }
 
+// INLINED
+static void SetButtonDisabled(CUIButton* button, unsigned char disabled) {
+  button->disabled = disabled;
+  button->Invalidate();
+}
+
 // OFFSET: 0x00A32550
 // FUNCTION: fn_15405
 void GameSettingsUI::CUIListPage::OnCreate(int width, int height) {
@@ -1887,9 +1893,9 @@ void GameSettingsUI::CUIListPage::OnCreate(int width, int height) {
   this->m_optionList->scrollBar->SetSize(13, 286);
   this->m_optionList->scrollBar->Move(387, 0);
   this->m_optionList->scrollBar->step = 26;
-  this->m_optionList->SetScrollBarButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0up.bmp", 0x114901C7E37F6D49ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0down.bmp", 0x7D5D0F110B6B8371ULL)));
-  this->m_optionList->SetScrollBarBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0mid.bmp", 0xDB27CB557D038759ULL)));
-  this->m_optionList->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_up.bmp", 0x3FA3AFA7035DE3FFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_mid.bmp", 0x87E3D1C50D572DEFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_down.bmp", 0x51BB39B763BBBD8DULL)));
+  this->m_optionList->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\scroll0up.bmp", 0x114901C7E37F6D49ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll0down.bmp", 0x7D5D0F110B6B8371ULL).Text());
+  this->m_optionList->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\scroll0mid.bmp", 0xDB27CB557D038759ULL).Text());
+  this->m_optionList->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\scroll0bar_up.bmp", 0x3FA3AFA7035DE3FFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll0bar_mid.bmp", 0x87E3D1C50D572DEFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll0bar_down.bmp", 0x51BB39B763BBBD8DULL).Text());
 
   this->m_optionList->AddNewItem();
   this->AddChild(this->m_optionList);
@@ -1939,10 +1945,10 @@ void GameSettingsUI::CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
   this->m_title->SetSize(85, 13);
   this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("엠블렘 테두리", 0x4331A17F33095FEBULL));
+  this->m_title->SetText(OBFUSCATE_KEY("엠블렘 테두리", 0x4331A17F33095FEBULL).Text());
   this->m_title->SetFitText(0);
   this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xD1056FF94D4D2773ULL)));
+  this->m_title->SetFont(OBFUSCATE_KEY("Gulim", 0xD1056FF94D4D2773ULL).Text());
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
   this->m_title->SetColor(0);
@@ -1953,25 +1959,17 @@ void GameSettingsUI::CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_onButton->SetSize(12, 12);
   this->m_onButton->Move(110, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
-  {
-    auto* const onButton = this->m_onButton;
-    onButton->disabled = 0;
-    onButton->Invalidate();
-  }
-  this->m_onButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x0F97E779A933D917ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x3789496BE3E1D141ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xC517FB932D95BB6DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x23BBD58F8B5FF5C9ULL)));
-  {
-    auto* const onButton = this->m_onButton;
-    onButton->checked = false;
-    onButton->Invalidate();
-  }
+  SetButtonDisabled(this->m_onButton, 0);
+  this->m_onButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x0F97E779A933D917ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x3789496BE3E1D141ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0xC517FB932D95BB6DULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x23BBD58F8B5FF5C9ULL).Text());
+  this->m_onButton->SetChecked(false);
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
   this->m_onText->SetSize(50, 13);
   this->m_onText->Move(127, 12);
-  this->m_onText->SetText(OBFUSCATE_TEXT("보이기", 0x0B7109397F6B1387ULL));
+  this->m_onText->SetText(OBFUSCATE_KEY("보이기", 0x0B7109397F6B1387ULL).Text());
   this->m_onText->SetFitText(0);
   this->m_onText->SetAlign(0, 0);
-  this->m_onText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x03772763F96D9DA5ULL)));
+  this->m_onText->SetFont(OBFUSCATE_KEY("Gulim", 0x03772763F96D9DA5ULL).Text());
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
   this->m_onText->SetColor(0);
@@ -1982,25 +1980,17 @@ void GameSettingsUI::CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_offButton->SetSize(12, 12);
   this->m_offButton->Move(205, 12);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
-  {
-    auto* const offButton = this->m_offButton;
-    offButton->disabled = 0;
-    offButton->Invalidate();
-  }
-  this->m_offButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x17A9E5BF39AD4737ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x13E33FA1A591AB67ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xCD8F077123FB7D6FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x9949BFD527532943ULL)));
-  {
-    auto* const offButton = this->m_offButton;
-    offButton->checked = false;
-    offButton->Invalidate();
-  }
+  SetButtonDisabled(this->m_offButton, 0);
+  this->m_offButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x17A9E5BF39AD4737ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x13E33FA1A591AB67ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0xCD8F077123FB7D6FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x9949BFD527532943ULL).Text());
+  this->m_offButton->SetChecked(false);
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
   this->m_offText->SetSize(100, 13);
   this->m_offText->Move(222, 12);
-  this->m_offText->SetText(OBFUSCATE_TEXT("숨기기", 0xD1413DBB01CD8B51ULL));
+  this->m_offText->SetText(OBFUSCATE_KEY("숨기기", 0xD1413DBB01CD8B51ULL).Text());
   this->m_offText->SetFitText(0);
   this->m_offText->SetAlign(0, 0);
-  this->m_offText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x637B959D55771F69ULL)));
+  this->m_offText->SetFont(OBFUSCATE_KEY("Gulim", 0x637B959D55771F69ULL).Text());
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
   this->m_offText->SetColor(0);
@@ -2015,10 +2005,10 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
   this->m_title->SetSize(130, 13);
   this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("화면 모드", 0xC399B7091589B50BULL));
+  this->m_title->SetText(OBFUSCATE_KEY("화면 모드", 0xC399B7091589B50BULL).Text());
   this->m_title->SetFitText(0);
   this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB739073FE921AD6FULL)));
+  this->m_title->SetFont(OBFUSCATE_KEY("Gulim", 0xB739073FE921AD6FULL).Text());
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
   this->m_title->SetColor(0);
@@ -2029,25 +2019,17 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_onButton->SetSize(12, 12);
   this->m_onButton->Move(150, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { OnFullscreenOptionChanged(reinterpret_cast<int>(button)); });
-  {
-    auto* const onButton = this->m_onButton;
-    onButton->disabled = 0;
-    onButton->Invalidate();
-  }
-  this->m_onButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x8741152D8FB34B4FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x955D4DF94DE9BB07ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xC52FB5FBB94FF917ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x93E7A3A1F587CDC5ULL)));
-  {
-    auto* const onButton = this->m_onButton;
-    onButton->checked = false;
-    onButton->Invalidate();
-  }
+  SetButtonDisabled(this->m_onButton, 0);
+  this->m_onButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x8741152D8FB34B4FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x955D4DF94DE9BB07ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0xC52FB5FBB94FF917ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x93E7A3A1F587CDC5ULL).Text());
+  this->m_onButton->SetChecked(false);
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
   this->m_onText->SetSize(150, 13);
   this->m_onText->Move(167, 12);
-  this->m_onText->SetText(OBFUSCATE_TEXT("전체화면 모드", 0x2FF3C5036D070127ULL));
+  this->m_onText->SetText(OBFUSCATE_KEY("전체화면 모드", 0x2FF3C5036D070127ULL).Text());
   this->m_onText->SetFitText(0);
   this->m_onText->SetAlign(0, 0);
-  this->m_onText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x17359BF953C367B3ULL)));
+  this->m_onText->SetFont(OBFUSCATE_KEY("Gulim", 0x17359BF953C367B3ULL).Text());
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
   this->m_onText->SetColor(0);
@@ -2058,25 +2040,17 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_offButton->SetSize(12, 12);
   this->m_offButton->Move(270, 12);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { OnFullscreenOptionChanged(reinterpret_cast<int>(button)); });
-  {
-    auto* const offButton = this->m_offButton;
-    offButton->disabled = 0;
-    offButton->Invalidate();
-  }
-  this->m_offButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x3375B1C7DBB5FD55ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x1D6D75EDE7CD311FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x59278F63D79F3DA1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x812BE72BCD5707B7ULL)));
-  {
-    auto* const offButton = this->m_offButton;
-    offButton->checked = false;
-    offButton->Invalidate();
-  }
+  SetButtonDisabled(this->m_offButton, 0);
+  this->m_offButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x3375B1C7DBB5FD55ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x1D6D75EDE7CD311FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x59278F63D79F3DA1ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x812BE72BCD5707B7ULL).Text());
+  this->m_offButton->SetChecked(false);
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
   this->m_offText->SetSize(100, 13);
   this->m_offText->Move(287, 12);
-  this->m_offText->SetText(OBFUSCATE_TEXT("창화면 모드", 0xD3755DD95F47A909ULL));
+  this->m_offText->SetText(OBFUSCATE_KEY("창화면 모드", 0xD3755DD95F47A909ULL).Text());
   this->m_offText->SetFitText(0);
   this->m_offText->SetAlign(0, 0);
-  this->m_offText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x31D7C1EDA345E36DULL)));
+  this->m_offText->SetFont(OBFUSCATE_KEY("Gulim", 0x31D7C1EDA345E36DULL).Text());
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
   this->m_offText->SetColor(0);
@@ -2578,10 +2552,10 @@ void GameSettingsUI::CUIGroupSpriteDetailLevel::OnCreate(int width, int height) 
   this->m_title = new CUIStaticText();
   this->m_title->SetSize(130, 13);
   this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("스프라이트 해상도", 0x4F1791FB1503C713ULL));
+  this->m_title->SetText(OBFUSCATE_KEY("스프라이트 해상도", 0x4F1791FB1503C713ULL).Text());
   this->m_title->SetFitText(0);
   this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xA1A55B4D1597EDD3ULL)));
+  this->m_title->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0xA1A55B4D1597EDD3ULL).Text()));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
   this->m_title->SetColor(0);
@@ -2595,9 +2569,9 @@ void GameSettingsUI::CUIGroupSpriteDetailLevel::OnCreate(int width, int height) 
   this->m_slider->SetTotal(128);
   this->m_slider->SetVisible(128);
   this->m_slider->step = 1;
-  this->m_slider->SetButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1left.bmp", 0xD1538513DF975701ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1right.bmp", 0x91E147EBBD47C39FULL)));
-  this->m_slider->SetBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1mid.bmp", 0xAFA5617F178B6185ULL)));
-  this->m_slider->SetThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x078143534999254DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0x17FFC98B398FAF61ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0x9B5B959B954D9333ULL)));
+  this->m_slider->SetButtonImages(OBFUSCATE_KEY("유저인터페이스\\scroll1left.bmp", 0xD1538513DF975701ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll1right.bmp", 0x91E147EBBD47C39FULL).Text());
+  this->m_slider->SetBackground(std::string(OBFUSCATE_KEY("유저인터페이스\\scroll1mid.bmp", 0xAFA5617F178B6185ULL).Text()));
+  this->m_slider->SetThumbImages(OBFUSCATE_KEY("유저인터페이스\\scroll1bar_left.bmp", 0x078143534999254DULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll1bar_mid.bmp", 0x17FFC98B398FAF61ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll1bar_right.bmp", 0x9B5B959B954D9333ULL).Text());
   this->AddChild(this->m_slider);
 }
 
@@ -2607,10 +2581,10 @@ void GameSettingsUI::CUIGroupTextureDetailLevel::OnCreate(int width, int height)
   this->m_title = new CUIStaticText();
   this->m_title->SetSize(130, 13);
   this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("텍스쳐 해상도", 0x7D750DADBDE9C3F1ULL));
+  this->m_title->SetText(OBFUSCATE_KEY("텍스쳐 해상도", 0x7D750DADBDE9C3F1ULL).Text());
   this->m_title->SetFitText(0);
   this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x33832D4D3FDFBDBFULL)));
+  this->m_title->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0x33832D4D3FDFBDBFULL).Text()));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
   this->m_title->SetColor(0);
@@ -2624,9 +2598,9 @@ void GameSettingsUI::CUIGroupTextureDetailLevel::OnCreate(int width, int height)
   this->m_slider->SetTotal(128);
   this->m_slider->SetVisible(128);
   this->m_slider->step = 1;
-  this->m_slider->SetButtonImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1left.bmp", 0x3F5315DFE32B4FAFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1right.bmp", 0xE50B2935073DD3E9ULL)));
-  this->m_slider->SetBackground(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1mid.bmp", 0x393D916561BDC391ULL)));
-  this->m_slider->SetThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x31956551B311FD95ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0xFF7D83CB791339D9ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0xED5143E7C1B39315ULL)));
+  this->m_slider->SetButtonImages(OBFUSCATE_KEY("유저인터페이스\\scroll1left.bmp", 0x3F5315DFE32B4FAFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll1right.bmp", 0xE50B2935073DD3E9ULL).Text());
+  this->m_slider->SetBackground(std::string(OBFUSCATE_KEY("유저인터페이스\\scroll1mid.bmp", 0x393D916561BDC391ULL).Text()));
+  this->m_slider->SetThumbImages(OBFUSCATE_KEY("유저인터페이스\\scroll1bar_left.bmp", 0x31956551B311FD95ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll1bar_mid.bmp", 0xFF7D83CB791339D9ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll1bar_right.bmp", 0xED5143E7C1B39315ULL).Text());
   this->AddChild(this->m_slider);
 }
 
@@ -2636,10 +2610,10 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
   this->m_title->SetSize(130, 13);
   this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("트라이니어 필터링", 0xD98F03A52D35636DULL));
+  this->m_title->SetText(OBFUSCATE_KEY("트라이니어 필터링", 0xD98F03A52D35636DULL).Text());
   this->m_title->SetFitText(0);
   this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x0F0F8B6B8F9D19D1ULL)));
+  this->m_title->SetFont(OBFUSCATE_KEY("Gulim", 0x0F0F8B6B8F9D19D1ULL).Text());
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
   this->m_title->SetColor(0);
@@ -2650,25 +2624,17 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_onButton->SetSize(12, 12);
   this->m_onButton->Move(150, 12);
   this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { OnTrilinearOptionChanged(reinterpret_cast<int>(button)); });
-  {
-    auto* const onButton = this->m_onButton;
-    onButton->disabled = 0;
-    onButton->Invalidate();
-  }
-  this->m_onButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x91651D81F559F971ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x73D1674B61DF7B0BULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x3FAF85D995034FD7ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x490FFB43A12F0DB9ULL)));
-  {
-    auto* const onButton = this->m_onButton;
-    onButton->checked = false;
-    onButton->Invalidate();
-  }
+  SetButtonDisabled(this->m_onButton, 0);
+  this->m_onButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x91651D81F559F971ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x73D1674B61DF7B0BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x3FAF85D995034FD7ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x490FFB43A12F0DB9ULL).Text());
+  this->m_onButton->SetChecked(false);
   this->AddChild(this->m_onButton);
   this->m_onText = new CUIStaticText();
   this->m_onText->SetSize(150, 13);
   this->m_onText->Move(167, 12);
-  this->m_onText->SetText(OBFUSCATE_TEXT("켜기", 0x2D394DBD0F332733ULL));
+  this->m_onText->SetText(OBFUSCATE_KEY("켜기", 0x2D394DBD0F332733ULL).Text());
   this->m_onText->SetFitText(0);
   this->m_onText->SetAlign(0, 0);
-  this->m_onText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x151F77EBEBBB2147ULL)));
+  this->m_onText->SetFont(OBFUSCATE_KEY("Gulim", 0x151F77EBEBBB2147ULL).Text());
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
   this->m_onText->SetColor(0);
@@ -2679,25 +2645,17 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_offButton->SetSize(12, 12);
   this->m_offButton->Move(270, 12);
   this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { OnTrilinearOptionChanged(reinterpret_cast<int>(button)); });
-  {
-    auto* const offButton = this->m_offButton;
-    offButton->disabled = 0;
-    offButton->Invalidate();
-  }
-  this->m_offButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x61FF87ED7BF39BE1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x7D993F650D2785FFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x9B17C9EFDBB39F2FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x2D3B15774149D5DDULL)));
-  {
-    auto* const offButton = this->m_offButton;
-    offButton->checked = false;
-    offButton->Invalidate();
-  }
+  SetButtonDisabled(this->m_offButton, 0);
+  this->m_offButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x61FF87ED7BF39BE1ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x7D993F650D2785FFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x9B17C9EFDBB39F2FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x2D3B15774149D5DDULL).Text());
+  this->m_offButton->SetChecked(false);
   this->AddChild(this->m_offButton);
   this->m_offText = new CUIStaticText();
   this->m_offText->SetSize(100, 13);
   this->m_offText->Move(287, 12);
-  this->m_offText->SetText(OBFUSCATE_TEXT("끄기", 0xC7912587FFF31B71ULL));
+  this->m_offText->SetText(OBFUSCATE_KEY("끄기", 0xC7912587FFF31B71ULL).Text());
   this->m_offText->SetFitText(0);
   this->m_offText->SetAlign(0, 0);
-  this->m_offText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x69D345DB950F336DULL)));
+  this->m_offText->SetFont(OBFUSCATE_KEY("Gulim", 0x69D345DB950F336DULL).Text());
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
   this->m_offText->SetColor(0);
@@ -2987,12 +2945,6 @@ GameSettingsUI::CUIListPage* CUIGameSettingsUI::AddListPage() {
   return page;
 }
 
-// INLINED
-static void SetButtonDisabled(CUIButton* button, unsigned char disabled) {
-  button->disabled = disabled;
-  button->Invalidate();
-}
-
 // OFFSET: 0x00A1FB10
 // FUNCTION: fn_15391
 void CUIGameSettingsUI::OnCreate(int width, int height) {
@@ -3242,7 +3194,7 @@ void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
     check->disabled = 0;
     check->Invalidate();
   }
-  this->m_check->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\toggle_off.bmp", 0xA597A7E7492B39D5ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\toggle_on.bmp", 0xFFABE3D5D1BBEF73ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\toggle_off.bmp", 0x0399459DAF454F0FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\toggle_off.bmp", 0xD5A78DB38D8DAFABULL)));
+  this->m_check->SetImages(OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\toggle_off.bmp", 0xA597A7E7492B39D5ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\toggle_on.bmp", 0xFFABE3D5D1BBEF73ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\toggle_off.bmp", 0x0399459DAF454F0FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\toggle_off.bmp", 0xD5A78DB38D8DAFABULL).Text());
   {
     CUICheckBox* check = this->m_check;
     check->checked = false;
@@ -3259,7 +3211,7 @@ void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
     button->disabled = 0;
     button->Invalidate();
   }
-  this->m_runButton->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\btn_optionapply_out.bmp", 0x8783C33941E15117ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\btn_optionapply_press.bmp", 0x271B45771F83DD9FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\btn_optionapply_over.bmp", 0xC70319B5EB61598FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\GameSettingsUI\\btn_optionapply_disable.bmp", 0x0B8745519B1F95D7ULL)));
+  this->m_runButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\btn_optionapply_out.bmp", 0x8783C33941E15117ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\btn_optionapply_press.bmp", 0x271B45771F83DD9FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\btn_optionapply_over.bmp", 0xC70319B5EB61598FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\GameSettingsUI\\btn_optionapply_disable.bmp", 0x0B8745519B1F95D7ULL).Text());
   this->AddChild(this->m_runButton);
 
   this->m_label = new CUITextButton();
@@ -3280,7 +3232,7 @@ void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
   this->m_label->SetText("");
   this->m_label->SetFitText(true);
   this->m_label->SetAlign(0, 0);
-  this->m_label->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xADC51BF9C98B413DULL)));
+  this->m_label->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0xADC51BF9C98B413DULL).Text()));
   this->m_label->SetFontHeight(12);
   this->m_label->SetBold(1);
   this->m_label->SetTextColors(0, 0, 0, 0);
@@ -3294,7 +3246,7 @@ void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
   this->m_description->SetText("");
   this->m_description->SetFitText(1);
   this->m_description->SetAlign(0, 0);
-  this->m_description->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xDF8117FF49CFF551ULL)));
+  this->m_description->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0xDF8117FF49CFF551ULL).Text()));
   this->m_description->SetFontHeight(12);
   this->m_description->SetBold(0);
   this->m_description->SetColor(0);
