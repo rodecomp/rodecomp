@@ -55,6 +55,66 @@ CUISelectPackageItemBox::~CUISelectPackageItemBox() {
 SelectPackageItemBox::CUITabInfo::~CUITabInfo() {
 }
 
+// OFFSET: 0x00A6DF80
+// FUNCTION: fn_52421
+template <>
+void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::SelectItem(CUIListItem* item) {
+  if (this->layoutFlag) {
+    return;
+  }
+  for (SelectPackageItemBox::CUIItemInfo* other : this->items) {
+    if (item != other) {
+      other->SetSelected(0);
+    }
+  }
+  item->SetSelected(1);
+  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    return;
+  }
+  SelectPackageItemBox::CUIItemInfo* selectedItem = dynamic_cast<SelectPackageItemBox::CUIItemInfo*>(item);
+  if (!selectedItem) {
+    return;
+  }
+  this->selected = selectedItem->index;
+  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    auto node = this->data.begin();
+    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+      ++node;
+    }
+    this->onSelect(selectedItem, *node);
+  }
+}
+
+// OFFSET: 0x00A6E060
+// FUNCTION: fn_52422
+template <>
+void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::SelectItem(CUIListItem* item) {
+  if (this->layoutFlag) {
+    return;
+  }
+  for (SelectPackageItemBox::CUITabInfo* other : this->items) {
+    if (item != other) {
+      other->SetSelected(0);
+    }
+  }
+  item->SetSelected(1);
+  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    return;
+  }
+  SelectPackageItemBox::CUITabInfo* selectedItem = dynamic_cast<SelectPackageItemBox::CUITabInfo*>(item);
+  if (!selectedItem) {
+    return;
+  }
+  this->selected = selectedItem->index;
+  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    auto node = this->data.begin();
+    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+      ++node;
+    }
+    this->onSelect(selectedItem, *node);
+  }
+}
+
 // OFFSET: 0x00A69550
 // FUNCTION: fn_52260
 template <>

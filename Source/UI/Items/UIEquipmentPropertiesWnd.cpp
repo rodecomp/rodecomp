@@ -39,6 +39,36 @@ inline CEquipmentPropertiesMgr* EquipmentPropertiesMgr() {
 }
 }
 
+// OFFSET: 0x00A0D5F0
+// FUNCTION: fn_52419
+template <>
+void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::string>::SelectItem(CUIListItem* item) {
+  if (this->layoutFlag) {
+    return;
+  }
+  for (EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* other : this->items) {
+    if (item != other) {
+      other->SetSelected(0);
+    }
+  }
+  item->SetSelected(1);
+  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    return;
+  }
+  EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine* selectedItem = dynamic_cast<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine*>(item);
+  if (!selectedItem) {
+    return;
+  }
+  this->selected = selectedItem->index;
+  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    auto node = this->data.begin();
+    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+      ++node;
+    }
+    this->onSelect(selectedItem, *node);
+  }
+}
+
 // OFFSET: 0x00A0CEB0
 // FUNCTION: fn_51766
 template <>

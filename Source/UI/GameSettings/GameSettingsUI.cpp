@@ -459,6 +459,36 @@ __declspec(noinline) GameSettingsUI::CUIOptionItem::CUIOptionItem()
     : CUIListItem(), m_check(nullptr), m_runButton(nullptr), m_label(nullptr), m_description(nullptr), m_optionId(static_cast<TALKTYPE>(300)) {
 }
 
+// OFFSET: 0x00A37070
+// FUNCTION: fn_52416
+template <>
+void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::SelectItem(CUIListItem* item) {
+  if (this->layoutFlag) {
+    return;
+  }
+  for (GameSettingsUI::CUIOptionItem* other : this->items) {
+    if (item != other) {
+      other->SetSelected(0);
+    }
+  }
+  item->SetSelected(1);
+  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    return;
+  }
+  GameSettingsUI::CUIOptionItem* selectedItem = dynamic_cast<GameSettingsUI::CUIOptionItem*>(item);
+  if (!selectedItem) {
+    return;
+  }
+  this->selected = selectedItem->index;
+  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    auto node = this->data.begin();
+    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+      ++node;
+    }
+    this->onSelect(selectedItem, *node);
+  }
+}
+
 // OFFSET: 0x00A1F1C0
 // FUNCTION: fn_52343
 template <>

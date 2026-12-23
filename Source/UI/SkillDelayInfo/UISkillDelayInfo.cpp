@@ -46,6 +46,36 @@ struct SkillDelayInfoSelectCallback {
   void operator()(CUIListItem* const& item);
 };
 
+// OFFSET: 0x00A76410
+// FUNCTION: fn_52423
+template <>
+void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SelectItem(CUIListItem* item) {
+  if (this->layoutFlag) {
+    return;
+  }
+  for (SkillDelayInfo::CUIDelayItem* other : this->items) {
+    if (item != other) {
+      other->SetSelected(0);
+    }
+  }
+  item->SetSelected(1);
+  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    return;
+  }
+  SkillDelayInfo::CUIDelayItem* selectedItem = dynamic_cast<SkillDelayInfo::CUIDelayItem*>(item);
+  if (!selectedItem) {
+    return;
+  }
+  this->selected = selectedItem->index;
+  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    auto node = this->data.begin();
+    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+      ++node;
+    }
+    this->onSelect(selectedItem, *node);
+  }
+}
+
 // OFFSET: 0x00A71B00
 // FUNCTION: fn_52282
 template <>
