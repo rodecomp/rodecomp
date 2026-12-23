@@ -2075,10 +2075,9 @@ void UISelectCartWnd::AddCart(int index, int type) {
   this->AddChild(button);
 }
 
-// OFFSET: 0x008CE860
-// FUNCTION: fn_49239
-void UISelectCartWnd::RefreshCartTypes() {
-  const int level = g_session.m_level;
+// OFFSET: 0x008CE770
+// FUNCTION: fn_52373
+void UISelectCartWnd::CollectCartTypes(int level) {
   this->cartTypes.clear();
   const int levels[] = {0, 40, 65, 80, 90, 100, 110, 120, 130};
   for (int i = 0; i < 9; ++i) {
@@ -2090,6 +2089,12 @@ void UISelectCartWnd::RefreshCartTypes() {
   if (level > 100) {
     this->cartTypes.push_back(CART_TYPE_MAGIC);
   }
+}
+
+// OFFSET: 0x008CE860
+// FUNCTION: fn_49239
+void UISelectCartWnd::RefreshCartTypes() {
+  this->CollectCartTypes(g_session.m_level);
 
   int index = 0;
   for (std::vector<int>::iterator cart = this->cartTypes.begin(); cart != this->cartTypes.end(); ++cart, ++index) {
@@ -5273,6 +5278,14 @@ void UIEquipWnd::UpdateCharacterView(int reset) {
     view = 1;
   }
   mode->SendMsg(MM_REQ_CARTOFF, view, 0, 0, 0);
+}
+
+// OFFSET: 0x009099A0
+// FUNCTION: fn_52371
+void UIComboBoxIDWnd::SetOwner(UIWindow* owner) {
+  if (owner) {
+    this->m_owner = owner;
+  }
 }
 
 // OFFSET: 0x009099C0

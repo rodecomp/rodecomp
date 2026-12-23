@@ -21,6 +21,7 @@ public:
   void CartPosition(int index, int type, int* x, int* y);
   void ResizeForCount(int count);
   void RefreshCartTypes();
+  void CollectCartTypes(int level);
   void SelectCart(int id);
   void SetCartTypes(const char* types, int count, int context);
 
