@@ -37,6 +37,7 @@ public:
   void SendShopRequest();
   void AddActionButton();
   void SetSuspended(unsigned char suspend);
+  void LimitQuantity(int quantity, int limit, int* result);
   void SetItems(int count, const short* ids);
   int CommitPrice(int next);
   void PrintBuyList();

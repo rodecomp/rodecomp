@@ -3117,6 +3117,14 @@ void UISkillListWnd::StoreInfo() {
   }
 }
 
+// OFFSET: 0x00994820
+// FUNCTION: fn_52448
+void UIMerchantShopMakeWnd::LimitQuantity(int quantity, int limit, int* result) {
+  if (limit) {
+    *result = quantity <= limit ? quantity : limit;
+  }
+}
+
 // OFFSET: 0x00994840
 // FUNCTION: fn_13437
 void UIMerchantShopMakeWnd::SetSuspended(unsigned char suspend) {
