@@ -7,7 +7,8 @@
 
 class NFileLog {
 public:
-  // INLINED
+  // OFFSET: 0x00732DB0
+  // FUNCTION: fn_52924
   virtual ~NFileLog() {
     DeleteCriticalSection(&this->criticalSection);
   }
