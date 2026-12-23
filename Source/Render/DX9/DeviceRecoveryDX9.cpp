@@ -14,7 +14,7 @@ namespace {
 
 // OFFSET: 0x0054BB60
 // FUNCTION: fn_01913
-__declspec(noinline) HRESULT DeviceOwnerDX9::CheckState() {
+HRESULT DeviceOwnerDX9::CheckState() {
   if (!this->device) {
     return invalidDevice;
   }
