@@ -166,7 +166,6 @@ __forceinline void CRotateBgEffect::UpdateRing(CParticle* particle) {
 }
 
 // INLINED
-template <int form>
 static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex;
@@ -217,7 +216,6 @@ static __forceinline void UpdateSegmentVerticesBody(CRotateBgEffect* effect, CPa
 }
 
 // INLINED
-template <int form>
 static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* particle) {
   if (particle) {
     if (particle->columnIndex == 0) {
@@ -254,14 +252,14 @@ static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* 
       }
     }
 
-    UpdateSegmentVerticesBody<form>(effect, particle);
+    UpdateSegmentVerticesBody(effect, particle);
   }
 }
 
 
 // OFFSET: 0x00B73690
 // FUNCTION: fn_46068
-void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
+__forceinline void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -273,25 +271,21 @@ void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
     angle = static_cast<int>(particle->angle);
   }
 
-  const float cosine = g_cosTable[angle];
-  const float sine = g_sinTable[angle];
-  const float tiltCosine = g_cosTable[particle->phaseParameter];
   const float tiltSine = g_sinTable[particle->phaseParameter];
-  const float offsetX = tiltCosine * cosine;
-  const float offsetZ = tiltCosine * sine;
+  const float offsetX = g_cosTable[particle->phaseParameter] * g_cosTable[angle];
+  const float offsetZ = g_cosTable[particle->phaseParameter] * g_sinTable[angle];
 
   EffectPoint points[2];
   EffectPoint& innerEdge = points[0];
   EffectPoint& outerEdge = points[1];
-  const vector3d direction = {cosine, 0.0f, sine};
-  innerEdge.x = direction.x * particle->scale;
-  innerEdge.y = -particle->animationParameter;
-  innerEdge.z = direction.z * particle->scale;
+  const vector3d start = {g_cosTable[angle] * particle->scale, -particle->animationParameter, g_sinTable[angle] * particle->scale};
+  innerEdge.x = start.x;
+  innerEdge.y = start.y;
+  innerEdge.z = start.z;
   particle->vertices[3].x = innerEdge.x;
   particle->vertices[3].y = innerEdge.y;
   particle->vertices[3].z = innerEdge.z;
 
-  const EffectPoint start = innerEdge;
   outerEdge.x = start.x + offsetX;
   outerEdge.y = start.y - tiltSine;
   outerEdge.z = start.z + offsetZ;
@@ -357,51 +351,7 @@ void CRotateBgEffect::UpdateSegment(CParticle* particle) {
     }
   }
 
-  const int segment = particle->columnIndex;
-  const int step = static_cast<int>(particle->angleParameter / 21.0f);
-  int angle = static_cast<int>(step * segment + particle->angle) % 360;
-  if (particle->angleParameter == 360 && segment == 20) {
-    angle = static_cast<int>(particle->angle);
-  }
-
-  const float tiltSine = g_sinTable[particle->phaseParameter];
-  const float offsetX = g_cosTable[particle->phaseParameter] * g_cosTable[angle];
-  const float offsetZ = g_cosTable[particle->phaseParameter] * g_sinTable[angle];
-
-  EffectPoint points[2];
-  EffectPoint& innerEdge = points[0];
-  EffectPoint& outerEdge = points[1];
-  const vector3d start = {g_cosTable[angle] * particle->scale, -particle->animationParameter, g_sinTable[angle] * particle->scale};
-  innerEdge.x = start.x;
-  innerEdge.y = start.y;
-  innerEdge.z = start.z;
-  particle->vertices[3].x = innerEdge.x;
-  particle->vertices[3].y = innerEdge.y;
-  particle->vertices[3].z = innerEdge.z;
-
-  outerEdge.x = start.x + offsetX;
-  outerEdge.y = start.y - tiltSine;
-  outerEdge.z = start.z + offsetZ;
-  particle->vertices[1].x = outerEdge.x;
-  particle->vertices[1].y = outerEdge.y;
-  particle->vertices[1].z = outerEdge.z;
-
-  EffectPoint* previous = this->previousPoints;
-  if (segment != 0) {
-    particle->vertices[0].x = previous[1].x;
-    particle->vertices[0].y = previous[1].y;
-    particle->vertices[0].z = previous[1].z;
-    particle->vertices[2].x = previous[0].x;
-    particle->vertices[2].y = previous[0].y;
-    particle->vertices[2].z = previous[0].z;
-  }
-
-  previous[0].x = innerEdge.x;
-  previous[0].y = innerEdge.y;
-  previous[0].z = innerEdge.z;
-  previous[1].x = outerEdge.x;
-  previous[1].y = outerEdge.y;
-  previous[1].z = outerEdge.z;
+  this->UpdateSegmentVertices(particle);
 }
 
 // OFFSET: 0x00B729F0
@@ -418,7 +368,7 @@ void CRotateBgEffect::OnProcess() {
   for (auto it = this->segmentParticles.begin(); it != this->segmentParticles.end(); ++it) {
     CParticle* particle = *it;
     particle->position = this->positionVector;
-    UpdateSegmentBody<1>(this, particle);
+    UpdateSegmentBody(this, particle);
 
     ++particle->elapsedFrames;
   }
