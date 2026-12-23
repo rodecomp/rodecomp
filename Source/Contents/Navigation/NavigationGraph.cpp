@@ -228,8 +228,7 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
 
         next->GetLinkedInfo()->SetVisited(true);
         next->SetDepth(depth + 1);
-        NaviDataEntry entry(i, next, this->entries[i].cost + it->cost);
-        this->entries.push_back(entry);
+        this->entries.push_back(static_cast<const NaviDataEntry&>(NaviDataEntry(i, next, this->entries[i].cost + it->cost)));
       }
     }
 
