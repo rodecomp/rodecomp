@@ -186,23 +186,6 @@ void UIMakeTargetProcessWnd::OnLBtnDown(int x, int y) {
   }
 }
 
-#pragma pack(push, 1)
-struct UIMakeTargetProcessRecordHeader {
-  /* 0000 */ std::int16_t id;
-  /* 0002 */ std::uint32_t bytes;
-
-  // INLINED
-  UIMakeTargetProcessRecordHeader() : id(0), bytes(0) {
-  }
-
-  // INLINED
-  ~UIMakeTargetProcessRecordHeader() {
-    this->id = 0;
-    this->bytes = 0;
-  }
-};
-#pragma pack(pop)
-
 // OFFSET: 0x009A48C0
 // FUNCTION: fn_13617
 int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -263,8 +246,8 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    UIMakeTargetProcessRecordHeader header;
-    header = *reinterpret_cast<const UIMakeTargetProcessRecordHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
 
     if (REPLAY_CHUNK_MAKE_TARGET_PROCESS_BEGIN != header.id) {
@@ -272,7 +255,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const UIMakeTargetProcessRecordHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
 
       switch (header.id) {
