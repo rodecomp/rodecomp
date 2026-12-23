@@ -503,6 +503,12 @@ int CPlayer::AngleToDirection(float angle) {
   return (static_cast<int>(angle) + 180) / 45 % 8;
 }
 
+// OFFSET: 0x00DB5210
+// FUNCTION: fn_52439
+bool CPlayer::IsState75(int state) const {
+  return state == ST_UNKNOWN_75;
+}
+
 // OFFSET: 0x00DB5220
 // FUNCTION: fn_50881
 bool CPlayer::IsInFollowRange(CGameActor* target, int range) {

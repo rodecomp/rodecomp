@@ -240,6 +240,7 @@ public:
   static int AngleToDirection(float angle);
 
   bool IsSpecialState(int state) const;
+  bool IsState75(int state) const;
   bool IsInFollowRange(CGameActor* target, int range);
   void ProcessPreengagedMove();
   void ReapplySkillEffects();
