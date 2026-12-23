@@ -1,3 +1,4 @@
+#include "Client/Replay/Replay.h"
 #include "Contents/Messenger/MessengerMember.h"
 #include "Client/Mode/ModeDragState.h"
 #include "Contents/Skin/SkinMgr.h"
@@ -56,28 +57,6 @@
 #include <vector>
 
 namespace {
-#pragma pack(push, 1)
-  struct MessengerRecordHeader {
-    // INLINED
-    MessengerRecordHeader() : id(0), bytes(0) {
-    }
-
-    // INLINED
-    ~MessengerRecordHeader() {
-      this->id = 0;
-      this->bytes = 0;
-    }
-
-    // INLINED
-    void Clear() {
-      this->bytes = this->id = 0;
-    }
-
-    /* 0000 */ std::int16_t id;
-    /* 0002 */ std::uint32_t bytes;
-  };
-#pragma pack(pop)
-
   struct MiniPartyIconPosition {
     /* 0000 */ int x;
     /* 0004 */ int y;
@@ -270,7 +249,6 @@ static const char aMessage[] = "메시지";
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(MiniPartyIconPosition) == 12);
-static_assert(sizeof(MessengerRecordHeader) == 6);
 #endif
 
 // OFFSET: 0x007382E0
@@ -317,7 +295,7 @@ std::uint32_t MessengerMember::Deserialize(const std::vector<unsigned char>& dat
     return 0xFFFFFFFF;
   }
 
-  MessengerRecordHeader header;
+  ReplayTaggedRecordHeader header;
   header.Clear();
   std::memcpy(&header, data.data(), sizeof(header));
   std::uint32_t offset = 6;
