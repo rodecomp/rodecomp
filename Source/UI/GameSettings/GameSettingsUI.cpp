@@ -2987,29 +2987,32 @@ GameSettingsUI::CUIListPage* CUIGameSettingsUI::AddListPage() {
   return page;
 }
 
+// INLINED
+static void SetButtonDisabled(CUIButton* button, unsigned char disabled) {
+  button->disabled = disabled;
+  button->Invalidate();
+}
+
 // OFFSET: 0x00A1FB10
 // FUNCTION: fn_15391
 void CUIGameSettingsUI::OnCreate(int width, int height) {
   this->m_titleBar = new CUITitleBar();
   this->m_titleBar->SetSize(400, 17);
   this->m_titleBar->Move(0, 0);
-  {
-    CUITitleBar* titleBar = this->m_titleBar;
-    titleBar->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x078333BB9725B7C9ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x8F1B5BFD5F6175B5ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x8B3FEB5B8BD5C3C3ULL, char)));
-  }
+  this->m_titleBar->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x078333BB9725B7C9ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x8F1B5BFD5F6175B5ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x8B3FEB5B8BD5C3C3ULL).Text()
+  );
   this->AddChild(this->m_titleBar);
 
   CUIStaticText* title = new CUIStaticText();
   title->SetSize(100, 17);
   title->Move(18, 0);
-  {
-    title->SetText(OBFUSCATE_ARRAY_TEXT("게임 설정", 0x0BEB63A5C905B3A7ULL, char));
-  }
+  title->SetText(OBFUSCATE_KEY("게임 설정", 0x0BEB63A5C905B3A7ULL).Text());
   title->SetFitText(0);
   title->SetAlign(0, 6);
-  {
-    title->SetFont(std::string(OBFUSCATE_ARRAY_TEXT("Gulim", 0x8B65CD61012B5931ULL, char)));
-  }
+  title->SetFont(OBFUSCATE_KEY("Gulim", 0x8B65CD61012B5931ULL).Text());
   title->SetFontHeight(12);
   title->SetBold(0);
   title->SetColor(0);
@@ -3023,22 +3026,26 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   baseButton->SetSize(11, 11);
   baseButton->Move(3, 3);
   baseButton->SetOnClick([this]() { this->OnTitleIconClick(); });
-  baseButton->disabled = 0;
-  baseButton->Invalidate();
-  {
-    baseButton->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xF7530137154D8FE5ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x69FD1D9733D3CFC1ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xF5657D1F3DE5CDC7ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x1FDB81175D1557E3ULL, char)));
-  }
+  SetButtonDisabled(baseButton, 0);
+  baseButton->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xF7530137154D8FE5ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x69FD1D9733D3CFC1ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xF5657D1F3DE5CDC7ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x1FDB81175D1557E3ULL).Text()
+  );
   this->m_titleBar->AddChild(baseButton);
 
   CUIImageButton* closeButton = new CUIImageButton();
   closeButton->SetSize(11, 11);
   closeButton->Move(386, 3);
   closeButton->SetOnClick([this]() { this->OnTitleClose(); });
-  closeButton->disabled = 0;
-  closeButton->Invalidate();
-  {
-    closeButton->SetImages(std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xE3FB23537D2785BFULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xB7A76BF9CD41F99FULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x732B390D63FD47D7ULL, char)), std::string(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x71A509DB43792991ULL, char)));
-  }
+  SetButtonDisabled(closeButton, 0);
+  closeButton->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xE3FB23537D2785BFULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xB7A76BF9CD41F99FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0x732B390D63FD47D7ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0x71A509DB43792991ULL).Text()
+  );
   this->m_titleBar->SetSecondButton(closeButton);
 
   this->m_currentPage = new GameSettingsUI::CUIBasicPage();
@@ -3059,192 +3066,138 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   static_cast<UIWindow*>(this->m_pages[2])->Move(0, 34);
 
   this->m_tab = new CUITab();
-  auto& tab = this->m_tab;
-  tab->SetSize(400, 18);
-  tab->Move(0, 17);
-  tab->SetOnChange([this](CUITabButton* button) { this->OnTabChanged(button); });
-  this->AddChild(tab);
+  this->m_tab->SetSize(400, 18);
+  this->m_tab->Move(0, 17);
+  this->m_tab->SetOnChange([this](CUITabButton* button) { this->OnTabChanged(button); });
+  this->AddChild(this->m_tab);
 
   CUITabButton* basicButton = new CUITabButton();
   basicButton->SetSize(72, 18);
   basicButton->Move(0, 0);
   basicButton->SetOnClick([this]() { this->OnBasicTabClick(); });
-  basicButton->disabled = 0;
-  basicButton->Invalidate();
+  SetButtonDisabled(basicButton, 0);
   basicButton->SetId(0);
-  {
-    std::string label(OBFUSCATE_ARRAY_TEXT("기본 설정", 0xDD69EDFFA18F537DULL, char));
-    basicButton->SetText(label);
-  }
+  basicButton->SetText(OBFUSCATE_KEY("기본 설정", 0xDD69EDFFA18F537DULL).Text());
   basicButton->SetFitText(0);
   basicButton->SetAlign(6, 6);
-  {
-    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0x8BBF792B47E72173ULL, char));
-    basicButton->SetFont(font);
-  }
+  basicButton->SetFont(OBFUSCATE_KEY("Gulim", 0x8BBF792B47E72173ULL).Text());
   basicButton->SetFontHeight(12);
   basicButton->SetBold(0);
   basicButton->SetTextColors(0, 0, 0, 0x808080);
   basicButton->SetShadow(0, 0xFFFFFF);
   basicButton->SetOutline(0, 0xFFFFFF);
   basicButton->SetSkinColors(0, 0, 0, 0, 3, 1);
-  tab->AddChild(basicButton);
+  this->m_tab->AddChild(basicButton);
 
   CUITabButton* effectButton = new CUITabButton();
   effectButton->SetSize(72, 18);
   effectButton->Move(71, 0);
   effectButton->SetOnClick([this]() { this->OnEffectTabClick(); });
-  effectButton->disabled = 0;
-  effectButton->Invalidate();
+  SetButtonDisabled(effectButton, 0);
   effectButton->SetId(1);
-  {
-    std::string label(OBFUSCATE_ARRAY_TEXT("이펙트 설정", 0xB3CF9BEB7963DB89ULL, char));
-    effectButton->SetText(label);
-  }
+  effectButton->SetText(OBFUSCATE_KEY("이펙트 설정", 0xB3CF9BEB7963DB89ULL).Text());
   effectButton->SetFitText(0);
   effectButton->SetAlign(6, 6);
-  {
-    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0xB5D7B5AF4FEDFF57ULL, char));
-    effectButton->SetFont(font);
-  }
+  effectButton->SetFont(OBFUSCATE_KEY("Gulim", 0xB5D7B5AF4FEDFF57ULL).Text());
   effectButton->SetFontHeight(12);
   effectButton->SetBold(0);
   effectButton->SetTextColors(0, 0, 0, 0x808080);
   effectButton->SetShadow(0, 0xFFFFFF);
   effectButton->SetOutline(0, 0xFFFFFF);
   effectButton->useSkinColors = 1;
-  tab->AddChild(effectButton);
+  this->m_tab->AddChild(effectButton);
 
   CUITabButton* controlButton = new CUITabButton();
   controlButton->SetSize(72, 18);
   controlButton->Move(142, 0);
   controlButton->SetOnClick([this]() { this->OnControlTabClick(); });
-  controlButton->disabled = 0;
-  controlButton->Invalidate();
+  SetButtonDisabled(controlButton, 0);
   controlButton->SetId(2);
-  {
-    std::string label(OBFUSCATE_ARRAY_TEXT("컨트롤 설정", 0x9B9D51AD3515F779ULL, char));
-    controlButton->SetText(label);
-  }
+  controlButton->SetText(OBFUSCATE_KEY("컨트롤 설정", 0x9B9D51AD3515F779ULL).Text());
   controlButton->SetFitText(0);
   controlButton->SetAlign(6, 6);
-  {
-    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0x038535BB092533B7ULL, char));
-    controlButton->SetFont(font);
-  }
+  controlButton->SetFont(OBFUSCATE_KEY("Gulim", 0x038535BB092533B7ULL).Text());
   controlButton->SetFontHeight(12);
   controlButton->SetBold(0);
   controlButton->SetTextColors(0, 0, 0, 0x808080);
   controlButton->SetShadow(0, 0xFFFFFF);
   controlButton->SetOutline(0, 0xFFFFFF);
   controlButton->SetSkinColors(0, 0, 0, 0, 3, 1);
-  tab->AddChild(controlButton);
+  this->m_tab->AddChild(controlButton);
 
   CUITabButton* graphicsButton = new CUITabButton();
   graphicsButton->SetSize(72, 18);
   graphicsButton->Move(213, 0);
   graphicsButton->SetOnClick([this]() { this->OnGraphicsTabClick(); });
-  graphicsButton->disabled = 0;
-  graphicsButton->Invalidate();
+  SetButtonDisabled(graphicsButton, 0);
   graphicsButton->SetId(3);
-  {
-    std::string label(OBFUSCATE_ARRAY_TEXT("그래픽 설정", 0xFB2BC75769E777D3ULL, char));
-    graphicsButton->SetText(label);
-  }
+  graphicsButton->SetText(OBFUSCATE_KEY("그래픽 설정", 0xFB2BC75769E777D3ULL).Text());
   graphicsButton->SetFitText(0);
   graphicsButton->SetAlign(6, 6);
-  {
-    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0x91493751EF33B5FDULL, char));
-    graphicsButton->SetFont(font);
-  }
+  graphicsButton->SetFont(OBFUSCATE_KEY("Gulim", 0x91493751EF33B5FDULL).Text());
   graphicsButton->SetFontHeight(12);
   graphicsButton->SetBold(0);
   graphicsButton->SetTextColors(0, 0, 0, 0x808080);
   graphicsButton->SetShadow(0, 0xFFFFFF);
   graphicsButton->SetOutline(0, 0xFFFFFF);
   graphicsButton->SetSkinColors(0, 0, 0, 0, 3, 1);
-  tab->AddChild(graphicsButton);
+  this->m_tab->AddChild(graphicsButton);
 
   CUITabButton* etcButton = new CUITabButton();
   etcButton->SetSize(72, 18);
   etcButton->Move(284, 0);
   etcButton->SetOnClick([this]() { this->OnEtcTabClick(); });
-  etcButton->disabled = 0;
-  etcButton->Invalidate();
+  SetButtonDisabled(etcButton, 0);
   etcButton->SetId(4);
-  {
-    std::string label(OBFUSCATE_ARRAY_TEXT("기타 설정", 0x6BC977B3B5993503ULL, char));
-    etcButton->SetText(label);
-  }
+  etcButton->SetText(OBFUSCATE_KEY("기타 설정", 0x6BC977B3B5993503ULL).Text());
   etcButton->SetFitText(0);
   etcButton->SetAlign(6, 6);
-  {
-    std::string font(OBFUSCATE_ARRAY_TEXT("Gulim", 0xB5F3F779237315F3ULL, char));
-    etcButton->SetFont(font);
-  }
+  etcButton->SetFont(OBFUSCATE_KEY("Gulim", 0xB5F3F779237315F3ULL).Text());
   etcButton->SetFontHeight(12);
   etcButton->SetBold(0);
   etcButton->SetTextColors(0, 0, 0, 0x808080);
   etcButton->SetShadow(0, 0xFFFFFF);
   etcButton->SetOutline(0, 0xFFFFFF);
   etcButton->SetSkinColors(0, 0, 0, 0, 3, 1);
-  tab->AddChild(etcButton);
+  this->m_tab->AddChild(etcButton);
 
   this->m_pageContainer = new CUIImageButton();
   this->m_pageContainer->SetSize(42, 20);
   this->m_pageContainer->Move(5, 326);
   this->m_pageContainer->SetOnClick([this]() { this->ResetToDefaults(); });
-  {
-    CUIImageButton* button = this->m_pageContainer;
-    button->disabled = 0;
-    button->Invalidate();
-  }
-  {
-    CUIImageButton* button = this->m_pageContainer;
-    std::string inactive(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset.bmp", 0x875FCDF1E7A1795FULL, char));
-    std::string pressed(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset_a.bmp", 0xB96B77B7255F8569ULL, char));
-    std::string hover(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset_b.bmp", 0x9BE3EF737387AD79ULL, char));
-    std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_reset.bmp", 0x67DD5BAB1919D9D1ULL, char));
-    button->SetImages(normal, hover, pressed, inactive);
-  }
+  SetButtonDisabled(this->m_pageContainer, 0);
+  this->m_pageContainer->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\btn_reset.bmp", 0x67DD5BAB1919D9D1ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_reset_b.bmp", 0x9BE3EF737387AD79ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_reset_a.bmp", 0xB96B77B7255F8569ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_reset.bmp", 0x875FCDF1E7A1795FULL).Text()
+  );
   this->AddChild(this->m_pageContainer);
 
   this->m_applyButton = new CUIImageButton();
   this->m_applyButton->SetSize(42, 20);
   this->m_applyButton->Move(301, 326);
   this->m_applyButton->SetOnClick([this]() { this->OnApply(); });
-  {
-    CUIImageButton* button = this->m_applyButton;
-    button->disabled = 0;
-    button->Invalidate();
-  }
-  {
-    CUIImageButton* button = this->m_applyButton;
-    std::string inactive(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply.bmp", 0x11CB35636377DD07ULL, char));
-    std::string pressed(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply_a.bmp", 0x79DF094DD9616575ULL, char));
-    std::string hover(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply_b.bmp", 0x9D8F2D37BFFD61B7ULL, char));
-    std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_apply.bmp", 0x072D2D872D259D5BULL, char));
-    button->SetImages(normal, hover, pressed, inactive);
-  }
+  SetButtonDisabled(this->m_applyButton, 0);
+  this->m_applyButton->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\btn_apply.bmp", 0x072D2D872D259D5BULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_apply_b.bmp", 0x9D8F2D37BFFD61B7ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_apply_a.bmp", 0x79DF094DD9616575ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_apply.bmp", 0x11CB35636377DD07ULL).Text()
+  );
   this->AddChild(this->m_applyButton);
 
   this->m_closeButton = new CUIImageButton();
   this->m_closeButton->SetSize(42, 20);
   this->m_closeButton->Move(348, 326);
   this->m_closeButton->SetOnClick([this]() { this->OnCloseButton(); });
-  {
-    CUIImageButton* button = this->m_closeButton;
-    button->disabled = 0;
-    button->Invalidate();
-  }
-  {
-    CUIImageButton* button = this->m_closeButton;
-    std::string inactive(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close.bmp", 0x1F1D51274373C1FDULL, char));
-    std::string pressed(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close_a.bmp", 0x3D371F5B0F7F9327ULL, char));
-    std::string hover(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close_b.bmp", 0x6BF729E30729CF29ULL, char));
-    std::string normal(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\btn_close.bmp", 0x4755C1355575FD37ULL, char));
-    button->SetImages(normal, hover, pressed, inactive);
-  }
+  SetButtonDisabled(this->m_closeButton, 0);
+  this->m_closeButton->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\btn_close.bmp", 0x4755C1355575FD37ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_close_b.bmp", 0x6BF729E30729CF29ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_close_a.bmp", 0x3D371F5B0F7F9327ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_close.bmp", 0x1F1D51274373C1FDULL).Text()
+  );
   this->AddChild(this->m_closeButton);
 
   basicButton->page = this->m_currentPage;
@@ -3252,7 +3205,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   effectButton->page = this->m_pages[0];
   controlButton->page = this->m_pages[1];
   etcButton->page = this->m_pages[2];
-  tab->Select(basicButton);
+  this->m_tab->Select(basicButton);
 }
 
 // OFFSET: 0x00A40C40
