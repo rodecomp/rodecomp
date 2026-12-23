@@ -9,9 +9,9 @@
 #include <cstring>
 
 namespace {
-  struct GroundVertex : RenderVertex {
+  struct ScreenVertex : RenderVertex {
     // INLINED
-    GroundVertex() {
+    ScreenVertex() {
       this->x = 0.0f;
       this->y = 0.0f;
       this->z = 0.0f;
@@ -22,37 +22,32 @@ namespace {
       this->v = 0.0f;
     }
   };
-
-  // INLINED
-  __forceinline void SubmitGroundQuad(const float* matrix, const GroundQuad& quad, bool clip) {
-    GroundVertex vertices[4];
-
-    for (unsigned corner = 0; corner < 4; ++corner) {
-      g_renderer->Project(quad.vertices[corner].position, matrix, vertices[corner]);
-    }
-
-    if (clip && !GroundQuadVisible(vertices)) {
-      return;
-    }
-
-    for (unsigned corner = 0; corner < 4; ++corner) {
-      vertices[corner].u = quad.vertices[corner].u;
-      vertices[corner].v = quad.vertices[corner].v;
-      vertices[corner].diffuse = quad.vertices[corner].color;
-      vertices[corner].diffuseChannels.alpha = 0x80;
-    }
-
-    RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
-    std::memcpy(primitive->vertices, vertices, sizeof(vertices));
-    primitive->texture = quad.texture;
-    g_renderer->Submit(primitive, 0x800);
-  }
 }
 
 // OFFSET: 0x00AC2530
 // FUNCTION: fn_17593
 void GroundGeometry::DrawSide(const float* matrix, const GroundQuad& quad, bool clip) {
-  SubmitGroundQuad(matrix, quad, clip);
+  ScreenVertex vertices[4];
+
+  for (unsigned corner = 0; corner < 4; ++corner) {
+    g_renderer->Project(quad.vertices[corner].position, matrix, vertices[corner]);
+  }
+
+  if (clip && !GroundQuadVisible(vertices)) {
+    return;
+  }
+
+  for (unsigned corner = 0; corner < 4; ++corner) {
+    vertices[corner].u = quad.vertices[corner].u;
+    vertices[corner].v = quad.vertices[corner].v;
+    vertices[corner].diffuse = quad.vertices[corner].color;
+    vertices[corner].diffuseChannels.alpha = 0x80;
+  }
+
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  std::memcpy(primitive->vertices, vertices, sizeof(vertices));
+  primitive->texture = quad.texture;
+  g_renderer->Submit(primitive, 0x800);
 }
 
 // OFFSET: 0x00AC19A0
@@ -71,7 +66,7 @@ void GroundGeometry::Draw(const float* matrix, const int* rectangle, bool clip) 
         cell.frame = g_renderer->frame;
 
         if (cell.top) {
-          SubmitGroundQuad(matrix, *cell.top, clip);
+          this->DrawSide(matrix, *cell.top, clip);
         }
 
         if (cell.side2) {

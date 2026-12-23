@@ -135,7 +135,7 @@ public:
   void DrawWaterCell(int column, int row, GroundCell& cell, const float* matrix, const float* ambient);
   void DrawLegacyWaterCell(int row, int column, GroundCell& cell, const float* matrix, const float* ambient);
   __declspec(noinline) void DrawLightmapped(const float* matrix, const GroundQuad& quad, bool clip);
-  __declspec(noinline) void DrawSide(const float* matrix, const GroundQuad& quad, bool clip);
+  void DrawSide(const float* matrix, const GroundQuad& quad, bool clip);
   void WorldColor(vector3d position, std::uint32_t* output) const;
   void LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const;
   bool TerrainCellCorners(int column, int row, float* vertices) const;
