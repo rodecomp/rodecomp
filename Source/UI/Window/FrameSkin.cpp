@@ -34,17 +34,13 @@ CUIRegisterMgr* Singleton<CUIRegisterMgr>::s_instance = nullptr;
 // FUNCTION: fn_14469
 CUIFrameWnd::~CUIFrameWnd() {
   if (this->m_ownsBackgroundColor) {
-    if (CUIRegisterMgr::s_instance == nullptr) {
-      CUIRegisterMgr::s_instance = new (std::nothrow) CUIRegisterMgr;
-    }
-    CUIRegisterMgr::s_instance->windowPositions[static_cast<int>(this->geometry.id)] = POINT{this->geometry.x, this->geometry.y};
+    auto& windowPositions = CUIRegisterMgr::GetInstance()->windowPositions;
+    windowPositions[static_cast<int>(this->geometry.id)] = POINT{this->geometry.x, this->geometry.y};
   }
 
   if (this->m_ownsBorderColor) {
-    if (CUIRegisterMgr::s_instance == nullptr) {
-      CUIRegisterMgr::s_instance = new (std::nothrow) CUIRegisterMgr;
-    }
-    CUIRegisterMgr::s_instance->windowSizes[static_cast<int>(this->geometry.id)] = SIZE{this->geometry.width, this->geometry.height};
+    auto& windowSizes = CUIRegisterMgr::GetInstance()->windowSizes;
+    windowSizes[static_cast<int>(this->geometry.id)] = SIZE{this->geometry.width, this->geometry.height};
   }
 }
 
