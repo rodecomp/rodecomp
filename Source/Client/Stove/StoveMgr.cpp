@@ -67,11 +67,7 @@ void CStoveMgr::FetchAllProducts() {
   allParam.SetPageNumber(1);
   allParam.SetPageSize(0x7FFFFFFF);
   IAP_FetchProducts(&allParam, OnStoveAllProductsFetched);
-  g_stoveWaitingCallback = true;
-  do {
-    Base_RunCallback();
-    Sleep(200);
-  } while (g_stoveWaitingCallback);
+  this->WaitForCallback();
   g_session.ClearInventoryCategoryItems(9);
   Stove::PCSDK::IAP::StovePCFetchProductParam categoryParam;
   if (this->m_environment == 2) {
@@ -82,11 +78,7 @@ void CStoveMgr::FetchAllProducts() {
   categoryParam.SetPageNumber(1);
   categoryParam.SetPageSize(0x7FFFFFFF);
   IAP_FetchProducts(&categoryParam, OnStoveCategoryProductsFetched);
-  g_stoveWaitingCallback = true;
-  do {
-    Base_RunCallback();
-    Sleep(200);
-  } while (g_stoveWaitingCallback);
+  this->WaitForCallback();
 }
 
 // OFFSET: 0x0063F030
@@ -95,11 +87,7 @@ void CStoveMgr::FetchStoveTermsAgreement() {
   Stove::PCSDK::IAP::StovePCTermsOption option;
   option.SetOperation(Stove::PCSDK::IAP::StovePCPaymentOperation::DEFAULT);
   IAP_FetchTermsAgreement(&option, OnStoveTermsAgreementFetched);
-  g_stoveWaitingCallback = true;
-  do {
-    Base_RunCallback();
-    Sleep(200);
-  } while (g_stoveWaitingCallback);
+  this->WaitForCallback();
 }
 
 // OFFSET: 0x0063E900
@@ -121,11 +109,7 @@ void CStoveMgr::FetchCategoryProducts() {
   param.SetPageNumber(1);
   param.SetPageSize(0x7FFFFFFF);
   IAP_FetchProducts(&param, OnStoveCategoryProductsFetched);
-  g_stoveWaitingCallback = true;
-  do {
-    Base_RunCallback();
-    Sleep(200);
-  } while (g_stoveWaitingCallback);
+  this->WaitForCallback();
 }
 
 struct AccessTokenFailureMessage {
@@ -648,11 +632,7 @@ void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
   option.SetOperation(Stove::PCSDK::IAP::StovePCPaymentOperation::DEFAULT);
   param.SetPurchaseOption(option);
   IAP_StartPurchase(&param, OnStovePurchaseStarted);
-  g_stoveWaitingCallback = true;
-  do {
-    Base_RunCallback();
-    Sleep(200);
-  } while (g_stoveWaitingCallback);
+  this->WaitForCallback();
   if (this->m_purchaseUrl.size() == 0) {
     constexpr auto parametersSourceText = OBFUSCATE_SOURCE("https://cs.onstove.com/service/RAGNAROK_IND", 0x69D345DB950F336DULL);
     const auto& parametersSource = parametersSourceText.data;
@@ -673,11 +653,7 @@ void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
     ShellExecuteA(nullptr, verb, file, parameters, nullptr, SW_SHOWNORMAL);
     if (g_windowMgr.Confirm(PurchaseCheckingMessage()().Text(), 2, true, false, 0, "메시지", 250, 170, 0) == ID_YES) {
       IAP_ConfirmPurchase(this->m_purchaseId, OnStovePurchaseConfirmed);
-      g_stoveWaitingCallback = true;
-      do {
-        Base_RunCallback();
-        Sleep(200);
-      } while (g_stoveWaitingCallback);
+      this->WaitForCallback();
     }
   }
 }
