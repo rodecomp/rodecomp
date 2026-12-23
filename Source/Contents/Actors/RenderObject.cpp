@@ -1613,7 +1613,13 @@ void CGameActor::SetState(int state, bool resetPosition) {
     }
   case ST_ATTACK:
   case ST_ATTACK2:
-    this->SetAction(action, 3, this->shapeShift == SHAPESHIFT_WEREWOLF ? 2 : 1);
+    if (this->shapeShift == SHAPESHIFT_WEREWOLF) {
+      this->SetAction(action, 3, 2);
+    } else if (this->shapeShift == SHAPESHIFT_WERERAPTOR) {
+      this->SetAction(action, 3, 1);
+    } else {
+      this->SetAction(action, 3, 1);
+    }
     if (this->render.state != ST_ATTACK2 && this->render.state != ST_ATTACK) {
       CRenderObject* target;
       bool faceTarget = false;
