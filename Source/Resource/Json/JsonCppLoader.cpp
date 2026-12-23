@@ -808,3 +808,12 @@ bool JsonCppLoader::GetStringListData(std::vector<std::string>* out) {
 
   return this->succeeded;
 }
+
+struct MapStringIntVectorDtor : std::map<std::string, std::vector<int>> {
+  ~MapStringIntVectorDtor();
+};
+
+// OFFSET: 0x00519FF0
+// FUNCTION: fn_52585
+MapStringIntVectorDtor::~MapStringIntVectorDtor() {
+}
