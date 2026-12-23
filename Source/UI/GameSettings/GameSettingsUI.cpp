@@ -1517,6 +1517,46 @@ std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderB
   return std::nullopt;
 }
 
+// OFFSET: 0x00A34720
+// FUNCTION: fn_52339
+template <>
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::HighlightItem(CUIListItem* item) {
+  for (GameSettingsUI::CUIComboItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+// OFFSET: 0x00A34770
+// FUNCTION: fn_52340
+template <>
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::HighlightItem(CUIListItem* item) {
+  for (GameSettingsUI::CUIComboItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+// OFFSET: 0x00A347C0
+// FUNCTION: fn_52341
+template <>
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::HighlightItem(CUIListItem* item) {
+  for (GameSettingsUI::CUIComboItem* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+// OFFSET: 0x00A1F170
+// FUNCTION: fn_52342
+template <>
+std::optional<std::string*> CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
 // OFFSET: 0x00A193A0
 // FUNCTION: fn_15341
 template <>
