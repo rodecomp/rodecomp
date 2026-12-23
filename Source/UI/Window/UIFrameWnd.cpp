@@ -945,27 +945,31 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       switch (rank) {
       case CHAT_ROOM_ROLE_OWNER:
         if (!(target == self)) {
-          this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_BAN)).c_str(), 0));
-          this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_GIVE_GIVE_ROOM_POWER)).c_str(), 1));
+          this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_BAN)).c_str(), MENUID_EXPEL));
+          this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_GIVE_GIVE_ROOM_POWER)).c_str(), MENUID_GIVE_ROOM_POWER));
         }
-        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEE_INFORMATION_OF_CHARACTER)).c_str(), 3));
+        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEE_INFORMATION_OF_CHARACTER)).c_str(), MENUID_QUERYINFO));
         if (g_serviceMode != ServerInstantEvent && !g_windowMgr.IsFriend(target.c_str()) && !(target == self)) {
-          this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), 21));
+          this->menuCommands.push_back(
+            MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), MENUID_ADD_TO_FRIEND_CHAR_LIST_FROM_WINDOW)
+          );
         }
-        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_CHANGE_ROOM_SETTING)).c_str(), 2));
+        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_CHANGE_ROOM_SETTING)).c_str(), MENUID_CHANGE_ROOM_SETTING));
         break;
       case CHAT_ROOM_ROLE_MEMBER:
-        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEE_INFORMATION_OF_CHARACTER)).c_str(), 3));
+        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_SEE_INFORMATION_OF_CHARACTER)).c_str(), MENUID_QUERYINFO));
         if (!g_windowMgr.IsFriend(target.c_str()) && !(target == self) && g_serviceMode != ServerInstantEvent) {
-          this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), 21));
+          this->menuCommands.push_back(
+            MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), MENUID_ADD_TO_FRIEND_CHAR_LIST_FROM_WINDOW)
+          );
         }
         break;
       }
     } else {
       if (rank == CHAT_ROOM_ROLE_OWNER) {
-        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_CHANGE_ROOM_SETTING)).c_str(), 2));
+        this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_CHANGE_ROOM_SETTING)).c_str(), MENUID_CHANGE_ROOM_SETTING));
       }
-      this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_WRITE_CHAT_TO_FILE)).c_str(), 11));
+      this->menuCommands.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_WRITE_CHAT_TO_FILE)).c_str(), MENUID_WRITE_CHAT_TO_FILE));
     }
 
     if (this->menuCommands.size() != 0) {
