@@ -253,10 +253,10 @@ std::pair<bool, BarterMarketEntry> UIExpandedBarterItemPurchaseWnd::GetEntryOrCh
           int column = 0;
           for (std::vector<BarterChunk16>::iterator chunk = it->chunks.begin(); chunk != it->chunks.end(); ++chunk, ++column) {
             if (x > column * 42 + 72 && x < column * 42 + 114) {
-              entry.field_0 = chunk->field_c;
-              entry.refine = chunk->field_4;
+              entry.itemType = chunk->itemType;
+              entry.refine = chunk->refine;
               char buffer[16] = {};
-              entry.name = _itoa(chunk->field_0, buffer, 10);
+              entry.name = _itoa(chunk->itemId, buffer, 10);
               return std::make_pair(true, entry);
             }
           }
@@ -291,10 +291,10 @@ std::pair<bool, BarterMarketEntry> UIExpandedBartermarketWnd::GetEntryOrChunkAt(
           int column = 0;
           for (std::vector<BarterChunk16>::iterator chunk = it->chunks.begin(); chunk != it->chunks.end(); ++chunk, ++column) {
             if (x > column * 42 + 72 && x < column * 42 + 114) {
-              entry.refine = chunk->field_4;
+              entry.refine = chunk->refine;
               char buffer[16] = {};
-              entry.name = _itoa(chunk->field_0, buffer, 10);
-              entry.field_0 = chunk->field_c;
+              entry.name = _itoa(chunk->itemId, buffer, 10);
+              entry.itemType = chunk->itemType;
               return std::make_pair(true, entry);
             }
           }
@@ -429,7 +429,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
 
     found.second.value = mode->drag.quantity;
     for (std::vector<BarterChunk16>::iterator chunk = found.second.chunks.begin(); chunk != found.second.chunks.end(); ++chunk) {
-      ITEM_INFO owned = g_session.LookupClientItemByIdentity(chunk->field_0);
+      ITEM_INFO owned = g_session.LookupClientItemByIdentity(chunk->itemId);
       if (owned.itemIndex > 0) {
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -437,8 +437,8 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
         return 0;
       }
 
-      if (g_session.HasItemCount(chunk->field_0, chunk->field_4) == true) {
-        if (this->GetInventoryItemCount(chunk->field_0, chunk->field_4) <= 0) {
+      if (g_session.HasItemCount(chunk->itemId, chunk->refine) == true) {
+        if (this->GetInventoryItemCount(chunk->itemId, chunk->refine) <= 0) {
           mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_EXCHANGE_ITEMS)), 255, 0, 0, 0);
@@ -492,7 +492,7 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
       }
     }
 
-    if (static_cast<__int64>(mode->drag.quantity * found.second.field_8) + g_expandedBarterMarketItemMgr->total > g_session.m_zeny) {
+    if (static_cast<__int64>(mode->drag.quantity * found.second.price) + g_expandedBarterMarketItemMgr->total > g_session.m_zeny) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_INSUFFICIENT_MONEY)), 255, 0, 0, 0);
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       break;
@@ -806,12 +806,12 @@ void UIExpandedBarterItemPurchaseWnd::OnMouseHover(int x, int y) {
   std::string text;
   int index = 1;
   for (std::vector<BarterChunk16>::iterator chunk = found.second.chunks.begin(); chunk != found.second.chunks.end(); ++chunk, ++index) {
-    ITEM_DESC description = FindItemDescription(chunk->field_0);
+    ITEM_DESC description = FindItemDescription(chunk->itemId);
     const char* name = description.identifiedName;
-    if (chunk->field_4 > 0) {
+    if (chunk->refine > 0) {
       text += "+";
       char buffer[12];
-      _itoa(chunk->field_4, buffer, 10);
+      _itoa(chunk->refine, buffer, 10);
       text += buffer;
       text += " ";
     }
@@ -840,12 +840,12 @@ void UIExpandedBartermarketWnd::OnMouseHover(int x, int y) {
   std::string text;
   int index = 1;
   for (std::vector<BarterChunk16>::iterator chunk = found.second.chunks.begin(); chunk != found.second.chunks.end(); ++chunk, ++index) {
-    ITEM_DESC description = FindItemDescription(chunk->field_0);
+    ITEM_DESC description = FindItemDescription(chunk->itemId);
     const char* name = description.identifiedName;
-    if (chunk->field_4 > 0) {
+    if (chunk->refine > 0) {
       text += "+";
       char buffer[12];
-      _itoa(chunk->field_4, buffer, 10);
+      _itoa(chunk->refine, buffer, 10);
       text += buffer;
       text += " ";
     }
@@ -886,12 +886,12 @@ void UIExpandedBarterPurchaseButton::OnMouseHover(int x, int y) {
   std::vector<BarterChunk16> chunks = *g_expandedBarterMarketItemMgr->GetChunks();
   int index = 0;
   for (std::vector<BarterChunk16>::iterator chunk = chunks.begin(); chunk != chunks.end();) {
-    ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(chunk->field_0));
+    ITEM_DESC description(ITEM_DESC::InlineCopy, FindItemDescription(chunk->itemId));
     if (index == 30) {
       text += "...";
       break;
     }
-    text += this->FormatChunkText(chunk->field_4, description.identifiedName, chunk->amount);
+    text += this->FormatChunkText(chunk->refine, description.identifiedName, chunk->amount);
     if (index != static_cast<int>(chunks.size()) - 1) {
       text += "\n";
     }
@@ -999,7 +999,7 @@ bool UIExpandedBarterItemPurchaseWnd::Purchase() {
       totals.insert(std::make_pair(it->name, it->value));
     }
 
-    const int type = it->field_0;
+    const int type = it->itemType;
     if (g_session.IsEquipItemType(type) == true || g_session.IsShadowItemType(type) == true) {
       ++count;
     } else {
@@ -1094,9 +1094,9 @@ void UIExpandedBarterItemPurchaseWnd::Paint() {
       ITEM_INFO chunkItem;
       chunkItem.quantity = chunk->amount * it->value;
       char itemId[33];
-      _itoa(chunk->field_0, itemId, 10);
+      _itoa(chunk->itemId, itemId, 10);
       chunkItem.itemId = itemId;
-      chunkItem.refiningLevel = chunk->field_4;
+      chunkItem.refiningLevel = chunk->refine;
       const int chunkX = 84 + chunkIndex * 42;
       this->DrawItemAndQuantity(chunkX - 8, y + 49, chunkItem, 1, 0);
       if (chunkItem.refiningLevel > 0) {
@@ -1108,7 +1108,7 @@ void UIExpandedBarterItemPurchaseWnd::Paint() {
     }
 
     char amount[23] = {};
-    StringFormat(amount, sizeof(amount), static_cast<std::size_t>(-1), "%d z", it->field_8 * it->value);
+    StringFormat(amount, sizeof(amount), static_cast<std::size_t>(-1), "%d z", it->price * it->value);
     this->DrawRightAlignedText(this->geometry.width - 20, y + 60, amount, 0, 0, 12, 0, 0);
 
     if (visible + 1 == this->rowCount) {
@@ -1166,7 +1166,7 @@ void UIExpandedBartermarketWnd::Paint() {
       this->DrawHoverRegion(40, y + 17);
     }
 
-    if (it->flag_30 == true) {
+    if (it->unlimited == true) {
       this->DrawItemIcon(44, y + 21, it->ToItemInfo(), 0);
     } else if (it->value == 0) {
       this->DrawItemAndQuantityAuxiliary(1, 44, y + 21, it->ToItemInfo(), 1, 0);
@@ -1185,9 +1185,9 @@ void UIExpandedBartermarketWnd::Paint() {
       ITEM_INFO chunkItem;
       chunkItem.quantity = chunk->amount;
       char itemId[33];
-      _itoa(chunk->field_0, itemId, 10);
+      _itoa(chunk->itemId, itemId, 10);
       chunkItem.itemId = itemId;
-      chunkItem.refiningLevel = chunk->field_4;
+      chunkItem.refiningLevel = chunk->refine;
       const int chunkX = 76 + chunkIndex * 42;
       if (it->value == 0) {
         this->DrawItemAndQuantityAuxiliary(1, chunkX, y + 49, chunkItem, 1, 0);
@@ -1203,7 +1203,7 @@ void UIExpandedBartermarketWnd::Paint() {
     }
 
     char amount[23] = {};
-    StringFormat(amount, sizeof(amount), static_cast<std::size_t>(-1), "%d z", it->field_8);
+    StringFormat(amount, sizeof(amount), static_cast<std::size_t>(-1), "%d z", it->price);
     this->DrawRightAlignedText(this->geometry.width - 20, y + 60, amount, 0, 0, 12, 0, 0);
 
     if (visible + 1 == this->rowCount) {

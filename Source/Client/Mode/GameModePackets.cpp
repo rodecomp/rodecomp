@@ -9376,9 +9376,9 @@ void CGameMode::ReceiveBarterMarketItemList(const unsigned char* data) {
     item.currencyItemId = record.currencyItemId;
     item.currencyAmount = record.currencyAmount;
     item.value = record.amount;
-    item.flag_24 = true;
-    item.amount = record.weight / 10;
-    item.flag_38 = record.amount == -1;
+    item.identified = true;
+    item.weight = record.weight / 10;
+    item.unlimited = record.amount == -1;
     item.id = record.index;
     item.location = record.location;
     item.viewSprite = record.viewSprite;
@@ -10506,9 +10506,9 @@ namespace {
     /* 0000 */ int itemId;
     /* 0004 */ std::uint16_t type;
     /* 0006 */ int amount;
-    /* 000A */ int price;
+    /* 000A */ int weight;
     /* 000E */ int index;
-    /* 0012 */ int weight;
+    /* 0012 */ int price;
     /* 0016 */ int chunkCount;
   };
 
@@ -10516,13 +10516,13 @@ namespace {
     /* 0000 */ int itemId;
     /* 0004 */ std::uint16_t type;
     /* 0006 */ int amount;
-    /* 000A */ int price;
+    /* 000A */ int weight;
     /* 000E */ int index;
-    /* 0012 */ int weight;
+    /* 0012 */ int price;
     /* 0016 */ std::uint16_t viewSprite;
     /* 0018 */ int location;
     /* 001C */ int chunkCount;
-    /* 0020 */ int currency;
+    /* 0020 */ int refine;
   };
 
   struct ExpandedBarterListPacket {
@@ -10558,22 +10558,22 @@ void CGameMode::ReceiveExpandedBarterMarketItemList2(const unsigned char* data) 
     _itoa(record.itemId, number, 10);
     entry.name = number;
     cursor += sizeof(record);
-    entry.field_0 = record.type;
+    entry.itemType = record.type;
     entry.value = record.amount;
-    entry.factor = static_cast<float>(record.price / 10);
+    entry.weight = static_cast<float>(record.weight / 10);
     entry.id = record.index;
-    entry.field_8 = record.weight;
+    entry.price = record.price;
     entry.location = record.location;
     entry.viewSprite = record.viewSprite;
-    entry.refine = record.currency;
+    entry.refine = record.refine;
     for (std::int64_t j = 0; j < record.chunkCount; ++j) {
       ExpandedBarterChunkRecord source;
       memcpy_s(&source, sizeof(source), cursor, sizeof(source));
       BarterChunk16 chunk;
-      chunk.field_0 = source.itemId;
-      chunk.field_4 = source.refine;
+      chunk.itemId = source.itemId;
+      chunk.refine = source.refine;
       chunk.amount = source.amount;
-      chunk.field_c = source.type;
+      chunk.itemType = source.type;
       entry.chunks.push_back(chunk);
       cursor += sizeof(source);
     }
@@ -10602,18 +10602,18 @@ void CGameMode::ReceiveExpandedBarterMarketItemList(const unsigned char* data) {
     _itoa(record.itemId, number, 10);
     entry.name = number;
     cursor += sizeof(record);
-    entry.field_0 = record.type;
+    entry.itemType = record.type;
     entry.value = record.amount;
-    entry.factor = static_cast<float>(record.price / 10);
+    entry.weight = static_cast<float>(record.weight / 10);
     entry.id = record.index;
-    entry.field_8 = record.weight;
+    entry.price = record.price;
     for (int j = 0; j < record.chunkCount; ++j) {
       const ExpandedBarterChunkRecord source = *reinterpret_cast<const ExpandedBarterChunkRecord*>(cursor);
       BarterChunk16 chunk;
-      chunk.field_0 = source.itemId;
-      chunk.field_4 = source.refine;
+      chunk.itemId = source.itemId;
+      chunk.refine = source.refine;
       chunk.amount = source.amount;
-      chunk.field_c = source.type;
+      chunk.itemType = source.type;
       entry.chunks.push_back(chunk);
       cursor += sizeof(source);
     }
@@ -26664,9 +26664,9 @@ void CGameMode::ProcessIncomingPackets() {
         item.itemType = entry.type;
         item.currencyItemId = entry.currencyNameId;
         item.currencyAmount = entry.currencyAmount;
-        item.flag_24 = true;
-        item.amount = entry.weight / 10;
-        item.flag_38 = entry.amount == -1;
+        item.identified = true;
+        item.weight = entry.weight / 10;
+        item.unlimited = entry.amount == -1;
         item.id = entry.index;
         g_barterMarketItemMgr->PushItem(item);
       }
@@ -30892,9 +30892,9 @@ void CGameMode::ReceiveBarterMarketItemInfo(const unsigned char* data) {
     item.itemType = entry.type;
     item.currencyItemId = entry.currencyNameId;
     item.currencyAmount = entry.currencyAmount;
-    item.flag_24 = true;
-    item.amount = entry.weight / 10;
-    item.flag_38 = entry.amount == -1;
+    item.identified = true;
+    item.weight = entry.weight / 10;
+    item.unlimited = entry.amount == -1;
     item.id = entry.index;
     g_barterMarketItemMgr->PushItem(item);
   }

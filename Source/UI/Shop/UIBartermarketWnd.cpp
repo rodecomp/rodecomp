@@ -252,13 +252,13 @@ __declspec(noinline) ITEM_INFO BarterMarketItem::ToItemInfo() const {
 // FUNCTION: fn_18077
 __declspec(noinline) ITEM_INFO BarterMarketEntry::ToItemInfo() const {
   ITEM_INFO item;
-  item.itemType = this->field_0;
+  item.itemType = this->itemType;
   item.quantity = this->value;
-  item.price = this->field_8;
+  item.price = this->price;
   item.itemId = this->name;
   item.refiningLevel = this->refine;
   item.identified = 1;
-  item.priceFactor = static_cast<std::uint16_t>(this->factor);
+  item.priceFactor = static_cast<std::uint16_t>(this->weight);
   item.location = this->location;
   item.sprite = this->viewSprite;
   return item;
@@ -966,7 +966,7 @@ void UIBartermarketWnd::Paint() {
       this->FillRegion(x + 72, y + 19, this->geometry.width - 88, 28, RGB(hoverRed, hoverGreen, hoverBlue));
     }
 
-    if (it->flag_38 == true) {
+    if (it->unlimited == true) {
       this->DrawItemIcon(x + 44, (y + 21), it->ToItemInfo(), 0);
     } else {
       this->DrawItemAndQuantity(x + 44, (y + 21), it->ToItemInfo(), 0, 0);

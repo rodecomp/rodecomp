@@ -172,7 +172,7 @@ void CBarterMarketItemMgr::TakeStockQuantity(const BarterMarketItem& item)
   std::list<BarterMarketItem>::iterator it = std::find_if(this->items.begin(), itemsEnd, [&item](const BarterMarketItem& entry) {
     return entry.id == item.id;
   });
-  if (it != itemsEnd && !it->flag_38) {
+  if (it != itemsEnd && !it->unlimited) {
     it->value -= item.value;
     if (it->value <= 0) {
       this->items.erase(it);
@@ -211,7 +211,7 @@ void CBarterMarketItemMgr::RestoreStockQuantity(const BarterMarketItem& item)
     return entry.id == item.id;
   });
   if (found != this->items.end()) {
-    if (!found->flag_38) {
+    if (!found->unlimited) {
       found->value += item.value;
     }
   } else {
@@ -399,7 +399,7 @@ int CBarterMarketItemMgr::GetAmountById(int id)
 {
   for (std::list<BarterMarketItem>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
     if (id == it->id) {
-      return it->amount;
+      return it->weight;
     }
   }
   return -1;
@@ -418,7 +418,7 @@ float CBarterMarketItemMgr::GetTotalAmount()
 {
   float total = 0.0f;
   for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
-    total += (float)(it->amount * it->value);
+    total += (float)(it->weight * it->value);
   }
   return total;
 }
@@ -494,7 +494,7 @@ void CExpandedBarterMarketItemMgr::RemoveEntryQuantity(const BarterMarketEntry& 
 void CExpandedBarterMarketItemMgr::TakeItemQuantity(const BarterMarketEntry& entry)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
-    if (entry.id == it->id && !it->flag_30) {
+    if (entry.id == it->id && !it->unlimited) {
       it->value -= entry.value;
       if (it->value < 0) {
         it->value = 0;
@@ -509,7 +509,7 @@ void CExpandedBarterMarketItemMgr::TakeItemQuantity(const BarterMarketEntry& ent
 void CExpandedBarterMarketItemMgr::RemoveChunkQuantity(BarterChunk16 chunk, int count)
 {
   for (std::vector<BarterChunk16>::iterator target = this->chunks.begin(); target != this->chunks.end(); ++target) {
-    if (target->field_0 == chunk.field_0 && target->field_4 == chunk.field_4) {
+    if (target->itemId == chunk.itemId && target->refine == chunk.refine) {
       target->amount -= chunk.amount * count;
       if (target->amount <= 0) {
         this->chunks.erase(target);
@@ -526,14 +526,14 @@ void CExpandedBarterMarketItemMgr::AddChunkQuantity(BarterChunk16 chunk, int cou
   for (std::vector<BarterChunk16>::iterator target = this->chunks.begin();; ++target) {
     if (target == this->chunks.end()) {
       BarterChunk16 added;
-      added.field_0 = chunk.field_0;
-      added.field_4 = chunk.field_4;
+      added.itemId = chunk.itemId;
+      added.refine = chunk.refine;
       added.amount = chunk.amount * count;
-      added.field_c = chunk.field_c;
+      added.itemType = chunk.itemType;
       this->chunks.push_back(added);
       break;
     }
-    if (target->field_0 == chunk.field_0 && target->field_4 == chunk.field_4) {
+    if (target->itemId == chunk.itemId && target->refine == chunk.refine) {
       target->amount += chunk.amount * count;
       break;
     }
@@ -546,7 +546,7 @@ void CExpandedBarterMarketItemMgr::RecalculateTotal()
 {
   this->total = 0;
   for (std::vector<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it) {
-    this->total += it->field_8 * it->value;
+    this->total += it->price * it->value;
   }
 }
 
@@ -556,7 +556,7 @@ void CExpandedBarterMarketItemMgr::RestoreItemQuantity(const BarterMarketEntry& 
 {
   for (std::vector<BarterMarketEntry>::iterator found = this->items.begin(); found != this->items.end(); ++found) {
     if (entry.id == found->id) {
-      if (!found->flag_30) {
+      if (!found->unlimited) {
         found->value += entry.value;
       }
       return;
@@ -668,7 +668,7 @@ float CExpandedBarterMarketItemMgr::GetItemFactorById(int id)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
     if (id == it->id) {
-      return it->factor;
+      return it->weight;
     }
   }
   return -1.0f;
@@ -713,7 +713,7 @@ float CExpandedBarterMarketItemMgr::GetWeightedTotal()
 {
   float total = 0.0f;
   for (std::vector<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it) {
-    total += (float)it->value * it->factor;
+    total += (float)it->value * it->weight;
   }
   return total;
 }
@@ -724,24 +724,24 @@ void CExpandedBarterMarketItemMgr::AddItem(const BarterMarketEntry& source)
 {
   BarterMarketEntry entry;
   entry.value = source.value;
-  entry.field_0 = source.field_0;
+  entry.itemType = source.itemType;
   entry.name = source.name;
   entry.location = source.location;
   entry.viewSprite = source.viewSprite;
-  entry.flag_24 = true;
+  entry.identified = true;
   entry.refine = source.refine;
   for (std::vector<BarterChunk16>::const_iterator it = source.chunks.begin(); it != source.chunks.end(); ++it) {
     BarterChunk16 chunk;
-    chunk.field_0 = it->field_0;
-    chunk.field_4 = it->field_4;
+    chunk.itemId = it->itemId;
+    chunk.refine = it->refine;
     chunk.amount = it->amount;
-    chunk.field_c = it->field_c;
+    chunk.itemType = it->itemType;
     entry.chunks.push_back(chunk);
   }
   entry.id = source.id;
-  entry.flag_30 = source.value == -1;
-  entry.factor = source.factor;
-  entry.field_8 = source.field_8;
+  entry.unlimited = source.value == -1;
+  entry.weight = source.weight;
+  entry.price = source.price;
   this->items.push_back(entry);
 }
 
@@ -976,8 +976,8 @@ bool CExpandedBarterMarketItemMgr::HasRequiredItems()
     std::multimap<int, ITEM_INFO>::iterator it = this->itemInfos.begin();
     bool found = false;
     while (it != this->itemInfos.end()) {
-      if (std::atoi(it->second.itemId.c_str()) == chunk->field_0) {
-        if (chunk->field_4 <= 0 || it->second.refiningLevel >= chunk->field_4) {
+      if (std::atoi(it->second.itemId.c_str()) == chunk->itemId) {
+        if (chunk->refine <= 0 || it->second.refiningLevel >= chunk->refine) {
           const int available = it->second.quantity;
           if (available > required) {
             it->second.quantity = available - required;
@@ -1014,7 +1014,7 @@ bool CExpandedBarterMarketItemMgr::TakeRequiredItem(const BarterChunk16& chunk)
   int required = chunk.amount;
   for (std::multimap<int, ITEM_INFO>::iterator it = this->itemInfos.begin(); it != this->itemInfos.end();) {
     ITEM_INFO& item = it->second;
-    if (std::atoi(item.itemId.c_str()) == chunk.field_0 && (chunk.field_4 <= 0 || item.refiningLevel >= chunk.field_4)) {
+    if (std::atoi(item.itemId.c_str()) == chunk.itemId && (chunk.refine <= 0 || item.refiningLevel >= chunk.refine)) {
       const int available = item.quantity;
       if (available > required) {
         item.quantity = available - required;

@@ -14,12 +14,12 @@ struct BarterMarketItem {
   /* 0018 */ int value = 0;
   /* 001C */ int itemType = 0;
   /* 0020 */ int price = 0;
-  /* 0024 */ bool flag_24 = true;
+  /* 0024 */ bool identified = true;
   /* 0028 */ int currencyAmount = 0;
   /* 002C */ int currencyItemId = 0;
-  /* 0030 */ int amount = 0;
+  /* 0030 */ int weight = 0;
   /* 0034 */ int field_34 = 0;
-  /* 0038 */ bool flag_38 = false;
+  /* 0038 */ bool unlimited = false;
   /* 003C */ int id = -1;
   /* 0040 */ int location = 0;
   /* 0044 */ int viewSprite = 0;
@@ -80,23 +80,23 @@ private:
 static_assert(sizeof(CBarterMarketItemMgr) == 0x20);
 
 struct BarterChunk16 {
-  /* 0000 */ int field_0 = 0;
-  /* 0004 */ int field_4 = 0;
+  /* 0000 */ int itemId = 0;
+  /* 0004 */ int refine = 0;
   /* 0008 */ int amount = 0;
-  /* 000C */ int field_c = 0;
+  /* 000C */ int itemType = 0;
 
   ~BarterChunk16() {}
 };
 
 struct BarterMarketEntry {
-  /* 0000 */ int field_0 = 0;
+  /* 0000 */ int itemType = 0;
   /* 0004 */ int value = 0;
-  /* 0008 */ int field_8 = 0;
+  /* 0008 */ int price = 0;
   /* 000C */ std::string name;
-  /* 0024 */ bool flag_24 = true;
+  /* 0024 */ bool identified = true;
   /* 0028 */ int refine = 0;
-  /* 002C */ float factor = 0.0f;
-  /* 0030 */ bool flag_30 = false;
+  /* 002C */ float weight = 0.0f;
+  /* 0030 */ bool unlimited = false;
   /* 0034 */ int id = 0;
   /* 0038 */ int location = 0;
   /* 003C */ int viewSprite = 0;
