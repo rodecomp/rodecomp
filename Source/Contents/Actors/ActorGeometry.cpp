@@ -46,6 +46,13 @@ void CGameActor::AdjustDummyDirection(int& direction) {
   }
 }
 
+// OFFSET: 0x00CA9470
+// FUNCTION: fn_52440
+vector3d CRenderObject::GetVelocityTo(float x, float y, float z, float speed) const {
+  const float scale = speed / this->CalcDist(x, y, z);
+  return vector3d{(x - this->placement.position.x) * scale, (y - this->placement.position.y) * scale, (z - this->placement.position.z) * scale};
+}
+
 // OFFSET: 0x00CA9530
 // FUNCTION: fn_51769
 void CGameActor::SetAccel(float value) {

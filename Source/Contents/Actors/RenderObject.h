@@ -61,6 +61,7 @@ public:
   float CalcDist(float x, float z) const;
   float CalcDist(float x, float y, float z) const;
   bool GetTargetPos(std::uint32_t targetAid, vector3d& targetPos) const;
+  vector3d GetVelocityTo(float x, float y, float z, float speed) const;
   void UpdateTlvertex(const float* matrix);
   __declspec(noinline) void SetAnimationSpeed(float speed);
   void SetActionSpeed(float speed);
