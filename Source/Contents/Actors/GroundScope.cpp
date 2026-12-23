@@ -162,10 +162,9 @@ void CGroundScope::Render(int argument) {
       SetUV(uv, 1, u1 * cosine + v0 * sine, -u1 * sine + v0 * cosine);
       SetUV(uv, 2, u0 * cosine + v1 * sine, -u0 * sine + v1 * cosine);
       SetUV(uv, 3, u1 * cosine + v1 * sine, -u1 * sine + v1 * cosine);
-      SetUV(uv, 0, (uv[0] + center) / this->m_size, (uv[1] + center) / this->m_size);
-      SetUV(uv, 1, (uv[2] + center) / this->m_size, (uv[3] + center) / this->m_size);
-      SetUV(uv, 2, (uv[4] + center) / this->m_size, (uv[5] + center) / this->m_size);
-      SetUV(uv, 3, (uv[6] + center) / this->m_size, (uv[7] + center) / this->m_size);
+      for (int corner = 0; corner < 4; ++corner) {
+        SetUV(uv, corner, (uv[corner * 2] + center) / this->m_size, (uv[corner * 2 + 1] + center) / this->m_size);
+      }
 
       switch (this->m_skillId) {
         case GC_POISONSMOKE:
