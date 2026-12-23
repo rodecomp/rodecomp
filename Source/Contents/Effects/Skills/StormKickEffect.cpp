@@ -163,26 +163,13 @@ void CStormKickEffect::UpdateStorm(CParticle* particle) {
   }
 
   EffectPoint corners[4];
-  angle += 90;
-  angle = angle % 360;
-  corners[0].x = radius * g_cosTable[angle];
-  corners[0].y = height - 1.0f;
-  corners[0].z = radius * g_sinTable[angle];
-  angle += 90;
-  angle = angle % 360;
-  corners[1].x = radius * g_cosTable[angle];
-  corners[1].y = height - 1.0f;
-  corners[1].z = radius * g_sinTable[angle];
-  angle += 90;
-  angle = angle % 360;
-  corners[2].x = radius * g_cosTable[angle];
-  corners[2].y = height - 1.0f;
-  corners[2].z = radius * g_sinTable[angle];
-  angle += 90;
-  angle = angle % 360;
-  corners[3].x = radius * g_cosTable[angle];
-  corners[3].y = height - 1.0f;
-  corners[3].z = radius * g_sinTable[angle];
+  for (int corner = 0; corner < 4; ++corner) {
+    angle += 90;
+    angle = angle % 360;
+    corners[corner].x = radius * g_cosTable[angle];
+    corners[corner].y = height - 1.0f;
+    corners[corner].z = radius * g_sinTable[angle];
+  }
 
   particle->vertices[0].x = corners[2].x;
   particle->vertices[0].y = corners[2].y;
