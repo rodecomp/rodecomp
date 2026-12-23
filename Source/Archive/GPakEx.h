@@ -145,6 +145,8 @@ namespace GPakEx {
 
   template <CipherDir DIR, class BASE> class BlockCipherFinal : public BASE {
   public:
+    // OFFSET: 0x00649930
+    // FUNCTION: fn_52553
     ~BlockCipherFinal() override = default;
     bool IsForwardTransformation() const override;
   };
@@ -361,7 +363,6 @@ namespace GPakEx {
 
       /* 0004 */ FixedSecureBlock<std::uint32_t, 8> m_key{};
 
-      ~Base() override = default;
       unsigned int BlockSize() const override;
       unsigned int KeyLength() const override;
       void SetKey(std::span<const std::uint8_t> key) override;
