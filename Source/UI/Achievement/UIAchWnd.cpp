@@ -1125,6 +1125,15 @@ UIAchTracingWnd::UIAchTracingWnd() : UIFrameWnd(0) {
   this->info = nullptr;
 }
 
+// OFFSET: 0x007BA2C0
+// FUNCTION: fn_52806
+template <>
+constexpr std::_Tidy_guard<std::vector<SessionRecord6178Entry>>::~_Tidy_guard() {
+  if (_Target) {
+    _Target->_Tidy();
+  }
+}
+
 // OFFSET: 0x007BA3A0
 // FUNCTION: fn_48523
 UIAchTracingWnd::~UIAchTracingWnd() = default;
