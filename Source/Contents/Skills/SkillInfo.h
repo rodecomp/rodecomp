@@ -740,6 +740,7 @@ public:
   static const char* DisplayName(int skillId);
   static const char* IdName(int skillId);
   static bool UsesLevel(int skillId);
+  static bool UsesAp(int skillId);
 
   /* 0004 */ std::int32_t available;
   /* 0008 */ std::int32_t id;

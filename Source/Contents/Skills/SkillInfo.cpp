@@ -318,6 +318,7 @@ public:
 class CSkillAction_DK_DRAGONIC_PIERCE : public CSkillAction {
 public:
   int GetDirection(float angle);
+  bool IsValidDirection(unsigned int direction);
   int GetSkillAttackMotion() override;
   void OnSkillCast(int level, CGameActor* source) override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
@@ -649,6 +650,12 @@ int CSkillAction_DK_DRAGONIC_PIERCE::GetDirection(float angle) {
     return 3;
   }
   return -1;
+}
+
+// OFFSET: 0x00781B40
+// FUNCTION: fn_52363
+bool CSkillAction_DK_DRAGONIC_PIERCE::IsValidDirection(unsigned int direction) {
+  return direction <= 3;
 }
 
 // OFFSET: 0x00780830
@@ -986,6 +993,13 @@ const char* CSkillInfo::IdName(int skillId) {
 bool CSkillInfo::UsesLevel(int skillId) {
   bool result = false;
   return g_session.m_hotkeyScript->Call("IsLevelUseSkill", "d>b", skillId, &result) ? result : false;
+}
+
+// OFFSET: 0x00774660
+// FUNCTION: fn_52364
+bool CSkillInfo::UsesAp(int skillId) {
+  bool result = false;
+  return g_session.m_hotkeyScript->Call("IsSkillUsesAp", "d>b", skillId, &result) ? result : false;
 }
 
 // OFFSET: 0x007745B0
