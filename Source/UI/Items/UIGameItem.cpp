@@ -116,8 +116,7 @@ void CUIGameItem::OnRBtnDown(int, int) {
     return;
   }
 
-  WindowManagerWindows& windows = g_windowMgr;
-  UIWindow* window = windows.EnsureWindow(WID_ITEMCOLLECTIONWND);
+  UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
   if (window != nullptr) {
     window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->itemInfo), 0, 0, 0);
   }
