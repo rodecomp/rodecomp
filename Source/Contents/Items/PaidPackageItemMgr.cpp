@@ -30,15 +30,6 @@ CPaidPackageItemMgr::~CPaidPackageItemMgr() = default;
 void CPaidPackageItemMgr::Init() {
 }
 
-// INLINED
-inline CSelectPackageItemMgr* SelectPackageItemMgr() {
-  if (!CSelectPackageItemMgr::s_instance) {
-    CSelectPackageItemMgr::s_instance = new (std::nothrow) CSelectPackageItemMgr;
-  }
-
-  return CSelectPackageItemMgr::s_instance;
-}
-
 // OFFSET: 0x006D2E30
 // FUNCTION: fn_06536
 void CPaidPackageItemMgr::AddItem(int itemId) {
@@ -55,7 +46,7 @@ void CPaidPackageItemMgr::AddItem(int itemId) {
     }
   }
 
-  CSelectPackageItemMgr* selectPackages = SelectPackageItemMgr();
+  CSelectPackageItemMgr* selectPackages = CSelectPackageItemMgr::GetInstance();
   std::map<int, std::map<int, SelectPackageTab>>::iterator selectPackage = selectPackages->m_packages.find(itemId);
   if (selectPackage == selectPackages->m_packages.end()) {
     return;
@@ -63,7 +54,7 @@ void CPaidPackageItemMgr::AddItem(int itemId) {
 
   this->m_items.insert(itemId);
   for (std::pair<const int, SelectPackageTab>& tab : selectPackage->second) {
-    std::optional<std::vector<ITEM_INFO>*> items = SelectPackageItemMgr()->FindItems(itemId, tab.first);
+    std::optional<std::vector<ITEM_INFO>*> items = CSelectPackageItemMgr::GetInstance()->FindItems(itemId, tab.first);
     if (items) {
       for (ITEM_INFO& item : **items) {
         this->AddItem(std::atoi(item.itemId.c_str()));
@@ -114,11 +105,7 @@ int CPaidPackageItemMgr::LuaAddItemSold(lua_State* L) {
   }
 
   const int itemId = static_cast<int>(lua_tonumber(L, -1));
-  if (!CPaidPackageItemMgr::s_instance) {
-    CPaidPackageItemMgr::s_instance = new (std::nothrow) CPaidPackageItemMgr;
-  }
-
-  CPaidPackageItemMgr::s_instance->AddItem(itemId);
+  CPaidPackageItemMgr::GetInstance()->AddItem(itemId);
   return 2;
 }
 
