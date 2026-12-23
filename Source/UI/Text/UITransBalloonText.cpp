@@ -187,7 +187,7 @@ void UITransBalloonText::Paint() {
       this->DrawShadowedText(6, y, this->m_lines[index].c_str(), 0, color, this->m_outlineColor, family, height, 0);
     }
 
-    y += this->TextHeight(this->m_lines[index].c_str(), 0, 0, this->m_fontHeight, 0, 0) + 4;
+    y += this->TextHeight(this->m_lines[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0, 0) + 4;
   }
 }
 
