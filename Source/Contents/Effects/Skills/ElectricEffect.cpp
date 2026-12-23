@@ -419,30 +419,13 @@ __declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* partic
 // FUNCTION: fn_19007
 void CElectricEffect::Render() {
   for (auto it = this->bolts.begin(); it != this->bolts.end(); ++it) {
-    CParticle* bolt = *it;
-    if (bolt && static_cast<unsigned>(bolt->columnIndex - 1) <= 17 && bolt->groupIndex > 0) {
-      const int frame = bolt->columnIndex;
-      const int alpha = bolt->alpha;
-      const int faded = alpha - frame * 5;
-      bolt->alpha = faded >= 0 ? faded : 0;
-      bolt->SetColor(static_cast<short>(frame * 6), static_cast<short>(frame * 6), 255);
-      ParticleQuad quad;
-      quad.billboard = false;
-      quad.unused = false;
-      quad.depth = true;
-      quad.left = 0.0f;
-      quad.right = 1.0f;
-      quad.top = static_cast<float>(bolt->columnIndex - 1) / 21.0f;
-      quad.bottom = static_cast<float>(bolt->columnIndex) / 21.0f;
-      bolt->Render(quad);
-      bolt->alpha = alpha;
-    }
+    this->RenderParticle(*it);
   }
 }
 
 // OFFSET: 0x00B4FA20
 // FUNCTION: fn_46286
-__declspec(noinline) void CElectricEffect::RenderParticle(CParticle* particle) {
+void CElectricEffect::RenderParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
