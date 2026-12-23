@@ -119,7 +119,7 @@ void CTexture::Draw(int x, int y, int width, int height, std::uint32_t color) {
   primitive->quad[1] = QuadVertex(xy[1].x, xy[0].y, 0.00001f, 0.99999f, color, 0xFFFFFFFF, uv[1].x, uv[0].y);
   primitive->quad[2] = QuadVertex(xy[0].x, xy[1].y, 0.00001f, 0.99999f, color, 0xFFFFFFFF, uv[0].x, uv[1].y);
   primitive->quad[3] = QuadVertex(xy[1].x, xy[1].y, 0.00001f, 0.99999f, color, 0xFFFFFFFF, uv[1].x, uv[1].y);
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
 
 // OFFSET: 0x00544610
@@ -135,7 +135,7 @@ void CTexture::Stretch(int x, int y, int width, int height) {
   primitive->quad[1] = QuadVertex(xy[1].x, xy[0].y, 0.00001f, 0.99999f, 0xFFFFFFFF, 0xFFFFFFFF, uv[1].x, uv[0].y);
   primitive->quad[2] = QuadVertex(xy[0].x, xy[1].y, 0.00001f, 0.99999f, 0xFFFFFFFF, 0xFFFFFFFF, uv[0].x, uv[1].y);
   primitive->quad[3] = QuadVertex(xy[1].x, xy[1].y, 0.00001f, 0.99999f, 0xFFFFFFFF, 0xFFFFFFFF, uv[1].x, uv[1].y);
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
 
 // OFFSET: 0x00544840
@@ -151,5 +151,5 @@ void CTexture::StretchTintedTo(int x, int y, int width, int height, std::uint32_
   primitive->quad[1] = QuadVertex(xy[1].x, xy[0].y, 0.00001f, 0.99999f, color, 0xFFFFFFFF, uv[1].x, uv[0].y);
   primitive->quad[2] = QuadVertex(xy[0].x, xy[1].y, 0.00001f, 0.99999f, color, 0xFFFFFFFF, uv[0].x, uv[1].y);
   primitive->quad[3] = QuadVertex(xy[1].x, xy[1].y, 0.00001f, 0.99999f, 0xFFFFFFFF, 0xFFFFFFFF, uv[1].x, uv[1].y);
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
