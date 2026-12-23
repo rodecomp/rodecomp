@@ -3081,3 +3081,14 @@ void UISpriteButton::SetSprite(const char* name) {
 // FUNCTION: fn_10666
 UIHeadsprButton::UIHeadsprButton() : UISpriteButton() {
 }
+
+using AllocTreeUiWindowPointNode = std::allocator<std::_Tree_node<std::pair<UIWindow* const, tagPOINT>, void*>>;
+
+struct TreeUiWindowPointNodeAllocDtor : std::_Tree_temp_node_alloc<AllocTreeUiWindowPointNode> {
+  ~TreeUiWindowPointNodeAllocDtor();
+};
+
+// OFFSET: 0x007CC3F0
+// FUNCTION: fn_52560
+TreeUiWindowPointNodeAllocDtor::~TreeUiWindowPointNodeAllocDtor() {
+}
