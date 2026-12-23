@@ -84,6 +84,8 @@ struct SignBoardInfo {
 class CSignBoardMgr {
 public:
   CSignBoardMgr();
+  // OFFSET: 0x0081F920
+  // FUNCTION: fn_52473
   ~CSignBoardMgr() { this->ShrinkEntries(); }
 
   void Initialize();
