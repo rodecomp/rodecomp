@@ -1680,6 +1680,26 @@ CUISubTab::CUISubTab() : CUIListItem(), labelText(nullptr), stampImage(nullptr),
 // FUNCTION: fn_51327
 CUISubTab::~CUISubTab() = default;
 
+// OFFSET: 0x009DA2B0
+// FUNCTION: fn_52745
+CUIItemInfo::~CUIItemInfo() = default;
+
+// OFFSET: 0x009DA490
+// FUNCTION: fn_52746
+CUIMonsterInfo::~CUIMonsterInfo() = default;
+
+// OFFSET: 0x009DA5A0
+// FUNCTION: fn_52747
+CUIQuestInfo::~CUIQuestInfo() = default;
+
+// OFFSET: 0x009DA650
+// FUNCTION: fn_52748
+CUITab::~CUITab() = default;
+
+// OFFSET: 0x009DA6B0
+// FUNCTION: fn_52749
+CUITabInfo::~CUITabInfo() = default;
+
 // OFFSET: 0x009D9550
 // FUNCTION: fn_14282
 CUITab::CUITab()

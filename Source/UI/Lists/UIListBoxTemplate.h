@@ -70,6 +70,7 @@ public:
 class CUITab : public CUIListItem {
 public:
   CUITab();
+  ~CUITab() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void SetSelected(bool selected) override;
@@ -88,6 +89,7 @@ public:
 class CUIItemInfo : public CUIListItem {
 public:
   CUIItemInfo();
+  ~CUIItemInfo() override;
   int GetEquipLocation();
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -110,8 +112,8 @@ public:
 
 class CUIMonsterInfo : public CUIListItem {
 public:
-  ~CUIMonsterInfo() override = default;
   __declspec(noinline) CUIMonsterInfo();
+  ~CUIMonsterInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;
@@ -127,6 +129,7 @@ public:
 class CUIQuestInfo : public CUIListItem {
 public:
   CUIQuestInfo();
+  ~CUIQuestInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void SetTitle(int id);
@@ -145,6 +148,7 @@ public:
 class CUITabInfo : public CUIListItem {
 public:
   __declspec(noinline) CUITabInfo();
+  ~CUITabInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
 
