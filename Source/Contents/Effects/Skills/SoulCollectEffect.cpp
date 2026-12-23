@@ -181,9 +181,9 @@ __forceinline void CSoulCollectEffect::UpdateParticle(CParticle* particle) {
 
     const int step = 360 / std::min(5u, pairs);
     const float angle = (static_cast<float>(step * (index - group * 5)) + this->rotationParameter) / 180.0f * 3.141592f;
-    const float cosine = ClientCos(angle) * g_projectionDepthOffset;
-    const float sine = ClientSin(angle) * g_projectionDepthOffset;
-    particle->position = vector3d{sine + this->position[0], this->position[1] - g_projectionDepthOffset, cosine + this->position[2]};
+    const float cosine = ClientCos(angle) * 10.0f;
+    const float sine = ClientSin(angle) * 10.0f;
+    particle->position = vector3d{sine + this->position[0], this->position[1] - 10.0f, cosine + this->position[2]};
   } else {
     particle->alpha = 0;
   }
