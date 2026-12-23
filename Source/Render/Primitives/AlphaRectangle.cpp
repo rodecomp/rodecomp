@@ -42,5 +42,5 @@ void DrawAlphaRectangle(int x, int y, int width, int height, std::uint32_t color
   primitive->quad[3].u = 0.0f;
   primitive->quad[3].v = 0.0f;
   primitive->quad[3].diffuse = color;
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
