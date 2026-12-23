@@ -291,16 +291,13 @@ void CCashEmotionMgr::HideSuggestions() {
 void CCashEmotionMgr::RefreshCommands() {
   this->ClearCommands();
 
-  const unsigned int now = this->ToServerTime(_time32(nullptr));
+  const unsigned int now = this->GetServerTime();
   for (auto& shortcut : this->m_shortcuts) {
     for (const CashEmotionEntry entry : shortcut.second->entries) {
       const int packId = entry.packId;
       const int emotionId = entry.emotionId;
-      if (this->basePackId != packId && !this->IsOwnedPack(packId)) {
-        const CashEmotionPack* pack = this->GetPack(packId);
-        if (!pack || !pack->IsAvailable(now)) {
-          continue;
-        }
+      if (this->basePackId != packId && !this->IsOwnedPack(packId) && !this->IsPackAvailable(now, packId)) {
+        continue;
       }
 
       auto it = std::as_const(this->m_commands).find(shortcut.first);
@@ -410,9 +407,7 @@ std::vector<int> CCashEmotionMgr::FindBaseEmotions(const char* filter) {
 // OFFSET: 0x00599C60
 // FUNCTION: fn_02945
 CashEmotionTable* CCashEmotionMgr::GetBasePackEmotions() {
-  const int packId = this->basePackId;
-  auto it = this->m_emotionsByPack.find(packId);
-  return this->m_emotionsByPack.end() != it ? &it->second : nullptr;
+  return this->GetPackEmotionTable(this->basePackId);
 }
 
 // OFFSET: 0x00599CA0
@@ -523,7 +518,7 @@ int CCashEmotionMgr::GetEarliestExpiry() {
 
 // OFFSET: 0x0059A040
 // FUNCTION: fn_02951
-__declspec(noinline) CashEmotionTable* CCashEmotionMgr::GetPackEmotionTable(int packId) {
+CashEmotionTable* CCashEmotionMgr::GetPackEmotionTable(int packId) {
   auto it = this->m_emotionsByPack.find(packId);
   if (this->m_emotionsByPack.end() != it) {
     return &it->second;
@@ -1071,7 +1066,7 @@ bool CCashEmotionMgr::PlayEmotion(int packId, int emotionId) {
 bool CCashEmotionMgr::RemoveExpiredPacks() {
   bool expired = false;
   auto* listWnd = g_windowMgr.cashEmotionListWnd;
-  const __time32_t now = this->ToServerTime(_time32(nullptr));
+  const __time32_t now = this->GetServerTime();
 
   auto isExpired = [&](const auto& entry) { return entry.second.IsBefore(now + 1); };
 
@@ -1130,7 +1125,7 @@ void CCashEmotionMgr::RemoveOwnedPack(int packId, bool refresh, bool clearExpiry
 // FUNCTION: fn_02979
 std::pair<bool, int> CCashEmotionMgr::RefreshUnownedPacks() {
   bool changed = false;
-  const unsigned int now = this->ToServerTime(_time32(nullptr));
+  const unsigned int now = this->GetServerTime();
 
   std::unordered_map<int, char> owned;
   for (int packId : this->m_ownedPacks) {
