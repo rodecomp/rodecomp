@@ -188,28 +188,28 @@ int UIGradeEnchantWnd::SuccessRate() {
 // OFFSET: 0x007E7400
 // FUNCTION: fn_46576
 inline void UIGradeEnchant_BtnEnhancedDown::InitializeBitmaps() {
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_down.bmp", 0, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_down_over.bmp", 1, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_down_pick.bmp", 2, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_down.bmp", BUTTON_STATE_NORMAL, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_down_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_down_pick.bmp", BUTTON_STATE_PRESSED, 0);
   this->Resize(this->BitmapWidth(), this->BitmapHeight());
 }
 
 // OFFSET: 0x007E7450
 // FUNCTION: fn_46577
 inline void UIGradeEnchant_BtnEnhancedUp::InitializeBitmaps() {
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_up.bmp", 0, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_up_over.bmp", 1, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_up_pick.bmp", 2, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_up.bmp", BUTTON_STATE_NORMAL, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_up_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_chance_up_pick.bmp", BUTTON_STATE_PRESSED, 0);
   this->Resize(this->BitmapWidth(), this->BitmapHeight());
 }
 
 // OFFSET: 0x007E74A0
 // FUNCTION: fn_46578
 inline void UIGradeEnchant_BtnStart::InitializeBitmaps() {
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start.bmp", 0, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start_over.bmp", 1, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start_press.bmp", 2, 0);
-  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start_disable.bmp", 3, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start.bmp", BUTTON_STATE_NORMAL, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->SetBitmap("유저인터페이스\\grade_enchant\\btn_start_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->Resize(this->BitmapWidth(), this->BitmapHeight());
 }
 
@@ -263,10 +263,10 @@ void UIGradeEnchantWnd::OnCreate(int, int) {
   this->AddChild(this->enhancedDownButton);
 
   auto* help = new UIBitmapButton();
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_normal.bmp", 0, 0);
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_over.bmp", 1, 0);
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", 2, 0);
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", 3, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_over.bmp", BUTTON_STATE_HOVER, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   help->SetSize(help->BitmapWidth(), help->BitmapHeight());
   help->Move(140, 100);
   help->SetTooltip(LookupMessage(MSI_CHECK_PROBABILITY));
