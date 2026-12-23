@@ -118,11 +118,10 @@ void CLightSphereEffect::CreateRayParticles(int param) {
 }
 
 // INLINED
-template <bool kUseUpdatedPhase>
-static __forceinline void SetRayVertices(CParticle* particle, int phase) {
+static __forceinline void SetRayVertices(CParticle* particle, const int& phase) {
   EffectPoint points[3];
   const int pitch = particle->phaseParameter;
-  const float radius = particle->scale * g_sinTable[kUseUpdatedPhase ? phase : particle->angleParameter] + particle->scale;
+  const float radius = particle->scale * g_sinTable[phase] + particle->scale;
   const int yaw = static_cast<int>(particle->angle);
   const float flat = radius * g_cosTable[pitch];
   const float corner0X = flat * g_cosTable[yaw];
@@ -172,7 +171,7 @@ void CLightSphereEffect::UpdateRayVertices(CParticle* particle) {
     return;
   }
 
-  SetRayVertices<false>(particle, 0);
+  SetRayVertices(particle, particle->angleParameter);
 }
 
 // OFFSET: 0x00B6CDB0
@@ -397,7 +396,7 @@ void CLightSphereEffect::UpdateRay(CParticle* particle) {
   const int previous = particle->angleParameter;
   const int phase = (previous + 1 + std::ranges::max(std::rand() % 2, 0)) % 360;
   particle->angleParameter = phase;
-  SetRayVertices<true>(particle, phase);
+  SetRayVertices(particle, phase);
 }
 
 // OFFSET: 0x00B6D990
