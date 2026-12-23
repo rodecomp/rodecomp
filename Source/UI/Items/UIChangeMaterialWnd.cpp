@@ -333,8 +333,8 @@ void UIChangeMaterialWnd::SelectEntry(const MaterialListEntry* entry) {
   }
 
   this->m_materials.clear();
-  this->m_resultItem.SetItemId(entry->results.front().itemId);
-  this->m_resultItem.quantity = entry->results.front().count;
+  this->m_resultItem.SetItemId(entry->results.begin()->itemId);
+  this->m_resultItem.quantity = entry->results.begin()->count;
 
   for (auto it = entry->materials.begin(); it != entry->materials.end(); ++it) {
     ITEM_INFO info;
@@ -353,11 +353,11 @@ void UIChangeMaterialWnd::SelectEntry(const MaterialListEntry* entry) {
     }
     this->m_resultAmount = total > 1000 ? total : 1000;
     this->m_resultText = static_cast<const std::string&>(FormatOwnedString(
-      LookupMessage(MSI_CHANGE_MATERIAL_MESSAGE), ItemDisplayName(entry->results.front().itemId).c_str(), entry->results.front().count,
-      entry->results.back().count
+      LookupMessage(MSI_CHANGE_MATERIAL_MESSAGE), ItemDisplayName(entry->results.begin()->itemId).c_str(), entry->results.begin()->count,
+      entry->results.rbegin()->count
     ));
   } else {
-    this->m_resultAmount = entry->results.front().rate;
+    this->m_resultAmount = entry->results.begin()->rate;
     this->m_resultText = "";
   }
 
