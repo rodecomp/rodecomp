@@ -55,15 +55,14 @@ void UIComboBoxEx::OnMouseMove(int x, int y) {
 // FUNCTION: fn_11435
 void UIComboBoxEx::OnLBtnUp(int x, int y) {
   this->selected = this->LineAt(x, y);
-  auto& windows = g_windowMgr;
 
-  if (UIWindow* target = windows.LookupWindow(static_cast<WindowId>(this->targetId))) {
+  if (UIWindow* target = g_windowMgr.LookupWindow(static_cast<WindowId>(this->targetId))) {
     target->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->selected, 0, 0, 0);
   } else if (this->parent) {
     this->parent->SendMsg(nullptr, UM_COMBOBOX_SELECTED, this->selected, 0, 0, 0);
   }
 
-  windows.CloseWindow(WID_COMBOBOXWND);
+  g_windowMgr.CloseWindow(WID_COMBOBOXWND);
 }
 
 namespace {
