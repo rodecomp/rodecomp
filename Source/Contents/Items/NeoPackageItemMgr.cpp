@@ -57,7 +57,7 @@ inline int CNeoPackageItemMgr::ResolvePackageId(int itemId) {
 
 // OFFSET: 0x006D2140
 // FUNCTION: fn_06524
-__declspec(noinline) std::optional<std::map<int, PackageGroup>*> CNeoPackageItemMgr::FindPackage(int itemId) {
+std::optional<std::map<int, PackageGroup>*> CNeoPackageItemMgr::FindPackage(int itemId) {
   int packageId = this->ResolvePackageId(itemId);
 
   return FindGroups(this->m_packages, packageId);
@@ -107,7 +107,7 @@ bool CNeoPackageItemMgr::LoadScript() {
 
 // OFFSET: 0x006D24B0
 // FUNCTION: fn_06526
-__declspec(noinline) bool CNeoPackageItemMgr::HasPackage(int itemId) {
+bool CNeoPackageItemMgr::HasPackage(int itemId) {
   const auto end = this->m_packages.end();
   int packageId = this->ResolvePackageId(itemId);
 
