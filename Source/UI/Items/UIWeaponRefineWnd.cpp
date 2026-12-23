@@ -49,23 +49,6 @@ void UIWeaponRefineWnd::Paint() {
   this->DrawButtonBar(2, 0, 1);
 }
 
-#pragma pack(push, 1)
-struct UIWeaponRefineRecordHeader {
-  /* 0000 */ std::int16_t id;
-  /* 0002 */ std::uint32_t bytes;
-
-  // INLINED
-  UIWeaponRefineRecordHeader() : id(0), bytes(0) {
-  }
-
-  // INLINED
-  ~UIWeaponRefineRecordHeader() {
-    this->id = 0;
-    this->bytes = 0;
-  }
-};
-#pragma pack(pop)
-
 // OFFSET: 0x009A4CA0
 // FUNCTION: fn_13619
 int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -130,8 +113,8 @@ int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    UIWeaponRefineRecordHeader header;
-    header = *reinterpret_cast<const UIWeaponRefineRecordHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
 
     if (REPLAY_CHUNK_WEAPON_REFINE_BEGIN != header.id) {
@@ -139,7 +122,7 @@ int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const UIWeaponRefineRecordHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
 
       switch (header.id) {
