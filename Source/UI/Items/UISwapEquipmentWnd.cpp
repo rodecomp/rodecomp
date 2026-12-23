@@ -390,15 +390,14 @@ void UISwapEquipmentWnd::SetSpriteNames(std::string* actNames, std::string* sprN
   sprNames[6] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->topAccessory));
 }
 
-// OFFSET: 0x00830340
-// FUNCTION: fn_51439
-int UISwapEquipmentWnd::SlotAtPoint(int x, int y) {
+// INLINED
+static int SlotAtOffset(int x, int y, int width, int height) {
   int slot = -1;
-  if (y > this->geometry.height || y < 22 || y > 151) {
+  if (y > height || y < 22 || y > 151) {
     return -1;
   }
 
-  if ((x >= 6 && x < 106) || (x >= 170 && x < this->geometry.width - 6)) {
+  if ((x >= 6 && x < 106) || (x >= 170 && x < width - 6)) {
     slot = (y - 22) / 26;
     if (x >= 170) {
       if (slot == 0) {
@@ -424,6 +423,12 @@ int UISwapEquipmentWnd::SlotAtPoint(int x, int y) {
   }
 
   return slot;
+}
+
+// OFFSET: 0x00830340
+// FUNCTION: fn_51439
+int UISwapEquipmentWnd::SlotAtPoint(int x, int y) {
+  return SlotAtOffset(x, y, this->geometry.width, this->geometry.height);
 }
 
 // OFFSET: 0x00830400
