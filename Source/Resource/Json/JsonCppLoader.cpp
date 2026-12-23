@@ -26,6 +26,23 @@ void FacetGuardHolder::Release() noexcept {
   }
 }
 
+template <>
+// OFFSET: 0x00518A70
+// FUNCTION: fn_52510
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<std::string, void*>>>::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
+}
+
+template <>
+// OFFSET: 0x00519050
+// FUNCTION: fn_52520
+inline std::map<std::string, std::vector<int>>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
 namespace {
   // INLINED
   jsoncons::json_type NormalizeValueType(const jsoncons::json& value) {
