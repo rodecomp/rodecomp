@@ -432,11 +432,12 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
   }
 
   if (lengths[output]) {
-    output++;
+    ++output;
   }
-  lengths[output] = 0;
+  const unsigned int total = output;
+  lengths[total] = 0;
 
-  return output;
+  return total;
 }
 
 // OFFSET: 0x00AC3FF0
