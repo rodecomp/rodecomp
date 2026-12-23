@@ -79,6 +79,47 @@ static __forceinline void DecodeText(char* text) {
   text[length] = '\0';
 }
 
+// INLINED
+static __forceinline int FindTextSlot(DWORD threadId) {
+  for (int index = 1; index < 20; ++index) {
+    if (g_logTextThreadIds[index] == threadId) {
+      return index;
+    }
+  }
+  return 0;
+}
+
+// INLINED
+static __forceinline void EncodeText(char* output) {
+  char plain[2048];
+  lstrcpynA(plain, output, sizeof(plain));
+  const int length = lstrlenA(plain);
+  if (length != 0) {
+    int index = 0;
+    int out = 4;
+    const int seed = static_cast<unsigned char>(reinterpret_cast<std::uintptr_t>(plain));
+    output[0] = 1;
+    output[1] = static_cast<char>(seed);
+    int key = seed;
+    key *= 3;
+    const int lengthKey = key + 0x65;
+    ++key;
+    key *= 3;
+    const int lowKey = key + 0x65;
+    ++key;
+    for (; index < length; ++index) {
+      key *= 3;
+      output[out] = static_cast<char>((key + 0x65) ^ plain[index]);
+      ++key;
+      ++out;
+    }
+    output[out] = '\0';
+    const int written = out - 4;
+    output[2] = static_cast<char>(written >> 8 ^ lengthKey);
+    output[3] = static_cast<char>(written ^ lowKey);
+  }
+}
+
 // OFFSET: 0x00E939D0
 // FUNCTION: fn_25555
 char* sub_E939D0(char* text) {
@@ -86,53 +127,18 @@ char* sub_E939D0(char* text) {
   if (lock->initialized != 0) {
     EnterCriticalSection(lock);
   }
-
   if (text != nullptr && *text == 1) {
     DecodeText(text);
-
-    int slot = 0;
     const DWORD threadId = GetCurrentThreadId();
-    for (int index = 1; index < 20; ++index) {
-      if (g_logTextThreadIds[index] == threadId) {
-        slot = index;
-        break;
-      }
-    }
+    int slot = FindTextSlot(threadId);
     if (slot == 0 && g_logTextSlotCount < 19) {
       slot = ++g_logTextSlotCount;
       g_logTextThreadIds[slot] = threadId;
     }
-
     char* previous = g_logTextSlots[slot];
     g_logTextSlots[slot] = text;
     if (previous != nullptr && previous != text && *text != 1 && *previous != 1) {
-      char plain[2048];
-      lstrcpynA(plain, previous, sizeof(plain));
-      const int length = lstrlenA(plain);
-      if (length != 0) {
-        const int seed = static_cast<unsigned char>(reinterpret_cast<std::uintptr_t>(plain));
-        previous[0] = 1;
-        previous[1] = static_cast<char>(seed);
-        int key = seed;
-        key *= 3;
-        const int lengthKey = key + 0x65;
-        ++key;
-        key *= 3;
-        const int lowKey = key + 0x65;
-        ++key;
-
-        int out = 4;
-        for (int index = 0; index < length; ++index) {
-          key *= 3;
-          previous[out] = static_cast<char>((key + 0x65) ^ plain[index]);
-          ++key;
-          ++out;
-        }
-        previous[out] = '\0';
-        const int written = out - 4;
-        previous[2] = static_cast<char>(written >> 8 ^ lengthKey);
-        previous[3] = static_cast<char>(written ^ lowKey);
-      }
+      EncodeText(previous);
     }
   }
   if (lock->initialized != 0) {
