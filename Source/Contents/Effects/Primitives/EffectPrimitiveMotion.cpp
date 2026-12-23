@@ -8268,12 +8268,14 @@ bool CEffectPrim::OnProcess() {
     case PP_GROUND_ARC:
     case PP_TWIN_SPIN:
     case PP_GLOW_DISC:
-    case PP_WAVE_HEIGHTS_SLOW:
-      this->placement.position = this->state.master->placement.position;
+    case PP_WAVE_HEIGHTS_SLOW: {
+      CRagEffect* const master = this->state.master;
+      this->placement.position = master->placement.position;
       if (g_updateTick == 0) {
         return true;
       }
       break;
+    }
     default:
       if (g_updateTick == 0) {
         return true;
