@@ -899,6 +899,12 @@ bool __stdcall IsFalconAttackSkill(int skillId) {
   return false;
 }
 
+// OFFSET: 0x00CADBC0
+// FUNCTION: fn_52438
+int __stdcall IsPetrifyAttackSkill(int skillId) {
+  return skillId == NPC_PETRIFYATTACK;
+}
+
 // OFFSET: 0x00CADD40
 // FUNCTION: fn_46348
 bool __stdcall IsWugAttackSkill(int skillId) {
