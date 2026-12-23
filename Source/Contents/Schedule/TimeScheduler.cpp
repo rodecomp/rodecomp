@@ -15,15 +15,10 @@ CTimeScheduler::CTimeScheduler() {
   this->m_processingStopped = false;
 }
 
-// INLINED
+// OFFSET: 0x00BA8FF0
+// FUNCTION: fn_52714
 CTimeScheduler::~CTimeScheduler() {
-  for (CSchedule* schedule : this->m_schedules) {
-    if (schedule != nullptr) {
-      delete schedule;
-    }
-  }
-  this->m_schedules.clear();
-  this->m_processingStopped = false;
+  this->Clear();
 }
 
 // OFFSET: 0x00BA91E0
