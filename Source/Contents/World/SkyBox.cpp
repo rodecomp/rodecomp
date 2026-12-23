@@ -136,11 +136,11 @@ CSkyCube::CSkyCube() {
 // OFFSET: 0x0075DE20
 // FUNCTION: fn_45841
 CSkyBox::CSkyBox() {
-  this->m_model = ResourceMgr::Instance().Load("skybox.rsm");
+  this->m_model = static_cast<C3dModelRes*>(ResourceMgr::Instance().Load("skybox.rsm"));
 
-  if (static_cast<C3dModelRes*>(this->m_model)->major == 1) {
+  if (this->m_model->major == 1) {
     this->m_actor = new C3dActorV1;
-  } else if (static_cast<C3dModelRes*>(this->m_model)->major == 2) {
+  } else if (this->m_model->major == 2) {
     this->m_actor = new C3dActorV2;
   }
 
@@ -148,7 +148,7 @@ CSkyBox::CSkyBox() {
   this->m_actor->SetRotation({0.0f, 0.0f, 0.0f});
   this->m_loopRotationX = 0;
   this->m_actor->SetSpeed(0.1f);
-  this->m_actor->Assign(*static_cast<C3dModelRes*>(this->m_model));
+  this->m_actor->Assign(*this->m_model);
 
   this->m_actor->Prepare(SkyLightVector(0.0f, 1.0f, 0.0f), SkyLightVector(1.0f, 1.0f, 1.0f), SkyLightVector(1.0f, 1.0f, 1.0f));
   this->m_actor->Animate(0.0);

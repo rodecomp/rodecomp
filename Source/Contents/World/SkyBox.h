@@ -8,7 +8,7 @@
 #include <cstdint>
 
 class C3dActor;
-class CRes;
+class C3dModelRes;
 struct matrix;
 
 struct FlareElement {
@@ -88,7 +88,7 @@ public:
   ~CSkyBox();
   void Render(const matrix& camera, const vector3d& position, float rotation, float height, vector3d eye, vector3d target);
 
-  /* 0000 */ CRes* m_model;
+  /* 0000 */ C3dModelRes* m_model;
   /* 0004 */ C3dActor* m_actor;
   /* 0008 */ int m_loopRotationX;
   /* 000C */ CLensFlare m_flare;
