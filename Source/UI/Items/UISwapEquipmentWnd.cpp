@@ -23,6 +23,7 @@
 #include "Script/LuaScript.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Dialogs/UINpcEditDialogWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
@@ -458,9 +459,9 @@ ITEM_INFO UISwapEquipmentWnd::GetSlotItem(int slot) {
 // FUNCTION: fn_10394
 void UISwapEquipmentWnd::OnCreate(int width, int height) {
   this->m_swapButton = new (std::nothrow) UISwapBitmapButton;
-  this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_normal.bmp", 0, 0);
-  this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_over.bmp", 1, 0);
-  this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_press.bmp", 2, 0);
+  this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_swapButton->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_swapButton->SetSize(this->m_swapButton->BitmapWidth(), this->m_swapButton->BitmapHeight());
   this->m_swapButton->SetLabel(LookupMessage(MSI_SWAP_EQUIPITEM_CHANGE));
   this->m_swapButton->m_textColor = 0x172842;
@@ -499,15 +500,15 @@ int UISwapEquipmentWnd::SlotFlagAtPoint(int x, int y) {
 // FUNCTION: fn_50883
 bool UISwapBitmapButton::UpdateBitmaps() {
   if (timeGetTime() - g_session.m_swapEquipmentTick < 10000) {
-    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 0, 0);
-    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 1, 0);
-    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 2, 0);
+    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", BUTTON_STATE_NORMAL, 0);
+    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", BUTTON_STATE_HOVER, 0);
+    this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", BUTTON_STATE_PRESSED, 0);
     return false;
   }
 
-  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_normal.bmp", 0, 0);
-  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_over.bmp", 1, 0);
-  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_press.bmp", 2, 0);
+  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->SetBitmap("유저인터페이스\\swap_equipment\\btn_change2_press.bmp", BUTTON_STATE_PRESSED, 0);
   return true;
 }
 
@@ -517,9 +518,17 @@ void UISwapBitmapButton::Paint() {
   UIBitmapButton::Paint();
   unsigned long elapsed = timeGetTime();
   elapsed -= g_session.m_swapEquipmentTick;
-  this->SetBitmap(elapsed >= 10000 ? "유저인터페이스\\swap_equipment\\btn_change2_normal.bmp" : "유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 0, 0);
-  this->SetBitmap(elapsed >= 10000 ? "유저인터페이스\\swap_equipment\\btn_change2_over.bmp" : "유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 1, 0);
-  this->SetBitmap(elapsed >= 10000 ? "유저인터페이스\\swap_equipment\\btn_change2_press.bmp" : "유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", 2, 0);
+  this->SetBitmap(
+    elapsed >= 10000 ? "유저인터페이스\\swap_equipment\\btn_change2_normal.bmp" : "유저인터페이스\\swap_equipment\\btn_change2_disable.bmp",
+    BUTTON_STATE_NORMAL, 0
+  );
+  this->SetBitmap(
+    elapsed >= 10000 ? "유저인터페이스\\swap_equipment\\btn_change2_over.bmp" : "유저인터페이스\\swap_equipment\\btn_change2_disable.bmp", BUTTON_STATE_HOVER, 0
+  );
+  this->SetBitmap(
+    elapsed >= 10000 ? "유저인터페이스\\swap_equipment\\btn_change2_press.bmp" : "유저인터페이스\\swap_equipment\\btn_change2_disable.bmp",
+    BUTTON_STATE_PRESSED, 0
+  );
   this->m_textColor = elapsed < 10000 ? 0x969696 : 0x172842;
   this->DrawCenteredText(this->geometry.width / 2, this->geometry.height / 2 - 5, this->label.c_str(), this->label.size(), 0, 12, this->m_textColor, 0);
 }
