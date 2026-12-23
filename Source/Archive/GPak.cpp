@@ -120,6 +120,40 @@ struct PakIntrusiveLink {
   void Unlink657820();
 };
 
+template <>
+// INLINED
+__forceinline void PakHashOf<PakDecryptFunctionMap>::clear() noexcept {
+  const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+  if (_Oldsize == 0) {
+    return;
+  }
+
+  if constexpr (std::_Nothrow_hash<PakTraitsOf<PakDecryptFunctionMap>, key_type>) {
+    if (bucket_count() / 8 > _Oldsize) {
+      const auto _Head = _List._Mypair._Myval2._Myhead;
+      _Unchecked_erase(_Head->_Next, _Head);
+      return;
+    }
+  }
+
+  _List.clear();
+  std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
+}
+
+struct PakDecryptFunctionMapHolder {
+  /* 0000 */ PakDecryptFunctionMap* m_map;
+
+  void Clear();
+};
+
+// OFFSET: 0x0064ADA0
+// FUNCTION: fn_52736
+void PakDecryptFunctionMapHolder::Clear() {
+  if (this->m_map) {
+    this->m_map->clear();
+  }
+}
+
 // OFFSET: 0x0064AE10
 // FUNCTION: fn_04910
 void PakIntrusiveLink::Unlink64AE10() {
