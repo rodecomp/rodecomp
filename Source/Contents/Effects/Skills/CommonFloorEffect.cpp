@@ -185,7 +185,7 @@ __forceinline void CCommonFloorEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x006FE0C0
 // FUNCTION: fn_46283
-__declspec(noinline) void CCommonFloorEffect::RenderParticle(CParticle* particle) {
+void CCommonFloorEffect::RenderParticle(CParticle* particle) {
   RenderCommonFloorParticle(particle);
 }
 
