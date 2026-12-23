@@ -513,13 +513,13 @@ std::string GetMacAddress() {
   }
 
   if (adapter == nullptr) {
-    return OBFUSCATE_ARRAY_TEXT("11-22-33-44-55-66", 0xFBD599E117C547C1ULL, char);
+    return OBFUSCATE_KEY("11-22-33-44-55-66", 0xFBD599E117C547C1ULL).Text();
   }
 
   char text[100];
   memset(text, 0, sizeof(text));
   _snprintf(
-    text, sizeof(text), OBFUSCATE_ARRAY_TEXT("%02X-%02X-%02X-%02X-%02X-%02X", 0x0F41EBBDA32D1B17ULL, char), adapter->Address[0], adapter->Address[1],
+    text, sizeof(text), OBFUSCATE_KEY("%02X-%02X-%02X-%02X-%02X-%02X", 0x0F41EBBDA32D1B17ULL).Text(), adapter->Address[0], adapter->Address[1],
     adapter->Address[2], adapter->Address[3], adapter->Address[4], adapter->Address[5]
   );
   delete[] reinterpret_cast<char*>(adapter);
@@ -739,7 +739,7 @@ void CLoginMode::ReceiveCharacterPage(const CharacterPagePacket* packet) {
   if ((packet->length - offsetof(CharacterPagePacket, characters)) % sizeof(CharacterInfo) != 0) {
     char text[256];
     memset(text, 0, sizeof(text));
-    StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY_TEXT("CHARACTER_INFO2 size error!! CHARACTER_INFO2 size : %d", 0x0399459DAF454F0FULL, char), sizeof(CharacterInfo));
+    StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), OBFUSCATE_KEY("CHARACTER_INFO2 size error!! CHARACTER_INFO2 size : %d", 0x0399459DAF454F0FULL).Text(), sizeof(CharacterInfo));
     g_windowMgr.Confirm(text, 0, true, true, 0, "메시지", 280, 120, 0);
     return;
   }
@@ -748,7 +748,7 @@ void CLoginMode::ReceiveCharacterPage(const CharacterPagePacket* packet) {
   if (total > 68) {
     char text[256];
     memset(text, 0, sizeof(text));
-    StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), OBFUSCATE_ARRAY_TEXT("CHARACTER_INFO2 Cnt Over %d / %d", 0xD5A78DB38D8DAFABULL, char), total, 68);
+    StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), OBFUSCATE_KEY("CHARACTER_INFO2 Cnt Over %d / %d", 0xD5A78DB38D8DAFABULL).Text(), total, 68);
     g_windowMgr.Confirm(text, 0, true, true, 0, "메시지", 280, 120, 0);
     return;
   }
@@ -1527,13 +1527,13 @@ void CLoginMode::OpenAccountRegistration() {
   case ServiceJapan:
     break;
   case ServiceChina: {
-    const char* file = OBFUSCATE_ARRAY_TEXT("http://t.kunlun.com/?act=voucher.main&cid=1000&pid=61", 0x9949BFD527532943ULL, char);
-    ShellExecuteA(hWnd, OBFUSCATE_ARRAY_TEXT("open", 0xCD8F077123FB7D6FULL, char), file, nullptr, nullptr, SW_SHOWNORMAL);
+    const char* file = OBFUSCATE_KEY("http://t.kunlun.com/?act=voucher.main&cid=1000&pid=61", 0x9949BFD527532943ULL).Text();
+    ShellExecuteA(hWnd, OBFUSCATE_KEY("open", 0xCD8F077123FB7D6FULL).Text(), file, nullptr, nullptr, SW_SHOWNORMAL);
     break;
   }
   default: {
     const char* url = LookupMessage(MSI_SETTLE_WEB_URL);
-    ShellExecuteA(hWnd, OBFUSCATE_ARRAY_TEXT("open", 0xC517FB932D95BB6DULL, char), url, nullptr, nullptr, SW_SHOWNORMAL);
+    ShellExecuteA(hWnd, OBFUSCATE_KEY("open", 0xC517FB932D95BB6DULL).Text(), url, nullptr, nullptr, SW_SHOWNORMAL);
     break;
   }
   }
@@ -1632,7 +1632,7 @@ void CLoginMode::ReceiveTarenRefuseLogin(const ResultPacket* packet) {
   GetRagConnection().Close();
   const int code = packet->result;
   const char* text = LookupMessage(message);
-  g_windowMgr.Confirm(FormatString(OBFUSCATE_BYTES_TEXT("%s(%d)", 0xDD3913D5D7F97BE1ULL), text, code), 0, true, false, 0, "메시지", 280, 120, 0);
+  g_windowMgr.Confirm(FormatString(OBFUSCATE_KEY("%s(%d)", 0xDD3913D5D7F97BE1ULL).Text(), text, code), 0, true, false, 0, "메시지", 280, 120, 0);
   g_charServerAccountIdPending = 0;
   this->pendingCursorType = LOGIN_STATE_LOGIN;
 }
@@ -1822,9 +1822,9 @@ void CLoginMode::ReceiveLoginErrorDetail(const LoginErrorDetailPacket* packet) {
     break;
   case LOGIN_ERROR_FORCED_WEB_LOGIN: {
     ShowErrorDialog(LookupMessage(MSI_FORCED_WEB_LOGIN), 0);
-    const char* parametersText = OBFUSCATE_ARRAY_TEXT("http://ro.gnjoy.com/", 0x8783C33941E15117ULL, char);
-    const char* fileText = OBFUSCATE_ARRAY_TEXT("http://ro.gnjoy.com/", 0x1767DDE18D779D8BULL, char);
-    ShellExecuteA(nullptr, OBFUSCATE_ARRAY_TEXT("OPEN", 0xC1BB8111EDD183E1ULL, char), fileText, parametersText, nullptr, SW_SHOW);
+    const char* parametersText = OBFUSCATE_KEY("http://ro.gnjoy.com/", 0x8783C33941E15117ULL).Text();
+    const char* fileText = OBFUSCATE_KEY("http://ro.gnjoy.com/", 0x1767DDE18D779D8BULL).Text();
+    ShellExecuteA(nullptr, OBFUSCATE_KEY("OPEN", 0xC1BB8111EDD183E1ULL).Text(), fileText, parametersText, nullptr, SW_SHOW);
     g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
     return;
   }
@@ -1838,8 +1838,8 @@ void CLoginMode::ReceiveLoginErrorDetail(const LoginErrorDetailPacket* packet) {
 
   if (!message.empty()) {
     const int error = packet->error;
-    message += FormatOwnedString(OBFUSCATE_ARRAY_TEXT("(%d)", 0x271B45771F83DD9FULL, char), error);
-    message += FormatOwnedString(OBFUSCATE_ARRAY_TEXT(" [%s]", 0xC70319B5EB61598FULL, char), packet->detail);
+    message += FormatOwnedString(OBFUSCATE_KEY("(%d)", 0x271B45771F83DD9FULL).Text(), error);
+    message += FormatOwnedString(OBFUSCATE_KEY(" [%s]", 0xC70319B5EB61598FULL).Text(), packet->detail);
     g_windowMgr.Confirm(message.c_str(), 5, true, true, 0, "메시지", 280, 120, 0);
     if (this->otpTimedOut != true) {
       if (error == LOGIN_ERROR_OTP_FAILED) {
@@ -1906,10 +1906,10 @@ void CLoginMode::ReceiveLoginError(const LoginErrorPacket* packet) {
     const char* caption;
     bool protect;
     if (error == LOGIN_ERROR_RETRY_CONNECT) {
-      caption = OBFUSCATE_ARRAY_TEXT("메세지", 0x75ADC57D87EFBD8FULL, char);
+      caption = OBFUSCATE_KEY("메세지", 0x75ADC57D87EFBD8FULL).Text();
       protect = true;
     } else {
-      message += FormatOwnedString(OBFUSCATE_ARRAY_TEXT("(%d)", 0xD1413DBB01CD8B51ULL, char), error);
+      message += FormatOwnedString(OBFUSCATE_KEY("(%d)", 0xD1413DBB01CD8B51ULL).Text(), error);
       caption = "메시지";
       protect = false;
     }
@@ -2557,7 +2557,7 @@ void CLoginMode::ShowLoginError(int code, int argument) {
         url.assign("https://member.onstove.com/auth/login/by_game?redirect_url=https://ro.game.onstove.com/account/ingamepopup/&access_token=", 121);
       }
       url.append(g_stoveMgr->GetAccessToken());
-      ShellExecuteA(nullptr, OBFUSCATE_BYTES_TEXT("OPEN", 0xD98F5345098D630DULL), url.c_str(), url.c_str(), nullptr, SW_SHOWNORMAL);
+      ShellExecuteA(nullptr, OBFUSCATE_KEY("OPEN", 0xD98F5345098D630DULL).Text(), url.c_str(), url.c_str(), nullptr, SW_SHOWNORMAL);
       message.assign("");
       g_modeMgr.Quit();
       return;
@@ -3287,13 +3287,13 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       if (argument1 == 1) {
         g_windowMgr.tipOfTheDayEnglish = true;
         g_serverLanguage->alternateLanguage = static_cast<std::uint16_t>(argument1);
-        g_serverLanguage->SetServicePrefix(OBFUSCATE_BYTES_TEXT("uae\\", 0x23BBD58F8B5FF5C9ULL));
-        suffix = OBFUSCATE_BYTES_TEXT("uae\\", 0x0B7109397F6B1387ULL);
+        g_serverLanguage->SetServicePrefix(OBFUSCATE_KEY("uae\\", 0x23BBD58F8B5FF5C9ULL).Text());
+        suffix = OBFUSCATE_KEY("uae\\", 0x0B7109397F6B1387ULL).Text();
       } else {
         g_windowMgr.tipOfTheDayEnglish = false;
         g_serverLanguage->alternateLanguage = 9;
-        g_serverLanguage->SetServicePrefix(OBFUSCATE_BYTES_TEXT("english\\", 0x03772763F96D9DA5ULL));
-        suffix = OBFUSCATE_BYTES_TEXT("english\\", 0xEDC74F6D13DF71EFULL);
+        g_serverLanguage->SetServicePrefix(OBFUSCATE_KEY("english\\", 0x03772763F96D9DA5ULL).Text());
+        suffix = OBFUSCATE_KEY("english\\", 0xEDC74F6D13DF71EFULL).Text();
       }
       g_session.ReloadLanguageTables();
       g_session.IgnoreText(suffix);
@@ -3333,11 +3333,11 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       g_session.m_accountName.assign(servers[argument1].address.name, std::strlen(servers[argument1].address.name));
       ConnectionEndpoint endpoint;
       wsprintfA(
-        endpoint.address, OBFUSCATE_BYTES_TEXT("%d.%d.%d.%d", 0xF161095D0DE18F95ULL), servers[this->selectedServer].address.ip & 0xFF,
+        endpoint.address, OBFUSCATE_KEY("%d.%d.%d.%d", 0xF161095D0DE18F95ULL).Text(), servers[this->selectedServer].address.ip & 0xFF,
         (servers[this->selectedServer].address.ip >> 8) & 0xFF, (servers[this->selectedServer].address.ip >> 16) & 0xFF, servers[this->selectedServer].address.ip >> 24
       );
       endpoint.port = servers[this->selectedServer].address.port;
-      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x2BAD156DE3E1F9D9ULL), servers[this->selectedServer].domain);
+      StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_KEY("%s", 0x2BAD156DE3E1F9D9ULL).Text(), servers[this->selectedServer].domain);
       g_charServerEndpoint = endpoint;
       g_charServerIp = servers[this->selectedServer].address.ip;
       g_session.m_serverName = servers[this->selectedServer].address.name;
