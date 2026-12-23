@@ -16,24 +16,6 @@
 #include "Resource/MSGSTRINGID.h"
 #include <cstring>
 
-namespace {
-#pragma pack(push, 1)
-struct FramedMessageHeader {
-  /* 0000 */ std::int16_t type;
-  /* 0002 */ std::uint32_t length;
-
-  FramedMessageHeader() : type(0), length(0) {
-  }
-
-  ~FramedMessageHeader() {
-    this->type = 0;
-    this->length = 0;
-  }
-};
-#pragma pack(pop)
-static_assert(sizeof(FramedMessageHeader) == 6);
-}
-
 // OFFSET: 0x008FE780
 // FUNCTION: fn_12353
 int UIJoinPartyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -66,30 +48,30 @@ int UIJoinPartyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
-    header = *reinterpret_cast<const FramedMessageHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned int offset = 6;
-    if (REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN != header.type) {
+    if (REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN != header.id) {
       break;
     }
 
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > offset) {
-      header = *reinterpret_cast<const FramedMessageHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_JOIN_PARTY_ACCEPT_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_JOIN_PARTY_ACCEPT_TEXT: {
         char text[260] = {};
-        std::memcpy(text, bytes + offset, header.length);
-        offset += header.length;
+        std::memcpy(text, bytes + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_JOIN_PARTY_MSG, 0, reinterpret_cast<std::intptr_t>(text), 0, 0);
         break;
       }
       default:
-        offset += header.length;
+        offset += header.bytes;
         break;
       }
     }
