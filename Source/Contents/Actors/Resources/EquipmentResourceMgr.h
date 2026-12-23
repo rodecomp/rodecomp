@@ -17,7 +17,8 @@ public:
 
   EquipmentResourceMgr();
 
-  // INLINED
+  // OFFSET: 0x00BA9770
+  // FUNCTION: fn_52928
   virtual ~EquipmentResourceMgr() {
     this->Clear();
   }
