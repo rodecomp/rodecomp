@@ -542,10 +542,9 @@ void CLensFlare::Render(const float* matrix, vector3d eye, vector3d target) {
       primitive->sourceBlend = 2;
       primitive->destinationBlend = 2;
       primitive->texture = g_texMgr.Load(this->m_textureName, 0, false, true, false);
-      primitive->vertices[0].diffuse = this->m_colors[i];
-      primitive->vertices[1].diffuse = this->m_colors[i];
-      primitive->vertices[2].diffuse = this->m_colors[i];
-      primitive->vertices[3].diffuse = this->m_colors[i];
+      for (int index = 0; index < 4; ++index) {
+        primitive->vertices[index].diffuse = this->m_colors[i];
+      }
       g_renderer->Submit(primitive, 5);
     }
   }
