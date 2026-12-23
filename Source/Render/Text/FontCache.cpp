@@ -1,4 +1,5 @@
 #include "Render/Text/FontCache.h"
+#include "UI/Text/ColoredText.h"
 
 #include <algorithm>
 #include <atlconv.h>
@@ -129,31 +130,31 @@ HFONT __stdcall CreateEmbeddedFont(int height, std::int16_t family) {
   description.lfQuality = PROOF_QUALITY;
   description.lfPitchAndFamily = DEFAULT_PITCH | FF_DONTCARE;
 
-  if (family == 20) {
+  if (family == TEXT_FONT_FAMILY_RIX_SQUIRREL) {
     std::strcpy(description.lfFaceName, "RixSquirrel_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 21) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_LOVEANGEL) {
     std::strcpy(description.lfFaceName, "RixLoveangel_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 22) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_NHCGOGO) {
     std::strcpy(description.lfFaceName, "RixNHCgogo_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 23) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_DIARY) {
     std::strcpy(description.lfFaceName, "RixDiary_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 24) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_MINI_HEART) {
     std::strcpy(description.lfFaceName, "RixMiniHeart_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 25) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_FRESHMAN) {
     std::strcpy(description.lfFaceName, "RixFreshman_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 26) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_KID) {
     std::strcpy(description.lfFaceName, "RixKid_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 27) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_MAGIC) {
     std::strcpy(description.lfFaceName, "RixMagic_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
-  } else if (family == 28) {
+  } else if (family == TEXT_FONT_FAMILY_RIX_JJANGU) {
     std::strcpy(description.lfFaceName, "RixJJangu_10.eot");
     description.lfHeight = -MulDiv(13, 72, 72);
   } else {
