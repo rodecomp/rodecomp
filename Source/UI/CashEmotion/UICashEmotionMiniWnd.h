@@ -6,6 +6,7 @@
 #include <array>
 
 class CashEmotionCommand;
+struct CashEmotionData;
 class ICashEmotionAction;
 class UICashEmotionPiece;
 class UIBitmapButton;
@@ -19,11 +20,17 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
   unsigned int Select(int actionId);
-  void Select(CashEmotionCommand* command);
+  __declspec(noinline) void Select(CashEmotionCommand* command);
   void Previous();
   void Refresh(int first);
   void Next();
   void SetIndex(int index);
+  __forceinline void Activate(CashEmotionData* data);
+  __forceinline void SetPiece(UICashEmotionPiece* piece, int index);
+
+  CashEmotionData* GetSelectedEmotion();
+  void EnablePrevious(int enabled);
+  void EnableNext(int enabled);
 
 protected:
   /* 007C */ CashEmotionCommand* m_selected;

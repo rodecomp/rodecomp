@@ -13,6 +13,8 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIBmpRadioBtn.h"
+#include "UI/CashEmotion/UICashEmotionListWnd.h"
+#include "UI/CashEmotion/UICashEmotionMiniWnd.h"
 #include "UI/CashEmotion/UICashEmotionSprBtn.h"
 #include "UI/CashEmotion/UICashEmotionPack.h"
 #include "UI/Chat/UINewChatWnd.h"
@@ -273,90 +275,14 @@ struct CashEmotionPurchasePacket {
 
 static_assert(sizeof(CashEmotionPurchasePacket) == 7);
 
-class UICashEmotionListWnd : public UIFrameWnd {
-public:
-  UICashEmotionListWnd();
-  ~UICashEmotionListWnd() override;
-  void StoreInfo() override;
-  void OnCreate(int width, int height) override;
-  void OnProcess() override;
-  void Paint() override;
-  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-
-  UIBitmapButton* CreateButton(int x, int y, int width, int height, int id, const char* format, bool hasDisabled);
-  void RefreshCurrentList();
-  __declspec(noinline) void ShowPack(int packId);
-  int SendPurchaseRequest();
-  void RefreshPackLists();
-  __declspec(noinline) void ResetLists();
-  int SetPeriod(int packId);
-  void SetTab(char tab);
-  // OFFSET: 0x007C87A0
-  // FUNCTION: fn_46535
-  void SelectTab(char tab) {
-    auto found = this->m_tabs.find(tab);
-    if (this->m_tabs.end() != found) {
-      this->SendMsg(found->second, UM_COMMAND, ID_RADIOBTN, 0, 0, 0);
-    }
+// OFFSET: 0x007C87A0
+// FUNCTION: fn_46535
+inline void UICashEmotionListWnd::SelectTab(char tab) {
+  auto found = this->m_tabs.find(tab);
+  if (this->m_tabs.end() != found) {
+    this->SendMsg(found->second, UM_COMMAND, ID_RADIOBTN, 0, 0, 0);
   }
-  void StartExpirySchedule();
-  __declspec(noinline) void UpdateExpiry(int packId, Timestamp* expiry);
-  __declspec(noinline) void RefreshSelection();
-  __declspec(noinline) void RestartExpirySchedule();
-
-  void SetSearchDisabled(bool disabled);
-  const char* SearchText();
-  void SetSearchText(const char* text);
-  void EnableBuyButton(int enabled);
-  void StopExpirySchedule();
-  void UpdateSaleExpiry(int packId, Timestamp* expiry);
-
-protected:
-  /* 00B4 */ CashEmotionListWndInfo* m_placement;
-  /* 00B8 */ UICashEmotionListChildWnd_Basic* m_basicList;
-  /* 00BC */ UICashEmotionListChildWnd_Purchase* m_purchaseList;
-  /* 00C0 */ UICashEmotionListChildWnd_UnPurchased* m_unpurchasedList;
-  /* 00C4 */ UICashEmotionListChildWnd_Search* m_searchList;
-  /* 00C8 */ std::map<char, UIWindow*> m_tabs;
-  /* 00D0 */ char m_tab;
-  /* 00D4 */ UIBitmapButton* m_backButton;
-  /* 00D8 */ UIEditCtrl* m_searchEdit;
-  /* 00DC */ UIBitmapButton* m_searchButton;
-  /* 00E0 */ UIBitmapButton* m_shortcutButton;
-  /* 00E4 */ UIBitmapButton* m_buyButton;
-  /* 00E8 */ UICashEmotionListChildWnd_Abstract* m_currentList;
-  /* 00EC */ UIStaticText* m_period;
-};
-
-class UICashEmotionMiniWnd : public UIWindow {
-public:
-  UICashEmotionMiniWnd();
-  ~UICashEmotionMiniWnd() override;
-  void OnCreate(int width, int height) override;
-  void Paint() override;
-  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-
-  __declspec(noinline) void Select(CashEmotionCommand* command);
-  void Previous();
-  void Refresh(int first);
-  void Next();
-  void SetIndex(int index);
-  __forceinline void Activate(CashEmotionData* data);
-  __forceinline void SetPiece(UICashEmotionPiece* piece, int index);
-
-  CashEmotionData* GetSelectedEmotion();
-  void EnablePrevious(int enabled);
-  void EnableNext(int enabled);
-
-protected:
-  /* 007C */ CashEmotionCommand* m_selected;
-  /* 0080 */ std::array<UICashEmotionPiece*, 3> m_pieces;
-  /* 008C */ UIBitmapButton* m_previous;
-  /* 0090 */ UIBitmapButton* m_next;
-  /* 0094 */ ICashEmotionAction* m_action;
-  /* 0098 */ int m_page;
-  /* 009C */ int m_selectedIndex;
-};
+}
 
 // OFFSET: 0x007C37A0
 // FUNCTION: fn_09340

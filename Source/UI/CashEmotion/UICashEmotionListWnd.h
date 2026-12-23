@@ -30,14 +30,23 @@ public:
   UIBitmapButton* CreateButton(int x, int y, int width, int height, int id, const char* format, bool hasDisabled);
   void RefreshCurrentList();
   __declspec(noinline) void ShowPack(int packId);
+  int SendPurchaseRequest();
   void RefreshPackLists();
   __declspec(noinline) void ResetLists();
   int SetPeriod(int packId);
   void SetTab(char tab);
+  void SelectTab(char tab);
   void StartExpirySchedule();
   __declspec(noinline) void UpdateExpiry(int packId, Timestamp* expiry);
   __declspec(noinline) void RefreshSelection();
-  void RestartExpirySchedule();
+  __declspec(noinline) void RestartExpirySchedule();
+
+  void SetSearchDisabled(bool disabled);
+  const char* SearchText();
+  void SetSearchText(const char* text);
+  void EnableBuyButton(int enabled);
+  void StopExpirySchedule();
+  void UpdateSaleExpiry(int packId, Timestamp* expiry);
 
 protected:
   /* 00B4 */ CashEmotionListWndInfo* m_placement;
