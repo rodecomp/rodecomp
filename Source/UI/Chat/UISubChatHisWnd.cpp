@@ -9,6 +9,7 @@
 #include "Render/Text/FontCache.h"
 #include "Render/Text/TextContext.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
@@ -129,9 +130,9 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
   {
     const std::string name = "유저인터페이스\\basic_interface\\stickon";
     this->m_stickButton = new UIBitmapButton();
-    this->m_stickButton->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_stickButton->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_stickButton->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_stickButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_stickButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_stickButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_stickButton->SetSize(this->m_stickButton->BitmapWidth(), this->m_stickButton->BitmapHeight());
     this->m_stickButton->Move(this->m_inputWidth + 1, 4);
     this->m_stickButton->SetId(ID_STICK_ON);
@@ -142,9 +143,9 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
     std::string name = "유저인터페이스\\basic_interface\\battle_option";
     name += "2";
     this->m_optionButton = new UIBitmapButton();
-    this->m_optionButton->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_optionButton->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_optionButton->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_optionButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_optionButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_optionButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_optionButton->SetSize(this->m_optionButton->BitmapWidth(), this->m_optionButton->BitmapHeight());
     this->m_optionButton->Move(this->m_inputWidth + 15, 5);
     this->m_optionButton->SetId(ID_OPTION);
@@ -154,9 +155,9 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
   {
     const std::string name = "유저인터페이스\\basic_interface\\wnd_mini";
     this->m_miniButton = new UIBitmapButton();
-    this->m_miniButton->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_miniButton->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_miniButton->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_miniButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_miniButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_miniButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_miniButton->SetSize(this->m_miniButton->BitmapWidth(), this->m_miniButton->BitmapHeight());
     this->m_miniButton->SetId(ID_MINI);
     this->AddChild(this->m_miniButton);
