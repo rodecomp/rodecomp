@@ -220,78 +220,76 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
 
 // INLINED
 __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle, int segment, HitLineVector3d* points) {
-    const int phase = particle->phaseParameter;
-    for (int index = 0; index < 2; ++index) {
-      auto& point = points[index];
-      const int count = particle->animationStates[segment + index];
-      float distance = 0.0f;
-      float factor = 1.0f;
-      for (int step = 0; step < count; ++step) {
-        distance += particle->speedParameter * 2.0f * factor;
-        factor *= 0.7f;
-      }
-
-      const float turn = particle->animationValues[segment + index];
-      if (turn > 0.0f) {
-        distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
-      }
-
-      float scale = 1.0f;
-      point.y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
-      for (int step = 0; step < count; ++step) {
-        scale *= 0.7f;
-      }
-
-      point.y *= scale;
-      point.x = g_cosTable[phase] * distance;
-      point.z = g_sinTable[phase] * distance;
+  const int phase = particle->phaseParameter;
+  for (int index = 0; index < 2; ++index) {
+    auto& point = points[index];
+    const int count = particle->animationStates[segment + index];
+    float distance = 0.0f;
+    float factor = 1.0f;
+    for (int step = 0; step < count; ++step) {
+      distance += particle->speedParameter * 2.0f * factor;
+      factor *= 0.7f;
     }
 
-    const float dx = points[0].x - points[1].x;
-    const float dz = points[0].z - points[1].z;
-    const int heading = (this->LineDirection(dx, dz) + 90) % 360;
-    const int fade = segment * 5;
-    int corner = 0;
-    for (int degree = 0; degree <= 360; degree += 120) {
-      const float side = particle->scale * g_cosTable[degree];
-      const float up = particle->scale * g_sinTable[degree];
-      const float offsetX = side * g_cosTable[heading];
-      const float offsetZ = side * g_sinTable[heading];
-      HitLineVector3d edge[2];
+    const float turn = particle->animationValues[segment + index];
+    if (turn > 0.0f) {
+      distance += particle->speedParameter * factor * (turn / 90.0f);
+    }
+
+    float scale = 1.0f;
+    point.y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
+    for (int step = 0; step < count; ++step) {
+      scale *= 0.7f;
+    }
+
+    point.y *= scale;
+    point.x = g_cosTable[phase] * distance;
+    point.z = g_sinTable[phase] * distance;
+  }
+
+  const float dx = points[0].x - points[1].x;
+  const float dz = points[0].z - points[1].z;
+  const int fade = segment * 5;
+  const int heading = (this->LineDirection(dx, dz) + 90) % 360;
+  HitLineVector3d* last = this->previous;
+  for (int degree = 0, corner = 0; degree <= 360; degree += 120, ++corner) {
+    const float side = particle->scale * g_cosTable[degree];
+    const vector3d offset = {side * g_cosTable[heading], particle->scale * g_sinTable[degree], side * g_sinTable[heading]};
+    HitLineVector3d edge[2];
+    edge[0].x = points[0].x + offset.x;
+    edge[0].y = points[0].y + offset.y;
+    edge[0].z = points[0].z + offset.z;
+    edge[1].x = points[1].x + offset.x;
+    edge[1].y = points[1].y + offset.y;
+    edge[1].z = points[1].z + offset.z;
+
+    auto& verticesRef = particle->vertices;
+    for (int index = 0; index < 2; ++index) {
+      verticesRef[index * 2 + 1].x = edge[(index + 1) % 2].x;
+      verticesRef[index * 2 + 1].y = edge[(index + 1) % 2].y;
+      verticesRef[index * 2 + 1].z = edge[(index + 1) % 2].z;
+    }
+    if (corner > 0) {
       for (int index = 0; index < 2; ++index) {
-        edge[index].x = offsetX;
-        edge[index].y = up;
-        edge[index].z = offsetZ;
-        edge[index] += points[index];
+        verticesRef[index * 2].x = last[(index + 1) % 2].x;
+        verticesRef[index * 2].y = last[(index + 1) % 2].y;
+        verticesRef[index * 2].z = last[(index + 1) % 2].z;
       }
-
-      auto& verticesRef = particle->vertices;
-      verticesRef[1].x = edge[1].x;
-      verticesRef[1].y = edge[1].y;
-      verticesRef[3].x = edge[0].x;
-      verticesRef[3].y = edge[0].y;
-      verticesRef[3].z = edge[0].z;
-      verticesRef[1].z = edge[1].z;
-      if (corner > 0) {
-        verticesRef[0].x = this->previous[1].x;
-        verticesRef[0].y = this->previous[1].y;
-        verticesRef[0].z = this->previous[1].z;
-        verticesRef[2].x = this->previous[0].x;
-        verticesRef[2].y = this->previous[0].y;
-        verticesRef[2].z = this->previous[0].z;
-        const int alpha = particle->effectParameter - fade;
-        if (alpha > 0) {
-          particle->alpha = alpha;
-          particle->SetColor(255, 200, static_cast<short>(segment * 7 + 10));
-          particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
-        }
+      const int alpha = particle->effectParameter - fade;
+      if (alpha > 0) {
+        particle->alpha = alpha;
+        particle->SetColor(255, 200, static_cast<short>(segment * 7 + 10));
+        particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
       }
+    }
 
-      this->previous[0] = edge[0];
-      this->previous[1] = edge[1];
-      ++corner;
+    for (int index = 0; index < 2; ++index) {
+      last[index].x = edge[index].x;
+      last[index].y = edge[index].y;
+      last[index].z = edge[index].z;
     }
   }
+}
 
 // OFFSET: 0x00705A70
 // FUNCTION: fn_46206
