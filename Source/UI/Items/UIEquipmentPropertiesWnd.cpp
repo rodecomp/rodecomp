@@ -8,6 +8,7 @@
 
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Messenger/ClientMessenger.h"
+#include "Contents/Messenger/EquipmentProperties.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
@@ -28,16 +29,6 @@
 #include <new>
 #include <string>
 #include <windows.h>
-
-namespace EquipmentProperties {
-// INLINED
-inline CEquipmentPropertiesMgr* EquipmentPropertiesMgr() {
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) CEquipmentPropertiesMgr;
-  }
-  return g_equipmentPropertiesMgr;
-}
-}
 
 // OFFSET: 0x00A0D5F0
 // FUNCTION: fn_52419
@@ -667,7 +658,7 @@ void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::Paint() {
 // OFFSET: 0x00A0F1F0
 // FUNCTION: fn_15167
 void CUIEquipmentPropertiesWnd::OnInit() {
-  EquipmentProperties::EquipmentPropertiesMgr()->SetWindow(this);
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->SetWindow(this);
 }
 
 // OFFSET: 0x00A0F270
@@ -700,7 +691,7 @@ void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::LoadSkin(bool resol
 void CUIEquipmentPropertiesWnd::SetTab(const int& tab) {
   this->currentTab = tab;
   std::list<std::string> lines;
-  EquipmentProperties::EquipmentPropertiesMgr()->GetDescriptions(static_cast<int>(this->currentTab), lines);
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDescriptions(static_cast<int>(this->currentTab), lines);
 
   if (this->list->data != lines) {
     auto* listBox = this->list;
@@ -745,7 +736,7 @@ __declspec(noinline) CUIEquipmentPropertiesWnd::CUIEquipmentPropertiesWnd()
 // OFFSET: 0x00A0ED60
 // FUNCTION: fn_15153
 CUIEquipmentPropertiesWnd::~CUIEquipmentPropertiesWnd() {
-  EquipmentProperties::EquipmentPropertiesMgr()->SetWindow(nullptr);
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->SetWindow(nullptr);
 }
 
 // OFFSET: 0x00A08D60
