@@ -899,6 +899,21 @@ void UIEditCtrl4::SetPlaceholderColor(std::uint32_t color) {
   this->placeholderColor = color;
 }
 
+// OFFSET: 0x00867A00
+// FUNCTION: fn_52447
+void UIEditCtrl_OldList::RememberText() {
+  if (this->text.size() == 0) {
+    return;
+  }
+
+  if (this->history.size() > 4) {
+    this->history.erase(this->history.begin());
+  }
+
+  this->history.push_back(this->text);
+  this->historyIndex = 0;
+}
+
 // OFFSET: 0x0084F7B0
 // FUNCTION: fn_10661
 UIEditCtrl5::UIEditCtrl5() : UIEditCtrl4() {
