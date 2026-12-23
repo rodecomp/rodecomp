@@ -28,6 +28,7 @@
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "Resource/MSGSTRINGID.h"
@@ -1334,9 +1335,9 @@ void UIRoMapWnd::OnCreate(int, int) {
   this->RefreshWorldMapMarks();
   int x = this->geometry.width - 18;
   UIBitmapButton* closeButton = new UIBitmapButton();
-  closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_off.bmp", 0, 0);
-  closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_on.bmp", 1, 0);
-  closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_on.bmp", 2, 0);
+  closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_off.bmp", BUTTON_STATE_NORMAL, 0);
+  closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_on.bmp", BUTTON_STATE_HOVER, 0);
+  closeButton->SetBitmap("유저인터페이스\\basic_interface\\world_close_on.bmp", BUTTON_STATE_PRESSED, 0);
   closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
   closeButton->Move(x, 0);
   closeButton->SetId(ID_CLOSE);
@@ -1357,9 +1358,9 @@ void UIRoMapWnd::OnCreate(int, int) {
     this->AddChild(this->m_labelCheck);
 
     this->m_searchButton = new UIBitmapButton();
-    this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_A.bmp", 0, 0);
-    this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_B.bmp", 1, 0);
-    this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_C.bmp", 2, 0);
+    this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_A.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_B.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_searchButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviSearch_C.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_searchButton->SetSize(this->m_searchButton->BitmapWidth(), this->m_searchButton->BitmapHeight());
     this->m_searchButton->Move(-100, -100);
     this->m_searchButton->SetId(ID_SEARCH);
@@ -1367,9 +1368,9 @@ void UIRoMapWnd::OnCreate(int, int) {
     this->AddChild(this->m_searchButton);
 
     this->m_searchListButton = new UIBitmapButton();
-    this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", 0, 0);
-    this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", 1, 0);
-    this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", 2, 0);
+    this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_searchListButton->SetBitmap("유저인터페이스\\scroll0down.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_searchListButton->SetSize(this->m_searchListButton->BitmapWidth(), this->m_searchListButton->BitmapHeight());
     this->m_searchListButton->Move(-100, -100);
     this->m_searchListButton->SetId(ID_BASE);
