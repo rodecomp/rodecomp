@@ -13,6 +13,7 @@
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Items/ItemReformMgr.h"
 #include "Contents/Items/SelectPackageItemMgr.h"
+#include "Contents/Items/ItemType.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "Network/Connection/Connection.h"
@@ -30,6 +31,7 @@
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
 #include <cstdint>
 #include <cstdlib>
@@ -169,7 +171,7 @@ void UIItemReformWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_04109
 void UIItemReformWnd_List::OnCreate(int width, int height) {
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(width - 13, 0, 1, height);
+  this->scrollBar->Configure(width - 13, 0, SCROLLBAR_VERTICAL, height);
   this->scrollBar->Show(WINDOW_HIDDEN);
   this->AddChild(this->scrollBar);
   this->visibleCount = height / this->itemHeight;
@@ -430,7 +432,7 @@ void UIItemReformWnd::SelectItem(ITEM_INFO* item) {
   }
 
   this->resultItem.SetItemId(info->resultItem);
-  this->resultItem.itemType = 5;
+  this->resultItem.itemType = TYPE_WEAPON;
   this->resultItem.identified = 1;
   ITEM_INFO* const& selected = this->selectedItem;
   const ITEM_INFO& source = *selected;
