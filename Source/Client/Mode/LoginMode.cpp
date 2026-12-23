@@ -1737,10 +1737,11 @@ void CLoginMode::ConnectAccountServer() {
       SecureZeroMemory(&endpoint, sizeof(endpoint));
       if (g_session.GetOption(0x12) == 1) {
         StringFormat(endpoint.address, sizeof(endpoint.address), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("128.241.92.211", 0x87E3D1C50D572DEFULL));
+        endpoint.port = 6800;
       } else {
         StringFormat(endpoint.address, sizeof(endpoint.address), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("128.241.92.212", 0x51BB39B763BBBD8DULL));
+        endpoint.port = 6800;
       }
-      endpoint.port = 6800;
       break;
     case ServiceIndonesia:
       SecureZeroMemory(&endpoint, sizeof(endpoint));
