@@ -30,23 +30,6 @@
 #include <format>
 
 namespace {
-#pragma pack(push, 1)
-  struct ExchangeRecordHeader {
-    /* 0000 */ std::int16_t type;
-    /* 0002 */ std::uint32_t length;
-
-    // INLINED
-    ExchangeRecordHeader() : type(0), length(0) {
-    }
-
-    // INLINED
-    ~ExchangeRecordHeader() {
-      this->type = 0;
-      this->length = 0;
-    }
-  };
-#pragma pack(pop)
-
   // INLINED
   void SetExchangeName(CGameMode* mode, std::string name) {
     mode->exchangeName = name;
@@ -121,24 +104,24 @@ int UIExchangeAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     break;
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ExchangeRecordHeader header;
-    header = *reinterpret_cast<const ExchangeRecordHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN != header.type) {
+    if (REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ExchangeRecordHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_EXCHANGE_ACCEPT_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_EXCHANGE_ACCEPT_TEXT: {
         char text[260] = {};
-        std::memcpy(text, bytes + offset, header.length);
-        offset += header.length;
+        std::memcpy(text, bytes + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_EXCHANGE_CHAR_NAME, reinterpret_cast<std::intptr_t>(text), 0, 0, 0);
         const std::string name = text;
         CGameMode* mode = g_modeMgr.GetGameMode();
@@ -146,7 +129,7 @@ int UIExchangeAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         break;
       }
       default:
-        offset += header.length;
+        offset += header.bytes;
         break;
       }
     }
