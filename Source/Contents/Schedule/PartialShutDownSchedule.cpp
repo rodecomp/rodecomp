@@ -23,6 +23,8 @@ CPartialShutDownSchedule::CPartialShutDownSchedule(const std::uint64_t& timestam
   this->noticeIndex = 0;
 }
 
+// OFFSET: 0x00BA8400
+// FUNCTION: fn_52358
 CPartialShutDownSchedule::~CPartialShutDownSchedule() {
   delete this->startTime;
   delete this->endTime;
