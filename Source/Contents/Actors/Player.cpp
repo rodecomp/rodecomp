@@ -664,9 +664,8 @@ void CPc::LoadEquipAction(int slot, const char* name) {
     this->equipActions[slot]->Unlock();
   }
 
-  auto& renderRef = this->render;
-  if (IsMonsterJob(renderRef.accountId)) {
-    if (IsObfuscatedMessage(renderRef.accountId)) {
+  if (IsMonsterJob(this->render.accountId)) {
+    if (IsObfuscatedMessage(this->render.accountId)) {
       switch (slot) {
         case SPRITE_LAYER_BODY:
           if (this->sex != SEX_FEMALE) {
