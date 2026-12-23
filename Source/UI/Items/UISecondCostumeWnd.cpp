@@ -57,7 +57,7 @@ void UISecondCostumeWnd::DrawCharacterPreview(int x, int y) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   const unsigned char flags = mode->scene->player->isRiding;
   const std::uint32_t time = this->m_previewStartTime;
-  const int action = this->m_page;
+  const int action = this->m_direction;
 
   const int headPalette = this->SelectedEntryValue(0);
 
@@ -211,20 +211,20 @@ int UISecondCostumeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
   case UM_COMMAND:
     switch (a) {
     case ID_LEFT:
-      if (this->m_page >= 7) {
-        this->m_page = 0;
+      if (this->m_direction >= 7) {
+        this->m_direction = 0;
       } else {
-        ++this->m_page;
+        ++this->m_direction;
       }
 
       this->Invalidate();
       return 0;
 
     case ID_RIGHT:
-      if (this->m_page <= 0) {
-        this->m_page = 7;
+      if (this->m_direction <= 0) {
+        this->m_direction = 7;
       } else {
-        --this->m_page;
+        --this->m_direction;
       }
 
       this->Invalidate();
@@ -298,5 +298,5 @@ UISecondCostumeWnd::UISecondCostumeWnd()
   this->m_selected[2] = 0;
   this->m_selected[3] = 0;
   this->m_previewStartTime = timeGetTime();
-  this->m_page = 0;
+  this->m_direction = 0;
 }

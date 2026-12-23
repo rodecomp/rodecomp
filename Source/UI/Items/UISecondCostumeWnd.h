@@ -52,7 +52,7 @@ protected:
   /* 00C0 */ int m_selected[4];
   /* 00D0 */ std::vector<SecondCostumeEntry> m_entries[4];
   /* 0100 */ std::uint32_t m_previewStartTime;
-  /* 0104 */ int m_page;
+  /* 0104 */ int m_direction;
   /* 0108 */ std::string unknown_0108[7];
   /* 01B0 */ std::string unknown_01B0[7];
 };
