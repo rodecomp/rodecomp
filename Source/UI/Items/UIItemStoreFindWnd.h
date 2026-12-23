@@ -26,6 +26,7 @@ public:
 
   __declspec(noinline) ITEM_INFO GetItemAt(int x, int y);
   void SetTitle(std::string title);
+  void SetTabIndex(int index);
   bool Sort();
   bool SortReversed();
   bool UpdateItemNames();
@@ -44,7 +45,7 @@ public:
   /* 0124 */ std::string statusText;
   /* 013C */ std::string searchText;
   /* 0154 */ ItemStoreFindWndInfo* saved;
-  /* 0158 */ unsigned char padding_0158[0x4];
+  /* 0158 */ int tabIndex;
   /* 015C */ bool sorted;
   /* 015D */ unsigned char padding_015D[0x7];
 };
@@ -53,6 +54,7 @@ public:
 static_assert(offsetof(UIItemStoreFindWnd, statusText) == 0x124);
 static_assert(offsetof(UIItemStoreFindWnd, searchText) == 0x13C);
 static_assert(offsetof(UIItemStoreFindWnd, saved) == 0x154);
+static_assert(offsetof(UIItemStoreFindWnd, tabIndex) == 0x158);
 static_assert(offsetof(UIItemStoreFindWnd, closeButton) == 0xFC);
 static_assert(offsetof(UIItemStoreFindWnd, title) == 0x118);
 static_assert(offsetof(UIItemStoreFindWnd, sorted) == 0x15C);

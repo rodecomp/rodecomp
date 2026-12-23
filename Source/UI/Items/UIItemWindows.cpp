@@ -3504,6 +3504,12 @@ bool UIItemStoreWnd::SortReversed() {
   return true;
 }
 
+// OFFSET: 0x00996930
+// FUNCTION: fn_52430
+void UIItemStoreFindWnd::SetTabIndex(int index) {
+  this->tabIndex = index;
+}
+
 // OFFSET: 0x00996940
 // FUNCTION: fn_13473
 void UIItemStoreSubWnd::SetTabIndex(int index) {
