@@ -74,10 +74,11 @@ void CDCBitmap::Draw(int x, int y, int width, int height, std::uint32_t color) {
       (*texture)->Draw(x, y, width, height, color);
     }
   } else {
+    constexpr int tileSize = 256;
     auto texture = this->m_textures.begin();
-    for (int row = 0; row < height; row += 256) {
-      for (int column = 0; column < width; column += 256) {
-        (*texture)->Draw(x + column, y + row, width - column > 256 ? 256 : width - column, height - row > 256 ? 256 : height - row, color);
+    for (int row = 0; row < height; row += tileSize) {
+      for (int column = 0; column < width; column += tileSize) {
+        (*texture)->Draw(x + column, y + row, width - column > tileSize ? tileSize : width - column, height - row > tileSize ? tileSize : height - row, color);
         ++texture;
       }
     }
