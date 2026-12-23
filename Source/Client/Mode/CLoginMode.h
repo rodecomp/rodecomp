@@ -312,9 +312,7 @@ public:
   void SendExecutableDigest();
   void SendPcBangLogin();
   int ComputeExecutableDigest(unsigned char* digest);
-  /* 0058 */ int charParams[6];
-  /* 0070 */ int characterParameter7;
-  /* 0074 */ int characterParameter8;
+  /* 0058 */ int charParams[8];
   /* 0078 */ bool makingCharNameFirstByte;
   /* 0079 */ unsigned char makingCharNameTail[0x3F];
   /* 00B8 */ char billingInfo[0x80];

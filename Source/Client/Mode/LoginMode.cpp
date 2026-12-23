@@ -2237,8 +2237,8 @@ void CLoginMode::Initialize(const char* name) {
   for (int i = 0; i < 6; ++i) {
     charParamsRef[i] = 5;
   }
-  this->characterParameter7 = 0;
-  this->characterParameter8 = 1;
+  this->charParams[6] = 0;
+  this->charParams[7] = 1;
   this->makingCharNameFirstByte = false;
   this->wallpaperName = g_loginWallpaperName;
   this->running = 1;
@@ -3176,15 +3176,9 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   case LMM_GET_CHAR_PARAM:
     return reinterpret_cast<int>(this->charParams);
   case LMM_SET_CHAR_PARAM: {
-    const int* values = reinterpret_cast<const int*>(argument1);
-    this->charParams[0] = values[0];
-    this->charParams[1] = values[1];
-    this->charParams[2] = values[2];
-    this->charParams[3] = values[3];
-    this->charParams[4] = values[4];
-    this->charParams[5] = values[5];
-    this->characterParameter7 = values[6];
-    this->characterParameter8 = values[7];
+    for (int i = 0; i < 8; ++i) {
+      this->charParams[i] = reinterpret_cast<const int*>(argument1)[i];
+    }
     break;
   }
   case LMM_PASSWORD:
@@ -3337,11 +3331,10 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     ServerAddress2* servers = this->serverList;
     if (servers[argument1].address.state != SERVER_ACCESS_PAY) {
       g_session.m_accountName.assign(servers[argument1].address.name, std::strlen(servers[argument1].address.name));
-      const int selected = this->selectedServer;
       ConnectionEndpoint endpoint;
       wsprintfA(
-        endpoint.address, OBFUSCATE_BYTES_TEXT("%d.%d.%d.%d", 0xF161095D0DE18F95ULL), servers[selected].address.ip & 0xFF,
-        (servers[selected].address.ip >> 8) & 0xFF, (servers[selected].address.ip >> 16) & 0xFF, servers[selected].address.ip >> 24
+        endpoint.address, OBFUSCATE_BYTES_TEXT("%d.%d.%d.%d", 0xF161095D0DE18F95ULL), servers[this->selectedServer].address.ip & 0xFF,
+        (servers[this->selectedServer].address.ip >> 8) & 0xFF, (servers[this->selectedServer].address.ip >> 16) & 0xFF, servers[this->selectedServer].address.ip >> 24
       );
       endpoint.port = servers[this->selectedServer].address.port;
       StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_BYTES_TEXT("%s", 0x2BAD156DE3E1F9D9ULL), servers[this->selectedServer].domain);
