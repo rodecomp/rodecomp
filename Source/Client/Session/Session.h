@@ -1468,6 +1468,7 @@ public:
   int GetTalkType(const char* text, int* talkType, std::string* parts);
   int GetNumSellItems() const;
   ITEM_INFO GetItemSlot(int index) const;
+  int ItemSlotCount() const;
   ITEM_INFO GetAlternateEquippedItemAt(int index) const;
   int GetShopItemNumByItemId(const ITEM_INFO& item) const;
   unsigned char IsUniqueShopItem(const ITEM_INFO& item) const;

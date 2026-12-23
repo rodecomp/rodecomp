@@ -2218,6 +2218,18 @@ ITEM_INFO CSession::GetItemSlot(int index) const {
   return this->m_itemSlots[index];
 }
 
+// OFFSET: 0x00DDF940
+// FUNCTION: fn_52381
+int CSession::ItemSlotCount() const {
+  int count = 0;
+  for (int index = 0; index < 10; ++index) {
+    if (this->m_itemSlots[index].quantity != 0) {
+      ++count;
+    }
+  }
+  return count;
+}
+
 // OFFSET: 0x00DDFAC0
 // FUNCTION: fn_23443
 ITEM_INFO CSession::GetAlternateEquippedItemAt(int index) const {
