@@ -17,6 +17,7 @@ public:
   /* 001C */ int m_serviceType;
 
   CKeyboardSecurity(int serviceType);
+  ~CKeyboardSecurity();
 
   bool Load(int serviceType);
   int Start(HWND window);

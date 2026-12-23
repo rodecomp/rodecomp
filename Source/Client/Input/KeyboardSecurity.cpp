@@ -99,6 +99,12 @@ int CKeyboardSecurity::Stop() {
   return result;
 }
 
+// OFFSET: 0x00AFAFF0
+// FUNCTION: fn_52710
+CKeyboardSecurity::~CKeyboardSecurity() {
+  this->Stop();
+}
+
 // OFFSET: 0x00AFB080
 // FUNCTION: fn_52009
 bool CKeyboardSecurity::TranslateKey(int* key) {
