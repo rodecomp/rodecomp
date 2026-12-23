@@ -901,6 +901,12 @@ constexpr std::_Alloc_construct_ptr<PakCrypterMap::_Mybase::_Alnode>::~_Alloc_co
   }
 }
 template <>
+// OFFSET: 0x0064A2D0
+// FUNCTION: fn_52801
+inline std::_Func_class<bool, std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>>::~_Func_class() noexcept {
+  this->_Tidy();
+}
+template <>
 // OFFSET: 0x0064A520
 // FUNCTION: fn_04907
 std::_List_node_emplace_op2<PakCrypterMap::_Mybase::_Alnode>::~_List_node_emplace_op2() {
