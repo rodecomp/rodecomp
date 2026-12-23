@@ -62,6 +62,11 @@ namespace {
   }
 }
 
+// OFFSET: 0x00AE5E30
+// FUNCTION: fn_52471
+ForbiddenWord::ForbiddenWord(char* value) : text(Lowercase(value)) {
+}
+
 // OFFSET: 0x00AE6F30
 // FUNCTION: fn_18064
 bool ForbiddenWords::Load(const char* name) {
@@ -105,7 +110,7 @@ void ForbiddenWords::Add(char* token) {
   *cursor = '\0';
 
   if (*first != '\0') {
-    this->words.emplace_back(Lowercase(token));
+    this->words.emplace_back(static_cast<const char*>(Lowercase(token)));
   }
 }
 

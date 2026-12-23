@@ -10,6 +10,8 @@ struct ForbiddenWord {
   // INLINED
   explicit ForbiddenWord(const char* value) : text(value) {}
 
+  explicit ForbiddenWord(char* value);
+
   // INLINED
   ForbiddenWord(const ForbiddenWord& other) noexcept : text(other.text) {}
 };
