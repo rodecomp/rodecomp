@@ -949,12 +949,11 @@ __forceinline void CVolcanoEffect::UpdateRingVertices(CParticle* particle) {
   const float radius = g_sinTable[index * 9] * particle->speedParameter;
   const float baseAngle = particle->angle;
   const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * index + baseAngle) % 360;
-  const int ringTilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float offsetX = radius * g_cosTable[ringTilt] * cosine;
-  const float height = radius * g_sinTable[ringTilt];
-  const float offsetZ = radius * g_cosTable[ringTilt] * sine;
+  const float offsetX = radius * g_cosTable[particle->phaseParameter] * cosine;
+  const float height = radius * g_sinTable[particle->phaseParameter];
+  const float offsetZ = radius * g_cosTable[particle->phaseParameter] * sine;
 
   EffectPoint points[2];
   const float scale = particle->scale;
@@ -964,8 +963,7 @@ __forceinline void CVolcanoEffect::UpdateRingVertices(CParticle* particle) {
   points[1].x = points[0].x;
   points[1].x += offsetX;
   points[1].y = 0.0f - height;
-  points[1].z = points[0].z;
-  points[1].z += offsetZ;
+  points[1].z = points[0].z + offsetZ;
   auto& vertices = particle->vertices;
   vertices[1].x = points[1].x;
   vertices[1].y = points[1].y;
@@ -973,23 +971,21 @@ __forceinline void CVolcanoEffect::UpdateRingVertices(CParticle* particle) {
   vertices[3].x = points[0].x;
   vertices[3].y = points[0].y;
   vertices[3].z = points[0].z;
-  EffectPoint& lastInner = this->lastPoints[0];
-  EffectPoint& lastOuter = this->lastPoints[1];
+  EffectPoint* last = this->lastPoints;
   if (index != 0) {
-    vertices[0].x = lastOuter.x;
-    vertices[0].y = lastOuter.y;
-    vertices[0].z = lastOuter.z;
-    vertices[2].x = lastInner.x;
-    vertices[2].y = lastInner.y;
-    vertices[2].z = lastInner.z;
+    for (int i = 0; i < 2; ++i) {
+      const EffectPoint& previous = last[1 - i];
+      vertices[i * 2].x = previous.x;
+      vertices[i * 2].y = previous.y;
+      vertices[i * 2].z = previous.z;
+    }
   }
 
-  lastInner.x = points[0].x;
-  lastInner.y = points[0].y;
-  lastInner.z = points[0].z;
-  lastOuter.x = points[1].x;
-  lastOuter.y = points[1].y;
-  lastOuter.z = points[1].z;
+  for (int i = 0; i < 2; ++i) {
+    last[i].x = points[i].x;
+    last[i].y = points[i].y;
+    last[i].z = points[i].z;
+  }
 }
 
 // OFFSET: 0x00B7F4F0
