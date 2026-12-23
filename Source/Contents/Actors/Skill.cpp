@@ -6,6 +6,7 @@
 
 #include "Contents/Actors/ActorPickNode.h"
 #include "Contents/Skills/GraffiSkill.h"
+#include "Render/Textures/Texture.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/GameModeEnums.h"
@@ -68,6 +69,14 @@ struct SkillUnitMessage {
 static_assert(sizeof(SkillHitMessage) == 0x2C);
 static_assert(sizeof(SkillUnitMessage) == 0x24);
 #endif
+
+// OFFSET: 0x00E4A8F0
+// FUNCTION: fn_49285
+// OFFSET: 0x00E4ABF0
+// FUNCTION: fn_24262
+CGraffiSkill::~CGraffiSkill() {
+  delete this->m_canvas;
+}
 
 // OFFSET: 0x00E4A350
 // FUNCTION: fn_24252

@@ -16,14 +16,6 @@
 #include <cstdint>
 #include <cstring>
 
-// OFFSET: 0x00E4A8F0
-// FUNCTION: fn_49285
-// OFFSET: 0x00E4ABF0
-// FUNCTION: fn_24262
-CGraffiSkill::~CGraffiSkill() {
-  delete this->m_canvas;
-}
-
 // OFFSET: 0x00E4B930
 // FUNCTION: fn_24275
 void CGraffiSkill::ReleaseTexture() {
