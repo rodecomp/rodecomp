@@ -28,7 +28,7 @@ namespace {
 
   // INLINED
   const char* DefaultAccountName() {
-    return OBFUSCATE_BYTES_TEXT("unknown", 0x1D6D75EDE7CD311FULL);
+    return OBFUSCATE_KEY("unknown", 0x1D6D75EDE7CD311FULL).Text();
   }
 }
 
