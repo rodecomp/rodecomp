@@ -11,6 +11,7 @@
 #include <vector>
 
 struct CRagEffect;
+struct EffectActor;
 
 enum WeatherEffectKind : char {
   WEATHER_EFFECT_CLOUD = 0,
@@ -65,7 +66,7 @@ public:
   /* 0001 */ unsigned char enabled;
   /* 0002 */ unsigned char lightning;
   /* 0004 */ std::vector<std::pair<std::string, std::string>> mapWeathers;
-  /* 0010 */ void* actor;
+  /* 0010 */ EffectActor* actor;
   /* 0014 */ WeatherColor color;
   /* 0020 */ float targetColor[3] = {0.0f, 0.0f, 0.0f};
   /* 002C */ WeatherColor fog;

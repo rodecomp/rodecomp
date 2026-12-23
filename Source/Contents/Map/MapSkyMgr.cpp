@@ -4,6 +4,7 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
+#include "Contents/Actors/Pc.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
@@ -135,29 +136,29 @@ __declspec(noinline) void CWeatherEffect::Play(char kind) {
   this->actor = mode->scene->player;
 
   if (kind == WEATHER_EFFECT_CLOUD) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD2) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD2, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD2, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD3) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD3, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD3, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD4) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD4, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD4, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD5) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD5, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD5, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD6) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD6, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD6, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD7) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD7, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD7, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD8) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD8, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD8, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_STARS) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD9, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD9, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD10) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_CLOUD10, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD10, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CN_METEOR) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_SU_CN_METEOR, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_SU_CN_METEOR, ZeroVector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_HAMMER_OF_GOD) {
-    this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_RL_HAMMER_OF_GOD, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_RL_HAMMER_OF_GOD, ZeroVector3d(), 0.0f);
   }
 }
 
@@ -172,10 +173,10 @@ void CWeatherEffect::StartDarken() {
 void CWeatherEffect::Fireworks() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_POKJUK_SOUND, ZeroVector3d(), 0.0f);
+  this->actor->LaunchEffect(EF_POKJUK_SOUND, ZeroVector3d(), 0.0f);
 
   for (int count = 0; count < 160; ++count) {
-    static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_POKJUK, ZeroVector3d(), 0.0f);
+    this->actor->LaunchEffect(EF_POKJUK, ZeroVector3d(), 0.0f);
   }
 }
 
@@ -190,7 +191,7 @@ void CWeatherEffect::Maple() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_MAPLE, ZeroVector3d(), 0.0f);
+  this->effect = this->actor->LaunchEffect(EF_MAPLE, ZeroVector3d(), 0.0f);
 }
 
 // OFFSET: 0x00C7BAA0
@@ -204,7 +205,7 @@ void CWeatherEffect::Sakura() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_SAKURA, ZeroVector3d(), 0.0f);
+  this->effect = this->actor->LaunchEffect(EF_SAKURA, ZeroVector3d(), 0.0f);
 }
 
 // OFFSET: 0x00C7BB20
@@ -218,7 +219,7 @@ void CWeatherEffect::Snow() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->effect = static_cast<EffectActor*>(this->actor)->LaunchEffect(EF_SNOW, ZeroVector3d(), 0.0f);
+  this->effect = this->actor->LaunchEffect(EF_SNOW, ZeroVector3d(), 0.0f);
 }
 
 // OFFSET: 0x00C7BBA0
@@ -258,7 +259,7 @@ void CWeatherEffect::Process() {
     }
   }
 
-  if (this->effect && !static_cast<EffectActor*>(this->actor)->Contains(this->effect)) {
+  if (this->effect && !this->actor->Contains(this->effect)) {
     this->effect = nullptr;
   }
 
