@@ -9,6 +9,7 @@
 #include <vector>
 
 class UIBitmapButton;
+class UICheckBox;
 class UICharInfoBalloonText;
 struct CharacterInfo;
 
@@ -29,7 +30,7 @@ protected:
   /* 192C */ int m_slotEnabled[18];
   /* 1974 */ short accessory2[18];
   /* 1998 */ std::uint32_t m_startTime;
-  /* 199C */ UIWindow* m_checkBoxes[18];
+  /* 199C */ UICheckBox* m_checkBoxes[18];
   /* 19E4 */ UIBitmapButton* confirmButton;
   /* 19E8 */ UICharInfoBalloonText* characterInfoBalloon;
   /* 19EC */ std::vector<std::string> characterInfoLines;
