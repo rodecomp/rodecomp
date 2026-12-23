@@ -632,9 +632,11 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
     }
   }
 
+  const float shiftX = this->m_shiftX;
+  const float shiftY = this->m_shiftY;
   for (long long i = 0; i < 4; ++i) {
-    vertices[i].x = this->m_shiftX + vertices[i].x;
-    vertices[i].y = this->m_shiftY + vertices[i].y;
+    vertices[i].x = shiftX + vertices[i].x;
+    vertices[i].y = shiftY + vertices[i].y;
   }
 
   for (long long i = 0; i < 4; ++i) {
