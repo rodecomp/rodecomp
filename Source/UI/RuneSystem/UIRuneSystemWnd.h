@@ -98,6 +98,7 @@ public:
 class UIRuneSystem_tagListWnd : public UIWindow {
 public:
   UIRuneSystem_tagListWnd();
+  ~UIRuneSystem_tagListWnd() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   int TagIndexAt(int x) const;
@@ -215,6 +216,7 @@ public:
 class UIRuneSystem_Decom_RadioBtn : public UIRadioBtn {
 public:
   UIRuneSystem_Decom_RadioBtn();
+  ~UIRuneSystem_Decom_RadioBtn() override;
 
   void Paint() override;
 
@@ -268,6 +270,7 @@ public:
 class UIRune_Info : public UIWindow {
 public:
   UIRune_Info();
+  ~UIRune_Info() override;
 
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -283,6 +286,7 @@ public:
 class UIRune_Decom : public UIWindow {
 public:
   UIRune_Decom();
+  ~UIRune_Decom() override;
 
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -343,6 +347,7 @@ struct RuneDecomResultPacket {
 class UIRuneSystem_DecomResultWnd : public UIFrameWnd {
 public:
   UIRuneSystem_DecomResultWnd();
+  ~UIRuneSystem_DecomResultWnd() override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
