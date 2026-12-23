@@ -2493,14 +2493,11 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
 void UILoginWnd::OnProcess() {
   if (g_windowMgr.GetHoverWindow() == this->idEdit) {
     this->idEdit->TextColor(0, 0, 0, 0xFFFFFFFF);
-    if (this->idPlaceholder == true) {
-      EncryptedName<3, 0x2D51E3B7236175EDULL>& placeholder = OBFUSCATE_STRING("ID", 0x2D51E3B7236175EDULL);
-      if (std::strcmp(placeholder.Text(), this->idEdit->Text()) == 0) {
-        this->idEdit->SetText("");
-        goto password;
-      }
+    if (this->idPlaceholder == true && std::strcmp(OBFUSCATE_STRING("ID", 0x2D51E3B7236175EDULL).Text(), this->idEdit->Text()) == 0) {
+      this->idEdit->SetText("");
+    } else {
+      this->idPlaceholder = false;
     }
-    this->idPlaceholder = false;
   } else {
     if (std::strcmp("", this->idEdit->Text()) == 0) {
       this->idEdit->TextColor(156, 156, 156, 0xFFFFFFFF);
@@ -2513,7 +2510,6 @@ void UILoginWnd::OnProcess() {
     }
   }
 
-password:
   if (g_windowMgr.GetHoverWindow() == this->passwordEdit) {
     HIMC context = ImmGetContext(hWnd);
     DWORD conversion;
