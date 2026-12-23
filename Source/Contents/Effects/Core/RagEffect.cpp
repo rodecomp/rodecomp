@@ -1510,14 +1510,12 @@ bool CRagEffect::ProcessEZ2STR(float x, float y, float z) {
       current->v2 += key->transform.v2;
       current->us2 += key->transform.us2;
       current->vs2 += key->transform.vs2;
-      current->ax[0] += key->transform.ax[0];
-      current->ax[1] += key->transform.ax[1];
-      current->ax[2] += key->transform.ax[2];
-      current->ax[3] += key->transform.ax[3];
-      current->ay[0] += key->transform.ay[0];
-      current->ay[1] += key->transform.ay[1];
-      current->ay[2] += key->transform.ay[2];
-      current->ay[3] += key->transform.ay[3];
+      for (int i = 0; i < 4; ++i) {
+        current->ax[i] += key->transform.ax[i];
+      }
+      for (int i = 0; i < 4; ++i) {
+        current->ay[i] += key->transform.ay[i];
+      }
       current->crR += key->transform.crR;
       current->crG += key->transform.crG;
       current->crB += key->transform.crB;
@@ -4117,10 +4115,9 @@ void CRagEffect::TexturedSkillIcon(const char* name, std::int16_t level, std::in
   }
 
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   for (int ec = 0; ec < 1; ++ec) {
     this->lastPrim->state.slots[ec].life = 1;
     this->lastPrim->state.slots[ec].process = 0;
@@ -4472,10 +4469,9 @@ void CRagEffect::SlashFan(std::int16_t reverse) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\slash01.tga", 0, false, true, false);
   this->placement.position.y -= 9.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
@@ -4593,10 +4589,9 @@ void CRagEffect::TexturedSlam(const char* name, std::int16_t kind, char) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   for (int ec = 0; ec < 1; ++ec) {
     this->lastPrim->state.slots[ec].life = 1;
     this->lastPrim->state.slots[ec].process = 0;
@@ -5968,10 +5963,9 @@ void CRagEffect::LineStreak(std::int16_t kind) {
   this->lastPrim->state.duration = this->duration;
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\line3y.tga", 0, false, true, false);
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
@@ -6014,10 +6008,9 @@ void CRagEffect::LineStreakKind(std::int16_t kind) {
   } else {
     this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\line3y.tga", 0, false, true, false);
   }
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
@@ -6154,10 +6147,9 @@ void CRagEffect::ElectricArc(char kind, std::int16_t) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\elec1.tga", 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
@@ -6434,10 +6426,9 @@ void CRagEffect::LineStreakTextured(std::int16_t kind, const char* name) {
   this->lastPrim->state.duration = this->duration;
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   const int mode = kind % 10;
 
   for (int index = 0; index < 4; ++index) {
@@ -6754,10 +6745,9 @@ void CRagEffect::TexturedFloatingDust(const char* name, int) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
@@ -8753,10 +8743,9 @@ void CRagEffect::TetraVortexPillar(char kind) {
   }
 
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   this->lastPrim->state.slots[0].process = 0;
   this->lastPrim->state.slots[0].life = 1;
   if (this->param[0] <= 0.0f) {
@@ -9178,10 +9167,9 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
   }
 
   particle.size = 0.0f;
-  particle.slots[0].life = 0;
-  particle.slots[1].life = 0;
-  particle.slots[2].life = 0;
-  particle.slots[3].life = 0;
+  for (int index = 0; index < 4; ++index) {
+    particle.slots[index].life = 0;
+  }
 
   const float x = this->placement.position.x;
   const float z = this->placement.position.z;
@@ -11188,10 +11176,9 @@ void CRagEffect::WhiteSparks(char kind) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\white02.bmp", 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
     this->lastPrim->state.slots[index].process = -ClampedRandomAtZero(26);
@@ -12290,10 +12277,9 @@ void CRagEffect::Bottom_Out(const char* name, char kind) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
 
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int index = 0; index < 4; ++index) {
+    this->lastPrim->state.slots[index].life = 0;
+  }
 
   int count = 2;
   if (kind == 1) {
@@ -12702,10 +12688,9 @@ void CRagEffect::Bottom_Music(const char* name, char kind) {
   }
 
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   this->lastPrim->state.slots[0].life = 1;
   this->lastPrim->state.slots[0].process = 0;
@@ -13778,10 +13763,9 @@ void CRagEffect::WhiteSparkRing(char kind) {
   this->lastPrim->state.size = 0.0f;
   this->lastPrim->state.deltaPos = this->deltaPos;
   CopyVector(this->lastPrim->placement.position, this->placement.position);
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
 
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
@@ -16573,10 +16557,9 @@ void CRagEffect::White02Burst(char kind) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\white02.bmp", 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   for (int index = 0; index < 4; ++index) {
     this->lastPrim->state.slots[index].life = 1;
     this->lastPrim->state.slots[index].process = -ClampedRandom(31);
@@ -17175,10 +17158,9 @@ void CRagEffect::LineStreakLayered(short kind) {
   } else {
     this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\line3y.tga", 0, false, true, false);
   }
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int index = 0; index < 4; ++index) {
+    this->lastPrim->state.slots[index].life = 0;
+  }
 
   for (int i = 0; i < 4; ++i) {
     this->lastPrim->state.slots[i].life = 1;
@@ -17249,10 +17231,9 @@ void CRagEffect::TorchRedRing(char kind) {
   this->lastPrim->state.textures[12] = g_texMgr.Load("effect\\torch_red13.bmp", 0, false, true, false);
 
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   this->lastPrim->state.slots[0].process = 0;
   this->lastPrim->state.slots[0].life = 1;
   this->lastPrim->state.slots[0].distance = 12.0f;
@@ -17382,10 +17363,9 @@ void CRagEffect::SuperSlashFan(char count, char value) {
   this->lastPrim->state.textures[2] = g_texMgr.Load("effect\\super3.bmp", 0, false, true, false);
   this->lastPrim->state.textures[3] = g_texMgr.Load("effect\\super4.bmp", 0, false, true, false);
   this->lastPrim->state.textures[4] = g_texMgr.Load("effect\\super5.bmp", 0, false, true, false);
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int index = 0; index < 4; ++index) {
+    this->lastPrim->state.slots[index].life = 0;
+  }
 
   for (int i = 0; i < count; ++i) {
     this->lastPrim->state.slots[i].life = 1;
@@ -17434,10 +17414,9 @@ void CRagEffect::SuperSlashSpread(char count, char value) {
   this->lastPrim->state.textures[3] = g_texMgr.Load("effect\\super4.bmp", 0, false, true, false);
   this->lastPrim->state.textures[4] = g_texMgr.Load("effect\\super5.bmp", 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int index = 0; index < 4; ++index) {
+    this->lastPrim->state.slots[index].life = 0;
+  }
 
   for (int i = 0; i < count; ++i) {
     this->lastPrim->state.slots[i].process = 0;
@@ -19114,10 +19093,9 @@ void CRagEffect::TorchDust(char kind) {
   }
 
   stored()->state.size = 0.0f;
-  stored()->state.slots[0].life = 0;
-  stored()->state.slots[1].life = 0;
-  stored()->state.slots[2].life = 0;
-  stored()->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    stored()->state.slots[i].life = 0;
+  }
   stored()->state.slots[0].process = 0;
   stored()->state.slots[0].life = 1;
   float distance = this->param[0];
@@ -19915,12 +19893,9 @@ bool CRagEffect::KingsGrace() {
       this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
       this->lastPrim->state.duration = this->duration;
       this->lastPrim->state.slots[0].life = 1;
-      this->lastPrim->state.slots[0].height[0] = 0.0f;
-      this->lastPrim->state.slots[0].height[1] = 0.0f;
-      this->lastPrim->state.slots[0].height[2] = 0.0f;
-      this->lastPrim->state.slots[0].height[3] = 0.0f;
-      this->lastPrim->state.slots[0].height[4] = 0.0f;
-      this->lastPrim->state.slots[0].height[5] = 0.0f;
+      for (int i = 0; i < 6; ++i) {
+        this->lastPrim->state.slots[0].height[i] = 0.0f;
+      }
       this->lastPrim->state.slots[0].height[6] = static_cast<float>(angle);
       this->lastPrim->state.slots[0].height[7] = -8.0f;
       this->lastPrim->state.slots[0].height[8] = 0.0f;
