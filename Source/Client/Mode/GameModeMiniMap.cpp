@@ -572,12 +572,10 @@ void CGameMode::DrawMiniMapCoordinates() {
   }
 
   int digits[4];
-  digits[0] = number % 10;
-  number /= 10;
-  digits[1] = number % 10;
-  number /= 10;
-  digits[2] = number % 10;
-  number /= 10;
+  for (int i = 0; i < 3; ++i) {
+    digits[i] = number % 10;
+    number /= 10;
+  }
   digits[3] = number;
 
   int x = g_renderer->viewport.width - 80;
@@ -603,12 +601,10 @@ void CGameMode::DrawMiniMapCoordinates() {
     count = 2;
   }
 
-  digits[0] = number % 10;
-  number /= 10;
-  digits[1] = number % 10;
-  number /= 10;
-  digits[2] = number % 10;
-  number /= 10;
+  for (int i = 0; i < 3; ++i) {
+    digits[i] = number % 10;
+    number /= 10;
+  }
   digits[3] = number;
 
   x = g_renderer->viewport.width - 80;
