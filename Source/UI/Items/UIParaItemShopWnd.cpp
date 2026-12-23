@@ -49,25 +49,6 @@
 #include <cstring>
 #include <string>
 
-namespace {
-#pragma pack(push, 1)
-struct ItemListChunkHeader {
-  /* 0000 */ std::int16_t type;
-  /* 0002 */ std::uint32_t size;
-
-  ItemListChunkHeader() : type(0), size(0) {
-  }
-
-  ~ItemListChunkHeader() {
-    this->type = 0;
-    this->size = 0;
-  }
-};
-#pragma pack(pop)
-
-static_assert(sizeof(ItemListChunkHeader) == 6);
-}
-
 // OFFSET: 0x009A7D30
 // FUNCTION: fn_13739
 UIParaItemPurchaseWnd::UIParaItemPurchaseWnd() {
@@ -482,19 +463,19 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN != header.type) {
+    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN != header.id) {
       break;
     }
 
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      if (header.type != REPLAY_CHUNK_ITEM_PURCHASE_END) {
-        offset += header.size;
+      if (header.id != REPLAY_CHUNK_ITEM_PURCHASE_END) {
+        offset += header.bytes;
         continue;
       }
 
