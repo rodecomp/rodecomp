@@ -15,6 +15,7 @@
 #include "Render/Renderer.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Contents/World/World.h"
@@ -122,18 +123,18 @@ void UIPreviewEquipWnd::CreateForPlayer() {
   }
 
   this->m_leftButton = new UIBitmapButton();
-  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", 0, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", 1, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", 2, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_leftButton->SetSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
   this->m_leftButton->Move(13, 151);
   this->m_leftButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_LEFT);
   this->AddChild(this->m_leftButton);
 
   this->m_rightButton = new UIBitmapButton();
-  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", 0, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", 1, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", 2, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_rightButton->SetSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
   this->m_rightButton->Move(this->geometry.width - this->m_rightButton->BitmapWidth() - 13, 151);
   this->m_rightButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_RIGHT);
@@ -181,18 +182,18 @@ void UIPreviewEquipWnd::OnCreate(int width, int height) {
   this->SyncFromPlayer();
 
   this->m_leftButton = new UIBitmapButton();
-  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", 0, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", 1, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", 2, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_l_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_leftButton->SetSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
   this->m_leftButton->Move(13, 151);
   this->m_leftButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_LEFT);
   this->AddChild(this->m_leftButton);
 
   this->m_rightButton = new UIBitmapButton();
-  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", 0, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", 1, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", 2, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\equip_preview\\chr_arrow_rotate_r_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_rightButton->SetSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
   this->m_rightButton->Move(this->geometry.width - this->m_rightButton->BitmapWidth() - 13, 151);
   this->m_rightButton->SetId(PREVIEWEQUIP_BUTTON_ROTATE_RIGHT);
