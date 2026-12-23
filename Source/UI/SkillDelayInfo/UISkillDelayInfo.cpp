@@ -692,8 +692,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->delayList->AddNewItem();
   this->AddChild(this->delayList);
 
-  auto& description = this->description;
-  description = new CUITextViewer();
+  this->description = new CUITextViewer();
   this->description->SetSize(330, 35);
   this->description->Move(11, 334);
   this->description->SetTextOffset(0, 0);
