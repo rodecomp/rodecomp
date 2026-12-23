@@ -83,10 +83,10 @@ void matrix::MakeXRotation(float radians) {
 
   const float sine = ClientSin(radians);
   const float cosine = ClientCos(radians);
-  this->values[4] = cosine;
-  this->values[8] = cosine;
-  this->values[5] = sine;
-  this->values[7] = -sine;
+  this->v22 = cosine;
+  this->v33 = cosine;
+  this->v23 = sine;
+  this->v32 = -sine;
 }
 
 // OFFSET: 0x005553D0
@@ -96,10 +96,10 @@ void matrix::MakeYRotation(float radians) {
 
   const float sine = ClientSin(radians);
   const float cosine = ClientCos(radians);
-  this->values[0] = cosine;
-  this->values[8] = cosine;
-  this->values[2] = -sine;
-  this->values[6] = sine;
+  this->v11 = cosine;
+  this->v33 = cosine;
+  this->v13 = -sine;
+  this->v31 = sine;
 }
 
 // OFFSET: 0x00555440
@@ -109,10 +109,10 @@ void matrix::MakeZRotation(float radians) {
 
   const float sine = ClientSin(radians);
   const float cosine = ClientCos(radians);
-  this->values[0] = cosine;
-  this->values[4] = cosine;
-  this->values[3] = -sine;
-  this->values[1] = sine;
+  this->v11 = cosine;
+  this->v22 = cosine;
+  this->v21 = -sine;
+  this->v12 = sine;
 }
 
 // OFFSET: 0x00552F70
