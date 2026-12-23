@@ -1959,36 +1959,25 @@ bool NavigationLinkParser::HasUnownedItemLink(std::string text) {
 
   std::string work = text;
   int offset = 0;
-
-  bool result = false;
-  for (;;) {
+  while (true) {
     std::string link("");
     if (!this->ExtractInnerItemLink(work, link, offset, text.c_str())) {
       return false;
     }
-
     const int itemId = ItemLinkMessageId(link);
-    bool isTip = false;
-    do {
-      isTip = link.substr(0, 6) == "00000T";
-    } while (false);
-    if (isTip && g_itemTagOwner->maxTipId >= itemId) {
-      offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());
-      continue;
+    if (link.substr(0, 6) == "00000T") {
+      if (g_itemTagOwner->maxTipId >= itemId) {
+        offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());
+        continue;
+      }
     }
-
-    const bool unowned = !(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.HasItemId(itemId) ||
-                           g_session.HasItem1740Number(itemId));
-    if (!unowned) {
-      offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());
-      continue;
+    if (!(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.HasItemId(itemId) || g_session.HasItem1740Number(itemId))) {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_TAG_MSG)), 0xFF, 0, 0, 0);
+      break;
     }
-
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_TAG_MSG)), 0xFF, 0, 0, 0);
-    result = true;
-    break;
+    offset += static_cast<int>(link.size() + g_parserItemLinkTag.size() + g_parserItemLinkCloseTag.size());
   }
-  return result;
+  return true;
 }
 
 // OFFSET: 0x008374A0
