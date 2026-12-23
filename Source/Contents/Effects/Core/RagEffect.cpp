@@ -15752,52 +15752,56 @@ void CRagEffect::VioletRingCloud(char type) {
       this->lastPrim->state.size = 4.0f;
     }
 
-    this->lastPrim->state.slots[0].life = 1;
-    this->lastPrim->state.slots[0].process = 0;
-    this->lastPrim->state.slots[0].fullDisplayAngle = 360;
-    this->lastPrim->state.slots[0].maxHeight = 50.0f;
-    this->lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
-    this->lastPrim->state.slots[0].alphaB = 0;
-    this->lastPrim->state.slots[0].distance = 4.0f;
-    this->lastPrim->state.slots[0].riseAngle = 90;
-    this->lastPrim->state.slots[0].alphaT = 1400;
-    this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
+    int slot = 0;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 50.0f;
+    this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 4.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 1400;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (i = 0; i < 21; ++i) {
       this->lastPrim->state.slots[0].height[i] = 0.0f;
-      this->lastPrim->state.slots[0].flag1[i] = 1;
+      this->lastPrim->state.slots[slot].flag1[i] = 1;
     }
 
-    this->lastPrim->state.slots[1].life = 1;
-    this->lastPrim->state.slots[1].process = 0;
-    this->lastPrim->state.slots[1].fullDisplayAngle = 360;
-    this->lastPrim->state.slots[1].maxHeight = 50.0f;
-    this->lastPrim->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
-    this->lastPrim->state.slots[1].alphaB = 0;
-    this->lastPrim->state.slots[1].distance = 3.0f;
-    this->lastPrim->state.slots[1].riseAngle = 90;
-    this->lastPrim->state.slots[1].alphaT = 1400;
-    this->lastPrim->state.slots[1].vecBNow.y = 0.0f;
+    slot = 1;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 50.0f;
+    this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 3.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 1400;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (i = 0; i < 21; ++i) {
       this->lastPrim->state.slots[1].height[i] = 0.0f;
-      this->lastPrim->state.slots[1].flag1[i] = 1;
+      this->lastPrim->state.slots[slot].flag1[i] = 1;
     }
 
-    this->lastPrim->state.slots[2].life = 1;
-    this->lastPrim->state.slots[2].process = 0;
-    this->lastPrim->state.slots[2].fullDisplayAngle = 360;
-    this->lastPrim->state.slots[2].maxHeight = 50.0f;
-    this->lastPrim->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
-    this->lastPrim->state.slots[2].alphaB = 0;
-    this->lastPrim->state.slots[2].distance = 2.0f;
-    this->lastPrim->state.slots[2].riseAngle = 90;
-    this->lastPrim->state.slots[2].alphaT = 1400;
-    this->lastPrim->state.slots[2].vecBNow.y = 0.0f;
+    slot = 2;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 50.0f;
+    this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 2.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 1400;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[2].height[i] = 0.0f;
-      this->lastPrim->state.slots[2].flag1[i] = 1;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 1;
     }
 
-    this->lastPrim->state.slots[3].life = 0;
+    slot = 3;
+    this->lastPrim->state.slots[slot].life = 0;
   }
 
   if (this->stateCnt == 1) {
@@ -15815,55 +15819,66 @@ void CRagEffect::VioletRingCloud(char type) {
       this->lastPrim->state.size = TEI_RECT_SOFT_BLUE;
     }
 
-    this->lastPrim->state.slots[0].life = 1;
-    this->lastPrim->state.slots[0].process = 0;
-    this->lastPrim->state.slots[0].fullDisplayAngle = 360;
-    this->lastPrim->state.slots[0].maxHeight = 6.001f;
-    this->lastPrim->state.slots[0].rotStart = 0;
-    this->lastPrim->state.slots[0].alphaB = 0;
-    this->lastPrim->state.slots[0].distance = 0.0f;
-    this->lastPrim->state.slots[0].riseAngle = 2;
-    this->lastPrim->state.slots[0].alphaT = 3111;
-    this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
-    unsigned int slot3 = 0;
+    int slot = 0;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 6.001f;
+    this->lastPrim->state.slots[slot].rotStart = 0;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 0.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 2;
+    this->lastPrim->state.slots[slot].alphaT = 3111;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[slot3].height[i] = 0.0f;
-      this->lastPrim->state.slots[slot3].flag1[i] = 1;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 1;
     }
 
-    this->lastPrim->state.slots[1].life = 1;
-    this->lastPrim->state.slots[1].process = type != 3 ? -10 : -20;
-    this->lastPrim->state.slots[1].fullDisplayAngle = 360;
-    this->lastPrim->state.slots[1].maxHeight = 6.001f;
-    this->lastPrim->state.slots[1].rotStart = 25;
-    this->lastPrim->state.slots[1].alphaB = 0;
-    this->lastPrim->state.slots[1].distance = 0.0f;
-    this->lastPrim->state.slots[1].riseAngle = 3;
-    this->lastPrim->state.slots[1].alphaT = 3111;
-    this->lastPrim->state.slots[1].vecBNow.y = 0.0f;
+    slot = 1;
+    this->lastPrim->state.slots[slot].life = 1;
+    if (type == 3) {
+      this->lastPrim->state.slots[slot].process = -20;
+    } else {
+      this->lastPrim->state.slots[slot].process = -10;
+    }
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 6.001f;
+    this->lastPrim->state.slots[slot].rotStart = 25;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 0.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 3;
+    this->lastPrim->state.slots[slot].alphaT = 3111;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[1].height[i] = 0.0f;
-      this->lastPrim->state.slots[1].flag1[i] = 1;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 1;
     }
 
-    this->lastPrim->state.slots[2].life = 1;
-    this->lastPrim->state.slots[2].process = type != 3 ? -20 : -40;
-    this->lastPrim->state.slots[2].fullDisplayAngle = 360;
-    this->lastPrim->state.slots[2].maxHeight = 6.001f;
-    this->lastPrim->state.slots[2].rotStart = 50;
-    this->lastPrim->state.slots[2].alphaB = 0;
-    this->lastPrim->state.slots[2].distance = 0.0f;
-    this->lastPrim->state.slots[2].riseAngle = 4;
-    this->lastPrim->state.slots[2].alphaT = 3111;
-    this->lastPrim->state.slots[2].vecBNow.y = 0.0f;
+    slot = 2;
+    this->lastPrim->state.slots[slot].life = 1;
+    if (type == 3) {
+      this->lastPrim->state.slots[slot].process = -40;
+    } else {
+      this->lastPrim->state.slots[slot].process = -20;
+    }
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 6.001f;
+    this->lastPrim->state.slots[slot].rotStart = 50;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 0.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 4;
+    this->lastPrim->state.slots[slot].alphaT = 3111;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[2].height[i] = 0.0f;
-      this->lastPrim->state.slots[2].flag1[i] = 1;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 1;
     }
 
-    this->lastPrim->state.slots[3].life = 0;
-    this->lastPrim->state.slots[3].process = 0;
-    this->lastPrim->state.slots[3].alphaT = type;
+    slot = 3;
+    this->lastPrim->state.slots[slot].life = 0;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].alphaT = type;
   }
 
   if (this->stateCnt == 2) {
@@ -15878,61 +15893,64 @@ void CRagEffect::VioletRingCloud(char type) {
       this->lastPrim->state.size = TEI_RECT_SOFT_BLUE;
     }
 
-    this->lastPrim->state.slots[0].life = 1;
-    this->lastPrim->state.slots[0].process = 0;
-    this->lastPrim->state.slots[0].fullDisplayAngle = 30;
-    this->lastPrim->state.slots[0].maxHeight = 1.5f;
-    this->lastPrim->state.slots[0].rotStart = 0;
-    this->lastPrim->state.slots[0].alphaB = 0;
-    this->lastPrim->state.slots[0].distance = 9.0f;
-    this->lastPrim->state.slots[0].riseAngle = 90;
-    this->lastPrim->state.slots[0].alphaT = 0;
-    unsigned int slot6 = 0;
+    int slot = 0;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 30;
+    this->lastPrim->state.slots[slot].maxHeight = 1.5f;
+    this->lastPrim->state.slots[slot].rotStart = 0;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 9.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 0;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[slot6].height[i] = 1.5f;
-      this->lastPrim->state.slots[slot6].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 1.5f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
 
-    this->lastPrim->state.slots[1].life = 1;
-    this->lastPrim->state.slots[1].process = 0;
-    this->lastPrim->state.slots[1].fullDisplayAngle = 30;
-    this->lastPrim->state.slots[1].maxHeight = 3.5f;
-    this->lastPrim->state.slots[1].rotStart = 90;
-    this->lastPrim->state.slots[1].alphaB = 0;
-    this->lastPrim->state.slots[1].distance = 7.5f;
-    this->lastPrim->state.slots[1].riseAngle = 90;
-    this->lastPrim->state.slots[1].alphaT = 0;
+    slot = 1;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 30;
+    this->lastPrim->state.slots[slot].maxHeight = 3.5f;
+    this->lastPrim->state.slots[slot].rotStart = 90;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 7.5f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 0;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[1].height[i] = 1.5f;
-      this->lastPrim->state.slots[1].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 1.5f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
 
-    this->lastPrim->state.slots[2].life = 1;
-    this->lastPrim->state.slots[2].process = 0;
-    this->lastPrim->state.slots[2].fullDisplayAngle = 30;
-    this->lastPrim->state.slots[2].maxHeight = 5.5f;
-    this->lastPrim->state.slots[2].rotStart = 180;
-    this->lastPrim->state.slots[2].alphaB = 0;
-    this->lastPrim->state.slots[2].distance = 6.0f;
-    this->lastPrim->state.slots[2].riseAngle = 90;
-    this->lastPrim->state.slots[2].alphaT = 0;
+    slot = 2;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 30;
+    this->lastPrim->state.slots[slot].maxHeight = 5.5f;
+    this->lastPrim->state.slots[slot].rotStart = 180;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 6.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 0;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[2].height[i] = 1.5f;
-      this->lastPrim->state.slots[2].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 1.5f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
 
-    this->lastPrim->state.slots[3].life = 1;
-    this->lastPrim->state.slots[3].process = 0;
-    this->lastPrim->state.slots[3].fullDisplayAngle = 30;
-    this->lastPrim->state.slots[3].maxHeight = 7.5f;
-    this->lastPrim->state.slots[3].rotStart = 270;
-    this->lastPrim->state.slots[3].alphaB = 0;
-    this->lastPrim->state.slots[3].distance = 4.5f;
-    this->lastPrim->state.slots[3].riseAngle = 90;
-    this->lastPrim->state.slots[3].alphaT = 0;
+    slot = 3;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 30;
+    this->lastPrim->state.slots[slot].maxHeight = 7.5f;
+    this->lastPrim->state.slots[slot].rotStart = 270;
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 4.5f;
+    this->lastPrim->state.slots[slot].riseAngle = 90;
+    this->lastPrim->state.slots[slot].alphaT = 0;
     for (i = 0; i < 21; ++i) {
-      this->lastPrim->state.slots[3].height[i] = 1.5f;
-      this->lastPrim->state.slots[3].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 1.5f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
   }
 }
