@@ -851,8 +851,14 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
 
   this->nameBalloonWidth = this->nameBalloon->geometry.width;
   this->nameBalloonHeight = this->nameBalloon->geometry.height;
-  UINameBalloonText* balloon = this->nameBalloon;
-  if (balloon) {
+  this->SetActorBalloonColor(this->nameBalloon, actor);
+  this->PlaceWindowAtActor(this->nameBalloon, actor);
+}
+
+// OFFSET: 0x00CDD560
+// FUNCTION: fn_52385
+void CGameMode::SetActorBalloonColor(UINameBalloonText* balloon, CGameActor* actor) {
+  if (balloon && actor) {
     const int aid = actor->render.accountId;
     if (g_serviceType == ServiceBrazil) {
       switch (aid) {
@@ -896,8 +902,6 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
       balloon->m_outlineColor = 0;
     }
   }
-
-  this->PlaceWindowAtActor(this->nameBalloon, actor);
 }
 
 // OFFSET: 0x00CD8820

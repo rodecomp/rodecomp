@@ -537,6 +537,7 @@ public:
   void ShowMonsterTalk(CGameActor* actor, int job, int event, int skill, std::uint32_t aid);
   bool FindWalkPath(int startX, int startY, int fractionX, int fractionY, int destX, int destY, MovementRouteInterpolation* route);
   void SetNameBalloonColor(UINameBalloonText* balloon, CGameActor* actor);
+  void SetActorBalloonColor(UINameBalloonText* balloon, CGameActor* actor);
   void SendActorInit();
   void RotatePoint(float centerX, float centerY, float& x, float& y, int angle);
   void SaveCameraView();
@@ -545,6 +546,8 @@ public:
     std::int16_t textLength, std::int64_t mailId, std::int64_t zeny
   );
   const CActorNameCard& LookupNameCard(std::uint32_t id);
+  std::size_t SaveNameCards(std::vector<char>& output);
+  std::size_t LoadNameCards(const std::vector<unsigned char>& input);
   std::vector<char> BuildLegacyActorEntryPacket(CGameActor* actor);
   std::vector<char> BuildActorEntryPacket(CGameActor* actor, std::uint16_t packetType);
   CGameActor* NewActor(int job);
@@ -1360,4 +1363,5 @@ int CountItemRandomOptions(const ItemOptionRecord* entries);
 void TraceSelection(int selection);
 void TraceSelectionRange(int first, int last);
 void WriteMyLog(const char* file, int line, const char* format, ...);
+void WriteEnterTraceLog(const char* file, int line, const char* format, ...);
 #endif

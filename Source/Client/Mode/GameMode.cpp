@@ -9058,6 +9058,12 @@ void CGameMode::SendActorInit() {
   }
 }
 
+// OFFSET: 0x00CECB00
+// FUNCTION: fn_52383
+std::size_t CGameMode::LoadNameCards(const std::vector<unsigned char>& input) {
+  return this->nameCard.Load(input);
+}
+
 // OFFSET: 0x00CECB10
 // FUNCTION: fn_50930
 void CGameMode::SetNameBalloonColor(UINameBalloonText* balloon, CGameActor* actor) {
@@ -11289,6 +11295,32 @@ char* CGameMode::MakeTickText(char* output, int length) {
 void CGameMode::RefuseBlockedWhispers() {
   const std::set<std::string>& names = g_whisperBlockMgr->Names();
   std::for_each(names.begin(), names.end(), [this](std::string name) { this->ExecuteTalkType(TT_REQ_WHISPER_PC_EX, &name); });
+}
+
+// OFFSET: 0x00CFF300
+// FUNCTION: fn_52384
+void WriteEnterTraceLog(const char* file, int line, const char* format, ...) {
+  char message[0x801];
+  std::memset(message, 0, sizeof(message));
+  va_list arguments;
+  va_start(arguments, format);
+  _vsnprintf(message, 0x800, format, arguments);
+  va_end(arguments);
+  if (std::strrchr(file, '\\') != nullptr) {
+    file = std::strrchr(file, '\\');
+  }
+
+  std::string path = FormatString("EnterTraceLog(%s).txt", "Feb 11 2026");
+  std::FILE* output = std::fopen(path.c_str(), "a");
+  if (output != nullptr) {
+    SYSTEMTIME time;
+    GetLocalTime(&time);
+    std::fprintf(
+      output, "%-30s(%04d) %02d-%02d-%02d %02d:%02d:%02d.%03d %s\n", file, line, time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond,
+      time.wMilliseconds, message
+    );
+    std::fclose(output);
+  }
 }
 
 // OFFSET: 0x00CFF510

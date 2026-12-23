@@ -75,6 +75,12 @@ std::uint32_t CGameMode::ActorNameColor(int job, std::uint32_t aid) {
   return 0xFFFFFF;
 }
 
+// OFFSET: 0x00CD3560
+// FUNCTION: fn_52382
+std::size_t CGameMode::SaveNameCards(std::vector<char>& output) {
+  return this->nameCard.Save(output);
+}
+
 // OFFSET: 0x00CD3570
 // FUNCTION: fn_21266
 const CActorNameCard& CGameMode::LookupNameCard(std::uint32_t id) {
