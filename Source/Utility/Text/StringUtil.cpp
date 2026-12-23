@@ -425,3 +425,11 @@ void TrimLeft(std::string& text, std::string_view characters) {
   }
   text.erase(0, text.find_first_not_of(characters));
 }
+
+// OFFSET: 0x0058BB70
+// FUNCTION: fn_52726
+std::string TrimLeftCopy(std::string_view text, std::string_view characters) {
+  std::string result(text);
+  TrimLeft(result, characters);
+  return result;
+}
