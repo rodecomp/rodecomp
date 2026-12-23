@@ -504,115 +504,115 @@ void InitializeServiceConfiguration() {
 // FUNCTION: fn_17818
 void ReadClientInfo(XmlNode* clientInfo) {
   XmlNode* serviceType =
-      clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("servicetype", 0x5B8F49AF09390D1BULL).Text());
+      clientInfo->FindChild(OBFUSCATE_KEY("servicetype", 0x5B8F49AF09390D1BULL).Text());
   if (serviceType) {
-    if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("korea", 0x3F557BE333F95F6DULL).Text())) {
+    if (serviceType->Text() == std::string(OBFUSCATE_KEY("korea", 0x3F557BE333F95F6DULL).Text())) {
       g_serviceType = ServiceKorea;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("america", 0x474DC581D5E98357ULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("america", 0x474DC581D5E98357ULL).Text())) {
       g_serviceType = ServiceAmerica;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("japan", 0x01FF9313695DD9DFULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("japan", 0x01FF9313695DD9DFULL).Text())) {
       g_serviceType = ServiceJapan;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("china", 0x1BF915E1F37DFDFDULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("china", 0x1BF915E1F37DFDFDULL).Text())) {
       g_serviceType = ServiceChina;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("taiwan", 0x49C3759B77DBD3C1ULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("taiwan", 0x49C3759B77DBD3C1ULL).Text())) {
       g_serviceType = ServiceTaiwan;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("thai", 0x6DED3DD1CF75AD9BULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("thai", 0x6DED3DD1CF75AD9BULL).Text())) {
       g_serviceType = ServiceThai;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("indonesia", 0x91E147EBBD47C39FULL).Text())) {
+               std::string(OBFUSCATE_KEY("indonesia", 0x91E147EBBD47C39FULL).Text())) {
       g_serviceType = ServiceIndonesia;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("philippine", 0xD1538513DF975701ULL).Text())) {
+               std::string(OBFUSCATE_KEY("philippine", 0xD1538513DF975701ULL).Text())) {
       g_serviceType = ServicePhilippine;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("malaysia", 0xA1A55B4D1597EDD3ULL).Text())) {
+               std::string(OBFUSCATE_KEY("malaysia", 0xA1A55B4D1597EDD3ULL).Text())) {
       g_serviceType = ServiceMalaysia;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("singapore", 0x4F1791FB1503C713ULL).Text())) {
+               std::string(OBFUSCATE_KEY("singapore", 0x4F1791FB1503C713ULL).Text())) {
       g_serviceType = ServiceSingapore;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("germany", 0x7D993F650D2785FFULL).Text())) {
+               std::string(OBFUSCATE_KEY("germany", 0x7D993F650D2785FFULL).Text())) {
       g_serviceType = ServiceGermany;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("india", 0x61FF87ED7BF39BE1ULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("india", 0x61FF87ED7BF39BE1ULL).Text())) {
       g_serviceType = ServiceIndia;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("brazil", 0x151F77EBEBBB2147ULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("brazil", 0x151F77EBEBBB2147ULL).Text())) {
       g_serviceType = ServiceBrazil;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("australia", 0x2D394DBD0F332733ULL).Text())) {
+               std::string(OBFUSCATE_KEY("australia", 0x2D394DBD0F332733ULL).Text())) {
       g_serviceType = ServiceAustralia;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("russia", 0x69D345DB950F336DULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("russia", 0x69D345DB950F336DULL).Text())) {
       g_serviceType = ServiceRussia;
     } else if (serviceType->Text() ==
-               std::string(OBFUSCATE_ARRAY_SIZED("vietnam", 0xC7912587FFF31B71ULL).Text())) {
+               std::string(OBFUSCATE_KEY("vietnam", 0xC7912587FFF31B71ULL).Text())) {
       g_serviceType = ServiceVietnam;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("chile", 0x2D3B15774149D5DDULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("chile", 0x2D3B15774149D5DDULL).Text())) {
       g_serviceType = ServiceChile;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("france", 0x9B17C9EFDBB39F2FULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("france", 0x9B17C9EFDBB39F2FULL).Text())) {
       g_serviceType = ServiceFrance;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("uae", 0x0BEB63A5C905B3A7ULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("uae", 0x0BEB63A5C905B3A7ULL).Text())) {
       g_serviceType = ServiceUae;
-    } else if (serviceType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("eu", 0x8B3FEB5B8BD5C3C3ULL).Text())) {
+    } else if (serviceType->Text() == std::string(OBFUSCATE_KEY("eu", 0x8B3FEB5B8BD5C3C3ULL).Text())) {
       g_serviceType = ServiceEu;
     } else {
       ShowErrorDialog(
-                      OBFUSCATE_ARRAY_SIZED("ServiceType Error !!", 0x8F1B5BFD5F6175B5ULL).Text(),
+                      OBFUSCATE_KEY("ServiceType Error !!", 0x8F1B5BFD5F6175B5ULL).Text(),
                       0);
     }
   } else if (!g_clientInfoLoaded) {
     ShowErrorDialog(
-                    OBFUSCATE_ARRAY_SIZED("No ServiceType !!", 0x078333BB9725B7C9ULL).Text(),
+                    OBFUSCATE_KEY("No ServiceType !!", 0x078333BB9725B7C9ULL).Text(),
                     0);
   }
 
   XmlNode* serverType =
-      clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("servertype", 0xF5657D1F3DE5CDC7ULL).Text());
+      clientInfo->FindChild(OBFUSCATE_KEY("servertype", 0xF5657D1F3DE5CDC7ULL).Text());
   if (serverType) {
-    if (serverType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("primary", 0x69FD1D9733D3CFC1ULL).Text())) {
+    if (serverType->Text() == std::string(OBFUSCATE_KEY("primary", 0x69FD1D9733D3CFC1ULL).Text())) {
       g_serviceMode = g_serviceMode == ServerStage ? ServerStage : ServerPrimary;
-    } else if (serverType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("sakray", 0xF7530137154D8FE5ULL).Text())) {
+    } else if (serverType->Text() == std::string(OBFUSCATE_KEY("sakray", 0xF7530137154D8FE5ULL).Text())) {
       g_serviceMode = ServerSakray;
-    } else if (serverType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("local", 0x8B65CD61012B5931ULL).Text())) {
+    } else if (serverType->Text() == std::string(OBFUSCATE_KEY("local", 0x8B65CD61012B5931ULL).Text())) {
       g_serviceMode = ServerLocal;
-    } else if (serverType->Text() == std::string(OBFUSCATE_ARRAY_SIZED("pk", 0x17359BF953C367B3ULL).Text())) {
+    } else if (serverType->Text() == std::string(OBFUSCATE_KEY("pk", 0x17359BF953C367B3ULL).Text())) {
       g_serviceMode = ServerPk;
     } else {
       ShowErrorDialog(
-                      OBFUSCATE_ARRAY_SIZED("ServerType Error !!", 0x2FF3C5036D070127ULL).Text(),
+                      OBFUSCATE_KEY("ServerType Error !!", 0x2FF3C5036D070127ULL).Text(),
                       0);
     }
   } else if (!g_clientInfoLoaded) {
     ShowErrorDialog(
-        OBFUSCATE_ARRAY_SIZED("No ServerType !!", 0x93E7A3A1F587CDC5ULL).Text(),
+        OBFUSCATE_KEY("No ServerType !!", 0x93E7A3A1F587CDC5ULL).Text(),
         0);
   }
 
-  if (clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("hideaccountlist", 0xC52FB5FBB94FF917ULL).Text())) {
+  if (clientInfo->FindChild(OBFUSCATE_KEY("hideaccountlist", 0xC52FB5FBB94FF917ULL).Text())) {
     g_hideAccountList = true;
   }
 
-  if (clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("extendedslot", 0x812BE72BCD5707B7ULL).Text())) {
+  if (clientInfo->FindChild(OBFUSCATE_KEY("extendedslot", 0x812BE72BCD5707B7ULL).Text())) {
     g_extendedSlot = true;
   }
 
-  if (clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("readfolder", 0x59278F63D79F3DA1ULL).Text())) {
+  if (clientInfo->FindChild(OBFUSCATE_KEY("readfolder", 0x59278F63D79F3DA1ULL).Text())) {
     g_readFolder = true;
   }
 
-  XmlNode* loading = clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("loading", 0x1D6D75EDE7CD311FULL).Text());
+  XmlNode* loading = clientInfo->FindChild(OBFUSCATE_KEY("loading", 0x1D6D75EDE7CD311FULL).Text());
   if (loading) {
-    XmlNode* image = loading->FindChild(OBFUSCATE_ARRAY_SIZED("image", 0x3375B1C7DBB5FD55ULL).Text());
+    XmlNode* image = loading->FindChild(OBFUSCATE_KEY("image", 0x3375B1C7DBB5FD55ULL).Text());
     while (image) {
       char path[256];
       std::sprintf(path,
-                   OBFUSCATE_ARRAY_SIZED("유저인터페이스\\%s", 0x0F0F8B6B8F9D19D1ULL).Text(),
+                   OBFUSCATE_KEY("유저인터페이스\\%s", 0x0F0F8B6B8F9D19D1ULL).Text(),
                    image->Text().c_str());
       g_loadingScreens.push_back(std::string(path));
-      image = image->FindSibling(OBFUSCATE_ARRAY_SIZED("image", 0xD98F03A52D35636DULL).Text());
+      image = image->FindSibling(OBFUSCATE_KEY("image", 0xD98F03A52D35636DULL).Text());
     }
   }
 
   XmlNode* homepage =
-      clientInfo->FindChild(OBFUSCATE_ARRAY_SIZED("viewhomepage", 0x31D7C1EDA345E36DULL).Text());
+      clientInfo->FindChild(OBFUSCATE_KEY("viewhomepage", 0x31D7C1EDA345E36DULL).Text());
   if (homepage) {
     sprintf_s(g_windowMgr.homepageUrl, sizeof(g_windowMgr.homepageUrl), "%s", homepage->Text().c_str());
   }
