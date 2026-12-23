@@ -294,6 +294,7 @@ struct GrannyPcLight {
 class CGrannyPc : public CGameActor {
 public:
   CGrannyPc();
+  ~CGrannyPc() override;
   bool OnProcess() override;
   void SendMsg(
     CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g

@@ -148,6 +148,13 @@ CPc::CPc() : footprintPosition({0.0f, 0.0f, 0.0f}) {
   this->ResetAppearance();
 }
 
+// OFFSET: 0x00DA7AE0
+// FUNCTION: fn_52929
+CGrannyPc::~CGrannyPc() {
+  this->ReleaseMeshes();
+  this->ReleaseGaugeAndShadow();
+}
+
 // OFFSET: 0x00DA7BA0
 // FUNCTION: fn_22560
 CPc::~CPc() {
