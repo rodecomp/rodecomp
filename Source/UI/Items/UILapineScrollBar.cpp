@@ -5,6 +5,7 @@
 #include "UI/Items/UIIngredientInfoWnd.h"
 #include "UI/Items/UILapineScrollBar.h"
 #include "UI/Lists/ScrollBarState.h"
+#include "UI/Lists/UIScrollBar.h"
 
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeDragState.h"
@@ -20,6 +21,7 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "Utility/Text/FormatString.h"
 
@@ -184,30 +186,30 @@ void UILapineBoxWnd::OnCreate(int, int) {
   this->AddChild(this->ingredientList);
 
   this->cancelButton = new UIBitmapButton();
-  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_out.bmp", 0, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_over.bmp", 1, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_press.bmp", 2, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_dis.bmp", 3, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\lapine\\btn_cancel_dis.bmp", BUTTON_STATE_DISABLED, 0);
   this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
   this->cancelButton->Move(280, 226);
   this->cancelButton->SetId(ID_CLOSE);
   this->AddChild(this->cancelButton);
 
   this->makeButton = new UIBitmapButton();
-  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_out.bmp", 0, 0);
-  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_over.bmp", 1, 0);
-  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_press.bmp", 2, 0);
-  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_dis.bmp", 3, 0);
+  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->makeButton->SetBitmap("유저인터페이스\\lapine\\btn_make_dis.bmp", BUTTON_STATE_DISABLED, 0);
   this->makeButton->SetSize(this->makeButton->BitmapWidth(), this->makeButton->BitmapHeight());
   this->makeButton->Move(340, 226);
   this->makeButton->SetId(ID_LAPINE_COMBINE_ITEMS);
   this->AddChild(this->makeButton);
 
   this->moveButton = new UIBitmapButton();
-  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_out.bmp", 0, 0);
-  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_over.bmp", 1, 0);
-  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_press.bmp", 2, 0);
-  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_dis.bmp", 3, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\lapine\\btn_moveitem_dis.bmp", BUTTON_STATE_DISABLED, 0);
   this->moveButton->SetSize(this->moveButton->BitmapWidth(), this->moveButton->BitmapHeight());
   this->moveButton->Move(213, 110);
   this->moveButton->SetId(ID_LAPINE_ADD_INGREDIENT);
@@ -228,7 +230,7 @@ void UILapineBox_IngredientListWnd::OnCreate(int width, int height) {
 
   UILapineScrollBar* bar = new UILapineScrollBar();
   this->scrollBar = bar;
-  bar->Configure(width - this->scrollBarWidth, 0, 1, height - this->scrollBarHeight);
+  bar->Configure(width - this->scrollBarWidth, 0, SCROLLBAR_VERTICAL, height - this->scrollBarHeight);
   this->AddChild(this->scrollBar);
 }
 
