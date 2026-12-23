@@ -54,6 +54,17 @@ void UIRequestJoinPartyMgr::Shutdown() {
   }
 }
 
+// OFFSET: 0x007BBF90
+// FUNCTION: fn_52365
+bool UIRequestJoinPartyMgr::IsBlocked(std::uint32_t accountId) {
+  for (std::uint32_t blocked : this->m_blocked) {
+    if (accountId == blocked) {
+      return true;
+    }
+  }
+  return false;
+}
+
 // OFFSET: 0x007C00F0
 // FUNCTION: fn_09311
 void UIRequestJoinPartyMgr::Add(std::uint32_t accountId, std::uint32_t characterId, const char* name, std::int16_t level, std::int16_t job) {

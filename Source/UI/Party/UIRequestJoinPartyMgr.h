@@ -23,6 +23,7 @@ public:
   void Add(std::uint32_t accountId, std::uint32_t characterId, const char* name, std::int16_t level, std::int16_t job);
   void Advance();
   void Block(std::uint32_t accountId);
+  bool IsBlocked(std::uint32_t accountId);
 
 private:
   /* 0004 */ bool m_enabled;
