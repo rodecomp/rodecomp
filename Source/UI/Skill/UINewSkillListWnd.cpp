@@ -537,7 +537,7 @@ void UINewSkillListWnd::InitTabs() {
   int initialTabCount = tabs->labels.size();
   const char* defaultTabs[4] = {};
   const char* jobTabs[4] = {};
-  const char* func = OBFUSCATE_ARRAY_TEXT("JobSkillTab_GetTabName", 0x03772763F96D9DA5ULL, char);
+  const char* func = OBFUSCATE_KEY("JobSkillTab_GetTabName", 0x03772763F96D9DA5ULL).Text();
   g_session.m_hotkeyScript->Call(func, "d>ssss", 0, &defaultTabs[0], &defaultTabs[1], &defaultTabs[2], &defaultTabs[3]);
 
   int jobKey = g_session.BaseJob(g_session.GetDisplayJob());
