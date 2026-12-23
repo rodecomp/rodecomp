@@ -4546,7 +4546,6 @@ static_assert(sizeof(PACKET_ZC_NOTIFY_GROUNDSKILL) == 0x12);
 // FUNCTION: fn_22147
 void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_NOTIFY_GROUNDSKILL*>(data);
-  auto& effectMgr = g_effectMgr;
   struct GroundSkillMessage {
     /* 0000 */ int skillId;
     /* 0004 */ int startTime;
@@ -4644,17 +4643,17 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
       }
       for (int index = 0; index < count; ++index) {
         if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-          if (CEffect* effect = effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
-          if (CEffect* effect = effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
         } else {
-          if (CEffect* effect = effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
-          if (CEffect* effect = effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
         }
@@ -4698,12 +4697,12 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
         position.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + center.x;
         position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;
         position.z = rotation.values[2] * radius + rotation.values[5] * 0.0f + rotation.values[8] * 0.0f + rotation.values[11] + center.z;
-        CEffect* effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_VISUAL, position, 0, -1, 0, 0);
+        CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_VISUAL, position, 0, -1, 0, 0);
         if (effect) {
           effect->SetScale(0.5f);
           effect->SetDelay(delay);
         }
-        effect = effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_BOTTOM, position, 0, -1, 0, 0);
+        effect = g_effectMgr->Spawn(0, EF_NEW_EARTHGRAVE_BOTTOM, position, 0, -1, 0, 0);
         if (effect) {
           effect->SetScale(0.5f);
           effect->SetDelay(delay);
@@ -4755,7 +4754,7 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
       } else if (angle >= 337.0f && angle <= 360.0f) {
         effectId = EF_NEW_OVERBRAND_06;
       }
-      effectMgr->Spawn(actor->render.accountId, effectId, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      g_effectMgr->Spawn(actor->render.accountId, effectId, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       g_soundMgr->PlayWave("effect\\LG_OVERBRAND.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       break;
     }
@@ -4828,22 +4827,22 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
       if (actor == nullptr) {
         return;
       }
-      effectMgr->Spawn(actor->render.accountId, EF_BOOK_OF_CREATINGSTAR, vector3d(actor->placement.position), 0, -1, 0, 0);
+      g_effectMgr->Spawn(actor->render.accountId, EF_BOOK_OF_CREATINGSTAR, vector3d(actor->placement.position), 0, -1, 0, 0);
       break;
     case EM_DIAMOND_STORM: {
       vector3d position = {0.0f, 0.0f, 0.0f};
       this->CellCenter(packet->x, packet->y, position.x, position.z);
       position.y = this->scene->terrain->Height(position.x, position.z);
-      effectMgr->Spawn(0, EF_DIAMOND_STORM_BOTTOM, vector3d(position), 0, -1, 0, 0);
-      effectMgr->Spawn(0, EF_DIAMOND_STORM, vector3d(position), 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_DIAMOND_STORM_BOTTOM, vector3d(position), 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_DIAMOND_STORM, vector3d(position), 0, -1, 0, 0);
       break;
     }
     case EM_TERRA_DRIVE: {
       vector3d position = {0.0f, 0.0f, 0.0f};
       this->CellCenter(packet->x, packet->y, position.x, position.z);
       position.y = this->scene->terrain->Height(position.x, position.z);
-      effectMgr->Spawn(0, EF_TERRA_DRIVE_BOTTOM, vector3d(position), 0, -1, 0, 0);
-      effectMgr->Spawn(0, EF_TERRA_DRIVE, vector3d(position), 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_TERRA_DRIVE_BOTTOM, vector3d(position), 0, -1, 0, 0);
+      g_effectMgr->Spawn(0, EF_TERRA_DRIVE, vector3d(position), 0, -1, 0, 0);
       break;
     }
     default: {
@@ -4884,17 +4883,17 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
       }
       for (int index = 0; index < count; ++index) {
         if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-          if (CEffect* effect = effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
-          if (CEffect* effect = effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
         } else {
-          if (CEffect* effect = effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
-          if (CEffect* effect = effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
+          if (CEffect* effect = g_effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_BOTTOM, position, 0, -1, 0, 0)) {
             effect->SetDelay(index * 500);
           }
         }
@@ -6030,10 +6029,9 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
       item.itemType = mail->second.attachments.items[i].type;
       item.location = mail->second.attachments.items[i].location;
       item.quantity = mail->second.attachments.items[i].quantity;
-      item.cards[0] = mail->second.attachments.items[i].cards[0];
-      item.cards[1] = mail->second.attachments.items[i].cards[1];
-      item.cards[2] = mail->second.attachments.items[i].cards[2];
-      item.cards[3] = mail->second.attachments.items[i].cards[3];
+      for (int index = 0; index < 4; ++index) {
+        item.cards[index] = mail->second.attachments.items[i].cards[index];
+      }
       item.SetItemId(mail->second.attachments.items[i].itemId);
       item.identified = mail->second.attachments.items[i].identified;
       item.damaged = mail->second.attachments.items[i].damaged;
@@ -8836,11 +8834,10 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
     }
     prefix = prefix + " ] : " + message.data();
   } else {
-    CSession& lists = g_session;
-    if (lists.IsFriendNameDifferent(name.c_str())) {
+    if (g_session.IsFriendNameDifferent(name.c_str())) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING)), 0xFFFF, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING)), 0xFFFF, 0, 0, 0);
-    } else if (lists.IsGuildMemberNameDifferent(name.c_str())) {
+    } else if (g_session.IsGuildMemberNameDifferent(name.c_str())) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING_GUILD)), 0xFFFF, 0, 0, 0);
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING_GUILD)), 0xFFFF, 0, 0, 0);
     }
