@@ -61,6 +61,8 @@ public:
   void Close() override;
   bool IsAlive() override;
   void AddRings();
+  void UpdateRing(CParticle* particle);
+  void UpdateRingVertices(CParticle* particle);
   void SetRingTexture(CParticle* particle, int id);
   void RenderParticle(CParticle* particle);
   void UpdateAlpha(CParticle* particle, int id);

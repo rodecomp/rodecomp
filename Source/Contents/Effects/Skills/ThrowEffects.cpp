@@ -832,9 +832,6 @@ static float Grow(float step, float scale) {
 // OFFSET: 0x00B7F1C0
 // FUNCTION: fn_19244
 void CVolcanoEffect::OnProcess() {
-  int fadeIn;
-  int fadeOut;
-
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
@@ -842,96 +839,7 @@ void CVolcanoEffect::OnProcess() {
     particlePosition.y = this->position[1];
     particlePosition.z = this->position[2];
 
-    if (particle) {
-      particle->scale = Grow(this->id == EF_GUMGANG2 ? 0.1f : 0.3f, particle->scale);
-
-      int tilt = particle->phaseParameter - 1;
-      if (this->id == EF_GUMGANG2) {
-        tilt = tilt < 30 ? 30 : tilt;
-      } else {
-        tilt = tilt < 40 ? 40 : tilt;
-      }
-      particle->phaseParameter = tilt;
-
-      particle->angle = static_cast<float>(static_cast<int>(particle->angle) + (this->id != EF_GUMGANG2) * 2 + 3);
-
-      switch (this->id) {
-      case EF_GANBANTEIN:
-        fadeIn = 20;
-        fadeOut = 8;
-        break;
-      case EF_VOLCANO:
-      case EF_DELUGE:
-      case EF_VIOLENTGALE:
-      case EF_LANDPROTECTOR:
-      case EF_GUMGANG2:
-        fadeIn = 20;
-        fadeOut = 2;
-        break;
-      case EF_GUMGANG3:
-      case EF_GUMGANG4:
-        fadeIn = 10;
-        fadeOut = 2;
-        break;
-      case EF_GUMGANG5:
-      case EF_GUMGANG6:
-      case EF_GUMGANG7:
-      case EF_GUMGANG8:
-      case EF_GUMGANG9:
-        fadeIn = 20;
-        fadeOut = 5;
-        break;
-      }
-
-      int alpha = particle->alpha;
-      if (particle->elapsedFrames > 10) {
-        alpha = std::max(0, alpha - fadeOut);
-      } else {
-        alpha += fadeIn;
-      }
-      particle->alpha = alpha;
-
-      const int segment = particle->columnIndex;
-      const float radius = g_sinTable[segment * 9] * particle->speedParameter;
-      const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + particle->angle) % 360;
-      const float cosine = g_cosTable[angle];
-      const float sine = g_sinTable[angle];
-      const float spread = radius * g_cosTable[tilt];
-      const float height = radius * g_sinTable[tilt];
-      const float spreadX = spread * cosine;
-      const float spreadZ = spread * sine;
-
-      EffectPoint corners[2];
-      corners[0].x = particle->scale * cosine;
-      corners[0].y = 0.0f;
-      corners[0].z = particle->scale * sine;
-      corners[1].x = corners[0].x + spreadX;
-      corners[1].y = corners[0].y - height;
-      corners[1].z = corners[0].z + spreadZ;
-
-      particle->vertices[3].x = corners[0].x;
-      particle->vertices[3].y = corners[0].y;
-      particle->vertices[3].z = corners[0].z;
-      particle->vertices[1].x = corners[1].x;
-      particle->vertices[1].y = corners[1].y;
-      particle->vertices[1].z = corners[1].z;
-
-      if (segment != 0) {
-        particle->vertices[0].x = this->lastPoints[1].x;
-        particle->vertices[0].y = this->lastPoints[1].y;
-        particle->vertices[0].z = this->lastPoints[1].z;
-        particle->vertices[2].x = this->lastPoints[0].x;
-        particle->vertices[2].y = this->lastPoints[0].y;
-        particle->vertices[2].z = this->lastPoints[0].z;
-      }
-
-      this->lastPoints[0].x = corners[0].x;
-      this->lastPoints[0].y = corners[0].y;
-      this->lastPoints[0].z = corners[0].z;
-      this->lastPoints[1].x = corners[1].x;
-      this->lastPoints[1].y = corners[1].y;
-      this->lastPoints[1].z = corners[1].z;
-    }
+    this->UpdateRing(particle);
 
     ++particle->elapsedFrames;
   }
@@ -994,7 +902,7 @@ void CVolcanoEffect::RenderParticle(CParticle* particle) {
 
 // OFFSET: 0x00B7F8F0
 // FUNCTION: fn_51869
-void CVolcanoEffect::UpdateAlpha(CParticle* particle, int id) {
+__forceinline void CVolcanoEffect::UpdateAlpha(CParticle* particle, int id) {
   int fadeIn;
   int fadeOut;
   switch (id) {
@@ -1032,6 +940,77 @@ void CVolcanoEffect::UpdateAlpha(CParticle* particle, int id) {
     alpha += fadeIn;
   }
   particle->alpha = alpha;
+}
+
+// OFFSET: 0x00B7ECE0
+// FUNCTION: fn_52405
+__forceinline void CVolcanoEffect::UpdateRingVertices(CParticle* particle) {
+  const int index = particle->columnIndex;
+  const float radius = g_sinTable[index * 9] * particle->speedParameter;
+  const float baseAngle = particle->angle;
+  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * index + baseAngle) % 360;
+  const int ringTilt = particle->phaseParameter;
+  const float cosine = g_cosTable[angle];
+  const float sine = g_sinTable[angle];
+  const float offsetX = radius * g_cosTable[ringTilt] * cosine;
+  const float height = radius * g_sinTable[ringTilt];
+  const float offsetZ = radius * g_cosTable[ringTilt] * sine;
+
+  EffectPoint points[2];
+  const float scale = particle->scale;
+  points[0].x = scale * cosine;
+  points[0].y = 0.0f;
+  points[0].z = scale * sine;
+  points[1].x = points[0].x;
+  points[1].x += offsetX;
+  points[1].y = 0.0f - height;
+  points[1].z = points[0].z;
+  points[1].z += offsetZ;
+  auto& vertices = particle->vertices;
+  vertices[1].x = points[1].x;
+  vertices[1].y = points[1].y;
+  vertices[1].z = points[1].z;
+  vertices[3].x = points[0].x;
+  vertices[3].y = points[0].y;
+  vertices[3].z = points[0].z;
+  EffectPoint& lastInner = this->lastPoints[0];
+  EffectPoint& lastOuter = this->lastPoints[1];
+  if (index != 0) {
+    vertices[0].x = lastOuter.x;
+    vertices[0].y = lastOuter.y;
+    vertices[0].z = lastOuter.z;
+    vertices[2].x = lastInner.x;
+    vertices[2].y = lastInner.y;
+    vertices[2].z = lastInner.z;
+  }
+
+  lastInner.x = points[0].x;
+  lastInner.y = points[0].y;
+  lastInner.z = points[0].z;
+  lastOuter.x = points[1].x;
+  lastOuter.y = points[1].y;
+  lastOuter.z = points[1].z;
+}
+
+// OFFSET: 0x00B7F4F0
+// FUNCTION: fn_52406
+__forceinline void CVolcanoEffect::UpdateRing(CParticle* particle) {
+  if (particle) {
+    particle->scale = Grow(this->id == EF_GUMGANG2 ? 0.1f : 0.3f, particle->scale);
+
+    int tilt = particle->phaseParameter - 1;
+    if (this->id == EF_GUMGANG2) {
+      tilt = tilt < 30 ? 30 : tilt;
+    } else {
+      tilt = tilt < 40 ? 40 : tilt;
+    }
+    particle->phaseParameter = tilt;
+
+    particle->angle = static_cast<float>(static_cast<int>(particle->angle) + (this->id != EF_GUMGANG2) * 2 + 3);
+
+    this->UpdateAlpha(particle, this->id);
+    this->UpdateRingVertices(particle);
+  }
 }
 
 // OFFSET: 0x00B7F7B0
