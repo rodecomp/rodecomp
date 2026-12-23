@@ -190,20 +190,6 @@ static const char g_slotMachineSpr[] = "SlotMachine.spr";
 
 namespace {
   constexpr char prefix[] = "유저인터페이스\\";
-#pragma pack(push, 1)
-  struct FramedMessageHeader {
-    /* 0000 */ std::int16_t type;
-    /* 0002 */ std::uint32_t length;
-
-    FramedMessageHeader() : type(0), length(0) {}
-    ~FramedMessageHeader() {
-      this->type = 0;
-      this->length = 0;
-    }
-  };
-#pragma pack(pop)
-  static_assert(sizeof(FramedMessageHeader) == 6);
-
   enum TipBoxAnimationKind : int {
     TIP_BOX_ANIMATION_DOT_TRAIL = 6,
   };
@@ -3106,29 +3092,29 @@ int UIItemCompositionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
   }
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN != header.type) {
+    if (REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > position) {
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_ITEM_COMPOSITION_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_ITEM_COMPOSITION_ITEMS: {
-          std::vector<unsigned char> packet(header.length, 0);
-          std::memcpy(packet.data(), records + position, header.length);
-          position += header.length;
+          std::vector<unsigned char> packet(header.bytes, 0);
+          std::memcpy(packet.data(), records + position, header.bytes);
+          position += header.bytes;
           g_modeMgr.GetGameMode()->ReceiveCardCompositionItemList(packet.data());
         break;
       }
       default:
-        position += header.length;
+        position += header.bytes;
         break;
       }
     }
@@ -3208,29 +3194,29 @@ int UIItemIdentifyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   }
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN != header.type) {
+    if (REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > position) {
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_ITEM_IDENTIFY_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_ITEM_IDENTIFY_ITEMS: {
-        std::vector<unsigned char> packet(header.length, 0);
-        std::memcpy(packet.data(), records + position, header.length);
-        position += header.length;
+        std::vector<unsigned char> packet(header.bytes, 0);
+        std::memcpy(packet.data(), records + position, header.bytes);
+        position += header.bytes;
         g_modeMgr.GetGameMode()->ReceiveItemIdentificationList(packet.data());
         break;
       }
       default:
-        position += header.length;
+        position += header.bytes;
         break;
       }
     }
@@ -3923,20 +3909,20 @@ int UIBabyAcceptWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* packet = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, packet, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_BABY_ACCEPT2_BEGIN == header.type) {
+    if (REPLAY_CHUNK_BABY_ACCEPT2_BEGIN == header.id) {
       bool scanning = true;
       while (scanning && static_cast<unsigned>(b) > offset) {
         std::memcpy(&header, packet + offset, sizeof(header));
         offset += 6;
-        switch (header.type) {
+        switch (header.id) {
         case REPLAY_CHUNK_BABY_ACCEPT2_END:
           scanning = false;
           break;
         default:
-          offset += header.length;
+          offset += header.bytes;
           break;
         }
       }
@@ -3978,30 +3964,30 @@ int UIBabyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* packet = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, packet, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_BABY_ACCEPT_BEGIN != header.type) {
+    if (REPLAY_CHUNK_BABY_ACCEPT_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
       std::memcpy(&header, packet + offset, sizeof(header));
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_BABY_ACCEPT_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_BABY_ACCEPT_TEXT: {
         char name[260];
         std::memset(name, 0, sizeof(name));
-        std::memcpy(name, packet + offset, header.length);
-        offset += header.length;
+        std::memcpy(name, packet + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_BABY_MSG, 0, reinterpret_cast<std::intptr_t>(name), 0, 0);
         break;
       }
       default:
-        offset += header.length;
+        offset += header.bytes;
         break;
       }
     }
@@ -4230,17 +4216,17 @@ int UIChooseSellBuyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, bytes, sizeof(header));
     unsigned offset = 6;
 
-    if (REPLAY_CHUNK_CHOOSE_SELL_BUY_BEGIN == header.type) {
+    if (REPLAY_CHUNK_CHOOSE_SELL_BUY_BEGIN == header.id) {
       bool scanning = true;
       while (scanning && static_cast<unsigned>(b) > offset) {
         std::memcpy(&header, bytes + offset, sizeof(header));
         offset += 6;
 
-        if (header.type == REPLAY_CHUNK_CHOOSE_SELL_BUY_END) {
+        if (header.id == REPLAY_CHUNK_CHOOSE_SELL_BUY_END) {
           g_modeMgr.GetGameMode()->isOnQuest = 1;
           this->SendMsg(nullptr, UM_SETNAID, 0, 0, 0, 0);
           g_windowMgr.CloseWindow(WID_ITEMSHOPWND);
@@ -4248,7 +4234,7 @@ int UIChooseSellBuyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
           g_windowMgr.CloseWindow(WID_ITEMSELLWND);
           scanning = false;
         } else {
-          offset += header.length;
+          offset += header.bytes;
         }
       }
     }
@@ -5194,12 +5180,12 @@ void UISecondPasswordInputWnd::DisableButtons() {
 // OFFSET: 0x0090C8C0
 // FUNCTION: fn_12450
 __declspec(noinline) std::vector<unsigned char> MakeFramedMessage(std::uint16_t type, const std::vector<unsigned char>& body) {
-  std::vector<unsigned char> message(body.size() + sizeof(FramedMessageHeader), 0);
-  FramedMessageHeader* header = reinterpret_cast<FramedMessageHeader*>(message.data());
-  header->type = type;
-  header->length = static_cast<std::uint32_t>(body.size());
+  std::vector<unsigned char> message(body.size() + sizeof(ReplayTaggedRecordHeader), 0);
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(message.data());
+  header->id = type;
+  header->bytes = static_cast<std::uint32_t>(body.size());
   if (body.size() != 0) {
-    std::memcpy(message.data() + sizeof(FramedMessageHeader), body.data(), body.size());
+    std::memcpy(message.data() + sizeof(ReplayTaggedRecordHeader), body.data(), body.size());
   }
   return message;
 }
@@ -5567,34 +5553,34 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     break;
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_SAY_DIALOG_BEGIN != header.type) {
+    if (REPLAY_CHUNK_SAY_DIALOG_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > position) {
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_SAY_DIALOG_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_SAY_DIALOG_TEXT: {
         char text[260];
         std::memset(text, 0, sizeof(text));
-        std::memcpy(text, records + position, header.length);
-        position += header.length;
+        std::memcpy(text, records + position, header.bytes);
+        position += header.bytes;
         this->SendMsg(nullptr, UM_SETSAYDIALOG, reinterpret_cast<std::intptr_t>(text), 0, 0, 0);
         break;
       }
       case REPLAY_CHUNK_SAY_DIALOG_RESPONSE_PENDING:
-        std::memcpy(&this->m_responsePending, records + position, header.length);
-        position += header.length;
+        std::memcpy(&this->m_responsePending, records + position, header.bytes);
+        position += header.bytes;
         break;
       default:
-        position += header.length;
+        position += header.bytes;
         break;
       }
     }
@@ -5723,10 +5709,10 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   }
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header{};
+    ReplayTaggedRecordHeader header{};
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_EXCHANGE_BEGIN != header.type) {
+    if (REPLAY_CHUNK_EXCHANGE_BEGIN != header.id) {
       break;
     }
     int number = 0;
@@ -5735,54 +5721,54 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     while (scanning && static_cast<unsigned int>(b) > position) {
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_EXCHANGE_PARTNER_ID:
-        std::memcpy(&number, records + position, header.length);
-        position += header.length;
+        std::memcpy(&number, records + position, header.bytes);
+        position += header.bytes;
         break;
       case REPLAY_CHUNK_EXCHANGE_PARTNER_LEVEL:
-        std::memcpy(&level, records + position, header.length);
-        position += header.length;
+        std::memcpy(&level, records + position, header.bytes);
+        position += header.bytes;
         break;
       case REPLAY_CHUNK_EXCHANGE_PARTNER_NAME: {
         char name[260];
         std::memset(name, 0, sizeof(name));
-        std::memcpy(name, records + position, header.length);
-        position += header.length;
+        std::memcpy(name, records + position, header.bytes);
+        position += header.bytes;
         this->SendMsg(nullptr, UM_SET_EXCHANGE_CHAR_NAME, reinterpret_cast<std::intptr_t>(name), number, level, 0);
         break;
       }
       case REPLAY_CHUNK_EXCHANGE_IS_LOCAL_TRADER:
-        std::memcpy(&this->isLocalTrader, records + position, header.length);
-        position += header.length;
+        std::memcpy(&this->isLocalTrader, records + position, header.bytes);
+        position += header.bytes;
         if (this->isLocalTrader != 0) {
           this->SendMsg(nullptr, UM_MYDRAGCLOSED, 0, 0, 0, 0);
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_LOCAL_CONFIRMED:
-        std::memcpy(&this->localConfirmed, records + position, header.length);
-        position += header.length;
+        std::memcpy(&this->localConfirmed, records + position, header.bytes);
+        position += header.bytes;
         if (this->localConfirmed != 0) {
           this->SendMsg(nullptr, UM_OTHERDRAGCLOSED, 0, 0, 0, 0);
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_REMOTE_CONFIRMED:
-        std::memcpy(&this->remoteConfirmed, records + position, header.length);
-        position += header.length;
+        std::memcpy(&this->remoteConfirmed, records + position, header.bytes);
+        position += header.bytes;
         if (this->remoteConfirmed != 0) {
           this->SendMsg(nullptr, UM_COMMAND, ID_OK, 0, 0, 0);
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_LOCAL_ACCEPTED:
-        std::memcpy(&this->localAccepted, records + position, header.length);
-        position += header.length;
+        std::memcpy(&this->localAccepted, records + position, header.bytes);
+        position += header.bytes;
         if (this->localAccepted != 0) {
           this->SendMsg(nullptr, UM_COMMAND, ID_EXCHANGE, 0, 0, 0);
         }
         break;
       case REPLAY_CHUNK_EXCHANGE_REMOTE_ACCEPTED:
-        std::memcpy(&this->remoteAccepted, records + position, header.length);
-        position += header.length;
+        std::memcpy(&this->remoteAccepted, records + position, header.bytes);
+        position += header.bytes;
         if (this->remoteAccepted != 0) {
           this->SendMsg(nullptr, UM_COMMAND, ID_CANCEL, 0, 0, 0);
         }
@@ -5792,7 +5778,7 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         scanning = false;
         break;
       default:
-        position += header.length;
+        position += header.bytes;
         break;
       }
     }
@@ -8343,29 +8329,29 @@ int UIJoinGuildAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, bytes, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN != header.type) {
+    if (REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
       std::memcpy(&header, bytes + offset, sizeof(header));
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_JOIN_GUILD_ACCEPT_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_JOIN_GUILD_ACCEPT_TEXT: {
         char name[260] = {};
-        std::memcpy(name, bytes + offset, header.length);
-        offset += header.length;
+        std::memcpy(name, bytes + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_JOIN_GUILD_MSG, 0, reinterpret_cast<std::intptr_t>(name), 0, 0);
         break;
       }
       default:
-        offset += header.length;
+        offset += header.bytes;
         break;
       }
     }
@@ -8786,30 +8772,30 @@ int UIJoinFriendAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* packet = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, packet, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN != header.type) {
+    if (REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
       std::memcpy(&header, packet + offset, sizeof(header));
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_TEXT: {
         char name[260];
         std::memset(name, 0, sizeof(name));
-        std::memcpy(name, packet + offset, header.length);
-        offset += header.length;
+        std::memcpy(name, packet + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_JOIN_FRIEND_MSG, 0, 0, reinterpret_cast<std::intptr_t>(name), 0);
         break;
       }
       default:
-        offset += header.length;
+        offset += header.bytes;
         break;
       }
     }
@@ -9066,27 +9052,27 @@ int UIStarPlaceAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* packet = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, packet, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_STAR_PLACE_ACCEPT_BEGIN != header.type) {
+    if (REPLAY_CHUNK_STAR_PLACE_ACCEPT_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
       std::memcpy(&header, packet + offset, sizeof(header));
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_STAR_PLACE_ACCEPT_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_STAR_PLACE_ACCEPT_PLACE:
-        std::memcpy(&this->m_place, packet + offset, header.length);
-        offset += header.length;
+        std::memcpy(&this->m_place, packet + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_BABY_MSG, this->m_place, 0, 0, 0);
         break;
       default:
-        offset += header.length;
+        offset += header.bytes;
         break;
       }
     }
@@ -10880,36 +10866,36 @@ int UIMakingArrowListWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::
   }
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_MAKING_ARROW_LIST_BEGIN != header.type) {
+    if (REPLAY_CHUNK_MAKING_ARROW_LIST_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > position) {
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_MAKING_ARROW_LIST_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_MAKING_ARROW_LIST_LIST_TYPE: {
         int value = 0;
-        std::memcpy(&value, records + position, header.length);
-        position += header.length;
+        std::memcpy(&value, records + position, header.bytes);
+        position += header.bytes;
         this->SendMsg(nullptr, UM_SETINFO, static_cast<std::int16_t>(value), 0, 0, 0);
         break;
       }
       case REPLAY_CHUNK_MAKING_ARROW_LIST_ITEM: {
         int value = 0;
-        std::memcpy(&value, records + position, header.length);
-        position += header.length;
+        std::memcpy(&value, records + position, header.bytes);
+        position += header.bytes;
         this->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(&value), 0, 0, 0);
         break;
       }
       default:
-        position += header.length;
+        position += header.bytes;
         break;
       }
     }
@@ -11013,30 +10999,30 @@ int UIChooseWarpWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     break;
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_CHOOSE_WARP_BEGIN != header.type) {
+    if (REPLAY_CHUNK_CHOOSE_WARP_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > position) {
       std::memcpy(&header, records + position, sizeof(header));
       position += sizeof(header);
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_CHOOSE_WARP_END:
         this->SendMsg(nullptr, UM_SETCHOOSE, reinterpret_cast<std::intptr_t>("cancel"), 0, 0, 0);
         scanning = false;
         break;
       case REPLAY_CHUNK_CHOOSE_WARP_CHOICE: {
         char text[260] = {};
-        std::memcpy(text, records + position, header.length);
-        position += header.length;
+        std::memcpy(text, records + position, header.bytes);
+        position += header.bytes;
         this->SendMsg(nullptr, UM_SETCHOOSE, reinterpret_cast<std::intptr_t>(text), 0, 0, 0);
         break;
       }
       default:
-        position += header.length;
+        position += header.bytes;
         break;
       }
     }
@@ -12559,27 +12545,27 @@ int UIChooseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     return 0;
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* records = reinterpret_cast<const unsigned char*>(a);
-    FramedMessageHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, records, sizeof(header));
     unsigned int position = sizeof(header);
-    if (REPLAY_CHUNK_CHOOSE_BEGIN == header.type) {
+    if (REPLAY_CHUNK_CHOOSE_BEGIN == header.id) {
       bool done = false;
       while (!done && static_cast<unsigned int>(b) > position) {
         std::memcpy(&header, records + position, sizeof(header));
         position += sizeof(header);
-        switch (header.type) {
+        switch (header.id) {
         case REPLAY_CHUNK_CHOOSE_END:
           done = true;
           break;
         case REPLAY_CHUNK_CHOOSE_LINE: {
           char text[260] = {};
-          std::memcpy(text, records + position, header.length);
-          position += header.length;
+          std::memcpy(text, records + position, header.bytes);
+          position += header.bytes;
           this->SendMsg(nullptr, UM_SETCHOOSE, reinterpret_cast<std::intptr_t>(text), 0, 0, 0);
           break;
         }
         default:
-          position += header.length;
+          position += header.bytes;
           break;
         }
       }
