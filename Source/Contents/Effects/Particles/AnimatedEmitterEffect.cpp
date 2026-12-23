@@ -51,7 +51,9 @@ void CAnimatedEmitterEffect::InitParticle(CParticle* particle) {
 // OFFSET: 0x006FA800
 // FUNCTION: fn_06892
 void CAnimatedEmitterEffect::UpdateParticle(CParticle* particle) {
+  constexpr int framesPerTextureFrame = 8;
+  constexpr int textureFrameCount = 5;
   int kind = static_cast<int>(particle->animationParameter);
-  particle->SetTexture(this->frames[kind][particle->elapsedFrames / 8 % 5]);
+  particle->SetTexture(this->frames[kind][particle->elapsedFrames / framesPerTextureFrame % textureFrameCount]);
   CEmitterEffect::UpdateParticle(particle);
 }
