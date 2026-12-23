@@ -195,9 +195,9 @@ void UIRegisterPartyWnd::OnCreate(int, int) {
   }
 
   auto* close = new UIBitmapButton();
-  close->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", 0, 0);
-  close->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", 1, 0);
-  close->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", 2, 0);
+  close->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
+  close->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
+  close->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
   close->SetSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(173, 165);
   close->SetId(ID_CLOSE);
@@ -612,49 +612,49 @@ void UIAdvenPartyBoardWnd::OnCreate(int, int) {
   this->AddChild(this->memo);
 
   auto* search = new UIBmpTextButton();
-  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search.bmp", 0, 0);
-  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search_over.bmp", 1, 0);
-  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search_press.bmp", 2, 0);
-  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search_disable.bmp", 3, 0);
+  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search.bmp", BUTTON_STATE_NORMAL, 0);
+  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search_over.bmp", BUTTON_STATE_HOVER, 0);
+  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search_press.bmp", BUTTON_STATE_PRESSED, 0);
+  search->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_search_disable.bmp", BUTTON_STATE_DISABLED, 0);
   search->SetSize(search->BitmapWidth(), search->BitmapHeight());
   search->Move(354, 22);
   search->SetId(ID_FIND);
   search->SetText(LookupMessage(MSI_ADVEN_SEARCH));
   this->AddChild(search);
   auto* reset = new UIBmpTextButton();
-  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize.bmp", 0, 0);
-  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize_over.bmp", 1, 0);
-  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize_press.bmp", 2, 0);
-  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize_disable.bmp", 3, 0);
+  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize.bmp", BUTTON_STATE_NORMAL, 0);
+  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize_over.bmp", BUTTON_STATE_HOVER, 0);
+  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize_press.bmp", BUTTON_STATE_PRESSED, 0);
+  reset->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_initialize_disable.bmp", BUTTON_STATE_DISABLED, 0);
   reset->SetSize(reset->BitmapWidth(), reset->BitmapHeight());
   reset->Move(401, 22);
   reset->SetId(ID_RESET);
   reset->SetText(LookupMessage(MSI_ADVEN_RESET));
   this->AddChild(reset);
   this->refresh = new UIBitmapButton();
-  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh.bmp", 0, 0);
-  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh_over.bmp", 1, 0);
-  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh_press.bmp", 2, 0);
-  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh_disable.bmp", 3, 0);
+  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh.bmp", BUTTON_STATE_NORMAL, 0);
+  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->refresh->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_refresh_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->refresh->SetSize(this->refresh->BitmapWidth(), this->refresh->BitmapHeight());
   this->refresh->Move(452, 22);
   this->refresh->SetId(ID_REFRESH);
   this->AddChild(this->refresh);
 
   this->previous = new UIBitmapButton();
-  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left.bmp", 0, 0);
-  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left.bmp", 1, 0);
-  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left.bmp", 2, 0);
-  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left_disable.bmp", 3, 0);
+  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left.bmp", BUTTON_STATE_NORMAL, 0);
+  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left.bmp", BUTTON_STATE_HOVER, 0);
+  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left.bmp", BUTTON_STATE_PRESSED, 0);
+  this->previous->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_left_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->previous->SetSize(this->previous->BitmapWidth(), this->previous->BitmapHeight());
   this->previous->Move(199, 319);
   this->previous->SetId(ID_PREV);
   this->AddChild(this->previous);
   this->next = new UIBitmapButton();
-  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right.bmp", 0, 0);
-  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right.bmp", 1, 0);
-  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right.bmp", 2, 0);
-  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right_disable.bmp", 3, 0);
+  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right.bmp", BUTTON_STATE_NORMAL, 0);
+  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right.bmp", BUTTON_STATE_HOVER, 0);
+  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right.bmp", BUTTON_STATE_PRESSED, 0);
+  this->next->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_right_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->next->SetSize(this->next->BitmapWidth(), this->next->BitmapHeight());
   this->next->Move(265, 319);
   this->next->SetId(ID_NEXT);
@@ -663,10 +663,10 @@ void UIAdvenPartyBoardWnd::OnCreate(int, int) {
   const std::vector<CAdvenPartyInfo> parties = g_adventurerAgencyMgr->Entries();
   for (int index = 0; index < 10; ++index) {
     this->rows[index] = new UIPartyInfoWnd();
-    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list.bmp", 0, 0);
-    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_over.bmp", 1, 0);
-    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_press.bmp", 2, 0);
-    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_disable.bmp", 3, 0);
+    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list.bmp", BUTTON_STATE_NORMAL, 0);
+    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_press.bmp", BUTTON_STATE_PRESSED, 0);
+    this->rows[index]->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_list_disable.bmp", BUTTON_STATE_DISABLED, 0);
     this->rows[index]->SetSize(this->rows[index]->BitmapWidth(), this->rows[index]->BitmapHeight());
     this->rows[index]->Move(1, 73 + index * 24);
     DisableButton(this->rows[index], 1);
@@ -680,20 +680,20 @@ void UIAdvenPartyBoardWnd::OnCreate(int, int) {
   StringFormat(pages, sizeof(pages), _TRUNCATE, "%d / %d", this->page, this->totalPages);
 
   this->ownParty = new UIPartyInfoWnd();
-  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_on.bmp", 0, 0);
-  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_on.bmp", 1, 0);
-  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruiting_press.bmp", 2, 0);
-  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruiting_disable.bmp", 3, 0);
+  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_on.bmp", BUTTON_STATE_NORMAL, 0);
+  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_on.bmp", BUTTON_STATE_HOVER, 0);
+  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruiting_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->ownParty->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruiting_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->ownParty->SetSize(this->ownParty->BitmapWidth(), this->ownParty->BitmapHeight());
   this->ownParty->Move(1, 49);
   this->ownParty->SetId(ID_EDIT_OWN_PARTY_LISTING);
   this->ownParty->Enable(0);
   this->AddChild(this->ownParty);
   this->recruit = new UIBmpTextButton();
-  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_normal.bmp", 0, 0);
-  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_over.bmp", 1, 0);
-  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_press.bmp", 2, 0);
-  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_disable.bmp", 3, 0);
+  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->recruit->SetBitmap("유저인터페이스\\UIadventurerAgency\\btn_recruit_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->recruit->SetSize(this->recruit->BitmapWidth(), this->recruit->BitmapHeight());
   this->recruit->Move(1, 49);
   this->recruit->SetId(ID_REGISTER_PARTY_LISTING);
@@ -783,13 +783,13 @@ void UIJobSlotButton::SetSelected(bool value) {
   this->SetState(BUTTON_STATE_NORMAL);
 
   if (value == 1) {
-    this->SetBitmap(this->selectedImage.c_str(), 0, 0);
-    this->SetBitmap(this->selectedImage.c_str(), 1, 0);
-    this->SetBitmap(this->unselectedImage.c_str(), 2, 0);
+    this->SetBitmap(this->selectedImage.c_str(), BUTTON_STATE_NORMAL, 0);
+    this->SetBitmap(this->selectedImage.c_str(), BUTTON_STATE_HOVER, 0);
+    this->SetBitmap(this->unselectedImage.c_str(), BUTTON_STATE_PRESSED, 0);
   } else {
-    this->SetBitmap(this->unselectedImage.c_str(), 0, 0);
-    this->SetBitmap(this->unselectedImage.c_str(), 1, 0);
-    this->SetBitmap(this->selectedImage.c_str(), 2, 0);
+    this->SetBitmap(this->unselectedImage.c_str(), BUTTON_STATE_NORMAL, 0);
+    this->SetBitmap(this->unselectedImage.c_str(), BUTTON_STATE_HOVER, 0);
+    this->SetBitmap(this->selectedImage.c_str(), BUTTON_STATE_PRESSED, 0);
   }
 
   this->Invalidate();
