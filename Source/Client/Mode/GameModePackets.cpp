@@ -5179,12 +5179,13 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
       return;
     }
     const int current = static_cast<int>(weapons->emitters.size());
-    if (current < count) {
-      for (int i = current; i < count; ++i) {
+    const int target = count;
+    if (current < target) {
+      for (int i = current; i < target; ++i) {
         weapons->AddWeapon();
       }
-    } else if (current > count) {
-      for (int i = count; i < current; ++i) {
+    } else if (current > target) {
+      for (int i = target; i < current; ++i) {
         weapons->Shoot(5202);
       }
     }
@@ -5216,8 +5217,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     case EF_CHOOKGI:
     case EF_CHOOKGI2:
     case EF_CHOOKGI3: {
-      const std::int16_t& spirits = count;
-      vector3d value{static_cast<float>(spirits), 0.0f, 0.0f};
+      vector3d value{static_cast<float>(count), 0.0f, 0.0f};
       effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&value), 0, 0);
       break;
     }
