@@ -2444,10 +2444,10 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_title = new CUIStaticText();
   this->m_title->SetSize(75, 13);
   this->m_title->Move(19, 12);
-  this->m_title->SetText(OBFUSCATE_TEXT("사운드 설정", 0x6BDF334F2BFDAD51ULL));
+  this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("사운드 설정", 0x6BDF334F2BFDAD51ULL));
   this->m_title->SetFitText(0);
   this->m_title->SetAlign(0, 0);
-  this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x674D9F3975573D41ULL)));
+  this->m_title->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x674D9F3975573D41ULL));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
   this->m_title->SetColor(0);
@@ -2457,10 +2457,10 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmText = new CUIStaticText();
   this->m_bgmText->SetSize(50, 13);
   this->m_bgmText->Move(110, 12);
-  this->m_bgmText->SetText(OBFUSCATE_TEXT("배경음", 0xC9712D676B5B3943ULL));
+  this->m_bgmText->SetText(OBFUSCATE_SOURCE_TEXT("배경음", 0xC9712D676B5B3943ULL));
   this->m_bgmText->SetFitText(0);
   this->m_bgmText->SetAlign(0, 0);
-  this->m_bgmText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xED15938D333D2DB9ULL)));
+  this->m_bgmText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0xED15938D333D2DB9ULL));
   this->m_bgmText->SetFontHeight(12);
   this->m_bgmText->SetBold(0);
   this->m_bgmText->SetColor(0);
@@ -2475,13 +2475,13 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmSlider->SetVisible(128);
   this->m_bgmSlider->step = 1;
   this->m_bgmSlider->SetButtonImages(
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1left.bmp", 0xBD2BA1C11B01E73BULL),
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1right.bmp", 0x4B755DB19953E311ULL));
-  this->m_bgmSlider->SetBackground(OBFUSCATE_TEXT("유저인터페이스\\scroll1mid.bmp", 0xFD69A9B3F311818DULL));
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1left.bmp", 0xBD2BA1C11B01E73BULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1right.bmp", 0x4B755DB19953E311ULL, char));
+  this->m_bgmSlider->SetBackground(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1mid.bmp", 0xFD69A9B3F311818DULL, char));
   this->m_bgmSlider->SetThumbImages(
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x7F2DFFC1ABE91F2BULL),
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0xD98F5345098D630DULL),
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0x9B0F234DEFDF7593ULL));
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x7F2DFFC1ABE91F2BULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0xD98F5345098D630DULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0x9B0F234DEFDF7593ULL, char));
   this->AddChild(this->m_bgmSlider);
   this->m_bgmMute = new CUICheckBox(CUICheckBox::NoInlineInit);
   this->m_bgmMute->SetSize(10, 10);
@@ -2492,20 +2492,20 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
     checkBox->disabled = 0;
     checkBox->Invalidate();
   }
-  this->m_bgmMute->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\checkbox_0.bmp", 0xD7A749EB27D5BF6DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\checkbox_1.bmp", 0xB195637DAFCB0D59ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\checkbox_0.bmp", 0xADADEB4DF7813B55ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\checkbox_0.bmp", 0xD9452D81E5CD99C1ULL)));
-  {
-    CUICheckBox* checkBox = this->m_bgmMute;
-    checkBox->checked = false;
-    checkBox->Invalidate();
-  }
+  this->m_bgmMute->SetImages(
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_0.bmp", 0xD7A749EB27D5BF6DULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_1.bmp", 0xB195637DAFCB0D59ULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_0.bmp", 0xADADEB4DF7813B55ULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_0.bmp", 0xD9452D81E5CD99C1ULL, char));
+  this->m_bgmMute->SetChecked(false);
   this->AddChild(this->m_bgmMute);
   this->m_bgmMuteText = new CUIStaticText();
   this->m_bgmMuteText->SetSize(50, 13);
   this->m_bgmMuteText->Move(348, 12);
-  this->m_bgmMuteText->SetText(OBFUSCATE_TEXT("끄기", 0xF715514F5961B75BULL));
+  this->m_bgmMuteText->SetText(OBFUSCATE_SOURCE_TEXT("끄기", 0xF715514F5961B75BULL));
   this->m_bgmMuteText->SetFitText(0);
   this->m_bgmMuteText->SetAlign(0, 0);
-  this->m_bgmMuteText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x4191BB5531FD3999ULL)));
+  this->m_bgmMuteText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x4191BB5531FD3999ULL));
   this->m_bgmMuteText->SetFontHeight(12);
   this->m_bgmMuteText->SetBold(0);
   this->m_bgmMuteText->SetColor(0);
@@ -2515,10 +2515,10 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_effectText = new CUIStaticText();
   this->m_effectText->SetSize(50, 13);
   this->m_effectText->Move(110, 36);
-  this->m_effectText->SetText(OBFUSCATE_TEXT("효과음", 0xB19D1FA9116F39D3ULL));
+  this->m_effectText->SetText(OBFUSCATE_SOURCE_TEXT("효과음", 0xB19D1FA9116F39D3ULL));
   this->m_effectText->SetFitText(0);
   this->m_effectText->SetAlign(0, 0);
-  this->m_effectText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x9569C9C7E70909AFULL)));
+  this->m_effectText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x9569C9C7E70909AFULL));
   this->m_effectText->SetFontHeight(12);
   this->m_effectText->SetBold(0);
   this->m_effectText->SetColor(0);
@@ -2533,16 +2533,13 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_effectSlider->SetVisible(128);
   this->m_effectSlider->step = 1;
   this->m_effectSlider->SetButtonImages(
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1left.bmp", 0xB7A96F8701BB4B6BULL),
-      OBFUSCATE_TEXT("유저인터페이스\\scroll1right.bmp", 0xA31F69E7EFED01C9ULL));
-  this->m_effectSlider->SetBackground(OBFUSCATE_TEXT("유저인터페이스\\scroll1mid.bmp", 0xB127A19D775BF751ULL));
-  {
-    CUIHScrollBar* slider = this->m_effectSlider;
-    std::string right(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0xAD6153019F93A527ULL));
-    std::string middle(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0x85E1F5A7A5755B7FULL));
-    std::string left(OBFUSCATE_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x0F61499B4973EB5DULL));
-    slider->SetThumbImages(left, middle, right);
-  }
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1left.bmp", 0xB7A96F8701BB4B6BULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1right.bmp", 0xA31F69E7EFED01C9ULL, char));
+  this->m_effectSlider->SetBackground(OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1mid.bmp", 0xB127A19D775BF751ULL, char));
+  this->m_effectSlider->SetThumbImages(
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_left.bmp", 0x0F61499B4973EB5DULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_mid.bmp", 0x85E1F5A7A5755B7FULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\scroll1bar_right.bmp", 0xAD6153019F93A527ULL, char));
   this->AddChild(this->m_effectSlider);
   this->m_effectMute = new CUICheckBox();
   this->m_effectMute->SetSize(10, 10);
@@ -2553,31 +2550,20 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
     checkBox->disabled = 0;
     checkBox->Invalidate();
   }
-  {
-    CUICheckBox* checkBox = this->m_effectMute;
-    std::string inactive(OBFUSCATE_TEXT("유저인터페이스\\checkbox_0.bmp", 0x5DE7712FAB613F75ULL));
-    std::string pressed(OBFUSCATE_TEXT("유저인터페이스\\checkbox_0.bmp", 0x41CFCB831F6B6B91ULL));
-    std::string hover(OBFUSCATE_TEXT("유저인터페이스\\checkbox_1.bmp", 0x659975C121557D3DULL));
-    std::string normal(OBFUSCATE_TEXT("유저인터페이스\\checkbox_0.bmp", 0xBFF5C517A1A77F59ULL));
-    checkBox->SetImages(normal, hover, pressed, inactive);
-  }
-  {
-    CUICheckBox* checkBox = this->m_effectMute;
-    checkBox->checked = false;
-    checkBox->Invalidate();
-  }
+  this->m_effectMute->SetImages(
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_0.bmp", 0xBFF5C517A1A77F59ULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_1.bmp", 0x659975C121557D3DULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_0.bmp", 0x41CFCB831F6B6B91ULL, char),
+      OBFUSCATE_ARRAY_TEXT("유저인터페이스\\checkbox_0.bmp", 0x5DE7712FAB613F75ULL, char));
+  this->m_effectMute->SetChecked(false);
   this->AddChild(this->m_effectMute);
   this->m_effectMuteText = new CUIStaticText();
   this->m_effectMuteText->SetSize(50, 13);
   this->m_effectMuteText->Move(348, 36);
-  this->m_effectMuteText->SetText(OBFUSCATE_TEXT("끄기", 0x81F58DED5D470D01ULL));
+  this->m_effectMuteText->SetText(OBFUSCATE_SOURCE_TEXT("끄기", 0x81F58DED5D470D01ULL));
   this->m_effectMuteText->SetFitText(0);
   this->m_effectMuteText->SetAlign(0, 0);
-  {
-    CUIStaticText* text = this->m_effectMuteText;
-    std::string font(OBFUSCATE_SOURCE_TEXT("Gulim", 0x454D31872BB3EDCBULL));
-    text->SetFont(font);
-  }
+  this->m_effectMuteText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x454D31872BB3EDCBULL));
   this->m_effectMuteText->SetFontHeight(12);
   this->m_effectMuteText->SetBold(0);
   this->m_effectMuteText->SetColor(0);
