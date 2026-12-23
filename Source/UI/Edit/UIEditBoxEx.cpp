@@ -600,19 +600,29 @@ void CUIEditBoxEx::SetFocus() {
 // OFFSET: 0x009E6320
 // FUNCTION: fn_14454
 void CUIEditBoxEx::SetTextColor(std::uint32_t color) {
-  CUIEditCtrlEx* edit = this->edit;
-  edit->normalColor = color;
-  edit->textColor = color;
-  edit->selectedAll = 1;
+  this->edit->SetTextColor(color);
+}
+
+// OFFSET: 0x009E6350
+// FUNCTION: fn_52443
+void CUIEditCtrlEx::SetTextColor(std::uint32_t color) {
+  this->normalColor = color;
+  this->textColor = color;
+  this->selectedAll = 1;
 }
 
 // OFFSET: 0x009E6370
 // FUNCTION: fn_14455
 void CUIEditBoxEx::SetHighlight(int value) {
-  CUIEditCtrlEx* edit = this->edit;
-  edit->outlineColor = value;
-  edit->drawOutline = 1;
-  edit->Invalidate();
+  this->edit->SetHighlight(value);
+}
+
+// OFFSET: 0x009E63A0
+// FUNCTION: fn_52444
+void CUIEditCtrlEx::SetHighlight(int value) {
+  this->outlineColor = value;
+  this->drawOutline = 1;
+  this->Invalidate();
 }
 
 // OFFSET: 0x009E63C0
@@ -627,6 +637,14 @@ void CUIEditBoxEx::SetBorderColor(std::uint32_t color) {
 void CUIEditBoxEx::SetBorderWidth(int width) {
   this->borderWidth = width;
   this->Invalidate();
+}
+
+// OFFSET: 0x009E6400
+// FUNCTION: fn_52445
+void CUIEditBoxEx::SetTextAlignment(int value) {
+  if (CUIEditCtrlEx* edit = dynamic_cast<CUIEditCtrlEx*>(this->GetEditWindow())) {
+    edit->textAlignment = value;
+  }
 }
 
 // OFFSET: 0x009E6430

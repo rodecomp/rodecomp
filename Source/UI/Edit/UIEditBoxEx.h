@@ -24,6 +24,8 @@ public:
   ~CUIEditCtrlEx() override;
   CUIEditCtrlEx(const CUIEditCtrlEx& other);
   void SetAlignment(int value);
+  void SetTextColor(std::uint32_t color);
+  void SetHighlight(int value);
   void Paint() override;
   void Invalidate() override;
   void SelectAll() override;
@@ -100,6 +102,7 @@ public:
   void SetText(const std::string& text);
   void SetFocus();
   void SetDisabled(bool value);
+  void SetTextAlignment(int value);
   void SetOnSubmit(std::function<void()> handler);
 
   /* 0080 */ std::uint32_t backgroundColor;
