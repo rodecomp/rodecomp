@@ -91,7 +91,7 @@ void DrawTexturedRectangle(int x, int y, int width, int height, std::uint32_t co
   primitive->quad[3].u = 1.0f;
   primitive->quad[3].v = 1.0f;
   primitive->quad[3].diffuse = color;
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
 
 // OFFSET: 0x0054EE80
@@ -136,7 +136,7 @@ void DrawAtlasRectangle(int x, int y, int width, int height, std::uint32_t color
   primitive->quad[3].u = record.u1;
   primitive->quad[3].v = record.v1;
   primitive->quad[3].diffuse = color;
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
 
 // OFFSET: 0x0054EFD0
@@ -169,5 +169,5 @@ void DrawTextureRegion(float x, float y, float width, float height, std::uint32_
     primitive->quad[index].rhw = 0.999999f;
     primitive->quad[index].diffuse = color;
   }
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
