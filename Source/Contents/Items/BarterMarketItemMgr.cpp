@@ -1006,3 +1006,30 @@ bool CExpandedBarterMarketItemMgr::HasRequiredItems()
   }
   return true;
 }
+
+// OFFSET: 0x005DA830
+// FUNCTION: fn_52720
+bool CExpandedBarterMarketItemMgr::TakeRequiredItem(const BarterChunk16& chunk)
+{
+  int required = chunk.amount;
+  for (std::multimap<int, ITEM_INFO>::iterator it = this->itemInfos.begin(); it != this->itemInfos.end();) {
+    ITEM_INFO& item = it->second;
+    if (std::atoi(item.itemId.c_str()) == chunk.field_0 && (chunk.field_4 <= 0 || item.refiningLevel >= chunk.field_4)) {
+      const int available = item.quantity;
+      if (available > required) {
+        item.quantity = available - required;
+        return true;
+      }
+      if (available == required) {
+        this->itemInfos.erase(it);
+        return true;
+      }
+      required -= available;
+      it = this->itemInfos.erase(it);
+    } else {
+      ++it;
+    }
+  }
+
+  return false;
+}

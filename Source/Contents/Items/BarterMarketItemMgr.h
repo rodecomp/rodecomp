@@ -144,6 +144,7 @@ public:
   float GetWeightedTotal();
   void LoadInventoryItems();
   bool HasRequiredItems();
+  bool TakeRequiredItem(const BarterChunk16& chunk);
   static void DestroyInstance();
 
   virtual ~CExpandedBarterMarketItemMgr();
