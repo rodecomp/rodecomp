@@ -710,6 +710,11 @@ void CThrowItemEffect::InitProjectileCount() {
 CVolcanoEffect::CVolcanoEffect() : CEffect(EF_NONE) {
 }
 
+// OFFSET: 0x00B7E960
+// FUNCTION: fn_52716
+CVolcanoEffect::~CVolcanoEffect() {
+}
+
 // INLINED
 static void StartRing(CParticle* particle, float speed, int phase, int angle, int row) {
   particle->alpha = 1;

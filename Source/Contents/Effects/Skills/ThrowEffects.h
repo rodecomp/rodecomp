@@ -55,6 +55,7 @@ static_assert(offsetof(CThrowItemEffect, particles) == 0xF8);
 class CVolcanoEffect : public CEffect {
 public:
   CVolcanoEffect();
+  ~CVolcanoEffect() override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
