@@ -1521,14 +1521,12 @@ unsigned int* CryptonSetKey(const unsigned int* input, unsigned int keyBits) {
   t0 = g_cryptonEncryptKey[0] ^ g_cryptonEncryptKey[1] ^ g_cryptonEncryptKey[2] ^ g_cryptonEncryptKey[3];
   t1 = g_cryptonEncryptKey[4] ^ g_cryptonEncryptKey[5] ^ g_cryptonEncryptKey[6] ^ g_cryptonEncryptKey[7];
 
-  g_cryptonEncryptKey[0] ^= t1;
-  g_cryptonEncryptKey[1] ^= t1;
-  g_cryptonEncryptKey[2] ^= t1;
-  g_cryptonEncryptKey[3] ^= t1;
-  g_cryptonEncryptKey[4] ^= t0;
-  g_cryptonEncryptKey[5] ^= t0;
-  g_cryptonEncryptKey[6] ^= t0;
-  g_cryptonEncryptKey[7] ^= t0;
+  for (int index = 0; index < 4; ++index) {
+    g_cryptonEncryptKey[index] ^= t1;
+  }
+  for (int index = 4; index < 8; ++index) {
+    g_cryptonEncryptKey[index] ^= t0;
+  }
 
   rc = 0x01010101;
   CRYPTON_H0_BLOCK(0, 8, 16);
