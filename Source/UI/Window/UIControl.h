@@ -23,6 +23,8 @@ public:
     }
   }
 
+  // OFFSET: 0x009BE5A0
+  // FUNCTION: fn_52503
   ~CResPtr() {
     if (this->m_res) {
       this->m_res->Unlock();
