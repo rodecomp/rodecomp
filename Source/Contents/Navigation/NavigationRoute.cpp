@@ -1379,19 +1379,6 @@ void CNavigationManager::ShowSearchNotice() {
   }
 }
 
-// OFFSET: 0x00B965F0
-// FUNCTION: fn_52254
-std::string CNavigationManager::TrimNameSuffix(std::string name) const {
-  const std::string mark(name.end() - 2, name.end() - 1);
-  const std::string separator("_");
-  if (mark == separator) {
-    std::string trimmed(name.begin(), name.end() - 2);
-    return trimmed;
-  }
-
-  return name;
-}
-
 // OFFSET: 0x00B96530
 // FUNCTION: fn_50887
 std::pair<int, int> CNavigationManager::GetMapCell(const char* name) const {
