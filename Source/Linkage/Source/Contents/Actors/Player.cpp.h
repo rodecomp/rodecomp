@@ -390,3 +390,8 @@ inline std::_Tree<std::_Tmap_traits<int,std::pair<int,int>,std::less<int>,std::a
   const auto _Scary = _Get_scary();
   _Scary->_Erase_head(_Getal());
 }
+
+#include "Utility/Math/Vector3d.h"
+#include <vector>
+
+extern template void std::vector<vector3d>::_Resize_reallocate<std::_Value_init_tag>(const std::size_t, const std::_Value_init_tag&);

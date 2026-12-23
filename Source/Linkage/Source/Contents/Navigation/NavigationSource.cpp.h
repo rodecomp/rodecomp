@@ -286,3 +286,7 @@ template <>
 constexpr std::vector<std::vector<int>>::~vector() noexcept {
   this->_Tidy();
 }
+
+#include "Contents/Navigation/NavigationManager.h"
+
+extern template NaviLink* std::vector<NaviLink>::_Emplace_reallocate<NaviLink>(NaviLink* const, NaviLink&&);

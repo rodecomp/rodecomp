@@ -148,3 +148,5 @@ inline void std::_Func_class<void,int,bool,bool,int,int>::_Swap(_Func_class& _Ri
     _Right._Reset_move(std::move(_Temp));
   }
 }
+
+extern template void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::function<void()>>>>>>>::_Assign_grow(const std::size_t, const std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::function<void()>>>>>);
