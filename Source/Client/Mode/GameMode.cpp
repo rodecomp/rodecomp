@@ -1637,71 +1637,47 @@ void CGameMode::RecordChatRoomSettings() {
   Replay::Instance().Record(header.length, &record, 0x2A, 0);
 }
 
-#pragma pack(push, 1)
-struct GameModeChunkHeader {
-  // INLINED
-  GameModeChunkHeader() {
-    this->Clear();
-  }
-
-  // INLINED
-  ~GameModeChunkHeader() {
-    this->Clear();
-  }
-
-  // INLINED
-  void Clear() {
-    this->type = 0;
-    this->size = 0;
-  }
-
-  /* 0000 */ std::int16_t type;
-  /* 0002 */ std::uint32_t size;
-};
-#pragma pack(pop)
-
-static_assert(sizeof(GameModeChunkHeader) == 6);
 // INLINED
 __forceinline std::vector<unsigned char> MakeEmptyChunk(std::int16_t type) {
-  std::vector<unsigned char> chunk(sizeof(GameModeChunkHeader), 0);
-  auto* header = reinterpret_cast<GameModeChunkHeader*>(chunk.data());
-  header->type = type;
-  header->size = 0;
+  std::vector<unsigned char> chunk(sizeof(ReplayTaggedRecordHeader), 0);
+  auto* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = type;
+  header->bytes = 0;
   return chunk;
 }
 
 // INLINED
 template <class Record>
 __forceinline std::vector<unsigned char> MakeRecordChunk(std::int16_t type, Record value) {
-  std::vector<unsigned char> chunk(sizeof(GameModeChunkHeader) + sizeof(Record));
-  auto* header = reinterpret_cast<GameModeChunkHeader*>(chunk.data());
-  header->type = type;
-  header->size = sizeof(Record);
-  *reinterpret_cast<Record*>(chunk.data() + sizeof(GameModeChunkHeader)) = value;
+  std::vector<unsigned char> chunk(sizeof(ReplayTaggedRecordHeader) + sizeof(Record));
+  auto* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = type;
+  header->bytes = sizeof(Record);
+  *reinterpret_cast<Record*>(chunk.data() + sizeof(ReplayTaggedRecordHeader)) = value;
   return chunk;
 }
 
 // INLINED
 template <class Record>
 __forceinline std::vector<unsigned char> MakeFilledRecordChunk(std::int16_t type, const Record& value) {
-  std::vector<unsigned char> chunk(sizeof(GameModeChunkHeader) + sizeof(Record), 0);
-  auto* header = reinterpret_cast<GameModeChunkHeader*>(chunk.data());
-  header->type = type;
-  header->size = sizeof(Record);
-  *reinterpret_cast<Record*>(chunk.data() + sizeof(GameModeChunkHeader)) = value;
+  std::vector<unsigned char> chunk(sizeof(ReplayTaggedRecordHeader) + sizeof(Record), 0);
+  auto* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = type;
+  header->bytes = sizeof(Record);
+  *reinterpret_cast<Record*>(chunk.data() + sizeof(ReplayTaggedRecordHeader)) = value;
   return chunk;
 }
 
 // INLINED
 template <class Element>
 __forceinline std::vector<unsigned char> MakeDataChunk(std::int16_t type, const std::vector<Element>& payload) {
-  std::vector<unsigned char> chunk(payload.size() + sizeof(GameModeChunkHeader), 0);
-  auto* header = reinterpret_cast<GameModeChunkHeader*>(chunk.data());
-  header->type = type;
-  header->size = payload.size();
+  std::vector<unsigned char> chunk(payload.size() + sizeof(ReplayTaggedRecordHeader), 0);
+  auto* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = type;
+  header->bytes = payload.size();
   if (payload.size() != 0) {
     const Element* source = payload.data();
-    std::memcpy(chunk.data() + sizeof(GameModeChunkHeader), source, payload.size());
+    std::memcpy(chunk.data() + sizeof(ReplayTaggedRecordHeader), source, payload.size());
   }
   return chunk;
 }
@@ -1718,37 +1694,37 @@ unsigned CGameMode::ReadReplayGroundSkills(const std::vector<unsigned char>& dat
     return 0xFFFFFFFFu;
   }
 
-  GameModeChunkHeader header;
+  ReplayTaggedRecordHeader header;
   header.Clear();
-  header = *reinterpret_cast<const GameModeChunkHeader*>(data.data());
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_GROUND_SKILLS_BEGIN != header.type) {
+  if (REPLAY_CHUNK_GROUND_SKILLS_BEGIN != header.id) {
     offset = 0xFFFFFFFFu;
   } else {
     while (data.size() > offset) {
       header.Clear();
-      header = *reinterpret_cast<const GameModeChunkHeader*>(data.data() + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_GROUND_SKILLS_ENTRY: {
         std::vector<unsigned char> record(0x10, 0);
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->Zc_Skill_Entry(record.data());
         break;
       }
       case REPLAY_CHUNK_GROUND_SKILLS_ENTRY2: {
         std::vector<unsigned char> record(0x61, 0);
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->Zc_Skill_Entry2(record.data());
         break;
       }
       case REPLAY_CHUNK_GROUND_SKILLS_END:
         return offset;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -6141,30 +6117,30 @@ unsigned CGameMode::ReadReplayGroundItems(const std::vector<unsigned char>& data
     return 0xFFFFFFFFu;
   }
 
-  GameModeChunkHeader header;
+  ReplayTaggedRecordHeader header;
   header.Clear();
-  header = *reinterpret_cast<const GameModeChunkHeader*>(data.data());
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_GROUND_ITEMS_BEGIN != header.type) {
+  if (REPLAY_CHUNK_GROUND_ITEMS_BEGIN != header.id) {
     offset = 0xFFFFFFFFu;
   } else {
     while (data.size() > offset) {
       header.Clear();
-      header = *reinterpret_cast<const GameModeChunkHeader*>(data.data() + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_GROUND_ITEMS_FALL_ENTRY: {
         std::vector<unsigned char> record(0x13, 0);
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveItemFallEntry(record.data());
         break;
       }
       case REPLAY_CHUNK_GROUND_ITEMS_END:
         return offset;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -6180,69 +6156,69 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
     return 0xFFFFFFFFu;
   }
 
-  GameModeChunkHeader header;
+  ReplayTaggedRecordHeader header;
   header.Clear();
-  header = *reinterpret_cast<const GameModeChunkHeader*>(data.data());
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_ACTORS_BEGIN != header.type) {
+  if (REPLAY_CHUNK_ACTORS_BEGIN != header.id) {
     offset = 0xFFFFFFFFu;
   } else {
     std::vector<unsigned char> record;
     while (data.size() > offset) {
       header.Clear();
-      header = *reinterpret_cast<const GameModeChunkHeader*>(data.data() + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      if (static_cast<int>(header.size) > 0) {
-        record.resize(header.size, 0);
+      if (static_cast<int>(header.bytes) > 0) {
+        record.resize(header.bytes, 0);
       }
 
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_ACTORS_END:
         goto finished;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY_NAMED:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorMoveEntryNamed(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STATE_ENTRY_NAMED_OLD:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorStateEntryNamedOld(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY_LEGACY:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorMoveEntryLegacy(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STATE_ENTRY_LEGACY:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorStateEntryLegacy(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorMoveEntry(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STATE_ENTRY_NAMED:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorStateEntryNamed(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_MOVE_ENTRY_BODY:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorMoveEntryBody(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STATE_ENTRY_NAMED_BODY:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorStateEntryNamedBody(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STANDING_PC: {
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         const auto* stored = reinterpret_cast<const GameModeStoredRecord00DA*>(record.data());
         this->SpawnStandingPc2(
           stored->aid, stored->job, stored->cellX, stored->cellY, stored->sex, stored->head, static_cast<int>(stored->weapon),
@@ -6252,32 +6228,32 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
         break;
       }
       case REPLAY_CHUNK_ACTORS_CHAT_ROOM:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorMessage32(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STORE:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorTitle(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_PROGRESS:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceivePlayerMessage82(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_BUYING_STORE:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveActorText(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STATUS_CHANGE:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->ReceiveStatusChangeEntry(record.data());
         break;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -6387,7 +6363,7 @@ std::string CGameMode::HuntTargetText(const RenewQuestOngoingInfo& quest, int in
 
 #pragma pack(push, 1)
 struct GameModeStoredSkillEffect {
-  /* 0000 */ GameModeChunkHeader header;
+  /* 0000 */ ReplayTaggedRecordHeader header;
   /* 0006 */ ActiveSkillEffect effect;
 };
 #pragma pack(pop)
@@ -6395,7 +6371,7 @@ struct GameModeStoredSkillEffect {
 static_assert(sizeof(GameModeStoredSkillEffect) == 0x22);
 #pragma pack(push, 1)
 struct GameModeStoredValue {
-  /* 0000 */ GameModeChunkHeader header;
+  /* 0000 */ ReplayTaggedRecordHeader header;
   /* 0006 */ int value;
 };
 #pragma pack(pop)
@@ -6758,7 +6734,7 @@ struct SkillEntryPacket {
 static_assert(sizeof(SkillEntryPacket) == 16);
 #pragma pack(push, 1)
 struct GameModeStoredSkillEntry {
-  /* 0000 */ GameModeChunkHeader header;
+  /* 0000 */ ReplayTaggedRecordHeader header;
   /* 0006 */ SkillEntryPacket packet;
 };
 #pragma pack(pop)
@@ -6814,51 +6790,51 @@ unsigned CGameMode::ReadReplayGuildInfo(const std::vector<unsigned char>& data) 
     return 0xFFFFFFFFu;
   }
 
-  GameModeChunkHeader header;
+  ReplayTaggedRecordHeader header;
   std::vector<unsigned char> record;
   std::uint32_t guildId = 0;
   header.Clear();
-  header = *reinterpret_cast<const GameModeChunkHeader*>(data.data());
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_NAME_CARD_BEGIN != header.type) {
+  if (REPLAY_CHUNK_NAME_CARD_BEGIN != header.id) {
     offset = 0xFFFFFFFFu;
   } else {
     while (data.size() > offset) {
       header.Clear();
-      header = *reinterpret_cast<const GameModeChunkHeader*>(data.data() + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      if (static_cast<int>(header.size) > 0) {
-        record.resize(header.size, 0);
+      if (static_cast<int>(header.bytes) > 0) {
+        record.resize(header.bytes, 0);
       }
 
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_NAME_CARD_END:
         goto finished;
       case REPLAY_CHUNK_NAME_CARD_GUILD_EMBLEM:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->SaveEmblemFile(record);
         break;
       case REPLAY_CHUNK_NAME_CARD_DATA:
-        std::memcpy(record.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(record.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->nameCard.Load(record);
         break;
       case REPLAY_CHUNK_NAME_CARD_GUILD_ID:
-        std::memcpy(&guildId, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&guildId, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case REPLAY_CHUNK_NAME_CARD_EMBLEM_VERSION: {
         int emblemVersion = 0;
-        std::memcpy(&emblemVersion, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&emblemVersion, data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->scene->player->SetGuildInfo(guildId, emblemVersion);
         g_guildInfo.m_guildId = guildId;
         break;
       }
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -7060,7 +7036,7 @@ struct ItemEntryPacket {
 };
 
 struct GameModeStoredItemEntry {
-  /* 0000 */ GameModeChunkHeader header;
+  /* 0000 */ ReplayTaggedRecordHeader header;
   /* 0006 */ ItemEntryPacket packet;
 };
 #pragma pack(pop)
@@ -8675,28 +8651,28 @@ unsigned CGameMode::ReadReplayQuestState(const std::vector<unsigned char>& data)
     return 0xFFFFFFFFu;
   }
 
-  GameModeChunkHeader header;
+  ReplayTaggedRecordHeader header;
   header.Clear();
-  header = *reinterpret_cast<const GameModeChunkHeader*>(data.data());
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_QUEST_STATE_BEGIN != header.type) {
+  if (REPLAY_CHUNK_QUEST_STATE_BEGIN != header.id) {
     return 0xFFFFFFFFu;
   }
 
   while (data.size() > offset) {
     header.Clear();
-    header = *reinterpret_cast<const GameModeChunkHeader*>(&*(data.begin() + offset));
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(&*(data.begin() + offset));
     offset += 6;
 
-    switch (header.type) {
+    switch (header.id) {
     case REPLAY_CHUNK_QUEST_STATE_END:
       return offset;
     case REPLAY_CHUNK_QUEST_STATE_IS_ON_QUEST:
-      std::memcpy(&this->isOnQuest, &*(data.begin() + offset), header.size);
-      offset += header.size;
+      std::memcpy(&this->isOnQuest, &*(data.begin() + offset), header.bytes);
+      offset += header.bytes;
       break;
     default:
-      offset += header.size;
+      offset += header.bytes;
       break;
     }
   }
@@ -11096,28 +11072,28 @@ int CGameMode::ReadReplaySkillEffects(const std::vector<unsigned char>& data) {
     return 0xFFFFFFFFu;
   }
 
-  GameModeChunkHeader header;
+  ReplayTaggedRecordHeader header;
   g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
   unsigned offset = 6;
   header.Clear();
-  header = *reinterpret_cast<const GameModeChunkHeader*>(data.data());
-  if (REPLAY_CHUNK_ACTIVE_SKILL_EFFECTS_BEGIN != header.type) {
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data());
+  if (REPLAY_CHUNK_ACTIVE_SKILL_EFFECTS_BEGIN != header.id) {
     return 0xFFFFFFFFu;
   }
 
   while (data.size() > offset) {
     header.Clear();
-    header = *reinterpret_cast<const GameModeChunkHeader*>(&*(data.begin() + offset));
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(&*(data.begin() + offset));
     offset += 6;
 
-    switch (header.type) {
+    switch (header.id) {
     case REPLAY_CHUNK_ACTIVE_SKILL_EFFECTS_END:
       g_statusRefreshSuppressed = 1;
       return offset;
     case REPLAY_CHUNK_ACTIVE_SKILL_EFFECTS_EFFECT: {
       ActiveSkillEffect effect;
-      std::memcpy(&effect, &*(data.begin() + offset), header.size);
-      offset += header.size;
+      std::memcpy(&effect, &*(data.begin() + offset), header.bytes);
+      offset += header.bytes;
       if (effect.expiration != 999999) {
         g_cooldownOwner->Register(effect.id, effect.totalDuration, effect.expiration - effect.remainingDuration, effect.totalDuration - effect.remainingDuration);
       }
@@ -11125,7 +11101,7 @@ int CGameMode::ReadReplaySkillEffects(const std::vector<unsigned char>& data) {
       break;
     }
     default:
-      offset += header.size;
+      offset += header.bytes;
       break;
     }
   }
