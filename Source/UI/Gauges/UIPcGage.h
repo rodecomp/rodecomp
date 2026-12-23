@@ -47,6 +47,7 @@ public:
   UIPlayerGage();
   bool NeedsFrameRefresh() override;
   void Paint() override;
+  void SetWarningColor(std::uint32_t color);
   void SetFirstValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
   void SetSecondValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);
   void SetThirdValues(std::function<std::int64_t()> current, std::function<std::int64_t()> maximum);

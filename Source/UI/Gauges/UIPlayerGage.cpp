@@ -99,6 +99,12 @@ void UIPlayerGage::SetThirdValues(std::function<std::int64_t()> current, std::fu
   this->m_thirdMaximum = maximum;
 }
 
+// OFFSET: 0x0089BE50
+// FUNCTION: fn_52396
+void UIPlayerGage::SetWarningColor(std::uint32_t color) {
+  this->colors[6] = color;
+}
+
 // OFFSET: 0x0089C070
 // FUNCTION: fn_11580
 void UIMonsterGage::SetMode(int mode) {
