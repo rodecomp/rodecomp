@@ -21,20 +21,15 @@ static const std::string g_infoTagEnd = "</INFO>";
 void UIWindow::ExtractTextLinks(const std::string& source, const std::string& begin, const std::string& end, std::vector<TextLink>& links) {
   std::string text = source;
   int position = static_cast<int>(text.find(begin));
+  std::uint32_t offset = 0;
 
-  if (position == -1) {
-    return;
-  }
-
-  std::uint32_t offset;
-
-  {
+  if (position != -1) {
     std::string prefix = text.substr(0, position);
     prefix = RemoveTextLinkInfo(prefix);
-    offset = static_cast<std::uint32_t>(prefix.size());
+    offset += static_cast<std::uint32_t>(prefix.size());
   }
 
-  do {
+  while (position != -1) {
     position += static_cast<int>(begin.size());
     std::string tail = text.substr(position);
     const int close = static_cast<int>(tail.find(end.data(), 0, end.size()));
@@ -49,12 +44,9 @@ void UIWindow::ExtractTextLinks(const std::string& source, const std::string& be
         metadata = tail.substr(info + g_infoTagBegin.size());
         const int infoEnd = static_cast<int>(metadata.find(g_infoTagEnd));
 
-        do {
-          if (infoEnd == -1) {
-            break;
-          }
+        if (infoEnd != -1) {
           metadata = metadata.substr(0, infoEnd);
-        } while (false);
+        }
       }
 
       TextLink link;
@@ -73,7 +65,7 @@ void UIWindow::ExtractTextLinks(const std::string& source, const std::string& be
         offset += static_cast<std::uint32_t>(prefix.size());
       }
     }
-  } while (position != -1);
+  }
 }
 
 // OFFSET: 0x00A7EF40
