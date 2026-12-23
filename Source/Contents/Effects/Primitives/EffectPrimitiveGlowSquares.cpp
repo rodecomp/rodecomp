@@ -10,6 +10,8 @@ static vector3d Sum(const vector3d& left, const vector3d& right) {
 // OFFSET: 0x00BF5060
 // FUNCTION: fn_19996
 __declspec(safebuffers) void CEffectPrim::RenderTwinGlowSquares(matrix& wtm) {
+  constexpr int previousAlphaIndex = 12;
+  constexpr int currentAlphaIndex = 13;
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -57,7 +59,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinGlowSquares(matrix& wtm) {
     vec2 = Sum(slot.vecBPre, corner2);
     vec3 = Sum(slot.vecBPre, corner3);
     vec4 = Sum(slot.vecBPre, corner4);
-    int alpha = static_cast<int>(slot.height[12]);
+    int alpha = static_cast<int>(slot.height[previousAlphaIndex]);
     alpha = alpha >= 0 ? alpha : 0;
     if (slot.flag1[0] == 1) {
       this->RenderTeiRect(&rpCnt, alpha / 3, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
@@ -75,7 +77,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinGlowSquares(matrix& wtm) {
     vec2 = Sum(slot.vecBNow, corner2);
     vec3 = Sum(slot.vecBNow, corner3);
     vec4 = Sum(slot.vecBNow, corner4);
-    alpha = static_cast<int>(slot.height[13]);
+    alpha = static_cast<int>(slot.height[currentAlphaIndex]);
     alpha = alpha >= 0 ? alpha : 0;
     if (slot.flag1[0] == 1) {
       this->RenderTeiRect(&rpCnt, alpha / 3, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
