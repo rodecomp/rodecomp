@@ -7,9 +7,11 @@
 #include <utility>
 
 namespace {
+  constexpr int snapTolerance = 10;
+
   // INLINED
   bool SnapLeadingEdge(int edge, int value, int& offset) {
-    if (value < edge - 10 || value > edge + 10) {
+    if (value < edge - snapTolerance || value > edge + snapTolerance) {
       return false;
     }
     offset = edge - value;
@@ -18,7 +20,7 @@ namespace {
 
   // INLINED
   bool SnapTrailingEdge(int edge, int value, int& offset) {
-    if (value > edge + 10 || value < edge - 10) {
+    if (value > edge + snapTolerance || value < edge - snapTolerance) {
       return false;
     }
     offset = edge - value;
@@ -81,7 +83,7 @@ void SnapRectangle::Snap(const SnapRectangle& other, int& dx, int& dy) const {
       }
       const int right = this->right.position;
       const int otherRight = other.right.position;
-      if (otherRight <= right + 10 && otherRight >= right - 10) {
+      if (otherRight <= right + snapTolerance && otherRight >= right - snapTolerance) {
         dx = right - otherRight;
       }
     }
