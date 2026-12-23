@@ -569,12 +569,14 @@ void CSession::AddItemToFreeSlot(ITEM_INFO item) {
 
 // OFFSET: 0x00E081E0
 // FUNCTION: fn_23752
-bool CSession::IsListedId(int id, int variant) const {
-  if (variant == 0) {
-    if (id == 19 || id == 4020 || id == 4042 || id == 4068 || id == 4075 || id == 4104 || id == 4263) {
+bool CSession::IsListedId(int job, int sex) const {
+  if (sex == SEX_FEMALE) {
+    if (job == JT_BARD || job == JT_BARD_H || job == JT_BARD_B || job == JT_MINSTREL || job == JT_MINSTREL_H || job == JT_MINSTREL_B || job == JT_TROUBADOUR) {
       return true;
     }
-  } else if (id == 20 || id == 4021 || id == 4043 || id == 4069 || id == 4076 || id == 4105 || id == 4264) {
+  } else if (
+    job == JT_DANCER || job == JT_DANCER_H || job == JT_DANCER_B || job == JT_WANDERER || job == JT_WANDERER_H || job == JT_WANDERER_B || job == JT_TROUVERE
+  ) {
     return true;
   }
 
