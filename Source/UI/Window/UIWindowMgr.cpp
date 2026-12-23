@@ -731,13 +731,9 @@ void UIWindowMgr::ResetWindows() {
   this->passwordWnd = 0;
   this->exchangeAcceptWnd = 0;
   this->itemStoreWnd = nullptr;
-  this->itemStoreTabWnds[0] = 0;
-  this->itemStoreTabWnds[1] = 0;
-  this->itemStoreTabWnds[2] = 0;
-  this->itemStoreTabWnds[3] = 0;
-  this->itemStoreTabWnds[4] = 0;
-  this->itemStoreTabWnds[5] = 0;
-  this->itemStoreTabWnds[6] = 0;
+  for (int i = 0; i < 7; ++i) {
+    this->itemStoreTabWnds[i] = 0;
+  }
   this->itemStoreLastTabWnd = 0;
   this->itemStoreFindWnd = 0;
   this->skillListWnd = nullptr;
@@ -778,16 +774,9 @@ void UIWindowMgr::ResetWindows() {
   this->guildLeaveReasonDescWnd = 0;
   this->guildBanReasonDescWnd = 0;
   this->illustWnd = 0;
-  this->multiIllustWnds[0] = 0;
-  this->multiIllustWnds[1] = 0;
-  this->multiIllustWnds[2] = 0;
-  this->multiIllustWnds[3] = 0;
-  this->multiIllustWnds[4] = 0;
-  this->multiIllustWnds[5] = 0;
-  this->multiIllustWnds[6] = 0;
-  this->multiIllustWnds[7] = 0;
-  this->multiIllustWnds[8] = 0;
-  this->multiIllustWnds[9] = 0;
+  for (int i = 0; i < 10; ++i) {
+    this->multiIllustWnds[i] = 0;
+  }
   this->petInfoWnd = nullptr;
   this->petEggListWnd = 0;
   this->petTamingDeceiveWnd = 0;
