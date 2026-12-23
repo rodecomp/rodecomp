@@ -140,77 +140,83 @@ __forceinline short CHitLineEffect::LineDirection(float dx, float dz) {
 
 // INLINED
 __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int segment, HitLineVector3d* points) {
-    const int phase = particle->phaseParameter;
-    const float* animationValues = particle->animationValues;
-    for (int index = 0; index < 2; ++index) {
-      const int count = particle->animationStates[segment + index];
-      float distance = 0.0f;
-      float factor = g_projectionDepthNumerator;
-      for (int step = 0; step < count; ++step) {
-        distance += particle->speedParameter * 2.0f * factor;
-        factor *= 0.7f;
-      }
-
-      const float turn = animationValues[segment + index];
-      if (turn > 0.0f) {
-        distance += particle->speedParameter * factor * (turn / g_cameraYawOffset);
-      }
-
-      float scale = g_projectionDepthNumerator;
-      points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
-      for (int step = 0; step < count; ++step) {
-        scale *= 0.7f;
-      }
-
-      points[index].y *= scale;
-      points[index].x = g_cosTable[phase] * distance;
-      points[index].z = g_sinTable[phase] * distance;
+  const int phase = particle->phaseParameter;
+  for (int index = 0; index < 2; ++index) {
+    const int count = particle->animationStates[segment + index];
+    float distance = 0.0f;
+    float factor = 1.0f;
+    for (int step = 0; step < count; ++step) {
+      distance += particle->speedParameter * 2.0f * factor;
+      factor *= 0.7f;
     }
 
-    const float dx = points[0].x - points[1].x;
-    const float dz = points[0].z - points[1].z;
-    const int heading = (this->LineDirection(dx, dz) + 90) % 360;
-    int corner = 0;
-    for (int degree = 0; degree <= 360; degree += 120) {
-      const float side = particle->scale * g_cosTable[degree];
-      const float up = particle->scale * g_sinTable[degree];
-      const float offsetX = side * g_cosTable[heading];
-      const float offsetZ = side * g_sinTable[heading];
-      HitLineVector3d edge[2];
-      for (int index = 0; index < 2; ++index) {
-        edge[index].x = offsetX;
-        edge[index].y = up;
-        edge[index].z = offsetZ;
-        edge[index] += points[index];
-      }
-
-      auto& verticesRef = particle->vertices;
-      verticesRef[1].x = edge[1].x;
-      verticesRef[1].y = edge[1].y;
-      verticesRef[3].x = edge[0].x;
-      verticesRef[3].y = edge[0].y;
-      verticesRef[3].z = edge[0].z;
-      verticesRef[1].z = edge[1].z;
-      if (corner > 0) {
-        verticesRef[0].x = this->previous[1].x;
-        verticesRef[0].y = this->previous[1].y;
-        verticesRef[0].z = this->previous[1].z;
-        verticesRef[2].x = this->previous[0].x;
-        verticesRef[2].y = this->previous[0].y;
-        verticesRef[2].z = this->previous[0].z;
-        const int alpha = particle->effectParameter - segment * 5;
-        if (alpha > 0) {
-          particle->alpha = alpha;
-          particle->SetColor(255, 200, static_cast<short>(segment * 7 + 10));
-          particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
-        }
-      }
-
-      this->previous[0] = edge[0];
-      this->previous[1] = edge[1];
-      ++corner;
+    const float turn = particle->animationValues[segment + index];
+    if (turn > 0.0f) {
+      distance += particle->speedParameter * factor * (turn / 90.0f);
     }
+
+    float scale = 1.0f;
+    points[index].y = -particle->speedParameter * g_sinTable[static_cast<int>(turn)] * 1.5f;
+    for (int step = 0; step < count; ++step) {
+      scale *= 0.7f;
+    }
+
+    points[index].y *= scale;
+    points[index].x = g_cosTable[phase] * distance;
+    points[index].z = g_sinTable[phase] * distance;
   }
+
+  const float dx = points[0].x - points[1].x;
+  const float dz = points[0].z - points[1].z;
+  const int heading = (this->LineDirection(dx, dz) + 90) % 360;
+  int corner = 0;
+  for (int degree = 0; degree <= 360; degree += 120) {
+    const float side = particle->scale * g_cosTable[degree];
+    const float up = particle->scale * g_sinTable[degree];
+    const float offsetX = side * g_cosTable[heading];
+    const float offsetZ = side * g_sinTable[heading];
+    HitLineVector3d edge[2];
+    auto& verticesRef = particle->vertices;
+    for (int index = 0; index < 2; ++index) {
+      edge[index].x = offsetX;
+      edge[index].y = up;
+      edge[index].z = offsetZ;
+      edge[index] += points[index];
+    }
+
+    auto& last = this->previous;
+    auto* vertex = &verticesRef[1];
+    vertex->x = edge[1].x;
+    vertex->y = edge[1].y;
+    vertex->z = edge[1].z;
+    vertex = &verticesRef[3];
+    vertex->x = edge[0].x;
+    vertex->y = edge[0].y;
+    vertex->z = edge[0].z;
+    if (corner > 0) {
+      verticesRef[0].x = last[1].x;
+      verticesRef[0].y = last[1].y;
+      verticesRef[0].z = last[1].z;
+      verticesRef[2].x = last[0].x;
+      verticesRef[2].y = last[0].y;
+      verticesRef[2].z = last[0].z;
+      const int alpha = particle->effectParameter - segment * 5;
+      if (alpha > 0) {
+        particle->alpha = alpha;
+        particle->SetColor(255, 200, static_cast<short>(segment * 7 + 10));
+        particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
+      }
+    }
+
+    last[0].x = edge[0].x;
+    last[0].y = edge[0].y;
+    last[0].z = edge[0].z;
+    last[1].x = edge[1].x;
+    last[1].y = edge[1].y;
+    last[1].z = edge[1].z;
+    ++corner;
+  }
+}
 
 // INLINED
 __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle, int segment, HitLineVector3d* points) {
@@ -291,8 +297,8 @@ __forceinline void CHitLineEffect::RenderParticleTailRender(CParticle* particle,
 // FUNCTION: fn_46206
 void CHitLineEffect::RenderParticle(CParticle* particle) {
   if (particle && particle->effectParameter > 0 && particle->elapsedFrames > 0) {
-    HitLineVector3d points[2];
     const int segment = particle->columnIndex;
+    HitLineVector3d points[2];
     this->RenderParticleTail(particle, segment, points);
   }
 }
