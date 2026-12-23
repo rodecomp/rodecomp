@@ -91,10 +91,10 @@ void CJupitelThunderStormEffect::Open() {
   this->step = this->step * scale * speed;
 
   const float angle = ScreenAngle(origin, target, g_modeMgr.GetGameMode()->camera->frame.view.values);
-  this->particle = CreateEZ2STRParticle(&this->positionVector, 5);
+  this->particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   if (this->particle) {
-    static_cast<CEZ2STRParticle*>(this->particle)->Load(std::string("HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm_ball\\jupitel_thunder_storm_ball.str"));
-    static_cast<CEZ2STRParticle*>(this->particle)->m_angle = angle;
+    this->particle->Load(std::string("HYPER_NOVICE\\HN_JUPITEL_THUNDER_STORM\\jupitel_thunder_storm_ball\\jupitel_thunder_storm_ball.str"));
+    this->particle->m_angle = angle;
   }
 
   const Corners corners = {{{-1, 1}, {1, 1}, {-1, -1}, {1, -1}}};
@@ -140,7 +140,7 @@ void CJupitelThunderStormEffect::OnProcess() {
       this->particle = nullptr;
     } else {
       particle->position = this->frame < this->duration ? Sum(particle->position, this->step) : this->sourcePositionVector;
-      static_cast<CEZ2STRParticle*>(this->particle)->Process(0.0f, 0.0f, 0.0f);
+      this->particle->Process(0.0f, 0.0f, 0.0f);
     }
   }
 
@@ -155,7 +155,7 @@ void CJupitelThunderStormEffect::OnProcess() {
 // FUNCTION: fn_07046
 void CJupitelThunderStormEffect::Render() {
   if (this->particle) {
-    static_cast<CEZ2STRParticle*>(this->particle)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
+    this->particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 
   for (std::vector<CEZ2STRParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {

@@ -7,7 +7,6 @@
 #include <cstddef>
 #include <vector>
 
-class CParticle;
 class CEZ2STRParticle;
 
 class CJupitelThunderStormEffect : public CEffect {
@@ -21,7 +20,7 @@ public:
   void Close() override;
   bool IsAlive() override;
 
-  /* 00CC */ CParticle* particle;
+  /* 00CC */ CEZ2STRParticle* particle;
   /* 00D0 */ std::vector<CEZ2STRParticle*> particles;
   /* 00DC */ vector3d step;
   /* 00E8 */ int duration;
