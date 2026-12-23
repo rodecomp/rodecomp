@@ -21,6 +21,7 @@
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UISpriteButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Navigation/UIMiniMapWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Window/InputFocus.h"
@@ -113,9 +114,9 @@ void UIMiniMapWnd::AddTownMarks() {
       this->marks[2].push_back(MiniMapMark{x, y});
     } else {
       UIBitmapButton* button = new UIBitmapButton();
-      button->SetBitmap(info.image.c_str(), 0, 0);
-      button->SetBitmap(info.image.c_str(), 1, 0);
-      button->SetBitmap(info.image.c_str(), 2, 0);
+      button->SetBitmap(info.image.c_str(), BUTTON_STATE_NORMAL, 0);
+      button->SetBitmap(info.image.c_str(), BUTTON_STATE_HOVER, 0);
+      button->SetBitmap(info.image.c_str(), BUTTON_STATE_PRESSED, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
       button->SetId(index + 1000);
       button->SetTooltip(info.name.c_str());
@@ -542,9 +543,9 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     const int id = static_cast<int>(this->questButtons.size()) + 2001;
     const std::string name = FormatOwnedString("유저인터페이스\\minimap\\Quest_%d_%d.bmp", argument1, argument2);
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap(name.c_str(), 0, 0);
-    button->SetBitmap(name.c_str(), 1, 0);
-    button->SetBitmap(name.c_str(), 2, 0);
+    button->SetBitmap(name.c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap(name.c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap(name.c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->SetId(id);
     button->SetTooltip(LookupMessage(MSI_MINIMAP_MSG_12));
