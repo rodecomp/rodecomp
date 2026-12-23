@@ -99,7 +99,8 @@ void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const 
   } else {
     const float angle = static_cast<float>(std::acos(static_cast<double>(magnitude)));
     const float denominator = ClientSin(angle);
-    const float phase = (static_cast<float>(spins) * 3.141592f + angle) * amount;
+    constexpr float pi = 3.141592f;
+    const float phase = (static_cast<float>(spins) * pi + angle) * amount;
 
     firstWeight = ClientSin(angle - phase) / denominator;
     secondWeight = ClientSin(phase) / denominator;
