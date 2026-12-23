@@ -444,6 +444,12 @@ bool CNavi_Object::SetCell(int x, int y) {
   return true;
 }
 
+// OFFSET: 0x00B90460
+// FUNCTION: fn_52378
+void CNavi_Object::SetIndex(int index) {
+  this->index = index;
+}
+
 // OFFSET: 0x00B90470
 // FUNCTION: fn_19510
 void CNavi_Link::SetType(int type) {

@@ -186,7 +186,8 @@ struct NaviDataEntry {
     this->cost = 0;
   }
 
-  // INLINED
+  // OFFSET: 0x00B88680
+  // FUNCTION: fn_52380
   NaviDataEntry& operator=(const NaviDataEntry& other) {
     this->previous = other.previous;
     this->link = other.link;
@@ -289,6 +290,7 @@ public:
   bool operator<(const CNavi_Object& other) const;
   bool IsFollowedBy(const CNavi_Object& other) const;
   bool SetCell(int x, int y);
+  void SetIndex(int index);
   std::vector<NaviLink> CopyLinks() const;
 };
 
