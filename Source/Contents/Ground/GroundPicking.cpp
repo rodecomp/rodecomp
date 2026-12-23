@@ -84,10 +84,9 @@ bool GroundBase::CellVertices(float* vertices, int column, int row) const {
     return false;
   }
 
-  vertices[1] = cell->heights[0];
-  vertices[4] = cell->heights[1];
-  vertices[7] = cell->heights[2];
-  vertices[10] = cell->heights[3];
+  for (unsigned corner = 0; corner < 4; ++corner) {
+    vertices[corner * 3 + 1] = cell->heights[corner];
+  }
 
   return true;
 }
