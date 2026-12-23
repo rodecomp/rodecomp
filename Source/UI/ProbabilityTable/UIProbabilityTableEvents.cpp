@@ -72,11 +72,7 @@ void CUIProbabilityTable::SetItem(int itemId) {
 
   this->m_list->ClearData();
 
-  if (!Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::s_instance) {
-    Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::s_instance = new (std::nothrow) NEO_PACKAGEITEM::CNeoPackageItemMgr;
-  }
-
-  std::optional<std::map<int, NEO_PACKAGEITEM::PackageGroup>*> package = Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::s_instance->FindPackage(itemId);
+  std::optional<std::map<int, NEO_PACKAGEITEM::PackageGroup>*> package = NEO_PACKAGEITEM::CNeoPackageItemMgr::GetInstance()->FindPackage(itemId);
   if (!package) {
     return;
   }
