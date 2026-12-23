@@ -8603,14 +8603,6 @@ void CGameMode::ReceiveRankingList(const unsigned char* data) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("==========================================="), color, 0, 0, 0);
 }
 
-struct GuildStorageLogItem {
-  /* 0000 */ ITEM_INFO item;
-  /* 00F8 */ unsigned char highlighted;
-
-  GuildStorageLogItem(const ITEM_INFO& itemValue, const unsigned char& highlightedValue)
-      : item(itemValue), highlighted(highlightedValue) {}
-};
-
 // INLINED
 template <typename T1, typename T2>
 static inline GuildStorageLogItem MakeGuildStorageLogItem(T1&& item, T2&& highlighted) {

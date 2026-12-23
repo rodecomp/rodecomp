@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_GUILD_UIGUILD_STORAGE_LOG_H
 #define RAGNAROK_SOURCE_UI_GUILD_UIGUILD_STORAGE_LOG_H
 
+#include "Contents/Items/ItemInfo.h"
 #include "UI/Window/UIFrameWnd.h"
 
 #include <cstdint>
@@ -10,6 +11,14 @@
 struct GuildStorageLogEntry;
 class UIStaticText;
 class UITabControl;
+
+struct GuildStorageLogItem {
+  /* 0000 */ ITEM_INFO item;
+  /* 00F8 */ unsigned char category;
+
+  GuildStorageLogItem(const ITEM_INFO& itemValue, const unsigned char& categoryValue)
+      : item(itemValue), category(categoryValue) {}
+};
 
 class UIGuild_Storage_Log : public UIFrameWnd {
 public:
@@ -37,5 +46,9 @@ protected:
   void FillLogRows(const std::vector<GuildStorageLogEntry>& logs, int index);
   void FillRows();
 };
+
+#if defined(_WIN32) && !defined(_WIN64)
+static_assert(sizeof(GuildStorageLogItem) == 0x100);
+#endif
 
 #endif

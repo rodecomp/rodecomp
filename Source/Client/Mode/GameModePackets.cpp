@@ -12696,13 +12696,6 @@ struct GuildPositionNamePacket {
 static_assert(sizeof(MapMovePacket) == 0x16);
 static_assert(sizeof(GuildPositionNameEntry) == 0x1C);
 
-struct GuildStorageLogItem {
-  /* 0000 */ ITEM_INFO item;
-  /* 00F8 */ unsigned char logFlags;
-};
-
-static_assert(sizeof(GuildStorageLogItem) == 0x100);
-
 // OFFSET: 0x00D3A1E0
 // FUNCTION: fn_21776
 void CGameMode::ReceiveMapMove(const unsigned char* data) {
@@ -12789,7 +12782,7 @@ void CGameMode::ApplyGuildStorageLog(std::uint16_t result, const std::vector<Gui
     entry.itemType = it->item.itemType;
     entry.refineLevel = it->item.refiningLevel;
     std::memcpy(entry.cards, it->item.cards, sizeof(entry.cards));
-    entry.category = it->logFlags;
+    entry.category = it->category;
     entry.grade = it->item.grade;
     g_session.guildStorageAllLogs.push_back(entry);
   }
