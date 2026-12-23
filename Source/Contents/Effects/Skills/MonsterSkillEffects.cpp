@@ -596,11 +596,12 @@ void CSvgSpiritEffect::OnProcess() {
     const vector3d unit = direction * inverse;
     vector3d velocity;
     velocity.x = unit.x * speed + emitter->velocity.x;
-    velocity.z = unit.z * speed + emitter->velocity.z;
     velocity.y = unit.y * speed + emitter->velocity.y;
-    emitter->velocity = velocity;
+    velocity.z = unit.z * speed + emitter->velocity.z;
+    vector3d& emitterVelocity = emitter->velocity;
+    emitterVelocity = velocity;
 
-    const vector3d offset{emitter->velocity.x, -10.0f, emitter->velocity.z};
+    const vector3d offset{emitterVelocity.x, -10.0f, emitterVelocity.z};
     this->emitter->position = Add(offset, this->positionVector);
 
     if (this->frame >= 10) {
