@@ -887,6 +887,20 @@ std::_Hash_vec<PakDecryptFunctionMap::_Mybase::_Aliter>::~_Hash_vec() {
   this->_Tidy();
 }
 template <>
+// OFFSET: 0x0064A180
+// FUNCTION: fn_52518
+inline GPakEx::FixedSecureBlock<std::uint32_t, 4>::~FixedSecureBlock() {
+  SecureZeroMemory(this->m_data, sizeof(this->m_data));
+}
+template <>
+// OFFSET: 0x0064A230
+// FUNCTION: fn_52515
+constexpr std::_Alloc_construct_ptr<PakCrypterMap::_Mybase::_Alnode>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+template <>
 // OFFSET: 0x0064A520
 // FUNCTION: fn_04907
 std::_List_node_emplace_op2<PakCrypterMap::_Mybase::_Alnode>::~_List_node_emplace_op2() {
