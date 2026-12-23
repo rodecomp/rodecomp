@@ -33,6 +33,7 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
+#include "UI/Buttons/ButtonState.h"
 #pragma pack(push, 1)
 struct MenuIconBankingCheckPacket {
   /* 0000 */ std::int16_t id;
@@ -139,9 +140,9 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
     }
 
     UIMenuIcon* icon = new UIMenuIcon();
-    icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s.bmp", names[index].c_str()).c_str(), 0, 0);
-    icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s.bmp", names[index].c_str()).c_str(), 1, 0);
-    icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_press.bmp", names[index].c_str()).c_str(), 2, 0);
+    icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s.bmp", names[index].c_str()).c_str(), BUTTON_STATE_NORMAL, 0);
+    icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s.bmp", names[index].c_str()).c_str(), BUTTON_STATE_HOVER, 0);
+    icon->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_press.bmp", names[index].c_str()).c_str(), BUTTON_STATE_PRESSED, 0);
     icon->SetSize(icon->BitmapWidth(), icon->BitmapHeight());
     icon->Move(position % 5 * 42 + 9, position / 5 * 43 + 23);
     icon->SetId(ids[index]);
@@ -156,9 +157,9 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
     case MENUICON_ACHIEVEMENT:
     case MENUICON_MAIL: {
       UIMenuIcon* badge = new UIMenuIcon();
-      badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new.bmp", names[index].c_str()).c_str(), 0, 0);
-      badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new.bmp", names[index].c_str()).c_str(), 1, 0);
-      badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new_press.bmp", names[index].c_str()).c_str(), 2, 0);
+      badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new.bmp", names[index].c_str()).c_str(), BUTTON_STATE_NORMAL, 0);
+      badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new.bmp", names[index].c_str()).c_str(), BUTTON_STATE_HOVER, 0);
+      badge->SetBitmap(FormatOwnedString("유저인터페이스\\menu_icon\\bt_%s_new_press.bmp", names[index].c_str()).c_str(), BUTTON_STATE_PRESSED, 0);
       badge->SetSize(badge->BitmapWidth(), badge->BitmapHeight());
       badge->Move(position % 5 * 42 + 9, position / 5 * 43 + 17);
       badge->SetId(ids[index]);
@@ -173,27 +174,27 @@ void UIMenuIconWnd::OnCreate(int width, int height) {
   }
 
   this->openButton = new UIBitmapButton();
-  this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_normal.bmp", 0, 0);
-  this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_over.bmp", 1, 0);
-  this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_press.bmp", 2, 0);
+  this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->openButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->openButton->SetSize(this->openButton->BitmapWidth(), this->openButton->BitmapHeight());
   this->openButton->Move(0, 4);
   this->openButton->SetId(MENUICON_OPEN);
   this->openButton->Enable(0);
   this->AddChild(this->openButton);
   this->notificationOpenButton = new UIBitmapButton();
-  this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_normal.bmp", 0, 0);
-  this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_over.bmp", 1, 0);
-  this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_press.bmp", 2, 0);
+  this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->notificationOpenButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_new_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->notificationOpenButton->SetSize(this->notificationOpenButton->BitmapWidth(), this->notificationOpenButton->BitmapHeight());
   this->notificationOpenButton->Move(0, 0);
   this->notificationOpenButton->SetId(MENUICON_OPEN);
   this->notificationOpenButton->Enable(0);
   this->AddChild(this->notificationOpenButton);
   this->closeButton = new UIBitmapButton();
-  this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_normal.bmp", 0, 0);
-  this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_over.bmp", 1, 0);
-  this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_press.bmp", 2, 0);
+  this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->closeButton->SetBitmap("유저인터페이스\\menu_icon\\bt_menu_close_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->closeButton->SetSize(this->closeButton->BitmapWidth(), this->closeButton->BitmapHeight());
   this->closeButton->Move(0, 4);
   this->closeButton->SetId(ID_CLOSE);
