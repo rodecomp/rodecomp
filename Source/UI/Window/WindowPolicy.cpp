@@ -1,4 +1,5 @@
 #include "Client/Replay/Replay.h"
+#include "Contents/Hotkeys/InterfaceHotkey.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowPolicy.h"
 
@@ -33,43 +34,48 @@ int WindowPolicy(const int* table, bool restricted, unsigned action, unsigned id
 // OFFSET: 0x00A97130
 // FUNCTION: fn_51154
 bool UIWindowMgr::IsReplayHotkeyAllowed(int hotkey) {
-  if (hotkey == 0x8B || hotkey == 0x8C || hotkey == 0x8D) {
+  if (hotkey == HK_REPLAY_STARTSTOP + 100 || hotkey == HK_REPLAY_SPEEDP + 100 || hotkey == HK_REPLAY_SPEEDN + 100) {
     return true;
   }
 
   const ReplayOptions& options = Replay::Instance().header.options;
-  if (hotkey == 0x71 || hotkey == 0x6C || hotkey == 0x78 || hotkey == 0x67 || hotkey == 0x73) {
+  if (
+    hotkey == HK_MINIMAP_ONOFF + 100 || hotkey == HK_MAPWND_ONOFF + 100 || hotkey == HK_GAGE_ONOFF + 100 || hotkey == HK_QUESTWND_ONOFF + 100 ||
+    hotkey == HK_EXEWND_ONOFF + 100
+  ) {
     return true;
   }
-  if (hotkey == 0x64) {
+  if (hotkey == HK_BASICINFOWND_MINI + 100) {
     if (options.Get(ReplayRecordOption::BasicInfo) != 0) {
       return true;
     }
-  } else if (hotkey == 0x65 || hotkey == 0x7A || hotkey == 0x7B || hotkey == 0x7C) {
+  } else if (
+    hotkey == HK_EQUIPWND_ONOFF + 100 || hotkey == HK_MEMORIALWND_ONOFF + 100 || hotkey == HK_PETWND_ONOFF + 100 || hotkey == HK_HOMUNWND_ONOFF + 100
+  ) {
     if (options.Get(ReplayRecordOption::Equip) != 0) {
       return true;
     }
-  } else if (hotkey == 0x6D || hotkey == 0x6B) {
+  } else if (hotkey == HK_ITEMWND_ONOFF + 100 || hotkey == HK_CARTWND_ONOFF + 100) {
     if (options.Get(ReplayRecordOption::Item) != 0) {
       return true;
     }
-  } else if (hotkey == 0x66) {
+  } else if (hotkey == HK_SKILLWND_ONOFF + 100) {
     if (options.Get(ReplayRecordOption::Skill) != 0) {
       return true;
     }
-  } else if (hotkey == 0x68 || hotkey == 0x69) {
+  } else if (hotkey == HK_FRIENDWND_ONOFF + 100 || hotkey == HK_PARTYWND_ONOFF + 100) {
     if (options.Get(ReplayRecordOption::Party) != 0) {
       return true;
     }
-  } else if (hotkey == 0x75) {
+  } else if (hotkey == HK_SKILLBAR_ONOFF + 100) {
     if (options.Get(ReplayRecordOption::Shortcut) != 0) {
       return true;
     }
-  } else if (hotkey == 0x76 || hotkey == 0x77) {
+  } else if (hotkey == HK_CHATWND_ONOFF + 100 || hotkey == HK_CHATWND_ZOOM + 100) {
     if (options.Get(ReplayRecordOption::Chatting) != 0) {
       return true;
     }
-  } else if (hotkey == 0x93) {
+  } else if (hotkey == HK_STATUSWND_ONOFF + 100) {
     if (options.Get(ReplayRecordOption::Status) != 0) {
       return true;
     }
