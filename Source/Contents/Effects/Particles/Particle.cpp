@@ -589,7 +589,7 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
     }
   }
 
-  for (int i = 0; i != 4; ++i) {
+  for (int i = 0; i < 4; ++i) {
     const float x = vertices[i].x;
     const float y = vertices[i].y;
     const float rotatedX = x * cosine - y * sine;
