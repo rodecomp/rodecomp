@@ -32,7 +32,7 @@ PakAuxiliary::PakAuxiliary()
 
 // OFFSET: 0x00657640
 // FUNCTION: fn_05091
-__declspec(noinline) PakAuxiliary::~PakAuxiliary() {
+PakAuxiliary::~PakAuxiliary() {
 }
 
 // OFFSET: 0x00656B60
