@@ -26,6 +26,7 @@ public:
   __declspec(noinline) ITEM_INFO GetItemByIndex(int index);
   ITEM_INFO GetItemAt(int x, int y);
   void UpdateScrollBar();
+  void Refresh();
 
   /* 00B4 */ int showQuantity;
   /* 00B8 */ int alternateButtonBar;

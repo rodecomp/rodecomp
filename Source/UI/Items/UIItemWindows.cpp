@@ -4175,6 +4175,18 @@ void UISkillListWnd::UpdateRowButtons() {
   }
 }
 
+// OFFSET: 0x0098A900
+// FUNCTION: fn_52392
+void UIItemBaseWnd::Refresh() {
+  this->Invalidate();
+}
+
+// OFFSET: 0x0098A910
+// FUNCTION: fn_52393
+void UISkillListWnd::Refresh() {
+  this->Invalidate();
+}
+
 // OFFSET: 0x00974630
 // FUNCTION: fn_13305
 const char* FormatThreadText(const char* format, ...) {

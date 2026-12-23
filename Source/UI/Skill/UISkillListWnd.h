@@ -41,6 +41,7 @@ public:
   CSkillInfo GetVisibleSkill(int row);
   void UpdateScrollBar();
   void UpdateRowButtons();
+  void Refresh();
 
   /* 00B4 */ UIResizer* resizer;
   /* 00B8 */ UIScrollBar* scrollBar;
