@@ -105,6 +105,11 @@ EquipmentProperties::CEquipmentAttachable::CEquipmentAttachable(const int& id, c
 __declspec(noinline) EquipmentProperties::CEquipmentCombiitem::CEquipmentCombiitem(const int& id) : CEquipment(id) {
 }
 
+// OFFSET: 0x0068B250
+// FUNCTION: fn_52737
+EquipmentProperties::CEquipmentAttachable::~CEquipmentAttachable() {
+}
+
 // OFFSET: 0x0068B2C0
 // FUNCTION: fn_51228
 EquipmentProperties::CEquipmentCombiitem::~CEquipmentCombiitem() {

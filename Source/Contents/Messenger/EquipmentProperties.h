@@ -155,7 +155,7 @@ namespace EquipmentProperties {
     // FUNCTION: fn_05599
     CEquipmentAttachable(const CEquipmentAttachable&) = default;
     CEquipmentAttachable& operator=(const CEquipmentAttachable&) = default;
-    ~CEquipmentAttachable() override {}
+    ~CEquipmentAttachable() override;
 
     void Load(bool force) override;
     int GetType() override;
