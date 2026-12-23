@@ -325,3 +325,14 @@ void CCloudKillEffect::Render() {
     this->RenderSprite(*it);
   }
 }
+
+using AllocListSpriteNode = std::allocator<std::_List_node<CSpriteParticle*, void*>>;
+
+template <>
+// OFFSET: 0x006FC4F0
+// FUNCTION: fn_52559
+constexpr std::_Alloc_construct_ptr<AllocListSpriteNode>::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
+}
