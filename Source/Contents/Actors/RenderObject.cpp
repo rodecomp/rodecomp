@@ -3019,26 +3019,26 @@ static std::string ShapeShiftName(int form, int job) {
     switch (job) {
     case JT_KARNOS:
     case JT_KARNOS_B: {
-      return OBFUSCATE_BYTES_TEXT("WEREWOLF2", 0xA5FD29D7AB6DC59FULL);
+      return OBFUSCATE_KEY("WEREWOLF2", 0xA5FD29D7AB6DC59FULL).Text();
     }
     case JT_ALITEA: {
-      return OBFUSCATE_BYTES_TEXT("WEREWOLF3", 0xD97D5DBDBB2F2709ULL);
+      return OBFUSCATE_KEY("WEREWOLF3", 0xD97D5DBDBB2F2709ULL).Text();
     }
     default: {
-      return OBFUSCATE_BYTES_TEXT("WEREWOLF", 0xED796785D1DF137FULL);
+      return OBFUSCATE_KEY("WEREWOLF", 0xED796785D1DF137FULL).Text();
     }
     }
   case SHAPESHIFT_WERERAPTOR:
     switch (job) {
     case JT_KARNOS:
     case JT_KARNOS_B: {
-      return OBFUSCATE_BYTES_TEXT("WERERAPTOR2", 0x83EFBFBB37EDBDBDULL);
+      return OBFUSCATE_KEY("WERERAPTOR2", 0x83EFBFBB37EDBDBDULL).Text();
     }
     case JT_ALITEA: {
-      return OBFUSCATE_BYTES_TEXT("WERERAPTOR3", 0xBF2B4B31397FF5A7ULL);
+      return OBFUSCATE_KEY("WERERAPTOR3", 0xBF2B4B31397FF5A7ULL).Text();
     }
     default: {
-      return OBFUSCATE_BYTES_TEXT("WERERAPTOR", 0xDD3913D5D7F97BE1ULL);
+      return OBFUSCATE_KEY("WERERAPTOR", 0xDD3913D5D7F97BE1ULL).Text();
     }
     }
   default:
