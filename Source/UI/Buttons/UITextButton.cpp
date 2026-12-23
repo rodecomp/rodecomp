@@ -800,8 +800,7 @@ void UIChatHisBox3::Resize(int width, int height) {
 // FUNCTION: fn_45599
 void UITVTextButton::ResizeToTextClipped(int width, int height) {
   if (width != this->geometry.width && std::strcmp(this->label.c_str(), "") != 0) {
-    std::string& text = this->displayText;
-    text = this->label;
+    this->displayText = this->label;
     if (this->geometry.width > width) {
       this->displayText = this->ClipTextToWidth(this->label.c_str(), width - 2, this->m_fontFamily, this->m_fontHeight, this->m_outlined);
       this->UIWindow::Resize(this->m_border ? width + 2 : width, height);
