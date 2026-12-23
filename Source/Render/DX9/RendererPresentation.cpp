@@ -5,10 +5,9 @@
 #include <windows.h>
 #include <timeapi.h>
 
-// OFFSET: 0x00565B70
-// FUNCTION: fn_02223
-void CRendererDX9::Present(bool option) {
-  ++this->frame;
+// OFFSET: 0x00567F30
+// FUNCTION: fn_52360
+void CRendererDX9::UpdateFPS() {
   ++this->frames;
   const unsigned now = timeGetTime();
   const unsigned elapsed = now - this->lastTick;
@@ -19,6 +18,13 @@ void CRendererDX9::Present(bool option) {
     this->lastTick = now;
     this->fps = static_cast<float>(count) / (static_cast<float>(elapsed) / 1000.0f);
   }
+}
+
+// OFFSET: 0x00565B70
+// FUNCTION: fn_02223
+void CRendererDX9::Present(bool option) {
+  ++this->frame;
+  this->UpdateFPS();
 
   static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dLib\\RendererDX9.cpp";
   g_renderDiagnostic.line = 161;

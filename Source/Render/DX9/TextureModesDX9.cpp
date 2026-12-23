@@ -2,6 +2,16 @@
 #include "Render/DX9/DeviceStateDX9.h"
 #include "Render/DX9/RendererDX9.h"
 
+// OFFSET: 0x00568E90
+// FUNCTION: fn_52361
+void CRendererDX9::SetTexture(UINT stage, CTextureDX9* texture) {
+  if (texture) {
+    this->device->state.SetTexture(stage, texture->NativeTexture());
+  } else {
+    this->device->state.SetTexture(stage, nullptr);
+  }
+}
+
 // OFFSET: 0x00568470
 // FUNCTION: fn_02241
 void CRendererDX9::SetTextureMode(int mode) {

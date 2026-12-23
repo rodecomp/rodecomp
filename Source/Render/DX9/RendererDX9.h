@@ -35,6 +35,8 @@ public:
   void UnlockBackBuffer() override;
 
   void SetTextureMode(int mode);
+  void SetTexture(UINT stage, CTextureDX9* texture);
+  void UpdateFPS();
   void DrawDepthQueue(bool sort, std::vector<DepthPrimitive>& queue);
   void DrawNoDepthCustomBlendQueue();
   void DrawDepthSortedAlphaQueue();
