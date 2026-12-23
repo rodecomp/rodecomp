@@ -432,11 +432,7 @@ void CUITabInfo::OnInit() {
 // FUNCTION: fn_16789
 void CUISelectPackageItemBox::OnSelectTab(SelectPackageItemBox::CUITabInfo*, const SelectPackageItemBox::CTabInfoData& data) {
   this->itemList->ClearData();
-  if (!Singleton<CSelectPackageItemMgr>::s_instance) {
-    Singleton<CSelectPackageItemMgr>::s_instance = new (std::nothrow) CSelectPackageItemMgr;
-  }
-
-  std::optional<std::vector<ITEM_INFO>*> items = Singleton<CSelectPackageItemMgr>::s_instance->FindItems(data.packageId, data.tabIndex);
+  std::optional<std::vector<ITEM_INFO>*> items = CSelectPackageItemMgr::GetInstance()->FindItems(data.packageId, data.tabIndex);
   if (!items) {
     return;
   }
@@ -701,12 +697,10 @@ void CUISelectPackageItemBox::Open(int sourceIndex) {
 
   this->packageId = std::atoi(item.itemId.c_str());
   this->title->SetTitle(FindItemDescription(this->packageId).identifiedName);
-  if (!Singleton<CSelectPackageItemMgr>::s_instance) {
-    Singleton<CSelectPackageItemMgr>::s_instance = new (std::nothrow) CSelectPackageItemMgr;
-  }
 
-  auto package = FindPackage(*Singleton<CSelectPackageItemMgr>::s_instance, this->packageId);
-  if (package != Singleton<CSelectPackageItemMgr>::s_instance->m_packages.end()) {
+  CSelectPackageItemMgr* manager = CSelectPackageItemMgr::GetInstance();
+  auto package = FindPackage(*manager, this->packageId);
+  if (package != manager->m_packages.end()) {
     for (const auto& tab : package->second) {
       const std::string& name = tab.second.name;
       const int tabId = tab.first;
