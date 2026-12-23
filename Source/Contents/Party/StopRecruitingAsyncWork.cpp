@@ -28,7 +28,7 @@ const char* g_stopRecruitingPoolName = OBFUSCATE_TEXT("Stop_Recruiting", 0xD97D5
 // FUNCTION: fn_03711
 CStopRecruitingAsyncWork::CStopRecruitingAsyncWork()
     : NAsyncWork(g_stopRecruitingPoolName), m_accountId(0), m_masterAccountId(0),
-      m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0xA5FD29D7AB6DC59FULL)), sourceFile, 28) {
+      m_diagnostic(false, std::string(OBFUSCATE_TEXT("unknwon", 0xA5FD29D7AB6DC59FULL)), sourceFile, 28) {
 }
 
 // OFFSET: 0x005D6060
@@ -50,7 +50,7 @@ void CStopRecruitingAsyncWork::Bind(std::uint32_t accountId, std::string world, 
   this->m_world = world;
   this->m_url = url;
   this->m_token = token;
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0xF14F79170939C7F1ULL)), sourceFile, 50);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_TEXT("unknwon", 0xF14F79170939C7F1ULL)), sourceFile, 50);
 }
 
 // OFFSET: 0x005D6570
