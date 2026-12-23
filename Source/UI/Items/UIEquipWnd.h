@@ -9,6 +9,7 @@ class UITabControl;
 class UIListBoxTitle;
 class UIBitmapButton;
 class UICheckBox;
+class UIRadioBtn;
 
 class UISwapEquipmentWnd;
 class UIScrollBar;
@@ -57,7 +58,8 @@ public:
   /* 012C */ UIBitmapButton* swapButton;
   /* 0130 */ UIBitmapButton* unequipButton;
   /* 0134 */ UIScrollBar* m_scrollBar;
-  /* 0138 */ UIWindow* damageSkinButtons[6];
+  /* 0138 */ UIBitmapButton* damageSkinButtons[2];
+  /* 0140 */ UIRadioBtn* damageSkinRadios[4];
   /* 0150 */ int padding_0150;
   /* 0154 */ int m_firstSlot;
   /* 0158 */ int m_hoverSlot;

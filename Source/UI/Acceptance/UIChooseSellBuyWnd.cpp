@@ -330,8 +330,11 @@ UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swa
   this->costumeJob = 0;
   this->swapButton = 0;
   this->m_scrollBar = nullptr;
-  for (int index = 0; index < 6; ++index) {
+  for (int index = 0; index < 2; ++index) {
     this->damageSkinButtons[index] = nullptr;
+  }
+  for (int index = 0; index < 4; ++index) {
+    this->damageSkinRadios[index] = nullptr;
   }
   this->m_firstSlot = 0;
   this->damageSkinMode = g_session.m_damageSkinMode;
@@ -3299,24 +3302,24 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
     if (this->m_viewOther == 0) {
       if (this->m_page == EQUIPMENT_PAGE_DAMAGE_SKIN) {
-        static_cast<UIButton*>(this->damageSkinButtons[0])->Enable(1);
-        static_cast<UIButton*>(this->damageSkinButtons[1])->Enable(1);
+        this->damageSkinButtons[0]->Enable(1);
+        this->damageSkinButtons[1]->Enable(1);
         if (g_session.damageSkinCount > 4) {
           this->m_scrollBar->Show(WINDOW_VISIBLE);
         }
-        for (int index = 2; index < 6; ++index) {
-          this->damageSkinButtons[index]->Show(WINDOW_VISIBLE);
+        for (int index = 0; index < 4; ++index) {
+          this->damageSkinRadios[index]->Show(WINDOW_VISIBLE);
         }
         this->allowViewCheck->Show(WINDOW_HIDDEN);
         this->unequipButton->Enable(0);
         this->m_viewButton->Enable(0);
         this->m_otherButton->Enable(0);
       } else {
-        static_cast<UIButton*>(this->damageSkinButtons[0])->Enable(0);
-        static_cast<UIButton*>(this->damageSkinButtons[1])->Enable(0);
+        this->damageSkinButtons[0]->Enable(0);
+        this->damageSkinButtons[1]->Enable(0);
         this->m_scrollBar->Show(WINDOW_HIDDEN);
-        for (int index = 2; index < 6; ++index) {
-          this->damageSkinButtons[index]->Show(WINDOW_HIDDEN);
+        for (int index = 0; index < 4; ++index) {
+          this->damageSkinRadios[index]->Show(WINDOW_HIDDEN);
         }
         this->unequipButton->Enable(1);
         this->allowViewCheck->Show(WINDOW_VISIBLE);
@@ -3535,12 +3538,12 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       break;
     case ID_RADIOBTN:
       for (int index = 0; index < 4; ++index) {
-        this->damageSkinButtons[index + 2]->Invalidate();
-        if (sender == this->damageSkinButtons[index + 2]) {
+        this->damageSkinRadios[index]->Invalidate();
+        if (sender == this->damageSkinRadios[index]) {
           this->damageSkinMode = index;
-          this->damageSkinButtons[index + 2]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+          this->damageSkinRadios[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
         } else {
-          this->damageSkinButtons[index + 2]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+          this->damageSkinRadios[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
         }
       }
       break;
@@ -3790,26 +3793,26 @@ void UIEquipWnd::OnCreate(int width, int height) {
   if (this->m_viewOther == 0) {
     this->m_tabs->AddTab(LookupMessage(MSI_DAMAGE_EQUIPMENT), LookupMessage(MSI_DAMAGE_EQUIPMENT_TOOLTIP));
 
-    UIWindow*& apply = this->damageSkinButtons[0];
+    UIBitmapButton*& apply = this->damageSkinButtons[0];
     apply = new UIBitmapButton();
-    static_cast<UIBitmapButton*>(apply)->SetBitmap("유저인터페이스\\btn_apply.bmp", 0, 0);
-    static_cast<UIBitmapButton*>(apply)->SetBitmap("유저인터페이스\\btn_apply_a.bmp", 1, 0);
-    static_cast<UIBitmapButton*>(apply)->SetBitmap("유저인터페이스\\btn_apply_b.bmp", 2, 0);
-    apply->SetSize(static_cast<UIBitmapButton*>(apply)->BitmapWidth(), static_cast<UIBitmapButton*>(apply)->BitmapHeight());
+    apply->SetBitmap("유저인터페이스\\btn_apply.bmp", 0, 0);
+    apply->SetBitmap("유저인터페이스\\btn_apply_a.bmp", 1, 0);
+    apply->SetBitmap("유저인터페이스\\btn_apply_b.bmp", 2, 0);
+    apply->SetSize(apply->BitmapWidth(), apply->BitmapHeight());
     apply->Move(160, 167);
     apply->SetId(ID_APPLY);
-    static_cast<UIBitmapButton*>(apply)->Enable(0);
+    apply->Enable(0);
     this->AddChild(apply);
 
-    UIWindow*& close = this->damageSkinButtons[1];
+    UIBitmapButton*& close = this->damageSkinButtons[1];
     close = new UIBitmapButton();
-    static_cast<UIBitmapButton*>(close)->SetBitmap("유저인터페이스\\btn_close.bmp", 0, 0);
-    static_cast<UIBitmapButton*>(close)->SetBitmap("유저인터페이스\\btn_close_a.bmp", 1, 0);
-    static_cast<UIBitmapButton*>(close)->SetBitmap("유저인터페이스\\btn_close_b.bmp", 2, 0);
-    close->SetSize(static_cast<UIBitmapButton*>(close)->BitmapWidth(), static_cast<UIBitmapButton*>(close)->BitmapHeight());
+    close->SetBitmap("유저인터페이스\\btn_close.bmp", 0, 0);
+    close->SetBitmap("유저인터페이스\\btn_close_a.bmp", 1, 0);
+    close->SetBitmap("유저인터페이스\\btn_close_b.bmp", 2, 0);
+    close->SetSize(close->BitmapWidth(), close->BitmapHeight());
     close->Move(220, 167);
     close->SetId(ID_CLOSE);
-    static_cast<UIBitmapButton*>(close)->Enable(0);
+    close->Enable(0);
     this->AddChild(close);
 
     const int count = g_session.damageSkinCount;
@@ -3833,22 +3836,22 @@ void UIEquipWnd::OnCreate(int width, int height) {
 
     const char* labels[4] = {LookupMessage(MSI_DAMAGE_DIR_DEFAULT), LookupMessage(MSI_DAMAGE_DIR_RIGHT), LookupMessage(MSI_DAMAGE_DIR_CENTER), LookupMessage(MSI_DAMAGE_DIR_LEFT)};
     for (int index = 0; index < 4; ++index) {
-      this->damageSkinButtons[index + 2] = new UIRadioBtn();
-      this->damageSkinButtons[index + 2]->SetSize(60, 12);
+      this->damageSkinRadios[index] = new UIRadioBtn();
+      this->damageSkinRadios[index]->SetSize(60, 12);
       if (index == 0) {
-        this->damageSkinButtons[index + 2]->Move(8, this->m_contentTop + 20);
+        this->damageSkinRadios[index]->Move(8, this->m_contentTop + 20);
       } else {
-        this->damageSkinButtons[index + 2]->Move(index * 60 + 28, this->m_contentTop + 20);
+        this->damageSkinRadios[index]->Move(index * 60 + 28, this->m_contentTop + 20);
       }
       if (index == this->damageSkinMode) {
-        this->damageSkinButtons[index + 2]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+        this->damageSkinRadios[index]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
       } else {
-        this->damageSkinButtons[index + 2]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+        this->damageSkinRadios[index]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
       }
-      static_cast<UIRadioBtn*>(this->damageSkinButtons[index + 2])->SetText(labels[index]);
-      static_cast<UIRadioBtn*>(this->damageSkinButtons[index + 2])->SetBitmaps("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp");
-      this->damageSkinButtons[index + 2]->Show(WINDOW_HIDDEN);
-      this->AddChild(this->damageSkinButtons[index + 2]);
+      this->damageSkinRadios[index]->SetText(labels[index]);
+      this->damageSkinRadios[index]->SetBitmaps("유저인터페이스\\tipbox\\checkBox_check.bmp", "유저인터페이스\\tipbox\\checkBox.bmp");
+      this->damageSkinRadios[index]->Show(WINDOW_HIDDEN);
+      this->AddChild(this->damageSkinRadios[index]);
     }
   }
 
