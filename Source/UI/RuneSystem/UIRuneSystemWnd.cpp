@@ -2647,6 +2647,10 @@ UIRuneSetReWard::~UIRuneSetReWard() = default;
 // FUNCTION: fn_52732
 UIRuneSet_Info::~UIRuneSet_Info() = default;
 
+// OFFSET: 0x00815950
+// FUNCTION: fn_52733
+UIRuneSystem_DecomItemWnd::~UIRuneSystem_DecomItemWnd() = default;
+
 // OFFSET: 0x008159B0
 // FUNCTION: fn_52740
 UIRuneSystem_DecomResultWnd::~UIRuneSystem_DecomResultWnd() = default;
@@ -2666,3 +2670,7 @@ UIRune_Decom::~UIRune_Decom() = default;
 // OFFSET: 0x00815B20
 // FUNCTION: fn_52744
 UIRune_Info::~UIRune_Info() = default;
+
+// OFFSET: 0x00815B70
+// FUNCTION: fn_52756
+UIRune_ViewInfo::~UIRune_ViewInfo() = default;

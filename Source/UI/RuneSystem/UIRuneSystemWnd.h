@@ -311,6 +311,7 @@ public:
 class UIRune_ViewInfo : public UIWindow {
 public:
   UIRune_ViewInfo();
+  ~UIRune_ViewInfo() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
   void UpdateGauge();
