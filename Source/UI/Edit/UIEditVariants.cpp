@@ -1194,17 +1194,16 @@ void UIShowAndEditTimeCtrl::Configure() {
 // FUNCTION: fn_11330
 void UIShowAndEditTimeCtrl::OnCreate(int, int) {
   for (int i = 0; i < 2; ++i) {
-    UIEditCtrlVarId*& field = this->fields[i];
-    field = new UIEditCtrlVarId();
-    field->SetSize(20, 18);
-    field->Background(232, 232, 232);
-    field->Border(192, 192, 192);
-    field->flat = 0;
-    field->maximum = 2;
-    field->Move(i * 38, 0);
-    field->SetText("0");
-    field->SetId(ID_OK);
-    this->AddChild(field);
+    this->fields[i] = new UIEditCtrlVarId();
+    this->fields[i]->SetSize(20, 18);
+    this->fields[i]->Background(232, 232, 232);
+    this->fields[i]->Border(192, 192, 192);
+    this->fields[i]->flat = 0;
+    this->fields[i]->maximum = 2;
+    this->fields[i]->Move(i * 38, 0);
+    this->fields[i]->SetText("0");
+    this->fields[i]->SetId(ID_OK);
+    this->AddChild(this->fields[i]);
   }
 }
 
