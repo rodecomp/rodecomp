@@ -88,7 +88,7 @@ public:
   /* 00D4 */ std::uint32_t m_listBorderStyle;
   /* 00D8 */ std::uint32_t m_listColor;
   /* 00DC */ std::uint32_t m_listFlags;
-  /* 00E0 */ UIWindow* m_inputButtons[3];
+  /* 00E0 */ UIBitmapButton* m_inputButtons[3];
   /* 00EC */ unsigned char padding_00EC[0x4];
   /* 00F0 */ int m_menuMode;
   /* 00F4 */ std::vector<UIChatHisBox*> m_tabs;
