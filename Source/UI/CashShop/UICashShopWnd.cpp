@@ -808,8 +808,6 @@ static void SendBuyCashItemList(const std::vector<ITEM_INFO>& cartItems, int cou
 // OFFSET: 0x007D17A0
 // FUNCTION: fn_09558
 int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
-  CSession& itemLists = g_session;
-  const CSession& lists = g_session;
   switch (message) {
   case UM_SETINFO:
     if (g_session.m_launchPassCommandLine) {
@@ -848,7 +846,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
   case UM_REFRESHITEM:
     this->m_items.clear();
-    for (int index = 0; index < lists.GetInventoryCategorySize(this->m_selectedTab); ++index) {
+    for (int index = 0; index < g_session.GetInventoryCategorySize(this->m_selectedTab); ++index) {
       ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(this->m_selectedTab, index);
       if (item.itemIndex > 0) {
         this->m_items.push_back(item);
@@ -991,13 +989,13 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
     case ID_SEARCH: {
       std::string query(this->m_searchEdit->Text());
       if (query.size() != 0 && query.compare(LookupMessage(MSI_ITEM_SEARCH)) != 0) {
-        itemLists.ClearInventoryCategoryItems(10);
+        g_session.ClearInventoryCategoryItems(10);
         for (int list = 0; list < 11; ++list) {
           if (list == 10 || list == 8 || list == 9) {
             continue;
           }
 
-          for (int index = 0; index < lists.GetInventoryCategorySize(list); ++index) {
+          for (int index = 0; index < g_session.GetInventoryCategorySize(list); ++index) {
             ITEM_INFO item = g_session.GetInventoryCategoryItemInfoBySequence(list, index);
             std::string name(item.displayName);
             if (name.find(query) != std::string::npos && !g_session.HasInventorySearchItem(atoi(item.itemId.c_str()))) {
@@ -1006,9 +1004,9 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
           }
         }
 
-        if (lists.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH) > 0) {
+        if (g_session.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH) > 0) {
           this->m_items.clear();
-          for (int index = 0; index < lists.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH); ++index) {
+          for (int index = 0; index < g_session.GetInventoryCategorySize(CASHSHOP_TAB_SEARCH); ++index) {
             this->m_items.push_back(g_session.GetInventoryCategoryItemInfoBySequence(CASHSHOP_TAB_SEARCH, index));
           }
 
@@ -1056,7 +1054,7 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
       if (g_session.m_launchPassCommandLine) {
         const ITEM_INFO& item = cartItems.front();
-        const int itemCount = lists.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() + g_session.CountDistinctCostumeItems() + item.quantity;
+        const int itemCount = g_session.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() + g_session.CountDistinctCostumeItems() + item.quantity;
         if (g_session.m_weight > g_session.m_maxWeight * 0.7f || itemCount > g_session.extraInventorySlots + 100) {
           g_windowMgr.Confirm(LookupMessage(MSI_PICKUP_FAILED_ITEMCREATE), 0, true, false, 0, "메시지", 280, 120, 0);
           break;
