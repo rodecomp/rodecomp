@@ -759,7 +759,7 @@ void CRenewQuestMgr::ReadOngoingQuests(const char* buffer, unsigned int) {
       info.m_month = record.month;
       info.m_day = record.day;
       info.m_hour = record.hour;
-      info.m_minute = static_cast<unsigned short>(record.minute);
+      info.m_minute = record.minute;
       info.m_huntCount = static_cast<char>(record.huntCount);
       for (int hunt = 0; hunt < record.huntCount; ++hunt) {
         if (this->m_parameter == 0x33) {

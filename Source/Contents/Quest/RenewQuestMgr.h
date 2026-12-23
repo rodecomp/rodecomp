@@ -60,7 +60,7 @@ struct RenewQuestOngoingInfo : RenewQuestInfo {
   /* 00C6 */ short m_month;
   /* 00C8 */ short m_day;
   /* 00CA */ short m_hour;
-  /* 00CC */ unsigned short m_minute;
+  /* 00CC */ short m_minute;
   /* 00CE */ short unknown_00CE;
   /* 00D0 */ short unknown_00D0;
   /* 00D2 */ char m_huntCount;
