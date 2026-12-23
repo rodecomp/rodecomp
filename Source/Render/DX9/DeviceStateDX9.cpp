@@ -26,14 +26,14 @@ void DeviceStateDX9::Initialize(IDirect3DDevice9* value) {
   }
 
   for (int stage = 0; stage < 2; ++stage) {
-    for (int state = 0; state < 33; ++state) {
+    for (int state = 0; state < D3DTSS_CONSTANT + 1; ++state) {
       DWORD result;
       if (SUCCEEDED(this->device->GetTextureStageState(stage, static_cast<D3DTEXTURESTAGESTATETYPE>(state), &result))) {
         this->textureStage[stage][state] = result;
       }
     }
 
-    for (int state = 0; state < 14; ++state) {
+    for (int state = 0; state < D3DSAMP_DMAPOFFSET + 1; ++state) {
       DWORD result;
       if (SUCCEEDED(this->device->GetSamplerState(stage, static_cast<D3DSAMPLERSTATETYPE>(state), &result))) {
         this->sampler[stage][state] = result;
@@ -210,14 +210,14 @@ void DeviceStateDX9::Refresh() {
   }
 
   for (int stage = 0; stage < 2; ++stage) {
-    for (int state = 0; state < 33; ++state) {
+    for (int state = 0; state < D3DTSS_CONSTANT + 1; ++state) {
       DWORD result;
       if (SUCCEEDED(this->device->GetTextureStageState(stage, static_cast<D3DTEXTURESTAGESTATETYPE>(state), &result))) {
         this->textureStage[stage][state] = result;
       }
     }
 
-    for (int state = 0; state < 14; ++state) {
+    for (int state = 0; state < D3DSAMP_DMAPOFFSET + 1; ++state) {
       DWORD result;
       if (SUCCEEDED(this->device->GetSamplerState(stage, static_cast<D3DSAMPLERSTATETYPE>(state), &result))) {
         this->sampler[stage][state] = result;
@@ -351,14 +351,14 @@ void ScopedDeviceStateDX9::Restore() {
   }
 
   for (int stage = 0; stage < 2; ++stage) {
-    for (int state = 0; state < 33; ++state) {
+    for (int state = 0; state < D3DTSS_CONSTANT + 1; ++state) {
       const DWORD saved = this->m_textureStage[stage][state];
       if (saved != this->m_state->textureStage[stage][state]) {
         this->m_state->SetTextureStageState(stage, static_cast<D3DTEXTURESTAGESTATETYPE>(state), saved);
       }
     }
 
-    for (int state = 0; state < 14; ++state) {
+    for (int state = 0; state < D3DSAMP_DMAPOFFSET + 1; ++state) {
       if (this->m_sampler[stage][state] != this->m_state->sampler[stage][state]) {
         this->m_state->SetSamplerState(stage, static_cast<D3DSAMPLERSTATETYPE>(state), this->m_sampler[stage][state]);
       }
