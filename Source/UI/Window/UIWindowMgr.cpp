@@ -1379,10 +1379,7 @@ void UIWindowMgr::AddWhisperName(const char* name) {
 // FUNCTION: fn_17127
 void UIWindowMgr::RefreshFrameSkins() {
   for (UIWindow* window : this->rendered) {
-    if (CUIRegisterMgr::s_instance == nullptr) {
-      CUIRegisterMgr::s_instance = new (std::nothrow) CUIRegisterMgr;
-    }
-    auto& entries = CUIRegisterMgr::s_instance->entries;
+    auto& entries = CUIRegisterMgr::GetInstance()->entries;
     const int id = window->geometry.id;
     if (entries.end() != entries.find(id)) {
       static_cast<CUIFrameWnd*>(window)->RefreshSkinColors();
