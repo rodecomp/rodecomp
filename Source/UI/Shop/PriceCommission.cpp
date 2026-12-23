@@ -23,8 +23,8 @@ BufferStorage::~BufferStorage() {
     std::free(this->data);
     this->data = nullptr;
   }
-  this->size = 0;
   this->capacity = 0;
+  this->size = 0;
 }
 
 // OFFSET: 0x004D2C40
