@@ -26,7 +26,7 @@ CRC32::~CRC32() {
 
 // OFFSET: 0x004031F0
 // FUNCTION: fn_00144
-__declspec(noinline) bool CRC32::Update(const BYTE* data, int length, DWORD* checksum) {
+bool CRC32::Update(const BYTE* data, int length, DWORD* checksum) {
   if (data == NULL) {
     m_error = InvalidArgument;
     return false;
@@ -172,7 +172,7 @@ DWORD CRC32::Calculate(const char* text) {
 
 // OFFSET: 0x00403670
 // FUNCTION: fn_00147
-__declspec(noinline) DWORD CRC32::Calculate(const WCHAR* text) {
+DWORD CRC32::Calculate(const WCHAR* text) {
   char converted[MAX_PATH];
   WideCharToMultiByte(CP_ACP, 0, text, -1, converted, MAX_PATH, NULL, NULL);
   DWORD checksum = 0xFFFFFFFF;
@@ -202,7 +202,7 @@ DWORD CRC32::CalculateLowercase(const WCHAR* text) {
 
 // OFFSET: 0x00403800
 // FUNCTION: fn_00150
-__declspec(noinline) bool CRC32::Calculate(const BYTE* data, int length, DWORD* checksum) {
+bool CRC32::Calculate(const BYTE* data, int length, DWORD* checksum) {
   *checksum = 0xFFFFFFFF;
   Update(data, length, checksum);
   *checksum = ~*checksum;
