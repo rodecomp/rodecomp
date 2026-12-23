@@ -34,5 +34,6 @@ void TrimRight(std::string& text, std::string_view characters);
 std::string TrimRightCopy(std::string_view text, std::string_view characters);
 void TrimLeft(std::string& text, std::string_view characters);
 std::string TrimLeftCopy(std::string_view text, std::string_view characters);
+std::string Truncate(std::string text, std::size_t length, std::string_view suffix);
 
 #endif

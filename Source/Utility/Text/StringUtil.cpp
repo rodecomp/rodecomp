@@ -433,3 +433,18 @@ std::string TrimLeftCopy(std::string_view text, std::string_view characters) {
   TrimLeft(result, characters);
   return result;
 }
+
+// OFFSET: 0x0058BC00
+// FUNCTION: fn_52738
+std::string Truncate(std::string text, std::size_t length, std::string_view suffix) {
+  if (text.length() > length) {
+    if (length < suffix.length()) {
+      return std::string(suffix.substr(0, length));
+    }
+
+    text.resize(length - suffix.length());
+    return text + std::string(suffix);
+  }
+
+  return text;
+}
