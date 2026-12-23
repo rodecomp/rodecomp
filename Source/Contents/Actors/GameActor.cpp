@@ -463,10 +463,9 @@ void CGameActor::ResetState() {
   this->lastProcessStateTime = timeGetTime();
   this->render.screenX = 0;
   this->render.screenY = 0;
-  this->actorWindows[0] = 0;
-  this->actorWindows[1] = 0;
-  this->actorWindows[2] = 0;
-  this->actorWindows[3] = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->actorWindows[i] = 0;
+  }
   this->chatWidth = 0;
   this->nameWidth = 0;
   this->render.isMotionFinished = false;
@@ -1262,10 +1261,7 @@ void CGameActor::ClearTetraBalls(int effectId) {
     break;
   }
 
-  this->movementState[0] = 0;
-  this->movementState[1] = 0;
-  this->movementState[2] = 0;
-  this->movementState[3] = 0;
-  this->movementState[4] = 0;
-  this->movementState[5] = 0;
+  for (int i = 0; i < 6; ++i) {
+    this->movementState[i] = 0;
+  }
 }
