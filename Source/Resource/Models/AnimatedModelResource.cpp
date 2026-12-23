@@ -304,6 +304,16 @@ GrannyAnimationLibrary::~GrannyAnimationLibrary() {
   }
 }
 
+// OFFSET: 0x00755320
+// FUNCTION: fn_52395
+GrannyAnimationLibrary::GrannyAnimationLibrary() : instance(nullptr) {
+  for (int job = 0; job < 100; ++job) {
+    for (int action = 0; action < 20; ++action) {
+      this->animations[job][action] = nullptr;
+    }
+  }
+}
+
 // OFFSET: 0x00755340
 // FUNCTION: fn_07981
 C3dGrannyModelRes::C3dGrannyModelRes() {

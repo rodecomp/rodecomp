@@ -200,6 +200,7 @@ struct GrannyModelInstance {
 
 class GrannyAnimationLibrary {
 public:
+  GrannyAnimationLibrary();
   ~GrannyAnimationLibrary();
   bool Load(const char* name, int job, int action);
   granny_animation* GetAnimation(int job, int action);
