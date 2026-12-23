@@ -140,6 +140,36 @@ void ModelTextureChannels::Read(CFile& file) {
   }
 }
 
+// OFFSET: 0x00541580
+// FUNCTION: fn_52387
+void LegacyPositionTrack::Clear() {
+  if (!this->empty()) {
+    this->clear();
+  }
+}
+
+// OFFSET: 0x005415A0
+// FUNCTION: fn_52388
+void ModelKeyList2::Clear() {
+  if (!this->empty()) {
+    this->clear();
+  }
+}
+
+// OFFSET: 0x005415C0
+// FUNCTION: fn_52389
+void LegacyScaleTrack::Clear() {
+  if (!this->empty()) {
+    this->clear();
+  }
+}
+
+// OFFSET: 0x005415E0
+// FUNCTION: fn_52390
+void ModelTextureChannels::Clear() {
+  this->channels.clear();
+}
+
 // OFFSET: 0x00541610
 // FUNCTION: fn_51907
 void ModelKeyList1::Write(CFile& file) {

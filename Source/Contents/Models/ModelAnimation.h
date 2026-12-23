@@ -20,6 +20,7 @@ public:
   LegacyPositionTrack& operator=(LegacyPositionTrack&&) = default;
   void Add(int frame, float x, float y, float z);
   void Read(CFile& file);
+  void Clear();
   void Sample(int frame, matrix& output) const;
 };
 
@@ -34,6 +35,7 @@ class LegacyScaleTrack : public std::vector<ModelScaleKey> {
 public:
   using std::vector<ModelScaleKey>::operator=;
   void Read(CFile& file);
+  void Clear();
   void Add(int frame, float scaleX, float scaleY, float scaleZ, float x, float y, float z, float angle);
   void Sample(int frame, matrix& output) const;
 };

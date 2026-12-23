@@ -64,7 +64,8 @@ static_assert(sizeof(ModelQuaternionKey) == 20);
 struct ModelRotationKey {
   // INLINED
   ModelRotationKey() {}
-  // INLINED
+  // OFFSET: 0x0053FB00
+  // FUNCTION: fn_52386
   ModelRotationKey(int frame, float x, float y, float z, float w) : frame(frame), x(x), y(y), z(z), w(w) {}
   ModelRotationKey& operator=(const ModelQuaternionKey& key) {
     std::memcpy(this, &key, sizeof(*this));
@@ -106,6 +107,7 @@ struct ModelTextureChannels {
   void Read(CFile& file);
   void Write(CFile& file);
   void Add(int channel, int frame, float value);
+  void Clear();
 
   /* 0000 */ std::map<int, std::vector<ModelTextureKey>> channels;
 };
@@ -122,6 +124,7 @@ struct ModelKeyList1 : std::vector<ModelRotationKey> {
 
 struct ModelKeyList2 : std::vector<ModelRotationKey> {
   void Read(CFile& file);
+  void Clear();
 };
 
 struct ModelKeyList3 : std::vector<ModelRotationKey> {
