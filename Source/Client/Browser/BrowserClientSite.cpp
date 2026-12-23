@@ -23,6 +23,11 @@ BrowserDocumentUI::~BrowserDocumentUI() = default;
 // OFFSET: 0x00AB14B0
 // FUNCTION: fn_17338
 BrowserInPlaceFrame::~BrowserInPlaceFrame() = default;
+// OFFSET: 0x00AB14C0
+// FUNCTION: fn_52354
+BrowserInPlaceSite::~BrowserInPlaceSite() {
+  delete this->m_frame;
+}
 // OFFSET: 0x00AB14E0
 // FUNCTION: fn_17339
 BrowserClientSite::~BrowserClientSite() {

@@ -41,10 +41,7 @@ public:
   // FUNCTION: fn_47484
   explicit BrowserInPlaceSite(BrowserClientSite* site) : unknown_0004(0), m_frame(new BrowserInPlaceFrame(site)), m_site(site) {
   }
-  // INLINED
-  ~BrowserInPlaceSite() {
-    delete this->m_frame;
-  }
+  ~BrowserInPlaceSite();
 
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** output) override;
   ULONG STDMETHODCALLTYPE AddRef() override;
