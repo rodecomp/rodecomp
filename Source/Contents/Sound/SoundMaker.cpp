@@ -18,6 +18,7 @@
 #include "Contents/Ground/GroundGeometry.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Map/MapSkyMgr.h"
+#include "Contents/Pet/PetEnums.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CGameMode.h"
@@ -343,7 +344,7 @@ bool CSoundMaker::OnProcess() {
 // OFFSET: 0x00DA2AF0
 // FUNCTION: fn_22378
 int CPc::GetBodyCostume() {
-  return this->bodyStyle;
+  return this->bodyCostume;
 }
 
 // OFFSET: 0x00DA2B00
@@ -425,7 +426,7 @@ int CPc::GetMadogearType() {
 // OFFSET: 0x00DA2B60
 // FUNCTION: fn_22382
 int CPc::GetPkState() {
-  return this->pkState;
+  return this->gid;
 }
 
 // OFFSET: 0x00DA2B70
@@ -1818,23 +1819,23 @@ void CNpc::SetState(int state, bool) {
           this->render.isLieOnGround = false;
           this->render.trackBounds = 1;
           this->SetAction(MONSTER_SPRITE_ACTION_STAND, 4, MT_LOOP);
-          if (this->healthState != OPT1_NONE) {
+          if (this->healthState != PET_PERFORMANCE_NONE) {
             int emotion;
             int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
             switch (this->healthState) {
-              case OPT1_STONE:
+              case PET_PERFORMANCE1:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE1, 4, MT_ONETIME);
                 break;
-              case OPT1_FREEZE:
+              case PET_PERFORMANCE2:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 8, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE2, 4, MT_ONETIME);
                 break;
-              case OPT1_STUN:
+              case PET_PERFORMANCE3:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 9, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE3, 4, MT_ONETIME);
                 break;
-              case OPT1_SLEEP:
+              case PET_PERFORMANCE_S:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 5, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE_SPECIAL, 4, MT_ONETIME);
                 break;
@@ -1845,7 +1846,7 @@ void CNpc::SetState(int state, bool) {
             if (this->render.accountId == g_session.petGid) {
               g_modeMgr.GetGameMode()->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
             }
-            this->healthState = OPT1_NONE;
+            this->healthState = PET_PERFORMANCE_NONE;
             this->render.isMotionFinished = false;
           } else {
             if (this->render.state != ST_STAND) {

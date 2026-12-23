@@ -152,7 +152,7 @@ public:
   /* 02A8 */ std::list<ActorDamageMessage> willBeAttackedList;
   /* 02B0 */ int willBeDead;
   /* 02B4 */ int hasLevelAura;
-  /* 02B8 */ unsigned char levelAuraType;
+  /* 02B8 */ unsigned char auraLevel;
   /* 02B9 */ unsigned char padding_02B9[0x03];
   /* 02BC */ int bodyState;
   /* 02C0 */ std::uint32_t stateFlags;
@@ -171,7 +171,7 @@ public:
   /* 02F0 */ int damageNumberCount;
   /* 02F4 */ int lastDamage;
   /* 02F8 */ int hasHp;
-  /* 02FC */ int maxHp;
+  /* 02FC */ int cartType;
   /* 0300 */ UIMonsterGage* hpGaugeWindow;
   /* 0304 */ unsigned char isBoss;
   /* 0305 */ unsigned char hasSp;
@@ -386,7 +386,7 @@ static_assert(offsetof(CGameActor, nameWidth) == 0x290);
 static_assert(offsetof(CGameActor, ySize) == 0x298);
 static_assert(offsetof(CGameActor, willBeAttackList) == 0x2A0);
 static_assert(offsetof(CGameActor, willBeAttackedList) == 0x2A8);
-static_assert(offsetof(CGameActor, levelAuraType) == 0x2B8);
+static_assert(offsetof(CGameActor, auraLevel) == 0x2B8);
 static_assert(offsetof(CGameActor, damageDest.x) == 0x2D0);
 static_assert(offsetof(CGameActor, damageDest.z) == 0x2D4);
 static_assert(offsetof(CGameActor, effectLaunchCnt) == 0x2D8);

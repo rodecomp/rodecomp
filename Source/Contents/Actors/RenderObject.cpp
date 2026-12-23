@@ -3222,7 +3222,7 @@ void CGameActor::SetEffectInstance(int effectId, int instance, bool on) {
 // OFFSET: 0x00CAAC80
 // FUNCTION: fn_21022
 void CGameActor::ResetJobEffects() {
-  this->levelAuraType = 0;
+  this->auraLevel = 0;
   this->SendMsg(this, AM_DELETE_EFFECT, EF_LEVEL99, 0, 0, 0, 0, 0);
   this->SendMsg(this, AM_DELETE_EFFECT, EF_LEVEL99_ORB1, 0, 0, 0, 0, 0);
   this->SendMsg(this, AM_DELETE_EFFECT, EF_LEVEL99_ORB2, 0, 0, 0, 0, 0);
@@ -5036,7 +5036,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_REMOVEGAGE, 0, 0, 0, 0, 0, 0);
       }
-      if (this->maxHp > 0) {
+      if (this->cartType > 0) {
         this->SendMsg(nullptr, AM_DELETE_CART, 0, 0, 0, 0, 0, 0);
       }
       if (HasFalcon(this->stateFlags)) {
@@ -5059,7 +5059,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       if (this->render.accountId != g_session.m_aid) {
         this->render.shadowVisible = 1;
       }
-      if (this->maxHp > 0) {
+      if (this->cartType > 0) {
         this->SendMsg(nullptr, AM_MAKE_CART, 0, 0, 0, 0, 0, 0);
       }
       if (HasFalcon(this->stateFlags)) {
@@ -5088,7 +5088,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
         this->SendMsg(nullptr, AM_REMOVEGAGE, 0, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_TOPRANK, 0, 0, 0, 0, 0);
       }
-      if (this->maxHp > 0) {
+      if (this->cartType > 0) {
         this->SendMsg(nullptr, AM_DELETE_CART, 0, 0, 0, 0, 0, 0);
       }
       if (HasFalcon(this->stateFlags)) {
@@ -5107,7 +5107,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
       if (this->render.accountId != g_session.m_aid) {
         this->render.shadowVisible = 1;
       }
-      if (this->maxHp > 0) {
+      if (this->cartType > 0) {
         this->SendMsg(nullptr, AM_MAKE_CART, 0, 0, 0, 0, 0, 0);
       }
       if (HasFalcon(this->stateFlags)) {
@@ -5217,7 +5217,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
           }
         }
       }
-      if (this->maxHp > 0) {
+      if (this->cartType > 0) {
         this->SendMsg(nullptr, AM_DELETE_CART, 0, 0, 0, 0, 0, 0);
       }
       if (HasFalcon(this->stateFlags)) {
@@ -5241,7 +5241,7 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
           static_cast<CMsgEffect*>(*it)->m_visible = true;
         }
       }
-      if (this->maxHp > 0) {
+      if (this->cartType > 0) {
         this->SendMsg(nullptr, AM_MAKE_CART, 0, 0, 0, 0, 0, 0);
       }
       if (HasFalcon(this->stateFlags)) {

@@ -1267,8 +1267,8 @@ struct PcStandEntry {
   /* 0068 */ int honor;
   /* 006C */ int virtue;
   /* 0070 */ int robe;
-  /* 0074 */ int pkState;
-  /* 0078 */ int bodyStyle;
+  /* 0074 */ int gid;
+  /* 0078 */ int bodyCostume;
 };
 
 struct PcMoveEntry {
@@ -1302,8 +1302,8 @@ struct PcMoveEntry {
   /* 006C */ int honor;
   /* 0070 */ int virtue;
   /* 0074 */ int robe;
-  /* 0078 */ int pkState;
-  /* 007C */ int bodyStyle;
+  /* 0078 */ int gid;
+  /* 007C */ int bodyCostume;
 };
 
 struct ProgressPacket {
@@ -1315,7 +1315,7 @@ struct ProgressPacket {
 // FUNCTION: fn_46351
 __forceinline void CGameActor::BeginVanish() {
   this->render.accountId = INVALID_AID;
-  this->levelAuraType = 0;
+  this->auraLevel = 0;
   this->render.shadowVisible = 0;
   this->vanishTime = static_cast<int>(timeGetTime() + 510);
   if (this->vanishTime == 0) {
@@ -1495,7 +1495,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       {MAKETYPE_PORING_CART_EFFECT, MAKETYPE_PORING_CART_MINI_EFFECT},
       {MAKETYPE_MADO_CART_EFFECT, MAKETYPE_MADO_CART_MINI_EFFECT},
     };
-    int row = this->maxHp;
+    int row = this->cartType;
     int baby = 0;
     if (g_session.IsSuperNoviceClass(this->GetEffectiveJob(-1))) {
       row = 0;
@@ -2177,7 +2177,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case NPC_ELEMENTAL_TYPE:
     case NPC_ABR_TYPE:
     case NPC_BIONIC_TYPE:
-      this->emblemVersion = entry->pkState;
+      this->emblemVersion = entry->gid;
       break;
     }
     mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
@@ -2202,7 +2202,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case NPC_ELEMENTAL_TYPE:
     case NPC_ABR_TYPE:
     case NPC_BIONIC_TYPE:
-      this->emblemVersion = entry->pkState;
+      this->emblemVersion = entry->gid;
       break;
     }
     this->render.accountId = entry->aid;
@@ -2261,7 +2261,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case NPC_ELEMENTAL_TYPE:
     case NPC_ABR_TYPE:
     case NPC_BIONIC_TYPE:
-      this->emblemVersion = entry->pkState;
+      this->emblemVersion = entry->gid;
       break;
     }
     this->render.accountId = entry->aid;
@@ -2299,7 +2299,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case NPC_ELEMENTAL_TYPE:
     case NPC_ABR_TYPE:
     case NPC_BIONIC_TYPE:
-      this->emblemVersion = entry->pkState;
+      this->emblemVersion = entry->gid;
       break;
     }
     this->moveSpeed = entry->speed;
@@ -2518,7 +2518,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL99_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->levelAuraType)) {
+    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
       break;
     }
     if (IsInvisible(this->stateFlags) || IsHiding(this->stateFlags) || IsCloaking(this->stateFlags)) {
@@ -2536,7 +2536,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->GetEffectiveJob(-1) == JT_G_TREASURE_BOX) {
       break;
     }
-    this->levelAuraType = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
     int first = EF_LEVEL99;
     int second = EF_LEVEL99_ORB1;
     if (g_session.m_default99LvAura > 0) {
@@ -2585,13 +2585,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL150_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->levelAuraType)) {
+    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
       break;
     }
     if (IsInvisible(this->stateFlags) || IsHiding(this->stateFlags) || IsCloaking(this->stateFlags)) {
       break;
     }
-    this->levelAuraType = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
     int first = EF_LEVEL160;
     int second = EF_LEVEL160_SUB;
     if (g_session.IsMercenaryJob(this->GetEffectiveJob(-1))) {
@@ -2637,13 +2637,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL185_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->levelAuraType)) {
+    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
       break;
     }
     if (IsInvisible(this->stateFlags) || IsHiding(this->stateFlags) || IsCloaking(this->stateFlags)) {
       break;
     }
-    this->levelAuraType = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
     int first = EF_LEVEL185;
     int second = EF_LEVEL185_SUB;
     if (g_session.m_default185LvAura > 0) {
@@ -2667,13 +2667,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL4TH_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->levelAuraType)) {
+    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
       break;
     }
     if (IsInvisible(this->stateFlags) == true || IsHiding(this->stateFlags) == true || IsCloaking(this->stateFlags) == true) {
       break;
     }
-    this->levelAuraType = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
     const int first = g_session.m_maxLevelEffect4th;
     const int second = g_session.m_maxLevelEffect4thSub;
     if (showFirst != 0) {
@@ -3593,17 +3593,17 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       break;
     case EFST_ON_PUSH_CART:
       if (c != 0) {
-        if (static_cast<std::int64_t>(this->maxHp) == d) {
+        if (static_cast<std::int64_t>(this->cartType) == d) {
           break;
         }
-        this->maxHp = static_cast<int>(d);
+        this->cartType = static_cast<int>(d);
         if (IsHiding(this->stateFlags) || IsCloaking(this->stateFlags) || IsInvisible(this->stateFlags)) {
           break;
         }
         this->SendMsg(nullptr, AM_DELETE_CART, 0, 0, 0, 0, 0, 0);
         this->SendMsg(nullptr, AM_MAKE_CART, 0, 0, 0, 0, 0, 0);
       } else {
-        this->maxHp = 0;
+        this->cartType = 0;
         this->SendMsg(nullptr, AM_DELETE_CART, 0, 0, 0, 0, 0, 0);
       }
       break;

@@ -685,7 +685,7 @@ void CGameActor::ResetState() {
   this->effectState = OPT2_NONE;
   this->healthState = 0;
   this->vanishTime = 0;
-  this->levelAuraType = 0;
+  this->auraLevel = 0;
   this->hasLevelAura = 0;
   this->characterLevel = 0;
   this->isCounter = 0;
@@ -715,7 +715,7 @@ void CGameActor::ResetState() {
     this->movementState[index] = 0;
   }
   this->hasHp = 0;
-  this->maxHp = 0;
+  this->cartType = 0;
   this->hpGaugeWindow = nullptr;
   this->isBoss = 0;
   this->hasSp = 0;
