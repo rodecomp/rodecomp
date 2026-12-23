@@ -1,3 +1,4 @@
+#include "Client/Replay/Replay.h"
 #include "Contents/ClientState.h"
 #include "Contents/Jobs/JobId.h"
 #include "Resource/MSGSTRINGID.h"
@@ -27,28 +28,6 @@
 
 namespace {
 #pragma pack(push, 1)
-  struct ReplayBlockHeader {
-    /* 0000 */ std::int16_t id;
-    /* 0002 */ std::uint32_t bytes;
-
-    // INLINED
-    ReplayBlockHeader() : id(0), bytes(0) {
-    }
-
-    // INLINED
-    ~ReplayBlockHeader() {
-      this->id = 0;
-      this->bytes = 0;
-    }
-
-    // INLINED
-    void Read(const unsigned char* source) {
-      this->id = 0;
-      this->bytes = 0;
-      std::memcpy(this, source, sizeof(*this));
-    }
-  };
-
   struct ReplayShopNameRecord {
     /* 0000 */ std::int16_t padding_0000;
     /* 0002 */ char name[16];
@@ -78,7 +57,7 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_STATS_BEGIN != header.id) {
@@ -241,7 +220,7 @@ std::uint32_t CSession::ReadReplayMessenger(const std::vector<unsigned char>& da
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_MESSENGER_BEGIN != header.id) {
@@ -304,7 +283,7 @@ std::uint32_t CSession::ReadReplayItems(const std::vector<unsigned char>& data) 
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_ITEMS_BEGIN != header.id) {
@@ -399,7 +378,7 @@ std::uint32_t CSession::ReadReplayShops(const std::vector<unsigned char>& data) 
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_SHOPS_BEGIN != header.id) {
@@ -450,7 +429,7 @@ std::uint32_t CSession::ReadReplayExtra(const std::vector<unsigned char>& data) 
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_MEMORIAL_BEGIN != header.id) {
@@ -535,7 +514,7 @@ std::uint32_t CSession::ReadReplayCompanions(const std::vector<unsigned char>& d
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_COMPANIONS_BEGIN != header.id) {
@@ -876,7 +855,7 @@ std::uint32_t CSession::ReadReplayQuests(const std::vector<unsigned char>& data)
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_QUESTS_BEGIN != header.id) {
@@ -923,7 +902,7 @@ std::uint32_t CSession::ReadReplayShortcuts(const std::vector<unsigned char>& da
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_SHORTCUTS_BEGIN != header.id) {
@@ -1060,7 +1039,7 @@ std::uint32_t CSession::ReadReplayEntryQueue(const std::vector<unsigned char>& d
 
   int waiting;
   int ranking;
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_ENTRY_QUEUE_BEGIN != header.id) {
@@ -1153,7 +1132,7 @@ std::uint32_t CSession::ReadReplayCharacter(const std::vector<unsigned char>& da
     return 0xFFFFFFFF;
   }
 
-  ReplayBlockHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (REPLAY_CHUNK_CHARACTER_BEGIN != header.id) {
