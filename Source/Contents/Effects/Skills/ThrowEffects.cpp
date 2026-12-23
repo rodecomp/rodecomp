@@ -47,8 +47,7 @@ void CThrowItemEffect::InitEmptyBottleParticle(CParticle* particle) {
   particle->SetTexture("유저인터페이스\\item\\빈병.bmp");
   particle->scale = 1.5f;
   particle->SetColor(135, 255, 135);
-  float& spin = particle->angle;
-  spin = 0.0f;
+  particle->angle = 0.0f;
   particle->alpha = 255;
   particle->speedParameter = particle->animationParameter / 25.0f;
   particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
@@ -77,8 +76,7 @@ void CThrowItemEffect::InitStoneParticle(CParticle* particle) {
   particle->SetTexture("유저인터페이스\\item\\돌.bmp");
   particle->scale = 1.0f;
   particle->SetColor(255, 255, 255);
-  float& spin = particle->angle;
-  spin = 0.0f;
+  particle->angle = 0.0f;
   particle->speedParameter = 2.0f;
   particle->alpha = 255;
   particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
@@ -546,8 +544,7 @@ void CThrowItemEffect::UpdateParticle(CParticle* target) {
         CRenderObject* object = FindRenderObject(this->actor);
 
         if (object != nullptr) {
-          float& objectAngle = object->render.angle;
-          objectAngle = static_cast<float>(static_cast<int>(objectAngle + 45.0f) % 360);
+          object->render.angle = static_cast<float>(static_cast<int>(object->render.angle + 45.0f) % 360);
         }
       }
     }
@@ -680,8 +677,7 @@ void CThrowItemEffect::RotateOwner(CParticle* particle) {
     CRenderObject* object = FindRenderObject(this->actor);
 
     if (object != nullptr) {
-      float& objectAngle = object->render.angle;
-      objectAngle = static_cast<float>(static_cast<int>(objectAngle + 45.0f) % 360);
+      object->render.angle = static_cast<float>(static_cast<int>(object->render.angle + 45.0f) % 360);
     }
   }
 }
