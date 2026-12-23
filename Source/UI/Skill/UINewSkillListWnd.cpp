@@ -1648,6 +1648,17 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
   return false;
 }
 
+// OFFSET: 0x009B4100
+// FUNCTION: fn_52374
+int UINewSkillListWnd::PlannedSkillLevel(int id) {
+  for (const NewSkillListValue& entry : this->m_plannedSkillLevels) {
+    if (id == entry.id) {
+      return entry.value;
+    }
+  }
+  return 0;
+}
+
 // OFFSET: 0x009B4130
 // FUNCTION: fn_45775
 int UINewSkillListWnd::SkillValueOf(int id) {

@@ -61,6 +61,7 @@ public:
   int AddedSkillLevel(int id);
   bool HasSkillValue(int id);
   int SkillValueOf(int id);
+  int PlannedSkillLevel(int id);
   void SetSkillValue(int id, int value);
   bool IncreaseSkillLevel(int skillId);
   void DrawCharacter();
