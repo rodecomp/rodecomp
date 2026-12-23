@@ -1,4 +1,5 @@
 #include "UI/Text/UICharInfoBalloonText.h"
+#include "UI/Text/ColoredText.h"
 
 // OFFSET: 0x0092BCE0
 // FUNCTION: fn_12661
@@ -12,9 +13,9 @@ void UICharInfoBalloonText::Paint() {
     if (rightColumn) {
       x = 50;
     }
-    this->DrawShadowedText(x, y, this->m_lines[i].c_str(), 0, this->m_textColor, this->m_outlineColor, 0, this->m_fontHeight, 0);
+    this->DrawShadowedText(x, y, this->m_lines[i].c_str(), 0, this->m_textColor, this->m_outlineColor, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0);
     if (rightColumn) {
-      y += this->TextHeight(this->m_lines[i].c_str(), 0, 0, this->m_fontHeight, 0, 0) + 4;
+      y += this->TextHeight(this->m_lines[i].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0, 0) + 4;
     }
   }
 }
