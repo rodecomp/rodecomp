@@ -2,6 +2,7 @@
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
+#include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Ground/GroundGeometry.h"
 #include "Contents/World/World.h"
@@ -143,12 +144,12 @@ void CGraffiSkill::Render(int argument) {
 // FUNCTION: fn_24298
 void CGraffiSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
   const std::uint64_t id = static_cast<std::uint64_t>(message);
-  if (id == 22) {
+  if (id == AM_SETMASTERGID) {
     this->skillAid = static_cast<std::uint32_t>(b);
     return;
   }
 
-  if (id == 117) {
+  if (id == AM_SET_SKILL) {
     std::strcpy(this->m_text, reinterpret_cast<const char*>(static_cast<std::intptr_t>(b)));
     this->m_cellX = static_cast<int>(c);
     this->m_cellY = static_cast<int>(d);
