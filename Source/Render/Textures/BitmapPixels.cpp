@@ -191,32 +191,33 @@ void CDCBitmap::CopyFrom(int x, int y, int sourceX, int sourceY, int copyWidth, 
 // FUNCTION: fn_01844
 void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int copyHeight, const CDCBitmap& source) {
   const std::array<std::uint32_t, 2> position = {x, y};
-  const auto& sourceBitmap = source.m_bitmap;
+  x = position[0];
+  y = position[1];
   std::uint32_t* pixels = this->m_bitmap.pixels;
   if (!pixels) {
     return;
   }
 
-  if (position[0] >= this->m_bitmap.width) {
+  if (x >= this->m_bitmap.width) {
     return;
   }
 
-  if (position[1] >= this->m_bitmap.height) {
+  if (y >= this->m_bitmap.height) {
     return;
   }
 
-  if (position[0] + copyWidth > this->m_bitmap.width) {
-    copyWidth = this->m_bitmap.width - position[0];
+  if (x + copyWidth > this->m_bitmap.width) {
+    copyWidth = this->m_bitmap.width - x;
   }
 
-  if (position[1] + copyHeight > this->m_bitmap.height) {
-    copyHeight = this->m_bitmap.height - position[1];
+  if (y + copyHeight > this->m_bitmap.height) {
+    copyHeight = this->m_bitmap.height - y;
   }
 
   this->m_bitmap.dirty = true;
-  std::uint32_t* destination = pixels + (position[1] * this->m_bitmap.width + position[0]);
-  const std::uint32_t* input = sourceBitmap.pixels;
-  const std::uint32_t sourceWidth = sourceBitmap.width;
+  std::uint32_t* destination = pixels + (y * this->m_bitmap.width + x);
+  const std::uint32_t* input = source.m_bitmap.pixels;
+  const std::uint32_t sourceWidth = source.m_bitmap.width;
 
   for (int row = 0; row < copyHeight; ++row) {
     if (!destination || !input) {
@@ -229,7 +230,7 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
         const WORD sourceAlpha = static_cast<WORD>(input[column] >> 24);
         const BYTE blue = GetBValue(destination[column]) * (255 - sourceAlpha) / 255 + GetBValue(input[column]) * sourceAlpha / 255;
         const BYTE green = GetGValue(destination[column]) * (255 - sourceAlpha) / 255 + GetGValue(input[column]) * sourceAlpha / 255;
-        const auto red = GetRValue(destination[column]) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
+        const BYTE red = GetRValue(destination[column]) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
         destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (blue << 16) + (green << 8) + red;
       } else if (input[column] != 0xFFFF00FF) {
         destination[column] = input[column] - 0x01000000;
