@@ -28,6 +28,12 @@ CShutDownSchedule::CShutDownSchedule(const std::uint64_t& timestamp, const std::
   this->noticeIndex = 0;
 }
 
+// OFFSET: 0x00BA8BB0
+// FUNCTION: fn_52713
+CShutDownSchedule::~CShutDownSchedule() {
+  delete this->startTime;
+}
+
 // OFFSET: 0x00BA8CC0
 // FUNCTION: fn_19730
 void CShutDownSchedule::UpdateNotice() {
