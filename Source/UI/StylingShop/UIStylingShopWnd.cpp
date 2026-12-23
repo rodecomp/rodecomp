@@ -1556,8 +1556,7 @@ int UIStylingShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
           }
           if (it->first->geometry.id == STYLINGSHOP_LAYOUT_2ND_COSTUME) {
             UI2ndCostumeWnd* costume = static_cast<UI2ndCostumeWnd*>(it->second);
-            costume->m_hideCheckBox->SetChecked(costume->m_display->job == JT_NOVICE);
-            costume->m_showCheckBox->SetChecked(costume->m_hideCheckBox->geometry.state == CHECKBOX_UNCHECKED);
+            costume->UpdateCheckBoxes();
           }
           it->second->Show(WINDOW_VISIBLE);
           it->second->InvalidateChildren();
@@ -2417,6 +2416,13 @@ void UIShowInfoWnd::OnCreate(int, int) {
   this->ResetCheckBoxes();
 }
 
+// OFFSET: 0x00827710
+// FUNCTION: fn_52367
+void UI2ndCostumeWnd::UpdateCheckBoxes() {
+  this->m_hideCheckBox->SetChecked(this->m_display->job == JT_NOVICE);
+  this->m_showCheckBox->SetChecked(this->m_hideCheckBox->geometry.state == CHECKBOX_UNCHECKED);
+}
+
 // OFFSET: 0x00827D00
 // FUNCTION: fn_10332
 void UI2ndCostumeWnd::OnCreate(int, int) {
@@ -2462,8 +2468,7 @@ void UI2ndCostumeWnd::OnCreate(int, int) {
   this->m_showInfo->m_display = this->m_display;
   this->AddChild(this->m_showInfo);
 
-  this->m_hideCheckBox->SetChecked(this->m_display->job == JT_NOVICE);
-  this->m_showCheckBox->SetChecked(this->m_hideCheckBox->geometry.state == CHECKBOX_UNCHECKED);
+  this->UpdateCheckBoxes();
 }
 
 // OFFSET: 0x00828380
