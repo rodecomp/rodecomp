@@ -253,10 +253,34 @@ public:
 
 #pragma pack(push, 1)
 struct ReplayTaggedRecordHeader {
-  /* 0000 */ std::uint16_t id;
-  /* 0002 */ std::uint32_t bytes;
+  // INLINED
+  ReplayTaggedRecordHeader() {
+    this->Clear();
+  }
+
+  // INLINED
+  ~ReplayTaggedRecordHeader() {
+    this->Clear();
+  }
+
+  // INLINED
+  void Clear() {
+    this->id = 0;
+    this->bytes = 0;
+  }
+
+  // INLINED
+  void Read(const unsigned char* source) {
+    this->Clear();
+    std::memcpy(this, source, sizeof(*this));
+  }
+
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::int32_t bytes;
 };
 #pragma pack(pop)
+
+static_assert(sizeof(ReplayTaggedRecordHeader) == 6);
 
 // OFFSET: 0x006DA340
 // FUNCTION: fn_06623

@@ -46,26 +46,6 @@ struct ReplayRecordHeader {
   ~ReplayRecordHeader();
 };
 
-struct ReplayMetadataTag {
-  /* 0000 */ std::int16_t id;
-  /* 0002 */ std::uint32_t bytes;
-
-  // INLINED
-  ReplayMetadataTag() {
-    this->Clear();
-  }
-  // INLINED
-  ~ReplayMetadataTag() {
-    this->Clear();
-  }
-
-  // INLINED
-  void Clear() {
-    this->id = 0;
-    this->bytes = 0;
-  }
-};
-
 struct ReplayStatusPacket {
   /* 0000 */ std::uint16_t id;
   /* 0002 */ std::uint16_t status;
@@ -102,7 +82,6 @@ struct ReplaySkillInfoListHeader {
 static_assert(sizeof(ReplayTaggedRecordHeader) == 6);
 static_assert(sizeof(ReplaySkillInfo) == 0x25);
 static_assert(sizeof(ReplaySkillInfoListHeader) == 4);
-static_assert(sizeof(ReplayMetadataTag) == 6);
 static_assert(sizeof(ReplayRecordHeader) == 10);
 static_assert(sizeof(ReplayStatusPacket) == 29);
 static_assert(sizeof(ReplayMapPropertyPacket) == 4);
@@ -651,17 +630,17 @@ std::uint32_t Replay::ParseMetadata(const std::vector<unsigned char>& data) {
     return 0xFFFFFFFF;
   }
 
-  ReplayMetadataTag tag;
+  ReplayTaggedRecordHeader tag;
   std::uint32_t offset = 0;
   tag.Clear();
-  tag = *reinterpret_cast<const ReplayMetadataTag*>(&data[offset]);
+  tag = *reinterpret_cast<const ReplayTaggedRecordHeader*>(&data[offset]);
   offset += sizeof(tag);
   if (REPLAY_CHUNK_METADATA_BEGIN != tag.id) {
     offset = 0xFFFFFFFF;
   } else {
     while (data.size() > offset) {
       tag.Clear();
-      tag = *reinterpret_cast<const ReplayMetadataTag*>(&data[offset]);
+      tag = *reinterpret_cast<const ReplayTaggedRecordHeader*>(&data[offset]);
       offset += 6;
 
       switch (tag.id) {
