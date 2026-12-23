@@ -28,7 +28,7 @@ std::map<int, RankingBoardStyle> RankingBoardStyles();
 class CShowRankingScheduler : public CSchedule {
 public:
   CShowRankingScheduler(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType);
-  ~CShowRankingScheduler() override = default;
+  ~CShowRankingScheduler() override;
   void Process(const std::uint64_t& now) override;
 
   void AddListedId(std::uint32_t id);

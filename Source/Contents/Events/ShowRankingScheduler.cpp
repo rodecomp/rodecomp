@@ -35,6 +35,12 @@ CShowRankingScheduler::CShowRankingScheduler(const std::uint64_t& timestamp, con
   }
 }
 
+// OFFSET: 0x006377E0
+// FUNCTION: fn_52715
+CShowRankingScheduler::~CShowRankingScheduler() {
+  this->rankingList.clear();
+}
+
 // OFFSET: 0x00637C60
 // FUNCTION: fn_04739
 void CShowRankingScheduler::Process(const std::uint64_t& now) {
