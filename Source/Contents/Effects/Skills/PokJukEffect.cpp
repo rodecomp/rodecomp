@@ -188,8 +188,7 @@ __forceinline void CPokJukEffect::UpdateParticle(CParticle* particle) {
         this->beats[index] = 0;
       }
 
-      float& spinAngle = particle->angle;
-      spinAngle = static_cast<float>((static_cast<int>(spinAngle) + 5) % 360);
+      particle->angle = static_cast<float>((static_cast<int>(particle->angle) + 5) % 360);
 
       if (this->states[index] == 0) {
         this->trails[index][0].y -= 0.25f;
