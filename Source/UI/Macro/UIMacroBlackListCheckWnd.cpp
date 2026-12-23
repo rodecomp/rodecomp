@@ -3,6 +3,7 @@
 
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
@@ -61,10 +62,10 @@ void UIMacroBlackListCheckWnd::OnCreate(int width, int height) {
   std::string directory("");
 
   this->okButton = new UIBitmapButton();
-  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok.bmp", 0, 0);
-  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok_a.bmp", 1, 0);
-  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok_b.bmp", 2, 0);
-  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok_b.bmp", 3, 0);
+  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok.bmp", BUTTON_STATE_NORMAL, 0);
+  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
+  this->okButton->SetBitmap("유저인터페이스\\btn_big_ok_b.bmp", BUTTON_STATE_DISABLED, 0);
   this->okButton->SetSize(this->okButton->BitmapWidth(), this->okButton->BitmapHeight());
   this->okButton->Move(110, 284);
   this->okButton->SetId(ID_OK);
@@ -86,9 +87,9 @@ void UIMacroBlackListCheckWnd::OnCreate(int width, int height) {
   for (int i = 0; i < 10; ++i) {
     const int digit = this->digits[i];
     this->digitButtons[i] = new UIBitmapButton();
-    this->digitButtons[i]->SetBitmap((directory + names[digit][0] + ".bmp").c_str(), 0, 0);
-    this->digitButtons[i]->SetBitmap((directory + names[digit][1] + ".bmp").c_str(), 1, 0);
-    this->digitButtons[i]->SetBitmap((directory + names[digit][2] + ".bmp").c_str(), 2, 0);
+    this->digitButtons[i]->SetBitmap((directory + names[digit][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->digitButtons[i]->SetBitmap((directory + names[digit][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->digitButtons[i]->SetBitmap((directory + names[digit][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->digitButtons[i]->SetSize(this->digitButtons[i]->BitmapWidth(), this->digitButtons[i]->BitmapHeight());
     this->digitButtons[i]->Move(positions[i][0], positions[i][1]);
     this->digitButtons[i]->SetId(ids[digit]);
@@ -96,9 +97,9 @@ void UIMacroBlackListCheckWnd::OnCreate(int width, int height) {
   }
 
   this->resetButton = new UIBitmapButton();
-  this->resetButton->SetBitmap((directory + names[10][0] + ".bmp").c_str(), 0, 0);
-  this->resetButton->SetBitmap((directory + names[10][1] + ".bmp").c_str(), 1, 0);
-  this->resetButton->SetBitmap((directory + names[10][2] + ".bmp").c_str(), 2, 0);
+  this->resetButton->SetBitmap((directory + names[10][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->resetButton->SetBitmap((directory + names[10][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->resetButton->SetBitmap((directory + names[10][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->resetButton->SetSize(this->resetButton->BitmapWidth(), this->resetButton->BitmapHeight());
   this->resetButton->Move(positions[10][0], positions[10][1]);
   this->resetButton->SetId(ids[10]);
