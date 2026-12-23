@@ -312,7 +312,7 @@ int ParseGroupedInteger(const char* text) {
     if (count > 9) {
       char* buffer = new char[count];
       std::strcpy(buffer, digits.c_str());
-      digits.clear();
+      digits = "";
       for (int index = 0; index < 9; ++index) {
         digits += buffer[index];
       }
