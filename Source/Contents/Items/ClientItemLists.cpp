@@ -21,6 +21,7 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Messenger/ClientMessenger.h"
+#include "Contents/Messenger/EquipmentProperties.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "Contents/Messenger/MessengerMember.h"
 #include "Contents/Pet/PetEvolutionMgr.h"
@@ -576,12 +577,7 @@ namespace {
         g_session.SendPetAutoFeedOption(0);
       }
 
-      EquipmentProperties::CEquipmentPropertiesMgr* manager = g_equipmentPropertiesMgr;
-      if (manager == nullptr) {
-        manager = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-        g_equipmentPropertiesMgr = manager;
-      }
-
+      EquipmentProperties::CEquipmentPropertiesMgr* manager = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
       const int itemId = std::atoi(item.itemId.c_str());
       const int kind = EQUIP_EXPANSION_PET;
       manager->AddExpansion(kind, itemId, false);
@@ -1134,10 +1130,7 @@ bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
   }
 
   this->RequestBasicInfoRefresh();
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->EquipWearable(&item, *name == '\0');
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, *name == '\0');
   g_windowMgr.InvalidateFrames();
   return true;
 }
@@ -1179,10 +1172,7 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
     }
 
     this->RequestBasicInfoRefresh();
-    if (g_equipmentPropertiesMgr == nullptr) {
-      g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-    }
-    g_equipmentPropertiesMgr->EquipWearable(&item, true);
+    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, true);
     g_windowMgr.InvalidateFrames();
   }
 
@@ -1257,10 +1247,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
     this->RequestBasicInfoRefresh();
   }
 
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->UnequipWearable(location);
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(location);
   g_windowMgr.InvalidateFrames();
   if (UIWindow* window = g_windowMgr.itemParamChangeDisplayWnd) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
