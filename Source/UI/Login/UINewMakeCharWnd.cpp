@@ -66,12 +66,9 @@ UINewMakeCharWnd::UINewMakeCharWnd()
 
   {
     const int* preset = reinterpret_cast<const int*>(g_modeMgr.currentMode->SendMsg(LMM_GET_CHAR_PARAM, 0, 0, 0, 0));
-    this->m_character.stats[0] = static_cast<unsigned char>(preset[0]);
-    this->m_character.stats[1] = static_cast<unsigned char>(preset[1]);
-    this->m_character.stats[2] = static_cast<unsigned char>(preset[2]);
-    this->m_character.stats[3] = static_cast<unsigned char>(preset[3]);
-    this->m_character.stats[4] = static_cast<unsigned char>(preset[4]);
-    this->m_character.stats[5] = static_cast<unsigned char>(preset[5]);
+    for (int i = 0; i < 6; ++i) {
+      this->m_character.stats[i] = static_cast<unsigned char>(preset[i]);
+    }
     this->m_character.headPalette = static_cast<short>(preset[6]);
     this->m_character.head = static_cast<short>(preset[7]);
 
