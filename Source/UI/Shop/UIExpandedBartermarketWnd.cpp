@@ -28,6 +28,8 @@
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
@@ -957,22 +959,22 @@ void UIExpandedBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 46);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 46);
   this->AddChild(this->scrollBar);
 
   this->buyButton = new UIExpandedBarterPurchaseButton;
-  this->buyButton->SetBitmap("유저인터페이스\\btn_buy.bmp", 0, 0);
-  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_a.bmp", 1, 0);
-  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_b.bmp", 2, 0);
+  this->buyButton->SetBitmap("유저인터페이스\\btn_buy.bmp", BUTTON_STATE_NORMAL, 0);
+  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->buyButton->SetSize(this->buyButton->BitmapWidth(), this->buyButton->BitmapHeight());
   this->buyButton->Move(this->geometry.width - 105, this->geometry.height - 24);
   this->buyButton->SetId(ID_OK);
   this->AddChild(this->buyButton);
 
   this->cancelButton = new UIBitmapButton();
-  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", 0, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", 1, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", 2, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
   this->cancelButton->Move(this->geometry.width - 60, this->geometry.height - 24);
   this->cancelButton->SetId(ID_CANCEL);
@@ -1046,7 +1048,7 @@ void UIExpandedBartermarketWnd::OnCreate(int width, int height) {
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 46);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 46);
   this->AddChild(this->scrollBar);
 
   this->rowCount = (height - 46) / 64;
