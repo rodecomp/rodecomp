@@ -126,11 +126,10 @@ void UIQuickSlotWnd::OnRBtnDown(int x, int y) {
 
   const std::uint32_t id = this->m_entries[index].id;
   if (this->m_entries[index].skill) {
-    WindowManagerWindows& windows = g_windowMgr;
-    UIWindow* detail = windows.EnsureWindow(WID_SKILLDESCRIBEWND);
+    UIWindow* detail = g_windowMgr.EnsureWindow(WID_SKILLDESCRIBEWND);
     if (detail) {
       if (static_cast<std::uint32_t>(static_cast<UISkillDescribeWnd*>(detail)->m_skillId) == id) {
-        windows.CloseWindow(WID_SKILLDESCRIBEWND);
+        g_windowMgr.CloseWindow(WID_SKILLDESCRIBEWND);
       } else {
         detail->SendMsg(nullptr, UM_SKILLDESCRIBE, id, 0, 0, 0);
       }
