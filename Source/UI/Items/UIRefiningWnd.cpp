@@ -658,27 +658,28 @@ void UIRefiningWnd::OnMouseHover(int x, int y) {
   char name[260];
   std::memset(name, 0, sizeof(name));
 
-  const int& px = x;
-  const int& py = y;
-  if (this->selectedMaterial != -1 && px >= 81 && px <= 105 && py >= 150 && py <= 174) {
+  int materialX = 81;
+  int catalystX = 161;
+  int iconY = 150;
+  if (this->selectedMaterial != -1 && x >= materialX && x <= materialX + 24 && y >= iconY && y <= iconY + 24) {
     ITEM_INFO info;
     info.SetItemId(this->materials[this->selectedMaterial].itemId);
     int capacity = 260;
     info.GetIdDisplayName(name, capacity, 0);
-    int tipX = 81;
-    int tipY = 150;
+    int tipX = materialX;
+    int tipY = iconY;
     this->ToScreen(tipX, tipY);
     g_modeMgr.currentMode->ShowTooltip(name, tipX, tipY - 20, -1, false, true);
     return;
   }
 
-  if (this->catalystEnabled == 1 && px >= 161 && px <= 185 && py >= 150 && py <= 174) {
+  if (this->catalystEnabled == 1 && x >= catalystX && x <= catalystX + 24 && y >= iconY && y <= iconY + 24) {
     ITEM_INFO info;
     info.SetItemId(this->catalystItemId);
     int capacity = 260;
     info.GetIdDisplayName(name, capacity, 0);
-    int tipX = 161;
-    int tipY = 150;
+    int tipX = catalystX;
+    int tipY = iconY;
     this->ToScreen(tipX, tipY);
     g_modeMgr.currentMode->ShowTooltip(name, tipX, tipY - 20, -1, false, true);
     return;
