@@ -21,6 +21,7 @@ public:
 private:
   __forceinline void AddParticlePair();
   void RemoveParticlePair();
+  void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 
 public:
