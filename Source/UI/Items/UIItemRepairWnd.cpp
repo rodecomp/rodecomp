@@ -21,6 +21,7 @@
 #include "UI/Items/UIWeaponRefineWnd.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIListBox.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -85,9 +86,9 @@ void UIItemRepairWnd::OnCreate(int width, int height) {
 
   for (int i = 0; i < 2; ++i) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
@@ -117,9 +118,9 @@ void UIMakeTargetListWnd::OnCreate(int width, int height) {
 
   for (int i = 0; i < 2; ++i) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
@@ -139,9 +140,9 @@ void UIMakeTargetProcessWnd::OnCreate(int width, int height) {
 
   for (int i = 0; i < 2; ++i) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
@@ -159,9 +160,9 @@ void UIMakeTargetResultWnd::OnCreate(int width, int height) {
   const int buttonY = height - 24;
 
   auto* button = new UIBitmapButton();
-  button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), 0, 0);
-  button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-  button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+  button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(buttonX, buttonY);
   button->SetId(ID_OK);
@@ -190,9 +191,9 @@ void UIWeaponRefineWnd::OnCreate(int width, int height) {
 
   for (int i = 0; i < 2; ++i) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
