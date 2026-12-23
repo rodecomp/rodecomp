@@ -162,6 +162,14 @@ void UIComboBoxDefWnd::AddOption(std::string text, std::uint32_t color) {
   this->list->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(text.c_str()), color, 0, 0);
 }
 
+// OFFSET: 0x008A2700
+// FUNCTION: fn_52391
+void UIString::SetColor(int red, int green, int blue) {
+  this->red = red;
+  this->green = green;
+  this->blue = blue;
+}
+
 // OFFSET: 0x008A2730
 // FUNCTION: fn_11642
 void UIComboBoxDefWnd::Select(int index) {
