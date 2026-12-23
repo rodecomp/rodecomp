@@ -1,3 +1,4 @@
+#include "Client/Replay/Replay.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Client/Mode/ModeDragState.h"
@@ -15,37 +16,6 @@
 #include <cstring>
 #include <list>
 #include <vector>
-
-namespace {
-#pragma pack(push, 1)
-  struct ItemRecordHeader {
-    // INLINED
-    ItemRecordHeader() {
-      this->Clear();
-    }
-
-    // INLINED
-    ~ItemRecordHeader() {
-      this->Clear();
-    }
-
-    // INLINED
-    void Clear() {
-      this->id = 0;
-      this->bytes = 0;
-    }
-
-    // INLINED
-    void Read(const unsigned char* data) {
-      this->Clear();
-      std::memcpy(this, data, sizeof(*this));
-    }
-
-    /* 0000 */ std::int16_t id;
-    /* 0002 */ std::uint32_t bytes;
-  };
-#pragma pack(pop)
-}
 
 // GLOBAL: gl_24720
 unsigned char g_digitCharacters[256] = {
@@ -270,7 +240,7 @@ std::uint32_t ITEM_INFO::Deserialize(const std::vector<unsigned char>& data) {
     return 0xFFFFFFFF;
   }
 
-  ItemRecordHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   std::uint32_t offset = 6;
   if (ITEM_INFO_TAG_BEGIN != header.id) {
