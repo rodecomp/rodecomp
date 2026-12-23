@@ -227,6 +227,7 @@ public:
   void LoadSkin(bool resolveSkin) override;
 
   void SetImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& inactive);
+  CBitmapRes* FindImage(const int& state);
 
   /* 0190 */ std::map<int, CResPtr<CBitmapRes>> images;
   /* 0198 */ CResPtr<CBitmapRes> disabledImage;

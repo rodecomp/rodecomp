@@ -28,6 +28,7 @@ public:
   virtual void SetSelected(bool selected);
   virtual void SetHighlighted(bool highlighted);
   virtual void SetFrozen(bool frozen);
+  void ChangeState(int state);
   __declspec(noinline) void SetImageResources(CBitmapRes* normal, CBitmapRes* hover, CBitmapRes* pressed, CBitmapRes* disabled);
   // INLINED
   void SetOnHover(std::function<void(CUIListItem*)> callback) { this->onHover = callback; }
@@ -249,6 +250,8 @@ public:
 
   void LoadSkin(bool resolveSkin) override;
 
+  void OnScroll(int position);
+  void HighlightItem(CUIListItem* item);
   void SelectItem(CUIListItem* item);
   bool SelectListItem(T* item);
   bool SelectFirstItem();

@@ -39,6 +39,39 @@ template <> __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::Sel
 template <> AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::CreateItem();
 template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::CreateItem();
 
+// OFFSET: 0x009D4340
+// FUNCTION: fn_52401
+// OFFSET: 0x009D42B0
+// FUNCTION: fn_52400
+template <class T> void CUIListBox<T>::OnScroll(int position) {
+  int y = 0;
+  for (T* item : this->items) {
+    if (position <= item->geometry.height + y && y < this->geometry.height + position) {
+      item->Show(WINDOW_VISIBLE);
+      item->Move(this->itemX, this->itemY - position + y);
+    } else {
+      item->Show(WINDOW_HIDDEN);
+    }
+    y += item->geometry.height;
+  }
+}
+
+template void CUIListBox<AdventureGuide::CUISubTab>::OnScroll(int position);
+template void CUIListBox<AdventureGuide::CUITab>::OnScroll(int position);
+
+// OFFSET: 0x009DD910
+// FUNCTION: fn_52403
+// OFFSET: 0x009DD8D0
+// FUNCTION: fn_52402
+template <class T> void CUIListBox<T>::HighlightItem(CUIListItem* item) {
+  for (T* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+template void CUIListBox<AdventureGuide::CUISubTab>::HighlightItem(CUIListItem* item);
+template void CUIListBox<AdventureGuide::CUITab>::HighlightItem(CUIListItem* item);
+
 // OFFSET: 0x009C28B0
 // FUNCTION: fn_13993
 // OFFSET: 0x009C2980
@@ -46,18 +79,7 @@ template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::CreateIt
 template <class T> void CUIListBox<T>::OnCreate(int width, int height) {
   this->scrollBar = new CUIVScrollBar();
   this->scrollBar->Show(WINDOW_HIDDEN);
-  this->scrollBar->SetOnChange([this](int position) {
-    int y = 0;
-    for (T* item : this->items) {
-      if (position <= item->geometry.height + y && y < this->geometry.height + position) {
-        item->Show(WINDOW_VISIBLE);
-        item->Move(this->itemX, this->itemY - position + y);
-      } else {
-        item->Show(WINDOW_HIDDEN);
-      }
-      y += item->geometry.height;
-    }
-  });
+  this->scrollBar->SetOnChange([this](int position) { this->OnScroll(position); });
   this->AddChild(this->scrollBar);
 }
 

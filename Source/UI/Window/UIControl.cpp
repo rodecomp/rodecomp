@@ -1637,6 +1637,17 @@ void CUIListItem::OnMouseMove(int, int) {
   }
 }
 
+// OFFSET: 0x009F00E0
+// FUNCTION: fn_52399
+void CUIListItem::ChangeState(int state) {
+  if (this->selected != state) {
+    this->selected = state;
+    if (!this->frozen) {
+      this->Invalidate();
+    }
+  }
+}
+
 // OFFSET: 0x009F0250
 // FUNCTION: fn_14660
 void CUIListItem::SetHighlighted(bool highlighted) {
@@ -2845,6 +2856,16 @@ void CUIStaticText::Paint() {
   this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight,
     this->color, this->bold, 0
   );
+}
+
+// OFFSET: 0x009E8070
+// FUNCTION: fn_52398
+CBitmapRes* CUIImageTextButton::FindImage(const int& state) {
+  const auto found = this->images.find(state);
+  if (found != this->images.end()) {
+    return found->second;
+  }
+  return nullptr;
 }
 
 // OFFSET: 0x009E80C0
