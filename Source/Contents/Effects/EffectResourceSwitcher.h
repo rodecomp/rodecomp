@@ -72,7 +72,8 @@ public:
 
   EffectResourceSwitcher();
 
-  // INLINED
+  // OFFSET: 0x005A1DF0
+  // FUNCTION: fn_52926
   ~EffectResourceSwitcher() override {
     this->RetireEffects();
   }
