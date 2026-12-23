@@ -103,6 +103,25 @@ template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMons
 template void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::ClearItems();
 template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::ClearItems();
 
+// OFFSET: 0x009D2680
+// FUNCTION: fn_52427
+// OFFSET: 0x009D2630
+// FUNCTION: fn_52426
+// OFFSET: 0x009D2590
+// FUNCTION: fn_52424
+// OFFSET: 0x009D25E0
+// FUNCTION: fn_52425
+template <class T, class D> void CUIListBoxEx<T, D>::HighlightItem(CUIListItem* item) {
+  for (T* other : this->items) {
+    other->SetHighlighted(item == other);
+  }
+}
+
+template void CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::HighlightItem(CUIListItem* item);
+template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::HighlightItem(CUIListItem* item);
+template void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::HighlightItem(CUIListItem* item);
+template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::HighlightItem(CUIListItem* item);
+
 // OFFSET: 0x009C2860
 // FUNCTION: fn_52415
 // OFFSET: 0x009C2810
