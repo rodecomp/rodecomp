@@ -54,6 +54,7 @@ public:
   int WrappedLineLength(const char* text, int length, int width) const;
   std::pair<unsigned int, int> FindTagPosition(int offset, int lineCount);
   std::string StripColorTokens(TextSpan text);
+  void SetBackgroundColor(std::uint32_t color);
 
 protected:
   /* 00D4 */ std::vector<UITagButton*> m_tagWindows;

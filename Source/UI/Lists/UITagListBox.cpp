@@ -711,6 +711,15 @@ void UITagListBox::AppendTaggedLines(std::string text, std::vector<STagInfoV2>& 
   this->SendMsg(nullptr, UM_SCROLLVERT, 0, 0, 0, 0);
 }
 
+// OFFSET: 0x009BB760
+// FUNCTION: fn_52375
+void UITagListBox::SetBackgroundColor(std::uint32_t color) {
+  this->backgroundBlue = (color >> 16) & 0xFF;
+  this->backgroundGreen = (color >> 8) & 0xFF;
+  this->backgroundRed = color & 0xFF;
+  this->Invalidate();
+}
+
 // OFFSET: 0x009BB7A0
 // FUNCTION: fn_45779
 std::pair<unsigned int, int> UITagListBox::FindTagPosition(int offset, int lineCount) {
