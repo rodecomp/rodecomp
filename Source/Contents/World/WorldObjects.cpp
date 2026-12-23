@@ -105,7 +105,7 @@ CGameActor* CWorld::GetGameActorByAidIncludeMe(std::uint32_t aid) const {
 
 // OFFSET: 0x00ACA4E0
 // FUNCTION: fn_17692
-__declspec(noinline) void CWorld::RemoveObject(CGameObject* object) {
+void CWorld::RemoveObject(CGameObject* object) {
   for (auto entry = this->objects.begin(); entry != this->objects.end(); ++entry) {
     if (*entry == object) {
       delete object;
@@ -572,16 +572,7 @@ bool CWorld::RemoveItem(std::uint32_t aid) {
   this->RemovePcPos(aid, true);
   this->RemovePcPosForMove((*actorEntry)->render.accountId, true);
 
-  CGameActor* actor = *actorEntry;
-
-  for (auto objectEntry = this->objects.begin(); objectEntry != this->objects.end(); ++objectEntry) {
-    if (*objectEntry == actor) {
-      delete actor;
-      this->objects.erase(objectEntry);
-      break;
-    }
-  }
-
+  this->RemoveObject(*actorEntry);
   this->actors.erase(actorEntry);
   return true;
 }
@@ -1277,16 +1268,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
 bool CWorld::RemoveGroundItem(std::uint32_t aid) {
   for (auto item = this->items.begin(); item != this->items.end(); ++item) {
     if ((*item)->itemAid == aid) {
-      CItem* object = *item;
-
-      for (auto entry = this->objects.begin(); entry != this->objects.end(); ++entry) {
-        if (*entry == object) {
-          delete object;
-          this->objects.erase(entry);
-          break;
-        }
-      }
-
+      this->RemoveObject(*item);
       this->items.erase(item);
       return true;
     }
