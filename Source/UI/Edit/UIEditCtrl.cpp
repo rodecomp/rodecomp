@@ -821,7 +821,9 @@ static int PositionWithin(int size, int position, int limit) {
 // FUNCTION: fn_52446
 void KeepWithin(int width, int height, UIWindow* window) {
   if (window) {
-    window->Move(PositionWithin(window->geometry.width, window->geometry.x, width), PositionWithin(window->geometry.height, window->geometry.y, height));
+    const int x = PositionWithin(window->geometry.width, window->geometry.x, width);
+    const int y = PositionWithin(window->geometry.height, window->geometry.y, height);
+    window->Move(x, y);
   }
 }
 
