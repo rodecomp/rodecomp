@@ -617,12 +617,7 @@ void UITabControl::SelectTab(int index) {
 // OFFSET: 0x0087A3C0
 // FUNCTION: fn_11233
 void UITabControl::RemoveTab(int index) {
-  this->edit->SetText("");
-  this->edit->Move(-100, -100);
-
-  if (g_windowMgr.GetHoverWindow() == this->edit) {
-    g_windowMgr.NotifyHoverWindow();
-  }
+  this->HideEdit();
 
   const int count = static_cast<int>(this->labels.size());
 
@@ -917,7 +912,7 @@ void UIChatHisBox::OnLBtnDblClk(int, int) {
   }
 
   const unsigned int index = static_cast<unsigned int>(this->selected);
-  if (index < this->history.size() && this->history[index].size() > 0 && this->history[index].c_str() != nullptr) {
+  if (this->HistoryText(index) != nullptr) {
     this->parent->SendMsg(this, UM_COMMAND, ID_NAME, reinterpret_cast<std::intptr_t>(this->HistoryText(index)), 0, 0);
   }
 }

@@ -35,7 +35,7 @@ public:
   std::string RenderNavigationLinks(const char* text, std::string& source);
   void RewrapLinkLines(std::vector<std::string>& wrapped, int mode);
   void JoinSplitLinkLines(std::vector<std::string>& lines);
-  __declspec(noinline) const char* HistoryText(unsigned int index);
+  const char* HistoryText(unsigned int index);
   int SaveChatLog(const char* path);
   int PlainTextLength(std::string text);
   __declspec(noinline) void PlaceNaviLinks(int line);

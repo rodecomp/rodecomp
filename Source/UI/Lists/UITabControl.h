@@ -26,7 +26,7 @@ public:
   void ClearTabs();
   void AddTab(const char* label, const char* tooltip);
   void SetFlag(int index, bool value);
-  __declspec(noinline) void HideEdit();
+  void HideEdit();
   void Configure(
     int layout, int tabHeight, int tabPadding, unsigned char uniformWidths, unsigned char skipTabFill, unsigned char allowTabRename, std::uint32_t activeFillColor,
     std::uint32_t inactiveFillColor, std::uint32_t activeBorderColor, std::uint32_t inactiveBorderColor, std::uint32_t activeTextColor,
