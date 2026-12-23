@@ -248,7 +248,7 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
   const std::uint32_t& homunAid = g_session.m_homunAid;
   const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
   if (g_session.homunAlive != 0) {
-    if (g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+    if (g_mouse.buttons[1] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
       if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
         CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
         if (homun && homun->HasActiveHomunculusAI()) {
@@ -277,7 +277,7 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
       g_session.selectHomunEnemy = 1;
     }
 
-    if (g_session.homunAlive != 0 && g_mouse.buttons[0] == 1 && g_session.IsHomunculusSkill(this->skillId)) {
+    if (g_session.homunAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsHomunculusSkill(this->skillId)) {
       CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
       if (homun && homun->homunAI && homun->homunAI->state) {
         AiMessage message = {};
@@ -291,7 +291,7 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     }
   }
 
-  if (g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if (g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
       if (mercenary && mercenary->HasActiveMercenaryAI()) {
@@ -320,7 +320,7 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     g_session.selectMercenaryEnemy = 1;
   }
 
-  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
+  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenarySkill(this->skillId)) {
     CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
     if (mercenary && mercenary->HasActiveMercenaryAI()) {
       AiMessage message = {};
@@ -333,7 +333,7 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
     return;
   }
 
-  if (g_mouse.buttons[0] == 1 && attack != 0 && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && attack != 0 && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
     this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
     this->lastLockOnMonGid = this->lastMonGid;
     this->isAutoMoveClickOn = 0;
@@ -344,11 +344,11 @@ void CGameMode::ProcessActorClick(int& handled, ActorPickInfo* pick, CGameActor*
       this->RequestPlayerAction(this->lastMonGid, 1);
       this->forcedAttack = 0;
     }
-  } else if (this->forcedAttack == 0 && g_mouse.buttons[0] == 3) {
+  } else if (this->forcedAttack == 0 && g_mouse.buttons[0] == MOUSE_BUTTON_RELEASED) {
     this->lastMonGid = 0;
   }
 
-  if ((this->oldMouseX != g_mouse.x || this->oldMouseY != g_mouse.y) && this->forcedAttack == 0 && g_mouse.buttons[0] == 0) {
+  if ((this->oldMouseX != g_mouse.x || this->oldMouseY != g_mouse.y) && this->forcedAttack == 0 && g_mouse.buttons[0] == MOUSE_BUTTON_IDLE) {
     this->lastMonGid = 0;
   }
 
@@ -501,7 +501,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     case ACTOR_PICK_CHARACTER:
       if (pick->job != JT_WARPNPC && g_session.IsAllyActor(aid, pick->job) == 1) {
         this->SetCursorAction(CURSOR_ACTION_INTERACT);
-        if (g_mouse.buttons[0] == 2) {
+        if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
           result = MOUSE_INPUT_PASS_THROUGH;
         } else {
           result = MOUSE_INPUT_HANDLED;
@@ -571,13 +571,13 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           } else {
             this->SetCursorAction(skillMode && state != ST_DEAD ? CURSOR_ACTION_SKILL : CURSOR_ACTION_DEFAULT);
             result = MOUSE_INPUT_UNHANDLED;
-            if (g_mouse.buttons[0] == 0 && this->lockOnMouse == 0 && this->lastMonGid == 0) {
+            if (g_mouse.buttons[0] == MOUSE_BUTTON_IDLE && this->lockOnMouse == 0 && this->lastMonGid == 0) {
               this->lastPcGid = aid;
             }
           }
         } else if (g_session.IsNpcJob(pick->job) == true) {
           this->SetCursorAction(CURSOR_ACTION_INTERACT);
-          if (g_mouse.buttons[0] == 2) {
+          if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
             result = MOUSE_INPUT_PASS_THROUGH;
           }
         } else if (g_session.IsMonsterClass(pick->job)) {
@@ -621,10 +621,10 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
             }
           }
 
-          if (g_mouse.buttons[0] == 0 && this->lockOnMouse == 0) {
+          if (g_mouse.buttons[0] == MOUSE_BUTTON_IDLE && this->lockOnMouse == 0) {
             this->lastMonGid = aid;
           }
-          if (g_mouse.buttons[0] == 2 || g_mouse.buttons[1] == 2) {
+          if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD || g_mouse.buttons[1] == MOUSE_BUTTON_HELD) {
             result = MOUSE_INPUT_PASS_THROUGH;
           }
         }
@@ -705,7 +705,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
       }
       this->SetCursorAction(action);
-      if (g_mouse.buttons[0] == 2) {
+      if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
         result = MOUSE_INPUT_PASS_THROUGH;
       }
       break;
@@ -713,7 +713,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     case ACTOR_PICK_ITEM:
       result = MOUSE_INPUT_HANDLED;
       this->SetCursorAction(CURSOR_ACTION_PICKUP);
-      if (g_mouse.buttons[0] == 2) {
+      if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
         result = MOUSE_INPUT_PASS_THROUGH;
       }
       break;
@@ -752,7 +752,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     }
   }
 
-  if (g_mouse.buttons[0] != 1 && g_mouse.buttons[1] != 1) {
+  if (g_mouse.buttons[0] != MOUSE_BUTTON_PRESSED && g_mouse.buttons[1] != MOUSE_BUTTON_PRESSED) {
     return result;
   }
 
@@ -779,7 +779,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       if (g_windowMgr.HasPendingDialog() == true) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
         const char* message = LookupMessage(MSI_RETRY_AFTER_PROCESS);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, 25, 0, 0);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, CHAT_MESSAGE_ALL_TABS, 0, 0);
         return result;
       }
 
@@ -808,7 +808,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       }
 
       if (g_session.homunAlive) {
-        if (g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+        if (g_mouse.buttons[1] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
           if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
             CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
             if (homun != nullptr && homun->HasActiveHomunculusAI()) {
@@ -837,7 +837,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           g_session.selectHomunEnemy = 1;
         }
 
-        if (g_session.homunAlive && g_mouse.buttons[0] == 1 && g_session.IsHomunculusSkill(this->skillId)) {
+        if (g_session.homunAlive && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsHomunculusSkill(this->skillId)) {
           CGameActor* homun = this->scene->GetGameActorByAID(g_session.m_homunAid);
           if (homun != nullptr && homun->HasActiveHomunculusAI()) {
             AiMessage message = {};
@@ -851,7 +851,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         }
       }
 
-      if (g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+      if (g_session.mercenaryAlive && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
         if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
           CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
           if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
@@ -880,7 +880,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         g_session.selectMercenaryEnemy = 1;
       }
 
-      if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
+      if (attack && g_session.mercenaryAlive && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenarySkill(this->skillId)) {
         CGameActor* mercenary = this->scene->GetGameActorByAID(g_session.m_mercenaryAid);
         if (mercenary != nullptr && mercenary->HasActiveMercenaryAI()) {
           AiMessage message = {};
@@ -893,7 +893,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         return result;
       }
 
-      if (g_mouse.buttons[0] == 1 && attack && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
+      if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && attack && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
         this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
         this->lastLockOnMonGid = aid;
         this->lastMonGid = aid;
@@ -906,7 +906,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         return result;
       }
 
-      if (this->forcedAttack == 0 && g_mouse.buttons[0] == 3) {
+      if (this->forcedAttack == 0 && g_mouse.buttons[0] == MOUSE_BUTTON_RELEASED) {
         this->lastMonGid = 0;
       }
       return result;
@@ -933,7 +933,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       attack = 1;
     }
 
-    if (attack && g_mouse.buttons[0] == 1) {
+    if (attack && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
       int index = 0;
       CGameActor* companion;
       bool active = false;
@@ -1013,7 +1013,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     this->SetCursorAction(CURSOR_ACTION_DEFAULT);
     break;
   case ACTOR_PICK_ITEM:
-    if (g_mouse.buttons[0] == 1 && this->skillUseType == SUT_NOSKILL) {
+    if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && this->skillUseType == SUT_NOSKILL) {
       this->scene->player->SendMsg(nullptr, AM_PROCEEDPICKUPITEM, aid, 0, 0, 0, 0, 0);
     }
     return result;
@@ -1172,7 +1172,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
 
   const std::uint32_t& homunAid = g_session.m_homunAid;
   const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
-  if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.homunAlive != 0 && g_mouse.buttons[1] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.homunAlive != 0 && g_mouse.buttons[1] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
       if (homun && homun->HasActiveHomunculusAI()) {
@@ -1201,7 +1201,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     g_session.selectHomunEnemy = 1;
   }
 
-  if (g_session.homunAlive != 0 && g_mouse.buttons[0] == 1 && g_session.IsHomunculusSkill(this->skillId)) {
+  if (g_session.homunAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsHomunculusSkill(this->skillId)) {
     CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
     if (homun && homun->homunAI && homun->homunAI->state) {
       AiMessage message = {};
@@ -1214,7 +1214,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     return;
   }
 
-  if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1 && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
       if (mercenary && mercenary->HasActiveMercenaryAI()) {
@@ -1243,7 +1243,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     g_session.selectMercenaryEnemy = 1;
   }
 
-  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == 1 && g_session.IsMercenarySkill(this->skillId)) {
+  if (attack != 0 && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && g_session.IsMercenarySkill(this->skillId)) {
     CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
     if (mercenary && mercenary->HasActiveMercenaryAI()) {
       AiMessage message = {};
@@ -1257,7 +1257,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
   }
 
   int& forced = this->forcedAttack;
-  if (g_mouse.buttons[0] == 1 && attack != 0 && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && attack != 0 && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
     this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
     this->lastLockOnMonGid = actor->render.accountId;
     this->isAutoMoveClickOn = 0;
@@ -1272,7 +1272,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     }
   }
 
-  if (g_mouse.buttons[1] == 1 && shiftHeld) {
+  if (g_mouse.buttons[1] == MOUSE_BUTTON_PRESSED && shiftHeld) {
     if (this->IsOverWeight(true)) {
       return;
     }
