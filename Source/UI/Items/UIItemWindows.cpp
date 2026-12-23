@@ -169,23 +169,6 @@ struct PACKET_CZ_INVENTORY_TAB {
 #pragma pack(pop)
 
 static_assert(sizeof(PACKET_CZ_INVENTORY_TAB) == 5);
-
-#pragma pack(push, 1)
-struct ItemListChunkHeader {
-  /* 0000 */ std::int16_t type;
-  /* 0002 */ std::uint32_t size;
-
-  ItemListChunkHeader() : type(0), size(0) {
-  }
-
-  ~ItemListChunkHeader() {
-    this->type = 0;
-    this->size = 0;
-  }
-};
-#pragma pack(pop)
-
-static_assert(sizeof(ItemListChunkHeader) == 6);
 }
 
 // INLINED
@@ -860,17 +843,17 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     return 0;
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_MY_SHOP_BEGIN != static_cast<std::uint16_t>(header.type) && REPLAY_CHUNK_MY_BUYING_SHOP_BEGIN != static_cast<std::uint16_t>(header.type)) {
+    if (REPLAY_CHUNK_MY_SHOP_BEGIN != static_cast<std::uint16_t>(header.id) && REPLAY_CHUNK_MY_BUYING_SHOP_BEGIN != static_cast<std::uint16_t>(header.id)) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_MY_SHOP_END:
       case REPLAY_CHUNK_MY_BUYING_SHOP_END:
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -878,12 +861,12 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         scanning = false;
         break;
       case REPLAY_CHUNK_MY_BUYING_SHOP_ZENY:
-        std::memcpy(&this->buyingZeny, bytes + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->buyingZeny, bytes + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_SET_BUYING_SHOP_ZENY, this->buyingZeny, 0, 0, 0);
         break;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -1174,17 +1157,17 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN != header.type) {
+    if (REPLAY_CHUNK_ITEM_PURCHASE_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      if (header.type == REPLAY_CHUNK_ITEM_PURCHASE_END) {
+      if (header.id == REPLAY_CHUNK_ITEM_PURCHASE_END) {
         UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);
         if (window) {
           window->SendMsg(nullptr, UM_SETTITLE, 0, 0, 0, 0);
@@ -1195,7 +1178,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         scanning = false;
       } else {
-        offset += header.size;
+        offset += header.bytes;
       }
     }
     break;
@@ -5541,21 +5524,21 @@ int UIMerchantMirrorItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_MERCHANT_MIRROR_BEGIN != header.type) {
+    if (REPLAY_CHUNK_MERCHANT_MIRROR_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      if (header.type == REPLAY_CHUNK_MERCHANT_MIRROR_END) {
+      if (header.id == REPLAY_CHUNK_MERCHANT_MIRROR_END) {
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         scanning = false;
       } else {
-        offset += header.size;
+        offset += header.bytes;
       }
     }
     break;
@@ -5680,10 +5663,10 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_SELL2_BEGIN != header.type) {
+    if (REPLAY_CHUNK_ITEM_SELL2_BEGIN != header.id) {
       break;
     }
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND2);
@@ -5694,19 +5677,19 @@ int UIItemSellWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_ITEM_SELL2_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_ITEM_SELL2_SHOP_ID:
-        std::memcpy(&this->shopId, bytes + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->shopId, bytes + offset, header.bytes);
+        offset += header.bytes;
         window->SendMsg(nullptr, UM_REFRESHITEM, this->shopId, 0, 0, 0);
         break;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -5922,17 +5905,17 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_MERCHANT_PURCHASE_BEGIN != header.type && REPLAY_CHUNK_MERCHANT_BUYING_STORE_BEGIN != header.type) {
+    if (REPLAY_CHUNK_MERCHANT_PURCHASE_BEGIN != header.id && REPLAY_CHUNK_MERCHANT_BUYING_STORE_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_MERCHANT_BUYING_STORE_END:
         this->SendMsg(nullptr, UM_SETNAID, 0, 0, 0, 0);
         [[fallthrough]];
@@ -5941,7 +5924,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
         scanning = false;
         break;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -6043,27 +6026,27 @@ int UIMerchantItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_MERCHANT_SHOP_BEGIN != header.type && REPLAY_CHUNK_MERCHANT_BUYING_SHOP_BEGIN != header.type) {
+    if (REPLAY_CHUNK_MERCHANT_SHOP_BEGIN != header.id && REPLAY_CHUNK_MERCHANT_BUYING_SHOP_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_MERCHANT_SHOP_BEGIN:
       case REPLAY_CHUNK_MERCHANT_BUYING_SHOP_BEGIN:
         scanning = false;
         break;
       case REPLAY_CHUNK_MERCHANT_BUYING_SHOP_ZENY:
-        std::memcpy(&this->buyingZeny, bytes + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->buyingZeny, bytes + offset, header.bytes);
+        offset += header.bytes;
         break;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -7805,19 +7788,19 @@ int UIItemStoreSubWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 // INLINED
 static __forceinline void ScanItemStoreReplay(UIItemStoreWnd& wnd, std::intptr_t a, std::intptr_t b) {
   const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-  ItemListChunkHeader header;
-  header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+  ReplayTaggedRecordHeader header;
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
   unsigned offset = 6;
-  if (REPLAY_CHUNK_ITEM_STORE_BEGIN == header.type) {
+  if (REPLAY_CHUNK_ITEM_STORE_BEGIN == header.id) {
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      if (header.type == REPLAY_CHUNK_ITEM_STORE_END) {
+      if (header.id == REPLAY_CHUNK_ITEM_STORE_END) {
         wnd.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         scanning = false;
       } else {
-        offset += header.size;
+        offset += header.bytes;
       }
     }
   }
@@ -10055,17 +10038,17 @@ int UIItemSellWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   }
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
-    header = *reinterpret_cast<const ItemListChunkHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
-    if (REPLAY_CHUNK_ITEM_SELL_BEGIN != header.type) {
+    if (REPLAY_CHUNK_ITEM_SELL_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const ItemListChunkHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
-      if (header.type == REPLAY_CHUNK_ITEM_SELL_END) {
+      if (header.id == REPLAY_CHUNK_ITEM_SELL_END) {
         UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMSHOPWND);
         if (window) {
           window->SendMsg(nullptr, UM_SETTITLE, 1, 0, 0, 0);
@@ -10075,7 +10058,7 @@ int UIItemSellWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         scanning = false;
       } else {
-        offset += header.size;
+        offset += header.bytes;
       }
     }
     break;
@@ -10733,17 +10716,17 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
   }
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* data = reinterpret_cast<const unsigned char*>(a);
-    ItemListChunkHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, data, sizeof(header));
     unsigned offset = 6;
-    if (REPLAY_CHUNK_SHOP_MAKE_BEGIN != header.type && REPLAY_CHUNK_BUYING_SHOP_MAKE_BEGIN != header.type) {
+    if (REPLAY_CHUNK_SHOP_MAKE_BEGIN != header.id && REPLAY_CHUNK_BUYING_SHOP_MAKE_BEGIN != header.id) {
       break;
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
       std::memcpy(&header, data + offset, sizeof(header));
       offset += 6;
-      switch (header.type) {
+      switch (header.id) {
       case REPLAY_CHUNK_SHOP_MAKE_END: {
         UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTMIRRORITEMWND);
         if (window) {
@@ -10761,7 +10744,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         break;
       }
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
