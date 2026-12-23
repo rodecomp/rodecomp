@@ -558,10 +558,10 @@ void UIChatHisBox::JoinSplitLinkLines(std::vector<std::string>& lines) {
       position = remaining.find(g_itemLinkTagEnd);
     }
 
-    position = remaining.find(g_itemLinkTagBegin.substr(0, 2));
-    if (position != std::string::npos) {
-      offset += position;
-      remaining = remaining.substr(position);
+    const std::size_t begin = remaining.find(g_itemLinkTagBegin.substr(0, 2));
+    if (begin != std::string::npos) {
+      offset += begin;
+      remaining = remaining.substr(begin);
       if (line + 1 < lines.size()) {
         remaining.append(lines[line + 1]);
         lines[line + 1].swap(remaining);
@@ -583,10 +583,10 @@ void UIChatHisBox::JoinSplitLinkLines(std::vector<std::string>& lines) {
       position = remaining.find(close);
     }
 
-    position = remaining.find(open);
-    if (position != std::string::npos) {
-      offset += position;
-      remaining = remaining.substr(position);
+    const std::size_t begin = remaining.find(open);
+    if (begin != std::string::npos) {
+      offset += begin;
+      remaining = remaining.substr(begin);
       if (line + 1 < lines.size()) {
         remaining.append(lines[line + 1]);
         lines[line + 1].swap(remaining);
