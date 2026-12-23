@@ -470,7 +470,7 @@ void CUIItem::BindItem(CUIItemInfo* item, const CItemData& data) {
 
 // OFFSET: 0x009DC770
 // FUNCTION: fn_14323
-void __stdcall BindQuestInfo(CUIQuestInfo* owner, const CQuestInfo& data) {
+void CUIQuest::BindQuestInfo(CUIQuestInfo* owner, const CQuestInfo& data) {
   switch (data.type) {
   case ADVENTURE_GUIDE_EPISODE:
     owner->SetTitle(data.id);
@@ -1971,7 +1971,7 @@ void CUIQuest::OnCreate(int width, int height) {
   questList->SetSize(627, 355);
   this->questList->Move(0, 0);
   this->questList->SetOnSelect([this](CUIQuestInfo* item, const CQuestInfo& data) { this->OnSelectQuest(item, data); });
-  this->questList->SetBinder([this](CUIQuestInfo* item, const CQuestInfo& data) { BindQuestInfo(item, data); });
+  this->questList->SetBinder([this](CUIQuestInfo* item, const CQuestInfo& data) { this->BindQuestInfo(item, data); });
   {
     this->questList->SetImages(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_2_normal.bmp", 0x793F370985ED674FULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_2_press.bmp", 0x176F138D5DD7F365ULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_2_over.bmp", 0xFBD599E117C547C1ULL), OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\list_2_normal.bmp", 0x0F41EBBDA32D1B17ULL));
   }
