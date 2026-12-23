@@ -20,6 +20,7 @@
 #include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/UITextViewer.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -163,18 +164,18 @@ bool UIEntryQueueRequestWnd::Create() {
   const std::string path = "유저인터페이스\\";
 
   this->m_ok = new UIBitmapButton();
-  this->m_ok->SetBitmap((path + "btn_ok" + ".bmp").c_str(), 0, 0);
-  this->m_ok->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-  this->m_ok->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+  this->m_ok->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_ok->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_ok->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_ok->SetSize(this->m_ok->BitmapWidth(), this->m_ok->BitmapHeight());
   this->m_ok->Move(209, 226);
   this->m_ok->SetId(ENTRYQUEUE_REQUEST_ACCEPT);
   this->AddChild(this->m_ok);
 
   this->m_cancel = new UIBitmapButton();
-  this->m_cancel->SetBitmap((path + "btn_cancel" + ".bmp").c_str(), 0, 0);
-  this->m_cancel->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), 1, 0);
-  this->m_cancel->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), 2, 0);
+  this->m_cancel->SetBitmap((path + "btn_cancel" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_cancel->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_cancel->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_cancel->SetSize(this->m_cancel->BitmapWidth(), this->m_cancel->BitmapHeight());
   this->m_cancel->Move(254, 226);
   this->m_cancel->SetId(ENTRYQUEUE_REQUEST_DECLINE);
@@ -279,18 +280,18 @@ bool UIEntryQueueStandByWnd::Create() {
   const std::string path = "유저인터페이스\\";
 
   this->m_cancel = new UIBitmapButton();
-  this->m_cancel->SetBitmap((path + "cancel_waiting" + ".bmp").c_str(), 0, 0);
-  this->m_cancel->SetBitmap((path + "cancel_waiting_a" + ".bmp").c_str(), 1, 0);
-  this->m_cancel->SetBitmap((path + "cancel_waiting_b" + ".bmp").c_str(), 2, 0);
+  this->m_cancel->SetBitmap((path + "cancel_waiting" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_cancel->SetBitmap((path + "cancel_waiting_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_cancel->SetBitmap((path + "cancel_waiting_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_cancel->SetSize(this->m_cancel->BitmapWidth(), this->m_cancel->BitmapHeight());
   this->m_cancel->Move(159, 96);
   this->m_cancel->SetId(ENTRYQUEUE_STANDBY_CANCEL);
   this->AddChild(this->m_cancel);
 
   this->m_close = new UIBitmapButton();
-  this->m_close->SetBitmap((path + "btn_close" + ".bmp").c_str(), 0, 0);
-  this->m_close->SetBitmap((path + "btn_close_a" + ".bmp").c_str(), 1, 0);
-  this->m_close->SetBitmap((path + "btn_close_b" + ".bmp").c_str(), 2, 0);
+  this->m_close->SetBitmap((path + "btn_close" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_close->SetBitmap((path + "btn_close_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_close->SetBitmap((path + "btn_close_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_close->SetSize(this->m_close->BitmapWidth(), this->m_close->BitmapHeight());
   this->m_close->Move(234, 96);
   this->m_close->SetId(ENTRYQUEUE_STANDBY_CLOSE);
@@ -499,9 +500,9 @@ void UIEntryQueueWnd::OnCreate(int width, int height) {
   int id = 0;
   for (int x = 8; x < 287; x += 93) {
     this->m_applyButtons[id] = new UIBitmapButton();
-    this->m_applyButtons[id]->SetBitmap((path + names[id][0] + ".bmp").c_str(), 0, 0);
-    this->m_applyButtons[id]->SetBitmap((path + names[id][1] + ".bmp").c_str(), 1, 0);
-    this->m_applyButtons[id]->SetBitmap((path + names[id][2] + ".bmp").c_str(), 2, 0);
+    this->m_applyButtons[id]->SetBitmap((path + names[id][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_applyButtons[id]->SetBitmap((path + names[id][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_applyButtons[id]->SetBitmap((path + names[id][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_applyButtons[id]->SetSize(this->m_applyButtons[id]->BitmapWidth(), this->m_applyButtons[id]->BitmapHeight());
     this->m_applyButtons[id]->Move(x, height - 24);
     this->m_applyButtons[id]->SetId(id);
@@ -510,9 +511,9 @@ void UIEntryQueueWnd::OnCreate(int width, int height) {
   }
 
   this->m_helpButton = new UIBitmapButton();
-  this->m_helpButton->SetBitmap((path + "btn_help" + ".bmp").c_str(), 0, 0);
-  this->m_helpButton->SetBitmap((path + "btn_help" + "_a.bmp").c_str(), 1, 0);
-  this->m_helpButton->SetBitmap((path + "btn_help" + "_b.bmp").c_str(), 2, 0);
+  this->m_helpButton->SetBitmap((path + "btn_help" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_helpButton->SetBitmap((path + "btn_help" + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_helpButton->SetBitmap((path + "btn_help" + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_helpButton->SetSize(this->m_helpButton->BitmapWidth(), this->m_helpButton->BitmapHeight());
   this->m_helpButton->Move(width - 62, height - 24);
   this->m_helpButton->SetId(ENTRYQUEUE_BUTTON_HELP);
@@ -736,9 +737,9 @@ void UIEntryQueueHelpWnd::OnCreate(int width, int height) {
   const std::string path = "유저인터페이스\\";
 
   this->m_close = new UIBitmapButton();
-  this->m_close->SetBitmap((path + "btn_close" + ".bmp").c_str(), 0, 0);
-  this->m_close->SetBitmap((path + "btn_close_a" + ".bmp").c_str(), 1, 0);
-  this->m_close->SetBitmap((path + "btn_close_b" + ".bmp").c_str(), 2, 0);
+  this->m_close->SetBitmap((path + "btn_close" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_close->SetBitmap((path + "btn_close_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_close->SetBitmap((path + "btn_close_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_close->SetSize(this->m_close->BitmapWidth(), this->m_close->BitmapHeight());
   this->m_close->Move(234, 256);
   this->m_close->SetId(0);
