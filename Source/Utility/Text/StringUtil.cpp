@@ -22,7 +22,7 @@ bool CGPak::Extract(const myGPack::PakEntry* entry, void* buffer) {
   }
   if (static_cast<signed char>(entry->flags) < 0) {
     return this->m_auxiliary.Extract(
-      entry->name.m_name, mapped, entry->alignedSize, std::span<const std::uint8_t>(this->m_scratch), buffer, entry->originalSize, false
+      entry->name.m_name, std::span<const std::uint8_t>(mapped, entry->alignedSize), this->m_scratch, buffer, entry->originalSize, false
     );
   }
 

@@ -155,7 +155,7 @@ struct PakAuxiliary {
 
   bool Apply(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary);
   bool Extract(
-    std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
+    std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
     bool verify
   );
   bool DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t* data, std::uint32_t size, PakAuxiliaryHeader* header);

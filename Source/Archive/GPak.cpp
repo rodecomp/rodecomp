@@ -1696,12 +1696,12 @@ void PakAuxiliary::Initialize() {
 // FUNCTION: fn_05111
 // VIRTUALIZED: emulated 0x02781AA4
 bool PakAuxiliary::Extract(
-  std::string_view name, const std::uint8_t* data, std::uint32_t size, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
+  std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
   bool verify
 ) {
   PakAuxiliaryHeader header;
   if (!this->DecodeHeader(
-        std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), const_cast<std::uint8_t*>(data), size, &header
+        std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), const_cast<std::uint8_t*>(data.data()), data.size(), &header
       )) {
     return false;
   }
@@ -1740,7 +1740,7 @@ bool PakAuxiliary::Extract(
     return false;
   }
 
-  const std::span<const std::uint8_t> body = std::span<const std::uint8_t>(data, size).subspan(sizeof(PakAuxiliaryHeader), header.paddedSize);
+  const std::span<const std::uint8_t> body = data.subspan(sizeof(PakAuxiliaryHeader), header.paddedSize);
   const std::span<std::uint8_t> work = std::span<std::uint8_t>(const_cast<std::uint8_t*>(scratch.data()), scratch.size()).subspan(0, header.compressedSize);
   if (body.size() <= RevealConstant<0x80, 0x212EAE39, 0xB1716DE6>()) {
     memcpy_s(work.data(), work.size(), body.data(), body.size());
