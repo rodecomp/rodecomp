@@ -988,3 +988,31 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   _Inserted = std::_Tree_temp_node<_Alnode>(_Getal(), _Scary->_Myhead, std::forward<std::pair<const std::basic_string<char,std::char_traits<char>,std::allocator<char> >,EZ2STREffectRecord>>(_Val))._Release();
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
+
+#include <jsoncons/detail/heap_string.hpp>
+#include <memory>
+#include <vector>
+
+template <>
+// OFFSET: 0x004F0DC0
+// FUNCTION: fn_52506
+jsoncons::detail::string_wrapper<char, std::allocator<char>>::~string_wrapper() noexcept {
+  if (ptr_ != nullptr) {
+    destroy(ptr_);
+  }
+}
+
+template <>
+// OFFSET: 0x004F0E30
+// FUNCTION: fn_52517
+jsoncons::detail::tagged_string_wrapper<unsigned char, std::allocator<char>>::~tagged_string_wrapper() noexcept {
+  if (ptr_ != nullptr) {
+    destroy(ptr_);
+  }
+}
+
+template <>
+// OFFSET: 0x004F1350
+// FUNCTION: fn_52507
+constexpr std::vector<bool, std::allocator<bool>>::~vector() noexcept {
+}

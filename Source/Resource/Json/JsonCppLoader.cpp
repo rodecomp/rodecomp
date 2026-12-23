@@ -8,7 +8,23 @@
 #include <cstdlib>
 #include <cstring>
 #include <fstream>
+#include <locale>
 #include <regex>
+
+struct FacetGuardHolder {
+  /* 0000 */ int unknown_0000;
+  /* 0004 */ std::locale::facet* facet;
+
+  void Release() noexcept;
+};
+
+// OFFSET: 0x004F18A0
+// FUNCTION: fn_52508
+void FacetGuardHolder::Release() noexcept {
+  if (this->facet != nullptr) {
+    delete this->facet->_Decref();
+  }
+}
 
 namespace {
   // INLINED
