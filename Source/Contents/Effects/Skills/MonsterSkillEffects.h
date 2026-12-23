@@ -429,6 +429,7 @@ public:
   void SetParticleTexture(std::string name) override;
   void Close() override;
   void Init();
+  void UpdateRingVertices(CParticle* particle);
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 

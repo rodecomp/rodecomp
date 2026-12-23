@@ -3234,6 +3234,60 @@ void CRandomOptEffect::Init() {
   }
 }
 
+// OFFSET: 0x00721040
+// FUNCTION: fn_52404
+void CRandomOptEffect::UpdateRingVertices(CParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const int segment = particle->columnIndex;
+  const float height = g_sinTable[segment * 9] * particle->speedParameter;
+  const float baseAngle = particle->angle;
+  const int angle =
+      static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * segment + baseAngle) % 360;
+  const int ringTilt = particle->phaseParameter;
+  const float cosine = g_cosTable[angle];
+  const float sine = g_sinTable[angle];
+  const float spreadX = height * g_cosTable[ringTilt] * cosine;
+  const float lift = height * g_sinTable[ringTilt];
+  const float spreadZ = height * g_cosTable[ringTilt] * sine;
+
+  EffectPoint points[2];
+  const float scale = particle->scale;
+  points[0].x = scale * cosine;
+  points[0].y = 0.0f;
+  points[0].z = scale * sine;
+  points[1].x = points[0].x;
+  points[1].x += spreadX;
+  points[1].y = 0.0f - lift;
+  points[1].z = spreadZ + points[0].z;
+  auto& vertices = particle->vertices;
+  vertices[1].x = points[1].x;
+  vertices[1].y = points[1].y;
+  vertices[1].z = points[1].z;
+  vertices[3].x = points[0].x;
+  vertices[3].y = points[0].y;
+  vertices[3].z = points[0].z;
+  EffectOffset& lastInner = this->offsets[0];
+  EffectOffset& lastOuter = this->offsets[1];
+  if (segment != 0) {
+    vertices[0].x = lastOuter.x;
+    vertices[0].y = lastOuter.y;
+    vertices[0].z = lastOuter.z;
+    vertices[2].x = lastInner.x;
+    vertices[2].y = lastInner.y;
+    vertices[2].z = lastInner.z;
+  }
+
+  lastInner.x = points[0].x;
+  lastInner.y = points[0].y;
+  lastInner.z = points[0].z;
+  lastOuter.x = points[1].x;
+  lastOuter.y = points[1].y;
+  lastOuter.z = points[1].z;
+}
+
 // OFFSET: 0x00721220
 // FUNCTION: fn_07370
 void CRandomOptEffect::Open() {
