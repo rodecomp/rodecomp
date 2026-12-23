@@ -1723,8 +1723,5 @@ bool AdventureGuideEntry::IsAvailable(int itemId) const {
 
   int code = 0;
   g_session.m_hotkeyScript->Call("GetEquipJob", "d>d", itemId, &code);
-  if (!CJobCodeForItem::s_instance) {
-    CJobCodeForItem::s_instance = new (std::nothrow) CJobCodeForItem;
-  }
-  return CJobCodeForItem::s_instance->IsJobAllowed(static_cast<JobId>(g_session.m_job), code);
+  return CJobCodeForItem::GetInstance()->IsJobAllowed(static_cast<JobId>(g_session.m_job), code);
 }
