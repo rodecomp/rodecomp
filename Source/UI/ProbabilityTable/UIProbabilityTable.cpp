@@ -452,6 +452,19 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Selec
   }
 }
 
+// OFFSET: 0x00A4E430
+// FUNCTION: fn_52273
+template <>
+bool CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::SelectIndex(int index) {
+  this->scrollBar->SetPosition(this->rowHeight * index);
+  auto it = std::find_if(this->items.begin(), this->items.end(), [index](ProbabilityTable::CUIItem* item) { return index == item->index; });
+  if (it != this->items.end()) {
+    this->SelectItem(*it);
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x00A4D6A0
 // FUNCTION: fn_16191
 CUIProbabilityTable::CUIProbabilityTable()
