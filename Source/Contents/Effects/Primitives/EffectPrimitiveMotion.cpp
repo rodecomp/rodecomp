@@ -8223,19 +8223,19 @@ bool CEffectPrim::PrimSMA2() {
 // OFFSET: 0x00BAE7D0
 // FUNCTION: fn_19769
 bool CEffectPrim::OnProcess() {
-  CRagEffect* const mp = this->state.master;
-  if (mp == nullptr) {
+  EffectPrimitiveState& state = this->state;
+  if (state.master == nullptr) {
     return false;
   }
 
-  switch (this->state.count) {
+  switch (state.count) {
     case PP_2DTEXTURE:
-      if (this->state.slots[0].life < 98 && g_updateTick == 0) {
+      if (state.slots[0].life < 98 && g_updateTick == 0) {
         return true;
       }
       break;
     case PP_3DCROSSTEXTURE:
-      if (this->state.slots[0].life != 99 && g_updateTick == 0) {
+      if (state.slots[0].life != 99 && g_updateTick == 0) {
         return true;
       }
       break;
@@ -8269,8 +8269,7 @@ bool CEffectPrim::OnProcess() {
     case PP_TWIN_SPIN:
     case PP_GLOW_DISC:
     case PP_WAVE_HEIGHTS_SLOW: {
-      CRagEffect* const master = this->state.master;
-      this->placement.position = master->placement.position;
+      FollowMaster(*this);
       if (g_updateTick == 0) {
         return true;
       }
@@ -8283,7 +8282,7 @@ bool CEffectPrim::OnProcess() {
       break;
   }
 
-  switch (this->state.count) {
+  switch (state.count) {
     case PP_2DTEXTURE:
     case PP_2DQUAD:
       if (!this->Move2DPrimitive()) {
@@ -8901,7 +8900,7 @@ bool CEffectPrim::OnProcess() {
       break;
     default: {
       char text[128];
-      std::sprintf(text, "Illegal Effect PrimitiveId %d", this->state.count);
+      std::sprintf(text, "Illegal Effect PrimitiveId %d", state.count);
       ShowErrorDialog(text, 0);
     } break;
     case PP_3DSHINELIGHT:
