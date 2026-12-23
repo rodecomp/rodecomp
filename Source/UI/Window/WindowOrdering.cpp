@@ -21,6 +21,15 @@
 
 #include <algorithm>
 
+template <>
+// OFFSET: 0x00A88C10
+// FUNCTION: fn_52808
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<SessionRecord0734, void*>>>::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
+}
+
 // OFFSET: 0x00A8C580
 // FUNCTION: fn_49107
 void UIWindowMgr::RetireMiniPartyWindows() {
