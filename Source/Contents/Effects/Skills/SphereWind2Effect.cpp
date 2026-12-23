@@ -122,14 +122,7 @@ static __forceinline void BuildSegmentPoints(const CParticle* particle, EffectPo
 }
 
 // INLINED
-static __forceinline void StoreSegment(EffectPoint (&lastPoints)[2], CParticle* particle, int texPart, const EffectPoint (&points)[4]) {
-  particle->vertices[1].x = points[2].x;
-  particle->vertices[1].y = points[2].y;
-  particle->vertices[1].z = points[2].z;
-  particle->vertices[3].x = points[3].x;
-  particle->vertices[3].y = points[3].y;
-  particle->vertices[3].z = points[3].z;
-
+static __forceinline void LinkSegment(EffectPoint (&lastPoints)[2], CParticle* particle, int texPart, const EffectPoint (&points)[4]) {
   if (texPart != 0) {
     particle->vertices[0].x = lastPoints[1].x;
     particle->vertices[0].y = lastPoints[1].y;
@@ -145,6 +138,17 @@ static __forceinline void StoreSegment(EffectPoint (&lastPoints)[2], CParticle* 
   lastPoints[1].x = points[2].x;
   lastPoints[1].y = points[2].y;
   lastPoints[1].z = points[2].z;
+}
+
+// INLINED
+static __forceinline void StoreSegment(EffectPoint (&lastPoints)[2], CParticle* particle, int texPart, const EffectPoint (&points)[4]) {
+  particle->vertices[1].x = points[2].x;
+  particle->vertices[1].y = points[2].y;
+  particle->vertices[1].z = points[2].z;
+  particle->vertices[3].x = points[3].x;
+  particle->vertices[3].y = points[3].y;
+  particle->vertices[3].z = points[3].z;
+  LinkSegment(lastPoints, particle, texPart, points);
 }
 
 // OFFSET: 0x00B77140
@@ -227,12 +231,15 @@ void CSphereWind2Effect::OnProcess() {
       } else if (particle->elapsedFrames > 70) {
         alpha -= 2;
       }
-      particle->alpha = alpha >= 0 ? alpha : 0;
+      if (alpha < 0) {
+        alpha = 0;
+      }
+      particle->alpha = alpha;
 
-      particle->phaseParameter += particle->phaseParameter + 1 < 360 ? 1 : -359;
-      const int texPart = particle->columnIndex;
+      const int delta = particle->phaseParameter + 1 < 360 ? 1 : -359;
+      particle->phaseParameter += delta;
       particle->scale *= 1.01f;
-      const float& scale = particle->scale;
+      const int texPart = particle->columnIndex;
 
       if (particle->animationParameters[0] + particle->angle >= 360.0f) {
         particle->angle = particle->animationParameters[0] + particle->angle - 360.0f;
@@ -244,24 +251,34 @@ void CSphereWind2Effect::OnProcess() {
       const int step = static_cast<int>(particle->angleParameter / 20.0f);
       const int pitch = static_cast<int>(step * texPart + particle->angle) % 360;
 
+      const float& scale = particle->scale;
       EffectPoint points[4];
       const float cosAngle = g_cosTable[angle];
-      points[0].x = scale * cosAngle * g_cosTable[pitch];
+      const float cosPitch = g_cosTable[pitch];
       const float sinAngle = g_sinTable[angle];
-      points[0].y = scale * sinAngle * g_cosTable[pitch];
-      points[0].z = g_sinTable[pitch] * scale;
-
+      points[0].x = scale * cosAngle * cosPitch;
+      points[0].y = scale * sinAngle * cosPitch;
+      points[0].z = scale * g_sinTable[pitch];
       const float radius = particle->speedParameter;
       points[1].x = -sinAngle * radius;
       points[1].y = radius * cosAngle;
       points[1].z = 0.0f;
+
+      const float offsetY = particle->animationParameter;
       points[2].x = points[0].x - points[1].x + 0.0f;
-      points[2].y = points[0].y - points[1].y + particle->animationParameter;
+      particle->vertices[1].x = points[2].x;
+      points[2].y = points[0].y - points[1].y + offsetY;
+      particle->vertices[1].y = points[2].y;
       points[2].z = points[0].z - points[1].z + 0.0f;
-      points[3].x = points[0].x + points[1].x + 0.0f;
-      points[3].y = points[0].y + points[1].y + particle->animationParameter;
-      points[3].z = points[0].z + points[1].z + 0.0f;
-      StoreSegment(this->lastPoints, particle, texPart, points);
+      particle->vertices[1].z = points[2].z;
+      points[3].x = points[1].x + points[0].x + 0.0f;
+      particle->vertices[3].x = points[3].x;
+      points[3].y = points[1].y + points[0].y + offsetY;
+      particle->vertices[3].y = points[3].y;
+      points[3].z = points[1].z + points[0].z + 0.0f;
+      particle->vertices[3].z = points[3].z;
+
+      LinkSegment(this->lastPoints, particle, texPart, points);
     }
 
     ++particle->elapsedFrames;
