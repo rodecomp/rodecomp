@@ -102,6 +102,29 @@ template void CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemDat
 template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::ClearItems();
 template void CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::ClearItems();
 template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::ClearItems();
+
+// OFFSET: 0x009C2860
+// FUNCTION: fn_52415
+// OFFSET: 0x009C2810
+// FUNCTION: fn_52414
+// OFFSET: 0x009C2770
+// FUNCTION: fn_52412
+// OFFSET: 0x009C27C0
+// FUNCTION: fn_52413
+template <class T, class D> std::optional<D*> CUIListBoxEx<T, D>::SelectedData() {
+  const int index = static_cast<int>(this->selected);
+  if (index >= 0 && index < this->data.size()) {
+    auto node = this->data.begin();
+    std::advance(node, index);
+    return &*node;
+  }
+  return std::nullopt;
+}
+
+template std::optional<AdventureGuide::CItemData*> CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::SelectedData();
+template std::optional<AdventureGuide::CMonsterData*> CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::SelectedData();
+template std::optional<AdventureGuide::CQuestInfo*> CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::SelectedData();
+template std::optional<Guide_Intro::Contents*> CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::SelectedData();
 template int CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::AddData(const AdventureGuide::CQuestInfo& value, bool refresh);
 template int CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::AddData(const Guide_Intro::Contents& value, bool refresh);
 
