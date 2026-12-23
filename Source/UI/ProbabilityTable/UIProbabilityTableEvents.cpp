@@ -24,6 +24,15 @@
 #include <utility>
 #include <windows.h>
 
+// OFFSET: 0x00A4DF90
+// FUNCTION: fn_52428
+template <>
+void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::ClearData() {
+  this->data.clear();
+  this->selected = static_cast<unsigned int>(-1);
+  this->UpdateScrollBar();
+}
+
 // OFFSET: 0x00A4E3B0
 // FUNCTION: fn_16206
 template <>
