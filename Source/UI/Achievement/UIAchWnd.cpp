@@ -165,7 +165,7 @@ void UIAchTab::DrawGroup(int group) {
         break;
       }
 
-      if (index >= this->scrollPos) {
+      if (index - this->scrollPos >= 0) {
         y = (group + 1) * this->groupHeight + this->subHeight * row;
         ++row;
         name = this->groups[group].subs[it->first];
