@@ -45,18 +45,11 @@ void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int wi
     primitive->quad[3].y = static_cast<float>(bottom);
     primitive->quad[3].u = (static_cast<float>(texture->Width()) + g_textureOffsetX) / static_cast<float>(texture->TextureWidth());
     primitive->quad[3].v = (static_cast<float>(texture->Height()) + g_textureOffsetX) / static_cast<float>(texture->TextureHeight());
-    primitive->quad[0].z = 0.000001f;
-    primitive->quad[0].rhw = 0.999999f;
-    primitive->quad[0].diffuse = color;
-    primitive->quad[1].z = 0.000001f;
-    primitive->quad[1].rhw = 0.999999f;
-    primitive->quad[1].diffuse = color;
-    primitive->quad[2].z = 0.000001f;
-    primitive->quad[2].rhw = 0.999999f;
-    primitive->quad[2].diffuse = color;
-    primitive->quad[3].z = 0.000001f;
-    primitive->quad[3].rhw = 0.999999f;
-    primitive->quad[3].diffuse = color;
+    for (int corner = 0; corner < 4; ++corner) {
+      primitive->quad[corner].z = 0.000001f;
+      primitive->quad[corner].rhw = 0.999999f;
+      primitive->quad[corner].diffuse = color;
+    }
     this->m_primitives.push_back(primitive);
   } else if (texture) {
     RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
@@ -100,18 +93,11 @@ void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int wi
     quad[3].u = (drawWidth > imageWidth ? static_cast<float>(imageWidth) + g_textureOffsetX : static_cast<float>(drawWidth) + g_textureOffsetX) / textureWidth;
     quad[3].v =
       (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
-    quad[0].z = 0.000001f;
-    quad[0].rhw = 0.999999f;
-    quad[0].diffuse = color;
-    quad[1].z = 0.000001f;
-    quad[1].rhw = 0.999999f;
-    quad[1].diffuse = color;
-    quad[2].z = 0.000001f;
-    quad[2].rhw = 0.999999f;
-    quad[2].diffuse = color;
-    quad[3].z = 0.000001f;
-    quad[3].rhw = 0.999999f;
-    quad[3].diffuse = color;
+    for (int corner = 0; corner < 4; ++corner) {
+      quad[corner].z = 0.000001f;
+      quad[corner].rhw = 0.999999f;
+      quad[corner].diffuse = color;
+    }
     this->m_primitives.push_back(primitive);
   }
 }
