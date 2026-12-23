@@ -2234,12 +2234,9 @@ void CLoginMode::SubD911C0(const PasswordModePacket* packet) {
 void CLoginMode::Initialize(const char* name) {
   g_soundMgr->StopStreams();
   auto& charParamsRef = this->charParams;
-  charParamsRef[0] = 5;
-  charParamsRef[1] = 5;
-  charParamsRef[2] = 5;
-  charParamsRef[3] = 5;
-  charParamsRef[4] = 5;
-  charParamsRef[5] = 5;
+  for (int i = 0; i < 6; ++i) {
+    charParamsRef[i] = 5;
+  }
   this->characterParameter7 = 0;
   this->characterParameter8 = 1;
   this->makingCharNameFirstByte = false;
