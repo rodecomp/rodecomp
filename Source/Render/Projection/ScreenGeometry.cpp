@@ -26,7 +26,7 @@ static void SetScreenQuadVertex(RenderVertex& vertex, float x, float y, std::uin
 
 // OFFSET: 0x0054DB40
 // FUNCTION: fn_01944
-static __declspec(noinline) void DrawLineQuad(ScreenPoint p0, ScreenPoint p1, ScreenPoint p2, ScreenPoint p3, CTexture* texture, std::uint32_t color) {
+static void DrawLineQuad(ScreenPoint p0, ScreenPoint p1, ScreenPoint p2, ScreenPoint p3, CTexture* texture, std::uint32_t color) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
   SetScreenQuadVertex(vertices[0], p0.x, p0.y, color, 0.0f, 0.0f);
@@ -168,7 +168,7 @@ void DrawGroundGrid(vector3d center, int width, int height, std::uint32_t color)
 
 // OFFSET: 0x00915F60
 // FUNCTION: fn_12581
-__declspec(noinline) void DrawScreenQuad(ScreenPoint p0, ScreenPoint p1, ScreenPoint p2, ScreenPoint p3, CTexture* texture, std::uint32_t color) {
+void DrawScreenQuad(ScreenPoint p0, ScreenPoint p1, ScreenPoint p2, ScreenPoint p3, CTexture* texture, std::uint32_t color) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
   SetScreenQuadVertex(vertices[0], p0.x, p0.y, color, 0.0f, 0.0f);
