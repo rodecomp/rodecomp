@@ -1902,7 +1902,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
       }
       g_session.m_currentHotkey = key;
 
-      if ((key == 0x0D || key == 0x20) && this->ProcessEnterKey()) {
+      if ((key == VK_RETURN || key == VK_SPACE) && this->ProcessEnterKey()) {
         return true;
       }
       if (this->ProcessShortcutKey(action)) {
@@ -2567,7 +2567,7 @@ void UIWindowMgr::DrawLoginOverlay() {
     this->gradeImageY = 10;
   }
 
-  if (g_mouse.buttons[0] == 1) {
+  if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
     if (!this->inputWindow) {
       this->loginDragRegion = 0;
       if (g_mouse.x > this->gradeImageX && g_mouse.x < this->gradeImageWidth + this->gradeImageX &&
@@ -2603,7 +2603,7 @@ void UIWindowMgr::DrawLoginOverlay() {
     }
   }
 
-  if (g_mouse.buttons[0] == 2 && !this->inputWindow) {
+  if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD && !this->inputWindow) {
     if (this->loginDragRegion == 1) {
       this->loginGridX += static_cast<short>(g_mouse.deltaX);
       this->loginGridY += static_cast<short>(g_mouse.deltaY);
@@ -4486,38 +4486,43 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     return false;
   }
 
-  if (g_replayAnimationScaling != 0 && hotkey != 0x8B && hotkey != 0x8C && hotkey != 0x8D) {
+  if (g_replayAnimationScaling != 0 && hotkey != HK_REPLAY_STARTSTOP + 100 && hotkey != HK_REPLAY_SPEEDP + 100 && hotkey != HK_REPLAY_SPEEDN + 100) {
     const ReplayOptions& options = Replay::Instance().header.options;
-    if (hotkey != 0x71 && hotkey != 0x6C && hotkey != 0x78 && hotkey != 0x67 && hotkey != 0x73) {
-      if (hotkey == 0x64) {
+    if (
+      hotkey != HK_MINIMAP_ONOFF + 100 && hotkey != HK_MAPWND_ONOFF + 100 && hotkey != HK_GAGE_ONOFF + 100 && hotkey != HK_QUESTWND_ONOFF + 100 &&
+      hotkey != HK_EXEWND_ONOFF + 100
+    ) {
+      if (hotkey == HK_BASICINFOWND_MINI + 100) {
         if (options.Get(ReplayRecordOption::BasicInfo) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x65 || hotkey == 0x7A || hotkey == 0x7B || hotkey == 0x7C) {
+      } else if (
+        hotkey == HK_EQUIPWND_ONOFF + 100 || hotkey == HK_MEMORIALWND_ONOFF + 100 || hotkey == HK_PETWND_ONOFF + 100 || hotkey == HK_HOMUNWND_ONOFF + 100
+      ) {
         if (options.Get(ReplayRecordOption::Equip) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x6D || hotkey == 0x6B) {
+      } else if (hotkey == HK_ITEMWND_ONOFF + 100 || hotkey == HK_CARTWND_ONOFF + 100) {
         if (options.Get(ReplayRecordOption::Item) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x66) {
+      } else if (hotkey == HK_SKILLWND_ONOFF + 100) {
         if (options.Get(ReplayRecordOption::Skill) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x68 || hotkey == 0x69) {
+      } else if (hotkey == HK_FRIENDWND_ONOFF + 100 || hotkey == HK_PARTYWND_ONOFF + 100) {
         if (options.Get(ReplayRecordOption::Party) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x75) {
+      } else if (hotkey == HK_SKILLBAR_ONOFF + 100) {
         if (options.Get(ReplayRecordOption::Shortcut) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x76 || hotkey == 0x77) {
+      } else if (hotkey == HK_CHATWND_ONOFF + 100 || hotkey == HK_CHATWND_ZOOM + 100) {
         if (options.Get(ReplayRecordOption::Chatting) == 0) {
           goto fail;
         }
-      } else if (hotkey == 0x93) {
+      } else if (hotkey == HK_STATUSWND_ONOFF + 100) {
         if (options.Get(ReplayRecordOption::Status) == 0) {
           goto fail;
         }
@@ -5188,9 +5193,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (g_session.m_passwordWndMode == PASSWORDWND_MODE_PASSED) {
       this->newSelectCharWnd->EnableButtonById(418);
     } else {
-      this->newSelectCharWnd->DisableButtonById(418);
-      this->newSelectCharWnd->DisableButtonById(416);
-      this->newSelectCharWnd->DisableButtonById(417);
+      this->newSelectCharWnd->DisableButtonById(SELECTCHAR_BUTTON_CHECK_SECOND_PASSWORD);
+      this->newSelectCharWnd->DisableButtonById(SELECTCHAR_BUTTON_CHANGE_SECOND_PASSWORD);
+      this->newSelectCharWnd->DisableButtonById(SELECTCHAR_BUTTON_EDIT_SECOND_PASSWORD);
     }
     break;
   }
@@ -5220,7 +5225,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window->Show(WINDOW_VISIBLE);
     this->itemWndInfo.visible = 1;
     if (UIWindow* basicInfo = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 0, 0);
+      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, ID_ITEMS, 0, 0);
     }
     break;
   case WID_QUESTDISPLAY:
@@ -5313,7 +5318,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     this->statusWndInfo.visible = 1;
     this->CloseWindow(WID_NOTIFYLEVELUPWND);
     if (UIWindow* basicInfo = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC0, 0, 0);
+      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, ID_STATUS, 0, 0);
     }
     break;
   case WID_SKILLLISTWND:
@@ -5330,7 +5335,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     this->skillListWndVisible = 1;
     this->CloseWindow(WID_NOTIFYJOBLEVELUPWND);
     if (UIWindow* basicInfo = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC4, 0, 0);
+      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, ID_SKILL, 0, 0);
     }
     break;
   case WID_ITEMSTOREWND:
@@ -7364,7 +7369,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->AddRendered(window);
     }
     if (UIWindow* basicInfo = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0x1D9, 0, 0);
+      basicInfo->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_ACHIEVEMENT, 0, 0);
     }
     break;
   case WID_ACHTRACINGWND:
