@@ -1,3 +1,4 @@
+#include "Client/Replay/Replay.h"
 #include "Client/Mode/CMode.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
@@ -787,21 +788,6 @@ UIChatRoomWnd::UIChatRoomWnd()
     : UIFrameWnd(0), memberRoles(), menuCommands(), saved(nullptr) {
 }
 
-#pragma pack(push, 1)
-struct ChatRoomRecordHeader {
-  // INLINED
-  ChatRoomRecordHeader() : tag(0), size(0) {}
-  // INLINED
-  ~ChatRoomRecordHeader() {
-    this->tag = 0;
-    this->size = 0;
-  }
-
-  /* 0000 */ std::int16_t tag;
-  /* 0002 */ std::uint32_t size;
-};
-#pragma pack(pop)
-
 // OFFSET: 0x008BB9E0
 // FUNCTION: fn_11800
 int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -1173,10 +1159,10 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   case UM_REPLAY_FRAMED_DATA: {
     const unsigned char* data = reinterpret_cast<const unsigned char*>(a);
     const unsigned size = static_cast<unsigned>(b);
-    ChatRoomRecordHeader header;
+    ReplayTaggedRecordHeader header;
     std::memcpy(&header, data, sizeof(header));
     unsigned offset = sizeof(header);
-    if (REPLAY_CHUNK_CHAT_ROOM_BEGIN != header.tag) {
+    if (REPLAY_CHUNK_CHAT_ROOM_BEGIN != header.id) {
       break;
     }
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -1186,56 +1172,56 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     while (scanning && size > offset) {
       std::memcpy(&header, data + offset, sizeof(header));
       offset += sizeof(header);
-      switch (header.tag) {
+      switch (header.id) {
       case REPLAY_CHUNK_CHAT_ROOM_END:
         scanning = false;
         break;
       case REPLAY_CHUNK_CHAT_ROOM_SAVED:
-        std::memcpy(this->saved, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(this->saved, data + offset, header.bytes);
+        offset += header.bytes;
         break;
       case REPLAY_CHUNK_CHAT_ROOM_TITLE: {
         char value[260];
         std::memset(value, 0, sizeof(value));
-        std::memcpy(value, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(value, data + offset, header.bytes);
+        offset += header.bytes;
         settings->title = this->info.title = value;
         break;
       }
       case REPLAY_CHUNK_CHAT_ROOM_PASSWORD: {
         char value[260];
         std::memset(value, 0, sizeof(value));
-        std::memcpy(value, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(value, data + offset, header.bytes);
+        offset += header.bytes;
         settings->password = this->info.password = value;
         break;
       }
       case REPLAY_CHUNK_CHAT_ROOM_TYPE:
-      std::memcpy(&this->info.type, data + offset, header.size);
-        offset += header.size;
+      std::memcpy(&this->info.type, data + offset, header.bytes);
+        offset += header.bytes;
       settings->type = this->info.type;
         break;
       case REPLAY_CHUNK_CHAT_ROOM_MEMBER_COUNT:
-        std::memcpy(&this->info.memberCount, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->info.memberCount, data + offset, header.bytes);
+        offset += header.bytes;
         settings->memberCount = this->info.memberCount;
         break;
       case REPLAY_CHUNK_CHAT_ROOM_MEMBER_LIMIT:
-        std::memcpy(&this->info.memberLimit, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->info.memberLimit, data + offset, header.bytes);
+        offset += header.bytes;
         settings->memberLimit = this->info.memberLimit;
         break;
       case REPLAY_CHUNK_CHAT_ROOM_ID:
-        std::memcpy(&this->info.id, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->info.id, data + offset, header.bytes);
+        offset += header.bytes;
         settings->id = this->info.id;
         this->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(settings), 0, 0, 0);
         break;
       case REPLAY_CHUNK_CHAT_ROOM_OWNER: {
         char value[260];
         std::memset(value, 0, sizeof(value));
-        std::memcpy(value, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(value, data + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_CLEARMEMBER, 0, 0, 0, 0);
         this->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(value), CHAT_ROOM_ROLE_OWNER, 0, 0);
         break;
@@ -1243,13 +1229,13 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       case REPLAY_CHUNK_CHAT_ROOM_MEMBER: {
         char value[260];
         std::memset(value, 0, sizeof(value));
-        std::memcpy(value, data + offset, header.size);
-        offset += header.size;
+        std::memcpy(value, data + offset, header.bytes);
+        offset += header.bytes;
         this->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(value), CHAT_ROOM_ROLE_MEMBER, 0, 0);
         break;
       }
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
