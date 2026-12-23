@@ -158,14 +158,14 @@ void UIAchTab::DrawGroup(int group) {
     this->DrawTextAt(11, textY, name.c_str(), 0, 0, this->fontHeight, this->selectedGroupColor, 1, 0);
 
     int index = 0;
-    std::map<int, std::string>& subs = this->groups[group].subs;
     int row = 0;
+    std::map<int, std::string>& subs = this->groups[group].subs;
     for (auto it = subs.begin(); it != subs.end(); ++it, ++index) {
       if (row >= this->visibleSubs) {
         break;
       }
 
-      if (index - this->scrollPos >= 0) {
+      if (index >= this->scrollPos) {
         y = (group + 1) * this->groupHeight + this->subHeight * row;
         ++row;
         name = this->groups[group].subs[it->first];
@@ -177,18 +177,21 @@ void UIAchTab::DrawGroup(int group) {
           this->DrawBitmap(12, y + 7, AchievementBitmap("유저인터페이스\\achievement_re\\tab_subarrow.bmp"), true);
           this->DrawTextAt(26, rowTextY, name.c_str(), 0, 0, this->fontHeight, this->selectedSubColor, 0, 0);
         } else {
-          const char* bitmap = it->first == this->hoverSub ? "유저인터페이스\\achievement_re\\tab_sub_over.bmp" : "유저인터페이스\\achievement_re\\tab_sub_out.bmp";
-          CBitmapRes* background = AchievementBitmap(bitmap);
-          this->DrawBitmap(0, y, background, false);
+          if (it->first == this->hoverSub) {
+            this->DrawBitmap(0, y, AchievementBitmap("유저인터페이스\\achievement_re\\tab_sub_over.bmp"), false);
+          } else {
+            this->DrawBitmap(0, y, AchievementBitmap("유저인터페이스\\achievement_re\\tab_sub_out.bmp"), false);
+          }
           this->DrawTextAt(26, rowTextY, name.c_str(), 0, 0, this->fontHeight, this->subColor, 0, 0);
         }
       }
     }
   } else {
-    const bool hovered = group == this->hoverGroup;
-    const char* bitmap = hovered ? "유저인터페이스\\achievement_re\\tab_over.bmp" : "유저인터페이스\\achievement_re\\tab_out.bmp";
-    CBitmapRes* background = AchievementBitmap(bitmap);
-    this->DrawBitmap(0, y, background, false);
+    if (group == this->hoverGroup) {
+      this->DrawBitmap(0, y, AchievementBitmap("유저인터페이스\\achievement_re\\tab_over.bmp"), false);
+    } else {
+      this->DrawBitmap(0, y, AchievementBitmap("유저인터페이스\\achievement_re\\tab_out.bmp"), false);
+    }
     this->DrawTextAt(11, textY, name.c_str(), 0, 0, this->fontHeight, this->groupColor, 1, 0);
   }
 }
