@@ -6,6 +6,7 @@
 #include "Security/SecondPwdRandom.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -60,10 +61,10 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
 
     for (int i = 0; i < 5; ++i) {
       this->actionButtons[i] = new UIBitmapButton();
-      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][0] + ".bmp").c_str(), 0, 0);
-      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][1] + ".bmp").c_str(), 1, 0);
-      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][2] + ".bmp").c_str(), 2, 0);
-      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][3] + ".bmp").c_str(), 3, 0);
+      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+      this->actionButtons[i]->SetBitmap((prefix + commandNames[i][3] + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
       this->actionButtons[i]->SetSize(this->actionButtons[i]->BitmapWidth(), this->actionButtons[i]->BitmapHeight());
       this->actionButtons[i]->Move(commandPositions[i][0], commandPositions[i][1]);
       this->actionButtons[i]->SetId(commandIds[i]);
@@ -86,9 +87,9 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
     for (int i = 0; i < 10; ++i) {
       const int digit = this->m_digits[i];
       this->keypadButtons[i] = new UIBitmapButton();
-      this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][0] + ".bmp").c_str(), 0, 0);
-      this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][1] + ".bmp").c_str(), 1, 0);
-      this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][2] + ".bmp").c_str(), 2, 0);
+      this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      this->keypadButtons[i]->SetBitmap((prefix + keyNames[digit][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->keypadButtons[i]->SetSize(this->keypadButtons[i]->BitmapWidth(), this->keypadButtons[i]->BitmapHeight());
       this->keypadButtons[i]->Move(keyPositions[i][0], keyPositions[i][1]);
       this->keypadButtons[i]->SetId(keyIds[digit]);
@@ -96,9 +97,9 @@ void UISecondPasswordInputWnd::CreateKeypad(unsigned int seed) {
     }
 
     this->keypadButtons[10] = new UIBitmapButton();
-    this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][0] + ".bmp").c_str(), 0, 0);
-    this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][1] + ".bmp").c_str(), 1, 0);
-    this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][2] + ".bmp").c_str(), 2, 0);
+    this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->keypadButtons[10]->SetBitmap((prefix + keyNames[10][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->keypadButtons[10]->SetSize(this->keypadButtons[10]->BitmapWidth(), this->keypadButtons[10]->BitmapHeight());
     this->keypadButtons[10]->Move(keyPositions[10][0], keyPositions[10][1]);
     this->keypadButtons[10]->SetId(keyIds[10]);
