@@ -8605,9 +8605,9 @@ void UIItemShopWnd::Paint() {
     }
 
     char text[352];
-    const int aid = g_session.m_cashPoints;
+    const int cashPoints = g_session.m_cashPoints;
     const char* player = g_session.DecodePlayerName();
-    int length = sprintf(text, LookupMessage(message), this->ClipTextToWidth(player, 100, 0, 12, 0), aid);
+    int length = sprintf(text, LookupMessage(message), this->ClipTextToWidth(player, 100, 0, 12, 0), cashPoints);
     this->DrawTextAt(12, this->geometry.height - 21, text, length, 0, 12, 0, 0, 0);
 
     length = sprintf(text, LookupMessage(MSI_POINT_SHOP2), this->ClipTextToWidth(g_session.DecodePlayerName(), 100, 0, 12, 0), g_session.m_kafraPoints);
