@@ -40,6 +40,78 @@ __declspec(noinline) bool CRC32::Update(const BYTE* data, int length, DWORD* che
   return true;
 }
 
+// OFFSET: 0x00403240
+// FUNCTION: fn_52433
+bool CRC32::CalculateFileBuffered(const char* filename, DWORD* checksum) {
+  BYTE buffer[65536];
+  DWORD bytesRead;
+
+  *checksum = 0xFFFFFFFF;
+  if (filename == NULL || *filename == 0) {
+    m_error = InvalidArgument;
+    return false;
+  }
+
+  HANDLE file = CreateFileA(filename, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+  if (file == INVALID_HANDLE_VALUE) {
+    m_error = FileOpenFailed;
+    return false;
+  }
+
+  BOOL readResult = ReadFile(file, buffer, 0xFFFF, &bytesRead, NULL);
+  while (readResult && bytesRead != 0) {
+    const BYTE* data = buffer;
+    const BYTE* end = buffer + bytesRead;
+    for (; data < end; ++data) {
+      *checksum = (*checksum >> 8) ^ m_table[*data ^ static_cast<BYTE>(*checksum)];
+    }
+    readResult = ReadFile(file, buffer, 0xFFFF, &bytesRead, NULL);
+  }
+
+  if (!readResult) {
+    m_error = FileReadFailed;
+  }
+  CloseHandle(file);
+  *checksum = ~*checksum;
+  return true;
+}
+
+// OFFSET: 0x00403370
+// FUNCTION: fn_52434
+bool CRC32::CalculateFileBuffered(const WCHAR* filename, DWORD* checksum) {
+  BYTE buffer[65536];
+  DWORD bytesRead;
+
+  *checksum = 0xFFFFFFFF;
+  if (filename == NULL || *filename == 0) {
+    m_error = InvalidArgument;
+    return false;
+  }
+
+  HANDLE file = CreateFileW(filename, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+  if (file == INVALID_HANDLE_VALUE) {
+    m_error = FileOpenFailed;
+    return false;
+  }
+
+  BOOL readResult = ReadFile(file, buffer, 0xFFFF, &bytesRead, NULL);
+  while (readResult && bytesRead != 0) {
+    const BYTE* data = buffer;
+    const BYTE* end = buffer + bytesRead;
+    for (; data < end; ++data) {
+      *checksum = (*checksum >> 8) ^ m_table[*data ^ static_cast<BYTE>(*checksum)];
+    }
+    readResult = ReadFile(file, buffer, 0xFFFF, &bytesRead, NULL);
+  }
+
+  if (!readResult) {
+    m_error = FileReadFailed;
+  }
+  CloseHandle(file);
+  *checksum = ~*checksum;
+  return true;
+}
+
 // OFFSET: 0x004034A0
 // FUNCTION: fn_00145
 bool CRC32::UpdateFile(const WCHAR* filename, LONG offset, DWORD length, DWORD* checksum) {
@@ -169,5 +241,14 @@ bool CRC32::CalculateFile(const WCHAR* filename, DWORD* checksum) {
     }
     CloseHandle(file);
   }
+  return true;
+}
+
+// OFFSET: 0x00403930
+// FUNCTION: fn_52435
+bool CRC32::CalculateFile(const WCHAR* filename, LONG offset, DWORD length, DWORD* checksum) {
+  *checksum = 0xFFFFFFFF;
+  this->UpdateFile(filename, offset, length, checksum);
+  *checksum = ~*checksum;
   return true;
 }

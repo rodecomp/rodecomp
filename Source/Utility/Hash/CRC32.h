@@ -22,6 +22,9 @@ public:
   DWORD CalculateLowercase(const WCHAR* text);
   bool Calculate(const BYTE* data, int length, DWORD* checksum);
   bool CalculateFile(const WCHAR* filename, DWORD* checksum);
+  bool CalculateFile(const WCHAR* filename, LONG offset, DWORD length, DWORD* checksum);
+  bool CalculateFileBuffered(const char* filename, DWORD* checksum);
+  bool CalculateFileBuffered(const WCHAR* filename, DWORD* checksum);
 };
 
 typedef char m_tableLayoutCheck[(offsetof(CRC32, m_table) == 0x0000) ? 1 : -1];
