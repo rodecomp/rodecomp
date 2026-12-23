@@ -128,3 +128,4 @@ template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(co
 template NEO_PACKAGEITEM::CNeoPackageItemMgr* Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::GetInstance();
 template NEO_PACKAGEITEM::CPaidPackageItemMgr* Singleton<NEO_PACKAGEITEM::CPaidPackageItemMgr>::GetInstance();
 extern template CSelectPackageItemMgr* Singleton<CSelectPackageItemMgr>::GetInstance();
+extern template CEnchantMgr* Singleton<CEnchantMgr>::GetInstance();

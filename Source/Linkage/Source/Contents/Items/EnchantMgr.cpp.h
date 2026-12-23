@@ -331,6 +331,7 @@ constexpr void std::vector<int,std::allocator<int> >::_Clear_and_reserve_geometr
 #include <cstdint>
 #include <new>
 
+template CEnchantMgr* Singleton<CEnchantMgr>::GetInstance();
 template __forceinline void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 
 
