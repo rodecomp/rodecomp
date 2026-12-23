@@ -45,3 +45,12 @@ template <>
 inline void std::list<int,std::allocator<int> >::push_back(const value_type& _Val) {
   _Emplace(_Mypair._Myval2._Myhead, _Val);
 }
+
+template <>
+// OFFSET: 0x006D4870
+// FUNCTION: fn_52514
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<int, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
