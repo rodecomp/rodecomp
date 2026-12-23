@@ -180,8 +180,8 @@ int CNaviData::FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allo
 int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side) {
   this->entries.clear();
 
-  for (CNaviInfo* destination : this->destinations) {
-    destination->SetVisited(false);
+  for (std::vector<CNaviInfo*>::iterator destination = this->destinations.begin(), last = this->destinations.end(); destination != last; ++destination) {
+    (*destination)->SetVisited(false);
   }
   this->startLinks[0].link->GetInfo()->SetVisited(true);
 
@@ -194,7 +194,8 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
   }
 
   for (std::vector<NaviLink>::iterator it = this->startLinks.begin(); it != this->startLinks.end(); ++it) {
-    if (IsLinkBlocked(it->link, allowGates, allowWarps, side)) {
+    CNavi_Link* link = it->link;
+    if (IsLinkBlocked(link, allowGates, allowWarps, side)) {
       continue;
     }
     it->link->GetLinkedInfo()->SetVisited(true);
@@ -253,8 +254,8 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
     }
   }
 
-  this->entries.clear();
   this->range = 50000;
+  this->entries.clear();
   this->ResetLinkDepths();
   return result;
 }
