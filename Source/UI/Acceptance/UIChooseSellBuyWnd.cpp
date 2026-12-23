@@ -7498,44 +7498,47 @@ ITEM_INFO UIExchangeWnd::ItemAt(int x, int y) {
     return ITEM_INFO(0);
   }
 
-  int row = (y - 17) / this->m_rowHeight;
-  std::list<ITEM_INFO>::iterator it;
+  const int rowHeight = this->m_rowHeight;
+  const int row = (y - 17) / rowHeight;
   if (x < 280) {
-    it = this->m_myItems.begin();
+    auto it = this->m_myItems.begin();
+    const auto atEnd = [&] { return it == this->m_myItems.end(); };
     if (row == 0) {
-      if (it == this->m_myItems.end()) {
+      if (atEnd()) {
         return ITEM_INFO(0);
       }
       return *it;
     }
     for (int index = 0; index < row; ++index) {
-      if (it == this->m_myItems.end()) {
+      if (atEnd()) {
         return ITEM_INFO(0);
       }
       ++it;
     }
-    if (it == this->m_myItems.end()) {
+    if (atEnd()) {
       return ITEM_INFO(0);
     }
+    return *it;
   } else {
-    it = this->m_otherItems.begin();
+    auto it = this->m_otherItems.begin();
+    const auto atEnd = [&] { return it == this->m_otherItems.end(); };
     if (row == 0) {
-      if (this->m_otherItems.end() == it) {
+      if (atEnd()) {
         return ITEM_INFO(0);
       }
       return *it;
     }
     for (int index = 0; index < row; ++index) {
-      if (it == this->m_otherItems.end()) {
+      if (atEnd()) {
         return ITEM_INFO(0);
       }
       ++it;
     }
-    if (it == this->m_otherItems.end()) {
+    if (atEnd()) {
       return ITEM_INFO(0);
     }
+    return *it;
   }
-  return *it;
 }
 
 // OFFSET: 0x008F4300
