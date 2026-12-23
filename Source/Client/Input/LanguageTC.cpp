@@ -52,7 +52,7 @@ void CLanguageBase::ProcessKey(unsigned char) {
 // OFFSET: 0x00ACF340
 // FUNCTION: fn_17796
 void CLanguageTC::ProcessKey(unsigned char key) {
-  if (key != 8) {
+  if (key != VK_BACK) {
     for (auto entry = this->keys.begin(); entry != this->keys.end(); ++entry) {
       if (this->mappings[*entry].category == this->mappings[key].category) {
         this->keys.erase(entry);
