@@ -13,6 +13,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
 #include "Contents/Skills/AutomaticSkills.h"
+#include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Script/LuaScript.h"
 #include "UI/Buttons/UIBitmapButton.h"
@@ -671,6 +672,14 @@ int UIHotKeyWnd::CheckHotkeyConflict() {
   }
 
   return HOTKEY_ASSIGN_ACCEPT;
+}
+
+// OFFSET: 0x00916DA0
+// FUNCTION: fn_52453
+void UIHotKeyWnd::EndRollingCutterOption(int skillId1, int skillId2) {
+  if (skillId1 == GC_ROLLINGCUTTER || skillId2 == GC_ROLLINGCUTTER) {
+    g_session.EndSkillOption();
+  }
 }
 
 // OFFSET: 0x00935270

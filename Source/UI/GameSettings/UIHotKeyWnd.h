@@ -50,6 +50,7 @@ public:
   bool AssignSelectedHotkey(int mode);
   int ValidateSpecialHotkeyMode(int mode);
   int CheckHotkeyConflict();
+  void EndRollingCutterOption(int skillId1, int skillId2);
 
   /* 00B4 */ int m_selectedRow;
   /* 00B8 */ int m_rowsPerPage;
