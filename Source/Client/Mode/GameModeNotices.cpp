@@ -6312,10 +6312,9 @@ void CGameMode::ReceiveQuestHuntUpdate(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const QuestHuntUpdatePacket*>(data);
   const int count = (packet->length - offsetof(QuestHuntUpdatePacket, entries)) / sizeof(QuestHuntUpdateEntry);
   std::vector<std::string> notices;
-  CRenewQuestMgr* manager;
   for (int i = 0; i < count; ++i) {
     const QuestHuntUpdateEntry& entry = packet->entries[i];
-    manager = g_renewQuestMgr;
+    CRenewQuestMgr* manager = g_renewQuestMgr;
     const RenewQuestOngoingInfo& quest = manager->GetOngoingQuest(entry.questId);
     if (quest.m_title.empty()) {
       continue;
@@ -6334,7 +6333,7 @@ void CGameMode::ReceiveQuestHuntUpdate(const unsigned char* data) {
       if (info.m_huntMobId[index] == QUEST_HUNT_CONDITIONAL_MONSTER) {
         const int maxLevel = info.m_huntMaxLevel[index];
         const int minLevel = info.m_huntMinLevel[index];
-        manager = g_renewQuestMgr;
+        CRenewQuestMgr* manager = g_renewQuestMgr;
         name = static_cast<const std::string&>(manager->GetMonsterConditionText(info.m_huntConditionFlags[index], minLevel, maxLevel));
       } else {
         name.assign(info.m_huntName[index]);
@@ -6361,10 +6360,9 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const QuestHuntUpdatePacket2*>(data);
   const int count = (packet->length - offsetof(QuestHuntUpdatePacket2, entries)) / sizeof(QuestHuntUpdateEntry2);
   std::vector<std::string> notices;
-  CRenewQuestMgr* manager;
   for (int i = 0; i < count; ++i) {
     const QuestHuntUpdateEntry2& entry = packet->entries[i];
-    manager = g_renewQuestMgr;
+    CRenewQuestMgr* manager = g_renewQuestMgr;
     const RenewQuestOngoingInfo& quest = manager->GetOngoingQuest(entry.questId);
     if (quest.m_title.empty()) {
       continue;
@@ -6383,7 +6381,7 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
       if (info.m_huntMobId[index] == QUEST_HUNT_CONDITIONAL_MONSTER) {
         const int maxLevel = info.m_huntMaxLevel[index];
         const int minLevel = info.m_huntMinLevel[index];
-        manager = g_renewQuestMgr;
+        CRenewQuestMgr* manager = g_renewQuestMgr;
         name = static_cast<const std::string&>(manager->GetMonsterConditionText(info.m_huntConditionFlags[index], minLevel, maxLevel));
       } else {
         name.assign(info.m_huntName[index]);
