@@ -2489,6 +2489,14 @@ int UIMenuWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
   }
 }
 
+// OFFSET: 0x008CEEA0
+// FUNCTION: fn_52469
+void UIStatusWnd::SetState(std::uint32_t state) {
+  this->geometry.state = state;
+  this->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
+  this->Invalidate();
+}
+
 // OFFSET: 0x008CEED0
 // FUNCTION: fn_12073
 void UITipboxWnd::ShowTip(int id) {
@@ -2665,6 +2673,12 @@ void UIEquipWnd::NotifyEquipmentChanged() {
   if (this->swapWindow) {
     this->swapWindow->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
+}
+
+// OFFSET: 0x008DA410
+// FUNCTION: fn_52470
+bool UITipboxWnd::IsSearchResultsVisible() const {
+  return this->searchResults->geometry.visible == 1;
 }
 
 // OFFSET: 0x008DA420
@@ -11034,7 +11048,7 @@ void UITipboxWnd::Paint() {
 
   this->DrawBitmap(0, 17, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\tipbox\\TipboxBG.bmp"))), false);
 
-  if (this->searchResults->geometry.visible == 1) {
+  if (this->IsSearchResultsVisible()) {
     const char* path = g_itemTagOwner->HasSearchResults() == true ? "유저인터페이스\\tipbox\\img_loading.bmp"
                                                                : "유저인터페이스\\tipbox\\img_NoSearchResults.bmp";
     auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));

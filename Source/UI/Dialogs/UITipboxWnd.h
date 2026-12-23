@@ -41,6 +41,7 @@ public:
   void SaveStartupPreference() const;
   void AdvanceDots();
   void ShowTip(int id);
+  bool IsSearchResultsVisible() const;
   __declspec(noinline) void TrimAt(std::string& text, const char* marker);
   void ProcessAnimations();
   void UpdateAnimations();
