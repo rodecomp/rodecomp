@@ -79,7 +79,7 @@ public:
   void AddActorByAID(int aid);
   void AddActorRow(int aid, std::string name);
   std::string EllipsizeText(int maxWidth, const char* text, int font, int height, unsigned char bold);
-  void SendMacroUserInfoPacket(std::uint16_t first, std::uint16_t second, std::uint8_t third);
+  void SendMacroUserInfoPacket(std::uint16_t x, std::uint16_t y, std::uint8_t radius);
 
   /* 00B4 */ std::vector<std::pair<UIBitmapButton*, UITextButton*>> m_rows;
   /* 00C0 */ UIScrollBar* m_scrollBar;
@@ -92,8 +92,8 @@ public:
   /* 00DC */ UIRadioBtn* m_tabs[4];
   /* 00EC */ int m_mode;
   /* 00F0 */ UIEditCtrl* m_edit;
-  /* 00F4 */ int reportCount;
-  /* 00F8 */ int maxReportCount;
+  /* 00F4 */ int radius;
+  /* 00F8 */ int maxRadius;
   /* 00FC */ MacroReporterState* m_state;
   /* 0100 */ std::vector<MacroReporterEntry> m_entries;
   /* 010C */ bool activeOnly;

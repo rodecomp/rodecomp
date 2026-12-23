@@ -9175,23 +9175,21 @@ static __forceinline const TerrainHeightCell* GroundCellAt(C3dAttr* terrain, int
 // OFFSET: 0x00CE0210
 // FUNCTION: fn_21329
 int CGameMode::ProcessGroundClick(int result) {
-  int column;
-  int row;
   UIMacroReporterWnd* reporter = static_cast<UIMacroReporterWnd*>(g_windowMgr.LookupWindow(WID_MACROREPORTERWND));
   if (reporter) {
     if (reporter->activeOnly == true && reporter->m_mode == MACRO_REPORT_MODE_CELL) {
-      row = -1;
-      column = -1;
-      this->PickScreenTerrain(row, column);
-      const int radius = reporter->reportCount;
+      int column = -1;
+      int row = -1;
+      this->PickScreenTerrain(column, row);
+      const int radius = reporter->radius;
       for (int dx = -radius; dx <= radius; ++dx) {
         for (int dy = -radius; dy <= radius; ++dy) {
-          this->scene->ground->DrawGrid(this->camera->frame.view.values, row + dx, column + dy, 0x660000FF);
+          this->scene->ground->DrawGrid(this->camera->frame.view.values, column + dx, row + dy, 0x660000FF);
         }
       }
 
       if (g_mouse.buttons[1] == 1) {
-        reporter->SendMacroUserInfoPacket(static_cast<std::uint16_t>(row), static_cast<std::uint16_t>(column), static_cast<std::uint8_t>(radius));
+        reporter->SendMacroUserInfoPacket(static_cast<std::uint16_t>(column), static_cast<std::uint16_t>(row), static_cast<std::uint8_t>(radius));
         return -1;
       }
     }
@@ -9206,8 +9204,8 @@ int CGameMode::ProcessGroundClick(int result) {
   if (shop) {
     if (shop->suspended == 1) {
       shopSuspended = true;
-      column = -1;
-      row = -1;
+      int column = -1;
+      int row = -1;
       this->PickScreenTerrain(column, row);
       const int pickedRow = row;
       this->scene->ground->DrawGrid(this->camera->frame.view.values, column, pickedRow, 0x66FF0000);
@@ -9227,8 +9225,8 @@ int CGameMode::ProcessGroundClick(int result) {
 
   const std::intptr_t mode = this->skillUseType;
   if (mode != SUT_TO_CHARACTER && mode != SUT_TO_ITEM && mode != SUT_TO_ALL) {
-    column = -1;
-    row = -1;
+    int column = -1;
+    int row = -1;
     if (this->PickScreenTerrain(column, row)) {
       const std::uint32_t& homunAid = g_session.m_homunAid;
       const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
