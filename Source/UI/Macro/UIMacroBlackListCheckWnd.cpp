@@ -85,15 +85,14 @@ void UIMacroBlackListCheckWnd::OnCreate(int width, int height) {
 
   for (int i = 0; i < 10; ++i) {
     const int digit = this->digits[i];
-    UIBitmapButton*& button = this->digitButtons[i];
-    button = new UIBitmapButton();
-    button->SetBitmap((directory + names[digit][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((directory + names[digit][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((directory + names[digit][2] + ".bmp").c_str(), 2, 0);
-    button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-    button->Move(positions[i][0], positions[i][1]);
-    button->SetId(ids[digit]);
-    this->AddChild(button);
+    this->digitButtons[i] = new UIBitmapButton();
+    this->digitButtons[i]->SetBitmap((directory + names[digit][0] + ".bmp").c_str(), 0, 0);
+    this->digitButtons[i]->SetBitmap((directory + names[digit][1] + ".bmp").c_str(), 1, 0);
+    this->digitButtons[i]->SetBitmap((directory + names[digit][2] + ".bmp").c_str(), 2, 0);
+    this->digitButtons[i]->SetSize(this->digitButtons[i]->BitmapWidth(), this->digitButtons[i]->BitmapHeight());
+    this->digitButtons[i]->Move(positions[i][0], positions[i][1]);
+    this->digitButtons[i]->SetId(ids[digit]);
+    this->AddChild(this->digitButtons[i]);
   }
 
   this->resetButton = new UIBitmapButton();
