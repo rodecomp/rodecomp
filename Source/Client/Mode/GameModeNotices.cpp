@@ -772,7 +772,7 @@ void CGameMode::NotifyPrivateAirplaneResult(int result) {
 
   switch (result) {
   case PRIVATEAIRSHIP_OK:
-    if (!g_windowMgr.modalWindows.empty() && g_windowMgr.modalWindows.back()) {
+    if (g_windowMgr.HasModalWindow()) {
       g_windowMgr.modalResponse = ID_NO;
     }
     break;

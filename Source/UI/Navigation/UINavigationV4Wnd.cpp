@@ -1930,8 +1930,8 @@ int UIPrivateAirplaneWnd::SendMsg(
   case UM_COMMAND:
     switch (argument1) {
     case ID_CLOSE:
-      if (!g_windowMgr.modalWindows.empty()) {
-        g_windowMgr.modalResponse = g_windowMgr.modalWindows.back() ? ID_NO : g_windowMgr.modalResponse;
+      if (g_windowMgr.HasModalWindow()) {
+        g_windowMgr.modalResponse = ID_NO;
       }
       break;
     case AIRPLANE_BUTTON_DESTINATION: {

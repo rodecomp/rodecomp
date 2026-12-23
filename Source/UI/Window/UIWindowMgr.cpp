@@ -1079,7 +1079,7 @@ bool ContainsValue(const std::deque<UIWindow*>& values, UIWindow* const& value);
 // OFFSET: 0x00AA6B80
 // FUNCTION: fn_17234
 void UIWindowMgr::ClearMapWindows() {
-  if (!this->modalWindows.empty() && this->modalWindows.back()) {
+  if (this->HasModalWindow()) {
     this->activeWindowId = ID_CANCEL;
   }
 
@@ -2270,13 +2270,6 @@ __declspec(noinline) bool UIWindowMgr::IsHoverOnWindow01C8Button() {
   return false;
 }
 
-// OFFSET: 0x007D5250
-// FUNCTION: fn_09589
-__declspec(noinline) bool UIWindowMgr::HasModalWindow() {
-  UIWindow* top = this->modalWindows.empty() ? nullptr : this->modalWindows.back();
-  return top != nullptr;
-}
-
 // OFFSET: 0x00A8BC00
 // FUNCTION: fn_17128
 int UIWindowMgr::TranslateHotkey(int key, int keyData) {
@@ -3018,7 +3011,7 @@ bool UIWindowMgr::CloseWindow(int id) {
 
   bool closed = false;
   g_modeMgr.GetGameMode();
-  if (!this->modalWindows.empty() && this->modalWindows.back()) {
+  if (this->HasModalWindow()) {
     return false;
   }
 
@@ -7998,7 +7991,7 @@ void UIWindowMgr::SendCancel() {
     return;
   }
 
-  if (!this->modalWindows.empty() && this->modalWindows.back()) {
+  if (this->HasModalWindow()) {
     this->Top()->SendMsg(nullptr, UM_CANCELPUSH, 0, 0, 0, 0);
     return;
   }

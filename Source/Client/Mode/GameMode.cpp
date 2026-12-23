@@ -6625,7 +6625,7 @@ int CGameMode::Run() {
       break;
     }
 
-    if (g_windowMgr.modalWindows.empty() || g_windowMgr.modalWindows.back() == nullptr) {
+    if (!g_windowMgr.HasModalWindow()) {
       if (!g_windowMgr.persistentWindows.empty()) {
         if (g_windowMgr.retainedPersistentWindow) {
           for (UIWindow* window : g_windowMgr.persistentWindows) {

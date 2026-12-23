@@ -808,7 +808,12 @@ public:
   bool ShowWindowById(int id, int visible);
   bool ShowShortcutWindow(int value);
   void BroadcastMessage21();
-  bool HasModalWindow();
+  // OFFSET: 0x007D5250
+  // FUNCTION: fn_09589
+  bool HasModalWindow() {
+    UIWindow* top = this->modalWindows.empty() ? nullptr : this->modalWindows.back();
+    return top != nullptr;
+  }
   void SendCancel();
   void CloseLookedUpWindow(WindowId id);
   bool IsWindowHotkey();

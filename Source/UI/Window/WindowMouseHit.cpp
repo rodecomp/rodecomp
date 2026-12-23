@@ -193,7 +193,7 @@ int UIWindowMgr::ProcessMouse() {
   const int x = g_mouse.x;
   const int y = g_mouse.y;
 
-  if (this->modalWindows.empty() || !this->modalWindows.back()) {
+  if (!this->HasModalWindow()) {
     for (auto entry = this->retired.begin(); entry != this->retired.end(); ++entry) {
       UIWindow* window = *entry;
       if (this->replayMessageBoxWnd == window) {
@@ -292,8 +292,7 @@ int UIWindowMgr::ProcessMouse() {
   } else {
     UIWindow* window = this->HitTestWindows(x, y);
 
-    bool modalActive = !this->modalWindows.empty() && this->modalWindows.back() && window;
-    if (modalActive) {
+    if (this->HasModalWindow() && window) {
       UIWindow* modalWindow = this->modalWindows.back();
       if (modalWindow != window && !window->IsDescendantOf(modalWindow)) {
         window = nullptr;
@@ -436,8 +435,8 @@ int UIWindowMgr::ProcessMouse() {
   this->previousMouseX = x;
   this->previousMouseY = y;
 
-  if (!this->modalWindows.empty()) {
-    handled = this->modalWindows.back() ? 1 : handled;
+  if (this->HasModalWindow()) {
+    handled = 1;
   }
 
   for (auto entry = this->browsers.begin(); entry != this->browsers.end(); ++entry) {

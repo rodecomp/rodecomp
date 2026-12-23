@@ -1974,7 +1974,7 @@ int CLoginMode::Run() {
       break;
     }
 
-    if (g_windowMgr.modalWindows.empty() || g_windowMgr.modalWindows.back() == nullptr) {
+    if (!g_windowMgr.HasModalWindow()) {
       if (this->pendingCursorType != -1) {
         this->cursorType = this->pendingCursorType;
         this->cursorFrame = 0;
