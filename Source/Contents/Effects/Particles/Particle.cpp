@@ -373,14 +373,12 @@ bool CEZ2STRParticle::Process(float x, float y, float z) {
       transform.v2 += key->transform.v2;
       transform.us2 += key->transform.us2;
       transform.vs2 += key->transform.vs2;
-      transform.ax[0] += key->transform.ax[0];
-      transform.ax[1] += key->transform.ax[1];
-      transform.ax[2] += key->transform.ax[2];
-      transform.ax[3] += key->transform.ax[3];
-      transform.ay[0] += key->transform.ay[0];
-      transform.ay[1] += key->transform.ay[1];
-      transform.ay[2] += key->transform.ay[2];
-      transform.ay[3] += key->transform.ay[3];
+      for (int index = 0; index < 4; ++index) {
+        transform.ax[index] += key->transform.ax[index];
+      }
+      for (int index = 0; index < 4; ++index) {
+        transform.ay[index] += key->transform.ay[index];
+      }
       transform.crR += key->transform.crR;
       transform.crG += key->transform.crG;
       transform.crB += key->transform.crB;
@@ -837,10 +835,9 @@ void ParticleUnused421() {
 // FUNCTION: fn_18836
 void CParticle::SetQuad(RenderVertex* vertices, float top, float bottom, float left, float right) {
   const std::uint32_t color = ((this->alpha << 8 | this->red) << 8 | this->green) << 8 | this->blue;
-  vertices[0].diffuse = color;
-  vertices[1].diffuse = color;
-  vertices[2].diffuse = color;
-  vertices[3].diffuse = color;
+  for (int i = 0; i < 4; ++i) {
+    vertices[i].diffuse = color;
+  }
 
   vertices[0].u = left;
   vertices[0].v = top;
