@@ -6153,7 +6153,7 @@ void CGameMode::ApplyStatusChange(
   }
 
   if (aid != g_session.m_aid) {
-    CRenderObject* actor = this->scene->GetGameActorByAID(aid);
+    CGameActor* actor = this->scene->GetGameActorByAID(aid);
     if (actor) {
       actor->SendMsg(nullptr, AM_STATUS_CHANGE, type, on, value1, value2, flag, value3);
     }
@@ -6161,13 +6161,13 @@ void CGameMode::ApplyStatusChange(
     if (type == EFST_SPELLFIST && actor) {
       const int element = value3 & 0xFF;
       if (element == MG_FIREBOLT) {
-        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, ZeroVector3d(), 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, ZeroVector3d(), 0, -1, 0, 0);
       } else if (element == MG_LIGHTNINGBOLT) {
-        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, ZeroVector3d(), 0, -1, 0, 0);
       } else if (element == MG_COLDBOLT) {
-        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, ZeroVector3d(), 0, -1, 0, 0);
+        g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, ZeroVector3d(), 0, -1, 0, 0);
       }
     }
   }
@@ -6181,6 +6181,7 @@ void CGameMode::ApplyStatusChange(
     }
 
     char message[256] = "";
+    const std::uint32_t expiration = now + remaining;
     std::uint32_t color;
     if (on) {
       if (aid == g_session.m_aid) {
@@ -6192,13 +6193,13 @@ void CGameMode::ApplyStatusChange(
         if (type == EFST_POSTDELAY) {
           ShortcutCooldownRecord timer;
           timer.id = 577;
-          timer.end = now + remaining;
+          timer.end = expiration;
           timer.duration = total;
           g_session.m_requestTimers.push_back(timer);
         } else if (type == EFST_HOMUN_SKILL_POSTDELAY) {
           ShortcutCooldownRecord timer;
           timer.id = 9999;
-          timer.end = now + remaining;
+          timer.end = expiration;
           timer.duration = total;
           g_session.m_requestTimers.push_back(timer);
         } else if (type == EFST_GDSKILL_POSTDELAY) {
@@ -6212,7 +6213,7 @@ void CGameMode::ApplyStatusChange(
             }
 
             timer.id = requestId;
-            timer.end = now + remaining;
+            timer.end = expiration;
             timer.duration = total;
             if (it == g_session.m_requestTimers.end()) {
               g_session.m_requestTimers.push_back(timer);
@@ -6227,14 +6228,17 @@ void CGameMode::ApplyStatusChange(
         if (type != EFST_DAILYSENDMAILCNT) {
           ActiveSkillEffect effect;
           effect.id = type;
-          std::uint32_t expiration = now + remaining;
-          if (remaining == 9999) {
-            expiration = 999999;
-          }
           effect.expiration = expiration;
+          if (remaining == 9999) {
+            effect.expiration = 999999;
+          }
           if (type >= EFST_SUMMON1 && type <= EFST_SUMMON5) {
             effect.value1 = value1 & 3;
-          } else if (type == EFST_ROLLINGCUTTER || type == EFST_HEAD_EQUIPMENT_EFFECT || type == EFST_MADOGEAR_TYPE) {
+          } else if (type == EFST_ROLLINGCUTTER) {
+            effect.value1 = value1;
+          } else if (type == EFST_HEAD_EQUIPMENT_EFFECT) {
+            effect.value1 = value1;
+          } else if (type == EFST_MADOGEAR_TYPE) {
             effect.value1 = value1;
           }
 
@@ -6417,9 +6421,9 @@ void CGameMode::ApplyStatusChange(
             g_effectMgr->Retire(player->render.accountId, EF_MINEFFECT_ROLLINGCUTTER_01 + i);
           }
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-            g_effectMgr->Spawn(player->render.accountId, value1 + (EF_MINEFFECT_ROLLINGCUTTER_01 - 1), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(player->render.accountId, value1 + (EF_MINEFFECT_ROLLINGCUTTER_01 - 1), ZeroVector3d(), 0, -1, 0, 0);
           } else {
-            g_effectMgr->Spawn(player->render.accountId, value1 + (EF_NEW_ROLLINGCUTTER_COUNT_01 - 1), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(player->render.accountId, value1 + (EF_NEW_ROLLINGCUTTER_COUNT_01 - 1), ZeroVector3d(), 0, -1, 0, 0);
           }
           std::sprintf(message, "");
         }
@@ -6428,7 +6432,7 @@ void CGameMode::ApplyStatusChange(
         if (aid == g_session.m_aid) {
           CPlayer* player = this->scene->player;
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_HEARTASURA, 0, 0, 0, 0, 0);
-          player->LaunchEffect(EF_HEARTASURA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+          player->LaunchEffect(EF_HEARTASURA, ZeroVector3d(), 0.0f);
           std::sprintf(message, "");
         }
         break;
@@ -6436,7 +6440,7 @@ void CGameMode::ApplyStatusChange(
         if (aid == g_session.m_aid) {
           CPlayer* player = this->scene->player;
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER3, 0, 0, 0, 0, 0);
-          player->LaunchEffect(EF_CIRCLEPOWER3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+          player->LaunchEffect(EF_CIRCLEPOWER3, ZeroVector3d(), 0.0f);
           std::sprintf(message, "");
         }
         break;
@@ -6444,7 +6448,7 @@ void CGameMode::ApplyStatusChange(
         if (aid == g_session.m_aid) {
           CPlayer* player = this->scene->player;
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER4, 0, 0, 0, 0, 0);
-          player->LaunchEffect(EF_CIRCLEPOWER4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+          player->LaunchEffect(EF_CIRCLEPOWER4, ZeroVector3d(), 0.0f);
           std::sprintf(message, "");
         }
         break;
@@ -6452,7 +6456,7 @@ void CGameMode::ApplyStatusChange(
         if (aid == g_session.m_aid) {
           CPlayer* player = this->scene->player;
           player->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CIRCLEPOWER5, 0, 0, 0, 0, 0);
-          player->LaunchEffect(EF_CIRCLEPOWER5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+          player->LaunchEffect(EF_CIRCLEPOWER5, ZeroVector3d(), 0.0f);
           std::sprintf(message, "");
         }
         break;
@@ -6470,7 +6474,7 @@ void CGameMode::ApplyStatusChange(
         break;
       case EFST_WUGDASH:
         if (aid == g_session.m_aid) {
-          this->scene->player->LaunchEffect(EF_BUNSINJYUTSU2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+          this->scene->player->LaunchEffect(EF_BUNSINJYUTSU2, ZeroVector3d(), 0.0f);
           std::sprintf(message, "");
         }
         break;
@@ -6832,7 +6836,7 @@ void CGameMode::ApplyStatusChange(
         break;
       case EFST_MARSHOFABYSS:
         if (aid == g_session.m_aid) {
-          this->scene->player->LaunchEffect(EF_SPR_MASH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+          this->scene->player->LaunchEffect(EF_SPR_MASH, ZeroVector3d(), 0.0f);
         }
         std::printf(message, "");
         break;
@@ -6877,8 +6881,9 @@ void CGameMode::ApplyStatusChange(
         break;
       case EFST_CASH_PLUSEXP:
       {
-        if (static_cast<int>(remaining / kMsPerMinute) > 0) {
-          const std::string text = FormatOwnedString(LookupMessage(MSI_PLUSEXP_VALUE), static_cast<int>(remaining / kMsPerMinute), value1);
+        const int minutes = remaining / kMsPerMinute;
+        if (minutes > 0) {
+          const std::string text = FormatOwnedString(LookupMessage(MSI_PLUSEXP_VALUE), minutes, value1);
           std::strcpy(message, text.c_str());
         } else {
           std::strcpy(message, "");
@@ -6914,8 +6919,9 @@ void CGameMode::ApplyStatusChange(
         break;
       case EFST_CASH_PLUSONLYJOBEXP:
       {
-        if (static_cast<int>(remaining / kMsPerMinute) > 0) {
-          const std::string text = FormatOwnedString(LookupMessage(MSI_JOBPLUSEXP_VALUE), static_cast<int>(remaining / kMsPerMinute), value1);
+        const int minutes = remaining / kMsPerMinute;
+        if (minutes > 0) {
+          const std::string text = FormatOwnedString(LookupMessage(MSI_JOBPLUSEXP_VALUE), minutes, value1);
           std::strcpy(message, text.c_str());
         } else {
           std::strcpy(message, "");
@@ -6990,7 +6996,7 @@ void CGameMode::ApplyStatusChange(
         std::sprintf(message, LookupMessage(MSI_NPC_ALL_STAT_DOWN));
         break;
       case EFST_SOULCURSE:
-        g_effectMgr->Spawn(aid, EF_QSCARABA_VISUAL, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        g_effectMgr->Spawn(aid, EF_QSCARABA_VISUAL, ZeroVector3d(), 0, -1, 0, 0);
         g_soundMgr->PlayWave("effect\\s포이즌버스터.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
         break;
       case EFST_MADOGEAR_TYPE:
@@ -7019,17 +7025,17 @@ void CGameMode::ApplyStatusChange(
       }
       case EFST_SPELLFIST:
       {
-        CRenderObject* actor = this->scene->GetGameActorByAidIncludeMe(aid);
+        CGameActor* actor = this->scene->GetGameActorByAidIncludeMe(aid);
         if (actor) {
           const int element = value3 & 0xFF;
           if (element == MG_FIREBOLT) {
-            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, ZeroVector3d(), 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, ZeroVector3d(), 0, -1, 0, 0);
           } else if (element == MG_LIGHTNINGBOLT) {
-            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, ZeroVector3d(), 0, -1, 0, 0);
           } else if (element == MG_COLDBOLT) {
-            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, ZeroVector3d(), 0, -1, 0, 0);
+            g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, ZeroVector3d(), 0, -1, 0, 0);
           }
         }
         break;
