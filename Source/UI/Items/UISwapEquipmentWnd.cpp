@@ -68,15 +68,15 @@ void UISwapEquipmentWnd::GetLayerOrder(int* order) {
     int type = 0;
     switch (layer) {
     case 4:
-      view = this->bottomAccessory;
+      view = this->midAccessory;
       type = 4;
       break;
     case 5:
-      view = this->midAccessory;
+      view = this->topAccessory;
       type = 3;
       break;
     case 6:
-      view = this->topAccessory;
+      view = this->bottomAccessory;
       type = 2;
       break;
     }
@@ -157,10 +157,10 @@ void UISwapEquipmentWnd::DrawCharacter() {
     g_session.m_job,
     static_cast<short>(g_session.m_bodyCostume),
     static_cast<short>(g_session.m_head),
+    static_cast<short>(this->bottomAccessory),
     static_cast<short>(this->topAccessory),
     static_cast<short>(this->midAccessory),
-    static_cast<short>(this->bottomAccessory),
-    this->weaponView,
+    this->robe,
     0,
     0,
     g_session.m_bodyStyle,
@@ -186,10 +186,10 @@ void UISwapEquipmentWnd::DrawSlotIcon(int x, int y, const char* id, unsigned cha
 // OFFSET: 0x0082FD90
 // FUNCTION: fn_10391
 void UISwapEquipmentWnd::DrawEquipmentSlots() {
-  this->weaponView = 0;
+  this->robe = 0;
+  this->bottomAccessory = 0;
   this->topAccessory = 0;
   this->midAccessory = 0;
-  this->bottomAccessory = 0;
 
   for (int slot = 0; slot < 10; ++slot) {
     bool fromSwap = true;
@@ -346,17 +346,17 @@ int UISwapEquipmentWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 // FUNCTION: fn_10402
 void UISwapEquipmentWnd::SetSlotValue(int index, int value) {
   switch (index) {
+  case SWAPEQUIP_SLOT_HEAD_TOP:
+    this->topAccessory = value;
+    break;
   case SWAPEQUIP_SLOT_HEAD_MID:
     this->midAccessory = value;
     break;
   case SWAPEQUIP_SLOT_HEAD_LOW:
     this->bottomAccessory = value;
     break;
-  case SWAPEQUIP_SLOT_HEAD_TOP:
-    this->topAccessory = value;
-    break;
-  case SWAPEQUIP_SLOT_WEAPON:
-    this->weaponView = value;
+  case SWAPEQUIP_SLOT_GARMENT:
+    this->robe = value;
     break;
   }
 }
@@ -366,7 +366,7 @@ void UISwapEquipmentWnd::SetSlotValue(int index, int value) {
 void UISwapEquipmentWnd::SetSpriteNames(std::string* actNames, std::string* sprNames, bool* robeOnTop) {
   const int job = g_session.m_job;
   const int sex = g_session.GetCurrentSex();
-  const int robe = this->weaponView;
+  const int robe = this->robe;
 
   if (g_session.IsDoramJob(g_session.GetDisplayJob()) != true && robe > 0) {
     int layer = 2;
@@ -382,12 +382,12 @@ void UISwapEquipmentWnd::SetSpriteNames(std::string* actNames, std::string* sprN
   sprNames[1] = static_cast<const std::string&>(g_session.GetBodySprName(job, sex, g_session.m_bodyCostume, 0));
   actNames[3] = static_cast<const std::string&>(g_session.GetHeadActName(job, sex, &g_session.m_head));
   sprNames[3] = static_cast<const std::string&>(g_session.GetHeadSprName(job, sex, &g_session.m_head));
-  actNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->bottomAccessory));
-  sprNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->bottomAccessory));
-  actNames[5] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->midAccessory));
-  sprNames[5] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->midAccessory));
-  actNames[6] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->topAccessory));
-  sprNames[6] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->topAccessory));
+  actNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->midAccessory));
+  sprNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->midAccessory));
+  actNames[5] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->topAccessory));
+  sprNames[5] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->topAccessory));
+  actNames[6] = static_cast<const std::string&>(g_session.GetAccessoryActName(job, sex, g_session.m_head, this->bottomAccessory));
+  sprNames[6] = static_cast<const std::string&>(g_session.GetAccessorySprName(job, sex, g_session.m_head, this->bottomAccessory));
 }
 
 // INLINED

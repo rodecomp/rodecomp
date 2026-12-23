@@ -13,10 +13,10 @@ enum SwapEquipmentButtonId : int {
 };
 
 enum SwapEquipmentSlot : int {
-  SWAPEQUIP_SLOT_HEAD_TOP = 0,
-  SWAPEQUIP_SLOT_WEAPON = 2,
-  SWAPEQUIP_SLOT_HEAD_MID = 8,
-  SWAPEQUIP_SLOT_HEAD_LOW = 9,
+  SWAPEQUIP_SLOT_HEAD_LOW = 0,
+  SWAPEQUIP_SLOT_GARMENT = 2,
+  SWAPEQUIP_SLOT_HEAD_TOP = 8,
+  SWAPEQUIP_SLOT_HEAD_MID = 9,
 };
 
 
@@ -59,10 +59,10 @@ protected:
   /* 00B8 */ UISwapBitmapButton* m_swapButton;
   /* 00BC */ int equipmentPage;
   /* 00C0 */ std::uint32_t previewTick;
-  /* 00C4 */ int topAccessory;
-  /* 00C8 */ int midAccessory;
-  /* 00CC */ int bottomAccessory;
-  /* 00D0 */ int weaponView;
+  /* 00C4 */ int bottomAccessory;
+  /* 00C8 */ int topAccessory;
+  /* 00CC */ int midAccessory;
+  /* 00D0 */ int robe;
   /* 00D4 */ int hoverSlot;
   /* 00D8 */ int hoverSecondarySlot;
   /* 00DC */ int hoverTertiarySlot;
