@@ -19,6 +19,7 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/UIBalloonText.h"
@@ -93,9 +94,9 @@ void UIHotKeyWnd::OnCreate(int, int) {
     int x = 0;
     for (int index = 0; index < 4; ++index) {
       UIBitmapButton* button = new UIBitmapButton();
-      button->SetBitmap((path + names[index] + ".bmp").c_str(), 0, 0);
-      button->SetBitmap((path + names[index] + "_a.bmp").c_str(), 1, 0);
-      button->SetBitmap((path + names[index] + "_b.bmp").c_str(), 2, 0);
+      button->SetBitmap((path + names[index] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      button->SetBitmap((path + names[index] + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      button->SetBitmap((path + names[index] + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
 
       const int id = ids[index];
@@ -123,9 +124,9 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->AddChild(this->m_optionCheckBox);
 
   this->m_prevButton = new UIBitmapButton();
-  this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", 0, 0);
-  this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", 1, 0);
-  this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", 2, 0);
+  this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_prevButton->SetBitmap("유저인터페이스\\basic_interface\\arw_left.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_prevButton->SetSize(this->m_prevButton->BitmapWidth(), this->m_prevButton->BitmapHeight());
   this->m_prevButton->Move(this->geometry.width - 80, 25);
   this->m_prevButton->Enable(0);
@@ -134,9 +135,9 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->AddChild(this->m_prevButton);
 
   this->m_nextButton = new UIBitmapButton();
-  this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", 0, 0);
-  this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", 1, 0);
-  this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", 2, 0);
+  this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_nextButton->SetBitmap("유저인터페이스\\basic_interface\\arw_right.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_nextButton->SetSize(this->m_nextButton->BitmapWidth(), this->m_nextButton->BitmapHeight());
   this->m_nextButton->Move(this->geometry.width - 20, 25);
   this->m_nextButton->Enable(0);
@@ -209,7 +210,7 @@ void UIHotKeyWnd::SaveHotkeys() {
     char message[500];
     std::memset(message, 0, sizeof(message));
     StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_SAVE_HOTKEY_TO_SERVER));
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, 1, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, CHAT_MESSAGE_GENERAL, 0, 0);
   }
 }
 
@@ -528,17 +529,20 @@ void UIHotKeyWnd::ReloadHotkeys() {
 // OFFSET: 0x00916820
 // FUNCTION: fn_45678
 int UIHotKeyWnd::ValidateSpecialHotkeyMode(int mode) {
-  if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == 131) {
+  if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == HK_CHATMODE_ONOFF + 100) {
     const int key = g_windowMgr.keyCode;
-    if (key == 0x12 || g_windowMgr.modifierKey == 0x12 || key == 0x11 || g_windowMgr.modifierKey == 0x11 || key == 0x10 || g_windowMgr.modifierKey == 0x10) {
+    if (
+      key == VK_MENU || g_windowMgr.modifierKey == VK_MENU || key == VK_CONTROL || g_windowMgr.modifierKey == VK_CONTROL || key == VK_SHIFT ||
+      g_windowMgr.modifierKey == VK_SHIFT
+    ) {
       return HOTKEY_ASSIGN_INVALID;
     }
 
-    if (key == 0x20 || key == 0x90) {
+    if (key == VK_SPACE || key == VK_NUMLOCK) {
       return g_windowMgr.modifierKey != 0 ? HOTKEY_ASSIGN_CHECK_CONFLICT : HOTKEY_ASSIGN_INCOMPLETE;
     }
 
-    if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT && (key == 0x14 || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key)))) {
+    if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT && (key == VK_CAPITAL || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key)))) {
       return HOTKEY_ASSIGN_INVALID;
     }
   }
@@ -569,18 +573,21 @@ bool UIHotKeyWnd::AssignSelectedHotkey(int mode) {
     return false;
   }
 
-  if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == 131) {
+  if (this->m_tab == HOTKEY_TAB_INTERFACE && g_session.HotkeyIndex(HOTKEY_TAB_INTERFACE, this->m_selectedRow) + 100 == HK_CHATMODE_ONOFF + 100) {
     const int key = g_windowMgr.keyCode;
-    if (key == 0x12 || g_windowMgr.modifierKey == 0x12 || key == 0x11 || g_windowMgr.modifierKey == 0x11 || key == 0x10 || g_windowMgr.modifierKey == 0x10) {
+    if (
+      key == VK_MENU || g_windowMgr.modifierKey == VK_MENU || key == VK_CONTROL || g_windowMgr.modifierKey == VK_CONTROL || key == VK_SHIFT ||
+      g_windowMgr.modifierKey == VK_SHIFT
+    ) {
       mode = HOTKEY_ASSIGN_INVALID;
-    } else if (key == 0x20 || key == 0x90) {
+    } else if (key == VK_SPACE || key == VK_NUMLOCK) {
       if (g_windowMgr.modifierKey == 0) {
         mode = HOTKEY_ASSIGN_INCOMPLETE;
       } else {
         mode = HOTKEY_ASSIGN_CHECK_CONFLICT;
       }
     } else if (mode == HOTKEY_ASSIGN_CHECK_CONFLICT) {
-      if (key == 0x14 || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key))) {
+      if (key == VK_CAPITAL || (g_windowMgr.modifierKey == 0 && !g_windowMgr.IsSharedWindowId(key))) {
         mode = HOTKEY_ASSIGN_INVALID;
       }
     }
