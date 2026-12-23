@@ -172,7 +172,8 @@ public:
 class UICashEmotionListChildWnd_Abstract : public UICashEmotionScrollWnd {
 public:
   __declspec(noinline) UICashEmotionListChildWnd_Abstract(int width, int height, unsigned char cached);
-  // INLINED
+  // OFFSET: 0x007C3800
+  // FUNCTION: fn_52466
   ~UICashEmotionListChildWnd_Abstract() override {
   }
   void OnWheel(int delta) override;
