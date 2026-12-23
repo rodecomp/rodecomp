@@ -1041,7 +1041,7 @@ void CGameMode::ReceiveDevotionList(const unsigned char* packet) {
     }
 
     vector3d position{static_cast<float>(list->aid), static_cast<float>(list->devotees[index]), 0.0f};
-    if (position.y == position.y && position.x == position.x) {
+    if (position.y == static_cast<float>(list->devotees[index]) && position.x == static_cast<float>(list->aid)) {
       if (actor != nullptr) {
         CRagEffect* effect = actor->LaunchEffect(EF_LINELINK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
         if (effect != nullptr) {
