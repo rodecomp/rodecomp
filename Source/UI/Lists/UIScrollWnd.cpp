@@ -127,7 +127,7 @@ bool UIScrollWnd::UpdateUncached(int redraw) {
 
   if (this->parent && this->parent->m_cached == 0 && (redraw == 1 || changed == 1)) {
     this->parent->geometry.surface->BlendFrom(
-      this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *static_cast<CDCBitmap*>(this->geometry.surface)
+      this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *this->geometry.surface
     );
     return true;
   }
@@ -158,7 +158,7 @@ bool UIScrollWnd::UpdateCached(int redraw) {
     std::list<RenderCommand*> primitives(this->m_primitives);
     for (UIWindow* child : this->m_children) {
       if (this->horizontalBar == child || this->scrollBar == child) {
-        static_cast<CDCBitmap*>(child->geometry.surface)->UploadTexture(child->m_texture);
+        child->geometry.surface->UploadTexture(child->m_texture);
         primitives.push_back(this->BuildPrimitive(
           child->geometry.x + this->horizontalScrollPosition, child->geometry.y + this->scrollPosition, 0, 0, child->geometry.width, child->geometry.height,
           child->m_texture, child->Color()
@@ -236,7 +236,7 @@ __declspec(noinline) bool UIScrollWnd::UpdateChild(UIWindow* child, int redraw) 
     height = this->geometry.height - std::abs(child->geometry.y);
   }
 
-  this->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *static_cast<CDCBitmap*>(child->geometry.surface));
+  this->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *child->geometry.surface);
   return true;
 }
 
