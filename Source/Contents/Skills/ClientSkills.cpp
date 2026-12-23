@@ -27,6 +27,7 @@
 #include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/Tokenizer.h"
 #include "Contents/Messenger/ClientMessenger.h"
+#include "Contents/Messenger/EquipmentProperties.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
@@ -1157,10 +1158,7 @@ bool CSession::EquipCostumeItem(const ITEM_INFO& item, const char* name) {
   }
 
   this->RequestBasicInfoRefresh();
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->EquipWearable(&item, *name == '\0');
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, *name == '\0');
   this->InvalidateWindowFrames();
   return true;
 }
