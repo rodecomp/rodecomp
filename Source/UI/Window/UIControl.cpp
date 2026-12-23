@@ -274,14 +274,16 @@ void CUIControl::DrawSkinFrame(int x, int y, int width, int height, unsigned sho
   const std::string prefix = imagePrefix.empty() ? "유저인터페이스\\sysbox_" : imagePrefix;
   const int frameWidth = std::clamp(width, 0, this->geometry.width - x);
   const int frameHeight = std::clamp(height, 0, this->geometry.height - y);
+  int top = y + 14;
   const int bottom = y + frameHeight - 14;
-  for (int top = y + 14; top < bottom; top += 14) {
+  for (; top < bottom; top += 14) {
     this->DrawBitmap(x, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "lm.bmp").c_str()))), true);
     this->DrawBitmap(x + frameWidth - 14, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "rm.bmp").c_str()))), true);
   }
 
+  int left = x + 14;
   const int right = x + frameWidth - 14;
-  for (int left = x + 14; left < right; left += 14) {
+  for (; left < right; left += 14) {
     this->DrawBitmap(left, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "mu.bmp").c_str()))), true);
     this->DrawBitmap(left, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "md.bmp").c_str()))), true);
   }
@@ -291,8 +293,9 @@ void CUIControl::DrawSkinFrame(int x, int y, int width, int height, unsigned sho
   this->DrawBitmap(right, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "ru.bmp").c_str()))), true);
   this->DrawBitmap(right, bottom, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((prefix + "rd.bmp").c_str()))), true);
 
-  const std::uint32_t color = g_skinInfo.PaletteColor({0, 0}, true) & 0xFFFFFF;
-  this->FillRegion(x + 14, y + 14, frameWidth - 28, frameHeight - 28, color | alpha << 24);
+  std::uint32_t color = g_skinInfo.PaletteColor({0, 0}, true) & 0xFFFFFF;
+  color |= alpha << 24;
+  this->FillRegion(x + 14, y + 14, frameWidth - 28, frameHeight - 28, color);
 }
 
 // OFFSET: 0x009EF520
