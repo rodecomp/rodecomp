@@ -203,11 +203,11 @@ static std::string GetMapName(const CGameMode* mode) {
 
 // INLINED
 static int ClampedRandomAtZero(int range) {
-  int value = rand() % range;
-  if (value < 0) {
-    value = 0;
+  range = rand() % range;
+  if (range < 0) {
+    range = 0;
   }
-  return value;
+  return range;
 }
 
 // INLINED
@@ -10838,7 +10838,7 @@ void CRagEffect::SkyCloud(char kind) {
   if (kind == 3) {
     this->lastPrim->state.totalTexture = 3;
     this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
-    const char pick = static_cast<char>(ClampedRandom(3));
+    const char pick = static_cast<char>(ClampedRandomAtZero(3));
 
     if (pick == 0) {
       this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\fog1.tga", 0, false, true, false);
@@ -10859,7 +10859,7 @@ void CRagEffect::SkyCloud(char kind) {
   } else {
     this->lastPrim->state.totalTexture = 3;
     this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
-    const char pick = static_cast<char>(ClampedRandom(3));
+    const char pick = static_cast<char>(ClampedRandomAtZero(3));
 
     if (pick == 0) {
       this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\cloud4.tga", 0, false, true, false);
@@ -10887,75 +10887,75 @@ void CRagEffect::SkyCloud(char kind) {
 
     this->lastPrim->state.slots[index].alphaB = 0;
     this->lastPrim->state.slots[index].flag1[0] = 0;
-    this->lastPrim->state.slots[index].rotStart = static_cast<std::int16_t>(ClampedRandom(200) + 300);
+    this->lastPrim->state.slots[index].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(200) + 300);
 
     if (kind == 0) {
-      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) - 125.0f;
-      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) - 125.0f;
+      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(300) - 150);
     } else if (kind == 2) {
-      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) + 0.0f;
-      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) + 0.0f;
+      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(300) - 150);
     } else if (kind == 3) {
-      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(300) - 150);
       const C3dAttr* terrain = g_modeMgr.GetGameMode()->scene->terrain;
       this->lastPrim->state.slots[index].vecBNow.y = terrain->Height(
                                                              this->lastPrim->state.slots[index].vecBNow.x + this->placement.position.x,
                                                              this->lastPrim->state.slots[index].vecBNow.z + this->placement.position.z
                                                            ) -
-                                                           g_fireflyGroundOffset - static_cast<float>(ClampedRandom(5));
+                                                           g_fireflyGroundOffset - static_cast<float>(ClampedRandomAtZero(5));
     } else if (kind == 5) {
-      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) + g_fireflyGroundOffset;
-      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(300) - 150);
-      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) + g_fireflyGroundOffset;
+      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(300) - 150);
+      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(300) - 150);
     } else if (kind == 9 || kind == 15) {
-      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) + 80.0f;
-      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(200) + 25);
-      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(200) + 25);
+      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) + 80.0f;
+      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(200) + 25);
+      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(200) + 25);
 
       if (GetMapName(g_modeMgr.GetGameMode()) == "ecl_fild01.rsw") {
-        this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(400) + 25);
-        this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(400) + 25);
+        this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(400) + 25);
+        this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(400) + 25);
       }
 
-      if (ClampedRandom(2) == 0) {
+      if (ClampedRandomAtZero(2) == 0) {
         this->lastPrim->state.slots[index].vecBNow.x *= -1.0f;
       }
 
-      if (ClampedRandom(2) == 0) {
+      if (ClampedRandomAtZero(2) == 0) {
         this->lastPrim->state.slots[index].vecBNow.z *= -1.0f;
       }
     } else {
-      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(10)) + 40.0f;
-      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(200) + 25);
+      this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) + 40.0f;
+      this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(200) + 25);
 
-      if (ClampedRandom(2) == 0) {
+      if (ClampedRandomAtZero(2) == 0) {
         this->lastPrim->state.slots[index].vecBNow.x *= -1.0f;
       }
 
-      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(200) + 25);
+      this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(200) + 25);
 
-      if (ClampedRandom(2) == 0) {
+      if (ClampedRandomAtZero(2) == 0) {
         this->lastPrim->state.slots[index].vecBNow.z *= -1.0f;
       }
     }
 
     this->lastPrim->state.slots[index].vecBNow.x = this->placement.position.x + this->lastPrim->state.slots[index].vecBNow.x;
     this->lastPrim->state.slots[index].vecBNow.z = this->placement.position.z + this->lastPrim->state.slots[index].vecBNow.z;
-    this->lastPrim->state.slots[index].height[0] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[1] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[2] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[3] = static_cast<float>(ClampedRandom(360));
+    this->lastPrim->state.slots[index].height[0] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[1] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[2] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[3] = static_cast<float>(ClampedRandomAtZero(360));
 
     if (kind == 3) {
-      this->lastPrim->state.slots[index].distance = static_cast<float>(ClampedRandom(10)) + 35.0f;
+      this->lastPrim->state.slots[index].distance = static_cast<float>(ClampedRandomAtZero(10)) + 35.0f;
     } else {
-      this->lastPrim->state.slots[index].distance = static_cast<float>(ClampedRandom(20)) + 30.0f;
+      this->lastPrim->state.slots[index].distance = static_cast<float>(ClampedRandomAtZero(20)) + 30.0f;
     }
 
-    this->lastPrim->state.slots[index].height[8] = static_cast<float>(ClampedRandom(360));
+    this->lastPrim->state.slots[index].height[8] = static_cast<float>(ClampedRandomAtZero(360));
 
     if (kind == 3) {
       this->lastPrim->state.slots[index].flag1[2] = FIELD_PANEL_PEACH;
