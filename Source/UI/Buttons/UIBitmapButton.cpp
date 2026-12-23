@@ -30,6 +30,15 @@ UIBitmapButton2::UIBitmapButton2()
 // FUNCTION: fn_45792
 UIBitmapButton2::~UIBitmapButton2() = default;
 
+// OFFSET: 0x008696E0
+// FUNCTION: fn_52369
+void UITextureButton::EnableToggle(bool enabled) {
+  if (enabled == true) {
+    this->toggleEnabled = 1;
+    this->toggled = 0;
+  }
+}
+
 // OFFSET: 0x008695B0
 // FUNCTION: fn_45624
 bool UITextureButton::SetTexture(const char* name, int state) {

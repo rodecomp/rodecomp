@@ -15,6 +15,7 @@ public:
   void OnLBtnUp(int x, int y) override;
   void VisitChildren() override;
   bool SetTexture(const char* name, int state);
+  void EnableToggle(bool enabled);
 
   /* 00B4 */ std::uint32_t textureWidth;
   /* 00B8 */ std::uint32_t textureHeight;
