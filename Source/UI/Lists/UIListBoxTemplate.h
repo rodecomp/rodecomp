@@ -88,6 +88,7 @@ public:
 class CUIItemInfo : public CUIListItem {
 public:
   CUIItemInfo();
+  int GetEquipLocation();
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void OnRBtnDown(int x, int y) override;

@@ -274,6 +274,54 @@ void CUIAdventureGuide::OnClose() {
   g_windowMgr.CloseWindow(WID_ADVENTUREGUIDE);
 }
 
+// OFFSET: 0x009DBF30
+// FUNCTION: fn_52429
+int AdventureGuide::CUIItemInfo::GetEquipLocation() {
+  int location;
+  if (this->type == TYPE_WEAPON) {
+    location = this->location <= 9 ? 2 : 0x22;
+  } else if (this->type == TYPE_ARMOR) {
+    switch (this->location) {
+    case GUIDE_EQUIP_HEAD_TOP:
+      location = EQP_HEAD_TOP;
+      break;
+    case GUIDE_EQUIP_HEAD_MID:
+      location = EQP_HEAD_MID;
+      break;
+    case GUIDE_EQUIP_HEAD_LOW:
+      location = EQP_HEAD_LOW;
+      break;
+    case GUIDE_EQUIP_ARMOR:
+      location = EQP_ARMOR;
+      break;
+    case GUIDE_EQUIP_GARMENT:
+      location = EQP_GARMENT;
+      break;
+    case GUIDE_EQUIP_SHIELD:
+      location = EQP_HAND_L;
+      break;
+    case GUIDE_EQUIP_SHOES:
+      location = EQP_SHOES;
+      break;
+    case GUIDE_EQUIP_ACCESSORY_BOTH:
+      location = EQP_ACC_RL;
+      break;
+    case GUIDE_EQUIP_ACCESSORY_RIGHT:
+      location = EQP_ACC_R;
+      break;
+    case GUIDE_EQUIP_ACCESSORY_LEFT:
+      location = EQP_ACC_L;
+      break;
+    default:
+      location = 0;
+      break;
+    }
+  } else {
+    location = 0;
+  }
+  return location;
+}
+
 // OFFSET: 0x009C14F0
 // FUNCTION: fn_13991
 void CUIAdventureGuide::Initialize() {
