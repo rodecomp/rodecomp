@@ -22,7 +22,8 @@ UIColorButton::UIColorButton() : UIButton() {
 // OFFSET: 0x0085C9A0
 // FUNCTION: fn_10804
 void UIColorButton::Paint() {
-  const int textWidth = this->TextWidth(this->label.c_str(), 0, 0, 12, 0, 0);
+  constexpr int labelFontHeight = 12;
+  const int textWidth = this->TextWidth(this->label.c_str(), 0, 0, labelFontHeight, 0, 0);
   unsigned red, green, blue;
   g_skinInfo.PaletteChannels(22, 2, red, green, blue);
   this->ClearSurface(RGB(red, green, blue));
@@ -38,10 +39,10 @@ void UIColorButton::Paint() {
   case BUTTON_STATE_PRESSED:
     color = RGB(this->activeRed, this->activeGreen, this->activeBlue);
     this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, color);
-    this->DrawTextAt((this->geometry.width - textWidth) / 2 + 2, (this->geometry.height - 12) / 2 + 2, this->label.c_str(), 0, 0, 12,
+    this->DrawTextAt((this->geometry.width - textWidth) / 2 + 2, (this->geometry.height - labelFontHeight) / 2 + 2, this->label.c_str(), 0, 0, labelFontHeight,
       0xFFFFFF, 0, 0
     );
-    this->DrawTextAt((this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - 12) / 2 + 1, this->label.c_str(), 0, 0, 12, 0,
+    this->DrawTextAt((this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - labelFontHeight) / 2 + 1, this->label.c_str(), 0, 0, labelFontHeight, 0,
       0, 0
     );
     return;
@@ -50,8 +51,8 @@ void UIColorButton::Paint() {
   }
 
   this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, color);
-  this->DrawTextAt((this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - 12) / 2 + 1, this->label.c_str(), 0, 0, 12, 0xFFFFFF,
+  this->DrawTextAt((this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - labelFontHeight) / 2 + 1, this->label.c_str(), 0, 0, labelFontHeight, 0xFFFFFF,
     0, 0
   );
-  this->DrawTextAt((this->geometry.width - textWidth) / 2, (this->geometry.height - 12) / 2, this->label.c_str(), 0, 0, 12, 0, 0, 0);
+  this->DrawTextAt((this->geometry.width - textWidth) / 2, (this->geometry.height - labelFontHeight) / 2, this->label.c_str(), 0, 0, labelFontHeight, 0, 0, 0);
 }
