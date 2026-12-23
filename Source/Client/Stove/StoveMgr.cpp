@@ -50,6 +50,15 @@ const wchar_t g_stoveCategoryIdA[] = L"44C71118750747D";
 // STRING: st_01260
 const wchar_t g_stoveCategoryIdB[] = L"14A6891F90E24D7";
 
+template <>
+// OFFSET: 0x0063ABD0
+// FUNCTION: fn_52519
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<BroadcastBalloonLine, void*>>>::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
+}
+
 // OFFSET: 0x0063EEE0
 // FUNCTION: fn_04800
 void CStoveMgr::FetchAllProducts() {
