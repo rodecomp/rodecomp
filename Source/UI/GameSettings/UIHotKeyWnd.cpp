@@ -412,17 +412,29 @@ void UIHotKeyWnd::Paint() {
         }
       }
 
-      const int keyColumnWidth = this->m_keyColumnWidth;
-      const int textWidth = this->TextWidth(info.text.c_str(), 0, 0, 12, 0, 0);
-      const int textX = (keyColumnWidth - textWidth) / 2;
+      const int textX = (this->m_keyColumnWidth - this->TextWidth(info.text.c_str(), 0, 0, 12, 0, 0)) / 2;
       const int column = visibleRow / this->m_rowsPerPage;
       const int rowY = this->m_rowHeight * (visibleRow % this->m_rowsPerPage) + this->m_verticalMargin + this->m_tabHeight + this->m_titleHeight;
-      const int backgroundX = column == 0 ? this->geometry.width / 2 - keyColumnWidth : this->geometry.width - keyColumnWidth - this->m_horizontalMargin;
-      const int keyX = column == 0 ? this->m_horizontalMargin : this->geometry.width / 2;
+      int keyX = this->geometry.width / 2;
+      int backgroundX;
+      if (column != 0) {
+        backgroundX = this->geometry.width - this->m_keyColumnWidth - this->m_horizontalMargin;
+      } else {
+        backgroundX = this->geometry.width / 2 - this->m_keyColumnWidth;
+        keyX = this->m_horizontalMargin;
+      }
 
-      const std::uint32_t color = this->m_tab != HOTKEY_TAB_SKILL_BAR_1 ? (this->m_tab != HOTKEY_TAB_SKILL_BAR_2 ? 0xDFFFFE : 0xEFD6FF) : 0xFFEFD6;
-
-      this->FillRegion(backgroundX, rowY, keyColumnWidth, this->m_rowHeight - 1, color);
+      switch (this->m_tab) {
+        case HOTKEY_TAB_SKILL_BAR_1:
+          this->FillRegion(backgroundX, rowY, this->m_keyColumnWidth, this->m_rowHeight - 1, 0xFFEFD6);
+          break;
+        case HOTKEY_TAB_SKILL_BAR_2:
+          this->FillRegion(backgroundX, rowY, this->m_keyColumnWidth, this->m_rowHeight - 1, 0xEFD6FF);
+          break;
+        default:
+          this->FillRegion(backgroundX, rowY, this->m_keyColumnWidth, this->m_rowHeight - 1, 0xDFFFFE);
+          break;
+      }
 
       if (visibleRow == this->m_selectedRow) {
         this->FillRegion(keyX + 1, rowY, this->geometry.width / 2 - this->m_horizontalMargin - 1, 19, 0xE1E1FF);
