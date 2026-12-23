@@ -965,6 +965,12 @@ void UIChatHisBox::Show(int visible) {
   }
 }
 
+// OFFSET: 0x0089EA40
+// FUNCTION: fn_52452
+int UIChatHisBox::PlainTextLength(std::string text) {
+  return this->RemoveTextColors(text.c_str()).size();
+}
+
 // OFFSET: 0x0089EAD0
 // FUNCTION: fn_11604
 int UIChatHisBox::SaveChatLog(const char* path) {
