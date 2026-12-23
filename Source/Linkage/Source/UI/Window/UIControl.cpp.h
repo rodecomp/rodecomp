@@ -103,13 +103,6 @@ constexpr __declspec(allocator) AdventureGuide::CUIQuestInfo * * std::allocator<
 }
 
 template <>
-// OFFSET: 0x009E1990
-// FUNCTION: fn_14398
-inline unsigned int& std::map<int, unsigned int, std::less<int>, std::allocator<std::pair<int const, unsigned int>>>::operator[](int&& _Keyval) {
-  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
-}
-
-template <>
 // OFFSET: 0x009E1AA0
 // FUNCTION: fn_14399
 inline CResPtr<CBitmapRes> & std::map<int,CResPtr<CBitmapRes>,std::less<int>,std::allocator<std::pair<int const ,CResPtr<CBitmapRes> > > >::operator[](int && _Keyval) {
@@ -152,7 +145,6 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned 
   }
 }
 
-template __declspec(noinline) char* std::allocator<char>::allocate(const std::size_t);
 template <>
 // OFFSET: 0x009C0380
 // FUNCTION: fn_13967

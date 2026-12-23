@@ -12,3 +12,10 @@ template <>
 inline CResPtr<CBitmapRes> & std::map<int,CResPtr<CBitmapRes>,std::less<int>,std::allocator<std::pair<int const ,CResPtr<CBitmapRes> > > >::operator[](int const & _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
+
+template <>
+// OFFSET: 0x009E1990
+// FUNCTION: fn_14398
+inline unsigned int& std::map<int, unsigned int, std::less<int>, std::allocator<std::pair<int const, unsigned int>>>::operator[](int&& _Keyval) {
+  return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
+}
