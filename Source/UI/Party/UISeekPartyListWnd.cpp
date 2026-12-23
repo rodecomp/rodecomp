@@ -16,15 +16,18 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UITextButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Party/UISeekPartyWnd.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/UIResizer.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Chat/UINewChatWnd.h"
 #include <cstdlib>
 #include <cstring>
 
@@ -111,7 +114,7 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_filterLabel3);
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(515, 120, 1, 200);
+  this->m_scrollBar->Configure(515, 120, SCROLLBAR_VERTICAL, 200);
   this->AddChild(this->m_scrollBar);
 
   this->m_jobCategoryCombo = new UIComboBoxDefWnd();
@@ -157,9 +160,9 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\";
     this->m_okButton = new UIBitmapButton();
-    this->m_okButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), 0, 0);
-    this->m_okButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    this->m_okButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+    this->m_okButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_okButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_okButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_okButton->SetSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
     this->m_okButton->Move(this->geometry.width - 45, this->geometry.height - 24);
     this->m_okButton->SetId(ID_CLOSE);
@@ -169,9 +172,9 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\";
     this->m_findButton = new UIBitmapButton();
-    this->m_findButton->SetBitmap((path + "btn_find" + ".bmp").c_str(), 0, 0);
-    this->m_findButton->SetBitmap((path + "btn_find_a" + ".bmp").c_str(), 1, 0);
-    this->m_findButton->SetBitmap((path + "btn_find_b" + ".bmp").c_str(), 2, 0);
+    this->m_findButton->SetBitmap((path + "btn_find" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_findButton->SetBitmap((path + "btn_find_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_findButton->SetBitmap((path + "btn_find_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_findButton->SetSize(this->m_findButton->BitmapWidth(), this->m_findButton->BitmapHeight());
     this->m_findButton->Move(480, 37);
     this->m_findButton->SetId(ID_FIND);
@@ -181,9 +184,9 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\basic_interface\\";
     this->m_chatButton = new UIBitmapButton();
-    this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), 0, 0);
-    this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), 1, 0);
-    this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), 2, 0);
+    this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_chatButton->SetBitmap((path + "direct_chat" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_chatButton->SetSize(this->m_chatButton->BitmapWidth(), this->m_chatButton->BitmapHeight());
     this->m_chatButton->Move(70, this->geometry.height - 24);
     this->m_chatButton->SetId(ID_WHISPER_PARTY_LEADER);
@@ -201,9 +204,9 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\battle_field\\btn_help";
     this->m_tabButton = new UIBitmapButton();
-    this->m_tabButton->SetBitmap((path + ".bmp").c_str(), 0, 0);
-    this->m_tabButton->SetBitmap((path + "_a.bmp").c_str(), 1, 0);
-    this->m_tabButton->SetBitmap((path + "_b.bmp").c_str(), 2, 0);
+    this->m_tabButton->SetBitmap((path + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_tabButton->SetBitmap((path + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_tabButton->SetBitmap((path + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_tabButton->SetSize(this->m_tabButton->BitmapWidth(), this->m_tabButton->BitmapHeight());
     this->m_tabButton->Move(this->geometry.width - 110, this->geometry.height - 24);
     this->m_tabButton->SetId(ID_HELP);
@@ -303,7 +306,7 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     }
 
     this->Move(this->m_saved->x, this->m_saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->m_saved->width, this->m_saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->m_saved->width, this->m_saved->height, 0);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     break;
   case UM_COMMAND:
@@ -490,7 +493,7 @@ void UISeekPartyListWnd::NotifyNewAd() {
   if (this->m_alarmCheck->geometry.state != CHECKBOX_UNCHECKED) {
     g_soundMgr->PlayWave("party_alarm.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     const char* message = LookupMessage(MSI_PARTY_BOOKING_NOTIFY);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, 15, 0, 0);
+    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF00, CHAT_MESSAGE_SEEK_PARTY, 0, 0);
   }
 }
 
