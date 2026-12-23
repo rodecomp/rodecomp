@@ -143,14 +143,7 @@ __declspec(noinline) CWorldViewWorld::~CWorldViewWorld() {
 // OFFSET: 0x006135C0
 // FUNCTION: fn_04350
 void CWorldViewWorld::AddField(int mapId, const char* name, CWorldViewField* field) {
-  CWorldViewMap* map = nullptr;
-  for (std::vector<CWorldViewMap*>::iterator it = this->maps.begin(); it != this->maps.end(); ++it) {
-    if (mapId == (*it)->id) {
-      map = *it;
-      break;
-    }
-  }
-
+  CWorldViewMap* map = this->FindMap(mapId);
   if (!map) {
     map = new CWorldViewMap(mapId, field->area, name, name);
     this->maps.push_back(map);
@@ -214,16 +207,9 @@ CWorldViewField* CWorldViewWorld::FieldAt(unsigned int& mapIndex, int x, int y) 
 // FUNCTION: fn_04353
 __declspec(noinline) CWorldViewField* CWorldViewWorld::FindField(unsigned int& mapIndex, const char* name) {
   for (unsigned int index = 0; index < this->maps.size(); ++index) {
-    CWorldViewMap* map = this->maps[index];
-    for (std::vector<CWorldViewField*>::iterator it = map->fields.begin(); it != map->fields.end(); ++it) {
-      CWorldViewField* field = *it;
-      if (std::strcmp(field->name.c_str(), name) == 0) {
-        if (field) {
-          mapIndex = index;
-          return field;
-        }
-        break;
-      }
+    if (CWorldViewField* field = this->maps[index]->FindField(name)) {
+      mapIndex = index;
+      return field;
     }
   }
 
@@ -244,7 +230,7 @@ __declspec(noinline) CWorldViewField* CWorldViewWorld::FindField(const char* nam
 
 // OFFSET: 0x00613CB0
 // FUNCTION: fn_04355
-__declspec(noinline) CWorldViewField* CWorldViewMap::FindField(const char* name) {
+CWorldViewField* CWorldViewMap::FindField(const char* name) {
   for (std::vector<CWorldViewField*>::iterator it = this->fields.begin(); it != this->fields.end(); ++it) {
     CWorldViewField* field = *it;
     if (std::strcmp(field->name.c_str(), name) == 0) {
@@ -257,7 +243,7 @@ __declspec(noinline) CWorldViewField* CWorldViewMap::FindField(const char* name)
 
 // OFFSET: 0x00613DD0
 // FUNCTION: fn_04356
-__declspec(noinline) CWorldViewMap* CWorldViewWorld::FindMap(int id) {
+CWorldViewMap* CWorldViewWorld::FindMap(int id) {
   for (std::vector<CWorldViewMap*>::iterator it = this->maps.begin(); it != this->maps.end(); ++it) {
     if (id == (*it)->id) {
       return *it;
