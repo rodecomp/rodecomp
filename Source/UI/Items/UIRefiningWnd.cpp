@@ -21,6 +21,7 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "UI/Window/WindowBorder.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -110,10 +111,10 @@ UIRefining_BtnReturn::UIRefining_BtnReturn() : UIBitmapButton(), highlighted(1) 
 // OFFSET: 0x007F5200
 // FUNCTION: fn_46579
 inline void UIRefining_BtnRefining::InitializeBitmaps() {
-  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_normal.bmp", 0, 0);
-  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_normal.bmp", 1, 0);
-  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_press.bmp", 2, 0);
-  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_disable.bmp", 3, 0);
+  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_normal.bmp", BUTTON_STATE_HOVER, 0);
+  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->SetBitmap("유저인터페이스\\refining_renewal\\bt_refining_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->Resize(this->BitmapWidth(), this->BitmapHeight());
 }
 
@@ -174,10 +175,10 @@ void UIRefiningWnd::OnCreate(int width, int height) {
   this->AddChild(this->notice);
 
   UIBitmapButton* help = new UIBitmapButton();
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_normal.bmp", 0, 0);
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_over.bmp", 1, 0);
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", 2, 0);
-  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", 3, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_over.bmp", BUTTON_STATE_HOVER, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  help->SetBitmap("유저인터페이스\\basic_interface\\btn_help_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   help->SetSize(help->BitmapWidth(), help->BitmapHeight());
   help->Move(230, 20);
   help->SetTooltip(LookupMessage(MSI_CHECK_PROBABILITY));
@@ -880,13 +881,13 @@ void UIRefiningWnd::OnRBtnUp(int x, int y) {
 // FUNCTION: fn_09921
 void UIRefining_BtnAgain::UpdateBitmaps() {
   this->SetBitmap(
-    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_again_%s_normal.bmp", this->success == 1 ? "success" : "fail").c_str(), 0, 0
+    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_again_%s_normal.bmp", this->success == 1 ? "success" : "fail").c_str(), BUTTON_STATE_NORMAL, 0
   );
   this->SetBitmap(
-    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_again_%s_normal.bmp", this->success == 1 ? "success" : "fail").c_str(), 1, 0
+    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_again_%s_normal.bmp", this->success == 1 ? "success" : "fail").c_str(), BUTTON_STATE_HOVER, 0
   );
   this->SetBitmap(
-    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_again_%s_press.bmp", this->success == 1 ? "success" : "fail").c_str(), 2, 0
+    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_again_%s_press.bmp", this->success == 1 ? "success" : "fail").c_str(), BUTTON_STATE_PRESSED, 0
   );
   this->Resize(this->m_bitmapWidth, this->m_bitmapHeight);
   this->Invalidate();
@@ -896,13 +897,15 @@ void UIRefining_BtnAgain::UpdateBitmaps() {
 // FUNCTION: fn_09922
 void UIRefining_BtnReturn::UpdateBitmaps() {
   this->SetBitmap(
-    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_return_%s_normal.bmp", this->highlighted == 1 ? "success" : "fail").c_str(), 0, 0
+    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_return_%s_normal.bmp", this->highlighted == 1 ? "success" : "fail").c_str(),
+    BUTTON_STATE_NORMAL, 0
   );
   this->SetBitmap(
-    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_return_%s_normal.bmp", this->highlighted == 1 ? "success" : "fail").c_str(), 1, 0
+    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_return_%s_normal.bmp", this->highlighted == 1 ? "success" : "fail").c_str(), BUTTON_STATE_HOVER, 0
   );
   this->SetBitmap(
-    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_return_%s_press.bmp", this->highlighted == 1 ? "success" : "fail").c_str(), 2, 0
+    FormatOwnedString("유저인터페이스\\refining_renewal\\bt_refining_return_%s_press.bmp", this->highlighted == 1 ? "success" : "fail").c_str(),
+    BUTTON_STATE_PRESSED, 0
   );
   this->Resize(this->m_bitmapWidth, this->m_bitmapHeight);
   this->Invalidate();
