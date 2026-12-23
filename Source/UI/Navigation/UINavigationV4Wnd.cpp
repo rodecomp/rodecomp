@@ -62,6 +62,7 @@
 #include "UI/Text/TextMarkup.h"
 #include "UI/Text/UITextViewer.h"
 #include "UI/Buttons/UIStaticBitmap.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "UI/Navigation/UIPrivateAirplaneWnd.h"
 #include "UI/Text/UIStaticText.h"
@@ -461,11 +462,11 @@ void UIPrivateAirplaneWnd::OnProcess() {
 // FUNCTION: fn_03579
 void UIListBox_NaviSearch::OnCreate(int width, int height) {
   this->verticalBar = new UIScrollBar_Navi();
-  this->verticalBar->Configure(width - 7, 0, 1, height);
+  this->verticalBar->Configure(width - 7, 0, SCROLLBAR_VERTICAL, height);
   this->AddChild(this->verticalBar);
 
   this->horizontalBar = new UIScrollBar();
-  this->horizontalBar->Configure(0, height - 13, 0, width - 13);
+  this->horizontalBar->Configure(0, height - 13, SCROLLBAR_HORIZONTAL, width - 13);
   this->AddChild(this->horizontalBar);
 }
 
@@ -524,18 +525,18 @@ void UIListBox_NaviSearch::Paint() {
 // FUNCTION: fn_03581
 void UINavigationV4Wnd::OnCreate(int, int) {
   this->expandedCloseButton = new UIBitmapButton();
-  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_normal.bmp", 0, 0);
-  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_over.bmp", 1, 0);
-  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_press.bmp", 2, 0);
+  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->expandedCloseButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_close_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->expandedCloseButton->SetSize(this->expandedCloseButton->BitmapWidth(), this->expandedCloseButton->BitmapHeight());
   this->expandedCloseButton->SetId(ID_CLOSE);
   this->expandedCloseButton->SetTooltip(LookupMessage(MSI_CLOSE));
   this->AddChild(this->expandedCloseButton);
 
   this->maximizeButton = new UIBitmapButton();
-  this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_normal.bmp", 0, 0);
-  this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_over.bmp", 1, 0);
-  this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_press.bmp", 2, 0);
+  this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->maximizeButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_maximize_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->maximizeButton->SetSize(this->maximizeButton->BitmapWidth(), this->maximizeButton->BitmapHeight());
   this->maximizeButton->SetId(ID_BASE);
   this->maximizeButton->SetTooltip(LookupMessage(MSI_NAVIGATION_BASE));
@@ -556,9 +557,9 @@ void UINavigationV4Wnd::OnCreate(int, int) {
   this->AddChild(this->roadIconButton);
 
   this->roadListButton = new UIBitmapButton();
-  this->roadListButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_roadlistwnd_normal.bmp", 0, 0);
-  this->roadListButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_roadlistwnd_over.bmp", 1, 0);
-  this->roadListButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_roadlistwnd_press.bmp", 2, 0);
+  this->roadListButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_roadlistwnd_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->roadListButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_roadlistwnd_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->roadListButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_roadlistwnd_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->roadListButton->SetSize(this->roadListButton->BitmapWidth(), this->roadListButton->BitmapHeight());
   this->roadListButton->SetId(NAVI_BUTTON_ROAD_LIST);
   this->roadListButton->SetTooltip(LookupMessage(MSI_NAVIGATION_ROADLISTVIEW));
@@ -589,27 +590,27 @@ void UINavigationV4Wnd::OnCreate(int, int) {
   this->AddChild(this->filterCheck);
 
   this->shareButton = new UIBitmapButton();
-  this->shareButton->SetBitmap("유저인터페이스\\private_airplane\\btn_share_normal.bmp", 0, 0);
-  this->shareButton->SetBitmap("유저인터페이스\\private_airplane\\btn_share_over.bmp", 1, 0);
-  this->shareButton->SetBitmap("유저인터페이스\\private_airplane\\btn_share_press.bmp", 2, 0);
+  this->shareButton->SetBitmap("유저인터페이스\\private_airplane\\btn_share_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->shareButton->SetBitmap("유저인터페이스\\private_airplane\\btn_share_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->shareButton->SetBitmap("유저인터페이스\\private_airplane\\btn_share_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->shareButton->SetSize(this->shareButton->BitmapWidth(), this->shareButton->BitmapHeight());
   this->shareButton->SetId(ID_PREVIEW);
   this->shareButton->SetTooltip(LookupMessage(MSI_NAVIGATION_SHARETIP));
   this->AddChild(this->shareButton);
 
   this->findButton = new UIBitmapButton();
-  this->findButton->SetBitmap("유저인터페이스\\private_airplane\\btn_find_normal.bmp", 0, 0);
-  this->findButton->SetBitmap("유저인터페이스\\private_airplane\\btn_find_over.bmp", 1, 0);
-  this->findButton->SetBitmap("유저인터페이스\\private_airplane\\btn_find_press.bmp", 2, 0);
+  this->findButton->SetBitmap("유저인터페이스\\private_airplane\\btn_find_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->findButton->SetBitmap("유저인터페이스\\private_airplane\\btn_find_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->findButton->SetBitmap("유저인터페이스\\private_airplane\\btn_find_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->findButton->SetSize(this->findButton->BitmapWidth(), this->findButton->BitmapHeight());
   this->findButton->SetId(NAVI_BUTTON_FIND);
   this->findButton->SetTooltip(LookupMessage(MSI_NAVIGATION_TARGETGO));
   this->AddChild(this->findButton);
 
   this->moveButton = new UIBitmapButton();
-  this->moveButton->SetBitmap("유저인터페이스\\private_airplane\\btn_move_normal.bmp", 0, 0);
-  this->moveButton->SetBitmap("유저인터페이스\\private_airplane\\btn_move_over.bmp", 1, 0);
-  this->moveButton->SetBitmap("유저인터페이스\\private_airplane\\btn_move_press.bmp", 2, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\private_airplane\\btn_move_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\private_airplane\\btn_move_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->moveButton->SetBitmap("유저인터페이스\\private_airplane\\btn_move_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->moveButton->SetSize(this->moveButton->BitmapWidth(), this->moveButton->BitmapHeight());
   this->moveButton->SetId(NAVI_BUTTON_PRIVATE_AIRPLANE);
   this->AddChild(this->moveButton);
@@ -624,18 +625,18 @@ void UINavigationV4Wnd::OnCreate(int, int) {
   this->minimizeButton = this->AddMinimizeButton(LookupMessage(MSI_NAVIGATION_MINI), 0);
 
   this->helpButton = new UIBitmapButton();
-  this->helpButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviHelp_off.bmp", 0, 0);
-  this->helpButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviHelp_on.bmp", 1, 0);
-  this->helpButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviHelp_on.bmp", 2, 0);
+  this->helpButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviHelp_off.bmp", BUTTON_STATE_NORMAL, 0);
+  this->helpButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviHelp_on.bmp", BUTTON_STATE_HOVER, 0);
+  this->helpButton->SetBitmap("유저인터페이스\\navigation_interface\\NaviHelp_on.bmp", BUTTON_STATE_PRESSED, 0);
   this->helpButton->SetSize(this->helpButton->BitmapWidth(), this->helpButton->BitmapHeight());
   this->helpButton->SetId(ID_HELP);
   this->helpButton->SetTooltip(LookupMessage(MSI_NAVIGATION_HELP));
   this->AddChild(this->helpButton);
 
   this->dataButton = new UIBitmapButton();
-  this->dataButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_Navidata_Open_normal.bmp", 0, 0);
-  this->dataButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_Navidata_Open_over.bmp", 1, 0);
-  this->dataButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_Navidata_Open_press.bmp", 2, 0);
+  this->dataButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_Navidata_Open_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->dataButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_Navidata_Open_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->dataButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_Navidata_Open_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->dataButton->SetSize(this->dataButton->BitmapWidth(), this->dataButton->BitmapHeight());
   this->dataButton->SetId(NAVI_BUTTON_DATA);
   this->dataButton->SetTooltip(LookupMessage(MSI_NAVIGATION_LIGHTCHANGE));
@@ -649,20 +650,20 @@ void UINavigationV4Wnd::OnCreate(int, int) {
   this->AddChild(this->searchEdit);
 
   this->searchButton = new UIBitmapButton();
-  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_normal.bmp", 3, 0);
-  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_normal.bmp", 0, 0);
-  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_over.bmp", 1, 0);
-  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_press.bmp", 2, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_normal.bmp", BUTTON_STATE_DISABLED, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->searchButton->SetBitmap("유저인터페이스\\navigation_interface3\\btn_searchbar_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->searchButton->SetSize(this->searchButton->BitmapWidth(), this->searchButton->BitmapHeight());
   this->searchButton->SetId(ID_SEARCH);
   this->searchButton->SetTooltip(LookupMessage(MSI_NAVIGATION_SEARCH));
   this->AddChild(this->searchButton);
 
   this->backButton = new UIBitmapButton();
-  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back.bmp", 3, 0);
-  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back.bmp", 0, 0);
-  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back_on.bmp", 1, 0);
-  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back_on.bmp", 2, 0);
+  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back.bmp", BUTTON_STATE_DISABLED, 0);
+  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back.bmp", BUTTON_STATE_NORMAL, 0);
+  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back_on.bmp", BUTTON_STATE_HOVER, 0);
+  this->backButton->SetBitmap("유저인터페이스\\navigation_interface3\\bt_back_on.bmp", BUTTON_STATE_PRESSED, 0);
   this->backButton->SetSize(this->backButton->BitmapWidth(), this->backButton->BitmapHeight());
   this->backButton->SetId(ID_CHARGE);
   this->backButton->SetTooltip(LookupMessage(MSI_NAVIGATION_SEARCHTORUITE));
@@ -1863,9 +1864,9 @@ void UINavigationV4Wnd::SetRoadIcon(int slot) {
   std::sprintf(over, "유저인터페이스\\navigation_interface3\\btn_roadIocn_select%d_over.bmp", slot);
   std::sprintf(press, "유저인터페이스\\navigation_interface3\\btn_roadIocn_select%d_press.bmp", slot);
 
-  this->roadIconButton->SetBitmap(normal, 0, 0);
-  this->roadIconButton->SetBitmap(over, 1, 0);
-  this->roadIconButton->SetBitmap(press, 2, 0);
+  this->roadIconButton->SetBitmap(normal, BUTTON_STATE_NORMAL, 0);
+  this->roadIconButton->SetBitmap(over, BUTTON_STATE_HOVER, 0);
+  this->roadIconButton->SetBitmap(press, BUTTON_STATE_PRESSED, 0);
   this->roadIconButton->Invalidate();
   g_navigationManager.BuildGridLabels();
 }
