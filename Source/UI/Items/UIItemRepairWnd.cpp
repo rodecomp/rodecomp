@@ -28,23 +28,6 @@
 #include <cstring>
 #include <string>
 
-#pragma pack(push, 1)
-struct UIItemRepairRecordHeader {
-  /* 0000 */ std::int16_t id;
-  /* 0002 */ std::uint32_t bytes;
-
-  // INLINED
-  UIItemRepairRecordHeader() : id(0), bytes(0) {
-  }
-
-  // INLINED
-  ~UIItemRepairRecordHeader() {
-    this->id = 0;
-    this->bytes = 0;
-  }
-};
-#pragma pack(pop)
-
 // INLINED
 static void AppendReplayRecord(std::vector<unsigned char>& records, const std::vector<unsigned char>& record) {
   records.insert(records.end(), record.begin(), record.end());
@@ -291,8 +274,8 @@ int UIItemRepairWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
 
   case UM_REPLAY_FRAMED_DATA: {
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
-    UIItemRepairRecordHeader header;
-    header = *reinterpret_cast<const UIItemRepairRecordHeader*>(bytes);
+    ReplayTaggedRecordHeader header;
+    header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
     unsigned offset = 6;
 
     if (REPLAY_CHUNK_ITEM_REPAIR_BEGIN != header.id) {
@@ -300,7 +283,7 @@ int UIItemRepairWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     }
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
-      header = *reinterpret_cast<const UIItemRepairRecordHeader*>(bytes + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
       offset += 6;
 
       switch (header.id) {
