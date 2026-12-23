@@ -2963,10 +2963,9 @@ void CEffectPrim::ShiftSegment() {
 
   for (int index = this->state.numSegment - 1; index > 0; --index) {
     this->state.records[index].position = this->state.records[index - 1].position;
-    this->state.records[index].corners[0] = this->state.records[index - 1].corners[0];
-    this->state.records[index].corners[1] = this->state.records[index - 1].corners[1];
-    this->state.records[index].corners[2] = this->state.records[index - 1].corners[2];
-    this->state.records[index].corners[3] = this->state.records[index - 1].corners[3];
+    for (int i = 0; i < 4; ++i) {
+      this->state.records[index].corners[i] = this->state.records[index - 1].corners[i];
+    }
     this->state.records[index].radius = this->state.records[index - 1].radius;
     this->state.records[index].angle = this->state.records[index - 1].angle;
     std::memcpy(this->state.records[index].matrix, this->state.records[index - 1].matrix, sizeof(this->state.records[index].matrix));
@@ -2981,10 +2980,9 @@ void CEffectPrim::ShiftSegment() {
   }
 
   this->state.records[0].position = this->placement.position;
-  this->state.records[0].corners[0] = this->state.segPos[0];
-  this->state.records[0].corners[1] = this->state.segPos[1];
-  this->state.records[0].corners[2] = this->state.segPos[2];
-  this->state.records[0].corners[3] = this->state.segPos[3];
+  for (int i = 0; i < 4; ++i) {
+    this->state.records[0].corners[i] = this->state.segPos[i];
+  }
   this->state.records[0].radius = this->state.radius;
   this->state.records[0].scale = this->state.size;
   this->state.records[0].angle = this->state.longitude;
