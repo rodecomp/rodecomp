@@ -442,6 +442,7 @@ public:
   std::vector<CNavi_Link*>* Links();
   CNavi_Object* FindMob(unsigned int key, bool byId);
   CNavi_Object* FindMob(const CNavi_Object* mob);
+  std::vector<CNavi_Object*>::iterator MobsBegin();
   std::vector<CNavi_Object*>::iterator MobsEnd();
   std::vector<CNavi_Object*>* Mobs();
   void SortLinks();

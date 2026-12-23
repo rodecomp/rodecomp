@@ -425,6 +425,12 @@ CNavi_Object* CNaviInfo::FindMob(const CNavi_Object* mob) {
   return nullptr;
 }
 
+// OFFSET: 0x00B8E430
+// FUNCTION: fn_52407
+std::vector<CNavi_Object*>::iterator CNaviInfo::MobsBegin() {
+  return this->mobs.begin();
+}
+
 // OFFSET: 0x00B8E440
 // FUNCTION: fn_51744
 std::vector<CNavi_Object*>::iterator CNaviInfo::MobsEnd() {
