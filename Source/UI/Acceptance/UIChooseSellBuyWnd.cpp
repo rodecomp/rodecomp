@@ -13112,15 +13112,6 @@ void UIExchangeWnd::Paint() {
 }
 
 // INLINED
-inline NEO_PACKAGEITEM::CPaidPackageItemMgr* PaidPackageItemMgr() {
-  if (!NEO_PACKAGEITEM::CPaidPackageItemMgr::s_instance) {
-    NEO_PACKAGEITEM::CPaidPackageItemMgr::s_instance = new (std::nothrow) NEO_PACKAGEITEM::CPaidPackageItemMgr;
-  }
-
-  return NEO_PACKAGEITEM::CPaidPackageItemMgr::s_instance;
-}
-
-// INLINED
 __forceinline bool UIItemCollectionWnd::MatchesItemCards(const ITEM_INFO& item) const {
   return item.itemId == this->m_item.itemId && item.refiningLevel == this->m_item.refiningLevel &&
          item.cards[0] == this->m_item.cards[0] && item.cards[1] == this->m_item.cards[1] &&
@@ -13213,7 +13204,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_petLevel = -1;
     g_session.IsPetEgg(std::atoi(item->itemId.c_str()));
     this->m_item = *item;
-    this->m_helpButton->Enable(PaidPackageItemMgr()->IsPaidItem(std::atoi(this->m_item.itemId.c_str())));
+    this->m_helpButton->Enable(NEO_PACKAGEITEM::CPaidPackageItemMgr::GetInstance()->IsPaidItem(std::atoi(this->m_item.itemId.c_str())));
     CUIProbabilityTable* table = static_cast<CUIProbabilityTable*>(g_windowMgr.LookupWindow(WID_PROBABILITYTABLE));
     if (table && table->m_itemId != this->m_item.GetItemId()) {
       g_windowMgr.CloseWindow(WID_PROBABILITYTABLE);
