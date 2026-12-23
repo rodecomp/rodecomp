@@ -29,7 +29,7 @@ private:
   void SpawnParticles();
   void ResetParticle(CParticle* particle);
   __forceinline void UpdateParticle(CParticle* particle);
-  __declspec(noinline) void RenderParticle(CParticle* particle);
+  void RenderParticle(CParticle* particle);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
