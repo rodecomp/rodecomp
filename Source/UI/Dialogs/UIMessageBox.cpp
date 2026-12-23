@@ -2647,7 +2647,7 @@ void UILoginWnd::CreateChannelButtons() {
     UIBitmapButton* button = new UIBitmapButton();
     button->SetBitmap((path + names[index][0] + OBFUSCATE_TEXT_NAMED(".bmp", 0xE7978FB5A94DD7FDULL, normalExtension)).c_str(), 0, 0);
     button->SetBitmap((path + names[index][1] + OBFUSCATE_TEXT_NAMED(".bmp", 0xD97D5DBDBB2F2709ULL, overExtension)).c_str(), 1, 0);
-    button->SetBitmap((path + names[index][2] + OBFUSCATE_TEXT_NAMED(".bmp", 0xED796785D1DF137FULL, pressExtension)).c_str(), 2, 0);
+    button->SetBitmap((path + names[index][2] + OBFUSCATE_SOURCE_TEXT_NAMED(".bmp", 0xED796785D1DF137FULL, pressExtension)).c_str(), 2, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
