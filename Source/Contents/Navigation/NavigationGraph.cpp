@@ -253,8 +253,8 @@ int CNaviData::FindMapRoute(std::vector<CNavi_Link*>* route, bool direct, bool a
     }
   }
 
-  this->range = 50000;
   this->entries.clear();
+  this->range = 50000;
   this->ResetLinkDepths();
   return result;
 }
