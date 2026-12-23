@@ -771,8 +771,20 @@ public:
     this->binder = handler;
   }
 
+  // OFFSET: 0x00A0D6D0
+  // FUNCTION: fn_52458
   // OFFSET: 0x00A15AA0
   // FUNCTION: fn_15201
+  // OFFSET: 0x00A37650
+  // FUNCTION: fn_52459
+  // OFFSET: 0x00A4C860
+  // FUNCTION: fn_52460
+  // OFFSET: 0x00A54260
+  // FUNCTION: fn_52461
+  // OFFSET: 0x00A64240
+  // FUNCTION: fn_52462
+  // OFFSET: 0x00A764F0
+  // FUNCTION: fn_52463
   void SetImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& disabled) {
     this->imageNames[0] = normal;
     this->imageNames[1] = hover;
