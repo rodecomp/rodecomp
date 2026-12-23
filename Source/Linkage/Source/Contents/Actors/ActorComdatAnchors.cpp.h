@@ -18,7 +18,7 @@ template std::pair<std::_Tree_node<std::pair<const std::string, int>, void*>*, b
 #include "Client/Session/Session.h"
 
 template __declspec(noinline) void std::vector<SessionRecord6178Entry>::_Tidy() noexcept;
-template void std::vector<SessionRecord6178>::_Tidy() noexcept;
+template void std::_Destroy_range<std::allocator<SessionRecord6178>>(SessionRecord6178*, SessionRecord6178* const, std::allocator<SessionRecord6178>&) noexcept;
 template __declspec(noinline) void std::_Destroy_range<std::allocator<SearchStoreResult>>(SearchStoreResult*, SearchStoreResult* const, std::allocator<SearchStoreResult>&) noexcept;
 template void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult*, SearchStoreResult*);
 
