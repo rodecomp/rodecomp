@@ -1,6 +1,20 @@
 #pragma once
 
+#include <functional>
 #include <map>
+
+class CSkillAction;
+class CEfstAction;
+class CSkillObjectAction;
+
+template <>
+std::map<int, std::function<CEfstAction*()>>::_Mybase::~_Tree() noexcept;
+
+template <>
+std::map<int, std::function<CSkillObjectAction*()>>::_Mybase::~_Tree() noexcept;
+
+template <>
+std::map<int, std::function<CSkillAction*()>>::_Mybase::~_Tree() noexcept;
 
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "Client/Mode/ModeMgr.h"

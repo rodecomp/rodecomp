@@ -767,7 +767,11 @@ public:
 
   // INLINED
   __forceinline CSkillActionMgr() = default;
-  virtual ~CSkillActionMgr();
+  // OFFSET: 0x005B00C0
+  // FUNCTION: fn_49263
+  // OFFSET: 0x005AF400
+  // FUNCTION: fn_03325
+  virtual ~CSkillActionMgr() {}
 
   static CSkillActionMgr* GetInstance();
 
