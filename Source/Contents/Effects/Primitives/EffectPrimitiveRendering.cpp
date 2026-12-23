@@ -404,10 +404,9 @@ void CEffectPrim::RenderColoredFlash(matrix& wtm) {
     const unsigned char green = static_cast<unsigned char>(this->state.argb >> 8);
     const unsigned char blue = static_cast<unsigned char>(this->state.argb >> 16);
     ZeroVector3d corners[4];
-    corners[0].y = -10.0f;
-    corners[1].y = -10.0f;
-    corners[2].y = -10.0f;
-    corners[3].y = -10.0f;
+    for (int i = 0; i < 4; ++i) {
+      corners[i].y = -10.0f;
+    }
     corners[0].x = -200.0f;
     corners[0].z = -200.0f;
     corners[1].x = 200.0f;
@@ -4344,10 +4343,9 @@ void CEffectPrim::RenderFanBeam(matrix& wtm) {
 // FUNCTION: fn_50927
 void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
   ZeroVector3d corners[4];
-  corners[0].y = y;
-  corners[1].y = y;
-  corners[2].y = y;
-  corners[3].y = y;
+  for (int i = 0; i < 4; ++i) {
+    corners[i].y = y;
+  }
   corners[0].x = x;
   corners[0].z = z;
   corners[1].x = x + width;
@@ -4364,10 +4362,9 @@ void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, floa
 // FUNCTION: fn_50928
 void CEffectPrim::RenderFlatRectAtZero(int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
   ZeroVector3d corners[4];
-  corners[0].y = 0.0f;
-  corners[1].y = 0.0f;
-  corners[2].y = 0.0f;
-  corners[3].y = 0.0f;
+  for (int i = 0; i < 4; ++i) {
+    corners[i].y = 0.0f;
+  }
   corners[0].x = x;
   corners[0].z = z;
   corners[1].x = x + width;
