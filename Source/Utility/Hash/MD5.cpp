@@ -302,8 +302,8 @@ __declspec(noinline) unsigned int MD5::HashFile(const wchar_t* filename) {
 // FUNCTION: fn_00133
 unsigned int MD5::HashStringLower(const char* text) {
   char lowered[260];
-  strcpy_s(lowered, 260, text);
-  _strlwr_s(lowered, 260);
+  strcpy_s(lowered, text);
+  _strlwr_s(lowered);
   return HashString(lowered);
 }
 
@@ -311,8 +311,8 @@ unsigned int MD5::HashStringLower(const char* text) {
 // FUNCTION: fn_00134
 unsigned int MD5::HashStringLower(const wchar_t* text) {
   wchar_t lowered[260];
-  wcscpy_s(lowered, 260, text);
-  _wcslwr_s(lowered, 260);
+  wcscpy_s(lowered, text);
+  _wcslwr_s(lowered);
   return HashString(lowered);
 }
 
