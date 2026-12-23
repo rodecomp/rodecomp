@@ -37,20 +37,21 @@ bool UIBasicButton::Configure(int width, const char* value) {
 // INLINED
 static __forceinline void DrawButtonSkin(UIBasicButton* button, const char* left, const char* middle, const char* right) {
   button->DrawBitmap(0, 0, dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(left))), false);
-  const int count = (button->geometry.width - 12) / 6 + 1;
+  constexpr int skinTileWidth = 6;
+  const int count = (button->geometry.width - 2 * skinTileWidth) / skinTileWidth + 1;
 
   for (int index = 1; index <= count; ++index) {
     if (index == count) {
       auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(middle)));
-      button->DrawBitmap(button->geometry.width - 12, 0, bitmap, false);
+      button->DrawBitmap(button->geometry.width - 2 * skinTileWidth, 0, bitmap, false);
     } else {
       auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(middle)));
-      button->DrawBitmap(index * 6, 0, bitmap, false);
+      button->DrawBitmap(index * skinTileWidth, 0, bitmap, false);
     }
   }
 
   auto* bitmap = dynamic_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(right)));
-  button->DrawBitmap(button->geometry.width - 6, 0, bitmap, false);
+  button->DrawBitmap(button->geometry.width - skinTileWidth, 0, bitmap, false);
 }
 
 // OFFSET: 0x0085B230
