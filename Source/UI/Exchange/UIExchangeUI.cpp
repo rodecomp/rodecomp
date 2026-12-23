@@ -574,18 +574,19 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
   CUIStaticText* highlight;
   CUIStaticText* label;
   CUIStaticText* shadow;
-  volatile int zeny;
+  int zeny;
   if (mine) {
     label = this->ownZenyText;
-    shadow = this->ownZenyShadow;
     highlight = this->ownZenyHighlight;
+    shadow = this->ownZenyShadow;
     zeny = g_session.exchangeMoney;
   } else {
+    highlight = this->partnerZenyHighlight;
     label = this->partnerZenyText;
     shadow = this->partnerZenyShadow;
-    highlight = this->partnerZenyHighlight;
     zeny = g_session.otherExchangeMoney;
   }
+  const std::int64_t amount = zeny;
 
   char text[24];
   FormatGroupedInteger(zeny, text, sizeof(text));
@@ -593,7 +594,7 @@ void CUIExchangeUI::UpdateZeny(bool mine) {
   label->SetText(text);
   shadow->SetText(text);
 
-  const std::uint32_t color = PriceColor(zeny).primary;
+  const std::uint32_t color = PriceColor(amount).primary;
   highlight->SetColor(color);
   label->SetColor(color);
 }
