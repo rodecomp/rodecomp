@@ -2388,14 +2388,7 @@ void UIDisplayCharacter::OnCreate(int width, int height) {
     this->CreateButtons();
   }
 
-  this->robe = g_session.m_robe;
-  this->head = g_session.m_head;
-  this->job = g_session.m_bodyCostume;
-  this->headPalette = g_session.m_headPalette;
-  this->bodyStyle = g_session.m_bodyStyle;
-  this->topAccessory = g_session.m_accessory2;
-  this->middleAccessory = g_session.m_accessory3;
-  this->bottomAccessory = g_session.m_accessory;
+  this->LoadSessionStyle();
   this->shadow.x = static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.55f) - 40.0f);
   this->shadow.y = static_cast<int>(std::round(static_cast<float>(this->geometry.height) * 0.877f) - 17.0f);
 }

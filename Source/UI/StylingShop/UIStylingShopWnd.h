@@ -45,7 +45,7 @@ public:
   ~UIDisplayCharacter() override;
   UIDisplayCharacter();
   explicit UIDisplayCharacter(bool hideFavoriteButton);
-  __declspec(noinline) void LoadSessionStyle();
+  void LoadSessionStyle();
   void CopyStyle(const UIDisplayCharacter* other);
   void LoadCostumes();
   void SelectNextStyle(const char* table, int* goods);
