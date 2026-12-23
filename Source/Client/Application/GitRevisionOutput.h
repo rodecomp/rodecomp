@@ -7,13 +7,7 @@
 class CGitRevisionOutput {
 public:
   CGitRevisionOutput();
-  // INLINED
-  virtual ~CGitRevisionOutput() {
-    if (this->m_bitmap) {
-      delete this->m_bitmap;
-      this->m_bitmap = nullptr;
-    }
-  }
+  virtual ~CGitRevisionOutput();
 
   static bool CreateInstance();
   static void DestroyInstance();

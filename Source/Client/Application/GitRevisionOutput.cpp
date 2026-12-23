@@ -38,6 +38,15 @@ CGitRevisionOutput::CGitRevisionOutput() : m_bitmap(nullptr) {
   this->m_isValid = true;
 }
 
+// OFFSET: 0x00642710
+// FUNCTION: fn_52689
+CGitRevisionOutput::~CGitRevisionOutput() {
+  if (this->m_bitmap) {
+    delete this->m_bitmap;
+    this->m_bitmap = nullptr;
+  }
+}
+
 // OFFSET: 0x00642770
 // FUNCTION: fn_52137
 bool CGitRevisionOutput::CreateInstance() {
