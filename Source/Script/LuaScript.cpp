@@ -160,20 +160,12 @@ int SetSubChatWndOption(lua_State* state) {
   return 1;
 }
 
-// INLINED
-static CGameSettingsMgr* GameSettingsInstance() {
-  if (Singleton<CGameSettingsMgr>::s_instance == nullptr) {
-    Singleton<CGameSettingsMgr>::s_instance = new (std::nothrow) CGameSettingsMgr;
-  }
-  return Singleton<CGameSettingsMgr>::s_instance;
-}
-
 // OFFSET: 0x00AFF020
 // FUNCTION: fn_18351
 int SetCmdOnOffList(lua_State* state) {
   const char* name = luaL_checkstring(state, 1);
   const bool enabled = luaL_checknumber(state, 2) != 0.0;
-  GameSettingsInstance();
+  CGameSettingsMgr::GetInstance();
   const int optionId = SetOption(name, enabled);
   if (optionId != TT_UNKNOWN) {
     if (optionId == TT_MIN_EFFECT_ON_OFF) {
@@ -188,7 +180,7 @@ int SetCmdOnOffList(lua_State* state) {
 // FUNCTION: fn_18350
 int GetCmdOnOffValue(lua_State* state) {
   const char* name = luaL_checkstring(state, 1);
-  GameSettingsInstance();
+  CGameSettingsMgr::GetInstance();
   const auto option = FindServiceOption(name);
   lua_pushnumber(state, option.first != 3 ? static_cast<double>(option.second != 0) : -1.0);
   return 1;
