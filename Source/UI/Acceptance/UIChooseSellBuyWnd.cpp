@@ -4989,7 +4989,7 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         } else if (this->m_edit->itemTags != nullptr) {
           g_windowMgr.SetChatInputText(this->m_edit->itemTags->linkedText.c_str());
         } else {
-          g_windowMgr.chatInputText.assign(text, std::strlen(text));
+          g_windowMgr.SetChatInputText(text);
         }
 
         modeMgr.currentMode->SendMsg(MM_WHISPERMSG, reinterpret_cast<std::intptr_t>(this->m_target.c_str()), 0, 0, 0);
