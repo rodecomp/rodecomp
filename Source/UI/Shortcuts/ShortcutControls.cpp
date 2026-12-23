@@ -4,6 +4,7 @@
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <algorithm>
@@ -32,9 +33,9 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->AddChild(this->m_bank);
 
   this->m_decrease = new UIBitmapButton();
-  this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_normal.bmp", 0, 0);
-  this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_over.bmp", 1, 0);
-  this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_press.bmp", 2, 0);
+  this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_decrease->SetBitmap("유저인터페이스\\Shortcut\\btn_minus_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_decrease->SetSize(this->m_decrease->BitmapWidth(), this->m_decrease->BitmapHeight());
   this->m_decrease->SetId(ID_MINUS);
   UIBitmapButton* decreaseButton = this->m_decrease;
@@ -45,10 +46,10 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->AddChild(this->m_decrease);
 
   this->m_increase = new UIBitmapButton();
-  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_normal.bmp", 0, 0);
-  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_over.bmp", 1, 0);
-  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_press.bmp", 2, 0);
-  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_disable.bmp", 3, 0);
+  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_increase->SetBitmap("유저인터페이스\\Shortcut\\btn_plus_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_increase->SetSize(this->m_increase->BitmapWidth(), this->m_increase->BitmapHeight());
   this->m_increase->SetId(ID_PLUS);
   UIBitmapButton* increaseButton = this->m_increase;
@@ -61,9 +62,9 @@ void UIShortCutWnd::OnCreate(int, int) {
   std::fill_n(this->m_itemSlots, 9, nullptr);
 
   this->m_showItems = new UIBitmapButton();
-  this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_normal.bmp", 0, 0);
-  this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_normal.bmp", 1, 0);
-  this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_press.bmp", 2, 0);
+  this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_normal.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_showItems->SetBitmap("유저인터페이스\\Shortcut\\btn_open_itemslot_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_showItems->SetSize(this->m_showItems->BitmapWidth(), this->m_showItems->BitmapHeight());
   this->m_showItems->SetId(ID_SHOW_ITEM_SLOTS);
   UIBitmapButton* showItemsButton = this->m_showItems;
@@ -74,9 +75,9 @@ void UIShortCutWnd::OnCreate(int, int) {
   this->AddChild(this->m_showItems);
 
   this->m_hideItems = new UIBitmapButton();
-  this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_normal.bmp", 0, 0);
-  this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_normal.bmp", 1, 0);
-  this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_press.bmp", 2, 0);
+  this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_normal.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_hideItems->SetBitmap("유저인터페이스\\Shortcut\\btn_close_itemslot_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_hideItems->SetSize(this->m_hideItems->BitmapWidth(), this->m_hideItems->BitmapHeight());
   this->m_hideItems->SetId(ID_HIDE_ITEM_SLOTS);
   UIBitmapButton* hideItemsButton = this->m_hideItems;
