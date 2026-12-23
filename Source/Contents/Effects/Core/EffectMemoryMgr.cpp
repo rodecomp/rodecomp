@@ -20,7 +20,8 @@ class CEffectMemoryMgr {
     }
   }
 
-  // INLINED
+  // OFFSET: 0x00B818B0
+  // FUNCTION: fn_52927
   virtual ~CEffectMemoryMgr() {
     this->Destroy();
   }
