@@ -37,7 +37,7 @@ const char* g_mcStoreInfoBackupSavePoolName = OBFUSCATE_TEXT("MerchantStoreInfor
 // FUNCTION: fn_04241
 CMCStoreInfoBackupLoadAsyncWork::CMCStoreInfoBackupLoadAsyncWork()
     : NAsyncWork(g_mcStoreInfoBackupLoadPoolName), m_accountId(0), m_characterId(0),
-      m_diagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0xF535E561137F138DULL)), loadSource, 28), m_type(0) {
+      m_diagnostic(false, std::string(OBFUSCATE_KEY("unknwon", 0xF535E561137F138DULL).Text()), loadSource, 28), m_type(0) {
 }
 
 // OFFSET: 0x00607E10
@@ -62,7 +62,7 @@ void CMCStoreInfoBackupLoadAsyncWork::Bind(
   this->m_url = url;
   this->m_token = token;
   this->m_response = "";
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0xD3E5516F89F161D1ULL)), loadSource, 55);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY("unknwon", 0xD3E5516F89F161D1ULL).Text()), loadSource, 55);
   this->m_type = type;
 }
 
@@ -78,15 +78,15 @@ bool CMCStoreInfoBackupLoadAsyncWork::Execute() {
   StringFormat(type, sizeof(type), _TRUNCATE, "%d", this->m_type);
 
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x2B8725D7E95325F5ULL), account, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x899D11BB83695B0DULL), character, 4);
+  handler.AddField(OBFUSCATE_KEY("AID", 0x2B8725D7E95325F5ULL).Text(), account, 4);
+  handler.AddField(OBFUSCATE_KEY("GID", 0x899D11BB83695B0DULL).Text(), character, 4);
   handler.AddField(OBFUSCATE_SOURCE_TEXT("AuthToken", 0xBDADDD87C5A50B6BULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("Type", 0x7989830DE73B9DBDULL), type, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x2F2701A7E56D3D89ULL), name, 4);
+  handler.AddField(OBFUSCATE_KEY("Type", 0x7989830DE73B9DBDULL).Text(), type, 4);
+  handler.AddField(OBFUSCATE_KEY("WorldName", 0x2F2701A7E56D3D89ULL).Text(), name, 4);
 
   if (handler.Perform() == 0) {
     this->m_response = handler.Response();
-    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_BYTES_TEXT("good", 0x6B3301E1A3079125ULL)), loadSource, 115);
+    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_KEY("good", 0x6B3301E1A3079125ULL).Text()), loadSource, 115);
   }
 
   return false;
@@ -127,7 +127,7 @@ void CMCStoreInfoBackupSaveAsyncWork::Bind(
   this->m_url = url;
   this->m_token = token;
   this->m_data = data;
-  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("unknwon", 0x490FFB43A12F0DB9ULL)), saveSource, 57);
+  this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY("unknwon", 0x490FFB43A12F0DB9ULL).Text()), saveSource, 57);
   this->m_type = type;
 }
 
@@ -143,18 +143,18 @@ bool CMCStoreInfoBackupSaveAsyncWork::Execute() {
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
 
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0xD3755DD95F47A909ULL), account, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("GID", 0x31D7C1EDA345E36DULL), character, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xD98F03A52D35636DULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0x0F0F8B6B8F9D19D1ULL), name, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("Type", 0x3375B1C7DBB5FD55ULL), type, 4);
-  handler.AddField(OBFUSCATE_ARRAY("data", 0x1D6D75EDE7CD311FULL, char).Text(), this->m_data, 4);
+  handler.AddField(OBFUSCATE_KEY("AID", 0xD3755DD95F47A909ULL).Text(), account, 4);
+  handler.AddField(OBFUSCATE_KEY("GID", 0x31D7C1EDA345E36DULL).Text(), character, 4);
+  handler.AddField(OBFUSCATE_KEY("AuthToken", 0xD98F03A52D35636DULL).Text(), this->m_token, 4);
+  handler.AddField(OBFUSCATE_KEY("WorldName", 0x0F0F8B6B8F9D19D1ULL).Text(), name, 4);
+  handler.AddField(OBFUSCATE_KEY("Type", 0x3375B1C7DBB5FD55ULL).Text(), type, 4);
+  handler.AddField(OBFUSCATE_KEY("data", 0x1D6D75EDE7CD311FULL).Text(), this->m_data, 4);
 
   if (handler.Perform() != 0) {
-    this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("fail", 0x59278F63D79F3DA1ULL)), saveSource, 112);
+    this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY("fail", 0x59278F63D79F3DA1ULL).Text()), saveSource, 112);
     this->m_response = handler.Response();
   } else {
-    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_BYTES_TEXT("good", 0x812BE72BCD5707B7ULL)), saveSource, 122);
+    this->m_diagnostic = AsyncDiagnostic(true, std::string(OBFUSCATE_KEY("good", 0x812BE72BCD5707B7ULL).Text()), saveSource, 122);
     this->m_response = handler.Response();
   }
 
