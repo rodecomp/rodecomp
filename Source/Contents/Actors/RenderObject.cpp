@@ -3869,8 +3869,22 @@ void CGrannyCorpse3d::Load() {
   this->control = this->model->PlayAnimation(3, this->instance, this->control, 1);
 }
 
+// OFFSET: 0x00CC5390
+// FUNCTION: fn_52472
 CGrannyCorpse3d::~CGrannyCorpse3d() {
-  this->Unload();
+  this->model->FreeControl(this->control);
+  for (int mesh = 0; mesh < 30; ++mesh) {
+    RenderCommand* command = this->commands[mesh];
+    if (command != nullptr) {
+      command->FreeVertices();
+      delete command;
+      this->commands[mesh] = nullptr;
+      delete this->vertices[mesh];
+      this->vertices[mesh] = nullptr;
+    }
+  }
+
+  GrannyFreeModelInstance(this->instance);
 }
 
 // OFFSET: 0x00CC57A0
