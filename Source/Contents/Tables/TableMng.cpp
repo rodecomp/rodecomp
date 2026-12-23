@@ -25,6 +25,8 @@ CTableMng::CTableMng() {
   this->m_entryQueue.clear();
 }
 
+// OFFSET: 0x00CA34E0
+// FUNCTION: fn_52709
 CTableMng::~CTableMng() {
   this->Clear();
 }
