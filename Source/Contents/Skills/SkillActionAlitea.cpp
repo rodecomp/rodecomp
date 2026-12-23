@@ -1822,9 +1822,9 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       }
 
       const int pick = std::rand() % 3;
-      const float& offset = g_featherOffsets[pick >= 0 ? pick : 0];
+      const vector3d ahead = forward * g_featherOffsets[pick >= 0 ? pick : 0];
       const float step = static_cast<float>(column);
-      const vector3d position = {right.x * step + baseX + offset * forward.x, right.y * step + baseY + offset * forward.y, right.z * step + baseZ + offset * forward.z};
+      const vector3d position = {right.x * step + baseX + ahead.x, right.y * step + baseY + ahead.y, right.z * step + baseZ + ahead.z};
       int jitter = std::rand() % 101;
       if (jitter < 0) {
         jitter = 0;
