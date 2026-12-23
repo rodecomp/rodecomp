@@ -216,7 +216,7 @@ public:
   int UpdateOwnedDecomItems();
   void SetCurRuneSet(int tagId, int runeSetId, int grade, int slotCount);
   void SetCurSlotCount(const int& count);
-  __declspec(noinline) void SetSelectTag(int tagId);
+  void SetSelectTag(int tagId);
   void SetRequestPending(bool pending);
   int SetRuneGrade(int tagId, int type, std::int64_t id, int grade, int gradeLevel);
   bool SetRewardStep(int tagId, std::int64_t id, int step);

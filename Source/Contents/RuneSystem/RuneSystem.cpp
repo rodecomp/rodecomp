@@ -703,12 +703,8 @@ void CRuneSystemMgr::LoadDefaultTag() {
   script.Open();
   if (script.Load("System\\Rune\\runesystemInfo", false, true)) {
     int tagId = 0;
-    if (script.Call("GetDefultTag", ">d", &tagId) && !this->m_tags.empty()) {
-      if (this->GetTag(tagId)) {
-        this->m_selectTag = tagId;
-      } else {
-        this->m_selectTag = this->m_tags.front()->m_id;
-      }
+    if (script.Call("GetDefultTag", ">d", &tagId)) {
+      this->SetSelectTag(tagId);
     }
   }
 
