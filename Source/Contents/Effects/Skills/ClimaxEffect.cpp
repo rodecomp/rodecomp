@@ -36,31 +36,31 @@ void CClimaxEffect::Close() {
 void CClimaxEffect::Open() {
   this->retained = 1;
 
-  CParticle* particle = CreateEZ2STRParticle(&this->positionVector, 5);
-  static_cast<CEZ2STRParticle*>(particle)->Load("climax\\climax\\climax.str");
-  static_cast<CEZ2STRParticle*>(particle)->m_loop = true;
+  CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  particle->Load("climax\\climax\\climax.str");
+  particle->m_loop = true;
   this->particles[0] = particle;
 
-  CParticle* bottom = CreateEZ2STRParticle(&this->positionVector, 13);
+  CEZ2STRParticle* bottom = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
   switch (this->effectLevel) {
     case 1:
-      static_cast<CEZ2STRParticle*>(bottom)->Load("climax\\climax_bottom\\climax_bottom_1.str");
+      bottom->Load("climax\\climax_bottom\\climax_bottom_1.str");
       break;
     case 2:
-      static_cast<CEZ2STRParticle*>(bottom)->Load("climax\\climax_bottom\\climax_bottom_2.str");
+      bottom->Load("climax\\climax_bottom\\climax_bottom_2.str");
       break;
     case 3:
-      static_cast<CEZ2STRParticle*>(bottom)->Load("climax\\climax_bottom\\climax_bottom_3.str");
+      bottom->Load("climax\\climax_bottom\\climax_bottom_3.str");
       break;
     case 4:
-      static_cast<CEZ2STRParticle*>(bottom)->Load("climax\\climax_bottom\\climax_bottom_4.str");
+      bottom->Load("climax\\climax_bottom\\climax_bottom_4.str");
       break;
     case 5:
-      static_cast<CEZ2STRParticle*>(bottom)->Load("climax\\climax_bottom\\climax_bottom_5.str");
+      bottom->Load("climax\\climax_bottom\\climax_bottom_5.str");
       break;
   }
 
-  static_cast<CEZ2STRParticle*>(bottom)->m_loop = true;
+  bottom->m_loop = true;
   this->particles[1] = bottom;
   this->AddEvent(EFFECT_EVENT_SOUND, "effect\\AG_CLIMAX.wav", 0, 0);
 }
@@ -145,7 +145,7 @@ void CClimaxEffect::OnProcess() {
     particle->position.y = this->position[1];
     particle->position.z = this->position[2];
 
-    this->ProcessEmitter(static_cast<CEZ2STRParticle*>(this->particles[index]));
+    this->ProcessEmitter(this->particles[index]);
 
     ++this->particles[index]->elapsedFrames;
   }
@@ -163,6 +163,6 @@ __forceinline void CClimaxEffect::RenderEmitter(CEZ2STRParticle* emitter) {
 // FUNCTION: fn_07053
 void CClimaxEffect::Render() {
   for (int index = 0; index < 2; ++index) {
-    this->RenderEmitter(static_cast<CEZ2STRParticle*>(this->particles[index]));
+    this->RenderEmitter(this->particles[index]);
   }
 }
