@@ -39,12 +39,11 @@ void CMCStoreInfoBackup::Clear() {
 // OFFSET: 0x00606BB0
 // FUNCTION: fn_04234
 int CMCStoreInfoBackup::Restore(unsigned char wholeItem, int maximum) {
-  CSession& lists = g_session;
   int examined = 0;
   auto saved = this->items.begin();
 
   for (; saved != this->items.end() && maximum > examined; ++examined) {
-    std::pair<bool, ITEM_INFO> found = lists.FindMerchantMyShopItem(*saved, wholeItem);
+    std::pair<bool, ITEM_INFO> found = g_session.FindMerchantMyShopItem(*saved, wholeItem);
 
     if (!found.first) {
       saved = this->items.erase(saved);
@@ -56,8 +55,8 @@ int CMCStoreInfoBackup::Restore(unsigned char wholeItem, int maximum) {
     }
 
     if (found.second.itemIndex != 0) {
-      lists.AddMerchantPurchaseSavedItem(found.second, wholeItem, 0);
-      lists.RemoveMerchantMyShopItem(found.second, wholeItem, 0);
+      g_session.AddMerchantPurchaseSavedItem(found.second, wholeItem, 0);
+      g_session.RemoveMerchantMyShopItem(found.second, wholeItem, 0);
     }
 
     ++saved;
