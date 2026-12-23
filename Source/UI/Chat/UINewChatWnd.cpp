@@ -564,7 +564,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       }
 
       if (this->m_whisperEdit->Length() != 0 && buffer[0] != '/') {
-        g_windowMgr.chatInputText = buffer;
+        g_windowMgr.SetChatInputText(buffer);
         CMode* mode = g_modeMgr.currentMode;
         mode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(this->m_whisperEdit->Text()), 0, 0, 0);
       } else if (g_session.ProcessEmotionShortcut(buffer) == 0) {

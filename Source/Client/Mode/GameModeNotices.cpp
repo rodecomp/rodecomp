@@ -8757,7 +8757,7 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
         std::string reply(LookupMessage(MSI_AUTO_MSG2));
         reply.append(g_session.autoReplyText.c_str());
         const char* replyText = reply.c_str();
-        g_windowMgr.chatInputText.assign(replyText, std::strlen(replyText));
+        g_windowMgr.SetChatInputText(replyText);
         g_modeMgr.currentMode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
       }
     }

@@ -992,12 +992,6 @@ int UITalkboxTrapInputWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
   }
 }
 
-// OFFSET: 0x008C1ED0
-// FUNCTION: fn_11818
-void UIWindowMgr::SetChatInputText(const char* text) {
-  this->chatInputText = text;
-}
-
 // OFFSET: 0x008C35A0
 // FUNCTION: fn_11824
 void UIChatRoomWnd::StoreInfo() {

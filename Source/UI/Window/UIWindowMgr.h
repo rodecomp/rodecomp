@@ -664,7 +664,11 @@ public:
   void RegisterWindow(UIWindow* window);
   void UnregisterWindow(UIWindow* window);
   void InvalidateRegisteredWindows();
-  void SetChatInputText(const char* text);
+  // OFFSET: 0x008C1ED0
+  // FUNCTION: fn_11818
+  void SetChatInputText(const char* text) {
+    this->chatInputText = text;
+  }
   void Destroy(UIWindow* window);
   void ForgetWindowReferences(UIWindow* removed);
   void DeferDeletion(UIWindow* window);

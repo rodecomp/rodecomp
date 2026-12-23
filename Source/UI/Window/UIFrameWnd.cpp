@@ -843,7 +843,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       }
 
       if (this->memberList->selected != -1 && buffer[0] != '/' && !self) {
-        g_windowMgr.chatInputText = buffer;
+        g_windowMgr.SetChatInputText(buffer);
         const std::string name = this->memberList->lines[this->memberList->selected];
         g_modeMgr.currentMode->SendMsg(MM_WHISPERMSG, reinterpret_cast<int>(name.c_str()), 0, 0, 0);
       } else {

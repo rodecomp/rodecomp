@@ -163,7 +163,7 @@ bool ForbiddenWords::CheckAndMask(char* text) const {
       std::string masked = "";
       g_forbiddenWords.Mask(text, &masked);
     }
-    g_windowMgr.chatInputText = text;
+    g_windowMgr.SetChatInputText(text);
   }
   return true;
 }
