@@ -260,7 +260,7 @@ void CGifRes::Unload() {
   this->image.width = 0;
   this->image.alpha = 0;
   if (this->image.auxiliary) {
-    delete[] static_cast<unsigned char*>(this->image.auxiliary);
+    delete[] this->image.auxiliary;
   }
 
   this->image.auxiliary = nullptr;

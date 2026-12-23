@@ -70,7 +70,7 @@ bool CBitmapRes::CreateAuxiliary(int mode) {
           blue = 200;
         }
       }
-      static_cast<std::uint32_t*>(this->image.auxiliary)[this->image.width * y + x] = Color(alpha, red, green, blue);
+      this->image.auxiliary[this->image.width * y + x] = Color(alpha, red, green, blue);
     }
   }
   return true;
@@ -89,7 +89,7 @@ std::uint32_t CBitmapRes::Pixel(int x, int y) const {
 // FUNCTION: fn_07874
 void CBitmapRes::ClearAuxiliary() {
   if (this->image.auxiliary) {
-    delete[] static_cast<std::uint32_t*>(this->image.auxiliary);
+    delete[] this->image.auxiliary;
     this->image.auxiliary = nullptr;
   }
 }
