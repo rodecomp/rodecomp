@@ -194,12 +194,9 @@ UIMakeCharWnd::UIMakeCharWnd()
   this->m_info.sex = static_cast<unsigned char>(g_session.m_sex);
 
   const int* preset = reinterpret_cast<const int*>(g_modeMgr.currentMode->SendMsg(LMM_GET_CHAR_PARAM, 0, 0, 0, 0));
-  this->m_info.stats[0] = static_cast<unsigned char>(preset[0]);
-  this->m_info.stats[1] = static_cast<unsigned char>(preset[1]);
-  this->m_info.stats[2] = static_cast<unsigned char>(preset[2]);
-  this->m_info.stats[3] = static_cast<unsigned char>(preset[3]);
-  this->m_info.stats[4] = static_cast<unsigned char>(preset[4]);
-  this->m_info.stats[5] = static_cast<unsigned char>(preset[5]);
+  for (int index = 0; index < 6; ++index) {
+    this->m_info.stats[index] = static_cast<unsigned char>(preset[index]);
+  }
   this->m_info.headPalette = static_cast<std::int16_t>(preset[6]);
   this->m_info.head = static_cast<std::int16_t>(preset[7]);
 
@@ -3245,10 +3242,9 @@ UIReplayRECControlWnd::UIReplayRECControlWnd(int mode)
 UISelectReplayDataWnd::UISelectReplayDataWnd() : UIFrameWnd(0) {
   this->m_list = nullptr;
   this->m_serverButton = nullptr;
-  this->m_texts[0] = nullptr;
-  this->m_texts[1] = nullptr;
-  this->m_texts[2] = nullptr;
-  this->m_texts[3] = nullptr;
+  for (int index = 0; index < 4; ++index) {
+    this->m_texts[index] = nullptr;
+  }
 }
 
 // OFFSET: 0x008A4640
@@ -4265,12 +4261,9 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       mode->SendMsg(LMM_SET_MAKING_CHAR_NAME, reinterpret_cast<int>(this->m_nameEdit->Text()), 0, 0, 0);
       {
         int values[8];
-        values[0] = this->m_info.stats[0];
-        values[1] = this->m_info.stats[1];
-        values[2] = this->m_info.stats[2];
-        values[3] = this->m_info.stats[3];
-        values[4] = this->m_info.stats[4];
-        values[5] = this->m_info.stats[5];
+        for (int i = 0; i < 6; ++i) {
+          values[i] = this->m_info.stats[i];
+        }
         values[6] = this->m_info.headPalette;
         values[7] = this->m_info.head;
         mode->SendMsg(LMM_SET_CHAR_PARAM, reinterpret_cast<int>(values), 0, 0, 0);
