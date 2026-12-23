@@ -146,11 +146,12 @@ __forceinline void NFileLog::Append(const char* file, int line, const char* mess
 
   char filename[1024]{};
   int index = this->fileIndex;
+  int& loggedYear = this->year;
   const int year = currentTime.wYear;
   const int month = currentTime.wMonth;
   const int day = currentTime.wDay;
-  if (this->year != year || this->month != month || this->day != day) {
-    this->year = year;
+  if (loggedYear != year || this->month != month || this->day != day) {
+    loggedYear = year;
     this->month = month;
     this->day = day;
     this->fileIndex = 0;
