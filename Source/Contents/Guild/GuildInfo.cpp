@@ -13,6 +13,15 @@
 
 #include <cstring>
 
+template <>
+// OFFSET: 0x00AE3B40
+// FUNCTION: fn_52606
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<GuildInfo::Unknown00ECEntry, void*>>>::~_Alloc_construct_ptr() {
+  if (this->_Ptr) {
+    this->_Al.deallocate(this->_Ptr, 1);
+  }
+}
+
 // OFFSET: 0x004A8870
 // FUNCTION: fn_48933
 // GLOBAL: gl_25465
