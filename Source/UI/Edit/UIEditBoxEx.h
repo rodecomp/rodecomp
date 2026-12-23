@@ -77,6 +77,7 @@ public:
       : CUIControl(), backgroundColor(0xF7F7F7), borderColor(0xC6C6C6), borderWidth(1), editLeft(0), editTop(0), editRight(0), editBottom(0),
         edit(nullptr), onSubmit() {
   }
+  CUIEditBoxEx(const CUIEditBoxEx& other);
 
   ~CUIEditBoxEx() override;
   void Resize(int width, int height) override;

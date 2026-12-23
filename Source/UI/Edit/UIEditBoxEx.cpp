@@ -14,6 +14,19 @@
 // GLOBAL: gl_29987
 static const std::string s_editExLowerItemLinkClose = "</iteml>";
 
+// OFFSET: 0x009E3A60
+// FUNCTION: fn_52717
+CUIEditBoxEx::CUIEditBoxEx(const CUIEditBoxEx& other)
+    : CUIControl(), backgroundColor(0xF7F7F7), borderColor(0xC6C6C6), borderWidth(1), editLeft(0), editTop(0), editRight(0), editBottom(0),
+      edit(nullptr), onSubmit() {
+  const unsigned char multiline = other.edit ? other.edit->multiline : 0;
+  this->Create(other.geometry.width, other.geometry.height, multiline);
+  this->SetBackgroundColor(other.backgroundColor);
+  this->SetBorderColor(other.borderColor);
+  this->SetBorderWidth(other.borderWidth);
+  this->SetEditBounds(other.editLeft, other.editTop, other.editRight, other.editBottom);
+}
+
 // OFFSET: 0x009E4110
 // FUNCTION: fn_51249
 CUIEditCtrlEx::~CUIEditCtrlEx() = default;
