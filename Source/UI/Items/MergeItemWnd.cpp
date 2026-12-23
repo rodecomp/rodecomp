@@ -20,6 +20,7 @@
 #include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "UI/Window/UIResizer.h"
@@ -125,17 +126,17 @@ void CMergeItemWnd::Create() {
 // FUNCTION: fn_09664
 void CMergeItemWnd::CreateControls() {
   this->m_mergeButton = new UIBitmapButton();
-  this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok.bmp", 0, 0);
-  this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", 1, 0);
-  this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", 2, 0);
+  this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_mergeButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_mergeButton->SetSize(this->m_mergeButton->BitmapWidth(), this->m_mergeButton->BitmapHeight());
   this->m_mergeButton->SetId(ID_OK);
   this->AddChild(this->m_mergeButton);
 
   this->m_cancelButton = new UIBitmapButton();
-  this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", 0, 0);
-  this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", 1, 0);
-  this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", 2, 0);
+  this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_cancelButton->SetSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
   this->m_cancelButton->SetId(ID_CANCEL);
   this->AddChild(this->m_cancelButton);
@@ -150,7 +151,7 @@ void CMergeItemWnd::CreateControls() {
   this->AddChild(this->m_resizer);
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(1, 1, 1, 1);
+  this->m_scrollBar->Configure(1, 1, SCROLLBAR_VERTICAL, 1);
   this->AddChild(this->m_scrollBar);
 }
 
