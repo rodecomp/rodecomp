@@ -873,12 +873,9 @@ void UIWindow::PlaceBeside(UIWindow* anchor) {
     return;
   }
 
-  int x = anchor->geometry.x;
-  int y = anchor->geometry.y;
-  for (UIWindow* node = anchor->parent; node; node = node->parent) {
-    x += node->geometry.x;
-    y += node->geometry.y;
-  }
+  int x = 0;
+  int y = 0;
+  anchor->ToScreen(x, y);
 
   if (this->geometry.width + anchor->geometry.width + x <= g_renderer->viewport.width) {
     x += anchor->geometry.width;

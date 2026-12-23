@@ -137,7 +137,7 @@ public:
   std::string StripColorCodes(const char* text, unsigned bytes);
   void BroadcastMsg3();
   void PropagateMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4);
-  __declspec(noinline) void ToScreen(int& x, int& y) const;
+  void ToScreen(int& x, int& y) const;
   tagPOINT ScreenToParent(int x, int y) const;
   void PlaceBeside(UIWindow* anchor);
   bool CalculateUIPosNearSide(UIWindow* anchor);
