@@ -37,10 +37,6 @@ inline CTagPrototype::CTagPrototype(int type, std::string opening, std::string c
 }
 
 // INLINED
-inline STagString::~STagString() {
-}
-
-// INLINED
 inline STagString::STagString() {
 }
 

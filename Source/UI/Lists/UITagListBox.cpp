@@ -28,6 +28,10 @@
 UITagListBox::STagInfoV2::~STagInfoV2() {
 }
 
+// OFFSET: 0x009B77F0
+// FUNCTION: fn_52474
+STagString::~STagString() = default;
+
 // OFFSET: 0x009B7A10
 // FUNCTION: fn_13869
 void UITagListBox::AddLine(const char* text) {
