@@ -615,12 +615,9 @@ int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
         CMode* mode = g_modeMgr.currentMode;
         mode->SendMsg(LMM_SET_MAKING_CHAR_NAME, reinterpret_cast<int>(this->m_nameEdit->Text()), 0, 0, 0);
         int payload[8];
-        payload[0] = this->m_character.stats[0];
-        payload[1] = this->m_character.stats[1];
-        payload[2] = this->m_character.stats[2];
-        payload[3] = this->m_character.stats[3];
-        payload[4] = this->m_character.stats[4];
-        payload[5] = this->m_character.stats[5];
+        for (int index = 0; index < 6; ++index) {
+          payload[index] = this->m_character.stats[index];
+        }
         payload[6] = this->m_character.headPalette;
         payload[7] = this->m_character.head;
         mode->SendMsg(LMM_SET_CHAR_PARAM, reinterpret_cast<int>(payload), 0, 0, 0);
