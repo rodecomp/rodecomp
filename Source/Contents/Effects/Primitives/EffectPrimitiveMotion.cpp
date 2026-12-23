@@ -8121,18 +8121,25 @@ void CEffectPrim::Prim3DShineLight() {
 void CEffectPrim::Prim3DSpline() {
   this->state.orgPos = this->state.master->placement.position + this->state.deltaPos2;
 
-  const vector3d start{ClientSine(static_cast<int>(this->state.longitude)) * this->state.radius + this->state.orgPos.x, this->state.orgPos.y,
-    this->state.orgPos.z - ClientCosine(static_cast<int>(this->state.longitude)) * this->state.radius};
-  const vector3d end{ClientSine(static_cast<int>(this->state.longitude + this->state.longSpeed)) * this->state.radius + this->state.orgPos.x, this->state.orgPos.y,
-    this->state.orgPos.z - ClientCosine(static_cast<int>(this->state.longitude + this->state.longSpeed)) * this->state.radius};
+  vector3d start;
+  vector3d end;
 
-  this->state.segPos[0] = start;
-  this->state.segPos[1] = {end.x, end.y + this->state.heightSpeed, end.z};
-  this->state.segPos[2] = {start.x, start.y - this->state.size, start.z};
-  this->state.segPos[3] = {end.x, end.y + this->state.heightSpeed - this->state.size, end.z};
+  start.x = this->state.orgPos.x + (this->state.radius * ClientSine(static_cast<int>(this->state.longitude)));
+  start.y = this->state.orgPos.y;
+  start.z = this->state.orgPos.z - (this->state.radius * ClientCosine(static_cast<int>(this->state.longitude)));
+
+  end.x = this->state.orgPos.x + (this->state.radius * ClientSine(static_cast<int>(this->state.longitude + this->state.longSpeed)));
+  end.y = this->state.orgPos.y;
+  end.z = this->state.orgPos.z - (this->state.radius * ClientCosine(static_cast<int>(this->state.longitude + this->state.longSpeed)));
+
+  this->state.segPos[0].Set(start.x, start.y, start.z);
+  this->state.segPos[1].Set(end.x, end.y + this->state.heightSpeed, end.z);
+  this->state.segPos[2].Set(start.x, start.y - this->state.size, start.z);
+  this->state.segPos[3].Set(end.x, end.y + this->state.heightSpeed - this->state.size, end.z);
+
   this->ProcessAlpha();
   this->ShiftSegment();
-  this->state.longitude = this->state.longSpeed + this->state.longitude;
+  this->state.longitude += this->state.longSpeed;
   this->state.deltaPos2.y += this->state.heightSpeed;
 }
 
