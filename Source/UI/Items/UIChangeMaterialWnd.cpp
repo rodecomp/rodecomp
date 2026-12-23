@@ -23,6 +23,7 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIBmpTextButton.h"
 #include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "UI/Text/ColoredText.h"
@@ -32,6 +33,7 @@
 #include "Client/Mode/ModeMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
 #include <cctype>
 #include <cstdint>
@@ -114,7 +116,7 @@ UIChangeMaterialWnd_ScrollBar::UIChangeMaterialWnd_ScrollBar() : UIScrollBar() {
 // FUNCTION: fn_03877
 void UIChangeMaterialWnd_List::OnCreate(int width, int height) {
   this->m_scrollBar = new UIChangeMaterialWnd_ScrollBar();
-  this->m_scrollBar->Configure(width - this->scrollBarWidth, 0, 1, height);
+  this->m_scrollBar->Configure(width - this->scrollBarWidth, 0, SCROLLBAR_VERTICAL, height);
   this->m_scrollBar->Show(WINDOW_HIDDEN);
   this->AddChild(this->m_scrollBar);
   this->m_pageSize = height / this->rowHeight;
@@ -734,9 +736,9 @@ __forceinline void UIChangeMaterialWnd_CheckBox::SetLabels(std::string ascending
 // FUNCTION: fn_03876
 void UIChangeMaterialWnd::OnCreate(int width, int height) {
   UIBitmapButton* close = new UIBitmapButton();
-  close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0, 0);
-  close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 1, 0);
-  close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 2, 0);
+  close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
+  close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
+  close->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
   close->SetSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(480, 16);
   close->SetId(ID_CLOSE);
@@ -754,10 +756,10 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   this->AddChild(this->searchEdit);
 
   UIBmpTextButton* search = new UIBmpTextButton();
-  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search.bmp", 0, 0);
-  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_over.bmp", 1, 0);
-  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_press.bmp", 2, 0);
-  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_disable.bmp", 3, 0);
+  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search.bmp", BUTTON_STATE_NORMAL, 0);
+  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_over.bmp", BUTTON_STATE_HOVER, 0);
+  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_press.bmp", BUTTON_STATE_PRESSED, 0);
+  search->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_search_disable.bmp", BUTTON_STATE_DISABLED, 0);
   search->SetSize(search->BitmapWidth(), search->BitmapHeight());
   SetButtonText(search, LookupMessage(MSI_SEARCH));
   search->Move(432, 259);
@@ -765,10 +767,10 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   this->AddChild(search);
 
   UIBitmapButton* refresh = new UIBitmapButton();
-  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh.bmp", 0, 0);
-  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_over.bmp", 1, 0);
-  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_press.bmp", 2, 0);
-  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_disable.bmp", 3, 0);
+  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh.bmp", BUTTON_STATE_NORMAL, 0);
+  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_over.bmp", BUTTON_STATE_HOVER, 0);
+  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
+  refresh->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_refresh_disable.bmp", BUTTON_STATE_DISABLED, 0);
   refresh->SetSize(refresh->BitmapWidth(), refresh->BitmapHeight());
   refresh->Move(476, 259);
   refresh->SetId(ID_REFRESH);
@@ -784,10 +786,10 @@ void UIChangeMaterialWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_sortBox);
 
   this->m_button = new UIBitmapButton();
-  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_start.bmp", 0, 0);
-  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_over.bmp", 1, 0);
-  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_press.bmp", 2, 0);
-  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_disable.bmp", 3, 0);
+  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_start.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_button->SetBitmap("유저인터페이스\\ChangeMaterial\\btn_change_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
   this->m_button->Move(140, 171);
   this->m_button->SetId(ID_OK);
