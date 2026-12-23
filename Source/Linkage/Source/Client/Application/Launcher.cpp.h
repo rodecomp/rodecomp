@@ -10,6 +10,7 @@ inline std::list<unsigned long>::~list() noexcept {
 }
 
 #include <vector>
+template __declspec(noinline) std::vector<unsigned int>::vector(const std::vector<unsigned int>&);
 template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
 template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
 
@@ -129,3 +130,7 @@ template NEO_PACKAGEITEM::CNeoPackageItemMgr* Singleton<NEO_PACKAGEITEM::CNeoPac
 template NEO_PACKAGEITEM::CPaidPackageItemMgr* Singleton<NEO_PACKAGEITEM::CPaidPackageItemMgr>::GetInstance();
 extern template CSelectPackageItemMgr* Singleton<CSelectPackageItemMgr>::GetInstance();
 extern template CEnchantMgr* Singleton<CEnchantMgr>::GetInstance();
+
+// OFFSET: 0x004F83E0
+// FUNCTION: fn_52558
+template bool std::_Matcher<std::string::const_iterator, char, std::regex_traits<char>, std::string::const_iterator>::_Match_pat(std::_Node_base*);
