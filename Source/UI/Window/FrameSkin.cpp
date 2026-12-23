@@ -8,6 +8,24 @@
 #include <new>
 #include <utility>
 
+template <>
+// OFFSET: 0x009E67F0
+// FUNCTION: fn_52645
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, POINT>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
+template <>
+// OFFSET: 0x009E6840
+// FUNCTION: fn_52646
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, SIZE>, void*>>>::~_Alloc_construct_ptr() {
+  if (_Ptr) {
+    _Al.deallocate(_Ptr, 1);
+  }
+}
+
 // GLOBAL: gl_25106
 template <>
 CUIRegisterMgr* Singleton<CUIRegisterMgr>::s_instance = nullptr;
