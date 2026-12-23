@@ -3126,6 +3126,12 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
     g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
     g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
     break;
+  case SU_SV_STEMSPEAR:
+    effectMgr->Spawn(0, EF_SU_SV_STEMSPEAR, source->placement.position, 0, -1, 0, 0);
+    effectMgr->Spawn(
+      source->render.accountId, EF_SU_SV_STEMSPEAR_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
+    );
+    break;
   case NC_AXETORNADO:
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
       if (effectMgr->Find(source->render.accountId, EF_MINEFFECT_AXETORNADO)) {
@@ -3233,12 +3239,6 @@ void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGame
   case SJ_PROMINENCEKICK:
     target->LaunchEffect(EF_SOLAR_EXPLOSION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SU_SV_STEMSPEAR:
-    effectMgr->Spawn(0, EF_SU_SV_STEMSPEAR, source->placement.position, 0, -1, 0, 0);
-    effectMgr->Spawn(
-      source->render.accountId, EF_SU_SV_STEMSPEAR_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
-    );
     break;
   case MT_A_MACHINE: {
     CEffect* machine = effectMgr->Find(source->render.accountId, EF_A_MACHINE);
