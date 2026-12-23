@@ -39,6 +39,11 @@ static ScreenPoint operator+(ScreenPoint a, ScreenPoint b) {
 }
 
 // INLINED
+static ScreenPoint operator-(ScreenPoint a, ScreenPoint b) {
+  return ScreenPoint(a.x - b.x, a.y - b.y);
+}
+
+// INLINED
 static ScreenPoint operator*(ScreenPoint a, float s) {
   return ScreenPoint(a.x * s, a.y * s);
 }
@@ -271,38 +276,38 @@ void UIRoMapWnd::DrawArrow(
   const float normal = 1.0f / SquareRoot(cosine * cosine + sine * sine);
   const float normalX = normal * cosine;
   const float normalY = normal * sine;
-  ScreenPoint start = from;
-  const float offsetX = static_cast<float>(bodyWidth) * normalX;
-  const float offsetY = static_cast<float>(bodyWidth) * normalY;
-  const float sideStartX = offsetX + from.x;
-  const float sideStartY = offsetY + from.y;
-  ScreenPoint sideEnd = {offsetX + to.x, offsetY + to.y};
-
+  ScreenPoint start;
+  ScreenPoint end;
+  ScreenPoint sideStart;
+  ScreenPoint sideEnd;
+  ScreenPoint mid;
+  ScreenPoint corner;
+  const ScreenPoint offset(static_cast<float>(bodyWidth) * normalX, static_cast<float>(bodyWidth) * normalY);
+  start = from;
+  end = to;
+  const ScreenPoint shifted = from + offset;
+  sideEnd = to + offset;
   while (start.x > startMin.x && startMax.x > start.x && start.y > startMin.y && startMax.y > start.y) {
     start = {start.x + dirX, start.y + dirY};
   }
-  ScreenPoint end = to;
   while (end.x > endMin.x && endMax.x > end.x && end.y > endMin.y && endMax.y > end.y) {
-    end.x -= dirX;
-    end.y -= dirY;
+    end = {end.x - dirX, end.y - dirY};
   }
-  ScreenPoint sideStart = {sideStartX, sideStartY};
+  sideStart = shifted;
   while (sideStart.x > startMin.x && startMax.x > sideStart.x && sideStart.y > startMin.y && startMax.y > sideStart.y) {
     sideStart.x += dirX;
     sideStart.y += dirY;
   }
   while (sideEnd.x > endMin.x && endMax.x > sideEnd.x && sideEnd.y > endMin.y && endMax.y > sideEnd.y) {
-    sideEnd.x -= dirX;
-    sideEnd.y -= dirY;
+    sideEnd = {sideEnd.x - dirX, sideEnd.y - dirY};
   }
 
-  ScreenPoint mid;
-  mid.x = (end.x - start.x) * progress + start.x;
-  mid.y = (end.y - start.y) * progress + start.y;
-  ScreenPoint corner;
+  const ScreenPoint reach = (end - start) * progress;
+  mid.x = reach.x + start.x;
+  mid.y = reach.y + start.y;
   if (progress != g_projectionDepthNumerator) {
-    corner.x = mid.x + offsetX;
-    corner.y = mid.y + offsetY;
+    corner.x = mid.x + offset.x;
+    corner.y = mid.y + offset.y;
   } else {
     corner.x = (sideEnd.x - sideStart.x) + sideStart.x;
     corner.y = (sideEnd.y - sideStart.y) + sideStart.y;
@@ -315,8 +320,8 @@ void UIRoMapWnd::DrawArrow(
   if (progress < g_projectionDepthNumerator) {
     const float width = static_cast<float>(bodyWidth);
     const float size = static_cast<float>(headWidth);
-    tip.x = (offsetX * g_depthAverageHalf + mid.x) - width * dirX;
-    tip.y = (offsetY * g_depthAverageHalf + mid.y) - width * dirY;
+    tip.x = (offset.x * g_depthAverageHalf + mid.x) - width * dirX;
+    tip.y = (offset.y * g_depthAverageHalf + mid.y) - width * dirY;
     const float halfX = size * normalX * g_depthAverageHalf;
     const float halfY = size * normalY * g_depthAverageHalf;
     left = {tip.x - halfX, tip.y - halfY};
