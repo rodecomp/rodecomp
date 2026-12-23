@@ -752,40 +752,6 @@ void CEZ2STRParticle::Advance(float amount) {
   }
 }
 
-// INLINED
-static __forceinline void ResetParticle(CParticle& particle) {
-  particle.red = 0xFF;
-  particle.green = 0xFF;
-  particle.blue = 0xFF;
-  particle.scale = 1.0f;
-  particle.speedParameter = 0;
-  particle.texture = nullptr;
-  particle.alpha = 0xFF;
-  particle.angle = 0;
-  particle.life = 0;
-  particle.auxiliaryParameter = 0;
-  particle.auxiliaryIndex = 0;
-  particle.elapsedFrames = 0;
-  particle.renderOptions = 0;
-  particle.offset = vector3d{0.0f, 0.0f, 0.0f};
-  particle.sourceBlend = 5;
-  particle.destinationBlend = 2;
-  particle.primitive = RenderPrimitive();
-  particle.transform.Identity();
-  particle.depthOffset = 0;
-
-  for (int i = 0; i < 4; ++i) {
-    RenderVertex& vertex = particle.vertices[i];
-    vertex.x = 0;
-    vertex.y = 0;
-    vertex.z = 0;
-    particle.corners[i] = vector3d{0.0f, 0.0f, 0.0f};
-  }
-
-  particle.InitParticleQuad(particle.vertices);
-  particle.submit = SubmitParticlePrimitive;
-}
-
 // OFFSET: 0x00B3F630
 // FUNCTION: fn_18830
 CParticle::CParticle(vector3d position, int flags) : flags(flags), position(position), motionVelocity{0.0f, 0.0f, 0.0f} {
@@ -809,7 +775,7 @@ CParticle::CParticle(vector3d position, int flags) : flags(flags), position(posi
   }
 
   this->submit = SubmitParticlePrimitive;
-  ResetParticle(*this);
+  this->Reset();
 }
 
 // OFFSET: 0x00B3F950
@@ -819,8 +785,37 @@ __declspec(noinline) CParticle::~CParticle() {
 
 // OFFSET: 0x00B3F990
 // FUNCTION: fn_18833
-__declspec(noinline) void CParticle::Reset() {
-  ResetParticle(*this);
+void CParticle::Reset() {
+  this->red = 0xFF;
+  this->green = 0xFF;
+  this->blue = 0xFF;
+  this->scale = 1.0f;
+  this->speedParameter = 0;
+  this->texture = nullptr;
+  this->alpha = 0xFF;
+  this->angle = 0;
+  this->life = 0;
+  this->auxiliaryParameter = 0;
+  this->auxiliaryIndex = 0;
+  this->elapsedFrames = 0;
+  this->renderOptions = 0;
+  this->offset = vector3d{0.0f, 0.0f, 0.0f};
+  this->sourceBlend = 5;
+  this->destinationBlend = 2;
+  this->primitive = RenderPrimitive();
+  this->transform.Identity();
+  this->depthOffset = 0;
+
+  for (int i = 0; i < 4; ++i) {
+    RenderVertex& vertex = this->vertices[i];
+    vertex.x = 0;
+    vertex.y = 0;
+    vertex.z = 0;
+    this->corners[i] = vector3d{0.0f, 0.0f, 0.0f};
+  }
+
+  this->InitParticleQuad(this->vertices);
+  this->submit = SubmitParticlePrimitive;
 }
 
 // OFFSET: 0x00B3FBF0
