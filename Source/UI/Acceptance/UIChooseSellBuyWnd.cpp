@@ -5798,10 +5798,9 @@ int UIGraffiStrboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         int area[4];
         const char* text;
       } request;
-      request.area[0] = this->area[0];
-      request.area[1] = this->area[1];
-      request.area[2] = this->area[2];
-      request.area[3] = this->area[3];
+      for (int i = 0; i < 4; ++i) {
+        request.area[i] = this->area[i];
+      }
       request.text = this->edit->Text();
       g_modeMgr.GetGameMode()->SendMsg(MM_USE_SKILL_TOGROUND_WITH_TALKBOX, reinterpret_cast<int>(&request), 0, 0, 0);
     }
@@ -5813,10 +5812,9 @@ int UIGraffiStrboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     return 0;
   case UM_SET_SKILL_INFO: {
     const int* area = reinterpret_cast<const int*>(a);
-    this->area[0] = area[0];
-    this->area[1] = area[1];
-    this->area[2] = area[2];
-    this->area[3] = area[3];
+    for (int i = 0; i < 4; ++i) {
+      this->area[i] = area[i];
+    }
     return 0;
   }
   }
@@ -10760,8 +10758,7 @@ void UInCashWnd::OnLBtnDblClk(int x, int y) {
   this->m_totalPrice -= item.realPrice * item.quantity;
   this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
 
-  const CSession& lists = g_session;
-  const int count = lists.GetNumPurchaseItems();
+  const int count = g_session.GetNumPurchaseItems();
   for (int index = 0; index < count; ++index) {
     ITEM_INFO other = g_session.GetPurchaseItemInfoBySequence(index);
     if (other.itemIndex > 0) {
@@ -10769,16 +10766,16 @@ void UInCashWnd::OnLBtnDblClk(int x, int y) {
     }
   }
 
-  if (lists.GetNumPurchaseItems() == 3) {
+  if (g_session.GetNumPurchaseItems() == 3) {
     this->m_firstOther = 0;
     this->m_otherScroll->SetPosition(0);
     this->m_otherScroll->SetRange(4, 4, 4);
     this->m_otherScroll->Invalidate();
     this->m_otherScroll->Show(WINDOW_HIDDEN);
-  } else if (lists.GetNumPurchaseItems() > 3 && lists.GetNumPurchaseItems() < 7) {
-    this->m_otherScroll->SetRange(4, 4, lists.GetNumPurchaseItems() + 1);
-    if (this->m_firstOther > lists.GetNumPurchaseItems() - 3) {
-      const int lastIndex = lists.GetNumPurchaseItems() - 3;
+  } else if (g_session.GetNumPurchaseItems() > 3 && g_session.GetNumPurchaseItems() < 7) {
+    this->m_otherScroll->SetRange(4, 4, g_session.GetNumPurchaseItems() + 1);
+    if (this->m_firstOther > g_session.GetNumPurchaseItems() - 3) {
+      const int lastIndex = g_session.GetNumPurchaseItems() - 3;
       this->m_firstOther = lastIndex;
       this->m_otherScroll->SetPosition(lastIndex);
     }
