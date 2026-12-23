@@ -151,6 +151,7 @@ public:
   std::uint32_t Uid() const {
     return this->m_uid;
   }
+  void EnableSurfaceAlpha();
   UIWindow* Root();
   UIWindow* NextFocusable(UIWindow* child);
   UIWindow* PreviousFocusable(UIWindow* child);

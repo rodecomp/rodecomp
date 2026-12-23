@@ -2296,6 +2296,14 @@ std::list<int> UIWindow::WrapFormattedText(std::string text, std::list<std::stri
   return widths;
 }
 
+// OFFSET: 0x00A836B0
+// FUNCTION: fn_52394
+void UIWindow::EnableSurfaceAlpha() {
+  if (this->geometry.surface) {
+    static_cast<CDCBitmap*>(this->geometry.surface)->SetAlpha(true);
+  }
+}
+
 // OFFSET: 0x00A836C0
 // FUNCTION: fn_17006
 int UIWindow::RestoreEditTexts(const unsigned char* data) {
