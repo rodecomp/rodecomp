@@ -733,8 +733,8 @@ void UINewChatWnd::OnLBtnUp(int x, int y) {
 // OFFSET: 0x009313F0
 // FUNCTION: fn_12704
 void UIRoMapWnd::OnLBtnUp(int x, int y) {
-  const int& mouseX = x;
-  const int& mouseY = y;
+  const int mouseX = x;
+  const int mouseY = y;
   this->fieldNames.clear();
 
   {
