@@ -2156,31 +2156,6 @@ __declspec(noinline) int CNavigationManager::Navigate(std::pair<int, int> target
   return this->RouteFromPlayer();
 }
 
-#pragma pack(push, 1)
-struct NavigationReplayHeader {
-  /* 0000 */ std::int16_t tag;
-  /* 0002 */ int size;
-
-  // INLINED
-  NavigationReplayHeader() {
-    this->Clear();
-  }
-
-  // INLINED
-  ~NavigationReplayHeader() {
-    this->Clear();
-  }
-
-  // INLINED
-  void Clear() {
-    this->tag = 0;
-    this->size = 0;
-  }
-};
-#pragma pack(pop)
-
-static_assert(sizeof(NavigationReplayHeader) == 6);
-
 // OFFSET: 0x00B9B080
 // FUNCTION: fn_19616
 int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) {
@@ -2191,102 +2166,102 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
   }
 
   std::vector<char> buffer;
-  NavigationReplayHeader header;
+  ReplayTaggedRecordHeader header;
   unsigned offset = 0;
 
   header.Clear();
-  header = *reinterpret_cast<const NavigationReplayHeader*>(data.data() + offset);
+  header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
   offset += 6;
-  if (NAVIGATION_REPLAY_BEGIN != header.tag) {
+  if (NAVIGATION_REPLAY_BEGIN != header.id) {
     offset = static_cast<unsigned>(-1);
     return static_cast<int>(offset);
   }
   while (data.size() > offset) {
       header.Clear();
-      header = *reinterpret_cast<const NavigationReplayHeader*>(data.data() + offset);
+      header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      switch (header.tag) {
+      switch (header.id) {
       case NAVIGATION_REPLAY_STATE_TARGET: {
-        const auto length = header.size + 1;
+        const auto length = header.bytes + 1;
         buffer.resize(length, 0);
-        std::memcpy(buffer.data(), data.data() + offset, header.size);
-        offset += header.size;
-        NavigationTarget target = this->ReadTarget(buffer.data(), header.size);
+        std::memcpy(buffer.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
+        NavigationTarget target = this->ReadTarget(buffer.data(), header.bytes);
         if (target.object != nullptr) {
           this->states.push_back(target);
         }
         break;
       }
       case NAVIGATION_REPLAY_CURRENT_TARGET: {
-        const auto length = header.size + 1;
+        const auto length = header.bytes + 1;
         buffer.resize(length, 0);
-        std::memcpy(buffer.data(), data.data() + offset, header.size);
-        offset += header.size;
-        this->currentTarget = this->ReadTarget(buffer.data(), header.size);
+        std::memcpy(buffer.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
+        this->currentTarget = this->ReadTarget(buffer.data(), header.bytes);
         break;
       }
       case NAVIGATION_REPLAY_SAVED_TARGET: {
-        const auto length = header.size + 1;
+        const auto length = header.bytes + 1;
         buffer.resize(length, 0);
-        std::memcpy(buffer.data(), data.data() + offset, header.size);
-        offset += header.size;
-        this->savedTarget = this->ReadTarget(buffer.data(), header.size);
+        std::memcpy(buffer.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
+        this->savedTarget = this->ReadTarget(buffer.data(), header.bytes);
         break;
       }
       case NAVIGATION_REPLAY_SAVED_CELL_X:
-        std::memcpy(&this->savedCellX, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->savedCellX, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_SAVED_CELL_Y:
-        std::memcpy(&this->savedCellY, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->savedCellY, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_EXPANDED_MAP:
-        std::memcpy(&this->expandedMap, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->expandedMap, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_VIEW_MODE:
-        std::memcpy(&this->viewMode, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->viewMode, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_DISPLAY_MODE:
-        std::memcpy(&this->displayMode, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->displayMode, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_SEARCH_TYPE:
-        std::memcpy(&this->searchType, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->searchType, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_SEARCH_TEXT: {
-        const auto length = header.size + 1;
+        const auto length = header.bytes + 1;
         buffer.resize(length, 0);
-        std::memcpy(buffer.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(buffer.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         this->searchText = buffer.data();
         break;
       }
       case NAVIGATION_REPLAY_PREVIEW_TYPE:
-        std::memcpy(&this->previewType, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->previewType, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_DRAW_ROUTE:
-        std::memcpy(&this->drawRoute, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->drawRoute, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_ROUTE_RESULT:
-        std::memcpy(&this->routeResult, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->routeResult, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_ROUTE_FLAG:
-        std::memcpy(&this->routeFlag, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->routeFlag, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_ROUTE_ENDPOINTS: {
-        const auto length = header.size + 1;
+        const auto length = header.bytes + 1;
         buffer.resize(length, 0);
-        std::memcpy(buffer.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(buffer.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         const int* route = reinterpret_cast<const int*>(buffer.data());
         const int routeX = route[2];
         const int routeY = route[3];
@@ -2306,10 +2281,10 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         break;
       }
       case NAVIGATION_REPLAY_NODE: {
-        const auto length = header.size + 1;
+        const auto length = header.bytes + 1;
         buffer.resize(length, 0);
-        std::memcpy(buffer.data(), data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(buffer.data(), data.data() + offset, header.bytes);
+        offset += header.bytes;
         CNavi_Link* node = this->ReadObject(buffer.data());
         if (node != nullptr) {
           this->nodes.push_back(node);
@@ -2317,34 +2292,34 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         break;
       }
       case NAVIGATION_REPLAY_SELECTED_NODE:
-        std::memcpy(&this->selectedNode, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->selectedNode, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8002:
-        std::memcpy(&this->includeObjects, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->includeObjects, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8003:
-        std::memcpy(&this->allowWarps, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->allowWarps, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_UNKNOWN_8004:
-        std::memcpy(&this->allowGates, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->allowGates, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_ROUTE_SIDE:
-        std::memcpy(&this->routeSide, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->routeSide, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_HIDE_WINDOW:
-        std::memcpy(&this->hideWindow, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->hideWindow, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       case NAVIGATION_REPLAY_END:
         this->ResumeRoute();
         return static_cast<int>(offset);
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
   }
