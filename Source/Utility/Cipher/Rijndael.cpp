@@ -704,7 +704,7 @@ void CRijndael::Decrypt(const char* in, char* result, std::size_t n, int iMode) 
 
 // OFFSET: 0x00618E00
 // FUNCTION: fn_04408
-__declspec(noinline) void CRijndael::DecryptBlock(const char* in, char* result) {
+void CRijndael::DecryptBlock(const char* in, char* result) {
   if (!this->m_bKeyInit) {
     throw std::exception(sm_szErrorMsg1);
   }
