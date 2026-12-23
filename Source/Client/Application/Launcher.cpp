@@ -598,15 +598,15 @@ bool RestartFromCommandLine() {
 // OFFSET: 0x00E58A60
 // FUNCTION: fn_24365
 void ApplyAiPatch() {
-  if (_access(OBFUSCATE_BYTES_TEXT("AI_patch", 0x3B915119EFD523EFULL), 0) != 0) {
+  if (_access(OBFUSCATE_KEY("AI_patch", 0x3B915119EFD523EFULL).Text(), 0) != 0) {
     return;
   }
 
-  if (_access(OBFUSCATE_BYTES_TEXT("AI", 0x5B8F49AF09390D1BULL), 0) != 0) {
+  if (_access(OBFUSCATE_KEY("AI", 0x5B8F49AF09390D1BULL).Text(), 0) != 0) {
     return;
   }
 
-  if (_access(OBFUSCATE_BYTES_TEXT("AI_backup", 0x49C3759B77DBD3C1ULL), 0) == 0) {
+  if (_access(OBFUSCATE_KEY("AI_backup", 0x49C3759B77DBD3C1ULL).Text(), 0) == 0) {
     constexpr std::array<std::uint8_t, 10> deleteSource = OBFUSCATE_SOURCE("AI_backup", 0x6DED3DD1CF75AD9BULL);
     char path[16] = {};
     EncryptedName<sizeof(deleteSource), 0x6DED3DD1CF75AD9BULL>& deleteName = OBFUSCATE_DECRYPT_NAME(0x6DED3DD1CF75AD9BULL, deleteSource);
@@ -619,10 +619,10 @@ void ApplyAiPatch() {
     SHFileOperationA(&operation);
   }
 
-  const char* backup = OBFUSCATE_BYTES_TEXT("AI_backup", 0x1BF915E1F37DFDFDULL);
-  std::rename(OBFUSCATE_BYTES_TEXT("AI", 0x01FF9313695DD9DFULL), backup);
-  const char* install = OBFUSCATE_BYTES_TEXT("AI", 0x4F1791FB1503C713ULL);
-  std::rename(OBFUSCATE_BYTES_TEXT("AI_patch", 0xA1A55B4D1597EDD3ULL), install);
+  const char* backup = OBFUSCATE_KEY("AI_backup", 0x1BF915E1F37DFDFDULL).Text();
+  std::rename(OBFUSCATE_KEY("AI", 0x01FF9313695DD9DFULL).Text(), backup);
+  const char* install = OBFUSCATE_KEY("AI", 0x4F1791FB1503C713ULL).Text();
+  std::rename(OBFUSCATE_KEY("AI_patch", 0xA1A55B4D1597EDD3ULL).Text(), install);
 }
 
 // INLINED
@@ -773,9 +773,9 @@ int InitApp(HINSTANCE instance, int showCommand) {
     GetSystemMetrics(SM_CXSCREEN);
     if (g_configuredOldWidth == g_viewportWidth && g_configuredOldHeight == g_viewportHeight) {
       int defaultX = (GetSystemMetrics(SM_CXSCREEN) - g_viewportWidth) / 2;
-      x = g_session.GetOptionInteger(OBFUSCATE_BYTES_TEXT("Window_XPos", 0x9B17C9EFDBB39F2FULL), defaultX);
+      x = g_session.GetOptionInteger(OBFUSCATE_KEY("Window_XPos", 0x9B17C9EFDBB39F2FULL).Text(), defaultX);
       int defaultY = (GetSystemMetrics(SM_CYSCREEN) - g_viewportHeight) / 2;
-      y = g_session.GetOptionInteger(OBFUSCATE_BYTES_TEXT("Window_YPos", 0x69D345DB950F336DULL), defaultY);
+      y = g_session.GetOptionInteger(OBFUSCATE_KEY("Window_YPos", 0x69D345DB950F336DULL).Text(), defaultY);
     } else {
       x = (GetSystemMetrics(SM_CXSCREEN) - g_viewportWidth) / 2;
       y = (GetSystemMetrics(SM_CYSCREEN) - g_viewportHeight) / 2;
@@ -799,7 +799,7 @@ int InitApp(HINSTANCE instance, int showCommand) {
   __int64 height = rect.bottom - rect.top;
   if (!g_configuredFullscreen) {
     RECT trayRect;
-    HWND tray = FindWindowA(OBFUSCATE_BYTES_TEXT("Shell_TrayWnd", 0xC7912587FFF31B71ULL), nullptr);
+    HWND tray = FindWindowA(OBFUSCATE_KEY("Shell_TrayWnd", 0xC7912587FFF31B71ULL).Text(), nullptr);
     if (tray) {
       GetWindowRect(tray, &trayRect);
     }
@@ -819,8 +819,8 @@ int InitApp(HINSTANCE instance, int showCommand) {
 
   hWnd = CreateWindowExA(0, windowClass.lpszClassName, g_windowName, style, x, y, static_cast<int>(width), static_cast<int>(height), nullptr, nullptr, instance, nullptr);
   if (!hWnd) {
-    const char* caption = OBFUSCATE_BYTES_TEXT("ERROR", 0x078333BB9725B7C9ULL);
-    MessageBoxA(nullptr, OBFUSCATE_TEXT("Window Creation Failed", 0x8F1B5BFD5F6175B5ULL), caption, MB_OK);
+    const char* caption = OBFUSCATE_KEY("ERROR", 0x078333BB9725B7C9ULL).Text();
+    MessageBoxA(nullptr, OBFUSCATE_KEY("Window Creation Failed", 0x8F1B5BFD5F6175B5ULL).Text(), caption, MB_OK);
     return 0;
   }
 
