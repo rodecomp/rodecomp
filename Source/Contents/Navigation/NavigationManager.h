@@ -281,6 +281,7 @@ public:
   CNavi_Object& operator=(const CNavi_Object& other);
 
   bool HasId(const unsigned int& id) const;
+  bool HasId(const int& id) const;
   bool HasCell(const std::pair<int, int>& cell) const;
   bool IsSameObject(const CNavi_Object& other) const;
   bool IsNamed(const char* name) const;

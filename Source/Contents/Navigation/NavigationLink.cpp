@@ -64,6 +64,12 @@ bool CNaviInfo::HasName(const char* name) const {
   return std::strcmp(this->name.c_str(), name) == 0;
 }
 
+// OFFSET: 0x00B8D2C0
+// FUNCTION: fn_52379
+bool CNavi_Object::HasId(const int& id) const {
+  return this->id == id;
+}
+
 // OFFSET: 0x00B8D2E0
 // FUNCTION: fn_51713
 bool CNavi_Object::HasCell(const std::pair<int, int>& cell) const {
