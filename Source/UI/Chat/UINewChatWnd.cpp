@@ -470,7 +470,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SEND_TO_ALLY)), 0, 0, 0);
       menu->SendMsg(nullptr, UM_SETCURITEM, g_session.m_chatTarget, 0, 0, 0);
       menu->Resize(112, 48);
-      menu->SendMsg(nullptr, UM_SET_CALLER_WID, 1, 0, 0, 0);
+      menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_CHATWND, 0, 0, 0);
       int x = this->geometry.width - 115;
       int y = this->geometry.height - this->m_inputAreaHeight;
       this->ToScreen(x, y);
@@ -495,7 +495,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         }
         menu->SendMsg(nullptr, UM_SETCURITEM, this->m_whisperEdit->historyIndex, 0, 0, 0);
         menu->Resize(112, height);
-        menu->SendMsg(nullptr, UM_SET_CALLER_WID, 1, 0, 0, 0);
+        menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_CHATWND, 0, 0, 0);
         int x = 0;
         int y = this->geometry.height - this->m_inputAreaHeight;
         this->ToScreen(x, y);
