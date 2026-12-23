@@ -238,6 +238,8 @@ public:
     this->dialogState = 0;
   }
 
+  ~ReplayFileList();
+
   void Clear();
   BOOL IsReplayFile(const char* name);
   bool PathExists();

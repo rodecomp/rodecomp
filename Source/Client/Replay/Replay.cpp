@@ -797,6 +797,15 @@ void Replay::Rewind() {
   this->fileOffset = this->sections[this->FindSection(1)].fileOffset;
 }
 
+// OFFSET: 0x00B83C30
+// FUNCTION: fn_52711
+ReplayFileList::~ReplayFileList() {
+  this->replay = nullptr;
+  this->Clear();
+  this->fileState = 0;
+  SecureZeroMemory(this->buffer, sizeof(this->buffer));
+}
+
 // OFFSET: 0x00B83EC0
 // FUNCTION: fn_19311
 __declspec(noinline) void ReplayFileList::Clear() {
