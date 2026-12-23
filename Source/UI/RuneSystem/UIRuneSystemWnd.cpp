@@ -146,10 +146,10 @@ void UIRune_Info::OnCreate(int, int) {
 
   this->m_activateButton = new UIBitmapButton();
   this->AddChild(this->m_activateButton);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_nomal.bmp", 0, 0);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_mouseon.bmp", 1, 0);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_pressed.bmp", 2, 0);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_disabled.bmp", 3, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_activateButton->SetSize(this->m_activateButton->BitmapWidth(), this->m_activateButton->BitmapHeight());
   this->m_activateButton->Move(238, this->geometry.height - 30);
   this->m_activateButton->SetId(RUNE_BUTTON_ACTIVATE);
@@ -1614,10 +1614,10 @@ UIRuneSystem_DecomResultWnd::UIRuneSystem_DecomResultWnd()
     : UIFrameWnd(0), m_total(0) {
   UIBitmapButton* button = new UIBitmapButton();
   this->AddChild(button);
-  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_nomal.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_mouseon.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_pressed.bmp", 2, 0);
-  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_disabled.bmp", 3, 0);
+  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  button->SetBitmap("유저인터페이스\\runesystem\\bt_ok_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(static_cast<int>(static_cast<float>(240 - button->geometry.width) * 0.5f), 154);
   button->SetId(ID_OK);
@@ -1635,20 +1635,20 @@ UIRuneSystem_tagListWnd::UIRuneSystem_tagListWnd()
     : UIWindow(0), m_firstTag(0), m_visibleCount(9) {
   this->m_rightButton = new UIBitmapButton();
   this->AddChild(this->m_rightButton);
-  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_nomal.bmp", 0, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_mouseon.bmp", 1, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_pressed.bmp", 2, 0);
-  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_disable.bmp", 3, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_rightButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_right_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_rightButton->SetSize(this->m_rightButton->BitmapWidth(), this->m_rightButton->BitmapHeight());
   this->m_rightButton->Move(267, 9);
   this->m_rightButton->SetId(ID_NEXT_PAGE);
 
   this->m_leftButton = new UIBitmapButton();
   this->AddChild(this->m_leftButton);
-  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_nomal.bmp", 0, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_mouseon.bmp", 1, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_pressed.bmp", 2, 0);
-  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_disable.bmp", 3, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_leftButton->SetBitmap("유저인터페이스\\runesystem\\bt_tag_left_disable.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_leftButton->SetSize(this->m_leftButton->BitmapWidth(), this->m_leftButton->BitmapHeight());
   this->m_leftButton->Move(7, 9);
   this->m_leftButton->SetId(ID_PREV_PAGE);
@@ -1870,10 +1870,10 @@ int UIRune_Decom::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 void UIRune_Decom::OnCreate(int, int) {
   this->m_decomButton = new UIBitmapButton();
   this->AddChild(this->m_decomButton);
-  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_nomal.bmp", 0, 0);
-  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_mouseon.bmp", 1, 0);
-  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_pressed.bmp", 2, 0);
-  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_disabled.bmp", 3, 0);
+  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_decomButton->SetBitmap("유저인터페이스\\runesystem\\bt_decom_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_decomButton->SetSize(this->m_decomButton->BitmapWidth(), this->m_decomButton->BitmapHeight());
   this->m_decomButton->Move(258, 493);
   this->m_decomButton->SetId(RUNE_BUTTON_DECOMPOSE);
@@ -1985,30 +1985,30 @@ void UIRuneSet_Info::OnCreate(int, int) {
 
   this->m_activateButton = new UIBitmapButton();
   this->AddChild(this->m_activateButton);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_nomal.bmp", 0, 0);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_mouseon.bmp", 1, 0);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_pressed.bmp", 2, 0);
-  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_disabled.bmp", 3, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_activateButton->SetBitmap("유저인터페이스\\runesystem\\bt_active_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_activateButton->SetSize(this->m_activateButton->BitmapWidth(), this->m_activateButton->BitmapHeight());
   this->m_activateButton->Move(111, 492);
   this->m_activateButton->SetId(RUNE_BUTTON_ACTIVATE);
 
   this->m_equipButton = new UIBitmapButton();
   this->AddChild(this->m_equipButton);
-  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_nomal.bmp", 0, 0);
-  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_mouseon.bmp", 1, 0);
-  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_pressed.bmp", 2, 0);
-  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_disabled.bmp", 3, 0);
+  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_equipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equip_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_equipButton->SetSize(this->m_equipButton->BitmapWidth(), this->m_equipButton->BitmapHeight());
   this->m_equipButton->Move(111, 492);
   this->m_equipButton->SetId(ID_EQUIP);
 
   this->m_unequipButton = new UIBitmapButton();
   this->AddChild(this->m_unequipButton);
-  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_nomal.bmp", 0, 0);
-  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_mouseon.bmp", 1, 0);
-  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_pressed.bmp", 2, 0);
-  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_disabled.bmp", 3, 0);
+  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_unequipButton->SetBitmap("유저인터페이스\\runesystem\\bt_equiptakeoff_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_unequipButton->SetSize(this->m_unequipButton->BitmapWidth(), this->m_unequipButton->BitmapHeight());
   this->m_unequipButton->Move(111, 492);
   this->m_unequipButton->SetId(RUNE_BUTTON_UNEQUIP);
@@ -2042,10 +2042,10 @@ void UIRuneSet_Info::OnCreate(int, int) {
 
   this->m_gradeButton = new UIBitmapButton();
   this->AddChild(this->m_gradeButton);
-  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_nomal.bmp", 0, 0);
-  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_mouseon.bmp", 1, 0);
-  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_pressed.bmp", 2, 0);
-  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_disabled.bmp", 3, 0);
+  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_nomal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_mouseon.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_pressed.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_gradeButton->SetBitmap("유저인터페이스\\runesystem\\bt_upgrade_disabled.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_gradeButton->SetSize(this->m_gradeButton->BitmapWidth(), this->m_gradeButton->BitmapHeight());
   this->m_gradeButton->Move(445, this->geometry.height - 65);
   this->m_gradeButton->SetId(RUNE_BUTTON_GRADE);
@@ -2066,10 +2066,10 @@ void UIRuneSet_Info::OnCreate(int, int) {
   for (int index = 0; index < 6; ++index) {
     this->m_rewards[index] = new UIRuneSetReWard();
     this->AddChild(this->m_rewards[index]);
-    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_nomal.tga", 0, 0);
-    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_mouseon.tga", 1, 0);
-    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_pressed.tga", 2, 0);
-    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_disabled.tga", 3, 0);
+    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_nomal.tga", BUTTON_STATE_NORMAL, 0);
+    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_mouseon.tga", BUTTON_STATE_HOVER, 0);
+    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_pressed.tga", BUTTON_STATE_PRESSED, 0);
+    this->m_rewards[index]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_disabled.tga", BUTTON_STATE_DISABLED, 0);
     this->m_rewards[index]->SetSize(this->m_rewards[index]->BitmapWidth(), this->m_rewards[index]->BitmapHeight());
     this->m_rewards[index]->SendMsg(this, UM_SETINFO, 0, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_empty.tga"), 0, 0);
     this->m_rewards[index]->SendMsg(this, UM_SETINFO, 1, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_complete.tga"), 0, 0);
@@ -2081,10 +2081,10 @@ void UIRuneSet_Info::OnCreate(int, int) {
 
   this->m_rewards[6] = new UIRuneSetReWard();
   this->AddChild(this->m_rewards[6]);
-  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_nomal.tga", 0, 0);
-  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_mouseon.tga", 1, 0);
-  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_pressed.tga", 2, 0);
-  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_disabled.tga", 3, 0);
+  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_nomal.tga", BUTTON_STATE_NORMAL, 0);
+  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_mouseon.tga", BUTTON_STATE_HOVER, 0);
+  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_pressed.tga", BUTTON_STATE_PRESSED, 0);
+  this->m_rewards[6]->SetBitmap("유저인터페이스\\runesystem\\bt_reward_l_disabled.tga", BUTTON_STATE_DISABLED, 0);
   this->m_rewards[6]->SetSize(this->m_rewards[6]->BitmapWidth(), this->m_rewards[6]->BitmapHeight());
   this->m_rewards[6]->SendMsg(this, UM_SETINFO, 0, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_l_empty.tga"), 0, 0);
   this->m_rewards[6]->SendMsg(this, UM_SETINFO, 1, reinterpret_cast<std::intptr_t>("유저인터페이스\\runesystem\\bt_reward_l_complete.tga"), 0, 0);
