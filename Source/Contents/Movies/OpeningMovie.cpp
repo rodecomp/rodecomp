@@ -35,7 +35,7 @@ void COpeningMovie::WaitMicroseconds(int microseconds) {
     Sleep(g_waitPending / 1000);
     QueryPerformanceCounter(reinterpret_cast<LARGE_INTEGER*>(&elapsed));
     elapsed = (elapsed - start) * 1000000 / g_waitFrequency;
-    g_waitOverrun = static_cast<int>(elapsed) - g_waitPending;
+    g_waitOverrun = static_cast<std::uint32_t>(elapsed) - g_waitPending;
     g_waitPending %= 1000;
   }
 }
