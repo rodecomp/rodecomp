@@ -102,6 +102,7 @@ struct RenderCommand {
   void FreeVertices();
   void AllocateTriangles(std::uint32_t triangleCount);
   void SetPosition(std::uint32_t index, const float* position);
+  void SetPosition(std::uint32_t index, const RenderVertex& vertex);
   void Draw(IDirect3DDevice7* device);
 };
 

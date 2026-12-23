@@ -153,6 +153,15 @@ void RenderCommand::ApplyDepthAlpha() {
   }
 }
 
+// OFFSET: 0x005695C0
+// FUNCTION: fn_52362
+void RenderCommand::SetPosition(std::uint32_t index, const RenderVertex& vertex) {
+  this->vertices[static_cast<int>(index)].x = vertex.x;
+  this->vertices[static_cast<int>(index)].y = vertex.y;
+  this->vertices[static_cast<int>(index)].z = vertex.z;
+  this->vertices[static_cast<int>(index)].rhw = vertex.rhw;
+}
+
 // OFFSET: 0x00569580
 // FUNCTION: fn_02264
 void RenderCommand::SetPosition(std::uint32_t index, const float* position) {
