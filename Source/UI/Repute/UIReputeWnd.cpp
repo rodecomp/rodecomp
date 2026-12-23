@@ -194,7 +194,7 @@ void UIReputeWnd::Paint() {
 
     if (0 == this->m_totalPoints) {
       this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true);
-    } else if (this->m_totalPoints > 0) {
+    } else if (this->m_totalPoints >= 1) {
       this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_blue.bmp"))), true);
     } else {
       this->DrawBitmap(439, 28, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_red.bmp"))), true);
