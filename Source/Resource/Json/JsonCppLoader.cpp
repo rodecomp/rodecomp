@@ -817,3 +817,618 @@ struct MapStringIntVectorDtor : std::map<std::string, std::vector<int>> {
 // FUNCTION: fn_52585
 MapStringIntVectorDtor::~MapStringIntVectorDtor() {
 }
+
+template <>
+// OFFSET: 0x00502010
+// FUNCTION: fn_52698
+inline void jsoncons::basic_json_parser<char, std::allocator<char>>::parse_string(jsoncons::basic_json_visitor<char>& visitor, std::error_code& ec) {
+    const char* local_input_end = end_input_;
+    const char* sb = input_ptr_;
+
+    switch (state_)
+    {
+        case json_parse_state::string:
+            goto string_u1;
+        case json_parse_state::escape:
+            goto escape;
+        case json_parse_state::escape_u1:
+            goto escape_u1;
+        case json_parse_state::escape_u2:
+            goto escape_u2;
+        case json_parse_state::escape_u3:
+            goto escape_u3;
+        case json_parse_state::escape_u4:
+            goto escape_u4;
+        case json_parse_state::escape_expect_surrogate_pair1:
+            goto escape_expect_surrogate_pair1;
+        case json_parse_state::escape_expect_surrogate_pair2:
+            goto escape_expect_surrogate_pair2;
+        case json_parse_state::escape_u5:
+            goto escape_u5;
+        case json_parse_state::escape_u6:
+            goto escape_u6;
+        case json_parse_state::escape_u7:
+            goto escape_u7;
+        case json_parse_state::escape_u8:
+            goto escape_u8;
+        default:
+            JSONCONS_UNREACHABLE();
+    }
+
+string_u1:
+    while (input_ptr_ < local_input_end)
+    {
+        switch (*input_ptr_)
+        {
+            JSONCONS_ILLEGAL_CONTROL_CHARACTER:
+            {
+                position_ += (input_ptr_ - sb + 1);
+                more_ = err_handler_(json_errc::illegal_control_character, *this);
+                if (!more_)
+                {
+                    ec = json_errc::illegal_control_character;
+                    state_ = json_parse_state::string;
+                    return;
+                }
+
+                string_buffer_.append(sb,input_ptr_-sb);
+                ++input_ptr_;
+                state_ = json_parse_state::string;
+                return;
+            }
+            case '\r':
+            {
+                position_ += (input_ptr_ - sb + 1);
+                more_ = err_handler_(json_errc::illegal_character_in_string, *this);
+                if (!more_)
+                {
+                    ec = json_errc::illegal_character_in_string;
+                    state_ = json_parse_state::string;
+                    return;
+                }
+
+                string_buffer_.append(sb, input_ptr_ - sb + 1);
+                ++input_ptr_;
+                push_state(state_);
+                state_ = json_parse_state::cr;
+                return;
+            }
+            case '\n':
+            {
+                ++line_;
+                ++position_;
+                mark_position_ = position_;
+                more_ = err_handler_(json_errc::illegal_character_in_string, *this);
+                if (!more_)
+                {
+                    ec = json_errc::illegal_character_in_string;
+                    state_ = json_parse_state::string;
+                    return;
+                }
+
+                string_buffer_.append(sb, input_ptr_ - sb + 1);
+                ++input_ptr_;
+                return;
+            }
+            case '\t':
+            {
+                position_ += (input_ptr_ - sb + 1);
+                more_ = err_handler_(json_errc::illegal_character_in_string, *this);
+                if (!more_)
+                {
+                    ec = json_errc::illegal_character_in_string;
+                    state_ = json_parse_state::string;
+                    return;
+                }
+
+                string_buffer_.append(sb, input_ptr_ - sb + 1);
+                ++input_ptr_;
+                state_ = json_parse_state::string;
+                return;
+            }
+            case '\\':
+            {
+                string_buffer_.append(sb,input_ptr_-sb);
+                position_ += (input_ptr_ - sb + 1);
+                ++input_ptr_;
+                goto escape;
+            }
+            case '\"':
+            {
+                position_ += (input_ptr_ - sb + 1);
+                if (string_buffer_.length() == 0)
+                {
+                    end_string_value(sb,input_ptr_-sb, visitor, ec);
+                    if (ec) {return;}
+                }
+                else
+                {
+                    string_buffer_.append(sb,input_ptr_-sb);
+                    end_string_value(string_buffer_.data(),string_buffer_.length(), visitor, ec);
+                    if (ec) {return;}
+                }
+                ++input_ptr_;
+                return;
+            }
+        default:
+            break;
+        }
+        ++input_ptr_;
+    }
+
+
+    {
+        string_buffer_.append(sb,input_ptr_-sb);
+        position_ += (input_ptr_ - sb);
+        state_ = json_parse_state::string;
+        return;
+    }
+
+escape:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape;
+        return;
+    }
+    switch (*input_ptr_)
+    {
+    case '\"':
+        string_buffer_.push_back('\"');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case '\\':
+        string_buffer_.push_back('\\');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case '/':
+        string_buffer_.push_back('/');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case 'b':
+        string_buffer_.push_back('\b');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case 'f':
+        string_buffer_.push_back('\f');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case 'n':
+        string_buffer_.push_back('\n');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case 'r':
+        string_buffer_.push_back('\r');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case 't':
+        string_buffer_.push_back('\t');
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    case 'u':
+         cp_ = 0;
+         ++input_ptr_;
+         ++position_;
+         goto escape_u1;
+    default:
+        err_handler_(json_errc::illegal_escaped_character, *this);
+        ec = json_errc::illegal_escaped_character;
+        more_ = false;
+        state_ = json_parse_state::escape;
+        return;
+    }
+
+escape_u1:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u1;
+        return;
+    }
+    {
+        cp_ = append_to_codepoint(0, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u1;
+            return;
+        }
+        ++input_ptr_;
+        ++position_;
+        goto escape_u2;
+    }
+
+escape_u2:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u2;
+        return;
+    }
+    {
+        cp_ = append_to_codepoint(cp_, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u2;
+            return;
+        }
+        ++input_ptr_;
+        ++position_;
+        goto escape_u3;
+    }
+
+escape_u3:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u3;
+        return;
+    }
+    {
+        cp_ = append_to_codepoint(cp_, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u3;
+            return;
+        }
+        ++input_ptr_;
+        ++position_;
+        goto escape_u4;
+    }
+
+escape_u4:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u4;
+        return;
+    }
+    {
+        cp_ = append_to_codepoint(cp_, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u4;
+            return;
+        }
+        if (unicode_traits::is_high_surrogate(cp_))
+        {
+            ++input_ptr_;
+            ++position_;
+            goto escape_expect_surrogate_pair1;
+        }
+        else
+        {
+            unicode_traits::convert(&cp_, 1, string_buffer_);
+            sb = ++input_ptr_;
+            ++position_;
+            state_ = json_parse_state::string;
+            return;
+        }
+    }
+
+escape_expect_surrogate_pair1:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_expect_surrogate_pair1;
+        return;
+    }
+    {
+        switch (*input_ptr_)
+        {
+        case '\\':
+            cp2_ = 0;
+            ++input_ptr_;
+            ++position_;
+            goto escape_expect_surrogate_pair2;
+        default:
+            err_handler_(json_errc::expected_codepoint_surrogate_pair, *this);
+            ec = json_errc::expected_codepoint_surrogate_pair;
+            more_ = false;
+            state_ = json_parse_state::escape_expect_surrogate_pair1;
+            return;
+        }
+    }
+
+escape_expect_surrogate_pair2:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_expect_surrogate_pair2;
+        return;
+    }
+    {
+        switch (*input_ptr_)
+        {
+        case 'u':
+            ++input_ptr_;
+            ++position_;
+            goto escape_u5;
+        default:
+            err_handler_(json_errc::expected_codepoint_surrogate_pair, *this);
+            ec = json_errc::expected_codepoint_surrogate_pair;
+            more_ = false;
+            state_ = json_parse_state::escape_expect_surrogate_pair2;
+            return;
+        }
+    }
+
+escape_u5:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u5;
+        return;
+    }
+    {
+        cp2_ = append_to_codepoint(0, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u5;
+            return;
+        }
+    }
+    ++input_ptr_;
+    ++position_;
+    goto escape_u6;
+
+escape_u6:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u6;
+        return;
+    }
+    {
+        cp2_ = append_to_codepoint(cp2_, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u6;
+            return;
+        }
+        ++input_ptr_;
+        ++position_;
+        goto escape_u7;
+    }
+
+escape_u7:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u7;
+        return;
+    }
+    {
+        cp2_ = append_to_codepoint(cp2_, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u7;
+            return;
+        }
+        ++input_ptr_;
+        ++position_;
+        goto escape_u8;
+    }
+
+escape_u8:
+    if (JSONCONS_UNLIKELY(input_ptr_ >= local_input_end))
+    {
+        state_ = json_parse_state::escape_u8;
+        return;
+    }
+    {
+        cp2_ = append_to_codepoint(cp2_, *input_ptr_, ec);
+        if (ec)
+        {
+            state_ = json_parse_state::escape_u8;
+            return;
+        }
+        uint32_t cp = 0x10000 + ((cp_ & 0x3FF) << 10) + (cp2_ & 0x3FF);
+        unicode_traits::convert(&cp, 1, string_buffer_);
+        sb = ++input_ptr_;
+        ++position_;
+        goto string_u1;
+    }
+
+    JSONCONS_UNREACHABLE();
+}
+
+template <>
+// OFFSET: 0x004F83E0
+// FUNCTION: fn_52558
+inline bool std::_Matcher<std::string::const_iterator, char, std::regex_traits<char>, std::string::const_iterator>::_Match_pat(std::_Node_base* _Nx) {
+    if (0 < _Max_stack_count && --_Max_stack_count <= 0) {
+        std::_Xregex_error(std::regex_constants::error_stack);
+    }
+
+    if (0 < _Max_complexity_count && --_Max_complexity_count <= 0) {
+        std::_Xregex_error(std::regex_constants::error_complexity);
+    }
+
+    bool _Failed = false;
+    while (_Nx) {
+        switch (_Nx->_Kind) {
+        case std::_N_nop:
+            break;
+
+        case std::_N_bol:
+            if ((_Mflags & std::regex_constants::match_prev_avail)
+                || _Tgt_state._Cur != _Begin) {
+                _Failed = *std::_Prev_iter(_Tgt_state._Cur) != std::_Meta_nl;
+            } else {
+                _Failed = (_Mflags & std::regex_constants::match_not_bol) != 0;
+            }
+
+            break;
+
+        case std::_N_eol:
+            if (_Tgt_state._Cur == _End) {
+                _Failed = (_Mflags & std::regex_constants::match_not_eol) != 0;
+            } else {
+                _Failed = *_Tgt_state._Cur != std::_Meta_nl;
+            }
+
+            break;
+
+        case std::_N_wbound:
+            _Failed = _Is_wbound() == ((_Nx->_Flags & std::_Fl_negate) != 0);
+            break;
+
+        case std::_N_dot:
+            if (_Tgt_state._Cur == _End || *_Tgt_state._Cur == std::_Meta_nl || *_Tgt_state._Cur == std::_Meta_cr) {
+                _Failed = true;
+            } else {
+                ++_Tgt_state._Cur;
+            }
+
+            break;
+
+        case std::_N_str:
+            {
+                std::_Node_str<char>* _Node = static_cast<std::_Node_str<char>*>(_Nx);
+                std::string::const_iterator _Res0;
+                if ((_Res0 = std::_Compare(_Tgt_state._Cur, _End, _Node->_Data._Str(),
+                         _Node->_Data._Str() + _Node->_Data._Size(), _Traits, _Sflags))
+                    != _Tgt_state._Cur) {
+                    _Tgt_state._Cur = _Res0;
+                } else {
+                    _Failed = true;
+                }
+
+                break;
+            }
+
+        case std::_N_class:
+            {
+                _Failed = _Tgt_state._Cur == _End || !_Do_class(_Nx);
+                break;
+            }
+
+        case std::_N_group:
+            break;
+
+        case std::_N_end_group:
+            break;
+
+        case std::_N_neg_assert:
+        case std::_N_assert:
+            {
+                std::string::const_iterator _Ch              = _Tgt_state._Cur;
+                bool _Neg            = _Nx->_Kind == std::_N_neg_assert;
+                std::_Bt_state_t<std::string::const_iterator> _St = _Tgt_state;
+                if (_Match_pat(static_cast<std::_Node_assert*>(_Nx)->_Child) == _Neg) {
+
+                    _Tgt_state = _St;
+                    _Failed    = true;
+                } else {
+                    _Tgt_state._Cur = _Ch;
+                }
+
+                break;
+            }
+
+        case std::_N_end_assert:
+            _Nx = nullptr;
+            break;
+
+        case std::_N_capture:
+            {
+                std::_Node_capture* _Node                 = static_cast<std::_Node_capture*>(_Nx);
+                _Tgt_state._Grps[_Node->_Idx]._Begin = _Tgt_state._Cur;
+                for (std::size_t _Idx = _Tgt_state._Grp_valid.size(); _Node->_Idx < _Idx;) {
+                    _Tgt_state._Grp_valid[--_Idx] = false;
+                }
+
+                break;
+            }
+
+        case std::_N_end_capture:
+            {
+                std::_Node_end_group* _Node = static_cast<std::_Node_end_group*>(_Nx);
+                std::_Node_capture* _Node0  = static_cast<std::_Node_capture*>(_Node->_Back);
+                if (_Cap || _Node0->_Idx != 0) {
+                    _Tgt_state._Grp_valid[_Node0->_Idx] = true;
+                    _Tgt_state._Grps[_Node0->_Idx]._End = _Tgt_state._Cur;
+                }
+                break;
+            }
+
+        case std::_N_back:
+            {
+                std::_Node_back* _Node = static_cast<std::_Node_back*>(_Nx);
+                if (_Tgt_state._Grp_valid[_Node->_Idx]) {
+                    std::string::const_iterator _Res0 = _Tgt_state._Cur;
+                    std::string::const_iterator _Bx   = _Tgt_state._Grps[_Node->_Idx]._Begin;
+                    std::string::const_iterator _Ex   = _Tgt_state._Grps[_Node->_Idx]._End;
+                    if (_Bx != _Ex
+                        && (_Res0 = std::_Compare(_Tgt_state._Cur, _End, _Bx, _Ex, _Traits, _Sflags)) == _Tgt_state._Cur) {
+                        _Failed = true;
+                    } else {
+                        _Tgt_state._Cur = _Res0;
+                    }
+                }
+                break;
+            }
+
+        case std::_N_if:
+            if (!_Do_if(static_cast<std::_Node_if*>(_Nx))) {
+                _Failed = true;
+            }
+
+            _Nx = nullptr;
+            break;
+
+        case std::_N_endif:
+            break;
+
+        case std::_N_rep:
+            if (!_Do_rep(static_cast<std::_Node_rep*>(_Nx), (_Nx->_Flags & std::_Fl_greedy) != 0, 0)) {
+                _Failed = true;
+            }
+
+            _Nx = nullptr;
+            break;
+
+        case std::_N_end_rep:
+            {
+                std::_Node_rep* _Nr      = static_cast<std::_Node_end_rep*>(_Nx)->_Begin_rep;
+                std::_Loop_vals_t* _Psav = &_Loop_vals[_Nr->_Loop_number];
+
+                if (_Nr->_Simple_loop == 0 && !_Do_rep(_Nr, (_Nr->_Flags & std::_Fl_greedy) != 0, _Psav->_Loop_idx)) {
+                    _Failed = true;
+                }
+
+                _Nx = nullptr;
+                break;
+            }
+
+        case std::_N_begin:
+            break;
+
+        case std::_N_end:
+            if (((_Mflags & (std::regex_constants::match_not_null | std::regex_constants::_Match_not_null))
+                    && _Begin == _Tgt_state._Cur)
+                || (_Full && _Tgt_state._Cur != _End)) {
+                _Failed = true;
+            } else if (!_Matched || _Better_match()) {
+                _Res     = _Tgt_state;
+                _Matched = true;
+            }
+            _Nx = nullptr;
+            break;
+
+        case std::_N_none:
+        default:
+            std::_Xregex_error(std::regex_constants::error_parse);
+        }
+
+        if (_Failed) {
+            _Nx = nullptr;
+        } else if (_Nx) {
+            _Nx = _Nx->_Next;
+        }
+    }
+
+    if (0 < _Max_stack_count) {
+        ++_Max_stack_count;
+    }
+
+    return !_Failed;
+}
