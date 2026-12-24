@@ -23,25 +23,25 @@ public:
     this->name = value;
   }
   // INLINED
-  void SetValue1(std::string value) {
+  void SetPartyName(std::string value) {
     this->partyName = value;
   }
   // INLINED
-  void SetValue2(std::string value) {
+  void SetGuildName(std::string value) {
     this->guildName = value;
   }
   // INLINED
-  __forceinline void SetValue3(std::string value) {
+  __forceinline void SetClanName(std::string value) {
     this->clanName = value;
   }
   // INLINED
-  __forceinline void SetValue4(std::string value) {
+  __forceinline void SetTitle(std::string value) {
     this->title = value;
   }
   // INLINED
-  void SetValue5(std::string value, std::uint32_t number) {
+  void SetDisplayName(std::string value, std::uint32_t groupIconId) {
     this->displayName = value;
-    this->groupIconId = number;
+    this->groupIconId = groupIconId;
   }
 
   /* 0004 */ std::string name;
@@ -65,8 +65,8 @@ public:
   const CActorNameCard& Lookup(std::uint32_t id);
   std::size_t Save(std::vector<char>& output);
   std::size_t Load(const std::vector<unsigned char>& input);
-  void Set(std::uint32_t id, std::string name, std::string value1, std::string value2, std::string value3, std::string value4, std::string value5,
-           std::uint32_t value);
+  void Set(std::uint32_t id, std::string name, std::string partyName, std::string guildName, std::string clanName, std::string title, std::string displayName,
+           std::uint32_t groupIconId);
   std::uint32_t FindId(std::string name);
   std::size_t Erase(std::uint32_t id);
   bool Contains(std::uint32_t id) const;
