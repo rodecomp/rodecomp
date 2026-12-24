@@ -147,16 +147,16 @@ void C3dNodeV2::Initialize(const ModelNode& base) {
 // OFFSET: 0x00AB9120
 // FUNCTION: fn_17507
 void C3dNodeV1::Animate(double frame) {
-  const int selected = static_cast<int>(frame);
+  const int sampleFrame = static_cast<int>(frame);
   matrix position;
   matrix scale;
   matrix rotation;
   std::memcpy(position.values, g_identityMatrix, sizeof(g_identityMatrix));
   std::memcpy(scale.values, g_identityMatrix, sizeof(g_identityMatrix));
   std::memcpy(rotation.values, g_identityMatrix, sizeof(g_identityMatrix));
-  this->positionKeys.Sample(selected, position);
-  this->rotationKeys.Sample(selected, rotation);
-  this->scaleKeys.Sample(selected, scale);
+  this->positionKeys.Sample(sampleFrame, position);
+  this->rotationKeys.Sample(sampleFrame, rotation);
+  this->scaleKeys.Sample(sampleFrame, scale);
   matrix combined;
   combined.Compose(scale, rotation);
   this->transform.Compose(combined, position);
