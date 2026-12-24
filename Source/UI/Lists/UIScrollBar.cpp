@@ -230,53 +230,53 @@ int UIScrollBar::ThumbOffset() {
 // FUNCTION: fn_11278
 int UIScrollBar::Part(int x, int y) {
   if (this->maximum == 0) {
-    return -1;
+    return SB_NULL;
   }
   if (x < 0) {
-    return -1;
+    return SB_NULL;
   }
   if (x >= this->geometry.width) {
-    return -1;
+    return SB_NULL;
   }
   if (y < 0) {
-    return -1;
+    return SB_NULL;
   }
   if (y >= this->geometry.height) {
-    return -1;
+    return SB_NULL;
   }
 
   switch (this->vertical) {
   case SCROLLBAR_HORIZONTAL:
     if (x < this->arrowLength) {
-      return 0;
+      return SB_UPBTN;
     }
     if (x < this->arrowLength + this->ThumbOffset()) {
-      return 1;
+      return SB_UPPAGE;
     }
     if (x < this->arrowLength + this->ThumbLength() + this->ThumbOffset()) {
-      return 2;
+      return SB_THUMB;
     }
     if (x < this->geometry.width - this->arrowLength) {
-      return 3;
+      return SB_DNPAGE;
     }
-    return 4;
+    return SB_DNBTN;
   case SCROLLBAR_VERTICAL:
     if (y < this->arrowLength) {
-      return 0;
+      return SB_UPBTN;
     }
     if (y < this->arrowLength + this->ThumbOffset()) {
-      return 1;
+      return SB_UPPAGE;
     }
     if (y < this->arrowLength + this->ThumbLength() + this->ThumbOffset()) {
-      return 2;
+      return SB_THUMB;
     }
     if (y < this->geometry.height - this->arrowLength) {
-      return 3;
+      return SB_DNPAGE;
     }
-    return 4;
+    return SB_DNBTN;
   }
 
-  return -1;
+  return SB_NULL;
 }
 
 // OFFSET: 0x00890720
