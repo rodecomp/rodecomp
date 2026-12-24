@@ -1,51 +1,5 @@
-#include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UISlotBitmap.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-
-namespace {
-struct SlotAddButton : UIBitmapButton {
-  // INLINED
-  __forceinline void LoadState(int state, const char* name) {
-    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
-    if (bitmap) {
-      if (bitmap->image.width > this->m_bitmapWidth) {
-        this->m_bitmapWidth = bitmap->image.width;
-      }
-      if (bitmap->image.height > this->m_bitmapHeight) {
-        this->m_bitmapHeight = bitmap->image.height;
-      }
-      switch (state) {
-      case BUTTON_STATE_NORMAL: this->m_normalName = name; break;
-      case BUTTON_STATE_HOVER: this->m_hoverName = name; break;
-      case BUTTON_STATE_PRESSED: this->m_pressedName = name; break;
-      case BUTTON_STATE_DISABLED: this->m_disabledName = name; break;
-      }
-    }
-  }
-};
-}
-
-// OFFSET: 0x0085ADA0
-// FUNCTION: fn_10789
-void UISlotBitmap::OnCreate(int, int) {
-  if (this->showAddButton == 1) {
-    this->addButton = new UIBitmapButton();
-    static_cast<SlotAddButton*>(this->addButton)->LoadState(BUTTON_STATE_NORMAL, "유저인터페이스\\select_character\\btn_add_out.bmp");
-    static_cast<SlotAddButton*>(this->addButton)->LoadState(BUTTON_STATE_HOVER, "유저인터페이스\\select_character\\btn_add_over.bmp");
-    static_cast<SlotAddButton*>(this->addButton)->LoadState(BUTTON_STATE_PRESSED, "유저인터페이스\\select_character\\btn_add_press.bmp");
-    this->addButton->SetSize(this->addButton->BitmapWidth(), this->addButton->BitmapHeight());
-    this->addButton->Move(
-      static_cast<int>((this->geometry.width - this->addButton->geometry.width) * 0.5),
-      static_cast<int>((this->geometry.height - this->addButton->geometry.height) * 0.5)
-    );
-    this->addButton->SetId(ID_MAKE);
-    this->AddChild(this->addButton);
-  }
-}
 
 // OFFSET: 0x0085E980
 // FUNCTION: fn_10833

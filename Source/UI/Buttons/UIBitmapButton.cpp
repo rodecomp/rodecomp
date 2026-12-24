@@ -7,6 +7,8 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UITextureButton.h"
 #include "UI/Buttons/UIBitmapButton2.h"
+#include "UI/Buttons/UISlotBitmap.h"
+#include "UI/Window/UIEnums.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 
@@ -94,6 +96,24 @@ bool UIBitmapButton::SetBitmap(const char* name, int state, unsigned char exactS
   }
 
   return true;
+}
+
+// OFFSET: 0x0085ADA0
+// FUNCTION: fn_10789
+void UISlotBitmap::OnCreate(int, int) {
+  if (this->showAddButton == 1) {
+    this->addButton = new UIBitmapButton();
+    this->addButton->SetBitmap("유저인터페이스\\select_character\\btn_add_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->addButton->SetBitmap("유저인터페이스\\select_character\\btn_add_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->addButton->SetBitmap("유저인터페이스\\select_character\\btn_add_press.bmp", BUTTON_STATE_PRESSED, 0);
+    this->addButton->SetSize(this->addButton->BitmapWidth(), this->addButton->BitmapHeight());
+    this->addButton->Move(
+      static_cast<int>((this->geometry.width - this->addButton->geometry.width) * 0.5),
+      static_cast<int>((this->geometry.height - this->addButton->geometry.height) * 0.5)
+    );
+    this->addButton->SetId(ID_MAKE);
+    this->AddChild(this->addButton);
+  }
 }
 
 // OFFSET: 0x0085BA90
