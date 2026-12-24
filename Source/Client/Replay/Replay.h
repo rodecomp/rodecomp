@@ -301,7 +301,7 @@ inline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const
   ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
   header->id = id;
   header->bytes = bytes;
-  if (bytes != 0) {
+  if (0 < bytes) {
     std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
   }
   return record;
