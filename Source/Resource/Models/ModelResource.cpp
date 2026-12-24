@@ -1108,10 +1108,9 @@ const void* C3dGrannyModelRes::GetMeshRenderData(
 
   if (GrannyMeshIsRigid(meshEntry->mesh)) {
     const float* composite = GrannyGetWorldPoseComposite4x4(model->worldPose, boneIndices[0]);
-    SetRow(transform->values, composite[0], composite[1], composite[2]);
-    SetRow(transform->values + 3, composite[4], composite[5], composite[6]);
-    SetRow(transform->values + 6, composite[8], composite[9], composite[10]);
-    SetRow(transform->values + 9, composite[12], composite[13], composite[14]);
+    for (int row = 0; row < 4; ++row) {
+      SetRow(transform->values + row * 3, composite[row * 4], composite[row * 4 + 1], composite[row * 4 + 2]);
+    }
     vertices = meshEntry->vertices;
     *indices = meshEntry->indices;
     *triangleCount = GrannyGetMeshIndexCount(meshEntry->mesh) / 3;
