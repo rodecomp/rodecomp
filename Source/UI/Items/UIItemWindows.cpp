@@ -1200,7 +1200,7 @@ int UIItemDropCntWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     }
     break;
   case UM_SETSTATE:
-    this->geometry.state = static_cast<std::uint32_t>(a);
+    this->geometry.state = a;
     if (a == ITEM_DROP_COUNT_CASH_SHOP) {
       char text[24];
       std::sprintf(text, "%d", b);
