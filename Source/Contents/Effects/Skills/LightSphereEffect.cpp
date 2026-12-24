@@ -257,9 +257,7 @@ void CLightSphereEffect::OnProcess() {
     CParticle* particle = *it;
 
     vector3d& position = particle->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    position = this->positionVector;
 
     if (particle) {
       this->UpdateSphere(particle);
@@ -271,10 +269,7 @@ void CLightSphereEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->rays.begin(); it != this->rays.end(); ++it) {
     CParticle* particle = *it;
 
-    vector3d& position = (*it)->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
 
     if (particle != nullptr) {
       float scale = particle->scale;
