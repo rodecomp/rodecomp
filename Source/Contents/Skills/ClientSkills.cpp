@@ -244,10 +244,10 @@ void CSession::RemoveSkill(std::uint32_t id) {
 void CSession::UpdateExtraSkill(CSkillInfo& value, unsigned char notify) {
   if (CSkillInfo* extra = this->m_skillBundle.FindExtra(value.id)) {
     extra->level = value.level;
-    std::memcpy(&extra->spCost, &value.spCost, sizeof(extra->spCost));
-    std::memcpy(&extra->range, &value.range, sizeof(extra->range));
-    std::memcpy(&extra->upgradable, &value.upgradable, sizeof(extra->upgradable));
-    std::memcpy(&extra->type, &value.type, sizeof(extra->type));
+    extra->spCost = value.spCost;
+    extra->range = value.range;
+    extra->upgradable = value.upgradable;
+    extra->type = value.type;
     extra->apCost = value.apCost;
     if (notify == 1) {
       this->NotifySkillWindows();
@@ -271,10 +271,10 @@ void CSession::UpdateExtraSkill(CSkillInfo& value, unsigned char notify) {
 void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
   if (CSkillInfo* grouped = this->m_skillBundle.FindGrouped(value.id)) {
     grouped->level = value.level;
-    std::memcpy(&grouped->spCost, &value.spCost, sizeof(grouped->spCost));
-    std::memcpy(&grouped->range, &value.range, sizeof(grouped->range));
-    std::memcpy(&grouped->upgradable, &value.upgradable, sizeof(grouped->upgradable));
-    std::memcpy(&grouped->type, &value.type, sizeof(grouped->type));
+    grouped->spCost = value.spCost;
+    grouped->range = value.range;
+    grouped->upgradable = value.upgradable;
+    grouped->type = value.type;
     grouped->learnedLevel = value.learnedLevel;
     grouped->apCost = value.apCost;
     if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
@@ -289,10 +289,10 @@ void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
   } else if (value.available) {
     if (CSkillInfo* extra = this->m_skillBundle.FindExtra(value.id)) {
       extra->level = value.level;
-      std::memcpy(&extra->spCost, &value.spCost, sizeof(extra->spCost));
-      std::memcpy(&extra->range, &value.range, sizeof(extra->range));
-      std::memcpy(&extra->upgradable, &value.upgradable, sizeof(extra->upgradable));
-      std::memcpy(&extra->type, &value.type, sizeof(extra->type));
+      extra->spCost = value.spCost;
+      extra->range = value.range;
+      extra->upgradable = value.upgradable;
+      extra->type = value.type;
       extra->apCost = value.apCost;
       if (notify == 1) {
         this->NotifySkillWindows();
@@ -367,12 +367,12 @@ __declspec(noinline) bool CSession::UpdateSkill(const CSkillInfo& value, unsigne
     CSkillInfo snapshot(value);
     const auto update = [](CSkillInfo& target, const CSkillInfo& source, bool copyType, bool copyLearnedLevel) {
       target.level = source.level;
-      std::memcpy(&target.spCost, &source.spCost, sizeof(target.spCost));
-      std::memcpy(&target.range, &source.range, sizeof(target.range));
-      std::memcpy(&target.upgradable, &source.upgradable, sizeof(target.upgradable));
+      target.spCost = source.spCost;
+      target.range = source.range;
+      target.upgradable = source.upgradable;
 
       if (copyType) {
-        std::memcpy(&target.type, &source.type, sizeof(target.type));
+        target.type = source.type;
       }
 
       if (copyLearnedLevel) {
@@ -407,9 +407,9 @@ __declspec(noinline) bool CSession::UpdateSkill(const CSkillInfo& value, unsigne
 
   if (CSkillInfo* existing = this->m_skillBundle.Find(value.id)) {
     existing->level = value.level;
-    std::memcpy(&existing->spCost, &value.spCost, sizeof(existing->spCost));
-    std::memcpy(&existing->range, &value.range, sizeof(existing->range));
-    std::memcpy(&existing->upgradable, &value.upgradable, sizeof(existing->upgradable));
+    existing->spCost = value.spCost;
+    existing->range = value.range;
+    existing->upgradable = value.upgradable;
 
     existing->type = updateType == 1 ? value.type : existing->type;
     existing->learnedLevel = value.learnedLevel;
@@ -435,9 +435,9 @@ bool CSession::UpdateAdditionalSkill(const CSkillInfo& value, int) {
   for (CSkillInfo& skill : this->m_additionalSkills) {
     if (value.id == skill.id) {
       skill.level = value.level;
-      std::memcpy(&skill.spCost, &value.spCost, sizeof(skill.spCost));
-      std::memcpy(&skill.range, &value.range, sizeof(skill.range));
-      std::memcpy(&skill.upgradable, &value.upgradable, sizeof(skill.upgradable));
+      skill.spCost = value.spCost;
+      skill.range = value.range;
+      skill.upgradable = value.upgradable;
       skill.apCost = value.apCost;
 
       return false;
