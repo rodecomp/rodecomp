@@ -180,7 +180,8 @@ HRESULT DeviceStateDX9::GetRenderState(D3DRENDERSTATETYPE state, DWORD* value) c
 // OFFSET: 0x00551480
 // FUNCTION: fn_51702
 HRESULT DeviceStateDX9::GetSamplerState(UINT stage, D3DSAMPLERSTATETYPE state, DWORD* value) const {
-  if (!value || stage >= 2) {
+  constexpr UINT samplerStageCount = static_cast<UINT>(sizeof(this->sampler) / sizeof(this->sampler[0]));
+  if (!value || stage >= samplerStageCount) {
     return D3DERR_INVALIDCALL;
   }
 
