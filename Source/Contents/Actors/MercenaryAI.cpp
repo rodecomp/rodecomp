@@ -8,6 +8,7 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Actors/ActorStateFlags.h"
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Pc.h"
@@ -266,7 +267,7 @@ void CMercenaryAI::SetMyEnemy(int id) {
 // OFFSET: 0x00D9EAF0
 // FUNCTION: fn_22335
 int AiHomunAttack(lua_State* state) {
-  if (static_cast<int>(g_session.m_options.Get(17)) > 0) {
+  if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_ENTER_PENDING)) > 0) {
     return 0;
   }
 
@@ -985,7 +986,7 @@ int AiIsMonster(lua_State* state) {
   if (actor) {
     int job = actor->GetEffectiveJob(-1);
     if (((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
-         static_cast<unsigned>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) &&
+         (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END)) &&
         actor->objectType != NPC_PET_TYPE) {
       switch (actor->objectType) {
       case NPC_MERSOL_TYPE:
