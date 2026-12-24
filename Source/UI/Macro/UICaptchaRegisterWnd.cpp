@@ -18,6 +18,7 @@
 #include "UI/Text/UIStaticText.h"
 #include "UI/Buttons/UIStaticBitmap.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowBorder.h"
 #include "UI/Window/WindowManagerWindows.h"
@@ -131,17 +132,17 @@ int UICaptchaRegisterWnd::SendMsg(
     switch (a1) {
     case ID_SEND:
       if (this->m_editCtrl->Length() < 4) {
-        g_windowMgr.Confirm(LookupMessage(MSI_MACRO_INPUT_ANSWER), 0, 1, 0, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_MACRO_INPUT_ANSWER), MESSAGE_BOX_OK, 1, 0, 0, "메시지", 280, 120, 0);
         break;
       }
 
       if (this->m_selectedFile.empty()) {
-        g_windowMgr.Confirm(LookupMessage(MSI_MACRO_SELECT_CAPTCHA), 0, 1, 0, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_MACRO_SELECT_CAPTCHA), MESSAGE_BOX_OK, 1, 0, 0, "메시지", 280, 120, 0);
       } else if (this->m_decompressedSize <= 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("compress data size error"), 0xFF, 0, 0, 0);
       } else {
         const int result =
-          g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_MACRO_CHECK_ANSWER), this->m_editCtrl->Text()).c_str(), 2, 0, 0, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_MACRO_CHECK_ANSWER), this->m_editCtrl->Text()).c_str(), MESSAGE_BOX_YES_NO, 0, 0, 0, "메시지", 280, 120, 0);
         if (result != ID_NO) {
           UIBitmapButton* button = this->registerButton;
           button->SetDisabled(1);
