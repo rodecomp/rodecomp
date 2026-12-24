@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_DIALOGS_UITRANSMENUWND_H
 #define RAGNAROK_SOURCE_UI_DIALOGS_UITRANSMENUWND_H
 
+#include "UI/Text/UITransBalloonText.h"
 #include "UI/Window/UIFrameWnd.h"
 
 #include <vector>
@@ -31,13 +32,7 @@ protected:
   int ItemIndexAt(const int& x, const int& y) const;
 
   /* 00B4 */ std::vector<TransMenuItem> m_items;
-  /* 00C0 */ std::uint32_t m_x;
-  /* 00C4 */ std::uint32_t m_y;
-  /* 00C8 */ int m_width;
-  /* 00CC */ int m_height;
-  /* 00D0 */ std::uint32_t m_rectangleReserved1;
-  /* 00D4 */ std::uint32_t m_backgroundColor;
-  /* 00D8 */ std::uint32_t m_rectangleReserved2;
+  /* 00C0 */ BalloonRectangle m_rectangle;
   /* 00DC */ int m_lineHeight;
   /* 00E0 */ int m_margin;
   /* 00E4 */ int m_selected;

@@ -70,26 +70,26 @@ void UITransMenuWnd::OnMouseMove(int x, int y) {
 // FUNCTION: fn_12937
 void UITransMenuWnd::Resize(int width, int height) {
   this->UIWindow::Resize(width, height);
-  this->m_width = this->geometry.width;
-  this->m_height = this->geometry.height;
+  this->m_rectangle.width = this->geometry.width;
+  this->m_rectangle.height = this->geometry.height;
 }
 
 // OFFSET: 0x0094CF00
 // FUNCTION: fn_12900
 void UITransMenuWnd::OnCreate(int width, int height) {
-  this->m_x = this->geometry.x;
-  this->m_y = this->geometry.y;
-  this->m_width = this->geometry.width;
-  this->m_rectangleReserved1 = 0;
-  this->m_height = this->geometry.height;
-  this->m_backgroundColor = 0x66000000;
-  this->m_rectangleReserved2 = 0;
+  this->m_rectangle.x = this->geometry.x;
+  this->m_rectangle.y = this->geometry.y;
+  this->m_rectangle.width = this->geometry.width;
+  this->m_rectangle.borderStyle = 0;
+  this->m_rectangle.height = this->geometry.height;
+  this->m_rectangle.color = 0x66000000;
+  this->m_rectangle.flags = 0;
 }
 
 // OFFSET: 0x00949B70
 // FUNCTION: fn_12884
 bool UITransMenuWnd::GetTransBoxInfo(void* output) {
-  std::memcpy(output, &this->m_x, 28);
+  std::memcpy(output, &this->m_rectangle, sizeof(this->m_rectangle));
   return true;
 }
 
@@ -97,8 +97,8 @@ bool UITransMenuWnd::GetTransBoxInfo(void* output) {
 // FUNCTION: fn_12889
 void UITransMenuWnd::Move(int x, int y) {
   this->UIWindow::Move(x, y);
-  this->m_x = this->geometry.x;
-  this->m_y = this->geometry.y;
+  this->m_rectangle.x = this->geometry.x;
+  this->m_rectangle.y = this->geometry.y;
 }
 
 // OFFSET: 0x00951440
