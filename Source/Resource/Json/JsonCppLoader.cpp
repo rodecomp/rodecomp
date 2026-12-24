@@ -816,6 +816,66 @@ template jsoncons::key_value<std::string, jsoncons::json>::~key_value();
 template std::map<std::string, std::vector<int>>::~map();
 
 template <>
+// OFFSET: 0x004FCDE0
+// FUNCTION: fn_52757
+inline void jsoncons::basic_json_parser<char, std::allocator<char>>::end_string_value(const char* s, std::size_t length, jsoncons::basic_json_visitor<char>& visitor, std::error_code& ec)
+{
+    string_view_type sv(s, length);
+    auto result = unicode_traits::validate(s, length);
+    if (result.ec != unicode_traits::conv_errc())
+    {
+        translate_conv_errc(result.ec,ec);
+        position_ += (result.ptr - s);
+        return;
+    }
+    switch (parent())
+    {
+    case json_parse_state::member_name:
+        more_ = visitor.key(sv, *this, ec);
+        pop_state();
+        state_ = json_parse_state::expect_colon;
+        break;
+    case json_parse_state::object:
+    case json_parse_state::array:
+    {
+        auto it = std::find_if(string_double_map_.begin(), string_double_map_.end(), string_maps_to_double{ sv });
+        if (it != string_double_map_.end())
+        {
+            more_ = visitor.double_value(it->second, semantic_tag::none, *this, ec);
+        }
+        else
+        {
+            more_ = visitor.string_value(sv, semantic_tag::none, *this, ec);
+        }
+        state_ = json_parse_state::expect_comma_or_end;
+        break;
+    }
+    case json_parse_state::root:
+    {
+        auto it = std::find_if(string_double_map_.begin(),string_double_map_.end(),string_maps_to_double{sv});
+        if (it != string_double_map_.end())
+        {
+            more_ = visitor.double_value(it->second, semantic_tag::none, *this, ec);
+        }
+        else
+        {
+            more_ = visitor.string_value(sv, semantic_tag::none, *this, ec);
+        }
+        state_ = json_parse_state::accept;
+        break;
+    }
+    default:
+        more_ = err_handler_(json_errc::syntax_error, *this);
+        if (!more_)
+        {
+            ec = json_errc::syntax_error;
+            return;
+        }
+        break;
+    }
+}
+
+template <>
 // OFFSET: 0x00502010
 // FUNCTION: fn_52698
 inline void jsoncons::basic_json_parser<char, std::allocator<char>>::parse_string(jsoncons::basic_json_visitor<char>& visitor, std::error_code& ec) {
