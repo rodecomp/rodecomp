@@ -361,8 +361,8 @@ public:
 
   void SubD8D4F0(int);
   void Hc_Ack_Change_CharName(const char* packet);
-  void SubD90C90(const PasswordModePacket* packet);
-  void SubD911C0(const PasswordModePacket* packet);
+  void ReceiveSecondPasswordLogin2(const PasswordModePacket* packet);
+  void ReceiveSecondPasswordLogin(const PasswordModePacket* packet);
   int GetMaxCharacterSlot();
   void ReceiveCharacterSlots(const CharacterSlotsPacket* packet);
   void ReceiveAcceptEnter(const AcceptEnterPacket* packet);

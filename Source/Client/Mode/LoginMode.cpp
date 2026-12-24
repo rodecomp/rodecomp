@@ -2076,7 +2076,7 @@ struct PasswordModePacket {
 
 // OFFSET: 0x00D90C90
 // FUNCTION: fn_22286
-void CLoginMode::SubD90C90(const PasswordModePacket* packet) {
+void CLoginMode::ReceiveSecondPasswordLogin2(const PasswordModePacket* packet) {
   g_session.m_loginAccountId = packet->accountId;
   switch (packet->mode) {
   case PINCODE_OK:
@@ -2153,7 +2153,7 @@ void CLoginMode::SubD90C90(const PasswordModePacket* packet) {
 
 // OFFSET: 0x00D911C0
 // FUNCTION: fn_22287
-void CLoginMode::SubD911C0(const PasswordModePacket* packet) {
+void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
   g_session.m_loginAccountId = packet->accountId;
   switch (packet->mode) {
   case PINCODE_OK:
@@ -2986,7 +2986,7 @@ void CLoginMode::PollNetworkStatus() {
       IgnoreRemovedPacket(g_gameModePacketBuffer);
       break;
     case ID_HC_SECOND_PASSWD_LOGIN:
-      this->SubD911C0(reinterpret_cast<const PasswordModePacket*>(g_gameModePacketBuffer));
+      this->ReceiveSecondPasswordLogin(reinterpret_cast<const PasswordModePacket*>(g_gameModePacketBuffer));
       break;
     case ID_HC_MAKE_SECOND_PASSWD:
       this->ReceiveMakeSecondPassword(reinterpret_cast<const SecondPasswordResultPacket*>(g_gameModePacketBuffer));
@@ -3025,7 +3025,7 @@ void CLoginMode::PollNetworkStatus() {
       this->ReceiveLoginErrorDetail(reinterpret_cast<const LoginErrorDetailPacket*>(g_gameModePacketBuffer));
       break;
     case ID_HC_SECOND_PASSWD_LOGIN2:
-      this->SubD90C90(reinterpret_cast<const PasswordModePacket*>(g_gameModePacketBuffer));
+      this->ReceiveSecondPasswordLogin2(reinterpret_cast<const PasswordModePacket*>(g_gameModePacketBuffer));
       break;
     case ID_ZC_EXTEND_BODYITEM_SIZE:
       this->ReceiveExtendInventorySize(reinterpret_cast<const ShortResultPacket*>(g_gameModePacketBuffer));
