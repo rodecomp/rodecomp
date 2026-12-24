@@ -23,8 +23,9 @@ __forceinline bool WindowsOverlap(const UIWindow* first, const UIWindow* second)
 // FUNCTION: fn_45623
 void MoveOverlappingWindowBeside(UIWindow* window, const UIWindow* anchor, bool moveLeft) {
   if (WindowsOverlap(window, anchor)) {
-    const int x = moveLeft ? anchor->geometry.x - window->geometry.width - 3
-                           : anchor->geometry.x + anchor->geometry.width + 3;
+    constexpr int windowGap = 3;
+    const int x = moveLeft ? anchor->geometry.x - window->geometry.width - windowGap
+                           : anchor->geometry.x + anchor->geometry.width + windowGap;
     window->Move(x, window->geometry.y);
   }
 }
