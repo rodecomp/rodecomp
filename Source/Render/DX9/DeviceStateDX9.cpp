@@ -273,7 +273,8 @@ HRESULT DeviceStateDX9::SetSamplerState(UINT stage, D3DSAMPLERSTATETYPE state, D
     return noDevice;
   }
 
-  if (stage >= 2) {
+  constexpr UINT samplerStageCount = static_cast<UINT>(sizeof(this->sampler) / sizeof(this->sampler[0]));
+  if (stage >= samplerStageCount) {
     return D3DERR_INVALIDCALL;
   }
 
@@ -296,7 +297,8 @@ HRESULT DeviceStateDX9::SetTexture(UINT stage, IDirect3DBaseTexture9* texture) {
     return noDevice;
   }
 
-  if (stage >= 2) {
+  constexpr UINT textureStageCount = static_cast<UINT>(sizeof(this->textures) / sizeof(this->textures[0]));
+  if (stage >= textureStageCount) {
     return D3DERR_INVALIDCALL;
   }
 
@@ -319,7 +321,8 @@ HRESULT DeviceStateDX9::SetTextureStageState(UINT stage, D3DTEXTURESTAGESTATETYP
     return noDevice;
   }
 
-  if (stage >= 2) {
+  constexpr UINT textureStageCount = static_cast<UINT>(sizeof(this->textureStage) / sizeof(this->textureStage[0]));
+  if (stage >= textureStageCount) {
     return D3DERR_INVALIDCALL;
   }
 
