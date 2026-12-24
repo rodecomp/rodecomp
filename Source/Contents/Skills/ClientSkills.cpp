@@ -258,10 +258,10 @@ void CSession::UpdateExtraSkill(CSkillInfo& value, unsigned char notify) {
     this->m_skillBundle.AddExtra(value);
   }
 
-  if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
-    const int saved = this->UseLevel(static_cast<int>(value.id));
+  if (CSkillInfo::UsesLevel(value.id) && value.level != 0) {
+    const int saved = this->UseLevel(value.id);
     if (saved <= 0 || saved > value.level) {
-      this->m_skillBundle.SetSkillValue(static_cast<int>(value.id), value.level);
+      this->m_skillBundle.SetSkillValue(value.id, value.level);
     }
   }
 }
@@ -277,10 +277,10 @@ void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
     grouped->type = value.type;
     grouped->learnedLevel = value.learnedLevel;
     grouped->apCost = value.apCost;
-    if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
-      const int saved = this->UseLevel(static_cast<int>(value.id));
+    if (CSkillInfo::UsesLevel(value.id) && value.level != 0) {
+      const int saved = this->UseLevel(value.id);
       if (saved <= 0 || saved > value.level) {
-        this->m_skillBundle.SetSkillValue(static_cast<int>(value.id), value.level);
+        this->m_skillBundle.SetSkillValue(value.id, value.level);
       }
     }
     if (notify) {
@@ -303,10 +303,10 @@ void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
       this->m_skillBundle.AddExtra(value);
     }
 
-    if (CSkillInfo::UsesLevel(static_cast<int>(value.id)) && value.level != 0) {
-      const int saved = this->UseLevel(static_cast<int>(value.id));
+    if (CSkillInfo::UsesLevel(value.id) && value.level != 0) {
+      const int saved = this->UseLevel(value.id);
       if (saved <= 0 || saved > value.level) {
-        this->m_skillBundle.SetSkillValue(static_cast<int>(value.id), value.level);
+        this->m_skillBundle.SetSkillValue(value.id, value.level);
       }
     }
   }
@@ -396,10 +396,10 @@ __declspec(noinline) bool CSession::UpdateSkill(const CSkillInfo& value, unsigne
     }
 
     if (known) {
-      if (CSkillInfo::UsesLevel(static_cast<int>(snapshot.id)) && snapshot.level != 0) {
-        const int saved = this->UseLevel(static_cast<int>(snapshot.id));
+      if (CSkillInfo::UsesLevel(snapshot.id) && snapshot.level != 0) {
+        const int saved = this->UseLevel(snapshot.id);
         if (saved <= 0 || saved > snapshot.level) {
-          this->m_skillBundle.SetSkillValue(static_cast<int>(snapshot.id), snapshot.level);
+          this->m_skillBundle.SetSkillValue(snapshot.id, snapshot.level);
         }
       }
     }
