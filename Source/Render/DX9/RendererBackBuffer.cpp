@@ -8,7 +8,7 @@ int CRendererDX9::LockBackBuffer() {
   D3DLOCKED_RECT locked;
 
   if (FAILED(owner.backBuffer->LockRect(&locked, nullptr, 0))) {
-    return 0;
+    return FALSE;
   }
 
   this->backBuffer.pixels = locked.pBits;
@@ -32,7 +32,7 @@ int CRendererDX9::LockBackBuffer() {
   }
   this->backBuffer.bitsPerPixel = bitsPerPixel;
 
-  return 1;
+  return TRUE;
 }
 
 // OFFSET: 0x00568ED0
