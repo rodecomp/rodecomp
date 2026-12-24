@@ -3002,14 +3002,9 @@ UIHeadsprButton::UIHeadsprButton() : UISpriteButton() {
 
 using AllocTreeUiWindowPointNode = std::allocator<std::_Tree_node<std::pair<UIWindow* const, tagPOINT>, void*>>;
 
-struct TreeUiWindowPointNodeAllocDtor : std::_Tree_temp_node_alloc<AllocTreeUiWindowPointNode> {
-  ~TreeUiWindowPointNodeAllocDtor();
-};
-
 // OFFSET: 0x007CC3F0
 // FUNCTION: fn_52560
-TreeUiWindowPointNodeAllocDtor::~TreeUiWindowPointNodeAllocDtor() {
-}
+template std::_Tree_temp_node_alloc<AllocTreeUiWindowPointNode>::~_Tree_temp_node_alloc();
 
 // OFFSET: 0x007CB6B0
 // FUNCTION: fn_52702

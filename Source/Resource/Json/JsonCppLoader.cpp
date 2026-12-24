@@ -807,23 +807,13 @@ bool JsonCppLoader::GetStringListData(std::vector<std::string>* out) {
   return this->succeeded;
 }
 
-struct JsonKeyValueDtor : jsoncons::key_value<std::string, jsoncons::json> {
-  ~JsonKeyValueDtor();
-};
-
 // OFFSET: 0x004F0A50
 // FUNCTION: fn_52799
-JsonKeyValueDtor::~JsonKeyValueDtor() {
-}
-
-struct MapStringIntVectorDtor : std::map<std::string, std::vector<int>> {
-  ~MapStringIntVectorDtor();
-};
+template jsoncons::key_value<std::string, jsoncons::json>::~key_value();
 
 // OFFSET: 0x00519FF0
 // FUNCTION: fn_52585
-MapStringIntVectorDtor::~MapStringIntVectorDtor() {
-}
+template std::map<std::string, std::vector<int>>::~map();
 
 template <>
 // OFFSET: 0x00502010

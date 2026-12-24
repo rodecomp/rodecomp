@@ -1572,29 +1572,14 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 #include <functional>
 #include "Contents/Skills/SkillInfo.h"
 
-struct EfstActionFnDtor : std::function<CEfstAction*()> {
-  ~EfstActionFnDtor();
-};
-
 // OFFSET: 0x005AFE80
 // FUNCTION: fn_52509
-EfstActionFnDtor::~EfstActionFnDtor() {
-}
-
-struct SkillActionFnDtor : std::function<CSkillAction*()> {
-  ~SkillActionFnDtor();
-};
+template std::function<CEfstAction*()>::~function();
 
 // OFFSET: 0x005AFEE0
 // FUNCTION: fn_52504
-SkillActionFnDtor::~SkillActionFnDtor() {
-}
-
-struct SkillObjectActionFnDtor : std::function<CSkillObjectAction*()> {
-  ~SkillObjectActionFnDtor();
-};
+template std::function<CSkillAction*()>::~function();
 
 // OFFSET: 0x005AFF40
 // FUNCTION: fn_52516
-SkillObjectActionFnDtor::~SkillObjectActionFnDtor() {
-}
+template std::function<CSkillObjectAction*()>::~function();

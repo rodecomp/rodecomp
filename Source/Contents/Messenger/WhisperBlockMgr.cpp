@@ -95,38 +95,12 @@ void CWhisperBlockMgr::Reset() {
 }
 
 template <>
-// OFFSET: 0x00518F90
-// FUNCTION: fn_47696
-inline std::map<std::string, int>::_Mybase::~_Tree() noexcept {
-  const auto scary = this->_Get_scary();
-  scary->_Erase_head(this->_Getal());
-}
-
-struct MapStringIntDtor : std::map<std::string, int>::_Mybase {
-  ~MapStringIntDtor();
-};
-
-// OFFSET: 0x00519F30
-// FUNCTION: fn_47697
-MapStringIntDtor::~MapStringIntDtor() {
-}
-
-template <>
 // OFFSET: 0x00518BB0
 // FUNCTION: fn_47699
 constexpr std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr() {
   if (this->_Ptr) {
     this->_Al.deallocate(this->_Ptr, 1);
   }
-}
-
-struct TreeTempNodeAllocDtor : std::_Alloc_construct_ptr<AllocTreeNodeStringInt> {
-  ~TreeTempNodeAllocDtor();
-};
-
-// OFFSET: 0x00519A50
-// FUNCTION: fn_47700
-TreeTempNodeAllocDtor::~TreeTempNodeAllocDtor() {
 }
 
 template <>

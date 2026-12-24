@@ -1151,3 +1151,11 @@ inline std::_Tree_temp_node<AllocTreeNodeEnchantRandomUpgradeInfo>::~_Tree_temp_
     std::allocator_traits<AllocTreeNodeEnchantRandomUpgradeInfo>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
   }
 }
+
+// OFFSET: 0x00518F90
+// FUNCTION: fn_47696
+template std::map<std::string, int>::_Mybase::~_Tree() noexcept;
+
+// OFFSET: 0x00519F30
+// FUNCTION: fn_47697
+template std::map<std::string, int>::~map() noexcept;

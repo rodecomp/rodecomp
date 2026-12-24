@@ -5053,16 +5053,9 @@ void CSession::InitCommandTables() {
   this->m_shortcutCommands.push_back(const_cast<char*>("Alt + J"));
 }
 
-union SessionShopMapDtor {
-  /* 0000 */ std::map<int, SessionShop> m_shops;
-  ~SessionShopMapDtor();
-};
-
 // OFFSET: 0x00DC5750
 // FUNCTION: fn_48403
-SessionShopMapDtor::~SessionShopMapDtor() {
-  this->m_shops.~map();
-}
+template std::map<int, SessionShop>::~map();
 
 // OFFSET: 0x00DC2B20
 // FUNCTION: fn_22763

@@ -56,3 +56,7 @@ template std::pair<std::set<int>::iterator, bool> std::_Tree<std::_Tset_traits<i
 #include <list>
 
 template std::list<CUserHotkeyMgr::Hotkey>::list(const std::list<CUserHotkeyMgr::Hotkey>&);
+
+// OFFSET: 0x00519A50
+// FUNCTION: fn_47700
+template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>>::~_Tree_temp_node_alloc() noexcept;

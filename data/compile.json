@@ -1251,7 +1251,6 @@
   "Source/UI/Window/WindowSprite.cpp": 2,
   "Source/UI/Window/WindowTitlebar.cpp": 2,
   "Source/Utility/AES.cpp": 0,
-  "Source/Utility/Async/AsyncDiagnostic.cpp": 0,
   "Source/Utility/Async/NAsyncWork.cpp": 0,
   "Source/Utility/Async/NAsyncWorkMgr.cpp": 0,
   "Source/Utility/Async/NAsyncWorkQueue.cpp": 0,
