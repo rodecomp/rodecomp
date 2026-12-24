@@ -725,7 +725,7 @@ namespace {
 // FUNCTION: fn_21660
 __declspec(noinline) void CGameMode::ReceiveColoredNotice(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_BROADCAST4*>(packet);
-  std::string text(p->text, p->length - 9);
+  std::string text(p->text, p->length - offsetof(PACKET_ZC_BROADCAST4, text));
   if (!text.empty()) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), p->fontColor, p->type, 0, 0);
   }
@@ -3046,7 +3046,7 @@ namespace {
 // FUNCTION: fn_22187
 __declspec(noinline) void CGameMode::ReceiveActorMessage7(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_SHOWSCRIPT*>(packet);
-  const int length = p->length - 8;
+  const int length = p->length - offsetof(PACKET_ZC_SHOWSCRIPT, text);
   if (length == 0) {
     return;
   }
@@ -3660,7 +3660,7 @@ __declspec(noinline) void CGameMode::ReceiveCashShopBanner(int cashPoints, int k
 // FUNCTION: fn_22188
 __declspec(noinline) void CGameMode::ReceiveWindow308TextEntries(unsigned char* packet) {
   auto* p = reinterpret_cast<WindowTextEntriesPacket*>(packet);
-  const int count = (p->length - 4) / static_cast<int>(sizeof(ChatTextEntry));
+  const int count = (p->length - static_cast<int>(offsetof(WindowTextEntriesPacket, entries))) / static_cast<int>(sizeof(ChatTextEntry));
   g_windowMgr.CloseWindow(WID_SHOWWARPWND);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_SHOWWARPWND);
   for (int i = 0; i < count; ++i) {
@@ -3698,7 +3698,7 @@ __declspec(noinline) void CGameMode::ReceiveActorStateValue(std::uint32_t aid, i
 // FUNCTION: fn_22209
 __declspec(noinline) void CGameMode::ReceiveChatEntries(unsigned char* data) {
   ChatEntryListPacket* packet = reinterpret_cast<ChatEntryListPacket*>(data);
-  const int count = (packet->length - 6) / static_cast<int>(sizeof(ChatTextEntry));
+  const int count = (packet->length - static_cast<int>(offsetof(ChatEntryListPacket, entries))) / static_cast<int>(sizeof(ChatTextEntry));
   g_windowMgr.CloseWindow(WID_CHOOSEWARPWND);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_CHOOSEWARPWND);
   window->SendMsg(nullptr, UM_SETSKID, packet->skillId, 0, 0, 0);
@@ -3785,7 +3785,7 @@ struct PACKET_ZC_MCSTORE_NOTMOVEITEM_LIST {
 __declspec(noinline) void CGameMode::ReceiveItemNameListNotice(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_MCSTORE_NOTMOVEITEM_LIST*>(packet);
   char text[512];
-  const unsigned int count = static_cast<unsigned int>(p->length - 4) / sizeof(int);
+  const unsigned int count = (p->length - offsetof(PACKET_ZC_MCSTORE_NOTMOVEITEM_LIST, itemIds)) / sizeof(int);
   const int* ids = p->itemIds;
   std::strcpy(text, FindItemDescription(*ids).identifiedName);
   ++ids;
@@ -3876,7 +3876,7 @@ namespace {
 // FUNCTION: fn_21876
 void CGameMode::ReceiveItemIdentificationList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ITEMIDENTIFY_LIST*>(packet);
-  unsigned int count = p->length - 4;
+  unsigned int count = p->length - offsetof(PACKET_ZC_ITEMIDENTIFY_LIST, indices);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMIDENTIFYWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   count /= sizeof(std::int16_t);
@@ -3908,7 +3908,7 @@ namespace {
 // FUNCTION: fn_21875
 void CGameMode::ReceiveCardCompositionItemList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ITEMCOMPOSITION_LIST*>(packet);
-  unsigned int count = p->length - 4;
+  unsigned int count = p->length - offsetof(PACKET_ZC_ITEMCOMPOSITION_LIST, indices);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOMPOSITIONWND);
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   window->SendMsg(nullptr, UM_SET_CARD_ITEM_INDEX, this->cardItemIndex, 0, 0, 0);
@@ -7814,7 +7814,7 @@ __declspec(noinline) void CGameMode::ReceiveActorColorChat(const unsigned char* 
   const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_CHAT_COLOR*>(packet);
   char text[256];
   std::memset(text, 0, sizeof(text));
-  std::memcpy(text, p->text, p->length - 12);
+  std::memcpy(text, p->text, p->length - offsetof(PACKET_ZC_NOTIFY_CHAT_COLOR, text));
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), p->color, 0, 0, 0);
 
   CRenderObject* actor = this->scene->GetGameActorByAID(p->gid);
@@ -9049,7 +9049,7 @@ namespace {
 void CGameMode::ReceiveGuildPositionInfo(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_POSITION_INFO*>(packet);
   GuildInfo* guildInfo = &g_guildInfo;
-  const int count = static_cast<unsigned>(p->length - 4) / sizeof(PACKET_ZC_POSITION_INFO_sub);
+  const int count = (p->length - offsetof(PACKET_ZC_POSITION_INFO, entries)) / sizeof(PACKET_ZC_POSITION_INFO_sub);
   guildInfo->positions.clear();
 
   for (int index = 0; index < count; ++index) {
@@ -9154,7 +9154,7 @@ void CGameMode::ReceiveActorMessage34(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ROOM_NEWENTRY*>(packet);
   this->chatRoomActorIds[p->id] = p->owner;
   ActorMessage32 message;
-  message.text.assign(p->title, p->length - 17);
+  message.text.assign(p->title, p->length - offsetof(PACKET_ZC_ROOM_NEWENTRY, title));
   message.flags = p->type;
   message.userCount = p->users;
   message.maxUsers = p->limit;
@@ -12736,7 +12736,7 @@ void CGameMode::ReceiveMapMove(const unsigned char* data) {
 void CGameMode::ReceiveGuildPositionNames(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const GuildPositionNamePacket*>(data);
   GuildInfo* guildInfo = &g_guildInfo;
-  const int count = (packet->length - 4) / sizeof(GuildPositionNameEntry);
+  const int count = (packet->length - offsetof(GuildPositionNamePacket, entries)) / sizeof(GuildPositionNameEntry);
   for (int i = 0; i < count; ++i) {
     const GuildPositionNameEntry& position = packet->entries[i];
     char name[25];
@@ -17163,7 +17163,29 @@ struct PACKET_ZC_BROADCAST {
   /* 0000 */ std::uint16_t packetType;
   /* 0002 */ std::uint16_t length;
 };
+
+struct PrefixedBroadcastText {
+  /* 0000 */ char prefix[4];
+  /* 0004 */ char message[1];
+};
+
+struct ColoredBroadcastText {
+  /* 0000 */ char prefix[4];
+  /* 0004 */ char color[6];
+  /* 000A */ char message[1];
+};
+
+struct MegaphoneBroadcastText {
+  /* 0000 */ char prefix[4];
+  /* 0004 */ char senderName[24];
+  /* 001C */ char color[6];
+  /* 0022 */ char message[1];
+};
 #pragma pack(pop)
+
+static_assert(sizeof(PrefixedBroadcastText) == 5);
+static_assert(sizeof(ColoredBroadcastText) == 0xB);
+static_assert(sizeof(MegaphoneBroadcastText) == 0x23);
 
 // OFFSET: 0x00D223F0
 // FUNCTION: fn_21659
@@ -17193,36 +17215,42 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
   const int hashPosition = static_cast<int>(message.find('#'));
   const int colonPosition = static_cast<int>(message.find(':'));
   bool systemMessage = false;
+  const auto* prefixed = reinterpret_cast<const PrefixedBroadcastText*>(text);
+  constexpr int prefixLength = offsetof(PrefixedBroadcastText, message);
   if (std::strcmp(tag, "tool") == 0) {
-    std::memcpy(head, text + 4, 6);
+    const auto* colored = reinterpret_cast<const ColoredBroadcastText*>(text);
+    constexpr int headerLength = offsetof(ColoredBroadcastText, message);
+    std::memcpy(head, colored->color, sizeof(colored->color));
     head[6] = '\0';
     unsigned long rgb;
     std::sscanf(head, "%lx", &rgb);
     color = (GetRValue(rgb) << 16) | (GetGValue(rgb) << 8) | GetBValue(rgb);
-    std::memcpy(body, text + 10, length - 10);
-    body[length - 10] = '\0';
+    std::memcpy(body, colored->message, length - headerLength);
+    body[length - headerLength] = '\0';
     message = body;
   } else if (std::strcmp(tag, "blue") == 0 || std::strcmp(tag, "블루") == 0) {
-    std::memcpy(head, text + 4, length - 4);
-    head[length - 4] = '\0';
+    std::memcpy(head, prefixed->message, length - prefixLength);
+    head[length - prefixLength] = '\0';
     message = head;
     color = 0xFFFF00;
   } else if (std::strcmp(tag, "micc") == 0) {
-    std::memcpy(senderName, text + 4, 24);
+    const auto* megaphone = reinterpret_cast<const MegaphoneBroadcastText*>(text);
+    std::memcpy(senderName, megaphone->senderName, sizeof(megaphone->senderName));
     senderName[24] = '\0';
     const std::set<std::string>& blocked = g_whisperBlockMgr->Names();
     if (std::find(blocked.begin(), blocked.end(), senderName) != blocked.end()) {
       return;
     }
 
-    std::memcpy(head, text + 0x1C, 6);
+    std::memcpy(head, megaphone->color, sizeof(megaphone->color));
     head[6] = '\0';
     unsigned long rgb;
     std::sscanf(head, "%lx", &rgb);
     color = (GetRValue(rgb) << 16) | (GetGValue(rgb) << 8) | GetBValue(rgb);
-    const int bodySize = size - 34;
-    std::memcpy(body, text + 0x22, bodySize);
-    body[size - 0x22] = '\0';
+    constexpr int headerLength = offsetof(MegaphoneBroadcastText, message);
+    const int bodySize = size - headerLength;
+    std::memcpy(body, megaphone->message, bodySize);
+    body[size - headerLength] = '\0';
     message = body;
     fontType = 0;
 
@@ -17244,8 +17272,8 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
       message = filtered;
     }
   } else if (std::strcmp(tag, "ssss") == 0) {
-    std::memcpy(body, text + 4, length - 4);
-    body[length - 4] = '\0';
+    std::memcpy(body, prefixed->message, length - prefixLength);
+    body[length - prefixLength] = '\0';
     message = body;
     systemMessage = true;
   } else if (hashPosition > 0 && hashPosition < length) {
@@ -24677,7 +24705,7 @@ void CGameMode::ReceiveMakingItemList(const unsigned char* data) {
   window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
   window->SendMsg(nullptr, UM_SETINFO, packet->skillId, 0, 0, 0);
   if (count != 0) {
-    const auto* entry = reinterpret_cast<const std::uint32_t*>(data + sizeof(*packet));
+    const auto* entry = reinterpret_cast<const std::uint32_t*>(packet + 1);
     do {
       window->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(entry), 0, 0, 0);
       ++entry;
@@ -24915,7 +24943,7 @@ void CGameMode::ReceiveMvpItem(const unsigned char* data) {
 void CGameMode::ReceiveInventoryNormalListOld(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.KeepEquipment();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(NormalItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(NormalItemRecord);
   const NormalItemRecord *records = reinterpret_cast<const NormalItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
@@ -25017,8 +25045,7 @@ void CGameMode::ReceivePartyInfoChange(const unsigned char* data) {
 // FUNCTION: fn_51091
 void CGameMode::ReceiveNormalSystemMessage(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_NORMAL_SYSTEM_MSG*>(data);
-  std::string text(packet->text,
-                   packet->text + packet->length - 4);
+  std::string text(packet->text, packet->text + packet->length - offsetof(PACKET_ZC_NORMAL_SYSTEM_MSG, text));
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xFFFF, 0, 0, 0);
 }
@@ -25076,7 +25103,7 @@ void CGameMode::ReceiveActorNameAck(const unsigned char* data) {
 void CGameMode::ReceiveInventoryNormalListOld2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.KeepEquipment();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemRecord);
   const CardItemRecord *records = reinterpret_cast<const CardItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
@@ -25102,7 +25129,7 @@ void CGameMode::ReceiveInventoryNormalListOld2(const unsigned char* data) {
 void CGameMode::ReceiveInventoryNormalListOld3(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.KeepEquipment();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemExpiryRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemExpiryRecord);
   const CardItemExpiryRecord *entries = reinterpret_cast<const CardItemExpiryRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
