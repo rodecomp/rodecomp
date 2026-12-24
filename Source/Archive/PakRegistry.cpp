@@ -11,7 +11,8 @@
 // GLOBAL: gl_24380
 PakRegistry g_pakRegistry;
 
-// INLINED
+// OFFSET: 0x00AE96E0
+// FUNCTION: fn_52712
 PakRegistry::~PakRegistry() {
   for (auto& archive : this->m_archives) {
     delete archive.first;
