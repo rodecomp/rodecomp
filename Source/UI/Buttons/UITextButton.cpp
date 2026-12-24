@@ -684,69 +684,6 @@ void UIComboBox::OnCreate(int width, int height) {
   UIListBox::OnCreate(width, height);
 }
 
-// INLINED
-static void SetScrollRange(UIScrollBar* bar, int maximum, int visible, int total) {
-  bar->maximum = maximum;
-  bar->total = total;
-  bar->visible = visible;
-  bar->Invalidate();
-
-  if (bar->position > bar->maximum) {
-    bar->position = bar->maximum;
-  }
-}
-
-// INLINED
-__forceinline void SetBarRange(UIScrollBar* bar, int maximum, int visible, int total) {
-  bar->maximum = maximum;
-  bar->visible = visible;
-  bar->total = total;
-  bar->Invalidate();
-
-  if (bar->position > bar->maximum) {
-    bar->position = bar->maximum;
-  }
-}
-
-// OFFSET: 0x00895AC0
-// FUNCTION: fn_11509
-void UIComboBox::Refresh() {
-  const int visible = this->geometry.height / this->lineHeight;
-  int overflow = static_cast<int>(this->lines.size()) - visible;
-
-  if (overflow < 0) {
-    overflow = 0;
-  }
-
-  this->verticalOverflow = overflow != 0;
-  auto& verticalBarRef = this->verticalBar;
-  auto* bar = verticalBarRef;
-
-  if (overflow != 0) {
-    SetBarRange(bar, this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
-
-    if (this->selected < this->topLine) {
-      this->topLine = this->selected;
-    } else if (this->topLine + visible <= this->selected) {
-      this->topLine = this->selected - visible + 1;
-    }
-
-    if (this->topLine < 0) {
-      this->topLine = 0;
-    }
-
-    if (this->topLine > overflow) {
-      this->topLine = overflow;
-    }
-
-    this->verticalBar->position = this->topLine;
-  } else {
-    SetBarRange(bar, 0, visible, static_cast<int>(this->lines.size()));
-  }
-
-  this->verticalBar->Invalidate();
-}
-
 // OFFSET: 0x00896FA0
 // FUNCTION: fn_11523
 void UITabControl::RecalculateWidths() {
@@ -1392,72 +1329,6 @@ void UIComboBoxID::Resize(int width, int height) {
   }
 }
 
-// OFFSET: 0x00896060
-// FUNCTION: fn_11514
-void UIListBoxID::Refresh() {
-  const int visible = this->geometry.height / this->lineHeight;
-  int overflow = static_cast<int>(this->lines.size()) - visible;
-  if (overflow < 0) {
-    overflow = 0;
-  }
-  if (overflow) {
-    this->verticalOverflow = 1;
-  } else {
-    this->verticalOverflow = 0;
-  }
-
-  if (this->verticalOverflow) {
-    SetBarRange(this->verticalBar, this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
-  } else {
-    SetBarRange(this->verticalBar, 0, visible, static_cast<int>(this->lines.size()));
-  }
-  this->verticalBar->Invalidate();
-}
-
-
-// OFFSET: 0x00895D80
-// FUNCTION: fn_11511
-void UIComboBoxID::Refresh() {
-  const int visible = this->geometry.height / this->lineHeight;
-  int overflow = static_cast<int>(this->lines.size()) - visible;
-
-  if (overflow < 0) {
-    overflow = 0;
-  }
-
-  this->verticalOverflow = overflow != 0;
-  auto& verticalBarRef = this->verticalBar;
-  auto* bar = verticalBarRef;
-
-  if (overflow != 0) {
-    SetBarRange(bar, (this->bottomMargin + overflow), visible, static_cast<int>(this->lines.size()));
-
-    if (this->selected < this->topLine) {
-      this->topLine = this->selected;
-    } else if ((this->topLine + visible) <= this->selected) {
-      this->topLine = ((this->selected - visible) + 1);
-    }
-
-    if (this->topLine < 0) {
-      this->topLine = 0;
-    }
-
-    if (this->topLine > overflow) {
-      this->topLine = overflow;
-    }
-
-    this->verticalBar->position = this->topLine;
-  } else {
-    SetBarRange(bar, 0, visible, static_cast<int>(this->lines.size()));
-  }
-
-  this->verticalBar->Invalidate();
-
-  if (this->Root()) {
-    this->Root()->Invalidate();
-  }
-}
-
 // OFFSET: 0x00892EE0
 // FUNCTION: fn_11498
 void UIListBoxID::OnWheel(int value) {
@@ -1496,32 +1367,6 @@ void UITreeView::Resize(int width, int height) {
   this->verticalBar->Move(this->geometry.width - 10, 0);
   this->verticalBar->Resize(this->verticalBar->geometry.width, height);
   this->UpdateScrollBar();
-}
-
-// OFFSET: 0x008961F0
-// FUNCTION: fn_11516
-void UITreeView::UpdateScrollBar() {
-  const int visible = this->geometry.height / this->itemHeight;
-  const int count = this->itemCount;
-  const int hidden = count - visible;
-  const int overflow = hidden >= 0 ? hidden : 0;
-  if (overflow != 0) {
-    this->verticalOverflow = 1;
-  } else {
-    this->verticalOverflow = 0;
-  }
-
-  if (overflow != 0) {
-    SetScrollRange(this->verticalBar, overflow, visible, count);
-    this->verticalBar->Invalidate();
-    return;
-  }
-
-  SetScrollRange(this->verticalBar, 0, visible, count);
-  this->scrollRow = 0;
-  this->itemCount = 0;
-  this->verticalBar->Invalidate();
-
 }
 
 // OFFSET: 0x00892F90

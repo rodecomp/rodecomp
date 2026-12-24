@@ -19,7 +19,11 @@
 #include "Utility/Text/FormatString.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UIImgMenu.h"
+#include "UI/Lists/UIComboBox.h"
+#include "UI/Lists/UIComboBoxEx.h"
+#include "UI/Lists/UIComboBoxWnd.h"
 #include "UI/Lists/UIListBoxEx.h"
+#include "UI/Lists/UIListBoxID.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Lists/UITreeView.h"
 #include "UI/Buttons/UITVTextButton.h"
@@ -1007,6 +1011,131 @@ void UIScrollBar::SetRange(int maximum, int visible, int total) {
   }
 }
 
+// OFFSET: 0x00895AC0
+// FUNCTION: fn_11509
+void UIComboBox::Refresh() {
+  const int visible = this->geometry.height / this->lineHeight;
+  int overflow = static_cast<int>(this->lines.size()) - visible;
+
+  if (overflow < 0) {
+    overflow = 0;
+  }
+
+  this->verticalOverflow = overflow != 0;
+  auto& verticalBarRef = this->verticalBar;
+  auto* bar = verticalBarRef;
+
+  if (overflow != 0) {
+    bar->SetRange(this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
+
+    if (this->selected < this->topLine) {
+      this->topLine = this->selected;
+    } else if (this->topLine + visible <= this->selected) {
+      this->topLine = this->selected - visible + 1;
+    }
+
+    if (this->topLine < 0) {
+      this->topLine = 0;
+    }
+
+    if (this->topLine > overflow) {
+      this->topLine = overflow;
+    }
+
+    this->verticalBar->position = this->topLine;
+  } else {
+    bar->SetRange(0, visible, static_cast<int>(this->lines.size()));
+  }
+
+  this->verticalBar->Invalidate();
+}
+
+// OFFSET: 0x00895C30
+// FUNCTION: fn_11510
+void UIComboBoxEx::Refresh() {
+  const int visible = this->geometry.height / this->lineHeight;
+  int overflow = static_cast<int>(this->lines.size()) - visible;
+
+  if (overflow < 0) {
+    overflow = 0;
+  }
+
+  this->verticalOverflow = overflow != 0;
+  auto& verticalBarRef = this->verticalBar;
+  auto* bar = verticalBarRef;
+
+  if (overflow != 0) {
+    bar->SetRange((this->bottomMargin + overflow), visible, static_cast<int>(this->lines.size()));
+
+    if (this->selected < this->topLine) {
+      this->topLine = this->selected;
+    } else if ((this->topLine + visible) <= this->selected) {
+      this->topLine = ((this->selected - visible) + 1);
+    }
+
+    if (this->topLine < 0) {
+      this->topLine = 0;
+    }
+
+    if (this->topLine > overflow) {
+      this->topLine = overflow;
+    }
+
+    this->verticalBar->position = this->topLine;
+  } else {
+    bar->SetRange(0, visible, static_cast<int>(this->lines.size()));
+  }
+
+  this->verticalBar->Invalidate();
+
+  if (this->Root()) {
+    this->Root()->Invalidate();
+  }
+}
+
+// OFFSET: 0x00895D80
+// FUNCTION: fn_11511
+void UIComboBoxID::Refresh() {
+  const int visible = this->geometry.height / this->lineHeight;
+  int overflow = static_cast<int>(this->lines.size()) - visible;
+
+  if (overflow < 0) {
+    overflow = 0;
+  }
+
+  this->verticalOverflow = overflow != 0;
+  auto& verticalBarRef = this->verticalBar;
+  auto* bar = verticalBarRef;
+
+  if (overflow != 0) {
+    bar->SetRange((this->bottomMargin + overflow), visible, static_cast<int>(this->lines.size()));
+
+    if (this->selected < this->topLine) {
+      this->topLine = this->selected;
+    } else if ((this->topLine + visible) <= this->selected) {
+      this->topLine = ((this->selected - visible) + 1);
+    }
+
+    if (this->topLine < 0) {
+      this->topLine = 0;
+    }
+
+    if (this->topLine > overflow) {
+      this->topLine = overflow;
+    }
+
+    this->verticalBar->position = this->topLine;
+  } else {
+    bar->SetRange(0, visible, static_cast<int>(this->lines.size()));
+  }
+
+  this->verticalBar->Invalidate();
+
+  if (this->Root()) {
+    this->Root()->Invalidate();
+  }
+}
+
 // OFFSET: 0x00895ED0
 // FUNCTION: fn_11512
 void UIListBox::Refresh() {
@@ -1053,6 +1182,28 @@ void UIListBoxEx::Refresh() {
   this->verticalBar->Invalidate();
 }
 
+// OFFSET: 0x00896060
+// FUNCTION: fn_11514
+void UIListBoxID::Refresh() {
+  const int visible = this->geometry.height / this->lineHeight;
+  int overflow = static_cast<int>(this->lines.size()) - visible;
+  if (overflow < 0) {
+    overflow = 0;
+  }
+  if (overflow) {
+    this->verticalOverflow = 1;
+  } else {
+    this->verticalOverflow = 0;
+  }
+
+  if (this->verticalOverflow) {
+    this->verticalBar->SetRange(this->bottomMargin + overflow, visible, static_cast<int>(this->lines.size()));
+  } else {
+    this->verticalBar->SetRange(0, visible, static_cast<int>(this->lines.size()));
+  }
+  this->verticalBar->Invalidate();
+}
+
 // OFFSET: 0x00896100
 // FUNCTION: fn_11515
 void UITextViewEX::Refresh() {
@@ -1074,6 +1225,32 @@ void UITextViewEX::Refresh() {
   }
 
   this->verticalBar->Invalidate();
+}
+
+// OFFSET: 0x008961F0
+// FUNCTION: fn_11516
+void UITreeView::UpdateScrollBar() {
+  const int visible = this->geometry.height / this->itemHeight;
+  const int count = this->itemCount;
+  const int hidden = count - visible;
+  const int overflow = hidden >= 0 ? hidden : 0;
+  if (overflow != 0) {
+    this->verticalOverflow = 1;
+  } else {
+    this->verticalOverflow = 0;
+  }
+
+  if (overflow != 0) {
+    this->verticalBar->SetRange(overflow, visible, count);
+    this->verticalBar->Invalidate();
+    return;
+  }
+
+  this->verticalBar->SetRange(0, visible, count);
+  this->scrollRow = 0;
+  this->itemCount = 0;
+  this->verticalBar->Invalidate();
+
 }
 
 // OFFSET: 0x0087DF00
