@@ -4113,9 +4113,9 @@ void CSession::Init() {
   this->cartType = 0;
   this->m_monsterInfoActorId = 0;
   this->m_skipPriceWarning = true;
-  this->m_buyingStoreMode = 0;
-  this->m_buyingStoreDbNumber = 0;
-  this->m_buyingStoreNoPermission = 0;
+  this->m_guildStorageOpen = 0;
+  this->m_guildStoragePermission = 0;
+  this->m_guildStorageInUse = 0;
   this->mainShortcutRow = 0;
   this->alternateShortcutRow = 0;
   for (int index = 0; index < 5; ++index) {

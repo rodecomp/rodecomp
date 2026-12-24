@@ -1889,9 +1889,9 @@ void CGameMode::ReceiveStorageClose(const AchievementStatePacket* packet) {
   }
 
   g_session.ClearCartItems();
-  g_session.m_buyingStoreMode = 0;
-  g_session.m_buyingStoreDbNumber = 0;
-  g_session.m_buyingStoreNoPermission = 0;
+  g_session.m_guildStorageOpen = 0;
+  g_session.m_guildStoragePermission = 0;
+  g_session.m_guildStorageInUse = 0;
 }
 
 // OFFSET: 0x00D6C460
@@ -2128,14 +2128,14 @@ void CGameMode::ReceiveBuyingStoreResult(const BuyingStoreResultPacket* packet) 
     std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_OPEN_NO_JOIN_GUILD));
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
   } else if (GUILD_STORAGE_OPEN_IN_USE == result) {
-    g_session.m_buyingStoreNoPermission = 1;
+    g_session.m_guildStorageInUse = 1;
     std::memset(text, 0, 250);
     std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_WARNING_USING_ANOTHER_MEMBER));
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
   } else if (GUILD_STORAGE_OPEN_SUCCESS == result) {
-    g_session.m_buyingStoreMode = 1;
+    g_session.m_guildStorageOpen = 1;
     const std::int16_t permission = packet->permission;
-    g_session.m_buyingStoreDbNumber = permission;
+    g_session.m_guildStoragePermission = permission;
     if (permission == 0) {
       std::memset(text, 0, 250);
       std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_PERMISSON_WARNING_MSG));

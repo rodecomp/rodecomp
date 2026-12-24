@@ -3549,7 +3549,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
   }
   case MM_ADD_ITEM_TO_STORE: {
     g_session.FlagInventoryItem(static_cast<std::uint32_t>(argument1));
-    if (g_session.m_buyingStoreMode != 0) {
+    if (g_session.m_guildStorageOpen != 0) {
         const PACKET_CZ_MOVE_ITEM_FROM_BODY_TO_STORE2 packet{ID_CZ_MOVE_ITEM_FROM_BODY_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       break;
@@ -3560,7 +3560,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
   }
   case MM_MOVE_ITEM_FROM_STORE_TO_BODY: {
     g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
-    if (g_session.m_buyingStoreMode != 0) {
+    if (g_session.m_guildStorageOpen != 0) {
         const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_BODY2 packet{ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_BODY, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       break;
@@ -3590,14 +3590,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.index = static_cast<std::uint16_t>(argument1);
     packet.amount = static_cast<std::uint32_t>(argument2);
     packet.source = 0;
-    if (g_session.m_buyingStoreMode != 0) {
+    if (g_session.m_guildStorageOpen != 0) {
       packet.source = 1;
     }
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
     break;
   }
   case MM_CLOSE_STORE:
-    if (g_session.m_buyingStoreMode != 0) {
+    if (g_session.m_guildStorageOpen != 0) {
       const std::uint16_t packet[1] = {ID_CZ_REQ_CLOSE_GUILD_STORAGE};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_CLOSE_GUILD_STORAGE), packet);
     } else {
@@ -3626,7 +3626,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
   case MM_MOVE_ITEM_FROM_STORE_TO_CART:
     if (this->IsMenuWindowOpen() != true) {
       g_session.FlagCartItem(static_cast<std::uint32_t>(argument1));
-      if (g_session.m_buyingStoreMode != 0) {
+      if (g_session.m_guildStorageOpen != 0) {
           const PACKET_CZ_MOVE_ITEM_FROM_STORE_TO_CART packet{ID_CZ_MOVE_ITEM_FROM_GUILDSTORAGE_TO_CART, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       } else {
@@ -3640,7 +3640,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     }
     g_session.FlagMerchantShopItem(static_cast<std::uint32_t>(argument1));
-    if (g_session.m_buyingStoreMode != 0) {
+    if (g_session.m_guildStorageOpen != 0) {
         const PACKET_CZ_MOVE_ITEM_FROM_CART_TO_STORE packet{ID_CZ_MOVE_ITEM_FROM_CART_TO_GUILDSTORAGE, static_cast<std::uint16_t>(argument1), static_cast<std::uint32_t>(argument2)};
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
     } else {

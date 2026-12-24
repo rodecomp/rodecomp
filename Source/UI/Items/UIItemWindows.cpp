@@ -299,15 +299,15 @@ void UIItemStoreSubWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 // FUNCTION: fn_13274
 void UIItemStoreWnd::DragAndDrop(int x, int y, std::intptr_t value) {
   char text[250];
-  if (g_session.m_buyingStoreMode) {
-    if (g_session.m_buyingStoreNoPermission == 1) {
+  if (g_session.m_guildStorageOpen) {
+    if (g_session.m_guildStorageInUse == 1) {
       std::memset(text, 0, 250);
       std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_WARNING_USING_ANOTHER_MEMBER));
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
       return;
     }
 
-    if (!g_session.m_buyingStoreDbNumber && !g_session.m_buyingStoreNoPermission) {
+    if (!g_session.m_guildStoragePermission && !g_session.m_guildStorageInUse) {
       std::memset(text, 0, 250);
       std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_PERMISSON_WARNING_MSG));
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
@@ -7104,7 +7104,7 @@ UIItemStoreWnd::UIItemStoreWnd() : UIItemBaseWnd() {
 void UIItemStoreWnd::OnCreate(int width, int height) {
   this->title = new UIStaticText();
   this->title->SetSize(70, 15);
-  this->title->SetText(LookupMessage(g_session.m_buyingStoreMode ? MSI_GUILD_STORAGE_TITLE : MSI_ITEMS_THAT_IS_STORED), 0);
+  this->title->SetText(LookupMessage(g_session.m_guildStorageOpen ? MSI_GUILD_STORAGE_TITLE : MSI_ITEMS_THAT_IS_STORED), 0);
   this->title->Move(16, 2);
   this->title->shadow = 1;
   this->AddChild(this->title);
@@ -7423,7 +7423,7 @@ UIItemShopWnd::~UIItemShopWnd() = default;
 // OFFSET: 0x0096FB70
 // FUNCTION: fn_13238
 UIItemStoreWnd::~UIItemStoreWnd() {
-  g_session.m_buyingStoreMode = 0;
+  g_session.m_guildStorageOpen = 0;
 }
 
 // OFFSET: 0x0096FC10
