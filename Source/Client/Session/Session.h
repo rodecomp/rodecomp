@@ -1494,7 +1494,7 @@ public:
   ITEM_INFO FindCartItem(std::uint32_t id) const;
   ITEM_INFO GetCartItemInfoBySequence(int index) const;
   int GetCartItemNum(std::uint32_t id) const;
-  void AddPendingActorName(std::uint32_t id);
+  void AddPendingActorName(unsigned long id);
   void SetShowRankingSchedule(bool show, const void* data);
   void SetTraitStat(int type, int value);
   int GetTraitStat(int type);
@@ -1545,7 +1545,7 @@ public:
   void UnequipSwapCostumeItem(const ITEM_INFO& item);
   bool EquipSwapCostumeItem(const ITEM_INFO& item);
   void SetSwapArrowIndex(std::uint32_t value);
-  void ResolvePendingActorName(std::uint32_t id, const char* name);
+  void ResolvePendingActorName(unsigned long id, const char* name);
   void HiFriends(char* text);
   std::pair<int, int> GetShopEntry(unsigned int index, int key);
   bool HasCharacterName(std::string name);

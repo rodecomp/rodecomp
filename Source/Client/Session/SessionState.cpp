@@ -351,7 +351,7 @@ void CSession::SetSwapArrowIndex(std::uint32_t value) {
 
 // OFFSET: 0x00E49930
 // FUNCTION: fn_24238
-void CSession::ResolvePendingActorName(std::uint32_t id, const char* name) {
+void CSession::ResolvePendingActorName(unsigned long id, const char* name) {
   if (!name || std::strlen(name) == 0) {
     return;
   }
@@ -368,7 +368,7 @@ void CSession::ResolvePendingActorName(std::uint32_t id, const char* name) {
 
   chat->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(name), 0, 0, 0);
   g_windowMgr.SendNotice(UIM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(name), 0, 0, 0, 0);
-  this->pendingActorNames.ids.erase(static_cast<std::uint32_t>(id));
+  this->pendingActorNames.ids.erase(id);
 }
 
 // OFFSET: 0x00E1A5E0
