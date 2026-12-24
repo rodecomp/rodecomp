@@ -2757,19 +2757,21 @@ void CUITextButton::DrawLabel() {
 // OFFSET: 0x009F0980
 // FUNCTION: fn_14669
 void CUIStaticText::Paint() {
+  constexpr int shadowOffset = 1;
+  constexpr int outlineVerticalOffset = 1;
   this->ClearSurface(0xFFFF00FF);
   if (this->displayText.size() == 0) {
     return;
   }
 
   if (this->shadow) {
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex,
+    this->DrawTextAt(this->textX + shadowOffset, this->textY + shadowOffset, this->displayText.c_str(), 0, this->fontIndex,
       this->fontHeight, this->shadowColor, this->bold, 0
     );
   }
   if (this->outline) {
     this->DrawOutlinedText(
-      this->textX, this->textY + 1, this->displayText.c_str(), 0, this->color, this->outlineColor, this->fontIndex, this->fontHeight, this->bold,
+      this->textX, this->textY + outlineVerticalOffset, this->displayText.c_str(), 0, this->color, this->outlineColor, this->fontIndex, this->fontHeight, this->bold,
       0
     );
     return;
