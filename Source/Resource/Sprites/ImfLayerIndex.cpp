@@ -26,14 +26,14 @@ int CImfRes::MotionCount(int layer, int action) const {
 // OFFSET: 0x007505E0
 // FUNCTION: fn_45829
 int CImfRes::MaximumMotionCount(int layer) const {
-  int maximum = 0;
-  for (int action = 0; action < this->ActionCount(layer); ++action) {
-    const int count = this->MotionCount(layer, action);
-    if (maximum < count) {
-      maximum = count;
+  int maximumMotionCount = 0;
+  for (int actionIndex = 0; actionIndex < this->ActionCount(layer); ++actionIndex) {
+    const int motionCount = this->MotionCount(layer, actionIndex);
+    if (maximumMotionCount < motionCount) {
+      maximumMotionCount = motionCount;
     }
   }
-  return maximum;
+  return maximumMotionCount;
 }
 
 // OFFSET: 0x00750720
