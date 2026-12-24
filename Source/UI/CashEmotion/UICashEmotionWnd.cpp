@@ -1368,18 +1368,7 @@ void UICashEmotionListWnd::SetTab(char tab) {
   }
 
   this->m_tab = tab;
-  if (this->m_tab == CASH_EMOTION_TAB_UNPURCHASED) {
-    const int packId = g_cashEmotionMgr->selectedPackId;
-    if (this->m_buyButton) {
-      this->m_buyButton->Enable(packId > 0);
-    }
-    this->SetPeriod(packId);
-  } else {
-    if (this->m_buyButton) {
-      this->m_buyButton->Enable(0);
-    }
-    this->SetPeriod(0);
-  }
+  this->RefreshSelection();
 
   this->SetSearchDisabled(this->m_currentList == this->m_basicList);
 
