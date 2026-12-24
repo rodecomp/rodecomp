@@ -228,6 +228,7 @@
 #include "UI/Login/UIMakeCharWnd.h"
 #include "UI/Status/UIMerInfoWnd.h"
 #include "UI/CashShop/UIMileageWnd.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Monster/UIMonsterDisplayWnd.h"
 #include "UI/Monster/UIMonsterInfoWnd.h"
 #include "UI/Navigation/UINavigationHelpWnd.h"
@@ -257,6 +258,7 @@
 #include "UI/Dialogs/UITalkboxTrapInputWnd.h"
 #include "UI/Dialogs/UITransMenuWnd.h"
 #include "UI/Dialogs/UIVideoWnd.h"
+#include "UI/Edit/ItemFilterEnums.h"
 #include "UI/GameSettings/UIViewCameraInfoWnd.h"
 #include "Resource/Json/JsonCppLoader.h"
 #include "Resource/MSGSTRINGID.h"
@@ -1879,7 +1881,7 @@ void UIWindowMgr::SendEmotionHotkey(int index) {
   if (UIBasicInfoWnd* basicInfoWnd = g_windowMgr.basicInfoWnd) {
     const bool linked = basicInfoWnd->HasTextLinks(std::string(text));
     if (linked) {
-      g_windowMgr.Confirm(LookupMessage(MSI_HAVE_ITEMTAG), 0, true, false, 0, "메시지", 280, 120, 0);
+      g_windowMgr.Confirm(LookupMessage(MSI_HAVE_ITEMTAG), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       return;
     }
   }
@@ -2742,7 +2744,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
 
     if (id == -1) {
       if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
-        if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
           g_navigationManager.expandedMap = false;
           g_navigationManager.Reset(true);
@@ -2780,13 +2782,13 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
     }
 
     if (this->LookupWindow(WID_NEWSELECTCHARWND) && g_session.m_loginModeFlag == 1) {
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_WANT_TO_BACK_LOGINWND), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_WANT_TO_BACK_LOGINWND), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(LMM_GOTO_LOGIN, 0, 0, 0, 0);
       }
       break;
     }
 
-    if (this->Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+    if (this->Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
       GetRagConnection().Close();
       g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
     }
@@ -4514,7 +4516,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_FRIENDWND_ONOFF + 100:
     if (this->basicInfoWnd) {
       const int previous = this->messengerGroupWndInfo.mode;
-      this->messengerGroupWndInfo.mode = 0;
+      this->messengerGroupWndInfo.mode = MESSENGER_TAB_FRIEND;
       if (!g_windowMgr.CloseWindow(WID_MESSENGERWND) || previous != this->messengerGroupWndInfo.mode) {
         g_windowMgr.EnsureWindow(WID_MESSENGERWND);
       }
@@ -4523,7 +4525,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_PARTYWND_ONOFF + 100:
     if (this->basicInfoWnd) {
       const int previous = this->messengerGroupWndInfo.mode;
-      this->messengerGroupWndInfo.mode = 1;
+      this->messengerGroupWndInfo.mode = MESSENGER_TAB_PARTY;
       if (!g_windowMgr.CloseWindow(WID_MESSENGERWND) || previous != this->messengerGroupWndInfo.mode) {
         g_windowMgr.EnsureWindow(WID_MESSENGERWND);
       }
@@ -4796,7 +4798,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_SINGLEMAP_ONOFF + 100:
     if (g_modeMgr.GetGameMode()->canRotateView != 0) {
       if (!g_session.IsNavigationAllowed()) {
-        g_windowMgr.Confirm(LookupMessage(MSI_MINIMAP_MSG_16), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_MINIMAP_MSG_16), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       } else if (!g_windowMgr.CloseWindow(WID_MINIMAPWND)) {
         g_windowMgr.EnsureWindow(WID_MINIMAPWND);
       }
@@ -5008,7 +5010,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (g_replayAnimationScaling) {
       window->Show(Replay::Instance().header.options.values[static_cast<std::size_t>(ReplayRecordOption::BasicInfo)]);
     } else {
-      window->Show(1);
+      window->Show(WINDOW_VISIBLE);
     }
     if (this->savedWindowIds.size() != 0) {
       for (auto entry = this->savedWindowIds.begin(); entry != this->savedWindowIds.end(); ++entry) {
@@ -5130,7 +5132,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     g_activeSkillEffects.erase(g_activeSkillEffects.begin(), g_activeSkillEffects.end());
     g_session.m_requestTimers.erase(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end());
     if (g_session.m_passwordWndMode == PASSWORDWND_MODE_PASSED) {
-      this->newSelectCharWnd->EnableButtonById(418);
+      this->newSelectCharWnd->EnableButtonById(SELECTCHAR_BUTTON_CHECK_SECOND_PASSWORD);
     } else {
       this->newSelectCharWnd->DisableButtonById(SELECTCHAR_BUTTON_CHECK_SECOND_PASSWORD);
       this->newSelectCharWnd->DisableButtonById(SELECTCHAR_BUTTON_CHANGE_SECOND_PASSWORD);
@@ -5325,7 +5327,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       UIItemStoreSubWnd* store = new UIItemStoreSubWnd();
       window = store;
       this->itemStoreLastTabWnd = window;
-      store->SetTabIndex(7);
+      store->SetTabIndex(STORAGE_ITEM_TAB_MISC);
       int message = 0;
       if (id == WID_ITEMSTORESUBWND_TAB_7) {
         message = MSI_STORE_TABNAME_6;
@@ -5448,7 +5450,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_MERCHANTMIRRORITEMWND:
     window = this->merchantMirrorItemWnd;
     if (window == nullptr) {
-      window = this->merchantMirrorItemWnd = new UIMerchantMirrorItemWnd(0);
+      window = this->merchantMirrorItemWnd = new UIMerchantMirrorItemWnd(MERCHANT_MIRROR_VENDING);
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(120));
       this->AddRendered(window);
@@ -6978,7 +6980,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_MERCHANTMIRRORITEMWND_MODE_1:
     window = this->buyingShopMirrorItemWnd;
     if (window == nullptr) {
-      window = this->buyingShopMirrorItemWnd = new UIMerchantMirrorItemWnd(1);
+      window = this->buyingShopMirrorItemWnd = new UIMerchantMirrorItemWnd(MERCHANT_MIRROR_BUYING);
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(0), ScaleByScreenHeight(120));
       this->AddRendered(window);
@@ -7022,7 +7024,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_MERCHANTMIRRORITEMWND_MODE_2:
     window = this->purchaseMirrorItemWnd;
     if (window == nullptr) {
-      window = this->purchaseMirrorItemWnd = new UIMerchantMirrorItemWnd(2);
+      window = this->purchaseMirrorItemWnd = new UIMerchantMirrorItemWnd(MERCHANT_MIRROR_PURCHASE);
       window->SetSize(280, 120);
       window->Move(300, 0);
       this->AddRendered(window);
