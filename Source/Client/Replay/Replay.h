@@ -174,7 +174,7 @@ public:
   std::vector<unsigned char> ReadSection(int id);
   std::size_t CopySection(int id, void* buffer);
   std::uint32_t LastRecordTick();
-  void CachePacket(std::uint16_t id, std::uint16_t size, const unsigned char* data);
+  void CachePacket(std::int16_t id, std::uint16_t size, const unsigned char* data);
   bool ReadRecord(unsigned char* buffer, std::uint16_t& id, bool force);
   bool AllowsEvent(int event) const;
   bool ReadHeader();
