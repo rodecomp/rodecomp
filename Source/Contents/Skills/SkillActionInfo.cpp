@@ -16,9 +16,13 @@
 // OFFSET: 0x00E1DF80
 // FUNCTION: fn_49007
 bool IsFourthJobSkill(unsigned int skillId) {
-  if (skillId - NW_P_F_I <= SH_HYUN_ROK_SPIRIT_POWER - NW_P_F_I ||
-      skillId - DK_DRAGONIC_BREATH <= BO_MAYHEMIC_THORNS - DK_DRAGONIC_BREATH ||
-      skillId - DR_ENRAGE_WOLF <= AT_NATURE_AID - DR_ENRAGE_WOLF) {
+  if (skillId >= NW_P_F_I && skillId <= SH_HYUN_ROK_SPIRIT_POWER) {
+    return true;
+  }
+  if (skillId >= DK_DRAGONIC_BREATH && skillId <= BO_MAYHEMIC_THORNS) {
+    return true;
+  }
+  if (skillId >= DR_ENRAGE_WOLF && skillId <= AT_NATURE_AID) {
     return true;
   }
   return false;
