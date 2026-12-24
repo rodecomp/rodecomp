@@ -46,7 +46,7 @@ void DrawBlendedRectangle(int x, int y, int width, int height, std::uint32_t col
   primitive->quad[3].diffuse = color;
   primitive->sourceBlend = 5;
   primitive->destinationBlend = 6;
-  g_renderer->Submit(primitive, 517);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_NO_DEPTH);
 }
 
 // OFFSET: 0x0054ED40
