@@ -1,4 +1,6 @@
 #include "Render/Renderer.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
@@ -120,7 +122,7 @@ int UIVideoWnd::SendMsg(
     }
     break;
   case UM_CLOSE:
-    if (g_windowMgr.Confirm(LookupMessage(MSI_STOP_VIDEO), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+    if (g_windowMgr.Confirm(LookupMessage(MSI_STOP_VIDEO), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
       g_windowMgr.CloseWindow(WID_VIDEOWND);
     }
     break;
@@ -132,7 +134,7 @@ int UIVideoWnd::SendMsg(
       }
 
       const BinkHandle* handle = this->m_movie->Handle();
-      this->m_texture = g_texMgr.CreateTexture(handle->width, handle->height, 4, false, false);
+      this->m_texture = g_texMgr.CreateTexture(handle->width, handle->height, TextureFormat::A8R8G8B8, false, false);
     }
     break;
   case UM_SET_VIDEO_VOLUME:
