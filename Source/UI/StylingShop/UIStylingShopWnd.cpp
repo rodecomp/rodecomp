@@ -2045,13 +2045,13 @@ void UIAccessoryShowCase::LoadAccessories(int, int) {
   int skipped = 0;
 
   g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "TopAccessory", &count);
-  this->AddAccessories(loaded, skipped, "TopAccessory", count, 0);
+  this->AddAccessories(loaded, skipped, "TopAccessory", count, STYLING_ACCESSORY_TOP);
 
   g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "MidAccessory", &count);
-  this->AddAccessories(loaded, skipped, "MidAccessory", count, 1);
+  this->AddAccessories(loaded, skipped, "MidAccessory", count, STYLING_ACCESSORY_MID);
 
   g_session.m_hotkeyScript->Call("StylingShop_GetSizeInTable", "s>d", "BottomAccessory", &count);
-  this->AddAccessories(loaded, skipped, "BottomAccessory", count, 2);
+  this->AddAccessories(loaded, skipped, "BottomAccessory", count, STYLING_ACCESSORY_LOW);
 }
 
 // OFFSET: 0x008267E0
