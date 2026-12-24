@@ -314,10 +314,10 @@ void UITagTextViewer::AddText(const std::string& text) {
 
   int offset = std::max(this->m_topMargin, 0);
   if (this->geometry.height > this->m_topMargin + this->m_cursorY) {
-    if (this->m_verticalAlign == 5) {
+    if (this->m_verticalAlign == TEXT_ALIGN_BOTTOM) {
       const int bottom = this->geometry.height - this->m_topMargin;
       offset = bottom - this->m_cursorY;
-    } else if (this->m_verticalAlign == 4) {
+    } else if (this->m_verticalAlign == TEXT_ALIGN_MIDDLE) {
       offset = static_cast<unsigned int>(static_cast<float>(this->geometry.height - this->m_cursorY) * g_depthAverageHalf);
     }
   }
@@ -364,9 +364,9 @@ void UITagTextViewer::Layout() {
   const unsigned int& textHeight = info.m_height;
   int offset = std::max(this->m_topMargin, 0);
   if (static_cast<unsigned int>(this->geometry.height) > textHeight + this->m_topMargin) {
-    if (this->m_verticalAlign == 5) {
+    if (this->m_verticalAlign == TEXT_ALIGN_BOTTOM) {
       offset = this->geometry.height - textHeight - this->m_topMargin;
-    } else if (this->m_verticalAlign == 4) {
+    } else if (this->m_verticalAlign == TEXT_ALIGN_MIDDLE) {
       offset = static_cast<unsigned int>(static_cast<float>(this->geometry.height - textHeight) * g_depthAverageHalf);
     }
   }
