@@ -2659,7 +2659,7 @@ void CGameMode::ProcessVendingSale(int time, int index, int amount, int totalPri
   ITEM_INFO item = g_session.FindMerchantPurchaseItem(static_cast<unsigned int>(itemIndex));
   item.itemIndex = static_cast<std::uint32_t>(itemIndex);
   item.quantity = static_cast<short>(amount);
-  item.price = static_cast<std::uint32_t>(totalPrice);
+  item.price = totalPrice;
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_0);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), buyerGid, time, 0);
   g_session.RemoveMerchantPurchaseItem(item);
@@ -2691,7 +2691,7 @@ __declspec(noinline) void CGameMode::ProcessBuyingStorePurchase(int updateTime, 
   ITEM_INFO item = g_session.GetMerchantPurchaseItemInfoByItemId(itemId);
   item.SetItemId(itemId);
   item.quantity = amount;
-  item.price = static_cast<std::uint32_t>(zeny);
+  item.price = zeny;
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_1);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), charId, updateTime, 0);
   g_session.RemoveItem1758ByItemId(item);
