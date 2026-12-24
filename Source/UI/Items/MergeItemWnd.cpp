@@ -145,7 +145,7 @@ void CMergeItemWnd::CreateControls() {
 
   this->m_resizer = new UIResizer();
   this->m_resizer->SetSize(16, 16);
-  this->m_resizer->SetDirection(7);
+  this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
   this->AddChild(this->m_resizer);
