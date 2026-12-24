@@ -111,10 +111,10 @@ bool CCharacterRender::ProjectCell(
   bounds.top = static_cast<int>(top);
   bounds.right = static_cast<int>(right);
   bounds.bottom = static_cast<int>(bottom);
-  color.alpha = static_cast<std::uint8_t>(static_cast<std::uint8_t>(cell.color >> 24) * 255.0f / 255.0f);
-  color.red = static_cast<std::uint8_t>(GetRValue(cell.color) * 255.0f / 255.0f);
-  color.green = static_cast<std::uint8_t>(GetGValue(cell.color) * 255.0f / 255.0f);
-  color.blue = static_cast<std::uint8_t>(GetBValue(cell.color) * 255.0f / 255.0f);
+  color.alpha = static_cast<std::uint8_t>(cell.colorChannels.alpha * 255.0f / 255.0f);
+  color.red = static_cast<std::uint8_t>(cell.colorChannels.red * 255.0f / 255.0f);
+  color.green = static_cast<std::uint8_t>(cell.colorChannels.green * 255.0f / 255.0f);
+  color.blue = static_cast<std::uint8_t>(cell.colorChannels.blue * 255.0f / 255.0f);
   quad.colorChannels = color;
 
   return true;
