@@ -18,6 +18,7 @@
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBox.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
@@ -72,7 +73,7 @@ void UINavigationWnd::OnCreate(int width, int height) {
 
   this->m_resizer = new UIResizer();
   this->m_resizer->SetSize(14, 14);
-  this->m_resizer->SetDirection(7);
+  this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName((base + "btn_resize.bmp").c_str());
   this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
   this->m_resizer->Move(-1000, -1000);
@@ -777,7 +778,7 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       break;
     case ID_CLOSE:
       if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
-        const int response = g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 280, 120, 0);
+        const int response = g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0);
         if (response != 0xBB) {
           break;
         }
