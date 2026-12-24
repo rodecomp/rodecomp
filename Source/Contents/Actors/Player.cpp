@@ -4543,6 +4543,13 @@ struct PlayerSkillRequest {
   int level;
 };
 
+struct PlayerTargetSkill {
+  /* 0000 */ int useType;
+  /* 0004 */ int skillId;
+  /* 0008 */ int attackRange;
+  /* 000C */ int level;
+};
+
 struct RouteClearProxy {
   /* 0000 */ MovementRouteInterpolation route;
   __declspec(noinline) void Clear();
@@ -4706,11 +4713,11 @@ void CPlayer::SendMsg(
     break;
   case AM_MOVE: {
     this->preMoveOn = 0;
-    const int* route = reinterpret_cast<const int*>(static_cast<std::intptr_t>(b));
-    this->routeStartTick = route[0];
-    if (this->FindRoute(route[1], route[2], route[3], route[4], route[5], route[6], g_session.m_moveSpeed)) {
-      this->movementState[5] = route[5];
-      this->destCellY = route[6];
+    const auto* route = reinterpret_cast<const PlayerMoveRequest*>(static_cast<std::intptr_t>(b));
+    this->routeStartTick = route->serverTime;
+    if (this->FindRoute(route->column, route->row, route->subColumn, route->subRow, route->destinationX, route->destinationY, g_session.m_moveSpeed)) {
+      this->movementState[5] = route->destinationX;
+      this->destCellY = route->destinationY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
     } else {
@@ -4719,9 +4726,9 @@ void CPlayer::SendMsg(
       int subColumn;
       int subRow;
       mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
-      if (this->FindRoute(column, row, subColumn, subRow, route[5], route[6], g_session.m_moveSpeed)) {
-        this->movementState[5] = route[5];
-        this->destCellY = route[6];
+      if (this->FindRoute(column, row, subColumn, subRow, route->destinationX, route->destinationY, g_session.m_moveSpeed)) {
+        this->movementState[5] = route->destinationX;
+        this->destCellY = route->destinationY;
         this->SetState(ST_MOVE, 1);
       }
     }
@@ -4818,10 +4825,10 @@ void CPlayer::SendMsg(
     break;
   case AM_PROCEEDTOUCHSKILL:
     if (this->render.state != ST_SIT && !IsHiding(this->stateFlags)) {
-      const int* skill = reinterpret_cast<const int*>(static_cast<std::intptr_t>(c));
+      const auto* skill = reinterpret_cast<const PlayerTargetSkill*>(static_cast<std::intptr_t>(c));
       this->proceedType = PT_TOUCH_SKILL;
-      this->skillId = skill[1];
-      this->skillUseLevel = skill[3];
+      this->skillId = skill->skillId;
+      this->skillUseLevel = skill->level;
       this->proceedTargetGid = bLow;
       this->attackMode = static_cast<int>(d);
       this->isAttackRequest = 0;
