@@ -1109,7 +1109,7 @@ void CEfstAction_ShowEffect::OnEfstEnd(int efstId, int argument2, int argument3,
   const std::uint32_t aid = actor->render.accountId;
   if (CShowEffect* effect = static_cast<CShowEffect*>(g_effectMgr->Find(static_cast<int>(aid), EF_SHOW_EFFECT))) {
     effect->Remove(efstId);
-    if (static_cast<int>(effect->Count()) <= 0) {
+    if (effect->Count() <= 0) {
       g_effectMgr->Retire(static_cast<int>(aid), EF_SHOW_EFFECT);
     }
   }

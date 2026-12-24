@@ -83,7 +83,7 @@ CRenderObject* CShowEffect::FindActor(std::uint32_t actorId) const {
 
 // OFFSET: 0x00729A30
 // FUNCTION: fn_07448
-unsigned CShowEffect::Count() const {
+int CShowEffect::Count() const {
   return this->effects.size();
 }
 
