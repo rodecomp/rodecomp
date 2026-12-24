@@ -35,6 +35,8 @@
 #include <regex>
 #include <utility>
 
+template __declspec(noinline) void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::UpdateScrollBar();
+
 template <> __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::SelectItem(CUIListItem* item);
 template <> AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::CreateItem();
 template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::CreateItem();

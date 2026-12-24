@@ -167,9 +167,7 @@ extern template void std::_List_node<AdventureGuide::CQuestInfo, void*>::_Free_n
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<unsigned int, void*>*>
 StatusRequestTree::_Find_lower_bound<unsigned int>(const unsigned int&) const;
 template __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::UpdateScrollBar();
-template __declspec(noinline) void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::UpdateScrollBar();
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
-template void CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::UpdateScrollBar();
 template void CUIListBox<AdventureGuide::CUITab>::UpdateScrollBar();
 template void CUIListBox<AdventureGuide::CUISubTab>::UpdateScrollBar();
 template void CUIListBox<AdventureGuide::CUISubTab>::OnCreate(int, int);
