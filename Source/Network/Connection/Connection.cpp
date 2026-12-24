@@ -273,12 +273,12 @@ int CConnection::Status() const {
 
 // OFFSET: 0x00C7CA20
 // FUNCTION: fn_20395
-void __stdcall Nullsub435() {
+void Nullsub435() {
 }
 
 // OFFSET: 0x00C7CA30
 // FUNCTION: fn_20396
-void __stdcall Nullsub436() {
+void Nullsub436() {
 }
 
 // OFFSET: 0x00C7CDF0
