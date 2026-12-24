@@ -291,7 +291,7 @@ public:
 protected:
   /* 0044 */ unsigned char hasTextBackground;
   /* 0048 */ std::uint32_t textBackgroundColor;
-  /* 004C */ std::uint32_t renderLayer;
+  /* 004C */ int renderLayer;
   /* 0050 */ std::list<UIWindow*> m_children;
   /* 0058 */ int m_dirty;
   /* 005C */ std::vector<RenderPrimitive*> m_overlayPrimitives;

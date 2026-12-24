@@ -4951,7 +4951,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   struct WindowLayerGreater {
     // INLINED
     bool operator()(const UIWindow* left, const UIWindow* right) const {
-      return static_cast<int>(left->renderLayer) > static_cast<int>(right->renderLayer);
+      return left->renderLayer > right->renderLayer;
     }
   };
   UIWindow* transient = this->transientWnd;
