@@ -3,6 +3,7 @@
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
+#include "Render/Primitives/RenderQueues.h"
 #include "Render/Projection/RenderProjection.h"
 #include "Utility/Math/AffineMatrix.h"
 
@@ -162,7 +163,7 @@ void CMagicFloorEffect::Open() {
 // OFFSET: 0x00B48DE0
 // FUNCTION: fn_45961
 __forceinline void CMagicFloorEffect::ResetFloor(CParticle* particle) {
-  particle->flags = 5;
+  particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
   particle->position.x = this->positionVector.x;
   particle->position.y = this->positionVector.y;
   particle->position.z = this->positionVector.z;
