@@ -211,9 +211,7 @@ void CLevel99Effect::OnProcess() {
   for (auto it = this->sparkles.begin(); it != this->sparkles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    position = this->positionVector;
 
     this->UpdateSparkle(particle);
     ++particle->elapsedFrames;
@@ -221,10 +219,7 @@ void CLevel99Effect::OnProcess() {
 
   for (auto it = this->sprites.begin(); it != this->sprites.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& position = (*it)->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
 
     this->UpdateRing(particle);
     ++particle->elapsedFrames;
