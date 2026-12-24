@@ -2761,7 +2761,7 @@ void CCharacterNpc::SendMsg(
   switch (message) {
   case AM_INITSTANDENTRY: {
     this->CGameActor::SendMsg(sender, message, b, c, d, e, 0, 0);
-    CharacterNpcViewInfo* info = reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b));
+    CharacterNpcViewInfo* info = reinterpret_cast<CharacterNpcViewInfo*>(b);
     this->render.visible = g_session.IsVisibleJob(info->job);
     this->SetGuildInfo(info->guildId, info->guildEmblemVersion);
     if (this->characterRender != nullptr) {
@@ -2776,7 +2776,7 @@ void CCharacterNpc::SendMsg(
     if (this->characterRender == nullptr) {
       return;
     }
-    FillCharacterNpcRenderPrimary(this, reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b)));
+    FillCharacterNpcRenderPrimary(this, reinterpret_cast<CharacterNpcViewInfo*>(b));
     return;
   case AM_INITMOVEENTRY:
   case AM_INITMOVEENTRY2:
@@ -2785,7 +2785,7 @@ void CCharacterNpc::SendMsg(
       return;
     }
     this->characterRender = new CCharacterRender(0, 0);
-    FillCharacterNpcRenderSecondary(this, reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b)));
+    FillCharacterNpcRenderSecondary(this, reinterpret_cast<CharacterNpcViewInfo*>(b));
     return;
   case AM_MOVEENTRY:
   case AM_MOVEENTRY2:
@@ -2793,7 +2793,7 @@ void CCharacterNpc::SendMsg(
     if (this->characterRender == nullptr) {
       return;
     }
-    FillCharacterNpcRenderSecondary(this, reinterpret_cast<CharacterNpcViewInfo*>(static_cast<std::intptr_t>(b)));
+    FillCharacterNpcRenderSecondary(this, reinterpret_cast<CharacterNpcViewInfo*>(b));
     return;
   default:
     CNpc::SendMsg(sender, message, b, c, d, e, 0, 0);
@@ -5476,9 +5476,9 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int ef
   }
 
   if ((this->effectState & (OPT2_DPOISON | OPT2_POISON | OPT2_CURSE)) == 0 && this->bodyState != OPT1_FREEZE && this->bodyState != OPT1_STONE && this->bodyState != OPT1_STONEWAIT &&
-      static_cast<int>(this->GetInstant(3)) != 1 && static_cast<int>(this->GetInstant(12)) != 1 &&
-      static_cast<int>(this->GetInstant(13)) != 1 && static_cast<int>(this->GetInstant(14)) != 1 &&
-      static_cast<int>(this->GetInstant(15)) != 1) {
+      this->GetInstant(3) != 1 && this->GetInstant(12) != 1 &&
+      this->GetInstant(13) != 1 && this->GetInstant(14) != 1 &&
+      this->GetInstant(15) != 1) {
     this->render.colorLocked = 0;
     color.green = 0xFF;
     color.red = 0xFF;
