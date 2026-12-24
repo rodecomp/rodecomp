@@ -20,8 +20,8 @@ public:
 
 private:
   void DrawFrame();
-  void AdvanceFrame(std::uint32_t now);
-  void CheckFinalFrame(std::uint32_t now);
+  void AdvanceFrame(int now);
+  void CheckFinalFrame(int now);
 
   /* 00B4 */ int m_frameDelay;
   /* 00B8 */ int collectionId;
@@ -30,7 +30,7 @@ private:
   /* 00C4 */ int m_lastFrame;
   /* 00C8 */ bool m_paused;
   /* 00C9 */ unsigned char padding_00C9[3];
-  /* 00CC */ std::uint32_t m_lastTick;
+  /* 00CC */ int m_lastTick;
   /* 00D0 */ CActRes* m_action;
   /* 00D4 */ CSprRes* m_sprite;
 };
