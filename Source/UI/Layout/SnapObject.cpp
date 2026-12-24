@@ -87,16 +87,16 @@ int SnapObject::GetHeight() const {
 // OFFSET: 0x007E2B10
 // FUNCTION: fn_09708
 void SnapObject::AccumulateHeight(int& height, int side) const {
-  const SnapObject* next = nullptr;
+  const SnapObject* lastPositiveHeightNeighbor = nullptr;
   height = (height + this->window->geometry.height);
 
   for (auto it = this->edges[side].begin(); it != this->edges[side].end(); ++it) {
     if ((*it)->window->geometry.height > 0) {
-      next = *it;
+      lastPositiveHeightNeighbor = *it;
     }
   }
 
-  if (next) {
-    next->AccumulateHeight(height, side);
+  if (lastPositiveHeightNeighbor) {
+    lastPositiveHeightNeighbor->AccumulateHeight(height, side);
   }
 }
