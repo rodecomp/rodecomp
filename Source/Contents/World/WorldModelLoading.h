@@ -23,6 +23,6 @@ extern std::vector<DeferredWorldModel> g_deferredWorldModels;
 extern vector3d g_worldLightDirection;
 extern vector3d g_worldDiffuse;
 extern vector3d g_worldAmbient;
-extern float g_worldLoadCenter[3];
+extern vector3d g_worldLoadCenter;
 
 #endif

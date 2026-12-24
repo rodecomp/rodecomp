@@ -41,7 +41,7 @@ vector3d g_worldDiffuse;
 vector3d g_worldAmbient;
 
 // GLOBAL: gl_24758
-float g_worldLoadCenter[3];
+vector3d g_worldLoadCenter;
 
 // INLINED
 inline bool operator<(const DeferredWorldModel& left, const DeferredWorldModel& right) {
@@ -234,11 +234,11 @@ void CWorld::InitWorld() {
 
       const WorldModelRecord* placement = *placementIt;
       g_modeMgr.GetGameMode()
-        ->CellCenter(g_session.m_playerX, g_session.m_playerY, g_worldLoadCenter[0], g_worldLoadCenter[2]);
+        ->CellCenter(g_session.m_playerX, g_session.m_playerY, g_worldLoadCenter.x, g_worldLoadCenter.z);
 
-      const float dx = placement->position.x - g_worldLoadCenter[0];
-      const float dy = placement->position.y - g_worldLoadCenter[1];
-      const float dz = placement->position.z - g_worldLoadCenter[2];
+      const float dx = placement->position.x - g_worldLoadCenter.x;
+      const float dy = placement->position.y - g_worldLoadCenter.y;
+      const float dz = placement->position.z - g_worldLoadCenter.z;
       const float squared = dy * dy + dx * dx + dz * dz;
       const float distance = SquareRoot(squared);
 
