@@ -77,11 +77,11 @@ UIWindow* UIWindowMgr::CreateLayoutWindow(int id) {
 
     window->Move(x, y);
     PushRendered(this, window);
-    if (id == 0x9F) {
+    if (id == WID_QUIKSLOTWND) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->quickSlotWndInfo), 0, 0, 0);
-    } else if (id == 0x9D) {
+    } else if (id == WID_JOINTO_BATTLEFIELDWND) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->entryQueueWndInfo), 0, 0, 0);
-    } else if (id == 0xD4) {
+    } else if (id == WID_GUILDHELPERWND) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildHelperWndInfo), 0, 0, 0);
     }
   }
