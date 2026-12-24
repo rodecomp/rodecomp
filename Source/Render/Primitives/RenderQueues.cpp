@@ -67,7 +67,7 @@ void CRenderer::Submit(RenderCommand* primitive, int flags) {
 void CRenderer::SubmitTriangle(RenderTriangle& triangle, int flags) {
   RenderCommand* command = this->AcquireCommand();
   command->vertices = triangle.vertices;
-  command->vertexCount = 3;
+  command->vertexCount = static_cast<std::int32_t>(sizeof(triangle.vertices) / sizeof(triangle.vertices[0]));
   command->texture = triangle.texture;
   command->textureMode = TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA;
   command->sourceBlend = triangle.sourceBlend;
