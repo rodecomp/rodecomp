@@ -52,6 +52,13 @@ namespace {
   }
 }
 
+// OFFSET: 0x007BAE20
+// FUNCTION: fn_09277
+UIPartyInfoWnd::UIPartyInfoWnd()
+    : UIBitmapButton(), tanker(0), dealer(0), healer(0), assist(0) {
+  this->m_drawLabel = 0;
+}
+
 // OFFSET: 0x007BAF30
 // FUNCTION: fn_09278
 UIRegisterPartyWnd::UIRegisterPartyWnd()

@@ -25,7 +25,7 @@ const char* g_loadPartyListPoolName = OBFUSCATE_KEY_TEXT("PartyList_Load", 0x071
 // OFFSET: 0x005D1640
 // FUNCTION: fn_03698
 CLoadPartyListAsyncWork::CLoadPartyListAsyncWork()
-    : NAsyncWork(g_loadPartyListPoolName), m_accountId(0), m_characterId(0), m_page(0), m_filter(CAdvenPartyInfo::Default{}),
+    : NAsyncWork(g_loadPartyListPoolName), m_accountId(0), m_characterId(0), m_page(0), m_filter(),
       m_diagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknown", 0x2D33791F67AD47DFULL)), sourceFile, 25) {
 }
 
