@@ -61,7 +61,7 @@ float ScreenAngle(const float* from, const float* to, const float* matrix) {
 // FUNCTION: fn_51638
 float QuarterScreenAngle(const float* from, const float* to) {
   const float angle = ScreenAngle(from, to, g_modeMgr.GetGameMode()->camera->AlternateView(0.0f).values);
-  const float result = static_cast<float>(static_cast<int>(angle + 45.0f) / 90 * 90) - g_modeMgr.GetGameMode()->camera->camera.yaw;
+  const float result = static_cast<int>(angle + 45.0f) / 90 * 90 - g_modeMgr.GetGameMode()->camera->camera.yaw;
   return result < 360.0f ? result + 360.0f : result;
 }
 
