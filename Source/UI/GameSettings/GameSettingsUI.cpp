@@ -1254,7 +1254,7 @@ __declspec(noinline) void CUIGameSettingsUI::SelectTab4() {
 
 // OFFSET: 0x00A41E50
 // FUNCTION: fn_16004
-void __stdcall OnFullscreenOptionChanged(int option) {
+void GameSettingsUI::CUIGroupFullscreen::OnSelect(CUIRadioButton* button) {
   CUIGameSettingsUI* wnd = dynamic_cast<CUIGameSettingsUI*>(g_windowMgr.LookupWindow(WID_GAMESETTINGSUI));
   if (wnd) {
     wnd->UpdateApplyButton();
@@ -1263,7 +1263,7 @@ void __stdcall OnFullscreenOptionChanged(int option) {
 
 // OFFSET: 0x00A41FA0
 // FUNCTION: fn_16008
-void __stdcall OnTrilinearOptionChanged(int option) {
+void GameSettingsUI::CUIGroupTrilinear::OnSelect(CUIRadioButton* button) {
   CUIGameSettingsUI* wnd = dynamic_cast<CUIGameSettingsUI*>(g_windowMgr.LookupWindow(WID_GAMESETTINGSUI));
   if (wnd) {
     wnd->UpdateApplyButton();
@@ -1272,7 +1272,7 @@ void __stdcall OnTrilinearOptionChanged(int option) {
 
 // OFFSET: 0x00A43000
 // FUNCTION: fn_16022
-void __stdcall OnSpriteDetailLevelChanged(int option) {
+void GameSettingsUI::CUIGroupSpriteDetailLevel::OnScroll(int position) {
   CUIGameSettingsUI* wnd = dynamic_cast<CUIGameSettingsUI*>(g_windowMgr.LookupWindow(WID_GAMESETTINGSUI));
   if (wnd) {
     wnd->UpdateApplyButton();
@@ -1281,7 +1281,7 @@ void __stdcall OnSpriteDetailLevelChanged(int option) {
 
 // OFFSET: 0x00A43040
 // FUNCTION: fn_16023
-void __stdcall OnTextureDetailLevelChanged(int option) {
+void GameSettingsUI::CUIGroupTextureDetailLevel::OnScroll(int position) {
   CUIGameSettingsUI* wnd = dynamic_cast<CUIGameSettingsUI*>(g_windowMgr.LookupWindow(WID_GAMESETTINGSUI));
   if (wnd) {
     wnd->UpdateApplyButton();
@@ -2018,7 +2018,7 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_onButton = new CUIRadioButton();
   this->m_onButton->SetSize(12, 12);
   this->m_onButton->Move(150, 12);
-  this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { OnFullscreenOptionChanged(reinterpret_cast<int>(button)); });
+  this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_onButton, 0);
   this->m_onButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x8741152D8FB34B4FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x955D4DF94DE9BB07ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0xC52FB5FBB94FF917ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x93E7A3A1F587CDC5ULL).Text());
   this->m_onButton->SetChecked(false);
@@ -2039,7 +2039,7 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_offButton = new CUIRadioButton();
   this->m_offButton->SetSize(12, 12);
   this->m_offButton->Move(270, 12);
-  this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { OnFullscreenOptionChanged(reinterpret_cast<int>(button)); });
+  this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_offButton, 0);
   this->m_offButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x3375B1C7DBB5FD55ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x1D6D75EDE7CD311FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x59278F63D79F3DA1ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x812BE72BCD5707B7ULL).Text());
   this->m_offButton->SetChecked(false);
@@ -2565,7 +2565,7 @@ void GameSettingsUI::CUIGroupSpriteDetailLevel::OnCreate(int width, int height) 
   this->m_slider = new CUIHScrollBar();
   this->m_slider->SetSize(175, 13);
   this->m_slider->Move(153, 11);
-  this->m_slider->SetOnChange([this](int position) { OnSpriteDetailLevelChanged(position); });
+  this->m_slider->SetOnChange([this](int position) { this->OnScroll(position); });
   this->m_slider->SetTotal(128);
   this->m_slider->SetVisible(128);
   this->m_slider->step = 1;
@@ -2594,7 +2594,7 @@ void GameSettingsUI::CUIGroupTextureDetailLevel::OnCreate(int width, int height)
   this->m_slider = new CUIHScrollBar();
   this->m_slider->SetSize(175, 13);
   this->m_slider->Move(153, 11);
-  this->m_slider->SetOnChange([this](int position) { OnTextureDetailLevelChanged(position); });
+  this->m_slider->SetOnChange([this](int position) { this->OnScroll(position); });
   this->m_slider->SetTotal(128);
   this->m_slider->SetVisible(128);
   this->m_slider->step = 1;
@@ -2623,7 +2623,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_onButton = new CUIRadioButton();
   this->m_onButton->SetSize(12, 12);
   this->m_onButton->Move(150, 12);
-  this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { OnTrilinearOptionChanged(reinterpret_cast<int>(button)); });
+  this->m_onButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_onButton, 0);
   this->m_onButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x91651D81F559F971ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x73D1674B61DF7B0BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x3FAF85D995034FD7ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x490FFB43A12F0DB9ULL).Text());
   this->m_onButton->SetChecked(false);
@@ -2644,7 +2644,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_offButton = new CUIRadioButton();
   this->m_offButton->SetSize(12, 12);
   this->m_offButton->Move(270, 12);
-  this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { OnTrilinearOptionChanged(reinterpret_cast<int>(button)); });
+  this->m_offButton->SetOnSelect([this](CUIRadioButton* button) { this->OnSelect(button); });
   SetButtonDisabled(this->m_offButton, 0);
   this->m_offButton->SetImages(OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x61FF87ED7BF39BE1ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x7D993F650D2785FFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x9B17C9EFDBB39F2FULL).Text(), OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x2D3B15774149D5DDULL).Text());
   this->m_offButton->SetChecked(false);

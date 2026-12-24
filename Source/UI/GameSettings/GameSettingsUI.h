@@ -121,6 +121,7 @@ public:
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Refresh() override;
+  void OnSelect(CUIRadioButton* button);
 
   /* 0084 */ CUIRadioButton* m_onButton;
   /* 0088 */ CUIStaticText* m_onText;
@@ -275,6 +276,7 @@ public:
   void OnInit() override;
   void Paint() override;
   void Refresh() override;
+  void OnScroll(int position);
 
   /* 0084 */ CUIHScrollBar* m_slider;
 };
@@ -288,6 +290,7 @@ public:
   void OnInit() override;
   void Paint() override;
   void Refresh() override;
+  void OnScroll(int position);
 
   /* 0084 */ CUIHScrollBar* m_slider;
 };
@@ -300,6 +303,7 @@ public:
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Refresh() override;
+  void OnSelect(CUIRadioButton* button);
 
   /* 0084 */ CUIRadioButton* m_onButton;
   /* 0088 */ CUIStaticText* m_onText;
