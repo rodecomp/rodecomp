@@ -64,9 +64,10 @@ void CUIFrameWnd::RefreshSkinColors() {
 // OFFSET: 0x009E6CF0
 // FUNCTION: fn_14471
 void CUIFrameWnd::Paint() {
+  constexpr int frameBorderThickness = 1;
   if (this->m_hasSkinColors) {
     this->ClearSurface(0xFFFF00FF);
-    this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, this->m_backgroundColor);
+    this->FillRegion(frameBorderThickness, frameBorderThickness, this->geometry.width - 2 * frameBorderThickness, this->geometry.height - 2 * frameBorderThickness, this->m_backgroundColor);
     this->DrawRoundedOutline(0, 0, this->geometry.width, this->geometry.height, this->m_borderColor);
   }
 
