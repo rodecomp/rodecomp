@@ -281,7 +281,7 @@ public:
   /* 0288 */ void* deformBuffer;
   /* 028C */ char fileName[MAX_PATH];
   /* 0390 */ const granny_model* model;
-  /* 0394 */ float position[3];
+  /* 0394 */ ZeroVector3d position;
   /* 03A0 */ float baseHeight;
   /* 03A4 */ float topHeight;
   /* 03A8 */ GrannyAnimationLibrary* animations;

@@ -783,13 +783,13 @@ granny_control* C3dGrannyModelRes::PlayAnimation(unsigned action, granny_model_i
 }
 
 // INLINED
-static void TransformPoint(vector3d& result, const float* point, const matrix& transform) {
-  result.x = point[1] * transform.values[3];
-  result.x += point[0] * transform.values[0];
-  result.x += point[2] * transform.values[6];
+static void TransformPoint(vector3d& result, const vector3d& point, const matrix& transform) {
+  result.x = point.y * transform.values[3];
+  result.x += point.x * transform.values[0];
+  result.x += point.z * transform.values[6];
   result.x += transform.values[9];
-  result.y = point[0] * transform.values[1] + point[1] * transform.values[4] + point[2] * transform.values[7] + transform.values[10];
-  result.z = point[0] * transform.values[2] + point[1] * transform.values[5] + point[2] * transform.values[8] + transform.values[11];
+  result.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
+  result.z = point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11];
 }
 
 // OFFSET: 0x00758710
@@ -797,7 +797,7 @@ static void TransformPoint(vector3d& result, const float* point, const matrix& t
 bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const matrix& world, const float* eye) const {
   matrix transform;
   transform.MakeZRotation(3.141592f);
-  vector3d source;
+  ZeroVector3d source;
   TransformPoint(source, this->position, transform);
   transform.Compose(world, view);
   vector3d projected;
