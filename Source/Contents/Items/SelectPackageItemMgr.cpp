@@ -184,8 +184,8 @@ int CSelectPackageItemMgr::LuaAddItem(lua_State* L) {
 
   CSelectPackageItemMgr::GetInstance()->AddItem(packageId, tabIndex, static_cast<int>(index), static_cast<int>(itemId),
                                                  static_cast<int>(quantity), static_cast<int>(option), static_cast<int>(value),
-                                                 placeholder, static_cast<short>(static_cast<int>(refine)),
-                                                 static_cast<unsigned char>(static_cast<int>(kind)));
+                                                 placeholder, static_cast<short>(refine),
+                                                 static_cast<unsigned char>(kind));
 
   lua_pushboolean(L, 1);
   lua_pushstring(L, "good");
