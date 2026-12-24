@@ -226,7 +226,7 @@ void CElectricEffect::UpdateTick() {
   if (this->tick == 25) {
     CWorld* world = g_modeMgr.GetGameMode()->scene;
     const vector3d& player = world->player->placement.position;
-    g_soundMgr->PlayWave("effect\\T_\xC0\xFC\xB1\xE2.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
+    g_soundMgr->PlayWave("effect\\T_\xC0\xFC\xB1\xE2.wav", this->positionVector.x - player.x, 0.0f, this->positionVector.z - player.z, 250, 40, 1.0f, 0);
   }
 
   ++this->tick;
@@ -243,7 +243,7 @@ void CElectricEffect::OnProcess() {
   if (this->tick == 25) {
     CWorld* world = g_modeMgr.GetGameMode()->scene;
     const vector3d& player = world->player->placement.position;
-    g_soundMgr->PlayWave("effect\\T_전기.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
+    g_soundMgr->PlayWave("effect\\T_전기.wav", this->positionVector.x - player.x, 0.0f, this->positionVector.z - player.z, 250, 40, 1.0f, 0);
   }
 
   ++this->tick;
@@ -251,9 +251,9 @@ void CElectricEffect::OnProcess() {
   for (auto it = this->bolts.begin(); it != this->bolts.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
 
     {
       const float scale = particle->scale + 0.4f;
@@ -267,7 +267,7 @@ void CElectricEffect::OnProcess() {
       particle->alpha = alpha >= 0 ? alpha : 0;
 
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
       particle->transform = rotation;
     }
@@ -347,7 +347,7 @@ __declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* partic
 
   {
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
     particle->transform = rotation;
   }

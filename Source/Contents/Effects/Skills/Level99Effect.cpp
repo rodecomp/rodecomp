@@ -199,7 +199,7 @@ __forceinline void CLevel99Effect::UpdateRing(CParticle* particle) {
     baseAngle = degrees;
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeYRotation(degrees / 180.0f * 3.141592f);
     particle->transform = rotation;
   }
@@ -211,9 +211,9 @@ void CLevel99Effect::OnProcess() {
   for (auto it = this->sparkles.begin(); it != this->sparkles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
 
     this->UpdateSparkle(particle);
     ++particle->elapsedFrames;
@@ -222,9 +222,9 @@ void CLevel99Effect::OnProcess() {
   for (auto it = this->sprites.begin(); it != this->sprites.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
 
     this->UpdateRing(particle);
     ++particle->elapsedFrames;
@@ -236,7 +236,7 @@ void CLevel99Effect::OnProcess() {
 __forceinline void CLevel99Effect::UpdateSparkle(CParticle* particle) {
   if (particle) {
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeZRotation(particle->angle / 180.0f * 3.141592f);
     rotation.AppendXRotation(1.570796f);
 
@@ -247,7 +247,7 @@ __forceinline void CLevel99Effect::UpdateSparkle(CParticle* particle) {
     particle->phaseParameter = phase;
 
     matrix scale;
-    std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+    scale.Identity();
     const float size = (g_sinTable[phase] + 1.0f) * (particle->scale * 0.1f) + particle->scale;
     scale.SetScale(size, size, 1.0f);
 

@@ -631,9 +631,9 @@ void CHealEffect::OnProcess() {
   for (auto it = this->columnParticles.begin(); it != this->columnParticles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->ProcessColumn(particle);
     ++particle->elapsedFrames;
   }
@@ -641,9 +641,9 @@ void CHealEffect::OnProcess() {
   for (auto it = this->coneParticles.begin(); it != this->coneParticles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->ProcessCone(particle);
     ++particle->elapsedFrames;
   }
@@ -651,9 +651,9 @@ void CHealEffect::OnProcess() {
   for (auto it = this->sparkParticles.begin(); it != this->sparkParticles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->ProcessSpark(particle);
     ++particle->elapsedFrames;
   }

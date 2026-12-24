@@ -100,9 +100,9 @@ void CEvilsPawEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -126,14 +126,14 @@ void CEvilsPawEffect::UpdateParticle(CParticle* particle) {
   particle->SetTexture(this->textures[this->textureIndex].c_str());
 
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.MakeZRotation(3.141592f);
   const CView* view = g_modeMgr.GetGameMode()->camera;
   rotation.AppendXRotation(view->camera.pitch / 180.0f * 3.141592f);
 
   const float size = particle->scale;
   matrix scale;
-  std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+  scale.Identity();
   scale.SetScale(size, size, 1.0f);
 
   matrix result;

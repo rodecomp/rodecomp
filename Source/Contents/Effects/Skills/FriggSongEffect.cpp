@@ -162,10 +162,10 @@ void CFriggSongEffect::UpdateParticle(CParticle* particle) {
   particle->animationParameter = height;
 
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.MakeYRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
   matrix scale;
-  std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+  scale.Identity();
   scale.SetScale(1.0f, particle->animationParameter / 100.0f * 1.1f, 1.0f);
   matrix first = rotation;
   rotation.Compose(first, scale);
@@ -195,10 +195,10 @@ void CFriggSongEffect::OnProcess() {
       }
 
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeYRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
       matrix scale;
-      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+      scale.Identity();
       scale.SetScale(1.0f, height / 100.0f * 1.1f, 1.0f);
       matrix first = rotation;
       rotation.Compose(first, scale);

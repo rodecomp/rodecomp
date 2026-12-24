@@ -110,7 +110,7 @@ __forceinline void CEvilLandEffect::RenderParticle(CMultiTexParticle* particle) 
     if (gameMode) {
       int column = 0;
       int row = 0;
-      gameMode->WorldCell(this->position[0], this->position[2], column, row);
+      gameMode->WorldCell(this->positionVector.x, this->positionVector.z, column, row);
       const int half = this->effectLevel / 2;
       particle->Render(particle->columnIndex - half + column, particle->rowIndex - half + row);
     }

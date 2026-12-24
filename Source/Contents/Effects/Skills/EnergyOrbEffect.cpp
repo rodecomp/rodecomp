@@ -128,9 +128,9 @@ void CEnergyOrbEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -152,7 +152,7 @@ __forceinline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
 
     if (particle->alpha > 0) {
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
       rotation.AppendXRotation(3.141592f);
 
@@ -162,7 +162,7 @@ __forceinline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
         pulse = static_cast<float>(particle->scale * 0.1 + pulse);
       }
       matrix scaling;
-      std::memcpy(scaling.values, g_identityMatrix, sizeof(scaling.values));
+      scaling.Identity();
       scaling.SetScale(particle->scale + pulse, particle->scale + pulse, particle->scale + pulse);
 
       const float wave = g_sinTable[particle->phaseParameter] * 0.6f;
@@ -170,7 +170,7 @@ __forceinline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
       const float radius = wave + particle->animationParameter;
       const vector3d offset = {radius * g_cosTable[index], wave * particle->animationParameters[0] + particle->animationParameters[1], radius * g_sinTable[index]};
       matrix translation;
-      std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
+      translation.Identity();
       translation.MakeTranslate(offset.x, offset.y, offset.z);
 
       matrix scaled;
