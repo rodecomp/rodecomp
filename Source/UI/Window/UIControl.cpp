@@ -864,7 +864,7 @@ void CUITextButton::DrawVerticalLabel() {
     return;
   }
 
-  if (this->state == 1) {
+  if (this->state == BUTTON_STATE_HOVER) {
     if (this->shadow) {
       this->DrawVerticalText(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->shadowColor, this->bold);
     }
@@ -2719,7 +2719,7 @@ void CUITextButton::DrawLabel() {
     return;
   }
 
-  if (this->state == 1) {
+  if (this->state == BUTTON_STATE_HOVER) {
     if (this->shadow) {
       this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight,
         this->shadowColor, this->bold, 0
