@@ -34,7 +34,7 @@ CPartialShutDownSchedule::~CPartialShutDownSchedule() {
 // FUNCTION: fn_19721
 void CPartialShutDownSchedule::UpdateNotice() {
   while (this->noticeIndex < 6) {
-    const int diff = static_cast<int>(static_cast<double>(this->seconds) - s_partialShutDownNoticeSeconds[this->noticeIndex]);
+    const int diff = static_cast<int>(this->seconds - s_partialShutDownNoticeSeconds[this->noticeIndex]);
     if (diff > 0) {
       this->interval = static_cast<std::int64_t>(diff) * 1000;
       return;
