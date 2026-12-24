@@ -15,6 +15,8 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Render/Primitives/RenderQueues.h"
+#include "Render/Textures/Texture.h"
 
 #include <windows.h>
 #include <timeapi.h>
@@ -108,8 +110,7 @@ static __forceinline void DrawSpriteInl(
 // FUNCTION: fn_52118
 void CMode::DrawQuitBlockedIcon() {
   if (g_session.quitBlocked == 1 && g_session.quitAllowed != 1) {
-    const int height = g_renderer->viewport.height;
-    const RECT rect = {113, height - 24, 136, height - 1};
+    const RECT rect = {113, g_renderer->viewport.height - 24, 136, g_renderer->viewport.height - 1};
     this->DrawTexture(rect, 0, 0.0999f, 0xEEFFFFFF, g_texMgr.Load("유저인터페이스\\item\\발뭉.bmp", 0, false, true, false), UnitTextureRegion());
   }
 }
@@ -185,4 +186,72 @@ void CMode::DrawActionSprite(
   int x, int y, const CActRes* action, const CSprRes* sprite, int animation, int frame, float scale, float angle, std::uint32_t color, int flags
 ) {
   DrawSpriteInl(x, y, action, sprite, animation, frame, scale, angle, color, flags);
+}
+
+// OFFSET: 0x00AD5FA0
+// FUNCTION: fn_17826
+void CMode::DrawTexture(const RECT& rect, int angle, float rhw, std::uint32_t color, CTexture* texture, TextureRegion region) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  RenderVertex* vertices = primitive->vertices;
+  primitive->texture = texture;
+  const float bottomZ = RhwToDepth(rhw);
+  const float topZ = RhwToDepth(rhw);
+
+  if (angle != 0) {
+    const float cosine = ClientCosine(angle);
+    const float sine = ClientSine(angle);
+    const float width = static_cast<float>(rect.right - rect.left);
+    const float height = static_cast<float>(rect.bottom - rect.top);
+    const float centerX = static_cast<float>(rect.left) + width * g_depthAverageHalf;
+    const float centerY = static_cast<float>(rect.top) + height * g_depthAverageHalf;
+    const float left = -width * g_depthAverageHalf;
+    const float top = -height * g_depthAverageHalf;
+    const float right = width * g_depthAverageHalf;
+    const float bottom = height * g_depthAverageHalf;
+
+    vertices[0].x = left * cosine - top * sine + centerX;
+    vertices[0].y = top * cosine + left * sine + centerY;
+    vertices[1].x = right * cosine - top * sine + centerX;
+    vertices[1].y = right * sine + top * cosine + centerY;
+    vertices[2].x = left * cosine - bottom * sine + centerX;
+    vertices[2].y = bottom * cosine + left * sine + centerY;
+    vertices[3].x = right * cosine - bottom * sine + centerX;
+    vertices[3].y = bottom * cosine + right * sine + centerY;
+  } else {
+    vertices[0].x = static_cast<float>(rect.left);
+    vertices[0].y = static_cast<float>(rect.top);
+    vertices[1].x = static_cast<float>(rect.right);
+    vertices[1].y = static_cast<float>(rect.top);
+    vertices[2].x = static_cast<float>(rect.left);
+    vertices[2].y = static_cast<float>(rect.bottom);
+    vertices[3].x = static_cast<float>(rect.right);
+    vertices[3].y = static_cast<float>(rect.bottom);
+  }
+
+  const float scaleU = static_cast<float>(texture->ImageWidth()) / static_cast<float>(texture->TextureWidth());
+  const float scaleV = static_cast<float>(texture->ImageHeight()) / static_cast<float>(texture->TextureHeight());
+  const float margin = 0.0f;
+
+  vertices[0].z = topZ;
+  vertices[0].rhw = rhw;
+  vertices[0].u = region.left * scaleU + margin;
+  vertices[0].v = region.top * scaleV + margin;
+  vertices[0].diffuse = color;
+  vertices[1].z = topZ;
+  vertices[1].rhw = rhw;
+  vertices[1].u = region.right * scaleU - margin;
+  vertices[1].v = region.top * scaleV + margin;
+  vertices[1].diffuse = color;
+  vertices[2].z = bottomZ;
+  vertices[2].rhw = rhw;
+  vertices[2].u = region.left * scaleU + margin;
+  vertices[2].v = region.bottom * scaleV - margin;
+  vertices[2].diffuse = color;
+  vertices[3].z = bottomZ;
+  vertices[3].rhw = rhw;
+  vertices[3].u = region.right * scaleU - margin;
+  vertices[3].v = region.bottom * scaleV - margin;
+  vertices[3].diffuse = color;
+
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
