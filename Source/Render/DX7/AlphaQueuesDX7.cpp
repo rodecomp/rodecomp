@@ -96,5 +96,5 @@ void CRendererDX7::DrawAlphaQueues() {
 
 // OFFSET: 0x0055B710
 // FUNCTION: fn_02090
-void __stdcall Nullsub99() {
+void Nullsub99() {
 }
