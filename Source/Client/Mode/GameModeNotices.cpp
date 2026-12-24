@@ -6341,7 +6341,7 @@ void CGameMode::ReceiveQuestHuntUpdate(const unsigned char* data) {
         name.assign(info.m_huntName[index]);
       }
       name = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_CLEAR_QUEST_MONSTER), info.m_title.c_str(), name.c_str(), info.m_huntKillCount[index], entry.maxCount));
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name.c_str()), 0xFFFF, 19, 0, 0);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name.c_str()), 0xFFFF, CHAT_MESSAGE_QUEST_INFO, 0, 0);
       g_renewQuestMgr->SetOngoingQuest(entry.questId, info);
       break;
     }
@@ -6389,7 +6389,7 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
         name.assign(info.m_huntName[index]);
       }
       name = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_CLEAR_QUEST_MONSTER), info.m_title.c_str(), name.c_str(), info.m_huntKillCount[index], entry.maxCount));
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name.c_str()), 0xFFFF, 19, 0, 0);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name.c_str()), 0xFFFF, CHAT_MESSAGE_QUEST_INFO, 0, 0);
       g_renewQuestMgr->SetOngoingQuest(entry.questId, info);
       break;
     }
