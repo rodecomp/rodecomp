@@ -477,17 +477,17 @@ int UIExpandedBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std:
       return 0;
     }
 
-    const int factor = static_cast<int>(g_expandedBarterMarketItemMgr->GetItemFactorById(mode->drag.barterId));
-    if (factor < 0) {
+    const int weight = static_cast<int>(g_expandedBarterMarketItemMgr->GetItemWeightById(mode->drag.barterId));
+    if (weight < 0) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EXCHANGED_FAILED)), 255, 0, 0, 0);
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       break;
     }
 
-    if (factor > 0) {
+    if (weight > 0) {
       const int available = g_session.m_maxWeight - g_session.m_weight;
-      const float remaining = static_cast<float>(available) - g_expandedBarterMarketItemMgr->GetWeightedTotal();
-      if (static_cast<int>(remaining) / factor < mode->drag.quantity) {
+      const float remaining = static_cast<float>(available) - g_expandedBarterMarketItemMgr->GetTotalWeight();
+      if (static_cast<int>(remaining) / weight < mode->drag.quantity) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_WEIGHT)), 255, 0, 0, 0);
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         break;

@@ -382,7 +382,7 @@ int CBarterMarketItemMgr::GetAllItemValueByName(std::string name)
 
 // OFFSET: 0x005D8250
 // FUNCTION: fn_03738
-int CBarterMarketItemMgr::GetAmountById(int id)
+int CBarterMarketItemMgr::GetWeightById(int id)
 {
   for (std::list<BarterMarketItem>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
     if (id == it->id) {
@@ -401,7 +401,7 @@ std::map<int, int>* CBarterMarketItemMgr::GetTotals()
 
 // OFFSET: 0x005D8290
 // FUNCTION: fn_03740
-float CBarterMarketItemMgr::GetTotalAmount()
+float CBarterMarketItemMgr::GetTotalWeight()
 {
   float total = 0.0f;
   for (std::list<BarterMarketItem>::iterator it = this->allItems.begin(); it != this->allItems.end(); ++it) {
@@ -651,7 +651,7 @@ int CExpandedBarterMarketItemMgr::GetItemValueById(int id)
 
 // OFFSET: 0x005DA5E0
 // FUNCTION: fn_03768
-float CExpandedBarterMarketItemMgr::GetItemFactorById(int id)
+float CExpandedBarterMarketItemMgr::GetItemWeightById(int id)
 {
   for (std::vector<BarterMarketEntry>::iterator it = this->items.begin(); it != this->items.end(); ++it) {
     if (id == it->id) {
@@ -696,7 +696,7 @@ std::vector<BarterChunk16>* CExpandedBarterMarketItemMgr::GetChunks()
 
 // OFFSET: 0x005DA680
 // FUNCTION: fn_03773
-float CExpandedBarterMarketItemMgr::GetWeightedTotal()
+float CExpandedBarterMarketItemMgr::GetTotalWeight()
 {
   float total = 0.0f;
   for (std::vector<BarterMarketEntry>::iterator it = this->entries.begin(); it != this->entries.end(); ++it) {

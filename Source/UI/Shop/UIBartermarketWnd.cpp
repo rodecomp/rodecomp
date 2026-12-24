@@ -608,17 +608,17 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       return 0;
     }
 
-    const int amountById = g_barterMarketItemMgr->GetAmountById(mode->drag.barterId);
-    if (amountById < 0) {
+    const int weight = g_barterMarketItemMgr->GetWeightById(mode->drag.barterId);
+    if (weight < 0) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_EXCHANGED_FAILED)), 255, 0, 0, 0);
       mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
       break;
     }
 
-    if (amountById > 0) {
+    if (weight > 0) {
       const int available = g_session.m_maxWeight - g_session.m_weight;
-      const float remaining = static_cast<float>(available) - g_barterMarketItemMgr->GetTotalAmount();
-      if (static_cast<int>(remaining) / amountById < mode->drag.quantity) {
+      const float remaining = static_cast<float>(available) - g_barterMarketItemMgr->GetTotalWeight();
+      if (static_cast<int>(remaining) / weight < mode->drag.quantity) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_WEIGHT)), 255, 0, 0, 0);
         mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
         break;

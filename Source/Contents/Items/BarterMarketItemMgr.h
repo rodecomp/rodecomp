@@ -54,9 +54,9 @@ public:
   std::pair<bool, BarterMarketItem> FindAllItem(int id);
   int GetAllItemValueByName(std::string name);
   int GetValueById(int id);
-  int GetAmountById(int id);
+  int GetWeightById(int id);
   int GetAllItemValueById(int id);
-  float GetTotalAmount();
+  float GetTotalWeight();
   std::list<BarterMarketItem>* GetItems();
   std::list<BarterMarketItem>* GetAllItems();
   int GetAllItemCount();
@@ -136,12 +136,12 @@ public:
   void Clear();
   std::vector<BarterMarketEntry>* GetItems();
   int GetItemValueById(int id);
-  float GetItemFactorById(int id);
+  float GetItemWeightById(int id);
   std::vector<BarterMarketEntry>* GetEntries();
   int GetEntryCount();
   int GetValueById(int id);
   std::vector<BarterChunk16>* GetChunks();
-  float GetWeightedTotal();
+  float GetTotalWeight();
   void LoadInventoryItems();
   bool HasRequiredItems();
   bool TakeRequiredItem(const BarterChunk16& chunk);
