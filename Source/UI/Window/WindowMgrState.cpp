@@ -697,7 +697,7 @@ void UIWindowMgr::ConfirmActiveDialog() {
 
 // OFFSET: 0x00AAAD90
 // FUNCTION: fn_17271
-void __stdcall Nullsub371() {
+void Nullsub371() {
 }
 
 // OFFSET: 0x00AAB260
