@@ -23,9 +23,11 @@ void CRenderer::SetSize(int columns, int rows) {
   this->viewport.scaleX = (static_cast<float>(columns / 2) / narrow) * aspect;
   this->viewport.horizontal = wide * aspect;
 
-  this->viewport.uiScaleX = static_cast<float>(columns) / 640.0f;
+  constexpr float uiReferenceWidth = 640.0f;
+  constexpr float uiReferenceHeight = 480.0f;
+  this->viewport.uiScaleX = static_cast<float>(columns) / uiReferenceWidth;
   const float height = (static_cast<float>(rows) * 1.34f) / 768.0f;
-  this->viewport.uiScaleY = static_cast<float>(rows) / 480.0f;
+  this->viewport.uiScaleY = static_cast<float>(rows) / uiReferenceHeight;
   g_heightScale = height;
   g_tangent = g_projectionScale / this->viewport.uiScaleY;
   g_cotangent = g_projectionScale / this->viewport.uiScaleY;
