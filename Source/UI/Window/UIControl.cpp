@@ -107,171 +107,6 @@ static __forceinline void SetOnDrag(CUIThumb* thumb, std::function<void(int)> ha
   std::function<void(int)>(handler).swap(target);
 }
 
-class CUIListBoxItemSelector {
-public:
-  void SetHighlighted(CUIListItem* const& item);
-  void SetHighlightedEntry(CUIListItem* const& item);
-
-private:
-  /* 0000 */ void* padding_0000;
-  /* 0004 */ CUIListBox<CUIListItem>* listBox;
-};
-
-// OFFSET: 0x009E0A80
-// FUNCTION: fn_14371
-void CUIListBoxItemSelector::SetHighlighted(CUIListItem* const& item) {
-  CUIListItem* const target = item;
-  for (CUIListItem* entry : this->listBox->items) {
-    entry->SetHighlighted(target == entry);
-  }
-}
-
-// OFFSET: 0x009E0AD0
-// FUNCTION: fn_14372
-void CUIListBoxItemSelector::SetHighlightedEntry(CUIListItem* const& item) {
-  CUIListItem* const target = item;
-  for (CUIListItem* entry : this->listBox->items) {
-    entry->SetHighlighted(target == entry);
-  }
-}
-
-template <class T, class D> class CUIListBoxExItemSelector {
-public:
-  void Select(CUIListItem* const& item);
-
-private:
-  /* 0000 */ void* padding_0000;
-  /* 0004 */ CUIListBoxEx<T, D>* listBox;
-};
-
-// OFFSET: 0x009D6610
-// FUNCTION: fn_14131
-template <>
-__declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::Select(CUIListItem* const& item) {
-  CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>* listBox = this->listBox;
-  CUIListItem* selection = item;
-  if (listBox->layoutFlag) {
-    return;
-  }
-  for (AdventureGuide::CUIItemInfo* other : listBox->items) {
-    if (selection != other) {
-      other->SetSelected(0);
-    }
-  }
-  selection->SetSelected(1);
-  if (selection->index == listBox->selected && listBox->selectionFlag) {
-    return;
-  }
-  AdventureGuide::CUIItemInfo* selectedItem = dynamic_cast<AdventureGuide::CUIItemInfo*>(selection);
-  if (!selectedItem) {
-    return;
-  }
-  listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
-  }
-}
-
-// OFFSET: 0x009D66F0
-// FUNCTION: fn_14132
-template <>
-__declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::Select(CUIListItem* const& item) {
-  CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>* listBox = this->listBox;
-  CUIListItem* selection = item;
-  if (listBox->layoutFlag) {
-    return;
-  }
-  for (AdventureGuide::CUIMonsterInfo* other : listBox->items) {
-    if (selection != other) {
-      other->SetSelected(0);
-    }
-  }
-  selection->SetSelected(1);
-  if (selection->index == listBox->selected && listBox->selectionFlag) {
-    return;
-  }
-  AdventureGuide::CUIMonsterInfo* selectedItem = dynamic_cast<AdventureGuide::CUIMonsterInfo*>(selection);
-  if (!selectedItem) {
-    return;
-  }
-  listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
-  }
-}
-
-// OFFSET: 0x009D67D0
-// FUNCTION: fn_14133
-template <>
-__declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::Select(CUIListItem* const& item) {
-  CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>* listBox = this->listBox;
-  CUIListItem* selection = item;
-  if (listBox->layoutFlag) {
-    return;
-  }
-  for (AdventureGuide::CUIQuestInfo* other : listBox->items) {
-    if (selection != other) {
-      other->SetSelected(0);
-    }
-  }
-  selection->SetSelected(1);
-  if (selection->index == listBox->selected && listBox->selectionFlag) {
-    return;
-  }
-  AdventureGuide::CUIQuestInfo* selectedItem = dynamic_cast<AdventureGuide::CUIQuestInfo*>(selection);
-  if (!selectedItem) {
-    return;
-  }
-  listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
-  }
-}
-
-// OFFSET: 0x009D68B0
-// FUNCTION: fn_14134
-template <>
-__declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::Select(CUIListItem* const& item) {
-  CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>* listBox = this->listBox;
-  CUIListItem* selection = item;
-  if (listBox->layoutFlag) {
-    return;
-  }
-  for (AdventureGuide::CUITabInfo* other : listBox->items) {
-    if (selection != other) {
-      other->SetSelected(0);
-    }
-  }
-  selection->SetSelected(1);
-  if (selection->index == listBox->selected && listBox->selectionFlag) {
-    return;
-  }
-  AdventureGuide::CUITabInfo* selectedItem = dynamic_cast<AdventureGuide::CUITabInfo*>(selection);
-  if (!selectedItem) {
-    return;
-  }
-  listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
-  }
-}
-
 // OFFSET: 0x009EEB00
 // FUNCTION: fn_51446
 void CUIControl::DrawSkinFrame(int x, int y, int width, int height, unsigned short alpha, const std::string& imagePrefix) {
@@ -2407,35 +2242,6 @@ CUIRadioButton::~CUIRadioButton() = default;
 // FUNCTION: fn_14396
 CUITextButton::~CUITextButton() = default;
 
-namespace AdventureGuide {
-
-// OFFSET: 0x009D9150
-// FUNCTION: fn_14276
-__declspec(noinline) CUIItemInfo::CUIItemInfo()
-    : CUIListItem(), image(nullptr), nameText(nullptr), descriptionViewer(nullptr), optionsViewer(nullptr), sourcesViewer(nullptr), itemId(-1),
-      type(TYPE_UNKNOWN_21), location(-1),
-      description() {
-}
-
-// OFFSET: 0x009D92D0
-// FUNCTION: fn_14278
-CUIMonsterInfo::CUIMonsterInfo()
-    : CUIListItem(), nameText(nullptr), detailsViewer(nullptr), valuesViewer(nullptr), sprite(nullptr), action(nullptr) {
-}
-
-// OFFSET: 0x009D9420
-// FUNCTION: fn_14280
-__declspec(noinline) CUIQuestInfo::CUIQuestInfo()
-    : CUIListItem(), stampImage(nullptr), titleViewer(nullptr), linesViewer(nullptr), statusViewer(nullptr), title(), questId(0) {
-}
-
-// OFFSET: 0x009D9600
-// FUNCTION: fn_14283
-CUITabInfo::CUITabInfo() : CUIListItem(), titleText(nullptr), descriptionText(nullptr) {
-}
-
-}
-
 // OFFSET: 0x009F2EC0
 // FUNCTION: fn_14733
 void CUIVScrollBar::ScrollBy(int value) {
@@ -3201,11 +3007,6 @@ CUIStaticText::CUIStaticText()
       textY(0) {
 }
 
-// OFFSET: 0x009DA310
-// FUNCTION: fn_14285
-CUIListItem::~CUIListItem() {
-}
-
 // OFFSET: 0x009EFC30
 // FUNCTION: fn_14653
 CUIListItem::CUIListItem() : CUIControl(), images(), selected(LIST_ITEM_NORMAL), disabledImage(nullptr), frozen(0), index(-1), onHover(), onPress() {
@@ -3302,25 +3103,6 @@ void CUITextViewer::AddLineChild(UIWindow* child) {
   this->AddChildFront(child);
   this->childPositions[child] = {child->geometry.x, child->geometry.y};
 }
-
-// OFFSET: 0x009D8E30
-// FUNCTION: fn_14272
-CUIAdventureGuide::CUIAdventureGuide()
-    : background(nullptr), titleBar(nullptr), characterInfo(nullptr), titleText(nullptr), intro(nullptr), quest(nullptr), monster(nullptr), item(nullptr),
-      tabs(nullptr) {
-}
-
-// OFFSET: 0x009DA130
-// FUNCTION: fn_49324
-// OFFSET: 0x009DA760
-// FUNCTION: fn_14287
-CUIAdventureGuide::~CUIAdventureGuide() = default;
-
-// OFFSET: 0x009DA180
-// FUNCTION: fn_49325
-// OFFSET: 0x009DA7D0
-// FUNCTION: fn_14288
-AdventureGuide::CUICharacterInfo::~CUICharacterInfo() = default;
 
 // OFFSET: 0x009F1980
 // FUNCTION: fn_45746
