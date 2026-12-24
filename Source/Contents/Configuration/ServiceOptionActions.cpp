@@ -2,6 +2,7 @@
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Contents/Configuration/ServiceOptions.h"
@@ -382,7 +383,7 @@ void ApplyServiceOptionAskOnDisable(int id, bool value, bool notify, int enabled
   }
 
   if (!value &&
-      g_windowMgr.Confirm(LookupMessage(MSI_PETINFO_ALERT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
+      g_windowMgr.Confirm(LookupMessage(MSI_PETINFO_ALERT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
     g_serviceOptions.Set(TT_PETINFO_ALERT_ONOFF, 1);
     g_windowMgr.RefreshGameSettingOption(TT_PETINFO_ALERT_ONOFF);
     return;
@@ -553,7 +554,7 @@ void ApplyServiceOptionWeatherFlag(int id, bool value, bool notify, int enabledM
 // FUNCTION: fn_06364
 void ApplyServiceOptionWindow27() {
   if (g_windowMgr.merchantItemMyShopWnd != 0) {
-    g_windowMgr.Confirm(LookupMessage(MSI_CANT_OPEN_STORE_WHILE_CHAT), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_CANT_OPEN_STORE_WHILE_CHAT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     return;
   }
 
