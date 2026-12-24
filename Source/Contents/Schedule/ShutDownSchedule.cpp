@@ -38,7 +38,7 @@ CShutDownSchedule::~CShutDownSchedule() {
 // FUNCTION: fn_19730
 void CShutDownSchedule::UpdateNotice() {
   while (this->noticeIndex < 6) {
-    const int diff = static_cast<int>(static_cast<double>(this->seconds) - s_shutDownNoticeSeconds[this->noticeIndex]);
+    const int diff = static_cast<int>(this->seconds - s_shutDownNoticeSeconds[this->noticeIndex]);
     if (diff >= 0) {
       this->interval = static_cast<std::int64_t>(diff) * 1000;
       return;
