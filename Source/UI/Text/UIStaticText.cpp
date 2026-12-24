@@ -196,7 +196,7 @@ void UIStaticText::Paint() {
   }
 
   const unsigned color =
-    static_cast<unsigned char>(this->red) | (static_cast<unsigned char>(this->green) << 8) | (static_cast<unsigned char>(this->blue) << 16);
+    RGB(this->red, this->green, this->blue);
   this->DrawTextAt(0, 0, this->text.c_str(), 0, this->fontFamily, this->fontHeight, color, this->bold, this->italic);
 }
 
@@ -280,7 +280,7 @@ void UIStaticText2::Paint() {
   }
 
   const std::uint32_t color =
-    static_cast<unsigned char>(this->red) | (static_cast<unsigned char>(this->green) << 8) | (static_cast<unsigned char>(this->blue) << 16);
+    RGB(this->red, this->green, this->blue);
   this->DrawTextAt(1, 1, this->text.c_str(), 0, this->fontFamily, this->fontHeight, color, this->bold, this->italic);
 }
 
@@ -309,7 +309,7 @@ void UIStaticText3::Paint() {
   }
 
   const std::uint32_t color =
-    static_cast<unsigned char>(this->red) | (static_cast<unsigned char>(this->green) << 8) | (static_cast<unsigned char>(this->blue) << 16);
+    RGB(this->red, this->green, this->blue);
   this->DrawTextAt(this->textX + 1, 1, this->text.c_str(), 0, this->fontFamily, this->fontHeight, color, this->bold, this->italic);
 }
 
