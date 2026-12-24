@@ -2212,7 +2212,6 @@ void UIBasicSkillCtrl::Paint() {
       this->DrawBitmap(0, 0, bitmap, true);
       if (skill.level != 0) {
         std::sprintf(text, "%d", skill.level);
-        FontCache& fonts = g_fontCache;
         const int x = this->geometry.width - this->TextWidth(text, 0, 0, 11, 0, 0) - 1;
         this->DrawTextAt(x + 1, 15, text, 0, 0, 11, 0xFFFFFF, 0, 0);
         this->DrawTextAt(x - 1, 15, text, 0, 0, 11, 0xFFFFFF, 0, 0);
@@ -2248,7 +2247,6 @@ void UIBmpRadioBtn::Paint() {
     return;
   }
 
-  FontCache& fonts = g_fontCache;
   if (this->m_disabled == true) {
     const auto it = std::find_if(this->m_texts.begin(), this->m_texts.end(), [](const auto& text) { return text.id == 3; });
     if (it != this->m_texts.end()) {
@@ -3332,7 +3330,6 @@ void UIChatHisBox2::Paint() {
   const int top = this->topLine;
   const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size());
 
-  FontCache& fonts = g_fontCache;
   for (int index = top; index < static_cast<int>(end); ++index) {
     const int row = index - top;
     if (g_serviceType == ServiceUae && g_windowMgr.tipOfTheDayEnglish) {
@@ -3361,7 +3358,6 @@ void UIChatHisBox3::Paint() {
   const int top = this->topLine;
   const unsigned end = std::min(static_cast<unsigned>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size());
 
-  FontCache& fonts = g_fontCache;
   for (int index = top; index < static_cast<int>(end); ++index) {
     this->DrawTextAt(2, this->lineHeight * (index - top) + 3, this->lines[index].c_str(), 0, 0, this->fontHeight, this->lineColors[index], 0, 0);
     this->PlaceNaviLinks(index);
