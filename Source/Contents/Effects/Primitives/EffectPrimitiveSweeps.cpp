@@ -25,6 +25,7 @@ static void SetBladeCorner(vector3d& corner, int angle, const EffectPrimitiveSlo
 // OFFSET: 0x00BF1F00
 // FUNCTION: fn_19988
 __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
+  constexpr int tiltHeightIndex = 8;
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
@@ -33,11 +34,11 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     }
 
     EffectPrimitiveSlot& slot = this->state.slots[static_cast<short>(ec)];
-    float tilt = slot.height[8];
+    float tilt = slot.height[tiltHeightIndex];
     const int angle1 = slot.fullDisplayAngle;
     float radius = slot.distance;
     if (tilt >= g_fullCircleAngle || tilt < 0.0f) {
-      slot.height[8] = 0.0f;
+      slot.height[tiltHeightIndex] = 0.0f;
       tilt = 0.0f;
     }
 
