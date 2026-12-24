@@ -59,7 +59,9 @@ std::uint8_t* CSprRes::ReduceSprite(const std::uint8_t* pixels, int width, int h
   for (int y = 0; y < outputHeight; ++y) {
     std::uint8_t* line = &output[y * outputWidth];
     for (int x = 0; x < outputWidth; ++x) {
-      line[x] = pixels[(halfHeight + 1) * y * width + (halfWidth + 1) * x];
+      const int sourceY = (halfHeight + 1) * y;
+      const int sourceX = (halfWidth + 1) * x;
+      line[x] = pixels[sourceY * width + sourceX];
     }
   }
 
