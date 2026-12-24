@@ -1721,7 +1721,7 @@ int UIRuneSet_Info::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       if (!this->m_runeSet->IsRewardStep(argument1 - RUNE_BUTTON_REWARD_1)) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_REWARD_NOTMET)), 0xFF, 0, 0, 0);
       } else {
-        CRuneSystemMgr::GetInstance()->SendRequest(ID_CZ_RUNESET_REQ_REWARD, this->m_runeSet, argument1 - 0x24D);
+        CRuneSystemMgr::GetInstance()->SendRequest(ID_CZ_RUNESET_REQ_REWARD, this->m_runeSet, argument1 - RUNE_BUTTON_REWARD_1 + 1);
       }
       break;
     case RUNE_BUTTON_ACTIVATE:
@@ -2592,7 +2592,7 @@ UIEquipRuneSetWnd::UIEquipRuneSetWnd() : UIWindow(0) {
 // OFFSET: 0x00814540
 // FUNCTION: fn_10130
 UIGage_Circle::UIGage_Circle()
-  : UIWindow(0), m_textY(0x45), m_value(0), m_max(false), m_emptyBitmap("유저인터페이스\\runesystem\\gage_empty.bmp"),
+  : UIWindow(0), m_textY(69), m_value(0), m_max(false), m_emptyBitmap("유저인터페이스\\runesystem\\gage_empty.bmp"),
     m_fullBitmap("유저인터페이스\\runesystem\\gage_full.bmp"), m_maxBitmap("유저인터페이스\\runesystem\\gage_max.bmp") {
 }
 
@@ -2604,7 +2604,7 @@ UIRuneList::UIRuneList() : UIRuneSetList() {
 
 // OFFSET: 0x00814940
 // FUNCTION: fn_10132
-UIRuneSetList::UIRuneSetList() : UIScrollBar(), m_itemHeight(0x44), m_slotSpacing(0x28), m_selected(-1) {
+UIRuneSetList::UIRuneSetList() : UIScrollBar(), m_itemHeight(68), m_slotSpacing(40), m_selected(-1) {
   this->arrowLength = 6;
 }
 

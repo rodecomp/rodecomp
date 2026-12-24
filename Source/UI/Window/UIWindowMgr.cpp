@@ -178,7 +178,7 @@
 #include "UI/Quest/UIRenewQuestWnd.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Rodex/UIRodexInboxWnd.h"
-#include "UI/RuneSystem/UIRuneSystemWindows.h"
+#include "UI/RuneSystem/UIRuneSystemWnd.h"
 #include "UI/Shop/UIMerchantItemMyShopWnd.h"
 #include "UI/Shop/UIMerchantItemPurchaseMSGWnd.h"
 #include "UI/Shop/UIMerchantItemPurchaseWnd.h"
