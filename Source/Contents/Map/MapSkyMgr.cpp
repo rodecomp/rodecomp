@@ -91,15 +91,9 @@ CWeatherEffect::CWeatherEffect() {
   this->effect = nullptr;
   this->actor = nullptr;
   this->counter = 0;
-  for (int i = 0; i < 3; ++i) {
-    this->color[i] = 1.0f;
-  }
-  for (int i = 0; i < 3; ++i) {
-    this->fog[i] = 0.0f;
-  }
-  for (int i = 0; i < 3; ++i) {
-    this->lightColor[i] = 1.0f;
-  }
+  this->color.Set(1.0f, 1.0f, 1.0f);
+  this->fog.Set(0.0f, 0.0f, 0.0f);
+  this->lightColor.Set(1.0f, 1.0f, 1.0f);
 }
 
 // OFFSET: 0x00C7B530
@@ -233,11 +227,11 @@ void CWeatherEffect::StartLightning() {
 // FUNCTION: fn_20372
 void CWeatherEffect::Process() {
   if (this->darken == 1) {
-    if (this->color[0] > 0.5f) {
-      this->color[0] -= 0.005f;
+    if (this->color.x > 0.5f) {
+      this->color.x -= 0.005f;
     }
-    if (this->color[1] > 0.5f) {
-      this->color[1] -= 0.005f;
+    if (this->color.y > 0.5f) {
+      this->color.y -= 0.005f;
     }
   } else if (this->lightning == 1) {
     ++this->counter;
@@ -245,17 +239,21 @@ void CWeatherEffect::Process() {
       this->lightning = 0;
     }
     if ((this->counter / 3 & 1) == 0) {
-      this->color[0] = 0.2f;
-      this->color[1] = 0.2f;
+      this->color.x = 0.2f;
+      this->color.y = 0.2f;
     } else {
-      this->color[0] = 1.0f;
-      this->color[1] = 1.0f;
+      this->color.x = 1.0f;
+      this->color.y = 1.0f;
     }
   } else {
-    for (int index = 0; index < 3; ++index) {
-      if (this->color[index] < 1.0f && this->color[index] < this->targetColor[index]) {
-        this->color[index] += 0.005f;
-      }
+    if (this->color.x < 1.0f && this->color.x < this->targetColor.x) {
+      this->color.x += 0.005f;
+    }
+    if (this->color.y < 1.0f && this->color.y < this->targetColor.y) {
+      this->color.y += 0.005f;
+    }
+    if (this->color.z < 1.0f && this->color.z < this->targetColor.z) {
+      this->color.z += 0.005f;
     }
   }
 
@@ -263,9 +261,9 @@ void CWeatherEffect::Process() {
     this->effect = nullptr;
   }
 
-  for (int i = 0; i < 3; ++i) {
-    this->lightColor[i] = 1.0f - (1.0f - this->fog[i]) * (1.0f - this->color[i]);
-  }
+  this->lightColor.x = 1.0f - (1.0f - this->fog.x) * (1.0f - this->color.x);
+  this->lightColor.y = 1.0f - (1.0f - this->fog.y) * (1.0f - this->color.y);
+  this->lightColor.z = 1.0f - (1.0f - this->fog.z) * (1.0f - this->color.z);
 }
 
 // OFFSET: 0x00C7BD30

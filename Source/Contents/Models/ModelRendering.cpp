@@ -92,10 +92,8 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   static ProjectedVertex legacyProjected[30000];
   const int vertexCount = this->mesh->vertexCount;
   const vector3d* meshVertices = this->mesh->vertices;
-  float lightColor[3];
-  std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
-  float ambient[3];
-  std::memcpy(ambient, g_weatherEffect.fog, sizeof(ambient));
+  const ZeroVector3d lightColor = g_weatherEffect.lightColor;
+  const ZeroVector3d ambient = g_weatherEffect.fog;
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();
@@ -151,9 +149,9 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
         for (int corner = 0; corner < 3; ++corner) {
           SpriteColor color = state->colorChannels[corner];
           color.alpha = alpha;
-          color.red = static_cast<std::uint8_t>(color.red * ambient[0]);
-          color.green = static_cast<std::uint8_t>(color.green * ambient[1]);
-          color.blue = static_cast<std::uint8_t>(color.blue * ambient[2]);
+          color.red = static_cast<std::uint8_t>(color.red * ambient.x);
+          color.green = static_cast<std::uint8_t>(color.green * ambient.y);
+          color.blue = static_cast<std::uint8_t>(color.blue * ambient.z);
           output[corner].diffuseChannels = color;
         }
       } else if (this->overrideColors) {
@@ -167,18 +165,18 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
         for (int corner = 0; corner < 3; ++corner) {
           SpriteColor color = state->colorChannels[corner];
           color.alpha = alpha;
-          color.red = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor[0]);
-          color.green = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor[1]);
-          color.blue = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor[2]);
+          color.red = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor.x);
+          color.green = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor.y);
+          color.blue = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor.z);
           output[corner].diffuseChannels = color;
         }
       } else {
         for (int corner = 0; corner < 3; ++corner) {
           SpriteColor color = state->colorChannels[corner];
           color.alpha = alpha;
-          color.red = static_cast<std::uint8_t>(color.red * lightColor[0]);
-          color.green = static_cast<std::uint8_t>(color.green * lightColor[1]);
-          color.blue = static_cast<std::uint8_t>(color.blue * lightColor[2]);
+          color.red = static_cast<std::uint8_t>(color.red * lightColor.x);
+          color.green = static_cast<std::uint8_t>(color.green * lightColor.y);
+          color.blue = static_cast<std::uint8_t>(color.blue * lightColor.z);
           output[corner].diffuseChannels = color;
         }
       }
@@ -220,10 +218,8 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   static ProjectedVertex projected[30000];
   const vector3d* meshVertices = this->mesh->vertices;
   const int vertexCount = this->mesh->vertexCount;
-  float lightColor[3];
-  std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
-  float ambient[3];
-  std::memcpy(ambient, g_weatherEffect.fog, sizeof(ambient));
+  const ZeroVector3d lightColor = g_weatherEffect.lightColor;
+  const ZeroVector3d ambient = g_weatherEffect.fog;
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();
@@ -277,9 +273,9 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<std::uint8_t>(color.red * ambient[0]);
-              color.green = static_cast<std::uint8_t>(color.green * ambient[1]);
-              color.blue = static_cast<std::uint8_t>(color.blue * ambient[2]);
+              color.red = static_cast<std::uint8_t>(color.red * ambient.x);
+              color.green = static_cast<std::uint8_t>(color.green * ambient.y);
+              color.blue = static_cast<std::uint8_t>(color.blue * ambient.z);
               output[corner].diffuseChannels = color;
             }
           } else if (this->overrideColors) {
@@ -295,9 +291,9 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset] * lightColor[0]);
-              color.green = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 1] * lightColor[1]);
-              color.blue = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 2] * lightColor[2]);
+              color.red = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset] * lightColor.x);
+              color.green = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 1] * lightColor.y);
+              color.blue = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 2] * lightColor.z);
               output[corner].diffuseChannels = color;
               cornerOffset += 3;
             }
@@ -305,9 +301,9 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<std::uint8_t>(color.red * lightColor[0]);
-              color.green = static_cast<std::uint8_t>(color.green * lightColor[1]);
-              color.blue = static_cast<std::uint8_t>(color.blue * lightColor[2]);
+              color.red = static_cast<std::uint8_t>(color.red * lightColor.x);
+              color.green = static_cast<std::uint8_t>(color.green * lightColor.y);
+              color.blue = static_cast<std::uint8_t>(color.blue * lightColor.z);
               output[corner].diffuseChannels = color;
             }
           }

@@ -39,7 +39,7 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
   LitGroundVertex vertices[4];
   float lightUV[4][2];
   float scales[3];
-  std::memcpy(scales, g_weatherEffect.lightColor, sizeof(scales));
+  std::memcpy(scales, &g_weatherEffect.lightColor, sizeof(scales));
 
   for (unsigned corner = 0; corner < 4; ++corner) {
     g_renderer->Project(quad.vertices[corner].position, matrix, vertices[corner]);
@@ -147,9 +147,8 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
 // OFFSET: 0x00AC15A0
 // FUNCTION: fn_17585
 void GroundGeometry::DrawLit(const float* matrix, const int* rectangle, bool clip) {
-  vector3d ambient;
   EffectPoint corners[4];
-  std::memcpy(&ambient, g_weatherEffect.fog, sizeof(ambient));
+  const ZeroVector3d ambient = g_weatherEffect.fog;
   int row = rectangle[1];
 
   while (row <= rectangle[3]) {
