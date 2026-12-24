@@ -68,7 +68,7 @@ void CAxeBoomerang::Open() {
   }
 
   particle->m_loop = true;
-  this->emitter = static_cast<CEZ2STRParticle*>(particle);
+  this->emitter = particle;
   this->alive = 1;
   this->returning = 0;
   this->processCount = 0;
