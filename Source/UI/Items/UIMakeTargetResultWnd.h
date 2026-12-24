@@ -14,7 +14,7 @@ public:
 protected:
 
 public:
-  /* 00B4 */ int makeType;
+  /* 00B4 */ int itemId;
   /* 00B8 */ bool succeeded;
 };
 

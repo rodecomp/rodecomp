@@ -50,7 +50,7 @@ void UIMakeTargetResultWnd::Paint() {
   this->DrawButtonBar(2, 0, 1);
 
   ITEM_INFO item;
-  item.SetItemId(this->makeType);
+  item.SetItemId(this->itemId);
   item.refiningLevel = 0;
   item.identified = 1;
 
@@ -324,7 +324,7 @@ int UIMakeTargetResultWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     return 0;
 
   case UM_SETCURITEM:
-    this->makeType = a;
+    this->itemId = a;
     if (b) {
       this->succeeded = true;
     }
@@ -364,7 +364,7 @@ UIMakeTargetProcessWnd::~UIMakeTargetProcessWnd() {
 UIMakeTargetResultWnd::UIMakeTargetResultWnd()
     : UIFrameWnd(0) {
   this->succeeded = false;
-  this->makeType = 0;
+  this->itemId = 0;
 }
 
 // OFFSET: 0x0099FCF0

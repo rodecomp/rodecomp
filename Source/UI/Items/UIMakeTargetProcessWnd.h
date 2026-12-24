@@ -19,7 +19,7 @@ public:
   ITEM_INFO GetItemAt(int x, int y);
   bool AcceptsMaterials() const;
 
-  /* 00B4 */ int makeType;
+  /* 00B4 */ int itemId;
   /* 00B8 */ ITEM_INFO materials[3];
 };
 

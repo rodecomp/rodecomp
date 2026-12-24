@@ -34,7 +34,7 @@ static void AppendReplayRecord(std::vector<unsigned char>& records, const std::v
 // OFFSET: 0x009A0090
 // FUNCTION: fn_13598
 void UIMakeTargetProcessWnd::DragAndDrop(int x, int y, std::intptr_t value) {
-  switch (this->makeType) {
+  switch (this->itemId) {
   case ITEMID_FLAME_HEART:
   case ITEMID_MISTIC_FROZEN:
   case ITEMID_ROUGH_WIND:
@@ -80,7 +80,7 @@ void UIMakeTargetProcessWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 std::vector<unsigned char> UIMakeTargetProcessWnd::GetReplayData() {
   std::vector<unsigned char> records;
   AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MAKE_TARGET_PROCESS_BEGIN, nullptr, 0));
-  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MAKE_TARGET_PROCESS_TYPE, &this->makeType, sizeof(this->makeType)));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MAKE_TARGET_PROCESS_TYPE, &this->itemId, sizeof(this->itemId)));
   AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_MAKE_TARGET_PROCESS_END, nullptr, 0));
   return records;
 }
@@ -88,7 +88,7 @@ std::vector<unsigned char> UIMakeTargetProcessWnd::GetReplayData() {
 // OFFSET: 0x009A0AD0
 // FUNCTION: fn_51848
 bool UIMakeTargetProcessWnd::AcceptsMaterials() const {
-  switch (this->makeType) {
+  switch (this->itemId) {
   case ITEMID_FLAME_HEART:
   case ITEMID_MISTIC_FROZEN:
   case ITEMID_ROUGH_WIND:
@@ -105,7 +105,7 @@ bool UIMakeTargetProcessWnd::AcceptsMaterials() const {
 // OFFSET: 0x009A09E0
 // FUNCTION: fn_13603
 ITEM_INFO UIMakeTargetProcessWnd::GetItemAt(int x, int y) {
-  switch (this->makeType) {
+  switch (this->itemId) {
   case ITEMID_FLAME_HEART:
   case ITEMID_MISTIC_FROZEN:
   case ITEMID_ROUGH_WIND:
@@ -138,7 +138,7 @@ void UIMakeTargetProcessWnd::Paint() {
   this->DrawPanelBackground(titleHeight, 0, "");
   this->DrawButtonBar(2, 0, 1);
 
-  switch (this->makeType) {
+  switch (this->itemId) {
   case ITEMID_FLAME_HEART:
   case ITEMID_MISTIC_FROZEN:
   case ITEMID_ROUGH_WIND:
@@ -161,7 +161,7 @@ void UIMakeTargetProcessWnd::Paint() {
   }
 
   ITEM_INFO item;
-  item.SetItemId(this->makeType);
+  item.SetItemId(this->itemId);
   item.refiningLevel = 0;
   item.identified = 1;
   const int nameWidth = this->DrawFittedItemName(16, 2, &item, 0, 0, 12, 0);
@@ -169,7 +169,7 @@ void UIMakeTargetProcessWnd::Paint() {
   const int requiredWidth = this->DrawFittedItemName(16, 22, &item, 0, 0, 12, 0);
   this->DrawShadowedText(requiredWidth + 16, 22, LookupMessage(MSI_REQUIRE_FOR_MAKE_TARGET), 0, 0, 0xFFFFFF, 0, 12, 0);
 
-  const std::vector<const char*>& lines = FindMetalProcessItems(this->makeType);
+  const std::vector<const char*>& lines = FindMetalProcessItems(this->itemId);
   for (unsigned int index = 0; index < lines.size(); ++index) {
     this->DrawTextAt(16, 42 + 20 * index, lines[index], 0, 0, 12, 0, 0, 0);
   }
@@ -191,7 +191,7 @@ void UIMakeTargetProcessWnd::OnLBtnDown(int x, int y) {
 int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_SETCURITEM:
-    this->makeType = a;
+    this->itemId = a;
     this->Invalidate();
     return 0;
 
@@ -215,7 +215,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 
     switch (response) {
     case ID_OK:
-      g_modeMgr.GetGameMode()->SendMsg(MM_REQ_MAKING_ITEM, this->makeType, reinterpret_cast<int>(this->materials), 0, 0);
+      g_modeMgr.GetGameMode()->SendMsg(MM_REQ_MAKING_ITEM, this->itemId, reinterpret_cast<int>(this->materials), 0, 0);
       g_windowMgr.CloseWindow(WID_MAKETARGETPROCESSWND);
       return 0;
 
@@ -264,9 +264,9 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         break;
 
       case REPLAY_CHUNK_MAKE_TARGET_PROCESS_TYPE:
-        std::memcpy(&this->makeType, bytes + offset, header.bytes);
+        std::memcpy(&this->itemId, bytes + offset, header.bytes);
         offset += header.bytes;
-        this->SendMsg(nullptr, UM_SETCURITEM, this->makeType, 0, 0, 0);
+        this->SendMsg(nullptr, UM_SETCURITEM, this->itemId, 0, 0, 0);
         break;
 
       default:
