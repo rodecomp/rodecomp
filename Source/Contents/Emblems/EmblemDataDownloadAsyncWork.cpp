@@ -42,14 +42,14 @@ void CEmblemDataDownloadAsyncWork::Reset() {
 // OFFSET: 0x005EA0D0
 // FUNCTION: fn_03965
 void CEmblemDataDownloadAsyncWork::Bind(
-  std::string url, std::uint32_t accountId, std::string token, std::string accountName, std::uint32_t guildId, std::uint32_t version
+  std::string url, std::uint32_t accountId, std::string token, std::string worldName, std::uint32_t guildId, std::uint32_t version
 ) {
   this->m_group = timeGetTime();
   this->m_key = 0;
   this->m_url = url;
   this->m_accountId = accountId;
   this->m_token = token;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_guildId = guildId;
   this->m_version = version;
   this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0x93E7A3A1F587CDC5ULL)), sourceFile, 57);
@@ -64,7 +64,7 @@ bool CEmblemDataDownloadAsyncWork::Execute() {
   StringFormat(guild, sizeof(guild), _TRUNCATE, "%lu", this->m_guildId);
   char version[10] = {};
   StringFormat(version, sizeof(version), _TRUNCATE, "%lu", this->m_version);
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
 
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), account, 4);

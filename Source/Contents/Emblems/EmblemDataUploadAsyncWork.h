@@ -12,13 +12,13 @@ public:
   void Reset() override;
   bool Execute() override;
   void Complete() override;
-  void Bind(std::string url, std::uint32_t accountId, std::string token, std::string accountName, std::uint32_t guildId, std::string path);
+  void Bind(std::string url, std::uint32_t accountId, std::string token, std::string worldName, std::uint32_t guildId, std::string path);
 
 protected:
   /* 0028 */ std::string m_url;
   /* 0040 */ std::uint32_t m_accountId;
   /* 0044 */ std::string m_token;
-  /* 005C */ std::string m_accountName;
+  /* 005C */ std::string m_worldName;
   /* 0074 */ std::uint32_t m_guildId;
   /* 0078 */ std::string m_path;
   /* 0090 */ std::string m_response;

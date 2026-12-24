@@ -43,13 +43,13 @@ void CEmblemDataUploadAsyncWork::Reset() {
 
 // OFFSET: 0x005EC450
 // FUNCTION: fn_03980
-void CEmblemDataUploadAsyncWork::Bind(std::string url, std::uint32_t accountId, std::string token, std::string accountName, std::uint32_t guildId, std::string path) {
+void CEmblemDataUploadAsyncWork::Bind(std::string url, std::uint32_t accountId, std::string token, std::string worldName, std::uint32_t guildId, std::string path) {
   this->m_group = timeGetTime();
   this->m_key = 0;
   this->m_url = url;
   this->m_accountId = accountId;
   this->m_token = token;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_guildId = guildId;
   this->m_path = path;
   this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("unknwon", 0xC52FB5FBB94FF917ULL)), sourceFile, 54);
@@ -62,7 +62,7 @@ bool CEmblemDataUploadAsyncWork::Execute() {
   StringFormat(account, sizeof(account), _TRUNCATE, "%lu", this->m_accountId);
   char guild[64] = {};
   StringFormat(guild, sizeof(guild), _TRUNCATE, "%lu", this->m_guildId);
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   std::string path = CCURLMgr::GetInstance()->ToUtf8(this->m_path);
   std::string extension = this->m_path.substr(this->m_path.size() - 3, this->m_path.size());
 
