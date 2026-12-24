@@ -1348,23 +1348,23 @@ int UICashShopWnd_Item::SendMsg(UIWindow* sender, int message, std::intptr_t arg
           addButton->Invalidate();
         }
         this->m_addButton->SetText(LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_SOLD_OUT));
-        this->m_addButton->AddTextStyle(0, 12, 0x313131, 1, 1, -1000, -1000);
-        this->m_addButton->AddTextStyle(1, 12, 0x313131, 1, 1, -1000, -1000);
-        this->m_addButton->AddTextStyle(2, 12, 0x313131, 1, 1, -1000, -1000);
+        this->m_addButton->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0x313131, 1, 1, -1000, -1000);
+        this->m_addButton->AddTextStyle(BUTTON_STATE_HOVER, 12, 0x313131, 1, 1, -1000, -1000);
+        this->m_addButton->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0x313131, 1, 1, -1000, -1000);
         this->m_soldOut->Show(WINDOW_VISIBLE);
       } else {
         this->m_addButton->Move(83, 120);
         this->m_addButton->SetText(LookupMessage(MSI_BUY));
-        this->m_addButton->AddTextStyle(0, 12, 0, 0, 1, -1000, -1000);
-        this->m_addButton->AddTextStyle(1, 12, 0, 0, 1, -1000, -1000);
-        this->m_addButton->AddTextStyle(2, 12, 0, 0, 1, -1000, -1000);
+        this->m_addButton->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0, 0, 1, -1000, -1000);
+        this->m_addButton->AddTextStyle(BUTTON_STATE_HOVER, 12, 0, 0, 1, -1000, -1000);
+        this->m_addButton->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0, 0, 1, -1000, -1000);
       }
     } else {
       this->m_addButton->Move(83, 85);
       this->m_addButton->SetText(LookupMessage(MSI_BUY));
-      this->m_addButton->AddTextStyle(0, 12, 0, 0, 1, -1000, -1000);
-      this->m_addButton->AddTextStyle(1, 12, 0, 0, 1, -1000, -1000);
-      this->m_addButton->AddTextStyle(2, 12, 0, 0, 1, -1000, -1000);
+      this->m_addButton->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0, 0, 1, -1000, -1000);
+      this->m_addButton->AddTextStyle(BUTTON_STATE_HOVER, 12, 0, 0, 1, -1000, -1000);
+      this->m_addButton->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0, 0, 1, -1000, -1000);
     }
 
     this->Invalidate();
