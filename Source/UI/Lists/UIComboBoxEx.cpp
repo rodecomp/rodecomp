@@ -237,14 +237,15 @@ void UIComboBoxEx2::OnCreate(int width, int height) {
 // OFFSET: 0x00897510
 // FUNCTION: fn_11529
 void UIComboBoxEx2::Resize(int width, int height) {
+  constexpr int scrollbarThickness = 7;
   this->UIWindow::Resize(width, height);
   this->Refresh();
-  this->verticalBar->Move((width - 7), 0);
+  this->verticalBar->Move((width - scrollbarThickness), 0);
 
   if (this->verticalOverflow != 0) {
     this->verticalBar->Invalidate();
   } else {
-    this->verticalBar->Resize(7, height);
-    this->verticalBar->Move((width - 6), 0);
+    this->verticalBar->Resize(scrollbarThickness, height);
+    this->verticalBar->Move((width - (scrollbarThickness - 1)), 0);
   }
 }

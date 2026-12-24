@@ -268,10 +268,11 @@ void TextContext::DrawPart(int x, int y, const char* text, int bytes, unsigned c
 // OFFSET: 0x0054FD00
 // FUNCTION: fn_01961
 void TextContext::Measure(const char* text, int bytes, SIZE* size) {
+  constexpr int inlineCharsetMarkerBytes = 3;
   const int first = Marker(text, bytes);
   *size = this->MeasurePart(text, first, this->m_charset);
   if (first < bytes) {
-    SIZE second = this->MeasurePart(text + first + 3, bytes - first - 3, InlineCharset(text + first));
+    SIZE second = this->MeasurePart(text + first + inlineCharsetMarkerBytes, bytes - first - inlineCharsetMarkerBytes, InlineCharset(text + first));
     size->cx = (size->cx + second.cx);
     size->cy = std::max(size->cy, second.cy);
   }
@@ -280,17 +281,19 @@ void TextContext::Measure(const char* text, int bytes, SIZE* size) {
 // OFFSET: 0x00550190
 // FUNCTION: fn_01970
 void TextContext::DrawPair(int x, int y, const char* text, int bytes) {
+  constexpr int inlineCharsetMarkerBytes = 3;
   const int first = Marker(text, bytes);
   this->DrawPart(x, y, text, first, this->m_charset);
   if (first < bytes) {
     const SIZE size = this->MeasurePart(text, first, this->m_charset);
-    this->DrawPart((x + size.cx), y, text + first + 3, bytes - first - 3, InlineCharset(text + first));
+    this->DrawPart((x + size.cx), y, text + first + inlineCharsetMarkerBytes, bytes - first - inlineCharsetMarkerBytes, InlineCharset(text + first));
   }
 }
 
 // OFFSET: 0x00550220
 // FUNCTION: fn_01971
 void TextContext::Draw(int x, int y, const char* text, int bytes) {
+  constexpr int inlineCharsetMarkerBytes = 3;
   if (g_inlineCharset) {
     const char* current = text;
     int scanned = 0;
@@ -303,10 +306,10 @@ void TextContext::Draw(int x, int y, const char* text, int bytes) {
       if (scanned >= bytes) {
         this->DrawPair(left, y, current, scanned);
       } else {
-        if (remaining <= 3) {
+        if (remaining <= inlineCharsetMarkerBytes) {
           break;
         }
-        const int segment = Marker(text + scanned + 3, remaining - 3) + 3;
+        const int segment = Marker(text + scanned + inlineCharsetMarkerBytes, remaining - inlineCharsetMarkerBytes) + inlineCharsetMarkerBytes;
         this->DrawPair(left, y, current, segment);
         this->Measure(current, segment, &size);
         left += size.cx;

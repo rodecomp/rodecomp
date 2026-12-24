@@ -10,7 +10,8 @@
 // OFFSET: 0x0054E590
 // FUNCTION: fn_01953
 void DrawBlendedRectangle(int x, int y, int width, int height, std::uint32_t color) {
-  if ((color & 0xFF000000u) == 0) {
+  constexpr std::uint32_t alphaChannelMask = 0xFF000000u;
+  if ((color & alphaChannelMask) == 0) {
     return;
   }
 
@@ -52,7 +53,8 @@ void DrawBlendedRectangle(int x, int y, int width, int height, std::uint32_t col
 // OFFSET: 0x0054ED40
 // FUNCTION: fn_01954
 void DrawTexturedRectangle(int x, int y, int width, int height, std::uint32_t color, CTexture* texture) {
-  if ((color & 0xFF000000u) == 0) {
+  constexpr std::uint32_t alphaChannelMask = 0xFF000000u;
+  if ((color & alphaChannelMask) == 0) {
     return;
   }
 
@@ -97,7 +99,8 @@ void DrawTexturedRectangle(int x, int y, int width, int height, std::uint32_t co
 // OFFSET: 0x0054EE80
 // FUNCTION: fn_51711
 void DrawAtlasRectangle(int x, int y, int width, int height, std::uint32_t color, SpriteAtlasRecord record, CTexture* texture) {
-  if ((color & 0xFF000000u) == 0) {
+  constexpr std::uint32_t alphaChannelMask = 0xFF000000u;
+  if ((color & alphaChannelMask) == 0) {
     return;
   }
 
