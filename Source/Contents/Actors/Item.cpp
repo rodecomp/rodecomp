@@ -210,7 +210,7 @@ void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, s
     return;
   }
 
-  const ItemFallEntry* entry = reinterpret_cast<const ItemFallEntry*>(static_cast<std::intptr_t>(b));
+  const ItemFallEntry* entry = reinterpret_cast<const ItemFallEntry*>(b);
   this->itemAid = entry->aid;
   this->name = entry->itemId;
   std::string itemName = this->name;
