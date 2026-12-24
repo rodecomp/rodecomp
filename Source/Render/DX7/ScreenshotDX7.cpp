@@ -26,7 +26,7 @@ namespace {
 
   // INLINED
   unsigned char ExpandedChannel(unsigned value, DWORD mask, DWORD shift, DWORD expansion) {
-    return static_cast<unsigned char>(static_cast<unsigned char>((mask & value) >> shift) << expansion);
+    return static_cast<unsigned char>(((mask & value) >> shift) << expansion);
   }
 }
 
@@ -295,15 +295,15 @@ bool CRendererDX7::SaveLogo(std::string filename) {
       if (locked.ddpfPixelFormat.dwRGBBitCount == 16) {
         const DWORD value = *reinterpret_cast<const std::uint16_t*>(source + x * pixelBytes);
         destination[0] = static_cast<unsigned char>(
-          static_cast<unsigned char>((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blueMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.shift : 0))
+          ((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blueMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.shift : 0))
           << (g_deviceOwnerDX7 ? g_deviceOwnerDX7->blue.expansion : 8)
         );
         destination[1] = static_cast<unsigned char>(
-          static_cast<unsigned char>((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->greenMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->green.shift : 0))
+          ((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->greenMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->green.shift : 0))
           << (g_deviceOwnerDX7 ? g_deviceOwnerDX7->green.expansion : 8)
         );
         destination[2] = static_cast<unsigned char>(
-          static_cast<unsigned char>((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->redMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->red.shift : 0))
+          ((value & (g_deviceOwnerDX7 ? g_deviceOwnerDX7->redMask : 0)) >> (g_deviceOwnerDX7 ? g_deviceOwnerDX7->red.shift : 0))
           << (g_deviceOwnerDX7 ? g_deviceOwnerDX7->red.expansion : 8)
         );
       } else {
