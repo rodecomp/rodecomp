@@ -75,7 +75,7 @@ public:
   CGndRes* Create() override;
   bool Load(const char* name) override;
   void Unload() override;
-  void Lightmap(int index, unsigned char* output) const;
+  void Lightmap(int index, GroundLightmapInfo* info) const;
 
   /* 0110 */ int loaded;
   /* 0114 */ unsigned char major;

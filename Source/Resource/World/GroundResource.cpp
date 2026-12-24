@@ -63,16 +63,16 @@ bool CGndRes::Parse() {
   this->m_file.Read(&lightmapHeight, sizeof(lightmapHeight));
   this->m_file.Read(&lightmapCells, sizeof(lightmapCells));
   if (this->minor >= 7) {
-    this->lightmaps = static_cast<const GroundLightmapInfo*>(this->m_file.ReadPtr(static_cast<std::uint32_t>(this->lightmapCount) << 8));
+    this->lightmaps = static_cast<const GroundLightmapInfo*>(this->m_file.ReadPtr(this->lightmapCount * sizeof(GroundLightmapInfo)));
   } else {
-    this->legacyLightmapIndices = static_cast<const GroundLightmapIndex*>(this->m_file.ReadPtr(static_cast<std::uint32_t>(this->lightmapCount) << 4));
+    this->legacyLightmapIndices = static_cast<const GroundLightmapIndex*>(this->m_file.ReadPtr(this->lightmapCount * sizeof(GroundLightmapIndex)));
     std::uint32_t count;
     this->m_file.Read(&count, sizeof(count));
-    this->legacyLightmaps = static_cast<const GroundLegacyLightmap*>(this->m_file.ReadPtr(40u * count));
+    this->legacyLightmaps = static_cast<const GroundLegacyLightmap*>(this->m_file.ReadPtr(count * sizeof(GroundLegacyLightmap)));
   }
   this->m_file.Read(&this->tileCount, sizeof(this->tileCount));
-  this->tiles = static_cast<const GroundTileRecord*>(this->m_file.ReadPtr(40u * static_cast<std::uint32_t>(this->tileCount)));
-  this->cells = static_cast<const GroundCellRecord*>(this->m_file.ReadPtr(28u * static_cast<std::uint32_t>(this->width) * static_cast<std::uint32_t>(this->height)));
+  this->tiles = static_cast<const GroundTileRecord*>(this->m_file.ReadPtr(this->tileCount * sizeof(GroundTileRecord)));
+  this->cells = static_cast<const GroundCellRecord*>(this->m_file.ReadPtr(sizeof(GroundCellRecord) * this->width * this->height));
 
   if (this->minor >= 8) {
     this->ReadWater();
@@ -184,8 +184,7 @@ void GroundLegacyLightmap::Encode(const unsigned char* input) {
 
 // OFFSET: 0x0074E540
 // FUNCTION: fn_07910
-void CGndRes::Lightmap(int index, unsigned char* output) const {
-  GroundLightmapInfo* info = reinterpret_cast<GroundLightmapInfo*>(output);
+void CGndRes::Lightmap(int index, GroundLightmapInfo* info) const {
   if (this->minor >= 7) {
     *info = this->lightmaps[index];
     return;
