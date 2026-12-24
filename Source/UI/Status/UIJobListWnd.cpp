@@ -14,6 +14,7 @@
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIResizer.h"
@@ -134,7 +135,7 @@ int UIJobListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     }
 
     if (selected == 0) {
-      g_windowMgr.Confirm(LookupMessage(MSI_PARTY_BOOKING_ERR1), 0, true, false, 0, "메시지", 280, 120, 0);
+      g_windowMgr.Confirm(LookupMessage(MSI_PARTY_BOOKING_ERR1), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       return 0;
     }
 
