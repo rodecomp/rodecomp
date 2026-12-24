@@ -34,7 +34,7 @@ void CMousePointer::SendMsg(CGameObject*, std::int64_t message, std::int64_t b, 
       }
     }
   } else {
-    const float* const position = reinterpret_cast<const float*>(static_cast<std::intptr_t>(b));
+    const float* const position = reinterpret_cast<const float*>(b);
     this->placement.position.x = position[0];
     this->placement.position.z = position[1];
     CGameMode* mode = g_modeMgr.GetGameMode();
