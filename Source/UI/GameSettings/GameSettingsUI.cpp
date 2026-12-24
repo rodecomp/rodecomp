@@ -1731,7 +1731,7 @@ GameSettingsUI::CUIGraphicsPage::CUIGraphicsPage() : CUIPage(), m_graphicsApi(nu
 
 // OFFSET: 0x00A3C680
 // FUNCTION: fn_15890
-GameSettingsUI::CUIGroupEmblem::CUIGroupEmblem() : CUIGroup(0) {
+GameSettingsUI::CUIGroupEmblem::CUIGroupEmblem() {
   this->m_title = nullptr;
   this->m_onButton = nullptr;
   this->m_onText = nullptr;
@@ -1741,7 +1741,7 @@ GameSettingsUI::CUIGroupEmblem::CUIGroupEmblem() : CUIGroup(0) {
 
 // OFFSET: 0x00A3C730
 // FUNCTION: fn_15891
-GameSettingsUI::CUIGroupFullscreen::CUIGroupFullscreen() : CUIGroup(0) {
+GameSettingsUI::CUIGroupFullscreen::CUIGroupFullscreen() {
   this->m_title = nullptr;
   this->m_onButton = nullptr;
   this->m_onText = nullptr;
@@ -1752,12 +1752,12 @@ GameSettingsUI::CUIGroupFullscreen::CUIGroupFullscreen() : CUIGroup(0) {
 // OFFSET: 0x00A3C7E0
 // FUNCTION: fn_15892
 GameSettingsUI::CUIGroupGraphics::CUIGroupGraphics()
-    : CUIGroup(0), m_adapterCombo((m_title = nullptr, nullptr)), m_modeText(nullptr), m_modeCombo(nullptr) {
+    : m_adapterCombo((m_title = nullptr, nullptr)), m_modeText(nullptr), m_modeCombo(nullptr) {
 }
 
 // OFFSET: 0x00A3C910
 // FUNCTION: fn_15893
-GameSettingsUI::CUIGroupGraphicsAPI::CUIGroupGraphicsAPI() : CUIGroup(0) {
+GameSettingsUI::CUIGroupGraphicsAPI::CUIGroupGraphicsAPI() {
   this->m_title = nullptr;
   this->m_combo = nullptr;
   this->m_backend = -1;
@@ -1766,7 +1766,7 @@ GameSettingsUI::CUIGroupGraphicsAPI::CUIGroupGraphicsAPI() : CUIGroup(0) {
 
 // OFFSET: 0x00A3C9B0
 // FUNCTION: fn_15894
-GameSettingsUI::CUIGroupLogInOut::CUIGroupLogInOut() : CUIGroup(0) {
+GameSettingsUI::CUIGroupLogInOut::CUIGroupLogInOut() {
   this->m_title = nullptr;
   this->m_onButton = nullptr;
   this->m_onText = nullptr;
@@ -1776,7 +1776,7 @@ GameSettingsUI::CUIGroupLogInOut::CUIGroupLogInOut() : CUIGroup(0) {
 
 // OFFSET: 0x00A3CA60
 // FUNCTION: fn_15895
-GameSettingsUI::CUIGroupProcessPriority::CUIGroupProcessPriority() : CUIGroup(0) {
+GameSettingsUI::CUIGroupProcessPriority::CUIGroupProcessPriority() {
   this->m_title = nullptr;
   this->m_highButton = nullptr;
   this->m_highText = nullptr;
@@ -1788,7 +1788,7 @@ GameSettingsUI::CUIGroupProcessPriority::CUIGroupProcessPriority() : CUIGroup(0)
 
 // OFFSET: 0x00A3CB20
 // FUNCTION: fn_15896
-GameSettingsUI::CUIGroupRodexSpam::CUIGroupRodexSpam() : CUIGroup(0) {
+GameSettingsUI::CUIGroupRodexSpam::CUIGroupRodexSpam() {
   this->m_title = nullptr;
   this->m_onButton = nullptr;
   this->m_onText = nullptr;
@@ -1798,14 +1798,14 @@ GameSettingsUI::CUIGroupRodexSpam::CUIGroupRodexSpam() : CUIGroup(0) {
 
 // OFFSET: 0x00A3CBD0
 // FUNCTION: fn_15897
-GameSettingsUI::CUIGroupSkin::CUIGroupSkin() : CUIGroup(0) {
+GameSettingsUI::CUIGroupSkin::CUIGroupSkin() {
   this->m_title = nullptr;
   this->m_combo = nullptr;
 }
 
 // OFFSET: 0x00A3CC60
 // FUNCTION: fn_15898
-GameSettingsUI::CUIGroupSound::CUIGroupSound() : CUIGroup(0) {
+GameSettingsUI::CUIGroupSound::CUIGroupSound() {
   this->m_title = nullptr;
   this->m_bgmText = nullptr;
   this->m_bgmSlider = nullptr;
@@ -1819,21 +1819,21 @@ GameSettingsUI::CUIGroupSound::CUIGroupSound() : CUIGroup(0) {
 
 // OFFSET: 0x00A3CD30
 // FUNCTION: fn_15899
-GameSettingsUI::CUIGroupSpriteDetailLevel::CUIGroupSpriteDetailLevel() : CUIGroup(0) {
+GameSettingsUI::CUIGroupSpriteDetailLevel::CUIGroupSpriteDetailLevel() {
   this->m_title = nullptr;
   this->m_slider = nullptr;
 }
 
 // OFFSET: 0x00A3CDC0
 // FUNCTION: fn_15900
-GameSettingsUI::CUIGroupTextureDetailLevel::CUIGroupTextureDetailLevel() : CUIGroup(0) {
+GameSettingsUI::CUIGroupTextureDetailLevel::CUIGroupTextureDetailLevel() {
   this->m_title = nullptr;
   this->m_slider = nullptr;
 }
 
 // OFFSET: 0x00A3CE50
 // FUNCTION: fn_15901
-GameSettingsUI::CUIGroupTrilinear::CUIGroupTrilinear() : CUIGroup(0) {
+GameSettingsUI::CUIGroupTrilinear::CUIGroupTrilinear() {
   this->m_title = nullptr;
   this->m_onButton = nullptr;
   this->m_onText = nullptr;

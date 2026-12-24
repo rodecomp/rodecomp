@@ -79,11 +79,7 @@ class CUIOptionItem;
 class CUIGroup : public CUIControl {
 public:
   // INLINED
-  explicit CUIGroup() : CUIControl(), m_title(nullptr) {
-  }
-
-  // INLINED
-  explicit CUIGroup(int) : CUIControl() {
+  CUIGroup() {
   }
 
   // OFFSET: 0x00A3D780
