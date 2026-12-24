@@ -107,7 +107,7 @@ void CElectricEffect::AddBolt(int tilt) {
 
 // OFFSET: 0x00B4EDF0
 // FUNCTION: fn_46218
-void __stdcall CElectricEffect::SetHeadingFromVector(float x, float z, short* heading) {
+void CElectricEffect::SetHeadingFromVector(float x, float z, short* heading) {
   const float length = SquareRoot(x * x + z * z);
   const float nz = z / length;
   const float nx = x / length;
