@@ -4,18 +4,22 @@
 // OFFSET: 0x0092BCE0
 // FUNCTION: fn_12661
 void UICharInfoBalloonText::Paint() {
+  constexpr int topTextPadding = 6;
+  constexpr int leftColumnX = 6;
+  constexpr int rightColumnX = 50;
+  constexpr int rowSpacing = 4;
   this->ClearSurface(0xFFFF00FF);
 
-  int y = 6;
+  int y = topTextPadding;
   for (unsigned int i = 0; i < this->m_lines.size(); ++i) {
     const unsigned int rightColumn = i & 1;
-    int x = 6;
+    int x = leftColumnX;
     if (rightColumn) {
-      x = 50;
+      x = rightColumnX;
     }
     this->DrawShadowedText(x, y, this->m_lines[i].c_str(), 0, this->m_textColor, this->m_outlineColor, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0);
     if (rightColumn) {
-      y += this->TextHeight(this->m_lines[i].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0, 0) + 4;
+      y += this->TextHeight(this->m_lines[i].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0, 0) + rowSpacing;
     }
   }
 }

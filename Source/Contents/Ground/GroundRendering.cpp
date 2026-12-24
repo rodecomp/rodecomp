@@ -28,8 +28,9 @@ namespace {
 // FUNCTION: fn_17593
 void GroundGeometry::DrawSide(const float* matrix, const GroundQuad& quad, bool clip) {
   ScreenVertex vertices[4];
+  constexpr unsigned cornerCount = sizeof(vertices) / sizeof(vertices[0]);
 
-  for (unsigned corner = 0; corner < 4; ++corner) {
+  for (unsigned corner = 0; corner < cornerCount; ++corner) {
     g_renderer->Project(quad.vertices[corner].position, matrix, vertices[corner]);
   }
 
@@ -37,7 +38,7 @@ void GroundGeometry::DrawSide(const float* matrix, const GroundQuad& quad, bool 
     return;
   }
 
-  for (unsigned corner = 0; corner < 4; ++corner) {
+  for (unsigned corner = 0; corner < cornerCount; ++corner) {
     vertices[corner].u = quad.vertices[corner].u;
     vertices[corner].v = quad.vertices[corner].v;
     vertices[corner].diffuse = quad.vertices[corner].color;

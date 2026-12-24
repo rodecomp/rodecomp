@@ -26,9 +26,10 @@ BitmapPixels::BitmapPixels(int newWidth, int newHeight) : dc(CreateCompatibleDC(
 // OFFSET: 0x00547C90
 // FUNCTION: fn_01847
 void CDCBitmap::UploadTexture(CTexture*& texture) {
-  const std::int32_t count = static_cast<std::int32_t>(this->m_bitmap.width * this->m_bitmap.height * 4);
-  unsigned char* image = reinterpret_cast<unsigned char*>(this->m_bitmap.pixels) + 3;
-  for (std::int32_t i = 0; i < count; i += 4) {
+  constexpr std::int32_t pixelBytes = static_cast<std::int32_t>(sizeof(*this->m_bitmap.pixels));
+  const std::int32_t count = static_cast<std::int32_t>(this->m_bitmap.width * this->m_bitmap.height * pixelBytes);
+  unsigned char* image = reinterpret_cast<unsigned char*>(this->m_bitmap.pixels) + (pixelBytes - 1);
+  for (std::int32_t i = 0; i < count; i += pixelBytes) {
     image[i] = 255;
   }
 

@@ -185,7 +185,8 @@ void CUIEditBoxEx::Paint() {
   if (this->borderWidth > 0) {
     this->ClearSurface(this->borderColor);
     const int border = this->borderWidth;
-    this->FillRegion(border, border, this->geometry.width - border * 2, this->geometry.height - border * 2, this->backgroundColor);
+    const int borderExtent = border * 2;
+    this->FillRegion(border, border, this->geometry.width - borderExtent, this->geometry.height - borderExtent, this->backgroundColor);
   } else {
     this->ClearSurface(this->backgroundColor);
   }
