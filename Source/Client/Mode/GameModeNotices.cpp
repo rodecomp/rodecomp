@@ -600,8 +600,8 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
   const auto* deleted = reinterpret_cast<const RodexMailDeletedPacket*>(packet);
   switch (deleted->type) {
   case MAIL_INBOX_NORMAL: {
-    RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(deleted->mailId);
-    if (mail != g_rodexMailStore->m_mails0.end()) {
+    RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(deleted->mailId);
+    if (mail != g_rodexMailStore->m_normalMails.end()) {
       mail->second.isReturned = 1;
       if (!mail->second.isRead) {
         --g_rodexMailStore->unreadCount;
@@ -616,8 +616,8 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
     break;
   }
   case MAIL_INBOX_ACCOUNT: {
-    RodexMailMap::iterator mail = g_rodexMailStore->m_mails1.find(deleted->mailId);
-    if (mail != g_rodexMailStore->m_mails1.end()) {
+    RodexMailMap::iterator mail = g_rodexMailStore->m_accountMails.find(deleted->mailId);
+    if (mail != g_rodexMailStore->m_accountMails.end()) {
       mail->second.isReturned = 1;
       if (!mail->second.isRead) {
         --g_rodexMailStore->unreadCount;
@@ -632,8 +632,8 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
     break;
   }
   case MAIL_INBOX_RETURNED: {
-    RodexMailMap::iterator mail = g_rodexMailStore->m_mails2.find(deleted->mailId);
-    if (mail != g_rodexMailStore->m_mails2.end()) {
+    RodexMailMap::iterator mail = g_rodexMailStore->m_returnedMails.find(deleted->mailId);
+    if (mail != g_rodexMailStore->m_returnedMails.end()) {
       mail->second.isReturned = 1;
       if (!mail->second.isRead) {
         --g_rodexMailStore->unreadCount;
@@ -2771,22 +2771,22 @@ void CGameMode::ReceiveRodexMailReturn(const unsigned char* data) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GET_ZENY_FROM_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     switch (packet->type) {
     case MAIL_INBOX_NORMAL: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(packet->mailId);
-      if (mail != g_rodexMailStore->m_mails0.end()) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(packet->mailId);
+      if (mail != g_rodexMailStore->m_normalMails.end()) {
         mail->second.type -= 2;
       }
       break;
     }
     case MAIL_INBOX_ACCOUNT: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails1.find(packet->mailId);
-      if (mail != g_rodexMailStore->m_mails1.end()) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_accountMails.find(packet->mailId);
+      if (mail != g_rodexMailStore->m_accountMails.end()) {
         mail->second.type -= 2;
       }
       break;
     }
     case MAIL_INBOX_RETURNED: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails2.find(packet->mailId);
-      if (mail != g_rodexMailStore->m_mails2.end()) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_returnedMails.find(packet->mailId);
+      if (mail != g_rodexMailStore->m_returnedMails.end()) {
         mail->second.type -= 2;
       }
       break;
@@ -2985,22 +2985,22 @@ void CGameMode::ReceiveRodexItemReturn(const unsigned char* data) {
       g_session.ClearItemQuantities();
     switch (packet->type) {
     case MAIL_INBOX_NORMAL: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(packet->mailId);
-      if (mail != g_rodexMailStore->m_mails0.end()) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(packet->mailId);
+      if (mail != g_rodexMailStore->m_normalMails.end()) {
         mail->second.type -= 4;
       }
       break;
     }
     case MAIL_INBOX_ACCOUNT: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails1.find(packet->mailId);
-      if (mail != g_rodexMailStore->m_mails1.end()) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_accountMails.find(packet->mailId);
+      if (mail != g_rodexMailStore->m_accountMails.end()) {
         mail->second.type -= 4;
       }
       break;
     }
     case MAIL_INBOX_RETURNED: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails2.find(packet->mailId);
-      if (mail != g_rodexMailStore->m_mails2.end()) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_returnedMails.find(packet->mailId);
+      if (mail != g_rodexMailStore->m_returnedMails.end()) {
         mail->second.type -= 4;
       }
       break;
@@ -5026,13 +5026,13 @@ void CGameMode::ReceiveRodexMailList(const unsigned char* packet) {
     RodexMailMap* mails = nullptr;
     switch (entry->openType) {
     case MAIL_INBOX_NORMAL:
-      mails = &g_rodexMailStore->m_mails0;
+      mails = &g_rodexMailStore->m_normalMails;
       break;
     case MAIL_INBOX_ACCOUNT:
-      mails = &g_rodexMailStore->m_mails1;
+      mails = &g_rodexMailStore->m_accountMails;
       break;
     case MAIL_INBOX_RETURNED:
-      mails = &g_rodexMailStore->m_mails2;
+      mails = &g_rodexMailStore->m_returnedMails;
       break;
     }
 
@@ -5968,11 +5968,11 @@ __forceinline void CGameMode::ReadRodexMail(bool* found, RodexMailMap::iterator*
     g_rodexMailStore->inboxType = type;
     switch (type) {
     case MAIL_INBOX_NORMAL:
-mailIt = g_rodexMailStore->m_mails0.find(mailId); if (mailIt != g_rodexMailStore->m_mails0.end()) *found = true; break;
+mailIt = g_rodexMailStore->m_normalMails.find(mailId); if (mailIt != g_rodexMailStore->m_normalMails.end()) *found = true; break;
     case MAIL_INBOX_ACCOUNT:
-mailIt = g_rodexMailStore->m_mails1.find(mailId); if (mailIt != g_rodexMailStore->m_mails1.end()) *found = true; break;
+mailIt = g_rodexMailStore->m_accountMails.find(mailId); if (mailIt != g_rodexMailStore->m_accountMails.end()) *found = true; break;
     case MAIL_INBOX_RETURNED:
-mailIt = g_rodexMailStore->m_mails2.find(mailId); if (mailIt != g_rodexMailStore->m_mails2.end()) *found = true; break;
+mailIt = g_rodexMailStore->m_returnedMails.find(mailId); if (mailIt != g_rodexMailStore->m_returnedMails.end()) *found = true; break;
     }
     if (true == *found) {
       if (!mailIt->second.isRead) {
@@ -6067,11 +6067,11 @@ void CGameMode::ReceiveRodexMailListRefresh(const unsigned char* data) {
 
   RodexMailMap* mails;
   if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
-    mails = &g_rodexMailStore->m_mails0;
+    mails = &g_rodexMailStore->m_normalMails;
   } else if (g_rodexMailStore->inboxType == MAIL_INBOX_ACCOUNT) {
-    mails = &g_rodexMailStore->m_mails1;
+    mails = &g_rodexMailStore->m_accountMails;
   } else if (g_rodexMailStore->inboxType == MAIL_INBOX_RETURNED) {
-    mails = &g_rodexMailStore->m_mails2;
+    mails = &g_rodexMailStore->m_returnedMails;
   }
   mails->clear();
   for (int i = 0; i < packet->count; ++i) {
@@ -6551,18 +6551,18 @@ void CGameMode::ReceiveRodexMailListAppend(const unsigned char* data) {
       mail.title.insert(mail.title.end(), title, title + entry->titleLength);
       switch (packet->type) {
       case MAIL_INBOX_NORMAL:
-        if (g_rodexMailStore->m_mails0.find(entry->mailId) == g_rodexMailStore->m_mails0.end()) {
-          g_rodexMailStore->m_mails0.insert(std::make_pair(entry->mailId, mail));
+        if (g_rodexMailStore->m_normalMails.find(entry->mailId) == g_rodexMailStore->m_normalMails.end()) {
+          g_rodexMailStore->m_normalMails.insert(std::make_pair(entry->mailId, mail));
         }
         break;
       case MAIL_INBOX_ACCOUNT:
-        if (g_rodexMailStore->m_mails1.find(entry->mailId) == g_rodexMailStore->m_mails1.end()) {
-          g_rodexMailStore->m_mails1.insert(std::make_pair(entry->mailId, mail));
+        if (g_rodexMailStore->m_accountMails.find(entry->mailId) == g_rodexMailStore->m_accountMails.end()) {
+          g_rodexMailStore->m_accountMails.insert(std::make_pair(entry->mailId, mail));
         }
         break;
       case MAIL_INBOX_RETURNED:
-        if (g_rodexMailStore->m_mails2.find(entry->mailId) == g_rodexMailStore->m_mails2.end()) {
-          g_rodexMailStore->m_mails2.insert(std::make_pair(entry->mailId, mail));
+        if (g_rodexMailStore->m_returnedMails.find(entry->mailId) == g_rodexMailStore->m_returnedMails.end()) {
+          g_rodexMailStore->m_returnedMails.insert(std::make_pair(entry->mailId, mail));
         }
         break;
       }

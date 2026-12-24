@@ -145,7 +145,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
   RodexMailStore* store = g_rodexMailStore;
   switch (store->inboxType) {
   case MAIL_INBOX_NORMAL: {
-    RodexMailMap& mails = store->m_mails0;
+    RodexMailMap& mails = store->m_normalMails;
     const std::int64_t mailId = store->currentMailId;
     RodexMailMap::iterator mail = mails.find(mailId);
     if (mail != mails.end()) {
@@ -159,7 +159,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
     break;
   }
   case MAIL_INBOX_ACCOUNT: {
-    RodexMailMap& mails = store->m_mails1;
+    RodexMailMap& mails = store->m_accountMails;
     const std::int64_t mailId = store->currentMailId;
     RodexMailMap::iterator mail = mails.find(mailId);
     if (mail != mails.end()) {
@@ -169,7 +169,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
     break;
   }
   case MAIL_INBOX_RETURNED: {
-    RodexMailMap& mails = store->m_mails2;
+    RodexMailMap& mails = store->m_returnedMails;
     const std::int64_t mailId = store->currentMailId;
     RodexMailMap::iterator mail = mails.find(mailId);
     if (mail != mails.end()) {
@@ -323,8 +323,8 @@ int UIRodexContentsWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     case ID_DELETE: {
       if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
         const std::int64_t mailId = g_rodexMailStore->currentMailId;
-        RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(mailId);
-        if (mail != g_rodexMailStore->m_mails0.end()) {
+        RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(mailId);
+        if (mail != g_rodexMailStore->m_normalMails.end()) {
           if ((mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == 0) {
             if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_DELETE), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
               g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(g_rodexMailStore->currentMailId), g_rodexMailStore->inboxType, 0, 0);
@@ -338,8 +338,8 @@ int UIRodexContentsWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         }
       } else if (g_rodexMailStore->inboxType == MAIL_INBOX_ACCOUNT) {
         const std::int64_t mailId = g_rodexMailStore->currentMailId;
-        RodexMailMap::iterator mail = g_rodexMailStore->m_mails1.find(mailId);
-        if (mail != g_rodexMailStore->m_mails1.end()) {
+        RodexMailMap::iterator mail = g_rodexMailStore->m_accountMails.find(mailId);
+        if (mail != g_rodexMailStore->m_accountMails.end()) {
           if ((mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == 0) {
             if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_DELETE), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
               g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(g_rodexMailStore->currentMailId), g_rodexMailStore->inboxType, 0, 0);
@@ -353,8 +353,8 @@ int UIRodexContentsWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         }
       } else {
         const std::int64_t mailId = g_rodexMailStore->currentMailId;
-        RodexMailMap::iterator mail = g_rodexMailStore->m_mails2.find(mailId);
-        if (mail != g_rodexMailStore->m_mails2.end()) {
+        RodexMailMap::iterator mail = g_rodexMailStore->m_returnedMails.find(mailId);
+        if (mail != g_rodexMailStore->m_returnedMails.end()) {
           if ((mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == 0) {
             if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_DELETE), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
               g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(g_rodexMailStore->currentMailId), g_rodexMailStore->inboxType, 0, 0);

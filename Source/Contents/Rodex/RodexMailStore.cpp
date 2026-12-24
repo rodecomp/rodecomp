@@ -54,9 +54,9 @@ void RodexMailStore::Destroy() {
 // OFFSET: 0x007FE7D0
 // FUNCTION: fn_09987
 void RodexMailStore::Clear() {
-  this->m_mails0.clear();
-  this->m_mails1.clear();
-  this->m_mails2.clear();
+  this->m_normalMails.clear();
+  this->m_accountMails.clear();
+  this->m_returnedMails.clear();
   this->currentMailIdLow = 0;
   this->currentMailIdHigh = 0;
   this->inboxType = MAIL_INBOX_NORMAL;
@@ -66,25 +66,25 @@ void RodexMailStore::Clear() {
 // OFFSET: 0x007FE850
 // FUNCTION: fn_09988
 void RodexMailStore::PurgeFlagged() {
-  for (auto mail = this->m_mails0.begin(); mail != this->m_mails0.end();) {
+  for (auto mail = this->m_normalMails.begin(); mail != this->m_normalMails.end();) {
     if (mail->second.isReturned == 1) {
-      mail = this->m_mails0.erase(mail);
+      mail = this->m_normalMails.erase(mail);
     } else {
       ++mail;
     }
   }
 
-  for (auto mail = this->m_mails1.begin(); mail != this->m_mails1.end();) {
+  for (auto mail = this->m_accountMails.begin(); mail != this->m_accountMails.end();) {
     if (mail->second.isReturned == 1) {
-      mail = this->m_mails1.erase(mail);
+      mail = this->m_accountMails.erase(mail);
     } else {
       ++mail;
     }
   }
 
-  for (auto mail = this->m_mails2.begin(); mail != this->m_mails2.end();) {
+  for (auto mail = this->m_returnedMails.begin(); mail != this->m_returnedMails.end();) {
     if (mail->second.isReturned == 1) {
-      mail = this->m_mails2.erase(mail);
+      mail = this->m_returnedMails.erase(mail);
     } else {
       ++mail;
     }

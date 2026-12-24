@@ -2439,8 +2439,8 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
     }
 
     RodexMailStore* store = g_rodexMailStore;
-    RodexMailMap::iterator mail = store->m_mails0.find(mailId);
-    if (mail != store->m_mails0.end()) {
+    RodexMailMap::iterator mail = store->m_normalMails.find(mailId);
+    if (mail != store->m_normalMails.end()) {
       if (!mail->second.isRead) {
         --store->unreadCount;
         store = g_rodexMailStore;
@@ -2452,7 +2452,7 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
         }
       }
 
-      store->m_mails0.erase(mail);
+      store->m_normalMails.erase(mail);
       if (g_windowMgr.rodexInboxWnd) {
         g_windowMgr.rodexInboxWnd->RemoveInboxMail(mailId);
       }

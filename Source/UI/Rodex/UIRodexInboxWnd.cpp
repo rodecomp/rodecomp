@@ -35,16 +35,16 @@ namespace {
 #pragma pack(push, 1)
 struct PACKET_CZ_OPEN_RODEXBOX {
   std::int16_t packetType;
-  std::int64_t lastMailId0;
-  std::int64_t lastMailId2;
-  std::int64_t lastMailId1;
+  std::int64_t lastNormalMailId;
+  std::int64_t lastReturnedMailId;
+  std::int64_t lastAccountMailId;
 };
 
 struct PACKET_CZ_REQ_REFRESH_RODEX {
   std::int16_t packetType;
-  std::int64_t lastMailId0;
-  std::int64_t lastMailId2;
-  std::int64_t lastMailId1;
+  std::int64_t lastNormalMailId;
+  std::int64_t lastReturnedMailId;
+  std::int64_t lastAccountMailId;
 };
 
 struct RodexMailRequestPacket {
@@ -65,7 +65,7 @@ struct PACKET_CZ_RODEX_RETURN {
 UIRodexInboxWnd::UIRodexInboxWnd()
     : UIItemWnd(), mailTab(0), accountTab(0), returnTab(0), refreshButton(nullptr), writeButton(nullptr),
       receiveButton(nullptr), deleteButton(nullptr), previousPageButton(nullptr), nextPageButton(nullptr), page(0), pageCount(0),
-      expired(0), searchEdit(nullptr), searchButton(0), searchTab(0), searchActive(0), searchResults(), mails0(), mails1(), mails2() {
+      expired(0), searchEdit(nullptr), searchButton(0), searchTab(0), searchActive(0), searchResults(), normalMails(), accountMails(), returnedMails() {
   SecureZeroMemory(this->senderButtons, sizeof(this->senderButtons));
   SecureZeroMemory(this->subjectButtons, sizeof(this->subjectButtons));
   SecureZeroMemory(this->checks, sizeof(this->checks));
@@ -73,17 +73,17 @@ UIRodexInboxWnd::UIRodexInboxWnd()
   g_rodexMailStore->isPageComplete = false;
   PACKET_CZ_OPEN_RODEXBOX packet;
   packet.packetType = ID_CZ_OPEN_ALL_RODEX;
-  packet.lastMailId0 = 0;
-  if (g_rodexMailStore->m_mails0.size() > 0) {
-    packet.lastMailId0 = g_rodexMailStore->m_mails0.rbegin()->first;
+  packet.lastNormalMailId = 0;
+  if (g_rodexMailStore->m_normalMails.size() > 0) {
+    packet.lastNormalMailId = g_rodexMailStore->m_normalMails.rbegin()->first;
   }
-  packet.lastMailId2 = 0;
-  if (g_rodexMailStore->m_mails2.size() > 0) {
-    packet.lastMailId2 = g_rodexMailStore->m_mails2.rbegin()->first;
+  packet.lastReturnedMailId = 0;
+  if (g_rodexMailStore->m_returnedMails.size() > 0) {
+    packet.lastReturnedMailId = g_rodexMailStore->m_returnedMails.rbegin()->first;
   }
-  packet.lastMailId1 = 0;
-  if (g_rodexMailStore->m_mails1.size() > 0) {
-    packet.lastMailId1 = g_rodexMailStore->m_mails1.rbegin()->first;
+  packet.lastAccountMailId = 0;
+  if (g_rodexMailStore->m_accountMails.size() > 0) {
+    packet.lastAccountMailId = g_rodexMailStore->m_accountMails.rbegin()->first;
   }
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
 }
@@ -416,14 +416,14 @@ void UIRodexInboxWnd::Paint() {
       this->subjectButtons[row]->Enable(0);
       switch (g_rodexMailStore->inboxType) {
         case MAIL_INBOX_ACCOUNT:
-          if (index < this->mails1.size()) {
-            RodexMailMap::iterator it = g_rodexMailStore->m_mails1.find(this->mails1[index].second);
-            if (it != g_rodexMailStore->m_mails1.end()) {
+          if (index < this->accountMails.size()) {
+            RodexMailMap::iterator it = g_rodexMailStore->m_accountMails.find(this->accountMails[index].second);
+            if (it != g_rodexMailStore->m_accountMails.end()) {
               this->DrawMailIcons(row, it->second.type, it->second.isRead, 0);
               this->DrawExpireTime(row, it->second.sentAt, it->second.expiresAt, 0);
               if (this->expired == 1) {
                 this->expired = 0;
-                g_rodexMailStore->m_mails1.erase(it);
+                g_rodexMailStore->m_accountMails.erase(it);
               } else {
                 this->checks[row]->Show(WINDOW_VISIBLE);
                 this->senderButtons[row]->Enable(1);
@@ -434,14 +434,14 @@ void UIRodexInboxWnd::Paint() {
           }
           break;
         case MAIL_INBOX_RETURNED:
-          if (index < this->mails2.size()) {
-            RodexMailMap::iterator it = g_rodexMailStore->m_mails2.find(this->mails2[index].second);
-            if (it != g_rodexMailStore->m_mails2.end()) {
+          if (index < this->returnedMails.size()) {
+            RodexMailMap::iterator it = g_rodexMailStore->m_returnedMails.find(this->returnedMails[index].second);
+            if (it != g_rodexMailStore->m_returnedMails.end()) {
               this->DrawMailIcons(row, it->second.type, it->second.isRead, 0);
               this->DrawExpireTime(row, it->second.sentAt, it->second.expiresAt, 0);
               if (this->expired == 1) {
                 this->expired = 0;
-                g_rodexMailStore->m_mails2.erase(it);
+                g_rodexMailStore->m_returnedMails.erase(it);
               } else {
                 this->checks[row]->Show(WINDOW_VISIBLE);
                 this->senderButtons[row]->Enable(1);
@@ -454,14 +454,14 @@ void UIRodexInboxWnd::Paint() {
         default:
           this->senderButtons[row]->Enable(0);
           this->subjectButtons[row]->Enable(0);
-          if (index < this->mails0.size()) {
-            RodexMailMap::iterator it = g_rodexMailStore->m_mails0.find(this->mails0[index].second);
-            if (it != g_rodexMailStore->m_mails0.end()) {
+          if (index < this->normalMails.size()) {
+            RodexMailMap::iterator it = g_rodexMailStore->m_normalMails.find(this->normalMails[index].second);
+            if (it != g_rodexMailStore->m_normalMails.end()) {
               this->DrawMailIcons(row, it->second.type, it->second.isRead, 0);
               this->DrawExpireTime(row, it->second.sentAt, it->second.expiresAt, 0);
               if (this->expired == 1) {
                 this->expired = 0;
-                g_rodexMailStore->m_mails0.erase(it);
+                g_rodexMailStore->m_normalMails.erase(it);
               } else {
                 this->SetMailRow(row, it->first, it->second.sender, it->second.title, it->second.isRead, it->second.isReturned,
                                  it->second.isKnownSender);
@@ -610,35 +610,35 @@ void UIRodexInboxWnd::ClearChecks() {
 // OFFSET: 0x00809990
 // FUNCTION: fn_10061
 void UIRodexInboxWnd::RefreshMailLists() {
-  this->mails0.clear();
-  this->mails2.clear();
-  this->mails1.clear();
+  this->normalMails.clear();
+  this->returnedMails.clear();
+  this->accountMails.clear();
 
-  for (RodexMailMap::iterator it = g_rodexMailStore->m_mails0.begin(); it != g_rodexMailStore->m_mails0.end(); ++it) {
+  for (RodexMailMap::iterator it = g_rodexMailStore->m_normalMails.begin(); it != g_rodexMailStore->m_normalMails.end(); ++it) {
     std::int64_t id = it->first;
-    this->mails0.push_back(RodexMailEntry(0, id));
+    this->normalMails.push_back(RodexMailEntry(0, id));
   }
-  std::sort(this->mails0.begin(), this->mails0.end(), RodexMailEntryLess());
+  std::sort(this->normalMails.begin(), this->normalMails.end(), RodexMailEntryLess());
 
-  for (RodexMailMap::iterator it = g_rodexMailStore->m_mails2.begin(); it != g_rodexMailStore->m_mails2.end(); ++it) {
+  for (RodexMailMap::iterator it = g_rodexMailStore->m_returnedMails.begin(); it != g_rodexMailStore->m_returnedMails.end(); ++it) {
     std::int64_t id = it->first;
-    this->mails2.push_back(RodexMailEntry(2, id));
+    this->returnedMails.push_back(RodexMailEntry(2, id));
   }
-  std::sort(this->mails2.begin(), this->mails2.end(), RodexMailEntryLess());
+  std::sort(this->returnedMails.begin(), this->returnedMails.end(), RodexMailEntryLess());
 
-  for (RodexMailMap::iterator it = g_rodexMailStore->m_mails1.begin(); it != g_rodexMailStore->m_mails1.end(); ++it) {
+  for (RodexMailMap::iterator it = g_rodexMailStore->m_accountMails.begin(); it != g_rodexMailStore->m_accountMails.end(); ++it) {
     std::int64_t id = it->first;
-    this->mails1.push_back(RodexMailEntry(1, id));
+    this->accountMails.push_back(RodexMailEntry(1, id));
   }
-  std::sort(this->mails1.begin(), this->mails1.end(), RodexMailEntryLess());
+  std::sort(this->accountMails.begin(), this->accountMails.end(), RodexMailEntryLess());
 }
 
 // OFFSET: 0x00809B60
 // FUNCTION: fn_10062
 void UIRodexInboxWnd::RemoveInboxMail(int id) {
-  for (std::vector<RodexMailEntry>::iterator it = this->mails0.begin(); it != this->mails0.end(); ++it) {
+  for (std::vector<RodexMailEntry>::iterator it = this->normalMails.begin(); it != this->normalMails.end(); ++it) {
     if (id == it->second) {
-      this->mails0.erase(it);
+      this->normalMails.erase(it);
       return;
     }
   }
@@ -650,21 +650,33 @@ void UIRodexInboxWnd::SearchBySender(const std::string keyword) {
   this->searchResults.clear();
 
   std::vector<RodexMailEntry>& results = this->searchResults;
-  std::for_each(g_rodexMailStore->m_mails0.begin(), g_rodexMailStore->m_mails0.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
-    if (mail.second.sender.find(keyword, 0) != std::string::npos) {
-      results.push_back(RodexMailEntry(0, mail.first));
-    }
-  });
-  std::for_each(g_rodexMailStore->m_mails1.begin(), g_rodexMailStore->m_mails1.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
-    if (mail.second.sender.find(keyword, 0) != std::string::npos) {
-      results.push_back(RodexMailEntry(1, mail.first));
-    }
-  });
-  std::for_each(g_rodexMailStore->m_mails2.begin(), g_rodexMailStore->m_mails2.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
-    if (mail.second.sender.find(keyword, 0) != std::string::npos) {
-      results.push_back(RodexMailEntry(2, mail.first));
-    }
-  });
+  std::for_each(
+      g_rodexMailStore->m_normalMails.begin(),
+      g_rodexMailStore->m_normalMails.end(),
+      [&results,
+       keyword](const std::pair<const std::int64_t, RodexMail> &mail) {
+        if (mail.second.sender.find(keyword, 0) != std::string::npos) {
+          results.push_back(RodexMailEntry(0, mail.first));
+        }
+      });
+  std::for_each(
+      g_rodexMailStore->m_accountMails.begin(),
+      g_rodexMailStore->m_accountMails.end(),
+      [&results,
+       keyword](const std::pair<const std::int64_t, RodexMail> &mail) {
+        if (mail.second.sender.find(keyword, 0) != std::string::npos) {
+          results.push_back(RodexMailEntry(1, mail.first));
+        }
+      });
+  std::for_each(
+      g_rodexMailStore->m_returnedMails.begin(),
+      g_rodexMailStore->m_returnedMails.end(),
+      [&results,
+       keyword](const std::pair<const std::int64_t, RodexMail> &mail) {
+        if (mail.second.sender.find(keyword, 0) != std::string::npos) {
+          results.push_back(RodexMailEntry(2, mail.first));
+        }
+      });
 
   std::sort(this->searchResults.begin(), this->searchResults.end(), RodexMailEntryLess());
 }
@@ -675,21 +687,30 @@ void UIRodexInboxWnd::SearchByTitle(const std::string keyword) {
   this->searchResults.clear();
 
   std::vector<RodexMailEntry>& results = this->searchResults;
-  std::for_each(g_rodexMailStore->m_mails0.begin(), g_rodexMailStore->m_mails0.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
-    if (mail.second.title.find(keyword, 0) != std::string::npos) {
-      results.push_back(RodexMailEntry(0, mail.first));
-    }
-  });
-  std::for_each(g_rodexMailStore->m_mails1.begin(), g_rodexMailStore->m_mails1.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
-    if (mail.second.title.find(keyword, 0) != std::string::npos) {
-      results.push_back(RodexMailEntry(1, mail.first));
-    }
-  });
-  std::for_each(g_rodexMailStore->m_mails2.begin(), g_rodexMailStore->m_mails2.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
-    if (mail.second.title.find(keyword, 0) != std::string::npos) {
-      results.push_back(RodexMailEntry(2, mail.first));
-    }
-  });
+  std::for_each(g_rodexMailStore->m_normalMails.begin(),
+                g_rodexMailStore->m_normalMails.end(),
+                [&results, keyword](
+                    const std::pair<const std::int64_t, RodexMail> &mail) {
+                  if (mail.second.title.find(keyword, 0) != std::string::npos) {
+                    results.push_back(RodexMailEntry(0, mail.first));
+                  }
+                });
+  std::for_each(g_rodexMailStore->m_accountMails.begin(),
+                g_rodexMailStore->m_accountMails.end(),
+                [&results, keyword](
+                    const std::pair<const std::int64_t, RodexMail> &mail) {
+                  if (mail.second.title.find(keyword, 0) != std::string::npos) {
+                    results.push_back(RodexMailEntry(1, mail.first));
+                  }
+                });
+  std::for_each(g_rodexMailStore->m_returnedMails.begin(),
+                g_rodexMailStore->m_returnedMails.end(),
+                [&results, keyword](
+                    const std::pair<const std::int64_t, RodexMail> &mail) {
+                  if (mail.second.title.find(keyword, 0) != std::string::npos) {
+                    results.push_back(RodexMailEntry(2, mail.first));
+                  }
+                });
 
   std::sort(this->searchResults.begin(), this->searchResults.end(), RodexMailEntryLess());
 }
@@ -710,11 +731,11 @@ void UIRodexInboxWnd::RequestMailAttachments(int type, std::int64_t mailId) {
 
   RodexMailMap* mails = nullptr;
   if (type == MAIL_INBOX_NORMAL) {
-    mails = &g_rodexMailStore->m_mails0;
+    mails = &g_rodexMailStore->m_normalMails;
   } else if (type == MAIL_INBOX_ACCOUNT) {
-    mails = &g_rodexMailStore->m_mails1;
+    mails = &g_rodexMailStore->m_accountMails;
   } else if (type == MAIL_INBOX_RETURNED) {
-    mails = &g_rodexMailStore->m_mails2;
+    mails = &g_rodexMailStore->m_returnedMails;
   }
   unsigned char flags = 0;
   if (mails != nullptr) {
@@ -859,7 +880,7 @@ void UIRodexInboxWnd::RequestAllAttachments() {
   if (this->searchActive == 1) {
     for (std::vector<RodexMailEntry>::iterator entry = this->searchResults.begin(); entry != this->searchResults.end(); ++entry) {
       if (entry->first == 0) {
-        RodexMailMap& mails = g_rodexMailStore->m_mails0;
+        RodexMailMap& mails = g_rodexMailStore->m_normalMails;
         RodexMailMap::iterator mail = mails.find(entry->second);
         if (mail != mails.end() && mail->second.isKnownSender <= 0) {
           continue;
@@ -951,11 +972,11 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       } else {
         RodexMailMap* mails;
         if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
-          mails = &g_rodexMailStore->m_mails0;
+          mails = &g_rodexMailStore->m_normalMails;
         } else if (g_rodexMailStore->inboxType == MAIL_INBOX_ACCOUNT) {
-          mails = &g_rodexMailStore->m_mails1;
+          mails = &g_rodexMailStore->m_accountMails;
         } else if (g_rodexMailStore->inboxType == MAIL_INBOX_RETURNED) {
-          mails = &g_rodexMailStore->m_mails2;
+          mails = &g_rodexMailStore->m_returnedMails;
         }
         if (mails->size() > static_cast<std::size_t>((this->page + 1) * 6)) {
           this->ClearChecks();
@@ -974,17 +995,17 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
       PACKET_CZ_REQ_REFRESH_RODEX packet;
       packet.packetType = ID_CZ_UPDATE_ALL_RODEX;
-      packet.lastMailId0 = 0;
-      if (g_rodexMailStore->m_mails0.size() > 0) {
-        packet.lastMailId0 = g_rodexMailStore->m_mails0.rbegin()->first;
+      packet.lastNormalMailId = 0;
+      if (g_rodexMailStore->m_normalMails.size() > 0) {
+        packet.lastNormalMailId = g_rodexMailStore->m_normalMails.rbegin()->first;
       }
-      packet.lastMailId2 = 0;
-      if (g_rodexMailStore->m_mails2.size() > 0) {
-        packet.lastMailId2 = g_rodexMailStore->m_mails2.rbegin()->first;
+      packet.lastReturnedMailId = 0;
+      if (g_rodexMailStore->m_returnedMails.size() > 0) {
+        packet.lastReturnedMailId = g_rodexMailStore->m_returnedMails.rbegin()->first;
       }
-      packet.lastMailId1 = 0;
-      if (g_rodexMailStore->m_mails1.size() > 0) {
-        packet.lastMailId1 = g_rodexMailStore->m_mails1.rbegin()->first;
+      packet.lastAccountMailId = 0;
+      if (g_rodexMailStore->m_accountMails.size() > 0) {
+        packet.lastAccountMailId = g_rodexMailStore->m_accountMails.rbegin()->first;
       }
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       this->SetButtonsDisabled(1);
@@ -1099,8 +1120,8 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     case ID_REPORT_RODEX:
       if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL) {
         PACKET_CZ_RODEX_RETURN returnPacket;
-        RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
-        if (mail != g_rodexMailStore->m_mails0.end()) {
+        RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(argument2);
+        if (mail != g_rodexMailStore->m_normalMails.end()) {
           returnPacket.packetType = ID_CZ_RODEX_RETURN;
           returnPacket.mailId = static_cast<std::uint32_t>(mail->first);
           GetRagConnection().Send(GetRagConnection().GetPacketSize(returnPacket.packetType), &returnPacket);
@@ -1218,8 +1239,8 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       if (g_rodexMailStore->inboxType != MAIL_INBOX_NORMAL) {
         break;
       }
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
-      if (mail == g_rodexMailStore->m_mails0.end() || (mail->second.type & MAIL_TYPE_NPC) != 0 || mail->second.sender.size() == 0) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(argument2);
+      if (mail == g_rodexMailStore->m_normalMails.end() || (mail->second.type & MAIL_TYPE_NPC) != 0 || mail->second.sender.size() == 0) {
         break;
       }
       const auto stripped = GetNavigationLinkParser()->RemoveLineBreakTag(mail->second.title);
@@ -1229,8 +1250,8 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       break;
     }
     case RODEX_BUTTON_SUBJECT: {
-      RodexMailMap::iterator mail = g_rodexMailStore->m_mails0.find(argument2);
-      if (mail != g_rodexMailStore->m_mails0.end() && mail->second.isKnownSender == 0) {
+      RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(argument2);
+      if (mail != g_rodexMailStore->m_normalMails.end() && mail->second.isKnownSender == 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_WARNING)), 0xFF, 0, 0, 0);
         if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_WARNING), 2, false, false, 0, "메시지", 280, 120, 0) == ID_NO) {
           break;

@@ -65,9 +65,9 @@ public:
   // FUNCTION: fn_47499
   RodexMailStore() {
     this->m_isValid = false;
-    this->m_mails0.clear();
-    this->m_mails1.clear();
-    this->m_mails2.clear();
+    this->m_normalMails.clear();
+    this->m_accountMails.clear();
+    this->m_returnedMails.clear();
     this->currentMailIdLow = 0;
     this->currentMailIdHigh = 0;
     this->inboxType = MAIL_INBOX_NORMAL;
@@ -96,9 +96,9 @@ public:
   /* 0014 */ int dailySendCount;
   /* 0018 */ int unreadCount;
   /* 001C */ bool isPageComplete;
-  /* 0020 */ RodexMailMap m_mails0;
-  /* 0028 */ RodexMailMap m_mails1;
-  /* 0030 */ RodexMailMap m_mails2;
+  /* 0020 */ RodexMailMap m_normalMails;
+  /* 0028 */ RodexMailMap m_accountMails;
+  /* 0030 */ RodexMailMap m_returnedMails;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
@@ -108,7 +108,7 @@ static_assert(offsetof(RodexMail, zeny) == 0x188);
 static_assert(offsetof(RodexMail, isReturned) == 0x190);
 static_assert(offsetof(RodexMail, isKnownSender) == 0x194);
 static_assert(sizeof(RodexMailStore) == 0x38);
-static_assert(offsetof(RodexMailStore, m_mails0) == 0x20);
+static_assert(offsetof(RodexMailStore, m_normalMails) == 0x20);
 #endif
 
 extern RodexMailStore* g_rodexMailStore;
