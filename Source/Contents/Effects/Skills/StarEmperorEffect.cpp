@@ -270,9 +270,7 @@ void CStarEmperorEffect::UpdateRing(CParticle* particle) {
     }
   }
 
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
 }
 
 // OFFSET: 0x0072C830
@@ -328,9 +326,7 @@ __forceinline void CStarEmperorEffect::UpdateSphereParticle(CParticle* particle)
       }
     }
 
-    particle->position.x = this->positionVector.x;
-    particle->position.y = this->positionVector.y;
-    particle->position.z = this->positionVector.z;
+    particle->position = this->positionVector;
   }
 }
 
