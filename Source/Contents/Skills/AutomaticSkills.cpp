@@ -1,6 +1,7 @@
 #include "Contents/Skills/AutomaticSkills.h"
 #include "Contents/Skills/SkillId.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 
@@ -31,11 +32,11 @@ namespace {
 int AutomaticSkills::ActiveOption(int id) const {
   switch (static_cast<std::uint16_t>(id)) {
   case GC_ROLLINGCUTTER:
-    return 2;
+    return SESSION_OPTION_ROLLINGCUTTER_ACTIVE;
   case KR_CHOP_CHOP:
-    return 23;
+    return SESSION_OPTION_CHOP_CHOP_ACTIVE;
   case AT_FURIOS_STORM:
-    return 21;
+    return SESSION_OPTION_FURIOS_STORM_ACTIVE;
   default:
     return -1;
   }
@@ -72,11 +73,11 @@ bool AutomaticSkills::Contains(int id) const {
 int AutomaticSkills::CancelOption(int id) const {
   switch (static_cast<std::uint16_t>(id)) {
   case GC_ROLLINGCUTTER:
-    return 4;
+    return SESSION_OPTION_ROLLINGCUTTER_CANCEL;
   case KR_CHOP_CHOP:
-    return 24;
+    return SESSION_OPTION_CHOP_CHOP_CANCEL;
   case AT_FURIOS_STORM:
-    return 22;
+    return SESSION_OPTION_FURIOS_STORM_CANCEL;
   default:
     return -1;
   }

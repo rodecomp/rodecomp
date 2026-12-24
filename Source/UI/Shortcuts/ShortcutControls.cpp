@@ -1,6 +1,7 @@
 #include "UI/Window/UIEnums.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
@@ -28,7 +29,7 @@ void UIShortCutWnd::OnCreate(int, int) {
   );
   this->m_bank->SetId(ID_CHANGE_SKILLBAR);
   this->m_bank->Move(3, 4);
-  this->m_bank->SetChecked(static_cast<int>(g_session.m_options.Get(10)));
+  this->m_bank->SetChecked(static_cast<int>(g_session.m_options.Get(SESSION_OPTION_SHORTCUT_BANK)));
   this->m_bank->SetTooltip(LookupMessage(MSI_CHANGE_SKILLBER));
   this->AddChild(this->m_bank);
 

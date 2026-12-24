@@ -4,6 +4,7 @@
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "UI/Dialogs/UIMessageBox.h"
 #include "UI/Dialogs/UIMessageBoxAutoreturn.h"
 #include "UI/Login/UINewSelectCharWnd.h"
@@ -308,7 +309,7 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
         pump = g_modeMgr.currentMode;
       }
 
-      if (static_cast<int>(g_session.m_options.Get(20)) > 0) {
+      if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
         manager->activeWindowId = 0;
         manager->modalResponse = 0;
 
@@ -422,7 +423,7 @@ int UIWindowMgr::Confirm(
         g_modeMgr.currentMode->Update();
       }
 
-      if (static_cast<int>(g_session.m_options.Get(20)) > 0) {
+      if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
         this->activeWindowId = 0;
         this->modalResponse = 0;
 
@@ -512,7 +513,7 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
         g_modeMgr.currentMode->Update();
       }
 
-      if (static_cast<int>(g_session.m_options.Get(20)) > 0) {
+      if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
         this->activeWindowId = 0;
         this->modalResponse = 0;
 

@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Items/ItemId.h"
 #include "Contents/Tables/MessageTable.h"
@@ -56,7 +57,7 @@ void UIShortCutWnd::OnMouseHover(int x, int y) {
 
   std::string shortcut = "";
   HotkeyInfo hotkey;
-  const int bank = g_session.GetOption(10);
+  const int bank = g_session.GetOption(SESSION_OPTION_SHORTCUT_BANK);
   if (bank == 0) {
     hotkey = g_session.GetHotkeyInfo(0, index);
   } else if (bank == 1) {

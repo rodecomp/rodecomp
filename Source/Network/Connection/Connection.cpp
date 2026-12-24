@@ -1,5 +1,6 @@
 #include "Client/Application/ErrorDialog.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Connection/ConnectionRuntime.h"
 #include "Network/Packets/PacketId.h"
@@ -166,7 +167,7 @@ void CConnection::Close() {
   }
 
   this->m_status = 0;
-  g_session.m_options.Values()[5] = 0;
+  g_session.m_options.Values()[SESSION_OPTION_ACTORINIT_PENDING] = 0;
 }
 
 // OFFSET: 0x00C7C9C0

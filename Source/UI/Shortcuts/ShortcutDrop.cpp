@@ -6,6 +6,7 @@
 #include "Client/Mode/ModeDragState.h"
 #include "Client/Mode/ModeEvents.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Skills/ClientSkills.h"
 #include "UI/Shortcuts/ShortcutDropPredicates.h"
 #include "UI/Shortcuts/UIQuickSlotWnd.h"
@@ -65,7 +66,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
   UIWindow& window = *this;
   ShortcutGrid& grid = this->m_grid;
   const ModeDragState& value = *reinterpret_cast<const ModeDragState*>(argument);
-  const std::int64_t bank = g_session.m_options.Get(10);
+  const std::int64_t bank = g_session.m_options.Get(SESSION_OPTION_SHORTCUT_BANK);
 
   if (value.skill != 0) {
     const std::string copiedName = value.skillName;

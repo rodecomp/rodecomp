@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Session/Session.h"
 #include "Contents/Async/AsyncWorkMgr.h"

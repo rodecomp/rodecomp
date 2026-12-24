@@ -14,6 +14,7 @@ __declspec(noinline) RenderSystemHolder* GetRenderSystemHolder();
 #include "Client/Application/Registry.h"
 #include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Actors/MercenaryAI.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
@@ -1348,7 +1349,7 @@ int UIWindowMgr::RunEmailAddress() {
       g_modeMgr.currentMode->Update();
     }
 
-    if (static_cast<int>(g_session.m_options.Get(20)) > 0) {
+    if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
       this->activeWindowId = 0;
       this->modalResponse = 0;
 
