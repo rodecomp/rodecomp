@@ -2056,7 +2056,7 @@ void OpenTextButtonNavigation(UITextButton* button) {
     }
     g_navigationManager.StartNavigation(name, mode, group, flag == 0, x, y, id);
   } else {
-    g_navigationManager.StartNavigation(name, 2, 5, false, x, y, 1002);
+    g_navigationManager.StartNavigation(name, NAVIGATION_TARGET_NPC, 5, false, x, y, 1002);
   }
 }
 
