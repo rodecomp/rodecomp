@@ -1,6 +1,7 @@
 #include "Contents/Items/ItemDescriptionCopy.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemLink.h"
+#include "Contents/Items/ItemType.h"
 #include "Network/TextEncoding.h"
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Lists/UIChatHisBox.h"
@@ -230,7 +231,7 @@ bool UIChatHisBox::ItemFromLinkFields(const std::vector<std::int32_t>& fields, I
   item.SetItemId(fields[2]);
 
   if (fields[1] != 0) {
-    item.itemType = 4;
+    item.itemType = TYPE_ARMOR;
   }
 
   item.refiningLevel = fields[3];
