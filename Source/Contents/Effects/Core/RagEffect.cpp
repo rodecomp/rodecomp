@@ -8270,9 +8270,9 @@ void CRagEffect::FrostSplash(int, int) {
     this->lastPrim->state.slots[index].height[3] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].vecBPre.x = static_cast<float>(ClampedRandomAtZero(45) - 22);
     this->lastPrim->state.slots[index].vecBPre.z = static_cast<float>(ClampedRandomAtZero(11) - 5);
-    this->lastPrim->state.slots[index].vecBPre.x = scale * this->lastPrim->state.slots[index].vecBPre.x;
-    this->lastPrim->state.slots[index].vecBPre.z = scale * this->lastPrim->state.slots[index].vecBPre.z;
-    this->lastPrim->state.slots[index].vecBPre.y = scale * this->lastPrim->state.slots[index].vecBPre.y;
+    this->lastPrim->state.slots[index].vecBPre.x *= scale;
+    this->lastPrim->state.slots[index].vecBPre.z *= scale;
+    this->lastPrim->state.slots[index].vecBPre.y *= scale;
     {
       const float x = g_cosTable[angle] * this->lastPrim->state.slots[index].vecBPre.x - g_sinTable[angle] * this->lastPrim->state.slots[index].vecBPre.z;
       const float z = g_sinTable[angle] * this->lastPrim->state.slots[index].vecBPre.x + g_cosTable[angle] * this->lastPrim->state.slots[index].vecBPre.z;
@@ -8287,9 +8287,9 @@ void CRagEffect::FrostSplash(int, int) {
     this->lastPrim->state.slots[index].height[5] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].height[6] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].height[7] = static_cast<float>(ClampedRandomAtZero(360));
-    this->lastPrim->state.slots[index].vecBNow.x = scale * this->lastPrim->state.slots[index].vecBNow.x;
-    this->lastPrim->state.slots[index].vecBNow.z = scale * this->lastPrim->state.slots[index].vecBNow.z;
-    this->lastPrim->state.slots[index].vecBNow.y = scale * this->lastPrim->state.slots[index].vecBNow.y;
+    this->lastPrim->state.slots[index].vecBNow.x *= scale;
+    this->lastPrim->state.slots[index].vecBNow.z *= scale;
+    this->lastPrim->state.slots[index].vecBNow.y *= scale;
     {
       const float x = g_cosTable[angle] * this->lastPrim->state.slots[index].vecBNow.x - g_sinTable[angle] * this->lastPrim->state.slots[index].vecBNow.z;
       const float z = g_sinTable[angle] * this->lastPrim->state.slots[index].vecBNow.x + g_cosTable[angle] * this->lastPrim->state.slots[index].vecBNow.z;
@@ -8304,9 +8304,9 @@ void CRagEffect::FrostSplash(int, int) {
     this->lastPrim->state.slots[index].height[9] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].height[10] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].height[11] = static_cast<float>(ClampedRandomAtZero(360));
-    this->lastPrim->state.slots[index].vecTPre.x = scale * this->lastPrim->state.slots[index].vecTPre.x;
-    this->lastPrim->state.slots[index].vecTPre.z = scale * this->lastPrim->state.slots[index].vecTPre.z;
-    this->lastPrim->state.slots[index].vecTPre.y = scale * this->lastPrim->state.slots[index].vecTPre.y;
+    this->lastPrim->state.slots[index].vecTPre.x *= scale;
+    this->lastPrim->state.slots[index].vecTPre.z *= scale;
+    this->lastPrim->state.slots[index].vecTPre.y *= scale;
     {
       const float x = g_cosTable[angle] * this->lastPrim->state.slots[index].vecTPre.x - g_sinTable[angle] * this->lastPrim->state.slots[index].vecTPre.z;
       const float z = g_sinTable[angle] * this->lastPrim->state.slots[index].vecTPre.x + g_cosTable[angle] * this->lastPrim->state.slots[index].vecTPre.z;
@@ -8321,9 +8321,9 @@ void CRagEffect::FrostSplash(int, int) {
     this->lastPrim->state.slots[index].height[13] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].height[14] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].height[15] = static_cast<float>(ClampedRandomAtZero(360));
-    this->lastPrim->state.slots[index].vecTNow.x = scale * this->lastPrim->state.slots[index].vecTNow.x;
-    this->lastPrim->state.slots[index].vecTNow.z = scale * this->lastPrim->state.slots[index].vecTNow.z;
-    this->lastPrim->state.slots[index].vecTNow.y = scale * this->lastPrim->state.slots[index].vecTNow.y;
+    this->lastPrim->state.slots[index].vecTNow.x *= scale;
+    this->lastPrim->state.slots[index].vecTNow.z *= scale;
+    this->lastPrim->state.slots[index].vecTNow.y *= scale;
     {
       const float x = g_cosTable[angle] * this->lastPrim->state.slots[index].vecTNow.x - g_sinTable[angle] * this->lastPrim->state.slots[index].vecTNow.z;
       const float z = g_sinTable[angle] * this->lastPrim->state.slots[index].vecTNow.x + g_cosTable[angle] * this->lastPrim->state.slots[index].vecTNow.z;
