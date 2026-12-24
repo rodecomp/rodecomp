@@ -89,6 +89,7 @@ void LightmappedCommand::DrawAuxiliary(IDirect3DDevice7* device) {
 // FUNCTION: fn_02261
 void LightmappedPrimitive::ApplyDepthAlpha() {
   for (int index = 0; index < this->vertexCount; ++index) {
-    this->vertices[index].specular = DepthAlpha(this->vertices[index].rhw);
+    const float reciprocalDepth = this->vertices[index].rhw;
+    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
   }
 }
