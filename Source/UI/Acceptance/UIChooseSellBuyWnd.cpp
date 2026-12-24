@@ -1252,6 +1252,33 @@ int UIPartyInvitationToWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 // FUNCTION: fn_12368
 int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
+  case UM_REFRESH:
+    if (this->m_mode == PARTY_SETTING_LAYOUT_PARTY_COUNT) {
+      g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
+      break;
+    }
+
+    this->Invalidate();
+    this->m_expShare = g_session.partyExpShare;
+    this->m_itemShare = g_session.partyItemCollect;
+    this->m_itemDistribute = g_session.partyItemDistribute;
+    for (int i = 0; i < 2; ++i) {
+      this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_expShare == i, 0, 0, 0);
+      if (this->m_itemShareButtons[i]) {
+        this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_itemShare == i, 0, 0, 0);
+      }
+    }
+    if (this->m_itemDistributeButton) {
+      this->m_itemDistributeButton->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+    }
+    break;
+  case UM_SETINFO:
+    this->m_placement = reinterpret_cast<PartySettingWndInfo*>(a);
+    if (!this->m_placement->IsValid()) {
+      this->m_placement->Reset();
+    }
+    this->Move(this->m_placement->x, this->m_placement->y);
+    break;
   case UM_COMMAND:
     switch (a) {
     case ID_OK: {
@@ -1261,14 +1288,17 @@ int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (g_session.PartyCount() == 0) {
         if (this->m_mode == PARTY_SETTING_LAYOUT_CREATE) {
-          std::string name = "";
+          std::string name("");
           name = this->m_nameEdit->Text();
           if (name.find("#") != std::string::npos) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_SPECIALLETTERS_ON_PARTYNAME)), 0xFF, 0, 0, 0);
-          } else if (name.find(s_partyItemLinkOpen) != std::string::npos || name.find(s_partyItemLinkClose) != std::string::npos) {
+            break;
+          }
+          if (name.find(s_partyItemLinkOpen) != std::string::npos || name.find(s_partyItemLinkClose) != std::string::npos) {
             g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_TAG_TO_NAME)), 0xFF, 0, 0, 0);
-            return 0;
-          } else if (std::strlen(name.c_str()) != 0) {
+            break;
+          }
+          if (std::strlen(name.c_str()) != 0) {
             mode->SendMsg(MM_WHISPER_FILTER, reinterpret_cast<std::intptr_t>(name.c_str()), 0, 0, 0);
             g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
             g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_HEIGHT_220);
@@ -1279,74 +1309,49 @@ int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         } else {
           mode->SendMsg(MM_CONFORM_MAKEGROUP, 0, this->m_itemShare, this->m_itemDistribute, 0);
         }
-      } else if (g_session.partyLeader != 0) {
-        if (this->m_expShare != g_session.partyExpShare || this->m_itemShare != g_session.partyItemCollect ||
-            this->m_itemDistribute != g_session.partyItemDistribute) {
-          mode->SendMsg(MM_GROUPINFO_CHANGE_V2, this->m_expShare, this->m_itemShare, this->m_itemDistribute, 0);
-        }
+        break;
       }
-      return 0;
+
+      if (g_session.partyLeader != 0 && (this->m_expShare != g_session.partyExpShare || this->m_itemShare != g_session.partyItemCollect ||
+                                         this->m_itemDistribute != g_session.partyItemDistribute)) {
+        mode->SendMsg(MM_GROUPINFO_CHANGE_V2, this->m_expShare, this->m_itemShare, this->m_itemDistribute, 0);
+      }
+      break;
     }
     case ID_CANCEL:
     case ID_CLOSE:
       g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
       g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_HEIGHT_220);
-      return 0;
+      break;
     case ID_RADIOBTN:
-      if (g_session.PartyCount() == 0 || g_session.partyLeader != 0) {
-        if (sender == this->m_expShareButtons[0] || sender == this->m_expShareButtons[1]) {
-          for (int i = 0; i < 2; ++i) {
-            if (sender == this->m_expShareButtons[i]) {
-              this->m_expShare = i;
-              this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-            } else {
-              this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-            }
-          }
-        }
-        if (sender == this->m_itemShareButtons[0] || sender == this->m_itemShareButtons[1]) {
-          for (int i = 0; i < 2; ++i) {
-            if (sender == this->m_itemShareButtons[i]) {
-              this->m_itemShare = i;
-              this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
-            } else {
-              this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
-            }
-          }
-        }
-      } else {
+      if (g_session.PartyCount() != 0 && g_session.partyLeader == 0) {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-        const char* message = LookupMessage(MSI_ONLY_PARTYMASTER);
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF64, 10, 0, 0);
+        const char* notice = LookupMessage(MSI_ONLY_PARTYMASTER);
+        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice), 0xFFFF64, 10, 0, 0);
+        break;
       }
-      return 0;
-    default:
-      return 0;
-    }
-  case UM_SETINFO:
-    this->m_placement = reinterpret_cast<PartySettingWndInfo*>(a);
-    if (!this->m_placement->IsValid()) {
-      this->m_placement->Reset();
-    }
-    this->Move(this->m_placement->x, this->m_placement->y);
-    break;
-  case UM_REFRESH:
-    if (this->m_mode == PARTY_SETTING_LAYOUT_PARTY_COUNT) {
-      g_windowMgr.CloseWindow(WID_PARTYSETTINGWND_PARTYCOUNT);
-    } else {
-      this->Invalidate();
-      this->m_expShare = g_session.partyExpShare;
-      this->m_itemShare = g_session.partyItemCollect;
-      this->m_itemDistribute = g_session.partyItemDistribute;
-      for (int i = 0; i < 2; ++i) {
-        this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_expShare == i, 0, 0, 0);
-        if (this->m_itemShareButtons[i]) {
-          this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_itemShare == i, 0, 0, 0);
+
+      if (sender == this->m_expShareButtons[0] || sender == this->m_expShareButtons[1]) {
+        for (int i = 0; i < 2; ++i) {
+          if (sender == this->m_expShareButtons[i]) {
+            this->m_expShare = i;
+            this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+          } else {
+            this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+          }
         }
       }
-      if (this->m_itemDistributeButton) {
-        this->m_itemDistributeButton->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+      if (sender == this->m_itemShareButtons[0] || sender == this->m_itemShareButtons[1]) {
+        for (int i = 0; i < 2; ++i) {
+          if (sender == this->m_itemShareButtons[i]) {
+            this->m_itemShare = i;
+            this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
+          } else {
+            this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, 0, 0, 0, 0);
+          }
+        }
       }
+      break;
     }
     break;
   default:
