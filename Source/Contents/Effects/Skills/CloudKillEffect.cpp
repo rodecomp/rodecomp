@@ -134,7 +134,7 @@ void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   }
 
   const vector3d& origin = *reinterpret_cast<const vector3d*>(&particle->originX);
-  vector3d pos = {origin.x + this->position[0], origin.y + this->position[1], origin.z + this->position[2]};
+  vector3d pos = {origin.x + this->positionVector.x, origin.y + this->positionVector.y, origin.z + this->positionVector.z};
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   auto& frameDelay = particle->frameDelay;
   const float speed = particle->acceleration + frameDelay;
@@ -169,7 +169,7 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
   }
 
   const vector3d origin = {particle->originX, particle->originY, particle->originZ};
-  const vector3d center = {this->position[0], this->position[1], this->position[2]};
+  const vector3d center = {this->positionVector.x, this->positionVector.y, this->positionVector.z};
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   const float speed = particle->acceleration + particle->frameDelay;
   const float* values = particle->rotation.values;
@@ -215,7 +215,7 @@ __forceinline void CCloudKillEffect::UpdateParticleForProcess(CSpriteParticle* p
                              values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
   velocity += particle->velocity;
   particle->velocity = velocity;
-  particle->position = vector3d{velocity.x + this->position[0], velocity.y + this->position[1], velocity.z + this->position[2]};
+  particle->position = vector3d{velocity.x + this->positionVector.x, velocity.y + this->positionVector.y, velocity.z + this->positionVector.z};
   angle = particle->spin + angle;
   const int age = particle->elapsedFrames;
   const float alpha = static_cast<float>(particle->alpha);
@@ -245,7 +245,7 @@ void CCloudKillEffect::UpdateParticle(CSpriteParticle* particle) {
                              values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
   velocity += particle->velocity;
   particle->velocity = velocity;
-  particle->position = vector3d{velocity.x + this->position[0], velocity.y + this->position[1], velocity.z + this->position[2]};
+  particle->position = vector3d{velocity.x + this->positionVector.x, velocity.y + this->positionVector.y, velocity.z + this->positionVector.z};
   angle = particle->spin + angle;
   const int age = particle->elapsedFrames;
   float fade = particle->animationParameter;

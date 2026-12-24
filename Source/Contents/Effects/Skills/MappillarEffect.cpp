@@ -141,9 +141,9 @@ void CMappillarEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = particle->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->UpdateParticleTransform(particle);
     ++particle->elapsedFrames;
   }
@@ -176,10 +176,10 @@ __forceinline void CMappillarEffect::UpdateParticleTransform(CParticle* particle
     }
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeYRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
     matrix scale;
-    std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+    scale.Identity();
     scale.SetScale(1.0f, particle->animationParameter / 100.0f * 1.1f, 1.0f);
     const matrix first = rotation;
     rotation.Compose(first, scale);

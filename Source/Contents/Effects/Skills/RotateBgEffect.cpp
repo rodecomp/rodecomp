@@ -144,16 +144,16 @@ __forceinline void CRotateBgEffect::UpdateRing(CParticle* particle) {
       const short rotationAngle = static_cast<short>((index * 45 + this->angle) % 360);
 
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeZRotation(static_cast<float>(rotationAngle) / 180.0f * 3.141592f);
       rotation.AppendXRotation(1.570796f);
 
       matrix scale;
-      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+      scale.Identity();
       scale.SetScale(this->radius * 0.5f, this->radius * 0.5f, 1.0f);
 
       matrix translation;
-      std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
+      translation.Identity();
       translation.MakeTranslate(0.0f, height, 0.0f);
 
       matrix scaled;

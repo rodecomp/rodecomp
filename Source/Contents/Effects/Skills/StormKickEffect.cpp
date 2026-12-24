@@ -323,7 +323,7 @@ __forceinline void CStormKickEffect::AdvanceStorm(CParticle* particle) {
     rotation = static_cast<float>(turned % 360);
 
     matrix transform;
-    std::memcpy(transform.values, g_identityMatrix, sizeof(transform.values));
+    transform.Identity();
     transform.MakeYRotation(rotation / 180.0f * 3.141592f);
     particle->transform = transform;
   }
@@ -499,9 +499,9 @@ void CStormKickEffect::OnProcess() {
   for (auto it = this->storms.begin(); it != this->storms.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->AdvanceStorm(particle);
     ++particle->elapsedFrames;
   }
@@ -509,9 +509,9 @@ void CStormKickEffect::OnProcess() {
   for (auto it = this->clouds.begin(); it != this->clouds.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     AdvanceCloudBody(this, particle);
     ++particle->elapsedFrames;
   }
