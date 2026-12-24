@@ -65,6 +65,7 @@
 #include "Utility/Text/TextTokens.h"
 #include "Client/Mode/CMode.h"
 #include "Client/Application/Registry.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
@@ -820,7 +821,7 @@ void CLoginMode::ReceiveAvailableSecondPassword(const SecondPasswordResultPacket
   case SECOND_PASSWORD_TOGGLE_SUCCESS:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWDRD_AVAILABLE_SUCCESS), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    g_windowMgr.newSelectCharWnd->DisableButtonById(0x1A2);
+    g_windowMgr.newSelectCharWnd->DisableButtonById(SELECTCHAR_BUTTON_CHECK_SECOND_PASSWORD);
     break;
   case SECOND_PASSWORD_TOGGLE_FAILED:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
@@ -1081,7 +1082,7 @@ void CLoginMode::ReceiveNotAvailableSecondPassword(const SecondPasswordResultPac
   case SECOND_PASSWORD_TOGGLE_SUCCESS:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWDRD_NOT_AVAILABLE_SUCCESS), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    g_windowMgr.newSelectCharWnd->EnableButtonById(0x1A2);
+    g_windowMgr.newSelectCharWnd->EnableButtonById(SELECTCHAR_BUTTON_CHECK_SECOND_PASSWORD);
     g_session.m_passwordWndMode = PASSWORDWND_MODE_PASSED;
     break;
   case SECOND_PASSWORD_TOGGLE_FAILED:
@@ -1728,7 +1729,7 @@ void CLoginMode::ConnectAccountServer() {
     switch (g_serviceType) {
     case ServiceThai:
       SecureZeroMemory(&endpoint, sizeof(endpoint));
-      if (g_session.GetOption(0x12) == 1) {
+      if (g_session.GetOption(SESSION_OPTION_COMMANDLINE_1ROC1) == 1) {
         StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("thro-zone01c.gnjoy.in.th:50001", 0xDB27CB557D038759ULL));
       } else {
         StringFormat(endpoint.overrideAddress, sizeof(endpoint.overrideAddress), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("thro-zone-t1.gnjoy.in.th:50001", 0x3FA3AFA7035DE3FFULL));
@@ -1736,7 +1737,7 @@ void CLoginMode::ConnectAccountServer() {
       break;
     case ServiceAmerica:
       SecureZeroMemory(&endpoint, sizeof(endpoint));
-      if (g_session.GetOption(0x12) == 1) {
+      if (g_session.GetOption(SESSION_OPTION_COMMANDLINE_1ROC1) == 1) {
         StringFormat(endpoint.address, sizeof(endpoint.address), static_cast<std::size_t>(-1), OBFUSCATE_TEXT("128.241.92.211", 0x87E3D1C50D572DEFULL));
         endpoint.port = 6800;
       } else {
@@ -2303,7 +2304,7 @@ void CLoginMode::Zc_Accept_Enter3(const AcceptEnterPositionPacket* packet) {
   g_session.m_startTimeTicks = std::chrono::system_clock::now().time_since_epoch().count();
   g_session.m_loginTimeTicks = std::chrono::system_clock::now().time_since_epoch().count();
   g_session.SetServerTime(packet->startTime);
-  g_session.SetOption(11, 1);
+  g_session.SetOption(SESSION_OPTION_WHISPER_BLOCK_SYNC, 1);
   const int x = (packet->posDir[0] << 2) | (packet->posDir[1] >> 6);
   const int y = ((packet->posDir[1] & 0x3F) << 4) | (packet->posDir[2] >> 4);
   const int dir = packet->posDir[2] & 0xF;
@@ -2316,7 +2317,7 @@ void CLoginMode::Zc_Accept_Enter3(const AcceptEnterPositionPacket* packet) {
   UIWaitWnd* waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
   waitWnd->SetMessage(LookupMessage(MSI_PLEASE_BE_PATIENT), 17, 1);
   GetRagConnection().SetBlock(0);
-  g_session.SetOption(17, 0);
+  g_session.SetOption(SESSION_OPTION_ZONE_ENTER_PENDING, 0);
   if (g_pingLogEnabled) {
     FILE* file = fopen("PingLog.txt", "at");
     if (file) {
@@ -4028,7 +4029,7 @@ void CLoginMode::OnChangeState(int value) {
       packet.authCode = g_session.m_authCode;
       packet.sex = static_cast<unsigned char>(g_session.GetCurrentSex());
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-      g_session.SetOption(17, 1);
+      g_session.SetOption(SESSION_OPTION_ZONE_ENTER_PENDING, 1);
       GetRagConnection().SetBlock(1);
       UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
       tempWaitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
