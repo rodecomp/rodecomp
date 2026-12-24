@@ -125,12 +125,13 @@ bool UITransBalloonText::GetTransBoxInfo(void* output) {
 // OFFSET: 0x0085AFB0
 // FUNCTION: fn_10790
 void UITransBalloonText::OnCreate(int, int) {
+  constexpr std::uint32_t defaultBackgroundColor = 0x66000000u;
   this->m_rectangle.x = this->geometry.x;
   this->m_rectangle.y = this->geometry.y;
   this->m_rectangle.width = this->geometry.width;
   this->m_rectangle.height = this->geometry.height;
   this->m_rectangle.borderStyle = 0;
-  this->m_rectangle.color = 1711276032u;
+  this->m_rectangle.color = defaultBackgroundColor;
   this->m_rectangle.flags = 0;
   this->m_fontMode = TEXT_FONT_STYLE_DEFAULT;
 }
