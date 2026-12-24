@@ -15,6 +15,7 @@
 #include "UI/Buttons/UIButton.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "Contents/Actors/ActorEnums.h"
 
 #include <cstdlib>
 #include <cstring>
@@ -224,7 +225,7 @@ void CIcon::Load(const std::string& name) {
   const std::string actionName = stem + ".act";
   this->SetSpriteName(spriteName.c_str());
   this->SetActionName(actionName.c_str());
-  this->SetAction(0, 10, 0);
+  this->SetAction(0, 10, MT_LOOP);
 }
 
 // OFFSET: 0x00822120
