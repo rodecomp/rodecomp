@@ -2455,10 +2455,9 @@ UIListBoxID::UIListBoxID()
   this->bottomMargin = 0;
   this->transparent = 0;
   this->lineHeight = 16;
-  int* background = this->backgroundColor;
-  background[0] = 255;
-  background[1] = 255;
-  background[2] = 255;
+  for (int i = 0; i < 3; ++i) {
+    this->backgroundColor[i] = 255;
+  }
   this->selectionColor = g_skinInfo.PaletteColor({3, 2}, g_skinInfo.Selected());
 }
 
