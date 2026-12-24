@@ -779,9 +779,9 @@ UIRenewQuestWnd::UIRenewQuestWnd()
     : UIFrameWnd(0), m_tabs(nullptr), m_scrollBar(nullptr), m_optionCheckBox(nullptr), m_closeButton(nullptr), m_tab(0), m_scroll(0),
       m_selected(0), m_scrollable(false), m_pressed(0) {
   std::memset(&this->m_rows, 0, sizeof(this->m_rows));
-  this->m_questIds[0].clear();
-  this->m_questIds[1].clear();
-  this->m_questIds[2].clear();
+  for (int i = 0; i < 3; ++i) {
+    this->m_questIds[i].clear();
+  }
 }
 
 // OFFSET: 0x007FC120
