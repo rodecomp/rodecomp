@@ -25,7 +25,7 @@ CUIBasicButton::CUIBasicButton()
 // FUNCTION: fn_14403
 void CUIBasicButton::Create(int width, int height) {
   this->defaultWidth = width;
-  this->SetAlign(6, 6);
+  this->SetAlign(TA_CENTER, TA_CENTER);
   this->Resize(width, height);
   this->OnCreate(width, height);
   this->OnInit();
