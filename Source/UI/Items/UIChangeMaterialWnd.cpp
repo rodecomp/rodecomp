@@ -88,7 +88,7 @@ inline const MaterialListEntry* UIChangeMaterialWnd_List::GetEntry(unsigned int 
 // OFFSET: 0x005E03B0
 // FUNCTION: fn_03861
 UIChangeMaterialWnd::UIChangeMaterialWnd()
-    : UIFrameWnd(0), itemList(nullptr), searchEdit(nullptr), m_sortBox(nullptr), m_button(nullptr), m_resultItem(), m_materials(), m_resultAmount(0),
+    : UIFrameWnd(0), itemList(nullptr), searchEdit(nullptr), m_sortBox(nullptr), m_button(nullptr), m_resultItem(), m_materials(), m_successRate(0),
       m_resultText() {
   this->m_resultX = 168;
   this->m_resultY = 131;
@@ -353,13 +353,13 @@ void UIChangeMaterialWnd::SelectEntry(const MaterialListEntry* entry) {
     for (const ChangeMaterialProduct& result : entry->results) {
       total += result.rate;
     }
-    this->m_resultAmount = total > 1000 ? total : 1000;
+    this->m_successRate = total > 1000 ? total : 1000;
     this->m_resultText = static_cast<const std::string&>(FormatOwnedString(
       LookupMessage(MSI_CHANGE_MATERIAL_MESSAGE), ItemDisplayName(entry->results.begin()->itemId).c_str(), entry->results.begin()->count,
       entry->results.rbegin()->count
     ));
   } else {
-    this->m_resultAmount = entry->results.begin()->rate;
+    this->m_successRate = entry->results.begin()->rate;
     this->m_resultText = "";
   }
 
@@ -597,7 +597,7 @@ void UIChangeMaterialWnd::Paint() {
   this->DrawItemAndQuantity(this->m_resultX, this->m_resultY, this->m_resultItem, 1, 0);
 
   {
-    const std::string amount = FormatOwnedString(LookupMessage(MSI_CHANGE_MATERIAL_SUCCESS_RATE), this->m_resultAmount / 10);
+    const std::string amount = FormatOwnedString(LookupMessage(MSI_CHANGE_MATERIAL_SUCCESS_RATE), this->m_successRate / 10);
     this->DrawOutlinedText(79 + (200 - this->TextWidth(amount.c_str(), 0, 29, 23, 1, 0)) / 2, 100, amount.c_str(), 0, 0x5082DC, 0x643C00, 29, 23, 1, 0);
   }
 

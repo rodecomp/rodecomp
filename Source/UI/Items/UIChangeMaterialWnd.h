@@ -93,7 +93,7 @@ public:
   /* 00D0 */ ITEM_INFO m_resultItem;
   /* 01C8 */ MaterialSlotPos m_materialPos[6];
   /* 01F8 */ std::vector<ITEM_INFO> m_materials;
-  /* 0204 */ int m_resultAmount;
+  /* 0204 */ int m_successRate;
   /* 0208 */ std::string m_resultText;
 };
 
@@ -143,7 +143,7 @@ static_assert(offsetof(UIChangeMaterialWnd, m_resultX) == 0xC4);
 static_assert(offsetof(UIChangeMaterialWnd, m_resultItem) == 0xD0);
 static_assert(offsetof(UIChangeMaterialWnd, m_materialPos) == 0x1C8);
 static_assert(offsetof(UIChangeMaterialWnd, m_materials) == 0x1F8);
-static_assert(offsetof(UIChangeMaterialWnd, m_resultAmount) == 0x204);
+static_assert(offsetof(UIChangeMaterialWnd, m_successRate) == 0x204);
 static_assert(offsetof(UIChangeMaterialWnd, m_resultText) == 0x208);
 static_assert(sizeof(UIChangeMaterialWnd_List) == 0xF8);
 static_assert(offsetof(UIChangeMaterialWnd_List, m_pageSize) == 0xBC);
