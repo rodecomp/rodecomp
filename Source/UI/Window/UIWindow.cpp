@@ -553,7 +553,7 @@ void UIWindow::OnMouseCheck(int, int) {
 // OFFSET: 0x00A81D60
 // FUNCTION: fn_16988
 void UIWindow::ResetCursor(int, int) {
-  g_modeMgr.currentMode->SetCursorAction(0);
+  g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
 }
 
 // OFFSET: 0x005C7240
@@ -1505,7 +1505,7 @@ void UIWindow::DrawEmboldenedText(int x, int y, const char* text, std::uint32_t 
 // FUNCTION: fn_16944
 void UIWindow::FlushPrimitives() {
   for (auto it = this->m_overlayPrimitives.begin(); it != this->m_overlayPrimitives.end(); ++it) {
-    static_cast<CRendererDX9*>(g_renderer)->Submit(*it, 513);
+    static_cast<CRendererDX9*>(g_renderer)->Submit(*it, RSF_ALPHA | RSF_NO_DEPTH);
   }
 
   this->m_overlayPrimitives.clear();
