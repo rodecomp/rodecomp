@@ -305,10 +305,7 @@ bool CRedLineEffect::IsAlive() {
 void CRedLineEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->lines.begin(); it != this->lines.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& position = particle->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    particle->position = this->positionVector;
 
     UpdateSegmentInlined(this, particle);
 
