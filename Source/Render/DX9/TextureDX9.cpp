@@ -64,8 +64,9 @@ namespace {
 CTextureDX9::CTextureDX9(DeviceOwnerDX9& owner)
     : m_owner(&owner), m_renderTargetUsage(false), m_dynamic(false), m_allowDynamic(false), m_renderTarget(false), m_texture(nullptr), m_surface(nullptr),
       m_description{} {
-  this->m_textureWidth = this->m_width = 1;
-  this->m_textureHeight = this->m_height = 1;
+  constexpr std::uint32_t defaultTextureExtent = 1;
+  this->m_textureWidth = this->m_width = defaultTextureExtent;
+  this->m_textureHeight = this->m_height = defaultTextureExtent;
   this->m_format = TextureFormat::A1R5G5B5;
 }
 
