@@ -164,9 +164,7 @@ void CMagicFloorEffect::Open() {
 // FUNCTION: fn_45961
 __forceinline void CMagicFloorEffect::ResetFloor(CParticle* particle) {
   particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
   particle->scale = this->scaleParameter;
   particle->angle = static_cast<float>(this->baseAngle);
   particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
@@ -322,9 +320,7 @@ void CMagicFloorEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    particlePosition = this->positionVector;
 
     this->UpdateCloud(particle);
 
