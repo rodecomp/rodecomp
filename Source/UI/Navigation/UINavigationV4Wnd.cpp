@@ -63,6 +63,7 @@
 #include "UI/Text/UITextViewer.h"
 #include "UI/Buttons/UIStaticBitmap.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "UI/Navigation/UIPrivateAirplaneWnd.h"
 #include "UI/Text/UIStaticText.h"
@@ -1081,7 +1082,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           }
         }
       }
-      g_navigationManager.ShowRouteResult(result, 1);
+      g_navigationManager.ShowRouteResult(result, NAVIGATION_RESULT_DISPLAY_CHAT);
       this->RefreshLayout();
       if (UIWindow* window = g_windowMgr.LookupWindow(WID_NAVIGATIONRUIDEWND)) {
         window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -1256,7 +1257,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       break;
     case ID_CLOSE:
       if (g_navigationManager.viewMode == NAVIGATION_VIEW_ROUTE) {
-        if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_GOEXIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
           g_navigationManager.ClearSavedTarget();
@@ -1761,7 +1762,7 @@ void UINavigationV4Wnd::InsertNavigationLink(std::string name, int x, int y) {
   link += yText;
   link += g_windowNaviLinkCloseTag;
 
-  if (g_windowMgr.GetHoverWindow() && g_windowMgr.GetHoverWindow()->geometry.id != 516) {
+  if (g_windowMgr.GetHoverWindow() && g_windowMgr.GetHoverWindow()->geometry.id != NAVI_SEARCH_EDIT) {
     UIWindow* const hover = g_windowMgr.GetHoverWindow();
     UINewChatWnd* const chat = ChatWindow();
     if (chat->m_chatEdit == hover && !g_windowMgr.inputSuggestionsEnabled) {
