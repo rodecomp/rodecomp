@@ -294,10 +294,9 @@ UISecondCostumeWnd::UISecondCostumeWnd()
   this->m_typeCombo = nullptr;
   this->m_list = nullptr;
   this->m_tab = 0;
-  this->m_selected[0] = 0;
-  this->m_selected[1] = 0;
-  this->m_selected[2] = 0;
-  this->m_selected[3] = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->m_selected[i] = 0;
+  }
   this->m_previewStartTime = timeGetTime();
   this->m_direction = 0;
 }
