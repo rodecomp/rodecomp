@@ -188,15 +188,33 @@ CRes* CSession::LoadAccessorySprite(int sex, std::string accessoryName) {
   return ResourceMgr::Instance().Load(name.c_str());
 }
 
+// OFFSET: 0x00E1DCA0
+// FUNCTION: fn_23875
+int CSession::IsHomunculusSkill(unsigned id) const {
+  return id >= HOMUN_BEGIN && id < HOMUN_LAST;
+}
+
+// OFFSET: 0x00E1DD20
+// FUNCTION: fn_23878
+int CSession::IsMercenarySkill(unsigned id) const {
+  if (id >= MERCENARY_BEGIN && id < MERCENARY_LAST) {
+    return 1;
+  }
+  if (id >= ELEMENTAL_BEGIN && id <= EM_EL_DEADLY_POISON) {
+    return 1;
+  }
+  return 0;
+}
+
 // OFFSET: 0x00E088A0
 // FUNCTION: fn_23767
 CSkillInfo CSession::LookupSkill(std::uint32_t id) {
   CSkillInfo skill(0);
-  if (id - 8000u <= 60) {
+  if (g_session.IsHomunculusSkill(id)) {
     skill = g_session.LookupHomunSkill(id);
-  } else if (id - 8200u <= 41 || id - 8400u <= 57) {
+  } else if (g_session.IsMercenarySkill(id)) {
     skill = g_session.LookupMercSkill(id);
-  } else if (id - 10000u <= 19) {
+  } else if (id >= GD_APPROVAL && id < GD_LAST) {
     skill = g_session.LookupAdditionalSkill(id);
   } else {
     skill = g_session.m_skillBundle.Lookup(id);
@@ -890,23 +908,18 @@ CSkillInfo CSession::HomunSkillAt(int index) const {
   return CSkillInfo(-1);
 }
 
-// INLINED
-static inline bool IsSkillInRange(std::uint32_t id, std::uint32_t first, std::uint32_t last) {
-  return id >= first && id < last;
-}
-
 // OFFSET: 0x00E12A70
 // FUNCTION: fn_52233
 CSkillInfo* CSession::FindOwnedSkill(std::uint32_t id) {
-  if (IsSkillInRange(id, HOMUN_BEGIN, HOMUN_LAST)) {
+  if (g_session.IsHomunculusSkill(id)) {
     return g_session.FindHomunSkill(id);
   }
 
-  if (IsSkillInRange(id, MERCENARY_BEGIN, MERCENARY_LAST) || IsSkillInRange(id, ELEMENTAL_BEGIN, EM_EL_DEADLY_POISON + 1)) {
+  if (g_session.IsMercenarySkill(id)) {
     return g_session.FindMercSkill(id);
   }
 
-  if (IsSkillInRange(id, GD_APPROVAL, GD_LAST)) {
+  if (id >= GD_APPROVAL && id < GD_LAST) {
     return g_session.FindAdditionalSkill(id);
   }
 
@@ -977,11 +990,11 @@ void CSession::ClearAdditionalShortcutSkills() {
 // OFFSET: 0x00E089A0
 // FUNCTION: fn_23768
 int CSession::SkillLevel(int id) const {
-  if (id - 8000u <= 60u) {
+  if (g_session.IsHomunculusSkill(id)) {
     return g_session.HomunSkillLevel(id);
   }
 
-  if (id - 8200u <= 41u || id - 8400u <= 57u) {
+  if (g_session.IsMercenarySkill(id)) {
     return g_session.MercSkillLevel(id);
   }
 

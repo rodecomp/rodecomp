@@ -69,18 +69,6 @@
 #include <windows.h>
 #include <timeapi.h>
 
-// OFFSET: 0x00E1DCA0
-// FUNCTION: fn_23875
-int CSession::IsHomunculusSkill(unsigned id) const {
-  return id - 8000u <= 60;
-}
-
-// OFFSET: 0x00E1DD20
-// FUNCTION: fn_23878
-int CSession::IsMercenarySkill(unsigned id) const {
-  return id - 8200u <= 41 || id - 8400u <= 57;
-}
-
 // OFFSET: 0x00E1DCC0
 // FUNCTION: fn_48671
 bool CSession::IsHyperNoviceJob(int job) const {
@@ -90,13 +78,13 @@ bool CSession::IsHyperNoviceJob(int job) const {
 // OFFSET: 0x00E1DCE0
 // FUNCTION: fn_23876
 int CSession::IsHirelingJob(unsigned id) const {
-  return id - 6018u <= 34;
+  return id >= JT_MER_ARCHER02 && id <= JT_MER_ELEANOR;
 }
 
 // OFFSET: 0x00E1DD00
 // FUNCTION: fn_23877
 int CSession::IsCompanionJob(unsigned id) const {
-  return id - 6001u <= 51;
+  return id >= JT_MER_LIF && id <= JT_MER_ELEANOR;
 }
 
 #pragma pack(push, 1)
