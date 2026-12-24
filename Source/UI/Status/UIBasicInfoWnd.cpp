@@ -1,5 +1,6 @@
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "Contents/Skin/SkinMgr.h"
+#include "UI/Acceptance/AcceptanceEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Status/UIBasicInfoWnd.h"
@@ -283,12 +284,12 @@ int UIBasicInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       if (!equip) {
         equip = dynamic_cast<UIEquipWnd*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_EQUIPWND)));
         if (equip) {
-          equip->m_tabs->SelectTab(0);
+          equip->m_tabs->SelectTab(EQUIPMENT_PAGE_NORMAL);
         }
-      } else if (equip->m_page == 0) {
+      } else if (equip->m_page == EQUIPMENT_PAGE_NORMAL) {
         g_windowMgr.CloseWindow(WID_EQUIPWND);
       } else {
-        equip->m_tabs->SelectTab(0);
+        equip->m_tabs->SelectTab(EQUIPMENT_PAGE_NORMAL);
       }
       break;
     }
@@ -347,12 +348,12 @@ int UIBasicInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       if (!equip) {
         equip = dynamic_cast<UIEquipWnd*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_EQUIPWND)));
         if (equip) {
-          equip->m_tabs->SelectTab(1);
+          equip->m_tabs->SelectTab(EQUIPMENT_PAGE_COSTUME);
         }
-      } else if (equip->m_page == 1) {
+      } else if (equip->m_page == EQUIPMENT_PAGE_COSTUME) {
         g_windowMgr.CloseWindow(WID_EQUIPWND);
       } else {
-        equip->m_tabs->SelectTab(1);
+        equip->m_tabs->SelectTab(EQUIPMENT_PAGE_COSTUME);
       }
       break;
     }
