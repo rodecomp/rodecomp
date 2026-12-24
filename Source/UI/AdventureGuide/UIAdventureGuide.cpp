@@ -244,8 +244,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->tabs->Move(1, 63);
   this->tabs->SetOnSelect([this](AdventureGuide::CUITab* tab) { this->OnSelectTab(tab); });
   {
-    CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x79DF094DD9616575ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_press.bmp", 0x11CB35636377DD07ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_over.bmp", 0x4755C1355575FD37ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x9BE3EF737387AD79ULL).Text());
+    this->tabs->SetImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x79DF094DD9616575ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_press.bmp", 0x11CB35636377DD07ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_over.bmp", 0x4755C1355575FD37ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\tab_btn_normal.bmp", 0x9BE3EF737387AD79ULL).Text());
   }
 
   {
@@ -262,12 +261,10 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->tabs->scrollBar->Move(0, 0);
   this->tabs->scrollBar->step = 20;
   {
-    CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xB96B77B7255F8569ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x875FCDF1E7A1795FULL).Text());
+    this->tabs->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0xB96B77B7255F8569ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0x875FCDF1E7A1795FULL).Text());
   }
   {
-    CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
-    tabs->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x072D2D872D259D5BULL).Text());
+    this->tabs->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0x072D2D872D259D5BULL).Text());
   }
   {
     CUIListBox<AdventureGuide::CUITab>* tabs = this->tabs;
@@ -1139,11 +1136,10 @@ void CUICharacterInfo::OnCreate(int width, int height) {
 // FUNCTION: fn_14003
 void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->image = new CUIStaticImage();
-  auto& image = this->image;
-  image->SetSize(75, 100);
-  image->Move(45, 14);
-  image->SetImage(std::string(""));
-  this->AddChild(image);
+  this->image->SetSize(75, 100);
+  this->image->Move(45, 14);
+  this->image->SetImage(std::string(""));
+  this->AddChild(this->image);
 
   this->nameText = new CUIStaticText();
   this->nameText->SetSize(280, 12);
@@ -1518,9 +1514,8 @@ CUIListBox<CUISubTab>* CUITab::CreateSubTabList() {
   this->subTabs->Move(0, 40);
   this->subTabs->SetOnSelect([this](CUISubTab* subTab) { this->OnSelectSubTab(subTab); });
 
-  CUIListBox<CUISubTab>* list = this->subTabs;
   {
-    list->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_normal.bmp", 0x6BC977B3B5993503ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_press.bmp", 0xB5F3F779237315F3ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_over.bmp", 0x67DD5BAB1919D9D1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_normal.bmp", 0xB5D7B5AF4FEDFF57ULL)));
+    this->subTabs->SetImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_normal.bmp", 0x6BC977B3B5993503ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_press.bmp", 0xB5F3F779237315F3ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_over.bmp", 0x67DD5BAB1919D9D1ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\tab_btn_sub_normal.bmp", 0xB5D7B5AF4FEDFF57ULL)));
   }
 
   {
