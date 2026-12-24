@@ -1,6 +1,11 @@
 #include "UI/Layout/SnapObject.h"
 #include "UI/Window/UIWindow.h"
 
+namespace {
+  constexpr int snapEdgeCount = 4;
+  static_assert(snapEdgeCount == sizeof(SnapObject::edges) / sizeof(SnapObject::edges[0]));
+}
+
 // OFFSET: 0x007E2240
 // FUNCTION: fn_09695
 SnapObject::SnapObject() : window(nullptr), visited(0) {
@@ -17,7 +22,7 @@ void SnapObject::Remove(SnapObject* object) {
     return;
   }
 
-  for (int side = 0; side < 4; ++side) {
+  for (int side = 0; side < snapEdgeCount; ++side) {
     for (auto node = this->edges[side].begin(); node != this->edges[side].end(); ++node) {
       if (*node == object) {
         this->edges[side].erase(node);
@@ -40,7 +45,7 @@ bool SnapObject::Contains(SnapObject* target) {
 
   this->visited = 1;
 
-  for (int side = 0; side < 4; ++side) {
+  for (int side = 0; side < snapEdgeCount; ++side) {
     for (auto node = this->edges[side].begin(); node != this->edges[side].end(); ++node) {
       if ((*node)->Contains(target)) {
         return true;
@@ -60,7 +65,7 @@ bool SnapObject::Connected(SnapObject* target) {
 
   this->visited = 1;
 
-  for (int side = 0; side < 4; ++side) {
+  for (int side = 0; side < snapEdgeCount; ++side) {
     if (!this->edges[side].empty()) {
       for (auto node = this->edges[side].begin(); node != this->edges[side].end(); ++node) {
         if ((*node)->Contains(target)) {
