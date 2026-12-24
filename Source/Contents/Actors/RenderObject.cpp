@@ -327,7 +327,7 @@ float CRenderObject::GetMotionActionSpeed(unsigned animation) const {
 
 // OFFSET: 0x00CBFAE0
 // FUNCTION: fn_21118
-void CRenderObject::SetAction(unsigned animation, int, int repeat) {
+void CRenderObject::SetAction(int animation, int, int repeat) {
   const auto setSpeed = [this](float speed) {
     if (g_replayAnimationScaling != 0) {
       const float scaled = speed * Replay::Instance().AnimationScale();
@@ -507,9 +507,9 @@ void CGameActor::SetPkModeOrPetPerformance(int value) {
 
 // OFFSET: 0x00CBF970
 // FUNCTION: fn_21117
-void CGameActor::SetAction(unsigned animation, int motion, int repeat) {
+void CGameActor::SetAction(int animation, int motion, int repeat) {
   if (this->objectType == NPC_PET_TYPE) {
-    if (!this->render.action || static_cast<int>(this->render.action->animations.size()) <= static_cast<int>(animation)) {
+    if (!this->render.action || static_cast<int>(this->render.action->animations.size()) <= animation) {
       return;
     }
   }
@@ -3567,7 +3567,7 @@ bool CGrannyCorpse3d::UpdateAnimation() {
 
 // OFFSET: 0x00CC7D50
 // FUNCTION: fn_21188
-void C3dGrannyGameActor::SetAction(unsigned animation, int, int repeat) {
+void C3dGrannyGameActor::SetAction(int animation, int, int repeat) {
   this->render.state = ST_STAND;
   switch (animation) {
     case SPRITE_ACTION_DAMAGE:

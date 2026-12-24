@@ -208,7 +208,7 @@ public:
 
   int Get8Dir(float angle) override;
   void SetRenderInfo(const float* bounds, float x, float y) override;
-  void SetAction(unsigned animation, int motion, int repeat) override;
+  void SetAction(int animation, int motion, int repeat) override;
 
   std::uint32_t GetStateFlags() override;
   virtual bool ProcessState();

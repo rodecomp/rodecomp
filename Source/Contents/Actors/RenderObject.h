@@ -39,7 +39,7 @@ public:
   virtual void SetRenderInfo(const float* bounds, float x, float y);
 
   virtual void SetTlvert(float x, float y);
-  virtual void SetAction(unsigned animation, int motion, int repeat);
+  virtual void SetAction(int animation, int motion, int repeat);
   virtual void ProcessMotion();
   virtual bool PrepareSprite(
     int layer, int index, float distanceScale, const SpriteFrameCell& cell, float x, float y, const float* position, float scale,

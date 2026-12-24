@@ -293,7 +293,7 @@ public:
     CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
   ) override;
   void Render(int argument) override;
-  void SetAction(unsigned animation, int motion, int repeat) override;
+  void SetAction(int animation, int motion, int repeat) override;
   void ProcessMotion() override;
   bool ProcessState() override;
   void SetState(int first, bool second) override;

@@ -1836,7 +1836,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->render.state = MSGEFFECT_STATE_RED_EMOTION;
         this->render.color = 0xFFFF0000;
       } else {
-        this->SetAction(static_cast<unsigned>(d), 4, MT_ONETIME);
+        this->SetAction(static_cast<int>(d), 4, MT_ONETIME);
       }
 
       switch (this->m_type) {
