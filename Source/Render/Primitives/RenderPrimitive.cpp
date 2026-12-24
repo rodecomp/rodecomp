@@ -149,7 +149,8 @@ void RenderCommand::Draw(IDirect3DDevice7* device) {
 // FUNCTION: fn_02260
 void RenderCommand::ApplyDepthAlpha() {
   for (int index = 0; index < this->vertexCount; ++index) {
-    this->vertices[index].specular = DepthAlpha(this->vertices[index].rhw);
+    const float reciprocalDepth = this->vertices[index].rhw;
+    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
   }
 }
 
