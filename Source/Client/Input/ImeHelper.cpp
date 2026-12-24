@@ -4,6 +4,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -74,19 +75,19 @@ void ImeHelper::Notify() {
 void HandleImeError(const int* error) {
   switch (*error) {
   case SGP_CODE_ALREADY_RUNNING:
-    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_ALREADY_RUNNING), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_ALREADY_RUNNING), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case SGP_CODE_DETECTED_MACRO:
-    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_MACRO), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_MACRO), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case SGP_CODE_DETECTED_SPEEDHACK:
-    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_SPEEDHACK), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_SPEEDHACK), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case SGP_CODE_DETECTED_APIHOOK:
-    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_APIHOOK), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_APIHOOK), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case SGP_CODE_DETECTED_MSGHOOK:
-    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_MSGHOOK), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_DETECTED_MSGHOOK), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   }
 
@@ -121,7 +122,7 @@ bool ImeHelper::Start() {
     const int result = start(hWnd, buffer, HandleImeError, "5,01,2600,1832");
     if (result != 1) {
       if (result == SGP_CODE_ALREADY_RUNNING) {
-        g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_ALREADY_RUNNING), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_SGP_CODE_ALREADY_RUNNING), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         this->Notify();
       }
 
