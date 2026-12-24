@@ -1405,7 +1405,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_SET_TARGET_AID:
-    this->hitTargetAid = static_cast<std::uint32_t>(b);
+    this->hitTargetAid = static_cast<int>(b);
     break;
   case AM_MAKE_NUMBER: {
     if ((g_session.GetSiegeMode() != 0 || g_session.GetBattleFieldMode() != 0) && g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
@@ -2350,7 +2350,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       title->SetSize(140, 34);
       g_windowMgr.AddRenderedFront(this->actorWindows[2]);
     }
-    this->actorWindows[2]->SendMsg(nullptr, UM_SETINFO, b, static_cast<std::int16_t>(this->render.fontSequenceState), 0, 0);
+    this->actorWindows[2]->SendMsg(nullptr, UM_SETINFO, b, this->render.font, 0, 0);
     this->actorWindows[2]->SendMsg(nullptr, UM_SETNAID, this->render.accountId, 0, 0, 0);
     const int top = this->render.screenY - ScaleByScreenHeight(110);
     this->actorWindows[2]->Move(this->render.screenX - 70, top);
@@ -2366,7 +2366,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       title->SetSize(140, 34);
       g_windowMgr.AddRenderedFront(this->actorWindows[1]);
     }
-    this->actorWindows[1]->SendMsg(nullptr, UM_SETINFO, b, static_cast<std::int16_t>(this->render.fontSequenceState), 0, 0);
+    this->actorWindows[1]->SendMsg(nullptr, UM_SETINFO, b, this->render.font, 0, 0);
     const int top = this->render.screenY - ScaleByScreenHeight(110);
     this->actorWindows[1]->Move(this->render.screenX - 70, top);
     break;
@@ -2426,7 +2426,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         if (this->render.accountId == g_session.m_aid) {
           static_cast<UITransBalloonText*>(this->actorWindows[0])->m_fontMode = static_cast<std::int8_t>(g_session.chatFont);
         } else {
-          static_cast<UITransBalloonText*>(this->actorWindows[0])->m_fontMode = static_cast<std::uint16_t>(this->render.fontSequenceState);
+          static_cast<UITransBalloonText*>(this->actorWindows[0])->m_fontMode = this->render.font;
         }
         static_cast<UITransBalloonText*>(this->actorWindows[0])->SetText(message, 35);
         if (c != 0) {
@@ -2517,7 +2517,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL99_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
+    if (g_session.m_maxBaseLevel == this->auraLevel) {
       break;
     }
     if (IsInvisible(this->stateFlags) || IsHiding(this->stateFlags) || IsCloaking(this->stateFlags)) {
@@ -2535,7 +2535,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (this->GetEffectiveJob(-1) == JT_G_TREASURE_BOX) {
       break;
     }
-    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = g_session.m_maxBaseLevel;
     int first = EF_LEVEL99;
     int second = EF_LEVEL99_ORB1;
     if (g_session.m_default99LvAura > 0) {
@@ -2584,13 +2584,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL150_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
+    if (g_session.m_maxBaseLevel == this->auraLevel) {
       break;
     }
     if (IsInvisible(this->stateFlags) || IsHiding(this->stateFlags) || IsCloaking(this->stateFlags)) {
       break;
     }
-    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = g_session.m_maxBaseLevel;
     int first = EF_LEVEL160;
     int second = EF_LEVEL160_SUB;
     if (g_session.IsMercenaryJob(this->GetEffectiveJob(-1))) {
@@ -2636,13 +2636,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL185_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
+    if (g_session.m_maxBaseLevel == this->auraLevel) {
       break;
     }
     if (IsInvisible(this->stateFlags) || IsHiding(this->stateFlags) || IsCloaking(this->stateFlags)) {
       break;
     }
-    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = g_session.m_maxBaseLevel;
     int first = EF_LEVEL185;
     int second = EF_LEVEL185_SUB;
     if (g_session.m_default185LvAura > 0) {
@@ -2666,13 +2666,13 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_MAKE_LEVEL4TH_EFFECT: {
     this->hasLevelAura = 1;
     const unsigned char showFirst = g_serviceOptions.Get(TT_FULL_AURA_ON_OFF);
-    if (g_session.m_maxBaseLevel == static_cast<signed char>(this->auraLevel)) {
+    if (g_session.m_maxBaseLevel == this->auraLevel) {
       break;
     }
     if (IsInvisible(this->stateFlags) == true || IsHiding(this->stateFlags) == true || IsCloaking(this->stateFlags) == true) {
       break;
     }
-    this->auraLevel = static_cast<unsigned char>(g_session.m_maxBaseLevel);
+    this->auraLevel = g_session.m_maxBaseLevel;
     const int first = g_session.m_maxLevelEffect4th;
     const int second = g_session.m_maxLevelEffect4thSub;
     if (showFirst != 0) {
@@ -4578,7 +4578,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       title->SetSize(140, 34);
       g_windowMgr.AddRenderedFront(this->actorWindows[4]);
     }
-    this->actorWindows[4]->SendMsg(nullptr, UM_SETINFO, b, static_cast<std::int16_t>(this->render.fontSequenceState), 0, 0);
+    this->actorWindows[4]->SendMsg(nullptr, UM_SETINFO, b, this->render.font, 0, 0);
     this->actorWindows[4]->SendMsg(nullptr, UM_SETNAID, this->render.accountId, 0, 0, 0);
     const int top = this->render.screenY - ScaleByScreenHeight(110);
     this->actorWindows[4]->Move(this->render.screenX - 70, top);

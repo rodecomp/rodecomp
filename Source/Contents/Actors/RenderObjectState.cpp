@@ -93,7 +93,9 @@ void CRenderObject::Reset() {
   this->render.tintPhase = 0;
   this->render.hoverAngle = 0;
   this->render.hoverHeight = 0;
-  this->render.fontSequenceState = 0;
+  this->render.font = 0;
+  this->render.sequenceMode = ACTOR_SEQUENCE_NONE;
+  this->render.sequenceSpriteIndex = 0;
   this->render.sequenceReset = 0;
   this->render.accountId = 0;
   this->render.specialMotionLocked = 0;

@@ -471,7 +471,7 @@ int AiHomunGetV(lua_State* state) {
       lua_pushnumber(state, -1.0);
       return 1;
     } else {
-      lua_pushnumber(state, static_cast<int>(actor->hitTargetAid));
+      lua_pushnumber(state, actor->hitTargetAid);
       return 1;
     }
 
@@ -659,7 +659,7 @@ int AiMercenaryGetV(lua_State* state) {
       lua_pushnumber(state, -1.0);
       return 1;
     } else {
-      lua_pushnumber(state, static_cast<int>(actor->hitTargetAid));
+      lua_pushnumber(state, actor->hitTargetAid);
       return 1;
     }
 

@@ -37,9 +37,9 @@ struct RenderObjectState {
   /* 0034 */ int animation;
   /* 0038 */ int previousAnimation;
   /* 003C */ int curMotion;
-  /* 0040 */ std::uint32_t lastSoundAnimation;
-  /* 0044 */ std::uint32_t lastSoundMotion;
-  /* 0048 */ std::uint32_t bodyPalette;
+  /* 0040 */ int lastSoundAnimation;
+  /* 0044 */ int lastSoundMotion;
+  /* 0048 */ int bodyPalette;
   /* 004C */ float angle;
   /* 0050 */ float scale;
   /* 0054 */ float shadowScale;
@@ -132,14 +132,9 @@ struct RenderObjectState {
   /* 00F8 */ short hoverAngle;
   /* 00FA */ unsigned char hoverHeight;
   /* 00FB */ unsigned char battleTeam;
-  union {
-    /* 00FC */ std::uint32_t fontSequenceState;
-    struct {
-      /* 00FC */ std::uint16_t font;
-      /* 00FE */ unsigned char sequenceMode;
-      /* 00FF */ unsigned char sequenceSpriteIndex;
-    };
-  };
+  /* 00FC */ short font;
+  /* 00FE */ unsigned char sequenceMode;
+  /* 00FF */ unsigned char sequenceSpriteIndex;
   /* 0100 */ unsigned char sequenceReset;
   /* 0101 */ unsigned char padding_0101[3];
   /* 0104 */ CSprRes* sprite;

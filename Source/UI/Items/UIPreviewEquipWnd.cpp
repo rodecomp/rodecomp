@@ -231,7 +231,7 @@ void UIPreviewEquipWnd::SyncFromPlayer() {
   this->m_render->headJob = player->appearanceJob;
   this->m_render->appearance[0] = player->sex;
   this->m_render->appearance[1] = player->head;
-  this->m_render->appearance[2] = static_cast<int>(player->render.bodyPalette);
+  this->m_render->appearance[2] = player->render.bodyPalette;
   this->m_render->appearance[3] = player->headPalette;
   this->m_render->lowerHeadgear = player->accessory;
   this->m_render->upperHeadgear = player->accessory2;

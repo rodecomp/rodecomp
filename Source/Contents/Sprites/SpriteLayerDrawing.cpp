@@ -468,7 +468,7 @@ std::pair<int, int> SpriteLayerRenderer::GetItemOffset(int layer) {
 const std::uint32_t* SpriteLayerRenderer::GetPalette(int layer, CSprRes* sprite, CActRes*) {
   switch (layer) {
     case SPRITE_LAYER_BODY:
-      if (static_cast<int>(this->pc->render.bodyPalette) > 0) {
+      if (this->pc->render.bodyPalette > 0) {
         return static_cast<CPaletteRes*>(ResourceMgr::Instance().Load(this->pc->objectName))->palette;
       }
       break;

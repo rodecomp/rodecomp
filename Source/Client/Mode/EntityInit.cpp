@@ -137,8 +137,8 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       subY = static_cast<int>(static_cast<float>(position - cellY) * 16.0f);
     }
 
-    auto& destCellX = actor->destinationCellX;
-    const int destinationX = destCellX;
+    auto& destinationCellX = actor->destinationCellX;
+    const int destinationX = destinationCellX;
     const int destinationY = actor->destCellY;
     entry->moveData[0] = static_cast<std::uint8_t>(cellX >> 2);
     entry->moveData[1] = static_cast<std::uint8_t>((cellX << 6) | ((cellY >> 4) & 0x3F));
@@ -166,7 +166,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->xSize = static_cast<std::uint8_t>(actor->xSize);
     entry->ySize = static_cast<std::uint8_t>(actor->ySize);
     entry->level = actor->characterLevel;
-    entry->font = static_cast<std::uint16_t>(actor->render.fontSequenceState);
+    entry->font = actor->render.font;
     entry->bodyPalette = static_cast<std::uint16_t>(actor->render.bodyPalette);
     if (actor->objectType == PC_TYPE) {
       CPc* pc = static_cast<CPc*>(actor);
@@ -190,8 +190,8 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->isBoss = actor->isBoss;
 
     const int direction = (static_cast<int>(actor->render.angle) + 180) / 45 % 8;
-    auto& destCellX = actor->destinationCellX;
-    const int cellX = destCellX;
+    auto& destinationCellX = actor->destinationCellX;
+    const int cellX = destinationCellX;
     const int cellY = actor->destCellY;
     entry->posDir[0] = static_cast<std::uint8_t>(cellX >> 2);
     entry->posDir[1] = static_cast<std::uint8_t>((cellX << 6) | ((cellY >> 4) & 0x3F));
@@ -224,7 +224,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->xSize = static_cast<std::uint8_t>(actor->xSize);
     entry->ySize = static_cast<std::uint8_t>(actor->ySize);
     entry->level = actor->characterLevel;
-    entry->font = static_cast<std::uint16_t>(actor->render.fontSequenceState);
+    entry->font = actor->render.font;
     entry->bodyPalette = static_cast<std::uint16_t>(actor->render.bodyPalette);
     {
       CGuildMgr* guildMgr = g_guildMgr;
@@ -273,7 +273,7 @@ namespace {
     entry.xSize = static_cast<unsigned char>(actor->xSize);
     entry.ySize = static_cast<unsigned char>(actor->ySize);
     entry.level = actor->characterLevel;
-    entry.font = static_cast<short>(actor->render.fontSequenceState);
+    entry.font = actor->render.font;
     entry.bodyPalette = static_cast<short>(actor->render.bodyPalette);
     guildMgr = g_guildMgr;
     entry.guildVersion = static_cast<short>(guildMgr->GetEmblemVersion(actor->GetGdid()));

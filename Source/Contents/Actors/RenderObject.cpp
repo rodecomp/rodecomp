@@ -193,9 +193,9 @@ bool CRenderObject::OnProcess() {
 // OFFSET: 0x00CB0AD0
 // FUNCTION: fn_21096
 void CRenderObject::PlayFrameSounds() {
-  int lastMotion = static_cast<int>(this->render.lastSoundMotion);
-  if (lastMotion != this->render.curMotion || this->render.lastSoundAnimation != static_cast<std::uint32_t>(this->render.animation)) {
-    if (this->render.lastSoundAnimation != static_cast<std::uint32_t>(this->render.animation)) {
+  int lastMotion = this->render.lastSoundMotion;
+  if (lastMotion != this->render.curMotion || this->render.lastSoundAnimation != this->render.animation) {
+    if (this->render.lastSoundAnimation != this->render.animation) {
       this->render.lastSoundMotion = 0;
       lastMotion = 0;
     }
@@ -218,10 +218,10 @@ void CRenderObject::PlayFrameSounds() {
       }
     } else if (this->render.curMotion < lastMotion) {
       const int count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
-      lastMotion = static_cast<int>(this->render.lastSoundMotion);
+      lastMotion = this->render.lastSoundMotion;
       if (lastMotion >= count) {
         lastMotion = count - 1;
-        this->render.lastSoundMotion = static_cast<std::uint32_t>(lastMotion);
+        this->render.lastSoundMotion = lastMotion;
       }
       for (int motion = lastMotion + 1; motion < count; ++motion) {
         const int soundIndex = action->Frame(this->render.previousAnimation, motion).sound;
@@ -255,8 +255,8 @@ void CRenderObject::PlayFrameSounds() {
       }
     }
   }
-  this->render.lastSoundMotion = static_cast<std::uint32_t>(this->render.curMotion);
-  this->render.lastSoundAnimation = static_cast<std::uint32_t>(this->render.animation);
+  this->render.lastSoundMotion = this->render.curMotion;
+  this->render.lastSoundAnimation = this->render.animation;
 }
 
 // OFFSET: 0x00CBF920
@@ -4855,7 +4855,7 @@ __forceinline void CGameActor::RefreshBodyPaletteName() {
   const int costume = this->GetMadogearType();
   const int costumeJob = this->GetBodyCostume();
   this->objectName = static_cast<const std::string&>(g_session.GetBodyPalName(
-    this->GetEffectiveJob(-1), this->sex, static_cast<int>(this->render.bodyPalette), costumeJob, costume, 0
+    this->GetEffectiveJob(-1), this->sex, this->render.bodyPalette, costumeJob, costume, 0
   ));
 }
 

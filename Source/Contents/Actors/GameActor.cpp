@@ -1085,7 +1085,7 @@ int CGameActor::MountedJob(int job, std::uint32_t flags) {
 
 // OFFSET: 0x00CADB80
 // FUNCTION: fn_46347
-bool __stdcall IsFalconAttackSkill(int skillId) {
+bool CGameActor::IsFalconAttackSkill(int skillId) {
   switch (skillId) {
   case HT_BLITZBEAT:
   case SN_FALCONASSAULT:
@@ -1099,13 +1099,13 @@ bool __stdcall IsFalconAttackSkill(int skillId) {
 
 // OFFSET: 0x00CADBC0
 // FUNCTION: fn_52438
-int __stdcall IsPetrifyAttackSkill(int skillId) {
+int CGameActor::IsPetrifyAttackSkill(int skillId) {
   return skillId == NPC_PETRIFYATTACK;
 }
 
 // OFFSET: 0x00CADD40
 // FUNCTION: fn_46348
-bool __stdcall IsWugAttackSkill(int skillId) {
+bool CGameActor::IsWugAttackSkill(int skillId) {
   switch (skillId) {
   case RA_WUGSTRIKE:
   case RA_WUGBITE:
@@ -1117,10 +1117,10 @@ bool __stdcall IsWugAttackSkill(int skillId) {
 // OFFSET: 0x00CAD420
 // FUNCTION: fn_21051
 CGameObject* CGameActor::GetEffectCounter(int effectId) {
-  if (IsFalconAttackSkill(effectId)) {
+  if (this->IsFalconAttackSkill(effectId)) {
     return this->statusEffects[0];
   }
-  if (IsWugAttackSkill(effectId)) {
+  if (this->IsWugAttackSkill(effectId)) {
     return this->statusEffects[1];
   }
   return nullptr;

@@ -132,7 +132,7 @@ public:
   /* 0240 */ float dist;
   /* 0244 */ std::uint32_t lastProcessStateTime;
   /* 0248 */ std::uint32_t chatTick;
-  /* 024C */ std::uint32_t hitTargetAid;
+  /* 024C */ int hitTargetAid;
   /* 0250 */ int isBladeStop;
   /* 0254 */ std::uint32_t routeStartTick;
   /* 0258 */ std::uint32_t lastServerTime;
@@ -153,7 +153,7 @@ public:
   /* 02A8 */ std::list<ActorDamageMessage> willBeAttackedList;
   /* 02B0 */ int willBeDead;
   /* 02B4 */ int hasLevelAura;
-  /* 02B8 */ unsigned char auraLevel;
+  /* 02B8 */ signed char auraLevel;
   /* 02B9 */ unsigned char padding_02B9[0x03];
   /* 02BC */ int bodyState;
   /* 02C0 */ std::uint32_t stateFlags;
@@ -325,6 +325,9 @@ public:
   void UpdateDamageMessages();
   void ProcessHitMessage(CGameObject* sender, const ActorHitInfo* info, int unused1, int unused2);
   void ProcessSkillMessage(CGameObject* sender, const ActorSkillInfo* info, int unused1, int unused2);
+  bool IsFalconAttackSkill(int skillId);
+  int IsPetrifyAttackSkill(int skillId);
+  bool IsWugAttackSkill(int skillId);
   CGameObject* GetEffectCounter(int effectId);
   float GetNameOffset();
   float GetNameHeight();
