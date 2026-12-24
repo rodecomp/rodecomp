@@ -33,9 +33,9 @@ void UIWindow::AddSpriteCellOverlay(
   const int cellY = cell->y;
   record.u0 = record.v0 = 0.0f;
   float left = static_cast<float>(cellX) * scale * cell->scaleX;
-  float right = static_cast<float>((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + (cellX - 1)) * scale * cell->scaleX * extentScale;
+  float right = static_cast<float>((image->doubleWidth + 1) * image->width + (cellX - 1)) * scale * cell->scaleX * extentScale;
   float top = static_cast<float>(cellY) * scale * cell->scaleY;
-  float bottom = static_cast<float>((static_cast<std::int16_t>(image->doubleHeight) + 1) * image->height - 1 + cellY) * scale * cell->scaleY * extentScale;
+  float bottom = static_cast<float>((image->doubleHeight + 1) * image->height - 1 + cellY) * scale * cell->scaleY * extentScale;
   CTexture* texture;
   if (cell->imageType == 0) {
     texture = g_renderer->atlas.Find(image, palette, record);
@@ -54,15 +54,15 @@ void UIWindow::AddSpriteCellOverlay(
     const float cosine = ClientCosine(static_cast<int>(angle));
     const float sine = ClientSine(static_cast<int>(angle));
     const float upper = static_cast<float>(cell->y) * scale + static_cast<float>(y);
-    const float lower = static_cast<float>((static_cast<std::int16_t>(image->doubleHeight) + 1) * image->height + cell->y) * scale + static_cast<float>(y) + 1.0f;
+    const float lower = static_cast<float>((image->doubleHeight + 1) * image->height + cell->y) * scale + static_cast<float>(y) + 1.0f;
     float startX;
     float endX;
     if (cell->mirrored & 1) {
-      startX = static_cast<float>((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + cell->x) * scale + static_cast<float>(x);
+      startX = static_cast<float>((image->doubleWidth + 1) * image->width + cell->x) * scale + static_cast<float>(x);
       endX = static_cast<float>(cell->x) * scale + static_cast<float>(x) + 1.0f;
     } else {
       startX = static_cast<float>(cell->x) * scale + static_cast<float>(x);
-      endX = static_cast<float>((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + cell->x) * scale + static_cast<float>(x) + 1.0f;
+      endX = static_cast<float>((image->doubleWidth + 1) * image->width + cell->x) * scale + static_cast<float>(x) + 1.0f;
     }
     const float halfWidth = (endX - startX) * 0.5f;
     const float halfHeight = (lower - upper) * 0.5f;
@@ -162,13 +162,13 @@ void UIWindow::AddRotatedSpriteCellOverlay(
   primitive->texture = texture;
 
   const int left = static_cast<int>(cell->x * static_cast<double>(cell->scaleX) + 1.0);
-  const int right = static_cast<int>(((static_cast<std::int16_t>(image->doubleWidth) + 1) * image->width + cell->x) * static_cast<double>(cell->scaleX));
+  const int right = static_cast<int>(((image->doubleWidth + 1) * image->width + cell->x) * static_cast<double>(cell->scaleX));
   const int top = static_cast<int>(cell->y * static_cast<double>(cell->scaleY));
   const int startX = !(cell->mirrored & 1) ? left : right;
   const int endX = !(cell->mirrored & 1) ? right : left;
   const float halfWidth = static_cast<float>(endX - startX) * 0.5f;
   const int bottom =
-    static_cast<int>(((static_cast<std::int16_t>(image->doubleHeight) + 1) * image->height + cell->y) * static_cast<double>(cell->scaleY) + 1.0);
+    static_cast<int>(((image->doubleHeight + 1) * image->height + cell->y) * static_cast<double>(cell->scaleY) + 1.0);
   const float halfHeight = static_cast<float>(bottom - top) * 0.5f;
 
   constexpr unsigned int quadVertexCount = 4;

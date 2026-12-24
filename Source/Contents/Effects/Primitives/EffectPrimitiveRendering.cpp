@@ -9210,7 +9210,7 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       const EffectPrimitiveRecord& record = this->state.records[seg];
       const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
       const float top = static_cast<float>(cell.y * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
-      const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
+      const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
       if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
         continue;
       }
@@ -9218,14 +9218,14 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       float left;
       float right;
       if ((cell.mirrored & 1) != 0) {
-        left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
+        left = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         right = static_cast<float>(cell.x * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
           continue;
         }
       } else {
         left = static_cast<float>(cell.x * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
-        right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
+        right = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
           continue;
         }

@@ -151,9 +151,9 @@ void CEffectPrim::RenderGroundSprite(matrix& wtm) {
     const int cellY = cell.y;
     const double factor = distanceScale;
     const float left = static_cast<float>(cellX * factor * cell.scaleX + screenX);
-    const float right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cellX) * factor * cell.scaleX + screenX + 1.0);
+    const float right = static_cast<float>(((image->doubleWidth + 1) * image->width + cellX) * factor * cell.scaleX + screenX + 1.0);
     const float top = static_cast<float>(cellY * factor * cell.scaleY + screenY) - this->state.spriteLift;
-    const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cellY) * factor * cell.scaleY + screenY + 1.0) - this->state.spriteLift;
+    const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cellY) * factor * cell.scaleY + screenY + 1.0) - this->state.spriteLift;
     if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f || left >= static_cast<float>(g_renderer->viewport.width) ||
         right <= 0.0f) {
       return;
@@ -208,19 +208,19 @@ void CEffectPrim::RenderSegmentSpriteTrail(matrix& wtm) {
           const double distance = distanceScale;
           const double scale = this->state.records[seg].scale;
           const float top = static_cast<float>(cell.y * scale * cell.scaleY * distance + screenY);
-          const float bottom = static_cast<float>(((static_cast<short>(image->doubleHeight) + 1) * image->height + cell.y) * scale * cell.scaleY * distance + screenY);
+          const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * scale * cell.scaleY * distance + screenY);
           if (!(top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f)) {
             float left;
             float right;
             if ((cell.mirrored & 1) != 0) {
-              left = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
+              left = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
               right = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
               if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
                 continue;
               }
             } else {
               left = static_cast<float>(cell.x * scale * cell.scaleX * distance + screenX);
-              right = static_cast<float>(((static_cast<short>(image->doubleWidth) + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
+              right = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * scale * cell.scaleX * distance + screenX);
               if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
                 continue;
               }
