@@ -28,6 +28,8 @@
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
 #include <cstdlib>
 #include <cstring>
@@ -506,7 +508,7 @@ void UIBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   const std::string prefix("유저인터페이스\\");
@@ -523,9 +525,9 @@ void UIBarterItemPurchaseWnd::OnCreate(int width, int height) {
     } else {
       this->buttons[index] = new UIBitmapButton();
     }
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
@@ -813,7 +815,7 @@ void UIBartermarketWnd::OnCreate(int width, int height) {
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->bottomPadding - 17);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - this->bottomPadding - 17);
   this->AddChild(this->scrollBar);
 
   this->columns = 1;

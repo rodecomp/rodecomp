@@ -14,6 +14,7 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Input/InputCharset.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIResizer.h"
@@ -68,13 +69,13 @@ void UIMerchantItemLogWnd::OnCreate(int width, int height) {
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   this->buttons[0] = new UIBitmapButton();
-  this->buttons[0]->SetBitmap("유저인터페이스\\btn_close.bmp", 0, 0);
-  this->buttons[0]->SetBitmap("유저인터페이스\\btn_close_a.bmp", 1, 0);
-  this->buttons[0]->SetBitmap("유저인터페이스\\btn_close_b.bmp", 2, 0);
+  this->buttons[0]->SetBitmap("유저인터페이스\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
+  this->buttons[0]->SetBitmap("유저인터페이스\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->buttons[0]->SetBitmap("유저인터페이스\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->buttons[0]->SetSize(this->buttons[0]->BitmapWidth(), this->buttons[0]->BitmapHeight());
   this->buttons[0]->Move(this->geometry.width - 61, this->geometry.height - 24);
   this->buttons[0]->SetId(ID_CLOSE);

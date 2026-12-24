@@ -18,6 +18,7 @@
 #include "File/ShortcutFilename.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
@@ -46,9 +47,9 @@ void UIExchangeAcceptWnd::OnCreate(int width, int height) {
 
   for (int i = 0; i < 2; ++i) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);

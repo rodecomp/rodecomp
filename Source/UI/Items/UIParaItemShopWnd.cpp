@@ -32,6 +32,7 @@
 #include "UI/Shop/ItemDrawing.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Login/UIPasswordWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText.h"
@@ -256,7 +257,7 @@ void UIParaResultWnd::OnCreate(int width, int height) {
   this->AddChild(this->resizer);
 
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->headerHeight - this->footerHeight - 17);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - this->headerHeight - this->footerHeight - 17);
   this->AddChild(this->scrollBar);
 
   {
@@ -264,9 +265,9 @@ void UIParaResultWnd::OnCreate(int width, int height) {
     const int x = this->geometry.width - 61;
     const int y = this->geometry.height - 24;
     this->buttons[0] = new UIBitmapButton();
-    this->buttons[0]->SetBitmap((prefix + "btn_ok.bmp").c_str(), 0, 0);
-    this->buttons[0]->SetBitmap((prefix + "btn_ok_a.bmp").c_str(), 1, 0);
-    this->buttons[0]->SetBitmap((prefix + "btn_ok_b.bmp").c_str(), 2, 0);
+    this->buttons[0]->SetBitmap((prefix + "btn_ok.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[0]->SetBitmap((prefix + "btn_ok_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[0]->SetBitmap((prefix + "btn_ok_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[0]->SetSize(this->buttons[0]->BitmapWidth(), this->buttons[0]->BitmapHeight());
     this->buttons[0]->Move(x, y);
     this->buttons[0]->SetId(ID_OK);

@@ -10,6 +10,7 @@
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Navigation/UIListBoxNavi.h"
 #include "Resource/ResourceMgr.h"
@@ -173,18 +174,18 @@ void UISecondCostumeWnd::OnCreate(int width, int height) {
   this->m_typeCombo->Select(this->m_tab);
 
   auto* previous = new UIBitmapButton();
-  previous->SetBitmap("유저인터페이스\\scroll1left.bmp", 0, 0);
-  previous->SetBitmap("유저인터페이스\\scroll1left.bmp", 1, 0);
-  previous->SetBitmap("유저인터페이스\\scroll1left.bmp", 2, 0);
+  previous->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_NORMAL, 0);
+  previous->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_HOVER, 0);
+  previous->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_PRESSED, 0);
   previous->SetSize(previous->BitmapWidth(), previous->BitmapHeight());
   previous->Move(width - 202, 110);
   previous->SetId(ID_LEFT);
   this->AddChild(previous);
 
   auto* next = new UIBitmapButton();
-  next->SetBitmap("유저인터페이스\\scroll1right.bmp", 0, 0);
-  next->SetBitmap("유저인터페이스\\scroll1right.bmp", 1, 0);
-  next->SetBitmap("유저인터페이스\\scroll1right.bmp", 2, 0);
+  next->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_NORMAL, 0);
+  next->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_HOVER, 0);
+  next->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_PRESSED, 0);
   next->SetSize(next->BitmapWidth(), next->BitmapHeight());
   next->Move(width - 19, 110);
   next->SetId(ID_RIGHT);

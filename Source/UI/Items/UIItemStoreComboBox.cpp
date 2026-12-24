@@ -1,4 +1,5 @@
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Items/UIItemStoreComboBox.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIEnums.h"
@@ -29,9 +30,9 @@ void UIItemStoreComboBoxWnd::OnCreate(int, int) {
   const char* disabled = this->pink != 1 ? "combo_btn_c" : "combo_btn_pink_c";
 
   this->button = new UIBitmapButton();
-  this->button->SetBitmap((path + "combo_btn_a" + ".bmp").c_str(), 0, 0);
-  this->button->SetBitmap((path + pressed + ".bmp").c_str(), 1, 0);
-  this->button->SetBitmap((path + disabled + ".bmp").c_str(), 2, 0);
+  this->button->SetBitmap((path + "combo_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->button->SetBitmap((path + pressed + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->button->SetBitmap((path + disabled + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move(this->geometry.width - this->button->BitmapWidth(), this->geometry.height - this->button->BitmapHeight());
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
