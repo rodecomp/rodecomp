@@ -9,21 +9,22 @@
 // OFFSET: 0x005B7C30
 // FUNCTION: fn_51917
 int CCommonObject::DetectEncoding(const unsigned char* data, unsigned int size) const {
+  enum : int { noBom = 0, utf8Bom = 3, utf16LittleEndianBom = 5, utf16BigEndianBom = 7 };
   if (size >= 2) {
     if (data[0] == 0xFF && data[1] == 0xFE) {
-      return 5;
+      return utf16LittleEndianBom;
     }
 
     if (data[0] == 0xFE && data[1] == 0xFF) {
-      return 7;
+      return utf16BigEndianBom;
     }
   }
 
   if (size >= 3 && data[0] == 0xEF && data[1] == 0xBB && data[2] == 0xBF) {
-    return 3;
+    return utf8Bom;
   }
 
-  return 0;
+  return noBom;
 }
 
 // OFFSET: 0x005B7C90
