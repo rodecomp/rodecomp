@@ -16,6 +16,8 @@ namespace {
 // OFFSET: 0x0074A840
 // FUNCTION: fn_07868
 int CGifRes::DecodeLzw(int codeSize, const unsigned char* input, int inputBytes, unsigned char* output) {
+  constexpr unsigned int firstMaskPastByte = 0x100u;
+  constexpr int maximumCodeWidth = 12;
   int previousCode = -1;
   unsigned int bitMask = 1;
   int matchLength = 0;
@@ -41,7 +43,7 @@ int CGifRes::DecodeLzw(int codeSize, const unsigned char* input, int inputBytes,
       const int value = (*input & bitMask) ? 1 : 0;
       bitMask <<= 1;
 
-      if (bitMask == 0x100) {
+      if (bitMask == firstMaskPastByte) {
         bitMask = 1;
         ++input;
         --inputBytes;
@@ -74,7 +76,7 @@ int CGifRes::DecodeLzw(int codeSize, const unsigned char* input, int inputBytes,
       break;
     }
 
-    if (previousCode > -1 && codeSize < 12) {
+    if (previousCode > -1 && codeSize < maximumCodeWidth) {
       if (code > nextCode) {
         if (dictionary) {
           std::free(dictionary);
@@ -100,7 +102,7 @@ int CGifRes::DecodeLzw(int codeSize, const unsigned char* input, int inputBytes,
       dictionary[nextCode].length = dictionary[previousCode].length + 1;
       ++nextCode;
 
-      if (nextCode == (1 << (codeSize + 1)) && codeSize < 11) {
+      if (nextCode == (1 << (codeSize + 1)) && codeSize < maximumCodeWidth - 1) {
         ++codeSize;
         dictionary = static_cast<GifLzwEntry*>(std::realloc(dictionary, sizeof(GifLzwEntry) * (1 << (codeSize + 1))));
       }
