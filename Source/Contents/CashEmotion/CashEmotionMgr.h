@@ -42,16 +42,7 @@ class CashEmotionCommand {
 public:
   __declspec(noinline) CashEmotionCommand(const std::string& name, int packId, int emotionId);
 
-  // INLINED
-  void Append(int packId, int emotionId) {
-    if (packId < 0 || emotionId < 0) {
-      return;
-    }
-
-    this->entries.emplace_back(packId, emotionId);
-  }
-
-  __declspec(noinline) void Add(int packId, int emotionId);
+  void Add(int packId, int emotionId);
   CashEmotionEntry Get(int index) const;
   // INLINED
   int Count() const {

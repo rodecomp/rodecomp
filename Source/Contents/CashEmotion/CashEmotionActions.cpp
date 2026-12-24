@@ -121,7 +121,7 @@ bool CCashEmotionAction_SelectedUnPurchasedPack::Execute(int packId, int) {
 // OFFSET: 0x00592290
 // FUNCTION: fn_02849
 CashEmotionCommand::CashEmotionCommand(const std::string& name, int packId, int emotionId) : name(name) {
-  this->Append(packId, emotionId);
+  this->Add(packId, emotionId);
 }
 
 // OFFSET: 0x005923D0
