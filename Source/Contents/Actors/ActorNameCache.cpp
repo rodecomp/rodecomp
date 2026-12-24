@@ -93,12 +93,10 @@ std::size_t CActorNameCardHolder::Load(const std::vector<unsigned char>& input) 
   std::memcpy(&count, input.data(), sizeof(count));
   std::string text;
   for (int index = 0; index < count; ++index) {
-    int id;
-    std::memcpy(&id, input.data() + offset + offsetof(ActorNameCardRecord, id), sizeof(id));
+    const int id = reinterpret_cast<const ActorNameCardRecord*>(input.data() + offset)->id;
     this->cards[id].Reset();
 
-    int length;
-    std::memcpy(&length, input.data() + offset + offsetof(ActorNameCardRecord, nameLength), sizeof(length));
+    int length = reinterpret_cast<const ActorNameCardRecord*>(input.data() + offset)->nameLength;
     offset += sizeof(ActorNameCardRecord);
     if (length > 0) {
       this->cards[id].name.assign(reinterpret_cast<const char*>(&input[offset]), length);
@@ -106,21 +104,21 @@ std::size_t CActorNameCardHolder::Load(const std::vector<unsigned char>& input) 
     }
 
     std::memcpy(&length, input.data() + offset, sizeof(length));
-    offset += 4;
+    offset += sizeof(ActorNameStringRecord);
     if (length > 0) {
       this->cards[id].partyName.assign(reinterpret_cast<const char*>(&input[offset]), length);
       offset += length;
     }
 
     std::memcpy(&length, &*(input.begin() + offset), sizeof(length));
-    offset += 4;
+    offset += sizeof(ActorNameStringRecord);
     if (length > 0) {
       this->cards[id].guildName.assign(reinterpret_cast<const char*>(&input[offset]), length);
       offset += length;
     }
 
     std::memcpy(&length, input.data() + offset, sizeof(length));
-    offset += 4;
+    offset += sizeof(ActorNameStringRecord);
     if (length > 0) {
       this->cards[id].clanName.assign(reinterpret_cast<const char*>(&input[offset]), length);
       offset += length;
