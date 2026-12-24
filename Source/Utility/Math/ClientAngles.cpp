@@ -846,12 +846,12 @@ void AxisAngleToQuaternion(RotationQuaternion& result, const vector3d& axis, con
 // OFFSET: 0x00556610
 // FUNCTION: fn_51470
 float SquaredDistanceToLine(const ray3d& ray, const vector3d& point) {
-  vector3d offset{point.x - ray.origin.x, point.y - ray.origin.y, point.z - ray.origin.z};
-  const float along = DotProduct(ray.direction, offset);
-  offset.x -= ray.direction.x * along;
-  offset.y -= ray.direction.y * along;
-  offset.z -= ray.direction.z * along;
-  return DotProduct(offset, offset);
+  vector3d pointOffset{point.x - ray.origin.x, point.y - ray.origin.y, point.z - ray.origin.z};
+  const float directionProjection = DotProduct(ray.direction, pointOffset);
+  pointOffset.x -= ray.direction.x * directionProjection;
+  pointOffset.y -= ray.direction.y * directionProjection;
+  pointOffset.z -= ray.direction.z * directionProjection;
+  return DotProduct(pointOffset, pointOffset);
 }
 
 // OFFSET: 0x00556A10
