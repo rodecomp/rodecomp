@@ -935,16 +935,17 @@ std::uint32_t CSession::ReadReplayShortcuts(const std::vector<unsigned char>& da
   return offset;
 }
 
-// INLINED
-static inline bool IsSecondJobId(int job) {
+// OFFSET: 0x00E3D300
+// FUNCTION: fn_24186
+bool CSession::IsSecondJob(int job) {
   return job >= JT_RUNE_KNIGHT_2ND && job < JT_SECOND_JOB_END;
 }
 
-// OFFSET: 0x00E488C0
-// FUNCTION: fn_24221
-void CSession::UpdateBodyStyle(int job, int style, int renderJob) {
+// OFFSET: 0x00E2F710
+// FUNCTION: fn_24158
+int CSession::GetBodyStyle(int job, int style, int renderJob) {
   int bodyStyle = style;
-  if (style < 2 && !IsSecondJobId(renderJob)) {
+  if (style < 2 && !g_session.IsSecondJob(renderJob)) {
     if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
       bodyStyle = job >= JT_NOVICE_H && job <= JT_THIEF_H;
     } else {
@@ -952,7 +953,13 @@ void CSession::UpdateBodyStyle(int job, int style, int renderJob) {
       bodyStyle = bodyJob >= JT_NOVICE_H && bodyJob <= JT_THIEF_H;
     }
   }
-  this->m_bodyStyle = bodyStyle;
+  return bodyStyle;
+}
+
+// OFFSET: 0x00E488C0
+// FUNCTION: fn_24221
+void CSession::UpdateBodyStyle(int job, int style, int renderJob) {
+  this->m_bodyStyle = this->GetBodyStyle(job, style, renderJob);
 }
 
 // OFFSET: 0x00E48930

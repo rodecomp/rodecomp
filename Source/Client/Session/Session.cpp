@@ -323,7 +323,7 @@ std::string CSession::GetBodyActionResourceName(int job, int sex, int costumeJob
 int CSession::UseLevel(int id) const {
   const auto key = static_cast<std::uint32_t>(id);
 
-  if (key - 1u <= 0x1F3D) {
+  if (key >= 1 && key <= 0x1F3E) {
     return this->m_skillBundle.skillValues[key];
   }
 
@@ -731,12 +731,6 @@ unsigned char CSession::IsAllyActor(std::uint32_t aid, int job) {
   }
 
   return this->IsNpcJob(job);
-}
-
-// OFFSET: 0x00E3D300
-// FUNCTION: fn_24186
-bool CSession::IsSecondJob(int job) {
-  return job >= JT_RUNE_KNIGHT_2ND && job < JT_SECOND_JOB_END;
 }
 
 // OFFSET: 0x00E3D320
@@ -2732,22 +2726,19 @@ bool CSession::IsPartyRecommendTarget(std::uint32_t aid) {
     return false;
   }
 
-  return 50 >= actor->characterLevel && g_session.IsBabyJob(aid) != true && static_cast<unsigned>(aid - JT_NOVICE_H) > 20;
-}
-
-// OFFSET: 0x00E2F710
-// FUNCTION: fn_24158
-int CSession::GetBodyStyle(int job, int style, int renderJob) {
-  int bodyStyle = style;
-  if (style < 2 && static_cast<unsigned>(renderJob - JT_RUNE_KNIGHT_2ND) > JT_SECOND_JOB_END - JT_RUNE_KNIGHT_2ND - 1) {
-    if (job >= JT_NOVICE_H && job <= JT_CHICKEN2_H) {
-      bodyStyle = job >= JT_NOVICE_H && job <= JT_THIEF_H;
-    } else {
-      const int bodyJob = g_session.GetBodyStyleJob(job);
-      bodyStyle = bodyJob >= JT_NOVICE_H && bodyJob <= JT_THIEF_H;
-    }
+  if (50 < actor->characterLevel) {
+    return false;
   }
-  return bodyStyle;
+
+  if (g_session.IsBabyJob(aid) == true) {
+    return false;
+  }
+
+  if (aid >= JT_NOVICE_H && aid <= JT_DANCER_H) {
+    return false;
+  }
+
+  return true;
 }
 
 // INLINED
