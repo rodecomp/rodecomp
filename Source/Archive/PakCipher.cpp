@@ -150,17 +150,11 @@ namespace myGPack {
       for (std::uint8_t shift = 0; shift < s_keyRotations[round]; ++shift) {
         std::uint8_t carry = halves.bytes[0] & 0x80;
 
-        halves.bytes[0] <<= 1;
-        if (halves.bytes[1] & 0x80) {
-          halves.bytes[0] += 1;
-        }
-        halves.bytes[1] <<= 1;
-        if (halves.bytes[2] & 0x80) {
-          halves.bytes[1] += 1;
-        }
-        halves.bytes[2] <<= 1;
-        if (halves.bytes[3] & 0x80) {
-          halves.bytes[2] += 1;
+        for (int i = 0; i < 3; ++i) {
+          halves.bytes[i] <<= 1;
+          if (halves.bytes[i + 1] & 0x80) {
+            halves.bytes[i] += 1;
+          }
         }
         halves.bytes[3] <<= 1;
         if (carry) {
@@ -169,17 +163,11 @@ namespace myGPack {
 
         carry = halves.bytes[4] & 0x80;
 
-        halves.bytes[4] <<= 1;
-        if (halves.bytes[5] & 0x80) {
-          halves.bytes[4] += 1;
-        }
-        halves.bytes[5] <<= 1;
-        if (halves.bytes[6] & 0x80) {
-          halves.bytes[5] += 1;
-        }
-        halves.bytes[6] <<= 1;
-        if (halves.bytes[7] & 0x80) {
-          halves.bytes[6] += 1;
+        for (int i = 4; i < 7; ++i) {
+          halves.bytes[i] <<= 1;
+          if (halves.bytes[i + 1] & 0x80) {
+            halves.bytes[i] += 1;
+          }
         }
         halves.bytes[7] <<= 1;
         if (carry) {
