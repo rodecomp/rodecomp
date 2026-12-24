@@ -1,4 +1,5 @@
 #include "Client/Session/Session.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "Contents/Tables/MessageTable.h"
 
 #include <algorithm>
@@ -65,8 +66,8 @@ void CSession::GetMonsterSkillInfo(const char* monster, int skill, int* action, 
   if (g_session.IsAdminSubMode(ADMIN_SUBMODE_MONSTER_ACTION_VALIDATION) && (!actionNode || !loopNode)) {
     *action = 0;
     *loopType = 0;
-    g_windowMgr.Confirm("에러발생. 클라이언트 담당자 에게 에러 사실을 통보 하세요. 위치 - CPlayer :: GetMonsterSkillInfo", 0, true, false, 0, "메시지", 280, 120, 0);
-    g_windowMgr.Confirm("action 또는 loopType 이 존재하지 않음.", 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm("에러발생. 클라이언트 담당자 에게 에러 사실을 통보 하세요. 위치 - CPlayer :: GetMonsterSkillInfo", MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm("action 또는 loopType 이 존재하지 않음.", MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     return;
   } else {
     char actionText[8];
