@@ -2155,7 +2155,7 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
 
         if (close) {
           const auto closeOffset = reinterpret_cast<const char*>(close) - glyphStart;
-          const int bracketBytes = static_cast<int>(closeOffset) + 1;
+          const int bracketBytes = closeOffset + 1;
           const int bracketWidth = this->TextWidth(glyphStart, bracketBytes, 0, 12, 0, 0);
           const int characterWidth = this->TextWidth(glyphStart, length, 0, 12, 0, 0);
 
