@@ -22676,7 +22676,7 @@ struct PACKET_ZC_STATE_CHANGE3 {
 
 struct PACKET_ZC_STARPLACE {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char place;
+  /* 0002 */ signed char place;
 };
 
 struct PACKET_ZC_DEL_QUEST {
@@ -23347,7 +23347,7 @@ struct PACKET_ZC_PROGRESSBAR_UNIT {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t aid;
   /* 0006 */ std::uint32_t color;
-  /* 000A */ int time;
+  /* 000A */ std::uint32_t time;
 };
 
 struct PACKET_ZC_CHANGE_ITEM_OPTION {
@@ -23454,8 +23454,8 @@ struct PACKET_ZC_SKILL_ENTRY5 {
   /* 0004 */ std::uint32_t aid;
   /* 0008 */ std::uint32_t creatorId;
   /* 000C */ int skillId;
-  /* 0010 */ std::uint16_t x;
-  /* 0012 */ std::uint16_t y;
+  /* 0010 */ std::int16_t x;
+  /* 0012 */ std::int16_t y;
   /* 0014 */ int job;
   /* 0018 */ unsigned char visible;
   /* 0019 */ unsigned char level;
@@ -23921,7 +23921,7 @@ void CGameMode::ReceivePlayerMessage82(const unsigned char* packet) {
     return;
   }
 
-  player->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(value->time * 1000), 0, 0, 0, 0, 0);
+  player->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, value->time * 1000, 0, 0, 0, 0, 0);
   g_session.m_progressPending = true;
 }
 
@@ -24006,7 +24006,7 @@ void CGameMode::ReceiveSelectDealType(const unsigned char* data) {
 // FUNCTION: fn_48640
 void CGameMode::ReceiveStarPlace(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_STARPLACE*>(data);
-  g_windowMgr.EnsureWindow(WID_STARPLACEACCEPTWND)->SendMsg(nullptr, UM_SET_BABY_MSG, static_cast<signed char>(packet->place), 0, 0, 0);
+  g_windowMgr.EnsureWindow(WID_STARPLACEACCEPTWND)->SendMsg(nullptr, UM_SET_BABY_MSG, packet->place, 0, 0, 0);
 }
 
 // OFFSET: 0x00D49C70
@@ -25406,7 +25406,7 @@ void CGameMode::ReceiveShowDigit(const unsigned char* data) {
 void CGameMode::ReceiveActorProgress(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_PROGRESSBAR_UNIT*>(data);
   if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
-    actor->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(packet->time * 1000), 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, packet->time * 1000, 0, 0, 0, 0, 0);
   }
 }
 
@@ -25808,8 +25808,8 @@ void CGameMode::ReceiveGraffitiSkillEntry(const unsigned char* data) {
     CGraffiSkill* skill = new CGraffiSkill;
     skill->SendMsg(nullptr, AM_SETMASTERGID, packet->aid, 0, 0, 0, 0, 0);
     const int address = reinterpret_cast<int>(packet->text);
-    const int x = static_cast<std::int16_t>(packet->x);
-    const int y = static_cast<std::int16_t>(packet->y);
+    const int x = packet->x;
+    const int y = packet->y;
     skill->SendMsg(nullptr, AM_SET_SKILL, address, x, y, 0, 0, 0);
     this->scene->objects.push_back(skill);
     this->scene->skills.push_back(skill);

@@ -7,7 +7,7 @@
 struct PACKET_ZC_PROGRESS {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t color;
-  /* 0006 */ int time;
+  /* 0006 */ std::uint32_t time;
 };
 
 struct PACKET_CZ_PROGRESS {
