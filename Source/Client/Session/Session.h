@@ -586,7 +586,7 @@ public:
   /* 555C */ unsigned char padding_555C[4];
   /* 5560 */ std::uint32_t m_loginAcceptTime;
   /* 5564 */ std::uint16_t m_playerMessage82Arg;
-  /* 5566 */ bool m_playerMessage82Pending;
+  /* 5566 */ bool m_progressPending;
   /* 5567 */ unsigned char padding_5567;
   /* 5568 */ int hp;
   /* 556C */ int maxHp;
@@ -1644,7 +1644,7 @@ static_assert(offsetof(CSession, m_cashPoints) == 0x5930);
 static_assert(offsetof(CSession, m_kafraPoints) == 0x5934);
 static_assert(offsetof(CSession, m_launchFromPc) == 0x5479);
 static_assert(offsetof(CSession, m_loginAcceptTime) == 0x5560);
-static_assert(offsetof(CSession, m_playerMessage82Pending) == 0x5566);
+static_assert(offsetof(CSession, m_progressPending) == 0x5566);
 static_assert(offsetof(CSession, m_autoReplyEnabled) == 0x56B8);
 static_assert(offsetof(CSession, m_launchAccountPassword) == 0x58E1);
 static_assert(offsetof(CSession, m_launchAccountSex) == 0x58F9);

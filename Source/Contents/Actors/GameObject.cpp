@@ -2393,12 +2393,12 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       g_windowMgr.Schedule(this->actorWindows[3]);
       this->actorWindows[3] = 0;
       if (this->render.accountId == g_session.m_aid) {
-        if (g_session.m_playerMessage82Pending == true) {
+        if (g_session.m_progressPending == true) {
           ProgressPacket packet;
           packet.packetType = ID_CZ_PROGRESS;
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         }
-        g_session.m_playerMessage82Pending = false;
+        g_session.m_progressPending = false;
       }
     }
     break;

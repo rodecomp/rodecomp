@@ -24070,7 +24070,7 @@ void CGameMode::ReceivePlayerMessage82(const unsigned char* packet) {
   }
 
   player->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(value->time * 1000), 0, 0, 0, 0, 0);
-  g_session.m_playerMessage82Pending = true;
+  g_session.m_progressPending = true;
 }
 
 // OFFSET: 0x00D3D340
