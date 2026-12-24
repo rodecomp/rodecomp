@@ -132,7 +132,8 @@ void UIComboBoxDefWnd::Paint() {
     RECT rectangle = {0, 0, this->geometry.width, this->geometry.height};
     this->FillSurface(RGB(this->borderRed, this->borderGreen, this->borderBlue), &rectangle);
 
-    SetRect(&rectangle, 1, 1, this->geometry.width - 1, this->geometry.height - 1);
+    const int borderInset = 1;
+    SetRect(&rectangle, borderInset, borderInset, this->geometry.width - borderInset, this->geometry.height - borderInset);
     this->FillSurface(RGB(this->red, this->green, this->blue), &rectangle);
   } else {
     this->ClearSurface(RGB(this->red, this->green, this->blue));

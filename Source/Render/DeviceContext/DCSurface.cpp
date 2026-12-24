@@ -228,13 +228,15 @@ void CDCSurface::ReleaseDC(HDC dc) {
 // OFFSET: 0x00549320
 // FUNCTION: fn_01881
 void CDCSurface::Copy(int x, int y, int width, int height, const std::uint32_t* source, int transparent) {
-  this->m_surface->Upload(x, y, width, height, source, transparent, 0);
+  constexpr int tightlyPackedSourceWidth = 0;
+  this->m_surface->Upload(x, y, width, height, source, transparent, tightlyPackedSourceWidth);
 }
 
 // OFFSET: 0x005492F0
 // FUNCTION: fn_01880
 void CDCSurface::ScaleCopy(int x, int y, int sourceWidth, int sourceHeight, int, int, const std::uint32_t* source, int option) {
-  this->m_surface->Upload(x, y, sourceWidth, sourceHeight, source, option, 0);
+  constexpr int tightlyPackedSourceWidth = 0;
+  this->m_surface->Upload(x, y, sourceWidth, sourceHeight, source, option, tightlyPackedSourceWidth);
 }
 
 // OFFSET: 0x00549260
