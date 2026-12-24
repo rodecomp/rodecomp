@@ -49,7 +49,7 @@ LightmappedBuffer::~LightmappedBuffer() {
 // FUNCTION: fn_02246
 LightmappedPrimitive::LightmappedPrimitive() : LightmappedCommand(0) {
   this->vertices = this->quad;
-  this->vertexCount = 4;
+  this->vertexCount = static_cast<std::int32_t>(sizeof(this->quad) / sizeof(this->quad[0]));
   this->indices = nullptr;
   this->indexCount = 0;
   this->primitiveType = D3DPT_TRIANGLESTRIP;
@@ -59,7 +59,7 @@ LightmappedPrimitive::LightmappedPrimitive() : LightmappedCommand(0) {
 // FUNCTION: fn_02245
 LightmappedPrimitive::LightmappedPrimitive(const LightmappedPrimitive& other) : LightmappedCommand(0) {
   this->vertices = this->quad;
-  this->vertexCount = 4;
+  this->vertexCount = static_cast<std::int32_t>(sizeof(this->quad) / sizeof(this->quad[0]));
   this->indices = nullptr;
   this->indexCount = 0;
   this->primitiveType = D3DPT_TRIANGLESTRIP;
