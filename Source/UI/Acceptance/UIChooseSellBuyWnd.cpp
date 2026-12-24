@@ -1415,14 +1415,14 @@ void UIProhibitListWnd::Paint() {
   const int count = static_cast<int>(g_session.m_prohibitionLog.size());
   for (int index = 0; index < count; ++index) {
     const ProhibitionLogEntry& entry = g_session.m_prohibitionLog[index];
-    if (std::strcmp(entry.ownerName, g_session.m_serverName.c_str()) != 0 || entry.aid != this->m_aid) {
+    if (std::strcmp(entry.serverName, g_session.m_serverName.c_str()) != 0 || entry.aid != this->m_aid) {
       continue;
     }
 
     if (y == 0) {
       std::sprintf(text, "AID : %d        CharacterName : %s", entry.aid, entry.name);
       this->DrawTextAt(10, 25, text, 0, 0, 12, 0, 0, 0);
-      std::sprintf(text, "ServerName : %s", g_session.m_prohibitionLog[index].ownerName);
+      std::sprintf(text, "ServerName : %s", g_session.m_prohibitionLog[index].serverName);
       this->DrawTextAt(10, 41, text, 0, 0, 12, 0, 0, 0);
     }
 

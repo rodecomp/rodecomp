@@ -664,7 +664,7 @@ int CSession::CountProhibitionLog(std::uint32_t aid) {
   this->m_prohibitionTarget = accountId;
   for (int index = 0; index < count; ++index) {
     const ProhibitionLogEntry& entry = this->m_prohibitionLog[index];
-    if (std::strcmp(entry.ownerName, this->m_serverName.c_str()) == 0 && entry.accountId == accountId) {
+    if (std::strcmp(entry.serverName, this->m_serverName.c_str()) == 0 && entry.accountId == accountId) {
       ++matches;
     }
   }
@@ -774,7 +774,7 @@ int CSession::CountProhibitionLog(const char* name) const {
   const int count = static_cast<int>(this->m_prohibitionLog.size());
   for (int index = 0; index < count; ++index) {
     const ProhibitionLogEntry& entry = this->m_prohibitionLog[index];
-    if (std::strcmp(entry.ownerName, this->m_serverName.c_str()) == 0 && std::strcmp(entry.name, name) == 0) {
+    if (std::strcmp(entry.serverName, this->m_serverName.c_str()) == 0 && std::strcmp(entry.name, name) == 0) {
       ++matches;
     }
   }
@@ -1034,7 +1034,7 @@ void CSession::AddProhibitionLog(std::uint32_t aid, std::uint32_t minutes) {
 
   ProhibitionLogEntry entry;
   std::strcpy(entry.name, actorName.c_str());
-  std::strcpy(entry.ownerName, this->m_serverName.c_str());
+  std::strcpy(entry.serverName, this->m_serverName.c_str());
   entry.minutes = minutes;
   entry.aid = aid;
   entry.accountId = accountId;
@@ -1075,9 +1075,9 @@ void CSession::AddProhibitionLog(std::uint32_t aid, std::uint32_t minutes) {
   int length = static_cast<int>(std::strlen(entry.name)) + 1;
   file.Write(&length, 4);
   file.Write(entry.name, length);
-  length = static_cast<int>(std::strlen(entry.ownerName)) + 1;
+  length = static_cast<int>(std::strlen(entry.serverName)) + 1;
   file.Write(&length, 4);
-  file.Write(entry.ownerName, length);
+  file.Write(entry.serverName, length);
   file.Write(&aid, 4);
   file.Write(&accountId, 4);
   file.Write(&entry.minutes, 4);
@@ -1346,9 +1346,9 @@ void CSession::SaveProhibitionLog() {
     length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].name)) + 1;
     file.Write(&length, 4);
     file.Write(this->m_prohibitionLog[index].name, length);
-    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].ownerName)) + 1;
+    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].serverName)) + 1;
     file.Write(&length, 4);
-    file.Write(this->m_prohibitionLog[index].ownerName, length);
+    file.Write(this->m_prohibitionLog[index].serverName, length);
     file.Write(&this->m_prohibitionLog[index].aid, 4);
     file.Write(&this->m_prohibitionLog[index].accountId, 4);
     file.Write(&this->m_prohibitionLog[index].minutes, 4);
@@ -1369,8 +1369,8 @@ void CSession::SaveProhibitionLog() {
     length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].name)) + 1;
     file.Write(this->m_prohibitionLog[index].name, length);
     file.Write(" - ", 3);
-    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].ownerName)) + 1;
-    file.Write(this->m_prohibitionLog[index].ownerName, length);
+    length = static_cast<int>(std::strlen(this->m_prohibitionLog[index].serverName)) + 1;
+    file.Write(this->m_prohibitionLog[index].serverName, length);
     file.Write(" - ", 3);
     char number[256];
     std::sprintf(number, "%d", this->m_prohibitionLog[index].aid);
@@ -1417,7 +1417,7 @@ void CSession::LoadProhibitionLog() {
       file.Read(&length, 4);
       file.Read(entry.name, length);
       file.Read(&length, 4);
-      file.Read(entry.ownerName, length);
+      file.Read(entry.serverName, length);
       file.Read(&entry.aid, 4);
       file.Read(&entry.accountId, 4);
       file.Read(&entry.minutes, 4);

@@ -187,7 +187,7 @@ struct ProhibitionLogEntry {
   /* 000C */ std::uint32_t date;
   /* 0010 */ std::uint32_t time;
   /* 0014 */ char name[32];
-  /* 0034 */ char ownerName[32];
+  /* 0034 */ char serverName[32];
 };
 
 struct SessionRecord0734 {
