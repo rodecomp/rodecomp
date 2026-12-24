@@ -3981,7 +3981,6 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
   for (int i = 0; i < 4; ++i) {
     this->lastPrim->state.slots[i].life = 0;
   }
-  const float scale = static_cast<float>(kind);
   int index;
 
   for (index = 0; index < 2; ++index) {
@@ -4009,8 +4008,11 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     }
 
     if (kind >= 10 && kind < 20) {
-      std::int16_t& fadeAlpha = this->lastPrim->state.slots[index].alphaT;
-      fadeAlpha = static_cast<std::int16_t>(this->duration > 30000 ? 30000 : this->duration - 90);
+      if (this->duration > 30000) {
+        this->lastPrim->state.slots[index].alphaT = 30000;
+      } else {
+        this->lastPrim->state.slots[index].alphaT = static_cast<std::int16_t>(this->duration - 90);
+      }
     }
 
     if (kind == 10 || kind == 20) {
@@ -4024,7 +4026,7 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     }
 
     this->lastPrim->state.slots[index].height[1] = this->lastPrim->state.slots[index].height[0];
-    this->lastPrim->state.slots[index].height[4] = scale;
+    this->lastPrim->state.slots[index].height[4] = kind;
   }
 
   for (index = 2; index < 4; ++index) {
@@ -4058,13 +4060,18 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     }
 
     this->lastPrim->state.slots[index].height[1] = this->lastPrim->state.slots[index].height[0];
-    CEffectPrim* const ring = this->lastPrim;
-    float (&height)[21] = ring->state.slots[index].height;
-    height[3] = 26.6f;
     if (kind >= 10) {
-      height[3] = 18.6f;
+      this->lastPrim->state.slots[index].height[3] = 18.6f;
+    } else {
+      this->lastPrim->state.slots[index].height[3] = 26.6f;
     }
-    this->lastPrim->state.slots[index].alphaB = 15;
+
+    if (kind == 0 || kind == 10 || kind == 20) {
+      this->lastPrim->state.slots[index].alphaB = 15;
+    } else {
+      this->lastPrim->state.slots[index].alphaB = 15;
+    }
+
     if (kind >= 20) {
       this->lastPrim->state.slots[index].alphaT = 2170;
     } else {
@@ -4072,11 +4079,14 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     }
 
     if (kind >= 10 && kind < 20) {
-      std::int16_t& lateAlpha = this->lastPrim->state.slots[index].alphaT;
-      lateAlpha = static_cast<std::int16_t>(this->duration > 30000 ? 30000 : this->duration - 90);
+      if (this->duration > 30000) {
+        this->lastPrim->state.slots[index].alphaT = 30000;
+      } else {
+        this->lastPrim->state.slots[index].alphaT = static_cast<std::int16_t>(this->duration - 90);
+      }
     }
 
-    this->lastPrim->state.slots[index].height[4] = scale;
+    this->lastPrim->state.slots[index].height[4] = kind;
   }
 }
 
