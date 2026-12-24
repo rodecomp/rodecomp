@@ -163,7 +163,8 @@ void UIPlayerGage::Paint() {
         const std::int64_t firstCurrent = this->m_firstCurrent();
         const std::int64_t& firstDenominator = (std::max)(firstCurrent, firstMaximum);
         num = static_cast<double>(this->m_firstCurrent());
-        ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(firstDenominator)));
+        denInt = static_cast<int>(firstDenominator);
+        ratio = static_cast<float>(num / static_cast<double>(denInt));
         this->FillRegion(1, 1, this->geometry.width - 2, 3, this->colors[1]);
         this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          ratio < 0.25f ? this->colors[4] : this->colors[2]);
@@ -173,14 +174,16 @@ void UIPlayerGage::Paint() {
         const std::int64_t& secondDenominator = (std::max)(secondCurrent, secondMaximum);
         const std::int64_t secondValue = this->m_secondCurrent();
         this->FillRegion(1, 5, this->geometry.width - 2, 3, this->colors[1]);
-        ratio = static_cast<float>(static_cast<double>(secondValue) / static_cast<double>(static_cast<int>(secondDenominator)));
+        denInt = static_cast<int>(secondDenominator);
+        ratio = static_cast<float>(static_cast<double>(secondValue) / static_cast<double>(denInt));
         this->FillRegion(1, 5, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                          this->colors[3]);
 
         if (this->m_fourthCurrent && this->m_fourthMaximum) {
           den = (std::max)(this->m_fourthCurrent(), MaxIntAndInt64(1, this->m_fourthMaximum()));
           num = static_cast<double>(this->m_fourthCurrent());
-          ratio = static_cast<float>(num / static_cast<double>(static_cast<int>(den)));
+          denInt = static_cast<int>(den);
+          ratio = static_cast<float>(num / static_cast<double>(denInt));
           this->FillRegion(1, 9, this->geometry.width - 2, 3, this->colors[1]);
           this->FillRegion(1, 9, static_cast<int>(static_cast<float>(this->geometry.width - 2) * ratio), 3,
                            this->colors[7]);
