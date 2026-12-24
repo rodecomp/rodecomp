@@ -317,9 +317,9 @@ GrannyAnimationLibrary::GrannyAnimationLibrary() : instance(nullptr) {
 // OFFSET: 0x00755340
 // FUNCTION: fn_07981
 C3dGrannyModelRes::C3dGrannyModelRes() {
-  this->position[0] = 0.0f;
-  this->position[1] = 0.0f;
-  this->position[2] = 0.0f;
+  for (int i = 0; i < 3; ++i) {
+    this->position[i] = 0.0f;
+  }
   this->instance = nullptr;
   this->model = nullptr;
   this->job = 0;
@@ -446,9 +446,9 @@ bool C3dGrannyModelRes::Load(const char* name) {
     }
   }
 
-  this->position[0] = 0.0f;
-  this->position[1] = 0.0f;
-  this->position[2] = 0.0f;
+  for (int i = 0; i < 3; ++i) {
+    this->position[i] = 0.0f;
+  }
   this->baseHeight = 10.0f;
   this->topHeight = 10.0f;
   return result;
@@ -466,9 +466,9 @@ C3dAnimModelRes g_rsxPrototype("rsx", "model\\");
 
 // INLINED
 C3dGrannyModelRes::C3dGrannyModelRes(const char* extension, const char* prefix) {
-  this->position[0] = 0.0f;
-  this->position[1] = 0.0f;
-  this->position[2] = 0.0f;
+  for (int i = 0; i < 3; ++i) {
+    this->position[i] = 0.0f;
+  }
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 
