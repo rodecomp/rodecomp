@@ -2471,19 +2471,19 @@ void CUIStaticText::UpdateText() {
   const SIZE size =
     this->TextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
 
-  if (this->horizontalAlign == 0) {
+  if (this->horizontalAlign == TA_LEFT) {
     this->textX = 0;
-  } else if (this->horizontalAlign == 6) {
+  } else if (this->horizontalAlign == TA_CENTER) {
     this->textX = static_cast<int>(std::round(static_cast<float>(this->geometry.width - size.cx) * 0.5f));
-  } else if (this->horizontalAlign == 2) {
+  } else if (this->horizontalAlign == TA_RIGHT) {
     this->textX = this->geometry.width - size.cx;
   }
 
-  if (this->verticalAlign == 0) {
+  if (this->verticalAlign == TA_TOP) {
     this->textY = 0;
-  } else if (this->verticalAlign == 6) {
+  } else if (this->verticalAlign == TA_CENTER) {
     this->textY = static_cast<int>(std::round(static_cast<float>(this->geometry.height - size.cy) * 0.5f));
-  } else if (this->verticalAlign == 8) {
+  } else if (this->verticalAlign == TA_BOTTOM) {
     this->textY = this->geometry.height - size.cy;
   }
 
@@ -2571,19 +2571,19 @@ void CUITextButton::UpdateText() {
     size = this->TextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
   }
 
-  if (this->horizontalAlign == 0) {
+  if (this->horizontalAlign == TA_LEFT) {
     this->textX = 0;
-  } else if (this->horizontalAlign == 6) {
+  } else if (this->horizontalAlign == TA_CENTER) {
     this->textX = (this->geometry.width - size.cx) / 2;
-  } else if (this->horizontalAlign == 2) {
+  } else if (this->horizontalAlign == TA_RIGHT) {
     this->textX = this->geometry.width - size.cx;
   }
 
-  if (this->verticalAlign == 0) {
+  if (this->verticalAlign == TA_TOP) {
     this->textY = 0;
-  } else if (this->verticalAlign == 6) {
+  } else if (this->verticalAlign == TA_CENTER) {
     this->textY = (this->geometry.height - size.cy) / 2;
-  } else if (this->verticalAlign == 8) {
+  } else if (this->verticalAlign == TA_BOTTOM) {
     this->textY = this->geometry.height - size.cy;
   }
 
@@ -2647,22 +2647,22 @@ void CUITextButton::ResizeToText(int) {
     const int height = this->VerticalTextHeight(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold
     );
     this->Resize(this->geometry.width, height);
-    if (this->verticalAlign == 0) {
+    if (this->verticalAlign == TA_TOP) {
       this->textY = 0;
-    } else if (this->verticalAlign == 6) {
+    } else if (this->verticalAlign == TA_CENTER) {
       this->textY = (this->geometry.height - height) / 2;
-    } else if (this->verticalAlign == 8) {
+    } else if (this->verticalAlign == TA_BOTTOM) {
       this->textY = this->geometry.height - height;
     }
   } else {
     const int width = this->TextWidth(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0
     );
     this->Resize(width, this->geometry.height);
-    if (this->horizontalAlign == 0) {
+    if (this->horizontalAlign == TA_LEFT) {
       this->textX = 0;
-    } else if (this->horizontalAlign == 6) {
+    } else if (this->horizontalAlign == TA_CENTER) {
       this->textX = (this->geometry.width - width) / 2;
-    } else if (this->horizontalAlign == 2) {
+    } else if (this->horizontalAlign == TA_RIGHT) {
       this->textX = this->geometry.width - width;
     }
   }
@@ -2675,22 +2675,22 @@ void CUITabButton::ResizeToText(int padding) {
     const int height = this->VerticalTextHeight(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold
     );
     this->Resize(this->geometry.width, padding + height);
-    if (this->verticalAlign == 0) {
+    if (this->verticalAlign == TA_TOP) {
       this->textY = 0;
-    } else if (this->verticalAlign == 6) {
+    } else if (this->verticalAlign == TA_CENTER) {
       this->textY = (this->geometry.height - height) / 2;
-    } else if (this->verticalAlign == 8) {
+    } else if (this->verticalAlign == TA_BOTTOM) {
       this->textY = this->geometry.height - height;
     }
   } else {
     const int width = this->TextWidth(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0
     );
     this->Resize(width + 2, this->geometry.height);
-    if (this->horizontalAlign == 0) {
+    if (this->horizontalAlign == TA_LEFT) {
       this->textX = 0;
-    } else if (this->horizontalAlign == 6) {
+    } else if (this->horizontalAlign == TA_CENTER) {
       this->textX = (this->geometry.width - width) / 2;
-    } else if (this->horizontalAlign == 2) {
+    } else if (this->horizontalAlign == TA_RIGHT) {
       this->textX = this->geometry.width - width;
     }
   }
