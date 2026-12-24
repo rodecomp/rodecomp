@@ -4590,14 +4590,9 @@ void CGameMode::Zc_Mer_Init(const unsigned char* data) {
     g_session.m_mercenaryClass = static_cast<CGameActor*>(actor)->GetEffectiveJob(-1);
   }
   sprintf(g_session.m_mercenaryName, packet->name);
-  g_session.m_mercenaryStats[0] = packet->stats[0];
-  g_session.m_mercenaryStats[1] = packet->stats[1];
-  g_session.m_mercenaryStats[2] = packet->stats[2];
-  g_session.m_mercenaryStats[3] = packet->stats[3];
-  g_session.m_mercenaryStats[4] = packet->stats[4];
-  g_session.m_mercenaryStats[5] = packet->stats[5];
-  g_session.m_mercenaryStats[6] = packet->stats[6];
-  g_session.m_mercenaryStats[7] = packet->stats[7];
+  for (int i = 0; i < 8; ++i) {
+    g_session.m_mercenaryStats[i] = packet->stats[i];
+  }
   g_session.m_mercenaryLevel = packet->level;
   g_session.m_mercenaryHp = packet->hp;
   g_session.RefreshMercenaryInfo();
