@@ -12,18 +12,18 @@ void C3dNode::AccumulateBounds(float* bounds, const matrix& parent) {
   const auto* vertices = this->mesh->vertices;
   for (int index = 0; index < this->mesh->vertexCount; ++index) {
     const auto& vertex = vertices[index];
-    float x = vertex.x * combined.values[0];
-    x += vertex.y * combined.values[3];
-    x += vertex.z * combined.values[6];
-    x += combined.values[9];
-    float y = vertex.y * combined.values[4];
-    y += vertex.x * combined.values[1];
-    y += vertex.z * combined.values[7];
-    y += combined.values[10];
-    float z = vertex.x * combined.values[2];
-    z += vertex.y * combined.values[5];
-    z += vertex.z * combined.values[8];
-    z += combined.values[11];
+    float x = vertex.x * combined.v11;
+    x += vertex.y * combined.v21;
+    x += vertex.z * combined.v31;
+    x += combined.v41;
+    float y = vertex.y * combined.v22;
+    y += vertex.x * combined.v12;
+    y += vertex.z * combined.v32;
+    y += combined.v42;
+    float z = vertex.x * combined.v13;
+    z += vertex.y * combined.v23;
+    z += vertex.z * combined.v33;
+    z += combined.v43;
 
     if (bounds[minimumX] > x) {
       bounds[minimumX] = x;
