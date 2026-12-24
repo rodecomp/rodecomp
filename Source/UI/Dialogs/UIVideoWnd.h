@@ -9,9 +9,9 @@
 class BinkMovie;
 class CTexture;
 
-class UIVideoSkipButton : public UIButton {
+class UISkipButton : public UIButton {
 public:
-  UIVideoSkipButton();
+  UISkipButton();
 
   void Paint() override;
 };

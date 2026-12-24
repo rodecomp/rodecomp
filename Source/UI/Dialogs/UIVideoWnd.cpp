@@ -41,7 +41,7 @@ UIVideoWnd::~UIVideoWnd() {
 
 // OFFSET: 0x00AB4060
 // FUNCTION: fn_17436
-UIVideoSkipButton::UIVideoSkipButton() : UIButton() {
+UISkipButton::UISkipButton() : UIButton() {
 }
 
 // OFFSET: 0x00AB4380
@@ -53,7 +53,7 @@ bool UIVideoWnd::IsFrameWnd() {
 // OFFSET: 0x00AB4390
 // FUNCTION: fn_17441
 void UIVideoWnd::OnCreate(int width, int height) {
-  UIVideoSkipButton* button = new UIVideoSkipButton();
+  UISkipButton* button = new UISkipButton();
   button->SetSize(127, 43);
   button->Move(width - button->geometry.width - 33, height - button->geometry.height - 110);
   button->SetId(ID_CLOSE_VIDEO);
@@ -62,7 +62,7 @@ void UIVideoWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x00AB4460
 // FUNCTION: fn_17442
-void UIVideoSkipButton::Paint() {
+void UISkipButton::Paint() {
   this->ClearSurface(0xFF000000);
   std::string text = "SKIP>";
   const int textWidth = this->TextWidth(text.c_str(), 0, 0, 30, 1, 0);
