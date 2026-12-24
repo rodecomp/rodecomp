@@ -5798,13 +5798,11 @@ int UIGraffiStrboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   case UM_COMMAND:
     switch (a) {
     case ID_OK: {
-      struct {
-        int area[4];
-        const char* text;
-      } request;
-      for (int i = 0; i < 4; ++i) {
-        request.area[i] = this->area[i];
-      }
+      TalkboxTrapRequest request;
+      request.target.skillId = this->target.skillId;
+      request.target.cellX = this->target.cellX;
+      request.target.cellY = this->target.cellY;
+      request.target.skillLevel = this->target.skillLevel;
       request.text = this->edit->Text();
       g_modeMgr.GetGameMode()->SendMsg(MM_USE_SKILL_TOGROUND_WITH_TALKBOX, reinterpret_cast<int>(&request), 0, 0, 0);
     }
@@ -5815,10 +5813,11 @@ int UIGraffiStrboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     }
     return 0;
   case UM_SET_SKILL_INFO: {
-    const int* area = reinterpret_cast<const int*>(a);
-    for (int i = 0; i < 4; ++i) {
-      this->area[i] = area[i];
-    }
+    const auto* target = reinterpret_cast<const TalkboxTrapTarget*>(a);
+    this->target.skillId = target->skillId;
+    this->target.cellX = target->cellX;
+    this->target.cellY = target->cellY;
+    this->target.skillLevel = target->skillLevel;
     return 0;
   }
   }
@@ -9867,15 +9866,22 @@ std::vector<unsigned char> UIChooseWnd::GetReplayData() {
   return records;
 }
 
+struct ReplayItemListHeader {
+  /* 0000 */ std::int16_t packetId;
+  /* 0002 */ std::int16_t length;
+};
+
+static_assert(sizeof(ReplayItemListHeader) == 4);
+
 // INLINED
 static __forceinline void AppendItemListReplayRecords(std::vector<unsigned char>& records, const std::list<ITEM_INFO>& items, std::uint16_t id, std::int16_t packetId) {
   AppendReplayRecord(records, MakeReplayTaggedRecord(id, nullptr, 0));
 
-  std::vector<unsigned char> packet(items.size() * 2 + 4, 0);
-  std::int16_t* fields = reinterpret_cast<std::int16_t*>(packet.data());
-  fields[0] = packetId;
-  fields[1] = static_cast<std::int16_t>(packet.size());
-  std::int16_t* index = reinterpret_cast<std::int16_t*>(packet.data() + 4);
+  std::vector<unsigned char> packet(items.size() * sizeof(std::int16_t) + sizeof(ReplayItemListHeader), 0);
+  ReplayItemListHeader* header = reinterpret_cast<ReplayItemListHeader*>(packet.data());
+  header->packetId = packetId;
+  header->length = static_cast<std::int16_t>(packet.size());
+  std::int16_t* index = reinterpret_cast<std::int16_t*>(packet.data() + sizeof(ReplayItemListHeader));
   if (index) {
     const std::list<ITEM_INFO>::const_iterator end = items.end();
     for (std::list<ITEM_INFO>::const_iterator item = items.begin(); item != end; ++item) {
