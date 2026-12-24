@@ -24,6 +24,7 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Navigation/UIRoMapWnd.h"
 #include "UI/CashShop/UIPayConfirmWnd.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "Client/Application/RegistryKey.h"
 
 #include <cstdint>
@@ -551,7 +552,7 @@ __declspec(noinline) void CNavigationManager::ShowRouteResult(int result, int mo
   }
 
   if (mode == NAVIGATION_RESULT_DISPLAY_CHAT_AND_DIALOG || mode == NAVIGATION_RESULT_DISPLAY_DIALOG) {
-    g_windowMgr.Confirm(message.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     if (mode == NAVIGATION_RESULT_DISPLAY_UNKNOWN_4) {
       const int count = static_cast<int>(g_navigationManager.nodes.size());
       CNavi_Link* node = count == 0 ? nullptr : g_navigationManager.nodes[0];
@@ -559,7 +560,7 @@ __declspec(noinline) void CNavigationManager::ShowRouteResult(int result, int mo
       text += node->GetName();
       text += " ";
       text += node->GetLinkedName();
-      g_windowMgr.Confirm(text.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+      g_windowMgr.Confirm(text.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     }
   }
 }
@@ -1950,7 +1951,7 @@ bool CNavigationManager::CollectStartLinks() {
     const std::string resolved = ResourceMgr::Instance().ResolveMapName(g_session.m_navigationPlayerMap);
     info = this->FindObject(resolved.c_str());
     if (info == nullptr) {
-      g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_UNKNOWNMAP), 0, true, false, 0, "메시지", 280, 120, 0);
+      g_windowMgr.Confirm(LookupMessage(MSI_NAVIGATION_UNKNOWNMAP), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       return false;
     }
   }
