@@ -868,13 +868,6 @@ bool CSession::IsJobWeaponTypeAllowed(int job, std::int64_t weaponType) const {
   return false;
 }
 
-// OFFSET: 0x00DFBCE0
-// FUNCTION: fn_23587
-__declspec(noinline) int CSession::IsPlayerJob(int job) const {
-  const auto value = static_cast<unsigned>(job);
-  return value - JT_NOVICE_H <= unsigned(JT_MER_BEGIN - 1 - JT_NOVICE_H) || value <= unsigned(JT_SUMMER2);
-}
-
 // OFFSET: 0x00E19110
 // FUNCTION: fn_23835
 int CSession::InheritedJob(int job) {

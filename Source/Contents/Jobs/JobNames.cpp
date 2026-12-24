@@ -317,6 +317,18 @@ unsigned CSession::BaseJob(unsigned job) const {
   }
 }
 
+// OFFSET: 0x00DFBCE0
+// FUNCTION: fn_23587
+int CSession::IsPlayerJob(int job) const {
+  if (job >= JT_NOVICE_H && job < JT_MER_BEGIN) {
+    return 1;
+  }
+  if (job >= JT_NOVICE && job <= JT_SUMMER2) {
+    return 1;
+  }
+  return 0;
+}
+
 // OFFSET: 0x00DDE5C0
 // FUNCTION: fn_23396
 const char* CSession::GetJobName(unsigned job, int sex) {
@@ -324,7 +336,7 @@ const char* CSession::GetJobName(unsigned job, int sex) {
     return "";
   }
 
-  if (job - JT_NOVICE_H > unsigned(JT_MER_BEGIN - 1 - JT_NOVICE_H) && job > unsigned(JT_SUMMER2)) {
+  if (!this->IsPlayerJob(job)) {
     return this->m_jobNameTable[job];
   }
 
