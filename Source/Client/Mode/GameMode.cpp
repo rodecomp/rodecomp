@@ -1777,6 +1777,10 @@ static __forceinline void PushChatNotice(const char* text, int color, int type) 
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), color, type, 0, 0);
 }
 
+// INLINED
+static __forceinline char* CopyText(char* destination, const char* source) {
+  return std::strcpy(destination, source);
+}
 // OFFSET: 0x00CF10B0
 // FUNCTION: fn_45487
 int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, int argument4) {
@@ -2931,7 +2935,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       text = g_windowMgr.ChatInputText();
     }
     char message[0x16A];
-    std::strcpy(message, text.c_str());
+    CopyText(message, text.c_str());
     message[0x169] = 0;
     std::size_t length = std::strlen(message);
     if (std::strlen(g_windowMgr.ChatInputText()) != 0) {
@@ -3298,12 +3302,12 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     this->lastChat.assign(text, std::strlen(text));
     char target[25] = {};
-    std::strcpy(target, reinterpret_cast<const char*>(argument1));
+    CopyText(target, reinterpret_cast<const char*>(argument1));
     this->lastWhisperName.assign(target, std::strlen(target));
     if (std::strcmp(this->lastWhisperName.c_str(), g_session.DecodePlayerName()) != 0) {
       char message[0x152];
       if (g_inlineCharset != 0) {
-        std::strcpy(message, g_serverLanguage->Prefix(false));
+        CopyText(message, g_serverLanguage->Prefix(false));
         std::strncpy(message + 3, g_windowMgr.ChatInputText(), 0x14E);
       } else {
         std::strncpy(message, g_windowMgr.ChatInputText(), 0x151);
