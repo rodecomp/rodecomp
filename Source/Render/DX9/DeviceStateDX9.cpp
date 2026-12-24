@@ -212,7 +212,8 @@ void DeviceStateDX9::Refresh() {
     }
   }
 
-  for (int stage = 0; stage < 2; ++stage) {
+  constexpr int stageCount = static_cast<int>(sizeof(this->textureStage) / sizeof(this->textureStage[0]));
+  for (int stage = 0; stage < stageCount; ++stage) {
     for (int state = 0; state < D3DTSS_CONSTANT + 1; ++state) {
       DWORD result;
       if (SUCCEEDED(this->device->GetTextureStageState(stage, static_cast<D3DTEXTURESTAGESTATETYPE>(state), &result))) {

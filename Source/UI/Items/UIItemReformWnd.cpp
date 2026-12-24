@@ -224,10 +224,12 @@ void UIItemReformWnd_DetailBtn::Paint() {
 // OFFSET: 0x005FD770
 // FUNCTION: fn_04112
 void UIItemReformWnd_DetailMsg::Paint() {
+  constexpr int outlineInset = 2;
+  constexpr int contentInset = 8;
   this->ClearSurface(0xFFFF00FF);
   this->DrawFilledRoundedOutline(0, 0, this->geometry.width, this->geometry.height, 0xFFFFFF);
-  this->DrawRoundedOutline(2, 2, this->geometry.width - 4, this->geometry.height - 4, 0xC8C8C8);
-  this->FillRegion(8, 8, this->geometry.width - 16, this->geometry.height - 16, 0xF7F7F7);
+  this->DrawRoundedOutline(outlineInset, outlineInset, this->geometry.width - 2 * outlineInset, this->geometry.height - 2 * outlineInset, 0xC8C8C8);
+  this->FillRegion(contentInset, contentInset, this->geometry.width - 2 * contentInset, this->geometry.height - 2 * contentInset, 0xF7F7F7);
 }
 
 // OFFSET: 0x005FD7E0
