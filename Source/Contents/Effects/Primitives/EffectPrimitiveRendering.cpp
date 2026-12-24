@@ -2616,7 +2616,8 @@ __declspec(safebuffers) void CEffectPrim::RenderGrid(matrix& wtm) {
   vector3d vec4 = {0.0f, 0.0f, 0.0f};
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
 
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
@@ -2665,13 +2666,15 @@ void CEffectPrim::RenderRing(matrix& wtm) {
   int ec;
   int angle;
 
-  for (ec = 0; ec < 4; ec++) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (ec = 0; ec < slotCount; ec++) {
     if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0) {
       rx = this->state.slots[ec].distance;
 
       angle = 0;
 
-      for (int i = 0; i < 4; i++) {
+      constexpr int cornerCount = sizeof(vec) / sizeof(vec[0]);
+      for (int i = 0; i < cornerCount; i++) {
         angle += 90;
         if (angle >= 360) {
           angle -= 360;
@@ -2962,7 +2965,8 @@ void CEffectPrim::RenderFloorRect(matrix& wtm) {
   vector3d edgeOffset{}, baseOffset{};
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
@@ -3060,14 +3064,16 @@ void CEffectPrim::RenderRotatedRing(matrix& wtm) {
   ZeroVector3d corners[4];
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
 
     const float dist = this->state.slots[ec].distance;
     int angle = this->state.slots[ec].riseAngle;
-    for (int index = 0; index < 4; ++index) {
+    constexpr int cornerCount = sizeof(corners) / sizeof(corners[0]);
+    for (int index = 0; index < cornerCount; ++index) {
       angle += 90;
       if (angle >= 360) {
         angle -= 360;
@@ -4345,7 +4351,8 @@ void CEffectPrim::RenderFanBeam(matrix& wtm) {
 // FUNCTION: fn_50927
 void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
   ZeroVector3d corners[4];
-  for (int i = 0; i < 4; ++i) {
+  constexpr int cornerCount = sizeof(corners) / sizeof(corners[0]);
+  for (int i = 0; i < cornerCount; ++i) {
     corners[i].y = y;
   }
   corners[0].x = x;
@@ -4364,7 +4371,8 @@ void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, floa
 // FUNCTION: fn_50928
 void CEffectPrim::RenderFlatRectAtZero(int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
   ZeroVector3d corners[4];
-  for (int i = 0; i < 4; ++i) {
+  constexpr int cornerCount = sizeof(corners) / sizeof(corners[0]);
+  for (int i = 0; i < cornerCount; ++i) {
     corners[i].y = 0.0f;
   }
   corners[0].x = x;
@@ -8452,7 +8460,8 @@ __declspec(safebuffers) void CEffectPrim::RenderChemical(matrix& wtm) {
   int rpCnt = 0;
   int angle;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life != 1) {
       continue;
     }
