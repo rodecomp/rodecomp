@@ -17,6 +17,7 @@
 #include "Render/Renderer.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Chat/UISubChatHisWnd.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Lists/UIChatHisBox.h"
@@ -594,7 +595,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       int totalArr[1] = {noSubCount + subCount};
       const int& total = totalArr[0];
       if (total == this->m_maxTabs) {
-        g_windowMgr.Confirm(LookupMessage(MSI_FAILED_ADD_TAB), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_FAILED_ADD_TAB), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
 
