@@ -2378,8 +2378,7 @@ void UILoginOTPWnd::OnProcess() {
   }
 
   const unsigned remaining = static_cast<unsigned>(60.0 - (timeGetTime() - login->otpStarted) * 0.001);
-  UIStaticText* timer = this->timerText;
-  timer->SetText(FormatOwnedString(OBFUSCATE_TEXT_NAMED("%02d : %02d", 0x7941D76335CFA14FULL, format), remaining / 60, remaining % 60).c_str(), 0);
+  this->timerText->SetText(FormatOwnedString(OBFUSCATE_TEXT_NAMED("%02d : %02d", 0x7941D76335CFA14FULL, format), remaining / 60, remaining % 60).c_str(), 0);
   this->Invalidate();
 }
 
@@ -2757,9 +2756,8 @@ void UILoginWnd::OnProcess() {
   } else {
     if (std::strcmp("", this->idEdit->Text()) == 0) {
       this->idEdit->TextColor(156, 156, 156, 0xFFFFFFFF);
-      UIEditCtrl_Custom* edit = this->idEdit;
       this->idPlaceholder = true;
-      edit->SetText(OBFUSCATE_STRING("ID", 0x0F41EBBDA32D1B17ULL).Text());
+      this->idEdit->SetText(OBFUSCATE_STRING("ID", 0x0F41EBBDA32D1B17ULL).Text());
     }
     if (this->idPlaceholder == false) {
       this->idEdit->TextColor(0, 0, 0, 0xFFFFFFFF);
@@ -2788,8 +2786,7 @@ void UILoginWnd::OnProcess() {
     if (std::strcmp("", this->passwordEdit->Text()) == 0) {
       this->passwordPlaceholder = true;
       this->passwordEdit->TextColor(156, 156, 156, 0xFFFFFFFF);
-      auto* edit = this->passwordEdit;
-      edit->SetText(OBFUSCATE_STRING("PASSWORD", 0xCB1D253B7FE1F563ULL).Text());
+      this->passwordEdit->SetText(OBFUSCATE_STRING("PASSWORD", 0xCB1D253B7FE1F563ULL).Text());
       this->passwordEdit->mask = 0;
     }
     if (this->passwordPlaceholder != false) {
