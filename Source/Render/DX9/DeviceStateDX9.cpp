@@ -192,7 +192,8 @@ HRESULT DeviceStateDX9::GetSamplerState(UINT stage, D3DSAMPLERSTATETYPE state, D
 // OFFSET: 0x005514C0
 // FUNCTION: fn_51704
 HRESULT DeviceStateDX9::GetTextureStageState(UINT stage, D3DTEXTURESTAGESTATETYPE state, DWORD* value) const {
-  if (!value || stage >= 2) {
+  constexpr UINT textureStageCount = static_cast<UINT>(sizeof(this->textureStage) / sizeof(this->textureStage[0]));
+  if (!value || stage >= textureStageCount) {
     return D3DERR_INVALIDCALL;
   }
 
