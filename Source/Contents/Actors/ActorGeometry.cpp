@@ -136,23 +136,23 @@ bool CRenderObject::PrepareSprite(
   const float depthBias = this->render.distanceScale * g_cameraScaleX;
   const float scaleY = scale * cell.scaleY * this->render.scale;
   const float scaleX = scale * cell.scaleX * this->render.scale;
-  float top = static_cast<float>(static_cast<double>(cell.y + offsetY) * scaleY + static_cast<double>(y));
+  float top = static_cast<float>(static_cast<double>(cell.y + offsetY) * scaleY + y);
   float bottom = static_cast<float>(
-    static_cast<double>((image->doubleHeight + 1) * image->height + cell.y + offsetY) * scaleY + static_cast<double>(y) + 1.0
+    static_cast<double>((image->doubleHeight + 1) * image->height + cell.y + offsetY) * scaleY + y + 1.0
   );
   float left;
   float right;
 
   if (cell.mirrored & 1) {
-    left = static_cast<float>(static_cast<double>((image->doubleWidth + 1) * image->width + cell.x + offsetX) * scaleX + static_cast<double>(x));
-    right = static_cast<float>(static_cast<double>(offsetX + cell.x) * scaleX + static_cast<double>(x) + 1.0);
+    left = static_cast<float>(static_cast<double>((image->doubleWidth + 1) * image->width + cell.x + offsetX) * scaleX + x);
+    right = static_cast<float>(static_cast<double>(offsetX + cell.x) * scaleX + x + 1.0);
     if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f || right >= static_cast<float>(g_renderer->viewport.width) ||
         left <= 0.0f) {
       return false;
     }
   } else {
-    left = static_cast<float>(static_cast<double>(cell.x + offsetX) * scaleX + static_cast<double>(x));
-    right = static_cast<float>(static_cast<double>((image->doubleWidth + 1) * image->width + cell.x + offsetX) * scaleX + static_cast<double>(x) + 1.0);
+    left = static_cast<float>(static_cast<double>(cell.x + offsetX) * scaleX + x);
+    right = static_cast<float>(static_cast<double>((image->doubleWidth + 1) * image->width + cell.x + offsetX) * scaleX + x + 1.0);
     if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f || left >= static_cast<float>(g_renderer->viewport.width) ||
         right <= 0.0f) {
       return false;
