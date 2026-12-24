@@ -14,6 +14,4 @@ class CConnection;
 class PacketLengths;
 #include "UI/Window/WindowManagerWindows.h"
 
-void __stdcall ReceivePartyJoinRequest(const void* packet);
-
 #endif

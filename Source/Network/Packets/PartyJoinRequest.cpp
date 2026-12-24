@@ -1,4 +1,4 @@
-#include "Network/Packets/PartyJoinPacket.h"
+#include "Client/Mode/CGameMode.h"
 #include "UI/Party/UIRequestJoinPartyMgr.h"
 
 #include <cstddef>
@@ -24,8 +24,8 @@ static_assert(offsetof(PACKET_ZC_PARTY_REQ_MASTER_TO_JOIN, job) == 0x24);
 
 // OFFSET: 0x00D3BCE0
 // FUNCTION: fn_21789
-void __stdcall ReceivePartyJoinRequest(const void* packet) {
-  const auto* request = static_cast<const PACKET_ZC_PARTY_REQ_MASTER_TO_JOIN*>(packet);
+void CGameMode::ReceivePartyMasterJoinRequest(const unsigned char* data) {
+  const auto* request = reinterpret_cast<const PACKET_ZC_PARTY_REQ_MASTER_TO_JOIN*>(data);
   char name[25];
   std::strncpy(name, request->name, 24);
   name[24] = '\0';
