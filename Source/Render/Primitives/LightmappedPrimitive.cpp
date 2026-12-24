@@ -15,22 +15,6 @@ LightmappedCommand::LightmappedCommand()
     : vertices(nullptr), vertexCount(0), indices(nullptr), indexCount(0), texture(nullptr), lightmap(nullptr), primitiveType(D3DPT_TRIANGLESTRIP) {
 }
 
-// OFFSET: 0x00569090
-// FUNCTION: fn_02247
-ModelRenderCommand::ModelRenderCommand() : RenderCommand(0) {
-  this->vertices = nullptr;
-  this->vertexCount = 0;
-  this->texture = nullptr;
-  this->indices = nullptr;
-  this->indexCount = 0;
-  this->depthTest = 1;
-  this->commandMode = 0;
-  this->sourceBlend = 0;
-  this->destinationBlend = 0;
-  this->textureMode = TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA;
-  this->primitiveType = D3DPT_TRIANGLELIST;
-}
-
 // INLINED
 template <class T>
 inline void ReleaseArray(T*& buffer) {

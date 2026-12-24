@@ -95,9 +95,6 @@ struct RenderCommand {
 
   RenderCommand();
   RenderCommand(RenderVertex* vertices, int vertexCount);
-  // INLINED
-  explicit RenderCommand(int) {
-  }
   void ApplyDepthAlpha();
   void FreeVertices();
   void AllocateTriangles(std::uint32_t triangleCount);

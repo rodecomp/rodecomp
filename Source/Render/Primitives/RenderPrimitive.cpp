@@ -68,6 +68,11 @@ RenderCommand::RenderCommand(RenderVertex* vertices, int vertexCount) {
   this->primitiveType = D3DPT_TRIANGLELIST;
 }
 
+// OFFSET: 0x00569090
+// FUNCTION: fn_02247
+ModelRenderCommand::ModelRenderCommand() : RenderCommand() {
+}
+
 namespace {
   struct QuadVertex : RenderVertex {
     // INLINED
