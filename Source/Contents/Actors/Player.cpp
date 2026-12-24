@@ -253,7 +253,7 @@ void __stdcall fn_22624(int, int) {
 
 // OFFSET: 0x00DB5330
 // FUNCTION: fn_22664
-void __stdcall fn_22664() {
+void fn_22664() {
 }
 
 // OFFSET: 0x00DAFFA0
@@ -4550,11 +4550,6 @@ struct PlayerTargetSkill {
   /* 000C */ int level;
 };
 
-struct RouteClearProxy {
-  /* 0000 */ MovementRouteInterpolation route;
-  __declspec(noinline) void Clear();
-};
-
 // OFFSET: 0x00DB9A00
 // FUNCTION: fn_22672
 void CPlayer::SendMsg(
@@ -4836,7 +4831,7 @@ void CPlayer::SendMsg(
     }
     break;
   case AM_CLEAR_ROUTE:
-    reinterpret_cast<RouteClearProxy*>(&this->route)->Clear();
+    this->route.Clear();
     break;
   default:
     this->CPc::SendMsg(sender, message, b, c, d, e, f, g);
@@ -6433,12 +6428,4 @@ void CPlayer::SetState(int state, bool resetPosition) {
   }
 
   CPc::SetState(state, resetPosition);
-}
-
-// OFFSET: 0x00AD9900
-// FUNCTION: fn_17886
-void RouteClearProxy::Clear() {
-  if (this->route.points.begin() != this->route.points.end()) {
-    this->route.points.clear();
-  }
 }

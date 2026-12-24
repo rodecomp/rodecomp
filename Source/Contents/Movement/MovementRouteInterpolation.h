@@ -41,6 +41,7 @@ struct MovementRouteInterpolation {
   std::uint32_t Segment() const;
   float StartX() const;
   float StartY() const;
+  void Clear();
   void ResetSegment();
   void SetSegment(std::uint32_t segment);
   void SetStartX(float startX);

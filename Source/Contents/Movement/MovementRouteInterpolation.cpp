@@ -75,6 +75,14 @@ float MovementRouteInterpolation::StartY() const {
   return this->startY;
 }
 
+// OFFSET: 0x00AD9900
+// FUNCTION: fn_17886
+void MovementRouteInterpolation::Clear() {
+  if (!this->points.empty()) {
+    this->points.clear();
+  }
+}
+
 // OFFSET: 0x00AD9910
 // FUNCTION: fn_17887
 void MovementRouteInterpolation::ResetSegment() {
