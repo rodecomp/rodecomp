@@ -496,7 +496,7 @@ void CSession::RefreshTrackedAchievement(int id) {
           found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s", info.rewards[i].text.c_str()));
         }
 
-        found->objectives[i].completed = static_cast<int>(progress.objectives[i]) > 0;
+        found->objectives[i].completed = progress.objectives[i] > 0;
       } else if (info.progressMode == 1) {
         int value = progress.objectives[i];
         std::string count = FormatOwnedString("(%d/%d)", value, info.rewards[i].targetCount);

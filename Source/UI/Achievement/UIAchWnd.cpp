@@ -1551,14 +1551,14 @@ void UIAchViewWnd::UpdateInfo() {
       }
 
       if (this->info->progressMode == 0) {
-        if (static_cast<int>(record.objectives[index]) > 0) {
+        if (record.objectives[index] > 0) {
           this->conditions[index]->textColor = 0xC9977D;
           this->conditions[index]->underline = 1;
         } else {
           this->conditions[index]->textColor = 0x995736;
         }
       } else if (this->info->progressMode == 1) {
-        if (static_cast<int>(record.objectives[index]) == this->info->rewards[index].targetCount) {
+        if (record.objectives[index] == this->info->rewards[index].targetCount) {
           this->conditions[index]->textColor = 0xC9977D;
           this->conditions[index]->underline = 1;
         } else {

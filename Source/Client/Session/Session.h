@@ -100,7 +100,7 @@ struct SessionRecord6144 {
   SessionRecord6144(const struct AchievementRecordPacket& packet);
   /* 0000 */ unsigned char registered;
   /* 0001 */ unsigned char completed;
-  /* 0004 */ std::uint32_t objectives[10];
+  /* 0004 */ int objectives[10];
   /* 002C */ int completedAt;
   /* 0030 */ std::uint8_t rewarded;
   /* 0031 */ std::uint8_t padding_0031;
