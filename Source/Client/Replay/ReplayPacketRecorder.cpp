@@ -93,7 +93,7 @@ __forceinline bool Replay::Record(std::uint16_t bytes, const void* packet, int e
 
   std::fseek(this->file, static_cast<long>(this->fileOffset), SEEK_SET);
   std::fwrite(record.data(), record.size(), 1, this->file);
-  this->fileOffset += static_cast<std::uint32_t>(record.size());
+  this->fileOffset += record.size();
   ++this->records;
 
   return true;
