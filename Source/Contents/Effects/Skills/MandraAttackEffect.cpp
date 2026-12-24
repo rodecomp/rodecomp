@@ -190,6 +190,6 @@ void CMandraAttackEffect::SendMsg(CGameObject* sender, std::int64_t message, std
   }
 
   if (c != 0) {
-    this->startFrame = *reinterpret_cast<const float*>(static_cast<std::intptr_t>(c));
+    this->startFrame = *reinterpret_cast<const float*>(c);
   }
 }
