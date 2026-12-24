@@ -176,6 +176,8 @@ void CEffectPrim::RenderFoldingRibbon(matrix& wtm) {
 // OFFSET: 0x00BF7370
 // FUNCTION: fn_20002
 void CEffectPrim::RenderStandingPanels(matrix& wtm) {
+  constexpr int panelTextureFrameCount = 30;
+  constexpr int insetTextureFrameCount = 27;
   vector3d vec2{};
   vector3d vec3{};
   vector3d vec4{};
@@ -209,7 +211,7 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     vec1.x = g_cosTable[this->state.slots[ec].rotStart] * x - g_sinTable[this->state.slots[ec].rotStart] * z;
     vec1.y = -this->state.slots[ec].distance * 2.0f;
     vec1.z = g_sinTable[this->state.slots[ec].rotStart] * x + g_cosTable[this->state.slots[ec].rotStart] * z;
-    const int frame = this->state.slots[ec].process % 30;
+    const int frame = this->state.slots[ec].process % panelTextureFrameCount;
     this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, frame + 87, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
     x = this->state.slots[ec].distance * -0.5f;
@@ -276,7 +278,7 @@ void CEffectPrim::RenderStandingPanels(matrix& wtm) {
     vec1.x = g_cosTable[this->state.slots[ec].rotStart] * x - g_sinTable[this->state.slots[ec].rotStart] * z;
     vec1.y = this->state.slots[ec].distance * -0.0f;
     vec1.z = g_sinTable[this->state.slots[ec].rotStart] * x + g_cosTable[this->state.slots[ec].rotStart] * z;
-    this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, this->state.slots[ec].process % 27 + 60, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, this->state.slots[ec].process % insetTextureFrameCount + 60, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   }
 }
 
