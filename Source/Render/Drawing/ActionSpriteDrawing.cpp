@@ -19,24 +19,6 @@
 #include <windows.h>
 #include <timeapi.h>
 
-namespace {
-  struct PrimitivePoolAccess : RenderPrimitivePool {
-    // INLINED
-  inline RenderPrimitive* AcquireLocal() {
-    if (this->m_commands.end() == this->m_current) {
-      this->m_commands.emplace_back();
-      this->m_current = this->m_commands.end();
-      return &this->m_commands.back();
-    }
-
-    RenderPrimitive* command = &*this->m_current;
-    ++this->m_current;
-    new (command) RenderPrimitive;
-    return command;
-  }
-  };
-}
-
 // INLINED
 static __forceinline void DrawSpriteInl(
   int x, int y, const CActRes* action, const CSprRes* sprite, int animation, int frame, float scale, float angle, std::uint32_t color, int flags
@@ -49,7 +31,7 @@ static __forceinline void DrawSpriteInl(
   SpriteAtlasRecord record{};
   const ActionFrame& current = action->Frame(animation, frame);
   for (int index = 0; index < current.cellCount; ++index) {
-    RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
+    RenderPrimitive* primitive = g_renderer->primitives.Acquire();
     RenderVertex* vertices = primitive->quad;
     const SpriteFrameCell& cell = current.Cell(index);
     if (cell.image == -1) {
@@ -171,9 +153,8 @@ void CMode::DrawCursor() {
   case CURSOR_ACTION_BUTTON:
   case CURSOR_ACTION_PICKUP:
     if (g_mouse.buttons[0] != MOUSE_BUTTON_IDLE) {
-      const unsigned frame = ticks / divisor;
-      this->cursorActionFrame = frame % action->FrameCount(this->cursorAction);
-      if (frame / action->FrameCount(this->cursorAction) >= 1) {
+      this->cursorActionFrame = ticks / divisor % action->FrameCount(this->cursorAction);
+      if (ticks / divisor / action->FrameCount(this->cursorAction) >= 1) {
         this->cursorActionFrame = action->FrameCount(this->cursorAction) - 1;
       }
     } else {
