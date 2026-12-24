@@ -816,7 +816,7 @@ void UIMessageBox::Configure(
     } else {
       this->m_message0 = ids[2];
     }
-    this->m_message1 = 188;
+    this->m_message1 = ID_NO;
     break;
   }
   case MESSAGE_BOX_RESTART_LINK: {
@@ -1206,9 +1206,9 @@ void UILoginOTPWnd::OnCreate(int, int) {
   button->Move(186, 92);
   button->SetId(ID_OTP_CONFIRM);
   button->SetText(LookupMessage(MSI_OK));
-  button->AddTextStyle(0, 12, 0x313131, 1, 1, -1000, -1000);
-  button->AddTextStyle(1, 12, 0x313131, 1, 1, -1000, -1000);
-  button->AddTextStyle(2, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_HOVER, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0x313131, 1, 1, -1000, -1000);
   this->AddChild(button);
   this->m_message0 = ID_OTP_CONFIRM;
 }
@@ -1746,7 +1746,7 @@ void UIChatRoomWnd::OnCreate(int, int) {
 
   this->resizer = new UIResizer();
   this->resizer->SetSize(16, 16);
-  this->resizer->SetDirection(7);
+  this->resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
   this->resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
@@ -2038,7 +2038,7 @@ void UIReplayRECControlWnd::OnCreate(int, int) {
     this->fileOptions[index]->SetSize(150, 12);
     this->fileOptions[index]->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", optionNames[index + 10]);
     this->fileOptions[index]->Move(-100, -100);
-    this->fileOptions[index]->SetChecked(0);
+    this->fileOptions[index]->SetChecked(CHECKBOX_UNCHECKED);
     this->AddChild(this->fileOptions[index]);
   }
 
@@ -2907,7 +2907,7 @@ int UISelectReplayDataWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       if (this->m_list->selected != -1) {
         this->UpdateInfo();
         this->Invalidate();
-        if (ReplayFileList::Instance().Open(32, 0, 0) == 1) {
+        if (ReplayFileList::Instance().Open(REPLAY_FILE_READ, 0, 0) == 1) {
           if (Replay::Instance().MatchesService(g_serviceMode)) {
             g_modeMgr.currentMode->SendMsg(LMM_START_REPLAY, 0, 0, 0, 0);
             g_windowMgr.Schedule(this);
@@ -3645,7 +3645,7 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       return 0;
     case ID_FEED_TO_HOMUN:
       this->feedConfirmation = new UINormalMB();
-      this->feedConfirmation->Create(this, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
+      this->feedConfirmation->Create(this, LookupMessage(MSI_SURE_TO_FEED_PET), MESSAGE_BOX_YES_NO, true, nullptr, 280, 120, nullptr);
       g_windowMgr.AddRendered(this->feedConfirmation);
       return 0;
     case ID_DELETE_HOMUN: {
@@ -3774,7 +3774,7 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         break;
       }
       this->feedConfirmationWnd = new UINormalMB();
-      this->feedConfirmationWnd->Create(this, LookupMessage(MSI_SURE_TO_FEED_PET), 2, true, nullptr, 280, 120, nullptr);
+      this->feedConfirmationWnd->Create(this, LookupMessage(MSI_SURE_TO_FEED_PET), MESSAGE_BOX_YES_NO, true, nullptr, 280, 120, nullptr);
       g_windowMgr.AddRendered(this->feedConfirmationWnd);
       break;
     case ID_PET_PERFORMANCE:
@@ -4381,9 +4381,9 @@ void UILoginWnd::OnCreate(int, int) {
   button->Move(13, 104);
   button->SetId(ID_INTRO);
   button->SetText(LookupMessage(MSI_OPENING));
-  button->AddTextStyle(0, 12, 0x313131, 1, 1, -1000, -1000);
-  button->AddTextStyle(1, 12, 0x313131, 1, 1, -1000, -1000);
-  button->AddTextStyle(2, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_HOVER, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0x313131, 1, 1, -1000, -1000);
   this->AddChild(button);
 
   button = new UIBmpTextButton();
@@ -4394,9 +4394,9 @@ void UILoginWnd::OnCreate(int, int) {
   button->Move(87, 104);
   button->SetId(ID_MAKEACCOUNT);
   button->SetText(LookupMessage(MSI_CREATE_RAG_ACCOUNT));
-  button->AddTextStyle(0, 12, 0x313131, 1, 1, -1000, -1000);
-  button->AddTextStyle(1, 12, 0x313131, 1, 1, -1000, -1000);
-  button->AddTextStyle(2, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_HOVER, 12, 0x313131, 1, 1, -1000, -1000);
+  button->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0x313131, 1, 1, -1000, -1000);
   this->AddChild(button);
 
   UIBitmapButton* bitmapButton;
