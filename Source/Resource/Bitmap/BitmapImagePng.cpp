@@ -7,10 +7,9 @@
 #include <streambuf>
 
 namespace {
-  class MemoryBuffer : public std::streambuf {
-  public:
+  struct membuf : std::streambuf {
     // INLINED
-    MemoryBuffer(const void* data, int bytes) {
+    membuf(const void* data, int bytes) {
       char* begin = const_cast<char*>(static_cast<const char*>(data));
       this->setg(begin, begin, begin + bytes);
     }
@@ -56,7 +55,7 @@ bool CBitmapRes::DecodePng(const void* data, int bytes, const char*) {
     return false;
   }
 
-  MemoryBuffer buffer(data, bytes);
+  membuf buffer(data, bytes);
   std::iostream stream(&buffer);
   png_set_read_fn(png, &stream, ReadPng);
   png_read_info(png, info);
