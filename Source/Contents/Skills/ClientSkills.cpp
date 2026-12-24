@@ -1120,7 +1120,7 @@ void CSession::RestoreSelectionItems() {
   }
 
   if (restored) {
-    RefreshItemWindows(&g_windowMgr);
+    g_windowMgr.RefreshItemWindows();
   }
 }
 
@@ -1133,7 +1133,7 @@ void CSession::ReturnStackedItem(int index, int count) {
       this->selectionItems[slot].quantity = count;
       g_session.AddInventoryItem(this->selectionItems[slot], 0);
       this->selectionItems[slot].quantity = quantity - count;
-      RefreshItemWindows(&g_windowMgr);
+      g_windowMgr.RefreshItemWindows();
       break;
     }
   }

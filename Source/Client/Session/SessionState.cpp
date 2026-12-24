@@ -218,7 +218,7 @@ bool CSession::EquipSwapCostumeItem(const ITEM_INFO& item) {
   if (g_windowMgr.equipWnd) {
     g_windowMgr.equipWnd->NotifyEquipmentChanged();
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
   return true;
 }
 
@@ -248,7 +248,7 @@ __declspec(safebuffers) void CSession::UnequipSwapEquippedItem(const ITEM_INFO& 
   if (g_windowMgr.equipWnd) {
     g_windowMgr.equipWnd->NotifyEquipmentChanged();
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00E3D960
@@ -282,7 +282,7 @@ void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
   if (g_windowMgr.equipWnd) {
     g_windowMgr.equipWnd->NotifyEquipmentChanged();
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00E49200

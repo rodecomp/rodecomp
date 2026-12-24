@@ -177,18 +177,18 @@ static_assert(sizeof(ItemListRecord) == 0x22);
 
 // OFFSET: 0x00AA6440
 // FUNCTION: fn_17229
-void __fastcall RefreshItemWindows(UIWindowMgr* mgr) {
-  if (mgr->itemWnd) {
-    static_cast<UIWindow*>(mgr->itemWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+void UIWindowMgr::RefreshItemWindows() {
+  if (this->itemWnd) {
+    static_cast<UIWindow*>(this->itemWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
-  if (mgr->shortCutWnd) {
-    mgr->shortCutWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  if (this->shortCutWnd) {
+    this->shortCutWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
-  if (UIWindow* window = mgr->LookupWindow(WID_QUIKSLOTWND)) {
+  if (UIWindow* window = this->LookupWindow(WID_QUIKSLOTWND)) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
-  if (mgr->barterMarketWnd) {
-    mgr->barterMarketWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  if (this->barterMarketWnd) {
+    this->barterMarketWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
 }
 
@@ -763,7 +763,7 @@ void CGameMode::RefreshItemListWindow(unsigned char listType, bool partial) {
     }
     break;
   case INVTYPE_INVENTORY:
-    RefreshItemWindows(&g_windowMgr);
+    g_windowMgr.RefreshItemWindows();
     break;
   case INVTYPE_CART:
     g_session.RefreshItem1740Window();
@@ -805,7 +805,7 @@ __declspec(noinline) bool CSession::AddInventoryItem(const ITEM_INFO& item, unsi
       value.selected = item.selected;
       value.placeEtcTab = item.placeEtcTab;
       if (refresh) {
-        RefreshItemWindows(&g_windowMgr);
+        g_windowMgr.RefreshItemWindows();
       }
       return false;
     }
@@ -813,7 +813,7 @@ __declspec(noinline) bool CSession::AddInventoryItem(const ITEM_INFO& item, unsi
 
   this->m_inventoryItems.push_back(item);
   if (refresh) {
-    RefreshItemWindows(&g_windowMgr);
+    g_windowMgr.RefreshItemWindows();
   }
   return true;
 }
@@ -1224,7 +1224,7 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
           this->m_inventoryItems.push_back(removed);
         }
 
-        RefreshItemWindows(&g_windowMgr);
+        g_windowMgr.RefreshItemWindows();
         item.Reset();
       }
       if (std::get<1>(slots) != -1 && std::get<1>(slots) < 10) {
@@ -1307,7 +1307,7 @@ EquipSlots CSession::GetEquipSlots(int location) {
 // FUNCTION: fn_23313
 void CSession::ClearInventory() {
   this->m_inventoryItems.erase(this->m_inventoryItems.begin(), this->m_inventoryItems.end());
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00DD88C0
@@ -1629,7 +1629,7 @@ void CSession::RemoveInventoryItem(std::uint32_t id, int quantity) {
       break;
     }
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00DFF0E0
@@ -1863,7 +1863,7 @@ bool CSession::EquipSwapEquipmentItem(const ITEM_INFO& item) {
   if (g_windowMgr.equipWnd) {
     g_windowMgr.equipWnd->NotifyEquipmentChanged();
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
   return true;
 }
 

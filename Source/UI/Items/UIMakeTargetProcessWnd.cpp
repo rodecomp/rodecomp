@@ -230,7 +230,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       }
 
       if (restored) {
-        RefreshItemWindows(&g_windowMgr);
+        g_windowMgr.RefreshItemWindows();
       }
 
       if (g_windowMgr.itemWnd) {

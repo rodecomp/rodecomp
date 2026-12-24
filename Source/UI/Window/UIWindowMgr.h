@@ -763,6 +763,7 @@ public:
   void FocusWindow01C8Edit();
   void SetFocus(UIWindow* value);
   void OnChatWndCreated();
+  void RefreshItemWindows();
   void FocusFirst();
   void FocusLast();
   void FocusNext();
@@ -851,8 +852,6 @@ struct RenderDiagnostic {
 };
 
 extern RenderDiagnostic g_renderDiagnostic;
-
-void __fastcall RefreshItemWindows(UIWindowMgr* mgr);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(WindowTextEntry) == 0x1C);

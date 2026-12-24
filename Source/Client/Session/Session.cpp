@@ -206,7 +206,7 @@ void CSession::KeepEquipment() {
     }
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00DD8540
@@ -245,7 +245,7 @@ void CSession::RemoveEquipment() {
     }
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00DD8750
@@ -2702,7 +2702,7 @@ void CSession::ResetSwapEquippedItems() {
     this->swapEquippedItems[index].Reset();
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00E2F570
@@ -2712,7 +2712,7 @@ void CSession::ResetSwapCostumeItems() {
     this->swapCostumeItems[index].Reset();
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00E2F5A0
@@ -3022,7 +3022,7 @@ void CSession::UpdateInventoryItem(const ITEM_INFO& item, unsigned char refresh)
   if (it == this->m_inventoryItems.end()) {
     this->m_inventoryItems.push_back(item);
     if (refresh) {
-      RefreshItemWindows(&g_windowMgr);
+      g_windowMgr.RefreshItemWindows();
     }
     return;
   }
@@ -3034,7 +3034,7 @@ void CSession::UpdateInventoryItem(const ITEM_INFO& item, unsigned char refresh)
   }
 
   if (refresh) {
-    RefreshItemWindows(&g_windowMgr);
+    g_windowMgr.RefreshItemWindows();
   }
 }
 
@@ -3432,7 +3432,7 @@ void CSession::FlagInventoryItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_inventoryItems) {
     if (item.itemIndex == id) {
       item.flagged = 1;
-      RefreshItemWindows(&g_windowMgr);
+      g_windowMgr.RefreshItemWindows();
       return;
     }
   }
@@ -3444,7 +3444,7 @@ void CSession::FlagMerchantShopItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_merchantShopItems) {
     if (item.itemIndex == id) {
       item.flagged = 1;
-      RefreshItemWindows(&g_windowMgr);
+      g_windowMgr.RefreshItemWindows();
       return;
     }
   }
@@ -3456,7 +3456,7 @@ void CSession::FlagCartItem(std::uint32_t id) {
   for (ITEM_INFO& item : this->m_cartItems) {
     if (item.itemIndex == id) {
       item.flagged = 1;
-      RefreshItemWindows(&g_windowMgr);
+      g_windowMgr.RefreshItemWindows();
       return;
     }
   }

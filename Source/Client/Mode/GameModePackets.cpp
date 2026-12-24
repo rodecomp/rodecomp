@@ -1859,7 +1859,7 @@ __declspec(noinline) void CGameMode::ClearItemLists(const unsigned char* packet)
   const auto* p = reinterpret_cast<const PACKET_ZC_MOVE_ITEM_FAILED*>(packet);
   g_session.UnflagInventoryItem(p->itemIndex);
   this->inventoryChanged = 1;
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
   g_session.UnflagMerchantShopItem(p->itemIndex);
   g_session.RefreshItem1740Window();
   g_session.UnflagCartItem(p->itemIndex);
@@ -2828,7 +2828,7 @@ __declspec(noinline) void CGameMode::ReceiveItemInventoryList(const unsigned cha
     g_session.UpdateInventoryItem(item, 0);
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D64930
@@ -9622,7 +9622,7 @@ void CGameMode::ReceiveEquipWindowMicroscope4(const unsigned char* packet) {
     );
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
   g_session.m_equipViewLook[0] = p->job;
   g_session.m_equipViewLook[1] = p->sex;
   g_session.m_equipViewLook[2] = p->head;
@@ -9681,7 +9681,7 @@ void CGameMode::ReceiveEquipWindowMicroscope5(const unsigned char* packet) {
     );
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
   g_session.m_equipViewLook[0] = p->job;
   g_session.m_equipViewLook[1] = p->sex;
   g_session.m_equipViewLook[2] = p->head;
@@ -9717,7 +9717,7 @@ void CGameMode::ReceiveEquipWindowMicroscope6(const unsigned char* packet) {
     );
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
   g_session.m_equipViewLook[0] = p->job;
   g_session.m_equipViewLook[1] = p->sex;
   g_session.m_equipViewLook[2] = p->head;
@@ -9794,7 +9794,7 @@ void CGameMode::ReceiveInventoryEquipList(const unsigned char* packet) {
     );
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D2CC80
@@ -9816,7 +9816,7 @@ void CGameMode::ReceiveInventoryEquipList2(const unsigned char* packet) {
     );
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 #pragma pack(push, 1)
@@ -10003,7 +10003,7 @@ void CGameMode::ReceiveInventoryItemFlags(const unsigned char* data) {
     item.placeEtcTab = record->placeEtcTab;
     g_session.UpdateInventoryItem(item, 0);
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D2D140
@@ -10025,7 +10025,7 @@ void CGameMode::ReceiveInventoryEquipList3(const unsigned char* packet) {
     );
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 struct ItemCardSlots {
@@ -13473,7 +13473,7 @@ void CGameMode::ReceiveEquipItemListFlags(const unsigned char* packet) {
     }
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D27EC0
@@ -13516,7 +13516,7 @@ __declspec(noinline) void CGameMode::ReceiveEquipItemList34(const unsigned char*
     }
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D282E0
@@ -13555,7 +13555,7 @@ void CGameMode::ReceiveEquipItemListOld(const unsigned char* data) {
       g_session.UpdateInventoryItem(item, 0);
     }
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D280B0
@@ -13606,7 +13606,7 @@ void CGameMode::ReceiveEquipItemList38(const unsigned char* packet) {
     }
   }
 
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D79500
@@ -24991,7 +24991,7 @@ void CGameMode::ReceiveInventoryNormalListOld(const unsigned char* data) {
     item.refiningLevel = 0;
     g_session.UpdateInventoryItem(item, 0);
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D333F0
@@ -25153,7 +25153,7 @@ void CGameMode::ReceiveInventoryNormalListOld2(const unsigned char* data) {
     item.refiningLevel = 0;
     g_session.UpdateInventoryItem(item, 0);
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D33150
@@ -25180,7 +25180,7 @@ void CGameMode::ReceiveInventoryNormalListOld3(const unsigned char* data) {
     item.expireTime = entries[i].expireTime;
     g_session.UpdateInventoryItem(item, 0);
   }
-  RefreshItemWindows(&g_windowMgr);
+  g_windowMgr.RefreshItemWindows();
 }
 
 // OFFSET: 0x00D343C0
