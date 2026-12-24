@@ -172,7 +172,8 @@ namespace EquipmentProperties {
     /* 0050 */ std::list<CEquipmentProperties*> m_children;
 
     explicit CEquipmentWearable(const ITEM_INFO* item);
-    // INLINED
+    // OFFSET: 0x0068B520
+    // FUNCTION: fn_52925
     ~CEquipmentWearable() override {
       for (CEquipmentProperties* property : this->m_children) {
         delete property;
