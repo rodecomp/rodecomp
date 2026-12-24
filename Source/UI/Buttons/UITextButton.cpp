@@ -1826,7 +1826,7 @@ void UIListBoxNavi::Paint() {
 
     const int x = (3 - this->horizontalOffset);
     const int y = (row * this->lineHeight);
-    this->DrawColoredText(x, y, this->lines[index].c_str(), this->lines[index].size(), color, 0, 12, false);
+    this->DrawColoredText(x, y, this->lines[index].c_str(), this->lines[index].size(), color, TEXT_FONT_FAMILY_DEFAULT, 12, false);
 
     if (this->lineColors[index] == 1) {
       color = 0;
