@@ -26,7 +26,6 @@ public:
   void SendRaw(int bytes, const void* data);
   bool Send(int bytes, const void* data);
   int Read(void* output, int bytes, unsigned char exact);
-  bool ReadPacket(void* output, unsigned short* bytes);
   void Prepend(int bytes, const void* data);
   void ResetDeferred();
   void ResetQueue();
@@ -58,6 +57,7 @@ public:
   short GetPacketType(const char* packet);
   int GetPacketSize(int id);
   bool IsFixedLengthPacket(int id);
+  bool ReadPacket(void* output, unsigned short* bytes);
   bool CheckConnectionRuntime();
   /* 006C */ unsigned char m_replayMode;
 };
