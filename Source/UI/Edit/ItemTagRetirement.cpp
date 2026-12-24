@@ -280,7 +280,7 @@ void UIItemTagCtrl::AddItemTag(const ITEM_INFO& item, unsigned int color) {
     slots = 4;
   }
 
-  const std::uint32_t* cards = item.cards;
+  const int* cards = item.cards;
   for (int index = 0; index < 4; ++index) {
     if (item.cards[index] != 0) {
       slots = 4;

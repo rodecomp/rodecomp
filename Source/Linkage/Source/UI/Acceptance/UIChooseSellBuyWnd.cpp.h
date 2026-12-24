@@ -358,6 +358,7 @@ constexpr auto std::vector<char const *,std::allocator<char const *> >::_Emplace
 }
 
 extern template void std::vector<std::vector<FrameTextSegment>>::_Tidy() noexcept;
+extern template void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const FrameTextKey, FrameTextLines>>>>>>::_Assign_grow(const size_type, const value_type);
 
 template <>
 template <>

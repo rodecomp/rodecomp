@@ -125,7 +125,7 @@ struct ITEM_INFO {
   /* 0010 */ std::int32_t quantity;
   /* 0014 */ int price;
   /* 0018 */ std::int32_t realPrice;
-  /* 001C */ std::uint32_t cards[4];
+  /* 001C */ int cards[4];
   /* 002C */ std::string itemId;
   /* 0044 */ std::string displayName;
   /* 005C */ unsigned char identified;

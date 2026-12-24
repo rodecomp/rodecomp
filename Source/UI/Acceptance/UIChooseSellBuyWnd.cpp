@@ -10257,7 +10257,7 @@ void UIItemCollectionWnd::Paint() {
       const int y = top + 2;
       int slot = 0;
       for (int x = 4; x < 104; x += 25, ++slot) {
-        const int card = static_cast<int>(this->m_item.cards[slot]);
+        const int card = this->m_item.cards[slot];
         if (card > 0) {
           this->DrawItemIconFromId(x, y, FormatOwnedString("%d", card).c_str(), 0);
         } else {
@@ -12255,7 +12255,7 @@ int UIFrameWnd::BuildItemName(
   int& capacity = *remaining;
 
   if (item->identified) {
-    const std::uint32_t* cards = item->cards;
+    const int* cards = item->cards;
     if (item->itemType == TYPE_ARMOR && item->IsApprenticeItem() == true && cards[3] == 1) {
       *cursor += item->Apprentice(*cursor, capacity, 1);
       breaks->push_back(*cursor);
@@ -13288,7 +13288,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     }
     if (g_session.IsPetEgg(std::atoi(item->itemId.c_str())) == 1) {
       std::string state;
-      const std::uint32_t* cards = item->cards;
+      const int* cards = item->cards;
       switch (cards[2]) {
       case PET_RELATIONSHIP_VERY_AWKWARD:
         state = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_WRITE_PET_RELATION_SHIP), LookupMessage(MSI_VERY_AWKWARD)));

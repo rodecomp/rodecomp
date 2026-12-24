@@ -216,7 +216,7 @@ static __forceinline void AddCartPacketItem(std::int16_t index, int amount, int 
   item.damaged = damaged;
   item.refiningLevel = refine;
   item.itemType = type;
-  std::uint32_t* cards = item.cards;
+  int* cards = item.cards;
   cards[0] = card1;
   cards[1] = card2;
   cards[2] = card3;
@@ -243,7 +243,7 @@ static __forceinline void AddMerchantShopPacketItem(std::int16_t index, int amou
   item.damaged = damaged;
   item.refiningLevel = refine;
   item.itemType = type;
-  std::uint32_t* cards = item.cards;
+  int* cards = item.cards;
   cards[0] = card1;
   cards[1] = card2;
   cards[2] = card3;
@@ -311,7 +311,7 @@ static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, 
   item.damaged = damaged;
   item.identified = identified;
   item.refiningLevel = refine;
-  std::uint32_t* cards = item.cards;
+  int* cards = item.cards;
   cards[0] = card1;
   cards[1] = card2;
   cards[2] = card3;
@@ -492,7 +492,7 @@ namespace {
     item.itemIndex = index;
     item.wearLocation = wearState;
     item.quantity = 1;
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     cards[0] = card1;
     cards[1] = card2;
     cards[2] = card3;
@@ -525,7 +525,7 @@ namespace {
     item.itemIndex = index;
     item.wearLocation = wearState;
     item.quantity = 1;
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     cards[0] = card1;
     cards[1] = card2;
     cards[2] = card3;
@@ -586,7 +586,7 @@ namespace {
     item.itemIndex = index;
     item.wearLocation = wearState;
     item.quantity = 1;
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     cards[0] = card1;
     cards[1] = card2;
     cards[2] = card3;

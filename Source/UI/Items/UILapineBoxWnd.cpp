@@ -282,7 +282,7 @@ bool UILapineBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
 
   if (item.IsEquipment() == true && !item.IsApprenticeItem() && !item.HasSpecialCard()) {
     for (int index = 0; index < item.SlotCount(); ++index) {
-      if (index < 4 && static_cast<int>(item.cards[index]) > 0) {
+      if (index < 4 && item.cards[index] > 0) {
         this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_LAPINE_WARNING_HAS_CARD_OR_ENCHANTED)), 0, 0, 0);
         return true;
       }

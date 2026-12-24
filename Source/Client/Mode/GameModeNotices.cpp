@@ -1515,7 +1515,7 @@ void CGameMode::ReceiveCardCompositionResult(const unsigned char* data) {
       break;
     }
 
-    std::uint32_t* cards = equip.cards;
+    int* cards = equip.cards;
     for (int i = 0; i < 4; ++i) {
       if (cards[i] == 0) {
         cards[i] = std::atoi(card.itemId.c_str());
@@ -3416,7 +3416,7 @@ static __forceinline void AddStorageEquipItem(
   item.itemIndex = index;
   item.wearLocation = wearState;
   item.quantity = 1;
-  std::uint32_t* cards = item.cards;
+  int* cards = item.cards;
   cards[0] = card0;
   cards[1] = card1;
   cards[2] = card2;

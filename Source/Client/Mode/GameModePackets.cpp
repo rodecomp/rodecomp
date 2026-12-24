@@ -8805,7 +8805,7 @@ __declspec(noinline) void CGameMode::ReceiveEquipCardChange(const unsigned char*
   const EquipSlots slots = g_session.GetEquipSlots(p->wearState);
   ITEM_INFO item = g_session.GetEquippedItemAt(std::get<0>(slots));
   if (item.itemIndex > 0) {
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     switch (p->equipFlag) {
     case CARD_SLOT_UPDATE_INSERT:
       cards[p->cardSlot] = p->itemId;

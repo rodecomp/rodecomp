@@ -78,7 +78,7 @@ namespace {
     item.itemIndex = index;
     item.wearLocation = wearState;
     item.quantity = 1;
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     cards[0] = card1;
     cards[1] = card2;
     cards[2] = card3;
@@ -111,7 +111,7 @@ namespace {
     item.itemIndex = index;
     item.wearLocation = wearState;
     item.quantity = 1;
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     cards[0] = card1;
     cards[1] = card2;
     cards[2] = card3;
@@ -177,7 +177,7 @@ namespace {
     item.itemIndex = index;
     item.wearLocation = wearState;
     item.quantity = 1;
-    std::uint32_t* cards = item.cards;
+    int* cards = item.cards;
     cards[0] = card1;
     cards[1] = card2;
     cards[2] = card3;
