@@ -1085,7 +1085,7 @@ void CGrannyPc::ResetAppearance() {
   this->pkRank = 0;
   this->pkTotal = 0;
   this->render.isCharacter = 1;
-  this->shadowTexture = g_texMgr.CreateTexture(35, 35, 1, false, false);
+  this->shadowTexture = g_texMgr.CreateTexture(35, 35, TextureFormat::A4R4G4B4, false, false);
   this->attachmentPositions.resize(4900);
 }
 
@@ -4110,16 +4110,16 @@ void CPlayer::ReapplySkillEffects() {
         } else {
           switch (value) {
           case TETRA_BALL_FIRE:
-            ball->AddBall(0x4EE, type - 0x16B);
+            ball->AddBall(EF_TETRA_VORTEX_BALL_1, type - 0x16B);
             break;
           case TETRA_BALL_WIND:
-            ball->AddBall(0x4F0, type - 0x16B);
+            ball->AddBall(EF_TETRA_VORTEX_BALL_3, type - 0x16B);
             break;
           case TETRA_BALL_WATER:
-            ball->AddBall(0x4EF, type - 0x16B);
+            ball->AddBall(EF_TETRA_VORTEX_BALL_2, type - 0x16B);
             break;
           case TETRA_BALL_EARTH:
-            ball->AddBall(0x4F1, type - 0x16B);
+            ball->AddBall(EF_TETRA_VORTEX_BALL_4, type - 0x16B);
             break;
           }
         }
