@@ -3,6 +3,7 @@
 
 #include "Contents/Ground/GroundGeometry.h"
 #include "Resource/World/TerrainResource.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <cstdint>
 #include <vector>
@@ -31,10 +32,10 @@ struct WorldSpatialTree {
 
   /* 0000 */ WorldSpatialTree* parent;
   /* 0004 */ WorldSpatialTree* children[4];
-  /* 0014 */ float minimum[3];
-  /* 0020 */ float maximum[3];
-  /* 002C */ float center[3];
-  /* 0038 */ float halfSize[3];
+  /* 0014 */ ZeroVector3d minimum;
+  /* 0020 */ ZeroVector3d maximum;
+  /* 002C */ ZeroVector3d center;
+  /* 0038 */ ZeroVector3d halfSize;
   /* 0044 */ int dirty;
   /* 0048 */ std::vector<C3dActor*> objects;
   /* 0054 */ GroundGeometry* ground;
@@ -46,11 +47,11 @@ struct WorldSpatialTree {
 // OFFSET: 0x00AC8590
 // FUNCTION: fn_17674
 inline void WorldSpatialTree::BindTerrain(C3dAttr& resource, int depth) {
-  const float minimumZ = this->minimum[2];
+  const float minimumZ = this->minimum.z;
   this->dirty = 1;
   this->terrain = &resource;
-  resource.SpatialCell(this->minimum[0], minimumZ, this->terrainCells[0], this->terrainCells[1]);
-  this->terrain->SpatialCell(this->maximum[0], this->maximum[2], this->terrainCells[2], this->terrainCells[3]);
+  resource.SpatialCell(this->minimum.x, minimumZ, this->terrainCells[0], this->terrainCells[1]);
+  this->terrain->SpatialCell(this->maximum.x, this->maximum.z, this->terrainCells[2], this->terrainCells[3]);
 
   if (depth != 5) {
     for (unsigned index = 0; index < 4; ++index) {
@@ -62,11 +63,11 @@ inline void WorldSpatialTree::BindTerrain(C3dAttr& resource, int depth) {
 // OFFSET: 0x00AC8620
 // FUNCTION: fn_17675
 inline void WorldSpatialTree::BindGround(GroundGeometry& resource, int depth) {
-  const float minimumZ = this->minimum[2];
+  const float minimumZ = this->minimum.z;
   this->dirty = 1;
   this->ground = &resource;
-  resource.SpatialCell(this->minimum[0], minimumZ, this->groundCells[0], this->groundCells[1]);
-  this->ground->SpatialCell(this->maximum[0], this->maximum[2], this->groundCells[2], this->groundCells[3]);
+  resource.SpatialCell(this->minimum.x, minimumZ, this->groundCells[0], this->groundCells[1]);
+  this->ground->SpatialCell(this->maximum.x, this->maximum.z, this->groundCells[2], this->groundCells[3]);
 
   if (depth != 5) {
     for (unsigned index = 0; index < 4; ++index) {

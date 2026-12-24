@@ -176,8 +176,8 @@ void WorldSpatialTree::RefreshBounds(int depth) {
     float terrainMaximum;
     this->ground->HeightBounds(this->groundCells, groundMinimum, groundMaximum);
     this->terrain->HeightBounds(this->terrainCells, terrainMinimum, terrainMaximum);
-    this->maximum[1] = terrainMaximum > groundMaximum ? terrainMaximum : groundMaximum;
-    this->minimum[1] = terrainMinimum < groundMinimum ? terrainMinimum : groundMinimum;
+    this->maximum.y = terrainMaximum > groundMaximum ? terrainMaximum : groundMaximum;
+    this->minimum.y = terrainMinimum < groundMinimum ? terrainMinimum : groundMinimum;
 
     auto object = this->objects.begin();
 
@@ -185,14 +185,14 @@ void WorldSpatialTree::RefreshBounds(int depth) {
       if (*object) {
         const float low = (*object)->minimum[1];
 
-        if (this->minimum[1] > low) {
-          this->minimum[1] = low;
+        if (this->minimum.y > low) {
+          this->minimum.y = low;
         }
 
         const float high = (*object)->maximum[1];
 
-        if (high > this->maximum[1]) {
-          this->maximum[1] = high;
+        if (high > this->maximum.y) {
+          this->maximum.y = high;
         }
 
         ++object;
@@ -202,20 +202,20 @@ void WorldSpatialTree::RefreshBounds(int depth) {
     WorldSpatialTree* node = this;
     const float averageHalf = g_depthAverageHalf;
     do {
-      if (node->minimum[1] > this->minimum[1]) {
-        node->minimum[1] = this->minimum[1];
+      if (node->minimum.y > this->minimum.y) {
+        node->minimum.y = this->minimum.y;
       }
 
-      if (node->maximum[1] < this->maximum[1]) {
-        node->maximum[1] = this->maximum[1];
+      if (node->maximum.y < this->maximum.y) {
+        node->maximum.y = this->maximum.y;
       }
 
-      node->halfSize[0] = node->maximum[0] - node->center[0];
-      const float halfZ = node->maximum[2] - node->center[2];
-      const float middleY = (node->maximum[1] + node->minimum[1]) * averageHalf;
-      node->center[1] = middleY;
-      node->halfSize[2] = halfZ;
-      node->halfSize[1] = node->maximum[1] - middleY;
+      node->halfSize.x = node->maximum.x - node->center.x;
+      const float halfZ = node->maximum.z - node->center.z;
+      const float middleY = (node->maximum.y + node->minimum.y) * averageHalf;
+      node->center.y = middleY;
+      node->halfSize.z = halfZ;
+      node->halfSize.y = node->maximum.y - middleY;
       node = node->parent;
     } while (node);
   } else {
@@ -233,12 +233,12 @@ void CWorld::InitializeSpatial() {
   this->ClearChildren();
   const int halfWidth = this->ground->width / 2;
   const int halfHeight = this->ground->height / 2;
-  this->spatial.minimum[0] = static_cast<float>(-halfWidth) * this->ground->cellSize;
-  this->spatial.maximum[0] = static_cast<float>(this->ground->width - halfWidth) * this->ground->cellSize - 1.0f;
-  this->spatial.minimum[2] = static_cast<float>(-halfHeight) * this->ground->cellSize;
-  this->spatial.maximum[2] = static_cast<float>(this->ground->height - halfHeight) * this->ground->cellSize - 1.0f;
-  this->spatial.center[0] = 0;
-  this->spatial.center[2] = 0;
+  this->spatial.minimum.x = static_cast<float>(-halfWidth) * this->ground->cellSize;
+  this->spatial.maximum.x = static_cast<float>(this->ground->width - halfWidth) * this->ground->cellSize - 1.0f;
+  this->spatial.minimum.z = static_cast<float>(-halfHeight) * this->ground->cellSize;
+  this->spatial.maximum.z = static_cast<float>(this->ground->height - halfHeight) * this->ground->cellSize - 1.0f;
+  this->spatial.center.x = 0;
+  this->spatial.center.z = 0;
   this->spatial.Subdivide(0);
 
   for (auto it = this->models.begin(); it != this->models.end(); ++it) {
@@ -269,7 +269,7 @@ void WorldSpatialTree::InsertModel(C3dActor* model, int depth) {
   }
 
   for (int index = 0; index < 4; ++index) {
-    if (IntersectsBounds(model->oriented, this->children[index]->minimum)) {
+    if (IntersectsBounds(model->oriented, &this->children[index]->minimum.x)) {
       this->children[index]->InsertModel(model, depth + 1);
     }
   }
@@ -289,7 +289,7 @@ void WorldSpatialTree::InsertModelAfter(C3dActor* model, int depth) {
   }
 
   for (int index = 0; index < 4; ++index) {
-    if (IntersectsBounds(model->oriented, this->children[index]->minimum)) {
+    if (IntersectsBounds(model->oriented, &this->children[index]->minimum.x)) {
       this->children[index]->InsertModel(model, depth + 1);
     }
   }

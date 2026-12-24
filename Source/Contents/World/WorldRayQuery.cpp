@@ -172,7 +172,7 @@ void WorldRayQuery::Collect(const WorldRay& ray, WorldSpatialTree* root) {
     constexpr int childCount = 4;
     constexpr int firstChildDepth = 1;
     for (int index = 0; index < childCount; ++index) {
-      if (root->children[index] && this->Intersects(root->children[index]->minimum)) {
+      if (root->children[index] && this->Intersects(&root->children[index]->minimum.x)) {
         this->CollectNode(root->children[index], firstChildDepth);
       }
     }
@@ -186,7 +186,7 @@ int WorldRayQuery::IntersectsNode(const WorldSpatialTree* node) const {
     return 0;
   }
 
-  return this->Intersects(node->minimum);
+  return this->Intersects(&node->minimum.x);
 }
 
 // OFFSET: 0x00AC7750
@@ -204,7 +204,7 @@ void WorldRayQuery::Collect(const float* ray, WorldSpatialTree* root) {
 
   if (root) {
     for (int index = 0; index < 4; ++index) {
-      if (root->children[index] && this->Intersects(root->children[index]->minimum)) {
+      if (root->children[index] && this->Intersects(&root->children[index]->minimum.x)) {
         this->CollectNode(root->children[index], 1);
       }
     }
@@ -218,7 +218,7 @@ void WorldRayQuery::CollectNode(WorldSpatialTree* node, int depth) {
     if (!child) {
       return 0;
     }
-    return this->Intersects(child->minimum);
+    return this->Intersects(&child->minimum.x);
   };
   if (!node) {
     return;
