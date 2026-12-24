@@ -24,12 +24,12 @@ __declspec(safebuffers) void CGameMode::MarkWorldOcclusion() {
   g_renderer->Ray(screenX, screenY, &this->camera->frame.eye.x, this->camera->frame.inverse.values, ray);
 
   float actorRay[7];
-  actorRay[3] = ray[3];
-  actorRay[4] = ray[4];
-  actorRay[5] = ray[5];
-  actorRay[0] = ray[0];
-  actorRay[1] = ray[1];
-  actorRay[2] = ray[2];
+  for (int i = 3; i < 6; ++i) {
+    actorRay[i] = ray[i];
+  }
+  for (int i = 0; i < 3; ++i) {
+    actorRay[i] = ray[i];
+  }
   actorRay[6] = (this->scene->player->placement.position.y + this->camera->camera.distance) - 16.0f;
   query.Collect(ray, &this->scene->spatial);
 
