@@ -14,7 +14,7 @@
 UICheckBox::UICheckBox() : UIWindow(0) {
   this->m_disabled = 0;
   this->geometry.state = CHECKBOX_UNCHECKED;
-  this->geometry.id = 213;
+  this->geometry.id = ID_CHECK;
   this->m_hidden = 0;
   this->m_notify = 0;
   this->m_color = 0;
