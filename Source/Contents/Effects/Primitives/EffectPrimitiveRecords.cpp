@@ -10,9 +10,7 @@ void CEffectPrim::InitSegment() {
   constexpr int colorChannelBits = 8;
   for (int index = 0; index < this->state.numSegment; ++index) {
     EffectPrimitiveRecord& record = this->state.records[index];
-    record.position.x = this->placement.position.x;
-    record.position.y = this->placement.position.y;
-    record.position.z = this->placement.position.z;
+    record.position = this->placement.position;
     for (int corner = 0; corner < 4; ++corner) {
       record.corners[corner].x = this->state.segPos[corner].x;
       record.corners[corner].y = this->state.segPos[corner].y;
