@@ -3039,9 +3039,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       if (c != 0) {
         this->isTrickDead = 1;
         if (this->GetMonsterTransformJob() > 0) {
-          this->SetAction(MONSTER_SPRITE_ACTION_DEAD, 4, 1);
+          this->SetAction(MONSTER_SPRITE_ACTION_DEAD, 4, MT_ONETIME);
         } else {
-          this->SetAction(this->WeaponActionBase(3), 4, 1);
+          this->SetAction(this->WeaponActionBase(ST_DEAD), 4, MT_ONETIME);
         }
         this->render.isMotionFreezed = true;
       } else {
@@ -3501,7 +3501,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       } else {
         this->SetTransformJob(-1, this->TransformSlot(static_cast<int>(b)));
         if (this->render.state == ST_DEAD) {
-          this->SetAction(this->WeaponActionBase(3), 4, 1);
+          this->SetAction(this->WeaponActionBase(ST_DEAD), 4, MT_ONETIME);
         }
       }
       break;
@@ -4605,7 +4605,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
     }
     this->SendMsg(nullptr, AM_STOPMOVE, cellX, cellY, 15, 0, 0, 0);
-    this->SetAction(this->render.animation, 6, 1);
+    this->SetAction(this->render.animation, 6, MT_ONETIME);
     this->render.curMotion = 7;
     this->render.isMotionFreezed = true;
     break;

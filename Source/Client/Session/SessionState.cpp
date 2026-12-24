@@ -259,7 +259,7 @@ void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
     ITEM_INFO equipped = g_session.FindItemByIdentity(item.itemIndex, location);
     if (equipped.itemIndex > 0) {
       const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF, 7, 0, 0);
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF, CHAT_MESSAGE_EQUIP, 0, 0);
     }
     this->SetSwapArrowIndex(0);
   } else {

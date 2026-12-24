@@ -21,6 +21,7 @@
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Items/UIEquipWnd.h"
+#include "Contents/Items/ItemType.h"
 
 #include <cstdint>
 #include <cstring>
@@ -1000,7 +1001,7 @@ void CSession::SetPetInfoAlert(bool enabled) {
 void CSession::CollectCardItems() {
   this->m_cardItems.clear();
   for (std::list<ITEM_INFO>::iterator it = this->m_inventoryItems.begin(); it != this->m_inventoryItems.end(); ++it) {
-    if (it->itemType == 6) {
+    if (it->itemType == TYPE_CARD) {
       this->m_cardItems.push_back(*it);
     }
   }

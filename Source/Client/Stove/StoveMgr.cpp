@@ -21,6 +21,7 @@
 #include "Utility/Text/FormatString.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
+#include "Contents/Items/ItemType.h"
 
 #include <algorithm>
 #include <array>
@@ -287,7 +288,7 @@ void FetchProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackResu
       item.itemIndex = 0xFFFFFFFF;
       item.price = static_cast<int>(product.GetSalePrice());
       item.realPrice = static_cast<int>(product.GetSalePrice());
-      item.itemType = 4;
+      item.itemType = TYPE_ARMOR;
       item.identified = 1;
       item.damaged = 0;
       item.refiningLevel = 0;
@@ -403,7 +404,7 @@ void CategoryProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackR
       item.itemIndex = 0xFFFFFFFF;
       item.price = static_cast<int>(product.GetSalePrice());
       item.realPrice = static_cast<int>(product.GetSalePrice());
-      item.itemType = 4;
+      item.itemType = TYPE_ARMOR;
       item.identified = 1;
       item.damaged = 0;
       item.refiningLevel = 0;
