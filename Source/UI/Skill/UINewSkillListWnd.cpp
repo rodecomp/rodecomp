@@ -31,6 +31,7 @@
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Chat/UINewChatWnd.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/UITextViewer.h"
 #include "UI/Window/InputFocus.h"
@@ -52,6 +53,7 @@
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "Client/Mode/CMode.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -932,7 +934,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
 
   this->m_resizer = new UIResizer();
   this->m_resizer->SetSize(16, 16);
-  this->m_resizer->SetDirection(3);
+  this->m_resizer->SetDirection(RESIZE_BOTTOM);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
   this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
@@ -1314,8 +1316,8 @@ void UINewSkillListWnd::LayoutButtons() {
   cancel->SetDisabled(!this->m_locked);
   cancel->Invalidate();
   if (!this->m_locked) {
-    this->m_planButtons[0]->SetState(0);
-    this->m_planButtons[1]->SetState(0);
+    this->m_planButtons[0]->SetState(BUTTON_STATE_NORMAL);
+    this->m_planButtons[1]->SetState(BUTTON_STATE_NORMAL);
   }
 
   int i;
@@ -1401,7 +1403,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       g_windowMgr.CloseWindow(WID_SKILLLISTWND);
       break;
     case ID_APPLY:
-      if (g_windowMgr.Confirm(LookupMessage(MSI_APPLY_SKILL_UP), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_APPLY_SKILL_UP), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         this->ApplySkillPoints();
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         if (ChatWindow()) {
@@ -1454,7 +1456,7 @@ int UINewSkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       break;
     }
     default: {
-      g_session.SetOption(7, 1);
+      g_session.SetOption(SESSION_OPTION_SAVE_USESKILL_LEVELS, 1);
       const unsigned int offset = static_cast<unsigned int>(a) - 42;
       CSkillInfo skill = this->SkillAt(this->m_columns * this->m_firstRow + (offset > 41 ? static_cast<unsigned int>(a) : offset), false);
       const int id = skill.id;
