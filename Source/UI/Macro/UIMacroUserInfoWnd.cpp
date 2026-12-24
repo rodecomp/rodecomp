@@ -24,6 +24,7 @@
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Layout/SnapMgr.h"
 #include "Contents/UserData/NormalItemSlots.h"
@@ -130,9 +131,9 @@ void UIMacroReporterWnd::AddActorRow(int aid, std::string name) {
   }
 
   auto* btn1 = new UIBitmapButton();
-  btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_on.bmp", 0, 0);
-  btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_off.bmp", 1, 0);
-  btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_off.bmp", 2, 0);
+  btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_on.bmp", BUTTON_STATE_NORMAL, 0);
+  btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_off.bmp", BUTTON_STATE_HOVER, 0);
+  btn1->SetBitmap("유저인터페이스\\basic_interface\\que_close_off.bmp", BUTTON_STATE_PRESSED, 0);
   btn1->SetSize(btn1->BitmapWidth(), btn1->BitmapHeight());
   btn1->SetId(ID_DELETE);
   btn1->m_argument = aid;

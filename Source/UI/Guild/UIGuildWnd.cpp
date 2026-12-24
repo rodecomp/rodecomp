@@ -25,6 +25,7 @@
 #include "Script/LuaScript.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Guild/UIAgitWnd.h"
 #include "UI/Guild/UIGuildHelperWnd.h"
@@ -999,7 +1000,7 @@ void UIGuildTotalInfoWnd::OnCreate(int, int) {
   this->m_visibleRows = 12;
   this->m_scrollable = 0;
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 15, 63, 1, this->geometry.height - 87);
+  this->m_scrollBar->Configure(this->geometry.width - 15, 63, SCROLLBAR_VERTICAL, this->geometry.height - 87);
   this->AddChild(this->m_scrollBar);
 
   for (int index = 0; index < 12; ++index) {
@@ -1029,7 +1030,7 @@ void UIGuildBanishedMemberWnd::OnCreate(int, int) {
   this->m_visibleRows = 11;
   this->m_scrollable = 0;
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 15, 63, 1, this->geometry.height - 87);
+  this->m_scrollBar->Configure(this->geometry.width - 15, 63, SCROLLBAR_VERTICAL, this->geometry.height - 87);
   this->AddChild(this->m_scrollBar);
 
   for (int index = 0; index < 11; ++index) {
@@ -1079,9 +1080,9 @@ void UIGuildInfoManageWnd::OnCreate(int, int) {
   {
     const std::string prefix("유저인터페이스\\");
     this->m_editButton = new UIBitmapButton();
-    this->m_editButton->SetBitmap((prefix + "btn_edit" + ".bmp").c_str(), 0, 0);
-    this->m_editButton->SetBitmap((prefix + "btn_edit_a" + ".bmp").c_str(), 1, 0);
-    this->m_editButton->SetBitmap((prefix + "btn_edit_b" + ".bmp").c_str(), 2, 0);
+    this->m_editButton->SetBitmap((prefix + "btn_edit" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_editButton->SetBitmap((prefix + "btn_edit_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_editButton->SetBitmap((prefix + "btn_edit_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_editButton->SetSize(this->m_editButton->BitmapWidth(), this->m_editButton->BitmapHeight());
     if (g_guildInfo.isMaster) {
       this->m_editButton->Move(RightAligned(this, this->m_editButton, 8), 69);
@@ -1092,9 +1093,9 @@ void UIGuildInfoManageWnd::OnCreate(int, int) {
     this->AddChild(this->m_editButton);
 
     this->m_disbandButton = new UIBitmapButton();
-    this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand.bmp", 0, 0);
-    this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand_a.bmp", 1, 0);
-    this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand_b.bmp", 2, 0);
+    this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand_a.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_disbandButton->SetBitmap("유저인터페이스\\btn_disBand_b.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_disbandButton->SetSize(this->m_disbandButton->BitmapWidth(), this->m_disbandButton->BitmapHeight());
     if (g_guildInfo.isMaster) {
       this->m_disbandButton->Move(RightAligned(this, this->m_disbandButton, 15), BottomAligned(this, this->m_disbandButton, 5));
@@ -1867,9 +1868,9 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
     for (int index = 0; index < 6; ++index) {
       UIBitmapButton** button = &this->m_rowButtons[index];
       *button = new UIBitmapButton();
-      (*button)->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), 0, 0);
-      (*button)->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), 1, 0);
-      (*button)->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), 2, 0);
+      (*button)->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      (*button)->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      (*button)->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       (*button)->SetSize((*button)->BitmapWidth(), (*button)->BitmapHeight());
       (*button)->Move(142, index * 36 + 82);
       (*button)->SetId(ID_OPEN_MEMBER_POS_COMBO);
@@ -1878,7 +1879,7 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
   }
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 16, 43, 1, this->m_rowSpacing + 241);
+  this->m_scrollBar->Configure(this->geometry.width - 16, 43, SCROLLBAR_VERTICAL, this->m_rowSpacing + 241);
   this->AddChild(this->m_scrollBar);
 
   {
@@ -1886,10 +1887,10 @@ void UIGuildMemberManageWnd::OnCreate(int, int) {
     int x = this->geometry.width - 61;
     int y = this->geometry.height - 23;
     this->m_button = new UIBitmapButton();
-    this->m_button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), 0, 0);
-    this->m_button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    this->m_button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), 2, 0);
-    this->m_button->SetBitmap((prefix + "btn_ok_dis" + ".bmp").c_str(), 3, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok_dis" + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
     this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
     if (g_guildInfo.isMaster && !this->membersByCharacterId.empty()) {
       this->m_button->Move(x, y);
@@ -1936,9 +1937,9 @@ void UIAgitMessageBox::InitializeMessageBox(const char* text, int width, int hei
 
   for (int index = 0; index < 2; ++index) {
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(this->geometry.width - (button->BitmapWidth() + 5) * (2 - index), height - 24);
     button->SetId(ids[index]);
@@ -2149,9 +2150,9 @@ void UIGuildNoticeWnd::OnCreate(int, int) {
 
   const std::string prefix("유저인터페이스\\");
   this->m_sendButton = new UIBitmapButton();
-  this->m_sendButton->SetBitmap((prefix + "btn_send" + ".bmp").c_str(), 0, 0);
-  this->m_sendButton->SetBitmap((prefix + "btn_send_a" + ".bmp").c_str(), 1, 0);
-  this->m_sendButton->SetBitmap((prefix + "btn_send_b" + ".bmp").c_str(), 2, 0);
+  this->m_sendButton->SetBitmap((prefix + "btn_send" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_sendButton->SetBitmap((prefix + "btn_send_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_sendButton->SetBitmap((prefix + "btn_send_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_sendButton->SetSize(this->m_sendButton->BitmapWidth(), this->m_sendButton->BitmapHeight());
 
   if (g_guildInfo.isMaster != 0) {
@@ -2426,7 +2427,7 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
   g_guildInfo.skillsRequested = 1;
   g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_SKILLS, 0, 0, 0);
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 15, 41, 1, this->geometry.height - 70);
+  this->m_scrollBar->Configure(this->geometry.width - 15, 41, SCROLLBAR_VERTICAL, this->geometry.height - 70);
   this->AddChild(this->m_scrollBar);
   this->m_columns = 1;
   this->m_visibleRows = (height - 62) / 32;
@@ -2438,9 +2439,9 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
     std::string pressed("유저인터페이스\\basic_interface\\skill_up_c.bmp");
     for (int index = 0; index < 7; ++index) {
       this->m_levelUpButtons[index] = new UIBitmapButton();
-      this->m_levelUpButtons[index]->SetBitmap(normal.c_str(), 0, 0);
-      this->m_levelUpButtons[index]->SetBitmap(hover.c_str(), 1, 0);
-      this->m_levelUpButtons[index]->SetBitmap(pressed.c_str(), 2, 0);
+      this->m_levelUpButtons[index]->SetBitmap(normal.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_levelUpButtons[index]->SetBitmap(hover.c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_levelUpButtons[index]->SetBitmap(pressed.c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_levelUpButtons[index]->SetSize(this->m_levelUpButtons[index]->BitmapWidth(), this->m_levelUpButtons[index]->BitmapHeight());
       this->m_levelUpButtons[index]->Move(78, index * 34 + 45);
       this->m_levelUpButtons[index]->SetId(ids[index]);
@@ -2453,9 +2454,9 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
     std::string bitmap("유저인터페이스\\basic_interface\\arw_left.bmp");
     for (int index = 0; index < 7; ++index) {
       this->m_previousButtons[index] = new UIBitmapButton();
-      this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), 0, 0);
-      this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), 1, 0);
-      this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), 2, 0);
+      this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_previousButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_previousButtons[index]->SetSize(this->m_previousButtons[index]->BitmapWidth(), this->m_previousButtons[index]->BitmapHeight());
       this->m_previousButtons[index]->Move(112, index * 34 + 58);
       this->m_previousButtons[index]->SetId(ids[index]);
@@ -2468,9 +2469,9 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
     std::string bitmap("유저인터페이스\\basic_interface\\arw_right.bmp");
     for (int index = 0; index < 7; ++index) {
       this->m_nextButtons[index] = new UIBitmapButton();
-      this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), 0, 0);
-      this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), 1, 0);
-      this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), 2, 0);
+      this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_nextButtons[index]->SetBitmap(bitmap.c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_nextButtons[index]->SetSize(this->m_nextButtons[index]->BitmapWidth(), this->m_nextButtons[index]->BitmapHeight());
       this->m_nextButtons[index]->Move(192, index * 34 + 58);
       this->m_nextButtons[index]->SetId(ids[index]);
@@ -2492,9 +2493,9 @@ void UIGuildSkillWnd::OnCreate(int, int height) {
     for (int index = 0; index < 2; ++index) {
       UIBitmapButton** button = &this->m_actionButtons[index];
       *button = new UIBitmapButton();
-      (*button)->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-      (*button)->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-      (*button)->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+      (*button)->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      (*button)->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      (*button)->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       (*button)->SetSize((*button)->BitmapWidth(), (*button)->BitmapHeight());
       (*button)->Move(positions[index][0], positions[index][1]);
       (*button)->SetId(ids[index]);
@@ -3032,9 +3033,9 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       } else {
         const std::string prefix("유저인터페이스\\basic_interface\\");
         this->m_rowButtons[index] = new UIBitmapButton();
-        this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), 0, 0);
-        this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), 1, 0);
-        this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), 2, 0);
+        this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+        this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+        this->m_rowButtons[index]->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
         this->m_rowButtons[index]->SetSize(this->m_rowButtons[index]->BitmapWidth(), this->m_rowButtons[index]->BitmapHeight());
         this->m_rowButtons[index]->Move(142, (this->m_rowSpacing + 36) * index + this->m_rowSpacing + 82);
         this->m_rowButtons[index]->SetId(ID_OPEN_MEMBER_POS_COMBO);
@@ -3084,7 +3085,7 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
   this->m_visibleRows = 11;
   this->m_scrollable = 0;
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 15, 41, 1, this->geometry.height - 70);
+  this->m_scrollBar->Configure(this->geometry.width - 15, 41, SCROLLBAR_VERTICAL, this->geometry.height - 70);
   this->AddChild(this->m_scrollBar);
 
   if (g_guildInfo.isMaster) {
@@ -3165,10 +3166,10 @@ void UIGuildPositionManageWnd::OnCreate(int, int) {
     int x = this->geometry.width - 61;
     int y = this->geometry.height - 23;
     this->m_button = new UIBitmapButton();
-    this->m_button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), 0, 0);
-    this->m_button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    this->m_button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), 2, 0);
-    this->m_button->SetBitmap((prefix + "btn_ok_dis" + ".bmp").c_str(), 3, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+    this->m_button->SetBitmap((prefix + "btn_ok_dis" + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
     this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
     if (g_guildInfo.isMaster && !this->m_positionMap.empty()) {
       this->m_button->Move(x, y);

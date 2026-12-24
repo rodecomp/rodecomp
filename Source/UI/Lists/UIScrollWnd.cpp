@@ -289,10 +289,10 @@ RenderPrimitive* UIScrollWnd::BuildPrimitive(int x, int y, int sourceX, int sour
 // FUNCTION: fn_13783
 void UIScrollWnd::OnCreate(int width, int height) {
   this->horizontalBar = new UIScrollBar();
-  this->horizontalBar->Configure(0, height - this->scrollBarHeight, 0, width - this->scrollBarWidth);
+  this->horizontalBar->Configure(0, height - this->scrollBarHeight, SCROLLBAR_HORIZONTAL, width - this->scrollBarWidth);
   this->AddChild(this->horizontalBar);
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(width - this->scrollBarWidth, 0, 1, height - this->scrollBarHeight);
+  this->scrollBar->Configure(width - this->scrollBarWidth, 0, SCROLLBAR_VERTICAL, height - this->scrollBarHeight);
   this->AddChild(this->scrollBar);
 }
 

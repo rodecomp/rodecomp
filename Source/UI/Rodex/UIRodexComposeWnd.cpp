@@ -5,6 +5,7 @@
 #include "Render/Text/TextContext.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Lists/ScrollBarState.h"
+#include "UI/Lists/UIScrollBar.h"
 #include "Client/Mode/CMode.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -35,6 +36,7 @@
 #include "UI/Window/WindowBorder.h"
 #include "Utility/Text/GroupedInteger.h"
 #include "UI/Buttons/UIBasicButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/InputFocus.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Contents/Map/MapSkyMgr.h"
@@ -173,7 +175,7 @@ void UIRodexComposeWnd::InsertSkillTag(int tagId) {
 void UIRodexEditCtrl3::OnCreate(int width, int height) {
   auto* scrollBar = new UIRodexScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(width - 5, 0, 1, height);
+  scrollBar->Configure(width - 5, 0, SCROLLBAR_VERTICAL, height);
   this->AddChild(this->scrollBar);
 }
 
@@ -617,10 +619,10 @@ void UIRodexComposeWnd::OnCreate(int, int) {
   this->AddChild(this->m_confirmedRecipientEdit);
 
   this->m_confirmRecipientButton = new UIBmpTextButton();
-  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_out.bmp", 0, 0);
-  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_over.bmp", 1, 0);
-  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_press.bmp", 2, 0);
-  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_press.bmp", 3, 0);
+  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_press.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_confirmRecipientButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_confirm_id_empty_press.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_confirmRecipientButton->SetSize(this->m_confirmRecipientButton->BitmapWidth(), this->m_confirmRecipientButton->BitmapHeight());
   {
     const int textWidth = this->TextWidth(LookupMessage(MSI_RODEX_BUTTON_CONFIRM_ID), 0, 0, 12, 0, 0);

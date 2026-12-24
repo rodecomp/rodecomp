@@ -5,6 +5,7 @@
 #include "UI/Window/WindowPolicy.h"
 #include "Render/DeviceContext/DeviceContext.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Items/UIItemStoreComboBox.h"
 #include "UI/Lists/UIListBox.h"
@@ -65,9 +66,9 @@ void UIComboBoxDefWnd::OnCreate(int, int) {
   const std::string path = "유저인터페이스\\basic_interface\\";
 
   this->button = new UIBitmapButton();
-  this->button->SetBitmap((path + "txtbox_btn_a" + ".bmp").c_str(), 0, 0);
-  this->button->SetBitmap((path + "txtbox_btn_b" + ".bmp").c_str(), 1, 0);
-  this->button->SetBitmap((path + "txtbox_btn_c" + ".bmp").c_str(), 2, 0);
+  this->button->SetBitmap((path + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->button->SetBitmap((path + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->button->SetBitmap((path + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
 
   this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
@@ -99,9 +100,9 @@ void UIComboBox_BmpWnd::Create(int width, int height, const char* path, const ch
   const std::string base(path);
 
   this->button = new UIBitmapButton();
-  this->button->SetBitmap((base + "_out.bmp").c_str(), 0, 0);
-  this->button->SetBitmap((base + "_over.bmp").c_str(), 1, 0);
-  this->button->SetBitmap((base + "_press.bmp").c_str(), 2, 0);
+  this->button->SetBitmap((base + "_out.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->button->SetBitmap((base + "_over.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->button->SetBitmap((base + "_press.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
@@ -303,9 +304,9 @@ void UIComboBoxDef2Wnd::OnCreate(int width, int) {
   }
 
   this->button = new UIBitmapButton();
-  this->button->SetBitmap((path + "btn_dropdown_out" + ".bmp").c_str(), 0, 0);
-  this->button->SetBitmap((path + "btn_dropdown_over" + ".bmp").c_str(), 1, 0);
-  this->button->SetBitmap((path + "btn_dropdown_press" + ".bmp").c_str(), 2, 0);
+  this->button->SetBitmap((path + "btn_dropdown_out" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->button->SetBitmap((path + "btn_dropdown_over" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->button->SetBitmap((path + "btn_dropdown_press" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
 
   this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
@@ -377,9 +378,9 @@ void UINewComboBoxCtrl::Select(int index) {
 void UINewComboBoxCtrl::OnCreate(int, int) {
   const std::string base = "유저인터페이스\\basic_interface\\txtbox_btn_";
   this->button = new UIBitmapButton();
-  this->button->SetBitmap((base + "a.bmp").c_str(), 0, 0);
-  this->button->SetBitmap((base + "b.bmp").c_str(), 1, 0);
-  this->button->SetBitmap((base + "c.bmp").c_str(), 2, 0);
+  this->button->SetBitmap((base + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->button->SetBitmap((base + "b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->button->SetBitmap((base + "c.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
   this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
   this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);

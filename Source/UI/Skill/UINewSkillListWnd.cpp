@@ -26,6 +26,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "Script/LuaScript.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIResizer.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/UITabControl.h"
@@ -856,7 +857,7 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
   }
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 15, 20, 1, this->geometry.height - this->m_topMargin - this->m_bottomMargin);
+  this->m_scrollBar->Configure(this->geometry.width - 15, 20, SCROLLBAR_VERTICAL, this->geometry.height - this->m_topMargin - this->m_bottomMargin);
   this->m_scrollBar->Move(this->geometry.width - 15, 20);
   this->m_scrollBar->Resize(this->m_scrollBar->geometry.width, this->geometry.height - this->m_topMargin - this->m_bottomMargin);
   this->AddChild(this->m_scrollBar);
@@ -867,9 +868,9 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
     std::string pressed = "유저인터페이스\\basic_interface\\skill_up_c.bmp";
     for (int i = 0; i < 10; ++i) {
       this->m_btnLevelUp[i] = new UIBitmapButton();
-      this->m_btnLevelUp[i]->SetBitmap(normal.c_str(), 0, 0);
-      this->m_btnLevelUp[i]->SetBitmap(hover.c_str(), 1, 0);
-      this->m_btnLevelUp[i]->SetBitmap(pressed.c_str(), 2, 0);
+      this->m_btnLevelUp[i]->SetBitmap(normal.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_btnLevelUp[i]->SetBitmap(hover.c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_btnLevelUp[i]->SetBitmap(pressed.c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_btnLevelUp[i]->SetSize(this->m_btnLevelUp[i]->BitmapWidth(), this->m_btnLevelUp[i]->BitmapHeight());
       this->m_btnLevelUp[i]->Move(78, 21 + i * 32);
       this->m_btnLevelUp[i]->SetId(i + 239);
@@ -880,9 +881,9 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
     std::string left = "유저인터페이스\\basic_interface\\arw_left.bmp";
     for (int i = 0; i < 42; ++i) {
       this->m_btnSkills[i] = new UIBitmapButton();
-      this->m_btnSkills[i]->SetBitmap(left.c_str(), 0, 0);
-      this->m_btnSkills[i]->SetBitmap(left.c_str(), 1, 0);
-      this->m_btnSkills[i]->SetBitmap(left.c_str(), 2, 0);
+      this->m_btnSkills[i]->SetBitmap(left.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_btnSkills[i]->SetBitmap(left.c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_btnSkills[i]->SetBitmap(left.c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_btnSkills[i]->SetSize(this->m_btnSkills[i]->BitmapWidth(), this->m_btnSkills[i]->BitmapHeight());
       this->m_btnSkills[i]->Move(106, 34 + i * 32);
       this->m_btnSkills[i]->SetId(i);
@@ -893,9 +894,9 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
     std::string right = "유저인터페이스\\basic_interface\\arw_right.bmp";
     for (int i = 0; i < 42; ++i) {
       this->m_btnSkillUps[i] = new UIBitmapButton();
-      this->m_btnSkillUps[i]->SetBitmap(right.c_str(), 0, 0);
-      this->m_btnSkillUps[i]->SetBitmap(right.c_str(), 1, 0);
-      this->m_btnSkillUps[i]->SetBitmap(right.c_str(), 2, 0);
+      this->m_btnSkillUps[i]->SetBitmap(right.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_btnSkillUps[i]->SetBitmap(right.c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_btnSkillUps[i]->SetBitmap(right.c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_btnSkillUps[i]->SetSize(this->m_btnSkillUps[i]->BitmapWidth(), this->m_btnSkillUps[i]->BitmapHeight());
       this->m_btnSkillUps[i]->Move(198, 34 + i * 32);
       this->m_btnSkillUps[i]->SetId(i + 42);
@@ -916,9 +917,9 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
     };
     for (int i = 0; i < 2; ++i) {
       this->m_planButtons[i] = new UIBitmapButton();
-      this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][0] + ".bmp").c_str(), 0, 0);
-      this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][1] + ".bmp").c_str(), 1, 0);
-      this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][2] + ".bmp").c_str(), 2, 0);
+      this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_planButtons[i]->SetBitmap((baseDir + buttonNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->m_planButtons[i]->SetSize(this->m_planButtons[i]->BitmapWidth(), this->m_planButtons[i]->BitmapHeight());
       this->m_planButtons[i]->Move(buttonPos[i].x, buttonPos[i].y);
       this->m_planButtons[i]->SetId(buttonIds[i]);

@@ -33,6 +33,7 @@
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/UITagTextViewer.h"
 #include "UI/Buttons/UIStaticBitmap.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UITab.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -41,6 +42,7 @@
 #include "Resource/MSGSTRINGID.h"
 #include "Network/Packets/PacketId.h"
 #include "UI/Quest/UIQuestDisplay.h"
+#include "UI/Lists/UIScrollBar.h"
 #include <cstddef>
 #include <cstring>
 
@@ -487,10 +489,10 @@ void UIOngoingQuestScrollWnd::SetQuest(unsigned int questId) {
   }
 
   this->horizontalBar = new UIScrollBar();
-  this->horizontalBar->Configure(0, this->geometry.height - this->scrollBarHeight, 0, this->geometry.width - this->scrollBarWidth);
+  this->horizontalBar->Configure(0, this->geometry.height - this->scrollBarHeight, SCROLLBAR_HORIZONTAL, this->geometry.width - this->scrollBarWidth);
   this->AddChild(this->horizontalBar);
   this->scrollBar = new UIRenewQuestScrollBar();
-  this->scrollBar->Configure(this->geometry.width - this->scrollBarWidth, 0, 1, this->geometry.height - this->scrollBarHeight);
+  this->scrollBar->Configure(this->geometry.width - this->scrollBarWidth, 0, SCROLLBAR_VERTICAL, this->geometry.height - this->scrollBarHeight);
   this->AddChild(this->scrollBar);
   this->UpdateScrollRange();
   this->Invalidate();
@@ -647,9 +649,9 @@ void UIRenewDetailQuestInfoWnd::OnCreate(int, int) {
   this->AddChild(this->m_recommendedWnd);
 
   this->m_closeButton = new UIBitmapButton();
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", 0, 0);
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", 1, 0);
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", 2, 0);
+  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
   this->m_closeButton->Move(288, 388);
   this->m_closeButton->SetId(ID_CLOSE);
@@ -807,16 +809,16 @@ void UIRenewQuestWnd::OnCreate(int, int) {
   );
 
   this->m_closeButton = new UIBitmapButton();
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", 0, 0);
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", 1, 0);
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", 2, 0);
+  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
   this->m_closeButton->Move(327, 442);
   this->m_closeButton->SetId(ID_CLOSE);
   this->AddChild(this->m_closeButton);
 
   this->m_scrollBar = new UIRenewQuestScrollBar(0);
-  this->m_scrollBar->Configure(374, 17, 1, 422);
+  this->m_scrollBar->Configure(374, 17, SCROLLBAR_VERTICAL, 422);
   this->m_scroll = 0;
   this->AddChild(this->m_scrollBar);
 

@@ -36,6 +36,7 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Buttons/UIWindowCallBtnWnd.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Navigation/UIRoMapWnd.h"
 #include "UI/Navigation/UINavigationWnd.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
@@ -814,9 +815,9 @@ void UIMemorialDunWnd::OnCreate(int, int) {
   {
     const std::string name = "유저인터페이스\\btn_ok";
     this->m_actionButton = new UIBitmapButton();
-    this->m_actionButton->SetBitmap((name + ".bmp").c_str(), 0, 0);
-    this->m_actionButton->SetBitmap((name + "_a.bmp").c_str(), 1, 0);
-    this->m_actionButton->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_actionButton->SetBitmap((name + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_actionButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_actionButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_actionButton->SetSize(this->m_actionButton->BitmapWidth(), this->m_actionButton->BitmapHeight());
     this->m_actionButton->Move(-100, -100);
     this->m_actionButton->SetId(ID_OK);
@@ -1480,9 +1481,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
   {
     std::string name = "유저인터페이스\\basic_interface\\stickoff";
     this->m_headerButton = new UIBitmapButton();
-    this->m_headerButton->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_headerButton->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_headerButton->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_headerButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_headerButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_headerButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_headerButton->SetSize(this->m_headerButton->BitmapWidth(), this->m_headerButton->BitmapHeight());
     this->m_headerButton->Move(this->m_tabWidth * 2 + 4, 4);
     this->m_headerButton->SetId(ID_STICK_OFF);
@@ -1493,9 +1494,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
     std::string name = "유저인터페이스\\basic_interface\\battle_option";
     name.append("2", 1);
     this->m_chatModeButton = new UIBitmapButton();
-    this->m_chatModeButton->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_chatModeButton->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_chatModeButton->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_chatModeButton->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_chatModeButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_chatModeButton->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_chatModeButton->SetSize(this->m_chatModeButton->BitmapWidth(), this->m_chatModeButton->BitmapHeight());
     this->m_chatModeButton->Move(this->m_tabWidth * 2 + 19, 5);
     this->m_chatModeButton->SetId(ID_OPTION);
@@ -1505,9 +1506,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
   {
     std::string name = "유저인터페이스\\basic_interface\\battle_option";
     this->m_headerButtons[0] = new UIBitmapButton();
-    this->m_headerButtons[0]->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_headerButtons[0]->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_headerButtons[0]->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_headerButtons[0]->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_headerButtons[0]->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_headerButtons[0]->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_headerButtons[0]->SetSize(this->m_headerButtons[0]->BitmapWidth(), this->m_headerButtons[0]->BitmapHeight());
     this->m_headerButtons[0]->Move(this->m_tabWidth * 2 + 34, 5);
     this->m_headerButtons[0]->SetId(ID_ADD_CHAT_TAB);
@@ -1517,9 +1518,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
   {
     std::string name = "유저인터페이스\\basic_interface\\wnd_mini";
     this->m_headerButtons[1] = new UIBitmapButton();
-    this->m_headerButtons[1]->SetBitmap((name + "_a.bmp").c_str(), 0, 0);
-    this->m_headerButtons[1]->SetBitmap((name + "_b.bmp").c_str(), 1, 0);
-    this->m_headerButtons[1]->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->m_headerButtons[1]->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_headerButtons[1]->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_headerButtons[1]->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_headerButtons[1]->SetSize(this->m_headerButtons[1]->BitmapWidth(), this->m_headerButtons[1]->BitmapHeight());
     this->m_headerButtons[1]->SetId(ID_MINI);
     this->AddChild(this->m_headerButtons[1]);
@@ -1581,9 +1582,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
   const char* const tooltips[3] = {LookupMessage(MSI_CHATWND_RECEIVER_LIST), LookupMessage(MSI_CHATWND_CHANGE_SIZE), LookupMessage(MSI_CHATWND_RECEPTIVE_GROUP_LIST)};
   for (int index = 0; index < 3; ++index) {
     this->m_inputButtons[index] = new UIBitmapButton();
-    this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][0] + ".bmp").c_str(), 0, 0);
-    this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][1] + ".bmp").c_str(), 1, 0);
-    this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][2] + ".bmp").c_str(), 2, 0);
+    this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     UIBitmapButton* bitmap = this->m_inputButtons[index];
     bitmap->SetSize(bitmap->BitmapWidth(), bitmap->BitmapHeight());
     this->m_inputButtons[index]->Move(buttonPositions[index][0], buttonPositions[index][1]);
