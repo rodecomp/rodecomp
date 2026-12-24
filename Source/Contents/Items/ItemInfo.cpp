@@ -91,7 +91,7 @@ std::uint32_t ITEM_INFO::Assign(const ModeDragState& item) {
   this->realPrice = item.price;
 
   for (int index = 0; index < 4; ++index) {
-    std::memcpy(&this->cards[index], &item.cards[index], sizeof(item.cards[index]));
+    this->cards[index] = item.cards[index];
   }
 
   this->itemId = item.name;
@@ -432,8 +432,7 @@ bool CSession::HasItemCount(int itemId, int count) const {
 // OFFSET: 0x006D88D0
 // FUNCTION: fn_06600
 bool ITEM_INFO::HasSpecialCard() const {
-  std::uint32_t card;
-  std::memcpy(&card, this->cards, sizeof(card));
+  const std::uint32_t card = this->cards[0];
   return card == 254 || card == 255;
 }
 
@@ -509,7 +508,7 @@ void ITEM_INFO::SetOption(ItemOptionRecord option, const int& index) {
 // FUNCTION: fn_06613
 void ITEM_INFO::SetCard(const int& card, const int& index) {
   if (index < 4) {
-    std::memcpy(&this->cards[index], &card, sizeof(card));
+    this->cards[index] = card;
   }
 }
 
