@@ -9928,7 +9928,7 @@ namespace {
     /* 0025 */ std::uint16_t bindOnEquip;
   };
 
-  struct ItemPickupAck7Packet {
+  struct ItemPickupAckV6Packet {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::uint16_t index;
     /* 0004 */ std::uint16_t amount;
@@ -9946,12 +9946,12 @@ namespace {
   };
 #pragma pack(pop)
 
-  static_assert(offsetof(ItemPickupAck7Packet, cards) == 0x0D);
-  static_assert(offsetof(ItemPickupAck7Packet, options) == 0x29);
+  static_assert(offsetof(ItemPickupAckV6Packet, cards) == 0x0D);
+  static_assert(offsetof(ItemPickupAckV6Packet, options) == 0x29);
   static_assert(sizeof(ItemPickupAckPacket) == 0x21);
   static_assert(sizeof(ItemPickupAck2Packet) == 0x25);
   static_assert(sizeof(ItemPickupAck3Packet) == 0x27);
-  static_assert(sizeof(ItemPickupAck7Packet) == 0x42);
+  static_assert(sizeof(ItemPickupAckV6Packet) == 0x42);
 }
 
 // OFFSET: 0x00D2DF80
@@ -10411,7 +10411,7 @@ void CGameMode::ReceiveItemPickupAck5(
 // OFFSET: 0x00D2F8F0
 // FUNCTION: fn_21730
 void CGameMode::ReceiveItemPickupAck7(const unsigned char* data) {
-  const ItemPickupAck7Packet* packet = reinterpret_cast<const ItemPickupAck7Packet*>(data);
+  const ItemPickupAckV6Packet* packet = reinterpret_cast<const ItemPickupAckV6Packet*>(data);
   this->pickupReqItemNaidList.erase(this->pickupReqItemNaidList.begin(), this->pickupReqItemNaidList.end());
 
   switch (packet->result) {
@@ -11391,7 +11391,7 @@ std::string g_guildMemberNamelessTag = "<NAMELESS>";
 
 namespace {
 #pragma pack(push, 1)
-  struct ItemPickupAckV8Packet {
+  struct ItemPickupAckV7Packet {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::uint16_t index;
     /* 0004 */ std::uint16_t amount;
@@ -11410,7 +11410,7 @@ namespace {
     /* 0043 */ std::uint16_t look;
   };
 
-  struct ItemPickupAckV9Packet {
+  struct ItemPickupAckV8Packet {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::uint16_t index;
     /* 0004 */ std::uint16_t amount;
@@ -11431,8 +11431,8 @@ namespace {
   };
 #pragma pack(pop)
 
-  static_assert(sizeof(ItemPickupAckV8Packet) == 0x45);
-  static_assert(sizeof(ItemPickupAckV9Packet) == 0x46);
+  static_assert(sizeof(ItemPickupAckV7Packet) == 0x45);
+  static_assert(sizeof(ItemPickupAckV8Packet) == 0x46);
 }
 
 namespace {
@@ -11559,7 +11559,7 @@ namespace {
 // OFFSET: 0x00D30130
 // FUNCTION: fn_21731
 void CGameMode::ReceiveItemPickupAck8(const unsigned char* data) {
-  const ItemPickupAckV8Packet* packet = reinterpret_cast<const ItemPickupAckV8Packet*>(data);
+  const ItemPickupAckV7Packet* packet = reinterpret_cast<const ItemPickupAckV7Packet*>(data);
   this->pickupReqItemNaidList.erase(this->pickupReqItemNaidList.begin(), this->pickupReqItemNaidList.end());
 
   switch (packet->result) {
@@ -11586,7 +11586,7 @@ void CGameMode::ReceiveItemPickupAck8(const unsigned char* data) {
 // OFFSET: 0x00D309D0
 // FUNCTION: fn_21732
 void CGameMode::ReceiveItemPickupAck9(const unsigned char* data) {
-  const ItemPickupAckV9Packet* packet = reinterpret_cast<const ItemPickupAckV9Packet*>(data);
+  const ItemPickupAckV8Packet* packet = reinterpret_cast<const ItemPickupAckV8Packet*>(data);
   this->pickupReqItemNaidList.erase(this->pickupReqItemNaidList.begin(), this->pickupReqItemNaidList.end());
 
   switch (packet->result) {
