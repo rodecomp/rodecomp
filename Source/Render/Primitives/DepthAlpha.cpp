@@ -23,9 +23,11 @@ std::uint32_t DepthAlpha(float reciprocalDepth) {
 
   const float lower = 0.0f > value ? 0.0f : value;
   const float upper = 1.0f < lower ? 1.0f : lower;
-  const float alpha = (1.0f - upper) * 255.0f;
+  constexpr float maxAlpha = 255.0f;
+  constexpr unsigned alphaShift = 24;
+  const float alpha = (1.0f - upper) * maxAlpha;
 
-  return static_cast<std::uint32_t>(alpha) << 24;
+  return static_cast<std::uint32_t>(alpha) << alphaShift;
 }
 
 // OFFSET: 0x0055D310
