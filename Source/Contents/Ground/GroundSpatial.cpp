@@ -8,9 +8,9 @@ GroundQuad::GroundQuad() {
   int remaining = static_cast<int>(sizeof(this->vertices) / sizeof(this->vertices[0]));
   GroundVertex* vertex = this->vertices;
   do {
-    vertex->position[0] = 0.0f;
-    vertex->position[1] = 0.0f;
-    vertex->position[2] = 0.0f;
+    for (int i = 0; i < 3; ++i) {
+      vertex->position[i] = 0.0f;
+    }
     ++vertex;
   } while (--remaining);
   this->texture = nullptr;
@@ -23,9 +23,9 @@ GroundCell::GroundCell() {
   float (*corner)[3] = this->corners;
   int remaining = static_cast<int>(sizeof(this->corners) / sizeof(this->corners[0]));
   do {
-    (*corner)[0] = 0.0f;
-    (*corner)[1] = 0.0f;
-    (*corner)[2] = 0.0f;
+    for (int i = 0; i < 3; ++i) {
+      (*corner)[i] = 0.0f;
+    }
     ++corner;
   } while (--remaining);
   this->top = nullptr;
