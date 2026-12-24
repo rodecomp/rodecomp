@@ -888,7 +888,17 @@ void CNavigationManager::SaveSettings() {
   }
 }
 
-__forceinline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes);
+// INLINED
+static __forceinline std::vector<unsigned char> MakeNavigationReplayRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
+  std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
+  header->id = id;
+  header->bytes = bytes;
+  if (0 < bytes) {
+    std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
+  }
+  return record;
+}
 
 namespace {
 #pragma pack(push, 1)
@@ -958,15 +968,15 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
   std::vector<unsigned char> output;
   const auto append = [&output](const std::vector<unsigned char>& record) { output.insert(output.end(), record.begin(), record.end()); };
 
-  append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_BEGIN, nullptr, 0));
-  append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_UNKNOWN_8002, &this->allowGates, 1));
-  append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_UNKNOWN_8003, &this->includeObjects, 1));
-  append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_UNKNOWN_8004, &this->allowWarps, 1));
-  append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_ROUTE_SIDE, &this->routeSide, 4));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_BEGIN, nullptr, 0));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8002, &this->allowGates, 1));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8003, &this->includeObjects, 1));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_UNKNOWN_8004, &this->allowWarps, 1));
+  append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_ROUTE_SIDE, &this->routeSide, 4));
 
   for (std::size_t i = 0; i < this->nodes.size(); ++i) {
     const std::vector<char> buffer = this->WriteLink(this->nodes[i]);
-    append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_NODE, buffer.data(), static_cast<std::uint32_t>(buffer.size())));
+    append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_NODE, buffer.data(), static_cast<std::uint32_t>(buffer.size())));
   }
 
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SAVED_CELL_X, &this->savedCellX, 4));
@@ -990,7 +1000,7 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
     target = this->WriteTarget(this->states[i]);
     const auto length = target.size();
     if (target.size() != 0) {
-      append(MakeReplayTaggedRecord(NAVIGATION_REPLAY_STATE_TARGET, target.data(), length));
+      append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_STATE_TARGET, target.data(), length));
     }
   }
 

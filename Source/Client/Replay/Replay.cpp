@@ -24,16 +24,6 @@
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Messenger/MessengerMember.h"
 
-
-// INLINED
-static __forceinline std::vector<unsigned char> MakeReplayMarkerRecord(std::uint16_t id) {
-  std::vector<unsigned char> record(sizeof(ReplayTaggedRecordHeader), 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
-  header->id = id;
-  header->bytes = 0;
-  return record;
-}
-
 // GLOBAL: gl_24549
 int g_replayAnimationScaling = 0;
 
@@ -313,7 +303,7 @@ __declspec(noinline) int Replay::WriteHeader(int event) {
 // FUNCTION: fn_19328
 std::vector<unsigned char> Replay::BuildMetadata() {
   std::vector<unsigned char> metadata;
-  AppendBytes(metadata, MakeReplayMarkerRecord(REPLAY_CHUNK_METADATA_BEGIN));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_BEGIN, nullptr, 0));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SERVICE, &this->header.service, sizeof(this->header.service)));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SERVICE_TYPE, &this->header.serviceType, sizeof(this->header.serviceType)));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SESSION_SYNC_VALUE, &this->header.sessionSyncValue, sizeof(this->header.sessionSyncValue)));
@@ -328,7 +318,7 @@ std::vector<unsigned char> Replay::BuildMetadata() {
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_FILE_OFFSET, &this->header.fileOffset, sizeof(this->header.fileOffset)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_OPTIONS, &this->header.options, sizeof(this->header.options)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_CLOSING_SIGNATURE, &this->header.closingSignature, sizeof(this->header.closingSignature)));
-  AppendBytes(metadata, MakeReplayMarkerRecord(REPLAY_CHUNK_METADATA_END));
+  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_END, nullptr, 0));
   return metadata;
 }
 
@@ -1369,7 +1359,7 @@ namespace {
 // FUNCTION: fn_24171
 std::vector<unsigned char> MessengerMember::Serialize() const {
   std::vector<unsigned char> records;
-  AppendBytes(records, MakeReplayMarkerRecord(MESSENGER_MEMBER_RECORD_BEGIN));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_BEGIN, nullptr, 0));
   AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_VALID, &this->valid, sizeof(this->valid)));
   AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_ACCOUNT_ID, &this->accountId, sizeof(this->accountId)));
   AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_CHARACTER_ID, &this->characterId, sizeof(this->characterId)));
@@ -1378,7 +1368,7 @@ std::vector<unsigned char> MessengerMember::Serialize() const {
   AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_COLOR, &this->color, sizeof(this->color)));
   AppendBytes(records, BuildReplayTaggedRecord(MESSENGER_MEMBER_RECORD_NAME, this->name.c_str(), this->name.size()));
   AppendBytes(records, BuildReplayTaggedRecord(MESSENGER_MEMBER_RECORD_MAP, this->map.c_str(), this->map.size()));
-  AppendBytes(records, MakeReplayMarkerRecord(MESSENGER_MEMBER_RECORD_END));
+  AppendBytes(records, MakeReplayTaggedRecord(MESSENGER_MEMBER_RECORD_END, nullptr, 0));
   return records;
 }
 
