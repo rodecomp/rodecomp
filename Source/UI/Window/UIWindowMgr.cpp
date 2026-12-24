@@ -875,13 +875,13 @@ void UIWindowMgr::ResetWindows() {
       mode->SendMsg(MM_NPC_MARKET_CLOSE, 0, 0, 0, 0);
     }
   }
-  const bool hadWindow276 = this->roundBoxTooltipWnd != nullptr;
+  const bool hadRoundBoxTooltip = this->roundBoxTooltipWnd != nullptr;
   this->paraResultWnd = nullptr;
   this->makeTargetResultWnd = 0;
   this->prohibitListWnd = nullptr;
   this->spellListWnd = 0;
-  if (hadWindow276) {
-    this->visible_276 = 0;
+  if (hadRoundBoxTooltip) {
+    this->roundBoxTooltipVisible = 0;
     this->roundBoxTooltipWnd = nullptr;
   }
   this->captchaPreviewWnd = nullptr;
@@ -950,7 +950,7 @@ UIWindowMgr::UIWindowMgr()
   this->specialBrowser = nullptr;
   this->currentHitUid = 0;
   this->previousHitUid = 0;
-  this->visible_276 = 0;
+  this->roundBoxTooltipVisible = 0;
   this->macroDetectorWnd = nullptr;
   this->transientWnd = nullptr;
   this->itemStoreWindowCount = 0;
@@ -4269,7 +4269,7 @@ bool UIWindowMgr::CloseWindow(int id) {
       this->Schedule(this->roundBoxTooltipWnd);
       this->roundBoxTooltipWnd = nullptr;
       closed = true;
-      this->visible_276 = 0;
+      this->roundBoxTooltipVisible = 0;
     }
     break;
   case WID_CAPTCHAREGISTERWND:

@@ -576,7 +576,7 @@ public:
   /* 4F1D0 */ UIEditctrlWnd* editCtrlWnd;
   /* 4F1D4 */ UIWindow* keyboardCommandRootWnd;
   /* 4F1D8 */ AchTracingWndInfo achTracingWndInfo;
-  /* 4F1E0 */ int visible_276;
+  /* 4F1E0 */ int roundBoxTooltipVisible;
   /* 4F1E4 */ UIRoundBoxTooltipWnd* roundBoxTooltipWnd;
   /* 4F1E8 */ UICaptchaRegisterWnd* captchaRegisterWnd;
   /* 4F1EC */ UIMacroDetectorWnd* macroDetectorWnd;

@@ -160,7 +160,7 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     return true;
 
   case WID_ROUNDBOXTOOLTIPWND:
-    this->visible_276 = visible;
+    this->roundBoxTooltipVisible = visible;
 
     if (!this->roundBoxTooltipWnd) {
       if (visible == 0) {
