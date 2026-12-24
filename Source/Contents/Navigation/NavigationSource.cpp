@@ -465,14 +465,14 @@ NavigationTarget CNavigationManager::ReadTarget(const char* data, int size) {
   std::memcpy(&target.type, data, sizeof(target.type));
   std::vector<char> buffer(size - 3, '\0');
   if (target.type == NAVIGATION_TARGET_MAP || target.type == NAVIGATION_TARGET_CELL) {
-    std::memcpy(buffer.data(), data + 4, size - 4);
+    std::memcpy(buffer.data(), data + sizeof(NaviTargetRecord), size - sizeof(NaviTargetRecord));
     void* object = this->FindObject(buffer.data());
     if (object == nullptr) {
       return NavigationTarget(NAVIGATION_TARGET_CELL, nullptr);
     }
     target.object = object;
   } else {
-    target.object = this->ReadTargetObject(data + 4);
+    target.object = this->ReadTargetObject(data + sizeof(NaviTargetRecord));
   }
 
   return target;
