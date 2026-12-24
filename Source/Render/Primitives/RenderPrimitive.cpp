@@ -17,7 +17,7 @@ RenderVertex* RenderVertex::Reset() {
   this->z = 0;
   this->rhw = 0;
   this->diffuse = 0;
-  this->specular = 0xFF000000;
+  this->specular = D3DCOLOR_ARGB(255, 0, 0, 0);
   this->u = 0;
   this->v = 0;
 
