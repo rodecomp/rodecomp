@@ -35,7 +35,7 @@
 #include <cstdio>
 
 // GLOBAL: gl_24881
-int g_effectDetailLevel;
+unsigned int g_effectDetailLevel;
 
 namespace {
 #pragma pack(push, 1)

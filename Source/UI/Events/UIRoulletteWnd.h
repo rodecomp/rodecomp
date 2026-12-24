@@ -10,7 +10,7 @@ class UIBitmapButton;
 class UISpriteButton;
 class UIStaticText;
 
-extern int g_effectDetailLevel;
+extern unsigned int g_effectDetailLevel;
 
 class UIRoulletteWnd : public UIFrameWnd {
 public:

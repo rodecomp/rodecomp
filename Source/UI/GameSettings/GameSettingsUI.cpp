@@ -66,7 +66,7 @@ int g_configuredRenderBackend;
 int g_textureFiltering;
 
 // GLOBAL: gl_24964
-int g_textureDetailLevel;
+unsigned int g_textureDetailLevel;
 
 template <>
 // OFFSET: 0x00A3D280
@@ -1107,7 +1107,7 @@ void CUIGroupSound::Refresh() {
 void CUIGroupSpriteDetailLevel::Refresh() {
   this->m_slider->SetTotal(3);
   this->m_slider->SetVisible(1);
-  this->m_slider->SetPosition(std::min(static_cast<unsigned int>(g_effectDetailLevel), static_cast<unsigned int>(SPRITE_QUALITY_HIGH)));
+  this->m_slider->SetPosition(std::min<unsigned int>(g_effectDetailLevel, SPRITE_QUALITY_HIGH));
 }
 
 // OFFSET: 0x00A43A80
@@ -1115,7 +1115,7 @@ void CUIGroupSpriteDetailLevel::Refresh() {
 void CUIGroupTextureDetailLevel::Refresh() {
   this->m_slider->SetTotal(3);
   this->m_slider->SetVisible(1);
-  this->m_slider->SetPosition(std::min(static_cast<unsigned int>(g_textureDetailLevel), static_cast<unsigned int>(TEXTURE_QUALITY_HIGH)));
+  this->m_slider->SetPosition(std::min<unsigned int>(g_textureDetailLevel, TEXTURE_QUALITY_HIGH));
 }
 
 // OFFSET: 0x00A43AC0

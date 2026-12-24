@@ -23,7 +23,7 @@ class CUIStaticText;
 class CUIImageButton;
 class CUITextButton;
 
-extern int g_textureDetailLevel;
+extern unsigned int g_textureDetailLevel;
 extern int g_textureFiltering;
 extern int g_configuredRenderBackend;
 extern bool g_restartClient;
