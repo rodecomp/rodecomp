@@ -2893,7 +2893,7 @@ bool CGrannyPc::OnProcess() {
     this->angle = angle;
   } else {
     angle = this->angle;
-    int delta = static_cast<int>(angle - static_cast<float>(static_cast<int>(180.0f - static_cast<float>(static_cast<int>(facing)))));
+    int delta = static_cast<int>(angle - static_cast<int>(180.0f - static_cast<int>(facing)));
     if (delta > 360 || delta < -360) {
       delta %= 360;
     }
