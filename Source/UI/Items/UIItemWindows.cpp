@@ -8240,19 +8240,19 @@ void UIItemPurchaseWnd::Paint() {
   }
   this->DrawButtonBar(this->alternateButtonBar != 0 ? 2 : 0, 0, 1);
 
-  const int height = heightRef;
+  const int slotsHeight = heightRef - 58;
   {
     unsigned red, green, blue;
     g_skinInfo.PaletteChannels(2, 2, red, green, blue);
-    this->FillRegion(40, 17, this->geometry.width - 50, (height - 38) / 32 * 32, RGB(red, green, blue));
+    this->FillRegion(40, 17, this->geometry.width - 50, (slotsHeight + 20) / 32 * 32, RGB(red, green, blue));
   }
 
-  int slots = (height - 58) / 32;
+  const int slots = slotsHeight / 32;
   for (int i = 0; i < slots; ++i) {
     this->DrawItemSlotFrame(40, i * 32 + 17);
   }
 
-  unsigned visible = 0;
+  int visible = 0;
   int index = 0;
 
   for (auto it = this->items.begin(); it != this->items.end(); ++it, ++index) {
