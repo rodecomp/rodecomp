@@ -18,9 +18,10 @@ void GroundGeometry::WorldColor(vector3d position, std::uint32_t* output) const 
   this->SpatialCell(position.x, position.z, column, row);
 
   if (column < 0 || row < 0 || column >= this->width || row >= this->height) {
-    output[1] = 255;
-    output[0] = 255;
-    output[2] = 255;
+    constexpr std::uint32_t fullColorChannel = 255;
+    output[1] = fullColorChannel;
+    output[0] = fullColorChannel;
+    output[2] = fullColorChannel;
 
     return;
   }
@@ -53,7 +54,8 @@ int GroundGeometry::Lighting(int column, int row, float& red, float& green, floa
 // FUNCTION: fn_45872
 void GroundGeometry::SetLighting(int column, int row, float& red, float& green, float& blue) {
   if (!this->lighting.empty()) {
-    const unsigned index = static_cast<unsigned>(column) + 2u * static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
+    constexpr unsigned samplesPerCellAxis = 2u;
+    const unsigned index = static_cast<unsigned>(column) + samplesPerCellAxis * static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
     this->lighting[index][0] = red;
     this->lighting[index][1] = green;
     this->lighting[index][2] = blue;
