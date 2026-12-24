@@ -740,7 +740,7 @@ public:
   /* 5C58 */ std::vector<GuildStorageLogEntry> guildStorageWithdrawLogs;
   /* 5C64 */ unsigned char padding_5C64[0x04];
   /* 5C68 */ ITEM_INFO selectionItems[5];
-  /* 6140 */ std::uint16_t rodexAttachedWeight;
+  /* 6140 */ std::int16_t rodexAttachedWeight;
   /* 6144 */ std::map<int, SessionRecord6144> achievements;
   /* 614C */ int achievementScore;
   /* 6150 */ std::int16_t achievementLevel;
