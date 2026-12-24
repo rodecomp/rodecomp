@@ -67,7 +67,7 @@ void UISelectReplayDataWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_11820
 bool UISelectReplayDataWnd::UpdateInfo() {
   if (ReplayFileList::Instance().Select(this->m_list->selected)) {
-    if (ReplayFileList::Instance().Open(32, 0, 0) == 1) {
+    if (ReplayFileList::Instance().Open(REPLAY_FILE_READ, 0, 0) == 1) {
       Replay::Instance().CloseFile();
       char buffer[100];
       std::memset(buffer, 0, sizeof(buffer));
