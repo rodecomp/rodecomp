@@ -21,6 +21,14 @@
 #include <string>
 #include <windows.h>
 
+namespace {
+  constexpr int panelOutlinePaletteX = 14;
+  constexpr int panelOutlinePaletteY = 6;
+  constexpr int panelFillPaletteX = 2;
+  constexpr int panelFillPaletteY = 2;
+  constexpr int panelTopBandHeight = 5;
+}
+
 // OFFSET: 0x008D03E0
 // FUNCTION: fn_12085
 void UIWindow::DrawPanelBackground(int y, int width, const char* bitmapName) {
@@ -39,11 +47,11 @@ void UIWindow::DrawPanelBackground(int y, int width, const char* bitmapName) {
   unsigned red;
   unsigned green;
   unsigned blue;
-  g_skinInfo.PaletteChannels(14, 6, red, green, blue);
+  g_skinInfo.PaletteChannels(panelOutlinePaletteX, panelOutlinePaletteY, red, green, blue);
   this->DrawRoundedOutline(0, y, width, this->geometry.height - y, RGB(red, green, blue));
-  this->FillRegion(0, y, width, 5, RGB(red, green, blue));
+  this->FillRegion(0, y, width, panelTopBandHeight, RGB(red, green, blue));
 
-  g_skinInfo.PaletteChannels(2, 2, red, green, blue);
+  g_skinInfo.PaletteChannels(panelFillPaletteX, panelFillPaletteY, red, green, blue);
   this->FillRegion(1, y, width - 2, this->geometry.height - y - 2, RGB(red, green, blue));
   this->FillRegion(2, this->geometry.height - 2, width - 4, 1, RGB(red, green, blue));
 }
@@ -67,12 +75,12 @@ void UIWindow::DrawPanelBackgroundAt(int x, int y, int width, const char* bitmap
   unsigned red;
   unsigned green;
   unsigned blue;
-  g_skinInfo.PaletteChannels(14, 6, red, green, blue);
+  g_skinInfo.PaletteChannels(panelOutlinePaletteX, panelOutlinePaletteY, red, green, blue);
   COLORREF color = RGB(red, green, blue);
   this->DrawRoundedOutline(x, y, width, height - y, color);
-  this->FillRegion(x, y, width, 5, color);
+  this->FillRegion(x, y, width, panelTopBandHeight, color);
 
-  g_skinInfo.PaletteChannels(2, 2, red, green, blue);
+  g_skinInfo.PaletteChannels(panelFillPaletteX, panelFillPaletteY, red, green, blue);
   color = RGB(red, green, blue);
   this->FillRegion(x + 1, y, width - 2, height - y - 2, color);
   this->FillRegion(x + 2, height - 2, width - 4, 1, color);

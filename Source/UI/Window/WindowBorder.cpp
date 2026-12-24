@@ -8,6 +8,12 @@
 #include <algorithm>
 #include <cstdio>
 
+namespace {
+  constexpr int roundedStrokeWidth = 1;
+  constexpr int roundedCornerStep = 2;
+  constexpr int roundedCornerInset = 3;
+}
+
 // OFFSET: 0x00A7BD60
 // FUNCTION: fn_16938
 void UIWindow::FillRegion(int x, int y, int width, int height, std::uint32_t color) {
@@ -18,20 +24,20 @@ void UIWindow::FillRegion(int x, int y, int width, int height, std::uint32_t col
 // OFFSET: 0x00A7C060
 // FUNCTION: fn_16942
 __declspec(noinline) void UIWindow::DrawRoundedOutline(int x, int y, int width, int height, std::uint32_t color) {
-  this->FillRegion((x + 3), y, (width - 6), 1, color);
-  this->FillRegion((x + 3), ((y + height) - 1), (width - 6), 1, color);
-  this->FillRegion(x, (y + 3), 1, (height - 6), color);
-  this->FillRegion(((x + width) - 1), (y + 3), 1, (height - 6), color);
+  this->FillRegion((x + roundedCornerInset), y, (width - 2 * roundedCornerInset), roundedStrokeWidth, color);
+  this->FillRegion((x + roundedCornerInset), ((y + height) - roundedStrokeWidth), (width - 2 * roundedCornerInset), roundedStrokeWidth, color);
+  this->FillRegion(x, (y + roundedCornerInset), roundedStrokeWidth, (height - 2 * roundedCornerInset), color);
+  this->FillRegion(((x + width) - roundedStrokeWidth), (y + roundedCornerInset), roundedStrokeWidth, (height - 2 * roundedCornerInset), color);
 
-  this->FillRegion((x + 1), (y + 1), 2, 1, color);
-  this->FillRegion((x + 1), ((y + height) - 2), 2, 1, color);
-  this->FillRegion(((x + width) - 3), (y + 1), 2, 1, color);
-  this->FillRegion(((x + width) - 3), ((y + height) - 2), 2, 1, color);
+  this->FillRegion((x + roundedStrokeWidth), (y + roundedStrokeWidth), roundedCornerStep, roundedStrokeWidth, color);
+  this->FillRegion((x + roundedStrokeWidth), ((y + height) - roundedCornerStep), roundedCornerStep, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerInset), (y + roundedStrokeWidth), roundedCornerStep, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerInset), ((y + height) - roundedCornerStep), roundedCornerStep, roundedStrokeWidth, color);
 
-  this->FillRegion((x + 1), (y + 2), 1, 1, color);
-  this->FillRegion((x + 1), ((y + height) - 3), 1, 1, color);
-  this->FillRegion(((x + width) - 2), (y + 2), 1, 1, color);
-  this->FillRegion(((x + width) - 2), ((y + height) - 3), 1, 1, color);
+  this->FillRegion((x + roundedStrokeWidth), (y + roundedCornerStep), roundedStrokeWidth, roundedStrokeWidth, color);
+  this->FillRegion((x + roundedStrokeWidth), ((y + height) - roundedCornerInset), roundedStrokeWidth, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerStep), (y + roundedCornerStep), roundedStrokeWidth, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerStep), ((y + height) - roundedCornerInset), roundedStrokeWidth, roundedStrokeWidth, color);
 }
 
 // OFFSET: 0x00A7BC30
@@ -47,7 +53,7 @@ void UIWindow::DrawRectOutline(int x, int y, int width, int height, std::uint32_
 // OFFSET: 0x00A7C3E0
 // FUNCTION: fn_16943
 void UIWindow::DrawFilledRoundedOutline(int x, int y, int width, int height, std::uint32_t color) {
-  this->FillRegion((x + 1), (y + 1), (width - 2), (height - 2), color);
+  this->FillRegion((x + roundedStrokeWidth), (y + roundedStrokeWidth), (width - 2 * roundedStrokeWidth), (height - 2 * roundedStrokeWidth), color);
   this->DrawRoundedOutline(x, y, width, height, color);
 }
 
