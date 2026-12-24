@@ -268,8 +268,8 @@ bool C3dModelResV1::Load(const char* name) {
     file.Read(&vertexCount, 4);
     node->mesh->vertexCount = vertexCount;
     ZeroVector3d* vertices = new ZeroVector3d[vertexCount];
-    file.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
-    node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
+    file.Read(vertices, vertexCount * sizeof(ZeroVector3d));
+    node->mesh->vertices = vertices;
     for (int index = 0; index < vertexCount; ++index) {
       vector3d withOffset;
       MatrixMult(withOffset, vertices[index], transform);
@@ -290,7 +290,7 @@ bool C3dModelResV1::Load(const char* name) {
         textureVertices[index].v = uv[1];
       }
     } else {
-      file.Read(textureVertices, static_cast<unsigned>(textureVertexCount) * 12u);
+      file.Read(textureVertices, textureVertexCount * sizeof(ModelTextureVertex));
     }
 
     node->mesh->textureVertices = textureVertices;
@@ -1352,14 +1352,14 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
     int vertexCount = 0;
     input.Read(&vertexCount, 4);
     node->mesh->vertexCount = vertexCount;
-    ShadeVector* vertices = new ShadeVector[vertexCount];
-    input.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
-    node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
+    ZeroVector3d* vertices = new ZeroVector3d[vertexCount];
+    input.Read(vertices, vertexCount * sizeof(ZeroVector3d));
+    node->mesh->vertices = vertices;
     int textureVertexCount = 0;
     input.Read(&textureVertexCount, 4);
     node->mesh->textureVertexCount = textureVertexCount;
     ModelTextureVertex* textureVertices = new ModelTextureVertex[textureVertexCount];
-    input.Read(textureVertices, static_cast<unsigned>(textureVertexCount) * 12u);
+    input.Read(textureVertices, textureVertexCount * sizeof(ModelTextureVertex));
     node->mesh->textureVertices = textureVertices;
     int faceCount = 0;
     input.Read(&faceCount, 4);
@@ -1478,14 +1478,14 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
     int vertexCount = 0;
     input.Read(&vertexCount, 4);
     node->mesh->vertexCount = vertexCount;
-    ShadeVector* vertices = new ShadeVector[vertexCount];
-    input.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
-    node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
+    ZeroVector3d* vertices = new ZeroVector3d[vertexCount];
+    input.Read(vertices, vertexCount * sizeof(ZeroVector3d));
+    node->mesh->vertices = vertices;
     int textureVertexCount = 0;
     input.Read(&textureVertexCount, 4);
     node->mesh->textureVertexCount = textureVertexCount;
     ModelTextureVertex* textureVertices = new ModelTextureVertex[textureVertexCount];
-    input.Read(textureVertices, static_cast<unsigned>(textureVertexCount) * 12u);
+    input.Read(textureVertices, textureVertexCount * sizeof(ModelTextureVertex));
     node->mesh->textureVertices = textureVertices;
     int faceCount = 0;
     input.Read(&faceCount, 4);
@@ -1603,14 +1603,14 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
     int vertexCount = 0;
     input.Read(&vertexCount, 4);
     node->mesh->vertexCount = vertexCount;
-    ShadeVector* vertices = new ShadeVector[vertexCount];
-    input.Read(vertices, static_cast<unsigned>(vertexCount) * 12u);
-    node->mesh->vertices = reinterpret_cast<std::array<float, 3>*>(vertices);
+    ZeroVector3d* vertices = new ZeroVector3d[vertexCount];
+    input.Read(vertices, vertexCount * sizeof(ZeroVector3d));
+    node->mesh->vertices = vertices;
     int textureVertexCount = 0;
     input.Read(&textureVertexCount, 4);
     node->mesh->textureVertexCount = textureVertexCount;
     ModelTextureVertex* textureVertices = new ModelTextureVertex[textureVertexCount];
-    input.Read(textureVertices, static_cast<unsigned>(textureVertexCount) * 12u);
+    input.Read(textureVertices, textureVertexCount * sizeof(ModelTextureVertex));
     node->mesh->textureVertices = textureVertices;
     int faceCount = 0;
     input.Read(&faceCount, 4);

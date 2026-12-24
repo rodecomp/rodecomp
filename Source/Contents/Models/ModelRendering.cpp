@@ -91,7 +91,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   // GLOBAL: gl_24586
   static ProjectedVertex legacyProjected[30000];
   const int vertexCount = this->mesh->vertexCount;
-  const std::array<float, 3>* meshVertices = this->mesh->vertices;
+  const vector3d* meshVertices = this->mesh->vertices;
   float lightColor[3];
   std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
   float ambient[3];
@@ -104,7 +104,7 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   const unsigned char alpha = this->model->alpha;
 
   for (int index = 0; index < vertexCount; ++index) {
-    g_renderer->Project(meshVertices[index].data(), combined.values, legacyProjected[index]);
+    g_renderer->Project(&meshVertices[index].x, combined.values, legacyProjected[index]);
   }
 
   const unsigned outputVertexCount = static_cast<unsigned>(this->mesh->faceCount) * 3u;
@@ -218,7 +218,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   combined.Compose(this->transform, camera);
   // GLOBAL: gl_24587
   static ProjectedVertex projected[30000];
-  const std::array<float, 3>* meshVertices = this->mesh->vertices;
+  const vector3d* meshVertices = this->mesh->vertices;
   const int vertexCount = this->mesh->vertexCount;
   float lightColor[3];
   std::memcpy(lightColor, g_weatherEffect.lightColor, sizeof(lightColor));
@@ -232,7 +232,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   const unsigned char alpha = this->model->alpha;
 
   for (int index = 0; index < vertexCount; ++index) {
-    g_renderer->Project(meshVertices[index].data(), combined.values, projected[index]);
+    g_renderer->Project(&meshVertices[index].x, combined.values, projected[index]);
   }
 
   const unsigned outputVertexCount = static_cast<unsigned>(this->mesh->faceCount) * 3u;

@@ -1,7 +1,8 @@
 #ifndef RAGNAROK_SOURCE_RESOURCE_MODELS_MODELMESH_H
 #define RAGNAROK_SOURCE_RESOURCE_MODELS_MODELMESH_H
 
-#include <array>
+#include "Utility/Math/Vector3d.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <vector>
@@ -50,7 +51,7 @@ struct ModelMesh {
   ModelMesh& operator=(const ModelMesh&) = delete;
 
   /* 0000 */ int vertexCount;
-  /* 0004 */ std::array<float, 3>* vertices;
+  /* 0004 */ vector3d* vertices;
   /* 0008 */ int faceCount;
   /* 000C */ ModelFace* faces;
   /* 0010 */ int textureVertexCount;

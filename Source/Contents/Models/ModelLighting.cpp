@@ -60,11 +60,11 @@ namespace {
   }
 
   // INLINED
-  __forceinline void GroundPosition(vector3d& world, const C3dNode* node, const float* matrix, const std::array<float, 3>& vertex) {
+  __forceinline void GroundPosition(vector3d& world, const C3dNode* node, const float* matrix, const vector3d& vertex) {
     const vector3d position{
-      ((vertex[1] * matrix[3] + vertex[0] * matrix[0]) + vertex[2] * matrix[6]) + matrix[9],
-      ((vertex[0] * matrix[1] + vertex[1] * matrix[4]) + vertex[2] * matrix[7]) + matrix[10],
-      ((vertex[0] * matrix[2] + vertex[1] * matrix[5]) + vertex[2] * matrix[8]) + matrix[11]};
+      ((vertex.y * matrix[3] + vertex.x * matrix[0]) + vertex.z * matrix[6]) + matrix[9],
+      ((vertex.x * matrix[1] + vertex.y * matrix[4]) + vertex.z * matrix[7]) + matrix[10],
+      ((vertex.x * matrix[2] + vertex.y * matrix[5]) + vertex.z * matrix[8]) + matrix[11]};
     world.x = position.x + node->model->GetPosition().x;
     world.y = position.y + node->model->GetPosition().y;
     world.z = position.z + node->model->GetPosition().z;
@@ -106,7 +106,7 @@ void C3dNode::OverrideColors() {
 // OFFSET: 0x00ABB450
 // FUNCTION: fn_17515
 void C3dNode::SampleGroundColors(const CRenderer*, const float* matrix, const GroundGeometry& ground) {
-  const std::array<float, 3>* vertices = this->mesh->vertices;
+  const vector3d* vertices = this->mesh->vertices;
   const ModelFace* faces = this->mesh->faces;
 
   vector3d world;
