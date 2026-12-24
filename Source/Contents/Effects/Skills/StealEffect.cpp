@@ -88,9 +88,7 @@ void CSteal::SpawnParticles() {
     params[5] = scaleStep;
     params[6] = fadeStart;
 
-    particle->velocity.x = velocity.x;
-    particle->velocity.y = velocity.y;
-    particle->velocity.z = velocity.z;
+    particle->velocity = velocity;
     particle->SetSprite("이팩트\\particle7.spr");
     particle->SetAction("이팩트\\particle7.act");
     particle->alpha = 255;
