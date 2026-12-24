@@ -39,7 +39,7 @@ CCheckAttendanceMgr* g_checkAttendanceMgr;
 
 // OFFSET: 0x00670C40
 // FUNCTION: fn_46421
-CCheckAttendanceMgr::CCheckAttendanceMgr() : m_config0(0), m_config1(0) {
+CCheckAttendanceMgr::CCheckAttendanceMgr() : m_startDate(0), m_endDate(0) {
   this->m_isValid = true;
 }
 
@@ -105,7 +105,7 @@ bool CCheckAttendanceMgr::Init() {
 // OFFSET: 0x006711E0
 // FUNCTION: fn_46712
 bool CCheckAttendanceMgr::IsInAttendancePeriod(int date) const {
-  if (date >= this->m_config0 && date <= this->m_config1) {
+  if (date >= this->m_startDate && date <= this->m_endDate) {
     return true;
   }
   return false;
@@ -190,7 +190,7 @@ bool CCheckAttendanceMgr::LoadLocal(std::string suffix) {
 // OFFSET: 0x006715D0
 // FUNCTION: fn_46713
 void CCheckAttendanceMgr::SetEndDate(int date) {
-  this->m_config1 = date;
+  this->m_endDate = date;
 }
 
 // OFFSET: 0x006715E0
@@ -207,7 +207,7 @@ bool CCheckAttendanceMgr::InsertReward(int day, int item, int count) {
 // OFFSET: 0x00671740
 // FUNCTION: fn_46714
 void CCheckAttendanceMgr::SetStartDate(int date) {
-  this->m_config0 = date;
+  this->m_startDate = date;
 }
 
 // OFFSET: 0x00671960

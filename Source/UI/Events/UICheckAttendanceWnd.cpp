@@ -133,7 +133,7 @@ inline void SetButtonText(UIBmpTextButton* button, std::string value) {
 // FUNCTION: fn_09639
 void UICheckAttendanceWnd::OnCreate(int, int) {
   tm end;
-  end.tm_mday = g_checkAttendanceMgr->m_config1;
+  end.tm_mday = g_checkAttendanceMgr->m_endDate;
   end.tm_hour = 15;
   end.tm_min = 0;
   end.tm_sec = 0;
@@ -183,9 +183,9 @@ void UICheckAttendanceWnd::Paint() {
 
   this->DrawCenteredText(0, 41, FormatOwnedString(LookupMessage(MSI_CHECK_ATTENDANCE_REWARD), g_session.m_serverName.c_str()).c_str(), this->geometry.width, 0, 13, 0x203F66, 1);
 
-  const int start = g_checkAttendanceMgr->m_config0;
+  const int start = g_checkAttendanceMgr->m_startDate;
   const int startMonth = start % 10000 / 100;
-  const int end = g_checkAttendanceMgr->m_config1;
+  const int end = g_checkAttendanceMgr->m_endDate;
   const int startDay = start % 100;
   const int endMonth = end % 10000 / 100;
   const int endDay = end % 100;

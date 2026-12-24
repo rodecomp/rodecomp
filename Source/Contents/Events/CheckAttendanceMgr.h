@@ -42,8 +42,8 @@ public:
   bool LoadLocal(std::string suffix);
 
   /* 0004 */ bool m_isValid;
-  /* 0008 */ int m_config0;
-  /* 000C */ int m_config1;
+  /* 0008 */ int m_startDate;
+  /* 000C */ int m_endDate;
   /* 0010 */ std::map<int, lcReward> m_rewards;
 };
 
