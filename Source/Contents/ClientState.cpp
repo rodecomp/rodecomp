@@ -60,14 +60,14 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_STATS_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_STATS_END:
       this->InvalidateWindowFrames();
@@ -223,14 +223,14 @@ std::uint32_t CSession::ReadReplayMessenger(const std::vector<unsigned char>& da
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_MESSENGER_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_ITEMS_END:
       return offset;
@@ -286,14 +286,14 @@ std::uint32_t CSession::ReadReplayItems(const std::vector<unsigned char>& data) 
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_ITEMS_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_ITEMS_END:
     case REPLAY_CHUNK_ITEMS_EXCHANGE_END:
@@ -381,14 +381,14 @@ std::uint32_t CSession::ReadReplayShops(const std::vector<unsigned char>& data) 
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_SHOPS_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_SHOPS_END:
       return offset;
@@ -432,14 +432,14 @@ std::uint32_t CSession::ReadReplayExtra(const std::vector<unsigned char>& data) 
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_MEMORIAL_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     bool done = false;
     switch (header.id) {
     case REPLAY_CHUNK_MEMORIAL_END:
@@ -517,14 +517,14 @@ std::uint32_t CSession::ReadReplayCompanions(const std::vector<unsigned char>& d
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_COMPANIONS_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_COMPANIONS_END:
       return offset;
@@ -858,7 +858,7 @@ std::uint32_t CSession::ReadReplayQuests(const std::vector<unsigned char>& data)
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_QUESTS_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
@@ -867,7 +867,7 @@ std::uint32_t CSession::ReadReplayQuests(const std::vector<unsigned char>& data)
   g_renewQuestMgr->SetParameter(REPLAY_CHUNK_QUESTS_PARAMETER, 0x18);
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_QUESTS_END:
       return offset;
@@ -905,14 +905,14 @@ std::uint32_t CSession::ReadReplayShortcuts(const std::vector<unsigned char>& da
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_SHORTCUTS_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_SHORTCUTS_END:
       return offset;
@@ -1042,14 +1042,14 @@ std::uint32_t CSession::ReadReplayEntryQueue(const std::vector<unsigned char>& d
   int ranking;
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_ENTRY_QUEUE_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_ENTRY_QUEUE_END:
       return offset;
@@ -1135,14 +1135,14 @@ std::uint32_t CSession::ReadReplayCharacter(const std::vector<unsigned char>& da
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (REPLAY_CHUNK_CHARACTER_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case REPLAY_CHUNK_CHARACTER_END:
       return offset;
