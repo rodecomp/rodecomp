@@ -530,7 +530,9 @@ void CTextureDX9::UploadSprite(int x, int y, int width, int height, const Sprite
 bool CTextureDX9::CopyTexture(CTexture* source, int sourceX, int sourceY, int sourceWidth, int sourceHeight, int x, int y, int width, int height) {
   RECT src{sourceX, sourceY, sourceX + sourceWidth, sourceY + sourceHeight};
   RECT dst{x, y, x + width, y + height};
-  if (FAILED(D3DXLoadSurfaceFromSurface(this->m_surface, nullptr, &dst, static_cast<CTextureDX9*>(source)->m_surface, nullptr, &src, 3, 0))) {
+  constexpr DWORD linearSurfaceFilter = 3;
+  constexpr D3DCOLOR noColorKey = 0;
+  if (FAILED(D3DXLoadSurfaceFromSurface(this->m_surface, nullptr, &dst, static_cast<CTextureDX9*>(source)->m_surface, nullptr, &src, linearSurfaceFilter, noColorKey))) {
     return false;
   }
 
