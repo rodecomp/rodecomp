@@ -163,13 +163,13 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
     offset -= 8;
     break;
   case EF_NPC_GATE_SKYBLUE:
-    offset = height + (-8);
+    offset = height - 8;
     break;
   case EF_FSTONE:
     offset -= 7;
     break;
   case EF_CHAIN_REACTION_SHOT:
-    offset = height + (-7);
+    offset = height - 7;
     break;
   case EF_QSCARABA:
     offset -= 5;
@@ -196,7 +196,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
     offset -= 5;
     break;
   case EF_ABYSS_DAGGER_HIT_2:
-    offset = height + (-5);
+    offset = height - 5;
     break;
   case EF_FRESHSHRIMP:
   case EF_SU_TUNABELLY:
@@ -208,7 +208,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
   case EF_SU_BUNCHOFSHRIMP:
   case EF_STRATUM_TREMOR:
   case EF_STRATUM_TREMOR_BOTTOM:
-    offset = height + (-8);
+    offset = height - 8;
     break;
   case EF_SU_CHATTERING:
   case EF_SU_POWEROFFLOCK:
@@ -275,7 +275,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
     offset -= 6;
     break;
   case EF_OVERSLASH_HIT:
-    offset = height + (-6);
+    offset = height - 6;
     break;
   case EF_WE_ONEFOREVER:
     offset -= 4;
@@ -374,7 +374,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
     offset -= 4;
     break;
   case EF_BLAST_FORGE_HIT:
-    offset = height + (-4);
+    offset = height - 4;
     break;
   case EF_FALLING_STAR:
     offset -= 10;
@@ -383,10 +383,10 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
     offset -= 10;
     break;
   case EF_SOUL_REVOLVE:
-    offset = height + (-10);
+    offset = height - 10;
     break;
   case EF_SOUL_GOLEM:
-    offset = height + (-16);
+    offset = height - 16;
     break;
   case EF_NEWMOON_KICK:
   case EF_FULLMOON_KICK:
@@ -403,7 +403,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
   case EF_RED_WAVE_1:
   case EF_RED_WAVE_2:
   case EF_RED_WAVE_3:
-    offset = height + (-6);
+    offset = height - 6;
     break;
   case EF_TETRA_VORTEX_CAST:
     offset -= 2;
@@ -430,7 +430,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
     offset -= 2;
     break;
   case EF_THE_W_PROTECTION_REUSE:
-    offset = height + (-2);
+    offset = height - 2;
     break;
   case EF_ELEMENTAL_BUSTER_FIRE_REUSE:
     offset -= 2;
@@ -442,7 +442,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
   case EF_TETRA_VORTEX_BALL_2:
   case EF_TETRA_VORTEX_BALL_3:
   case EF_TETRA_VORTEX_BALL_4:
-    offset = height + (-10);
+    offset = height - 10;
     break;
   case EF_TETRA_VORTEX_FIRE_EXP:
   case EF_TETRA_VORTEX_WATER_EXP:
@@ -701,7 +701,7 @@ int GetHatEffectOffsetY(int id, CGameActor* actor) {
   case EF_STATE_CRYSTALLIZATION:
   case EF_STATE_DEADLYPOISON:
   case EF_SERVANT_SIGN_BOTTOM:
-    offset = height + (-2);
+    offset = height - 2;
     break;
   case EF_NEW_ARMSCANNON_01_UP:
   case EF_NEW_ARMSCANNON_01_DOWN:
@@ -5459,9 +5459,7 @@ void CEZ2STREffect::OnProcess() {
   }
 
   CEZ2STRParticle* target = this->particle;
-  target->position.x = this->position[0];
-  target->position.y = this->position[1];
-  target->position.z = this->position[2];
+  target->position = this->positionVector;
 
   this->ProcessParticle(this->particle);
 
@@ -5490,9 +5488,7 @@ void CEZ2STREffect::OnProcess() {
     CEZ2STRParticle* particle = this->particle;
     float extent[2];
     const float* shift = actor->GetExtent(extent);
-    const float shiftX = factor * shift[0];
-    const float shiftY = factor * shift[1];
-    float scaled[2] = {shiftX, shiftY};
+    const float scaled[2] = {factor * shift[0], factor * shift[1]};
     particle->m_shiftX = scaled[0];
     particle->m_shiftY = scaled[1];
   }
