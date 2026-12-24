@@ -21,6 +21,7 @@
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "Contents/Map/MapSkyMgr.h"
@@ -1032,7 +1033,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         if (selected.size() == 0) {
           break;
         }
-        if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_DELETE_SELECT_MAIL), 2, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_DELETE_SELECT_MAIL), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
           break;
         }
         for (int i = 0; i < 6; ++i) {
@@ -1062,7 +1063,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         if (selected.size() == 0) {
           break;
         }
-        if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_DELETE_SELECT_MAIL), 2, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_DELETE_SELECT_MAIL), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
           break;
         }
         for (int i = 0; i < 6; ++i) {
@@ -1143,7 +1144,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       }
 
       const std::string confirmation = FormatOwnedString(LookupMessage(MSI_RODEX_MESSAGE_DELETE_ALL), type.c_str());
-      if (g_windowMgr.Confirm(confirmation.c_str(), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(confirmation.c_str(), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         this->RequestAllMailActions();
       }
       break;
@@ -1162,7 +1163,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         }
 
         if (selected.size() > 0 &&
-            g_windowMgr.Confirm(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_SELECTED), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+            g_windowMgr.Confirm(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_SELECTED), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           for (std::vector<RodexMailEntry>::iterator entry = selected.begin(); entry != selected.end(); ++entry) {
             this->RequestMailAttachments(entry->first, entry->second);
           }
@@ -1184,7 +1185,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         }
 
         if (selected.size() > 0 &&
-            g_windowMgr.Confirm(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_SELECTED), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+            g_windowMgr.Confirm(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_SELECTED), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           for (std::vector<int>::iterator id = selected.begin(); id != selected.end(); ++id) {
             this->RequestMailAttachments(g_rodexMailStore->inboxType, *id);
           }
@@ -1216,7 +1217,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       }
 
       const std::string confirmation = FormatOwnedString(LookupMessage(MSI_RODEX_MESSAGE_RECEIVE_ALL), type.c_str());
-      if (g_windowMgr.Confirm(confirmation.c_str(), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(confirmation.c_str(), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         this->RequestAllAttachments();
       }
       break;
@@ -1248,7 +1249,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       RodexMailMap::iterator mail = g_rodexMailStore->m_normalMails.find(argument2);
       if (mail != g_rodexMailStore->m_normalMails.end() && mail->second.isKnownSender == 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_WARNING)), 0xFF, 0, 0, 0);
-        if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_WARNING), 2, false, false, 0, "메시지", 280, 120, 0) == ID_NO) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_WARNING), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_NO) {
           break;
         }
       }
