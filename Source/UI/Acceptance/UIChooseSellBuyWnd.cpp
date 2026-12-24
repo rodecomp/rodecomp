@@ -3270,6 +3270,7 @@ namespace {
 // OFFSET: 0x008F9880
 // FUNCTION: fn_12342
 int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  int index;
   switch (message) {
   case UM_TAB:
     this->m_page = a;
@@ -3287,8 +3288,9 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         if (g_session.damageSkinCount > 4) {
           this->m_scrollBar->Show(WINDOW_VISIBLE);
         }
-        for (int index = 0; index < 4; ++index) {
-          this->damageSkinRadios[index]->Show(WINDOW_VISIBLE);
+        for (index = 0; index < 4; ++index) {
+          UIRadioBtn* radio = this->damageSkinRadios[index];
+          radio->Show(WINDOW_VISIBLE);
         }
         this->allowViewCheck->Show(WINDOW_HIDDEN);
         this->unequipButton->Enable(0);
@@ -3298,8 +3300,9 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         this->damageSkinButtons[0]->Enable(0);
         this->damageSkinButtons[1]->Enable(0);
         this->m_scrollBar->Show(WINDOW_HIDDEN);
-        for (int index = 0; index < 4; ++index) {
-          this->damageSkinRadios[index]->Show(WINDOW_HIDDEN);
+        for (index = 0; index < 4; ++index) {
+          UIRadioBtn* radio = this->damageSkinRadios[index];
+          radio->Show(WINDOW_HIDDEN);
         }
         this->unequipButton->Enable(1);
         this->allowViewCheck->Show(WINDOW_VISIBLE);
@@ -3517,7 +3520,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       g_windowMgr.CloseWindow(this->m_viewOther != 1 ? WID_EQUIPWND : WID_EQUIPWND_VIEWOTHER_1);
       break;
     case ID_RADIOBTN:
-      for (int index = 0; index < 4; ++index) {
+      for (index = 0; index < 4; ++index) {
         this->damageSkinRadios[index]->Invalidate();
         if (sender == this->damageSkinRadios[index]) {
           this->damageSkinMode = index;
