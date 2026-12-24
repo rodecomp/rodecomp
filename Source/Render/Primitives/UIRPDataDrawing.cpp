@@ -128,7 +128,8 @@ void UIRPData::DrawSolid(int x, int y, int width, int height, std::uint32_t colo
   primitive->quad[2].y = static_cast<float>(bottom);
   primitive->quad[3].x = static_cast<float>(right);
   primitive->quad[3].y = static_cast<float>(bottom);
-  for (int i = 0; i < 4; ++i) {
+  constexpr int quadVertexCount = static_cast<int>(sizeof(primitive->quad) / sizeof(primitive->quad[0]));
+  for (int i = 0; i < quadVertexCount; ++i) {
     primitive->quad[i].u = 0.0f;
     primitive->quad[i].v = 0.0f;
     primitive->quad[i].z = 0.000001f;

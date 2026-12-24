@@ -259,7 +259,8 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
   vector3d vec3{};
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  const int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0) {
       angle = this->state.slots[ec].riseAngle - 2;
       if (angle < 0) {

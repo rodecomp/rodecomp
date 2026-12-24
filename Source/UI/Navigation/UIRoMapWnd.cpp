@@ -1213,9 +1213,10 @@ void UIRoMapWnd::DrawWorldSelection() {
 // OFFSET: 0x00919250
 // FUNCTION: fn_45766
 void UIRoMapWnd::DrawPreviewTexture() {
+  constexpr int previewExtent = 130;
   if (this->previewTexture != nullptr) {
-    DrawAlphaRectangle(this->previewArea->left, this->previewArea->top, 130, 130, 0x88000000);
-    this->previewTexture->Stretch(this->previewArea->left, this->previewArea->top, 130, 130);
+    DrawAlphaRectangle(this->previewArea->left, this->previewArea->top, previewExtent, previewExtent, 0x88000000);
+    this->previewTexture->Stretch(this->previewArea->left, this->previewArea->top, previewExtent, previewExtent);
   }
 }
 

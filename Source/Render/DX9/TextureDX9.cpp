@@ -339,7 +339,7 @@ void CTextureDX9::ClearSurface(IDirect3DSurface9* surface, std::uint32_t color) 
 // OFFSET: 0x00573240
 // FUNCTION: fn_02490
 bool CTextureDX9::UploadSurface(
-  IDirect3DSurface9* surface, int x, int y, int width, int height, const std::uint32_t* pixels, int option, int sourceWidth
+  IDirect3DSurface9* surface, int x, int y, int width, int height, const std::uint32_t* pixels, int transparencyOption, int sourceWidth
 ) {
   D3DSURFACE_DESC description;
   if (FAILED(surface->GetDesc(&description))) {
@@ -381,7 +381,7 @@ bool CTextureDX9::UploadSurface(
       break;
     }
     const std::uint32_t* sourceRow = pixels;
-    const std::uint8_t transparent = static_cast<std::uint8_t>(option);
+    const std::uint8_t transparent = static_cast<std::uint8_t>(transparencyOption);
     do {
       std::uint16_t* output = reinterpret_cast<std::uint16_t*>(static_cast<unsigned char*>(locked.pBits) + row * locked.Pitch);
       for (int column = 0, source = 0; column < width; ++column, source += stepX) {
@@ -406,7 +406,7 @@ bool CTextureDX9::UploadSurface(
     }
     const int rowCount = height;
     const std::uint32_t* sourceRow = pixels;
-    const std::uint8_t transparent = static_cast<std::uint8_t>(option);
+    const std::uint8_t transparent = static_cast<std::uint8_t>(transparencyOption);
     do {
       std::uint16_t* output = reinterpret_cast<std::uint16_t*>(static_cast<unsigned char*>(locked.pBits) + row * locked.Pitch);
       for (int column = 0, source = 0; column < width; ++column, source += stepX) {
