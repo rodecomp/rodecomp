@@ -185,7 +185,7 @@ void CSaintCastingEffect::Open() {
   case EF_DARKCASTING:
   case EF_HOMUNCASTING:
   case EF_GREENCASTING:
-    g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", this->position[0] - player.x, 0.0f, this->position[2] - player.z, 250, 40, 1.0f, 0);
+    g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", this->positionVector.x - player.x, 0.0f, this->positionVector.z - player.z, 250, 40, 1.0f, 0);
     break;
   }
 
@@ -281,9 +281,9 @@ void CSaintCastingEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;

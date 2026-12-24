@@ -56,9 +56,9 @@ void CSmokeEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CSpriteParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -128,7 +128,7 @@ __forceinline void CSmokeEffect::UpdateParticle(CSpriteParticle* particle) {
     }
 
     matrix translate;
-    std::memcpy(translate.values, g_identityMatrix, sizeof(translate.values));
+    translate.Identity();
     const vector3d offset{velocity.x + 0.0f, velocity.y - 9.0f, velocity.z + 0.0f};
     translate.MakeTranslate(offset.x, offset.y, offset.z);
     particle->transform = translate;

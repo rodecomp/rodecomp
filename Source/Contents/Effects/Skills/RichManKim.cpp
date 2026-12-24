@@ -72,9 +72,9 @@ void CRichManKim::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -97,10 +97,10 @@ __forceinline void CRichManKim::UpdateParticle(CParticle* particle) {
     width = stretch;
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.AppendXRotation(3.141592f);
     matrix scaling;
-    std::memcpy(scaling.values, g_identityMatrix, sizeof(scaling.values));
+    scaling.Identity();
     scaling.SetScale(stretch + 2.0f, 5.0f, 1.0f);
     matrix translation;
     translation.IsIdentity();

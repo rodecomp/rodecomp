@@ -92,7 +92,7 @@ __forceinline void CScatterEffect::UpdateParticle(CSpriteParticle* particle) {
     particle->velocity = velocity;
 
     matrix translate;
-    std::memcpy(translate.values, g_identityMatrix, sizeof(translate.values));
+    translate.Identity();
     translate.MakeTranslate(velocity.x + 0.0f, velocity.y - 40.0f, velocity.z + 0.0f);
     particle->transform = translate;
   }
@@ -104,9 +104,9 @@ void CScatterEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CSpriteParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }

@@ -97,9 +97,9 @@ __forceinline void CSoulUnityEffect::UpdateParticle(CParticle* particle) {
   billboard.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
   billboard.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
   vector3d world;
-  world.x = rotated.x + this->position[0];
-  world.y = rotated.y + this->position[1];
-  world.z = rotated.z + this->position[2];
+  world.x = rotated.x + this->positionVector.x;
+  world.y = rotated.y + this->positionVector.y;
+  world.z = rotated.z + this->positionVector.z;
   matrix translation;
   translation.MakeTranslate(world.x, world.y, world.z);
   matrix first;

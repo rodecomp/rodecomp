@@ -105,9 +105,9 @@ bool CSphereWindEffect::IsAlive() {
 void CSphereWindEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    particle->position.x = this->position[0];
-    particle->position.y = this->position[1];
-    particle->position.z = this->position[2];
+    particle->position.x = this->positionVector.x;
+    particle->position.y = this->positionVector.y;
+    particle->position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -183,7 +183,7 @@ __declspec(noinline) void CSphereWindEffect::UpdateParticle(CParticle* particle)
   }
 
   matrix transform;
-  std::memcpy(transform.values, g_identityMatrix, sizeof(transform.values));
+  transform.Identity();
   transform.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
   particle->transform = transform;
 
