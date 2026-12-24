@@ -199,11 +199,10 @@ static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CPart
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
     const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
     const int angle = static_cast<int>(step * segment + particle->angle) % 360;
-    float flat = wave * g_cosTable[particle->phaseParameter];
+    const float flat = wave * g_cosTable[particle->phaseParameter];
     const float rise = wave * g_sinTable[particle->phaseParameter];
-    float offsetX = flat * g_cosTable[angle];
-    float& offsetZ = flat;
-    offsetZ *= g_sinTable[angle];
+    const float offsetX = flat * g_cosTable[angle];
+    const float offsetZ = flat * g_sinTable[angle];
 
     EffectPoint points[2];
     const float innerX = particle->scale * g_cosTable[angle];
@@ -245,18 +244,14 @@ static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CPart
 void CMapMagicZoneEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->spinners.begin(); it != this->spinners.end(); ++it) {
     CParticle* particle = *it;
-    particle->position.x = this->positionVector.x;
-    particle->position.y = this->positionVector.y;
-    particle->position.z = this->positionVector.z;
+    particle->position = this->positionVector;
     ++particle->elapsedFrames;
     this->UpdateSpinner(particle);
   }
 
   for (std::vector<CParticle*>::iterator it = this->petals.begin(); it != this->petals.end(); ++it) {
     CParticle* particle = *it;
-    particle->position.x = this->positionVector.x;
-    particle->position.y = this->positionVector.y;
-    particle->position.z = this->positionVector.z;
+    particle->position = this->positionVector;
     ++particle->elapsedFrames;
 
     this->UpdatePetal(particle);
