@@ -55,6 +55,7 @@
 #include "UI/Login/UISelCharForUServerWnd.h"
 #include "UI/Shop/UISerachStoreInfoWnd.h"
 #include "UI/Window/WindowBorder.h"
+#include "UI/Window/UIResizer.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/ColoredText.h"
 #include "Contents/Items/ItemDescription.h"
@@ -500,7 +501,7 @@ int UISeekPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
       this->m_saved->Reset();
     }
     this->Move(this->m_saved->x, this->m_saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->m_saved->width, this->m_saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->m_saved->width, this->m_saved->height, 0);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     return 0;
   }
