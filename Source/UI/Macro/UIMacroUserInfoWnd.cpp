@@ -376,7 +376,7 @@ bool UIMacroReporterWnd::ValidateNames(unsigned char notify) {
     if (nowhereMapName.compare(displayName) == 0) {
       if (notify == 1) {
         g_windowMgr.SendNotice(
-          1,
+          UIM_PUSHINTOCHATHISTORY,
           reinterpret_cast<std::intptr_t>(FormatOwnedString("%d번 %s", i + 1, LookupMessage(MSI_MACRO_REPORTER_UNKNWON_MAP)).c_str()),
           0xFF,
           0,
@@ -506,7 +506,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->activeCheckBox->SetSize(42, 20);
   this->activeCheckBox->SetBitmaps("유저인터페이스\\btn_q_active_a.bmp", "유저인터페이스\\btn_q_active.bmp");
   this->activeCheckBox->Move(202, 27);
-  this->activeCheckBox->SetChecked(0);
+  this->activeCheckBox->SetChecked(CHECKBOX_UNCHECKED);
   this->AddChild(this->activeCheckBox);
 
   this->m_reportButton = new UIBitmapButton();
