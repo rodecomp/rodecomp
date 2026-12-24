@@ -153,16 +153,7 @@ public:
   void OnMouseEnter() override;
   void OnMouseLeave() override;
 
-  __declspec(noinline) void SetState(int value);
-  // INLINED
-  __forceinline void SetStateInline(int value) {
-    if (this->state != value) {
-      this->state = value;
-      if (!this->disabled) {
-        this->Invalidate();
-      }
-    }
-  }
+  void SetState(int value);
   void SetOnClick(std::function<void()> handler);
   // INLINED
   void SetTooltip(const std::string& text) {

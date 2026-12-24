@@ -1,6 +1,10 @@
 #include "UI/Window/UIControl.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Client/Mode/CMode.h"
+#include "Client/Mode/ModeMgr.h"
 
+#include <functional>
 #include <string>
 
 // OFFSET: 0x009E1730
@@ -139,4 +143,89 @@ void CUIBasicButton::SetAutoWidth(bool enabled) {
     this->SetFitText(true);
   }
   this->SetText(this->text);
+}
+
+// OFFSET: 0x009EE8F0
+// FUNCTION: fn_14626
+void CUIButton::SetState(int value) {
+  if (this->state != value) {
+    this->state = value;
+    if (!this->disabled) {
+      this->Invalidate();
+    }
+  }
+}
+
+// OFFSET: 0x009D3050
+// FUNCTION: fn_14027
+void CUIButton::SetOnClick(std::function<void()> handler) {
+  this->onClick = handler;
+}
+
+// OFFSET: 0x009EE920
+// FUNCTION: fn_14627
+void CUIButton::OnLBtnDblClk(int x, int y) {
+  this->OnLBtnDown(x, y);
+}
+
+// OFFSET: 0x009EE930
+// FUNCTION: fn_14628
+void CUIButton::OnLBtnDown(int, int) {
+  this->SetState(1);
+  if (!this->disabled) {
+    g_windowMgr.SetCapture(this);
+  }
+}
+
+// OFFSET: 0x009EE970
+// FUNCTION: fn_14629
+void CUIButton::OnLBtnUp(int, int) {
+  this->SetState(2);
+  if (this == g_windowMgr.Capture()) {
+    if (!this->disabled && this->onClick) {
+      this->onClick();
+    }
+    g_windowMgr.ReleaseCapture();
+  }
+}
+
+// OFFSET: 0x009EE9D0
+// FUNCTION: fn_14630
+void CUIButton::OnMouseEnter() {
+  this->SetState(2);
+}
+
+// OFFSET: 0x009EEA00
+// FUNCTION: fn_14631
+void CUIButton::OnMouseHover(int, int) {
+  if (this->onHover) {
+    this->onHover();
+  }
+
+  if (this->tooltip.empty()) {
+    return;
+  }
+
+  int screenX = 0;
+  int screenY = -20;
+
+  this->ToScreen(screenX, screenY);
+
+  g_modeMgr.currentMode->ShowTooltip(this->tooltip.c_str(), screenX, screenY, 0xFFFFFFFFu, 0, 1);
+}
+
+// OFFSET: 0x009EEA70
+// FUNCTION: fn_14632
+void CUIButton::OnMouseLeave() {
+  this->SetState(0);
+}
+
+// OFFSET: 0x009EEAA0
+// FUNCTION: fn_14633
+void CUIButton::ResetCursor(int, int) {
+  if (this->disabled) {
+    g_modeMgr.currentMode->SetCursorAction(0);
+  } else {
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
+  }
 }
