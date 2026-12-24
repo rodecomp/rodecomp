@@ -993,7 +993,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     }
     default:
       if (this->skillUseType == SUT_TO_SKILL) {
-        const long long skillUse = static_cast<long long>(reinterpret_cast<int>(this)) + offsetof(CGameMode, skillUseType);
+        const long long skillUse = reinterpret_cast<std::intptr_t>(&this->skillUseType);
         this->scene->player->SendMsg(nullptr, AM_PROCEEDTOUCHSKILL, aid, skillUse, 0, 0, 0, 0);
       }
       return result;
