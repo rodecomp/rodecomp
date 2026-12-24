@@ -15,6 +15,7 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/Renderer.h"
@@ -140,7 +141,7 @@ int UISelCharForUServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
 
   switch (argument1) {
   case ID_OK: {
-    if (g_windowMgr.Confirm(LookupMessage(MSI_CONFIRM_SELECT_CHARACTERS), 2, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
+    if (g_windowMgr.Confirm(LookupMessage(MSI_CONFIRM_SELECT_CHARACTERS), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) != ID_YES) {
       return 0;
     }
 
@@ -167,14 +168,14 @@ int UISelCharForUServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       return 0;
     }
 
-    g_windowMgr.Confirm(LookupMessage(MSI_NO_SELECT_CHARACTERS), 0, true, true, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_NO_SELECT_CHARACTERS), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
     break;
   }
   case ID_CHECK:
     const int checkedCount = this->m_checkedCount + (sender->geometry.state != CHECKBOX_UNCHECKED ? 1 : -1);
     this->m_checkedCount = checkedCount;
     if (checkedCount > 9) {
-      g_windowMgr.Confirm(LookupMessage(MSI_ERROR_SELECT_CHARACTERS), 0, true, true, 0, "메시지", 280, 120, 0);
+      g_windowMgr.Confirm(LookupMessage(MSI_ERROR_SELECT_CHARACTERS), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
       static_cast<UICheckBox*>(sender)->SetChecked(CHECKBOX_UNCHECKED);
     }
     break;
