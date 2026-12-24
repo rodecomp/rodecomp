@@ -2819,7 +2819,7 @@ void UIGuildMemberManageWnd::ReverseSortOrder() {
   } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
     this->m_sortOrders[this->m_sortColumn] = 1;
   }
-  this->SortMembers(1);
+  this->SortMembers(GUILD_MEMBER_COLUMN_POSITION);
   g_guildInfo.ClearMembers();
   for (auto it = this->m_members.begin(); it != this->m_members.end(); ++it) {
     const GuildInfo::Member member = *it;
@@ -3113,7 +3113,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
       this->m_sortOrders[this->m_sortColumn] = 1;
     }
-    this->SortMembers(1);
+    this->SortMembers(GUILD_MEMBER_COLUMN_POSITION);
     g_guildInfo.ClearMembers();
     for (auto it = this->m_members.begin(); it != this->m_members.end(); ++it) {
       const GuildInfo::Member member = *it;
