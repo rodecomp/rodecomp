@@ -16,9 +16,7 @@
 
 namespace {
   constexpr char sourceFile[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Contents\\Emblem\\CEmblemDataUploadAsyncWork.cpp";
-
-  // INLINED
-  }
+}
 
 // OFFSET: 0x00416B90
 // FUNCTION: fn_48381

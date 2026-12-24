@@ -386,26 +386,3 @@ void UITextViewer::AddUrlLinks(std::string text, unsigned addedLines) {
     this->SendMsg(nullptr, UM_SCROLLVERT, 0, 0, 0, 0);
   }
 }
-
-// INLINED
-void UITextViewer::AddLinks(const char* text, unsigned addedLines, int kind) {
-  switch (kind) {
-  case TEXT_LINK_ITEM:
-    this->AddItemLinks(text, addedLines);
-    break;
-  case TEXT_LINK_URL:
-    this->AddUrlLinks(text, addedLines);
-    break;
-  case TEXT_LINK_NAVI:
-    this->AddNaviLinks(text, addedLines);
-    break;
-  case TEXT_LINK_TIP:
-    this->AddTipLinks(text, addedLines);
-    break;
-  case TEXT_LINK_QUEST:
-    this->AddQuestLinks(text, addedLines);
-    break;
-  default:
-    break;
-  }
-}

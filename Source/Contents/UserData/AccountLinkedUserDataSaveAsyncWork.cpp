@@ -17,9 +17,7 @@ namespace {
   constexpr char sourceFile[] = "C:"
                                 "\\repositories\\RagnarokClient\\RagnarokClient\\Contents\\AccountLinkedUserData\\CAcco"
                                 "untLinkedUserDataSaveAsyncWork.cpp";
-
-  // INLINED
-  }
+}
 
 // OFFSET: 0x00410F40
 // FUNCTION: fn_49148

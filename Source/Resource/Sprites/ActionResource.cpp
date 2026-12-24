@@ -7,7 +7,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/SpriteResource.h"
 
-#include "Utility/Math/ScalarConversion.h"
 #include <algorithm>
 #include <cstring>
 

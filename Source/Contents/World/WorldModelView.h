@@ -57,13 +57,6 @@ extern int g_visibleMinY;
 extern int g_visibleMaxX;
 extern int g_visibleMaxY;
 
-int ClassifyModelView(const OrientedBounds& bounds, const ModelViewPlanes& planes);
-
-void DrawWorldModelLeaves(
-  std::list<WorldSpatialTree*>& clipped, std::list<WorldSpatialTree*>& inside, const ModelViewPlanes& planes, const float* matrix, unsigned frame, int updates,
-  GroundGeometry& ground, int* visibleRectangle
-);
-
 extern int g_groundOverlayA;
 extern int g_groundOverlayB;
 extern int g_groundOverlaySkip;

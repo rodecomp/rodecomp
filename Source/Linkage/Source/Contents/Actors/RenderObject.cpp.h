@@ -66,7 +66,6 @@ inline std::list<ActorPickInfo*>::~list() noexcept;
 #include "Script/LuaScript.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Utility/Cipher/XorBytes.h"
-#include "Utility/Math/ScalarConversion.h"
 #include "Contents/Monster/ChampionMonsterMgr.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Ground/TerrainHeight.h"

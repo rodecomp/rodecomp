@@ -161,25 +161,6 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   return 0;
 }
 
-// INLINED
-__forceinline void UIComboBoxEx::DrawRows(bool centered) {
-  const unsigned end = std::min(
-    static_cast<unsigned>(this->lines.size()), static_cast<unsigned>((this->topLine + (this->geometry.height / this->lineHeight - this->bottomMargin)))
-  );
-
-  for (int index = this->topLine; index < static_cast<int>(end); index = (index + 1)) {
-    auto& row = this->lines[index];
-    int x = (3 - this->horizontalOffset);
-
-    if (centered) {
-      const int width = this->TextWidth(row.text.c_str(), 0, 0, 12, 0, 0);
-      x = static_cast<int>(static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(width) * 0.5f);
-    }
-
-    this->DrawTextAt(x, ((this->lineHeight * (index - this->topLine)) + 2), row.text.c_str(), 0, 0, 12, row.color, 0, 0);
-  }
-}
-
 // OFFSET: 0x0088A360
 // FUNCTION: fn_11354
 void UIComboBoxEx::Paint() {

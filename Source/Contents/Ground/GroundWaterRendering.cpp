@@ -7,7 +7,6 @@
 #include "Render/Projection/RenderProjection.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ScalarConversion.h"
 
 #include <algorithm>
 #include <cstring>

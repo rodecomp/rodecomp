@@ -14,8 +14,6 @@ struct CameraFrame {
   /* 008C */ vector3d up{0.0f, 0.0f, 0.0f};
   /* 0098 */ matrix view;
   /* 00C8 */ matrix inverse;
-
-  void Forward(const CameraState& camera, float* output) const;
 };
 
 

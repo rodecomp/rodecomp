@@ -19,7 +19,6 @@ public:
     const auto entry = this->m_values.find(id);
     return entry == this->m_values.end() ? nullptr : &entry->second;
   }
-  void Erase(unsigned id);
   // INLINED
   void Remove(unsigned id) {
     const auto entry = this->m_values.find(id);

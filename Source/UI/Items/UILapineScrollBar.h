@@ -109,7 +109,6 @@ public:
   __declspec(noinline) ITEM_INFO ReadMaterial(int x, int y);
   __declspec(noinline) std::pair<int, int> MaterialPosition(int index);
   void SetWaiting(unsigned char waiting);
-  // INLINED
 
   /* 00B4 */ UIBitmapButton* cancelButton;
   /* 00B8 */ UIBitmapButton* makeButton;

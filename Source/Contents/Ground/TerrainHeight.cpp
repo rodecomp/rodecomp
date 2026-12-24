@@ -2,7 +2,6 @@
 
 #include "Client/Application/ErrorDialog.h"
 #include "Contents/Map/MapSkyMgr.h"
-#include "Utility/Math/ScalarConversion.h"
 
 // OFFSET: 0x00748C80
 // FUNCTION: fn_07836

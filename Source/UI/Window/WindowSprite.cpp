@@ -11,12 +11,6 @@
 #include "UI/Window/UIWindow.h"
 #include "Utility/Math/AffineMatrix.h"
 
-// INLINED
-static void PushOverlay(std::vector<RenderPrimitive*>& overlays, RenderPrimitive* primitive)
-{
-  overlays.push_back(primitive);
-}
-
 // OFFSET: 0x00A7A0C0
 // FUNCTION: fn_16922
 void UIWindow::AddSpriteCellOverlay(

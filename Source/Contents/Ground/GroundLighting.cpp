@@ -14,7 +14,6 @@
 #include "Render/Primitives/TextureQuad.h"
 #include "Resource/World/WorldResource.h"
 
-#include "Utility/Math/ScalarConversion.h"
 #include <bit>
 #include <cstring>
 

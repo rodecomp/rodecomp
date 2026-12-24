@@ -18,13 +18,6 @@ namespace {
   };
 
   // INLINED
-  std::uint16_t Read16(const unsigned char* data) {
-    std::uint16_t value;
-    std::memcpy(&value, data, sizeof(value));
-    return value;
-  }
-
-  // INLINED
   std::uint32_t Read32(const unsigned char* data) {
     std::uint32_t value;
     std::memcpy(&value, data, sizeof(value));

@@ -33,31 +33,6 @@ static_assert(offsetof(PACKET_CZ_APPROXIMATE_ACTOR, gid) == 2);
 static_assert(offsetof(PACKET_CZ_APPROXIMATE_ACTOR, range) == 6);
 #endif
 
-// INLINED
-void UpdateWorldProximityNotification(
-  unsigned char& notified, std::function<bool()> nearby, CConnection& connection, const PacketLengths& lengths, const std::uint32_t& gid
-) {
-  if (notified == 1) {
-    if (!nearby()) {
-      notified = 0;
-    }
-
-    return;
-  }
-
-  if (nearby()) {
-    unsigned char packet[9];
-    const std::uint16_t id = ID_CZ_APPROXIMATE_ACTOR;
-    const std::uint16_t enabled = 1;
-    std::memcpy(packet, &id, sizeof(id));
-    std::memcpy(packet + 2, &gid, sizeof(gid));
-    std::memcpy(packet + 6, &enabled, sizeof(enabled));
-    packet[8] = 1;
-    connection.Send(GetRagConnection().GetPacketSize(id), packet);
-    notified = 1;
-  }
-}
-
 // OFFSET: 0x00AC93C0
 // FUNCTION: fn_17683
 void CWorld::UpdateGuildMasterApproach(std::function<bool()> isNearby) {

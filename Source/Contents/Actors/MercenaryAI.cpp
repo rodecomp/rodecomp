@@ -73,16 +73,6 @@ bool IsLocalPlayerAid(std::uint32_t aid) {
   return player->GetGdid() == static_cast<int>(aid);
 }
 
-// INLINED
-bool IsFirstSkillRange(unsigned id) {
-  return id - 8000u <= 60;
-}
-
-// INLINED
-bool IsOtherSkillRange(unsigned id) {
-  return id - 8200u <= 41 || id - 8400u <= 57;
-}
-
 }
 
 // OFFSET: 0x00D9E3F0

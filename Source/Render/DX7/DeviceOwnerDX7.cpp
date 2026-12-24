@@ -69,11 +69,6 @@ namespace {
 
     return D3DENUMRET_OK;
   }
-
-  // INLINED
-  HRESULT SurfaceError(HRESULT status, unsigned code) {
-    return status == DDERR_OUTOFVIDEOMEMORY ? status : DeviceError(code);
-  }
 }
 
 // OFFSET: 0x00548D90

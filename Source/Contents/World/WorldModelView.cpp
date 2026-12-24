@@ -32,25 +32,6 @@ namespace {
   float Absolute(float value) {
     return std::fabs(value);
   }
-
-  // INLINED
-  void IncludeRectangle(const int* rectangle, int* output) {
-    if (output[0] > rectangle[0]) {
-      output[0] = rectangle[0];
-    }
-
-    if (output[2] < rectangle[2]) {
-      output[2] = rectangle[2];
-    }
-
-    if (output[1] > rectangle[1]) {
-      output[1] = rectangle[1];
-    }
-
-    if (output[3] < rectangle[3]) {
-      output[3] = rectangle[3];
-    }
-  }
 }
 
 // OFFSET: 0x00ADB7F0
@@ -80,81 +61,6 @@ int WorldViewSpatial::ClassifyOriented(const OrientedBounds& bounds) const {
   }
 
   return clipped ? MODEL_VIEW_CLIPPED : MODEL_VIEW_INSIDE;
-}
-
-// INLINED
-int ClassifyModelView(const OrientedBounds& bounds, const ModelViewPlanes& planes) {
-  bool clipped = false;
-
-  for (unsigned plane = 0; plane < 6; ++plane) {
-    const PlaneNormal& normal = planes.normals[plane];
-    const float second = Absolute(((bounds.v.x * normal.x + bounds.v.y * normal.y) + bounds.v.z * normal.z) * bounds.halfSize[1]);
-    const float first = Absolute(((bounds.u.x * normal.x + bounds.u.y * normal.y) + bounds.u.z * normal.z) * bounds.halfSize[0]);
-    const float third = Absolute(((bounds.w.x * normal.x + bounds.w.y * normal.y) + bounds.w.z * normal.z) * bounds.halfSize[2]);
-    const float radius = (second + first) + third;
-    const float distance =
-      ((bounds.center[0] * normal.x + bounds.center[1] * normal.y) + bounds.center[2] * normal.z) + planes.planes[plane][3];
-
-    if (!(distance > radius)) {
-      const float negative = -radius;
-
-      if (!(distance > negative)) {
-        return MODEL_VIEW_OUTSIDE;
-      }
-
-      clipped = true;
-    }
-  }
-
-  return clipped ? MODEL_VIEW_CLIPPED : MODEL_VIEW_INSIDE;
-}
-
-// INLINED
-void DrawWorldModelLeaves(
-  std::list<WorldSpatialTree*>& clipped, std::list<WorldSpatialTree*>& inside, const ModelViewPlanes& planes, const float* matrix, unsigned frame, int updates,
-  GroundGeometry& ground, int* visibleRectangle
-) {
-  visibleRectangle[0] = visibleRectangle[1] = 999;
-  visibleRectangle[2] = visibleRectangle[3] = 0;
-
-  for (WorldSpatialTree* node : clipped) {
-    for (C3dActor* model : node->objects) {
-      if (model->renderFrame == frame) {
-        continue;
-      }
-
-      const int visibility = ClassifyModelView(model->oriented, planes);
-
-      if (updates > 0) {
-        model->Update();
-      }
-
-      if (visibility == MODEL_VIEW_INSIDE || visibility == MODEL_VIEW_CLIPPED) {
-        model->Draw(matrix, visibility == MODEL_VIEW_CLIPPED);
-      }
-
-      model->renderFrame = frame;
-    }
-
-    ground.DrawLit(matrix, node->groundCells, true);
-    IncludeRectangle(node->groundCells, visibleRectangle);
-  }
-
-  for (WorldSpatialTree* node : inside) {
-    for (C3dActor* model : node->objects) {
-      if (updates > 0) {
-        model->Update();
-      }
-
-      if (model->renderFrame != frame) {
-        model->Draw(matrix, false);
-        model->renderFrame = frame;
-      }
-    }
-
-    ground.DrawLit(matrix, node->groundCells, false);
-    IncludeRectangle(node->groundCells, visibleRectangle);
-  }
 }
 
 // OFFSET: 0x00ADBA40

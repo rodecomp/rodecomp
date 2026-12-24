@@ -36,10 +36,6 @@ public:
     return this->m_socket;
   }
   // INLINED
-  CPacketQueue& Input() {
-    return this->m_input;
-  }
-  // INLINED
   unsigned& SendDeadline() {
     return this->m_sendDeadline;
   }

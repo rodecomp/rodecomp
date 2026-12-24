@@ -150,31 +150,6 @@ static const std::string g_editNaviTagBegin = "<NAVIL>";
 // GLOBAL: gl_24648
 static const std::string g_editNaviTagEnd = "</NAVIL>";
 
-namespace {
-class EditLinkLayout {
-public:
-  virtual void Update() = 0;
-
-protected:
-  ~EditLinkLayout() = default;
-};
-
-  class LinkLayout : public EditLinkLayout {
-  public:
-    // INLINED
-    explicit LinkLayout(UIEditCtrl& control) : m_control(control) {
-    }
-
-    // INLINED
-    void Update() override {
-      this->m_control.UpdateLinks();
-    }
-
-  private:
-    UIEditCtrl& m_control;
-  };
-}
-
 // INLINED
 static void SetEditTooltip(UIEditCtrl& edit, const char* value) {
   if (value) {

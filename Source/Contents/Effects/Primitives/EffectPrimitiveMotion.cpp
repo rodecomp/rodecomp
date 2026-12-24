@@ -27,7 +27,6 @@
 #include "Resource/World/TerrainResource.h"
 #include "Contents/Actors/RenderObjectState.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ScalarConversion.h"
 #include "Render/Renderer.h"
 #include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
@@ -2997,45 +2996,6 @@ static __forceinline void ShrinkLast(EffectPrimitiveSlot& slot, int value, float
 
   if (height < 0.0f) {
     slot.height[value] = 0.0f;
-  }
-}
-
-// INLINED
-static __forceinline void SpinDown(float& angle) {
-  angle -= 1.0f;
-
-  if (angle < 0.0f) {
-    angle += 360.0f;
-  }
-}
-
-// INLINED
-static __forceinline void WaveSlotHeights(EffectPrimitiveSlot& slot, int index, float amplitude, const int& steps) {
-  for (int value = 0; value < 21; ++value) {
-    int phase;
-    if (index * 45 < 90) {
-      phase = (slot.process + index * 90) % steps;
-    } else {
-      phase = (slot.process + index * 45) * 2 % steps;
-    }
-    const float base = slot.maxHeight;
-    slot.height[value] = base;
-    slot.height[value] = g_sinTable[value * 9] * slot.maxHeight * amplitude * g_sinTable[phase] + base;
-  }
-}
-
-// INLINED
-static __forceinline void WaveSlotHeightsFixed(EffectPrimitiveState& state, EffectPrimitiveSlot& slot, int index, float amplitude) {
-  for (int value = 0; value < 21; ++value) {
-    int phase;
-    if (index * 45 < 90) {
-      phase = (slot.process + index * 90) % 360;
-    } else {
-      phase = (slot.process + index * 45) * 2 % 360;
-    }
-    const float base = slot.maxHeight;
-    state.slots[index].height[value] = base;
-    state.slots[index].height[value] = g_sinTable[value * 9] * slot.maxHeight * amplitude * g_sinTable[phase] + base;
   }
 }
 
@@ -6049,7 +6009,7 @@ namespace {
   // INLINED
   __forceinline void MoveFloatingMote(
     EffectPrimitiveSlot& slot, vector3d& point, int angleX, int angleZ, char& counter, bool riseSubtractX, bool riseSubtractZ,
-    bool subtractX, bool subtractZ, bool leading
+    bool subtractX, bool subtractZ
   ) {
     const char kind = slot.flag1[0];
 
@@ -6133,19 +6093,7 @@ namespace {
           point.z = g_sinTable[static_cast<int>(slot.height[angleZ])] * 0.15f + point.z;
         }
 
-        if (leading) {
-          if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
-            if (point.y < -50.0f) {
-              point.x = static_cast<float>(ClampedRandom(15) - 8);
-              point.z = static_cast<float>(ClampedRandom(15) - 8);
-              point.y = static_cast<float>(ClampedRandom(100));
-            }
-          } else if (point.y < -30.0f) {
-            point.x = 0.0f;
-            point.z = 0.0f;
-            point.y = static_cast<float>(ClampedRandom(100));
-          }
-        } else if (point.y < -30.0f) {
+        if (point.y < -30.0f) {
           if (kind == GROUND_FOG_GRAY_WANDERING_GHOST) {
             point.x = static_cast<float>(ClampedRandom(15) - 8);
             point.z = static_cast<float>(ClampedRandom(15) - 8);
@@ -6258,16 +6206,13 @@ bool CEffectPrim::PrimFloatingMotes() {
       }
       }
     MoveFloatingMote(
-      slots[index], slots[index].vecBNow, 4, 6, slots[index].flag1[2], false, true, true, true,
-      false
+      slots[index], slots[index].vecBNow, 4, 6, slots[index].flag1[2], false, true, true, true
     );
     MoveFloatingMote(
-      slots[index], slots[index].vecTPre, 8, 10, slots[index].flag1[3], false, true, false,
-      true, false
+      slots[index], slots[index].vecTPre, 8, 10, slots[index].flag1[3], false, true, false, true
     );
     MoveFloatingMote(
-      slots[index], slots[index].vecTNow, 12, 14, slots[index].flag1[4], true, false, true,
-      false, false
+      slots[index], slots[index].vecTNow, 12, 14, slots[index].flag1[4], true, false, true, false
     );
   }
 

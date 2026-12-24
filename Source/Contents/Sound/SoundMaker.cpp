@@ -38,7 +38,6 @@
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ScalarConversion.h"
 #include <cstring>
 #include <cmath>
 #include <cstdio>

@@ -770,7 +770,6 @@ public:
   bool IsBlockedByMacroCheck(const int& id);
   void FocusPrevious();
   UIWindow* GetPreviousFocus();
-  void RefreshFocus(UIWindow* const& excludedRoot);
   void SetPressedWindowRoot(UIWindow* window);
   bool IsHoverOnWindow01C8Button();
   void SelectWhisperName(const char* name);
@@ -806,7 +805,6 @@ public:
   void CycleWindowVisibility(int unused);
   void CycleWindowVisibilityTwice();
   bool ShowWindowById(int id, int visible);
-  bool ShowShortcutWindow(int value);
   void BroadcastMessage21();
   // OFFSET: 0x007D5250
   // FUNCTION: fn_09589

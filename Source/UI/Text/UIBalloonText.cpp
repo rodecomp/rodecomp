@@ -25,21 +25,6 @@
 // GLOBAL: gl_24926
 int g_nameBalloonFontHeight = 12;
 
-namespace {
-  // INLINED
-  SIZE Measure(UIBalloonText& window, const std::string& text, int family, int height) {
-    if (text.empty()) {
-      return {0, 0};
-    }
-
-    TextContext context(*window.geometry.surface);
-    context.SetFont(family, height, 0, 0);
-    SIZE size;
-    context.Measure(text.c_str(), static_cast<int>(text.size()), &size);
-    return size;
-  }
-}
-
 // OFFSET: 0x0084E970
 // FUNCTION: fn_10648
 __declspec(noinline) UIBalloonText::UIBalloonText() : UIWindow(0) {

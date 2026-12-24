@@ -159,11 +159,6 @@ namespace {
   static_assert(sizeof(GifScreenDescriptor) == 7);
   static_assert(sizeof(GifImageDescriptor) == 9);
   static_assert(sizeof(GifGraphicControl) == 5);
-  // INLINED
-  bool IsGifSignature(const void* data) {
-    constexpr char signature[] = {'G', 'I', 'F'};
-    return std::memcmp(data, signature, sizeof(signature)) == 0;
-  }
 }
 
 // OFFSET: 0x0074A1D0

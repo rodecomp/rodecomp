@@ -1367,11 +1367,6 @@ int UIWindowMgr::RunEmailAddress() {
   return response;
 }
 
-// INLINED
-void DrawBitmapResource(int x, int y, const CBitmapRes* bitmap) {
-  g_windowMgr.DrawBitmapResource(x, y, bitmap);
-}
-
 // OFFSET: 0x00A91EA0
 // FUNCTION: fn_51153
 bool UIWindowMgr::IsWindowHotkey() {

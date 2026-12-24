@@ -5,7 +5,6 @@
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Effects/Core/EffectActor.h"
-#include "Contents/Effects/Skills/PartyMemberEffects.h"
 #include "Client/Application/LaunchInfo.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"

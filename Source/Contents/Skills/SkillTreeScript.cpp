@@ -54,14 +54,3 @@ int AddNeededSkill(lua_State* state) {
 
   return 1;
 }
-
-// INLINED
-void RegisterSkillTreeCallbacks(lua_State* state, CPlayerSkillBundle& bundle) {
-  lua_pushlightuserdata(state, &bundle);
-  lua_pushcclosure(state, AddSkill, 1);
-  lua_setglobal(state, "c_AddSkillList");
-
-  lua_pushlightuserdata(state, &bundle);
-  lua_pushcclosure(state, AddNeededSkill, 1);
-  lua_setglobal(state, "c_AddNeedSkillList");
-}

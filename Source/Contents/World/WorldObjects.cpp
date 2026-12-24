@@ -295,31 +295,6 @@ void WorldSpatialTree::InsertModelAfter(C3dActor* model, int depth) {
   }
 }
 
-// INLINED
-void PublishWorldModels(WorldSpatialTree& root, C3dActor* const* models, int& published, int& pending) {
-  std::atomic_ref<int> count(pending);
-  const int ready = count.load(std::memory_order_acquire);
-
-  if (ready == 0) {
-    return;
-  }
-
-  const int end = published + ready;
-
-  while (published < end) {
-    C3dActor* model = models[published];
-
-    for (WorldSpatialTree* child : root.children) {
-      if (IntersectsBounds(model->oriented, child->minimum)) {
-        child->InsertModel(model, 1);
-      }
-    }
-
-    count.fetch_sub(1, std::memory_order_seq_cst);
-    ++published;
-  }
-}
-
 // OFFSET: 0x00AC9F10
 // FUNCTION: fn_17688
 void CWorld::OnProcess() {

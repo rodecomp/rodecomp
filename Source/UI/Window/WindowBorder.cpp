@@ -143,18 +143,3 @@ int UIWindow::DrawButtonBar(int style, int width, int rows) {
 
   return 0;
 }
-
-// INLINED
-void DrawRoundedBorder(UIWindow& window, int x, int y, int width, int height, std::uint32_t color) {
-  window.DrawRoundedOutline(x, y, width, height, color);
-}
-
-// INLINED
-void DrawFilledRoundedBorder(UIWindow& window, int x, int y, int width, int height, std::uint32_t color) {
-  window.DrawFilledRoundedOutline(x, y, width, height, color);
-}
-
-// INLINED
-void FillTriangle(UIWindow& window, int x0, int y0, int x1, int y1, int x2, int y2, std::uint32_t color) {
-  window.FillTriangleRegion(x0, y0, x1, y1, x2, y2, color);
-}

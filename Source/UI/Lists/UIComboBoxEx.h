@@ -23,9 +23,6 @@ public:
   void Refresh() override;
 
   /* 00C0 */ int targetId;
-
-protected:
-  void DrawRows(bool centered);
 };
 
 class UIComboBoxEx2 : public UIComboBoxEx {

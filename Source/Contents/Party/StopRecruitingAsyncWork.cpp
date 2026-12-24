@@ -15,9 +15,7 @@
 
 namespace {
   constexpr char sourceFile[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Contents\\AdventurerAgency\\CStopRecruitingAsyncWork.cpp";
-
-  // INLINED
-  }
+}
 
 // OFFSET: 0x004137F0
 // FUNCTION: fn_49150

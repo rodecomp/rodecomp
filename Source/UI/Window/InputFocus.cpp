@@ -126,17 +126,6 @@ void UIWindowMgr::FocusPrevious() {
 }
 
 // INLINED
-void UIWindowMgr::RefreshFocus(UIWindow* const& excludedRoot) {
-  if (this->hoverWindow) {
-    this->hoverWindow->Invalidate();
-    UIWindow* root = this->hoverWindow->Root();
-    if (root && root != excludedRoot) {
-      root->Invalidate();
-    }
-  }
-}
-
-// INLINED
 void SetPressedWindowRoot(UIWindow*& pressedRoot, UIWindow* window) {
   pressedRoot = window ? window->Root() : nullptr;
 }

@@ -17,9 +17,7 @@ namespace {
   constexpr char sourceFile[] = "C:"
                                 "\\repositories\\RagnarokClient\\RagnarokClient\\Contents\\CharacterLinkedUserData\\CCh"
                                 "aracterLinkedUserDataSaveAsyncWork.cpp";
-
-  // INLINED
-  }
+}
 
 // OFFSET: 0x00415FE0
 // FUNCTION: fn_49152

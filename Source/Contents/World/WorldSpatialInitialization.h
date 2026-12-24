@@ -8,6 +8,4 @@ class GroundGeometry;
 class C3dAttr;
 class C3dActor;
 
-void PublishWorldModels(WorldSpatialTree& root, C3dActor* const* models, int& published, int& pending);
-
 #endif

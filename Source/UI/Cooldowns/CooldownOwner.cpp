@@ -42,11 +42,6 @@ void CooldownOwner::ClearReverseCommands() {
   this->m_reverse.clear();
 }
 
-// INLINED
-void CooldownOwner::Erase(unsigned id) {
-  this->m_values.erase(id);
-}
-
 // STATIC: 0x0171DD1C
 // GLOBAL: gl_24487
 CooldownOwner* g_cooldownOwner = nullptr;

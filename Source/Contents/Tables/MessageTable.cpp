@@ -4945,11 +4945,6 @@ MessageMap::_Mybase::emplace<int&, const char*&>(int& id, const char*& text) {
   return {this->_List._Make_iter(this->_Insert_new_node_before(hash, target._Insert_before, node._Release())), true};
 }
 
-// INLINED
-void InsertMessage(int id, const char* text) {
-  g_messageStrings.emplace(id, text);
-}
-
 // OFFSET: 0x00B00F00
 // FUNCTION: fn_18376
 const char* LookupMessage(int id) {

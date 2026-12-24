@@ -7,22 +7,6 @@
 
 #include <cstring>
 
-// INLINED
-bool CFile::OpenWrite(const char* path, CRenderSystemBase* renderSystem) {
-  this->m_path = path;
-  this->m_handle = CreateFileA(path, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-  if (this->m_handle == INVALID_HANDLE_VALUE) {
-    ShowErrorDialog(renderSystem, this->m_path.c_str(), 0);
-    return false;
-  }
-
-  LARGE_INTEGER size;
-  GetFileSizeEx(this->m_handle, &size);
-  this->m_size = size.LowPart;
-
-  return true;
-}
-
 // OFFSET: 0x0057C030
 // FUNCTION: fn_02597
 bool CFile::Open(const char* path, int mode, bool resourcePath, bool option) {

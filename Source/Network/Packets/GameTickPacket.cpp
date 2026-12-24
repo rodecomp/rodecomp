@@ -39,11 +39,3 @@ void CGameMode::SendSyncRequest(bool force) {
     }
   }
 }
-
-// INLINED
-void SendGameTick(bool force, std::uint32_t& pendingTick, std::uint32_t& lastTick, const std::uint32_t& interval,
-  CConnection& connection, const PacketLengths& lengths, const bool& recording, std::uint32_t& firstRecordedTick,
-  std::list<std::uint32_t>& recordedTicks) {
-  reinterpret_cast<CGameMode*>(reinterpret_cast<char*>(&pendingTick) - offsetof(CGameMode, syncAcknowledged))
-    ->SendSyncRequest(force);
-}

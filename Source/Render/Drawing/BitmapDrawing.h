@@ -4,6 +4,4 @@
 class CRenderSystemBase;
 class CBitmapRes;
 
-void DrawBitmapResource(int x, int y, const CBitmapRes* bitmap);
-
 #endif

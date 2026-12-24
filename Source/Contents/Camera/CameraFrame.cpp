@@ -56,19 +56,3 @@ void CView::Update() {
   this->Apply();
   this->Refresh();
 }
-
-// INLINED
-void CameraFrame::Forward(const CameraState& camera, float* output) const {
-  const float y = camera.target.y - this->eye.y;
-  const float x = camera.target.x - this->eye.x;
-  const float z = camera.target.z - this->eye.z;
-
-  output[1] = y;
-  output[0] = x;
-  output[2] = z;
-  const float inverse = 1.0f / SquareRoot((y * y + x * x) + z * z);
-  output[0] = inverse * output[0];
-  const float last = inverse * output[2];
-  output[1] = inverse * output[1];
-  output[2] = last;
-}

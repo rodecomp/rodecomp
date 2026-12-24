@@ -362,35 +362,6 @@ UIItemCollectionWnd::~UIItemCollectionWnd() {
   g_windowMgr.CloseWindow(WID_ROUNDBOXTOOLTIPWND);
 }
 
-// INLINED
-void UIChooseSellBuyWnd::AddChoice(const char* name, int id, int x, int y) {
-  auto* button = new UIBitmapButton();
-  const char* suffixes[] = {"", "_a", "_b"};
-
-  for (int state = 0; state < 3; ++state) {
-    const std::string path = std::string(prefix) + name + suffixes[state] + ".bmp";
-    button->SetBitmap(path.c_str(), state, 0);
-  }
-
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-  button->Move(x, y);
-  button->SetId(id);
-  this->AddChild(button);
-}
-
-// INLINED
-void UIChooseSellBuyWnd::CreateViewer(int width, int height) {
-  this->viewer = new UITextViewer();
-  this->viewer->Configure(10, 22, width - 20, height - 55, 0);
-  const std::string chip = std::string(prefix) + "colorchip.bmp";
-  const auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(chip.c_str()));
-  const auto& image = bitmap->image;
-  const std::uint32_t pixel = image.width > 2 && image.height > 2 ? image.pixels[2 + 2 * image.width] : 0x00FF0000u;
-  this->viewer->backgroundColor = 0xFF000000u | ((pixel & 255) << 16) | (pixel & 0xFF00) | ((pixel >> 16) & 255);
-  this->viewer->Invalidate();
-  this->AddChild(this->viewer);
-}
-
 // OFFSET: 0x008C7420
 // FUNCTION: fn_11931
 UIChooseWarpWnd::UIChooseWarpWnd()

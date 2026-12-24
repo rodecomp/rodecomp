@@ -6,7 +6,6 @@
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ScalarConversion.h"
 
 // OFFSET: 0x00ADB070
 // FUNCTION: fn_17916

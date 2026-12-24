@@ -1764,14 +1764,6 @@ int CSession::GetCommandId(const char* name) const {
   return 3;
 }
 
-// INLINED
-template <std::array Command>
-static bool IsTalkCommand(const std::string& token) {
-  const char* const text = token.data();
-  const std::size_t length = token.size();
-  return length == Command.size() && std::memcmp(text, Command.data(), Command.size()) == 0;
-}
-
 // OFFSET: 0x00DE1010
 // FUNCTION: fn_23478
 int CSession::GetTalkType(const char* text, int* talkType, std::string* parts) {

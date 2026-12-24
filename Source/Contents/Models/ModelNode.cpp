@@ -1,5 +1,4 @@
 #include "Contents/Models/ModelNode.h"
-#include "Utility/Math/ScalarConversion.h"
 
 #include <cstring>
 #include <memory>

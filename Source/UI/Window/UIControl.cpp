@@ -1253,8 +1253,6 @@ void CUITitleBar::Resize(int width, int height) {
   }
 }
 
-// OFFSET: 0x009F1980
-
 // OFFSET: 0x009F19E0
 // FUNCTION: fn_14698
 void CUITitleBar::Paint() {

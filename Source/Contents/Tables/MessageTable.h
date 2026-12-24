@@ -14,7 +14,6 @@ struct MessageIdHash {
 
 extern std::unordered_map<int, std::string, MessageIdHash> g_messageStrings;
 const char* LookupMessage(int id);
-void InsertMessage(int id, const char* text);
 const char* GetMessageName(int id);
 int FindMessageId(const char* name);
 int FindMessageId(const std::string& name);

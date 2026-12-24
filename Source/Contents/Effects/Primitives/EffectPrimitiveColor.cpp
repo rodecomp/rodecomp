@@ -1,6 +1,5 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Utility/Math/ScalarConversion.h"
 
 // INLINED
 static __forceinline void LimitAlpha(CEffectPrim& primitive) {

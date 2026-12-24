@@ -95,11 +95,3 @@ std::string SkillUseTextFlat(const char* name, int level, int sp, int ap) {
 
   return FormatOwnedString("%s Use Lv %d (Sp : %d)", name, level, sp);
 }
-
-// INLINED
-std::string SkillTooltip(const char* hotkey, const char* name, int level, int sp, int ap, bool percent) {
-  if (percent) {
-    return SkillTooltipPercent(hotkey, name, level, sp, ap);
-  }
-  return SkillTooltipFlat(hotkey, name, level, sp, ap);
-}

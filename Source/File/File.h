@@ -13,7 +13,6 @@ public:
   CFile();
   virtual ~CFile();
 
-  bool OpenWrite(const char* path, CRenderSystemBase* renderSystem);
   bool Open(const char* path, int mode, bool resourcePath, bool option);
   // INLINED
   bool Open(const char* path) {

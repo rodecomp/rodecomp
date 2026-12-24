@@ -1657,17 +1657,6 @@ __forceinline std::vector<unsigned char> MakeEmptyChunk(std::int16_t type) {
 
 // INLINED
 template <class Record>
-__forceinline std::vector<unsigned char> MakeRecordChunk(std::int16_t type, Record value) {
-  std::vector<unsigned char> chunk(sizeof(ReplayTaggedRecordHeader) + sizeof(Record));
-  auto* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-  header->id = type;
-  header->bytes = sizeof(Record);
-  *reinterpret_cast<Record*>(chunk.data() + sizeof(ReplayTaggedRecordHeader)) = value;
-  return chunk;
-}
-
-// INLINED
-template <class Record>
 __forceinline std::vector<unsigned char> MakeFilledRecordChunk(std::int16_t type, const Record& value) {
   std::vector<unsigned char> chunk(sizeof(ReplayTaggedRecordHeader) + sizeof(Record), 0);
   auto* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());

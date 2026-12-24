@@ -942,11 +942,6 @@ int UIExpandedBarterItemPurchaseWnd::GetInventoryItemCount(int itemId, int refin
   return 0;
 }
 
-// INLINED
-__forceinline static void PushItem(std::list<ITEM_INFO>& items, const ITEM_INFO& item) {
-  items.push_back(item);
-}
-
 // OFFSET: 0x00846FB0
 // FUNCTION: fn_10583
 void UIExpandedBarterItemPurchaseWnd::OnCreate(int width, int height) {

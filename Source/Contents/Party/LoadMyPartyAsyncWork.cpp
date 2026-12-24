@@ -15,9 +15,7 @@
 
 namespace {
   constexpr char sourceFile[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\Contents\\AdventurerAgency\\CLoadMyPartyAsyncWork.cpp";
-
-  // INLINED
-  }
+}
 
 // OFFSET: 0x00412660
 // FUNCTION: fn_48384

@@ -7,7 +7,6 @@
 #include "Render/Renderer.h"
 #include "Render/Textures/Texture.h"
 
-#include "Utility/Math/ScalarConversion.h"
 #include <cmath>
 #include <cstring>
 

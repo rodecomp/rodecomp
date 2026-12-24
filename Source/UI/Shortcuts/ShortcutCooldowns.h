@@ -81,10 +81,6 @@ inline bool RotateCooldownRows(std::list<ShortcutCooldownRecord>& records, int a
   return true;
 }
 
-void PaintAlternateCooldowns(
-  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, int x, int y, CooldownOwner& owner
-);
-
 static_assert(sizeof(ShortcutCooldownIcon) == 16);
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(ShortcutCooldownRecord) == 28);

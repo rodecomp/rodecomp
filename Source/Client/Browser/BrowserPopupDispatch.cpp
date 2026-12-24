@@ -4,7 +4,6 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Browser/BrowserPopupDispatch.h"
 
-#include "Utility/Math/ScalarConversion.h"
 #include <exdispid.h>
 #include <cwchar>
 #include <memory>

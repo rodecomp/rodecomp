@@ -1,18 +1,6 @@
 #include "Contents/Models/ModelActor.h"
-#include "Utility/Math/ScalarConversion.h"
 
 #include <windows.h>
-
-namespace {
-  // INLINED
-  unsigned UnsignedFrame(double value) {
-    if (!(value < 0x1p32) || value <= -1.0) {
-      return 0xFFFFFFFFu;
-    }
-
-    return value < 0.0 ? 0u : static_cast<unsigned>(value);
-  }
-}
 
 // OFFSET: 0x00AB7930
 // FUNCTION: fn_17493

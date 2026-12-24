@@ -7,7 +7,6 @@
 #include "Contents/Sound/SoundMgr.h"
 #include "Utility/Math/AffineMatrix.h"
 
-#include "Utility/Math/ScalarConversion.h"
 #include <algorithm>
 #include <cmath>
 #include <new>

@@ -8,13 +8,6 @@
 #include <utility>
 #include <string_view>
 
-namespace {
-  // INLINED
-  bool Hex(unsigned char value) {
-    return (value >= '0' && value <= '9') || (value >= 'a' && value <= 'f') || (value >= 'A' && value <= 'F');
-  }
-}
-
 // OFFSET: 0x0049D980
 // FUNCTION: fn_49116
 // GLOBAL: gl_24593

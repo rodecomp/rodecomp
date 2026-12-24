@@ -4,7 +4,6 @@
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectPrimId.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Contents/Effects/Skills/PartyMemberEffects.h"
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
 #include "Client/Application/LaunchInfo.h"
 #include "Client/Mode/CGameMode.h"
@@ -254,17 +253,3 @@ CRagEffect* EffectActor::LaunchTaggedEffect(int effectId, std::uint32_t tag) {
 
   return effect;
 }
-
-// INLINED
-bool PartyMemberEffects::Enabled() const {
-  return this->mode && (this->mode->scene->isPKZone != 0 || this->mode->scene->isEventPVPMode != 0);
-}
-
-// INLINED
-void PartyMemberEffects::EnsurePartyEffect(std::uint32_t accountId) {
-  EffectActor* actor = static_cast<EffectActor*>(this->mode->scene->GetGameActorByAID(accountId));
-  if (actor && !actor->HasId(EF_PARTY)) {
-    actor->LaunchEffect(EF_PARTY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-  }
-}
-

@@ -49,11 +49,6 @@ public:
     }
   }
 
-  // INLINED
-  bool Encrypted() const {
-    return this->m_encrypted;
-  }
-
   // OFFSET: 0x00A59FE0
   // FUNCTION: fn_16371
   // OFFSET: 0x00A5A010

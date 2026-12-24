@@ -214,17 +214,6 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
   }
 }
 
-void PaintCooldowns(
-  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values, int limit, const int& x, const int& y, CooldownOwner* const& owner
-);
-
-// INLINED
-__forceinline void PaintAlternateCooldowns(
-  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, int x, int y, CooldownOwner& owner
-) {
-  PaintCooldowns(records, icons, &ShortcutCooldownRecord::alternate, 0, x, y, &owner);
-}
-
 // INLINED
 __forceinline void PaintCooldowns(
   std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values, int limit, const int& x, const int& y, CooldownOwner* const& owner
