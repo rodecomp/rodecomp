@@ -865,31 +865,31 @@ void CRenewQuestMgr::SaveRecommendedActiveList() {
 // OFFSET: 0x0067E370
 // FUNCTION: fn_05493
 int CRenewQuestMgr::L_AddOngoingDescription(lua_State* state) {
-  const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
+  const unsigned long id = static_cast<unsigned long>(luaL_checknumber(state, 1));
   std::string description = luaL_checkstring(state, 2);
   DecodeTextEscapes(description);
-  g_renewQuestMgr->m_ongoingQuests[static_cast<unsigned int>(id)].m_descriptions.push_back(description);
+  g_renewQuestMgr->m_ongoingQuests[id].m_descriptions.push_back(description);
   return 0;
 }
 
 // OFFSET: 0x0067E4C0
 // FUNCTION: fn_05494
 int CRenewQuestMgr::L_AddOngoingRewardInfo(lua_State* state) {
-  const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
+  const unsigned long id = static_cast<unsigned long>(luaL_checknumber(state, 1));
   const unsigned int item = static_cast<unsigned int>(luaL_checknumber(state, 2));
   const unsigned int count = static_cast<unsigned int>(luaL_checknumber(state, 3));
-  g_renewQuestMgr->m_ongoingQuests[static_cast<unsigned int>(id)].m_rewards.push_back(std::make_pair(item, count));
+  g_renewQuestMgr->m_ongoingQuests[id].m_rewards.push_back(std::make_pair(item, count));
   return 0;
 }
 
 // OFFSET: 0x0067E570
 // FUNCTION: fn_05495
 int CRenewQuestMgr::L_AddRecommendedQuestInfo(lua_State* state) {
-  const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
+  const unsigned long id = static_cast<unsigned long>(luaL_checknumber(state, 1));
   const int index = static_cast<int>(luaL_checknumber(state, 2));
   std::string description = luaL_checkstring(state, 3);
   DecodeTextEscapes(description);
-  g_renewQuestMgr->m_recommendedQuests[static_cast<unsigned int>(id)].m_descriptions[index].push_back(description);
+  g_renewQuestMgr->m_recommendedQuests[id].m_descriptions[index].push_back(description);
   return 0;
 }
 
