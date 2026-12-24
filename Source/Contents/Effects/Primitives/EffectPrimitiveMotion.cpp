@@ -2886,7 +2886,7 @@ bool CEffectPrim::Prim3DParticleOrbit() {
 
   if (this->state.chRadiSpeed != 0) {
     int index = this->state.colorCycleIndex;
-    const std::uint32_t count = static_cast<std::uint32_t>(this->state.chPoint.size());
+    const std::uint32_t count = this->state.chPoint.size();
 
     if (index < 0 || static_cast<std::uint32_t>(index) >= count) {
       this->state.colorCycleIndex = 0;
@@ -5877,7 +5877,7 @@ bool CEffectPrim::Move2DPrimitive() {
           slot.process = 999;
         } else {
           if (g_replayAnimationScaling != 0) {
-            const int elapsed = static_cast<int>(Replay::Instance().elapsed);
+            const int elapsed = Replay::Instance().elapsed;
             slot.process = static_cast<int>((deadline - elapsed) / 1000);
           } else {
             slot.process = static_cast<int>((deadline - now) / 1000);
