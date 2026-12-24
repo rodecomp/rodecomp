@@ -136,7 +136,7 @@ int CChampionMonsterMgr::ApplyEffects(int id, CGameActor* actor, int aid) {
   if (actor->render.visible && actor->render.enabled && !IsCloaking(actor->GetStateFlags())) {
     for (unsigned int i = 0; i < effects.size(); ++i) {
       if (g_effectMgr->Find(aid, effects[i]) == nullptr) {
-        EffectLists* effectMgr = g_effectMgr;
+        CEffectMgr* effectMgr = g_effectMgr;
         if (effectMgr->Spawn(aid, effects[i], actor->placement.position, 0, -1, 0, 0) == nullptr &&
             !actor->HasId(effects[i])) {
           actor->LaunchEffect(it->second.m_effects[i], actor->placement.position, 0.0f);

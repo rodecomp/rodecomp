@@ -5943,7 +5943,7 @@ void CGameMode::LaunchBulletSpriteEffect(const vector3d* position, int actorId, 
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   CSprArrowEffect* effect = static_cast<CSprArrowEffect*>(effects->Spawn(0, EF_SPR_ARROW, *position, actorId, -1, 0, 0));
   if (effect != nullptr) {
     effect->delayFrames = scale;

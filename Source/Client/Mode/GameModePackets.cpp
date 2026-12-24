@@ -3733,7 +3733,7 @@ __declspec(noinline) void CGameMode::ReceiveSoulEnergy(const unsigned char* data
 
   CEffect* effect = g_effectMgr->Find(actor->render.accountId, EF_SOUL_COLLECT);
   if (!effect) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effect = effects->Spawn(actor->render.accountId, EF_SOUL_COLLECT, ZeroVector3d(), 0, -1, 0, 0);
     if (!effect) {
       return;
@@ -4872,7 +4872,7 @@ void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int6
     actor->SendMsg(nullptr, AM_MAKE_NUMBER, amount, 0xFFFF55B1, MET_NUMBER_HEAL, 0, 0, 0);
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   CEffect* effect = effects->Spawn(actor->render.accountId, status, vector3d(actor->placement.position), 0, 0xFFFFFFFF, 0, 0);
   if (effect == nullptr) {
     actor->LaunchEffect(status, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
@@ -5147,7 +5147,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_REBELLION:
   case JT_REBELLION_B:
   case JT_NIGHT_WATCH: {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEffect* coins = effects->Spawn(actor->render.accountId, EF_RL_B_TRAP, actor->placement.position, 0, -1, 0, 0);
     if (!coins) {
       return;
@@ -5159,7 +5159,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
   case JT_DRAGON_KNIGHT:
   case JT_DRAGON_KNIGHT_RIDING:
   case JT_DRAGON_KNIGHT_CHICKEN: {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CServantWeaponNewEffect* weapons =
       static_cast<CServantWeaponNewEffect*>(effects->Spawn(actor->render.accountId, EF_DK_SERVANTWEAPON, ZeroVector3d(), 0, -1, 0, 0));
     if (!weapons) {
@@ -5182,7 +5182,7 @@ void CGameMode::UpdateActorSpiritCount(std::uint32_t aid, std::int16_t count) {
     const std::int16_t level = count;
     CEffect* abyss = g_effectMgr->Find(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT);
     if (!abyss) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       abyss = effects->Spawn(actor->render.accountId, EF_FROM_THE_ABYSS_EFFECT, ZeroVector3d(), 0, -1, 0, 0);
     }
     if (abyss) {
@@ -13025,7 +13025,7 @@ void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* targ
       return;
     case WL_SOULEXPANSION: {
       const float speed = target->render.speed;
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(target->render.accountId, EF_NEW_SOULEXPANSION_LOOP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       const int extraTime = static_cast<int>(speed * 150.0f + 200.0f);
       if (effect) {
@@ -17998,10 +17998,10 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     g_modeMgr.GetGameMode()->CellCenter(x, y, position.x, position.z);
     position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      EffectLists* effectMgr = g_effectMgr;
+      CEffectMgr* effectMgr = g_effectMgr;
       effect = effectMgr->Spawn(0, EF_MINEFFECT_DIAMONDDUST_CAST, position, 0, -1, 0, 0);
     } else {
-      EffectLists* effectMgr = g_effectMgr;
+      CEffectMgr* effectMgr = g_effectMgr;
       effect = effectMgr->Spawn(0, EF_NEW_DIAMONDDUST_CAST, position, 0, -1, 0, 0);
     }
     if (effect) {
@@ -18015,10 +18015,10 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     g_modeMgr.GetGameMode()->CellCenter(x, y, position.x, position.z);
     position.y = g_modeMgr.GetGameMode()->scene->terrain->Height(position.x, position.z);
     if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      EffectLists* effectMgr = g_effectMgr;
+      CEffectMgr* effectMgr = g_effectMgr;
       effect = effectMgr->Spawn(0, EF_MINEFFECT_PSYCHICWAVE_CAST, position, 0, -1, 0, 0);
     } else {
-      EffectLists* effectMgr = g_effectMgr;
+      CEffectMgr* effectMgr = g_effectMgr;
       effect = effectMgr->Spawn(0, EF_NEW_PSYCHICWAVE_CAST, position, 0, -1, 0, 0);
     }
     if (effect) {
@@ -18338,7 +18338,7 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     break;
   case CD_COMPETENTIA: {
     if (!g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(actor->render.accountId, EF_COMPETENTIA_EFFECT, actor->placement.position, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
@@ -18608,14 +18608,14 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     secondaryEffects[0x14E2] = EF_WOODEN_WARRIOR_CAST_BOTTOM;
 
     if (primaryEffects.end() != primaryEffects.find(skillId)) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(actor->render.accountId, static_cast<int>(primaryEffects[skillId]), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
       }
     }
     if (secondaryEffects.end() != secondaryEffects.find(skillId)) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(actor->render.accountId, static_cast<int>(secondaryEffects[skillId]), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetLifeTime(delay);
@@ -18900,7 +18900,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case GN_CARTCANNON:
     if (source != nullptr && target != nullptr) {
       const std::uint32_t accountId = target->render.accountId;
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(accountId, EF_NEW_CART_CANNON, source->placement.position, accountId, -1, 0, 0);
       if (effect) {
         effect->SetDelay(200);
@@ -21020,7 +21020,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       } else if (effectLevel == 5) {
         scale = 0.9f;
       }
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(0, EF_NEW_EARTHDRIVE, source->placement.position, 0, -1, 0, 0);
       if (effect) {
         effect->SetScale(scale);
@@ -21333,12 +21333,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (source != nullptr && target != nullptr) {
       g_effectMgr->Spawn(source->render.accountId, EF_DRAGONIC_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       g_effectMgr->Spawn(source->render.accountId, EF_DRAGONIC_AURA_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(target->render.accountId, EF_DRAGONIC_AURA_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(100);
       }
-      EffectLists* nextEffects = g_effectMgr;
+      CEffectMgr* nextEffects = g_effectMgr;
       effect = nextEffects->Spawn(target->render.accountId, EF_DRAGONIC_AURA_HIT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(100);
@@ -21387,7 +21387,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case IQ_FIRST_FAITH_POWER:
     if (source != nullptr) {
       g_effectMgr->Spawn(source->render.accountId, EF_FIRST_FAITH_POWER_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(source->render.accountId, EF_FIRST_FAITH_POWER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(1000);
@@ -21398,12 +21398,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (source != nullptr) {
       source->SetFrameSequence(0x60, 5, 5, 0x60, 5, 1, 500, 0);
       g_effectMgr->Spawn(source->render.accountId, EF_JUDGE_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(source->render.accountId, EF_JUDGE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(1000);
       }
-      EffectLists* nextEffects = g_effectMgr;
+      CEffectMgr* nextEffects = g_effectMgr;
       effect = nextEffects->Spawn(source->render.accountId, EF_JUDGE_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(1000);
@@ -21414,12 +21414,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     if (source != nullptr) {
       source->SetFrameSequence(0x60, 2, 2, 0x60, 2, 1, 500, 0);
       g_effectMgr->Spawn(source->render.accountId, EF_THIRD_EXOR_FLAME_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(source->render.accountId, EF_THIRD_EXOR_FLAME, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(1000);
       }
-      EffectLists* nextEffects = g_effectMgr;
+      CEffectMgr* nextEffects = g_effectMgr;
       effect = nextEffects->Spawn(source->render.accountId, EF_THIRD_EXOR_FLAME_AURA, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(1000);
@@ -21574,12 +21574,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case MT_D_MACHINE: {
     g_effectMgr->Spawn(targetAid, EF_NEW_D_MACHINE_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     g_effectMgr->Spawn(targetAid, EF_NEW_D_MACHINE_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEffect* effect = effects->Spawn(targetAid, EF_NEW_D_MACHINE_START, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (effect) {
       effect->SetDelay(500);
     }
-    EffectLists* nextEffects = g_effectMgr;
+    CEffectMgr* nextEffects = g_effectMgr;
     effect = nextEffects->Spawn(targetAid, EF_NEW_D_MACHINE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (effect) {
       effect->SetDelay(1430);
@@ -21599,12 +21599,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       scale = 1.2f;
     }
     if (source != nullptr) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(source->render.accountId, EF_NEW_AXE_STOMP_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetScale(scale);
       }
-      EffectLists* nextEffects = g_effectMgr;
+      CEffectMgr* nextEffects = g_effectMgr;
       effect = nextEffects->Spawn(source->render.accountId, EF_NEW_AXE_STOMP, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetScale(scale);
@@ -21621,12 +21621,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     break;
   case IQ_SECOND_FLAME:
     if (target != nullptr) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(target->render.accountId, EF_SECOND_FLAME, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(500);
       }
-      EffectLists* nextEffects = g_effectMgr;
+      CEffectMgr* nextEffects = g_effectMgr;
       effect = nextEffects->Spawn(target->render.accountId, EF_SECOND_FLAME_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(500);
@@ -21639,12 +21639,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
         g_effectMgr->Spawn(source->render.accountId, EF_NEW_REPARATIO_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
       g_effectMgr->Spawn(source->render.accountId, EF_NEW_REPARATIO_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(source->render.accountId, EF_NEW_REPARATIO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(500);
       }
-      EffectLists* nextEffects = g_effectMgr;
+      CEffectMgr* nextEffects = g_effectMgr;
       effect = nextEffects->Spawn(source->render.accountId, EF_NEW_REPARATIO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(500);
@@ -21652,7 +21652,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       }
     }
     if (target != nullptr) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(target->render.accountId, EF_NEW_REPARATIO_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(800);
@@ -21663,7 +21663,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   }
   case CD_DILECTIO_HEAL:
     if (source != nullptr) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       CEffect* effect = effects->Spawn(source->render.accountId, EF_NEW_DILECTIO_HEAL, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       if (effect) {
         effect->SetDelay(400);

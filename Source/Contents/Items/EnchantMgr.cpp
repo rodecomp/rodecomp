@@ -161,7 +161,7 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
     const int16_t packetType = this->m_request.packetType;
     const vector3d position = {0.0f, 0.0f, 0.0f};
     int effect;
-    EffectLists* effectMgr = g_effectMgr;
+    CEffectMgr* effectMgr = g_effectMgr;
     switch (packetType) {
     case ID_CZ_REQUEST_RANDOM_ENCHANT:
     case ID_CZ_REQUEST_PERFECT_ENCHANT:
@@ -183,7 +183,7 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
   } else if (messageId == MSI_ENCHANT_FAILED) {
     const vector3d position = {0.0f, 0.0f, 0.0f};
     int effect;
-    EffectLists* effectMgr = g_effectMgr;
+    CEffectMgr* effectMgr = g_effectMgr;
     switch (this->m_request.packetType) {
     case ID_CZ_REQUEST_RANDOM_ENCHANT:
     case ID_CZ_REQUEST_PERFECT_ENCHANT:

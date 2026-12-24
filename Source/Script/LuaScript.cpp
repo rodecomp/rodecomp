@@ -336,7 +336,7 @@ int SetEmitterInfo(lua_State* state) {
 // OFFSET: 0x00B80640
 // FUNCTION: fn_19251
 int SetMagicFloorInfo(lua_State* state) {
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   const int index = static_cast<int>(luaL_checknumber(state, 1));
   const double value = luaL_checknumber(state, 2);
   CEffect* effect = effects->At(EF_MAGIC_FLOOR, static_cast<unsigned>(index));
@@ -398,7 +398,7 @@ int SetMagicFloorInfo(lua_State* state) {
 // OFFSET: 0x00B804E0
 // FUNCTION: fn_19250
 int SetEvilsPawInfo(lua_State* state) {
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   const int index = static_cast<int>(luaL_checknumber(state, 1));
   const double key = luaL_checknumber(state, 2);
   CEvilsPawEffect* effect = static_cast<CEvilsPawEffect*>(effects->At(EF_EVILS_PAW, static_cast<unsigned>(index)));
@@ -433,7 +433,7 @@ int SetEvilsPawInfo(lua_State* state) {
 // OFFSET: 0x00B807E0
 // FUNCTION: fn_19252
 int SetOtherEffectInfo(lua_State* state) {
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   const int id = static_cast<int>(luaL_checknumber(state, 1));
   const int index = static_cast<int>(luaL_checknumber(state, 2));
   CEffect* effect = effects->At(id, static_cast<unsigned>(index));
@@ -609,7 +609,7 @@ int SetAnimatedEmitterInfo(lua_State* state) {
 // OFFSET: 0x00B7FE50
 // FUNCTION: fn_19248
 int SetEZ2STRInfo(lua_State* state) {
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   const int index = static_cast<int>(luaL_checknumber(state, 1));
   const int key = static_cast<int>(luaL_checknumber(state, 2));
   CEffect* effect = effects->At(EF_NEW_RANGEDATTACK, static_cast<unsigned>(index));
@@ -647,7 +647,7 @@ int SetEZ2STRInfo(lua_State* state) {
 // OFFSET: 0x00B80990
 // FUNCTION: fn_19253
 int SetWindEffectInfo(lua_State* state) {
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   const int index = static_cast<int>(luaL_checknumber(state, 1));
   const double key = luaL_checknumber(state, 2);
   CWindEffect* effect = static_cast<CWindEffect*>(effects->At(EF_WIND_EFFECT, static_cast<unsigned>(index)));

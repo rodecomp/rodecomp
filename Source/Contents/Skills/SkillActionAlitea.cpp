@@ -308,7 +308,7 @@ public:
 // FUNCTION: fn_03155
 void CSkillAction_DamageWereRaptorForm::PlayFormAttackEffect(CGameActor* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("dr_hit_wereraptor", 0x1D6D75EDE7CD311FULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -317,7 +317,7 @@ void CSkillAction_DamageWereRaptorForm::PlayFormAttackEffect(CGameActor* actor) 
 // FUNCTION: fn_03156
 void CSkillAction_DamageWereWolfForm::PlayFormAttackEffect(CGameActor* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("dr_hit_werewolf", 0x3375B1C7DBB5FD55ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -326,7 +326,7 @@ void CSkillAction_DamageWereWolfForm::PlayFormAttackEffect(CGameActor* actor) {
 // FUNCTION: fn_03157
 void CSkillAction_Icing::SpawnIcing(CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("ice_hit", 0x91651D81F559F971ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
       effect->SetScale(0.9f);
     }
@@ -337,7 +337,7 @@ void CSkillAction_Icing::SpawnIcing(CGameActor* target) {
 // FUNCTION: fn_03158
 void CSkillAction_ThunderingBasic::PlayThunderEffect(CGameActor* source) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_attack_g", 0x3FAF85D995034FD7ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -346,7 +346,7 @@ void CSkillAction_ThunderingBasic::PlayThunderEffect(CGameActor* source) {
 // FUNCTION: fn_03159
 void CSkillAction_ThunderingExpand::PlayThunderEffect(CGameActor* source) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_attack_y", 0x490FFB43A12F0DB9ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -384,7 +384,7 @@ void CSkillAction_DamageWereRaptorForm::SpawnDirectionalEffect(CGameActor* sourc
   } else {
     flipped = false;
   }
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(name.data()), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     effect->SetFlipX(flipped);
     const float offset = flipped ? -180.0f : 0.0f;
@@ -523,7 +523,7 @@ void CSkillAction_Earthing::OnSkillCast(int level, CGameActor* source) {
 // FUNCTION: fn_03179
 void CSkillAction_Icing::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ice_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
       effect->SetLifeTime(level);
     }
@@ -539,7 +539,7 @@ void CSkillAction_Icing::OnSkillCast(int level, CGameActor* source) {
 // FUNCTION: fn_03180
 void CSkillAction_Thundering::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_cast", 0x93E7A3A1F587CDC5ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
       effect->SetLifeTime(level);
     }
@@ -590,7 +590,7 @@ void CEfstAction_AnimalForm::ResetAnimalForm(CRenderObject* actor) {
   }
   gameActor->SetShapeShift(SHAPESHIFT_NONE);
   gameActor->SetSprJob(gameActor->GetShapeShiftJob());
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("return", 0x812BE72BCD5707B7ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   gameActor->SetBodyPaletteName();
 }
@@ -622,7 +622,7 @@ void CSkillAction_AT_ALPHA_CLAW::OnSkillEffect(int level, CGameActor* source, CG
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("alpha_claw", 0x1D6D75EDE7CD311FULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
@@ -651,7 +651,7 @@ void CSkillAction_AT_PULSE_OF_MADNESS::OnSkillCast(int level, CGameActor* source
 void CSkillAction_AT_PULSE_OF_MADNESS::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   this->CanUse(source);
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("pulse_of_madness", 0x2FF3C5036D070127ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
@@ -684,7 +684,7 @@ void CSkillAction_AT_FRENZY_FANG::OnSkillEffect(int level, CGameActor* source, C
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("frenzy_fang", 0x17359BF953C367B3ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
       &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
@@ -730,7 +730,7 @@ void CSkillAction_AT_PINION_SHOT::OnSkillEffect(int level, CGameActor* source, C
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("pinion_shot", 0xC52FB5FBB94FF917ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
       &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
@@ -827,7 +827,7 @@ void CSkillAction_AT_NATURE_HARMONY::OnSkillCast(int level, CGameActor* source) 
 // FUNCTION: fn_03210
 void CSkillAction_AT_NATURE_HARMONY::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("nature_harmony", 0x490FFB43A12F0DB9ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -878,7 +878,7 @@ void CSkillAction_AT_GRAVITY_HOLE::OnSkillDamage(CGameActor* source, CGameActor*
 // FUNCTION: fn_03217
 void CSkillAction_AT_GRAVITY_HOLE::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("gravity_hole", 0x91651D81F559F971ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("gravity_hole_bottom", 0x73D1674B61DF7B0BULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -895,7 +895,7 @@ int CSkillAction_AT_CHILLING_BLAST::GetSkillAttackMotion() {
 // FUNCTION: fn_03219
 void CSkillAction_AT_CHILLING_BLAST::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("chilling_blast", 0xD98F03A52D35636DULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("chilling_blast_bottom", 0x0F0F8B6B8F9D19D1ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -921,7 +921,7 @@ void CSkillObjectAction_AT_GLACIER_MONOLITH::OnSkillObjectCreate(int argument, C
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_monolith_start", 0xD3755DD95F47A909ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   effects = g_effectMgr;
   effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_monolith_start_bottom", 0x31D7C1EDA345E36DULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -943,7 +943,7 @@ void CSkillObjectAction_AT_GLACIER_MONOLITH::OnSkillObjectRemove(CRenderObject* 
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Retire(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_monolith_loop", 0x9B17C9EFDBB39F2FULL)));
   effects = g_effectMgr;
   effects->Retire(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_monolith_loop_bottom", 0x2D3B15774149D5DDULL)));
@@ -963,7 +963,7 @@ int CSkillAction_AT_GLACIER_NOVA::GetSkillAttackMotion() {
 // OFFSET: 0x005A8FD0
 // FUNCTION: fn_03225
 void CSkillAction_AT_GLACIER_NOVA::OnGroundSkillEffect(vector3d position, int argument2, int argument3) {
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   CEZ2STREffectMgr* manager = CEZ2STREffectMgr::GetInstance();
   const std::string name = OBFUSCATE_KEY_TEXT("glacier_nova", 0x2D394DBD0F332733ULL);
   const int effectId = manager->EffectId(name);
@@ -974,7 +974,7 @@ void CSkillAction_AT_GLACIER_NOVA::OnGroundSkillEffect(vector3d position, int ar
 // FUNCTION: fn_03226
 void CSkillAction_AT_GLACIER_SHARD::OnGroundSkillCast(int level, CGameActor* source, vector3d position) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_shard_target", 0x151F77EBEBBB2147ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
       effect->SetLifeTime(level);
     }
@@ -985,7 +985,7 @@ void CSkillAction_AT_GLACIER_SHARD::OnGroundSkillCast(int level, CGameActor* sou
 // FUNCTION: fn_03227
 void CSkillAction_AT_GLACIER_SHARD::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_shard", 0x69FD1D9733D3CFC1ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -1000,7 +1000,7 @@ int CSkillAction_AT_GLACIER_STOMP::GetSkillAttackMotion() {
 // FUNCTION: fn_03229
 void CSkillAction_AT_GLACIER_STOMP::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("glacier_stomp", 0xF5657D1F3DE5CDC7ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -1015,7 +1015,7 @@ int CSkillAction_AT_ROARING_CHARGE::GetSkillAttackMotion() {
 // FUNCTION: fn_03231
 void CSkillAction_AT_ROARING_CHARGE::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_charge", 0x8B65CD61012B5931ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_charge_bottom", 0xF7530137154D8FE5ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1032,7 +1032,7 @@ int CSkillAction_AT_ROARING_CHARGE_S::GetSkillAttackMotion() {
 // FUNCTION: fn_03233
 void CSkillAction_AT_ROARING_CHARGE_S::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_charge_s", 0x8B3FEB5B8BD5C3C3ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_charge_s_bottom", 0x0BEB63A5C905B3A7ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1051,7 +1051,7 @@ void CSkillAction_AT_ROARING_PIERCER::OnSkillEffect(int level, CGameActor* sourc
   }
 
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_piercer_g", 0x078333BB9725B7C9ULL));
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, effectId, ZeroVector3d(), 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
       &target->placement.position.x, &source->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
@@ -1072,7 +1072,7 @@ void CSkillAction_AT_ROARING_PIERCER_S::OnSkillEffect(int level, CGameActor* sou
   }
 
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_piercer_y", 0x8F1B5BFD5F6175B5ULL));
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, effectId, ZeroVector3d(), 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
       &target->placement.position.x, &source->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
@@ -1094,7 +1094,7 @@ void CSkillAction_AT_FURIOS_STORM::OnSkillEffect(int level, CGameActor* source, 
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_cast_mute", 0x5B8F49AF09390D1BULL)), ZeroVector3d(), 0, -1, 0, 0)) {
     effect->SetLifeTime(1000);
   }
@@ -1127,7 +1127,7 @@ void CSkillAction_AT_FURIOS_STORM::PlayThunderEffect(CGameActor* source) {
 // FUNCTION: fn_03239
 void CEfstAction_FURIOS_STORM::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_cast", 0x7FC1015DFFCF6D19ULL)));
     for (int index = 0; index < 4; ++index) {
       effects = g_effectMgr;
@@ -1166,7 +1166,7 @@ void CSkillAction_AT_ALPHA_PHASE::OnSkillCast(int level, CGameActor* source) {
 // FUNCTION: fn_03243
 void CSkillAction_AT_ALPHA_PHASE::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("alpha_phase", 0x4F1791FB1503C713ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -1193,7 +1193,7 @@ int CSkillAction_AT_APEX_PHASE::GetSkillAttackMotion() {
 // FUNCTION: fn_03247
 void CSkillAction_AT_APEX_PHASE::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("apex_phase", 0xA1A55B4D1597EDD3ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -1220,7 +1220,7 @@ int CSkillAction_AT_FLIP_FLAP::GetSkillAttackMotion() {
 // FUNCTION: fn_03251
 void CSkillAction_AT_FLIP_FLAP::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("flip_flap", 0x1BF915E1F37DFDFDULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -1253,7 +1253,7 @@ int CSkillAction_AT_AERO_SYNC::GetSkillAttackMotion() {
 // FUNCTION: fn_03256
 void CSkillAction_AT_AERO_SYNC::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("aero_sync_sync", 0x01FF9313695DD9DFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("aero_sync_main", 0x6DED3DD1CF75AD9BULL)), source->placement.position, 0, -1, 0, 0);
@@ -1278,7 +1278,7 @@ EfstActionMessage CEfstAction_FLIP_FLAP_TARGET::GetEfstEndMessage() {
 // FUNCTION: fn_03259
 void CEfstAction_FLIP_FLAP_TARGET::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("aero_sync_sync", 0x3F5315DFE32B4FAFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -1305,7 +1305,7 @@ int CSkillAction_AT_TEMPEST_FLAP::GetSkillAttackMotion() {
 // FUNCTION: fn_03265
 void CSkillAction_AT_TEMPEST_FLAP::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("tempest_flap", 0x17FFC98B398FAF61ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("tempest_flap_bottom", 0x9B5B959B954D9333ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1337,14 +1337,14 @@ void CSkillAction_AT_TERRA_HARVEST::OnSkillEffect(int level, CGameActor* source,
 // FUNCTION: fn_03268
 void CSkillAction_AT_TERRA_WAVE::OnGroundSkillEffect(vector3d position, int argument2, int argument3) {
   {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEZ2STREffectMgr* manager = CEZ2STREffectMgr::GetInstance();
     const std::string name = OBFUSCATE_KEY_TEXT("terra_wave", 0xC399B7091589B50BULL);
     const int effectId = manager->EffectId(name);
     effects->Spawn(0, effectId, position, 0, -1, 0, 0);
   }
   {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEZ2STREffectMgr* manager = CEZ2STREffectMgr::GetInstance();
     const std::string name = OBFUSCATE_KEY_TEXT("terra_wave_bottom", 0xB739073FE921AD6FULL);
     const int effectId = manager->EffectId(name);
@@ -1362,7 +1362,7 @@ int CSkillAction_AT_SOLID_STOMP::GetSkillAttackMotion() {
 // FUNCTION: fn_03270
 void CSkillAction_AT_SOLID_STOMP::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("solid_stomp", 0xFF7D83CB791339D9ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("solid_stomp_bottom", 0xED5143E7C1B39315ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1392,7 +1392,7 @@ int CSkillAction_AT_ZEPHYR_LINK::GetSkillAttackMotion() {
 void CEfstAction_ZEPHYR_LINK::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     this->OnEfstEnd(efstId, value, argument3, argument4, actor);
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("zephyr_link", 0x393D916561BDC391ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("zephyr_link_bottom", 0x31956551B311FD95ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1403,7 +1403,7 @@ void CEfstAction_ZEPHYR_LINK::OnEfstBegin(int efstId, int value, int argument3, 
 // FUNCTION: fn_03275
 void CEfstAction_ZEPHYR_LINK::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("zephyr_link", 0x2F2701A7E56D3D89ULL)));
     effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("zephyr_link_bottom", 0x6B3301E1A3079125ULL)));
@@ -1423,7 +1423,7 @@ void CEfstAction_ZEPHYR_LINK::OnEfstUpdate(int efstId, int value, int argument3,
 void CEfstAction_INSANE::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     this->OnEfstEnd(efstId, value, argument3, argument4, actor);
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_01", 0x71B7691737C5A1AFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_bottom_01", 0xC39FB559A17D3963ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1452,7 +1452,7 @@ void CEfstAction_INSANE::OnEfstUpdate(int efstId, int value, int argument3, int 
 void CEfstAction_INSANE2::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     this->OnEfstEnd(efstId, value, argument3, argument4, actor);
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_02", 0x45E3F103CBB5F157ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_bottom_02", 0x07112F85A39F4FABULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1465,7 +1465,7 @@ void CEfstAction_INSANE2::OnEfstBegin(int efstId, int value, int argument3, int 
 void CEfstAction_INSANE3::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
     this->OnEfstEnd(efstId, value, argument3, argument4, actor);
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_03", 0x2D33791F67AD47DFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_bottom_03", 0x936F3D2FFDFD87F5ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -1495,7 +1495,7 @@ void CSkillAction_AT_SAVAGE_LUNGE::OnSkillEffect(int level, CGameActor* source, 
   if (CRagEffect* effect = source->LaunchEffect(EF_CRUEL_BITE_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
     effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&target->placement.position), 0, 0);
   }
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("savage_lunge", 0xE50B2935073DD3E9ULL)), target->placement.position, 0, -1, 0, 0);
   effects = g_effectMgr;
   effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("savage_lunge_bottom", 0x7D750DADBDE9C3F1ULL)), target->placement.position, 0, -1, 0, 0);
@@ -1505,7 +1505,7 @@ void CSkillAction_AT_SAVAGE_LUNGE::OnSkillEffect(int level, CGameActor* source, 
 // FUNCTION: fn_03264
 void CSkillAction_AT_TEMPEST_FLAP::OnSkillCast(int level, CGameActor* source) {
   if (this->CanUse(source)) {
-        EffectLists* effects = g_effectMgr;
+        CEffectMgr* effects = g_effectMgr;
         if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("tempest_flap_cast", 0x33832D4D3FDFBDBFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
       effect->SetLifeTime(level);
     }
@@ -1651,7 +1651,7 @@ void CSkillAction_AT_PRIMAL_CLAW::OnSkillEffect(int level, CGameActor* source, C
     return;
   }
 
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("primal_claw", 0x812BE72BCD5707B7ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
@@ -1668,7 +1668,7 @@ void CSkillAction_AT_FERAL_CLAW::OnSkillEffect(int level, CGameActor* source, CG
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("feral_claw", 0x3375B1C7DBB5FD55ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 }
 
@@ -1752,7 +1752,7 @@ void CSkillAction_DamageWereRaptorForm::SpawnAttack02Effect(CGameActor* source, 
       if (scale < 7) {
         scale = 7;
       }
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       if (CEffect* effect = effects->Spawn(0, effectId, position, 0, -1, 0, 0)) {
         effect->SetFlipX(flipped);
         effect->SetDelay(fade);

@@ -181,7 +181,7 @@ void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillCast(int level, CGameAct
 // FUNCTION: fn_08876
 void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_the_five_elements"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -207,11 +207,11 @@ void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillEffect(int level, CGameA
 // FUNCTION: fn_08879
 void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_soul_stealing"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_magician"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -228,7 +228,7 @@ void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillCast(int level, CGameAc
 // FUNCTION: fn_08881
 void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("exorcism_of_malicuous_soul"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -245,7 +245,7 @@ void CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON::OnSkillCast(int level, CGameActor
 // FUNCTION: fn_08883
 void CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_blue_dragon"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -287,7 +287,7 @@ void CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER::OnSkillCast(int level, CGameActor
 // FUNCTION: fn_08888
 void CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_white_tiger"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -329,7 +329,7 @@ void CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX::OnSkillCast(int level, CGameActor
 // FUNCTION: fn_08893
 void CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_red_phoenix_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_red_phoenix"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -373,14 +373,14 @@ void CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::OnSkillCast(int level, CGameAc
 // FUNCTION: fn_08898
 void CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::OnGroundSkillEffect(vector3d position, int argument2, int argument3) {
   {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEZ2STREffectMgr* manager = CEZ2STREffectMgr::GetInstance();
     const std::string name = "talisman_of_black_tortoise_bottom";
     const int effectId = manager->EffectId(name);
     effects->Spawn(0, effectId, position, 0, -1, 0, 0);
   }
   {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEZ2STREffectMgr* manager = CEZ2STREffectMgr::GetInstance();
     const std::string name = "talisman_of_black_tortoise";
     const int effectId = manager->EffectId(name);
@@ -431,7 +431,7 @@ void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillCast(int level, CGame
 // FUNCTION: fn_08904
 void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_four_bearing_god"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -448,7 +448,7 @@ void CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS::OnSkillCast(int level
 // FUNCTION: fn_08906
 void CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("circle_directions_elements"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -457,7 +457,7 @@ void CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS::OnSkillEffect(int lev
 // FUNCTION: fn_08907
 void CEfstAction_T_FIVETH_GOD::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("circle_directions_elements_loop"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -466,7 +466,7 @@ void CEfstAction_T_FIVETH_GOD::OnEfstBegin(int efstId, int value, int argument3,
 // FUNCTION: fn_08908
 void CEfstAction_T_FIVETH_GOD::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("circle_directions_elements_loop"));
   }
 }
@@ -495,7 +495,7 @@ void CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::OnSkillCast(int level, CGameActo
 // FUNCTION: fn_08912
 void CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("soul_of_heaven_and_earth"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -504,7 +504,7 @@ void CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::OnSkillEffect(int level, CGameAc
 // FUNCTION: fn_08913
 void CEfstAction_HEAVEN_AND_EARTH::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("soul_of_heaven_and_earth_buff"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -513,7 +513,7 @@ void CEfstAction_HEAVEN_AND_EARTH::OnEfstBegin(int efstId, int value, int argume
 // FUNCTION: fn_08914
 void CEfstAction_HEAVEN_AND_EARTH::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("soul_of_heaven_and_earth_buff"));
   }
 }
@@ -542,7 +542,7 @@ void CSkillAction_SOA_TALISMAN_OF_PROTECTION::OnSkillCast(int level, CGameActor*
 // FUNCTION: fn_08918
 void CSkillAction_SOA_TALISMAN_OF_PROTECTION::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_protection"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -565,7 +565,7 @@ void CSkillAction_SOA_TALISMAN_OF_WARRIOR::OnSkillCast(int level, CGameActor* so
 // FUNCTION: fn_08921
 void CSkillAction_SOA_TALISMAN_OF_WARRIOR::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_warrior"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -588,7 +588,7 @@ void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillCast(int level, CGameActor* s
 // FUNCTION: fn_08924
 void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_magician"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("talisman_of_magician_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -607,7 +607,7 @@ void CSkillAction_SOA_SOUL_GATHERING::OnSkillCast(int level, CGameActor* source)
 // FUNCTION: fn_08926
 void CSkillAction_SOA_SOUL_GATHERING::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("soul_gathering"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -630,7 +630,7 @@ int CSkillAction_SOA_TOTEM_OF_TUTELARY::GetSkillScopeType() {
 // FUNCTION: fn_08929
 void CSkillObjectAction_SOA_TOTEM_OF_TUTELARY::OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source) {
   if (object) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_start"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_loop"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -645,7 +645,7 @@ void CSkillObjectAction_SOA_TOTEM_OF_TUTELARY::OnSkillObjectCreate(int argument,
 // FUNCTION: fn_08930
 void CSkillObjectAction_SOA_TOTEM_OF_TUTELARY::OnSkillObjectRemove(CRenderObject* object) {
   if (object) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(object->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_loop"));
     effects = g_effectMgr;
     effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId("totem_of_tutelary_bottom_end"), object->placement.position, 0, -1, 0, 0);

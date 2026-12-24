@@ -2323,7 +2323,7 @@ void UIRuneSystemWnd::PlayRewardEffect(int index) {
   const vector3d positions[7] = {{712.0f, 144.0f, 0.0f}, {799.0f, 169.0f, 0.0f}, {853.0f, 244.0f, 0.0f}, {853.0f, 337.0f, 0.0f},
                                  {799.0f, 412.0f, 0.0f}, {711.0f, 438.0f, 0.0f}, {712.0f, 290.0f, 0.0f}};
   const int effects[7] = {0x975, 0x975, 0x975, 0x975, 0x975, 0x975, 0x976};
-  EffectLists* effectMgr = g_effectMgr;
+  CEffectMgr* effectMgr = g_effectMgr;
   CEffect* effect = effectMgr->Spawn(g_session.m_aid, effects[index], ZeroVector3d(), 0, -1, 0, 0);
   if (effect) {
     effect->SetWindowOffset(positions[index], 1, WID_RUNESYSTEMWND);

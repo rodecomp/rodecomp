@@ -192,7 +192,7 @@ void CSkillAction_SKE_ALL_IN_THE_SKY::OnSkillCast(int level, CGameActor* source)
 // FUNCTION: fn_08818
 void CSkillAction_SKE_ALL_IN_THE_SKY::OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_all_in_the_sky"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -209,7 +209,7 @@ void CSkillAction_SKE_ENCHANTING_SKY::OnSkillCast(int level, CGameActor* source)
 // FUNCTION: fn_08820
 void CEfstAction_SKY_ENCHANT::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_enchanting_sky_00"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_enchanting_sky_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -220,7 +220,7 @@ void CEfstAction_SKY_ENCHANT::OnEfstBegin(int efstId, int value, int argument3, 
 // FUNCTION: fn_08821
 void CEfstAction_SKY_ENCHANT::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_enchanting_sky_01"));
   }
 }
@@ -229,7 +229,7 @@ void CEfstAction_SKY_ENCHANT::OnEfstEnd(int efstId, int argument2, int argument3
 // FUNCTION: fn_08822
 void CEfstAction_SKY_ENCHANT::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_enchanting_sky_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -247,7 +247,7 @@ void CSkillAction_SKE_SKY_SUN::OnSkillEffect(int level, CGameActor* source, CGam
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_sun"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 
   for (int index = 0; index < 6; ++index) {
@@ -270,7 +270,7 @@ void CSkillAction_SKE_SKY_SUN::OnSkillEffect(int level, CGameActor* source, CGam
 // FUNCTION: fn_08825
 void CSkillAction_SKE_SKY_SUN::OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_sun_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -285,7 +285,7 @@ int CSkillAction_SKE_SKY_MOON::GetSkillAttackMotion() {
 // FUNCTION: fn_08827
 void CSkillAction_SKE_SKY_MOON::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_moon_cast"),
                                              vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
       effect->SetLifeTime(level);
@@ -306,7 +306,7 @@ void CSkillAction_SKE_SKY_MOON::OnSkillEffect(int level, CGameActor* source, CGa
   }
 
   const float scale = source->attackMotion * source->render.speed * 16.0f;
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_moon"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
     effect->SetDelay(static_cast<int>(scale));
   }
@@ -321,7 +321,7 @@ void CSkillAction_SKE_SKY_MOON::OnSkillEffect(int level, CGameActor* source, CGa
 // FUNCTION: fn_08829
 void CSkillAction_SKE_SKY_MOON::OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sky_moon_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -334,7 +334,7 @@ void CSkillAction_SKE_STAR_LIGHT_KICK::OnSkillEffect(int level, CGameActor* sour
   }
 
   source->LaunchEffect(EF_FORCE_ANIM_27, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("star_light_kick"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   effects = g_effectMgr;
   effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("star_light_kick_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -344,7 +344,7 @@ void CSkillAction_SKE_STAR_LIGHT_KICK::OnSkillEffect(int level, CGameActor* sour
 // FUNCTION: fn_08831
 void CSkillAction_SKE_STAR_LIGHT_KICK::OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("star_light_kick_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -359,7 +359,7 @@ int CSkillAction_SKE_RISING_SUN::GetSkillAttackMotion() {
 // FUNCTION: fn_08833
 void CEfstAction_RISING_SUN::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_00"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -370,7 +370,7 @@ void CEfstAction_RISING_SUN::OnEfstBegin(int efstId, int value, int argument3, i
 // FUNCTION: fn_08834
 void CEfstAction_RISING_SUN::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_01"));
   }
 }
@@ -379,7 +379,7 @@ void CEfstAction_RISING_SUN::OnEfstEnd(int efstId, int argument2, int argument3,
 // FUNCTION: fn_08835
 void CEfstAction_RISING_SUN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -388,7 +388,7 @@ void CEfstAction_RISING_SUN::OnEfstUpdate(int efstId, int value, int argument3, 
 // FUNCTION: fn_08836
 void CEfstAction_NOON_SUN::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_02"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_03"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -399,7 +399,7 @@ void CEfstAction_NOON_SUN::OnEfstBegin(int efstId, int value, int argument3, int
 // FUNCTION: fn_08837
 void CEfstAction_NOON_SUN::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_03"));
   }
 }
@@ -408,7 +408,7 @@ void CEfstAction_NOON_SUN::OnEfstEnd(int efstId, int argument2, int argument3, i
 // FUNCTION: fn_08838
 void CEfstAction_NOON_SUN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_03"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -417,7 +417,7 @@ void CEfstAction_NOON_SUN::OnEfstUpdate(int efstId, int value, int argument3, in
 // FUNCTION: fn_08839
 void CEfstAction_SUNSET_SUN::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_04"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_05"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -428,7 +428,7 @@ void CEfstAction_SUNSET_SUN::OnEfstBegin(int efstId, int value, int argument3, i
 // FUNCTION: fn_08840
 void CEfstAction_SUNSET_SUN::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_05"));
   }
 }
@@ -437,7 +437,7 @@ void CEfstAction_SUNSET_SUN::OnEfstEnd(int efstId, int argument2, int argument3,
 // FUNCTION: fn_08841
 void CEfstAction_SUNSET_SUN::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_sun_05"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -452,7 +452,7 @@ int CSkillAction_SKE_NOON_BLAST::GetSkillAttackMotion() {
 // FUNCTION: fn_08843
 void CSkillAction_SKE_NOON_BLAST::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (target) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_noon_blast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -470,7 +470,7 @@ void CSkillAction_SKE_SUNSET_BLAST::OnSkillEffect(int level, CGameActor* source,
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("sunset_blast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 
   for (int index = 0; index < 6; ++index) {
@@ -499,7 +499,7 @@ int CSkillAction_SKE_RISING_MOON::GetSkillAttackMotion() {
 // FUNCTION: fn_08847
 void CEfstAction_RISING_MOON::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_00"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -510,7 +510,7 @@ void CEfstAction_RISING_MOON::OnEfstBegin(int efstId, int value, int argument3, 
 // FUNCTION: fn_08848
 void CEfstAction_RISING_MOON::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_01"));
   }
 }
@@ -519,7 +519,7 @@ void CEfstAction_RISING_MOON::OnEfstEnd(int efstId, int argument2, int argument3
 // FUNCTION: fn_08849
 void CEfstAction_RISING_MOON::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_01"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -528,7 +528,7 @@ void CEfstAction_RISING_MOON::OnEfstUpdate(int efstId, int value, int argument3,
 // FUNCTION: fn_08850
 void CEfstAction_MIDNIGHT_MOON::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_02"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_03"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -539,7 +539,7 @@ void CEfstAction_MIDNIGHT_MOON::OnEfstBegin(int efstId, int value, int argument3
 // FUNCTION: fn_08851
 void CEfstAction_MIDNIGHT_MOON::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_03"));
   }
 }
@@ -548,7 +548,7 @@ void CEfstAction_MIDNIGHT_MOON::OnEfstEnd(int efstId, int argument2, int argumen
 // FUNCTION: fn_08852
 void CEfstAction_MIDNIGHT_MOON::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_03"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -557,7 +557,7 @@ void CEfstAction_MIDNIGHT_MOON::OnEfstUpdate(int efstId, int value, int argument
 // FUNCTION: fn_08853
 void CEfstAction_DAWN_MOON::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_04"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_05"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -568,7 +568,7 @@ void CEfstAction_DAWN_MOON::OnEfstBegin(int efstId, int value, int argument3, in
 // FUNCTION: fn_08854
 void CEfstAction_DAWN_MOON::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_05"));
   }
 }
@@ -577,7 +577,7 @@ void CEfstAction_DAWN_MOON::OnEfstEnd(int efstId, int argument2, int argument3, 
 // FUNCTION: fn_08855
 void CEfstAction_DAWN_MOON::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
   if (actor) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_rising_moon_05"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -600,7 +600,7 @@ void CSkillAction_SKE_MIDNIGHT_KICK::OnSkillCast(int level, CGameActor* source) 
 // FUNCTION: fn_08858
 void CSkillAction_SKE_MIDNIGHT_KICK::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_midnight_kick"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
@@ -623,7 +623,7 @@ void CSkillAction_SKE_DAWN_BREAK::OnSkillCast(int level, CGameActor* source) {
 // FUNCTION: fn_08861
 void CSkillAction_SKE_DAWN_BREAK::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("ske_dawn_break"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }

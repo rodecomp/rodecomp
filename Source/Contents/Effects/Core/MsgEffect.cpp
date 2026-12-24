@@ -807,7 +807,7 @@ bool CSkill::OnProcess() {
 
   case UNT_EVILLAND:
     if (!this->m_hasEffect) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       if (effects->Spawn(this->skillAid, EF_EVILLAND, this->placement.position, 0, this->range * 2, 0, 0)) {
         this->m_hasEffect = true;
       }
@@ -846,7 +846,7 @@ bool CSkill::OnProcess() {
 
   case UNT_CLOUD_KILL:
     if (!this->m_hasEffect) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       if (effects->Spawn(this->skillAid, EF_CLOUD_KILL, this->placement.position, 0, -1, 0, 0)) {
         this->m_hasEffect = true;
         this->m_effectId = EF_CLOUD_KILL;

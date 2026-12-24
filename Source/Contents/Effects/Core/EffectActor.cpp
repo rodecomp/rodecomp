@@ -43,7 +43,7 @@ void EffectActor::ResetEffect(int id, bool launch, short red, short green, short
   }
 
   if (launch) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEffect* effect = effects->Spawn(this->render.accountId, id, vector3d(this->placement.position), 0, -1, 0, 0);
     if (effect) {
       effect->SetColor(red, green, blue);

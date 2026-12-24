@@ -2839,7 +2839,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     const int ballType = value & 3;
     if (ballType == TETRA_BALL_FIRE) {
       if (ball == nullptr) {
-        EffectLists* effects = g_effectMgr;
+        CEffectMgr* effects = g_effectMgr;
         CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
@@ -2849,7 +2849,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     } else if (ballType == TETRA_BALL_WIND) {
       if (ball == nullptr) {
-        EffectLists* effects = g_effectMgr;
+        CEffectMgr* effects = g_effectMgr;
         CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
@@ -2859,7 +2859,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     } else if (ballType == TETRA_BALL_WATER) {
       if (ball == nullptr) {
-        EffectLists* effects = g_effectMgr;
+        CEffectMgr* effects = g_effectMgr;
         CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
@@ -2869,7 +2869,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     } else if (ballType == TETRA_BALL_EARTH) {
       if (ball == nullptr) {
-        EffectLists* effects = g_effectMgr;
+        CEffectMgr* effects = g_effectMgr;
         CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
@@ -4530,27 +4530,27 @@ void CGameActor::SetCharm(int type, int count) {
   if (g_effectMgr->HasAllocator(EF_CHOOKGI)) {
     CEffect* effect;
     if (type == ACTOR_CHARM_WATER) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(
         this->render.accountId, EF_CHOOKGI_WATER, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_EARTH) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(
         this->render.accountId, EF_CHOOKGI_GROUND, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_FIRE) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(
         this->render.accountId, EF_CHOOKGI_FIRE, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_WIND) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(
         this->render.accountId, EF_CHOOKGI_WIND, vector3d(this->placement.position), 0, -1, 0, 0
       );
     } else if (type == ACTOR_CHARM_SPIRIT_SPHERE) {
-      EffectLists* effects = g_effectMgr;
+      CEffectMgr* effects = g_effectMgr;
       effect = effects->Spawn(
         this->render.accountId, EF_CHOOKGI, vector3d(this->placement.position), 0, -1, 0, 0
       );

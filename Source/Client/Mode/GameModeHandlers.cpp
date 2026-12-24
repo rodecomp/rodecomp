@@ -1918,7 +1918,7 @@ void CGameMode::SpawnSkillWarningPlanes(std::uint32_t aid, std::uint16_t skillId
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   CWarningPlaneEffect* effect = static_cast<CWarningPlaneEffect*>(effects->Spawn(actor->render.accountId, EF_WARNING_PLANE, ZeroVector3d(), 0, -1, 0, 0));
   if (!effect) {
     return;

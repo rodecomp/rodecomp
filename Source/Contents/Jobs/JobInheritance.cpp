@@ -2043,7 +2043,7 @@ bool CSession::PlaySkillGroundEffect(int skillId, vector3d position) {
 // OFFSET: 0x00E1E690
 // FUNCTION: fn_23895
 void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGameActor* target) {
-  EffectLists*& effectMgr = g_effectMgr;
+  CEffectMgr*& effectMgr = g_effectMgr;
   if (source == nullptr || target == nullptr) {
     return;
   }

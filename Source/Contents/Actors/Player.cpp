@@ -4084,25 +4084,25 @@ void CPlayer::ReapplySkillEffects() {
         if (!ball) {
           switch (value) {
           case TETRA_BALL_FIRE: {
-            EffectLists* effectMgr = g_effectMgr;
+            CEffectMgr* effectMgr = g_effectMgr;
             ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
             ball->MoveFirstTo(type - 0x16B);
             break;
           }
           case TETRA_BALL_WIND: {
-            EffectLists* effectMgr = g_effectMgr;
+            CEffectMgr* effectMgr = g_effectMgr;
             ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
             ball->MoveFirstTo(type - 0x16B);
             break;
           }
           case TETRA_BALL_WATER: {
-            EffectLists* effectMgr = g_effectMgr;
+            CEffectMgr* effectMgr = g_effectMgr;
             ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
             ball->MoveFirstTo(type - 0x16B);
             break;
           }
           case TETRA_BALL_EARTH: {
-            EffectLists* effectMgr = g_effectMgr;
+            CEffectMgr* effectMgr = g_effectMgr;
             ball = dynamic_cast<CTetraBallEffect*>(effectMgr->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
             ball->MoveFirstTo(type - 0x16B);
             break;

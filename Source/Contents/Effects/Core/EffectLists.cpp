@@ -116,7 +116,7 @@ inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, 
 
 // OFFSET: 0x00B25750
 // FUNCTION: fn_18783
-__declspec(noinline) CEffect* EffectLists::Find(int actor, int id) const {
+__declspec(noinline) CEffect* CEffectMgr::Find(int actor, int id) const {
   const auto found = this->active.find(actor);
 
   if (found != this->active.end()) {
@@ -132,19 +132,19 @@ __declspec(noinline) CEffect* EffectLists::Find(int actor, int id) const {
 
 // OFFSET: 0x00B3A530
 // FUNCTION: fn_18788
-bool EffectLists::Has(int actor, int id) const {
+bool CEffectMgr::Has(int actor, int id) const {
   return this->Find(actor, id) != nullptr;
 }
 
 // OFFSET: 0x00B3ABE0
 // FUNCTION: fn_18791
-bool EffectLists::HasAllocator(int id) const {
+bool CEffectMgr::HasAllocator(int id) const {
   return this->allocators.find(id) != this->allocators.end();
 }
 
 // OFFSET: 0x00B3B040
 // FUNCTION: fn_18794
-void EffectLists::Render() {
+void CEffectMgr::Render() {
   if (!g_session.IsEffectRenderEnabled()) {
     return;
   }
@@ -213,7 +213,7 @@ __declspec(noinline) std::string EffectFunctionName(std::string name) {
 
 // OFFSET: 0x00B257C0
 // FUNCTION: fn_18784
-CEffect* EffectLists::Find(int actor, int instance, int id) const {
+CEffect* CEffectMgr::Find(int actor, int instance, int id) const {
   const auto found = this->active.find(actor);
 
   if (this->active.end() != found) {
@@ -230,7 +230,7 @@ CEffect* EffectLists::Find(int actor, int instance, int id) const {
 
 // OFFSET: 0x00B253A0
 // FUNCTION: fn_18779
-void EffectLists::Retire(CEffect* effect, unsigned char removeActive) {
+void CEffectMgr::Retire(CEffect* effect, unsigned char removeActive) {
   CEffect* target = effect;
   if (target) {
     this->retired.push_back(target);
@@ -255,7 +255,7 @@ static void RemoveActive(std::map<int, std::list<CEffect*>>& active, int owner, 
 
 // OFFSET: 0x00B24460
 // FUNCTION: fn_51485
-void EffectLists::RetireEffect(int actor, int id) {
+void CEffectMgr::RetireEffect(int actor, int id) {
   if (CEffect* found = this->Find(actor, id)) {
     CEffect* effect = found;
     this->retired.push_back(effect);
@@ -265,7 +265,7 @@ void EffectLists::RetireEffect(int actor, int id) {
 
 // OFFSET: 0x00B24580
 // FUNCTION: fn_51486
-void EffectLists::RetireEffect(CEffect* effect, unsigned char removeActive) {
+void CEffectMgr::RetireEffect(CEffect* effect, unsigned char removeActive) {
   if (effect) {
     this->retired.push_back(effect);
 
@@ -281,7 +281,7 @@ void EffectLists::RetireEffect(CEffect* effect, unsigned char removeActive) {
 
 // OFFSET: 0x00B246A0
 // FUNCTION: fn_51487
-void EffectLists::RetireEffect(int actor, int instance, int id) {
+void CEffectMgr::RetireEffect(int actor, int instance, int id) {
   if (actor > 0 && instance > 0) {
     this->RetireEffect(this->Find(actor, instance, id), 1);
   }
@@ -289,19 +289,19 @@ void EffectLists::RetireEffect(int actor, int instance, int id) {
 
 // OFFSET: 0x00B25120
 // FUNCTION: fn_18777
-void EffectLists::Retire(int actor, int id) {
+void CEffectMgr::Retire(int actor, int id) {
   this->RetireEffect(actor, id);
 }
 
 // OFFSET: 0x00B25240
 // FUNCTION: fn_18778
-void EffectLists::Retire(int actor, int instance, int id) {
+void CEffectMgr::Retire(int actor, int instance, int id) {
   this->RetireEffect(actor, instance, id);
 }
 
 // OFFSET: 0x00B24320
 // FUNCTION: fn_18772
-void EffectLists::RetireActor(int actor) {
+void CEffectMgr::RetireActor(int actor) {
   const auto found = this->active.find(actor);
 
   if (found == this->active.end()) {
@@ -317,7 +317,7 @@ void EffectLists::RetireActor(int actor) {
 
 // OFFSET: 0x00B25830
 // FUNCTION: fn_18785
-CEffect* EffectLists::At(int id, unsigned index) const {
+CEffect* CEffectMgr::At(int id, unsigned index) const {
   const auto found = this->indexed.find(id);
 
   if (found == this->indexed.end() || index >= found->second.size()) {
@@ -329,7 +329,7 @@ CEffect* EffectLists::At(int id, unsigned index) const {
 
 // OFFSET: 0x00B247D0
 // FUNCTION: fn_48965
-void EffectLists::IndexEffect(CEffect* effect) {
+void CEffectMgr::IndexEffect(CEffect* effect) {
   const int id = effect->id;
   switch (id) {
   case EF_EMITTER:
@@ -348,20 +348,20 @@ void EffectLists::IndexEffect(CEffect* effect) {
 
 // OFFSET: 0x00B24190
 // FUNCTION: fn_18771
-void EffectLists::Add(int actor, CEffect* effect) {
+void CEffectMgr::Add(int actor, CEffect* effect) {
   this->active[actor].push_back(effect);
   this->IndexEffect(effect);
 }
 
 // OFFSET: 0x00B24A40
 // FUNCTION: fn_47501
-bool EffectLists::Init() {
+bool CEffectMgr::Init() {
   return this->RegisterAllocators() != false;
 }
 
 // OFFSET: 0x00B3A7A0
 // FUNCTION: fn_51490
-bool EffectLists::IsSpecialEffect(int id) {
+bool CEffectMgr::IsSpecialEffect(int id) {
   bool special = false;
   switch (id) {
   case EF_READYPORTAL:
@@ -416,7 +416,7 @@ bool EffectLists::IsSpecialEffect(int id) {
 
 // OFFSET: 0x00B3A560
 // FUNCTION: fn_49597
-bool EffectLists::CanSpawn(int actor, int id) {
+bool CEffectMgr::CanSpawn(int actor, int id) {
   if (id < 0 || id > kEffectIdLimit) {
     if (!this->IsSpecialEffect(id)) {
       return false;
@@ -432,7 +432,7 @@ bool EffectLists::CanSpawn(int actor, int id) {
 
 // OFFSET: 0x00B24A50
 // FUNCTION: fn_18774
-CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
+CEffect* CEffectMgr::Spawn(int actor, int id, vector3d position, std::uint32_t sourceActor, int frame, unsigned char reuse, int instance) {
   CEffect* effect = nullptr;
   const bool allowed = this->CanSpawn(actor, id);
 
@@ -481,7 +481,7 @@ CEffect* EffectLists::Spawn(int actor, int id, vector3d position, std::uint32_t 
 
 // OFFSET: 0x00B24950
 // FUNCTION: fn_51946
-CEffect* EffectLists::Create(int id) {
+CEffect* CEffectMgr::Create(int id) {
   const auto allocator = this->allocators.find(id);
   if (allocator == this->allocators.end()) {
     return nullptr;
@@ -492,20 +492,20 @@ CEffect* EffectLists::Create(int id) {
 
 // OFFSET: 0x00B24A10
 // FUNCTION: fn_51950
-void EffectLists::ResetIndexed() {
+void CEffectMgr::ResetIndexed() {
   this->indexed.clear();
 }
 
 // OFFSET: 0x00B25370
 // FUNCTION: fn_51489
-void EffectLists::ClearIndexed() {
+void CEffectMgr::ClearIndexed() {
   this->RetireActor(0);
   this->indexed.clear();
 }
 
 // OFFSET: 0x00B254C0
 // FUNCTION: fn_18780
-void EffectLists::Clear() {
+void CEffectMgr::Clear() {
   for (auto entry = this->active.begin(); entry != this->active.end(); ++entry) {
     this->RetireActor(entry->first);
   }
@@ -523,7 +523,7 @@ void EffectLists::Clear() {
 
 // OFFSET: 0x00B255B0
 // FUNCTION: fn_18781
-void EffectLists::Release() {
+void CEffectMgr::Release() {
   for (auto entry = this->allocators.begin(); entry != this->allocators.end(); ++entry) {
     delete entry->second;
   }
@@ -539,7 +539,7 @@ CAllocator::~CAllocator() {
 
 // OFFSET: 0x00B1D530
 // FUNCTION: fn_45453
-EffectLists::~EffectLists() {
+CEffectMgr::~CEffectMgr() {
   this->Release();
 }
 
@@ -564,7 +564,7 @@ EncryptedName<0x44, 0x2F8B0F37118D157FULL>& ThunderingOrbName::operator()() cons
 
 // OFFSET: 0x00B1ACA0
 // FUNCTION: fn_46540
-__forceinline EffectLists::EffectLists() {
+__forceinline CEffectMgr::CEffectMgr() {
   this->initialized = false;
   if (this->RegisterAllocators()) {
     this->initialized = true;
@@ -578,7 +578,7 @@ bool CreateEffectMgr() {
     return false;
   }
 
-  g_effectMgr = new (std::nothrow) EffectLists;
+  g_effectMgr = new (std::nothrow) CEffectMgr;
   if (!g_effectMgr) {
     return false;
   }
@@ -594,7 +594,7 @@ bool CreateEffectMgr() {
 
 // OFFSET: 0x00B24DE0
 // FUNCTION: fn_18775
-void EffectLists::SpawnLevel99(CGameActor* actor, unsigned char flag, int extra) {
+void CEffectMgr::SpawnLevel99(CGameActor* actor, unsigned char flag, int extra) {
   if (!actor || extra != 0) {
     return;
   }
@@ -1859,7 +1859,7 @@ CChopChopClawMarks::~CChopChopClawMarks() {
 
 // OFFSET: 0x00B25890
 // FUNCTION: fn_18786
-bool EffectLists::RegisterAllocators() {
+bool CEffectMgr::RegisterAllocators() {
   if (!this->RegisterAllocator(EF_LEVEL99, new (std::nothrow) CEffectAllocator<CLevel99Effect>)) {
     return false;
   }
@@ -5645,13 +5645,13 @@ bool EffectLists::RegisterAllocators() {
 
 // OFFSET: 0x00B3A430
 // FUNCTION: fn_18787
-bool EffectLists::RegisterAllocator(int id, CAllocator* allocator) {
+bool CEffectMgr::RegisterAllocator(int id, CAllocator* allocator) {
   return this->allocators.insert({id, allocator}).second;
 }
 
 // OFFSET: 0x00B3AF30
 // FUNCTION: fn_18793
-void EffectLists::Update() {
+void CEffectMgr::Update() {
   std::for_each(this->active.begin(), this->active.end(), [](std::pair<const int, std::list<CEffect*>>& entry) {
     const int actor = entry.first;
     std::list<CEffect*>& effects = entry.second;
@@ -5697,7 +5697,7 @@ void ReadEffectScriptV2(std::string name) {
 
 // OFFSET: 0x00B3AC30
 // FUNCTION: fn_18792
-void EffectLists::LoadMapEffectScript(bool reload) {
+void CEffectMgr::LoadMapEffectScript(bool reload) {
   if (this->indexed.empty()) {
     return;
   }

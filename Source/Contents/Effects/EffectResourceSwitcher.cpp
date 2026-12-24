@@ -53,12 +53,12 @@ void EffectResourceSwitcher::RetireEffects() {
   }
 
   if (!this->sourceName.empty()) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName));
   }
 
   if (!this->targetName.empty()) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(this->targetName));
   }
 }
@@ -129,7 +129,7 @@ void EffectResourceSwitcher::SetNames(const std::string& source, const std::stri
     return;
   }
 
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   this->effect = static_cast<CEZ2STREffectEx*>(
       effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0));
   this->spawnPosition = actor->placement.position;
@@ -169,7 +169,7 @@ void EffectResourceSwitcher::OnProcess() {
   CEZ2STREffectEx* previous = this->effect;
   this->sourceName = this->targetName;
   this->targetName = "";
-  EffectLists* effectMgr = g_effectMgr;
+  CEffectMgr* effectMgr = g_effectMgr;
   this->effect = static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
   this->active = 0;
   if (previous) {
@@ -271,7 +271,7 @@ void EffectResourceSwitcher::Switch() {
   CEZ2STREffectEx* previous = this->effect;
   this->sourceName = this->targetName;
   this->targetName = "";
-  EffectLists* effectMgr = g_effectMgr;
+  CEffectMgr* effectMgr = g_effectMgr;
   this->effect = static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
   this->active = 0;
   if (previous) {

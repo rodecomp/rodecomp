@@ -3751,7 +3751,7 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* data) {
 
   int effectId = packet->effectId;
   if (effectId == EF_DUSTSTORM) {
-    EffectLists* effects = g_effectMgr;
+    CEffectMgr* effects = g_effectMgr;
     CEmitterEffect* emitter = static_cast<CEmitterEffect*>(effects->Spawn(0, EF_EMITTER, actor->placement.position, 0, -1, 0, 0));
     emitter->velocityMin.x = -2.0f;
     emitter->velocityMin.y = 2.0f;
@@ -3799,7 +3799,7 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* data) {
   }
 
   CGameActor* gameActor = static_cast<CGameActor*>(actor);
-  EffectLists* effects = g_effectMgr;
+  CEffectMgr* effects = g_effectMgr;
   if (!effects->Spawn(actor->render.accountId, effectId, actor->placement.position, 0, -1, 0, 0)) {
     gameActor->LaunchEffect(packet->effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   }

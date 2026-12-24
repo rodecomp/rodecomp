@@ -240,7 +240,7 @@ bool CEffect::IsFinished() const {
 
 // OFFSET: 0x00B249A0
 // FUNCTION: fn_18773
-void EffectLists::ClearRetired() {
+void CEffectMgr::ClearRetired() {
   for (auto effect = this->retired.begin(); effect != this->retired.end(); ++effect) {
     (*effect)->Close();
     delete *effect;

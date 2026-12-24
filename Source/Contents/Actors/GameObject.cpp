@@ -1281,7 +1281,7 @@ static inline CWorld* GetModeWorld(const CGameMode* mode) {
 void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   bool visible = true;
-  EffectLists* effects;
+  CEffectMgr* effects;
   if (this->render.accountId != g_session.m_aid) {
     if (IsHiding(this->stateFlags) || IsCloaking(this->stateFlags) || IsInvisible(this->stateFlags)) {
       visible = false;
@@ -1916,7 +1916,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           break;
         }
         default:
-          EffectLists* const effectMgr = g_effectMgr;
+          CEffectMgr* const effectMgr = g_effectMgr;
           if (effectMgr->Spawn(this->render.accountId, hitEffect, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0) == nullptr) {
             CRagEffect* effect = this->LaunchEffect(hitEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
             if (effect != nullptr) {
@@ -1932,7 +1932,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
             this->render.angle -= 360.0f;
           }
         } else if (!CSkillActionMgr::GetInstance()->OnSkillDamage(damageMessage->skillId, attacker, this, damageMessage->skillTarget)) {
-          EffectLists* const effectMgr = g_effectMgr;
+          CEffectMgr* const effectMgr = g_effectMgr;
           if (effectMgr->Spawn(this->render.accountId, skillEffect, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0) == nullptr) {
             CRagEffect* effect = this->LaunchEffect(skillEffect, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
             if (effect != nullptr) {

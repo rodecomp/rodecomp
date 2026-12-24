@@ -116,7 +116,7 @@ void CWorld::RemoveObject(CGameObject* object) {
 }
 
 // GLOBAL: gl_24483
-EffectLists* g_effectMgr;
+CEffectMgr* g_effectMgr;
 // GLOBAL: gl_24693
 std::uint32_t g_fogVertexMode;
 // GLOBAL: gl_24692
