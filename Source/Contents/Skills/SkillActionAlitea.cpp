@@ -586,9 +586,9 @@ void CEfstAction_AnimalForm::ResetAnimalForm(CRenderObject* actor) {
 
   CGameActor* gameActor = static_cast<CGameActor*>(actor);
   if (g_session.m_aid == actor->render.accountId) {
-    g_session.SetPlayerSkillMode(0);
+    g_session.SetPlayerSkillMode(SHAPESHIFT_NONE);
   }
-  gameActor->SetShapeShift(0);
+  gameActor->SetShapeShift(SHAPESHIFT_NONE);
   gameActor->SetSprJob(gameActor->GetShapeShiftJob());
   EffectLists* effects = g_effectMgr;
   effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("return", 0x812BE72BCD5707B7ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
