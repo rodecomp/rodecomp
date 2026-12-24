@@ -5,7 +5,7 @@
 // OFFSET: 0x00749300
 // FUNCTION: fn_07842
 float C3dAttr::RayDistance(const float* ray, int column, int row) const {
-  float nearest = 999999.0f;
+  float nearestDistance = 999999.0f;
   const TerrainHeightCell* cell = this->CellAt(column, row);
   if (!cell) {
     return 0.0f;
@@ -22,35 +22,35 @@ float C3dAttr::RayDistance(const float* ray, int column, int row) const {
   };
   Point corners[4];
   corners[0].y = cell->heights[0];
-  const float size = static_cast<float>(this->cellSize);
-  const int dx = column - this->width / 2;
-  const int dz = row - this->height / 2;
-  corners[0].x = static_cast<float>(dx) * size;
-  corners[0].z = static_cast<float>(dz) * size;
+  const float cellExtent = static_cast<float>(this->cellSize);
+  const int columnOffset = column - this->width / 2;
+  const int rowOffset = row - this->height / 2;
+  corners[0].x = static_cast<float>(columnOffset) * cellExtent;
+  corners[0].z = static_cast<float>(rowOffset) * cellExtent;
   corners[1].y = cell->heights[1];
-  corners[1].x = static_cast<float>(dx + 1) * size;
-  corners[1].z = static_cast<float>(dz) * size;
+  corners[1].x = static_cast<float>(columnOffset + 1) * cellExtent;
+  corners[1].z = static_cast<float>(rowOffset) * cellExtent;
   const float bottomLeft = cell->heights[2];
-  corners[2].x = static_cast<float>(dx) * size;
+  corners[2].x = static_cast<float>(columnOffset) * cellExtent;
   corners[2].y = bottomLeft;
-  corners[2].z = static_cast<float>(dz + 1) * size;
+  corners[2].z = static_cast<float>(rowOffset + 1) * cellExtent;
   const float bottomRight = cell->heights[3];
-  corners[3].x = static_cast<float>(dx + 1) * size;
+  corners[3].x = static_cast<float>(columnOffset + 1) * cellExtent;
   corners[3].y = bottomRight;
-  corners[3].z = static_cast<float>(dz + 1) * size;
-  float u;
-  float v;
+  corners[3].z = static_cast<float>(rowOffset + 1) * cellExtent;
+  float barycentricU;
+  float barycentricV;
   float distance;
   const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
   const vector3d* points = reinterpret_cast<const vector3d*>(corners);
 
-  if (IntersectRayTriangle(line, points[0], points[1], points[2], u, v, distance)) {
-    nearest = std::min(nearest, distance);
+  if (IntersectRayTriangle(line, points[0], points[1], points[2], barycentricU, barycentricV, distance)) {
+    nearestDistance = std::min(nearestDistance, distance);
   }
 
-  if (IntersectRayTriangle(line, points[1], points[3], points[2], u, v, distance)) {
-    nearest = std::min(nearest, distance);
+  if (IntersectRayTriangle(line, points[1], points[3], points[2], barycentricU, barycentricV, distance)) {
+    nearestDistance = std::min(nearestDistance, distance);
   }
 
-  return nearest;
+  return nearestDistance;
 }
