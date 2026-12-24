@@ -45,8 +45,8 @@ void UILapineScrollBarNoop() {}
 
 // OFFSET: 0x005FF810
 // FUNCTION: fn_04149
-void UIIngredientInfoWnd::DragAndDrop(int argument1, int argument2, std::intptr_t argument3) {
-  this->parent->DragAndDrop(argument1, argument2, argument3);
+void UIIngredientInfoWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
+  this->parent->DragAndDrop(x, y, dragState);
 }
 
 // OFFSET: 0x005FF910

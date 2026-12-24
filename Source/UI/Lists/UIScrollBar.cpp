@@ -1078,8 +1078,8 @@ void UITextViewEX::Refresh() {
 
 // OFFSET: 0x0087DF00
 // FUNCTION: fn_11261
-void UIBasicItemCtrl::DragAndDrop(int, int, std::intptr_t argument3) {
-  const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(argument3);
+void UIBasicItemCtrl::DragAndDrop(int, int, std::intptr_t dragState) {
+  const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(dragState);
   if (!drag->skill && drag->identified == this->m_identified) {
     this->m_item = g_session.LookupClientItemByIdentity(drag->id);
     if ((this->m_itemType == 21 && g_session.IsConsumableItemType(this->m_item.itemType)) ||
@@ -1101,8 +1101,8 @@ void UIBasicItemCtrl::DragAndDrop(int, int, std::intptr_t argument3) {
 
 // OFFSET: 0x0087E080
 // FUNCTION: fn_11262
-void UIBasicSkillCtrl::DragAndDrop(int, int, std::intptr_t argument3) {
-  const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(argument3);
+void UIBasicSkillCtrl::DragAndDrop(int, int, std::intptr_t dragState) {
+  const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(dragState);
   if (drag->skill) {
     std::string name = drag->skillName;
     CSkillInfo skill = g_session.LookupSkill(drag->id);
@@ -1132,9 +1132,9 @@ void UIBitmapButton2::DragAndDrop(int argument1, int argument2, std::intptr_t ar
 
 // OFFSET: 0x0087E1D0
 // FUNCTION: fn_11264
-void UITabControl::DragAndDrop(int argument1, int argument2, std::intptr_t argument3) {
+void UITabControl::DragAndDrop(int x, int y, std::intptr_t dragState) {
   if (this->parent) {
-    this->parent->DragAndDrop(argument1, argument2, argument3);
+    this->parent->DragAndDrop(x, y, dragState);
   }
 }
 

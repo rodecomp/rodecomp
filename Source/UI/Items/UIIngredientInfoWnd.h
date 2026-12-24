@@ -18,12 +18,12 @@ public:
       : UIFrameWnd(0), selected(0), insufficient(0), quantity(0) {}
   ~UIIngredientInfoWnd() override;
   void Move(int x, int y) override;
-  void DragAndDrop(int argument1, int argument2, std::intptr_t argument3) override;
+  void DragAndDrop(int x, int y, std::intptr_t dragState) override;
   void OnLBtnDown(int x, int y) override;
   void OnMouseHover(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
-  void OnWheel(int argument) override;
+  void OnWheel(int delta) override;
   void Paint() override;
   void OnLBtnDblClk(int button, int unused) override;
   void SetIngredientItem(std::uint32_t id);

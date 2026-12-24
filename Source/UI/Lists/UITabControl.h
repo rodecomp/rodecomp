@@ -34,7 +34,7 @@ public:
   );
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void Paint() override;
-  void DragAndDrop(int argument1, int argument2, std::intptr_t argument3) override;
+  void DragAndDrop(int x, int y, std::intptr_t dragState) override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;
   void OnMouseMove(int x, int y) override;

@@ -1931,9 +1931,9 @@ void UICashEmotionPack::OnProcess() {
 
 // OFFSET: 0x007CA7C0
 // FUNCTION: fn_09451
-void UICashEmotionPack::OnWheel(int argument) {
+void UICashEmotionPack::OnWheel(int delta) {
   if (this->parent) {
-    this->parent->OnWheel(argument);
+    this->parent->OnWheel(delta);
   }
 }
 
@@ -2391,9 +2391,9 @@ void UICashEmotionPiece::OnProcess() {
 
 // OFFSET: 0x007CBE50
 // FUNCTION: fn_09488
-void UICashEmotionPiece::OnWheel(int argument) {
+void UICashEmotionPiece::OnWheel(int delta) {
   if (this->parent) {
-    this->parent->OnWheel(argument);
+    this->parent->OnWheel(delta);
   }
 }
 
@@ -2975,9 +2975,9 @@ void UISpriteButton::OnMouseMove(int x, int y) {
 
 // OFFSET: 0x0085FFF0
 // FUNCTION: fn_10895
-void UISpriteButton2::OnWheel(int argument) {
+void UISpriteButton2::OnWheel(int delta) {
   if (this->m_target) {
-    this->m_target->OnWheel(argument);
+    this->m_target->OnWheel(delta);
   }
 }
 

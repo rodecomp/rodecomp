@@ -149,7 +149,7 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;
   void ResetCursor(int x, int y) override;
-  void OnLBtnUp(int argument1, int argument2) override;
+  void OnLBtnUp(int x, int y) override;
   void OnMouseEnter() override;
   void OnMouseLeave() override;
 

@@ -35,7 +35,7 @@ public:
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
   void Paint() override;
-  void OnWheel(int argument) override;
+  void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   void Create(int width, int height);
   UILapineUpgradeBox_IngredientInfoWnd* FindSelected();
@@ -65,7 +65,7 @@ public:
   ~UILapineBox_IngredientListWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnCreate(int width, int height) override;
-  void OnWheel(int argument) override;
+  void OnWheel(int delta) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
   unsigned char AddIngredient(std::uint32_t id);

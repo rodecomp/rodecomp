@@ -108,7 +108,7 @@ public:
   void OnLBtnDown(int, int) override {}
   void OnMouseHover(int x, int y) override;
   void OnMouseMove(int x, int y) override;
-  void OnWheel(int argument) override;
+  void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4)
     override;
 

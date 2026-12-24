@@ -32,7 +32,7 @@ public:
   ~UIDragMiniPartyWnd() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
-  void OnLBtnUp(int argument1, int argument2) override;
+  void OnLBtnUp(int x, int y) override;
   void MoveGauge(int x, int y);
   void RemoveGauge();
   void SetDragStartPosition(int first, int second);

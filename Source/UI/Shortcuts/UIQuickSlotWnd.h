@@ -24,7 +24,7 @@ class UIQuickSlotWnd : public UIFrameWnd {
 public:
   UIQuickSlotWnd();
   ~UIQuickSlotWnd() override;
-  void DragAndDrop(int x, int y, std::intptr_t argument) override;
+  void DragAndDrop(int x, int y, std::intptr_t dragState) override;
   void StoreInfo() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;

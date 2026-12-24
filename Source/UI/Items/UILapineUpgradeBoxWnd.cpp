@@ -265,9 +265,9 @@ void UILapineUpgradeBox_IngredientInfoWnd::OnLBtnUp(int x, int y) {
 
 // OFFSET: 0x00604180
 // FUNCTION: fn_04213
-void UILapineUpgradeBox_IngredientInfoWnd::OnWheel(int argument) {
+void UILapineUpgradeBox_IngredientInfoWnd::OnWheel(int delta) {
   if (this->parent) {
-    this->parent->OnWheel(argument);
+    this->parent->OnWheel(delta);
   }
 }
 
@@ -416,9 +416,9 @@ void UILapineUpgradeBox_IngredientListWnd::Paint() {
 
 // OFFSET: 0x006041A0
 // FUNCTION: fn_04214
-void UILapineUpgradeBox_IngredientListWnd::OnWheel(int argument) {
+void UILapineUpgradeBox_IngredientListWnd::OnWheel(int delta) {
   if (this->wheelScroll == 1) {
-    if (argument < 0) {
+    if (delta < 0) {
       this->SendMsg(this->scrollBar, UM_SCROLLVERT, 15, 0, 0, 0);
     } else {
       this->SendMsg(this->scrollBar, UM_SCROLLVERT, -15, 0, 0, 0);

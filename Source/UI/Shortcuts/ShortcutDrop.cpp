@@ -254,8 +254,8 @@ namespace {
 
 // OFFSET: 0x00917100
 // FUNCTION: fn_12588
-void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
-  const ModeDragState& value = *reinterpret_cast<const ModeDragState*>(argument);
+void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
+  const ModeDragState& value = *reinterpret_cast<const ModeDragState*>(dragState);
   std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
 
   if (value.skill != 0) {
@@ -332,8 +332,8 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       case TYPE_CANNONBALL: {
         const int slot = this->SlotAt(x, y);
         if (slot != -1) {
-          argument = item.GetItemId();
-          g_session.SetHotkeyEntry(0, argument, 0, slot);
+          dragState = item.GetItemId();
+          g_session.SetHotkeyEntry(0, dragState, 0, slot);
           RemoveAlternate(g_session.m_requestTimers, value, slot);
           this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           this->Invalidate();

@@ -53,7 +53,7 @@ public:
   void OnLBtnDblClk(int x, int y) override;
   void OnMouseMove(int x, int y) override;
   void OnMouseHover(int x, int y) override;
-  void OnWheel(int argument) override;
+  void OnWheel(int delta) override;
   void OnMouseEnter() override;
   void OnMouseLeave() override;
 

@@ -242,8 +242,8 @@ void UIChangeMaterialWnd::OnRBtnUp(int x, int y) {
 
 // OFFSET: 0x005E2A30
 // FUNCTION: fn_03889
-void UIChangeMaterialWnd_List::OnWheel(int argument) {
-  if (argument < 0) {
+void UIChangeMaterialWnd_List::OnWheel(int delta) {
+  if (delta < 0) {
     this->SendMsg(this->m_scrollBar, UM_SCROLLVERTPAGEDOWN, 0, 0, 0, 0);
   } else {
     this->SendMsg(this->m_scrollBar, UM_SCROLLVERTPAGEUP, 0, 0, 0, 0);

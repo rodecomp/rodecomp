@@ -69,9 +69,9 @@ void UIBitmapTab::OnLBtnDown(int, int y) {
 
 // OFFSET: 0x00855190
 // FUNCTION: fn_10752
-void UIBitmapTab::DragAndDrop(int argument1, int argument2, std::intptr_t argument3) {
+void UIBitmapTab::DragAndDrop(int x, int y, std::intptr_t dragState) {
   if (this->parent) {
-    this->parent->DragAndDrop(argument1, argument2, argument3);
+    this->parent->DragAndDrop(x, y, dragState);
   }
 }
 

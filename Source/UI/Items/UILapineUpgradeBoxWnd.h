@@ -23,7 +23,7 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
-  void OnWheel(int argument) override;
+  void OnWheel(int delta) override;
   void SetItem(std::uint32_t identity);
 
   /* 00B8 */ ITEM_INFO item;
