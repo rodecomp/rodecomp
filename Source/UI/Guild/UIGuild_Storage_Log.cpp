@@ -50,9 +50,9 @@ UIGuild_Storage_Log::~UIGuild_Storage_Log() {
   this->m_state = 1;
   this->m_logTextHeight = 0;
   this->m_page = 1;
-  this->m_pageCounts[0] = 1;
-  this->m_pageCounts[1] = 1;
-  this->m_pageCounts[2] = 1;
+  for (int i = 0; i < 3; ++i) {
+    this->m_pageCounts[i] = 1;
+  }
 }
 
 // INLINED
