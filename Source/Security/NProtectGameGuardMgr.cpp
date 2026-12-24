@@ -252,6 +252,14 @@ void CNProtectGameGuardMgr::Send(const char* text) {
   SendUserIDToGameMon(text);
 }
 
+struct GameGuardAuthRequest {
+  /* 0000 */ int id;
+  /* 0004 */ int length;
+  /* 0008 */ unsigned char data[1];
+};
+
+static_assert(offsetof(GameGuardAuthRequest, data) == 8);
+
 // OFFSET: 0x0076D910
 // FUNCTION: fn_08219
 int __stdcall GameGuardCallback(int code, const int* packet) {
@@ -297,9 +305,8 @@ int __stdcall GameGuardCallback(int code, const int* packet) {
     return 1;
   case NPGAMEMON_CHECK_CSAUTH3: {
     CNProtectGameGuardMgr* manager = g_nProtectGameGuardMgr;
-    manager->AddToken(CNProtectGameGuardMgr::lcCSAuthToken(
-      packet[0], std::vector<unsigned char>(reinterpret_cast<const unsigned char*>(packet + 2), reinterpret_cast<const unsigned char*>(packet + 2) + packet[1])
-    ));
+    const auto* request = reinterpret_cast<const GameGuardAuthRequest*>(packet);
+    manager->AddToken(CNProtectGameGuardMgr::lcCSAuthToken(request->id, std::vector<unsigned char>(request->data, request->data + request->length)));
     break;
   }
   default:
