@@ -279,9 +279,9 @@ void UIMiniMapWnd::OnLBtnDown(int x, int y) {
 // FUNCTION: fn_13561
 void UIMiniMapWnd::ResetCursor(int, int) {
   if (this->dragging) {
-    g_modeMgr.currentMode->SetCursorAction(1);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_INTERACT);
   } else {
-    g_modeMgr.currentMode->SetCursorAction(0);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
   }
 }
 
