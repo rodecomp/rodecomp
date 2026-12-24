@@ -125,7 +125,7 @@ int InsertEpisode(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(1, id, name, text);
+  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_EPISODE, id, name, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -423,7 +423,7 @@ int InsertQuest(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(3, id, name, text);
+  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_QUEST, id, name, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -600,7 +600,7 @@ int InsertDungeon(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(4, id, name, text);
+  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_DUNGEON, id, name, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -777,7 +777,7 @@ int InsertWeapon(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(5, id, name, text);
+  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_ITEM, id, name, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -893,7 +893,7 @@ int InsertWeaponContents(lua_State* state) {
   const bool flag1 = lua_tonumber(state, -3) != 0;
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEntryContents(5, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
+  const AdventureGuideResult result = g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -923,7 +923,7 @@ int InsertWeaponObtainGuide(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertObtainGuide(5, id, text);
+  const AdventureGuideResult result = g_adventureGuideMgr->InsertObtainGuide(ADVENTURE_GUIDE_ITEM, id, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -961,7 +961,7 @@ int InsertArmor(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(6, id, name, text);
+  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_EQUIPMENT, id, name, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -1077,7 +1077,8 @@ int InsertArmorContents(lua_State* state) {
   const bool flag1 = lua_tonumber(state, -3) != 0;
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEntryContents(6, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
+  const AdventureGuideResult result =
+    g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_EQUIPMENT, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
@@ -1107,7 +1108,7 @@ int InsertArmorObtainGuide(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertObtainGuide(6, id, text);
+  const AdventureGuideResult result = g_adventureGuideMgr->InsertObtainGuide(ADVENTURE_GUIDE_EQUIPMENT, id, text);
 
   if (!result.ok) {
     lua_pushboolean(state, 0);
