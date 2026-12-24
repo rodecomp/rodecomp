@@ -17,6 +17,7 @@
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Window/InputFocus.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -351,13 +352,13 @@ int UISerachStoreInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         this->m_statusText = LookupMessage(MSI_SSI_FAILED_SEARCH_CNT);
         break;
       case SSI_FAILED_LIMIT_SEARCH_TIME:
-        g_windowMgr.Confirm(LookupMessage(MSI_SSI_FAILED_LIMIT_SERACH_TIME), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_SSI_FAILED_LIMIT_SERACH_TIME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       case SSI_FAILED_SSILIST_CLICK_TO_OPEN_STORE:
         g_session.storeSearchX = -1;
         g_session.storeSearchY = -1;
         g_session.storeSearchOwnerAid = INVALID_AID;
-        g_windowMgr.Confirm(LookupMessage(MSI_FAIL_OPEN_STORE), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_FAIL_OPEN_STORE), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
       this->m_searchPending = 0;
@@ -435,7 +436,7 @@ void UISerachStoreInfoWnd::OnLBtnDblClk(int x, int y) {
   }
 
   if (g_session.m_storeSearchPage != 0 &&
-      g_windowMgr.Confirm(LookupMessage(MSI_OPEN_SEARCH_STORE), 2, true, false, 0, "메시지", 280, 120, 0) != ID_YES) {
+      g_windowMgr.Confirm(LookupMessage(MSI_OPEN_SEARCH_STORE), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) != ID_YES) {
     return;
   }
 
