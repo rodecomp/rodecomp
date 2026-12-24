@@ -281,3 +281,4 @@ inline void std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::clear() noexcept {
   _My_data._Myhead->_Prev = _My_data._Myhead;
   _My_data._Mysize = 0;
 }
+template __forceinline std::basic_string<char>::~basic_string();

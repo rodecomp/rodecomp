@@ -237,3 +237,4 @@ inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,st
   }
   return {_Where, _Ok};
 }
+template __forceinline std::basic_string<char>::~basic_string();

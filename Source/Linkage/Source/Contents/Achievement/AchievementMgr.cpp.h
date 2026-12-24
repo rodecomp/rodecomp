@@ -336,3 +336,4 @@ template <>
 constexpr std::vector<AchievementReward,std::allocator<AchievementReward> >::~vector() noexcept {
     _Tidy();
 }
+template __forceinline std::basic_string<char>::~basic_string();

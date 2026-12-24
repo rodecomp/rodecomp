@@ -68,3 +68,5 @@ constexpr auto std::vector<std::pair<std::basic_string<char,std::char_traits<cha
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+#include <string>
+template __forceinline std::basic_string<char>::~basic_string();

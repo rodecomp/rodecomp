@@ -109,3 +109,5 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,CItemInf
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
+#include <string>
+template __forceinline std::basic_string<char>::~basic_string();

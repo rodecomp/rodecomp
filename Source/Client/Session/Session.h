@@ -427,7 +427,7 @@ public:
   /* 1050 */ int petEggIndex;
   /* 1054 */ int petPreviousHunger;
   /* 1058 */ int m_petActionTable[5][5][7];
-  /* 1314 */ std::string m_petTalkStrings[25];
+  /* 1314 */ std::string m_petTalkStrings[5][5];
   /* 156C */ XmlDocument m_petTalkTable;
   /* 159C */ XmlDocument m_monsterSkillInfo;
   /* 15CC */ XmlDocument m_monsterTalkTable;

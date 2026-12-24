@@ -52,3 +52,4 @@ constexpr auto std::vector<BmpTextButtonLabel,std::allocator<BmpTextButtonLabel>
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+template __forceinline std::basic_string<char>::~basic_string();

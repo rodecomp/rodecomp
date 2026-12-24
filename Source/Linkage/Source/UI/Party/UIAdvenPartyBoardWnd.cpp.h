@@ -133,3 +133,4 @@ constexpr std::vector<CAdvenPartyInfo,std::allocator<CAdvenPartyInfo> >::vector(
 
   _Proxy._Release();
 }
+template __forceinline std::basic_string<char>::~basic_string();

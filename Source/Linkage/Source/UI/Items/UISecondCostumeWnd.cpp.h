@@ -96,3 +96,5 @@ template <>
 constexpr std::vector<SecondCostumeEntry,std::allocator<SecondCostumeEntry> >::~vector() noexcept {
   _Tidy();
 }
+#include <string>
+template __forceinline std::basic_string<char>::~basic_string();

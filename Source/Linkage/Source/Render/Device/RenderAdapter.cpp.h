@@ -84,3 +84,4 @@ constexpr auto std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Empla
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+template __forceinline std::basic_string<char>::~basic_string();
