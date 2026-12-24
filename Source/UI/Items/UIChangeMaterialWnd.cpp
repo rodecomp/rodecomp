@@ -43,10 +43,10 @@
 
 #pragma pack(push, 1)
 struct ChangeMaterialPacket {
-  /* 0000 */ std::uint16_t type;
+  /* 0000 */ std::uint16_t packetType;
   /* 0002 */ std::int16_t length;
-  /* 0004 */ std::int32_t action;
-  /* 0008 */ std::int32_t source;
+  /* 0004 */ std::int32_t type;
+  /* 0008 */ std::int32_t action;
 };
 
 struct ChangeMaterialPacketItem {
@@ -418,10 +418,10 @@ void UIChangeMaterialWnd::SendChangeMaterial() {
     return;
   }
 
-  packet->type = ID_CZ_ITEMLISTWIN_RES;
+  packet->packetType = ID_CZ_ITEMLISTWIN_RES;
   packet->length = static_cast<std::int16_t>(length);
-  packet->action = 0;
-  packet->source = 1;
+  packet->type = 0;
+  packet->action = 1;
 
   auto* entry = reinterpret_cast<ChangeMaterialPacketItem*>(packet + 1);
   for (auto it = this->m_materials.begin(); it != this->m_materials.end(); ++it) {
