@@ -135,7 +135,8 @@ void CGndRes::Unload() {
 // OFFSET: 0x0074E440
 // FUNCTION: fn_45816
 unsigned char GroundLegacyLightmap::GetSample(int index) const {
-  const int bit = index * 5;
+  constexpr int bitsPerSample = 5;
+  const int bit = index * bitsPerSample;
   const int shift = bit % 8;
   const unsigned char* packed = this->bits + bit / 8;
 
@@ -149,7 +150,9 @@ unsigned char GroundLegacyLightmap::GetSample(int index) const {
 // OFFSET: 0x0074E4B0
 // FUNCTION: fn_07909
 void GroundLegacyLightmap::Decode(unsigned char* output) const {
-  for (int index = 0; index < 64; ++index) {
+  constexpr int bitsPerSample = 5;
+  constexpr int sampleCount = static_cast<int>(sizeof(this->bits) * 8 / bitsPerSample);
+  for (int index = 0; index < sampleCount; ++index) {
     const int value = this->GetSample(index);
     output[index] = static_cast<unsigned char>(value);
   }
@@ -158,8 +161,9 @@ void GroundLegacyLightmap::Decode(unsigned char* output) const {
 // OFFSET: 0x0074EB60
 // FUNCTION: fn_45817
 void GroundLegacyLightmap::SetSample(int index, unsigned char value) {
-  const int shift = (index * 5) % 8;
-  const int offset = (index * 5) / 8;
+  constexpr int bitsPerSample = 5;
+  const int shift = (index * bitsPerSample) % 8;
+  const int offset = (index * bitsPerSample) / 8;
   if (shift < 4) {
     this->bits[offset] = static_cast<unsigned char>((this->bits[offset] & (0xFFFFFF07 >> shift)) | ((value & 0xF8) >> shift));
   } else {
@@ -171,7 +175,9 @@ void GroundLegacyLightmap::SetSample(int index, unsigned char value) {
 // OFFSET: 0x0074EBD0
 // FUNCTION: fn_45818
 void GroundLegacyLightmap::Encode(const unsigned char* input) {
-  for (int index = 0; index < 64; ++index) {
+  constexpr int bitsPerSample = 5;
+  constexpr int sampleCount = static_cast<int>(sizeof(this->bits) * 8 / bitsPerSample);
+  for (int index = 0; index < sampleCount; ++index) {
     this->SetSample(index, input[index]);
   }
 }
