@@ -89,15 +89,15 @@ __forceinline void CRotateItemEffect::UpdateParticle(CParticle* particle) {
     this->alpha = particle->alpha;
     if (particle->alpha > 0) {
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       CGameMode* mode = g_modeMgr.GetGameMode();
       rotation.MakeXRotation(mode->camera->camera.pitch / 180.0f * 3.141592f);
       rotation.AppendYRotation(static_cast<int>(particleAngle + 45.0f) % 360 / 180.0f * 3.141592f);
       matrix scale;
-      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+      scale.Identity();
       scale.SetScale(particle->scale, particle->scale, 1.0f);
       matrix translate;
-      std::memcpy(translate.values, g_identityMatrix, sizeof(translate.values));
+      translate.Identity();
       translate.MakeTranslate(particle->offsetX, particle->offsetY, particle->offsetZ);
       matrix first;
       first.Compose(scale, rotation);
