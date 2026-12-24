@@ -721,7 +721,7 @@ const char* CSkillInfo::DisplayName(int skillId) {
 
 // OFFSET: 0x007739F0
 // FUNCTION: fn_08319
-void __stdcall Sub7739F0() {
+void Sub7739F0() {
 }
 
 // OFFSET: 0x00773A00

@@ -33,74 +33,38 @@ struct EfstActionMessage {
 
 class CSkillAction {
 public:
-  virtual bool IsSupport() {
-    return false;
-  }
-  virtual int GetSkillCastMotion() {
-    return 8;
-  }
-  virtual int GetSkillAttackMotion() {
-    return 7;
-  }
-  virtual bool KeepSkillAttackMotion(int argument) {
-    return false;
-  }
-  virtual bool IsSkillWithoutMotion() {
-    return false;
-  }
-  virtual bool KeepSkillAttackSpeed() {
-    return false;
-  }
-  virtual bool SuppressSupportSkillArrow() {
-    return false;
-  }
-  virtual bool SuppressAttackSkillArrow() {
-    return false;
-  }
-  virtual void OnSkillCast(int level, CGameActor* source) {
-  }
-  // INLINED
-  virtual void OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay) {
-  }
-  // INLINED
-  virtual void OnGroundSkillCast(int level, CGameActor* source, vector3d position) {
-  }
-  virtual void OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
-  }
-  virtual void OnGroundSkillEffect(vector3d position, int argument2, int argument3) {
-  }
-  virtual bool UseGroundSkillLastFrame() {
-    return false;
-  }
-  virtual int GetSkillScopeType() {
-    return 0;
-  }
-  // INLINED
-  virtual void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
-  }
-  // INLINED
-  virtual void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
-  }
+  virtual bool IsSupport();
+  virtual int GetSkillCastMotion();
+  virtual int GetSkillAttackMotion();
+  virtual bool KeepSkillAttackMotion(int argument);
+  virtual bool IsSkillWithoutMotion();
+  virtual bool KeepSkillAttackSpeed();
+  virtual bool SuppressSupportSkillArrow();
+  virtual bool SuppressAttackSkillArrow();
+  virtual void OnSkillCast(int level, CGameActor* source);
+  virtual void OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay);
+  virtual void OnGroundSkillCast(int level, CGameActor* source, vector3d position);
+  virtual void OnSkillEffect(int level, CGameActor* source, CGameActor* target);
+  virtual void OnGroundSkillEffect(vector3d position, int argument2, int argument3);
+  virtual bool UseGroundSkillLastFrame();
+  virtual int GetSkillScopeType();
+  virtual void OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill);
+  virtual void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex);
 };
 
 class CEfstAction {
 public:
-  virtual void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
-  }
-  virtual void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
-  }
-  virtual void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
-  }
+  virtual void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6);
+  virtual void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor);
+  virtual void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor);
   virtual EfstActionMessage GetEfstBeginMessage();
   virtual EfstActionMessage GetEfstEndMessage();
 };
 
 class CSkillObjectAction {
 public:
-  virtual void OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source) {
-  }
-  virtual void OnSkillObjectRemove(CRenderObject* object) {
-  }
+  virtual void OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source);
+  virtual void OnSkillObjectRemove(CRenderObject* object);
 };
 
 struct EfstActionRegistrar {
@@ -810,7 +774,7 @@ public:
 
 extern CSkillActionMgr* g_skillActionMgr;
 
-void __stdcall Sub7739F0();
+void Sub7739F0();
 bool IsOptionalSelfTargetSkill(int skillId);
 bool HidesUseFailureMessage(int skillId);
 bool IsSupportSkill(int skillId);

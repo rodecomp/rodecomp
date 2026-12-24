@@ -1557,7 +1557,7 @@ void CEfstAction_INSANE3::OnEfstBegin(int efstId, int value, int argument3, int 
 
 // OFFSET: 0x005AF030
 // FUNCTION: fn_03285
-bool __stdcall KeepSkillAttackMotion(int) {
+bool CSkillAction::KeepSkillAttackMotion(int argument) {
   return false;
 }
 
@@ -1596,106 +1596,106 @@ void CSkillAction_AT_TEMPEST_FLAP::OnSkillCast(int level, CGameActor* source) {
 
 // OFFSET: 0x005AF000
 // FUNCTION: fn_03282
-bool SkillActionIsSupport() {
+bool CSkillAction::IsSupport() {
   return false;
 }
 
 // OFFSET: 0x005AF010
 // FUNCTION: fn_03283
-int GetSkillCastMotion() {
+int CSkillAction::GetSkillCastMotion() {
   return 8;
 }
 
 // OFFSET: 0x005AF020
 // FUNCTION: fn_03284
-int GetSkillAttackMotion() {
+int CSkillAction::GetSkillAttackMotion() {
   return 7;
 }
 
 // OFFSET: 0x005AF040
 // FUNCTION: fn_03286
-bool IsSkillWithoutMotion() {
+bool CSkillAction::IsSkillWithoutMotion() {
   return false;
 }
 
 // OFFSET: 0x005AF050
 // FUNCTION: fn_03287
-bool KeepSkillAttackSpeed() {
+bool CSkillAction::KeepSkillAttackSpeed() {
   return false;
 }
 
 // OFFSET: 0x005AF060
 // FUNCTION: fn_03288
-bool SuppressSupportSkillArrow() {
+bool CSkillAction::SuppressSupportSkillArrow() {
   return false;
 }
 
 // OFFSET: 0x005AF070
 // FUNCTION: fn_03289
-bool SuppressAttackSkillArrow() {
+bool CSkillAction::SuppressAttackSkillArrow() {
   return false;
 }
 
 // OFFSET: 0x005AF080
 // FUNCTION: fn_03290
-void __stdcall OnSkillCast(int a, int b) {
+void CSkillAction::OnSkillCast(int level, CGameActor* source) {
 }
 
 // OFFSET: 0x005AF090
 // FUNCTION: fn_03291
-void __stdcall OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay) {
+void CSkillAction::OnTargetSkillCast(CGameActor* source, CGameActor* target, int delay) {
 }
 
 // OFFSET: 0x005AF0A0
 // FUNCTION: fn_03292
-void __stdcall OnGroundSkillCast(int a, int b, int c, int d, int e) {
+void CSkillAction::OnGroundSkillCast(int level, CGameActor* source, vector3d position) {
 }
 
 // OFFSET: 0x005AF0B0
 // FUNCTION: fn_03293
-void __stdcall OnSkillEffect(int a, int b, int c) {
+void CSkillAction::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
 }
 
 // OFFSET: 0x005AF0C0
 // FUNCTION: fn_03294
-void __stdcall OnGroundSkillEffect(vector3d a, int b, int c) {
+void CSkillAction::OnGroundSkillEffect(vector3d position, int argument2, int argument3) {
 }
 
 // OFFSET: 0x005AF0D0
 // FUNCTION: fn_03295
-bool UseGroundSkillLastFrame() {
+bool CSkillAction::UseGroundSkillLastFrame() {
   return false;
 }
 
 // OFFSET: 0x005AF0E0
 // FUNCTION: fn_03296
-int GetSkillScopeType() {
+int CSkillAction::GetSkillScopeType() {
   return 0;
 }
 
 // OFFSET: 0x005AF0F0
 // FUNCTION: fn_03297
-void __stdcall OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
+void CSkillAction::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
 }
 
 // OFFSET: 0x005AF100
 // FUNCTION: fn_03298
-void __stdcall OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
+void CSkillAction::OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
 }
 
 // OFFSET: 0x005AF110
 // FUNCTION: fn_03299
-void __stdcall OnEfstBegin(int a, int b, int c, int d, int e, int f) {
+void CEfstAction::OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) {
 }
 
 // OFFSET: 0x005AF120
 // FUNCTION: fn_03300
-void __stdcall OnEfstEnd(int a, int b, int c, int d, int e) {
+void CEfstAction::OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) {
 }
 
 // OFFSET: 0x005AF130
 // FUNCTION: fn_03301
-void __stdcall OnEfstUpdate(int a, int b, int c, int d, int e) {
+void CEfstAction::OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) {
 }
 
 // OFFSET: 0x005AF140
@@ -1712,12 +1712,12 @@ EfstActionMessage CEfstAction::GetEfstEndMessage() {
 
 // OFFSET: 0x005AF180
 // FUNCTION: fn_03304
-void __stdcall OnSkillObjectCreate(int a, int b, int c) {
+void CSkillObjectAction::OnSkillObjectCreate(int argument, CRenderObject* object, CGameActor* source) {
 }
 
 // OFFSET: 0x005AF190
 // FUNCTION: fn_03305
-void __stdcall OnSkillObjectRemove(int a) {
+void CSkillObjectAction::OnSkillObjectRemove(CRenderObject* object) {
 }
 
 // OFFSET: 0x005AF4E0
