@@ -302,7 +302,7 @@ void CEZ2STREffectEx::Open() {
   particle->m_actorId = this->actor;
   particle->Load(info->name);
 
-  CEZ2STRParticle* emitter = static_cast<CEZ2STRParticle*>(particle);
+  CEZ2STRParticle* emitter = particle;
   const vector3d offset = {info->offsetX, info->offsetY, 0.0f};
   emitter->offset = offset;
   if (info->flags & 1) {
