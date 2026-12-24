@@ -150,7 +150,7 @@ void CGraffiSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64
   }
 
   if (id == AM_SET_SKILL) {
-    std::strcpy(this->m_text, reinterpret_cast<const char*>(static_cast<std::intptr_t>(b)));
+    std::strcpy(this->m_text, reinterpret_cast<const char*>(b));
     this->m_cellX = static_cast<int>(c);
     this->m_cellY = static_cast<int>(d);
     this->BuildTexture();
