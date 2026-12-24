@@ -810,7 +810,7 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         g_windowMgr.CloseWindow(WID_COMBOBOXWND);
       }
 
-      this->ClearHistory();
+      this->ClearRouteFiles();
 
       const std::string directory = FormatOwnedString("%s\\Navigationdata\\", g_applicationDirectory);
       EnumerateFileNames(this->m_routeFiles, directory.c_str(), "*.txt");
@@ -936,7 +936,7 @@ std::string UINavigationWnd::MobAmountText(int flag) {
 void UINavigationWnd::RestoreSearch() {
   this->m_searchEdit->SetText(g_navigationManager.searchText.c_str());
   this->m_searchType->Select(g_navigationManager.searchType);
-  this->FillRouteList();
+  this->FillSearchResults();
   this->RefreshRouteList();
   if (g_navigationManager.viewMode == NAVIGATION_VIEW_INACTIVE) {
     g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);
@@ -949,7 +949,7 @@ void UINavigationWnd::RestoreSearch() {
 
 // OFFSET: 0x0093D620
 // FUNCTION: fn_12769
-void UINavigationWnd::FillRouteList() {
+void UINavigationWnd::FillSearchResults() {
   this->m_searchPanel->Invalidate();
   this->m_searchPanel->Clear();
   if (g_navigationManager.StateCount() == 0) {
@@ -993,7 +993,7 @@ void UINavigationWnd::FillRouteList() {
 
 // OFFSET: 0x00917000
 // FUNCTION: fn_12587
-bool UINavigationWnd::ClearHistory() {
+bool UINavigationWnd::ClearRouteFiles() {
   for (std::vector<std::string>::iterator it = this->m_routeFiles.begin(); it != this->m_routeFiles.end(); ++it) {
     it->clear();
   }

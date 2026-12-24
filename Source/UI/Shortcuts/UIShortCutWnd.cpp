@@ -1201,7 +1201,7 @@ bool UINavigationWnd::LoadRoute(int index) {
     this->RecordData(0x38F, g_navigationManager.WriteStates());
   }
 
-  this->FillRouteList();
+  this->FillSearchResults();
   this->SendMsg(this, UM_COMMAND, ID_BUTTON2, 0, 0, 0);
   return true;
 }
