@@ -262,15 +262,13 @@ void UIEditCtrl::UpdateLinks() {
       prefix += head;
       std::string visible = head;
 
-      const int visibleOffset = this->firstVisible;
-      if (prefix.size() - 1 < static_cast<unsigned>(visibleOffset)) {
+      if (prefix.size() - 1 < static_cast<unsigned>(this->firstVisible)) {
         visible = prefix.substr(prefix.size() - 1);
       } else {
-        visible = prefix.substr(visibleOffset);
+        visible = prefix.substr(this->firstVisible);
       }
 
-      const int firstVisible = this->firstVisible;
-      if (firstVisible != 0 && prefix.size() <= static_cast<unsigned>(firstVisible)) {
+      if (this->firstVisible != 0 && prefix.size() <= static_cast<unsigned>(this->firstVisible)) {
         (*entry)->Move(1000, this->textY - 1);
       } else {
         (*entry)->Move(this->TextWidth(visible.c_str(), 0, 0, 12, 0, 0) + 2, this->textY - 1);
