@@ -2101,8 +2101,7 @@ void CUITextViewer::ScrollTo(int position) {
     }
   }
 
-  auto& children = this->childPositions;
-  for (const auto& child : children) {
+  for (const auto& child : this->childPositions) {
     UIWindow& window = *child.first;
     window.Move(this->paddingLeft + child.second.x, child.second.y + y - position);
     window.Show(window.geometry.y + window.geometry.height >= 0 && window.geometry.y < this->geometry.height);
