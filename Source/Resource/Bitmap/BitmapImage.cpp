@@ -82,7 +82,8 @@ bool CBitmapRes::CreateAuxiliary(int mode) {
 // FUNCTION: fn_07867
 std::uint32_t CBitmapRes::Pixel(int x, int y) const {
   if (x < 0 || x >= this->image.width || y < 0 || y >= this->image.height) {
-    return 0x00FF0000;
+    constexpr std::uint32_t outOfBoundsColor = 0x00FF0000u;
+    return outOfBoundsColor;
   }
   return this->image.pixels[x + y * this->image.width];
 }
