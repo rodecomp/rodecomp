@@ -12,19 +12,15 @@ int g_miniPartyCellHeight = 55;
 // OFFSET: 0x00737EC0
 // FUNCTION: fn_07659
 MiniPartyGridPoint CMiniPartyWndAreaMgr::GetCellPosition(int index) const {
-  MiniPartyGridPoint position;
-  position.x = this->area.left + g_miniPartyCellWidth * (index / this->rows);
-  position.y = this->area.top + g_miniPartyCellHeight * (index % this->rows);
-  return position;
+  return {this->area.left + g_miniPartyCellWidth * (index / this->rows),
+          this->area.top + g_miniPartyCellHeight * (index % this->rows)};
 }
 
 // OFFSET: 0x00737EF0
 // FUNCTION: fn_07660
 MiniPartyGridPoint CMiniPartyWndSortArea::GetWindowPosition(int index) const {
-  MiniPartyGridPoint position;
-  position.x = this->area.left + g_miniPartyCellWidth * (index / this->rows);
-  position.y = this->area.top + g_miniPartyCellHeight * (index % this->rows);
-  return position;
+  return {this->area.left + g_miniPartyCellWidth * (index / this->rows),
+          this->area.top + g_miniPartyCellHeight * (index % this->rows)};
 }
 
 // OFFSET: 0x00737F20

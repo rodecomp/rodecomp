@@ -4789,12 +4789,13 @@ void UIFrameWnd::FitLastTextLine(int width, unsigned lineCount, int family, int 
 // OFFSET: 0x0090AD60
 // FUNCTION: fn_12417
 void UIFrameWnd::DrawTextLines(int x, int y, int family, int lineHeight, const FrameTextLines& lines) {
+  constexpr int lineFontHeight = 12;
   int lineY = y - (static_cast<int>(lines.end() - lines.begin()) - 1) * (lineHeight / 2);
   for (const auto& line : lines) {
     int left = x;
     for (const auto& segment : line) {
-      this->DrawShadowedText(left, lineY, segment.text.c_str(), segment.text.size(), segment.color, 0xE0E0E0, family, 12, 0);
-      left += this->TextWidth(segment.text.c_str(), segment.text.size(), 0, 12, 0, 0);
+      this->DrawShadowedText(left, lineY, segment.text.c_str(), segment.text.size(), segment.color, 0xE0E0E0, family, lineFontHeight, 0);
+      left += this->TextWidth(segment.text.c_str(), segment.text.size(), 0, lineFontHeight, 0, 0);
     }
     lineY += lineHeight;
   }
