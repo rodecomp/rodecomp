@@ -412,7 +412,7 @@ void SnapObject::MoveBranch(int dx, int dy, int side) {
 // FUNCTION: fn_51555
 __forceinline bool CSnapMgr::AtTop(SnapObject* object) {
   int up = 0;
-  object->AccumulateHeight(up, 1);
+  object->AccumulateHeight(up, snapTop);
   return object->window->geometry.y + object->window->geometry.height - up == 0;
 }
 
