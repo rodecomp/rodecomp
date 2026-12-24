@@ -261,7 +261,7 @@ void CAccountLinkedUserDataMgr::Save() {
 
   Json::Value root;
   Json::Value data;
-  if (static_cast<std::int64_t>(g_whisperBlockMgr->m_changes) > 0) {
+  if (g_whisperBlockMgr->m_changes > 0) {
     ExportWhisperBlockList(data);
   }
 

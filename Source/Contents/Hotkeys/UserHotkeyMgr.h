@@ -37,7 +37,7 @@ protected:
 #endif
   /* 0004 */ bool m_enabled;
   /* 0005 */ bool m_loaded;
-  /* 0008 */ std::uint32_t m_changes;
+  /* 0008 */ int m_changes;
   /* 000C */ bool m_version2;
   /* 0010 */ std::list<Hotkey> m_original;
 };

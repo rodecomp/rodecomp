@@ -36,7 +36,7 @@ protected:
 
   /* 0008 */ bool m_enabled;
   /* 0009 */ bool m_tracking;
-  /* 0010 */ std::uint64_t m_changes;
+  /* 0010 */ std::int64_t m_changes;
   /* 0018 */ std::set<std::string> m_names;
 };
 

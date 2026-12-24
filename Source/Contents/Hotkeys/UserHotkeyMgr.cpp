@@ -304,7 +304,7 @@ bool CUserHotkeyMgr::HasUserAssignments() const {
 // OFFSET: 0x005F80E0
 // FUNCTION: fn_04059
 bool CUserHotkeyMgr::HasChanges() const {
-  if (static_cast<std::int32_t>(this->m_changes) > 0) {
+  if (this->m_changes > 0) {
     return true;
   }
   if (!this->m_version2 && this->HasUserAssignments() == true) {
