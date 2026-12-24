@@ -125,19 +125,9 @@ __forceinline void PakHashOf<PakDecryptFunctionMap>::clear() noexcept {
   std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
 }
 
-struct PakDecryptFunctionMapHolder {
-  /* 0000 */ PakDecryptFunctionMap* m_map;
-
-  void Clear();
-};
-
 // OFFSET: 0x0064ADA0
 // FUNCTION: fn_52736
-void PakDecryptFunctionMapHolder::Clear() {
-  if (this->m_map) {
-    this->m_map->clear();
-  }
-}
+template PakHashOf<PakDecryptFunctionMap>::_Clear_guard::~_Clear_guard();
 
 // OFFSET: 0x00AEB6F0
 // FUNCTION: fn_52437
