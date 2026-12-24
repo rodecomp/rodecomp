@@ -427,8 +427,8 @@ void CUIControl::OnWheel(int value) {
 // OFFSET: 0x009EF5F0
 // FUNCTION: fn_14637
 bool CUIControl::IsPointInside(int x, int y) {
-  RECT rect = {this->geometry.x, this->geometry.y, this->geometry.x + this->geometry.width, this->geometry.y + this->geometry.height};
-  POINT point = {x, y};
+  const RECT rect = {this->geometry.x, this->geometry.y, this->geometry.x + this->geometry.width, this->geometry.y + this->geometry.height};
+  const POINT point = {x, y};
   return PtInRect(&rect, point) != FALSE;
 }
 
