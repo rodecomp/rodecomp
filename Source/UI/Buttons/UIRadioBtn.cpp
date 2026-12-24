@@ -98,7 +98,7 @@ void UIRadioBtn::SetText(const char* value) {
 UIRadioBtn::UIRadioBtn() : UIWindow(0) {
   this->geometry.state = 0;
   this->enabled = 1;
-  this->geometry.id = 215;
+  this->geometry.id = ID_RADIOBTN;
   this->highlighted = 0;
   this->value = 0;
   this->fontHeight = 12;
