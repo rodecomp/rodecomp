@@ -12,9 +12,6 @@ int g_snapOppositeSide[4] = {2, 3, 0, 1};
 // STATIC: 0x013346A8
 // GLOBAL: gl_21918
 bool g_snapEnabled = true;
-// STATIC: 0x013346A4
-// GLOBAL: gl_21917
-int g_snapDirection = 1;
 // OFFSET: 0x0046FAD0
 // FUNCTION: fn_48397
 // GLOBAL: gl_24655
@@ -437,7 +434,7 @@ void SnapObject::MoveEdge(int dx, int dy, int side) {
     SnapObject* root = g_snapMgr.root;
     if (!root || root != this || bottom) {
       if (side == 3 && (g_snapMgr.RootContainsAbove(this) || bottom)) {
-        side = g_snapDirection;
+        side = g_snapOppositeSide[side];
         dy = -dy;
       }
 

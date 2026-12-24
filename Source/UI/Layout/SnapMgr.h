@@ -42,7 +42,6 @@ private:
 
 extern int g_snapOppositeSide[4];
 extern bool g_snapEnabled;
-extern int g_snapDirection;
 extern CSnapMgr g_snapMgr;
 
 #if defined(_WIN32) && !defined(_WIN64)
