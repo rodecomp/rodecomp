@@ -15,23 +15,6 @@ SnapObject::SnapObject() : window(nullptr), visited(0) {
 // FUNCTION: fn_47509
 SnapObject::~SnapObject() = default;
 
-// OFFSET: 0x007E2960
-// FUNCTION: fn_09704
-void SnapObject::Remove(SnapObject* object) {
-  if (!object) {
-    return;
-  }
-
-  for (int side = 0; side < snapEdgeCount; ++side) {
-    for (auto node = this->edges[side].begin(); node != this->edges[side].end(); ++node) {
-      if (*node == object) {
-        this->edges[side].erase(node);
-        break;
-      }
-    }
-  }
-}
-
 // OFFSET: 0x007E2C20
 // FUNCTION: fn_09710
 bool SnapObject::Contains(SnapObject* target) {
