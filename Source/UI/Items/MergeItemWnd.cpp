@@ -157,10 +157,10 @@ void CMergeItemWnd::CreateControls() {
 
 // OFFSET: 0x007DF7E0
 // FUNCTION: fn_52187
-void CMergeItemWnd::BuildPacket(const std::vector<std::uint16_t>& ids, std::vector<char>& packet) {
+void CMergeItemWnd::BuildPacket(std::vector<std::uint16_t>& ids, std::vector<char>& packet) {
   MergeItemPacketHeader header{0x096E, 0};
   packet.insert(packet.end(), reinterpret_cast<char*>(&header), reinterpret_cast<char*>(&header + 1));
-  packet.insert(packet.end(), reinterpret_cast<char*>(const_cast<std::uint16_t*>(ids.data())), reinterpret_cast<char*>(const_cast<std::uint16_t*>(ids.data() + ids.size())));
+  packet.insert(packet.end(), reinterpret_cast<char*>(ids.data()), reinterpret_cast<char*>(ids.data() + ids.size()));
 }
 
 // OFFSET: 0x007DF830

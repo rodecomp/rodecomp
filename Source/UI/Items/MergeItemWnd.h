@@ -26,7 +26,7 @@ public:
   __declspec(noinline) void CreateControls();
   void Create();
   void HideItems();
-  void BuildPacket(const std::vector<std::uint16_t>& ids, std::vector<char>& packet);
+  void BuildPacket(std::vector<std::uint16_t>& ids, std::vector<char>& packet);
   void SelectSameItems(int id);
   void SetItems(const std::int16_t* ids, int count);
   void ShowItemTooltip(int x, int y, int id);
