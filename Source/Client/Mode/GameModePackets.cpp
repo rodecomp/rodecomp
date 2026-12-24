@@ -471,20 +471,6 @@ namespace {
     /* 0006 */ short value;
   };
 
-  struct ActorSkillMessage {
-    /* 0000 */ int skillId;
-    /* 0004 */ int damage;
-    /* 0008 */ int actionType;
-    /* 000C */ int targetId;
-    /* 0010 */ int tick;
-    /* 0014 */ int skillLevel;
-    /* 0018 */ int hitCount;
-    /* 001C */ int cellX;
-    /* 0020 */ int cellY;
-    /* 0024 */ int attackMotion;
-    /* 0028 */ int damageMotion;
-  };
-
   struct DispelPacket {
     /* 0000 */ std::int16_t id;
     /* 0002 */ std::uint32_t aid;
@@ -3963,18 +3949,18 @@ namespace {
 // FUNCTION: fn_22149
 void CGameMode::ReceiveNotifySkill(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_SKILL*>(packet);
-  ActorSkillMessage message;
+  ActorSkillInfo message;
   message.skillId = p->skillId;
-  message.actionType = p->action;
+  message.type = p->action;
   message.damage = p->damage;
-  message.targetId = p->targetId;
-  message.tick = p->startTime;
-  message.skillLevel = p->level;
+  message.targetAid = p->targetId;
+  message.startTime = p->startTime;
+  message.level = p->level;
   message.hitCount = p->count;
   message.cellX = -1;
   message.cellY = -1;
-  message.attackMotion = p->attackMt;
-  message.damageMotion = p->attackedMt;
+  message.attackSpeed = p->attackMt;
+  message.motionSpeed = p->attackedMt;
 
   CGameActor* gameActor = nullptr;
   CGameActor* source = nullptr;
@@ -4500,18 +4486,18 @@ namespace {
 // FUNCTION: fn_22150
 void CGameMode::ReceiveActorSkillAction(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_SKILL_OLD*>(packet);
-  ActorSkillMessage message;
+  ActorSkillInfo message;
   message.skillId = p->skillId;
-  message.actionType = p->action;
+  message.type = p->action;
   message.damage = p->damage;
-  message.tick = p->startTime;
-  message.targetId = p->targetId;
-  message.skillLevel = p->level;
+  message.startTime = p->startTime;
+  message.targetAid = p->targetId;
+  message.level = p->level;
   message.hitCount = p->count;
   message.cellX = -1;
   message.cellY = -1;
-  message.attackMotion = p->attackMt;
-  message.damageMotion = p->attackedMt;
+  message.attackSpeed = p->attackMt;
+  message.motionSpeed = p->attackedMt;
 
   CGameActor* actor = nullptr;
   CGameActor* gameActor = nullptr;
@@ -4576,18 +4562,18 @@ namespace {
 // FUNCTION: fn_22151
 void CGameMode::ReceiveActorSkillMessage(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NOTIFY_SKILL_POSITION*>(packet);
-  ActorSkillMessage message;
+  ActorSkillInfo message;
   message.skillId = p->skillId;
-  message.actionType = p->action;
+  message.type = p->action;
   message.damage = p->damage;
-  message.tick = p->startTime;
-  message.targetId = p->targetId;
-  message.skillLevel = p->level;
+  message.startTime = p->startTime;
+  message.targetAid = p->targetId;
+  message.level = p->level;
   message.hitCount = p->count;
   message.cellX = p->xPos;
   message.cellY = p->yPos;
-  message.attackMotion = p->attackMt;
-  message.damageMotion = p->attackedMt;
+  message.attackSpeed = p->attackMt;
+  message.motionSpeed = p->attackedMt;
 
   CGameActor* actor = nullptr;
   int job = -1;
@@ -13740,20 +13726,6 @@ void CGameMode::SpawnStandingPc2(
   actor->storedActorEntry = 1;
 }
 
-struct MirrorSkillSpawnData {
-  /* 0000 */ std::uint32_t aid;
-  /* 0004 */ std::uint32_t owner;
-  /* 0008 */ int type;
-  /* 000C */ int x;
-  /* 0010 */ int y;
-  /* 0014 */ unsigned char visible;
-  /* 0018 */ int range;
-  /* 001C */ int level;
-  /* 0020 */ std::uint32_t characterId;
-};
-
-static_assert(sizeof(MirrorSkillSpawnData) == 0x24);
-
 // OFFSET: 0x00D60D70
 // FUNCTION: fn_21975
 void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y) {
@@ -13802,7 +13774,7 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
     this->scene->RemoveSkill(actorId);
   }
 
-  MirrorSkillSpawnData data;
+  SkillUnitMessage data;
   data.owner = owner;
   data.x = x;
   data.aid = actorId;

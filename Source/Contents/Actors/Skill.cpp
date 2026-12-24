@@ -39,37 +39,6 @@
 #include <windows.h>
 #include <timeapi.h>
 
-struct SkillHitMessage {
-  /* 0000 */ int skillId;
-  /* 0004 */ int damage;
-  /* 0008 */ int action;
-  /* 000C */ std::uint32_t targetAid;
-  /* 0010 */ int startTime;
-  /* 0014 */ int monsterValue;
-  /* 0018 */ int hitCount;
-  /* 001C */ int cellX;
-  /* 0020 */ int cellY;
-  /* 0024 */ int attackMotionTime;
-  /* 0028 */ int motionSpeed;
-};
-
-struct SkillUnitMessage {
-  /* 0000 */ std::uint32_t aid;
-  /* 0004 */ std::uint32_t owner;
-  /* 0008 */ int type;
-  /* 000C */ int x;
-  /* 0010 */ int y;
-  /* 0014 */ unsigned char visible;
-  /* 0018 */ int range;
-  /* 001C */ int level;
-  /* 0020 */ std::uint32_t characterId;
-};
-
-#if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(SkillHitMessage) == 0x2C);
-static_assert(sizeof(SkillUnitMessage) == 0x24);
-#endif
-
 // OFFSET: 0x00E4A8F0
 // FUNCTION: fn_49285
 // OFFSET: 0x00E4ABF0
@@ -351,9 +320,9 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
 
   switch (message) {
   case AM_SKILL: {
-    const SkillHitMessage* hit = reinterpret_cast<const SkillHitMessage*>(static_cast<std::intptr_t>(b));
+    const ActorSkillInfo* hit = reinterpret_cast<const ActorSkillInfo*>(static_cast<std::intptr_t>(b));
     const int skillId = hit->skillId;
-    const int monsterValue = hit->monsterValue;
+    const int level = hit->level;
     const int cellX = hit->cellX;
     const int cellY = hit->cellY;
     const int motionSpeed = hit->motionSpeed;
@@ -457,7 +426,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       damageMessage.cellY = cellY;
       damageMessage.hitEffect = effectId;
       damageMessage.effectId = -1;
-      damageMessage.monsterValue = monsterValue;
+      damageMessage.monsterValue = level;
       damageMessage.motionSpeed = static_cast<float>(motionSpeed) / 288.0f;
       damageMessage.blueDamage = 0;
       damageMessage.skillId = skillId;
