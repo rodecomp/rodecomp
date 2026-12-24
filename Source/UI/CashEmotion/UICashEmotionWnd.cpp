@@ -1230,25 +1230,22 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       break;
 
     case ID_RADIOBTN: {
-      std::map<char, UIWindow*>::iterator current;
-      const char tab = this->m_tab;
-      if (tab != CASH_EMOTION_TAB_NONE) {
-        current = this->m_tabs.find(tab);
+      if (this->m_tab != CASH_EMOTION_TAB_NONE) {
+        auto current = this->m_tabs.find(this->m_tab);
         if (current == this->m_tabs.end() || sender == current->second) {
           break;
         }
       }
 
       char selected = 0;
-      for (auto it = this->m_tabs.begin(), end = this->m_tabs.end(); it != end; ++it) {
-        const auto tab = *it;
+      std::for_each(this->m_tabs.begin(), this->m_tabs.end(), [&](const auto tab) {
         if (sender == tab.second) {
           tab.second->SendMsg(nullptr, UM_SETSTATE, 1, 0, 0, 0);
           selected = tab.first;
         } else {
           tab.second->SendMsg(nullptr, UM_SETSTATE, 0, 0, 0, 0);
         }
-      }
+      });
       this->SetTab(selected);
       break;
     }
@@ -1338,7 +1335,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 // OFFSET: 0x007C8800
 // FUNCTION: fn_09418
 void UICashEmotionListWnd::SetTab(char tab) {
-  if (tab == this->m_tab || tab == CASH_EMOTION_TAB_NONE) {
+  if (tab == this->m_tab || CASH_EMOTION_TAB_NONE == tab) {
     return;
   }
 
