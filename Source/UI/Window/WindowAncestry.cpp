@@ -1,6 +1,7 @@
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Client/Replay/ReplayRecordOption.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -50,7 +51,7 @@ void UIWindowMgr::RecordWindowPacket(int argument) {
     packet.header = ReplayUiRecordHeader(REPLAY_UI_OPEN_WINDOW);
     packet.length = 10;
     packet.value = static_cast<std::uint32_t>(argument);
-    Replay::Instance().Record(packet.length, &packet, 42, 0);
+    Replay::Instance().Record(packet.length, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
   }
 }
 

@@ -1,4 +1,5 @@
 #include "Client/Replay/Replay.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Client/Session/Session.h"
 #include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/PacketId.h"
@@ -67,10 +68,10 @@ __forceinline bool Replay::Record(std::uint16_t bytes, const void* packet, int e
   recordHeader->frame = 0;
   recordHeader->tick = 0;
 
-  if (event == 43) {
+  if (event == REPLAY_PACKET_TIME_DELAYED) {
     recordHeader->frame = this->frame - this->baseFrame;
     recordHeader->tick = timeGetTime() + (delay - this->started);
-  } else if (event == 42) {
+  } else if (event == REPLAY_PACKET_TIME_CURRENT) {
     recordHeader->frame = this->frame - this->baseFrame;
     recordHeader->tick = timeGetTime() - this->started;
   }
@@ -137,13 +138,13 @@ bool Replay::RecordPacket(const std::vector<char>& packet, int event, std::uint3
 // OFFSET: 0x00B86500
 // FUNCTION: fn_19330
 void Replay::RecordCachedPackets() {
-  Replay::Instance().RecordPacket(this->cachedPackets[2459].bytes, 41, 0);
-  Replay::Instance().RecordPacket(this->cachedPackets[470].bytes, 41, 0);
-  Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_SKILLINFO_LIST), 41, 0);
-  Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_HOSKILLINFO_LIST), 41, 0);
-  Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_MER_SKILLINFO_LIST), 41, 0);
+  Replay::Instance().RecordPacket(this->cachedPackets[2459].bytes, REPLAY_PACKET_TIME_ZERO, 0);
+  Replay::Instance().RecordPacket(this->cachedPackets[470].bytes, REPLAY_PACKET_TIME_ZERO, 0);
+  Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_SKILLINFO_LIST), REPLAY_PACKET_TIME_ZERO, 0);
+  Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_HOSKILLINFO_LIST), REPLAY_PACKET_TIME_ZERO, 0);
+  Replay::Instance().RecordPacket(g_session.BuildSkillListReplayPacket(ID_ZC_MER_SKILLINFO_LIST), REPLAY_PACKET_TIME_ZERO, 0);
   if (g_session.cartType != 0) {
-    Replay::Instance().RecordPacket(g_session.BuildStatusReplayPacket(), 41, 0);
+    Replay::Instance().RecordPacket(g_session.BuildStatusReplayPacket(), REPLAY_PACKET_TIME_ZERO, 0);
   }
 }
 
