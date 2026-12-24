@@ -107,7 +107,7 @@ void RouletteMgr::Draw() {
   command->texture = g_texMgr.Default();
   command->vertices = this->m_currentQuad.vertices;
   command->vertexCount = 6;
-  g_renderer->Submit(command, 0x201);
+  g_renderer->Submit(command, RSF_ALPHA | RSF_NO_DEPTH);
 
   this->Update();
 }
