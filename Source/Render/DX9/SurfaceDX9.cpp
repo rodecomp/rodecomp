@@ -69,7 +69,11 @@ int BitsPerPixel(D3DFORMAT format) {
 // OFFSET: 0x00570D70
 // FUNCTION: fn_02441
 __declspec(noinline) std::uint16_t PackColorA1R5G5B5(std::uint32_t color) {
-  return ((color >> 16) & 0x8000) | ((color & 255) >> 3) | ((color >> 6) & 0x3E0) | ((color >> 9) & 0x7C00);
+  constexpr std::uint32_t alphaBit = 0x8000;
+  constexpr std::uint32_t sourceBlueMask = 0xFF;
+  constexpr std::uint32_t greenMask = 0x03E0;
+  constexpr std::uint32_t redMask = 0x7C00;
+  return ((color >> 16) & alphaBit) | ((color & sourceBlueMask) >> 3) | ((color >> 6) & greenMask) | ((color >> 9) & redMask);
 }
 
 // OFFSET: 0x00570720
