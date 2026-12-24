@@ -15,6 +15,7 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Achievement/UIAchWnd.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -22,6 +23,7 @@
 #include "Utility/Text/FormatString.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
 #include <cstring>
 #include <new>
@@ -102,7 +104,7 @@ void UIAchListWnd::Create(int width, int height, int rows) {
   this->rowCount = rows;
 
   this->scrollBar = new UIAchScrollBar();
-  this->scrollBar->Configure(width - this->scrollBarWidth, 0, 1, height);
+  this->scrollBar->Configure(width - this->scrollBarWidth, 0, SCROLLBAR_VERTICAL, height);
   this->AddChild(this->scrollBar);
 
   this->buttons = new UIButton*[this->rowCount];
@@ -136,7 +138,7 @@ void UIAchTab::Create(int tabWidth, int groupHeight, int subHeight, unsigned cha
   tabs[0]->ClearGroups();
 
   this->scrollBar = new UIAchScrollBar();
-  this->scrollBar->Configure(this->scrollBarX, 0, 1, this->visibleSubs * this->subHeight);
+  this->scrollBar->Configure(this->scrollBarX, 0, SCROLLBAR_VERTICAL, this->visibleSubs * this->subHeight);
   this->AddChild(this->scrollBar);
 }
 
@@ -355,10 +357,10 @@ void UIAchUpperWnd::OnCreate(int, int) {
 void UIAchViewWnd::OnCreate(int, int) {
   const std::string name = "유저인터페이스\\achievement_re\\btn_receive";
   this->receiveButton = new UIBitmapButton();
-  this->receiveButton->SetBitmap((name + "_out.bmp").c_str(), 0, 0);
-  this->receiveButton->SetBitmap((name + "_over.bmp").c_str(), 1, 0);
-  this->receiveButton->SetBitmap((name + "_press.bmp").c_str(), 2, 0);
-  this->receiveButton->SetBitmap((name + "_disable.bmp").c_str(), 3, 0);
+  this->receiveButton->SetBitmap((name + "_out.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->receiveButton->SetBitmap((name + "_over.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->receiveButton->SetBitmap((name + "_press.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+  this->receiveButton->SetBitmap((name + "_disable.bmp").c_str(), BUTTON_STATE_DISABLED, 0);
   this->receiveButton->SetSize(this->receiveButton->BitmapWidth(), this->receiveButton->BitmapHeight());
   this->receiveButton->Move(90, 372);
   this->receiveButton->SetId(ID_RECEIVE_ACHIEVEMENT_REWARD);
