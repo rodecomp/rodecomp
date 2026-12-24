@@ -654,7 +654,7 @@ void UICashShopWnd_Banner::OnLBtnUp(int, int) {
 // OFFSET: 0x007D1160
 // FUNCTION: fn_09548
 void UICashShopWnd_CartItem::OnMouseHover(int x, int y) {
-  if (static_cast<unsigned int>(x - 48) <= 112 && static_cast<unsigned int>(y - 12) <= 11) {
+  if (x >= 48 && x <= 160 && y >= 12 && y <= 23) {
     int screenX = 0;
     int screenY = -10;
     this->ToScreen(screenX, screenY);
@@ -718,7 +718,7 @@ void UICashShopWnd_Banner::OnProcess() {
 // OFFSET: 0x007D1540
 // FUNCTION: fn_09553
 void UICashShopWnd_CartItem::OnRBtnUp(int x, int) {
-  if (static_cast<unsigned int>(x - 4) <= 37) {
+  if (x >= 4 && x <= 41) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window != nullptr) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->m_item), 0, 0, 0);
@@ -729,7 +729,7 @@ void UICashShopWnd_CartItem::OnRBtnUp(int x, int) {
 // OFFSET: 0x007D1590
 // FUNCTION: fn_09554
 void UICashShopWnd_Item::OnRBtnUp(int x, int y) {
-  if (static_cast<unsigned int>(x - 5) <= 75 && static_cast<unsigned int>(y - 23) <= 100) {
+  if (x >= 5 && x <= 80 && y >= 23 && y <= 123) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window != nullptr) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->m_item), 0, 0, 0);
