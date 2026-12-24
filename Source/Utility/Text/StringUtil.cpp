@@ -105,6 +105,11 @@ unsigned int CountCharacters(WORD codePage, const char* text, const char* end) {
   return count;
 }
 
+namespace {
+constexpr int utf8ContinuationMask = 0xC0;
+constexpr int utf8ContinuationPrefix = 0x80;
+}
+
 // OFFSET: 0x0058A520
 // FUNCTION: fn_51533
 unsigned int CountUtf8Characters(const char* text, const char* end) {
@@ -114,7 +119,7 @@ unsigned int CountUtf8Characters(const char* text, const char* end) {
 
   unsigned int count = 0;
   while (*text != '\0' && (end == nullptr || text < end)) {
-    if ((*text & 0xC0) != 0x80) {
+    if ((*text & utf8ContinuationMask) != utf8ContinuationPrefix) {
       ++count;
     }
     ++text;
@@ -152,7 +157,7 @@ const char* NextUtf8Character(const char* text) {
       break;
     }
     ++text;
-  } while ((*text & 0xC0) == 0x80);
+  } while ((*text & utf8ContinuationMask) == utf8ContinuationPrefix);
   return text;
 }
 
@@ -168,7 +173,7 @@ const char* PreviousUtf8Character(const char* begin, const char* text) {
       break;
     }
     --text;
-  } while ((*text & 0xC0) == 0x80);
+  } while ((*text & utf8ContinuationMask) == utf8ContinuationPrefix);
   return text;
 }
 

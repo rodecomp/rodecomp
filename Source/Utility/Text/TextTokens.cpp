@@ -16,21 +16,26 @@ unsigned char g_colorHexDigit[256] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 // GLOBAL: gl_24543
 unsigned char g_inlineCharset;
 
+namespace {
+constexpr std::size_t pipeColorTokenLength = 1 + 2;
+constexpr int hexColorDigitCount = 6;
+}
+
 // OFFSET: 0x0054FF10
 // FUNCTION: fn_01963
 bool IsPipeColorToken(const char* text) {
-  return g_inlineCharset == 0 && std::strlen(text) >= 3 && *text == '|' && g_colorHexDigit[static_cast<unsigned char>(text[1])] != 0 &&
+  return g_inlineCharset == 0 && std::strlen(text) >= pipeColorTokenLength && *text == '|' && g_colorHexDigit[static_cast<unsigned char>(text[1])] != 0 &&
          g_colorHexDigit[static_cast<unsigned char>(text[2])] != 0;
 }
 
 // OFFSET: 0x0054FF60
 // FUNCTION: fn_01964
 bool IsHexColorToken(const char* text, const char* end) {
-  if (*text != '^' || end - text <= 6) {
+  if (*text != '^' || end - text <= hexColorDigitCount) {
     return false;
   }
 
-  for (int index = 1; index <= 6; ++index) {
+  for (int index = 1; index <= hexColorDigitCount; ++index) {
     if (g_colorHexDigit[static_cast<signed char>(text[index])] == 0) {
       return false;
     }
