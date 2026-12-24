@@ -108,7 +108,7 @@ public:
   /* 004C */ std::string m_text;
   /* 0064 */ std::vector<LineTextSegment> m_segments;
   /* 0070 */ std::vector<LineWindows> m_lines;
-  /* 007C */ int m_height;
+  /* 007C */ unsigned m_height;
 
   CCreateLineInfo(
     UIWindow* parent, const char* text, int width, int lineSpacing, LineTextStyle style, bool outlineEnabled,

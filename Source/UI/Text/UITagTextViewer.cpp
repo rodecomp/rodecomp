@@ -318,7 +318,7 @@ void UITagTextViewer::AddText(const std::string& text) {
       const int bottom = this->geometry.height - this->m_topMargin;
       offset = bottom - this->m_cursorY;
     } else if (this->m_verticalAlign == 4) {
-      offset = static_cast<int>(static_cast<unsigned int>(static_cast<float>(this->geometry.height - this->m_cursorY) * g_depthAverageHalf));
+      offset = static_cast<unsigned int>(static_cast<float>(this->geometry.height - this->m_cursorY) * g_depthAverageHalf);
     }
   }
 
@@ -361,13 +361,13 @@ void UITagTextViewer::Layout() {
   );
   const std::vector<LineWindows> lines = info.m_lines;
 
-  const int& textHeight = info.m_height;
+  const unsigned int& textHeight = info.m_height;
   int offset = std::max(this->m_topMargin, 0);
-  if (static_cast<unsigned int>(this->geometry.height) > static_cast<unsigned int>(textHeight + this->m_topMargin)) {
+  if (static_cast<unsigned int>(this->geometry.height) > textHeight + this->m_topMargin) {
     if (this->m_verticalAlign == 5) {
       offset = this->geometry.height - textHeight - this->m_topMargin;
     } else if (this->m_verticalAlign == 4) {
-      offset = static_cast<unsigned int>(static_cast<float>(static_cast<unsigned int>(this->geometry.height - textHeight)) * g_depthAverageHalf);
+      offset = static_cast<unsigned int>(static_cast<float>(this->geometry.height - textHeight) * g_depthAverageHalf);
     }
   }
   for (auto lineIt = lines.begin(); lineIt != lines.end(); ++lineIt) {
