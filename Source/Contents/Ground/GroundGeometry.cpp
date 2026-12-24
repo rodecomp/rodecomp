@@ -290,7 +290,7 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
       VertexColor color;
       GroundNeighbor neighbors[DIRECTION_COUNT];
 
-      if (column >= 1 && row >= 1) {
+      if (1 <= column && 1 <= row) {
         const int neighbor = (row - 1) * this->width + column - 1;
         neighbors[NORTHWEST].cell = &cells[neighbor];
         neighbors[NORTHWEST].normals = &normals[neighbor];
