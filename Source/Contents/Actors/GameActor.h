@@ -264,7 +264,7 @@ public:
   void SetSpGauge(unsigned char value, int extra);
   void RaiseTransformPriority(int value);
   void SetGroupMemberVisible(int value);
-  void SetHealthState(int value);
+  void SetPkModeOrPetPerformance(int value);
   void SetSexBit(int value);
   void ApplySavedShapeShift();
   __forceinline void RefreshBodyPaletteName();

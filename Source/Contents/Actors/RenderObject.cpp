@@ -505,7 +505,7 @@ void CRenderObject::SetAnimationSpeed(float speed) {
 
 // OFFSET: 0x00CC2810
 // FUNCTION: fn_21142
-void CGameActor::SetHealthState(int value) {
+void CGameActor::SetPkModeOrPetPerformance(int value) {
   this->pkModeOrPetPerformance = value;
 }
 

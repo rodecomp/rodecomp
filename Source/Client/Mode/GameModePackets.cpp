@@ -10919,7 +10919,7 @@ void CGameMode::ReceivePetChangeState(const unsigned char* data) {
     break;
   case CHANGESTATEPET_PERFORMANCE:
     if (actor) {
-      actor->SetHealthState(packet->value);
+      actor->SetPkModeOrPetPerformance(packet->value);
       actor->SetState(ST_STAND, 1);
     }
     break;
