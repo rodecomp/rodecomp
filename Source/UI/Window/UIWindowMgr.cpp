@@ -16,7 +16,9 @@
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Configuration/ServiceOptions.h"
@@ -2973,7 +2975,7 @@ void UIWindowMgr::RecordCloseWindow(int id) {
         static_assert(sizeof(WindowClosePacket) == 10);
         WindowClosePacket packet{ReplayUiRecordHeader(REPLAY_UI_CLOSE_WINDOW), 10, id};
 
-        Replay::Instance().Record(packet.bytes, &packet, 42, 0);
+        Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
         break;
       }
     }
@@ -4509,7 +4511,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     }
   }
 
-  if (static_cast<int>(g_session.m_options.Get(5)) > 0) {
+  if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ACTORINIT_PENDING)) > 0) {
     return false;
   }
 
@@ -4813,12 +4815,12 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     break;
   case HK_SHORTCUTWND_ROTATE + 100: {
     if (UIWindow* window = this->shortCutWnd) {
-      const int option = g_session.GetOption(10);
+      const int option = g_session.GetOption(SESSION_OPTION_SHORTCUT_BANK);
       window->SendMsg(nullptr, UM_ROTATE_SHORTCUT_ROWS, 1, option, 0, 0);
     }
     ShortcutRotatePacket packet;
     packet.id = ID_CZ_SHORTCUTKEYBAR_ROTATE_V2;
-    packet.option = static_cast<std::uint16_t>(g_session.GetOption(10));
+    packet.option = static_cast<std::uint16_t>(g_session.GetOption(SESSION_OPTION_SHORTCUT_BANK));
     if (0 == packet.option) {
       packet.state = static_cast<unsigned char>(g_session.mainShortcutRow);
     } else if (1 == packet.option) {

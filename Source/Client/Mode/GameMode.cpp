@@ -24,9 +24,11 @@
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Session/MemorialDungeonState.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Actors/Npc.h"
 #include "Contents/Actors/Pc.h"
@@ -1641,7 +1643,7 @@ void CGameMode::RecordChatRoomSettings() {
 
   std::memcpy(record.buffer, this->chatRoom.title.data(), header.firstLength);
   std::memcpy(record.buffer + header.firstLength, this->chatRoom.password.data(), header.secondLength);
-  Replay::Instance().Record(header.length, &record, 0x2A, 0);
+  Replay::Instance().Record(header.length, &record, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // INLINED
@@ -5999,7 +6001,7 @@ void CGameMode::RecordWhisper(const void* info, const unsigned char* data) {
   packet.length = 0xFE;
   std::memcpy(&packet.info, info, sizeof(packet.info));
   std::memcpy(packet.data, data, sizeof(packet.data));
-  Replay::Instance().Record(packet.length, &packet, 0x2A, 0);
+  Replay::Instance().Record(packet.length, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // OFFSET: 0x00CDFAF0
@@ -6045,7 +6047,7 @@ bool CGameMode::RecordReplayMessage(int message, int value, int first, int secon
   record.first = first;
   record.second = second;
 
-  Replay::Instance().Record(record.length, &record, 0x2A, 0);
+  Replay::Instance().Record(record.length, &record, REPLAY_PACKET_TIME_CURRENT, 0);
   return true;
 }
 
@@ -8847,8 +8849,8 @@ void CGameMode::Initialize(const char* name) {
     }
   }
 
-  if (g_session.GetOption(6) > 0) {
-    g_session.SetOption(6, 0);
+  if (g_session.GetOption(SESSION_OPTION_MERCHANT_SHOP_NOTICE) > 0) {
+    g_session.SetOption(SESSION_OPTION_MERCHANT_SHOP_NOTICE, 0);
     char message[256];
     std::memset(message, 0, sizeof(message));
     StringFormat(message, sizeof(message), static_cast<std::size_t>(-1), LookupMessage(MSI_SYSTEM_MSG_MERCHANTSHOP), g_serviceOptions.Get(TT_SHOW_MERCHANT_SHOP_ON_OFF) ? "ON" : "OFF");
@@ -8859,13 +8861,13 @@ void CGameMode::Initialize(const char* name) {
     g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
   }
   g_equipmentPropertiesMgr->RefreshShop();
-  if (g_session.GetOption(0xB) == 1) {
+  if (g_session.GetOption(SESSION_OPTION_WHISPER_BLOCK_SYNC) == 1) {
     const std::set<std::string>& names = g_whisperBlockMgr->Names();
     std::for_each(names.begin(), names.end(), [this](std::string name) { this->ExecuteTalkType(TT_REQ_WHISPER_PC_EX, &name); });
-    g_session.SetOption(0xB, 0);
+    g_session.SetOption(SESSION_OPTION_WHISPER_BLOCK_SYNC, 0);
   }
 
-  g_session.SetOption(0x14, 0);
+  g_session.SetOption(SESSION_OPTION_ZONE_SERVER_CHANGE, 0);
   this->isInitializing = 0;
 }
 
@@ -9062,7 +9064,7 @@ void CGameMode::SendActorInit() {
     packet.packetType = ID_CZ_NOTIFY_ACTORINIT;
     GetRagConnection().Send(2, &packet);
     GetRagConnection().ResetDeferred();
-    g_session.SetOption(5, 1);
+    g_session.SetOption(SESSION_OPTION_ACTORINIT_PENDING, 1);
   }
 }
 

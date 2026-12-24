@@ -3,6 +3,7 @@
 #include "Script/LuaScript.h"
 #include "Archive/PakRegistry.h"
 #include "Client/Session/Session.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Configuration/GameSettingsMgr.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/EntryQueue/EntryQueueMgr.h"
@@ -1394,7 +1395,7 @@ lua_State* LuaScript::CreateThread(int* reference) {
 // FUNCTION: fn_17157
 int UIWindowMgr::GetHotkeyBehavior() {
   int behavior = -1;
-  const std::int64_t mode = g_session.m_options.Get(10);
+  const std::int64_t mode = g_session.m_options.Get(SESSION_OPTION_SHORTCUT_BANK);
   g_session.m_hotkeyScript->Call("GetBehaviorOfHotKey2", "ddd>d", static_cast<int>(mode), this->keyCode, this->modifierKey, &behavior);
   if (behavior != -1) {
     return behavior;

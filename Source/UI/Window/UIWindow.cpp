@@ -18,6 +18,7 @@
 #include "Client/Input/Language.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Navigation/NavigationManager.h"
@@ -279,7 +280,7 @@ void UIWindow::RecordResponse(int response, std::intptr_t b, std::intptr_t c, st
   packet.arguments[0] = static_cast<std::uint32_t>(b);
   packet.arguments[1] = static_cast<std::uint32_t>(c);
   packet.arguments[2] = static_cast<std::uint32_t>(d);
-  Replay::Instance().Record(packet.bytes, &packet, 42, 0);
+  Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // OFFSET: 0x00A82F80
@@ -320,7 +321,7 @@ void UIWindow::RecordDrop(int x, int y, const ModeDragState& drag, int target) {
     packet.options[index] = drag.options[index];
   }
 
-  Replay::Instance().Record(packet.bytes, &packet, 42, 0);
+  Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // OFFSET: 0x00A83180
@@ -339,7 +340,7 @@ int UIWindow::RecordData(std::uint16_t type, std::vector<char> data) {
   char* buffer = record.data();
   std::memcpy(buffer, header, 4);
   *reinterpret_cast<std::uint16_t*>(buffer + 4) = static_cast<std::uint16_t>(bytes);
-  Replay::Instance().RecordPacket(record, 41, 0);
+  Replay::Instance().RecordPacket(record, REPLAY_PACKET_TIME_ZERO, 0);
   return static_cast<int>(record.size());
 }
 
@@ -360,7 +361,7 @@ void UIWindow::RecordValues(int value, int argument1, int argument2, int argumen
   packet.arguments[1] = argument2;
   packet.arguments[2] = argument3;
   packet.arguments[3] = argument4;
-  Replay::Instance().Record(packet.bytes, &packet, 42, 0);
+  Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // OFFSET: 0x00A83390
@@ -378,7 +379,7 @@ void UIWindow::RecordMessageText(int message, int argument, const char* text) {
   packet.message = message;
   packet.argument = argument;
   std::memcpy(packet.text, text, std::min(static_cast<int>(std::strlen(text)), 100));
-  Replay::Instance().Record(packet.bytes, &packet, 42, 0);
+  Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // OFFSET: 0x00A83440
@@ -395,7 +396,7 @@ void UIWindow::RecordText(int event, const char* text) {
   packet.windowId = this->geometry.id;
   packet.event = event;
   std::memcpy(packet.text, text, std::min(static_cast<int>(std::strlen(text)), 100));
-  Replay::Instance().Record(packet.bytes, &packet, 42, 0);
+  Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
 // OFFSET: 0x005C4650
@@ -2545,7 +2546,7 @@ int UIWindow::RecordEditTexts() {
     record.windowId = this->geometry.id;
   };
   store();
-  Replay::Instance().Record(bytes, &record, 41, 0);
+  Replay::Instance().Record(bytes, &record, REPLAY_PACKET_TIME_ZERO, 0);
   return offset;
 }
 
