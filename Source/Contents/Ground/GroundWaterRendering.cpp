@@ -79,9 +79,9 @@ static __forceinline RenderPrimitive* BuildWaterPrimitive(
 }
 
 // INLINED
-static __forceinline void SetWaterTextureCoordinates(RenderPrimitive& primitive, int column, int row, float unit) {
-  const float x = static_cast<float>(static_cast<unsigned>(column) & 3u);
-  const float y = static_cast<float>(static_cast<unsigned>(row) & 3u);
+static __forceinline void SetWaterTextureCoordinates(RenderPrimitive& primitive, unsigned column, unsigned row, float unit) {
+  const float x = static_cast<float>(column & 3);
+  const float y = static_cast<float>(row & 3);
   primitive.vertices[0].u = x * 0.25f;
   primitive.vertices[0].v = y * 0.25f;
   primitive.vertices[1].u = (x + 1.0f) * 0.25f;
