@@ -1338,7 +1338,7 @@ inline int Random(int range) {
 // FUNCTION: fn_21065
 bool CSession::IsMonsterClass(int job) {
   if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
-      static_cast<unsigned int>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+      (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END)) {
     return true;
   }
   return false;
