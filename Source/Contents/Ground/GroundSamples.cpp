@@ -81,20 +81,22 @@ static __forceinline unsigned char ReadLightmapSample(const GroundCell& cell, un
 // OFFSET: 0x00AC11D0
 // FUNCTION: fn_17579
 void GroundGeometry::LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const {
+  constexpr int sampleToCellShift = 1;
+  constexpr int samplesPerCellAxis = 1 << sampleToCellShift;
   const GroundCell* cell;
   bool lit = false;
-  if (column >= 0 && (column >> 1) < this->width && row >= 0 && (row >> 1) < this->height && !this->cells.empty()) {
-    cell = &this->cells[(column >> 1) + (row >> 1) * this->width];
+  if (column >= 0 && (column >> sampleToCellShift) < this->width && row >= 0 && (row >> sampleToCellShift) < this->height && !this->cells.empty()) {
+    cell = &this->cells[(column >> sampleToCellShift) + (row >> sampleToCellShift) * this->width];
     lit = cell->top && cell->top->lightmap;
   }
 
   unsigned char value;
   if (lit) {
-    if (column % 2 == 0 && row % 2 == 0) {
+    if (column % samplesPerCellAxis == 0 && row % samplesPerCellAxis == 0) {
       value = ReadLightmapSample(*cell, 0, alpha, red, green);
-    } else if (column % 2 == 0 && row % 2 == 1) {
+    } else if (column % samplesPerCellAxis == 0 && row % samplesPerCellAxis == 1) {
       value = ReadLightmapSample(*cell, 2, alpha, red, green);
-    } else if (column % 2 == 1 && row % 2 == 0) {
+    } else if (column % samplesPerCellAxis == 1 && row % samplesPerCellAxis == 0) {
       value = ReadLightmapSample(*cell, 1, alpha, red, green);
     } else {
       value = ReadLightmapSample(*cell, 3, alpha, red, green);

@@ -2432,11 +2432,8 @@ void UITreeView::OnCreate(int width, int height) {
 // OFFSET: 0x008873F0
 // FUNCTION: fn_11336
 void TableBox::Paint() {
-  RECT rectangle;
-  rectangle.left = 1;
-  rectangle.top = 1;
-  rectangle.right = this->geometry.width - 1;
-  rectangle.bottom = this->geometry.height - 1;
+  constexpr int borderInset = 1;
+  const RECT rectangle = {borderInset, borderInset, this->geometry.width - borderInset, this->geometry.height - borderInset};
   this->FillSurface(this->borderColor, &rectangle);
 }
 

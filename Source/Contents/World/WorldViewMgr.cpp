@@ -119,12 +119,15 @@ bool CWorldViewMgr::ScaleToScreen() {
 // OFFSET: 0x006172A0
 // FUNCTION: fn_46725
 void CWorldViewMgr::UpdateScreenScale() {
+  constexpr int firstScaleTierWidth = 640;
+  constexpr int secondScaleTierWidth = 800;
+  constexpr int thirdScaleTierWidth = 1024;
   const int width = g_renderer->viewport.width;
-  if (width > 640) {
-    if (width <= 800) {
+  if (width > firstScaleTierWidth) {
+    if (width <= secondScaleTierWidth) {
       this->screenScale = 1;
     } else {
-      this->screenScale = (width > 1024) + 2;
+      this->screenScale = (width > thirdScaleTierWidth) + 2;
     }
   }
 }
