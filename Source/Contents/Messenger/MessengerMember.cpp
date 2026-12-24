@@ -584,11 +584,11 @@ int UIFriendOptionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       break;
     case ID_CHECK:
       if (this->option0Box == sender) {
-        g_session.m_autoOpenWhisperWindow = static_cast<int>(b);
+        g_session.m_autoOpenWhisperWindow = b;
       } else if (this->option2Box == sender) {
-        g_session.m_autoOpenFriendWhisperWindow = static_cast<int>(b);
+        g_session.m_autoOpenFriendWhisperWindow = b;
       } else if (this->option1Box == sender) {
-        g_session.m_whisperOpenSound = static_cast<int>(b);
+        g_session.m_whisperOpenSound = b;
       }
       break;
     }
@@ -1046,7 +1046,7 @@ void UIMessengerGroupWnd::Paint() {
       this->DrawTextAt(x + 28, this->iconPositions[this->sizeMode].y + top + 3, level,
         static_cast<int>(strlen(level)), 0, 12, levelColor, 1, 0
       );
-      this->DrawTextAt(this->TextWidth(level, static_cast<unsigned>(strlen(level)), 0, 12, 1, 0) + x + 33,
+      this->DrawTextAt(this->TextWidth(level, strlen(level), 0, 12, 1, 0) + x + 33,
         this->iconPositions[this->sizeMode].y + top + 3, clipped.c_str(), static_cast<int>(clipped.size()), 0, 12, color,
         1, 0
       );
@@ -2011,8 +2011,8 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
   }
   case UM_RESIZE:
     if (a == 7) {
-      int width = static_cast<int>(b);
-      int height = static_cast<int>(c);
+      int width = b;
+      int height = c;
       if (this->sizeMode == 0) {
         width = 273;
         if (height < 326) {
