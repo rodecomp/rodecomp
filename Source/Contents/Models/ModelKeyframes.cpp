@@ -107,14 +107,14 @@ void ModelPositionKeysV2::Add(int frame, float x, float y, float z) {
 // OFFSET: 0x0053FFE0
 // FUNCTION: fn_01716
 void LegacyRotationTrack::Add(int frame, float x, float y, float z, float angle) {
-  angle *= 0.5f;
-  const float sine = ClientSin(angle);
+  const float halfAngle = angle * 0.5f;
+  const float sine = ClientSin(halfAngle);
   ModelRotationKey key;
   key.frame = frame;
   key.x = sine * x;
   key.y = sine * y;
   key.z = sine * z;
-  key.w = ClientCos(angle);
+  key.w = ClientCos(halfAngle);
   this->push_back(std::move(key));
 }
 
@@ -135,8 +135,8 @@ void ModelQuaternionKeys::Add(int frame, float x, float y, float z, float angle)
 // OFFSET: 0x00540120
 // FUNCTION: fn_01717
 void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, float x, float y, float z, float angle) {
-  angle *= 0.5f;
-  const float sine = ClientSin(angle);
+  const float halfAngle = angle * 0.5f;
+  const float sine = ClientSin(halfAngle);
   ModelScaleKey key;
   key.frame = frame;
   key.scaleX = scaleX;
@@ -145,7 +145,7 @@ void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, 
   key.x = sine * x;
   key.y = sine * y;
   key.z = sine * z;
-  key.w = ClientCos(angle);
+  key.w = ClientCos(halfAngle);
   this->push_back(key);
 }
 
