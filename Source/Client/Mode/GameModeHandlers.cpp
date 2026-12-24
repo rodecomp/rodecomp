@@ -3722,7 +3722,7 @@ void CGameMode::ReceiveSayDialog2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_SAY_DIALOG2*>(data);
   this->isOnQuest = 1;
   this->lastNaid = packet->npcId;
-  unsigned int length = packet->length - 9;
+  unsigned int length = packet->length - offsetof(PACKET_ZC_SAY_DIALOG2, text);
   char text[0x803];
   if (g_serviceType == ServiceGermany) {
     sprintf(text, "|%02x", LanguageCharset(31));
@@ -3750,7 +3750,7 @@ void CGameMode::ReceiveSayDialog(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_SAY_DIALOG*>(data);
   this->isOnQuest = 1;
   this->lastNaid = packet->npcId;
-  unsigned int length = packet->length - 8;
+  unsigned int length = packet->length - offsetof(PACKET_ZC_SAY_DIALOG, text);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_SAYDIALOGWND);
   char text[0x803];
   if (g_serviceType == ServiceGermany) {
