@@ -82,9 +82,11 @@ void UIVideoWnd::Paint() {
   }
 
   const BinkHandle* handle = this->m_movie->Handle();
+  const int movieWidth = handle->width;
+  const int movieHeight = handle->height;
   const int width = this->geometry.width;
   const int height = this->geometry.height;
-  const float scaled = (std::min)(static_cast<float>(height), static_cast<float>(static_cast<int>(handle->height)) / static_cast<float>(static_cast<int>(handle->width)) * static_cast<float>(width));
+  const float scaled = (std::min)(static_cast<float>(height), static_cast<float>(movieHeight) / static_cast<float>(movieWidth) * static_cast<float>(width));
   const int videoHeight = static_cast<int>(scaled);
   this->DrawStretched(0, static_cast<int>((height - videoHeight) * 0.5), this->m_texture, 0xFFFFFFFF, width, videoHeight);
 }
