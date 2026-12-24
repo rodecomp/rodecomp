@@ -303,9 +303,9 @@ void CUIEditCtrlEx::Synchronize() {
     }
 
     const EditLine& current = this->lines[this->line];
-    const auto fullLength = [&current] { return static_cast<int>(current.text.size()) + (current.hasCarriageReturn ? 2 : 0); };
     if (current.hasCarriageReturn != 0 || this->wrapPending == 0) {
-      if (remaining == fullLength() &&static_cast<std::size_t>(this->line) < this->lines.size() - 1) {
+      if (remaining == static_cast<int>(current.text.size()) + (current.hasCarriageReturn ? 2 : 0) &&
+          static_cast<std::size_t>(this->line) < this->lines.size() - 1) {
         this->column = 0;
         this->line++;
       }
@@ -409,8 +409,6 @@ static int SelectionLength(const CLanguageBase& language) {
 // OFFSET: 0x009E4BF0
 // FUNCTION: fn_14444
 void CUIEditCtrlEx::HandleKeyDown(int key, std::intptr_t lparam) {
-  UIWindow* const chatWindow = ChatWindow() ? ChatWindow()->m_suggestions : nullptr;
-
   switch (key) {
   case VK_LEFT:
     if (g_serverLanguage->cursor >= 2 && g_serverLanguage->cursor - 1 < this->text.size()) {
