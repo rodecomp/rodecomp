@@ -1,4 +1,5 @@
 #include "UI/Text/UIBroadcastBalloon.h"
+#include "UI/Text/ColoredText.h"
 #include "Render/Primitives/AlphaRectangle.h"
 #include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
@@ -108,8 +109,8 @@ void UIBroadcastBalloon::Paint() {
         this->DrawRoundedOutline(x, y, message.width, message.height, 0xFF5C5C5C);
         y += 4;
         for (const BroadcastBalloonLine& line : message.lines) {
-          this->DrawShadowedText(x + 6, y, line.text.c_str(), 0, line.color, line.outlineColor, 0, message.fontHeight, 0);
-          int lineHeight = this->TextHeight(line.text.c_str(), 0, 0, message.fontHeight, 0, 0);
+          this->DrawShadowedText(x + 6, y, line.text.c_str(), 0, line.color, line.outlineColor, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0);
+          int lineHeight = this->TextHeight(line.text.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0, 0);
           y += 4 + lineHeight;
         }
         y += 10;
