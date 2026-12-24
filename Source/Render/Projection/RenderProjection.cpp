@@ -16,7 +16,8 @@ void CRenderer::Project(const float* position, const float* matrix, RenderVertex
   const float inverseDepth = numerator / (((matrix[5] * position[1] + matrix[2] * position[0]) + matrix[8] * position[2]) + matrix[11]);
   output.rhw = inverseDepth;
 
-  const float depth = ((numerator / inverseDepth - g_projectionDepthOffset) * 1.0067114f) * inverseDepth;
+  constexpr float depthScale = 1.0067114f;
+  const float depth = ((numerator / inverseDepth - g_projectionDepthOffset) * depthScale) * inverseDepth;
   const float x = ((((matrix[3] * position[1] + position[0] * matrix[0]) + matrix[6] * position[2]) + matrix[9]) * inverseDepth) * this->viewport.scaleX;
   output.x = x + static_cast<float>(this->viewport.centerX);
 
@@ -32,7 +33,8 @@ void CRenderer::Project(const float* position, const float* matrix, LightmappedV
   const float inverseDepth = numerator / (((matrix[5] * position[1] + matrix[2] * position[0]) + matrix[8] * position[2]) + matrix[11]);
   output.rhw = inverseDepth;
 
-  const float depth = ((numerator / inverseDepth - g_projectionDepthOffset) * 1.0067114f) * inverseDepth;
+  constexpr float depthScale = 1.0067114f;
+  const float depth = ((numerator / inverseDepth - g_projectionDepthOffset) * depthScale) * inverseDepth;
   const float x = ((((matrix[3] * position[1] + position[0] * matrix[0]) + matrix[6] * position[2]) + matrix[9]) * inverseDepth) * this->viewport.scaleX;
   output.x = x + static_cast<float>(this->viewport.centerX);
 
