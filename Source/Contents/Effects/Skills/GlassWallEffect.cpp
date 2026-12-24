@@ -70,9 +70,9 @@ __forceinline void CGlassWall::OpenScreenEffect() {
   this->effect->SetSourceActor(this->sourceActor);
   {
     CEffect* effect = this->effect;
-    effect->position[0] = this->position[0];
-    effect->position[1] = this->position[1];
-    effect->position[2] = this->position[2];
+    for (int i = 0; i < 3; ++i) {
+      effect->position[i] = this->position[i];
+    }
   }
   this->effect->SetId(this->id);
   this->effect->Open();

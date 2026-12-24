@@ -1231,9 +1231,9 @@ bool CSkill::OnProcess() {
       CRagEffect* effect = this->LaunchEffect(EF_DEMONICFIRE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       if (effect) {
-        effect->colorChannels[0] = 40;
-        effect->colorChannels[1] = 40;
-        effect->colorChannels[2] = 40;
+        for (int i = 0; i < 3; ++i) {
+          effect->colorChannels[i] = 40;
+        }
       }
     }
     break;
