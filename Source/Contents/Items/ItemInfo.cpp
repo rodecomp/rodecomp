@@ -488,12 +488,6 @@ bool ITEM_INFO::IsAboveItemId600() const {
   return std::atoi(this->itemId.c_str()) > 500 && std::atoi(this->itemId.c_str()) > 600;
 }
 
-// OFFSET: 0x005FCCF0
-// FUNCTION: fn_04106
-int ITEM_INFO::GetItemId() const {
-  return std::atoi(this->itemId.c_str());
-}
-
 // OFFSET: 0x006D9070
 // FUNCTION: fn_06611
 void ITEM_INFO::SetOption(ItemOptionRecord option, const int& index) {

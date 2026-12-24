@@ -1,3 +1,4 @@
+#include "Contents/Items/ItemInfoInline.h"
 #include "UI/Window/WindowId.h"
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"

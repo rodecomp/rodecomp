@@ -420,6 +420,7 @@ public:
   void ReceiveHomunculusInfo2(const unsigned char* data);
   void ReceiveHomunculusInfo3(const unsigned char* data);
   void ReceiveHomunculusInfo4(const unsigned char* data);
+  void ReceiveEmblem(std::uint16_t state, std::uint32_t guild, std::uint32_t revision, const unsigned char* bytes, int size);
   void ReceiveMinimapMarker(const unsigned char* data);
   void ReceiveBookOpen(const unsigned char* packet);
   void ReceiveActorNameCard(const unsigned char* packet);
@@ -1244,11 +1245,11 @@ public:
   void ReceiveActorStateEntryNamedOld(const unsigned char* data);
   void ReceiveActorStateEntryOld(const unsigned char* data);
   void SpawnStandingPc(
-    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield, short accessory, short accessory2,
+    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, std::int64_t weaponLook, short accessory, short accessory2,
     short accessory3, short headPalette, short bodyPalette, short robe, std::string name
   );
   void SpawnStandingPc2(
-    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, int weapon, int shield, short accessory, short accessory2,
+    std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, std::int64_t weaponLook, short accessory, short accessory2,
     short accessory3, short headPalette, short bodyPalette, short robe, std::string name, short bodyCostume
   );
   void SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y);

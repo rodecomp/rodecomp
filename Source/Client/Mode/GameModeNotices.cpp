@@ -1531,32 +1531,6 @@ void CGameMode::ReceiveCardCompositionResult(const unsigned char* data) {
   }
 }
 
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_ITEMIDENTIFY {
-  /* 0000 */ std::uint16_t packetType;
-  /* 0002 */ std::uint16_t index;
-  /* 0004 */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D498A0
-// FUNCTION: fn_51034
-void CGameMode::ReceiveItemIdentifyAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_ITEMIDENTIFY*>(data);
-  switch (packet->result) {
-  case ITEMIDENTIFY_SUCCESS: {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_IDENTIFY_SUCCEESS)), 0xFFFF00, 0, 0, 0);
-    ITEM_INFO item = g_session.LookupClientItemByIdentity(static_cast<std::int16_t>(packet->index));
-    item.identified = 1;
-    g_session.UpdateInventoryItem(item, 1);
-    break;
-  }
-  case ITEMIDENTIFY_FAIL:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_IDENTIFY_FAIL)), 0xFF, 0, 0, 0);
-    return;
-  }
-}
-
 // OFFSET: 0x00D499B0
 // FUNCTION: fn_21859
 void CGameMode::ReceiveRefineResult(const unsigned char* data) {
@@ -1676,52 +1650,6 @@ void CGameMode::ReceiveItemEffectResult(const unsigned char* data) {
     }
     break;
   }
-  }
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_REQ_JOIN_GUILD {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char answer;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D4AFA0
-// FUNCTION: fn_51129
-void CGameMode::ReceiveGuildJoinAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_JOIN_GUILD*>(data);
-  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  switch (packet->answer) {
-  case REQJOINGUILD_ALREADY_OTHERGUILDM:
-    {
-      const char* text = LookupMessage(MSI_CHARACTER_IS_ALREADY_IN_GUILD);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    }
-    break;
-  case REQJOINGUILD_REJECT:
-    {
-      const char* text = LookupMessage(MSI_CHARACTER_REJECT_JOIN_GUILD);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    }
-    break;
-  case REQJOINGUILD_ACCEPT:
-    {
-      const char* text = LookupMessage(MSI_CHARACTER_ACCEPT_JOIN_GUILD);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, CHAT_MESSAGE_GUILD, 0, 0);
-    }
-    break;
-  case REQJOINGUILD_OVERSIZE:
-    {
-      const char* text = LookupMessage(MSI_TOO_MANY_PEOPLE_IN_GUILD);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    }
-    break;
-  case REQJOINGUILD_NOTEXIST_USER:
-    {
-      const char* text = LookupMessage(MSI_JOINGUILD_NOTEXIST_USER);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    }
-    break;
   }
 }
 
@@ -1926,94 +1854,6 @@ void CGameMode::ReceiveMacroBlackListCode(unsigned char state, const char* code)
 void __stdcall nullsub_467(int) {
 }
 
-#pragma pack(push, 1)
-struct PACKET_ZC_CASH_EMOTION_ACQUIRE {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t packId;
-  /* 0004 */ unsigned char hasExpireTime;
-  /* 0005 */ std::uint32_t expireTime;
-};
-
-struct PACKET_ZC_CASH_EMOTION {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::uint16_t packId;
-  /* 0008 */ std::uint16_t emotionId;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1BC30
-// FUNCTION: fn_51025
-void CGameMode::ReceiveCashEmotionAcquire(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_ACQUIRE*>(data);
-  if (packet->hasExpireTime == 0) {
-    g_cashEmotionMgr->AcquirePack(packet->packId, 0);
-  } else {
-    g_cashEmotionMgr->AcquirePack(packet->packId, packet->expireTime);
-  }
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_BUY_SUCCESS")), 0xFFFF, 0, 0, 0);
-  this->RefreshEmotionPurchaseSchedule();
-}
-
-// OFFSET: 0x00D1BC90
-// FUNCTION: fn_51026
-void CGameMode::ReceiveCashEmotion(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION*>(data);
-  CRenderObject *actor;
-  if (g_session.m_aid == packet->aid) {
-    actor = this->scene->player;
-  } else {
-    actor = this->scene->GetGameActorByAID(packet->aid);
-    if (!actor) {
-      this->isEmotionRequested = 0;
-      return;
-    }
-  }
-  const int first = packet->packId;
-  const int second = packet->emotionId;
-  actor->SendMsg(nullptr, AM_CASH_EMOTION, first, second, 0, 0, 0, 0);
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_CASH_EMOTION_PURCHASE_RESULT {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t packId;
-  /* 0004 */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1BD00
-// FUNCTION: fn_51120
-void CGameMode::ReceiveCashEmotionPurchaseResult(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_CASH_EMOTION_PURCHASE_RESULT*>(data);
-  switch (packet->result) {
-  case CASH_EMOTION_PURCHASE_INSUFFICIENT_NYANGVINE:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 0xFF, 0, 0, 0);
-    break;
-  case CASH_EMOTION_PURCHASE_SALE_EXPIRED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_DATE")), 0xFF, 0, 0, 0);
-    this->RefreshEmotionSaleSchedule();
-    break;
-  case CASH_EMOTION_PURCHASE_ALREADY_PURCHASED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_ALREADY_BUY")), 0xFF, 0, 0, 0);
-    break;
-  case CASH_EMOTION_PURCHASE_OTHER_SALE_PURCHASED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_ANOTHER_SALE_BUY")), 0xFF, 0, 0, 0);
-    break;
-  case CASH_EMOTION_PURCHASE_BASIC_SKILL_LEVEL_TOO_LOW:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 0xFF, 0,
-                           0, 0);
-    break;
-  case CASH_EMOTION_PURCHASE_SALE_NOT_STARTED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_NOT_YET_SALE_START_TIME")), 0xFF, 0, 0, 0);
-    this->RefreshEmotionSaleSchedule();
-    break;
-  default:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_FAIL_UNKNOWN")), 0xFF, 0, 0, 0);
-    break;
-  }
-}
-
 // OFFSET: 0x00D1BE00
 // FUNCTION: fn_21622
 void __stdcall nullsub_468(int) {
@@ -2052,40 +1892,6 @@ void CGameMode::ReceiveStorageClose(const AchievementStatePacket* packet) {
   g_session.m_buyingStoreMode = 0;
   g_session.m_buyingStoreDbNumber = 0;
   g_session.m_buyingStoreNoPermission = 0;
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_CREATE_CHATROOM {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1C100
-// FUNCTION: fn_51027
-void CGameMode::ReceiveChatRoomCreateAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_CREATE_CHATROOM*>(data);
-  this->isWaitingEnterRoom = 0;
-  switch (packet->result) {
-  case ENTERROOM_FULL: {
-    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ROOM_IS_MADE)), 0xFFFF00, 0, 0, 0);
-    UIWindow *window = g_windowMgr.EnsureWindow(WID_CHATROOMWND);
-    this->chatRoom.memberCount = 1;
-    window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->chatRoom.title), 0, 0, 0);
-    window->SendMsg(nullptr, UM_CLEARMEMBER, 0, 0, 0, 0);
-    window->SendMsg(nullptr, UM_ADDMEMBER, reinterpret_cast<std::intptr_t>(g_session.DecodePlayerName()), CHAT_ROOM_ROLE_OWNER, 0, 0);
-    break;
-  }
-  case ENTERROOM_WRONG_PASSWORD:
-    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_TOO_MANY_ROOM)), 0xFF, 0, 0, 0);
-    return;
-  case ENTERROOM_KICKED:
-    g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SAME_ROOM_TITLE)), 0xFF, 0, 0, 0);
-    return;
-  }
 }
 
 // OFFSET: 0x00D6C460
@@ -2338,37 +2144,6 @@ void CGameMode::ReceiveBuyingStoreResult(const BuyingStoreResultPacket* packet) 
   }
 }
 
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_REMEMBER_WARPPOINT {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1D570
-// FUNCTION: fn_51121
-void CGameMode::ReceiveWarpPointRememberAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REMEMBER_WARPPOINT*>(data);
-  switch (packet->result) {
-  case WARPPOINT_SUCCESS:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_WARPPOINTSTORED)), 0xFFFF00, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_WARPPOINTSTORED)), 0xFFFF00, 0, 0, 0);
-    break;
-  case WARPPOINT_LOW_LEVEL:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTENOUGHSKILLLEVEL)), 0xFF, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOTENOUGHSKILLLEVEL)), 0xFF, 0, 0, 0);
-    break;
-  case WARPPOINT_NOT_LEARNED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL)), 0xFF, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL)), 0xFF, 0, 0, 0);
-    break;
-  case WARPPOINT_NOT_LEARNED_LV2:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL2)), 0xFF, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOWARPSKILL2)), 0xFF, 0, 0, 0);
-    break;
-  }
-}
-
 // OFFSET: 0x00D18BA0
 // FUNCTION: fn_21600
 void CGameMode::SetActorGroupMemberVisible(std::uint32_t aid, int value) {
@@ -2376,16 +2151,6 @@ void CGameMode::SetActorGroupMemberVisible(std::uint32_t aid, int value) {
   if (actor) {
     actor->SetGroupMemberVisible(value);
   }
-}
-
-// OFFSET: 0x00D197D0
-// FUNCTION: fn_21608
-void CGameMode::IgnoreRemovedPacket13(const unsigned char*) {
-}
-
-// OFFSET: 0x00D197E0
-// FUNCTION: fn_21609
-void CGameMode::IgnoreRemovedPacket14(const unsigned char*) {
 }
 
 // OFFSET: 0x00D198E0
@@ -2396,24 +2161,6 @@ void CGameMode::IgnoreRemovedPacket15(const unsigned char*) {
 // OFFSET: 0x00D19EE0
 // FUNCTION: fn_21614
 void CGameMode::IgnoreRemovedPacket16(const unsigned char*) {
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_PROGRESSBAR_UNIT {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::uint32_t color;
-  /* 000A */ int time;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D19EF0
-// FUNCTION: fn_50856
-void CGameMode::ReceiveActorProgress(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_PROGRESSBAR_UNIT*>(data);
-  if (CRenderObject *actor = this->scene->GetGameActorByAID(packet->aid)) {
-    actor->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(packet->time * 1000), 0, 0, 0, 0, 0);
-  }
 }
 
 // OFFSET: 0x00D6C080
@@ -3807,86 +3554,6 @@ void CGameMode::ReceiveStorageNormalList2(const unsigned char* data) {
 }
 
 #pragma pack(push, 1)
-struct NormalItemRecord {
-  /* 0000 */ std::int16_t index;
-  /* 0002 */ int itemId;
-  /* 0006 */ unsigned char type;
-  /* 0007 */ unsigned char identified;
-  /* 0008 */ std::int16_t amount;
-  /* 000A */ std::uint16_t wearState;
-};
-
-struct PacketLengthHeader {
-  /* 0000 */ std::uint16_t packetType;
-  /* 0002 */ std::int16_t length;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D475A0
-// FUNCTION: fn_51030
-void CGameMode::ReceiveStorageNormalListOld(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(NormalItemRecord);
-  const NormalItemRecord *records = reinterpret_cast<const NormalItemRecord*>(packet + 1);
-  for (int i = 0; i < count; ++i) {
-    ITEM_INFO item;
-    item.itemType = records[i].type;
-    item.location = 0;
-    item.itemIndex = records[i].index;
-    item.wearLocation = records[i].wearState;
-    item.quantity = records[i].amount;
-    std::memset(item.cards, 0, sizeof(item.cards));
-    item.SetItemId(records[i].itemId);
-    item.identified = records[i].identified;
-    item.damaged = 0;
-    item.refiningLevel = 0;
-    g_session.AddCartItem(item, 0);
-  }
-  g_session.RefreshItem1738Window();
-}
-
-#pragma pack(push, 1)
-struct EquipItemRecord {
-  /* 0000 */ std::int16_t index;
-  /* 0002 */ int itemId;
-  /* 0006 */ unsigned char type;
-  /* 0007 */ unsigned char identified;
-  /* 0008 */ std::uint16_t location;
-  /* 000A */ std::uint16_t wearState;
-  /* 000C */ unsigned char damaged;
-  /* 000D */ unsigned char refine;
-  /* 000E */ int cards[4];
-};
-
-struct StorageEquipItemRecord {
-  /* 0000 */ std::int16_t index;
-  /* 0002 */ int itemId;
-  /* 0006 */ unsigned char type;
-  /* 0007 */ std::uint16_t location;
-  /* 0009 */ std::uint16_t wearState;
-  /* 000B */ unsigned char refine;
-  /* 000C */ int cards[4];
-  /* 001C */ std::uint32_t expireTime;
-  /* 0020 */ std::uint16_t bindOnEquip;
-  /* 0022 */ std::uint16_t look;
-  /* 0024 */ unsigned char identified : 1;
-  /* 0024 */ unsigned char damaged : 1;
-  /* 0024 */ unsigned char placeEtcTab : 1;
-};
-
-struct StorageNormalItemRecord {
-  /* 0000 */ std::int16_t index;
-  /* 0002 */ int itemId;
-  /* 0006 */ unsigned char type;
-  /* 0007 */ std::int16_t amount;
-  /* 0009 */ std::uint16_t wearState;
-  /* 000B */ int cards[4];
-  /* 001B */ std::uint32_t expireTime;
-  /* 001F */ unsigned char identified : 1;
-  /* 001F */ unsigned char placeEtcTab : 1;
-};
-
 struct CardItemRecord {
   /* 0000 */ std::int16_t index;
   /* 0002 */ int itemId;
@@ -3897,155 +3564,7 @@ struct CardItemRecord {
   /* 000C */ int cards[4];
 };
 
-struct CardItemExpiryRecord {
-  /* 0000 */ CardItemRecord base;
-  /* 001C */ std::uint32_t expireTime;
-};
 #pragma pack(pop)
-
-// OFFSET: 0x00D46180
-// FUNCTION: fn_51122
-void CGameMode::ReceiveStorageEquipListOld(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(EquipItemRecord);
-  const EquipItemRecord *records = reinterpret_cast<const EquipItemRecord*>(packet + 1);
-  for (int i = 0; i < count; ++i) {
-    ITEM_INFO item;
-    item.itemType = records[i].type;
-    item.location = records[i].location;
-    item.itemIndex = records[i].index;
-    item.wearLocation = records[i].wearState;
-    item.quantity = 1;
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = records[i].cards[card];
-    }
-    item.SetItemId(records[i].itemId);
-    item.identified = records[i].identified;
-    item.damaged = records[i].damaged;
-    item.refiningLevel = records[i].refine;
-    g_session.AddCartItem(item, 0);
-  }
-  g_session.RefreshItem1738Window();
-}
-
-// OFFSET: 0x00D462E0
-// FUNCTION: fn_51123
-void CGameMode::ReceiveStorageItemListEquip(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageEquipItemRecord);
-  for (int i = 0; i < count; ++i) {
-    const StorageEquipItemRecord *record = reinterpret_cast<const StorageEquipItemRecord*>(packet + 1) + i;
-    ITEM_INFO item;
-    item.itemType = record->type;
-    item.location = record->location;
-    item.itemIndex = record->index;
-    item.wearLocation = record->wearState;
-    item.quantity = 1;
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = record->cards[card];
-    }
-    item.SetItemId(record->itemId);
-    item.identified = record->identified;
-    item.damaged = record->damaged;
-    item.refiningLevel = record->refine;
-    item.expireTime = record->expireTime;
-    item.bindOnEquip = record->bindOnEquip;
-    item.sprite = record->look;
-    item.placeEtcTab = record->placeEtcTab;
-    g_session.AddCartItem(item, 0);
-  }
-  g_session.RefreshItem1738Window();
-}
-
-// OFFSET: 0x00D46D90
-// FUNCTION: fn_51124
-void CGameMode::ReceiveStorageItemListNormal(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageNormalItemRecord);
-  for (int i = 0; i < count; ++i) {
-    const StorageNormalItemRecord *record = reinterpret_cast<const StorageNormalItemRecord*>(packet + 1) + i;
-    ITEM_INFO item;
-    item.itemType = record->type;
-    item.location = 0;
-    item.itemIndex = record->index;
-    item.wearLocation = record->wearState;
-    item.quantity = record->amount;
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = record->cards[card];
-    }
-    item.SetItemId(record->itemId);
-    item.identified = record->identified;
-    item.damaged = 0;
-    item.refiningLevel = 0;
-    item.expireTime = record->expireTime;
-    item.placeEtcTab = record->placeEtcTab;
-    g_session.AddCartItem(item, 0);
-  }
-  g_session.RefreshItem1738Window();
-}
-
-// OFFSET: 0x00D472E0
-// FUNCTION: fn_51125
-void CGameMode::ReceiveStorageNormalListOld2(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemRecord);
-  const CardItemRecord *records = reinterpret_cast<const CardItemRecord*>(packet + 1);
-  for (int i = 0; i < count; ++i) {
-    ITEM_INFO item;
-    item.itemType = records[i].type;
-    item.location = 0;
-    item.itemIndex = records[i].index;
-    item.wearLocation = records[i].wearState;
-    item.quantity = records[i].amount;
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = records[i].cards[card];
-    }
-    item.SetItemId(records[i].itemId);
-    item.identified = records[i].identified;
-    item.damaged = 0;
-    item.refiningLevel = 0;
-    g_session.AddCartItem(item, 0);
-  }
-  g_session.RefreshItem1738Window();
-}
-
-// OFFSET: 0x00D47440
-// FUNCTION: fn_51126
-void CGameMode::ReceiveStorageNormalListOld3(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.EnsureWindow(WID_ITEMSTOREWND);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemExpiryRecord);
-  const CardItemExpiryRecord *entries = reinterpret_cast<const CardItemExpiryRecord*>(packet + 1);
-  for (int i = 0; i < count; ++i) {
-    ITEM_INFO item;
-    item.itemType = entries[i].base.type;
-    item.location = 0;
-    item.itemIndex = entries[i].base.index;
-    item.wearLocation = entries[i].base.wearState;
-    item.quantity = entries[i].base.amount;
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = entries[i].base.cards[card];
-    }
-    item.SetItemId(entries[i].base.itemId);
-    item.identified = entries[i].base.identified;
-    item.damaged = 0;
-    item.refiningLevel = 0;
-    item.expireTime = entries[i].expireTime;
-    g_session.AddCartItem(item, 0);
-  }
-  g_session.RefreshItem1738Window();
-}
-
-// OFFSET: 0x00D476E0
-// FUNCTION: fn_51127
-void CGameMode::ReceiveMvpItemThrown(const unsigned char* data) {
-  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_YOU_THROW_MVPITEM)), 0xFF, 0, 0, 0);
-}
 
 // OFFSET: 0x00D6DEF0
 // FUNCTION: fn_22094
@@ -4940,46 +4459,6 @@ void CGameMode::ReceiveAcceptEnter(const unsigned char* data) {
   GetRagConnection().SetBlock(0);
   if (g_pingLogEnabled) {
     FILE* file = fopen("PingLog.txt", "at");
-    if (file) {
-      __time32_t now;
-      _time32(&now);
-      fprintf(file, "\n");
-      fprintf(file, "server:%s\n", g_session.m_accountName.c_str());
-      fprintf(file, "ip:%s\n", g_zoneServerEndpoint.address);
-      fprintf(file, "map:%s.gat\n", g_session.m_navigationPlayerMap);
-      fprintf(file, "time:%s\n\n", _ctime32(&now));
-      fclose(file);
-    }
-    g_pingLogTicks.clear();
-    g_pingLogFirstTick = 0;
-  }
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACCEPT_ENTER {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t startTime;
-  /* 0006 */ unsigned char posDir[3];
-  /* 0009 */ unsigned char xSize;
-  /* 000A */ unsigned char ySize;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1BA90
-// FUNCTION: fn_50911
-void CGameMode::ReceiveAcceptEnterPosition(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACCEPT_ENTER*>(data);
-  g_session.SetServerTime(packet->startTime);
-  const unsigned char *posDir = packet->posDir;
-  g_session.SetPlayerPosition((posDir[0] << 2) | (posDir[1] >> 6), ((posDir[1] & 0x3F) << 4) | (posDir[2] >> 4), posDir[2] & 0xF);
-
-  char mapName[36];
-  sprintf(mapName, "%s.rsw", g_session.m_navigationPlayerMap);
-  g_modeMgr.Switch(1, mapName);
-  GetRagConnection().SetBlock(0);
-
-  if (g_pingLogEnabled) {
-    FILE *file = fopen("PingLog.txt", "at");
     if (file) {
       __time32_t now;
       _time32(&now);
@@ -6193,90 +5672,6 @@ void CGameMode::ReceiveSpecialBroadcast(const unsigned char* data) {
 }
 
 #pragma pack(push, 1)
-struct PACKET_ZC_STATE_CHANGE3 {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::int16_t bodyState;
-  /* 0008 */ std::int16_t healthState;
-  /* 000A */ int effectState;
-  /* 000E */ unsigned char isPkModeOn;
-};
-
-struct PACKET_ZC_STATE_CHANGE {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::int16_t bodyState;
-  /* 0008 */ std::int16_t healthState;
-  /* 000A */ std::int16_t effectState;
-  /* 000C */ unsigned char isPkModeOn;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D45560
-// FUNCTION: fn_51028
-void CGameMode::ReceiveActorStateChange3(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_STATE_CHANGE3*>(data);
-  int state[4];
-  state[0] = packet->bodyState;
-  state[1] = packet->effectState;
-  state[2] = packet->healthState;
-  state[3] = packet->isPkModeOn;
-  CRenderObject *actor;
-  if (packet->aid == g_session.m_aid) {
-    actor = this->scene->player;
-    this->ApplyStatusIcons(state[0], state[2]);
-    g_session.m_bodyState = state[0];
-    g_session.m_effectState = state[2];
-    g_session.m_jobFlags = state[1];
-    if (g_windowMgr.equipWnd) {
-      g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-    }
-    if (g_session.cartType <= 0) {
-      g_session.ClearMerchantShopItems();
-      g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
-    }
-  } else {
-    actor = this->scene->GetGameActorByAID(packet->aid);
-  }
-  if (actor) {
-    const int stateAddress = reinterpret_cast<int>(state);
-    actor->SendMsg(nullptr, AM_ATTR_STATE_CHANGE, stateAddress, 0, 0, 0, 0, 0);
-  }
-}
-
-// OFFSET: 0x00D45660
-// FUNCTION: fn_51029
-void CGameMode::ReceiveActorStateChange(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_STATE_CHANGE*>(data);
-  int state[4];
-  state[0] = packet->bodyState;
-  state[1] = packet->effectState;
-  state[2] = packet->healthState;
-  state[3] = packet->isPkModeOn;
-  const std::uint32_t aid = packet->aid;
-  CRenderObject *actor;
-  if (aid == g_session.m_aid) {
-    actor = this->scene->player;
-    g_session.m_bodyState = state[0];
-    g_session.m_effectState = state[2];
-    g_session.m_jobFlags = state[1];
-    if (g_windowMgr.equipWnd) {
-      g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
-    }
-    if (g_session.cartType <= 0) {
-      g_session.ClearMerchantShopItems();
-      g_windowMgr.CloseWindow(WID_MERCHANTITEMWND);
-    }
-  } else {
-    actor = this->scene->GetGameActorByAID(aid);
-  }
-  if (actor) {
-    const int stateAddress = reinterpret_cast<int>(state);
-    actor->SendMsg(nullptr, AM_ATTR_STATE_CHANGE, stateAddress, 0, 0, 0, 0, 0);
-  }
-}
-
-#pragma pack(push, 1)
 struct QuestHuntUpdateEntry {
   /* 0000 */ unsigned int questId;
   /* 0004 */ __int64 huntId;
@@ -6402,128 +5797,6 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
     g_windowMgr.questDisplayWnd->Invalidate();
   }
   g_renewQuestMgr->UpdateOngoingQuestInfo();
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_USE_ITEM_ACK2 {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t index;
-  /* 0004 */ int itemId;
-  /* 0008 */ std::uint32_t aid;
-  /* 000C */ std::int16_t amount;
-  /* 000E */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D480E0
-// FUNCTION: fn_51128
-void CGameMode::ReceiveUseItemAck2(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_USE_ITEM_ACK2*>(data);
-  if (packet->aid == g_session.m_aid) {
-    this->waitingUseItemAck = 0;
-    if (packet->result) {
-      ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-      if (item.itemIndex > 0) {
-        g_session.RemoveInventoryItem(packet->index,
-                                 item.quantity - packet->amount);
-        if (atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
-          this->yggdrasilUsePending = 0;
-        }
-      }
-    } else if (packet->itemId == ITEMID_CHANGE_GENDER_CARD) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_USE_ITEM_FAILED)), 0xFF, 0, 0, 0);
-    }
-  }
-  if (packet->result) {
-    this->PlayItemUseEffect(packet->itemId,
-                            packet->aid);
-  }
-}
-
-#pragma pack(push, 1)
-struct ItemUseAckPacket {
-  /* 0000 */ std::uint16_t packetType;
-  /* 0002 */ std::uint16_t index;
-  /* 0004 */ std::int16_t amount;
-  /* 0006 */ unsigned char result;
-};
-
-struct ValuePacket {
-  /* 0000 */ std::int16_t id;
-  /* 0002 */ int value;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D48230
-// FUNCTION: fn_50903
-void CGameMode::ReceiveUseItemAck(const unsigned char* data) {
-  const ItemUseAckPacket *packet = reinterpret_cast<const ItemUseAckPacket *>(data);
-  if (packet->result) {
-    ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
-    if (item.itemIndex > 0) {
-      g_session.RemoveInventoryItem(packet->index, item.quantity - packet->amount);
-      if (item.IsAboveItemId600()) {
-        this->scene->player->SendMsg(nullptr, AM_USEITEM_EFFECT, 0, 0, 0, 0, 0, 0);
-      }
-    }
-  }
-  this->waitingUseItemAck = 0;
-}
-
-// OFFSET: 0x00D48340
-// FUNCTION: fn_50897
-void CGameMode::ReceiveUserCount(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
-  char text[128];
-  if (g_serviceType == ServiceChina && !IsAdminAccount(g_session.m_aid)) {
-    strcpy(text, GetUserCountText(static_cast<std::uint16_t>(packet->value)));
-  } else {
-    sprintf(text, LookupMessage(MSI_NUMPEOPLE), packet->value);
-  }
-  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
-}
-
-// OFFSET: 0x00D48400
-// FUNCTION: fn_50855
-void CGameMode::ReceiveWaitDialog2(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
-  this->isOnQuest = 1;
-  this->lastNaid = packet->value;
-  g_windowMgr.EnsureWindow(WID_SAYDIALOGWND_OVERLAY)->SendMsg(nullptr, UM_ENABLENEXTBUTTON, 0, 0, 0, 0);
-}
-
-// OFFSET: 0x00D48450
-// FUNCTION: fn_50854
-void CGameMode::ReceiveWaitDialog(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
-  this->isOnQuest = 1;
-  this->lastNaid = packet->value;
-  g_windowMgr.EnsureWindow(WID_SAYDIALOGWND)->SendMsg(nullptr, UM_ENABLENEXTBUTTON, 0, 0, 0, 0);
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_WARPLIST {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t skillId;
-  /* 0004 */ char mapNames[64];
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D48490
-// FUNCTION: fn_51031
-void CGameMode::ReceiveWarpList(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_WARPLIST*>(data);
-  g_windowMgr.CloseWindow(WID_CHOOSEWARPWND);
-  UIWindow *window = g_windowMgr.EnsureWindow(WID_CHOOSEWARPWND);
-  window->SendMsg(nullptr, UM_SETSKID, packet->skillId, 0, 0, 0);
-  for (unsigned int i = 0; i < 4; ++i) {
-    const char *name = &packet->mapNames[i * 16];
-    if (strlen(name)) {
-      window->SendMsg(nullptr, UM_SETCHOOSE, reinterpret_cast<std::intptr_t>(name), 0, 0, 0);
-    }
-  }
-  window->SendMsg(nullptr, UM_SETCHOOSE, reinterpret_cast<std::intptr_t>("cancel"), 0, 0, 0);
 }
 
 // OFFSET: 0x00D6A0D0
@@ -8072,23 +7345,6 @@ void CGameMode::ReceiveGuildPositionUpdate(const unsigned char* data) {
   g_windowMgr.RefreshGuildWindows();
 }
 
-// OFFSET: 0x00D49640
-// FUNCTION: fn_51033
-void CGameMode::ReceiveMannerPointAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
-  switch (packet->value) {
-  case MP_SUCCESS:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SEND_MANNER_POINT)), 0xFFFF00, 0, 0, 0);
-    break;
-  case MP_SUCCESS_BY_ADMIN:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GM_BAD_MANNER_START)), 0xFFFF, 0, 0, 0);
-    break;
-  case MP_BYSELF:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_AUTO_BAD_MANNER_START)), 0xFFFF, 0, 0, 0);
-    break;
-  }
-}
-
 // OFFSET: 0x00D49CC0
 // FUNCTION: fn_21860
 void CGameMode::ReceiveGuildMemberLeft(const unsigned char* data) {
@@ -8245,28 +7501,6 @@ void CGameMode::ReceiveGuildLeave2(const unsigned char* data) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
   if (CRenderObject* actor = this->scene->GetGameActorByAID(packet->characterId)) {
     static_cast<CGameActor*>(actor)->SetGuildInfo(0, 0);
-  }
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_REQ_DISCONNECT {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::int16_t result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D4A560
-// FUNCTION: fn_50858
-void CGameMode::ReceiveDisconnectAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_DISCONNECT*>(data);
-  switch (packet->result) {
-  case DISCONNECTABLE_STATE:
-    GetRagConnection().Close();
-    this->SendMsg(MM_QUIT, 0, 0, 0, 0);
-    break;
-  case NOTDISCONNECTABLE_STATE:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_EXIT_NOW)), 0xFF, 0, 0, 0);
-    break;
   }
 }
 
@@ -8518,33 +7752,6 @@ void CGameMode::ReceiveWhisper(const unsigned char* data) {
   this->ProcessWhisper(0, std::string(nameBuffer), text, packet->isAdmin != 0);
 }
 
-struct WhisperBlockListEntry {
-  /* 0000 */ char name[24];
-};
-
-static_assert(sizeof(WhisperBlockListEntry) == 24);
-
-// OFFSET: 0x00D48720
-// FUNCTION: fn_51032
-void CGameMode::ReceiveWhisperBlockList(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  constexpr int headerSize = sizeof(PacketLengthHeader);
-  constexpr int entrySize = sizeof(WhisperBlockListEntry);
-  const int count = (packet->length - headerSize) / entrySize;
-  char name[25];
-  name[24] = '\0';
-  const char* text = LookupMessage(count != 0 ? MSI_BLOCK_LIST : MSI_NO_BLOCK_LIST);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 0, 0, 0);
-  for (int i = 0; i < count; ++i) {
-    if (i * entrySize + headerSize > packet->length) {
-      break;
-    }
-    const auto* entry = reinterpret_cast<const WhisperBlockListEntry*>(packet + 1) + i;
-    std::memcpy(name, entry->name, sizeof(entry->name));
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name), 0xFFFF00, 0, 0, 0);
-  }
-}
 
 // OFFSET: 0x00D1A330
 // FUNCTION: fn_21617
@@ -8955,136 +8162,6 @@ enum DisconnectCharacterResult : unsigned char {
   DISCONNECT_CHARACTER_FAILED = 0,
   DISCONNECT_CHARACTER_SUCCESS = 1,
 };
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_DISCONNECT_CHARACTER {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D1C230
-// FUNCTION: fn_51410
-void CGameMode::ReceiveDisconnectCharacterAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_DISCONNECT_CHARACTER*>(data);
-  char text[80];
-  sprintf(text, LookupMessage(packet->result == DISCONNECT_CHARACTER_FAILED ? MSI_FAIL_DISCONNECT_CHARACTER : MSI_SUCCESS_DISCONNECT_CHARACTER));
-  g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x32FF, 0, 0, 0);
-}
-
-// OFFSET: 0x00D496B0
-// FUNCTION: fn_51427
-void CGameMode::ReceiveGuildMenuInterfaceAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const ValuePacket*>(data);
-  g_guildInfo.guildTabBitmask = packet->value;
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_REQ_ALLY_GUILD {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char answer;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D4A430
-// FUNCTION: fn_51428
-void CGameMode::ReceiveGuildAllyAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_ALLY_GUILD*>(data);
-  switch (packet->answer) {
-  case REQALLYGUILD_ALREADY_ALLIED: {
-    const char* text = LookupMessage(MSI_REQALLYGUILD_ALREADY_ALLIED);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case REQALLYGUILD_REJECT: {
-    const char* text = LookupMessage(MSI_REQALLYGUILD_REJECT);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case REQALLYGUILD_ACCEPT: {
-    const char* text = LookupMessage(MSI_REQALLYGUILD_ACCEPT);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case REQALLYGUILD_OVERSIZE: {
-    const char* text = LookupMessage(MSI_REQALLYGUILD_OVERSIZE);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case REQMYGUILD_OVERSIZE: {
-    const char* text = LookupMessage(MSI_REQALLYMYGUILD_OVERSIZE);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case REQALLYGUILD_DISABLE: {
-    const char* text = LookupMessage(MSI_GUILD_ALLY_REQUEST_DISABLE);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  }
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub {
-  /* 0000 */ int aid;
-  /* 0004 */ int gid;
-  /* 0008 */ int position;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D4A4D0
-// FUNCTION: fn_51429
-void CGameMode::ReceiveGuildMemberPositionChangeAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub);
-  for (int i = 0; i < count; ++i) {
-    const PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub* record = reinterpret_cast<const PACKET_ZC_ACK_REQ_CHANGE_MEMBERS_sub*>(packet + 1) + i;
-    g_guildInfo.ChangeMemberPosition(record->aid, record->gid, record->position);
-    if (record->position == 0) {
-      g_guildInfo.SetMasterCharacterId(record->gid);
-    }
-  }
-  if (UIWindow* window = g_windowMgr.LookupWindow(WID_GUILDMEMBERMANAGEWND)) {
-    window->SendMsg(nullptr, UM_SET_DISABLE, 0, 0, 0, 0);
-  }
-  g_windowMgr.RefreshGuildWindows();
-}
-
-#pragma pack(push, 1)
-struct PACKET_ZC_ACK_REQ_HOSTILE_GUILD {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ unsigned char result;
-};
-#pragma pack(pop)
-
-// OFFSET: 0x00D4A5C0
-// FUNCTION: fn_51430
-void CGameMode::ReceiveGuildHostileAck(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_REQ_HOSTILE_GUILD*>(data);
-  switch (packet->result) {
-  case RESULT_HOSTILE_SUCCESS: {
-    const char* text = LookupMessage(MSI_HOSTILE_GUILD_SUCCEESS);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case RESULT_HOSTILE_OVERSIZE: {
-    const char* text = LookupMessage(MSI_TOO_MANY_HOSTILE_GUILD);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case RESULT_HOSTILE_ALREADY_HOSTILE: {
-    const char* text = LookupMessage(MSI_ALREADY_REGISTERED_HOSTILE_GUILD);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  case RESULT_HOSTILE_DISABLE: {
-    const char* text = LookupMessage(MSI_GUILD_HOSTILE_REQUEST_DISABLE);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, CHAT_MESSAGE_GUILD, 0, 0);
-    break;
-  }
-  }
-}
 
 // OFFSET: 0x00D07370
 // FUNCTION: fn_52316

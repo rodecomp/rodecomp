@@ -49,7 +49,6 @@ public:
   bool IsInvalidEmblem(std::string path) const;
   void MarkInvalidEmblem(std::string path);
   static void StoreEmblem(const void* bytes, std::uint32_t size, std::uint32_t guild, std::uint32_t revision);
-  static void __stdcall ReceiveEmblem(std::uint16_t state, std::uint32_t guild, std::uint32_t revision, const unsigned char* bytes, int size);
   static void RefreshEmblem(std::uint32_t guild);
   void UpdateEmblemRequests();
 

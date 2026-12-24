@@ -37,7 +37,7 @@ void CGuildMgr::MarkInvalidEmblem(std::string path) {
 
 // OFFSET: 0x00D588E0
 // FUNCTION: fn_21954
-void __stdcall CGuildMgr::ReceiveEmblem(std::uint16_t state, std::uint32_t guild, std::uint32_t revision, const unsigned char* bytes, int size) {
+void CGameMode::ReceiveEmblem(std::uint16_t state, std::uint32_t guild, std::uint32_t revision, const unsigned char* bytes, int size) {
   CGuildMgr* manager = g_guildMgr;
   switch (static_cast<std::int16_t>(state)) {
   case EMBLEM_RECEIVE_BEGIN:
@@ -52,8 +52,8 @@ void __stdcall CGuildMgr::ReceiveEmblem(std::uint16_t state, std::uint32_t guild
     break;
   case EMBLEM_RECEIVE_END:
     if (guild == manager->m_receivedEmblem.guildId && revision == manager->m_receivedEmblem.version) {
-      StoreEmblem(manager->m_receivedEmblem.data.data(), static_cast<std::uint32_t>(manager->m_receivedEmblem.data.size()), guild, revision);
-      RefreshEmblem(guild);
+      CGuildMgr::StoreEmblem(manager->m_receivedEmblem.data.data(), static_cast<std::uint32_t>(manager->m_receivedEmblem.data.size()), guild, revision);
+      CGuildMgr::RefreshEmblem(guild);
     }
     break;
   }

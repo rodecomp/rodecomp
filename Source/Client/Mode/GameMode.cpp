@@ -6230,8 +6230,8 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
         offset += header.bytes;
         const auto* stored = reinterpret_cast<const GameModeStoredRecord00DA*>(record.data());
         this->SpawnStandingPc2(
-          stored->aid, stored->job, stored->cellX, stored->cellY, stored->sex, stored->head, static_cast<int>(stored->weapon),
-          static_cast<int>(stored->weapon >> 32), stored->accessory, stored->accessory2, stored->accessory3, stored->headPalette, stored->bodyPalette,
+          stored->aid, stored->job, stored->cellX, stored->cellY, stored->sex, stored->head, stored->weapon,
+          stored->accessory, stored->accessory2, stored->accessory3, stored->headPalette, stored->bodyPalette,
           stored->robe, stored->text, stored->bodyCostume
         );
         break;
