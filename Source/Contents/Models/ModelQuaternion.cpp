@@ -76,9 +76,10 @@ void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, 
 // OFFSET: 0x00541CD0
 // FUNCTION: fn_51916
 void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const ModelScaleKey& second, int spins) {
-  this->scaleX = static_cast<float>(1.0 - amount) * first.scaleX + amount * second.scaleX;
-  this->scaleY = static_cast<float>(1.0 - amount) * first.scaleY + amount * second.scaleY;
-  this->scaleZ = static_cast<float>(1.0 - amount) * first.scaleZ + amount * second.scaleZ;
+  const float scaleFirstWeight = static_cast<float>(1.0 - amount);
+  this->scaleX = scaleFirstWeight * first.scaleX + amount * second.scaleX;
+  this->scaleY = scaleFirstWeight * first.scaleY + amount * second.scaleY;
+  this->scaleZ = scaleFirstWeight * first.scaleZ + amount * second.scaleZ;
 
   float magnitude = ((first.y * second.y + first.x * second.x) + first.z * second.z) + first.w * second.w;
   bool flip = false;
