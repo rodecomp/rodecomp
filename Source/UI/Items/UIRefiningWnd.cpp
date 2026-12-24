@@ -242,7 +242,7 @@ __declspec(noinline) void UIRefiningWnd::Reset() {
 
 // OFFSET: 0x007F54B0
 // FUNCTION: fn_09904
-std::uint32_t UIRefiningWnd::SelectedMaterialValue() {
+int UIRefiningWnd::SelectedMaterialValue() {
   if (this->item.itemIndex > 0 && this->materials.size() > 0 && this->selectedMaterial >= 0 &&
       this->materials.size() > static_cast<unsigned>(this->selectedMaterial)) {
     return this->materials[this->selectedMaterial].cost;
@@ -347,7 +347,7 @@ void UIRefiningWnd::ApplyResult() {
     ++nextIndex;
   }
 
-  if (g_session.m_zeny < static_cast<int>(this->SelectedMaterialValue())) {
+  if (g_session.m_zeny < this->SelectedMaterialValue()) {
     this->notice->SetNoticeInline(LookupMessage(MSI_REFINING_AGAIN_FAILED_LACK_OF_MONEY), 5000, 1);
     UIRefining_BtnAgain* button = this->againButton;
     button->SetDisabled(1);
@@ -926,7 +926,7 @@ int UIRefiningWnd::SendMsg(
       if (this->requestPending != 1) {
         const std::uint32_t index = this->item.itemIndex;
         if (index != 0) {
-          if (g_session.m_zeny < static_cast<int>(this->SelectedMaterialValue())) {
+          if (g_session.m_zeny < this->SelectedMaterialValue()) {
             this->notice->SetNotice(LookupMessage(MSI_NOTENOUGH_ZENY), 3000, 1);
           } else {
             this->requestPending = 1;
