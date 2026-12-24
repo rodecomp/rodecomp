@@ -486,7 +486,7 @@ void UIListBox_NaviSearch::Paint() {
 
   const int first = this->topLine;
   const int limit = this->geometry.height / this->lineHeight - this->bottomMargin + first;
-  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), static_cast<unsigned>(this->lines.size())));
+  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), this->lines.size()));
   std::uint32_t color = 0;
 
   for (int index = first; index < end; ++index) {
@@ -517,7 +517,7 @@ void UIListBox_NaviSearch::Paint() {
     }
 
     const std::string& line = this->lines[index];
-    this->DrawColoredText(x, y, line.c_str(), static_cast<unsigned>(line.size()), color, 0, 12, false);
+    this->DrawColoredText(x, y, line.c_str(), line.size(), color, 0, 12, false);
   }
 }
 
@@ -1063,7 +1063,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
 
   case UM_COMMAND:
     if (argument1 != ID_SELECT_ITEM && argument1 != NAVI_SEARCH_LIST) {
-      this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
+      this->RecordResponse(argument1, argument2, argument3, argument4);
     }
 
     switch (argument1) {
@@ -1170,7 +1170,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       if (g_replayAnimationScaling == 0) {
         argument2 = this->roadList->selected;
       }
-      this->SelectRoute(static_cast<int>(argument2));
+      this->SelectRoute(argument2);
       if (argument2 == -1) {
         this->Invalidate();
         break;
@@ -1187,7 +1187,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         g_windowMgr.modal->RefreshWorldMapSelection();
       }
       this->Invalidate();
-      this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
+      this->RecordResponse(argument1, argument2, argument3, argument4);
       this->Invalidate();
       break;
     }
@@ -1196,8 +1196,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         argument2 = this->searchList->selected;
       }
       if (argument2 != -1) {
-        this->SelectRouteNode(static_cast<int>(argument2));
-        this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
+        this->SelectRouteNode(argument2);
+        this->RecordResponse(argument1, argument2, argument3, argument4);
       }
       this->Invalidate();
       break;
@@ -1326,7 +1326,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
 
   case UM_COMBOBOX_SELECTED:
     if (this->searchType == sender) {
-      g_navigationManager.searchType = static_cast<int>(argument1);
+      g_navigationManager.searchType = argument1;
       g_navigationManager.BuildNodePaths();
       this->FillRouteGroups();
       this->Invalidate();
@@ -1334,12 +1334,12 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         this->searchType->SendMsg(nullptr, UM_CHANGEMSG, argument1, 0, 0, 0);
       }
     } else if (g_replayAnimationScaling == 0) {
-      this->LoadRoute(static_cast<int>(argument1));
+      this->LoadRoute(argument1);
     }
     break;
 
   case UM_SETCURITEM:
-    this->SetRoadIcon(static_cast<int>(argument1));
+    this->SetRoadIcon(argument1);
     break;
 
   case UM_DEFPUSH:
@@ -1424,7 +1424,7 @@ int UIListBox_NaviSearch::SendMsg(
   } else if (message == UM_SCROLLVERTPAGEDOWN) {
     this->topLine = previous - 1 + this->geometry.height / this->lineHeight;
   } else {
-    this->topLine = previous + static_cast<int>(argument1);
+    this->topLine = previous + argument1;
   }
 
   if (this->topLine < 0) {
@@ -1936,7 +1936,7 @@ int UIPrivateAirplaneWnd::SendMsg(
       break;
     case AIRPLANE_BUTTON_DESTINATION: {
       const std::string mapName = g_navigationManager.GetCurrentTargetName() + ".gat";
-      g_navigationManager.RequestPrivateAirship(mapName, static_cast<int>(argument2));
+      g_navigationManager.RequestPrivateAirship(mapName, argument2);
       break;
     }
     }
