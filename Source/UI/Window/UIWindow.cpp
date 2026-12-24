@@ -755,7 +755,7 @@ void UIWindow::OnMouseLeave() {
 // FUNCTION: fn_16970
 RenderPrimitive* UIWindow::DrawPrimitive() {
   if (this->m_cached == 0) {
-    static_cast<CDCBitmap*>(this->geometry.surface)->UploadTexture(this->m_texture);
+    this->geometry.surface->UploadTexture(this->m_texture);
   }
 
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
