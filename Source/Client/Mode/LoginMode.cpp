@@ -3060,7 +3060,6 @@ template __forceinline void std::vector<LoginStringRecord>::_Destroy(LoginString
 // OFFSET: 0x00D9B990
 // FUNCTION: fn_22313
 int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, int argument4) {
-  (void)argument4;
   switch (event) {
   case MM_SOCKETERROR:
     GetRagConnection().Close();
