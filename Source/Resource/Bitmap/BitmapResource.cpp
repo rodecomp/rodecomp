@@ -322,7 +322,7 @@ void CGifRes::CreateBlank(int width, int height) {
   this->image.alpha = 0;
 
   std::uint32_t* pixels = new std::uint32_t[width * height];
-  std::memset(pixels, 0xFF, 4 * width * height);
+  std::memset(pixels, 0xFF, static_cast<int>(sizeof(*pixels)) * width * height);
   this->frames.push_back(Frame(0, pixels));
   this->image.pixels = pixels;
 }
