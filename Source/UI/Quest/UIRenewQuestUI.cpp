@@ -13,6 +13,7 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIRadioButton.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditBoxEx.h"
 #include "UI/Quest/UIOngoingQuestInfo.h"
 #include "UI/Quest/UIRecommendedQuestInfo.h"
@@ -358,7 +359,7 @@ void CUIRenewQuestUI::SelectQuest(unsigned int questId) {
   }
 
   std::string text = std::format("Not found Quest Info = %lu", questId);
-  g_windowMgr.Confirm(text.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+  g_windowMgr.Confirm(text.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
 }
 
 // OFFSET: 0x00A5C330
@@ -669,7 +670,7 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   this->titleText->Move(42, 6);
   this->titleText->SetText("");
   this->titleText->SetFitText(1);
-  this->titleText->SetAlign(0, 0);
+  this->titleText->SetAlign(TA_LEFT, TA_TOP);
   this->titleText->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0xAD075B8DB599F1CDULL)));
   this->titleText->SetFontHeight(12);
   this->titleText->SetBold(1);
@@ -683,7 +684,7 @@ void RenewQuestUI::CUIQuestItem::OnCreate(int width, int height) {
   this->descriptionText->Move(42, 24);
   this->descriptionText->SetText("");
   this->descriptionText->SetFitText(1);
-  this->descriptionText->SetAlign(0, 0);
+  this->descriptionText->SetAlign(TA_LEFT, TA_TOP);
   this->descriptionText->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0xDD3913D5D7F97BE1ULL)));
   this->descriptionText->SetFontHeight(12);
   this->descriptionText->SetBold(0);
@@ -1074,7 +1075,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   subButton->SetId(3);
   subButton->SetText("");
   subButton->SetFitText(0);
-  subButton->SetAlign(0, 0);
+  subButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5A9B0
   // FUNCTION: fn_16405
   subButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xB7AFBD2FD9FD7501ULL, std::uint8_t).Text());
@@ -1107,7 +1108,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   dailyButton->SetId(4);
   dailyButton->SetText("");
   dailyButton->SetFitText(0);
-  dailyButton->SetAlign(0, 0);
+  dailyButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5AE30
   // FUNCTION: fn_16410
   dailyButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xE33F2FF779878559ULL, std::uint8_t).Text());
@@ -1140,7 +1141,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   eventButton->SetId(5);
   eventButton->SetText("");
   eventButton->SetFitText(0);
-  eventButton->SetAlign(0, 0);
+  eventButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5B2C0
   // FUNCTION: fn_16415
   eventButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x1767DDE18D779D8BULL, std::uint8_t).Text());
@@ -1173,7 +1174,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   etcButton->SetId(1);
   etcButton->SetText("");
   etcButton->SetFitText(0);
-  etcButton->SetAlign(0, 0);
+  etcButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5B750
   // FUNCTION: fn_16420
   etcButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xC70319B5EB61598FULL, std::uint8_t).Text());
