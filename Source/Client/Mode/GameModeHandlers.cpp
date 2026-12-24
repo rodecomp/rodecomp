@@ -291,7 +291,7 @@ struct MinimapMarkerPacket {
   /* 000C */ std::int16_t questIconId;
 };
 
-struct ActorSkillResultPacket {
+struct PACKET_ZC_USESKILL_ACK3 {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::uint32_t source;
   /* 0006 */ std::uint32_t target;
@@ -603,7 +603,7 @@ static_assert(sizeof(HomunculusInfoPacket2) == 0x49);
 static_assert(sizeof(HomunculusInfoPacket3) == 0x55);
 static_assert(sizeof(ItemRewardPacket) == 0x3F);
 static_assert(sizeof(ItemRewardPacket2) == 0x40);
-static_assert(sizeof(ActorSkillResultPacket) == 0x1D);
+static_assert(sizeof(PACKET_ZC_USESKILL_ACK3) == 0x1D);
 #endif
 
 static_assert(sizeof(PACKET_ZC_PARTY_BOOKING_ACK_DELETE) == 4);
@@ -2800,8 +2800,8 @@ void CGameMode::ReceiveWindow95Data(const unsigned char* packet) {
 
 // OFFSET: 0x00D679A0
 // FUNCTION: fn_22036
-void CGameMode::ReceiveActorSkillResult(const unsigned char* packet) {
-  const ActorSkillResultPacket& value = *reinterpret_cast<const ActorSkillResultPacket*>(packet);
+void CGameMode::ReceiveSkillUseAck3(const unsigned char* packet) {
+  const PACKET_ZC_USESKILL_ACK3& value = *reinterpret_cast<const PACKET_ZC_USESKILL_ACK3*>(packet);
   this->NotifySkillCasting(value.source, value.target, value.x, value.y, value.skillId, value.property, value.delay, value.disposable, value.result);
 }
 

@@ -27673,7 +27673,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ProcessSkillUsePacket(&g_gameModePacketBuffer[0], SKILL_USE_ACK_DISPOSABLE);
       break;
     case ID_ZC_USESKILL_ACK3:
-      this->ReceiveActorSkillResult(&g_gameModePacketBuffer[0]);
+      this->ReceiveSkillUseAck3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_GROUPINFO_CHANGE:
       this->ReceivePartyInfoChange(&g_gameModePacketBuffer[0]);

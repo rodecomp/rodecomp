@@ -1034,7 +1034,7 @@ public:
   void OpenWordDisplay(CGameActor* actor);
   void ReceiveItem1748List(const unsigned char* packet);
   void ReceiveActorStatusValue(std::uint32_t aid, int status, std::int64_t amount);
-  void ReceiveActorSkillResult(const unsigned char* packet);
+  void ReceiveSkillUseAck3(const unsigned char* packet);
   void UpdateSkillCooldown(std::uint16_t skill, std::uint32_t remaining, std::uint32_t duration);
   void LoadCooldownSnapshot(const void* packet);
   void ApplyCooldownStart(const void* packet);
