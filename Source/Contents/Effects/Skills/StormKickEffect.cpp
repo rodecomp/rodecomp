@@ -449,11 +449,10 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     }
     particle->scale = scale;
 
-    const int tilt0 = particle->phaseParameter;
     const int segment = particle->columnIndex;
     const float radius = particle->animationParameter;
     const int angle = static_cast<int>(static_cast<int>(spread / g_fireflyGroundOffset) * segment + nextRotation) % 360;
-    const int tilt = tilt0;
+    const int tilt = particle->phaseParameter;
     const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
     const float vertical = radius * g_sinTable[tilt];
     const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
@@ -499,19 +498,14 @@ void CStormKickEffect::OnProcess() {
   for (auto it = this->storms.begin(); it != this->storms.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    particlePosition = this->positionVector;
     this->AdvanceStorm(particle);
     ++particle->elapsedFrames;
   }
 
   for (auto it = this->clouds.begin(); it != this->clouds.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
     AdvanceCloudBody(this, particle);
     ++particle->elapsedFrames;
   }
