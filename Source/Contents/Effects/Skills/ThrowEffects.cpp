@@ -98,9 +98,7 @@ void CThrowItemEffect::InitKunaiParticle(CParticle* particle) {
   particle->destinationBlend = 6;
   if (this->sourceActor == 0) {
     const vector3d source = {this->positionVector.x - 8.0f, this->positionVector.y, this->positionVector.z};
-    this->sourcePositionVector.x = source.x;
-    this->sourcePositionVector.y = source.y;
-    this->sourcePositionVector.z = source.z;
+    this->sourcePositionVector = source;
   }
 }
 
@@ -556,10 +554,7 @@ void CThrowItemEffect::UpdateParticle(CParticle* target) {
 void CThrowItemEffect::OnProcess() {
   for (auto particle = this->particles.begin(); particle != this->particles.end(); ++particle) {
     CParticle* target = *particle;
-    vector3d& targetPosition = (*particle)->position;
-    targetPosition.x = this->positionVector.x;
-    targetPosition.y = this->positionVector.y;
-    targetPosition.z = this->positionVector.z;
+    (*particle)->position = this->positionVector;
 
     if (target != nullptr && this->launchDelay <= this->frame) {
       float& angle = target->speedParameter;
@@ -836,9 +831,7 @@ void CVolcanoEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    particlePosition = this->positionVector;
 
     this->UpdateRing(particle);
 
