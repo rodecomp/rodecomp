@@ -23,17 +23,17 @@ void CMouse::Update() {
     }
 
     if (!this->pendingButtons[index]) {
-      this->buttons[index] = this->previousButtons[index] ? 3 : 0;
+      this->buttons[index] = this->previousButtons[index] ? MOUSE_BUTTON_RELEASED : MOUSE_BUTTON_IDLE;
     } else if (!this->previousButtons[index]) {
       if (now < this->pressTicks[index] + this->doubleClickTime) {
-        this->buttons[index] = 4;
+        this->buttons[index] = MOUSE_BUTTON_DOUBLE_CLICKED;
         this->pressTicks[index] = now - this->doubleClickTime;
       } else {
         this->pressTicks[index] = now;
-        this->buttons[index] = 1;
+        this->buttons[index] = MOUSE_BUTTON_PRESSED;
       }
     } else {
-      this->buttons[index] = 2;
+      this->buttons[index] = MOUSE_BUTTON_HELD;
     }
   }
 
@@ -47,8 +47,8 @@ void CMouse::Update() {
 // OFFSET: 0x006371E0
 // FUNCTION: fn_04727
 void CMouse::Reset() {
-  this->buttons[1] = 0;
-  this->buttons[0] = 0;
+  this->buttons[1] = MOUSE_BUTTON_IDLE;
+  this->buttons[0] = MOUSE_BUTTON_IDLE;
   this->previousButtons[0] = 0;
   this->previousButtons[1] = 0;
   this->pendingButtons[0] = 0;
