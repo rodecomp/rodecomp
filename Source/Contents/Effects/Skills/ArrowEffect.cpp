@@ -252,7 +252,7 @@ void CArrowEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->SetSpriteName(sprite);
     this->SetActionName(action);
     this->speedScale = 1.0f;
-    this->placement.position = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
+    this->placement.position = *reinterpret_cast<const vector3d*>(b);
     this->placement.position.y -= 10.0f;
     this->startPos = this->placement.position;
     this->targetAid = static_cast<std::uint32_t>(c);
@@ -263,10 +263,10 @@ void CArrowEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->SetSpriteName("몬스터\\skel_archer_arrow.spr");
     this->SetActionName("몬스터\\skel_archer_arrow.act");
     this->speedScale = 1.0f;
-    this->placement.position = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
+    this->placement.position = *reinterpret_cast<const vector3d*>(b);
     this->placement.position.y -= 10.0f;
     this->startPos = this->placement.position;
-    this->targetPos = *reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(c));
+    this->targetPos = *reinterpret_cast<const vector3d*>(c);
     this->targetPos.y -= 10.0f;
     this->render.visible = 0;
     this->targetAid = 0;
