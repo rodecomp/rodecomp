@@ -155,15 +155,22 @@ __declspec(noinline) int CSession::IsTreeGroupTwo(int job) const {
 // OFFSET: 0x00DFBCA0
 // FUNCTION: fn_23586
 __declspec(noinline) bool CSession::IsTreeGroupThree(int job) const {
-  const auto value = static_cast<unsigned>(job);
-  return value - JT_DRAGON_KNIGHT <= unsigned(JT_FOURTH_JOB_END - JT_DRAGON_KNIGHT) ||
-    value - JT_SKY_EMPEROR <= unsigned(JT_UPPER_EXTENDED_JOB2_END - 1 - JT_SKY_EMPEROR) || job == JT_ALITEA || job == JT_ALITEA_RIDING;
+  if (job >= JT_DRAGON_KNIGHT && job <= JT_FOURTH_JOB_END) {
+    return true;
+  }
+  if (job >= JT_SKY_EMPEROR && job < JT_UPPER_EXTENDED_JOB2_END) {
+    return true;
+  }
+  if (job == JT_ALITEA || job == JT_ALITEA_RIDING) {
+    return true;
+  }
+  return false;
 }
 
 // OFFSET: 0x00DFA600
 // FUNCTION: fn_23576
 bool CSession::IsNpcJob(int job) const {
-  if ((job >= JT_WARPNPC && job < JT_MON_BEGIN) || static_cast<unsigned>(job - JT_4_TOWER_14) <= unsigned(JT_NPC_END - JT_4_TOWER_14)) {
+  if ((job >= JT_WARPNPC && job < JT_MON_BEGIN) || (job >= JT_4_TOWER_14 && job <= JT_NPC_END)) {
     return true;
   }
   return false;
@@ -1338,7 +1345,10 @@ std::string CSession::GetJobTitleString(int job) {
 __declspec(noinline) int CSession::GetWeaponViewValue(int weapon) const {
   const int value = FindItemDescription(weapon).viewId;
 
-  if (weapon > 2100 && weapon < 2200 || static_cast<unsigned>(weapon - 28901) <= 0x61 || static_cast<unsigned>(weapon - 460000) <= 0x270F) {
+  if ((weapon > 2100 && weapon < 2200) || (weapon >= 28901 && weapon <= 28998)) {
+    return -1;
+  }
+  if (weapon >= 460000 && weapon <= 469999) {
     return -1;
   }
 
@@ -1456,6 +1466,24 @@ int CSession::GetPetTargetAid() const {
     }
   }
   return target;
+}
+
+// OFFSET: 0x00E08B40
+// FUNCTION: fn_23770
+float CSession::GetSkillFactor(int job) const {
+  if (!g_session.IsBabyJob(job)) {
+    return 1.0f;
+  }
+
+  if (g_session.IsDoramJob(job) == true) {
+    return 0.8f;
+  }
+
+  if ((job >= JT_NOVICE_B && job <= JT_THIEF_B) || job == JT_SUPERNOVICE_B || job == JT_SUPERNOVICE2_B) {
+    return 0.75f;
+  }
+
+  return 0.82f;
 }
 
 // OFFSET: 0x00E1D950
