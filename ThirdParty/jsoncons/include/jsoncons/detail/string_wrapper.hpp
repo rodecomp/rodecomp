@@ -18,15 +18,6 @@
 namespace jsoncons { 
 namespace detail {
 
-    template<std::size_t Len, std::size_t Align>
-    struct jsoncons_aligned_storage
-    {
-        struct type
-        {
-            alignas(Align) unsigned char data[Len];
-        };
-    };
-
     // From boost 1_71
     template <class T, class U>
     T launder_cast(U* u)
@@ -81,8 +72,8 @@ namespace detail {
 
             ~str_t() noexcept = default; 
 
-            const char_type* c_str() const { return extension_traits::to_plain_pointer(p_); }
-            const char_type* data() const { return extension_traits::to_plain_pointer(p_); }
+            const char_type* c_str() const { return traits_extension::to_plain_pointer(p_); }
+            const char_type* data() const { return traits_extension::to_plain_pointer(p_); }
             std::size_t length() const { return length_; }
         
             str_t(const Allocator& alloc)
@@ -107,7 +98,7 @@ namespace detail {
             str_t data;
             char_type c[1];
         };
-        typedef typename jsoncons_aligned_storage<sizeof(storage_t), alignof(storage_t)>::type json_storage_kind;
+        typedef typename std::aligned_storage<sizeof(storage_t), alignof(storage_t)>::type json_storage_kind;
 
         string_pointer ptr_;
     public:
@@ -178,7 +169,7 @@ namespace detail {
             byte_allocator_type byte_alloc(alloc);
             byte_pointer ptr = byte_alloc.allocate(mem_size);
 
-            char* storage = extension_traits::to_plain_pointer(ptr);
+            char* storage = traits_extension::to_plain_pointer(ptr);
             str_t* ps = new(storage)str_t(byte_alloc);
 
             auto psa = launder_cast<storage_t*>(storage); 
@@ -193,7 +184,7 @@ namespace detail {
 
         static void destroy(string_pointer ptr)
         {
-            str_t* rawp = extension_traits::to_plain_pointer(ptr);
+            str_t* rawp = traits_extension::to_plain_pointer(ptr);
 
             char* p = launder_cast<char*>(rawp);
 
@@ -245,8 +236,8 @@ namespace detail {
 
             ~str_t() noexcept = default; 
 
-            const char_type* c_str() const { return extension_traits::to_plain_pointer(p_); }
-            const char_type* data() const { return extension_traits::to_plain_pointer(p_); }
+            const char_type* c_str() const { return traits_extension::to_plain_pointer(p_); }
+            const char_type* data() const { return traits_extension::to_plain_pointer(p_); }
             std::size_t length() const { return length_; }
             uint64_t tag() const { return tag_; }
 
@@ -272,7 +263,7 @@ namespace detail {
             str_t data;
             char_type c[1];
         };
-        typedef typename jsoncons_aligned_storage<sizeof(storage_t), alignof(storage_t)>::type json_storage_kind;
+        typedef typename std::aligned_storage<sizeof(storage_t), alignof(storage_t)>::type json_storage_kind;
 
         string_pointer ptr_;
     public:
@@ -348,7 +339,7 @@ namespace detail {
             byte_allocator_type byte_alloc(alloc);
             byte_pointer ptr = byte_alloc.allocate(mem_size);
 
-            char* storage = extension_traits::to_plain_pointer(ptr);
+            char* storage = traits_extension::to_plain_pointer(ptr);
             str_t* ps = new(storage)str_t(tag, byte_alloc);
 
             auto psa = launder_cast<storage_t*>(storage); 
@@ -363,7 +354,7 @@ namespace detail {
 
         static void destroy(string_pointer ptr)
         {
-            str_t* rawp = extension_traits::to_plain_pointer(ptr);
+            str_t* rawp = traits_extension::to_plain_pointer(ptr);
 
             char* p = launder_cast<char*>(rawp);
 

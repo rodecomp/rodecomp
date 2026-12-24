@@ -989,7 +989,7 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
-#include <jsoncons/detail/heap_string.hpp>
+#include <jsoncons/detail/string_wrapper.hpp>
 #include <memory>
 #include <vector>
 

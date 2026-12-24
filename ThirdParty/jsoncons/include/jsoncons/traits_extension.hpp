@@ -21,7 +21,7 @@
 #include <jsoncons/config/compiler_support.hpp>
 
 namespace jsoncons {
-namespace extension_traits {
+namespace traits_extension {
 
     // is_char8
     template <typename CharT, typename Enable=void>
@@ -878,7 +878,7 @@ namespace impl {
 
     #endif
 
-} // extension_traits
+} // traits_extension
 } // jsoncons
 
 #endif
