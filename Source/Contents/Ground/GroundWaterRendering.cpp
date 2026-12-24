@@ -137,7 +137,7 @@ void GroundGeometry::DrawWaterCell(
 
   primitive->depthTest = 1;
   primitive->texture = this->waterSurfaces[partition].texture;
-  g_renderer->Submit(primitive, 1);
+  g_renderer->Submit(primitive, RSF_ALPHA);
 }
 
 // OFFSET: 0x00AC27C0
@@ -167,5 +167,5 @@ void GroundGeometry::DrawLegacyWaterCell(int row, int column, GroundCell& cell, 
     this->UpdateWater();
   }
   primitive->texture = this->waterTexture;
-  g_renderer->Submit(primitive, 1);
+  g_renderer->Submit(primitive, RSF_ALPHA);
 }
