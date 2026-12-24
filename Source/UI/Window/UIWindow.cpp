@@ -2518,7 +2518,7 @@ int UIWindow::RecordEditTexts() {
   }
 
   record.count = count;
-  int offset = 14;
+  int offset = offsetof(EditTextsRecord, data);
   if (count == 0) {
     return offset;
   }

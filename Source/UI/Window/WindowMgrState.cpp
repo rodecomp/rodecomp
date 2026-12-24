@@ -433,13 +433,13 @@ void UIWindowMgr::LoadUIRectInfo() {
       } else {
         for (int index = 0; index < 8; ++index) {
           std::sprintf(name, "ITEMSTOREWNDINFO_%d.X", index);
-          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[0].x) + index * 0x10, &size);
+          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[index].x), &size);
           std::sprintf(name, "ITEMSTOREWNDINFO_%d.Y", index);
-          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[0].y) + index * 0x10, &size);
+          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[index].y), &size);
           std::sprintf(name, "ITEMSTOREWNDINFO_%d.W", index);
-          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[0].width) + index * 0x10, &size);
+          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[index].width), &size);
           std::sprintf(name, "ITEMSTOREWNDINFO_%d.H", index);
-          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[0].height) + index * 0x10, &size);
+          RegQueryValueExA(key, name, nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindSlots[index].height), &size);
         }
       }
       RegQueryValueExA(key, "ITEMSTOREWNDINFO.findWnd", nullptr, &type, reinterpret_cast<BYTE*>(&this->itemStoreFindWndCount), &size);
@@ -876,13 +876,13 @@ void UIWindowMgr::SaveUIRectInfo() {
     RegSetValueExA(key, "ITEMSTOREWNDNUM", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreWindowCount), 4);
     for (int index = 0; index < 8; ++index) {
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.X", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[0].x) + index * 0x10, 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].x), 4);
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.Y", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[0].y) + index * 0x10, 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].y), 4);
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.W", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[0].width) + index * 0x10, 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].width), 4);
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.H", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[0].height) + index * 0x10, 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].height), 4);
     }
     RegSetValueExA(key, "ITEMSTOREWNDINFO.findWnd", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindWndCount), 4);
     RegSetValueExA(key, "ITEMSTOREFINDWNDINFO.X", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindWndInfo.x), 4);

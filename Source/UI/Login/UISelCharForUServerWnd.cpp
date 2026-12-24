@@ -149,9 +149,9 @@ int UISelCharForUServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     for (int index = 0; index < g_session.characterCount; ++index) {
       if (this->m_checkBoxes[index]->geometry.state != CHECKBOX_UNCHECKED) {
         CMode* mode = g_modeMgr.currentMode;
-        const int* character = reinterpret_cast<const int*>(mode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
+        const CharacterInfo* character = reinterpret_cast<const CharacterInfo*>(mode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
         if (character) {
-          characterIds[count++] = *character;
+          characterIds[count++] = character->gid;
         }
       }
     }

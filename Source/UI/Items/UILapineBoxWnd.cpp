@@ -31,11 +31,19 @@
 #include <timeapi.h>
 
 namespace {
-struct RandomCombineItemPacket {
-  std::int16_t id;
-  std::int16_t length;
-  std::int32_t ingredientId;
+struct RandomCombineMaterial {
+  /* 0000 */ std::uint16_t itemIndex;
+  /* 0002 */ std::uint16_t quantity;
 };
+
+struct RandomCombineItemPacket {
+  /* 0000 */ std::int16_t id;
+  /* 0002 */ std::int16_t length;
+  /* 0004 */ std::int32_t ingredientId;
+};
+
+static_assert(sizeof(RandomCombineMaterial) == 4);
+static_assert(sizeof(RandomCombineItemPacket) == 8);
 }
 
 // OFFSET: 0x005FEFF0
@@ -344,8 +352,8 @@ int UILapineBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
 
       for (std::size_t index = 0; index < this->items.size(); ++index) {
         const ITEM_INFO& item = this->items[index];
-        const std::uint16_t material[2] = {static_cast<std::uint16_t>(item.itemIndex), static_cast<std::uint16_t>(item.quantity)};
-        memcpy_s(payload + 8 + index * 4, packet->length, material, sizeof(material));
+        const RandomCombineMaterial material = {static_cast<std::uint16_t>(item.itemIndex), static_cast<std::uint16_t>(item.quantity)};
+        memcpy_s(payload + sizeof(*packet) + index * sizeof(material), packet->length, &material, sizeof(material));
       }
 
       GetRagConnection().Send(packet->length, payload);
