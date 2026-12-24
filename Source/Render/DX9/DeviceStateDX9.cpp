@@ -10,7 +10,7 @@ namespace {
 // OFFSET: 0x00550AF0
 // FUNCTION: fn_01991
 DeviceStateDX9::DeviceStateDX9() : device(nullptr), fvf(0) {
-  std::memset(&this->render, 0, 1224);
+  std::memset(&this->render, 0, sizeof(this->render) + sizeof(this->textureStage) + sizeof(this->sampler) + sizeof(this->textures));
 }
 
 // OFFSET: 0x00551500
