@@ -2871,7 +2871,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
           spawned->MoveFirstTo(index);
         }
       } else {
-        ball->AddBall(0x4EE, index);
+        ball->AddBall(EF_TETRA_VORTEX_BALL_1, index);
       }
     } else if (ballType == TETRA_BALL_WIND) {
       if (ball == nullptr) {
@@ -2881,7 +2881,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
           spawned->MoveFirstTo(index);
         }
       } else {
-        ball->AddBall(0x4F0, index);
+        ball->AddBall(EF_TETRA_VORTEX_BALL_3, index);
       }
     } else if (ballType == TETRA_BALL_WATER) {
       if (ball == nullptr) {
@@ -2891,7 +2891,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
           spawned->MoveFirstTo(index);
         }
       } else {
-        ball->AddBall(0x4EF, index);
+        ball->AddBall(EF_TETRA_VORTEX_BALL_2, index);
       }
     } else if (ballType == TETRA_BALL_EARTH) {
       if (ball == nullptr) {
@@ -2901,7 +2901,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
           spawned->MoveFirstTo(index);
         }
       } else {
-        ball->AddBall(0x4F1, index);
+        ball->AddBall(EF_TETRA_VORTEX_BALL_4, index);
       }
     }
 
@@ -3462,7 +3462,7 @@ C3dGrannyGameActor::C3dGrannyGameActor(const char* name) {
     this->controls[index] = nullptr;
   }
   this->emblemTexture = nullptr;
-  this->texture = g_texMgr.CreateTexture(35, 35, 1, false, false);
+  this->texture = g_texMgr.CreateTexture(35, 35, TextureFormat::A4R4G4B4, false, false);
   this->litPositions.resize(4900);
 }
 
@@ -4346,7 +4346,7 @@ CTexture* C3dGrannyGameActor::UpdateEmblemTexture() {
   CEmblemRes* emblem = static_cast<CEmblemRes*>(ResourceMgr::Instance().Load(name));
   if (emblem != nullptr) {
     if (this->emblemTexture == nullptr) {
-      this->emblemTexture = g_texMgr.Upload(24, 24, emblem->gif.image.pixels, 0, 0, false, false, false);
+      this->emblemTexture = g_texMgr.Upload(24, 24, emblem->gif.image.pixels, TextureFormat::A1R5G5B5, 0, false, false, false);
     } else {
       this->emblemTexture->Upload(0, 0, 24, 24, emblem->gif.image.pixels, 0, 0);
     }
