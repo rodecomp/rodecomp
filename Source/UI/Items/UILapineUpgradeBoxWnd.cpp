@@ -578,7 +578,6 @@ bool UILapineUpgradeBox_IngredientListWnd::AddIngredient(std::uint32_t identity)
   if (found != this->items.end()) {
     return true;
   }
-  auto* owner = static_cast<UILapineUpgradeBoxWnd*>(this->parent);
   auto* entry = new UILapineUpgradeBox_IngredientInfoWnd();
   entry->SetSize(136, 30);
   entry->SetItem(identity);
