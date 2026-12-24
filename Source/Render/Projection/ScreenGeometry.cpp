@@ -129,9 +129,9 @@ void DrawDashedScreenLine(
 void DrawGroundGrid(vector3d center, int width, int height, std::uint32_t color) {
   std::vector<ScreenPoint> points;
   const vector3d origin = center;
-  const int left = static_cast<int>(static_cast<float>(width) * 0.5f);
+  const int left = static_cast<int>(width * 0.5f);
   const int right = (width & 1) + left;
-  const int top = static_cast<int>(static_cast<float>(height) * 0.5f);
+  const int top = static_cast<int>(height * 0.5f);
   const int bottom = (height & 1) + top;
 
   for (int row = -top; row <= bottom; ++row) {
