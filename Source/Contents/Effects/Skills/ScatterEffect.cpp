@@ -54,7 +54,8 @@ __forceinline void CScatterEffect::InitializeParticle(CSpriteParticle* particle)
 // OFFSET: 0x00B75EB0
 // FUNCTION: fn_19170
 void CScatterEffect::Open() {
-  for (int i = 0; i < 50; ++i) {
+  constexpr int particleCount = 50;
+  for (int i = 0; i < particleCount; ++i) {
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
     if (!particle) {
       continue;
