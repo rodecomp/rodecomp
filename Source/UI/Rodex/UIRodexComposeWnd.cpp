@@ -303,6 +303,11 @@ int UIRodexComposeWnd::MeasureText(const std::string& text, const unsigned& byte
   return this->TextWidth(text.c_str(), bytes, 0, 12, 0, 0);
 }
 
+// FOLDED: fn_10014
+void UIRodexComposeWnd::SetRecipientName(const char* name) {
+  this->m_recipientEdit->SetText(name);
+}
+
 // OFFSET: 0x007FF290
 // FUNCTION: fn_09999
 void UIRodexComposeWnd::SetRecipient(int id, unsigned short job, unsigned short level, const char* name) {

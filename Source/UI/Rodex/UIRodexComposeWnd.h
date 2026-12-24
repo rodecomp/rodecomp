@@ -47,6 +47,7 @@ public:
   void InsertSkillTag(int tagId);
   ITEM_INFO GetItemAtPoint(int x, int y);
   int MeasureText(const std::string& text, const unsigned& bytes);
+  void SetRecipientName(const char* name);
   void SetRecipient(int id, unsigned short job, unsigned short level, const char* name);
   std::int64_t GetZeny();
 

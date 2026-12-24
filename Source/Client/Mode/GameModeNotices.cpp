@@ -2243,7 +2243,7 @@ void CGameMode::ReceiveRodexOpen(const unsigned char* packet) {
       g_windowMgr.EnsureWindow(WID_RODEXCOMPOSEWND);
       const char* recipient = open->recipient;
       if (recipient) {
-        static_cast<UIRodexContentsWnd*>(static_cast<UIWindow*>(g_windowMgr.rodexComposeWnd))->SetContentsText(recipient);
+        g_windowMgr.rodexComposeWnd->SetRecipientName(recipient);
       }
     }
   } else {
