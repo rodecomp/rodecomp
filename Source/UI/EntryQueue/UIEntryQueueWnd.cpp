@@ -21,6 +21,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/UITextViewer.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -371,23 +372,23 @@ UIEntryQueueWnd::~UIEntryQueueWnd() = default;
 // FUNCTION: fn_50936
 bool UIEntryQueueWnd::CanApplyGuild() {
   if (g_session.GetMapProperty13() == 1) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_guildInfo.m_guildId < 1) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_PLZ_GUILDJOIN), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_PLZ_GUILDJOIN), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_guildInfo.isMaster == 0) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_GUILDBOSS), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_GUILDBOSS), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (static_cast<unsigned>(g_entryQueueMgr->current->minLevel) < static_cast<unsigned>(g_guildInfo.onlineMemberCount)) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_OVER_GUILDMEMBER), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_OVER_GUILDMEMBER), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   return true;
@@ -397,24 +398,24 @@ bool UIEntryQueueWnd::CanApplyGuild() {
 // FUNCTION: fn_50938
 bool UIEntryQueueWnd::CanApplyParty() {
   if (g_session.GetMapProperty13() == 1) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_session.PartyCount() == 0) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_PLZ_PALTYJOIN), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_PLZ_PALTYJOIN), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_session.partyLeader == 0) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_PALTYBOSS), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_PALTYBOSS), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   const EntryQueueInfo* info = g_entryQueueMgr->current;
   if (static_cast<unsigned>(info->minLevel) < static_cast<unsigned>(g_session.OnlinePartyCount())) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_OVER_PARTYMEMBER), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_OVER_PARTYMEMBER), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   return true;
@@ -424,11 +425,11 @@ bool UIEntryQueueWnd::CanApplyParty() {
 // FUNCTION: fn_50939
 bool UIEntryQueueWnd::CanApplyIndividual() {
   if (g_session.GetMapProperty13() == 1) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_NOT_JOINMAP), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   if (g_modeMgr.GetGameMode()->IsActiveSkillEffectId(EFST_ENTRY_QUEUE_APPLY_DELAY)) {
-    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_BATTLEFIELD_MSG_WAIT_1MM), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return false;
   }
   return true;
@@ -589,7 +590,7 @@ int UIEntryQueueWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
     default:
       return 0;
     }
-    g_windowMgr.Confirm(LookupMessage(error), 0, false, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(error), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
     return 0;
   }
   case UM_SETINFO:
@@ -679,7 +680,7 @@ bool UIEntryQueueWnd::ConfirmApply(const char* type) {
     char text[0x104];
     std::memset(text, 0, sizeof(text));
     sprintf_s(text, sizeof(text), "%s %s", info->displayName, type);
-    return g_windowMgr.Confirm(text, 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES;
+    return g_windowMgr.Confirm(text, MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES;
   }
 
   return false;
