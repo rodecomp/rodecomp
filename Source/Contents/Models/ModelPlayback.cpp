@@ -17,6 +17,7 @@ namespace {
 // OFFSET: 0x00AB7930
 // FUNCTION: fn_17493
 void C3dActorV1::Update() {
+  constexpr float legacyFrameStepScale = 100.0f;
   switch (this->playback) {
     case MODEL_PLAYBACK_ONCE: {
       const unsigned tick = GetTickCount();
@@ -24,7 +25,7 @@ void C3dActorV1::Update() {
         return;
       }
 
-      this->frame = static_cast<int>(this->speed * 100.0f + static_cast<float>(this->frame));
+      this->frame = static_cast<int>(this->speed * legacyFrameStepScale + static_cast<float>(this->frame));
       if (this->frame >= this->animationLength) {
         this->frame = this->animationLength - 1;
       }
@@ -39,7 +40,7 @@ void C3dActorV1::Update() {
         return;
       }
 
-      this->frame = static_cast<int>(this->speed * 100.0f + static_cast<float>(this->frame));
+      this->frame = static_cast<int>(this->speed * legacyFrameStepScale + static_cast<float>(this->frame));
       if (this->frame >= this->animationLength) {
         this->frame = 0;
       }
