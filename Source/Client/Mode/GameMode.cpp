@@ -7596,9 +7596,10 @@ void CGameMode::PlayItemUseEffect(int itemId, std::uint32_t aid) {
     }
   } else {
     actor = this->scene->GetGameActorByAID(aid);
-    if (actor == nullptr) {
-      return;
-    }
+  }
+
+  if (actor == nullptr) {
+    return;
   }
 
   int effectId = -1;
