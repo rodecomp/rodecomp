@@ -163,9 +163,9 @@ bool CRollingCutterRagEffect::OnProcess() {
   if (this->elapsed >= this->GetDuration()) {
     CGameActor* actor = dynamic_cast<CGameActor*>(static_cast<CRenderObject*>(this->parent));
     if (actor) {
-      actor->instant.Values()[1] = static_cast<int>(actor->GetInstant(1)) - 1;
-      if (static_cast<int>(actor->GetInstant(1)) <= 0) {
-        actor->render.angle = static_cast<int>(actor->GetInstant(0)) / 1000.0f;
+      actor->instant.Values()[1] = actor->GetInstant(1) - 1;
+      if (actor->GetInstant(1) <= 0) {
+        actor->render.angle = actor->GetInstant(0) / 1000.0f;
       }
     }
 
