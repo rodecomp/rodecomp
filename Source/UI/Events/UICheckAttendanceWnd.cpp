@@ -146,9 +146,9 @@ void UICheckAttendanceWnd::OnCreate(int, int) {
   this->m_daysLeft = remaining > 0 ? _localtime32(&remaining)->tm_yday : 0;
 
   this->m_notice = new UIBmpTextButton();
-  this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_normal.bmp", 0, 0);
-  this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_normal.bmp", 1, 0);
-  this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_press.bmp", 2, 0);
+  this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_normal.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_notice->SetSize(this->m_notice->BitmapWidth(), this->m_notice->BitmapHeight());
   SetButtonText(this->m_notice, LookupMessage(MSI_CLOSE));
   this->m_notice->AddTextStyle(0, 14, 0x313131, 1, 1, -1000, -1000);
@@ -385,9 +385,9 @@ void UICheckAttendanceWnd_Banner::CreateButtons() {
     int index = 0;
     for (auto it = this->m_entries.begin(); it != this->m_entries.end(); ++it) {
       UIBmpRadioBtn* button = new UIBmpRadioBtn();
-      button->SetBitmap("유저인터페이스\\check_attendance\\btn_ad_off.bmp", 0);
-      button->SetBitmap("유저인터페이스\\check_attendance\\btn_ad_off.bmp", 1);
-      button->SetBitmap("유저인터페이스\\check_attendance\\btn_ad_on.bmp", 2);
+      button->SetBitmap("유저인터페이스\\check_attendance\\btn_ad_off.bmp", BUTTON_STATE_NORMAL);
+      button->SetBitmap("유저인터페이스\\check_attendance\\btn_ad_off.bmp", BUTTON_STATE_HOVER);
+      button->SetBitmap("유저인터페이스\\check_attendance\\btn_ad_on.bmp", BUTTON_STATE_PRESSED);
       button->Move(this->geometry.width + (index - static_cast<int>(this->m_entries.size())) * 12 - 12, 41);
       button->SendMsg(this, UM_SETSTATE, index == static_cast<int>(this->m_current), 0, 0, 0);
       this->AddChild(button);

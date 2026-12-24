@@ -17,6 +17,7 @@
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Buttons/UIStaticBitmap.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowBorder.h"
 #include "UI/Window/WindowManagerWindows.h"
@@ -102,10 +103,10 @@ void UICaptchaRegisterWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_editCtrl);
 
   this->registerButton = new UIBitmapButton();
-  this->registerButton->SetBitmap("유저인터페이스\\btn_ok.bmp", 0, 0);
-  this->registerButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", 1, 0);
-  this->registerButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", 2, 0);
-  this->registerButton->SetBitmap("유저인터페이스\\btn_ok_dis.bmp", 3, 0);
+  this->registerButton->SetBitmap("유저인터페이스\\btn_ok.bmp", BUTTON_STATE_NORMAL, 0);
+  this->registerButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->registerButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
+  this->registerButton->SetBitmap("유저인터페이스\\btn_ok_dis.bmp", BUTTON_STATE_DISABLED, 0);
   this->registerButton->SetSize(this->registerButton->BitmapWidth(), this->registerButton->BitmapHeight());
   this->registerButton->Move(238, 181);
   this->registerButton->SetId(ID_SEND);

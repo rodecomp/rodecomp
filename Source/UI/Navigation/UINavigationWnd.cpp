@@ -17,6 +17,7 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBox.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
@@ -88,9 +89,9 @@ void UINavigationWnd::OnCreate(int width, int height) {
 
   for (int index = 0; index < 6; ++index) {
     this->m_buttons[index] = new UIBitmapButton();
-    this->m_buttons[index]->SetBitmap((path + names[index] + "_A.bmp").c_str(), 0, 0);
-    this->m_buttons[index]->SetBitmap((path + names[index] + "_B.bmp").c_str(), 1, 0);
-    this->m_buttons[index]->SetBitmap((path + names[index] + "_C.bmp").c_str(), 2, 0);
+    this->m_buttons[index]->SetBitmap((path + names[index] + "_A.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_buttons[index]->SetBitmap((path + names[index] + "_B.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_buttons[index]->SetBitmap((path + names[index] + "_C.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_buttons[index]->SetSize(this->m_buttons[index]->BitmapWidth(), this->m_buttons[index]->BitmapHeight());
     this->m_buttons[index]->Move(-1000, -1000);
     this->m_buttons[index]->SetId(ids[index]);
@@ -102,9 +103,9 @@ void UINavigationWnd::OnCreate(int width, int height) {
   this->m_minimizeButton = this->AddMinimizeButton("", 0);
 
   this->m_helpButton = new UIBitmapButton();
-  this->m_helpButton->SetBitmap((path + "NaviHelp_off.bmp").c_str(), 0, 0);
-  this->m_helpButton->SetBitmap((path + "NaviHelp_on.bmp").c_str(), 1, 0);
-  this->m_helpButton->SetBitmap((path + "NaviHelp_on.bmp").c_str(), 2, 0);
+  this->m_helpButton->SetBitmap((path + "NaviHelp_off.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_helpButton->SetBitmap((path + "NaviHelp_on.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_helpButton->SetBitmap((path + "NaviHelp_on.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_helpButton->SetSize(this->m_helpButton->BitmapWidth(), this->m_helpButton->BitmapHeight());
   this->m_helpButton->Move(this->geometry.width - 42, 3);
   this->m_helpButton->SetId(ID_HELP);

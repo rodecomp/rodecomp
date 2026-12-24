@@ -1,5 +1,6 @@
 #include "UI/Events/UIOpenRoulletteWnd.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
@@ -25,9 +26,9 @@ void UIOpenRoulletteWnd::OnProcess() {
 // FUNCTION: fn_12897
 void UIOpenRoulletteWnd::OnCreate(int width, int height) {
   auto* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\basic_interface\\roullette\\RoulletteIcon.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\roullette\\RoulletteIcon.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\basic_interface\\roullette\\RoulletteIcon.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\roullette\\RoulletteIcon.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\roullette\\RoulletteIcon.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\basic_interface\\roullette\\RoulletteIcon.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->SetId(ID_STATUS);
   this->AddChild(button);

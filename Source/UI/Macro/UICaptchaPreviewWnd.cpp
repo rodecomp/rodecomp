@@ -1,6 +1,7 @@
 #include "UI/Macro/UICaptchaPreviewWnd.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIBmpRadioBtn.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Macro/UIMacroDetectorWnd.h"
 #include "UI/Window/InputFocus.h"
@@ -138,9 +139,9 @@ void UIMacroDetectorWnd::OnCreate(int, int) {
   g_windowMgr.SetFocus(this->m_editCtrl);
 
   this->m_button = new UIBitmapButton();
-  this->m_button->SetBitmap("유저인터페이스\\btn_get.bmp", 0, 0);
-  this->m_button->SetBitmap("유저인터페이스\\btn_get_a.bmp", 1, 0);
-  this->m_button->SetBitmap("유저인터페이스\\btn_get_b.bmp", 2, 0);
+  this->m_button->SetBitmap("유저인터페이스\\btn_get.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_button->SetBitmap("유저인터페이스\\btn_get_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_button->SetBitmap("유저인터페이스\\btn_get_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
   this->m_button->Move(253, 261);
   this->m_button->SetId(ID_SEND);

@@ -2,6 +2,7 @@
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
@@ -51,9 +52,9 @@ void UIShowWarpWnd::OnCreate(int width, int height) {
   const int closeX = this->geometry.width - 46;
   const int closeY = this->geometry.height - 24;
   auto* close = new UIBitmapButton();
-  close->SetBitmap((prefix + "btn_close" + ".bmp").c_str(), 0, 0);
-  close->SetBitmap((prefix + "btn_close_a" + ".bmp").c_str(), 1, 0);
-  close->SetBitmap((prefix + "btn_close_b" + ".bmp").c_str(), 2, 0);
+  close->SetBitmap((prefix + "btn_close" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  close->SetBitmap((prefix + "btn_close_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  close->SetBitmap((prefix + "btn_close_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   close->SetSize(close->BitmapWidth(), close->BitmapHeight());
   close->Move(closeX, closeY);
   close->SetId(ID_CLOSE);
