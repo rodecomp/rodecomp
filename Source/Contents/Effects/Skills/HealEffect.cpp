@@ -641,19 +641,14 @@ void CHealEffect::OnProcess() {
   for (auto it = this->coneParticles.begin(); it != this->coneParticles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    particlePosition = this->positionVector;
     this->ProcessCone(particle);
     ++particle->elapsedFrames;
   }
 
   for (auto it = this->sparkParticles.begin(); it != this->sparkParticles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
     this->ProcessSpark(particle);
     ++particle->elapsedFrames;
   }
