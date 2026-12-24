@@ -19,13 +19,20 @@ namespace {
   // OFFSET: 0x00573170
   // FUNCTION: fn_02487
   std::uint16_t PackArgb4444(std::uint32_t color) {
-    return ((color >> 16) & 0xF000) | ((color >> 12) & 0xF00) | ((color >> 8) & 0xF0) | ((color >> 4) & 0xF);
+    constexpr std::uint32_t alphaMask = 0xF000;
+    constexpr std::uint32_t redMask = 0x0F00;
+    constexpr std::uint32_t greenMask = 0x00F0;
+    constexpr std::uint32_t blueMask = 0x000F;
+    return ((color >> 16) & alphaMask) | ((color >> 12) & redMask) | ((color >> 8) & greenMask) | ((color >> 4) & blueMask);
   }
 
   // OFFSET: 0x005731B0
   // FUNCTION: fn_02488
   std::uint16_t Color565(std::uint32_t color) {
-    return ((color >> 8) & 0xF800) | ((color >> 5) & 0x7E0) | ((color >> 3) & 0x1F);
+    constexpr std::uint32_t redMask = 0xF800;
+    constexpr std::uint32_t greenMask = 0x07E0;
+    constexpr std::uint32_t blueMask = 0x001F;
+    return ((color >> 8) & redMask) | ((color >> 5) & greenMask) | ((color >> 3) & blueMask);
   }
 
   // INLINED
