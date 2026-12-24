@@ -171,8 +171,8 @@ public:
   void LoadQuestInfo();
   void AddOngoingQuest(unsigned int id, RenewQuestOngoingInfo& info);
   void ReadOngoingQuests(const char* buffer, unsigned int size);
-  void RemoveStatusRequest(unsigned int id);
-  void AddStatusRequest(unsigned int id);
+  void RemoveStatusRequest(unsigned long id);
+  void AddStatusRequest(unsigned long id);
   void AddIconTooltip(std::string_view icon, std::string_view tooltip);
   std::string GetFilterName(int filter);
   std::string GetMonsterConditionText(unsigned int flags, int minLevel, int maxLevel);
@@ -184,9 +184,9 @@ public:
   RenewQuestInfo* FindQuest(bool ongoing, unsigned int id);
   void WriteOngoingQuests(char* buffer);
   int GetOngoingQuestsSize();
-  void AddNewQuest(unsigned int id);
+  void AddNewQuest(unsigned long id);
   void AddRecommendedQuest(unsigned int id, const RenewQuestRecommendedInfo& info);
-  bool IsNewQuest(unsigned int id);
+  bool IsNewQuest(unsigned long id);
   bool IsInFilter(int filter, std::string_view icon);
   void SendQuestStatusRequest();
   bool SetOngoingQuestState(unsigned int id, bool state);

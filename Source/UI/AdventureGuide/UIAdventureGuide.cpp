@@ -348,8 +348,8 @@ void CUIAdventureGuide::OnButtonClick() {
 
 // OFFSET: 0x009DBFD0
 // FUNCTION: fn_14313
-inline void CRenewQuestMgr::AddStatusRequest(unsigned int id) {
-  this->m_statusRequests.insert(static_cast<unsigned int>(id));
+inline void CRenewQuestMgr::AddStatusRequest(unsigned long id) {
+  this->m_statusRequests.insert(id);
 }
 
 // OFFSET: 0x009DAE00
