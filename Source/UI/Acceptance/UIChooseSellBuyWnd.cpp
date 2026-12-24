@@ -1895,7 +1895,7 @@ void UIPetTamingDeceiveWnd::Paint() {
   if (this->m_frame != frame || this->m_delay > this->m_maxDelay) {
     ++this->m_tick;
   }
-  if (frame >= static_cast<int>(action->FrameCount(this->m_state))) {
+  if (frame >= action->FrameCount(this->m_state)) {
     this->m_tick = 0;
     if (this->m_frame != -1) {
       ++this->m_delay;
