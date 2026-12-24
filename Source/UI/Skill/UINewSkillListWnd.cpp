@@ -1332,7 +1332,7 @@ void UINewSkillListWnd::LayoutButtons() {
     for (int row = 0; row < 10; ++row) {
       const int y = row * 32 + 48;
       CSkillInfo skill = this->VisibleSkill(row);
-      if (skill.level < static_cast<int>(skill.maxLevel) && row < this->m_visibleRows &&
+      if (skill.level < skill.maxLevel && row < this->m_visibleRows &&
           static_cast<unsigned int>(this->m_firstRow + row) < list.size() && this->m_skillPoints != 0 && skill.available != 0 &&
           skill.upgradable != 0) {
         this->m_btnLevelUp[row]->Move(78, y - 14);
@@ -1588,11 +1588,11 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
       }
 
       const int target = id == skillId ? (std::max)(static_cast<int>(info->learnedLevel), this->SkillValueOf(id)) + 1 : it->value;
-      if (id == skillId && info->learnedLevel >= static_cast<int>(info->maxLevel)) {
+      if (id == skillId && info->learnedLevel >= info->maxLevel) {
         return false;
       }
 
-      if (target > static_cast<int>(info->maxLevel)) {
+      if (target > info->maxLevel) {
         continue;
       }
 
@@ -1638,7 +1638,7 @@ bool UINewSkillListWnd::IncreaseSkillLevel(int skillId) {
   std::list<CSkillInfo>& list = this->SkillList(this->m_tab, false);
   for (CSkillInfo& skill : list) {
     if (static_cast<int>(skill.id) == skillId) {
-      if (skill.level >= static_cast<int>(skill.maxLevel)) {
+      if (skill.level >= skill.maxLevel) {
         return false;
       }
       ++skill.level;
