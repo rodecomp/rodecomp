@@ -360,7 +360,6 @@ unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
     return 1;
   }
 
-  UILapineBoxWnd* owner = static_cast<UILapineBoxWnd*>(this->parent);
   UIIngredientInfoWnd* info = new UIIngredientInfoWnd();
   info->SetSize(136, 30);
   info->SetIngredientItem(id);
