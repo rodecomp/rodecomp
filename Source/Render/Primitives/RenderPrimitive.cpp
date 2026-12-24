@@ -80,7 +80,8 @@ namespace {
 // OFFSET: 0x005691D0
 // FUNCTION: fn_02250
 RenderPrimitive::RenderPrimitive() : RenderCommand(0) {
-  this->vertexCount = 4;
+  constexpr int quadVertexCount = static_cast<int>(sizeof(this->quad) / sizeof(this->quad[0]));
+  this->vertexCount = quadVertexCount;
   this->vertices = this->quad;
   this->texture = nullptr;
   this->indices = nullptr;
@@ -90,14 +91,15 @@ RenderPrimitive::RenderPrimitive() : RenderCommand(0) {
   this->sourceBlend = 0;
   this->destinationBlend = 0;
   this->textureMode = TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA;
-  new (this->quad) QuadVertex[4];
+  new (this->quad) QuadVertex[quadVertexCount];
   this->primitiveType = D3DPT_TRIANGLESTRIP;
 }
 
 // OFFSET: 0x00569120
 // FUNCTION: fn_02249
 RenderPrimitive::RenderPrimitive(const RenderPrimitive& other) : RenderCommand(0) {
-  this->vertexCount = 4;
+  constexpr int quadVertexCount = static_cast<int>(sizeof(this->quad) / sizeof(this->quad[0]));
+  this->vertexCount = quadVertexCount;
   this->vertices = this->quad;
   this->texture = nullptr;
   this->indices = nullptr;
@@ -107,7 +109,7 @@ RenderPrimitive::RenderPrimitive(const RenderPrimitive& other) : RenderCommand(0
   this->sourceBlend = 0;
   this->destinationBlend = 0;
   this->textureMode = TEXTURE_MODE_MODULATE_COLOR_AND_ALPHA;
-  new (this->quad) QuadVertex[4];
+  new (this->quad) QuadVertex[quadVertexCount];
   this->primitiveType = D3DPT_TRIANGLESTRIP;
   *this = other;
 }
