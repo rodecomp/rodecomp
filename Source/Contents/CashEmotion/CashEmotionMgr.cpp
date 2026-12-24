@@ -136,12 +136,12 @@ bool CCashEmotionAction_Register::Execute(int packId, int emotionId) {
 inline bool CashEmotionPackOrder::operator()(const int& left, const int& right) const {
   const int rightId = right;
   const int leftId = left;
-  const char* leftTitle = this->mgr->GetPackTitleInline(leftId);
+  const char* leftTitle = this->mgr->GetPackTitle(leftId);
   if (!leftTitle) {
     return false;
   }
 
-  const char* rightTitle = this->mgr->GetPackTitleInline(rightId);
+  const char* rightTitle = this->mgr->GetPackTitle(rightId);
   if (!rightTitle) {
     return true;
   }
@@ -704,7 +704,7 @@ std::vector<int> CCashEmotionMgr::SortPacks(const std::vector<int>& packs, const
     others.reserve(count);
 
     for (int packId : packs) {
-      const char* title = this->GetPackTitleInline(packId);
+      const char* title = this->GetPackTitle(packId);
       if (title) {
         if (std::strstr(title, filter)) {
           matched.push_back(packId);
@@ -915,7 +915,7 @@ __forceinline void CCashEmotionMgr::AddSearchKey(int packId, int emotionId, cons
 // OFFSET: 0x0059BC30
 // FUNCTION: fn_02971
 void CCashEmotionMgr::InsertEmotion(const int packId, const int emotionId, int actionIndex, int frameIndex, const char* actFile, const char* sprFile) {
-  const char* packName = this->GetPackTitleInline(packId);
+  const char* packName = this->GetPackTitle(packId);
   if (!packName) {
     return;
   }
@@ -1025,7 +1025,7 @@ bool CCashEmotionMgr::IsChatProhibitEmotion(int emotionId) {
     return false;
   }
 
-  return this->GetSpecialEmotionInline(CashEmotionSpecial::ChatProhibit) == emotionId;
+  return this->GetSpecialEmotion(CashEmotionSpecial::ChatProhibit) == emotionId;
 }
 
 // OFFSET: 0x0059C410
@@ -1355,7 +1355,7 @@ int CCashEmotionMgr::InsertEmotionGroup(lua_State* state) {
   const int emotionId = luaL_checkinteger(state, 2);
 
   CCashEmotionMgr* mgr = g_cashEmotionMgr;
-  const char* title = mgr->GetPackTitleInline(packId);
+  const char* title = mgr->GetPackTitle(packId);
   if (title) {
     mgr->AddShortcut(title, packId, emotionId);
   }
