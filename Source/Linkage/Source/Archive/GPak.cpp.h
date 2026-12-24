@@ -1373,3 +1373,12 @@ constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Resize_
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
+// OFFSET: 0x0064AE10
+// FUNCTION: fn_04910
+template PakHashOf<PakCrypterMap>::_Range_eraser::~_Range_eraser() noexcept;
+// OFFSET: 0x0064AE30
+// FUNCTION: fn_04911
+template PakHashOf<PakDecryptFunctionMap>::_Range_eraser::~_Range_eraser() noexcept;
+// OFFSET: 0x00657820
+// FUNCTION: fn_05092
+template PakHashOf<PakArchiveKeyMap>::_Range_eraser::~_Range_eraser() noexcept;
