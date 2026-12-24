@@ -123,7 +123,7 @@ void CDCBitmap::Fill(const RECT* rectangle, std::uint32_t color) {
   }
 
   this->m_bitmap.dirty = true;
-  const std::uint32_t converted = ((color >> 16) & 0xFF) + ((color & 0xFF) << 16) + (color & 0xFF000000) + (color & 0xFF00);
+  const std::uint32_t converted = static_cast<std::uint32_t>(GetBValue(color)) + (static_cast<std::uint32_t>(GetRValue(color)) << 16) + (color & 0xFF000000) + (color & 0xFF00);
   if (rectangle) {
     for (int y = rectangle->top; y < rectangle->bottom; ++y) {
       for (int x = rectangle->left; x < rectangle->right; ++x) {

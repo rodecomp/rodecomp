@@ -146,6 +146,9 @@ void UITransBalloonText::SetBackground(std::uint32_t color) {
 // OFFSET: 0x0085E080
 // FUNCTION: fn_10823
 void UITransBalloonText::Paint() {
+  constexpr int horizontalTextPadding = 6;
+  constexpr int topTextPadding = 4;
+  constexpr int lineSpacing = 4;
   if (this->m_lines.empty()) {
     return;
   }
@@ -153,7 +156,7 @@ void UITransBalloonText::Paint() {
   this->ClearSurface(0xFFFF00FF);
   this->DrawRoundedOutline(0, 0, this->geometry.width, this->geometry.height, this->m_borderColor);
   std::uint32_t color = this->m_textColor;
-  int y = 4;
+  int y = topTextPadding;
   int height = this->m_fontHeight;
   int family = TEXT_FONT_FAMILY_DEFAULT;
   const std::int16_t mode = this->m_fontMode;
@@ -184,21 +187,23 @@ void UITransBalloonText::Paint() {
     color = index < this->m_lineColors.size() && this->m_lineColors[index] != 0 ? this->m_lineColors[index] : this->m_textColor;
 
     if (this->m_richText != 0) {
-      this->DrawColoredText(6, y, this->m_lines[index].c_str(), 0, color, family, height, true);
+      this->DrawColoredText(horizontalTextPadding, y, this->m_lines[index].c_str(), 0, color, family, height, true);
     } else {
-      this->DrawShadowedText(6, y, this->m_lines[index].c_str(), 0, color, this->m_outlineColor, family, height, 0);
+      this->DrawShadowedText(horizontalTextPadding, y, this->m_lines[index].c_str(), 0, color, this->m_outlineColor, family, height, 0);
     }
 
-    y += this->TextHeight(this->m_lines[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0, 0) + 4;
+    y += this->TextHeight(this->m_lines[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->m_fontHeight, 0, 0) + lineSpacing;
   }
 }
 
 // OFFSET: 0x0085CBA0
 // FUNCTION: fn_10805
 void UIColorTransBalloonText::Paint() {
+  constexpr int horizontalTextPadding = 6;
+  constexpr int topTextPadding = 4;
   this->ClearSurface(0xFFFF00FF);
   std::uint32_t color = 0xFFFFFF;
-  this->DrawColoredText(6, 4, this->m_lines[0].c_str(), 0, color, TEXT_FONT_FAMILY_DEFAULT, 12, false);
+  this->DrawColoredText(horizontalTextPadding, topTextPadding, this->m_lines[0].c_str(), 0, color, TEXT_FONT_FAMILY_DEFAULT, 12, false);
 }
 
 // OFFSET: 0x0085B010

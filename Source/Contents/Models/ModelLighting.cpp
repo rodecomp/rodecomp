@@ -111,6 +111,7 @@ void C3dNode::SampleGroundColors(const CRenderer*, const float* matrix, const Gr
 
   vector3d world;
   std::uint32_t sampled[3];
+  constexpr int faceColorComponentCount = static_cast<int>((sizeof(faces[0].vertices) / sizeof(faces[0].vertices[0])) * (sizeof(sampled) / sizeof(sampled[0])));
 
   for (int index = 0; index < this->mesh->faceCount; ++index) {
     const ModelFace& face = faces[index];
@@ -118,21 +119,21 @@ void C3dNode::SampleGroundColors(const CRenderer*, const float* matrix, const Gr
 
     GroundPosition(world, this, matrix, vertices[face.vertices[0]]);
     ground.WorldColor(world, sampled);
-    this->faceValues[index * 9] = AddChannel(sampled[0], (state.colors[0] >> 16) & 255u);
-    this->faceValues[index * 9 + 1] = AddChannel(sampled[1], (state.colors[0] >> 8) & 255u);
-    this->faceValues[index * 9 + 2] = AddChannel(sampled[2], state.colors[0] & 255u);
+    this->faceValues[index * faceColorComponentCount] = AddChannel(sampled[0], (state.colors[0] >> 16) & 255u);
+    this->faceValues[index * faceColorComponentCount + 1] = AddChannel(sampled[1], (state.colors[0] >> 8) & 255u);
+    this->faceValues[index * faceColorComponentCount + 2] = AddChannel(sampled[2], state.colors[0] & 255u);
 
     GroundPosition(world, this, matrix, vertices[face.vertices[1]]);
     ground.WorldColor(world, sampled);
-    this->faceValues[index * 9 + 3] = AddChannel(sampled[0], (state.colors[1] >> 16) & 255u);
-    this->faceValues[index * 9 + 4] = AddChannel(sampled[1], (state.colors[1] >> 8) & 255u);
-    this->faceValues[index * 9 + 5] = AddChannel(sampled[2], state.colors[1] & 255u);
+    this->faceValues[index * faceColorComponentCount + 3] = AddChannel(sampled[0], (state.colors[1] >> 16) & 255u);
+    this->faceValues[index * faceColorComponentCount + 4] = AddChannel(sampled[1], (state.colors[1] >> 8) & 255u);
+    this->faceValues[index * faceColorComponentCount + 5] = AddChannel(sampled[2], state.colors[1] & 255u);
 
     GroundPosition(world, this, matrix, vertices[face.vertices[2]]);
     ground.WorldColor(world, sampled);
-    this->faceValues[index * 9 + 6] = AddChannel(sampled[0], (state.colors[2] >> 16) & 255u);
-    this->faceValues[index * 9 + 7] = AddChannel(sampled[1], (state.colors[2] >> 8) & 255u);
-    this->faceValues[index * 9 + 8] = AddChannel(sampled[2], state.colors[2] & 255u);
+    this->faceValues[index * faceColorComponentCount + 6] = AddChannel(sampled[0], (state.colors[2] >> 16) & 255u);
+    this->faceValues[index * faceColorComponentCount + 7] = AddChannel(sampled[1], (state.colors[2] >> 8) & 255u);
+    this->faceValues[index * faceColorComponentCount + 8] = AddChannel(sampled[2], state.colors[2] & 255u);
   }
 }
 

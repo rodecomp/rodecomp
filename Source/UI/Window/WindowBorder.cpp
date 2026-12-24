@@ -63,7 +63,7 @@ void UIWindow::FillTriangleRegion(int x0, int y0, int x1, int y1, int x2, int y2
   HDC dc;
   const POINT points[3] = {{x0, y0}, {x1, y1}, {x2, y2}};
   if (this->geometry.surface->GetDC(&dc)) {
-    HRGN region = CreatePolygonRgn(points, 3, WINDING);
+    HRGN region = CreatePolygonRgn(points, static_cast<int>(sizeof(points) / sizeof(points[0])), WINDING);
     HBRUSH brush = CreateSolidBrush(color);
     FillRgn(dc, region, brush);
     DeleteObject(region);
