@@ -67,7 +67,7 @@ void UIEmblemWnd::OnProcess() {
       this->screenX = screenX;
       const float scale = actor->render.distanceScale;
       const int x = static_cast<int>(screenX - static_cast<float>(UIWindowMgr::ScaleToViewportWidth(10)) * scale);
-      const int y = static_cast<int>(screenY - static_cast<float>(g_renderer->viewport.height * 100 / 480) * scale);
+      const int y = static_cast<int>(screenY - static_cast<float>(ScaleByScreenHeight(100)) * scale);
       this->Move(x, y);
     }
   } else {

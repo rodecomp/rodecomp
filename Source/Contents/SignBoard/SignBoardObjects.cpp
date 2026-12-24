@@ -157,7 +157,7 @@ void CIcon::SetOverrideColor() {
 // FUNCTION: fn_10269
 bool C3DCooRendering::OnProcess() {
   if (UIWindow* window = this->window) {
-    const int lift = g_renderer->viewport.height * 81 / 480;
+    const int lift = ScaleByScreenHeight(81);
     window->Move(
       this->render.screenX - window->geometry.width / 2,
       static_cast<int>(static_cast<float>(this->render.screenY - window->geometry.height / 2) - static_cast<float>(lift) * this->render.distanceScale)

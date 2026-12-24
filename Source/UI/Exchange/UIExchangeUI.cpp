@@ -348,15 +348,10 @@ void ExchangeUI::CUIItem::Paint() {
   }
 }
 
-// INLINED
-static int ScreenRatioY(int y) {
-  return g_renderer->viewport.height * y / 480;
-}
-
 // OFFSET: 0x00A17730
 // FUNCTION: fn_15298
 void CUIExchangeUI::OnInit() {
-  this->Move(UIWindowMgr::CenterOnViewportX(100), ScreenRatioY(100));
+  this->Move(UIWindowMgr::CenterOnViewportX(100), ScaleByScreenHeight(100));
 
   this->titleBar->SetTitle(std::format("{} : ", LookupMessage(MSI_EXCHANGE)));
 

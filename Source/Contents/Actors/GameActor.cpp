@@ -734,7 +734,7 @@ void CGameActor::ResetState() {
 // FUNCTION: fn_21091
 void CGameActor::UpdateGaugePositions() {
   // GLOBAL: gl_24991
-  static float s_gaugeOffsetY = static_cast<float>(g_renderer->viewport.height * 81 / 480);
+  static float s_gaugeOffsetY = static_cast<float>(ScaleByScreenHeight(81));
 
   if (this->actorWindows[0] != 0) {
     if (timeGetTime() < this->chatTick + 5000) {

@@ -959,7 +959,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
     static_cast<UITransBalloonText*>(this->actorWindows[0])->SetColors(0xFF8080, 0);
     this->chatWidth = this->actorWindows[0]->geometry.width;
     this->chatHeight = this->actorWindows[0]->geometry.height;
-    this->actorWindows[0]->Move(this->render.screenX - this->chatWidth / 2, this->render.screenY - g_renderer->viewport.height * 110 / 480);
+    this->actorWindows[0]->Move(this->render.screenX - this->chatWidth / 2, this->render.screenY - ScaleByScreenHeight(110));
     break;
   }
   case AM_DISAPPEAR:

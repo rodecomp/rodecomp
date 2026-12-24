@@ -3052,7 +3052,7 @@ void CGrannyPc::UpdateGaugeWindow() {
   if (this->gaugeWindow != nullptr) {
     this->gaugeWindow->Move(
       this->render.screenX - 30,
-      static_cast<int>(static_cast<float>(g_renderer->viewport.height * 12 / 480) * this->render.distanceScale + static_cast<float>(this->render.screenY))
+      static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * this->render.distanceScale + static_cast<float>(this->render.screenY))
     );
   }
   this->UpdateHpGauge();
@@ -3064,7 +3064,7 @@ void CPc::UpdateGaugeWindow() {
   if (this->gaugeWindow != nullptr) {
     this->gaugeWindow->Move(
       this->render.screenX - 30,
-      static_cast<int>(static_cast<float>(g_renderer->viewport.height * 12 / 480) * this->render.distanceScale + static_cast<float>(this->render.screenY))
+      static_cast<int>(static_cast<float>(ScaleByScreenHeight(12)) * this->render.distanceScale + static_cast<float>(this->render.screenY))
     );
   }
   this->UpdateHpGauge();

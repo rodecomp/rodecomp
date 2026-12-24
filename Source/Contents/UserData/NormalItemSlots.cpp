@@ -690,7 +690,7 @@ void ItemCollectionWndInfo::Reset() {
 // FUNCTION: fn_13693
 void ItemCompositionWndInfo::Reset() {
   this->x = UIWindowMgr::CenterOnViewportX(200);
-  this->y = g_renderer->viewport.height * 200 / 480;
+  this->y = ScaleByScreenHeight(200);
   this->width = 200;
   this->height = 200;
 }
@@ -708,7 +708,7 @@ void ItemStoreFindWndInfo::Reset() {
 // FUNCTION: fn_13695
 void ItemIdentifyWndInfo::Reset() {
   this->x = UIWindowMgr::CenterOnViewportX(200);
-  this->y = g_renderer->viewport.height * 200 / 480;
+  this->y = ScaleByScreenHeight(200);
   this->width = 200;
   this->height = 200;
 }

@@ -5754,19 +5754,19 @@ void CGameMode::PlaceWindowAtActor(UIWindow* window, CRenderObject* actor) {
   switch (actor->render.isCharacter ? placement : NAME_BALLOON_BOTTOM) {
   case NAME_BALLOON_BOTTOM:
     offsetX = -(width / 2);
-    offsetY = static_cast<int>(static_cast<float>(g_renderer->viewport.height * 20 / 480) * actor->render.distanceScale);
+    offsetY = static_cast<int>(static_cast<float>(ScaleByScreenHeight(20)) * actor->render.distanceScale);
     break;
   case NAME_BALLOON_LEFT:
-    offsetX = static_cast<int>(static_cast<float>(g_renderer->viewport.width * -30 / 640) * actor->render.distanceScale - static_cast<float>(width / 2));
-    offsetY = static_cast<int>(static_cast<float>(g_renderer->viewport.height * -25 / 480) * actor->render.distanceScale - static_cast<float>(height / 2));
+    offsetX = static_cast<int>(static_cast<float>(UIWindowMgr::ScaleToViewportWidth(-30)) * actor->render.distanceScale - static_cast<float>(width / 2));
+    offsetY = static_cast<int>(static_cast<float>(ScaleByScreenHeight(-25)) * actor->render.distanceScale - static_cast<float>(height / 2));
     break;
   case NAME_BALLOON_RIGHT:
-    offsetX = static_cast<int>(static_cast<float>(g_renderer->viewport.width * 30 / 640) * actor->render.distanceScale - static_cast<float>(width / 2));
-    offsetY = static_cast<int>(static_cast<float>(g_renderer->viewport.height * -25 / 480) * actor->render.distanceScale - static_cast<float>(height / 2));
+    offsetX = static_cast<int>(static_cast<float>(UIWindowMgr::ScaleToViewportWidth(30)) * actor->render.distanceScale - static_cast<float>(width / 2));
+    offsetY = static_cast<int>(static_cast<float>(ScaleByScreenHeight(-25)) * actor->render.distanceScale - static_cast<float>(height / 2));
     break;
   case NAME_BALLOON_TOP:
     offsetX = -(width / 2);
-    offsetY = static_cast<int>(static_cast<float>(g_renderer->viewport.height * -100 / 480) * actor->render.distanceScale);
+    offsetY = static_cast<int>(static_cast<float>(ScaleByScreenHeight(-100)) * actor->render.distanceScale);
     break;
   }
 
@@ -7517,7 +7517,7 @@ __forceinline UIBroadcastBalloon* CGameMode::EnsureNoticeBalloon() {
   if (!this->noticeBalloon) {
     this->noticeBalloon = new UIBroadcastBalloon();
     this->noticeBalloon->SetSize(g_renderer->viewport.width, 50);
-    this->noticeBalloon->Move(0, 130 * g_renderer->viewport.height / 480);
+    this->noticeBalloon->Move(0, ScaleByScreenHeight(130));
     g_windowMgr.AddRenderedFront(this->noticeBalloon);
   }
 

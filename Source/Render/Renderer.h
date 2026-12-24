@@ -108,7 +108,12 @@ public:
 
 extern CRenderer* g_renderer;
 
-int ScaleByScreenHeight(int value);
+// OFFSET: 0x0090AED0
+// FUNCTION: fn_12418
+inline int ScaleByScreenHeight(int value) {
+  return g_renderer->viewport.height * value / 480;
+}
+
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CRenderer) == 0x25C);
 static_assert(offsetof(CRenderer, padding_0049) == 0x0049);

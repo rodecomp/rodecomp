@@ -3038,7 +3038,7 @@ int UICombinedCardItemCollectionWnd::SendMsg(UIWindow* sender, int message, std:
     this->m_cardPlacement = reinterpret_cast<CombinedCardItemCollectionWndInfo*>(argument1);
     if (!this->m_cardPlacement->IsValid()) {
       this->m_cardPlacement->Reset();
-      this->Move((g_renderer->viewport.width - 640) / 2 + this->m_cardPlacement->x, this->m_cardPlacement->y * g_renderer->viewport.height / 480);
+      this->Move(UIWindowMgr::CenterOnViewportX(this->m_cardPlacement->x), ScaleByScreenHeight(this->m_cardPlacement->y));
       return 0;
     }
     this->Move(this->m_cardPlacement->x, this->m_cardPlacement->y);
@@ -4935,12 +4935,6 @@ int UIWindow::DrawItemNameSegments(
     }
   }
   return x;
-}
-
-// OFFSET: 0x0090AED0
-// FUNCTION: fn_12418
-int ScaleByScreenHeight(int value) {
-  return g_renderer->viewport.height * value / 480;
 }
 
 // OFFSET: 0x009076C0
@@ -12971,7 +12965,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       }
       UICntWnd* counter = new UICntWnd();
       counter->SetSize(182, 46);
-      counter->Move((g_renderer->viewport.width - 640) / 2 + 200, ScaleByScreenHeight(200));
+      counter->Move(UIWindowMgr::CenterOnViewportX(200), ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
       counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_MINUS, 0, 0, 0);
       counter->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_MINUS_MANNER_POINT)), 0, 0, 0);
@@ -12989,7 +12983,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       }
       UICntWnd* counter = new UICntWnd();
       counter->SetSize(182, 46);
-      counter->Move((g_renderer->viewport.width - 640) / 2 + 200, ScaleByScreenHeight(200));
+      counter->Move(UIWindowMgr::CenterOnViewportX(200), ScaleByScreenHeight(200));
       g_windowMgr.AddRendered(counter);
       counter->SendMsg(nullptr, UM_SET_TARGET, MM_REQ_GIVE_MANNER_POINT_PLUS, 0, 0, 0);
       counter->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_GIVE_PLUS_MANNER_POINT)), 0, 0, 0);
@@ -13141,7 +13135,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->m_placement = reinterpret_cast<ItemCollectionWndInfo*>(argument1);
     if (!this->m_placement->IsValid()) {
       this->m_placement->Reset();
-      this->Move((g_renderer->viewport.width - 640) / 2 + this->m_placement->x, this->m_placement->y * g_renderer->viewport.height / 480);
+      this->Move(UIWindowMgr::CenterOnViewportX(this->m_placement->x), ScaleByScreenHeight(this->m_placement->y));
       return 0;
     }
     this->Move(this->m_placement->x, this->m_placement->y);
