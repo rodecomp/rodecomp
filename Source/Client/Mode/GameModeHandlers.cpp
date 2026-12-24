@@ -257,8 +257,8 @@ struct ItemRewardPacket {
   /* 000E */ unsigned char refine;
   /* 000F */ std::uint32_t cards[4];
   /* 001F */ ItemRewardOption options[5];
-  /* 0038 */ std::uint16_t value;
-  /* 003A */ unsigned char bound;
+  /* 0038 */ std::uint16_t weight;
+  /* 003A */ unsigned char placeEtcTab;
   /* 003B */ int location;
 };
 
@@ -273,8 +273,8 @@ struct ItemRewardPacket2 {
   /* 000D */ unsigned char damaged;
   /* 000E */ std::uint32_t cards[4];
   /* 001E */ ItemRewardOption options[5];
-  /* 0037 */ std::uint16_t value;
-  /* 0039 */ unsigned char bound;
+  /* 0037 */ std::uint16_t weight;
+  /* 0039 */ unsigned char placeEtcTab;
   /* 003A */ int location;
   /* 003E */ unsigned char refine;
   /* 003F */ unsigned char grade;
@@ -286,19 +286,19 @@ struct MinimapMarkerPacket {
   /* 0006 */ std::int16_t x;
   /* 0008 */ std::int16_t y;
   /* 000A */ std::int16_t type;
-  /* 000C */ std::int16_t color;
+  /* 000C */ std::int16_t questIconId;
 };
 
 struct ActorSkillResultPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::uint32_t source;
   /* 0006 */ std::uint32_t target;
-  /* 000A */ std::uint16_t skill;
-  /* 000C */ std::uint16_t x;
-  /* 000E */ std::uint16_t y;
-  /* 0010 */ int tick;
-  /* 0014 */ int level;
-  /* 0018 */ unsigned char flag;
+  /* 000A */ std::uint16_t x;
+  /* 000C */ std::uint16_t y;
+  /* 000E */ std::uint16_t skillId;
+  /* 0010 */ int property;
+  /* 0014 */ int delay;
+  /* 0018 */ unsigned char disposable;
   /* 0019 */ int result;
 };
 
@@ -1365,7 +1365,7 @@ void CGameMode::ReceiveMinimapMarker(const unsigned char* data) {
   this->minimapMarkers[packet->key].x = x;
   this->minimapMarkers[packet->key].y = y;
   this->minimapMarkers[packet->key].effectType = packet->type;
-  this->minimapMarkers[packet->key].questIconId = packet->color;
+  this->minimapMarkers[packet->key].questIconId = packet->questIconId;
   if (g_windowMgr.miniMapWnd) {
     for (auto it = this->minimapMarkers.begin(); it != this->minimapMarkers.end(); ++it) {
       if (0 != it->second.questIconId) {
@@ -2747,12 +2747,12 @@ void CGameMode::ReceiveAchievementResult(unsigned char result, int id) {
 
 // OFFSET: 0x00D5A380
 // FUNCTION: fn_49143
-void CGameMode::ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uint16_t value) {
+void CGameMode::ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uint16_t weight) {
   switch (result) {
   case MAIL_ATTACH_SUCCESS:
     g_session.AddStackedItem(reward);
     g_session.RemoveInventoryItem(reward.itemIndex, reward.quantity);
-    g_session.rodexAttachedWeight = value;
+    g_session.rodexAttachedWeight = weight;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     break;
   case MAIL_ATTACH_OVERWEIGHT:
@@ -2798,11 +2798,11 @@ void CGameMode::ReceiveItemReward2(const unsigned char* data) {
     for (std::int64_t index = 0; index < item.optionCount; ++index) {
       item.options[index] = packet->options[index];
     }
-    item.placeEtcTab = packet->bound;
+    item.placeEtcTab = packet->placeEtcTab;
     item.grade = packet->grade;
   }
 
-  this->ApplyItemReward(item, packet->result, packet->value);
+  this->ApplyItemReward(item, packet->result, packet->weight);
 }
 
 // OFFSET: 0x00D684C0
@@ -2829,10 +2829,10 @@ void CGameMode::ReceiveItemReward(const unsigned char* data) {
     for (int index = 0; index < item.optionCount; ++index) {
       item.options[index] = packet->options[index];
     }
-    item.placeEtcTab = packet->bound;
+    item.placeEtcTab = packet->placeEtcTab;
     g_session.AddStackedItem(item);
     g_session.RemoveInventoryItem(packet->index, packet->quantity);
-    g_session.rodexAttachedWeight = packet->value;
+    g_session.rodexAttachedWeight = packet->weight;
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SET_ITEMS_TO_MAIL_SUCCEED)), 0x64FFFF, 0, 0, 0);
     break;
   }
@@ -3076,7 +3076,7 @@ void CGameMode::ReceiveWindow95Data(const unsigned char* packet) {
 // FUNCTION: fn_22036
 void CGameMode::ReceiveActorSkillResult(const unsigned char* packet) {
   const ActorSkillResultPacket& value = *reinterpret_cast<const ActorSkillResultPacket*>(packet);
-  this->NotifySkillCasting(value.source, value.target, value.skill, value.x, value.y, value.tick, value.level, value.flag, value.result);
+  this->NotifySkillCasting(value.source, value.target, value.x, value.y, value.skillId, value.property, value.delay, value.disposable, value.result);
 }
 
 // OFFSET: 0x00D66400
