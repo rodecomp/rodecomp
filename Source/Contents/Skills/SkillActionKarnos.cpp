@@ -913,10 +913,8 @@ bool CWhirlwindEffect::OnProcess() {
   }
 
   EffectActor* parent = this->parent;
-  const std::map<int, std::int64_t>& values = parent->instant.Values();
-  const auto entry = values.find(25);
-  const std::int64_t angle = entry == values.end() ? 0 : entry->second;
-  parent->render.angle = static_cast<float>(static_cast<int>(angle)) / 1000.0f;
+  const int angle = static_cast<int>(parent->instant.Get(25));
+  parent->render.angle = angle / 1000.0f;
   return false;
 }
 
