@@ -962,8 +962,7 @@ void CPc::DrawRobe(bool drawOnTop, int, int* order, const float* position, float
         continue;
       }
 
-      reinterpret_cast<unsigned char*>(&const_cast<SpriteFrameCell&>(cell).color)[3] =
-        static_cast<unsigned char>(g_session.GetRobeAlpha(this->robe));
+      const_cast<SpriteFrameCell&>(cell).colorChannels.alpha = static_cast<std::uint8_t>(g_session.GetRobeAlpha(this->robe));
       const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
 
       float bottomRhw;
