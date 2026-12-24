@@ -14,7 +14,7 @@ UIItemParamChangeDisplayWnd::UIItemParamChangeDisplayWnd()
   this->m_beforeSecond = 0;
   this->m_placement = nullptr;
   this->itemIndex = 0;
-  this->m_label = "512";
+  this->m_itemId = "512";
 }
 
 // OFFSET: 0x008CAE90

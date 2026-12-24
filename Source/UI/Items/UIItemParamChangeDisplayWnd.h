@@ -24,7 +24,7 @@ public:
   /* 00C8 */ int itemSecondParam;
   /* 00CC */ int equippedParam;
   /* 00D0 */ int equippedSecondParam;
-  /* 00D4 */ std::string m_label;
+  /* 00D4 */ std::string m_itemId;
   /* 00EC */ int itemIndex;
   /* 00F0 */ ItemParamChangeDisplayWndInfo* m_placement;
 

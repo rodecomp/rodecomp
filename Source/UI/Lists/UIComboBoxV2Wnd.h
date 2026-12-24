@@ -25,7 +25,7 @@ public:
 
   /* 007C */ std::string text;
   /* 0094 */ int selected;
-  /* 0098 */ UIBitmapButton* auxiliaryWindow;
+  /* 0098 */ UIBitmapButton* openButton;
   /* 009C */ UIComboBoxEx* list;
 };
 

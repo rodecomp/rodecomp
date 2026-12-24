@@ -23,12 +23,12 @@ public:
   void RefreshCartTypes();
   void CollectCartTypes(int level);
   void SelectCart(int id);
-  void SetCartTypes(const char* types, int count, int context);
+  void SetCartTypes(const char* types, int count, int identity);
 
 protected:
 
 public:
-  /* 00B4 */ int selectionContext;
+  /* 00B4 */ int identity;
   /* 00B8 */ std::vector<int> cartTypes;
 };
 

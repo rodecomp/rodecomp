@@ -6,24 +6,24 @@
 
 // OFFSET: 0x0086CF40
 // FUNCTION: fn_11039
-UIComboBoxV2Wnd::UIComboBoxV2Wnd() : UIWindow(0), selected(-1), auxiliaryWindow(nullptr), list(nullptr) {
+UIComboBoxV2Wnd::UIComboBoxV2Wnd() : UIWindow(0), selected(-1), openButton(nullptr), list(nullptr) {
 }
 
 // OFFSET: 0x0087C7C0
 // FUNCTION: fn_45607
 void UIComboBoxV2Wnd::Initialize(int width, int height, std::string prefix) {
-  this->auxiliaryWindow = new UIBitmapButton();
+  this->openButton = new UIBitmapButton();
   const char* states[4] = {"normal", "mouseon", "pressed", "disabled"};
   for (int state = 0; state <= 3; ++state) {
-    this->auxiliaryWindow->SetBitmap((prefix + states[state] + ".bmp").c_str(), state, 0);
+    this->openButton->SetBitmap((prefix + states[state] + ".bmp").c_str(), state, 0);
   }
 
-  const int buttonWidth = this->auxiliaryWindow->BitmapWidth();
-  const int buttonHeight = this->auxiliaryWindow->BitmapHeight();
-  this->auxiliaryWindow->SetSize(buttonWidth, buttonHeight);
-  this->auxiliaryWindow->Move(width - buttonWidth, 0);
-  this->auxiliaryWindow->SetId(ID_OPEN_MEMBER_POS_COMBO);
-  this->AddChild(this->auxiliaryWindow);
+  const int buttonWidth = this->openButton->BitmapWidth();
+  const int buttonHeight = this->openButton->BitmapHeight();
+  this->openButton->SetSize(buttonWidth, buttonHeight);
+  this->openButton->Move(width - buttonWidth, 0);
+  this->openButton->SetId(ID_OPEN_MEMBER_POS_COMBO);
+  this->AddChild(this->openButton);
 
   this->list = new UIComboBoxEx();
   this->list->SetSize(width, 20);

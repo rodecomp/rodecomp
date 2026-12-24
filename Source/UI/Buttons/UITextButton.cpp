@@ -486,7 +486,7 @@ void UIINT64BarGraph::OnMouseHover(int, int) {
 // OFFSET: 0x00891A40
 // FUNCTION: fn_11454
 void UIItemMoveInfo::OnMouseHover(int, int) {
-  g_windowMgr.EnsureWindow(WID_ROUNDBOXTOOLTIPWND)->SendMsg(nullptr, UM_SET_ITEM_MOVE_TOOLTIP, this->m_moveIndex, 0, 0, 0);
+  g_windowMgr.EnsureWindow(WID_ROUNDBOXTOOLTIPWND)->SendMsg(nullptr, UM_SET_ITEM_MOVE_TOOLTIP, this->m_itemId, 0, 0, 0);
 }
 
 // OFFSET: 0x00891A10
@@ -821,8 +821,8 @@ int UIComboBoxV2Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     }
 
     this->Resize(
-      this->geometry.width, this->geometry.height > this->auxiliaryWindow->geometry.height ? this->auxiliaryWindow->geometry.height
-                                                                                         : this->auxiliaryWindow->geometry.height + this->list->geometry.height
+      this->geometry.width, this->geometry.height > this->openButton->geometry.height ? this->openButton->geometry.height
+                                                                                      : this->openButton->geometry.height + this->list->geometry.height
     );
 
     if (this->parent) {

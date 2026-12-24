@@ -2097,11 +2097,11 @@ void UISelectCartWnd::RefreshCartTypes() {
 
 // OFFSET: 0x008CE990
 // FUNCTION: fn_49240
-void UISelectCartWnd::SetCartTypes(const char* types, int count, int context) {
+void UISelectCartWnd::SetCartTypes(const char* types, int count, int identity) {
   this->DeleteChildren();
   this->AddCloseButton("", 0);
   this->cartTypes.clear();
-  this->selectionContext = context;
+  this->identity = identity;
   for (int i = 0; i < count; ++i) {
     const int type = types[i];
     this->cartTypes.push_back(type);
@@ -3061,7 +3061,7 @@ int UIItemCompositionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     this->Move(this->m_compositionPlacement->x, this->m_compositionPlacement->y);
     break;
   case UM_SET_CARD_ITEM_INDEX:
-    this->m_compositionState = static_cast<int>(a);
+    this->m_cardIndex = static_cast<int>(a);
     if (a != 0) {
       ITEM_INFO item = g_session.LookupClientItemByIdentity(static_cast<std::uint32_t>(a));
       if (item.itemIndex > 0) {
@@ -3080,7 +3080,7 @@ int UIItemCompositionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         int found;
         ITEM_INFO item = this->GetItem(this->m_selected, &found);
         if (found != 0) {
-          g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMCOMPOSITION, item.itemIndex, this->m_compositionState, 0, 0);
+          g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMCOMPOSITION, item.itemIndex, this->m_cardIndex, 0, 0);
         } else {
           g_modeMgr.currentMode->SendMsg(MM_REQ_ITEMCOMPOSITION, -1, -1, 0, 0);
         }
@@ -4456,7 +4456,7 @@ void UIItemIdentifyWnd::OnCreate(int, int) {
 void UIItemCompositionWnd::OnCreate(int width, int height) {
   this->UIItemIdentifyWnd::OnCreate(width, height);
   this->m_title = LookupMessage(MSI_ITEM_COMPOUNDING);
-  this->m_compositionState = 0;
+  this->m_cardIndex = 0;
 }
 
 // OFFSET: 0x008DE490
@@ -5017,29 +5017,29 @@ int UIWhisperWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     }
     break;
   case UM_MENU_SELECTED:
-    if (this->m_log[a].value == 11) {
+    if (this->m_menuItems[a].value == 11) {
       this->WriteChatToFile();
     }
     break;
   case UM_MAKEMENU: {
-    this->m_log.erase(this->m_log.begin(), this->m_log.end());
+    this->m_menuItems.erase(this->m_menuItems.begin(), this->m_menuItems.end());
     if (g_windowMgr.menuWnd != nullptr) {
       g_windowMgr.CloseWindow(WID_MENUWND);
     }
 
-    this->m_log.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_WRITE_CHAT_TO_FILE)).c_str(), 11));
+    this->m_menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_WRITE_CHAT_TO_FILE)).c_str(), 11));
     if (!g_windowMgr.IsFriend(this->m_target.c_str()) && g_serviceMode != ServerInstantEvent) {
-      this->m_log.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), 21));
+      this->m_menuItems.push_back(MiniPartyInfoEntry(std::string(LookupMessage(MSI_ADD_TO_FRIEND_CHAR_LIST)).c_str(), 21));
     }
 
     modeMgr.currentMode->SendMsg(MM_INITWHISPERMENU, reinterpret_cast<std::intptr_t>(this->m_target.c_str()), 0, 0, 0);
-    if (this->m_log.empty()) {
+    if (this->m_menuItems.empty()) {
       break;
     }
 
     UIWindow* menu = g_windowMgr.EnsureWindow(WID_MENUWND);
-    for (unsigned index = 0; index < this->m_log.size(); ++index) {
-      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->m_log[index].text.c_str()), 0, 0, 0);
+    for (unsigned index = 0; index < this->m_menuItems.size(); ++index) {
+      menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(this->m_menuItems[index].text.c_str()), 0, 0, 0);
     }
     menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
     int x = g_mouse.x + 1;
@@ -6595,7 +6595,7 @@ void UIItemCollectionWnd::SetHeight(int height) {
   if (moveInfoId != 0) {
     this->Resize(geometryRef.width, height + this->m_moveInfo->geometry.height + 3);
     UIItemMoveInfo* moveInfo = this->m_moveInfo;
-    moveInfo->m_moveIndex = std::atoi(this->m_itemIdText.c_str());
+    moveInfo->m_itemId = std::atoi(this->m_itemIdText.c_str());
   } else {
     this->Resize(geometryRef.width, height);
   }
@@ -6890,8 +6890,8 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     break;
 
   case UM_UPDATE_CASHSHOP_BALANCE:
-    this->m_pointBalance = argument1;
-    this->m_cashBalance = argument2;
+    this->m_cashBalance = argument1;
+    this->m_pointBalance = argument2;
     this->m_pointEdit->SetText("0");
     this->SendMsg(this, UM_COMMAND, ID_RESET_CART, 0, 0, 0);
     break;
@@ -6924,8 +6924,8 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     } else {
       this->m_otherScroll->Move(-100, -100);
     }
-    this->m_pointBalance = argument1;
-    this->m_cashBalance = argument2;
+    this->m_cashBalance = argument1;
+    this->m_pointBalance = argument2;
     this->SendMsg(this, UM_REFRESH_PAGES, 0, 0, 0, 0);
     break;
   }
@@ -6973,11 +6973,11 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
 
     case ID_BUY: {
       if (this->m_totalPrice > 0) {
-        if (std::atoi(this->m_pointEdit->Text()) > this->m_cashBalance) {
+        if (std::atoi(this->m_pointEdit->Text()) > this->m_pointBalance) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
           break;
         }
-        if (this->m_totalPrice > std::atoi(this->m_pointEdit->Text()) + this->m_pointBalance) {
+        if (this->m_totalPrice > std::atoi(this->m_pointEdit->Text()) + this->m_cashBalance) {
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BUY_CASH_FAIL_MONEY)), 0xFF, 0, 0, 0);
           break;
         }
@@ -7173,7 +7173,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       }
       ITEM_INFO item;
       item.Assign(drag);
-      item.bindOnEquip = static_cast<std::uint16_t>(this->m_selectedIndex);
+      item.bindOnEquip = static_cast<std::uint16_t>(this->m_dragTab);
       g_session.MergeItem1720ByName(item);
       this->m_totalPrice += item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
@@ -7722,7 +7722,7 @@ void UInCashWnd::OnLBtnDown(int x, int y) {
       this->m_selected = ~this->m_selected;
       mode->BeginDragItem(DRAG_ITEM_PURCHASE_CART, item, 1, -1);
     } else {
-      this->m_selectedIndex = item.bindOnEquip;
+      this->m_dragTab = item.bindOnEquip;
       mode->BeginDragItem(DRAG_ITEM_STORAGE, item, 1, -1);
     }
   }
@@ -7944,7 +7944,7 @@ UInCash_CallWnd::~UInCash_CallWnd() = default;
 // OFFSET: 0x008C8F00
 // FUNCTION: fn_11973
 UISelectCartWnd::UISelectCartWnd()
-    : UIFrameWnd(0), selectionContext(0), cartTypes() {
+    : UIFrameWnd(0), identity(0), cartTypes() {
 }
 
 // OFFSET: 0x0090A1C0
@@ -8693,9 +8693,9 @@ int UIItemParamChangeDisplayWnd::SendMsg(UIWindow* sender, int message, std::int
   }
   case UM_PARAM: {
     this->SumEquippedStats();
-    this->m_label = reinterpret_cast<const char*>(a);
+    this->m_itemId = reinterpret_cast<const char*>(a);
     this->itemIndex = static_cast<int>(b);
-    const ITEM_DESC& description = FindItemDescription(std::atoi(this->m_label.c_str()));
+    const ITEM_DESC& description = FindItemDescription(std::atoi(this->m_itemId.c_str()));
     if (description.descriptionValues.size() == 2) {
       this->itemParam = description.descriptionValues[0];
       this->itemSecondParam = description.descriptionValues[1];
@@ -8703,7 +8703,7 @@ int UIItemParamChangeDisplayWnd::SendMsg(UIWindow* sender, int message, std::int
     this->equippedParam = 0;
     this->equippedSecondParam = 0;
     {
-      ITEM_INFO equipped = this->FindEquippedItem(FindItemDescription(std::atoi(this->m_label.c_str())).descriptionFlags);
+      ITEM_INFO equipped = this->FindEquippedItem(FindItemDescription(std::atoi(this->m_itemId.c_str())).descriptionFlags);
       if (equipped.itemIndex > 0) {
         const ITEM_DESC& equippedDescription = FindItemDescription(std::atoi(equipped.itemId.c_str()));
         if (equippedDescription.descriptionValues.size() == 2) {
@@ -8722,7 +8722,7 @@ int UIItemParamChangeDisplayWnd::SendMsg(UIWindow* sender, int message, std::int
     this->equippedParam = 0;
     this->equippedSecondParam = 0;
     {
-      ITEM_INFO equipped = this->FindEquippedItem(FindItemDescription(std::atoi(this->m_label.c_str())).descriptionFlags);
+      ITEM_INFO equipped = this->FindEquippedItem(FindItemDescription(std::atoi(this->m_itemId.c_str())).descriptionFlags);
       if (equipped.itemIndex > 0) {
         const ITEM_DESC& equippedDescription = FindItemDescription(std::atoi(equipped.itemId.c_str()));
         if (equippedDescription.descriptionValues.size() == 2) {
@@ -10001,7 +10001,7 @@ void UISelectCartWnd::SelectCart(int id) {
   if (std::find(this->cartTypes.begin(), this->cartTypes.end(), type) == this->cartTypes.end()) {
     return;
   }
-  g_modeMgr.GetGameMode()->SendMsg(MM_SELECT_CART, type, this->selectionContext, 0, 0);
+  g_modeMgr.GetGameMode()->SendMsg(MM_SELECT_CART, type, this->identity, 0, 0);
   g_windowMgr.CloseWindow(WID_SELECTCARTWND);
 }
 
@@ -10127,9 +10127,9 @@ void UInCashWnd::Paint() {
   int length = std::sprintf(text, "%d / %d", this->m_page, this->m_pageCount);
   this->DrawRightAlignedText(270, this->geometry.height - 55, text, length, 0, 12, 0, 0);
 
-  length = std::sprintf(text, LookupMessage(MSI_NC_FREECASH), FormatGroupedInteger(this->m_cashBalance, number, sizeof(number)));
+  length = std::sprintf(text, LookupMessage(MSI_NC_FREECASH), FormatGroupedInteger(this->m_pointBalance, number, sizeof(number)));
   this->DrawShadowedText(74, this->geometry.height - 36, text, length, 0, 0xFFFFFF, 0, 12, 0);
-  length = std::sprintf(text, LookupMessage(MSI_NC_CASH), FormatGroupedInteger(this->m_pointBalance, number, sizeof(number)));
+  length = std::sprintf(text, LookupMessage(MSI_NC_CASH), FormatGroupedInteger(this->m_cashBalance, number, sizeof(number)));
   this->DrawShadowedText(74, this->geometry.height - 17, text, length, 0, 0xFFFFFF, 0, 12, 0);
 
   this->DrawTextAt(260, this->geometry.height - 36, LookupMessage(MSI_USE_FREE_POINT), 0, 0, 12, 0, 0, 0);
@@ -10743,11 +10743,11 @@ UInCashWnd::UInCashWnd() : UIItemBaseWnd() {
   this->m_selected = 0;
   this->m_pageCount = 0;
   this->m_page = 0;
-  this->m_selectedIndex = 0;
+  this->m_dragTab = 0;
   this->m_totalPrice = 0;
   this->m_firstOther = 0;
-  this->m_pointBalance = 0;
   this->m_cashBalance = 0;
+  this->m_pointBalance = 0;
   this->m_rowHeight = 106;
   this->m_listTop = 56;
   this->m_listHeight = 32;
@@ -13373,7 +13373,7 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
       if (this->geometry.height == 120) {
         this->Resize(this->geometry.width, moveHeight + 120);
         UIItemMoveInfo* moveInfoWnd = this->m_moveInfo;
-        moveInfoWnd->m_moveIndex = std::atoi(this->m_item.itemId.c_str());
+        moveInfoWnd->m_itemId = std::atoi(this->m_item.itemId.c_str());
         this->m_resizer->Move(this->m_resizer->geometry.x, this->m_resizer->geometry.y + moveHeight);
       } else {
         this->SetHeight(this->geometry.height + (lineCount * 9 - 36) * 2);

@@ -76,7 +76,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
   /* 00F0 */ ItemCompositionWndInfo* m_compositionPlacement;
-  /* 00F4 */ int m_compositionState;
+  /* 00F4 */ int m_cardIndex;
 };
 
 #endif

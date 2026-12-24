@@ -31,7 +31,7 @@ public:
   /* 00E8 */ UIChatEditCtrl* m_edit;
   /* 00EC */ UIChatHisBox2* m_chatHistory;
   /* 00F0 */ UIBitmapButton* m_closeButton;
-  /* 00F4 */ std::vector<MiniPartyInfoEntry> m_log;
+  /* 00F4 */ std::vector<MiniPartyInfoEntry> m_menuItems;
   /* 0100 */ WhisperWndInfo* placement;
   /* 0104 */ std::string m_code;
 

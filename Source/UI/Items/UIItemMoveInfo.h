@@ -15,7 +15,7 @@ public:
   void OnMouseLeave() override;
 
 protected:
-  /* 00F8 */ int m_moveIndex;
+  /* 00F8 */ int m_itemId;
 
 protected:
   /* 0100 */ ITEM_INFO m_item;

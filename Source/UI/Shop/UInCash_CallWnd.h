@@ -74,10 +74,10 @@ public:
   /* 0160 */ int m_pageCount;
   /* 0164 */ int m_page;
   /* 0168 */ int m_tab;
-  /* 016C */ int m_pointBalance;
+  /* 016C */ int m_cashBalance;
   /* 0170 */ int m_totalPrice;
-  /* 0174 */ int m_selectedIndex;
-  /* 0178 */ int m_cashBalance;
+  /* 0174 */ int m_dragTab;
+  /* 0178 */ int m_pointBalance;
   /* 017C */ int m_rowHeight;
   /* 0180 */ int m_listTop;
   /* 0184 */ int m_listHeight;
