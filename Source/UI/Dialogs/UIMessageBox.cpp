@@ -93,6 +93,7 @@
 #include "Contents/Tables/ForbiddenWords.h"
 #include "UI/Dialogs/UINormalMB.h"
 #include "UI/Buttons/UINoneVisibleButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Contents/Pet/PetEvolutionMgr.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
@@ -774,9 +775,9 @@ void UIMessageBox::Configure(
   case MESSAGE_BOX_CANCEL: {
     int x = width - 46;
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[2][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[2][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[2][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[2][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[2][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[2][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, height - 24);
     button->SetId(ID_CANCEL);
@@ -787,9 +788,9 @@ void UIMessageBox::Configure(
   case MESSAGE_BOX_OK: {
     int x = width - 46;
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[0][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[0][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[0][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[0][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[0][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[0][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, height - 24);
     button->SetId(ID_OK);
@@ -801,9 +802,9 @@ void UIMessageBox::Configure(
     for (int index = 1; index < 3; ++index) {
       positions[index][0] = width - 91 + (index - 1) * 45;
       auto* button = new UIBitmapButton();
-      button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-      button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-      button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+      button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[index][0], positions[index][1]);
       button->SetId(ids[index]);
@@ -821,9 +822,9 @@ void UIMessageBox::Configure(
   case MESSAGE_BOX_RESTART_LINK: {
     int x = width - 46;
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[0][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[0][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[0][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[0][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[0][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[0][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, height - 24);
     button->SetId(ID_OK);
@@ -1011,9 +1012,9 @@ void UIMerInfoWnd::OnCreate(int, int) {
   {
     const std::string name("유저인터페이스\\btn_fired");
     this->button = new UIBitmapButton();
-    this->button->SetBitmap((name + ".bmp").c_str(), 0, 0);
-    this->button->SetBitmap((name + "_a.bmp").c_str(), 1, 0);
-    this->button->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->button->SetBitmap((name + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->button->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->button->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
     this->button->Move(187, 44);
     this->button->SetId(ID_FIRE_MER);
@@ -1022,9 +1023,9 @@ void UIMerInfoWnd::OnCreate(int, int) {
   {
     const std::string name("유저인터페이스\\btn_skill");
     this->button = new UIBitmapButton();
-    this->button->SetBitmap((name + ".bmp").c_str(), 0, 0);
-    this->button->SetBitmap((name + "_a.bmp").c_str(), 1, 0);
-    this->button->SetBitmap((name + "_b.bmp").c_str(), 2, 0);
+    this->button->SetBitmap((name + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->button->SetBitmap((name + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->button->SetBitmap((name + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
     this->button->Move(232, 44);
     this->button->SetId(ID_OPEN_MERSKILLLIST);
@@ -1196,11 +1197,11 @@ void UILoginOTPWnd::OnCreate(int, int) {
 
   UIBmpTextButton* button = new UIBmpTextButton();
   EncryptedName<49, 0xE55723712993051DULL>& normalName = OBFUSCATE_STRING("유저인터페이스\\login_interface\\bt_otp_normal.bmp", 0xE55723712993051DULL);
-  button->SetBitmap(normalName.Text(), 0, 0);
+  button->SetBitmap(normalName.Text(), BUTTON_STATE_NORMAL, 0);
   EncryptedName<47, 0x7DE349D717D7F123ULL>& hoverName = OBFUSCATE_STRING("유저인터페이스\\login_interface\\bt_otp_over.bmp", 0x7DE349D717D7F123ULL);
-  button->SetBitmap(hoverName.Text(), 1, 0);
+  button->SetBitmap(hoverName.Text(), BUTTON_STATE_HOVER, 0);
   EncryptedName<48, 0x0F15B16B5BAFD57FULL>& pressedName = OBFUSCATE_STRING("유저인터페이스\\login_interface\\bt_otp_press.bmp", 0x0F15B16B5BAFD57FULL);
-  button->SetBitmap(pressedName.Text(), 2, 0);
+  button->SetBitmap(pressedName.Text(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(186, 92);
   button->SetId(ID_OTP_CONFIRM);
@@ -1529,7 +1530,7 @@ void UINoticeWnd::OnWheel(int delta) {
 // OFFSET: 0x008A8AD0
 // FUNCTION: fn_11715
 void UIPayConfirmWnd::Configure(const std::string& text, int itemId) {
-  UIMessageBox::Configure(text.c_str(), 2, 187, 0, LookupMessage(MSI_WARNING), 220, 133, 1, nullptr);
+  UIMessageBox::Configure(text.c_str(), MESSAGE_BOX_YES_NO, 187, 0, LookupMessage(MSI_WARNING), 220, 133, 1, nullptr);
 
   this->viewer->Resize(165, 80);
   this->viewer->Move(7, 23);
@@ -1544,9 +1545,9 @@ void UIPayConfirmWnd::Configure(const std::string& text, int itemId) {
   auto cancel = std::find_if(children.begin(), children.end(), [](UIWindow* child) { return child->geometry.id == ID_NO; });
   if (children.end() != cancel) {
     auto* button = static_cast<UIBitmapButton*>(*cancel);
-    button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0, 0);
-    button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 1, 0);
-    button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", 2, 0);
+    button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_off.bmp", BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_HOVER, 0);
+    button->SetBitmap("유저인터페이스\\basic_interface\\sys_close_on.bmp", BUTTON_STATE_PRESSED, 0);
     button->Resize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(this->geometry.width - 14, 3);
   }
@@ -1666,9 +1667,9 @@ void UIMakeCharWnd::InitHairControls() {
 
   for (int index = 0; index < 2; ++index) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], this->geometry.height - button->BitmapHeight() - 5);
     button->SetId(ids[index]);
@@ -1677,9 +1678,9 @@ void UIMakeCharWnd::InitHairControls() {
   }
 
   this->m_rotateLeftButton = new (std::nothrow) UIBitmapButton();
-  this->m_rotateLeftButton->SetBitmap("유저인터페이스\\scroll1left.bmp", 0, 0);
-  this->m_rotateLeftButton->SetBitmap("유저인터페이스\\scroll1left.bmp", 1, 0);
-  this->m_rotateLeftButton->SetBitmap("유저인터페이스\\scroll1left.bmp", 2, 0);
+  this->m_rotateLeftButton->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_rotateLeftButton->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_rotateLeftButton->SetBitmap("유저인터페이스\\scroll1left.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_rotateLeftButton->SetSize(this->m_rotateLeftButton->BitmapWidth(), this->m_rotateLeftButton->BitmapHeight());
   this->m_rotateLeftButton->Move(20, 80);
   this->m_rotateLeftButton->SetId(ID_LEFT);
@@ -1687,9 +1688,9 @@ void UIMakeCharWnd::InitHairControls() {
   this->AddChild(this->m_rotateLeftButton);
 
   this->m_rotateRightButton = new (std::nothrow) UIBitmapButton();
-  this->m_rotateRightButton->SetBitmap("유저인터페이스\\scroll1right.bmp", 0, 0);
-  this->m_rotateRightButton->SetBitmap("유저인터페이스\\scroll1right.bmp", 1, 0);
-  this->m_rotateRightButton->SetBitmap("유저인터페이스\\scroll1right.bmp", 2, 0);
+  this->m_rotateRightButton->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_rotateRightButton->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_rotateRightButton->SetBitmap("유저인터페이스\\scroll1right.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_rotateRightButton->SetSize(this->m_rotateLeftButton->BitmapWidth(), this->m_rotateLeftButton->BitmapHeight());
   this->m_rotateRightButton->Move(110, 80);
   this->m_rotateRightButton->SetId(ID_RIGHT);
@@ -1703,11 +1704,11 @@ void UIMakeCharWnd::InitHairControls() {
   this->m_hairColor = this->m_view.headPalette >= 0 ? this->m_view.headPalette : 0;
 
   this->m_hairStyleBar = new UIScrollBar();
-  this->m_hairStyleBar->Configure(10, 190, 0, 130);
+  this->m_hairStyleBar->Configure(10, 190, SCROLLBAR_HORIZONTAL, 130);
   this->AddChild(this->m_hairStyleBar);
 
   this->m_hairColorBar = new UIScrollBar();
-  this->m_hairColorBar->Configure(10, 230, 0, 130);
+  this->m_hairColorBar->Configure(10, 230, SCROLLBAR_HORIZONTAL, 130);
   this->AddChild(this->m_hairColorBar);
 
   this->SetHairScrollRanges();
@@ -1794,9 +1795,9 @@ void UINoticeWnd::OnCreate(int, int) {
 
   for (int index = 0; index < 3; ++index) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
@@ -1917,7 +1918,7 @@ void UINoticeWnd::OnCreate(int, int) {
   }
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(583, 18, 1, this->geometry.height - 48);
+  this->m_scrollBar->Configure(583, 18, SCROLLBAR_VERTICAL, this->geometry.height - 48);
   const int total = this->m_bottomPositions[this->m_index] - this->m_scrollPositions[this->m_index];
   this->m_scrollBar->SetRange(total - 19, 19, total);
   if (this->m_bottomPositions[this->m_index] - this->m_scrollPositions[this->m_index] < 19) {
@@ -1977,9 +1978,9 @@ void UIReplayRECControlWnd::OnCreate(int, int) {
 
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIReplayButton();
-    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index] + "b.bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index] + "b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(-100, -100);
     this->buttons[index]->SetId(ids[index]);
@@ -1989,9 +1990,9 @@ void UIReplayRECControlWnd::OnCreate(int, int) {
 
   for (int index = 2; index < 6; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index] + "b.bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index] + "a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index] + "b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(-100, -100);
     this->buttons[index]->SetId(ids[index]);
@@ -2079,9 +2080,9 @@ void UITalkboxTrapInputWnd::OnCreate(int, int) {
 
   for (int index = 0; index < 2; ++index) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
@@ -2622,9 +2623,9 @@ void UILoginWnd::CreateChannelButtons() {
 
   for (int index = 0; index < 2; ++index) {
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap((path + names[index][0] + OBFUSCATE_TEXT_NAMED(".bmp", 0xE7978FB5A94DD7FDULL, normalExtension)).c_str(), 0, 0);
-    button->SetBitmap((path + names[index][1] + OBFUSCATE_TEXT_NAMED(".bmp", 0xD97D5DBDBB2F2709ULL, overExtension)).c_str(), 1, 0);
-    button->SetBitmap((path + names[index][2] + OBFUSCATE_SOURCE_TEXT_NAMED(".bmp", 0xED796785D1DF137FULL, pressExtension)).c_str(), 2, 0);
+    button->SetBitmap((path + names[index][0] + OBFUSCATE_TEXT_NAMED(".bmp", 0xE7978FB5A94DD7FDULL, normalExtension)).c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((path + names[index][1] + OBFUSCATE_TEXT_NAMED(".bmp", 0xD97D5DBDBB2F2709ULL, overExtension)).c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((path + names[index][2] + OBFUSCATE_SOURCE_TEXT_NAMED(".bmp", 0xED796785D1DF137FULL, pressExtension)).c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
@@ -2760,9 +2761,9 @@ void UICntWnd::OnCreate(int, int) {
     const int x = this->geometry.width - 55;
     const int y = this->geometry.height - 32;
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
@@ -3165,9 +3166,9 @@ void UIPetInfoWnd::UpdateFriendlyGauge() {
 void UIMonsterInfoWnd::OnCreate(int, int) {
   const std::string prefix("유저인터페이스\\");
   auto* button = new UIBitmapButton();
-  button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), 0, 0);
-  button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-  button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+  button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(this->geometry.width - 46, this->geometry.height - 24);
   button->SetId(ID_OK);
@@ -3428,9 +3429,9 @@ void UIHomunInfoWnd::OnCreate(int, int) {
   {
     const std::string bitmap("유저인터페이스\\btn_del");
     this->button = new UIBitmapButton();
-    this->button->SetBitmap((bitmap + ".bmp").c_str(), 0, 0);
-    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), 1, 0);
-    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), 2, 0);
+    this->button->SetBitmap((bitmap + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
     this->button->Move(187, 44);
     this->button->SetId(ID_DELETE_HOMUN);
@@ -3439,9 +3440,9 @@ void UIHomunInfoWnd::OnCreate(int, int) {
   {
     const std::string bitmap("유저인터페이스\\btn_skill");
     this->button = new UIBitmapButton();
-    this->button->SetBitmap((bitmap + ".bmp").c_str(), 0, 0);
-    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), 1, 0);
-    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), 2, 0);
+    this->button->SetBitmap((bitmap + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
     this->button->Move(232, 44);
     this->button->SetId(ID_OPEN_HOMUNSKILLLIST);
@@ -3450,9 +3451,9 @@ void UIHomunInfoWnd::OnCreate(int, int) {
   {
     const std::string bitmap("유저인터페이스\\btn_feed");
     this->button = new UIBitmapButton();
-    this->button->SetBitmap((bitmap + ".bmp").c_str(), 0, 0);
-    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), 1, 0);
-    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), 2, 0);
+    this->button->SetBitmap((bitmap + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
     this->button->Move(210, 155);
     this->button->SetId(ID_FEED_TO_HOMUN);
@@ -3462,9 +3463,9 @@ void UIHomunInfoWnd::OnCreate(int, int) {
   {
     const std::string bitmap("유저인터페이스\\btn_rewrite");
     this->button = new UIBitmapButton();
-    this->button->SetBitmap((bitmap + ".bmp").c_str(), 0, 0);
-    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), 1, 0);
-    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), 2, 0);
+    this->button->SetBitmap((bitmap + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->button->SetBitmap((bitmap + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->button->SetBitmap((bitmap + "_b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
     this->button->Move(232, 21);
     this->button->SetId(ID_OK);
@@ -3704,9 +3705,9 @@ void UIPetInfoWnd::OnCreate(int, int) {
   {
     const std::string prefix("유저인터페이스\\");
     this->renameButton = new UIBitmapButton();
-    this->renameButton->SetBitmap((prefix + "btn_rewrite" + ".bmp").c_str(), 0, 0);
-    this->renameButton->SetBitmap((prefix + "btn_rewrite_a" + ".bmp").c_str(), 1, 0);
-    this->renameButton->SetBitmap((prefix + "btn_rewrite_b" + ".bmp").c_str(), 2, 0);
+    this->renameButton->SetBitmap((prefix + "btn_rewrite" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->renameButton->SetBitmap((prefix + "btn_rewrite_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->renameButton->SetBitmap((prefix + "btn_rewrite_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->renameButton->SetSize(this->renameButton->BitmapWidth(), this->renameButton->BitmapHeight());
     this->renameButton->Move(230, 21);
     this->renameButton->SetId(ID_OK);
@@ -3723,9 +3724,9 @@ void UIPetInfoWnd::OnCreate(int, int) {
     {
       const std::string prefix("유저인터페이스\\basic_interface\\");
       UIBitmapButton* button = new UIBitmapButton();
-      button->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), 0, 0);
-      button->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), 1, 0);
-      button->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), 2, 0);
+      button->SetBitmap((prefix + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      button->SetBitmap((prefix + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      button->SetBitmap((prefix + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(270 - button->BitmapWidth(), 44);
       button->SetTooltip(tooltip);
@@ -3947,9 +3948,9 @@ void UISelectServerWnd::OnCreate(int width, int height) {
     }
 
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[i][0], positions[i][1]);
     button->SetId(ids[i]);
@@ -3972,9 +3973,9 @@ void UIReplayControlWnd::OnCreate(int, int) {
 
   for (int i = 0; i < 4; ++i) {
     this->m_buttons[i] = new UIBitmapButton();
-    this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), 0, 0);
-    this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), 1, 0);
-    this->m_buttons[i]->SetBitmap((prefix + names[i] + "b.bmp").c_str(), 2, 0);
+    this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_buttons[i]->SetBitmap((prefix + names[i] + "b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_buttons[i]->SetSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
     this->m_buttons[i]->Move(positions[i][0], positions[i][1]);
     this->m_buttons[i]->SetId(ids[i]);
@@ -3982,18 +3983,18 @@ void UIReplayControlWnd::OnCreate(int, int) {
   }
 
   this->m_playButton = new UIReplayButton();
-  this->m_playButton->SetBitmap((prefix + names[4] + "a.bmp").c_str(), 0, 0);
-  this->m_playButton->SetBitmap((prefix + names[4] + "a.bmp").c_str(), 1, 0);
-  this->m_playButton->SetBitmap((prefix + names[4] + "b.bmp").c_str(), 2, 0);
+  this->m_playButton->SetBitmap((prefix + names[4] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_playButton->SetBitmap((prefix + names[4] + "a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_playButton->SetBitmap((prefix + names[4] + "b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_playButton->SetSize(this->m_playButton->BitmapWidth(), this->m_playButton->BitmapHeight());
   this->m_playButton->Move(positions[4][0], positions[4][1]);
   this->m_playButton->SetId(ids[4]);
   this->AddChild(this->m_playButton);
 
   this->m_pauseButton = new UIReplayButton();
-  this->m_pauseButton->SetBitmap((prefix + names[5] + "a.bmp").c_str(), 0, 0);
-  this->m_pauseButton->SetBitmap((prefix + names[5] + "a.bmp").c_str(), 1, 0);
-  this->m_pauseButton->SetBitmap((prefix + names[5] + "b.bmp").c_str(), 2, 0);
+  this->m_pauseButton->SetBitmap((prefix + names[5] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  this->m_pauseButton->SetBitmap((prefix + names[5] + "a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  this->m_pauseButton->SetBitmap((prefix + names[5] + "b.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   this->m_pauseButton->SetSize(this->m_pauseButton->BitmapWidth(), this->m_pauseButton->BitmapHeight());
   this->m_pauseButton->Move(positions[5][0], positions[5][1]);
   this->m_pauseButton->SetId(ids[5]);
@@ -4155,9 +4156,9 @@ void UIMessageBoxAutoreturn::Configure(const char* text, int timeout) {
 
   const std::string root("유저인터페이스\\");
   auto* button = new UIBitmapButton();
-  button->SetBitmap((root + "btn_cancel" + ".bmp").c_str(), 0, 0);
-  button->SetBitmap((root + "btn_cancel_a" + ".bmp").c_str(), 1, 0);
-  button->SetBitmap((root + "btn_cancel_b" + ".bmp").c_str(), 2, 0);
+  button->SetBitmap((root + "btn_cancel" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap((root + "btn_cancel_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap((root + "btn_cancel_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(234, 96);
   button->SetId(ID_CANCEL);
@@ -4373,9 +4374,9 @@ void UILoginWnd::OnCreate(int, int) {
 
   UIBmpTextButton* button;
   button = new UIBmpTextButton();
-  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close_normal.bmp", 0xCD8F077123FB7D6FULL, closeNormalName), 0, 0);
-  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close_over.bmp", 0x637B959D55771F69ULL, closeOverName), 1, 0);
-  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close_press.bmp", 0xD1413DBB01CD8B51ULL, closePressName), 2, 0);
+  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close_normal.bmp", 0xCD8F077123FB7D6FULL, closeNormalName), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close_over.bmp", 0x637B959D55771F69ULL, closeOverName), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close_press.bmp", 0xD1413DBB01CD8B51ULL, closePressName), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight() + 2);
   button->Move(13, 104);
   button->SetId(ID_INTRO);
@@ -4386,9 +4387,9 @@ void UILoginWnd::OnCreate(int, int) {
   this->AddChild(button);
 
   button = new UIBmpTextButton();
-  button->SetBitmap(OBFUSCATE_SOURCE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_join_normal.bmp", 0x758F1D0B4F7705B9ULL, joinNormalName), 0, 0);
-  button->SetBitmap(OBFUSCATE_SOURCE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_join_over.bmp", 0x891B232D09451965ULL, joinOverName), 1, 0);
-  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_join_press.bmp", 0xF161095D0DE18F95ULL, joinPressName), 2, 0);
+  button->SetBitmap(OBFUSCATE_SOURCE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_join_normal.bmp", 0x758F1D0B4F7705B9ULL, joinNormalName), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap(OBFUSCATE_SOURCE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_join_over.bmp", 0x891B232D09451965ULL, joinOverName), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_join_press.bmp", 0xF161095D0DE18F95ULL, joinPressName), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight() + 2);
   button->Move(87, 104);
   button->SetId(ID_MAKEACCOUNT);
@@ -4400,18 +4401,22 @@ void UILoginWnd::OnCreate(int, int) {
 
   UIBitmapButton* bitmapButton;
   bitmapButton = new UIBitmapButton();
-  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_start_normal.bmp", 0xEDC74F6D13DF71EFULL, startNormalName), 0, 0);
-  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_start_over.bmp", 0x75ADC57D87EFBD8FULL, startOverName), 1, 0);
-  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_start_press.bmp", 0x2BAD156DE3E1F9D9ULL, startPressName), 2, 0);
+  bitmapButton->SetBitmap(
+    OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_start_normal.bmp", 0xEDC74F6D13DF71EFULL, startNormalName), BUTTON_STATE_NORMAL, 0
+  );
+  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_start_over.bmp", 0x75ADC57D87EFBD8FULL, startOverName), BUTTON_STATE_HOVER, 0);
+  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_start_press.bmp", 0x2BAD156DE3E1F9D9ULL, startPressName), BUTTON_STATE_PRESSED, 0);
   bitmapButton->SetSize(bitmapButton->BitmapWidth(), bitmapButton->BitmapHeight());
   bitmapButton->Move(192, 32);
   bitmapButton->SetId(ID_LOGIN);
   this->AddChild(bitmapButton);
 
   bitmapButton = new UIBitmapButton();
-  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close2_normal.bmp", 0x2FE993D1DDE1F197ULL, exitNormalName), 0, 0);
-  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close2_over.bmp", 0x39FF7FB50DEB998FULL, exitOverName), 1, 0);
-  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close2_press.bmp", 0x2F8B0F37118D157FULL, exitPressName), 2, 0);
+  bitmapButton->SetBitmap(
+    OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close2_normal.bmp", 0x2FE993D1DDE1F197ULL, exitNormalName), BUTTON_STATE_NORMAL, 0
+  );
+  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close2_over.bmp", 0x39FF7FB50DEB998FULL, exitOverName), BUTTON_STATE_HOVER, 0);
+  bitmapButton->SetBitmap(OBFUSCATE_TEXT_NAMED("유저인터페이스\\login_interface\\bt_close2_press.bmp", 0x2F8B0F37118D157FULL, exitPressName), BUTTON_STATE_PRESSED, 0);
   bitmapButton->SetSize(bitmapButton->BitmapWidth(), bitmapButton->BitmapHeight());
   bitmapButton->Move(273, 15);
   bitmapButton->SetId(ID_EXIT);
