@@ -17,7 +17,7 @@ CView::CView() {
   this->shake.enabled = 0;
   this->skyBox = nullptr;
   this->shake.start = 0;
-  *reinterpret_cast<unsigned char*>(&this->shake.resetFlags) = 0;
+  this->shake.resetFlags = 0;
 }
 
 // OFFSET: 0x00ADAF20
