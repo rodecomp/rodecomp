@@ -231,12 +231,12 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
 
     sprintf(&g_crashString[strlen(g_crashString)], "\r\n");
     sprintf(
-      &g_crashString[strlen(g_crashString)], "stack %08x - %08x\r\n", static_cast<unsigned int>(reinterpret_cast<uintptr_t>(stack)),
-      static_cast<unsigned int>(reinterpret_cast<uintptr_t>(stack + 1024))
+      &g_crashString[strlen(g_crashString)], "stack %08x - %08x\r\n", reinterpret_cast<unsigned int>(stack),
+      reinterpret_cast<unsigned int>(stack + 1024)
     );
 
     for (int i = 0; i < 16; ++i) {
-      sprintf(&g_crashString[strlen(g_crashString)], "%08X : ", static_cast<unsigned int>(reinterpret_cast<uintptr_t>(stack)));
+      sprintf(&g_crashString[strlen(g_crashString)], "%08X : ", reinterpret_cast<unsigned int>(stack));
       for (int j = 0; j < 16; ++j) {
         sprintf(&g_crashString[strlen(g_crashString)], "%02X ", *stack);
         ++stack;
@@ -272,8 +272,8 @@ LONG WINAPI ExceptionFilter(EXCEPTION_POINTERS* exceptionInfo) {
     double privateUsage = 0.0;
 
     if (K32GetProcessMemoryInfo(GetCurrentProcess(), reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&memCounters), sizeof(memCounters))) {
-      workingSet = static_cast<double>(static_cast<uint32_t>(memCounters.WorkingSetSize >> 10));
-      privateUsage = static_cast<double>(static_cast<uint32_t>(memCounters.PrivateUsage >> 10));
+      workingSet = static_cast<double>(memCounters.WorkingSetSize >> 10);
+      privateUsage = static_cast<double>(memCounters.PrivateUsage >> 10);
     }
 
     sprintf(&g_crashString[strlen(g_crashString)], "\r\nReport Time: %I64d(%.0lf/%.0lf)\r\n", reportTime, workingSet, privateUsage);
