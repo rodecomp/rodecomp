@@ -6923,9 +6923,9 @@ struct GameModeStoredRecord0191 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t aid;
   /* 0006 */ std::uint16_t statusType;
-  /* 0008 */ int total;
-  /* 000C */ int remaining;
-  /* 0010 */ int count;
+  /* 0008 */ int duration;
+  /* 000C */ int remainingTime;
+  /* 0010 */ int value1;
   /* 0014 */ int value2;
   /* 0018 */ int value3;
 };
@@ -7009,16 +7009,16 @@ std::vector<unsigned char> CGameMode::SaveActorStates() {
       data.insert(data.end(), chunk.begin(), chunk.end());
     }
 
-    const int count = (*it)->GetMadogearType();
-    if (count > MADOGEAR_TYPE_NONE) {
+    const int madogearType = (*it)->GetMadogearType();
+    if (madogearType > MADOGEAR_TYPE_NONE) {
       GameModeStoredRecord0191 record;
       record.packetType = 0;
       record.aid = (*it)->render.accountId;
       record.statusType = EFST_MADOGEAR_TYPE;
-      record.remaining = 9999;
-      record.count = count;
+      record.remainingTime = 9999;
+      record.value1 = madogearType;
       record.value2 = 0;
-      record.total = 9999;
+      record.duration = 9999;
       record.value3 = 0;
 
       const std::vector<unsigned char> chunk = MakeFilledRecordChunk(REPLAY_CHUNK_ACTORS_STATUS_CHANGE, record);
