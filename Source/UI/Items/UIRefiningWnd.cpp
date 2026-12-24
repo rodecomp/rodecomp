@@ -461,7 +461,7 @@ void UIRefining_BtnAgain::Paint() {
     int width = this->TextWidth(LookupMessage(MSI_AGAIN), 0, 0, 12, 1, 0);
     std::uint32_t color = this->success == 1 ? 0xE1C1F : (this->m_disabled == 1 ? 0x6F4333 : 0x3E1B12);
     this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
-      (this->geometry.state == 2) + 14, LookupMessage(MSI_AGAIN), 0, 0, 12, color, 1, 0
+      (this->geometry.state == BUTTON_STATE_PRESSED) + 14, LookupMessage(MSI_AGAIN), 0, 0, 12, color, 1, 0
     );
     return;
   }
@@ -469,18 +469,18 @@ void UIRefining_BtnAgain::Paint() {
   int width = this->TextWidth(LookupMessage(MSI_AGAIN), 0, 0, 12, 1, 0);
   std::uint32_t color = this->success == 1 ? 0xE1C1F : (this->m_disabled == 1 ? 0x6F4333 : 0x3E1B12);
   this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
-    (this->geometry.state == 2) + 9, LookupMessage(MSI_AGAIN), 0, 0, 12, color, 1, 0
+    (this->geometry.state == BUTTON_STATE_PRESSED) + 9, LookupMessage(MSI_AGAIN), 0, 0, 12, color, 1, 0
   );
 
   std::string count = FormatOwnedString(LookupMessage(MSI_REFINING_RATE), this->remainingCount);
   width = this->TextWidth(count.c_str(), 0, 0, 11, 0, 0);
   this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
-    (this->geometry.state == 2) + 22, count.c_str(), 0, 0, 11, 0, 0, 0
+    (this->geometry.state == BUTTON_STATE_PRESSED) + 22, count.c_str(), 0, 0, 11, 0, 0, 0
   );
 
   width = this->TextWidth(IntToString(this->cost, 0).c_str(), 0, 0, 11, 1, 0);
   this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
-    (this->geometry.state == 2) + 38, IntToString(this->cost, 0).c_str(), 0, 0, 11, 0xFFFFFF, 1, 0
+    (this->geometry.state == BUTTON_STATE_PRESSED) + 38, IntToString(this->cost, 0).c_str(), 0, 0, 11, 0xFFFFFF, 1, 0
   );
 }
 
@@ -491,12 +491,12 @@ void UIRefining_BtnRefining::Paint() {
   int width = this->TextWidth(LookupMessage(MSI_REFINING), 0, 0, 13, 1, 0);
   std::uint32_t color = this->m_disabled == 1 ? 0x94644A : 0x3E1B12;
   this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
-    (this->geometry.state == 2) + 11, LookupMessage(MSI_REFINING), 0, 0, 12, color, 1, 0
+    (this->geometry.state == BUTTON_STATE_PRESSED) + 11, LookupMessage(MSI_REFINING), 0, 0, 12, color, 1, 0
   );
 
   if (this->m_disabled == 0) {
     width = this->TextWidth(IntToString(this->cost, 0).c_str(), 0, 0, 12, 1, 0);
-    this->DrawTextAt(83 - width, (this->geometry.state == 2) + 28, IntToString(this->cost, 0).c_str(), 0, 0, 12, 0xFFFFFF, 1, 0
+    this->DrawTextAt(83 - width, (this->geometry.state == BUTTON_STATE_PRESSED) + 28, IntToString(this->cost, 0).c_str(), 0, 0, 12, 0xFFFFFF, 1, 0
     );
   }
 }
@@ -508,7 +508,7 @@ void UIRefining_BtnReturn::Paint() {
   int width = this->TextWidth(LookupMessage(MSI_RETURN), 0, 0, 12, 1, 0);
   std::uint32_t color = this->highlighted == 1 ? 0xE1C1F : 0x3E1B12;
   this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
-    (this->geometry.state == 2) + 14, LookupMessage(MSI_RETURN), 0, 0, 12, color, 1, 0
+    (this->geometry.state == BUTTON_STATE_PRESSED) + 14, LookupMessage(MSI_RETURN), 0, 0, 12, color, 1, 0
   );
 }
 
