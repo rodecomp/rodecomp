@@ -160,7 +160,6 @@
 #include "Contents/Navigation/NavigationManager.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "Utility/Text/GroupedInteger.h"
-#include "Utility/Math/Int64Math.h"
 #include "Script/LuaScript.h"
 #include "Utility/Text/StringUtil.h"
 #include "UI/SkillDelayInfo/SkillDelayInfo.h"
@@ -5575,10 +5574,15 @@ int UISayDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   return 0;
 }
 
+// OFFSET: 0x008C6AE0
+// FUNCTION: fn_11919
+std::int64_t MaxInt64(const std::int64_t& first, const int& second) {
+  return std::max(first, static_cast<std::int64_t>(second));
+}
+
 // OFFSET: 0x008FAF50
 // FUNCTION: fn_12344
 int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  std::int64_t limited;
   switch (message) {
   case UM_SET_EXCHANGE_CHAR_NAME:
     this->partnerName = reinterpret_cast<const char*>(a);
@@ -5613,9 +5617,10 @@ int UIExchangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           break;
         }
 
-        const std::int64_t value = _atoi64(text);
-        limited = value > 0x7FFFFFFF ? 0x7FFFFFFF : value;
-        int amount = static_cast<int>(MaxInt64(limited, 0));
+        std::int64_t zeny = _atoi64(text);
+        zeny = std::min<std::int64_t>(zeny, 0x7FFFFFFF);
+        zeny = MaxInt64(zeny, 0);
+        int amount = static_cast<int>(zeny);
         if (amount < 0) {
           amount = 0;
         }
@@ -10136,7 +10141,7 @@ void UIExchangeWnd::OnProcess() {
     return;
   }
 
-  std::int64_t money = std::max<std::int64_t>(_atoi64(text), 0);
+  std::int64_t money = MaxInt64(_atoi64(text), 0);
   if (money > 1000000000) {
     if (g_windowMgr.Confirm(LookupMessage(MSI_OVERPRICE_MAX), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
       FormatGroupedInteger(1000000000LL, text, sizeof(text));
