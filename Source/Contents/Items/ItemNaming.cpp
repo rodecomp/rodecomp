@@ -112,6 +112,17 @@ __forceinline int ITEM_INFO::WriteText(char* output, int& capacity, const char* 
   return written;
 }
 
+// OFFSET: 0x006D5810
+// FUNCTION: fn_06578
+int ITEM_INFO::GetIdDisplayName(char* output, int& capacity, unsigned char consume) const {
+  const int id = std::atoi(this->itemId.c_str());
+  const ITEM_DESC& desc = FindItemDescription(id, g_itemDescriptions);
+  if (desc.identifiedName) {
+    return this->WriteText(output, capacity, desc.identifiedName, consume);
+  }
+  return this->WriteText(output, capacity, " ", consume);
+}
+
 // OFFSET: 0x006D77E0
 // FUNCTION: fn_06595
 bool ITEM_INFO::HasCards() const {
