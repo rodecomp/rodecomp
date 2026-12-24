@@ -37,25 +37,26 @@ GroundCell::GroundCell() {
 // OFFSET: 0x00AC0EA0
 // FUNCTION: fn_17573
 void GroundGeometry::HeightBounds(const int* rectangle, float& minimum, float& maximum) const {
+  enum RectangleComponent : int { minimumColumn, minimumRow, maximumColumn, maximumRow };
   bool outside = false;
 
-  if (rectangle[0] < 0 || rectangle[0] >= this->width) {
+  if (rectangle[minimumColumn] < 0 || rectangle[minimumColumn] >= this->width) {
     outside = true;
   }
 
-  if (rectangle[2] < 0 || rectangle[2] >= this->width) {
+  if (rectangle[maximumColumn] < 0 || rectangle[maximumColumn] >= this->width) {
     outside = true;
   }
 
-  if (rectangle[1] < 0 || rectangle[1] >= this->height) {
+  if (rectangle[minimumRow] < 0 || rectangle[minimumRow] >= this->height) {
     outside = true;
   }
 
-  if (rectangle[3] < 0 || rectangle[3] >= this->height) {
+  if (rectangle[maximumRow] < 0 || rectangle[maximumRow] >= this->height) {
     outside = true;
   }
 
-  if (rectangle[2] <= rectangle[0] || rectangle[3] <= rectangle[1] || outside) {
+  if (rectangle[maximumColumn] <= rectangle[minimumColumn] || rectangle[maximumRow] <= rectangle[minimumRow] || outside) {
     minimum = 0.0f;
     maximum = 0.0f;
     return;
@@ -64,8 +65,8 @@ void GroundGeometry::HeightBounds(const int* rectangle, float& minimum, float& m
   minimum = 999999.0f;
   maximum = -999999.0f;
 
-  for (int column = rectangle[0]; column <= rectangle[2]; ++column) {
-    for (int row = rectangle[1]; row <= rectangle[3]; ++row) {
+  for (int column = rectangle[minimumColumn]; column <= rectangle[maximumColumn]; ++column) {
+    for (int row = rectangle[minimumRow]; row <= rectangle[maximumRow]; ++row) {
       const GroundQuad* top = this->cells[column + row * this->width].top;
 
       if (top) {
