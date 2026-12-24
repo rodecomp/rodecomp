@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cstdlib>
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Contents/Actors/AccessoryId.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -69,8 +70,7 @@ void FuncDrawWNDChar::Draw(bool option) {
       }
 
       const FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, resource.act);
-      offset.x += anchor.x;
-      offset.y += anchor.y;
+      offset = offset + anchor;
     } else if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
       frame = this->SyncedFrame(layer);
     }
@@ -175,26 +175,14 @@ void FuncDrawWNDChar::DrawLayer(int layer, const CharacterResource& resource, co
     texture = image->surface;
   }
 
-  x += this->m_x + cell.x;
-  y += this->m_y + cell.y;
+  const int left = this->m_x + cell.x + x;
+  const int clip = __min(this->m_y + cell.y + y, 0);
+  const int top = __max(0, this->m_y + cell.y + y);
 
-  int clip = 0;
-  if (y < 0) {
-    clip = y;
-  }
-  if (y < 0) {
-    y = 0;
-  }
-
-  if (clip <= y) {
-    UIWindow* window = this->m_window;
-    const int scaleY = image->doubleHeight + 1;
-    const int scaleX = image->doubleWidth + 1;
-    auto* surface = window->geometry.surface;
-    const int height = image->height + clip;
-    surface->DrawSurface(
-      x, y, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - static_cast<float>(clip)), image->width, height,
-      cell.mirrored, scaleX, scaleY, 0
+  if (clip <= top) {
+    this->m_window->geometry.surface->DrawSurface(
+      left, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - __min(this->m_y + cell.y + y, 0)), image->width, image->height + clip,
+      cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
     );
   }
 }
