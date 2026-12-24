@@ -1165,11 +1165,11 @@ int UIMemorialDunWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
 // OFFSET: 0x0093CB60
 // FUNCTION: fn_12764
 bool UINavigationWnd::LoadRoute(int index) {
-  if (this->m_history.empty() || static_cast<unsigned int>(index) > this->m_history.size() || index < 0) {
+  if (this->m_routeFiles.empty() || static_cast<unsigned int>(index) > this->m_routeFiles.size() || index < 0) {
     return false;
   }
 
-  std::string name = this->m_history[index].c_str();
+  std::string name = this->m_routeFiles[index].c_str();
   if (name.size() == 0) {
     return false;
   }

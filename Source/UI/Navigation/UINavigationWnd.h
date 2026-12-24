@@ -56,9 +56,9 @@ protected:
   /* 00BC */ std::string m_title;
   /* 00D4 */ std::string m_subtitle;
   /* 00EC */ UIComboBoxDefWnd* m_searchType;
-  /* 00F0 */ UIEditCtrl* m_titleBar;
-  /* 00F4 */ UIListBoxNavi* m_routePanel;
-  /* 00F8 */ UIListBoxNavi* m_searchPanel;
+  /* 00F0 */ UIEditCtrl* m_searchEdit;
+  /* 00F4 */ UIListBoxNavi* m_searchPanel;
+  /* 00F8 */ UIListBoxNavi* m_routePanel;
   union {
     /* 00FC */ UIBitmapButton* m_buttons[6];
     struct {
@@ -76,7 +76,7 @@ protected:
   /* 0120 */ UIBitmapButton* m_helpButton;
   /* 0124 */ NavigationWindowInfo* m_saved;
   /* 0128 */ UIResizer* m_resizer;
-  /* 012C */ std::vector<std::string> m_history;
+  /* 012C */ std::vector<std::string> m_routeFiles;
 
 };
 

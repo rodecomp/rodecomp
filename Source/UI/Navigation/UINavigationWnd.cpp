@@ -49,24 +49,24 @@ UINavigationWnd::UINavigationWnd() : UIFrameWnd(0) {
 // OFFSET: 0x00921A70
 // FUNCTION: fn_12643
 void UINavigationWnd::OnCreate(int width, int height) {
-  this->m_routePanel = new UIListBoxNavi();
-  this->m_routePanel->SetSize(215, 96);
-  this->m_routePanel->backgroundRed = 210;
-  this->m_routePanel->backgroundGreen = 210;
-  this->m_routePanel->backgroundBlue = 210;
-  this->m_routePanel->SetId(ID_SELECT_ITEM);
-  this->m_routePanel->Move(-1000, -1000);
-  this->AddChild(this->m_routePanel);
-
   this->m_searchPanel = new UIListBoxNavi();
   this->m_searchPanel->SetSize(215, 96);
   this->m_searchPanel->backgroundRed = 210;
   this->m_searchPanel->backgroundGreen = 210;
   this->m_searchPanel->backgroundBlue = 210;
-  this->m_searchPanel->SetId(NAVI_SEARCH_LIST);
+  this->m_searchPanel->SetId(ID_SELECT_ITEM);
   this->m_searchPanel->Move(-1000, -1000);
-  this->m_searchPanel->SetDefaultLineColor(0x1414F0);
   this->AddChild(this->m_searchPanel);
+
+  this->m_routePanel = new UIListBoxNavi();
+  this->m_routePanel->SetSize(215, 96);
+  this->m_routePanel->backgroundRed = 210;
+  this->m_routePanel->backgroundGreen = 210;
+  this->m_routePanel->backgroundBlue = 210;
+  this->m_routePanel->SetId(NAVI_SEARCH_LIST);
+  this->m_routePanel->Move(-1000, -1000);
+  this->m_routePanel->SetDefaultLineColor(0x1414F0);
+  this->AddChild(this->m_routePanel);
 
   std::string base = "유저인터페이스\\";
 
@@ -124,23 +124,23 @@ void UINavigationWnd::OnCreate(int width, int height) {
   this->m_searchType->AddOption(LookupMessage(MSI_NAVIGATION_NPC), 0);
   this->m_searchType->AddOption(LookupMessage(MSI_NAVIGATION_MOB), 0);
 
-  this->m_titleBar = new UIEditCtrl();
-  this->m_titleBar->SetSize(226, 18);
-  this->m_titleBar->Move(-1000, -1000);
-  this->m_titleBar->maximum = 60;
-  this->m_titleBar->Background(232, 232, 232);
-  this->m_titleBar->Border(200, 100, 100);
-  this->m_titleBar->flat = 0;
-  UIEditCtrl* edit = this->m_titleBar;
+  this->m_searchEdit = new UIEditCtrl();
+  this->m_searchEdit->SetSize(226, 18);
+  this->m_searchEdit->Move(-1000, -1000);
+  this->m_searchEdit->maximum = 60;
+  this->m_searchEdit->Background(232, 232, 232);
+  this->m_searchEdit->Border(200, 100, 100);
+  this->m_searchEdit->flat = 0;
+  UIEditCtrl* edit = this->m_searchEdit;
   const char* tooltip = LookupMessage(MSI_NAVIGATION_SETSTRING);
   if (tooltip) {
     edit->tooltip = std::string_view(tooltip);
   }
-  this->AddChild(this->m_titleBar);
+  this->AddChild(this->m_searchEdit);
   if (g_replayAnimationScaling) {
-    UIEditCtrl* titleBar = this->m_titleBar;
-    titleBar->disabled = 1;
-    titleBar->Invalidate();
+    UIEditCtrl* searchEdit = this->m_searchEdit;
+    searchEdit->disabled = 1;
+    searchEdit->Invalidate();
   }
 
   this->m_includeObjects = new UICheckBox();
@@ -183,8 +183,8 @@ void UINavigationWnd::OnLBtnUp(int x, int y) {
 // OFFSET: 0x0093DAB0
 // FUNCTION: fn_12770
 void UINavigationWnd::LayoutTabs() {
-  this->m_routePanel->Move(-1000, -1000);
   this->m_searchPanel->Move(-1000, -1000);
+  this->m_routePanel->Move(-1000, -1000);
   this->m_routeFooter->Move(-1000, -1000);
   this->m_searchFooter->Move(-1000, -1000);
 
@@ -192,12 +192,12 @@ void UINavigationWnd::LayoutTabs() {
   if (!g_navigationManager.expandedMap) {
     UIWindow* footer;
     if (g_navigationManager.displayMode == NAVIGATION_DISPLAY_ROUTE) {
-      this->m_searchPanel->Move(x, 37);
-      this->m_searchPanel->Invalidate();
-      footer = this->m_searchFooter;
-    } else {
       this->m_routePanel->Move(x, 37);
       this->m_routePanel->Invalidate();
+      footer = this->m_searchFooter;
+    } else {
+      this->m_searchPanel->Move(x, 37);
+      this->m_searchPanel->Invalidate();
       footer = this->m_routeFooter;
     }
     footer->Move(x, this->geometry.height - 41);
@@ -308,14 +308,14 @@ void UINavigationWnd::AnimatePreview() {
 // OFFSET: 0x00916F30
 // FUNCTION: fn_51377
 void UINavigationWnd::ResetRouteColors() {
-  this->m_searchPanel->ResetLineColors();
-  this->m_searchPanel->Invalidate();
+  this->m_routePanel->ResetLineColors();
+  this->m_routePanel->Invalidate();
 }
 
 // OFFSET: 0x0093E150
 // FUNCTION: fn_12775
 void UINavigationWnd::RefreshRouteList() {
-  this->m_searchPanel->Clear();
+  this->m_routePanel->Clear();
   this->ResetRouteColors();
 
   const int nodeCount = g_navigationManager.NodeCount();
@@ -380,7 +380,7 @@ void UINavigationWnd::RefreshRouteList() {
   }
 
   this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NAVIGATION_GOINFO)), 0, 0);
-  this->m_searchPanel->SetLineOffset(lineOffset);
+  this->m_routePanel->SetLineOffset(lineOffset);
 
   CNavi_Link* previous = nullptr;
   for (int index = 0; index < nodeCount; ++index) {
@@ -439,13 +439,13 @@ void UINavigationWnd::RefreshRouteList() {
 
   if (g_navigationManager.GetSelectedNode() == -1) {
     if (g_navigationManager.GetRouteFlag()) {
-      this->m_searchPanel->SetLineColor(nodeCount, 1);
-      this->m_searchPanel->Invalidate();
+      this->m_routePanel->SetLineColor(nodeCount, 1);
+      this->m_routePanel->Invalidate();
     }
   } else {
     const int selected = g_navigationManager.GetSelectedNode();
-    this->m_searchPanel->SetLineColor(selected, 1);
-    this->m_searchPanel->Invalidate();
+    this->m_routePanel->SetLineColor(selected, 1);
+    this->m_routePanel->Invalidate();
   }
 }
 
@@ -488,14 +488,14 @@ void UINavigationWnd::ApplyMinimized() {
     this->m_allowGates->Move(-1000, -1000);
     this->m_includeObjects->Move(-1000, -1000);
     this->m_allowWarps->Move(-1000, -1000);
-    this->m_titleBar->Move(-1000, -1000);
+    this->m_searchEdit->Move(-1000, -1000);
   } else {
     if (this->m_saved->expanded) {
       this->m_saved->width = 272;
-      this->m_titleBar->Resize(226, 18);
+      this->m_searchEdit->Resize(226, 18);
     } else {
       this->m_saved->width = 228;
-      this->m_titleBar->Resize(182, 18);
+      this->m_searchEdit->Resize(182, 18);
     }
     this->Resize(this->m_saved->width, this->m_saved->height);
 
@@ -509,8 +509,8 @@ void UINavigationWnd::ApplyMinimized() {
     }
     this->Move(std::ranges::max(x, 0), std::ranges::max(y, 0));
 
-    this->m_routePanel->Resize(215, this->geometry.height - 78);
     this->m_searchPanel->Resize(215, this->geometry.height - 78);
+    this->m_routePanel->Resize(215, this->geometry.height - 78);
     this->m_resizer->Move(this->geometry.width - 14, this->geometry.height - 14);
     this->m_helpButton->Move(this->geometry.width - 42, 3);
     this->m_closeButton->Move(this->geometry.width - 14, 3);
@@ -540,7 +540,7 @@ void UINavigationWnd::ApplyMinimized() {
     this->m_allowGates->Move(this->geometry.width - 136, this->geometry.height - 37);
     this->m_includeObjects->Move(this->geometry.width - 186, this->geometry.height - 37);
     this->m_allowWarps->Move(this->geometry.width - 136, this->geometry.height - 21);
-    this->m_titleBar->Move(65, 18);
+    this->m_searchEdit->Move(65, 18);
   }
 }
 
@@ -718,8 +718,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       return 0;
     }
     case ID_SEARCH:
-      if (this->m_titleBar->Length() != 0) {
-        g_navigationManager.searchText = this->m_titleBar->Text();
+      if (this->m_searchEdit->Length() != 0) {
+        g_navigationManager.searchText = this->m_searchEdit->Text();
         g_navigationManager.RefreshSearch();
         this->SendMsg(this, UM_COMMAND, ID_BUTTON2, 0, 0, 0);
         if (g_windowMgr.modal) {
@@ -730,11 +730,11 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       break;
     case ID_SELECT_ITEM:
       if (g_replayAnimationScaling == 0) {
-        argument2 = this->m_routePanel->selected;
+        argument2 = this->m_searchPanel->selected;
       }
       if (argument2 != -1) {
         this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
-        const int index = static_cast<int>(argument2) - this->m_routePanel->LineOffset();
+        const int index = static_cast<int>(argument2) - this->m_searchPanel->LineOffset();
         if (index >= 0 && g_navigationManager.SelectState(index)) {
           if (g_windowMgr.modal) {
             g_windowMgr.modal->RefreshWorldMapSelection();
@@ -813,11 +813,11 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       this->ClearHistory();
 
       const std::string directory = FormatOwnedString("%s\\Navigationdata\\", g_applicationDirectory);
-      EnumerateFileNames(this->m_history, directory.c_str(), "*.txt");
-      const int count = static_cast<int>(this->m_history.size());
+      EnumerateFileNames(this->m_routeFiles, directory.c_str(), "*.txt");
+      const int count = static_cast<int>(this->m_routeFiles.size());
       if (count != 0) {
         UIWindow* historyWindow = g_windowMgr.EnsureWindow(WID_COMBOBOXWND);
-        for (std::vector<std::string>::iterator it = this->m_history.begin(); it != this->m_history.end(); ++it) {
+        for (std::vector<std::string>::iterator it = this->m_routeFiles.begin(); it != this->m_routeFiles.end(); ++it) {
           historyWindow->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(it->c_str()), 0, 0, 0);
         }
 
@@ -855,11 +855,11 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       break;
     case NAVI_SEARCH_LIST:
       if (g_replayAnimationScaling == 0) {
-        argument2 = this->m_searchPanel->selected;
+        argument2 = this->m_routePanel->selected;
       }
       if (argument2 != -1) {
         this->RecordResponse(NAVI_SEARCH_LIST, argument2, argument3, argument4);
-        if (g_navigationManager.SelectTarget(static_cast<int>(argument2) - this->m_searchPanel->LineOffset())) {
+        if (g_navigationManager.SelectTarget(static_cast<int>(argument2) - this->m_routePanel->LineOffset())) {
           if (g_windowMgr.modal) {
             g_windowMgr.modal->RefreshWorldMapSelection();
           }
@@ -890,15 +890,15 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
   case UM_ADDITEM:
     switch (argument1) {
     case ID_SELECT_ITEM:
-      this->m_routePanel->AddLine(reinterpret_cast<const char*>(argument2));
+      this->m_searchPanel->AddLine(reinterpret_cast<const char*>(argument2));
       break;
     case NAVI_SEARCH_LIST:
-      this->m_searchPanel->AddLine(reinterpret_cast<const char*>(argument2));
+      this->m_routePanel->AddLine(reinterpret_cast<const char*>(argument2));
       break;
     }
   case UM_DEFPUSH:
-    if (this->m_titleBar == sender && this->m_titleBar->Length() > 0) {
-      this->SendMsg(this->m_titleBar, UM_COMMAND, ID_SEARCH, 0, 0, 0);
+    if (this->m_searchEdit == sender && this->m_searchEdit->Length() > 0) {
+      this->SendMsg(this->m_searchEdit, UM_COMMAND, ID_SEARCH, 0, 0, 0);
       return 0;
     }
   case UM_RESIZE:
@@ -934,7 +934,7 @@ std::string UINavigationWnd::MobAmountText(int flag) {
 // OFFSET: 0x0091EB10
 // FUNCTION: fn_51011
 void UINavigationWnd::RestoreSearch() {
-  this->m_titleBar->SetText(g_navigationManager.searchText.c_str());
+  this->m_searchEdit->SetText(g_navigationManager.searchText.c_str());
   this->m_searchType->Select(g_navigationManager.searchType);
   this->FillRouteList();
   this->RefreshRouteList();
@@ -950,8 +950,8 @@ void UINavigationWnd::RestoreSearch() {
 // OFFSET: 0x0093D620
 // FUNCTION: fn_12769
 void UINavigationWnd::FillRouteList() {
-  this->m_routePanel->Invalidate();
-  this->m_routePanel->Clear();
+  this->m_searchPanel->Invalidate();
+  this->m_searchPanel->Clear();
   if (g_navigationManager.StateCount() == 0) {
     return;
   }
@@ -960,7 +960,7 @@ void UINavigationWnd::FillRouteList() {
   std::memset(text, 0, sizeof(text));
   std::sprintf(text, LookupMessage(MSI_NAVIGATION_SEARCHRESULT_D), g_navigationManager.StateCount());
   this->SendMsg(nullptr, UM_ADDITEM, ID_SELECT_ITEM, reinterpret_cast<std::intptr_t>(text), 0, 0);
-  this->m_routePanel->SetLineOffset(1);
+  this->m_searchPanel->SetLineOffset(1);
 
   for (int index = 0; index < g_navigationManager.StateCount(); ++index) {
     std::memset(text, 0, sizeof(text));
@@ -994,10 +994,10 @@ void UINavigationWnd::FillRouteList() {
 // OFFSET: 0x00917000
 // FUNCTION: fn_12587
 bool UINavigationWnd::ClearHistory() {
-  for (std::vector<std::string>::iterator it = this->m_history.begin(); it != this->m_history.end(); ++it) {
+  for (std::vector<std::string>::iterator it = this->m_routeFiles.begin(); it != this->m_routeFiles.end(); ++it) {
     it->clear();
   }
-  this->m_history.clear();
+  this->m_routeFiles.clear();
   return true;
 }
 
@@ -1008,6 +1008,6 @@ UINavigationWnd::~UINavigationWnd() = default;
 // OFFSET: 0x00916070
 // FUNCTION: fn_51529
 void UINavigationWnd::SetSearchLineColor(int line, std::uint32_t color) {
-  this->m_searchPanel->SetLineColor(line, color);
-  this->m_searchPanel->Invalidate();
+  this->m_routePanel->SetLineColor(line, color);
+  this->m_routePanel->Invalidate();
 }
