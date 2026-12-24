@@ -37,10 +37,11 @@ __declspec(noinline) void UIWindow::DrawRoundedOutline(int x, int y, int width, 
 // OFFSET: 0x00A7BC30
 // FUNCTION: fn_16937
 void UIWindow::DrawRectOutline(int x, int y, int width, int height, std::uint32_t color) {
-  this->FillRegion(x, y, width, 1, color);
-  this->FillRegion(x, y, 1, height, color);
-  this->FillRegion(((x + width) - 1), y, 1, height, color);
-  this->FillRegion(x, ((y + height) - 1), width, 1, color);
+  constexpr int strokeWidth = 1;
+  this->FillRegion(x, y, width, strokeWidth, color);
+  this->FillRegion(x, y, strokeWidth, height, color);
+  this->FillRegion(((x + width) - strokeWidth), y, strokeWidth, height, color);
+  this->FillRegion(x, ((y + height) - strokeWidth), width, strokeWidth, color);
 }
 
 // OFFSET: 0x00A7C3E0
