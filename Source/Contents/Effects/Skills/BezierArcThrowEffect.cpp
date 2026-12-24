@@ -157,8 +157,7 @@ void CBezierArcThrowEffect::OnProcess() {
   const vector3d actorPos = actor->placement.position;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
   vector3d actorView{TransformToView(view, actorPos)};
-  float targetViewX;
-  targetViewX = this->m_target.y * view.values[3] + this->m_target.x * view.values[0] + this->m_target.z * view.values[6] + view.values[9];
+  const float targetViewX = this->m_target.y * view.values[3] + this->m_target.x * view.values[0] + this->m_target.z * view.values[6] + view.values[9];
 
   if (targetViewX >= actorView.x) {
     rotation.MakeYRotation(240.0f / 180.0f * 3.141592f);
