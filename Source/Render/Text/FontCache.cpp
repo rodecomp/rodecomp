@@ -9,7 +9,8 @@
 
 namespace {
   // STATIC: 0x01311F00
-  const char* const primary[] = {
+  // GLOBAL: gl_21911
+  const char* primary[] = {
     "\xB1\xBC\xB8\xB2",
     "Arial",
     "\x82l\x82r \x82o\x83S\x83V\x83"
@@ -25,7 +26,8 @@ namespace {
     "Tahoma"
   };
   // STATIC: 0x01311ED0
-  const char* const fallback[] = {"Gulim", "Arial", "MS Gothic", "SimSun", "MingLiU", "Tahoma", "Arial", "Verdana", "Verdana", "Arial", "Arial", "Tahoma"};
+  // GLOBAL: gl_21910
+  const char* fallback[] = {"Gulim", "Arial", "MS Gothic", "SimSun", "MingLiU", "Tahoma", "Arial", "Verdana", "Verdana", "Arial", "Arial", "Tahoma"};
 
   // OFFSET: 0x0054F2C0
   // FUNCTION: fn_01956
