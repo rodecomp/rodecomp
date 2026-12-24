@@ -101,9 +101,7 @@ C3dAnimModelRes::C3dAnimModelRes() {
   this->animationLength = 0;
   this->speed = 1.0f;
   this->shade = ANIMATED_MODEL_SHADE_SMOOTH;
-  this->origin.x = 0.0f;
-  this->origin.y = 0.0f;
-  this->origin.z = 0.0f;
+  this->origin.Set(0.0f, 0.0f, 0.0f);
   this->unknown_0150 = 0;
   this->alpha = 255;
 }
@@ -161,7 +159,7 @@ bool C3dAnimModelRes::Load(const char* name) {
 
   if (major == 1 && minor >= 2) {
     file.Read(&this->speed, 4);
-    file.Read(&this->origin, 12);
+    file.Read(&this->origin, sizeof(this->origin));
   }
 
   if (major == 1 && minor == 3) {
@@ -457,7 +455,7 @@ bool C3dGrannyModelRes::Load(const char* name) {
 }
 
 // INLINED
-C3dAnimModelRes::C3dAnimModelRes(const char* extension, const char* prefix) : origin{0.0f, 0.0f, 0.0f} {
+C3dAnimModelRes::C3dAnimModelRes(const char* extension, const char* prefix) {
   ResourceMgr::Instance().Register(extension, prefix, this);
 }
 

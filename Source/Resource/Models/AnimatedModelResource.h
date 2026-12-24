@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_RESOURCE_MODELS_ANIMATEDMODELRESOURCE_H
 
 #include "Resource/Models/ModelResource.h"
+#include "Utility/Math/Vector3d.h"
 
 enum AnimatedModelShadeType : int { ANIMATED_MODEL_SHADE_NONE = 0, ANIMATED_MODEL_SHADE_FLAT = 1, ANIMATED_MODEL_SHADE_SMOOTH = 2 };
 
@@ -69,12 +70,6 @@ struct AnimatedModelNode {
 private:
 };
 
-struct AnimatedModelOrigin {
-  float x = 0.0f;
-  float y;
-  float z;
-};
-
 class C3dAnimModelRes : public CRes {
 public:
   C3dAnimModelRes();
@@ -94,7 +89,7 @@ public:
   /* 0148 */ int animationLength;
   /* 014C */ float speed;
   /* 0150 */ std::uint32_t unknown_0150;
-  /* 0154 */ AnimatedModelOrigin origin;
+  /* 0154 */ ZeroVector3d origin;
   /* 0160 */ std::uint32_t alpha;
 };
 
