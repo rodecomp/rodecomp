@@ -21,7 +21,7 @@
 UIGuild_Storage_Log::UIGuild_Storage_Log() : UIFrameWnd(0) {
   this->m_category = 0;
   this->m_offset = 0;
-  this->m_state = 1;
+  this->m_row = 1;
   this->m_logTextHeight = 0;
   const auto initCounts = [this]() {
     const int first = static_cast<int>(g_session.guildStorageAllLogs.size());
@@ -45,9 +45,9 @@ UIGuild_Storage_Log::~UIGuild_Storage_Log() {
   g_session.guildStorageAllLogs.clear();
   g_session.guildStorageDepositLogs.clear();
   g_session.guildStorageWithdrawLogs.clear();
-  this->m_rowFlags.clear();
+  this->m_operations.clear();
   this->m_offset = 0;
-  this->m_state = 1;
+  this->m_row = 1;
   this->m_logTextHeight = 0;
   this->m_page = 1;
   for (int i = 0; i < 3; ++i) {
@@ -56,8 +56,8 @@ UIGuild_Storage_Log::~UIGuild_Storage_Log() {
 }
 
 // INLINED
-static unsigned PreviousOffset(int state, const unsigned& offset) {
-  if (state == 11) {
+static unsigned PreviousOffset(int row, const unsigned& offset) {
+  if (row == 11) {
     return std::max(0u, offset - 20);
   }
   return std::max(0u, offset - offset % 10 - 10);
@@ -69,7 +69,7 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
   const auto select = [this](int category) {
     this->m_category = category;
     this->m_page = 1;
-    this->m_state = 1;
+    this->m_row = 1;
     this->m_logTextHeight = 0;
     this->m_offset = 0;
   };
@@ -94,10 +94,10 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         break;
       }
 
-      this->m_state = 1;
+      this->m_row = 1;
       this->m_page = page + 1;
       this->m_logTextHeight = 0;
-      this->m_rowFlags.clear();
+      this->m_operations.clear();
       this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
       return 0;
     }
@@ -105,13 +105,13 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     case ID_PREV: {
       const unsigned page = this->m_page;
       if (page > 1) {
-        const int state = this->m_state;
-        this->m_state = 1;
+        const int row = this->m_row;
+        this->m_row = 1;
         this->m_logTextHeight = 0;
 
-        this->m_offset = PreviousOffset(state, this->m_offset);
+        this->m_offset = PreviousOffset(row, this->m_offset);
         this->m_page = std::max(1u, page - 1);
-        this->m_rowFlags.clear();
+        this->m_operations.clear();
         this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
         return 0;
       }
@@ -123,16 +123,16 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 
   case UM_TAB:
     select(a);
-    this->m_rowFlags.clear();
+    this->m_operations.clear();
     this->SendMsg(this, UM_REFRESH, 0, 0, 0, 0);
     return 0;
 
   case UM_REFRESH:
     for (int i = 0; i < 10; ++i) {
-      this->m_dateTexts[i]->SetText("", 0);
-      this->m_nameTexts[i]->SetText("", 0);
       this->m_itemTexts[i]->SetText("", 0);
       this->m_countTexts[i]->SetText("", 0);
+      this->m_userTexts[i]->SetText("", 0);
+      this->m_timeTexts[i]->SetText("", 0);
     }
 
     this->Invalidate();
@@ -148,32 +148,32 @@ __forceinline void UIGuild_Storage_Log::FillLogRows(const std::vector<GuildStora
   auto it = logs.begin();
   char number[256];
   std::memset(number, 0, 255);
-  for (; it != logs.end(); ++this->m_state, ++it, ++this->m_offset) {
-    if (static_cast<unsigned>(this->m_state) >= 11 || this->m_offset >= this->m_categoryCounts[index]) {
+  for (; it != logs.end(); ++this->m_row, ++it, ++this->m_offset) {
+    if (static_cast<unsigned>(this->m_row) >= 11 || this->m_offset >= this->m_categoryCounts[index]) {
       break;
     }
 
-    std::string date;
-    date = logs[this->m_offset].itemName;
-    this->m_rowFlags.push_back(logs[this->m_offset].operation);
+    std::string itemName;
+    itemName = logs[this->m_offset].itemName;
+    this->m_operations.push_back(logs[this->m_offset].operation);
     _itoa(logs[this->m_offset].quantity, number, 10);
 
     if (logs[this->m_offset].category == 1) {
-      this->m_dateTexts[this->m_state - 1]->SetColor(255, 0, 0);
-      this->m_nameTexts[this->m_state - 1]->SetColor(255, 0, 0);
-      this->m_itemTexts[this->m_state - 1]->SetColor(255, 0, 0);
-      this->m_countTexts[this->m_state - 1]->SetColor(255, 0, 0);
+      this->m_itemTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_countTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_userTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_timeTexts[this->m_row - 1]->SetColor(255, 0, 0);
     } else {
-      this->m_dateTexts[this->m_state - 1]->SetColor(0, 0, 0);
-      this->m_nameTexts[this->m_state - 1]->SetColor(0, 0, 0);
-      this->m_itemTexts[this->m_state - 1]->SetColor(0, 0, 0);
-      this->m_countTexts[this->m_state - 1]->SetColor(0, 0, 0);
+      this->m_itemTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_countTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_userTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_timeTexts[this->m_row - 1]->SetColor(0, 0, 0);
     }
 
-    this->m_dateTexts[this->m_state - 1]->SetTextFitted(date.c_str());
-    this->m_nameTexts[this->m_state - 1]->SetTextFitted(number);
-    this->m_itemTexts[this->m_state - 1]->SetTextFitted(logs[this->m_offset].characterName);
-    this->m_countTexts[this->m_state - 1]->SetTextFitted(logs[this->m_offset].timestamp);
+    this->m_itemTexts[this->m_row - 1]->SetTextFitted(itemName.c_str());
+    this->m_countTexts[this->m_row - 1]->SetTextFitted(number);
+    this->m_userTexts[this->m_row - 1]->SetTextFitted(logs[this->m_offset].characterName);
+    this->m_timeTexts[this->m_row - 1]->SetTextFitted(logs[this->m_offset].timestamp);
     this->m_logTextHeight += 15;
   }
 }
@@ -235,7 +235,7 @@ void UIGuild_Storage_Log::Paint() {
   this->FillRows();
 
   int row = 0;
-  for (auto it = this->m_rowFlags.begin(); it != this->m_rowFlags.end(); ++it, ++row) {
+  for (auto it = this->m_operations.begin(); it != this->m_operations.end(); ++it, ++row) {
     this->DrawBitmap(6, 60 + 15 * row, *it != 1 ? out : in, true);
   }
 }

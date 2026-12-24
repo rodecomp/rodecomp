@@ -48,29 +48,29 @@ void UIGuild_Storage_Log::OnCreate(int width, int height) {
 
   int y = 60;
   for (int row = 0; row < 10; ++row) {
-    this->m_dateTexts[row] = new UIStaticText();
-    this->m_dateTexts[row]->SetSize(100, 15);
-    this->m_dateTexts[row]->SetTextFitted("");
-    this->m_dateTexts[row]->Move(50, y);
-    this->AddChild(this->m_dateTexts[row]);
-
-    this->m_nameTexts[row] = new UIStaticText();
-    this->m_nameTexts[row]->SetSize(20, 15);
-    this->m_nameTexts[row]->SetTextFitted("");
-    this->m_nameTexts[row]->Move(150, y);
-    this->AddChild(this->m_nameTexts[row]);
-
     this->m_itemTexts[row] = new UIStaticText();
-    this->m_itemTexts[row]->SetSize(80, 15);
+    this->m_itemTexts[row]->SetSize(100, 15);
     this->m_itemTexts[row]->SetTextFitted("");
-    this->m_itemTexts[row]->Move(190, y);
+    this->m_itemTexts[row]->Move(50, y);
     this->AddChild(this->m_itemTexts[row]);
 
     this->m_countTexts[row] = new UIStaticText();
-    this->m_countTexts[row]->SetSize(130, 15);
+    this->m_countTexts[row]->SetSize(20, 15);
     this->m_countTexts[row]->SetTextFitted("");
-    this->m_countTexts[row]->Move(280, y);
+    this->m_countTexts[row]->Move(150, y);
     this->AddChild(this->m_countTexts[row]);
+
+    this->m_userTexts[row] = new UIStaticText();
+    this->m_userTexts[row]->SetSize(80, 15);
+    this->m_userTexts[row]->SetTextFitted("");
+    this->m_userTexts[row]->Move(190, y);
+    this->AddChild(this->m_userTexts[row]);
+
+    this->m_timeTexts[row] = new UIStaticText();
+    this->m_timeTexts[row]->SetSize(130, 15);
+    this->m_timeTexts[row]->SetTextFitted("");
+    this->m_timeTexts[row]->Move(280, y);
+    this->AddChild(this->m_timeTexts[row]);
 
     y += 15;
   }
