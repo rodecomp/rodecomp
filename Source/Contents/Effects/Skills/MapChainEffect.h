@@ -32,7 +32,7 @@ public:
   void UpdateParticleGeometry(CParticle* particle);
   __forceinline void ResetParticle(CParticle* particle);
   void UpdateParticle(CParticle* particle);
-  static void __stdcall RenderParticle(CParticle* particle);
+  void RenderParticle(CParticle* particle);
 
   /* 00CC */ MapChainPoint corners[2];
   /* 00E4 */ std::vector<CParticle*> particles;

@@ -340,7 +340,7 @@ void CMapChainEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x00B4B800
 // FUNCTION: fn_45982
-void __stdcall CMapChainEffect::RenderParticle(CParticle* particle) {
+void CMapChainEffect::RenderParticle(CParticle* particle) {
   if (!particle || particle->columnIndex <= 0) {
     return;
   }
@@ -364,6 +364,6 @@ void __stdcall CMapChainEffect::RenderParticle(CParticle* particle) {
 // FUNCTION: fn_18953
 void CMapChainEffect::Render() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CMapChainEffect::RenderParticle(*it);
+    this->RenderParticle(*it);
   }
 }
