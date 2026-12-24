@@ -1653,9 +1653,9 @@ static __forceinline void AppendReplayChunk(std::vector<unsigned char>& data, co
 void UIWindowMgr::DrawCenteredBackground() {
   this->framesInvalidated = 0;
   if (this->backgroundSurface) {
-    int x = static_cast<int>(GetRenderSystemHolder()->Width() - this->screenWidth) / 2;
+    int x = (GetRenderSystemHolder()->Width() - this->screenWidth) / 2;
     int height = this->screenHeight;
-    int y = static_cast<int>(GetRenderSystemHolder()->Height() - height) / 2;
+    int y = (GetRenderSystemHolder()->Height() - height) / 2;
     this->backgroundSurface->Stretch(x, y, this->screenWidth, height);
   }
 }

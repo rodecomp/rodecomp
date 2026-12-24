@@ -58,10 +58,10 @@ void CMouse::Reset() {
 // OFFSET: 0x00637200
 // FUNCTION: fn_04728
 int CMouse::Center() {
-  const int halfWidth = static_cast<int>(GetRenderSystemHolder()->Width()) / 2;
+  const int halfWidth = GetRenderSystemHolder()->Width() / 2;
   this->pendingX = halfWidth;
   this->x = halfWidth;
-  const int halfHeight = static_cast<int>(GetRenderSystemHolder()->Height()) / 2;
+  const int halfHeight = GetRenderSystemHolder()->Height() / 2;
   this->pendingY = halfHeight;
   this->y = halfHeight;
 

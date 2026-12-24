@@ -47,8 +47,8 @@ struct RenderSystemHolder {
   }
 
   CTexture* BackBufferTexture() const;
-  std::uint32_t Width() const;
-  std::uint32_t Height() const;
+  int Width() const;
+  int Height() const;
   bool IsWindowed() const;
   HRESULT TestDevice() const;
   HRESULT Present(bool option) const;

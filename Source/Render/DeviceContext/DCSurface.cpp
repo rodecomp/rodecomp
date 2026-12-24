@@ -129,13 +129,13 @@ CTexture* RenderSystemHolder::BackBufferTexture() const {
 
 // OFFSET: 0x0056A290
 // FUNCTION: fn_02288
-std::uint32_t RenderSystemHolder::Height() const {
+int RenderSystemHolder::Height() const {
   return this->system ? this->system->Height() : 0;
 }
 
 // OFFSET: 0x0056A690
 // FUNCTION: fn_02292
-std::uint32_t RenderSystemHolder::Width() const {
+int RenderSystemHolder::Width() const {
   return this->system ? this->system->Width() : 0;
 }
 
