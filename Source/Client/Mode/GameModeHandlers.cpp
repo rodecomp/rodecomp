@@ -1,5 +1,6 @@
 #include "Client/Mode/GameModeEnums.h"
 #include "UI/Items/UIItemCollectionWnd.h"
+#include "UI/Menu/UIMenuIconWnd.h"
 #include "UI/Status/UIPetInfoWnd.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Schedule/TimeScheduler.h"
@@ -2470,7 +2471,7 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
         store = g_rodexMailStore;
         if (store->unreadCount == 0) {
           if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_MAIL, 0, 0);
           }
           store = g_rodexMailStore;
         }
@@ -2724,7 +2725,7 @@ void CGameMode::ReceiveAchievementUpdate(
     this->achievementBalloon->Move(0, 50);
     g_effectMgr->Spawn(g_session.m_aid, EF_ACH_COMPLETE, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0x1D9, 1, 0);
+      window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_ACHIEVEMENT, 1, 0);
     }
   }
 

@@ -12,6 +12,7 @@
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/ActorEnums.h"
+#include "UI/Menu/UIMenuIconWnd.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Client/Application/Launcher.h"
@@ -607,7 +608,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
         if (g_rodexMailStore->unreadCount == 0) {
           UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND);
           if (window) {
-            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_MAIL, 0, 0);
           }
         }
       }
@@ -623,7 +624,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
         if (g_rodexMailStore->unreadCount == 0) {
           UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND);
           if (window) {
-            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_MAIL, 0, 0);
           }
         }
       }
@@ -639,7 +640,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
         if (g_rodexMailStore->unreadCount == 0) {
           UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND);
           if (window) {
-            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_MAIL, 0, 0);
           }
         }
       }
@@ -5978,7 +5979,7 @@ mailIt = g_rodexMailStore->m_mails2.find(mailId); if (mailIt != g_rodexMailStore
         --g_rodexMailStore->unreadCount;
         if (g_rodexMailStore->unreadCount == 0) {
           if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 476, 0, 0);
+            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_MAIL, 0, 0);
           }
         }
       }
