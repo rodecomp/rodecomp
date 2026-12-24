@@ -82,7 +82,7 @@ void CEffectMaker::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     return;
   }
 
-  const WorldEffectRecord* record = reinterpret_cast<const WorldEffectRecord*>(static_cast<std::intptr_t>(b));
+  const WorldEffectRecord* record = reinterpret_cast<const WorldEffectRecord*>(b);
   this->effectId = record->id;
   if (this->effectId != EF_FIREFLY) {
     this->spawnInterval = static_cast<unsigned>(record->delay);
