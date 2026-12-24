@@ -22,6 +22,7 @@
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UISpriteButton.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Navigation/UIMiniMapWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Window/InputFocus.h"
@@ -458,7 +459,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       break;
     default:
       if (argument1 >= 601 && argument1 < 621) {
-        if (g_windowMgr.Confirm(LookupMessage(MSI_MINIMAP_MSG_11), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_MINIMAP_MSG_11), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           this->memoButtons[argument1 - 601]->SetTooltip("");
           this->memoButtons[argument1 - 601]->Move(-100, -100);
 
@@ -478,7 +479,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
           if (extension != std::string::npos) {
             mapName = mapName.substr(0, extension);
           }
-          g_navigationManager.StartNavigation(mapName.c_str(), 0, 5, true, town.x, town.y, 1002);
+          g_navigationManager.StartNavigation(mapName.c_str(), NAVIGATION_TARGET_CELL, 5, true, town.x, town.y, 1002);
         }
         return 0;
       }
@@ -490,7 +491,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
         if (extension != std::string::npos) {
           mapName = mapName.substr(0, extension);
         }
-        g_navigationManager.StartNavigation(mapName.c_str(), 0, 5, true, mark->second.first, mark->second.second, 1002);
+        g_navigationManager.StartNavigation(mapName.c_str(), NAVIGATION_TARGET_CELL, 5, true, mark->second.first, mark->second.second, 1002);
       }
       break;
     }
