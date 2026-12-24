@@ -7159,24 +7159,25 @@ void CRagEffect::TexturedSpread(const char* name, char kind) {
     if (kind == 11) {
       this->lastPrim->state.slots[index].alphaB = 50;
       this->lastPrim->state.slots[index].maxHeight = static_cast<float>(index * 20) + 60.0f;
-      this->lastPrim->state.slots[index].vecBNow.y = 0.0f;
-      this->lastPrim->state.slots[index].process = rand() % 40 + 60;
-      radius = static_cast<float>(rand() % 31) * 0.1f + 6.0f;
     } else {
       this->lastPrim->state.slots[index].alphaB = 150;
       this->lastPrim->state.slots[index].maxHeight = 120.0f;
-      this->lastPrim->state.slots[index].vecBNow.y = 0.0f;
-
-      if (kind == 10) {
-        this->lastPrim->state.slots[index].process = rand() % 100;
-        radius = static_cast<float>(rand() % 41);
-      } else {
-        this->lastPrim->state.slots[index].process = rand() % 40 + 60;
-        radius = 5.0f;
-      }
     }
 
-    const std::int16_t angle = static_cast<std::int16_t>(ClampedRandom(360));
+    this->lastPrim->state.slots[index].vecBNow.y = 0.0f;
+
+    if (kind == 10) {
+      this->lastPrim->state.slots[index].process = rand() % 100;
+      radius = static_cast<float>(rand() % 41);
+    } else if (kind == 11) {
+      this->lastPrim->state.slots[index].process = rand() % 40 + 60;
+      radius = static_cast<float>(rand() % 31) * 0.1f + 6.0f;
+    } else {
+      this->lastPrim->state.slots[index].process = rand() % 40 + 60;
+      radius = 5.0f;
+    }
+
+    const std::int16_t angle = static_cast<std::int16_t>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].vecBNow.x = radius * g_cosTable[angle];
     this->lastPrim->state.slots[index].vecBNow.z = radius * g_sinTable[angle];
     this->lastPrim->state.slots[index].distance = static_cast<float>(rand() % 11) * 0.015f + 0.15f;
