@@ -94,9 +94,7 @@ void CCommonFloorEffect::Open() {
 // FUNCTION: fn_46139
 void CCommonFloorEffect::ResetParticle(CParticle* particle) {
   particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
   particle->scale = this->scaleParameter;
   particle->angle = static_cast<float>(this->baseAngle);
   particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
@@ -113,9 +111,7 @@ void CCommonFloorEffect::ResetParticles() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
-    particle->position.x = this->positionVector.x;
-    particle->position.y = this->positionVector.y;
-    particle->position.z = this->positionVector.z;
+    particle->position = this->positionVector;
     particle->scale = this->scaleParameter;
     particle->angle = static_cast<float>(this->baseAngle);
     particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
@@ -137,10 +133,7 @@ bool CCommonFloorEffect::IsAlive() {
 void CCommonFloorEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& position = particle->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    particle->position = this->positionVector;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
