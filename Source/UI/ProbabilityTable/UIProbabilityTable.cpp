@@ -605,7 +605,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText(OBFUSCATE_KEY("확률 공개", 0x9949BFD527532943ULL).DecryptedText());
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   title->SetFont(OBFUSCATE_KEY("Gulim", 0xCD8F077123FB7D6FULL).DecryptedText());
   title->SetFontHeight(12);
   title->SetBold(0);
@@ -647,7 +647,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_nameHeader->Move(10, 30);
   this->m_nameHeader->SetText(OBFUSCATE_KEY("구성품 검색", 0xDD3913D5D7F97BE1ULL).DecryptedText());
   this->m_nameHeader->SetFitText(0);
-  this->m_nameHeader->SetAlign(2, 6);
+  this->m_nameHeader->SetAlign(TA_RIGHT, TA_CENTER);
   this->m_nameHeader->SetFont(OBFUSCATE_KEY("Gulim", 0x050505679903579BULL).DecryptedText());
   this->m_nameHeader->SetFontHeight(12);
   this->m_nameHeader->SetBold(0);
@@ -689,7 +689,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_itemName->Move(16, 61);
   this->m_itemName->SetText("");
   this->m_itemName->SetFitText(1);
-  this->m_itemName->SetAlign(6, 6);
+  this->m_itemName->SetAlign(TA_CENTER, TA_CENTER);
   this->m_itemName->SetFont(OBFUSCATE_KEY("Gulim", 0xB7FD8F670FC7B96BULL).DecryptedText());
   this->m_itemName->SetFontHeight(12);
   this->m_itemName->SetBold(1);
@@ -703,7 +703,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_probabilityHeader->Move(248, 61);
   this->m_probabilityHeader->SetText(OBFUSCATE_KEY("확률", 0xE7978FB5A94DD7FDULL).DecryptedText());
   this->m_probabilityHeader->SetFitText(1);
-  this->m_probabilityHeader->SetAlign(6, 6);
+  this->m_probabilityHeader->SetAlign(TA_CENTER, TA_CENTER);
   this->m_probabilityHeader->SetFont(OBFUSCATE_KEY("Gulim", 0x4941FD9F21BBB9FDULL).DecryptedText());
   this->m_probabilityHeader->SetFontHeight(12);
   this->m_probabilityHeader->SetBold(0);
