@@ -170,7 +170,7 @@ void CMode::DrawCursor() {
   switch (this->cursorAction) {
   case CURSOR_ACTION_BUTTON:
   case CURSOR_ACTION_PICKUP:
-    if (g_mouse.buttons[0] != 0) {
+    if (g_mouse.buttons[0] != MOUSE_BUTTON_IDLE) {
       const unsigned frame = ticks / divisor;
       this->cursorActionFrame = frame % action->FrameCount(this->cursorAction);
       if (frame / action->FrameCount(this->cursorAction) >= 1) {
