@@ -79,5 +79,5 @@ void CMode::DrawTexture(const RECT& rect, int angle, float rhw, std::uint32_t co
   vertices[3].v = region.bottom * scaleV - margin;
   vertices[3].diffuse = color;
 
-  g_renderer->Submit(primitive, 0x201);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
