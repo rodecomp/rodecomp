@@ -419,7 +419,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
       ActorDamageMessage damageMessage;
       damageMessage.time = timeGetTime();
       damageMessage.targetAid = targetAidValue;
-      damageMessage.action = 26;
+      damageMessage.action = AM_ATTACKED;
       damageMessage.damage = damage;
       damageMessage.attackerAid = attackerAid;
       damageMessage.cellX = cellX;
