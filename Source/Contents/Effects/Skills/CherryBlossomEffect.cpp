@@ -158,9 +158,7 @@ void CCherryBlossomEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->petals.begin(); it != this->petals.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition = this->positionVector;
     this->UpdatePetal(particle);
 
     ++particle->elapsedFrames;
