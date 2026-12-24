@@ -5,6 +5,7 @@
 #include "Client/Input/InputCharset.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemType.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Network/TextEncoding.h"
@@ -240,7 +241,7 @@ bool UITagListBox::ItemFromFields(const std::vector<int>& fields, ITEM_INFO& ite
   item.location = fields[0];
   item.SetItemId(fields[2]);
   if (fields[1] != 0) {
-    item.itemType = 4;
+    item.itemType = TYPE_ARMOR;
   }
   if (fields.size() > 3) {
     item.refiningLevel = fields[3];
