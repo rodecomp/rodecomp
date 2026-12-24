@@ -1952,8 +1952,8 @@ void CRenderObject::DrawSpriteEffects(
     }
   }
 
-  const auto* channels = reinterpret_cast<const unsigned char*>(&color);
-  if (channels[offsetof(SpriteColor, alpha)] < 0xFF) {
+  const auto* channels = reinterpret_cast<const SpriteColor*>(&color);
+  if (channels->alpha < 0xFF) {
     *blend = 1;
   }
   if ((this->render.flags & 1) != 0) {

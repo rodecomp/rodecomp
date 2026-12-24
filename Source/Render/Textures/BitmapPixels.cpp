@@ -835,8 +835,7 @@ void CDCBitmap::DrawScaledSprite(
       continue;
     }
 
-    const std::uint8_t* channels = reinterpret_cast<const std::uint8_t*>(&cell->color);
-    const std::uint32_t color = PackPixel(channels[3], channels[0], channels[1], channels[2]);
+    const std::uint32_t color = PackPixel(cell->colorChannels.alpha, cell->colorChannels.red, cell->colorChannels.green, cell->colorChannels.blue);
     this->DrawScaledSurface(
       x, y, drawWidth, drawHeight, surface, image->width, image->height, scaleX, scaleY, color, cell->mirrored != 0,
       static_cast<int>(static_cast<float>(cell->x) * scaleX + static_cast<float>(offsetX)),

@@ -297,8 +297,7 @@ void SpriteLayerRenderer::DrawRobe(bool drawOnTop) {
       continue;
     }
 
-    reinterpret_cast<unsigned char*>(&const_cast<SpriteFrameCell&>(cell).color)[3] =
-      static_cast<unsigned char>(g_session.GetRobeAlpha(this->pc->robe));
+    const_cast<SpriteFrameCell&>(cell).colorChannels.alpha = static_cast<std::uint8_t>(g_session.GetRobeAlpha(this->pc->robe));
     const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
 
     float bottomRhw = 0.0f;
