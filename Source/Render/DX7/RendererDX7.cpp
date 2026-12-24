@@ -28,66 +28,67 @@ CRendererDX7::CRendererDX7() {
   this->fog.supported = 0;
   this->unknown_004C = 0;
 
-  if (this->lightmappedFirst.capacity() < 1000) {
-    this->lightmappedFirst.reserve(1000);
+  constexpr std::size_t initialQueueCapacity = 1000;
+  if (this->lightmappedFirst.capacity() < initialQueueCapacity) {
+    this->lightmappedFirst.reserve(initialQueueCapacity);
   }
-  if (this->opaqueQueue.capacity() < 1000) {
-    this->opaqueQueue.reserve(1000);
+  if (this->opaqueQueue.capacity() < initialQueueCapacity) {
+    this->opaqueQueue.reserve(initialQueueCapacity);
   }
-  if (this->preOpaqueQueue.capacity() < 1000) {
-    this->preOpaqueQueue.reserve(1000);
+  if (this->preOpaqueQueue.capacity() < initialQueueCapacity) {
+    this->preOpaqueQueue.reserve(initialQueueCapacity);
   }
-  if (this->postOpaqueQueue.capacity() < 1000) {
-    this->postOpaqueQueue.reserve(1000);
+  if (this->postOpaqueQueue.capacity() < initialQueueCapacity) {
+    this->postOpaqueQueue.reserve(initialQueueCapacity);
   }
-  if (this->depthSortedAlphaQueue.capacity() < 1000) {
-    this->depthSortedAlphaQueue.reserve(1000);
+  if (this->depthSortedAlphaQueue.capacity() < initialQueueCapacity) {
+    this->depthSortedAlphaQueue.reserve(initialQueueCapacity);
   }
-  if (this->alphaTestedQueue.capacity() < 1000) {
-    this->alphaTestedQueue.reserve(1000);
+  if (this->alphaTestedQueue.capacity() < initialQueueCapacity) {
+    this->alphaTestedQueue.reserve(initialQueueCapacity);
   }
-  if (this->noDepthAlphaQueue.capacity() < 1000) {
-    this->noDepthAlphaQueue.reserve(1000);
+  if (this->noDepthAlphaQueue.capacity() < initialQueueCapacity) {
+    this->noDepthAlphaQueue.reserve(initialQueueCapacity);
   }
-  if (this->alphaQueue.capacity() < 1000) {
-    this->alphaQueue.reserve(1000);
+  if (this->alphaQueue.capacity() < initialQueueCapacity) {
+    this->alphaQueue.reserve(initialQueueCapacity);
   }
-  if (this->secondaryOpaqueQueue.capacity() < 1000) {
-    this->secondaryOpaqueQueue.reserve(1000);
+  if (this->secondaryOpaqueQueue.capacity() < initialQueueCapacity) {
+    this->secondaryOpaqueQueue.reserve(initialQueueCapacity);
   }
-  if (this->secondaryAlphaQueue.capacity() < 1000) {
-    this->secondaryAlphaQueue.reserve(1000);
+  if (this->secondaryAlphaQueue.capacity() < initialQueueCapacity) {
+    this->secondaryAlphaQueue.reserve(initialQueueCapacity);
   }
-  if (this->depthSortedAdditiveQueue.capacity() < 1000) {
-    this->depthSortedAdditiveQueue.reserve(1000);
+  if (this->depthSortedAdditiveQueue.capacity() < initialQueueCapacity) {
+    this->depthSortedAdditiveQueue.reserve(initialQueueCapacity);
   }
-  if (this->additiveQueue.capacity() < 1000) {
-    this->additiveQueue.reserve(1000);
+  if (this->additiveQueue.capacity() < initialQueueCapacity) {
+    this->additiveQueue.reserve(initialQueueCapacity);
   }
-  if (this->noDepthAdditiveQueue.capacity() < 1000) {
-    this->noDepthAdditiveQueue.reserve(1000);
+  if (this->noDepthAdditiveQueue.capacity() < initialQueueCapacity) {
+    this->noDepthAdditiveQueue.reserve(initialQueueCapacity);
   }
-  if (this->customBlendQueue.capacity() < 1000) {
-    this->customBlendQueue.reserve(1000);
+  if (this->customBlendQueue.capacity() < initialQueueCapacity) {
+    this->customBlendQueue.reserve(initialQueueCapacity);
   }
-  if (this->lightmappedSecond.capacity() < 1000) {
-    this->lightmappedSecond.reserve(1000);
+  if (this->lightmappedSecond.capacity() < initialQueueCapacity) {
+    this->lightmappedSecond.reserve(initialQueueCapacity);
   }
-  if (this->topmostCustomBlendQueue.capacity() < 1000) {
-    this->topmostCustomBlendQueue.reserve(1000);
+  if (this->topmostCustomBlendQueue.capacity() < initialQueueCapacity) {
+    this->topmostCustomBlendQueue.reserve(initialQueueCapacity);
   }
-  if (this->topmostAlphaQueue.capacity() < 1000) {
-    this->topmostAlphaQueue.reserve(1000);
+  if (this->topmostAlphaQueue.capacity() < initialQueueCapacity) {
+    this->topmostAlphaQueue.reserve(initialQueueCapacity);
   }
-  if (this->highAlphaRefQueue.capacity() < 1000) {
-    this->highAlphaRefQueue.reserve(1000);
+  if (this->highAlphaRefQueue.capacity() < initialQueueCapacity) {
+    this->highAlphaRefQueue.reserve(initialQueueCapacity);
   }
-  if (this->auxiliaryQueue.capacity() < 1000) {
-    this->auxiliaryQueue.reserve(1000);
+  if (this->auxiliaryQueue.capacity() < initialQueueCapacity) {
+    this->auxiliaryQueue.reserve(initialQueueCapacity);
   }
   this->twoPass = 0;
-  if (this->noDepthCustomBlendQueue.capacity() < 1000) {
-    this->noDepthCustomBlendQueue.reserve(1000);
+  if (this->noDepthCustomBlendQueue.capacity() < initialQueueCapacity) {
+    this->noDepthCustomBlendQueue.reserve(initialQueueCapacity);
   }
 }
 
