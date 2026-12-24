@@ -3,6 +3,7 @@
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
+#include "Render/Primitives/RenderQueues.h"
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cstring>
@@ -92,7 +93,7 @@ void CCommonFloorEffect::Open() {
 // OFFSET: 0x006FDC50
 // FUNCTION: fn_46139
 void CCommonFloorEffect::ResetParticle(CParticle* particle) {
-  particle->flags = 5;
+  particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
   particle->position.x = this->positionVector.x;
   particle->position.y = this->positionVector.y;
   particle->position.z = this->positionVector.z;
@@ -111,7 +112,7 @@ void CCommonFloorEffect::ResetParticle(CParticle* particle) {
 void CCommonFloorEffect::ResetParticles() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    particle->flags = 5;
+    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
     particle->position.x = this->positionVector.x;
     particle->position.y = this->positionVector.y;
     particle->position.z = this->positionVector.z;
