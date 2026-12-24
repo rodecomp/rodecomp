@@ -2838,9 +2838,9 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         if (member->positionId != a1 && valid) {
           member->positionId = a1;
           member->positionName = g_guildInfo.m_positions[member->positionId];
-          this->membersByCharacterId[static_cast<int>(member->characterId)].accountId = member->accountId;
-          this->membersByCharacterId[static_cast<int>(member->characterId)].characterId = member->characterId;
-          this->membersByCharacterId[static_cast<int>(member->characterId)].positionId = member->positionId;
+          this->membersByCharacterId[member->characterId].accountId = member->accountId;
+          this->membersByCharacterId[member->characterId].characterId = member->characterId;
+          this->membersByCharacterId[member->characterId].positionId = member->positionId;
         }
         break;
       }
@@ -2939,7 +2939,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     if (this->m_hoverRow != -1) {
       GuildInfo::Member member;
       if (this->GetMember(this->m_hoverRow, member) == true) {
-        if (member.characterId == static_cast<int>(g_session.m_gid)) {
+        if (member.characterId == g_session.m_gid) {
           if (g_guildInfo.masterCharacterId != 0) {
             if (member.characterId != g_guildInfo.masterCharacterId) {
               this->memberMenuEntries.push_back(MiniPartyInfoEntry(LookupMessage(MSI_LEAVE_GUILD), MENUID_LEAVE_GUILD));
@@ -2949,7 +2949,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
           }
         } else {
           if (g_guildInfo.masterCharacterId != 0) {
-            if (g_guildInfo.masterCharacterId == static_cast<int>(g_session.m_gid)) {
+            if (g_guildInfo.masterCharacterId == g_session.m_gid) {
               this->memberMenuEntries.push_back(MiniPartyInfoEntry(LookupMessage(MSI_EXPEL_GUILD), MENUID_REMOVE_GUILE_MEMBER));
               this->memberMenuEntries.push_back(MiniPartyInfoEntry(LookupMessage(MSI_CHANGE_GUILD_MASTER), MENUID_CHANGE_GUILD_MASTER));
             } else if (g_guildInfo.canExpel != 0 && member.characterId != g_guildInfo.masterCharacterId) {
@@ -3007,7 +3007,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         struct {
           std::uint32_t guildId;
           int accountId;
-          int characterId;
+          std::uint32_t characterId;
         } request = {g_guildInfo.m_guildId, target.accountId, target.characterId};
         g_windowMgr.EnsureWindow(WID_GUILDBANREASONDESCWND)->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&request), 0, 0, 0);
       }
@@ -3016,7 +3016,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
     case MENUID_LEAVE_GUILD: {
       GuildInfo::Member target;
       if (this->GetMember(this->m_hoverRow, target) && target.accountId == static_cast<int>(g_session.m_aid)) {
-        g_session.m_guildTargetCharacter = static_cast<float>(static_cast<std::uint32_t>(target.characterId));
+        g_session.m_guildTargetCharacter = static_cast<float>(target.characterId);
         g_windowMgr.EnsureWindow(WID_GUILDLEAVEREASONDESCWND);
       }
       break;
@@ -3041,7 +3041,7 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         const char* relation = nullptr;
         if (g_windowMgr.IsFriend(target.name.c_str()) == true) {
           relation = LookupMessage(MSI_FRIEND);
-        } else if (g_session.IsGuildMemberCharacter(static_cast<std::uint32_t>(target.characterId)) == 1) {
+        } else if (g_session.IsGuildMemberCharacter(target.characterId) == 1) {
           relation = "GuildMember";
         }
         g_windowMgr.SendNotice(UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(target.name.c_str()), reinterpret_cast<std::intptr_t>(relation),
@@ -3063,9 +3063,9 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         if (g_windowMgr.Confirm(text.c_str(), 2, false, false, 0, "메시지", 280, 120, 0) != ID_NO) {
           target.positionId = 0;
           target.positionName = g_guildInfo.m_positions[target.positionId];
-          this->membersByCharacterId[static_cast<int>(target.characterId)].accountId = target.accountId;
-          this->membersByCharacterId[static_cast<int>(target.characterId)].characterId = target.characterId;
-          this->membersByCharacterId[static_cast<int>(target.characterId)].positionId = target.positionId;
+          this->membersByCharacterId[target.characterId].accountId = target.accountId;
+          this->membersByCharacterId[target.characterId].characterId = target.characterId;
+          this->membersByCharacterId[target.characterId].positionId = target.positionId;
           g_guildInfo.pendingMemberPositions.clear();
           g_guildInfo.pendingMemberPositions = this->membersByCharacterId;
           g_modeMgr.GetGameMode()->SendMsg(MM_REQ_CHANGE_MEMBERPOS, 0, 0, 0, 0);

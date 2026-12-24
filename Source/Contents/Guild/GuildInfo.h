@@ -48,7 +48,7 @@ class GuildInfo {
 public:
   struct Member {
     /* 0000 */ int accountId;
-    /* 0004 */ int characterId;
+    /* 0004 */ std::uint32_t characterId;
     /* 0008 */ std::string name;
     /* 0020 */ int head;
     /* 0024 */ int headPalette;
