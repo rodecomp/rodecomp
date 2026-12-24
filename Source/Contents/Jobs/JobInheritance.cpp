@@ -2044,1417 +2044,1411 @@ bool CSession::PlaySkillGroundEffect(int skillId, vector3d position) {
 // FUNCTION: fn_23895
 void CSession::PlaySkillEffect(int skillId, int level, CGameActor* source, CGameActor* target) {
   CEffectMgr*& effectMgr = g_effectMgr;
-  if (source == nullptr || target == nullptr) {
-    return;
-  }
+  if (source != nullptr && target != nullptr && this->PlaySkillTargetEffect(skillId, level, source, target) != true) {
+    const auto clampedRandom = [](int range) {
+      const int value = std::rand() % range;
+      return value >= 0 ? value : 0;
+    };
+    CRagEffect* effect;
 
-  if (this->PlaySkillTargetEffect(skillId, level, source, target) == true) {
-    return;
-  }
-
-  const auto clampedRandom = [](int range) {
-    const int value = std::rand() % range;
-    return value >= 0 ? value : 0;
-  };
-  CRagEffect* effect;
-
-  switch (skillId) {
-  case KN_PIERCE:
-    effect = source->LaunchEffect(EF_PIERCESELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
-      vector3d position = source->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+    switch (skillId) {
+    case KN_PIERCE:
+      effect = source->LaunchEffect(EF_PIERCESELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
+        vector3d position = source->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case WZ_JUPITEL:
+      effect = source->LaunchEffect(EF_YUFITEL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case WZ_EARTHSPIKE:
+      effect = target->LaunchEffect(EF_EARTHSPIKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case WZ_WATERBALL:
+      effect = source->LaunchEffect(EF_WATERBALL2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case KN_SPEARBOOMERANG:
+      effect = source->LaunchEffect(EF_SPEARBMR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      effect = source->LaunchEffect(EF_SPEARBMRSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = source->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case KN_BOWLINGBASH:
+      effect = source->LaunchEffect(EF_BOWLINGSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = source->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case KN_BRANDISHSPEAR:
+      effect = target->LaunchEffect(EF_BRANDISHSPEAR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case KN_SPEARSTAB:
+      effect = source->LaunchEffect(EF_SPEARSTABSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case AS_GRIMTOOTH:
+      effect = source->LaunchEffect(EF_GRIMTOOTH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case AS_SONICBLOW:
+      effect = source->LaunchEffect(EF_SONICBLOW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      effect = source->LaunchEffect(EF_SONICBLOW2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = source->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case PR_TURNUNDEAD:
+      effect = source->LaunchEffect(EF_TURNUNDEAD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case MG_FIREBALL:
+      effect = source->LaunchEffect(EF_FIREBALL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case MG_FROSTDIVER:
+      effect = source->LaunchEffect(EF_FROSTDIVER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case AC_SHOWER: {
+      CGameMode* mode = g_modeMgr.GetGameMode();
+      mode->SpawnArrowEffectToPosition(&source->placement.position, &target->placement.position, 18.0f);
+      int column;
+      int row;
+      mode->WorldCell(target->placement.position.x, target->placement.position.z, column, row);
+      const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
+      for (int index = 0; index < 8; ++index) {
+        float x;
+        float z;
+        mode->CellCenter(offsets[index][0] + column, offsets[index][1] + row, x, z);
+        const float height = mode->scene->terrain->Height(x, z);
+        vector3d position;
+        position.x = x;
+        position.y = height;
+        position.z = z;
+        mode->SpawnArrowEffectToPosition(&source->placement.position, &position, 18.0f);
+      }
+      break;
     }
-    break;
-  case WZ_JUPITEL:
-    effect = source->LaunchEffect(EF_YUFITEL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
+    case MG_COLDBOLT:
+      effect = target->LaunchEffect(EF_ICEARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
+      }
+      return;
+    case MG_FIREBOLT:
+      effect = target->LaunchEffect(EF_FIREARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
+      }
+      return;
+    case MG_LIGHTNINGBOLT:
+      effect = target->LaunchEffect(EF_LIGHTBOLT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
+      }
+      return;
+    case MG_THUNDERSTORM:
+      target->LaunchEffect(EF_THUNDERSTORM, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MC_CARTREVOLUTION:
+      source->LaunchEffect(EF_CARTREVOLUTION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_RANGEATTACK:
+      effect = source->LaunchEffect(EF_SPEARBMR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case CR_GRANDCROSS:
+      source->LaunchEffect(EF_GRANDCROSS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case CR_SHIELDCHARGE:
+      target->LaunchEffect(EF_SHIELDCHARGE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case CR_SHIELDBOOMERANG:
+      effect = source->LaunchEffect(EF_SHIELDBOOMERANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case RG_BACKSTAP:
+      effect = source->LaunchEffect(EF_BACKSTAP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case AM_ACIDTERROR:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM, source, target, -1);
+      }
+      break;
+    case TF_SPRINKLESAND:
+      target->LaunchEffect(EF_SPRINKLESAND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case TF_THROWSTONE:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM3, source, target, -1);
+      }
+      break;
+    case RG_INTIMIDATE:
+      effect = g_modeMgr.GetGameMode()->scene->player->LaunchEffect(EF_INTIMIDATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = source->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case MO_TRIPLEATTACK:
+      effect = source->LaunchEffect(EF_TRIPLEATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case MO_FINGEROFFENSIVE:
+      effect = source->LaunchEffect(EF_TANJI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+        effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
+      }
+      return;
+    case MO_INVESTIGATE:
+      effect = source->LaunchEffect(EF_TEIHIT2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      effect = source->LaunchEffect(EF_CHIMTO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case AL_HEAL:
+      target->LaunchEffect(EF_HEAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MO_EXTREMITYFIST:
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      g_soundMgr->PlayWave("effect\\mon_아수라 패황권.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      target->LaunchEffect(EF_TEIHIT1X, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_DARKTHUNDER:
+      effect = source->LaunchEffect(EF_YUFITEL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case WS_CARTTERMINATION:
+      target->LaunchEffect(EF_CARTTER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LK_SPIRALPIERCE:
+      target->LaunchEffect(EF_MAGNUM2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_GRANDDARKNESS:
+      source->LaunchEffect(EF_GRANDCROSS2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case CR_HOLYCROSS:
+    case NPC_DARKCROSS:
+      target->LaunchEffect(EF_HOLYCROSS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case PA_SHIELDCHAIN:
+      target->LaunchEffect(EF_SHIELDBOOMERANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case ITM_TOMAHAWK:
+      effect = source->LaunchEffect(EF_SHIELDBOOMERANG2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case CR_ACIDDEMONSTRATION: {
+      CGameMode* mode = g_modeMgr.GetGameMode();
       vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case WZ_EARTHSPIKE:
-    effect = target->LaunchEffect(EF_EARTHSPIKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case WZ_WATERBALL:
-    effect = source->LaunchEffect(EF_WATERBALL2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case KN_SPEARBOOMERANG:
-    effect = source->LaunchEffect(EF_SPEARBMR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    effect = source->LaunchEffect(EF_SPEARBMRSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = source->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case KN_BOWLINGBASH:
-    effect = source->LaunchEffect(EF_BOWLINGSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = source->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case KN_BRANDISHSPEAR:
-    effect = target->LaunchEffect(EF_BRANDISHSPEAR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case KN_SPEARSTAB:
-    effect = source->LaunchEffect(EF_SPEARSTABSELF, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case AS_GRIMTOOTH:
-    effect = source->LaunchEffect(EF_GRIMTOOTH, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case AS_SONICBLOW:
-    effect = source->LaunchEffect(EF_SONICBLOW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    effect = source->LaunchEffect(EF_SONICBLOW2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = source->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case PR_TURNUNDEAD:
-    effect = source->LaunchEffect(EF_TURNUNDEAD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case MG_FIREBALL:
-    effect = source->LaunchEffect(EF_FIREBALL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case MG_FROSTDIVER:
-    effect = source->LaunchEffect(EF_FROSTDIVER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case AC_SHOWER: {
-    CGameMode* mode = g_modeMgr.GetGameMode();
-    mode->SpawnArrowEffectToPosition(&source->placement.position, &target->placement.position, 18.0f);
-    int column;
-    int row;
-    mode->WorldCell(target->placement.position.x, target->placement.position.z, column, row);
-    const int offsets[8][2] = {{1, 0}, {1, 1}, {1, -1}, {-1, 0}, {-1, 1}, {-1, -1}, {0, 1}, {0, -1}};
-    for (int index = 0; index < 8; ++index) {
-      float x;
-      float z;
-      mode->CellCenter(offsets[index][0] + column, offsets[index][1] + row, x, z);
-      const float height = mode->scene->terrain->Height(x, z);
-      vector3d position;
-      position.x = x;
-      position.y = height;
-      position.z = z;
-      mode->SpawnArrowEffectToPosition(&source->placement.position, &position, 18.0f);
-    }
-    break;
-  }
-  case MG_COLDBOLT:
-    effect = target->LaunchEffect(EF_ICEARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
-    }
-    break;
-  case MG_FIREBOLT:
-    effect = target->LaunchEffect(EF_FIREARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
-    }
-    break;
-  case MG_LIGHTNINGBOLT:
-    effect = target->LaunchEffect(EF_LIGHTBOLT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
-    }
-    break;
-  case MG_THUNDERSTORM:
-    target->LaunchEffect(EF_THUNDERSTORM, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MC_CARTREVOLUTION:
-    source->LaunchEffect(EF_CARTREVOLUTION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_RANGEATTACK:
-    effect = source->LaunchEffect(EF_SPEARBMR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case CR_GRANDCROSS:
-    source->LaunchEffect(EF_GRANDCROSS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case CR_SHIELDCHARGE:
-    target->LaunchEffect(EF_SHIELDCHARGE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case CR_SHIELDBOOMERANG:
-    effect = source->LaunchEffect(EF_SHIELDBOOMERANG, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case RG_BACKSTAP:
-    effect = source->LaunchEffect(EF_BACKSTAP, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case AM_ACIDTERROR:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM, source, target, -1);
-    }
-    break;
-  case TF_SPRINKLESAND:
-    target->LaunchEffect(EF_SPRINKLESAND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case TF_THROWSTONE:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM3, source, target, -1);
-    }
-    break;
-  case RG_INTIMIDATE:
-    effect = g_modeMgr.GetGameMode()->scene->player->LaunchEffect(EF_INTIMIDATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = source->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case MO_TRIPLEATTACK:
-    effect = source->LaunchEffect(EF_TRIPLEATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case MO_FINGEROFFENSIVE:
-    effect = source->LaunchEffect(EF_TANJI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-      effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
-    }
-    break;
-  case MO_INVESTIGATE:
-    effect = source->LaunchEffect(EF_TEIHIT2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    effect = source->LaunchEffect(EF_CHIMTO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case AL_HEAL:
-    target->LaunchEffect(EF_HEAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MO_EXTREMITYFIST:
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    g_soundMgr->PlayWave("effect\\mon_아수라 패황권.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    target->LaunchEffect(EF_TEIHIT1X, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_DARKTHUNDER:
-    effect = source->LaunchEffect(EF_YUFITEL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case WS_CARTTERMINATION:
-    target->LaunchEffect(EF_CARTTER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LK_SPIRALPIERCE:
-    target->LaunchEffect(EF_MAGNUM2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_GRANDDARKNESS:
-    source->LaunchEffect(EF_GRANDCROSS2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case CR_HOLYCROSS:
-  case NPC_DARKCROSS:
-    target->LaunchEffect(EF_HOLYCROSS, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case PA_SHIELDCHAIN:
-    target->LaunchEffect(EF_SHIELDBOOMERANG3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case ITM_TOMAHAWK:
-    effect = source->LaunchEffect(EF_SHIELDBOOMERANG2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case CR_ACIDDEMONSTRATION: {
-    CGameMode* mode = g_modeMgr.GetGameMode();
-    vector3d position = target->placement.position;
-    mode->LaunchDummyEffect(&position, EF_ACIDDEMON, 100, 0);
-    break;
-  }
-  case NJ_SYURIKEN:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM7, source, target, -1);
-    }
-    break;
-  case NJ_KUNAI:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM8, source, target, -1);
-    }
-    break;
-  case NJ_HUUMA:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM9, source, target, -1);
-    }
-    break;
-  case NJ_ZENYNAGE:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM10, source, target, -1);
-    }
-    break;
-  case NJ_KOUENKA:
-    target->LaunchEffect(EF_KOUENKA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NJ_HYOUSENSOU:
-    effect = target->LaunchEffect(EF_HYOUSENSOU, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case NJ_HUUJIN:
-    effect = source->LaunchEffect(EF_STIN4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-      effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
-    }
-    break;
-  case NJ_KAMAITACHI:
-    effect = source->LaunchEffect(EF_STIN5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case GS_FLING:
-    target->LaunchEffect(EF_RED_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NJ_KIRIKAGE:
-    target->LaunchEffect(EF_KIRIKAGE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NJ_KASUMIKIRI:
-    target->LaunchEffect(EF_KASUMIKIRI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NJ_ISSEN:
-    target->LaunchEffect(EF_ISSEN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_PIERCINGSHOT:
-    effect = source->LaunchEffect(EF_CHEMICAL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case GS_DUST:
-    target->LaunchEffect(EF_BASH3D5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_FULLBUSTER:
-    effect = source->LaunchEffect(EF_M02, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case GS_RAPIDSHOWER:
-    target->LaunchEffect(EF_RAPIDSHOWER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_MAGICALBULLET:
-    target->LaunchEffect(EF_MAGICALBULLET, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_TRACKING:
-    target->LaunchEffect(EF_TRACKING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_TRIPLEACTION:
-    target->LaunchEffect(EF_TRIPLEACTION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_BULLSEYE:
-    target->LaunchEffect(EF_BULLSEYE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GS_SPREADATTACK:
-    effect = source->LaunchEffect(EF_SPREADATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case PA_PRESSURE:
-    target->LaunchEffect(EF_PRESSURE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LK_HEADCRUSH:
-    source->LaunchEffect(EF_BASH3D3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LK_JOINTBEAT:
-    source->LaunchEffect(EF_BASH3D4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case PA_SACRIFICE:
-    source->LaunchEffect(EF_BASH3D, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case ASC_BREAKER:
-    effect = source->LaunchEffect(EF_SOULBREAKER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case HW_MAGICCRASHER:
-    target->LaunchEffect(EF_MAGICCRASHER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case HW_NAPALMVULCAN:
-    target->LaunchEffect(EF_NAPALMVALCAN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SN_FALCONASSAULT:
-    target->LaunchEffect(EF_FALCONASSAULT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SN_SHARPSHOOTING:
-    effect = source->LaunchEffect(EF_TRIPLEATTACK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case CG_ARROWVULCAN:
-    effect = source->LaunchEffect(EF_TRIPLEATTACK3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case NPC_SHIELDBRAKE:
-    target->LaunchEffect(EF_STRIPSHIELD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_ARMORBRAKE:
-    target->LaunchEffect(EF_STRIPARMOR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_HELMBRAKE:
-    target->LaunchEffect(EF_STRIPHELM, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case TK_DOWNKICK:
-    target->LaunchEffect(EF_PRESSEDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_HITLINE6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case TK_TURNKICK:
-    target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case TK_JUMPKICK:
-    source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SL_STIN:
-    effect = source->LaunchEffect(EF_STIN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SL_STUN:
-    effect = source->LaunchEffect(EF_STIN3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SL_SMA:
-    target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = source->LaunchEffect(EF_STIN2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_HITLINE6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_HITTEXTURE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_CRITICALWOUND:
-    target->LaunchEffect(EF_CRITICALWOUND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_SLOWCAST:
-    target->LaunchEffect(EF_NPC_SLOWCAST, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_STONESKIN:
-    source->LaunchEffect(EF_KEEPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_ANTIMAGIC:
-    source->LaunchEffect(EF_GUARD3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_FIREBREATH:
-    g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case NPC_EXPULSION:
-    effect = g_modeMgr.GetGameMode()->scene->player->LaunchEffect(EF_INTIMIDATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case NPC_WIDESTONE:
-  case NPC_WIDESTONE2:
-    g_soundMgr->PlayWave("_stonecurse.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case NPC_WIDESLEEP:
-  case NPC_WIDESLEEP2:
-    g_soundMgr->PlayWave("effect\\widesleep.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case NPC_WIDECONFUSE:
-  case NPC_WIDECONFUSE2:
-    g_soundMgr->PlayWave("amon_ra_die01.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_WIDECONFUSE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_WIDESIGHT:
-    source->LaunchEffect(EF_SIGHT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_DRAGONFEAR:
-    source->LaunchEffect(EF_DRAGONFEAR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_WIDEBLEEDING:
-  case NPC_WIDEBLEEDING2:
-    source->LaunchEffect(EF_BLEEDING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_PULSESTRIKE:
-  case NPC_PULSESTRIKE2:
-    source->LaunchEffect(EF_SOULBREAKER2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_EARTHQUAKE:
-  case NPC_EARTHQUAKE_K:
-    source->LaunchEffect(EF_NPC_EARTHQUAKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_DANCINGBLADE_ATK:
-    target->LaunchEffect(EF_DANCE_BLADE_ATK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NPC_DARKPIERCING: {
-    CRagEffect* first = target->LaunchEffect(EF_DARKPIERCING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    CRagEffect* second = target->LaunchEffect(EF_DARKPIERCING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (first) {
-      vector3d position = source->placement.position;
-      first->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    if (second) {
-      vector3d position = source->placement.position;
-      second->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    g_soundMgr->PlayWave("effect\\LG_CANNONSPEAR.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  }
-  case NPC_MAXPAIN:
-    source->LaunchEffect(EF_MAXPAIN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case AS_VENOMKNIFE:
-    if (g_modeMgr.GetGameMode() != nullptr) {
-      g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM6, source, target, -1);
-    }
-    break;
-  case RK_HUNDREDSPEAR:
-    effect = source->LaunchEffect(EF_CHIMTO2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    effect = source->LaunchEffect(EF_CHEMICAL2DASH2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case GC_PHANTOMMENACE:
-    source->LaunchEffect(EF_PURPLEBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\mon_맹룡과강.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GC_VENOMPRESSURE:
-    source->LaunchEffect(EF_PURPLEBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_M07, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\EF_PoisonAttack.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case GC_WEAPONCRUSH:
-    effect = target->LaunchEffect(EF_RG_COIN4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case GC_CROSSRIPPERSLASHER: {
-    float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
-    if (angle >= 360.0f) {
-      angle -= 360.0f;
-    }
-    int effectId = 0;
-    if (angle >= 0.0f && angle < 23.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_06;
-    } else if (angle >= 23.0f && angle < 67.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_05;
-    } else if (angle >= 67.0f && angle < 112.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_03;
-    } else if (angle >= 112.0f && angle < 157.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_01;
-    } else if (angle >= 157.0f && angle < 202.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_00;
-    } else if (angle >= 202.0f && angle < 247.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_11;
-    } else if (angle >= 247.0f && angle < 292.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_09;
-    } else if (angle >= 292.0f && angle < 337.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_07;
-    } else if (angle >= 337.0f && angle <= 360.0f) {
-      effectId = EF_NEW_CROSSRIPPERSLASHER_06;
-    }
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectId += 0xA3;
-    }
-    effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_CROSSRIPPERSLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    } else {
-      effectMgr->Spawn(target->render.accountId, EF_NEW_CROSSRIPPERSLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    }
-    effect = source->LaunchEffect(EF_STIN6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  }
-  case GC_DARKILLUSION:
-    source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case GC_CROSSIMPACT:
-    effectMgr->Spawn(target->render.accountId, EF_NEW_CROSSIMPACT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effect = source->LaunchEffect(EF_NEW_CROSSIMPACT_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case RA_SENSITIVEKEEN:
-    g_soundMgr->PlayWave("were_wolf_attack.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case WL_SUMMON_ATK_FIRE:
-    target->LaunchEffect(EF_FIREHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case WL_SUMMON_ATK_WIND:
-    target->LaunchEffect(EF_WINDHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case WL_SUMMON_ATK_WATER:
-    target->LaunchEffect(EF_COLDHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case WL_SUMMON_ATK_GROUND:
-    target->LaunchEffect(EF_EARTHHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case WL_TETRAVORTEX_FIRE:
-    effect = source->LaunchEffect(EF_TETRA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case RA_WUGBITE:
-    g_soundMgr->PlayWave("wug_bite.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case RA_WUGSTRIKE:
-    g_soundMgr->PlayWave("wug_strike.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case RA_AIMEDBOLT: {
-    effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_END, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
-    if (angle >= 360.0f) {
-      angle -= 360.0f;
-    }
-    int effectId;
-    if (angle > 0.0f && angle < 90.0f) {
-      effectId = EF_NEW_AIMEDBOLT_05;
-    } else if (angle >= 90.0f && angle < 180.0f) {
-      effectId = EF_NEW_AIMEDBOLT_01;
-    } else if (angle >= 180.0f && angle < 270.0f) {
-      effectId = EF_NEW_AIMEDBOLT_11;
-    } else {
-      effectId = EF_NEW_AIMEDBOLT_07;
-    }
-    effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    break;
-  }
-  case NPC_ARROWSTORM:
-  case RA_ARROWSTORM: {
-    if (source == target) {
+      mode->LaunchDummyEffect(&position, EF_ACIDDEMON, 100, 0);
+      break;
+    }
+    case NJ_SYURIKEN:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM7, source, target, -1);
+      }
+      break;
+    case NJ_KUNAI:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM8, source, target, -1);
+      }
+      break;
+    case NJ_HUUMA:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM9, source, target, -1);
+      }
+      break;
+    case NJ_ZENYNAGE:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM10, source, target, -1);
+      }
+      break;
+    case NJ_KOUENKA:
+      target->LaunchEffect(EF_KOUENKA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NJ_HYOUSENSOU:
+      effect = target->LaunchEffect(EF_HYOUSENSOU, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case NJ_HUUJIN:
+      effect = source->LaunchEffect(EF_STIN4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+        effect->SendMsg(nullptr, AM_SETCOUNT, level, 0, 0);
+      }
+      return;
+    case NJ_KAMAITACHI:
+      effect = source->LaunchEffect(EF_STIN5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case GS_FLING:
+      target->LaunchEffect(EF_RED_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NJ_KIRIKAGE:
+      target->LaunchEffect(EF_KIRIKAGE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NJ_KASUMIKIRI:
+      target->LaunchEffect(EF_KASUMIKIRI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NJ_ISSEN:
+      target->LaunchEffect(EF_ISSEN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_PIERCINGSHOT:
+      effect = source->LaunchEffect(EF_CHEMICAL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case GS_DUST:
+      target->LaunchEffect(EF_BASH3D5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_FULLBUSTER:
+      effect = source->LaunchEffect(EF_M02, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case GS_RAPIDSHOWER:
+      target->LaunchEffect(EF_RAPIDSHOWER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_MAGICALBULLET:
+      target->LaunchEffect(EF_MAGICALBULLET, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_TRACKING:
+      target->LaunchEffect(EF_TRACKING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_TRIPLEACTION:
+      target->LaunchEffect(EF_TRIPLEACTION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_BULLSEYE:
+      target->LaunchEffect(EF_BULLSEYE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GS_SPREADATTACK:
+      effect = source->LaunchEffect(EF_SPREADATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case PA_PRESSURE:
+      target->LaunchEffect(EF_PRESSURE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LK_HEADCRUSH:
+      source->LaunchEffect(EF_BASH3D3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LK_JOINTBEAT:
+      source->LaunchEffect(EF_BASH3D4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case PA_SACRIFICE:
+      source->LaunchEffect(EF_BASH3D, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case ASC_BREAKER:
+      effect = source->LaunchEffect(EF_SOULBREAKER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case HW_MAGICCRASHER:
+      target->LaunchEffect(EF_MAGICCRASHER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case HW_NAPALMVULCAN:
+      target->LaunchEffect(EF_NAPALMVALCAN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case SN_FALCONASSAULT:
+      target->LaunchEffect(EF_FALCONASSAULT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case SN_SHARPSHOOTING:
+      effect = source->LaunchEffect(EF_TRIPLEATTACK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case CG_ARROWVULCAN:
+      effect = source->LaunchEffect(EF_TRIPLEATTACK3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case NPC_SHIELDBRAKE:
+      target->LaunchEffect(EF_STRIPSHIELD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_ARMORBRAKE:
+      target->LaunchEffect(EF_STRIPARMOR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_HELMBRAKE:
+      target->LaunchEffect(EF_STRIPHELM, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case TK_DOWNKICK:
+      target->LaunchEffect(EF_PRESSEDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_HITLINE6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case TK_TURNKICK:
+      target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case TK_JUMPKICK:
+      source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
+    case SL_STIN:
+      effect = source->LaunchEffect(EF_STIN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
+    case SL_STUN:
+      effect = source->LaunchEffect(EF_STIN3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
+    case SL_SMA:
+      target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = source->LaunchEffect(EF_STIN2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_HITLINE6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_HITTEXTURE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
+    case NPC_CRITICALWOUND:
+      target->LaunchEffect(EF_CRITICALWOUND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_SLOWCAST:
+      target->LaunchEffect(EF_NPC_SLOWCAST, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_STONESKIN:
+      source->LaunchEffect(EF_KEEPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_ANTIMAGIC:
+      source->LaunchEffect(EF_GUARD3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_FIREBREATH:
+      g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case NPC_EXPULSION:
+      effect = g_modeMgr.GetGameMode()->scene->player->LaunchEffect(EF_INTIMIDATE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case NPC_WIDESTONE:
+    case NPC_WIDESTONE2:
+      g_soundMgr->PlayWave("_stonecurse.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case NPC_WIDESLEEP:
+    case NPC_WIDESLEEP2:
+      g_soundMgr->PlayWave("effect\\widesleep.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case NPC_WIDECONFUSE:
+    case NPC_WIDECONFUSE2:
+      g_soundMgr->PlayWave("amon_ra_die01.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_WIDECONFUSE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_WIDESIGHT:
+      source->LaunchEffect(EF_SIGHT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_DRAGONFEAR:
+      source->LaunchEffect(EF_DRAGONFEAR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_WIDEBLEEDING:
+    case NPC_WIDEBLEEDING2:
+      source->LaunchEffect(EF_BLEEDING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_PULSESTRIKE:
+    case NPC_PULSESTRIKE2:
+      source->LaunchEffect(EF_SOULBREAKER2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_EARTHQUAKE:
+    case NPC_EARTHQUAKE_K:
+      source->LaunchEffect(EF_NPC_EARTHQUAKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_DANCINGBLADE_ATK:
+      target->LaunchEffect(EF_DANCE_BLADE_ATK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NPC_DARKPIERCING: {
+      CRagEffect* first = target->LaunchEffect(EF_DARKPIERCING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      CRagEffect* second = target->LaunchEffect(EF_DARKPIERCING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (first) {
+        vector3d position = source->placement.position;
+        first->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      if (second) {
+        vector3d position = source->placement.position;
+        second->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      g_soundMgr->PlayWave("effect\\LG_CANNONSPEAR.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
       return;
     }
-    g_soundMgr->PlayWave("arrowstorm.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    const int effectId = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? 0x5B1 : 0x50D;
-    effectMgr->Spawn(target->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    vector3d position{0.0f, 0.0f, 0.0f};
-    const int arrowEffectId = effectId + 1;
-    for (int delay = 600; delay < 1200; delay += 200) {
-      CEffect* arrow = effectMgr->Spawn(target->render.accountId, arrowEffectId, position, 0, -1, 0, 0);
-      if (arrow) {
-        arrow->SetDelay(delay);
+    case NPC_MAXPAIN:
+      source->LaunchEffect(EF_MAXPAIN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case AS_VENOMKNIFE:
+      if (g_modeMgr.GetGameMode() != nullptr) {
+        g_modeMgr.GetGameMode()->LaunchTargetEffect(EF_THROWITEM6, source, target, -1);
       }
-    }
-    break;
-  }
-  case RA_DETONATOR:
-    source->LaunchEffect(EF_CONCENTRATION2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case RK_CRUSHSTRIKE:
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    target->LaunchEffect(EF_M07, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("_enemy_hit_wind2.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case WL_CHAINLIGHTNING:
-  case WL_CHAINLIGHTNING_ATK:
-    effectMgr->Spawn(target->render.accountId, EF_NEW_CHAINLIGHTNING_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    break;
-  case RK_SONICWAVE:
-    g_soundMgr->PlayWave("effect\\기공포.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    effect = source->LaunchEffect(EF_HEAL_N, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    effect = source->LaunchEffect(EF_NEW_SONICWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case AB_DUPLELIGHT_MELEE:
-  case AB_DUPLELIGHT_MAGIC:
-    effect = source->LaunchEffect(EF_TANJI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-      effect->SendMsg(nullptr, AM_SETCOUNT, 3, 0, 0);
-    }
-    break;
-  case AB_JUDEX:
-    g_soundMgr->PlayWave("effect\\AB_judex.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    effectMgr->Spawn(source->render.accountId, EF_NEW_JUDEX_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(source->render.accountId, EF_NEW_JUDEX_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(target->render.accountId, EF_NEW_JUDEX_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(target->render.accountId, EF_NEW_JUDEX_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    for (int count = 0; count < 12; ++count) {
-      vector3d spot = target->placement.position;
-      const float radius = static_cast<float>(std::max(std::rand() % 15, 2));
-      matrix rotation;
-      rotation.MakeYRotation(static_cast<float>(clampedRandom(36)) * 10.0f);
-      spot.x = rotation.m[0][0] * radius + rotation.m[1][0] * 0.0f + rotation.m[2][0] * 0.0f + rotation.m[3][0] + spot.x;
-      spot.y = rotation.m[0][1] * radius + rotation.m[1][1] * 0.0f + rotation.m[2][1] * 0.0f + rotation.m[3][1] + spot.y;
-      spot.z = rotation.m[0][2] * radius + rotation.m[1][2] * 0.0f + rotation.m[2][2] * 0.0f + rotation.m[3][2] + spot.z;
-      const int delay = clampedRandom(10) * 50;
-      CEffect* spawned = effectMgr->Spawn(0, EF_NEW_JUDEX_LIGHT, spot, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(delay);
+      break;
+    case RK_HUNDREDSPEAR:
+      effect = source->LaunchEffect(EF_CHIMTO2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
-      spawned = effectMgr->Spawn(0, EF_NEW_JUDEX_LIGHT_BOTTOM, spot, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(delay);
+      effect = source->LaunchEffect(EF_CHEMICAL2DASH2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
-    }
-    break;
-  case AB_ADORAMUS:
-    g_soundMgr->PlayWave("effect\\AB_adoramus.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_ADORAMUS, target->placement.position, target->render.accountId, level, 0, 0
-      );
-      effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_ADORAMUS_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
-      );
-    } else {
-      effectMgr->Spawn(
-        target->render.accountId, EF_NEW_ADORAMUS, target->placement.position, target->render.accountId, level, 0, 0
-      );
-      effectMgr->Spawn(
-        target->render.accountId, EF_NEW_ADORAMUS_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
-      );
-    }
-    break;
-  case WL_CRIMSONROCK:
-    g_soundMgr->PlayWave(
-      "crimson_r.wav", target->placement.position.x - source->placement.position.x, 0.0f, target->placement.position.z - source->placement.position.z, 250, 40,
-      1.0f, 0
-    );
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_CRIMSONROCK, target->placement.position, target->render.accountId, level, 0, 0
-      );
-      effectMgr->Spawn(
-        target->render.accountId, EF_MINEFFECT_CRIMSONROCK_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
-      );
-    } else {
-      effectMgr->Spawn(
-        target->render.accountId, EF_NEW_CRIMSONROCK, target->placement.position, target->render.accountId, level, 0, 0
-      );
-      effectMgr->Spawn(
-        target->render.accountId, EF_NEW_CRIMSONROCK_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
-      );
-    }
-    break;
-  case WL_HELLINFERNO:
-    effectMgr->Spawn(target->render.accountId, EF_NEW_HELLINFERNO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(target->render.accountId, EF_NEW_HELLINFERNO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    for (int index = 0; index < 4; ++index) {
-      matrix rotation;
-      rotation.MakeYRotation((static_cast<float>(index) * 90.0f + 45.0f) / 180.0f * 3.141592f);
-      vector3d spot;
-      spot.x = rotation.v11 * 15.0f + rotation.v21 * 0.0f + rotation.v31 * 0.0f + rotation.v41 + target->placement.position.x;
-      spot.y = rotation.v12 * 15.0f + rotation.v22 * 0.0f + rotation.v32 * 0.0f + rotation.v42 + target->placement.position.y;
-      spot.z = rotation.v13 * 15.0f + rotation.v23 * 0.0f + rotation.v33 * 0.0f + rotation.v43 + target->placement.position.z;
-      effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB, spot, 0, -1, 0, 0);
-      effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB_BOTTOM, spot, 0, -1, 0, 0);
-    }
-    break;
-  case NC_BOOSTKNUCKLE:
-    g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    effect = source->LaunchEffect(EF_FIREBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case WM_METALICSOUND:
-    effect = source->LaunchEffect(EF_NEW_METALLICSOUND_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-      g_soundMgr->PlayWave("effect\\metalic.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    }
-    break;
-  case NPC_POISON_BUSTER:
-  case SO_POISON_BUSTER:
-    g_soundMgr->PlayWave("effect\\S포이즌버스터.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    target->LaunchEffect(EF_SPR_LIGHTPRINT2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LG_HESPERUSLIT:
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_BLUELINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_GROUNDSHAKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_PRESSURE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\LG_HESPERUSLIT.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case LG_PIETY:
-    target->LaunchEffect(EF_BENEDICTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LG_MOONSLASHER:
-    if (!source->HasId(EF_SPINMOVE)) {
-      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      source->LaunchEffect(EF_SPINMOVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      g_soundMgr->PlayWave("effect\\LG_MOONSLASHER.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    }
-    source->LaunchEffect(EF_BEGINSPELL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LG_RAGEBURST:
-    source->LaunchEffect(EF_BEGINSPELL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_BASH3D2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\LG_RAGEBURST.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case LG_PINPOINTATTACK:
-    effect = source->LaunchEffect(EF_RG_COIN7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case LG_SHIELDPRESS:
-    source->LaunchEffect(EF_PRESSURE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case LG_TRAMPLE:
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    source->LaunchEffect(EF_GROUNDSHAKE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\LG_TRAMPLE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case LG_BANISHINGPOINT: {
-    float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
-    if (angle >= 360.0f) {
-      angle -= 360.0f;
-    }
-    int effectId;
-    if (angle > 0.0f && angle < 90.0f) {
-      effectId = EF_NEW_BANISHINGPOINT_05;
-    } else if (angle >= 90.0f && angle < 180.0f) {
-      effectId = EF_NEW_BANISHINGPOINT_01;
-    } else if (angle >= 180.0f && angle < 270.0f) {
-      effectId = EF_NEW_BANISHINGPOINT_11;
-    } else {
-      effectId = EF_NEW_BANISHINGPOINT_07;
-    }
-    const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
-    CEffect* spawned;
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      spawned = effectMgr->Spawn(source->render.accountId, effectId + 0x86, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      return;
+    case GC_PHANTOMMENACE:
+      source->LaunchEffect(EF_PURPLEBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\mon_맹룡과강.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case GC_VENOMPRESSURE:
+      source->LaunchEffect(EF_PURPLEBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_M07, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\EF_PoisonAttack.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case GC_WEAPONCRUSH:
+      effect = target->LaunchEffect(EF_RG_COIN4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
-      spawned = g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      return;
+    case GC_CROSSRIPPERSLASHER: {
+      float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
+      if (angle >= 360.0f) {
+        angle -= 360.0f;
       }
-      spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      int effectId = 0;
+      if (angle >= 0.0f && angle < 23.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_06;
+      } else if (angle >= 23.0f && angle < 67.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_05;
+      } else if (angle >= 67.0f && angle < 112.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_03;
+      } else if (angle >= 112.0f && angle < 157.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_01;
+      } else if (angle >= 157.0f && angle < 202.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_00;
+      } else if (angle >= 202.0f && angle < 247.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_11;
+      } else if (angle >= 247.0f && angle < 292.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_09;
+      } else if (angle >= 292.0f && angle < 337.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_07;
+      } else if (angle >= 337.0f && angle <= 360.0f) {
+        effectId = EF_NEW_CROSSRIPPERSLASHER_06;
       }
-    } else {
-      spawned = effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectId += 0xA3;
       }
-      spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_CROSSRIPPERSLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      } else {
+        effectMgr->Spawn(target->render.accountId, EF_NEW_CROSSRIPPERSLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
       }
-      spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      effect = source->LaunchEffect(EF_STIN6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
+      target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
     }
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_BANISHINGPOINT_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_BANISHINGPOINT_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    } else {
-      effectMgr->Spawn(source->render.accountId, EF_NEW_BANISHINGPOINT_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      effectMgr->Spawn(source->render.accountId, EF_NEW_BANISHINGPOINT_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    case GC_DARKILLUSION:
+      source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
+    case GC_CROSSIMPACT:
+      effectMgr->Spawn(target->render.accountId, EF_NEW_CROSSIMPACT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effect = source->LaunchEffect(EF_NEW_CROSSIMPACT_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case RA_SENSITIVEKEEN:
+      g_soundMgr->PlayWave("were_wolf_attack.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case WL_SUMMON_ATK_FIRE:
+      target->LaunchEffect(EF_FIREHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case WL_SUMMON_ATK_WIND:
+      target->LaunchEffect(EF_WINDHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case WL_SUMMON_ATK_WATER:
+      target->LaunchEffect(EF_COLDHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case WL_SUMMON_ATK_GROUND:
+      target->LaunchEffect(EF_EARTHHIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case WL_TETRAVORTEX_FIRE:
+      effect = source->LaunchEffect(EF_TETRA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case RA_WUGBITE:
+      g_soundMgr->PlayWave("wug_bite.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case RA_WUGSTRIKE:
+      g_soundMgr->PlayWave("wug_strike.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case RA_AIMEDBOLT: {
+      effectMgr->Spawn(target->render.accountId, EF_NEW_AIMEDBOLT_END, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
+      if (angle >= 360.0f) {
+        angle -= 360.0f;
+      }
+      int effectId;
+      if (angle > 0.0f && angle < 90.0f) {
+        effectId = EF_NEW_AIMEDBOLT_05;
+      } else if (angle >= 90.0f && angle < 180.0f) {
+        effectId = EF_NEW_AIMEDBOLT_01;
+      } else if (angle >= 180.0f && angle < 270.0f) {
+        effectId = EF_NEW_AIMEDBOLT_11;
+      } else {
+        effectId = EF_NEW_AIMEDBOLT_07;
+      }
+      effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      return;
     }
-    g_soundMgr->PlayWave("effect\\LG_BANISHINGPOINT.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  }
-  case LG_CANNONSPEAR: {
-    float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
-    if (angle >= 360.0f) {
-      angle -= 360.0f;
-    }
-    int effectId = 0;
-    if (angle >= 0.0f && angle < 23.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_06;
-    } else if (angle >= 23.0f && angle < 67.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_05;
-    } else if (angle >= 67.0f && angle < 112.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_03;
-    } else if (angle >= 112.0f && angle < 157.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_01;
-    } else if (angle >= 157.0f && angle < 202.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_12;
-    } else if (angle >= 202.0f && angle < 247.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_11;
-    } else if (angle >= 247.0f && angle < 292.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_09;
-    } else if (angle >= 292.0f && angle < 337.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_07;
-    } else if (angle >= 337.0f && angle <= 360.0f) {
-      effectId = EF_NEW_CANNON_SPEAR_06;
-    }
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      if (!effectMgr->Find(source->render.accountId, EF_MINEFFECT_CANNON_SPEAR_BOTTOM)) {
-        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_CANNON_SPEAR_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
-        CEffect* spawned = effectMgr->Spawn(source->render.accountId, effectId + 0x6F, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        if (spawned) {
-          spawned->SetDelay(duration);
+    case NPC_ARROWSTORM:
+    case RA_ARROWSTORM: {
+      if (source == target) {
+        return;
+      }
+      g_soundMgr->PlayWave("arrowstorm.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      const int effectId = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? 0x5B1 : 0x50D;
+      effectMgr->Spawn(target->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      vector3d position{0.0f, 0.0f, 0.0f};
+      const int arrowEffectId = effectId + 1;
+      for (int delay = 600; delay < 1200; delay += 200) {
+        CEffect* arrow = effectMgr->Spawn(target->render.accountId, arrowEffectId, position, 0, -1, 0, 0);
+        if (arrow) {
+          arrow->SetDelay(delay);
         }
       }
-    } else {
-      if (!effectMgr->Find(source->render.accountId, EF_NEW_CANNON_SPEAR_BOTTOM)) {
-        effectMgr->Spawn(source->render.accountId, EF_NEW_CANNON_SPEAR_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
-        CEffect* spawned = effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-        if (spawned) {
-          spawned->SetDelay(duration);
-        }
-      }
+      break;
     }
-    effect = source->LaunchEffect(EF_NEW_TRIPLEATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    g_soundMgr->PlayWave("effect\\LG_CANNONSPEAR.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  }
-  case SR_GATEOFHELL:
-    effectMgr->Spawn(target->render.accountId, EF_NEW_GATEOFHELL_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effect = source->LaunchEffect(EF_NEW_GATEOFHELL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    g_soundMgr->PlayWave("effect\\SR_GATEOFHELL.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SR_ASSIMILATEPOWER:
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\흡기.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SR_KNUCKLEARROW:
-    source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = source->LaunchEffect(EF_CHEMICAL3S, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\SR_KNUCKLEARROW.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case WM_GREAT_ECHO:
-    effect = source->LaunchEffect(EF_CHEMICAL_V3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+    case RA_DETONATOR:
+      source->LaunchEffect(EF_CONCENTRATION2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case RK_CRUSHSTRIKE:
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    }
-    target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\LG_EARTHDRIVE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case LG_EARTHDRIVE:
-    g_soundMgr->PlayWave("effect\\LG_EARTHDRIVE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case WM_SOUND_OF_DESTRUCTION:
-    effect = target->LaunchEffect(EF_RG_COIN6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\metalic.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case WM_REVERBERATION:
-    target->LaunchEffect(EF_NEW_REVERBERATION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_NEW_REVERBERATION_NOTE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\REVERBERATION.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case NPC_FATALMENACE:
-  case SC_STARTMARK: {
-    effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    const int duration = static_cast<int>(source->render.speed * 100.0f + 150.0f);
-    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    if (spawned) {
-      spawned->SetDelay(duration);
-    }
-    spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    if (spawned) {
-      spawned->SetDelay(duration);
-    }
-    break;
-  }
-  case SC_TRIANGLESHOT: {
-    const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
-    CEffect* spawned;
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_TRIANGLESHOT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      target->LaunchEffect(EF_M07, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("_enemy_hit_wind2.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case WL_CHAINLIGHTNING:
+    case WL_CHAINLIGHTNING_ATK:
+      effectMgr->Spawn(target->render.accountId, EF_NEW_CHAINLIGHTNING_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      return;
+    case RK_SONICWAVE:
+      g_soundMgr->PlayWave("effect\\기공포.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      effect = source->LaunchEffect(EF_HEAL_N, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
-      spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_TRIANGLESHOT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      effect = source->LaunchEffect(EF_NEW_SONICWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
       }
-    } else {
-      spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_TRIANGLESHOT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      return;
+    case AB_DUPLELIGHT_MELEE:
+    case AB_DUPLELIGHT_MAGIC:
+      effect = source->LaunchEffect(EF_TANJI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+        effect->SendMsg(nullptr, AM_SETCOUNT, 3, 0, 0);
       }
-      spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_TRIANGLESHOT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      if (spawned) {
-        spawned->SetDelay(duration);
+      return;
+    case AB_JUDEX:
+      g_soundMgr->PlayWave("effect\\AB_judex.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      effectMgr->Spawn(source->render.accountId, EF_NEW_JUDEX_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(source->render.accountId, EF_NEW_JUDEX_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(target->render.accountId, EF_NEW_JUDEX_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(target->render.accountId, EF_NEW_JUDEX_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      for (int count = 0; count < 12; ++count) {
+        vector3d spot = target->placement.position;
+        const float radius = static_cast<float>(std::max(std::rand() % 15, 2));
+        matrix rotation;
+        rotation.MakeYRotation(static_cast<float>(clampedRandom(36)) * 10.0f);
+        spot.x = rotation.m[0][0] * radius + rotation.m[1][0] * 0.0f + rotation.m[2][0] * 0.0f + rotation.m[3][0] + spot.x;
+        spot.y = rotation.m[0][1] * radius + rotation.m[1][1] * 0.0f + rotation.m[2][1] * 0.0f + rotation.m[3][1] + spot.y;
+        spot.z = rotation.m[0][2] * radius + rotation.m[1][2] * 0.0f + rotation.m[2][2] * 0.0f + rotation.m[3][2] + spot.z;
+        const int delay = clampedRandom(10) * 50;
+        CEffect* spawned = effectMgr->Spawn(0, EF_NEW_JUDEX_LIGHT, spot, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(delay);
+        }
+        spawned = effectMgr->Spawn(0, EF_NEW_JUDEX_LIGHT_BOTTOM, spot, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(delay);
+        }
       }
-    }
-    spawned = effectMgr->Spawn(
-      0, EF_NEW_TRIANGLESHOT_ARROW, source->placement.position, target->render.accountId, -1, 0, 0
-    );
-    if (spawned) {
-      spawned->SetDelay(duration);
-    }
-    break;
-  }
-  case NC_ANALYZE:
-    target->LaunchEffect(EF_NC_ANAL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NC_MAGNETICFIELD:
-    source->LaunchEffect(EF_ELECTRIC3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NC_INFRAREDSCAN:
-    source->LaunchEffect(EF_DETECT4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_INFRAREDSCAN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case NC_VULCANARM: {
-    effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    if (spawned) {
-      spawned->SetAngle(static_cast<float>(clampedRandom(36)) * 10.0f);
-    }
-    source->LaunchEffect(EF_VULCANWAV, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  }
-  case NC_PILEBUNKER:
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SU_SV_STEMSPEAR:
-    effectMgr->Spawn(0, EF_SU_SV_STEMSPEAR, source->placement.position, 0, -1, 0, 0);
-    effectMgr->Spawn(
-      source->render.accountId, EF_SU_SV_STEMSPEAR_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
-    );
-    break;
-  case NC_AXETORNADO:
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      if (effectMgr->Find(source->render.accountId, EF_MINEFFECT_AXETORNADO)) {
-        return;
+      break;
+    case AB_ADORAMUS:
+      g_soundMgr->PlayWave("effect\\AB_adoramus.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectMgr->Spawn(
+          target->render.accountId, EF_MINEFFECT_ADORAMUS, target->placement.position, target->render.accountId, level, 0, 0
+        );
+        effectMgr->Spawn(
+          target->render.accountId, EF_MINEFFECT_ADORAMUS_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
+        );
+      } else {
+        effectMgr->Spawn(
+          target->render.accountId, EF_NEW_ADORAMUS, target->placement.position, target->render.accountId, level, 0, 0
+        );
+        effectMgr->Spawn(
+          target->render.accountId, EF_NEW_ADORAMUS_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
+        );
       }
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_AXETORNADO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_AXETORNADO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    } else {
-      if (effectMgr->Find(source->render.accountId, EF_NEW_AXETORNADO)) {
-        return;
+      break;
+    case WL_CRIMSONROCK:
+      g_soundMgr->PlayWave(
+        "crimson_r.wav", target->placement.position.x - source->placement.position.x, 0.0f, target->placement.position.z - source->placement.position.z, 250, 40,
+        1.0f, 0
+      );
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectMgr->Spawn(
+          target->render.accountId, EF_MINEFFECT_CRIMSONROCK, target->placement.position, target->render.accountId, level, 0, 0
+        );
+        effectMgr->Spawn(
+          target->render.accountId, EF_MINEFFECT_CRIMSONROCK_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
+        );
+      } else {
+        effectMgr->Spawn(
+          target->render.accountId, EF_NEW_CRIMSONROCK, target->placement.position, target->render.accountId, level, 0, 0
+        );
+        effectMgr->Spawn(
+          target->render.accountId, EF_NEW_CRIMSONROCK_BOTTOM, target->placement.position, target->render.accountId, level, 0, 0
+        );
       }
-      effectMgr->Spawn(source->render.accountId, EF_NEW_AXETORNADO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      effectMgr->Spawn(source->render.accountId, EF_NEW_AXETORNADO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    }
-    return;
-  case NC_POWERSWING: {
-    float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
-    if (angle >= 360.0f) {
-      angle -= 360.0f;
-    }
-    int effectId;
-    if (angle > 0.0f && angle < 90.0f) {
-      effectId = EF_NEW_POWERSWING_11;
-    } else if (angle >= 90.0f && angle < 180.0f) {
-      effectId = EF_NEW_POWERSWING_07;
-    } else if (angle >= 180.0f && angle < 270.0f) {
-      effectId = EF_NEW_POWERSWING_05;
-    } else {
-      effectId = EF_NEW_POWERSWING_01;
-    }
-    effectMgr->Spawn(target->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    effectMgr->Spawn(target->render.accountId, EF_NEW_POWERSWING_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    break;
-  }
-  case NC_AXEBOOMERANG:
-    effectMgr->Spawn(
-      source->render.accountId, EF_NEW_AXEBOOMERANG, source->placement.position, target->render.accountId, -1, 0, 0
-    );
-    effectMgr->Spawn(target->render.accountId, EF_NEW_AXEBOOMERANG_HIT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-    break;
-  case SR_GENTLETOUCH_QUIET:
-    source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\mon_탄지신통.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SR_DRAGONCOMBO:
-    source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\SR_DRAGONCOMBO.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SR_TIGERCANNON:
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_TIGERCANNON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    } else {
-      effectMgr->Spawn(source->render.accountId, EF_NEW_TIGERCANNON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    }
-    target->LaunchEffect(EF_TEIHIT1T, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\SR_TIGERCANNON.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SR_SKYNETBLOW:
-    if (!source->HasId(EF_SPINMOVE)) {
+      break;
+    case WL_HELLINFERNO:
+      effectMgr->Spawn(target->render.accountId, EF_NEW_HELLINFERNO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(target->render.accountId, EF_NEW_HELLINFERNO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      for (int index = 0; index < 4; ++index) {
+        matrix rotation;
+        rotation.MakeYRotation((static_cast<float>(index) * 90.0f + 45.0f) / 180.0f * 3.141592f);
+        vector3d spot;
+        spot.x = rotation.v11 * 15.0f + rotation.v21 * 0.0f + rotation.v31 * 0.0f + rotation.v41 + target->placement.position.x;
+        spot.y = rotation.v12 * 15.0f + rotation.v22 * 0.0f + rotation.v32 * 0.0f + rotation.v42 + target->placement.position.y;
+        spot.z = rotation.v13 * 15.0f + rotation.v23 * 0.0f + rotation.v33 * 0.0f + rotation.v43 + target->placement.position.z;
+        effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB, spot, 0, -1, 0, 0);
+        effectMgr->Spawn(0, EF_NEW_HELLINFERNO_SUB_BOTTOM, spot, 0, -1, 0, 0);
+      }
+      break;
+    case NC_BOOSTKNUCKLE:
+      g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      effect = source->LaunchEffect(EF_FIREBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case WM_METALICSOUND:
+      effect = source->LaunchEffect(EF_NEW_METALLICSOUND_LINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+        g_soundMgr->PlayWave("effect\\metalic.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      }
+      return;
+    case NPC_POISON_BUSTER:
+    case SO_POISON_BUSTER:
+      g_soundMgr->PlayWave("effect\\S포이즌버스터.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      target->LaunchEffect(EF_SPR_LIGHTPRINT2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LG_HESPERUSLIT:
       source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      source->LaunchEffect(EF_SPINMOVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      g_soundMgr->PlayWave("effect\\SR_SKYNETBLOW.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      target->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_BLUELINE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_GROUNDSHAKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_PRESSURE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\LG_HESPERUSLIT.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case LG_PIETY:
+      target->LaunchEffect(EF_BENEDICTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LG_MOONSLASHER:
+      if (!source->HasId(EF_SPINMOVE)) {
+        source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        source->LaunchEffect(EF_SPINMOVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        g_soundMgr->PlayWave("effect\\LG_MOONSLASHER.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      }
+      source->LaunchEffect(EF_BEGINSPELL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LG_RAGEBURST:
+      source->LaunchEffect(EF_BEGINSPELL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_BASH3D2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\LG_RAGEBURST.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case LG_PINPOINTATTACK:
+      effect = source->LaunchEffect(EF_RG_COIN7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case LG_SHIELDPRESS:
+      source->LaunchEffect(EF_PRESSURE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case LG_TRAMPLE:
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      source->LaunchEffect(EF_GROUNDSHAKE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\LG_TRAMPLE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case LG_BANISHINGPOINT: {
+      float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
+      if (angle >= 360.0f) {
+        angle -= 360.0f;
+      }
+      int effectId;
+      if (angle > 0.0f && angle < 90.0f) {
+        effectId = EF_NEW_BANISHINGPOINT_05;
+      } else if (angle >= 90.0f && angle < 180.0f) {
+        effectId = EF_NEW_BANISHINGPOINT_01;
+      } else if (angle >= 180.0f && angle < 270.0f) {
+        effectId = EF_NEW_BANISHINGPOINT_11;
+      } else {
+        effectId = EF_NEW_BANISHINGPOINT_07;
+      }
+      const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
+      CEffect* spawned;
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        spawned = effectMgr->Spawn(source->render.accountId, effectId + 0x86, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+        spawned = g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+        spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_BANISHINGPOINT_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+      } else {
+        spawned = effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+        spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+        spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_BANISHINGPOINT_TARGET_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+      }
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_BANISHINGPOINT_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_BANISHINGPOINT_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      } else {
+        effectMgr->Spawn(source->render.accountId, EF_NEW_BANISHINGPOINT_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        effectMgr->Spawn(source->render.accountId, EF_NEW_BANISHINGPOINT_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      }
+      g_soundMgr->PlayWave("effect\\LG_BANISHINGPOINT.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
     }
-    target->LaunchEffect(EF_RED_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SR_RAMPAGEBLASTER:
-    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_RAMPAGEBLASTER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_RAMPAGEBLASTER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      source->LaunchEffect(EF_NEW_MAGNUM_BREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    } else {
-      effectMgr->Spawn(source->render.accountId, EF_NEW_RAMPAGEBLASTER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-      effectMgr->Spawn(source->render.accountId, EF_NEW_RAMPAGEBLASTER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    case LG_CANNONSPEAR: {
+      float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
+      if (angle >= 360.0f) {
+        angle -= 360.0f;
+      }
+      int effectId = 0;
+      if (angle >= 0.0f && angle < 23.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_06;
+      } else if (angle >= 23.0f && angle < 67.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_05;
+      } else if (angle >= 67.0f && angle < 112.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_03;
+      } else if (angle >= 112.0f && angle < 157.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_01;
+      } else if (angle >= 157.0f && angle < 202.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_12;
+      } else if (angle >= 202.0f && angle < 247.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_11;
+      } else if (angle >= 247.0f && angle < 292.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_09;
+      } else if (angle >= 292.0f && angle < 337.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_07;
+      } else if (angle >= 337.0f && angle <= 360.0f) {
+        effectId = EF_NEW_CANNON_SPEAR_06;
+      }
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        if (!effectMgr->Find(source->render.accountId, EF_MINEFFECT_CANNON_SPEAR_BOTTOM)) {
+          effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_CANNON_SPEAR_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
+          CEffect* spawned = effectMgr->Spawn(source->render.accountId, effectId + 0x6F, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          if (spawned) {
+            spawned->SetDelay(duration);
+          }
+        }
+      } else {
+        if (!effectMgr->Find(source->render.accountId, EF_NEW_CANNON_SPEAR_BOTTOM)) {
+          effectMgr->Spawn(source->render.accountId, EF_NEW_CANNON_SPEAR_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
+          CEffect* spawned = effectMgr->Spawn(source->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+          if (spawned) {
+            spawned->SetDelay(duration);
+          }
+        }
+      }
+      effect = source->LaunchEffect(EF_NEW_TRIPLEATTACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      g_soundMgr->PlayWave("effect\\LG_CANNONSPEAR.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      return;
+    }
+    case SR_GATEOFHELL:
+      effectMgr->Spawn(target->render.accountId, EF_NEW_GATEOFHELL_TARGET, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effect = source->LaunchEffect(EF_NEW_GATEOFHELL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      g_soundMgr->PlayWave("effect\\SR_GATEOFHELL.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      return;
+    case SR_ASSIMILATEPOWER:
       source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\흡기.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case SR_KNUCKLEARROW:
+      source->LaunchEffect(EF_JUMPKICK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = source->LaunchEffect(EF_CHEMICAL3S, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_QUAKEBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\SR_KNUCKLEARROW.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      return;
+    case WM_GREAT_ECHO:
+      effect = source->LaunchEffect(EF_CHEMICAL_V3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+        g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      }
+      target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\LG_EARTHDRIVE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      return;
+    case LG_EARTHDRIVE:
+      g_soundMgr->PlayWave("effect\\LG_EARTHDRIVE.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case WM_SOUND_OF_DESTRUCTION:
+      effect = target->LaunchEffect(EF_RG_COIN6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\metalic.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      return;
+    case WM_REVERBERATION:
+      target->LaunchEffect(EF_NEW_REVERBERATION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_NEW_REVERBERATION_NOTE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\REVERBERATION.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case NPC_FATALMENACE:
+    case SC_STARTMARK: {
+      effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(source->render.accountId, EF_NEW_FATAL_MENACE_CAST_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      const int duration = static_cast<int>(source->render.speed * 100.0f + 150.0f);
+      CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
+      spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_FATAL_MENACE_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
+      break;
     }
-    g_soundMgr->PlayWave("effect\\SR_RAMPAGEBLASTER.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case TK_COUNTER:
-  case SJ_FLASHKICK:
-    target->LaunchEffect(EF_KICKEDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = target->LaunchEffect(EF_HITLINE5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = source->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+    case SC_TRIANGLESHOT: {
+      const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
+      CEffect* spawned;
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_TRIANGLESHOT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+        spawned = effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_TRIANGLESHOT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+      } else {
+        spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_TRIANGLESHOT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+        spawned = effectMgr->Spawn(target->render.accountId, EF_NEW_TRIANGLESHOT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        if (spawned) {
+          spawned->SetDelay(duration);
+        }
+      }
+      spawned = effectMgr->Spawn(
+        0, EF_NEW_TRIANGLESHOT_ARROW, source->placement.position, target->render.accountId, -1, 0, 0
+      );
+      if (spawned) {
+        spawned->SetDelay(duration);
+      }
+      break;
     }
-    break;
-  case NPC_DRAGONBREATH:
-  case RK_DRAGONBREATH:
-  case RK_DRAGONBREATH_WATER:
-    g_soundMgr->PlayWave("dragon_breath.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case SP_SWHOO:
-    target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = source->LaunchEffect(EF_STIN_BLACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+    case NC_ANALYZE:
+      target->LaunchEffect(EF_NC_ANAL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NC_MAGNETICFIELD:
+      source->LaunchEffect(EF_ELECTRIC3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NC_INFRAREDSCAN:
+      source->LaunchEffect(EF_DETECT4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_INFRAREDSCAN, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case NC_VULCANARM: {
+      effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(source->render.accountId, EF_NEW_VULCANARM_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      CEffect* spawned = g_effectMgr->Spawn(target->render.accountId, EF_NEW_VULCANARM_SHOTHOLE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      if (spawned) {
+        spawned->SetAngle(static_cast<float>(clampedRandom(36)) * 10.0f);
+      }
+      source->LaunchEffect(EF_VULCANWAV, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
     }
-    target->LaunchEffect(EF_HITLINE6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_HITBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case SJ_PROMINENCEKICK:
-    target->LaunchEffect(EF_SOLAR_EXPLOSION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MT_A_MACHINE: {
-    CEffect* machine = effectMgr->Find(source->render.accountId, EF_A_MACHINE);
-    if (machine) {
-      static_cast<CAMachineEffect*>(machine)->PlayAttack();
+    case NC_PILEBUNKER:
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case NC_AXETORNADO:
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        if (effectMgr->Find(source->render.accountId, EF_MINEFFECT_AXETORNADO)) {
+          return;
+        }
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_AXETORNADO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_AXETORNADO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      } else {
+        if (effectMgr->Find(source->render.accountId, EF_NEW_AXETORNADO)) {
+          return;
+        }
+        effectMgr->Spawn(source->render.accountId, EF_NEW_AXETORNADO, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        effectMgr->Spawn(source->render.accountId, EF_NEW_AXETORNADO_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      }
+      break;
+    case NC_POWERSWING: {
+      float angle = g_modeMgr.GetGameMode()->CameraDesiredYaw() + source->render.angle;
+      if (angle >= 360.0f) {
+        angle -= 360.0f;
+      }
+      int effectId;
+      if (angle > 0.0f && angle < 90.0f) {
+        effectId = EF_NEW_POWERSWING_11;
+      } else if (angle >= 90.0f && angle < 180.0f) {
+        effectId = EF_NEW_POWERSWING_07;
+      } else if (angle >= 180.0f && angle < 270.0f) {
+        effectId = EF_NEW_POWERSWING_05;
+      } else {
+        effectId = EF_NEW_POWERSWING_01;
+      }
+      effectMgr->Spawn(target->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      effectMgr->Spawn(target->render.accountId, EF_NEW_POWERSWING_BOTTOM, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      break;
     }
-    CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
-    const vector3d position = {target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z};
-    g_soundMgr->PlayWave("effect\\MT_A_MACHINE.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
-    break;
-  }
-  case SU_SVG_SPIRIT:
-    effectMgr->Spawn(
-      source->render.accountId, EF_SU_SVG_SPIRIT_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
-    );
-    effectMgr->Spawn(
-      target->render.accountId, EF_SU_SVG_SPIRIT, target->placement.position, target->render.accountId, -1, 0, 0
-    );
-    break;
-  case HFLI_MOON:
-    if (level == 1) {
-      target->LaunchEffect(EF_HFLIMOON1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    } else if (level == 2) {
-      target->LaunchEffect(EF_HFLIMOON2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    } else {
+    case NC_AXEBOOMERANG:
+      effectMgr->Spawn(
+        source->render.accountId, EF_NEW_AXEBOOMERANG, source->placement.position, target->render.accountId, -1, 0, 0
+      );
+      effectMgr->Spawn(target->render.accountId, EF_NEW_AXEBOOMERANG_HIT, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
+      break;
+    case SR_GENTLETOUCH_QUIET:
+      source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\mon_탄지신통.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case SR_DRAGONCOMBO:
+      source->LaunchEffect(EF_BASH3D6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\SR_DRAGONCOMBO.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case SR_TIGERCANNON:
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_TIGERCANNON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      } else {
+        effectMgr->Spawn(source->render.accountId, EF_NEW_TIGERCANNON, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      }
+      target->LaunchEffect(EF_TEIHIT1T, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_soundMgr->PlayWave("effect\\SR_TIGERCANNON.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case SR_SKYNETBLOW:
+      if (!source->HasId(EF_SPINMOVE)) {
+        source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        source->LaunchEffect(EF_SPINMOVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        g_soundMgr->PlayWave("effect\\SR_SKYNETBLOW.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      }
+      target->LaunchEffect(EF_RED_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_QUAKEBODY3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case SR_RAMPAGEBLASTER:
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_RAMPAGEBLASTER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        effectMgr->Spawn(source->render.accountId, EF_MINEFFECT_RAMPAGEBLASTER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        source->LaunchEffect(EF_NEW_MAGNUM_BREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      } else {
+        effectMgr->Spawn(source->render.accountId, EF_NEW_RAMPAGEBLASTER, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        effectMgr->Spawn(source->render.accountId, EF_NEW_RAMPAGEBLASTER_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+        source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      }
+      g_soundMgr->PlayWave("effect\\SR_RAMPAGEBLASTER.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case TK_COUNTER:
+    case SJ_FLASHKICK:
+      target->LaunchEffect(EF_KICKEDBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = target->LaunchEffect(EF_HITLINE5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = source->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case NPC_DRAGONBREATH:
+    case RK_DRAGONBREATH:
+    case RK_DRAGONBREATH_WATER:
+      g_soundMgr->PlayWave("dragon_breath.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case SP_SWHOO:
+      target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = source->LaunchEffect(EF_STIN_BLACK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = vector3d{0.0f, static_cast<float>(target->render.accountId), 0.0f};
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      target->LaunchEffect(EF_HITLINE6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_HITBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      return;
+    case SJ_PROMINENCEKICK:
+      target->LaunchEffect(EF_SOLAR_EXPLOSION, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_HITLINE4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case SU_SV_STEMSPEAR:
+      effectMgr->Spawn(0, EF_SU_SV_STEMSPEAR, source->placement.position, 0, -1, 0, 0);
+      effectMgr->Spawn(
+        source->render.accountId, EF_SU_SV_STEMSPEAR_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
+      );
+      break;
+    case MT_A_MACHINE: {
+      CEffect* machine = effectMgr->Find(source->render.accountId, EF_A_MACHINE);
+      if (machine) {
+        static_cast<CAMachineEffect*>(machine)->PlayAttack();
+      }
+      CPlayer* player = g_modeMgr.GetGameMode()->scene->player;
+      const vector3d position = {target->placement.position.x - player->placement.position.x, 0.0f, target->placement.position.z - player->placement.position.z};
+      g_soundMgr->PlayWave("effect\\MT_A_MACHINE.wav", position.x, position.y, position.z, 250, 40, 1.0f, 0);
+      break;
+    }
+    case SU_SVG_SPIRIT:
+      effectMgr->Spawn(
+        source->render.accountId, EF_SU_SVG_SPIRIT_EFFECT, source->placement.position, target->render.accountId, -1, 0, 0
+      );
+      effectMgr->Spawn(
+        target->render.accountId, EF_SU_SVG_SPIRIT, target->placement.position, target->render.accountId, -1, 0, 0
+      );
+      break;
+    case HFLI_MOON:
+      if (level == 1) {
+        target->LaunchEffect(EF_HFLIMOON1, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      } else if (level == 2) {
+        target->LaunchEffect(EF_HFLIMOON2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      } else {
+        target->LaunchEffect(EF_HFLIMOON3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      }
+      break;
+    case MH_SONIC_CRAW:
+      target->LaunchEffect(EF_SONIC_CLAW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MH_TINDER_BREAKER:
+    case MH_CBC:
+    case MH_EQC:
+      target->LaunchEffect(EF_TINDER_BREAKER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MH_MIDNIGHT_FRENZY:
+      target->LaunchEffect(EF_MIDNIGHT_FRENZY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MH_ERASER_CUTTER:
+      target->LaunchEffect(EF_ERASER_CUTTER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case HFLI_SBR44:
       target->LaunchEffect(EF_HFLIMOON3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    }
-    break;
-  case MH_SONIC_CRAW:
-    target->LaunchEffect(EF_SONIC_CLAW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MH_TINDER_BREAKER:
-  case MH_CBC:
-  case MH_EQC:
-    target->LaunchEffect(EF_TINDER_BREAKER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MH_MIDNIGHT_FRENZY:
-    target->LaunchEffect(EF_MIDNIGHT_FRENZY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MH_ERASER_CUTTER:
-    target->LaunchEffect(EF_ERASER_CUTTER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case HFLI_SBR44:
-    target->LaunchEffect(EF_HFLIMOON3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MER_INVINCIBLEOFF2:
-    target->LaunchEffect(EF_INVINCIBLEOFF2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case MH_XENO_SLASHER:
-    effect = source->LaunchEffect(EF_XENO_SLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case EL_CIRCLE_OF_FIRE:
-    target->LaunchEffect(EF_REFLECTSHIELD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_GUARD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_STONE_RAIN:
-    target->LaunchEffect(EF_RAIN_PARTICLE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_HURRICANE:
-    target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (!target->HasId(EF_STORMKICK2)) {
-      target->LaunchEffect(EF_STORMKICK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    }
-    break;
-  case EL_WIND_SLASH:
-    g_soundMgr->PlayWave("effect\\기공포.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    effect = source->LaunchEffect(EF_HEAL_N2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    return;
-  case EL_TIDAL_WEAPON:
-    target->LaunchEffect(EF_WATERBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case EL_WATER_SCREW:
-    target->LaunchEffect(EF_SPR_LIGHTPRINT3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_ICE_NEEDLE:
-    effect = target->LaunchEffect(EF_ICEARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
-    }
-    return;
-  case EL_FIRE_ARROW:
-    effect = target->LaunchEffect(EF_FIREARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      effect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
-    }
-    break;
-  case EL_FIRE_BOMB:
-    g_soundMgr->PlayWave("effect\\화염진.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    effect = source->LaunchEffect(EF_FIREBALL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
+      target->LaunchEffect(EF_4WAYBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MER_INVINCIBLEOFF2:
+      target->LaunchEffect(EF_INVINCIBLEOFF2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case MH_XENO_SLASHER:
+      effect = source->LaunchEffect(EF_XENO_SLASHER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      return;
+    case EL_CIRCLE_OF_FIRE:
+      target->LaunchEffect(EF_REFLECTSHIELD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_GUARD, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_STONE_RAIN:
+      target->LaunchEffect(EF_RAIN_PARTICLE2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_HURRICANE:
+      target->LaunchEffect(EF_SPINEDBODY2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (!target->HasId(EF_STORMKICK2)) {
+        target->LaunchEffect(EF_STORMKICK2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      }
+      break;
+    case EL_WIND_SLASH:
+      g_soundMgr->PlayWave("effect\\기공포.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      effect = source->LaunchEffect(EF_HEAL_N2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      break;
+    case EL_TIDAL_WEAPON:
+      target->LaunchEffect(EF_WATERBALL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      effect = source->LaunchEffect(EF_CHEMICAL3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      break;
+    case EL_WATER_SCREW:
+      target->LaunchEffect(EF_SPR_LIGHTPRINT3, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_ICE_NEEDLE:
+      effect = target->LaunchEffect(EF_ICEARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
+      }
+      break;
+    case EL_FIRE_ARROW:
+      effect = target->LaunchEffect(EF_FIREARROW, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        effect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
+      }
+      break;
+    case EL_FIRE_BOMB:
+      g_soundMgr->PlayWave("effect\\화염진.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      effect = source->LaunchEffect(EF_FIREBALL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        target->LaunchEffect(EF_MAGNUMBREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      break;
+    case EL_FIRE_WAVE:
+      target->LaunchEffect(EF_SPR_LIGHTPRINT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       target->LaunchEffect(EF_MAGNUMBREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      g_soundMgr->PlayWave("effect\\폭염룡.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      break;
+    case EL_SOLID_SKIN:
+      source->LaunchEffect(EF_KEEPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_KEEPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_WIND_STEP:
+      target->LaunchEffect(EF_PORTAL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_WATER_SCREEN:
+      source->LaunchEffect(EF_BLUECASTING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_BLUECASTING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_TYPOON_MIS:
+      g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      effect = source->LaunchEffect(EF_FIREBALL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      if (effect) {
+        vector3d position = target->placement.position;
+        effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
+      }
+      break;
+    case EL_AQUAPLAY:
+      g_soundMgr->PlayWave("effect\\EF_FrostDiver2.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_AQUAPLAY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_COOLER:
+      g_soundMgr->PlayWave("effect\\EF_FrostDiver.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_COOLER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_CHILLY_AIR:
+      g_soundMgr->PlayWave("effect\\EF_IceArrow1.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      source->LaunchEffect(EF_GROUNDSHAKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_CHILLY_AIR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_PETROLOGY:
+      g_soundMgr->PlayWave("_stonecurse.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG9, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_PETROLOGY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_CURSED_SOIL:
+      g_soundMgr->PlayWave("evil_cloud_hermit_attack.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG9, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_CURSED_SOIL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_UPHEAVAL:
+      g_soundMgr->PlayWave("effect\\wizard_earthspike.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG9, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      target->LaunchEffect(EF_EL_UPHEAVAL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_GUST:
+      g_soundMgr->PlayWave("effect\\EF_ThunderStorm.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_GUST, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_BLAST:
+      g_soundMgr->PlayWave("effect\\EF_LightBolt1.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_BLAST, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_WILD_STORM:
+      g_soundMgr->PlayWave("effect\\EF_LightBolt3.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      target->LaunchEffect(EF_EL_WILD_STORM, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_PYROTECHNIC:
+      g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_PYROTECHNIC, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_HEATER:
+      g_soundMgr->PlayWave("effect\\ef_firehit.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      target->LaunchEffect(EF_EL_HEATER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    case EL_TROPIC:
+      g_soundMgr->PlayWave("effect\\EF_FireArrow1.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
+      source->LaunchEffect(EF_GUMGANG7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+      target->LaunchEffect(EF_EL_TROPIC, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      break;
+    default:
+      return;
     }
-    break;
-  case EL_FIRE_WAVE:
-    target->LaunchEffect(EF_SPR_LIGHTPRINT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_MAGNUMBREAK, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_soundMgr->PlayWave("effect\\폭염룡.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    break;
-  case EL_SOLID_SKIN:
-    source->LaunchEffect(EF_KEEPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_KEEPING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_WIND_STEP:
-    target->LaunchEffect(EF_PORTAL4, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_WATER_SCREEN:
-    source->LaunchEffect(EF_BLUECASTING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_BLUECASTING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_TYPOON_MIS:
-    g_soundMgr->PlayWave("effect\\맹호경파산.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    effect = source->LaunchEffect(EF_FIREBALL6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    if (effect) {
-      vector3d position = target->placement.position;
-      effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
-    }
-    break;
-  case EL_AQUAPLAY:
-    g_soundMgr->PlayWave("effect\\EF_FrostDiver2.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_AQUAPLAY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_COOLER:
-    g_soundMgr->PlayWave("effect\\EF_FrostDiver.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_COOLER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_CHILLY_AIR:
-    g_soundMgr->PlayWave("effect\\EF_IceArrow1.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG5, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    source->LaunchEffect(EF_GROUNDSHAKE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_CHILLY_AIR, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_PETROLOGY:
-    g_soundMgr->PlayWave("_stonecurse.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG9, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_PETROLOGY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_CURSED_SOIL:
-    g_soundMgr->PlayWave("evil_cloud_hermit_attack.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG9, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_CURSED_SOIL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_UPHEAVAL:
-    g_soundMgr->PlayWave("effect\\wizard_earthspike.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG9, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    target->LaunchEffect(EF_EL_UPHEAVAL, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_GUST:
-    g_soundMgr->PlayWave("effect\\EF_ThunderStorm.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_GUST, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_BLAST:
-    g_soundMgr->PlayWave("effect\\EF_LightBolt1.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_BLAST, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_WILD_STORM:
-    g_soundMgr->PlayWave("effect\\EF_LightBolt3.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG8, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    target->LaunchEffect(EF_EL_WILD_STORM, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_PYROTECHNIC:
-    g_soundMgr->PlayWave("effect\\EF_FireWall.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_PYROTECHNIC, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_HEATER:
-    g_soundMgr->PlayWave("effect\\ef_firehit.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    target->LaunchEffect(EF_EL_HEATER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  case EL_TROPIC:
-    g_soundMgr->PlayWave("effect\\EF_FireArrow1.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
-    source->LaunchEffect(EF_GUMGANG7, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-    target->LaunchEffect(EF_EL_TROPIC, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    break;
-  default:
-    return;
   }
 }
 
