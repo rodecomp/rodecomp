@@ -60,8 +60,7 @@ void CMergeItemWnd::SelectSameItems(int id) {
 
   const int itemId = this->ItemIdOf(id);
   int checked = CHECKBOX_UNCHECKED;
-  auto& items = this->m_items;
-  for (auto it = items.begin(); it != items.end(); ++it) {
+  for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
     if (itemId == this->ItemIdOf((*it)->m_message)) {
       const std::uint32_t state = (*it)->geometry.state;
       if ((*it)->m_message == id) {
