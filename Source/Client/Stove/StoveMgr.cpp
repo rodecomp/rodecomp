@@ -619,7 +619,7 @@ void CStoveMgr::FetchUser() {
 // FUNCTION: fn_04799
 void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
   Stove::PCSDK::IAP::StovePCStartPurchaseParam param;
-  param.CreateOrderProduct(static_cast<unsigned int>(items.size()));
+  param.CreateOrderProduct(items.size());
   int index = 0;
   for (const ITEM_INFO& item : items) {
     Stove::PCSDK::IAP::StovePCOrderProduct orderProduct;
