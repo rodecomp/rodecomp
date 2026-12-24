@@ -544,7 +544,7 @@ struct CRagEffect : CRenderObject {
   void ElementalOrbitSquares(char kind);
   virtual void SetStateDuration(int duration);
 
-  /* 0138 */ EffectActor* parent;
+  /* 0138 */ CRenderObject* parent;
   /* 013C */ float param[4];
   /* 014C */ float longitude;
   /* 0150 */ float latitude;

@@ -846,7 +846,7 @@ bool CWhirlwindEffect::OnProcess() {
     return true;
   }
 
-  EffectActor* parent = this->parent;
+  CRenderObject* parent = this->parent;
   const int angle = static_cast<int>(parent->instant.Get(25));
   parent->render.angle = angle / 1000.0f;
   return false;

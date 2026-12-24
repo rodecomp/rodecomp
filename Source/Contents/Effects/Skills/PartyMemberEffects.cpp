@@ -160,7 +160,7 @@ bool CRollingCutterRagEffect::OnProcess() {
 
   ++this->elapsed;
   if (this->elapsed >= this->GetDuration()) {
-    CGameActor* actor = dynamic_cast<CGameActor*>(static_cast<CRenderObject*>(this->parent));
+    CGameActor* actor = dynamic_cast<CGameActor*>(this->parent);
     if (actor) {
       actor->instant.Values()[1] = actor->GetInstant(1) - 1;
       if (actor->GetInstant(1) <= 0) {

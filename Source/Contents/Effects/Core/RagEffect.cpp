@@ -226,12 +226,12 @@ static std::list<CGameObject*>& WorldObjects() {
 }
 
 // INLINED
-static bool HasTint(const EffectActor& parent) {
+static bool HasTint(const CRenderObject& parent) {
   return parent.render.savedTintChannels.alpha != 0;
 }
 
 // INLINED
-static __forceinline void SetBlendedTint(CRenderObject& target, const EffectActor& parent, const vector3d& color) {
+static __forceinline void SetBlendedTint(CRenderObject& target, const CRenderObject& parent, const vector3d& color) {
   target.SetColor(
     -1, static_cast<int>(parent.render.targetTintChannels.red + color.x) >> 1, static_cast<int>(parent.render.targetTintChannels.green + color.y) >> 1,
     static_cast<int>(parent.render.targetTintChannels.blue + color.z) >> 1
@@ -1868,7 +1868,7 @@ void Nullsub432() {
 // OFFSET: 0x00C0C550
 // FUNCTION: fn_20019
 void CRagEffect::Blessing() {
-  const EffectActor& parent = *this->parent;
+  const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
   if (this->stateCnt == 0) {
@@ -2131,7 +2131,7 @@ void CRagEffect::Fireworks() {
 // OFFSET: 0x00C410A0
 // FUNCTION: fn_20133
 void CRagEffect::AttackEnergy2(const char* name) {
-  const EffectActor& parent = *this->parent;
+  const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
   if (this->stateCnt != 0 && this->stateCnt != 4) {
@@ -2224,7 +2224,7 @@ void CRagEffect::RemoveTrap() {
 // OFFSET: 0x00C3B9E0
 // FUNCTION: fn_20108
 void CRagEffect::Sphere() {
-  const EffectActor& parent = *this->parent;
+  const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
   if (this->stateCnt % 10 != 0) {
@@ -20533,22 +20533,14 @@ bool CRagEffect::OnProcess3() {
     this->WhiteRingRipple(0);
     break;
   case EF_BOTTOM_MAELSTROM:
-    {
-      const char* flare;
-      const char* ring0;
-      const char* ring1;
-      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
-        flare = "effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp";
-        ring0 = "effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga";
-        ring1 = "effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga";
-      } else {
-        flare = "effect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp";
-        ring0 = "effect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga";
-        ring1 = "effect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga";
-      }
-      this->TexturedHalo(flare, 10);
-      this->TexturedHalo(ring0, 11);
-      this->TexturedHalo(ring1, 12);
+    if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      this->TexturedHalo("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp", 10);
+      this->TexturedHalo("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga", 11);
+      this->TexturedHalo("effect\\mineffect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga", 12);
+    } else {
+      this->TexturedHalo("effect\\new_maelstrom\\new_maelstrom\\mae_flare_00.bmp", 10);
+      this->TexturedHalo("effect\\new_maelstrom\\new_maelstrom\\mae_ring_00.tga", 11);
+      this->TexturedHalo("effect\\new_maelstrom\\new_maelstrom\\mae_ring_01.tga", 12);
     }
     break;
   case EF_BOTTOM_BLOODYLUST:
@@ -20576,22 +20568,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_RG_COIN5:
-    if (this->stateCnt != 1) {
-      if (this->stateCnt != 11) {
-        if (this->stateCnt != 21) {
-          if (this->stateCnt == 31) {
-            this->placement.position = this->parent->placement.position;
-            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-          }
-        } else {
-          this->placement.position = this->parent->placement.position;
-          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-        }
-      } else {
-        this->placement.position = this->parent->placement.position;
-        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      }
-    } else {
+    if (this->stateCnt == 1 || this->stateCnt == 11 || this->stateCnt == 21 || this->stateCnt == 31) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
@@ -20605,18 +20582,18 @@ bool CRagEffect::OnProcess3() {
     this->TexturedSprayKind("유저인터페이스\\item\\수제초콜렛.bmp", 5.0f, 1);
     break;
   case EF_RG_COIN6:
-    switch (this->stateCnt) {
-    case 1:
-    case 11:
-    case 21:
-    case 31:
+    if (this->stateCnt == 1 || this->stateCnt == 11 || this->stateCnt == 21 || this->stateCnt == 31) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      break;
     }
     for (int index = 0; index < 2; ++index) {
-      this->TexturedSprayKind("effect\\melody_a.bmp", 6.0f, 1);
-      this->TexturedSprayKind("effect\\melody_b.bmp", 6.0f, 1);
+      if (index % 2 == 0) {
+        this->TexturedSprayKind("effect\\melody_a.bmp", 6.0f, 1);
+        this->TexturedSprayKind("effect\\melody_b.bmp", 6.0f, 1);
+      } else {
+        this->TexturedSprayKind("effect\\melody_a.bmp", 6.0f, 1);
+        this->TexturedSprayKind("effect\\melody_b.bmp", 6.0f, 1);
+      }
     }
     break;
   case EF_LINELINK4:
@@ -20688,8 +20665,11 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_BLACKBODY:
     if (this->stateCnt >= 6 && this->stateCnt <= 60) {
-      const int value = (this->stateCnt & 1) != 0 ? 255 : 0;
-      this->parent->SetColor(-1, value, value, value);
+      if ((this->stateCnt & 1) != 0) {
+        this->parent->SetColor(-1, 255, 255, 255);
+      } else {
+        this->parent->SetColor(-1, 0, 0, 0);
+      }
     } else if (this->stateCnt >= 61) {
       CGameActor* actor = static_cast<CGameActor*>(this->parent);
       if (actor->render.isCharacter != 0 && (actor->healthState & 1) != 0) {
@@ -20756,15 +20736,11 @@ bool CRagEffect::OnProcess3() {
   case EF_TETRA_WATER:
   case EF_TETRA_WIND:
   case EF_TETRA_GROUND:
-    if (this->stateCnt != 0) {
-      if (this->stateCnt != 40) {
-        if (this->stateCnt == 80) {
-          g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-        }
-      } else {
-        g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
-      }
-    } else {
+    if (this->stateCnt == 0) {
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+    } else if (this->stateCnt == 40) {
+      g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
+    } else if (this->stateCnt == 80) {
       g_modeMgr.GetGameMode()->SendMsg(MM_QUAKE, CAMERA_SHAKE_DEFAULT, 0, 0, 0);
     }
     this->TetraVortexPillar(4);
@@ -20860,7 +20836,7 @@ bool CRagEffect::OnProcess3() {
   case EF_KAGEMUSYA:
     {
       CHalluPC2* hallu = new CHalluPC2(static_cast<CPc*>(this->parent));
-      EffectActor* parent = this->parent;
+      CRenderObject* parent = this->parent;
       hallu->placement.position = parent->placement.position;
       hallu->placement.position.x -= ClientSine(static_cast<int>(parent->render.angle)) * 5.0f;
       hallu->placement.position.z += ClientCosine(static_cast<int>(this->parent->render.angle)) * 5.0f;
@@ -21043,22 +21019,7 @@ bool CRagEffect::OnProcess3() {
     this->PoisonAttack(1);
     break;
   case EF_RG_COIN4:
-    if (this->stateCnt != 1) {
-      if (this->stateCnt != 11) {
-        if (this->stateCnt != 21) {
-          if (this->stateCnt == 31) {
-            this->placement.position = this->parent->placement.position;
-            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-          }
-        } else {
-          this->placement.position = this->parent->placement.position;
-          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-        }
-      } else {
-        this->placement.position = this->parent->placement.position;
-        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      }
-    } else {
+    if (this->stateCnt == 1 || this->stateCnt == 11 || this->stateCnt == 21 || this->stateCnt == 31) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
@@ -21341,7 +21302,11 @@ bool CRagEffect::OnProcess3() {
   case EF_MAP_MAGICWALL:
     this->WaterfallSheets(0, 10, 10);
     for (int index = 0; index < 2; ++index) {
-      this->FreezingCircle(6);
+      if (index % 2 == 0) {
+        this->FreezingCircle(6);
+      } else {
+        this->FreezingCircle(6);
+      }
     }
     break;
   case EF_MAP_GREENLIGHT:
@@ -22209,22 +22174,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_RG_COIN2:
-    if (this->stateCnt != 1) {
-      if (this->stateCnt != 11) {
-        if (this->stateCnt != 21) {
-          if (this->stateCnt == 31) {
-            this->placement.position = this->parent->placement.position;
-            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-          }
-        } else {
-          this->placement.position = this->parent->placement.position;
-          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-        }
-      } else {
-        this->placement.position = this->parent->placement.position;
-        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      }
-    } else {
+    if (this->stateCnt == 1 || this->stateCnt == 11 || this->stateCnt == 21 || this->stateCnt == 31) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
@@ -22908,11 +22858,10 @@ bool CRagEffect::OnProcess3() {
           }
           matrix rotation;
           rotation.MakeYRotation(static_cast<float>(index) * 5.0f * 20.0f / 180.0f * 3.141592f);
-          const float* m = rotation.values;
           const vector3d position{
-            m[0] * static_cast<float>(distance) + m[3] * offset.x + m[6] * offset.x + m[9] + this->placement.position.x,
-            m[1] * static_cast<float>(distance) + m[4] * offset.x + m[7] * offset.x + m[10] + this->placement.position.y,
-            m[2] * static_cast<float>(distance) + m[5] * offset.x + m[8] * offset.x + m[11] + this->placement.position.z,
+            rotation.values[0] * static_cast<float>(distance) + rotation.values[3] * offset.y + rotation.values[6] * offset.z + rotation.values[9] + this->placement.position.x,
+            rotation.values[1] * static_cast<float>(distance) + rotation.values[4] * offset.y + rotation.values[7] * offset.z + rotation.values[10] + this->placement.position.y,
+            rotation.values[2] * static_cast<float>(distance) + rotation.values[5] * offset.y + rotation.values[8] * offset.z + rotation.values[11] + this->placement.position.z,
           };
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
             g_effectMgr->Spawn(0, EF_MINEFFECT_JACKFROST_RUNE, position, 0, -1, 0, 0);
@@ -23043,14 +22992,12 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_NEW_CROSSIMPACT_HIT:
     for (int index = 0; index < 2; ++index) {
-      const bool minimum = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF);
-      if (minimum == true) {
+      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
         this->LineStreakTextured(10, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(11, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(10, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_red.tga");
         this->LineStreakTextured(11, "effect\\mineffect\\new_crossimpact\\new_crossimpact_line\\line_red.tga");
-      }
-      if (minimum == false) {
+      } else {
         this->LineStreakTextured(10, "effect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(11, "effect\\new_crossimpact\\new_crossimpact_line\\line_pitch.tga");
         this->LineStreakTextured(10, "effect\\new_crossimpact\\new_crossimpact_line\\line_red.tga");
@@ -23431,7 +23378,7 @@ bool CRagEffect::OnProcess3() {
   case EF_FORCE_ANIM_27:
     switch (this->stateCnt) {
     case 5: {
-      EffectActor* parent = this->parent;
+      CRenderObject* parent = this->parent;
       this->placement.position = parent->placement.position;
       parent->render.state = ST_A_JUMPKICK;
       this->parent->SetFrameSequence(96, 5, 5, 96, 5, 1, 25, 0);
@@ -23475,22 +23422,7 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_RG_COIN_BLUE:
-    if (this->stateCnt != 1) {
-      if (this->stateCnt != 11) {
-        if (this->stateCnt != 21) {
-          if (this->stateCnt == 31) {
-            this->placement.position = this->parent->placement.position;
-            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-          }
-        } else {
-          this->placement.position = this->parent->placement.position;
-          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-        }
-      } else {
-        this->placement.position = this->parent->placement.position;
-        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      }
-    } else {
+    if (this->stateCnt == 1 || this->stateCnt == 11 || this->stateCnt == 21 || this->stateCnt == 31) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
@@ -23500,22 +23432,16 @@ bool CRagEffect::OnProcess3() {
     }
     break;
   case EF_RG_COIN_BLUE_2:
-    if (this->stateCnt != 1) {
-      if (this->stateCnt != 11) {
-        if (this->stateCnt != 21) {
-          if (this->stateCnt == 31) {
-            this->placement.position = this->parent->placement.position;
-            PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-          }
-        } else {
-          this->placement.position = this->parent->placement.position;
-          PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-        }
-      } else {
-        this->placement.position = this->parent->placement.position;
-        PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
-      }
-    } else {
+    if (this->stateCnt == 1) {
+      this->placement.position = this->parent->placement.position;
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
+    } else if (this->stateCnt == 11) {
+      this->placement.position = this->parent->placement.position;
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
+    } else if (this->stateCnt == 21) {
+      this->placement.position = this->parent->placement.position;
+      PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
+    } else if (this->stateCnt == 31) {
       this->placement.position = this->parent->placement.position;
       PlayEffectWaveAt(*this, "effect\\복호격.wav", 0.0f);
     }
