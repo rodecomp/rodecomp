@@ -392,9 +392,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   makeButton->SetSize(makeButton->BitmapWidth(), makeButton->BitmapHeight());
   makeButton->Move(616, 379);
   makeButton->SetText(LookupMessage(MSI_MAKECHARWND_CREATE));
-  makeButton->AddTextStyle(0, 14, 0x313131, 1, 1, -1000, -1000);
-  makeButton->AddTextStyle(1, 14, 0x313131, 1, 1, -1000, -1000);
-  makeButton->AddTextStyle(2, 14, 0x313131, 1, 1, -1000, -1000);
+  makeButton->AddTextStyle(BUTTON_STATE_NORMAL, 14, 0x313131, 1, 1, -1000, -1000);
+  makeButton->AddTextStyle(BUTTON_STATE_HOVER, 14, 0x313131, 1, 1, -1000, -1000);
+  makeButton->AddTextStyle(BUTTON_STATE_PRESSED, 14, 0x313131, 1, 1, -1000, -1000);
   makeButton->SetId(ID_OK);
   this->AddChild(makeButton);
 
@@ -405,9 +405,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   cancelButton->SetSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
   cancelButton->Move(25, 379);
   cancelButton->SetText(LookupMessage(MSI_MAKECHARWND_CLOSE));
-  cancelButton->AddTextStyle(0, 14, 0x313131, 1, 1, -1000, -1000);
-  cancelButton->AddTextStyle(1, 14, 0x313131, 1, 1, -1000, -1000);
-  cancelButton->AddTextStyle(2, 14, 0x313131, 1, 1, -1000, -1000);
+  cancelButton->AddTextStyle(BUTTON_STATE_NORMAL, 14, 0x313131, 1, 1, -1000, -1000);
+  cancelButton->AddTextStyle(BUTTON_STATE_HOVER, 14, 0x313131, 1, 1, -1000, -1000);
+  cancelButton->AddTextStyle(BUTTON_STATE_PRESSED, 14, 0x313131, 1, 1, -1000, -1000);
   cancelButton->SetId(ID_CANCEL);
   this->AddChild(cancelButton);
 
