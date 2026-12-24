@@ -528,7 +528,7 @@ UIRoundBoxTooltipWnd::UIRoundBoxTooltipWnd() : UIFrameWnd(0), viewer(nullptr) {
 CLanguageBase::CLanguageBase()
     : fakeInput(), candidateList(nullptr), candidateCount(0), pageSize(0), selection(0),
       candidateStorage(), text(), cursor(0), anchor(0), composition(), candidate(),
-      language(static_cast<std::uint16_t>(reinterpret_cast<std::uintptr_t>(GetKeyboardLayout(0)))), underlineStart(0),
+      language(LOWORD(GetKeyboardLayout(0))), underlineStart(0),
       underlineEnd(0), servicePrefix("") {
   this->codePage = g_inlineCharset ? LanguageCodePage(this->language) : g_textCodePage;
   switch (static_cast<std::uint16_t>(GetUserDefaultLangID() & 0x3FF)) {
