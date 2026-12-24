@@ -4713,7 +4713,7 @@ void CPlayer::SendMsg(
     break;
   case AM_MOVE: {
     this->preMoveOn = 0;
-    const auto* route = reinterpret_cast<const PlayerMoveRequest*>(static_cast<std::intptr_t>(b));
+    const auto* route = reinterpret_cast<const PlayerMoveRequest*>(b);
     this->routeStartTick = route->serverTime;
     if (this->FindRoute(route->column, route->row, route->subColumn, route->subRow, route->destinationX, route->destinationY, g_session.m_moveSpeed)) {
       this->movementState[5] = route->destinationX;
@@ -4825,7 +4825,7 @@ void CPlayer::SendMsg(
     break;
   case AM_PROCEEDTOUCHSKILL:
     if (this->render.state != ST_SIT && !IsHiding(this->stateFlags)) {
-      const auto* skill = reinterpret_cast<const PlayerTargetSkill*>(static_cast<std::intptr_t>(c));
+      const auto* skill = reinterpret_cast<const PlayerTargetSkill*>(c);
       this->proceedType = PT_TOUCH_SKILL;
       this->skillId = skill->skillId;
       this->skillUseLevel = skill->level;
@@ -5555,7 +5555,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_STANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
@@ -5592,7 +5592,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_STANDENTRY2: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     this->bodyCostume = entry->bodyCostume;
     mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
     this->placement.position.y =
@@ -5648,7 +5648,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_INITSTANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
     gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
@@ -5692,7 +5692,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_INITSTANDENTRY2: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     this->bodyCostume = entry->bodyCostume;
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
@@ -5739,7 +5739,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_INITMOVEENTRY: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
     this->routeStartTick = entry->moveStartTick;
@@ -5770,7 +5770,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_INITMOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->bodyCostume = entry->bodyCostume;
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
@@ -5804,7 +5804,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_MOVEENTRY: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->bodyCostume = entry->bodyCostume;
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
@@ -5830,7 +5830,7 @@ void CPc::SendMsg(
     break;
   }
   case AM_MOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->bodyCostume = entry->bodyCostume;
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
@@ -5980,7 +5980,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_STANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
@@ -6017,7 +6017,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_STANDENTRY2: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     mode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
@@ -6064,7 +6064,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_INITSTANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
     gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
@@ -6108,7 +6108,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_INITSTANDENTRY2: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     this->render.accountId = entry->aid;
     CGameMode* gameMode = g_modeMgr.GetGameMode();
     gameMode->CellCenter(entry->cellX, entry->cellY, this->placement.position.x, this->placement.position.z);
@@ -6152,7 +6152,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_INITMOVEENTRY: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
     this->routeStartTick = entry->moveStartTick;
@@ -6183,7 +6183,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_INITMOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
     this->routeStartTick = entry->moveStartTick;
@@ -6217,7 +6217,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_MOVEENTRY: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
     this->routeStartTick = entry->moveStartTick;
@@ -6241,7 +6241,7 @@ void CGrannyPc::SendMsg(
     break;
   }
   case AM_MOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     this->render.accountId = entry->aid;
     this->moveSpeed = entry->speed;
     this->routeStartTick = entry->moveStartTick;
