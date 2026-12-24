@@ -50,7 +50,7 @@ int UIJoinPartyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
     ReplayTaggedRecordHeader header;
     header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
-    unsigned int offset = 6;
+    unsigned int offset = sizeof(ReplayTaggedRecordHeader);
     if (REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN != header.id) {
       break;
     }
@@ -58,7 +58,7 @@ int UIJoinPartyAcceptWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     bool scanning = true;
     while (scanning && static_cast<unsigned int>(b) > offset) {
       header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
-      offset += 6;
+      offset += sizeof(ReplayTaggedRecordHeader);
       switch (header.id) {
       case REPLAY_CHUNK_JOIN_PARTY_ACCEPT_END:
         scanning = false;

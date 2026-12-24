@@ -115,7 +115,7 @@ int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     const auto* bytes = reinterpret_cast<const unsigned char*>(a);
     ReplayTaggedRecordHeader header;
     header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
-    unsigned offset = 6;
+    unsigned offset = sizeof(ReplayTaggedRecordHeader);
 
     if (REPLAY_CHUNK_WEAPON_REFINE_BEGIN != header.id) {
       break;
@@ -123,7 +123,7 @@ int UIWeaponRefineWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     bool scanning = true;
     while (scanning && static_cast<unsigned>(b) > offset) {
       header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes + offset);
-      offset += 6;
+      offset += sizeof(ReplayTaggedRecordHeader);
 
       switch (header.id) {
       case REPLAY_CHUNK_WEAPON_REFINE_END:
