@@ -519,16 +519,16 @@ void CThrowItemEffect::UpdateParticle(CParticle* target) {
 
     if (target->alpha > 0) {
       matrix view;
-      std::memcpy(view.values, g_identityMatrix, sizeof(view.values));
+      view.Identity();
       view.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
       view.AppendYRotation(rotation / 180.0f * 3.141592f);
 
       matrix scale;
-      std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+      scale.Identity();
       scale.SetScale(target->scale, target->scale, 1.0f);
 
       matrix translate;
-      std::memcpy(translate.values, g_identityMatrix, sizeof(translate.values));
+      translate.Identity();
       vector3d offset = target->offset;
       offset.y -= height;
       translate.MakeTranslate(offset.x, offset.y, offset.z);
@@ -597,16 +597,16 @@ void CThrowItemEffect::OnProcess() {
 
       if (target->alpha > 0) {
         matrix view;
-        std::memcpy(view.values, g_identityMatrix, sizeof(view.values));
+        view.Identity();
         view.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
         view.AppendYRotation(rotation / 180.0f * 3.141592f);
 
         matrix scale;
-        std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+        scale.Identity();
         scale.SetScale(target->scale, target->scale, 1.0f);
 
         matrix translate;
-        std::memcpy(translate.values, g_identityMatrix, sizeof(translate.values));
+        translate.Identity();
         vector3d offset = target->offset;
         offset.y -= height;
         translate.MakeTranslate(offset.x, offset.y, offset.z);
