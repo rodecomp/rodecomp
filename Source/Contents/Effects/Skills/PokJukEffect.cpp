@@ -133,10 +133,7 @@ bool CPokJukEffect::IsAlive() {
 void CPokJukEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& position = particle->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    particle->position = this->positionVector;
 
     this->UpdateParticle(particle);
 
