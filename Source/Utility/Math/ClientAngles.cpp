@@ -388,9 +388,9 @@ void matrix::MakeTransform(const float* position, const float* rotaxis, float ro
   this->values[6] = xz + wy;
   this->values[7] = yz - wx;
   this->values[8] = 1.0f - (xx + yy);
-  this->values[9] = position[0];
-  this->values[10] = position[1];
-  this->values[11] = position[2];
+  for (int i = 0; i < 3; ++i) {
+    this->values[i + 9] = position[i];
+  }
 }
 
 // OFFSET: 0x00554F70
@@ -783,18 +783,11 @@ void matrix::MakeNormalized(const matrix& source) {
   const float secondScale = SquareRoot(source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
   const float thirdScale = SquareRoot(source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
 
-  values[0] = source.values[0] / firstScale;
-  values[1] = source.values[1] / secondScale;
-  values[2] = source.values[2] / thirdScale;
-  values[3] = source.values[3] / firstScale;
-  values[4] = source.values[4] / secondScale;
-  values[5] = source.values[5] / thirdScale;
-  values[6] = source.values[6] / firstScale;
-  values[7] = source.values[7] / secondScale;
-  values[8] = source.values[8] / thirdScale;
-  values[9] = source.values[9] / firstScale;
-  values[10] = source.values[10] / secondScale;
-  values[11] = source.values[11] / thirdScale;
+  for (int i = 0; i < 4; ++i) {
+    values[i * 3] = source.values[i * 3] / firstScale;
+    values[i * 3 + 1] = source.values[i * 3 + 1] / secondScale;
+    values[i * 3 + 2] = source.values[i * 3 + 2] / thirdScale;
+  }
 }
 
 // OFFSET: 0x00555D90
