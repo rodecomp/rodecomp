@@ -67,7 +67,8 @@ void CRendererDX7::SetLighting(const float* direction, const float* diffuse, con
 void CRendererDX7::ClearDepth(int clearColor) {
   if (clearColor) {
     if (g_deviceOwnerDX7) {
-      g_deviceOwnerDX7->Clear(0xFF000000);
+      constexpr DWORD opaqueBlack = 0xFF000000u;
+      g_deviceOwnerDX7->Clear(opaqueBlack);
     }
   } else if (g_deviceOwnerDX7) {
     g_deviceOwnerDX7->ClearDepth();
