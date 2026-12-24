@@ -5,7 +5,7 @@
 // OFFSET: 0x00ABD8F0
 // FUNCTION: fn_17548
 GroundQuad::GroundQuad() {
-  int remaining = 4;
+  int remaining = static_cast<int>(sizeof(this->vertices) / sizeof(this->vertices[0]));
   GroundVertex* vertex = this->vertices;
   do {
     vertex->position[0] = 0.0f;
