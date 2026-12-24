@@ -15,9 +15,9 @@ int CMode::SendMsg(int event, int argument1, int, int, int) {
   switch (event) {
   case MM_QUIT:
     g_accountLinkedUserDataMgr->Save();
-    if (g_modeMgr.state == 1 && g_modeMgr.currentMode) {
+    if (g_modeMgr.state == MT_GAME && g_modeMgr.currentMode) {
       g_characterLinkedUserDataMgr->Save();
-      if (g_modeMgr.state == 1 && g_modeMgr.currentMode) {
+      if (g_modeMgr.state == MT_GAME && g_modeMgr.currentMode) {
         g_adventurerAgencyMgr->RequestStop();
       }
     }
