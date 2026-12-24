@@ -896,10 +896,19 @@ std::uint32_t __fastcall ItemCardColor(const ITEM_INFO* item) {
   return 0;
 }
 
+struct ForgedItemCards {
+  /* 0000 */ unsigned char unknown_0000[4];
+  /* 0004 */ unsigned char element;
+  /* 0005 */ unsigned char star;
+  /* 0006 */ unsigned char unknown_0006[10];
+};
+
+static_assert(sizeof(ForgedItemCards) == sizeof(ITEM_INFO::cards));
+
 // OFFSET: 0x006D6AA0
 // FUNCTION: fn_06583
 int ITEM_INFO::Element(char* output, int& capacity, unsigned char consume) const {
-  switch (reinterpret_cast<const unsigned char*>(this->cards)[4]) {
+  switch (reinterpret_cast<const ForgedItemCards*>(this->cards)->element) {
   case ELE_NEUTRAL: {
     const int id = std::atoi(this->itemId.c_str());
     if (id == 2634 || id == 2635) {
@@ -923,7 +932,7 @@ int ITEM_INFO::Element(char* output, int& capacity, unsigned char consume) const
 // OFFSET: 0x006D6B90
 // FUNCTION: fn_06584
 int ITEM_INFO::Star(char* output, int& capacity, unsigned char consume) const {
-  switch (reinterpret_cast<const unsigned char*>(this->cards)[5]) {
+  switch (reinterpret_cast<const ForgedItemCards*>(this->cards)->star) {
   case 5:
     return this->WriteText(output, capacity, LookupMessage(MSI_ONE_STARPIECE), consume);
   case 10:
