@@ -82,7 +82,7 @@ int UIWindow::DrawButtonBar(int style, int width, int rows) {
   int leftWidth = 0;
   int rightWidth = 0;
   int barHeight = 0;
-  char buffer[260];
+  char buffer[MAX_PATH];
   const char* name;
 
   if (style) {

@@ -10,7 +10,8 @@
 // OFFSET: 0x007E2130
 // FUNCTION: fn_09690
 bool CSkinMgr::Selected() const {
-  return -1 < this->selected;
+  constexpr int defaultSkinIndex = -1;
+  return defaultSkinIndex < this->selected;
 }
 
 // OFFSET: 0x007E2140
@@ -26,7 +27,8 @@ void CSkinMgr::Select(int index) {
 // OFFSET: 0x007E1020
 // FUNCTION: fn_09686
 const char* CSkinMgr::Name() const {
-  if (this->selected == -1) {
+  constexpr int defaultSkinIndex = -1;
+  if (this->selected == defaultSkinIndex) {
     return g_defaultSkinPrefix.c_str();
   }
 
@@ -42,7 +44,8 @@ const char* CSkinMgr::Prefix() const {
 // OFFSET: 0x007E10A0
 // FUNCTION: fn_48991
 const char* CSkinMgr::Prefix(int index) const {
-  if (index == -1) {
+  constexpr int defaultSkinIndex = -1;
+  if (index == defaultSkinIndex) {
     return g_defaultSkinPrefix.c_str();
   }
 
@@ -52,7 +55,8 @@ const char* CSkinMgr::Prefix(int index) const {
 // OFFSET: 0x007E10E0
 // FUNCTION: fn_09688
 const char* CSkinMgr::Name(int index) const {
-  if (index == -1) {
+  constexpr int defaultSkinIndex = -1;
+  if (index == defaultSkinIndex) {
     return g_defaultSkinPrefix.c_str();
   }
 

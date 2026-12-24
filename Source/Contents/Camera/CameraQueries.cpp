@@ -16,11 +16,11 @@ void CView::Forward(float* output) const {
   output[1] = y;
   output[0] = x;
   output[2] = z;
-  const float inverse = 1.0f / SquareRoot((y * y + x * x) + z * z);
-  output[0] = inverse * output[0];
-  const float last = inverse * output[2];
-  output[1] = inverse * output[1];
-  output[2] = last;
+  const float inverseLength = 1.0f / SquareRoot((y * y + x * x) + z * z);
+  output[0] = inverseLength * output[0];
+  const float normalizedZ = inverseLength * output[2];
+  output[1] = inverseLength * output[1];
+  output[2] = normalizedZ;
 }
 
 // OFFSET: 0x00ADBB60
