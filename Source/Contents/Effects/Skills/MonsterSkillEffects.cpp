@@ -1650,7 +1650,7 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
         dying->Load("from_the_abyss\\from_the_abyss_shadowball\\from_the_abyss_shadowball.str");
         dying->m_loop = 1;
         dying->m_scale = static_cast<float>(scale);
-        dying->offset = offset;
+        dying->offset = vector3d(offset);
       }
 
       AbyssParticle entry;
