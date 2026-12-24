@@ -294,18 +294,18 @@ void matrix::AppendTranslate(const float* position) {
 // OFFSET: 0x005554B0
 // FUNCTION: fn_02037
 void matrix::Compose(const matrix& first, const matrix& second) {
-  values[0] = first.values[0] * second.values[0] + first.values[1] * second.values[3] + first.values[2] * second.values[6];
-  values[3] = first.values[3] * second.values[0] + first.values[4] * second.values[3] + first.values[5] * second.values[6];
-  values[6] = first.values[6] * second.values[0] + first.values[7] * second.values[3] + first.values[8] * second.values[6];
-  values[9] = first.values[9] * second.values[0] + first.values[10] * second.values[3] + first.values[11] * second.values[6] + second.values[9];
-  values[1] = first.values[0] * second.values[1] + first.values[1] * second.values[4] + first.values[2] * second.values[7];
-  values[4] = first.values[3] * second.values[1] + first.values[4] * second.values[4] + first.values[5] * second.values[7];
-  values[7] = first.values[6] * second.values[1] + first.values[7] * second.values[4] + first.values[8] * second.values[7];
-  values[10] = first.values[9] * second.values[1] + first.values[10] * second.values[4] + first.values[11] * second.values[7] + second.values[10];
-  values[2] = first.values[0] * second.values[2] + first.values[1] * second.values[5] + first.values[2] * second.values[8];
-  values[5] = first.values[3] * second.values[2] + first.values[4] * second.values[5] + first.values[5] * second.values[8];
-  values[8] = first.values[6] * second.values[2] + first.values[7] * second.values[5] + first.values[8] * second.values[8];
-  values[11] = first.values[9] * second.values[2] + first.values[10] * second.values[5] + first.values[11] * second.values[8] + second.values[11];
+  v11 = first.v11 * second.v11 + first.v12 * second.v21 + first.v13 * second.v31;
+  v21 = first.v21 * second.v11 + first.v22 * second.v21 + first.v23 * second.v31;
+  v31 = first.v31 * second.v11 + first.v32 * second.v21 + first.v33 * second.v31;
+  v41 = first.v41 * second.v11 + first.v42 * second.v21 + first.v43 * second.v31 + second.v41;
+  v12 = first.v11 * second.v12 + first.v12 * second.v22 + first.v13 * second.v32;
+  v22 = first.v21 * second.v12 + first.v22 * second.v22 + first.v23 * second.v32;
+  v32 = first.v31 * second.v12 + first.v32 * second.v22 + first.v33 * second.v32;
+  v42 = first.v41 * second.v12 + first.v42 * second.v22 + first.v43 * second.v32 + second.v42;
+  v13 = first.v11 * second.v13 + first.v12 * second.v23 + first.v13 * second.v33;
+  v23 = first.v21 * second.v13 + first.v22 * second.v23 + first.v23 * second.v33;
+  v33 = first.v31 * second.v13 + first.v32 * second.v23 + first.v33 * second.v33;
+  v43 = first.v41 * second.v13 + first.v42 * second.v23 + first.v43 * second.v33 + second.v43;
 }
 
 // OFFSET: 0x00554920
@@ -771,22 +771,22 @@ void matrix::PrependTranslate(const float* position) {
 // OFFSET: 0x00554900
 // FUNCTION: fn_51451
 void vector3d::SetThirdColumn(const matrix& source) {
-  this->x = source.values[2];
-  this->y = source.values[5];
-  this->z = source.values[8];
+  this->x = source.v13;
+  this->y = source.v23;
+  this->z = source.v33;
 }
 
 // OFFSET: 0x005556D0
 // FUNCTION: fn_51456
 void matrix::MakeNormalized(const matrix& source) {
-  const float firstScale = SquareRoot(source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
-  const float secondScale = SquareRoot(source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
-  const float thirdScale = SquareRoot(source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
+  const float firstScale = SquareRoot(source.v11 * source.v11 + source.v12 * source.v12 + source.v13 * source.v13);
+  const float secondScale = SquareRoot(source.v21 * source.v21 + source.v22 * source.v22 + source.v23 * source.v23);
+  const float thirdScale = SquareRoot(source.v31 * source.v31 + source.v32 * source.v32 + source.v33 * source.v33);
 
   for (int i = 0; i < 4; ++i) {
-    values[i * 3] = source.values[i * 3] / firstScale;
-    values[i * 3 + 1] = source.values[i * 3 + 1] / secondScale;
-    values[i * 3 + 2] = source.values[i * 3 + 2] / thirdScale;
+    m[i][0] = source.m[i][0] / firstScale;
+    m[i][1] = source.m[i][1] / secondScale;
+    m[i][2] = source.m[i][2] / thirdScale;
   }
 }
 
@@ -850,18 +850,18 @@ float SquaredDistanceToLine(const ray3d& ray, const vector3d& point) {
 // OFFSET: 0x00556A10
 // FUNCTION: fn_51473
 void matrix::MakeWorld(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right) {
-  m[0][0] = right.x;
-  m[0][1] = right.y;
-  m[0][2] = right.z;
-  m[1][0] = up.x;
-  m[1][1] = up.y;
-  m[1][2] = up.z;
-  m[2][0] = viewDir.x;
-  m[2][1] = viewDir.y;
-  m[2][2] = viewDir.z;
-  m[3][0] = from.x;
-  m[3][1] = from.y;
-  m[3][2] = from.z;
+  v11 = right.x;
+  v12 = right.y;
+  v13 = right.z;
+  v21 = up.x;
+  v22 = up.y;
+  v23 = up.z;
+  v31 = viewDir.x;
+  v32 = viewDir.y;
+  v33 = viewDir.z;
+  v41 = from.x;
+  v42 = from.y;
+  v43 = from.z;
 }
 
 // OFFSET: 0x00556320
