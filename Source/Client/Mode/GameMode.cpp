@@ -11233,12 +11233,10 @@ void CGameMode::LaunchNumberEffect(const vector3d& position, int value, std::uin
   }
 
   int digits[4];
-  digits[0] = value % 10;
-  value /= 10;
-  digits[1] = value % 10;
-  value /= 10;
-  digits[2] = value % 10;
-  value /= 10;
+  for (int i = 0; i < 3; ++i) {
+    digits[i] = value % 10;
+    value /= 10;
+  }
   digits[3] = value;
 
   for (int i = 0; i < digitCount; ++i) {
