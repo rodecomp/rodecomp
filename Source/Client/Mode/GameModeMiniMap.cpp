@@ -78,24 +78,6 @@ CFile g_whisperFile;
 
 // GLOBAL: gl_26029
 float g_angleDivisor = 180.0f;
-namespace {
-  struct PrimitivePoolAccess : RenderPrimitivePool {
-    // INLINED
-  inline RenderPrimitive* AcquireLocal() {
-    PrimitivePoolAccess* self = this;
-    if (self->m_commands.end() == self->m_current) {
-      this->m_commands.emplace_back();
-      this->m_current = this->m_commands.end();
-      return &this->m_commands.back();
-    }
-
-    RenderPrimitive* command = &*this->m_current;
-    this->m_current++;
-    new (command) RenderPrimitive;
-    return command;
-  }
-  };
-}
 
 // OFFSET: 0x00CCFCE0
 // FUNCTION: fn_21246
@@ -360,20 +342,20 @@ void CGameMode::DrawMiniMap() {
 // OFFSET: 0x00CD1450
 // FUNCTION: fn_21256
 void CGameMode::DrawMiniMapTriangle(float x, float y, float size, std::uint32_t color) {
-  RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
+  RenderPrimitive* primitive = g_renderer->primitives.Acquire();
   primitive->texture = g_texMgr.Default();
   RenderVertex* vertices = primitive->vertices;
   const float bottomZ = RhwToDepth(0.0999f);
   const float topZ = RhwToDepth(0.0999f);
   vertices[0].x = x;
-  vertices[0].y = y - (size + size);
+  vertices[0].y = y - size * 2.0f;
   vertices[1].x = x - SquareRoot(3.0f) * size;
-  y += size;
-  vertices[1].y = y;
-  vertices[2].x = SquareRoot(3.0f) * size + x;
-  vertices[2].y = y;
+  const float bottom = y + size;
+  vertices[1].y = bottom;
+  vertices[2].x = x + SquareRoot(3.0f) * size;
+  vertices[2].y = bottom;
   vertices[3].x = x - SquareRoot(3.0f) * size;
-  vertices[3].y = y;
+  vertices[3].y = bottom;
 
   vertices[0].z = topZ;
   vertices[0].rhw = 0.0999f;

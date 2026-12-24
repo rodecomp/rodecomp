@@ -35,25 +35,6 @@ static __forceinline bool IsParticleActive(const CSpriteParticle* particle) {
   return particle->life * 60.0f > static_cast<float>(particle->elapsedFrames);
 }
 
-namespace {
-struct PrimitivePoolAccess : RenderPrimitivePool {
-  // INLINED
-  inline RenderPrimitive* AcquireLocal() {
-    if (this->m_commands.end() == this->m_current) {
-      this->m_commands.emplace_back();
-      this->m_current = this->m_commands.end();
-      return &this->m_commands.back();
-    }
-
-    RenderPrimitive* command = &*this->m_current;
-    ++this->m_current;
-    new (command) RenderPrimitive;
-
-    return command;
-  }
-};
-}
-
 // OFFSET: 0x00B40B60
 // FUNCTION: fn_18861
 CSpriteParticle::CSpriteParticle(vector3d position, int flags)
@@ -137,10 +118,10 @@ struct QuadPoint : vector3d {
 };
 
 // INLINED
-void TransformPoint(const matrix& transform, float x, float y, float z, vector3d& result) {
-  result.x = y * transform.values[3] + x * transform.values[0] + z * transform.values[6] + transform.values[9];
-  result.y = y * transform.values[4] + x * transform.values[1] + z * transform.values[7] + transform.values[10];
-  result.z = y * transform.values[5] + x * transform.values[2] + z * transform.values[8] + transform.values[11];
+void TransformPoint(const matrix& transform, const vector3d& point, vector3d& result) {
+  result.x = point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9];
+  result.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
+  result.z = point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11];
 }
 }
 
@@ -201,7 +182,7 @@ void CSpriteParticle::Draw(char mode) {
       this->SetQuad(this->vertices, record.v1, record.v0, record.u0, record.u1);
     }
 
-    RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
+    RenderPrimitive* primitive = g_renderer->primitives.Acquire();
     std::memcpy(primitive->vertices, this->vertices, sizeof(this->vertices));
     primitive->texture = texture;
 
@@ -235,8 +216,8 @@ void CSpriteParticle::Draw(char mode) {
 
     QuadPoint cellVertices[4];
     for (int v = 0; v < 4; ++v) {
-      const vector3d point = {primitive->vertices[v].x, primitive->vertices[v].y, primitive->vertices[v].z};
-      TransformPoint(cellMatrix, point.x, point.y, point.z, cellVertices[v]);
+      const RenderVertex& vertex = primitive->vertices[v];
+      TransformPoint(cellMatrix, {vertex.x, vertex.y, vertex.z}, cellVertices[v]);
     }
 
     matrix worldScale;
@@ -256,12 +237,8 @@ void CSpriteParticle::Draw(char mode) {
 
     QuadPoint worldVertices[4];
     for (int v = 0; v < 4; ++v) {
-      vector3d& worldVertex = worldVertices[v];
-      const vector3d& point = cellVertices[v];
-      worldVertex.x = point.y * finalTransform.values[3] + point.x * finalTransform.values[0] + point.z * finalTransform.values[6] + finalTransform.values[9];
-      worldVertex.y = point.y * finalTransform.values[4] + point.x * finalTransform.values[1] + point.z * finalTransform.values[7] + finalTransform.values[10];
-      worldVertex.z = point.y * finalTransform.values[5] + point.x * finalTransform.values[2] + point.z * finalTransform.values[8] + finalTransform.values[11];
-      g_renderer->Project(&worldVertex.x, view, primitive->vertices[v]);
+      TransformPoint(finalTransform, cellVertices[v], worldVertices[v]);
+      g_renderer->Project(&worldVertices[v].x, view, primitive->vertices[v]);
     }
 
     if (CRenderObject* renderObject = FindRenderObject(this->actorId)) {
