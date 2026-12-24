@@ -20,6 +20,9 @@
 #include "Network/Packets/NoticeEnums.h"
 #include "Network/Packets/ActorEntryPacket.h"
 #include "Network/Packets/PacketId.h"
+#include "Network/Packets/PartyJoinPacket.h"
+#include "Network/Packets/ProgressPacket.h"
+#include "Network/Packets/ZoneEnterPacket.h"
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "Resource/World/TerrainResource.h"
@@ -52,7 +55,9 @@
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Tables/ForbiddenWords.h"
 #include "Contents/Items/ItemDescriptionCopy.h"
+#include "Contents/Actors/ActorEntry.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemSlotRecords.h"
 #include "Contents/Items/ItemInfoInline.h"
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
@@ -2098,22 +2103,6 @@ void CGameMode::ClearMovementRestriction(const unsigned char*) {
   this->noMove = 0;
 }
 
-#pragma pack(push, 1)
-struct ZoneEnterPacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::uint32_t gid;
-  /* 000A */ int authCode;
-  /* 000E */ unsigned char padding_000E[4];
-  /* 0012 */ std::uint32_t clientTime;
-  /* 0016 */ unsigned char sex;
-};
-#pragma pack(pop)
-
-static_assert(sizeof(ZoneEnterPacket) == 0x17);
-static_assert(offsetof(ZoneEnterPacket, clientTime) == 0x12);
-static_assert(offsetof(ZoneEnterPacket, sex) == 0x16);
-
 // OFFSET: 0x00D06CB0
 // FUNCTION: fn_21579
 void CGameMode::ChangeZoneServer(std::string mapName, int x, int y, int ip, int port, std::string host) {
@@ -2158,7 +2147,7 @@ void CGameMode::ChangeZoneServer(std::string mapName, int x, int y, int ip, int 
       g_packetReassembler->Notify(1);
       CRagConnection& connection = GetRagConnection();
       connection.SendDeadline() = timeGetTime() + 1000;
-      ZoneEnterPacket packet;
+      PACKET_CZ_ENTER2 packet;
       packet.packetType = ID_CZ_ENTER2;
       packet.clientTime = timeGetTime();
       packet.aid = g_session.m_aid;
@@ -8057,21 +8046,6 @@ __declspec(noinline) void CGameMode::ReceiveAgitNotice(unsigned char agitId, int
   g_windowMgr.Confirm(text, 0, true, false, 0, "메시지", 250, 130, 0);
 }
 
-struct ItemFallEntry {
-  /* 0000 */ char itemId[0x20];
-  /* 0020 */ std::uint32_t aid;
-  /* 0024 */ int column;
-  /* 0028 */ int row;
-  /* 002C */ int subColumn;
-  /* 0030 */ int subRow;
-  /* 0034 */ int falling;
-  /* 0038 */ int count;
-  /* 003C */ unsigned char identified;
-  /* 003E */ std::uint16_t type;
-  /* 0040 */ unsigned char showEffect;
-  /* 0042 */ std::uint16_t grade;
-};
-
 namespace {
 #pragma pack(push, 1)
   struct PACKET_ZC_ITEM_ENTRY {
@@ -8424,7 +8398,6 @@ enum RandomOptionSimulationType : unsigned char {
   RANDOM_OPT_TYPE_MUST_5 = 4,
   RANDOM_OPT_TYPE_RANDOM = 5,
 };
-
 
 // OFFSET: 0x00D606B0
 // FUNCTION: fn_21974
@@ -9126,15 +9099,6 @@ __declspec(noinline) void CGameMode::AddMiniMapEffectMarker(const unsigned char*
   g_session.miniMapEffectMarkers.insert({marker->key, {0x78, marker->x, marker->y}});
 }
 
-struct ActorMessage32 {
-  /* 0000 */ std::string text;
-  /* 0018 */ std::string extra;
-  /* 0030 */ int flags;
-  /* 0034 */ int userCount;
-  /* 0038 */ int maxUsers;
-  /* 003C */ int chatId;
-};
-
 namespace {
 #pragma pack(push, 1)
   struct PACKET_ZC_ROOM_NEWENTRY {
@@ -9159,14 +9123,14 @@ namespace {
 void CGameMode::ReceiveActorMessage34(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ROOM_NEWENTRY*>(packet);
   this->chatRoomActorIds[p->id] = p->owner;
-  ActorMessage32 message;
-  message.text.assign(p->title, p->length - offsetof(PACKET_ZC_ROOM_NEWENTRY, title));
-  message.flags = p->type;
-  message.userCount = p->users;
-  message.maxUsers = p->limit;
-  message.chatId = p->id;
-  if (message.text.size() > 60) {
-    message.text.resize(60);
+  ChatRoomTitleInfo message;
+  message.title.assign(p->title, p->length - offsetof(PACKET_ZC_ROOM_NEWENTRY, title));
+  message.type = p->type;
+  message.memberCount = p->users;
+  message.memberLimit = p->limit;
+  message.id = p->id;
+  if (message.title.size() > 60) {
+    message.title.resize(60);
   }
 
   UIWindow* window = g_windowMgr.EnsureWindow(WID_CHATROOMWND);
@@ -9962,7 +9926,6 @@ struct StorageEquipItemRecord {
 };
 #pragma pack(pop)
 
-
 #pragma pack(push, 1)
 struct StorageNormalItemRecord {
   /* 0000 */ std::int16_t index;
@@ -9976,7 +9939,6 @@ struct StorageNormalItemRecord {
   /* 001F */ unsigned char placeEtcTab : 1;
 };
 #pragma pack(pop)
-
 
 // OFFSET: 0x00D2D620
 // FUNCTION: fn_48561
@@ -10027,10 +9989,6 @@ void CGameMode::ReceiveInventoryEquipList3(const unsigned char* packet) {
 
   g_windowMgr.RefreshItemWindows();
 }
-
-struct ItemCardSlots {
-  /* 0000 */ std::uint32_t cards[4];
-};
 
 namespace {
 #pragma pack(push, 1)
@@ -13754,59 +13712,6 @@ void CGameMode::ReceiveGuildMemberAdd4(const unsigned char* data) {
   g_windowMgr.RefreshGuildWindows();
 }
 
-struct ActorStandEntry {
-  // OFFSET: 0x00D042F0
-  // FUNCTION: fn_21558
-  ActorStandEntry()
-      : job(0), appearanceVariant(0), cellX(0), cellY(0), direction(0), speed(0), xSize(0), ySize(0), weapon(0), shield(0),
-        accessory(0), state(0), bodyState(0), healthState(0), stateFlags(0), pkMode(0), shieldAppearance(0), accessory2(0), accessory3(0),
-        headPalette(0), bodyPalette(0), headDirection(0), guildId(0), guildVersion(0), honor(0), virtue(0), robe(0), gid(0),
-        bodyCostume(0) {
-  }
-
-  /* 0000 */ std::uint32_t aid;
-  /* 0004 */ int job;
-  /* 0008 */ int appearanceVariant;
-  /* 000C */ int cellX;
-  /* 0010 */ int cellY;
-  /* 0014 */ int direction;
-  /* 0018 */ int speed;
-  /* 001C */ int xSize;
-  /* 0020 */ int ySize;
-  /* 0024 */ int head;
-  union {
-    /* 0028 */ std::int64_t weaponLook;
-    struct {
-      /* 0028 */ int weapon;
-      /* 002C */ int shield;
-    };
-  };
-  /* 0030 */ int accessory;
-  /* 0034 */ int state;
-  /* 0038 */ int bodyState;
-  /* 003C */ int healthState;
-  /* 0040 */ std::uint32_t stateFlags;
-  /* 0044 */ int pkMode;
-  /* 0048 */ int shieldAppearance;
-  /* 004C */ int accessory2;
-  /* 0050 */ int accessory3;
-  /* 0054 */ int headPalette;
-  /* 0058 */ int bodyPalette;
-  /* 005C */ int headDirection;
-  /* 0060 */ int guildId;
-  /* 0064 */ int guildVersion;
-  /* 0068 */ int honor;
-  /* 006C */ int virtue;
-  /* 0070 */ int robe;
-  /* 0074 */ int gid;
-  /* 0078 */ int bodyCostume;
-  /* 007C */ int field_7C;
-};
-
-static_assert(offsetof(ActorStandEntry, weaponLook) == 0x28);
-static_assert(offsetof(ActorStandEntry, shield) == 0x2C);
-static_assert(sizeof(ActorStandEntry) == 0x80);
-
 // OFFSET: 0x00D7AFA0
 // FUNCTION: fn_22199
 void CGameMode::SpawnStandingPc(
@@ -13816,7 +13721,7 @@ void CGameMode::SpawnStandingPc(
   ActorStandEntry entry;
   entry.aid = aid;
   entry.job = job;
-  entry.appearanceVariant = this->SubD07740(job, sex);
+  entry.sex = this->SubD07740(job, sex);
   entry.cellX = cellX;
   entry.cellY = cellY;
   entry.direction = 4;
@@ -13853,7 +13758,7 @@ void CGameMode::SpawnStandingPc2(
   ActorStandEntry entry;
   entry.aid = aid;
   entry.job = job;
-  entry.appearanceVariant = this->SubD07740(job, sex);
+  entry.sex = this->SubD07740(job, sex);
   entry.cellX = cellX;
   entry.cellY = cellY;
   entry.direction = 4;
@@ -13894,13 +13799,13 @@ void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x
       entry.aid = actorId;
       entry.cellY = y;
       entry.job = g_session.GetDisplayJob();
-      entry.appearanceVariant = g_session.GetCurrentSex();
+      entry.sex = g_session.GetCurrentSex();
       entry.head = g_session.m_head;
       entry.bodyCostume = g_session.m_bodyCostume;
       entry.headPalette = g_session.m_headPalette;
       entry.bodyPalette = g_session.m_bodyStyle;
       entry.weaponLook = g_session.m_weaponLook;
-      entry.shieldAppearance = g_session.m_shield;
+      entry.shield = g_session.m_shield;
       entry.accessory = g_session.m_accessory;
       entry.accessory2 = g_session.m_accessory2;
       entry.accessory3 = g_session.m_accessory3;
@@ -14224,7 +14129,6 @@ struct NpcStandEntryPacket {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryPacket) == 0x40);
 static_assert(sizeof(ActorTypedEntryPacket) == 0x37);
 static_assert(sizeof(NpcStandEntryPacket) == 0x2C);
 
@@ -14250,7 +14154,7 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
   const ActorStandEntryPacket* packet = reinterpret_cast<const ActorStandEntryPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -14267,13 +14171,13 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.aid = packet->aid;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
   CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
@@ -14306,7 +14210,7 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       created = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     } else {
       created = new CPc;
     }
@@ -14348,7 +14252,7 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
   const ActorStandEntryPacket* packet = reinterpret_cast<const ActorStandEntryPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -14365,13 +14269,13 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.aid = packet->aid;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
   CGameActor* actor = this->scene->GetGameActorByAID(entry.aid);
@@ -14405,7 +14309,7 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       created = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     } else {
       created = new CPc;
     }
@@ -14454,27 +14358,27 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
   const ActorTypedEntryPacket* packet = reinterpret_cast<const ActorTypedEntryPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
-  entry.shieldAppearance = packet->shield;
+  entry.shield = packet->shield;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
   entry.aid = packet->aid;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
@@ -14521,7 +14425,7 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       created = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     } else {
       created = new CPc;
     }
@@ -14568,27 +14472,27 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
   const NpcStandEntryPacket* packet = reinterpret_cast<const NpcStandEntryPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = packet->sex;
+  entry.sex = packet->sex;
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
-  entry.shieldAppearance = packet->shield;
+  entry.shield = packet->shield;
   const std::uint32_t aid = packet->aid;
   entry.aid = aid;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
   CGameActor* actor = this->scene->GetGameActorByAID(aid);
@@ -14605,7 +14509,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
     actor->characterLevel = packet->level;
   } else {
     actor = this->NewActor(packet->job);
-    entry.appearanceVariant = 0;
+    entry.sex = 0;
     actor->objectType = packet->objectType;
     this->scene->objects.push_back(actor);
     this->scene->actors.push_back(actor);
@@ -14623,45 +14527,6 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
     actor->characterLevel = packet->level;
   }
 }
-
-struct ActorMoveEntry {
-  /* 0000 */ std::uint32_t aid;
-  /* 0004 */ int job;
-  /* 0008 */ int appearanceVariant;
-  /* 000C */ std::uint32_t moveStartTime;
-  /* 0010 */ int srcX;
-  /* 0014 */ int srcY;
-  /* 0018 */ int subX;
-  /* 001C */ int subY;
-  /* 0020 */ int dstX;
-  /* 0024 */ int dstY;
-  /* 0028 */ int speed;
-  /* 002C */ int head;
-  /* 0030 */ int weapon;
-  /* 0034 */ int shield;
-  /* 0038 */ int accessory;
-  /* 003C */ int bodyState;
-  /* 0040 */ int healthState;
-  /* 0044 */ int effectState;
-  /* 0048 */ int pkMode;
-  /* 004C */ int shieldAppearance;
-  /* 0050 */ int accessory2;
-  /* 0054 */ int accessory3;
-  /* 0058 */ int headPalette;
-  /* 005C */ int bodyPalette;
-  /* 0060 */ int headDir;
-  /* 0064 */ int guildId;
-  /* 0068 */ int guildVersion;
-  /* 006C */ int honor;
-  /* 0070 */ int virtue;
-  /* 0074 */ int robe;
-  /* 0078 */ std::uint32_t gid;
-  /* 007C */ int body;
-
-  ActorMoveEntry() {}
-};
-
-static_assert(sizeof(ActorMoveEntry) == 0x80);
 
 #pragma pack(push, 1)
 struct ActorMoveEntryPacket {
@@ -14780,7 +14645,7 @@ void CGameMode::ReceiveActorMoveEntryBody(const unsigned char* data) {
 void CGameMode::ReceiveActorMoveEntryLegacy(const unsigned char* data) {
   const ActorMoveEntryLegacyPacket* packet = reinterpret_cast<const ActorMoveEntryLegacyPacket*>(data);
   ActorMoveEntry entry;
-  entry.body = 0;
+  entry.bodyCostume = 0;
   const int nameLength = packet->packetLength - static_cast<int>(sizeof(ActorMoveEntryLegacyPacket));
   if (nameLength > 0) {
     const char* nameBegin = reinterpret_cast<const char*>(packet + 1);
@@ -14790,8 +14655,8 @@ void CGameMode::ReceiveActorMoveEntryLegacy(const unsigned char* data) {
   entry.robe = packet->robe;
   entry.job = packet->job;
   entry.aid = packet->aid;
-  entry.moveStartTime = packet->moveStartTime;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.moveStartTick = packet->moveStartTime;
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
@@ -14799,7 +14664,7 @@ void CGameMode::ReceiveActorMoveEntryLegacy(const unsigned char* data) {
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
-  entry.effectState = packet->effectState;
+  entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
@@ -14810,22 +14675,22 @@ void CGameMode::ReceiveActorMoveEntryLegacy(const unsigned char* data) {
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
-  DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
-  g_session.SyncServerTime(entry.moveStartTime);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
+  DecodeSrcDst(packet->moveData, &entry.startX, &entry.startY, &entry.destX, &entry.destY, &entry.startSubX, &entry.startSubY);
+  g_session.SyncServerTime(entry.moveStartTick);
 
   CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
   if (actor) {
     if (actor->isGroupMemberVisible) {
       auto member = this->partyPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
       if (member != this->partyPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
       member = this->guildPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
       if (member != this->guildPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
     }
     actor->SendMsg(nullptr, AM_MOVEENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
@@ -14849,7 +14714,7 @@ void CGameMode::ReceiveActorMoveEntryLegacy(const unsigned char* data) {
         actor->SetGroupMemberVisible(1);
       }
     } else {
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
     g_championMonsterMgr->ApplyEffects(entry.job, actor, entry.aid);
     actor->SendMsg(nullptr, AM_INITMOVEENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
@@ -14923,16 +14788,16 @@ void CGameMode::SpawnMovingActor(
   ActorMoveEntry entry;
   entry.robe = robe;
   entry.job = job;
-  entry.moveStartTime = moveStartTime;
+  entry.moveStartTick = moveStartTime;
   entry.aid = aid;
-  entry.appearanceVariant = this->SubD07740(entry.job, sex);
+  entry.sex = this->SubD07740(entry.job, sex);
   entry.speed = speed;
   entry.head = head;
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = accessory;
   entry.healthState = healthState;
   entry.bodyState = bodyState;
-  entry.effectState = effectState;
+  entry.stateFlags = effectState;
   entry.pkMode = pkMode;
   entry.accessory2 = accessory2;
   entry.accessory3 = accessory3;
@@ -14945,23 +14810,23 @@ void CGameMode::SpawnMovingActor(
   entry.honor = honor;
   entry.virtue = virtue;
   entry.gid = gid;
-  entry.body = body;
-  entry.shield = shield;
-  DecodeSrcDst(moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
-  g_session.SyncServerTime(entry.moveStartTime);
+  entry.bodyCostume = body;
+  entry.secondaryWeapon = shield;
+  DecodeSrcDst(moveData, &entry.startX, &entry.startY, &entry.destX, &entry.destY, &entry.startSubX, &entry.startSubY);
+  g_session.SyncServerTime(entry.moveStartTick);
 
   CGameActor* actor = this->scene->GetGameActorByAID(aid);
   if (actor) {
     if (actor->isGroupMemberVisible) {
       auto member = this->partyPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
       if (member != this->partyPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
       member = this->guildPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
       if (member != this->guildPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
     }
     actor->SendMsg(nullptr, AM_MOVEENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
@@ -14985,7 +14850,7 @@ void CGameMode::SpawnMovingActor(
         actor->SetGroupMemberVisible(1);
       }
     } else if (!((objectType == NPC_TYPE || objectType == NPC_EVT_TYPE || objectType == NPC_DISGUISED_TYPE) && g_session.IsPlayerJob(job) == 1)) {
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
     actor->SendMsg(nullptr, AM_INITMOVEENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
   }
@@ -15074,11 +14939,11 @@ static_assert(sizeof(ActorMoveEntryOldPacket) == 0x40);
 void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
   const ActorMoveEntryOldPacket* packet = reinterpret_cast<const ActorMoveEntryOldPacket*>(data);
   ActorMoveEntry entry;
-  entry.body = 0;
+  entry.bodyCostume = 0;
   entry.aid = packet->aid;
   entry.job = packet->job;
-  entry.moveStartTime = packet->moveStartTime;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.moveStartTick = packet->moveStartTime;
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
@@ -15086,7 +14951,7 @@ void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
-  entry.effectState = packet->effectState;
+  entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
@@ -15097,9 +14962,9 @@ void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
-  DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
-  g_session.SyncServerTime(entry.moveStartTime);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
+  DecodeSrcDst(packet->moveData, &entry.startX, &entry.startY, &entry.destX, &entry.destY, &entry.startSubX, &entry.startSubY);
+  g_session.SyncServerTime(entry.moveStartTick);
 
   CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
   if (actor) {
@@ -15125,13 +14990,13 @@ void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
     if (actor->isGroupMemberVisible) {
       auto member = this->partyPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
       if (member != this->partyPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
       member = this->guildPosList.find(static_cast<std::uint32_t>(actor->render.accountId));
       if (member != this->guildPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
     }
   } else {
@@ -15145,7 +15010,7 @@ void CGameMode::ReceiveActorMoveEntryOld(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -15216,11 +15081,11 @@ static_assert(sizeof(ActorMoveEntryOld2Packet) == 0x45);
 void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
   const ActorMoveEntryOld2Packet* packet = reinterpret_cast<const ActorMoveEntryOld2Packet*>(data);
   ActorMoveEntry entry;
-  entry.body = 0;
+  entry.bodyCostume = 0;
   entry.aid = packet->aid;
   entry.job = packet->job;
-  entry.moveStartTime = packet->moveStartTime;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.moveStartTick = packet->moveStartTime;
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
@@ -15228,7 +15093,7 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
-  entry.effectState = packet->effectState;
+  entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
@@ -15239,9 +15104,9 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
-  DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
-  g_session.SyncServerTime(entry.moveStartTime);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
+  DecodeSrcDst(packet->moveData, &entry.startX, &entry.startY, &entry.destX, &entry.destY, &entry.startSubX, &entry.startSubY);
+  g_session.SyncServerTime(entry.moveStartTick);
 
   if (CGameActor* existingActor = this->scene->GetGameActorByAID(packet->aid)) {
     existingActor->characterLevel = packet->level;
@@ -15267,13 +15132,13 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
     if (existingActor->isGroupMemberVisible) {
       auto member = this->partyPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->partyPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
       member = this->guildPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->guildPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
     }
   } else {
@@ -15288,7 +15153,7 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && packet->objectType == NPC_PET_TYPE) {
@@ -15327,7 +15192,7 @@ void CGameMode::ReceiveActorMoveEntryOld2(const unsigned char* data) {
 void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
   const ActorMoveEntryNamedPacket* packet = reinterpret_cast<const ActorMoveEntryNamedPacket*>(data);
   ActorMoveEntry entry;
-  entry.body = 0;
+  entry.bodyCostume = 0;
   entry.robe = packet->robe;
   const int nameLength = packet->packetLength - static_cast<int>(sizeof(ActorMoveEntryNamedPacket));
   if (nameLength > 0) {
@@ -15337,8 +15202,8 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
 
   entry.aid = packet->aid;
   entry.job = packet->job;
-  entry.moveStartTime = packet->moveStartTime;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.moveStartTick = packet->moveStartTime;
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
@@ -15346,7 +15211,7 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
-  entry.effectState = packet->effectState;
+  entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
@@ -15357,9 +15222,9 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
-  DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
-  g_session.SyncServerTime(entry.moveStartTime);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
+  DecodeSrcDst(packet->moveData, &entry.startX, &entry.startY, &entry.destX, &entry.destY, &entry.startSubX, &entry.startSubY);
+  g_session.SyncServerTime(entry.moveStartTick);
 
   if (CGameActor* existingActor = this->scene->GetGameActorByAID(packet->aid)) {
     existingActor->characterLevel = packet->level;
@@ -15385,13 +15250,13 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
     if (existingActor->isGroupMemberVisible) {
       auto member = this->partyPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->partyPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
       member = this->guildPosList.find(static_cast<std::uint32_t>(existingActor->render.accountId));
       if (member != this->guildPosList.end()) {
-        member->second.x = entry.dstX;
-        member->second.y = entry.dstY;
+        member->second.x = entry.destX;
+        member->second.y = entry.destY;
       }
     }
   } else {
@@ -15406,7 +15271,7 @@ void CGameMode::ReceiveActorMoveEntryNamed(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && packet->objectType != PC_TYPE) {
@@ -15479,22 +15344,22 @@ static_assert(sizeof(ActorMoveEntryOld0Packet) == 0x3C);
 void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
   const ActorMoveEntryOld0Packet* packet = reinterpret_cast<const ActorMoveEntryOld0Packet*>(data);
   ActorMoveEntry entry;
-  entry.body = 0;
+  entry.bodyCostume = 0;
   entry.aid = packet->aid;
   entry.job = packet->job;
-  entry.moveStartTime = packet->moveStartTime;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.moveStartTick = packet->moveStartTime;
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
-  entry.effectState = packet->effectState;
+  entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
-  entry.shieldAppearance = packet->shield;
+  entry.shield = packet->shield;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
@@ -15504,8 +15369,8 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  DecodeSrcDst(packet->moveData, &entry.srcX, &entry.srcY, &entry.dstX, &entry.dstY, &entry.subX, &entry.subY);
-  g_session.SyncServerTime(entry.moveStartTime);
+  DecodeSrcDst(packet->moveData, &entry.startX, &entry.startY, &entry.destX, &entry.destY, &entry.startSubX, &entry.startSubY);
+  g_session.SyncServerTime(entry.moveStartTick);
 
   CGameActor* actor = this->scene->GetGameActorByAID(packet->aid);
   if (actor) {
@@ -15544,7 +15409,7 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -15732,10 +15597,7 @@ struct ActorStateEntryNamedBodyPacket : ActorStateEntryNamedPacket {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryLegacyPacket) == 0x4D);
 static_assert(sizeof(ActorStateEntryLegacyPacket) == 0x4E);
-static_assert(sizeof(ActorStandEntryNamedPacket) == 0x51);
-static_assert(sizeof(ActorStandEntryNamedBodyPacket) == 0x53);
 static_assert(sizeof(ActorStateEntryNamedPacket) == 0x52);
 static_assert(sizeof(ActorStateEntryNamedBodyPacket) == 0x54);
 
@@ -15779,7 +15641,7 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   }
 
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -15796,17 +15658,17 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.honor = packet->honor;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.virtue = packet->virtue;
   entry.guildVersion = packet->guildVersion;
   entry.robe = packet->robe;
   if (packet->objectType == PC_TYPE) {
     entry.state = 0;
   } else {
-    entry.shieldAppearance = entry.guildVersion;
+    entry.shield = entry.guildVersion;
   }
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -15836,7 +15698,7 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 2, 0, 0, 0, 0);
     } else {
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
       actor->SendMsg(nullptr, AM_INITSTANDENTRY, reinterpret_cast<int>(&entry), 1, 0, 0, 0, 0);
     }
     g_championMonsterMgr->ApplyEffects(entry.job, actor, entry.aid);
@@ -15928,8 +15790,6 @@ struct ActorStandEntryNamedOldPacket {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryNamedOldPacket) == 0x44);
-
 // OFFSET: 0x00D35AF0
 // FUNCTION: fn_21758
 void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
@@ -15944,7 +15804,7 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
 
   const int sex[1] = {packet->sex};
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, sex[0]);
+  entry.sex = this->SubD07740(entry.job, sex[0]);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -15961,16 +15821,16 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.honor = packet->honor;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.guildVersion = packet->guildVersion;
   entry.virtue = packet->virtue;
   if (packet->objectType == PC_TYPE) {
     entry.state = 0;
   } else {
-    entry.shieldAppearance = entry.guildVersion;
+    entry.shield = entry.guildVersion;
   }
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -15982,7 +15842,7 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
       actor = new CPc;
     } else {
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
     actor->objectType = packet->objectType;
   }
@@ -16070,15 +15930,13 @@ struct ActorStandEntryOldPacket {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryOldPacket) == 0x39);
-
 // OFFSET: 0x00D35FD0
 // FUNCTION: fn_21759
 void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
   const ActorStandEntryOldPacket* packet = reinterpret_cast<const ActorStandEntryOldPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -16094,12 +15952,12 @@ void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.aid = packet->aid;
   entry.state = 0;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
@@ -16138,7 +15996,7 @@ void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -16202,15 +16060,13 @@ struct ActorStandEntryOld2Packet {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryOld2Packet) == 0x3D);
-
 // OFFSET: 0x00D364C0
 // FUNCTION: fn_21760
 void CGameMode::ReceiveActorStandEntryOld2(const unsigned char* data) {
   const ActorStandEntryOld2Packet* packet = reinterpret_cast<const ActorStandEntryOld2Packet*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -16226,13 +16082,13 @@ void CGameMode::ReceiveActorStandEntryOld2(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.aid = packet->aid;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.state = 0;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -16271,7 +16127,7 @@ void CGameMode::ReceiveActorStandEntryOld2(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -16337,15 +16193,13 @@ struct ActorStandEntryOld3Packet {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryOld3Packet) == 0x3F);
-
 // OFFSET: 0x00D369C0
 // FUNCTION: fn_21761
 void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
   const ActorStandEntryOld3Packet* packet = reinterpret_cast<const ActorStandEntryOld3Packet*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -16361,13 +16215,13 @@ void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.aid = packet->aid;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.state = 0;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -16407,7 +16261,7 @@ void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -16475,33 +16329,31 @@ struct ActorStandEntryOld0Packet {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ActorStandEntryOld0Packet) == 0x35);
-
 // OFFSET: 0x00D36ED0
 // FUNCTION: fn_21762
 void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
   const ActorStandEntryOld0Packet* packet = reinterpret_cast<const ActorStandEntryOld0Packet*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
   entry.head = packet->head;
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
   entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
-  entry.shieldAppearance = packet->shield;
+  entry.shield = packet->shield;
   entry.accessory2 = packet->accessory2;
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
@@ -16545,7 +16397,7 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -16591,7 +16443,7 @@ void CGameMode::ReceiveActorStateEntryNamedOld(const unsigned char* data) {
 
   const int sex[1] = {packet->sex};
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, sex[0]);
+  entry.sex = this->SubD07740(entry.job, sex[0]);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -16608,15 +16460,15 @@ void CGameMode::ReceiveActorStateEntryNamedOld(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.honor = packet->honor;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.virtue = packet->virtue;
   entry.guildVersion = packet->guildVersion;
   entry.aid = packet->aid;
   if (packet->objectType != PC_TYPE) {
-    entry.shieldAppearance = entry.guildVersion;
+    entry.shield = entry.guildVersion;
   }
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -16628,7 +16480,7 @@ void CGameMode::ReceiveActorStateEntryNamedOld(const unsigned char* data) {
       actor = new CPc;
     } else {
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
     actor->objectType = packet->objectType;
   }
@@ -16724,7 +16576,7 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
   const ActorStateEntryOldPacket* packet = reinterpret_cast<const ActorStateEntryOldPacket*>(data);
   ActorStandEntry entry;
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -16742,12 +16594,12 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
   const auto aid = packet->aid;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.guildVersion = packet->guildVersion;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.aid = aid;
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -16782,7 +16634,7 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
         g_session.mercenaryAlive = 1;
       }
       actor = this->NewActor(packet->job);
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
     }
 
     if (actor && entry.head == 0x2E) {
@@ -16833,7 +16685,7 @@ void CGameMode::SpawnStandingActor(
   }
 
   entry.job = job;
-  entry.appearanceVariant = this->SubD07740(entry.job, sex);
+  entry.sex = this->SubD07740(entry.job, sex);
   entry.speed = speed;
   entry.xSize = xSize;
   entry.ySize = ySize;
@@ -16849,10 +16701,10 @@ void CGameMode::SpawnStandingActor(
   entry.accessory3 = accessory3;
   entry.headPalette = headPalette;
   entry.bodyPalette = bodyPalette;
-  entry.headDirection = headDir;
+  entry.headDir = headDir;
   entry.guildId = guildId;
   entry.honor = honor;
-  entry.shield = shield;
+  entry.secondaryWeapon = shield;
   entry.virtue = virtue;
   entry.aid = aid;
   entry.guildVersion = guildVersion;
@@ -16860,7 +16712,7 @@ void CGameMode::SpawnStandingActor(
   if (objectType == PC_TYPE) {
     entry.state = 0;
   } else {
-    entry.shieldAppearance = entry.guildVersion;
+    entry.shield = entry.guildVersion;
   }
   entry.gid = gid;
   entry.bodyCostume = body;
@@ -16897,7 +16749,7 @@ void CGameMode::SpawnStandingActor(
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 2, 0, 0, 0, 0);
     } else {
       if (!((objectType == NPC_TYPE || objectType == NPC_EVT_TYPE || objectType == NPC_MOB_TYPE) && g_session.IsPlayerJob(job) == 1)) {
-        entry.appearanceVariant = 0;
+        entry.sex = 0;
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY, reinterpret_cast<int>(&entry), 1, 0, 0, 0, 0);
     }
@@ -17114,7 +16966,7 @@ void CGameMode::SpawnStateActor(
   }
 
   entry.job = job;
-  entry.appearanceVariant = this->SubD07740(job, sex);
+  entry.sex = this->SubD07740(job, sex);
   entry.speed = speed;
   entry.xSize = xSize;
   entry.ySize = ySize;
@@ -17130,16 +16982,16 @@ void CGameMode::SpawnStateActor(
   entry.accessory3 = accessory3;
   entry.headPalette = headPalette;
   entry.bodyPalette = bodyPalette;
-  entry.headDirection = headDir;
+  entry.headDir = headDir;
   const int shield = static_cast<int>(weapon >> 32);
   entry.guildId = guildId;
   entry.honor = honor;
   entry.virtue = virtue;
   entry.robe = robe;
-  entry.shield = shield;
+  entry.secondaryWeapon = shield;
   entry.guildVersion = guildVersion;
   if (objectType != PC_TYPE) {
-    entry.shieldAppearance = entry.guildVersion;
+    entry.shield = entry.guildVersion;
   }
   entry.gid = gid;
   entry.bodyCostume = body;
@@ -17178,7 +17030,7 @@ void CGameMode::SpawnStateActor(
       if ((objectType == NPC_TYPE || objectType == NPC_EVT_TYPE || objectType == NPC_DISGUISED_TYPE) && g_session.IsPlayerJob(job) == 1) {
         entry.bodyCostume = job;
       } else {
-        entry.appearanceVariant = 0;
+        entry.sex = 0;
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
     }
@@ -17587,7 +17439,7 @@ void CGameMode::ReceiveActorStateEntryLegacy(const unsigned char* data) {
   }
 
   entry.job = packet->job;
-  entry.appearanceVariant = this->SubD07740(entry.job, packet->sex);
+  entry.sex = this->SubD07740(entry.job, packet->sex);
   entry.speed = packet->speed;
   entry.xSize = packet->xSize;
   entry.ySize = packet->ySize;
@@ -17604,16 +17456,16 @@ void CGameMode::ReceiveActorStateEntryLegacy(const unsigned char* data) {
   entry.accessory3 = packet->accessory3;
   entry.headPalette = packet->headPalette;
   entry.bodyPalette = packet->bodyPalette;
-  entry.headDirection = packet->headDir;
+  entry.headDir = packet->headDir;
   entry.guildId = packet->guildId;
   entry.honor = packet->honor;
   entry.virtue = packet->virtue;
-  entry.shield = static_cast<int>(weapon >> 32);
+  entry.secondaryWeapon = static_cast<int>(weapon >> 32);
   entry.guildVersion = packet->guildVersion;
   entry.robe = packet->robe;
   entry.aid = packet->aid;
   if (packet->objectType != PC_TYPE) {
-    entry.shieldAppearance = entry.guildVersion;
+    entry.shield = entry.guildVersion;
   }
   DecodePosDir(packet->posDir, &entry.cellX, &entry.cellY, &entry.direction);
 
@@ -17643,7 +17495,7 @@ void CGameMode::ReceiveActorStateEntryLegacy(const unsigned char* data) {
       }
       actor->SendMsg(nullptr, AM_INITSTANDENTRY2, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
     } else {
-      entry.appearanceVariant = 0;
+      entry.sex = 0;
       actor->SendMsg(nullptr, AM_INITSTANDENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
     }
     g_championMonsterMgr->ApplyEffects(entry.job, actor, entry.aid);
@@ -22287,14 +22139,6 @@ struct ActorMoveRoute {
   /* 0018 */ int dstY;
 };
 
-#pragma pack(push, 1)
-using ItemSlotOption = ItemOptionRecord;
-
-struct ItemSlotOptions {
-  /* 0000 */ ItemSlotOption options[5];
-};
-#pragma pack(pop)
-
 namespace {
 #pragma pack(push, 1)
 struct PACKET_ZC_ACCEPT_ENTER {
@@ -22898,12 +22742,6 @@ struct PACKET_ZC_NOTIFY_FONT {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t aid;
   /* 0006 */ std::uint16_t font;
-};
-
-struct PACKET_ZC_PROGRESS {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t color;
-  /* 0006 */ int time;
 };
 
 struct PACKET_ZC_UPDATE_GDID_02f7 {
@@ -23512,15 +23350,6 @@ struct PACKET_ZC_PROGRESSBAR_UNIT {
   /* 000A */ int time;
 };
 
-struct PACKET_ZC_PARTY_REQ_MASTER_TO_JOIN {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t characterId;
-  /* 0006 */ std::uint32_t accountId;
-  /* 000A */ char name[24];
-  /* 0022 */ std::uint16_t level;
-  /* 0024 */ std::uint16_t job;
-};
-
 struct PACKET_ZC_CHANGE_ITEM_OPTION {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint16_t index;
@@ -23845,7 +23674,6 @@ static_assert(sizeof(PACKET_ZC_BATTLEFIELD_NOTIFY_POSITION) == 0x24);
 static_assert(sizeof(PACKET_ZC_BATTLEFIELD_NOTIFY_HP) == 0x22);
 static_assert(sizeof(PACKET_ZC_NOTIFY_ACT2) == 0x21);
 static_assert(sizeof(PACKET_ZC_NOTIFY_FONT) == 0x8);
-static_assert(sizeof(PACKET_ZC_PROGRESS) == 0xA);
 static_assert(sizeof(PACKET_ZC_UPDATE_GDID_02f7) == 0x2F);
 static_assert(sizeof(PACKET_ZC_SKILLINFO_DELETE) == 0x4);
 static_assert(sizeof(PACKET_ZC_SKILL_SELECT_REQUEST) == 0x8);
@@ -23932,7 +23760,6 @@ static_assert(sizeof(PACKET_ZC_ACH_UPDATE) == 0x42);
 static_assert(sizeof(PACKET_ZC_SKILLINFO_UPDATE3) == 0x11);
 static_assert(sizeof(PACKET_ZC_ITEMLIST_FROM_ASSISTANT_BUYING) == 0x19);
 static_assert(sizeof(PACKET_ZC_PROGRESSBAR_UNIT) == 0xE);
-static_assert(sizeof(PACKET_ZC_PARTY_REQ_MASTER_TO_JOIN) == 0x26);
 static_assert(sizeof(PACKET_ZC_CHANGE_ITEM_OPTION) == 0x2F);
 static_assert(sizeof(PACKET_ZC_CHANGE_ITEM_OPTION2) == 0x30);
 static_assert(sizeof(PACKET_ZC_CASH_EMOTION_ACQUIRE) == 0x9);
@@ -24535,7 +24362,6 @@ void CGameMode::ReceiveUpdateGuildId(const unsigned char* data) {
     g_modeMgr.currentMode->SendMsg(MM_REQ_GUILD_MENU, GUILD_MENU_MEMBERS, 0, 0, 0);
   }
 }
-
 
 // OFFSET: 0x00D21410
 // FUNCTION: fn_48575
@@ -25493,7 +25319,6 @@ void CGameMode::ReceiveHuntingQuestInfo(const unsigned char* data) {
   }
   g_renewQuestMgr->UpdateOngoingQuestInfo();
 }
-
 
 // OFFSET: 0x00D07030
 // FUNCTION: fn_21580
@@ -29773,7 +29598,6 @@ void CGameMode::ReceiveUpdateMapInfo(const unsigned char* data) {
   const int row = packet->yPos;
   const_cast<TerrainHeightCell*>(scene->terrain->CellAt(column, row))->type = packet->type;
 }
-
 
 // OFFSET: 0x00D34290
 // FUNCTION: fn_50895

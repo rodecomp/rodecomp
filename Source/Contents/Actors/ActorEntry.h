@@ -1,9 +1,18 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORENTRY_H
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_ACTORENTRY_H
 
+#include <cstddef>
 #include <cstdint>
 
 struct ActorStandEntry {
+  // OFFSET: 0x00D042F0
+  // FUNCTION: fn_21558
+  ActorStandEntry()
+      : job(0), sex(0), cellX(0), cellY(0), direction(0), speed(0), xSize(0), ySize(0), weapon(0), secondaryWeapon(0), accessory(0), state(0),
+        bodyState(0), healthState(0), stateFlags(0), pkMode(0), shield(0), accessory2(0), accessory3(0), headPalette(0), bodyPalette(0), headDir(0),
+        guildId(0), guildVersion(0), honor(0), virtue(0), robe(0), gid(0), bodyCostume(0) {
+  }
+
   /* 0000 */ std::uint32_t aid;
   /* 0004 */ int job;
   /* 0008 */ int sex;
@@ -43,6 +52,8 @@ struct ActorStandEntry {
 };
 
 struct ActorMoveEntry {
+  ActorMoveEntry() {}
+
   /* 0000 */ std::uint32_t aid;
   /* 0004 */ int job;
   /* 0008 */ int sex;
@@ -81,5 +92,26 @@ struct ActorMoveEntry {
   /* 0078 */ int gid;
   /* 007C */ int bodyCostume;
 };
+
+struct ItemFallEntry {
+  /* 0000 */ char itemId[0x20];
+  /* 0020 */ std::uint32_t aid;
+  /* 0024 */ int column;
+  /* 0028 */ int row;
+  /* 002C */ int subColumn;
+  /* 0030 */ int subRow;
+  /* 0034 */ int falling;
+  /* 0038 */ int count;
+  /* 003C */ unsigned char identified;
+  /* 003E */ std::uint16_t type;
+  /* 0040 */ unsigned char showEffect;
+  /* 0042 */ std::uint16_t grade;
+};
+
+static_assert(offsetof(ActorStandEntry, weaponLook) == 0x28);
+static_assert(offsetof(ActorStandEntry, shield) == 0x48);
+static_assert(sizeof(ActorStandEntry) == 0x80);
+static_assert(sizeof(ActorMoveEntry) == 0x80);
+static_assert(sizeof(ItemFallEntry) == 0x44);
 
 #endif

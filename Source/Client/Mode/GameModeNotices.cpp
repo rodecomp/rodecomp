@@ -41,7 +41,9 @@
 #include "Contents/Guild/GuildInfo.h"
 #include "Contents/Guild/GuildMgr.h"
 #include "Contents/Items/ItemDescription.h"
+#include "Contents/Actors/ActorEntry.h"
 #include "Contents/Items/ItemInfo.h"
+#include "Contents/Items/ItemSlotRecords.h"
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Items/ItemType.h"
 #include "Contents/Jobs/JobId.h"
@@ -268,7 +270,7 @@ struct Window227ResultPacket {
   /* 0006 */ unsigned char result;
 };
 
-struct RouletteOpenPacket {
+struct PACKET_ZC_ACK_OPEN_ROULETTE {
   /* 0000 */ std::int16_t id;
   /* 0002 */ unsigned char result;
   /* 0003 */ int serial;
@@ -2007,7 +2009,7 @@ void CGameMode::ReceiveWindow227Result(const unsigned char* packet) {
 // OFFSET: 0x00D6AB60
 // FUNCTION: fn_22061
 void CGameMode::ReceiveRouletteOpen(const unsigned char* packet) {
-  const auto* open = reinterpret_cast<const RouletteOpenPacket*>(packet);
+  const auto* open = reinterpret_cast<const PACKET_ZC_ACK_OPEN_ROULETTE*>(packet);
   switch (open->result) {
   case OPEN_ROULETTE_SUCCESS: {
     g_rouletteMgr->m_serial = open->serial;
@@ -2928,10 +2930,6 @@ struct StorageEquipRecord4 {
   /* 0028 */ unsigned char flags;
 };
 
-struct ItemSlotOptions {
-  /* 0000 */ ItemSlotOption options[5];
-};
-
 struct StorageEquipRecord5 {
   /* 0000 */ std::int16_t index;
   /* 0002 */ int itemId;
@@ -2970,10 +2968,6 @@ struct StorageNormalRecord2 {
   /* 001D */ int expireTime;
   /* 0021 */ unsigned char identified : 1;
   /* 0021 */ unsigned char placeEtcTab : 1;
-};
-
-struct ItemCardSlots {
-  /* 0000 */ std::uint32_t cards[4];
 };
 
 struct LongParChangePacket {
@@ -3552,19 +3546,6 @@ void CGameMode::ReceiveStorageNormalList2(const unsigned char* data) {
 
   g_session.RefreshItem1738Window();
 }
-
-#pragma pack(push, 1)
-struct CardItemRecord {
-  /* 0000 */ std::int16_t index;
-  /* 0002 */ int itemId;
-  /* 0006 */ unsigned char type;
-  /* 0007 */ unsigned char identified;
-  /* 0008 */ std::int16_t amount;
-  /* 000A */ std::uint16_t wearState;
-  /* 000C */ int cards[4];
-};
-
-#pragma pack(pop)
 
 // OFFSET: 0x00D6DEF0
 // FUNCTION: fn_22094
@@ -4656,21 +4637,6 @@ struct ItemDropPacket {
   /* 0016 */ std::uint16_t grade;
 };
 #pragma pack(pop)
-
-struct ItemFallEntry {
-  /* 0000 */ char itemId[0x20];
-  /* 0020 */ std::uint32_t aid;
-  /* 0024 */ int column;
-  /* 0028 */ int row;
-  /* 002C */ int subColumn;
-  /* 0030 */ int subRow;
-  /* 0034 */ int falling;
-  /* 0038 */ int count;
-  /* 003C */ unsigned char identified;
-  /* 003E */ std::uint16_t type;
-  /* 0040 */ unsigned char showEffect;
-  /* 0042 */ std::uint16_t grade;
-};
 
 // OFFSET: 0x00D6FB20
 // FUNCTION: fn_22126
@@ -8157,11 +8123,6 @@ void CGameMode::ReceiveStoreResult(unsigned char kind, unsigned char result) {
 
   g_windowMgr.CloseWaitDBSaveWindow();
 }
-
-enum DisconnectCharacterResult : unsigned char {
-  DISCONNECT_CHARACTER_FAILED = 0,
-  DISCONNECT_CHARACTER_SUCCESS = 1,
-};
 
 // OFFSET: 0x00D07370
 // FUNCTION: fn_52316

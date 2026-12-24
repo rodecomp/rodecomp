@@ -11,6 +11,7 @@
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Items/ItemDescription.h"
+#include "Contents/Actors/ActorEntry.h"
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemInfoMgr.h"
 #include "Contents/Items/ItemNaming.h"
@@ -28,21 +29,6 @@
 #include <cstdlib>
 #include <windows.h>
 #include <timeapi.h>
-
-struct ItemFallEntry {
-  /* 0000 */ char itemId[0x20];
-  /* 0020 */ std::uint32_t aid;
-  /* 0024 */ int column;
-  /* 0028 */ int row;
-  /* 002C */ int subColumn;
-  /* 0030 */ int subRow;
-  /* 0034 */ int falling;
-  /* 0038 */ int count;
-  /* 003C */ unsigned char identified;
-  /* 003E */ std::uint16_t type;
-  /* 0040 */ unsigned char showEffect;
-  /* 0042 */ std::uint16_t grade;
-};
 
 // INLINED
 static float TerrainHeight(const CGameMode* mode, float x, float z) {
