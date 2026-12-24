@@ -75,9 +75,10 @@ CHealSp::~CHealSp() {
 // OFFSET: 0x00B45370
 // FUNCTION: fn_18898
 void CHealSp::AddRing(float inner, float outer, float height, int duration) {
+  constexpr int ringSegmentCount = 10;
   const float fadeFrame = static_cast<float>(duration) / 30.0f;
   const float holdFrame = static_cast<float>(this->holdFrame);
-  for (int segment = 0; segment < 10; ++segment) {
+  for (int segment = 0; segment < ringSegmentCount; ++segment) {
     CParticle* particle = CreateParticle(&this->positionVector, 1);
     particle->effectId = this->id;
     particle->columnIndex = segment;
