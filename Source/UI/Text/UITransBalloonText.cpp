@@ -88,7 +88,8 @@ void UITransBalloonText::ChangeText(const char* text, int line) {
     return;
   }
 
-  if (line == -1) {
+  constexpr int lastLineSelector = -1;
+  if (line == lastLineSelector) {
     line = static_cast<int>(this->m_lines.size()) - 1;
   }
 
