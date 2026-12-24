@@ -641,10 +641,10 @@ void UIRodexComposeWnd::OnCreate(int, int) {
       ) *
       g_depthAverageHalf
     );
-    this->m_confirmRecipientButton->AddTextStyle(0, 12, 0x313131, 0, 0, textX, textY);
-    this->m_confirmRecipientButton->AddTextStyle(1, 12, 0x313131, 0, 0, textX, textY);
-    this->m_confirmRecipientButton->AddTextStyle(2, 12, 0x313131, 0, 1, textX, textY);
-    this->m_confirmRecipientButton->AddTextStyle(3, 12, 0xC2C2C2, 0, 0, textX, textY);
+    this->m_confirmRecipientButton->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0x313131, 0, 0, textX, textY);
+    this->m_confirmRecipientButton->AddTextStyle(BUTTON_STATE_HOVER, 12, 0x313131, 0, 0, textX, textY);
+    this->m_confirmRecipientButton->AddTextStyle(BUTTON_STATE_PRESSED, 12, 0x313131, 0, 1, textX, textY);
+    this->m_confirmRecipientButton->AddTextStyle(BUTTON_STATE_DISABLED, 12, 0xC2C2C2, 0, 0, textX, textY);
   }
   SetButtonText(this->m_confirmRecipientButton, LookupMessage(MSI_RODEX_BUTTON_CONFIRM_ID));
   this->m_confirmRecipientButton->Move(162, 26);
