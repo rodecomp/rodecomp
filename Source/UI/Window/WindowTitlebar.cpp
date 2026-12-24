@@ -86,8 +86,8 @@ int UIWindow::DrawTitleBarAt(int x, int width, bool closeButton, const char* tit
     }
   }
 
-  this->DrawTextAt(x + 19, titleHeight - 13, title, 0, 0, 12, 0xFFFFFF, 0, 0);
-  this->DrawTextAt(x + 18, titleHeight - 14, title, 0, 0, 12, 0, 0, 0);
+  this->DrawTextAt(x + 19, titleHeight - 13, title, 0, TEXT_FONT_FAMILY_DEFAULT, 12, 0xFFFFFF, 0, 0);
+  this->DrawTextAt(x + 18, titleHeight - 14, title, 0, TEXT_FONT_FAMILY_DEFAULT, 12, 0, 0, 0);
 
   if (closeButton) {
     auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sys_base_off.bmp")));
