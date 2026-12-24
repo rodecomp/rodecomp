@@ -110,12 +110,12 @@ void CMode::TakeScreenshot() {
     if (!(_access(directory.c_str(), 0) == 0 || _mkdir(directory.c_str()) == 0)) {
       return;
     }
-    std::string characterName(g_session.m_serverName);
-    SanitizeScreenshotName(characterName);
+    std::string serverName(g_session.m_serverName);
+    SanitizeScreenshotName(serverName);
     SanitizeScreenshotName(this->screenshotName);
     std::string base = directory + std::string("\\") + this->screenshotName + std::string("screen");
     std::string extension(".jpg");
-    base += characterName;
+    base += serverName;
 
     std::string path = base + static_cast<const std::string&>(FormatOwnedString("%03d", g_screenshotIndex++)) + extension;
     while (_access(path.c_str(), 0) == 0) {
