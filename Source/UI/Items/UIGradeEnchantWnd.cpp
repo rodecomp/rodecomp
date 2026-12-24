@@ -659,7 +659,7 @@ int UIGradeEnchantWnd::SendMsg(
 // OFFSET: 0x007E9650
 // FUNCTION: fn_09767
 void UIGradeEnchantWnd::SetEnchantInfo(
-  short index, int value, int materialCount, GradeEnchantInfo info, int enchantOption, int enchantOptionCount, const GradeEnchantMaterial* materials
+  short index, int successRate, int materialCount, GradeEnchantInfo info, int enchantOption, int enchantOptionCount, const GradeEnchantMaterial* materials
 ) {
   switch (this->state) {
   case GRADEENCHANT_STATE_EMPTY:
@@ -679,7 +679,7 @@ void UIGradeEnchantWnd::SetEnchantInfo(
     this->materials.assign(materials, materials + materialCount);
     this->selectedMaterial = -1;
     this->blessingAmount = 0;
-    this->baseSuccessRate = value;
+    this->baseSuccessRate = successRate;
 
     this->state = GRADEENCHANT_STATE_READY;
     this->result = -1;

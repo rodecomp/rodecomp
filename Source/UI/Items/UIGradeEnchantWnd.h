@@ -100,7 +100,7 @@ public:
   void UpdateEnchantMessages();
   void ShowResultMessage();
   void SetEnchantInfo(
-    short index, int value, int materialCount, GradeEnchantInfo info, int enchantOption, int enchantOptionCount, const GradeEnchantMaterial* materials
+    short index, int successRate, int materialCount, GradeEnchantInfo info, int enchantOption, int enchantOptionCount, const GradeEnchantMaterial* materials
   );
   void SetResult(int state, int result);
 
