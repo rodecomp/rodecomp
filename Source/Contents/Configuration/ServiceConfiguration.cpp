@@ -43,7 +43,7 @@ signed char g_language = LANGUAGE_KOREAN;
 CLanguageBase* g_serverLanguage;
 
 // GLOBAL: gl_24972
-unsigned char g_startupSecondPhase;
+signed char g_startupSecondPhase;
 
 // GLOBAL: gl_24760
 bool g_serviceFlag05;
@@ -205,7 +205,7 @@ void InitializeServiceStrings(char* protection) {
   {
     g_licenceFileName = OBFUSCATE_SOURCE_TEXT("..\\licence.txt", 0x078143534999254DULL);
   }
-  g_startupSecondPhase = static_cast<unsigned char>(time.wSecond) & 3;
+  g_startupSecondPhase = time.wSecond & 3;
 
   {
     g_subKey = OBFUSCATE_TEXT("Software\\Gravity Soft\\Ragnarok", 0xAFA5617F178B6185ULL);

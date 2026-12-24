@@ -10,7 +10,7 @@ extern bool g_serviceFlag06;
 extern int g_serviceType;
 
 extern int g_serviceMode;
-extern unsigned char g_startupSecondPhase;
+extern signed char g_startupSecondPhase;
 extern const char* g_licenceFileName;
 extern const char* g_clientExeName;
 extern const char* g_patcherExeName;

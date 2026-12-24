@@ -2527,7 +2527,7 @@ void UIWindowMgr::DrawLoginOverlay() {
         this->loginDragRegion = 1;
       }
 
-      if (g_serviceType != ServiceKorea && static_cast<signed char>(g_startupSecondPhase) > 0 &&
+      if (g_serviceType != ServiceKorea && g_startupSecondPhase > 0 &&
           static_cast<float>(g_mouse.x) > static_cast<float>(quarter) * 2.2f + this->loginSidePanelOffset.x &&
           static_cast<float>(g_mouse.x) < static_cast<float>(quarter) * 3.5f + this->loginSidePanelOffset.x &&
           g_mouse.y > this->loginSidePanelOffset.y && g_mouse.y < this->loginSidePanelOffset.y + third * 3) {
