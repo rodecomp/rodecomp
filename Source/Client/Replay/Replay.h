@@ -218,9 +218,9 @@ public:
   /* 0014 */ char path[0x104];
   /* 0118 */ bool pathEnabled;
   /* 0119 */ bool rejectExistingName;
-  /* 011C */ int selectionState;
-  /* 0120 */ int dialogState;
-  /* 0124 */ int fileState;
+  /* 011C */ int aid;
+  /* 0120 */ int sex;
+  /* 0124 */ int serverCount;
   /* 0128 */ unsigned char buffer[0x3E80];
 
   // OFFSET: 0x00B83820
@@ -232,10 +232,10 @@ public:
         rejectExistingName(true) {
     this->selected = -1;
     this->files.erase(this->files.begin(), this->files.end());
-    this->fileState = 0;
+    this->serverCount = 0;
     SecureZeroMemory(this->buffer, sizeof(this->buffer));
-    this->selectionState = 0;
-    this->dialogState = 0;
+    this->aid = 0;
+    this->sex = 0;
   }
 
   ~ReplayFileList();

@@ -2997,8 +2997,8 @@ int UISelectServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     switch (a) {
     case ID_SELECT_REPLAY:
       ReplayFileList::Instance().SetReplay(&Replay::Instance());
-      ReplayFileList::Instance().selectionState = g_session.m_aid;
-      ReplayFileList::Instance().dialogState = g_session.GetCurrentSex();
+      ReplayFileList::Instance().aid = g_session.m_aid;
+      ReplayFileList::Instance().sex = g_session.GetCurrentSex();
       g_modeMgr.currentMode->SendMsg(LMM_SELECT_REPLAY_DATA, 0, 0, 0, 0);
       g_windowMgr.Schedule(this);
       break;

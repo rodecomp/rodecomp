@@ -781,7 +781,7 @@ void Replay::Rewind() {
 ReplayFileList::~ReplayFileList() {
   this->replay = nullptr;
   this->Clear();
-  this->fileState = 0;
+  this->serverCount = 0;
   SecureZeroMemory(this->buffer, sizeof(this->buffer));
 }
 

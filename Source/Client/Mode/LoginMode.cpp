@@ -3416,8 +3416,8 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     break;
   case LMM_REPLAY_SELECT_SERVER:
     GetRagConnection().m_replayMode = 0;
-    g_session.m_aid = ReplayFileList::Instance().selectionState;
-    g_session.SetFlag(ReplayFileList::Instance().dialogState);
+    g_session.m_aid = ReplayFileList::Instance().aid;
+    g_session.SetFlag(ReplayFileList::Instance().sex);
     this->pendingCursorType = LOGIN_STATE_SELECT_SERVER;
     break;
   case LMM_SELECT_MAP:
@@ -4075,10 +4075,10 @@ void CLoginMode::OnChangeState(int value) {
     }
     break;
   case LOGIN_STATE_REPLAY_SERVER_LIST:
-    this->serverCount = ReplayFileList::Instance().fileState;
+    this->serverCount = ReplayFileList::Instance().serverCount;
     if (this->serverCount > 100) {
       this->serverCount = 0;
-      ReplayFileList::Instance().fileState = 0;
+      ReplayFileList::Instance().serverCount = 0;
     }
     for (int i = 0; i < this->serverCount; ++i) {
       std::memcpy(&this->serverList[i], &reinterpret_cast<const ServerAddress2*>(ReplayFileList::Instance().buffer)[i], sizeof(ServerAddress2));
@@ -4094,10 +4094,10 @@ void CLoginMode::OnChangeState(int value) {
       window->m_list->AddLine(ReplayFileList::Instance().FileName(i));
     }
     window->SendMsg(nullptr, UM_SETCURITEM, 0, 0, 0, 0);
-    ReplayFileList::Instance().fileState = this->serverCount;
+    ReplayFileList::Instance().serverCount = this->serverCount;
     if (this->serverCount > 100) {
       this->serverCount = 0;
-      ReplayFileList::Instance().fileState = 0;
+      ReplayFileList::Instance().serverCount = 0;
     }
     for (int i = 0; i < this->serverCount; ++i) {
       const ServerAddress2 server = this->serverList[i];
