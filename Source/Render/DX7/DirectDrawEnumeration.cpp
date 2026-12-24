@@ -24,7 +24,7 @@ DirectDrawEnumeration::Filter g_directDrawFilter;
 // FUNCTION: fn_09777
 HRESULT DirectDrawEnumeration::Enumerate(Filter filter) {
   g_directDrawFilter = filter;
-  DirectDrawEnumerateExA(Adapter, nullptr, 7);
+  DirectDrawEnumerateExA(Adapter, nullptr, DDENUM_ATTACHEDSECONDARYDEVICES | DDENUM_DETACHEDSECONDARYDEVICES | DDENUM_NONDISPLAYDEVICES);
 
   if (g_directDrawModesSeen == 0) {
     return static_cast<HRESULT>(0x81000002u);
