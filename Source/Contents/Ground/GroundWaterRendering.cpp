@@ -36,13 +36,13 @@ static __forceinline RenderPrimitive* BuildWaterPrimitive(
     return nullptr;
   }
 
-  cell.corners[0][1] = first;
-  cell.corners[1][1] = middle;
-  cell.corners[2][1] = middle;
-  cell.corners[3][1] = last;
+  cell.corners[0].y = first;
+  cell.corners[1].y = middle;
+  cell.corners[2].y = middle;
+  cell.corners[3].y = last;
 
   for (unsigned corner = 0; corner < 4; ++corner) {
-    g_renderer->Project(cell.corners[corner], matrix, vertices[corner]);
+    g_renderer->Project(&cell.corners[corner].x, matrix, vertices[corner]);
   }
 
   if (!((vertices[2].y - vertices[0].y) * (vertices[1].x - vertices[0].x) < (vertices[1].y - vertices[0].y) * (vertices[2].x - vertices[0].x))) {

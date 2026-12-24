@@ -116,28 +116,13 @@ bool GroundGeometry::CellVertices(float* vertices, int column, int row) const {
   return true;
 }
 
-namespace {
-  struct PickVertex {
-    // INLINED
-    PickVertex() {
-      this->x = 0.0f;
-      this->y = 0.0f;
-      this->z = 0.0f;
-    }
-
-    float x;
-    float y;
-    float z;
-  };
-}
-
 // INLINED
 static __forceinline void MarkQuadRay(const float* ray, GroundCell& cell, GroundQuad* GroundCell::* member, float limit, float& u, float& v, float& distance) {
   if (!(cell.*member)) {
     return;
   }
 
-  PickVertex vertices[4];
+  ZeroVector3d vertices[4];
 
   for (unsigned corner = 0; corner < 4; ++corner) {
     vertices[corner].x = (cell.*member)->vertices[corner].position[0];
@@ -146,13 +131,12 @@ static __forceinline void MarkQuadRay(const float* ray, GroundCell& cell, Ground
   }
 
   const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
-  const vector3d* corners = reinterpret_cast<const vector3d*>(vertices);
 
-  if (IntersectRayTriangle(line, corners[0], corners[1], corners[2], u, v, distance) && limit > distance) {
+  if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
     (cell.*member)->selected = 1;
   }
 
-  if ((cell.*member)->selected == 0 && IntersectRayTriangle(line, corners[1], corners[3], corners[2], u, v, distance) && limit > distance) {
+  if ((cell.*member)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
     (cell.*member)->selected = 1;
   }
 }

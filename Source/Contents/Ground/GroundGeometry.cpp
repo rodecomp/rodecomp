@@ -191,10 +191,10 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
         cell.heights[corner] = record.heights[corner];
       }
 
-      SetPoint(cell.corners[0], static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize);
-      SetPoint(cell.corners[1], static_cast<float>(column - this->width / 2 + 1) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize);
-      SetPoint(cell.corners[2], static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
-      SetPoint(cell.corners[3], static_cast<float>(column - this->width / 2 + 1) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
+      cell.corners[0].Set(static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize);
+      cell.corners[1].Set(static_cast<float>(column - this->width / 2 + 1) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize);
+      cell.corners[2].Set(static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
+      cell.corners[3].Set(static_cast<float>(column - this->width / 2 + 1) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2 + 1) * this->cellSize);
 
       const int topIndex = record.tiles[0];
 

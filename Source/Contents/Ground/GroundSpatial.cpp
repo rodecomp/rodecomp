@@ -20,14 +20,6 @@ GroundQuad::GroundQuad() {
 // OFFSET: 0x00ABD8A0
 // FUNCTION: fn_17547
 GroundCell::GroundCell() {
-  float (*corner)[3] = this->corners;
-  int remaining = static_cast<int>(sizeof(this->corners) / sizeof(this->corners[0]));
-  do {
-    for (int i = 0; i < 3; ++i) {
-      (*corner)[i] = 0.0f;
-    }
-    ++corner;
-  } while (--remaining);
   this->top = nullptr;
   this->side1 = nullptr;
   this->side2 = nullptr;
