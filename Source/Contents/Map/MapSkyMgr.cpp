@@ -91,15 +91,15 @@ CWeatherEffect::CWeatherEffect() {
   this->effect = nullptr;
   this->actor = nullptr;
   this->counter = 0;
-  this->color[0] = 1.0f;
-  this->color[1] = 1.0f;
-  this->color[2] = 1.0f;
-  this->fog[0] = 0.0f;
-  this->fog[1] = 0.0f;
-  this->fog[2] = 0.0f;
-  this->lightColor[0] = 1.0f;
-  this->lightColor[1] = 1.0f;
-  this->lightColor[2] = 1.0f;
+  for (int i = 0; i < 3; ++i) {
+    this->color[i] = 1.0f;
+  }
+  for (int i = 0; i < 3; ++i) {
+    this->fog[i] = 0.0f;
+  }
+  for (int i = 0; i < 3; ++i) {
+    this->lightColor[i] = 1.0f;
+  }
 }
 
 // OFFSET: 0x00C7B530
@@ -263,9 +263,9 @@ void CWeatherEffect::Process() {
     this->effect = nullptr;
   }
 
-  this->lightColor[0] = 1.0f - (1.0f - this->fog[0]) * (1.0f - this->color[0]);
-  this->lightColor[1] = 1.0f - (1.0f - this->fog[1]) * (1.0f - this->color[1]);
-  this->lightColor[2] = 1.0f - (1.0f - this->fog[2]) * (1.0f - this->color[2]);
+  for (int i = 0; i < 3; ++i) {
+    this->lightColor[i] = 1.0f - (1.0f - this->fog[i]) * (1.0f - this->color[i]);
+  }
 }
 
 // OFFSET: 0x00C7BD30
