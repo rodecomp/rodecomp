@@ -1869,8 +1869,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     const bool callPartner = argument1 == WE_CALLPARTNER;
     if (argument1 == WE_MALE || argument1 == WE_FEMALE) {
       const std::string actorName = g_modeMgr.GetGameMode()->ActorName(argument3);
-      std::strcpy(text, actorName.c_str());
-      std::strcpy(skillName, CSkillInfo::DisplayName(argument1));
+      CopyText(text, actorName.c_str());
+      CopyText(skillName, CSkillInfo::DisplayName(argument1));
       if (g_serviceType == ServiceKorea) {
         std::strcat(skillName, " \xA2\xBD");
       }
@@ -1881,7 +1881,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     } else if (callPartner) {
       wsprintfA(text, "%s", this->coupleName);
-      std::strcpy(skillName, CSkillInfo::DisplayName(argument1));
+      CopyText(skillName, CSkillInfo::DisplayName(argument1));
       if (g_serviceType == ServiceKorea) {
         std::strcat(skillName, " \xA2\xBD");
       }
@@ -2952,7 +2952,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     }
     char text[0x16A];
-    std::strcpy(text, g_windowMgr.ChatInputText());
+    CopyText(text, g_windowMgr.ChatInputText());
     if (g_forbiddenWords.Contains(text)) {
       g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
       g_windowMgr.chatInputText.assign(text, std::strlen(text));
@@ -2986,7 +2986,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     }
     char text[0x16A];
-    std::strcpy(text, g_windowMgr.ChatInputText());
+    CopyText(text, g_windowMgr.ChatInputText());
     if (g_forbiddenWords.Contains(text)) {
       g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
       g_windowMgr.chatInputText.assign(text);
@@ -3186,7 +3186,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     }
     char text[0x16A];
-    std::strcpy(text, g_windowMgr.ChatInputText());
+    CopyText(text, g_windowMgr.ChatInputText());
     if (g_forbiddenWords.Contains(text)) {
       g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
       g_windowMgr.chatInputText.assign(text, std::strlen(text));
@@ -3227,7 +3227,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     }
     char text[0x16A];
-    std::strcpy(text, g_windowMgr.ChatInputText());
+    CopyText(text, g_windowMgr.ChatInputText());
     if (g_forbiddenWords.Contains(text)) {
       g_forbiddenWords.Mask(text, &(std::string&)std::string(""));
       g_windowMgr.chatInputText.assign(text, std::strlen(text));
@@ -3401,7 +3401,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     PACKET_CZ_REQ_ROLE_CHANGE packet;
     packet.packetType = ID_CZ_REQ_ROLE_CHANGE;
     char text[25];
-    std::strcpy(text, reinterpret_cast<const char*>(argument1));
+    CopyText(text, reinterpret_cast<const char*>(argument1));
     packet.role = static_cast<std::uint32_t>(argument2);
     std::memcpy(packet.name, text, sizeof(packet.name));
     GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_ROLE_CHANGE), &packet);
@@ -3411,7 +3411,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     PACKET_CZ_REQ_EXPEL_MEMBER packet;
     packet.packetType = ID_CZ_REQ_EXPEL_MEMBER;
     char text[25];
-    std::strcpy(text, reinterpret_cast<const char*>(argument1));
+    CopyText(text, reinterpret_cast<const char*>(argument1));
     std::memcpy(packet.name, text, sizeof(packet.name));
     GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_EXPEL_MEMBER), &packet);
     break;
@@ -3539,7 +3539,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.roomId = static_cast<std::uint32_t>(argument1);
     if (argument2) {
       char text[9];
-      std::strcpy(text, reinterpret_cast<const char*>(argument2));
+      CopyText(text, reinterpret_cast<const char*>(argument2));
       std::memcpy(packet.password, text, sizeof(packet.password));
     } else {
       std::memset(packet.password, 0, sizeof(packet.password));
@@ -4340,7 +4340,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.accountId = g_session.m_aid;
     packet.characterId = g_session.m_gid;
     if (g_inlineCharset) {
-      std::strcpy(packet.reason, g_serverLanguage->Prefix(false));
+      CopyText(packet.reason, g_serverLanguage->Prefix(false));
       std::strncpy(packet.reason + 3, reinterpret_cast<const char*>(argument1), 36);
     } else {
       std::strncpy(packet.reason, reinterpret_cast<const char*>(argument1), 39);
@@ -4360,7 +4360,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.accountId = ids[1];
     packet.characterId = ids[2];
     if (g_inlineCharset != 0) {
-      std::strcpy(packet.reason, g_serverLanguage->Prefix(false));
+      CopyText(packet.reason, g_serverLanguage->Prefix(false));
       std::strncpy(packet.reason + 3, reinterpret_cast<const char*>(argument2), 0x24);
     } else {
       std::strncpy(packet.reason, reinterpret_cast<const char*>(argument2), 0x27);
@@ -4478,9 +4478,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.packetType = ID_CZ_GUILD_NOTICE;
     packet.guildId = static_cast<std::uint32_t>(argument1);
     if (g_inlineCharset != 0) {
-      std::strcpy(packet.subject, g_serverLanguage->Prefix(false));
+      CopyText(packet.subject, g_serverLanguage->Prefix(false));
       std::strncpy(packet.subject + 3, reinterpret_cast<const char*>(argument2), 0x38);
-      std::strcpy(packet.notice, g_serverLanguage->Prefix(false));
+      CopyText(packet.notice, g_serverLanguage->Prefix(false));
       std::strncpy(packet.notice + 3, reinterpret_cast<const char*>(argument3), 0x74);
     } else {
       std::strncpy(packet.subject, reinterpret_cast<const char*>(argument2), 0x3B);
@@ -4769,7 +4769,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
   }
   case MM_SHIFT_TO_GID: {
     PACKET_CZ_SHIFT packet{ID_CZ_SHIFT, {}};
-    std::strcpy(packet.name, reinterpret_cast<const char*>(argument1));
+    CopyText(packet.name, reinterpret_cast<const char*>(argument1));
     GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_SHIFT), &packet);
     break;
   }
@@ -4780,7 +4780,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
   }
   case MM_RECALL_GID: {
     PACKET_CZ_RECALL_GID packet{ID_CZ_RECALL_GID, {}};
-    std::strcpy(packet.name, reinterpret_cast<const char*>(argument1));
+    CopyText(packet.name, reinterpret_cast<const char*>(argument1));
     GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_RECALL_GID), &packet);
     break;
   }
