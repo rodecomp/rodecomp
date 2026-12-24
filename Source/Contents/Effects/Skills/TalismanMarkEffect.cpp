@@ -240,7 +240,7 @@ void CTalismanMarkEffect::UpdateParticle(CEZ2STRParticle* particle) {
 
 // OFFSET: 0x0072E640
 // FUNCTION: fn_46282
-__forceinline void __stdcall CTalismanMarkEffect::RenderParticle(CEZ2STRParticle* particle) {
+__forceinline void CTalismanMarkEffect::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -250,6 +250,6 @@ __forceinline void __stdcall CTalismanMarkEffect::RenderParticle(CEZ2STRParticle
 // FUNCTION: fn_07507
 void CTalismanMarkEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
-    RenderParticle(*it);
+    this->RenderParticle(*it);
   }
 }

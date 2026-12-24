@@ -30,7 +30,7 @@ public:
   __declspec(noinline) void UpdateParticle(CEZ2STRParticle* particle);
 
 private:
-  static void __stdcall RenderParticle(CEZ2STRParticle* particle);
+  void RenderParticle(CEZ2STRParticle* particle);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
