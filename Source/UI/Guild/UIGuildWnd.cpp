@@ -1289,6 +1289,90 @@ bool UIGuildMemberManageWnd::GetMember(int index, GuildInfo::Member& member) {
   return false;
 }
 
+struct GuildMemberNameOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return CompareWideText(left.name.c_str(), right.name.c_str());
+  }
+};
+
+struct GuildMemberNameDescendingOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return !CompareWideText(left.name.c_str(), right.name.c_str());
+  }
+};
+
+struct GuildMemberPositionOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.positionId < right.positionId;
+  }
+};
+
+struct GuildMemberPositionDescendingOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.positionId > right.positionId;
+  }
+};
+
+struct GuildMemberJobOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return CompareWideText(g_session.GetJobName(left.job, -1), g_session.GetJobName(right.job, -1));
+  }
+};
+
+struct GuildMemberJobDescendingOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return !CompareWideText(g_session.GetJobName(left.job, -1), g_session.GetJobName(right.job, -1));
+  }
+};
+
+struct GuildMemberLevelOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.level < right.level;
+  }
+};
+
+struct GuildMemberLevelDescendingOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.level > right.level;
+  }
+};
+
+struct GuildMemberExpRatioOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.expRatio < right.expRatio;
+  }
+};
+
+struct GuildMemberExpRatioDescendingOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.expRatio > right.expRatio;
+  }
+};
+
+struct GuildMemberExpOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.exp < right.exp;
+  }
+};
+
+struct GuildMemberExpDescendingOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.exp > right.exp;
+  }
+};
+
 // OFFSET: 0x00960660
 // FUNCTION: fn_13110
 void UIGuildMemberManageWnd::SortMembers(int column) {
@@ -1304,68 +1388,44 @@ void UIGuildMemberManageWnd::SortMembers(int column) {
   switch (column) {
   case GUILD_MEMBER_COLUMN_NAME:
     if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return CompareWideText(left.name.c_str(), right.name.c_str());
-      });
+      this->m_members.sort(GuildMemberNameOrder());
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return !CompareWideText(left.name.c_str(), right.name.c_str());
-      });
+      this->m_members.sort(GuildMemberNameDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_POSITION:
     if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.positionId < right.positionId;
-      });
+      this->m_members.sort(GuildMemberPositionOrder());
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.positionId > right.positionId;
-      });
+      this->m_members.sort(GuildMemberPositionDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_JOB:
     if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return CompareWideText(g_session.GetJobName(left.job, -1), g_session.GetJobName(right.job, -1));
-      });
+      this->m_members.sort(GuildMemberJobOrder());
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return !CompareWideText(g_session.GetJobName(left.job, -1), g_session.GetJobName(right.job, -1));
-      });
+      this->m_members.sort(GuildMemberJobDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_LEVEL:
     if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.level < right.level;
-      });
+      this->m_members.sort(GuildMemberLevelOrder());
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.level > right.level;
-      });
+      this->m_members.sort(GuildMemberLevelDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_EXP_RATIO:
     if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.expRatio < right.expRatio;
-      });
+      this->m_members.sort(GuildMemberExpRatioOrder());
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.expRatio > right.expRatio;
-      });
+      this->m_members.sort(GuildMemberExpRatioDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_EXP:
     if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.exp < right.exp;
-      });
+      this->m_members.sort(GuildMemberExpOrder());
     } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-        return left.exp > right.exp;
-      });
+      this->m_members.sort(GuildMemberExpDescendingOrder());
     }
     break;
   }
@@ -2668,6 +2728,13 @@ int UIGuildPositionManageWnd::SendMsg(UIWindow* sender, int message, std::intptr
   return 0;
 }
 
+struct GuildMemberOnlineOrder {
+  // INLINED
+  bool operator()(const GuildInfo::Member& left, const GuildInfo::Member& right) const {
+    return left.online > right.online;
+  }
+};
+
 // OFFSET: 0x0095E320
 // FUNCTION: fn_13074
 void UIGuildMemberManageWnd::Paint() {
@@ -2683,9 +2750,7 @@ void UIGuildMemberManageWnd::Paint() {
   }
 
   if (g_session.m_guildMemberListSort) {
-    this->m_members.sort([](const GuildInfo::Member& left, const GuildInfo::Member& right) {
-      return left.online > right.online;
-    });
+    this->m_members.sort(GuildMemberOnlineOrder());
   }
 
   const int spacing = this->m_rowSpacing * 6;
