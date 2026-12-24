@@ -27,7 +27,7 @@ RenderVertex* RenderVertex::Reset() {
 // OFFSET: 0x00569560
 // FUNCTION: fn_02263
 bool RenderTriangle::Visible() const {
-  for (std::size_t i = 0; i < 3; ++i) {
+  for (std::size_t i = 0; i < sizeof(this->vertices) / sizeof(this->vertices[0]); ++i) {
     if (this->vertices[i].rhw <= 0.0f) {
       return false;
     }
