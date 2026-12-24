@@ -26,6 +26,27 @@
 #include <cstdlib>
 #include <shellapi.h>
 
+// OFFSET: 0x008791E0
+// FUNCTION: fn_11214
+std::string UIWindow::ExpandTextEscapes(const std::string& text) {
+  std::string result = text;
+  auto position = result.find("\\n");
+
+  while (position != std::string::npos) {
+    result.replace(position, 2, "\n");
+    position = result.find("\\n");
+  }
+
+  position = result.find("\\r");
+
+  while (position != std::string::npos) {
+    result.replace(position, 2, "\r");
+    position = result.find("\\r");
+  }
+
+  return result;
+}
+
 // INLINED
 __forceinline void UITextViewer::Activate(UITextButton* button, int id) {
   switch (id) {
@@ -69,7 +90,7 @@ __forceinline void UITextViewer::Activate(UITextButton* button, int id) {
       int policy = std::atoi(button->GetLine(4).c_str());
 
       if (policy == -222) {
-        std::string name("$$DB ", 5);
+        std::string name = "$$DB ";
 
         if (type != NAVIGATION_SEARCH_MOB) {
           name.clear();
@@ -140,87 +161,6 @@ __forceinline void UITextViewer::Activate(UITextButton* button, int id) {
   }
 }
 
-// INLINED
-__forceinline void UITextViewer::AppendText(char* text, int width, int carriageReturns, int pixels) {
-  const int lineWidth = width == 0 ? 35 : width;
-
-  if (width == 138) {
-    std::vector<std::string> wrapped;
-    WrapPlainText(text, wrapped, 38);
-
-    for (unsigned index = 0; index < wrapped.size(); ++index) {
-      this->AddLine(wrapped[index].c_str());
-    }
-
-    this->plainTextMode = 1;
-  } else {
-    std::vector<std::string> wrapped;
-    if (HasTextLinks(text)) {
-      const std::string expanded = ExpandTextEscapes(text);
-      strcpy_s(text, std::strlen(text) + 1, expanded.c_str());
-      std::string display = DisplayUrlTextTag(text);
-      display = DisplayNavigationTextTag(display);
-      display = DisplayTipBoxTextTag(display);
-      display = DisplayItemTextTag(display);
-      display = RemoveTextLinkInfo(display);
-
-      if (g_windowMgr.chatWnd) {
-        display = g_windowMgr.chatWnd->ConvertChat(display);
-      }
-
-      NavigationLinkParser* parser = g_navigationLinkParser;
-      display = parser->DisplayNavigationLink(display);
-      display = DisplayQuestTextTag(display);
-
-      if (pixels) {
-        int scrollWidth = 0;
-        if (carriageReturns) {
-          scrollWidth = this->verticalBar->geometry.width + 2;
-        }
-
-        this->WrapPixelText(display.c_str(), wrapped, this->geometry.width - scrollWidth - 4);
-
-        for (unsigned index = 0; index < wrapped.size(); ++index) {
-          this->AddLine(wrapped[index].c_str());
-        }
-      } else {
-        WrapRichText(display.c_str(), wrapped, lineWidth, carriageReturns != 0);
-
-        for (unsigned index = 0; index < wrapped.size(); ++index) {
-          this->AddLine(wrapped[index].c_str());
-        }
-      }
-
-      this->AddItemLinks(text, static_cast<unsigned>(wrapped.size()));
-      this->AddUrlLinks(text, static_cast<unsigned>(wrapped.size()));
-      this->AddNaviLinks(text, static_cast<unsigned>(wrapped.size()));
-      this->AddTipLinks(text, static_cast<unsigned>(wrapped.size()));
-      this->AddQuestLinks(text, static_cast<unsigned>(wrapped.size()));
-    } else {
-      if (pixels) {
-        int scrollWidth = 0;
-        if (carriageReturns) {
-          scrollWidth = this->verticalBar->geometry.width + 2;
-        }
-
-        this->WrapPixelText(text, wrapped, this->geometry.width - scrollWidth - 4);
-
-        for (unsigned index = 0; index < wrapped.size(); ++index) {
-          this->AddLine(wrapped[index].c_str());
-        }
-      } else {
-        WrapRichText(text, wrapped, lineWidth, carriageReturns != 0);
-
-        for (unsigned index = 0; index < wrapped.size(); ++index) {
-          this->AddLine(wrapped[index].c_str());
-        }
-      }
-    }
-
-    this->plainTextMode = 0;
-  }
-}
-
 // OFFSET: 0x00899E90
 // FUNCTION: fn_11562
 int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
@@ -239,10 +179,90 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 
     break;
 
-  case UM_SETTEXT:
-    this->AppendText(reinterpret_cast<char*>(argument1), static_cast<int>(argument2), static_cast<int>(argument3), static_cast<int>(argument4));
+  case UM_SETTEXT: {
+    char* text = reinterpret_cast<char*>(argument1);
+    const int width = argument2;
+    const int carriageReturns = argument3;
+    const int pixels = argument4;
+    const int lineWidth = width == 0 ? 35 : width;
+
+    if (width == 138) {
+      std::vector<std::string> wrapped;
+      WrapPlainText(text, wrapped, 38);
+
+      for (unsigned index = 0; index < wrapped.size(); ++index) {
+        this->AddLine(wrapped[index].c_str());
+      }
+
+      this->plainTextMode = 1;
+    } else {
+      std::vector<std::string> wrapped;
+      if (HasTextLinks(text)) {
+        const std::string expanded = ExpandTextEscapes(text);
+        strcpy_s(text, std::strlen(text) + 1, expanded.c_str());
+        std::string display = DisplayUrlTextTag(text);
+        display = DisplayNavigationTextTag(display);
+        display = DisplayTipBoxTextTag(display);
+        display = DisplayItemTextTag(display);
+        display = RemoveTextLinkInfo(display);
+
+        if (g_windowMgr.chatWnd) {
+          display = g_windowMgr.chatWnd->ConvertChat(display);
+        }
+
+        display = GetNavigationLinkParser()->DisplayNavigationLink(display);
+        display = DisplayQuestTextTag(display);
+
+        if (pixels) {
+          int scrollWidth = 0;
+          if (carriageReturns) {
+            scrollWidth = this->verticalBar->geometry.width + 2;
+          }
+
+          this->WrapPixelText(display.c_str(), wrapped, this->geometry.width - scrollWidth - 4);
+
+          for (unsigned index = 0; index < wrapped.size(); ++index) {
+            this->AddLine(wrapped[index].c_str());
+          }
+        } else {
+          WrapRichText(display.c_str(), wrapped, lineWidth, carriageReturns != 0);
+
+          for (unsigned index = 0; index < wrapped.size(); ++index) {
+            this->AddLine(wrapped[index].c_str());
+          }
+        }
+
+        this->AddItemLinks(text, static_cast<unsigned>(wrapped.size()));
+        this->AddUrlLinks(text, static_cast<unsigned>(wrapped.size()));
+        this->AddNaviLinks(text, static_cast<unsigned>(wrapped.size()));
+        this->AddTipLinks(text, static_cast<unsigned>(wrapped.size()));
+        this->AddQuestLinks(text, static_cast<unsigned>(wrapped.size()));
+      } else {
+        if (pixels) {
+          int scrollWidth = 0;
+          if (carriageReturns) {
+            scrollWidth = this->verticalBar->geometry.width + 2;
+          }
+
+          this->WrapPixelText(text, wrapped, this->geometry.width - scrollWidth - 4);
+
+          for (unsigned index = 0; index < wrapped.size(); ++index) {
+            this->AddLine(wrapped[index].c_str());
+          }
+        } else {
+          WrapRichText(text, wrapped, lineWidth, carriageReturns != 0);
+
+          for (unsigned index = 0; index < wrapped.size(); ++index) {
+            this->AddLine(wrapped[index].c_str());
+          }
+        }
+      }
+
+      this->plainTextMode = 0;
+    }
     this->Invalidate();
     break;
+  }
 
   case UM_SCROLLVERT:
   case UM_SCROLLHORZ:

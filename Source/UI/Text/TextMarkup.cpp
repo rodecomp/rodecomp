@@ -104,27 +104,6 @@ bool UIWindow::HasTextLinks(const std::string& text) {
   return hasLink;
 }
 
-// OFFSET: 0x008791E0
-// FUNCTION: fn_11214
-std::string UIWindow::ExpandTextEscapes(const std::string& text) {
-  std::string result = text;
-  auto position = result.find("\\n");
-
-  while (position != std::string::npos) {
-    result.replace(position, 2, "\n");
-    position = result.find("\\n");
-  }
-
-  position = result.find("\\r");
-
-  while (position != std::string::npos) {
-    result.replace(position, 2, "\r");
-    position = result.find("\\r");
-  }
-
-  return result;
-}
-
 // OFFSET: 0x00A7EDC0
 // FUNCTION: fn_16961
 std::string UIWindow::RemoveTextColors(const char* text) {
