@@ -1364,33 +1364,33 @@ int CSession::GetDualWieldWeaponType(int first, int second) const {
     sub = second;
   }
 
-  if (main >= 1100 && main < 1150 || main >= 13400 && main < 13500 || static_cast<unsigned>(main - 500000) <= 0x270F) {
+  if (main >= 1100 && main < 1150 || main >= 13400 && main < 13500 || (main >= 500000 && main <= 509999)) {
     result = W_1HSWORD;
 
-    if (sub >= 1100 && sub < 1150 || sub >= 13400 && sub < 13500 || static_cast<unsigned>(sub - 500000) <= 0x270F) {
+    if (sub >= 1100 && sub < 1150 || sub >= 13400 && sub < 13500 || (sub >= 500000 && sub <= 509999)) {
       return W_DOUBLE_SS;
     } else if (sub >= 1200 && sub < 1250 || sub >= 13000 && sub < 13100 || sub >= 28700 && sub < 28900 ||
-      static_cast<unsigned>(sub - 510000) <= 0x270F) {
+      (sub >= 510000 && sub <= 519999)) {
       return W_DOUBLE_DS;
-    } else if (sub >= 1300 && sub < 1350 || static_cast<unsigned>(sub - 520000) <= 0x270F) {
+    } else if (sub >= 1300 && sub < 1350 || (sub >= 520000 && sub <= 529999)) {
       return W_DOUBLE_SA;
     }
   } else if (main >= 1200 && main < 1250 || main >= 13000 && main < 13100 || main >= 28700 && main < 28900 ||
-    static_cast<unsigned>(main - 510000) <= 0x270F) {
+    (main >= 510000 && main <= 519999)) {
     result = W_DAGGER;
 
-    if (sub >= 1100 && sub < 1150 || sub >= 13400 && sub < 13500 || static_cast<unsigned>(sub - 500000) <= 0x270F) {
+    if (sub >= 1100 && sub < 1150 || sub >= 13400 && sub < 13500 || (sub >= 500000 && sub <= 509999)) {
       return W_DOUBLE_DS;
     } else if (sub >= 1200 && sub < 1250 || sub >= 13000 && sub < 13100 || sub >= 28700 && sub < 28900 ||
-      static_cast<unsigned>(sub - 510000) <= 0x270F) {
+      (sub >= 510000 && sub <= 519999)) {
       return W_DOUBLE_DD;
-    } else if (sub >= 1300 && sub < 1350 || static_cast<unsigned>(sub - 520000) <= 0x270F) {
+    } else if (sub >= 1300 && sub < 1350 || (sub >= 520000 && sub <= 529999)) {
       return W_DOUBLE_DA;
     }
-  } else if (main >= 1300 && main < 1350 || static_cast<unsigned>(main - 520000) <= 0x270F) {
+  } else if (main >= 1300 && main < 1350 || (main >= 520000 && main <= 529999)) {
     result = W_1HAXE;
 
-    if (sub >= 1300 && sub < 1350 || static_cast<unsigned>(sub - 520000) <= 0x270F) {
+    if (sub >= 1300 && sub < 1350 || (sub >= 520000 && sub <= 529999)) {
       return W_DOUBLE_AA;
     }
   }
