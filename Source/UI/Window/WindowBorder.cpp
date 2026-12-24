@@ -127,10 +127,9 @@ int UIWindow::DrawButtonBar(int style, int width, int rows) {
 
   auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
   if (middle) {
-    const auto remaining = [&]() { return width - rightWidth - leftWidth; };
-    width = remaining();
+    const int remaining = width - rightWidth - leftWidth;
     const int middleWidth = middle->image.width;
-    const int count = (width % middleWidth != 0) + width / middle->image.width;
+    const int count = (remaining % middleWidth != 0) + remaining / middle->image.width;
 
     for (int row = 1; row <= rows; ++row) {
       for (int column = 0; column < count; ++column) {
