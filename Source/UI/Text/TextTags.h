@@ -20,7 +20,7 @@ struct CTagPrototype {
 // VTABLE: vt_01213
 struct STagString {
   /* 0004 */ int tag;
-  /* 0008 */ std::size_t position;
+  /* 0008 */ int position;
   /* 000C */ std::string text;
 
   virtual ~STagString();
