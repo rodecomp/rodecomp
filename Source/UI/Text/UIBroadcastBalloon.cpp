@@ -33,6 +33,10 @@ void UIBroadcastBalloon::AddMessage(int category, const BroadcastBalloonMessage&
 // OFFSET: 0x007C3090
 // FUNCTION: fn_51035
 void UIBroadcastBalloon::UpdateLayout(BroadcastBalloonMessage& message) {
+  constexpr int horizontalPadding = 12;
+  constexpr int lineSpacing = 4;
+  constexpr int messageSpacing = 10;
+  constexpr int categorySpacing = 17;
   int width = 0;
   int height = 0;
   for (const BroadcastBalloonLine& line : message.lines) {
@@ -42,8 +46,8 @@ void UIBroadcastBalloon::UpdateLayout(BroadcastBalloonMessage& message) {
     }
     height += size.cy;
   }
-  message.width = width + 12;
-  message.height = height + (static_cast<int>(message.lines.size()) + 1) * 4;
+  message.width = width + horizontalPadding;
+  message.height = height + (static_cast<int>(message.lines.size()) + 1) * lineSpacing;
 
   const std::size_t count = this->m_messages.size();
   if (count != 0) {
@@ -55,11 +59,11 @@ void UIBroadcastBalloon::UpdateLayout(BroadcastBalloonMessage& message) {
       }
       total += sum;
       if (entry.second.size() > 1) {
-        total += static_cast<int>(entry.second.size()) * 10 - 10;
+        total += static_cast<int>(entry.second.size()) * messageSpacing - messageSpacing;
       }
     }
     if (count > 1) {
-      total = static_cast<int>(count) * 17 - 17 + total;
+      total = static_cast<int>(count) * categorySpacing - categorySpacing + total;
     }
     this->Resize(this->geometry.width, total);
   }
