@@ -978,7 +978,7 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
 
   for (std::size_t i = 0; i < this->nodes.size(); ++i) {
     const std::vector<char> buffer = this->WriteLink(this->nodes[i]);
-    append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_NODE, buffer.data(), static_cast<std::uint32_t>(buffer.size())));
+    append(MakeNavigationReplayRecord(NAVIGATION_REPLAY_NODE, buffer.data(), buffer.size()));
   }
 
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SAVED_CELL_X, &this->savedCellX, 4));
@@ -994,7 +994,7 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_HIDE_WINDOW, &this->hideWindow, 1));
   append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_VIEW_MODE, &this->viewMode, 4));
   if (!this->searchText.empty()) {
-    append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SEARCH_TEXT, this->searchText.c_str(), static_cast<std::uint32_t>(this->searchText.size())));
+    append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SEARCH_TEXT, this->searchText.c_str(), this->searchText.size()));
   }
 
   std::vector<char> target;
@@ -1008,12 +1008,12 @@ std::vector<unsigned char> CNavigationManager::WriteReplayState() {
 
   target = this->WriteTarget(this->currentTarget);
   if (target.size() != 0) {
-    append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_CURRENT_TARGET, target.data(), static_cast<std::uint32_t>(target.size())));
+    append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_CURRENT_TARGET, target.data(), target.size()));
   }
 
   target = this->WriteTarget(this->savedTarget);
   if (target.size() != 0) {
-    append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SAVED_TARGET, target.data(), static_cast<std::uint32_t>(target.size())));
+    append(BuildReplayTaggedRecord(NAVIGATION_REPLAY_SAVED_TARGET, target.data(), target.size()));
   }
 
   const int count = static_cast<int>(this->movementRoute.points.size());
