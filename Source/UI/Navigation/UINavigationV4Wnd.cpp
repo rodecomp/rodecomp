@@ -440,7 +440,7 @@ void UIPrivateAirplaneWnd::Paint() {
   int offset = 0;
   for (; it != lines.end(); ++it, offset += 12) {
     this->DrawTextAt(
-      26, static_cast<int>(static_cast<unsigned>(32 - lines.size() * 12) * 0.5 + 78.0 + offset), it->c_str(), 0, 0, 12, 0x3512b5, 0, 0
+      26, static_cast<int>((32 - lines.size() * 12) * 0.5 + 78.0 + offset), it->c_str(), 0, 0, 12, 0x3512b5, 0, 0
     );
   }
 }
