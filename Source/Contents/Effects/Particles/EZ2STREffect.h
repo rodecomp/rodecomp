@@ -15,7 +15,7 @@ class CEZ2STREffect : public CEffect {
 public:
   CEZ2STREffect();
   ~CEZ2STREffect() override;
-  void SetRenderFunc(ParticleSubmit argument) override;
+  void SetRenderFunc(ParticleSubmit submit) override;
   void Open() override;
   void OnProcess() override;
   void Render() override;
@@ -23,14 +23,14 @@ public:
   bool IsAlive() override;
   void InitEvents() override;
   void AdvanceFrame(float speed) override;
-  void SetLifeTime(int argument) override;
-  void SetRepeat(int argument) override;
-  void SetDelay(int argument) override;
-  void SetAngle(float argument) override;
-  void SetResource(int argument) override;
-  void SetFlags(int argument) override;
-  void SetScale(float argument) override;
-  void SetAlpha(float argument) override;
+  void SetLifeTime(int lifeTime) override;
+  void SetRepeat(int repeat) override;
+  void SetDelay(int delay) override;
+  void SetAngle(float angle) override;
+  void SetResource(int name) override;
+  void SetFlags(int flags) override;
+  void SetScale(float scale) override;
+  void SetAlpha(float alpha) override;
   void SetWindowOffset(vector3d offset, int attachToWindow, int windowId) override;
   vector3d GetWindowOffset() override;
   int GetFrame() override;

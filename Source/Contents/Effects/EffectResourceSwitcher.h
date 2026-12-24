@@ -80,7 +80,7 @@ public:
 
   void OnProcess() override;
   bool IsAlive() override;
-  void SetDelay(int argument) override;
+  void SetDelay(int delay) override;
 
   void Start();
   void SetNames(const std::string& source, const std::string& target);

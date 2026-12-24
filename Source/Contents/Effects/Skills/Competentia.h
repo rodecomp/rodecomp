@@ -18,7 +18,7 @@ public:
   void Render() override;
   void Close() override;
   bool IsAlive() override;
-  void SetLifeTime(int argument) override;
+  void SetLifeTime(int lifeTime) override;
 
   /* 00CC */ std::vector<CEZ2STRParticle*> particles;
 

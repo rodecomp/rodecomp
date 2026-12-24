@@ -28,7 +28,7 @@ struct EffectEvent {
 class CEffect {
 public:
   explicit CEffect(int id);
-  virtual void SetRenderFunc(ParticleSubmit argument);
+  virtual void SetRenderFunc(ParticleSubmit submit);
   virtual void Open();
   virtual void CheckRange();
   virtual void OnProcess() {}
@@ -36,26 +36,26 @@ public:
   virtual void Close();
   virtual bool IsAlive();
   virtual void ResetParticles();
-  virtual void SetColor(short argument1, short argument2, short argument3);
-  virtual void SetSourceBlend(int argument);
-  virtual void SetDestinationBlend(int argument);
+  virtual void SetColor(short red, short green, short blue);
+  virtual void SetSourceBlend(int blend);
+  virtual void SetDestinationBlend(int blend);
   virtual void SetParticleTexture(std::string name);
   virtual void InitEvents();
   virtual void AdvanceFrame(float speed);
-  virtual void SetLifeTime(int argument);
-  virtual void SetRepeat(int argument);
+  virtual void SetLifeTime(int lifeTime);
+  virtual void SetRepeat(int repeat);
   virtual void SetDelay(int) {}
-  virtual void SetAngle(float argument);
-  virtual void SetPitch(float argument);
-  virtual void SetYaw(float argument);
-  virtual void SetResource(int argument);
-  virtual void SetFlags(int argument);
-  virtual void SetScale(float argument);
-  virtual void SetAlpha(float argument);
+  virtual void SetAngle(float angle);
+  virtual void SetPitch(float pitch);
+  virtual void SetYaw(float yaw);
+  virtual void SetResource(int name);
+  virtual void SetFlags(int flags);
+  virtual void SetScale(float scale);
+  virtual void SetAlpha(float alpha);
   virtual void SetWindowOffset(vector3d offset, int attachToWindow, int windowId);
   virtual vector3d GetWindowOffset();
-  virtual void SetFlipX(bool argument);
-  virtual void SetFlipY(bool argument);
+  virtual void SetFlipX(bool flipX);
+  virtual void SetFlipY(bool flipY);
   virtual int GetFrame();
   virtual void SetId(int id);
   virtual ~CEffect();

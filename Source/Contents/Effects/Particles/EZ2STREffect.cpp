@@ -5549,15 +5549,15 @@ void CEZ2STREffect::Render() {
 
 // OFFSET: 0x00B66460
 // FUNCTION: fn_19046
-void CEZ2STREffect::SetRenderFunc(ParticleSubmit argument) {
-  this->particle->submit = argument;
+void CEZ2STREffect::SetRenderFunc(ParticleSubmit submit) {
+  this->particle->submit = submit;
 }
 
 // OFFSET: 0x00B66480
 // FUNCTION: fn_19047
-void CEZ2STREffect::SetAlpha(float argument) {
+void CEZ2STREffect::SetAlpha(float alpha) {
   if (this->particle) {
-    this->particle->m_alpha = argument;
+    this->particle->m_alpha = alpha;
   }
 }
 
@@ -5612,39 +5612,39 @@ void CEZ2STREffect::SetWindowOffset(vector3d offset, int attachToWindow, int win
 
 // OFFSET: 0x00B665B0
 // FUNCTION: fn_19050
-void CEZ2STREffect::SetFlags(int argument) {
-  this->particle->flags = argument;
+void CEZ2STREffect::SetFlags(int flags) {
+  this->particle->flags = flags;
 }
 
 // OFFSET: 0x00B665D0
 // FUNCTION: fn_19051
-void CEZ2STREffect::SetRepeat(int argument) {
+void CEZ2STREffect::SetRepeat(int repeat) {
   if (this->particle) {
-    this->particle->m_repeat = argument - 1;
+    this->particle->m_repeat = repeat - 1;
   }
 }
 
 // OFFSET: 0x00B665F0
 // FUNCTION: fn_19052
-void CEZ2STREffect::SetLifeTime(int argument) {
+void CEZ2STREffect::SetLifeTime(int lifeTime) {
   if (this->particle) {
-    this->particle->m_lifeTime = argument;
+    this->particle->m_lifeTime = lifeTime;
   }
 }
 
 // OFFSET: 0x00B66610
 // FUNCTION: fn_19053
-void CEZ2STREffect::SetAngle(float argument) {
+void CEZ2STREffect::SetAngle(float angle) {
   if (this->particle) {
-    this->particle->m_angle = argument;
+    this->particle->m_angle = angle;
   }
 }
 
 // OFFSET: 0x00B66630
 // FUNCTION: fn_19054
-void CEZ2STREffect::SetScale(float argument) {
+void CEZ2STREffect::SetScale(float scale) {
   if (this->particle) {
-    this->particle->m_scale = argument;
+    this->particle->m_scale = scale;
   }
 }
 
@@ -5658,16 +5658,16 @@ void CEZ2STREffect::AdvanceFrame(float speed) {
 
 // OFFSET: 0x00B66680
 // FUNCTION: fn_19056
-void CEZ2STREffect::SetDelay(int argument) {
+void CEZ2STREffect::SetDelay(int delay) {
   if (this->particle) {
-    this->particle->m_delay = argument;
+    this->particle->m_delay = delay;
   }
 }
 
 // OFFSET: 0x00B666A0
 // FUNCTION: fn_19057
-void CEZ2STREffect::SetResource(int argument) {
-  this->name = reinterpret_cast<const char*>(argument);
+void CEZ2STREffect::SetResource(int name) {
+  this->name = reinterpret_cast<const char*>(name);
   FreeParticle(this->particle);
   this->Open();
 }

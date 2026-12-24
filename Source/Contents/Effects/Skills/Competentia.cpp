@@ -127,11 +127,11 @@ __forceinline void CCompetentia::RenderParticle(CEZ2STRParticle* particle) {
 
 // OFFSET: 0x00708E30
 // FUNCTION: fn_07084
-void CCompetentia::SetLifeTime(int argument) {
+void CCompetentia::SetLifeTime(int lifeTime) {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CEZ2STRParticle* particle = *it;
     if (particle) {
-      particle->m_lifeTime = argument;
+      particle->m_lifeTime = lifeTime;
     }
   }
 }

@@ -254,9 +254,9 @@ void CEffect::AdvanceFrame(float) {
 
 // OFFSET: 0x005A2520
 // FUNCTION: fn_03113
-void EffectResourceSwitcher::SetDelay(int argument) {
+void EffectResourceSwitcher::SetDelay(int delay) {
   if (this->effect) {
-    this->effect->SetDelay(argument);
+    this->effect->SetDelay(delay);
   }
 }
 
@@ -452,25 +452,25 @@ void CEZ2STREffectEx::Render() {
 
 // OFFSET: 0x006FFEF0
 // FUNCTION: fn_06972
-void CEZ2STREffectEx::SetAlpha(float argument) {
+void CEZ2STREffectEx::SetAlpha(float alpha) {
   if (this->emitter) {
-    this->emitter->m_alpha = argument;
+    this->emitter->m_alpha = alpha;
   }
 }
 
 // OFFSET: 0x006FFF10
 // FUNCTION: fn_06973
-void CEZ2STREffectEx::SetFlipX(bool argument) {
+void CEZ2STREffectEx::SetFlipX(bool flipX) {
   if (this->emitter) {
-    this->emitter->m_flipX = argument;
+    this->emitter->m_flipX = flipX;
   }
 }
 
 // OFFSET: 0x006FFF30
 // FUNCTION: fn_06974
-void CEZ2STREffectEx::SetFlipY(bool argument) {
+void CEZ2STREffectEx::SetFlipY(bool flipY) {
   if (this->emitter) {
-    this->emitter->m_flipY = argument;
+    this->emitter->m_flipY = flipY;
   }
 }
 
@@ -491,52 +491,52 @@ void CEZ2STREffectEx::EnableGroundRender() {
 
 // OFFSET: 0x006FFF90
 // FUNCTION: fn_06977
-void CEZ2STREffectEx::SetLifeTime(int argument) {
+void CEZ2STREffectEx::SetLifeTime(int lifeTime) {
   if (this->emitter) {
-    this->emitter->m_lifeTime = argument;
+    this->emitter->m_lifeTime = lifeTime;
   }
 }
 
 // OFFSET: 0x006FFFB0
 // FUNCTION: fn_06978
-void CEZ2STREffectEx::SetAngle(float argument) {
+void CEZ2STREffectEx::SetAngle(float angle) {
   if (this->emitter) {
-    this->emitter->m_angle = argument;
+    this->emitter->m_angle = angle;
   }
 }
 
 // OFFSET: 0x006FFFD0
 // FUNCTION: fn_06979
-void CEZ2STREffectEx::SetPitch(float argument) {
+void CEZ2STREffectEx::SetPitch(float pitch) {
   if (this->emitter) {
-    this->emitter->m_pitch = argument;
+    this->emitter->m_pitch = pitch;
   }
 }
 
 // OFFSET: 0x006FFFF0
 // FUNCTION: fn_06980
-void CEZ2STREffectEx::SetYaw(float argument) {
+void CEZ2STREffectEx::SetYaw(float yaw) {
   if (this->emitter) {
-    this->emitter->m_yaw = argument;
+    this->emitter->m_yaw = yaw;
   }
 }
 
 // OFFSET: 0x00700010
 // FUNCTION: fn_06981
-void CEZ2STREffectEx::SetScale(float argument) {
+void CEZ2STREffectEx::SetScale(float scale) {
   if (this->emitter) {
-    this->emitter->m_scale = argument;
+    this->emitter->m_scale = scale;
   }
 }
 
 // OFFSET: 0x00700030
 // FUNCTION: fn_06982
-void CEZ2STREffectEx::SetDelay(int argument) {
+void CEZ2STREffectEx::SetDelay(int delay) {
   if (this->emitter) {
-    this->emitter->m_delay = argument;
+    this->emitter->m_delay = delay;
   }
 
-  this->frameStep = argument / 16;
+  this->frameStep = delay / 16;
   this->SetEventFrame(EFFECT_EVENT_SOUND, this->frameStep + 1);
 }
 

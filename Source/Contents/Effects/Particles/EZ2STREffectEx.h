@@ -16,15 +16,15 @@ public:
   void Render() override;
   void Close() override;
   bool IsAlive() override;
-  void SetLifeTime(int argument) override;
-  void SetDelay(int argument) override;
-  void SetAngle(float argument) override;
-  void SetPitch(float argument) override;
-  void SetYaw(float argument) override;
-  void SetScale(float argument) override;
-  void SetAlpha(float argument) override;
-  void SetFlipX(bool argument) override;
-  void SetFlipY(bool argument) override;
+  void SetLifeTime(int lifeTime) override;
+  void SetDelay(int delay) override;
+  void SetAngle(float angle) override;
+  void SetPitch(float pitch) override;
+  void SetYaw(float yaw) override;
+  void SetScale(float scale) override;
+  void SetAlpha(float alpha) override;
+  void SetFlipX(bool flipX) override;
+  void SetFlipY(bool flipY) override;
   void EnableTimeLimit() override;
   void EnableGroundRender() override;
 
