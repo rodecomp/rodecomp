@@ -7615,7 +7615,7 @@ void UIWhisperWnd::StoreInfo() {
 // OFFSET: 0x008D88F0
 // FUNCTION: fn_12130
 ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
-  if (static_cast<unsigned>(x - 64) > 556 || y < 50 || y > this->m_listHeight + 440) {
+  if (x < 64 || x > 620 || y < 50 || y > this->m_listHeight + 440) {
     return ITEM_INFO(0);
   }
 
