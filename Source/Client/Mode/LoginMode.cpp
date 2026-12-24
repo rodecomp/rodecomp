@@ -39,6 +39,7 @@
 #include "Contents/Sound/SoundMgr.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
+#include "Network/Packets/ZoneEnterPacket.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Render/RenderSystemBase.h"
 #include "Render/Renderer.h"
@@ -235,7 +236,7 @@ struct IntValuePacket {
   /* 0002 */ int value;
 };
 
-struct PacketIdOnly {
+struct PACKET_CH_CHARLIST_REQ {
   /* 0000 */ std::int16_t id;
 };
 
@@ -871,7 +872,7 @@ void CLoginMode::ReceiveCharacterList(const CharacterListPacket* packet) {
 // FUNCTION: fn_48648
 void CLoginMode::ReceiveCharlistNotify(const unsigned char* data) {
   for (int i = 1; i <= reinterpret_cast<const IntValuePacket*>(data)->value; ++i) {
-    PacketIdOnly request;
+    PACKET_CH_CHARLIST_REQ request;
     request.id = ID_CH_CHARLIST_REQ;
     GetRagConnection().Send(sizeof(request), &request);
   }
@@ -3513,16 +3514,6 @@ struct DeleteCharacterEmailPacket {
   /* 0006 */ char code[50];
 };
 
-struct ZoneEnterPacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t aid;
-  /* 0006 */ std::uint32_t gid;
-  /* 000A */ int authCode;
-  /* 000E */ unsigned char padding_000E[4];
-  /* 0012 */ std::uint32_t clientTime;
-  /* 0016 */ unsigned char sex;
-};
-
 struct SelectMapPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ unsigned char slot;
@@ -3535,7 +3526,6 @@ static_assert(sizeof(AccountLoginPacket) == 0x37);
 static_assert(sizeof(CharServerEnterPacket) == 0x11);
 static_assert(sizeof(MakeCharacterPacket) == 0x24);
 static_assert(sizeof(DeleteCharacterEmailPacket) == 0x38);
-static_assert(sizeof(ZoneEnterPacket) == 0x17);
 namespace {
   struct RandomKeySource {
     /* 0000 */ std::mt19937 m_engine;
@@ -4020,7 +4010,7 @@ void CLoginMode::OnChangeState(int value) {
         RegCloseKey(key);
       }
 
-      ZoneEnterPacket packet;
+      PACKET_CZ_ENTER2 packet;
       packet.packetType = ID_CZ_ENTER2;
       packet.clientTime = timeGetTime();
       packet.aid = g_session.m_aid;

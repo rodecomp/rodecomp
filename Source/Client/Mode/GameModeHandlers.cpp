@@ -1466,15 +1466,6 @@ void CGameMode::ReceiveBillingInfo(const unsigned char* packet) {
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFFFF, 0, 0, 0);
 }
 
-struct ActorMessage32 {
-  /* 0000 */ std::string text;
-  /* 0018 */ std::string extra;
-  /* 0030 */ int flags;
-  /* 0034 */ int userCount;
-  /* 0038 */ int maxUsers;
-  /* 003C */ int chatId;
-};
-
 // OFFSET: 0x00D3E8B0
 // FUNCTION: fn_21810
 void CGameMode::ReceiveServerRateNotice(const unsigned char* packet) {
@@ -1539,14 +1530,14 @@ void CGameMode::ReceiveActorMessage32(const unsigned char* packet) {
     return;
   }
 
-  ActorMessage32 message;
-  message.text.assign(value->title, value->packetLength - 17);
-  message.flags = value->type;
-  message.userCount = value->users;
-  message.maxUsers = value->limit;
-  message.chatId = value->id;
-  if (60 < message.text.size()) {
-    message.text.resize(60);
+  ChatRoomTitleInfo message;
+  message.title.assign(value->title, value->packetLength - 17);
+  message.type = value->type;
+  message.memberCount = value->users;
+  message.memberLimit = value->limit;
+  message.id = value->id;
+  if (60 < message.title.size()) {
+    message.title.resize(60);
   }
 
   actor->SendMsg(nullptr, AM_MAKE_CHAT_TITLE, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
