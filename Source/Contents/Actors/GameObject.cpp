@@ -9,6 +9,7 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Contents/Actors/GameObject.h"
+#include "Contents/Actors/ActorEntry.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "Contents/Jobs/JobId.h"
@@ -1236,75 +1237,6 @@ int CGameActor::TransformSlot(int efst) const {
 }
 
 namespace {
-struct PcStandEntry {
-  /* 0000 */ std::uint32_t aid;
-  /* 0004 */ int job;
-  /* 0008 */ int sex;
-  /* 000C */ int cellX;
-  /* 0010 */ int cellY;
-  /* 0014 */ int direction;
-  /* 0018 */ int speed;
-  /* 001C */ int xSize;
-  /* 0020 */ int ySize;
-  /* 0024 */ int head;
-  /* 0028 */ int weapon;
-  /* 002C */ int secondaryWeapon;
-  /* 0030 */ int accessory;
-  /* 0034 */ int state;
-  /* 0038 */ int bodyState;
-  /* 003C */ int healthState;
-  /* 0040 */ std::uint32_t stateFlags;
-  /* 0044 */ int pkMode;
-  /* 0048 */ int shield;
-  /* 004C */ int accessory2;
-  /* 0050 */ int accessory3;
-  /* 0054 */ int headPalette;
-  /* 0058 */ int bodyPalette;
-  /* 005C */ int headDir;
-  /* 0060 */ int guildId;
-  /* 0064 */ int guildVersion;
-  /* 0068 */ int honor;
-  /* 006C */ int virtue;
-  /* 0070 */ int robe;
-  /* 0074 */ int gid;
-  /* 0078 */ int bodyCostume;
-};
-
-struct PcMoveEntry {
-  /* 0000 */ std::uint32_t aid;
-  /* 0004 */ int job;
-  /* 0008 */ int sex;
-  /* 000C */ std::uint32_t moveStartTick;
-  /* 0010 */ int startX;
-  /* 0014 */ int startY;
-  /* 0018 */ int startSubX;
-  /* 001C */ int startSubY;
-  /* 0020 */ int destX;
-  /* 0024 */ int destY;
-  /* 0028 */ int speed;
-  /* 002C */ int head;
-  /* 0030 */ int weapon;
-  /* 0034 */ int secondaryWeapon;
-  /* 0038 */ int accessory;
-  /* 003C */ int bodyState;
-  /* 0040 */ int healthState;
-  /* 0044 */ std::uint32_t stateFlags;
-  /* 0048 */ int pkMode;
-  /* 004C */ int shield;
-  /* 0050 */ int accessory2;
-  /* 0054 */ int accessory3;
-  /* 0058 */ int headPalette;
-  /* 005C */ int bodyPalette;
-  /* 0060 */ int headDir;
-  /* 0064 */ int guildId;
-  /* 0068 */ int guildVersion;
-  /* 006C */ int honor;
-  /* 0070 */ int virtue;
-  /* 0074 */ int robe;
-  /* 0078 */ int gid;
-  /* 007C */ int bodyCostume;
-};
-
 struct ProgressPacket {
   /* 0000 */ std::int16_t packetType;
 };
@@ -2169,7 +2101,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_STANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
+    ActorStandEntry* entry = reinterpret_cast<ActorStandEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2194,7 +2126,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_INITSTANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
+    ActorStandEntry* entry = reinterpret_cast<ActorStandEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2253,7 +2185,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_INITMOVEENTRY:
   case AM_INITMOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
+    ActorMoveEntry* entry = reinterpret_cast<ActorMoveEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2291,7 +2223,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_MOVEENTRY:
   case AM_MOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
+    ActorMoveEntry* entry = reinterpret_cast<ActorMoveEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:

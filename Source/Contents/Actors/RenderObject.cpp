@@ -6,6 +6,7 @@
 #include "Render/Projection/RenderProjection.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
+#include "Contents/Actors/ActorEntry.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/CombatTypes.h"
@@ -2690,35 +2691,13 @@ void CCharacterNpc::Render(int) {
   }
 }
 
-struct CharacterNpcViewInfo {
-  /* 0000 */ int aid;
-  /* 0004 */ int job;
-  /* 0008 */ int padding_0008[10];
-  /* 0030 */ int standAccessory;
-  /* 0034 */ int padding_0034;
-  /* 0038 */ int moveAccessory;
-  /* 003C */ int padding_003C[4];
-  /* 004C */ int standAccessory2;
-  /* 0050 */ int standAccessory3OrMoveAccessory2;
-  /* 0054 */ int standBodyPaletteOrMoveAccessory3;
-  /* 0058 */ int standHeadPaletteOrMoveBodyPalette;
-  /* 005C */ int moveHeadPalette;
-  /* 0060 */ int guildId;
-  /* 0064 */ int guildEmblemVersion;
-  /* 0068 */ int padding_0068[2];
-  /* 0070 */ int robe;
-  /* 0074 */ int robeAlt;
-  /* 0078 */ int standBodyStyle;
-  /* 007C */ int moveBodyStyle;
-};
-
 // INLINED
 static CCharacterRender* NpcCharacterRender(CCharacterNpc* self) {
   return self->characterRender;
 }
 
 // INLINED
-static __forceinline void FillCharacterNpcRenderPrimary(CCharacterNpc* self, CharacterNpcViewInfo* info) {
+static __forceinline void FillCharacterNpcRender(CCharacterNpc* self, const ActorStandEntry* entry) {
   {
     CCharacterRender* render = NpcCharacterRender(self);
     render->position = self->placement.position;
@@ -2726,17 +2705,17 @@ static __forceinline void FillCharacterNpcRenderPrimary(CCharacterNpc* self, Cha
   NpcCharacterRender(self)->job = self->job;
   NpcCharacterRender(self)->appearance[0] = self->sex;
   NpcCharacterRender(self)->appearance[1] = self->headType;
-  NpcCharacterRender(self)->appearance[2] = info->standHeadPaletteOrMoveBodyPalette;
-  NpcCharacterRender(self)->appearance[3] = info->standBodyPaletteOrMoveAccessory3;
-  NpcCharacterRender(self)->lowerHeadgear = info->standAccessory;
-  NpcCharacterRender(self)->upperHeadgear = info->standAccessory2;
-  NpcCharacterRender(self)->middleHeadgear = info->standAccessory3OrMoveAccessory2;
-  NpcCharacterRender(self)->SetRobe(info->robe);
-  NpcCharacterRender(self)->bodyCostume = info->standBodyStyle;
+  NpcCharacterRender(self)->appearance[2] = entry->bodyPalette;
+  NpcCharacterRender(self)->appearance[3] = entry->headPalette;
+  NpcCharacterRender(self)->lowerHeadgear = entry->accessory;
+  NpcCharacterRender(self)->upperHeadgear = entry->accessory2;
+  NpcCharacterRender(self)->middleHeadgear = entry->accessory3;
+  NpcCharacterRender(self)->SetRobe(entry->robe);
+  NpcCharacterRender(self)->bodyCostume = entry->bodyCostume;
 }
 
 // INLINED
-static __forceinline void FillCharacterNpcRenderSecondary(CCharacterNpc* self, CharacterNpcViewInfo* info) {
+static __forceinline void FillCharacterNpcRender(CCharacterNpc* self, const ActorMoveEntry* entry) {
   {
     CCharacterRender* render = NpcCharacterRender(self);
     render->position = self->placement.position;
@@ -2744,13 +2723,13 @@ static __forceinline void FillCharacterNpcRenderSecondary(CCharacterNpc* self, C
   NpcCharacterRender(self)->job = self->job;
   NpcCharacterRender(self)->appearance[0] = self->sex;
   NpcCharacterRender(self)->appearance[1] = self->headType;
-  NpcCharacterRender(self)->appearance[2] = info->moveHeadPalette;
-  NpcCharacterRender(self)->appearance[3] = info->standHeadPaletteOrMoveBodyPalette;
-  NpcCharacterRender(self)->lowerHeadgear = info->moveAccessory;
-  NpcCharacterRender(self)->upperHeadgear = info->standAccessory3OrMoveAccessory2;
-  NpcCharacterRender(self)->middleHeadgear = info->standBodyPaletteOrMoveAccessory3;
-  NpcCharacterRender(self)->SetRobe(info->robeAlt);
-  NpcCharacterRender(self)->bodyCostume = info->moveBodyStyle;
+  NpcCharacterRender(self)->appearance[2] = entry->bodyPalette;
+  NpcCharacterRender(self)->appearance[3] = entry->headPalette;
+  NpcCharacterRender(self)->lowerHeadgear = entry->accessory;
+  NpcCharacterRender(self)->upperHeadgear = entry->accessory2;
+  NpcCharacterRender(self)->middleHeadgear = entry->accessory3;
+  NpcCharacterRender(self)->SetRobe(entry->robe);
+  NpcCharacterRender(self)->bodyCostume = entry->bodyCostume;
 }
 
 // OFFSET: 0x005A1530
@@ -2761,14 +2740,14 @@ void CCharacterNpc::SendMsg(
   switch (message) {
   case AM_INITSTANDENTRY: {
     this->CGameActor::SendMsg(sender, message, b, c, d, e, 0, 0);
-    CharacterNpcViewInfo* info = reinterpret_cast<CharacterNpcViewInfo*>(b);
-    this->render.visible = g_session.IsVisibleJob(info->job);
-    this->SetGuildInfo(info->guildId, info->guildEmblemVersion);
+    const ActorStandEntry* entry = reinterpret_cast<const ActorStandEntry*>(b);
+    this->render.visible = g_session.IsVisibleJob(entry->job);
+    this->SetGuildInfo(entry->guildId, entry->guildVersion);
     if (this->characterRender != nullptr) {
       return;
     }
     this->characterRender = new CCharacterRender(0, 0);
-    FillCharacterNpcRenderPrimary(this, info);
+    FillCharacterNpcRender(this, entry);
     return;
   }
   case AM_STANDENTRY:
@@ -2776,7 +2755,7 @@ void CCharacterNpc::SendMsg(
     if (this->characterRender == nullptr) {
       return;
     }
-    FillCharacterNpcRenderPrimary(this, reinterpret_cast<CharacterNpcViewInfo*>(b));
+    FillCharacterNpcRender(this, reinterpret_cast<const ActorStandEntry*>(b));
     return;
   case AM_INITMOVEENTRY:
   case AM_INITMOVEENTRY2:
@@ -2785,7 +2764,7 @@ void CCharacterNpc::SendMsg(
       return;
     }
     this->characterRender = new CCharacterRender(0, 0);
-    FillCharacterNpcRenderSecondary(this, reinterpret_cast<CharacterNpcViewInfo*>(b));
+    FillCharacterNpcRender(this, reinterpret_cast<const ActorMoveEntry*>(b));
     return;
   case AM_MOVEENTRY:
   case AM_MOVEENTRY2:
@@ -2793,7 +2772,7 @@ void CCharacterNpc::SendMsg(
     if (this->characterRender == nullptr) {
       return;
     }
-    FillCharacterNpcRenderSecondary(this, reinterpret_cast<CharacterNpcViewInfo*>(b));
+    FillCharacterNpcRender(this, reinterpret_cast<const ActorMoveEntry*>(b));
     return;
   default:
     CNpc::SendMsg(sender, message, b, c, d, e, 0, 0);
