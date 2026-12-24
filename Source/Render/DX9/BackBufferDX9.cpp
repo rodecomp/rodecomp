@@ -7,8 +7,9 @@ bool DeviceOwnerDX9::CaptureBackBuffer() {
     return false;
   }
 
+  const D3DSURFACE_DESC& description = this->backBufferDescription;
   if (!this->capturedBackBuffer && FAILED(this->device->CreateOffscreenPlainSurface(
-                                     this->backBufferDescription.Width, this->backBufferDescription.Height, this->backBufferDescription.Format,
+                                     description.Width, description.Height, description.Format,
                                      D3DPOOL_SYSTEMMEM, &this->capturedBackBuffer, nullptr
                                    ))) {
     return false;
