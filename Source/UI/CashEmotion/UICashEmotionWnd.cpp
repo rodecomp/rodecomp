@@ -1462,7 +1462,7 @@ void UICashEmotionListWnd::UpdateSaleExpiry(int packId, Timestamp* expiry) {
 // OFFSET: 0x007C8E70
 // FUNCTION: fn_09425
 UICashEmotionMiniWnd::UICashEmotionMiniWnd()
-    : UIWindow(0), m_selected(nullptr), m_previous(nullptr), m_next(nullptr), m_page(0), m_selectedIndex(0) {
+    : UIWindow(0), m_selected(nullptr), m_previous(nullptr), m_next(nullptr), m_firstIndex(0), m_selectedIndex(0) {
   this->m_pieces.fill(nullptr);
   this->m_action = new (std::nothrow) CCashEmotionAction_SelectedUnPurchasedPack;
 }
@@ -1511,7 +1511,7 @@ void UICashEmotionMiniWnd::Activate(CashEmotionData* data) {
 // FUNCTION: fn_09428
 void UICashEmotionMiniWnd::Select(CashEmotionCommand* command) {
   this->m_selected = command;
-  this->m_page = 0;
+  this->m_firstIndex = 0;
   this->m_selectedIndex = 0;
   this->Refresh(0);
 
@@ -1608,7 +1608,7 @@ void UICashEmotionMiniWnd::Paint() {
     return;
   }
 
-  int slot = this->m_selectedIndex - this->m_page;
+  int slot = this->m_selectedIndex - this->m_firstIndex;
   if (slot <= -1) {
     return;
   }
@@ -1648,12 +1648,12 @@ void UICashEmotionMiniWnd::SetIndex(int index) {
     this->EnableNext(enable);
   }
 
-  if (this->m_selectedIndex >= this->m_page + 3) {
-    this->m_page = this->m_selectedIndex - 2;
-    this->Refresh(this->m_page);
-  } else if (this->m_selectedIndex < this->m_page) {
-    this->m_page = this->m_selectedIndex;
-    this->Refresh(this->m_page);
+  if (this->m_selectedIndex >= this->m_firstIndex + 3) {
+    this->m_firstIndex = this->m_selectedIndex - 2;
+    this->Refresh(this->m_firstIndex);
+  } else if (this->m_selectedIndex < this->m_firstIndex) {
+    this->m_firstIndex = this->m_selectedIndex;
+    this->Refresh(this->m_firstIndex);
   }
 
   this->Invalidate();

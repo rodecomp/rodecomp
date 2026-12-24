@@ -38,7 +38,7 @@ protected:
   /* 008C */ UIBitmapButton* m_previous;
   /* 0090 */ UIBitmapButton* m_next;
   /* 0094 */ ICashEmotionAction* m_action;
-  /* 0098 */ int m_page;
+  /* 0098 */ int m_firstIndex;
   /* 009C */ int m_selectedIndex;
 };
 
