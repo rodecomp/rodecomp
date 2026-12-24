@@ -173,10 +173,10 @@ void C3dActorV1::Animate(double frame) {
 // OFFSET: 0x00AB90A0
 // FUNCTION: fn_17505
 void C3dActorV2::Animate(double frame) {
-  const float selected = static_cast<float>(static_cast<double>(this->framesPerSecond) * frame / 1000.0);
+  const float selected = static_cast<float>(this->framesPerSecond * frame / 1000.0);
 
   for (auto it = this->roots.begin(); it != this->roots.end(); ++it) {
-    (*it)->Animate(static_cast<double>(selected));
+    (*it)->Animate(selected);
   }
 
   this->dirty = 1;
