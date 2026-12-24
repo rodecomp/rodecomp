@@ -139,6 +139,8 @@ void UIRoMapWnd::DrawRecordAreas() {
 // OFFSET: 0x009181F0
 // FUNCTION: fn_12592
 void UINewChatWnd::DrawTransBox() {
+  constexpr std::uint32_t blackAlpha40 = 0x66000000u;
+  constexpr std::uint32_t blackAlpha60 = 0x99000000u;
   int x = 3;
   int y = 0;
   this->ToScreen(x, y);
@@ -148,7 +150,7 @@ void UINewChatWnd::DrawTransBox() {
 
   for (int i = 0; i < static_cast<int>(this->m_tabControl->labels.size()); ++i) {
     const int inactive = i != this->m_currentTab;
-    DrawAlphaRectangle(x + 1 + this->m_tabWidth * i, y + 1 + inactive, this->m_tabWidth - 1, this->m_inputOffsetY - inactive, i == this->m_currentTab ? 0x66000000 : 0x99000000);
+    DrawAlphaRectangle(x + 1 + this->m_tabWidth * i, y + 1 + inactive, this->m_tabWidth - 1, this->m_inputOffsetY - inactive, i == this->m_currentTab ? blackAlpha40 : blackAlpha60);
   }
   DrawAlphaRectangle(this->m_transBox.x + 1, this->m_transBox.y + 1, this->m_transBox.width - 2, this->m_transBox.height - 1, this->m_transBox.color);
 }
@@ -156,10 +158,11 @@ void UINewChatWnd::DrawTransBox() {
 // OFFSET: 0x00918300
 // FUNCTION: fn_12593
 void UISubChatHisWnd::DrawTransBox() {
+  constexpr std::uint32_t blackAlpha40 = 0x66000000u;
   int x = 0;
   int y = 0;
   this->ToScreen(x, y);
-  DrawAlphaRectangle(x + 1, y + 1, this->m_inputWidth - 2, this->m_inputHeight, 0x66000000);
+  DrawAlphaRectangle(x + 1, y + 1, this->m_inputWidth - 2, this->m_inputHeight, blackAlpha40);
   DrawAlphaRectangle(this->m_transBox.x + 1, this->m_transBox.y + 1, this->m_transBox.width - 2, this->m_transBox.height - 2, this->m_transBox.color);
 }
 

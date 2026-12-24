@@ -30,11 +30,12 @@ void UISkillDescribeWnd::DrawTransBox() {
 // OFFSET: 0x008D0DB0
 // FUNCTION: fn_12091
 void UIWhisperWnd::DrawTransBox() {
+  constexpr int borderInset = 1;
   int x = 0;
   int y = 0;
   this->ToScreen(x, y);
-  DrawAlphaRectangle(x + 1, y + 1, this->geometry.width - 2, this->geometry.height, 0x66000000);
-  DrawAlphaRectangle(x + 1, y + 1, this->geometry.width - 2, 17, 0x449EB6E4);
+  DrawAlphaRectangle(x + borderInset, y + borderInset, this->geometry.width - 2 * borderInset, this->geometry.height, 0x66000000);
+  DrawAlphaRectangle(x + borderInset, y + borderInset, this->geometry.width - 2 * borderInset, 17, 0x449EB6E4);
 }
 
 // INLINED
