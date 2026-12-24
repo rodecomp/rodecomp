@@ -1510,7 +1510,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           } else {
             actor = scene->GetGameActorByAID(it->accountId);
             if (actor) {
-              UIPcGage* gauge = static_cast<UIPcGage*>(static_cast<CPc*>(actor)->gaugeWindow);
+              UIPcGage* gauge = static_cast<CPc*>(actor)->gaugeWindow;
               if (gauge) {
                 current = gauge->current;
                 maximum = gauge->maximum;
