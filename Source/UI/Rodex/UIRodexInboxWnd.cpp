@@ -651,32 +651,28 @@ void UIRodexInboxWnd::SearchBySender(const std::string keyword) {
 
   std::vector<RodexMailEntry>& results = this->searchResults;
   std::for_each(
-      g_rodexMailStore->m_normalMails.begin(),
-      g_rodexMailStore->m_normalMails.end(),
-      [&results,
-       keyword](const std::pair<const std::int64_t, RodexMail> &mail) {
-        if (mail.second.sender.find(keyword, 0) != std::string::npos) {
-          results.push_back(RodexMailEntry(0, mail.first));
-        }
-      });
+    g_rodexMailStore->m_normalMails.begin(), g_rodexMailStore->m_normalMails.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
+      if (mail.second.sender.find(keyword, 0) != std::string::npos) {
+        results.push_back(RodexMailEntry(0, mail.first));
+      }
+    }
+  );
   std::for_each(
-      g_rodexMailStore->m_accountMails.begin(),
-      g_rodexMailStore->m_accountMails.end(),
-      [&results,
-       keyword](const std::pair<const std::int64_t, RodexMail> &mail) {
-        if (mail.second.sender.find(keyword, 0) != std::string::npos) {
-          results.push_back(RodexMailEntry(1, mail.first));
-        }
-      });
+    g_rodexMailStore->m_accountMails.begin(), g_rodexMailStore->m_accountMails.end(),
+    [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
+      if (mail.second.sender.find(keyword, 0) != std::string::npos) {
+        results.push_back(RodexMailEntry(1, mail.first));
+      }
+    }
+  );
   std::for_each(
-      g_rodexMailStore->m_returnedMails.begin(),
-      g_rodexMailStore->m_returnedMails.end(),
-      [&results,
-       keyword](const std::pair<const std::int64_t, RodexMail> &mail) {
-        if (mail.second.sender.find(keyword, 0) != std::string::npos) {
-          results.push_back(RodexMailEntry(2, mail.first));
-        }
-      });
+    g_rodexMailStore->m_returnedMails.begin(), g_rodexMailStore->m_returnedMails.end(),
+    [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
+      if (mail.second.sender.find(keyword, 0) != std::string::npos) {
+        results.push_back(RodexMailEntry(2, mail.first));
+      }
+    }
+  );
 
   std::sort(this->searchResults.begin(), this->searchResults.end(), RodexMailEntryLess());
 }
@@ -687,30 +683,29 @@ void UIRodexInboxWnd::SearchByTitle(const std::string keyword) {
   this->searchResults.clear();
 
   std::vector<RodexMailEntry>& results = this->searchResults;
-  std::for_each(g_rodexMailStore->m_normalMails.begin(),
-                g_rodexMailStore->m_normalMails.end(),
-                [&results, keyword](
-                    const std::pair<const std::int64_t, RodexMail> &mail) {
-                  if (mail.second.title.find(keyword, 0) != std::string::npos) {
-                    results.push_back(RodexMailEntry(0, mail.first));
-                  }
-                });
-  std::for_each(g_rodexMailStore->m_accountMails.begin(),
-                g_rodexMailStore->m_accountMails.end(),
-                [&results, keyword](
-                    const std::pair<const std::int64_t, RodexMail> &mail) {
-                  if (mail.second.title.find(keyword, 0) != std::string::npos) {
-                    results.push_back(RodexMailEntry(1, mail.first));
-                  }
-                });
-  std::for_each(g_rodexMailStore->m_returnedMails.begin(),
-                g_rodexMailStore->m_returnedMails.end(),
-                [&results, keyword](
-                    const std::pair<const std::int64_t, RodexMail> &mail) {
-                  if (mail.second.title.find(keyword, 0) != std::string::npos) {
-                    results.push_back(RodexMailEntry(2, mail.first));
-                  }
-                });
+  std::for_each(
+    g_rodexMailStore->m_normalMails.begin(), g_rodexMailStore->m_normalMails.end(), [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
+      if (mail.second.title.find(keyword, 0) != std::string::npos) {
+        results.push_back(RodexMailEntry(0, mail.first));
+      }
+    }
+  );
+  std::for_each(
+    g_rodexMailStore->m_accountMails.begin(), g_rodexMailStore->m_accountMails.end(),
+    [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
+      if (mail.second.title.find(keyword, 0) != std::string::npos) {
+        results.push_back(RodexMailEntry(1, mail.first));
+      }
+    }
+  );
+  std::for_each(
+    g_rodexMailStore->m_returnedMails.begin(), g_rodexMailStore->m_returnedMails.end(),
+    [&results, keyword](const std::pair<const std::int64_t, RodexMail>& mail) {
+      if (mail.second.title.find(keyword, 0) != std::string::npos) {
+        results.push_back(RodexMailEntry(2, mail.first));
+      }
+    }
+  );
 
   std::sort(this->searchResults.begin(), this->searchResults.end(), RodexMailEntryLess());
 }
