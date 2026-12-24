@@ -28837,7 +28837,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->AddMiniMapEffectMarker(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_OPEN_GUILD_STORAGE:
-      ReceiveBuyingStoreResult(reinterpret_cast<const BuyingStoreResultPacket *>(&g_gameModePacketBuffer[0]));
+      ReceiveGuildStorageOpenAck(reinterpret_cast<const PACKET_ZC_ACK_OPEN_GUILD_STORAGE *>(&g_gameModePacketBuffer[0]));
       break;
     case ID_ZC_GUILDSTORAGE_ITEMLIST_NORMAL_V5:
       this->ReceiveItem1738NormalList(&g_gameModePacketBuffer[0]);

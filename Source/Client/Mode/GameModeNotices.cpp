@@ -2108,7 +2108,7 @@ void CGameMode::ReceiveRodexRecipient(int id, unsigned short job, unsigned short
   }
 }
 
-struct BuyingStoreResultPacket {
+struct PACKET_ZC_ACK_OPEN_GUILD_STORAGE {
   /* 0000 */ std::uint16_t id;
   /* 0002 */ std::int16_t result;
   /* 0004 */ std::int16_t permission;
@@ -2116,7 +2116,7 @@ struct BuyingStoreResultPacket {
 
 // OFFSET: 0x00D1D460
 // FUNCTION: fn_21629
-void CGameMode::ReceiveBuyingStoreResult(const BuyingStoreResultPacket* packet) {
+void CGameMode::ReceiveGuildStorageOpenAck(const PACKET_ZC_ACK_OPEN_GUILD_STORAGE* packet) {
   char text[250];
   const std::int16_t result = packet->result;
   if (GUILD_STORAGE_OPEN_ERROR == result) {

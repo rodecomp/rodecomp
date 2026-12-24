@@ -35,7 +35,7 @@ struct ActorNameTitlePacket;
 struct PlayerNameUpdatePacket;
 struct AchievementStatePacket;
 struct AchievementRecordPacket;
-struct BuyingStoreResultPacket;
+struct PACKET_ZC_ACK_OPEN_GUILD_STORAGE;
 struct GameOptionEntry;
 class CWorld;
 struct RenewQuestOngoingInfo;
@@ -127,7 +127,7 @@ public:
   CGameMode();
   int SendMsg(int event, int argument1, int argument2, int argument3, int argument4) override;
   void ReceiveStorageClose(const AchievementStatePacket* packet);
-  void ReceiveBuyingStoreResult(const BuyingStoreResultPacket* packet);
+  void ReceiveGuildStorageOpenAck(const PACKET_ZC_ACK_OPEN_GUILD_STORAGE* packet);
   void ReceiveAchievementList(int count, int score, short achievementLevel, int completed, int total, const AchievementRecordPacket* packets);
   void ReceiveMacroReporterList(int count, const int* aids);
   /* 0058 */ int areaBounds[4];
