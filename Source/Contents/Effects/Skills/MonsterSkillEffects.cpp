@@ -278,7 +278,7 @@ void CSprArrowEffect::OnProcess() {
   ++this->spriteParticle->elapsedFrames;
   const float time = ticks - delay;
   if (this->frame > 8) {
-    const int last = static_cast<int>(this->spriteParticle->action->FrameCount(0)) - 1;
+    const int last = this->spriteParticle->action->FrameCount(0) - 1;
     this->spriteFrame = std::min(this->spriteFrame + 1, last);
   }
 
@@ -2218,11 +2218,11 @@ void CItemDropEffect::DebugDumpRenderInfo(CRenderObject* object) {
   CActRes* actionResource = object->GetActRes();
   CSprRes* spriteResource = object->GetSprite();
 
-  for (int action = 0; action < static_cast<int>(actionResource->AnimationCount()); ++action) {
-    int frameCount = static_cast<int>(actionResource->FrameCount(action));
+  for (int action = 0; action < actionResource->AnimationCount(); ++action) {
+    int frameCount = actionResource->FrameCount(action);
     for (int frameIndex = 0; frameIndex < frameCount; ++frameIndex) {
       const ActionFrame& frame = actionResource->Frame(action, frameIndex);
-      const int cellCount = static_cast<int>(frame.CellCount());
+      const int cellCount = frame.CellCount();
       for (int cellIndex = 0; cellIndex < cellCount; ++cellIndex) {
         std::string info;
         info += std::string(actionResource->GetName()) + " a:" + std::to_string(action) + ", mo:" + std::to_string(frameIndex) +
