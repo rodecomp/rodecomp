@@ -119,6 +119,9 @@ __declspec(noinline) void FontEntry::CreateSystemFont() {
 // OFFSET: 0x0054DD70
 // FUNCTION: fn_01948
 HFONT __stdcall CreateEmbeddedFont(int height, std::int16_t family) {
+  constexpr int embeddedPointSize = 13;
+  constexpr int embeddedLogicalDpi = 72;
+  constexpr int pointsPerInch = 72;
   LOGFONTA description;
   ZeroMemory(&description, sizeof(description));
   description.lfWidth = 0;
@@ -134,34 +137,34 @@ HFONT __stdcall CreateEmbeddedFont(int height, std::int16_t family) {
 
   if (family == TEXT_FONT_FAMILY_RIX_SQUIRREL) {
     std::strcpy(description.lfFaceName, "RixSquirrel_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_LOVEANGEL) {
     std::strcpy(description.lfFaceName, "RixLoveangel_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_NHCGOGO) {
     std::strcpy(description.lfFaceName, "RixNHCgogo_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_DIARY) {
     std::strcpy(description.lfFaceName, "RixDiary_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_MINI_HEART) {
     std::strcpy(description.lfFaceName, "RixMiniHeart_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_FRESHMAN) {
     std::strcpy(description.lfFaceName, "RixFreshman_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_KID) {
     std::strcpy(description.lfFaceName, "RixKid_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_MAGIC) {
     std::strcpy(description.lfFaceName, "RixMagic_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else if (family == TEXT_FONT_FAMILY_RIX_JJANGU) {
     std::strcpy(description.lfFaceName, "RixJJangu_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   } else {
     std::strcpy(description.lfFaceName, "RixNHCgogo_10.eot");
-    description.lfHeight = -MulDiv(13, 72, 72);
+    description.lfHeight = -MulDiv(embeddedPointSize, embeddedLogicalDpi, pointsPerInch);
   }
 
   return CreateFontIndirectA(&description);
