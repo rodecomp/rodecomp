@@ -76,15 +76,16 @@ void UIColoringTextViewer::Paint() {
   }
 
   for (int index = first; index < static_cast<int>(end); ++index) {
-    this->DrawColoredText(3, this->lineHeight * (index - first) + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), this->color, 0, 12, false);
+    this->DrawColoredText(3, this->lineHeight * (index - first) + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), this->color, TEXT_FONT_FAMILY_DEFAULT, 12, false);
   }
 }
 
 // OFFSET: 0x0099A3F0
 // FUNCTION: fn_13542
 void UIRoundBoxTooltipWnd::Paint() {
+  constexpr int borderInset = 1;
   this->DrawFilledRoundedOutline(0, 0, this->geometry.width, this->geometry.height, 0xEFB8B8);
-  this->DrawFilledRoundedOutline(1, 1, this->geometry.width - 2, this->geometry.height - 2, 0xEFE7E7);
+  this->DrawFilledRoundedOutline(borderInset, borderInset, this->geometry.width - 2 * borderInset, this->geometry.height - 2 * borderInset, 0xEFE7E7);
 }
 
 // OFFSET: 0x0099A430
