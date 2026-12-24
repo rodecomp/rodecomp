@@ -16,11 +16,14 @@
 
 namespace {
 // INLINED
-__forceinline int RandomIndex(int range) {
+int RandomInRange(int minimum, int maximum) {
+  const int range = maximum + 1;
   if (range == 0) {
     return 0;
   }
-  return std::ranges::max(rand() % range, 0);
+
+  const int value = rand() % range;
+  return value >= minimum ? value : minimum;
 }
 
 // INLINED
@@ -77,11 +80,9 @@ __forceinline void CMeteorEffect::CreateMeteorShower() {
   const long long span = count * 5;
 
   for (long long i = 0; i < count; ++i) {
-    const int range = static_cast<int>(span) + 1;
-    const float halfSpan = static_cast<float>(span) * 0.5f;
     vector3d pos = this->positionVector;
-    pos.x = static_cast<float>(RandomIndex(range)) - halfSpan + pos.x;
-    pos.z = static_cast<float>(RandomIndex(range)) - halfSpan + pos.z;
+    pos.x += static_cast<float>(RandomInRange(0, static_cast<int>(span))) - static_cast<float>(span) * 0.5f;
+    pos.z += static_cast<float>(RandomInRange(0, static_cast<int>(span))) - static_cast<float>(span) * 0.5f;
 
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(CreateSpriteParticle(&pos, 1));
     if (!particle) {
