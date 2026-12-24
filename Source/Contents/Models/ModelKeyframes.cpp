@@ -85,23 +85,23 @@ ModelPositionKey::ModelPositionKey(int frame, float x, float y, float z) : frame
 // OFFSET: 0x0053FF20
 // FUNCTION: fn_01715
 void LegacyPositionTrack::Add(int frame, float x, float y, float z) {
-  ModelPositionKey key;
-  key.frame = frame;
-  key.x = x;
-  key.y = y;
-  key.z = z;
-  this->push_back(key);
+  ModelPositionKey positionKey;
+  positionKey.frame = frame;
+  positionKey.x = x;
+  positionKey.y = y;
+  positionKey.z = z;
+  this->push_back(positionKey);
 }
 
 // OFFSET: 0x0053FF80
 // FUNCTION: fn_52111
 void ModelPositionKeysV2::Add(int frame, float x, float y, float z) {
-  ModelVectorKey key;
-  key.frame = frame;
-  key.x = x;
-  key.y = y;
-  key.z = z;
-  this->push_back(std::move(key));
+  ModelVectorKey positionKey;
+  positionKey.frame = frame;
+  positionKey.x = x;
+  positionKey.y = y;
+  positionKey.z = z;
+  this->push_back(std::move(positionKey));
 }
 
 // OFFSET: 0x0053FFE0
