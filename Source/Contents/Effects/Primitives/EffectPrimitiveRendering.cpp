@@ -1846,7 +1846,8 @@ __declspec(safebuffers) void CEffectPrim::RenderFacingQuads(matrix& wtm) {
 
   angle = 45;
 
-  for (ec = 0; ec < 4; ec++) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (ec = 0; ec < slotCount; ec++) {
     if (this->state.slots[ec].life == 1) {
       rx = this->state.slots[ec].distance;
 
@@ -8546,7 +8547,8 @@ void CEffectPrim::RenderColorPaper(matrix& wtm) {
   float rx;
   float ry;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     EffectPrimitiveSlot& slot = this->state.slots[ec];
     if (slot.life == 1) {
       rx = slot.maxHeight;

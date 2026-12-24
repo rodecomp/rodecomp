@@ -170,7 +170,8 @@ void CEffectPrim::RenderGroundArc(matrix& wtm) {
   ZeroVector(prevT);
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].process <= 0) {
       continue;
     }
@@ -223,7 +224,8 @@ void CEffectPrim::RenderGroundArc2(matrix& wtm) {
   ZeroVector(prevT);
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].process <= 0) {
       continue;
     }
@@ -777,7 +779,8 @@ void CEffectPrim::RenderFanSlice(matrix& wtm) {
   vector3d center{};
   int rpCnt = 0;
 
-  for (int ec = 0; ec < 4; ++ec) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int ec = 0; ec < slotCount; ++ec) {
     if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
       continue;
     }
