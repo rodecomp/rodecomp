@@ -483,7 +483,7 @@ void UIWindowMgr::LoadUIRectInfo() {
         this->messengerGroupWndInfo.visible = 0;
       }
       if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.RADIO", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.mode), &size) != ERROR_SUCCESS) {
-        this->messengerGroupWndInfo.mode = 1;
+        this->messengerGroupWndInfo.mode = MESSENGER_TAB_PARTY;
       }
       if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.sizeMode), &size) != ERROR_SUCCESS) {
         this->messengerGroupWndInfo.sizeMode = 0;
