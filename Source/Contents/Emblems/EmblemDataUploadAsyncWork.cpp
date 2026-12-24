@@ -70,12 +70,12 @@ bool CEmblemDataUploadAsyncWork::Execute() {
 
   std::string imageType = CCURLMgr::GetInstance()->ToUtf8(extension);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x812BE72BCD5707B7ULL), account, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x59278F63D79F3DA1ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x1D6D75EDE7CD311FULL), name, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("GDID", 0x3375B1C7DBB5FD55ULL), guild, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("ImgType", 0x0F0F8B6B8F9D19D1ULL), imageType, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("Img", 0xD98F03A52D35636DULL), path, 10);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x812BE72BCD5707B7ULL), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x59278F63D79F3DA1ULL), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x1D6D75EDE7CD311FULL), name, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("GDID", 0x3375B1C7DBB5FD55ULL), guild, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("ImgType", 0x0F0F8B6B8F9D19D1ULL), imageType, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("Img", 0xD98F03A52D35636DULL), path, CURLFORM_FILE);
 
   const int result = handler.Perform();
   if (result == 0) {

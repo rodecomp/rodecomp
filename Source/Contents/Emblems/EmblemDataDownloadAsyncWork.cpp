@@ -67,11 +67,11 @@ bool CEmblemDataDownloadAsyncWork::Execute() {
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
 
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), account, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x3375B1C7DBB5FD55ULL), name, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("GDID", 0x1D6D75EDE7CD311FULL), guild, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("Version", 0xD98F03A52D35636DULL), version, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x3375B1C7DBB5FD55ULL), name, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("GDID", 0x1D6D75EDE7CD311FULL), guild, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("Version", 0xD98F03A52D35636DULL), version, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() == 0) {
     this->m_responseCode = static_cast<int>(handler.ResponseCode());
