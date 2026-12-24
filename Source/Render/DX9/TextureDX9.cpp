@@ -235,7 +235,9 @@ SurfaceLock CTextureDX9::Lock() {
 // FUNCTION: fn_02482
 void CTextureDX9::Filter() {
   if (!this->m_dynamic && !this->m_renderTarget && this->m_texture && static_cast<int>(this->m_texture->GetLevelCount()) > 1) {
-    D3DXFilterTexture(this->m_texture, nullptr, UINT(-1), DWORD(-1));
+    constexpr UINT defaultSourceLevel = UINT(-1);
+    constexpr DWORD defaultMipFilter = DWORD(-1);
+    D3DXFilterTexture(this->m_texture, nullptr, defaultSourceLevel, defaultMipFilter);
   }
 }
 
