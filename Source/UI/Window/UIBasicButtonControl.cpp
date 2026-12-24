@@ -224,7 +224,7 @@ void CUIButton::OnMouseLeave() {
 // FUNCTION: fn_14633
 void CUIButton::ResetCursor(int, int) {
   if (this->disabled) {
-    g_modeMgr.currentMode->SetCursorAction(0);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
   } else {
     g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
   }
