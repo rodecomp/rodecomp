@@ -4948,8 +4948,11 @@ static int WindowRight(const UIWindow* window) {
 // OFFSET: 0x00A978D0
 // FUNCTION: fn_17207
 UIWindow* UIWindowMgr::EnsureWindow(int id) {
-  const auto higherLayer = [](const UIWindow* left, const UIWindow* right) {
-    return static_cast<int>(left->renderLayer) > static_cast<int>(right->renderLayer);
+  struct WindowLayerGreater {
+    // INLINED
+    bool operator()(const UIWindow* left, const UIWindow* right) const {
+      return static_cast<int>(left->renderLayer) > static_cast<int>(right->renderLayer);
+    }
   };
   UIWindow* transient = this->transientWnd;
   if (transient && static_cast<UIDragMiniPartyWnd*>(transient)->member.valid && transient->geometry.state == 0) {
@@ -5172,7 +5175,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       this->questDisplayWnd->Move(this->screenWidth - 320, 150);
       this->questDisplayWnd->renderLayer = 5;
       this->AddRendered(this->questDisplayWnd);
-      this->rendered.sort(higherLayer);
+      this->rendered.sort(WindowLayerGreater());
       this->questDisplayWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->questDisplayInfo.visible), 0, 0, 0);
     }
     break;
@@ -5691,7 +5694,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRenderedFront(window);
       this->illustWnd->renderLayer = 2;
-      this->rendered.sort(higherLayer);
+      this->rendered.sort(WindowLayerGreater());
     } else {
       this->illustWnd->SendMsg(nullptr, UM_SETINFO, -1, 0, 0, 0);
     }
@@ -5958,7 +5961,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     window->Show(WINDOW_VISIBLE);
     this->sayDialogWnd->renderLayer = 1;
-    this->rendered.sort(higherLayer);
+    this->rendered.sort(WindowLayerGreater());
     break;
   case WID_SAYDIALOGWND_OVERLAY:
     window = this->sayDialogOverlayWnd;
@@ -6680,7 +6683,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(197, 138);
       window->Move(ScaleToViewportWidth(640) - 197, ScaleByScreenHeight(480) - 138);
       window->renderLayer = 0;
-      this->rendered.sort(higherLayer);
+      this->rendered.sort(WindowLayerGreater());
       this->AddRendered(window);
     }
     break;
@@ -7317,7 +7320,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->Show(WINDOW_VISIBLE);
       window->renderLayer = 5;
       this->AddRendered(window);
-      this->rendered.sort(higherLayer);
+      this->rendered.sort(WindowLayerGreater());
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->achTracingWndInfo), 0, 0, 0);
     }
     break;
@@ -7435,7 +7438,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->Move(x, y);
       window->renderLayer = 1;
       this->AddRendered(window);
-      this->rendered.sort(higherLayer);
+      this->rendered.sort(WindowLayerGreater());
     }
     window->Show(g_session.showCameraInfo);
     break;
