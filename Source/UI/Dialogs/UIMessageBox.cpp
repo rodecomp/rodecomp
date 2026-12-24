@@ -1078,7 +1078,7 @@ int UIMerInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     case ID_FIRE_MER: {
       CGameMode* mode = g_modeMgr.GetGameMode();
 
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DELETE_MER), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DELETE_MER), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         mode->SendMsg(MM_COMMAND_MER, MERCENARY_COMMAND_DISMISS, 0, 0, 0);
         g_windowMgr.CloseWindow(WID_MERINFOWND);
         g_windowMgr.CloseWindow(WID_SKILLLISTWND_SKILLTAB_1);
@@ -2381,13 +2381,13 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       break;
     case ID_CONFIRM_REPLAY_RECORDING_PATH: {
       if (this->filenameEdit->Length() <= 0) {
-        g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_ENTERTHEFILENAME), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_ENTERTHEFILENAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
 
       if (_mbsstr(reinterpret_cast<const unsigned char*>(this->filenameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
           _mbsstr(reinterpret_cast<const unsigned char*>(this->filenameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
-        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
 
@@ -2915,14 +2915,14 @@ int UISelectReplayDataWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
             return 0;
           }
           Replay::Instance().CloseFile();
-          g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_SERVERNOMATCH), 0, true, true, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_SERVERNOMATCH), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
         } else {
-          g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_NOREPLAYFILE), 0, true, true, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(LookupMessage(MSI_REPLAY_NOREPLAYFILE), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
         }
       }
       break;
     case ID_EXIT:
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
         g_windowMgr.Schedule(this);
         return 0;
@@ -3015,7 +3015,7 @@ int UISelectServerWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       g_modeMgr.currentMode->SendMsg(LMM_CANCEL, 0, 0, 0, 0);
       break;
     case ID_EXIT:
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
         g_windowMgr.Schedule(this);
         break;
@@ -3269,7 +3269,7 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
           ShellExecuteA(hWnd, OBFUSCATE_TEXT_NAMED("open", 0x839B27DF8F5967B3ULL, verbName), url, nullptr, nullptr, SW_SHOWNORMAL);
           break;
         }
-        if (g_windowMgr.Confirm(LookupMessage(MSI_CREATE_ACCOUNT), 2, true, false, 0, "메시지", 280, 120, 0) != ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_CREATE_ACCOUNT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) != ID_YES) {
           break;
         }
       }
@@ -3291,10 +3291,10 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         this->SaveLogin();
       } else if (this->idEdit->Length() < 4) {
         const char* format = LookupMessage(MSI_MUST_ID_EXCEED_CHAR);
-        g_windowMgr.Confirm(FormatOwnedString(format, 4).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(FormatOwnedString(format, 4).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       } else {
         const char* format = LookupMessage(MSI_MUST_PASSWORD_EXCEED_CHAR);
-        g_windowMgr.Confirm(FormatOwnedString(format, 6).c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(FormatOwnedString(format, 6).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       }
       break;
     }
@@ -3303,7 +3303,7 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       break;
     case ID_EXIT:
       this->SaveLogin();
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
         g_windowMgr.Schedule(this);
       }
@@ -3354,7 +3354,7 @@ int UILoginWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         break;
       }
       default: {
-        g_windowMgr.Confirm(OBFUSCATE_TEXT("unknown account class found!", 0x176F138D5DD7F365ULL), 0, false, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(OBFUSCATE_TEXT("unknown account class found!", 0x176F138D5DD7F365ULL), MESSAGE_BOX_OK, false, false, 0, "메시지", 280, 120, 0);
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
         g_windowMgr.Schedule(this);
         break;
@@ -3376,7 +3376,7 @@ int UILoginOTPWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   case UM_COMMAND: {
     switch (a) {
     case ID_CANCEL:
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_TO_QUIT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
         g_windowMgr.Schedule(this);
       }
@@ -3394,7 +3394,7 @@ int UILoginOTPWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
         g_modeMgr.currentMode->SendMsg(LMM_SEND_LOGIN_AUTH_CODE, 0, 0, 0, 0);
         g_windowMgr.CloseWindow(WID_LOGINOTPWND);
       } else {
-        g_windowMgr.Confirm(LookupMessage(MSI_OTP_MUST_8_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_OTP_MUST_8_CHAR), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       }
       break;
     }
@@ -3599,21 +3599,21 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     case ID_OK: {
       char* const name = g_session.m_homunName;
       if (std::strlen(this->nameEdit->Text()) >= 24) {
-        g_windowMgr.Confirm(LookupMessage(MSI_HOMUN_NAME_IN23), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_HOMUN_NAME_IN23), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
       if (_mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
           _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
-        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
       char text[512];
       std::sprintf(text, LookupMessage(MSI_CHANGE_HOMUN_NAME), this->nameEdit->Text());
-      const int response = g_windowMgr.Confirm(text, 2, false, false, 0, "메시지", 280, 120, 0);
+      const int response = g_windowMgr.Confirm(text, MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0);
       UIEditCtrl* edit = this->nameEdit;
       if (response != ID_NO) {
         if (g_forbiddenWords.Contains(edit->Text()) == true) {
-          g_windowMgr.Confirm(LookupMessage(MSI_CANNOT_USE_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(LookupMessage(MSI_CANNOT_USE_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           edit = this->nameEdit;
         } else {
           g_modeMgr.GetGameMode()->SendMsg(MM_MER_RENAME, reinterpret_cast<int>(this->nameEdit->Text()), 0, 0, 0);
@@ -3650,7 +3650,7 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       return 0;
     case ID_DELETE_HOMUN: {
       CGameMode* mode = g_modeMgr.GetGameMode();
-      if (g_windowMgr.Confirm(LookupMessage(MSI_DELETE_HOMUN), 2, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+      if (g_windowMgr.Confirm(LookupMessage(MSI_DELETE_HOMUN), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
         mode->SendMsg(MM_COMMAND_HOMUN, HOMUNCULUS_COMMAND_DELETE, 0, 0, 0);
         g_windowMgr.CloseWindow(WID_HOMUNINFOWND);
         g_windowMgr.CloseWindow(WID_SKILLLISTWND_SKILLTAB_0);
@@ -3808,25 +3808,25 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     switch (a) {
     case ID_OK:
       if (std::strlen(this->nameEdit->Text()) >= 24) {
-        g_windowMgr.Confirm(LookupMessage(MSI_PETNAME_IN23), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_PETNAME_IN23), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
       if (_mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
           _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
-        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
       {
         char text[512];
         std::sprintf(text, LookupMessage(MSI_CHANGE_PETNAME), this->nameEdit->Text());
-        const int response = g_windowMgr.Confirm(text, 2, false, false, 0, "메시지", 280, 120, 0);
+        const int response = g_windowMgr.Confirm(text, MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0);
         if (response == ID_NO) {
           this->nameEdit->SetText(g_session.petName);
           this->nameEdit->Invalidate();
           return 0;
         }
         if (g_forbiddenWords.Contains(this->nameEdit->Text()) == true) {
-          g_windowMgr.Confirm(LookupMessage(MSI_CANNOT_USE_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(LookupMessage(MSI_CANNOT_USE_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           this->nameEdit->SetText(g_session.petName);
           this->nameEdit->Invalidate();
         } else {
@@ -4175,7 +4175,7 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     case ID_OK: {
       if (_mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
           _mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
-        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         this->m_nameEdit->SetText("");
         break;
       }
@@ -4201,16 +4201,16 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
         if (badName || !valid || blank) {
           if (badName) {
-            g_windowMgr.Confirm(LookupMessage(MSI_BAD_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+            g_windowMgr.Confirm(LookupMessage(MSI_BAD_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           }
           if (!valid) {
-            g_windowMgr.Confirm(LookupMessage(MSI_ENGLISHONLY), 0, true, false, 0, "메시지", 280, 120, 0);
+            g_windowMgr.Confirm(LookupMessage(MSI_ENGLISHONLY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           }
           if (blank) {
-            g_windowMgr.Confirm(LookupMessage(MSI_NO_SPACE_IN_NAME), 0, true, false, 0, "메시지", 280, 120, 0);
+            g_windowMgr.Confirm(LookupMessage(MSI_NO_SPACE_IN_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           }
         } else if (this->m_nameEdit->Length() >= 24) {
-          g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
           this->m_nameEdit->SetText("");
           break;
         } else {
@@ -4235,7 +4235,7 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
           g_windowMgr.Schedule(this);
         }
       } else {
-        g_windowMgr.Confirm(LookupMessage(MSI_ENTER_NAME_MORE_THAN_4_CHAR), 0, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(LookupMessage(MSI_ENTER_NAME_MORE_THAN_4_CHAR), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
       }
 
       CMode* mode = g_modeMgr.currentMode;
