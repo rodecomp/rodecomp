@@ -8,6 +8,7 @@
 #include "Contents/Events/ShowRankingScheduler.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Connection/ConnectionRuntime.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -62,9 +63,9 @@ void CCheckGDISchedule::Punish() {
   g_timeScheduler->m_processingStopped = true;
 
   if (roll == 2) {
-    g_windowMgr.Confirm(LookupMessage(MSI_NPGAMEMON_XP_COMPATIBILITY), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_NPGAMEMON_XP_COMPATIBILITY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   } else if (roll == 4) {
-    g_windowMgr.Confirm(LookupMessage(MSI_NPGAMEMON_ERROR_ILLEGAL_PRG), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_NPGAMEMON_ERROR_ILLEGAL_PRG), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   }
 
   GetRagConnection().Close();
