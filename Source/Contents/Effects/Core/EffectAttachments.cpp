@@ -17,7 +17,7 @@ bool EffectActor::Contains(const CRagEffect* effect) const {
 
 // OFFSET: 0x00CADC20
 // FUNCTION: fn_21063
-bool EffectActor::EffectVisible() const {
+bool CRenderObject::EffectVisible() const {
   return this->render.visible != 0 && this->render.enabled != 0;
 }
 

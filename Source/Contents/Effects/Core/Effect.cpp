@@ -76,7 +76,7 @@ void CEffect::RemoveEvents(int kind) {
 // OFFSET: 0x00B4E0E0
 // FUNCTION: fn_18986
 bool CEffect::IsVisible() {
-  EffectActor* actor = static_cast<EffectActor*>(FindRenderObject(this->actor));
+  CRenderObject* actor = FindRenderObject(this->actor);
   if (!actor || actor->render.isCharacter == 0) {
     return true;
   }

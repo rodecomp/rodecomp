@@ -59,6 +59,7 @@ public:
   virtual std::uint32_t GetStateFlags() {
     return 0;
   }
+  bool EffectVisible() const;
   float Heading(float x, float z, float targetX, float targetZ);
   void Face(float x, float z);
   float CalcDist(float x, float z) const;

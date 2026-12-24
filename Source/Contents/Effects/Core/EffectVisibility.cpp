@@ -11,7 +11,7 @@
 #include "Contents/World/World.h"
 
 // INLINED
-static inline bool ActorEffectVisible(const EffectActor* actor, bool restricted) {
+static inline bool ActorEffectVisible(const CRenderObject* actor, bool restricted) {
   if (!actor) {
     return false;
   }
@@ -42,7 +42,7 @@ bool CRagEffect::PartyEffectVisible() {
 
   if (this->type == EF_LINELINK) {
     CWorld* scene = g_modeMgr.GetGameMode()->scene;
-    const EffectActor* target = static_cast<const EffectActor*>(scene->GetGameActorByAidIncludeMe(static_cast<std::uint32_t>(this->deltaPos.y)));
+    const CRenderObject* target = scene->GetGameActorByAidIncludeMe(static_cast<std::uint32_t>(this->deltaPos.y));
 
     if (!ActorEffectVisible(target, false)) {
       return false;
