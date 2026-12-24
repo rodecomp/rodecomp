@@ -84,10 +84,10 @@ __forceinline void CSquareRangeEffect::UpdateParticle(CParticle* particle) {
     }
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeXRotation(1.570796f);
     matrix scale;
-    std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+    scale.Identity();
     scale.SetScale(particle->scale, particle->scale, 1.0f);
     matrix transform;
     transform.Compose(scale, rotation);
@@ -101,9 +101,9 @@ void CSquareRangeEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;

@@ -120,12 +120,12 @@ void CCellRangeEffect::UpdateParticle(CParticle* particle) {
   particle->position = position;
 
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
   rotation.AppendXRotation(3.141592f);
 
   matrix scale;
-  std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+  scale.Identity();
   scale.SetScale(particle->scale, particle->scale, 1.0f);
 
   matrix result;
@@ -148,9 +148,9 @@ void CCellRangeEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = particle->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;

@@ -886,10 +886,10 @@ void CParticle::Render(bool billboard, float top, float bottom, float left, floa
   matrix world;
   if (!billboard) {
     matrix translation;
-    std::memcpy(translation.values, g_identityMatrix, sizeof(g_identityMatrix));
+    translation.Identity();
     translation.MakeTranslate(this->position.x, this->position.y, this->position.z);
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(g_identityMatrix));
+    rotation.Identity();
     rotation.AppendYRotation(ToRadians(g_modeMgr.GetGameMode()->camera->camera.yaw));
     matrix facing;
     facing.Compose(rotation, translation);

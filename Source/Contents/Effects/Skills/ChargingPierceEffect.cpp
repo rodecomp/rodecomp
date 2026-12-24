@@ -326,7 +326,7 @@ __forceinline void CChargingPierceEffect::UpdateSpark(CParticle* spark, int inde
   billboard.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
   billboard.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
   matrix translation;
-  const vector3d moved{rotated.x + this->position[0], rotated.y + this->position[1], rotated.z + this->position[2]};
+  const vector3d moved{rotated.x + this->positionVector.x, rotated.y + this->positionVector.y, rotated.z + this->positionVector.z};
   translation.MakeTranslate(moved.x, moved.y, moved.z);
   matrix first;
   first.Compose(scaling, billboard);

@@ -93,9 +93,9 @@ void CCommonFloorEffect::Open() {
 // FUNCTION: fn_46139
 void CCommonFloorEffect::ResetParticle(CParticle* particle) {
   particle->flags = 5;
-  particle->position.x = this->position[0];
-  particle->position.y = this->position[1];
-  particle->position.z = this->position[2];
+  particle->position.x = this->positionVector.x;
+  particle->position.y = this->positionVector.y;
+  particle->position.z = this->positionVector.z;
   particle->scale = this->scaleParameter;
   particle->angle = static_cast<float>(this->baseAngle);
   particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
@@ -112,9 +112,9 @@ void CCommonFloorEffect::ResetParticles() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     particle->flags = 5;
-    particle->position.x = this->position[0];
-    particle->position.y = this->position[1];
-    particle->position.z = this->position[2];
+    particle->position.x = this->positionVector.x;
+    particle->position.y = this->positionVector.y;
+    particle->position.z = this->positionVector.z;
     particle->scale = this->scaleParameter;
     particle->angle = static_cast<float>(this->baseAngle);
     particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
@@ -137,9 +137,9 @@ void CCommonFloorEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = particle->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -160,12 +160,12 @@ __forceinline void CCommonFloorEffect::UpdateParticle(CParticle* particle) {
     particle->angle = degrees;
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeZRotation(degrees / 180.0f * 3.141592f);
     rotation.AppendXRotation(1.570796f);
 
     matrix scale;
-    std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+    scale.Identity();
     scale.SetScale(particle->scale, particle->scale, 1.0f);
 
     matrix result;

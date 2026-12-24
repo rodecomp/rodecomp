@@ -514,11 +514,11 @@ void CSpriteEffect::OnProcess() {
       break;
     }
     case EF_POPCORN: {
-      particle->position = vector3d{this->position[0] + 0.0f, this->position[1] - 10.0f, this->position[2] + 0.0f};
+      particle->position = vector3d{this->positionVector.x + 0.0f, this->positionVector.y - 10.0f, this->positionVector.z + 0.0f};
       break;
     }
     case EF_RANDOM_OPT_YELLOW: {
-      particle->position = vector3d{this->position[0] + 0.0f, this->position[1] - 10.0f, this->position[2] + 0.0f};
+      particle->position = vector3d{this->positionVector.x + 0.0f, this->positionVector.y - 10.0f, this->positionVector.z + 0.0f};
       break;
     }
     case EF_IMMUNE_PROPERTY_NOTHING:

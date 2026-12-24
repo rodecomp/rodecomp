@@ -141,9 +141,9 @@ void CClimaxEffect::OnProcess() {
       continue;
     }
 
-    particle->position.x = this->position[0];
-    particle->position.y = this->position[1];
-    particle->position.z = this->position[2];
+    particle->position.x = this->positionVector.x;
+    particle->position.y = this->positionVector.y;
+    particle->position.z = this->positionVector.z;
 
     this->ProcessEmitter(this->particles[index]);
 
