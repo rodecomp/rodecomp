@@ -8275,10 +8275,10 @@ struct PartyRosterRecord50 {
   /* 0000 */ std::uint32_t accountId;
   /* 0004 */ char name[24];
   /* 001C */ char mapName[16];
-  /* 002C */ unsigned char member;
+  /* 002C */ unsigned char leader;
   /* 002D */ unsigned char offline;
-  /* 002E */ std::int16_t x;
-  /* 0030 */ std::int16_t y;
+  /* 002E */ std::int16_t job;
+  /* 0030 */ std::int16_t level;
 };
 #pragma pack(pop)
 
@@ -8326,10 +8326,10 @@ void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEnt
     member.characterId = entry.characterId;
     member.name = name;
     member.map = map;
-    member.leader = entry.member;
+    member.leader = entry.leader;
     member.offline = entry.offline;
-    member.job = static_cast<std::uint16_t>(entry.x);
-    member.level = static_cast<std::uint16_t>(entry.y);
+    member.job = static_cast<std::uint16_t>(entry.job);
+    member.level = static_cast<std::uint16_t>(entry.level);
     member.color = member.offline == 0 ? 0x493A37 : 0xA38A86;
     if (member.accountId == g_session.m_aid && member.leader == 0) {
       member.color = 0x6F3007;
@@ -8373,10 +8373,10 @@ void CGameMode::ReceivePartyInfo2(const unsigned char* data) {
       entry.accountId = entries->accountId;
       std::memcpy(entry.name, entries->name, sizeof(entry.name));
       std::memcpy(entry.mapName, entries->mapName, sizeof(entry.mapName));
-      entry.member = entries->member;
+      entry.leader = entries->leader;
       entry.offline = entries->offline;
-      entry.x = entries->x;
-      entry.y = entries->y;
+      entry.job = entries->job;
+      entry.level = entries->level;
       members.push_back(entry);
       ++entries;
     } while (--remaining != 0);
