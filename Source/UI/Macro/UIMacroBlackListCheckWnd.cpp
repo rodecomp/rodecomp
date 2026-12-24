@@ -204,7 +204,7 @@ int UIMacroBlackListCheckWnd::SendMsg(
 
   switch (argument1) {
   case ID_OK:
-    if (static_cast<unsigned>(this->inputLength - 4) <= 4) {
+    if (this->inputLength >= 4 && this->inputLength <= 8) {
       MacroBlackListCheckPacket packet;
       packet.id = ID_CZ_MACRO_BLACKLIST_CHECK;
       strncpy_s(packet.text, sizeof(packet.text), this->input, _TRUNCATE);
