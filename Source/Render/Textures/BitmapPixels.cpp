@@ -141,6 +141,7 @@ void CDCBitmap::Fill(const RECT* rectangle, std::uint32_t color) {
 // OFFSET: 0x00548230
 // FUNCTION: fn_01852
 void CDCBitmap::Copy(int x, int y, int copyWidth, int copyHeight, const std::uint32_t* source, int transparent) {
+  constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
   if (!this->m_bitmap.pixels || !source) {
     return;
   }
@@ -150,7 +151,7 @@ void CDCBitmap::Copy(int x, int y, int copyWidth, int copyHeight, const std::uin
   for (int row = 0; row < copyHeight; ++row) {
     for (int column = 0; column < copyWidth; ++column) {
       const std::uint32_t value = source[column + row * copyWidth];
-      if (static_cast<unsigned char>(transparent) == 0 || value != 0xFFFF00FF) {
+      if (static_cast<unsigned char>(transparent) == 0 || value != transparentMagenta) {
         const std::int32_t index = static_cast<std::int32_t>((row + y) * this->m_bitmap.width + column + x);
         if (index > -1 && count > index) {
           this->m_bitmap.pixels[index] = value;
@@ -163,6 +164,7 @@ void CDCBitmap::Copy(int x, int y, int copyWidth, int copyHeight, const std::uin
 // OFFSET: 0x00547790
 // FUNCTION: fn_01843
 void CDCBitmap::CopyFrom(int x, int y, int sourceX, int sourceY, int copyWidth, int copyHeight, const CDCBitmap& source) {
+  constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
   if (!this->m_bitmap.pixels) {
     return;
   }
@@ -177,7 +179,7 @@ void CDCBitmap::CopyFrom(int x, int y, int sourceX, int sourceY, int copyWidth, 
     }
 
     for (int column = 0; column < copyWidth; ++column) {
-      if (input[column] != 0xFFFF00FF) {
+      if (input[column] != transparentMagenta) {
         destination[column] = input[column];
       }
     }
@@ -190,6 +192,7 @@ void CDCBitmap::CopyFrom(int x, int y, int sourceX, int sourceY, int copyWidth, 
 // OFFSET: 0x00547840
 // FUNCTION: fn_01844
 void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int copyHeight, const CDCBitmap& source) {
+  constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
   const std::array<std::uint32_t, 2> position = {x, y};
   x = position[0];
   y = position[1];
@@ -232,7 +235,7 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
         const BYTE green = GetGValue(destination[column]) * (255 - sourceAlpha) / 255 + GetGValue(input[column]) * sourceAlpha / 255;
         const BYTE red = GetRValue(destination[column]) * (255 - sourceAlpha) / 255 + GetRValue(input[column]) * sourceAlpha / 255;
         destination[column] = (std::max(sourceAlpha, targetAlpha) << 24) + (blue << 16) + (green << 8) + red;
-      } else if (input[column] != 0xFFFF00FF) {
+      } else if (input[column] != transparentMagenta) {
         destination[column] = input[column] - 0x01000000;
       }
     }
@@ -256,6 +259,7 @@ static int BrightenChannel(int value, int amount) {
 // OFFSET: 0x005489F0
 // FUNCTION: fn_01857
 void CDCBitmap::Brighten(int x, int y, int copyWidth, int copyHeight, int amount) {
+  constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
   if (x < 0 || y < 0 || this->m_bitmap.width < static_cast<unsigned>(x) || this->m_bitmap.height < static_cast<unsigned>(y) || copyWidth < 1 || copyHeight < 1) {
     return;
   }
@@ -266,7 +270,7 @@ void CDCBitmap::Brighten(int x, int y, int copyWidth, int copyHeight, int amount
   for (int row = y; row < bottom; ++row) {
     for (int column = x; column < right; ++column) {
       std::uint32_t& pixel = this->m_bitmap.pixels[column + row * this->m_bitmap.width];
-      if (pixel != 0xFFFF00FF) {
+      if (pixel != transparentMagenta) {
         const int red = BrightenChannel(static_cast<BYTE>(pixel >> 16), amount);
         const int green = BrightenChannel(static_cast<BYTE>(pixel >> 8), amount);
         const int blue = BrightenChannel(static_cast<BYTE>(pixel), amount);
@@ -305,6 +309,7 @@ void CDCBitmap::CopyRegion(
   int x, int y, int sourceLeft, int sourceTop, int sourceRight, int sourceBottom, const std::uint32_t* source, int sourceWidth, int sourceHeight,
   bool transparent, bool alpha
 ) {
+  constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
   if (!this->m_bitmap.pixels || !source) {
     return;
   }
@@ -323,7 +328,7 @@ void CDCBitmap::CopyRegion(
       }
 
       const std::uint32_t input = source[sourceX + sourceY * sourceWidth];
-      if (transparent && input == 0xFFFF00FF) {
+      if (transparent && input == transparentMagenta) {
         continue;
       }
 

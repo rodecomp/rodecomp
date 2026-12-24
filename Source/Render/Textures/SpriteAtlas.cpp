@@ -148,9 +148,10 @@ CTexture* SpriteAtlas::Find(const SpriteRleImage* image, const std::uint32_t* pa
 // OFFSET: 0x0056F730
 // FUNCTION: fn_51714
 CTexture* SpriteAtlas::AcquireTexture(unsigned width, unsigned height) {
-  if (width <= 256 && height <= 256) {
+  constexpr std::uint32_t spareTextureExtent = 256;
+  if (width <= spareTextureExtent && height <= spareTextureExtent) {
     if (this->m_spare.empty()) {
-      return g_texMgr.CreateTexture(256, 256, TextureFormat::A1R5G5B5, false, false);
+      return g_texMgr.CreateTexture(spareTextureExtent, spareTextureExtent, TextureFormat::A1R5G5B5, false, false);
     }
 
     CTexture* texture = this->m_spare.back();
