@@ -75,7 +75,8 @@ namespace {
 // OFFSET: 0x00BEBC40
 // FUNCTION: fn_19971
 void CEffectPrim::PrimWaterFall() {
-  for (int index = 0; index < 4; ++index) {
+  constexpr int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  for (int index = 0; index < slotCount; ++index) {
     EffectPrimitiveSlot& slot = this->state.slots[index];
 
     if (slot.life > 0) {

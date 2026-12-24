@@ -253,7 +253,8 @@ void SnapObject::Remove(SnapObject* object) {
     return;
   }
 
-  for (int side = 0; side < 4; ++side) {
+  const int edgeCount = sizeof(this->edges) / sizeof(this->edges[0]);
+  for (int side = 0; side < edgeCount; ++side) {
     for (auto node = this->edges[side].begin(); node != this->edges[side].end(); ++node) {
       if (*node == object) {
         this->edges[side].erase(node);
