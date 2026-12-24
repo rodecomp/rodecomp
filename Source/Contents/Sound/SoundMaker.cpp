@@ -1059,9 +1059,7 @@ void CSoundMaker::SendMsg(
   this->width = sound.width;
   this->height = sound.height;
   this->range = sound.range;
-  this->placement.position.x = sound.position[0];
-  this->placement.position.y = sound.position[1];
-  this->placement.position.z = sound.position[2];
+  this->placement.position = sound.position;
   this->radius = SquareRoot(static_cast<float>(this->width * this->width + this->height * this->height));
   this->cycle = static_cast<std::int64_t>(sound.cycle * 1000.0f);
   this->lastTick = timeGetTime() - this->cycle;

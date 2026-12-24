@@ -36,7 +36,7 @@ struct WorldSoundRecord {
 
   /* 0000 */ char name[80];
   /* 0050 */ char file[80];
-  /* 00A0 */ float position[3];
+  /* 00A0 */ vector3d position;
   /* 00AC */ float volume;
   /* 00B0 */ int width;
   /* 00B4 */ int height;

@@ -317,9 +317,7 @@ bool C3dWorldRes::Load(const char* name) {
         auto* record = new WorldSoundRecord;
         std::strncpy(record->name, wire.name, 79);
         std::strncpy(record->file, wire.file, 79);
-        record->position[0] = wire.position.x;
-        record->position[1] = wire.position.y;
-        record->position[2] = wire.position.z;
+        record->position = wire.position;
         record->volume = wire.volume;
         record->width = wire.width;
         record->height = wire.height;
