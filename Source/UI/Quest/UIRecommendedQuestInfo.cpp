@@ -1,4 +1,5 @@
 #include "UI/Quest/UIRecommendedQuestInfo.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/WindowId.h"
 
 #include "Contents/Tables/MessageTable.h"
@@ -348,7 +349,7 @@ void CUIScrollWindow::SetQuest(unsigned int questId) {
     this->SetQuestNpc(quest.npcSprite, quest.destinationMap, quest.destinationX, quest.destinationY);
   } else {
     std::string text = std::format("Not found Quest Info = %lu", static_cast<unsigned long>(questId));
-    g_windowMgr.Confirm(text.c_str(), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(text.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   }
 }
 
