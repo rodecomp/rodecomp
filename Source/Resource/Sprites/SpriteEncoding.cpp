@@ -94,27 +94,27 @@ void ConvertSpritePalette(std::uint32_t* output, const std::uint8_t* input, int 
 std::uint8_t* CSprRes::DecodeSpriteRuns(const std::uint8_t* runs, int width, int height) {
   auto* pixels = new std::uint8_t[height * width];
   std::uint8_t* line;
-  std::uint16_t zeroCount = 0;
-  int value;
-  const std::uint8_t* source = runs;
+  std::uint16_t remainingZeros = 0;
+  int runToken;
+  const std::uint8_t* encodedCursor = runs;
 
   for (int y = 0; y < height; ++y) {
     line = pixels + width * y;
 
     if (line) {
       for (int x = 0; x < width; ++x) {
-        if (zeroCount == 0) {
-          value = *source++;
-          if (value == 0) {
-            zeroCount = *source++;
+        if (remainingZeros == 0) {
+          runToken = *encodedCursor++;
+          if (runToken == 0) {
+            remainingZeros = *encodedCursor++;
           }
         }
 
-        if (zeroCount) {
+        if (remainingZeros) {
           *line++ = 0;
-          --zeroCount;
+          --remainingZeros;
         } else {
-          *line++ = static_cast<std::uint8_t>(value);
+          *line++ = static_cast<std::uint8_t>(runToken);
         }
       }
     }
