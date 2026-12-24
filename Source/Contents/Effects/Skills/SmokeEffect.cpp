@@ -3,6 +3,7 @@
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/SpriteParticle.h"
+#include "Render/Primitives/RenderQueues.h"
 #include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
@@ -77,7 +78,7 @@ void CSmokeEffect::InitializeParticle(CSpriteParticle* particle) {
     particle->velocity.x = 0.0f;
     particle->velocity.y = 0.0f;
     particle->velocity.z = 0.0f;
-    particle->flags = 1;
+    particle->flags = RSF_ALPHA;
     particle->alpha = 255;
     matrix& rotation = particle->rotation;
     rotation.IsIdentity();
@@ -119,7 +120,7 @@ __forceinline void CSmokeEffect::UpdateParticle(CSpriteParticle* particle) {
       particle->velocity.x = 0.0f;
       particle->velocity.y = 0.0f;
       particle->velocity.z = 0.0f;
-      particle->flags = 1;
+      particle->flags = RSF_ALPHA;
       particle->alpha = 255;
       rotation.IsIdentity();
       rotation.MakeXRotation(static_cast<float>(std::ranges::max(rand() % 30, 0) + 75) / 180.0f * 3.141592f);
