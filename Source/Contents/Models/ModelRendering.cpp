@@ -347,7 +347,7 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
 }
 
 // GLOBAL: gl_29986
-const unsigned short g_modelCorderIndices[6][4] = {
+static unsigned short g_modelCorderIndices[6][4] = {
   {0, 1, 0, 2}, {1, 3, 2, 3}, {4, 5, 4, 6}, {5, 7, 6, 7}, {0, 4, 1, 5}, {2, 6, 3, 7}
 };
 
