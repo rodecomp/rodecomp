@@ -71,10 +71,7 @@ bool CRichManKim::IsAlive() {
 void CRichManKim::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& position = (*it)->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
