@@ -221,7 +221,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::Move(int x, int y) {
 // OFFSET: 0x00603DB0
 // FUNCTION: fn_04203
 void UILapineUpgradeBoxWnd::OnLBtnDblClk(int x, int y) {
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex != 0) {
+  if (x >= 101 && x <= 125 && y >= 165 && y <= 189 && this->item.itemIndex != 0) {
     this->SendMsg(this, UM_DECITEM, this->item.itemIndex, 0, 0, 0);
   }
 }
@@ -240,7 +240,7 @@ void UILapineUpgradeBoxWnd::OnLBtnDown(int x, int y) {
   if (y < 17) {
     UIFrameWnd::OnLBtnDown(x, y);
   }
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex > 0) {
+  if (x >= 101 && x <= 125 && y >= 165 && y <= 189 && this->item.itemIndex > 0) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_LAPINE_BOX, this->item, 1, -1);
   }
 }
@@ -274,7 +274,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::OnWheel(int delta) {
 // OFFSET: 0x006040E0
 // FUNCTION: fn_04211
 void UILapineUpgradeBoxWnd::OnRBtnDown(int x, int y) {
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex > 0) {
+  if (x >= 101 && x <= 125 && y >= 165 && y <= 189 && this->item.itemIndex > 0) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
   }
@@ -499,7 +499,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::OnMouseHover(int x, int y) {
 void UILapineUpgradeBoxWnd::OnMouseHover(int x, int y) {
   this->OnMouseMove(x, y);
 
-  if (static_cast<unsigned>(x - 101) <= 24 && static_cast<unsigned>(y - 165) <= 24 && this->item.itemIndex > 0) {
+  if (x >= 101 && x <= 125 && y >= 165 && y <= 189 && this->item.itemIndex > 0) {
     int tipX = 101;
     int tipY = 145;
     this->ToScreen(tipX, tipY);
