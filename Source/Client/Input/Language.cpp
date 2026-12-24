@@ -133,7 +133,7 @@ void CLanguageBase::CopySelection() {
       if (!this->password) {
         std::memcpy(data, this->text.c_str() + begin, end - begin);
       } else {
-        std::memset(data, '*', static_cast<std::uint32_t>(this->text.size()) - static_cast<std::uint32_t>(begin));
+        std::memset(data, '*', this->text.size() - static_cast<std::uint32_t>(begin));
       }
 
       data[std::abs(this->cursor - this->anchor)] = 0;
@@ -208,7 +208,7 @@ void CLanguageBase::SetPassword(unsigned char value) {
 // FUNCTION: fn_17787
 void CLanguageBase::MoveForward() {
   const unsigned position = static_cast<unsigned>(this->cursor);
-  const unsigned length = static_cast<unsigned>(this->text.size());
+  const unsigned length = this->text.size();
   if (position == length) {
     return;
   }
