@@ -47,9 +47,9 @@ void CRendererDX9::SetLighting(const float* direction, const float* diffuse, con
 // FUNCTION: fn_02214
 void CRendererDX9::ClearDepth(int clearColor) {
   if (clearColor) {
-    this->nativeDevice->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, 0xFF000000u, 1.0f, 0);
+    this->nativeDevice->Clear(0, nullptr, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER, D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
   } else {
-    this->nativeDevice->Clear(0, nullptr, D3DCLEAR_ZBUFFER, 0xFF000000u, 1.0f, 0);
+    this->nativeDevice->Clear(0, nullptr, D3DCLEAR_ZBUFFER, D3DCOLOR_XRGB(0, 0, 0), 1.0f, 0);
   }
 }
 
