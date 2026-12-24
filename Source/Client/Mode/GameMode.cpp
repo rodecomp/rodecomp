@@ -1523,7 +1523,7 @@ std::string CGameMode::GetActiveSkillEffectTimeText(int skillId, int* activeSkil
 
     int remainingSeconds;
     if (g_replayAnimationScaling != 0) {
-      const int remainingMilliseconds = static_cast<int>(expiration) - static_cast<int>(Replay::Instance().elapsed);
+      const int remainingMilliseconds = static_cast<int>(expiration) - Replay::Instance().elapsed;
       if (remainingMilliseconds < 1000) {
         remainingSeconds = 0;
       } else {
@@ -5702,7 +5702,7 @@ void CGameMode::RequestAdminStatus() {
 
   AdminStatusRequestPacket packet = {};
   packet.id = ID_CZ_REQ_GIVE_MANNER_POINT;
-  packet.accountId = static_cast<std::uint32_t>(g_session.m_aid);
+  packet.accountId = g_session.m_aid;
   packet.requestType = MP_SELF;
   packet.requestValue = 0xA;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(ID_CZ_REQ_GIVE_MANNER_POINT), &packet);
@@ -6155,7 +6155,7 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      if (static_cast<int>(header.bytes) > 0) {
+      if (header.bytes > 0) {
         record.resize(header.bytes, 0);
       }
 
@@ -6795,7 +6795,7 @@ unsigned CGameMode::ReadReplayGuildInfo(const std::vector<unsigned char>& data) 
       header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(data.data() + offset);
       offset += 6;
 
-      if (static_cast<int>(header.bytes) > 0) {
+      if (header.bytes > 0) {
         record.resize(header.bytes, 0);
       }
 
