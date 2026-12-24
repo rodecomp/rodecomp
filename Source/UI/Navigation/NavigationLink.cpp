@@ -804,7 +804,12 @@ CCreateLineInfo::CCreateLineInfo(
   int outlineColorValue, bool shadow, int shadowColorValue, unsigned char align
 )
     : m_align(align), m_newSegment(true), m_height(0) {
-  if (parent && (this->m_parent = parent, text)) {
+  if (!parent) {
+    return;
+  }
+
+  this->m_parent = parent;
+  if (text) {
     this->m_text = text;
     this->m_width = width;
     this->m_lineSpacing = lineSpacing;
