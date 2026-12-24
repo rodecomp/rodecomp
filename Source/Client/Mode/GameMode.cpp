@@ -9734,8 +9734,8 @@ void CGameMode::ProcessInput() {
     this->SendMsg(MM_DROP, g_mouse.x, g_mouse.y, 0, 0);
     UIMenuWnd* menu = g_windowMgr.menuWnd;
     if (menu) {
-      if (menu->m_menuFlags) {
-        menu->m_menuFlags = 0;
+      if (menu->m_ignoreRelease) {
+        menu->m_ignoreRelease = 0;
       } else {
         g_windowMgr.CloseWindow(WID_MENUWND);
       }

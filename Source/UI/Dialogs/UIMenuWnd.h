@@ -17,7 +17,7 @@ public:
   /* 00C0 */ std::vector<std::string> m_items;
   /* 00CC */ std::uint32_t m_targetWindowId;
   /* 00D0 */ std::vector<std::uint32_t> m_colors;
-  /* 00DC */ unsigned char m_menuFlags;
+  /* 00DC */ unsigned char m_ignoreRelease;
 
   void Move(int x, int y) override;
   void OnCreate(int width, int height) override;

@@ -91,7 +91,7 @@ void UIEquipWnd::DrawDamageSkinPage() {
     }
     if (g_session.m_damageSkinIndex == index) {
       DrawFormattedBitmap(this, slot * 68 + 6, 58, true, "유저인터페이스\\showdamage\\btn_damage_pick.bmp");
-    } else if (this->m_hoverSlot == index) {
+    } else if (this->m_selectedSlot == index) {
       DrawFormattedBitmap(this, slot * 68 + 6, 58, true, "유저인터페이스\\showdamage\\btn_damage_press.bmp");
     } else {
       DrawFormattedBitmap(this, slot * 68 + 6, 58, true, "유저인터페이스\\showdamage\\btn_damage.bmp");

@@ -30,7 +30,7 @@ public:
   void OnCreate(int width, int height) override;
   /* 00B4 */ int m_viewOther;
   /* 00B8 */ int m_highlight[3];
-  /* 00C4 */ int m_show;
+  /* 00C4 */ int m_restoreHeight;
   /* 00C8 */ EquipWndInfo* m_placement;
   /* 00CC */ UIBitmapButton* m_viewButton;
   /* 00D0 */ UIBitmapButton* m_otherButton;
@@ -62,7 +62,7 @@ public:
   /* 0140 */ UIRadioBtn* damageSkinRadios[4];
   /* 0150 */ int padding_0150;
   /* 0154 */ int m_firstSlot;
-  /* 0158 */ int m_hoverSlot;
+  /* 0158 */ int m_selectedSlot;
   /* 015C */ int damageSkinMode;
   /* 0160 */ std::vector<std::string> m_damageSkinNames;
   /* 016C */ std::vector<std::string> m_damageSkinIcons;

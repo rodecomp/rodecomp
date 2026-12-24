@@ -340,7 +340,7 @@ UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swa
   }
   this->m_firstSlot = 0;
   this->damageSkinMode = g_session.m_damageSkinMode;
-  this->m_hoverSlot = g_session.m_damageSkinIndex;
+  this->m_selectedSlot = g_session.m_damageSkinIndex;
   this->m_damageSkinNames.reserve(g_session.damageSkinCount);
   this->m_damageSkinIcons.reserve(g_session.damageSkinCount);
 }
@@ -2169,8 +2169,8 @@ void UIEquipWnd::OnLBtnUp(int x, int y) {
   }
 
   const int slot = this->DamageSkinSlotAt(x, y);
-  if (slot >= 0 && this->m_hoverSlot != slot) {
-    this->m_hoverSlot = slot;
+  if (slot >= 0 && this->m_selectedSlot != slot) {
+    this->m_selectedSlot = slot;
   }
 }
 
@@ -3469,7 +3469,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(notice.c_str()), 0, 0, 0);
         menu->SendMsg(nullptr, UM_SET_CALLER_WID, WID_EQUIPWND, 0, 0, 0);
         menu->SendMsg(nullptr, UM_ADJUSTSIZE, 0, 0, 0, 0);
-        static_cast<UIMenuWnd*>(menu)->m_menuFlags = 1;
+        static_cast<UIMenuWnd*>(menu)->m_ignoreRelease = 1;
         int x = g_mouse.x + 1;
         int y = g_mouse.y + 1;
         if (x < 1) {
@@ -3500,9 +3500,9 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     case ID_MINI: {
       const int height = this->geometry.height;
       if (height == 17) {
-        this->Resize(this->geometry.width, this->m_show);
+        this->Resize(this->geometry.width, this->m_restoreHeight);
       } else {
-        this->m_show = height;
+        this->m_restoreHeight = height;
         this->Resize(this->geometry.width, 17);
       }
       g_windowMgr.StoreSnapRectangle(this);
@@ -3562,19 +3562,19 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       break;
     }
     case ID_APPLY: {
-      if (this->m_hoverSlot >= 0) {
-        g_session.m_damageSkinIndex = this->m_hoverSlot;
+      if (this->m_selectedSlot >= 0) {
+        g_session.m_damageSkinIndex = this->m_selectedSlot;
       }
       g_session.m_damageSkinMode = this->damageSkinMode;
       const char* resourceName = nullptr;
       const char* damageSpriteName = nullptr;
       const char* damageSkinAuxiliaryName = nullptr;
-      g_session.m_hotkeyScript->Call("GetDamageResourceName", "d>sss", this->m_hoverSlot, &resourceName, &damageSpriteName, &damageSkinAuxiliaryName);
+      g_session.m_hotkeyScript->Call("GetDamageResourceName", "d>sss", this->m_selectedSlot, &resourceName, &damageSpriteName, &damageSkinAuxiliaryName);
       g_session.m_damageResourceName = resourceName;
       g_session.damageSpriteName = damageSpriteName;
       g_session.damageSkinAuxiliaryName = damageSkinAuxiliaryName;
       int millionUnit = 0;
-      g_session.m_hotkeyScript->Call("GetDamageMillionUnit", "d>d", this->m_hoverSlot, &millionUnit);
+      g_session.m_hotkeyScript->Call("GetDamageMillionUnit", "d>d", this->m_selectedSlot, &millionUnit);
       g_session.m_damageMillionUnit = millionUnit;
       break;
     }
@@ -3721,7 +3721,7 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->AddChild(this->m_otherButton);
   }
 
-  this->m_show = this->geometry.height;
+  this->m_restoreHeight = this->geometry.height;
   this->m_highlight[0] = -1;
   this->m_highlight[1] = -1;
   this->m_highlight[2] = -1;
@@ -5347,7 +5347,7 @@ void UIEquipWnd::StoreInfo() {
     this->m_placement->height = this->geometry.height;
     this->m_placement->x = this->geometry.x;
     this->m_placement->y = this->geometry.y;
-    this->m_placement->contentHeight = this->m_show;
+    this->m_placement->contentHeight = this->m_restoreHeight;
   }
 }
 
@@ -8075,7 +8075,7 @@ __declspec(noinline) UICardItemIllustWnd::~UICardItemIllustWnd() = default;
 // OFFSET: 0x008C8390
 // FUNCTION: fn_11953
 UIMenuWnd::UIMenuWnd()
-    : UIFrameWnd(0), m_menuId(10041), m_selected(-1), m_itemHeight(14), m_targetWindowId(0), m_menuFlags(0) {
+    : UIFrameWnd(0), m_menuId(10041), m_selected(-1), m_itemHeight(14), m_targetWindowId(0), m_ignoreRelease(0) {
 }
 
 // OFFSET: 0x008CB120
