@@ -1746,13 +1746,9 @@ void UINewSkillListWnd::DrawSkillTree() {
         this->DrawBitmap(x + 4, y + 44, bitmap, true);
       }
 
-      const int planned = this->SkillValueOf(static_cast<int>(it->id));
-      const CSkillInfo* current = g_session.m_skillBundle.FindGrouped(it->id);
-      if (current) {
-        const int added = std::max(0, planned - current->learnedLevel);
-        if (added > 0) {
-          this->DrawTextAt(x + 30, y + 44, FormatString("+%d", added), 0, 0, 11, 0xFF, 0, 0);
-        }
+      const int added = this->AddedSkillLevel(static_cast<int>(it->id));
+      if (added > 0) {
+        this->DrawTextAt(x + 30, y + 44, FormatString("+%d", added), 0, 0, 11, 0xFF, 0, 0);
       }
     }
 
@@ -1771,6 +1767,7 @@ void UINewSkillListWnd::DrawSkillTree() {
       this->DrawOutlinedText(textX, textY, value, 0, color, 0xFFFFFF, 0, 11, 1, 0);
     };
     const bool usesLevel = CSkillInfo::UsesLevel(static_cast<int>(it->id));
+    const int left = x + 4;
     if (level != 0) {
       if (usesLevel) {
         int useLevel = g_session.UseLevel(static_cast<int>(it->id));
@@ -1785,12 +1782,9 @@ void UINewSkillListWnd::DrawSkillTree() {
         drawLevel(textX, " / ", (shade << 8 | shade) << 8 | shade);
         textX += this->TextWidth(" / ", 0, 0, 11, 1, 0);
 
-        const std::uint32_t id = it->id;
+        const std::uint32_t& id = it->id;
         int target = this->SkillValueOf(static_cast<int>(id));
-        const int grouped = g_session.m_skillBundle.GroupedLevel(id);
-        if (target < grouped) {
-          target = grouped;
-        }
+        target = std::max(target, g_session.m_skillBundle.GroupedLevel(id));
         const CSkillInfo* extra = g_session.m_skillBundle.FindExtra(id);
         if (extra && target < extra->level) {
           target = extra->level;
@@ -1799,7 +1793,7 @@ void UINewSkillListWnd::DrawSkillTree() {
         drawLevel(textX, text, (blue << 8 | green) << 8 | red);
       } else {
         std::sprintf(text, "%d", it->level);
-        const int textX = (24 - this->TextWidth(text, 0, 0, 11, 1, 0)) / 2 + x + 4;
+        const unsigned textX = left + (24 - this->TextWidth(text, 0, 0, 11, 1, 0)) / 2;
         drawLevel(textX, text, (blue << 8 | green) << 8 | red);
       }
     }
