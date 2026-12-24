@@ -271,6 +271,11 @@ void UINewSelectCharWnd::LoadCurrentSlot() {
   }
 }
 
+// INLINED
+static CharacterInfo* QueryCharacterInfo(int slot) {
+  return reinterpret_cast<CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, slot, 0, 0, 0));
+}
+
 // OFFSET: 0x007D52B0
 // FUNCTION: fn_09590
 void UINewSelectCharWnd::OnCreate(int width, int height) {
@@ -462,17 +467,18 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
   for (int index = 0; index < 12; ++index) {
     this->m_slotButtons[index] = new UIStaticText();
     this->m_slotButtons[index]->SetFont(0, 11, 0, 0);
-    this->m_slotButtons[index]->SetSize(107, 15);
     if (index == 11) {
+      this->m_slotButtons[index]->SetSize(107, 15);
       this->m_slotButtons[index]->Move(868, 116);
     } else {
+      this->m_slotButtons[index]->SetSize(107, 15);
       this->m_slotButtons[index]->Move(868, index * 17 + 133);
     }
     this->AddChild(this->m_slotButtons[index]);
   }
 
   for (int index = 0; index < this->m_totalSlots; ++index) {
-    CharacterInfo* character = reinterpret_cast<CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
+    CharacterInfo* character = QueryCharacterInfo(index);
     if (character != nullptr) {
       if (character->sex == 'c') {
         character->sex = static_cast<unsigned char>(g_session.m_sex);
@@ -554,7 +560,7 @@ void UINewSelectCharWnd::OnCreate(int width, int height) {
     this->AddChild(name);
     this->m_characterWindows[column] = name;
 
-    const CharacterInfo* character = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, index, 0, 0, 0));
+    const CharacterInfo* character = QueryCharacterInfo(index);
     if (character != nullptr) {
       name->SetTextFitted(character->name);
       name->Move((column % 5) * 157 + 88 - this->TextWidth(name->GetText().c_str(), 0, 0, 12, 0, 0) / 2, (column / 5) * 195 + 189);
