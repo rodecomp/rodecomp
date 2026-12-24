@@ -909,7 +909,7 @@ int UIImgMenu::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, s
 // FUNCTION: fn_11541
 int UIBmpRadioBtn::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t, std::intptr_t, std::intptr_t) {
   if (message == UM_SETSTATE) {
-    this->geometry.state = static_cast<std::uint32_t>(argument1);
+    this->geometry.state = argument1;
     this->Invalidate();
   }
   return 0;

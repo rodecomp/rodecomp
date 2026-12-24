@@ -54,7 +54,7 @@ void UINewChatWnd::ToggleInput() {
     this->m_inputEdit->SetText("");
 
     if (!g_windowMgr.chatModeChanged) {
-      this->ResizeRows(static_cast<int>(this->geometry.state));
+      this->ResizeRows(this->geometry.state);
     }
 
     g_windowMgr.SetPressedWindowRoot(this->m_inputEdit);

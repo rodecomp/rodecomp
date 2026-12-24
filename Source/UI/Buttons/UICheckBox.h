@@ -3,7 +3,7 @@
 
 #include "UI/Buttons/UIButton.h"
 
-enum CheckBoxState : unsigned int {
+enum CheckBoxState {
   CHECKBOX_UNCHECKED = 0,
   CHECKBOX_CHECKED = 1,
 };

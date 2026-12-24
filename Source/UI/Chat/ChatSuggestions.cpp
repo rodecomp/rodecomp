@@ -150,7 +150,7 @@ void UINewChatWnd::ResizeRows(int count) {
   if (rowCount < 0) {
     rowCount = 15;
   }
-  chat.geometry.state = static_cast<unsigned>(rowCount);
+  chat.geometry.state = rowCount;
   chat.Invalidate();
   const int previousHeight = chat.geometry.height;
   if (rowCount != 0) {

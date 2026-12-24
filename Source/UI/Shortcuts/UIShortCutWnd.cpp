@@ -655,7 +655,7 @@ void UINewChatWnd::OnMouseMove(int x, int y) {
 // FUNCTION: fn_12695
 void UINewChatWnd::OnLBtnDown(int x, int y) {
   if (y >= 1 && y <= 20) {
-    if (static_cast<int>(this->geometry.state) <= 0) {
+    if (this->geometry.state <= 0) {
       return;
     }
 
@@ -709,7 +709,7 @@ void UINewChatWnd::Paint() {
     this->DrawBitmap(0, this->geometry.height - background->image.height, background, false);
   }
 
-  if (static_cast<int>(this->geometry.state) > 0) {
+  if (this->geometry.state > 0) {
     if (g_windowMgr.chatModeChanged) {
       const char* chatModeName = g_windowMgr.inputSuggestionsEnabled ? "유저인터페이스\\basic_interface\\chatmode_on.bmp" : "유저인터페이스\\basic_interface\\chatmode_off.bmp";
       auto* chatMode = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(chatModeName)));
@@ -1464,9 +1464,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
   if (height <= this->m_inputAreaHeight) {
     this->geometry.state = 0;
   } else {
-    const int reserved = static_cast<int>(this->geometry.state) + (this->m_inputOffsetY + 74);
+    const int reserved = this->geometry.state + (this->m_inputOffsetY + 74);
     this->geometry.state = (height - reserved) / 42 + 1;
-    if (static_cast<int>(this->geometry.state) > 4) {
+    if (this->geometry.state > 4) {
       this->geometry.state = 4;
     }
   }

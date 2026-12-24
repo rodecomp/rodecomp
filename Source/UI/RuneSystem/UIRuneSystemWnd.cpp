@@ -297,7 +297,7 @@ void UIRuneSystemTab::OnLBtnDown(int x, int) {
   index = index > 0 ? index : 0;
   index = index < this->m_count - 1 ? index : this->m_count - 1;
 
-  if (index < 3 && static_cast<int>(this->geometry.state) != index) {
+  if (index < 3 && this->geometry.state != index) {
     this->geometry.state = index;
     this->Invalidate();
     this->parent->SendMsg(this, UM_TAB, this->geometry.state, 0, 0, 0);

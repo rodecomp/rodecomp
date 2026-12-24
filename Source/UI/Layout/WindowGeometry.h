@@ -13,7 +13,7 @@ struct WindowGeometry {
   /* 0024 */ CDCBitmap* surface;
   /* 0028 */ int visible;
   /* 002C */ int id;
-  /* 0030 */ std::uint32_t state;
+  /* 0030 */ int state;
   /* 0034 */ std::uint32_t animationFrame;
   /* 0038 */ std::uint32_t targetAlpha;
   /* 003C */ std::uint32_t alphaStart;

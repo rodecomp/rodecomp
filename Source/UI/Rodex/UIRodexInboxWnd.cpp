@@ -1094,7 +1094,7 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     case ID_CHECK: {
       int checked = 0;
       for (int i = 0; i < 6; ++i) {
-        if (static_cast<int>(this->checks[i]->geometry.state) > static_cast<int>(CHECKBOX_UNCHECKED)) {
+        if (this->checks[i]->geometry.state > CHECKBOX_UNCHECKED) {
           ++checked;
         }
       }

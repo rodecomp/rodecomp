@@ -706,7 +706,7 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
     if (g_windowMgr.chatWndStickOn != 0) {
       int rows = a == 0 ? 1 : -1;
       if (this->geometry.state != 0) {
-        rows = static_cast<int>(this->geometry.state) + rows * 3;
+        rows = this->geometry.state + rows * 3;
       }
       if (rows > 0) {
         rows = rows / 3 * 3 + 1;
