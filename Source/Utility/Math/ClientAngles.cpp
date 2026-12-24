@@ -675,19 +675,19 @@ void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion) {
   const float wy = quaternion.w * quaternion.y;
   const float wz = quaternion.w * quaternion.z;
 
-  result.values[0] = 1.0f - 2.0f * (yy + zz);
-  result.values[1] = 2.0f * (xy - wz);
-  result.values[2] = 2.0f * (xz + wy);
+  result.v11 = 1.0f - 2.0f * (yy + zz);
+  result.v12 = 2.0f * (xy - wz);
+  result.v13 = 2.0f * (xz + wy);
 
-  result.values[3] = 2.0f * (xy + wz);
-  result.values[4] = 1.0f - 2.0f * (xx + zz);
-  result.values[5] = 2.0f * (yz - wx);
+  result.v21 = 2.0f * (xy + wz);
+  result.v22 = 1.0f - 2.0f * (xx + zz);
+  result.v23 = 2.0f * (yz - wx);
 
-  result.values[6] = 2.0f * (xz - wy);
-  result.values[7] = 2.0f * (yz + wx);
-  result.values[8] = 1.0f - 2.0f * (xx + yy);
+  result.v31 = 2.0f * (xz - wy);
+  result.v32 = 2.0f * (yz + wx);
+  result.v33 = 1.0f - 2.0f * (xx + yy);
 
-  result.values[9] = result.values[10] = result.values[11] = 0.0f;
+  result.v41 = result.v42 = result.v43 = 0.0f;
 }
 
 // OFFSET: 0x005560D0
@@ -731,22 +731,22 @@ void matrix::MakeInverseScaled(const matrix& source) {
 // OFFSET: 0x00556A70
 // FUNCTION: fn_48538
 void matrix::MakeView(const vector3d& from, const vector3d& viewDir, const vector3d& up, const vector3d& right) {
-  m[0][0] = right.x;
-  m[1][0] = right.y;
-  m[2][0] = right.z;
-  m[0][1] = up.x;
-  m[1][1] = up.y;
-  m[2][1] = up.z;
-  m[0][2] = viewDir.x;
-  m[1][2] = viewDir.y;
-  m[2][2] = viewDir.z;
-  m[3][0] = DotProduct(right, from);
-  m[3][1] = DotProduct(up, from);
-  m[3][2] = DotProduct(viewDir, from);
+  v11 = right.x;
+  v21 = right.y;
+  v31 = right.z;
+  v12 = up.x;
+  v22 = up.y;
+  v32 = up.z;
+  v13 = viewDir.x;
+  v23 = viewDir.y;
+  v33 = viewDir.z;
+  v41 = DotProduct(right, from);
+  v42 = DotProduct(up, from);
+  v43 = DotProduct(viewDir, from);
 
-  m[3][0] = -m[3][0];
-  m[3][1] = -m[3][1];
-  m[3][2] = -m[3][2];
+  v41 = -v41;
+  v42 = -v42;
+  v43 = -v43;
 }
 
 // OFFSET: 0x00555830
@@ -954,16 +954,16 @@ void matrix::MakeYAxisBasis(vector3d direction) {
   CrossProduct(viewDir, right, direction);
   Normalize(viewDir);
 
-  m[0][0] = right.x;
-  m[0][1] = right.y;
-  m[0][2] = right.z;
-  m[1][0] = direction.x;
-  m[1][1] = direction.y;
-  m[1][2] = direction.z;
-  m[2][0] = viewDir.x;
-  m[2][1] = viewDir.y;
-  m[2][2] = viewDir.z;
-  m[3][0] = 0.0f;
-  m[3][1] = 0.0f;
-  m[3][2] = 0.0f;
+  v11 = right.x;
+  v12 = right.y;
+  v13 = right.z;
+  v21 = direction.x;
+  v22 = direction.y;
+  v23 = direction.z;
+  v31 = viewDir.x;
+  v32 = viewDir.y;
+  v33 = viewDir.z;
+  v41 = 0.0f;
+  v42 = 0.0f;
+  v43 = 0.0f;
 }
