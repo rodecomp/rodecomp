@@ -98,7 +98,7 @@ CItem::~CItem() = default;
 // OFFSET: 0x00D8B340
 // FUNCTION: fn_22246
 CItem::CItem() : name() {
-  this->SubD8B5B0();
+  this->InitRenderState();
 }
 
 // OFFSET: 0x00D8B5A0
@@ -108,7 +108,7 @@ void CItem::SubD8B5A0() {
 
 // OFFSET: 0x00D8B5B0
 // FUNCTION: fn_22249
-void CItem::SubD8B5B0() {
+void CItem::InitRenderState() {
   this->render.shadowVisible = 1;
   this->render.trackBounds = 1;
   this->render.scale = 1.0f;

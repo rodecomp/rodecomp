@@ -20,7 +20,7 @@ public:
   CItem();
   ~CItem() override;
   void SubD8B5A0();
-  void SubD8B5B0();
+  void InitRenderState();
   bool OnProcess() override;
   int GetGradeDropEffect(int grade) const;
   int GetRandomOptionEffect(int count) const;
