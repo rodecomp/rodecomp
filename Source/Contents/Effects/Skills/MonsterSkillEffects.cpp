@@ -243,7 +243,7 @@ bool CSprArrowEffect::IsAlive() {
 // OFFSET: 0x0070C800
 // FUNCTION: fn_07138
 void CSprArrowEffect::OnProcess() {
-  const float ticks = static_cast<float>((timeGetTime() - static_cast<unsigned int>(this->startTick)) / 24.0);
+  const float ticks = static_cast<float>((timeGetTime() - this->startTick) / 24.0);
   float delay = this->delayFrames;
   if (ticks < delay) {
     return;
@@ -2732,7 +2732,7 @@ void CNewCloudKillEffect::OnProcess() {
   const unsigned int now = timeGetTime();
 
   for (auto it = this->circleEmitters.begin(); it != this->circleEmitters.end(); ++it) {
-    if (now - static_cast<unsigned int>(this->circleResetTime) > 5000) {
+    if (now - this->circleResetTime > 5000) {
       CParticle* particle = *it;
       particle->alpha = 0xFF;
       particle->angle = 0.0f;
@@ -2745,20 +2745,20 @@ void CNewCloudKillEffect::OnProcess() {
     --(*it)->elapsedFrames;
   }
 
-  if (now - static_cast<unsigned int>(this->circleResetTime) > 5000) {
-    this->circleResetTime = static_cast<int>(timeGetTime());
+  if (now - this->circleResetTime > 5000) {
+    this->circleResetTime = timeGetTime();
   }
 
   for (auto it = this->cloudEmitters.begin(); it != this->cloudEmitters.end(); ++it) {
-    if (now - static_cast<unsigned int>(this->cloudResetTime) > 5000) {
+    if (now - this->cloudResetTime > 5000) {
       ResetCloudParticle(*it);
     }
 
     UpdateCloudParticle(*it);
   }
 
-  if (now - static_cast<unsigned int>(this->cloudResetTime) > 5000) {
-    this->cloudResetTime = static_cast<int>(timeGetTime());
+  if (now - this->cloudResetTime > 5000) {
+    this->cloudResetTime = timeGetTime();
   }
 
   for (auto it = this->smokeEmitters.begin(); it != this->smokeEmitters.end(); ++it) {
@@ -4060,8 +4060,8 @@ void CNewCloudKillEffect::CreateSmokeParticles() {
 // OFFSET: 0x0071D760
 // FUNCTION: fn_07335
 void CNewCloudKillEffect::Open() {
-  this->circleResetTime = static_cast<int>(timeGetTime());
-  this->cloudResetTime = static_cast<int>(timeGetTime());
+  this->circleResetTime = timeGetTime();
+  this->cloudResetTime = timeGetTime();
   this->CreateCircleParticle();
   this->CreateCloudParticles();
   this->CreateSmokeParticles();
@@ -5297,7 +5297,7 @@ void CSprArrowEffect::Open() {
   particle->position.x = position->x;
   particle->position.y = position->y;
   particle->position.z = position->z;
-  this->startTick = static_cast<int>(timeGetTime());
+  this->startTick = timeGetTime();
   this->start.x = position->x;
   this->start.y = position->y;
   this->start.z = position->z;
