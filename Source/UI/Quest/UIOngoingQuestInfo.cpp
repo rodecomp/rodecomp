@@ -457,7 +457,7 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText("QUEST");
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   title->SetFont("Gulim");
   title->SetFontHeight(13);
   title->SetBold(0);
@@ -491,7 +491,7 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->titleText->Move(0, 39);
   this->titleText->SetText("");
   this->titleText->SetFitText(1);
-  this->titleText->SetAlign(6, 0);
+  this->titleText->SetAlign(TA_CENTER, TA_TOP);
   this->titleText->SetFont("Gulim");
   this->titleText->SetFontHeight(12);
   this->titleText->SetBold(1);
@@ -510,7 +510,7 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   this->dateText->Move(13, 393);
   this->dateText->SetText("");
   this->dateText->SetFitText(0);
-  this->dateText->SetAlign(0, 0);
+  this->dateText->SetAlign(TA_LEFT, TA_TOP);
   this->dateText->SetFont("Gulim");
   this->dateText->SetFontHeight(12);
   this->dateText->SetBold(0);
@@ -549,7 +549,7 @@ void CUIContents::OnCreate(int width, int height) {
   this->title->Move(25, 9);
   this->title->SetText("");
   this->title->SetFitText(0);
-  this->title->SetAlign(0, 0);
+  this->title->SetAlign(TA_LEFT, TA_TOP);
   this->title->SetFont("Gulim");
   this->title->SetFontHeight(12);
   this->title->SetBold(0);
@@ -604,7 +604,7 @@ void CUIRewardItem::OnCreate(int width, int height) {
   this->nameText->Move(46, 5);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
-  this->nameText->SetAlign(0, 0);
+  this->nameText->SetAlign(TA_LEFT, TA_TOP);
   this->nameText->SetFont("Gulim");
   this->nameText->SetFontHeight(12);
   this->nameText->SetBold(0);
@@ -618,7 +618,7 @@ void CUIRewardItem::OnCreate(int width, int height) {
   this->countText->Move(46, 20);
   this->countText->SetText("");
   this->countText->SetFitText(0);
-  this->countText->SetAlign(0, 0);
+  this->countText->SetAlign(TA_LEFT, TA_TOP);
   this->countText->SetFont("Gulim");
   this->countText->SetFontHeight(12);
   this->countText->SetBold(0);
@@ -728,7 +728,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->title->Move(25, 9);
   this->title->SetText("");
   this->title->SetFitText(0);
-  this->title->SetAlign(0, 0);
+  this->title->SetAlign(TA_LEFT, TA_TOP);
   this->title->SetFont("Gulim");
   this->title->SetFontHeight(12);
   this->title->SetBold(0);
@@ -742,7 +742,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->firstLabel->Move(32, 30);
   this->firstLabel->SetText("");
   this->firstLabel->SetFitText(0);
-  this->firstLabel->SetAlign(0, 0);
+  this->firstLabel->SetAlign(TA_LEFT, TA_TOP);
   this->firstLabel->SetFont("Gulim");
   this->firstLabel->SetFontHeight(12);
   this->firstLabel->SetBold(0);
@@ -756,7 +756,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->firstText->Move(110, 30);
   this->firstText->SetText("");
   this->firstText->SetFitText(0);
-  this->firstText->SetAlign(0, 0);
+  this->firstText->SetAlign(TA_LEFT, TA_TOP);
   this->firstText->SetFont("Gulim");
   this->firstText->SetFontHeight(12);
   this->firstText->SetBold(0);
@@ -770,7 +770,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->secondLabel->Move(32, 51);
   this->secondLabel->SetText("");
   this->secondLabel->SetFitText(0);
-  this->secondLabel->SetAlign(0, 0);
+  this->secondLabel->SetAlign(TA_LEFT, TA_TOP);
   this->secondLabel->SetFont("Gulim");
   this->secondLabel->SetFontHeight(12);
   this->secondLabel->SetBold(0);
@@ -784,7 +784,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->secondText->Move(110, 51);
   this->secondText->SetText("");
   this->secondText->SetFitText(0);
-  this->secondText->SetAlign(0, 0);
+  this->secondText->SetAlign(TA_LEFT, TA_TOP);
   this->secondText->SetFont("Gulim");
   this->secondText->SetFontHeight(12);
   this->secondText->SetBold(0);
@@ -798,7 +798,7 @@ void CUIRewards::OnCreate(int width, int height) {
   this->thirdLabel->Move(32, 72);
   this->thirdLabel->SetText("");
   this->thirdLabel->SetFitText(0);
-  this->thirdLabel->SetAlign(0, 0);
+  this->thirdLabel->SetAlign(TA_LEFT, TA_TOP);
   this->thirdLabel->SetFont("Gulim");
   this->thirdLabel->SetFontHeight(12);
   this->thirdLabel->SetBold(0);
