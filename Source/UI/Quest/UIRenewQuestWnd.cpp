@@ -41,6 +41,7 @@
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/ActiveQuestPacket.h"
 #include "Network/Packets/PacketId.h"
 #include "UI/Quest/UIQuestDisplay.h"
 #include "UI/Lists/UIScrollBar.h"
@@ -61,14 +62,6 @@ enum RenewQuestTab : int {
   RENEW_QUEST_TAB_COOLDOWN = 3,
 };
 }
-
-#pragma pack(push, 1)
-struct PACKET_CZ_ACTIVE_QUEST {
-  short packetType;
-  unsigned int questId;
-  unsigned char active;
-};
-#pragma pack(pop)
 
 // GLOBAL: gl_25172
 bool g_renewQuestTitlesPending = true;

@@ -20,17 +20,10 @@
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/ActiveQuestPacket.h"
 #include "Network/Packets/PacketId.h"
 #include <algorithm>
 #include <cstring>
-
-#pragma pack(push, 1)
-struct PACKET_CZ_ACTIVE_QUEST {
-  short packetType;
-  unsigned int questId;
-  unsigned char active;
-};
-#pragma pack(pop)
 
 // OFFSET: 0x00948D10
 // FUNCTION: fn_12881

@@ -24,6 +24,7 @@
 #include "Utility/Cipher/Obfuscate.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "Network/Packets/ActiveQuestPacket.h"
 #include "Network/Packets/PacketId.h"
 #include <cmath>
 #include <cstddef>
@@ -197,19 +198,11 @@ void RenewQuestUI::CUIQuestItem::OnActiveStateChanged(bool active) {
     }
     g_renewQuestMgr->SaveRecommendedActiveList();
   } else {
-#pragma pack(push, 1)
-    struct QuestActivePacket {
-      /* 0000 */ std::int16_t id;
-      /* 0002 */ int questId;
-      /* 0006 */ bool active;
-    };
-#pragma pack(pop)
-
-    QuestActivePacket packet;
-    packet.id = ID_CZ_ACTIVE_QUEST;
+    PACKET_CZ_ACTIVE_QUEST packet;
+    packet.packetType = ID_CZ_ACTIVE_QUEST;
     packet.questId = questId;
     packet.active = active;
-    GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
+    GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
   }
 }
 
