@@ -366,7 +366,7 @@ static __forceinline void AdvanceCloudBody(CStormKickEffect* effect, CParticle* 
 
     const int segment = particle->columnIndex;
     const float radius = particle->animationParameter;
-    const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
+    const int angle = static_cast<int>(static_cast<int>(spread / g_fireflyGroundOffset) * segment + nextRotation) % 360;
     const int tilt = particle->phaseParameter;
     const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
     const float vertical = radius * g_sinTable[tilt];
@@ -452,7 +452,7 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     const int tilt0 = particle->phaseParameter;
     const int segment = particle->columnIndex;
     const float radius = particle->animationParameter;
-    const int angle = static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(spread) / g_fireflyGroundOffset) * segment) + nextRotation) % 360;
+    const int angle = static_cast<int>(static_cast<int>(spread / g_fireflyGroundOffset) * segment + nextRotation) % 360;
     const int tilt = tilt0;
     const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
     const float vertical = radius * g_sinTable[tilt];
