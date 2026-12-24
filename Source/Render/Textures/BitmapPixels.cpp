@@ -351,7 +351,8 @@ std::uint32_t CDCBitmap::BlendPixel(std::uint32_t target, std::uint32_t source) 
   const std::int64_t sourceChannels[3] = {GetBValue(source), GetGValue(source), GetRValue(source)};
   int channels[3] = {};
 
-  for (std::int64_t channel = 0; channel < 3; ++channel) {
+  constexpr std::int64_t channelCount = sizeof(channels) / sizeof(channels[0]);
+  for (std::int64_t channel = 0; channel < channelCount; ++channel) {
     channels[channel] = static_cast<int>(sourceChannels[channel] * sourceAlpha / 255 + targetChannels[channel] * (255 - sourceAlpha) / 255);
   }
 

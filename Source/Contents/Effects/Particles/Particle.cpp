@@ -832,7 +832,8 @@ void ParticleUnused421() {
 // FUNCTION: fn_18836
 void CParticle::SetQuad(RenderVertex* vertices, float top, float bottom, float left, float right) {
   const std::uint32_t color = ((this->alpha << 8 | this->red) << 8 | this->green) << 8 | this->blue;
-  for (int i = 0; i < 4; ++i) {
+  constexpr int quadVertexCount = sizeof(this->vertices) / sizeof(this->vertices[0]);
+  for (int i = 0; i < quadVertexCount; ++i) {
     vertices[i].diffuse = color;
   }
 
@@ -849,7 +850,8 @@ void CParticle::SetQuad(RenderVertex* vertices, float top, float bottom, float l
 // OFFSET: 0x00B3FC80
 // FUNCTION: fn_18837
 void CParticle::InitParticleQuad(RenderVertex* vertices) {
-  for (int i = 0; i < 4; ++i) {
+  constexpr int quadVertexCount = sizeof(this->vertices) / sizeof(this->vertices[0]);
+  for (int i = 0; i < quadVertexCount; ++i) {
     vertices[i].x = (i % 2 == 0) ? -1.0f : 1.0f;
     vertices[i].y = (i < 2) ? 1.0f : -1.0f;
     vertices[i].z = 1.0f;
