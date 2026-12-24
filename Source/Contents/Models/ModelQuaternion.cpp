@@ -80,10 +80,7 @@ void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const 
   this->scaleY = static_cast<float>(1.0 - amount) * first.scaleY + amount * second.scaleY;
   this->scaleZ = static_cast<float>(1.0 - amount) * first.scaleZ + amount * second.scaleZ;
 
-  float magnitude = first.y * second.y;
-  magnitude += first.x * second.x;
-  magnitude += first.z * second.z;
-  magnitude += first.w * second.w;
+  float magnitude = ((first.y * second.y + first.x * second.x) + first.z * second.z) + first.w * second.w;
   bool flip = false;
   if (magnitude < 0.0f) {
     magnitude = -magnitude;
