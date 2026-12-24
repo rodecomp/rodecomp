@@ -1819,10 +1819,10 @@ void CNpc::SetState(int state, bool) {
           this->render.isLieOnGround = false;
           this->render.trackBounds = 1;
           this->SetAction(MONSTER_SPRITE_ACTION_STAND, 4, MT_LOOP);
-          if (this->healthState != PET_PERFORMANCE_NONE) {
+          if (this->pkMode != PET_PERFORMANCE_NONE) {
             int emotion;
             int hungerLevel = g_session.GetPetHungryState(g_session.petHunger);
-            switch (this->healthState) {
+            switch (this->pkMode) {
               case PET_PERFORMANCE1:
                 emotion = g_session.GetPetEmotionNumber(this->GetEffectiveJob(-1), 7, hungerLevel);
                 this->SetAction(PET_SPRITE_ACTION_PERFORMANCE1, 4, MT_ONETIME);
@@ -1846,7 +1846,7 @@ void CNpc::SetState(int state, bool) {
             if (this->render.accountId == g_session.petGid) {
               g_modeMgr.GetGameMode()->SendMsg(MM_PET_ACT, emotion, 0, 0, 0);
             }
-            this->healthState = PET_PERFORMANCE_NONE;
+            this->pkMode = PET_PERFORMANCE_NONE;
             this->render.isMotionFinished = false;
           } else {
             if (this->render.state != ST_STAND) {

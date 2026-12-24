@@ -157,7 +157,7 @@ public:
   /* 02BC */ int bodyState;
   /* 02C0 */ std::uint32_t stateFlags;
   /* 02C4 */ int effectState;
-  /* 02C8 */ int healthState;
+  /* 02C8 */ int pkMode;
   /* 02CC */ unsigned char isRiding;
   /* 02CD */ unsigned char padding_02CD[0x03];
   struct DamageDestPair { float x; float z; };
@@ -361,7 +361,7 @@ static_assert(offsetof(CGameActor, isNeverAnimation) == 0x238);
 static_assert(offsetof(CGameActor, routeStartTick) == 0x254);
 static_assert(offsetof(CGameActor, sex) == 0x260);
 static_assert(offsetof(CGameActor, bodyState) == 0x2BC);
-static_assert(offsetof(CGameActor, healthState) == 0x2C8);
+static_assert(offsetof(CGameActor, pkMode) == 0x2C8);
 static_assert(offsetof(CGameActor, isGroupMemberVisible) == 0x2E4);
 static_assert(offsetof(CGameActor, hasSp) == 0x305);
 static_assert(offsetof(CGameActor, spGaugeValue) == 0x308);

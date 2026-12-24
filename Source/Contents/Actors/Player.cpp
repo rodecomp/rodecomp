@@ -446,7 +446,7 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
   case ST_STAND:
     CGameActor::SetState(ST_STAND, resetPosition);
     this->render.curMotion = this->headDir;
-    if (current == ST_DAMAGE || current == ST_ATTACK || this->healthState != 0 || current == ST_BEGIN_SKILL) {
+    if (current == ST_DAMAGE || current == ST_ATTACK || this->pkMode != 0 || current == ST_BEGIN_SKILL) {
       this->SetAction(SPRITE_ACTION_ATTACKWAIT, 4, MT_LOOP);
     }
     g_modeMgr.GetGameMode()->waitingUseItemAck = 0;
@@ -5187,7 +5187,7 @@ void CPc::SetState(int state, bool resetPosition) {
       this->SetAction(action, 4, MT_LOOP);
       break;
     default:
-      if (this->healthState != 0) {
+      if (this->pkMode != 0) {
         this->SetAction(action, 4, MT_LOOP);
       }
       break;
@@ -5468,7 +5468,7 @@ struct PcStandEntry {
   /* 0038 */ int bodyState;
   /* 003C */ int effectState;
   /* 0040 */ std::uint32_t stateFlags;
-  /* 0044 */ int healthState;
+  /* 0044 */ int pkMode;
   /* 0048 */ int shield;
   /* 004C */ int accessory2;
   /* 0050 */ int accessory3;
@@ -5508,7 +5508,7 @@ struct PcMoveEntry {
   /* 003C */ int bodyState;
   /* 0040 */ int effectState;
   /* 0044 */ std::uint32_t stateFlags;
-  /* 0048 */ int healthState;
+  /* 0048 */ int pkMode;
   /* 004C */ int shield;
   /* 0050 */ int accessory2;
   /* 0054 */ int accessory3;
@@ -5572,7 +5572,7 @@ void CPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -5611,7 +5611,7 @@ void CPc::SendMsg(
     );
     this->SetSprRobe(entry->robe, 0);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     this->gid = entry->gid;
@@ -5668,7 +5668,7 @@ void CPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -5714,7 +5714,7 @@ void CPc::SendMsg(
     );
     this->SetSprRobe(entry->robe, 0);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -5750,7 +5750,7 @@ void CPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
@@ -5783,7 +5783,7 @@ void CPc::SendMsg(
     );
     this->SetSprRobe(entry->robe, 0);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
@@ -5816,7 +5816,7 @@ void CPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
@@ -5843,7 +5843,7 @@ void CPc::SendMsg(
     );
     this->SetSprRobe(entry->robe, 0);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
@@ -5997,7 +5997,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -6034,7 +6034,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -6084,7 +6084,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -6128,7 +6128,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     switch (entry->state) {
@@ -6163,7 +6163,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
@@ -6197,7 +6197,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     mode->CellCenter(entry->startX, entry->startY, this->placement.position.x, this->placement.position.z);
@@ -6228,7 +6228,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
@@ -6252,7 +6252,7 @@ void CGrannyPc::SendMsg(
       entry->accessory3, entry->shield, entry->headPalette, entry->bodyPalette
     );
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->SetHealthState(entry->healthState);
+    this->SetHealthState(entry->pkMode);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {

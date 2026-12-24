@@ -1255,7 +1255,7 @@ struct PcStandEntry {
   /* 0038 */ int bodyState;
   /* 003C */ int effectState;
   /* 0040 */ std::uint32_t stateFlags;
-  /* 0044 */ int healthState;
+  /* 0044 */ int pkMode;
   /* 0048 */ int shield;
   /* 004C */ int accessory2;
   /* 0050 */ int accessory3;
@@ -1290,7 +1290,7 @@ struct PcMoveEntry {
   /* 003C */ int bodyState;
   /* 0040 */ int effectState;
   /* 0044 */ std::uint32_t stateFlags;
-  /* 0048 */ int healthState;
+  /* 0048 */ int pkMode;
   /* 004C */ int shield;
   /* 0050 */ int accessory2;
   /* 0054 */ int accessory3;
@@ -2166,7 +2166,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_ATTR_STATE_CHANGE: {
     const int* states = reinterpret_cast<const int*>(static_cast<std::intptr_t>(b));
     this->SetStatusStates(states[0], states[1], states[2], true);
-    this->healthState = states[3];
+    this->pkMode = states[3];
     break;
   }
   case AM_STANDENTRY: {
@@ -2240,7 +2240,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     } else {
       this->SetState(ST_STAND, 1);
     }
-    this->healthState = entry->healthState;
+    this->pkMode = entry->pkMode;
     if (entry->job == JT_GUILD_FLAG || entry->job == JT_EMPELIUM) {
       this->SetGuildInfo(entry->guildId, entry->guildVersion);
     }
@@ -2269,7 +2269,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->headType = entry->head;
     this->SetSprAct(entry->job, entry->sex, 0);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->healthState = entry->healthState;
+    this->pkMode = entry->pkMode;
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     this->moveSpeed = entry->speed;
@@ -2308,7 +2308,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->headType = entry->head;
     this->SetSprAct(entry->job, entry->sex, 1);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->healthState = entry->healthState;
+    this->pkMode = entry->pkMode;
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {

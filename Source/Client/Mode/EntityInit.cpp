@@ -161,7 +161,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       CGuildMgr* guildMgr = g_guildMgr;
       entry->emblemVersion = static_cast<std::uint16_t>(guildMgr->GetEmblemVersion(actor->GetGdid()));
     }
-    entry->isPkModeOn = actor->healthState != 0;
+    entry->isPkModeOn = actor->pkMode != 0;
     entry->sex = static_cast<std::uint8_t>(actor->sex);
     entry->xSize = static_cast<std::uint8_t>(actor->xSize);
     entry->ySize = static_cast<std::uint8_t>(actor->ySize);
@@ -219,7 +219,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       CGuildMgr* guildMgr = g_guildMgr;
       entry->emblemVersion = static_cast<std::uint16_t>(guildMgr->GetEmblemVersion(actor->GetGdid()));
     }
-    entry->isPkModeOn = actor->healthState != 0;
+    entry->isPkModeOn = actor->pkMode != 0;
     entry->sex = static_cast<std::uint8_t>(actor->sex);
     entry->xSize = static_cast<std::uint8_t>(actor->xSize);
     entry->ySize = static_cast<std::uint8_t>(actor->ySize);
@@ -268,7 +268,7 @@ namespace {
     entry.guildId = actor->GetGdid();
     CGuildMgr* guildMgr = g_guildMgr;
     entry.guildVersion = static_cast<short>(guildMgr->GetEmblemVersion(actor->GetGdid()));
-    entry.pkMode = actor->healthState != 0;
+    entry.pkMode = actor->pkMode != 0;
     entry.sex = static_cast<unsigned char>(actor->sex);
     entry.xSize = static_cast<unsigned char>(actor->xSize);
     entry.ySize = static_cast<unsigned char>(actor->ySize);

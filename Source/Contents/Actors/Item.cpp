@@ -66,7 +66,7 @@ void CItem::SetRenderInfo(const float* bounds, float x, float y) {
     info->corners[1].z = bounds[4] + 300.0f;
     info->accountId = this->itemAid;
     info->job = ItemPickJob;
-    info->healthState = 0;
+    info->pkMode = 0;
     info->kind = ACTOR_PICK_ITEM;
 
     const int width = static_cast<int>(info->corners[1].x - info->corners[0].x);

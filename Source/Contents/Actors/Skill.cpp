@@ -255,7 +255,7 @@ void CSkill::SetRenderInfo(const float* box, float x, float y) {
     info->corners[1].z = box[4] + 350.0f;
     info->accountId = this->skillAid;
     info->job = this->GetEffectiveJob(-1);
-    info->healthState = 0;
+    info->pkMode = 0;
     info->kind = ACTOR_PICK_GROUND_SKILL;
 
     const int width = static_cast<int>(info->corners[1].x - info->corners[0].x);

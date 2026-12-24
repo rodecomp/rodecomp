@@ -507,7 +507,7 @@ void CRenderObject::SetAnimationSpeed(float speed) {
 // OFFSET: 0x00CC2810
 // FUNCTION: fn_21142
 void CGameActor::SetHealthState(int value) {
-  this->healthState = value;
+  this->pkMode = value;
 }
 
 // OFFSET: 0x00CBF970
@@ -943,7 +943,7 @@ void CGameActor::SetRenderInfo(const float* bounds, float x, float y) {
       info->corners[1].z = depth + bounds[4];
       info->accountId = this->render.accountId;
       info->job = this->GetEffectiveJob(-1);
-      info->healthState = this->healthState;
+      info->pkMode = this->pkMode;
       if (this->objectType == NPC_PET_TYPE) {
         info->kind = ACTOR_PICK_PET;
       } else if (g_session.IsCompanionJob(this->GetEffectiveJob(-1))) {
