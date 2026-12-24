@@ -109,7 +109,7 @@ void UINewSkillListWnd::StoreInfo() {
 void UINewSkillListWnd::OnWheel(int delta) {
   UIWindow* window = g_windowMgr.LookupWindow(WID_SKILLDESCRIBEWND);
   if (window && window->geometry.visible) {
-    static_cast<UINewSkillListWnd*>(window)->m_scrollBar->OnWheel(delta);
+    static_cast<UISkillDescribeWnd*>(window)->m_viewer->OnWheel(delta);
     return;
   }
 
