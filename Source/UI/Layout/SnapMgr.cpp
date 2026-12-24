@@ -6,6 +6,10 @@
 
 #include <cstdlib>
 
+namespace {
+  enum : int { snapLeft = 0, snapTop = 1, snapRight = 2, snapBottom = 3, snapNoSide = -1 };
+}
+
 // STATIC: 0x01334698
 // GLOBAL: gl_21916
 int g_snapOppositeSide[4] = {2, 3, 0, 1};
@@ -24,7 +28,7 @@ bool SnapObject::ContainsUpward(SnapObject* target) {
     return true;
   }
 
-  for (auto next = this->edges[1].begin(); next != this->edges[1].end(); ++next) {
+  for (auto next = this->edges[snapTop].begin(); next != this->edges[snapTop].end(); ++next) {
     if ((*next)->ContainsUpward(target)) {
       return true;
     }
@@ -205,28 +209,28 @@ int SnapObject::AdjacentSide(const SnapObject& other) const {
   const int otherY = other.window->geometry.y;
 
   if (x == otherX + otherWidth && Overlaps(y, otherY, y + height, otherY + otherHeight)) {
-    return 0;
+    return snapLeft;
   }
 
   if (otherX == x + width && Overlaps(otherY, y, otherY + otherHeight, y + height)) {
-    return 2;
+    return snapRight;
   }
 
   if (y == otherY + otherHeight && Overlaps(x, otherX, x + width, otherX + otherWidth)) {
-    return 1;
+    return snapTop;
   }
 
   if (otherY == y + height && Overlaps(otherX, x, otherX + otherWidth, x + width)) {
-    return 3;
+    return snapBottom;
   }
 
-  return -1;
+  return snapNoSide;
 }
 
 // OFFSET: 0x007E28E0
 // FUNCTION: fn_51806
 void SnapObject::AddEdge(SnapObject* object, int side) {
-  if (side != -1) {
+  if (side != snapNoSide) {
     this->edges[side].push_back(object);
   }
 }
@@ -236,7 +240,7 @@ void SnapObject::AddEdge(SnapObject* object, int side) {
 void SnapObject::Link(SnapObject* object, int side) {
   this->Remove(object);
   object->Remove(this);
-  if (side != -1) {
+  if (side != snapNoSide) {
     this->edges[side].push_back(object);
     object->AddEdge(this, g_snapOppositeSide[side]);
   }
