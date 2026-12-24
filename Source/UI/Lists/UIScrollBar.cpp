@@ -818,7 +818,6 @@ void UIEditCtrl_Custom::PaintText() {
   int x = this->labelOffsetX + 3;
   const int y = this->labelOffsetY + this->textY;
   std::string display;
-  FontCache& fonts = g_fontCache;
 
   if (g_windowMgr.GetHoverWindow() == this) {
     this->Synchronize();
@@ -898,7 +897,6 @@ void UIBasicItemCtrl::DrawItemIcon(int x, int y, int, bool compact) {
 
   if (this->m_item.itemIndex > 0 && this->m_item.quantity != 0) {
     const std::string count = FormatOwnedString("%d", this->m_item.quantity);
-    FontCache& fonts = g_fontCache;
     if (compact) {
       this->DrawTextAt(x + 16, y + 20, count.c_str(), 0, 0, 11, 0, 0, 0);
     } else {
@@ -1760,7 +1758,6 @@ void UIChatHisBox::Paint() {
   const unsigned int visible = static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top);
   const unsigned int end = lineCount < visible ? lineCount : visible;
 
-  FontCache& fonts = g_fontCache;
   for (int index = top; index < static_cast<int>(end); ++index) {
     const int row = index - top;
     if (g_serviceType == ServiceUae && g_windowMgr.tipOfTheDayEnglish) {
