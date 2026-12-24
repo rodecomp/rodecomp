@@ -410,7 +410,7 @@ void UIScrollBar::ResetCursor(int x, int y) {
   if (this->maximum == 0) {
     UIWindow::ResetCursor(x, y);
   } else {
-    g_modeMgr.currentMode->SetCursorAction(2);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
   }
 }
 
@@ -762,7 +762,7 @@ void UIChatHisBox::PlaceNaviLinks(int line) {
     std::vector<UINaviLinkButton*>& row = *it;
     for (unsigned int index = 0; index < row.size(); ++index) {
       UINaviLinkButton* button = row[index];
-      if (button->geometry.id != 438) {
+      if (button->geometry.id != ID_NAVI_LINK) {
         continue;
       }
 
@@ -1838,7 +1838,8 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
 
       if (message == UM_TEXT_LBTN_UP) {
         this->parent->SendMsg(
-          this, 98, reinterpret_cast<std::intptr_t>(this->selectedNode), sender->geometry.x + b, sender->geometry.height / 2 + sender->geometry.y, 0
+          this, UM_TEXT_LBTN_UP, reinterpret_cast<std::intptr_t>(this->selectedNode), sender->geometry.x + b, sender->geometry.height / 2 + sender->geometry.y,
+          0
         );
       }
 
@@ -1856,7 +1857,7 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
     }
     break;
   case UM_MOUSE_HOVER_BTN:
-    g_modeMgr.currentMode->SetCursorAction(0);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
     if (this->dragNode && this->dragNode->id != a) {
       UITreeNode* target = reinterpret_cast<UITreeNode*>(a);
       this->dropNode = target;
@@ -1880,7 +1881,7 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         break;
       }
 
-      g_modeMgr.currentMode->SetCursorAction(2);
+      g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
       UITVTextButton* label = this->dragNode->labelButton;
       this->RemoveNode(this->dragNode, true);
       UITreeNode* previousParent = this->dragNode->parent;
@@ -1893,7 +1894,7 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       this->dragNode->labelButton = label;
       if (this->parent) {
         this->parent->SendMsg(
-          this, 109, reinterpret_cast<std::intptr_t>(this->dragNode), reinterpret_cast<std::intptr_t>(this->dropNode),
+          this, UM_END_DRAG_BTN, reinterpret_cast<std::intptr_t>(this->dragNode), reinterpret_cast<std::intptr_t>(this->dropNode),
           reinterpret_cast<std::intptr_t>(previousParent), 0
         );
       }
