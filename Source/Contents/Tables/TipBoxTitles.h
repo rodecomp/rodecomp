@@ -62,7 +62,7 @@ public:
   __declspec(noinline) void AddParagraph(int id, std::string text);
   TipBoxEntry& SelectRandomTip();
   const TipBoxEntry& GetTip(int id) const;
-  void Sub7ACF50();
+  void UpdateImage();
   bool RegisterLuaFunctions();
   bool IsLastTip() const;
   std::string Title(int id, std::string* abbreviated, int width) const;

@@ -182,7 +182,7 @@ std::string CTipBoxMgr::Title(int id, std::string* abbreviated, int width) const
 
 // OFFSET: 0x007ACF50
 // FUNCTION: fn_09128
-void CTipBoxMgr::Sub7ACF50() {
+void CTipBoxMgr::UpdateImage() {
   if (this->m_currentEntry.bitmapName.empty()) {
     this->m_image.kind = TIP_BOX_IMAGE_NONE;
     return;
@@ -382,7 +382,7 @@ void CTipBoxMgr::SelectTip(int id) {
     this->m_currentEntry = it->second;
   }
 
-  this->Sub7ACF50();
+  this->UpdateImage();
 }
 
 // OFFSET: 0x007AEAF0
