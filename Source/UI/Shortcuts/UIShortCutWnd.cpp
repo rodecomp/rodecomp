@@ -858,7 +858,6 @@ void UIMemorialDunWnd::Paint() {
 
   std::uint32_t color;
   char text[500];
-  const unsigned short codePage = static_cast<unsigned short>(g_textCodePage);
 
   if (g_session.memorialDungeonState != MEMORIAL_DUNGEON_STATE_ENTRY_EXPIRED) {
     char nameColor[10];
