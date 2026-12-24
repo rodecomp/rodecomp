@@ -307,7 +307,7 @@ class CLoginMode : public CMode {
 public:
   CLoginMode();
   virtual ~CLoginMode();
-  void SubD97780(int value);
+  void CheckConnectionTimeout(int value);
   void SendKeepalive();
   void SendExecutableDigest();
   void SendPcBangLogin();

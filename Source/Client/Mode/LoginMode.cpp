@@ -1293,7 +1293,7 @@ void CLoginMode::OnUpdateEx(int value) {
   g_windowMgr.ProcessMouse();
   this->PollInput();
   if (this->running != 0) {
-    this->SubD97780(this->cursorType);
+    this->CheckConnectionTimeout(this->cursorType);
     this->ExpireTooltip();
   }
 
@@ -1336,7 +1336,7 @@ void CLoginMode::OnUpdateEx(int value) {
 
 // OFFSET: 0x00D97780
 // FUNCTION: fn_22302
-void CLoginMode::SubD97780(int value) {
+void CLoginMode::CheckConnectionTimeout(int value) {
   const int timeout = g_serviceType == ServiceThai || g_serviceType == ServicePhilippine ? 0x1D4C0 : 0x3A98;
 
   switch (value) {
@@ -1435,7 +1435,7 @@ void CLoginMode::Update() {
   g_windowMgr.ProcessMouse();
   this->PollInput();
   if (this->running != 0) {
-    this->SubD97780(this->cursorType);
+    this->CheckConnectionTimeout(this->cursorType);
     this->ExpireTooltip();
   }
 
