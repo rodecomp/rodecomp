@@ -379,12 +379,12 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::OnScr
   if (first != -1) {
     if (first < static_cast<int>(row)) {
       const unsigned int shift = row - first;
-      if (shift < static_cast<unsigned int>(this->items.size())) {
+      if (shift < this->items.size()) {
         std::rotate(this->items.begin(), this->items.begin() + shift, this->items.end());
       }
     } else if (first > static_cast<int>(row)) {
       const unsigned int shift = first - row;
-      if (shift < static_cast<unsigned int>(this->items.size())) {
+      if (shift < this->items.size()) {
         std::rotate(this->items.begin(), this->items.end() - shift, this->items.end());
       }
     }
