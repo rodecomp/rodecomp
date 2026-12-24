@@ -270,8 +270,8 @@ void CWorldViewMgr::ClearMarks() {
 
 // OFFSET: 0x006171D0
 // FUNCTION: fn_04382
-WorldViewRecord* CWorldViewMgr::MarkAt(unsigned int index, bool currentWorldOnly) {
-  if (static_cast<int>(index) < 0 || this->marks.size() <= index) {
+WorldViewRecord* CWorldViewMgr::MarkAt(int index, bool currentWorldOnly) {
+  if (index < 0 || this->marks.size() <= index) {
     return nullptr;
   }
 
@@ -284,8 +284,8 @@ WorldViewRecord* CWorldViewMgr::MarkAt(unsigned int index, bool currentWorldOnly
 
 // OFFSET: 0x00617220
 // FUNCTION: fn_04383
-int* CWorldViewMgr::MarkAreaAt(unsigned int index, bool currentWorldOnly) {
-  if (static_cast<int>(index) < 0 || this->marks.size() <= index) {
+int* CWorldViewMgr::MarkAreaAt(int index, bool currentWorldOnly) {
+  if (index < 0 || this->marks.size() <= index) {
     return nullptr;
   }
 
@@ -372,8 +372,8 @@ void CWorldViewMgr::ClearLevels() {
 
 // OFFSET: 0x00617730
 // FUNCTION: fn_04388
-int* CWorldViewMgr::LevelAreaAt(int& kind, unsigned int index, bool currentWorldOnly) {
-  if (static_cast<int>(index) < 0 || this->levels.size() <= index) {
+int* CWorldViewMgr::LevelAreaAt(int& kind, int index, bool currentWorldOnly) {
+  if (index < 0 || this->levels.size() <= index) {
     return nullptr;
   }
 

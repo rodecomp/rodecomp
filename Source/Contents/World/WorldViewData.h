@@ -152,14 +152,14 @@ public:
   WorldViewRecord* FindMark(const char* name);
   bool AddMark(const char* name);
   void ClearMarks();
-  WorldViewRecord* MarkAt(unsigned int index, bool currentWorldOnly);
-  int* MarkAreaAt(unsigned int index, bool currentWorldOnly);
+  WorldViewRecord* MarkAt(int index, bool currentWorldOnly);
+  int* MarkAreaAt(int index, bool currentWorldOnly);
   int MarkCount();
   int SelectCurrentWorld();
   WorldViewRecord* FindLevel(const char* name);
   bool AddLevel(const char* name, int level);
   void ClearLevels();
-  int* LevelAreaAt(int& kind, unsigned int index, bool currentWorldOnly);
+  int* LevelAreaAt(int& kind, int index, bool currentWorldOnly);
   int LevelCount();
   CWorldViewWorld* CurrentWorld();
   bool IsMapDisplayNameTranslated(const char* mapName);
