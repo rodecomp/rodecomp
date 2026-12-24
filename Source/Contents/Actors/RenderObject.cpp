@@ -1400,7 +1400,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     if (target) {
       target->SendMsg(nullptr, AM_DELETE_MAGIC_TARGET, 0, 0, 0, 0, 0, 0);
     }
-    this->SetAction(action, 5, 1);
+    this->SetAction(action, 5, MT_ONETIME);
     switch (this->GetEffectiveJob(-1)) {
     case JT_ICEWALL:
     case JT_WALLOFTHORN:
@@ -1418,11 +1418,11 @@ void CGameActor::SetState(int state, bool resetPosition) {
   case ST_ATTACK:
   case ST_ATTACK2:
     if (this->shapeShift == SHAPESHIFT_WEREWOLF) {
-      this->SetAction(action, 3, 2);
+      this->SetAction(action, 3, MT_STATIC);
     } else if (this->shapeShift == SHAPESHIFT_WERERAPTOR) {
-      this->SetAction(action, 3, 1);
+      this->SetAction(action, 3, MT_ONETIME);
     } else {
-      this->SetAction(action, 3, 1);
+      this->SetAction(action, 3, MT_ONETIME);
     }
     if (this->render.state != ST_ATTACK2 && this->render.state != ST_ATTACK) {
       CRenderObject* target;
@@ -1460,10 +1460,10 @@ void CGameActor::SetState(int state, bool resetPosition) {
     this->render.isLieOnGround = true;
     this->render.isMotionFinished = false;
     this->render.isMotionFreezed = false;
-    this->SetAction(action, 4, 1);
+    this->SetAction(action, 4, MT_ONETIME);
     break;
   case ST_STAND:
-    this->SetAction(action, 4, 0);
+    this->SetAction(action, 4, MT_LOOP);
     if (!IsObfuscatedMessage(this->render.accountId)) {
       this->render.isMotionFinished = true;
     }
@@ -1471,7 +1471,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
     break;
   case ST_MOVE:
     if (this->isAsuraAttack == 0) {
-      this->SetAction(action, 6, 0);
+      this->SetAction(action, 6, MT_LOOP);
     }
     this->UnRegisterPos();
     break;
@@ -1479,10 +1479,10 @@ void CGameActor::SetState(int state, bool resetPosition) {
     this->isCounter = 0;
     this->render.isMotionFreezed = false;
   case ST_ATTACKWAIT:
-    this->SetAction(action, 6, 1);
+    this->SetAction(action, 6, MT_ONETIME);
     break;
   case ST_THROW:
-    this->SetAction(action, 3, 1);
+    this->SetAction(action, 3, MT_ONETIME);
     this->RegisterPos();
     break;
   case ST_DANCE:
@@ -1663,7 +1663,7 @@ void CGameActor::SetState(int state, bool resetPosition) {
   case ST_UNKNOWN_54:
   case ST_UNKNOWN_58:
   case ST_UNKNOWN_59:
-    this->SetAction(action, 3, 1);
+    this->SetAction(action, 3, MT_ONETIME);
     break;
   case ST_RL_FALLEN_ANGEL:
     this->render.sequenceInterval = 20;
