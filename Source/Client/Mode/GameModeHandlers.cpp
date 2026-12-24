@@ -22,6 +22,7 @@
 #include "Client/Input/InputCharset.h"
 #include "Client/Session/Session.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Achievement/AchievementMgr.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Clan/ClanInfo.h"
@@ -2298,7 +2299,7 @@ void CGameMode::ReceiveRuneRewardPacket(const unsigned char* data) {
 // OFFSET: 0x00D66840
 // FUNCTION: fn_22015
 void CGameMode::ReceiveDeferredReset(const unsigned char*) {
-  g_session.m_options.Set(5, 0);
+  g_session.m_options.Set(SESSION_OPTION_ACTORINIT_PENDING, 0);
   GetRagConnection().ResetDeferred();
 }
 
@@ -2655,7 +2656,7 @@ void CGameMode::ReceiveGradeEnchantResult(const unsigned char* packet) {
     const int result = value->result;
     switch (result) {
     case ENCHANTGRADE_UPGRADE_SUCCESS:
-      window->SetResult(2, 0);
+      window->SetResult(GRADEENCHANT_STATE_RESULT, 0);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_INTRO, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_SUCCESS, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)->SetDelay(2800);
       break;
@@ -2663,7 +2664,7 @@ void CGameMode::ReceiveGradeEnchantResult(const unsigned char* packet) {
     case ENCHANTGRADE_UPGRADE_DOWNGRADE:
     case ENCHANTGRADE_UPGRADE_BREAK:
     case ENCHANTGRADE_UPGRADE_PROTECTED:
-      window->SetResult(2, result);
+      window->SetResult(GRADEENCHANT_STATE_RESULT, result);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_INTRO, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       g_effectMgr->Spawn(g_session.m_aid, EF_GRADE_ENCHANT_FAILED, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)->SetDelay(2800);
       break;
