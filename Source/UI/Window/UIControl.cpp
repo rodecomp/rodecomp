@@ -3316,14 +3316,9 @@ CUIAdventureGuide::~CUIAdventureGuide() = default;
 // FUNCTION: fn_14288
 AdventureGuide::CUICharacterInfo::~CUICharacterInfo() = default;
 
-class TitleBarHelper : public CUITitleBar {
-public:
-  void ToggleParentHeight();
-};
-
 // OFFSET: 0x009F1980
 // FUNCTION: fn_45746
-void TitleBarHelper::ToggleParentHeight() {
+void CUITitleBar::ToggleParentHeight() {
   const int height = this->geometry.height;
   const int parentHeight = this->parent->geometry.height;
   if (parentHeight == height) {
