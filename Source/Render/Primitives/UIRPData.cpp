@@ -24,6 +24,8 @@ UIRPData::~UIRPData() {
 // OFFSET: 0x008129D0
 // FUNCTION: fn_10120
 void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int width, int height, bool stretched) {
+  constexpr float uiDepth = 0.000001f;
+  constexpr float uiReciprocalW = 0.999999f;
   if (stretched == true && texture) {
     RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
     primitive->texture = texture;
@@ -46,8 +48,8 @@ void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int wi
     primitive->quad[3].u = (static_cast<float>(texture->Width()) + g_textureOffsetX) / static_cast<float>(texture->TextureWidth());
     primitive->quad[3].v = (static_cast<float>(texture->Height()) + g_textureOffsetX) / static_cast<float>(texture->TextureHeight());
     for (int corner = 0; corner < 4; ++corner) {
-      primitive->quad[corner].z = 0.000001f;
-      primitive->quad[corner].rhw = 0.999999f;
+      primitive->quad[corner].z = uiDepth;
+      primitive->quad[corner].rhw = uiReciprocalW;
       primitive->quad[corner].diffuse = color;
     }
     this->m_primitives.push_back(primitive);
@@ -94,8 +96,8 @@ void UIRPData::Draw(int x, int y, CTexture* texture, std::uint32_t color, int wi
     quad[3].v =
       (drawHeight > imageHeight ? static_cast<float>(imageHeight) + g_textureOffsetY : static_cast<float>(drawHeight) + g_textureOffsetX) / textureHeight;
     for (int corner = 0; corner < 4; ++corner) {
-      quad[corner].z = 0.000001f;
-      quad[corner].rhw = 0.999999f;
+      quad[corner].z = uiDepth;
+      quad[corner].rhw = uiReciprocalW;
       quad[corner].diffuse = color;
     }
     this->m_primitives.push_back(primitive);
