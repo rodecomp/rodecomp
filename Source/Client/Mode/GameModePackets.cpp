@@ -1168,7 +1168,7 @@ void CGameMode::ApplyAdditionalSkillPacket(const void* data) {
     value.name = value.IdName();
     value.apCost = value.UseApAmount(record->level);
 
-    if (value.id - 10000u <= 19u) {
+    if (value.id >= GD_APPROVAL && value.id < GD_LAST) {
       g_session.UpdateAdditionalSkill(value, 1);
     }
   }
@@ -9213,7 +9213,7 @@ void CGameMode::ReceiveAddQuest64(const unsigned char* data) {
     info.m_huntKillCount[i] = packet->hunts[i].count;
     info.m_huntMinLevel[i] = packet->hunts[i].minLevel;
     info.m_huntMaxLevel[i] = packet->hunts[i].maxLevel;
-    if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
+    if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || (mobId >= JT_EXTENDED_JOB_NAME_START && mobId <= QUEST_HUNT_CONDITIONAL_MONSTER)) {
       StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", packet->hunts[i].name);
     } else {
       if (mobId == QUEST_HUNT_DEATH) {
@@ -9265,7 +9265,7 @@ void CGameMode::ReceiveAddQuest(const unsigned char* data) {
     info.m_huntKillCount[i] = packet->hunts[i].count;
     info.m_huntMinLevel[i] = packet->hunts[i].minLevel;
     info.m_huntMaxLevel[i] = packet->hunts[i].maxLevel;
-    if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
+    if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || (mobId >= JT_EXTENDED_JOB_NAME_START && mobId <= QUEST_HUNT_CONDITIONAL_MONSTER)) {
       StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", packet->hunts[i].name);
     } else {
       if (mobId == QUEST_HUNT_DEATH) {
@@ -14391,7 +14391,7 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
   if (actor) {
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
       const int guildVersion = packet->shield;
       ApplyNpcGuild(actor, guildId, guildVersion, false);
@@ -14456,7 +14456,7 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
       }
       const int actorJob = actor->GetEffectiveJob(-1);
       if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-          static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+          (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
         const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
         ApplyNpcGuild(actor, guildId, packet->shield, true);
       }
@@ -14501,7 +14501,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
     actor->SendMsg(nullptr, AM_STANDENTRY, value, 0, 0, 0, 0, 0);
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const std::uint32_t guildId = (packet->accessory2 << 16) | packet->accessory3;
       const int guildVersion = packet->shield;
       ApplyNpcGuild(actor, guildId, guildVersion, false);
@@ -14517,7 +14517,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
     actor->SendMsg(nullptr, AM_INITSTANDENTRY, value, 1, 0, 0, 0, 0);
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const int accessory2 = packet->accessory2;
       const int accessory3 = packet->accessory3;
       const int guildVersion = packet->shield;
@@ -15377,7 +15377,7 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
     actor->SendMsg(nullptr, AM_MOVEENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
       ApplyNpcGuild(actor, emblem, packet->shield, true);
     }
@@ -15425,7 +15425,7 @@ void CGameMode::ReceiveActorMoveEntryOld0(const unsigned char* data) {
     actor->SendMsg(nullptr, AM_INITMOVEENTRY, reinterpret_cast<int>(&entry), 0, 0, 0, 0, 0);
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
       ApplyNpcGuild(actor, emblem, packet->shield, false);
     }
@@ -16366,7 +16366,7 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
   if (actor) {
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob > JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
       const int shield = packet->shield;
       ApplyNpcGuild(actor, emblem, shield, false);
@@ -16413,7 +16413,7 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
     actor->SendMsg(nullptr, AM_INITSTANDENTRY, reinterpret_cast<int>(&entry), 2, 0, 0, 0, 0);
     const int actorJob = actor->GetEffectiveJob(-1);
     if ((actorJob >= JT_WARPNPC && actorJob < JT_MON_BEGIN) || (actorJob > JT_MON_BEGIN && actorJob < JT_MONSTER_LAST) ||
-        static_cast<unsigned int>(actorJob - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u) {
+        (actorJob >= JT_EXTENDED_JOB_NAME_START && actorJob < JT_EXTENDED_JOB_NAME_END)) {
       const std::uint32_t emblem = (packet->accessory2 << 16) | packet->accessory3;
       ApplyNpcGuild(actor, emblem, packet->shield, true);
     }
