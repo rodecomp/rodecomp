@@ -1315,6 +1315,13 @@ void UITabControl::DragAndDrop(int x, int y, std::intptr_t dragState) {
   }
 }
 
+enum TabBorderOpening : int {
+    TAB_BORDER_OPEN_RIGHT = 0,
+    TAB_BORDER_OPEN_BOTTOM = 1,
+    TAB_BORDER_OPEN_LEFT = 2,
+    TAB_BORDER_OPEN_TOP = 3,
+};
+
 // OFFSET: 0x0087F010
 // FUNCTION: fn_11269
 void UITabControl::DrawVerticalTab(int index) {
@@ -1334,11 +1341,11 @@ void UITabControl::DrawVerticalTab(int index) {
     this->DrawTabBorder(0, y, this->geometry.width, width, this->activeBorderColor);
     this->DrawVerticalText(textX, textY, this->labels[index].c_str(), 0, 0, this->fontSize, this->activeTextColor, 0);
   } else {
-    if (this->layout == 0) {
+    if (this->layout == TAB_BORDER_OPEN_RIGHT) {
       this->FillTab(index, 1, y, this->geometry.width, width, this->inactiveFillColor);
       this->DrawTabBorder(1, y, this->geometry.width, width, this->inactiveBorderColor);
       this->FillRegion(this->geometry.width - 1, y, 1, width, this->activeBorderColor);
-    } else if (this->layout == 2) {
+    } else if (this->layout == TAB_BORDER_OPEN_LEFT) {
       this->FillTab(index, 0, y, this->geometry.width - 1, width, this->inactiveFillColor);
       this->DrawTabBorder(0, y, this->geometry.width - 1, width, this->inactiveBorderColor);
       this->FillRegion(0, y, 1, width, this->activeBorderColor);
@@ -1350,25 +1357,25 @@ void UITabControl::DrawVerticalTab(int index) {
 // OFFSET: 0x0087F1D0
 // FUNCTION: fn_11270
 void UITabControl::DrawTabBorder(int x, int y, int width, int height, std::uint32_t color) {
-  if (this->layout == 1) {
+  if (this->layout == TAB_BORDER_OPEN_BOTTOM) {
     this->FillRegion(x + 2, y, width - 4, 1, color);
     this->FillRegion(x + 1, y + 1, 1, 1, color);
     this->FillRegion(x, y + 2, 1, height - 2, color);
     this->FillRegion(width - 2 + x, y + 1, 1, 1, color);
     this->FillRegion(width - 1 + x, y + 2, 1, height - 2, color);
-  } else if (this->layout == 3) {
+  } else if (this->layout == TAB_BORDER_OPEN_TOP) {
     this->FillRegion(x, y, 1, height - 2, color);
     this->FillRegion(x + 1, y + height - 2, 1, 1, color);
     this->FillRegion(width - 1 + x, y, 1, height - 2, color);
     this->FillRegion(x + 2, y + height - 1, width - 4, 1, color);
     this->FillRegion(width - 2 + x, y + height - 2, 1, 1, color);
-  } else if (this->layout == 0) {
+  } else if (this->layout == TAB_BORDER_OPEN_RIGHT) {
     this->FillRegion(x + 2, y, width - 2, 1, color);
     this->FillRegion(x + 1, y + 1, 1, 1, color);
     this->FillRegion(x, y + 2, 1, height - 4, color);
     this->FillRegion(x + 1, height - 2 + y, 1, 1, color);
     this->FillRegion(x + 2, height - 1 + y, width - 2, 1, color);
-  } else if (this->layout == 2) {
+  } else if (this->layout == TAB_BORDER_OPEN_LEFT) {
     this->FillRegion(x, y, width - 2, 1, color);
     this->FillRegion(x + width - 2, y + 1, 1, 1, color);
     this->FillRegion(x + width - 1, y + 2, 1, height - 4, color);
@@ -1396,11 +1403,11 @@ void UITabControl::DrawHorizontalTab(int index) {
     this->DrawTabBorder(x, 0, width, this->geometry.height, this->activeBorderColor);
     this->DrawTextAt(textX, textY, this->labels[index].c_str(), 0, 0, this->fontSize, this->activeTextColor, 0, 0);
   } else {
-    if (this->layout == 1) {
+    if (this->layout == TAB_BORDER_OPEN_BOTTOM) {
       this->FillTab(index, x, 1, width, this->geometry.height, this->inactiveFillColor);
       this->DrawTabBorder(x, 1, width, this->geometry.height, this->inactiveBorderColor);
       this->FillRegion(x, this->geometry.height - 1, width, 1, this->activeBorderColor);
-    } else if (this->layout == 3) {
+    } else if (this->layout == TAB_BORDER_OPEN_TOP) {
       this->FillTab(index, x, 0, width, this->geometry.height - 1, this->inactiveFillColor);
       this->DrawTabBorder(x, 0, width, this->geometry.height - 1, this->inactiveBorderColor);
       this->FillRegion(x, 0, width, 1, this->activeBorderColor);

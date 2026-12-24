@@ -27,32 +27,32 @@ void UIWindowMgr::StoreSnapRectangle(UIWindow* window) {
 // OFFSET: 0x00A914A0
 // FUNCTION: fn_17161
 void UIWindowMgr::ConstrainSnap(UIWindow* window, int& dx, int& dy, int groupMember) {
-  bool needX = true, needY = true;
+  bool needsHorizontalSnap = true, needsVerticalSnap = true;
   dx = 0;
   dy = 0;
-  int x = 0, y = 0;
+  int screenSnapX = 0, screenSnapY = 0;
   SnapRectangle moving;
   moving.Set(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height);
   SnapRectangle screen;
   screen.Set(0, 0, this->screenWidth, this->screenHeight);
   screen.ReverseEdges();
-  screen.Snap(moving, x, y);
+  screen.Snap(moving, screenSnapX, screenSnapY);
 
-  if (x != 0) {
-    needX = false;
-    dx = x;
+  if (screenSnapX != 0) {
+    needsHorizontalSnap = false;
+    dx = screenSnapX;
   }
 
-  if (y != 0) {
-    needY = false;
-    dy = y;
+  if (screenSnapY != 0) {
+    needsVerticalSnap = false;
+    dy = screenSnapY;
   }
 
-  if (!needX && !needY) {
+  if (!needsHorizontalSnap && !needsVerticalSnap) {
     return;
   }
 
-  int snapX = 0, snapY = 0;
+  int neighborSnapX = 0, neighborSnapY = 0;
   const bool root = g_snapMgr.IsRoot(window);
 
   for (auto it = this->snapRectangles.begin(); it != this->snapRectangles.end(); ++it) {
@@ -68,18 +68,18 @@ void UIWindowMgr::ConstrainSnap(UIWindow* window, int& dx, int& dy, int groupMem
       continue;
     }
 
-    rectangle.Snap(moving, snapX, snapY);
-    if (snapX != 0 && needX) {
-      needX = false;
-      dx = snapX;
+    rectangle.Snap(moving, neighborSnapX, neighborSnapY);
+    if (neighborSnapX != 0 && needsHorizontalSnap) {
+      needsHorizontalSnap = false;
+      dx = neighborSnapX;
     }
 
-    if (snapY != 0 && needY) {
-      needY = false;
-      dy = snapY;
+    if (neighborSnapY != 0 && needsVerticalSnap) {
+      needsVerticalSnap = false;
+      dy = neighborSnapY;
     }
 
-    if (!needX && !needY) {
+    if (!needsHorizontalSnap && !needsVerticalSnap) {
       return;
     }
   }

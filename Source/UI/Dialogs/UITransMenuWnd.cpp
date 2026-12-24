@@ -12,6 +12,10 @@ UITransMenuWnd::~UITransMenuWnd() {
 // OFFSET: 0x0094ED40
 // FUNCTION: fn_12916
 void UITransMenuWnd::Paint() {
+  constexpr std::uint32_t enabledTextColor = 0xFFFFFF;
+  constexpr std::uint32_t disabledTextColor = 0x646464;
+  constexpr std::uint32_t selectedTextColor = 0x282828;
+  constexpr std::uint32_t selectedFillColor = 0xC8C8C8;
   this->ClearSurface(0xFFFF00FF);
   if (this->m_items.begin() == this->m_items.end()) {
     return;
@@ -19,10 +23,10 @@ void UITransMenuWnd::Paint() {
 
   const int cellHeight = (this->geometry.height - 2 * this->m_margin) / this->m_items.size();
   for (unsigned i = 0; i < this->m_items.size(); ++i) {
-    std::uint32_t color = this->m_items[i].enabled ? 0xFFFFFF : 0x646464;
+    std::uint32_t color = this->m_items[i].enabled ? enabledTextColor : disabledTextColor;
     if (i == this->m_selected) {
-      color = 0x282828;
-      this->FillRegion(0, (i - 1) * (this->m_margin / 2) + cellHeight * i + this->m_margin, this->geometry.width, cellHeight + this->m_margin / 2, 0xC8C8C8);
+      color = selectedTextColor;
+      this->FillRegion(0, (i - 1) * (this->m_margin / 2) + cellHeight * i + this->m_margin, this->geometry.width, cellHeight + this->m_margin / 2, selectedFillColor);
     }
 
     const int margin = this->m_margin;

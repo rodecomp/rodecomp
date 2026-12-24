@@ -599,39 +599,47 @@ void CUIPage::Apply() {
 // OFFSET: 0x00A40B90
 // FUNCTION: fn_15979
 void CUIGroupSound::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  constexpr std::uint32_t surfaceClearColor = 0xFFFF00FF;
+  this->ClearSurface(surfaceClearColor);
 }
 
 // OFFSET: 0x00A40BA0
 // FUNCTION: fn_15980
 void CUIGroupSpriteDetailLevel::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  constexpr std::uint32_t surfaceClearColor = 0xFFFF00FF;
+  this->ClearSurface(surfaceClearColor);
 }
 
 // OFFSET: 0x00A40BB0
 // FUNCTION: fn_15981
 void CUIGroupTextureDetailLevel::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  constexpr std::uint32_t surfaceClearColor = 0xFFFF00FF;
+  this->ClearSurface(surfaceClearColor);
 }
 
 // OFFSET: 0x00A40BC0
 // FUNCTION: fn_15982
 void CUIListPage::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-  this->DrawRectOutline(0, 0, this->geometry.width, this->geometry.height, 0xCECECE);
+  constexpr std::uint32_t surfaceClearColor = 0xFFFF00FF;
+  constexpr std::uint32_t pageOutlineColor = 0xCECECE;
+  this->ClearSurface(surfaceClearColor);
+  this->DrawRectOutline(0, 0, this->geometry.width, this->geometry.height, pageOutlineColor);
 }
 
 // OFFSET: 0x00A40BF0
 // FUNCTION: fn_15983
 void CUIOptionItem::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  constexpr std::uint32_t surfaceClearColor = 0xFFFF00FF;
+  this->ClearSurface(surfaceClearColor);
 }
 
 // OFFSET: 0x00A40C00
 // FUNCTION: fn_15984
 void CUIPage::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-  this->DrawRectOutline(0, 0, this->geometry.width, this->geometry.height, 0xCECECE);
+  constexpr std::uint32_t surfaceClearColor = 0xFFFF00FF;
+  constexpr std::uint32_t pageOutlineColor = 0xCECECE;
+  this->ClearSurface(surfaceClearColor);
+  this->DrawRectOutline(0, 0, this->geometry.width, this->geometry.height, pageOutlineColor);
 }
 
 // OFFSET: 0x00A40030
