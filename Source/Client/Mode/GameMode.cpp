@@ -1463,9 +1463,8 @@ MinimapMarker* CGameMode::FindMinimapMarker(std::uint32_t key) {
 // OFFSET: 0x00CF05E0
 // FUNCTION: fn_21415
 std::string CGameMode::GetMapResource(unsigned int index) {
-  const MapResourceList& resources = this->mapResources;
-  if (resources.first != resources.last && index <= static_cast<unsigned int>(resources.last - resources.first)) {
-    return resources.first[index];
+  if (this->mapResources.first != this->mapResources.last && index <= static_cast<unsigned int>(this->mapResources.last - this->mapResources.first)) {
+    return this->mapResources.first[index];
   }
 
   return "";
@@ -1530,8 +1529,7 @@ std::string CGameMode::GetActiveSkillEffectTimeText(int skillId, int* activeSkil
     }
 
     const int remainder = remainingSeconds - hours * 3600;
-    const auto divide = [&remainder](int divisor) { return std::pair<int, int>(remainder / divisor, remainder % divisor); };
-    const auto [minutes, seconds] = divide(60);
+    const auto [minutes, seconds] = std::div(remainder, 60);
     if (minutes != 0) {
       std::sprintf(buffer, " %d %s", minutes, LookupMessage(MSI_MINUTE));
       output = output + buffer;
@@ -8864,11 +8862,10 @@ void CGameMode::ShowActorNameBalloon(std::uint32_t id) {
     return;
   }
 
-  int& placed = this->isNameBalloonPlaced;
   std::uint32_t& actorId = this->balloonActorId;
   if (this->HasDifferentBalloonActor(id)) {
     this->balloonActorId = id;
-    placed = 1;
+    this->isNameBalloonPlaced = 1;
     return;
   }
 
@@ -8880,7 +8877,7 @@ void CGameMode::ShowActorNameBalloon(std::uint32_t id) {
       return;
     }
 
-    placed = 0;
+    this->isNameBalloonPlaced = 0;
     this->UpdateNameBalloon(gameActor);
     if (this->bossAlarmAndCopyNameFlags[1] && g_session.IsPlayerJobId(gameActor->GetEffectiveJob(-1)) && IsAdminAccount(g_session.m_aid)) {
       g_windowMgr.SelectWhisperName(this->ActorName(id).c_str());
@@ -8890,7 +8887,7 @@ void CGameMode::ShowActorNameBalloon(std::uint32_t id) {
 
   CWorld* scene = this->scene;
   if (id == g_session.m_aid) {
-    placed = 0;
+    this->isNameBalloonPlaced = 0;
     this->UpdateNameBalloon(static_cast<CGameActor*>(scene->player));
     return;
   }
@@ -8898,7 +8895,7 @@ void CGameMode::ShowActorNameBalloon(std::uint32_t id) {
   CItem* item = scene->GetItemByAID(id);
   if (item) {
     std::string name(item->name.c_str());
-    placed = 0;
+    this->isNameBalloonPlaced = 0;
     this->EnsureNameBalloon(this->nameBalloon);
     this->nameBalloon->AddNameLine(name.c_str());
     this->nameBalloon->SetIcon("", 0);
@@ -9048,13 +9045,10 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
     return result;
   }
 
-  int& lockedPick = this->forcedAttack;
-  int& pickTarget = this->lastPcGid;
-  int& clickTarget = this->lastMonGid;
 
   if (this->lockOnMouse != 0) {
     this->SetCursorAction(CURSOR_ACTION_ATTACK);
-    if (lockedPick != 0) {
+    if (this->forcedAttack != 0) {
       if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
         this->SendMsg(MM_SETLOCKONMOUSE, 0, 0, 0, 0);
       } else {
@@ -9068,24 +9062,24 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
       if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
         return MOUSE_INPUT_HANDLED;
       }
-      if (!pick && clickTarget == 0 && pickTarget == 0) {
+      if (!pick && this->lastMonGid == 0 && this->lastPcGid == 0) {
         this->lockOnMouse = 0;
       }
     }
   } else if (!pick) {
-    if (lockedPick != 0 || g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
+    if (this->forcedAttack != 0 || g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
       return result;
     }
     if (this->oldMouseX == g_mouse.x && this->oldMouseY == g_mouse.y) {
       return result;
     }
-    pickTarget = 0;
-    clickTarget = 0;
+    this->lastPcGid = 0;
+    this->lastMonGid = 0;
     return result;
   }
 
-  if (lockedPick == 0) {
-    if (clickTarget != 0) {
+  if (this->forcedAttack == 0) {
+    if (this->lastMonGid != 0) {
       if (pick) {
         if (pick->kind == ACTOR_PICK_PET) {
           this->SetCursorAction(CURSOR_ACTION_DEFAULT);
@@ -9098,25 +9092,25 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
         }
       }
 
-      CGameActor* actor = this->scene->GetGameActorByAID(clickTarget);
+      CGameActor* actor = this->scene->GetGameActorByAID(this->lastMonGid);
       if (actor) {
         this->ProcessActorClick(result, pick, actor);
         return result;
       }
-      clickTarget = 0;
+      this->lastMonGid = 0;
       return result;
     }
 
-    if (pickTarget != 0) {
-      CGameActor* actor = this->scene->GetGameActorByAID(pickTarget);
+    if (this->lastPcGid != 0) {
+      CGameActor* actor = this->scene->GetGameActorByAID(this->lastPcGid);
       if (actor) {
-        if (lockedPick != 0 && actor->render.state == ST_DEAD) {
-          lockedPick = 0;
+        if (this->forcedAttack != 0 && actor->render.state == ST_DEAD) {
+          this->forcedAttack = 0;
         }
         this->ProcessActorPick(result, pick, actor);
         return result;
       }
-      pickTarget = 0;
+      this->lastPcGid = 0;
       return result;
     }
   }
@@ -9348,8 +9342,7 @@ int CGameMode::ProcessGroundClick(int result) {
             g_groundOverlaySkip = shopSuspended == true ? 1 : skip;
           }
 
-          std::uint32_t& clickTick = this->leftBtnClickTick;
-          const bool clickExpired = timeGetTime() > clickTick + 600;
+          const bool clickExpired = timeGetTime() > this->leftBtnClickTick + 600;
           if (this->scene->player->proceedType == PT_NONE && g_mouse.buttons[0] == MOUSE_BUTTON_HELD
                   ? !clickExpired || this->isAutoMoveClickOn == 0
                   : g_mouse.buttons[0] != MOUSE_BUTTON_PRESSED || g_mouse.buttons[1] == MOUSE_BUTTON_HELD) {
@@ -9357,7 +9350,7 @@ int CGameMode::ProcessGroundClick(int result) {
           }
 
           g_windowMgr.UpdateNavigationList();
-          clickTick = timeGetTime();
+          this->leftBtnClickTick = timeGetTime();
           if (HIBYTE(GetAsyncKeyState(VK_SHIFT)) || g_windowMgr.chatRoomWnd || this->scene->player->render.state == ST_SIT) {
             this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, pickedColumn, row, 0, 0, 0, 0);
             return result;
