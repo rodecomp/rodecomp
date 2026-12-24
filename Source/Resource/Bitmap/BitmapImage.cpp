@@ -349,7 +349,9 @@ bool CBitmapRes::DecodeTga(const void* input, int) {
   TgaHeader header;
   std::memcpy(&header, source, sizeof(header));
   source += sizeof(header);
-  if (header.colorMapType != 0 || (header.imageType != 10 && header.imageType != 2)) {
+  constexpr std::uint8_t uncompressedTrueColor = 2;
+  constexpr std::uint8_t runLengthTrueColor = 10;
+  if (header.colorMapType != 0 || (header.imageType != runLengthTrueColor && header.imageType != uncompressedTrueColor)) {
     return false;
   }
 
@@ -368,7 +370,7 @@ bool CBitmapRes::DecodeTga(const void* input, int) {
 
   for (int y = 0; y < this->image.height; ++y) {
     for (int x = 0; x < this->image.width;) {
-      if (header.imageType == 10) {
+      if (header.imageType == runLengthTrueColor) {
         const unsigned char packet = *source++;
         std::uint16_t count = (packet & 127) + 1;
         if (packet & 128) {

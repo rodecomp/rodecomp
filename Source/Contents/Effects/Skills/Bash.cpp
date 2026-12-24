@@ -249,7 +249,7 @@ __forceinline void CBash::RenderSpark(CParticle* particle) {
   const std::uint32_t color = ((static_cast<std::uint32_t>(particle->alpha) << 8 | particle->red) << 8 | particle->green) << 8 | particle->blue;
 
   RenderPrimitive& primitive = particle->primitive;
-  RenderVertex* vertices = primitive.quad;
+  auto& vertices = primitive.quad;
   vertices[0].x = this->screenX;
   vertices[0].y = this->screenY;
   vertices[0].z = 0.000001f;

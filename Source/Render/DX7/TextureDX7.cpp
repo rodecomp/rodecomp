@@ -391,9 +391,9 @@ void CTextureDX7::UploadSprite(int x, int y, int width, int height, const Sprite
     return;
   }
 
-  const RECT rectangle = {x, y, x + width, y + height};
+  RECT rectangle = {x, y, x + width, y + height};
   DDSURFACEDESC2 description = {sizeof(description)};
-  if (FAILED(this->m_surface->Lock(const_cast<RECT*>(&rectangle), &description, DDLOCK_WAIT, nullptr))) {
+  if (FAILED(this->m_surface->Lock(&rectangle, &description, DDLOCK_WAIT, nullptr))) {
     return;
   }
 

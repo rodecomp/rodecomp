@@ -8,7 +8,10 @@ __declspec(noinline) std::uint32_t DepthAlpha(float reciprocalDepth);
 // OFFSET: 0x0055D120
 // FUNCTION: fn_45881
 float DepthToRhw(float depth) {
-  return (1500.0f - depth * 1490.0f) / 15000.0f;
+  constexpr float farDepth = 1500.0f;
+  constexpr float depthRange = 1490.0f;
+  constexpr float nearFarProduct = 15000.0f;
+  return (farDepth - depth * depthRange) / nearFarProduct;
 }
 
 // OFFSET: 0x0055D190
@@ -33,5 +36,7 @@ std::uint32_t DepthAlpha(float reciprocalDepth) {
 // OFFSET: 0x0055D310
 // FUNCTION: fn_02101
 float RhwToDepth(float rhw) {
-  return ((1.0f / rhw - 10.0f) * 1.0067114f) * rhw;
+  constexpr float projectionDepthOffset = 10.0f;
+  constexpr float depthScale = 1.0067114f;
+  return ((1.0f / rhw - projectionDepthOffset) * depthScale) * rhw;
 }
