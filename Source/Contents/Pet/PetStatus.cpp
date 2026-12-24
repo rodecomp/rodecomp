@@ -140,7 +140,7 @@ int CSession::GetPetEmotionNumber(int job, int action, int hungerLevel) {
 // OFFSET: 0x00E1DF60
 // FUNCTION: fn_23888
 int CSession::IsPetEgg(int itemId) const {
-  return static_cast<unsigned>(itemId - 9001) <= 498;
+  return itemId >= 9001 && itemId <= 9499;
 }
 
 // OFFSET: 0x00E27780
