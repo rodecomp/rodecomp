@@ -222,8 +222,8 @@ void UIRoMapWnd::DrawKafraIcon(ScreenPoint point) {
     texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
   }
 
-  const int height = static_cast<int>(static_cast<float>(image->height) * scale);
-  const int halfWidth = static_cast<int>(static_cast<float>(image->width) * scale * g_depthAverageHalf);
+  const int height = static_cast<int>(image->height * scale);
+  const int halfWidth = static_cast<int>(image->width * scale * g_depthAverageHalf);
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
   vertices[0].x = point.x - static_cast<float>(halfWidth);
@@ -336,10 +336,10 @@ void UIRoMapWnd::DrawArrow(
 void UIRoMapWnd::ApplyExceptionMiniMapOffset(WorldViewRecord* record) {
   if (g_exceptionMiniMapPosList.find(record->name) != g_exceptionMiniMapPosList.end()) {
     const MiniMapPosition offset = g_exceptionMiniMapPosList[record->name];
-    record->area.left = static_cast<int>(static_cast<float>(record->area.left) + offset.x);
-    record->area.top = static_cast<int>(static_cast<float>(record->area.top) + offset.y);
-    record->area.right = static_cast<int>(static_cast<float>(record->area.right) + offset.x);
-    record->area.bottom = static_cast<int>(static_cast<float>(record->area.bottom) + offset.y);
+    record->area.left = static_cast<int>(record->area.left + offset.x);
+    record->area.top = static_cast<int>(record->area.top + offset.y);
+    record->area.right = static_cast<int>(record->area.right + offset.x);
+    record->area.bottom = static_cast<int>(record->area.bottom + offset.y);
   }
 }
 
