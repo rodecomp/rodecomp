@@ -120,6 +120,8 @@ void CMagnumBreak::AdvanceWave(CParticle* wave) {
 // OFFSET: 0x00B4A380
 // FUNCTION: fn_45972
 void CMagnumBreak::RenderRing(CParticle* ring) {
+  constexpr int textureTileCount = 4;
+  constexpr float textureTileWidth = 0.25f;
   const int angle = static_cast<int>(ring->angle);
   const float outer = ring->animationParameters[1];
   const float inner = outer - ring->scale;
@@ -144,7 +146,7 @@ void CMagnumBreak::RenderRing(CParticle* ring) {
   vertices[3].x = outerEnd.x;
   vertices[3].y = outerEnd.y;
   vertices[3].z = outerEnd.z;
-  const float left = static_cast<float>(ring->columnIndex % 4) * 0.25f;
+  const float left = static_cast<float>(ring->columnIndex % textureTileCount) * textureTileWidth;
   ParticleQuad quad;
   quad.billboard = false;
   quad.unused = false;
@@ -152,7 +154,7 @@ void CMagnumBreak::RenderRing(CParticle* ring) {
   quad.top = 1.0f;
   quad.bottom = 0.0f;
   quad.left = left;
-  quad.right = left + 0.25f;
+  quad.right = left + textureTileWidth;
   ring->Render(quad);
 }
 
