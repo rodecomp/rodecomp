@@ -8,7 +8,7 @@
 #include <string>
 #include <cstddef>
 
-class BrowserClientSite;
+class COleClientSiteEx;
 
 class CWebBrowser {
 public:
@@ -42,7 +42,7 @@ public:
 
   /* 0000 */ IWebBrowser2* browser;
   /* 0004 */ IUnknown* externalEvents;
-  /* 0008 */ BrowserClientSite* site;
+  /* 0008 */ COleClientSiteEx* site;
   /* 000C */ HWND host;
   /* 0010 */ HWND browserWindow;
   /* 0014 */ int cursorState;

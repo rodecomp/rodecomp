@@ -10,43 +10,43 @@
 
 // OFFSET: 0x00AB1AA0
 // FUNCTION: fn_17380
-HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::QueryInterface(REFIID iid, void** output) {
+HRESULT STDMETHODCALLTYPE CIDispatchEx::QueryInterface(REFIID iid, void** output) {
   return static_cast<IOleClientSite*>(this->m_site)->QueryInterface(iid, output);
 }
 
 // OFFSET: 0x00AB15E0
 // FUNCTION: fn_17341
-ULONG STDMETHODCALLTYPE BrowserPopupDispatch::AddRef() {
+ULONG STDMETHODCALLTYPE CIDispatchEx::AddRef() {
   return 1;
 }
 
 // OFFSET: 0x00AB1C70
 // FUNCTION: fn_17387
-ULONG STDMETHODCALLTYPE BrowserPopupDispatch::Release() {
+ULONG STDMETHODCALLTYPE CIDispatchEx::Release() {
   return 1;
 }
 
 // OFFSET: 0x00AB17D0
 // FUNCTION: fn_17364
-HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::GetTypeInfoCount(UINT*) {
+HRESULT STDMETHODCALLTYPE CIDispatchEx::GetTypeInfoCount(UINT*) {
   return S_OK;
 }
 
 // OFFSET: 0x00AB17C0
 // FUNCTION: fn_17363
-HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::GetTypeInfo(UINT, LCID, ITypeInfo**) {
+HRESULT STDMETHODCALLTYPE CIDispatchEx::GetTypeInfo(UINT, LCID, ITypeInfo**) {
   return S_OK;
 }
 
 // OFFSET: 0x00AB1790
 // FUNCTION: fn_17360
-HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::GetIDsOfNames(REFIID, LPOLESTR*, UINT, LCID, DISPID*) {
+HRESULT STDMETHODCALLTYPE CIDispatchEx::GetIDsOfNames(REFIID, LPOLESTR*, UINT, LCID, DISPID*) {
   return S_OK;
 }
 
 // OFFSET: 0x00AB1880
 // FUNCTION: fn_17370
-HRESULT STDMETHODCALLTYPE BrowserPopupDispatch::Invoke(DISPID id, REFIID, LCID, WORD, DISPPARAMS* args, VARIANT*, EXCEPINFO*, UINT*) {
+HRESULT STDMETHODCALLTYPE CIDispatchEx::Invoke(DISPID id, REFIID, LCID, WORD, DISPPARAMS* args, VARIANT*, EXCEPINFO*, UINT*) {
   if (id != DISPID_NEWWINDOW3) {
     return S_OK;
   }

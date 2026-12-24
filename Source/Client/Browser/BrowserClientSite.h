@@ -6,12 +6,12 @@
 #include "Client/Browser/BrowserInPlace.h"
 #include "Client/Browser/BrowserPopupDispatch.h"
 
-class BrowserClientSite final : public IOleClientSite {
+class COleClientSiteEx final : public IOleClientSite {
 public:
-  BrowserClientSite(HWND window, IUnknown* browser);
-  ~BrowserClientSite();
-  BrowserClientSite(const BrowserClientSite&) = delete;
-  BrowserClientSite& operator=(const BrowserClientSite&) = delete;
+  COleClientSiteEx(HWND window, IUnknown* browser);
+  ~COleClientSiteEx();
+  COleClientSiteEx(const COleClientSiteEx&) = delete;
+  COleClientSiteEx& operator=(const COleClientSiteEx&) = delete;
 
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** output) override;
   ULONG STDMETHODCALLTYPE AddRef() override;
@@ -23,17 +23,17 @@ public:
   HRESULT STDMETHODCALLTYPE OnShowWindow(BOOL show) override;
   HRESULT STDMETHODCALLTYPE RequestNewObjectLayout() override;
 
-  friend class BrowserInPlaceFrame;
-  friend class BrowserInPlaceSite;
+  friend class CIOleInPlaceFrameEx;
+  friend class CIOleInPlaceSiteEx;
 
 private:
   /* 0004 */ int referenceCount;
   /* 0008 */ HWND m_window;
   /* 000C */ IUnknown* m_browser;
-  /* 0010 */ BrowserInPlaceSite* m_inPlace;
-  /* 0014 */ BrowserDocumentUI* m_documentUI;
-  /* 0018 */ BrowserPopupDispatch* m_events;
-  /* 001C */ BrowserCommandTarget* m_commands;
+  /* 0010 */ CIOleInPlaceSiteEx* m_inPlace;
+  /* 0014 */ CIDocHostUIHandlerEx* m_documentUI;
+  /* 0018 */ CIDispatchEx* m_events;
+  /* 001C */ CCmdTargetEx* m_commands;
 };
 
 #endif

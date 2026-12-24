@@ -4,15 +4,12 @@
 #include <windows.h>
 #include <ole2.h>
 
-class BrowserClientSite;
+class COleClientSiteEx;
 
-class BrowserPopupDispatch final : public IDispatch {
+class CIDispatchEx final : public IDispatch {
 public:
-  // OFFSET: 0x00AB1220
-  // FUNCTION: fn_49755
-  explicit BrowserPopupDispatch(BrowserClientSite* site) : m_dispatchState(0), m_site(site) {
-  }
-  ~BrowserPopupDispatch();
+  explicit CIDispatchEx(COleClientSiteEx* site);
+  ~CIDispatchEx();
 
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** output) override;
   ULONG STDMETHODCALLTYPE AddRef() override;
@@ -25,7 +22,7 @@ public:
 
 private:
   /* 0004 */ int m_dispatchState;
-  /* 0008 */ BrowserClientSite* m_site;
+  /* 0008 */ COleClientSiteEx* m_site;
 };
 
 #endif

@@ -1,36 +1,61 @@
 #include "Client/Browser/BrowserClientSite.h"
 
+// OFFSET: 0x00AB1200
+// FUNCTION: fn_49754
+CCmdTargetEx::CCmdTargetEx(COleClientSiteEx* site) : unknown_0004(0), m_site(site) {
+}
+
+// OFFSET: 0x00AB1220
+// FUNCTION: fn_49755
+CIDispatchEx::CIDispatchEx(COleClientSiteEx* site) : m_dispatchState(0), m_site(site) {
+}
+
+// OFFSET: 0x00AB1240
+// FUNCTION: fn_49756
+CIDocHostUIHandlerEx::CIDocHostUIHandlerEx(COleClientSiteEx* site) : unknown_0004(0), m_site(site) {
+}
+
+// OFFSET: 0x00AB1260
+// FUNCTION: fn_49757
+CIOleInPlaceFrameEx::CIOleInPlaceFrameEx(COleClientSiteEx* site) : unknown_0004(0), m_site(site) {
+}
+
+// OFFSET: 0x00AB1280
+// FUNCTION: fn_47484
+CIOleInPlaceSiteEx::CIOleInPlaceSiteEx(COleClientSiteEx* site) : unknown_0004(0), m_frame(new CIOleInPlaceFrameEx(site)), m_site(site) {
+}
+
 // OFFSET: 0x00AB1310
 // FUNCTION: fn_17334
-BrowserClientSite::BrowserClientSite(HWND window, IUnknown* browser)
+COleClientSiteEx::COleClientSiteEx(HWND window, IUnknown* browser)
     : referenceCount(0), m_window(window), m_browser(browser) {
-  this->m_inPlace = new BrowserInPlaceSite(this);
-  this->m_documentUI = new BrowserDocumentUI(this);
-  this->m_events = new BrowserPopupDispatch(this);
-  this->m_commands = new BrowserCommandTarget(this);
+  this->m_inPlace = new CIOleInPlaceSiteEx(this);
+  this->m_documentUI = new CIDocHostUIHandlerEx(this);
+  this->m_events = new CIDispatchEx(this);
+  this->m_commands = new CCmdTargetEx(this);
   this->m_browser->AddRef();
 }
 
 // OFFSET: 0x00AB1480
 // FUNCTION: fn_17335
-BrowserCommandTarget::~BrowserCommandTarget() = default;
+CCmdTargetEx::~CCmdTargetEx() = default;
 // OFFSET: 0x00AB1490
 // FUNCTION: fn_17336
-BrowserPopupDispatch::~BrowserPopupDispatch() = default;
+CIDispatchEx::~CIDispatchEx() = default;
 // OFFSET: 0x00AB14A0
 // FUNCTION: fn_17337
-BrowserDocumentUI::~BrowserDocumentUI() = default;
+CIDocHostUIHandlerEx::~CIDocHostUIHandlerEx() = default;
 // OFFSET: 0x00AB14B0
 // FUNCTION: fn_17338
-BrowserInPlaceFrame::~BrowserInPlaceFrame() = default;
+CIOleInPlaceFrameEx::~CIOleInPlaceFrameEx() = default;
 // OFFSET: 0x00AB14C0
 // FUNCTION: fn_52354
-BrowserInPlaceSite::~BrowserInPlaceSite() {
+CIOleInPlaceSiteEx::~CIOleInPlaceSiteEx() {
   delete this->m_frame;
 }
 // OFFSET: 0x00AB14E0
 // FUNCTION: fn_17339
-BrowserClientSite::~BrowserClientSite() {
+COleClientSiteEx::~COleClientSiteEx() {
   IOleObject* object;
   if (SUCCEEDED(this->m_browser->QueryInterface(IID_IOleObject, reinterpret_cast<void**>(&object)))) {
     object->Close(OLECLOSE_NOSAVE);
@@ -46,7 +71,7 @@ BrowserClientSite::~BrowserClientSite() {
 
 // OFFSET: 0x00AB1B20
 // FUNCTION: fn_17384
-HRESULT STDMETHODCALLTYPE BrowserClientSite::QueryInterface(REFIID iid, void** output) {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::QueryInterface(REFIID iid, void** output) {
   if (iid == IID_IUnknown || iid == IID_IOleClientSite) {
     *output = static_cast<IOleClientSite*>(this);
   } else if (iid == IID_IOleInPlaceSite) {
@@ -66,49 +91,49 @@ HRESULT STDMETHODCALLTYPE BrowserClientSite::QueryInterface(REFIID iid, void** o
 
 // OFFSET: 0x00AB1620
 // FUNCTION: fn_17345
-ULONG STDMETHODCALLTYPE BrowserClientSite::AddRef() {
+ULONG STDMETHODCALLTYPE COleClientSiteEx::AddRef() {
   return 1;
 }
 
 // OFFSET: 0x00AB1CB0
 // FUNCTION: fn_17391
-ULONG STDMETHODCALLTYPE BrowserClientSite::Release() {
+ULONG STDMETHODCALLTYPE COleClientSiteEx::Release() {
   return 1;
 }
 
 // OFFSET: 0x00AB1D00
 // FUNCTION: fn_17396
-HRESULT STDMETHODCALLTYPE BrowserClientSite::SaveObject() {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::SaveObject() {
   return E_NOTIMPL;
 }
 
 // OFFSET: 0x00AB17A0
 // FUNCTION: fn_17361
-HRESULT STDMETHODCALLTYPE BrowserClientSite::GetMoniker(DWORD, DWORD, IMoniker**) {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::GetMoniker(DWORD, DWORD, IMoniker**) {
   return E_NOTIMPL;
 }
 
 // OFFSET: 0x00AB1720
 // FUNCTION: fn_17356
-HRESULT STDMETHODCALLTYPE BrowserClientSite::GetContainer(IOleContainer** container) {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::GetContainer(IOleContainer** container) {
   *container = nullptr;
   return E_NOINTERFACE;
 }
 
 // OFFSET: 0x00AB1D70
 // FUNCTION: fn_17403
-HRESULT STDMETHODCALLTYPE BrowserClientSite::ShowObject() {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::ShowObject() {
   return S_OK;
 }
 
 // OFFSET: 0x00AB1A50
 // FUNCTION: fn_17376
-HRESULT STDMETHODCALLTYPE BrowserClientSite::OnShowWindow(BOOL) {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::OnShowWindow(BOOL) {
   return E_NOTIMPL;
 }
 
 // OFFSET: 0x00AB1CE0
 // FUNCTION: fn_17394
-HRESULT STDMETHODCALLTYPE BrowserClientSite::RequestNewObjectLayout() {
+HRESULT STDMETHODCALLTYPE COleClientSiteEx::RequestNewObjectLayout() {
   return E_NOTIMPL;
 }

@@ -5,15 +5,12 @@
 #include <ole2.h>
 #include <mshtmhst.h>
 
-class BrowserClientSite;
+class COleClientSiteEx;
 
-class BrowserDocumentUI final : public IDocHostUIHandler {
+class CIDocHostUIHandlerEx final : public IDocHostUIHandler {
 public:
-  // OFFSET: 0x00AB1240
-  // FUNCTION: fn_49756
-  explicit BrowserDocumentUI(BrowserClientSite* site) : unknown_0004(0), m_site(site) {
-  }
-  ~BrowserDocumentUI();
+  explicit CIDocHostUIHandlerEx(COleClientSiteEx* site);
+  ~CIDocHostUIHandlerEx();
 
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** output) override;
   ULONG STDMETHODCALLTYPE AddRef() override;
@@ -37,7 +34,7 @@ public:
 
 private:
   /* 0004 */ int unknown_0004;
-  /* 0008 */ BrowserClientSite* m_site;
+  /* 0008 */ COleClientSiteEx* m_site;
 };
 
 #endif

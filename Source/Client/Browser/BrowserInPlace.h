@@ -4,15 +4,12 @@
 #include <windows.h>
 #include <ole2.h>
 
-class BrowserClientSite;
+class COleClientSiteEx;
 
-class BrowserInPlaceFrame final : public IOleInPlaceFrame {
+class CIOleInPlaceFrameEx final : public IOleInPlaceFrame {
 public:
-  // OFFSET: 0x00AB1260
-  // FUNCTION: fn_49757
-  explicit BrowserInPlaceFrame(BrowserClientSite* site) : unknown_0004(0), m_site(site) {
-  }
-  ~BrowserInPlaceFrame();
+  explicit CIOleInPlaceFrameEx(COleClientSiteEx* site);
+  ~CIOleInPlaceFrameEx();
 
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** output) override;
   ULONG STDMETHODCALLTYPE AddRef() override;
@@ -32,16 +29,13 @@ public:
 
 private:
   /* 0004 */ int unknown_0004;
-  /* 0008 */ BrowserClientSite* m_site;
+  /* 0008 */ COleClientSiteEx* m_site;
 };
 
-class BrowserInPlaceSite final : public IOleInPlaceSite {
+class CIOleInPlaceSiteEx final : public IOleInPlaceSite {
 public:
-  // OFFSET: 0x00AB1280
-  // FUNCTION: fn_47484
-  explicit BrowserInPlaceSite(BrowserClientSite* site) : unknown_0004(0), m_frame(new BrowserInPlaceFrame(site)), m_site(site) {
-  }
-  ~BrowserInPlaceSite();
+  explicit CIOleInPlaceSiteEx(COleClientSiteEx* site);
+  ~CIOleInPlaceSiteEx();
 
   HRESULT STDMETHODCALLTYPE QueryInterface(REFIID iid, void** output) override;
   ULONG STDMETHODCALLTYPE AddRef() override;
@@ -62,8 +56,8 @@ public:
 
 private:
   /* 0004 */ int unknown_0004;
-  /* 0008 */ BrowserInPlaceFrame* m_frame;
-  /* 000C */ BrowserClientSite* m_site;
+  /* 0008 */ CIOleInPlaceFrameEx* m_frame;
+  /* 000C */ COleClientSiteEx* m_site;
 };
 
 #endif
