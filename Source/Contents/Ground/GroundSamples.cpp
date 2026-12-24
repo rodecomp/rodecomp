@@ -35,7 +35,9 @@ void GroundGeometry::WorldColor(vector3d position, std::uint32_t* output) const 
 // OFFSET: 0x00AC1130
 // FUNCTION: fn_17577
 int GroundGeometry::Lighting(int column, int row, float& red, float& green, float& blue) const {
-  if (column < 0 || (column >> 1) >= this->width || row < 0 || (row >> 1) >= this->height || this->lighting.empty()) {
+  constexpr int sampleToCellShift = 1;
+  constexpr unsigned samplesPerCellAxis = 1u << sampleToCellShift;
+  if (column < 0 || (column >> sampleToCellShift) >= this->width || row < 0 || (row >> sampleToCellShift) >= this->height || this->lighting.empty()) {
     red = 1.0f;
     green = 1.0f;
     blue = 1.0f;
@@ -43,7 +45,7 @@ int GroundGeometry::Lighting(int column, int row, float& red, float& green, floa
     return 1;
   }
 
-  const unsigned index = static_cast<unsigned>(column) + 2u * static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
+  const unsigned index = static_cast<unsigned>(column) + samplesPerCellAxis * static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
   red = this->lighting[index][0];
   green = this->lighting[index][1];
   blue = this->lighting[index][2];
