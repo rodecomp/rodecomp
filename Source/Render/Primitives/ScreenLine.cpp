@@ -253,7 +253,7 @@ void UIRoMapWnd::DrawKafraIcon(ScreenPoint point) {
   primitive->texture = texture;
   primitive->sourceBlend = 2;
   primitive->destinationBlend = 4;
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
   this->m_kafraBounds.top = static_cast<int>(vertices[0].y);
   this->m_kafraBounds.bottom = static_cast<int>(vertices[3].y);
   this->m_kafraBounds.left = static_cast<int>(vertices[0].x);
