@@ -1115,7 +1115,7 @@ bool CHalluNPC::OnProcess() {
   ++this->processCount;
   if (this->render.color >= this->fadeStep) {
     if (this->processCount == 110) {
-      static_cast<EffectActor*>(static_cast<CRenderObject*>(this))->LaunchEffect(EF_HALLUTIME, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      this->LaunchEffect(EF_HALLUTIME, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
     if (this->processCount > 105 && (this->processCount & 3) == 0) {
       this->render.color -= this->fadeStep;
@@ -1132,7 +1132,7 @@ bool CHalluPC::OnProcess() {
   ++this->processCount;
   if (this->render.color >= this->fadeStep) {
     if (this->processCount == 110) {
-      static_cast<EffectActor*>(static_cast<CRenderObject*>(this))->LaunchEffect(EF_HALLUTIME, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      this->LaunchEffect(EF_HALLUTIME, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
     if (this->processCount > 105 && (this->processCount & 3) == 0) {
       this->render.color -= this->fadeStep;
