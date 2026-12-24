@@ -1250,7 +1250,6 @@ struct LikeStyle {
 // OFFSET: 0x0082A350
 // FUNCTION: fn_10361
 void UIMyStyleWnd::SaveLikeList() {
-  char formatted[512];
   char slotText[512];
   char text[512];
   std::string likeList = "";
