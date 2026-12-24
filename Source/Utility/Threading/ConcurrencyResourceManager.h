@@ -10,15 +10,11 @@ struct TimerLock : CRITICAL_SECTION {
   /* 0018 */ std::uint32_t initialized;
 
   TimerLock();
-  explicit TimerLock(bool);
   ~TimerLock();
 };
 
 // INLINED
-inline TimerLock::TimerLock() {}
-
-// INLINED
-inline TimerLock::TimerLock(bool) {
+inline TimerLock::TimerLock() : initialized(0) {
   InitializeCriticalSection(this);
   this->initialized = 1;
 }

@@ -26,15 +26,7 @@ char g_protectLogFormat[73] =
 // FUNCTION: fn_25441
 __declspec(noinline) Concurrency::details::ResourceManager::ResourceManager() {
   this->timer = timeSetEvent(10000, 0, fptc, 0, TIME_PERIODIC);
-  TimerLock* lock = new TimerLock;
-  if (lock != nullptr) {
-    lock->initialized = 0;
-    InitializeCriticalSection(lock);
-    lock->initialized = 1;
-    this->lock = lock;
-    return;
-  }
-  this->lock = nullptr;
+  this->lock = new TimerLock;
 }
 
 // OFFSET: 0x00E87DB0
@@ -53,13 +45,7 @@ __declspec(noinline) Concurrency::details::Resource::Resource(int mode) {
   if (this->allocation != nullptr) {
     VirtualQuery(this->allocation, &this->regionInfo, sizeof(this->regionInfo));
     this->pages = this->regionInfo.RegionSize / this->size;
-    TimerLock* lock = new TimerLock;
-    if (lock != nullptr) {
-      lock->initialized = 0;
-      InitializeCriticalSection(lock);
-      lock->initialized = 1;
-    }
-    this->lock = lock;
+    this->lock = new TimerLock;
   }
 
   if (g_logContext != nullptr) {

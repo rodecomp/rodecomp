@@ -238,7 +238,7 @@ wchar_t* EncodeWideText(const wchar_t* text) {
 // FUNCTION: fn_25561
 TimerLock* sub_E94520() {
   // GLOBAL: gl_26235
-  static TimerLock s_textLock(true);
+  static TimerLock s_textLock;
   return &s_textLock;
 }
 
