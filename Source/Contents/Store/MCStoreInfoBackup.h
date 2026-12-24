@@ -22,11 +22,11 @@ public:
   std::string SaveUrl() const;
   void Reset();
   void CompleteLoad(
-    AsyncDiagnostic diagnostic, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string response
+    AsyncDiagnostic diagnostic, std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string response
   );
   void CompleteSave(AsyncDiagnostic diagnostic, std::string response);
   void Load(
-    std::uint32_t accountId, std::uint32_t characterId, std::string accountName, int type);
+    std::uint32_t accountId, std::uint32_t characterId, std::string worldName, int type);
   void Save(int type);
   void ImportData(Json::Value& data);
   void ExportData(Json::Value& data) const;

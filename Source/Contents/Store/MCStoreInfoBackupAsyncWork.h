@@ -12,13 +12,13 @@ public:
   bool Execute() override;
   void Complete() override;
   void Bind(
-    std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string token, int type
+    std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string token, int type
   );
 
 protected:
   /* 0028 */ std::uint32_t m_accountId;
   /* 002C */ std::uint32_t m_characterId;
-  /* 0030 */ std::string m_accountName;
+  /* 0030 */ std::string m_worldName;
   /* 0048 */ std::string m_url;
   /* 0060 */ std::string m_token;
   /* 0078 */ std::string m_response;
@@ -36,13 +36,13 @@ public:
   bool Execute() override;
   void Complete() override;
   void Bind(
-    std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string token, std::string data, int type
+    std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string token, std::string data, int type
   );
 
 protected:
   /* 0028 */ std::uint32_t m_accountId;
   /* 002C */ std::uint32_t m_characterId;
-  /* 0030 */ std::string m_accountName;
+  /* 0030 */ std::string m_worldName;
   /* 0048 */ std::string m_url;
   /* 0060 */ std::string m_data;
   /* 0078 */ std::string m_token;

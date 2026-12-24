@@ -156,14 +156,14 @@ void CMCStoreInfoBackup::CompleteSave(AsyncDiagnostic diagnostic, std::string re
 // OFFSET: 0x00606DE0
 // FUNCTION: fn_04235
 void CMCStoreInfoBackup::Load(
-  std::uint32_t accountId, std::uint32_t characterId, std::string accountName, int type
+  std::uint32_t accountId, std::uint32_t characterId, std::string worldName, int type
 ) {
   if (accountId == 0 || characterId == 0) {
     return;
   }
 
   CAsyncWorkMgr* mgr = g_asyncWorkMgr;
-  mgr->LoadStore(accountId, characterId, accountName, this->LoadUrl(),
+  mgr->LoadStore(accountId, characterId, worldName, this->LoadUrl(),
                             std::string(g_session.m_webAuthToken, 16), type);
 }
 

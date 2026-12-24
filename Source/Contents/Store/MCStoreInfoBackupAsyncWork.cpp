@@ -52,13 +52,13 @@ void CMCStoreInfoBackupLoadAsyncWork::Reset() {
 // OFFSET: 0x00607FE0
 // FUNCTION: fn_04243
 void CMCStoreInfoBackupLoadAsyncWork::Bind(
-  std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string token, int type
+  std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string token, int type
 ) {
   this->m_group = timeGetTime();
   this->m_accountId = accountId;
   this->m_characterId = characterId;
   this->m_key = 0;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_url = url;
   this->m_token = token;
   this->m_response = "";
@@ -73,7 +73,7 @@ bool CMCStoreInfoBackupLoadAsyncWork::Execute() {
   StringFormat(account, sizeof(account), _TRUNCATE, "%lu", this->m_accountId);
   char character[64] = {};
   StringFormat(character, sizeof(character), _TRUNCATE, "%lu", this->m_characterId);
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   char type[64] = {};
   StringFormat(type, sizeof(type), _TRUNCATE, "%d", this->m_type);
 
@@ -95,7 +95,7 @@ bool CMCStoreInfoBackupLoadAsyncWork::Execute() {
 // OFFSET: 0x00608280
 // FUNCTION: fn_04245
 void CMCStoreInfoBackupLoadAsyncWork::Complete() {
-  g_session.m_storeInfoBackup.CompleteLoad(this->m_diagnostic, this->m_accountId, this->m_characterId, this->m_accountName, this->m_response);
+  g_session.m_storeInfoBackup.CompleteLoad(this->m_diagnostic, this->m_accountId, this->m_characterId, this->m_worldName, this->m_response);
 }
 
 // OFFSET: 0x00608D60
@@ -117,13 +117,13 @@ void CMCStoreInfoBackupSaveAsyncWork::Reset() {
 // OFFSET: 0x00609270
 // FUNCTION: fn_04249
 void CMCStoreInfoBackupSaveAsyncWork::Bind(
-  std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string token, std::string data, int type
+  std::string url, std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string token, std::string data, int type
 ) {
   this->m_group = timeGetTime();
   this->m_accountId = accountId;
   this->m_characterId = characterId;
   this->m_key = 0;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_url = url;
   this->m_token = token;
   this->m_data = data;
@@ -140,7 +140,7 @@ bool CMCStoreInfoBackupSaveAsyncWork::Execute() {
   StringFormat(character, sizeof(character), _TRUNCATE, "%lu", this->m_characterId);
   char type[64] = {};
   StringFormat(type, sizeof(type), _TRUNCATE, "%d", this->m_type);
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
 
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_KEY("AID", 0xD3755DD95F47A909ULL).Text(), account, 4);
