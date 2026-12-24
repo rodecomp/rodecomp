@@ -1132,7 +1132,7 @@ void CUIPage::Refresh() {
 // OFFSET: 0x00A3C4A0
 // FUNCTION: fn_15888
 CUIGameSettingsUI::CUIGameSettingsUI()
-    : CUIFrameWnd(), m_titleBar(nullptr), m_currentPage(nullptr), m_graphicsPage(nullptr), m_pages(), m_tab(nullptr), m_pageContainer(nullptr),
+    : CUIFrameWnd(), m_titleBar(nullptr), m_currentPage(nullptr), m_graphicsPage(nullptr), m_pages(), m_tab(nullptr), m_resetButton(nullptr),
       m_applyButton(nullptr), m_closeButton(nullptr) {
 }
 
@@ -1291,7 +1291,7 @@ void __stdcall OnTextureDetailLevelChanged(int option) {
 // OFFSET: 0x00A433D0
 // FUNCTION: fn_16029
 void CUIGameSettingsUI::OnTabChanged(UIWindow* window) {
-  this->m_pageContainer->Show(window != this->m_tab->FindChildById(3));
+  this->m_resetButton->Show(window != this->m_tab->FindChildById(3));
   this->UpdateApplyButton();
 }
 
@@ -3092,18 +3092,18 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   etcButton->SetSkinColors(0, 0, 0, 0, 3, 1);
   this->m_tab->AddChild(etcButton);
 
-  this->m_pageContainer = new CUIImageButton();
-  this->m_pageContainer->SetSize(42, 20);
-  this->m_pageContainer->Move(5, 326);
-  this->m_pageContainer->SetOnClick([this]() { this->ResetToDefaults(); });
-  SetButtonDisabled(this->m_pageContainer, 0);
-  this->m_pageContainer->SetImages(
+  this->m_resetButton = new CUIImageButton();
+  this->m_resetButton->SetSize(42, 20);
+  this->m_resetButton->Move(5, 326);
+  this->m_resetButton->SetOnClick([this]() { this->ResetToDefaults(); });
+  SetButtonDisabled(this->m_resetButton, 0);
+  this->m_resetButton->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\btn_reset.bmp", 0x67DD5BAB1919D9D1ULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\btn_reset_b.bmp", 0x9BE3EF737387AD79ULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\btn_reset_a.bmp", 0xB96B77B7255F8569ULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\btn_reset.bmp", 0x875FCDF1E7A1795FULL).Text()
   );
-  this->AddChild(this->m_pageContainer);
+  this->AddChild(this->m_resetButton);
 
   this->m_applyButton = new CUIImageButton();
   this->m_applyButton->SetSize(42, 20);

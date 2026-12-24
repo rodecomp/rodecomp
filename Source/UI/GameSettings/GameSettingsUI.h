@@ -437,7 +437,7 @@ public:
   /* 00E0 */ GameSettingsUI::CUIGraphicsPage* m_graphicsPage;
   /* 00E4 */ std::vector<GameSettingsUI::CUIListPage*> m_pages;
   /* 00F0 */ CUITab* m_tab;
-  /* 00F4 */ CUIImageButton* m_pageContainer;
+  /* 00F4 */ CUIImageButton* m_resetButton;
   /* 00F8 */ CUIImageButton* m_applyButton;
   /* 00FC */ CUIImageButton* m_closeButton;
 };
