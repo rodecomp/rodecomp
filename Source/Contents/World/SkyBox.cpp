@@ -11,6 +11,7 @@
 #include "Resource/Models/ModelResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/Plane3d.h"
 
 #include <cmath>
 #include <cstdio>
@@ -27,23 +28,6 @@ struct SkyLightVector : vector3d {
   // INLINED
   operator const float*() const {
     return &this->x;
-  }
-};
-
-struct plane3d {
-  /* 0000 */ float x;
-  /* 0004 */ float y;
-  /* 0008 */ float z;
-  /* 000C */ float w;
-
-  // INLINED
-  plane3d() {}
-  // INLINED
-  void Set(float nx, float ny, float nz, float nw) {
-    x = nx;
-    y = ny;
-    z = nz;
-    w = nw;
   }
 };
 

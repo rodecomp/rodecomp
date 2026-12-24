@@ -1,6 +1,7 @@
 #include "Contents/Camera/Camera.h"
 #include "Contents/World/WorldModelView.h"
 #include "Contents/World/WorldSpatialTree.h"
+#include "Utility/Math/Plane3d.h"
 
 #include <bit>
 #include <cmath>
@@ -23,23 +24,6 @@ CView::CView() {
 // OFFSET: 0x00ADAF20
 // FUNCTION: fn_17914
 WorldViewSpatial::~WorldViewSpatial() = default;
-
-struct plane3d {
-  float x;
-  float y;
-  float z;
-  float w;
-
-  // INLINED
-  plane3d() {}
-  // INLINED
-  void Set(float nx, float ny, float nz, float nw) {
-    x = nx;
-    y = ny;
-    z = nz;
-    w = nw;
-  }
-};
 
 // OFFSET: 0x00ADB0D0
 // FUNCTION: fn_17919
