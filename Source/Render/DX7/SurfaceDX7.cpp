@@ -9,7 +9,8 @@ namespace {
   // INLINED
   std::uint32_t AlignDimension(int value) {
     const std::uint32_t dimension = value;
-    return dimension + ((0u - dimension) & 3);
+    constexpr std::uint32_t dimensionAlignment = 4;
+    return dimension + ((0u - dimension) & (dimensionAlignment - 1));
   }
 
   // INLINED
