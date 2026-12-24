@@ -125,6 +125,10 @@ __forceinline void PakHashOf<PakDecryptFunctionMap>::clear() noexcept {
   std::fill(_Vec._Mypair._Myval2._Myfirst, _Vec._Mypair._Myval2._Mylast, _Unchecked_end());
 }
 
+// OFFSET: 0x0064AD90
+// FUNCTION: fn_52934
+template PakHashOf<PakCrypterMap>::_Clear_guard::~_Clear_guard();
+
 // OFFSET: 0x0064ADA0
 // FUNCTION: fn_52736
 template PakHashOf<PakDecryptFunctionMap>::_Clear_guard::~_Clear_guard();
