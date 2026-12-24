@@ -2781,9 +2781,7 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
   const int frame = this->state.stateCnt;
 
   if (frame == this->state.changePoint) {
-    this->state.speed3d.x = this->state.changeSpeed3d.x;
-    this->state.speed3d.y = this->state.changeSpeed3d.y;
-    this->state.speed3d.z = this->state.changeSpeed3d.z;
+    this->state.speed3d = this->state.changeSpeed3d;
     this->state.deltaPosAccel.x = this->state.changeAccel3d.x;
     this->state.deltaPosAccel.y = this->state.changeAccel3d.y;
     this->state.deltaPosAccel.z = this->state.changeAccel3d.z;
@@ -7087,11 +7085,9 @@ void CEffectPrim::PrimGroundRing() {
 // FUNCTION: fn_48794
 void CEffectPrim::PrimGrandCross2() {
   int middle;
-  int step;
   int index;
 
   middle = (21 - 1) / 2;
-  step = 90 / middle;
 
   for (index = 0; index < 4; ++index) {
     if (this->state.slots[index].life == 1) {
