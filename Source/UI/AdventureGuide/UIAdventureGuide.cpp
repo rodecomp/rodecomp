@@ -167,7 +167,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText("");
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   title->SetFont(OBFUSCATE_KEY("Gulim", 0x732B390D63FD47D7ULL).Text());
   title->SetFontHeight(12);
   title->SetBold(0);
@@ -208,7 +208,7 @@ void CUIAdventureGuide::OnCreate(int width, int height) {
   this->titleText->Move(362, 28);
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
-  this->titleText->SetAlign(6, 6);
+  this->titleText->SetAlign(TA_CENTER, TA_CENTER);
   this->titleText->SetFont(OBFUSCATE_KEY("Gulim", 0x9D8F2D37BFFD61B7ULL).Text());
   this->titleText->SetFontHeight(14);
   this->titleText->SetBold(1);
@@ -1084,7 +1084,7 @@ void CUICharacterInfo::OnCreate(int width, int height) {
   this->level->Move(46, 6);
   this->level->SetText("");
   this->level->SetFitText(0);
-  this->level->SetAlign(0, 0);
+  this->level->SetAlign(TA_LEFT, TA_TOP);
   // GLOBAL: gl_25126
   this->level->SetFont(std::string(OBFUSCATE_SOURCE_TEXT_NAMED("Gulim", 0x758F1D0B4F7705B9ULL, levelFont)));
   this->level->SetFontHeight(12);
@@ -1099,7 +1099,7 @@ void CUICharacterInfo::OnCreate(int width, int height) {
   this->jobLevel->Move(97, 6);
   this->jobLevel->SetText("");
   this->jobLevel->SetFitText(0);
-  this->jobLevel->SetAlign(0, 0);
+  this->jobLevel->SetAlign(TA_LEFT, TA_TOP);
   // GLOBAL: gl_25127
   this->jobLevel->SetFont(std::string(OBFUSCATE_SOURCE_TEXT_NAMED("Gulim", 0x17A9E5BF39AD4737ULL, jobLevelFont)));
   this->jobLevel->SetFontHeight(12);
@@ -1114,7 +1114,7 @@ void CUICharacterInfo::OnCreate(int width, int height) {
   this->name->Move(45, 22);
   this->name->SetText("");
   this->name->SetFitText(1);
-  this->name->SetAlign(0, 0);
+  this->name->SetAlign(TA_LEFT, TA_TOP);
   // GLOBAL: gl_25128
   this->name->SetFont(std::string(OBFUSCATE_SOURCE_TEXT_NAMED("Gulim", 0x13E33FA1A591AB67ULL, nameFont)));
   this->name->SetFontHeight(12);
@@ -1142,7 +1142,7 @@ void AdventureGuide::CUIItemInfo::OnCreate(int width, int height) {
   this->nameText->Move(165, 13);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
-  this->nameText->SetAlign(0, 0);
+  this->nameText->SetAlign(TA_LEFT, TA_TOP);
   this->nameText->SetFont(OBFUSCATE_KEY("Gulim", 0x192D654D29337BE5ULL).Text());
   this->nameText->SetFontHeight(12);
   this->nameText->SetBold(1);
@@ -1219,7 +1219,7 @@ void CUIMonsterInfo::OnCreate(int width, int height) {
   this->nameText->Move(165, 19);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
-  this->nameText->SetAlign(0, 0);
+  this->nameText->SetAlign(TA_LEFT, TA_TOP);
   this->nameText->SetFont(OBFUSCATE_KEY("Gulim", 0xEF6D1D893F2B2DC5ULL).Text());
   this->nameText->SetFontHeight(12);
   this->nameText->SetBold(0);
@@ -1662,9 +1662,9 @@ void CUIItem::RequestNavigation() {
   }
 
   if (x == -1 || y == -1) {
-    g_navigationManager.StartNavigation(name, 1, 5, false, -1, -1, 1002);
+    g_navigationManager.StartNavigation(name, NAVIGATION_TARGET_MAP, 5, false, -1, -1, 1002);
   } else {
-    g_navigationManager.StartNavigation(name, 0, 5, false, x, y, 1002);
+    g_navigationManager.StartNavigation(name, NAVIGATION_TARGET_CELL, 5, false, x, y, 1002);
   }
 }
 
@@ -1682,9 +1682,9 @@ void CUIQuest::RequestNavigation() {
   }
 
   if (x == -1 || y == -1) {
-    g_navigationManager.StartNavigation(name, 1, 5, false, -1, -1, 1002);
+    g_navigationManager.StartNavigation(name, NAVIGATION_TARGET_MAP, 5, false, -1, -1, 1002);
   } else {
-    g_navigationManager.StartNavigation(name, 0, 5, false, x, y, 1002);
+    g_navigationManager.StartNavigation(name, NAVIGATION_TARGET_CELL, 5, false, x, y, 1002);
   }
 }
 
@@ -1964,7 +1964,7 @@ void CUIMonster::SearchNavigation() {
   g_navigationManager.selectedPathNode = 0;
   g_navigationManager.SelectNodeState();
   if (g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND)) {
-    g_navigationManager.SetViewMode(1);
+    g_navigationManager.SetViewMode(NAVIGATION_VIEW_SEARCH);
     g_navigationManager.ClearSavedTarget();
     g_windowMgr.CloseWindow(WID_NAVIGATIONRUIDEWND);
     g_windowMgr.navigationWnd->RefreshLayout();
