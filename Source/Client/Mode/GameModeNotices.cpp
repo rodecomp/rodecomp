@@ -5149,7 +5149,7 @@ void CGameMode::ReceiveOngoingQuestList(const unsigned char* data) {
         info.m_huntMaxCount[i] = hunt->maxCount;
         info.m_huntMinLevel[i] = hunt->minLevel;
         info.m_huntMaxLevel[i] = hunt->maxLevel;
-        if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
+        if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || (mobId >= JT_EXTENDED_JOB_NAME_START && mobId <= QUEST_HUNT_CONDITIONAL_MONSTER)) {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", hunt->name);
         } else if (mobId == QUEST_HUNT_DEATH) {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_DEAD));
@@ -5203,7 +5203,7 @@ void CGameMode::ReceiveOngoingQuestList2(const unsigned char* data) {
         info.m_huntMaxCount[i] = hunt->maxCount;
         info.m_huntMinLevel[i] = hunt->minLevel;
         info.m_huntMaxLevel[i] = hunt->maxLevel;
-        if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || static_cast<unsigned int>(mobId - JT_EXTENDED_JOB_NAME_START) <= QUEST_HUNT_CONDITIONAL_MONSTER - JT_EXTENDED_JOB_NAME_START) {
+        if ((mobId > JT_MON_BEGIN && mobId < JT_MONSTER_LAST) || (mobId >= JT_EXTENDED_JOB_NAME_START && mobId <= QUEST_HUNT_CONDITIONAL_MONSTER)) {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", hunt->name);
         } else if (mobId == QUEST_HUNT_DEATH) {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_DEAD));
