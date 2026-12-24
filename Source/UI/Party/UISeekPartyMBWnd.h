@@ -36,7 +36,7 @@ public:
   void CreateJobChecks();
   void InitJobCategoryCombo();
   void LoadRegionMaps();
-  void LoadSubTypeOptions(int region);
+  void FillMapCombo(int region);
   void ShowJobCategory(int category);
 
 protected:

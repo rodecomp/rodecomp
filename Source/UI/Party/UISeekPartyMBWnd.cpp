@@ -37,7 +37,7 @@ struct PACKET_CZ_PARTY_BOOKING_REQ_REGISTER {
 
 // OFFSET: 0x00945E60
 // FUNCTION: fn_46632
-void UISeekPartyMBWnd::LoadSubTypeOptions(int region) {
+void UISeekPartyMBWnd::FillMapCombo(int region) {
   this->m_mapCombo->Clear();
 
   auto found = this->m_regionMaps.find(region);
@@ -154,7 +154,7 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     break;
   case UM_COMBOBOX_SELECTED:
     if (sender == this->m_regionCombo) {
-      this->LoadSubTypeOptions(a + 2);
+      this->FillMapCombo(a + 2);
 
       this->m_region = static_cast<short>(a);
       this->m_mapCombo->Select(0);
