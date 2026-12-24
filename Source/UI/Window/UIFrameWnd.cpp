@@ -450,31 +450,6 @@ UIBitmapButton* UIFrameWnd::AddBitmapButton(int id, int x, int y, const char* na
   return button;
 }
 
-// OFFSET: 0x008CF870
-// FUNCTION: fn_12079
-UIBitmapButton* UIFrameWnd::AddNumberedButton(int id, int x, int y, const char* name, const char* tooltip, bool prefix) {
-  if (!name) {
-    return nullptr;
-  }
-
-  UIBitmapButton* button = new UIBitmapButton();
-  std::string path;
-  if (prefix) {
-    path += "유저인터페이스\\";
-  }
-  path += name;
-  button->SetBitmap((path + "_1" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-  button->SetBitmap((path + "_2" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-  button->SetBitmap((path + "_3" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-  button->Move(x, y);
-  button->SetId(id);
-  button->SetTooltip(tooltip);
-  this->AddChild(button);
-
-  return button;
-}
-
 // OFFSET: 0x008CFE50
 // FUNCTION: fn_12080
 UICheckBox* UIFrameWnd::AddStyledCheckBox(int id, int width, int height, const char* text, int x, int y, bool checked, const char* tooltip, int fontHeight,

@@ -803,8 +803,9 @@ void UIMinimapZoomWnd::Paint() {
   this->DrawTextAt(20, 128, text.c_str(), 0, 0, 12, 0xFFFFFF, 0, 0);
 }
 
-// INLINED
-static __forceinline UIBitmapButton* AddNumberedButtonInline(UIFrameWnd* frame, int id, int x, int y, const char* name, const char* tooltip, bool prefix) {
+// OFFSET: 0x008CF870
+// FUNCTION: fn_12079
+__forceinline UIBitmapButton* UIFrameWnd::AddNumberedButton(int id, int x, int y, const char* name, const char* tooltip, bool prefix) {
   if (!name) {
     return nullptr;
   }
@@ -815,14 +816,15 @@ static __forceinline UIBitmapButton* AddNumberedButtonInline(UIFrameWnd* frame, 
     path += "유저인터페이스\\";
   }
   path += name;
-  button->SetBitmap((path + "_1" + ".bmp").c_str(), 0, 0);
-  button->SetBitmap((path + "_2" + ".bmp").c_str(), 1, 0);
-  button->SetBitmap((path + "_3" + ".bmp").c_str(), 2, 0);
+  button->SetBitmap((path + "_1" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap((path + "_2" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap((path + "_3" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(x, y);
   button->SetId(id);
   button->SetTooltip(tooltip);
-  frame->AddChild(button);
+  this->AddChild(button);
+
   return button;
 }
 
@@ -840,7 +842,7 @@ void UIMinimapZoomWnd::OnCreate(int, int) {
   for (int i = 0; i < 5; ++i) {
     const char* tooltip = tooltips[i];
     const std::string name = prefix + names[i];
-    UIBitmapButton* button = AddNumberedButtonInline(this, ids[i], xs[i], ys[i], name.c_str(), tooltip, true);
+    UIBitmapButton* button = this->AddNumberedButton(ids[i], xs[i], ys[i], name.c_str(), tooltip, true);
     this->m_buttons.push_back(button);
   }
 
