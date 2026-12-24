@@ -171,7 +171,8 @@ void UIWindow::AddRotatedSpriteCellOverlay(
     static_cast<int>(((static_cast<std::int16_t>(image->doubleHeight) + 1) * image->height + cell->y) * static_cast<double>(cell->scaleY) + 1.0);
   const float halfHeight = static_cast<float>(bottom - top) * 0.5f;
 
-  const float corners[4][2] = {
+  constexpr unsigned int quadVertexCount = 4;
+  const float corners[quadVertexCount][2] = {
     {-halfWidth, -halfHeight},
     {halfWidth, -halfHeight},
     {-halfWidth, halfHeight},
@@ -183,7 +184,7 @@ void UIWindow::AddRotatedSpriteCellOverlay(
 
   const SpriteCellColor& rgba = cell->colorChannels;
   RenderVertex* vertices = primitive->quad;
-  for (unsigned int i = 0; i < 4; ++i) {
+  for (unsigned int i = 0; i < quadVertexCount; ++i) {
     vertices[i].x = ClientCos(angle) * corners[i][0] - ClientSin(angle) * corners[i][1] + centerX + 0.5f;
     vertices[i].y = ClientCos(angle) * corners[i][1] + ClientSin(angle) * corners[i][0] + centerY + 0.5f;
     vertices[i].z = 0.000001f;
