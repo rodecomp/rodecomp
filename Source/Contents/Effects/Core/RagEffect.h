@@ -555,7 +555,7 @@ struct CRagEffect : CRenderObject {
   /* 0164 */ std::uint32_t isDirection;
   /* 0168 */ int type;
   /* 016C */ int level;
-  /* 0170 */ std::uint32_t flag;
+  /* 0170 */ int flag;
   /* 0174 */ int count;
   /* 0178 */ std::int32_t stateCnt;
   /* 017C */ int duration;
@@ -578,7 +578,7 @@ struct CRagEffect : CRenderObject {
   /* 11C88 */ std::int32_t colorChannels[4];
   /* 11C98 */ unsigned char forceRender;
   /* 11C99 */ unsigned char padding_11C99[3];
-  /* 11C9C */ std::uint32_t tag;
+  /* 11C9C */ int tag;
   /* 11CA0 */ unsigned char visibilityFlags;
   /* 11CA1 */ unsigned char padding_11CA1[7];
 };

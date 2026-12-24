@@ -5530,7 +5530,7 @@ void CRagEffect::Magnum2(const char* name) {
   if (this->stateCnt >= 25 && this->stateCnt <= 55 && this->stateCnt % 3 == 0) {
     ++this->flag;
 
-    if (static_cast<int>(this->flag) < 11) {
+    if (this->flag < 11) {
       const int time = this->stateCnt - 25;
 
       this->lastPrim = this->LaunchEffectPrim(PP_MAGNUM2, vector3d{0.0f, 0.0f, 0.0f});

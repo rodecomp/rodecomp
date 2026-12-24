@@ -1177,7 +1177,7 @@ void EffectActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_
         CRagEffect* const effect = *it;
         if (!effect) {
           this->effectList.erase(it);
-        } else if (static_cast<int>(effect->tag) == b &&
+        } else if (effect->tag == b &&
                    effect->type == c) {
           effect->SendMsg(this, AM_MASTER_DEAD, 0, 0, 0);
           this->effectList.erase(it);
