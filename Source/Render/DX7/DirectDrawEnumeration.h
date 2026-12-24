@@ -27,7 +27,7 @@ struct DirectDrawDeviceRecord {
 
 class DirectDrawEnumeration {
 public:
-  using Filter = HRESULT(__cdecl*)(const DDCAPS*, const D3DDEVICEDESC7*);
+  using Filter = HRESULT (*)(const DDCAPS*, const D3DDEVICEDESC7*);
   static HRESULT Enumerate(Filter filter);
   static DirectDrawDeviceRecord* Devices();
   static unsigned DeviceCount();
@@ -47,7 +47,7 @@ extern unsigned g_directDrawModesSeen;
 extern unsigned g_directDrawModeCount;
 extern DirectDrawEnumeration::Filter g_directDrawFilter;
 
-HRESULT __cdecl AcceptAnyDirectDrawDevice(const DDCAPS* driverCaps, const D3DDEVICEDESC7* device);
+HRESULT AcceptAnyDirectDrawDevice(const DDCAPS* driverCaps, const D3DDEVICEDESC7* device);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(DDCAPS) == 380);
