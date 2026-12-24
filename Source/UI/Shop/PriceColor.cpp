@@ -4,6 +4,7 @@
 // OFFSET: 0x00A7D8F0
 // FUNCTION: fn_16957
 PriceColors UIWindow::PriceColor(std::int64_t amount) {
+  constexpr std::uint32_t whiteSecondaryColor = 0xFFFFFFFFu;
   if (amount >= 1000000000) {
     return {0x7F00FF, 0xFF};
   }
@@ -13,7 +14,7 @@ PriceColors UIWindow::PriceColor(std::int64_t amount) {
   }
 
   if (amount >= 10000000) {
-    return {0xFF, 0xFFFFFFFF};
+    return {0xFF, whiteSecondaryColor};
   }
 
   if (amount >= 1000000) {
@@ -21,11 +22,11 @@ PriceColors UIWindow::PriceColor(std::int64_t amount) {
   }
 
   if (amount >= 100000) {
-    return {0xFF0000, 0xFFFFFFFF};
+    return {0xFF0000, whiteSecondaryColor};
   }
 
   if (amount >= 10000) {
-    return {0xFF1EFF, 0xFFFFFFFF};
+    return {0xFF1EFF, whiteSecondaryColor};
   }
 
   if (amount >= 1000) {
