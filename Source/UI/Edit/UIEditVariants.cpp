@@ -382,8 +382,9 @@ void UIEditCtrl3::OnCreate(int width, int height) {
 // OFFSET: 0x00863280
 // FUNCTION: fn_10906
 void UIEditCtrl3::Resize(int width, int height) {
+  constexpr int scrollBarInset = 10;
   this->UIWindow::Resize(width, height);
-  this->scrollBar->Move(this->geometry.width - 10, 0);
+  this->scrollBar->Move(this->geometry.width - scrollBarInset, 0);
   this->scrollBar->Resize(this->scrollBar->geometry.width, height);
   this->UpdateScrollBar();
 }

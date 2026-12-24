@@ -135,13 +135,13 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
     }
 
     lightmap->texture = quad.lightmapTexture;
-    g_renderer->Submit(lightmap, 0x1000);
+    g_renderer->Submit(lightmap, RSF_POST_OPAQUE);
   }
 
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   std::memcpy(primitive->vertices, vertices, sizeof(vertices));
   primitive->texture = quad.texture;
-  g_renderer->Submit(primitive, 0x800);
+  g_renderer->Submit(primitive, RSF_PRE_OPAQUE);
 }
 
 // OFFSET: 0x00AC15A0

@@ -232,6 +232,8 @@ void CSurfaceDX7::Upload(int x, int y, int width, int height, const std::uint32_
     return;
   }
 
+  constexpr std::uint32_t rgbColorMask = 0xFFFFFFu;
+  constexpr std::uint32_t transparentMagentaRgb = 0xFF00FFu;
   const std::uint16_t transparent = this->m_owner->PackColor(255, 0, 255);
 
   if (description.ddpfPixelFormat.dwRGBBitCount == 16) {
@@ -253,7 +255,7 @@ void CSurfaceDX7::Upload(int x, int y, int width, int height, const std::uint32_
     for (int row = 0; row < height; ++row) {
       auto* output = reinterpret_cast<std::uint32_t*>(line);
       for (int column = 0; column < width; ++column) {
-        if ((pixels[column] & 0xFFFFFF) != 0xFF00FF) {
+        if ((pixels[column] & rgbColorMask) != transparentMagentaRgb) {
           output[column] = pixels[column];
         }
       }

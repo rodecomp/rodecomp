@@ -108,6 +108,10 @@ bool UIBroadcastBalloon::GetCustomTransBoxInfo(void*) {
 // OFFSET: 0x007C32D0
 // FUNCTION: fn_09336
 void UIBroadcastBalloon::Paint() {
+  constexpr int horizontalTextPadding = 6;
+  constexpr int lineSpacing = 4;
+  constexpr int messageSpacing = 10;
+  constexpr int categoryGap = 7;
   this->ClearSurface(0xFFFF00FF);
   int y = 0;
   for (const auto& entry : this->m_messages) {
@@ -115,16 +119,16 @@ void UIBroadcastBalloon::Paint() {
       if (message.lines.size() != 0) {
         int x = (this->geometry.width - message.width) / 2;
         this->DrawRoundedOutline(x, y, message.width, message.height, 0xFF5C5C5C);
-        y += 4;
+        y += lineSpacing;
         for (const BroadcastBalloonLine& line : message.lines) {
-          this->DrawShadowedText(x + 6, y, line.text.c_str(), 0, line.color, line.outlineColor, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0);
+          this->DrawShadowedText(x + horizontalTextPadding, y, line.text.c_str(), 0, line.color, line.outlineColor, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0);
           int lineHeight = this->TextHeight(line.text.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0, 0);
-          y += 4 + lineHeight;
+          y += lineSpacing + lineHeight;
         }
-        y += 10;
+        y += messageSpacing;
       }
     }
-    y += 7;
+    y += categoryGap;
   }
 }
 
