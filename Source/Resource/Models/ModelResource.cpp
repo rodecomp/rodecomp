@@ -845,6 +845,18 @@ bool C3dGrannyModelRes::ProjectBounds(float* rect, const matrix& view, const mat
   return true;
 }
 
+struct ShadeVector {
+  // INLINED
+  ShadeVector() : x(0.0f), y(0.0f), z(0.0f) {
+  }
+
+  /* 0000 */ float x;
+  /* 0004 */ float y;
+  /* 0008 */ float z;
+};
+
+static_assert(sizeof(ShadeVector) == 12);
+
 namespace {
   // INLINED
   float Magnitude(const ShadeVector& v) {
