@@ -464,7 +464,7 @@ std::string infoTagClosing = "</INFO>";
 
 // OFFSET: 0x009B9B90
 // FUNCTION: fn_45781
-__forceinline std::string __stdcall UITagListBox::ItemName(int id) {
+__forceinline std::string UITagListBox::ItemName(int id) {
   ITEM_DESC description = FindItemDescription(id);
   return description.identifiedName;
 }
@@ -525,7 +525,7 @@ std::pair<std::string, std::string> UITagListBox::ParseTag(std::string text, int
     result.second = text.substr(start, closing - start);
     std::vector<int> fields;
     this->DecodeItemFields(result.second, fields);
-    result.first += ItemName(fields[2]);
+    result.first += this->ItemName(fields[2]);
     result.first += text.substr(text.size() - 1, 1);
     break;
   }
