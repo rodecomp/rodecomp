@@ -1862,7 +1862,7 @@ void CRagEffect::Bash() {
 
 // OFFSET: 0x00C0C4A0
 // FUNCTION: fn_20018
-void __stdcall Nullsub432() {
+void Nullsub432() {
 }
 
 // OFFSET: 0x00C0C550
