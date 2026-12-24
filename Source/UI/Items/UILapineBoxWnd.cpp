@@ -70,7 +70,7 @@ UIIngredientInfoWnd* UILapineBox_IngredientListWnd::FindSelected() {
 // FUNCTION: fn_46616
 bool UILapineBox_IngredientListWnd::TransferIngredient(std::uint32_t id, int quantity) {
   UILapineBoxWnd* box = static_cast<UILapineBoxWnd*>(this->parent);
-  if (box->items.size() < static_cast<std::size_t>(box->maxItems)) {
+  if (box->items.size() < static_cast<std::size_t>(box->needItemCount)) {
     if (this->SendMsg(this, UM_DECITEM, id, 0, 0, 0) >= 0) {
       return static_cast<UILapineBoxWnd*>(this->parent)->AddIngredient(id, quantity);
     }
@@ -184,7 +184,7 @@ void UILapineBoxWnd::OnMouseHover(int x, int y) {
 void UILapineBoxWnd::OnProcess() {
   if (this->waiting == 0) {
     const int count = static_cast<int>(this->items.size());
-    if (this->maxItems == count) {
+    if (this->needItemCount == count) {
       if (this->makeButton->Disabled() == 1) {
         auto* const button = this->makeButton;
         button->SetDisabled(0);
@@ -391,7 +391,7 @@ int UILapineBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     if (found != this->items.end()) {
       this->items.erase(found);
 
-      if (static_cast<std::size_t>(this->maxItems) > this->items.size()) {
+      if (static_cast<std::size_t>(this->needItemCount) > this->items.size()) {
         auto* button = this->moveButton;
         button->SetDisabled(0);
         button->Invalidate();
@@ -542,7 +542,7 @@ void UILapineBoxWnd::SetIngredient(int id) {
 
   this->ingredientList->SendMsg(this, UM_REFRESHITEM, 0, 0, 0, 0);
 
-  g_session.m_hotkeyScript->CallTable("tblLapineDdukddakBox", "get_need_item_count", "d>d", id, &this->maxItems);
+  g_session.m_hotkeyScript->CallTable("tblLapineDdukddakBox", "get_need_item_count", "d>d", id, &this->needItemCount);
 
   const char* source = nullptr;
   g_session.m_hotkeyScript->CallTable("tblLapineDdukddakBox", "get_need_source_string", "d>s", id, &source);

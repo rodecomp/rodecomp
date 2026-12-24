@@ -118,7 +118,7 @@ public:
   /* 00C4 */ int ingredientId;
   /* 00C8 */ std::string title;
   /* 00E0 */ std::vector<ITEM_INFO> items;
-  /* 00EC */ int maxItems;
+  /* 00EC */ int needItemCount;
   /* 00F0 */ std::string description;
   /* 0108 */ std::string notice;
   /* 0120 */ std::uint32_t noticeTick;

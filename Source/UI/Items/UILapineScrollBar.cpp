@@ -151,7 +151,7 @@ UILapineBox_IngredientListWnd::UILapineBox_IngredientListWnd(int width, int heig
 void UILapineBoxWnd::DragAndDrop(int, int, std::intptr_t value) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(value);
-  if (this->items.size() >= static_cast<unsigned>(this->maxItems) || drag->source != DRAG_LAPINE_INGREDIENT) {
+  if (this->items.size() >= static_cast<unsigned>(this->needItemCount) || drag->source != DRAG_LAPINE_INGREDIENT) {
     mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
     return;
   }
@@ -267,7 +267,7 @@ void UILapineBoxWnd::Paint() {
   this->DrawCenteredText(33, 63, this->description.c_str(), 160, 0, 11, 0x844A42, 0);
 
   this->DrawCenteredText(98, 76, FormatOwnedString("%d", static_cast<int>(this->items.size())).c_str(), 14, 0, 11, 0xFFFFFF, 0);
-  this->DrawCenteredText(115, 76, FormatOwnedString("%d", this->maxItems).c_str(), 14, 0, 11, 0xFFFFFF, 0);
+  this->DrawCenteredText(115, 76, FormatOwnedString("%d", this->needItemCount).c_str(), 14, 0, 11, 0xFFFFFF, 0);
 
   for (unsigned index = 0; index < this->items.size(); ++index) {
     int x;
@@ -311,7 +311,7 @@ bool UILapineBoxWnd::AddIngredient(std::uint32_t id, int quantity) {
       item.SetName(name);
     }
     this->items.push_back(item);
-    if (this->maxItems == static_cast<int>(this->items.size())) {
+    if (this->needItemCount == static_cast<int>(this->items.size())) {
       {
         auto* moveButton = this->moveButton;
         moveButton->SetDisabled(1);
