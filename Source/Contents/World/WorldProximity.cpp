@@ -21,7 +21,7 @@
 #pragma pack(push, 1)
 struct PACKET_CZ_APPROXIMATE_ACTOR {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t accountId;
+  /* 0002 */ std::uint32_t gid;
   /* 0006 */ std::uint16_t range;
   /* 0008 */ std::uint8_t enabled;
 };
@@ -29,13 +29,13 @@ struct PACKET_CZ_APPROXIMATE_ACTOR {
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(PACKET_CZ_APPROXIMATE_ACTOR) == 9);
-static_assert(offsetof(PACKET_CZ_APPROXIMATE_ACTOR, accountId) == 2);
+static_assert(offsetof(PACKET_CZ_APPROXIMATE_ACTOR, gid) == 2);
 static_assert(offsetof(PACKET_CZ_APPROXIMATE_ACTOR, range) == 6);
 #endif
 
 // INLINED
 void UpdateWorldProximityNotification(
-  unsigned char& notified, std::function<bool()> nearby, CConnection& connection, const PacketLengths& lengths, const std::uint32_t& accountId
+  unsigned char& notified, std::function<bool()> nearby, CConnection& connection, const PacketLengths& lengths, const std::uint32_t& gid
 ) {
   if (notified == 1) {
     if (!nearby()) {
@@ -50,7 +50,7 @@ void UpdateWorldProximityNotification(
     const std::uint16_t id = ID_CZ_APPROXIMATE_ACTOR;
     const std::uint16_t enabled = 1;
     std::memcpy(packet, &id, sizeof(id));
-    std::memcpy(packet + 2, &accountId, sizeof(accountId));
+    std::memcpy(packet + 2, &gid, sizeof(gid));
     std::memcpy(packet + 6, &enabled, sizeof(enabled));
     packet[8] = 1;
     connection.Send(GetRagConnection().GetPacketSize(id), packet);
@@ -72,7 +72,7 @@ void CWorld::UpdateGuildMasterApproach(std::function<bool()> isNearby) {
   if (isNearby() == true) {
     PACKET_CZ_APPROXIMATE_ACTOR packet;
     packet.packetType = ID_CZ_APPROXIMATE_ACTOR;
-    packet.accountId = g_guildInfo.masterCharacterId;
+    packet.gid = g_guildInfo.masterCharacterId;
     packet.range = 1;
     packet.enabled = 1;
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
