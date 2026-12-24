@@ -120,7 +120,7 @@ void UIResizer::ResetCursor(int x, int y) {
   } else if (x >= 0 && x < this->geometry.width && y >= 0 && y <= this->geometry.height) {
     g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_BUTTON);
   } else if (g_windowMgr.Capture() != this) {
-    g_modeMgr.currentMode->SetCursorAction(0);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
   }
 }
 
