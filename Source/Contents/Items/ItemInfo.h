@@ -87,6 +87,7 @@ struct ITEM_INFO {
   bool SetName(const char* name);
   std::string DisplayName(unsigned char detailed) const;
   bool HasCards() const;
+  std::uint32_t CardColor() const;
   bool IsEquipment() const;
   const char* ResourcePath() const;
   int SlotCount() const;

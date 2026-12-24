@@ -3532,7 +3532,7 @@ void CSession::RefreshMerchantMyShopItems() {
 // FUNCTION: fn_23383
 std::uint32_t CSession::GetItemNameColor(const ITEM_INFO& item) const {
   if (item.identified) {
-    const std::uint32_t color = ItemCardColor(&item);
+    const std::uint32_t color = item.CardColor();
     if (color != 0) {
       return color;
     }

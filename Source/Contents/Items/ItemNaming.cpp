@@ -879,14 +879,14 @@ __declspec(noinline) void LoadItemNameTables() {
 
 // OFFSET: 0x006D5650
 // FUNCTION: fn_06575
-std::uint32_t __fastcall ItemCardColor(const ITEM_INFO* item) {
+std::uint32_t ITEM_INFO::CardColor() const {
   const std::uint32_t colors[5] = {0, 0x00ADFF2F, 0x0000BFFF, 0x00FFA500, 0x009400D3};
-  if (item->HasCards() == true) {
+  if (this->HasCards() == true) {
     int count = 0;
-    const int id = std::atoi(item->itemId.c_str());
+    const int id = std::atoi(this->itemId.c_str());
     const int slots = FindItemDescription(id, g_itemDescriptions).slots;
     for (int index = 0; index < 4; ++index) {
-      if (index >= slots && IsItemCard(CardId(*item, index))) {
+      if (index >= slots && IsItemCard(CardId(*this, index))) {
         ++count;
       }
     }

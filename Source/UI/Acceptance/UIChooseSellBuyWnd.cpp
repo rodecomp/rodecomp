@@ -2233,7 +2233,7 @@ void UIItemCollectionWnd::OnMouseHover(int x, int y) {
   CMode* tooltip = g_modeMgr.currentMode;
   std::uint32_t color = 0xFFFFFFFF;
   if (index >= this->m_item.SlotCount()) {
-    color = ItemCardColor(&this->m_item);
+    color = this->m_item.CardColor();
   }
 
   tooltip->ShowTooltip(card.DisplayName(0).c_str(), slotX, slotY, color, 0, 1);
