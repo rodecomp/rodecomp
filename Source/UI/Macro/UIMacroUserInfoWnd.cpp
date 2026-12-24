@@ -26,6 +26,7 @@
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Layout/SnapMgr.h"
 #include "Contents/UserData/NormalItemSlots.h"
@@ -724,8 +725,9 @@ int UIMacroReporterWnd::SendMsg(
             accounts.push_back(it->id);
           }
         }
-        const int result = g_windowMgr
-                             .Confirm(FormatOwnedString(LookupMessage(MSI_MACRO_REPORTER), accounts.size()).c_str(), 2, false, false, 0, "메시지", 280, 120, 0);
+        const int result = g_windowMgr.Confirm(
+          FormatOwnedString(LookupMessage(MSI_MACRO_REPORTER), accounts.size()).c_str(), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0
+        );
         if (result == ID_NO) {
           break;
         }
@@ -752,11 +754,11 @@ int UIMacroReporterWnd::SendMsg(
       if (this->activeOnly == 1) {
         if (this->m_mode == MACRO_REPORT_MODE_CHARACTER || this->m_mode == MACRO_REPORT_MODE_CELL) {
           if (argument2 == MACRO_REPORT_MODE_MAP || argument2 == MACRO_REPORT_MODE_QUIZ) {
-            this->activeCheckBox->SetChecked(0);
+            this->activeCheckBox->SetChecked(CHECKBOX_UNCHECKED);
           }
         } else if (this->m_mode == MACRO_REPORT_MODE_MAP || this->m_mode == MACRO_REPORT_MODE_QUIZ) {
           if (argument2 == MACRO_REPORT_MODE_CHARACTER || argument2 == MACRO_REPORT_MODE_CELL) {
-            this->activeCheckBox->SetChecked(0);
+            this->activeCheckBox->SetChecked(CHECKBOX_UNCHECKED);
           }
         }
       }
