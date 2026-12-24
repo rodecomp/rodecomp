@@ -30,28 +30,29 @@ void CUIBasicButton::Create(int width, int height) {
 // OFFSET: 0x009E1E20
 // FUNCTION: fn_14404
 void CUIBasicButton::DrawLabel() {
+  constexpr int labelFontHeight = 12;
   if (this->displayText.size() == 0) {
     return;
   }
 
   if (this->disabled) {
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, 12, 0xE2E2E2, 0, 0);
-    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, 12, 0x6F6F6F, 0, 0);
+    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, labelFontHeight, 0xE2E2E2, 0, 0);
+    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, labelFontHeight, 0x6F6F6F, 0, 0);
     return;
   }
 
   switch (this->state) {
   case BUTTON_STATE_NORMAL:
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, 12, 0xD7D7D7, 0, 0);
-    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, 12, 0, 0, 0);
+    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, labelFontHeight, 0xD7D7D7, 0, 0);
+    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, labelFontHeight, 0, 0, 0);
     break;
   case BUTTON_STATE_HOVER:
-    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, 12, 0xFFFFFF, 0, 0);
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, 12, 0, 0, 0);
+    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, labelFontHeight, 0xFFFFFF, 0, 0);
+    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, labelFontHeight, 0, 0, 0);
     break;
   case BUTTON_STATE_PRESSED:
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, 12, 0xC7A796, 0, 0);
-    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, 12, 0, 0, 0);
+    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, 0, labelFontHeight, 0xC7A796, 0, 0);
+    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, 0, labelFontHeight, 0, 0, 0);
     break;
   }
 }
