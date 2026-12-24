@@ -27,7 +27,7 @@ namespace {
   };
 
   // INLINED
-  const char* DefaultAccountName() {
+  const char* DefaultWorldName() {
     return OBFUSCATE_KEY("unknown", 0x1D6D75EDE7CD311FULL).Text();
   }
 }
@@ -39,7 +39,7 @@ CAccountLinkedUserDataMgr* g_accountLinkedUserDataMgr;
 // OFFSET: 0x005BB530
 // FUNCTION: fn_46463
 CAccountLinkedUserDataMgr::CAccountLinkedUserDataMgr()
-    : m_accountId(0), m_accountName(DefaultAccountName()), m_loaded(false), m_pendingLoads(0), m_saveUrl(""), m_loadUrl("") {
+    : m_accountId(0), m_worldName(DefaultWorldName()), m_loaded(false), m_pendingLoads(0), m_saveUrl(""), m_loadUrl("") {
   this->m_enabled = true;
 }
 
@@ -132,7 +132,7 @@ std::string CAccountLinkedUserDataMgr::SaveUrl() const {
 // OFFSET: 0x005BC520
 // FUNCTION: fn_03465
 void CAccountLinkedUserDataMgr::CompleteLoad(
-  AsyncDiagnostic diagnostic, std::uint32_t accountId, std::string accountName, std::string response
+  AsyncDiagnostic diagnostic, std::uint32_t accountId, std::string worldName, std::string response
 ) {
   if (std::get<0>(diagnostic) && this->m_accountId == 0) {
     Json::Value root;
@@ -156,7 +156,7 @@ void CAccountLinkedUserDataMgr::CompleteLoad(
         g_whisperBlockMgr->m_tracking = true;
         g_userHotkeyMgr->m_loaded = true;
         this->m_accountId = accountId;
-        this->m_accountName = accountName;
+        this->m_worldName = worldName;
         this->m_loaded = true;
         g_session.SaveEmotionHotkeys();
       }
@@ -178,7 +178,7 @@ void CAccountLinkedUserDataMgr::RefreshUrls() {
 // FUNCTION: fn_03470
 void CAccountLinkedUserDataMgr::Reset() {
   this->m_accountId = 0;
-  this->m_accountName = "unknown";
+  this->m_worldName = "unknown";
   this->m_loaded = false;
   g_whisperBlockMgr->Reset();
   g_session.m_savedEmotionHotkeys.clear();
@@ -281,21 +281,21 @@ void CAccountLinkedUserDataMgr::Save() {
   Json::StyledWriter writer;
   const std::string response = writer.write(root);
   CAsyncWorkMgr* asyncWorkMgr = g_asyncWorkMgr;
-  asyncWorkMgr->SaveAccount(this->m_accountId, this->m_accountName, this->SaveUrl(), std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), response);
+  asyncWorkMgr->SaveAccount(this->m_accountId, this->m_worldName, this->SaveUrl(), std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), response);
   ++this->m_pendingLoads;
 }
 
 // OFFSET: 0x005BCD80
 // FUNCTION: fn_03468
-void CAccountLinkedUserDataMgr::Load(std::uint32_t accountId, std::string accountName) {
+void CAccountLinkedUserDataMgr::Load(std::uint32_t accountId, std::string worldName) {
   g_session.LoadEmotionHotkeyDefaults();
 
-  if (this->m_accountId == accountId && this->m_accountName == accountName) {
+  if (this->m_accountId == accountId && this->m_worldName == worldName) {
     return;
   }
 
   CAsyncWorkMgr* asyncWorkMgr = g_asyncWorkMgr;
-  asyncWorkMgr->LoadAccount(accountId, accountName, this->LoadUrl());
+  asyncWorkMgr->LoadAccount(accountId, worldName, this->LoadUrl());
 }
 
 // OFFSET: 0x005BD660

@@ -44,11 +44,11 @@ void CAccountLinkedUserDataSaveAsyncWork::Reset() {
 
 // OFFSET: 0x005BDF50
 // FUNCTION: fn_03480
-void CAccountLinkedUserDataSaveAsyncWork::Bind(std::uint32_t accountId, std::string accountName, std::string url, std::string token, std::string data) {
+void CAccountLinkedUserDataSaveAsyncWork::Bind(std::uint32_t accountId, std::string worldName, std::string url, std::string token, std::string data) {
   this->m_group = timeGetTime();
   this->m_key = 0;
   this->m_accountId = accountId;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_url = url;
   this->m_token = token;
   this->m_data = data;
@@ -60,7 +60,7 @@ void CAccountLinkedUserDataSaveAsyncWork::Bind(std::uint32_t accountId, std::str
 bool CAccountLinkedUserDataSaveAsyncWork::Execute() {
   char accountId[64] = {};
   StringFormat(accountId, sizeof(accountId), _TRUNCATE, "%lu", this->m_accountId);
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, 4);
   handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x93E7A3A1F587CDC5ULL), this->m_token, 4);

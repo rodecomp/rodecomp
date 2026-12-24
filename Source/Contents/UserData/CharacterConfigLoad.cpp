@@ -25,7 +25,7 @@ std::string CCharacterLinkedUserDataMgr::LoadUrl() const {
 // OFFSET: 0x005E6090
 // FUNCTION: fn_03927
 void CCharacterLinkedUserDataMgr::CompleteLoad(
-  AsyncDiagnostic diagnostic, std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string response
+  AsyncDiagnostic diagnostic, std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string response
 ) {
   if (!std::get<0>(diagnostic)) {
     return;
@@ -60,19 +60,19 @@ void CCharacterLinkedUserDataMgr::CompleteLoad(
 
   this->m_accountId = accountId;
   this->m_characterId = characterId;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
 }
 
 // OFFSET: 0x005E6E20
 // FUNCTION: fn_03932
-void CCharacterLinkedUserDataMgr::Load(std::uint32_t accountId, std::uint32_t characterId, std::string accountName) {
+void CCharacterLinkedUserDataMgr::Load(std::uint32_t accountId, std::uint32_t characterId, std::string worldName) {
   if (accountId == 0 || characterId == 0) {
     return;
   }
 
   CAsyncWorkMgr* manager = g_asyncWorkMgr;
   manager->LoadCharacter(
-    accountId, characterId, accountName, this->LoadUrl(), std::string(g_session.m_webAuthToken, 16)
+    accountId, characterId, worldName, this->LoadUrl(), std::string(g_session.m_webAuthToken, 16)
   );
 }
 

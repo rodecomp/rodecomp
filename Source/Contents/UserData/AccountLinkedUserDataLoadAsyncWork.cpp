@@ -44,11 +44,11 @@ void CAccountLinkedUserDataLoadAsyncWork::Reset() {
 
 // OFFSET: 0x005BA5D0
 // FUNCTION: fn_03445
-void CAccountLinkedUserDataLoadAsyncWork::Bind(std::uint32_t accountId, std::string accountName, std::string url) {
+void CAccountLinkedUserDataLoadAsyncWork::Bind(std::uint32_t accountId, std::string worldName, std::string url) {
   this->m_group = timeGetTime();
   this->m_accountId = accountId;
   this->m_key = 0;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_url = url;
   this->m_response = "";
 
@@ -61,7 +61,7 @@ bool CAccountLinkedUserDataLoadAsyncWork::Execute() {
   char accountId[64] = {};
   StringFormat(accountId, sizeof(accountId), _TRUNCATE, "%lu", this->m_accountId);
 
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, 4);
   handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x93E7A3A1F587CDC5ULL), name, 4);
@@ -79,7 +79,7 @@ bool CAccountLinkedUserDataLoadAsyncWork::Execute() {
 void CAccountLinkedUserDataLoadAsyncWork::Complete() {
   CAccountLinkedUserDataMgr* manager = g_accountLinkedUserDataMgr;
   manager->CompleteLoad(
-    this->m_diagnostic, this->m_accountId, this->m_accountName, this->m_response
+    this->m_diagnostic, this->m_accountId, this->m_worldName, this->m_response
   );
 }
 

@@ -26,9 +26,9 @@ public:
   __declspec(noinline) void RefreshUrls();
 
   void CompleteLoad(
-    AsyncDiagnostic diagnostic, std::uint32_t accountId, std::string accountName, std::string response
+    AsyncDiagnostic diagnostic, std::uint32_t accountId, std::string worldName, std::string response
   );
-  void Load(std::uint32_t accountId, std::string accountName);
+  void Load(std::uint32_t accountId, std::string worldName);
   void Reset();
   void CompleteSave();
   void Save();
@@ -42,7 +42,7 @@ protected:
 
   /* 0004 */ bool m_enabled;
   /* 0008 */ std::uint32_t m_accountId;
-  /* 000C */ std::string m_accountName;
+  /* 000C */ std::string m_worldName;
   /* 0024 */ bool m_loaded;
   /* 0028 */ std::uint32_t m_pendingLoads;
   /* 002C */ std::string m_saveUrl;

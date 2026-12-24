@@ -11,11 +11,11 @@ public:
   void Reset() override;
   bool Execute() override;
   void Complete() override;
-  void Bind(std::uint32_t accountId, std::string accountName, std::string url);
+  void Bind(std::uint32_t accountId, std::string worldName, std::string url);
 
 protected:
   /* 0028 */ std::uint32_t m_accountId;
-  /* 002C */ std::string m_accountName;
+  /* 002C */ std::string m_worldName;
   /* 0044 */ std::string m_url;
   /* 005C */ std::string m_response;
   /* 0074 */ AsyncDiagnostic m_diagnostic;

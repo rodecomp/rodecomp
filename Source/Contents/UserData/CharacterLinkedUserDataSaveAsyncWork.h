@@ -11,12 +11,12 @@ public:
   void Reset() override;
   bool Execute() override;
   void Complete() override;
-  void Bind(std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string url, std::string token, std::string data);
+  void Bind(std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string url, std::string token, std::string data);
 
 protected:
   /* 0028 */ std::uint32_t m_accountId;
   /* 002C */ std::uint32_t m_characterId;
-  /* 0030 */ std::string m_accountName;
+  /* 0030 */ std::string m_worldName;
   /* 0048 */ std::string m_url;
   /* 0060 */ std::string m_data;
   /* 0078 */ std::string m_token;

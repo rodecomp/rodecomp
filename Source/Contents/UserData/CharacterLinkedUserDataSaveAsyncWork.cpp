@@ -45,13 +45,13 @@ void CCharacterLinkedUserDataSaveAsyncWork::Reset() {
 // OFFSET: 0x005E80D0
 // FUNCTION: fn_03946
 void CCharacterLinkedUserDataSaveAsyncWork::Bind(
-  std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string url, std::string token, std::string data
+  std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string url, std::string token, std::string data
 ) {
   this->m_group = timeGetTime();
   this->m_key = 0;
   this->m_accountId = accountId;
   this->m_characterId = characterId;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_url = url;
   this->m_token = token;
   this->m_data = data;
@@ -65,7 +65,7 @@ bool CCharacterLinkedUserDataSaveAsyncWork::Execute() {
   StringFormat(accountId, sizeof(accountId), _TRUNCATE, "%lu", this->m_accountId);
   char characterId[64] = {};
   StringFormat(characterId, sizeof(characterId), _TRUNCATE, "%lu", this->m_characterId);
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   std::string data = CCURLMgr::GetInstance()->ToUtf8(this->m_data);
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), accountId, 4);

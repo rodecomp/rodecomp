@@ -15,7 +15,7 @@ CCharacterLinkedUserDataMgr* g_characterLinkedUserDataMgr;
 // OFFSET: 0x005E5AD0
 // FUNCTION: fn_46469
 CCharacterLinkedUserDataMgr::CCharacterLinkedUserDataMgr()
-    : m_accountId(0), m_characterId(0), m_accountName("unknown"), m_loaded(false), m_pendingSaves(0), m_saveUrl(""), m_loadUrl("") {
+    : m_accountId(0), m_characterId(0), m_worldName("unknown"), m_loaded(false), m_pendingSaves(0), m_saveUrl(""), m_loadUrl("") {
   this->m_enabled = true;
 }
 
@@ -75,7 +75,7 @@ void CCharacterLinkedUserDataMgr::RefreshUrls() {
 void CCharacterLinkedUserDataMgr::Reset() {
   this->m_accountId = 0;
   this->m_characterId = 0;
-  this->m_accountName = "unknown";
+  this->m_worldName = "unknown";
   this->m_loaded = false;
   this->RefreshUrls();
 }

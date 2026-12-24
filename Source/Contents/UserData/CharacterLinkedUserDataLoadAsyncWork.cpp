@@ -45,13 +45,13 @@ void CCharacterLinkedUserDataLoadAsyncWork::Reset() {
 // OFFSET: 0x005E4F10
 // FUNCTION: fn_03918
 void CCharacterLinkedUserDataLoadAsyncWork::Bind(
-  std::uint32_t accountId, std::uint32_t characterId, std::string accountName, std::string url, std::string token
+  std::uint32_t accountId, std::uint32_t characterId, std::string worldName, std::string url, std::string token
 ) {
   this->m_group = timeGetTime();
   this->m_accountId = accountId;
   this->m_characterId = characterId;
   this->m_key = 0;
-  this->m_accountName = accountName;
+  this->m_worldName = worldName;
   this->m_url = url;
   this->m_token = token;
   this->m_response = "";
@@ -67,7 +67,7 @@ bool CCharacterLinkedUserDataLoadAsyncWork::Execute() {
   char characterId[64] = {};
   StringFormat(characterId, sizeof(characterId), _TRUNCATE, "%lu", this->m_characterId);
 
-  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_accountName);
+  std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   CCURLPostHander handler(this->m_url);
   handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x1D6D75EDE7CD311FULL), accountId, 4);
   handler.AddField(OBFUSCATE_KEY_TEXT("GID", 0x3375B1C7DBB5FD55ULL), characterId, 4);
@@ -87,7 +87,7 @@ bool CCharacterLinkedUserDataLoadAsyncWork::Execute() {
 void CCharacterLinkedUserDataLoadAsyncWork::Complete() {
   CCharacterLinkedUserDataMgr* manager = g_characterLinkedUserDataMgr;
   manager->CompleteLoad(
-    this->m_diagnostic, this->m_accountId, this->m_characterId, this->m_accountName, this->m_response
+    this->m_diagnostic, this->m_accountId, this->m_characterId, this->m_worldName, this->m_response
   );
 }
 
