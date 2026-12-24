@@ -1325,9 +1325,9 @@ int CGameActor::GetGaugeMaximum() {
 // OFFSET: 0x00CADB30
 // FUNCTION: fn_21060
 void CGameActor::ResetTransformJobs() {
-  this->transformJobs[0] = -1;
-  this->transformJobs[1] = -1;
-  this->transformJobs[2] = -1;
+  for (int i = 0; i < 3; ++i) {
+    this->transformJobs[i] = -1;
+  }
   this->monsterTransformJob = -1;
   this->transformPriority = 0;
 }
