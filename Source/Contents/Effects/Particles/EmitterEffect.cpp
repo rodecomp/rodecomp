@@ -93,9 +93,7 @@ void CEmitterEffect::Open() {
 // OFFSET: 0x00B500E0
 // FUNCTION: fn_19013
 void CEmitterEffect::InitParticle(CParticle* particle) {
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
   particle->SetTexture(this->texture.c_str());
   particle->life = RandomRange(this->lifeMin, this->lifeMax);
   particle->scale = RandomRange(this->scaleMin, this->scaleMax);
@@ -242,9 +240,7 @@ void CEmitterEffect::Render() {
 // OFFSET: 0x00B508B0
 // FUNCTION: fn_19018
 void CEmitterEffect::UpdateParticle(CParticle* particle) {
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
 
   ParticlePool* pool = &this->pool;
   if (pool->IsActive(particle) == true) {
