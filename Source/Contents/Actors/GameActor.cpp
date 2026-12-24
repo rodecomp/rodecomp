@@ -145,7 +145,7 @@ void CRenderObject::ProcessMotion() {
       this->render.curMotion = this->render.sequenceFrames[4];
       if (this->render.sequenceDeadline <= 0) {
         this->render.animationSequenceActive = 0;
-        this->render.motionType = 1;
+        this->render.motionType = MT_ONETIME;
       }
     } else {
       this->render.animation = this->render.sequenceAnimation;
@@ -158,7 +158,7 @@ void CRenderObject::ProcessMotion() {
     if (timeGetTime() >= this->render.sequenceDeadline) {
       this->render.animationSequenceActive = 0;
       this->render.sequenceDeadline = 0;
-      this->render.motionType = 1;
+      this->render.motionType = MT_ONETIME;
       this->render.isMotionFinished = true;
     }
     if (this->render.sequenceFinished == 0 && this->render.sequenceTick % this->render.sequenceInterval == 0) {
@@ -183,7 +183,7 @@ void CRenderObject::ProcessMotion() {
       this->render.curMotion = this->render.sequenceFinishFrame;
       if (this->render.sequenceDeadline <= 0) {
         this->render.frameSequenceActive = 0;
-        this->render.motionType = 1;
+        this->render.motionType = MT_ONETIME;
       }
     } else {
       this->render.animation = this->render.sequenceAnimation;
@@ -196,7 +196,7 @@ void CRenderObject::ProcessMotion() {
     if (timeGetTime() >= this->render.sequenceDeadline) {
       this->render.frameSequenceActive = 0;
       this->render.sequenceDeadline = 0;
-      this->render.motionType = 1;
+      this->render.motionType = MT_ONETIME;
       this->render.isMotionFinished = true;
     }
     if (this->render.sequenceFinished == 0) {
@@ -226,7 +226,7 @@ void CRenderObject::ProcessMotion() {
       this->render.curMotion = this->render.sequenceFinishFrame;
       if (this->render.sequenceDeadline <= 0) {
         this->render.frameSequenceActive = 0;
-        this->render.motionType = 1;
+        this->render.motionType = MT_ONETIME;
       }
     } else {
       this->render.animation = this->render.sequenceAnimation;
@@ -239,7 +239,7 @@ void CRenderObject::ProcessMotion() {
     if (timeGetTime() >= this->render.sequenceDeadline) {
       this->render.frameSequenceActive = 0;
       this->render.sequenceDeadline = 0;
-      this->render.motionType = 1;
+      this->render.motionType = MT_ONETIME;
       this->render.isMotionFinished = true;
     }
     if (this->render.sequenceFinished == 0 && this->render.sequenceTick % this->render.sequenceInterval == 0) {
@@ -365,7 +365,7 @@ bool CGameActor::ProcessState() {
     return true;
 
   case ST_STAND:
-    if (this->render.motionType == 1 && this->render.isMotionFinished) {
+    if (this->render.motionType == MT_ONETIME && this->render.isMotionFinished) {
       this->SetState(ST_STAND, 1);
     } else if (this->objectType == NPC_PET_TYPE && this->render.accountId == g_session.petGid && this->petEmotionStartTick > 0 &&
                timeGetTime() > this->petEmotionStartTick + 3000) {
