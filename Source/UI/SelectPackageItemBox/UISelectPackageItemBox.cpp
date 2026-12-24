@@ -1,5 +1,6 @@
 #include "UI/SelectPackageItemBox/SelectPackageItemBox.h"
 #include "Client/Mode/ModeMessage.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/WindowId.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CGameMode.h"
@@ -367,8 +368,9 @@ void CUISelectPackageItemBox::OnOk() {
       --count;
     } while (count > 0);
   }
-  const int result = g_windowMgr
-                       .Confirm(FormatOwnedString(LookupMessage(MSI_PACKAGEITEM_SELECT), it->name.c_str()).c_str(), 2, true, false, 0, "메시지", 280, 120, 0);
+  const int result = g_windowMgr.Confirm(
+    FormatOwnedString(LookupMessage(MSI_PACKAGEITEM_SELECT), it->name.c_str()).c_str(), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0
+  );
   if (result == ID_YES) {
     g_modeMgr.GetGameMode()->SendMsg(MM_USE_PACKAGEITEM, this->sourceIndex, this->packageId, index, 0);
   }
@@ -467,7 +469,7 @@ void SelectPackageItemBox::CUIItemInfo::OnCreate(int width, int height) {
   this->nameText->Move(45, 5);
   this->nameText->SetText("");
   this->nameText->SetFitText(1);
-  this->nameText->SetAlign(0, 6);
+  this->nameText->SetAlign(TA_LEFT, TA_CENTER);
   // GLOBAL: gl_25125
   this->nameText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xED796785D1DF137FULL)));
   this->nameText->SetFontHeight(12);
@@ -497,7 +499,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
   titleText->Move(18, 0);
   titleText->SetText("");
   titleText->SetFitText(0);
-  titleText->SetAlign(0, 6);
+  titleText->SetAlign(TA_LEFT, TA_CENTER);
   titleText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x050505679903579BULL));
   titleText->SetFontHeight(12);
   titleText->SetBold(0);
@@ -634,7 +636,7 @@ void SelectPackageItemBox::CUITabInfo::OnCreate(int width, int height) {
   this->nameText->Move(11, 0);
   this->nameText->SetText("");
   this->nameText->SetFitText(0);
-  this->nameText->SetAlign(0, 6);
+  this->nameText->SetAlign(TA_LEFT, TA_CENTER);
   // GLOBAL: gl_25123
   this->nameText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xE7978FB5A94DD7FDULL)));
   this->nameText->SetFontHeight(12);
