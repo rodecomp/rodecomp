@@ -40,6 +40,7 @@ void UIPetInfoBarGraph::SetValue(int value) {
 // OFFSET: 0x0088C970
 // FUNCTION: fn_11375
 void UIPetInfoBarGraph::Paint() {
+  constexpr float fullPercentage = 100.0f;
   auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_left.bmp")));
   auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_mid.bmp")));
   auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gze_bg_right.bmp")));
@@ -58,7 +59,7 @@ void UIPetInfoBarGraph::Paint() {
     auto* barRight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gzeblue_right.bmp")));
     const int fill = static_cast<int>(
       static_cast<float>(this->geometry.width - barRight->image.width - barLeft->image.width) *
-      (static_cast<float>(static_cast<unsigned>(this->percentage)) / 100.0f)
+      (static_cast<float>(static_cast<unsigned>(this->percentage)) / fullPercentage)
     );
     this->DrawBitmap(0, 0, barLeft, true);
     int x = 0;
