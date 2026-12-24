@@ -820,11 +820,10 @@ void CGameMode::RefreshMiniMapTooltips() {
       if (this->miniMapTooltipWindows.size() == 0) {
         return;
       }
-      auto& windows = this->miniMapTooltipWindows;
-      for (auto it = windows.begin(), end = windows.end(); it != end; ++it) {
+      for (auto it = this->miniMapTooltipWindows.begin(), end = this->miniMapTooltipWindows.end(); it != end; ++it) {
         if (it->second.text == this->miniMapIllustration.text) {
           g_windowMgr.CloseWindow(it->first);
-          windows.erase(it);
+          this->miniMapTooltipWindows.erase(it);
           return;
         }
       }
