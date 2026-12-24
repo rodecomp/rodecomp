@@ -23,7 +23,7 @@ __declspec(safebuffers) void CDummyEffectLauncher::SendMsg(CGameObject* sender, 
     return;
   }
 
-  const vector3d* position = reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
+  const vector3d* position = reinterpret_cast<const vector3d*>(b);
   this->placement.position.x = position->x;
   this->placement.position.y = position->y;
   this->placement.position.z = position->z;
