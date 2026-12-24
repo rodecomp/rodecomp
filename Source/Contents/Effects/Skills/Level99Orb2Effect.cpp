@@ -91,9 +91,9 @@ void CLevel99Orb2Effect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -151,17 +151,17 @@ __forceinline void CLevel99Orb2Effect::UpdateParticle(CParticle* particle) {
     this->offsets[index].y -= speed;
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeXRotation(3.141592f);
     rotation.AppendXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
 
     matrix translation;
-    std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
+    translation.Identity();
     const EffectPoint& position = this->offsets[index];
     translation.MakeTranslate(position.x, position.y, position.z);
 
     matrix scale;
-    std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+    scale.Identity();
     scale.SetScale(particle->scale, particle->scale, 1.0f);
 
     matrix scaled;

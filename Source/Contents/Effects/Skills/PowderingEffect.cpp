@@ -128,7 +128,7 @@ __forceinline void CPowderingEffect::UpdateParticle(CParticle* particle) {
   vector3d velocity = spriteParticle->velocity;
   velocity.y += static_cast<float>(RandomSpan(10)) * 0.01f;
   spriteParticle->velocity = velocity;
-  particle->position = {velocity.x + this->position[0], velocity.y + this->position[1], velocity.z + this->position[2]};
+  particle->position = {velocity.x + this->positionVector.x, velocity.y + this->positionVector.y, velocity.z + this->positionVector.z};
   ++particle->elapsedFrames;
 }
 
@@ -279,7 +279,7 @@ __forceinline void CPowderingEffect::UpdateSmokeParticle(CParticle* particle) {
   result.Compose(scaleMat, rotation);
   particle->transform = result;
 
-  vector3d position = {this->position[0] + 0.0f, this->position[1] - 10.0f, this->position[2] + 0.0f};
+  vector3d position = {this->positionVector.x + 0.0f, this->positionVector.y - 10.0f, this->positionVector.z + 0.0f};
   position += particle->offset;
   particle->position = position;
   ++particle->elapsedFrames;

@@ -257,9 +257,9 @@ void CLightSphereEffect::OnProcess() {
     CParticle* particle = *it;
 
     vector3d& position = particle->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
 
     if (particle) {
       this->UpdateSphere(particle);
@@ -272,9 +272,9 @@ void CLightSphereEffect::OnProcess() {
     CParticle* particle = *it;
 
     vector3d& position = (*it)->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
 
     if (particle != nullptr) {
       float scale = particle->scale;
@@ -364,7 +364,7 @@ __forceinline void CLightSphereEffect::UpdateSphere(CParticle* particle) {
     billboard.Compose(scaling, rotation);
 
     matrix translation;
-    std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
+    translation.Identity();
     const vector3d offset{0.0f, particle->animationParameter, 0.0f};
     translation.MakeTranslate(offset.x, offset.y, offset.z);
 

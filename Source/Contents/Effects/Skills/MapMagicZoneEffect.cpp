@@ -177,7 +177,7 @@ __forceinline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
     particle->vertices[2].z = corners[3].z;
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
     particle->transform = rotation;
   }
@@ -190,7 +190,7 @@ static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CPart
 
     {
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
       particle->transform = rotation;
     }
@@ -245,18 +245,18 @@ static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CPart
 void CMapMagicZoneEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->spinners.begin(); it != this->spinners.end(); ++it) {
     CParticle* particle = *it;
-    particle->position.x = this->position[0];
-    particle->position.y = this->position[1];
-    particle->position.z = this->position[2];
+    particle->position.x = this->positionVector.x;
+    particle->position.y = this->positionVector.y;
+    particle->position.z = this->positionVector.z;
     ++particle->elapsedFrames;
     this->UpdateSpinner(particle);
   }
 
   for (std::vector<CParticle*>::iterator it = this->petals.begin(); it != this->petals.end(); ++it) {
     CParticle* particle = *it;
-    particle->position.x = this->position[0];
-    particle->position.y = this->position[1];
-    particle->position.z = this->position[2];
+    particle->position.x = this->positionVector.x;
+    particle->position.y = this->positionVector.y;
+    particle->position.z = this->positionVector.z;
     ++particle->elapsedFrames;
 
     this->UpdatePetal(particle);
@@ -303,7 +303,7 @@ void CMapMagicZoneEffect::UpdateSpinner(CParticle* particle) {
     particle->vertices[2].z = corners[3].z;
 
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
     particle->transform = rotation;
   }
@@ -368,7 +368,7 @@ void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
 
     {
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
       particle->transform = rotation;
     }

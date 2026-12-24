@@ -155,9 +155,9 @@ void CMapChainEffect::Open() {
 // FUNCTION: fn_46233
 __forceinline void CMapChainEffect::ResetParticle(CParticle* particle) {
   particle->flags = 5;
-  particle->position.x = this->position[0];
-  particle->position.y = this->position[1];
-  particle->position.z = this->position[2];
+  particle->position.x = this->positionVector.x;
+  particle->position.y = this->positionVector.y;
+  particle->position.z = this->positionVector.z;
   particle->speedParameter = this->areaSize;
   particle->scale = this->scaleParameter;
   particle->alpha = this->baseAlpha;
@@ -284,7 +284,7 @@ void CMapChainEffect::UpdateParticle(CParticle* particle) {
   }
 
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
   particle->transform = rotation;
 

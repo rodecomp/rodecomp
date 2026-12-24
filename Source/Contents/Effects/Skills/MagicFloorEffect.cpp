@@ -163,9 +163,9 @@ void CMagicFloorEffect::Open() {
 // FUNCTION: fn_45961
 __forceinline void CMagicFloorEffect::ResetFloor(CParticle* particle) {
   particle->flags = 5;
-  particle->position.x = this->position[0];
-  particle->position.y = this->position[1];
-  particle->position.z = this->position[2];
+  particle->position.x = this->positionVector.x;
+  particle->position.y = this->positionVector.y;
+  particle->position.z = this->positionVector.z;
   particle->scale = this->scaleParameter;
   particle->angle = static_cast<float>(this->baseAngle);
   particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
@@ -224,11 +224,11 @@ __forceinline void CMagicFloorEffect::UpdateFloor(CParticle* particle) {
 
     particle->angle = static_cast<float>(angle);
     matrix rotation;
-    std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+    rotation.Identity();
     rotation.MakeZRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
     rotation.AppendXRotation(90.0f / 180.0f * 3.141592f);
     matrix scaling;
-    std::memcpy(scaling.values, g_identityMatrix, sizeof(scaling.values));
+    scaling.Identity();
     scaling.SetScale(particle->scale, particle->scale, 1.0f);
     matrix result;
     result.Compose(scaling, rotation);
@@ -309,9 +309,9 @@ void CMagicFloorEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->floors.begin(); it != this->floors.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
 
     this->UpdateFloor(particle);
 
@@ -321,9 +321,9 @@ void CMagicFloorEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
 
     this->UpdateCloud(particle);
 

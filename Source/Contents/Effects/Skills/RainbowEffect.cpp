@@ -154,9 +154,9 @@ void CRainbowEffect::OnProcess() {
   for (std::vector<CParticle*>::iterator it = this->bands.begin(); it != this->bands.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = particle->position;
-    position.x = this->position[0];
-    position.y = this->position[1];
-    position.z = this->position[2];
+    position.x = this->positionVector.x;
+    position.y = this->positionVector.y;
+    position.z = this->positionVector.z;
 
     if (particle != nullptr) {
       int alpha = particle->alpha;
@@ -177,7 +177,7 @@ void CRainbowEffect::OnProcess() {
       particle->alpha = alpha >= 250 ? 250 : alpha;
 
       matrix rotation;
-      std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+      rotation.Identity();
       rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
       particle->transform = rotation;
 
@@ -255,7 +255,7 @@ void CRainbowEffect::OnProcess() {
 // INLINED
 static matrix CameraYawRotation() {
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
   return rotation;
 }

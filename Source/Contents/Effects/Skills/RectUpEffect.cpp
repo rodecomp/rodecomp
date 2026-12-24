@@ -277,7 +277,7 @@ void CRectUpEffect::UpdateParticle(CParticle* particle) {
   this->ProcessParticle(particle);
 
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.AppendYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / -180.0f * 3.141592f);
   particle->transform = rotation;
 }
