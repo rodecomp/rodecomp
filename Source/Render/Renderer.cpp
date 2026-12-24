@@ -249,6 +249,26 @@ CRenderer::CRenderer() : viewDirectionX(0), viewDirectionY(0), viewDirectionZ(0)
   this->ReserveQueues(1000);
 }
 
+// OFFSET: 0x00561690
+// FUNCTION: fn_02162
+RenderVertexPool::~RenderVertexPool() {
+  this->Release();
+}
+
 // OFFSET: 0x00562090
 // FUNCTION: fn_02175
 CRenderer::~CRenderer() = default;
+
+// OFFSET: 0x00562290
+// FUNCTION: fn_02177
+void RenderVertexPool::Release() {
+  for (Block* block : this->m_active) {
+    delete block;
+  }
+  this->m_active.clear();
+
+  for (Block* block : this->m_unused) {
+    delete block;
+  }
+  this->m_unused.clear();
+}

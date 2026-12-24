@@ -2,26 +2,6 @@
 
 #include <algorithm>
 
-// OFFSET: 0x00561690
-// FUNCTION: fn_02162
-RenderVertexPool::~RenderVertexPool() {
-  this->Release();
-}
-
-// OFFSET: 0x00562290
-// FUNCTION: fn_02177
-__declspec(noinline) void RenderVertexPool::Release() {
-  for (Block* block : this->m_active) {
-    delete block;
-  }
-  this->m_active.clear();
-
-  for (Block* block : this->m_unused) {
-    delete block;
-  }
-  this->m_unused.clear();
-}
-
 // OFFSET: 0x00559AA0
 // FUNCTION: fn_02070
 RenderVertexPool::Block& RenderVertexPool::Activate(unsigned capacity) {
