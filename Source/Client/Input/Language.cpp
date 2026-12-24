@@ -112,7 +112,7 @@ void CLanguageBase::Selection(int& anchor, int& cursor) const {
 
 // OFFSET: 0x00ACDD10
 // FUNCTION: fn_17774
-void __stdcall SubACDD10() {
+void SubACDD10() {
 }
 
 // OFFSET: 0x00ACD5C0

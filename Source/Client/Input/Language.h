@@ -142,6 +142,6 @@ static_assert(sizeof(CLanguageArabic) == 0x00BC);
 static_assert(sizeof(CLanguageTH) == 0x00BC);
 #endif
 
-void __stdcall SubACDD10();
+void SubACDD10();
 int SubACFCE0();
 #endif
