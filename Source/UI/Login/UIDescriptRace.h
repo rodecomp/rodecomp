@@ -41,7 +41,7 @@ public:
   /* 026C */ unsigned char padding_026C[0x14];
   /* 0280 */ unsigned char m_noRace;
   /* 0284 */ int m_frameIndex;
-  /* 0288 */ std::uint32_t m_createTime;
+  /* 0288 */ std::uint32_t m_frameTick;
 };
 
 
