@@ -316,7 +316,7 @@ void CUIEnchantItem::OnCreate(int width, int height) {
   this->name->Move(28, 9);
   this->name->SetText("");
   this->name->SetFitText(1);
-  this->name->SetAlign(0, 6);
+  this->name->SetAlign(TA_LEFT, TA_CENTER);
   {
     // GLOBAL: gl_25222
     this->name->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x39FF7FB50DEB998FULL)));
@@ -354,7 +354,7 @@ void CUITargetItem::OnCreate(int width, int height) {
   this->targetText->Move(38, 23);
   this->targetText->SetText("");
   this->targetText->SetFitText(1);
-  this->targetText->SetAlign(0, 0);
+  this->targetText->SetAlign(TA_LEFT, TA_TOP);
   {
     // GLOBAL: gl_25224
     this->targetText->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0xC517FB932D95BB6DULL)));
@@ -416,7 +416,7 @@ void CUIIngredient::OnCreate(int width, int height) {
   this->ownedText->Move(30, 17);
   this->ownedText->SetText("");
   this->ownedText->SetFitText(0);
-  this->ownedText->SetAlign(6, 6);
+  this->ownedText->SetAlign(TA_CENTER, TA_CENTER);
   {
     // GLOBAL: gl_25227
     this->ownedText->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0xBF2B4B31397FF5A7ULL)));
@@ -433,7 +433,7 @@ void CUIIngredient::OnCreate(int width, int height) {
   this->requiredText->Move(30, 31);
   this->requiredText->SetText("");
   this->requiredText->SetFitText(0);
-  this->requiredText->SetAlign(6, 6);
+  this->requiredText->SetAlign(TA_CENTER, TA_CENTER);
   {
     // GLOBAL: gl_25228
     this->requiredText->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x83EFBFBB37EDBDBDULL)));
@@ -1816,7 +1816,7 @@ void CUIEnchantPage::OnCreate(int width, int height) {
   this->costText->Move(150, 309);
   this->costText->SetText("");
   this->costText->SetFitText(0);
-  this->costText->SetAlign(2, 6);
+  this->costText->SetAlign(TA_RIGHT, TA_CENTER);
   {
     // GLOBAL: gl_25268
     this->costText->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0xE55723712993051DULL)));
@@ -1923,7 +1923,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText("");
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   {
     // GLOBAL: gl_25285
     title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x234977DDB54BC71DULL)));
