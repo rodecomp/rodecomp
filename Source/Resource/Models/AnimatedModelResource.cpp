@@ -307,8 +307,10 @@ GrannyAnimationLibrary::~GrannyAnimationLibrary() {
 // OFFSET: 0x00755320
 // FUNCTION: fn_52395
 GrannyAnimationLibrary::GrannyAnimationLibrary() : instance(nullptr) {
-  for (int job = 0; job < 100; ++job) {
-    for (int action = 0; action < 20; ++action) {
+  constexpr int jobCount = sizeof(this->animations) / sizeof(this->animations[0]);
+  constexpr int actionCount = sizeof(this->animations[0]) / sizeof(this->animations[0][0]);
+  for (int job = 0; job < jobCount; ++job) {
+    for (int action = 0; action < actionCount; ++action) {
       this->animations[job][action] = nullptr;
     }
   }
