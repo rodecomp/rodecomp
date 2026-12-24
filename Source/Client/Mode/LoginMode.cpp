@@ -2314,7 +2314,7 @@ void CLoginMode::Zc_Accept_Enter3(const AcceptEnterPositionPacket* packet) {
 
   char mapName[36];
   sprintf(mapName, "%s.rsw", g_session.m_navigationPlayerMap);
-  g_modeMgr.Switch(1, mapName);
+  g_modeMgr.Switch(MT_GAME, mapName);
   UIWaitWnd* waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
   waitWnd->SetMessage(LookupMessage(MSI_PLEASE_BE_PATIENT), 17, 1);
   GetRagConnection().SetBlock(0);
@@ -2357,7 +2357,7 @@ void CLoginMode::Zc_Accept_Enter2(const AcceptEnterPositionPacket* packet) {
 
   char mapName[36];
   sprintf(mapName, "%s.rsw", g_session.m_navigationPlayerMap);
-  g_modeMgr.Switch(1, mapName);
+  g_modeMgr.Switch(MT_GAME, mapName);
   UIWaitWnd* waitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
   waitWnd->SetMessage(LookupMessage(MSI_PLEASE_BE_PATIENT), 17, 1);
   GetRagConnection().SetBlock(0);
@@ -4124,7 +4124,7 @@ void CLoginMode::OnChangeState(int value) {
     g_session.ReadReplayCharacter(Replay::Instance().ReadSection(3));
     char mapName[35];
     std::sprintf(mapName, "%s.rsw", g_session.m_navigationPlayerMap);
-    g_modeMgr.Switch(1, mapName);
+    g_modeMgr.Switch(MT_GAME, mapName);
     break;
   }
   case LOGIN_STATE_SELECT_MAP: {
