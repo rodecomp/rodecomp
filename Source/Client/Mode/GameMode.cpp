@@ -1236,8 +1236,8 @@ struct AssistantBuyingPacket {
   /* 0004 */ std::int32_t limitZeny;
   /* 0008 */ std::int32_t reserved;
   /* 000C */ char title[80];
-  /* 005C */ std::int16_t row;
-  /* 005E */ std::int16_t column;
+  /* 005C */ std::int16_t column;
+  /* 005E */ std::int16_t row;
   /* 0060 */ BuyingStoreEntry entries[195];
 };
 
@@ -1245,8 +1245,8 @@ struct AssistantVendingPacket {
   /* 0000 */ std::uint16_t packetId;
   /* 0002 */ std::int16_t length;
   /* 0004 */ char title[80];
-  /* 0054 */ std::int16_t row;
-  /* 0056 */ std::int16_t column;
+  /* 0054 */ std::int16_t column;
+  /* 0056 */ std::int16_t row;
   /* 0058 */ OpenStoreEntry entries[245];
 };
 #pragma pack(pop)
@@ -5363,8 +5363,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet->title[79] = 0;
     if (g_windowMgr.merchantShopMakeWnd != nullptr) {
       const auto* shop = g_windowMgr.merchantShopMakeWnd;
-      packet->row = shop->selectedRow;
       packet->column = shop->selectedColumn;
+      packet->row = shop->selectedRow;
     }
     OpenStoreEntry* entry = packet->entries;
     for (int index = 0; index < count; ++index) {
@@ -5397,8 +5397,8 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet->title[79] = 0;
     if (g_windowMgr.buyingShopMakeWnd) {
       const auto* window = g_windowMgr.buyingShopMakeWnd;
-      packet->row = window->selectedRow;
       packet->column = window->selectedColumn;
+      packet->row = window->selectedRow;
     }
     if (!g_replayAnimationScaling) {
       g_session.storeTitle = packet->title;
@@ -9219,7 +9219,7 @@ int CGameMode::ProcessGroundClick(int result) {
         shop->SetSuspended(1);
       }
     } else if (shop->HasSelection() == true) {
-      this->scene->ground->DrawGrid(this->camera->frame.view.values, shop->selectedRow, shop->selectedColumn, 0x66FF0000);
+      this->scene->ground->DrawGrid(this->camera->frame.view.values, shop->selectedColumn, shop->selectedRow, 0x66FF0000);
     }
   }
 

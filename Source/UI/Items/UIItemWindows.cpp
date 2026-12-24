@@ -679,8 +679,8 @@ UIMerchantShopMakeWnd::UIMerchantShopMakeWnd(int mode) : UIFrameWnd(0), mode(mod
   this->previousPriceText.clear();
   this->itemsSet = 0;
   this->suspended = 0;
-  this->selectedRow = -1;
   this->selectedColumn = -1;
+  this->selectedRow = -1;
   this->actionButton = nullptr;
 }
 
@@ -2874,11 +2874,11 @@ CSkillInfo UISkillListWnd::GetVisibleSkill(int row) {
 // OFFSET: 0x00974570
 // FUNCTION: fn_13303
 bool UIMerchantShopMakeWnd::HasSelection() const {
-  if (0 > this->selectedRow) {
+  if (0 > this->selectedColumn) {
     return false;
   }
 
-  if (0 > this->selectedColumn) {
+  if (0 > this->selectedRow) {
     return false;
   }
 
@@ -2909,9 +2909,9 @@ void UIMerchantShopMakeWnd::AddActionButton() {
 
 // OFFSET: 0x00994800
 // FUNCTION: fn_13436
-void UIMerchantShopMakeWnd::SetSelection(short row, short column) {
-  this->selectedRow = row;
+void UIMerchantShopMakeWnd::SetSelection(short column, short row) {
   this->selectedColumn = column;
+  this->selectedRow = row;
 }
 
 // OFFSET: 0x00995320
@@ -3127,8 +3127,8 @@ void UIMerchantShopMakeWnd::SetSuspended(unsigned char suspend) {
   this->suspended = 0;
   this->Show(WINDOW_VISIBLE);
   window->Show(WINDOW_VISIBLE);
-  this->selectedRow = -1;
   this->selectedColumn = -1;
+  this->selectedRow = -1;
 }
 
 // OFFSET: 0x00994CC0

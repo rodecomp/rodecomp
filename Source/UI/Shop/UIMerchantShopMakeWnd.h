@@ -32,7 +32,7 @@ public:
   __declspec(noinline) ITEM_INFO GetItemAt(int x, int y);
   void UpdateLayout();
   void UpdateScrollBar();
-  void SetSelection(short row, short column);
+  void SetSelection(short column, short row);
   bool HasSelection() const;
   void SendShopRequest();
   void AddActionButton();
@@ -73,8 +73,8 @@ public:
   /* 0170 */ std::string previousPriceText;
   /* 0188 */ unsigned char itemsSet;
   /* 0189 */ unsigned char suspended;
-  /* 018A */ short selectedRow;
-  /* 018C */ short selectedColumn;
+  /* 018A */ short selectedColumn;
+  /* 018C */ short selectedRow;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
@@ -85,7 +85,7 @@ static_assert(offsetof(UIMerchantShopMakeWnd, priceEdits) == 0xE0);
 static_assert(offsetof(UIMerchantShopMakeWnd, zenyLimitEdit) == 0x128);
 static_assert(offsetof(UIMerchantShopMakeWnd, items) == 0x148);
 static_assert(offsetof(UIMerchantShopMakeWnd, saved) == 0x150);
-static_assert(offsetof(UIMerchantShopMakeWnd, selectedColumn) == 0x18C);
+static_assert(offsetof(UIMerchantShopMakeWnd, selectedRow) == 0x18C);
 #endif
 
 #endif
