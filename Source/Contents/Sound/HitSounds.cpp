@@ -10,8 +10,14 @@
 // OFFSET: 0x00DDE3D0
 // FUNCTION: fn_23395
 const char* CSession::GetHitWaveName(int job) {
-  if (!((job >= JT_MAX_BASIC && job < JT_MON_BEGIN) || job < JT_NOVICE || (job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
-        static_cast<unsigned int>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1u)) {
+  bool hasJobWave = true;
+  if ((job >= JT_MAX_BASIC && job < JT_MON_BEGIN) || job < JT_NOVICE) {
+    hasJobWave = false;
+  } else if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) || (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END)) {
+    hasJobWave = false;
+  }
+
+  if (hasJobWave) {
     const std::vector<std::string>& jobWaves = this->m_jobHitWaves;
     if (job > JOB_SPRITE_INDEX_OFFSET) {
       const std::string* wave = jobWaves.data() + job - JOB_SPRITE_INDEX_OFFSET;
