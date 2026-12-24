@@ -76,8 +76,11 @@ void ConvertSpritePalette(std::uint32_t* output, const std::uint8_t* input, int 
     const std::uint32_t g = green;
     const std::uint32_t b = blue;
     const std::uint32_t r = red;
-    if (red >= 254 && green < 4 && blue >= 254) {
-      output[index] = 1057;
+    constexpr int magentaChannelMinimum = 254;
+    constexpr int greenChannelExclusiveMaximum = 4;
+    constexpr std::uint32_t magentaKeyPaletteValue = 1057;
+    if (red >= magentaChannelMinimum && green < greenChannelExclusiveMaximum && blue >= magentaChannelMinimum) {
+      output[index] = magentaKeyPaletteValue;
     } else {
       output[index] = ((b | 0x40000u) >> 3) | (4 * ((g & 0xF8u) | (32 * (r & 0xF8u))));
     }
