@@ -338,7 +338,7 @@ void CRenderObject::DrawSprite(int argument, bool seasonal, float offset) {
 
   this->render.distanceScale = distanceScale / g_heightScale;
   const float scale =
-    g_renderer->UiScaleX() * (static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) * this->render.scale) * this->render.distanceScale;
+    g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
 
   bool drawn = false;
   RenderBounds bounds;
@@ -458,7 +458,7 @@ void CGameActor::RenderMercenary(const float* matrix, int job) {
   const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);
   this->render.distanceScale = distanceScale / g_heightScale;
   const float scale =
-    g_renderer->UiScaleX() * (static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) * this->render.scale) * this->render.distanceScale;
+    g_renderer->UiScaleX() * (static_cast<float>(this->render.spriteOffsetX) * this->render.scale) * this->render.distanceScale;
 
   char path[256];
   char accessory[256];
@@ -830,8 +830,8 @@ void CRenderObject::DrawShadow(int argument, float scale) {
   SpriteQuad quad;
   quad.top = top;
   quad.bottom = bottom;
-  quad.left = static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) + left;
-  quad.right = static_cast<float>(static_cast<int>(this->render.spriteOffsetX)) + right;
+  quad.left = static_cast<float>(this->render.spriteOffsetX) + left;
+  quad.right = static_cast<float>(this->render.spriteOffsetX) + right;
   quad.color = (((((cell.colorChannels.alpha << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
   quad.bottomRhw = g_projectionDepthNumerator / (depth - (bottom - screenY) * g_cotangent) + 0.00001f;
   quad.topRhw = g_projectionDepthNumerator / (depth - (top - screenY) * g_cotangent) + 0.00001f;
@@ -1831,7 +1831,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_ATTACKED_SKILL:
   case AM_ATTACKEDNOMOTION_SKILL: {
     this->render.overrideColor = 0xFFFF0000;
-    const int effectId = reinterpret_cast<const ActorDamageMessage*>(static_cast<std::intptr_t>(b))->effectId;
+    const int effectId = reinterpret_cast<const ActorDamageMessage*>(b)->effectId;
     if (effectId == EF_TELEKHIT) {
       this->render.overrideColor = 0xFF042BA4;
     } else if (effectId == EF_DARKATTACK) {
@@ -1846,7 +1846,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_ATTACKED_MANYTIMES2:
   case AM_ATTACKED_MANYTIMES2DASH:
   case AM_ATTACKED_MANYTIMES_CRITICAL: {
-    const ActorDamageMessage* damageMessage = reinterpret_cast<const ActorDamageMessage*>(static_cast<std::intptr_t>(b));
+    const ActorDamageMessage* damageMessage = reinterpret_cast<const ActorDamageMessage*>(b);
     int damage = damageMessage->damage;
     const std::uint32_t attackerAid = damageMessage->attackerAid;
     const int hitEffect = damageMessage->hitEffect;
@@ -2124,7 +2124,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
     break;
   case AM_WILL_BE_ATTACKED: {
-    ActorDamageMessage* damage = reinterpret_cast<ActorDamageMessage*>(static_cast<std::intptr_t>(b));
+    ActorDamageMessage* damage = reinterpret_cast<ActorDamageMessage*>(b);
     if (c != 0) {
       if (damage->action != AM_ATTACKED_MANYTIMES_CRITICAL) {
         damage->action = AM_ATTACKED_MANYTIMES;
@@ -2136,7 +2136,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_WILL_BE_ATTACKED2: {
     std::list<ActorDamageMessage>& list = this->willBeAttackedList;
-    ActorDamageMessage* damage = reinterpret_cast<ActorDamageMessage*>(static_cast<std::intptr_t>(b));
+    ActorDamageMessage* damage = reinterpret_cast<ActorDamageMessage*>(b);
     if (c != 0) {
       damage->monsterValue = static_cast<int>(c);
       damage->action = AM_ATTACKED_MANYTIMES2;
@@ -2146,7 +2146,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_WILL_BE_ATTACKED2DASH: {
     std::list<ActorDamageMessage>& list = this->willBeAttackedList;
-    ActorDamageMessage* damage = reinterpret_cast<ActorDamageMessage*>(static_cast<std::intptr_t>(b));
+    ActorDamageMessage* damage = reinterpret_cast<ActorDamageMessage*>(b);
     if (c != 0) {
       damage->monsterValue = static_cast<int>(c);
       damage->action = AM_ATTACKED_MANYTIMES2DASH;
@@ -2155,22 +2155,22 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_SKILL:
-    this->ProcessSkillMessage(sender, reinterpret_cast<const ActorSkillInfo*>(static_cast<std::intptr_t>(b)), static_cast<int>(c), static_cast<int>(d));
+    this->ProcessSkillMessage(sender, reinterpret_cast<const ActorSkillInfo*>(b), static_cast<int>(c), static_cast<int>(d));
     break;
   case AM_GROUNDSKILL:
-    this->PlayGroundSkillEffect(reinterpret_cast<int>(sender), reinterpret_cast<const int*>(static_cast<std::intptr_t>(b)), static_cast<int>(c), static_cast<int>(d));
+    this->PlayGroundSkillEffect(reinterpret_cast<int>(sender), reinterpret_cast<const int*>(b), static_cast<int>(c), static_cast<int>(d));
     break;
   case AM_ACTION:
-    this->ProcessHitMessage(sender, reinterpret_cast<const ActorHitInfo*>(static_cast<std::intptr_t>(b)), static_cast<int>(c), static_cast<int>(d));
+    this->ProcessHitMessage(sender, reinterpret_cast<const ActorHitInfo*>(b), static_cast<int>(c), static_cast<int>(d));
     break;
   case AM_ATTR_STATE_CHANGE: {
-    const int* states = reinterpret_cast<const int*>(static_cast<std::intptr_t>(b));
+    const int* states = reinterpret_cast<const int*>(b);
     this->SetStatusStates(states[0], states[1], states[2], true);
     this->pkMode = states[3];
     break;
   }
   case AM_STANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2195,7 +2195,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_INITSTANDENTRY: {
-    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(static_cast<std::intptr_t>(b));
+    PcStandEntry* entry = reinterpret_cast<PcStandEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2254,7 +2254,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_INITMOVEENTRY:
   case AM_INITMOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2292,7 +2292,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   }
   case AM_MOVEENTRY:
   case AM_MOVEENTRY2: {
-    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(static_cast<std::intptr_t>(b));
+    PcMoveEntry* entry = reinterpret_cast<PcMoveEntry*>(b);
     switch (this->objectType) {
     case NPC_HO_TYPE:
     case NPC_MERSOL_TYPE:
@@ -2320,7 +2320,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_MOVE: {
-    const int* route = reinterpret_cast<const int*>(static_cast<std::intptr_t>(b));
+    const int* route = reinterpret_cast<const int*>(b);
     this->routeStartTick = route[0];
     if (this->FindRoute(route[1], route[2], route[3], route[4], route[5], route[6], this->moveSpeed)) {
       this->movementState[5] = route[5];
@@ -2403,15 +2403,15 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
     break;
   case AM_CHAT: {
-    std::string text(reinterpret_cast<const char*>(static_cast<std::intptr_t>(b)));
+    std::string text(reinterpret_cast<const char*>(b));
     UINewChatWnd* const chatWnd = g_windowMgr.chatWnd;
     if (chatWnd != nullptr) {
-      std::string raw(reinterpret_cast<const char*>(static_cast<std::intptr_t>(b)));
+      std::string raw(reinterpret_cast<const char*>(b));
       text = chatWnd->ConvertChat(raw);
     }
     NavigationLinkParser* parser = g_navigationLinkParser;
     text = parser->DisplayNavigationLink(text);
-    const char* message = reinterpret_cast<const char*>(static_cast<std::intptr_t>(b));
+    const char* message = reinterpret_cast<const char*>(b);
     if (text.size() != 0) {
       message = text.c_str();
     }
