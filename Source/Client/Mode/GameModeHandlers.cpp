@@ -2964,11 +2964,11 @@ void CGameMode::ReceiveDdukddakBoxTest(const unsigned char* packet) {
   }
 
   std::vector<std::pair<int, int>> items(counts.begin(), counts.end());
-  std::sort(items.begin(), items.end(), [](const std::pair<int, int>& left, const std::pair<int, int>& right) {
-    if (left.second != right.second) {
-      return left.second > right.second;
+  std::sort(items.begin(), items.end(), [](std::pair<int, int> left, std::pair<int, int> right) {
+    if (left.second == right.second) {
+      return left.first < right.first;
     }
-    return left.first < right.first;
+    return left.second > right.second;
   });
 
   char name[64];
