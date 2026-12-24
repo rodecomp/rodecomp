@@ -3,6 +3,7 @@
 #include "Client/Session/Session.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Status/UIJobListWnd.h"
 #include "UI/Window/UIEnums.h"
@@ -57,9 +58,9 @@ void UISeekPartyWnd::OnCreate(int, int) {
   {
     const std::string path = "유저인터페이스\\";
     this->m_cancelButton = new UIBitmapButton();
-    this->m_cancelButton->SetBitmap((path + "btn_cancel" + ".bmp").c_str(), 0, 0);
-    this->m_cancelButton->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), 1, 0);
-    this->m_cancelButton->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), 2, 0);
+    this->m_cancelButton->SetBitmap((path + "btn_cancel" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_cancelButton->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_cancelButton->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_cancelButton->SetSize(this->m_cancelButton->BitmapWidth(), this->m_cancelButton->BitmapHeight());
     this->m_cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->m_cancelButton->SetId(ID_CLOSE);
@@ -69,9 +70,9 @@ void UISeekPartyWnd::OnCreate(int, int) {
   {
     const std::string path = "유저인터페이스\\";
     this->m_rewriteButton = new UIBitmapButton();
-    this->m_rewriteButton->SetBitmap((path + "btn_rewrite" + ".bmp").c_str(), 0, 0);
-    this->m_rewriteButton->SetBitmap((path + "btn_rewrite_a" + ".bmp").c_str(), 1, 0);
-    this->m_rewriteButton->SetBitmap((path + "btn_rewrite_b" + ".bmp").c_str(), 2, 0);
+    this->m_rewriteButton->SetBitmap((path + "btn_rewrite" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_rewriteButton->SetBitmap((path + "btn_rewrite_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_rewriteButton->SetBitmap((path + "btn_rewrite_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_rewriteButton->SetSize(this->m_rewriteButton->BitmapWidth(), this->m_rewriteButton->BitmapHeight());
     this->m_rewriteButton->Move(this->geometry.width - 92, this->geometry.height - 24);
     this->m_rewriteButton->SetId(ID_CHARGE);

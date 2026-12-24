@@ -26,6 +26,7 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Shop/ItemDrawing.h"
@@ -446,9 +447,9 @@ void UIRodexContentsWnd::SetMailContents(std::string title, std::string sender, 
 
   if (hasItem > 0) {
     this->m_itemButton = new UIBitmapButton();
-    this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", 0, 0);
-    this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", 1, 0);
-    this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_press.bmp", 2, 0);
+    this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_itemButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_itemButton->SetSize(this->m_itemButton->BitmapWidth(), this->m_itemButton->BitmapHeight());
     this->m_itemButton->Move(252, 312);
     this->m_itemButton->SetId(ID_BUTTON1);
@@ -458,9 +459,9 @@ void UIRodexContentsWnd::SetMailContents(std::string title, std::string sender, 
   if (zeny > 0) {
     this->m_zeny = zeny;
     this->m_zenyButton = new UIBitmapButton();
-    this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", 0, 0);
-    this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", 1, 0);
-    this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_press.bmp", 2, 0);
+    this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_zenyButton->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_receive_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_zenyButton->SetSize(this->m_zenyButton->BitmapWidth(), this->m_zenyButton->BitmapHeight());
     this->m_zenyButton->Move(252, 345);
     this->m_zenyButton->SetId(ID_BUTTON2);

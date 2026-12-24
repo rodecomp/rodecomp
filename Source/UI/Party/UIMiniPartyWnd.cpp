@@ -28,6 +28,7 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Party/UIPartySettingWnd.h"
+#include "UI/Chat/UINewChatWnd.h"
 #include <windows.h>
 #include <timeapi.h>
 #include <new>
@@ -299,7 +300,7 @@ int UIMiniPartyInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         } else {
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
           const char* message = LookupMessage(MSI_CANNOT_YIELD_PARTYMASTER);
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, 3, 0, 0);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 255, CHAT_MESSAGE_PARTY, 0, 0);
         }
       }
       break;

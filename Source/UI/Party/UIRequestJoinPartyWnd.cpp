@@ -14,6 +14,7 @@
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Party/UIRequestJoinPartyMgr.h"
 #include "UI/Party/UIRequestJoinPartyWnd.h"
 #include "UI/Text/UIStaticText.h"
@@ -45,9 +46,9 @@ void UIRequestJoinPartyWnd::OnCreate(int, int) {
   this->icon = new UIBitmapButton();
   this->icon->SetSize(25, 25);
 
-  this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", 0, 0);
-  this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", 1, 0);
-  this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", 2, 0);
+  this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_NORMAL, 0);
+  this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_HOVER, 0);
+  this->icon->SetBitmap("유저인터페이스\\renewalparty\\icon_jobs_4046.bmp", BUTTON_STATE_PRESSED, 0);
 
   this->icon->Move(12, 29);
   this->AddChild(this->icon);
@@ -138,9 +139,9 @@ int UIRequestJoinPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     char path[500] = {};
     _snprintf_s(path, sizeof(path), _TRUNCATE, "유저인터페이스\\renewalparty\\icon_jobs_%lu.bmp", this->job);
 
-    this->icon->SetBitmap(path, 0, 0);
-    this->icon->SetBitmap(path, 1, 0);
-    this->icon->SetBitmap(path, 2, 0);
+    this->icon->SetBitmap(path, BUTTON_STATE_NORMAL, 0);
+    this->icon->SetBitmap(path, BUTTON_STATE_HOVER, 0);
+    this->icon->SetBitmap(path, BUTTON_STATE_PRESSED, 0);
 
     const std::string jobName = g_session.GetJobName(this->job, -1);
     this->icon->SetTooltip(jobName.c_str());

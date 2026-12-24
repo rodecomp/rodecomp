@@ -2,6 +2,7 @@
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Buttons/UIBasicButton.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Guild/UIGuild_Storage_Log.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Text/UIStaticText.h"
@@ -15,9 +16,9 @@
 // FUNCTION: fn_12891
 void UIBalloonOpenBtn::OnCreate(int width, int height) {
   this->m_button = new UIBitmapButton();
-  this->m_button->SetBitmap("유저인터페이스\\basic_interface\\combo_btn_a.bmp", 0, 0);
-  this->m_button->SetBitmap("유저인터페이스\\basic_interface\\combo_btn_b.bmp", 1, 0);
-  this->m_button->SetBitmap("유저인터페이스\\basic_interface\\combo_btn_c.bmp", 2, 0);
+  this->m_button->SetBitmap("유저인터페이스\\basic_interface\\combo_btn_a.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_button->SetBitmap("유저인터페이스\\basic_interface\\combo_btn_b.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_button->SetBitmap("유저인터페이스\\basic_interface\\combo_btn_c.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
   this->m_button->Move(0, 0);
   this->m_button->SetId(ID_OPEN_BALLOON);
@@ -77,9 +78,9 @@ void UIGuild_Storage_Log::OnCreate(int width, int height) {
   const std::string prefix = "유저인터페이스\\basic_interface\\";
   for (int index = 0; index < 3; ++index) {
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap((prefix + bitmaps[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + bitmaps[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + bitmaps[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + bitmaps[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + bitmaps[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + bitmaps[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);
