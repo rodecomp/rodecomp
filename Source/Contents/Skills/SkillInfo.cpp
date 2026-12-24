@@ -2268,7 +2268,7 @@ int CSkillAction_DK_SERVANT_W_SIGN::GetSkillAttackMotion() {
 void CSkillAction_DK_SERVANT_W_SIGN::OnTargetSkillCast(CGameActor* source, CGameActor* targetActor, int) {
   if (source) {
     if (CServantWeaponNewEffect* effect = static_cast<CServantWeaponNewEffect*>(g_effectMgr->Find(source->render.accountId, EF_DK_SERVANTWEAPON))) {
-      effect->Shoot(0x1453);
+      effect->Shoot(DK_SERVANT_W_SIGN);
     }
   }
 
