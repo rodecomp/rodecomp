@@ -55,7 +55,9 @@ bool CBitmapRes::CreateAuxiliary(int mode) {
       unsigned blue = value & 255;
       if (red != 255 || blue != 255 || green != 0) {
         int intensity = (red + green + blue) / 3;
-        const int minimum = mode != BITMAP_AUXILIARY_GRAYSCALE ? 100 : 120;
+        constexpr int tintMinimum = 100;
+        constexpr int grayscaleMinimum = 120;
+        const int minimum = mode != BITMAP_AUXILIARY_GRAYSCALE ? tintMinimum : grayscaleMinimum;
         if (intensity < minimum) {
           intensity = minimum;
         }
