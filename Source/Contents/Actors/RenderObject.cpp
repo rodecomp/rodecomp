@@ -2852,7 +2852,7 @@ void CGameActor::SetTransformJob(int value, int slot) {
 void CGameActor::SetTetraBall(int index, int on, int value) {
   CTetraBallEffect* ball = nullptr;
   if (on == 1) {
-    if (value == 0 || this->movementState[index] == value) {
+    if (value == 0 || this->tetraBalls[index] == value) {
       return;
     }
 
@@ -2906,7 +2906,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
       }
     }
 
-    this->movementState[index] = value;
+    this->tetraBalls[index] = value;
     return;
   }
 
@@ -2922,7 +2922,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     }
   }
 
-  this->movementState[index] = 0;
+  this->tetraBalls[index] = 0;
 }
 
 // OFFSET: 0x00CC40C0

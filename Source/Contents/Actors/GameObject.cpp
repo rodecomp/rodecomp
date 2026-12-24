@@ -2186,7 +2186,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headType = entry->head;
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
@@ -2220,7 +2220,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->moveSpeed = entry->speed;
     this->headType = entry->head;
@@ -2281,7 +2281,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->placement.position.y =
       gameMode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -2312,7 +2312,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -2323,7 +2323,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     const int* route = reinterpret_cast<const int*>(b);
     this->routeStartTick = route[0];
     if (this->FindRoute(route[1], route[2], route[3], route[4], route[5], route[6], this->moveSpeed)) {
-      this->movementState[5] = route[5];
+      this->destinationCellX = route[5];
       this->destCellY = route[6];
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -2465,7 +2465,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     if (e == 0) {
       lying = true;
     }
-    this->movementState[5] = destX;
+    this->destinationCellX = destX;
     this->destCellY = destY;
     if (found) {
       CGameMode* gameMode = g_modeMgr.GetGameMode();
@@ -2501,7 +2501,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   }
   case AM_CORRECT_POS:
-    this->movementState[5] = static_cast<int>(b);
+    this->destinationCellX = static_cast<int>(b);
     this->destCellY = static_cast<int>(c);
     mode->CellCenter(static_cast<int>(b), static_cast<int>(c), this->placement.position.x, this->placement.position.z);
     break;

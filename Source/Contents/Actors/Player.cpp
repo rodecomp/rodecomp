@@ -3625,7 +3625,7 @@ void CPlayer::UpdatePendingAction() {
       const std::uint32_t delay = this->proceedType != PT_ATTACK_2 ? 450 : 1200;
       const bool elapsed = timeGetTime() > this->tickOfMoveForAttack + delay;
       const int state = static_cast<int>(this->render.state);
-      int cellX = target->movementState[5];
+      int cellX = target->destinationCellX;
       int cellY = target->destCellY;
       float x;
       float z;
@@ -3675,7 +3675,7 @@ void CPlayer::UpdatePendingAction() {
       int column;
       int row;
       mode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);
-      int cellX = target->movementState[5];
+      int cellX = target->destinationCellX;
       int cellY = target->destCellY;
       const float x = target->placement.position.x;
       const float z = target->placement.position.z;
@@ -4716,7 +4716,7 @@ void CPlayer::SendMsg(
     const auto* route = reinterpret_cast<const PlayerMoveRequest*>(b);
     this->routeStartTick = route->serverTime;
     if (this->FindRoute(route->column, route->row, route->subColumn, route->subRow, route->destinationX, route->destinationY, g_session.m_moveSpeed)) {
-      this->movementState[5] = route->destinationX;
+      this->destinationCellX = route->destinationX;
       this->destCellY = route->destinationY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -4727,12 +4727,12 @@ void CPlayer::SendMsg(
       int subRow;
       mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
       if (this->FindRoute(column, row, subColumn, subRow, route->destinationX, route->destinationY, g_session.m_moveSpeed)) {
-        this->movementState[5] = route->destinationX;
+        this->destinationCellX = route->destinationX;
         this->destCellY = route->destinationY;
         this->SetState(ST_MOVE, 1);
       }
     }
-    g_navigationManager.CheckArrival(this->movementState[5], this->destCellY);
+    g_navigationManager.CheckArrival(this->destinationCellX, this->destCellY);
     break;
   }
   case AM_FREEZE:
@@ -5562,7 +5562,7 @@ void CPc::SendMsg(
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -5600,7 +5600,7 @@ void CPc::SendMsg(
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -5658,7 +5658,7 @@ void CPc::SendMsg(
     this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -5703,7 +5703,7 @@ void CPc::SendMsg(
     this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -5759,7 +5759,7 @@ void CPc::SendMsg(
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -5792,7 +5792,7 @@ void CPc::SendMsg(
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -5820,7 +5820,7 @@ void CPc::SendMsg(
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -5847,7 +5847,7 @@ void CPc::SendMsg(
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -5987,7 +5987,7 @@ void CGrannyPc::SendMsg(
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -6024,7 +6024,7 @@ void CGrannyPc::SendMsg(
     this->render.angle = static_cast<float>((entry->direction + 4) * 45);
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -6074,7 +6074,7 @@ void CGrannyPc::SendMsg(
     this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -6118,7 +6118,7 @@ void CGrannyPc::SendMsg(
     this->moveSpeed = entry->speed;
     this->xSize = entry->xSize;
     this->ySize = entry->ySize;
-    this->movementState[5] = entry->cellX;
+    this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headDir = entry->headDir;
     this->headType = entry->head;
@@ -6172,7 +6172,7 @@ void CGrannyPc::SendMsg(
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -6206,7 +6206,7 @@ void CGrannyPc::SendMsg(
     this->placement.position.y =
       mode->scene->terrain->Height(this->placement.position.x, this->placement.position.z);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -6232,7 +6232,7 @@ void CGrannyPc::SendMsg(
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;
@@ -6256,7 +6256,7 @@ void CGrannyPc::SendMsg(
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {
-      this->movementState[5] = entry->destX;
+      this->destinationCellX = entry->destX;
       this->destCellY = entry->destY;
       this->SetState(ST_MOVE, 1);
       this->pathStartCell = 0;

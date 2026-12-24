@@ -111,7 +111,8 @@ public:
   bool OnProcess() override = 0;
   void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
 
-  /* 0158 */ int movementState[6];
+  /* 0158 */ int tetraBalls[5];
+  /* 016C */ int destinationCellX;
   /* 0170 */ int destCellY;
   /* 0174 */ int moveSpeed;
   /* 0178 */ int isCounter;
@@ -375,7 +376,7 @@ static_assert(offsetof(CGameActor, transformPriority) == 0x3C8);
 static_assert(offsetof(CGameActor, charmType) == 0x3CC);
 static_assert(offsetof(CGameActor, job) == 0x25C);
 static_assert(offsetof(CGameActor, savedShapeShift) == 0x408);
-static_assert(offsetof(CGameActor, movementState) == 0x158);
+static_assert(offsetof(CGameActor, tetraBalls) == 0x158);
 static_assert(offsetof(CGameActor, hitWaveName) == 0x190);
 static_assert(offsetof(CGameActor, characterLevel) == 0x210);
 static_assert(offsetof(CGameActor, accel) == 0x214);

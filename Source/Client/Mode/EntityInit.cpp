@@ -137,7 +137,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       subY = static_cast<int>(static_cast<float>(position - cellY) * 16.0f);
     }
 
-    auto& destCellX = actor->movementState[5];
+    auto& destCellX = actor->destinationCellX;
     const int destinationX = destCellX;
     const int destinationY = actor->destCellY;
     entry->moveData[0] = static_cast<std::uint8_t>(cellX >> 2);
@@ -190,7 +190,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->isBoss = actor->isBoss;
 
     const int direction = (static_cast<int>(actor->render.angle) + 180) / 45 % 8;
-    auto& destCellX = actor->movementState[5];
+    auto& destCellX = actor->destinationCellX;
     const int cellX = destCellX;
     const int cellY = actor->destCellY;
     entry->posDir[0] = static_cast<std::uint8_t>(cellX >> 2);
@@ -326,7 +326,7 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
     int cellX, cellY, subX, subY;
     SplitMovementCoordinate(x, cellX, subX);
     SplitMovementCoordinate(y, cellY, subY);
-    const int destinationX = actor->movementState[5];
+    const int destinationX = actor->destinationCellX;
     const int destinationY = actor->destCellY;
     entry.moveData[0] = static_cast<unsigned char>(cellX >> 2);
     entry.moveData[1] = static_cast<unsigned char>((static_cast<unsigned int>(cellX) << 6) | ((cellY >> 4) & 0x3F));
@@ -344,7 +344,7 @@ std::vector<char> CGameMode::BuildLegacyActorEntryPacket(CGameActor* actor) {
     ActorStateEntryNamedOldPacket& entry = *reinterpret_cast<ActorStateEntryNamedOldPacket*>(packet.data());
     FillLegacyActorEntry(entry, actor, ID_ZC_NOTIFY_STANDENTRY7, name);
     const int direction = (static_cast<int>(actor->render.angle) + 180) / 45 % 8;
-    const int cellX = actor->movementState[5];
+    const int cellX = actor->destinationCellX;
     const int cellY = actor->destCellY;
     entry.posDir[0] = static_cast<unsigned char>(cellX >> 2);
     entry.posDir[1] = static_cast<unsigned char>((cellX << 6) | ((cellY >> 4) & 0x3F));

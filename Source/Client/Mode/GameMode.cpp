@@ -9658,7 +9658,7 @@ void CGameMode::FollowHoverActor() {
     g_followUpdateTick = timeGetTime();
     std::array<int, 2> cell;
     {
-      cell[0] = actor->movementState[5];
+      cell[0] = actor->destinationCellX;
       int closestX = cell[0];
       cell[1] = actor->destCellY;
       int closestY = cell[1];
@@ -11061,7 +11061,7 @@ std::vector<char> CGameMode::BuildStoredActorRecord(CGameActor* actor, int unuse
   stored->aid = actor->render.accountId;
   stored->job = actor->GetEffectiveJob(-1);
   stored->sex = static_cast<unsigned char>(actor->sex);
-  stored->cellX = static_cast<std::uint16_t>(actor->movementState[5]);
+  stored->cellX = static_cast<std::uint16_t>(actor->destinationCellX);
   stored->cellY = static_cast<std::uint16_t>(actor->destCellY);
   stored->head = static_cast<std::uint16_t>(pc->head);
   stored->weapon = actor->GetWeapon();
