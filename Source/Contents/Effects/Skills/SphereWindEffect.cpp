@@ -105,9 +105,7 @@ bool CSphereWindEffect::IsAlive() {
 void CSphereWindEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    particle->position.x = this->positionVector.x;
-    particle->position.y = this->positionVector.y;
-    particle->position.z = this->positionVector.z;
+    particle->position = this->positionVector;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
