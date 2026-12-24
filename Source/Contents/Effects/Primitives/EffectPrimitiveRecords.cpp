@@ -7,6 +7,7 @@
 // OFFSET: 0x00BAE670
 // FUNCTION: fn_19768
 void CEffectPrim::InitSegment() {
+  constexpr int colorChannelBits = 8;
   for (int index = 0; index < this->state.numSegment; ++index) {
     EffectPrimitiveRecord& record = this->state.records[index];
     record.position.x = this->placement.position.x;
@@ -29,7 +30,7 @@ void CEffectPrim::InitSegment() {
     const int alpha = static_cast<int>(this->state.alpha);
     record.color = static_cast<unsigned char>(this->state.blue) +
                    ((static_cast<unsigned char>(this->state.green) +
-                     ((static_cast<unsigned char>(this->state.red) + (static_cast<std::uint32_t>(alpha) << 8)) << 8))
-                    << 8);
+                     ((static_cast<unsigned char>(this->state.red) + (static_cast<std::uint32_t>(alpha) << colorChannelBits)) << colorChannelBits))
+                    << colorChannelBits);
   }
 }
