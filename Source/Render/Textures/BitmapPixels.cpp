@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <array>
+#include <climits>
 #include <cstring>
 #include <vector>
 
@@ -75,7 +76,7 @@ __declspec(noinline) HGDIOBJ CDCBitmap::Create(int width, int height) {
   info.bmiHeader.biWidth = this->m_bitmap.width;
   info.bmiHeader.biHeight = -static_cast<int>(this->m_bitmap.height);
   info.bmiHeader.biPlanes = 1;
-  info.bmiHeader.biBitCount = 32;
+  info.bmiHeader.biBitCount = static_cast<WORD>(sizeof(*this->m_bitmap.pixels) * CHAR_BIT);
   info.bmiHeader.biCompression = BI_RGB;
   info.bmiHeader.biSizeImage = 0;
   info.bmiHeader.biXPelsPerMeter = 100;
