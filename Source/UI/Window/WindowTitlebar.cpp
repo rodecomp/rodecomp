@@ -1,6 +1,7 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
+#include "UI/Text/ColoredText.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindow.h"
 
@@ -39,8 +40,8 @@ int UIWindow::DrawTitleBar(bool closeButton, const char* title, int width) {
     }
   }
 
-  this->DrawTextAt(19, titleHeight - 13, title, 0, 0, 12, 0xFFFFFF, 0, 0);
-  this->DrawTextAt(18, titleHeight - 14, title, 0, 0, 12, 0, 0, 0);
+  this->DrawTextAt(19, titleHeight - 13, title, 0, TEXT_FONT_FAMILY_DEFAULT, 12, 0xFFFFFF, 0, 0);
+  this->DrawTextAt(18, titleHeight - 14, title, 0, TEXT_FONT_FAMILY_DEFAULT, 12, 0, 0, 0);
 
   if (closeButton) {
     auto* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sys_base_off.bmp")));
