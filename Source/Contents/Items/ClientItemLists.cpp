@@ -103,17 +103,6 @@ namespace {
     /* 0039 */ unsigned char grade;
   };
 
-  struct ItemSlotPacket {
-    /* 0000 */ std::int16_t id;
-    /* 0002 */ int slot;
-    /* 0006 */ unsigned char type;
-    /* 0007 */ int itemId;
-    /* 000B */ unsigned char identified;
-    /* 000C */ unsigned char damaged;
-    /* 000D */ unsigned char refine;
-    /* 000E */ std::uint32_t cards[4];
-  };
-
   struct ItemSlotOptionsPacket {
     /* 0000 */ std::int16_t id;
     /* 0002 */ int slot;
@@ -281,7 +270,7 @@ void CGameMode::ReceiveItem1738Add(const unsigned char* data) {
     /* 0000 */ std::int16_t id;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
-    /* 0007 */ int slot;
+    /* 0007 */ int amount;
     /* 000B */ unsigned char identified;
     /* 000C */ unsigned char damaged;
     /* 000D */ unsigned char refine;
@@ -292,7 +281,7 @@ void CGameMode::ReceiveItem1738Add(const unsigned char* data) {
     /* 0000 */ std::int16_t id;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
-    /* 0007 */ int slot;
+    /* 0007 */ int amount;
     /* 000B */ unsigned char identified;
     /* 000C */ unsigned char damaged;
     /* 000D */ unsigned char refine;
@@ -302,16 +291,16 @@ void CGameMode::ReceiveItem1738Add(const unsigned char* data) {
 #pragma pack(pop)
 
 // INLINED
-static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, int slot, unsigned char identified,
+static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, int amount, unsigned char identified,
                                                 unsigned char damaged, unsigned char refine, std::uint32_t card1,
                                                 std::uint32_t card2, std::uint32_t card3, std::uint32_t card4,
                                                 ItemRandomOptions options) {
-  if (slot < 0) {
+  if (amount < 0) {
     g_modeMgr.currentMode->SendMsg(MM_CANCEL_EXCHANGE_ITEM, 0, 0, 0, 0);
   }
 
   if (itemId == ITEMID_NONE) {
-    g_session.SetOtherExchangeMoney(slot);
+    g_session.SetOtherExchangeMoney(amount);
     return;
   }
 
@@ -327,7 +316,7 @@ static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, 
   cards[2] = card3;
   cards[3] = card4;
   item.itemIndex = 0xFFFFFFFF;
-  item.quantity = slot;
+  item.quantity = amount;
   item.optionCount = CountItemOptions(options.values);
   for (int index = 0; index < item.optionCount; ++index) {
     item.options[index] = options.values[index];
@@ -340,7 +329,7 @@ static __forceinline void AddExchangePacketItem(int itemId, unsigned char type, 
 void CGameMode::ReceiveItemSlot(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemAddSlotPacket*>(data);
   ItemRandomOptions options = {0};
-  AddExchangePacketItem(packet->itemId, packet->type, packet->slot, packet->identified, packet->damaged,
+  AddExchangePacketItem(packet->itemId, packet->type, packet->amount, packet->identified, packet->damaged,
                         packet->refine, packet->cards[0], packet->cards[1], packet->cards[2], packet->cards[3],
                         options);
 }
@@ -349,7 +338,7 @@ void CGameMode::ReceiveItemSlot(const unsigned char* data) {
 // FUNCTION: fn_21642
 void CGameMode::ReceiveItemSlotOptions(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemAddSlotOptionsPacket*>(data);
-  AddExchangePacketItem(packet->itemId, packet->type, packet->slot, packet->identified, packet->damaged,
+  AddExchangePacketItem(packet->itemId, packet->type, packet->amount, packet->identified, packet->damaged,
                         packet->refine, packet->cards[0], packet->cards[1], packet->cards[2], packet->cards[3],
                         packet->options);
 }
