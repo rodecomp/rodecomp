@@ -163,6 +163,7 @@ public:
   void MarkQuest(int questId);
   void RequestNavigation();
   void SearchNavigation();
+  void ShowButtons(int visible);
 
   /* 0080 */ CUIListBoxEx<CUIQuestInfo, CQuestInfo>* questList;
   /* 0084 */ CUIImageButton* findButton;

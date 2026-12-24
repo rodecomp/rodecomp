@@ -747,6 +747,13 @@ void CUIMonster::ShowButtons(int visible) {
   this->navigationButton->Show(visible);
 }
 
+// OFFSET: 0x009E0890
+// FUNCTION: fn_52302
+void CUIQuest::ShowButtons(int visible) {
+  this->findButton->Show(visible);
+  this->navigationButton->Show(visible);
+}
+
 // OFFSET: 0x009DDE50
 // FUNCTION: fn_14350
 void CUIMonster::LoadPage(int, int) {
