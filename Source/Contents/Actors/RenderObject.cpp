@@ -859,9 +859,9 @@ void CGameActor::SetImfFileName() {
 // FUNCTION: fn_21141
 void CGameActor::SetMsg2AI(const AiMessage* value, int index) {
   if (index == 0) {
-    std::memcpy(&this->homunMsg, value, sizeof(this->homunMsg));
+    this->homunMsg = *value;
   } else if (index == 1) {
-    std::memcpy(&this->merMsg, value, sizeof(this->merMsg));
+    this->merMsg = *value;
   }
 }
 
@@ -1302,9 +1302,9 @@ void CGameActor::PlayGroundSkillEffect(int sender, const int* skill, int argumen
 // FUNCTION: fn_21145
 void CGameActor::SetResMsg2AI(const AiMessage* value, int index) {
   if (index == 0) {
-    std::memcpy(&this->homunResMsg, value, sizeof(this->homunResMsg));
+    this->homunResMsg = *value;
   } else if (index == 1) {
-    std::memcpy(&this->merResMsg, value, sizeof(this->merResMsg));
+    this->merResMsg = *value;
   }
 }
 
@@ -2676,12 +2676,11 @@ void CCharacterNpc::Render(int) {
     this->characterRender->BuildDrawList(this->render.trackBounds, &useBounds);
 
   CCharacterRender* characterRender = this->characterRender;
-  float bounds[5];
-  std::memcpy(bounds, &characterRender->renderBounds, sizeof(bounds));
+  const RenderBounds bounds = characterRender->renderBounds;
   const float tlvertY = characterRender->screenY;
   const float tlvertX = characterRender->screenX;
   if (useBounds == 1) {
-    this->SetRenderInfo(bounds, tlvertX, tlvertY);
+    this->SetRenderInfo(&bounds.left, tlvertX, tlvertY);
   } else {
     this->SetTlvert(tlvertX, tlvertY);
   }
