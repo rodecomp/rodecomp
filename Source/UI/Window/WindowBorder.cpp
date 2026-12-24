@@ -55,7 +55,7 @@ void UIWindow::DrawFilledRoundedOutline(int x, int y, int width, int height, std
 // FUNCTION: fn_16946
 void UIWindow::FillTriangleRegion(int x0, int y0, int x1, int y1, int x2, int y2, std::uint32_t color) {
   HDC dc;
-  POINT points[3] = {{x0, y0}, {x1, y1}, {x2, y2}};
+  const POINT points[3] = {{x0, y0}, {x1, y1}, {x2, y2}};
   if (this->geometry.surface->GetDC(&dc)) {
     HRGN region = CreatePolygonRgn(points, 3, WINDING);
     HBRUSH brush = CreateSolidBrush(color);
