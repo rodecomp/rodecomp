@@ -8142,7 +8142,7 @@ struct GuildMemberKickedPacket {
 struct GuildMemberLeftPacket2 {
   /* 0000 */ std::uint16_t packetType;
   /* 0002 */ std::uint32_t characterId;
-  /* 0006 */ char reason[30];
+  /* 0006 */ char reason[40];
 };
 #pragma pack(pop)
 
@@ -8414,15 +8414,17 @@ void CGameMode::CommitRefreshedItem(ITEM_INFO& item, long long location, long lo
 
 // OFFSET: 0x00D6D850
 // FUNCTION: fn_22091
-void CGameMode::RefreshInventoryOrEquipItem(std::uint16_t itemId, unsigned char damaged, std::uint16_t refine, ItemCardSlots cards, ItemSlotOptions options) {
-  ITEM_INFO item = g_session.LookupClientItemByIdentity(itemId);
+void CGameMode::RefreshInventoryOrEquipItem(
+  std::uint16_t itemIndex, unsigned char damaged, std::uint16_t refine, ItemCardSlots cards, ItemSlotOptions options
+) {
+  ITEM_INFO item = g_session.LookupClientItemByIdentity(itemIndex);
   int lookup = 0;
   int slot = 0;
   if (item.itemIndex == 0) {
-    item = g_session.FindEquippedItem(itemId, &slot);
+    item = g_session.FindEquippedItem(itemIndex, &slot);
     lookup = 1;
     if (item.itemIndex == 0) {
-      item = g_session.FindCostumeItem(itemId, &slot);
+      item = g_session.FindCostumeItem(itemIndex, &slot);
       lookup = 2;
     }
   }

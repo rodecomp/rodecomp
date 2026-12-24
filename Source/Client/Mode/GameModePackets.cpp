@@ -5537,7 +5537,7 @@ void CGameMode::ProcessSkillUsePacket(const unsigned char* packet, int type) {
   std::uint16_t skillId;
   int property;
   int delay;
-  unsigned char flag = 0;
+  unsigned char disposable = 0;
   if (type == SKILL_USE_ACK_BASIC) {
     sourceAid = p->srcId;
     targetAid = p->dstId;
@@ -5554,10 +5554,10 @@ void CGameMode::ProcessSkillUsePacket(const unsigned char* packet, int type) {
     skillId = p->skillId;
     x = p->x;
     y = p->y;
-    flag = p->disposable;
+    disposable = p->disposable;
   }
 
-  this->NotifySkillCasting(sourceAid, targetAid, x, y, skillId, property, delay, flag, 0);
+  this->NotifySkillCasting(sourceAid, targetAid, x, y, skillId, property, delay, disposable, 0);
 }
 
 namespace {

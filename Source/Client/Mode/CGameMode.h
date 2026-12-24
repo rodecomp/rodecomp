@@ -750,7 +750,7 @@ public:
   void ReceiveGuildLeave2(const unsigned char* data);
   void ReceivePartyInfo2(const unsigned char* data);
   void ReceiveWhisper(const unsigned char* data);
-  void RefreshInventoryOrEquipItem(std::uint16_t itemId, unsigned char damaged, std::uint16_t refine, ItemCardSlots cards, ItemSlotOptions options);
+  void RefreshInventoryOrEquipItem(std::uint16_t itemIndex, unsigned char damaged, std::uint16_t refine, ItemCardSlots cards, ItemSlotOptions options);
   void RefreshInventoryOrEquipItem2(const unsigned char* data);
   void CommitRefreshedItem(ITEM_INFO& item, long long location, long long position);
   void ReceiveRankingList(const unsigned char* data);
@@ -1038,7 +1038,8 @@ public:
   void ApplyCooldownStart(const void* packet);
   void LoadCooldownRecords(const void* packet);
   void NotifySkillCasting(
-    std::uint32_t source, std::uint32_t target, std::uint16_t skill, std::uint16_t x, std::uint16_t y, int tick, int level, unsigned char flag, int result
+    std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, int delay, unsigned char silent,
+    int result
   );
   void ReceiveItem1718List(const unsigned char* packet);
   void Zc_Spirits2(const unsigned char* data);
