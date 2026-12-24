@@ -17,6 +17,7 @@
 #include "File/File.h"
 #include "File/ResourcePath.h"
 #include "Script/LuaFileOperations.h"
+#include "Script/MiniMapPosition.h"
 #include "UI/CashShop/UICashShopWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
@@ -42,6 +43,16 @@ extern "C" {
 #include <vector>
 #include <windows.h>
 
+// OFFSET: 0x0047F5D0
+// FUNCTION: fn_48390
+// GLOBAL: gl_24913
+std::map<std::string, MiniMapPosition> g_exceptionMiniMapPosList;
+
+// OFFSET: 0x0047F630
+// FUNCTION: fn_48391
+// GLOBAL: gl_24914
+std::map<std::string, std::vector<std::string>> g_kafraServiceMapList;
+
 // OFFSET: 0x00914AD0
 // FUNCTION: fn_12545
 SubChatWndInfo& SubChatWndInfo::operator=(const SubChatWndInfo& other) {
@@ -55,24 +66,6 @@ SubChatWndInfo& SubChatWndInfo::operator=(const SubChatWndInfo& other) {
   this->height = other.height;
   return *this;
 }
-
-struct MiniMapPosition {
-  MiniMapPosition() {
-  }
-
-  /* 0000 */ float x;
-  /* 0004 */ float y;
-};
-
-// OFFSET: 0x0047F5D0
-// FUNCTION: fn_48390
-// GLOBAL: gl_24913
-std::map<std::string, MiniMapPosition> g_exceptionMiniMapPosList;
-
-// OFFSET: 0x0047F630
-// FUNCTION: fn_48391
-// GLOBAL: gl_24914
-std::map<std::string, std::vector<std::string>> g_kafraServiceMapList;
 
 // OFFSET: 0x00AFC8B0
 // FUNCTION: fn_18325
