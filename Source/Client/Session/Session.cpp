@@ -1690,11 +1690,11 @@ ITEM_INFO* CSession::FindInventoryCategoryItem(int list, int itemId) {
 // OFFSET: 0x00DF9AC0
 // FUNCTION: fn_51309
 bool CSession::IsMapObjectLightEnabled(const char* name) const {
-  auto found = std::lower_bound(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), name, [](const MapObjectLightEntry& entry, const char* value) {
-    return std::strcmp(entry.name, value) < 0;
+  auto found = std::lower_bound(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), name, [](const std::pair<const char*, bool>& entry, const char* value) {
+    return std::strcmp(entry.first, value) < 0;
   });
-  if (found != this->m_mapObjectLights.end() && std::strcmp(found->name, name) == 0) {
-    return found->enabled;
+  if (found != this->m_mapObjectLights.end() && std::strcmp(found->first, name) == 0) {
+    return found->second;
   }
 
   return true;
@@ -4674,6 +4674,13 @@ std::vector<unsigned char> SerializeMessengerMembers(const std::list<MessengerMe
   return records;
 }
 
+struct CommandNameLess {
+  // INLINED
+  bool operator()(const std::pair<const char*, int>& left, const std::pair<const char*, int>& right) const {
+    return std::strcmp(left.first, right.first) < 0;
+  }
+};
+
 // OFFSET: 0x00DF3850
 // FUNCTION: fn_23507
 void CSession::InitCommandTables() {
@@ -4978,9 +4985,7 @@ void CSession::InitCommandTables() {
   this->m_commandIds.push_back(std::pair<const char*, int>("/mable", 240));
   this->m_commandIds.push_back(std::pair<const char*, int>(LookupMessage(MSI_EXPAND_SIGHT), 241));
   this->m_commandIds.push_back(std::pair<const char*, int>(LookupMessage(MSI_DRAW_EMBLEM_FRAME_ONOFF), 243));
-  std::stable_sort(this->m_commandIds.begin(), this->m_commandIds.end(), [](const std::pair<const char*, int>& left, const std::pair<const char*, int>& right) {
-    return std::strcmp(left.first, right.first) < 0;
-  });
+  std::stable_sort(this->m_commandIds.begin(), this->m_commandIds.end(), CommandNameLess());
   this->m_chatCommands.push_back(std::pair<const char*, int>("/taekwon", 152));
   this->m_chatCommands.push_back(std::pair<const char*, int>("/hi", 151));
   this->m_chatCommands.push_back(std::pair<const char*, int>("/blacksmith", 146));

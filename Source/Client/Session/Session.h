@@ -79,7 +79,7 @@ struct GuildStorageLogEntry {
   /* 0054 */ unsigned char identified;
   /* 0058 */ int itemType;
   /* 005C */ int refineLevel;
-  /* 0060 */ unsigned char cards[16];
+  /* 0060 */ std::uint32_t cards[4];
   /* 0070 */ unsigned char category;
   /* 0072 */ std::int16_t grade;
 
@@ -138,17 +138,13 @@ struct MapPosRect {
 };
 
 struct MapPosEntry {
+  // INLINED
+  MapPosEntry() : rect{0, 0, 0, 0}, valid(0) {}
+
   /* 0000 */ MapPosRect rect;
   /* 0010 */ int valid;
 };
 
-struct MapObjectLightEntry {
-  /* 0000 */ const char* name;
-  /* 0004 */ bool enabled;
-};
-
-static_assert(sizeof(MapObjectLightEntry) == 8);
-static_assert(offsetof(MapObjectLightEntry, enabled) == 4);
 struct SessionRecord6178Entry {
   /* 0000 */ std::string text;
   /* 0018 */ bool completed = false;
@@ -518,7 +514,7 @@ public:
   /* 5268 */ std::vector<std::string> m_jobHitWaves;
   /* 5274 */ std::vector<std::string> m_weaponHitWaves;
   /* 5280 */ std::list<int> padding_5280;
-  /* 5288 */ std::vector<MapObjectLightEntry> m_mapObjectLights;
+  /* 5288 */ std::vector<std::pair<const char*, bool>> m_mapObjectLights;
   /* 5294 */ std::vector<const char*> m_bodyJobNames;
   /* 52A0 */ std::vector<const char*> m_sexNames;
   /* 52AC */ std::vector<const char*> m_weaponNames;

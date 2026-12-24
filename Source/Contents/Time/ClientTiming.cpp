@@ -969,8 +969,8 @@ void CSession::LoadDamageSkinSettings() {
 
 struct MapObjectLightLess {
   // INLINED
-  bool operator()(const MapObjectLightEntry& left, const MapObjectLightEntry& right) const {
-    return std::strcmp(left.name, right.name) < 0;
+  bool operator()(const std::pair<const char*, bool>& left, const std::pair<const char*, bool>& right) const {
+    return std::strcmp(left.first, right.first) < 0;
   }
 };
 
@@ -983,7 +983,7 @@ BOOL CSession::LoadMapObjectLightTable() {
   const bool result = this->m_tableLoader.LoadTokens(tokens, "mapObjLightTable.txt", COMMON_OBJECT_TOKENS_HASH);
   for (auto token = tokens.begin(); token != tokens.end(); token += 2) {
     const bool enabled = std::strcmp("off", token[1]) != 0;
-    this->m_mapObjectLights.push_back(MapObjectLightEntry{token[0], enabled});
+    this->m_mapObjectLights.push_back({token[0], enabled});
   }
   std::sort(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), MapObjectLightLess());
   return result;

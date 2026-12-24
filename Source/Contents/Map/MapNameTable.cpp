@@ -50,7 +50,7 @@ BOOL CSession::LoadMapPosTable() {
   std::string name;
   std::vector<std::string> fields;
   std::string token;
-  MapPosEntry bounds = {};
+  MapPosEntry bounds;
   for (; cursor < end; ++cursor) {
     switch (*cursor) {
     case '@':
@@ -78,7 +78,9 @@ BOOL CSession::LoadMapPosTable() {
         const int bottom = std::atoi(fields[3].c_str());
         const int right = std::atoi(fields[2].c_str());
         const int top = std::atoi(fields[1].c_str());
-        const MapPosEntry position = {{std::atoi(fields[0].c_str()), top, right, bottom}, 1};
+        MapPosEntry position;
+        position.rect = {std::atoi(fields[0].c_str()), top, right, bottom};
+        position.valid = 1;
         this->m_mapPosLists[currentId][name] = position;
         this->m_mapPositions[name] = position;
 
