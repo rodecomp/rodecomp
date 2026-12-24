@@ -1780,9 +1780,9 @@ void UIReplayButton::OnLBtnUp(int x, int y) {
   }
 
   if (x < 0 || x >= this->geometry.width || y < 0 || y >= this->geometry.height) {
-    this->geometry.state = 0;
+    this->geometry.state = BUTTON_STATE_NORMAL;
   } else {
-    this->geometry.state = 1;
+    this->geometry.state = BUTTON_STATE_HOVER;
     if (this->parent) {
       this->parent->SendMsg(this, UM_COMMAND, this->geometry.id, this->m_argument, 0, 0);
       this->parent->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
