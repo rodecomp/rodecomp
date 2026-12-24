@@ -121,14 +121,14 @@ void LegacyRotationTrack::Add(int frame, float x, float y, float z, float angle)
 // OFFSET: 0x00540080
 // FUNCTION: fn_48679
 void ModelQuaternionKeys::Add(int frame, float x, float y, float z, float angle) {
-  angle *= 0.5f;
-  const float sine = ClientSin(angle);
+  const float halfAngle = angle * 0.5f;
+  const float sine = ClientSin(halfAngle);
   ModelQuaternionKey key;
   key.frame = frame;
   key.x = sine * x;
   key.y = sine * y;
   key.z = sine * z;
-  key.w = ClientCos(angle);
+  key.w = ClientCos(halfAngle);
   this->push_back(std::move(key));
 }
 
