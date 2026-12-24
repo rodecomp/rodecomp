@@ -23,6 +23,7 @@ struct FontEntry {
   void CreateSystemFont();
   const char* FindSystemFace() const;
   void LoadEmbeddedFont(std::int16_t familyIndex);
+  HFONT CreateEmbeddedFont(int height, std::int16_t family);
   bool CreatePrivateFont();
   void RemovePrivateFont() const;
   std::string PrivateFontFamilyName(const std::string& path) const;
@@ -52,7 +53,6 @@ private:
   friend struct FontCacheLayout;
 };
 
-HFONT __stdcall CreateEmbeddedFont(int height, std::int16_t family);
 int FallbackFontIndex(const std::string& name);
 
 struct FontCacheLayout {

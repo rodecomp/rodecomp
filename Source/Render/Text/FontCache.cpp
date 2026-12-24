@@ -120,7 +120,7 @@ __declspec(noinline) void FontEntry::CreateSystemFont() {
 
 // OFFSET: 0x0054DD70
 // FUNCTION: fn_01948
-HFONT __stdcall CreateEmbeddedFont(int height, std::int16_t family) {
+HFONT FontEntry::CreateEmbeddedFont(int height, std::int16_t family) {
   constexpr int embeddedPointSize = 13;
   constexpr int embeddedLogicalDpi = 72;
   constexpr int pointsPerInch = 72;
@@ -204,7 +204,7 @@ __declspec(noinline) bool FontEntry::CreatePrivateFont() {
 // FUNCTION: fn_45912
 void FontEntry::LoadEmbeddedFont(std::int16_t familyIndex) {
   constexpr int legacyHeightArgument = 12;
-  this->font = CreateEmbeddedFont(legacyHeightArgument, familyIndex);
+  this->font = this->CreateEmbeddedFont(legacyHeightArgument, familyIndex);
 }
 
 // OFFSET: 0x0054E140
