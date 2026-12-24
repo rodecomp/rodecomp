@@ -450,7 +450,7 @@ std::string Truncate(std::string text, std::size_t length, std::string_view suff
     }
 
     text.resize(length - suffix.length());
-    return text + std::string(suffix);
+    return std::move(text) + std::string(suffix);
   }
 
   return text;
