@@ -351,7 +351,7 @@ int MerchantShopMakeWndInfo::IsValid() const {
 // OFFSET: 0x009A5BF0
 // FUNCTION: fn_13654
 int MessengerGroupWndInfo::IsValid() const {
-  return this->iconIndex <= 2 && this->width >= 243 && this->height >= 166 && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width &&
+  return this->sizeMode <= 2 && this->width >= 243 && this->height >= 166 && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width &&
          this->y >= 0 && this->y <= g_renderer->viewport.height - this->height && (this->mode == 0 || this->mode == 1);
 }
 
@@ -876,7 +876,7 @@ void MerchantShopMakeWndInfo::Reset() {
 void MessengerGroupWndInfo::Reset() {
   this->width = 273;
   this->height = 326;
-  this->iconIndex = 0;
+  this->sizeMode = 0;
   this->x = 300;
   this->y = 200;
   this->visible = 0;

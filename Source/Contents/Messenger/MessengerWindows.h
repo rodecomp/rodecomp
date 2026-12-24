@@ -43,7 +43,7 @@ public:
   /* 0108 */ int memberIndex;
   /* 010C */ int dragStartX;
   /* 0110 */ int dragStartY;
-  /* 0114 */ int iconIndex;
+  /* 0114 */ int sizeMode;
   /* 0118 */ std::vector<MiniPartyIconPosition> iconPositions;
 };
 
@@ -103,7 +103,7 @@ public:
   /* 0124 */ int rowHeight;
   /* 0128 */ UIPcGage* gauges[40];
   /* 01C8 */ UIJobIconButton* jobIcons[40];
-  /* 0268 */ int iconIndex;
+  /* 0268 */ int sizeMode;
   /* 026C */ std::vector<MiniPartyIconPosition> iconPositions;
   /* 0278 */ UIBitmapButton* iconModeButtons[2];
   /* 0280 */ unsigned char hiddenButtons[11];

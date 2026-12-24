@@ -485,8 +485,8 @@ void UIWindowMgr::LoadUIRectInfo() {
       if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.RADIO", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.mode), &size) != ERROR_SUCCESS) {
         this->messengerGroupWndInfo.mode = 1;
       }
-      if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.iconIndex), &size) != ERROR_SUCCESS) {
-        this->messengerGroupWndInfo.iconIndex = 0;
+      if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.sizeMode), &size) != ERROR_SUCCESS) {
+        this->messengerGroupWndInfo.sizeMode = 0;
       }
       RegQueryValueExA(key, "EXCHANGEACCEPTWNDINFO.X", nullptr, &type, reinterpret_cast<BYTE*>(&this->exchangeAcceptWndInfo.x), &size);
       RegQueryValueExA(key, "EXCHANGEACCEPTWNDINFO.Y", nullptr, &type, reinterpret_cast<BYTE*>(&this->exchangeAcceptWndInfo.y), &size);
@@ -923,7 +923,7 @@ void UIWindowMgr::SaveUIRectInfo() {
     RegSetValueExA(key, "MESSENGERGROUPWNDINFO.H", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->messengerGroupWndInfo.height), 4);
     RegSetValueExA(key, "MESSENGERGROUPWNDINFO.SHOW", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->messengerGroupWndInfo.visible), 4);
     RegSetValueExA(key, "MESSENGERGROUPWNDINFO.RADIO", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->messengerGroupWndInfo.mode), 4);
-    RegSetValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->messengerGroupWndInfo.iconIndex), 4);
+    RegSetValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->messengerGroupWndInfo.sizeMode), 4);
     RegSetValueExA(key, "EXCHANGEACCEPTWNDINFO.X", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->exchangeAcceptWndInfo.x), 4);
     RegSetValueExA(key, "EXCHANGEACCEPTWNDINFO.Y", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->exchangeAcceptWndInfo.y), 4);
     RegSetValueExA(key, "EXCHANGEACCEPTWNDINFO.W", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->exchangeAcceptWndInfo.width), 4);

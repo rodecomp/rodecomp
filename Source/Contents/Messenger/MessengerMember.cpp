@@ -111,7 +111,7 @@ public:
   /* 0108 */ int memberIndex;
   /* 010C */ int dragStartX;
   /* 0110 */ int dragStartY;
-  /* 0114 */ int iconIndex;
+  /* 0114 */ int sizeMode;
   /* 0118 */ std::vector<MiniPartyIconPosition> iconPositions;
 };
 
@@ -234,7 +234,7 @@ public:
   /* 0124 */ int rowHeight;
   /* 0128 */ UIPcGage* gauges[40];
   /* 01C8 */ UIJobIconButton* jobIcons[40];
-  /* 0268 */ int iconIndex;
+  /* 0268 */ int sizeMode;
   /* 026C */ std::vector<MessengerGroupIconPosition> iconPositions;
   /* 0278 */ UIBitmapButton* iconModeButtons[2];
   /* 0280 */ unsigned char hiddenButtons[11];
@@ -256,7 +256,7 @@ static_assert(sizeof(MiniPartyIconPosition) == 12);
 // OFFSET: 0x007382E0
 // FUNCTION: fn_07664
 UIDragMiniPartyWnd::UIDragMiniPartyWnd(MessengerMember member)
-    : UIFrameWnd(0), member(member), gauge(nullptr), iconIndex(0) {
+    : UIFrameWnd(0), member(member), gauge(nullptr), sizeMode(0) {
   this->geometry.state = 0;
 }
 
@@ -410,8 +410,8 @@ void UIDragMiniPartyWnd::Paint() {
     sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), job);
   }
   this->DrawBitmap(
-    this->iconPositions[this->iconIndex].x,
-    this->iconPositions[this->iconIndex].y + yOffset,
+    this->iconPositions[this->sizeMode].x,
+    this->iconPositions[this->sizeMode].y + yOffset,
     static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
     true
   );
@@ -419,7 +419,7 @@ void UIDragMiniPartyWnd::Paint() {
   if (this->member.leader == 0) {
     sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
     CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-    this->DrawBitmap(this->iconPositions[this->iconIndex].x + 2, 0, crownBmp, true);
+    this->DrawBitmap(this->iconPositions[this->sizeMode].x + 2, 0, crownBmp, true);
   }
 
   const std::string mapName = g_session.GetMapDisplayName(this->member.map.c_str());
@@ -427,8 +427,8 @@ void UIDragMiniPartyWnd::Paint() {
   sprintf(text, "%d %s(%s)", this->member.level, this->member.name.c_str(), mapName.c_str());
   std::string clipped = this->FitDisplayText(this->geometry.width - 67, text, 0, 12, 1);
   this->DrawTextAt(
-    this->iconPositions[this->iconIndex].x + 28,
-    this->iconPositions[this->iconIndex].y + 3,
+    this->iconPositions[this->sizeMode].x + 28,
+    this->iconPositions[this->sizeMode].y + 3,
     clipped.c_str(),
     0,
     0,
@@ -700,7 +700,7 @@ UIMessengerGroupWnd::UIMessengerGroupWnd() : UIFrameWnd(0) {
   this->rowHeight = 23;
   this->iconModeButtons[1] = nullptr;
   this->iconModeButtons[0] = nullptr;
-  this->iconIndex = 0;
+  this->sizeMode = 0;
   SecureZeroMemory(this->hiddenButtons, sizeof(this->hiddenButtons));
 }
 
@@ -974,12 +974,12 @@ void UIMessengerGroupWnd::Paint() {
     memset(path, 0, sizeof(path));
     StringFormat(path, sizeof(path), static_cast<std::size_t>(-1), "%simg_friend1.bmp", prefix.c_str());
     auto* friend1 = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-    if (this->iconIndex == 0) {
+    if (this->sizeMode == 0) {
       this->DrawBitmap(147, 36, friend1, true);
     }
     StringFormat(path, sizeof(path), static_cast<std::size_t>(-1), "%simg_friend2.bmp", prefix.c_str());
     auto* friend2 = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-    if (this->iconIndex == 0) {
+    if (this->sizeMode == 0) {
       this->DrawBitmap(99, 193, friend2, true);
     }
   }
@@ -998,7 +998,7 @@ void UIMessengerGroupWnd::Paint() {
       continue;
     }
 
-    const int x = shown % this->columns * 32 + this->iconPositions[this->iconIndex].x;
+    const int x = shown % this->columns * 32 + this->iconPositions[this->sizeMode].x;
     const int top = this->rowHeight * (shown / this->columns) + 17;
     const std::uint32_t source = it->color;
     std::uint32_t color = ((source >> 16) & 0xFF) | ((source & 0xFF) << 16) | (source & 0xFF00);
@@ -1018,12 +1018,12 @@ void UIMessengerGroupWnd::Paint() {
 
       std::string jobName = g_session.GetJobName(it->job, 99);
       this->jobIcons[index]->SetTooltip(jobName.c_str());
-      this->jobIcons[index]->Move(x, this->iconPositions[this->iconIndex].y + top);
+      this->jobIcons[index]->Move(x, this->iconPositions[this->sizeMode].y + top);
 
       if (it->leader == 0) {
         sprintf(crownPath, "%sico_partyCrown.bmp", prefix.c_str());
         auto* crown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(crownPath)));
-        this->DrawBitmap(x + 2, this->iconPositions[this->iconIndex].y + top - 8, crown, true);
+        this->DrawBitmap(x + 2, this->iconPositions[this->sizeMode].y + top - 8, crown, true);
       }
 
       char level[64];
@@ -1043,11 +1043,11 @@ void UIMessengerGroupWnd::Paint() {
       } else {
         levelColor = 0x493A37;
       }
-      this->DrawTextAt(x + 28, this->iconPositions[this->iconIndex].y + top + 3, level,
+      this->DrawTextAt(x + 28, this->iconPositions[this->sizeMode].y + top + 3, level,
         static_cast<int>(strlen(level)), 0, 12, levelColor, 1, 0
       );
       this->DrawTextAt(this->TextWidth(level, static_cast<unsigned>(strlen(level)), 0, 12, 1, 0) + x + 33,
-        this->iconPositions[this->iconIndex].y + top + 3, clipped.c_str(), static_cast<int>(clipped.size()), 0, 12, color,
+        this->iconPositions[this->sizeMode].y + top + 3, clipped.c_str(), static_cast<int>(clipped.size()), 0, 12, color,
         1, 0
       );
 
@@ -1206,7 +1206,7 @@ void UIMessengerGroupWnd::OnLBtnDown(int x, int y) {
         window->Move(-1000, -1000);
         g_windowMgr.ShowTransient(window);
         window->memberIndex = this->selected;
-        window->iconIndex = this->iconIndex;
+        window->sizeMode = this->sizeMode;
         window->MoveGauge(47, static_cast<int>(this->rowHeight * 0.76f));
         const int itemY = ((this->selected - this->scrollTop * this->columns) / this->columns) * this->rowHeight + 17;
         window->SetDragStartPosition(x, y - itemY);
@@ -1285,7 +1285,7 @@ void UIMessengerGroupWnd::OnMouseHover(int x, int y) {
   char level[64];
   std::sprintf(level, "Lv.%d", member.level);
   int tipX = this->TextWidth(level, std::strlen(level), 0, 12, 1, 0) +
-             this->iconPositions[this->iconIndex].x + 33;
+             this->iconPositions[this->sizeMode].x + 33;
   int tipY = this->selected / this->columns * this->rowHeight + 22;
   this->ToScreen(tipX, tipY);
   mode->ShowTooltip(text, tipX, tipY, 0xFFFFFFFFu, 0, 1);
@@ -1460,7 +1460,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     if (!this->saved->IsValid()) {
       this->saved->Reset();
     }
-    this->iconIndex = this->saved->iconIndex;
+    this->sizeMode = this->saved->sizeMode;
     this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM_RIGHT, this->saved->width, this->saved->height, 0);
     this->Move(this->saved->x, this->saved->y);
     break;
@@ -1488,7 +1488,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         if (member.valid) {
           this->members.push_back(member);
         }
-        this->rowHeight = this->iconPositions[this->iconIndex].size;
+        this->rowHeight = this->iconPositions[this->sizeMode].size;
       }
       break;
     }
@@ -1899,7 +1899,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     }
     case ID_MINI: {
       UIBitmapButton* miniButton = this->iconModeButtons[1];
-      this->iconIndex = 1;
+      this->sizeMode = 1;
       miniButton->Enable(1);
       this->iconModeButtons[0]->Enable(0);
       this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0xF3, 0xB3, 0);
@@ -1984,7 +1984,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       break;
     case ID_RESTORE_PARTY_LIST: {
       UIBitmapButton* restoreButton = this->iconModeButtons[1];
-      this->iconIndex = 0;
+      this->sizeMode = 0;
       restoreButton->Enable(0);
       this->iconModeButtons[0]->Enable(1);
       this->SendMsg(sender, UM_RESIZE, RESIZE_BOTTOM_RIGHT, 0x111, 0x146, 0);
@@ -2013,19 +2013,19 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     if (a == 7) {
       int width = static_cast<int>(b);
       int height = static_cast<int>(c);
-      if (this->iconIndex == 0) {
+      if (this->sizeMode == 0) {
         width = 273;
         if (height < 326) {
           height = 326;
         }
-      } else if (this->iconIndex == 1) {
+      } else if (this->sizeMode == 1) {
         width = 243;
         if (height < 179) {
           height = 179;
         }
       }
       if (this->mode) {
-        this->rowHeight = this->iconPositions[this->iconIndex].size;
+        this->rowHeight = this->iconPositions[this->sizeMode].size;
       } else {
         this->rowHeight = 23;
       }
@@ -2050,7 +2050,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       this->resizeButton->Move(this->geometry.width - 15, this->geometry.height - 15);
       this->iconModeButtons[0]->Move(this->geometry.width - 28, 3);
       this->iconModeButtons[1]->Move(this->geometry.width - 28, 3);
-      if (this->iconIndex == 0) {
+      if (this->sizeMode == 0) {
         this->iconModeButtons[0]->Enable(1);
         this->iconModeButtons[1]->Enable(0);
       } else {
@@ -2116,7 +2116,7 @@ void UIMessengerGroupWnd::StoreInfo() {
     this->saved->x = this->geometry.x;
     this->saved->y = this->geometry.y;
     this->saved->mode = this->mode;
-    this->saved->iconIndex = this->iconIndex;
+    this->saved->sizeMode = this->sizeMode;
   }
 }
 

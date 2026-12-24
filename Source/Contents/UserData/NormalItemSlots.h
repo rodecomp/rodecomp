@@ -345,7 +345,7 @@ struct MerchantShopMakeWndInfo : WindowPlacement {
 struct MessengerGroupWndInfo : WindowPlacement {
   /* 0010 */ int visible;
   /* 0014 */ int mode;
-  /* 0018 */ int iconIndex;
+  /* 0018 */ int sizeMode;
 
   void Reset();
   int IsValid() const;
