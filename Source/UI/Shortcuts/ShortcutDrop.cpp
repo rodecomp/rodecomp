@@ -64,7 +64,6 @@ int UIQuickSlotWnd::SlotX(int slot) {
 // FUNCTION: fn_12589
 void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
   UIWindow& window = *this;
-  ShortcutGrid& grid = this->m_grid;
   const ModeDragState& value = *reinterpret_cast<const ModeDragState*>(argument);
   const std::int64_t bank = g_session.m_options.Get(SESSION_OPTION_SHORTCUT_BANK);
 
@@ -83,7 +82,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
           return;
         }
 
-        if (grid.rows <= g_session.m_hotkeyPage) {
+        if (this->m_grid.rows <= g_session.m_hotkeyPage) {
           if (g_modeMgr.currentMode) {
             g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
           }
@@ -170,7 +169,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       const int column = this->HitTestSlot(x, y);
       if (column != -1) {
         const int index = 9 * g_session.m_hotkeyPage + column;
-        if (9 * grid.rows <= index) {
+        if (9 * this->m_grid.rows <= index) {
           if (g_session.ItemSlotActive()) {
             g_session.AssignItemShortcut(static_cast<std::uint32_t>(item.GetItemId()), column);
             Refresh(window);
@@ -209,7 +208,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       const int column = this->HitTestSlot(x, y);
       if (column != -1) {
         const int index = 9 * g_session.m_hotkeyPage + column;
-        if (grid.rows <= g_session.m_hotkeyPage) {
+        if (this->m_grid.rows <= g_session.m_hotkeyPage) {
           if (g_modeMgr.currentMode) {
             g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
           }
