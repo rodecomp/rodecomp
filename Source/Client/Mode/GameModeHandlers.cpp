@@ -93,6 +93,7 @@
 #include "UI/Rodex/UIRodexContentsWnd.h"
 #include "UI/Skill/UISkillListWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
+#include "UI/Dialogs/MessageBoxType.h"
 
 namespace {
   enum PetActKind : int {
@@ -758,10 +759,10 @@ void CGameMode::ReceivePartyBookingRegisterResult(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PARTY_BOOKING_ACK_DELETE*>(packet);
   switch (value->result) {
   case PARTY_BOOKING_DELETE_FAILED:
-    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_AD_DELETE_FAILED), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_AD_DELETE_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case PARTY_BOOKING_DELETE_NOT_EXIST:
-    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_NOT_EXIST_AD), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_NOT_EXIST_AD), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     [[fallthrough]];
   case PARTY_BOOKING_DELETE_SUCCESS:
   case PARTY_BOOKING_DELETE_EXPIRED:
@@ -787,9 +788,9 @@ void CGameMode::ReceivePartyBookingUpdateResult(const unsigned char* packet) {
       }
     }
   } else if (result == PARTY_BOOKING_REGISTER_TIMEOUT) {
-    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_FAILED_TIMEOUT), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_FAILED_TIMEOUT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   } else {
-    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_REGISTRATION_FAILED), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_REGISTRATION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
   }
 }
 
@@ -808,7 +809,7 @@ void CGameMode::ReceivePartyBookingSearchResult(const unsigned char* packet) {
   }
 
   if (size == 0) {
-    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_SEARCH_FAILED), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_PARTY_SEARCH_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     g_session.m_partyBooking.m_lastPage = false;
     window->Invalidate();
     return;
@@ -1798,11 +1799,11 @@ void CGameMode::ReceiveRequestResult(const unsigned char* packet) {
     break;
   case CASH_BUY_VTC_ERROR_303:
     text = "- " + IntToString(303, 0) + " : " + LookupMessage(MSI_RESULT_ERROR_VTC_303);
-    g_windowMgr.Confirm(text.c_str(), 0, false, false, 0, "Error", 280, 120, 0);
+    g_windowMgr.Confirm(text.c_str(), MESSAGE_BOX_OK, false, false, 0, "Error", 280, 120, 0);
     break;
   case CASH_BUY_VTC_ERROR_304:
     text = "- " + IntToString(304, 0) + " : " + LookupMessage(MSI_RESULT_ERROR_VTC_304);
-    g_windowMgr.Confirm(text.c_str(), 0, false, false, 0, "Error", 280, 120, 0);
+    g_windowMgr.Confirm(text.c_str(), MESSAGE_BOX_OK, false, false, 0, "Error", 280, 120, 0);
     break;
   default:
     text = LookupMessage(MSI_DEAL_FAIL);
@@ -2259,31 +2260,31 @@ void CGameMode::ReceiveRuneRewardPacket(const unsigned char* data) {
     break;
   case RUNE_DECOMPOSE_ITEM_NOT_FOUND:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_CANNOT_FIND_ITEM)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_CANNOT_FIND_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_CANNOT_FIND_ITEM), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_DECOMPOSE_INVENTORY_FULL:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_NOT_ENOUGH_INVENTORY)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_NOT_ENOUGH_INVENTORY), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_NOT_ENOUGH_INVENTORY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_DECOMPOSE_OVERWEIGHT:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_HEAVY_INVENTORY)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_HEAVY_INVENTORY), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_HEAVY_INVENTORY), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_DECOMPOSE_ITEM_COUNT_EXCEEDED:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_OVER_ITEM_COUNT)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_OVER_ITEM_COUNT), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_OVER_ITEM_COUNT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_DECOMPOSE_WINDOW_NOT_OPEN:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_RUNE_UI_NOT_OPENED)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_RUNE_UI_NOT_OPENED), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_RUNE_UI_NOT_OPENED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_DECOMPOSE_TABLE_NOT_FOUND:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_TABLE_NOT_EXIT)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_TABLE_NOT_EXIT), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_TABLE_NOT_EXIT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_DECOMPOSE_INSUFFICIENT_ITEMS:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DECOM_NOT_ENOUGH_ITEM_COUNT)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_NOT_ENOUGH_ITEM_COUNT), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_DECOM_NOT_ENOUGH_ITEM_COUNT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   }
 
@@ -2457,10 +2458,10 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
         g_windowMgr.rodexInboxWnd->RemoveInboxMail(mailId);
       }
     }
-    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS), 0, true, false, 0, "메시지", 280, 120, false);
+    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, false);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS)), 0x64FFFF, 0, 0, 0);
   } else {
-    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL), 0, true, false, 0, "메시지", 280, 120, false);
+    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, false);
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL)), 0x64FFFF, 0, 0, 0);
   }
 }
@@ -2506,48 +2507,48 @@ int CGameMode::HandleRuneResult(int result) {
     return RUNE_SYSTEM_SUCCESS;
   case RUNE_SYSTEM_ALREADY_EXIST:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_ALREADY_EXIST)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_ALREADY_EXIST), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_ALREADY_EXIST), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_NOT_EXIST:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_NOT_EXIST)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_NOT_EXIST), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_NOT_EXIST), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_LACK_OF_ITEM:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_LACK_OF_ITEM)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_LACK_OF_ITEM), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_LACK_OF_ITEM), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_ALREADY_EQUIPPED:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_ALREADY_EQUIPED)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_ALREADY_EQUIPED), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_ALREADY_EQUIPED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_NOTHING_EQUIPPED:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_NOTHING_EQUIPED)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_NOTHING_EQUIPED), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_NOTHING_EQUIPED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_INVALID_ID:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_INVALID_ID)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_INVALID_ID), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_INVALID_ID), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_MAX_LEVEL:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_MAX_LEVEL)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_MAX_LEVEL), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_MAX_LEVEL), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_INVALID_OWNER:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_INVALID_OWNER)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_INVALID_OWNER), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_INVALID_OWNER), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_TABLE_NOT_EXIST:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_DB_LOAD_NOT_YET)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_TABLE_NOT_EXIT), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_TABLE_NOT_EXIT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_DB_LOAD_NOT_YET:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_DB_LOAD_NOT_YET)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_DB_LOAD_NOT_YET), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_DB_LOAD_NOT_YET), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   case RUNE_SYSTEM_INVALID_TABLE_DATA:
   case RUNE_SYSTEM_UNKNOWN_13:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RUNESYSTEM_INVALID_TABLE_DATA)), 0xFF, 0, 0, 0);
-    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_INVALID_TABLE_DATA), 0, true, false, 0, "메시지", 280, 120, 0);
+    g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_INVALID_TABLE_DATA), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     break;
   }
 
