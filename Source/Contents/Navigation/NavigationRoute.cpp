@@ -36,6 +36,7 @@
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Contents/Ground/GroundGeometry.h"
 #include "Contents/World/World.h"
 #include "Render/Primitives/RenderQueues.h"
@@ -720,7 +721,7 @@ int CNavigationManager::RecordRoute(std::string name, int type, unsigned char mo
     record.id = id;
     std::memcpy(packet, &record, sizeof(record));
 
-    Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, 0x29, 0);
+    Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, REPLAY_PACKET_TIME_ZERO, 0);
     return sizeof(record);
   }
 }
@@ -829,7 +830,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
       record.id = id;
       std::memcpy(packet, &record, sizeof(record));
 
-      Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, 0x29, 0);
+      Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, REPLAY_PACKET_TIME_ZERO, 0);
     }
   }
   return true;
@@ -1465,7 +1466,7 @@ int CNavigationManager::RecordDestination(std::string name, int x, int y) {
     record.y = y;
     std::memcpy(packet, &record, sizeof(record));
 
-    Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, 0x29, 0);
+    Replay::Instance().Record(static_cast<std::uint16_t>(record.length), packet, REPLAY_PACKET_TIME_ZERO, 0);
     return sizeof(record);
   }
 }
