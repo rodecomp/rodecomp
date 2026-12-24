@@ -24,6 +24,7 @@ static __forceinline void LimitAlpha(CEffectPrim& primitive) {
 // OFFSET: 0x00BC5E00
 // FUNCTION: fn_19849
 void CEffectPrim::ProcessAlpha() {
+  constexpr std::uint32_t colorChannelRadix = 256u;
   std::uint32_t pattern;
   const float& speedRef = this->state.alphaSpeed;
 
@@ -74,7 +75,7 @@ void CEffectPrim::ProcessAlpha() {
   this->state.alpha = bounded;
   const int alpha = static_cast<int>(bounded);
   const auto color =
-    ((alpha * 256u + static_cast<unsigned char>(this->state.red)) * 256u + static_cast<unsigned char>(this->state.green)) * 256u +
+    ((alpha * colorChannelRadix + static_cast<unsigned char>(this->state.red)) * colorChannelRadix + static_cast<unsigned char>(this->state.green)) * colorChannelRadix +
     static_cast<unsigned char>(this->state.blue);
   this->state.argb = color;
 }
