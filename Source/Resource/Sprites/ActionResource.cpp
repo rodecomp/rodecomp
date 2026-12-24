@@ -98,8 +98,8 @@ bool CActRes::Load(const char* name) {
       file.Read(&cellCount, sizeof(cellCount));
       ActionFrame& frame = animation[frameIndex];
       frame.InitializeCells(cellCount);
-      std::memcpy(frame.rangeBounds, &range1, sizeof(range1));
-      std::memcpy(frame.rangeBounds + 4, &range2, sizeof(range2));
+      frame.range1 = range1;
+      frame.range2 = range2;
       if (this->maximumCells < cellCount) {
         this->maximumCells = cellCount;
       }

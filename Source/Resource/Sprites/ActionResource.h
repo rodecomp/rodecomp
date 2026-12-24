@@ -7,6 +7,7 @@
 #include <cstddef>
 #include <string>
 #include <vector>
+#include <windows.h>
 
 class ResourceBytes;
 class ResourceMgr;
@@ -18,7 +19,8 @@ struct ActionAnchor {
 };
 
 struct ActionFrame {
-  /* 0000 */ std::int32_t rangeBounds[8];
+  /* 0000 */ RECT range1;
+  /* 0010 */ RECT range2;
   /* 0020 */ std::vector<SpriteFrameCell> cells;
   /* 002C */ int cellCount;
   /* 0030 */ int sound;
