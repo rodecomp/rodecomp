@@ -417,7 +417,7 @@ struct EffectPrimitiveState {
   /* 01C0 */ std::uint32_t argb;
   /* 01C4 */ std::uint32_t renderFlag;
   /* 01C8 */ unsigned char useRenderFlag[4];
-  /* 01CC */ std::uint32_t type;
+  /* 01CC */ int type;
   /* 01D0 */ int count;
   /* 01D4 */ int chCnt;
   /* 01D8 */ int colorCycleIndex;

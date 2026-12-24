@@ -2696,7 +2696,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
     this->state.master->flag = 1;
   }
 
-  if ((this->state.pattern & 0x20u) != 0 && this->state.stateCnt % static_cast<int>(this->state.type) == 0) {
+  if ((this->state.pattern & 0x20u) != 0 && this->state.stateCnt % this->state.type == 0) {
     this->state.heightSpeed *= -1.0f;
   }
 
