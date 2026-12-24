@@ -3111,8 +3111,8 @@ void UIPetInfoWnd::Paint() {
 // FUNCTION: fn_11821
 void UIPetInfoWnd::UpdateFriendlyGauge() {
   const std::string previous = this->friendlyText;
-  int low;
-  int high;
+  unsigned low;
+  unsigned high;
   if (g_session.m_petFriendly >= 0 && g_session.m_petFriendly <= 100) {
     if (g_session.GetDisplayJob() >= JT_GANGSI && g_session.GetDisplayJob() <= JT_COLLECTOR) {
       if (g_session.m_petFriendly <= 20) {
@@ -3154,7 +3154,7 @@ void UIPetInfoWnd::UpdateFriendlyGauge() {
     low = 0;
     high = 0;
   }
-  const float ratio = static_cast<float>(static_cast<unsigned>(g_session.m_petFriendly - low)) / static_cast<float>(static_cast<unsigned>(high - low));
+  const float ratio = static_cast<float>(g_session.m_petFriendly - low) / static_cast<float>(high - low);
   this->friendlyGauge->SetValue(static_cast<unsigned>(ratio * 100.0f));
   if (!(previous == this->friendlyText)) {
     this->Invalidate();
