@@ -1,10 +1,11 @@
 #include "UI/Buttons/UIBmpRadioBtn.h"
+#include "UI/Window/UIEnums.h"
 
 // OFFSET: 0x0086C590
 // FUNCTION: fn_11028
 UIBmpRadioBtn::UIBmpRadioBtn() : UIWindow(0) {
   this->geometry.state = 0;
-  this->geometry.id = 215;
+  this->geometry.id = ID_RADIOBTN;
   this->m_hovered = false;
   this->m_disabled = false;
 }
