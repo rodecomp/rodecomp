@@ -17,7 +17,7 @@ namespace {
 // OFFSET: 0x00A7BD60
 // FUNCTION: fn_16938
 void UIWindow::FillRegion(int x, int y, int width, int height, std::uint32_t color) {
-  RECT rectangle = {std::max(x, 0), std::max(y, 0), std::min((x + width), this->geometry.width), std::min((y + height), this->geometry.height)};
+  const RECT rectangle = {std::max(x, 0), std::max(y, 0), std::min((x + width), this->geometry.width), std::min((y + height), this->geometry.height)};
   this->geometry.surface->Fill(&rectangle, color);
 }
 
