@@ -185,23 +185,23 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
   const unsigned count = keys.size();
 
   if (count == 0) {
-    output.values[9] = base.values[9];
-    output.values[10] = base.values[10];
-    output.values[11] = base.values[11];
+    output.v41 = base.v41;
+    output.v42 = base.v42;
+    output.v43 = base.v43;
     return;
   }
 
   if (count == 1) {
-    output.values[9] = keys[0].x;
-    output.values[10] = keys[0].y;
-    output.values[11] = keys[0].z;
+    output.v41 = keys[0].x;
+    output.v42 = keys[0].y;
+    output.v43 = keys[0].z;
     return;
   }
 
   if (frame >= static_cast<float>(keys[count - 1].frame)) {
-    output.values[9] = keys[count - 1].x;
-    output.values[10] = keys[keys.size() - 1].y;
-    output.values[11] = keys[keys.size() - 1].z;
+    output.v41 = keys[count - 1].x;
+    output.v42 = keys[keys.size() - 1].y;
+    output.v43 = keys[keys.size() - 1].z;
     return;
   }
 
@@ -213,9 +213,9 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
       if (next == 0) {
         ModelRotationKey start;
         start.frame = 0;
-        start.x = base.values[9];
-        start.y = base.values[10];
-        start.z = base.values[11];
+        start.x = base.v41;
+        start.y = base.v42;
+        start.z = base.v43;
         first = start;
         second = keys[0];
       } else {
@@ -235,9 +235,9 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
     second.z * amount + first.z * previous
   };
 
-  output.values[9] = position.x;
-  output.values[10] = position.y;
-  output.values[11] = position.z;
+  output.v41 = position.x;
+  output.v42 = position.y;
+  output.v43 = position.z;
 }
 
 // OFFSET: 0x00541870
