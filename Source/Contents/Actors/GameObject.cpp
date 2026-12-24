@@ -2166,7 +2166,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
   case AM_ATTR_STATE_CHANGE: {
     const int* states = reinterpret_cast<const int*>(b);
     this->SetStatusStates(states[0], states[1], states[2], true);
-    this->pkMode = states[3];
+    this->pkModeOrPetPerformance = states[3];
     break;
   }
   case AM_STANDENTRY: {
@@ -2240,7 +2240,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     } else {
       this->SetState(ST_STAND, 1);
     }
-    this->pkMode = entry->pkMode;
+    this->pkModeOrPetPerformance = entry->pkMode;
     if (entry->job == JT_GUILD_FLAG || entry->job == JT_EMPELIUM) {
       this->SetGuildInfo(entry->guildId, entry->guildVersion);
     }
@@ -2269,7 +2269,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->headType = entry->head;
     this->SetSprAct(entry->job, entry->sex, 0);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->pkMode = entry->pkMode;
+    this->pkModeOrPetPerformance = entry->pkMode;
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     this->moveSpeed = entry->speed;
@@ -2308,7 +2308,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->headType = entry->head;
     this->SetSprAct(entry->job, entry->sex, 1);
     this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
-    this->pkMode = entry->pkMode;
+    this->pkModeOrPetPerformance = entry->pkMode;
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
     if (this->FindRoute(entry->startX, entry->startY, entry->startSubX, entry->startSubY, entry->destX, entry->destY, entry->speed)) {

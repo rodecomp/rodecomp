@@ -446,7 +446,7 @@ void CGrannyPc::SetState(int state, bool resetPosition) {
   case ST_STAND:
     CGameActor::SetState(ST_STAND, resetPosition);
     this->render.curMotion = this->headDir;
-    if (current == ST_DAMAGE || current == ST_ATTACK || this->pkMode != 0 || current == ST_BEGIN_SKILL) {
+    if (current == ST_DAMAGE || current == ST_ATTACK || this->pkModeOrPetPerformance != 0 || current == ST_BEGIN_SKILL) {
       this->SetAction(SPRITE_ACTION_ATTACKWAIT, 4, MT_LOOP);
     }
     g_modeMgr.GetGameMode()->waitingUseItemAck = 0;
@@ -5187,7 +5187,7 @@ void CPc::SetState(int state, bool resetPosition) {
       this->SetAction(action, 4, MT_LOOP);
       break;
     default:
-      if (this->pkMode != 0) {
+      if (this->pkModeOrPetPerformance != 0) {
         this->SetAction(action, 4, MT_LOOP);
       }
       break;
