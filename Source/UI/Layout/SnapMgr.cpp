@@ -169,7 +169,7 @@ bool SnapObject::ContainsAbove(SnapObject* target) {
     return false;
   }
 
-  for (auto next = this->edges[1].begin(); next != this->edges[1].end(); ++next) {
+  for (auto next = this->edges[snapTop].begin(); next != this->edges[snapTop].end(); ++next) {
     if ((*next)->ContainsUpward(target)) {
       return true;
     }

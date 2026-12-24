@@ -267,6 +267,11 @@ void CTextureDX7::Upload(int x, int y, int width, int height, const std::uint32_
     return;
   }
 
+  constexpr std::uint32_t opaqueMagenta1555 = 0xFC1Fu;
+  constexpr std::uint32_t rgbMask1555 = 0x7FFFu;
+  constexpr std::uint32_t magentaRgb4444 = 0x0F0Fu;
+  constexpr std::uint32_t rgbMask4444 = 0x0FFFu;
+  constexpr std::uint32_t magenta565 = 0xF81Fu;
   std::uint32_t color;
   std::uint16_t* surface;
   std::uint32_t* surface32;
@@ -279,9 +284,9 @@ void CTextureDX7::Upload(int x, int y, int width, int height, const std::uint32_
     for (row = 0; row < height; ++row) {
       for (column = 0, source = 0; column < width; ++column, source += stepX) {
         color = ((pixels[source] >> 9) & 0x7C00) + ((pixels[source] >> 6) & 0x03E0) + ((pixels[source] >> 3) & 0x001F) + ((pixels[source] >> 16) & 0x8000);
-        if (color == 0xFC1F) {
+        if (color == opaqueMagenta1555) {
           surface[column] = 0;
-        } else if (this->transparent && (color & 0x7FFF) == 0) {
+        } else if (this->transparent && (color & rgbMask1555) == 0) {
           surface[column] = 0;
         } else {
           surface[column] = static_cast<std::uint16_t>(color);
@@ -297,9 +302,9 @@ void CTextureDX7::Upload(int x, int y, int width, int height, const std::uint32_
       for (column = 0, source = 0; column < width; ++column, source += stepX) {
         color = ((pixels[source] >> 16) & 0xF000) + ((pixels[source] >> 12) & 0x0F00) + ((pixels[source] >> 8) & 0x00F0) + ((pixels[source] >> 4) & 0x000F);
 
-        if ((color & 0x0FFF) == 0x0F0F) {
+        if ((color & rgbMask4444) == magentaRgb4444) {
           surface[column] = 0;
-        } else if (this->transparent && (color & 0x0FFF) == 0) {
+        } else if (this->transparent && (color & rgbMask4444) == 0) {
           surface[column] = 0;
         } else {
           surface[column] = static_cast<std::uint16_t>(color);
@@ -317,7 +322,7 @@ void CTextureDX7::Upload(int x, int y, int width, int height, const std::uint32_
         color = ((color >> 5) & 0x07E0) + ((color >> 3) & 0x001F) + ((color >> 8) & 0xF800);
         if (!this->transparent) {
           surface[column] = static_cast<std::uint16_t>(color);
-        } else if (color != 0xF81F) {
+        } else if (color != magenta565) {
           surface[column] = static_cast<std::uint16_t>(color);
         }
       }

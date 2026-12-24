@@ -651,8 +651,10 @@ void CUIEquipmentPropertiesWnd::Paint() {
 // OFFSET: 0x00A0F1B0
 // FUNCTION: fn_15166
 void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::Paint() {
+  constexpr int labelColumnWidth = 44;
+  constexpr int separatorWidth = 1;
   this->ClearSurface((this->index & 1) ? this->oddRowColor : this->evenRowColor);
-  this->FillRegion(44, 0, 1, this->geometry.height, this->oddRowColor);
+  this->FillRegion(labelColumnWidth, 0, separatorWidth, this->geometry.height, this->oddRowColor);
 }
 
 // OFFSET: 0x00A0F1F0
