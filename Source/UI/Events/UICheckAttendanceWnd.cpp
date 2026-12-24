@@ -151,9 +151,9 @@ void UICheckAttendanceWnd::OnCreate(int, int) {
   this->m_notice->SetBitmap("유저인터페이스\\check_attendance\\bt_ok_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_notice->SetSize(this->m_notice->BitmapWidth(), this->m_notice->BitmapHeight());
   SetButtonText(this->m_notice, LookupMessage(MSI_CLOSE));
-  this->m_notice->AddTextStyle(0, 14, 0x313131, 1, 1, -1000, -1000);
-  this->m_notice->AddTextStyle(1, 14, 0x313131, 1, 1, -1000, -1000);
-  this->m_notice->AddTextStyle(2, 14, 0x313131, 1, 1, -1000, -1000);
+  this->m_notice->AddTextStyle(BUTTON_STATE_NORMAL, 14, 0x313131, 1, 1, -1000, -1000);
+  this->m_notice->AddTextStyle(BUTTON_STATE_HOVER, 14, 0x313131, 1, 1, -1000, -1000);
+  this->m_notice->AddTextStyle(BUTTON_STATE_PRESSED, 14, 0x313131, 1, 1, -1000, -1000);
   this->m_notice->Move(170, 376);
   this->m_notice->SetId(ID_CLOSE);
   this->AddChild(this->m_notice);
