@@ -123,13 +123,25 @@ int ITEM_INFO::GetIdDisplayName(char* output, int& capacity, unsigned char consu
   return this->WriteText(output, capacity, " ", consume);
 }
 
+// OFFSET: 0x006D89D0
+// FUNCTION: fn_06603
+bool ITEM_INFO::IsApprenticeItem() const {
+  const int id = std::atoi(this->itemId.c_str());
+  if (id >= 9001 && id < 9500) {
+    return true;
+  }
+  if (id >= 10000 && id < 11000) {
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x006D77E0
 // FUNCTION: fn_06595
 bool ITEM_INFO::HasCards() const {
   const bool first = g_itemCardNames.find(CardId(*this, 0)) != g_itemCardNames.end();
-  const unsigned id = static_cast<unsigned>(std::atoi(this->itemId.c_str()));
 
-  if (id - 9001u <= 498 || id - 10000u <= 999 || CardId(*this, 0) == 254 || CardId(*this, 0) == 255 || this->IsEquipment() != true) {
+  if (this->IsApprenticeItem() || CardId(*this, 0) == 254 || CardId(*this, 0) == 255 || this->IsEquipment() != true) {
     return first;
   }
 
@@ -353,8 +365,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
   result.reserve(150);
 
   if (this->identified == 1) {
-    const int id = std::atoi(this->itemId.c_str());
-    if ((static_cast<unsigned>(id) - 9001u <= 498 || static_cast<unsigned>(id) - 10000u <= 999) && CardId(*this, 3) == 1) {
+    if (this->IsApprenticeItem() && CardId(*this, 3) == 1) {
       AppendText(result, this->Apprentice(text, capacity, 0) <= 0 ? "" : text);
       AppendText(result, IdentifiedName(*this, text, capacity, 0) <= 0 ? "" : text);
     } else if (CardId(*this, 0) == 254 && CardId(*this, 1) == 0) {

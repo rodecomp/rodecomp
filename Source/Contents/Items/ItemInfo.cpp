@@ -436,13 +436,6 @@ bool ITEM_INFO::HasSpecialCard() const {
   return card == 254 || card == 255;
 }
 
-// OFFSET: 0x006D89D0
-// FUNCTION: fn_06603
-bool ITEM_INFO::IsApprenticeItem() const {
-  const unsigned id = static_cast<unsigned>(std::atoi(this->itemId.c_str()));
-  return id - 9001u <= 498u || id - 10000u <= 999u;
-}
-
 // OFFSET: 0x006D88F0
 // FUNCTION: fn_52147
 bool ITEM_INFO::IsWeddingRing() const {
