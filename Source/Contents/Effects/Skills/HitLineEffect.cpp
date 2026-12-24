@@ -112,10 +112,7 @@ __forceinline void CHitLineEffect::UpdateParticle(CParticle* particle) {
 void CHitLineEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
@@ -208,12 +205,8 @@ __forceinline void CHitLineEffect::RenderParticleTail(CParticle* particle, int s
       }
     }
 
-    last[0].x = edge[0].x;
-    last[0].y = edge[0].y;
-    last[0].z = edge[0].z;
-    last[1].x = edge[1].x;
-    last[1].y = edge[1].y;
-    last[1].z = edge[1].z;
+    last[0] = edge[0];
+    last[1] = edge[1];
     ++corner;
   }
 }
