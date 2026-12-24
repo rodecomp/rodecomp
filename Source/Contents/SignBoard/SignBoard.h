@@ -88,6 +88,7 @@ public:
   // FUNCTION: fn_52473
   ~CSignBoardMgr() { this->ShrinkEntries(); }
 
+  void Load();
   void Initialize();
   void LoadList();
   void ApplyDefaults(const SignBoardInfo& defaults, SignBoardInfo& info);
@@ -100,7 +101,6 @@ public:
 extern CSignBoardMgr* s_signBoardMgr;
 bool CreateSignBoardMgr();
 void DestroySignBoardMgr();
-void __fastcall InitializeSignBoardManager(CSignBoardMgr* manager);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CIcon) == 0x138);

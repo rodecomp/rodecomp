@@ -1072,7 +1072,7 @@ std::pair<bool, std::string> InitializeManagers() {
     return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CSignBoardMgr::CreateInstance()", 0x5FFD7FABB5D1EF57ULL, char).Text()));
   }
 
-  InitializeSignBoardManager(s_signBoardMgr);
+  s_signBoardMgr->Load();
   if (!CAdventurerAgencyMgr::Initialize()) {
     return std::pair<bool, std::string>(false, std::string(AdventurerAgencyCreateInstanceName()().Text()));
   }

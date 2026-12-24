@@ -91,9 +91,9 @@ void DestroySignBoardMgr() {
 
 // OFFSET: 0x0081FE50
 // FUNCTION: fn_10246
-void __fastcall InitializeSignBoardManager(CSignBoardMgr* manager) {
-  manager->LoadList();
-  manager->Initialize();
+void CSignBoardMgr::Load() {
+  this->LoadList();
+  this->Initialize();
 }
 
 // INLINED
