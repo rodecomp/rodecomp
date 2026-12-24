@@ -527,7 +527,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
       cellIndex = GetSlotLayer(type);
     }
     const int frameIndex = this->frameIndex;
-    if (frameIndex >= static_cast<int>(actions[type]->FrameCount(this->actionIndex))) {
+    if (frameIndex >= actions[type]->FrameCount(this->actionIndex)) {
       continue;
     }
 

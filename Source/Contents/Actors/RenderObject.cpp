@@ -213,7 +213,7 @@ void CRenderObject::PlayFrameSounds() {
         }
       }
     } else if (this->render.curMotion < lastMotion) {
-      const int count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+      const int count = action->FrameCount(this->render.previousAnimation);
       lastMotion = this->render.lastSoundMotion;
       if (lastMotion >= count) {
         lastMotion = count - 1;
@@ -2180,7 +2180,7 @@ void CGameActor::SetSprWeapon2(std::int64_t) {
 // FUNCTION: fn_21037
 int CGameActor::GetAttackMotion() {
   CActRes* action = this->render.action;
-  const int count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+  const int count = action->FrameCount(this->render.previousAnimation);
 
   for (int frame = 0; frame < count; ++frame) {
     const int sound = action->Frame(this->render.previousAnimation, frame).sound;

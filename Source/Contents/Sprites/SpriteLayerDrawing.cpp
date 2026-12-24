@@ -110,7 +110,7 @@ void SpriteLayerRenderer::Render(const float* matrix, int blendMode, char blendV
       continue;
     }
 
-    if (this->pc->render.curMotion >= static_cast<int>(action->FrameCount(animation))) {
+    if (this->pc->render.curMotion >= action->FrameCount(animation)) {
       continue;
     }
 

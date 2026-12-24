@@ -268,7 +268,7 @@ void CRenderObject::ProcessMotion() {
     ++this->render.sequenceTick;
   } else {
     if (this->render.isMotionFinished || this->render.isMotionFreezed) {
-      const int last = static_cast<int>(action->FrameCount(this->render.previousAnimation)) - 1;
+      const int last = action->FrameCount(this->render.previousAnimation) - 1;
       if (this->render.curMotion > last) {
         this->render.curMotion = last;
       }
@@ -281,10 +281,10 @@ void CRenderObject::ProcessMotion() {
     switch (this->render.motionType) {
       case MT_LOOP:
         this->render.curMotion =
-          static_cast<int>(frame / this->render.speed) % static_cast<int>(action->FrameCount(this->render.previousAnimation));
+          static_cast<int>(frame / this->render.speed) % action->FrameCount(this->render.previousAnimation);
         return;
       case MT_ONETIME:
-        count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+        count = action->FrameCount(this->render.previousAnimation);
         progress = frame / this->render.speed;
         motion = static_cast<int>(progress);
         break;
@@ -292,7 +292,7 @@ void CRenderObject::ProcessMotion() {
         if (this->render.state != ST_ATTACK) {
           return;
         }
-        count = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+        count = action->FrameCount(this->render.previousAnimation);
         float elapsed = frame;
         motion = static_cast<int>(frame / this->render.speed);
         if (motion == 2 || motion == 3) {
@@ -933,7 +933,7 @@ void CGameActor::UpdateHpGauge() {
 // OFFSET: 0x00CB0A90
 // FUNCTION: fn_21095
 void CGameActor::ProcessMotionWithDist() {
-  const int frames = static_cast<int>(this->render.action->FrameCount(this->render.previousAnimation));
+  const int frames = this->render.action->FrameCount(this->render.previousAnimation);
   this->render.curMotion = static_cast<int>(this->dist * 0.37f * 4.0f / this->render.speed) % frames;
 }
 

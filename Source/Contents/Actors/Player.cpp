@@ -2794,7 +2794,7 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
 
   CActRes* action = static_cast<CActRes*>(this->GetEquipAction(layer));
   CSprRes* sprite = static_cast<CSprRes*>(this->equipSprites[layer]);
-  const int frameCount = static_cast<int>(action->FrameCount(this->render.previousAnimation));
+  const int frameCount = action->FrameCount(this->render.previousAnimation);
   if (this->render.curMotion >= frameCount) {
     return;
   }
