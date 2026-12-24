@@ -620,8 +620,6 @@ public:
   void RenderLightningParticle(CParticle* particle);
   void RenderMistParticle(CParticle* particle);
   // INLINED
-  void UpdateCloudParticleForProcess(CParticle* particle);
-  // INLINED
   void UpdateLightningParticleForProcess(CParticle* particle);
 
   /* 00CC */ std::list<CParticle*> circleEmitters;
