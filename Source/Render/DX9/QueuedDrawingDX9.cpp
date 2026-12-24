@@ -26,6 +26,8 @@ void BindQueueTexture(CRendererDX9& renderer, UINT stage, CTexture* texture) {
 // OFFSET: 0x00567180
 // FUNCTION: fn_02228
 void CRendererDX9::DrawAuxiliaryQueue() {
+  constexpr UINT baseTextureStage = 0;
+  constexpr UINT lightmapStage = 1;
   auto& queue = this->auxiliaryQueue;
 
   if (queue.empty()) {
@@ -36,24 +38,24 @@ void CRendererDX9::DrawAuxiliaryQueue() {
   std::sort(queue.begin(), queue.end(), [](const auto& left, const auto& right) {
     return std::tie(left->texture, left->lightmap) < std::tie(right->texture, right->lightmap);
   });
-  this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-  this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
-  this->device->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
-  this->device->SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
-  this->device->SetSamplerState(0, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
-  this->device->SetSamplerState(0, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
-  this->device->SetSamplerState(1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-  this->device->SetSamplerState(1, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLOROP, D3DTOP_MODULATE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLORARG2, D3DTA_CURRENT);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
+  this->device->SetSamplerState(baseTextureStage, D3DSAMP_ADDRESSU, D3DTADDRESS_WRAP);
+  this->device->SetSamplerState(baseTextureStage, D3DSAMP_ADDRESSV, D3DTADDRESS_WRAP);
+  this->device->SetSamplerState(lightmapStage, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
+  this->device->SetSamplerState(lightmapStage, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
   for (LightmappedCommand*& command : queue) {
     if (command->vertexCount > 0) {
-      BindQueueTexture(*this, 0, command->texture);
-      BindQueueTexture(*this, 1, command->lightmap);
+      BindQueueTexture(*this, baseTextureStage, command->texture);
+      BindQueueTexture(*this, lightmapStage, command->lightmap);
       this->DrawAuxiliaryPrimitive(command);
     }
   }
