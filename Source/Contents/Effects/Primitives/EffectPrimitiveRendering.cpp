@@ -3661,7 +3661,7 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   vec2 += slot.vecBNow;
   vec3 += slot.vecBNow;
   vec4 += slot.vecBNow;
-  this->state.renderFlag = 5;
+  this->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
   const vector3d offset{0.0f, 0.0f, 0.01f};
   matrix glowTm = wtm;
   glowTm.AppendTranslate(&offset.x);
@@ -3685,7 +3685,7 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   vec2 += slot.vecBNow;
   vec3 += slot.vecBNow;
   vec4 += slot.vecBNow;
-  this->state.renderFlag = 257;
+  this->state.renderFlag = RSF_ALPHA | RSF_DEPTH_SORTED;
   this->RenderTeiRect(&rpCnt, 255, static_cast<vector3d&>(vec1), static_cast<vector3d&>(vec2), static_cast<vector3d&>(vec3), static_cast<vector3d&>(vec4), wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 }
 
