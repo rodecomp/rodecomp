@@ -83,9 +83,9 @@ public:
   ~UIPetInfoBarGraph() override;
 
   void Paint() override;
-  void SetValue(int value);
+  void SetValue(unsigned value);
 
-  /* 007C */ int percentage;
+  /* 007C */ unsigned percentage;
 };
 
 class UIBarGraphHomun : public UIWindow {

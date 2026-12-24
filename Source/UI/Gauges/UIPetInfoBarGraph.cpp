@@ -32,7 +32,7 @@ void UIINT64BarGraph::FillBackground(std::uint32_t color) {
 
 // OFFSET: 0x0089B540
 // FUNCTION: fn_11567
-void UIPetInfoBarGraph::SetValue(int value) {
+void UIPetInfoBarGraph::SetValue(unsigned value) {
   this->percentage = value;
   this->Invalidate();
 }
@@ -59,7 +59,7 @@ void UIPetInfoBarGraph::Paint() {
     auto* barRight = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\gzeblue_right.bmp")));
     const int fill = static_cast<int>(
       static_cast<float>(this->geometry.width - barRight->image.width - barLeft->image.width) *
-      (static_cast<float>(static_cast<unsigned>(this->percentage)) / fullPercentage)
+      (static_cast<float>(this->percentage) / fullPercentage)
     );
     this->DrawBitmap(0, 0, barLeft, true);
     int x = 0;
