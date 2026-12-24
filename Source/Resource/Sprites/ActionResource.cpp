@@ -269,7 +269,8 @@ const SpriteFrameCell& ActionFrame::Cell(unsigned index) const {
   }
 
   // STATIC: 0x0132A1A8
-  static const SpriteFrameCell missing{0, 0, -1, 0, 0xFFFFFFFFu, 1.0f, 1.0f, 0, 0};
+  // GLOBAL: gl_25448
+  static SpriteFrameCell missing{0, 0, -1, 0, 0xFFFFFFFFu, 1.0f, 1.0f, 0, 0};
   return missing;
 }
 
