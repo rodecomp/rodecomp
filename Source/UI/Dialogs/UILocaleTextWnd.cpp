@@ -35,7 +35,7 @@ void CUISubTab::OnCreate(int width, int height) {
   this->labelText->Move(0, 0);
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
-  this->labelText->SetAlign(6, 6);
+  this->labelText->SetAlign(TA_CENTER, TA_CENTER);
   this->labelText->SetFont(OBFUSCATE_KEY_TEXT_NAMED("Gulim", 0xB127A19D775BF751ULL, fontName));
   this->labelText->SetFontHeight(12);
   this->labelText->SetBold(1);
@@ -59,7 +59,7 @@ void CUITab::OnCreate(int width, int height) {
   this->labelText->Move(0, 0);
   this->labelText->SetText("");
   this->labelText->SetFitText(0);
-  this->labelText->SetAlign(6, 6);
+  this->labelText->SetAlign(TA_CENTER, TA_CENTER);
   {
     CUIStaticText* text = this->labelText;
     text->SetFont(OBFUSCATE_KEY_TEXT("Gulim", 0x91493751EF33B5FDULL));
@@ -80,7 +80,7 @@ void CUITabInfo::OnCreate(int width, int height) {
   this->titleText->Move(32, 0);
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
-  this->titleText->SetAlign(0, 6);
+  this->titleText->SetAlign(TA_LEFT, TA_CENTER);
   this->titleText->SetFont(OBFUSCATE_KEY_TEXT_NAMED("Gulim", 0xCD8F077123FB7D6FULL, fontName));
   this->titleText->SetFontHeight(12);
   this->titleText->SetBold(1);
@@ -94,7 +94,7 @@ void CUITabInfo::OnCreate(int width, int height) {
   this->descriptionText->Move(140, 0);
   this->descriptionText->SetText("");
   this->descriptionText->SetFitText(1);
-  this->descriptionText->SetAlign(0, 6);
+  this->descriptionText->SetAlign(TA_LEFT, TA_CENTER);
   this->descriptionText->SetFont(OBFUSCATE_KEY_TEXT_NAMED("Gulim", 0x9949BFD527532943ULL, fontName));
   this->descriptionText->SetFontHeight(12);
   this->descriptionText->SetBold(0);
