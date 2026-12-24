@@ -14130,7 +14130,7 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
         actor->SetActionName(g_session.GetPetAccActName(entry.accessory));
       }
     }
-    actor->SendMsg(nullptr, AM_STANDENTRY2, static_cast<std::int64_t>(reinterpret_cast<std::intptr_t>(&entry)), 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<std::intptr_t>(&entry), 0, 0, 0, 0, 0);
     if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr) {
       if (!g_session.IsPlayerJobId(actor->GetEffectiveJob(-1))) {
         if (g_session.IsGuardianJob(actor->GetEffectiveJob(-1))) {
@@ -14229,7 +14229,7 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
         actor->SetActionName(g_session.GetPetAccActName(entry.accessory));
       }
     }
-    actor->SendMsg(nullptr, AM_STANDENTRY2, static_cast<std::int64_t>(reinterpret_cast<std::intptr_t>(&entry)), 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_STANDENTRY2, reinterpret_cast<std::intptr_t>(&entry), 0, 0, 0, 0, 0);
     if (g_session.GetSiegeMode() && entry.head != 0x2E && actor->sceneNameWindow == nullptr) {
       if (!g_session.IsPlayerJobId(actor->GetEffectiveJob(-1))) {
         if (g_session.IsGuardianJob(actor->GetEffectiveJob(-1))) {
@@ -30782,7 +30782,7 @@ void CGameMode::ReceiveWhisperAck2(const unsigned char* data) {
 // FUNCTION: fn_51394
 void CGameMode::ReceiveGameGuardAuth(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  g_nProtectGameGuardMgr->ProcessAuth(reinterpret_cast<int>(reinterpret_cast<const unsigned char*>(packet + 1)),
+  g_nProtectGameGuardMgr->ProcessAuth(reinterpret_cast<int>(packet + 1),
                                       static_cast<std::uint16_t>(packet->length) - 4);
 }
 
