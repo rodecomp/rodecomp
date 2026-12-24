@@ -347,7 +347,7 @@ void UISerachStoreInfoWnd::OnMouseHover(int x, int y) {
     return;
   }
 
-  if ((x > 160 && x < 330) || (x > 5 && x < 50) || static_cast<unsigned int>(x - 51) <= 108) {
+  if ((x > 160 && x < 330) || (x > 5 && x < 50) || (x >= 51 && x <= 159)) {
     const int column = (x - 40) / 32;
     const int row = (y - 17) / 32;
     int screenX = column * 32 + 40;
@@ -355,7 +355,7 @@ void UISerachStoreInfoWnd::OnMouseHover(int x, int y) {
     this->ToScreen(screenX, screenY);
 
     std::string text;
-    if (static_cast<unsigned int>(x - 51) <= 108) {
+    if (x >= 51 && x <= 159) {
       const auto entry = g_session.storeSearchResults.begin() + (this->m_page - 1) * 10 + this->m_hoverRow;
       if (entry != g_session.storeSearchResults.end()) {
         text.assign(entry->storeName);
