@@ -262,7 +262,7 @@ void EffectResourceSwitcher::SetDelay(int delay) {
 
 // OFFSET: 0x005A2540
 // FUNCTION: fn_03114
-void CEffect::SetResource(int) {
+void CEffect::SetResource(const char*) {
 }
 
 // OFFSET: 0x005A2550

@@ -27,7 +27,7 @@ public:
   void SetRepeat(int repeat) override;
   void SetDelay(int delay) override;
   void SetAngle(float angle) override;
-  void SetResource(int name) override;
+  void SetResource(const char* name) override;
   void SetFlags(int flags) override;
   void SetScale(float scale) override;
   void SetAlpha(float alpha) override;

@@ -48,7 +48,7 @@ public:
   virtual void SetAngle(float angle);
   virtual void SetPitch(float pitch);
   virtual void SetYaw(float yaw);
-  virtual void SetResource(int name);
+  virtual void SetResource(const char* name);
   virtual void SetFlags(int flags);
   virtual void SetScale(float scale);
   virtual void SetAlpha(float alpha);

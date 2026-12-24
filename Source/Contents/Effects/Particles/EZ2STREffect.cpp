@@ -5666,8 +5666,8 @@ void CEZ2STREffect::SetDelay(int delay) {
 
 // OFFSET: 0x00B666A0
 // FUNCTION: fn_19057
-void CEZ2STREffect::SetResource(int name) {
-  this->name = reinterpret_cast<const char*>(name);
+void CEZ2STREffect::SetResource(const char* name) {
+  this->name = name;
   FreeParticle(this->particle);
   this->Open();
 }
