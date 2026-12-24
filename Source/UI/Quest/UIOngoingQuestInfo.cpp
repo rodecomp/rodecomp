@@ -135,7 +135,7 @@ CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>
 
 // OFFSET: 0x00A4FD60
 // FUNCTION: fn_16222
-CUIOngoingQuestInfo* CreateOngoingQuestInfo() {
+CUIFrameWnd* CreateOngoingQuestInfo() {
   return new CUIOngoingQuestInfo();
 }
 
