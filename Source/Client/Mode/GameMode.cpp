@@ -6824,7 +6824,7 @@ unsigned CGameMode::ReadReplayGuildInfo(const std::vector<unsigned char>& data) 
 
       switch (header.id) {
       case REPLAY_CHUNK_NAME_CARD_END:
-        goto finished;
+        return offset;
       case REPLAY_CHUNK_NAME_CARD_GUILD_EMBLEM:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
@@ -6854,7 +6854,6 @@ unsigned CGameMode::ReadReplayGuildInfo(const std::vector<unsigned char>& data) 
     }
   }
 
-finished:
   return offset;
 }
 
