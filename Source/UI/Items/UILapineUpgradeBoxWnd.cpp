@@ -46,7 +46,7 @@ namespace {
   struct LapineUpgradeStartPacket {
     /* 0000 */ std::int16_t id;
     /* 0002 */ std::int32_t ingredientId;
-    /* 0006 */ std::int16_t itemId;
+    /* 0006 */ std::int16_t itemIndex;
   };
 #pragma pack(pop)
   static_assert(sizeof(LapineUpgradeClosePacket) == 2);
@@ -697,7 +697,7 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         LapineUpgradeStartPacket packet;
         packet.id = ID_CZ_REQ_RANDOM_UPGRADE_ITEM;
         packet.ingredientId = this->ingredientId;
-        packet.itemId = static_cast<std::int16_t>(this->item.itemIndex);
+        packet.itemIndex = static_cast<std::int16_t>(this->item.itemIndex);
         GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
         this->SetWaiting(1);
         return 0;
