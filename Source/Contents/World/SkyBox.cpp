@@ -30,23 +30,6 @@ struct SkyLightVector : vector3d {
   }
 };
 
-struct PrimitivePoolAccess : RenderPrimitivePool {
-  // INLINED
-  inline RenderPrimitive* AcquireLocal() {
-    if (this->m_commands.end() == this->m_current) {
-      this->m_commands.emplace_back();
-      this->m_current = this->m_commands.end();
-      return &this->m_commands.back();
-    }
-
-    RenderPrimitive* command = &*this->m_current;
-    ++this->m_current;
-    new (command) RenderPrimitive;
-
-    return command;
-  }
-};
-
 struct plane3d {
   /* 0000 */ float x;
   /* 0004 */ float y;
@@ -516,7 +499,7 @@ void CLensFlare::Render(const float* matrix, vector3d eye, vector3d target) {
     const float dot = inverseView * view.y * (position.y * inversePosition) + inverseView * view.x * (position.x * inversePosition) +
                       inverseView * view.z * (position.z * inversePosition);
     if (dot < 0.0f) {
-      RenderPrimitive* primitive = static_cast<PrimitivePoolAccess&>(g_renderer->primitives).AcquireLocal();
+      RenderPrimitive* primitive = g_renderer->primitives.Acquire();
       RenderVertex* vertices = primitive->vertices;
       g_renderer->Project(&element.position.x, matrix, vertices[0]);
       vertices[3] = vertices[0];
