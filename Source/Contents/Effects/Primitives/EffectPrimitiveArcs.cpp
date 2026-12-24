@@ -1775,7 +1775,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSpriteGlow(matrix& wtm) {
         RenderBounds bounds;
         bounds.top = static_cast<float>(scaledTop * distance + screenY);
         const int imageHeight = (image->doubleHeight + 1) * image->height;
-        const auto cellBottom = static_cast<std::int32_t>(static_cast<std::uint32_t>(cell.y) + imageHeight);
+        const int cellBottom = cell.y + imageHeight;
         const double scaledBottom = static_cast<double>(cellBottom) * scale * cell.scaleY;
         bounds.bottom = static_cast<float>(scaledBottom * distance + screenY);
         if (bounds.top >= static_cast<float>(g_renderer->viewport.height) || bounds.bottom <= 0.0f) {
