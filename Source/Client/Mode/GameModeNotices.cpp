@@ -263,8 +263,8 @@ struct AccountRequestPacket {
 
 struct Window227ResultPacket {
   /* 0000 */ std::int16_t id;
-  /* 0002 */ std::uint16_t first;
-  /* 0004 */ std::uint16_t second;
+  /* 0002 */ std::uint16_t index;
+  /* 0004 */ std::uint16_t quantity;
   /* 0006 */ unsigned char result;
 };
 
@@ -282,7 +282,7 @@ struct RouletteOpenPacket {
 
 struct RodexOpenPacket {
   /* 0000 */ std::int16_t id;
-  /* 0002 */ char text[24];
+  /* 0002 */ char recipient[24];
   /* 001A */ unsigned char result;
 };
 
@@ -291,7 +291,7 @@ struct StackedItemReturnPacket {
   /* 0002 */ unsigned char result;
   /* 0003 */ std::int16_t index;
   /* 0005 */ std::uint16_t count;
-  /* 0007 */ std::uint16_t value;
+  /* 0007 */ std::uint16_t weight;
 };
 
 struct RouletteInfoSlot {
@@ -1138,10 +1138,10 @@ struct GradeEnchantInfoPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
   /* 0004 */ std::int16_t index;
-  /* 0006 */ int value;
+  /* 0006 */ int successRate;
   /* 000A */ GradeEnchantInfo info;
-  /* 001A */ int value1A;
-  /* 001E */ int value1E;
+  /* 001A */ int enchantOption;
+  /* 001E */ int enchantOptionCount;
 };
 
 struct PartyItemPickupPacket {
@@ -1178,7 +1178,7 @@ void CGameMode::ReceiveGradeEnchantInfo(const unsigned char* data) {
   auto* window = static_cast<UIGradeEnchantWnd*>(g_windowMgr.LookupWindow(WID_GRADEENCHANTWND));
   if (window) {
     window->SetEnchantInfo(
-      packet->index, packet->value, count, packet->info, packet->value1A, packet->value1E,
+      packet->index, packet->successRate, count, packet->info, packet->enchantOption, packet->enchantOptionCount,
       reinterpret_cast<const GradeEnchantMaterial*>(data + sizeof(GradeEnchantInfoPacket)));
   }
 }
@@ -1312,10 +1312,10 @@ struct MessageBoxPacket {
 struct Item1784Entry {
   /* 0000 */ int itemId;
   /* 0004 */ int quantity;
-  /* 0008 */ std::uint32_t purchaseParameter;
+  /* 0008 */ std::uint32_t purchaseCount;
   /* 000C */ std::uint32_t price;
-  /* 0010 */ std::uint32_t saleParameter1;
-  /* 0014 */ std::uint32_t saleParameter2;
+  /* 0010 */ std::uint32_t startTime;
+  /* 0014 */ std::uint32_t endTime;
 };
 
 struct Item1784ListPacket {
@@ -1475,11 +1475,11 @@ void CGameMode::ReceiveItem1784List(const unsigned char* data) {
     ITEM_INFO item;
     item.itemIndex = -1;
     item.SetItemId(entry.itemId);
-    item.purchaseCount = entry.purchaseParameter;
+    item.purchaseCount = entry.purchaseCount;
     item.quantity = entry.quantity;
     item.price = entry.price;
-    item.startTime = entry.saleParameter1;
-    item.endTime = entry.saleParameter2;
+    item.startTime = entry.startTime;
+    item.endTime = entry.endTime;
     item.bindOnEquip = 8;
     item.identified = 1;
     item.GetIdDisplayName(name, capacity, 0);
@@ -2175,15 +2175,15 @@ void CGameMode::ReceiveRouletteClose(const unsigned char* packet) {
 // FUNCTION: fn_22059
 void CGameMode::ReceiveWindow227Result(const unsigned char* packet) {
   const auto* result = reinterpret_cast<const Window227ResultPacket*>(packet);
-  const int first = result->first;
-  const int second = result->second;
+  const int index = result->index;
+  const int quantity = result->quantity;
 
   switch (result->result) {
   case MERGE_ITEM_SUCCESS: {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MERGE_ITEM_SUCCESS)), 0x64FFFF, 0, 0, 0);
     UIWindow* window = g_windowMgr.LookupWindow(WID_MERGEITEMWND);
     if (window) {
-      window->SendMsg(nullptr, UM_REFRESH, first, second, 0, 0);
+      window->SendMsg(nullptr, UM_REFRESH, index, quantity, 0, 0);
     }
     break;
   }
@@ -2241,9 +2241,9 @@ void CGameMode::ReceiveRodexOpen(const unsigned char* packet) {
       g_session.RestoreSelectionItems();
       g_session.ClearItemQuantities();
       g_windowMgr.EnsureWindow(WID_RODEXCOMPOSEWND);
-      const char* text = open->text;
-      if (text) {
-        static_cast<UIRodexContentsWnd*>(static_cast<UIWindow*>(g_windowMgr.rodexComposeWnd))->SetContentsText(text);
+      const char* recipient = open->recipient;
+      if (recipient) {
+        static_cast<UIRodexContentsWnd*>(static_cast<UIWindow*>(g_windowMgr.rodexComposeWnd))->SetContentsText(recipient);
       }
     }
   } else {
@@ -2284,7 +2284,7 @@ void CGameMode::ReceiveStackedItemReturn(const unsigned char* packet) {
   const auto* result = reinterpret_cast<const StackedItemReturnPacket*>(packet);
   if (result->result == 1) {
     g_session.ReturnStackedItem(result->index, result->count);
-    g_session.rodexAttachedWeight = result->value;
+    g_session.rodexAttachedWeight = result->weight;
   } else {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ITEM_WND_OVERFULL)), 0x64FFFF, 0, 0, 0);
   }
@@ -2305,7 +2305,7 @@ void CGameMode::ReceiveRodexRecipient(int id, unsigned short job, unsigned short
 struct BuyingStoreResultPacket {
   /* 0000 */ std::uint16_t id;
   /* 0002 */ std::int16_t result;
-  /* 0004 */ std::int16_t value;
+  /* 0004 */ std::int16_t permission;
 };
 
 // OFFSET: 0x00D1D460
@@ -2328,9 +2328,9 @@ void CGameMode::ReceiveBuyingStoreResult(const BuyingStoreResultPacket* packet) 
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
   } else if (GUILD_STORAGE_OPEN_SUCCESS == result) {
     g_session.m_buyingStoreMode = 1;
-    const std::int16_t dbNumber = packet->value;
-    g_session.m_buyingStoreDbNumber = dbNumber;
-    if (dbNumber == 0) {
+    const std::int16_t permission = packet->permission;
+    g_session.m_buyingStoreDbNumber = permission;
+    if (permission == 0) {
       std::memset(text, 0, 250);
       std::sprintf(text, LookupMessage(MSI_GUILD_STORAGE_PERMISSON_WARNING_MSG));
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
@@ -3442,7 +3442,7 @@ struct GuildStorageLogPacketEntry {
   /* 000D */ int refine;
   /* 0011 */ unsigned char uniqueId[8];
   /* 0019 */ unsigned char identified;
-  /* 001A */ std::int16_t count;
+  /* 001A */ std::int16_t type;
   /* 001C */ std::uint32_t card0;
   /* 0020 */ std::uint32_t card1;
   /* 0024 */ std::uint32_t card2;
@@ -3478,7 +3478,7 @@ void CGameMode::ReceiveGuildStorageLog(const unsigned char* data) {
       char number[16] = {};
       item.itemId = _itoa(record.itemId, number, 10);
       item.identified = record.identified;
-      item.itemType = record.count;
+      item.itemType = record.type;
       item.refiningLevel = record.refine;
       item.cards[0] = record.card0;
       item.cards[1] = record.card1;
@@ -3510,7 +3510,7 @@ void CGameMode::ReceiveGuildStorageLog(const unsigned char* data) {
       char number[16] = {};
       item.itemId = _itoa(record.itemId, number, 10);
       item.identified = record.identified;
-      item.itemType = record.count;
+      item.itemType = record.type;
       item.refiningLevel = record.refine;
       item.cards[0] = record.card0;
       item.cards[1] = record.card1;
@@ -3813,7 +3813,7 @@ struct NormalItemRecord {
   /* 0006 */ unsigned char type;
   /* 0007 */ unsigned char identified;
   /* 0008 */ std::int16_t amount;
-  /* 000A */ std::uint16_t location;
+  /* 000A */ std::uint16_t wearState;
 };
 
 struct PacketLengthHeader {
@@ -3834,7 +3834,7 @@ void CGameMode::ReceiveStorageNormalListOld(const unsigned char* data) {
     item.itemType = records[i].type;
     item.location = 0;
     item.itemIndex = records[i].index;
-    item.wearLocation = records[i].location;
+    item.wearLocation = records[i].wearState;
     item.quantity = records[i].amount;
     std::memset(item.cards, 0, sizeof(item.cards));
     item.SetItemId(records[i].itemId);
@@ -3880,7 +3880,7 @@ struct StorageNormalItemRecord {
   /* 0002 */ int itemId;
   /* 0006 */ unsigned char type;
   /* 0007 */ std::int16_t amount;
-  /* 0009 */ std::uint16_t location;
+  /* 0009 */ std::uint16_t wearState;
   /* 000B */ int cards[4];
   /* 001B */ std::uint32_t expireTime;
   /* 001F */ unsigned char identified : 1;
@@ -3893,7 +3893,7 @@ struct CardItemRecord {
   /* 0006 */ unsigned char type;
   /* 0007 */ unsigned char identified;
   /* 0008 */ std::int16_t amount;
-  /* 000A */ std::uint16_t location;
+  /* 000A */ std::uint16_t wearState;
   /* 000C */ int cards[4];
 };
 
@@ -3971,7 +3971,7 @@ void CGameMode::ReceiveStorageItemListNormal(const unsigned char* data) {
     item.itemType = record->type;
     item.location = 0;
     item.itemIndex = record->index;
-    item.wearLocation = record->location;
+    item.wearLocation = record->wearState;
     item.quantity = record->amount;
     for (int card = 0; card < 4; ++card) {
       item.cards[card] = record->cards[card];
@@ -3999,7 +3999,7 @@ void CGameMode::ReceiveStorageNormalListOld2(const unsigned char* data) {
     item.itemType = records[i].type;
     item.location = 0;
     item.itemIndex = records[i].index;
-    item.wearLocation = records[i].location;
+    item.wearLocation = records[i].wearState;
     item.quantity = records[i].amount;
     for (int card = 0; card < 4; ++card) {
       item.cards[card] = records[i].cards[card];
@@ -4025,7 +4025,7 @@ void CGameMode::ReceiveStorageNormalListOld3(const unsigned char* data) {
     item.itemType = entries[i].base.type;
     item.location = 0;
     item.itemIndex = entries[i].base.index;
-    item.wearLocation = entries[i].base.location;
+    item.wearLocation = entries[i].base.wearState;
     item.quantity = entries[i].base.amount;
     for (int card = 0; card < 4; ++card) {
       item.cards[card] = entries[i].base.cards[card];
@@ -5492,7 +5492,7 @@ void CGameMode::ReceiveSpriteChange2(const unsigned char* data) {
 #pragma pack(push, 1)
 struct MapPropertyPacket {
   /* 0000 */ std::int16_t id;
-  /* 0002 */ std::int16_t mapId;
+  /* 0002 */ std::int16_t mapPropertyId;
   /* 0004 */ std::uint32_t flags;
 };
 #pragma pack(pop)
@@ -5501,18 +5501,18 @@ struct MapPropertyPacket {
 // FUNCTION: fn_21613
 void CGameMode::ReceiveMapProperty(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const MapPropertyPacket*>(data);
-  g_mapPropertyMgr->SetValue(packet->mapId, 7, packet->flags & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 8, (packet->flags >> 1) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 9, (packet->flags >> 2) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 15, (packet->flags >> 3) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 16, (packet->flags >> 4) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 17, (packet->flags >> 5) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 18, (packet->flags >> 6) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 19, (packet->flags >> 7) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 20, (packet->flags >> 8) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 40, (packet->flags >> 9) & 1);
-  g_mapPropertyMgr->SetValue(packet->mapId, 41, (packet->flags >> 10) & 1);
-  g_session.mapPropertyId = packet->mapId;
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 7, packet->flags & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 8, (packet->flags >> 1) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 9, (packet->flags >> 2) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 15, (packet->flags >> 3) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 16, (packet->flags >> 4) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 17, (packet->flags >> 5) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 18, (packet->flags >> 6) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 19, (packet->flags >> 7) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 20, (packet->flags >> 8) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 40, (packet->flags >> 9) & 1);
+  g_mapPropertyMgr->SetValue(packet->mapPropertyId, 41, (packet->flags >> 10) & 1);
+  g_session.mapPropertyId = packet->mapPropertyId;
 
   g_serviceOptions.Set(TT_MIN_EFFECT_ON_OFF, g_session.m_serviceOption229 != 0);
   g_session.m_isSiegeZone = 0;
@@ -5547,7 +5547,7 @@ void CGameMode::ReceiveMapProperty(const unsigned char* data) {
       !g_mapPropertyMgr->GetValue(g_session.mapPropertyId, 41)) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BLOCK_SUNMOONSTAR_MIRACLE)), 0xFFFF64, 0, 0, 0);
   }
-  if (g_mapPropertyMgr->GetValue(packet->mapId, 20)) {
+  if (g_mapPropertyMgr->GetValue(packet->mapPropertyId, 20)) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_DISABLE_COSTUMEITEM_MAP)), 0xFFFF64, 0, 0, 0);
   }
 
@@ -5801,8 +5801,8 @@ struct ShopItemListEntry {
 struct ShopItemListHeader {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
-  /* 0004 */ std::uint32_t value;
-  /* 0008 */ std::uint32_t argument;
+  /* 0004 */ std::uint32_t ownerAid;
+  /* 0008 */ std::uint32_t storeId;
   /* 000C */ bool myShop;
   /* 000D */ std::uint32_t duration;
 
@@ -5846,7 +5846,7 @@ void CGameMode::ReceiveShopItemListPacket(const unsigned char* data) {
     items.push_back(item);
   }
 
-  this->ReceiveShopItemList(items, header->value, header->argument, header->duration, header->MyShop());
+  this->ReceiveShopItemList(items, header->ownerAid, header->storeId, header->duration, header->MyShop());
 }
 
 // OFFSET: 0x00D71720
@@ -8135,14 +8135,14 @@ struct GuildPacketText {
 
 struct GuildMemberKickedPacket {
   /* 0000 */ std::uint16_t packetType;
-  /* 0002 */ char text[40];
+  /* 0002 */ char reason[40];
   /* 002A */ std::uint32_t characterId;
 };
 
 struct GuildMemberLeftPacket2 {
   /* 0000 */ std::uint16_t packetType;
   /* 0002 */ std::uint32_t characterId;
-  /* 0006 */ char name[30];
+  /* 0006 */ char reason[30];
 };
 #pragma pack(pop)
 
@@ -8157,7 +8157,7 @@ void CGameMode::ReceiveGuildExpulsion2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const GuildMemberKickedPacket*>(data);
   GuildInfo* guildInfo = &g_guildInfo;
   char reason[41];
-  std::memcpy(reason, packet->text, sizeof(packet->text));
+  std::memcpy(reason, packet->reason, sizeof(packet->reason));
   reason[40] = '\0';
 
   if (packet->characterId == g_session.m_gid) {
@@ -8206,7 +8206,7 @@ void CGameMode::ReceiveGuildLeave2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const GuildMemberLeftPacket2*>(data);
   GuildInfo* guildInfo = &g_guildInfo;
   char reason[41];
-  strcpy_s(reason, 40, packet->name);
+  strcpy_s(reason, 40, packet->reason);
   reason[40] = '\0';
 
   if (packet->characterId == g_session.m_gid) {
@@ -8387,7 +8387,7 @@ void CGameMode::ReceivePartyInfo2(const unsigned char* data) {
 #pragma pack(push, 1)
 struct EquipItemUpdatePacket {
   /* 0000 */ std::int16_t id;
-  /* 0002 */ std::uint16_t itemId;
+  /* 0002 */ std::uint16_t itemIndex;
   /* 0004 */ unsigned char damaged;
   /* 0005 */ std::uint32_t cards[4];
   /* 0015 */ ItemSlotOption options[5];
@@ -8454,14 +8454,14 @@ void CGameMode::RefreshInventoryOrEquipItem(std::uint16_t itemId, unsigned char 
 // FUNCTION: fn_22092
 void CGameMode::RefreshInventoryOrEquipItem2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const EquipItemUpdatePacket*>(data);
-  ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->itemId);
+  ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->itemIndex);
   long long lookup = 0;
   int slot = 0;
   if (item.itemIndex == 0) {
-    item = g_session.FindEquippedItem(packet->itemId, &slot);
+    item = g_session.FindEquippedItem(packet->itemIndex, &slot);
     lookup = 1;
     if (item.itemIndex == 0) {
-      item = g_session.FindCostumeItem(packet->itemId, &slot);
+      item = g_session.FindCostumeItem(packet->itemIndex, &slot);
       lookup = 2;
     }
   }
@@ -8623,7 +8623,7 @@ struct GuildStorageLogItemRecord {
   /* 0020 */ std::uint32_t card2;
   /* 0024 */ std::uint32_t card3;
   /* 0028 */ char name[24];
-  /* 0040 */ char characterName[24];
+  /* 0040 */ char date[24];
   /* 0058 */ unsigned char highlighted;
   /* 0059 */ unsigned char refine;
   /* 005A */ unsigned char grade;
@@ -8653,7 +8653,7 @@ void CGameMode::ReceiveGuildStorageLogItems(const unsigned char* data) {
       item.recordQuantity = record.quantity;
       item.recordType = record.operation;
       strncpy_s(reinterpret_cast<char*>(item.recordName), sizeof(item.recordName), record.name, _TRUNCATE);
-      strncpy_s(reinterpret_cast<char*>(item.recordDate), sizeof(item.recordDate), record.characterName, _TRUNCATE);
+      strncpy_s(reinterpret_cast<char*>(item.recordDate), sizeof(item.recordDate), record.date, _TRUNCATE);
       char number[16] = {};
       item.itemId = _itoa(record.itemId, number, 10);
       item.identified = record.identified;
