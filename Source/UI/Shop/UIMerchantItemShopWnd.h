@@ -37,7 +37,7 @@ public:
   /* 010C */ int buyingShop;
   /* 0110 */ std::uint32_t startTick;
   /* 0114 */ std::uint32_t duration;
-  /* 0118 */ int footerHeight;
+  /* 0118 */ unsigned int footerHeight;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

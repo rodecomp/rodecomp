@@ -40,7 +40,7 @@ public:
   /* 0110 */ std::uint32_t startTick;
   /* 0114 */ std::uint32_t duration;
   /* 0118 */ UIBasicButton* actionButton;
-  /* 011C */ int footerHeight;
+  /* 011C */ unsigned int footerHeight;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

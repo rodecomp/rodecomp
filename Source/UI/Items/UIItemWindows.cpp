@@ -716,7 +716,7 @@ int UIMerchantItemMyShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       const int newHeight = (height - 120) / 32 * 32 + 120;
       if (newWidth != this->geometry.width || newHeight != this->geometry.height) {
         this->Resize(newWidth, newHeight);
-        this->visibleRows = static_cast<unsigned int>(newHeight - this->footerHeight - 17) / 32;
+        this->visibleRows = (newHeight - this->footerHeight - 17) / 32;
         this->columns = (newWidth - 40) / 32;
         this->resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
         this->scrollBar->Move(this->geometry.width - 15, 14);
@@ -3820,7 +3820,7 @@ void UIMerchantItemShopWnd::OnCreate(int width, int height) {
     this->AddChild(this->notice);
   }
 
-  const unsigned rows = static_cast<unsigned>(height - this->footerHeight - 17) / 32;
+  const unsigned rows = (height - this->footerHeight - 17) / 32;
   this->visibleRows = rows;
   this->columns = 1;
   this->nonItemHeight = this->geometry.height - rows * 32;
@@ -5982,7 +5982,7 @@ int UIMerchantItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       const int newHeight = (height - 120) / 32 * 32 + 120;
       if (newWidth != this->geometry.width || newHeight != this->geometry.height) {
         this->Resize(newWidth, newHeight);
-        this->visibleRows = static_cast<unsigned>(newHeight - this->footerHeight - 17) / 32;
+        this->visibleRows = (newHeight - this->footerHeight - 17) / 32;
       }
 
       g_windowMgr.StoreSnapRectangle(this);
@@ -6165,7 +6165,7 @@ void UIMerchantItemMyShopWnd::OnCreate(int width, int height) {
   }
 
   this->columns = (width - 40) / 32;
-  this->visibleRows = static_cast<unsigned>(height - this->footerHeight - 17) / 32;
+  this->visibleRows = (height - this->footerHeight - 17) / 32;
   this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
 }
 
@@ -9443,15 +9443,15 @@ void UIMerchantItemShopWnd::Paint() {
     return;
   }
 
-  int rows = static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) / 8 +
-             (static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) % 8 != 0);
+  int rows = (this->geometry.height - this->footerHeight - 17) / 8 +
+             ((this->geometry.height - this->footerHeight - 17) % 8 != 0);
   for (int i = 0; i < rows; ++i) {
     auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_left.bmp")));
     this->DrawBitmap(0, i * 8 + 17, left, false);
   }
 
-  rows = static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) / 8 +
-         (static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) % 8 != 0);
+  rows = (this->geometry.height - this->footerHeight - 17) / 8 +
+         ((this->geometry.height - this->footerHeight - 17) % 8 != 0);
   for (int i = 0; i < rows; ++i) {
     auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\itemwin_right.bmp")));
     this->DrawBitmap(this->geometry.width - right->image.width, i * 8 + 17, right, false);
@@ -9462,15 +9462,15 @@ void UIMerchantItemShopWnd::Paint() {
     g_skinInfo.PaletteChannels(2, 2, red, green, blue);
     const int fillWidth = (this->geometry.width - 60) % 32;
     this->FillRegion(20, 17, fillWidth, this->geometry.height - this->footerHeight - 17, RGB(red, green, blue));
-    const unsigned fillHeight = static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) % 32;
-    const unsigned fillY = static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) / 32 * 32 + 17;
+    const unsigned fillHeight = (this->geometry.height - this->footerHeight - 17) % 32;
+    const unsigned fillY = (this->geometry.height - this->footerHeight - 17) / 32 * 32 + 17;
     this->FillRegion(20, fillY, this->geometry.width - 24, fillHeight, RGB(red, green, blue));
   }
   this->DrawButtonBar(this->alternateButtonBar != 0 ? 2 : 0, 0, 1);
 
   {
     const int columns = (this->geometry.width - 40) / 32;
-    const unsigned slotRows = static_cast<unsigned>(this->geometry.height - this->footerHeight - 17) / 32;
+    const unsigned slotRows = (this->geometry.height - this->footerHeight - 17) / 32;
     for (unsigned i = 0; i < slotRows; ++i) {
       this->DrawItemSlotFrame(40, i * 32 + 17);
     }
