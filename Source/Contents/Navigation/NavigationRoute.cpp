@@ -1096,25 +1096,6 @@ void CNaviData::Clear() {
   this->entries.clear();
 }
 
-// OFFSET: 0x00B8CD60
-// FUNCTION: fn_19430
-CNavi_Object::~CNavi_Object() {
-  this->id = -1;
-  this->type = NAVIGATION_OBJECT_NPC;
-  this->index = -1;
-  this->name.clear();
-  this->title.clear();
-  this->cell.first = 0;
-  this->cell.second = 0;
-  this->info = nullptr;
-  this->links.erase(this->links.begin(), this->links.end());
-}
-
-// OFFSET: 0x00B8CE30
-// FUNCTION: fn_19431
-NavigationTargetLook::~NavigationTargetLook() {
-}
-
 // OFFSET: 0x00B98E40
 // FUNCTION: fn_19610
 bool CNavigationManager::SavedTargetText(char* out, int size) {

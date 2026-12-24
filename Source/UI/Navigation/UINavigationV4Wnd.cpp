@@ -709,8 +709,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   }
 
   CNavi_Object* target = static_cast<CNavi_Object*>(g_navigationManager.GetCurrentTarget().object);
-  static_assert(sizeof(NavigationTargetLook) == sizeof(target->look));
-  NavigationTargetLook look = reinterpret_cast<const NavigationTargetLook&>(target->look);
+  NaviNpcLook look = target->look;
   if (!look.job) {
     owner->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, x, y, width, height, 1500, true, background);
     return;
