@@ -45,7 +45,8 @@ void DeviceStateDX9::Initialize(IDirect3DDevice9* value) {
 // OFFSET: 0x00550C00
 // FUNCTION: fn_01993
 void DeviceStateDX9::Begin() {
-  for (int stage = 0; stage < 2; ++stage) {
+  constexpr int textureStageCount = static_cast<int>(sizeof(this->textures) / sizeof(this->textures[0]));
+  for (int stage = 0; stage < textureStageCount; ++stage) {
     this->textures[stage] = nullptr;
     this->device->SetTexture(stage, nullptr);
   }
