@@ -53,7 +53,7 @@ void CCURLPostHander::Close() {
 // OFFSET: 0x005E9960
 // FUNCTION: fn_03958
 int CCURLPostHander::AddField(std::string name, std::string value, int type) {
-  return g_curlMgr->formAdd(&this->m_form, &this->m_last, 1, name.c_str(), type, value.c_str(), 17);
+  return g_curlMgr->formAdd(&this->m_form, &this->m_last, CURLFORM_COPYNAME, name.c_str(), type, value.c_str(), CURLFORM_END);
 }
 
 // OFFSET: 0x005E9AF0
@@ -71,17 +71,17 @@ std::size_t __cdecl CCURLPostHander::WriteResponse(char* data, std::size_t size,
 // FUNCTION: fn_03960
 int CCURLPostHander::Perform() {
   if (!this->m_easy) {
-    return 2;
+    return CURLE_FAILED_INIT;
   }
 
-  g_curlMgr->easySetopt(this->m_easy, 10002, this->m_url.c_str());
-  g_curlMgr->easySetopt(this->m_easy, 10023, this->m_headers);
-  g_curlMgr->easySetopt(this->m_easy, 47, 1L);
-  g_curlMgr->easySetopt(this->m_easy, 10024, this->m_form);
-  g_curlMgr->easySetopt(this->m_easy, 20011, WriteResponse);
-  g_curlMgr->easySetopt(this->m_easy, 10001, &this->m_response);
-  g_curlMgr->easySetopt(this->m_easy, 13, 3L);
-  g_curlMgr->easySetopt(this->m_easy, 78, 3L);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_URL, this->m_url.c_str());
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_HTTPHEADER, this->m_headers);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_POST, 1L);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_HTTPPOST, this->m_form);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_WRITEFUNCTION, WriteResponse);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_WRITEDATA, &this->m_response);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_TIMEOUT, 3L);
+  g_curlMgr->easySetopt(this->m_easy, CURLOPT_CONNECTTIMEOUT, 3L);
 
   return g_curlMgr->easyPerform(this->m_easy);
 }
@@ -90,6 +90,6 @@ int CCURLPostHander::Perform() {
 // FUNCTION: fn_03959
 long CCURLPostHander::ResponseCode() {
   long code;
-  g_curlMgr->easyGetinfo(this->m_easy, 2097154, &code);
+  g_curlMgr->easyGetinfo(this->m_easy, CURLINFO_RESPONSE_CODE, &code);
   return code;
 }

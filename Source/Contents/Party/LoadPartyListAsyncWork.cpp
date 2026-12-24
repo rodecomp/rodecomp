@@ -67,52 +67,52 @@ bool CLoadPartyListAsyncWork::Execute() {
   StringFormat(page, sizeof(page), _TRUNCATE, "%d", this->m_page);
   const std::string world = CCURLMgr::GetInstance()->ToUtf8(this->m_world);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY_TEXT("GID", 0x2F2701A7E56D3D89ULL), character, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x6B3301E1A3079125ULL), account, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x71B7691737C5A1AFULL), world, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0xC39FB559A17D3963ULL), this->m_token, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("GID", 0x2F2701A7E56D3D89ULL), character, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x6B3301E1A3079125ULL), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x71B7691737C5A1AFULL), world, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0xC39FB559A17D3963ULL), this->m_token, CURLFORM_COPYCONTENTS);
 
   switch (this->m_search) {
   case AGENCY_LIST_BROWSE: {
-    handler.AddField(OBFUSCATE_KEY_TEXT("page", 0x2B8725D7E95325F5ULL), page, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("page", 0x2B8725D7E95325F5ULL), page, CURLFORM_COPYCONTENTS);
     break;
   }
   case AGENCY_LIST_SEARCH: {
     char minimum[10] = {};
     StringFormat(minimum, sizeof(minimum), _TRUNCATE, "%d", this->m_filter.minimumLevel);
-    handler.AddField(OBFUSCATE_KEY_TEXT("MinLV", 0x899D11BB83695B0DULL), minimum, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("MinLV", 0x899D11BB83695B0DULL), minimum, CURLFORM_COPYCONTENTS);
     char maximum[10] = {};
     StringFormat(maximum, sizeof(maximum), _TRUNCATE, "%d", this->m_filter.maximumLevel);
-    handler.AddField(OBFUSCATE_KEY_TEXT("MaxLV", 0xBDADDD87C5A50B6BULL), maximum, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("MaxLV", 0xBDADDD87C5A50B6BULL), maximum, CURLFORM_COPYCONTENTS);
 
     if (this->m_filter.tanker) {
-      handler.AddField(OBFUSCATE_KEY_TEXT("Tanker", 0x7989830DE73B9DBDULL), OBFUSCATE_KEY_TEXT("1", 0x5FFD7FABB5D1EF57ULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Tanker", 0x7989830DE73B9DBDULL), OBFUSCATE_KEY_TEXT("1", 0x5FFD7FABB5D1EF57ULL), CURLFORM_COPYCONTENTS);
     }
 
     if (this->m_filter.dealer) {
-      handler.AddField(OBFUSCATE_KEY_TEXT("Dealer", 0xA7471985F93F9BDFULL), OBFUSCATE_KEY_TEXT("1", 0xF535E561137F138DULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Dealer", 0xA7471985F93F9BDFULL), OBFUSCATE_KEY_TEXT("1", 0xF535E561137F138DULL), CURLFORM_COPYCONTENTS);
     }
 
     if (this->m_filter.healer) {
-      handler.AddField(OBFUSCATE_KEY_TEXT("Healer", 0xD3E5516F89F161D1ULL), OBFUSCATE_KEY_TEXT("1", 0x01E7898D9D235DDFULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Healer", 0xD3E5516F89F161D1ULL), OBFUSCATE_KEY_TEXT("1", 0x01E7898D9D235DDFULL), CURLFORM_COPYCONTENTS);
     }
 
     if (this->m_filter.assist) {
-      handler.AddField(OBFUSCATE_KEY_TEXT("Assist", 0x0DF5B33D9F21EB79ULL), OBFUSCATE_KEY_TEXT("1", 0x9DEFC105A1EB2F71ULL), 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Assist", 0x0DF5B33D9F21EB79ULL), OBFUSCATE_KEY_TEXT("1", 0x9DEFC105A1EB2F71ULL), CURLFORM_COPYCONTENTS);
     }
 
     if (this->m_filter.type != 0) {
       char type[10] = {};
       StringFormat(type, sizeof(type), _TRUNCATE, "%d", this->m_filter.type);
-      handler.AddField(OBFUSCATE_KEY_TEXT("Type", 0x6961FF056999A303ULL), type, 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Type", 0x6961FF056999A303ULL), type, CURLFORM_COPYCONTENTS);
     }
 
     if (!this->m_filter.memo.empty()) {
       std::string memo = CCURLMgr::GetInstance()->ToUtf8(this->m_filter.memo);
-      handler.AddField(OBFUSCATE_KEY_TEXT("Memo", 0xBD3F430159B551FDULL), memo, 4);
+      handler.AddField(OBFUSCATE_KEY_TEXT("Memo", 0xBD3F430159B551FDULL), memo, CURLFORM_COPYCONTENTS);
     }
 
-    handler.AddField(OBFUSCATE_KEY_TEXT("page", 0xC7FB6DF18577D34BULL), page, 4);
+    handler.AddField(OBFUSCATE_KEY_TEXT("page", 0xC7FB6DF18577D34BULL), page, CURLFORM_COPYCONTENTS);
     break;
   }
   }

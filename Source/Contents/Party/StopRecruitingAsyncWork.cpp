@@ -62,10 +62,10 @@ bool CStopRecruitingAsyncWork::Execute() {
   StringFormat(master, sizeof(master), _TRUNCATE, "%lu", this->m_masterAccountId);
   const std::string world = CCURLMgr::GetInstance()->ToUtf8(this->m_world);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x050505679903579BULL), account, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0xDD3913D5D7F97BE1ULL), world, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xBF2B4B31397FF5A7ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_BYTES_TEXT("MasterAID", 0x83EFBFBB37EDBDBDULL), master, 4);
+  handler.AddField(OBFUSCATE_BYTES_TEXT("AID", 0x050505679903579BULL), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_BYTES_TEXT("WorldName", 0xDD3913D5D7F97BE1ULL), world, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_BYTES_TEXT("AuthToken", 0xBF2B4B31397FF5A7ULL), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_BYTES_TEXT("MasterAID", 0x83EFBFBB37EDBDBDULL), master, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() != 0) {
     this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_BYTES_TEXT("fail", 0x39FF7FB50DEB998FULL)), sourceFile, 92);

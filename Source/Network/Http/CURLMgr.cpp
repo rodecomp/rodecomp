@@ -40,7 +40,7 @@ bool CCURLMgr::Load() {
   this->formFree = reinterpret_cast<decltype(formFree)>(GetProcAddress(m_module, "curl_formfree"));
   this->slistFreeAll = reinterpret_cast<decltype(slistFreeAll)>(GetProcAddress(m_module, "curl_slist_free_all"));
   this->easyGetinfo = reinterpret_cast<decltype(easyGetinfo)>(GetProcAddress(m_module, "curl_easy_getinfo"));
-  this->globalInit(3);
+  this->globalInit(CURL_GLOBAL_ALL);
 
   return true;
 }

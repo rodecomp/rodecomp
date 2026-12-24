@@ -8,6 +8,30 @@
 struct curl_slist;
 struct curl_httppost;
 
+constexpr long CURL_GLOBAL_ALL = 3;
+
+enum CURLcode : int { CURLE_FAILED_INIT = 2 };
+
+enum CURLformoption : int {
+  CURLFORM_COPYNAME = 1,
+  CURLFORM_COPYCONTENTS = 4,
+  CURLFORM_FILE = 10,
+  CURLFORM_END = 17,
+};
+
+enum CURLoption : int {
+  CURLOPT_TIMEOUT = 13,
+  CURLOPT_POST = 47,
+  CURLOPT_CONNECTTIMEOUT = 78,
+  CURLOPT_WRITEDATA = 10001,
+  CURLOPT_URL = 10002,
+  CURLOPT_HTTPHEADER = 10023,
+  CURLOPT_HTTPPOST = 10024,
+  CURLOPT_WRITEFUNCTION = 20011,
+};
+
+enum CURLINFO : int { CURLINFO_RESPONSE_CODE = 0x200002 };
+
 class CCURLMgr {
 public:
   CCURLMgr();

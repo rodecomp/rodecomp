@@ -61,10 +61,10 @@ bool CLoadMyPartyAsyncWork::Execute() {
   StringFormat(character, sizeof(character), _TRUNCATE, "%lu", this->m_characterId);
   const std::string world = CCURLMgr::GetInstance()->ToUtf8(this->m_world);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_TEXT("AID", 0x3375B1C7DBB5FD55ULL), account, 4);
-  handler.AddField(OBFUSCATE_TEXT("GID", 0x1D6D75EDE7CD311FULL), character, 4);
-  handler.AddField(OBFUSCATE_SOURCE_TEXT("WorldName", 0x59278F63D79F3DA1ULL), world, 4);
-  handler.AddField(OBFUSCATE_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, 4);
+  handler.AddField(OBFUSCATE_TEXT("AID", 0x3375B1C7DBB5FD55ULL), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_TEXT("GID", 0x1D6D75EDE7CD311FULL), character, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_SOURCE_TEXT("WorldName", 0x59278F63D79F3DA1ULL), world, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_TEXT("AuthToken", 0x812BE72BCD5707B7ULL), this->m_token, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() != 0) {
     this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_TEXT("fail", 0xD3755DD95F47A909ULL)), sourceFile, 92);
