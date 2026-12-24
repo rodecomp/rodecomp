@@ -659,9 +659,10 @@ void CUIVScrollBar::Show(int visible) {
 // OFFSET: 0x009F25C0
 // FUNCTION: fn_14717
 void CUIVScrollBar::UpdateThumb() {
+  constexpr int minimumThumbLength = 1;
   if (this->thumb->resizable) {
     const int length = static_cast<int>((static_cast<float>(this->visible) / static_cast<float>(this->total)) * static_cast<float>(this->trackLength));
-    this->thumb->Resize(this->geometry.width, length > 1 ? length : 1);
+    this->thumb->Resize(this->geometry.width, length > minimumThumbLength ? length : minimumThumbLength);
     const float offset = (static_cast<float>(this->trackLength) / static_cast<float>(this->total)) * static_cast<float>(this->position);
     this->thumb->Move(0, static_cast<int>(offset + static_cast<float>(this->upButton->geometry.height)));
   } else if (this->total - this->visible <= 0) {
@@ -1707,9 +1708,10 @@ void CUIHScrollBar::OnWheel(int value) {
 // OFFSET: 0x009EE290
 // FUNCTION: fn_14604
 void CUIHScrollBar::UpdateThumb() {
+  constexpr int minimumThumbLength = 1;
   if (this->thumb->resizable) {
     const int length = static_cast<int>((static_cast<float>(this->visible) / static_cast<float>(this->total)) * static_cast<float>(this->trackLength));
-    this->thumb->Resize(length > 1 ? length : 1, this->geometry.height);
+    this->thumb->Resize(length > minimumThumbLength ? length : minimumThumbLength, this->geometry.height);
     const float offset = (static_cast<float>(this->trackLength) / static_cast<float>(this->total)) * static_cast<float>(this->position);
     this->thumb->Move(static_cast<int>(offset + static_cast<float>(this->upButton->geometry.width)), 0);
   } else if (this->total - this->visible <= 0) {
