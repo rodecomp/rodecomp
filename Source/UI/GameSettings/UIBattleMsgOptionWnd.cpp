@@ -77,7 +77,7 @@ UIBattleMsgOptionWnd::UIBattleMsgOptionWnd() : UIFrameWnd(0) {
 // FUNCTION: fn_12636
 void UIBattleMsgOptionWnd::OnCreate(int, int height) {
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  this->m_scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->m_scrollBar);
   this->AddBaseButton();
   this->AddCloseButton("ESC", 0);

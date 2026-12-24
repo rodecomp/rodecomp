@@ -9,6 +9,7 @@
 #include "File/ShortcutFilename.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Utility/Text/FormatString.h"
 
 #include <string>
@@ -32,9 +33,9 @@ void UIEscOptionWnd::OnCreate(int, int) {
   for (int i = 0; i < 7; ++i) {
     this->m_buttons[i] = new UIBitmapButton();
 
-    this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), 0, 0);
-    this->m_buttons[i]->SetBitmap((prefix + names[i] + "b.bmp").c_str(), 1, 0);
-    this->m_buttons[i]->SetBitmap((prefix + names[i] + "c.bmp").c_str(), 2, 0);
+    this->m_buttons[i]->SetBitmap((prefix + names[i] + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_buttons[i]->SetBitmap((prefix + names[i] + "b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_buttons[i]->SetBitmap((prefix + names[i] + "c.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_buttons[i]->SetSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
     this->m_buttons[i]->Move(-100, -100);
     this->m_buttons[i]->SetId(ids[i]);

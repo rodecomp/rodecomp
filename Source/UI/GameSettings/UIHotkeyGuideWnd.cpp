@@ -216,9 +216,9 @@ void UIHotkeyGuideWnd::OnCreate(int, int) {
   }
 
   UIBmpTextButton* settings = new UIBmpTextButton();
-  settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_normal.bmp", 0, 0);
-  settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_over.bmp", 1, 0);
-  settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_press.bmp", 2, 0);
+  settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_over.bmp", BUTTON_STATE_HOVER, 0);
+  settings->SetBitmap("유저인터페이스\\hotkey_guide\\bt_keysettings_press.bmp", BUTTON_STATE_PRESSED, 0);
   settings->SetSize(settings->BitmapWidth(), settings->BitmapHeight());
   settings->SetText(LookupMessage(MSI_HOTKEY_SETTING));
   settings->Move(763, 462);

@@ -16,6 +16,7 @@
 #include "Render/DeviceContext/DCSurface.h"
 #include "Script/LuaScript.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/InputFocus.h"
@@ -63,9 +64,9 @@ void UIEmotionWnd::OnCreate(int, int) {
   {
     std::string path = "유저인터페이스\\";
     this->viewButton = new UIBitmapButton();
-    this->viewButton->SetBitmap((path + "btn_view" + ".bmp").c_str(), 0, 0);
-    this->viewButton->SetBitmap((path + "btn_view_a" + ".bmp").c_str(), 1, 0);
-    this->viewButton->SetBitmap((path + "btn_view_b" + ".bmp").c_str(), 2, 0);
+    this->viewButton->SetBitmap((path + "btn_view" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->viewButton->SetBitmap((path + "btn_view_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->viewButton->SetBitmap((path + "btn_view_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->viewButton->SetSize(this->viewButton->BitmapWidth(), this->viewButton->BitmapHeight());
     this->viewButton->Move(this->geometry.width - 50, this->geometry.height - 25);
     this->viewButton->SetId(ID_OPEN_EMOTIONLIST);

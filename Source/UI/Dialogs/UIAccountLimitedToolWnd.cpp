@@ -11,6 +11,7 @@
 #include "Network/Packets/PacketLengths.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/UITextViewer.h"
@@ -129,10 +130,10 @@ void UIAccountLimitedToolWnd::OnCreate(int, int) {
     const std::string prefix = "유저인터페이스\\";
     for (int i = 0; i < 3; ++i) {
       this->m_buttons[i] = new UIBitmapButton();
-      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][0] + ".bmp").c_str(), 0, 0);
-      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][1] + ".bmp").c_str(), 1, 0);
-      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][2] + ".bmp").c_str(), 2, 0);
-      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][3] + ".bmp").c_str(), 3, 0);
+      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
+      this->m_buttons[i]->SetBitmap((prefix + buttonNames[i][3] + ".bmp").c_str(), BUTTON_STATE_DISABLED, 0);
       this->m_buttons[i]->SetSize(this->m_buttons[i]->BitmapWidth(), this->m_buttons[i]->BitmapHeight());
       this->m_buttons[i]->Move(buttonPositions[i][0], buttonPositions[i][1]);
       this->m_buttons[i]->SetId(buttonIds[i]);
