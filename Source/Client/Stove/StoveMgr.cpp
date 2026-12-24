@@ -1,6 +1,7 @@
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMessage.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Utility/Cipher/EncryptedName.h"
@@ -182,7 +183,7 @@ CUpdateWindowScheduler::CUpdateWindowScheduler(const std::uint64_t& timestamp, c
 void CUpdateWindowScheduler::Process(const std::uint64_t&) {
   UIWindow* current = g_windowMgr.LookupWindow(this->windowId);
   if (current && current == this->window) {
-    current->SendMsg(nullptr, 60, 0, 0, 0, 0);
+    current->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
 
   this->active = false;
@@ -256,8 +257,8 @@ void ShutdownCallback::operator()(Stove::PCSDK::CallbackResult callbackResult, S
       const char* caption = OBFUSCATE_KEY_TEXT("메시지", 0x91E147EBBD47C39FULL);
       MessageBoxA(hWnd, message.c_str(), caption, MB_OK);
       g_modeMgr.currentMode->SendMsg(MM_QUIT, 0, 0, 0, 0);
-    } else if (g_modeMgr.state == 0) {
-      g_windowMgr.Confirm(message.c_str(), 0, true, true, 0, "메시지", 280, 120, 0);
+    } else if (g_modeMgr.state == MT_LOGIN) {
+      g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0);
     } else {
       UIBroadcastBalloon* balloonWindow = g_modeMgr.GetGameMode()->EnsureBroadcastBalloon();
       if (balloonWindow != nullptr) {
@@ -652,7 +653,7 @@ void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
     const auto& verbSource = verbSourceText.data;
     const char* verb = OBFUSCATE_DECRYPT(0x9B17C9EFDBB39F2FULL, verbSource);
     ShellExecuteA(nullptr, verb, file, parameters, nullptr, SW_SHOWNORMAL);
-    if (g_windowMgr.Confirm(PurchaseCheckingMessage()().Text(), 2, true, false, 0, "메시지", 250, 170, 0) == ID_YES) {
+    if (g_windowMgr.Confirm(PurchaseCheckingMessage()().Text(), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 250, 170, 0) == ID_YES) {
       IAP_ConfirmPurchase(this->m_purchaseId, OnStovePurchaseConfirmed);
       this->WaitForCallback();
     }
