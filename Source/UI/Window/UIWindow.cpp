@@ -2109,8 +2109,8 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
       current = g_serverLanguage->NextChar(glyphStart, static_cast<int>(end - glyphStart));
       const int length = static_cast<int>(current - glyphStart);
 
-      extent = (extent + this->TextWidth(glyphStart, length, 0, 12, 0, 0));
-      count = (count + length);
+      extent += this->TextWidth(glyphStart, length, 0, 12, 0, 0);
+      count += length;
 
       if (length == 1 && (*glyphStart == '\r' || *glyphStart == '\n')) {
         this->TextWidth("\n", 1, 0, 12, 0, 0);
