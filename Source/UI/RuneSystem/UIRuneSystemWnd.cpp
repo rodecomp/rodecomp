@@ -199,7 +199,7 @@ void UIRuneSetReWard::Paint() {
 // OFFSET: 0x0081A1D0
 // FUNCTION: fn_10184
 void UIRuneSystemTab::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString(this->m_label.c_str(), this->geometry.state).c_str()))), false);
+  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString(this->m_bitmapFormat.c_str(), this->geometry.state).c_str()))), false);
 }
 
 // OFFSET: 0x0081BD10
@@ -627,7 +627,7 @@ int UIRuneSetReWard::SendMsg(
 int UIRuneSystemTab::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::intptr_t, std::intptr_t, std::intptr_t) {
   switch (message) {
   case UM_SET_BITMAP:
-    this->m_label = reinterpret_cast<const char*>(argument1);
+    this->m_bitmapFormat = reinterpret_cast<const char*>(argument1);
     this->Invalidate();
     return 0;
   case UM_TAB:
@@ -1563,7 +1563,7 @@ void UIRune_ViewInfo::Paint() {
 
 // OFFSET: 0x00814BC0
 // FUNCTION: fn_10136
-UIRuneSystemTab::UIRuneSystemTab() : UIWindow(0), m_count(4), m_label("유저인터페이스\\runesystem\\runesystam_tab_%d.bmp") {
+UIRuneSystemTab::UIRuneSystemTab() : UIWindow(0), m_count(4), m_bitmapFormat("유저인터페이스\\runesystem\\runesystam_tab_%d.bmp") {
   this->geometry.state = 0;
 }
 
@@ -2019,7 +2019,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_tab->SetSize(196, 26);
   this->m_tab->SendMsg(this->m_tab, UM_TAB, 3, 0, 0, 0);
   this->m_tab->Move(384, 1);
-  this->m_tab->m_label = "유저인터페이스\\runesystem\\runeset_tab_%d.bmp";
+  this->m_tab->m_bitmapFormat = "유저인터페이스\\runesystem\\runeset_tab_%d.bmp";
 
   this->m_gauge = new UIGage_Circle();
   this->AddChild(this->m_gauge);
