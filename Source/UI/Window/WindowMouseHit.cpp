@@ -28,8 +28,6 @@
 #include "UI/Skill/UINewSkillListWnd.h"
 #include "UI/Text/UITextViewer.h"
 
-#include <algorithm>
-
 // INLINED
 static MessengerMember PartyMember(UIMiniPartyWnd* window) {
   return window->m_member;
@@ -45,11 +43,6 @@ static __forceinline void PromoteWindowId(UIWindowMgr* manager, int id) {
       break;
     }
   }
-}
-
-// INLINED
-static std::list<UIWindow*>::iterator FindRendered(UIWindowMgr* manager, UIWindow* window) {
-  return std::find(manager->rendered.begin(), manager->rendered.end(), window);
 }
 
 // INLINED
@@ -75,10 +68,12 @@ static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) 
     PromoteWindowId(manager, companion);
   }
 
-  const auto entry = FindRendered(manager, window);
-  if (entry != manager->rendered.end()) {
-    manager->rendered.erase(entry);
-    manager->rendered.push_back(window);
+  for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
+    if (*entry == window) {
+      manager->rendered.erase(entry);
+      manager->rendered.push_back(window);
+      break;
+    }
   }
 }
 
@@ -318,8 +313,7 @@ int UIWindowMgr::ProcessMouse() {
       WindowScreenPosition(window, left, top);
 
       if (g_mouse.buttons[0] == 4 && (g_replayAnimationScaling == 0 || g_modeMgr.state == MT_LOGIN)) {
-        POINT local = {x - left, y - top};
-        window->OnLBtnDblClk(local.x, local.y);
+        window->OnLBtnDblClk(x - left, y - top);
       }
 
       if (g_mouse.buttons[1] == 4) {
