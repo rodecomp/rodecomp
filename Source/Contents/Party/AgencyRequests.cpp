@@ -63,7 +63,7 @@ void CAdventurerAgencyMgr::RequestChangeMaster(std::uint32_t targetAccountId, st
   const std::uint32_t character = g_session.m_gid;
   const std::uint32_t account = g_session.m_aid;
   manager->ChangePartyMaster(
-    account, character, std::string(g_session.DecodePlayerName()), targetAccountId, targetCharacterId, targetName, std::string(g_session.m_accountName.c_str()),
+    account, character, std::string(g_session.DecodePlayerName()), targetAccountId, targetCharacterId, targetName, std::string(g_session.m_worldName.c_str()),
     this->ServiceUrl(AGENCY_SERVICE_CHANGE_MASTER), std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16)
   );
   ++this->pending;
@@ -76,7 +76,7 @@ void CAdventurerAgencyMgr::RequestMyParty() {
   const std::uint32_t character = g_session.m_gid;
   const std::uint32_t account = g_session.m_aid;
   manager->LoadMyParty(
-    account, character, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_MY_PARTY),
+    account, character, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_MY_PARTY),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16)
   );
   ++this->pending;
@@ -142,7 +142,7 @@ void CAdventurerAgencyMgr::RequestList(int page) {
   const std::uint32_t character = g_session.m_gid;
   const std::uint32_t account = g_session.m_aid;
   manager->LoadPartyList(
-    account, character, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_LIST),
+    account, character, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_LIST),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), AGENCY_LIST_BROWSE, CAdvenPartyInfo(), page
   );
   ++this->pending;
@@ -155,7 +155,7 @@ void CAdventurerAgencyMgr::RequestInfo(std::uint32_t queryAccountId) {
   const std::uint32_t character = g_session.m_gid;
   const std::uint32_t account = g_session.m_aid;
   manager->LoadPartyInfo(
-    account, character, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_INFO),
+    account, character, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_INFO),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), queryAccountId
   );
   ++this->pending;
@@ -239,7 +239,7 @@ void CAdventurerAgencyMgr::RequestRegistration(const CAdvenPartyInfo& info) {
   const std::uint32_t character = g_session.m_gid;
   const std::uint32_t account = g_session.m_aid;
   manager->RegisterParty(
-    account, character, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_REGISTER),
+    account, character, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_REGISTER),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), info
   );
   ++this->pending;
@@ -252,7 +252,7 @@ void CAdventurerAgencyMgr::RequestSearch(const CAdvenPartyInfo& filter, int page
   const std::uint32_t character = g_session.m_gid;
   const std::uint32_t account = g_session.m_aid;
   manager->LoadPartyList(
-    account, character, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_SEARCH),
+    account, character, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_SEARCH),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), AGENCY_LIST_SEARCH, filter, page
   );
   ++this->pending;
@@ -265,7 +265,7 @@ void CAdventurerAgencyMgr::RequestStop(std::uint32_t masterAccountId) {
   CAsyncWorkMgr* manager = g_asyncWorkMgr;
   const std::uint32_t account = g_session.m_aid;
   manager->StopRecruiting(
-    account, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_DELETE),
+    account, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_DELETE),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), masterAccountId
   );
   ++this->pending;
@@ -281,7 +281,7 @@ void CAdventurerAgencyMgr::RequestStop() {
   this->masterAccountId = g_session.m_aid;
   CAsyncWorkMgr* manager = g_asyncWorkMgr;
   manager->StopRecruiting(
-    g_session.m_aid, std::string(g_session.m_accountName.c_str()), this->ServiceUrl(AGENCY_SERVICE_DELETE),
+    g_session.m_aid, std::string(g_session.m_worldName.c_str()), this->ServiceUrl(AGENCY_SERVICE_DELETE),
     std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), g_session.m_aid
   );
   ++this->pending;

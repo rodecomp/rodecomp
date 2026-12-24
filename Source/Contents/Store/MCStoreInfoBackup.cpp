@@ -180,7 +180,7 @@ void CMCStoreInfoBackup::Save(int type) {
     Json::StyledWriter writer;
     const std::string response = writer.write(root);
     CAsyncWorkMgr* mgr = g_asyncWorkMgr;
-    mgr->SaveStore(g_session.m_aid, g_session.m_gid, std::string(g_session.m_accountName.c_str()), this->SaveUrl(),
+    mgr->SaveStore(g_session.m_aid, g_session.m_gid, std::string(g_session.m_worldName.c_str()), this->SaveUrl(),
                               std::string(g_session.m_webAuthToken, 16), response, this->type);
 
     ++this->pendingSaves;

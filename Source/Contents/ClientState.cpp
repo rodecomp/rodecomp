@@ -184,9 +184,9 @@ std::uint32_t CSession::ReadReplayStats(const std::vector<unsigned char>& data) 
       std::memcpy(&this->sessionFlag, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_STATS_ACCOUNT_NAME:
-      this->m_accountName.resize(header.bytes);
-      std::memcpy(this->m_accountName.data(), data.data() + offset, header.bytes);
+    case REPLAY_CHUNK_STATS_WORLD_NAME:
+      this->m_worldName.resize(header.bytes);
+      std::memcpy(this->m_worldName.data(), data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_STATS_MADOGEAR_TYPE: {
@@ -1382,8 +1382,8 @@ std::uint32_t CSession::ReadReplayCharacter(const std::vector<unsigned char>& da
       std::memcpy(&this->m_bodyState, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
-    case REPLAY_CHUNK_CHARACTER_EFFECT_STATE:
-      std::memcpy(&this->m_effectState, data.data() + offset, header.bytes);
+    case REPLAY_CHUNK_CHARACTER_HEALTH_STATE:
+      std::memcpy(&this->m_healthState, data.data() + offset, header.bytes);
       offset += header.bytes;
       break;
     case REPLAY_CHUNK_CHARACTER_JOB_FLAGS:

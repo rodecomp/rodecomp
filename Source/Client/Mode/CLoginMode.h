@@ -217,7 +217,7 @@ struct CharacterInfo {
   /* 0010 */ std::int64_t jobExp;
   /* 0018 */ std::int32_t jobLevel;
   /* 001C */ std::int32_t bodyState;
-  /* 0020 */ std::int32_t effectState;
+  /* 0020 */ std::int32_t healthState;
   /* 0024 */ std::uint32_t jobFlags;
   /* 0028 */ std::int32_t karma;
   /* 002C */ std::int32_t manner;

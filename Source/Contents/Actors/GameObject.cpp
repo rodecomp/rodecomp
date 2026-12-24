@@ -1253,7 +1253,7 @@ struct PcStandEntry {
   /* 0030 */ int accessory;
   /* 0034 */ int state;
   /* 0038 */ int bodyState;
-  /* 003C */ int effectState;
+  /* 003C */ int healthState;
   /* 0040 */ std::uint32_t stateFlags;
   /* 0044 */ int pkMode;
   /* 0048 */ int shield;
@@ -1288,7 +1288,7 @@ struct PcMoveEntry {
   /* 0034 */ int secondaryWeapon;
   /* 0038 */ int accessory;
   /* 003C */ int bodyState;
-  /* 0040 */ int effectState;
+  /* 0040 */ int healthState;
   /* 0044 */ std::uint32_t stateFlags;
   /* 0048 */ int pkMode;
   /* 004C */ int shield;
@@ -2189,7 +2189,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->destinationCellX = entry->cellX;
     this->destCellY = entry->cellY;
     this->headType = entry->head;
-    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
+    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->healthState, false);
     this->SetState(ST_STAND, 1);
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     break;
@@ -2224,7 +2224,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->destCellY = entry->cellY;
     this->moveSpeed = entry->speed;
     this->headType = entry->head;
-    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
+    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->healthState, false);
     if (Replay::Instance().state == REPLAY_STATE_PLAYBACK_PAUSED) {
       switch (entry->state) {
       case PCSTATE_DEAD:
@@ -2268,7 +2268,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     entry->job = MountedJob(entry->job, entry->stateFlags);
     this->headType = entry->head;
     this->SetSprAct(entry->job, entry->sex, 0);
-    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
+    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->healthState, false);
     this->pkModeOrPetPerformance = entry->pkMode;
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);
@@ -2307,7 +2307,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     entry->job = MountedJob(entry->job, entry->stateFlags);
     this->headType = entry->head;
     this->SetSprAct(entry->job, entry->sex, 1);
-    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->effectState, false);
+    this->SetStatusStates(entry->bodyState, entry->stateFlags, entry->healthState, false);
     this->pkModeOrPetPerformance = entry->pkMode;
     this->SetGuildInfo(entry->guildId, entry->guildVersion);
     this->SetPropensityInfo(entry->honor, entry->virtue);

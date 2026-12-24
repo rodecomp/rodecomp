@@ -152,7 +152,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->accountId = actor->render.accountId;
     entry->speed = static_cast<std::uint16_t>(actor->moveSpeed);
     entry->bodyState = static_cast<std::uint16_t>(actor->bodyState);
-    entry->healthState = static_cast<std::uint16_t>(actor->effectState);
+    entry->healthState = static_cast<std::uint16_t>(actor->healthState);
     entry->effectState = actor->GetStateFlags();
     entry->job = static_cast<std::uint16_t>(actor->GetEffectiveJob(-1));
     entry->head = static_cast<std::uint16_t>(actor->headType);
@@ -210,7 +210,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
     entry->accountId = actor->render.accountId;
     entry->speed = static_cast<std::uint16_t>(actor->moveSpeed);
     entry->bodyState = static_cast<std::uint16_t>(actor->bodyState);
-    entry->healthState = static_cast<std::uint16_t>(actor->effectState);
+    entry->healthState = static_cast<std::uint16_t>(actor->healthState);
     entry->effectState = actor->GetStateFlags();
     entry->job = static_cast<std::uint16_t>(actor->GetEffectiveJob(-1));
     entry->head = static_cast<std::uint16_t>(actor->headType);
@@ -261,7 +261,7 @@ namespace {
     entry.aid = actor->render.accountId;
     entry.speed = static_cast<short>(actor->moveSpeed);
     entry.bodyState = static_cast<short>(actor->bodyState);
-    entry.healthState = static_cast<short>(actor->effectState);
+    entry.healthState = static_cast<short>(actor->healthState);
     entry.effectState = actor->GetStateFlags();
     entry.job = static_cast<short>(actor->GetEffectiveJob(-1));
     entry.head = static_cast<short>(actor->headType);

@@ -27,7 +27,7 @@ void CSession::SetCompressedEmblemImage(const void* data, std::size_t size, std:
     return;
   }
 
-  std::sprintf(path, "%s_%d_*.ebm", this->m_accountName.c_str(), guildId);
+  std::sprintf(path, "%s_%d_*.ebm", this->m_worldName.c_str(), guildId);
   std::list<std::string> names;
   EnumerateFileNames(names, directory, path);
   for (auto nameIt = names.begin(); nameIt != names.end(); ++nameIt) {
@@ -37,7 +37,7 @@ void CSession::SetCompressedEmblemImage(const void* data, std::size_t size, std:
     _unlink(path);
   }
 
-  std::sprintf(filename, "%s%s_%d_%d.ebm", directory, this->m_accountName.c_str(), guildId, version);
+  std::sprintf(filename, "%s%s_%d_%d.ebm", directory, this->m_worldName.c_str(), guildId, version);
   FILE* file = std::fopen(filename, "wb");
   if (file) {
     std::fwrite(data, size, 1, file);

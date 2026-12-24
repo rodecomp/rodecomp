@@ -683,7 +683,7 @@ void CGameActor::ResetState() {
   this->bodyState = OPT1_NONE;
   this->stateFlags = 0;
   this->SetRiding(0);
-  this->effectState = OPT2_NONE;
+  this->healthState = OPT2_NONE;
   this->pkModeOrPetPerformance = 0;
   this->vanishTime = 0;
   this->auraLevel = 0;

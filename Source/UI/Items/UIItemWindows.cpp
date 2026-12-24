@@ -10787,7 +10787,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         button->SetDisabled(1);
         button->Invalidate();
       }
-      g_session.m_storeInfoBackup.Load(g_session.m_aid, g_session.m_gid, std::string(g_session.m_accountName.c_str()), this->mode);
+      g_session.m_storeInfoBackup.Load(g_session.m_aid, g_session.m_gid, std::string(g_session.m_worldName.c_str()), this->mode);
       break;
     case ID_OK: {
       CGameMode* mode = g_modeMgr.GetGameMode();

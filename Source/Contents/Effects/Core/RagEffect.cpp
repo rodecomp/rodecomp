@@ -20695,7 +20695,7 @@ bool CRagEffect::OnProcess3() {
       this->parent->SetColor(-1, value, value, value);
     } else if (this->stateCnt >= 61) {
       CGameActor* actor = static_cast<CGameActor*>(this->parent);
-      if (actor->render.isCharacter != 0 && (actor->effectState & 1) != 0) {
+      if (actor->render.isCharacter != 0 && (actor->healthState & 1) != 0) {
         actor->render.colorLocked = 1;
         this->parent->SetColor(-1, 255, 128, 255);
       }

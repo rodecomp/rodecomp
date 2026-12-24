@@ -13754,7 +13754,7 @@ struct ActorStandEntry {
   // FUNCTION: fn_21558
   ActorStandEntry()
       : job(0), appearanceVariant(0), cellX(0), cellY(0), direction(0), speed(0), xSize(0), ySize(0), weapon(0), shield(0),
-        accessory(0), state(0), bodyState(0), effectState(0), stateFlags(0), pkMode(0), shieldAppearance(0), accessory2(0), accessory3(0),
+        accessory(0), state(0), bodyState(0), healthState(0), stateFlags(0), pkMode(0), shieldAppearance(0), accessory2(0), accessory3(0),
         headPalette(0), bodyPalette(0), headDirection(0), guildId(0), guildVersion(0), honor(0), virtue(0), robe(0), gid(0),
         bodyCostume(0) {
   }
@@ -13779,7 +13779,7 @@ struct ActorStandEntry {
   /* 0030 */ int accessory;
   /* 0034 */ int state;
   /* 0038 */ int bodyState;
-  /* 003C */ int effectState;
+  /* 003C */ int healthState;
   /* 0040 */ std::uint32_t stateFlags;
   /* 0044 */ int pkMode;
   /* 0048 */ int shieldAppearance;
@@ -14254,7 +14254,7 @@ void CGameMode::ReceiveActorStandEntry(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -14352,7 +14352,7 @@ void CGameMode::ReceiveActorStandEntryFont(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -14459,7 +14459,7 @@ void CGameMode::ReceiveActorTypedEntry(const unsigned char* data) {
   entry.shield = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -14572,7 +14572,7 @@ void CGameMode::ReceiveNpcStandEntry(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.shield = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -15782,7 +15782,7 @@ void CGameMode::ReceiveActorStandEntryLegacy(const unsigned char* data) {
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.aid = packet->aid;
@@ -15947,7 +15947,7 @@ void CGameMode::ReceiveActorStandEntryNamedOld(const unsigned char* data) {
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.aid = packet->aid;
   entry.stateFlags = packet->effectState;
@@ -16081,7 +16081,7 @@ void CGameMode::ReceiveActorStandEntryOld(const unsigned char* data) {
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -16213,7 +16213,7 @@ void CGameMode::ReceiveActorStandEntryOld2(const unsigned char* data) {
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -16348,7 +16348,7 @@ void CGameMode::ReceiveActorStandEntryOld3(const unsigned char* data) {
   const std::int64_t weapon = packet->weapon;
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -16487,7 +16487,7 @@ void CGameMode::ReceiveActorStandEntryOld0(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.shield = static_cast<int>(weapon >> 32);
   entry.accessory = packet->accessory;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -16595,7 +16595,7 @@ void CGameMode::ReceiveActorStateEntryNamedOld(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -16728,7 +16728,7 @@ void CGameMode::ReceiveActorStateEntryOld(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -16836,7 +16836,7 @@ void CGameMode::SpawnStandingActor(
   entry.weapon = static_cast<int>(weapon);
   const int shield = static_cast<int>(weapon >> 32);
   entry.accessory = accessory;
-  entry.effectState = healthState;
+  entry.healthState = healthState;
   entry.bodyState = bodyState;
   entry.stateFlags = effectState;
   entry.pkMode = pkMode;
@@ -17117,7 +17117,7 @@ void CGameMode::SpawnStateActor(
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = accessory;
   entry.state = state;
-  entry.effectState = healthState;
+  entry.healthState = healthState;
   entry.bodyState = bodyState;
   entry.stateFlags = effectState;
   entry.pkMode = pkMode;
@@ -17591,7 +17591,7 @@ void CGameMode::ReceiveActorStateEntryLegacy(const unsigned char* data) {
   entry.weapon = static_cast<int>(weapon);
   entry.accessory = packet->accessory;
   entry.state = packet->state;
-  entry.effectState = packet->healthState;
+  entry.healthState = packet->healthState;
   entry.bodyState = packet->bodyState;
   entry.stateFlags = packet->effectState;
   entry.pkMode = packet->pkMode;
@@ -25599,7 +25599,7 @@ void CGameMode::ReceiveAcceptEnterPosition(const unsigned char* data) {
       __time32_t now;
       _time32(&now);
       fprintf(file, "\n");
-      fprintf(file, "server:%s\n", g_session.m_accountName.c_str());
+      fprintf(file, "server:%s\n", g_session.m_worldName.c_str());
       fprintf(file, "ip:%s\n", g_zoneServerEndpoint.address);
       fprintf(file, "map:%s.gat\n", g_session.m_navigationPlayerMap);
       fprintf(file, "time:%s\n\n", _ctime32(&now));
@@ -26007,7 +26007,7 @@ void CGameMode::ReceiveActorStateChange3(const unsigned char* data) {
     actor = this->scene->player;
     this->ApplyStatusIcons(state.bodyState, state.healthState);
     g_session.m_bodyState = state.bodyState;
-    g_session.m_effectState = state.healthState;
+    g_session.m_healthState = state.healthState;
     g_session.m_jobFlags = state.effectState;
     if (g_windowMgr.equipWnd) {
       g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
@@ -26039,7 +26039,7 @@ void CGameMode::ReceiveActorStateChange(const unsigned char* data) {
   if (aid == g_session.m_aid) {
     actor = this->scene->player;
     g_session.m_bodyState = state.bodyState;
-    g_session.m_effectState = state.healthState;
+    g_session.m_healthState = state.healthState;
     g_session.m_jobFlags = state.effectState;
     if (g_windowMgr.equipWnd) {
       g_windowMgr.equipWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);

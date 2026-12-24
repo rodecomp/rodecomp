@@ -2324,7 +2324,7 @@ void CLoginMode::Zc_Accept_Enter3(const AcceptEnterPositionPacket* packet) {
       __time32_t now;
       _time32(&now);
       fprintf(file, "\n");
-      fprintf(file, "server:%s\n", g_session.m_accountName.c_str());
+      fprintf(file, "server:%s\n", g_session.m_worldName.c_str());
       fprintf(file, "ip:%s\n", g_zoneServerEndpoint.address);
       fprintf(file, "map:%s.gat\n", g_session.m_navigationPlayerMap);
       fprintf(file, "time:%s\n\n", _ctime32(&now));
@@ -2366,7 +2366,7 @@ void CLoginMode::Zc_Accept_Enter2(const AcceptEnterPositionPacket* packet) {
       __time32_t now;
       _time32(&now);
       fprintf(file, "\n");
-      fprintf(file, "server:%s\n", g_session.m_accountName.c_str());
+      fprintf(file, "server:%s\n", g_session.m_worldName.c_str());
       fprintf(file, "ip:%s\n", g_zoneServerEndpoint.address);
       fprintf(file, "map:%s.gat\n", g_session.m_navigationPlayerMap);
       fprintf(file, "time:%s\n\n", _ctime32(&now));
@@ -3266,7 +3266,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
         g_session.m_robe = this->characters[i].robe;
         g_session.m_bodyCostume = this->characters[i].bodyCostume;
         g_session.m_bodyState = this->characters[i].bodyState;
-        g_session.m_effectState = this->characters[i].effectState;
+        g_session.m_healthState = this->characters[i].healthState;
         g_session.m_jobFlags = this->characters[i].jobFlags;
         return 0;
       }
@@ -3332,7 +3332,7 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
 
     ServerAddress2* servers = this->serverList;
     if (servers[argument1].address.state != SERVER_ACCESS_PAY) {
-      g_session.m_accountName.assign(servers[argument1].address.name, std::strlen(servers[argument1].address.name));
+      g_session.m_worldName.assign(servers[argument1].address.name, std::strlen(servers[argument1].address.name));
       ConnectionEndpoint endpoint;
       wsprintfA(
         endpoint.address, OBFUSCATE_KEY("%d.%d.%d.%d", 0xF161095D0DE18F95ULL).Text(), servers[this->selectedServer].address.ip & 0xFF,
@@ -3940,7 +3940,7 @@ void CLoginMode::OnChangeState(int value) {
     UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
     tempWaitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
     CAccountLinkedUserDataMgr* userDataMgr = g_accountLinkedUserDataMgr;
-    userDataMgr->Load(g_session.m_aid, g_session.m_accountName);
+    userDataMgr->Load(g_session.m_aid, g_session.m_worldName);
     break;
   }
   case LOGIN_STATE_REQUEST_CREATE_CHARACTER: {
@@ -4001,7 +4001,7 @@ void CLoginMode::OnChangeState(int value) {
   }
   case LOGIN_STATE_CONNECT_ZONE_SERVER: {
     CCharacterLinkedUserDataMgr* userDataMgr = g_characterLinkedUserDataMgr;
-    userDataMgr->Load(g_session.m_aid, g_session.m_gid, g_session.m_accountName);
+    userDataMgr->Load(g_session.m_aid, g_session.m_gid, g_session.m_worldName);
     g_runeSystemMgr->Reset();
     g_session.memorialWindowOpen = 0;
     this->wallpaperName = g_loginWallpaperName;

@@ -71,7 +71,7 @@ void CEmblemDataMgr::RefreshUrls() {
 void CEmblemDataMgr::Download(std::uint32_t guildId, std::uint32_t version) {
   const std::string token(g_session.m_webAuthToken, 16);
   CAsyncWorkMgr* workMgr = g_asyncWorkMgr;
-  workMgr->DownloadEmblem(this->m_downloadUrl, g_session.m_aid, token, g_session.m_accountName, guildId, version);
+  workMgr->DownloadEmblem(this->m_downloadUrl, g_session.m_aid, token, g_session.m_worldName, guildId, version);
 }
 
 // OFFSET: 0x005EB410
@@ -83,7 +83,7 @@ bool CEmblemDataMgr::Upload(std::uint32_t guildId, std::string path) {
 
   std::string token(g_session.m_webAuthToken, 16);
   CAsyncWorkMgr* workMgr = g_asyncWorkMgr;
-  workMgr->UploadEmblem(this->m_uploadUrl, g_session.m_aid, token, g_session.m_accountName, guildId, path);
+  workMgr->UploadEmblem(this->m_uploadUrl, g_session.m_aid, token, g_session.m_worldName, guildId, path);
 
   return true;
 }

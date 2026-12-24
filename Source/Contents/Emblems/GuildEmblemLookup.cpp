@@ -65,7 +65,7 @@ void CGuildMgr::StoreEmblem(const void* bytes, std::uint32_t size, std::uint32_t
 
     {
       std::stringstream stream;
-      stream << g_session.m_accountName << "_" << guild << "_*.ebm";
+      stream << g_session.m_worldName << "_" << guild << "_*.ebm";
       std::string path = stream.str();
       std::list<std::string> names;
       EnumerateFileNames(names, directory.c_str(), path.c_str());
@@ -97,7 +97,7 @@ void CGuildMgr::StoreEmblem(const void* bytes, std::uint32_t size, std::uint32_t
 // FUNCTION: fn_05178
 std::string CGuildMgr::EmblemFilename(std::uint32_t guild, std::uint32_t revision) const {
   std::stringstream name;
-  name << g_session.m_accountName << "_" << guild << "_" << (revision + 0x7FFFFFFFu) << ".ebm";
+  name << g_session.m_worldName << "_" << guild << "_" << (revision + 0x7FFFFFFFu) << ".ebm";
   return name.str();
 }
 

@@ -157,7 +157,7 @@ public:
   /* 02B9 */ unsigned char padding_02B9[0x03];
   /* 02BC */ int bodyState;
   /* 02C0 */ std::uint32_t stateFlags;
-  /* 02C4 */ int effectState;
+  /* 02C4 */ int healthState;
   /* 02C8 */ int pkModeOrPetPerformance;
   /* 02CC */ unsigned char isRiding;
   /* 02CD */ unsigned char padding_02CD[0x03];
@@ -276,7 +276,7 @@ public:
   void ProcessBodyState();
   int GetEffectiveJob(int job);
   void LaunchAttackProjectile(int target, float scale);
-  void SetStatusStates(int bodyState, std::uint32_t stateFlags, int effectState, bool notify);
+  void SetStatusStates(int bodyState, std::uint32_t stateFlags, int healthState, bool notify);
   void PlayGroundSkillEffect(int sender, const int* skill, int argument3, int argument4);
   void ShowPartyMemberEffect(std::uint32_t accountId);
   int GetShapeShiftJob() const;

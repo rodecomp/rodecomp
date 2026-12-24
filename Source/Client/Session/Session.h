@@ -325,7 +325,7 @@ public:
   /* 074D */ unsigned char padding_074D[0x03];
   /* 0750 */ std::uint32_t m_prohibitionTarget;
   /* 0754 */ std::vector<ProhibitionLogEntry> m_prohibitionLog;
-  /* 0760 */ std::string m_accountName;
+  /* 0760 */ std::string m_worldName;
   /* 0778 */ std::vector<std::pair<int, int>> keyValues;
   /* 0784 */ std::map<std::int64_t, std::int64_t> summonHp;
   /* 078C */ std::map<std::int64_t, std::int64_t> summonMaxHp;
@@ -371,7 +371,7 @@ public:
   /* 0F05 */ unsigned char padding_0F05[0x03];
   /* 0F08 */ int m_bodyCostume;
   /* 0F0C */ int m_bodyState;
-  /* 0F10 */ int m_effectState;
+  /* 0F10 */ int m_healthState;
   /* 0F14 */ std::uint32_t m_jobFlags;
   /* 0F18 */ int m_playerX;
   /* 0F1C */ int m_playerY;
@@ -1618,7 +1618,7 @@ static_assert(offsetof(CSession, m_jobExp) == 0x1648);
 static_assert(offsetof(CSession, m_weaponLook) == 0xEE0);
 static_assert(offsetof(CSession, m_shield) == 0xEE8);
 static_assert(offsetof(CSession, m_accessory3) == 0xEFC);
-static_assert(offsetof(CSession, m_effectState) == 0xF10);
+static_assert(offsetof(CSession, m_healthState) == 0xF10);
 static_assert(offsetof(CSession, m_lastLoginIp) == 0xEAC);
 static_assert(offsetof(CSession, m_characterFlags) == 0xED0);
 static_assert(offsetof(CSession, m_guildTargetCharacter) == 0xF54);

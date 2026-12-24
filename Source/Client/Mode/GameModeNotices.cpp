@@ -4463,7 +4463,7 @@ void CGameMode::ReceiveAcceptEnter(const unsigned char* data) {
       __time32_t now;
       _time32(&now);
       fprintf(file, "\n");
-      fprintf(file, "server:%s\n", g_session.m_accountName.c_str());
+      fprintf(file, "server:%s\n", g_session.m_worldName.c_str());
       fprintf(file, "ip:%s\n", g_zoneServerEndpoint.address);
       fprintf(file, "map:%s.gat\n", g_session.m_navigationPlayerMap);
       fprintf(file, "time:%s\n\n", _ctime32(&now));
