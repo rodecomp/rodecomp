@@ -167,12 +167,12 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::OnScroll(int posi
   unsigned int row = position / this->rowHeight;
   if (first != -1) {
     if (first < static_cast<int>(row)) {
-      if (row - first < static_cast<unsigned int>(this->items.size())) {
+      if (row - first < this->items.size()) {
         std::rotate(this->items.begin(), this->items.begin() + (row - first), this->items.end());
       }
     } else if (first > static_cast<int>(row)) {
       const unsigned int shift = first - row;
-      if (shift < static_cast<unsigned int>(this->items.size())) {
+      if (shift < this->items.size()) {
         std::rotate(this->items.begin(), this->items.end() - shift, this->items.end());
       }
     }
@@ -449,11 +449,11 @@ int CUIExchangeUI::SendMsg(UIWindow* sender, int message, std::intptr_t argument
     this->partnerName = reinterpret_cast<const char*>(argument1);
     if (argument2 > 0) {
       if (g_serviceType == ServiceIndonesia) {
-        this->partnerText->SetText(std::format("{} Lv{}", this->partnerName, static_cast<int>(argument3)));
+        this->partnerText->SetText(std::format("{} Lv{}", this->partnerName, argument3));
       } else {
-        const int jobId = static_cast<int>(argument2);
+        const int jobId = argument2;
         std::string job = g_session.ShortcutFilename(jobId);
-        this->partnerText->SetText(std::format("{} Lv{} ({})", this->partnerName, static_cast<int>(argument3), job));
+        this->partnerText->SetText(std::format("{} Lv{} ({})", this->partnerName, argument3, job));
       }
     } else {
       this->partnerText->SetText(this->partnerName);
