@@ -150,8 +150,8 @@ void CEffect::ProcessEvents() {
     switch (event->kind) {
     case EFFECT_EVENT_SOUND:
       if (!event->text.empty()) {
-        g_soundMgr->PlayWave(event->text.c_str(), this->position[0] - player.x, event->argument,
-                             this->position[2] - player.z, 250, 40, 1.0f, 0);
+        g_soundMgr->PlayWave(event->text.c_str(), this->positionVector.x - player.x, event->argument,
+                             this->positionVector.z - player.z, 250, 40, 1.0f, 0);
       }
       break;
     case EFFECT_EVENT_QUAKE:
@@ -204,9 +204,9 @@ vector3d PlayerPosition() {
 void CEffect::CheckRange() {
   vector3d player;
   player = PlayerPosition();
-  const float x = player.x - this->position[0];
-  const float y = player.y - this->position[1];
-  const float z = player.z - this->position[2];
+  const float x = player.x - this->positionVector.x;
+  const float y = player.y - this->positionVector.y;
+  const float z = player.z - this->positionVector.z;
   const float distance = SquareRoot(y * y + x * x + z * z);
   this->outsideRange = !(distance < static_cast<float>(this->range));
 }
@@ -216,9 +216,9 @@ void CEffect::CheckRange() {
 bool CEffect::InRange() {
   vector3d player;
   player = PlayerPosition();
-  const float x = player.x - this->position[0];
-  const float y = player.y - this->position[1];
-  const float z = player.z - this->position[2];
+  const float x = player.x - this->positionVector.x;
+  const float y = player.y - this->positionVector.y;
+  const float z = player.z - this->positionVector.z;
   return SquareRoot(y * y + x * x + z * z) < static_cast<float>(this->range);
 }
 
