@@ -1072,8 +1072,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       this->Invalidate();
       int result = g_navigationManager.SaveCurrentTarget();
       if (result == 0) {
-        const auto navigate = [](const NavigationTarget& target) { return g_navigationManager.Navigate(target.cell); };
-        result = navigate(g_navigationManager.GetSavedTarget());
+        result = g_navigationManager.Navigate(g_navigationManager.GetSavedTarget().cell);
         if (result >= 0) {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
           g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
