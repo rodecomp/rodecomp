@@ -78,11 +78,11 @@ bool CMCStoreInfoBackupLoadAsyncWork::Execute() {
   StringFormat(type, sizeof(type), _TRUNCATE, "%d", this->m_type);
 
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY("AID", 0x2B8725D7E95325F5ULL).Text(), account, 4);
-  handler.AddField(OBFUSCATE_KEY("GID", 0x899D11BB83695B0DULL).Text(), character, 4);
-  handler.AddField(OBFUSCATE_SOURCE_TEXT("AuthToken", 0xBDADDD87C5A50B6BULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_KEY("Type", 0x7989830DE73B9DBDULL).Text(), type, 4);
-  handler.AddField(OBFUSCATE_KEY("WorldName", 0x2F2701A7E56D3D89ULL).Text(), name, 4);
+  handler.AddField(OBFUSCATE_KEY("AID", 0x2B8725D7E95325F5ULL).Text(), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("GID", 0x899D11BB83695B0DULL).Text(), character, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_SOURCE_TEXT("AuthToken", 0xBDADDD87C5A50B6BULL), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("Type", 0x7989830DE73B9DBDULL).Text(), type, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("WorldName", 0x2F2701A7E56D3D89ULL).Text(), name, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() == 0) {
     this->m_response = handler.Response();
@@ -143,12 +143,12 @@ bool CMCStoreInfoBackupSaveAsyncWork::Execute() {
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
 
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY("AID", 0xD3755DD95F47A909ULL).Text(), account, 4);
-  handler.AddField(OBFUSCATE_KEY("GID", 0x31D7C1EDA345E36DULL).Text(), character, 4);
-  handler.AddField(OBFUSCATE_KEY("AuthToken", 0xD98F03A52D35636DULL).Text(), this->m_token, 4);
-  handler.AddField(OBFUSCATE_KEY("WorldName", 0x0F0F8B6B8F9D19D1ULL).Text(), name, 4);
-  handler.AddField(OBFUSCATE_KEY("Type", 0x3375B1C7DBB5FD55ULL).Text(), type, 4);
-  handler.AddField(OBFUSCATE_KEY("data", 0x1D6D75EDE7CD311FULL).Text(), this->m_data, 4);
+  handler.AddField(OBFUSCATE_KEY("AID", 0xD3755DD95F47A909ULL).Text(), account, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("GID", 0x31D7C1EDA345E36DULL).Text(), character, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("AuthToken", 0xD98F03A52D35636DULL).Text(), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("WorldName", 0x0F0F8B6B8F9D19D1ULL).Text(), name, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("Type", 0x3375B1C7DBB5FD55ULL).Text(), type, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY("data", 0x1D6D75EDE7CD311FULL).Text(), this->m_data, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() != 0) {
     this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY("fail", 0x59278F63D79F3DA1ULL).Text()), saveSource, 112);
