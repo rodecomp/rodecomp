@@ -129,7 +129,7 @@ namespace {
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
     /* 0007 */ std::int16_t amount;
-    /* 0009 */ int location;
+    /* 0009 */ int wearState;
     /* 000D */ std::uint32_t cards[4];
     /* 001D */ int expireTime;
     /* 0021 */ unsigned char identified : 1;
@@ -722,7 +722,7 @@ void CGameMode::ReceiveItemListPart(unsigned char listType, int count, const uns
     ITEM_INFO item;
     item.itemType = record->type;
     item.itemIndex = record->index;
-    item.wearLocation = record->location;
+    item.wearLocation = record->wearState;
     item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
