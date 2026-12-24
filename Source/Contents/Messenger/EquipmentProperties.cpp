@@ -579,8 +579,7 @@ EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* ite
   this->inventoryIndex = std::get<0>(slots);
 
   for (int index = 0; index < 4; ++index) {
-    int card;
-    std::memcpy(&card, &item->cards[index], sizeof(card));
+    const int card = item->cards[index];
     if (card != 0) {
       const CEquipmentAttachable attachable(card, index, this);
       this->m_attachables.push_back(attachable);
