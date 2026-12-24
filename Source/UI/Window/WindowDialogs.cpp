@@ -276,17 +276,17 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
     CMode* pump = g_modeMgr.currentMode;
 
     do {
-      if (manager->activeWindowId != 0) {
+      if (manager->modalCloseResponse != 0) {
         if (UIWindow* active = manager->Top()) {
           active->Show(WINDOW_HIDDEN);
           manager->Schedule(active);
           manager->modalWindows.pop_back();
         }
 
-        const int response = manager->activeWindowId;
+        const int response = manager->modalCloseResponse;
 
         if (manager->modalWindows.empty()) {
-          manager->activeWindowId = 0;
+          manager->modalCloseResponse = 0;
         }
 
         return response;
@@ -310,7 +310,7 @@ static __forceinline int WaitModal(UIWindowMgr* manager) {
       }
 
       if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
-        manager->activeWindowId = 0;
+        manager->modalCloseResponse = 0;
         manager->modalResponse = 0;
 
         while (!manager->modalWindows.empty()) {
@@ -391,17 +391,17 @@ int UIWindowMgr::Confirm(
         break;
       }
 
-      if (this->activeWindowId != 0) {
+      if (this->modalCloseResponse != 0) {
         if (UIWindow* active = this->Top()) {
           active->Show(WINDOW_HIDDEN);
           this->Schedule(active);
           this->modalWindows.pop_back();
         }
 
-        response = this->activeWindowId;
+        response = this->modalCloseResponse;
 
         if (this->modalWindows.empty()) {
-          this->activeWindowId = 0;
+          this->modalCloseResponse = 0;
         }
 
         break;
@@ -424,7 +424,7 @@ int UIWindowMgr::Confirm(
       }
 
       if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
-        this->activeWindowId = 0;
+        this->modalCloseResponse = 0;
         this->modalResponse = 0;
 
         while (!this->modalWindows.empty()) {
@@ -481,17 +481,17 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
         break;
       }
 
-      if (this->activeWindowId != 0) {
+      if (this->modalCloseResponse != 0) {
         if (UIWindow* active = this->Top()) {
           active->Show(WINDOW_HIDDEN);
           this->Schedule(active);
           this->modalWindows.pop_back();
         }
 
-        response = this->activeWindowId;
+        response = this->modalCloseResponse;
 
         if (this->modalWindows.empty()) {
-          this->activeWindowId = 0;
+          this->modalCloseResponse = 0;
         }
 
         break;
@@ -514,7 +514,7 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
       }
 
       if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ZONE_SERVER_CHANGE)) > 0) {
-        this->activeWindowId = 0;
+        this->modalCloseResponse = 0;
         this->modalResponse = 0;
 
         while (!this->modalWindows.empty()) {

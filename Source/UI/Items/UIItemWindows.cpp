@@ -3017,9 +3017,9 @@ void UIItemWnd::StoreInfo() {
     this->saved->y = this->geometry.y;
     this->saved->expandedHeight = this->expandedHeight;
     this->saved->selectedTab = this->categoryFilter;
-    this->saved->usableRows = this->usableFilter;
-    this->saved->equipmentRows = this->equipmentFilter;
-    this->saved->etcRows = this->miscFilter;
+    this->saved->usableFilter = this->usableFilter;
+    this->saved->equipmentFilter = this->equipmentFilter;
+    this->saved->miscFilter = this->miscFilter;
   }
 }
 

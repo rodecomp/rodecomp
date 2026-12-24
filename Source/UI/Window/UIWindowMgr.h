@@ -253,7 +253,7 @@ enum MouseInputResult : int {
 class UIWindowMgr {
 public:
   int SendNotice(int selector, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d, std::intptr_t e);
-  /* 0004 */ int activeWindowId;
+  /* 0004 */ int modalCloseResponse;
   /* 0008 */ std::map<WindowId, UIWindow*> windows;
   /* 0010 */ int keyCode;
   /* 0014 */ int modifierKey;
@@ -489,8 +489,8 @@ public:
   /* 0570 */ QuestDisplayInfo questDisplayInfo;
   /* 0574 */ StatusWndInfo statusWndInfo;
   /* 0590 */ EquipWndInfo equipWndInfo;
-  /* 05A8 */ UnusedWndInfoB optionWndInfo;
-  /* 05C0 */ UnusedWndInfoC shortenItemWndInfo;
+  /* 05A8 */ OptionWndInfo optionWndInfo;
+  /* 05C0 */ ShortenItemWndInfo shortenItemWndInfo;
   /* 05D4 */ UnusedWndInfoD unusedWndInfoD;
   /* 05E4 */ SayDialogWndInfo sayDialogWndInfo;
   /* 05F4 */ ChooseWndInfo chooseWndInfo;
@@ -522,7 +522,7 @@ public:
   /* 07F4 */ CombinedCardItemCollectionWndInfo combinedCardItemCollectionWndInfo;
   /* 0804 */ ItemParamChangeDisplayWndInfo itemParamChangeDisplayWndInfo;
   /* 0814 */ PartySettingWndInfo partySettingWndInfo;
-  /* 0824 */ UnusedWndInfoA unusedWndInfoA;
+  /* 0824 */ DetailLevelWndInfo detailLevelWndInfo;
   /* 0834 */ GuildWndInfo guildWndInfo;
   /* 0848 */ WhisperWndInfo m_whisperPlacement;
   /* 0858 */ unsigned char padding_0858[0x14];

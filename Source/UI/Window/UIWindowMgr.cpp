@@ -281,7 +281,7 @@ struct HeaderOnlyPacket {
 struct ShortcutRotatePacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::uint16_t option;
-  /* 0004 */ unsigned char state;
+  /* 0004 */ unsigned char row;
 };
 #pragma pack(pop)
 
@@ -895,7 +895,7 @@ void UIWindowMgr::ResetWindows() {
 // OFFSET: 0x00A88490
 // FUNCTION: fn_17086
 UIWindowMgr::UIWindowMgr()
-    : activeWindowId(0), retainedPersistentWindow(false), changeNameWnd(nullptr), previousMouseX(-1), previousMouseY(-1),
+    : modalCloseResponse(0), retainedPersistentWindow(false), changeNameWnd(nullptr), previousMouseX(-1), previousMouseY(-1),
       dropDownBoxWnd(nullptr), waitDBSaveWnd(nullptr) {
   this->ResetWindows();
   this->backgroundSurface = nullptr;
@@ -1029,7 +1029,7 @@ void UIWindowMgr::DestroyBrowsers() {
 // FUNCTION: fn_17233
 void UIWindowMgr::Shutdown() {
   if (!this->modalWindows.empty() && this->modalWindows.back()) {
-    this->activeWindowId = ID_CANCEL;
+    this->modalCloseResponse = ID_CANCEL;
   }
 
   if (this->dropDownBoxWnd && this->dropDownBoxWnd->geometry.visible) {
@@ -1083,7 +1083,7 @@ bool ContainsValue(const std::deque<UIWindow*>& values, UIWindow* const& value);
 // FUNCTION: fn_17234
 void UIWindowMgr::ClearMapWindows() {
   if (this->HasModalWindow()) {
-    this->activeWindowId = ID_CANCEL;
+    this->modalCloseResponse = ID_CANCEL;
   }
 
   this->SaveVisibleWindowIds();
@@ -4779,9 +4779,9 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     packet.id = ID_CZ_SHORTCUTKEYBAR_ROTATE_V2;
     packet.option = static_cast<std::uint16_t>(g_session.GetOption(SESSION_OPTION_SHORTCUT_BANK));
     if (0 == packet.option) {
-      packet.state = static_cast<unsigned char>(g_session.mainShortcutRow);
+      packet.row = static_cast<unsigned char>(g_session.mainShortcutRow);
     } else if (1 == packet.option) {
-      packet.state = static_cast<unsigned char>(g_session.alternateShortcutRow);
+      packet.row = static_cast<unsigned char>(g_session.alternateShortcutRow);
     }
     CRagConnection& connection = GetRagConnection();
     const int size = GetRagConnection().GetPacketSize(packet.id);
@@ -7328,7 +7328,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->miniMapWnd == nullptr) {
       window = new UIMiniMapWnd();
       this->miniMapWnd = static_cast<UIMiniMapWnd*>(window);
-      window->SetSize(this->miniMapWndInfo.expandedWidth, this->miniMapWndInfo.expandedHeight);
+      window->SetSize(this->miniMapWndInfo.width, this->miniMapWndInfo.height);
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->miniMapWndInfo), 0, 0, 0);
       window->Show(WINDOW_VISIBLE);
       this->AddRendered(window);

@@ -106,7 +106,7 @@ struct SwapEquipmentWndInfo : WindowPlacement {
   bool IsValid() const;
 };
 
-struct UnusedWndInfoC : WindowPlacement {
+struct ShortenItemWndInfo : WindowPlacement {
   /* 0010 */ int visible;
 
   void Reset();
@@ -165,7 +165,7 @@ struct CombinedCardItemCollectionWndInfo : WindowPlacement {
   int IsValid() const;
 };
 
-struct UnusedWndInfoA : WindowPlacement {
+struct DetailLevelWndInfo : WindowPlacement {
   void Reset();
   int IsValid() const;
 };
@@ -282,9 +282,9 @@ struct NavigationWindowInfo {
 struct ItemWndInfo : WindowPlacement {
   /* 0010 */ int expandedHeight;
   /* 0014 */ int selectedTab;
-  /* 0018 */ int usableRows;
-  /* 001C */ int equipmentRows;
-  /* 0020 */ int etcRows;
+  /* 0018 */ int usableFilter;
+  /* 001C */ int equipmentFilter;
+  /* 0020 */ int miscFilter;
   /* 0024 */ int visible;
 
   void Reset();
@@ -296,9 +296,13 @@ struct EntryQueueWndInfo : WindowPlacement {
   int IsValid() const;
 };
 
-struct MiniMapWndInfo : WindowPlacement {
-  /* 0010 */ int expandedWidth;
-  /* 0014 */ int expandedHeight;
+struct MiniMapWndInfo {
+  /* 0000 */ int memoX;
+  /* 0004 */ int memoY;
+  /* 0008 */ int x;
+  /* 000C */ int y;
+  /* 0010 */ int width;
+  /* 0014 */ int height;
   /* 0018 */ int showQuests;
   /* 001C */ int showTowns;
   /* 0020 */ int showMembers;
@@ -356,7 +360,7 @@ struct NCashWndInfo : WindowPlacement {
   int IsValid() const;
 };
 
-struct UnusedWndInfoB : WindowPlacement {
+struct OptionWndInfo : WindowPlacement {
   /* 0010 */ int defaultHeight;
   /* 0014 */ int visible;
 
@@ -435,9 +439,9 @@ static_assert(sizeof(ItemWndInfo) == 0x28);
 static_assert(sizeof(MiniMapWndInfo) == 0x24);
 static_assert(sizeof(MessengerGroupWndInfo) == 0x1C);
 static_assert(sizeof(GuildWndInfo) == 0x14);
-static_assert(sizeof(UnusedWndInfoB) == 0x18);
+static_assert(sizeof(OptionWndInfo) == 0x18);
 static_assert(sizeof(StatusWndInfo) == 0x1C);
-static_assert(sizeof(UnusedWndInfoC) == 0x14);
+static_assert(sizeof(ShortenItemWndInfo) == 0x14);
 static_assert(sizeof(QuestWndInfo) == 0x1C);
 #endif
 

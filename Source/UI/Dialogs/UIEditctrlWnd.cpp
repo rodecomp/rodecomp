@@ -266,8 +266,8 @@ void UIMiniMapWnd::OnLBtnDown(int x, int y) {
     if (x >= 2 && y >= 19 && this->geometry.width - 2 >= x && this->geometry.height - 19 >= y && this->dragging) {
       this->dragging = 0;
       int clickX = x - 6;
-      g_windowMgr.miniMapWndInfo.y = y - 6;
-      g_windowMgr.miniMapWndInfo.x = clickX < 0 ? 0 : clickX;
+      g_windowMgr.miniMapWndInfo.memoY = y - 6;
+      g_windowMgr.miniMapWndInfo.memoX = clickX < 0 ? 0 : clickX;
       g_windowMgr.EnsureWindow(WID_EDITCTRLWND);
     }
   } else {
@@ -302,7 +302,7 @@ int UIEditctrlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       FILE* file = std::fopen(text.c_str(), "ab");
       if (file) {
         std::fseek(file, 0, SEEK_END);
-        text = static_cast<const std::string&>(FormatOwnedString(g_miniMapMemoLineFormat, g_windowMgr.miniMapWndInfo.x, g_windowMgr.miniMapWndInfo.y, this->edit->Text()));
+        text = static_cast<const std::string&>(FormatOwnedString(g_miniMapMemoLineFormat, g_windowMgr.miniMapWndInfo.memoX, g_windowMgr.miniMapWndInfo.memoY, this->edit->Text()));
         std::fwrite(text.c_str(), text.size(), 1, file);
         std::fclose(file);
         if (g_windowMgr.miniMapWnd) {
@@ -350,10 +350,10 @@ void UIMiniMapWnd::UpdatePlayerHead() {
 // FUNCTION: fn_13565
 void UIMiniMapWnd::StoreInfo() {
   if (this->m_saved) {
-    this->m_saved->width = this->geometry.x;
-    this->m_saved->height = this->geometry.y;
-    this->m_saved->expandedWidth = this->geometry.width;
-    this->m_saved->expandedHeight = this->geometry.height;
+    this->m_saved->x = this->geometry.x;
+    this->m_saved->y = this->geometry.y;
+    this->m_saved->width = this->geometry.width;
+    this->m_saved->height = this->geometry.height;
   }
   this->m_saved->showQuests = this->questCheckBox->geometry.state != CHECKBOX_UNCHECKED;
   this->m_saved->showTowns = this->townCheckBox->geometry.state != CHECKBOX_UNCHECKED;
@@ -501,7 +501,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     if (!this->m_saved->IsValid()) {
       this->m_saved->Reset();
     }
-    this->Move(this->m_saved->width, this->m_saved->height);
+    this->Move(this->m_saved->x, this->m_saved->y);
     this->questCheckBox->SetChecked(this->m_saved->showQuests);
     this->townCheckBox->SetChecked(this->m_saved->showTowns);
     this->guildCheckBox->SetChecked(this->m_saved->showMembers);
