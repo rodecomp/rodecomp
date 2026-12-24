@@ -159,7 +159,7 @@ public:
   /* 02C0 */ std::uint32_t stateFlags;
   /* 02C4 */ int healthState;
   /* 02C8 */ int pkModeOrPetPerformance;
-  /* 02CC */ unsigned char isRiding;
+  /* 02CC */ bool isRiding;
   /* 02CD */ unsigned char padding_02CD[0x03];
   struct DamageDestPair { float x; float z; };
   /* 02D0 */ DamageDestPair damageDest;
@@ -244,7 +244,7 @@ public:
   virtual void SetBodyCostume(int first, int second);
   virtual int GetNpcLocationRadius();
   virtual int GetBodyCostume();
-  virtual void SetRiding(unsigned char value);
+  virtual void SetRiding(bool value);
   virtual void SetGdid(int value);
   virtual void SetGuildInfo(int guildId, int version);
   virtual int GetGdid();

@@ -56,7 +56,7 @@ int UISecondCostumeWnd::FindEntryIndex(int tab, int value) const {
 // FUNCTION: fn_12882
 void UISecondCostumeWnd::DrawCharacterPreview(int x, int y) {
   CGameMode* mode = g_modeMgr.GetGameMode();
-  const unsigned char flags = mode->scene->player->isRiding;
+  const bool flags = mode->scene->player->isRiding;
   const std::uint32_t time = this->m_previewStartTime;
   const int action = this->m_direction;
 

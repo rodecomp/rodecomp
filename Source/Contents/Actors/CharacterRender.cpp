@@ -454,10 +454,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
   std::vector<CActRes*> actions(9, nullptr);
   std::vector<CSprRes*> sprites(9, nullptr);
   actions[0] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(
-    this->riding == 1 ? g_session.GetRidingJob(this->job) : this->job, this->appearance[0], this->bodyCostume, 0
+    this->riding == true ? g_session.GetRidingJob(this->job) : this->job, this->appearance[0], this->bodyCostume, 0
   )));
   sprites[0] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetBodySprName(
-    this->riding == 1 ? g_session.GetRidingJob(this->job) : this->job, this->appearance[0], this->bodyCostume, 0
+    this->riding == true ? g_session.GetRidingJob(this->job) : this->job, this->appearance[0], this->bodyCostume, 0
   )));
   actions[1] = static_cast<CActRes*>(
     ResourceMgr::Instance().Load(g_session.GetHeadActName(this->job, this->appearance[0], &this->appearance[1]))
@@ -573,7 +573,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
     switch (type) {
       case SPRITE_LAYER_HEAD: {
         CActRes* bodyAction = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(
-          this->riding == 1 ? g_session.GetRidingJob(this->job) : this->job, this->appearance[0], this->bodyCostume, 0
+          this->riding == true ? g_session.GetRidingJob(this->job) : this->job, this->appearance[0], this->bodyCostume, 0
         )));
         const ActionFrame& bodyFrame = bodyAction->Frame(this->actionIndex, this->frameIndex);
         if (frame->anchorCount > 0 && bodyFrame.anchorCount > 0) {
@@ -618,7 +618,7 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
 
         offsetX += g_headAnchorOffsetX;
         if (IsIgnoredRidingState(
-              this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, reinterpret_cast<const bool&>(this->riding)
+              this->layerViews[type], this->job, this->actionIndex - this->actionIndex % 8, this->riding
             ) == true) {
           offsetY += SpriteRidingOffset(&bodyFrame, this->actionIndex, this->frameIndex, this->job, this->appearance[0], this->bodyCostume);
         } else {

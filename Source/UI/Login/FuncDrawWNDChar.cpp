@@ -27,10 +27,10 @@
 // FUNCTION: fn_09724
 FuncDrawWNDChar::FuncDrawWNDChar(
   UIWindow* window, int x, int y, unsigned char sex, short job, int headJob, short body, short head, short bottomAccessory, short topAccessory,
-  short midAccessory, int robe, unsigned char flags, int madogearType, int bodyStyle, int headPalette, int action, int motion, int time
+  short midAccessory, int robe, bool isRiding, int madogearType, int bodyStyle, int headPalette, int action, int motion, int time
 )
     : m_window(window), m_x(x), m_y(y), m_sex(sex), m_job(job), m_headJob(headJob), m_body(body), m_head(head), m_bottomAccessory(bottomAccessory),
-      m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_flags(flags), m_madogearType(madogearType), m_bodyStyle(bodyStyle),
+      m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_isRiding(isRiding), m_madogearType(madogearType), m_bodyStyle(bodyStyle),
       m_headPalette(headPalette), m_action(action), m_motion(motion), m_time(time), m_resources(), bodyPaletteName(),
       headPaletteName(), m_layers(), customRendering(0) {
   this->Initialize();
@@ -222,7 +222,7 @@ bool FuncDrawWNDChar::DrawOnTop() {
 
   if (g_session.m_newRobeDrawOnTop == 1) {
     int ridden;
-    if (this->m_flags == 1) {
+    if (this->m_isRiding == true) {
       ridden = g_session.GetRidingJob(job);
     } else {
       ridden = job;
@@ -314,7 +314,7 @@ FuncDrawOffset FuncDrawWNDChar::LayerAnchorOffset(int layer, const ActionFrame**
   }
 
   offset.x += this->offsetX;
-  if (IsIgnoredRidingState(this->m_layers[layer], this->m_job, this->m_action - this->m_action % 8, reinterpret_cast<const bool&>(this->m_flags)) == true) {
+  if (IsIgnoredRidingState(this->m_layers[layer], this->m_job, this->m_action - this->m_action % 8, this->m_isRiding) == true) {
     offset.y += SpriteRidingOffset(&base, this->m_action, this->m_motion, this->m_job, this->m_sex, this->m_body);
   } else {
     offset.y += this->offsetY;
@@ -448,7 +448,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
     std::string actName;
     switch (layer) {
       case WNDCHAR_LAYER_BODY: {
-        int job = this->m_flags == 1 ? g_session.GetRidingJob(this->m_job) : this->m_job;
+        int job = this->m_isRiding == true ? g_session.GetRidingJob(this->m_job) : this->m_job;
         sprName = static_cast<const std::string&>(g_session.GetBodySprName(job, this->m_sex, this->m_body, this->m_madogearType));
         actName = static_cast<const std::string&>(g_session.GetBodyActionResourceName(job, this->m_sex, this->m_body, this->m_madogearType));
         this->bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(job, this->m_sex, this->m_bodyStyle, this->m_body, this->m_madogearType, 0));
@@ -472,8 +472,8 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
       case WNDCHAR_LAYER_ROBE_BEHIND:
       case WNDCHAR_LAYER_ROBE_FRONT:
         if (this->m_madogearType == 0) {
-          sprName = g_session.GetRobeSprName(this->m_job, this->m_headJob, this->m_sex, this->m_robe, this->m_flags, this->m_body);
-          actName = g_session.GetRobeActName(this->m_job, this->m_headJob, this->m_sex, this->m_robe, this->m_flags, this->m_body);
+          sprName = g_session.GetRobeSprName(this->m_job, this->m_headJob, this->m_sex, this->m_robe, this->m_isRiding, this->m_body);
+          actName = g_session.GetRobeActName(this->m_job, this->m_headJob, this->m_sex, this->m_robe, this->m_isRiding, this->m_body);
         }
         break;
     }

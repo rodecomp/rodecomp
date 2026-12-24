@@ -344,7 +344,7 @@ void CPc::SetPropensityInfo(int first, int second) {
 
 // OFFSET: 0x00DB07C0
 // FUNCTION: fn_22625
-void CPc::SetRiding(unsigned char value) {
+void CPc::SetRiding(bool value) {
   this->isRiding = value;
   this->SetSprShield(this->shield);
 }
@@ -4156,7 +4156,7 @@ void CPlayer::ReapplySkillEffects() {
       this->SendMsg(nullptr, AM_STATUS_CHANGE, EFST_EQUIPED_FLOOR, 1, value, 0, 0, 0);
       break;
     case EFST_ALL_RIDING:
-      this->SetRiding(1);
+      this->SetRiding(true);
       this->SetSprJob(this->GetEffectiveJob(-1));
       this->SetBodyPalette(this->render.bodyPalette);
       break;

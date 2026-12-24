@@ -99,7 +99,7 @@ public:
   }
 
   // INLINED
-  unsigned char GetRiding() const {
+  bool GetRiding() const {
     return this->riding;
   }
 
@@ -141,7 +141,7 @@ public:
   /* 0040 */ int actionIndex;
   /* 0044 */ int frameIndex;
   /* 0048 */ int madogearType;
-  /* 004C */ unsigned char riding;
+  /* 004C */ bool riding;
   /* 0050 */ int bodyCostume;
   /* 0054 */ float viewportOffsetX;
   /* 0058 */ float viewportOffsetY;

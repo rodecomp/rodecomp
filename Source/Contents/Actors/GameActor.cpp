@@ -682,7 +682,7 @@ void CGameActor::ResetState() {
   this->willBeDead = 0;
   this->bodyState = OPT1_NONE;
   this->stateFlags = 0;
-  this->SetRiding(0);
+  this->SetRiding(false);
   this->healthState = OPT2_NONE;
   this->pkModeOrPetPerformance = 0;
   this->vanishTime = 0;

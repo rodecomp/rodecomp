@@ -70,7 +70,7 @@ public:
   int GetPkState() override;
   void SetBodyCostume(int first, int second) override;
   int GetBodyCostume() override;
-  void SetRiding(unsigned char value) override;
+  void SetRiding(bool value) override;
   int GetMonsterTransformJob() override;
   int GetMadogearType() override;
   void SetMadogearType(int value) override;

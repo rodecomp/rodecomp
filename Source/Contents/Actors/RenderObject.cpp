@@ -2157,7 +2157,7 @@ void CGameActor::SetPropensityInfo(int, int) {
 
 // OFFSET: 0x005A19E0
 // FUNCTION: fn_03062
-void CGameActor::SetRiding(unsigned char value) {
+void CGameActor::SetRiding(bool value) {
   this->isRiding = value;
 }
 
