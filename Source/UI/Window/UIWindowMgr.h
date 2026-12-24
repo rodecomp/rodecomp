@@ -425,7 +425,7 @@ public:
   /* 03F7 */ unsigned char padding_03F7;
   /* 03F8 */ UIMemorialDunWnd* memorialDunWnd;
   /* 03FC */ UIEquipWnd* otherEquipWnd;
-  /* 0400 */ UIRoMapWnd* modal;
+  /* 0400 */ UIRoMapWnd* roMapWnd;
   /* 0404 */ UIHotKeyWnd* hotkeyWnd;
   /* 0408 */ UIEscOptionWnd* escOptionWnd;
   /* 040C */ UIMerchantShopMakeWnd* buyingShopMakeWnd;
@@ -872,7 +872,7 @@ static_assert(offsetof(UIWindowMgr, modalWindows) == 0x1A4);
 static_assert(offsetof(UIWindowMgr, chatWnd) == 0x1C8);
 static_assert(offsetof(UIWindowMgr, shortCutWnd) == 0x1E8);
 static_assert(offsetof(UIWindowMgr, skillDescribeWnd) == 0x230);
-static_assert(offsetof(UIWindowMgr, modal) == 0x400);
+static_assert(offsetof(UIWindowMgr, roMapWnd) == 0x400);
 static_assert(offsetof(UIWindowMgr, unknown_0484) == 0x484);
 static_assert(offsetof(UIWindowMgr, pendingNoticeLines) == 0x4C4);
 static_assert(offsetof(UIWindowMgr, unknown_04CC) == 0x4CC);

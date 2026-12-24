@@ -21,7 +21,7 @@ __forceinline void RaiseEntry(UIWindowMgr& mgr, std::list<UIWindow*>::iterator e
 
 // INLINED
 __forceinline void PromoteWindow(UIWindowMgr& mgr, UIWindow* window) {
-  if (!window || (mgr.modal != nullptr && mgr.navigationWnd != window)) {
+  if (!window || (mgr.roMapWnd != nullptr && mgr.navigationWnd != window)) {
     return;
   }
 

@@ -212,7 +212,7 @@ void UIWindowMgr::UpdateSnapRectangles() {
 // OFFSET: 0x00A976C0
 // FUNCTION: fn_17206
 __forceinline void UIWindowMgr::Promote(UIWindow* window) {
-  if (!window || (this->modal != nullptr && this->navigationWnd != window)) {
+  if (!window || (this->roMapWnd != nullptr && this->navigationWnd != window)) {
     return;
   }
 

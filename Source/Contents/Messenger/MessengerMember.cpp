@@ -1569,8 +1569,8 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       }
       this->titleText->SetTextFitted(title);
     }
-    if (g_windowMgr.modal) {
-      g_windowMgr.modal->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
+    if (g_windowMgr.roMapWnd) {
+      g_windowMgr.roMapWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
 
     if (this->mode == MESSENGER_TAB_FRIEND) {

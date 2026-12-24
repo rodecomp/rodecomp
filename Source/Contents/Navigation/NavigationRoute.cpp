@@ -796,10 +796,10 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
     }
   }
 
-  if (g_windowMgr.modal) {
-    g_windowMgr.modal->RefreshWorldMapSelection();
-    g_windowMgr.modal->RefreshWorldMapLevels();
-    g_windowMgr.modal->RefreshWorldMapMarks();
+  if (g_windowMgr.roMapWnd) {
+    g_windowMgr.roMapWnd->RefreshWorldMapSelection();
+    g_windowMgr.roMapWnd->RefreshWorldMapLevels();
+    g_windowMgr.roMapWnd->RefreshWorldMapMarks();
   }
 
   this->displayMode = NAVIGATION_DISPLAY_ROUTE;
@@ -839,7 +839,7 @@ bool CNavigationManager::StartNavigation(std::string name, int type, unsigned ch
 // OFFSET: 0x00B995D0
 // FUNCTION: fn_19612
 bool CNavigationManager::SearchNavigation(std::string name, int type, bool flag) {
-  if (static_cast<unsigned int>(type) <= NAVIGATION_SEARCH_UNKNOWN_4) {
+  if (type >= NAVIGATION_SEARCH_ALL && type <= NAVIGATION_SEARCH_UNKNOWN_4) {
     this->searchText = name;
     this->hideWindow = flag;
     this->searchType = type;
@@ -850,8 +850,8 @@ bool CNavigationManager::SearchNavigation(std::string name, int type, bool flag)
         g_windowMgr.EnsureWindow(WID_NAVIGATIONV4WND);
       } else {
         g_windowMgr.navigationWnd->SendMsg(nullptr, UM_COMMAND, ID_BASE, 0, 0, 0);
-        if (g_windowMgr.modal != nullptr) {
-          g_windowMgr.modal->RefreshWorldMapLevels();
+        if (g_windowMgr.roMapWnd != nullptr) {
+          g_windowMgr.roMapWnd->RefreshWorldMapLevels();
         }
       }
 
@@ -1516,9 +1516,9 @@ bool CNavigationManager::SetDestinationMap(std::string mapName, int x, int y) {
     g_windowMgr.navigationWnd->Invalidate();
   }
 
-  if (g_windowMgr.modal) {
-    g_windowMgr.modal->RefreshWorldMapSelection();
-    g_windowMgr.modal->RefreshWorldMapLevels();
+  if (g_windowMgr.roMapWnd) {
+    g_windowMgr.roMapWnd->RefreshWorldMapSelection();
+    g_windowMgr.roMapWnd->RefreshWorldMapLevels();
   }
   return true;
 }

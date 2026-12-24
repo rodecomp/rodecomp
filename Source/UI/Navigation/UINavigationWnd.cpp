@@ -709,8 +709,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         if (result >= NAVIGATION_RESULT_SUCCESS) {
           this->SendMsg(this, UM_COMMAND, ID_BUTTON1, 0, 0, 0);
           this->RefreshRouteList();
-          if (g_windowMgr.modal) {
-            g_windowMgr.modal->RefreshWorldMapMarks();
+          if (g_windowMgr.roMapWnd) {
+            g_windowMgr.roMapWnd->RefreshWorldMapMarks();
           }
         }
       }
@@ -722,8 +722,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         g_navigationManager.searchText = this->m_searchEdit->Text();
         g_navigationManager.RefreshSearch();
         this->SendMsg(this, UM_COMMAND, ID_BUTTON2, 0, 0, 0);
-        if (g_windowMgr.modal) {
-          g_windowMgr.modal->RefreshWorldMapLevels();
+        if (g_windowMgr.roMapWnd) {
+          g_windowMgr.roMapWnd->RefreshWorldMapLevels();
           return 0;
         }
       }
@@ -736,8 +736,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
         this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
         const int index = static_cast<int>(argument2) - this->m_searchPanel->LineOffset();
         if (index >= 0 && g_navigationManager.SelectState(index)) {
-          if (g_windowMgr.modal) {
-            g_windowMgr.modal->RefreshWorldMapSelection();
+          if (g_windowMgr.roMapWnd) {
+            g_windowMgr.roMapWnd->RefreshWorldMapSelection();
           }
           this->Invalidate();
           break;
@@ -770,8 +770,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       g_navigationManager.expandedMap = !g_navigationManager.expandedMap;
       this->ApplyMinimized();
       this->RefreshHeaderTexts(g_navigationManager.viewMode);
-      if (g_navigationManager.expandedMap && g_windowMgr.modal) {
-        g_windowMgr.modal->UpdateNavigationButtons();
+      if (g_navigationManager.expandedMap && g_windowMgr.roMapWnd) {
+        g_windowMgr.roMapWnd->UpdateNavigationButtons();
         return 0;
       }
       break;
@@ -789,9 +789,9 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       g_navigationManager.Reset(true);
       g_navigationManager.expandedMap = false;
       g_navigationManager.hideWindow = false;
-      if (g_windowMgr.modal) {
+      if (g_windowMgr.roMapWnd) {
         g_navigationManager.expandedMap = true;
-        g_windowMgr.modal->UpdateNavigationButtons();
+        g_windowMgr.roMapWnd->UpdateNavigationButtons();
         return 0;
       }
       g_windowMgr.Schedule(this);
@@ -860,8 +860,8 @@ int UINavigationWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       if (argument2 != -1) {
         this->RecordResponse(NAVI_SEARCH_LIST, argument2, argument3, argument4);
         if (g_navigationManager.SelectTarget(static_cast<int>(argument2) - this->m_routePanel->LineOffset())) {
-          if (g_windowMgr.modal) {
-            g_windowMgr.modal->RefreshWorldMapSelection();
+          if (g_windowMgr.roMapWnd) {
+            g_windowMgr.roMapWnd->RefreshWorldMapSelection();
           }
           this->Invalidate();
           return 0;

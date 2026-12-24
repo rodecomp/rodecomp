@@ -1076,8 +1076,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         if (result >= 0) {
           g_navigationManager.displayMode = NAVIGATION_DISPLAY_ROUTE;
           g_navigationManager.SelectTarget(g_navigationManager.GetSelectedNode());
-          if (g_windowMgr.modal) {
-            g_windowMgr.modal->RefreshWorldMapMarks();
+          if (g_windowMgr.roMapWnd) {
+            g_windowMgr.roMapWnd->RefreshWorldMapMarks();
           }
         }
       }
@@ -1098,8 +1098,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         g_navigationManager.LoadTargetPreview();
         this->FillRouteGroups();
         g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
-        if (g_windowMgr.modal) {
-          g_windowMgr.modal->RefreshWorldMapLevels();
+        if (g_windowMgr.roMapWnd) {
+          g_windowMgr.roMapWnd->RefreshWorldMapLevels();
         }
         this->LayoutWithDetails();
         g_serverLanguage->ResetInput();
@@ -1114,8 +1114,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       g_navigationManager.expandedMap = true;
       this->geometry.targetAlpha = 0xAA;
       this->geometry.alphaStart = timeGetTime();
-      if (g_windowMgr.modal) {
-        g_windowMgr.modal->UpdateNavigationButtons();
+      if (g_windowMgr.roMapWnd) {
+        g_windowMgr.roMapWnd->UpdateNavigationButtons();
       }
       this->RefreshLayout();
       break;
@@ -1183,8 +1183,8 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       UIListBox_NaviSearch* list = this->searchList;
       list->selected = g_navigationManager.selectedPathNode;
       list->Invalidate();
-      if (g_windowMgr.modal) {
-        g_windowMgr.modal->RefreshWorldMapSelection();
+      if (g_windowMgr.roMapWnd) {
+        g_windowMgr.roMapWnd->RefreshWorldMapSelection();
       }
       this->Invalidate();
       this->RecordResponse(argument1, argument2, argument3, argument4);
@@ -1265,7 +1265,7 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
           g_worldViewMgr.ClearMarks();
         }
       } else {
-        if (g_windowMgr.modal) {
+        if (g_windowMgr.roMapWnd) {
           this->SendMsg(nullptr, UM_COMMAND, ID_MINI, 0, 0, 0);
         }
         g_navigationManager.displayMode = NAVIGATION_DISPLAY_SEARCH;
@@ -1838,8 +1838,8 @@ void UINavigationV4Wnd::SelectRouteNode(int node) {
   UIListBox_NaviSearch* list = this->searchList;
   list->selected = g_navigationManager.selectedPathNode;
   list->Invalidate();
-  if (g_windowMgr.modal) {
-    g_windowMgr.modal->RefreshWorldMapSelection();
+  if (g_windowMgr.roMapWnd) {
+    g_windowMgr.roMapWnd->RefreshWorldMapSelection();
   }
   this->Invalidate();
 }

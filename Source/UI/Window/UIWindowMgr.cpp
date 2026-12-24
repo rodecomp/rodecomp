@@ -378,8 +378,8 @@ void UIWindowMgr::DrawWindows() {
         g_renderDiagnostic.file = g_windowManagerDiagnosticFile;
       }
 
-      if (window == this->modal) {
-        this->modal->DrawWorld();
+      if (window == this->roMapWnd) {
+        this->roMapWnd->DrawWorld();
       }
 
       g_renderDiagnostic.line = 3835;
@@ -806,7 +806,7 @@ void UIWindowMgr::ResetWindows() {
   this->battleMsgOptionWnd = 0;
   this->memorialDunWnd = 0;
   this->otherEquipWnd = 0;
-  this->modal = 0;
+  this->roMapWnd = 0;
   this->hotkeyWnd = 0;
   this->escOptionWnd = 0;
   this->buyingShopMakeWnd = 0;
@@ -3964,9 +3964,9 @@ bool UIWindowMgr::CloseWindow(int id) {
     }
     break;
   case WID_ROMAPWND:
-    if (this->modal) {
-      this->Schedule(this->modal);
-      this->modal = nullptr;
+    if (this->roMapWnd) {
+      this->Schedule(this->roMapWnd);
+      this->roMapWnd = nullptr;
       closed = true;
       if (this->navigationWnd) {
         g_navigationManager.hideWindow = false;
@@ -4576,7 +4576,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     }
     break;
   case HK_MINIMAP_ONOFF + 100:
-    if (g_windowMgr.modal == nullptr && g_modeMgr.GetGameMode()->canRotateView != 0) {
+    if (g_windowMgr.roMapWnd == nullptr && g_modeMgr.GetGameMode()->canRotateView != 0) {
       if (this->minimapColor == 0xFFFFFFFF) {
         this->minimapColor = 0xAAFFFFFF;
         return true;
@@ -4746,8 +4746,8 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
   case HK_NAVIGATION_ONOFF + 100:
     if (g_windowMgr.navigationWnd) {
       g_windowMgr.navigationWnd->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
-    } else if (g_windowMgr.modal) {
-      g_windowMgr.modal->SendMsg(nullptr, UM_COMMAND, ID_BASE, 0, 0, 0);
+    } else if (g_windowMgr.roMapWnd) {
+      g_windowMgr.roMapWnd->SendMsg(nullptr, UM_COMMAND, ID_BASE, 0, 0, 0);
     } else {
       g_windowMgr.EnsureWindow(WID_NAVIGATIONV4WND);
     }
@@ -6883,16 +6883,16 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     window->Show(WINDOW_VISIBLE);
     break;
   case WID_ROMAPWND:
-    window = this->modal;
+    window = this->roMapWnd;
     if (window == nullptr) {
-      this->modal = new UIRoMapWnd();
-      window = this->modal;
+      this->roMapWnd = new UIRoMapWnd();
+      window = this->roMapWnd;
       window->SetSize(g_renderer->viewport.width, g_renderer->viewport.height);
       window->Move(0, 0);
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);
-    g_windowMgr.Promote(this->modal);
+    g_windowMgr.Promote(this->roMapWnd);
     g_windowMgr.Promote(this->navigationWnd);
     break;
   case WID_ESCOPTIONWND:

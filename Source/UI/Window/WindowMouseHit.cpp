@@ -54,7 +54,7 @@ static std::list<UIWindow*>::iterator FindRendered(UIWindowMgr* manager, UIWindo
 
 // INLINED
 static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) {
-  if (!window || (manager->modal != nullptr && manager->navigationWnd != window)) {
+  if (!window || (manager->roMapWnd != nullptr && manager->navigationWnd != window)) {
     return;
   }
 
