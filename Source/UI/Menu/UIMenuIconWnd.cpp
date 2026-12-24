@@ -34,6 +34,7 @@
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #pragma pack(push, 1)
 struct MenuIconBankingCheckPacket {
   /* 0000 */ std::int16_t id;
@@ -427,7 +428,7 @@ int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         break;
       case MENUICON_REC:
         if (Replay::Instance().state != REPLAY_STATE_IDLE) {
-          g_windowMgr.Confirm("REC End please", 0, true, false, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm("REC End please", MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         } else {
           this->ToggleWindow(WID_REPLAYRECCONTROLWND);
         }
@@ -490,7 +491,7 @@ int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
         this->ToggleWindow(WID_ADVENTUREGUIDE);
         break;
       case MENUICON_PROBABILITY:
-        if (g_windowMgr.Confirm(LookupMessage(MSI_ETC_PROBABILITY_WEB_CONNECT), 2, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_ETC_PROBABILITY_WEB_CONNECT), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES) {
           ShellExecuteA(hWnd, "open", LookupMessage(MSI_ETC_PROBABILITY_URL), nullptr, nullptr, SW_SHOWNORMAL);
         }
         break;
