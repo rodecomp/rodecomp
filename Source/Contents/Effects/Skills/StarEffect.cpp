@@ -203,11 +203,11 @@ __forceinline void CStarEffect::UpdateScale(CParticle* particle) {
 // FUNCTION: fn_46032
 __forceinline void CStarEffect::UpdateTransform(CParticle* particle) {
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(rotation.values));
+  rotation.Identity();
   rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
   const float particleScale = particle->scale;
   matrix scale;
-  std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+  scale.Identity();
   scale.SetScale(particleScale, particleScale, 1.0f);
   matrix transform;
   transform.Compose(scale, rotation);
