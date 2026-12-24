@@ -276,7 +276,8 @@ RenderPrimitive* UIScrollWnd::BuildPrimitive(int x, int y, int sourceX, int sour
   primitive->quad[3].u = (static_cast<float>(sourceX + width) + g_textureOffsetX) / static_cast<float>(textureWidth);
   primitive->quad[3].v = (static_cast<float>(sourceY + height) + g_textureOffsetY) / static_cast<float>(textureHeight);
 
-  for (int i = 0; i < 4; ++i) {
+  const int quadVertexCount = sizeof(primitive->quad) / sizeof(primitive->quad[0]);
+  for (int i = 0; i < quadVertexCount; ++i) {
     primitive->quad[i].z = 0.000001f;
     primitive->quad[i].rhw = 0.999999f;
     primitive->quad[i].diffuse = color;

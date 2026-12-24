@@ -58,7 +58,8 @@ bool GroundGeometry::CellRectangle(int column, int row, float* vertices) const {
     return false;
   }
 
-  for (unsigned corner = 0; corner < 4; ++corner) {
+  constexpr unsigned cornerCount = sizeof(cell->heights) / sizeof(cell->heights[0]);
+  for (unsigned corner = 0; corner < cornerCount; ++corner) {
     vertices[corner * 3 + 1] = cell->heights[corner];
   }
 
