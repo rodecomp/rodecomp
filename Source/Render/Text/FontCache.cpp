@@ -203,7 +203,8 @@ __declspec(noinline) bool FontEntry::CreatePrivateFont() {
 // OFFSET: 0x0054E120
 // FUNCTION: fn_45912
 void FontEntry::LoadEmbeddedFont(std::int16_t familyIndex) {
-  this->font = CreateEmbeddedFont(12, familyIndex);
+  constexpr int legacyHeightArgument = 12;
+  this->font = CreateEmbeddedFont(legacyHeightArgument, familyIndex);
 }
 
 // OFFSET: 0x0054E140
