@@ -113,10 +113,7 @@ __forceinline void CRotateItemEffect::UpdateParticle(CParticle* particle) {
 void CRotateItemEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = particle->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particle->position = this->positionVector;
     this->UpdateParticle(particle);
     ++particle->elapsedFrames;
   }
