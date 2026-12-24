@@ -750,28 +750,27 @@ void CEffectPrim::ScaleByMaster(float& scale) const {
 // OFFSET: 0x00BE87D0
 // FUNCTION: fn_19945
 void CEffectPrim::PrimHoverFollow() {
-  auto& stateRef = this->state;
-  FaceCamera(stateRef.slots);
-  this->placement.position = stateRef.master->placement.position;
+  FaceCamera(this->state.slots);
+  FollowMaster(*this);
 
-  for (int ec = 0; ec < 1; ++ec) {
-    if (this->state.slots[ec].life == 1) {
-      ++this->state.slots[ec].process;
+  for (int index = 0; index < 1; ++index) {
+    if (this->state.slots[index].life == 1) {
+      ++this->state.slots[index].process;
 
-      this->state.slots[ec].height[8] += 5.0f;
-      if (this->state.slots[ec].height[8] >= 360.0f) {
-        this->state.slots[ec].height[8] -= 360.0f;
+      this->state.slots[index].height[8] += 5.0f;
+      if (this->state.slots[index].height[8] >= 360.0f) {
+        this->state.slots[index].height[8] -= 360.0f;
       }
 
-      ++this->state.slots[ec].rotStart;
-      if (this->state.slots[ec].rotStart >= 360) {
-        this->state.slots[ec].rotStart -= 360;
+      ++this->state.slots[index].rotStart;
+      if (this->state.slots[index].rotStart >= 360) {
+        this->state.slots[index].rotStart -= 360;
       }
 
-      this->state.slots[ec].vecBNow.x = this->placement.position.x;
-      this->state.slots[ec].vecBNow.z = this->placement.position.z;
-      this->state.slots[ec].vecBPre.y = this->placement.position.y - g_effectPrimitiveOuterSpan;
-      this->state.slots[ec].vecBNow.y = g_sinTable[this->state.slots[ec].rotStart] * g_masterReachDistance + this->state.slots[ec].vecBPre.y;
+      this->state.slots[index].vecBNow.x = this->placement.position.x;
+      this->state.slots[index].vecBNow.z = this->placement.position.z;
+      this->state.slots[index].vecBPre.y = this->placement.position.y - g_effectPrimitiveOuterSpan;
+      this->state.slots[index].vecBNow.y = g_sinTable[this->state.slots[index].rotStart] * g_masterReachDistance + this->state.slots[index].vecBPre.y;
     }
   }
 }
