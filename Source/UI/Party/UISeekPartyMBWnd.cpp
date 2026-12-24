@@ -189,7 +189,7 @@ void UISeekPartyMBWnd::CreateJobChecks() {
     } else {
       check->Move(180, 99 + (i - 8) * 25);
     }
-    check->SetChecked(0);
+    check->SetChecked(CHECKBOX_UNCHECKED);
     check->SetHidden(true);
     check->m_disabled = 1;
     this->AddChild(check);
@@ -206,7 +206,7 @@ void UISeekPartyMBWnd::CreateJobChecks() {
       } else {
         check->Move(180, 99 + (i - 8) * 25);
       }
-      check->SetChecked(0);
+      check->SetChecked(CHECKBOX_UNCHECKED);
       check->SetHidden(true);
       check->m_disabled = 1;
       this->AddChild(check);
