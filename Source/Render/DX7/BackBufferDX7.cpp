@@ -46,14 +46,14 @@ int CRendererDX7::LockBackBuffer() {
   IDirectDrawSurface7* renderTarget = g_deviceOwnerDX7 ? g_deviceOwnerDX7->renderTarget : nullptr;
 
   if (FAILED(renderTarget->Lock(nullptr, &description, DDLOCK_WAIT, nullptr))) {
-    return 0;
+    return FALSE;
   }
 
   this->backBuffer.pixels = description.lpSurface;
   this->backBuffer.bitsPerPixel = description.ddpfPixelFormat.dwRGBBitCount;
   this->backBuffer.pitch = description.lPitch;
 
-  return 1;
+  return TRUE;
 }
 
 // OFFSET: 0x0055FBB0
