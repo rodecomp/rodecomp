@@ -53,14 +53,16 @@ void CRendererDX9::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
   }
 
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
+  constexpr int triangleListElements = 3;
+  constexpr int otherPrimitiveElements = 2;
   this->device->state.SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2);
   if (primitive->indexCount) {
     this->nativeDevice->DrawIndexedPrimitiveUP(
-      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
+      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
       sizeof(LightmappedVertex)
     );
   } else {
-    this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? 3 : 2), primitive->vertices, sizeof(LightmappedVertex));
+    this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices, sizeof(LightmappedVertex));
   }
 }
 
