@@ -242,8 +242,7 @@ void UIHotkeyGuideWnd::Paint() {
     }
   }
 
-  std::map<int, HotkeyGuideLabel>& labels = this->m_labels;
-  for (auto label = labels.begin(); label != labels.end(); ++label) {
+  for (auto label = this->m_labels.begin(); label != this->m_labels.end(); ++label) {
     if (label->second.key.valid == true) {
       this->DrawKeyLabel(label->second.text, &label->second.key);
     }
