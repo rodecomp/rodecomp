@@ -150,7 +150,7 @@ void UINewChatWnd::DrawTransBox() {
     const int inactive = i != this->m_currentTab;
     DrawAlphaRectangle(x + 1 + this->m_tabWidth * i, y + 1 + inactive, this->m_tabWidth - 1, this->m_inputOffsetY - inactive, i == this->m_currentTab ? 0x66000000 : 0x99000000);
   }
-  DrawAlphaRectangle(this->m_inputX + 1, this->m_inputY + 1, this->m_listWidth - 2, this->m_listHeight - 1, this->m_listColor);
+  DrawAlphaRectangle(this->m_transBox.x + 1, this->m_transBox.y + 1, this->m_transBox.width - 2, this->m_transBox.height - 1, this->m_transBox.color);
 }
 
 // OFFSET: 0x00918300
@@ -160,7 +160,7 @@ void UISubChatHisWnd::DrawTransBox() {
   int y = 0;
   this->ToScreen(x, y);
   DrawAlphaRectangle(x + 1, y + 1, this->m_inputWidth - 2, this->m_inputHeight, 0x66000000);
-  DrawAlphaRectangle(this->m_state.x + 1, this->m_state.y + 1, this->m_state.width - 2, this->m_state.height - 2, this->m_state.backgroundColor);
+  DrawAlphaRectangle(this->m_transBox.x + 1, this->m_transBox.y + 1, this->m_transBox.width - 2, this->m_transBox.height - 2, this->m_transBox.color);
 }
 
 // OFFSET: 0x009189C0

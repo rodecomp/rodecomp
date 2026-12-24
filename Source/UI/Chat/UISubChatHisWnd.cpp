@@ -78,8 +78,8 @@ void UISubChatHisWnd::Move(int x, int y) {
   int screenX = 0;
   int screenY = 0;
   this->ToScreen(screenX, screenY);
-  this->m_state.x = screenX;
-  this->m_state.y = screenY + this->m_inputHeight;
+  this->m_transBox.x = screenX;
+  this->m_transBox.y = screenY + this->m_inputHeight;
   g_session.m_subChatWnds[this->m_index].x = screenX;
   g_session.m_subChatWnds[this->m_index].y = screenY;
 }
@@ -87,7 +87,7 @@ void UISubChatHisWnd::Move(int x, int y) {
 // OFFSET: 0x0091C9E0
 // FUNCTION: fn_12619
 bool UISubChatHisWnd::GetCustomTransBoxInfo(void* output) {
-  *static_cast<SubChatHistoryState*>(output) = this->m_state;
+  *static_cast<BalloonRectangle*>(output) = this->m_transBox;
   return true;
 }
 
@@ -180,13 +180,13 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
     int x = 0;
     int y = 0;
     this->ToScreen(x, y);
-    this->m_state.x = x;
-    this->m_state.backgroundColor = 0x66000000;
-    this->m_state.y = y + this->m_inputHeight;
-    this->m_state.width = this->geometry.width;
-    this->m_state.flags = 0;
-    this->m_state.height = this->geometry.height - this->m_inputHeight;
-    this->m_state.borderStyle = 0;
+    this->m_transBox.x = x;
+    this->m_transBox.color = 0x66000000;
+    this->m_transBox.y = y + this->m_inputHeight;
+    this->m_transBox.width = this->geometry.width;
+    this->m_transBox.flags = 0;
+    this->m_transBox.height = this->geometry.height - this->m_inputHeight;
+    this->m_transBox.borderStyle = 0;
   }
 
   const auto found = g_session.m_subChatWnds.find(this->m_index);

@@ -549,7 +549,7 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 // OFFSET: 0x0091C9B0
 // FUNCTION: fn_12618
 bool UINewChatWnd::GetCustomTransBoxInfo(void* output) {
-  std::memcpy(output, &this->m_inputX, 28);
+  std::memcpy(output, &this->m_transBox, sizeof(this->m_transBox));
   return true;
 }
 
@@ -560,8 +560,8 @@ void UINewChatWnd::Move(int x, int y) {
   int screenX = 0;
   int screenY = 0;
   this->ToScreen(screenX, screenY);
-  this->m_inputX = screenX + 3;
-  this->m_inputY = this->m_inputOffsetY + screenY;
+  this->m_transBox.x = screenX + 3;
+  this->m_transBox.y = this->m_inputOffsetY + screenY;
 
   if (UIWindow* window = g_windowMgr.subChatMiniWnd) {
     window->SendMsg(this, UM_COMMAND, ID_DIALOG, this->geometry.width + x, this->geometry.height + y, 0);
@@ -591,8 +591,8 @@ void UINewChatWnd::Show(int visible) {
 // FUNCTION: fn_12737
 void UINewChatWnd::Resize(int width, int height) {
   this->UIFrameWnd::Resize(width, height);
-  this->m_listWidth = this->geometry.width - 6;
-  this->m_listHeight = this->geometry.height - this->m_inputOffsetY;
+  this->m_transBox.width = this->geometry.width - 6;
+  this->m_transBox.height = this->geometry.height - this->m_inputOffsetY;
 }
 
 // OFFSET: 0x00933E40
@@ -1273,8 +1273,8 @@ void UISubChatHisWnd::Resize(int width, int height) {
   this->m_chatBox->Resize(this->geometry.width - 8, this->geometry.height - this->headerHeight - this->m_inputHeight - 4, true);
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
   this->m_miniButton->Move(this->m_inputWidth + 26, 5);
-  this->m_state.width = this->geometry.width;
-  this->m_state.height = this->geometry.height - this->m_inputHeight;
+  this->m_transBox.width = this->geometry.width;
+  this->m_transBox.height = this->geometry.height - this->m_inputHeight;
   g_session.m_subChatWnds[this->m_index].width = this->geometry.width;
   g_session.m_subChatWnds[this->m_index].height = this->geometry.height;
 }
@@ -1604,13 +1604,13 @@ void UINewChatWnd::OnCreate(int width, int height) {
   int screenX = 0;
   int screenY = 0;
   this->ToScreen(screenX, screenY);
-  this->m_inputX = screenX + 3;
-  this->m_listColor = 0x66000000;
-  this->m_inputY = screenY + this->m_inputOffsetY;
-  this->m_listFlags = 0;
-  this->m_listWidth = this->geometry.width - 6;
-  this->m_listBorderStyle = 0;
-  this->m_listHeight = this->geometry.height - this->m_inputOffsetY - this->m_inputAreaHeight;
+  this->m_transBox.x = screenX + 3;
+  this->m_transBox.color = 0x66000000;
+  this->m_transBox.y = screenY + this->m_inputOffsetY;
+  this->m_transBox.flags = 0;
+  this->m_transBox.width = this->geometry.width - 6;
+  this->m_transBox.borderStyle = 0;
+  this->m_transBox.height = this->geometry.height - this->m_inputOffsetY - this->m_inputAreaHeight;
   g_windowMgr.OnChatWndCreated();
 
   if (!g_windowMgr.chatModeChanged) {

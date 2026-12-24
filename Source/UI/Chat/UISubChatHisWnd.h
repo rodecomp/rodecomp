@@ -3,6 +3,7 @@
 
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Text/BalloonRectangle.h"
 #include "UI/Window/UIFrameWnd.h"
 
 #include <string>
@@ -12,16 +13,6 @@ class UIEditCtrl;
 class UIResizer;
 class UIWindowMgr;
 struct SubChatHisWndInfo;
-
-struct SubChatHistoryState {
-  /* 0000 */ int x;
-  /* 0004 */ int y;
-  /* 0008 */ int width;
-  /* 000C */ int height;
-  /* 0010 */ int borderStyle;
-  /* 0014 */ int backgroundColor;
-  /* 0018 */ int flags;
-};
 
 class UISubChatHisWnd : public UIFrameWnd {
   friend class UIWindowMgr;
@@ -52,7 +43,7 @@ private:
   /* 00B4 */ UIChatHisBox* m_chatBox;
   /* 00B8 */ SubChatHisWndInfo* m_saved;
   /* 00BC */ UIResizer* m_resizer;
-  /* 00C0 */ SubChatHistoryState m_state;
+  /* 00C0 */ BalloonRectangle m_transBox;
   /* 00DC */ UIBitmapButton* m_stickButton;
   /* 00E0 */ UIBitmapButton* m_optionButton;
   /* 00E4 */ UIBitmapButton* m_miniButton;
@@ -65,9 +56,5 @@ private:
   /* 0114 */ std::string m_name;
   /* 012C */ UIEditCtrl* m_edit;
 };
-
-#if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(SubChatHistoryState) == 0x1C);
-#endif
 
 #endif

@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_CHAT_UINEWCHATWND_H
 #define RAGNAROK_SOURCE_UI_CHAT_UINEWCHATWND_H
 
+#include "UI/Text/BalloonRectangle.h"
 #include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 
@@ -81,13 +82,7 @@ public:
   /* 00B8 */ UIResizer* m_inputResizer;
   /* 00BC */ UIChatEditCtrl* m_chatEdit;
   /* 00C0 */ UIWhisperEditCtrl* m_whisperEdit;
-  /* 00C4 */ int m_inputX;
-  /* 00C8 */ int m_inputY;
-  /* 00CC */ int m_listWidth;
-  /* 00D0 */ int m_listHeight;
-  /* 00D4 */ std::uint32_t m_listBorderStyle;
-  /* 00D8 */ std::uint32_t m_listColor;
-  /* 00DC */ std::uint32_t m_listFlags;
+  /* 00C4 */ BalloonRectangle m_transBox;
   /* 00E0 */ UIBitmapButton* m_inputButtons[3];
   /* 00EC */ unsigned char padding_00EC[0x4];
   /* 00F0 */ int m_menuMode;
