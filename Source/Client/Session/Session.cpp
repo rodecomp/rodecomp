@@ -66,6 +66,7 @@
 #include "Contents/Items/ItemNaming.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Client/Application/ApplicationWindow.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Jobs/JobNames.h"
@@ -2673,7 +2674,7 @@ void CSession::AddPendingActorName(unsigned long id) {
 // OFFSET: 0x00E2F3B0
 // FUNCTION: fn_24153
 void CSession::EndSkillOption() {
-  if (static_cast<int>(this->m_options.Get(2)) != 0) {
+  if (static_cast<int>(this->m_options.Get(SESSION_OPTION_ROLLINGCUTTER_ACTIVE)) != 0) {
     this->automaticSkillHotkey = 0;
     PACKET_CZ_USE_SKILL_END packet;
     packet.packetType = ID_CZ_USE_SKILL_END;
