@@ -169,7 +169,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
       float light[3];
       Light(&normals[index].x, rotation, direction, diffuse, ambient, light);
 
-      for (unsigned corner = 0; corner < 3; ++corner) {
+      for (int corner = 0; corner < 3; ++corner) {
         const float red = light[0];
         const float green = light[1];
         const float blue = light[2];
@@ -187,7 +187,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
   }
   case MODEL_SHADE_UNLIT: {
     for (int index = 0; index < this->mesh->faceCount; ++index) {
-      for (unsigned corner = 0; corner < 3; ++corner) {
+      for (int corner = 0; corner < 3; ++corner) {
         g_modelFaceColors[index * 3 + corner].value = this->model->color;
         g_modelFaceColors[index * 3 + corner].a = static_cast<unsigned char>(this->alpha * 255.0f);
       }
@@ -210,21 +210,21 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     const float v = static_cast<float>(static_cast<double>(image->ImageHeight())) / static_cast<float>(static_cast<double>(image->TextureHeight()));
 
     while (face != end && face->texture == texture) {
-      for (unsigned corner = 0; corner < 3; ++corner) {
+      for (int corner = 0; corner < 3; ++corner) {
         state->colors[corner] = colors[corner].value;
       }
 
       if (this->mesh->textureVertexCount == 0) {
-        for (unsigned corner = 0; corner < 3; ++corner) {
+        for (int corner = 0; corner < 3; ++corner) {
           float* uv = state->uv[corner];
           uv[0] = u;
           uv[1] = v;
         }
       } else {
-        for (unsigned corner = 0; corner < 3; ++corner) {
-          const ModelTextureVertex& uv = textureVertices[face->textureVertices[corner]];
-          const float scaledU = u * uv.u;
-          const float scaledV = v * uv.v;
+        for (int corner = 0; corner < 3; ++corner) {
+          const std::uint16_t vertex = face->textureVertices[corner];
+          const float scaledU = u * textureVertices[vertex].u;
+          const float scaledV = v * textureVertices[vertex].v;
           state->uv[corner][0] = scaledU;
           state->uv[corner][1] = scaledV;
         }
@@ -238,7 +238,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
 
   this->SampleGroundColors(g_renderer, combined.values, *g_modeMgr.GetGameMode()->scene->ground);
 
-  for (C3dNode* child : this->children) {
-    child->Prepare(combined.values, direction, diffuse, ambient, shade);
+  for (std::list<C3dNode*>::iterator it = this->children.begin(); it != this->children.end(); ++it) {
+    (*it)->Prepare(combined.values, direction, diffuse, ambient, shade);
   }
 }
