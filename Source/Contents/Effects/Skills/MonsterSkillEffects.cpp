@@ -1154,7 +1154,7 @@ __forceinline void CFallenAngelEffect::RenderEmitter(CEZ2STRParticle* emitter) {
 // FUNCTION: fn_07227
 void CFallenAngelEffect::SetPosition(vector3d position) {
   vector3d target = position;
-  target.y += (g_cameraDistance - 230.0f) * 0.0625f + 10.0f;
+  target.y += (g_cameraDistance - g_cameraMinDistance) * 0.0625f + 10.0f;
 
   CEZ2STRParticle* emitter = this->emitter;
   this->position[0] = target.x;
