@@ -36,7 +36,7 @@ static void DrawLineQuad(ScreenPoint p0, ScreenPoint p1, ScreenPoint p2, ScreenP
   primitive->texture = texture;
   primitive->sourceBlend = 2;
   primitive->destinationBlend = 4;
-  g_renderer->Submit(primitive, 513);
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_NO_DEPTH);
 }
 
 // INLINED
