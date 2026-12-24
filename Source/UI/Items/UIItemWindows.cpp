@@ -2425,9 +2425,9 @@ void UIItemWnd::OnProcess() {
 // OFFSET: 0x00995780
 // FUNCTION: fn_45470
 void UIItemWnd::RefreshOptionBox() {
-  UIWindow* optionBox = this->optionBox;
-  optionBox->geometry.state = g_serviceOptions.Get(TT_ITEM_COMPARE_ON_OFF);
-  optionBox->Invalidate();
+  UIWindow* compareBox = this->compareBox;
+  compareBox->geometry.state = g_serviceOptions.Get(TT_ITEM_COMPARE_ON_OFF);
+  compareBox->Invalidate();
   this->Invalidate();
 }
 
@@ -3255,12 +3255,12 @@ bool UIItemStoreWnd::FilterItem(ITEM_INFO& item) {
   CItemInfoMgr* itemInfoMgr = g_itemInfoMgr;
   item.costume = itemInfoMgr->IsCostume(std::stoi(item.itemId));
   if (item.costume != 0) {
-    if (this->m_sortMode == STORAGE_ITEM_TAB_COSTUME) {
+    if (this->m_tab == STORAGE_ITEM_TAB_COSTUME) {
       return true;
     }
   } else {
     const int type = static_cast<int>(item.itemType);
-    switch (this->m_sortMode) {
+    switch (this->m_tab) {
     case STORAGE_ITEM_TAB_USABLE:
       if (type == TYPE_HEAL || type == TYPE_SCHANGE || type == TYPE_SPECIAL) {
         return true;
@@ -7081,7 +7081,7 @@ UIItemStoreWnd::UIItemStoreWnd() : UIItemBaseWnd() {
   this->m_sortOptionA = 0;
   this->m_sortOptionB = 0;
   this->m_sortOptionC = 0;
-  this->m_sortMode = STORAGE_ITEM_TAB_USABLE;
+  this->m_tab = STORAGE_ITEM_TAB_USABLE;
   this->showQuantity = 1;
   this->alternateButtonBar = 1;
   this->saved = nullptr;
@@ -7252,14 +7252,14 @@ void UIItemWnd::OnCreate(int width, int height) {
   this->AddChild(this->lockDropBox);
 
   UICheckBox* compare = new (std::nothrow) UICheckBox();
-  this->optionBox = compare;
+  this->compareBox = compare;
   compare->SetSize(12, 12);
-  this->optionBox->SetBitmaps("유저인터페이스\\inventory\\item_compare_on.bmp", "유저인터페이스\\inventory\\item_compare_off.bmp");
-  this->optionBox->SetId(ID_ITEM_COMPARE);
-  this->optionBox->Move(103, height - 17);
-  this->optionBox->SetChecked(g_serviceOptions.Get(TT_ITEM_COMPARE_ON_OFF));
-  this->optionBox->SetTooltip(LookupMessage(MSI_INVENTORY_ITEM_COMPARE));
-  this->AddChild(this->optionBox);
+  this->compareBox->SetBitmaps("유저인터페이스\\inventory\\item_compare_on.bmp", "유저인터페이스\\inventory\\item_compare_off.bmp");
+  this->compareBox->SetId(ID_ITEM_COMPARE);
+  this->compareBox->Move(103, height - 17);
+  this->compareBox->SetChecked(g_serviceOptions.Get(TT_ITEM_COMPARE_ON_OFF));
+  this->compareBox->SetTooltip(LookupMessage(MSI_INVENTORY_ITEM_COMPARE));
+  this->AddChild(this->compareBox);
 
   this->countButton = new (std::nothrow) UIBitmapButton();
   this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", BUTTON_STATE_NORMAL, 0);
@@ -8029,11 +8029,11 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
   }
     return 0;
   case UM_TAB:
-    this->m_sortMode = a;
-    if (this->m_sortMode < STORAGE_ITEM_TAB_USABLE) {
-      this->m_sortMode = STORAGE_ITEM_TAB_USABLE;
-    } else if (this->m_sortMode > STORAGE_ITEM_TAB_MISC) {
-      this->m_sortMode = STORAGE_ITEM_TAB_MISC;
+    this->m_tab = a;
+    if (this->m_tab < STORAGE_ITEM_TAB_USABLE) {
+      this->m_tab = STORAGE_ITEM_TAB_USABLE;
+    } else if (this->m_tab > STORAGE_ITEM_TAB_MISC) {
+      this->m_tab = STORAGE_ITEM_TAB_MISC;
     }
 
     this->Invalidate();
@@ -9111,7 +9111,7 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
     this->expandedHeight = this->geometry.height;
     g_windowMgr.StoreSnapRectangle(this);
     this->lockDropBox->Move(79, this->geometry.height - 16);
-    this->optionBox->Move(103, this->geometry.height - 17);
+    this->compareBox->Move(103, this->geometry.height - 17);
     this->countButton->Move(23, this->geometry.height - 17);
     this->dealLockButton->Move(124, this->geometry.height - 19);
     if (this->filterWindow) {

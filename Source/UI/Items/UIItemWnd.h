@@ -49,7 +49,7 @@ public:
   /* 0110 */ int expandedHeight;
   /* 0114 */ UICheckBox* lockDropBox;
   /* 0118 */ UITabControl* tabs;
-  /* 011C */ UICheckBox* optionBox;
+  /* 011C */ UICheckBox* compareBox;
   /* 0120 */ UIBitmapButton* countButton;
   /* 0124 */ UIBitmapButton* dealLockButton;
   /* 0128 */ UIWindow* filterWindow;
