@@ -358,7 +358,7 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       if (this->m_jobCategory == 0) {
         packet.job = -1;
       } else {
-        packet.job = static_cast<short>(jobOffsets[this->m_jobCategory] - 1 + this->m_jobCategoryChanged);
+        packet.job = static_cast<short>(jobOffsets[this->m_jobCategory] - 1 + this->m_jobIndex);
       }
 
       if (argument1 == ID_FIND) {
@@ -478,7 +478,7 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     } else if (sender == this->m_jobCategoryCombo) {
       this->SelectJobCategory(argument1);
     } else if (sender == this->m_jobCombo) {
-      this->m_jobCategoryChanged = argument1 + 1;
+      this->m_jobIndex = argument1 + 1;
     }
     break;
   default:
@@ -755,7 +755,7 @@ void UISeekPartyListWnd::SelectJobCategory(int category) {
 
   this->m_jobCombo->Select(0);
   this->m_jobCategory = category;
-  this->m_jobCategoryChanged = 1;
+  this->m_jobIndex = 1;
   this->Invalidate();
 }
 
@@ -766,7 +766,7 @@ UISeekPartyListWnd::UISeekPartyListWnd()
       m_mapLabel(nullptr), m_jobLabel(nullptr), m_timeHeader(nullptr), m_nameHeader(nullptr), m_levelHeader(nullptr), m_mapHeader(nullptr),
       unknown_00D4(nullptr), m_footerText(nullptr), m_searchEdit(nullptr), m_regionCombo(nullptr), m_mapCombo(nullptr), m_jobCategoryCombo(nullptr), m_jobCombo(nullptr), m_alarmCheck(nullptr),
       m_findButton(nullptr), m_okButton(nullptr), m_chatButton(nullptr), m_scrollBar(nullptr), unknown_010C(), m_regionMaps(), m_jobOptions(), m_region(0),
-      m_jobCategory(0), m_jobCategoryChanged(0), unknown_0194(0), m_menuItems(), m_restoreHeight(0), m_minimized(0) {
+      m_jobCategory(0), m_jobIndex(0), unknown_0194(0), m_menuItems(), m_restoreHeight(0), m_minimized(0) {
   this->unknown_01C1 = 1;
   this->m_filter.mapId = -5;
   this->m_filter.job = -5;

@@ -36,26 +36,26 @@ public:
   void CreateJobChecks();
   void InitJobCategoryCombo();
   void LoadRegionMaps();
-  void LoadSubTypeOptions(int type);
+  void LoadSubTypeOptions(int region);
   void ShowJobCategory(int category);
 
 protected:
   /* 00B4 */ UIStaticText* m_titleText;
   /* 00B8 */ UIStaticText* m_levelText;
-  /* 00BC */ UIStaticText* typeLabel;
+  /* 00BC */ UIStaticText* mapLabel;
   /* 00C0 */ UIStaticText* jobLabel;
   /* 00C4 */ UIEditCtrl* m_levelEdit;
-  /* 00C8 */ UIComboBoxDefWnd* m_typeCombo;
-  /* 00CC */ UIComboBoxDefWnd* m_subTypeCombo;
+  /* 00C8 */ UIComboBoxDefWnd* m_regionCombo;
+  /* 00CC */ UIComboBoxDefWnd* m_mapCombo;
   /* 00D0 */ UIComboBoxDefWnd* m_jobCategoryCombo;
   /* 00D4 */ unsigned char padding_00D4[0x30];
   /* 0104 */ std::map<unsigned short, UICheckBox*> m_jobChecks[9];
-  /* 014C */ std::map<int, std::vector<SeekPartyMapEntry>> m_subTypes;
+  /* 014C */ std::map<int, std::vector<SeekPartyMapEntry>> m_regionMaps;
   /* 0154 */ UIBitmapButton* cancelButton;
   /* 0158 */ UIBitmapButton* confirmButton;
   /* 015C */ int m_jobCategory;
-  /* 0160 */ short m_type;
-  /* 0162 */ short m_subType;
+  /* 0160 */ short m_region;
+  /* 0162 */ short m_mapIndex;
   /* 0164 */ int m_restoreHeight;
   /* 0168 */ unsigned char m_minimized;
   /* 0169 */ SeekPartyRegistration m_registration;

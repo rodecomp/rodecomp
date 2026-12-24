@@ -36,17 +36,17 @@ struct PACKET_CZ_PARTY_BOOKING_REQ_REGISTER {
 
 // OFFSET: 0x00945E60
 // FUNCTION: fn_46632
-void UISeekPartyMBWnd::LoadSubTypeOptions(int type) {
-  this->m_subTypeCombo->Clear();
+void UISeekPartyMBWnd::LoadSubTypeOptions(int region) {
+  this->m_mapCombo->Clear();
 
-  auto found = this->m_subTypes.find(type);
-  if (found == this->m_subTypes.end()) {
+  auto found = this->m_regionMaps.find(region);
+  if (found == this->m_regionMaps.end()) {
     return;
   }
   const std::vector<SeekPartyMapEntry> entries = found->second;
   for (auto it = entries.begin(), end = entries.end(); it != end; ++it) {
     SeekPartyMapEntry entry = *it;
-    this->m_subTypeCombo->AddOption(entry.name.c_str(), entry.color);
+    this->m_mapCombo->AddOption(entry.name.c_str(), entry.color);
   }
 }
 
@@ -106,7 +106,7 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
       g_session.m_partyBookingLevelLimit = this->m_registration.detail.level;
       const int maximum = g_session.m_maxLevel;
       if (this->m_registration.detail.level >= 1 && this->m_registration.detail.level <= maximum) {
-        this->m_registration.detail.mapId = static_cast<short>((this->m_type + 1) * 256 | this->m_subType);
+        this->m_registration.detail.mapId = static_cast<short>((this->m_region + 1) * 256 | this->m_mapIndex);
         if (!g_windowMgr.CloseWindow(WID_SEEKPARTYWND)) {
           PACKET_CZ_PARTY_BOOKING_REQ_REGISTER packet;
           packet.packetType = ID_CZ_PARTY_BOOKING_REQ_REGISTER;
@@ -152,14 +152,14 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     break;
   case UM_COMBOBOX_SELECTED:
-    if (sender == this->m_typeCombo) {
+    if (sender == this->m_regionCombo) {
       this->LoadSubTypeOptions(a + 2);
 
-      this->m_type = static_cast<short>(a);
-      this->m_subTypeCombo->Select(0);
-      this->m_subType = 0;
-    } else if (sender == this->m_subTypeCombo) {
-      this->m_subType = static_cast<short>(a);
+      this->m_region = static_cast<short>(a);
+      this->m_mapCombo->Select(0);
+      this->m_mapIndex = 0;
+    } else if (sender == this->m_mapCombo) {
+      this->m_mapIndex = static_cast<short>(a);
     } else if (sender == this->m_jobCategoryCombo) {
       this->ShowJobCategory(a);
     }
@@ -275,8 +275,8 @@ void UISeekPartyMBWnd::ShowJobCategory(int category) {
 // OFFSET: 0x00911EE0
 // FUNCTION: fn_12524
 UISeekPartyMBWnd::UISeekPartyMBWnd()
-    : UIFrameWnd(0), m_titleText(nullptr), m_levelText(nullptr), typeLabel(nullptr), jobLabel(nullptr), m_levelEdit(nullptr), m_typeCombo(nullptr), m_subTypeCombo(nullptr), m_jobCategoryCombo(nullptr),
-      m_jobChecks(), m_subTypes(), cancelButton(nullptr), confirmButton(nullptr), m_jobCategory(-1), m_subType(0), m_restoreHeight(0), m_minimized(0) {
+    : UIFrameWnd(0), m_titleText(nullptr), m_levelText(nullptr), mapLabel(nullptr), jobLabel(nullptr), m_levelEdit(nullptr), m_regionCombo(nullptr), m_mapCombo(nullptr), m_jobCategoryCombo(nullptr),
+      m_jobChecks(), m_regionMaps(), cancelButton(nullptr), confirmButton(nullptr), m_jobCategory(-1), m_mapIndex(0), m_restoreHeight(0), m_minimized(0) {
 }
 
 // OFFSET: 0x009146D0
@@ -310,12 +310,12 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_levelText);
 
   label = "MAP";
-  this->typeLabel = new UIStaticText();
-  this->typeLabel->SetSize(this->geometry.width - 10, 30);
-  this->typeLabel->SetText(label.c_str(), 1);
-  this->typeLabel->Move(10, 45);
-  this->typeLabel->shadow = 1;
-  this->AddChild(this->typeLabel);
+  this->mapLabel = new UIStaticText();
+  this->mapLabel->SetSize(this->geometry.width - 10, 30);
+  this->mapLabel->SetText(label.c_str(), 1);
+  this->mapLabel->Move(10, 45);
+  this->mapLabel->shadow = 1;
+  this->AddChild(this->mapLabel);
 
   label = "JOB";
   this->jobLabel = new UIStaticText();
@@ -372,21 +372,21 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   this->m_jobCategoryCombo->SetColor(0xE8, 0xE8, 0xE8);
   this->AddChild(this->m_jobCategoryCombo);
 
-  this->m_typeCombo = new UIComboBoxDefWnd();
-  this->m_typeCombo->dropdownHeight = 80;
-  this->m_typeCombo->SetSize(100, 18);
-  this->m_typeCombo->Move(50, 43);
-  this->m_typeCombo->SetBorderColor(0x64, 0x64, 0x64);
-  this->m_typeCombo->SetColor(0xE8, 0xE8, 0xE8);
-  this->AddChild(this->m_typeCombo);
+  this->m_regionCombo = new UIComboBoxDefWnd();
+  this->m_regionCombo->dropdownHeight = 80;
+  this->m_regionCombo->SetSize(100, 18);
+  this->m_regionCombo->Move(50, 43);
+  this->m_regionCombo->SetBorderColor(0x64, 0x64, 0x64);
+  this->m_regionCombo->SetColor(0xE8, 0xE8, 0xE8);
+  this->AddChild(this->m_regionCombo);
 
-  this->m_subTypeCombo = new UIComboBoxDefWnd();
-  this->m_subTypeCombo->dropdownHeight = 80;
-  this->m_subTypeCombo->SetSize(190, 18);
-  this->m_subTypeCombo->Move(155, 43);
-  this->m_subTypeCombo->SetBorderColor(0x64, 0x64, 0x64);
-  this->m_subTypeCombo->SetColor(0xE8, 0xE8, 0xE8);
-  this->AddChild(this->m_subTypeCombo);
+  this->m_mapCombo = new UIComboBoxDefWnd();
+  this->m_mapCombo->dropdownHeight = 80;
+  this->m_mapCombo->SetSize(190, 18);
+  this->m_mapCombo->Move(155, 43);
+  this->m_mapCombo->SetBorderColor(0x64, 0x64, 0x64);
+  this->m_mapCombo->SetColor(0xE8, 0xE8, 0xE8);
+  this->AddChild(this->m_mapCombo);
 
   this->LoadRegionMaps();
   this->InitJobCategoryCombo();
@@ -418,7 +418,7 @@ void UISeekPartyMBWnd::LoadRegionMaps() {
       if (!regionInfo.name) {
         break;
       }
-      this->m_typeCombo->AddOption(regionInfo.name, 0);
+      this->m_regionCombo->AddOption(regionInfo.name, 0);
     }
   }
 
@@ -437,9 +437,9 @@ void UISeekPartyMBWnd::LoadRegionMaps() {
         maps.push_back(SeekPartyMapEntry(option));
       }
     }
-    this->m_subTypes.insert(std::pair<const int, std::vector<SeekPartyMapEntry>>(region, maps));
+    this->m_regionMaps.insert(std::pair<const int, std::vector<SeekPartyMapEntry>>(region, maps));
   }
 
-  this->m_typeCombo->Select(0);
-  this->SendMsg(this->m_typeCombo, UM_COMBOBOX_SELECTED, 0, 0, 0, 0);
+  this->m_regionCombo->Select(0);
+  this->SendMsg(this->m_regionCombo, UM_COMBOBOX_SELECTED, 0, 0, 0, 0);
 }

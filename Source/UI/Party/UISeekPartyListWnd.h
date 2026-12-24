@@ -90,7 +90,7 @@ protected:
   /* 0184 */ int m_region;
   /* 0188 */ int m_mapIndex;
   /* 018C */ int m_jobCategory;
-  /* 0190 */ int m_jobCategoryChanged;
+  /* 0190 */ int m_jobIndex;
   /* 0194 */ int unknown_0194;
   /* 0198 */ std::vector<MiniPartyInfoEntry> m_menuItems;
   /* 01A4 */ int m_firstRow;
