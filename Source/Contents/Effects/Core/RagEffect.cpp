@@ -11486,49 +11486,46 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
       } else {
         this->lastPrim->state.slots[ec].maxHeight = g_effectHoverBaseAlpha;
       }
-      this->lastPrim->state.slots[ec].rotStart = 0;
-      this->lastPrim->state.slots[ec].alphaB = 30;
-      this->lastPrim->state.slots[ec].alphaT = 864;
-      this->lastPrim->state.slots[ec].height[0] = 5.0f;
-      this->lastPrim->state.slots[ec].height[1] = 5.0f;
     } else if (kind == 1) {
       this->lastPrim->state.slots[ec].maxHeight = 16.0f;
-      this->lastPrim->state.slots[ec].rotStart = 0;
-      this->lastPrim->state.slots[ec].alphaB = 120;
-      this->lastPrim->state.slots[ec].alphaT = 1880;
-      this->lastPrim->state.slots[ec].height[0] = 2.5f;
-      this->lastPrim->state.slots[ec].height[1] = 2.5f;
     } else if (kind == 2) {
       this->lastPrim->state.slots[ec].maxHeight = 32.0f;
-      this->lastPrim->state.slots[ec].rotStart = 0;
+    } else if (kind == 3) {
+      this->lastPrim->state.slots[ec].maxHeight = 16.0f;
+    } else if (kind == 4) {
+      this->lastPrim->state.slots[ec].maxHeight = 16.0f;
+    }
+    this->lastPrim->state.slots[ec].rotStart = 0;
+    if (kind == 0) {
+      this->lastPrim->state.slots[ec].alphaB = 30;
+      this->lastPrim->state.slots[ec].alphaT = 864;
+    } else if (kind == 1) {
+      this->lastPrim->state.slots[ec].alphaB = 120;
+      this->lastPrim->state.slots[ec].alphaT = 1880;
+    } else if (kind == 2) {
       this->lastPrim->state.slots[ec].alphaB = 30;
       this->lastPrim->state.slots[ec].alphaT = 29999;
+    } else if (kind == 4) {
+      this->lastPrim->state.slots[ec].alphaB = 120;
+      this->lastPrim->state.slots[ec].alphaT = 1880;
+    }
+    if (kind == 0) {
+      this->lastPrim->state.slots[ec].height[0] = 5.0f;
+      this->lastPrim->state.slots[ec].height[1] = 5.0f;
+      this->lastPrim->state.slots[ec].height[2] = 0.0f;
+      this->lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
+    } else if (kind == 4) {
       this->lastPrim->state.slots[ec].height[0] = 2.5f;
       this->lastPrim->state.slots[ec].height[1] = 2.5f;
+      this->lastPrim->state.slots[ec].height[2] = 0.0f;
+      this->lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
+      this->lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
     } else {
-      if (kind == 3) {
-        this->lastPrim->state.slots[ec].maxHeight = 16.0f;
-      } else if (kind == 4) {
-        this->lastPrim->state.slots[ec].maxHeight = 16.0f;
-        this->lastPrim->state.slots[ec].rotStart = 0;
-        this->lastPrim->state.slots[ec].alphaB = 120;
-        this->lastPrim->state.slots[ec].alphaT = 1880;
-        this->lastPrim->state.slots[ec].height[0] = 2.5f;
-        this->lastPrim->state.slots[ec].height[1] = 2.5f;
-        this->lastPrim->state.slots[ec].height[2] = 0.0f;
-        this->lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
-        this->lastPrim->state.slots[ec].height[4] = static_cast<float>(ClampedRandom(50));
-      }
-
-      if (kind != 4) {
-        this->lastPrim->state.slots[ec].rotStart = 0;
-        this->lastPrim->state.slots[ec].height[0] = 2.5f;
-        this->lastPrim->state.slots[ec].height[1] = 2.5f;
-      }
+      this->lastPrim->state.slots[ec].height[0] = 2.5f;
+      this->lastPrim->state.slots[ec].height[1] = 2.5f;
+      this->lastPrim->state.slots[ec].height[2] = 0.0f;
+      this->lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
     }
-
-    this->lastPrim->state.slots[ec].height[2] = 0.0f;
-    this->lastPrim->state.slots[ec].height[3] = static_cast<float>(type);
     this->lastPrim->state.slots[ec].height[5] = 0.0f;
     this->lastPrim->state.slots[ec].height[6] = 0.0f;
   }
