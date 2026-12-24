@@ -1255,7 +1255,7 @@ CFootprintEffect::~CFootprintEffect() {
 // OFFSET: 0x007123C0
 // FUNCTION: fn_07238
 bool CFootprintEffect::IsVisible() {
-  EffectActor* actor = static_cast<EffectActor*>(FindRenderObject(this->actor));
+  CRenderObject* actor = FindRenderObject(this->actor);
   if (!actor || actor->render.isCharacter == 0) {
     return true;
   }
@@ -1431,7 +1431,7 @@ vector3d CFootprintStrEffect::GetFootPosition() {
 // OFFSET: 0x00713370
 // FUNCTION: fn_07248
 bool CFootprintStrEffect::IsVisible() {
-  EffectActor* actor = static_cast<EffectActor*>(FindRenderObject(this->actor));
+  CRenderObject* actor = FindRenderObject(this->actor);
   if (!actor || actor->render.isCharacter == 0) {
     return true;
   }
@@ -2143,7 +2143,7 @@ void CItemDropEffect::InitEvents() {
   for (std::size_t i = 0; i < this->emitters.size(); ++i) {
     if (this->emitters[i]) {
       this->emitters[i]->m_loop = 1;
-      this->emitters[i]->flags = 13;
+      this->emitters[i]->flags = RSF_ALPHA | RSF_CUSTOM_BLEND | RSF_TOPMOST;
     }
   }
 
@@ -4571,7 +4571,7 @@ void CSevereRainStorm::SpawnSevereRain() {
   } else {
     particle->Open(std::string("new_severerainstorm\\new_severerainstorm\\new_severerainstorm.str"));
   }
-  particle->flags = 5;
+  particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
   this->emitters.push_back(std::move(particle));
 }
 
