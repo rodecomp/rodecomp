@@ -689,15 +689,16 @@ void CSession::SetShopItem(int shopId, unsigned int index, int itemId, int first
   }
 }
 
-// INLINED
-static __forceinline int LookupShopId(CSession& session, std::string name) {
-  std::string key = name;
-  if (key.empty()) {
-    key = session.m_navigationPlayerMap;
+// OFFSET: 0x00DE3B10
+// FUNCTION: fn_23485
+int CSession::FindShopId(std::string name) {
+  std::string mapName = name;
+  if (mapName.empty()) {
+    mapName = this->m_navigationPlayerMap;
   }
 
-  const auto found = session.m_nameToId.find(key);
-  if (found == session.m_nameToId.end()) {
+  const auto found = this->m_nameToId.find(mapName);
+  if (found == this->m_nameToId.end()) {
     return -1;
   }
   return found->second;
@@ -706,7 +707,7 @@ static __forceinline int LookupShopId(CSession& session, std::string name) {
 // OFFSET: 0x00E006E0
 // FUNCTION: fn_23643
 bool CSession::AddShopName(std::string name, int shopId) {
-  if (LookupShopId(*this, name) != -1) {
+  if (this->FindShopId(name) != -1) {
     return true;
   }
 

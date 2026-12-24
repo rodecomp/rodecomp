@@ -191,23 +191,6 @@ SessionShop* CSession::FindShop(const int& shopId) {
   return &found->second;
 }
 
-// OFFSET: 0x00DE3B10
-// FUNCTION: fn_23485
-int CSession::FindShopId(std::string name) {
-  std::string mapName = name;
-  if (mapName.empty()) {
-    mapName = this->m_navigationPlayerMap;
-  }
-
-  const auto found = this->m_nameToId.find(mapName);
-  if (found == this->m_nameToId.end()) {
-    return -1;
-  }
-  return found->second;
-}
-
-
-
 // OFFSET: 0x006AC2A0
 // FUNCTION: fn_06172
 const unsigned int& EquipmentProperties::CEquipmentPropertiesMgr::GetConstantValue(const unsigned int& key) {
