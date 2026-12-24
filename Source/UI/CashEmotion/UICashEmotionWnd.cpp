@@ -39,6 +39,7 @@
 #include "UI/Buttons/UISpriteButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/CashEmotion/UICashEmotionPiece.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/ScrollBarState.h"
 #include "UI/Window/UIFrameWnd.h"
@@ -1295,7 +1296,7 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         }
 
         UINormalMB* box = new UINormalMB();
-        box->Create(nullptr, text.c_str(), 2, true, nullptr, 280, 128, nullptr);
+        box->Create(nullptr, text.c_str(), MESSAGE_BOX_YES_NO, true, nullptr, 280, 128, nullptr);
         box->m_keepOpen = 1;
         g_windowMgr.AddRendered(box);
         if (g_windowMgr.RunModal(box) == ID_YES) {
