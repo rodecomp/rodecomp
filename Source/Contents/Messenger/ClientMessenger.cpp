@@ -150,18 +150,18 @@ EquipmentProperties::CEquipmentPropertiesMgr::CEquipmentPropertiesMgr()
 static __forceinline void ClearEquipment(EquipmentProperties::CEquipmentPropertiesMgr* manager) {
   manager->currentEquipment = 0;
   manager->activeItems.clear();
-  for (auto& property : manager->properties1) {
+  for (auto& property : manager->wearables) {
     delete property.second;
   }
-  manager->properties1.clear();
-  for (auto& property : manager->properties2) {
+  manager->wearables.clear();
+  for (auto& property : manager->expansions) {
     delete property.second;
   }
-  manager->properties2.clear();
-  for (auto& property : manager->properties3) {
+  manager->expansions.clear();
+  for (auto& property : manager->combinations) {
     delete property.second;
   }
-  manager->properties3.clear();
+  manager->combinations.clear();
   manager->store->Clear();
 }
 
@@ -227,8 +227,8 @@ EquipmentProperties::CEquipment* EquipmentProperties::CEquipmentPropertiesMgr::G
 // OFFSET: 0x006AC3C0
 // FUNCTION: fn_06175
 EquipmentProperties::CEquipmentWearable* EquipmentProperties::CEquipmentPropertiesMgr::FindProperty1(const int& key) {
-  auto found = this->properties1.find(key);
-  if (this->properties1.end() == found) {
+  auto found = this->wearables.find(key);
+  if (this->wearables.end() == found) {
     return nullptr;
   }
   return found->second;
@@ -2501,10 +2501,10 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipItem(const int& itemId, 
       continue;
     }
 
-    auto combination = this->properties3.find(combinationId);
-    if (this->properties3.end() == combination) {
-      this->properties3.emplace(combinationId, new CEquipmentCombiitem(combinationId));
-      this->properties3[combinationId]->Load(notify);
+    auto combination = this->combinations.find(combinationId);
+    if (this->combinations.end() == combination) {
+      this->combinations.emplace(combinationId, new CEquipmentCombiitem(combinationId));
+      this->combinations[combinationId]->Load(notify);
     }
   }
 }
@@ -2530,15 +2530,15 @@ void EquipmentProperties::CEquipmentPropertiesMgr::UnequipItem(const int& itemId
         continue;
       }
 
-      auto combination = this->properties3.find(combinationId);
-      if (this->properties3.end() != combination) {
+      auto combination = this->combinations.find(combinationId);
+      if (this->combinations.end() != combination) {
         if (notify == true) {
           combination->second->Clear();
         } else {
           combination->second->CEquipment::Clear();
         }
         delete combination->second;
-        this->properties3.erase(combination);
+        this->combinations.erase(combination);
       }
       break;
     }
@@ -2610,13 +2610,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::AddExpansion(const int& kind,
     break;
   }
 
-  auto found = this->properties2.find(key);
-  if (this->properties2.end() != found) {
+  auto found = this->expansions.find(key);
+  if (this->expansions.end() != found) {
     delete found->second;
-    this->properties2.erase(found);
+    this->expansions.erase(found);
   }
 
-  CEquipment* equipment = this->properties2.insert({key, new CEquipmentExpansion(itemId, kind)}).first->second;
+  CEquipment* equipment = this->expansions.insert({key, new CEquipmentExpansion(itemId, kind)}).first->second;
   bool load = notify;
   switch (kind) {
   case EQUIP_EXPANSION_RUNE:
@@ -2642,8 +2642,8 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RemoveExpansion(const int& ki
     break;
   }
 
-  auto found = this->properties2.find(key);
-  auto& expansions = this->properties2;
+  auto found = this->expansions.find(key);
+  auto& expansions = this->expansions;
   if (expansions.end() != found) {
     this->UnequipItem(found->second->GetId(), true);
     found->second->Clear();
@@ -2665,18 +2665,18 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshExpansion(const int& k
     break;
   }
 
-  auto found = this->properties2.find(key);
-  if (this->properties2.end() == found) {
+  auto found = this->expansions.find(key);
+  if (this->expansions.end() == found) {
     return;
   }
 
   this->m_dirty |= found->second->IsPretend();
   auto combinations = this->m_itemCombinations.find(found->second->GetId());
   if (this->m_itemCombinations.end() != combinations) {
-    auto& properties = this->properties3;
+    auto& properties = this->combinations;
     for (const unsigned int& combinationId : combinations->second) {
-      if (properties.end() != this->properties3.find(combinationId)) {
-        this->properties3[combinationId]->IsPretend();
+      if (properties.end() != this->combinations.find(combinationId)) {
+        this->combinations[combinationId]->IsPretend();
       }
     }
   }
@@ -2689,7 +2689,7 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshExpansion(const int& k
 void EquipmentProperties::CEquipmentPropertiesMgr::RefreshShop() {
   const int shopId = g_session.FindShopId("");
   if (this->shopId != shopId) {
-    for (auto& entry : this->properties1) {
+    for (auto& entry : this->wearables) {
       const bool previous = entry.second->IsActive();
       this->m_dirty |= entry.second->UpdateActive();
       if (previous != entry.second->IsActive()) {
@@ -2715,15 +2715,15 @@ void EquipmentProperties::CEquipmentPropertiesMgr::RefreshShop() {
 // FUNCTION: fn_06207
 void EquipmentProperties::CEquipmentPropertiesMgr::Rebuild() {
   this->store->Clear();
-  for (auto& entry : this->properties1) {
+  for (auto& entry : this->wearables) {
     if (entry.second->IsActive() == true) {
       *this->store += entry.second->GetProperties();
     }
   }
-  for (auto& entry : this->properties2) {
+  for (auto& entry : this->expansions) {
     *this->store += entry.second->GetProperties();
   }
-  for (auto& entry : this->properties3) {
+  for (auto& entry : this->combinations) {
     *this->store += entry.second->GetProperties();
   }
   this->store->RemoveDuplicateNames();
@@ -2746,13 +2746,13 @@ void EquipmentProperties::CEquipmentPropertiesMgr::SetCurrentEquipment(CEquipmen
 // OFFSET: 0x006B7770
 // FUNCTION: fn_06211
 void EquipmentProperties::CEquipmentPropertiesMgr::RefreshPretend() {
-  for (auto& entry : this->properties1) {
+  for (auto& entry : this->wearables) {
     this->m_dirty |= entry.second->IsPretend();
   }
-  for (auto& entry : this->properties2) {
+  for (auto& entry : this->expansions) {
     this->m_dirty |= entry.second->IsPretend();
   }
-  for (auto& entry : this->properties3) {
+  for (auto& entry : this->combinations) {
     this->m_dirty |= entry.second->IsPretend();
   }
 
@@ -4737,7 +4737,7 @@ void CSession::InitClientData() {
 // FUNCTION: fn_06203
 void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& mask) {
   this->m_dirty = true;
-  auto& wearables = this->properties1;
+  auto& wearables = this->wearables;
   auto found = wearables.find(GetEquipLocationIndex(mask));
   if (wearables.end() != found) {
     auto& wearable = found->second;
@@ -4756,18 +4756,18 @@ void EquipmentProperties::CEquipmentPropertiesMgr::UnequipWearable(const int& ma
 // FUNCTION: fn_06205
 void EquipmentProperties::CEquipmentPropertiesMgr::RefreshWearable(const std::uint32_t& key) {
   const int index = key;
-  auto found = this->properties1.find(index);
-  if (this->properties1.end() == found) {
+  auto found = this->wearables.find(index);
+  if (this->wearables.end() == found) {
     return;
   }
 
   found->second->IsPretend();
   auto combinations = this->m_itemCombinations.find(found->second->GetId());
   if (this->m_itemCombinations.end() != combinations) {
-    auto& properties = this->properties3;
+    auto& properties = this->combinations;
     for (const unsigned int& combinationId : combinations->second) {
-      if (properties.end() != this->properties3.find(combinationId)) {
-        this->properties3[combinationId]->IsPretend();
+      if (properties.end() != this->combinations.find(combinationId)) {
+        this->combinations[combinationId]->IsPretend();
       }
     }
   }
@@ -5075,12 +5075,12 @@ void EquipmentProperties::CEquipmentPropertiesMgr::EquipWearable(const ITEM_INFO
 
   this->m_dirty = true;
   const unsigned int key = GetEquipLocationIndex(reinterpret_cast<const int&>(item->wearLocation));
-  const auto found = this->properties1.find(static_cast<int>(key));
-  if (this->properties1.end() != found) {
+  const auto found = this->wearables.find(static_cast<int>(key));
+  if (this->wearables.end() != found) {
     delete found->second;
-    this->properties1.erase(found);
+    this->wearables.erase(found);
   }
-  CEquipmentWearable* wearable = this->properties1.insert(std::pair<unsigned int, CEquipmentWearable*>(key, new CEquipmentWearable(item))).first->second;
+  CEquipmentWearable* wearable = this->wearables.insert(std::pair<unsigned int, CEquipmentWearable*>(key, new CEquipmentWearable(item))).first->second;
   wearable->UpdateActive();
   if (!wearable->IsActive()) {
     wearable->Load(false);

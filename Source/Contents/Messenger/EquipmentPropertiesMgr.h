@@ -167,9 +167,9 @@ namespace EquipmentProperties {
     /* 0018 */ EquipmentPropertyStore* store;
     /* 001C */ CEquipment* currentEquipment;
     /* 0020 */ UIWindow* notifyWindow;
-    /* 0024 */ std::unordered_map<int, CEquipmentWearable*> properties1;
-    /* 0044 */ std::unordered_map<unsigned int, CEquipmentExpansion*> properties2;
-    /* 0064 */ std::unordered_map<unsigned int, CEquipmentCombiitem*> properties3;
+    /* 0024 */ std::unordered_map<int, CEquipmentWearable*> wearables;
+    /* 0044 */ std::unordered_map<unsigned int, CEquipmentExpansion*> expansions;
+    /* 0064 */ std::unordered_map<unsigned int, CEquipmentCombiitem*> combinations;
     /* 0084 */ std::multiset<unsigned int> activeItems;
     /* 008C */ std::map<unsigned int, EquipmentPropertyGroup> propertyGroups;
     /* 0094 */ std::unordered_map<unsigned int, CEquipmentInfo> equipmentInfo;
@@ -235,7 +235,7 @@ namespace EquipmentProperties {
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(EquipmentPropertyDefinition) == 0x80);
 static_assert(sizeof(EquipmentPropertyGroup) == 0x20);
-static_assert(offsetof(EquipmentProperties::CEquipmentPropertiesMgr, properties1) == 0x24);
+static_assert(offsetof(EquipmentProperties::CEquipmentPropertiesMgr, wearables) == 0x24);
 static_assert(sizeof(EquipmentProperties::CEquipmentPropertiesMgr) == 0x1FC);
 #endif
 
