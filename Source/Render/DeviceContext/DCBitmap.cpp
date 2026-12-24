@@ -40,7 +40,7 @@ void CDCBitmap::SetAlpha(unsigned char maxLuminance) {
       const unsigned char b = (pixel >> 16) & 0xFF;
       const unsigned char avg = static_cast<unsigned char>((r + g + b) / 3);
       const unsigned char alpha = static_cast<unsigned char>((static_cast<float>(avg) / static_cast<float>(maxLuminance)) * maxChannelValue);
-      reinterpret_cast<unsigned char*>(&pixel)[3] = alpha;
+      reinterpret_cast<SpriteCellColor*>(&pixel)->alpha = alpha;
       this->m_bitmap.pixels[x + y * this->m_bitmap.width] = pixel;
     }
   }
