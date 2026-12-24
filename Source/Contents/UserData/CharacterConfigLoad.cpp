@@ -53,8 +53,8 @@ void CCharacterLinkedUserDataMgr::CompleteLoad(
   }
   case CHARACTER_CONFIG_LOAD_USE_LOCAL_DEFAULTS:
     g_windowMgr.LoadSkillUseLevelRegistry();
-    g_session.SetOption(7, 1);
-    g_session.SetOption(8, 1);
+    g_session.SetOption(SESSION_OPTION_SAVE_USESKILL_LEVELS, 1);
+    g_session.SetOption(SESSION_OPTION_SAVE_HOMUNSKILL_LEVELS, 1);
     this->m_loaded = true;
     break;
   }
