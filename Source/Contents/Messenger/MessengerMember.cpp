@@ -1,5 +1,6 @@
 #include "Client/Replay/Replay.h"
 #include "Contents/Messenger/MessengerMember.h"
+#include "Contents/Messenger/MessengerWindows.h"
 #include "Client/Mode/ModeDragState.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
@@ -58,189 +59,6 @@
 #include <string>
 #include <vector>
 
-namespace {
-  struct MiniPartyIconPosition {
-    /* 0000 */ int x;
-    /* 0004 */ int y;
-    /* 0008 */ int size;
-  };
-
-  struct MessengerGroupIconPosition {
-    /* 0000 */ int x;
-    /* 0004 */ int y;
-    /* 0008 */ int size;
-  };
-
-  struct MessengerMemberCopy {
-    /* 0000 */ std::int32_t valid;
-    /* 0004 */ std::uint32_t accountId;
-    /* 0008 */ std::uint32_t characterId;
-    /* 000C */ std::string name;
-    /* 0024 */ std::string map;
-    /* 003C */ std::int32_t leader;
-    /* 0040 */ std::int32_t offline;
-    /* 0044 */ std::int32_t color;
-    /* 0048 */ std::uint16_t job;
-    /* 004A */ std::uint16_t level;
-    /* 004C */ std::int32_t dead;
-
-    // INLINED
-    __forceinline MessengerMemberCopy(const MessengerMember& other)
-        : valid(other.valid), accountId(other.accountId), characterId(other.characterId),
-          name(other.name), map(other.map), leader(other.leader), offline(other.offline),
-          color(other.color), job(other.job), level(other.level), dead(other.dead) {
-    }
-  };
-
-}
-
-class UIDragMiniPartyWnd : public UIFrameWnd {
-public:
-  __declspec(noinline) UIDragMiniPartyWnd(MessengerMember member);
-  ~UIDragMiniPartyWnd() override;
-  void OnCreate(int width, int height) override;
-  void Paint() override;
-  void OnLBtnUp(int argument1, int argument2) override;
-  void MoveGauge(int x, int y);
-  void RemoveGauge();
-  void SetDragStartPosition(int first, int second);
-  void SetGaugeValues(int current, int maximum);
-
-  /* 00B4 */ MessengerMemberCopy member;
-  /* 0104 */ UIPcGage* gauge;
-  /* 0108 */ int memberIndex;
-  /* 010C */ int dragStartX;
-  /* 0110 */ int dragStartY;
-  /* 0114 */ int sizeMode;
-  /* 0118 */ std::vector<MiniPartyIconPosition> iconPositions;
-};
-
-template <>
-template <>
-// OFFSET: 0x00738100
-// FUNCTION: fn_07663
-constexpr void std::vector<MiniPartyIconPosition,std::allocator<MiniPartyIconPosition> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
-  if (_Newsize > max_size()) {
-    _Xlength();
-  }
-
-  auto& _My_data = _Mypair._Myval2;
-  pointer& _Myfirst = _My_data._Myfirst;
-  pointer& _Mylast = _My_data._Mylast;
-
-  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
-  const size_type _Newcapacity = _Calculate_growth(_Newsize);
-
-  const pointer _Newvec = _Getal().allocate(_Newcapacity);
-  const pointer _Appended_first = _Newvec + _Oldsize;
-  pointer _Appended_last = _Appended_first;
-
-  _TRY_BEGIN
-  _Appended_last = _Ufill(_Appended_first, _Newsize - _Oldsize, _Val);
-  _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
-  _CATCH_ALL
-  _Destroy(_Appended_first, _Appended_last);
-  _Getal().deallocate(_Newvec, _Newcapacity);
-  _RERAISE;
-  _CATCH_END
-
-  _Change_array(_Newvec, _Newsize, _Newcapacity);
-}
-
-template <>
-// OFFSET: 0x00738400
-// FUNCTION: fn_07665
-constexpr std::vector<MiniPartyIconPosition,std::allocator<MiniPartyIconPosition> >::~vector() noexcept {
-  _Tidy();
-}
-
-class UIFriendOptionWnd : public UIFrameWnd {
-public:
-  UIFriendOptionWnd();
-  ~UIFriendOptionWnd() override;
-  void StoreInfo() override;
-  void OnCreate(int width, int height) override;
-  void Paint() override;
-  int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-
-  /* 00B4 */ FriendOptionWndInfo* saved;
-  /* 00B8 */ UICheckBox* option1Box;
-  /* 00BC */ UICheckBox* option2Box;
-  /* 00C0 */ UICheckBox* option0Box;
-  /* 00C4 */ UIBitmapButton* closeButton;
-};
-
-class UIJobIconButton : public UIBitmapButton {
-public:
-  __declspec(noinline) UIJobIconButton();
-  ~UIJobIconButton() override;
-  void Paint() override;
-  void OnLBtnDown(int x, int y) override;
-  void OnLBtnUp(int x, int y) override;
-  void OnRBtnUp(int x, int y) override;
-
-  /* 0120 */ int offline;
-};
-
-class UIMessengerGroupWnd : public UIFrameWnd {
-public:
-  UIMessengerGroupWnd();
-  ~UIMessengerGroupWnd() override;
-  void StoreInfo() override;
-  void OnCreate(int width, int height) override;
-  void Paint() override;
-  void OnLBtnDown(int x, int y) override;
-  void OnLBtnDblClk(int x, int y) override;
-  void OnMouseMove(int x, int y) override;
-  void OnMouseHover(int x, int y) override;
-  void OnLBtnUp(int x, int y) override;
-  void OnRBtnUp(int x, int y) override;
-  void OnWheel(int delta) override;
-  MessengerMember MemberAt(int x, int y);
-  void OpenMiniPartyWnd(int cell, const MessengerMember& member);
-  void DropMember(int x, int y, int index);
-  MessengerMember MemberAtIndex(int index);
-  void UpdateScroll();
-  void LayoutButtons();
-  void UpdateGauges();
-  int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-
-  // INLINED
-  UIWindow* CompanionWindow() const {
-    if (this->mode == MESSENGER_TAB_FRIEND) {
-      return static_cast<UIWindow*>(g_windowMgr.friendOptionWnd);
-    }
-    UIWindow* window = static_cast<UIWindow*>(g_windowMgr.partyInvitationToWnd);
-    if (g_windowMgr.partySettingWnd) {
-      window = static_cast<UIWindow*>(g_windowMgr.partySettingWnd);
-    }
-    return window;
-  }
-
-  /* 00B4 */ MessengerGroupWndInfo* saved;
-  /* 00B8 */ UIScrollBar* scrollBar;
-  /* 00BC */ UIRadioBtn* tabs[2];
-  /* 00C4 */ UIWindow* closeButton;
-  /* 00C8 */ UIBitmapButton* buttons[11];
-  /* 00F4 */ UIResizer* resizeButton;
-  /* 00F8 */ UIStaticText* titleText;
-  /* 00FC */ std::list<MessengerMember> members;
-  /* 0104 */ std::vector<MiniPartyInfoEntry> menuItems;
-  /* 0110 */ int scrollable;
-  /* 0114 */ int scrollTop;
-  /* 0118 */ int columns;
-  /* 011C */ int visibleRows;
-  /* 0120 */ int selected;
-  /* 0124 */ int rowHeight;
-  /* 0128 */ UIPcGage* gauges[40];
-  /* 01C8 */ UIJobIconButton* jobIcons[40];
-  /* 0268 */ int sizeMode;
-  /* 026C */ std::vector<MessengerGroupIconPosition> iconPositions;
-  /* 0278 */ UIBitmapButton* iconModeButtons[2];
-  /* 0280 */ unsigned char hiddenButtons[11];
-  /* 028C */ int mode;
-};
-
 // OFFSET: 0x0044AE30
 // FUNCTION: fn_49063
 // GLOBAL: gl_25250
@@ -249,15 +67,16 @@ std::string g_messengerNamelessTag = "<NAMELESS>";
 // STRING: st_00939
 static const char aMessage[] = "메시지";
 
-#if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(MiniPartyIconPosition) == 12);
-#endif
-
-// OFFSET: 0x007382E0
-// FUNCTION: fn_07664
-UIDragMiniPartyWnd::UIDragMiniPartyWnd(MessengerMember member)
-    : UIFrameWnd(0), member(member), gauge(nullptr), sizeMode(0) {
-  this->geometry.state = 0;
+// INLINED
+inline UIWindow* UIMessengerGroupWnd::CompanionWindow() const {
+  if (this->mode == MESSENGER_TAB_FRIEND) {
+    return static_cast<UIWindow*>(g_windowMgr.friendOptionWnd);
+  }
+  UIWindow* window = static_cast<UIWindow*>(g_windowMgr.partyInvitationToWnd);
+  if (g_windowMgr.partySettingWnd) {
+    window = static_cast<UIWindow*>(g_windowMgr.partySettingWnd);
+  }
+  return window;
 }
 
 // INLINED
@@ -359,156 +178,6 @@ std::uint32_t MessengerMember::Deserialize(const std::vector<unsigned char>& dat
   }
 
   return offset;
-}
-
-// OFFSET: 0x00738500
-// FUNCTION: fn_49269
-// OFFSET: 0x00738590
-// FUNCTION: fn_07667
-UIDragMiniPartyWnd::~UIDragMiniPartyWnd() = default;
-
-// OFFSET: 0x00738640
-// FUNCTION: fn_07669
-void UIDragMiniPartyWnd::OnCreate(int, int) {
-  this->iconPositions.resize(2);
-  this->iconPositions[0] = {5, 5, 34};
-  this->iconPositions[1] = {4, 1, 27};
-
-  if (!this->gauge) {
-    this->gauge = new UIPcGage();
-    this->gauge->SetSize(60, 5);
-    this->gauge->Move(54, 25);
-    this->AddChild(this->gauge);
-  }
-}
-
-// OFFSET: 0x007387A0
-// FUNCTION: fn_07670
-void UIDragMiniPartyWnd::Paint() {
-  this->ClearSurface(0xFFFFFFFF);
-  std::string prefix = "유저인터페이스\\renewalparty\\";
-  if (!this->member.valid) {
-    return;
-  }
-  const int job = this->member.job;
-  int yOffset = 0;
-  int dead = 0;
-  if (this->member.dead == 1) {
-    dead = 1;
-  } else if (g_session.m_aid == this->member.accountId) {
-    if (g_modeMgr.GetGameMode()->isPlayerDead == 1) {
-      dead = 1;
-    }
-  }
-  if (this->member.leader == 0) {
-    yOffset = 2;
-  }
-  char path[256];
-  if (!dead) {
-    sprintf(path, "%sicon_jobs_%d.bmp", prefix.c_str(), job);
-  } else {
-    sprintf(path, "%sicon_jobs_%d_die.bmp", prefix.c_str(), job);
-  }
-  this->DrawBitmap(
-    this->iconPositions[this->sizeMode].x,
-    this->iconPositions[this->sizeMode].y + yOffset,
-    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path))),
-    true
-  );
-
-  if (this->member.leader == 0) {
-    sprintf(path, "%sico_partyCrown.bmp", prefix.c_str());
-    CBitmapRes* crownBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
-    this->DrawBitmap(this->iconPositions[this->sizeMode].x + 2, 0, crownBmp, true);
-  }
-
-  const std::string mapName = g_session.GetMapDisplayName(this->member.map.c_str());
-  char text[256];
-  sprintf(text, "%d %s(%s)", this->member.level, this->member.name.c_str(), mapName.c_str());
-  std::string clipped = this->FitDisplayText(this->geometry.width - 67, text, 0, 12, 1);
-  this->DrawTextAt(
-    this->iconPositions[this->sizeMode].x + 28,
-    this->iconPositions[this->sizeMode].y + 3,
-    clipped.c_str(),
-    0,
-    0,
-    12,
-    0x00B07F72,
-    1,
-    0
-  );
-
-  if (this->gauge) {
-    char hpText[128];
-    sprintf(hpText, "%d/%d", this->gauge->current, this->gauge->maximum);
-    const int len = static_cast<int>(strlen(hpText));
-    const int hpY = this->gauge->geometry.y - 4;
-    const int hpX = this->gauge->geometry.x + 66;
-    this->DrawTextAt(
-      hpX,
-      hpY,
-      hpText,
-      len,
-      0,
-      10,
-      0,
-      0,
-      0
-    );
-  }
-
-  memset(text, 0, 0x100);
-  if (this->member.offline == 0) {
-    if (this->member.accountId == g_session.m_aid) {
-      sprintf(text, "%sicon_party_me.bmp", prefix.c_str());
-    } else {
-      sprintf(text, "%sicon_party_on.bmp", prefix.c_str());
-    }
-  } else {
-    sprintf(text, "%sicon_party_off.bmp", prefix.c_str());
-  }
-
-  CBitmapRes* statusBmp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
-  if (this->gauge) {
-    const int statusY = this->gauge->geometry.y - 5;
-    const int statusX = static_cast<int>(this->geometry.width * 0.8f);
-    this->DrawBitmap(statusX, statusY, statusBmp, true);
-  }
-}
-
-// OFFSET: 0x00738630
-// FUNCTION: fn_07668
-__declspec(noinline) void UIDragMiniPartyWnd::MoveGauge(int x, int y) {
-  this->gauge->Move(x, y);
-}
-
-// OFFSET: 0x00738CE0
-// FUNCTION: fn_07671
-void UIDragMiniPartyWnd::OnLBtnUp(int argument1, int argument2) {
-  auto* window = static_cast<UIMessengerGroupWnd*>(g_windowMgr.LookupWindow(WID_MESSENGERGROUPWND));
-  if (window) {
-    window->DropMember(argument1 + this->geometry.x, argument2 + this->geometry.y, this->memberIndex);
-  }
-}
-
-// OFFSET: 0x00738D20
-// FUNCTION: fn_07672
-__declspec(noinline) void UIDragMiniPartyWnd::RemoveGauge() {
-  this->RemoveChild(this->gauge, 1);
-  this->gauge = nullptr;
-}
-
-// OFFSET: 0x00738D50
-// FUNCTION: fn_07674
-__declspec(noinline) void UIDragMiniPartyWnd::SetDragStartPosition(int first, int second) {
-  this->dragStartX = first;
-  this->dragStartY = second;
-}
-
-// OFFSET: 0x00738D40
-// FUNCTION: fn_07673
-__declspec(noinline) void UIDragMiniPartyWnd::SetGaugeValues(int current, int maximum) {
-  this->gauge->SetValues(current, maximum);
 }
 
 // OFFSET: 0x0089C360
@@ -618,7 +287,7 @@ void UIFriendOptionWnd::StoreInfo() {
 
 // OFFSET: 0x00739330
 // FUNCTION: fn_07685
-UIJobIconButton::UIJobIconButton() : UIBitmapButton() {
+__declspec(noinline) UIJobIconButton::UIJobIconButton() : UIBitmapButton() {
   this->offline = 0;
 }
 

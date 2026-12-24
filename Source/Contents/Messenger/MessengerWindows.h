@@ -3,6 +3,7 @@
 
 #include "Contents/Messenger/MessengerMember.h"
 #include "Contents/UserData/NormalItemSlots.h"
+#include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Party/UIMiniPartyWnd.h"
 #include "UI/Window/UIFrameWnd.h"
 
@@ -12,11 +13,11 @@
 #include <string>
 #include <vector>
 
-class UIBitmapButton;
 class UIButton;
 class UICheckBox;
-class UIJobIconButton;
 class UIPcGage;
+class UIRadioBtn;
+class UIResizer;
 class UIScrollBar;
 class UIStaticText;
 
@@ -63,6 +64,18 @@ public:
   /* 00C4 */ UIBitmapButton* closeButton;
 };
 
+class UIJobIconButton : public UIBitmapButton {
+public:
+  UIJobIconButton();
+  ~UIJobIconButton() override;
+  void Paint() override;
+  void OnLBtnDown(int x, int y) override;
+  void OnLBtnUp(int x, int y) override;
+  void OnRBtnUp(int x, int y) override;
+
+  /* 0120 */ int offline;
+};
+
 class UIMessengerGroupWnd : public UIFrameWnd {
 public:
   UIMessengerGroupWnd();
@@ -85,13 +98,14 @@ public:
   void LayoutButtons();
   void UpdateGauges();
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
+  UIWindow* CompanionWindow() const;
 
   /* 00B4 */ MessengerGroupWndInfo* saved;
   /* 00B8 */ UIScrollBar* scrollBar;
-  /* 00BC */ UIWindow* tabs[2];
+  /* 00BC */ UIRadioBtn* tabs[2];
   /* 00C4 */ UIWindow* closeButton;
   /* 00C8 */ UIBitmapButton* buttons[11];
-  /* 00F4 */ UIWindow* resizeButton;
+  /* 00F4 */ UIResizer* resizeButton;
   /* 00F8 */ UIStaticText* titleText;
   /* 00FC */ std::list<MessengerMember> members;
   /* 0104 */ std::vector<MiniPartyInfoEntry> menuItems;
@@ -111,6 +125,7 @@ public:
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
+static_assert(sizeof(MiniPartyIconPosition) == 12);
 static_assert(offsetof(UIDragMiniPartyWnd, member) == 0xB4);
 static_assert(sizeof(UIFriendOptionWnd) == 0xC8);
 static_assert(sizeof(UIMessengerGroupWnd) == 0x290);

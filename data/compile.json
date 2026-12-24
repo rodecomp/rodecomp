@@ -686,6 +686,7 @@
   "Source/Contents/Messenger/EquipmentProperties.cpp": 4,
   "Source/Contents/Messenger/EquipmentPropertyStore.cpp": 4,
   "Source/Contents/Messenger/MessengerMember.cpp": 4,
+  "Source/Contents/Messenger/UIDragMiniPartyWnd.cpp": 4,
   "Source/Contents/Messenger/WhisperBlockMgr.cpp": 4,
   "Source/Contents/Models/ModelActor.cpp": 3,
   "Source/Contents/Models/ModelActorBounds.cpp": 3,
