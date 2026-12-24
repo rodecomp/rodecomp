@@ -1047,7 +1047,7 @@ void UITVTextButton::ResetCursor(int x, int y) {
   if (this->m_disabled != 0) {
     UIWindow::ResetCursor(x, y);
   } else {
-    g_modeMgr.currentMode->SetCursorAction(0);
+    g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
   }
 }
 
@@ -2768,7 +2768,7 @@ void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, 
 // OFFSET: 0x00884C40
 // FUNCTION: fn_11312
 void UIItemTagOnMegaPhone::PlaceTagButton(UIWindow* button, const std::string& name, const int& x, const int&) {
-  if (!g_windowMgr.npcTextEditDialogWnd || g_windowMgr.npcTextEditDialogWnd->edit->geometry.id != 492) {
+  if (!g_windowMgr.npcTextEditDialogWnd || g_windowMgr.npcTextEditDialogWnd->edit->geometry.id != ID_NPC_TEXT_EDIT) {
     return;
   }
 
