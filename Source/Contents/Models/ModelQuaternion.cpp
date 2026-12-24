@@ -38,24 +38,24 @@ void matrix::MakeRotation(const ModelRotationKey& key) {
 // OFFSET: 0x00541B30
 // FUNCTION: fn_01736
 void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, const ModelRotationKey& second, int spins) {
-  float magnitude = first.y * second.y;
-  magnitude += first.x * second.x;
-  magnitude += first.z * second.z;
-  magnitude += first.w * second.w;
+  float dotProduct = first.y * second.y;
+  dotProduct += first.x * second.x;
+  dotProduct += first.z * second.z;
+  dotProduct += first.w * second.w;
   bool flip = false;
-  if (magnitude < 0.0f) {
-    magnitude = -magnitude;
+  if (dotProduct < 0.0f) {
+    dotProduct = -dotProduct;
     flip = true;
   }
   constexpr float epsilon = 0.000001f;
   float firstWeight;
   float secondWeight;
 
-  if (epsilon > 1.0 - static_cast<double>(magnitude)) {
+  if (epsilon > 1.0 - static_cast<double>(dotProduct)) {
     secondWeight = amount;
     firstWeight = static_cast<float>(1.0 - static_cast<double>(amount));
   } else {
-    const float angle = static_cast<float>(std::acos(static_cast<double>(magnitude)));
+    const float angle = static_cast<float>(std::acos(static_cast<double>(dotProduct)));
     const float denominator = ClientSin(angle);
     const float phase = (static_cast<float>(spins) * 3.141592f + angle) * amount;
 
