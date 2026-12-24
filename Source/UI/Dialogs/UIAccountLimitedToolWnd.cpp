@@ -382,7 +382,7 @@ int UIAccountLimitedToolWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         }
       } else {
         this->m_viewer->SendMsg(
-          nullptr, 29, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_TOOLWND_DELETE_SUCCESS_MSG), this->m_edits[0]->Text()).c_str()), 60, 0, 0
+          nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_TOOLWND_DELETE_SUCCESS_MSG), this->m_edits[0]->Text()).c_str()), 60, 0, 0
         );
         UITextViewer* viewer = this->m_viewer;
         if (viewer->verticalOverflow != 0) {
