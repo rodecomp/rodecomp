@@ -9,17 +9,6 @@
 #include <windows.h>
 #include <mmsystem.h>
 
-// OFFSET: 0x00B961E0
-// FUNCTION: fn_19581
-bool CNavigationManager::PlayerCell(int* column, int* row) {
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  if (mode == nullptr) {
-    return false;
-  }
-  mode->PlayerCell(column, row);
-  return true;
-}
-
 // OFFSET: 0x00CCFBD0
 // FUNCTION: fn_51199
 bool CGameMode::FindWalkPath(int startX, int startY, int fractionX, int fractionY, int destX, int destY, MovementRouteInterpolation* route) {

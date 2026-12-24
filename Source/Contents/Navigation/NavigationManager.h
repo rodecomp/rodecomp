@@ -257,8 +257,8 @@ public:
   /* 004C */ std::vector<NaviLink> links;
   /* 0058 */ NaviNpcLook look;
 
-  __declspec(noinline) CNavi_Object();
-  __declspec(noinline) CNavi_Object(int type, int index, const char* name, const char* title, int cellX, int cellY, CNaviInfo* info);
+  CNavi_Object();
+  CNavi_Object(int type, int index, const char* name, const char* title, int cellX, int cellY, CNaviInfo* info);
   virtual ~CNavi_Object();
   virtual int GetId() const;
   virtual int GetType() const;
@@ -399,7 +399,7 @@ CNavi_Object* FindNaviObjectByName(const char* name, const std::vector<CNavi_Obj
 
 class CNaviInfo {
 public:
-  __declspec(noinline) CNaviInfo(int index, const char* name, const char* title, int cellX, int cellY, int type);
+  CNaviInfo(int index, const char* name, const char* title, int cellX, int cellY, int type);
   ~CNaviInfo();
 
   void ClearObjects();
@@ -520,7 +520,7 @@ inline NavigationTarget::~NavigationTarget() {
 
 class CNaviData {
 public:
-  __declspec(noinline) CNaviData();
+  CNaviData();
   ~CNaviData();
 
   bool SetDestination(CNaviInfo* info, int cellX, int cellY);
@@ -530,8 +530,8 @@ public:
   void ClearAll();
   void ClearVisited();
   CNaviInfo* GetDestination(unsigned int index) const;
-  __declspec(noinline) bool AddDestination(CNaviInfo* info);
-  __declspec(noinline) bool AddObject(CNavi_Link* link);
+  bool AddDestination(CNaviInfo* info);
+  bool AddObject(CNavi_Link* link);
   CNavi_Link* FindLinkByName(const char* name);
   CNavi_Link* FindLink(unsigned int key, bool byId);
   CNavi_Object* FindObject(int id, unsigned short kinds);
@@ -539,9 +539,9 @@ public:
   bool IsLinkBlocked(CNavi_Link* link, bool allowGates, bool allowWarps, int side);
   bool SelectFinalEntry(int index, int* best, bool direct);
   int FindRoute(std::vector<CNavi_Link*>* route, bool direct, bool allowGates, bool includeObjects, bool allowWarps, int side);
-  __declspec(noinline) void ResetLinkDepths();
+  void ResetLinkDepths();
   int AddObjectEntries();
-  __declspec(noinline) bool CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out);
+  bool CollectLinksTo(CNaviInfo* target, std::vector<CNavi_Link*>* out);
   bool Search(std::string query, int type, std::vector<NavigationTarget>& out);
   int ParseSearchKind(std::vector<std::string>& tokens);
   CNavi_Object* FindMobByTitle(std::string title);
@@ -606,16 +606,16 @@ public:
   std::pair<int, int> MapCellToView(CNaviInfo* info, int cellX, int cellY, float size) const;
   NaviCell* MapCellToView(NaviCell* out, const char* mapName, int cellX, int cellY, float size);
   std::string RouteText();
-  __declspec(noinline) void ShowRouteResult(int result, int mode);
+  void ShowRouteResult(int result, int mode);
   void ShowSearchNotice();
-  __declspec(noinline) void Reset(bool clearAll);
-  __declspec(noinline) void ClearRouteNodes();
+  void Reset(bool clearAll);
+  void ClearRouteNodes();
   void ClearNodePaths();
   void BuildNodePaths();
   void BuildSingleNodePaths();
   CNaviInfo* GetLinkedPlayerInfo();
   bool CollectStartLinks();
-  __declspec(noinline) bool UpdateGround();
+  bool UpdateGround();
   bool PlayerCell(int* column, int* row);
   bool LoadStates(std::vector<char> packet);
   bool AddState(const std::vector<std::string>& tokens);
@@ -628,7 +628,7 @@ public:
   std::vector<char> WriteStates();
   CNavi_Link* ReadObject(const char* record);
   NavigationTarget ReadTarget(const char* data, int size);
-  __declspec(noinline) CNavi_Object* ReadTargetObject(const char* record);
+  CNavi_Object* ReadTargetObject(const char* record);
   bool GetMobInfo(
     std::string title, std::string* name, std::string* sprite, int* cellX, int* cellYByte1, int* element, int* elementLevel, int* cellYByte0, int* type
   );

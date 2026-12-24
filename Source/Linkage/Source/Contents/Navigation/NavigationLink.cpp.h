@@ -3,7 +3,10 @@
 #include "Contents/Navigation/NavigationManager.h"
 #include <vector>
 
+extern template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 template void std::vector<NaviLink>::_Tidy() noexcept;
+
 
 
 template <>
@@ -94,3 +97,4 @@ constexpr auto std::vector<NaviLink,std::allocator<NaviLink> >::_Emplace_realloc
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
+

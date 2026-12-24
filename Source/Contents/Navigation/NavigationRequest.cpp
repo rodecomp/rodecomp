@@ -12,7 +12,7 @@
 
 // OFFSET: 0x00B8C0B0
 // FUNCTION: fn_19420
-__declspec(noinline) CNavi_Object* FindNaviObjectByName(const char* name, const std::vector<CNavi_Object*>& objects) {
+CNavi_Object* FindNaviObjectByName(const char* name, const std::vector<CNavi_Object*>& objects) {
   for (std::vector<CNavi_Object*>::const_iterator it = objects.begin(); it != objects.end(); ++it) {
     const CNavi_Object* object = *it;
     if (name) {
@@ -205,133 +205,16 @@ int CNavi_Object::GetId() const {
   return this->id;
 }
 
+// OFFSET: 0x00B8E8E0
+// FUNCTION: fn_19496
+int CNaviInfo::GetCellX() const {
+  return this->cellX;
+}
+
 // OFFSET: 0x00B8E910
 // FUNCTION: fn_19498
 CNaviInfo* CNavi_Object::GetInfo() const {
   return this->info;
-}
-
-// OFFSET: 0x00BA1260
-// FUNCTION: fn_19638
-bool CNavigationManager::UpdateGround() {
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  if (mode == nullptr) {
-    return false;
-  }
-  auto* scene = mode->scene;
-  if (scene == nullptr) {
-    return false;
-  }
-  auto* terrain = scene->terrain;
-  if (terrain == nullptr) {
-    return false;
-  }
-  this->ground = scene->ground;
-  this->pathFinder.SetAttr(terrain);
-  return true;
-}
-
-// OFFSET: 0x00BA12A0
-// FUNCTION: fn_19639
-int CNavigationManager::StateCount() const {
-  return static_cast<int>(this->states.size());
-}
-
-// OFFSET: 0x00BA12C0
-// FUNCTION: fn_19640
-int CNavigationManager::NodeCount() const {
-  return static_cast<int>(this->nodes.size());
-}
-
-// OFFSET: 0x00B9C730
-// FUNCTION: fn_19622
-void CNavigationManager::SetViewIcon(int icon) {
-  this->viewIcon = icon;
-}
-
-// OFFSET: 0x00B9F9B0
-// FUNCTION: fn_19630
-bool CNavigationManager::SetViewMode(int mode) {
-  if (mode != NAVIGATION_VIEW_SEARCH && mode != NAVIGATION_VIEW_ROUTE && mode != NAVIGATION_VIEW_INACTIVE) {
-    return false;
-  }
-
-  this->viewMode = mode;
-  return true;
-}
-
-// OFFSET: 0x00B9F9E0
-// FUNCTION: fn_19631
-void CNavigationManager::BuildGridLabels() {
-  char path[260];
-  for (int index = 0; index < 8; ++index) {
-    std::memset(path, 0, sizeof(path));
-    std::sprintf(path, "유저인터페이스\\navigation_interface3\\navi_grid%d_%d.tga", this->viewIcon, index);
-    this->labels[index] = path;
-  }
-}
-
-// OFFSET: 0x00B97200
-// FUNCTION: fn_19598
-int CNavigationManager::RequestRoute(std::pair<int, int> cell) {
-  const int cellX = cell.first;
-  const int cellY = cell.second;
-  this->selectedNode = -1;
-  CNaviInfo* info = this->FindObject(g_session.m_navigationPlayerMap);
-  if (info == nullptr) {
-    const std::string resolved = ResourceMgr::Instance().ResolveMapName(g_session.m_navigationPlayerMap);
-    info = this->FindObject(resolved.c_str());
-    if (info == nullptr) {
-      return NAVIGATION_RESULT_MAP_NOT_NAVIGATION;
-    }
-  }
-
-  CNaviInfo* target = nullptr;
-  const int type = this->savedTarget.type;
-  std::pair<int, int> destination = cell;
-  if (type == NAVIGATION_TARGET_MOB) {
-    if (info == static_cast<CNavi_Object*>(this->savedTarget.object)->GetInfo()) {
-      return NAVIGATION_RESULT_MOB_TARGET_MAP;
-    }
-    return NAVIGATION_RESULT_NOT_SAME_MAP;
-  }
-  if (type == NAVIGATION_TARGET_MAP) {
-    if (info == this->savedTarget.object) {
-      return NAVIGATION_RESULT_TARGET_MAP;
-    }
-    return NAVIGATION_RESULT_NOT_SAME_MAP;
-  }
-  if (type == NAVIGATION_TARGET_CELL) {
-    if (cellX < 0 || cellY < 0) {
-      return NAVIGATION_RESULT_FAIL_TARGET;
-    }
-    target = static_cast<CNaviInfo*>(this->savedTarget.object);
-  } else if (type == NAVIGATION_TARGET_NPC) {
-    CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
-    target = object->GetInfo();
-    destination = object->GetCell();
-  }
-  if (info != target) {
-    return NAVIGATION_RESULT_NOT_SAME_MAP;
-  }
-
-  int startX = 0;
-  int startY = 0;
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  if (mode != nullptr) {
-    mode->PlayerCell(&startX, &startY);
-    this->UpdateGround();
-    if (!this->BuildRoute(startX, startY, destination.first, destination.second, false)) {
-      return NAVIGATION_RESULT_NOT_SAME_MAP;
-    }
-    this->data.SetDestination(target, destination.first, destination.second);
-    this->drawRoute = true;
-    this->routeFlag = true;
-    this->drawDestination = true;
-    this->viewMode = NAVIGATION_VIEW_ROUTE;
-    return NAVIGATION_RESULT_SAME_TARGET;
-  }
-  return NAVIGATION_RESULT_FAIL_PLAYER;
 }
 
 // OFFSET: 0x00B8E350

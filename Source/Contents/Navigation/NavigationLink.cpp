@@ -58,6 +58,27 @@ bool CNavi_Link::IsSameLink(const CNavi_Link& other) const {
   return std::strcmp(this->linkedInfo->name.c_str(), other.linkedInfo->name.c_str()) == 0;
 }
 
+// OFFSET: 0x00B8D0D0
+// FUNCTION: fn_19433
+bool CNavi_Object::IsNamed(const char* name) const {
+  if (name == nullptr) {
+    return false;
+  }
+  return this->name == std::string(name);
+}
+
+// OFFSET: 0x00B8D1F0
+// FUNCTION: fn_51746
+bool CNaviInfo::HasName(const std::string& name) const {
+  return this->name == name;
+}
+
+// OFFSET: 0x00B8D230
+// FUNCTION: fn_51747
+bool CNaviInfo::IsSameMap(const CNaviInfo& other) const {
+  return this->name == other.name;
+}
+
 // OFFSET: 0x00B8D270
 // FUNCTION: fn_19434
 bool CNaviInfo::HasName(const char* name) const {
@@ -84,6 +105,15 @@ bool CNavi_Object::IsSameObject(const CNavi_Object& other) const {
   }
 
   return std::strcmp(this->info->name.c_str(), other.info->name.c_str()) == 0;
+}
+
+// OFFSET: 0x00B8D390
+// FUNCTION: fn_48943
+bool CNavi_Object::IsNamed2(const char* name) const {
+  if (name == nullptr) {
+    return false;
+  }
+  return this->name == std::string(name);
 }
 
 // OFFSET: 0x00B8D4B0
