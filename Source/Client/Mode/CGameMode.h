@@ -279,7 +279,7 @@ public:
   void UpdateCursorOffset(ActorPickInfo* pick, int handled);
   void InitializeState();
   __declspec(noinline) std::string GetMapResource(unsigned int index);
-  void RequestPlayerAction(int target, int argument);
+  void RequestPlayerAction(std::uint32_t target, int argument);
   void UpdateLoopSounds();
   void FollowHoverActor();
   void SendPendingStatPoints();
@@ -1040,7 +1040,7 @@ public:
   void ApplyCooldownStart(const void* packet);
   void LoadCooldownRecords(const void* packet);
   void NotifySkillCasting(
-    std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, int delay, unsigned char silent,
+    std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay, unsigned char silent,
     int result
   );
   void ReceiveItem1718List(const unsigned char* packet);

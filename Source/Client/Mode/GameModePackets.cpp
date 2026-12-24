@@ -13153,7 +13153,7 @@ void ApplyActorSkillState(CGameActor* actor, std::uint16_t skillId, int duration
 // OFFSET: 0x00D5B030
 // FUNCTION: fn_21963
 void CGameMode::NotifySkillCasting(
-  std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, int delay, unsigned char silent, int
+  std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay, unsigned char silent, int
 ) {
   CGameActor* source = static_cast<CGameActor*>(this->scene->GetGameActorByAidIncludeMe(sourceAid));
   if (!source) {
@@ -13207,7 +13207,7 @@ void CGameMode::NotifySkillCasting(
   source->SetState(motion, 1);
 
   if (skillId != KN_BOWLINGBASH && skillId != KN_BRANDISHSPEAR && delay != 0) {
-    source->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, static_cast<std::uint32_t>(delay), 0, 0, 0, 0, 0);
+    source->SendMsg(nullptr, AM_MAKE_SKILL_RECHARGEGAGE, delay, 0, 0, 0, 0, 0);
   }
   LaunchSkillActorEffect(source, x, y, skillId, delay, effectId);
 
@@ -13219,7 +13219,7 @@ void CGameMode::NotifySkillCasting(
       loopType = loopType == 0;
       source->SetAction(action * 8 - 8, 1, loopType);
       if (skillId == NPC_METAMORPHOSIS) {
-        source->SetAnimationSpeed(static_cast<float>(static_cast<unsigned>(delay) / 300));
+        source->SetAnimationSpeed(static_cast<float>(delay / 300));
       }
     }
   }

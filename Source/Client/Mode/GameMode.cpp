@@ -5776,7 +5776,7 @@ std::uint64_t CGameMode::LaunchDummyEffect(const vector3d* position, int effectI
 
 // OFFSET: 0x00CDFB00
 // FUNCTION: fn_21326
-void CGameMode::RequestPlayerAction(int target, int argument) {
+void CGameMode::RequestPlayerAction(std::uint32_t target, int argument) {
   int value = this->skillId;
   if (value != TARGET_SELECTION_SKILL_CAPTURE) {
     const int maxWeight = g_session.m_maxWeight < 1 ? 1 : g_session.m_maxWeight;
@@ -5792,11 +5792,11 @@ void CGameMode::RequestPlayerAction(int target, int argument) {
 
   switch (this->skillUseType) {
   case SUT_NOSKILL:
-    this->scene->player->SendMsg(nullptr, AM_PROCEEDATTACK, static_cast<std::uint32_t>(target), argument, 0, 0, 0, 0);
+    this->scene->player->SendMsg(nullptr, AM_PROCEEDATTACK, target, argument, 0, 0, 0, 0);
     break;
   case SUT_TO_CHARACTER:
   case SUT_TO_ALL:
-    this->scene->player->SendMsg(nullptr, AM_PROCEEDSKILL, static_cast<std::uint32_t>(target), value, 0, 0, 0, 0);
+    this->scene->player->SendMsg(nullptr, AM_PROCEEDSKILL, target, value, 0, 0, 0, 0);
     this->scene->player->SendMsg(nullptr, AM_SET_SKILL_USE_LEVEL, this->skillUseLevel, 0, 0, 0, 0, 0);
     break;
   }
