@@ -392,3 +392,4 @@ inline auto std::_Tree<std::_Tmap_traits<int,unsigned __int64,std::less<int>,std
 
   return _Newroot;
 }
+template __forceinline std::basic_string<char>::~basic_string();

@@ -103,3 +103,5 @@ inline auto std::list<CEffectPrim *,std::allocator<CEffectPrim *> >::erase(const
   std::_Adl_verify_range(_First, _Last);
   return _Make_iter(_Unchecked_erase(_First._Ptr, _Last._Ptr));
 }
+#include <string>
+template __forceinline std::basic_string<char>::~basic_string();
