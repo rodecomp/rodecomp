@@ -247,8 +247,7 @@ void UICashShopWnd::OnCreate(int, int) {
       button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_off.bmp", tab).c_str(), BUTTON_STATE_HOVER);
       button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_on.bmp", tab).c_str(), BUTTON_STATE_PRESSED);
       button->SetBitmap(FormatOwnedString("유저인터페이스\\cashshop\\img_shop_tap%d_disable.bmp", tab).c_str(), BUTTON_STATE_DISABLED);
-      const auto place = [&tabX](UIWindow* window) { window->Move(tabX, 72); };
-      place(button);
+      button->Move(tabX, 72);
       button->m_tooltip = LookupMessage(tooltips[tab]);
       button->SendMsg(this, UM_SETSTATE, tab == this->m_selectedTab, 0, 0, 0);
       tabX += 58;
