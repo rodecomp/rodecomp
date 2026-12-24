@@ -130,9 +130,7 @@ __forceinline void CBlastForge::UpdateParticle(CEZ2STRParticle* particle) {
     return;
   }
 
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
 
   vector3d position = particle->position;
   const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
