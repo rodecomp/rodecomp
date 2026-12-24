@@ -6,7 +6,8 @@
 // FUNCTION: fn_02262
 __declspec(noinline) void LightmappedCommand::ApplyAuxiliaryDepthAlpha() {
   for (int index = 0; index < this->vertexCount; ++index) {
-    this->vertices[index].specular = DepthAlpha(this->vertices[index].rhw);
+    const float reciprocalDepth = this->vertices[index].rhw;
+    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
   }
 }
 
