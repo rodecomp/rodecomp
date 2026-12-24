@@ -13,7 +13,7 @@
 bool CMousePointer::OnProcess() {
   const float frame = this->GetElapsedFrames();
   this->render.previousAnimation = this->render.animation;
-  this->render.curMotion = static_cast<int>(frame / this->render.speed) % static_cast<int>(this->render.action->FrameCount(this->render.animation));
+  this->render.curMotion = static_cast<int>(frame / this->render.speed) % this->render.action->FrameCount(this->render.animation);
   if (this->m_remainingFrames != 0) {
     if (--this->m_remainingFrames == 0) {
       this->render.visible = 0;

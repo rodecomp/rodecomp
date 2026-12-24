@@ -538,7 +538,7 @@ unsigned char CEffectPrim::AnimMotion() {
       return false;
     }
   } else {
-    this->render.curMotion %= static_cast<int>(action->FrameCount(animation));
+    this->render.curMotion %= action->FrameCount(animation);
   }
 
   return true;

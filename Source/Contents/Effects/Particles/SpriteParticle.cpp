@@ -82,7 +82,7 @@ void CSpriteParticle::UpdateFrame() {
     return;
   }
 
-  const long long frameCount = static_cast<int>(this->action->FrameCount(this->animation));
+  const long long frameCount = this->action->FrameCount(this->animation);
   const long long delay = static_cast<long long>(this->frameDelay);
   if (0 == delay || (this->elapsedFrames >= delay && 0 == this->elapsedFrames % delay)) {
     ++this->frame;

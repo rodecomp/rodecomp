@@ -312,7 +312,7 @@ const ActionFrame& ActionAnimation::Frame(unsigned frame) const {
 
 // OFFSET: 0x00747370
 // FUNCTION: fn_07788
-unsigned CActRes::FrameCount(unsigned animation) const {
+int CActRes::FrameCount(unsigned animation) const {
   const auto& frames = this->Animation(animation).frames;
   return (std::max)(static_cast<unsigned>(frames.size()), 1u);
 }

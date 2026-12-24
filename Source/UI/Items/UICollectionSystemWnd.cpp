@@ -70,7 +70,7 @@ void CUICollectionSystemWnd::DrawFrame() {
 void CUICollectionSystemWnd::AdvanceFrame(std::uint32_t now) {
   if (!this->m_paused && static_cast<int>(now - this->m_lastTick) > this->m_frameDelay) {
     ++this->m_frame;
-    if (this->m_frame >= static_cast<int>(this->m_action->FrameCount(this->animationIndex))) {
+    if (this->m_frame >= this->m_action->FrameCount(this->animationIndex)) {
       this->m_frame = 0;
     }
     this->m_lastTick = now;

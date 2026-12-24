@@ -2688,7 +2688,7 @@ void UICashEmotionSprBtn::PaintSelected() {
       this->frameIndex = 0;
     }
 
-    if (static_cast<int>(action->FrameCount(this->animationIndex)) <= this->frameIndex) {
+    if (action->FrameCount(this->animationIndex) <= this->frameIndex) {
       this->frameIndex = 0;
     }
   }
@@ -2899,7 +2899,7 @@ void UISpriteButton::Paint() {
       this->frameIndex = 0;
     }
 
-    if (this->frameIndex >= static_cast<int>(action->FrameCount(this->animationIndex))) {
+    if (this->frameIndex >= action->FrameCount(this->animationIndex)) {
       this->frameIndex = 0;
     }
   }

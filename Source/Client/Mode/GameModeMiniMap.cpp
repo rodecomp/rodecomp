@@ -657,7 +657,7 @@ __forceinline void CGameMode::DrawTimeAttackTitle() {
   CActRes* titleAction = static_cast<CActRes*>(ResourceMgr::Instance().Load("이팩트\\TimeAttack.act"));
   CSprRes* titleSprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load("이팩트\\TimeAttack.spr"));
   const int frame = g_timeAttackFrame / 3;
-  if (frame < static_cast<int>(titleAction->FrameCount(0))) {
+  if (frame < titleAction->FrameCount(0)) {
     const int titleX = g_renderer->viewport.width / 2 - titleSprite->images[0][0]->height / 2;
     this->DrawActionSprite(titleX, 120, titleAction, titleSprite, 0, frame, 1.0f, 0.0f, 0xFFFFFFFF, 0x201);
     ++g_timeAttackFrame;

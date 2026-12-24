@@ -1304,7 +1304,7 @@ void CNpc::Render(int argument) {
 bool CBlowEffect::OnProcess() {
   const float frame = this->GetElapsedFrames();
   this->render.previousAnimation = this->render.animation;
-  const int frameCount = static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation));
+  const int frameCount = this->GetActRes()->FrameCount(this->render.previousAnimation);
   this->render.curMotion = static_cast<int>(frame / this->render.speed) % frameCount;
   this->PlayFrameSounds();
   if (frame / this->render.speed / static_cast<float>(frameCount) >= 1.0f) {

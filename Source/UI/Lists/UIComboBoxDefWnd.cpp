@@ -626,7 +626,7 @@ void UIDescriptRace::DrawRaceDescription() {
     if (this->m_noRace) {
       if (this->m_frameTick + 60 <= timeGetTime()) {
         int next = this->m_frameIndex + 1;
-        if (next >= static_cast<int>(act->FrameCount(action))) {
+        if (next >= act->FrameCount(action)) {
           next = 0;
         }
         this->m_frameIndex = next;

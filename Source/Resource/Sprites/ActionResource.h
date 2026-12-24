@@ -33,7 +33,7 @@ struct ActionFrame {
   void InitializeCells(unsigned cellCount);
   const SpriteFrameCell& Cell(unsigned index) const;
   // INLINED
-  unsigned CellCount() const {
+  int CellCount() const {
     return this->cells.size();
   }
 };
@@ -56,9 +56,9 @@ public:
   void ReCalcClipXY(SpriteFrameCell* cell, int width, int height, int doubleWidth, int doubleHeight);
   const ActionAnimation& Animation(unsigned index) const;
   const ActionFrame& Frame(unsigned animation, unsigned frame) const;
-  unsigned FrameCount(unsigned animation) const;
+  int FrameCount(unsigned animation) const;
   // INLINED
-  unsigned AnimationCount() const {
+  int AnimationCount() const {
     return this->animations.size();
   }
   float Speed(unsigned index) const;

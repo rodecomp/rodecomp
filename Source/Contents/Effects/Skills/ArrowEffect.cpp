@@ -87,8 +87,8 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
   this->render.previousAnimation = this->render.animation;
   if (this->frameCount > 8) {
     ++this->render.curMotion;
-    if (this->render.curMotion >= static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation))) {
-      this->render.curMotion = static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation)) - 1;
+    if (this->render.curMotion >= this->GetActRes()->FrameCount(this->render.previousAnimation)) {
+      this->render.curMotion = this->GetActRes()->FrameCount(this->render.previousAnimation) - 1;
     }
   }
 

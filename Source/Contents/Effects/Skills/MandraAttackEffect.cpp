@@ -41,7 +41,7 @@ bool CMandraAttackEffect::OnProcess() {
 
   this->render.visible = 1;
   if (!this->render.isMotionFinished) {
-    int frameCount = static_cast<int>(this->GetActRes()->FrameCount(this->render.previousAnimation));
+    int frameCount = this->GetActRes()->FrameCount(this->render.previousAnimation);
     float elapsed = (frame - startFrame) / this->render.speed;
     this->render.curMotion = static_cast<int>(elapsed) % frameCount;
     if (elapsed / frameCount >= 1.0f) {

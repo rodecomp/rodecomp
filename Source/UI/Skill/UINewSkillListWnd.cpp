@@ -205,7 +205,7 @@ void UINewSkillListWnd::DrawCharacter() {
 
     CActRes* action = static_cast<CActRes*>(ResourceMgr::Instance().Load(actions[layer].c_str()));
     CSprRes* sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprites[layer].c_str()));
-    const int frameCount = static_cast<int>(action->FrameCount(23));
+    const int frameCount = action->FrameCount(23);
     int frame = static_cast<int>(static_cast<float>(timeGetTime() - this->m_lastTick) / 300.0f) / frameCount;
     if (frame >= 3) {
       frame = 0;
