@@ -148,6 +148,8 @@ __forceinline void CRedLineEffect::UpdateSegmentVerticesCore(CParticle* particle
 // OFFSET: 0x00B71940
 // FUNCTION: fn_46051
 void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
+  constexpr int widthRampStartAge = 100;
+  constexpr int widthRampEndAge = 115;
   if (!particle) {
     return;
   }
@@ -156,10 +158,10 @@ void CRedLineEffect::UpdateSegmentVertices(CParticle* particle) {
   const int segment = particle->columnIndex;
   float width;
 
-  if (age < 100) {
+  if (age < widthRampStartAge) {
     width = 0.0f;
-  } else if (age <= 115) {
-    width = g_sinTable[(age - 100) * 6] * particle->speedParameter;
+  } else if (age <= widthRampEndAge) {
+    width = g_sinTable[(age - widthRampStartAge) * 6] * particle->speedParameter;
   } else {
     width = particle->speedParameter;
   }
