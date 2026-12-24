@@ -68,11 +68,11 @@ bool CCharacterLinkedUserDataSaveAsyncWork::Execute() {
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   std::string data = CCURLMgr::GetInstance()->ToUtf8(this->m_data);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), accountId, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("GID", 0x812BE72BCD5707B7ULL), characterId, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x3375B1C7DBB5FD55ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x1D6D75EDE7CD311FULL), name, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("data", 0xD98F03A52D35636DULL), data, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0x59278F63D79F3DA1ULL), accountId, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("GID", 0x812BE72BCD5707B7ULL), characterId, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x3375B1C7DBB5FD55ULL), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x1D6D75EDE7CD311FULL), name, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("data", 0xD98F03A52D35636DULL), data, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() != 0) {
     this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("fail", 0x0F0F8B6B8F9D19D1ULL)), sourceFile, 98);
