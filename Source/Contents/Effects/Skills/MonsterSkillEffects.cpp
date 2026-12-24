@@ -5464,8 +5464,7 @@ void CSpriteMableEffect::OnProcess() {
     const vector3d vectorValue = {offsetX + this->position[0], offsetY + this->position[1], offsetZ + this->position[2]};
     particle->position = vectorValue;
 
-    int angle = static_cast<int>(static_cast<float>(static_cast<int>(yaw / 3.141592f * 180.0f) % 360) -
-                                 g_modeMgr.GetGameMode()->camera->camera.yaw);
+    int angle = static_cast<int>(static_cast<int>(yaw / 3.141592f * 180.0f) % 360 - g_modeMgr.GetGameMode()->camera->camera.yaw);
     if (angle < 0) {
       angle += 360;
     }
