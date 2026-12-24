@@ -425,7 +425,7 @@ namespace {
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
     /* 0007 */ std::int16_t amount;
-    /* 0009 */ std::uint32_t location;
+    /* 0009 */ std::uint32_t wearState;
     /* 000D */ std::uint32_t cards[4];
     /* 001D */ std::uint32_t expireTime;
     /* 0021 */ unsigned char identified : 1;
@@ -1246,7 +1246,7 @@ void CGameMode::ReceiveItem1738NormalList(const unsigned char* data) {
     ITEM_INFO item;
     item.itemType = record->type;
     item.itemIndex = record->index;
-    item.wearLocation = record->location;
+    item.wearLocation = record->wearState;
     item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
@@ -2815,7 +2815,7 @@ __declspec(noinline) void CGameMode::ReceiveItemInventoryList(const unsigned cha
     ITEM_INFO item;
     item.itemType = record->type;
     item.itemIndex = record->index;
-    item.wearLocation = record->location;
+    item.wearLocation = record->wearState;
     item.location = 0;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
@@ -4618,7 +4618,7 @@ __declspec(noinline) void CGameMode::ReceiveItem1740List(const unsigned char* pa
     item.itemType = record->type;
     item.itemIndex = record->index;
     item.location = 0;
-    item.wearLocation = record->location;
+    item.wearLocation = record->wearState;
     item.quantity = record->amount;
     std::memcpy(item.cards, record->cards, sizeof(record->cards));
     item.SetItemId(record->itemId);
@@ -9045,6 +9045,13 @@ namespace {
 #endif
 }
 
+struct GuildPositionOrder {
+  // INLINED
+  bool operator()(const GuildPositionEntry& left, const GuildPositionEntry& right) const {
+    return left.positionId < right.positionId;
+  }
+};
+
 // OFFSET: 0x00D510C0
 // FUNCTION: fn_21889
 void CGameMode::ReceiveGuildPositionInfo(const unsigned char* packet) {
@@ -9069,9 +9076,7 @@ void CGameMode::ReceiveGuildPositionInfo(const unsigned char* packet) {
     guildInfo->positions.push_back(position);
   }
 
-  guildInfo->positions.sort([](const GuildPositionEntry& left, const GuildPositionEntry& right) {
-    return left.positionId < right.positionId;
-  });
+  guildInfo->positions.sort(GuildPositionOrder());
   g_windowMgr.RefreshGuildWindows();
 }
 // OFFSET: 0x00D17BF0
@@ -22633,7 +22638,7 @@ struct PACKET_ZC_UPDATE_GDID {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t guildId;
   /* 0006 */ int emblemVersion;
-  /* 000A */ int mode;
+  /* 000A */ std::uint32_t mode;
   /* 000E */ unsigned char isMaster;
   /* 000F */ int interSid;
   /* 0013 */ char guildName[24];
@@ -23246,7 +23251,7 @@ struct PACKET_ZC_RUNE_RESULT {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ unsigned char result;
   /* 0003 */ std::uint16_t slot;
-  /* 0005 */ int runeId;
+  /* 0005 */ std::uint32_t runeId;
   /* 0009 */ std::uint16_t requestId;
   /* 000B */ std::uint16_t requestType;
 };
@@ -24518,7 +24523,7 @@ void CGameMode::ReceiveUpdateGuildId(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_GDID*>(data);
   g_guildInfo.m_guildId = packet->guildId;
   g_guildInfo.canInvite = packet->mode & 1;
-  g_guildInfo.canExpel = (static_cast<std::uint32_t>(packet->mode) >> 4) & 1;
+  g_guildInfo.canExpel = (packet->mode >> 4) & 1;
   g_guildInfo.isMaster = packet->isMaster;
   this->scene->player->SetGuildInfo(packet->guildId, packet->emblemVersion);
   if (g_guildInfo.skillsRequested == 0) {
@@ -29655,17 +29660,13 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_RUNE_ACTIVATE_RESULT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_RUNE_RESULT*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveRuneGradeResult(packet->result, packet->slot, 1,
-                                   static_cast<std::uint32_t>(packet->runeId), 0, 0);
+      this->ReceiveRuneGradeResult(packet->result, packet->slot, 1, packet->runeId, 0, 0);
       break;
     }
     case ID_ZC_RUNESET_ACTIVATE_RESULT:
     case ID_ZC_RUNESET_UPGRADE_RESULT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_RUNE_RESULT*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveRuneGradeResult(packet->result, packet->slot, 0,
-                                   static_cast<std::uint32_t>(packet->runeId),
-                                   packet->requestId,
-                                   packet->requestType);
+      this->ReceiveRuneGradeResult(packet->result, packet->slot, 0, packet->runeId, packet->requestId, packet->requestType);
       break;
     }
     case ID_ZC_RUNESET_CURRENT: {
