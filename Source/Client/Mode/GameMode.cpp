@@ -56,7 +56,10 @@
 #include "Contents/World/World.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
+#include "Network/Packets/ContactNpcPacket.h"
+#include "Network/Packets/InventoryTabPacket.h"
 #include "Network/Packets/PacketId.h"
+#include "Network/Packets/ProgressPacket.h"
 #include "Network/Packets/UseSkillPacket.h"
 #include "Render/Renderer.h"
 #include "Resource/World/TerrainResource.h"
@@ -322,12 +325,6 @@ struct PACKET_CZ_CONFIG {
   /* 0006 */ std::uint32_t enable;
 };
 
-struct PACKET_CZ_CONTACTNPC {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t npcId;
-  /* 0006 */ std::uint8_t type;
-};
-
 struct PACKET_CZ_CREATE_CHATROOM {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint16_t packetLength;
@@ -443,12 +440,6 @@ struct PACKET_CZ_INPUT_EDITDLGSTR {
   /* 0002 */ std::uint16_t length;
   /* 0004 */ std::uint32_t npcId;
   /* 0008 */ char text[1];
-};
-
-struct PACKET_CZ_INVENTORY_TAB {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t index;
-  /* 0004 */ std::uint8_t favorite;
 };
 
 struct PACKET_CZ_ITEM_CREATE_EX {
@@ -1096,7 +1087,6 @@ static_assert(sizeof(PACKET_CZ_CLOSE_DIALOG) == 6);
 static_assert(sizeof(PACKET_CZ_COMMAND_MER) == 5);
 static_assert(sizeof(PACKET_CZ_COMMAND_PET) == 3);
 static_assert(sizeof(PACKET_CZ_CONFIG) == 10);
-static_assert(sizeof(PACKET_CZ_CONTACTNPC) == 7);
 static_assert(sizeof(PACKET_CZ_CREATE_CHATROOM) == 15);
 static_assert(sizeof(PACKET_CZ_DELETE_FRIENDS) == 10);
 static_assert(sizeof(PACKET_CZ_DISCONNECT_CHARACTER) == 6);
@@ -1104,7 +1094,6 @@ static_assert(sizeof(PACKET_CZ_EQUIPWIN_MICROSCOPE) == 6);
 static_assert(sizeof(PACKET_CZ_GROUPINFO_CHANGE_V2) == 8);
 static_assert(sizeof(PACKET_CZ_GUILD_NOTICE) == 186);
 static_assert(sizeof(PACKET_CZ_INPUT_EDITDLG) == 10);
-static_assert(sizeof(PACKET_CZ_INVENTORY_TAB) == 5);
 static_assert(sizeof(PACKET_CZ_ITEM_CREATE_EX) == 102);
 static_assert(sizeof(PACKET_CZ_ITEM_PICKUP2) == 6);
 static_assert(sizeof(PACKET_CZ_JOIN_BABY) == 14);
@@ -6891,12 +6880,6 @@ struct ShopEntryPacket {
   /* 0006 */ char name[0x50];
 };
 
-struct ProgressPacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t color;
-  /* 0006 */ std::uint32_t seconds;
-};
-
 struct GameModeStoredRecord0191 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint32_t aid;
@@ -6911,7 +6894,6 @@ struct GameModeStoredRecord0191 {
 
 static_assert(sizeof(ChatRoomEntryPacket) == 0x11);
 static_assert(sizeof(ShopEntryPacket) == 0x56);
-static_assert(sizeof(ProgressPacket) == 0xA);
 static_assert(sizeof(GameModeStoredRecord0191) == 0x1C);
 static_assert(sizeof(GameModeStoredRecord00DA) == 0x3F);
 // OFFSET: 0x00CEA510
@@ -6967,11 +6949,11 @@ std::vector<unsigned char> CGameMode::SaveActorStates() {
     }
 
     if ((*it)->actorWindows[3] != 0) {
-      scratch.resize(sizeof(ProgressPacket), 0);
-      auto* packet = reinterpret_cast<ProgressPacket*>(scratch.data());
+      scratch.resize(sizeof(PACKET_ZC_PROGRESS), 0);
+      auto* packet = reinterpret_cast<PACKET_ZC_PROGRESS*>(scratch.data());
       packet->color = 0;
       packet->packetType = ID_ZC_PROGRESS;
-      packet->seconds = ((*it)->skillRechargeEndTick - (*it)->skillRechargeStartTick) / 1000;
+      packet->time = ((*it)->skillRechargeEndTick - (*it)->skillRechargeStartTick) / 1000;
       const std::vector<unsigned char> chunk = MakeDataChunk(REPLAY_CHUNK_ACTORS_PROGRESS, scratch);
       data.insert(data.end(), chunk.begin(), chunk.end());
     }
@@ -8619,14 +8601,6 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
 
   this->camera->camera.desiredDistance = g_cameraDistance;
 }
-
-#pragma pack(push, 1)
-struct ContactNpcPacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t npcId;
-  /* 0006 */ unsigned char type;
-};
-#pragma pack(pop)
 
 struct CashItemSchedulePacket {
   /* 0000 */ std::int16_t packetType;

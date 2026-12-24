@@ -89,6 +89,7 @@
 #include "UI/Items/UIGradeEnchantWnd.h"
 #include "UI/Items/UIRefiningWnd.h"
 #include "Network/Connection/Connection.h"
+#include "Network/Packets/InventoryTabPacket.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
 #include "UI/Text/UIStaticText.h"
@@ -158,18 +159,6 @@ char g_skillListCount;
 
 // GLOBAL: gl_25458
 int g_skillUpgradeId;
-
-namespace {
-#pragma pack(push, 1)
-struct PACKET_CZ_INVENTORY_TAB {
-  /* 0000 */ short packetType;
-  /* 0002 */ unsigned short index;
-  /* 0004 */ unsigned char favorite;
-};
-#pragma pack(pop)
-
-static_assert(sizeof(PACKET_CZ_INVENTORY_TAB) == 5);
-}
 
 // INLINED
 UIEditCtrlWheel::UIEditCtrlWheel() : UIEditCtrl() {

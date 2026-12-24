@@ -11,7 +11,7 @@
 
 namespace {
 #pragma pack(push, 1)
-struct RouletteOpenPacket {
+struct PACKET_CZ_REQ_OPEN_ROULETTE {
   /* 0000 */ std::int16_t id;
 };
 #pragma pack(pop)
@@ -47,7 +47,7 @@ int UIOpenRoulletteWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
   }
 
   if (a == ID_STATUS && g_windowMgr.roulletteWnd == nullptr) {
-    RouletteOpenPacket packet;
+    PACKET_CZ_REQ_OPEN_ROULETTE packet;
     packet.id = ID_CZ_REQ_OPEN_ROULETTE;
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
   }

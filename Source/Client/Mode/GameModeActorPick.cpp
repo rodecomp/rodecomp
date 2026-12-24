@@ -53,6 +53,7 @@
 #include "Contents/World/World.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
+#include "Network/Packets/ContactNpcPacket.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/UseSkillPacket.h"
 #include "Render/Renderer.h"
@@ -187,14 +188,6 @@
 #include <direct.h>
 #include <format>
 #include <io.h>
-
-#pragma pack(push, 1)
-struct ContactNpcPacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint32_t npcId;
-  /* 0006 */ unsigned char type;
-};
-#pragma pack(pop)
 
 // OFFSET: 0x00CE18A0
 // FUNCTION: fn_21332
@@ -773,7 +766,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
         return result;
       }
 
-      ContactNpcPacket packet;
+      PACKET_CZ_CONTACTNPC packet;
       packet.type = 1;
       packet.packetType = ID_CZ_CONTACTNPC;
       packet.npcId = aid;

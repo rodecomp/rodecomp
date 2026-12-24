@@ -4,6 +4,7 @@
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Network/Packets/PacketId.h"
+#include "Network/Packets/ProgressPacket.h"
 #include "Render/Primitives/RenderQueues.h"
 #include "UI/GameSettings/TalkType.h"
 #include "UI/Window/UIEnums.h"
@@ -1236,12 +1237,6 @@ int CGameActor::TransformSlot(int efst) const {
   }
 }
 
-namespace {
-struct ProgressPacket {
-  /* 0000 */ std::int16_t packetType;
-};
-}
-
 // OFFSET: 0x00CC3E10
 // FUNCTION: fn_46351
 __forceinline void CGameActor::BeginVanish() {
@@ -2325,7 +2320,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->actorWindows[3] = 0;
       if (this->render.accountId == g_session.m_aid) {
         if (g_session.m_progressPending == true) {
-          ProgressPacket packet;
+          PACKET_CZ_PROGRESS packet;
           packet.packetType = ID_CZ_PROGRESS;
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
         }
