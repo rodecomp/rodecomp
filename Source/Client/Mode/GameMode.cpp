@@ -452,6 +452,13 @@ struct PACKET_CZ_INPUT_EDITDLG {
   /* 0006 */ std::uint32_t value;
 };
 
+struct PACKET_CZ_INPUT_EDITDLGSTR {
+  /* 0000 */ std::uint16_t packetType;
+  /* 0002 */ std::uint16_t length;
+  /* 0004 */ std::uint32_t npcId;
+  /* 0008 */ char text[1];
+};
+
 struct PACKET_CZ_INVENTORY_TAB {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint16_t index;
@@ -6286,6 +6293,11 @@ void CGameMode::UpdatePetFriendlyWindow(int previousFriendly) {
   }
 }
 
+struct EmblemFileRecord {
+  /* 0000 */ int nameLength;
+  /* 0004 */ char name[1];
+};
+
 // OFFSET: 0x00CECE30
 // FUNCTION: fn_21362
 bool CGameMode::SaveEmblemFile(const std::vector<unsigned char>& data) {
@@ -6293,8 +6305,8 @@ bool CGameMode::SaveEmblemFile(const std::vector<unsigned char>& data) {
     return false;
   }
 
-  const int nameLength = *reinterpret_cast<const int*>(data.data());
-  std::string name(reinterpret_cast<const char*>(data.data() + 4), nameLength);
+  const int nameLength = reinterpret_cast<const EmblemFileRecord*>(data.data())->nameLength;
+  std::string name(reinterpret_cast<const EmblemFileRecord*>(data.data())->name, nameLength);
   char path[260];
   std::memset(path, 0, sizeof(path));
   std::sprintf(path, "%s\\_tmpEmblem\\%s", g_applicationDirectory, name.c_str());
@@ -6305,7 +6317,7 @@ bool CGameMode::SaveEmblemFile(const std::vector<unsigned char>& data) {
     file.Close();
     std::FILE* output = std::fopen(path, "wb");
     if (output != nullptr) {
-      std::fwrite(data.data() + 4 + nameLength, data.size() - nameLength - 4, 1, output);
+      std::fwrite(data.data() + offsetof(EmblemFileRecord, name) + nameLength, data.size() - nameLength - offsetof(EmblemFileRecord, name), 1, output);
       std::fclose(output);
     }
   }
@@ -6443,17 +6455,17 @@ void CGameMode::SendNpcInputText(std::uint32_t npcId, const char* text, const ch
   }
 
   const std::size_t length = std::strlen(buffer);
-  const std::size_t size = length + 8;
-  unsigned char* packet = static_cast<unsigned char*>(_malloca(size));
+  const std::size_t size = length + offsetof(PACKET_CZ_INPUT_EDITDLGSTR, text);
+  auto* packet = static_cast<PACKET_CZ_INPUT_EDITDLGSTR*>(_malloca(size));
   if (packet == nullptr) {
     return;
   }
 
-  *reinterpret_cast<std::uint32_t*>(packet + 4) = npcId;
-  *reinterpret_cast<std::uint16_t*>(packet) = ID_CZ_INPUT_EDITDLGSTR;
-  *reinterpret_cast<std::uint16_t*>(packet + 2) = static_cast<std::uint16_t>(length + 8);
-  memcpy_s(packet + 8, length, buffer, length);
-  GetRagConnection().Send(*reinterpret_cast<std::uint16_t*>(packet + 2), packet);
+  packet->npcId = npcId;
+  packet->packetType = ID_CZ_INPUT_EDITDLGSTR;
+  packet->length = static_cast<std::uint16_t>(size);
+  memcpy_s(packet->text, length, buffer, length);
+  GetRagConnection().Send(packet->length, packet);
   _freea(packet);
 }
 
@@ -9072,7 +9084,7 @@ void CGameMode::SetNameBalloonColor(UINameBalloonText* balloon, CGameActor* acto
 // OFFSET: 0x00CDFE10
 // FUNCTION: fn_21328
 int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
-  if (g_mouse.buttons[0] == 1 && pick) {
+  if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && pick) {
     UIMacroReporterWnd* reporter = static_cast<UIMacroReporterWnd*>(g_windowMgr.LookupWindow(WID_MACROREPORTERWND));
     if (reporter && reporter->activeOnly == true && reporter->m_mode == MACRO_REPORT_MODE_CHARACTER) {
       reporter->AddPickedActor(pick);
@@ -9091,7 +9103,7 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
   if (this->lockOnMouse != 0) {
     this->SetCursorAction(CURSOR_ACTION_ATTACK);
     if (lockedPick != 0) {
-      if (g_mouse.buttons[0] == 1) {
+      if (g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
         this->SendMsg(MM_SETLOCKONMOUSE, 0, 0, 0, 0);
       } else {
         this->SetCursorAction(CURSOR_ACTION_DEFAULT);
@@ -9101,7 +9113,7 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
         result = MOUSE_INPUT_UNHANDLED;
       }
     } else {
-      if (g_mouse.buttons[0] == 2) {
+      if (g_mouse.buttons[0] == MOUSE_BUTTON_HELD) {
         return MOUSE_INPUT_HANDLED;
       }
       if (!pick && clickTarget == 0 && pickTarget == 0) {
@@ -9109,7 +9121,7 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
       }
     }
   } else if (!pick) {
-    if (lockedPick != 0 || g_mouse.buttons[0] == 1) {
+    if (lockedPick != 0 || g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED) {
       return result;
     }
     if (this->oldMouseX == g_mouse.x && this->oldMouseY == g_mouse.y) {
@@ -9617,7 +9629,7 @@ void CGameMode::FollowHoverActor() {
     return;
   }
 
-  if (g_mouse.buttons[0] != 0) {
+  if (g_mouse.buttons[0] != MOUSE_BUTTON_IDLE) {
     g_hoverActorGid = 0;
     g_followLostTick = 0;
     g_followUpdateTick = 0;
