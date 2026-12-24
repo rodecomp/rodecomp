@@ -61,7 +61,7 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText("QUEST");
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   title->SetFont(std::string("Gulim"));
   title->SetFontHeight(13);
   title->SetBold(0);
@@ -95,7 +95,7 @@ void CUIRecommendedQuestInfo::OnCreate(int width, int height) {
   this->titleText->Move(0, 39);
   this->titleText->SetText("");
   this->titleText->SetFitText(0);
-  this->titleText->SetAlign(6, 0);
+  this->titleText->SetAlign(TA_CENTER, TA_TOP);
   this->titleText->SetFont(std::string("Gulim"));
   this->titleText->SetFontHeight(12);
   this->titleText->SetBold(1);
