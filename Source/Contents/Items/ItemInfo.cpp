@@ -242,14 +242,14 @@ std::uint32_t ITEM_INFO::Deserialize(const std::vector<unsigned char>& data) {
 
   ReplayTaggedRecordHeader header;
   header.Read(data.data());
-  std::uint32_t offset = 6;
+  std::uint32_t offset = sizeof(ReplayTaggedRecordHeader);
   if (ITEM_INFO_TAG_BEGIN != header.id) {
     return 0xFFFFFFFF;
   }
 
   while (data.size() > offset) {
     header.Read(data.data() + offset);
-    offset += 6;
+    offset += sizeof(ReplayTaggedRecordHeader);
     switch (header.id) {
     case ITEM_INFO_TAG_END:
       return offset;
