@@ -105,19 +105,17 @@ void DecodeSprite(const SpriteRleImage& image, const std::uint32_t* palette, voi
   int remaining = 0;
 
   for (int y = 0; y < image.height; ++y) {
-    auto* row = output;
-
     for (int x = 0; x < image.width; ++x) {
       if (remaining) {
-        std::memcpy(row + x * sizeof(transparentPixel), &transparentPixel, sizeof(transparentPixel));
+        std::memcpy(output + x * sizeof(transparentPixel), &transparentPixel, sizeof(transparentPixel));
         --remaining;
       } else {
         if (*input) {
           const std::uint16_t value = palette[*input];
-          std::memcpy(row + x * sizeof(value), &value, sizeof(value));
+          std::memcpy(output + x * sizeof(value), &value, sizeof(value));
         } else {
           ++input;
-          std::memcpy(row + x * sizeof(transparentPixel), &transparentPixel, sizeof(transparentPixel));
+          std::memcpy(output + x * sizeof(transparentPixel), &transparentPixel, sizeof(transparentPixel));
           remaining = static_cast<unsigned>(*input) - 1;
         }
 
