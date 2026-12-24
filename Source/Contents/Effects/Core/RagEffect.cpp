@@ -2747,7 +2747,7 @@ bool CRagEffect::Potion_Berserk() {
 
   CopyVector(this->placement.position, this->parent->placement.position);
 
-  if (static_cast<std::uint32_t>(this->stateCnt - 13) <= 96 && this->stateCnt % 4 == 0) {
+  if (this->stateCnt >= 13 && this->stateCnt <= 109 && this->stateCnt % 4 == 0) {
     this->lastPrim = this->LaunchEffectPrim(PP_3DCROSSTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->lastPrim->state.duration = 40;
     this->lastPrim->state.transform.MakeYRotation(GetRadian(ClampedRandom(360)));
@@ -6448,9 +6448,9 @@ void CRagEffect::LineStreakTextured(std::int16_t kind, const char* name) {
     this->lastPrim->state.slots[slot].flag1[0] = static_cast<char>(ClampedRandomAtZero(3) + 10);
     this->lastPrim->state.slots[slot].height[3] = static_cast<float>(ClampedRandomAtZero(11)) * 0.1f + 1.0f;
 
-    if (static_cast<unsigned>(kind - 20) < 10) {
+    if (kind / 10 == 2) {
       this->lastPrim->state.slots[slot].flag1[0] = static_cast<char>(ClampedRandomAtZero(3) + 33);
-    } else if (static_cast<unsigned>(kind - 30) < 10) {
+    } else if (kind / 10 == 3) {
       this->lastPrim->state.slots[slot].flag1[0] = static_cast<char>(ClampedRandomAtZero(3) + 36);
     }
 
@@ -12475,12 +12475,12 @@ void CRagEffect::ParticleTime(const char* name, char kind) {
   this->placement.position = this->parent->placement.position;
 
   const int minCount = kind != 2 ? 0 : 40;
-  if (static_cast<int>(this->stateCnt) < minCount) {
+  if (this->stateCnt < minCount) {
     return;
   }
 
   const int maxCount = kind != 2 ? 80 : 120;
-  if (static_cast<int>(this->stateCnt) > maxCount) {
+  if (this->stateCnt > maxCount) {
     return;
   }
 
@@ -13949,7 +13949,7 @@ void CRagEffect::ElementalOrbit(char kind) {
         if (this->lastPrim->state.slots[0].height[6] >= 360.0f) {
           this->lastPrim->state.slots[0].height[6] -= 360.0f;
         }
-        this->lastPrim->state.slots[0].flag1[0] = static_cast<char>(kind);
+        this->lastPrim->state.slots[0].flag1[0] = kind;
         this->lastPrim->state.slots[0].distance = 6.0f;
         this->lastPrim->state.totalTexture = 1;
       }
@@ -15412,7 +15412,7 @@ bool CRagEffect::Potion_Awakening() {
 
   CopyVector(this->placement.position, this->parent->placement.position);
 
-  if (static_cast<unsigned int>(this->stateCnt - 13) <= 96u && this->stateCnt % 4 == 0) {
+  if (this->stateCnt >= 13 && this->stateCnt <= 109 && this->stateCnt % 4 == 0) {
     this->lastPrim = this->LaunchEffectPrim(PP_3DCROSSTEXTURE, vector3d{0.0f, 0.0f, 0.0f});
     this->lastPrim->state.duration = 40;
     this->lastPrim->state.transform.MakeYRotation(GetRadian(ClampedRandom(360)));
@@ -16559,7 +16559,7 @@ void CRagEffect::White02Burst(char kind) {
   const CRenderObject& parent = *this->parent;
   this->placement.position = parent.placement.position;
 
-  if (static_cast<unsigned>(this->stateCnt - 6) > 3) {
+  if (this->stateCnt < 6 || this->stateCnt > 9) {
     return;
   }
 
