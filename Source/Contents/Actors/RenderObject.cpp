@@ -3965,7 +3965,7 @@ void CGrannyCorpse3d::Render(int argument) {
   scene->terrain->Height(cosine * 0.0f - sine * 40.0f + this->position.x, cosine * 40.0f + sine * 0.0f + this->position.z);
 
   matrix transform;
-  std::memcpy(transform.values, g_identityMatrix, sizeof(g_identityMatrix));
+  transform.Identity();
   matrix rotation;
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
@@ -4238,7 +4238,7 @@ void C3dGrannyGameActor::RenderLit(int argument, const GrannyActorLight& light) 
   );
 
   matrix transform;
-  std::memcpy(transform.values, g_identityMatrix, sizeof(g_identityMatrix));
+  transform.Identity();
   matrix rotation;
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
@@ -4444,7 +4444,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
   this->brightness = (this->alpha << 24) + 0xFFFFFF;
   CGameMode* mode = g_modeMgr.GetGameMode();
   matrix transform;
-  std::memcpy(transform.values, g_identityMatrix, sizeof(g_identityMatrix));
+  transform.Identity();
   matrix rotation;
   rotation.MakeXRotation(std::strstr(this->name, "90") != nullptr ? 1.570796f : 3.141592f);
   rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
