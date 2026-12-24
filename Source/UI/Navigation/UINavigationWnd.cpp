@@ -174,7 +174,7 @@ void UINavigationWnd::OnCreate(int width, int height) {
 // OFFSET: 0x00931390
 // FUNCTION: fn_12702
 void UINavigationWnd::OnLBtnUp(int x, int y) {
-  if (static_cast<unsigned int>(x - 8) <= 126 && static_cast<unsigned int>(y - 39) <= 126) {
+  if (x >= 8 && x <= 134 && y >= 39 && y <= 165) {
     this->SendMsg(this, UM_COMMAND, NAVI_BUTTON_VIEW_CHANGE, 0, 0, 0);
   }
   this->UIFrameWnd::OnLBtnUp(x, y);
