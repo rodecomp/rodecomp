@@ -1623,7 +1623,7 @@ int CSession::IsPlayerJobId(int job) const {
 
 // OFFSET: 0x00E1E050
 // FUNCTION: fn_23892
-__declspec(noinline) bool CSession::IsSuperNoviceJob(int job) const {
+bool CSession::IsSuperNoviceJob(int job) const {
   if (job == JT_SUPERNOVICE || job == JT_SUPERNOVICE_B || job == JT_PORING_SNOVICE || job == JT_PORING_SNOVICE_B) {
     return true;
   }
@@ -1633,8 +1633,7 @@ __declspec(noinline) bool CSession::IsSuperNoviceJob(int job) const {
 // OFFSET: 0x00E1E080
 // FUNCTION: fn_23893
 bool CSession::IsSuperNoviceClass(int job) const {
-  if (job == JT_SUPERNOVICE || job == JT_SUPERNOVICE_B || job == JT_PORING_SNOVICE || job == JT_PORING_SNOVICE_B || job == JT_SUPERNOVICE2 ||
-      job == JT_SUPERNOVICE2_B || job == JT_PORING_SNOVICE2 || job == JT_PORING_SNOVICE2_B || job == JT_HYPER_NOVICE || job == JT_HYPER_NOVICE_RIDING) {
+  if (this->IsSuperNoviceJob(job) || this->IsSuperNovice2Job(job) || job == JT_HYPER_NOVICE || job == JT_HYPER_NOVICE_RIDING) {
     return true;
   }
   return false;
@@ -1813,7 +1812,7 @@ int CSession::IsNewMercenaryJob(int job) const {
 
 // OFFSET: 0x00E1E020
 // FUNCTION: fn_23891
-__declspec(noinline) bool CSession::IsSuperNovice2Job(int job) const {
+bool CSession::IsSuperNovice2Job(int job) const {
   return job == JT_SUPERNOVICE2 || job == JT_SUPERNOVICE2_B || job == JT_PORING_SNOVICE2 || job == JT_PORING_SNOVICE2_B;
 }
 
