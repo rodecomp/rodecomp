@@ -464,8 +464,6 @@ void CStemSpearEffect::Open() {
       continue;
     }
 
-    CSpriteParticle* emitter = particle;
-
     particle->effectId = this->id;
     particle->columnIndex = i;
     particle->rowIndex = 0;
@@ -473,9 +471,9 @@ void CStemSpearEffect::Open() {
     particle->SetSprite("이팩트\\sv_stemspear\\sv_stemspear.spr");
     particle->SetAction("이팩트\\sv_stemspear\\sv_stemspear.act");
 
-    emitter->velocity.x = 0.0f;
-    emitter->velocity.y = 0.0f;
-    emitter->velocity.z = 0.0f;
+    particle->velocity.x = 0.0f;
+    particle->velocity.y = 0.0f;
+    particle->velocity.z = 0.0f;
     this->effectLifetime = 16;
 
     const float dz = this->sourcePosition[2] - this->position[2];
@@ -489,10 +487,10 @@ void CStemSpearEffect::Open() {
     if (direction < 0.0f) {
       direction += 360.0f;
     }
-    emitter->angleParameter = static_cast<int>(direction);
+    particle->angleParameter = static_cast<int>(direction);
     const float distance = SquareRoot(dx * dx + dz * dz);
-    emitter->frameDelay = distance / static_cast<float>(this->effectLifetime);
-    emitter->elapsedFrames = -(this->effectLifetime / 4) * i;
+    particle->frameDelay = distance / static_cast<float>(this->effectLifetime);
+    particle->elapsedFrames = -(this->effectLifetime / 4) * i;
     this->emitters.push_back(particle);
   }
 }
@@ -1150,9 +1148,7 @@ void CFallenAngelEffect::SetPosition(vector3d position) {
   target.y += (g_cameraDistance - g_cameraMinDistance) * 0.0625f + 10.0f;
 
   CEZ2STRParticle* emitter = this->emitter;
-  this->positionVector.x = target.x;
-  this->positionVector.y = target.y;
-  this->positionVector.z = target.z;
+  this->positionVector = target;
   emitter->position = target;
 }
 
@@ -1173,7 +1169,7 @@ void CFloralFlareRoad::Open() {
   this->emitter->Load(std::string("froral_flareroad\\froral_flareroad_bottom\\froral_flareroad_bottom.str"));
 
   for (int delay = 0; delay < 4500; delay += 300) {
-    vector3d position = *&this->positionVector;
+    vector3d position = this->positionVector;
     const int distanceX = ClampedRandom(20);
     const int angleX = ClampedRandom(360);
     position.x = ClientSine(angleX) * static_cast<float>(distanceX) + position.x;
@@ -1182,10 +1178,9 @@ void CFloralFlareRoad::Open() {
     position.z = ClientCosine(angleZ) * static_cast<float>(distanceZ) + position.z;
 
     CEZ2STRParticle* flare = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-    CEZ2STRParticle* flareEmitter = flare;
     flare->Load(std::string("froral_flareroad\\froral_flareroad\\froral_flareroad.str"));
     flare->m_delay = delay;
-    this->emitters.push_back(flareEmitter);
+    this->emitters.push_back(flare);
     this->AddEvent(EFFECT_EVENT_SOUND, "effect\\AG_ALL_BLOOM.wav", delay / 16, 0);
   }
 }
@@ -1242,9 +1237,7 @@ __forceinline void CFloralFlareRoad::RenderEmitter(CEZ2STRParticle* emitter) {
 // OFFSET: 0x00711F80
 // FUNCTION: fn_07235
 CFootprintEffect::CFootprintEffect() : CEffect(EF_FOOTPRINT), stepDistance(50.0), leftFoot(1), lastPosition({0.0f, 0.0f, 0.0f}), lastGroundHeight(-1000.0f) {
-  this->lastPosition.x = this->position[0];
-  this->lastPosition.y = this->position[1];
-  this->lastPosition.z = this->position[2];
+  this->lastPosition = this->positionVector;
 }
 
 // OFFSET: 0x007121C0
@@ -1363,13 +1356,12 @@ void CFootprintEffect::OnProcess() {
 
   for (auto it = this->emitters.begin(); it != this->emitters.end();) {
     CParticle* emitter = *it;
-    CParticle* particle = emitter;
     if (IsEmitterAlive(emitter)) {
-      particle->alpha = static_cast<int>(std::max(static_cast<float>(particle->alpha) - particle->speedParameter, 0.0f));
-      ++particle->elapsedFrames;
+      emitter->alpha = static_cast<int>(std::max(static_cast<float>(emitter->alpha) - emitter->speedParameter, 0.0f));
+      ++emitter->elapsedFrames;
       ++it;
     } else {
-      FreeParticle(particle);
+      FreeParticle(emitter);
       it = this->emitters.erase(it);
     }
   }
@@ -1747,9 +1739,7 @@ __forceinline void CFromTheAbyssEffect::KillBall(long long index) {
     if (emitter) {
       emitter->Load("from_the_abyss\\from_the_abyss_shadowball_die\\from_the_abyss_shadowball_die.str");
       emitter->m_scale = static_cast<float>(scale);
-      emitter->offset.x = offset.x;
-      emitter->offset.y = offset.y;
-      emitter->offset.z = offset.z;
+      emitter->offset = offset;
     }
 
     AbyssParticle& entry = particles[index];
@@ -2559,9 +2549,7 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
   transform.Compose(scale, rotation);
   particle->transform = transform;
 
-  particle->position.x = this->positionVector.x;
-  particle->position.y = this->positionVector.y;
-  particle->position.z = this->positionVector.z;
+  particle->position = this->positionVector;
 }
 
 // OFFSET: 0x0071EAF0
@@ -2797,14 +2785,12 @@ void CPetitioEffect::Close() {
 // FUNCTION: fn_07347
 void CPetitioEffect::Open() {
   CEZ2STRParticle* bottom = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
-  CEZ2STRParticle* bottomEmitter = bottom;
   bottom->Load(std::string("petitio\\petitio_bottom\\petitio_bottom.str"));
-  this->emitters.push_back(bottomEmitter);
+  this->emitters.push_back(bottom);
 
   CEZ2STRParticle* petitio = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-  CEZ2STRParticle* petitioEmitter = petitio;
   petitio->Load(std::string("petitio\\petitio\\petitio.str"));
-  this->emitters.push_back(petitioEmitter);
+  this->emitters.push_back(petitio);
 
   this->AddEvent(EFFECT_EVENT_QUAKE, nullptr, 6, 0);
   this->AddEvent(EFFECT_EVENT_SOUND, "effect\\CD_PETITIO.wav", 0, 0);
@@ -2968,12 +2954,11 @@ void CPneumaticusProcellaEffect::OnProcess() {
       continue;
     }
 
-    CEZ2STRParticle* particle = emitter;
     vector3d position = {this->positionVector.x, this->positionVector.y, this->positionVector.z};
     position += emitter->offset;
-    particle->position.x = position.x;
-    particle->position.y = position.y;
-    particle->position.z = position.z;
+    emitter->position.x = position.x;
+    emitter->position.y = position.y;
+    emitter->position.z = position.z;
     (*it)->Process(0.0f, -80.0f, 0.0f);
   }
 }
@@ -3285,10 +3270,7 @@ __forceinline void CRandomOptEffect::UpdateParticle(CParticle* particle) {
 void CRandomOptEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
 
     this->UpdateParticle(particle);
 
@@ -3742,9 +3724,8 @@ CEZ2STRParticle* CServantWeaponNewEffect::CreateShot(float angle, int skill) {
     }
 
     particle->m_scale = 0.12f;
-    CEZ2STRParticle* emitter = particle;
-    emitter->angle = angle;
-    return emitter;
+    particle->angle = angle;
+    return particle;
   }
 
   return nullptr;
@@ -3772,7 +3753,7 @@ static __forceinline void PlaceServantEmitter(CServantWeaponEffect* effect, CEZ2
     return;
   }
 
-  const vector3d position = *&effect->positionVector;
+  const vector3d position = effect->positionVector;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
   vector3d viewPos = Transformed(view, position);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
@@ -3790,7 +3771,7 @@ void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter, unsigned int
     return;
   }
 
-  const vector3d position = *&this->positionVector;
+  const vector3d position = this->positionVector;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
   vector3d viewPosition = Transformed(view, position);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
@@ -4437,9 +4418,8 @@ void CSevereRainStorm::SpawnCrossRainDrop() {
   position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + position.z;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-  CEZ2STRParticle* emitter = particle;
   particle->Load(std::string("crossrain\\cross_rain\\cross_rain.str"));
-  this->emitters.push_back(std::move(emitter));
+  this->emitters.push_back(std::move(particle));
 }
 
 // OFFSET: 0x00725D60
@@ -4448,7 +4428,7 @@ void CSevereRainStorm::SpawnCrossRain() {
   const std::array<int, 10> ranges = {3, 3, 3, 5, 5, 5, 7, 7, 7, 9};
   const int index = std::max(0, std::min(this->effectLevel - 1, 9));
   const int radiusSpread[2] = {ranges[index], ranges[index] * 50};
-  vector3d position = *&this->positionVector;
+  vector3d position = this->positionVector;
   const int& spread = radiusSpread[1];
 
   const int range = spread + 1;
@@ -4459,9 +4439,8 @@ void CSevereRainStorm::SpawnCrossRain() {
   position.y -= g_projectionDepthOffset;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-  CEZ2STRParticle* emitter = particle;
   particle->Load(std::string("IMPERIAL_GUARD\\IG_CROSS_RAIN\\new_crossrain\\new_cross_rain\\new_cross_rain.str"));
-  this->emitters.push_back(std::move(emitter));
+  this->emitters.push_back(std::move(particle));
 }
 
 // OFFSET: 0x00725FB0
@@ -4472,9 +4451,8 @@ void CSevereRainStorm::SpawnDiamondStorm() {
   position.z = (static_cast<float>(ClampedRandom(451)) - 225.0f) * 0.1f + position.z;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-  CEZ2STRParticle* emitter = particle;
   particle->Open(std::string("diamond_storm\\diamond_storm\\diamond_storm.str"));
-  this->emitters.push_back(std::move(emitter));
+  this->emitters.push_back(std::move(particle));
 }
 
 // OFFSET: 0x00726110
@@ -4552,7 +4530,7 @@ void CSevereRainStorm::SpawnCrystalRain() {
 // OFFSET: 0x00726BE0
 // FUNCTION: fn_07418
 void CSevereRainStorm::SpawnSevereRain() {
-  vector3d position = *&this->positionVector;
+  vector3d position = this->positionVector;
   position.z += 10.0f;
   if (ClampedRandom(10) >= 5) {
     position.x = static_cast<float>(ClampedRandom(251)) * 0.1f + position.x;
@@ -4831,17 +4809,16 @@ void CCrimsonArrowEffect::Open() {
     angle = fromScreen[1] > toScreen[1] ? 360.0 - degrees : degrees;
   }
 
-  CEZ2STRParticle* emitter = arrow;
   switch (this->id) {
   case EF_CRIMSONARROW:
     arrow->Load("crimsonarrow\\crimsonarrow\\crimsonarrow.str");
-    emitter->offset = vector3d{0.0f, -13.0f, 0.0f};
+    arrow->offset = vector3d{0.0f, -13.0f, 0.0f};
     arrow->m_angle = static_cast<float>(angle);
     this->AddEvent(EFFECT_EVENT_SOUND, "effect\\AG_CRIMSON_ARROW1.wav", 0, 0);
     break;
   case EF_RHYTHMSHOOTING_SHOT:
     arrow->Load("rhythmshooting\\rhythmshooting_shot\\rhythmshooting_shot.str");
-    emitter->offset = vector3d{0.0f, -8.0f, 0.0f};
+    arrow->offset = vector3d{0.0f, -8.0f, 0.0f};
     arrow->m_angle = static_cast<float>(angle + 180.0);
     this->AddEvent(EFFECT_EVENT_SOUND, "effect\\TR_RHYTHMSHOOTING.wav", 0, 0);
     break;
@@ -4855,15 +4832,15 @@ void CCrimsonArrowEffect::Open() {
     break;
   case EF_FRENZY_SHOT:
     arrow->Load("frenzy_shot\\frenzy_shot\\frenzy_shot.str");
-    emitter->offset.x = 0.0f;
-    emitter->offset.y = -4.0f;
-    emitter->offset.z = 0.0f;
+    arrow->offset.x = 0.0f;
+    arrow->offset.y = -4.0f;
+    arrow->offset.z = 0.0f;
     arrow->m_angle = static_cast<float>(angle);
     this->AddEvent(EFFECT_EVENT_SOUND, "effect\\ABC_FRENZY_SHOT.wav", 0, 0);
     break;
   }
 
-  this->emitter = emitter;
+  this->emitter = arrow;
 }
 
 // OFFSET: 0x0070DE90
@@ -5218,31 +5195,27 @@ void CCurseOfCubeEffect::SpawnStart() {
   switch (this->id) {
   case EF_NPC_CURSE_OF_RED_CUBE: {
     CEZ2STRParticle* bottom = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
-    CEZ2STRParticle* bottomEmitter = bottom;
     if (bottom) {
       bottom->Open("NPC_CURSE_OF_RED_CUBE\\npc_cur_r_cube\\npc_cur_r_cube_bottom_start.str");
-      this->emitters.push_back(bottomEmitter);
+      this->emitters.push_back(bottom);
     }
     CEZ2STRParticle* cube = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-    CEZ2STRParticle* cubeEmitter = cube;
     if (cube) {
       cube->Open("NPC_CURSE_OF_RED_CUBE\\npc_cur_r_cube\\npc_cur_r_cube_start.str");
-      this->emitters.push_back(cubeEmitter);
+      this->emitters.push_back(cube);
     }
     break;
   }
   case EF_NPC_CURSE_OF_BLUE_CUBE: {
     CEZ2STRParticle* bottom = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
-    CEZ2STRParticle* bottomEmitter = bottom;
     if (bottom) {
       bottom->Open("NPC_CURSE_OF_BLUE_CUBE\\npc_cur_b_cube\\npc_cur_b_cube_bottom_start.str");
-      this->emitters.push_back(bottomEmitter);
+      this->emitters.push_back(bottom);
     }
     CEZ2STRParticle* cube = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
-    CEZ2STRParticle* cubeEmitter = cube;
     if (cube) {
       cube->Open("NPC_CURSE_OF_BLUE_CUBE\\npc_cur_b_cube\\npc_cur_b_cube_start.str");
-      this->emitters.push_back(cubeEmitter);
+      this->emitters.push_back(cube);
     }
     break;
   }
@@ -5369,41 +5342,37 @@ void CCylinderEffect::UpdateParticle(CParticle* particle) {
 void CCylinderEffect::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it) {
     CParticle* emitter = *it;
-    vector3d& position = emitter->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    emitter->position = this->positionVector;
     if (!emitter) {
       continue;
     }
 
-    CParticle* particle = emitter;
-    float& angle = particle->angle;
+    float& angle = emitter->angle;
     const double baseAngle = angle;
 
     CylinderSlice slice;
-    slice.radius = particle->scale;
-    slice.pitch = static_cast<float>(particle->phaseParameter) / 180.0f * 3.141592f;
-    slice.height = particle->animationParameter;
+    slice.radius = emitter->scale;
+    slice.pitch = static_cast<float>(emitter->phaseParameter) / 180.0f * 3.141592f;
+    slice.height = emitter->animationParameter;
 
-    const double offset = static_cast<double>(particle->columnIndex) * 0.29919925332069397 + baseAngle;
+    const double offset = static_cast<double>(emitter->columnIndex) * 0.29919925332069397 + baseAngle;
     const CylinderEdge front = slice.ComputePoints(offset);
     const CylinderEdge back = slice.ComputePoints(offset + 0.29919925332069397);
 
-    particle->vertices[0].x = front.top.x;
-    particle->vertices[0].y = front.top.y;
-    particle->vertices[0].z = front.top.z;
-    particle->vertices[2].x = front.bottom.x;
-    particle->vertices[2].y = front.bottom.y;
-    particle->vertices[2].z = front.bottom.z;
-    particle->vertices[1].x = back.top.x;
-    particle->vertices[1].y = back.top.y;
-    particle->vertices[1].z = back.top.z;
-    particle->vertices[3].x = back.bottom.x;
-    particle->vertices[3].y = back.bottom.y;
-    particle->vertices[3].z = back.bottom.z;
+    emitter->vertices[0].x = front.top.x;
+    emitter->vertices[0].y = front.top.y;
+    emitter->vertices[0].z = front.top.z;
+    emitter->vertices[2].x = front.bottom.x;
+    emitter->vertices[2].y = front.bottom.y;
+    emitter->vertices[2].z = front.bottom.z;
+    emitter->vertices[1].x = back.top.x;
+    emitter->vertices[1].y = back.top.y;
+    emitter->vertices[1].z = back.top.z;
+    emitter->vertices[3].x = back.bottom.x;
+    emitter->vertices[3].y = back.bottom.y;
+    emitter->vertices[3].z = back.bottom.z;
 
-    angle = static_cast<float>(particle->speedParameter + baseAngle);
+    angle = static_cast<float>(emitter->speedParameter + baseAngle);
   }
 }
 
@@ -5481,9 +5450,7 @@ void CGravityControlEffect::OnProcess() {
   if (this->target) {
     this->target->Process(0.0f, 0.0f, 0.0f);
     CEZ2STRParticle* target = this->target;
-    target->position.x = this->positionVector.x;
-    target->position.y = this->positionVector.y;
-    target->position.z = this->positionVector.z;
+    target->position = this->positionVector;
     ++this->target->elapsedFrames;
   }
 }
@@ -5491,7 +5458,7 @@ void CGravityControlEffect::OnProcess() {
 // OFFSET: 0x00717850
 // FUNCTION: fn_07282
 void CGaleStorm::SpawnArrow() {
-  vector3d position = *&this->positionVector;
+  vector3d position = this->positionVector;
   const int spanX = this->count * 5 + 1;
   const int offsetX = spanX == 0 ? 0 : ClampedRandom(spanX);
   position.x = static_cast<float>(offsetX) - static_cast<float>(this->count * 5) * 0.5f + position.x;
@@ -5500,10 +5467,9 @@ void CGaleStorm::SpawnArrow() {
   position.z = static_cast<float>(offsetZ) - static_cast<float>(this->count * 5) * 0.5f + position.z;
 
   CEZ2STRParticle* arrow = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
-  CEZ2STRParticle* arrowEmitter = arrow;
   if (arrow) {
     arrow->Load(std::string("galestorm\\galestorm_arrow\\galestorm_arrow.str"));
-    this->emitters.push_back(arrowEmitter);
+    this->emitters.push_back(arrow);
   }
 
   if (rand() % 7 == 0) {
@@ -5621,20 +5587,14 @@ void CHawkVumerangEffect::Open() {
 void CRichsCoinEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
     this->ProcessParticle(particle);
     ++particle->elapsedFrames;
   }
 
   for (auto it = this->coins.begin(); it != this->coins.end(); ++it) {
     CParticle* coin = *it;
-    vector3d& coinPosition = (*it)->position;
-    coinPosition.x = this->positionVector.x;
-    coinPosition.y = this->positionVector.y;
-    coinPosition.z = this->positionVector.z;
+    (*it)->position = this->positionVector;
     this->ProcessCoin(coin);
     ++coin->elapsedFrames;
   }
