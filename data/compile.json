@@ -1147,6 +1147,7 @@
   "Source/UI/Party/MiniPartyUsableArea.cpp": 2,
   "Source/UI/Party/UIAdvenPartyBoardWnd.cpp": 2,
   "Source/UI/Party/UIJobSlotButton.cpp": 2,
+  "Source/UI/Party/UIMiniPartyInfoWnd.cpp": 2,
   "Source/UI/Party/UIMiniPartyWnd.cpp": 2,
   "Source/UI/Party/UIPartyBookingHelpWnd.cpp": 2,
   "Source/UI/Party/UIPartyInfoWnd.cpp": 2,
