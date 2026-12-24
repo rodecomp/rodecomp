@@ -21,7 +21,7 @@ GroundQuad::GroundQuad() {
 // FUNCTION: fn_17547
 GroundCell::GroundCell() {
   float (*corner)[3] = this->corners;
-  int remaining = 4;
+  int remaining = static_cast<int>(sizeof(this->corners) / sizeof(this->corners[0]));
   do {
     (*corner)[0] = 0.0f;
     (*corner)[1] = 0.0f;
