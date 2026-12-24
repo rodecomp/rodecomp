@@ -19,12 +19,13 @@ static_assert(sizeof(ShadeVector) == 12);
 
 struct ModelFace {
   ModelFace() noexcept;
-  ~ModelFace();
+  // OFFSET: 0x00551F80
+  // FUNCTION: fn_02010
+  ~ModelFace() {}
 
   /* 0000 */ std::uint16_t vertices[3];
   /* 0006 */ std::uint16_t textureVertices[3];
   /* 000C */ std::uint16_t texture;
-  /* 000E */ std::uint16_t padding_000E;
   /* 0010 */ std::uint32_t twoSided;
   /* 0014 */ std::vector<int> smoothing;
 };
@@ -68,7 +69,6 @@ static_assert(sizeof(ModelFace) == 32);
 static_assert(offsetof(ModelFace, vertices) == 0x00);
 static_assert(offsetof(ModelFace, textureVertices) == 0x06);
 static_assert(offsetof(ModelFace, texture) == 0x0C);
-static_assert(offsetof(ModelFace, padding_000E) == 0x0E);
 static_assert(offsetof(ModelFace, twoSided) == 0x10);
 static_assert(offsetof(ModelFace, smoothing) == 0x14);
 static_assert(sizeof(ModelMesh) == 0x1D4);
