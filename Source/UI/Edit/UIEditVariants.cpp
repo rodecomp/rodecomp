@@ -375,7 +375,7 @@ void UIEditCtrl::ClearLinks() {
 // FUNCTION: fn_10786
 void UIEditCtrl3::OnCreate(int width, int height) {
   this->scrollBar = new UIScrollBar3();
-  this->scrollBar->Configure(width - 10, 0, 1, height);
+  this->scrollBar->Configure(width - 10, 0, SCROLLBAR_VERTICAL, height);
   this->AddChild(this->scrollBar);
 }
 

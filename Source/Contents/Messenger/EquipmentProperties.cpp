@@ -73,6 +73,7 @@ extern "C" {
 #include <lualib.h>
 }
 #include "Contents/Messenger/EquipmentProperties.h"
+#include "UI/Chat/UINewChatWnd.h"
 
 // GLOBAL: gl_24770
 const COLORREF g_equipmentClearColor = RGB(255, 0, 0);
@@ -546,7 +547,10 @@ void EquipmentProperties::CEquipment::NotifyProperties(const COLORREF& color, bo
         ReplaceAll(line, "#", " ");
         RemoveAll(line, "{~}");
         if (line.size() > 0) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(fmt::format("{0}{1}", suffix, line).c_str()), color, 0x18, 0, 0);
+          g_windowMgr.SendNotice(
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(fmt::format("{0}{1}", suffix, line).c_str()), color,
+            CHAT_MESSAGE_EQUIPMENT_PROPERTIES, 0, 0
+          );
         }
       }
     }

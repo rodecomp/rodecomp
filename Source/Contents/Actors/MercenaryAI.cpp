@@ -19,6 +19,7 @@
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Chat/UINewChatWnd.h"
 
 extern "C" {
 #include <lauxlib.h>
@@ -181,9 +182,9 @@ int CMercenaryAI::Process(std::uint32_t aid) {
       this->actionStarted = GetTickCount();
       if (actionState == ST_FEED) {
         if (g_session.m_homunJob >= JT_MER_EIRA && g_session.m_homunJob <= JT_MER_ELEANOR) {
-          actor->SetAction(0x30, 4, 0);
+          actor->SetAction(0x30, 4, MT_LOOP);
         } else {
-          actor->SetAction(0x38, 4, 0);
+          actor->SetAction(0x38, 4, MT_LOOP);
         }
         this->actionDuration = 3000;
       }
@@ -840,7 +841,7 @@ int AiTraceAI(lua_State* state) {
 // FUNCTION: fn_22350
 int AiTraceValue(lua_State* state) {
   std::string text = luaL_checkstring(state, 1);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xFFFF, 4, 0, 0);
+  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.c_str()), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
   return 1;
 }
 

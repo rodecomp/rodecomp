@@ -2675,9 +2675,9 @@ void UITreeView::AddNodeButtons(UITreeNode* node, int id) {
 
   for (int index = 0; index < 2; ++index) {
     UITVBitmapButton* button = new UITVBitmapButton();
-    button->SetBitmap((path + names[index]).c_str(), 0, 0);
-    button->SetBitmap((path + names[index]).c_str(), 1, 0);
-    button->SetBitmap((path + names[index]).c_str(), 2, 0);
+    button->SetBitmap((path + names[index]).c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((path + names[index]).c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((path + names[index]).c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(-100, -100);
     button->SetId(id);
@@ -3583,9 +3583,9 @@ int UISlotBmpButton::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     const char* img = this->m_inRange ? "img_buy" : "img_";
     const std::string base = fmt::format("유저인터페이스\\select_character_ver3\\{}{}_", img, slot).c_str();
 
-    this->SetBitmap(fmt::format("{}normal.bmp", base).c_str(), 0, 0);
-    this->SetBitmap(fmt::format("{}over.bmp", base).c_str(), 1, 0);
-    this->SetBitmap(fmt::format("{}press.bmp", base).c_str(), 2, 0);
+    this->SetBitmap(fmt::format("{}normal.bmp", base).c_str(), BUTTON_STATE_NORMAL, 0);
+    this->SetBitmap(fmt::format("{}over.bmp", base).c_str(), BUTTON_STATE_HOVER, 0);
+    this->SetBitmap(fmt::format("{}press.bmp", base).c_str(), BUTTON_STATE_PRESSED, 0);
     break;
   }
 

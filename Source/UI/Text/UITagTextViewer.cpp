@@ -75,7 +75,7 @@ int TagTextViewer::UIScroll::ContentHeight() {
 // FUNCTION: fn_10524
 void TagTextViewer::UIScroll::OnCreate(int width, int height) {
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(width - 13, 0, 1, height);
+  this->m_scrollBar->Configure(width - 13, 0, SCROLLBAR_VERTICAL, height);
   this->AddChild(this->m_scrollBar);
   this->m_scrollBar->Show(WINDOW_HIDDEN);
   this->UpdateScroll();
