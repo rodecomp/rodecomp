@@ -518,16 +518,22 @@ void CUIProbabilityTable::Search() {
     return FindSubstring(data.name, keyword) != -1;
   };
 
+  const int selected = list->selected;
   auto start = list->data.begin();
+  auto end = list->data.end();
   if (keyword != this->m_lastSearch) {
     start = list->data.begin();
+    end = list->data.end();
   } else {
-    int next = list->selected == list->data.size() - 1 ? 0 : static_cast<int>(list->selected) + 1;
+    end = list->data.end();
     start = list->data.begin();
+    const int next = list->data.size() - 1 == selected ? 0 : selected + 1;
     std::advance(start, next);
+    for (auto it = list->data.end(); it != list->data.end(); ++it) {
+    }
   }
 
-  auto found = std::find_if(start, list->data.end(), matches);
+  auto found = std::find_if(start, end, matches);
   if (found == list->data.end() && keyword == this->m_lastSearch) {
     found = std::find_if(list->data.begin(), list->data.end(), matches);
   }
