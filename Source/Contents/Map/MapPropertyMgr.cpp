@@ -39,8 +39,8 @@ CMapPropertyMgr::CMapPropertyMgr() {
 
 // OFFSET: 0x00CA7D70
 // FUNCTION: fn_20978
-void CMapPropertyMgr::SetValue(int mapId, int key, int value) {
-  this->m_properties[mapId].SetValue(key, value);
+void CMapPropertyMgr::SetValue(int mapPropertyId, int key, int value) {
+  this->m_properties[mapPropertyId].SetValue(key, value);
 }
 
 // OFFSET: 0x00CA7E70
@@ -79,8 +79,8 @@ void CMapPropertyMgr::Destroy() {
 
 // OFFSET: 0x00CA7FB0
 // FUNCTION: fn_20982
-int CMapPropertyMgr::GetValue(int mapId, int key) {
-  std::map<int, CMapProperty>::iterator found = this->m_properties.find(mapId);
+int CMapPropertyMgr::GetValue(int mapPropertyId, int key) {
+  std::map<int, CMapProperty>::iterator found = this->m_properties.find(mapPropertyId);
   if (found == this->m_properties.end()) {
     return 0;
   }

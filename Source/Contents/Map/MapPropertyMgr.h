@@ -22,9 +22,9 @@ public:
 
   static bool Create();
   static void Destroy();
-  void SetValue(int mapId, int key, int value);
+  void SetValue(int mapPropertyId, int key, int value);
   void Clear();
-  int GetValue(int mapId, int key);
+  int GetValue(int mapPropertyId, int key);
 
   /* 0004 */ bool m_valid;
   /* 0008 */ std::map<int, CMapProperty> m_properties;
