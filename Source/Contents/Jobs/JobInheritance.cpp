@@ -1423,14 +1423,10 @@ void CSession::InsertPair(int key, int value) {
 // FUNCTION: fn_23792
 int CSession::GetPairValue() const {
   int value = -1;
-  if (this->m_pairValues[0] != -1) {
-    value = this->m_pairValues[0];
-  }
-  if (this->m_pairValues[1] != -1) {
-    value = this->m_pairValues[1];
-  }
-  if (this->m_pairValues[2] != -1) {
-    value = this->m_pairValues[2];
+  for (int i = 0; i < 3; ++i) {
+    if (this->m_pairValues[i] != -1) {
+      value = this->m_pairValues[i];
+    }
   }
   return value;
 }
