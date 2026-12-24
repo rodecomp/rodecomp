@@ -65,7 +65,7 @@ struct CashItemPurchase {
 
 struct PACKET_CZ_SE_PC_BUY_CASHITEM_LIST {
   /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::uint16_t packetLength;
+  /* 0002 */ std::int16_t packetLength;
   /* 0004 */ std::uint16_t count;
   /* 0006 */ int kafraPoints;
 };
@@ -788,7 +788,7 @@ static void SendBuyCashItemList(const std::vector<ITEM_INFO>& cartItems, int cou
     return;
   }
 
-  const PACKET_CZ_SE_PC_BUY_CASHITEM_LIST header{ID_CZ_SE_PC_BUY_CASHITEM_LIST, static_cast<std::uint16_t>(length), static_cast<std::uint16_t>(count), points};
+  const PACKET_CZ_SE_PC_BUY_CASHITEM_LIST header{ID_CZ_SE_PC_BUY_CASHITEM_LIST, static_cast<std::int16_t>(length), static_cast<std::uint16_t>(count), points};
   memcpy_s(buffer, sizeof(buffer), &header, sizeof(header));
 
   const auto makeItem = [&cartItems](int index) {
@@ -803,7 +803,7 @@ static void SendBuyCashItemList(const std::vector<ITEM_INFO>& cartItems, int cou
     std::memcpy(buffer + sizeof(header) + index * sizeof(item), &item, sizeof(item));
   }
 
-  GetRagConnection().Send(static_cast<short>(header.packetLength), buffer);
+  GetRagConnection().Send(header.packetLength, buffer);
 }
 
 // OFFSET: 0x007D17A0
@@ -1254,7 +1254,7 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     const int maximum = std::max(count - this->m_visibleCount, 0);
 
     if (maximum == 0) {
-      if (static_cast<int>(this->m_scrollIndex) > 0) {
+      if (this->m_scrollIndex > 0) {
         this->m_scrollIndex = 0;
         this->m_scrollBar->SetRange(maximum, this->m_visibleCount, this->m_cartItems.size());
         this->m_scrollBar->SetPosition(this->m_scrollIndex);

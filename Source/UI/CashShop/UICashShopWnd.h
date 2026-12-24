@@ -85,7 +85,7 @@ public:
   /* 0088 */ std::vector<ITEM_INFO> m_cartItems;
   /* 0094 */ UIScrollBar_Custom* m_scrollBar;
   /* 0098 */ int m_visibleCount;
-  /* 009C */ unsigned int m_scrollIndex;
+  /* 009C */ int m_scrollIndex;
 };
 
 class UICashShopWnd_Item : public UIWindow {
