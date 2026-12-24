@@ -34,14 +34,6 @@ void CRendererDX9::DrawBaseQueue() {
 // OFFSET: 0x00566E80
 // FUNCTION: fn_48901
 void CRendererDX9::DrawLightmapOverlayQueue() {
-  const auto bindTexture = [this](UINT stage, CTexture* texture) {
-    if (texture) {
-      this->device->SetTexture(stage, static_cast<CTextureDX9*>(texture)->NativeTexture());
-    } else {
-      this->device->SetTexture(stage, nullptr);
-    }
-  };
-
   ScopedDeviceStateDX9 restoreLightmap = this->device->CaptureState();
   this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
   this->device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
@@ -54,7 +46,11 @@ void CRendererDX9::DrawLightmapOverlayQueue() {
   });
 
   for (RenderCommand*& command : this->postOpaqueQueue) {
-    bindTexture(0, command->texture);
+    if (command->texture) {
+      this->device->SetTexture(0, static_cast<CTextureDX9*>(command->texture)->NativeTexture());
+    } else {
+      this->device->SetTexture(0, nullptr);
+    }
     this->DrawPrimitive(command);
   }
 }
