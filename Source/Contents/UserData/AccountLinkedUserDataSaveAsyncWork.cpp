@@ -60,10 +60,10 @@ bool CAccountLinkedUserDataSaveAsyncWork::Execute() {
   StringFormat(accountId, sizeof(accountId), _TRUNCATE, "%lu", this->m_accountId);
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x93E7A3A1F587CDC5ULL), this->m_token, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x2FF3C5036D070127ULL), name, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("data", 0x17359BF953C367B3ULL), this->m_data, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AuthToken", 0x93E7A3A1F587CDC5ULL), this->m_token, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x2FF3C5036D070127ULL), name, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("data", 0x17359BF953C367B3ULL), this->m_data, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() != 0) {
     this->m_diagnostic = AsyncDiagnostic(false, std::string(OBFUSCATE_KEY_TEXT("fail", 0x91651D81F559F971ULL)), sourceFile, 102);
