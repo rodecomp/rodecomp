@@ -200,7 +200,7 @@ void GameSettingsUI::CUIGroupSkin::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("스킨", 0x79E915E9AF6F55DDULL));
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB7AFBD2FD9FD7501ULL)));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -1654,7 +1654,7 @@ void GameSettingsUI::CUIComboItem::OnCreate(int width, int height) {
   this->m_text->Move(3, 0);
   this->m_text->SetText("");
   this->m_text->SetFitText(1);
-  this->m_text->SetAlign(0, 6);
+  this->m_text->SetAlign(TA_LEFT, TA_CENTER);
   this->m_text->SetFont(OBFUSCATE_KEY("Gulim", 0x49D33529F1556333ULL).Text());
   this->m_text->SetFontHeight(12);
   this->m_text->SetBold(0);
@@ -1947,7 +1947,7 @@ void GameSettingsUI::CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("엠블렘 테두리", 0x4331A17F33095FEBULL).Text());
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(OBFUSCATE_KEY("Gulim", 0xD1056FF94D4D2773ULL).Text());
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -1968,7 +1968,7 @@ void GameSettingsUI::CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_onText->Move(127, 12);
   this->m_onText->SetText(OBFUSCATE_KEY("보이기", 0x0B7109397F6B1387ULL).Text());
   this->m_onText->SetFitText(0);
-  this->m_onText->SetAlign(0, 0);
+  this->m_onText->SetAlign(TA_LEFT, TA_TOP);
   this->m_onText->SetFont(OBFUSCATE_KEY("Gulim", 0x03772763F96D9DA5ULL).Text());
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
@@ -1989,7 +1989,7 @@ void GameSettingsUI::CUIGroupEmblem::OnCreate(int width, int height) {
   this->m_offText->Move(222, 12);
   this->m_offText->SetText(OBFUSCATE_KEY("숨기기", 0xD1413DBB01CD8B51ULL).Text());
   this->m_offText->SetFitText(0);
-  this->m_offText->SetAlign(0, 0);
+  this->m_offText->SetAlign(TA_LEFT, TA_TOP);
   this->m_offText->SetFont(OBFUSCATE_KEY("Gulim", 0x637B959D55771F69ULL).Text());
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
@@ -2007,7 +2007,7 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("화면 모드", 0xC399B7091589B50BULL).Text());
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(OBFUSCATE_KEY("Gulim", 0xB739073FE921AD6FULL).Text());
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2028,7 +2028,7 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_onText->Move(167, 12);
   this->m_onText->SetText(OBFUSCATE_KEY("전체화면 모드", 0x2FF3C5036D070127ULL).Text());
   this->m_onText->SetFitText(0);
-  this->m_onText->SetAlign(0, 0);
+  this->m_onText->SetAlign(TA_LEFT, TA_TOP);
   this->m_onText->SetFont(OBFUSCATE_KEY("Gulim", 0x17359BF953C367B3ULL).Text());
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
@@ -2049,7 +2049,7 @@ void GameSettingsUI::CUIGroupFullscreen::OnCreate(int width, int height) {
   this->m_offText->Move(287, 12);
   this->m_offText->SetText(OBFUSCATE_KEY("창화면 모드", 0xD3755DD95F47A909ULL).Text());
   this->m_offText->SetFitText(0);
-  this->m_offText->SetAlign(0, 0);
+  this->m_offText->SetAlign(TA_LEFT, TA_TOP);
   this->m_offText->SetFont(OBFUSCATE_KEY("Gulim", 0x31D7C1EDA345E36DULL).Text());
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
@@ -2068,7 +2068,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   title->Move(19, 12);
   title->SetText(OBFUSCATE_TEXT("그래픽 장치 설정", 0xCB3FBD4183DB8323ULL));
   title->SetFitText(0);
-  title->SetAlign(0, 0);
+  title->SetAlign(TA_LEFT, TA_TOP);
   title->SetFont(std::string(OBFUSCATE_TEXT("Gulim", 0x7FCD77F9C7CBD14DULL)));
   title->SetFontHeight(12);
   title->SetBold(1);
@@ -2098,7 +2098,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   modeText->Move(19, 44);
   modeText->SetText(OBFUSCATE_TEXT("그래픽 해상도 설정", 0x5B8F49AF09390D1BULL));
   modeText->SetFitText(0);
-  modeText->SetAlign(0, 0);
+  modeText->SetAlign(TA_LEFT, TA_TOP);
   modeText->SetFont(std::string(OBFUSCATE_DECRYPT(0x3B915119EFD523EFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("Gulim", 0x3B915119EFD523EFULL))));
   modeText->SetFontHeight(12);
   modeText->SetBold(1);
@@ -2131,7 +2131,7 @@ void GameSettingsUI::CUIGroupGraphicsAPI::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("그래픽 API", 0xCFF3899D95AF355FULL));
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xE52DF30DCBAF7125ULL)));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2161,7 +2161,7 @@ void GameSettingsUI::CUIGroupLogInOut::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_TEXT("로그인 알림", 0x0F15B16B5BAFD57FULL));
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x7DE349D717D7F123ULL)));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2191,7 +2191,7 @@ void GameSettingsUI::CUIGroupLogInOut::OnCreate(int width, int height) {
   this->m_onText->Move(127, 12);
   this->m_onText->SetText(OBFUSCATE_TEXT("켜기", 0x6BA1C1132F033B75ULL));
   this->m_onText->SetFitText(0);
-  this->m_onText->SetAlign(0, 0);
+  this->m_onText->SetAlign(TA_LEFT, TA_TOP);
   this->m_onText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xA12DAB392545D72FULL)));
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
@@ -2221,7 +2221,7 @@ void GameSettingsUI::CUIGroupLogInOut::OnCreate(int width, int height) {
   this->m_offText->Move(222, 12);
   this->m_offText->SetText(OBFUSCATE_TEXT("끄기", 0x4F99DF03C3EF31B7ULL));
   this->m_offText->SetFitText(0);
-  this->m_offText->SetAlign(0, 0);
+  this->m_offText->SetAlign(TA_LEFT, TA_TOP);
   this->m_offText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x9171997D6963C9F7ULL)));
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
@@ -2239,7 +2239,7 @@ void GameSettingsUI::CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_ARRAY_TEXT("기본 우선순위", 0xED796785D1DF137FULL, char));
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xD97D5DBDBB2F2709ULL)));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2268,7 +2268,7 @@ void GameSettingsUI::CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_highText->Move(127, 12);
   this->m_highText->SetText(OBFUSCATE_SOURCE_TEXT("높음", 0xBF2B4B31397FF5A7ULL));
   this->m_highText->SetFitText(0);
-  this->m_highText->SetAlign(0, 0);
+  this->m_highText->SetAlign(TA_LEFT, TA_TOP);
   this->m_highText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x83EFBFBB37EDBDBDULL)));
   this->m_highText->SetFontHeight(12);
   this->m_highText->SetBold(0);
@@ -2297,7 +2297,7 @@ void GameSettingsUI::CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_normalText->Move(222, 12);
   this->m_normalText->SetText(OBFUSCATE_SOURCE_TEXT("보통", 0x176F138D5DD7F365ULL));
   this->m_normalText->SetFitText(0);
-  this->m_normalText->SetAlign(0, 0);
+  this->m_normalText->SetAlign(TA_LEFT, TA_TOP);
   this->m_normalText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xFBD599E117C547C1ULL)));
   this->m_normalText->SetFontHeight(12);
   this->m_normalText->SetBold(0);
@@ -2326,7 +2326,7 @@ void GameSettingsUI::CUIGroupProcessPriority::OnCreate(int width, int height) {
   this->m_idleText->Move(317, 12);
   this->m_idleText->SetText(OBFUSCATE_SOURCE_TEXT("낮음", 0xE55723712993051DULL));
   this->m_idleText->SetFitText(0);
-  this->m_idleText->SetAlign(0, 0);
+  this->m_idleText->SetAlign(TA_LEFT, TA_TOP);
   this->m_idleText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x793F370985ED674FULL)));
   this->m_idleText->SetFontHeight(12);
   this->m_idleText->SetBold(0);
@@ -2344,7 +2344,7 @@ void GameSettingsUI::CUIGroupRodexSpam::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("우편", 0x891B232D09451965ULL));
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x758F1D0B4F7705B9ULL)));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2373,7 +2373,7 @@ void GameSettingsUI::CUIGroupRodexSpam::OnCreate(int width, int height) {
   this->m_onText->Move(127, 12);
   this->m_onText->SetText(OBFUSCATE_TEXT("모든 유저 수신", 0x39FF7FB50DEB998FULL));
   this->m_onText->SetFitText(0);
-  this->m_onText->SetAlign(0, 0);
+  this->m_onText->SetAlign(TA_LEFT, TA_TOP);
   this->m_onText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0x2FE993D1DDE1F197ULL)));
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
@@ -2402,7 +2402,7 @@ void GameSettingsUI::CUIGroupRodexSpam::OnCreate(int width, int height) {
   this->m_offText->Move(127, 36);
   this->m_offText->SetText(OBFUSCATE_SOURCE_TEXT("임의 유저 수신 거부", 0xE7978FB5A94DD7FDULL));
   this->m_offText->SetFitText(0);
-  this->m_offText->SetAlign(0, 0);
+  this->m_offText->SetAlign(TA_LEFT, TA_TOP);
   this->m_offText->SetFont(std::string(OBFUSCATE_SOURCE_TEXT("Gulim", 0xB7FD8F670FC7B96BULL)));
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
@@ -2420,7 +2420,7 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_SOURCE_TEXT("사운드 설정", 0x6BDF334F2BFDAD51ULL));
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x674D9F3975573D41ULL));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2433,7 +2433,7 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmText->Move(110, 12);
   this->m_bgmText->SetText(OBFUSCATE_SOURCE_TEXT("배경음", 0xC9712D676B5B3943ULL));
   this->m_bgmText->SetFitText(0);
-  this->m_bgmText->SetAlign(0, 0);
+  this->m_bgmText->SetAlign(TA_LEFT, TA_TOP);
   this->m_bgmText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0xED15938D333D2DB9ULL));
   this->m_bgmText->SetFontHeight(12);
   this->m_bgmText->SetBold(0);
@@ -2478,7 +2478,7 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_bgmMuteText->Move(348, 12);
   this->m_bgmMuteText->SetText(OBFUSCATE_SOURCE_TEXT("끄기", 0xF715514F5961B75BULL));
   this->m_bgmMuteText->SetFitText(0);
-  this->m_bgmMuteText->SetAlign(0, 0);
+  this->m_bgmMuteText->SetAlign(TA_LEFT, TA_TOP);
   this->m_bgmMuteText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x4191BB5531FD3999ULL));
   this->m_bgmMuteText->SetFontHeight(12);
   this->m_bgmMuteText->SetBold(0);
@@ -2491,7 +2491,7 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_effectText->Move(110, 36);
   this->m_effectText->SetText(OBFUSCATE_SOURCE_TEXT("효과음", 0xB19D1FA9116F39D3ULL));
   this->m_effectText->SetFitText(0);
-  this->m_effectText->SetAlign(0, 0);
+  this->m_effectText->SetAlign(TA_LEFT, TA_TOP);
   this->m_effectText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x9569C9C7E70909AFULL));
   this->m_effectText->SetFontHeight(12);
   this->m_effectText->SetBold(0);
@@ -2536,7 +2536,7 @@ void GameSettingsUI::CUIGroupSound::OnCreate(int width, int height) {
   this->m_effectMuteText->Move(348, 36);
   this->m_effectMuteText->SetText(OBFUSCATE_SOURCE_TEXT("끄기", 0x81F58DED5D470D01ULL));
   this->m_effectMuteText->SetFitText(0);
-  this->m_effectMuteText->SetAlign(0, 0);
+  this->m_effectMuteText->SetAlign(TA_LEFT, TA_TOP);
   this->m_effectMuteText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x454D31872BB3EDCBULL));
   this->m_effectMuteText->SetFontHeight(12);
   this->m_effectMuteText->SetBold(0);
@@ -2554,7 +2554,7 @@ void GameSettingsUI::CUIGroupSpriteDetailLevel::OnCreate(int width, int height) 
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("스프라이트 해상도", 0x4F1791FB1503C713ULL).Text());
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0xA1A55B4D1597EDD3ULL).Text()));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2583,7 +2583,7 @@ void GameSettingsUI::CUIGroupTextureDetailLevel::OnCreate(int width, int height)
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("텍스쳐 해상도", 0x7D750DADBDE9C3F1ULL).Text());
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0x33832D4D3FDFBDBFULL).Text()));
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2612,7 +2612,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_title->Move(19, 12);
   this->m_title->SetText(OBFUSCATE_KEY("트라이니어 필터링", 0xD98F03A52D35636DULL).Text());
   this->m_title->SetFitText(0);
-  this->m_title->SetAlign(0, 0);
+  this->m_title->SetAlign(TA_LEFT, TA_TOP);
   this->m_title->SetFont(OBFUSCATE_KEY("Gulim", 0x0F0F8B6B8F9D19D1ULL).Text());
   this->m_title->SetFontHeight(12);
   this->m_title->SetBold(1);
@@ -2633,7 +2633,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_onText->Move(167, 12);
   this->m_onText->SetText(OBFUSCATE_KEY("켜기", 0x2D394DBD0F332733ULL).Text());
   this->m_onText->SetFitText(0);
-  this->m_onText->SetAlign(0, 0);
+  this->m_onText->SetAlign(TA_LEFT, TA_TOP);
   this->m_onText->SetFont(OBFUSCATE_KEY("Gulim", 0x151F77EBEBBB2147ULL).Text());
   this->m_onText->SetFontHeight(12);
   this->m_onText->SetBold(0);
@@ -2654,7 +2654,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnCreate(int width, int height) {
   this->m_offText->Move(287, 12);
   this->m_offText->SetText(OBFUSCATE_KEY("끄기", 0xC7912587FFF31B71ULL).Text());
   this->m_offText->SetFitText(0);
-  this->m_offText->SetAlign(0, 0);
+  this->m_offText->SetAlign(TA_LEFT, TA_TOP);
   this->m_offText->SetFont(OBFUSCATE_KEY("Gulim", 0x69D345DB950F336DULL).Text());
   this->m_offText->SetFontHeight(12);
   this->m_offText->SetBold(0);
@@ -2942,7 +2942,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText(OBFUSCATE_KEY("게임 설정", 0x0BEB63A5C905B3A7ULL).Text());
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   title->SetFont(OBFUSCATE_KEY("Gulim", 0x8B65CD61012B5931ULL).Text());
   title->SetFontHeight(12);
   title->SetBold(0);
@@ -3010,7 +3010,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   basicButton->SetId(0);
   basicButton->SetText(OBFUSCATE_KEY("기본 설정", 0xDD69EDFFA18F537DULL).Text());
   basicButton->SetFitText(0);
-  basicButton->SetAlign(6, 6);
+  basicButton->SetAlign(TA_CENTER, TA_CENTER);
   basicButton->SetFont(OBFUSCATE_KEY("Gulim", 0x8BBF792B47E72173ULL).Text());
   basicButton->SetFontHeight(12);
   basicButton->SetBold(0);
@@ -3028,7 +3028,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   effectButton->SetId(1);
   effectButton->SetText(OBFUSCATE_KEY("이펙트 설정", 0xB3CF9BEB7963DB89ULL).Text());
   effectButton->SetFitText(0);
-  effectButton->SetAlign(6, 6);
+  effectButton->SetAlign(TA_CENTER, TA_CENTER);
   effectButton->SetFont(OBFUSCATE_KEY("Gulim", 0xB5D7B5AF4FEDFF57ULL).Text());
   effectButton->SetFontHeight(12);
   effectButton->SetBold(0);
@@ -3046,7 +3046,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   controlButton->SetId(2);
   controlButton->SetText(OBFUSCATE_KEY("컨트롤 설정", 0x9B9D51AD3515F779ULL).Text());
   controlButton->SetFitText(0);
-  controlButton->SetAlign(6, 6);
+  controlButton->SetAlign(TA_CENTER, TA_CENTER);
   controlButton->SetFont(OBFUSCATE_KEY("Gulim", 0x038535BB092533B7ULL).Text());
   controlButton->SetFontHeight(12);
   controlButton->SetBold(0);
@@ -3064,7 +3064,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   graphicsButton->SetId(3);
   graphicsButton->SetText(OBFUSCATE_KEY("그래픽 설정", 0xFB2BC75769E777D3ULL).Text());
   graphicsButton->SetFitText(0);
-  graphicsButton->SetAlign(6, 6);
+  graphicsButton->SetAlign(TA_CENTER, TA_CENTER);
   graphicsButton->SetFont(OBFUSCATE_KEY("Gulim", 0x91493751EF33B5FDULL).Text());
   graphicsButton->SetFontHeight(12);
   graphicsButton->SetBold(0);
@@ -3082,7 +3082,7 @@ void CUIGameSettingsUI::OnCreate(int width, int height) {
   etcButton->SetId(4);
   etcButton->SetText(OBFUSCATE_KEY("기타 설정", 0x6BC977B3B5993503ULL).Text());
   etcButton->SetFitText(0);
-  etcButton->SetAlign(6, 6);
+  etcButton->SetAlign(TA_CENTER, TA_CENTER);
   etcButton->SetFont(OBFUSCATE_KEY("Gulim", 0xB5F3F779237315F3ULL).Text());
   etcButton->SetFontHeight(12);
   etcButton->SetBold(0);
@@ -3210,7 +3210,7 @@ void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
   }
   this->m_label->SetText("");
   this->m_label->SetFitText(true);
-  this->m_label->SetAlign(0, 0);
+  this->m_label->SetAlign(TA_LEFT, TA_TOP);
   this->m_label->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0xADC51BF9C98B413DULL).Text()));
   this->m_label->SetFontHeight(12);
   this->m_label->SetBold(1);
@@ -3224,7 +3224,7 @@ void GameSettingsUI::CUIOptionItem::OnCreate(int width, int height) {
   this->m_description->Move(138, 6);
   this->m_description->SetText("");
   this->m_description->SetFitText(1);
-  this->m_description->SetAlign(0, 0);
+  this->m_description->SetAlign(TA_LEFT, TA_TOP);
   this->m_description->SetFont(std::string(OBFUSCATE_KEY("Gulim", 0xDF8117FF49CFF551ULL).Text()));
   this->m_description->SetFontHeight(12);
   this->m_description->SetBold(0);
