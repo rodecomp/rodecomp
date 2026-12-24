@@ -1,5 +1,6 @@
 #include "UI/Macro/UIMacroUserInfoWnd.h"
 #include "Contents/Actors/ActorPickNode.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 
@@ -498,7 +499,7 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->AddCloseButton("", 0);
 
   this->m_scrollBar = new UIScrollBar();
-  this->m_scrollBar->Configure(186, 56, 1, 216);
+  this->m_scrollBar->Configure(186, 56, SCROLLBAR_VERTICAL, 216);
   this->AddChild(this->m_scrollBar);
 
   this->activeCheckBox = new UICheckBox();
@@ -509,10 +510,10 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->AddChild(this->activeCheckBox);
 
   this->m_reportButton = new UIBitmapButton();
-  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok.bmp", 0, 0);
-  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", 1, 0);
-  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", 2, 0);
-  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_c.bmp", 3, 0);
+  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_b.bmp", BUTTON_STATE_PRESSED, 0);
+  this->m_reportButton->SetBitmap("유저인터페이스\\btn_ok_c.bmp", BUTTON_STATE_DISABLED, 0);
   this->m_reportButton->SetSize(this->m_reportButton->BitmapWidth(), this->m_reportButton->BitmapHeight());
   this->m_reportButton->Move(202, 285);
   this->m_reportButton->SetId(ID_SEND);
