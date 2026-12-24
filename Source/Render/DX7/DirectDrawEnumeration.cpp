@@ -173,7 +173,7 @@ HRESULT CALLBACK DirectDrawEnumeration::Device(char*, char* name, D3DDEVICEDESC7
 // FUNCTION: fn_09779
 BOOL WINAPI DirectDrawEnumeration::Adapter(GUID* guid, char* description, char*, void*, HMONITOR monitor) {
 
-  if (guid && monitor && std::memcmp(g_guidDriver, guid, sizeof(GUID)) == 0) {
+  if (guid && monitor && g_guidDriver == *guid) {
     MONITORINFOEXA information;
     information.cbSize = sizeof(information);
     GetMonitorInfoA(monitor, &information);

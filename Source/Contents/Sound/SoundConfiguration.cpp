@@ -63,11 +63,11 @@ int ReadSetup() {
 
     type = REG_BINARY;
     size = sizeof(g_guidDevice);
-    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("GUIDDEVICE", 0x8B65CD61012B5931ULL), nullptr, &type, g_guidDevice, &size);
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("GUIDDEVICE", 0x8B65CD61012B5931ULL), nullptr, &type, reinterpret_cast<BYTE*>(&g_guidDevice), &size);
 
     type = REG_BINARY;
     size = sizeof(g_guidDriver);
-    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("GUIDDRIVER", 0xF5657D1F3DE5CDC7ULL), nullptr, &type, g_guidDriver, &size);
+    RegQueryValueExA(settingsKey, OBFUSCATE_KEY_TEXT("GUIDDRIVER", 0xF5657D1F3DE5CDC7ULL), nullptr, &type, reinterpret_cast<BYTE*>(&g_guidDriver), &size);
 
     RegCloseKey(settingsKey);
   }

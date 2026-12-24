@@ -2845,8 +2845,8 @@ void GameSettingsUI::CUIGroupGraphics::ApplyMode() {
   switch (g_configuredRenderBackend) {
   case RENDER_BACKEND_DX7:
     strncpy_s(g_deviceName, sizeof(g_deviceName), this->m_pendingAdapter.description.c_str(), _TRUNCATE);
-    std::memcpy(g_guidDevice, &this->m_pendingAdapter.renderGuid, sizeof(GUID));
-    std::memcpy(g_guidDriver, &this->m_pendingAdapter.drawGuid, sizeof(GUID));
+    g_guidDevice = this->m_pendingAdapter.renderGuid;
+    g_guidDriver = this->m_pendingAdapter.drawGuid;
     g_configuredDeviceCount = this->m_adapterCombo->listBox->selected;
     g_configuredModeCount = this->m_modeCombo->listBox->selected;
     break;

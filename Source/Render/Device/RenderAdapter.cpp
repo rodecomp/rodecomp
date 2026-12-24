@@ -65,8 +65,8 @@ RenderAdapter SelectedRenderAdapter() {
 
   switch (selected.backend) {
   case RENDER_BACKEND_DX7:
-    std::memcpy(&selected.drawGuid, g_guidDriver, sizeof(GUID));
-    std::memcpy(&selected.renderGuid, g_guidDevice, sizeof(GUID));
+    selected.drawGuid = g_guidDriver;
+    selected.renderGuid = g_guidDevice;
     break;
   case RENDER_BACKEND_DX9:
     selected.deviceGuid = g_configuredDeviceGuid;

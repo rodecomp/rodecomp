@@ -1,8 +1,10 @@
 #ifndef RAGNAROK_SOURCE_RENDER_DEVICE_DEVICESELECTION_H
 #define RAGNAROK_SOURCE_RENDER_DEVICE_DEVICESELECTION_H
 
-extern unsigned char g_guidDevice[16];
-extern unsigned char g_guidDriver[16];
+#include <guiddef.h>
+
+extern GUID g_guidDevice;
+extern GUID g_guidDriver;
 extern char g_deviceName[40];
 
 #endif

@@ -91,8 +91,8 @@ LSTATUS SaveDisplayDeviceSettings() {
   LSTATUS status = RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, nullptr);
 
   if (status == ERROR_SUCCESS) {
-    RegSetValueExA(key, "GUIDDEVICE", 0, REG_BINARY, g_guidDevice, 16);
-    RegSetValueExA(key, "GUIDDRIVER", 0, REG_BINARY, g_guidDriver, 16);
+    RegSetValueExA(key, "GUIDDEVICE", 0, REG_BINARY, reinterpret_cast<const BYTE*>(&g_guidDevice), sizeof(g_guidDevice));
+    RegSetValueExA(key, "GUIDDRIVER", 0, REG_BINARY, reinterpret_cast<const BYTE*>(&g_guidDriver), sizeof(g_guidDriver));
     status = RegSetValueExA(key, "DEVICENAME", 0, REG_SZ, reinterpret_cast<const BYTE*>(g_deviceName), 40);
   }
 
