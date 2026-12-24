@@ -181,7 +181,7 @@ void CUIDelayItem::OnCreate(int width, int height) {
   this->level->Move(0, 0);
   this->level->SetText("");
   this->level->SetFitText(0);
-  this->level->SetAlign(6, 6);
+  this->level->SetAlign(TA_CENTER, TA_CENTER);
   // GLOBAL: gl_25165
   this->level->SetFont(OBFUSCATE_KEY("Gulim", 0xE33F2FF779878559ULL).Text());
   this->level->SetFontHeight(12);
@@ -209,7 +209,7 @@ void CUITime::OnCreate(int width, int height) {
   this->text->Move(5, 0);
   this->text->SetText("");
   this->text->SetFitText(0);
-  this->text->SetAlign(6, 6);
+  this->text->SetAlign(TA_CENTER, TA_CENTER);
   // GLOBAL: gl_25166
   this->text->SetFont(OBFUSCATE_KEY("Gulim", 0xD5A78DB38D8DAFABULL).Text());
   this->text->SetFontHeight(12);
@@ -513,7 +513,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   title->Move(18, 0);
   title->SetText(OBFUSCATE_TEXT("캐스팅 정보", 0x01CB4F1DF9D3F931ULL));
   title->SetFitText(0);
-  title->SetAlign(0, 6);
+  title->SetAlign(TA_LEFT, TA_CENTER);
   title->SetFont(OBFUSCATE_TEXT("Gulim", 0xC5B1BBCD9BC9C997ULL));
   title->SetFontHeight(12);
   title->SetBold(0);
@@ -557,7 +557,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->skillNameText->Move(10, 27);
   this->skillNameText->SetText("");
   this->skillNameText->SetFitText(1);
-  this->skillNameText->SetAlign(6, 6);
+  this->skillNameText->SetAlign(TA_CENTER, TA_CENTER);
   this->skillNameText->SetFont(OBFUSCATE_TEXT("Gulim", 0x192D654D29337BE5ULL));
   this->skillNameText->SetFontHeight(13);
   this->skillNameText->SetBold(1);
@@ -572,7 +572,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   labels[0]->Move(54, 58);
   labels[0]->SetText(OBFUSCATE_TEXT("캐스팅", 0xB3E307A5F753D5E3ULL));
   labels[0]->SetFitText(0);
-  labels[0]->SetAlign(6, 6);
+  labels[0]->SetAlign(TA_CENTER, TA_CENTER);
   labels[0]->SetFont(OBFUSCATE_TEXT("Gulim", 0xDB27CB557D038759ULL));
   labels[0]->SetFontHeight(13);
   labels[0]->SetBold(1);
@@ -586,7 +586,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   labels[1]->Move(194, 58);
   labels[1]->SetText(OBFUSCATE_TEXT("쿨타임", 0x3FA3AFA7035DE3FFULL));
   labels[1]->SetFitText(0);
-  labels[1]->SetAlign(6, 6);
+  labels[1]->SetAlign(TA_CENTER, TA_CENTER);
   labels[1]->SetFont(OBFUSCATE_TEXT("Gulim", 0x87E3D1C50D572DEFULL));
   labels[1]->SetFontHeight(13);
   labels[1]->SetBold(1);
@@ -600,7 +600,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   labels[2]->Move(10, 82);
   labels[2]->SetText(OBFUSCATE_TEXT("레벨", 0x51BB39B763BBBD8DULL));
   labels[2]->SetFitText(1);
-  labels[2]->SetAlign(6, 6);
+  labels[2]->SetAlign(TA_CENTER, TA_CENTER);
   labels[2]->SetFont(OBFUSCATE_TEXT("Gulim", 0xADC51BF9C98B413DULL));
   labels[2]->SetFontHeight(12);
   labels[2]->SetBold(1);
@@ -615,7 +615,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   columns[0]->Move(54, 82);
   columns[0]->SetText(OBFUSCATE_TEXT("고정", 0xDF8117FF49CFF551ULL));
   columns[0]->SetFitText(1);
-  columns[0]->SetAlign(6, 6);
+  columns[0]->SetAlign(TA_CENTER, TA_CENTER);
   columns[0]->SetFont(OBFUSCATE_TEXT("Gulim", 0x114901C7E37F6D49ULL));
   columns[0]->SetFontHeight(12);
   columns[0]->SetBold(1);
@@ -629,7 +629,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   columns[1]->Move(124, 82);
   columns[1]->SetText(OBFUSCATE_TEXT("변동", 0x7D5D0F110B6B8371ULL));
   columns[1]->SetFitText(1);
-  columns[1]->SetAlign(6, 6);
+  columns[1]->SetAlign(TA_CENTER, TA_CENTER);
   columns[1]->SetFont(OBFUSCATE_TEXT("Gulim", 0xF715514F5961B75BULL));
   columns[1]->SetFontHeight(12);
   columns[1]->SetBold(1);
@@ -643,7 +643,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   columns[2]->Move(194, 82);
   columns[2]->SetText(OBFUSCATE_TEXT("글로벌", 0x4191BB5531FD3999ULL));
   columns[2]->SetFitText(1);
-  columns[2]->SetAlign(6, 6);
+  columns[2]->SetAlign(TA_CENTER, TA_CENTER);
   columns[2]->SetFont(OBFUSCATE_TEXT("Gulim", 0xB19D1FA9116F39D3ULL));
   columns[2]->SetFontHeight(12);
   columns[2]->SetBold(1);
@@ -657,7 +657,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   columns[3]->Move(264, 82);
   columns[3]->SetText(OBFUSCATE_TEXT("스킬", 0x9569C9C7E70909AFULL));
   columns[3]->SetFitText(1);
-  columns[3]->SetAlign(6, 6);
+  columns[3]->SetAlign(TA_CENTER, TA_CENTER);
   columns[3]->SetFont(OBFUSCATE_TEXT("Gulim", 0xD7A749EB27D5BF6DULL));
   columns[3]->SetFontHeight(12);
   columns[3]->SetBold(1);
