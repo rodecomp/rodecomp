@@ -50,7 +50,7 @@ void CThrowItemEffect::InitEmptyBottleParticle(CParticle* particle) {
   particle->angle = 0.0f;
   particle->alpha = 255;
   particle->speedParameter = particle->animationParameter / 25.0f;
-  particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
+  particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->destinationBlend = 6;
 }
 
@@ -62,7 +62,7 @@ void CThrowItemEffect::InitOrbParticle(CParticle* particle) {
   particle->angle = 330.0f;
   particle->speedParameter = 1.5f;
   particle->alpha = 255;
-  const vector3d offset = {this->position[0], this->position[1] - 15.0f, this->position[2]};
+  const vector3d offset = {this->positionVector.x, this->positionVector.y - 15.0f, this->positionVector.z};
   particle->offsetX = offset.x;
   particle->offsetY = offset.y;
   particle->offsetZ = offset.z;
@@ -79,7 +79,7 @@ void CThrowItemEffect::InitStoneParticle(CParticle* particle) {
   particle->angle = 0.0f;
   particle->speedParameter = 2.0f;
   particle->alpha = 255;
-  particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
+  particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->destinationBlend = 6;
 }
 
@@ -94,13 +94,13 @@ void CThrowItemEffect::InitKunaiParticle(CParticle* particle) {
   particle->angle = 330.0f;
   particle->speedParameter = 1.5f;
   particle->alpha = 255;
-  particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
+  particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->destinationBlend = 6;
   if (this->sourceActor == 0) {
-    const vector3d source = {this->position[0] - 8.0f, this->position[1], this->position[2]};
-    this->sourcePosition[0] = source.x;
-    this->sourcePosition[1] = source.y;
-    this->sourcePosition[2] = source.z;
+    const vector3d source = {this->positionVector.x - 8.0f, this->positionVector.y, this->positionVector.z};
+    this->sourcePositionVector.x = source.x;
+    this->sourcePositionVector.y = source.y;
+    this->sourcePositionVector.z = source.z;
   }
 }
 
@@ -115,7 +115,7 @@ __forceinline void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
   particle->angle = 330.0f;
   particle->speedParameter = 2.0f;
   particle->alpha = 255;
-  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+  const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->offsetX = offset.x;
   particle->offsetY = offset.y;
   particle->offsetZ = offset.z;
@@ -162,7 +162,7 @@ void CThrowItemEffect::Open() {
         particle->angle = 0;
         particle->speedParameter = particle->animationParameter / 25.0f;
         particle->alpha = 255;
-        const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+        const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
         particle->offsetX = offset.x;
         particle->offsetY = offset.y;
         particle->offsetZ = offset.z;
@@ -182,7 +182,7 @@ void CThrowItemEffect::Open() {
         particle->angle = 0;
         particle->speedParameter = 2.0f;
         particle->alpha = 255;
-        const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+        const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
         particle->offsetX = offset.x;
         particle->offsetY = offset.y;
         particle->offsetZ = offset.z;
@@ -240,13 +240,13 @@ void CThrowItemEffect::Open() {
         particle->angle = 330.0f;
         particle->speedParameter = 1.5f;
         particle->alpha = 255;
-        particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
+        particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
         particle->destinationBlend = 6;
         if (this->sourceActor == 0) {
-          const vector3d source = {this->position[0] - 8.0f, this->position[1], this->position[2]};
-          this->sourcePosition[1] = source.y;
-          this->sourcePosition[2] = source.z;
-          this->sourcePosition[0] = source.x;
+          const vector3d source = {this->positionVector.x - 8.0f, this->positionVector.y, this->positionVector.z};
+          this->sourcePositionVector.y = source.y;
+          this->sourcePositionVector.z = source.z;
+          this->sourcePositionVector.x = source.x;
         }
         break;
       }
@@ -271,7 +271,7 @@ void CThrowItemEffect::Open() {
           particle->angle = 330.0f;
           particle->speedParameter = 1.5f;
           particle->alpha = 255;
-          particle->offset = vector3d{this->position[0], this->position[1] - 15.0f, this->position[2]};
+          particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 15.0f, this->positionVector.z};
         }
         break;
       }
@@ -301,7 +301,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
     spin = 0.0f;
     particle->speedParameter = particle->animationParameter / 25.0f;
     particle->alpha = 255;
-    particle->offset = vector3d{this->position[0], this->position[1] - 8.0f, this->position[2]};
+    particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
     particle->destinationBlend = 6;
     break;
   }
@@ -378,7 +378,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
       particle->angle = 330.0f;
       particle->speedParameter = 1.5f;
       particle->alpha = 255;
-      particle->offset = vector3d{this->position[0], this->position[1] - 15.0f, this->position[2]};
+      particle->offset = vector3d{this->positionVector.x, this->positionVector.y - 15.0f, this->positionVector.z};
     }
     break;
   }
@@ -397,7 +397,7 @@ void CThrowItemEffect::InitFlameParticle(CParticle* particle) {
   particle->angle = 0;
   particle->alpha = 255;
   particle->speedParameter = particle->animationParameter / 25.0f;
-  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+  const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->offsetX = offset.x;
   particle->offsetY = offset.y;
   particle->offsetZ = offset.z;
@@ -414,7 +414,7 @@ void CThrowItemEffect::InitPotionParticle(CParticle* particle, int kind) {
   particle->angle = 0;
   particle->alpha = 255;
   particle->speedParameter = particle->animationParameter / 25.0f;
-  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+  const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->offsetX = offset.x;
   particle->offsetY = offset.y;
   particle->offsetZ = offset.z;
@@ -448,7 +448,7 @@ __declspec(noinline) void CThrowItemEffect::InitSpinParticle(CParticle* particle
   particle->angle = 330.0f;
   particle->speedParameter = 3.0f;
   particle->alpha = 255;
-  const vector3d offset = {this->position[0], this->position[1] - 8.0f, this->position[2]};
+  const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
   particle->offsetX = offset.x;
   particle->offsetY = offset.y;
   particle->offsetZ = offset.z;
@@ -557,9 +557,9 @@ void CThrowItemEffect::OnProcess() {
   for (auto particle = this->particles.begin(); particle != this->particles.end(); ++particle) {
     CParticle* target = *particle;
     vector3d& targetPosition = (*particle)->position;
-    targetPosition.x = this->position[0];
-    targetPosition.y = this->position[1];
-    targetPosition.z = this->position[2];
+    targetPosition.x = this->positionVector.x;
+    targetPosition.y = this->positionVector.y;
+    targetPosition.z = this->positionVector.z;
 
     if (target != nullptr && this->launchDelay <= this->frame) {
       float& angle = target->speedParameter;
@@ -647,9 +647,9 @@ void CThrowItemEffect::RenderParticle(CParticle* particle) {
 // OFFSET: 0x00B7E700
 // FUNCTION: fn_19238
 void CThrowItemEffect::InitTrajectory(CParticle* particle) {
-  const float deltaX = this->sourcePosition[0] - this->position[0];
-  const float deltaZ = this->sourcePosition[2] - this->position[2];
-  this->heightDelta = this->sourcePosition[1] - this->position[1];
+  const float deltaX = this->sourcePositionVector.x - this->positionVector.x;
+  const float deltaZ = this->sourcePositionVector.z - this->positionVector.z;
+  this->heightDelta = this->sourcePositionVector.y - this->positionVector.y;
 
   const unsigned short heading = static_cast<unsigned short>(DirectionAngle(deltaX, deltaZ));
   int offset = 0;
@@ -836,9 +836,9 @@ void CVolcanoEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
 
     this->UpdateRing(particle);
 

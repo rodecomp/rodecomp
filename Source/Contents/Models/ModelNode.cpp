@@ -151,9 +151,9 @@ void C3dNodeV1::Animate(double frame) {
   matrix position;
   matrix scale;
   matrix rotation;
-  std::memcpy(position.values, g_identityMatrix, sizeof(g_identityMatrix));
-  std::memcpy(scale.values, g_identityMatrix, sizeof(g_identityMatrix));
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(g_identityMatrix));
+  position.Identity();
+  scale.Identity();
+  rotation.Identity();
   this->positionKeys.Sample(sampleFrame, position);
   this->rotationKeys.Sample(sampleFrame, rotation);
   this->scaleKeys.Sample(sampleFrame, scale);
@@ -169,7 +169,7 @@ void C3dNodeV1::Animate(double frame) {
 // OFFSET: 0x00AB9210
 // FUNCTION: fn_17508
 void C3dNodeV2::Animate(double frame) {
-  std::memcpy(this->transform.values, g_identityMatrix, sizeof(g_identityMatrix));
+  this->transform.Identity();
   const float selected = static_cast<float>(frame);
   this->scaleKeys.Sample(selected, this->transform);
   this->rotationKeys.Sample(selected, this->localTransform, this->transform);

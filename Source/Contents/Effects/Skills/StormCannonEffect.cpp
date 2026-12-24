@@ -92,7 +92,7 @@ bool CStormCannonEffect::IsAlive() {
 __forceinline void CStormCannonEffect::UpdateEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->m_alpha = static_cast<float>(this->Alpha() / 255.0);
-    const vector3d position = {this->position[0] - 1.5f, this->position[1] - 17.0f, this->position[2] + 0.0f};
+    const vector3d position = {this->positionVector.x - 1.5f, this->positionVector.y - 17.0f, this->positionVector.z + 0.0f};
     emitter->position = position;
     emitter->Process(0.0f, 0.0f, 0.0f);
   }

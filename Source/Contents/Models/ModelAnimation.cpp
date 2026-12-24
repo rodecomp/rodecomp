@@ -51,7 +51,7 @@ void LegacyRotationTrack::Sample(int frame, matrix& output) const {
   const unsigned count = keys.size();
 
   if (count == 0) {
-    std::memcpy(output.values, g_identityMatrix, sizeof(g_identityMatrix));
+    output.Identity();
     return;
   }
 
@@ -78,7 +78,7 @@ void LegacyRotationTrack::Sample(int frame, matrix& output) const {
   const auto& b = keys[next];
 
   if (a.w == 1.0f && b.w == 1.0f) {
-    std::memcpy(output.values, g_identityMatrix, sizeof(g_identityMatrix));
+    output.Identity();
     return;
   }
 
@@ -101,7 +101,7 @@ void LegacyScaleTrack::Sample(int, matrix& output) const {
   const unsigned count = keys.size();
 
   if (count == 0) {
-    std::memcpy(output.values, g_identityMatrix, sizeof(g_identityMatrix));
+    output.Identity();
   } else if (count == 1) {
     output.SetScale(keys[0].scaleX, keys[0].scaleY, keys[0].scaleZ);
   }
@@ -132,7 +132,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   const unsigned count = keys.size();
 
   if (count == 0) {
-    std::memcpy(output.values, g_identityMatrix, sizeof(g_identityMatrix));
+    output.Identity();
     return;
   }
 
@@ -149,7 +149,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   }
 
   matrix scale;
-  std::memcpy(scale.values, g_identityMatrix, sizeof(g_identityMatrix));
+  scale.Identity();
   ModelRotationKey first{0, 1.0f, 1.0f, 1.0f, 1.0f};
   ModelRotationKey second{0, 1.0f, 1.0f, 1.0f, 1.0f};
 
@@ -286,7 +286,7 @@ void ModelRotationKey::Slerp(float amount, ModelRotationKey& a, ModelRotationKey
 void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output) const {
   const std::vector<ModelRotationKey>& keys = *this;
   matrix rotation;
-  std::memcpy(rotation.values, g_identityMatrix, sizeof(g_identityMatrix));
+  rotation.Identity();
   const unsigned count = keys.size();
 
   if (count == 0) {

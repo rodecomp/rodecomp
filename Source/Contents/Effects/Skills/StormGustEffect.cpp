@@ -131,10 +131,10 @@ __forceinline void CStormGustEffect::UpdateParticle(CParticle* particle) {
     particle->offset = offset;
 
     matrix translation;
-    std::memcpy(translation.values, g_identityMatrix, sizeof(translation.values));
+    translation.Identity();
     translation.MakeTranslate(offset.x, offset.y, offset.z);
     matrix scale;
-    std::memcpy(scale.values, g_identityMatrix, sizeof(scale.values));
+    scale.Identity();
     scale.SetScale(particle->scale, particle->scale, 1.0f);
     matrix transform;
     transform.Compose(scale, translation);
@@ -150,9 +150,9 @@ void CStormGustEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& particlePosition = (*it)->position;
-    particlePosition.x = this->position[0];
-    particlePosition.y = this->position[1];
-    particlePosition.z = this->position[2];
+    particlePosition.x = this->positionVector.x;
+    particlePosition.y = this->positionVector.y;
+    particlePosition.z = this->positionVector.z;
     this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;
