@@ -413,7 +413,7 @@ void UIRefiningWnd::ApplyResult() {
 
     {
       UIRefining_BtnAgain* button = this->againButton;
-      button->remainingCount = this->SelectedMaterialSuccessRate();
+      button->successRate = this->SelectedMaterialSuccessRate();
       button->Invalidate();
     }
 
@@ -472,7 +472,7 @@ void UIRefining_BtnAgain::Paint() {
     (this->geometry.state == BUTTON_STATE_PRESSED) + 9, LookupMessage(MSI_AGAIN), 0, 0, 12, color, 1, 0
   );
 
-  std::string count = FormatOwnedString(LookupMessage(MSI_REFINING_RATE), this->remainingCount);
+  std::string count = FormatOwnedString(LookupMessage(MSI_REFINING_RATE), this->successRate);
   width = this->TextWidth(count.c_str(), 0, 0, 11, 0, 0);
   this->DrawTextAt(static_cast<int>(static_cast<float>(this->geometry.width - width) * 0.5f),
     (this->geometry.state == BUTTON_STATE_PRESSED) + 22, count.c_str(), 0, 0, 11, 0, 0, 0

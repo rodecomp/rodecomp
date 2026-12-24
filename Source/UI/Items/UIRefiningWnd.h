@@ -52,7 +52,7 @@ public:
 
   /* 0120 */ int cost;
   /* 0124 */ unsigned char success;
-  /* 0125 */ unsigned char remainingCount;
+  /* 0125 */ unsigned char successRate;
 };
 
 class UIRefining_BtnRefining : public UIBitmapButton {
