@@ -135,7 +135,7 @@ void CQuestItemSelector::Select(CUIListItem* const& item) {
     }
   }
   selection->SetSelected(1);
-  if (selection->index == static_cast<int>(listBox->selected) && listBox->selectionFlag) {
+  if (selection->index == listBox->selected && listBox->selectionFlag) {
     return;
   }
   RenewQuestUI::CUIQuestItem* selectedItem = dynamic_cast<RenewQuestUI::CUIQuestItem*>(selection);
@@ -143,9 +143,9 @@ void CQuestItemSelector::Select(CUIListItem* const& item) {
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && static_cast<int>(listBox->selected) >= 0 && listBox->selected < listBox->data.size()) {
+  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
     auto node = listBox->data.begin();
-    for (int count = static_cast<int>(listBox->selected); count > 0; --count) {
+    for (int count = listBox->selected; count > 0; --count) {
       ++node;
     }
     listBox->onSelect(selectedItem, *node);
@@ -372,7 +372,7 @@ void CUIRenewQuestUI::SelectQuest(unsigned int questId) {
 // FUNCTION: fn_52315
 template <>
 std::optional<unsigned long*> CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -394,7 +394,7 @@ void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::HighlightItem(CUIL
 // FUNCTION: fn_16366
 template <>
 CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 

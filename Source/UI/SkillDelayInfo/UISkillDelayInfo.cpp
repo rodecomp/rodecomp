@@ -59,7 +59,7 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   SkillDelayInfo::CUIDelayItem* selectedItem = dynamic_cast<SkillDelayInfo::CUIDelayItem*>(item);
@@ -67,9 +67,9 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+    for (int count = this->selected; count > 0; --count) {
       ++node;
     }
     this->onSelect(selectedItem, *node);
@@ -80,7 +80,7 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
 // FUNCTION: fn_52282
 template <>
 std::optional<SkillDelayInfo::CDelayItemData*> CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -102,7 +102,7 @@ void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>:
 // FUNCTION: fn_16799
 template <>
 CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -246,7 +246,7 @@ void SkillDelayInfoSelectCallback::operator()(CUIListItem* const& item) {
   }
 
   selectedItem->SetSelected(true);
-  if (selectedItem->index == static_cast<int>(list->selected) && list->selectionFlag) {
+  if (selectedItem->index == list->selected && list->selectionFlag) {
     return;
   }
   SkillDelayInfo::CUIDelayItem* delayItem = dynamic_cast<SkillDelayInfo::CUIDelayItem*>(selectedItem);

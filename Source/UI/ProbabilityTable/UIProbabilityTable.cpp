@@ -77,7 +77,7 @@ void ProbabilityTableSelectCallback::operator()(CUIListItem* const& item) {
     }
 
     selectedItem->SetSelected(true);
-    if (selectedItem->index != static_cast<int>(list->selected) || !list->selectionFlag) {
+    if (selectedItem->index != list->selected || !list->selectionFlag) {
       ProbabilityTable::CUIItem* probabilityItem = dynamic_cast<ProbabilityTable::CUIItem*>(selectedItem);
       if (probabilityItem) {
         const int selectedIndex = probabilityItem->index;
@@ -117,7 +117,7 @@ bool UnusedTrueA47F10() {
 // FUNCTION: fn_52251
 template <>
 std::optional<ProbabilityTable::CItemData*> CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -150,7 +150,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Highl
 // FUNCTION: fn_16108
 template <>
 CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -206,7 +206,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Clear
   }
 
   this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
 }
 
 // OFFSET: 0x00A487D0
@@ -298,7 +298,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNe
     this->RemoveChild(*it, 1);
   }
   this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
 
   if (this->geometry.height >= this->rowHeight) {
     unsigned int count = static_cast<unsigned int>(this->geometry.height / this->rowHeight) + 1;
@@ -431,7 +431,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Selec
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   ProbabilityTable::CUIItem* selectedItem = dynamic_cast<ProbabilityTable::CUIItem*>(item);
@@ -439,9 +439,9 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Selec
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    int count = static_cast<int>(this->selected);
+    int count = this->selected;
     if (count > 0) {
       do {
         ++node;

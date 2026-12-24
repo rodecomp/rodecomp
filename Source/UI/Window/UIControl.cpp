@@ -155,7 +155,7 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIItemInfo, 
     }
   }
   selection->SetSelected(1);
-  if (selection->index == static_cast<int>(listBox->selected) && listBox->selectionFlag) {
+  if (selection->index == listBox->selected && listBox->selectionFlag) {
     return;
   }
   AdventureGuide::CUIItemInfo* selectedItem = dynamic_cast<AdventureGuide::CUIItemInfo*>(selection);
@@ -163,9 +163,9 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIItemInfo, 
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && static_cast<int>(listBox->selected) >= 0 && listBox->selected < listBox->data.size()) {
+  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
     auto node = listBox->data.begin();
-    for (int count = static_cast<int>(listBox->selected); count > 0; --count) {
+    for (int count = listBox->selected; count > 0; --count) {
       ++node;
     }
     listBox->onSelect(selectedItem, *node);
@@ -187,7 +187,7 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIMonsterInf
     }
   }
   selection->SetSelected(1);
-  if (selection->index == static_cast<int>(listBox->selected) && listBox->selectionFlag) {
+  if (selection->index == listBox->selected && listBox->selectionFlag) {
     return;
   }
   AdventureGuide::CUIMonsterInfo* selectedItem = dynamic_cast<AdventureGuide::CUIMonsterInfo*>(selection);
@@ -195,9 +195,9 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIMonsterInf
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && static_cast<int>(listBox->selected) >= 0 && listBox->selected < listBox->data.size()) {
+  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
     auto node = listBox->data.begin();
-    for (int count = static_cast<int>(listBox->selected); count > 0; --count) {
+    for (int count = listBox->selected; count > 0; --count) {
       ++node;
     }
     listBox->onSelect(selectedItem, *node);
@@ -219,7 +219,7 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIQuestInfo,
     }
   }
   selection->SetSelected(1);
-  if (selection->index == static_cast<int>(listBox->selected) && listBox->selectionFlag) {
+  if (selection->index == listBox->selected && listBox->selectionFlag) {
     return;
   }
   AdventureGuide::CUIQuestInfo* selectedItem = dynamic_cast<AdventureGuide::CUIQuestInfo*>(selection);
@@ -227,9 +227,9 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUIQuestInfo,
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && static_cast<int>(listBox->selected) >= 0 && listBox->selected < listBox->data.size()) {
+  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
     auto node = listBox->data.begin();
-    for (int count = static_cast<int>(listBox->selected); count > 0; --count) {
+    for (int count = listBox->selected; count > 0; --count) {
       ++node;
     }
     listBox->onSelect(selectedItem, *node);
@@ -251,7 +251,7 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUITabInfo, G
     }
   }
   selection->SetSelected(1);
-  if (selection->index == static_cast<int>(listBox->selected) && listBox->selectionFlag) {
+  if (selection->index == listBox->selected && listBox->selectionFlag) {
     return;
   }
   AdventureGuide::CUITabInfo* selectedItem = dynamic_cast<AdventureGuide::CUITabInfo*>(selection);
@@ -259,9 +259,9 @@ __declspec(noinline) void CUIListBoxExItemSelector<AdventureGuide::CUITabInfo, G
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && static_cast<int>(listBox->selected) >= 0 && listBox->selected < listBox->data.size()) {
+  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
     auto node = listBox->data.begin();
-    for (int count = static_cast<int>(listBox->selected); count > 0; --count) {
+    for (int count = listBox->selected; count > 0; --count) {
       ++node;
     }
     listBox->onSelect(selectedItem, *node);
@@ -2318,7 +2318,7 @@ bool UnusedTrue9BD5C0() {
 // FUNCTION: fn_13939
 template <>
 CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -2326,7 +2326,7 @@ CUIListBoxEx<AdventureGuide::CUIItemInfo, AdventureGuide::CItemData>::CUIListBox
 // FUNCTION: fn_13940
 template <>
 CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -2334,7 +2334,7 @@ CUIListBoxEx<AdventureGuide::CUIMonsterInfo, AdventureGuide::CMonsterData>::CUIL
 // FUNCTION: fn_13941
 template <>
 CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -2342,7 +2342,7 @@ CUIListBoxEx<AdventureGuide::CUIQuestInfo, AdventureGuide::CQuestInfo>::CUIListB
 // FUNCTION: fn_13942
 template <>
 CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 

@@ -37,7 +37,7 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::Selec
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   EnchantUI::CUIEnchantItem* selectedItem = dynamic_cast<EnchantUI::CUIEnchantItem*>(item);
@@ -45,9 +45,9 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::Selec
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+    for (int count = this->selected; count > 0; --count) {
       ++node;
     }
     this->onSelect(selectedItem, *node);
@@ -67,7 +67,7 @@ void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::SelectItem(CUIListItem* 
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   EnchantUI::CUITargetItem* selectedItem = dynamic_cast<EnchantUI::CUITargetItem*>(item);
@@ -75,9 +75,9 @@ void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::SelectItem(CUIListItem* 
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+    for (int count = this->selected; count > 0; --count) {
       ++node;
     }
     this->onSelect(selectedItem, *node);
@@ -88,7 +88,7 @@ void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::SelectItem(CUIListItem* 
 // FUNCTION: fn_52331
 template <>
 std::optional<EnchantUI::CEnchantItemData*> CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -101,7 +101,7 @@ std::optional<EnchantUI::CEnchantItemData*> CUIListBoxEx<EnchantUI::CUIEnchantIt
 // FUNCTION: fn_52333
 template <>
 std::optional<ITEM_INFO*> CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -142,7 +142,7 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNe
     this->RemoveChild(item, 1);
   }
   this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
 
   if (this->geometry.height >= this->rowHeight) {
     unsigned int count = static_cast<unsigned int>(this->geometry.height / this->rowHeight) + 1;
@@ -171,7 +171,7 @@ void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem() {
     this->RemoveChild(item, 1);
   }
   this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
 
   if (this->geometry.height >= this->rowHeight) {
     unsigned int count = static_cast<unsigned int>(this->geometry.height / this->rowHeight) + 1;
@@ -1009,7 +1009,7 @@ void CUITargetItem::SetSelected(bool selected) {
 // FUNCTION: fn_14965
 void CUINormalPerfect::RequestEnchant() {
   CUIListBoxEx<CUIEnchantItem, CEnchantItemData>* list = this->enchantList;
-  if (static_cast<int>(list->selected) >= 0 && list->selected < list->data.size()) {
+  if (list->selected >= 0 && list->selected < list->data.size()) {
     auto it = list->data.begin();
     for (int i = list->selected; i > 0; --i) {
       ++it;
@@ -1045,9 +1045,9 @@ void CUIUpgradePerfect::RequestEnchant() {
   }
 
   CUIListBoxEx<CUIEnchantItem, CEnchantItemData>* list = this->enchantList;
-  if (static_cast<int>(list->selected) >= 0 && list->selected < list->data.size()) {
+  if (list->selected >= 0 && list->selected < list->data.size()) {
     auto it = list->data.begin();
-    std::advance(it, static_cast<int>(list->selected));
+    std::advance(it, list->selected);
     Singleton<CEnchantMgr>::GetInstance()->RequestUpgradePerfectEnchant(
       this->group, static_cast<int16_t>(this->gameItem->GetItemInfo()->itemIndex), static_cast<int16_t>(this->selectedSlot), it->itemId
     );
@@ -1082,7 +1082,7 @@ void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::HighlightItem(CUIListIte
 // FUNCTION: fn_14766
 template <>
 CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -1090,7 +1090,7 @@ CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CUIListBox
 // FUNCTION: fn_14767
 template <>
 CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 

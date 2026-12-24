@@ -131,7 +131,7 @@ template void CUIListBoxEx<AdventureGuide::CUITabInfo, Guide_Intro::Contents>::H
 // OFFSET: 0x009C27C0
 // FUNCTION: fn_52413
 template <class T, class D> std::optional<D*> CUIListBoxEx<T, D>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);

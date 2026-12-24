@@ -68,7 +68,7 @@ void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::SelectItem(CUIL
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   SelectPackageItemBox::CUIItemInfo* selectedItem = dynamic_cast<SelectPackageItemBox::CUIItemInfo*>(item);
@@ -76,9 +76,9 @@ void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::SelectItem(CUIL
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+    for (int count = this->selected; count > 0; --count) {
       ++node;
     }
     this->onSelect(selectedItem, *node);
@@ -98,7 +98,7 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   SelectPackageItemBox::CUITabInfo* selectedItem = dynamic_cast<SelectPackageItemBox::CUITabInfo*>(item);
@@ -106,9 +106,9 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+    for (int count = this->selected; count > 0; --count) {
       ++node;
     }
     this->onSelect(selectedItem, *node);
@@ -119,7 +119,7 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
 // FUNCTION: fn_52260
 template <>
 std::optional<ITEM_INFO*> CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -141,7 +141,7 @@ void CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::HighlightItem(C
 // FUNCTION: fn_52262
 template <>
 std::optional<SelectPackageItemBox::CTabInfoData*> CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -163,7 +163,7 @@ void CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabIn
 // FUNCTION: fn_16646
 template <>
 CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -171,7 +171,7 @@ CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::CUIListBoxEx()
 // FUNCTION: fn_16647
 template <>
 CUIListBoxEx<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::CTabInfoData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -273,7 +273,7 @@ void ListSelectCallback<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>::operator(
   }
 
   selection->SetSelected(true);
-  if (selection->index == static_cast<int>(list->selected) && list->selectionFlag) {
+  if (selection->index == list->selected && list->selectionFlag) {
     return;
   }
 
@@ -310,7 +310,7 @@ void ListSelectCallback<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::
   }
 
   selection->SetSelected(true);
-  if (selection->index == static_cast<int>(list->selected) && list->selectionFlag) {
+  if (selection->index == list->selected && list->selectionFlag) {
     return;
   }
 
@@ -354,7 +354,7 @@ void CUISelectPackageItemBox::OnClickClose() {
 // OFFSET: 0x00A6FBE0
 // FUNCTION: fn_16780
 void CUISelectPackageItemBox::OnOk() {
-  const int index = static_cast<int>(this->tabList->selected);
+  const int index = this->tabList->selected;
   if (index < 0 || static_cast<unsigned int>(index) >= this->tabList->data.size()) {
     return;
   }

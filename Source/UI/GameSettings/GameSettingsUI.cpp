@@ -473,7 +473,7 @@ void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::SelectItem(CUIListIt
     }
   }
   item->SetSelected(1);
-  if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+  if (item->index == this->selected && this->selectionFlag) {
     return;
   }
   GameSettingsUI::CUIOptionItem* selectedItem = dynamic_cast<GameSettingsUI::CUIOptionItem*>(item);
@@ -481,9 +481,9 @@ void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::SelectItem(CUIListIt
     return;
   }
   this->selected = selectedItem->index;
-  if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+  if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
     auto node = this->data.begin();
-    for (int count = static_cast<int>(this->selected); count > 0; --count) {
+    for (int count = this->selected; count > 0; --count) {
       ++node;
     }
     this->onSelect(selectedItem, *node);
@@ -494,7 +494,7 @@ void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::SelectItem(CUIListIt
 // FUNCTION: fn_52343
 template <>
 std::optional<TALKTYPE*> CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -709,9 +709,9 @@ void CUIGroupGraphics::LoadModes() {
 // FUNCTION: fn_15951
 void CUIGroupGraphics::OnAdapterSelect(CUIComboItem* item, const RenderAdapter& adapter) {
   CUIListBoxEx<CUIComboItem, RenderAdapter>* list = this->m_adapterCombo->listBox;
-  if (static_cast<int>(list->selected) >= 0 && list->selected < list->data.size()) {
+  if (list->selected >= 0 && list->selected < list->data.size()) {
     auto node = list->data.begin();
-    std::advance(node, static_cast<int>(list->selected));
+    std::advance(node, list->selected);
     this->m_pendingAdapter = *node;
     this->LoadModes();
   }
@@ -749,9 +749,9 @@ void CUIGroupGraphicsAPI::LoadBackends() {
 // FUNCTION: fn_15955
 void CUIGroupGraphicsAPI::OnSelect(CUIComboItem* item, const RenderBackend& backend) {
   CUIListBoxEx<CUIComboItem, RenderBackend>* list = this->m_combo->listBox;
-  if (static_cast<int>(list->selected) >= 0 && list->selected < list->data.size()) {
+  if (list->selected >= 0 && list->selected < list->data.size()) {
     auto node = list->data.begin();
-    std::advance(node, static_cast<int>(list->selected));
+    std::advance(node, list->selected);
     this->m_pendingBackend = node->identity;
     static_cast<CUIGraphicsPage*>(this->parent)->LoadAdapters();
   }
@@ -1477,7 +1477,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnInit() {
 // FUNCTION: fn_52326
 template <>
 std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1490,7 +1490,7 @@ std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderA
 // FUNCTION: fn_52327
 template <>
 std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1503,7 +1503,7 @@ std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMo
 // FUNCTION: fn_52328
 template <>
 std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1579,7 +1579,7 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::HighlightItem(CU
 // FUNCTION: fn_52342
 template <>
 std::optional<std::string*> CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1592,7 +1592,7 @@ std::optional<std::string*> CUIListBoxEx<GameSettingsUI::CUIComboItem, std::stri
 // FUNCTION: fn_15341
 template <>
 __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -1600,7 +1600,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::
 // FUNCTION: fn_15342
 template <>
 __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -1608,7 +1608,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::CU
 // FUNCTION: fn_15343
 template <>
 __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -1616,7 +1616,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::
 // FUNCTION: fn_15344
 template <>
 __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -1624,7 +1624,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::CU
 // FUNCTION: fn_15345
 template <>
 __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -1669,9 +1669,9 @@ void GameSettingsUI::CUIComboItem::OnCreate(int width, int height) {
 // FUNCTION: fn_15953
 void GameSettingsUI::CUIGroupGraphics::OnModeSelect(CUIComboItem* item, const DisplayMode& mode) {
   CUIListBoxEx<CUIComboItem, DisplayMode>* list = this->m_modeCombo->listBox;
-  if (static_cast<int>(list->selected) >= 0 && list->selected < list->data.size()) {
+  if (list->selected >= 0 && list->selected < list->data.size()) {
     auto node = list->data.begin();
-    std::advance(node, static_cast<int>(list->selected));
+    std::advance(node, list->selected);
     this->m_pendingMode = *node;
     CUIGameSettingsUI* wnd = dynamic_cast<CUIGameSettingsUI*>(g_windowMgr.LookupWindow(WID_GAMESETTINGSUI));
     if (wnd) {

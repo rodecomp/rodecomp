@@ -459,7 +459,7 @@ public:
       this->RemoveChild(item, 1);
     }
     this->items.clear();
-    this->selected = static_cast<unsigned int>(-1);
+    this->selected = -1;
   }
   bool RebindIndex(int index);
   std::optional<D*> SelectedData();
@@ -486,7 +486,7 @@ public:
       }
     }
     item->SetSelected(1);
-    if (item->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    if (item->index == this->selected && this->selectionFlag) {
       return;
     }
     T* selectedItem = dynamic_cast<T*>(item);
@@ -494,9 +494,9 @@ public:
       return;
     }
     this->selected = selectedItem->index;
-    if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
       auto node = this->data.begin();
-      for (int count = static_cast<int>(this->selected); count > 0; --count) {
+      for (int count = this->selected; count > 0; --count) {
         ++node;
       }
       this->onSelect(selectedItem, *node);
@@ -558,7 +558,7 @@ public:
       this->RemoveChild(*it, 1);
     }
     this->items.clear();
-    this->selected = static_cast<unsigned int>(-1);
+    this->selected = -1;
 
     if (this->geometry.height >= this->rowHeight) {
       const unsigned int rows = static_cast<unsigned int>(this->geometry.height / this->rowHeight);
@@ -759,7 +759,7 @@ public:
   // FUNCTION: fn_46631
   void ClearData() {
     this->data.clear();
-    this->selected = static_cast<unsigned int>(-1);
+    this->selected = -1;
     this->UpdateScrollBar();
   }
 
@@ -939,7 +939,7 @@ public:
   /* 00C5 */ unsigned char padding_00C5[0x03];
   /* 00C8 */ std::vector<T*> items;
   /* 00D4 */ std::list<D> data;
-  /* 00DC */ unsigned int selected;
+  /* 00DC */ int selected;
   /* 00E0 */ unsigned char selectionFlag;
   /* 00E1 */ unsigned char rebind;
   /* 00E2 */ unsigned char padding_00E2[0x06];

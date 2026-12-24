@@ -64,7 +64,7 @@ bool UnusedTrueA0F7B0() {
 // FUNCTION: fn_52319
 template <>
 std::optional<ExchangeUI::CItemData*> CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SelectedData() {
-  const int index = static_cast<int>(this->selected);
+  const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -86,7 +86,7 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::HighlightItem(CUI
 // FUNCTION: fn_15180
 template <>
 CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::CUIListBoxEx()
-    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(static_cast<unsigned int>(-1)),
+    : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
 
@@ -105,7 +105,7 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::ClearItems() {
   }
 
   this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
 }
 
 // OFFSET: 0x00A10140
@@ -287,7 +287,7 @@ void CUIExchangeUI::OnCheckChanged(bool) {
 template <>
 void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::ClearData() {
   this->data.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
   this->UpdateScrollBar();
 }
 
@@ -1137,7 +1137,7 @@ ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::C
       }
     }
     listItem->SetSelected(1);
-    if (listItem->index == static_cast<int>(this->selected) && this->selectionFlag) {
+    if (listItem->index == this->selected && this->selectionFlag) {
       return;
     }
     ExchangeUI::CUIItem* selectedItem = dynamic_cast<ExchangeUI::CUIItem*>(listItem);
@@ -1145,9 +1145,9 @@ ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::C
       return;
     }
     this->selected = selectedItem->index;
-    if (this->onSelect && static_cast<int>(this->selected) >= 0 && this->selected < this->data.size()) {
+    if (this->onSelect && this->selected >= 0 && this->selected < this->data.size()) {
       auto node = this->data.begin();
-      std::advance(node, static_cast<int>(this->selected));
+      std::advance(node, this->selected);
       this->onSelect(selectedItem, *node);
     }
   });
@@ -1168,7 +1168,7 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::AddNewItem() {
     this->RemoveChild(*it, 1);
   }
   this->items.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
 
   if (this->geometry.height >= this->rowHeight) {
     unsigned int count = static_cast<unsigned int>(this->geometry.height / this->rowHeight) + 1;

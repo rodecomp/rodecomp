@@ -29,7 +29,7 @@
 template <>
 void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::ClearData() {
   this->data.clear();
-  this->selected = static_cast<unsigned int>(-1);
+  this->selected = -1;
   this->UpdateScrollBar();
 }
 
