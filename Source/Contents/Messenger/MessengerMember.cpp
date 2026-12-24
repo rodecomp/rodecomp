@@ -938,7 +938,7 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
 
   this->resizeButton = new UIResizer();
   this->resizeButton->SetSize(16, 16);
-  this->resizeButton->SetDirection(7);
+  this->resizeButton->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->resizeButton->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->resizeButton->Move(this->geometry.width - 15, this->geometry.height - 15);
   this->resizeButton->SetColors(0xFFFF00FF, 0xFFFF00FF);
@@ -1761,7 +1761,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
             tag = "GuildMember";
           }
           g_windowMgr.SendNotice(
-            14, reinterpret_cast<std::intptr_t>(member.name.c_str()), reinterpret_cast<std::intptr_t>(tag),
+            UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(member.name.c_str()), reinterpret_cast<std::intptr_t>(tag),
             reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(member.characterId).c_str()), 0, 0
           );
         }
