@@ -1,6 +1,7 @@
 #include "Client/Session/Session.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Login/UIDescriptRace.h"
+#include "UI/Buttons/ButtonState.h"
 
 #include <windows.h>
 #include <mmsystem.h>
@@ -33,17 +34,17 @@ int UIDescriptRace::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
   if (message == UM_SETSTATE && (this->m_race != CREATION_RACE_DORAM || g_session.m_makeableDoram)) {
     if (argument1) {
       this->m_noRace = 1;
-      this->SetBitmap(this->m_race != CREATION_RACE_DORAM ? "유저인터페이스\\make_character_ver2\\img_human_on.bmp" : "유저인터페이스\\make_character_ver2\\img_doram_on.bmp", 0, 0);
+      this->SetBitmap(this->m_race != CREATION_RACE_DORAM ? "유저인터페이스\\make_character_ver2\\img_human_on.bmp" : "유저인터페이스\\make_character_ver2\\img_doram_on.bmp", BUTTON_STATE_NORMAL, 0);
       return 0;
     }
 
     this->m_noRace = 0;
     if (this->m_race == CREATION_RACE_DORAM) {
-      this->SetBitmap("유저인터페이스\\make_character_ver2\\img_doram_off.bmp", 0, 0);
+      this->SetBitmap("유저인터페이스\\make_character_ver2\\img_doram_off.bmp", BUTTON_STATE_NORMAL, 0);
       return 0;
     }
 
-    this->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_off.bmp", 0, 0);
+    this->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_off.bmp", BUTTON_STATE_NORMAL, 0);
   }
 
   return 0;

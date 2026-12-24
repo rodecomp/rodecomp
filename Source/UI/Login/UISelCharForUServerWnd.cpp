@@ -14,6 +14,7 @@
 #include "Network/Packets/PacketLengths.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/Renderer.h"
@@ -61,9 +62,9 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
   {
     std::string path = "유저인터페이스\\";
     this->confirmButton = new UIBitmapButton();
-    this->confirmButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), 0, 0);
-    this->confirmButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    this->confirmButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+    this->confirmButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->confirmButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->confirmButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->confirmButton->SetSize(this->confirmButton->BitmapWidth(), this->confirmButton->BitmapHeight());
     this->confirmButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->confirmButton->SetId(ID_OK);

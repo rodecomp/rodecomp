@@ -7,6 +7,7 @@
 #include <string>
 #include "UI/Window/UIEnums.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Replay/UIReplayListBox.h"
 #include "UI/Replay/UISelectReplayDataWnd.h"
@@ -36,9 +37,9 @@ void UISelectReplayDataWnd::OnCreate(int width, int height) {
 
   for (int index = 0; index < 4; ++index) {
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index][0], positions[index][1]);
     button->SetId(ids[index]);

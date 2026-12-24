@@ -13,8 +13,10 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/UIResizer.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <cstring>
@@ -51,9 +53,9 @@ void UIJobListWnd::OnCreate(int width, int height) {
   {
     const std::string path = "유저인터페이스\\";
     this->m_okButton = new UIBitmapButton();
-    this->m_okButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), 0, 0);
-    this->m_okButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    this->m_okButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+    this->m_okButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_okButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_okButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_okButton->SetSize(this->m_okButton->BitmapWidth(), this->m_okButton->BitmapHeight());
     this->m_okButton->Move(this->geometry.width - 92, this->geometry.height - 24);
     this->m_okButton->SetId(ID_OK);
@@ -99,7 +101,7 @@ int UIJobListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       this->m_saved->Reset();
     }
     this->Move(this->m_saved->x, this->m_saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->m_saved->width, this->m_saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->m_saved->width, this->m_saved->height, 0);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     return 0;
   }

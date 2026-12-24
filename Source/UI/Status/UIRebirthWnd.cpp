@@ -7,6 +7,7 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include <windows.h>
@@ -29,9 +30,9 @@ void UIRebirthWnd::OnCreate(int width, int height) {
 
   for (int index = 0; index < 5; ++index) {
     UIBitmapButton* button = new UIBitmapButton();
-    button->SetBitmap((path + names[index][0] + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((path + names[index][1] + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((path + names[index][2] + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((path + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((path + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((path + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(positions[index].left, positions[index].top);
     button->SetId(ids[index]);
