@@ -5526,7 +5526,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(200, 100);
       window->Move(CenterOnViewportX(220), CenterOnViewportY(120));
       this->AddRendered(window);
-      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->entryQueueStandbyWndInfo.x), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildHelperWndInfo), 0, 0, 0);
     }
     window->Show(WINDOW_VISIBLE);
     break;
@@ -5739,7 +5739,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(213, 90);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(120));
       this->AddRendered(window);
-      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->friendOptionWndInfo.x), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->friendOptionWndInfo), 0, 0, 0);
     }
     window->Show(WINDOW_VISIBLE);
     break;
@@ -6647,7 +6647,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
-      this->homunculusSkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->homunculusSkillWndInfo.x), 0, 0, 0);
+      this->homunculusSkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->homunculusSkillWndInfo), 0, 0, 0);
     } else {
       window = this->homunculusSkillWnd;
     }
@@ -6755,7 +6755,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
-      this->mercenarySkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->mercenarySkillWndInfo.x), 0, 0, 0);
+      this->mercenarySkillWnd->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->mercenarySkillWndInfo), 0, 0, 0);
     } else {
       window = this->mercenarySkillWnd;
     }
@@ -7129,7 +7129,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window->SetSize(400, 317);
       window->Move(ScaleToViewportWidth(0), 147);
       this->AddRendered(window);
-      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->clanInfoManageWndInfo.x), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->clanInfoManageWndInfo), 0, 0, 0);
     }
     window->Show(WINDOW_VISIBLE);
     break;

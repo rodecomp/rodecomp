@@ -82,7 +82,7 @@ UIWindow* UIWindowMgr::CreateLayoutWindow(int id) {
     } else if (id == 0x9D) {
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->entryQueueWndInfo), 0, 0, 0);
     } else if (id == 0xD4) {
-      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->entryQueueStandbyWndInfo), 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->guildHelperWndInfo), 0, 0, 0);
     }
   }
 

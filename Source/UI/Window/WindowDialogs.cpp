@@ -450,7 +450,7 @@ int UIWindowMgr::ConfirmAutoreturn(const char* text, int timeout, bool hide) {
   }
 
   auto* box = new UIMessageBoxAutoreturn();
-  this->replayMessageBoxWnd = reinterpret_cast<UIMessageBox*>(box);
+  this->replayMessageBoxWnd = box;
   box->Configure(text, timeout);
 
   if (hide) {
