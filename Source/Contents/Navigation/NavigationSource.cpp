@@ -569,8 +569,8 @@ __declspec(noinline) std::vector<char> CNavigationManager::WriteObject(CNavi_Obj
 
     std::int16_t length = static_cast<std::int16_t>(name.size());
     reinterpret_cast<NaviObjectRecord*>(buffer.data())->nameLength = length;
-    std::memcpy(buffer.data() + 0x12, name.c_str(), length);
-    std::size_t offset = length + 18;
+    std::memcpy(reinterpret_cast<NaviObjectRecord*>(buffer.data())->name, name.c_str(), length);
+    std::size_t offset = length + offsetof(NaviObjectRecord, name);
     length = static_cast<std::int16_t>(title.size());
     reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
     offset += 2;

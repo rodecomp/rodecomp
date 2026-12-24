@@ -930,8 +930,8 @@ __forceinline std::vector<char> CNavigationManager::WriteLink(CNavi_Link* link) 
 
     std::int16_t length = static_cast<std::int16_t>(name.size());
     reinterpret_cast<NaviObjectRecord*>(buffer.data())->nameLength = length;
-    std::memcpy(buffer.data() + 0x12, name.c_str(), length);
-    int offset = length + 0x12;
+    std::memcpy(reinterpret_cast<NaviObjectRecord*>(buffer.data())->name, name.c_str(), length);
+    int offset = length + offsetof(NaviObjectRecord, name);
     length = static_cast<std::int16_t>(title.size());
     reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
     offset += 2;
@@ -2262,9 +2262,9 @@ int CNavigationManager::LoadReplayState(const std::vector<unsigned char>& data) 
         buffer.resize(length, 0);
         std::memcpy(buffer.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        const int* route = reinterpret_cast<const int*>(buffer.data());
-        const int routeX = route[2];
-        const int routeY = route[3];
+        const NaviCell* route = reinterpret_cast<const NaviCell*>(buffer.data());
+        const int routeX = route[1].x;
+        const int routeY = route[1].y;
         this->SetSavedDestination(std::pair<int, int>(routeX, routeY));
 
         CGameMode* mode = g_modeMgr.GetGameMode();
