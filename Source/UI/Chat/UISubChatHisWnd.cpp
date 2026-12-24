@@ -170,7 +170,7 @@ void UISubChatHisWnd::OnCreate(int width, int height) {
 
   this->m_resizer = new UIResizer();
   this->m_resizer->SetSize(14, 14);
-  this->m_resizer->SetDirection(7);
+  this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
   this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
   this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
