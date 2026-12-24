@@ -56,7 +56,7 @@ UISerachStoreInfoWnd::~UISerachStoreInfoWnd() = default;
 // FUNCTION: fn_12527
 UISerachStoreInfoWnd::UISerachStoreInfoWnd()
     : UIFrameWnd(0), m_page(1), m_hoverRow(-1),
-      m_searchType(0), m_rowHeight(25), m_searchPending(0), m_matchOption(1), m_statusText("") {
+      m_searchType(0), m_rowHeight(25), m_searchPending(0), m_partialMatch(1), m_statusText("") {
 }
 
 // OFFSET: 0x0091BBC0
@@ -153,7 +153,7 @@ void UISerachStoreInfoWnd::OnCreate(int width, int height) {
   check->SetSize(160, 12);
   check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_SEARCH_INCLUDED));
   check->Move(100, 60);
-  check->SetChecked(this->m_matchOption);
+  check->SetChecked(this->m_partialMatch);
   this->AddChild(check);
 
   {
@@ -210,7 +210,7 @@ int UISerachStoreInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
   case UM_COMMAND:
     switch (argument1) {
     case ID_CHECK:
-      this->m_matchOption = argument2 != 0;
+      this->m_partialMatch = argument2 != 0;
       break;
     case ID_CLOSE: {
       SearchStoreRequestHeader packet;
@@ -248,12 +248,12 @@ int UISerachStoreInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
       if (this->m_searchPending != 0) {
         std::list<int> itemIds;
         std::list<int> cardIds;
-        itemIds = static_cast<const std::list<int>&>(SearchItemIds(itemName, 0, this->m_matchOption));
+        itemIds = static_cast<const std::list<int>&>(SearchItemIds(itemName, 0, this->m_partialMatch));
         if (itemIds.size() == 0) {
           this->m_searchPending = 0;
           this->m_statusText = LookupMessage(MSI_SSI_FAILED_ITEM_DOES_NOT_EXIST);
         } else if (cardName.size() != 0) {
-          cardIds = static_cast<const std::list<int>&>(SearchItemIds(cardName, 1, this->m_matchOption));
+          cardIds = static_cast<const std::list<int>&>(SearchItemIds(cardName, 1, this->m_partialMatch));
           if (cardIds.size() == 0) {
             this->m_searchPending = 0;
             this->m_statusText = LookupMessage(MSI_SSI_FAILED_NAME_OF_CARD_DOES_NOT_EXIST);

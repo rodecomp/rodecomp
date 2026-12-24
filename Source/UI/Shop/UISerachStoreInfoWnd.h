@@ -34,7 +34,7 @@ protected:
   /* 00E4 */ int m_searchType;
   /* 00E8 */ int m_rowHeight;
   /* 00EC */ unsigned char m_searchPending;
-  /* 00ED */ unsigned char m_matchOption;
+  /* 00ED */ unsigned char m_partialMatch;
   /* 00F0 */ std::string m_statusText;
 
 };
