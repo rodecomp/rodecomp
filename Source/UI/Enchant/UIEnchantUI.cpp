@@ -856,9 +856,7 @@ int CUIEnchantPage::FindEmptySlot() {
     if (slot >= 4) {
       return true;
     }
-    int card;
-    std::memcpy(&card, &item.cards[slot], sizeof(card));
-    return card == 0;
+    return item.cards[slot] == 0;
   });
   if (it != slots.end()) {
     return *it;
@@ -1507,9 +1505,7 @@ bool CUIReset::LoadEnchantList() {
     if (slot >= 4) {
       return false;
     }
-    int card;
-    std::memcpy(&card, &item.cards[slot], sizeof(card));
-    return card != 0;
+    return item.cards[slot] != 0;
   });
   if (empty) {
     {
