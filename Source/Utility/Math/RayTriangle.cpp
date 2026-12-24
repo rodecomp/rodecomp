@@ -28,37 +28,37 @@ int IntersectSegmentTriangle(
 ) {
   vector3d edge1;
   vector3d edge2;
-  vector3d pvec;
-  vector3d tvec;
-  vector3d qvec;
+  vector3d directionCrossEdge;
+  vector3d originOffset;
+  vector3d originCrossEdge;
 
   Subtract(edge1, second, first);
   Subtract(edge2, third, first);
 
-  Cross(pvec, segment.direction, edge2);
+  Cross(directionCrossEdge, segment.direction, edge2);
 
-  const float determinant = Dot(pvec, edge1);
+  const float determinant = Dot(directionCrossEdge, edge1);
   if (determinant > -0.00001f && determinant < 0.00001f) {
     return false;
   }
 
   const float unit = g_projectionDepthNumerator;
   const float inverse = unit / determinant;
-  Subtract(tvec, segment.origin, first);
+  Subtract(originOffset, segment.origin, first);
 
-  u = Dot(tvec, pvec) * inverse;
+  u = Dot(originOffset, directionCrossEdge) * inverse;
   if (u < 0.0f || u > unit) {
     return false;
   }
 
-  Cross(qvec, tvec, edge1);
+  Cross(originCrossEdge, originOffset, edge1);
 
-  v = Dot(qvec, segment.direction) * inverse;
+  v = Dot(originCrossEdge, segment.direction) * inverse;
   if (v < 0.0f || v + u > unit) {
     return false;
   }
 
-  distance = Dot(qvec, edge2) * inverse;
+  distance = Dot(originCrossEdge, edge2) * inverse;
   if (distance > segment.length || distance < 0.0f) {
     return false;
   }
@@ -71,36 +71,36 @@ int IntersectSegmentTriangle(
 int IntersectRayTriangle(const ray3d& ray, const vector3d& first, const vector3d& second, const vector3d& third, float& u, float& v, float& distance) {
   vector3d edge1;
   vector3d edge2;
-  vector3d pvec;
-  vector3d tvec;
-  vector3d qvec;
+  vector3d directionCrossEdge;
+  vector3d originOffset;
+  vector3d originCrossEdge;
 
   Subtract(edge1, second, first);
   Subtract(edge2, third, first);
 
-  Cross(pvec, ray.direction, edge2);
+  Cross(directionCrossEdge, ray.direction, edge2);
 
-  const float determinant = Dot(pvec, edge1);
+  const float determinant = Dot(directionCrossEdge, edge1);
   if (determinant > -0.00001f && determinant < 0.00001f) {
     return false;
   }
 
   const float unit = g_projectionDepthNumerator;
   const float inverse = unit / determinant;
-  Subtract(tvec, ray.origin, first);
+  Subtract(originOffset, ray.origin, first);
 
-  u = Dot(tvec, pvec) * inverse;
+  u = Dot(originOffset, directionCrossEdge) * inverse;
   if (u < 0.0f || u > unit) {
     return false;
   }
 
-  Cross(qvec, tvec, edge1);
+  Cross(originCrossEdge, originOffset, edge1);
 
-  v = Dot(qvec, ray.direction) * inverse;
+  v = Dot(originCrossEdge, ray.direction) * inverse;
   if (v < 0.0f || v + u > unit) {
     return false;
   }
 
-  distance = Dot(qvec, edge2) * inverse;
+  distance = Dot(originCrossEdge, edge2) * inverse;
   return true;
 }
