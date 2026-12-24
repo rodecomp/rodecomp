@@ -35,6 +35,7 @@
 #include "Utility/Text/FormatString.h"
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Chat/UINewChatWnd.h"
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -94,11 +95,11 @@ void CGameActor::ProcessDamageMessages() {
         }
 
         if (std::strlen(notice) != 0) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice), 0xFFFF, 16, 0, 0);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice), 0xFFFF, CHAT_MESSAGE_COMBAT, 0, 0);
         }
 
         if (std::strlen(partyNotice) != 0) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(partyNotice), 0xC8C8FF, 17, 0, 0);
+          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(partyNotice), 0xC8C8FF, CHAT_MESSAGE_PARTY_COMBAT, 0, 0);
         }
       }
 
@@ -343,12 +344,12 @@ bool CGameActor::ProcessState() {
       this->isCounter = 1;
       if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) != 0) {
         if (g_session.IsJobWeaponAllowed(this->GetEffectiveJob(-1), this->sex, this->GetWeapon())) {
-          this->SetAction(SPRITE_ACTION_ATTACK2, 4, 1);
+          this->SetAction(SPRITE_ACTION_ATTACK2, 4, MT_ONETIME);
         } else {
-          this->SetAction(SPRITE_ACTION_ATTACK, 4, 1);
+          this->SetAction(SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
         }
       } else {
-        this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, 1);
+        this->SetAction(MONSTER_SPRITE_ACTION_ATTACK, 4, MT_ONETIME);
       }
       this->render.isMotionFreezed = true;
     }
