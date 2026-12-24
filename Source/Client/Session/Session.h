@@ -1204,7 +1204,7 @@ public:
   char* ConvertTooltipText(const char* source, char* output) const;
   void SetCompressedEmblemImage(const void* data, std::size_t size, std::uint32_t guildId, int version);
   int MercSkillLevel(int skillId) const;
-  __declspec(noinline) int HomunSkillLevel(int skillId) const;
+  int HomunSkillLevel(int skillId) const;
   int UseLevel(int id) const;
   BOOL IsDefaultService() const;
   int SkillLevel(int id) const;

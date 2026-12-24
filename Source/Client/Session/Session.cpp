@@ -332,11 +332,7 @@ int CSession::UseLevel(int id) const {
   }
 
   if (this->IsHomunculusSkill(key)) {
-    const int index = id - 8000;
-
-    if (index > -1) {
-      return this->m_homunSkillLevels[index];
-    }
+    return this->HomunSkillLevel(id);
   }
 
   return 0;
