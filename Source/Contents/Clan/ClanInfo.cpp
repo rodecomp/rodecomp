@@ -54,7 +54,7 @@ void CClanInfo::Destroy() {
 void CClanInfo::Clear() {
   this->m_clanName = "";
   this->m_masterName = "";
-  this->allyClanCount = 0;
+  this->m_clanLevel = 0;
   this->m_connectedMembers = 0;
   this->m_totalMembers = 0;
   this->m_mapName = "";
