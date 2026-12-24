@@ -89,29 +89,29 @@ void UISeekPartyListWnd::OnCreate(int width, int height) {
   this->m_footerText->Move(100, this->geometry.height - 20);
   this->AddChild(this->m_footerText);
 
-  this->m_filterLabel0 = new UIStaticText();
-  this->m_filterLabel0->SetSize(50, 20);
-  this->m_filterLabel0->SetText(LookupMessage(MSI_TIME), 0);
-  this->m_filterLabel0->Move(33, 104);
-  this->AddChild(this->m_filterLabel0);
+  this->m_timeHeader = new UIStaticText();
+  this->m_timeHeader->SetSize(50, 20);
+  this->m_timeHeader->SetText(LookupMessage(MSI_TIME), 0);
+  this->m_timeHeader->Move(33, 104);
+  this->AddChild(this->m_timeHeader);
 
-  this->m_filterLabel1 = new UIStaticText();
-  this->m_filterLabel1->SetSize(50, 20);
-  this->m_filterLabel1->SetText(LookupMessage(MSI_NAME), 0);
-  this->m_filterLabel1->Move(106, 104);
-  this->AddChild(this->m_filterLabel1);
+  this->m_nameHeader = new UIStaticText();
+  this->m_nameHeader->SetSize(50, 20);
+  this->m_nameHeader->SetText(LookupMessage(MSI_NAME), 0);
+  this->m_nameHeader->Move(106, 104);
+  this->AddChild(this->m_nameHeader);
 
-  this->m_filterLabel2 = new UIStaticText();
-  this->m_filterLabel2->SetSize(50, 20);
-  this->m_filterLabel2->SetText(LookupMessage(MSI_LEVEL), 0);
-  this->m_filterLabel2->Move(220, 104);
-  this->AddChild(this->m_filterLabel2);
+  this->m_levelHeader = new UIStaticText();
+  this->m_levelHeader->SetSize(50, 20);
+  this->m_levelHeader->SetText(LookupMessage(MSI_LEVEL), 0);
+  this->m_levelHeader->Move(220, 104);
+  this->AddChild(this->m_levelHeader);
 
-  this->m_filterLabel3 = new UIStaticText();
-  this->m_filterLabel3->SetSize(50, 20);
-  this->m_filterLabel3->SetText(LookupMessage(MSI_MAP), 0);
-  this->m_filterLabel3->Move(365, 104);
-  this->AddChild(this->m_filterLabel3);
+  this->m_mapHeader = new UIStaticText();
+  this->m_mapHeader->SetSize(50, 20);
+  this->m_mapHeader->SetText(LookupMessage(MSI_MAP), 0);
+  this->m_mapHeader->Move(365, 104);
+  this->AddChild(this->m_mapHeader);
 
   this->m_scrollBar = new UIScrollBar();
   this->m_scrollBar->Configure(515, 120, SCROLLBAR_VERTICAL, 200);
@@ -763,7 +763,7 @@ void UISeekPartyListWnd::SelectJobCategory(int category) {
 // FUNCTION: fn_12523
 UISeekPartyListWnd::UISeekPartyListWnd()
     : UIFrameWnd(0), m_title(nullptr), m_levelLabel(nullptr),
-      m_mapLabel(nullptr), m_jobLabel(nullptr), m_filterLabel0(nullptr), m_filterLabel1(nullptr), m_filterLabel2(nullptr), m_filterLabel3(nullptr),
+      m_mapLabel(nullptr), m_jobLabel(nullptr), m_timeHeader(nullptr), m_nameHeader(nullptr), m_levelHeader(nullptr), m_mapHeader(nullptr),
       unknown_00D4(nullptr), m_footerText(nullptr), m_searchEdit(nullptr), m_regionCombo(nullptr), m_mapCombo(nullptr), m_jobCategoryCombo(nullptr), m_jobCombo(nullptr), m_alarmCheck(nullptr),
       m_findButton(nullptr), m_okButton(nullptr), m_chatButton(nullptr), m_scrollBar(nullptr), unknown_010C(), m_regionMaps(), m_jobOptions(), m_region(0),
       m_jobCategory(0), m_jobCategoryChanged(0), unknown_0194(0), m_menuItems(), m_restoreHeight(0), m_minimized(0) {

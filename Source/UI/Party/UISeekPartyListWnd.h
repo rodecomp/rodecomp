@@ -66,10 +66,10 @@ protected:
   /* 00B8 */ UIStaticText* m_levelLabel;
   /* 00BC */ UIStaticText* m_mapLabel;
   /* 00C0 */ UIStaticText* m_jobLabel;
-  /* 00C4 */ UIStaticText* m_filterLabel0;
-  /* 00C8 */ UIStaticText* m_filterLabel1;
-  /* 00CC */ UIStaticText* m_filterLabel2;
-  /* 00D0 */ UIStaticText* m_filterLabel3;
+  /* 00C4 */ UIStaticText* m_timeHeader;
+  /* 00C8 */ UIStaticText* m_nameHeader;
+  /* 00CC */ UIStaticText* m_levelHeader;
+  /* 00D0 */ UIStaticText* m_mapHeader;
   /* 00D4 */ UIWindow* unknown_00D4;
   /* 00D8 */ UIStaticText* m_footerText;
   /* 00DC */ UIEditCtrl* m_searchEdit;
