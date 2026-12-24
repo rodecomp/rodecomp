@@ -654,7 +654,7 @@ void UINewChatWnd::OnMouseMove(int x, int y) {
 // OFFSET: 0x00930D40
 // FUNCTION: fn_12695
 void UINewChatWnd::OnLBtnDown(int x, int y) {
-  if (static_cast<unsigned int>(y - 1) <= 19) {
+  if (y >= 1 && y <= 20) {
     if (static_cast<int>(this->geometry.state) <= 0) {
       return;
     }
