@@ -169,9 +169,11 @@ void WorldRayQuery::Collect(const WorldRay& ray, WorldSpatialTree* root) {
   this->limit = ray.limit;
 
   if (root) {
-    for (int index = 0; index < 4; ++index) {
+    constexpr int childCount = 4;
+    constexpr int firstChildDepth = 1;
+    for (int index = 0; index < childCount; ++index) {
       if (root->children[index] && this->Intersects(root->children[index]->minimum)) {
-        this->CollectNode(root->children[index], 1);
+        this->CollectNode(root->children[index], firstChildDepth);
       }
     }
   }
