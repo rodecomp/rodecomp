@@ -61,6 +61,11 @@
 #include "UI/Rodex/UIRodexComposeWnd.h"
 #include "Resource/MSGSTRINGID.h"
 
+namespace {
+  constexpr int scrollArrowCount = 2;
+  constexpr int enabledMinimumThumbLength = 8;
+}
+
 // OFFSET: 0x0086DDA0
 // FUNCTION: fn_11059
 UIListBoxTitle::UIListBoxTitle() {
@@ -180,14 +185,14 @@ int UIScrollBar::ThumbLength() {
     length = this->geometry.height;
     break;
   }
-  length -= 2 * this->arrowLength;
+  length -= scrollArrowCount * this->arrowLength;
 
   if (this->total != 0) {
     length = (length * this->visible) / this->total;
   }
 
-  if (this->minimumThumb != 0 && length < 8) {
-    length = 8;
+  if (this->minimumThumb != 0 && length < enabledMinimumThumbLength) {
+    length = enabledMinimumThumbLength;
   }
 
   return std::max(2, length);
@@ -211,7 +216,7 @@ int UIScrollBar::Travel() {
     length = this->geometry.height;
     break;
   }
-  return length - 2 * this->arrowLength - this->ThumbLength();
+  return length - scrollArrowCount * this->arrowLength - this->ThumbLength();
 }
 
 // OFFSET: 0x00880C00

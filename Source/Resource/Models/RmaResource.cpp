@@ -116,6 +116,10 @@ int CRmaRes::EndFrame(int action) {
   return this->actions[action].endFrame;
 }
 
+namespace {
+  constexpr int missingFrame = -1;
+}
+
 // OFFSET: 0x00747130
 // FUNCTION: fn_45822
 int CRmaRes::GetFirstFrame(int action) {
@@ -124,7 +128,7 @@ int CRmaRes::GetFirstFrame(int action) {
     return frames.front();
   }
 
-  return -1;
+  return missingFrame;
 }
 
 // OFFSET: 0x007473A0
@@ -162,7 +166,7 @@ int CRmaRes::HasFrame(int action, int frame) {
 // OFFSET: 0x00747450
 // FUNCTION: fn_45827
 int CRmaRes::IsValidAction(int action) {
-  if (action < this->actions.size() && action >= 0 && this->actions[action].startFrame != -1) {
+  if (action < this->actions.size() && action >= 0 && this->actions[action].startFrame != missingFrame) {
     return 1;
   }
 

@@ -577,7 +577,8 @@ HRESULT DeviceOwnerDX7::RestoreSurfaces() {
   IDirectDrawSurface7* surfaces[] = {this->primary, this->backBuffer, this->depthBuffer};
   HRESULT status = S_OK;
 
-  for (unsigned index = 0; index < 3; ++index) {
+  constexpr unsigned surfaceCount = static_cast<unsigned>(sizeof(surfaces) / sizeof(surfaces[0]));
+  for (unsigned index = 0; index < surfaceCount; ++index) {
     IDirectDrawSurface7* surface = surfaces[index];
 
     if (surface) {

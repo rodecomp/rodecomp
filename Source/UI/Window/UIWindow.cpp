@@ -1184,7 +1184,7 @@ __declspec(noinline) void UIWindow::DrawBitmap(int x, int y, CBitmapRes* bitmap,
     return;
   }
 
-  static_cast<CDCBitmap*>(this->geometry.surface)->SetAlpha(bitmap->image.alpha != 0);
+  this->geometry.surface->SetAlpha(bitmap->image.alpha != 0);
   this->geometry.surface->Copy(x, y, bitmap->image.width, bitmap->image.height, bitmap->image.pixels, transparent);
 }
 
@@ -1535,7 +1535,7 @@ void UIWindow::DrawBitmapRegion(int x, int y, CBitmapRes* bitmap, bool transpare
     return;
   }
 
-  static_cast<CDCBitmap*>(this->geometry.surface)->SetAlpha(bitmap->image.alpha != 0);
+  this->geometry.surface->SetAlpha(bitmap->image.alpha != 0);
   if (whole) {
     this->geometry.surface->CopyRegion(x, y, 0, 0, bitmap->image.width, bitmap->image.height, bitmap->image.pixels, bitmap->image.width, bitmap->image.height, transparent, false);
   } else {
@@ -1557,7 +1557,7 @@ void UIWindow::DrawAuxiliaryScaled(int mode, int x, int y, int width, int height
   bitmap->CreateAuxiliary(mode);
   if (bitmap->image.auxiliary) {
     this->geometry.surface->ScaleCopy(
-      x, y, bitmap->image.width, bitmap->image.height, width, height, static_cast<const std::uint32_t*>(bitmap->image.auxiliary), option
+      x, y, bitmap->image.width, bitmap->image.height, width, height, bitmap->image.auxiliary, option
     );
   }
 }
@@ -1575,7 +1575,7 @@ void UIWindow::DrawAuxiliary(int mode, int x, int y, CBitmapRes* bitmap, int tra
 
   bitmap->CreateAuxiliary(mode);
   if (bitmap->image.auxiliary) {
-    this->geometry.surface->Copy(x, y, bitmap->image.width, bitmap->image.height, static_cast<const std::uint32_t*>(bitmap->image.auxiliary), transparent);
+    this->geometry.surface->Copy(x, y, bitmap->image.width, bitmap->image.height, bitmap->image.auxiliary, transparent);
   }
 }
 
@@ -2298,7 +2298,7 @@ std::list<int> UIWindow::WrapFormattedText(std::string text, std::list<std::stri
 // FUNCTION: fn_52394
 void UIWindow::EnableSurfaceAlpha() {
   if (this->geometry.surface) {
-    static_cast<CDCBitmap*>(this->geometry.surface)->SetAlpha(true);
+    this->geometry.surface->SetAlpha(true);
   }
 }
 
