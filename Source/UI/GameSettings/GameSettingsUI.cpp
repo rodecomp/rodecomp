@@ -26,6 +26,7 @@
 #include "Resource/ResourcePreload.h"
 #include "Script/LuaScript.h"
 #include "UI/Buttons/UIRadioButton.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Dialogs/UITipboxWnd.h"
 #include "UI/Lists/UIVScrollBar.h"
 #include "UI/Text/UIStaticTextControl.h"
@@ -1167,11 +1168,11 @@ void CUIGameSettingsUI::OnTitleIconClick() {
 // FUNCTION: fn_45480
 void CUIGameSettingsUI::OnApply() {
   if (this->m_graphicsPage->IsModified()) {
-    if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_WARNING_RESTART), 2, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
+    if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_WARNING_RESTART), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
       return;
     }
   } else {
-    if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_APPLY), 2, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
+    if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_APPLY), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
       return;
     }
   }
@@ -2812,7 +2813,7 @@ void CUIGameSettingsUI::RefreshHotkeyLabels() {
 // OFFSET: 0x00A3F180
 // FUNCTION: fn_15940
 void CUIGameSettingsUI::ResetToDefaults() {
-  if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_WARNING_RESET), 2, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
+  if (g_windowMgr.Confirm(LookupMessage(MSI_GRAPHIC_SETTING_WARNING_RESET), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_NO) {
     return;
   }
 
