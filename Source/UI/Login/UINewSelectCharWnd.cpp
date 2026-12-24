@@ -770,15 +770,15 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         if (this->m_slotMoveSource != selected && selected < this->m_maxCharacters) {
           if (info != nullptr) {
             if (info->slotChangeCount > 0) {
-              shown = g_modeMgr.GetLoginMode()->ShowNotice(0x2D, false);
+              shown = g_modeMgr.GetLoginMode()->ShowNotice(LOGIN_NOTICE_RESERVE_CHANGE_CHARACTER_SLOT, false);
             }
           } else if (this->m_slotMoveSource != -1) {
-            g_modeMgr.GetLoginMode()->ShowNotice(0x2E, false);
+            g_modeMgr.GetLoginMode()->ShowNotice(LOGIN_NOTICE_CHARACTER_SLOT_CHANGE, false);
           }
         }
 
         if (info != nullptr && info->nameChangeCount > 0) {
-          g_modeMgr.GetLoginMode()->ShowNotice(0x2F, shown);
+          g_modeMgr.GetLoginMode()->ShowNotice(LOGIN_NOTICE_CHANGE_CHARACTER_NAME, shown);
         }
       }
 
