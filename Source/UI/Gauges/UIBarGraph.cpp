@@ -74,10 +74,11 @@ UIBarGraphPlayer::~UIBarGraphPlayer() = default;
 // OFFSET: 0x00887440
 // FUNCTION: fn_11337
 void UIBarGraph2::Paint() {
+  constexpr float fullPercentage = 100.0f;
   if (this->m_vertical != 0) {
     this->ClearSurface(RGB(this->m_backgroundRed, this->m_backgroundGreen, this->m_backgroundBlue));
     if (this->m_value != 0.0f) {
-      const int fillHeight = static_cast<int>(this->geometry.height * this->m_value / 100.0f);
+      const int fillHeight = static_cast<int>(this->geometry.height * this->m_value / fullPercentage);
       this->FillRegion(0, this->geometry.height - fillHeight, this->geometry.width, fillHeight,
         RGB(this->m_fillRed, this->m_fillGreen, this->m_fillBlue));
     }
@@ -87,7 +88,7 @@ void UIBarGraph2::Paint() {
   this->FillRegion(0, 0, this->geometry.width, this->geometry.height, 0x00FFFF00);
   this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, RGB(this->m_backgroundRed, this->m_backgroundGreen, this->m_backgroundBlue));
   if (0.0f != this->m_value) {
-    this->FillRegion(1, 1, static_cast<int>((this->geometry.width - 2) * this->m_value / 100.0f), this->geometry.height - 2,
+    this->FillRegion(1, 1, static_cast<int>((this->geometry.width - 2) * this->m_value / fullPercentage), this->geometry.height - 2,
       RGB(this->m_fillRed, this->m_fillGreen, this->m_fillBlue));
   }
 
