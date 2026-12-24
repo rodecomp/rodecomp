@@ -760,7 +760,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
 
   if (g_session.IsMonsterActor(actor) == 1) {
     this->nameBalloon->SetName(
-      card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? 0 : actor->isBoss
+      card, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, actor->GetEffectiveJob(-1) == JT_GUILD_SKILL_FLAG ? MONSTER_BALLOON_NO_ICON : actor->isBoss
     );
   } else if (actor->objectType == NPC_PET_TYPE || actor->objectType == NPC_HO_TYPE) {
     CActorNameCard masked = card;
@@ -773,7 +773,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
       }
       masked.name = name;
     }
-    this->nameBalloon->SetName(masked, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, 0);
+    this->nameBalloon->SetName(masked, actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 0, MONSTER_BALLOON_NO_ICON);
   } else {
     bool stripHash = true;
     if (actor->IsPlayerClass(actor->GetEffectiveJob(-1)) == 1) {
@@ -781,7 +781,7 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
         stripHash = false;
       }
     }
-    this->nameBalloon->SetName(card, stripHash, 0);
+    this->nameBalloon->SetName(card, stripHash, MONSTER_BALLOON_NO_ICON);
   }
 
   const unsigned char showEmblem = g_serviceOptions.Get(TT_SHOW_EMBLEM_ON_OFF);
