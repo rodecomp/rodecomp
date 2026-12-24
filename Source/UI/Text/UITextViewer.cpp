@@ -222,7 +222,7 @@ void UITextViewer::Paint() {
 
   std::uint32_t color = 0;
   const int limit = this->geometry.height / divisor + first;
-  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), static_cast<unsigned>(this->lines.size())));
+  const int end = static_cast<int>(std::min(static_cast<unsigned>(limit), this->lines.size()));
 
   int index;
   for (index = 0; index < first; ++index) {
@@ -237,14 +237,14 @@ void UITextViewer::Paint() {
   if (this->plainTextMode == 0) {
     for (index = first; index < end; ++index) {
       if (this->outline != 0) {
-        this->DrawOutlinedColoredText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), color, this->backgroundColor, 0, 12, this->bold);
+        this->DrawOutlinedColoredText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), this->lines[index].size(), color, this->backgroundColor, 0, 12, this->bold);
       } else {
-        this->DrawColoredText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), color, 0, 12, false);
+        this->DrawColoredText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), this->lines[index].size(), color, 0, 12, false);
       }
     }
   } else {
     for (index = first; index < end; ++index) {
-      this->DrawOutlinedText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), 0, 0xFFFFFF, 0, 12, 0, 0);
+      this->DrawOutlinedText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), this->lines[index].size(), 0, 0xFFFFFF, 0, 12, 0, 0);
     }
   }
 }
@@ -305,7 +305,7 @@ int UITextViewEX::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     } else if (message == UM_SCROLLVERTPAGEDOWN) {
       this->topLine += this->geometry.height / this->lineHeight - 1;
     } else {
-      this->topLine += static_cast<int>(argument1);
+      this->topLine += argument1;
     }
 
     if (this->topLine < 0) {
