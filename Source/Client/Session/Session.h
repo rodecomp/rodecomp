@@ -1518,6 +1518,7 @@ public:
   void RefreshItem1750Window(int type);
   void RefreshItem1768Window(unsigned char alternate, int argument);
   void UpdateMonsterInfoEnabled(int enabled);
+  void RefreshPartyWindows();
   void RefreshItem1738Window();
   void RefreshHpSpWindows();
   CSession();
@@ -1575,7 +1576,6 @@ bool IsMonsterJob(int job);
 int MonsterJobColor(int job);
 void SetMemberFlags(std::uint32_t* flags);
 void ClearMemberFlags(std::uint32_t* flags);
-void __fastcall RefreshPartyWindows(CSession* session);
 std::vector<unsigned char> SerializeMessengerMembers(const std::list<MessengerMember>& members);
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(BlockedCharacter) == 0x18);

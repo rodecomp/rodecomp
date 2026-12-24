@@ -2816,7 +2816,7 @@ void CSession::UpdateMonsterInfoEnabled(int enabled) {
 
 // OFFSET: 0x00DFF150
 // FUNCTION: fn_23611
-void __fastcall RefreshPartyWindows(CSession*) {
+void CSession::RefreshPartyWindows() {
   if (UIWindow* window = g_windowMgr.messengerGroupWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }

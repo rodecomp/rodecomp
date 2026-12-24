@@ -7574,7 +7574,7 @@ void CGameMode::SetPartyMemberList(const char* value, std::vector<PartyRosterEnt
 
   g_session.LoadMiniPartyInfo();
   g_windowMgr.RestoreMiniPartyWindows();
-  RefreshPartyWindows(&g_session);
+  g_session.RefreshPartyWindows();
 }
 
 // OFFSET: 0x00D66230

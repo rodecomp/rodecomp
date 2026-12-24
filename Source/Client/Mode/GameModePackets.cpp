@@ -2871,7 +2871,7 @@ __declspec(noinline) void CGameMode::ReceivePartyJobLevel(const unsigned char* p
     p->aid, p->job,
     p->level
   );
-  RefreshPartyWindows(&g_session);
+  g_session.RefreshPartyWindows();
 }
 
 namespace {
@@ -2895,7 +2895,7 @@ __declspec(noinline) void CGameMode::ReceivePartyDead(const unsigned char* packe
   MessengerMember member = g_session.PartyByAccount(p->aid);
   if (member.valid != 0) {
     g_session.SetPartyDead(p->aid, p->isDead);
-    RefreshPartyWindows(&g_session);
+    g_session.RefreshPartyWindows();
   }
 }
 
@@ -8333,7 +8333,7 @@ __declspec(noinline) void CGameMode::ReceivePartyLeaderChange(const unsigned cha
     g_session.partyLeader = p->newLeaderAid == g_session.m_aid;
     std::sprintf(text, LookupMessage(MSI_NOTIFY_PARTY_ROLE_MASTER), member.name.c_str());
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 12, 0, 0);
-    RefreshPartyWindows(&g_session);
+    g_session.RefreshPartyWindows();
     if (g_windowMgr.memorialDunWnd) {
       g_windowMgr.memorialDunWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
     }
@@ -12254,7 +12254,7 @@ void CGameMode::ReceiveActorDisappear(const unsigned char* data) {
     } else {
       g_windowMgr.Confirm(LookupMessage(MSI_PRESS_ESC_TO_RESTART), 0, true, false, 0, "메시지", 280, 120, 0);
     }
-    RefreshPartyWindows(&g_session);
+    g_session.RefreshPartyWindows();
     break;
   }
   case CLR_RESPAWN:
@@ -14061,7 +14061,7 @@ void CGameMode::ReceivePartyMemberLeft(const unsigned char* data) {
     g_session.ClearMiniPartyRecords();
   }
 
-  RefreshPartyWindows(&g_session);
+  g_session.RefreshPartyWindows();
   if (CGameActor* actor = this->scene->GetGameActorByAID(packet->aid)) {
     actor->SetGroupMemberVisible(0);
   }
@@ -17758,7 +17758,7 @@ void CGameMode::ReceivePartyMemberList(const unsigned char* data) {
         g_session.partyLeader = 1;
       }
     }
-    RefreshPartyWindows(&g_session);
+    g_session.RefreshPartyWindows();
   }
 }
 
@@ -29953,7 +29953,7 @@ void CGameMode::ReceiveResurrection(const unsigned char* data) {
     return;
   }
   g_session.SetPartyDead(packet->aid, 0);
-  RefreshPartyWindows(&g_session);
+  g_session.RefreshPartyWindows();
 }
 
 #pragma pack(push, 1)

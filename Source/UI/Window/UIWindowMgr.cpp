@@ -2336,7 +2336,7 @@ std::vector<unsigned char> UIWindowMgr::SaveReplayWindows() {
 void UIWindowMgr::CloseMiniPartyWindow(int id) {
   g_session.EraseMiniPartyRecord(id);
   this->closedMiniPartyIds.emplace_back(id);
-  RefreshPartyWindows(&g_session);
+  g_session.RefreshPartyWindows();
 }
 
 // OFFSET: 0x00A8C750

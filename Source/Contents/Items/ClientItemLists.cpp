@@ -673,7 +673,7 @@ void CGameMode::ReceivePartyMemberInfo(const unsigned char* data) {
   }
 
   g_session.AddPartyMember(member);
-  RefreshPartyWindows(&g_session);
+  g_session.RefreshPartyWindows();
 }
 
 // OFFSET: 0x00D43940
