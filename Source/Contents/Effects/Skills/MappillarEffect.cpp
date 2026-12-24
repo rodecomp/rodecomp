@@ -140,10 +140,7 @@ bool CMappillarEffect::IsAlive() {
 void CMappillarEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    vector3d& particlePosition = particle->position;
-    particlePosition.x = this->positionVector.x;
-    particlePosition.y = this->positionVector.y;
-    particlePosition.z = this->positionVector.z;
+    particle->position = this->positionVector;
     this->UpdateParticleTransform(particle);
     ++particle->elapsedFrames;
   }
