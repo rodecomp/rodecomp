@@ -1427,7 +1427,7 @@ void CEfstAction_INSANE::OnEfstBegin(int efstId, int value, int argument3, int a
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_01", 0x71B7691737C5A1AFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_bottom_01", 0xC39FB559A17D3963ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CPc*>(actor)->outlineColor = static_cast<int>(0xFFFFF200);
+    static_cast<CPc*>(actor)->outlineColor = 0xFFFFF200;
   }
 }
 
@@ -1456,7 +1456,7 @@ void CEfstAction_INSANE2::OnEfstBegin(int efstId, int value, int argument3, int 
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_02", 0x45E3F103CBB5F157ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_bottom_02", 0x07112F85A39F4FABULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CPc*>(actor)->outlineColor = static_cast<int>(0xFFFF7F27);
+    static_cast<CPc*>(actor)->outlineColor = 0xFFFF7F27;
   }
 }
 
@@ -1469,7 +1469,7 @@ void CEfstAction_INSANE3::OnEfstBegin(int efstId, int value, int argument3, int 
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_03", 0x2D33791F67AD47DFULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
     effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("efst_insane_bottom_03", 0x936F3D2FFDFD87F5ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-    static_cast<CPc*>(actor)->outlineColor = static_cast<int>(0xFFED1C24);
+    static_cast<CPc*>(actor)->outlineColor = 0xFFED1C24;
   }
 }
 

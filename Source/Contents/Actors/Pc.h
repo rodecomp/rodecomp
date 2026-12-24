@@ -172,7 +172,7 @@ public:
   /* 04E8 */ float extentTop;
   /* 04EC */ float extentRight;
   /* 04F0 */ float extentBottom;
-  /* 04F4 */ int outlineColor;
+  /* 04F4 */ std::uint32_t outlineColor;
 };
 
 class CBlurPC : public CPc {
