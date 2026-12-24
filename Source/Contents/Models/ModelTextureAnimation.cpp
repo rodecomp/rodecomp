@@ -65,12 +65,12 @@ void LegacyPositionTrack::Read(CFile& file) {
 // OFFSET: 0x00541160
 // FUNCTION: fn_01728
 void ModelKeyList1::Read(CFile& file) {
-  int count = 0;
-  file.Read(&count, sizeof(count));
-  for (int i = 0; i < count; ++i) {
-    ModelRotationKey key;
-    file.Read(&key, sizeof(key));
-    this->push_back(key);
+  int serializedKeyCount = 0;
+  file.Read(&serializedKeyCount, sizeof(serializedKeyCount));
+  for (int i = 0; i < serializedKeyCount; ++i) {
+    ModelRotationKey rotationKey;
+    file.Read(&rotationKey, sizeof(rotationKey));
+    this->push_back(rotationKey);
   }
 }
 
@@ -113,12 +113,12 @@ void LegacyScaleTrack::Read(CFile& file) {
 // OFFSET: 0x00541350
 // FUNCTION: fn_01731
 void ModelKeyList4::Read(CFile& file) {
-  int count = 0;
-  file.Read(&count, sizeof(count));
-  for (int i = 0; i < count; ++i) {
-    ModelRotationKey key;
-    file.Read(&key, sizeof(key));
-    this->push_back(key);
+  int serializedKeyCount = 0;
+  file.Read(&serializedKeyCount, sizeof(serializedKeyCount));
+  for (int i = 0; i < serializedKeyCount; ++i) {
+    ModelRotationKey rotationKey;
+    file.Read(&rotationKey, sizeof(rotationKey));
+    this->push_back(rotationKey);
   }
 }
 
