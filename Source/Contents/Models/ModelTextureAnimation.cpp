@@ -203,12 +203,12 @@ void ModelKeyList4::Write(CFile& file) {
 // OFFSET: 0x005417C0
 // FUNCTION: fn_51401
 void ModelTextureChannels::Write(CFile& file) {
-  int count = static_cast<int>(this->channels.size());
-  file.Write(&count, sizeof(count));
+  int channelCount = static_cast<int>(this->channels.size());
+  file.Write(&channelCount, sizeof(channelCount));
   for (auto it = this->channels.begin(); it != this->channels.end(); ++it) {
     file.Write(&it->first, sizeof(it->first));
-    int keys = static_cast<int>(it->second.size());
-    file.Write(&keys, sizeof(keys));
-    file.Write(it->second.data(), keys * sizeof(ModelTextureKey));
+    int keyCount = static_cast<int>(it->second.size());
+    file.Write(&keyCount, sizeof(keyCount));
+    file.Write(it->second.data(), keyCount * sizeof(ModelTextureKey));
   }
 }
