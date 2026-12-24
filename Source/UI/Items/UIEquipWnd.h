@@ -45,9 +45,9 @@ public:
   /* 00F8 */ int displayJob;
   /* 00FC */ int displaySex;
   /* 0100 */ int displayHead;
-  /* 0104 */ int upperHeadgear;
-  /* 0108 */ int middleHeadgear;
-  /* 010C */ int lowerHeadgear;
+  /* 0104 */ int lowerHeadgear;
+  /* 0108 */ int upperHeadgear;
+  /* 010C */ int middleHeadgear;
   /* 0110 */ int bodyStyle;
   /* 0114 */ int headPalette;
   /* 0118 */ int robeId;
@@ -94,6 +94,11 @@ public:
   }
 
   // INLINED
+  int GetLowerHeadgear() const {
+    return this->lowerHeadgear;
+  }
+
+  // INLINED
   int GetUpperHeadgear() const {
     return this->upperHeadgear;
   }
@@ -101,11 +106,6 @@ public:
   // INLINED
   int GetMiddleHeadgear() const {
     return this->middleHeadgear;
-  }
-
-  // INLINED
-  int GetLowerHeadgear() const {
-    return this->lowerHeadgear;
   }
 
   // INLINED

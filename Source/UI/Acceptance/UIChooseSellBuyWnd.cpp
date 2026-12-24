@@ -322,9 +322,9 @@ UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swa
   this->displayJob = 0;
   this->displaySex = 0;
   this->displayHead = 0;
+  this->lowerHeadgear = 0;
   this->upperHeadgear = 0;
   this->middleHeadgear = 0;
-  this->lowerHeadgear = 0;
   this->bodyStyle = 0;
   this->headPalette = 0;
   this->costumeJob = 0;
@@ -675,9 +675,9 @@ void UIEquipWnd::Paint() {
       this->GetJob(),
       static_cast<short>(this->GetCostumeJob()),
       static_cast<short>(this->GetHead()),
+      static_cast<short>(this->GetLowerHeadgear()),
       static_cast<short>(this->GetUpperHeadgear()),
       static_cast<short>(this->GetMiddleHeadgear()),
-      static_cast<short>(this->GetLowerHeadgear()),
       this->robeId,
       0,
       g_session.madogearType,
@@ -12141,19 +12141,19 @@ void UIEquipWnd::RefreshLook()
     headPalette = g_session.m_equipViewLook[7];
     costumeJob = g_session.m_equipViewLook[9];
   }
+  lowerHeadgear = 0;
   upperHeadgear = 0;
   middleHeadgear = 0;
-  lowerHeadgear = 0;
   robeId = 0;
-  ITEM_INFO middle = GetSlotItem(8);
-  if (middle.itemIndex > 0)
-    middleHeadgear = middle.sprite;
-  ITEM_INFO lower = GetSlotItem(9);
-  if (lower.itemIndex > 0 && middle.itemIndex != lower.itemIndex)
-    lowerHeadgear = lower.sprite;
-  ITEM_INFO upper = GetSlotItem(0);
-  if (upper.itemIndex > 0 && middle.itemIndex != upper.itemIndex && lower.itemIndex != upper.itemIndex)
+  ITEM_INFO upper = GetSlotItem(8);
+  if (upper.itemIndex > 0)
     upperHeadgear = upper.sprite;
+  ITEM_INFO middle = GetSlotItem(9);
+  if (middle.itemIndex > 0 && upper.itemIndex != middle.itemIndex)
+    middleHeadgear = middle.sprite;
+  ITEM_INFO lower = GetSlotItem(0);
+  if (lower.itemIndex > 0 && upper.itemIndex != lower.itemIndex && middle.itemIndex != lower.itemIndex)
+    lowerHeadgear = lower.sprite;
   ITEM_INFO robe(0);
   robe = GetSlotItem(2);
   if (robe.itemIndex > 0)
