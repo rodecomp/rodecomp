@@ -15,52 +15,6 @@
 
 #include <algorithm>
 
-namespace {
-  // INLINED
-  __forceinline void RaiseEntry(std::list<UIWindow*>::iterator entry) {
-    UIWindow* window = *entry;
-    g_windowMgr.rendered.erase(entry);
-    g_windowMgr.rendered.push_back(window);
-  }
-
-  // INLINED
-  __forceinline void PromoteWindow(UIWindow* window) {
-    if (!window || (g_windowMgr.modal != nullptr && g_windowMgr.navigationWnd != window)) {
-      return;
-    }
-
-    if (g_windowMgr.LookupWindow(WID_NEWMAKECHARWND) || g_windowMgr.LookupWindow(WID_MAKECHARWND) || g_windowMgr.LookupWindow(WID_SECONDPASSWORDINPUTWND) ||
-        g_windowMgr.LookupWindow(WID_SECONDPASSWORDEDITWND)) {
-      return;
-    }
-
-    int companion = -1;
-    if (window->geometry.id == WID_ITEMCOLLECTIONWND) {
-      companion = 234;
-    }
-    if (window->geometry.id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
-      companion = 250;
-    }
-
-    if (companion != -1) {
-      for (auto it = g_windowMgr.rendered.begin(); it != g_windowMgr.rendered.end(); ++it) {
-        if ((*it)->geometry.id == companion) {
-          RaiseEntry(it);
-          break;
-        }
-      }
-    }
-
-    const auto end = g_windowMgr.rendered.end();
-    const auto entry = std::find(g_windowMgr.rendered.begin(), end, window);
-
-    if (entry != end) {
-      g_windowMgr.rendered.erase(entry);
-      g_windowMgr.rendered.push_back(window);
-    }
-  }
-}
-
 // OFFSET: 0x00AAA310
 // FUNCTION: fn_17269
 bool UIWindowMgr::ShowWindowById(int id, int visible) {
@@ -80,7 +34,7 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     UIWindow* window = this->chatWnd;
 
     if (visible != 0) {
-      PromoteWindow(window);
+      PromoteWindow(g_windowMgr, window);
     } else {
       window->StoreInfo();
     }
@@ -96,7 +50,7 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     }
 
     if (visible != 0) {
-      PromoteWindow(this->itemDropCntWnd);
+      PromoteWindow(g_windowMgr, this->itemDropCntWnd);
     }
 
     return false;
@@ -111,7 +65,7 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     this->shortCutWnd->Show(visible);
 
     if (visible != 0) {
-      PromoteWindow(this->shortCutWnd);
+      PromoteWindow(g_windowMgr, this->shortCutWnd);
     }
 
     if (g_serviceOptions.Get(TT_QUICK_SLOT_ON_OFF)) {
@@ -122,7 +76,7 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
       companion->Show(visible);
 
       if (visible != 0) {
-        PromoteWindow(companion);
+        PromoteWindow(g_windowMgr, companion);
       }
     }
 
@@ -147,7 +101,7 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     UIWindow* window = this->skillDescribeWnd;
 
     if (visible != 0) {
-      PromoteWindow(window);
+      PromoteWindow(g_windowMgr, window);
     } else {
       window->StoreInfo();
     }

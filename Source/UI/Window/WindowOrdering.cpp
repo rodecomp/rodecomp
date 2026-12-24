@@ -7,6 +7,7 @@
 #include "Contents/Messenger/MessengerMember.h"
 #include "Contents/Messenger/MessengerWindows.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/UIWindowMgr.inl"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/WindowManagerWindows.h"
 #include "UI/Clan/UIClanWnd.h"
@@ -208,13 +209,6 @@ void UIWindowMgr::UpdateSnapRectangles() {
   }
 }
 
-// INLINED
-static __forceinline void RaiseEntry(UIWindowMgr* mgr, std::list<UIWindow*>::iterator entry) {
-  UIWindow* window = *entry;
-  mgr->rendered.erase(entry);
-  mgr->rendered.push_back(window);
-}
-
 // OFFSET: 0x00A976C0
 // FUNCTION: fn_17206
 __forceinline void UIWindowMgr::Promote(UIWindow* window) {
@@ -239,7 +233,7 @@ __forceinline void UIWindowMgr::Promote(UIWindow* window) {
   if (companion != -1) {
     for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
       if ((*it)->geometry.id == companion) {
-        RaiseEntry(this, it);
+        RaiseEntry(*this, it);
         break;
       }
     }
@@ -285,7 +279,7 @@ bool UIWindowMgr::RaiseOverlays() {
     return entry->geometry.id == ID_PAY_CONFIRM_WND;
   });
   if (this->rendered.end() != topEntry) {
-    RaiseEntry(this, topEntry);
+    RaiseEntry(*this, topEntry);
     return true;
   }
 
@@ -312,7 +306,7 @@ void UIWindowMgr::RaiseCompanion(UIWindow* window) {
   if (companion != -1) {
     for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
       if ((*it)->geometry.id == companion) {
-        RaiseEntry(this, it);
+        RaiseEntry(*this, it);
         break;
       }
     }

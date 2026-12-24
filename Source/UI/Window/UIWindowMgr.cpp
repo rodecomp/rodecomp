@@ -50,6 +50,7 @@
 #include "UI/GameSettings/UIHotKeyWnd.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Window/UIWindowMgr.inl"
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Actors/GameActor.h"
@@ -1256,50 +1257,6 @@ void UIWindowMgr::SelectWhisperName(const char* name) {
   this->chatWnd->SendMsg(this->chatWnd->m_whisperEdit, UM_COMBOBOX_SELECTED, index, 0, 0, 0);
 }
 
-// INLINED
-static __forceinline void PromoteWindowId(UIWindowMgr* manager, int id) {
-  for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
-    if ((*entry)->geometry.id == id) {
-      UIWindow* value = *entry;
-      manager->rendered.erase(entry);
-      manager->rendered.push_back(value);
-      break;
-    }
-  }
-}
-
-// INLINED
-static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) {
-  if (!window || (manager->modal != nullptr && manager->navigationWnd != window)) {
-    return;
-  }
-
-  if (manager->LookupWindow(WID_NEWMAKECHARWND) || manager->LookupWindow(WID_MAKECHARWND) || manager->LookupWindow(WID_SECONDPASSWORDINPUTWND) || manager->LookupWindow(WID_SECONDPASSWORDEDITWND)) {
-    return;
-  }
-
-  int companion = -1;
-
-  if (window->geometry.id == WID_ITEMCOLLECTIONWND) {
-    companion = 234;
-  }
-  if (window->geometry.id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
-    companion = 250;
-  }
-
-  if (companion != -1) {
-    PromoteWindowId(manager, companion);
-  }
-
-  for (auto entry = manager->rendered.begin(); entry != manager->rendered.end(); ++entry) {
-    if (*entry == window) {
-      manager->rendered.erase(entry);
-      manager->rendered.push_back(window);
-      break;
-    }
-  }
-}
-
 // GLOBAL: gl_25163
 const char* g_newWhisperWave = "..\\..\\BGM\\Msg_NewMsg.wav";
 
@@ -1342,7 +1299,7 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
   if (entry != this->namedWindows.end()) {
     UIWindow* window = entry->second;
     window->SendMsg(nullptr, UM_ADDCHAT, reinterpret_cast<std::intptr_t>(text), color, 2, 0);
-    PromoteWindow(this, window);
+    PromoteWindow(*this, window);
     return 1;
   }
   return 0;
@@ -4426,7 +4383,7 @@ void UIWindowMgr::ShowDropDown(UIWindow* owner, UIWindow* child, int x, int y) {
 
   auto& rendered = this->rendered;
   if (rendered.end() != std::find(rendered.begin(), rendered.end(), popup)) {
-    PromoteWindow(this, popup);
+    PromoteWindow(*this, popup);
   } else {
     UIWindow* window = popup;
     rendered.push_back(window);
@@ -4448,7 +4405,7 @@ void UIWindowMgr::ShowWaitDBSaveWindow() {
   this->waitDBSaveWnd->SetId(WID_WAITDBSAVEWND);
   UIWindow* added = this->waitDBSaveWnd;
   this->rendered.push_back(added);
-  PromoteWindow(this, this->waitDBSaveWnd);
+  PromoteWindow(*this, this->waitDBSaveWnd);
 
   this->waitDBSaveWnd->Show(WINDOW_VISIBLE);
 }
