@@ -18,6 +18,16 @@
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
+#include "Contents/Camera/Camera.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Skin/SkinMgr.h"
+#include "Contents/Sound/SoundMgr.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Render/DX7/RenderSystemDX7.h"
+#include "Resource/MSGSTRINGID.h"
+#include "UI/Events/UIRoulletteWnd.h"
+#include "UI/GameSettings/GameSettingsUI.h"
+#include "UI/GameSettings/TalkType.h"
 
 #include <algorithm>
 #include <cstddef>
@@ -842,6 +852,91 @@ std::uint32_t CSession::SyncServerTime(std::uint32_t serverTime) {
 
   this->m_serverTimeAdjustCount = 0;
   return serverTime + 144;
+}
+
+// OFFSET: 0x00E01770
+// FUNCTION: fn_23651
+void CSession::SaveOptionInfo() {
+  std::string path = "SaveData\\OptionInfo.lua";
+  this->m_hotkeyScript->Call("SaveToFileCmdOnOffValueEx", "d", 0);
+
+  CFile input;
+  if (!input.Open(path.c_str(), 0, false, true)) {
+    return;
+  }
+
+  const std::uint32_t size = input.GetSize();
+  char* buffer = new char[size + 1];
+  input.Read(buffer, size);
+  buffer[size] = '\0';
+  input.Close();
+
+  CFile output;
+  if (!output.Open(path.c_str(), 0x1001, true, true)) {
+    return;
+  }
+
+  output.Write(buffer, size);
+  delete[] buffer;
+
+  this->WriteOptionInteger(output, "Trilinear", g_textureFiltering);
+  this->WriteOptionInteger(output, "Bgm_Volume", g_soundMgr->targetVolume);
+  this->WriteOptionInteger(output, "Effect_Volume", g_soundMgr->sampleVolume);
+  this->WriteOptionInteger(output, "AutoOpen1to1Window", this->m_autoOpenWhisperWindow);
+  this->WriteOptionInteger(output, "AutoOpen1to1Window_Friend", this->m_autoOpenFriendWhisperWindow);
+  this->WriteOptionInteger(output, "PlaySound_Open1to1Window", this->m_whisperOpenSound);
+  this->WriteOptionFloat(output, "Outdoor_ViewLatitude", g_outdoorCameraPitch);
+  this->WriteOptionFloat(output, "Outdoor_ViewDistance", g_outdoorCameraDistance);
+  this->WriteOptionFloat(output, "Indoor_ViewLatitude", g_indoorCameraPitch);
+  this->WriteOptionFloat(output, "Indoor_ViewDistance", g_indoorCameraDistance);
+  this->WriteOptionString(output, "SkinName", g_skinInfo.Name());
+  this->WriteOptionInteger(output, "ChannelCopID", this->m_channelCopId);
+
+  RECT rect;
+  GetWindowRect(hWnd, &rect);
+  this->WriteOptionInteger(output, "Window_XPos", rect.left);
+  this->WriteOptionInteger(output, "Window_YPos", rect.top);
+  this->WriteOptionInteger(output, "Simplicity_SkillList", this->m_simplifiedSkillList);
+  this->WriteOptionInteger(output, "Show_SkillDescript", this->m_showSkillDescription);
+  this->WriteOptionInteger(output, "ChangeChatMode", g_windowMgr.chatModeChanged);
+  this->WriteOptionInteger(output, "LockMouse", this->m_lockMouse);
+  this->WriteOptionInteger(output, "ShowBattleFieldIcon", g_session.m_showBattleFieldIcon);
+  this->WriteOptionInteger(output, "MouseExclusive", g_serviceOptions.Get(ConfineCursor));
+  this->WriteOptionInteger(output, "RenderSystemReset", g_renderSystemReset);
+  this->WriteOptionInteger(output, "RENDERSYSTEM", g_configuredRenderBackend);
+  this->WriteOptionGuid(output, "DX9DEVICEID", g_configuredDeviceGuid);
+  this->WriteOptionString(output, "DX9DEVICENAME", g_configuredDeviceName);
+  this->WriteOptionInteger(output, "ISFULLSCREENMODE", g_configuredFullscreen);
+  this->WriteOptionInteger(output, "WIDTH", g_configuredScreenWidth);
+  this->WriteOptionInteger(output, "HEIGHT", g_configuredScreenHeight);
+  this->WriteOptionInteger(output, "OLD_WIDTH", g_configuredScreenWidth);
+  this->WriteOptionInteger(output, "OLD_HEIGHT", g_configuredScreenHeight);
+  this->WriteOptionInteger(output, "BITPERPIXEL", g_configuredBitsPerPixel);
+  this->WriteOptionInteger(output, "DEVICECNT", g_configuredDeviceCount);
+  this->WriteOptionInteger(output, "MODECNT", g_configuredModeCount);
+  this->WriteOptionInteger(output, "SPRITEMODE", g_effectDetailLevel);
+  this->WriteOptionInteger(output, "TEXTUREMODE", g_textureDetailLevel);
+  this->WriteOptionInteger(output, "bLockItemDropFromItemWnd", this->m_lockItemDrop);
+  this->WriteOptionInteger(output, "bWarningPriceCheck", !this->m_skipPriceWarning);
+  this->WriteOptionInteger(output, "bSoundEffectInItemSellWnd", !this->m_muteSellSound);
+  this->WriteOptionInteger(output, "bGuildMemberListSort", this->m_guildMemberListSort != 0);
+  this->WriteOptionInteger(output, "bBlockPrivateTab", this->m_blockPrivateTab != 0);
+  this->WriteOptionInteger(output, "bShowMenuIcon", this->m_showMenuIcon != 0);
+  this->WriteOptionInteger(output, "bItemDefaultSort", this->m_itemDefaultSort != 0);
+  this->WriteOptionInteger(output, "bItemAscendingOrder", this->m_itemAscendingOrder != 0);
+  this->WriteOptionInteger(output, "bItemDescendingOrder", this->m_itemDescendingOrder != 0);
+  this->WriteOptionInteger(output, LookupMessage(MSI_EMBLEM_FRAME), g_serviceOptions.Get(TT_EMBLEM_FRAME_ON_OFF));
+  this->WriteOptionInteger(output, "bExtendDamage", g_serviceOptions.Get(TT_EXTEND_DAMAGE_ON_OFF));
+  this->WriteOptionInteger(output, "bShowMapName", g_serviceOptions.Get(TT_SHOW_MAP_NAME_ON_OFF));
+  this->WriteOptionInteger(output, "bShowOnlyMineFootprint", g_serviceOptions.Get(TT_HIDE_FOOTPRINT_ON_OFF));
+  this->WriteOptionInteger(output, LookupMessage(MSI_EXPAND_SIGHT), g_serviceOptions.Get(TT_EXPAND_SIGHT_ON_OFF));
+  this->WriteOptionInteger(output, "DamageSkin", this->m_damageSkinIndex);
+  this->WriteOptionInteger(output, "DamageDir", this->m_damageSkinMode);
+  this->WriteOptionInteger(output, "PriorityClass", this->m_priorityClass);
+  this->WriteOptionInteger(output, "bSummonTranslucent", g_serviceOptions.Get(TT_HIDE_SUMMON_ON_OFF));
+  this->WriteOptionInteger(output, "bHidePlayer", g_serviceOptions.Get(TT_HIDE_PLAYER_ON_OFF));
+  this->WriteOptionInteger(output, "bQuickSlot", g_serviceOptions.Get(TT_QUICK_SLOT_ON_OFF));
+  output.Close();
 }
 
 // OFFSET: 0x00DE4D80
