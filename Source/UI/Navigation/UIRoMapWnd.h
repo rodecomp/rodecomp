@@ -137,8 +137,8 @@ private:
   /* 00D8 */ std::uint32_t m_lastTime;
   /* 00DC */ unsigned char m_resetTime;
   /* 00E0 */ CKafraMoveMapServiceInfo m_kafraMarkers;
-  /* 0148 */ CFlyingShipRouteInfo m_flyingShipRoute;
-  /* 0198 */ CFlyingShipRouteInfo m_flyingShipRoute2;
+  /* 0148 */ CFlyingShipRouteInfo m_einbrochRoute;
+  /* 0198 */ CFlyingShipRouteInfo m_izludeRoute;
   /* 01E8 */ int m_mouseX;
   /* 01EC */ int m_mouseY;
   /* 01F0 */ int m_comboHeight;

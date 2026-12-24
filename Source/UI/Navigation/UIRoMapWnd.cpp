@@ -887,11 +887,11 @@ UIRoMapWnd::UIRoMapWnd() : UIFrameWnd(0), previewTexture(nullptr) {
   this->m_showLabels = 0;
   this->m_lastTime = 0;
   this->m_resetTime = 1;
-  auto& einbrochRoute = this->m_flyingShipRoute;
+  auto& einbrochRoute = this->m_einbrochRoute;
   einbrochRoute.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
   einbrochRoute.lineColor = 0xAAFFFFFF;
   einbrochRoute.routeType = FLYING_SHIP_ROUTE_EINBROCH;
-  auto& izludeRoute = this->m_flyingShipRoute2;
+  auto& izludeRoute = this->m_izludeRoute;
   izludeRoute.lineTextureName = "유저인터페이스\\worldview_interface\\wv_Airf3.bmp";
   izludeRoute.lineColor = 0xAAFFFFFF;
   izludeRoute.routeType = FLYING_SHIP_ROUTE_IZLUDE;
@@ -1293,8 +1293,8 @@ void UIRoMapWnd::DrawWorld() {
   this->m_lastTime = now;
   const float elapsed = static_cast<float>(delta) / 1000.0f;
   this->DrawKafraMarkers(elapsed);
-  this->m_flyingShipRoute.Update(this, elapsed);
-  this->m_flyingShipRoute2.Update(this, elapsed);
+  this->m_einbrochRoute.Update(this, elapsed);
+  this->m_izludeRoute.Update(this, elapsed);
 }
 
 // INLINED
