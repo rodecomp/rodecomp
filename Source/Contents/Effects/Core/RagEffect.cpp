@@ -3978,10 +3978,9 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
   this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
   this->lastPrim->state.size = 0.0f;
-  this->lastPrim->state.slots[0].life = 0;
-  this->lastPrim->state.slots[1].life = 0;
-  this->lastPrim->state.slots[2].life = 0;
-  this->lastPrim->state.slots[3].life = 0;
+  for (int i = 0; i < 4; ++i) {
+    this->lastPrim->state.slots[i].life = 0;
+  }
   const float scale = static_cast<float>(kind);
   int index;
 
@@ -15224,10 +15223,9 @@ void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     break;
   case AM_SETPARAM: {
     const float* param = reinterpret_cast<const float*>(static_cast<std::intptr_t>(first));
-    this->param[0] = param[0];
-    this->param[1] = param[1];
-    this->param[2] = param[2];
-    this->param[3] = param[3];
+    for (int i = 0; i < 4; ++i) {
+      this->param[i] = param[i];
+    }
     break;
   }
   case AM_MASTER_DEAD:

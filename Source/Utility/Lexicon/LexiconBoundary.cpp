@@ -72,7 +72,7 @@ static std::uint32_t CharacterType(const std::uint32_t* table, unsigned char ch)
 
 // INLINED
 static bool HaveType(const std::uint32_t* table, unsigned char ch, std::uint32_t type) {
-  return table[ch] & type ? true : false;
+  return (table[ch] & type) != 0;
 }
 
 // OFFSET: 0x00AC4E90

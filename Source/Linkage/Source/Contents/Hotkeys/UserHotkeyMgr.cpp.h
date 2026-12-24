@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Hotkeys/UserHotkeyScript.h"
 
 #include <list>
 #include <string>

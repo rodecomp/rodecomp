@@ -12,6 +12,7 @@
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "Client/Session/Session.h"
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Hotkeys/UserHotkeyScript.h"
 #include "Contents/Skills/AutomaticSkills.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"

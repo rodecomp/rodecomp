@@ -104,6 +104,7 @@
 #include "Contents/Jobs/JobNames.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "UI/Guild/UIGuildWnd.h"
+#include "Contents/CashEmotion/CashEmotionActions.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
 #include "Contents/Tables/SimpleStringMgr.h"
 #include "File/ShortcutFilename.h"
@@ -174,23 +175,6 @@ namespace {
     /* 004C */ int zeny;
   };
 }
-
-class ICashEmotionAction {
-public:
-  virtual ~ICashEmotionAction();
-  virtual bool Execute(int packId, int argument) = 0;
-  bool ExecuteNamed(const char* name);
-};
-
-class CCashEmotionAction_Play : public ICashEmotionAction {
-public:
-  CCashEmotionAction_Play();
-  ~CCashEmotionAction_Play() override;
-  bool Execute(int packId, int emotionId) override;
-protected:
-  /* 0004 */ int m_diceEmotion;
-  /* 0008 */ int m_yutEmotion;
-};
 
 #pragma pack(push, 1)
 struct PACKET_CZ_NPC_EXPANDED_BARTER_MARKET_PURCHASE_sub {

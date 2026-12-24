@@ -75,6 +75,7 @@ constexpr std::string* std::vector<std::string>::_Ufill(std::string* _Dest, cons
 }
 
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Hotkeys/UserHotkeyScript.h"
 
 #include <list>
 

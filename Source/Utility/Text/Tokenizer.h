@@ -10,6 +10,7 @@
 class CTokenizer {
 public:
   std::string& operator[](int index);
+  int TokenCount() const;
   void Parse(std::istream& input);
   void Parse(const std::string& text);
   void LowercaseTokens();

@@ -1,4 +1,5 @@
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Hotkeys/UserHotkeyScript.h"
 #include "Client/Session/Session.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"

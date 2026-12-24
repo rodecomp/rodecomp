@@ -15,6 +15,7 @@
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"
+#include "Contents/Skills/SkillActionForms.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Math/Vector3d.h"
@@ -33,73 +34,6 @@
 #include <unordered_map>
 #include <vector>
 #include <windows.h>
-
-class CSkillAction_AnimalForm : public CSkillAction {
-public:
-  bool CanUse(CGameActor* actor);
-  virtual bool IsInForm(CGameActor* actor) = 0;
-  virtual void PlayFormAttackEffect(CGameActor* actor) = 0;
-};
-
-class CSkillAction_Direction {
-public:
-  int GetDirection(float angle);
-  bool IsValidDirection(unsigned int direction);
-};
-
-class CSkillAction_DamageWereRaptorForm : public CSkillAction_AnimalForm, public CSkillAction_Direction {
-public:
-  void SpawnAttack00Effect(CGameActor* source, CGameActor* target);
-  __declspec(noinline) void SpawnAttack01Effect(CGameActor* source, CGameActor* target);
-  __declspec(noinline) void SpawnAttack02Effect(CGameActor* source, CGameActor* target);
-  void SpawnDirectionalEffect(CGameActor* source, CGameActor* target, std::string_view name);
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  bool IsInForm(CGameActor* actor) override;
-  void PlayFormAttackEffect(CGameActor* actor) override;
-};
-
-class CSkillAction_DamageWereWolfForm : public CSkillAction_AnimalForm {
-public:
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  bool IsInForm(CGameActor* actor) override;
-  void PlayFormAttackEffect(CGameActor* actor) override;
-};
-
-class CSkillAction_Earthing : public CSkillAction {
-public:
-  int GetSkillCastMotion() override;
-  int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-};
-
-class CSkillAction_Icing : public CSkillAction {
-public:
-  int GetSkillCastMotion() override;
-  int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  void SpawnIcing(CGameActor* target);
-};
-
-class CSkillAction_Thundering : public CSkillAction {
-public:
-  int GetSkillCastMotion() override;
-  int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  virtual void PlayThunderEffect(CGameActor* source) = 0;
-};
-
-class CSkillAction_ThunderingBasic : public CSkillAction_Thundering {
-public:
-  void PlayThunderEffect(CGameActor* source) override;
-};
-
-class CSkillAction_ThunderingExpand : public CSkillAction_Thundering {
-public:
-  void PlayThunderEffect(CGameActor* source) override;
-};
 
 class CSkillAction_KR_DOUBLE_SLASH : public CSkillAction_DamageWereWolfForm {
 public:

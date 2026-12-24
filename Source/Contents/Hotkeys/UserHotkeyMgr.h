@@ -1,8 +1,6 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_HOTKEYS_USERHOTKEYMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_HOTKEYS_USERHOTKEYMGR_H
 
-#include "Contents/Hotkeys/UserHotkeyScript.h"
-
 #include <cstdint>
 #include <list>
 #include <string>

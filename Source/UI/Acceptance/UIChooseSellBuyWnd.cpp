@@ -101,6 +101,8 @@
 #include "UI/Dialogs/UISayDialogWnd.h"
 #include "UI/Items/UISelectCartWnd.h"
 #include "UI/Dialogs/UITipOfTheDayWnd.h"
+#include "UI/Login/UISecondPasswordEditWnd.h"
+#include "UI/Acceptance/UIAutoMessageWnd.h"
 #include "UI/Dialogs/UITipboxWnd.h"
 #include "UI/Dialogs/UIToolTipWnd.h"
 #include "UI/Dialogs/UIWaitWnd.h"
@@ -6593,17 +6595,6 @@ void UIItemCollectionWnd::SetHeight(int height) {
   this->m_viewer->SendMsg(nullptr, UM_SCROLLVERT, 0, 0, 0, 0);
 }
 
-class UIAutoMessageWnd : public UIFrameWnd {
-public:
-  UIAutoMessageWnd();
-  ~UIAutoMessageWnd() override;
-  void OnCreate(int width, int height) override;
-  void Paint() override;
-  int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-
-  /* 00B4 */ UIEditCtrl* m_edit;
-};
-
 // OFFSET: 0x008ECE20
 // FUNCTION: fn_12210
 void UIAutoMessageWnd::Paint() {
@@ -11401,11 +11392,6 @@ struct SecondPasswordChangePacket {
 };
 #pragma pack(pop)
 }
-
-class UISecondPasswordEditWnd : public UISecondPasswordInputWnd {
-public:
-  int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-};
 
 // OFFSET: 0x00903230
 // FUNCTION: fn_12377

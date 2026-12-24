@@ -52,6 +52,7 @@ template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<int, void*>
 template std::pair<std::set<int>::iterator, bool> std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false>>::insert<0, 0>(const int&);
 
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
+#include "Contents/Hotkeys/UserHotkeyScript.h"
 
 #include <list>
 

@@ -15,6 +15,7 @@
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Skills/SkillId.h"
 #include "Contents/Tables/MessageTable.h"
+#include "Contents/Skills/SkillActionForms.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Math/Vector3d.h"
@@ -28,54 +29,10 @@
 #include <format>
 #include <string>
 
-class CSkillAction_AnimalForm : public CSkillAction {
-public:
-  bool CanUse(CGameActor* actor);
-  virtual bool IsInForm(CGameActor* actor) = 0;
-  virtual void PlayFormAttackEffect(CGameActor* actor) = 0;
-};
-
-class CSkillAction_Direction {
-public:
-  int GetDirection(float angle);
-  bool IsValidDirection(unsigned int direction);
-};
-
-class CSkillAction_DamageWereRaptorForm : public CSkillAction_AnimalForm, public CSkillAction_Direction {
-public:
-  void SpawnAttack00Effect(CGameActor* source, CGameActor* target);
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  bool IsInForm(CGameActor* actor) override;
-  void PlayFormAttackEffect(CGameActor* actor) override;
-};
-
-class CSkillAction_DamageWereWolfForm : public CSkillAction_AnimalForm {
-public:
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-  bool IsInForm(CGameActor* actor) override;
-  void PlayFormAttackEffect(CGameActor* actor) override;
-};
-
-class CEfstAction_BasicAction : public CEfstAction {
-public:
-  void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;
-  void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
-  virtual int GetEffectId(int efstId, int argument4) = 0;
-};
-
 class CSkillAction_DR_WERERAPTOR : public CSkillAction_DamageWereRaptorForm {
 public:
   int GetSkillAttackMotion() override;
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
-};
-
-class CEfstAction_AnimalForm : public CEfstAction {
-public:
-  void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
-  void ResetAnimalForm(CRenderObject* actor);
-  void ApplyAnimalForm(CRenderObject* actor, int form);
-  void OnEfstUpdate(int efstId, int value, int argument3, int argument4, CRenderObject* actor) override;
 };
 
 class CEfstAction_WERERAPTOR : public CEfstAction_AnimalForm {
@@ -197,22 +154,6 @@ class CEfstAction_GROUND_GROW : public CEfstAction_BasicAction {
 public:
   void OnEfstEnd(int efstId, int argument2, int argument3, int argument4, CRenderObject* actor) override;
   int GetEffectId(int efstId, int argument4) override;
-};
-
-class CSkillAction_Earthing : public CSkillAction {
-public:
-  int GetSkillCastMotion() override;
-  int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
-};
-
-class CSkillAction_Icing : public CSkillAction {
-public:
-  int GetSkillCastMotion() override;
-  int GetSkillAttackMotion() override;
-  void OnSkillCast(int level, CGameActor* source) override;
-  void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
 };
 
 class CEfstAction_NATURE_PROTECTION : public CEfstAction_BasicAction {

@@ -101,7 +101,9 @@
 #include "Utility/Math/AffineMatrix.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
+#include "Contents/Hotkeys/UserHotkeyMgr.h"
 #include "Contents/Messenger/MessengerWindows.h"
+#include "Utility/Text/Tokenizer.h"
 #include "UI/Items/UIEquipWnd.h"
 #include "UI/Items/UIItemStoreWnd.h"
 #include "UI/Shop/UIMerchantItemWnd.h"
@@ -139,14 +141,6 @@ int g_resetMessengerRandomStats = 1;
 // FUNCTION: fn_49097
 // GLOBAL: gl_25140
 static std::string s_messageEndTag = "</MSG>";
-
-class CTokenizer {
-public:
-  std::string& operator[](int index);
-  int TokenCount() const;
-  void Parse(const std::string& text);
-  /* 0000 */ std::vector<std::string> tokens;
-};
 
 // OFFSET: 0x00DD8000
 // FUNCTION: fn_23301
@@ -369,12 +363,6 @@ int CSession::IsAdminSubMode(int subMode) {
 int CTokenizer::TokenCount() const {
   return static_cast<int>(this->tokens.size());
 }
-
-class CUserHotkeyMgr {
-public:
-  static bool Initialize();
-  static void Shutdown();
-};
 
 // GLOBAL: gl_25445
 int g_sessionTableLoadCount;
