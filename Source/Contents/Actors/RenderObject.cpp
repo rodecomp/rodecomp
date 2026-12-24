@@ -103,11 +103,6 @@ int g_pickModifierKey;
 // GLOBAL: gl_25187
 int g_pickInvert;
 
-struct CharacterRenderDrawItem {
-  int flags;
-  RenderCommand* command;
-};
-
 // GLOBAL: gl_24798
 int g_multiHitInterval = 200;
 

@@ -43,11 +43,6 @@ static int g_headAnchorOffsetX;
 // GLOBAL: gl_25257
 static int g_headAnchorOffsetY;
 
-struct CharacterRenderDrawItem {
-  int flags;
-  RenderCommand* command;
-};
-
 // OFFSET: 0x0080D2A0
 // FUNCTION: fn_10099
 CCharacterRender::CCharacterRender(int width, int renderHeight)

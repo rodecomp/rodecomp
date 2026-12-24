@@ -10,7 +10,7 @@
 #include <map>
 
 class CActRes;
-struct CharacterRenderDrawItem;
+struct RenderCommand;
 struct RenderPrimitive;
 struct SpriteQuad;
 struct SpriteColor;
@@ -26,6 +26,11 @@ struct SpriteCellBounds {
   /* 0004 */ int top;
   /* 0008 */ int right;
   /* 000C */ int bottom;
+};
+
+struct CharacterRenderDrawItem {
+  /* 0000 */ int flags;
+  /* 0004 */ RenderCommand* command;
 };
 
 class CCharacterRender {
