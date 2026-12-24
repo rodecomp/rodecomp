@@ -17456,7 +17456,7 @@ void CGameMode::ReceiveTaggedBroadcast(const unsigned char* data) {
   }
 
   message = g_windowMgr.chatWnd->ConvertChat(message);
-  NavigationLinkParser* parser = g_navigationLinkParser;
+  CTagMgr* parser = g_navigationLinkParser;
   message = parser->DisplayNavigationLink(message);
 
   std::vector<std::string> lines;

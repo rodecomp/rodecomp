@@ -1881,7 +1881,7 @@ std::string UIWindow::FitDisplayText(int width, const char* text, int family, in
     display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
-  NavigationLinkParser* parser = g_navigationLinkParser;
+  CTagMgr* parser = g_navigationLinkParser;
   display = parser->DisplayNavigationLink(display);
   {
     const std::string label = DisplayQuestTextTag(display);
@@ -1941,7 +1941,7 @@ std::string UIWindow::FitVerticalDisplayText(int height, const char* text, int f
     display = g_windowMgr.chatWnd->ConvertChat(display);
   }
 
-  NavigationLinkParser* parser = g_navigationLinkParser;
+  CTagMgr* parser = g_navigationLinkParser;
   display = parser->DisplayNavigationLink(display);
   {
     const std::string label = DisplayQuestTextTag(display);

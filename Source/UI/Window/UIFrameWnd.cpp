@@ -783,7 +783,7 @@ int UIChatRoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       if (this->edit->Length() == 0) {
         break;
       }
-      NavigationLinkParser* parser = g_navigationLinkParser;
+      CTagMgr* parser = g_navigationLinkParser;
       if (parser->HasLink(std::string(this->edit->Text()))) {
         this->edit->SetText("");
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_MSG)), 255, 0, 0, 0);

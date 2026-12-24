@@ -2340,7 +2340,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       std::string raw(reinterpret_cast<const char*>(b));
       text = chatWnd->ConvertChat(raw);
     }
-    NavigationLinkParser* parser = g_navigationLinkParser;
+    CTagMgr* parser = g_navigationLinkParser;
     text = parser->DisplayNavigationLink(text);
     const char* message = reinterpret_cast<const char*>(b);
     if (text.size() != 0) {

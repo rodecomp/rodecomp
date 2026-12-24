@@ -22,7 +22,7 @@ bool UIEditCtrl::RemoveInvalidLink(int type, std::list<UIWindow*>::iterator& ent
   std::string name;
 
   if (type == ID_NAVI_LINK) {
-    NavigationLinkParser* const parser = g_navigationLinkParser;
+    CTagMgr* const parser = g_navigationLinkParser;
     name = parser->FormatNavigationLink(static_cast<UINaviLinkButton*>(*entry)->Link(), false);
   }
 
@@ -187,7 +187,7 @@ void UIEditCtrl3::PlaceLinks(const std::string& value, int y, int line, int firs
 
       it = entry;
       auto* button = static_cast<UINaviLinkButton*>(*it);
-      NavigationLinkParser* parser = g_navigationLinkParser;
+      CTagMgr* parser = g_navigationLinkParser;
       const std::string name = parser->FormatNavigationLink(button->Link(), false);
       const std::string fitted = this->FitTextToWidth(name, this->geometry.width / 2);
       std::string display = "<";
@@ -248,7 +248,7 @@ void UIEditCtrl::UpdateLinks() {
       break;
     }
 
-    NavigationLinkParser* const parser = g_navigationLinkParser;
+    CTagMgr* const parser = g_navigationLinkParser;
     auto* button = static_cast<UINaviLinkButton*>(*entry);
     const std::string name = parser->FormatNavigationLink(button->Link(), false);
     const std::string fitted = this->FitTextToWidth(name, this->geometry.width / 2);

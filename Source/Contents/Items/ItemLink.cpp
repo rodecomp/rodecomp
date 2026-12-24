@@ -273,7 +273,7 @@ int ItemLinkMessageId(const std::string& text) {
 
 // OFFSET: 0x008345F0
 // FUNCTION: fn_10416
-int NavigationLinkParser::ItemLinkMessageId(const std::string& text) {
+int CTagMgr::ItemLinkMessageId(const std::string& text) {
   char delimiters[] = "!#$%&'()*+,-/";
   const std::size_t size = text.size() + 1;
   char* buffer = new char[size];

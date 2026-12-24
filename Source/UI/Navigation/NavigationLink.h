@@ -5,9 +5,9 @@
 #include <utility>
 #include <vector>
 
-struct NavigationLinkParser {
-  NavigationLinkParser();
-  ~NavigationLinkParser();
+struct CTagMgr {
+  CTagMgr();
+  ~CTagMgr();
 
   bool HasUnownedItemLink(std::string text);
   bool ExtractInnerItemLink(std::string& text, std::string& link, int& offset, const char* source);
@@ -27,10 +27,10 @@ struct NavigationLinkParser {
   /* 0000 */ bool m_ready;
 };
 
-extern NavigationLinkParser* g_navigationLinkParser;
+extern CTagMgr* g_navigationLinkParser;
 
 // INLINED
-inline NavigationLinkParser* GetNavigationLinkParser() {
+inline CTagMgr* GetNavigationLinkParser() {
   return g_navigationLinkParser;
 }
 extern std::string g_naviLinkTagBegin;

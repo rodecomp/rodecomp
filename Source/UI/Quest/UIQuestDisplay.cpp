@@ -77,7 +77,7 @@ void UIQuestDisplay::Paint() {
     if (g_windowMgr.chatWnd) {
       description = g_windowMgr.chatWnd->ConvertChat(description);
     }
-    NavigationLinkParser* parser = g_navigationLinkParser;
+    CTagMgr* parser = g_navigationLinkParser;
     description = parser->DisplayNavigationLink(description);
     description = DisplayQuestTextTag(description);
 
@@ -120,7 +120,7 @@ void UIQuestDisplay::Paint() {
         if (g_windowMgr.chatWnd) {
           description = g_windowMgr.chatWnd->ConvertChat(description);
         }
-        NavigationLinkParser* linkParser = g_navigationLinkParser;
+        CTagMgr* linkParser = g_navigationLinkParser;
         description = linkParser->DisplayNavigationLink(description);
         description = DisplayQuestTextTag(description);
 

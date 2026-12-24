@@ -15,7 +15,7 @@ void UINaviLinkButton::OpenNavigation() {
 
   const auto start = end - 4;
   const std::string coordinates = this->link.substr(start);
-  NavigationLinkParser* parser = g_navigationLinkParser;
+  CTagMgr* parser = g_navigationLinkParser;
   const int x = parser->DecodeNavigationNumber(coordinates.substr(0, 2));
   parser = g_navigationLinkParser;
   const int y = parser->DecodeNavigationNumber(coordinates.substr(2, 2));

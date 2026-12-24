@@ -7986,7 +7986,7 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
         header = "[ ";
         header.append(sender);
         std::string body(message.data());
-        NavigationLinkParser* parser = g_navigationLinkParser;
+        CTagMgr* parser = g_navigationLinkParser;
         body = parser->DisplayNavigationLink(body);
         if (std::strstr(message.data(), g_whisperItemLinkTag.c_str()) != nullptr) {
           body = g_windowMgr.chatWnd->ConvertChat(body);
@@ -8055,7 +8055,7 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
         if (prefix.find(g_whisperItemLinkTag) != std::string::npos) {
           prefix = g_windowMgr.chatWnd->ConvertChat(prefix);
         }
-        NavigationLinkParser* parser = g_navigationLinkParser;
+        CTagMgr* parser = g_navigationLinkParser;
         prefix = parser->DisplayNavigationLink(prefix);
         BroadcastBalloonMessage balloonMessage;
         balloonMessage.lines.emplace_back(prefix.c_str(), 0xFFFF);
