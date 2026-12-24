@@ -50,6 +50,7 @@
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Party/UIPartySettingWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
@@ -1667,7 +1668,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     }
     MessengerMember member = this->MemberAtIndex(this->selected);
     if (member.name.find(g_messengerNamelessTag, 0) != std::string::npos) {
-      g_windowMgr.Confirm(LookupMessage(MSI_CALLING_USERNAME), 0, true, false, 0, aMessage, 280, 120, 0);
+      g_windowMgr.Confirm(LookupMessage(MSI_CALLING_USERNAME), MESSAGE_BOX_OK, true, false, 0, aMessage, 280, 120, 0);
       break;
     }
     if (member.valid) {
@@ -1703,7 +1704,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         if (this->selected != -1) {
           const MessengerMember& target = this->MemberAtIndex(this->selected);
           if (target.valid && !target.offline) {
-            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_YIELD_PARTYMASTER), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
+            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_YIELD_PARTYMASTER), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
               g_modeMgr.currentMode->SendMsg(MM_GROUP_CHANGE_MASTER, target.accountId, 0, 0, 0);
             }
           } else {
@@ -1770,7 +1771,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       if (!g_session.m_lockMouse && this->selected != -1) {
         const MessengerMember& member = this->MemberAtIndex(this->selected);
         if (member.valid) {
-          g_windowMgr.Confirm(LookupMessage(MSI_NOTSUPPORTEDYET), 0, true, false, 0, aMessage, 280, 120, 0);
+          g_windowMgr.Confirm(LookupMessage(MSI_NOTSUPPORTEDYET), MESSAGE_BOX_OK, true, false, 0, aMessage, 280, 120, 0);
         }
       }
       break;
@@ -1808,11 +1809,11 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         const MessengerMember& member = this->MemberAtIndex(this->selected);
         if (member.valid) {
           if (this->mode == MESSENGER_TAB_FRIEND) {
-            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_DELETE), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
+            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_DELETE), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
               g_modeMgr.currentMode->SendMsg(MM_DELETE_FRIEND, member.accountId, member.characterId, 0, 0);
             }
           } else if (!(member.name == g_session.DecodePlayerName())) {
-            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_EXPEL), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
+            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_EXPEL), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
               g_modeMgr.currentMode->SendMsg(MM_REQ_EXPEL_GROUP_MEMBER, reinterpret_cast<int>(member.name.c_str()), 0, 0, 0);
             }
           }
@@ -1831,7 +1832,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         if (member.name != g_session.DecodePlayerName()) {
           break;
         }
-        if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_LEAVE), 2, false, false, 0, aMessage, 280, 120, 0) != ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_LEAVE), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) != ID_YES) {
           break;
         }
         g_modeMgr.currentMode->SendMsg(MM_REQ_LEAVE_GROUP, 0, 0, 0, 0);
@@ -1948,7 +1949,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
       break;
     case ID_LEAVE_PARTY:
       if (!g_session.m_lockMouse) {
-        if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_LEAVE), 2, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
+        if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_LEAVE), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
           g_modeMgr.currentMode->SendMsg(MM_REQ_LEAVE_GROUP, 0, 0, 0, 0);
           if (g_windowMgr.partyInvitationToWnd) {
             g_windowMgr.CloseWindow(WID_PARTYINVITATIONTOWND);
@@ -1968,7 +1969,7 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
           if (g_session.partyLeader) {
             g_windowMgr.EnsureWindow(WID_PARTYINVITATIONTOWND);
           } else {
-            g_windowMgr.Confirm(LookupMessage(MSI_YOU_ARE_NOT_PARTYMASTER), 4, true, false, 0, aMessage, 280, 120, 0);
+            g_windowMgr.Confirm(LookupMessage(MSI_YOU_ARE_NOT_PARTYMASTER), MESSAGE_BOX_CANCEL, true, false, 0, aMessage, 280, 120, 0);
           }
         }
         if (this->mode == MESSENGER_TAB_PARTY) {
