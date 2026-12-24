@@ -8220,7 +8220,7 @@ void CRagEffect::FrostSplash(int, int) {
   this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
 
   bool water;
-  if (ClampedRandom(10) > 0) {
+  if (ClampedRandomAtZero(10) > 0) {
     this->lastPrim->state.textures[0] = g_texMgr.Load("effect\\freeze_a_small.bmp", 0, false, true, false);
     water = false;
   } else {
@@ -8254,51 +8254,47 @@ void CRagEffect::FrostSplash(int, int) {
       this->lastPrim->state.slots[index].distance = scale * 4.5f;
     }
 
-    this->lastPrim->state.slots[index].vecBPre.y = static_cast<float>(ClampedRandom(30));
-    this->lastPrim->state.slots[index].height[0] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[1] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[2] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[3] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].vecBPre.x = static_cast<float>(ClampedRandom(45) - 22);
-    this->lastPrim->state.slots[index].vecBPre.z = static_cast<float>(ClampedRandom(11) - 5);
+    this->lastPrim->state.slots[index].vecBPre.y = static_cast<float>(ClampedRandomAtZero(30));
+    this->lastPrim->state.slots[index].height[0] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[1] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[2] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[3] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].vecBPre.x = static_cast<float>(ClampedRandomAtZero(45) - 22);
+    this->lastPrim->state.slots[index].vecBPre.z = static_cast<float>(ClampedRandomAtZero(11) - 5);
     this->lastPrim->state.slots[index].vecBPre.x = scale * this->lastPrim->state.slots[index].vecBPre.x;
     this->lastPrim->state.slots[index].vecBPre.z = scale * this->lastPrim->state.slots[index].vecBPre.z;
     this->lastPrim->state.slots[index].vecBPre.y = scale * this->lastPrim->state.slots[index].vecBPre.y;
     {
-      const float z = this->lastPrim->state.slots[index].vecBPre.z;
-      const float x = this->lastPrim->state.slots[index].vecBPre.x;
-      const float cosValue = g_cosTable[angle];
-      const float sinValue = g_sinTable[angle];
-      this->lastPrim->state.slots[index].vecBPre.x = cosValue * x - sinValue * z;
-      this->lastPrim->state.slots[index].vecBPre.z = sinValue * x + cosValue * z;
+      const float x = g_cosTable[angle] * this->lastPrim->state.slots[index].vecBPre.x - g_sinTable[angle] * this->lastPrim->state.slots[index].vecBPre.z;
+      const float z = g_sinTable[angle] * this->lastPrim->state.slots[index].vecBPre.x + g_cosTable[angle] * this->lastPrim->state.slots[index].vecBPre.z;
+      this->lastPrim->state.slots[index].vecBPre.x = x;
+      this->lastPrim->state.slots[index].vecBPre.z = z;
     }
 
-    this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandom(45) - 22);
-    this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandom(30));
-    this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandom(11) - 5);
-    this->lastPrim->state.slots[index].height[4] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[5] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[6] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[7] = static_cast<float>(ClampedRandom(360));
+    this->lastPrim->state.slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(45) - 22);
+    this->lastPrim->state.slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(30));
+    this->lastPrim->state.slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(11) - 5);
+    this->lastPrim->state.slots[index].height[4] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[5] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[6] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[7] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].vecBNow.x = scale * this->lastPrim->state.slots[index].vecBNow.x;
     this->lastPrim->state.slots[index].vecBNow.z = scale * this->lastPrim->state.slots[index].vecBNow.z;
     this->lastPrim->state.slots[index].vecBNow.y = scale * this->lastPrim->state.slots[index].vecBNow.y;
     {
-      const float z = this->lastPrim->state.slots[index].vecBNow.z;
-      const float x = this->lastPrim->state.slots[index].vecBNow.x;
-      const float cosValue = g_cosTable[angle];
-      const float sinValue = g_sinTable[angle];
-      this->lastPrim->state.slots[index].vecBNow.x = cosValue * x - sinValue * z;
-      this->lastPrim->state.slots[index].vecBNow.z = sinValue * x + cosValue * z;
+      const float x = g_cosTable[angle] * this->lastPrim->state.slots[index].vecBNow.x - g_sinTable[angle] * this->lastPrim->state.slots[index].vecBNow.z;
+      const float z = g_sinTable[angle] * this->lastPrim->state.slots[index].vecBNow.x + g_cosTable[angle] * this->lastPrim->state.slots[index].vecBNow.z;
+      this->lastPrim->state.slots[index].vecBNow.x = x;
+      this->lastPrim->state.slots[index].vecBNow.z = z;
     }
 
-    this->lastPrim->state.slots[index].vecTPre.x = static_cast<float>(ClampedRandom(45) - 22);
-    this->lastPrim->state.slots[index].vecTPre.y = static_cast<float>(ClampedRandom(30));
-    this->lastPrim->state.slots[index].vecTPre.z = static_cast<float>(ClampedRandom(11) - 5);
-    this->lastPrim->state.slots[index].height[8] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[9] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[10] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[11] = static_cast<float>(ClampedRandom(360));
+    this->lastPrim->state.slots[index].vecTPre.x = static_cast<float>(ClampedRandomAtZero(45) - 22);
+    this->lastPrim->state.slots[index].vecTPre.y = static_cast<float>(ClampedRandomAtZero(30));
+    this->lastPrim->state.slots[index].vecTPre.z = static_cast<float>(ClampedRandomAtZero(11) - 5);
+    this->lastPrim->state.slots[index].height[8] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[9] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[10] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[11] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].vecTPre.x = scale * this->lastPrim->state.slots[index].vecTPre.x;
     this->lastPrim->state.slots[index].vecTPre.z = scale * this->lastPrim->state.slots[index].vecTPre.z;
     this->lastPrim->state.slots[index].vecTPre.y = scale * this->lastPrim->state.slots[index].vecTPre.y;
@@ -8309,13 +8305,13 @@ void CRagEffect::FrostSplash(int, int) {
       this->lastPrim->state.slots[index].vecTPre.z = z;
     }
 
-    this->lastPrim->state.slots[index].vecTNow.x = static_cast<float>(ClampedRandom(45) - 22);
-    this->lastPrim->state.slots[index].vecTNow.y = static_cast<float>(ClampedRandom(30));
-    this->lastPrim->state.slots[index].vecTNow.z = static_cast<float>(ClampedRandom(11) - 5);
-    this->lastPrim->state.slots[index].height[12] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[13] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[14] = static_cast<float>(ClampedRandom(360));
-    this->lastPrim->state.slots[index].height[15] = static_cast<float>(ClampedRandom(360));
+    this->lastPrim->state.slots[index].vecTNow.x = static_cast<float>(ClampedRandomAtZero(45) - 22);
+    this->lastPrim->state.slots[index].vecTNow.y = static_cast<float>(ClampedRandomAtZero(30));
+    this->lastPrim->state.slots[index].vecTNow.z = static_cast<float>(ClampedRandomAtZero(11) - 5);
+    this->lastPrim->state.slots[index].height[12] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[13] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[14] = static_cast<float>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[index].height[15] = static_cast<float>(ClampedRandomAtZero(360));
     this->lastPrim->state.slots[index].vecTNow.x = scale * this->lastPrim->state.slots[index].vecTNow.x;
     this->lastPrim->state.slots[index].vecTNow.z = scale * this->lastPrim->state.slots[index].vecTNow.z;
     this->lastPrim->state.slots[index].vecTNow.y = scale * this->lastPrim->state.slots[index].vecTNow.y;
