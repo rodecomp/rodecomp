@@ -78,7 +78,7 @@ public:
   /* 00F0 */ UIBitmapButton* m_btnSkills[42];
   /* 0198 */ UIBitmapButton* m_btnSkillUps[42];
   /* 0240 */ UIBitmapButton* m_planButtons[2];
-  /* 0248 */ UIResizer* m_btnDetail;
+  /* 0248 */ UIResizer* m_resizer;
   /* 024C */ SkillListWndInfo* m_saved;
   /* 0250 */ int m_selectedSkill;
   /* 0254 */ int m_tab;

@@ -930,13 +930,13 @@ void UINewSkillListWnd::OnCreate(int width, int height) {
     }
   }
 
-  this->m_btnDetail = new UIResizer();
-  this->m_btnDetail->SetSize(16, 16);
-  this->m_btnDetail->SetDirection(3);
-  this->m_btnDetail->SetBitmapName("유저인터페이스\\btn_resize.bmp");
-  this->m_btnDetail->Move(this->geometry.width - 15, this->geometry.height - 15);
-  this->m_btnDetail->SetColors(0xFFFF00FF, 0xFFFF00FF);
-  this->AddChild(this->m_btnDetail);
+  this->m_resizer = new UIResizer();
+  this->m_resizer->SetSize(16, 16);
+  this->m_resizer->SetDirection(3);
+  this->m_resizer->SetBitmapName("유저인터페이스\\btn_resize.bmp");
+  this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
+  this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
+  this->AddChild(this->m_resizer);
 
   this->InitTabs();
   if (!g_session.m_skillBundle.extraIds.empty()) {
@@ -1298,9 +1298,9 @@ void UINewSkillListWnd::LayoutButtons() {
   if (g_session.m_simplifiedSkillList != 0) {
     this->m_selectedSkill = -1;
     inset = 15;
-    this->m_btnDetail->Move(this->geometry.width - inset, this->geometry.height - inset);
+    this->m_resizer->Move(this->geometry.width - inset, this->geometry.height - inset);
   } else {
-    this->m_btnDetail->Move(-100, -100);
+    this->m_resizer->Move(-100, -100);
   }
 
   this->m_titleButtons[1]->Move(this->geometry.width - 30, 5);
