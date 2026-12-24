@@ -4850,7 +4850,7 @@ static void MatrixMult(vector3d& out, const vector3d& v, const matrix& m) {
 // OFFSET: 0x00DAC750
 // FUNCTION: fn_22596
 void CGrannyPc::RenderModel(
-  const matrix& view, const GrannyPcLight& light, C3dGrannyModelRes* model, int layer, C3dGrannyModelRes* animation
+  const matrix& view, const GrannyActorLight& light, C3dGrannyModelRes* model, int layer, C3dGrannyModelRes* animation
 ) {
   if (!this->render.visible) {
     return;
@@ -5326,7 +5326,7 @@ void CGrannyPc::Render(int argument) {
     return;
   }
 
-  GrannyPcLight light;
+  GrannyActorLight light;
   light.direction = g_weatherEffect.GetWindDirection();
   light.red = 200;
   light.green = 200;

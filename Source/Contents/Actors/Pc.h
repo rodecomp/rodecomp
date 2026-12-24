@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_ACTORS_PC_H
 
 #include "Contents/Actors/GameActor.h"
+#include "Contents/Actors/GrannyGameActor.h"
 #include "Resource/Models/GrannyModelResource.h"
 #include "Utility/Math/AffineMatrix.h"
 
@@ -283,14 +284,6 @@ static_assert(offsetof(CPlayer, skillEffect) == 0x544);
 #endif
 
 
-struct GrannyPcLight {
-  /* 0000 */ vector3d direction;
-  /* 000C */ int intensity;
-  /* 0010 */ int red;
-  /* 0014 */ int green;
-  /* 0018 */ int blue;
-};
-
 class CGrannyPc : public CGameActor {
 public:
   CGrannyPc();
@@ -327,7 +320,7 @@ public:
   void ReleaseGaugeAndShadow();
   void UpdateGaugeWindow();
   granny_world_pose* UpdateAnimation(C3dGrannyModelRes* model);
-  void RenderModel(const matrix& view, const GrannyPcLight& light, C3dGrannyModelRes* model, int layer, C3dGrannyModelRes* animation);
+  void RenderModel(const matrix& view, const GrannyActorLight& light, C3dGrannyModelRes* model, int layer, C3dGrannyModelRes* animation);
   void RenderCached(const matrix& view, int layer, C3dGrannyModelRes* model);
   void RenderShadow(int argument, vector3d lightDirection, bool cached);
 
