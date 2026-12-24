@@ -238,9 +238,9 @@ void UIEditCtrlWheel::OnWheel(int value) {
 // FUNCTION: fn_13325
 void UINoticeMessageBox_LockSellItem::OnCreate(int, int) {
   auto* button = new UIBitmapButton();
-  button->SetBitmap("유저인터페이스\\inventory\\bt_close.bmp", 0, 0);
-  button->SetBitmap("유저인터페이스\\inventory\\bt_close.bmp", 1, 0);
-  button->SetBitmap("유저인터페이스\\inventory\\bt_close.bmp", 2, 0);
+  button->SetBitmap("유저인터페이스\\inventory\\bt_close.bmp", BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap("유저인터페이스\\inventory\\bt_close.bmp", BUTTON_STATE_HOVER, 0);
+  button->SetBitmap("유저인터페이스\\inventory\\bt_close.bmp", BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(229, 4);
   button->SetId(ID_CLOSE);
@@ -1774,7 +1774,7 @@ void UIMerchantShopMakeWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 17, 1, this->geometry.height - 58);
+  scrollBar->Configure(this->geometry.width - 15, 17, SCROLLBAR_VERTICAL, this->geometry.height - 58);
   this->AddChild(this->scrollBar);
 
   this->slotCount = count;
@@ -1832,9 +1832,9 @@ void UIMerchantShopMakeWnd::OnCreate(int width, int height) {
     int positions[2][2] = {{this->geometry.width - 92, this->geometry.height - 24}, {this->geometry.width - 46, this->geometry.height - 24}};
     for (int index = 0; index < 2; ++index) {
       UIBitmapButton* button = new UIBitmapButton();
-      button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-      button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-      button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+      button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      button->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
       button->Move(positions[index][0], positions[index][1]);
       button->SetId(ids[index]);
@@ -1862,9 +1862,9 @@ void UIMerchantShopMakeWnd::OnCreate(int width, int height) {
   this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
 
   UIBitmapButton* info = new UIBitmapButton();
-  info->SetBitmap("유저인터페이스\\basic_interface\\bt_shopinfo.bmp", 0, 0);
-  info->SetBitmap("유저인터페이스\\basic_interface\\bt_shopinfo.bmp", 1, 0);
-  info->SetBitmap("유저인터페이스\\basic_interface\\bt_shopinfo.bmp", 2, 0);
+  info->SetBitmap("유저인터페이스\\basic_interface\\bt_shopinfo.bmp", BUTTON_STATE_NORMAL, 0);
+  info->SetBitmap("유저인터페이스\\basic_interface\\bt_shopinfo.bmp", BUTTON_STATE_HOVER, 0);
+  info->SetBitmap("유저인터페이스\\basic_interface\\bt_shopinfo.bmp", BUTTON_STATE_PRESSED, 0);
   info->SetSize(info->BitmapWidth(), info->BitmapHeight());
   info->Move(this->geometry.width - 23, 20);
   info->SetId(ID_HELP);
@@ -2031,18 +2031,18 @@ void UIMerchantItemPurchaseMSGWnd::OnCreate(int, int) {
   this->AddChild(this->title);
 
   this->buyButton = new UIBitmapButton();
-  this->buyButton->SetBitmap("유저인터페이스\\btn_buy.bmp", 0, 0);
-  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_a.bmp", 1, 0);
-  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_b.bmp", 2, 0);
+  this->buyButton->SetBitmap("유저인터페이스\\btn_buy.bmp", BUTTON_STATE_NORMAL, 0);
+  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->buyButton->SetBitmap("유저인터페이스\\btn_buy_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->buyButton->SetSize(this->buyButton->BitmapWidth(), this->buyButton->BitmapHeight());
   this->buyButton->Move(this->geometry.width - 106, this->geometry.height - 24);
   this->buyButton->SetId(ID_OK);
   this->AddChild(this->buyButton);
 
   this->cancelButton = new UIBitmapButton();
-  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", 0, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", 1, 0);
-  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", 2, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel.bmp", BUTTON_STATE_NORMAL, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_a.bmp", BUTTON_STATE_HOVER, 0);
+  this->cancelButton->SetBitmap("유저인터페이스\\btn_cancel_b.bmp", BUTTON_STATE_PRESSED, 0);
   this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
   this->cancelButton->Move(this->geometry.width - 61, this->geometry.height - 24);
   this->cancelButton->SetId(ID_CANCEL);
@@ -3184,7 +3184,7 @@ void UIItemWnd::ReleaseSelection(unsigned char keep) {
   }
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-    window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 194, 0, 0);
+    window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, ID_ITEMS, 0, 0);
   }
 }
 
@@ -3864,7 +3864,7 @@ void UIItemSellWnd2::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   const std::string prefix("유저인터페이스\\");
@@ -3873,9 +3873,9 @@ void UIItemSellWnd2::OnCreate(int width, int height) {
   int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
@@ -3915,7 +3915,7 @@ void UIItemSellWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   const std::string prefix("유저인터페이스\\");
@@ -3924,9 +3924,9 @@ void UIItemSellWnd::OnCreate(int width, int height) {
   int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
@@ -3965,7 +3965,7 @@ void UIItemShopWnd2::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->extraBottomHeight - this->bottomBarHeight - 17);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - this->extraBottomHeight - this->bottomBarHeight - 17);
   this->AddChild(this->scrollBar);
 
   this->columns = 1;
@@ -4000,7 +4000,7 @@ void UIItemShopWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->footerHeight - this->bottomPadding - 17);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - this->footerHeight - this->bottomPadding - 17);
   this->AddChild(this->scrollBar);
 
   this->columns = 1;
@@ -4012,7 +4012,7 @@ void UIItemShopWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_13314
 void UIItemStoreFindWnd::OnCreate(int width, int height) {
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   char text[64];
@@ -4040,7 +4040,7 @@ void UIItemStoreFindWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_13315
 void UIItemStoreSubWnd::OnCreate(int width, int height) {
   this->scrollBar = new UIScrollBar();
-  this->scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  this->scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   char text[64];
@@ -4089,7 +4089,7 @@ void UIMerchantItemWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   this->closeButton = this->AddCloseButton("Alt+W", 0);
@@ -4128,7 +4128,7 @@ void UIMerchantMirrorItemWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   this->columns = (width - 40) / 32;
@@ -5006,7 +5006,7 @@ void UISkillListWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   const std::string prefix("유저인터페이스\\");
@@ -5015,9 +5015,9 @@ void UISkillListWnd::OnCreate(int width, int height) {
   int positions[2][2] = {{this->geometry.width - 107, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
@@ -5036,9 +5036,9 @@ void UISkillListWnd::OnCreate(int width, int height) {
     std::string pressed("유저인터페이스\\basic_interface\\skill_up_c.bmp");
     for (int row = 0; row < 7; ++row) {
       this->upgradeButtons[row] = new UIBitmapButton();
-      this->upgradeButtons[row]->SetBitmap(normal.c_str(), 0, 0);
-      this->upgradeButtons[row]->SetBitmap(over.c_str(), 1, 0);
-      this->upgradeButtons[row]->SetBitmap(pressed.c_str(), 2, 0);
+      this->upgradeButtons[row]->SetBitmap(normal.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->upgradeButtons[row]->SetBitmap(over.c_str(), BUTTON_STATE_HOVER, 0);
+      this->upgradeButtons[row]->SetBitmap(pressed.c_str(), BUTTON_STATE_PRESSED, 0);
       this->upgradeButtons[row]->SetSize(this->upgradeButtons[row]->BitmapWidth(), this->upgradeButtons[row]->BitmapHeight());
       this->upgradeButtons[row]->Move(78, row * 32 + 21);
       this->upgradeButtons[row]->SetId(upgradeIds[row]);
@@ -5052,9 +5052,9 @@ void UISkillListWnd::OnCreate(int width, int height) {
     int row = 0;
     for (int y = 34; y < 258; y += 32, ++row) {
       this->levelButtons[row] = new UIBitmapButton();
-      this->levelButtons[row]->SetBitmap(left.c_str(), 0, 0);
-      this->levelButtons[row]->SetBitmap(left.c_str(), 1, 0);
-      this->levelButtons[row]->SetBitmap(left.c_str(), 2, 0);
+      this->levelButtons[row]->SetBitmap(left.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->levelButtons[row]->SetBitmap(left.c_str(), BUTTON_STATE_HOVER, 0);
+      this->levelButtons[row]->SetBitmap(left.c_str(), BUTTON_STATE_PRESSED, 0);
       this->levelButtons[row]->SetSize(this->levelButtons[row]->BitmapWidth(), this->levelButtons[row]->BitmapHeight());
       this->levelButtons[row]->Move(112, y);
       this->levelButtons[row]->SetId(levelDownIds[row]);
@@ -5068,9 +5068,9 @@ void UISkillListWnd::OnCreate(int width, int height) {
     int row = 0;
     for (int y = 34; y < 258; y += 32, ++row) {
       this->levelLabels[row] = new UIBitmapButton();
-      this->levelLabels[row]->SetBitmap(right.c_str(), 0, 0);
-      this->levelLabels[row]->SetBitmap(right.c_str(), 1, 0);
-      this->levelLabels[row]->SetBitmap(right.c_str(), 2, 0);
+      this->levelLabels[row]->SetBitmap(right.c_str(), BUTTON_STATE_NORMAL, 0);
+      this->levelLabels[row]->SetBitmap(right.c_str(), BUTTON_STATE_HOVER, 0);
+      this->levelLabels[row]->SetBitmap(right.c_str(), BUTTON_STATE_PRESSED, 0);
       this->levelLabels[row]->SetSize(this->levelLabels[row]->BitmapWidth(), this->levelLabels[row]->BitmapHeight());
       this->levelLabels[row]->Move(192, y);
       this->levelLabels[row]->SetId(levelUpIds[row]);
@@ -6085,9 +6085,9 @@ void UIMerchantItemPurchaseWnd::OnCreate(int width, int height) {
     int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
     for (int index = 0; index < 2; ++index) {
       this->buttons[index] = new UIBitmapButton();
-      this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-      this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-      this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+      this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
       this->buttons[index]->Move(positions[index][0], positions[index][1]);
       this->buttons[index]->SetId(ids[index]);
@@ -6099,9 +6099,9 @@ void UIMerchantItemPurchaseWnd::OnCreate(int width, int height) {
     int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
     for (int index = 0; index < 2; ++index) {
       this->buttons[index] = new UIBitmapButton();
-      this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-      this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-      this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+      this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+      this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+      this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
       this->buttons[index]->Move(positions[index][0], positions[index][1]);
       this->buttons[index]->SetId(ids[index]);
@@ -6145,7 +6145,7 @@ void UIMerchantItemMyShopWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - this->footerHeight - 17);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - this->footerHeight - 17);
   this->AddChild(this->scrollBar);
 
   this->saleAlarm = new UICheckBox();
@@ -6166,9 +6166,9 @@ void UIMerchantItemMyShopWnd::OnCreate(int width, int height) {
   int positions[1][2] = {{this->geometry.width - 61, this->geometry.height - 24}};
   for (int index = 0; index < 1; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
@@ -7127,7 +7127,7 @@ void UIItemStoreWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 69);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 69);
   this->AddChild(this->scrollBar);
 
   this->searchEdit = new UIBitmapEditCtrl;
@@ -7143,9 +7143,9 @@ void UIItemStoreWnd::OnCreate(int width, int height) {
   int positions[2][2] = {{220, this->geometry.height - 23}, {185, this->geometry.height - 23}};
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);
@@ -7219,7 +7219,7 @@ void UIItemWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 17, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 17, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   this->titleButtons[0] = this->AddBaseButton();
@@ -7262,9 +7262,9 @@ void UIItemWnd::OnCreate(int width, int height) {
   this->AddChild(this->optionBox);
 
   this->countButton = new (std::nothrow) UIBitmapButton();
-  this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", 0, 0);
-  this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", 1, 0);
-  this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", 2, 0);
+  this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", BUTTON_STATE_NORMAL, 0);
+  this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", BUTTON_STATE_HOVER, 0);
+  this->countButton->SetBitmap("유저인터페이스\\inventory\\icon_num.bmp", BUTTON_STATE_PRESSED, 0);
   this->countButton->SetSize(this->countButton->BitmapWidth(), this->countButton->BitmapHeight());
   this->countButton->Move(23, height - 17);
   this->countButton->SetId(ID_EXTEND_INVENTORY);
@@ -7274,9 +7274,9 @@ void UIItemWnd::OnCreate(int width, int height) {
   UIBitmapButton* lockDeal = new UIBitmapButton();
   this->dealLockButton = lockDeal;
   const char* lockBitmap = g_session.m_blockPrivateTab == 1 ? "유저인터페이스\\inventory\\bt_itemdeal_lock_on.bmp" : "유저인터페이스\\inventory\\bt_itemDeal_lock_off.bmp";
-  lockDeal->SetBitmap(lockBitmap, 0, 0);
-  this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_over.bmp", 1, 0);
-  this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_press.bmp", 2, 0);
+  lockDeal->SetBitmap(lockBitmap, BUTTON_STATE_NORMAL, 0);
+  this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->dealLockButton->SetSize(this->dealLockButton->BitmapWidth(), this->dealLockButton->BitmapHeight());
   this->dealLockButton->Move(124, this->geometry.height - 19);
   this->dealLockButton->SetTooltip(LookupMessage(MSI_LOCK_SELL_IN_PRIVATE_TAB));
@@ -9007,9 +9007,9 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
           this->SendMsg(this->filterWindow, UM_COMMAND, ID_CLOSE, 0, 0, 0);
         }
         g_session.m_blockPrivateTab = 0;
-        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_off.bmp", 0, 0);
-        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_over.bmp", 1, 0);
-        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_press.bmp", 2, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_off.bmp", BUTTON_STATE_NORMAL, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_over.bmp", BUTTON_STATE_HOVER, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_press.bmp", BUTTON_STATE_PRESSED, 0);
       } else {
         if (!this->filterWindow) {
           this->filterWindow = new UINoticeMessageBox_LockSellItem();
@@ -9018,9 +9018,9 @@ int UIItemWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
           this->AddChild(this->filterWindow);
         }
         g_session.m_blockPrivateTab = 1;
-        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on.bmp", 0, 0);
-        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on_over.bmp", 1, 0);
-        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on_press.bmp", 2, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on.bmp", BUTTON_STATE_NORMAL, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on_over.bmp", BUTTON_STATE_HOVER, 0);
+        this->dealLockButton->SetBitmap("유저인터페이스\\inventory\\bt_itemDeal_lock_on_press.bmp", BUTTON_STATE_PRESSED, 0);
       }
       this->dealLockButton->Invalidate();
       this->Invalidate();
@@ -9261,9 +9261,9 @@ void UIItemWnd::RefreshSortButton() {
     name += "_off";
   }
 
-  this->filterButton->SetBitmap(std::format("{}.bmp", name).c_str(), 0, 0);
-  this->filterButton->SetBitmap(std::format("{}_over.bmp", name).c_str(), 1, 0);
-  this->filterButton->SetBitmap(std::format("{}_press.bmp", name).c_str(), 2, 0);
+  this->filterButton->SetBitmap(std::format("{}.bmp", name).c_str(), BUTTON_STATE_NORMAL, 0);
+  this->filterButton->SetBitmap(std::format("{}_over.bmp", name).c_str(), BUTTON_STATE_HOVER, 0);
+  this->filterButton->SetBitmap(std::format("{}_press.bmp", name).c_str(), BUTTON_STATE_PRESSED, 0);
   this->filterButton->SetTooltip(std::format("{} {}", LookupMessage(MSI_SORT_ITEM), g_session.m_sortPrivateTab ? "ON" : "OFF").c_str());
   this->Invalidate();
 }
@@ -10264,9 +10264,9 @@ void UIItemDropCntWnd::OnCreate(int, int) {
     const int x = this->geometry.width - 55;
     const int y = this->geometry.height - 32;
     auto* button = new UIBitmapButton();
-    button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), 0, 0);
-    button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+    button->SetBitmap((prefix + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap((prefix + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    button->SetBitmap((prefix + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move(x, y);
     button->SetId(ID_OK);
@@ -10311,7 +10311,7 @@ void UIItemPurchaseWnd::OnCreate(int width, int height) {
 
   UIScrollBar* scrollBar = new UIScrollBar();
   this->scrollBar = scrollBar;
-  scrollBar->Configure(this->geometry.width - 15, 14, 1, this->geometry.height - 38);
+  scrollBar->Configure(this->geometry.width - 15, 14, SCROLLBAR_VERTICAL, this->geometry.height - 38);
   this->AddChild(this->scrollBar);
 
   const std::string prefix("유저인터페이스\\");
@@ -10320,9 +10320,9 @@ void UIItemPurchaseWnd::OnCreate(int width, int height) {
   int positions[2][2] = {{this->geometry.width - 106, this->geometry.height - 24}, {this->geometry.width - 61, this->geometry.height - 24}};
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIBitmapButton();
-    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), 0, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), 1, 0);
-    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), 2, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->buttons[index]->SetBitmap((prefix + names[index][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->buttons[index]->SetSize(this->buttons[index]->BitmapWidth(), this->buttons[index]->BitmapHeight());
     this->buttons[index]->Move(positions[index][0], positions[index][1]);
     this->buttons[index]->SetId(ids[index]);

@@ -1014,12 +1014,12 @@ void CGameMode::SpawnMandraAttack(std::uint32_t target, int job, float startFram
 // OFFSET: 0x00CD8FE0
 // FUNCTION: fn_21307
 void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
-  if (g_replayAnimationScaling != 0 || g_mouse.buttons[0] == 2 || HIBYTE(GetAsyncKeyState(VK_SHIFT)) != 0) {
+  if (g_replayAnimationScaling != 0 || g_mouse.buttons[0] == MOUSE_BUTTON_HELD || HIBYTE(GetAsyncKeyState(VK_SHIFT)) != 0) {
     return;
   }
 
   const bool isAdmin = IsAdminAccount(g_session.m_aid);
-  if (pick == nullptr || handled != 0 || g_mouse.buttons[1] != 3 || g_windowMgr.itemStoreWnd != nullptr) {
+  if (pick == nullptr || handled != 0 || g_mouse.buttons[1] != MOUSE_BUTTON_RELEASED || g_windowMgr.itemStoreWnd != nullptr) {
     return;
   }
 
