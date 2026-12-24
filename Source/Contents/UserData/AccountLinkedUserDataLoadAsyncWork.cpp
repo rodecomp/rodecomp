@@ -63,8 +63,8 @@ bool CAccountLinkedUserDataLoadAsyncWork::Execute() {
 
   std::string name = CCURLMgr::GetInstance()->ToUtf8(this->m_worldName);
   CCURLPostHander handler(this->m_url);
-  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, 4);
-  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x93E7A3A1F587CDC5ULL), name, 4);
+  handler.AddField(OBFUSCATE_KEY_TEXT("AID", 0xC52FB5FBB94FF917ULL), accountId, CURLFORM_COPYCONTENTS);
+  handler.AddField(OBFUSCATE_KEY_TEXT("WorldName", 0x93E7A3A1F587CDC5ULL), name, CURLFORM_COPYCONTENTS);
 
   if (handler.Perform() == 0) {
     this->m_response = handler.Response();
