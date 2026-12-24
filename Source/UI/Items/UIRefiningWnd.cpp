@@ -190,7 +190,7 @@ void UIRefiningWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_09902
 void UIRefiningWnd::DragAndDrop(int x, int y, std::intptr_t value) {
   const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(value);
-  if (static_cast<unsigned>(x - 109) <= 46 && static_cast<unsigned>(y - 201) <= 46 && drag->source == DRAG_ITEM_INVENTORY) {
+  if (x >= 109 && x <= 155 && y >= 201 && y <= 247 && drag->source == DRAG_ITEM_INVENTORY) {
     this->SendMsg(this, UM_REFRESHITEM, drag->id, 0, 0, 0);
   }
   g_modeMgr.GetGameMode()->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
@@ -254,7 +254,7 @@ std::uint32_t UIRefiningWnd::SelectedMaterialValue() {
 // FUNCTION: fn_09905
 int UIRefiningWnd::SlotAt(int x, int y) {
   int offsetX = x - 11;
-  if (static_cast<unsigned>(offsetX) > 242 || static_cast<unsigned>(y - 55) > 52) {
+  if (offsetX < 0 || offsetX > 242 || y < 55 || y > 107) {
     return -1;
   }
   int index = offsetX / 49;
@@ -535,7 +535,7 @@ void UIRefining_Notice::Paint() {
 // OFFSET: 0x007F72A0
 // FUNCTION: fn_09913
 void UIRefiningWnd::OnLBtnDblClk(int x, int y) {
-  if (this->item.itemIndex > 0 && static_cast<unsigned>(x - 109) <= 46 && static_cast<unsigned>(y - 201) <= 46) {
+  if (this->item.itemIndex > 0 && x >= 109 && x <= 155 && y >= 201 && y <= 247) {
     this->Reset();
   }
 }
@@ -548,7 +548,7 @@ void UIRefiningWnd::OnLBtnDown(int x, int y) {
     return;
   }
 
-  if (this->state == REFINING_STATE_READY && this->item.itemIndex > 0 && static_cast<unsigned>(x - 109) <= 46 && static_cast<unsigned>(y - 201) <= 46) {
+  if (this->state == REFINING_STATE_READY && this->item.itemIndex > 0 && x >= 109 && x <= 155 && y >= 201 && y <= 247) {
     g_modeMgr.GetGameMode()->BeginDragItem(DRAG_REFINING, this->item, 1, -1);
   }
 }
@@ -869,7 +869,7 @@ void UIRefiningWnd::OnRBtnUp(int x, int y) {
     }
   }
 
-  if (this->item.itemIndex > 0 && static_cast<unsigned>(x - 109) <= 46 && static_cast<unsigned>(y - 201) <= 46) {
+  if (this->item.itemIndex > 0 && x >= 109 && x <= 155 && y >= 201 && y <= 247) {
     UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND);
     if (window) {
       window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&this->item), 0, 0, 0);
