@@ -1658,7 +1658,7 @@ void CMsgEffect::Render(int argument) {
 // OFFSET: 0x00E512B0
 // FUNCTION: fn_24301
 void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
-  const vector3d* position = reinterpret_cast<const vector3d*>(static_cast<std::intptr_t>(b));
+  const vector3d* position = reinterpret_cast<const vector3d*>(b);
   switch (message) {
     case AM_REQ_ATTACK:
       if (this->m_type == MET_BIRD) {
@@ -1826,7 +1826,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       this->render.visible = 1;
       this->render.motionStartTime = timeGetTime();
       if (c != 0) {
-        const std::string* names = reinterpret_cast<const std::string*>(static_cast<std::intptr_t>(c));
+        const std::string* names = reinterpret_cast<const std::string*>(c);
         this->SetSpriteName(names[0].c_str());
         this->SetActionName(names[1].c_str());
       }
