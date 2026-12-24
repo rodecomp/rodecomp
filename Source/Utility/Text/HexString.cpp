@@ -5,11 +5,14 @@
 // OFFSET: 0x00AF9F80
 // FUNCTION: fn_18285
 int ParseHexString(const char* text) {
+  constexpr int prefixLength = 2;
+  constexpr int bitsPerHexDigit = 4;
+  constexpr int firstLetterDigitValue = 10;
   unsigned int value = 0;
   int index = static_cast<int>(std::strlen(text)) - 1;
-  if (index >= 2) {
+  if (index >= prefixLength) {
     int shift = 0;
-    for (; index >= 2; --index) {
+    for (; index >= prefixLength; --index) {
       const int digit = text[index];
       switch (digit) {
       case '0':
@@ -30,7 +33,7 @@ int ParseHexString(const char* text) {
       case 'D':
       case 'E':
       case 'F':
-        value += (digit - 'A' + 10) << shift;
+        value += (digit - 'A' + firstLetterDigitValue) << shift;
         break;
       case 'a':
       case 'b':
@@ -38,10 +41,10 @@ int ParseHexString(const char* text) {
       case 'd':
       case 'e':
       case 'f':
-        value += (digit - 'a' + 10) << shift;
+        value += (digit - 'a' + firstLetterDigitValue) << shift;
         break;
       }
-      shift += 4;
+      shift += bitsPerHexDigit;
     }
   }
   return value;

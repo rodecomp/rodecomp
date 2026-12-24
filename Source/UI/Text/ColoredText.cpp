@@ -27,6 +27,8 @@ unsigned char g_hexDigits[256] = {
 // OFFSET: 0x00A7CA20
 // FUNCTION: fn_16948
 const char* UIWindow::SegmentEnd(const char* text, const char* end) {
+  constexpr int hexColorDigitCount = 6;
+  constexpr DWORD reservedFlags = 0;
   if (text == nullptr) {
     return nullptr;
   }
@@ -34,10 +36,10 @@ const char* UIWindow::SegmentEnd(const char* text, const char* end) {
   const char* current = text;
 
   while (current < end) {
-    if (*current == '^' && end - current >= 6) {
+    if (*current == '^' && end - current >= hexColorDigitCount) {
       bool color = true;
 
-      for (int index = 1; index <= 6; ++index) {
+      for (int index = 1; index <= hexColorDigitCount; ++index) {
         if (!g_colorHexDigit[current[index]]) {
           color = false;
           break;
@@ -49,7 +51,7 @@ const char* UIWindow::SegmentEnd(const char* text, const char* end) {
       }
     }
 
-    current = CharNextExA(static_cast<WORD>(g_textCodePage), current, 0);
+    current = CharNextExA(static_cast<WORD>(g_textCodePage), current, reservedFlags);
   }
 
   return current;
@@ -58,16 +60,19 @@ const char* UIWindow::SegmentEnd(const char* text, const char* end) {
 // OFFSET: 0x00A81BA0
 // FUNCTION: fn_16982
 const char* UIWindow::ParseColorCode(const char* text, std::uint32_t& color) {
+  constexpr int hexRadix = 16;
+  constexpr int colorChannelBits = 8;
+  constexpr int hexColorTokenLength = 7;
   if (text == nullptr) {
     return nullptr;
   }
 
   if (*text == '^') {
-    std::uint32_t value = (static_cast<unsigned char>(g_hexDigits[text[5]] * 16 + g_hexDigits[text[6]]) << 8 |
-                           static_cast<unsigned char>(g_hexDigits[text[3]] * 16 + g_hexDigits[text[4]])) << 8 |
-                          static_cast<unsigned char>(g_hexDigits[text[1]] * 16 + g_hexDigits[text[2]]);
+    std::uint32_t value = (static_cast<unsigned char>(g_hexDigits[text[5]] * hexRadix + g_hexDigits[text[6]]) << colorChannelBits |
+                           static_cast<unsigned char>(g_hexDigits[text[3]] * hexRadix + g_hexDigits[text[4]])) << colorChannelBits |
+                          static_cast<unsigned char>(g_hexDigits[text[1]] * hexRadix + g_hexDigits[text[2]]);
     color = value;
-    return text + 7;
+    return text + hexColorTokenLength;
   }
 
   return text;

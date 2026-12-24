@@ -1786,6 +1786,7 @@ bool CUIPadding::CanHitTest() {
 // OFFSET: 0x009EAB80
 // FUNCTION: fn_52348
 void CUIProgressBar::Paint() {
+  constexpr int fullPercent = 100;
   if (this->background) {
     this->DrawBitmap(0, 0, this->background, false);
   } else {
@@ -1799,14 +1800,14 @@ void CUIProgressBar::Paint() {
 
   switch (this->direction) {
   case PROGRESS_HORIZONTAL: {
-    const int filled = this->percent * bar->image.width / 100;
+    const int filled = this->percent * bar->image.width / fullPercent;
     const int x = this->background ? (this->background->image.width - bar->image.width) / 2 : 0;
     const int y = this->background ? (this->background->image.height - bar->image.height) / 2 : 0;
     this->DrawBitmapRegion(x, y, bar, false, false, 0, 0, filled, bar->image.height);
     break;
   }
   case PROGRESS_VERTICAL: {
-    const int empty = (100 - this->percent) * bar->image.height / 100;
+    const int empty = (fullPercent - this->percent) * bar->image.height / fullPercent;
     const int x = this->background ? (this->background->image.width - bar->image.width) / 2 : 0;
     const int y = this->background ? (this->background->image.height - bar->image.height) / 2 : 0;
     this->DrawBitmapRegion(x, y + empty, bar, false, false, 0, empty, bar->image.width, bar->image.height);

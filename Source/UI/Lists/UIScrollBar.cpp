@@ -3,6 +3,7 @@
 #include "Network/TextEncoding.h"
 #include "UI/Window/UIEnums.h"
 #include "Render/Text/FontCache.h"
+#include "UI/Text/ColoredText.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/DeviceContext/DeviceContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
@@ -1332,7 +1333,7 @@ enum TabBorderOpening : int {
 void UITabControl::DrawVerticalTab(int index) {
   const int width = this->widths[index];
   const int textHeight =
-    this->VerticalTextHeight(this->labels[index].c_str(), 0, 0, this->fontSize, 0);
+    this->VerticalTextHeight(this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, 0);
   int y = 0;
   for (int previous = 0; previous < index; ++previous) {
     y += this->widths[previous] - 1;
@@ -1344,7 +1345,7 @@ void UITabControl::DrawVerticalTab(int index) {
   if (this->activeTabIndex == index) {
     this->FillTab(index, 0, y, this->geometry.width, width, this->activeFillColor);
     this->DrawTabBorder(0, y, this->geometry.width, width, this->activeBorderColor);
-    this->DrawVerticalText(textX, textY, this->labels[index].c_str(), 0, 0, this->fontSize, this->activeTextColor, 0);
+    this->DrawVerticalText(textX, textY, this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, this->activeTextColor, 0);
   } else {
     if (this->layout == TAB_BORDER_OPEN_RIGHT) {
       this->FillTab(index, 1, y, this->geometry.width, width, this->inactiveFillColor);
@@ -1355,7 +1356,7 @@ void UITabControl::DrawVerticalTab(int index) {
       this->DrawTabBorder(0, y, this->geometry.width - 1, width, this->inactiveBorderColor);
       this->FillRegion(0, y, 1, width, this->activeBorderColor);
     }
-    this->DrawVerticalText(x, textY, this->labels[index].c_str(), 0, 0, this->fontSize, this->inactiveTextColor, 0);
+    this->DrawVerticalText(x, textY, this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, this->inactiveTextColor, 0);
   }
 }
 
@@ -1394,7 +1395,7 @@ void UITabControl::DrawTabBorder(int x, int y, int width, int height, std::uint3
 void UITabControl::DrawHorizontalTab(int index) {
   const int width = this->widths[index];
   const int textWidth =
-    this->TextWidth(this->labels[index].c_str(), 0, 0, this->fontSize, 0, 0);
+    this->TextWidth(this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, 0, 0);
   int x = 0;
   for (int previous = 0; previous < index; ++previous) {
     x += this->widths[previous] - 1;
@@ -1406,7 +1407,7 @@ void UITabControl::DrawHorizontalTab(int index) {
   if (this->activeTabIndex == index) {
     this->FillTab(index, x, 0, width, this->geometry.height, this->activeFillColor);
     this->DrawTabBorder(x, 0, width, this->geometry.height, this->activeBorderColor);
-    this->DrawTextAt(textX, textY, this->labels[index].c_str(), 0, 0, this->fontSize, this->activeTextColor, 0, 0);
+    this->DrawTextAt(textX, textY, this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, this->activeTextColor, 0, 0);
   } else {
     if (this->layout == TAB_BORDER_OPEN_BOTTOM) {
       this->FillTab(index, x, 1, width, this->geometry.height, this->inactiveFillColor);
@@ -1417,7 +1418,7 @@ void UITabControl::DrawHorizontalTab(int index) {
       this->DrawTabBorder(x, 0, width, this->geometry.height - 1, this->inactiveBorderColor);
       this->FillRegion(x, 0, width, 1, this->activeBorderColor);
     }
-    this->DrawTextAt(textX, y, this->labels[index].c_str(), 0, 0, this->fontSize, this->inactiveTextColor, 0, 0);
+    this->DrawTextAt(textX, y, this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, this->inactiveTextColor, 0, 0);
   }
 }
 
