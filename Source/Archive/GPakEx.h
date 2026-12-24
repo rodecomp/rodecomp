@@ -363,6 +363,9 @@ namespace GPakEx {
 
       /* 0004 */ FixedSecureBlock<std::uint32_t, 8> m_key{};
 
+      // OFFSET: 0x00657580
+      // FUNCTION: fn_52552
+      __declspec(noinline) ~Base() override = default;
       unsigned int BlockSize() const override;
       unsigned int KeyLength() const override;
       void SetKey(std::span<const std::uint8_t> key) override;

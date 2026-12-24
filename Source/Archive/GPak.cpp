@@ -133,6 +133,10 @@ template PakHashOf<PakCrypterMap>::_Clear_guard::~_Clear_guard();
 // FUNCTION: fn_52736
 template PakHashOf<PakDecryptFunctionMap>::_Clear_guard::~_Clear_guard();
 
+// OFFSET: 0x00657810
+// FUNCTION: fn_52931
+template PakHashOf<PakArchiveKeyMap>::_Clear_guard::~_Clear_guard();
+
 // OFFSET: 0x00AEB6F0
 // FUNCTION: fn_52437
 char CGPak::SwapNibbles(char c) {

@@ -35,6 +35,10 @@ PakAuxiliary::PakAuxiliary()
 PakAuxiliary::~PakAuxiliary() {
 }
 
+// OFFSET: 0x00657530
+// FUNCTION: fn_52930
+template PakArchiveKeyMap::~unordered_map();
+
 // OFFSET: 0x00656B60
 // FUNCTION: fn_05078
 __declspec(noinline) PakUniformRandom::PakUniformRandom(int minimum, int maximum, unsigned int seed) : m_engine(seed), m_distribution(minimum, maximum) {
