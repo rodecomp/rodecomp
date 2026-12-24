@@ -141,12 +141,10 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
       output[1] = *b;
       output[2] = c;
 
-      output[0].u = state->uv[0][0];
-      output[0].v = state->uv[0][1];
-      output[1].u = state->uv[1][0];
-      output[1].v = state->uv[1][1];
-      output[2].u = state->uv[2][0];
-      output[2].v = state->uv[2][1];
+      for (int i = 0; i < 3; ++i) {
+        output[i].u = state->uv[i][0];
+        output[i].v = state->uv[i][1];
+      }
 
       if (g_overrideColor) {
         for (int corner = 0; corner < 3; ++corner) {
