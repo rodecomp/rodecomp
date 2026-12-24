@@ -2667,14 +2667,14 @@ void CGameMode::ReceiveChangeZoneServerWithHost(const unsigned char* packet) {
 
 // OFFSET: 0x00D08110
 // FUNCTION: fn_21585
-void CGameMode::ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18) {
-  const short itemId = static_cast<short>(itemIdWord);
-  ITEM_INFO item = g_session.FindMerchantPurchaseItem(static_cast<unsigned int>(itemId));
-  item.itemIndex = static_cast<std::uint32_t>(itemId);
-  item.quantity = static_cast<short>(quantityWord);
-  item.price = static_cast<std::uint32_t>(field14);
+void CGameMode::ProcessVendingSale(int time, int index, int amount, int totalPrice, int buyerGid) {
+  const short itemIndex = static_cast<short>(index);
+  ITEM_INFO item = g_session.FindMerchantPurchaseItem(static_cast<unsigned int>(itemIndex));
+  item.itemIndex = static_cast<std::uint32_t>(itemIndex);
+  item.quantity = static_cast<short>(amount);
+  item.price = static_cast<std::uint32_t>(totalPrice);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_0);
-  window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), field18, field8, 0);
+  window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), buyerGid, time, 0);
   g_session.RemoveMerchantPurchaseItem(item);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(
@@ -3659,13 +3659,13 @@ __declspec(noinline) void CGameMode::ReceiveAntiBotChallenge(int value) {
 
 // OFFSET: 0x00D79E10
 // FUNCTION: fn_22182
-__declspec(noinline) void CGameMode::ReceiveCashShopBanner(int value1, int value2, int value3) {
+__declspec(noinline) void CGameMode::ReceiveCashShopBanner(int cashPoints, int kafraPoints, int tab) {
   if (!g_windowMgr.CloseWindow(WID_CASHSHOP_WND)) {
     if (UIWindow* window = g_windowMgr.EnsureWindow(WID_CASHSHOP_WND)) {
-      window->SendMsg(nullptr, UM_SELECT_CASHSHOP_TAB, value3, 0, 0, 0);
-      window->SendMsg(nullptr, UM_SET_CASHSHOP_BALANCE, value1, value2, 0, 0);
+      window->SendMsg(nullptr, UM_SELECT_CASHSHOP_TAB, tab, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SET_CASHSHOP_BALANCE, cashPoints, kafraPoints, 0, 0);
     } else {
-      g_modeMgr.currentMode->SendMsg(MM_REQUEST_CASH_SHOP, value3, 0, 0, 0);
+      g_modeMgr.currentMode->SendMsg(MM_REQUEST_CASH_SHOP, tab, 0, 0, 0);
     }
   }
 }
@@ -5298,13 +5298,13 @@ void CGameMode::ReceiveBuyingStoreItemList(const unsigned char* packet) {
 
 // OFFSET: 0x00D5F3E0
 // FUNCTION: fn_21969
-void CGameMode::SetActorNameCard(std::uint32_t id, const char* name, const char* value1, const char* value2, const char* value3, int job) {
+void CGameMode::SetActorNameCard(std::uint32_t id, const char* name, const char* partyName, const char* guildName, const char* positionName, int job) {
   if (id == g_session.m_aid) {
     g_session.jobTitle = job;
   }
 
   std::string jobTitle = g_session.GetJobTitleString(job);
-  this->nameCard.Set(id, name, value1, value2, value3, jobTitle, std::string(""), 0);
+  this->nameCard.Set(id, name, partyName, guildName, positionName, jobTitle, std::string(""), 0);
 }
 
 // OFFSET: 0x00D79BB0
@@ -23322,7 +23322,7 @@ struct PACKET_ZC_DELETEITEM_FROM_MCSTORE2 {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::uint16_t index;
   /* 0004 */ std::uint16_t amount;
-  /* 0006 */ int price;
+  /* 0006 */ int buyerGid;
   /* 000A */ int time;
   /* 000E */ int totalPrice;
 };
@@ -23952,7 +23952,7 @@ void CGameMode::ReceiveNotifyHpToGroupmR2(const unsigned char* packet) {
 // FUNCTION: fn_47705
 void CGameMode::ProcessVendingSalePacket(const unsigned char* packet) {
   const PACKET_ZC_DELETEITEM_FROM_MCSTORE2& p = *reinterpret_cast<const PACKET_ZC_DELETEITEM_FROM_MCSTORE2*>(packet);
-  this->ProcessVendingSale(p.time, p.index, p.amount, p.totalPrice, p.price);
+  this->ProcessVendingSale(p.time, p.index, p.amount, p.totalPrice, p.buyerGid);
 }
 
 // OFFSET: 0x00D195A0

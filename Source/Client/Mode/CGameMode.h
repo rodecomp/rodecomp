@@ -649,7 +649,7 @@ public:
   void ReceiveChangeZoneServerWithHost(const unsigned char* packet);
   void IgnoreRemovedPacket10(const unsigned char* packet);
   void IgnoreRemovedPacket11(const unsigned char* packet);
-  void IgnoreRemovedPacket12(std::uint32_t accountId, int value1, int value2, int value3, int value4);
+  void IgnoreRemovedPacket12(std::uint32_t accountId, int hp, int maxHp, int sp, int maxSp);
   void ToggleWindow169(unsigned char enable);
   void RequestWindow169(unsigned char enable);
   void ShowNoticeText(std::string text);
@@ -843,7 +843,7 @@ public:
   void ReceiveSwapEquipmentList(const unsigned char* packet);
   void ReceiveStatusBonus(const unsigned char* packet);
   void ReceiveGuildMemberList(const unsigned char* packet);
-  void SetActorNameCard(std::uint32_t id, const char* name, const char* value1, const char* value2, const char* value3, int job);
+  void SetActorNameCard(std::uint32_t id, const char* name, const char* partyName, const char* guildName, const char* positionName, int job);
   void ReceiveShopName(const char* text, int shopId);
   void ReceiveFriendList(const unsigned char* packet);
   void ReceiveGuildMemberMemoList(const unsigned char* packet);
@@ -877,7 +877,7 @@ public:
   bool PickScreenTerrain(int& column, int& row);
   void ReceivePlayerRouteClear(const unsigned char* packet);
   void ReceiveAntiBotChallenge(int value);
-  void ReceiveCashShopBanner(int value1, int value2, int value3);
+  void ReceiveCashShopBanner(int cashPoints, int kafraPoints, int tab);
   void ReceiveWindow308TextEntries(unsigned char* packet);
   void ReceiveActorStateValue(std::uint32_t aid, int unused, std::int16_t value);
   void ReceiveChatEntries(unsigned char* data);
@@ -902,7 +902,7 @@ public:
   void ReceiveDispel(const unsigned char* packet);
   void ReceiveItem1758List(const unsigned char* packet);
   void ReceiveOpenedVendingItemList(const unsigned char* packet);
-  void ProcessVendingSale(int field8, int itemIdWord, int quantityWord, int field14, int field18);
+  void ProcessVendingSale(int time, int index, int amount, int totalPrice, int buyerGid);
   void ProcessVendingSalePacket(const unsigned char* packet);
   void ReceiveAddSkill(const unsigned char* data);
   void ReceiveAddSkill3(const unsigned char* data);
