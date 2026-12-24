@@ -320,7 +320,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
 
   switch (message) {
   case AM_SKILL: {
-    const ActorSkillInfo* hit = reinterpret_cast<const ActorSkillInfo*>(static_cast<std::intptr_t>(b));
+    const ActorSkillInfo* hit = reinterpret_cast<const ActorSkillInfo*>(b);
     const int skillId = hit->skillId;
     const int level = hit->level;
     const int cellX = hit->cellX;
@@ -477,7 +477,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
     }
     break;
   case AM_SKILLSTANDENTRY: {
-    const SkillUnitMessage* unit = reinterpret_cast<const SkillUnitMessage*>(static_cast<std::intptr_t>(b));
+    const SkillUnitMessage* unit = reinterpret_cast<const SkillUnitMessage*>(b);
     this->range = unit->range;
     this->skillAid = unit->aid;
     this->render.accountId = unit->aid;
@@ -910,7 +910,7 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
     }
     break;
   case AM_CHAT: {
-    const char* text = reinterpret_cast<const char*>(static_cast<std::intptr_t>(b));
+    const char* text = reinterpret_cast<const char*>(b);
     if (std::strlen(text) == 0) {
       break;
     }
