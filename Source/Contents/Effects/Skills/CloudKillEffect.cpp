@@ -79,9 +79,7 @@ void CCloudKillEffect::AddSprites() {
       const vector3d origin = {values[3] * 0.0f + values[0] * 0.0f + distance * values[6] + values[9] + static_cast<float>(x),
                                values[4] * 0.0f + values[1] * 0.0f + distance * values[7] + values[10] + 0.0f,
                                values[5] * 0.0f + values[2] * 0.0f + distance * values[8] + values[11] + static_cast<float>(z)};
-      particle->originX = origin.x;
-      particle->originY = origin.y;
-      particle->originZ = origin.z;
+      particle->origin = origin;
       rotation.MakeXRotation(GetRadian(90));
       const float speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f;
       const float acceleration = -(speed / 40.0f) * g_depthAverageHalf;
@@ -133,7 +131,7 @@ void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
     return;
   }
 
-  const vector3d& origin = *reinterpret_cast<const vector3d*>(&particle->originX);
+  const vector3d& origin = particle->origin;
   vector3d pos = {origin.x + this->positionVector.x, origin.y + this->positionVector.y, origin.z + this->positionVector.z};
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   auto& frameDelay = particle->frameDelay;
@@ -168,7 +166,7 @@ __forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* par
     return;
   }
 
-  const vector3d origin = {particle->originX, particle->originY, particle->originZ};
+  const vector3d origin = {particle->origin.x, particle->origin.y, particle->origin.z};
   const vector3d center = {this->positionVector.x, this->positionVector.y, this->positionVector.z};
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
   const float speed = particle->acceleration + particle->frameDelay;

@@ -757,14 +757,7 @@ void CEZ2STRParticle::Advance(float amount) {
 CParticle::CParticle(vector3d position, int flags) : flags(flags), position(position), motionVelocity{0.0f, 0.0f, 0.0f} {
   RenderVertex* vertex = this->vertices;
   for (int i = 4; i != 0; --i, ++vertex) {
-    vertex->x = 0;
-    vertex->y = 0;
-    vertex->z = 0;
-    vertex->rhw = 0;
-    vertex->diffuse = 0;
-    vertex->specular = 0xFF000000;
-    vertex->u = 0;
-    vertex->v = 0;
+    *vertex = {0, 0, 0, 0, 0, 0xFF000000, 0, 0};
   }
 
   vector3d* corner = this->corners;

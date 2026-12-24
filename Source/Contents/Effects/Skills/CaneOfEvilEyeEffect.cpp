@@ -86,9 +86,9 @@ CEZ2STRParticle* CCaneOfEvilEyeEffect::CreateLight(int type, const float* positi
     break;
   }
 
-  light->originX = position[0];
-  light->originY = position[1];
-  light->originZ = position[2];
+  light->origin.x = position[0];
+  light->origin.y = position[1];
+  light->origin.z = position[2];
   light->animationState = static_cast<signed char>(type);
   return light;
 }
@@ -166,7 +166,7 @@ void CCaneOfEvilEyeEffect::Finish() {
     if (state == CANE_OF_EVIL_EYE_END) {
       continue;
     }
-    *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
+    *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->origin.x);
     FreeParticle(light);
   }
 }
@@ -262,9 +262,9 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
     CEZ2STRParticle* light = *it;
     if (IsParticleActive(light) != true) {
       if (light->animationState == CANE_OF_EVIL_EYE_START) {
-        *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
+        *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->origin.x);
       } else if (light->animationState == CANE_OF_EVIL_EYE_LOOP) {
-        *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->originX);
+        *it = this->CreateLight(CANE_OF_EVIL_EYE_END, &light->origin.x);
       } else {
         *it = nullptr;
       }
@@ -276,7 +276,7 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
     CEZ2STRParticle* light = *it;
     if (light) {
       ZeroVector3d from;
-      from = vector3d{this->positionVector.x + light->originX, light->originY + this->positionVector.y, light->originZ + this->positionVector.z};
+      from = vector3d{this->positionVector.x + light->origin.x, light->origin.y + this->positionVector.y, light->origin.z + this->positionVector.z};
 
       float fromReciprocalDepth = 0.0f;
       float toReciprocalDepth = 0.0f;

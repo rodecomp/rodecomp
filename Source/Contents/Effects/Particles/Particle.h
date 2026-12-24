@@ -117,9 +117,7 @@ public:
       /* 00D8 */ float offsetZ;
     };
   };
-  /* 00DC */ float originX = 0;
-  /* 00E0 */ float originY = 0;
-  /* 00E4 */ float originZ = 0;
+  /* 00DC */ vector3d origin = {0.0f, 0.0f, 0.0f};
   /* 00E8 */ int elapsedFrames;
   /* 00EC */ int renderOptions;
   /* 00F0 */ RenderPrimitive primitive;
