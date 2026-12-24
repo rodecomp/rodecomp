@@ -57,8 +57,8 @@ struct CharacterResource {
 class FuncDrawWNDChar {
 public:
   FuncDrawWNDChar(
-    UIWindow* window, int x, int y, unsigned char sex, short job, int hairColor, short body, short head, short bottomAccessory, short topAccessory,
-    short midAccessory, int robe, unsigned char flags, int shield, int bodyStyle, int headPalette, int action, int motion, int time
+    UIWindow* window, int x, int y, unsigned char sex, short job, int headJob, short body, short head, short bottomAccessory, short topAccessory,
+    short midAccessory, int robe, unsigned char flags, int madogearType, int bodyStyle, int headPalette, int action, int motion, int time
   );
   virtual ~FuncDrawWNDChar();
   void Draw(bool option);
@@ -82,7 +82,7 @@ public:
   /* 000C */ int m_y;
   /* 0010 */ unsigned char m_sex;
   /* 0012 */ short m_job;
-  /* 0014 */ int m_hairColor;
+  /* 0014 */ int m_headJob;
   /* 0018 */ short m_body;
   /* 001A */ short m_head;
   /* 001C */ short m_bottomAccessory;
@@ -90,7 +90,7 @@ public:
   /* 0020 */ short m_midAccessory;
   /* 0024 */ int m_robe;
   /* 0028 */ unsigned char m_flags;
-  /* 002C */ int m_shield;
+  /* 002C */ int m_madogearType;
   /* 0030 */ int m_bodyStyle;
   /* 0034 */ int m_headPalette;
   /* 0038 */ int m_action;

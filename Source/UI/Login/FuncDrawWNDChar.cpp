@@ -25,11 +25,11 @@
 // OFFSET: 0x007E3860
 // FUNCTION: fn_09724
 FuncDrawWNDChar::FuncDrawWNDChar(
-  UIWindow* window, int x, int y, unsigned char sex, short job, int hairColor, short body, short head, short bottomAccessory, short topAccessory,
-  short midAccessory, int robe, unsigned char flags, int shield, int bodyStyle, int headPalette, int action, int motion, int time
+  UIWindow* window, int x, int y, unsigned char sex, short job, int headJob, short body, short head, short bottomAccessory, short topAccessory,
+  short midAccessory, int robe, unsigned char flags, int madogearType, int bodyStyle, int headPalette, int action, int motion, int time
 )
-    : m_window(window), m_x(x), m_y(y), m_sex(sex), m_job(job), m_hairColor(hairColor), m_body(body), m_head(head), m_bottomAccessory(bottomAccessory),
-      m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_flags(flags), m_shield(shield), m_bodyStyle(bodyStyle),
+    : m_window(window), m_x(x), m_y(y), m_sex(sex), m_job(job), m_headJob(headJob), m_body(body), m_head(head), m_bottomAccessory(bottomAccessory),
+      m_topAccessory(topAccessory), m_midAccessory(midAccessory), m_robe(robe), m_flags(flags), m_madogearType(madogearType), m_bodyStyle(bodyStyle),
       m_headPalette(headPalette), m_action(action), m_motion(motion), m_time(time), m_resources(), bodyPaletteName(),
       headPaletteName(), m_layers(), customRendering(0) {
   this->Initialize();
@@ -274,7 +274,7 @@ FuncDrawOffset FuncDrawWNDChar::BodyAnchorOffset(const ActionFrame* frame, bool 
     const ActionAnchor* frameAnchor = frame->anchors.data();
     if (frameAnchor->attachmentId == baseAnchor->attachmentId) {
       const int baseX = baseAnchor->x;
-      if (this->m_shield != 0) {
+      if (this->m_madogearType != 0) {
         if (keepScale == true) {
           offset.x += baseX - frameAnchor->x;
           offset.y += baseAnchor->y - frameAnchor->y;
@@ -461,9 +461,9 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
     switch (layer) {
       case WNDCHAR_LAYER_BODY: {
         int job = this->m_flags == 1 ? g_session.GetRidingJob(this->m_job) : this->m_job;
-        sprName = static_cast<const std::string&>(g_session.GetBodySprName(job, this->m_sex, this->m_body, this->m_shield));
-        actName = static_cast<const std::string&>(g_session.GetBodyActionResourceName(job, this->m_sex, this->m_body, this->m_shield));
-        this->bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(job, this->m_sex, this->m_bodyStyle, this->m_body, this->m_shield, 0));
+        sprName = static_cast<const std::string&>(g_session.GetBodySprName(job, this->m_sex, this->m_body, this->m_madogearType));
+        actName = static_cast<const std::string&>(g_session.GetBodyActionResourceName(job, this->m_sex, this->m_body, this->m_madogearType));
+        this->bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(job, this->m_sex, this->m_bodyStyle, this->m_body, this->m_madogearType, 0));
         break;
       }
       case WNDCHAR_LAYER_HEAD: {
@@ -483,9 +483,9 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
         break;
       case WNDCHAR_LAYER_ROBE_BEHIND:
       case WNDCHAR_LAYER_ROBE_FRONT:
-        if (this->m_shield == 0) {
-          sprName = g_session.GetRobeSprName(this->m_job, this->m_hairColor, this->m_sex, this->m_robe, this->m_flags, this->m_body);
-          actName = g_session.GetRobeActName(this->m_job, this->m_hairColor, this->m_sex, this->m_robe, this->m_flags, this->m_body);
+        if (this->m_madogearType == 0) {
+          sprName = g_session.GetRobeSprName(this->m_job, this->m_headJob, this->m_sex, this->m_robe, this->m_flags, this->m_body);
+          actName = g_session.GetRobeActName(this->m_job, this->m_headJob, this->m_sex, this->m_robe, this->m_flags, this->m_body);
         }
         break;
     }
