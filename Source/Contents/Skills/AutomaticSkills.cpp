@@ -15,14 +15,20 @@ namespace {
     /* 0004 */ std::int16_t level;
     /* 0006 */ std::uint32_t targetId;
   };
+
+  struct PACKET_CZ_USE_SKILL_END {
+    /* 0000 */ std::int16_t packetType;
+    /* 0002 */ std::uint16_t skillId;
+  };
 #pragma pack(pop)
 
   static_assert(sizeof(PACKET_CZ_USE_SKILL_START) == 10);
+  static_assert(sizeof(PACKET_CZ_USE_SKILL_END) == 4);
 
   // INLINED
   void Cancel(std::int16_t id, int option) {
-    const std::uint16_t packet[2] = {ID_CZ_USE_SKILL_END, static_cast<std::uint16_t>(id)};
-    GetRagConnection().Send(sizeof(packet), packet);
+    const PACKET_CZ_USE_SKILL_END packet = {ID_CZ_USE_SKILL_END, static_cast<std::uint16_t>(id)};
+    GetRagConnection().Send(sizeof(packet), &packet);
     g_session.SetOption(option, 0);
   }
 }
@@ -100,8 +106,8 @@ void AutomaticSkills::Disable(std::int16_t id) {
   if (static_cast<int>(g_session.m_options.Get(option)) == 0) {
     return;
   }
-  const std::uint16_t packet[2] = {ID_CZ_USE_SKILL_END, static_cast<std::uint16_t>(id)};
-  GetRagConnection().Send(sizeof(packet), packet);
+  const PACKET_CZ_USE_SKILL_END packet = {ID_CZ_USE_SKILL_END, static_cast<std::uint16_t>(id)};
+  GetRagConnection().Send(sizeof(packet), &packet);
   g_session.SetOption(option, 0);
 }
 
