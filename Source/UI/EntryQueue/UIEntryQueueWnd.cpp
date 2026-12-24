@@ -542,7 +542,7 @@ void UIEntryQueueWnd::Paint() {
 
 // OFFSET: 0x00BA7440
 // FUNCTION: fn_19709
-void __stdcall Nullsub429() {
+void Nullsub429() {
 }
 
 // OFFSET: 0x00BA7450
