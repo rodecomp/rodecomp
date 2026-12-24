@@ -1000,21 +1000,24 @@ int UIAchViewWnd::SendMsg(UIWindow*, int message, std::intptr_t argument1, std::
   return 0;
 }
 
+struct AchievementCompletionLess {
+  // INLINED
+  bool operator()(int left, int right) const {
+    return g_session.FindAchievementRecord(left).completedAt < g_session.FindAchievementRecord(right).completedAt;
+  }
+};
+
 // OFFSET: 0x007B8810
 // FUNCTION: fn_09250
 void UIAchListWnd::SetAchievements(std::map<int, AchievementInfo>* achievements, int mode) {
   this->ids.clear();
-
-  auto byProgress = [&](int left, int right) {
-    return g_session.FindAchievementRecord(left).completedAt < g_session.FindAchievementRecord(right).completedAt;
-  };
 
   if (mode == 0) {
     for (auto it = achievements->begin(); it != achievements->end(); ++it) {
       if (g_session.FindAchievementRecord(it->first).completed == 1) {
         this->ids.push_back(it->first);
       }
-      std::sort(this->ids.begin(), this->ids.end(), byProgress);
+      std::sort(this->ids.begin(), this->ids.end(), AchievementCompletionLess());
     }
 
     for (auto it = achievements->begin(); it != achievements->end(); ++it) {
@@ -1028,7 +1031,7 @@ void UIAchListWnd::SetAchievements(std::map<int, AchievementInfo>* achievements,
       if (record.completed == 1 && g_achievementMgr->HasReward(it->first) == 1 && record.rewarded == 0) {
         this->ids.push_back(it->first);
       }
-      std::sort(this->ids.begin(), this->ids.end(), byProgress);
+      std::sort(this->ids.begin(), this->ids.end(), AchievementCompletionLess());
     }
 
     for (auto it = achievements->begin(); it != achievements->end(); ++it) {
