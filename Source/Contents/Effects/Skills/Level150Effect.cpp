@@ -24,10 +24,7 @@ __forceinline void BuildBubbleSegmentInlined(CLevel150Effect* self, CParticle* p
 
   const int index = particle->columnIndex;
   const float radius = particle->speedParameter * g_sinTable[index * 9] * 0.15f + particle->speedParameter;
-  const int direction =
-    static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * index) +
-                     particle->angle) %
-    360;
+  const int direction = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * index + particle->angle) % 360;
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[direction];
   const float sine = g_sinTable[direction];
@@ -116,10 +113,7 @@ void CLevel150Effect::BuildBubbleSegment(CParticle* particle) {
 
   const int index = particle->columnIndex;
   const float radius = particle->speedParameter * g_sinTable[index * 9] * 0.15f + particle->speedParameter;
-  const int direction =
-    static_cast<int>(static_cast<float>(static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f) * index) +
-                     particle->angle) %
-    360;
+  const int direction = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * index + particle->angle) % 360;
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[direction];
   const float sine = g_sinTable[direction];
