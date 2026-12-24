@@ -16,6 +16,7 @@
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Window/InputFocus.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -158,9 +159,9 @@ void UISerachStoreInfoWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\";
     this->m_findButton = new UIBitmapButton();
-    this->m_findButton->SetBitmap((path + "btn_find" + ".bmp").c_str(), 0, 0);
-    this->m_findButton->SetBitmap((path + "btn_find_a" + ".bmp").c_str(), 1, 0);
-    this->m_findButton->SetBitmap((path + "btn_find_b" + ".bmp").c_str(), 2, 0);
+    this->m_findButton->SetBitmap((path + "btn_find" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->m_findButton->SetBitmap((path + "btn_find_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->m_findButton->SetBitmap((path + "btn_find_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->m_findButton->SetSize(this->m_findButton->BitmapWidth(), this->m_findButton->BitmapHeight());
     this->m_findButton->Move(this->geometry.width - 45, 56);
     this->m_findButton->SetId(ID_FIND);

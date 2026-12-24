@@ -28,6 +28,7 @@
 #include "UI/Login/UINewSelectCharWnd.h"
 
 #include "Resource/MSGSTRINGID.h"
+#include "UI/Buttons/ButtonState.h"
 #include <cstdio>
 #include <cstring>
 #include <new>
@@ -278,14 +279,14 @@ int UIHairStyleButton::SendMsg(UIWindow* sender, int message, std::intptr_t argu
     this->m_selected = argument1 != 0;
     if (previous != this->m_selected) {
       if (argument1) {
-        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", 0, 0);
-        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", 1, 0);
-        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", 2, 0);
+        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", BUTTON_STATE_NORMAL, 0);
+        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", BUTTON_STATE_HOVER, 0);
+        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", BUTTON_STATE_PRESSED, 0);
       } else {
-        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_normal.bmp", 0, 0);
-        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_over.bmp", 1, 0);
+        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_normal.bmp", BUTTON_STATE_NORMAL, 0);
+        this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_over.bmp", BUTTON_STATE_HOVER, 0);
       }
-      this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", 2, 0);
+      this->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", BUTTON_STATE_PRESSED, 0);
       this->Invalidate();
     }
     break;
@@ -322,10 +323,10 @@ int UIHairStyleButton::SendMsg(UIWindow* sender, int message, std::intptr_t argu
       }
     }
     if (this->m_preview) {
-      this->m_preview->SetBitmap(name, 0, 0);
-      this->m_preview->SetBitmap(name, 1, 0);
-      this->m_preview->SetBitmap(name, 2, 0);
-      this->m_preview->SetBitmap("유저인터페이스\\make_character_ver2\\img_hairStyle_none.bmp", 3, 0);
+      this->m_preview->SetBitmap(name, BUTTON_STATE_NORMAL, 0);
+      this->m_preview->SetBitmap(name, BUTTON_STATE_HOVER, 0);
+      this->m_preview->SetBitmap(name, BUTTON_STATE_PRESSED, 0);
+      this->m_preview->SetBitmap("유저인터페이스\\make_character_ver2\\img_hairStyle_none.bmp", BUTTON_STATE_DISABLED, 0);
     }
     this->InvalidateChildren();
     break;
@@ -375,18 +376,18 @@ void UINewMakeCharWnd::UpdatePreviewResources() {
 // FUNCTION: fn_09614
 void UINewMakeCharWnd::OnCreate(int width, int height) {
   UIBitmapButton* closeButton = new UIBitmapButton();
-  closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_normal.bmp", 0, 0);
-  closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_over.bmp", 1, 0);
-  closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_press.bmp", 2, 0);
+  closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_over.bmp", BUTTON_STATE_HOVER, 0);
+  closeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_close_press.bmp", BUTTON_STATE_PRESSED, 0);
   closeButton->SetSize(closeButton->BitmapWidth(), closeButton->BitmapHeight());
   closeButton->Move(768, 9);
   closeButton->SetId(ID_CANCEL);
   this->AddChild(closeButton);
 
   UIBmpTextButton* makeButton = new UIBmpTextButton();
-  makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_normal.bmp", 0, 0);
-  makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", 1, 0);
-  makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", 2, 0);
+  makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", BUTTON_STATE_HOVER, 0);
+  makeButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", BUTTON_STATE_PRESSED, 0);
   makeButton->SetSize(makeButton->BitmapWidth(), makeButton->BitmapHeight());
   makeButton->Move(616, 379);
   makeButton->SetText(LookupMessage(MSI_MAKECHARWND_CREATE));
@@ -397,9 +398,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->AddChild(makeButton);
 
   UIBmpTextButton* cancelButton = new UIBmpTextButton();
-  cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_normal.bmp", 0, 0);
-  cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", 1, 0);
-  cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", 2, 0);
+  cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_over.bmp", BUTTON_STATE_HOVER, 0);
+  cancelButton->SetBitmap("유저인터페이스\\make_character_ver2\\bt_make_press.bmp", BUTTON_STATE_PRESSED, 0);
   cancelButton->SetSize(cancelButton->BitmapWidth(), cancelButton->BitmapHeight());
   cancelButton->Move(25, 379);
   cancelButton->SetText(LookupMessage(MSI_MAKECHARWND_CLOSE));
@@ -416,9 +417,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->AddChild(this->m_nameEdit);
 
   UIDescriptRace* human = new UIDescriptRace(CREATION_RACE_HUMAN);
-  human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_off.bmp", 0, 0);
-  human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", 1, 0);
-  human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", 2, 0);
+  human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_off.bmp", BUTTON_STATE_NORMAL, 0);
+  human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", BUTTON_STATE_HOVER, 0);
+  human->SetBitmap("유저인터페이스\\make_character_ver2\\img_human_on.bmp", BUTTON_STATE_PRESSED, 0);
   human->SetSize(human->BitmapWidth(), human->BitmapHeight());
   human->Move(21, 36);
   this->m_raceViews[CREATION_RACE_HUMAN] = human;
@@ -434,42 +435,42 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
     doramActive = "유저인터페이스\\make_character_ver2\\img_doram_on.bmp";
     doramNormal = "유저인터페이스\\make_character_ver2\\img_doram_off.bmp";
   }
-  doram->SetBitmap(doramNormal, 0, 0);
-  doram->SetBitmap(doramActive, 1, 0);
-  doram->SetBitmap(doramActive, 2, 0);
+  doram->SetBitmap(doramNormal, BUTTON_STATE_NORMAL, 0);
+  doram->SetBitmap(doramActive, BUTTON_STATE_HOVER, 0);
+  doram->SetBitmap(doramActive, BUTTON_STATE_PRESSED, 0);
   doram->SetSize(doram->BitmapWidth(), doram->BitmapHeight());
   doram->Move(21, 202);
   this->m_raceViews[CREATION_RACE_DORAM] = doram;
   this->AddChild(doram);
 
   this->m_genderButtons[1] = new UIBitmapButton();
-  this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", 0, 0);
-  this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_over.bmp", 1, 0);
-  this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_press.bmp", 2, 0);
+  this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_genderButtons[1]->SetSize(this->m_genderButtons[1]->BitmapWidth(), this->m_genderButtons[1]->BitmapHeight());
   this->m_genderButtons[1]->Move(437, 59);
   this->m_genderButtons[1]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[1]);
 
   this->m_genderButtons[0] = new UIBitmapButton();
-  this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", 0, 0);
-  this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_over.bmp", 1, 0);
-  this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_press.bmp", 2, 0);
+  this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_press.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_genderButtons[0]->SetSize(this->m_genderButtons[0]->BitmapWidth(), this->m_genderButtons[0]->BitmapHeight());
   this->m_genderButtons[0]->Move(500, 59);
   this->m_genderButtons[0]->SetId(MAKECHAR_BUTTON_GENDER);
   this->AddChild(this->m_genderButtons[0]);
 
   if (this->m_character.sex == SEX_MALE) {
-    this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", 0, 0);
+    this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", BUTTON_STATE_NORMAL, 0);
   } else if (this->m_character.sex == SEX_FEMALE) {
-    this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", 0, 0);
+    this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", BUTTON_STATE_NORMAL, 0);
   }
 
   UIBitmapButton* leftTurn = new UIBitmapButton();
-  leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_normal.bmp", 0, 0);
-  leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_over.bmp", 1, 0);
-  leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_press.bmp", 2, 0);
+  leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_over.bmp", BUTTON_STATE_HOVER, 0);
+  leftTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_leftTurn_press.bmp", BUTTON_STATE_PRESSED, 0);
   leftTurn->SetSize(leftTurn->BitmapWidth(), leftTurn->BitmapHeight());
   leftTurn->Move(426, 179);
   leftTurn->SetId(ID_LEFT);
@@ -478,9 +479,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
   this->AddChild(leftTurn);
 
   UIBitmapButton* rightTurn = new UIBitmapButton();
-  rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_normal.bmp", 0, 0);
-  rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_over.bmp", 1, 0);
-  rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_press.bmp", 2, 0);
+  rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_normal.bmp", BUTTON_STATE_NORMAL, 0);
+  rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_over.bmp", BUTTON_STATE_HOVER, 0);
+  rightTurn->SetBitmap("유저인터페이스\\make_character_ver2\\bt_rightTurn_press.bmp", BUTTON_STATE_PRESSED, 0);
   rightTurn->SetSize(rightTurn->BitmapWidth(), rightTurn->BitmapHeight());
   rightTurn->Move(551, 179);
   rightTurn->SetId(ID_RIGHT);
@@ -498,9 +499,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
 
   for (int index = 0; index < 24; ++index) {
     this->m_hairStyleButtons[index] = new UIHairStyleButton(index, this->m_character.sex);
-    this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_normal.bmp", 0, 0);
-    this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_over.bmp", 1, 0);
-    this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", 2, 0);
+    this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_normal.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_hairStyleButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_hairStyle_select.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_hairStyleButtons[index]->SetSize(36, 37);
     this->m_hairStyleButtons[index]->SetId(MAKECHAR_BUTTON_HAIR_STYLE);
     this->m_hairStyleButtons[index]->Move((index % 4) * 38 + 606, (index / 4) * 37 + 59);
@@ -524,13 +525,13 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
     UIBmpRadioBtn* button = new UIBmpRadioBtn();
     memset(name, 0, 0x40);
     sprintf(name, "유저인터페이스\\make_character_ver2\\color%02d_off.bmp", index + 1);
-    button->SetBitmap(name, 0);
+    button->SetBitmap(name, BUTTON_STATE_NORMAL);
     memset(name, 0, 0x40);
     sprintf(name, "유저인터페이스\\make_character_ver2\\color%02d_over.bmp", index + 1);
-    button->SetBitmap(name, 1);
+    button->SetBitmap(name, BUTTON_STATE_HOVER);
     memset(name, 0, 0x40);
     sprintf(name, "유저인터페이스\\make_character_ver2\\color%02d_on.bmp", index + 1);
-    button->SetBitmap(name, 2);
+    button->SetBitmap(name, BUTTON_STATE_PRESSED);
     if (index == 0) {
       button->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
     }
@@ -703,14 +704,14 @@ int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
           }
           this->m_character.sex = static_cast<unsigned char>(index);
           if (index == 1) {
-            this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", 0, 0);
+            this->m_genderButtons[1]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_on.bmp", BUTTON_STATE_NORMAL, 0);
           } else if (index == 0) {
-            this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", 0, 0);
+            this->m_genderButtons[0]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_on.bmp", BUTTON_STATE_NORMAL, 0);
           }
         } else if (index == 1) {
-          this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", 0, 0);
+          this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_male_off.bmp", BUTTON_STATE_NORMAL, 0);
         } else if (this->m_character.sex == 0) {
-          this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", 0, 0);
+          this->m_genderButtons[index]->SetBitmap("유저인터페이스\\make_character_ver2\\bt_female_off.bmp", BUTTON_STATE_NORMAL, 0);
         }
         this->m_genderButtons[index]->Invalidate();
       }

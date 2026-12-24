@@ -37,6 +37,7 @@
 #include "Render/Renderer.h"
 #include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UISpriteButton.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/CashEmotion/UICashEmotionPiece.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/ScrollBarState.h"
@@ -302,7 +303,7 @@ __declspec(noinline) void UICashEmotionScrollWnd::UpdateScrollBars() {
   } else {
     this->horizontalBar = new (std::nothrow) UICashEmotionScrollBar();
     if (this->horizontalBar) {
-      this->horizontalBar->Configure(0, height - this->scrollBarHeight - 2, 0, width);
+      this->horizontalBar->Configure(0, height - this->scrollBarHeight - 2, SCROLLBAR_HORIZONTAL, width);
       UIWindow::AddChild(this->horizontalBar);
     }
   }
@@ -313,7 +314,7 @@ __declspec(noinline) void UICashEmotionScrollWnd::UpdateScrollBars() {
   } else {
     this->scrollBar = new (std::nothrow) UICashEmotionScrollBar();
     if (this->scrollBar) {
-      this->scrollBar->Configure(width - this->scrollBarWidth - 2, 0, 1, height);
+      this->scrollBar->Configure(width - this->scrollBarWidth - 2, 0, SCROLLBAR_VERTICAL, height);
       UIWindow::AddChild(this->scrollBar);
     }
   }
@@ -947,13 +948,13 @@ UIBitmapButton* UICashEmotionListWnd::CreateButton(int x, int y, int width, int 
   if (!button) {
     return nullptr;
   }
-  button->SetBitmap(FormatOwnedString(format, "normal").c_str(), 0, 0);
-  button->SetBitmap(FormatOwnedString(format, "over").c_str(), 1, 0);
-  button->SetBitmap(FormatOwnedString(format, "press").c_str(), 2, 0);
+  button->SetBitmap(FormatOwnedString(format, "normal").c_str(), BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap(FormatOwnedString(format, "over").c_str(), BUTTON_STATE_HOVER, 0);
+  button->SetBitmap(FormatOwnedString(format, "press").c_str(), BUTTON_STATE_PRESSED, 0);
   if (hasDisabled == true) {
     std::string name = Resolve(FormatOwnedString(format, "disable").c_str());
     if (ResourceMgr::Instance().Load(name)) {
-      button->SetBitmap(name.c_str(), 3, 0);
+      button->SetBitmap(name.c_str(), BUTTON_STATE_DISABLED, 0);
     }
   }
   button->SetSize(width, height);
@@ -986,10 +987,10 @@ void UICashEmotionListWnd::OnCreate(int width, int height) {
 
     const char* format = tabs[index];
     std::string normal = FormatOwnedString(format, "normal");
-    tab->SetBitmap(normal.c_str(), 0);
-    tab->SetBitmap(FormatOwnedString(format, "normal").c_str(), 1);
-    tab->SetBitmap(FormatOwnedString(format, "press").c_str(), 2);
-    tab->SetBitmap(FormatOwnedString(format, "disable").c_str(), 3);
+    tab->SetBitmap(normal.c_str(), BUTTON_STATE_NORMAL);
+    tab->SetBitmap(FormatOwnedString(format, "normal").c_str(), BUTTON_STATE_HOVER);
+    tab->SetBitmap(FormatOwnedString(format, "press").c_str(), BUTTON_STATE_PRESSED);
+    tab->SetBitmap(FormatOwnedString(format, "disable").c_str(), BUTTON_STATE_DISABLED);
     tab->Move(0, x);
 
     const char id = static_cast<char>(index + 1);
@@ -1582,9 +1583,9 @@ void UICashEmotionMiniWnd::OnCreate(int width, int height) {
 
   this->m_previous = new (std::nothrow) UIBitmapButton();
   if (this->m_previous) {
-    this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_normal.bmp", 0, 0);
-    this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_over.bmp", 1, 0);
-    this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_press.bmp", 2, 0);
+    this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_normal.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_previous->SetBitmap("유저인터페이스\\cashemotion\\btn_arrow_l_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->m_previous->SetSize(this->m_previous->BitmapWidth(), this->m_previous->BitmapHeight());
     this->m_previous->Move(0, 0);
     this->m_previous->SetId(CASH_EMOTION_MINI_PREVIOUS);
@@ -1593,9 +1594,9 @@ void UICashEmotionMiniWnd::OnCreate(int width, int height) {
 
   this->m_next = new (std::nothrow) UIBitmapButton();
   if (this->m_next) {
-    this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_normal.bmp", 0, 0);
-    this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_over.bmp", 1, 0);
-    this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_press.bmp", 2, 0);
+    this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_normal.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_next->SetBitmap("유저인터페이스\\cashemotion\\bth_arrow_r_press.bmp", BUTTON_STATE_PRESSED, 0);
     int buttonWidth = this->m_next->BitmapWidth();
     this->m_next->SetSize(buttonWidth, this->m_next->BitmapHeight());
     this->m_next->Move(this->geometry.width - buttonWidth, 0);

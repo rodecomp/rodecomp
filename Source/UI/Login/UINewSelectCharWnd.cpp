@@ -23,6 +23,7 @@
 #include "Contents/Actors/Pc.h"
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "UI/Buttons/UIStaticBitmap.h"
+#include "UI/Buttons/ButtonState.h"
 #include "Contents/Async/AsyncWorkMgr.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
@@ -596,12 +597,12 @@ void UINewSelectCharWnd::OnLBtnDown(int, int) {
 // OFFSET: 0x007D7750
 // FUNCTION: fn_09593
 void UINewSelectCharWnd::OnProcess() {
-  if (g_mouse.buttons[0] == 3) {
+  if (g_mouse.buttons[0] == MOUSE_BUTTON_RELEASED) {
     if (g_windowMgr.menuWnd != 0) {
       g_windowMgr.CloseWindow(WID_MENUWND);
     }
   }
-  if (g_mouse.buttons[0] != 0) {
+  if (g_mouse.buttons[0] != MOUSE_BUTTON_IDLE) {
     this->Invalidate();
   }
 
@@ -661,9 +662,9 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         g_modeMgr.currentMode->SendMsg(MM_COMMAND, LMM_TRANSFERCHARACTER, 0, 0, 0);
         this->m_gameStartPending = true;
         if (this->m_windowFC != nullptr) {
-          this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_on.bmp", 0, 0);
-          this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_on.bmp", 1, 0);
-          this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_on.bmp", 2, 0);
+          this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_on.bmp", BUTTON_STATE_NORMAL, 0);
+          this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_on.bmp", BUTTON_STATE_HOVER, 0);
+          this->m_windowFC->SetBitmap("유저인터페이스\\select_character_ver3\\bt_gameStart_on.bmp", BUTTON_STATE_PRESSED, 0);
         }
       } else {
         this->SendMsg(nullptr, UM_COMMAND, ID_MAKE, this->m_pageSlot, 0, 0);
@@ -874,17 +875,17 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 
       --this->m_page;
       if (this->m_page == 0) {
-        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_off.bmp", 0, 0);
-        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_off.bmp", 1, 0);
-        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_off.bmp", 2, 0);
+        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_off.bmp", BUTTON_STATE_NORMAL, 0);
+        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_off.bmp", BUTTON_STATE_HOVER, 0);
+        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_off.bmp", BUTTON_STATE_PRESSED, 0);
       } else {
-        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_on.bmp", 0, 0);
-        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_over.bmp", 1, 0);
-        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_press.bmp", 2, 0);
+        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_on.bmp", BUTTON_STATE_NORMAL, 0);
+        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_over.bmp", BUTTON_STATE_HOVER, 0);
+        this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_press.bmp", BUTTON_STATE_PRESSED, 0);
       }
-      this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_on.bmp", 0, 0);
-      this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_over.bmp", 1, 0);
-      this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_press.bmp", 2, 0);
+      this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_on.bmp", BUTTON_STATE_NORMAL, 0);
+      this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_over.bmp", BUTTON_STATE_HOVER, 0);
+      this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_press.bmp", BUTTON_STATE_PRESSED, 0);
       if (this->m_pageText != nullptr) {
         char pageText[16] = {};
         std::sprintf(pageText, "%d / %d", this->m_page + 1, this->m_pageCount);
@@ -938,17 +939,17 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 
       ++this->m_page;
       if (this->m_page >= this->m_pageCount - 1) {
-        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_off.bmp", 0, 0);
-        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_off.bmp", 1, 0);
-        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_off.bmp", 2, 0);
+        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_off.bmp", BUTTON_STATE_NORMAL, 0);
+        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_off.bmp", BUTTON_STATE_HOVER, 0);
+        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_off.bmp", BUTTON_STATE_PRESSED, 0);
       } else {
-        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_on.bmp", 0, 0);
-        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_over.bmp", 1, 0);
-        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_press.bmp", 2, 0);
+        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_on.bmp", BUTTON_STATE_NORMAL, 0);
+        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_over.bmp", BUTTON_STATE_HOVER, 0);
+        this->m_nextPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_right_press.bmp", BUTTON_STATE_PRESSED, 0);
       }
-      this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_on.bmp", 0, 0);
-      this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_over.bmp", 1, 0);
-      this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_press.bmp", 2, 0);
+      this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_on.bmp", BUTTON_STATE_NORMAL, 0);
+      this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_over.bmp", BUTTON_STATE_HOVER, 0);
+      this->m_prevPageButton->SetBitmap("유저인터페이스\\select_character_ver3\\bt_left_press.bmp", BUTTON_STATE_PRESSED, 0);
       if (this->m_pageText != nullptr) {
         char pageText[16] = {};
         std::sprintf(pageText, "%d / %d", this->m_page + 1, this->m_pageCount);

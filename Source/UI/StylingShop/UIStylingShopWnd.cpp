@@ -644,14 +644,14 @@ void UIDisplayCharacter::UpdateFavoriteButton(const bool& favorite) {
   }
 
   this->m_favoriteButton->m_argument = 0;
-  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 0, 0);
-  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 1, 0);
-  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 2, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", BUTTON_STATE_PRESSED, 0);
   if (favorite == true) {
     this->m_favoriteButton->m_argument = 1;
-    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 0, 0);
-    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 1, 0);
-    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 2, 0);
+    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", BUTTON_STATE_PRESSED, 0);
   }
 
   this->m_favoriteButton->Invalidate();
@@ -770,14 +770,14 @@ bool UIStylingshopTabParentWnd::IsTabVisible(unsigned int index) const {
 void UIStylingShopWnd::SetBuyEnabled(bool enabled) {
   if (!enabled) {
     this->m_buyButton->m_argument = 1;
-    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 0, 0);
-    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 1, 0);
-    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", 2, 0);
+    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_disable.bmp", BUTTON_STATE_PRESSED, 0);
   } else {
     this->m_buyButton->m_argument = 0;
-    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", 0, 0);
-    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", 1, 0);
-    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", 2, 0);
+    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", BUTTON_STATE_PRESSED, 0);
   }
 
   this->m_buyButton->Invalidate();
@@ -1637,9 +1637,9 @@ struct StyleChangeItem {
 // FUNCTION: fn_10331
 void UIStylingShopWnd::AddTab(const char* normal, const char* hover, const char* pressed, const int& id, UIStylingshopTabParentWnd* tab, const char* tooltip) {
   UIStylingShopButton* button = new (std::nothrow) UIStylingShopButton();
-  button->SetBitmap(normal, 0, 0);
-  button->SetBitmap(hover, 1, 0);
-  button->SetBitmap(pressed, 2, 0);
+  button->SetBitmap(normal, BUTTON_STATE_NORMAL, 0);
+  button->SetBitmap(hover, BUTTON_STATE_HOVER, 0);
+  button->SetBitmap(pressed, BUTTON_STATE_PRESSED, 0);
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(3, static_cast<int>(this->m_tabs.size()) * button->BitmapHeight() + 21);
   button->SetId(id);
@@ -1709,9 +1709,9 @@ void UIStylingShopWnd::OnCreate(int, int) {
   this->AddChild(this->m_preview);
 
   this->m_buyButton = new (std::nothrow) UIBitmapButton();
-  this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", 0, 0);
-  this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", 1, 0);
-  this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", 2, 0);
+  this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_out.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_buyButton->SetBitmap("유저인터페이스\\styleshop\\btn_buy_down.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_buyButton->SetSize(this->m_buyButton->BitmapWidth(), this->m_buyButton->BitmapHeight());
   this->m_buyButton->Move(396, 306);
   this->m_buyButton->SetId(ID_BUY);
@@ -2077,9 +2077,9 @@ void UIAccessoryShowCase::AddAccessories(int& loaded, int& skipped, const char* 
     g_session.IconPath(id, path, 1);
 
     UIAccBitmapButton* button = new (std::nothrow) UIAccBitmapButton();
-    button->SetBitmap(path, 0, 0);
-    button->SetBitmap(path, 1, 0);
-    button->SetBitmap(path, 2, 0);
+    button->SetBitmap(path, BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap(path, BUTTON_STATE_HOVER, 0);
+    button->SetBitmap(path, BUTTON_STATE_PRESSED, 0);
     const int columns = this->geometry.width / (button->BitmapWidth() + 7) - 1;
 
     UIStaticBitmap* frame = new UIStaticBitmap();
@@ -2241,9 +2241,9 @@ void UIMyStyleWnd::OnCreate(int, int) {
 
   for (int i = 0; i < 2; ++i) {
     this->deleteStyleButtons[i] = new (std::nothrow) UIBitmapButton();
-    this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_out.bmp", 0, 0);
-    this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_over.bmp", 1, 0);
-    this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_press.bmp", 2, 0);
+    this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->deleteStyleButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_delete_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->deleteStyleButtons[i]->SetSize(this->deleteStyleButtons[i]->BitmapWidth(), this->deleteStyleButtons[i]->BitmapHeight());
     this->deleteStyleButtons[i]->Move(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * 0.5f)) * i + 7, 4);
     this->deleteStyleButtons[i]->SetId(ID_CLOSE);
@@ -2255,9 +2255,9 @@ void UIMyStyleWnd::OnCreate(int, int) {
 
   for (int i = 0; i < 2; ++i) {
     this->rotateLeftButtons[i] = new (std::nothrow) UIBitmapButton();
-    this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_out.bmp", 0, 0);
-    this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_over.bmp", 1, 0);
-    this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_press.bmp", 2, 0);
+    this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->rotateLeftButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->rotateLeftButtons[i]->SetSize(this->rotateLeftButtons[i]->BitmapWidth(), this->rotateLeftButtons[i]->BitmapHeight());
     this->rotateLeftButtons[i]->Move(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * (static_cast<float>(i) * 0.5f + 0.25f))) - this->rotateLeftButtons[i]->BitmapWidth(), 213);
     this->rotateLeftButtons[i]->SetId(ID_LEFT);
@@ -2267,9 +2267,9 @@ void UIMyStyleWnd::OnCreate(int, int) {
     this->AddChild(this->rotateLeftButtons[i]);
 
     this->rotateRightButtons[i] = new (std::nothrow) UIBitmapButton();
-    this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_out.bmp", 0, 0);
-    this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_over.bmp", 1, 0);
-    this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_press.bmp", 2, 0);
+    this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_out.bmp", BUTTON_STATE_NORMAL, 0);
+    this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_over.bmp", BUTTON_STATE_HOVER, 0);
+    this->rotateRightButtons[i]->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_press.bmp", BUTTON_STATE_PRESSED, 0);
     this->rotateRightButtons[i]->SetSize(this->rotateRightButtons[i]->BitmapWidth(), this->rotateRightButtons[i]->BitmapHeight());
     this->rotateRightButtons[i]->Move(static_cast<int>(std::round(static_cast<float>(this->geometry.width) * (static_cast<float>(i) * 0.5f + 0.25f))), 213);
     this->rotateRightButtons[i]->SetId(ID_RIGHT);
@@ -2307,72 +2307,72 @@ void UIAccessoryCusWnd::OnCreate(int, int) {
 // FUNCTION: fn_10326
 void UIDisplayCharacter::CreateButtons() {
   UIBitmapButton* upperLeft = new (std::nothrow) UIBitmapButton();
-  upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", 0, 0);
-  upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", 1, 0);
-  upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", 2, 0);
+  upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
+  upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_HOVER, 0);
+  upperLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
   upperLeft->SetSize(upperLeft->BitmapWidth(), upperLeft->BitmapHeight());
   upperLeft->Move(11, 90);
   upperLeft->SetId(STYLINGSHOP_BUTTON_HEAD_PREV);
   this->AddChild(upperLeft);
 
   UIBitmapButton* upperRight = new (std::nothrow) UIBitmapButton();
-  upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", 0, 0);
-  upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", 1, 0);
-  upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", 2, 0);
+  upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
+  upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_HOVER, 0);
+  upperRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
   upperRight->SetSize(upperRight->BitmapWidth(), upperRight->BitmapHeight());
   upperRight->Move(231, 90);
   upperRight->SetId(STYLINGSHOP_BUTTON_HEAD_NEXT);
   this->AddChild(upperRight);
 
   UIBitmapButton* lowerLeft = new (std::nothrow) UIBitmapButton();
-  lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", 0, 0);
-  lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", 1, 0);
-  lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", 2, 0);
+  lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
+  lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_HOVER, 0);
+  lowerLeft->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
   lowerLeft->SetSize(lowerLeft->BitmapWidth(), lowerLeft->BitmapHeight());
   lowerLeft->Move(11, 117);
   lowerLeft->SetId(ID_PREVIEW);
   this->AddChild(lowerLeft);
 
   UIBitmapButton* lowerRight = new (std::nothrow) UIBitmapButton();
-  lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", 0, 0);
-  lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", 1, 0);
-  lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", 2, 0);
+  lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
+  lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_HOVER, 0);
+  lowerRight->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
   lowerRight->SetSize(lowerRight->BitmapWidth(), lowerRight->BitmapHeight());
   lowerRight->Move(231, 117);
   lowerRight->SetId(ID_NEXTVIEW);
   this->AddChild(lowerRight);
 
   this->m_favoriteButton = new (std::nothrow) UIBitmapButton();
-  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", 0, 0);
-  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off_over.bmp", 1, 0);
-  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", 2, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off.bmp", BUTTON_STATE_NORMAL, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_off_over.bmp", BUTTON_STATE_HOVER, 0);
+  this->m_favoriteButton->SetBitmap("유저인터페이스\\styleshop\\btn_favorite_on.bmp", BUTTON_STATE_PRESSED, 0);
   this->m_favoriteButton->SetSize(this->m_favoriteButton->BitmapWidth(), this->m_favoriteButton->BitmapHeight());
   this->m_favoriteButton->Move(7, 174);
   this->m_favoriteButton->SetId(ID_BOOKMARK);
   this->AddChild(this->m_favoriteButton);
 
   UIBitmapButton* refresh = new (std::nothrow) UIBitmapButton();
-  refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_out.bmp", 0, 0);
-  refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_over.bmp", 1, 0);
-  refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_press.bmp", 2, 0);
+  refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_out.bmp", BUTTON_STATE_NORMAL, 0);
+  refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_over.bmp", BUTTON_STATE_HOVER, 0);
+  refresh->SetBitmap("유저인터페이스\\styleshop\\btn_refresh_press.bmp", BUTTON_STATE_PRESSED, 0);
   refresh->SetSize(refresh->BitmapWidth(), refresh->BitmapHeight());
   refresh->Move(7, 193);
   refresh->SetId(ID_CANCEL);
   this->AddChild(refresh);
 
   UIBitmapButton* rotateLeft = new (std::nothrow) UIBitmapButton();
-  rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_out.bmp", 0, 0);
-  rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_over.bmp", 1, 0);
-  rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_press.bmp", 2, 0);
+  rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_out.bmp", BUTTON_STATE_NORMAL, 0);
+  rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_over.bmp", BUTTON_STATE_HOVER, 0);
+  rotateLeft->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_l_press.bmp", BUTTON_STATE_PRESSED, 0);
   rotateLeft->SetSize(rotateLeft->BitmapWidth(), rotateLeft->BitmapHeight());
   rotateLeft->Move(-rotateLeft->BitmapWidth() - static_cast<int>(this->geometry.width * -0.5), 212);
   rotateLeft->SetId(ID_LEFT);
   this->AddChild(rotateLeft);
 
   UIBitmapButton* rotateRight = new (std::nothrow) UIBitmapButton();
-  rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_out.bmp", 0, 0);
-  rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_over.bmp", 1, 0);
-  rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_press.bmp", 2, 0);
+  rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_out.bmp", BUTTON_STATE_NORMAL, 0);
+  rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_over.bmp", BUTTON_STATE_HOVER, 0);
+  rotateRight->SetBitmap("유저인터페이스\\styleshop\\btn_rotatearrow_r_press.bmp", BUTTON_STATE_PRESSED, 0);
   rotateRight->SetSize(rotateRight->BitmapWidth(), rotateRight->BitmapHeight());
   rotateRight->Move(static_cast<int>(this->geometry.width * 0.5), 212);
   rotateRight->SetId(ID_RIGHT);
@@ -2490,9 +2490,9 @@ void UIBasicStylingWnd::OnCreate(int, int) {
 
     UIStylingShopButton* button = new (std::nothrow) UIStylingShopButton();
     UIButton* paletteButton = button;
-    button->SetBitmap(normal, 0, 0);
-    button->SetBitmap(hover, 1, 0);
-    button->SetBitmap(pressed, 2, 0);
+    button->SetBitmap(normal, BUTTON_STATE_NORMAL, 0);
+    button->SetBitmap(hover, BUTTON_STATE_HOVER, 0);
+    button->SetBitmap(pressed, BUTTON_STATE_PRESSED, 0);
     button->SetSize(button->BitmapWidth(), button->BitmapHeight());
     button->Move((button->BitmapWidth() + 4) * (i % 4) + 108, (button->BitmapHeight() + 4) * (i / 4) + 237);
     button->SetId(STYLINGSHOP_BUTTON_PALETTE);
@@ -2501,8 +2501,8 @@ void UIBasicStylingWnd::OnCreate(int, int) {
   }
 
   UIStylingShopButton* defaultButton = new (std::nothrow) UIStylingShopButton();
-  defaultButton->SetBitmap("유저인터페이스\\styleshop\\color00_off.bmp", 0, 0);
-  defaultButton->SetBitmap("유저인터페이스\\styleshop\\color00_on.bmp", 2, 0);
+  defaultButton->SetBitmap("유저인터페이스\\styleshop\\color00_off.bmp", BUTTON_STATE_NORMAL, 0);
+  defaultButton->SetBitmap("유저인터페이스\\styleshop\\color00_on.bmp", BUTTON_STATE_PRESSED, 0);
   defaultButton->SetSize(defaultButton->BitmapWidth(), defaultButton->BitmapHeight());
   defaultButton->Move(77, 256);
   defaultButton->SetId(STYLINGSHOP_BUTTON_PALETTE);
@@ -2538,9 +2538,9 @@ void UICostumeChangeWnd::OnCreate(int, int) {
   this->AddChild(this->m_showInfo);
 
   UIBitmapButton* previous = new UIBitmapButton();
-  previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", 0, 0);
-  previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", 1, 0);
-  previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", 2, 0);
+  previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
+  previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_HOVER, 0);
+  previous->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_l_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
   previous->SetSize(previous->BitmapWidth(), previous->BitmapHeight());
   previous->Move(19, 248);
   previous->SetId(STYLINGSHOP_BUTTON_JOB_PREV);
@@ -2548,9 +2548,9 @@ void UICostumeChangeWnd::OnCreate(int, int) {
   this->AddChild(previous);
 
   UIBitmapButton* next = new UIBitmapButton();
-  next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", 0, 0);
-  next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", 1, 0);
-  next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", 2, 0);
+  next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_out.bmp", BUTTON_STATE_NORMAL, 0);
+  next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_HOVER, 0);
+  next->SetBitmap("유저인터페이스\\styleshop\\arrow_chr_r_upper_over.bmp", BUTTON_STATE_PRESSED, 0);
   next->SetSize(next->BitmapWidth(), next->BitmapHeight());
   next->Move(220, 248);
   next->SetId(STYLINGSHOP_BUTTON_JOB_NEXT);
