@@ -88,13 +88,14 @@ bool CRotateLineEffect::IsAlive() {
 // OFFSET: 0x00B74C20
 // FUNCTION: fn_46216
 void CRotateLineEffect::UpdateVertices(CParticle* particle) {
+  constexpr int segmentCount = 21;
   if (!particle) {
     return;
   }
   const int segment = particle->columnIndex;
-  const int step = static_cast<int>(particle->angleParameter / 21.0f);
+  const int step = static_cast<int>(particle->angleParameter / static_cast<float>(segmentCount));
   int angle = static_cast<int>(step * segment + particle->angle) % 360;
-  if (particle->angleParameter == 360 && segment == 20) {
+  if (particle->angleParameter == 360 && segment == segmentCount - 1) {
     angle = static_cast<int>(particle->angle);
   }
   const float cosine = g_cosTable[angle];
