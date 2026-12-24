@@ -10,12 +10,14 @@
 #include "Script/LuaScript.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UICheckBox.h"
+#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Party/UISeekPartyWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowManagerWindows.h"
+#include "UI/Window/UIResizer.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
@@ -146,7 +148,7 @@ int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
     }
 
     this->Move(this->m_saved->x, this->m_saved->y);
-    this->SendMsg(nullptr, UM_RESIZE, 3, this->m_saved->width, this->m_saved->height, 0);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->m_saved->width, this->m_saved->height, 0);
     this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     break;
   case UM_COMBOBOX_SELECTED:
@@ -326,9 +328,9 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\";
     this->confirmButton = new UIBitmapButton();
-    this->confirmButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), 0, 0);
-    this->confirmButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), 1, 0);
-    this->confirmButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), 2, 0);
+    this->confirmButton->SetBitmap((path + "btn_ok" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->confirmButton->SetBitmap((path + "btn_ok_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->confirmButton->SetBitmap((path + "btn_ok_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->confirmButton->SetSize(this->confirmButton->BitmapWidth(), this->confirmButton->BitmapHeight());
     this->confirmButton->Move(this->geometry.width - 93, this->geometry.height - 24);
     this->confirmButton->SetId(ID_OK);
@@ -338,9 +340,9 @@ void UISeekPartyMBWnd::OnCreate(int width, int height) {
   {
     std::string path = "유저인터페이스\\";
     this->cancelButton = new UIBitmapButton();
-    this->cancelButton->SetBitmap((path + "btn_cancel" + ".bmp").c_str(), 0, 0);
-    this->cancelButton->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), 1, 0);
-    this->cancelButton->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), 2, 0);
+    this->cancelButton->SetBitmap((path + "btn_cancel" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
+    this->cancelButton->SetBitmap((path + "btn_cancel_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
+    this->cancelButton->SetBitmap((path + "btn_cancel_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
     this->cancelButton->SetSize(this->cancelButton->BitmapWidth(), this->cancelButton->BitmapHeight());
     this->cancelButton->Move(this->geometry.width - 46, this->geometry.height - 24);
     this->cancelButton->SetId(ID_CANCEL);
