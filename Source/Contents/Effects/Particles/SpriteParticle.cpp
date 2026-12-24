@@ -180,7 +180,7 @@ void CSpriteParticle::Draw(char mode) {
 
     const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
     SpriteAtlasRecord record{};
-    CTexture* texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    CTexture* texture = image->surface;
     if (!texture) {
       texture = g_renderer->atlas.Find(image, sprite->palette, record);
       if (!texture) {
@@ -189,9 +189,9 @@ void CSpriteParticle::Draw(char mode) {
     } else {
       record.u0 = 0.0f;
       record.v0 = 0.0f;
-      const CTexture* widthTexture = static_cast<const CTexture*>(image->surface);
+      const CTexture* widthTexture = image->surface;
       record.u1 = static_cast<float>(widthTexture->ImageWidth()) / static_cast<float>(widthTexture->TextureWidth());
-      const CTexture* heightTexture = static_cast<const CTexture*>(image->surface);
+      const CTexture* heightTexture = image->surface;
       record.v1 = static_cast<float>(heightTexture->ImageHeight()) / static_cast<float>(heightTexture->TextureHeight());
     }
 

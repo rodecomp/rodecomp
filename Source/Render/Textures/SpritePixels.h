@@ -5,6 +5,8 @@
 #include <cstdint>
 #include <span>
 
+class CTexture;
+
 struct SpriteCellColor {
   /* 0000 */ std::uint8_t red;
   /* 0001 */ std::uint8_t green;
@@ -35,7 +37,7 @@ struct SpriteRleImage {
   /* 0002 */ std::int16_t height;
   /* 0004 */ std::int16_t doubleWidth;
   /* 0006 */ std::int16_t doubleHeight;
-  /* 0008 */ const void* surface;
+  /* 0008 */ CTexture* surface;
   /* 000C */ const std::uint8_t* runs;
 
   SpriteRleImage() : width(0), height(0), doubleWidth(0), doubleHeight(0), surface(nullptr), runs(nullptr) {}

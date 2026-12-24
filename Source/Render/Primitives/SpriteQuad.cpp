@@ -30,7 +30,7 @@ namespace {
 // FUNCTION: fn_10110
 RenderPrimitive* CCharacterRender::BuildSpriteQuad(const SpriteQuad& quad, const std::uint32_t* palette, int blend, float offsetX, float offsetY) const {
   SpriteAtlasRecord record{};
-  CTexture* texture = static_cast<CTexture*>(const_cast<void*>(quad.image->surface));
+  CTexture* texture = quad.image->surface;
   const SpriteRleImage* image = quad.image;
   if (!texture) {
     texture = g_renderer->atlas.Find(image, palette, record);
@@ -40,10 +40,10 @@ RenderPrimitive* CCharacterRender::BuildSpriteQuad(const SpriteQuad& quad, const
   } else {
     record.u0 = 0.0f;
     record.v0 = 0.0f;
-    record.u1 = static_cast<float>(static_cast<const CTexture*>(image->surface)->ImageWidth()) /
-                static_cast<float>(static_cast<const CTexture*>(image->surface)->TextureWidth());
-    record.v1 = static_cast<float>(static_cast<const CTexture*>(image->surface)->ImageHeight()) /
-                static_cast<float>(static_cast<const CTexture*>(image->surface)->TextureHeight());
+    record.u1 = static_cast<float>(image->surface->ImageWidth()) /
+                static_cast<float>(image->surface->TextureWidth());
+    record.v1 = static_cast<float>(image->surface->ImageHeight()) /
+                static_cast<float>(image->surface->TextureHeight());
   }
 
   const float bottomZ = RhwToDepth(quad.bottomRhw);

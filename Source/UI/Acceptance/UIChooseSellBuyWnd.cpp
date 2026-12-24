@@ -1048,7 +1048,7 @@ void UIMonsterDisplayWnd::Paint() {
         texture = g_renderer->atlas.Insert(image, palette, record);
       }
     } else {
-      texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+      texture = image->surface;
     }
 
     int width = image->width;

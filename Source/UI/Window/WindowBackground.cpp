@@ -115,7 +115,7 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
       texture = g_renderer->atlas.Insert(image, sprite->palette, record);
     }
   } else {
-    texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    texture = image->surface;
   }
 
   const std::uint32_t color = overlay ? this->Color() : 0;

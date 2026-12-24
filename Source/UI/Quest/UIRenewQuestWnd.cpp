@@ -144,7 +144,7 @@ void UINpcSprWnd::Paint() {
           texture = g_renderer->atlas.Insert(image, palette, record);
         }
       } else {
-        texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+        texture = image->surface;
       }
 
       if (image->width != this->geometry.width || image->height != this->geometry.height) {

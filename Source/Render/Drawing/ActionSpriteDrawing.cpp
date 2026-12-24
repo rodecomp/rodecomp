@@ -68,7 +68,7 @@ static __forceinline void DrawSpriteInl(
         texture = g_renderer->atlas.Insert(image, sprite->palette, record);
       }
     } else {
-      texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+      texture = image->surface;
     }
     primitive->texture = texture;
 

@@ -43,7 +43,7 @@ void UIWindow::AddSpriteCellOverlay(
       texture = g_renderer->atlas.Insert(image, palette, record);
     }
   } else {
-    texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    texture = image->surface;
     record.u1 = static_cast<float>(image->width) / static_cast<float>(texture->TextureWidth());
     record.v1 = static_cast<float>(image->height) / static_cast<float>(texture->TextureHeight());
   }
@@ -147,7 +147,7 @@ void UIWindow::AddRotatedSpriteCellOverlay(
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   SpriteAtlasRecord record{};
 
-  CTexture* texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+  CTexture* texture = image->surface;
   if (!texture) {
     texture = g_renderer->atlas.Find(image, palette, record);
     if (!texture) {

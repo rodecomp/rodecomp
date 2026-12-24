@@ -219,7 +219,7 @@ void UIRoMapWnd::DrawKafraIcon(ScreenPoint point) {
       texture = g_renderer->atlas.Insert(image, palette, record);
     }
   } else {
-    texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    texture = image->surface;
   }
 
   const int height = static_cast<int>(image->height * scale);

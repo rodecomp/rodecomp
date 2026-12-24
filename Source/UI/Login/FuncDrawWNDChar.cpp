@@ -172,7 +172,7 @@ void FuncDrawWNDChar::DrawLayer(int layer, const CharacterResource& resource, co
       texture = g_renderer->atlas.Insert(image, palette, record);
     }
   } else {
-    texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    texture = image->surface;
   }
 
   x += this->m_x + cell.x;

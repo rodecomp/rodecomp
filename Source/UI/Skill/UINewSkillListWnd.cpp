@@ -268,7 +268,7 @@ void UINewSkillListWnd::DrawCharacter() {
         texture = g_renderer->atlas.Insert(image, palette, record);
       }
     } else {
-      texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+      texture = image->surface;
     }
 
     const int y = offsetY - 25 + cell.y + this->geometry.height;

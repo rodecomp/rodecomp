@@ -225,7 +225,7 @@ void CSprRes::Unload() {
       if (type == 0) {
         delete[] (*image)->runs;
       } else if ((*image)->surface) {
-        delete static_cast<const CTexture*>((*image)->surface);
+        delete (*image)->surface;
         (*image)->surface = nullptr;
       }
 

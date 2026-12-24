@@ -816,7 +816,7 @@ void CDCBitmap::DrawScaledSprite(
         surface = g_renderer->atlas.Insert(image, palette, record);
       }
     } else {
-      surface = static_cast<CSurface*>(const_cast<void*>(image->surface));
+      surface = image->surface;
     }
 
     if (!surface) {

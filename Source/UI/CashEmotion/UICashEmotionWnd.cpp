@@ -2630,7 +2630,7 @@ void UICashEmotionSprBtn::PaintSelected() {
         texture = g_renderer->atlas.Insert(image, palette, record);
       }
     } else {
-      texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+      texture = image->surface;
     }
 
     if (!texture) {
@@ -2779,7 +2779,7 @@ void UIHeadsprButton::Paint() {
       texture = g_renderer->atlas.Insert(image, palette, record);
     }
   } else {
-    texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+    texture = image->surface;
   }
 
   if (!texture) {
@@ -2833,7 +2833,7 @@ void UISpriteButton::Paint() {
         texture = g_renderer->atlas.Insert(image, palette, record);
       }
     } else {
-      texture = static_cast<CTexture*>(const_cast<void*>(image->surface));
+      texture = image->surface;
     }
 
     int x;
