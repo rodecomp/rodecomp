@@ -11,7 +11,7 @@
 
 class CTexture;
 struct RenderCommand;
-struct RenderVertex;
+struct GrannyPNT332Vertex;
 
 enum GrannyRenderState : int {
   GRANNY_RENDER_ACTIVE = 0,
@@ -36,7 +36,7 @@ public:
   void ProcessMotionWithDist() override;
   int GetAttackMotion() override;
   void Unused6860(int value);
-  void LaunchDragonSmoke(int mesh, const struct GrannyPNT332Vertex* source, int argument3, int argument4, int argument5);
+  void LaunchDragonSmoke(int mesh, const GrannyPNT332Vertex* source, int argument3, int argument4, int argument5);
   void Unused7950(int value);
   void SetSprAct(int job, int value, int unused) override;
   void Render(int argument) override;
@@ -53,7 +53,7 @@ public:
   /* 0414 */ C3dGrannyModelRes* model;
   /* 0418 */ granny_model_instance* instance;
   /* 041C */ RenderCommand* commands[30];
-  /* 0494 */ RenderVertex* vertices[30];
+  /* 0494 */ GrannyPNT332Vertex* vertices[30];
   /* 050C */ granny_system_clock clock;
   /* 051C */ granny_system_clock lastClock;
   /* 052C */ float motionProgress;

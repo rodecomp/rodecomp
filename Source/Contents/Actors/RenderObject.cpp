@@ -3514,12 +3514,12 @@ void C3dGrannyGameActor::SetSprAct(int job, int value, int) {
       ::operator delete(previous, 0x28);
     }
 
-    RenderVertex* previousVertices = nullptr;
+    GrannyPNT332Vertex* previousVertices = nullptr;
     if (this->vertices[mesh] != nullptr) {
       previousVertices = this->vertices[mesh];
     }
-    this->vertices[mesh] = new RenderVertex[this->model->GetTriangleCount(mesh) * 3];
-    std::memset(this->vertices[mesh], 0, this->model->GetTriangleCount(mesh) * 3 * sizeof(RenderVertex));
+    this->vertices[mesh] = new GrannyPNT332Vertex[this->model->GetTriangleCount(mesh) * 3];
+    std::memset(this->vertices[mesh], 0, this->model->GetTriangleCount(mesh) * 3 * sizeof(GrannyPNT332Vertex));
     if (previousVertices != nullptr) {
       delete[] previousVertices;
     }
@@ -3663,8 +3663,8 @@ void CGrannyCorpse3d::Load() {
   for (int mesh = 0; mesh < this->model->instance->meshCount; ++mesh) {
     this->commands[mesh] = new ModelRenderCommand();
     this->commands[mesh]->AllocateTriangles(this->model->GetTriangleCount(mesh));
-    this->vertices[mesh] = new RenderVertex[this->model->GetTriangleCount(mesh) * 3];
-    std::memset(this->vertices[mesh], 0, this->model->GetTriangleCount(mesh) * 3 * sizeof(RenderVertex));
+    this->vertices[mesh] = new GrannyPNT332Vertex[this->model->GetTriangleCount(mesh) * 3];
+    std::memset(this->vertices[mesh], 0, this->model->GetTriangleCount(mesh) * 3 * sizeof(GrannyPNT332Vertex));
   }
 
   this->startClock = GrannyGetSystemSeconds();
@@ -4389,7 +4389,7 @@ void C3dGrannyGameActor::RenderCached(const matrix& view) {
   for (int mesh = 0; mesh < this->model->instance->meshCount; ++mesh) {
     const GrannyPNT332Vertex* source = static_cast<const GrannyPNT332Vertex*>(this->model->GetRigidVertices(mesh));
     if (!source) {
-      source = reinterpret_cast<const GrannyPNT332Vertex*>(this->vertices[mesh]);
+      source = this->vertices[mesh];
       if (!source) {
         continue;
       }

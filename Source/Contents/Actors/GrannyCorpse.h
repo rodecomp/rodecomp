@@ -20,7 +20,7 @@ public:
   /* 0020 */ granny_model_instance* instance;
   /* 0024 */ granny_control* control;
   /* 0028 */ RenderCommand* commands[30];
-  /* 00A0 */ RenderVertex* vertices[30];
+  /* 00A0 */ GrannyPNT332Vertex* vertices[30];
   /* 0118 */ granny_system_clock clock;
   /* 0128 */ granny_system_clock startClock;
   /* 0138 */ float animationTime;
