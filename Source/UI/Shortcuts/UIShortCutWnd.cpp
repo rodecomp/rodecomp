@@ -49,6 +49,7 @@
 #include "Network/Packets/PacketLengths.h"
 #include "Client/Application/Launcher.h"
 #include "Client/Replay/Replay.h"
+#include "Client/Session/SessionOptionId.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "UI/Navigation/UINavigationWnd.h"
 #include "Utility/Text/FormatString.h"
@@ -393,7 +394,7 @@ __forceinline void UIShortCutWnd::RestoreLayout(NormalItemSlotWindow* value) {
 int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_USE_SHORTEN_ITEM: {
-    if (g_session.GetOption(5) > 0) {
+    if (g_session.GetOption(SESSION_OPTION_ACTORINIT_PENDING) > 0) {
       return 0;
     }
 
@@ -466,7 +467,7 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   }
 
   case UM_REFRESHITEM: {
-    const int bank = g_session.GetOption(10);
+    const int bank = g_session.GetOption(SESSION_OPTION_SHORTCUT_BANK);
     std::list<ShortcutCooldownRecord>& cooldowns = g_session.m_requestTimers;
     for (int index = 0; index < 36; ++index) {
       NormalItemSlot*& slot = this->m_slots[index];
@@ -783,7 +784,7 @@ void UIRoMapWnd::OnLBtnUp(int x, int y) {
     }
 
     g_navigationManager.expandedMap = false;
-    g_navigationManager.SearchNavigation(name, 0, false);
+    g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, false);
     if (g_windowMgr.navigationWnd) {
       g_windowMgr.navigationWnd->SelectRoute(0);
       g_windowMgr.navigationWnd->SelectRouteNode(0);
@@ -1567,7 +1568,7 @@ void UINewChatWnd::OnCreate(int width, int height) {
   this->m_inputResizer = new UIResizer();
   this->m_inputResizer->SetBitmapName("유저인터페이스\\basic_interface\\dialog_mid.bmp");
   this->m_inputResizer->SetSize(this->m_inputResizer->geometry.width, this->m_inputResizer->geometry.height);
-  this->m_inputResizer->SetDirection(0);
+  this->m_inputResizer->SetDirection(RESIZE_LEFT);
   this->m_inputResizer->Move(2, this->geometry.height - this->m_inputResizer->geometry.height);
   this->AddChild(this->m_inputResizer);
 
@@ -1596,7 +1597,7 @@ void UINewChatWnd::OnCreate(int width, int height) {
 
   UIResizer* splitter = new UIResizer();
   splitter->SetSize(this->geometry.width - 26, 6);
-  splitter->SetDirection(2);
+  splitter->SetDirection(RESIZE_TOP);
   splitter->Move(3, this->m_inputOffsetY);
   splitter->SetColors(0xFFFF00FF, 0xFFFF00FF);
   this->AddChild(splitter);
