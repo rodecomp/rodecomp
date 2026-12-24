@@ -1847,7 +1847,7 @@ void UINavigationV4Wnd::SelectRouteNode(int node) {
 // OFFSET: 0x005C9D00
 // FUNCTION: fn_03635
 void UINavigationV4Wnd::SetRoadIcon(int slot) {
-  if (static_cast<unsigned>(slot - 1) > 7) {
+  if (slot < 1 || slot > 8) {
     return;
   }
 
