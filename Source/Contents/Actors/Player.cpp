@@ -4839,6 +4839,13 @@ void CPlayer::SendMsg(
   }
 }
 
+// INLINED
+static void MatrixMult(vector3d& out, const vector3d& v, const matrix& m) {
+  out.x = v.x * m.v11 + v.y * m.v21 + v.z * m.v31 + m.v41;
+  out.y = v.x * m.v12 + v.y * m.v22 + v.z * m.v32 + m.v42;
+  out.z = v.x * m.v13 + v.y * m.v23 + v.z * m.v33 + m.v43;
+}
+
 // OFFSET: 0x00DAC750
 // FUNCTION: fn_22596
 void CGrannyPc::RenderModel(
@@ -4871,9 +4878,10 @@ void CGrannyPc::RenderModel(
 
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
-  rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
+  const float radians = (this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f;
+  rotation.AppendYRotation(radians);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
-  vector3d position;
+  ZeroVector3d position;
   position = this->placement.position;
   position.x -= 2.0f;
   position.z -= 2.0f;
@@ -4887,15 +4895,10 @@ void CGrannyPc::RenderModel(
   bool attached = false;
   matrix inverse;
   inverse.MakeInverse(view);
-  const auto transformDirection = [&](const GrannyPcLight& src) {
-    return vector3d{
-      src.direction.x * inverse.values[0] + src.direction.y * inverse.values[3] + src.direction.z * inverse.values[6] + inverse.values[9],
-      src.direction.x * inverse.values[1] + src.direction.y * inverse.values[4] + src.direction.z * inverse.values[7] + inverse.values[10],
-      src.direction.x * inverse.values[2] + src.direction.y * inverse.values[5] + inverse.values[8] * src.direction.z + inverse.values[11]
-    };
-  };
-  const vector3d direction = transformDirection(light);
-  const float scale = 1.0f / SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z);
+  vector3d direction;
+  MatrixMult(direction, light.direction, inverse);
+  const float squaredLength = direction.y * direction.y + direction.x * direction.x + direction.z * direction.z;
+  const float scale = 1.0f / SquareRoot(squaredLength);
   const float lightX = scale * direction.x;
   const float lightY = scale * direction.y;
   const float lightZ = scale * direction.z;
@@ -4907,7 +4910,7 @@ void CGrannyPc::RenderModel(
   bounds.bottom = 0.0f;
   bounds.offset = reciprocalDepth;
 
-  for (int mesh = 0; model->instance->meshCount - 1 >= mesh; ++mesh) {
+  for (int mesh = 0; mesh < model->instance->meshCount; ++mesh) {
     if (layer == 0) {
       model->deformBuffer = this->vertices[mesh];
     } else {
