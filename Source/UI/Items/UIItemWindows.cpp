@@ -5776,7 +5776,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
     if (item.quantity > 0) {
       const long long pending = g_session.GetMerchantHopeToSellItemTotalPrice();
       if (this->buyingStore) {
-        const long long cost = static_cast<int>(drag.price) * item.quantity;
+        const long long cost = drag.price * item.quantity;
         if (g_session.m_zeny + cost + pending <= 0x7FFFFFFF) {
           g_session.AddMerchantHopeToSellItem(item);
           g_session.RemoveMerchantMyShopItem(item, 2, 1);
@@ -5788,7 +5788,7 @@ int UIMerchantItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intpt
           g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
           g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_OVER_OR_LOW_MONEY)), 255, 0, 0, 0);
         }
-      } else if (g_session.m_zeny >= static_cast<long long>(item.quantity) * static_cast<int>(drag.price) + pending) {
+      } else if (g_session.m_zeny >= static_cast<long long>(item.quantity) * drag.price + pending) {
         g_session.AddMerchantHopeToSellItem(item);
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       } else {
@@ -8276,7 +8276,7 @@ void UIItemPurchaseWnd::Paint() {
     this->DrawItemAndQuantity(x, top + 21, *it, 0, 0);
 
     int nameWidth = 110;
-    const int amount = static_cast<int>(it->price);
+    const int amount = it->price;
     if (amount != static_cast<int>(it->realPrice)) {
       if (amount >= 10000) {
         nameWidth = 45;
@@ -8323,7 +8323,7 @@ void UIItemPurchaseWnd::Paint() {
       const char* grouped = FormatGroupedInteger(static_cast<int>(it->realPrice), price, 64);
       length = sprintf(text, " %d -> %s %s", it->price, grouped, currency);
     } else {
-      const char* grouped = FormatGroupedInteger(static_cast<int>(it->price), price, 64);
+      const char* grouped = FormatGroupedInteger(it->price, price, 64);
       length = sprintf(text, " %s %s", grouped, currency);
     }
     this->DrawRightAlignedText(this->geometry.width - 18, top + 29, text, length, 0, 12, 0, 0);
@@ -8412,7 +8412,7 @@ void UIItemSellWnd::Paint() {
     this->DrawItemAndQuantity(x, top + 21, *it, 0, 0);
 
     int nameWidth = 100;
-    const int amount = static_cast<int>(it->price);
+    const int amount = it->price;
     if (amount != it->realPrice) {
       if (amount >= 10000) {
         nameWidth = 45;
@@ -8440,7 +8440,7 @@ void UIItemSellWnd::Paint() {
     if (it->price != it->realPrice) {
       length = sprintf(text, " %d -> %s Zeny", it->price, FormatGroupedInteger(it->realPrice, price, 64));
     } else {
-      length = sprintf(text, " %s Zeny", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
+      length = sprintf(text, " %s Zeny", FormatGroupedInteger(it->price, price, 64));
     }
     this->DrawRightAlignedText(this->geometry.width - 18, top + 29, text, length, 0, 12, 0, 0);
 
@@ -8526,7 +8526,7 @@ void UIItemShopWnd::Paint() {
     this->DrawItemAndQuantity(x, top + 21, *it, 0, 0);
 
     int nameWidth = 100;
-    const int amount = static_cast<int>(it->price);
+    const int amount = it->price;
     if (amount != it->realPrice) {
       if (amount >= 10000) {
         nameWidth = 45;
@@ -8569,7 +8569,7 @@ void UIItemShopWnd::Paint() {
       const char* grouped = FormatGroupedInteger(it->realPrice, price, 64);
       length = sprintf(text, " %d -> %s %s", it->price, grouped, currency);
     } else {
-      const char* grouped = FormatGroupedInteger(static_cast<int>(it->price), price, 64);
+      const char* grouped = FormatGroupedInteger(it->price, price, 64);
       length = sprintf(text, " %s %s", grouped, currency);
     }
     this->DrawRightAlignedText(this->geometry.width - 18, top + 29, text, length, 0, 12, 0, 0);
@@ -8771,7 +8771,7 @@ void UIMerchantItemPurchaseWnd::Paint() {
     if (it->price != it->realPrice) {
       length = sprintf(text, " %d -> %s Zeny", it->price, FormatGroupedInteger(it->realPrice, price, 64));
     } else {
-      length = sprintf(text, " %s Zeny", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
+      length = sprintf(text, " %s Zeny", FormatGroupedInteger(it->price, price, 64));
     }
     this->DrawRightAlignedText(this->geometry.width - 18, top + 29, text, length, 0, 12, 0, 0);
     ++visible;
@@ -9553,10 +9553,10 @@ void UIMerchantItemShopWnd::Paint() {
     if (it->price != it->realPrice) {
       sprintf(text, " %d -> %s ", it->price, FormatGroupedInteger(it->realPrice, price, 128));
     } else {
-      sprintf(text, " %s ", FormatGroupedInteger(static_cast<int>(it->price), price, 128));
+      sprintf(text, " %s ", FormatGroupedInteger(it->price, price, 128));
     }
     width += this->TextWidth(text, 0, 0, 12, 0, 0);
-    this->DrawAmount(static_cast<int>(it->price), text, this->geometry.width - width - 18, top + 29);
+    this->DrawAmount(it->price, text, this->geometry.width - width - 18, top + 29);
 
     int nameWidth = this->geometry.width - width - left - 66;
     if (nameWidth > 130) {

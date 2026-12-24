@@ -180,7 +180,7 @@ void UIParaResultWnd::OnLBtnDown(int x, int y) {
 }
 
 // INLINED
-static void SetPriceChange(std::string& text, const std::string& name, const std::uint32_t& price, const char* amount) {
+static void SetPriceChange(std::string& text, const std::string& name, const int& price, const char* amount) {
   text = static_cast<const std::string&>(FormatOwnedString("%s %d -> %s Zeny", name.c_str(), price, amount));
 }
 
@@ -895,7 +895,7 @@ void UIParaResultWnd::Paint() {
     if (it->price != it->realPrice) {
       length = sprintf(text, " %d -> %s Z", it->price, FormatGroupedInteger(it->realPrice, price, 64));
     } else {
-      length = sprintf(text, " %s Z", FormatGroupedInteger(static_cast<int>(it->price), price, 64));
+      length = sprintf(text, " %s Z", FormatGroupedInteger(it->price, price, 64));
     }
     this->DrawRightAlignedText(this->geometry.width - 18, top + 29, text, length, 0, 12, 0, 0);
 

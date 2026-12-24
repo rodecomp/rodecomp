@@ -624,7 +624,7 @@ void CStoveMgr::StartPurchase(const std::vector<ITEM_INFO>& items) {
   for (const ITEM_INFO& item : items) {
     Stove::PCSDK::IAP::StovePCOrderProduct orderProduct;
     orderProduct.SetProductId(item.productId);
-    reinterpret_cast<Stove::PCSDK::IAP::StovePCChargeInfo&>(orderProduct).SetChargeDisplayDeductVal(static_cast<int>(item.price));
+    reinterpret_cast<Stove::PCSDK::IAP::StovePCChargeInfo&>(orderProduct).SetChargeDisplayDeductVal(item.price);
     reinterpret_cast<Stove::PCSDK::IAP::StovePCChargeInfo&>(orderProduct).SetChargeType(item.quantity);
     param.SetOrderProduct(index, &orderProduct);
     ++index;

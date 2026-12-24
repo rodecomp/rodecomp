@@ -50,7 +50,7 @@ struct ModeDragState {
   /* 0308 */ int source;
   /* 030C */ std::uint32_t id;
   /* 0310 */ std::uint32_t itemValue;
-  /* 0314 */ std::uint32_t price;
+  /* 0314 */ int price;
   /* 0318 */ int quantity;
   /* 031C */ int slot;
   /* 0320 */ std::uint32_t type;

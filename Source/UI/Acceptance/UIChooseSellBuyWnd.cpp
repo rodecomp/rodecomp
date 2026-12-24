@@ -4698,7 +4698,7 @@ void UInCashWnd::DrawItems() {
     this->DrawWrappedItemName(x - width / 2 + 90, y + 4, width, &*it, 0, 0, 12);
     int length = std::sprintf(text, LookupMessage(MSI_NC_COST));
     this->DrawTextAt(x + 112, y + 64, text, length, 0, 12, 0, 0, 0);
-    length = std::sprintf(text, " %s C", FormatGroupedInteger(static_cast<int>(it->price), number, 64));
+    length = std::sprintf(text, " %s C", FormatGroupedInteger(it->price, number, 64));
     this->DrawRightAlignedText(x + 152, y + 84, text, length, 0, 12, 0, 0);
 
     ++row;
@@ -4729,7 +4729,7 @@ void UInCashWnd::DrawItems() {
     this->DrawWrappedItemName(535 - width / 2, y + 4, width, &*it, 0, 0, 12);
     int length = std::sprintf(text, LookupMessage(MSI_NC_COST));
     this->DrawTextAt(565, y + 24, text, length, 0, 12, 0, 0, 0);
-    length = std::sprintf(text, " %s C", FormatGroupedInteger(static_cast<int>(it->price), number, 64));
+    length = std::sprintf(text, " %s C", FormatGroupedInteger(it->price, number, 64));
     this->DrawTextAt(550, y + 42, text, length, 0, 12, 0, 0, 0);
     length = std::sprintf(text, LookupMessage(MSI_NC_NUM));
     this->DrawTextAt(565, y + 66, text, length, 0, 12, 0, 0, 0);

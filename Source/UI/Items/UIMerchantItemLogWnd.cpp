@@ -158,7 +158,7 @@ void UIMerchantItemLogWnd::Paint() {
           char grouped[64];
           std::memset(price, 0, sizeof(price));
           std::memset(grouped, 0, sizeof(grouped));
-          const int length = std::sprintf(price, " %10s Zeny", FormatGroupedInteger(static_cast<int>(item.price), grouped, sizeof(grouped)));
+          const int length = std::sprintf(price, " %10s Zeny", FormatGroupedInteger(item.price, grouped, sizeof(grouped)));
           this->DrawTextAt(textX, textY, price, length, 0, 12, 0, 0, 0);
           textX += 110;
 
