@@ -141,8 +141,7 @@ __forceinline void CHealSp::UpdateRing(CParticle* particle) {
   const float angle = spin + params[5];
   matrix rotation;
   rotation.MakeYRotation(GetRadian(static_cast<int>(angle)));
-  float nextAngle = spin;
-  nextAngle += angle;
+  const float nextAngle = spin + angle;
   const int limit = static_cast<int>(maxAlpha);
   if (this->frame == static_cast<int>(endFrame)) {
     fade = -(alpha / static_cast<float>(this->effectLifetime - this->frame));
