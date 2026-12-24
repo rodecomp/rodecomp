@@ -42,7 +42,7 @@ public:
   /* 00FC */ UIBitmapButton* m_itemButton;
   /* 0100 */ UIBitmapButton* m_zenyButton;
   /* 0104 */ UIBasicButton* m_confirmButton;
-  /* 0108 */ UIBasicButton* m_adminButton;
+  /* 0108 */ UIBasicButton* m_replyButton;
   /* 010C */ bool m_hasLineBreak;
 };
 

@@ -78,7 +78,7 @@ void UIRodexContentsWnd::SetContentsText(const char* text) {
 // FUNCTION: fn_10015
 UIRodexContentsWnd::UIRodexContentsWnd()
     : UIFrameWnd(0), m_contents(nullptr), m_zeny(0), m_itemButton(nullptr), m_zenyButton(nullptr), m_confirmButton(nullptr),
-      m_adminButton(nullptr) {
+      m_replyButton(nullptr) {
   this->m_items.clear();
   this->m_itemIndex = 0;
   this->m_hasLineBreak = false;
@@ -394,8 +394,8 @@ int UIRodexContentsWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
     this->Invalidate();
     break;
   case UM_SET_DISABLE:
-    if (this->m_hasLineBreak && this->m_adminButton) {
-      UIBasicButton* button = this->m_adminButton;
+    if (this->m_hasLineBreak && this->m_replyButton) {
+      UIBasicButton* button = this->m_replyButton;
       button->SetDisabled(1);
       button->Invalidate();
     }
@@ -469,14 +469,14 @@ void UIRodexContentsWnd::SetMailContents(std::string title, std::string sender, 
   }
 
   if (g_rodexMailStore->inboxType == MAIL_INBOX_NORMAL && (flags & MAIL_TYPE_NPC) == 0) {
-    this->m_adminButton = new UIBasicButton();
-    this->m_adminButton->Configure(70, LookupMessage(MSI_RODEX_BUTTON_ANSWER));
-    this->m_adminButton->Move(224, 376);
-    this->m_adminButton->SetId(ID_SEND_MAIL);
-    UIBasicButton* button = this->m_adminButton;
+    this->m_replyButton = new UIBasicButton();
+    this->m_replyButton->Configure(70, LookupMessage(MSI_RODEX_BUTTON_ANSWER));
+    this->m_replyButton->Move(224, 376);
+    this->m_replyButton->SetId(ID_SEND_MAIL);
+    UIBasicButton* button = this->m_replyButton;
     button->SetDisabled(0);
     button->Invalidate();
-    this->AddChild(this->m_adminButton);
+    this->AddChild(this->m_replyButton);
   }
 
   if (this->m_hasLineBreak == 1) {
