@@ -93,9 +93,7 @@ void CEffectMaker::SendMsg(CGameObject* sender, std::int64_t message, std::int64
     this->elapsedFrames = RandomBelow(static_cast<int>(record->delay + 1.0f));
   }
 
-  this->placement.position.x = record->position.x;
-  this->placement.position.y = record->position.y;
-  this->placement.position.z = record->position.z;
+  this->placement.position = record->position;
   for (int i = 0; i < 4; ++i) {
     this->parameters[i] = record->parameters[i];
   }
