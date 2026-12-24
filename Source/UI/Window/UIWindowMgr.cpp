@@ -1641,35 +1641,12 @@ void UIWindowMgr::ShowWindowsWithId(int id, unsigned char show) {
 namespace {
 
 #pragma pack(push, 1)
-struct ReplaySettingHeader {
-  /* 0000 */ std::int16_t tag;
-  /* 0002 */ int size;
-
-  // INLINED
-  ReplaySettingHeader() : tag(0), size(0) {
-  }
-
-  // INLINED
-  ~ReplaySettingHeader() {
-    this->tag = 0;
-    this->size = 0;
-  }
-
-  // INLINED
-  void Read(const unsigned char* source) {
-    this->tag = 0;
-    this->size = 0;
-    std::memcpy(this, source, sizeof(*this));
-  }
-};
-
 struct ReplaySettingValue {
-  /* 0000 */ ReplaySettingHeader header;
+  /* 0000 */ ReplayTaggedRecordHeader header;
   /* 0006 */ int value;
 };
 #pragma pack(pop)
 
-static_assert(sizeof(ReplaySettingHeader) == 6);
 static_assert(sizeof(ReplaySettingValue) == 10);
 
 }
@@ -1677,18 +1654,18 @@ static_assert(sizeof(ReplaySettingValue) == 10);
 // INLINED
 static __forceinline std::vector<unsigned char> MakeReplayMarker(std::int16_t tag) {
   std::vector<unsigned char> chunk(6, 0);
-  ReplaySettingHeader* header = reinterpret_cast<ReplaySettingHeader*>(chunk.data());
-  header->tag = tag;
-  header->size = 0;
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = tag;
+  header->bytes = 0;
   return chunk;
 }
 
 // INLINED
 static __forceinline std::vector<unsigned char> MakeReplayValue(std::int16_t tag, const int& value) {
   std::vector<unsigned char> chunk(10, 0);
-  ReplaySettingHeader* header = reinterpret_cast<ReplaySettingHeader*>(chunk.data());
-  header->tag = tag;
-  header->size = sizeof(value);
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = tag;
+  header->bytes = sizeof(value);
   std::memcpy(&reinterpret_cast<ReplaySettingValue*>(chunk.data())->value, &value, sizeof(value));
   return chunk;
 }
@@ -1696,9 +1673,9 @@ static __forceinline std::vector<unsigned char> MakeReplayValue(std::int16_t tag
 // INLINED
 static __forceinline std::vector<unsigned char> MakeReplayChunk(int tag, const std::vector<unsigned char>& state) {
   std::vector<unsigned char> chunk(state.size() + 6, 0);
-  ReplaySettingHeader* header = reinterpret_cast<ReplaySettingHeader*>(chunk.data());
-  header->tag = static_cast<std::int16_t>(tag);
-  header->size = static_cast<int>(state.size());
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
+  header->id = static_cast<std::int16_t>(tag);
+  header->bytes = static_cast<int>(state.size());
   if (state.size()) {
     std::memcpy(chunk.data() + 6, state.data(), state.size());
   }
@@ -1763,24 +1740,24 @@ int UIWindowMgr::LoadReplaySettings(const std::vector<unsigned char>& data) {
     return -1;
   }
 
-  ReplaySettingHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_SETTINGS_BEGIN != header.tag) {
+  if (REPLAY_CHUNK_SETTINGS_BEGIN != header.id) {
     offset = static_cast<unsigned>(-1);
   } else {
     while (data.size() > offset) {
       header.Read(data.data() + offset);
       offset += 6;
-      switch (header.tag) {
+      switch (header.id) {
       case REPLAY_CHUNK_SETTINGS_END:
         return static_cast<int>(offset);
       case REPLAY_CHUNK_SETTINGS_DRAG_ALL_ITEMS:
-        std::memcpy(&this->dragAllItems, data.data() + offset, header.size);
-        offset += header.size;
+        std::memcpy(&this->dragAllItems, data.data() + offset, header.bytes);
+        offset += header.bytes;
         break;
       default:
-        offset += header.size;
+        offset += header.bytes;
         break;
       }
     }
@@ -1795,19 +1772,19 @@ int UIWindowMgr::LoadReplayReserved(const std::vector<unsigned char>& data) {
     return -1;
   }
 
-  ReplaySettingHeader header;
+  ReplayTaggedRecordHeader header;
   header.Read(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_RESERVED_BEGIN != header.tag) {
+  if (REPLAY_CHUNK_RESERVED_BEGIN != header.id) {
     offset = static_cast<unsigned>(-1);
   } else {
     while (data.size() > offset) {
       header.Read(data.data() + offset);
       offset += 6;
-      if (header.tag == REPLAY_CHUNK_RESERVED_END) {
+      if (header.id == REPLAY_CHUNK_RESERVED_END) {
         break;
       }
-      offset += header.size;
+      offset += header.bytes;
     }
   }
   return static_cast<int>(offset);
@@ -2088,25 +2065,25 @@ int UIWindowMgr::LoadReplayWindows(const std::vector<unsigned char>& data) {
     return -1;
   }
 
-  ReplaySettingHeader header;
+  ReplayTaggedRecordHeader header;
   std::vector<char> payload;
   header.Read(data.data());
   unsigned offset = 6;
-  if (REPLAY_CHUNK_WINDOWS_BEGIN != header.tag) {
+  if (REPLAY_CHUNK_WINDOWS_BEGIN != header.id) {
     offset = static_cast<unsigned>(-1);
   } else {
     while (data.size() > offset) {
       header.Read(data.data() + offset);
       offset += 6;
-      if (REPLAY_CHUNK_WINDOWS_END == header.tag) {
+      if (REPLAY_CHUNK_WINDOWS_END == header.id) {
         break;
       }
-      if (static_cast<unsigned short>(header.tag - REPLAY_CHUNK_WINDOW_BASE) <= 399) {
-        UIWindow* window = this->EnsureWindow(header.tag - REPLAY_CHUNK_WINDOW_BASE);
-        if (window && header.size > 0) {
-          payload.resize(header.size, 0);
-          std::memcpy(payload.data(), data.data() + offset, header.size);
-          offset += header.size;
+      if (static_cast<unsigned short>(header.id - REPLAY_CHUNK_WINDOW_BASE) <= 399) {
+        UIWindow* window = this->EnsureWindow(header.id - REPLAY_CHUNK_WINDOW_BASE);
+        if (window && header.bytes > 0) {
+          payload.resize(header.bytes, 0);
+          std::memcpy(payload.data(), data.data() + offset, header.bytes);
+          offset += header.bytes;
           window->SendMsg(nullptr, UM_REPLAY_FRAMED_DATA, reinterpret_cast<std::intptr_t>(payload.data()), payload.size(), 0, 0);
         }
       }
