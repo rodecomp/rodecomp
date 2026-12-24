@@ -24,7 +24,7 @@ CSaintCastingEffect::~CSaintCastingEffect() {
 
 // OFFSET: 0x00B754F0
 // FUNCTION: fn_46266
-__forceinline void __stdcall CSaintCastingEffect::SetRingColor(CParticle* particle, int effectId) {
+__forceinline void CSaintCastingEffect::SetRingColor(CParticle* particle, int effectId) {
   switch (effectId) {
   case EF_BEGINSPELL:
     particle->SetColor(255, 255, 170);
@@ -48,7 +48,7 @@ __forceinline void __stdcall CSaintCastingEffect::SetRingColor(CParticle* partic
 
 // OFFSET: 0x00B755A0
 // FUNCTION: fn_46267
-__forceinline void __stdcall CSaintCastingEffect::InitializeRing(CParticle* particle, int effectId) {
+__forceinline void CSaintCastingEffect::InitializeRing(CParticle* particle, int effectId) {
   particle->angleParameter = 360;
   particle->scale = 4.1f;
   particle->phaseParameter = 80;
@@ -96,9 +96,9 @@ void CSaintCastingEffect::AddRing(const char* texture, int alpha) {
       particle->groupIndex = 1;
       particle->SetTexture(texture);
       particle->alpha = alpha;
-      InitializeRing(particle, this->id);
+      this->InitializeRing(particle, this->id);
 
-      SetRingColor(particle, this->id);
+      this->SetRingColor(particle, this->id);
 
       particle->InitParticleQuad(particle->vertices);
       this->particles.push_back(particle);
