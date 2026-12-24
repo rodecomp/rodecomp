@@ -6,6 +6,9 @@
 // OFFSET: 0x0055BE40
 // FUNCTION: fn_02093
 void CRendererDX7::DrawAuxiliaryQueue() {
+  constexpr DWORD baseTextureStage = 0;
+  constexpr DWORD lightmapStage = 1;
+  constexpr DWORD thirdTextureStage = 2;
   if (this->auxiliaryQueue.empty()) {
     return;
   }
@@ -17,20 +20,20 @@ void CRendererDX7::DrawAuxiliaryQueue() {
 
     return left->texture < right->texture;
   });
-  this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-  this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
-  this->device->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATE);
-  this->device->SetTextureStageState(1, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_COLORARG2, D3DTA_CURRENT);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
-  this->device->SetTextureStageState(2, D3DTSS_COLOROP, D3DTOP_DISABLE);
-  this->device->SetTextureStageState(2, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-  this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
-  this->device->SetTextureStageState(1, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLOROP, D3DTOP_MODULATE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLORARG2, D3DTA_CURRENT);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAARG2, D3DTA_CURRENT);
+  this->device->SetTextureStageState(thirdTextureStage, D3DTSS_COLOROP, D3DTOP_DISABLE);
+  this->device->SetTextureStageState(thirdTextureStage, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
 
   for (auto it = this->auxiliaryQueue.begin(); it != this->auxiliaryQueue.end(); ++it) {
     LightmappedCommand* command = *it;
@@ -42,13 +45,13 @@ void CRendererDX7::DrawAuxiliaryQueue() {
     }
   }
 
-  this->device->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_MODULATE);
-  this->device->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(0, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
-  this->device->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
-  this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
-  this->device->SetTextureStageState(1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
-  this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
-  this->device->SetTextureStageState(1, D3DTSS_ADDRESS, D3DTADDRESS_BORDER);
-  this->device->SetTexture(1, nullptr);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_COLOROP, D3DTOP_MODULATE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_COLORARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ALPHAOP, D3DTOP_MODULATE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_COLOROP, D3DTOP_DISABLE);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
+  this->device->SetTextureStageState(baseTextureStage, D3DTSS_ADDRESS, D3DTADDRESS_CLAMP);
+  this->device->SetTextureStageState(lightmapStage, D3DTSS_ADDRESS, D3DTADDRESS_BORDER);
+  this->device->SetTexture(lightmapStage, nullptr);
 }
