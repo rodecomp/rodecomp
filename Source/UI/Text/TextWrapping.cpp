@@ -36,11 +36,12 @@ void AppendLine(std::vector<std::string>& lines, const std::string& line) {
 // OFFSET: 0x009B5100
 // FUNCTION: fn_46536
 inline int HexColorToken(const char* text, const char* end) {
-  if (*text != '^' || end - text <= 6) {
+  constexpr int hexColorDigitCount = 6;
+  if (*text != '^' || end - text <= hexColorDigitCount) {
     return 0;
   }
 
-  for (int index = 1; index <= 6; ++index) {
+  for (int index = 1; index <= hexColorDigitCount; ++index) {
     if (g_colorHexDigit[static_cast<signed char>(text[index])] == 0) {
       return 0;
     }

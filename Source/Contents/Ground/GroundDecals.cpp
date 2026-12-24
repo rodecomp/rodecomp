@@ -128,7 +128,7 @@ namespace {
       primitive->vertices[corner].diffuse = color;
     }
 
-    g_renderer->Submit(primitive, 1);
+    g_renderer->Submit(primitive, RSF_ALPHA);
   }
 }
 

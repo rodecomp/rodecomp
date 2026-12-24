@@ -615,11 +615,14 @@ HRESULT DeviceOwnerDX7::BlitBackBuffer() {
 // OFFSET: 0x00549820
 // FUNCTION: fn_51685
 void DeviceOwnerDX7::ConvertPalette(std::uint32_t* output, const PALETTEENTRY* palette, int count) {
+  constexpr BYTE magentaMinimum = 0xFE;
+  constexpr BYTE magentaGreenLimit = 4;
+  constexpr std::uint32_t fiveBitChannelMask = 0xF8u;
   for (const PALETTEENTRY* entry = palette; entry != palette + count; ++entry, ++output) {
-    if (entry->peRed >= 0xFE && entry->peGreen < 4 && entry->peBlue >= 0xFE) {
+    if (entry->peRed >= magentaMinimum && entry->peGreen < magentaGreenLimit && entry->peBlue >= magentaMinimum) {
       *output = g_transparentPaletteColor;
     } else {
-      *output = ((((entry->peRed & 0xF8u) + 0x100) << 5) + (entry->peGreen & 0xF8u)) * 4 + (entry->peBlue >> 3);
+      *output = ((((entry->peRed & fiveBitChannelMask) + 0x100) << 5) + (entry->peGreen & fiveBitChannelMask)) * 4 + (entry->peBlue >> 3);
     }
   }
 }

@@ -356,7 +356,8 @@ void ScopedDeviceStateDX9::Restore() {
     }
   }
 
-  for (int stage = 0; stage < 2; ++stage) {
+  constexpr int stageCount = sizeof(this->m_textureStage) / sizeof(this->m_textureStage[0]);
+  for (int stage = 0; stage < stageCount; ++stage) {
     for (int state = 0; state < D3DTSS_CONSTANT + 1; ++state) {
       const DWORD saved = this->m_textureStage[stage][state];
       if (saved != this->m_state->textureStage[stage][state]) {

@@ -404,7 +404,8 @@ void CEffectPrim::RenderColoredFlash(matrix& wtm) {
     const unsigned char green = static_cast<unsigned char>(this->state.argb >> 8);
     const unsigned char blue = static_cast<unsigned char>(this->state.argb >> 16);
     ZeroVector3d corners[4];
-    for (int i = 0; i < 4; ++i) {
+    constexpr int cornerCount = sizeof(corners) / sizeof(corners[0]);
+    for (int i = 0; i < cornerCount; ++i) {
       corners[i].y = -10.0f;
     }
     corners[0].x = -200.0f;

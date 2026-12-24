@@ -917,9 +917,9 @@ void CUITextButton::OnMouseHover(int, int) {
 // OFFSET: 0x009ED360
 // FUNCTION: fn_14571
 void CUITextButton::SetTextColors(std::uint32_t normal, std::uint32_t hover, std::uint32_t pressed, std::uint32_t disabled) {
-  this->textColors[0] = normal;
-  this->textColors[1] = hover;
-  this->textColors[2] = pressed;
+  this->textColors[BUTTON_STATE_NORMAL] = normal;
+  this->textColors[BUTTON_STATE_HOVER] = hover;
+  this->textColors[BUTTON_STATE_PRESSED] = pressed;
   this->disabledTextColor = disabled;
   this->Invalidate();
 }
@@ -1437,9 +1437,9 @@ void CUIImageButton::LoadSkin(bool resolveSkin) {
 // OFFSET: 0x009EFB00
 // FUNCTION: fn_14651
 void CUIImageButton::SetImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& inactive) {
-  this->imageNames[0] = normal;
-  this->imageNames[1] = hover;
-  this->imageNames[2] = pressed;
+  this->imageNames[BUTTON_STATE_NORMAL] = normal;
+  this->imageNames[BUTTON_STATE_HOVER] = hover;
+  this->imageNames[BUTTON_STATE_PRESSED] = pressed;
   this->disabledName = inactive;
   this->LoadSkin(0);
   this->Invalidate();
@@ -1514,9 +1514,9 @@ void CUIImageTextButton::LoadSkin(bool resolveSkin) {
 // OFFSET: 0x009E8350
 // FUNCTION: fn_14491
 void CUIImageTextButton::SetImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& inactive) {
-  this->imageNames[0] = normal;
-  this->imageNames[1] = hover;
-  this->imageNames[2] = pressed;
+  this->imageNames[BUTTON_STATE_NORMAL] = normal;
+  this->imageNames[BUTTON_STATE_HOVER] = hover;
+  this->imageNames[BUTTON_STATE_PRESSED] = pressed;
   this->disabledName = inactive;
   this->LoadSkin(0);
   this->Invalidate();
