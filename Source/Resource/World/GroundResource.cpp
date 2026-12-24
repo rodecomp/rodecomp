@@ -193,19 +193,22 @@ void CGndRes::Lightmap(int index, unsigned char* output) const {
 
   const GroundLightmapIndex* indices = this->legacyLightmapIndices;
   const GroundLegacyLightmap* lightmaps = this->legacyLightmaps;
-  unsigned char intensity[64];
-  unsigned char red[64];
-  unsigned char green[64];
-  unsigned char blue[64];
+  constexpr int lightmapExtent = static_cast<int>(sizeof(info->intensity[0]) / sizeof(info->intensity[0][0]));
+  constexpr int sampleCount = static_cast<int>(sizeof(info->intensity) / sizeof(info->intensity[0][0]));
+  static_assert(sampleCount == lightmapExtent * lightmapExtent);
+  unsigned char intensity[sampleCount];
+  unsigned char red[sampleCount];
+  unsigned char green[sampleCount];
+  unsigned char blue[sampleCount];
   lightmaps[indices[index].intensity].Decode(intensity);
   lightmaps[indices[index].red].Decode(red);
   lightmaps[indices[index].green].Decode(green);
   lightmaps[indices[index].blue].Decode(blue);
-  for (int i = 0; i < 64; ++i) {
-    info->intensity[i % 8][i / 8] = intensity[i];
-    info->specular[i % 8][i / 8][0] = red[i];
-    info->specular[i % 8][i / 8][1] = green[i];
-    info->specular[i % 8][i / 8][2] = blue[i];
+  for (int i = 0; i < sampleCount; ++i) {
+    info->intensity[i % lightmapExtent][i / lightmapExtent] = intensity[i];
+    info->specular[i % lightmapExtent][i / lightmapExtent][0] = red[i];
+    info->specular[i % lightmapExtent][i / lightmapExtent][1] = green[i];
+    info->specular[i % lightmapExtent][i / lightmapExtent][2] = blue[i];
   }
 }
 
