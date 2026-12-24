@@ -685,7 +685,7 @@ bool UIShortCutWnd::MatchesShortcut(const CSkillInfo& skill, const NormalItemSlo
 // FUNCTION: fn_08313
 int CSkillInfo::UseApAmount(int skillLevel) const {
   int amount = 0;
-  g_session.m_hotkeyScript->Call("GetLevelUseApAmount", "dd>d", static_cast<int>(this->id), skillLevel, &amount);
+  g_session.m_hotkeyScript->Call("GetLevelUseApAmount", "dd>d", this->id, skillLevel, &amount);
   return amount;
 }
 
@@ -693,14 +693,14 @@ int CSkillInfo::UseApAmount(int skillLevel) const {
 // FUNCTION: fn_08314
 int CSkillInfo::UseSpAmount(int skillLevel) const {
   int amount = 0;
-  g_session.m_hotkeyScript->Call("GetLevelUseSpAmount", "dd>d", static_cast<int>(this->id), skillLevel, &amount);
+  g_session.m_hotkeyScript->Call("GetLevelUseSpAmount", "dd>d", this->id, skillLevel, &amount);
   return amount;
 }
 
 // OFFSET: 0x007736F0
 // FUNCTION: fn_08315
 const char* CSkillInfo::DisplayName() const {
-  return CSkillInfo::DisplayName(static_cast<int>(this->id));
+  return CSkillInfo::DisplayName(this->id);
 }
 
 // OFFSET: 0x00773920
@@ -972,7 +972,7 @@ bool CSkillActionMgr::IsSupportAction(int skillId) {
 // OFFSET: 0x007737C0
 // FUNCTION: fn_08316
 const char* CSkillInfo::IdName() const {
-  return CSkillInfo::IdName(static_cast<int>(this->id));
+  return CSkillInfo::IdName(this->id);
 }
 
 // OFFSET: 0x00773870
