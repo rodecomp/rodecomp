@@ -975,7 +975,7 @@ int UIRoMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     case ID_SEARCH:
       if (this->m_searchEdit->Length()) {
         std::string name(this->m_searchEdit->Text());
-        if (g_navigationManager.SearchNavigation(name, 0, true) == true) {
+        if (g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, true) == true) {
           this->RefreshWorldMapLevels();
         }
         return 0;
@@ -997,7 +997,7 @@ int UIRoMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
         name.resize(name.size() - 4);
       }
       g_navigationManager.expandedMap = false;
-      g_navigationManager.SearchNavigation(name, 0, false);
+      g_navigationManager.SearchNavigation(name, NAVIGATION_SEARCH_ALL, false);
       if (g_windowMgr.LookupWindow(WID_NAVIGATIONV4WND)) {
         g_windowMgr.navigationWnd->SelectRoute(0);
         g_windowMgr.navigationWnd->SelectRouteNode(0);
