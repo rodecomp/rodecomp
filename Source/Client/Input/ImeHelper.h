@@ -48,11 +48,7 @@ public:
   static ImeHelper* s_instance;
 
   ImeHelper();
-  // OFFSET: 0x00AFB2A0
-  // FUNCTION: fn_18303
-  ~ImeHelper() {
-    this->Stop();
-  }
+  ~ImeHelper();
 
   static void DestroyInstance();
 

@@ -26,6 +26,12 @@ ImeHelper::ImeHelper() {
   }
 }
 
+// OFFSET: 0x00AFB2A0
+// FUNCTION: fn_18303
+ImeHelper::~ImeHelper() {
+  this->Stop();
+}
+
 typedef void(__cdecl* ImeStopProc)(const char* version);
 typedef ImeStopProc(__stdcall* QueryImeStopProc)(DWORD command, const char* version);
 
