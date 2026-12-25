@@ -85,9 +85,15 @@ void GroundGeometry::LightmapSample(int column, int row, unsigned char& alpha, u
   constexpr int samplesPerCellAxis = 1 << sampleToCellShift;
   const GroundCell* cell;
   bool lit = false;
-  if (column >= 0 && (column >> sampleToCellShift) < this->width && row >= 0 && (row >> sampleToCellShift) < this->height && !this->cells.empty()) {
-    cell = &this->cells[(column >> sampleToCellShift) + (row >> sampleToCellShift) * this->width];
-    lit = cell->top && cell->top->lightmap;
+  if (column >= 0) {
+    const int cellColumn = column >> sampleToCellShift;
+    if (cellColumn < this->width && row >= 0) {
+      const int cellRow = row >> sampleToCellShift;
+      if (cellRow < this->height && !this->cells.empty()) {
+        cell = &this->cells[cellColumn + cellRow * this->width];
+        lit = cell->top && cell->top->lightmap;
+      }
+    }
   }
 
   unsigned char value;
