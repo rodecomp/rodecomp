@@ -62,8 +62,7 @@ int CImfRes::GetLayer(int priority, int action, int motion) {
 // OFFSET: 0x007506E0
 // FUNCTION: fn_07939
 POINT CImfRes::GetLongPoint(int layer, int action, int motion) {
-  POINT point;
-  point.x = this->m_imfData[layer][action].cx[motion];
-  point.y = this->m_imfData[layer][action].cy[motion];
+  POINT point{this->m_imfData[layer][action].cx[motion],
+              this->m_imfData[layer][action].cy[motion]};
   return point;
 }
