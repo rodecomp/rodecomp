@@ -132,11 +132,6 @@ struct UIRegistration {
 // FUNCTION: fn_45550
 static UIRegistration registered(10005, CreateMacroReport);
 
-// INLINED
-static void SetClickHandler(CUIImageButton* button, std::function<void()> handler) {
-  button->onClick = handler;
-}
-
 // OFFSET: 0x00A44240
 // FUNCTION: fn_16053
 void CUIMacroReport::OnCreate(int width, int height) {
@@ -175,7 +170,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   CUIImageButton* menuButton = new CUIImageButton();
   menuButton->SetSize(11, 11);
   menuButton->Move(3, 3);
-  SetClickHandler(menuButton, [this]() { this->OnButtonClick(); });
+  menuButton->SetOnClick([this]() { this->OnButtonClick(); });
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(

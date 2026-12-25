@@ -578,11 +578,6 @@ static void SetDisabled(CUIImageButton* button, unsigned char disabled) {
   button->Invalidate();
 }
 
-// INLINED
-static void SetClickHandler(CUIImageButton* button, std::function<void()> handler) {
-  button->onClick = handler;
-}
-
 // OFFSET: 0x00A493D0
 // FUNCTION: fn_16119
 void CUIProbabilityTable::OnCreate(int width, int height) {
@@ -607,14 +602,12 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   title->SetColor(0);
   title->SetShadow(1, 0xFFFFFF);
   title->SetOutline(0, 0xFFFFFF);
-  CUITitleBar* titleBar = this->m_titleBar;
-  titleBar->titleText = title;
-  titleBar->AddChild(title);
+  SetTitleText(this->m_titleBar, title);
 
   CUIImageButton* systemButton = new CUIImageButton();
   systemButton->SetSize(11, 11);
   systemButton->Move(3, 3);
-  SetClickHandler(systemButton,[this]() { this->OnButtonClick(); });
+  systemButton->SetOnClick([this]() { this->OnButtonClick(); });
   SetDisabled(systemButton, 0);
   systemButton->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x13E33FA1A591AB67ULL).DecryptedText(),

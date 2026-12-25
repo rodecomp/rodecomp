@@ -780,20 +780,9 @@ void RenewQuestUI::CUIQuestList::OnCreate(int width, int height) {
 }
 
 // INLINED
-static void SetClickHandler(CUIImageButton* button, std::function<void()> handler) {
-  button->onClick = handler;
-}
-
-// INLINED
 static void SetButtonDisabled(CUIButton* button, unsigned char disabled) {
   button->disabled = disabled;
   button->Invalidate();
-}
-
-// INLINED
-static void SetTitleText(CUITitleBar* titleBar, CUIStaticText* text) {
-  titleBar->titleText = text;
-  titleBar->AddChild(text);
 }
 
 // INLINED
@@ -831,7 +820,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   CUIImageButton* systemButton = new CUIImageButton();
   systemButton->SetSize(11, 11);
   systemButton->Move(3, 3);
-  SetClickHandler(systemButton, [this]() { this->OnCallback6(); });
+  systemButton->SetOnClick([this]() { this->OnCallback6(); });
   SetButtonDisabled(systemButton, 0);
   systemButton->SetImages(
     OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x891B232D09451965ULL).Text(),

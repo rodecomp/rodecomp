@@ -53,6 +53,12 @@ public:
   /* 00F8 */ int textY;
 };
 
+// INLINED
+inline void SetTitleText(CUITitleBar* titleBar, CUIStaticText* text) {
+  titleBar->titleText = text;
+  titleBar->AddChild(text);
+}
+
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CUIStaticText) == 0xFC);
 static_assert(sizeof(std::string) == 0x18);
