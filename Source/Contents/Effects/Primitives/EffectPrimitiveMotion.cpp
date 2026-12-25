@@ -6469,7 +6469,7 @@ void CEffectPrim::Prim3DQuadHorn2() {
   this->speed += this->accel;
   Forward(this->speed3d, this->speed, this->transform.values);
   this->deltaPos += this->speed3d;
-  this->placement.position = this->orgPos + this->deltaPos;
+  this->placement.position = this->deltaPos + this->orgPos;
   this->ProcessAlpha();
 }
 
@@ -8330,7 +8330,8 @@ bool CEffectPrim::OnProcess() {
       this->orgPos = this->master->placement.position + this->deltaPos2;
       SplinePoint start;
       SplinePoint end;
-      start.x = this->orgPos.x + this->radius * ClientSine(static_cast<int>(this->longitude));
+      const int longitude = static_cast<int>(this->longitude);
+      start.x = this->orgPos.x + this->radius * ClientSine(longitude);
       start.y = this->orgPos.y;
       start.z = this->orgPos.z - this->radius * ClientCosine(static_cast<int>(this->longitude));
       end.x = this->orgPos.x + this->radius * ClientSine(static_cast<int>(this->longitude + this->longSpeed));
