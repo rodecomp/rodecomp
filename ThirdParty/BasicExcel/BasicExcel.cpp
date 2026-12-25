@@ -4895,11 +4895,18 @@ int GetRKValueFromDouble(double value)
        double doublevalue_;
    } intdouble;
 
+   bool isMultiplied = false;
+   int testVal1 = value;
+   testVal1 *= 100;
+   int testVal2 = value * 100;
+   if (isMultiplied) value *= 100;
+
    intdouble.doublevalue_ = value;
    intdouble.intvalue_ >>= 34;
 
    int rkValue = intdouble.intvalue_;
    rkValue <<= 2;
+   rkValue |= isMultiplied;
    return rkValue;
 }
 
