@@ -141,21 +141,11 @@ struct ModelKeyList4 : std::vector<ModelRotationKey> {
 struct ModelPositionKeyList : std::vector<ModelPositionKey> {};
 
 static_assert(sizeof(ModelTextureKey) == 8);
-struct ModelVolumeVector {
-  ModelVolumeVector() {
-    this->values[0] = 0.0f;
-    this->values[1] = 0.0f;
-    this->values[2] = 0.0f;
-  }
-
-  /* 0000 */ float values[3];
-};
-
 struct ModelVolume {
-  /* 0000 */ ModelVolumeVector size;
-  /* 000C */ ModelVolumeVector position;
-  /* 0018 */ ModelVolumeVector rotation;
-  /* 0024 */ ModelVolumeVector corners[8];
+  /* 0000 */ ZeroVector3d size;
+  /* 000C */ ZeroVector3d position;
+  /* 0018 */ ZeroVector3d rotation;
+  /* 0024 */ ZeroVector3d corners[8];
   /* 0084 */ matrix transform;
   /* 00B4 */ matrix inverseTransform;
   /* 00E4 */ int flag;

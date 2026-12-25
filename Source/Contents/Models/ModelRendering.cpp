@@ -351,7 +351,8 @@ static unsigned short g_modelCorderIndices[6][4] = {
 void C3dActor::DrawBounds(const float* matrix) {
   ProjectedVertex projected[8];
   for (int i = 0; i < sizeof(projected) / sizeof(projected[0]); ++i) {
-    g_renderer->Project(this->corners[i].values, matrix, projected[i]);
+    const vector3d& corner = this->corners[i];
+    g_renderer->Project(&corner.x, matrix, projected[i]);
     projected[i].diffuse = 0xFFFFFFFF;
   }
 

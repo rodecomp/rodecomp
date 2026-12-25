@@ -275,11 +275,11 @@ void WorldSpatialTree::RefreshModelBounds(int depth) {
 
     std::vector<C3dActor*>::iterator object = this->objects.begin();
     while (object != this->objects.end()) {
-      if (this->minimum.y > (*object)->minimum[1]) {
-        this->minimum.y = (*object)->minimum[1];
+      if (this->minimum.y > (*object)->minimum.y) {
+        this->minimum.y = (*object)->minimum.y;
       }
-      if (this->maximum.y < (*object)->maximum[1]) {
-        this->maximum.y = (*object)->maximum[1];
+      if (this->maximum.y < (*object)->maximum.y) {
+        this->maximum.y = (*object)->maximum.y;
       }
       ++object;
     }

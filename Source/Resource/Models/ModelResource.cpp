@@ -62,22 +62,14 @@ struct ModelFaceRecord : ModelFaceRecordV1 {
 struct ModelVolumeRecordV1 {
   // INLINED
   void CopyTo(ModelVolume& volume) const {
-    for (int index = 0; index < 3; ++index) {
-      volume.position.values[index] = this->position[index];
-    }
-
-    for (int index = 0; index < 3; ++index) {
-      volume.rotation.values[index] = this->rotation[index];
-    }
-
-    for (int index = 0; index < 3; ++index) {
-      volume.size.values[index] = this->size[index];
-    }
+    volume.position = this->position;
+    volume.rotation = this->rotation;
+    volume.size = this->size;
   }
 
-  /* 0000 */ float size[3]{};
-  /* 000C */ float position[3]{};
-  /* 0018 */ float rotation[3]{};
+  /* 0000 */ vector3d size{};
+  /* 000C */ vector3d position{};
+  /* 0018 */ vector3d rotation{};
 };
 
 struct ModelVolumeRecord : ModelVolumeRecordV1 {
@@ -350,8 +342,8 @@ bool C3dModelResV1::Load(const char* name) {
         volume->flag = record.flag;
         record.CopyTo(*volume);
         if (volume->flag == 0) {
-          volume->size.values[0] += 3.0f;
-          volume->size.values[2] += 3.0f;
+          volume->size.x += 3.0f;
+          volume->size.z += 3.0f;
         }
 
         this->volumes.push_back(volume);

@@ -42,12 +42,17 @@ int WorldViewSpatial::ClassifyOriented(const OrientedBounds& bounds) const {
 
   for (int plane = 0; plane < 6; ++plane) {
     const PlaneNormal& normal = view.normals[plane];
-    const float second = Absolute(((normal.x * bounds.v.x + normal.y * bounds.v.y) + normal.z * bounds.v.z) * bounds.halfSize[1]);
-    const float first = Absolute(((normal.x * bounds.u.x + normal.y * bounds.u.y) + normal.z * bounds.u.z) * bounds.halfSize[0]);
-    const float third = Absolute(((normal.x * bounds.w.x + normal.y * bounds.w.y) + normal.z * bounds.w.z) * bounds.halfSize[2]);
-    const float radius = (second + first) + third;
-    const float distance =
-      ((view.normals[plane].x * bounds.center[0] + view.normals[plane].y * bounds.center[1]) + view.normals[plane].z * bounds.center[2]) + view.planes[plane][3];
+    const float& x = normal.x;
+    const float& y = normal.y;
+    const float& z = normal.z;
+    const vector3d& axisU = bounds.u;
+    const vector3d& axisV = bounds.v;
+    const vector3d& axisW = bounds.w;
+    const float first = Absolute((x * axisU.x + y * axisU.y + z * axisU.z) * bounds.halfSize.x);
+    const float second = Absolute((x * axisV.x + y * axisV.y + z * axisV.z) * bounds.halfSize.y);
+    const float third = Absolute((x * axisW.x + y * axisW.y + z * axisW.z) * bounds.halfSize.z);
+    const float radius = first + second + third;
+    const float distance = bounds.center.x * x + bounds.center.y * y + bounds.center.z * z + view.planes[plane][3];
 
     if (!(distance > radius)) {
       const float negative = -radius;
@@ -102,14 +107,14 @@ void CView::Render() {
         const float& y = normal.y;
         const float& z = normal.z;
         const auto& axis = bounds.v;
-        const float& half0 = bounds.halfSize[0];
-        const float& half1 = bounds.halfSize[1];
-        const float& half2 = bounds.halfSize[2];
+        const float& half0 = bounds.halfSize.x;
+        const float& half1 = bounds.halfSize.y;
+        const float& half2 = bounds.halfSize.z;
         const float second = Absolute(((axis.x * x + axis.y * y) + axis.z * z) * half1);
         const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * half0);
         const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * half2);
         const float radius = (second + first) + third;
-        const float distance = ((bounds.center[0] * spatial.planes.normals[plane].x + bounds.center[1] * spatial.planes.normals[plane].y) + bounds.center[2] * spatial.planes.normals[plane].z) + spatial.planes.planes[plane][3];
+        const float distance = ((bounds.center.x * spatial.planes.normals[plane].x + bounds.center.y * spatial.planes.normals[plane].y) + bounds.center.z * spatial.planes.normals[plane].z) + spatial.planes.planes[plane][3];
         if (!(distance > radius)) {
           const float negative = -radius;
           if (!(distance > negative)) {

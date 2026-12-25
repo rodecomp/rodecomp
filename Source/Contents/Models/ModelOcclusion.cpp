@@ -11,13 +11,13 @@ __declspec(noinline) int Intersects(const segment3d& ray, const OrientedBounds& 
   const float uY = bounds.u.y;
   const float uZ = bounds.u.z;
   ZeroVector3d offset;
-  offset.Set(bounds.center[0] - ray.origin.x, bounds.center[1] - ray.origin.y, bounds.center[2] - ray.origin.z);
+  offset.Set(bounds.center.x - ray.origin.x, bounds.center.y - ray.origin.y, bounds.center.z - ray.origin.z);
   {
     const float distance = uX * offset.x + uY * offset.y + uZ * offset.z;
     float along = ray.direction.x * uX;
     along += ray.direction.y * uY;
     along += ray.direction.z * uZ;
-    const float extent = bounds.halfSize[0];
+    const float extent = bounds.halfSize.x;
     if (std::fabs(along) > 0.00001f) {
       const float inverse = 1.0f / along;
       const float first = (extent + distance) * inverse;
@@ -39,12 +39,12 @@ __declspec(noinline) int Intersects(const segment3d& ray, const OrientedBounds& 
     const float axisY = bounds.v.y;
     const float axisZ = bounds.v.z;
     ZeroVector3d offset;
-    offset.Set(bounds.center[0] - ray.origin.x, bounds.center[1] - ray.origin.y, bounds.center[2] - ray.origin.z);
+    offset.Set(bounds.center.x - ray.origin.x, bounds.center.y - ray.origin.y, bounds.center.z - ray.origin.z);
     const float distance = axisX * offset.x + axisY * offset.y + axisZ * offset.z;
     float along = ray.direction.x * axisX;
     along += ray.direction.y * axisY;
     along += ray.direction.z * axisZ;
-    const float extent = bounds.halfSize[1];
+    const float extent = bounds.halfSize.y;
     if (std::fabs(along) > 0.00001f) {
       const float inverse = 1.0f / along;
       const float first = (extent + distance) * inverse;
@@ -69,7 +69,7 @@ __declspec(noinline) int Intersects(const segment3d& ray, const OrientedBounds& 
     float along = ray.direction.x * axisX;
     along += ray.direction.y * axisY;
     along += ray.direction.z * axisZ;
-    const float extent = bounds.halfSize[2];
+    const float extent = bounds.halfSize.z;
     if (std::fabs(along) > 0.00001f) {
       const float inverse = 1.0f / along;
       const float first = (extent + distance) * inverse;
@@ -109,13 +109,13 @@ int IntersectRayBounds(const ray3d& ray, const OrientedBounds& bounds) {
   const float uY = bounds.u.y;
   const float uZ = bounds.u.z;
   ZeroVector3d offset;
-  offset.Set(bounds.center[0] - ray.origin.x, bounds.center[1] - ray.origin.y, bounds.center[2] - ray.origin.z);
+  offset.Set(bounds.center.x - ray.origin.x, bounds.center.y - ray.origin.y, bounds.center.z - ray.origin.z);
   {
     const float distance = uX * offset.x + uY * offset.y + uZ * offset.z;
     float along = ray.direction.x * uX;
     along += ray.direction.y * uY;
     along += ray.direction.z * uZ;
-    const float extent = bounds.halfSize[0];
+    const float extent = bounds.halfSize.x;
     if (std::fabs(along) > 0.00001f) {
       const float inverse = 1.0f / along;
       const float first = (extent + distance) * inverse;
@@ -137,12 +137,12 @@ int IntersectRayBounds(const ray3d& ray, const OrientedBounds& bounds) {
     const float axisY = bounds.v.y;
     const float axisZ = bounds.v.z;
     ZeroVector3d offset;
-    offset.Set(bounds.center[0] - ray.origin.x, bounds.center[1] - ray.origin.y, bounds.center[2] - ray.origin.z);
+    offset.Set(bounds.center.x - ray.origin.x, bounds.center.y - ray.origin.y, bounds.center.z - ray.origin.z);
     const float distance = axisX * offset.x + axisY * offset.y + axisZ * offset.z;
     float along = ray.direction.x * axisX;
     along += ray.direction.y * axisY;
     along += ray.direction.z * axisZ;
-    const float extent = bounds.halfSize[1];
+    const float extent = bounds.halfSize.y;
     if (std::fabs(along) > 0.00001f) {
       const float inverse = 1.0f / along;
       const float first = (extent + distance) * inverse;
@@ -167,7 +167,7 @@ int IntersectRayBounds(const ray3d& ray, const OrientedBounds& bounds) {
     float along = ray.direction.x * axisX;
     along += ray.direction.y * axisY;
     along += ray.direction.z * axisZ;
-    const float extent = bounds.halfSize[2];
+    const float extent = bounds.halfSize.z;
     if (std::fabs(along) > 0.00001f) {
       const float inverse = 1.0f / along;
       const float first = (extent + distance) * inverse;

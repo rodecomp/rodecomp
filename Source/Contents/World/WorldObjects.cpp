@@ -183,13 +183,13 @@ void WorldSpatialTree::RefreshBounds(int depth) {
 
     while (object != this->objects.end()) {
       if (*object) {
-        const float low = (*object)->minimum[1];
+        const float low = (*object)->minimum.y;
 
         if (this->minimum.y > low) {
           this->minimum.y = low;
         }
 
-        const float high = (*object)->maximum[1];
+        const float high = (*object)->maximum.y;
 
         if (high > this->maximum.y) {
           this->maximum.y = high;
@@ -364,9 +364,9 @@ static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb) {
   float afEA[3];
   float afEB[3];
 
-  afEA[0] = obb.halfSize[0];
-  afEA[1] = obb.halfSize[1];
-  afEA[2] = obb.halfSize[2];
+  afEA[0] = obb.halfSize.x;
+  afEA[1] = obb.halfSize.y;
+  afEA[2] = obb.halfSize.z;
   afEB[0] = (aabb[3] - aabb[0]) / 2;
   afEB[1] = (aabb[4] - aabb[1]) / 2;
   afEB[2] = (aabb[5] - aabb[2]) / 2;
@@ -378,8 +378,8 @@ static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb) {
     v.z = z;
   };
   set(aabbCenter, (aabb[3] + aabb[0]) / 2, (aabb[4] + aabb[1]) / 2, (aabb[5] + aabb[2]) / 2);
-  const auto subtract = [](const float (&a)[3], const vector3d& b) {
-    return vector3d{a[0] - b.x, a[1] - b.y, a[2] - b.z};
+  const auto subtract = [](const vector3d& a, const vector3d& b) {
+    return vector3d{a.x - b.x, a.y - b.y, a.z - b.z};
   };
   const vector3d kD = subtract(obb.center, aabbCenter);
 
