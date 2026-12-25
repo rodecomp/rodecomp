@@ -40,16 +40,18 @@ __forceinline bool SnapRectangle::Overlaps(int firstBegin, int firstEnd, int sec
 void SnapRectangle::Set(int x, int y, int width, int height) {
   this->left.position = x;
   this->left.begin = y;
-  this->left.end = y + height;
-  this->right.position = x + width;
+  const int bottom = y + height;
+  this->left.end = bottom;
+  const int right = x + width;
+  this->right.position = right;
   this->right.begin = y;
-  this->right.end = y + height;
+  this->right.end = bottom;
   this->top.position = y;
   this->top.begin = x;
-  this->top.end = x + width;
-  this->bottom.position = y + height;
+  this->top.end = right;
+  this->bottom.position = bottom;
   this->bottom.begin = x;
-  this->bottom.end = x + width;
+  this->bottom.end = right;
 }
 
 // OFFSET: 0x009B5200
