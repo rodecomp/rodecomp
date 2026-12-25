@@ -25,12 +25,12 @@ CSurface* RenderSystemHolder::CreateSurface(std::uint32_t width, std::uint32_t h
 // FUNCTION: fn_02283
 std::vector<RenderAdapterInfo> EnumerateRenderAdapters(int backend) {
   switch (backend) {
-  default:
-    return {};
   case RENDER_BACKEND_DX7:
     return EnumerateAdaptersDX7();
   case RENDER_BACKEND_DX9:
     return EnumerateAdaptersDX9();
+  default:
+    return {};
   }
 }
 
