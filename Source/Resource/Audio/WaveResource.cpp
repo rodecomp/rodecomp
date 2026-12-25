@@ -20,8 +20,6 @@ extern "C" __declspec(dllimport) int __stdcall AIL_decompress_ASI(const void* da
 CWave::CWave() : data(nullptr), milesAllocated(0) {
 }
 
-// INLINED
-CWave::~CWave() = default;
 // OFFSET: 0x007613D0
 // FUNCTION: fn_08066
 CWave* CWave::Create() {

@@ -46,6 +46,57 @@ constexpr void std::vector<BarterChunk16,std::allocator<BarterChunk16> >::_Tidy(
   }
 }
 
+// OFFSET: 0x005D6F60
+// FUNCTION: fn_03717
+template <>
+template <>
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,int> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,int>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,int>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+  while (!_Rootnode->_Isnil) {
+    _Erase_tree(_Al, _Rootnode->_Right);
+    std::allocator<std::_Tree_node<std::pair<int const ,int>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+  }
+}
+
+// OFFSET: 0x005D7390
+// FUNCTION: fn_03720
+template <>
+inline std::_Tree<std::_Tmap_traits<int,int,std::less<int>,std::allocator<std::pair<int const ,int> >,0> >::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
+
+// OFFSET: 0x005D84F0
+// FUNCTION: fn_03743
+template <>
+inline void std::_Tree<std::_Tmap_traits<int,int,std::less<int>,std::allocator<std::pair<int const ,int> >,0> >::clear() noexcept {
+  const auto _Scary = _Get_scary();
+  _Scary->_Orphan_ptr(nullptr);
+  auto _Head = _Scary->_Myhead;
+  _Scary->_Erase_tree(_Getal(), _Head->_Parent);
+  _Head->_Parent = _Head;
+  _Head->_Left = _Head;
+  _Head->_Right = _Head;
+  _Scary->_Mysize = 0;
+}
+
+// OFFSET: 0x005D9630
+// FUNCTION: fn_03756
+template <>
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ITEM_INFO> > >,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ITEM_INFO> > >,std::_Iterator_base0>::operator++() noexcept {
+  if (_Ptr->_Right->_Isnil) {
+    _Nodeptr _Pnode;
+    while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
+      _Ptr = _Pnode;
+    }
+
+    _Ptr = _Pnode;
+  } else {
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ITEM_INFO> > >::_Min(_Ptr->_Right);
+  }
+
+  return *this;
+}
+
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) std::multimap<int, ITEM_INFO>::iterator std::multimap<int, ITEM_INFO>::_Mybase::erase(std::multimap<int, ITEM_INFO>::const_iterator) noexcept;
 template __forceinline std::_Tree_node<std::pair<const int, ITEM_INFO>, void*>* std::multimap<int, ITEM_INFO>::_Mybase::_Erase_unchecked(

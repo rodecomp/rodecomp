@@ -390,9 +390,9 @@ public:
   void ReceiveGuildAllyRequest(const unsigned char* packet);
   void ReceiveItemThrowAck(const unsigned char* packet);
   void ReceiveEquipAck(const unsigned char* packet);
-  void ReceiveToggleNotice(const unsigned char* packet);
+  void ReceivePartyConfig(const unsigned char* packet);
   void ReceiveSound(const unsigned char* packet);
-  void ReceivePendingResult(const unsigned char* packet);
+  void ReceiveCashPointUpdate(const unsigned char* packet);
   void ReceiveNoticeResult14(const unsigned char* packet);
   void ReceivePetAct(unsigned char* packet);
   void PlayBgm(unsigned char type, std::string name);
@@ -436,8 +436,8 @@ public:
   void SpawnSkillWarningPlanes(std::uint32_t aid, std::uint16_t skillId, int level, std::int16_t x, std::int16_t y, int duration);
   void ReceiveRodexMailDeleteResult(int mailId, int result);
   void ReceiveItemReward2(const unsigned char* data);
-  void ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uint16_t weight);
-  void ReceiveItemReward(const unsigned char* data);
+  void ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, std::uint16_t weight);
+  void ReceiveMailAttachResult(const unsigned char* data);
   void ReceiveWindow181Message(const unsigned char* packet);
   void ReceiveNamedResultNotice(const unsigned char* packet);
   void ReceiveWhisperFilterResult(const unsigned char* packet);
@@ -620,7 +620,7 @@ public:
   void ReceiveWindow154Result(std::int16_t value);
   void ReceivePlayerDuration(const unsigned char* packet);
   void ReceiveFailureNotice(const unsigned char* packet);
-  void ReceiveServerRateNotice(const unsigned char* packet);
+  void ReceivePartySetting(const unsigned char* packet);
   void ReceiveRequestResult(const unsigned char* packet);
   void ReceivePackageItemTest(const unsigned char* packet);
   void ReceiveDdukddakBoxTest(const unsigned char* packet);
@@ -778,14 +778,14 @@ public:
   void ReceiveSummonHpInit(const unsigned char* buffer);
   void ReceiveSummonHpUpdate(const unsigned char* buffer);
   void ReceiveGameOptionResult(int command, int result, int enabled);
-  void ReceiveCharViewResult(const unsigned char* packet);
+  void ReceiveSwapEquipItemResult(const unsigned char* packet);
   void SpawnArrowEffect(const vector3d* source, std::uint32_t target, float speed, int job);
   void SpawnArrowEffectToPosition(const vector3d* source, const vector3d* target, float speed);
   void UnusedArrowStub(int a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
   void LaunchBulletSpriteEffect(const vector3d* position, int actorId, float scale, int job);
   bool UpdateReplayPause(bool resume);
   void SendSyncRequest(bool force);
-  void ReceiveCharacterRenameResult(const unsigned char* packet);
+  void ReceiveStylingShopResult(const unsigned char* packet);
   void ReceiveLapineUpgradeResult(std::int16_t result);
   void ReceiveLapineBoxResult(std::uint16_t result);
   void ReceiveRouletteInfo(const unsigned char* packet);
@@ -1124,9 +1124,9 @@ public:
   void ReceiveLongParChange(const unsigned char* packet);
   void ReceiveNotifyEffect(const unsigned char* packet);
   void ReceiveTypedItemList(const unsigned char* packet);
-  void ReceiveVendingItemList(int aid, int storeId, char own, int count, std::uint32_t duration, const unsigned char* data, int value, int unused);
+  void ReceiveMyBuyingStoreItemList(int aid, int storeId, char own, int count, std::uint32_t duration, const unsigned char* data, int value, int unused);
   void ReceiveVendingItemList2(int aid, int storeId, char own, int count, std::uint32_t duration, const unsigned char* data);
-  void ReceiveVendingItemSoldNow(const unsigned char* data);
+  void ReceiveBuyingStoreItemUpdate(const unsigned char* data);
   void ProcessBuyingStorePurchase(int updateTime, int itemId, int amount, int zeny, int zenyLimit, int charId);
   void ReceiveBuyingStorePurchase(const unsigned char* packet);
   void ReceiveNotifyHpToGroupmR2(const unsigned char* packet);
@@ -1167,7 +1167,7 @@ public:
   void ReceiveRandomOptionSimulation(const unsigned char* packet);
   void ReceiveBuyingStoreOpenResult(const unsigned char* packet);
   void ReceiveExpChange(const unsigned char* packet);
-  void ReceiveItemObtainNotice(const unsigned char* packet);
+  void ReceiveWeaponRefineResult(const unsigned char* packet);
   void ReceiveTakeOffEquipItemResult(const unsigned char* packet);
   void ReceiveBuyingStoreSellResult(const unsigned char* packet);
   void ReceivePartyItemPickupNotice(const unsigned char* packet);
@@ -1225,7 +1225,7 @@ public:
   void ReceiveRefineStatusGraded(const char* playerName, int itemId, unsigned char refine, unsigned char grade, bool success);
   void ReceiveItemObtainBroadcast(const unsigned char* data, bool package);
   void ReceiveRateInfo(const unsigned char* packet);
-  void ReceiveEquipItemNotice(const unsigned char* data);
+  void ReceiveVendingPurchaseResult(const unsigned char* data);
   void ReceiveEquipItemListFlags(const unsigned char* packet);
   void ReceiveParaResultList(const unsigned char* packet);
   void ProcessRightButtonDrag();

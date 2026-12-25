@@ -16,7 +16,7 @@
 template <>
 // OFFSET: 0x00AE3B40
 // FUNCTION: fn_52606
-constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<GuildInfo::Unknown00ECEntry, void*>>>::~_Alloc_construct_ptr() {
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_List_node<GuildInfo::BannedMember, void*>>>::~_Alloc_construct_ptr() {
   if (this->_Ptr) {
     this->_Al.deallocate(this->_Ptr, 1);
   }
@@ -39,7 +39,7 @@ GuildInfo::GuildInfo() {
 
 // OFFSET: 0x00AE40C0
 // FUNCTION: fn_18029
-void GuildInfo::AddBannedMember(const Unknown00ECEntry& entry) {
+void GuildInfo::AddBannedMember(const BannedMember& entry) {
   this->bannedMembers.push_back(entry);
   g_windowMgr.RefreshGuildWindows();
 }

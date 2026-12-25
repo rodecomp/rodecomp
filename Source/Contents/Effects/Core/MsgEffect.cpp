@@ -1674,7 +1674,7 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->activeMotion = 1;
         this->processTick = 0;
       } else {
-        this->EffectActor::SendMsg(sender, message, b, c, d, e, 0, 0);
+        this->CAbleToMakeEffect::SendMsg(sender, message, b, c, d, e, 0, 0);
       }
       return;
 
@@ -1902,5 +1902,5 @@ void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     }
   }
 
-  this->EffectActor::SendMsg(sender, message, b, c, d, e, 0, 0);
+  this->CAbleToMakeEffect::SendMsg(sender, message, b, c, d, e, 0, 0);
 }

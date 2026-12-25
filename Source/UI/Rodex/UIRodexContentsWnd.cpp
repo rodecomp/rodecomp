@@ -143,7 +143,7 @@ void UIRodexContentsWnd::OnCreate(int, int) {
   this->AddBaseButton();
   this->AddCloseButton("", 0);
 
-  RodexMailStore* store = g_rodexMailStore;
+  CRodexSystemMgr* store = g_rodexMailStore;
   switch (store->inboxType) {
   case MAIL_INBOX_NORMAL: {
     RodexMailMap& mails = store->m_normalMails;

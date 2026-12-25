@@ -84,7 +84,7 @@ void CChargingPierceNewEffect::SetCount(int count) {
 
 // OFFSET: 0x007036B0
 // FUNCTION: fn_46209
-__declspec(noinline) void CChargingPierceEffect::SetCount(std::uint64_t count) {
+void CChargingPierceEffect::SetCount(std::uint64_t count) {
   if (count > 10) {
     return;
   }
@@ -268,7 +268,7 @@ void CChargingPierceEffect::OnProcess() {
 
 // OFFSET: 0x00704580
 // FUNCTION: fn_46211
-__declspec(noinline) void CChargingPierceEffect::UpdateParticle(CEZ2STRParticle* particle, int index) {
+void CChargingPierceEffect::UpdateParticle(CEZ2STRParticle* particle, int index) {
   if (!particle) {
     return;
   }
@@ -392,7 +392,7 @@ void CChargingPierceNewEffect::Render() {
 
 // OFFSET: 0x00704BF0
 // FUNCTION: fn_46212
-__declspec(noinline) void CChargingPierceNewEffect::RenderParticle(CEZ2STRParticle* particle) {
+void CChargingPierceNewEffect::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }

@@ -38,3 +38,7 @@ inline std::unique_ptr<CTextureDX7>::~unique_ptr() noexcept {
     get_deleter()(get());
   }
 }
+
+// OFFSET: 0x0056B290
+// FUNCTION: fn_52643
+template std::shared_ptr<CSurface>::~shared_ptr() noexcept;

@@ -16,7 +16,7 @@
 
 // OFFSET: 0x00C1C2D0
 // FUNCTION: fn_20074
-void CRagEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
+void CRagEffect::Init(CAbleToMakeEffect* parent, int id, vector3d deltaPos) {
   this->type = id;
   this->parent = parent;
   this->placement.position = parent->placement.position;

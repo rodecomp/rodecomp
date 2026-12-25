@@ -44,8 +44,8 @@ public:
   int DrawItemName(int x, int y, int width, const ITEM_INFO* item, int unused, int family, int height);
   int DrawWrappedItemName(int x, int y, int width, const ITEM_INFO* item, int unused, int family, int lineHeight);
   int BuildItemName(
-    const ITEM_INFO* item, int* highlightColor, std::vector<const char*>* breaks, char** cursor, int* remaining, char** highlight, char withSlots,
-    char withOptions
+    const ITEM_INFO* item, int* creatorColor, std::vector<const char*>* breaks, char** cursor, int* remaining, char** creator, char splitCreator,
+    char withSlots
   );
   void DrawItemNameText(
     const void* info, const char* text, const char* highlight, std::uint32_t color, std::uint32_t highlightColor, int width,

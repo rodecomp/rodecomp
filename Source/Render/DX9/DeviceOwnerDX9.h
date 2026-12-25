@@ -17,7 +17,7 @@ public:
   HRESULT CreateDevice(UINT adapter);
   HRESULT Reset();
   bool SelectFullscreenMode(DWORD adapter, UINT width, UINT height, D3DFORMAT format);
-  __declspec(noinline) HRESULT AcquireBackBuffer();
+  HRESULT AcquireBackBuffer();
   void SetInitialStates();
 
   std::pair<UINT, UINT> AdjustTextureDimensions(UINT width, UINT height) const;

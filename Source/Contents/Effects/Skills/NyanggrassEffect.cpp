@@ -95,7 +95,7 @@ static void SetLightCoord(LightmappedVertex* vertices, int index, float u, float
 // OFFSET: 0x007080F0
 // FUNCTION: fn_07069
 void CMultiTexParticle::Render(int column, int row) {
-  GroundGeometry* ground = g_modeMgr.GetGameMode()->scene->ground;
+  C3dGround15* ground = g_modeMgr.GetGameMode()->scene->ground;
   if (!ground) {
     return;
   }

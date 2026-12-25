@@ -551,7 +551,7 @@ const char* CCashEmotionMgr::GetPackTitle(int packId) {
 
 // OFFSET: 0x0059A110
 // FUNCTION: fn_02954
-__declspec(noinline) int CCashEmotionMgr::GetPackPrice(int packId) {
+int CCashEmotionMgr::GetPackPrice(int packId) {
   auto it = this->packs.find(packId);
   if (this->packs.end() == it) {
     return -1;

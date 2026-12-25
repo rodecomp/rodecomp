@@ -20,7 +20,7 @@ DWORD g_logTextThreadIds[20];
 
 // OFFSET: 0x00E916F0
 // FUNCTION: fn_25523
-bool sub_E916F0(LogWriter* writer, const char* format, ...) {
+bool WriteLogLine(LogWriter* writer, const char* format, ...) {
   char message[4096];
 
   if (writer->file == INVALID_HANDLE_VALUE) {
@@ -42,7 +42,7 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
   va_end(arguments);
 
   GetLocalTime(&writer->time);
-  sprintf(writer->buffer, sub_E93D70(g_logLineFormat), writer->time.wHour, writer->time.wMinute, writer->time.wSecond, writer->time.wMilliseconds, message);
+  sprintf(writer->buffer, DecodeNarrowText(g_logLineFormat), writer->time.wHour, writer->time.wMinute, writer->time.wSecond, writer->time.wMilliseconds, message);
   DWORD length = static_cast<DWORD>(strlen(writer->buffer));
 
   if (writer->xorKey != 0) {
@@ -52,7 +52,7 @@ bool sub_E916F0(LogWriter* writer, const char* format, ...) {
       writer->buffer[index] ^= static_cast<char>(key + 0x43);
     }
   } else {
-    sub_E97C60(&writer->cipher, length, reinterpret_cast<unsigned char*>(writer->buffer), reinterpret_cast<unsigned char*>(writer->buffer));
+    Rc4Crypt(&writer->cipher, length, reinterpret_cast<unsigned char*>(writer->buffer), reinterpret_cast<unsigned char*>(writer->buffer));
   }
 
   DWORD written;
@@ -122,8 +122,8 @@ static __forceinline void EncodeText(char* output) {
 
 // OFFSET: 0x00E939D0
 // FUNCTION: fn_25555
-char* sub_E939D0(char* text) {
-  TimerLock* lock = sub_E94520();
+char* DecodeThreadText(char* text) {
+  TimerLock* lock = GetTextLock();
   if (lock->initialized != 0) {
     EnterCriticalSection(lock);
   }
@@ -149,8 +149,8 @@ char* sub_E939D0(char* text) {
 
 // OFFSET: 0x00E93D70
 // FUNCTION: fn_25557
-__declspec(noinline) char* sub_E93D70(char* text) {
-  TimerLock* lock = sub_E94520();
+__declspec(noinline) char* DecodeNarrowText(char* text) {
+  TimerLock* lock = GetTextLock();
   if (lock->initialized != 0) {
     EnterCriticalSection(lock);
   }
@@ -166,7 +166,7 @@ __declspec(noinline) char* sub_E93D70(char* text) {
 // OFFSET: 0x00E94390
 // FUNCTION: fn_52113
 wchar_t* DecodeWideText(wchar_t* text) {
-  TimerLock* lock = sub_E94520();
+  TimerLock* lock = GetTextLock();
   if (lock->initialized != 0) {
     EnterCriticalSection(lock);
   }
@@ -199,7 +199,7 @@ wchar_t* EncodeWideText(const wchar_t* text) {
   // GLOBAL: gl_30460
   static wchar_t s_encodedText[2048];
 
-  TimerLock* lock = sub_E94520();
+  TimerLock* lock = GetTextLock();
   if (lock->initialized != 0) {
     EnterCriticalSection(lock);
   }
@@ -236,7 +236,7 @@ wchar_t* EncodeWideText(const wchar_t* text) {
 
 // OFFSET: 0x00E94520
 // FUNCTION: fn_25561
-TimerLock* sub_E94520() {
+TimerLock* GetTextLock() {
   // GLOBAL: gl_26235
   static TimerLock s_textLock;
   return &s_textLock;
@@ -255,7 +255,7 @@ static unsigned int Rc4Next(unsigned int* data, unsigned int& x, unsigned int& y
 
 // OFFSET: 0x00E97C60
 // FUNCTION: fn_25600
-void sub_E97C60(Rc4State* key, unsigned int length, const unsigned char* input, unsigned char* output) {
+void Rc4Crypt(Rc4State* key, unsigned int length, const unsigned char* input, unsigned char* output) {
   unsigned int x = key->x;
   unsigned int y = key->y;
   unsigned int* data = key->data;

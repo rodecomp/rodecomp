@@ -38,7 +38,7 @@ struct FlareElement {
 
 class CLensFlare {
 public:
-  __declspec(noinline) CLensFlare();
+  CLensFlare();
 
   void Init();
   FlareElement MakeElement(int type, float distance, float size, float red, float green, float blue) const;

@@ -1,32 +1,12 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DX7/RendererDX7.h"
 
-// OFFSET: 0x00549570
-// FUNCTION: fn_45504
-void DeviceOwnerDX7::CaptureBackBufferImpl() {
-  if (this->captureSurface && this->renderTarget) {
-    if (FAILED(this->captureSurface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_ASYNC, nullptr))) {
-      this->captureSurface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_WAIT, nullptr);
-    }
-  }
-}
-
 // OFFSET: 0x0055A080
 // FUNCTION: fn_02075
 void CRendererDX7::CaptureBackBuffer() {
   DeviceOwnerDX7* owner = g_deviceOwnerDX7;
   if (owner) {
     owner->CaptureBackBufferImpl();
-  }
-}
-
-// OFFSET: 0x0054AEB0
-// FUNCTION: fn_45505
-void DeviceOwnerDX7::RestoreBackBufferImpl() {
-  if (this->renderTarget && this->captureSurface) {
-    if (FAILED(this->renderTarget->Blt(nullptr, this->captureSurface, nullptr, DDBLT_ASYNC, nullptr))) {
-      this->renderTarget->Blt(nullptr, this->captureSurface, nullptr, DDBLT_WAIT, nullptr);
-    }
   }
 }
 

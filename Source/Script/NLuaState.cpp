@@ -15,48 +15,6 @@ CTableMng* g_tableMng = nullptr;
 // GLOBAL: gl_30413
 unsigned char g_useBinaryTables = 1;
 
-struct TreeSubNode {
-  TreeSubNode* left;
-  TreeSubNode* parent;
-  TreeSubNode* right;
-  char color;
-  char isnil;
-  int key;
-  int value;
-};
-
-struct TreeSubMap {
-  TreeSubNode* head;
-  unsigned int size;
-
-  void Clear() noexcept;
-  __declspec(noinline) void EraseSubtree(TreeSubMap& al, TreeSubNode* node) noexcept;
-};
-
-// OFFSET: 0x00BA1A20
-// FUNCTION: fn_19656
-void TreeSubMap::EraseSubtree(TreeSubMap& al, TreeSubNode* node) noexcept {
-  while (node->isnil == 0) {
-    this->EraseSubtree(al, node->right);
-    std::allocator<TreeSubNode>().deallocate(std::exchange(node, node->left), 1);
-  }
-}
-
-// OFFSET: 0x00CA4AE0
-// FUNCTION: fn_20939
-void TreeSubMap::Clear() noexcept {
-  TreeSubNode* head = this->head;
-  TreeSubNode* cur = head->parent;
-  while (cur->isnil == 0) {
-    this->EraseSubtree(*this, cur->right);
-    std::allocator<TreeSubNode>().deallocate(std::exchange(cur, cur->left), 1);
-  }
-  head->parent = head;
-  head->left = head;
-  head->right = head;
-  this->size = 0;
-}
-
 // OFFSET: 0x00CA4B60
 // FUNCTION: fn_20940
 void* GetEntryQueueMgr() {

@@ -5,7 +5,7 @@
 
 #include <cstddef>
 
-class CGndRiser : public EffectActor {
+class CGndRiser : public CAbleToMakeEffect {
 public:
   CGndRiser();
   ~CGndRiser() override;

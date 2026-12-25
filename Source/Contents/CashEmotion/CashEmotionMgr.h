@@ -40,7 +40,7 @@ struct CashEmotionEntry {
 
 class CashEmotionCommand {
 public:
-  __declspec(noinline) CashEmotionCommand(const std::string& name, int packId, int emotionId);
+  CashEmotionCommand(const std::string& name, int packId, int emotionId);
 
   void Add(int packId, int emotionId);
   CashEmotionEntry Get(int index) const;
@@ -145,7 +145,7 @@ public:
   void ClearOwnedPacks();
   void ClearCommands();
   __declspec(noinline) void HideSuggestions();
-  __declspec(noinline) int FindEmotionId(const char* name);
+  int FindEmotionId(const char* name);
   int FindEmotionIdByKey(const std::string& name);
   void AddEmotionId(std::string& name, int id);
   const char* FindFileName(CashEmotionFileNames& names, int id);
@@ -154,32 +154,32 @@ public:
   std::pair<int, int>* FindSearchEntry(const std::string& name);
   void AddSearchKey(int packId, int emotionId, const char* key);
   void ProcessChatCommand(const char* command);
-  __declspec(noinline) const char* GetPackName(int packId);
+  const char* GetPackName(int packId);
   std::vector<int> FindBaseEmotions(const char* filter);
-  __declspec(noinline) CashEmotionTable* GetBasePackEmotions();
+  CashEmotionTable* GetBasePackEmotions();
   int GetSpecialEmotion(CashEmotionSpecial type);
   CashEmotionData* GetEmotionData(int packId, int emotionId);
   const char* GetEmotionName(int packId, int emotionId);
   const char* GetBaseEmotionName(int emotionId);
-  __declspec(noinline) std::vector<int> GetPackEmotions(int packId);
+  std::vector<int> GetPackEmotions(int packId);
   int GetEarliestExpiry();
   CashEmotionTable* GetPackEmotionTable(int packId);
   CashEmotionPack* GetPack(int packId);
   const char* GetPackTitle(int packId);
   int GetPackPrice(int packId);
-  __declspec(noinline) Timestamp* FindExpiry(int packId);
-  __declspec(noinline) std::vector<int> SortOwnedPacks(const char* filter);
-  __declspec(noinline) unsigned int GetPackEndTime(int packId);
-  __declspec(noinline) unsigned int GetPackStartTime(int packId);
+  Timestamp* FindExpiry(int packId);
+  std::vector<int> SortOwnedPacks(const char* filter);
+  unsigned int GetPackEndTime(int packId);
+  unsigned int GetPackStartTime(int packId);
   __declspec(noinline) void Search(
     const char* text, std::vector<std::pair<int, int>>& basePack, std::vector<std::pair<int, int>>& ownedPacks, std::vector<std::pair<int, int>>& otherPacks
   );
   void AddSearchResult(std::vector<std::pair<int, int>>& results, const std::pair<int, int>& entry);
   void SortPackIds(std::vector<int>& ids, bool ascending);
   std::vector<int> SortPacks(const std::vector<int>& packs, const char* filter);
-  __declspec(noinline) const char* GetSprFileName(int sprId);
-  __declspec(noinline) std::vector<int> SortUnownedPacks(const char* filter);
-  __declspec(noinline) int GetPackPeriod(int packId);
+  const char* GetSprFileName(int sprId);
+  std::vector<int> SortUnownedPacks(const char* filter);
+  int GetPackPeriod(int packId);
   void SetOwnedPack(int packId, unsigned int expiry);
   int LookupSpecialEmotion(CashEmotionSpecial type);
   int LookupSpecialEmotion(CashEmotionSpecial type, const char* name);

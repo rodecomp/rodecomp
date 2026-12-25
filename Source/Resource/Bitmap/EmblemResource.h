@@ -8,7 +8,6 @@ class CEmblemRes : public CRes {
 public:
   CEmblemRes();
   CEmblemRes(const char* extension, const char* prefix);
-  ~CEmblemRes() override;
   void OnProcess() override;
   bool IsTransient() override;
   CEmblemRes* Create() override;

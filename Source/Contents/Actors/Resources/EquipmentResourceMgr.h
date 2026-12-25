@@ -5,7 +5,7 @@
 #include <vector>
 
 // VTABLE: vt_01791
-class EquipmentResourceMgr {
+class CUIResourceMgr {
 public:
   static bool Create();
   static void Destroy();
@@ -15,11 +15,11 @@ public:
   /* 0014 */ std::vector<std::string> resourceNamesB;
   /* 0020 */ std::vector<std::string> resourceNamesC;
 
-  EquipmentResourceMgr();
+  CUIResourceMgr();
 
   // OFFSET: 0x00BA9770
   // FUNCTION: fn_52928
-  virtual ~EquipmentResourceMgr() {
+  virtual ~CUIResourceMgr() {
     this->Clear();
   }
 
@@ -48,9 +48,9 @@ public:
   std::string GetWeaponEffectResourceName(int type, int job, int sex, int weapon, int weaponItem, int effect, int costume);
 };
 
-static_assert(sizeof(EquipmentResourceMgr) == 0x2C);
+static_assert(sizeof(CUIResourceMgr) == 0x2C);
 
-extern EquipmentResourceMgr* g_equipmentResourceMgr;
+extern CUIResourceMgr* g_equipmentResourceMgr;
 extern const char* g_equipmentResourceExtensions[2];
 
 #endif

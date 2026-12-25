@@ -83,12 +83,12 @@ static_assert(sizeof(ModelVolumeRecord) == 40);
 
 // OFFSET: 0x00755630
 // FUNCTION: fn_07985
-ModelNode::ModelNode() : model(nullptr), parent(nullptr), mesh(nullptr), alpha(255) {
+C3dNodeRes::C3dNodeRes() : model(nullptr), parent(nullptr), mesh(nullptr), alpha(255) {
 }
 
 // OFFSET: 0x007568E0
 // FUNCTION: fn_07996
-ModelNode::~ModelNode() {
+C3dNodeRes::~C3dNodeRes() {
   for (std::vector<CTexture*>::iterator it = this->textures.begin(); it != this->textures.end(); ++it) {
     if (*it) {
       (*it)->Release();
@@ -106,16 +106,16 @@ ModelNode::~ModelNode() {
 }
 
 // INLINED
-__forceinline ModelNodeV1::ModelNodeV1() = default;
+__forceinline C3dNodeResV1::C3dNodeResV1() = default;
 // OFFSET: 0x00756A20
 // FUNCTION: fn_45858
-ModelNodeV1::~ModelNodeV1() = default;
+C3dNodeResV1::~C3dNodeResV1() = default;
 // OFFSET: 0x00756AA0
 // FUNCTION: fn_45859
-ModelNodeV2::~ModelNodeV2() = default;
+C3dNodeResV2::~C3dNodeResV2() = default;
 // OFFSET: 0x007553E0
 // FUNCTION: fn_07982
-__declspec(noinline) C3dModelRes::C3dModelRes() : major(0), shade(0), alpha(255) {
+C3dModelRes::C3dModelRes() : major(0), shade(0), alpha(255) {
 }
 
 // OFFSET: 0x00755560
@@ -123,8 +123,6 @@ __declspec(noinline) C3dModelRes::C3dModelRes() : major(0), shade(0), alpha(255)
 C3dModelResV1::C3dModelResV1() : animationLength(0) {
 }
 
-// INLINED
-C3dModelResV1::~C3dModelResV1() = default;
 // OFFSET: 0x00750A70
 // FUNCTION: fn_07949
 C3dModelResV1* C3dModelResV1::Create() {
@@ -133,8 +131,8 @@ C3dModelResV1* C3dModelResV1::Create() {
 
 // OFFSET: 0x007593C0
 // FUNCTION: fn_08012
-__declspec(noinline) ModelNode* C3dModelRes::FindNode(const char* name) const {
-  for (std::list<ModelNode*>::const_iterator it = this->nodes.begin(); it != this->nodes.end(); ++it) {
+__declspec(noinline) C3dNodeRes* C3dModelRes::FindNode(const char* name) const {
+  for (std::list<C3dNodeRes*>::const_iterator it = this->nodes.begin(); it != this->nodes.end(); ++it) {
     if ((*it)->name.compare(name) == 0) {
       return *it;
     }
@@ -146,7 +144,7 @@ __declspec(noinline) ModelNode* C3dModelRes::FindNode(const char* name) const {
 // OFFSET: 0x00750950
 // FUNCTION: fn_07948
 void C3dModelRes::Unload() {
-  for (ModelNode* node : this->nodes) {
+  for (C3dNodeRes* node : this->nodes) {
     delete node;
   }
 
@@ -229,7 +227,7 @@ bool C3dModelResV1::Load(const char* name) {
   int nodeCount = 0;
   file.Read(&nodeCount, 4);
   for (int nodeIndex = 0; nodeIndex < nodeCount; ++nodeIndex) {
-    ModelNodeV1* node = new ModelNodeV1;
+    C3dNodeResV1* node = new C3dNodeResV1;
     node->model = this;
     node->alpha = this->alpha;
     char field[40]{};
@@ -322,9 +320,9 @@ bool C3dModelResV1::Load(const char* name) {
   }
 
   for (auto it = this->nodes.begin(); it != this->nodes.end(); ++it) {
-    ModelNode* node = *it;
+    C3dNodeRes* node = *it;
     if (!node->parentName.empty()) {
-      ModelNode* parent = this->FindNode(node->parentName.c_str());
+      C3dNodeRes* parent = this->FindNode(node->parentName.c_str());
       node->parent = parent;
       parent->children.push_back(*it);
     }
@@ -1235,8 +1233,6 @@ struct ModelFaceHeader {
 C3dModelResV2::C3dModelResV2() : framesPerSecond(0.0f), animationLength(0) {
 }
 
-// INLINED
-C3dModelResV2::~C3dModelResV2() = default;
 // OFFSET: 0x00751ED0
 // FUNCTION: fn_07953
 C3dModelResV2* C3dModelResV2::Create() {
@@ -1318,7 +1314,7 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
   int nodeCount = 0;
   input.Read(&nodeCount, 4);
   for (int index = 0; index < nodeCount; ++index) {
-    auto* node = new ModelNodeV2;
+    auto* node = new C3dNodeResV2;
     node->model = this;
     node->mesh = new ModelMesh;
     {
@@ -1391,9 +1387,9 @@ void C3dModelResV2::ReadVersion1(CFile& input) {
   }
 
   for (auto it = this->nodes.begin(); it != this->nodes.end(); ++it) {
-    ModelNode* node = *it;
+    C3dNodeRes* node = *it;
     if (!node->parentName.empty()) {
-      ModelNode* parent = this->FindNode(node->parentName.c_str());
+      C3dNodeRes* parent = this->FindNode(node->parentName.c_str());
       if (parent) {
         node->parent = parent;
         parent->children.push_back(*it);
@@ -1444,7 +1440,7 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
   int nodeCount = 0;
   input.Read(&nodeCount, 4);
   for (int index = 0; index < nodeCount; ++index) {
-    auto* node = new ModelNodeV2;
+    auto* node = new C3dNodeResV2;
     node->model = this;
     node->mesh = new ModelMesh;
     {
@@ -1525,10 +1521,10 @@ void C3dModelResV2::ReadVersion2(CFile& input) {
   }
 
   for (auto it = this->nodes.begin(); it != this->nodes.end(); ++it) {
-    ModelNode* const& node = *it;
+    C3dNodeRes* const& node = *it;
 
     if (!node->parentName.empty()) {
-      ModelNode* parent = this->FindNode(node->parentName.c_str());
+      C3dNodeRes* parent = this->FindNode(node->parentName.c_str());
       if (parent) {
         node->parent = parent;
         parent->children.push_back(node);
@@ -1567,7 +1563,7 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
   int nodeCount = 0;
   input.Read(&nodeCount, 4);
   for (int index = 0; index < nodeCount; ++index) {
-    auto* node = new ModelNodeV2;
+    auto* node = new C3dNodeResV2;
     node->model = this;
     node->mesh = new ModelMesh;
     {
@@ -1660,10 +1656,10 @@ void C3dModelResV2::ReadVersion3(CFile& input) {
   }
 
   for (auto it = this->nodes.begin(); it != this->nodes.end(); ++it) {
-    ModelNode* const& node = *it;
+    C3dNodeRes* const& node = *it;
 
     if (!node->parentName.empty()) {
-      ModelNode* parent = this->FindNode(node->parentName.c_str());
+      C3dNodeRes* parent = this->FindNode(node->parentName.c_str());
       if (parent) {
         node->parent = parent;
         parent->children.push_back(node);

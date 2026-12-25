@@ -179,7 +179,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       entry->accessory3 = static_cast<std::uint16_t>(pc->accessory3);
       entry->headPalette = static_cast<std::uint16_t>(pc->headPalette);
       entry->robe = static_cast<std::uint16_t>(pc->robe);
-      entry->characterId = pc->GetPkState();
+      entry->characterId = pc->GetGid();
       entry->body = static_cast<std::uint16_t>(pc->GetBodyCostume());
     }
   } else {
@@ -242,7 +242,7 @@ std::vector<char> CGameMode::BuildActorEntryPacket(CGameActor* actor, std::uint1
       entry->accessory3 = static_cast<std::uint16_t>(pc->accessory3);
       entry->headPalette = static_cast<std::uint16_t>(pc->headPalette);
       entry->robe = static_cast<std::uint16_t>(pc->robe);
-      entry->characterId = pc->GetPkState();
+      entry->characterId = pc->GetGid();
       entry->body = static_cast<std::uint16_t>(pc->GetBodyCostume());
     }
   }

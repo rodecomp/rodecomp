@@ -42,7 +42,6 @@ constexpr auto std::vector<ReplayCachedPacket,std::allocator<ReplayCachedPacket>
   return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
 }
 
-template void std::list<ITEM_INFO>::_Construct_range_unchecked<ITEM_INFO*>(ITEM_INFO*, ITEM_INFO*);
 #include "Contents/ClientState.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "Contents/Configuration/ServiceEnums.h"

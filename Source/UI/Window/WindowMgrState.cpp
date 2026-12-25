@@ -100,10 +100,7 @@ UIWindow* UIWindowMgr::GetGuildWindow() {
 // OFFSET: 0x00A91670
 // FUNCTION: fn_17162
 int UIWindowMgr::FindMiniPartyCell() {
-  if (!g_miniPartyWndAreaMgr) {
-    g_miniPartyWndAreaMgr = new (std::nothrow) CMiniPartyWndAreaMgr;
-  }
-  return g_miniPartyWndAreaMgr->FindFreeCell();
+  return CMiniPartyWndAreaMgr::GetInstance()->FindFreeCell();
 }
 
 // OFFSET: 0x00A916F0

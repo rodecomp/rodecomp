@@ -45,6 +45,9 @@ public:
 class UIItemReformWnd_Item : public UIWindow {
 public:
   // INLINED
+  ~UIItemReformWnd_Item() override {
+  }
+  // INLINED
   explicit UIItemReformWnd_Item() : UIWindow(0), item(nullptr) {
   }
   void Paint() override;
@@ -59,6 +62,9 @@ public:
 class UIItemReformWnd_DetailBtn : public UIButton {
 public:
   // INLINED
+  ~UIItemReformWnd_DetailBtn() override {
+  }
+  // INLINED
   UIItemReformWnd_DetailBtn() : UIButton() {
   }
   void Paint() override;
@@ -68,6 +74,9 @@ public:
 
 class UIItemReformWnd_DetailMsg : public UIWindow {
 public:
+  // INLINED
+  ~UIItemReformWnd_DetailMsg() override {
+  }
   // INLINED
   explicit UIItemReformWnd_DetailMsg() : UIWindow(0) {
   }

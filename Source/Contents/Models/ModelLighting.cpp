@@ -105,7 +105,7 @@ void C3dNode::OverrideColors() {
 
 // OFFSET: 0x00ABB450
 // FUNCTION: fn_17515
-void C3dNode::SampleGroundColors(const CRenderer*, const float* matrix, const GroundGeometry& ground) {
+void C3dNode::SampleGroundColors(const CRenderer*, const float* matrix, const C3dGround15& ground) {
   const vector3d* vertices = this->mesh->vertices;
   const ModelFace* faces = this->mesh->faces;
 

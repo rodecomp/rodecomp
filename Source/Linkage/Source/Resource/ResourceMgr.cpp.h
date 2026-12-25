@@ -24,7 +24,6 @@ constexpr std::vector<std::map<const myGPack::PakName*, CRes*, ResourceNameLess>
 #include <map>
 #include <utility>
 #include "File/ResourcePath.h"
-#include "Resource/ResourceFailures.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/GroupedInteger.h"
 #include "Utility/Threading/CSyncObject.h"
@@ -33,6 +32,8 @@ constexpr std::vector<std::map<const myGPack::PakName*, CRes*, ResourceNameLess>
 #include <cstring>
 #include <windows.h>
 #include <timeapi.h>
+
+template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 
 template __forceinline std::pair<std::map<const myGPack::PakName*, CRes*, ResourceNameLess>::iterator, bool> std::map<const myGPack::PakName*, CRes*, ResourceNameLess>::_Mybase::insert<0, 0>(std::pair<const myGPack::PakName* const, CRes*>&&);
 template __forceinline std::pair<std::map<const myGPack::PakName*, CRes*, ResourceNameLess>::_Mybase::_Nodeptr, bool> std::map<const myGPack::PakName*, CRes*, ResourceNameLess>::_Mybase::_Emplace<std::pair<const myGPack::PakName* const, CRes*>>(std::pair<const myGPack::PakName* const, CRes*>&&);

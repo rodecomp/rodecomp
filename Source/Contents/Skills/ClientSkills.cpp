@@ -175,7 +175,7 @@ CSkillInfo CSession::LookupAdditionalSkill(std::uint32_t id) const {
 // OFFSET: 0x00E087E0
 // FUNCTION: fn_52079
 CRes* CSession::LoadAccessoryAction(int sex, std::string accessoryName) {
-  EquipmentResourceMgr* const mgr = g_equipmentResourceMgr;
+  CUIResourceMgr* const mgr = g_equipmentResourceMgr;
   const std::string name = mgr->GetNamedAccessoryResourceName(0, sex, accessoryName);
   return ResourceMgr::Instance().Load(name.c_str());
 }
@@ -183,7 +183,7 @@ CRes* CSession::LoadAccessoryAction(int sex, std::string accessoryName) {
 // OFFSET: 0x00E16620
 // FUNCTION: fn_52081
 CRes* CSession::LoadAccessorySprite(int sex, std::string accessoryName) {
-  EquipmentResourceMgr* const mgr = g_equipmentResourceMgr;
+  CUIResourceMgr* const mgr = g_equipmentResourceMgr;
   const std::string name = mgr->GetNamedAccessoryResourceName(1, sex, accessoryName);
   return ResourceMgr::Instance().Load(name.c_str());
 }

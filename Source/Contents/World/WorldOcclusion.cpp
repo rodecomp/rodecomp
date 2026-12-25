@@ -43,7 +43,7 @@ __declspec(safebuffers) void CGameMode::MarkWorldOcclusion() {
   if (this->checkGroundAlpha) {
     for (auto it = query.nodes.begin(); it != query.nodes.end(); ++it) {
       WorldSpatialTree* node = *it;
-      GroundGeometry* ground = node->ground;
+      C3dGround15* ground = node->ground;
       int row = node->groundCells[1];
 
       while (row <= node->groundCells[3]) {

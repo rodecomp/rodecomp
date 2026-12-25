@@ -152,6 +152,9 @@ public:
 
 class UICostumeChangeWnd : public UIStylingshopTabParentWnd {
 public:
+  // INLINED
+  ~UICostumeChangeWnd() override {
+  }
   UICostumeChangeWnd();
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -191,6 +194,9 @@ class UI2ndCostumeWnd : public UIStylingshopTabParentWnd {
   friend class UIStylingShopWnd;
 
 public:
+  // INLINED
+  ~UI2ndCostumeWnd() override {
+  }
   UI2ndCostumeWnd();
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -285,6 +291,9 @@ public:
 
 class UISlotForSelectWnd : public UIWindow {
 public:
+  // INLINED
+  ~UISlotForSelectWnd() override {
+  }
   // INLINED
   explicit UISlotForSelectWnd() : UIWindow(0) {
   }

@@ -100,6 +100,24 @@ void CRenderSystemDX7::UpdateOption() {
   this->m_device->UpdateMipmapFiltering();
 }
 
+// OFFSET: 0x0056B890
+// FUNCTION: fn_02324
+void CRenderSystemDX7::RestoreDisplayMode() {
+  this->m_device->RestoreDisplayMode();
+}
+
+// OFFSET: 0x0056B8B0
+// FUNCTION: fn_02325
+void CRenderSystemDX7::PrepareErrorDialog() {
+  this->m_device->PrepareErrorDialog();
+}
+
+// OFFSET: 0x0056BB90
+// FUNCTION: fn_02327
+IDirect3D7* DeviceOwnerDX7::Direct3D() {
+  return this->direct3D;
+}
+
 // OFFSET: 0x0056BBA0
 // FUNCTION: fn_02328
 CTexture* CRenderSystemDX7::BackBufferTexture() {
@@ -182,23 +200,15 @@ bool CRenderSystemDX7::IsWindowed() {
   return this->m_device->fullscreen != 0;
 }
 
+// OFFSET: 0x0056C4B0
+// FUNCTION: fn_02336
+HRESULT CRenderSystemDX7::TestDevice() {
+  return this->m_device->RestoreAllSurfaces();
+}
+
 // OFFSET: 0x0056C4C0
 // FUNCTION: fn_02337
 HRESULT CRenderSystemDX7::Present(bool option) {
   return this->m_device->Present(option);
 }
 
-struct SharedPtrBaseLike {
-  void* ptr;
-  std::_Ref_count_base* rep;
-
-  void Release() noexcept;
-};
-
-// OFFSET: 0x0056B290
-// FUNCTION: fn_52643
-void SharedPtrBaseLike::Release() noexcept {
-  if (this->rep != nullptr) {
-    this->rep->_Decref();
-  }
-}

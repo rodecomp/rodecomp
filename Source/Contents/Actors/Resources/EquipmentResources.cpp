@@ -26,24 +26,24 @@ static __forceinline const std::string AccessoryNameOf(int accessory) {
 
 // OFFSET: 0x00BA96D0
 // FUNCTION: fn_46529
-EquipmentResourceMgr::EquipmentResourceMgr() {
+CUIResourceMgr::CUIResourceMgr() {
   this->m_initialized = this->Init();
 }
 
 // OFFSET: 0x00BA9950
 // FUNCTION: fn_19742
-bool EquipmentResourceMgr::Init() {
+bool CUIResourceMgr::Init() {
   return true;
 }
 
 // OFFSET: 0x00BA9960
 // FUNCTION: fn_19743
-bool EquipmentResourceMgr::Create() {
+bool CUIResourceMgr::Create() {
   if (g_equipmentResourceMgr) {
     return false;
   }
 
-  g_equipmentResourceMgr = new (std::nothrow) EquipmentResourceMgr();
+  g_equipmentResourceMgr = new (std::nothrow) CUIResourceMgr();
   if (!g_equipmentResourceMgr) {
     return false;
   }
@@ -59,7 +59,7 @@ bool EquipmentResourceMgr::Create() {
 
 // OFFSET: 0x00BA9A60
 // FUNCTION: fn_19744
-void EquipmentResourceMgr::Clear() {
+void CUIResourceMgr::Clear() {
   this->resourceNamesA.clear();
   this->resourceNamesB.clear();
   this->resourceNamesC.clear();
@@ -67,7 +67,7 @@ void EquipmentResourceMgr::Clear() {
 
 // OFFSET: 0x00BA9AD0
 // FUNCTION: fn_19745
-void EquipmentResourceMgr::Destroy() {
+void CUIResourceMgr::Destroy() {
   if (g_equipmentResourceMgr) {
     delete g_equipmentResourceMgr;
     g_equipmentResourceMgr = nullptr;
@@ -76,7 +76,7 @@ void EquipmentResourceMgr::Destroy() {
 
 // OFFSET: 0x00BA9AF0
 // FUNCTION: fn_19746
-std::string EquipmentResourceMgr::GetAccessoryResourceName(int type, int job, int sex, int head, int accessory) {
+std::string CUIResourceMgr::GetAccessoryResourceName(int type, int job, int sex, int head, int accessory) {
   if (accessory == 0) {
     return "";
   }
@@ -113,7 +113,7 @@ std::string EquipmentResourceMgr::GetAccessoryResourceName(int type, int job, in
 
 // OFFSET: 0x00BAA110
 // FUNCTION: fn_19747
-std::string EquipmentResourceMgr::GetNamedAccessoryResourceName(int type, int sex, std::string accessoryName) {
+std::string CUIResourceMgr::GetNamedAccessoryResourceName(int type, int sex, std::string accessoryName) {
   std::string path = "";
   std::string sexName = "";
 
@@ -124,7 +124,7 @@ std::string EquipmentResourceMgr::GetNamedAccessoryResourceName(int type, int se
 
 // OFFSET: 0x00BAA2E0
 // FUNCTION: fn_19748
-std::string EquipmentResourceMgr::GetBodyPalName(int job, int sex, int palette, int costumeJob, int costume, int) {
+std::string CUIResourceMgr::GetBodyPalName(int job, int sex, int palette, int costumeJob, int costume, int) {
   const int style = g_session.GetBodyStyle(job, palette, costumeJob);
   const bool secondJob = g_session.IsSecondJob(costumeJob);
   int spriteJob = g_session.GetSpriteJob(job, costumeJob, false);
@@ -170,7 +170,7 @@ std::string EquipmentResourceMgr::GetBodyPalName(int job, int sex, int palette, 
 
 // OFFSET: 0x00BAA670
 // FUNCTION: fn_19749
-std::string EquipmentResourceMgr::GetRaceBodyResourceName(int type, int raceJob, int job, int sex, int costumeJob) {
+std::string CUIResourceMgr::GetRaceBodyResourceName(int type, int raceJob, int job, int sex, int costumeJob) {
   std::string result;
   std::string sexName;
   std::string jobName;
@@ -194,7 +194,7 @@ std::string EquipmentResourceMgr::GetRaceBodyResourceName(int type, int raceJob,
 
 // OFFSET: 0x00BAAB10
 // FUNCTION: fn_19750
-std::string EquipmentResourceMgr::GetHeadPalName(int head, int job, int sex, int palette) {
+std::string CUIResourceMgr::GetHeadPalName(int head, int job, int sex, int palette) {
   int headIndex = head;
   std::string result = "";
   std::string sexName = "";

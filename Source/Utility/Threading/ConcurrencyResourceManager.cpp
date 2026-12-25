@@ -49,14 +49,14 @@ __declspec(noinline) Concurrency::details::Resource::Resource(int mode) {
   }
 
   if (g_logContext != nullptr) {
-    sub_E916F0(&g_logContext->writer, sub_E939D0(g_resourceLogFormat), this->allocation, this->size, this->mode);
+    WriteLogLine(&g_logContext->writer, DecodeThreadText(g_resourceLogFormat), this->allocation, this->size, this->mode);
   }
   this->initialized = 0;
 }
 
 // OFFSET: 0x00E88720
 // FUNCTION: fn_25450
-__declspec(noinline) void Concurrency::details::Resource::sub_E88720() {
+__declspec(noinline) void Concurrency::details::Resource::RestoreChecksum() {
   ScopedTimerLock guard(this->lock);
 
   if (this->mode != 0) {
@@ -66,11 +66,11 @@ __declspec(noinline) void Concurrency::details::Resource::sub_E88720() {
     if (this->allocation[this->seed % this->regionSize] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])) {
       return;
     }
-    if (!this->sub_E90560()) {
+    if (!this->Unprotect()) {
       return;
     }
     this->allocation[this->seed % this->regionSize] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
-    this->sub_E8BAF0();
+    this->Protect();
   } else {
     if (this->initialized == 0 || this->allocation == nullptr) {
       return;
@@ -78,17 +78,17 @@ __declspec(noinline) void Concurrency::details::Resource::sub_E88720() {
     if (this->allocation[0] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1])) {
       return;
     }
-    if (!this->sub_E90560()) {
+    if (!this->Unprotect()) {
       return;
     }
     this->allocation[0] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1];
-    this->sub_E8BAF0();
+    this->Protect();
   }
 }
 
 // OFFSET: 0x00E8BAF0
 // FUNCTION: fn_25483
-__declspec(noinline) void Concurrency::details::Resource::sub_E8BAF0() {
+__declspec(noinline) void Concurrency::details::Resource::Protect() {
   DWORD oldProtect;
   this->isProtected = VirtualProtect(this->regionInfo.AllocationBase, this->size, PAGE_READONLY, &oldProtect);
 }
@@ -99,14 +99,14 @@ void CALLBACK fptc(UINT, UINT, DWORD_PTR, DWORD_PTR, DWORD_PTR) {
   ScopedTimerLock guard(g_resourceState->lock);
   for (auto it = g_resourceState->resources.begin(); it != g_resourceState->resources.end(); ++it) {
     ScopedTimerLock resourceGuard(it->second->lock);
-    it->second->sub_E88720();
-    it->second->sub_E8CF10();
+    it->second->RestoreChecksum();
+    it->second->Relocate();
   }
 }
 
 // OFFSET: 0x00E8CF10
 // FUNCTION: fn_25497
-__declspec(noinline) void Concurrency::details::Resource::sub_E8CF10() {
+__declspec(noinline) void Concurrency::details::Resource::Relocate() {
   if (this->allocation == nullptr) {
     return;
   }
@@ -118,25 +118,25 @@ __declspec(noinline) void Concurrency::details::Resource::sub_E8CF10() {
   } while (this->allocation == target);
 
   ScopedTimerLock guard(this->lock);
-  if (this->sub_E90560()) {
+  if (this->Unprotect()) {
     if (target != nullptr) {
       memcpy(target, this->allocation, this->size);
       this->allocation = target;
     }
-    this->sub_E8BAF0();
+    this->Protect();
   }
 }
 
 // OFFSET: 0x00E903F0
 // FUNCTION: fn_25503
-__declspec(noinline) void Concurrency::details::ResourceManager::sub_E903F0(unsigned int key, Resource* resource) {
+__declspec(noinline) void Concurrency::details::ResourceManager::AddResource(unsigned int key, Resource* resource) {
   ScopedTimerLock guard(this->lock);
   this->resources[key] = resource;
 }
 
 // OFFSET: 0x00E90560
 // FUNCTION: fn_25505
-BOOL Concurrency::details::Resource::sub_E90560() {
+BOOL Concurrency::details::Resource::Unprotect() {
   if (this->allocation == nullptr) {
     return FALSE;
   }
@@ -145,7 +145,7 @@ BOOL Concurrency::details::Resource::sub_E90560() {
   BOOL result = VirtualProtect(this->regionInfo.AllocationBase, this->size, PAGE_READWRITE, &oldProtect);
   if (result && oldProtect != PAGE_READONLY && this->isProtected) {
     if (g_logContext != nullptr) {
-      sub_E916F0(&g_logContext->writer, sub_E939D0(g_protectLogFormat), result, oldProtect, this->isProtected, this->allocation[0], this->allocation[1]);
+      WriteLogLine(&g_logContext->writer, DecodeThreadText(g_protectLogFormat), result, oldProtect, this->isProtected, this->allocation[0], this->allocation[1]);
     }
     result = FALSE;
   }
@@ -154,7 +154,7 @@ BOOL Concurrency::details::Resource::sub_E90560() {
 
 // OFFSET: 0x00E90470
 // FUNCTION: fn_25504
-int sub_E90470(int key, int mode) {
+int CreateResource(int key, int mode) {
   if (g_resourceState == nullptr) {
     g_resourceState = new Concurrency::details::ResourceManager;
     if (g_resourceState == nullptr) {
@@ -165,11 +165,11 @@ int sub_E90470(int key, int mode) {
   Concurrency::details::Resource* resource = new Concurrency::details::Resource(mode);
   if (resource == nullptr) {
     if (g_logContext != nullptr) {
-      sub_E916F0(&g_logContext->writer, sub_E939D0(g_versionLogMessage));
+      WriteLogLine(&g_logContext->writer, DecodeThreadText(g_versionLogMessage));
     }
     return 0;
   }
 
-  g_resourceState->sub_E903F0(key, resource);
+  g_resourceState->AddResource(key, resource);
   return 1;
 }

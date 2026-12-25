@@ -1854,9 +1854,6 @@ __declspec(noinline) CShadowExceedNew::~CShadowExceedNew() {
 CSprArrowEffect::~CSprArrowEffect() {
 }
 
-CChopChopClawMarks::~CChopChopClawMarks() {
-}
-
 // OFFSET: 0x00B25890
 // FUNCTION: fn_18786
 bool CEffectMgr::RegisterAllocators() {

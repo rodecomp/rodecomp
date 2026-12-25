@@ -81,6 +81,13 @@
 #include "Network/Packets/PacketId.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Resource/MSGSTRINGID.h"
+#include "Render/DeviceContext/DeviceContext.h"
+#include "Render/Projection/RenderProjection.h"
+#include "Render/Textures/SpriteAtlas.h"
+#include "Utility/Math/AffineMatrix.h"
+#include "Utility/Text/TextTokens.h"
+#include "UI/Buttons/UITextButton.h"
+#include "UI/Shop/PriceColor.h"
 #include <algorithm>
 #include <atlconv.h>
 #include <bit>
@@ -94,6 +101,10 @@
 #include <string>
 #include <windows.h>
 #include <timeapi.h>
+#include <deque>
+#include <vector>
+#include <utility>
+#include <string_view>
 
 template <>
 // OFFSET: 0x006C0250
@@ -182,6 +193,83 @@ inline std::uint32_t WindowGeometry::Color() {
   return (this->currentAlpha << 24) + 0xFFFFFF;
 }
 
+// OFFSET: 0x0049D740
+// FUNCTION: fn_48953
+// GLOBAL: gl_25480
+static const std::string g_itemLinkTagOpen = "<ITEML>";
+
+// OFFSET: 0x0049D7A0
+// FUNCTION: fn_49119
+// GLOBAL: gl_24596
+const std::string g_itemTagEnd = "</ITEM>";
+
+// OFFSET: 0x0049D7D0
+// FUNCTION: fn_49118
+// GLOBAL: gl_24595
+const std::string g_itemTagBegin = "<ITEM>";
+
+// OFFSET: 0x0049D950
+// FUNCTION: fn_49117
+// GLOBAL: gl_24594
+const std::string g_naviTagEnd = "</NAVI>";
+
+// OFFSET: 0x0049D980
+// FUNCTION: fn_49116
+// GLOBAL: gl_24593
+const std::string g_naviTagBegin = "<NAVI>";
+
+// OFFSET: 0x0049D9C0
+// FUNCTION: fn_49123
+// GLOBAL: gl_24600
+const std::string g_questTagEnd = "</QUEST>";
+
+// OFFSET: 0x0049D9F0
+// FUNCTION: fn_49122
+// GLOBAL: gl_24599
+const std::string g_questTagBegin = "<QUEST>";
+
+// OFFSET: 0x0049DA20
+// FUNCTION: fn_48952
+// GLOBAL: gl_25479
+static const std::string g_infoTagEnd = "</INFO>";
+
+// OFFSET: 0x0049DA50
+// FUNCTION: fn_48951
+// GLOBAL: gl_25478
+static const std::string g_infoTagBegin = "<INFO>";
+
+// OFFSET: 0x0049DA80
+// FUNCTION: fn_49121
+// GLOBAL: gl_24598
+const std::string g_tipBoxTagEnd = "</TIPBOX>";
+
+// OFFSET: 0x0049DAB0
+// FUNCTION: fn_49120
+// GLOBAL: gl_24597
+const std::string g_tipBoxTagBegin = "<TIPBOX>";
+
+// OFFSET: 0x0049DAE0
+// FUNCTION: fn_49115
+// GLOBAL: gl_24592
+const std::string g_urlTagEnd = "</URL>";
+
+// OFFSET: 0x0049DB10
+// FUNCTION: fn_49114
+// GLOBAL: gl_24591
+const std::string g_urlTagBegin = "<URL>";
+
+// GLOBAL: gl_24512
+unsigned char g_hexDigits[256] = {
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0, 0, 0, 0, 0,
+  0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 10, 11, 12, 13, 14, 15, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+};
+
 // STATIC: 0x0145723C
 // GLOBAL: gl_24364
 std::uint32_t g_windowUid;
@@ -199,7 +287,7 @@ UIWindow::UIWindow(unsigned char cached)
 
 // OFFSET: 0x00A7B6E0
 // FUNCTION: fn_45747
-__forceinline void UIWindow::Destroy() {
+void UIWindow::Destroy() {
   this->OnDestroy();
   if (this->geometry.surface) {
     delete this->geometry.surface;
@@ -246,7 +334,7 @@ UIWindow* UIWindow::Parent() const {
 
 // OFFSET: 0x00A82EB0
 // FUNCTION: fn_16998
-__declspec(noinline) void UIWindow::Resize(int width, int height) {
+void UIWindow::Resize(int width, int height) {
   delete this->geometry.surface;
   this->geometry.surface = CreateBitmapDC(width, height, true);
   this->geometry.width = width;
@@ -830,7 +918,7 @@ void UIWindow::ApplySkin(bool) {
 
 // OFFSET: 0x00A7A080
 // FUNCTION: fn_16920
-__declspec(noinline) void UIWindow::AddChild(UIWindow* child) {
+void UIWindow::AddChild(UIWindow* child) {
   child->parent = this;
   this->m_children.push_back(child);
 }
@@ -1149,7 +1237,7 @@ void UIWindow::ResetStates() {
 
 // OFFSET: 0x00A7B430
 // FUNCTION: fn_16927
-__declspec(noinline) void UIWindow::ClearSurface(std::uint32_t color) {
+void UIWindow::ClearSurface(std::uint32_t color) {
   if (this->geometry.surface) {
     this->geometry.surface->Fill(nullptr, color);
   }
@@ -1157,7 +1245,7 @@ __declspec(noinline) void UIWindow::ClearSurface(std::uint32_t color) {
 
 // OFFSET: 0x00A7B470
 // FUNCTION: fn_16929
-__declspec(noinline) void UIWindow::SetSize(int width, int height) {
+void UIWindow::SetSize(int width, int height) {
   delete this->geometry.surface;
   this->geometry.surface = CreateBitmapDC(width, height, true);
   this->geometry.width = width;
@@ -1169,7 +1257,7 @@ __declspec(noinline) void UIWindow::SetSize(int width, int height) {
 }
 
 // INLINED
-__declspec(noinline) void UIWindow::DrawBitmap(int x, int y, const BitmapImage* image, bool transparent) {
+void UIWindow::DrawBitmap(int x, int y, const BitmapImage* image, bool transparent) {
   if (!this->geometry.surface || !image) {
     return;
   }
@@ -1180,7 +1268,7 @@ __declspec(noinline) void UIWindow::DrawBitmap(int x, int y, const BitmapImage* 
 
 // OFFSET: 0x00A7BB60
 // FUNCTION: fn_16935
-__declspec(noinline) void UIWindow::DrawBitmap(int x, int y, CBitmapRes* bitmap, int transparent) {
+void UIWindow::DrawBitmap(int x, int y, CBitmapRes* bitmap, int transparent) {
   if (!this->geometry.surface || !bitmap) {
     return;
   }
@@ -2195,6 +2283,85 @@ void UIWindow::WrapPixelText(const char* text, std::vector<std::string>& lines, 
   }
 }
 
+namespace {
+// INLINED
+inline int MeasureTextWidth(UIWindow* window, const char* text, unsigned bytes, int family, int height, unsigned char bold, unsigned char italic) {
+  if (!text) {
+    return 0;
+  }
+
+  if (!bytes) {
+    bytes = static_cast<unsigned>(std::strlen(text));
+    if (!bytes) {
+      return 0;
+    }
+  }
+
+  TextContext context(*window->geometry.surface);
+  context.SetFont(family, height, bold, italic);
+  SIZE size;
+  context.Measure(text, bytes, &size);
+  return size.cx;
+}
+}
+
+// OFFSET: 0x00A829D0
+// FUNCTION: fn_16994
+const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family, int height, unsigned char bold) {
+  if (!text) {
+    return text;
+  }
+
+  const int width = this->TextWidth(text, std::strlen(text), family, height, bold, 0);
+  int ellipsisWidth;
+  {
+    TextContext context(*this->geometry.surface);
+    context.SetFont(family, height, bold, 0);
+    SIZE size;
+    context.Measure("...", 3, &size);
+    ellipsisWidth = size.cx;
+  }
+
+  if (width > maxWidth) {
+    int bytes = 0;
+    int total = 0;
+    const char* current = text;
+    const char* end = text + std::strlen(text);
+
+    if (current >= end) {
+      return text;
+    }
+
+    maxWidth -= ellipsisWidth;
+    while (current < end) {
+      const int previous = bytes;
+      const char* start = current;
+      current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
+      const int step = static_cast<int>(current - start);
+      const int stepWidth = MeasureTextWidth(this, start, step, family, height, bold, 0);
+      bytes += step;
+      total += stepWidth;
+      if (total > maxWidth) {
+        bytes = previous;
+        break;
+      }
+    }
+
+    if (bytes > 0) {
+      char* buffer = new char[bytes + 1];
+      std::memcpy(buffer, text, bytes);
+      buffer[bytes] = '\0';
+      // GLOBAL: gl_24797
+      static std::string clipped = "";
+      clipped = buffer + std::string("...");
+      delete[] buffer;
+      return clipped.c_str();
+    }
+  }
+
+  return text;
+}
+
 // OFFSET: 0x00A7E120
 // FUNCTION: fn_16959
 std::list<int> UIWindow::WrapFormattedText(std::string text, std::list<std::string>* lines, int maxWidth, int family, int height, unsigned char bold) {
@@ -2476,17 +2643,6 @@ bool UIWindow::FitSprite(const ActionFrame* frame, const CSprRes* sprite, int wi
   return true;
 }
 
-// OFFSET: 0x005C7AD0
-// FUNCTION: fn_03622
-void UIListBox_NaviSearch::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->verticalBar->Resize(12, height);
-  this->verticalBar->Move((width - 13), 0);
-  this->horizontalBar->Resize((width - 13), 12);
-  this->horizontalBar->Move(0, (height - 13));
-  this->Refresh();
-}
-
 #pragma pack(push, 1)
 struct EditTextsRecord {
   /* 0000 */ std::uint32_t marker;
@@ -2734,4 +2890,916 @@ std::list<int> UIWindow::WrapText(std::string text, std::list<std::string>* line
   }
 
   return widths;
+}
+
+// OFFSET: 0x00A81C90
+// FUNCTION: fn_16985
+bool UIWindow::IsDescendantOf(const UIWindow* ancestor) const {
+  for (const UIWindow* node = this->parent; node; node = node->parent) {
+    if (node == ancestor) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// OFFSET: 0x00A7AA30
+// FUNCTION: fn_16924
+void UIWindow::PropagateMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+  if (this != sender && !this->SendMsg(sender, message, argument1, argument2, argument3, argument4)) {
+    for (UIWindow* child : this->m_children) {
+      child->PropagateMsg(sender, message, argument1, argument2, argument3, argument4);
+    }
+  }
+}
+
+// OFFSET: 0x00A81D70
+// FUNCTION: fn_16989
+void UIWindow::BroadcastMsg4() {
+  this->SendMsg(nullptr, UM_PAGEDOWNPUSH, 0, 0, 0, 0);
+  for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != this->m_children.end(); ++it) {
+    if (*it) {
+      (*it)->SendMsg(nullptr, UM_PAGEDOWNPUSH, 0, 0, 0, 0);
+    }
+  }
+}
+
+// OFFSET: 0x00A81DC0
+// FUNCTION: fn_16990
+void UIWindow::BroadcastMsg3() {
+  this->SendMsg(nullptr, UM_PAGEUPPUSH, 0, 0, 0, 0);
+  for (std::list<UIWindow*>::iterator it = this->m_children.begin(); it != this->m_children.end(); ++it) {
+    if (*it) {
+      (*it)->SendMsg(nullptr, UM_PAGEUPPUSH, 0, 0, 0, 0);
+    }
+  }
+}
+
+// OFFSET: 0x00A7BD60
+// FUNCTION: fn_16938
+void UIWindow::FillRegion(int x, int y, int width, int height, std::uint32_t color) {
+  const RECT rectangle = {std::max(x, 0), std::max(y, 0), std::min((x + width), this->geometry.width), std::min((y + height), this->geometry.height)};
+  this->geometry.surface->Fill(&rectangle, color);
+}
+
+namespace {
+  constexpr int roundedStrokeWidth = 1;
+  constexpr int roundedCornerStep = 2;
+  constexpr int roundedCornerInset = 3;
+}
+
+// OFFSET: 0x00A7C060
+// FUNCTION: fn_16942
+void UIWindow::DrawRoundedOutline(int x, int y, int width, int height, std::uint32_t color) {
+  this->FillRegion((x + roundedCornerInset), y, (width - 2 * roundedCornerInset), roundedStrokeWidth, color);
+  this->FillRegion((x + roundedCornerInset), ((y + height) - roundedStrokeWidth), (width - 2 * roundedCornerInset), roundedStrokeWidth, color);
+  this->FillRegion(x, (y + roundedCornerInset), roundedStrokeWidth, (height - 2 * roundedCornerInset), color);
+  this->FillRegion(((x + width) - roundedStrokeWidth), (y + roundedCornerInset), roundedStrokeWidth, (height - 2 * roundedCornerInset), color);
+
+  this->FillRegion((x + roundedStrokeWidth), (y + roundedStrokeWidth), roundedCornerStep, roundedStrokeWidth, color);
+  this->FillRegion((x + roundedStrokeWidth), ((y + height) - roundedCornerStep), roundedCornerStep, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerInset), (y + roundedStrokeWidth), roundedCornerStep, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerInset), ((y + height) - roundedCornerStep), roundedCornerStep, roundedStrokeWidth, color);
+
+  this->FillRegion((x + roundedStrokeWidth), (y + roundedCornerStep), roundedStrokeWidth, roundedStrokeWidth, color);
+  this->FillRegion((x + roundedStrokeWidth), ((y + height) - roundedCornerInset), roundedStrokeWidth, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerStep), (y + roundedCornerStep), roundedStrokeWidth, roundedStrokeWidth, color);
+  this->FillRegion(((x + width) - roundedCornerStep), ((y + height) - roundedCornerInset), roundedStrokeWidth, roundedStrokeWidth, color);
+}
+
+// OFFSET: 0x00A7BC30
+// FUNCTION: fn_16937
+void UIWindow::DrawRectOutline(int x, int y, int width, int height, std::uint32_t color) {
+  constexpr int strokeWidth = 1;
+  this->FillRegion(x, y, width, strokeWidth, color);
+  this->FillRegion(x, y, strokeWidth, height, color);
+  this->FillRegion(((x + width) - strokeWidth), y, strokeWidth, height, color);
+  this->FillRegion(x, ((y + height) - strokeWidth), width, strokeWidth, color);
+}
+
+// OFFSET: 0x00A7C3E0
+// FUNCTION: fn_16943
+void UIWindow::DrawFilledRoundedOutline(int x, int y, int width, int height, std::uint32_t color) {
+  this->FillRegion((x + roundedStrokeWidth), (y + roundedStrokeWidth), (width - 2 * roundedStrokeWidth), (height - 2 * roundedStrokeWidth), color);
+  this->DrawRoundedOutline(x, y, width, height, color);
+}
+
+// OFFSET: 0x00A7C4E0
+// FUNCTION: fn_16946
+void UIWindow::FillTriangleRegion(int x0, int y0, int x1, int y1, int x2, int y2, std::uint32_t color) {
+  HDC dc;
+  const POINT points[3] = {{x0, y0}, {x1, y1}, {x2, y2}};
+  if (this->geometry.surface->GetDC(&dc)) {
+    HRGN region = CreatePolygonRgn(points, static_cast<int>(sizeof(points) / sizeof(points[0])), WINDING);
+    HBRUSH brush = CreateSolidBrush(color);
+    FillRgn(dc, region, brush);
+    DeleteObject(region);
+    DeleteObject(brush);
+    this->geometry.surface->ReleaseDC(dc);
+  }
+}
+
+// OFFSET: 0x00A7A0C0
+// FUNCTION: fn_16922
+void UIWindow::AddSpriteCellOverlay(
+  int x, int y, int, int, const SpriteRleImage* image, const SpriteFrameCell* cell, float scale, float angle, std::uint32_t color,
+  const std::uint32_t* palette, float extentScale
+) {
+  x += this->geometry.x;
+  y += this->geometry.y;
+
+  SpriteAtlasRecord record{};
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+
+  const int cellX = cell->x;
+  const int cellY = cell->y;
+  record.u0 = record.v0 = 0.0f;
+  float left = static_cast<float>(cellX) * scale * cell->scaleX;
+  float right = static_cast<float>((image->doubleWidth + 1) * image->width + (cellX - 1)) * scale * cell->scaleX * extentScale;
+  float top = static_cast<float>(cellY) * scale * cell->scaleY;
+  float bottom = static_cast<float>((image->doubleHeight + 1) * image->height - 1 + cellY) * scale * cell->scaleY * extentScale;
+  CTexture* texture;
+  if (cell->imageType == 0) {
+    texture = g_renderer->atlas.Find(image, palette, record);
+    if (!texture) {
+      texture = g_renderer->atlas.Insert(image, palette, record);
+    }
+  } else {
+    texture = image->surface;
+    record.u1 = static_cast<float>(image->width) / static_cast<float>(texture->TextureWidth());
+    record.v1 = static_cast<float>(image->height) / static_cast<float>(texture->TextureHeight());
+  }
+  primitive->texture = texture;
+
+  RenderVertex* vertices = primitive->quad;
+  if (angle != 0.0f) {
+    const float cosine = ClientCosine(static_cast<int>(angle));
+    const float sine = ClientSine(static_cast<int>(angle));
+    const float upper = static_cast<float>(cell->y) * scale + static_cast<float>(y);
+    const float lower = static_cast<float>((image->doubleHeight + 1) * image->height + cell->y) * scale + static_cast<float>(y) + 1.0f;
+    float startX;
+    float endX;
+    if (cell->mirrored & 1) {
+      startX = static_cast<float>((image->doubleWidth + 1) * image->width + cell->x) * scale + static_cast<float>(x);
+      endX = static_cast<float>(cell->x) * scale + static_cast<float>(x) + 1.0f;
+    } else {
+      startX = static_cast<float>(cell->x) * scale + static_cast<float>(x);
+      endX = static_cast<float>((image->doubleWidth + 1) * image->width + cell->x) * scale + static_cast<float>(x) + 1.0f;
+    }
+    const float halfWidth = (endX - startX) * 0.5f;
+    const float halfHeight = (lower - upper) * 0.5f;
+    const float centerX = startX + halfWidth;
+    const float centerY = halfHeight + upper;
+    const float x1cos = -halfWidth * cosine;
+    const float y1sin = -halfHeight * sine;
+    const float x2sin = halfWidth * sine;
+    const float x2cos = halfWidth * cosine;
+    const float y1cos = -halfHeight * cosine;
+    const float y2cos = halfHeight * cosine;
+    const float y2sin = halfHeight * sine;
+    vertices[0].x = centerX + (x1cos - y1sin) + 0.5f;
+    vertices[0].y = centerY + (y1cos - x2sin) + 0.5f;
+    vertices[1].x = centerX + (x2cos - y1sin) + 0.5f;
+    vertices[1].y = centerY + (x2sin - y2cos) + 0.5f;
+    vertices[2].x = centerX + (x1cos - y2sin) + 0.5f;
+    vertices[2].y = centerY + (y2cos - x2sin) + 0.5f;
+    vertices[3].x = centerX + (x2cos - y2sin) + 0.5f;
+    vertices[3].y = centerY + (y2cos + x2sin) + 0.5f;
+  } else {
+    float first;
+    float second;
+    if (!(cell->mirrored & 1)) {
+      first = left;
+      second = right;
+    } else {
+      first = right;
+      second = left;
+    }
+    vertices[0].x = first + static_cast<float>(x) + 0.5f;
+    vertices[0].y = static_cast<float>(y) + top + 0.5f;
+    vertices[1].x = second + static_cast<float>(x) + 0.5f;
+    vertices[1].y = static_cast<float>(y) + top + 0.5f;
+    vertices[2].x = first + static_cast<float>(x) + 0.5f;
+    vertices[2].y = static_cast<float>(y) + bottom + 0.5f;
+    vertices[3].x = second + static_cast<float>(x) + 0.5f;
+    vertices[3].y = static_cast<float>(y) + bottom + 0.5f;
+  }
+
+  vertices[0].z = 0.000001f;
+  vertices[0].rhw = 0.999999f;
+  vertices[0].u = record.u0;
+  vertices[0].v = record.v0;
+  vertices[0].diffuse = color;
+  vertices[1].z = 0.000001f;
+  vertices[1].rhw = 0.999999f;
+  vertices[1].u = record.u1;
+  vertices[1].v = record.v0;
+  vertices[1].diffuse = color;
+  vertices[2].z = 0.000001f;
+  vertices[2].rhw = 0.999999f;
+  vertices[2].u = record.u0;
+  vertices[2].v = record.v1;
+  vertices[2].diffuse = color;
+  vertices[3].z = 0.000001f;
+  vertices[3].rhw = 0.999999f;
+  vertices[3].u = record.u1;
+  vertices[3].v = record.v1;
+  vertices[3].diffuse = color;
+
+  auto push = [this](RenderPrimitive* overlay) { this->m_overlayPrimitives.emplace_back(overlay); };
+  push(primitive);
+}
+
+// OFFSET: 0x00A7A5C0
+// FUNCTION: fn_16923
+void UIWindow::AddRotatedSpriteCellOverlay(
+  int x, int y, int width, int height, const SpriteRleImage* image, const SpriteFrameCell* cell, const std::uint32_t* palette
+) {
+  if (!width || !height || !image || !cell || !palette) {
+    return;
+  }
+
+  int screenX = x;
+  int screenY = y;
+  for (const UIWindow* window = this; window; window = window->parent) {
+    screenX += window->geometry.x;
+    screenY += window->geometry.y;
+  }
+
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  SpriteAtlasRecord record{};
+
+  CTexture* texture = image->surface;
+  if (!texture) {
+    texture = g_renderer->atlas.Find(image, palette, record);
+    if (!texture) {
+      texture = g_renderer->atlas.Insert(image, palette, record);
+    }
+  } else {
+    record.u0 = 0.0f;
+    record.v0 = 0.0f;
+    record.u1 = static_cast<float>(texture->ImageWidth()) / static_cast<float>(texture->TextureWidth());
+    record.v1 = static_cast<float>(texture->ImageHeight()) / static_cast<float>(texture->TextureHeight());
+  }
+  primitive->texture = texture;
+
+  const int left = static_cast<int>(cell->x * static_cast<double>(cell->scaleX) + 1.0);
+  const int right = static_cast<int>(((image->doubleWidth + 1) * image->width + cell->x) * static_cast<double>(cell->scaleX));
+  const int top = static_cast<int>(cell->y * static_cast<double>(cell->scaleY));
+  const int startX = !(cell->mirrored & 1) ? left : right;
+  const int endX = !(cell->mirrored & 1) ? right : left;
+  const float halfWidth = static_cast<float>(endX - startX) * 0.5f;
+  const int bottom =
+    static_cast<int>(((image->doubleHeight + 1) * image->height + cell->y) * static_cast<double>(cell->scaleY) + 1.0);
+  const float halfHeight = static_cast<float>(bottom - top) * 0.5f;
+
+  constexpr unsigned int quadVertexCount = 4;
+  const float corners[quadVertexCount][2] = {
+    {-halfWidth, -halfHeight},
+    {halfWidth, -halfHeight},
+    {-halfWidth, halfHeight},
+    {halfWidth, halfHeight},
+  };
+  const float centerX = static_cast<float>(screenX + startX) + halfWidth;
+  const float centerY = static_cast<float>(screenY + top) + halfHeight;
+  const float angle = static_cast<float>(cell->rotation) / 180.0f * 3.141592f;
+
+  const SpriteCellColor& rgba = cell->colorChannels;
+  RenderVertex* vertices = primitive->quad;
+  for (unsigned int i = 0; i < quadVertexCount; ++i) {
+    vertices[i].x = ClientCos(angle) * corners[i][0] - ClientSin(angle) * corners[i][1] + centerX + 0.5f;
+    vertices[i].y = ClientCos(angle) * corners[i][1] + ClientSin(angle) * corners[i][0] + centerY + 0.5f;
+    vertices[i].z = 0.000001f;
+    vertices[i].rhw = 0.999999f;
+    vertices[i].diffuse = (((((rgba.alpha << 8) | rgba.red) << 8) | rgba.green) << 8) | rgba.blue;
+  }
+  vertices[0].u = record.u0;
+  vertices[0].v = record.v0;
+  vertices[1].u = record.u1;
+  vertices[1].v = record.v0;
+  vertices[2].u = record.u0;
+  vertices[2].v = record.v1;
+  vertices[3].u = record.u1;
+  vertices[3].v = record.v1;
+
+  for (UIWindow* window = this->parent; window; window = window->parent) {
+    if (!window->parent) {
+      RenderPrimitive* const overlay = primitive;
+      window->m_overlayPrimitives.push_back(overlay);
+    }
+  }
+}
+
+// OFFSET: 0x00A7CA20
+// FUNCTION: fn_16948
+const char* UIWindow::SegmentEnd(const char* text, const char* end) {
+  constexpr int hexColorDigitCount = 6;
+  constexpr DWORD reservedFlags = 0;
+  if (text == nullptr) {
+    return nullptr;
+  }
+
+  const char* current = text;
+
+  while (current < end) {
+    if (*current == '^' && end - current >= hexColorDigitCount) {
+      bool color = true;
+
+      for (int index = 1; index <= hexColorDigitCount; ++index) {
+        if (!g_colorHexDigit[current[index]]) {
+          color = false;
+          break;
+        }
+      }
+
+      if (color) {
+        return current;
+      }
+    }
+
+    current = CharNextExA(static_cast<WORD>(g_textCodePage), current, reservedFlags);
+  }
+
+  return current;
+}
+
+// OFFSET: 0x00A81BA0
+// FUNCTION: fn_16982
+const char* UIWindow::ParseColorCode(const char* text, std::uint32_t& color) {
+  constexpr int hexRadix = 16;
+  constexpr int colorChannelBits = 8;
+  constexpr int hexColorTokenLength = 7;
+  if (text == nullptr) {
+    return nullptr;
+  }
+
+  if (*text == '^') {
+    std::uint32_t value = (static_cast<unsigned char>(g_hexDigits[text[5]] * hexRadix + g_hexDigits[text[6]]) << colorChannelBits |
+                           static_cast<unsigned char>(g_hexDigits[text[3]] * hexRadix + g_hexDigits[text[4]])) << colorChannelBits |
+                          static_cast<unsigned char>(g_hexDigits[text[1]] * hexRadix + g_hexDigits[text[2]]);
+    color = value;
+    return text + hexColorTokenLength;
+  }
+
+  return text;
+}
+
+// OFFSET: 0x00A84E30
+// FUNCTION: fn_17015
+void UIWindow::DrawColoredText(
+  int x, int y, const char* text, unsigned bytes, std::uint32_t& color,
+  int family, int height, bool shadow
+) {
+  if (bytes == 0) {
+    bytes = static_cast<unsigned>(std::strlen(text));
+  }
+
+  const char* current = text;
+  const char* end = text + bytes;
+  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  TextContext context(*this->geometry.surface);
+  context.SetFont(family, height, 0, 0);
+
+  if (this->HasTextBackground()) {
+    context.SetBackgroundColor(this->TextBackground());
+    context.SetBackgroundMode(OPAQUE);
+  }
+
+  while (current < end) {
+    current = ParseColorCode(current, color);
+
+    const char* next = SegmentEnd(current, end);
+    std::string segment(current, next);
+
+    if (marker && *marker != '\0') {
+      segment.insert(segment.begin(), marker, marker + 3);
+    }
+
+    if (next != current) {
+      if (shadow) {
+        context.SetColor(0);
+        context.Draw((x + 1), (y + 1), segment.c_str(), static_cast<int>(segment.size()));
+      }
+
+      context.SetColor(color);
+      context.Draw(x, y, segment.c_str(), static_cast<int>(segment.size()));
+      SIZE size;
+      context.Measure(current, static_cast<int>(next - current), &size);
+      x = (x + size.cx);
+    }
+
+    current = next;
+  }
+
+  if (this->HasTextBackground()) {
+    context.SetBackgroundMode(TRANSPARENT);
+  }
+}
+
+struct ColoredTextSegment {
+  // INLINED
+  ColoredTextSegment(const char* begin, const char* end, std::uint32_t color) : prefix(begin, end), color(color), text(begin, end) {
+  }
+
+  // INLINED
+  explicit ColoredTextSegment(std::uint32_t color) : color(color) {
+  }
+
+  ColoredTextSegment(const ColoredTextSegment&) = default;
+
+  std::vector<char> prefix;
+  std::uint32_t color;
+  std::vector<char> text;
+};
+
+// OFFSET: 0x00A86E90
+// FUNCTION: fn_49218
+template <>
+constexpr void std::vector<ColoredTextSegment>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}
+
+// OFFSET: 0x00A79C70
+// FUNCTION: fn_49457
+template <>
+constexpr std::_Tidy_guard<std::vector<ColoredTextSegment>>::~_Tidy_guard() {
+  if (_Target) {
+    _Target->_Tidy();
+  }
+}
+
+// OFFSET: 0x00A79CA0
+// FUNCTION: fn_49458
+template <>
+constexpr std::_Uninitialized_backout_al<std::allocator<ColoredTextSegment>>::~_Uninitialized_backout_al() {
+  _Destroy_range(_First, _Last, _Al);
+}
+
+// OFFSET: 0x00A79DC0
+// FUNCTION: fn_49459
+template <>
+constexpr std::vector<ColoredTextSegment>::~vector() noexcept {
+  _Tidy();
+}
+
+template <>
+template <>
+// OFFSET: 0x00A79430
+// FUNCTION: fn_16907
+constexpr auto std::vector<ColoredTextSegment,std::allocator<ColoredTextSegment> >::_Emplace_reallocate<ColoredTextSegment const &>(const pointer _Whereptr, ColoredTextSegment const & _Val0) -> pointer {
+  _Alty& _Al = _Getal();
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+
+  const auto _Whereoff = static_cast<size_type>(_Whereptr - _Myfirst);
+  const auto _Oldsize = static_cast<size_type>(_Mylast - _Myfirst);
+
+  if (_Oldsize == max_size()) {
+    _Xlength();
+  }
+
+  const size_type _Newsize = _Oldsize + 1;
+  const size_type _Newcapacity = _Calculate_growth(_Newsize);
+
+  const pointer _Newvec = _Al.allocate(_Newcapacity);
+  const pointer _Constructed_last = _Newvec + _Whereoff + 1;
+  pointer _Constructed_first = _Constructed_last;
+
+  _TRY_BEGIN
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<ColoredTextSegment const &>(_Val0));
+  _Constructed_first = _Newvec + _Whereoff;
+
+  if (_Whereptr == _Mylast) {
+    _Umove_if_noexcept(_Myfirst, _Mylast, _Newvec);
+  } else {
+    _Umove(_Myfirst, _Whereptr, _Newvec);
+    _Constructed_first = _Newvec;
+    _Umove(_Whereptr, _Mylast, _Newvec + _Whereoff + 1);
+  }
+  _CATCH_ALL
+  _Destroy(_Constructed_first, _Constructed_last);
+  _Al.deallocate(_Newvec, _Newcapacity);
+  _RERAISE;
+  _CATCH_END
+
+  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  return _Newvec + _Whereoff;
+}
+
+// OFFSET: 0x00A850E0
+// FUNCTION: fn_45733
+void UIWindow::DrawRightColoredText(
+  int right, int y, const char* text, unsigned bytes, std::uint32_t& color, int family, int height
+) {
+  if (bytes == 0) {
+    bytes = static_cast<unsigned>(std::strlen(text));
+  }
+
+  const char* current = text;
+  const char* const end = text + bytes;
+  const char* next = this->SegmentEnd(current, end);
+  std::uint32_t segmentColor = color;
+  const ColoredTextSegment first(current, next, segmentColor);
+  std::vector<ColoredTextSegment> segments(1, first);
+  std::vector<char> prefix;
+
+  while (current < end) {
+    next = this->SegmentEnd(current, end);
+    prefix.insert(prefix.end(), current, next);
+    if (next >= end) {
+      break;
+    }
+
+    segmentColor = 0;
+    const char* segmentStart = this->ParseColorCode(next, segmentColor);
+    ColoredTextSegment segment(segmentColor);
+    segment.prefix.insert(segment.prefix.end(), prefix.begin(), prefix.end());
+    const char* segmentEnd = this->SegmentEnd(segmentStart, end);
+    if (segmentEnd < end) {
+      segment.text.insert(segment.text.end(), segmentStart, segmentEnd);
+      segment.prefix.insert(segment.prefix.end(), segmentStart, segmentEnd);
+    } else {
+      segment.text.insert(segment.text.end(), segmentStart, end);
+      segment.prefix.insert(segment.prefix.end(), segmentStart, end);
+    }
+    segments.push_back(segment);
+    current = segmentStart;
+  }
+
+  TextContext context(*this->geometry.surface);
+  context.SetFont(family, height, 0, 0);
+
+  for (std::vector<ColoredTextSegment>::const_iterator it = segments.begin(); it != segments.end(); ++it) {
+    const ColoredTextSegment& segment = *it;
+    color = segment.color;
+    if (segment.text.size() != 0) {
+      SIZE size = {};
+      context.Measure(segment.prefix.data(), static_cast<int>(segment.prefix.size()), &size);
+      context.SetColor(color);
+      context.DrawPair(right - size.cx, y, segment.text.data(), static_cast<int>(segment.text.size()));
+    }
+  }
+}
+
+// OFFSET: 0x00A84B80
+// FUNCTION: fn_17014
+void UIWindow::DrawStyledColoredText(
+  int x, int y, const char* text, unsigned bytes, std::uint32_t& color,
+  int family, int height, unsigned char bold, unsigned char italic, bool shadow
+) {
+  if (bytes == 0) {
+    bytes = static_cast<unsigned>(std::strlen(text));
+  }
+
+  const char* current = text;
+  const char* end = text + bytes;
+  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  TextContext context(*this->geometry.surface);
+  context.SetFont(family, height, bold, italic);
+
+  if (this->HasTextBackground()) {
+    context.SetBackgroundColor(this->TextBackground());
+    context.SetBackgroundMode(OPAQUE);
+  }
+
+  while (current < end) {
+    current = ParseColorCode(current, color);
+
+    const char* next = SegmentEnd(current, end);
+    std::string segment(current, next);
+
+    if (marker && *marker != '\0') {
+      segment.insert(segment.begin(), marker, marker + 3);
+    }
+
+    if (next != current) {
+      if (shadow) {
+        context.SetColor(0);
+        context.Draw((x + 1), (y + 1), segment.c_str(), static_cast<int>(segment.size()));
+      }
+
+      context.SetColor(color);
+      context.Draw(x, y, segment.c_str(), static_cast<int>(segment.size()));
+      SIZE size;
+      context.Measure(current, static_cast<int>(next - current), &size);
+      x = (x + size.cx);
+    }
+
+    current = next;
+  }
+
+  if (this->HasTextBackground()) {
+    context.SetBackgroundMode(TRANSPARENT);
+  }
+}
+
+// OFFSET: 0x00A85720
+// FUNCTION: fn_17016
+void UIWindow::DrawOutlinedText(
+  int x, int y, const char* text, unsigned bytes, std::uint32_t color, std::uint32_t outline,
+  int family, int height, unsigned char bold, unsigned char italic
+) {
+  if (bytes == 0) {
+    bytes = static_cast<unsigned>(std::strlen(text));
+  }
+
+  TextContext context(*this->geometry.surface);
+  context.SetFont(family, height, bold, italic);
+
+  if (this->HasTextBackground()) {
+    context.SetBackgroundColor(this->TextBackground());
+    context.SetBackgroundMode(OPAQUE);
+  }
+
+  context.SetColor(outline);
+  context.Draw((x - 1), y, text, bytes);
+  context.Draw((x + 1), y, text, bytes);
+  context.Draw(x, (y - 1), text, bytes);
+  context.Draw(x, (y + 1), text, bytes);
+  context.SetColor(color);
+  context.Draw(x, y, text, bytes);
+
+  if (this->HasTextBackground()) {
+    context.SetBackgroundMode(TRANSPARENT);
+  }
+}
+
+// OFFSET: 0x00A848B0
+// FUNCTION: fn_17013
+void UIWindow::DrawOutlinedColoredText(
+  int x, int y, const char* text, unsigned bytes, std::uint32_t& color,
+  std::uint32_t outline, int family, int height, unsigned char bold
+) {
+  if (bytes == 0) {
+    bytes = static_cast<unsigned>(std::strlen(text));
+  }
+
+  const char* current = text;
+  const char* end = text + bytes;
+  const char* marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+  TextContext context(*this->geometry.surface);
+  context.SetFont(family, height, bold, 0);
+
+  while (current < end) {
+    current = ParseColorCode(current, color);
+
+    const char* next = SegmentEnd(current, end);
+    std::string segment(current, next);
+
+    if (marker && *marker != '\0') {
+      segment.insert(segment.begin(), marker, marker + 3);
+    }
+
+    if (next != current) {
+      context.SetColor(outline);
+      context.Draw((x - 1), y, segment.c_str(), static_cast<int>(segment.size()));
+      context.Draw((x + 1), y, segment.c_str(), static_cast<int>(segment.size()));
+      context.Draw(x, (y - 1), segment.c_str(), static_cast<int>(segment.size()));
+      context.Draw(x, (y + 1), segment.c_str(), static_cast<int>(segment.size()));
+      context.SetColor(color);
+      context.Draw(x, y, segment.c_str(), static_cast<int>(segment.size()));
+      SIZE size;
+      context.Measure(current, static_cast<int>(next - current), &size);
+      x = (x + size.cx);
+    }
+
+    current = next;
+  }
+}
+
+// OFFSET: 0x00A87300
+// FUNCTION: fn_17062
+std::string UIWindow::StripColorCodes(const char* text, unsigned bytes) {
+  std::string result;
+  const char* const end = text + bytes;
+  const char* const marker = text + TextContext::Marker(text, static_cast<unsigned>(end - text));
+
+  while (text < end) {
+    if (text != nullptr && *text == '^') {
+      text += 7;
+    }
+
+    const char* const next = SegmentEnd(text, end);
+    std::string segment(text, next);
+
+    if (marker != nullptr && *marker != '\0') {
+      segment.insert(segment.begin(), marker, marker + 3);
+    }
+
+    if (next != text) {
+      result += segment;
+    }
+
+    text = next;
+  }
+
+  return result;
+}
+
+// OFFSET: 0x00A874B0
+// FUNCTION: fn_17063
+bool ContainsValue(const std::deque<UIWindow*>& values, UIWindow* const& value) {
+  return values.end() != std::find(values.begin(), values.end(), value);
+}
+
+// OFFSET: 0x00A7CA90
+// FUNCTION: fn_16949
+void UIWindow::ExtractNavigationTextLinks(const std::string& text, std::vector<TextLink>& links) {
+  ExtractTextLinks(text, g_naviTagBegin, g_naviTagEnd, links);
+}
+
+// OFFSET: 0x00A7D690
+// FUNCTION: fn_16951
+void UIWindow::ExtractTipBoxTextLinks(const std::string& text, std::vector<TextLink>& links) {
+  ExtractTextLinks(text, g_tipBoxTagBegin, g_tipBoxTagEnd, links);
+}
+
+// OFFSET: 0x00A7D6B0
+// FUNCTION: fn_16952
+void UIWindow::ExtractUrlTextLinks(const std::string& text, std::vector<TextLink>& links) {
+  ExtractTextLinks(text, g_urlTagBegin, g_urlTagEnd, links);
+}
+
+// OFFSET: 0x00A81A70
+// FUNCTION: fn_16980
+bool UIWindow::HasTextLinks(const std::string& text) {
+  bool hasLink = false;
+  if (text.find(g_urlTagBegin) != std::string::npos) {
+    hasLink = true;
+  }
+
+  if (text.find(g_itemTagBegin) != std::string::npos || text.find(g_tipBoxTagBegin) != std::string::npos) {
+    return true;
+  }
+
+  if (text.find(g_naviTagBegin) != std::string::npos) {
+    hasLink = true;
+  }
+
+  if (text.find(g_itemLinkTagOpen) != std::string::npos || text.find(g_questTagBegin) != std::string::npos) {
+    return true;
+  }
+
+  return hasLink;
+}
+
+// OFFSET: 0x00A7EDC0
+// FUNCTION: fn_16961
+std::string UIWindow::RemoveTextColors(const char* text) {
+  const std::string_view view(text);
+  const char* end = view.data() + view.size();
+  const char* current = view.data();
+  std::string result;
+
+  while (current < end) {
+    const char* next = SegmentEnd(current, end);
+    result += std::string(current, next);
+
+    if (next >= end) {
+      break;
+    }
+
+    current = next == nullptr ? nullptr : (*next == '^' ? next + 7 : next);
+  }
+
+  return result;
+}
+
+// OFFSET: 0x00A7CAB0
+// FUNCTION: fn_16950
+void UIWindow::ExtractTextLinks(const std::string& source, const std::string& begin, const std::string& end, std::vector<TextLink>& links) {
+  std::string text = source;
+  int position = static_cast<int>(text.find(begin));
+  std::uint32_t offset = 0;
+
+  if (position != -1) {
+    std::string prefix = text.substr(0, position);
+    prefix = RemoveTextLinkInfo(prefix);
+    offset += static_cast<std::uint32_t>(prefix.size());
+  }
+
+  while (position != -1) {
+    position += static_cast<int>(begin.size());
+    std::string tail = text.substr(position);
+    const int close = static_cast<int>(tail.find(end.data(), 0, end.size()));
+
+    if (close != -1) {
+      std::string display = tail.substr(0, close);
+      const int info = static_cast<int>(display.find(std::string_view(g_infoTagBegin)));
+      std::string metadata = "";
+
+      if (info != -1) {
+        display = tail.substr(0, info);
+        metadata = tail.substr(info + g_infoTagBegin.size());
+        const int infoEnd = static_cast<int>(metadata.find(g_infoTagEnd));
+
+        if (infoEnd != -1) {
+          metadata = metadata.substr(0, infoEnd);
+        }
+      }
+
+      TextLink link;
+      link.position = offset;
+      link.display = display;
+      link.metadata = metadata;
+      links.push_back(link);
+      offset += static_cast<std::uint32_t>(display.size());
+
+      text = tail.substr(end.size() + close);
+      position = static_cast<int>(text.find(begin));
+
+      if (position != -1) {
+        std::string prefix = text.substr(0, position);
+        prefix = RemoveTextLinkInfo(prefix);
+        offset += static_cast<std::uint32_t>(prefix.size());
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00A7EF40
+// FUNCTION: fn_16962
+const std::string UIWindow::RemoveTextLinkInfo(const std::string& source) {
+  std::string text = source;
+  int position = static_cast<int>(text.find(g_infoTagBegin));
+
+  if (position == -1) {
+    return source;
+  }
+
+  std::string result = "";
+
+  do {
+    if (position > 0) {
+      result += text.substr(0, position);
+    }
+
+    const int close = static_cast<int>(text.find(g_infoTagEnd.data(), 0, g_infoTagEnd.size()));
+
+    if (close == -1) {
+      continue;
+    }
+
+    text = text.substr(g_infoTagEnd.size() + close);
+    position = static_cast<int>(text.find(g_infoTagBegin.data(), 0, g_infoTagBegin.size()));
+  } while (position != -1);
+
+  return result + text;
+}
+
+// OFFSET: 0x00A7D8F0
+// FUNCTION: fn_16957
+PriceColors UIWindow::PriceColor(std::int64_t amount) {
+  constexpr std::uint32_t whiteSecondaryColor = 0xFFFFFFFFu;
+  if (amount >= 1000000000) {
+    return {0x7F00FF, 0xFF};
+  }
+
+  if (amount >= 100000000) {
+    return {0x64C8C8, 0};
+  }
+
+  if (amount >= 10000000) {
+    return {0xFF, whiteSecondaryColor};
+  }
+
+  if (amount >= 1000000) {
+    return {0xFF00, 0};
+  }
+
+  if (amount >= 100000) {
+    return {0xFF0000, whiteSecondaryColor};
+  }
+
+  if (amount >= 10000) {
+    return {0xFF1EFF, whiteSecondaryColor};
+  }
+
+  if (amount >= 1000) {
+    return {0xFFFF, 0xFF};
+  }
+
+  if (amount >= 100) {
+    return {0xFFFF00, 0xFF0000};
+  }
+
+  if (amount >= 10) {
+    return {0xC800C8, 0xFF0000};
+  }
+
+  return {0xFFFF00, 0};
 }

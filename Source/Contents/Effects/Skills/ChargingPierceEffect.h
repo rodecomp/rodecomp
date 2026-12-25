@@ -40,10 +40,10 @@ public:
 
   int ActiveCount();
   void CreateSpark(int index, int count);
-  __declspec(noinline) void SetCount(std::uint64_t count);
+  void SetCount(std::uint64_t count);
   void UpdateSpark(CParticle* spark, int index);
   void RenderSpark(CParticle* spark);
-  __declspec(noinline) void UpdateParticle(CEZ2STRParticle* particle, int index);
+  void UpdateParticle(CEZ2STRParticle* particle, int index);
 
   /* 00CC */ ChargingPierceOffset offsets[10];
   /* 0144 */ CParticle* sparks[10];
@@ -64,7 +64,7 @@ public:
   void SetCount(int count);
 
   __declspec(noinline) CEZ2STRParticle* CreateParticle(const vector3d* position);
-  __declspec(noinline) void RenderParticle(CEZ2STRParticle* particle);
+  void RenderParticle(CEZ2STRParticle* particle);
 
   /* 00CC */ std::list<CEZ2STRParticle*> emitters;
 };

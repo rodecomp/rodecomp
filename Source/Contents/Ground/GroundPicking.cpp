@@ -6,7 +6,7 @@
 
 // OFFSET: 0x00AC1010
 // FUNCTION: fn_17574
-void GroundGeometry::CellBounds(int column, int row, float& minimum, float& maximum) const {
+void C3dGround15::CellBounds(int column, int row, float& minimum, float& maximum) const {
   if (column < 0 || column >= this->width || row < 0 || row >= this->height) {
     minimum = 0.0f;
     maximum = 0.0f;
@@ -68,17 +68,17 @@ void GroundGeometry::CellBounds(int column, int row, float& minimum, float& maxi
 
 // OFFSET: 0x00AC1110
 // FUNCTION: fn_17575
-void GroundBase::HeightBounds(const int*, float&, float&) const {
+void C3dGround::HeightBounds(const int*, float&, float&) const {
 }
 
 // OFFSET: 0x00AC1120
 // FUNCTION: fn_17576
-void GroundBase::CellBounds(int, int, float&, float&) const {
+void C3dGround::CellBounds(int, int, float&, float&) const {
 }
 
 // OFFSET: 0x00AC0E30
 // FUNCTION: fn_17572
-bool GroundBase::CellVertices(float* vertices, int column, int row) const {
+bool C3dGround::CellVertices(float* vertices, int column, int row) const {
   const TerrainHeightCell* cell = this->terrain->CellAt(column, row);
   if (!cell) {
     return false;
@@ -95,7 +95,7 @@ bool GroundBase::CellVertices(float* vertices, int column, int row) const {
 
 // OFFSET: 0x00AC0D40
 // FUNCTION: fn_17571
-bool GroundGeometry::CellVertices(float* vertices, int column, int row) const {
+bool C3dGround15::CellVertices(float* vertices, int column, int row) const {
   if (column < 0 || (column >> 1) >= this->width || row < 0 || (row >> 1) >= this->height) {
     return false;
   }
@@ -112,7 +112,7 @@ bool GroundGeometry::CellVertices(float* vertices, int column, int row) const {
     }
   }
 
-  GroundBase::CellVertices(vertices, column, row);
+  C3dGround::CellVertices(vertices, column, row);
   return true;
 }
 
@@ -143,7 +143,7 @@ static __forceinline void MarkQuadRay(const float* ray, GroundCell& cell, Ground
 
 // OFFSET: 0x00ABFD60
 // FUNCTION: fn_17560
-void GroundGeometry::MarkRay(const float* ray, int column, int row, float limit) {
+void C3dGround15::MarkRay(const float* ray, int column, int row, float limit) {
   if (column < 0 || column >= this->width || row < 0 || row >= this->height) {
     return;
   }
@@ -159,5 +159,5 @@ void GroundGeometry::MarkRay(const float* ray, int column, int row, float limit)
 
 // OFFSET: 0x00AC0170
 // FUNCTION: fn_17561
-void GroundBase::MarkRay(const float*, int, int, float) {
+void C3dGround::MarkRay(const float*, int, int, float) {
 }

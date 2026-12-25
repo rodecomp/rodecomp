@@ -204,7 +204,7 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
 
 // INLINED
 __forceinline void PaintCooldowns(
-  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values, int limit, const int& x, const int& y, CooldownOwner* const& owner
+  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values, int limit, const int& x, const int& y, CCooltimerMgr* const& owner
 ) {
   const std::uint32_t now = CooldownNow();
 

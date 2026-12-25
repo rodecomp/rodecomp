@@ -43,6 +43,10 @@ inline std::map<std::uint64_t, ReputeInfo>::_Mybase::~_Tree() noexcept {
   this->_Get_scary()->_Erase_head(this->_Getal());
 }
 
+// INLINED
+CReputeMgr::~CReputeMgr() {
+}
+
 // OFFSET: 0x0060DC70
 // FUNCTION: fn_04294
 bool CReputeMgr::LoadReputeGroupData(std::map<std::uint64_t, ReputeGroup>& groups) {

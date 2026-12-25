@@ -2998,12 +2998,6 @@ void UISpriteButton::SetSprite(const char* name) {
 UIHeadsprButton::UIHeadsprButton() : UISpriteButton() {
 }
 
-using AllocTreeUiWindowPointNode = std::allocator<std::_Tree_node<std::pair<UIWindow* const, tagPOINT>, void*>>;
-
-// OFFSET: 0x007CC3F0
-// FUNCTION: fn_52560
-template std::_Tree_temp_node_alloc<AllocTreeUiWindowPointNode>::~_Tree_temp_node_alloc();
-
 // OFFSET: 0x007CB6B0
 // FUNCTION: fn_52702
 UICashEmotionPack_Unpurchase::~UICashEmotionPack_Unpurchase() = default;

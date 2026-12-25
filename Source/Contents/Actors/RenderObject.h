@@ -67,7 +67,7 @@ public:
   bool GetTargetPos(std::uint32_t targetAid, vector3d& targetPos) const;
   vector3d GetVelocityTo(vector3d to, float speed) const;
   void UpdateTlvertex(const float* matrix);
-  __declspec(noinline) void SetAnimationSpeed(float speed);
+  void SetAnimationSpeed(float speed);
   void SetActionSpeed(float speed);
   float GetMotionActionSpeed(unsigned animation) const;
   float GetScaledActionSpeed(unsigned animation, float scale) const;
@@ -85,7 +85,7 @@ public:
   void SetColor(int alpha, int red, int green, int blue);
   void ModifyArgb(int alpha, int red, int green, int blue);
   void SetSequenceDeadline(std::uint32_t duration);
-  __declspec(noinline) void SetSequenceInterval(unsigned char interval);
+  void SetSequenceInterval(unsigned char interval);
   CSprRes* GetSprite();
   // OFFSET: 0x00CAD9A0
   // FUNCTION: fn_21056
@@ -103,7 +103,7 @@ public:
   void UpdateDirectionalAnimation();
   void ConvertPaletteToGray(class CPaletteRes* palette);
   void ScaleByFadePulse(float& scale) const;
-  __declspec(noinline) void DrawPulseOutline(
+  void DrawPulseOutline(
     const SpriteFrameCell& cell, const tagRECT* box, float offset, float bottomRhw, float topRhw,
     const std::uint32_t* palette, const SpriteRleImage* image, std::uint32_t color
   );
@@ -116,7 +116,7 @@ public:
   int GetInstant(int key) const;
   const char* GetActName();
   const char* GetSpriteName();
-  __declspec(noinline) CActRes* GetActRes();
+  CActRes* GetActRes();
   void SetFrameSequence(
     int animation, int firstFrame, int lastFrame, int finishAnimation, int finishFrame, int timed, std::uint32_t duration, int loop
   );

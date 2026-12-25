@@ -5,14 +5,14 @@
 
 // OFFSET: 0x00AC0180
 // FUNCTION: fn_17562
-void GroundBase::SpatialCell(float x, float z, int& column, int& row) const {
+void C3dGround::SpatialCell(float x, float z, int& column, int& row) const {
   column = static_cast<int>(std::floor(x / this->cellSize)) + this->width / 2;
   row = static_cast<int>(std::floor(z / this->cellSize)) + this->height / 2;
 }
 
 // OFFSET: 0x00AC09B0
 // FUNCTION: fn_17568
-void GroundGeometry::WorldColor(vector3d position, std::uint32_t* output) const {
+void C3dGround15::WorldColor(vector3d position, std::uint32_t* output) const {
   int column;
   int row;
   this->SpatialCell(position.x, position.z, column, row);
@@ -34,7 +34,7 @@ void GroundGeometry::WorldColor(vector3d position, std::uint32_t* output) const 
 
 // OFFSET: 0x00AC1130
 // FUNCTION: fn_17577
-int GroundGeometry::Lighting(int column, int row, float& red, float& green, float& blue) const {
+int C3dGround15::Lighting(int column, int row, float& red, float& green, float& blue) const {
   constexpr int sampleToCellShift = 1;
   constexpr unsigned samplesPerCellAxis = 1u << sampleToCellShift;
   if (column < 0 || (column >> sampleToCellShift) >= this->width || row < 0 || (row >> sampleToCellShift) >= this->height || this->lighting.empty()) {
@@ -54,7 +54,7 @@ int GroundGeometry::Lighting(int column, int row, float& red, float& green, floa
 
 // OFFSET: 0x00AC3090
 // FUNCTION: fn_45872
-void GroundGeometry::SetLighting(int column, int row, float& red, float& green, float& blue) {
+void C3dGround15::SetLighting(int column, int row, float& red, float& green, float& blue) {
   if (!this->lighting.empty()) {
     constexpr unsigned samplesPerCellAxis = 2u;
     const unsigned index = static_cast<unsigned>(column) + samplesPerCellAxis * static_cast<unsigned>(row) * static_cast<unsigned>(this->width);
@@ -66,7 +66,7 @@ void GroundGeometry::SetLighting(int column, int row, float& red, float& green, 
 
 // OFFSET: 0x00AC11C0
 // FUNCTION: fn_17578
-int GroundBase::Lighting(int, int, float&, float&, float&) const {
+int C3dGround::Lighting(int, int, float&, float&, float&) const {
   return 0;
 }
 
@@ -80,7 +80,7 @@ static __forceinline unsigned char ReadLightmapSample(const GroundCell& cell, un
 
 // OFFSET: 0x00AC11D0
 // FUNCTION: fn_17579
-void GroundGeometry::LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const {
+void C3dGround15::LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const {
   constexpr int sampleToCellShift = 1;
   constexpr int samplesPerCellAxis = 1 << sampleToCellShift;
   const GroundCell* cell;

@@ -7,9 +7,9 @@
 #include <string>
 #include <vector>
 
-struct CLanguageBase;
-struct CLanguageBase;
-using InputCharset = CLanguageBase;
+class CLanguage;
+class CLanguage;
+using InputCharset = CLanguage;
 struct BitmapImage;
 #include "UI/Window/WindowManagerWindows.h"
 class UINaviLinkButton;

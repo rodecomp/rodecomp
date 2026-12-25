@@ -3,7 +3,7 @@
 
 // OFFSET: 0x00ABFB10
 // FUNCTION: fn_17558
-void GroundGeometry::InitializeLighting() {
+void C3dGround15::InitializeLighting() {
   if (!this->IsNewVer()) {
     return;
   }
@@ -74,5 +74,5 @@ void GroundGeometry::InitializeLighting() {
 
 // OFFSET: 0x00ABFD50
 // FUNCTION: fn_17559
-void GroundBase::InitializeLighting() {
+void C3dGround::InitializeLighting() {
 }

@@ -424,7 +424,7 @@ int CPc::GetMadogearType() {
 
 // OFFSET: 0x00DA2B60
 // FUNCTION: fn_22382
-int CPc::GetPkState() {
+int CPc::GetGid() {
   return this->gid;
 }
 
@@ -762,7 +762,7 @@ void CGndRiser::SendMsg(
     return;
   }
 
-  EffectActor::SendMsg(sender, message, b, c, d, e, 0, 0);
+  CAbleToMakeEffect::SendMsg(sender, message, b, c, d, e, 0, 0);
 }
 
 // OFFSET: 0x00DA4BF0
@@ -894,7 +894,7 @@ void CNpc::SendMsg(
       case NPC_ELEMENTAL_TYPE:
       case NPC_ABR_TYPE:
       case NPC_BIONIC_TYPE:
-        this->emblemVersion = info->ownerId;
+        this->ownerAid = info->ownerId;
         break;
     }
     this->render.visible = g_session.IsVisibleJob(info->job);

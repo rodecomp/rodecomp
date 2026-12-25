@@ -9,8 +9,6 @@
 #include <string>
 #include <zlib.h>
 
-// INLINED
-CEmblemRes::~CEmblemRes() = default;
 // OFFSET: 0x0074C9F0
 // FUNCTION: fn_07880
 CEmblemRes* CEmblemRes::Create() {

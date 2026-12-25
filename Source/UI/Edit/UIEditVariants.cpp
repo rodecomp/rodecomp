@@ -742,7 +742,7 @@ void UIEditCtrl4::OnBeginEdit() {
 }
 
 // INLINED
-static int SelectionLength(const CLanguageBase& language) {
+static int SelectionLength(const CLanguage& language) {
   return std::abs(language.cursor - language.anchor);
 }
 

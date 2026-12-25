@@ -14,7 +14,8 @@ enum SPUI_IDS : int {
 };
 
 // VTABLE: vt_00752
-struct PopupData {
+class PopupData {
+public:
   // INLINED
   PopupData() : m_messageId(SPU_CHAT), m_color(0xFFFFFFFF) {
   }

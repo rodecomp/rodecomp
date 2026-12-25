@@ -13,9 +13,6 @@
 CPaletteRes::CPaletteRes() : sourcePalette{}, palette{} {
 }
 
-// INLINED
-CPaletteRes::~CPaletteRes() = default;
-
 // OFFSET: 0x0075D730
 // FUNCTION: fn_08039
 CPaletteRes* CPaletteRes::Create() {

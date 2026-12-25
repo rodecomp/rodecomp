@@ -326,7 +326,7 @@ UIGuildMemberManageWnd::UIGuildMemberManageWnd()
   this->m_sortColumn = -1;
 
   for (auto it = this->m_sortOrders.begin(); it != this->m_sortOrders.end(); ++it) {
-    it->second = 0;
+    it->second = GuildSortOrder::None;
   }
 }
 
@@ -785,10 +785,10 @@ void UIGuildBanishedMemberWnd::UpdateScroll() {
 
 // OFFSET: 0x009573B0
 // FUNCTION: fn_51458
-GuildInfo::Unknown00ECEntry UIGuildBanishedMemberWnd::BanishedMemberAt(int index, int* found) {
+GuildInfo::BannedMember UIGuildBanishedMemberWnd::BanishedMemberAt(int index, int* found) {
   int current = 0;
   *found = 1;
-  GuildInfo::Unknown00ECEntry result;
+  GuildInfo::BannedMember result;
 
   for (auto member = g_guildInfo.bannedMembers.begin(); member != g_guildInfo.bannedMembers.end(); ++member, ++current) {
     if (index == current) {
@@ -1379,53 +1379,53 @@ struct GuildMemberExpDescendingOrder {
 void UIGuildMemberManageWnd::SortMembers(int column) {
   if (this->m_sortColumn != column) {
     this->m_sortColumn = column;
-    this->m_sortOrders[this->m_sortColumn] = 1;
-  } else if (this->m_sortOrders[this->m_sortColumn] == 1) {
-    this->m_sortOrders[this->m_sortColumn] = 2;
+    this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Ascending;
+  } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
+    this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Descending;
   } else {
-    this->m_sortOrders[this->m_sortColumn] = 1;
+    this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Ascending;
   }
 
   switch (column) {
   case GUILD_MEMBER_COLUMN_NAME:
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
       this->m_members.sort(GuildMemberNameOrder());
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
       this->m_members.sort(GuildMemberNameDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_POSITION:
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
       this->m_members.sort(GuildMemberPositionOrder());
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
       this->m_members.sort(GuildMemberPositionDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_JOB:
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
       this->m_members.sort(GuildMemberJobOrder());
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
       this->m_members.sort(GuildMemberJobDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_LEVEL:
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
       this->m_members.sort(GuildMemberLevelOrder());
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
       this->m_members.sort(GuildMemberLevelDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_EXP_RATIO:
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
       this->m_members.sort(GuildMemberExpRatioOrder());
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
       this->m_members.sort(GuildMemberExpRatioDescendingOrder());
     }
     break;
   case GUILD_MEMBER_COLUMN_EXP:
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
       this->m_members.sort(GuildMemberExpOrder());
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
       this->m_members.sort(GuildMemberExpDescendingOrder());
     }
     break;
@@ -2792,9 +2792,9 @@ void UIGuildMemberManageWnd::Paint() {
     this->DrawTextAt(textX, 51, header, 0, 0, 12, 0, 0, 0);
     if (column == this->m_sortColumn) {
       const int arrowX = this->TextWidth(header, 0, 0, 12, 0, 0) + textX;
-      if (this->m_sortOrders[this->m_sortColumn] == 1) {
+      if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
         this->DrawBitmap(arrowX, 53, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\guild\\guild_arrow_up.bmp"))), 1);
-      } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
+      } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
         this->DrawBitmap(arrowX, 53, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\guild\\guild_arrow_down.bmp"))), 1);
       }
     }
@@ -2814,10 +2814,10 @@ void UIGuildMemberManageWnd::Paint() {
 // OFFSET: 0x009654B0
 // FUNCTION: fn_49014
 void UIGuildMemberManageWnd::ReverseSortOrder() {
-  if (this->m_sortOrders[this->m_sortColumn] == 1) {
-    this->m_sortOrders[this->m_sortColumn] = 2;
-  } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-    this->m_sortOrders[this->m_sortColumn] = 1;
+  if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
+    this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Descending;
+  } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
+    this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Ascending;
   }
   this->SortMembers(GUILD_MEMBER_COLUMN_POSITION);
   g_guildInfo.ClearMembers();
@@ -3108,10 +3108,10 @@ int UIGuildMemberManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
         this->AddChild(this->m_rowButtons[index]);
       }
     }
-    if (this->m_sortOrders[this->m_sortColumn] == 1) {
-      this->m_sortOrders[this->m_sortColumn] = 2;
-    } else if (this->m_sortOrders[this->m_sortColumn] == 2) {
-      this->m_sortOrders[this->m_sortColumn] = 1;
+    if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Ascending) {
+      this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Descending;
+    } else if (this->m_sortOrders[this->m_sortColumn] == GuildSortOrder::Descending) {
+      this->m_sortOrders[this->m_sortColumn] = GuildSortOrder::Ascending;
     }
     this->SortMembers(GUILD_MEMBER_COLUMN_POSITION);
     g_guildInfo.ClearMembers();

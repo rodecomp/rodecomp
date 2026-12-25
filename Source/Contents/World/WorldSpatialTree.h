@@ -10,7 +10,7 @@
 
 class CFile;
 class C3dAttr;
-class GroundGeometry;
+class C3dGround15;
 class C3dActor;
 
 struct WorldSpatialTree {
@@ -21,7 +21,7 @@ struct WorldSpatialTree {
   void Subdivide(int depth);
   void ReadBounds(CFile& input, int depth);
   void BindTerrain(C3dAttr& resource, int depth);
-  void BindGround(GroundGeometry& resource, int depth);
+  void BindGround(C3dGround15& resource, int depth);
   void CopyBounds(int depth, const WorldSpatialTree& source);
   void RefreshBounds(int depth);
   void RefreshModelBounds(int depth);
@@ -38,7 +38,7 @@ struct WorldSpatialTree {
   /* 0038 */ ZeroVector3d halfSize;
   /* 0044 */ int dirty;
   /* 0048 */ std::vector<C3dActor*> objects;
-  /* 0054 */ GroundGeometry* ground;
+  /* 0054 */ C3dGround15* ground;
   /* 0058 */ int groundCells[4];
   /* 0068 */ C3dAttr* terrain;
   /* 006C */ int terrainCells[4];
@@ -62,7 +62,7 @@ inline void WorldSpatialTree::BindTerrain(C3dAttr& resource, int depth) {
 
 // OFFSET: 0x00AC8620
 // FUNCTION: fn_17675
-inline void WorldSpatialTree::BindGround(GroundGeometry& resource, int depth) {
+inline void WorldSpatialTree::BindGround(C3dGround15& resource, int depth) {
   const float minimumZ = this->minimum.z;
   this->dirty = 1;
   this->ground = &resource;

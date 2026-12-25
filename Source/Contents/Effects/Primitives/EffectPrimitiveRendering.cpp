@@ -9016,7 +9016,7 @@ void CEffectPrim::RenderMagicTarget(matrix& wtm) {
     }
 
     CGameMode* gameMode = g_modeMgr.GetGameMode();
-    const GroundGeometry* ground = g_modeMgr.GetGameMode()->scene->ground;
+    const C3dGround15* ground = g_modeMgr.GetGameMode()->scene->ground;
     int column;
     int row;
     gameMode->WorldCell(this->placement.position.x, this->placement.position.z, column, row);

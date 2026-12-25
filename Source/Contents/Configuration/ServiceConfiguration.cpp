@@ -40,7 +40,7 @@
 signed char g_language = LANGUAGE_KOREAN;
 
 // GLOBAL: gl_24544
-CLanguageBase* g_serverLanguage;
+CLanguage* g_serverLanguage;
 
 // GLOBAL: gl_24972
 signed char g_startupSecondPhase;
@@ -327,13 +327,13 @@ void LoadEtcInfo() {
 // FUNCTION: fn_17811
 void InitializeLanguage() {
   // GLOBAL: gl_25359
-  static CLanguageBase defaultCharset;
+  static CLanguage defaultCharset;
   // GLOBAL: gl_25360
   static CLanguageTC traditionalChineseCharset;
   // GLOBAL: gl_25361
   static CLanguageTH thaiCharset;
   // GLOBAL: gl_25362
-  static CLanguageArabic arabicCharset;
+  static CLanguageARB arabicCharset;
 
   switch (g_serviceType) {
   case ServiceKorea:

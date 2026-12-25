@@ -22,7 +22,7 @@ public:
   void AddBolt(int tilt);
   void SetHeadingFromVector(float x, float z, short* heading);
   void UpdateParticle(CParticle* particle);
-  __declspec(noinline) void UpdateParticleState(CParticle* particle);
+  void UpdateParticleState(CParticle* particle);
   void RenderParticle(CParticle* particle);
   void UpdateTick();
 

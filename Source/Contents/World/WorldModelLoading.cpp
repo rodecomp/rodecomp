@@ -173,7 +173,7 @@ void CWorld::InitWorld() {
   }
 
   if (groundRes->loaded != 0) {
-    this->ground = new GroundGeometry();
+    this->ground = new C3dGround15();
     this->ground->Build(*groundRes, &g_worldLightDirection.x, &g_worldDiffuse.x, &g_worldAmbient.x);
     this->ground->terrain = this->terrain;
 

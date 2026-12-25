@@ -80,7 +80,7 @@ __forceinline static bool IsGuildMasterActor(const std::list<CGameActor*>& actor
   for (auto it = actors.begin(); it != actors.end(); ++it) {
     if ((*it)->render.accountId == aid) {
       CGameActor* actor = *it;
-      if (actor && static_cast<int>(g_guildInfo.masterCharacterId) == actor->GetPkState()) {
+      if (actor && static_cast<int>(g_guildInfo.masterCharacterId) == actor->GetGid()) {
         return true;
       }
       break;

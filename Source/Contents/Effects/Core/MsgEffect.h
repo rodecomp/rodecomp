@@ -10,7 +10,7 @@ class CGameActor;
 
 extern bool g_msgEffectShowSpecial;
 
-class CMsgEffect : public EffectActor {
+class CMsgEffect : public CAbleToMakeEffect {
 public:
   CMsgEffect();
   static bool UsesMsgEffect(int type);

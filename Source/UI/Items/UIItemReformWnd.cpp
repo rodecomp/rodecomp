@@ -153,7 +153,7 @@ void UIItemReformWnd::OnCreate(int width, int height) {
   this->resultIcon->Move(54, 50);
   this->AddChild(this->resultIcon);
 
-  for (unsigned int index = 0; index < CItemReformMgr::Instance()->m_maxMaterials; ++index) {
+  for (unsigned int index = 0; index < CItemReformMgr::GetInstance()->m_maxMaterials; ++index) {
     UIItemReformWnd_Item* icon = new UIItemReformWnd_Item();
     icon->SetSize(24, 24);
     icon->Move(index % 3 * 69 + 30, index / 3 * 50 + 140);
@@ -429,7 +429,7 @@ void UIItemReformWnd::SelectItem(ITEM_INFO* item) {
     return;
   }
 
-  ItemReformInfo* info = CItemReformMgr::Instance()->FindReform(std::atoi(this->reformItem.itemId.c_str()), std::atoi(this->selectedItem->itemId.c_str()));
+  ItemReformInfo* info = CItemReformMgr::GetInstance()->FindReform(std::atoi(this->reformItem.itemId.c_str()), std::atoi(this->selectedItem->itemId.c_str()));
   if (!info) {
     return;
   }
@@ -585,9 +585,9 @@ int UIItemReformWnd_List::SendMsg(
   case UM_REFRESHITEM: {
     this->items.clear();
     const int reformItemId = argument1;
-    std::vector<int> baseItems = CItemReformMgr::Instance()->GetReformBaseItems(reformItemId);
+    std::vector<int> baseItems = CItemReformMgr::GetInstance()->GetReformBaseItems(reformItemId);
     for (std::vector<int>::iterator base = baseItems.begin(); base != baseItems.end(); ++base) {
-      ItemReformInfo* info = CItemReformMgr::Instance()->FindReform(reformItemId, *base);
+      ItemReformInfo* info = CItemReformMgr::GetInstance()->FindReform(reformItemId, *base);
       if (!info) {
         continue;
       }
@@ -629,13 +629,4 @@ int UIItemReformWnd_List::SendMsg(
   }
   }
   return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
-}
-
-// OFFSET: 0x005FECD0
-// FUNCTION: fn_04137
-CItemReformMgr* CItemReformMgr::Instance() {
-  if (!g_itemReformMgr) {
-    g_itemReformMgr = new (std::nothrow) CItemReformMgr;
-  }
-  return g_itemReformMgr;
 }

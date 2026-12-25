@@ -3,32 +3,16 @@
 #include <new>
 
 // GLOBAL: gl_24911
-RodexMailStore* g_rodexMailStore;
-
-struct RodexMailDtorShape {
-  /* 0000 */ unsigned char isRead;
-  /* 0001 */ unsigned char type;
-  /* 0004 */ std::string sender;
-  /* 001C */ int sentAt;
-  /* 0020 */ int expiresAt;
-  /* 0024 */ std::string title;
-  /* 003C */ std::string body;
-
-  ~RodexMailDtorShape();
-};
-
-// OFFSET: 0x007FE430
-// FUNCTION: fn_46597
-RodexMailDtorShape::~RodexMailDtorShape() {}
+CRodexSystemMgr* g_rodexMailStore;
 
 // OFFSET: 0x007FE5E0
 // FUNCTION: fn_09985
-bool RodexMailStore::Create() {
+bool CRodexSystemMgr::Create() {
   if (g_rodexMailStore != nullptr) {
     return false;
   }
 
-  g_rodexMailStore = new (std::nothrow) RodexMailStore();
+  g_rodexMailStore = new (std::nothrow) CRodexSystemMgr();
   if (g_rodexMailStore == nullptr) {
     return false;
   }
@@ -44,7 +28,7 @@ bool RodexMailStore::Create() {
 
 // OFFSET: 0x007FE7B0
 // FUNCTION: fn_09986
-void RodexMailStore::Destroy() {
+void CRodexSystemMgr::Destroy() {
   if (g_rodexMailStore != nullptr) {
     delete g_rodexMailStore;
     g_rodexMailStore = nullptr;
@@ -53,7 +37,7 @@ void RodexMailStore::Destroy() {
 
 // OFFSET: 0x007FE7D0
 // FUNCTION: fn_09987
-void RodexMailStore::Clear() {
+void CRodexSystemMgr::Clear() {
   this->m_normalMails.clear();
   this->m_accountMails.clear();
   this->m_returnedMails.clear();
@@ -65,7 +49,7 @@ void RodexMailStore::Clear() {
 
 // OFFSET: 0x007FE850
 // FUNCTION: fn_09988
-void RodexMailStore::PurgeFlagged() {
+void CRodexSystemMgr::PurgeFlagged() {
   for (auto mail = this->m_normalMails.begin(); mail != this->m_normalMails.end();) {
     if (mail->second.isReturned == 1) {
       mail = this->m_normalMails.erase(mail);

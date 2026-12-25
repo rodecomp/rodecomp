@@ -173,7 +173,7 @@ bool CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::IsSupport() {
 // FUNCTION: fn_08875
 void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
   }
 }
 
@@ -190,7 +190,7 @@ void CSkillAction_SOA_TALISMAN_OF_FIVE_ELEMENTS::OnSkillEffect(int level, CGameA
 // FUNCTION: fn_08877
 void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BLUECASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLUECASTING, level / 16);
   }
 }
 
@@ -220,7 +220,7 @@ void CSkillAction_SOA_TALISMAN_OF_SOUL_STEALING::OnSkillHit(CGameActor* source, 
 // FUNCTION: fn_08880
 void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_RING_YELLOW, level / 16);
   }
 }
 
@@ -237,7 +237,7 @@ void CSkillAction_SOA_EXORCISM_OF_MALICIOUS_SOUL::OnSkillEffect(int level, CGame
 // FUNCTION: fn_08882
 void CSkillAction_SOA_TALISMAN_OF_BLUE_DRAGON::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
   }
 }
 
@@ -279,7 +279,7 @@ void CEfstAction_T_FIRST_GOD::OnEfstUpdate(int efstId, int value, int argument3,
 // FUNCTION: fn_08887
 void CSkillAction_SOA_TALISMAN_OF_WHITE_TIGER::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N6, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N6, level / 16);
   }
 }
 
@@ -321,7 +321,7 @@ void CEfstAction_T_SECOND_GOD::OnEfstUpdate(int efstId, int value, int argument3
 // FUNCTION: fn_08892
 void CSkillAction_SOA_TALISMAN_OF_RED_PHOENIX::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N3, level / 16);
   }
 }
 
@@ -365,7 +365,7 @@ void CEfstAction_T_THIRD_GOD::OnEfstUpdate(int efstId, int value, int argument3,
 // FUNCTION: fn_08897
 void CSkillAction_SOA_TALISMAN_OF_BLACK_TORTOISE::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_SWIRL, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_SWIRL, level / 16);
   }
 }
 
@@ -423,7 +423,7 @@ void CEfstAction_T_FOURTH_GOD::OnEfstUpdate(int efstId, int value, int argument3
 // FUNCTION: fn_08903
 void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_RING_WHITE, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_RING_WHITE, level / 16);
   }
 }
 
@@ -440,7 +440,7 @@ void CSkillAction_SOA_TALISMAN_OF_FOUR_BEARING_GOD::OnSkillEffect(int level, CGa
 // FUNCTION: fn_08905
 void CSkillAction_SOA_CIRCLE_OF_DIRECTIONS_AND_ELEMENTALS::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_NEW_HEAL_YELLOW, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_HEAL_YELLOW, level / 16);
   }
 }
 
@@ -487,7 +487,7 @@ bool CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::IsSupport() {
 // FUNCTION: fn_08911
 void CSkillAction_SOA_SOUL_OF_HEAVEN_AND_EARTH::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_NEW_HEAL_BLUE, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_HEAL_BLUE, level / 16);
   }
 }
 
@@ -534,7 +534,7 @@ bool CSkillAction_SOA_TALISMAN_OF_PROTECTION::IsSupport() {
 // FUNCTION: fn_08917
 void CSkillAction_SOA_TALISMAN_OF_PROTECTION::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
   }
 }
 
@@ -557,7 +557,7 @@ bool CSkillAction_SOA_TALISMAN_OF_WARRIOR::IsSupport() {
 // FUNCTION: fn_08920
 void CSkillAction_SOA_TALISMAN_OF_WARRIOR::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
   }
 }
 
@@ -580,7 +580,7 @@ bool CSkillAction_SOA_TALISMAN_OF_MAGICIAN::IsSupport() {
 // FUNCTION: fn_08923
 void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N1, level / 16);
   }
 }
 
@@ -599,7 +599,7 @@ void CSkillAction_SOA_TALISMAN_OF_MAGICIAN::OnSkillEffect(int level, CGameActor*
 // FUNCTION: fn_08925
 void CSkillAction_SOA_SOUL_GATHERING::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_DARKCASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_DARKCASTING, level / 16);
   }
 }
 
@@ -616,7 +616,7 @@ void CSkillAction_SOA_SOUL_GATHERING::OnSkillEffect(int level, CGameActor* sourc
 // FUNCTION: fn_08927
 void CSkillAction_SOA_TOTEM_OF_TUTELARY::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_GREENCASTING, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_GREENCASTING, level / 16);
   }
 }
 

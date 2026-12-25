@@ -185,8 +185,8 @@ namespace EquipmentProperties {
     int GetType() override;
 
     std::vector<CEquipmentAttachable>& GetAttachables();
-    __declspec(noinline) bool IsActive();
-    __declspec(noinline) bool UpdateActive();
+    bool IsActive();
+    bool UpdateActive();
     bool SetActive(bool active);
   };
 
@@ -232,17 +232,6 @@ inline unsigned int HashName(const char* text) {
     hash = ((hash << 5) + hash) + character;
   }
   return hash;
-}
-
-extern EquipmentProperties::CEquipmentPropertiesMgr* g_equipmentPropertiesMgr;
-
-// OFFSET: 0x0068D9F0
-// FUNCTION: fn_05654
-inline EquipmentProperties::CEquipmentPropertiesMgr* EquipmentProperties::CEquipmentPropertiesMgr::GetInstance() {
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) CEquipmentPropertiesMgr;
-  }
-  return g_equipmentPropertiesMgr;
 }
 
 #endif

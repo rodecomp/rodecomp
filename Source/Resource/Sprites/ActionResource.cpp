@@ -19,8 +19,6 @@ namespace {
   }
 }
 
-// INLINED
-CActRes::~CActRes() = default;
 // OFFSET: 0x00745FB0
 // FUNCTION: fn_07767
 CActRes::CActRes() {

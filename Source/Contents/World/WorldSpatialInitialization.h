@@ -4,7 +4,7 @@
 #include <span>
 
 struct WorldSpatialTree;
-class GroundGeometry;
+class C3dGround15;
 class C3dAttr;
 class C3dActor;
 

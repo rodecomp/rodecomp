@@ -164,7 +164,7 @@ public:
   /* 002C */ std::map<std::string, std::string> m_iconTooltips;
   /* 0034 */ std::map<int, RenewQuestFilter> m_filters;
 
-  virtual ~CRenewQuestMgr() = default;
+  virtual ~CRenewQuestMgr();
 
   CRenewQuestMgr();
   bool Clear();

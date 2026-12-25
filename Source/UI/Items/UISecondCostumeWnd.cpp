@@ -21,6 +21,8 @@
 #include "Script/LuaScript.h"
 #include "Resource/MSGSTRINGID.h"
 
+#include <sstream>
+
 // OFFSET: 0x00947320
 // FUNCTION: fn_52157
 SecondCostumeEntry::SecondCostumeEntry() {

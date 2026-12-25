@@ -104,7 +104,7 @@ void CGraffiSkill::Render(int argument) {
   int cellX = this->m_cellX;
   int cellY = this->m_cellY;
   CGameMode* mode = g_modeMgr.GetGameMode();
-  GroundGeometry* ground = mode->scene->ground;
+  C3dGround15* ground = mode->scene->ground;
   cellX -= 9;
   cellY -= 9;
   const float sine = ClientSin(this->m_angle / 180.0f * 3.141592f);

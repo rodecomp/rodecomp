@@ -39,7 +39,7 @@ C3dNodeV2::~C3dNodeV2() = default;
 
 // OFFSET: 0x00AB7040
 // FUNCTION: fn_17481
-void C3dNode::Initialize(const ModelNode&) {
+void C3dNode::Initialize(const C3dNodeRes&) {
 }
 
 // OFFSET: 0x00AB9110
@@ -54,8 +54,8 @@ void C3dNode::Draw(const float*, unsigned char, bool, unsigned char) {
 
 // OFFSET: 0x00AB7050
 // FUNCTION: fn_17482
-void C3dNodeV1::Initialize(const ModelNode& base) {
-  const auto& resource = static_cast<const ModelNodeV1&>(base);
+void C3dNodeV1::Initialize(const C3dNodeRes& base) {
+  const auto& resource = static_cast<const C3dNodeResV1&>(base);
   this->name = resource.name;
   this->mesh = resource.mesh;
   this->textures.resize(resource.textures.size());
@@ -100,8 +100,8 @@ void C3dNodeV1::Initialize(const ModelNode& base) {
 
 // OFFSET: 0x00AB73F0
 // FUNCTION: fn_17484
-void C3dNodeV2::Initialize(const ModelNode& base) {
-  const auto& resource = static_cast<const ModelNodeV2&>(base);
+void C3dNodeV2::Initialize(const C3dNodeRes& base) {
+  const auto& resource = static_cast<const C3dNodeResV2&>(base);
   this->name = resource.name;
   this->mesh = resource.mesh;
   std::memcpy(this->resourceTransform.values, resource.transform, sizeof(resource.transform));

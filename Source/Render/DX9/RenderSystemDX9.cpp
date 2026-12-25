@@ -1,9 +1,20 @@
 #include "Render/DX9/RenderSystemDX9.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Render/DX7/RenderSystemDX7.h"
+#include "Render/Device/DeviceSelection.h"
+#include "Render/Device/DisplayMode.h"
+#include "Render/Device/RenderAdapter.h"
 #include "UI/GameSettings/GameSettingsUI.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/Device/RenderBackends.h"
 
 #include <new>
+#include <algorithm>
+#include <atlbase.h>
+#include <fmt/core.h>
+#include <format>
+#include <utility>
+#include <vector>
 
 // OFFSET: 0x0056CF60
 // FUNCTION: fn_02353
@@ -43,6 +54,31 @@ bool CRenderSystemDX9::IsWindowed() {
 // FUNCTION: fn_02374
 std::uint32_t CRenderSystemDX9::Width() {
   return this->m_device->presentation.BackBufferWidth;
+}
+
+// OFFSET: 0x0056E270
+// FUNCTION: fn_02375
+HRESULT CRenderSystemDX9::Initialize(HWND window) {
+  const std::vector<RenderAdapterInfo> adapters = EnumerateAdaptersDX9();
+
+  if (adapters.size() == 0) {
+    MessageBoxA(nullptr, "No compatible devices", "Error", MB_OK);
+    return D3DERR_NOTAVAILABLE;
+  }
+
+  const RenderAdapterInfo selected = SelectedRenderAdapter();
+  UINT ordinal = D3DADAPTER_DEFAULT;
+
+  for (size_t i = 0; i < adapters.size(); ++i) {
+    const RenderAdapterInfo& adapter = adapters[i];
+
+    if (adapter.Matches(selected)) {
+      ordinal = adapter.ordinal;
+      break;
+    }
+  }
+
+  return this->m_device->Initialize(window, ordinal);
 }
 
 // OFFSET: 0x0056DB90
@@ -109,6 +145,42 @@ std::shared_ptr<CSurface> CRenderSystemDX9::BackBufferSurface() {
   return this->m_backBuffer;
 }
 
+// OFFSET: 0x0056DCF0
+// FUNCTION: fn_02372
+std::vector<RenderResolutionInfo> EnumerateDisplayModesDX9(UINT adapter) {
+  CComPtr<IDirect3D9Ex> direct3D;
+  const HRESULT createResult = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
+  if (FAILED(createResult)) {
+    return {};
+  }
+
+  const UINT count = direct3D->GetAdapterModeCount(adapter, D3DFMT_X8R8G8B8);
+  std::vector<std::pair<unsigned, unsigned>> dimensions;
+  dimensions.reserve(count);
+
+  for (UINT index = 0; index < count; ++index) {
+    D3DDISPLAYMODE mode;
+
+    if (SUCCEEDED(direct3D->EnumAdapterModes(adapter, D3DFMT_X8R8G8B8, index, &mode)) && mode.Height >= 664) {
+      dimensions.emplace_back(mode.Width, mode.Height);
+    }
+  }
+
+  std::sort(dimensions.begin(), dimensions.end());
+  const auto last = std::unique(dimensions.begin(), dimensions.end());
+  dimensions.erase(last, dimensions.end());
+
+  std::vector<RenderResolutionInfo> result;
+  result.reserve(dimensions.size());
+
+  for (const auto& [width, height] : dimensions) {
+    const std::string description = fmt::format("{} x {}", width, height);
+    result.push_back({width, height, 32, description});
+  }
+
+  return result;
+}
+
 // OFFSET: 0x0056D740
 // FUNCTION: fn_02365
 void CRenderSystemDX9::UpdateOption() {
@@ -118,6 +190,31 @@ void CRenderSystemDX9::UpdateOption() {
 // OFFSET: 0x0056D760
 // FUNCTION: fn_02367
 void CRenderSystemDX9::PrepareErrorDialog() {
+}
+
+// OFFSET: 0x0056D770
+// FUNCTION: fn_02368
+std::vector<RenderAdapterInfo> EnumerateAdaptersDX9() {
+  CComPtr<IDirect3D9Ex> direct3D;
+  const HRESULT result = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
+
+  if (FAILED(result)) {
+    return {};
+  }
+
+  const UINT count = direct3D->GetAdapterCount();
+  std::vector<RenderAdapterInfo> adapters;
+  adapters.reserve(count);
+
+  for (UINT ordinal = 0; ordinal < count; ++ordinal) {
+    D3DADAPTER_IDENTIFIER9 identifier;
+
+    if (SUCCEEDED(direct3D->GetAdapterIdentifier(ordinal, 0, &identifier))) {
+      adapters.push_back({2, ordinal, identifier.Description, g_defaultDrawGuidDX7, g_defaultDrawGuidDX7, identifier.DeviceIdentifier, identifier.DeviceName});
+    }
+  }
+
+  return adapters;
 }
 
 // OFFSET: 0x0056D750

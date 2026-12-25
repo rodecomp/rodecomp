@@ -593,8 +593,8 @@ void CLoginMode::ReceiveCharacterSlots(const CharacterSlotsPacket* packet) {
   g_session.m_normalSlotCount = packet->normalSlots;
   g_session.m_premiumSlotCount = packet->premiumSlots;
   g_session.m_billingSlotCount = packet->billingSlots;
-  g_session.m_producibleSlotCount = packet->validSlots;
-  g_session.m_validSlotCount = packet->producibleSlots;
+  g_session.m_validSlotCount = packet->validSlots;
+  g_session.m_producibleSlotCount = packet->producibleSlots;
 
   SecureZeroMemory(this->characters, sizeof(this->characters));
   g_session.characterSlotState = 0;
@@ -1800,8 +1800,8 @@ void CLoginMode::ReceiveLoginErrorDetail(const LoginErrorDetailPacket* packet) {
   switch (packet->error) {
   case LOGIN_ERROR_CONNECT_ACCOUNT_SERVER: {
     const std::size_t length = packet->length - offsetof(LoginErrorDetailPacket, text);
-    SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
-    memcpy_s(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText), packet->text, std::min<std::size_t>(sizeof(g_session.m_loginErrorText), length));
+    SecureZeroMemory(g_session.m_loginToken, sizeof(g_session.m_loginToken));
+    memcpy_s(g_session.m_loginToken, sizeof(g_session.m_loginToken), packet->text, std::min<std::size_t>(sizeof(g_session.m_loginToken), length));
     GetRagConnection().Close();
     g_modeMgr.currentMode->SendMsg(LMM_CONNECT_TO_ACSVR, 0, 0, 0, 0);
     break;
@@ -1873,8 +1873,8 @@ void CLoginMode::ReceiveLoginError(const LoginErrorPacket* packet) {
   switch (packet->error) {
   case LOGIN_ERROR_CONNECT_ACCOUNT_SERVER: {
     const std::size_t length = packet->length - offsetof(LoginErrorPacket, text);
-    SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
-    memcpy_s(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText), packet->text, std::min<std::size_t>(sizeof(g_session.m_loginErrorText), length));
+    SecureZeroMemory(g_session.m_loginToken, sizeof(g_session.m_loginToken));
+    memcpy_s(g_session.m_loginToken, sizeof(g_session.m_loginToken), packet->text, std::min<std::size_t>(sizeof(g_session.m_loginToken), length));
     GetRagConnection().Close();
     g_modeMgr.currentMode->SendMsg(LMM_CONNECT_TO_ACSVR, 0, 0, 0, 0);
     break;
@@ -3674,10 +3674,10 @@ void CLoginMode::OnChangeState(int value) {
         g_charServerAccountIdPending = 0;
         this->loginResponseReceived = false;
         this->otpPending = false;
-        SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
+        SecureZeroMemory(g_session.m_loginToken, sizeof(g_session.m_loginToken));
       }
 
-      if (std::strcmp(g_session.m_loginErrorText, "") == 0) {
+      if (std::strcmp(g_session.m_loginToken, "") == 0) {
         g_session.m_loginModeFlag = true;
         if (!g_windowMgr.LookupWindow(WID_LOGINWND)) {
           g_windowMgr.EnsureWindow(WID_LOGINWND);
@@ -3880,11 +3880,11 @@ void CLoginMode::OnChangeState(int value) {
         } else {
           std::strcpy(packet.ip, inet_ntoa(*reinterpret_cast<in_addr*>(resolved->h_addr_list[0])));
         }
-        const std::size_t tokenLength = std::strlen(g_session.m_loginErrorText);
+        const std::size_t tokenLength = std::strlen(g_session.m_loginToken);
         packet.length = static_cast<std::uint16_t>(tokenLength + offsetof(SsoLoginPacket, token));
         char buffer[592];
         std::memcpy(&buffer, &packet, offsetof(SsoLoginPacket, token));
-        std::memcpy(buffer + offsetof(SsoLoginPacket, token), g_session.m_loginErrorText, tokenLength);
+        std::memcpy(buffer + offsetof(SsoLoginPacket, token), g_session.m_loginToken, tokenLength);
         GetRagConnection().Send(packet.length, &buffer);
       }
       UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));

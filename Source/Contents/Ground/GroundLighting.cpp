@@ -35,7 +35,7 @@ namespace {
 
 // OFFSET: 0x00AC1D30
 // FUNCTION: fn_17592
-void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad, bool clip) {
+void C3dGround15::DrawLightmapped(const float* matrix, const GroundQuad& quad, bool clip) {
   LitGroundVertex vertices[4];
   float lightUV[4][2];
   float scales[3];
@@ -146,7 +146,7 @@ void GroundGeometry::DrawLightmapped(const float* matrix, const GroundQuad& quad
 
 // OFFSET: 0x00AC15A0
 // FUNCTION: fn_17585
-void GroundGeometry::DrawLit(const float* matrix, const int* rectangle, bool clip) {
+void C3dGround15::DrawLit(const float* matrix, const int* rectangle, bool clip) {
   EffectPoint corners[4];
   const ZeroVector3d ambient = g_weatherEffect.fog;
   int row = rectangle[1];
@@ -184,5 +184,5 @@ void GroundGeometry::DrawLit(const float* matrix, const int* rectangle, bool cli
 
 // OFFSET: 0x00AC16C0
 // FUNCTION: fn_17586
-void GroundBase::DrawLit(const float*, const int*, bool) {
+void C3dGround::DrawLit(const float*, const int*, bool) {
 }

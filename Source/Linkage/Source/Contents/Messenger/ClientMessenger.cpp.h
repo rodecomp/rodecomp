@@ -2764,3 +2764,51 @@ constexpr std::string& std::string::operator=(const std::string& _Right) {
 
   return *this;
 }
+
+// OFFSET: 0x0068B6A0
+// FUNCTION: fn_05611
+template std::unordered_map<std::string, std::string>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6100
+// FUNCTION: fn_06045
+template std::unordered_map<int, EquipmentValueC>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6120
+// FUNCTION: fn_06046
+template std::unordered_map<unsigned int, unsigned int>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6140
+// FUNCTION: fn_06047
+template std::unordered_map<unsigned int, float>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6160
+// FUNCTION: fn_06048
+template std::unordered_map<int, EquipmentPropertyDefinition*>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6180
+// FUNCTION: fn_06049
+template std::unordered_map<unsigned int, EquipmentProperties::CEquipmentCombiitem*>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A61A0
+// FUNCTION: fn_06050
+template std::unordered_map<unsigned int, EquipmentProperties::CEquipmentExpansion*>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A61C0
+// FUNCTION: fn_06051
+template std::unordered_map<int, EquipmentProperties::CEquipmentWearable*>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A61E0
+// FUNCTION: fn_06052
+template std::unordered_map<unsigned int, EquipmentProperties::CEquipmentInfo>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6200
+// FUNCTION: fn_06053
+template std::unordered_map<unsigned int, std::list<unsigned int>>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6220
+// FUNCTION: fn_06054
+template std::unordered_map<unsigned int, std::unordered_map<unsigned int, float>>::_Mybase::_Range_eraser::~_Range_eraser();
+
+// OFFSET: 0x006A6240
+// FUNCTION: fn_06055
+template std::unordered_map<std::uint64_t, EquipmentPropertyDefinition*>::_Mybase::_Range_eraser::~_Range_eraser();

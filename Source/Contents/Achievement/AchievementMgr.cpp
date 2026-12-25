@@ -17,6 +17,7 @@ extern "C" {
 #include <cstddef>
 #include <cstdint>
 #include <new>
+#include <sstream>
 #include <utility>
 #include <windows.h>
 

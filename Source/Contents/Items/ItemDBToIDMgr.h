@@ -11,8 +11,6 @@ public:
   CItemDBToIDMgr();
   virtual ~CItemDBToIDMgr();
 
-  static CItemDBToIDMgr* GetInstance();
-
   void Init();
   bool Load();
   int GetItemID(std::string itemDBName);
@@ -21,7 +19,8 @@ protected:
   /* 0004 */ CLuaInstance m_lua;
 };
 
-extern CItemDBToIDMgr* g_itemDbToIdMgr;
+template <>
+CItemDBToIDMgr* Singleton<CItemDBToIDMgr>::s_instance;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CItemDBToIDMgr) == 12);

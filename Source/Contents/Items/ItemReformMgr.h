@@ -44,7 +44,6 @@ class CItemReformMgr : public Singleton<CItemReformMgr> {
 public:
   CItemReformMgr();
   virtual ~CItemReformMgr();
-  static CItemReformMgr* Instance();
   void NullSub();
   std::vector<int> GetReformBaseItems(int itemId);
   ItemReformInfo* FindReform(int itemId, int baseItem);
@@ -59,7 +58,8 @@ public:
   /* 001C */ unsigned int m_maxMaterials;
 };
 
-extern CItemReformMgr* g_itemReformMgr;
+template <>
+CItemReformMgr* Singleton<CItemReformMgr>::s_instance;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(ItemReformInfo) == 0x70);

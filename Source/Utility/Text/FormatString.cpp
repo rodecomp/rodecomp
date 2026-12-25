@@ -34,7 +34,7 @@ namespace {
   public:
     // OFFSET: 0x00733F00
     // FUNCTION: fn_07592
-    __declspec(noinline) ThreadSafeBuffer() {
+    ThreadSafeBuffer() {
       InitializeCriticalSection(&this->m_criticalSection);
     }
 

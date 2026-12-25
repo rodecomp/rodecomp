@@ -47,6 +47,7 @@ class CReputeMgr : public Singleton<CReputeMgr> {
   friend class UIReputeWnd;
 
 public:
+  ~CReputeMgr() override;
   CReputeMgr();
   std::vector<std::string> GetGroupNames() const;
   std::vector<const ReputeInfo*> GetGroupReputes(const std::string& groupName) const;

@@ -21,7 +21,7 @@ inline void WriteSelectionTrace(SelectionTraceText trace) {
 
 // OFFSET: 0x00AD1C50
 // FUNCTION: fn_17815
-__declspec(noinline) void TraceSelectionRange(int first, int last) {
+void TraceSelectionRange(int first, int last) {
   SelectionTraceText trace;
   trace.text[0] = 0;
   WriteSelectionTrace(trace);
@@ -29,7 +29,7 @@ __declspec(noinline) void TraceSelectionRange(int first, int last) {
 
 // OFFSET: 0x00AD1C70
 // FUNCTION: fn_17816
-__declspec(noinline) void TraceSelection(int selection) {
+void TraceSelection(int selection) {
   SelectionTraceText trace;
   trace.text[0] = 0;
   WriteSelectionTrace(trace);

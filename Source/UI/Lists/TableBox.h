@@ -19,6 +19,9 @@ public:
 
 class UITableBox : public UIWindow {
 public:
+  // INLINED
+  ~UITableBox() override {
+  }
   UITableBox();
   void OnCreate(int width, int height) override;
   void Paint() override;

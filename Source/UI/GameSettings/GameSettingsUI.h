@@ -266,6 +266,9 @@ public:
 
 class CUIGroupSpriteDetailLevel : public CUIGroup {
 public:
+  // INLINED
+  ~CUIGroupSpriteDetailLevel() override {
+  }
   __declspec(noinline) CUIGroupSpriteDetailLevel();
   bool IsModified();
   void OnCreate(int width, int height) override;
@@ -406,6 +409,9 @@ public:
 
 class CUIGameSettingsUI : public CUIFrameWnd {
 public:
+  // INLINED
+  ~CUIGameSettingsUI() override {
+  }
   __declspec(noinline) CUIGameSettingsUI();
 
   void OnCreate(int width, int height) override;

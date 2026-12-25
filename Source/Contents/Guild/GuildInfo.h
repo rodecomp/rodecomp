@@ -82,7 +82,7 @@ public:
     /* 0008 */ std::string name;
   };
 
-  struct Unknown00ECEntry {
+  struct BannedMember {
     /* 0000 */ int characterId;
     /* 0004 */ std::string name;
     /* 001C */ std::string accountName;
@@ -90,13 +90,13 @@ public:
 
     // OFFSET: 0x00D04200
     // FUNCTION: fn_21556
-    Unknown00ECEntry() = default;
+    BannedMember() = default;
     // OFFSET: 0x00D04180
     // FUNCTION: fn_21555
-    Unknown00ECEntry(const Unknown00ECEntry& other) = default;
-    Unknown00ECEntry(Unknown00ECEntry&& other) = default;
-    Unknown00ECEntry& operator=(const Unknown00ECEntry& other) = default;
-    Unknown00ECEntry& operator=(Unknown00ECEntry&& other) = default;
+    BannedMember(const BannedMember& other) = default;
+    BannedMember(BannedMember&& other) = default;
+    BannedMember& operator=(const BannedMember& other) = default;
+    BannedMember& operator=(BannedMember&& other) = default;
   };
 
   /* 0000 */ std::string guildName;
@@ -130,7 +130,7 @@ public:
   /* 00D4 */ std::list<GuildPositionEntry> positions;
   /* 00DC */ std::list<Member> m_members;
   /* 00E4 */ std::list<RelatedGuild> relatedGuilds;
-  /* 00EC */ std::list<Unknown00ECEntry> bannedMembers;
+  /* 00EC */ std::list<BannedMember> bannedMembers;
   /* 00F4 */ std::list<GuildTotalInfoEntry> guildList;
   /* 00FC */ std::map<int, std::string> m_positions;
   /* 0104 */ std::map<int, GuildMemberManageEntry> pendingMemberPositions;
@@ -161,7 +161,7 @@ public:
   void UpdatePosition(GuildPositionEntry entry);
   void AddAgitId(int value);
   void AddMember(const Member& member);
-  void AddBannedMember(const Unknown00ECEntry& entry);
+  void AddBannedMember(const BannedMember& entry);
   int DeleteMemberByCharacterId(int characterId);
   void UpdateCharacterName(int characterId, const char* name);
 };
@@ -182,11 +182,11 @@ static_assert(sizeof(GuildPositionEntry) == 0x30);
 
 static_assert(sizeof(GuildInfo::RelatedGuild) == 0x20);
 
-static_assert(sizeof(GuildInfo::Unknown00ECEntry) == 0x4C);
-static_assert(offsetof(GuildInfo::Unknown00ECEntry, characterId) == 0x00);
-static_assert(offsetof(GuildInfo::Unknown00ECEntry, name) == 0x04);
-static_assert(offsetof(GuildInfo::Unknown00ECEntry, accountName) == 0x1C);
-static_assert(offsetof(GuildInfo::Unknown00ECEntry, reason) == 0x34);
+static_assert(sizeof(GuildInfo::BannedMember) == 0x4C);
+static_assert(offsetof(GuildInfo::BannedMember, characterId) == 0x00);
+static_assert(offsetof(GuildInfo::BannedMember, name) == 0x04);
+static_assert(offsetof(GuildInfo::BannedMember, accountName) == 0x1C);
+static_assert(offsetof(GuildInfo::BannedMember, reason) == 0x34);
 
 static_assert(sizeof(GuildInfo) == 0x120);
 static_assert(offsetof(GuildInfo, m_guildId) == 0xA8);

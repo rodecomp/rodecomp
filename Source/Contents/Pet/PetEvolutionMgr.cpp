@@ -11,6 +11,7 @@ extern "C" {
 
 #include <algorithm>
 #include <new>
+#include <sstream>
 #include <string>
 #include <utility>
 #include <vector>

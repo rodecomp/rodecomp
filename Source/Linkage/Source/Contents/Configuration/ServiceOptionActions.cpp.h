@@ -61,7 +61,7 @@ extern "C" {
 #include <unordered_map>
 
 template <>
-void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::function<void __cdecl(int,bool,bool,int,int)>>>>>>>::_Assign_grow(const size_type, const value_type);
+void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int,std::function<void __cdecl(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>>>>>>::_Assign_grow(const size_type, const value_type);
 #include <list>
 #include <optional>
 #include <utility>
@@ -72,11 +72,11 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
 #include "Client/Mode/GameModeEnums.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
-template __forceinline void std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>>&, std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>*) noexcept;
+template __forceinline void std::_List_node<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>, void*>>&, std::_List_node<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>, void*>*) noexcept;
 template __declspec(noinline) void std::_List_node<std::pair<const int, std::function<void()>>, void*>::_Free_non_head<std::allocator<std::_List_node<std::pair<const int, std::function<void()>>, void*>>>(std::allocator<std::_List_node<std::pair<const int, std::function<void()>>, void*>>&, std::_List_node<std::pair<const int, std::function<void()>>, void*>*) noexcept;
-template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, std::function<void(int, bool, bool, int, int)>>, void*>*> std::_Hash<std::_Umap_traits<int, std::function<void(int, bool, bool, int, int)>, std::_Uhash_compare<int, std::hash<int>, std::equal_to<int>>, std::allocator<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
+template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>, void*>*> std::_Hash<std::_Umap_traits<int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>, std::_Uhash_compare<int, std::hash<int>, std::equal_to<int>>, std::allocator<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
 template __forceinline bool std::operator==(const std::string&, const char* const);
-using GameSettingsActionIterator = std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::function<void(int, bool, bool, int, int)>>>>>;
+using GameSettingsActionIterator = std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>>>>>;
 template __forceinline void std::fill(GameSettingsActionIterator* const, GameSettingsActionIterator* const, const GameSettingsActionIterator&);
 
 // OFFSET: 0x006C32F0

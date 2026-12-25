@@ -7,10 +7,10 @@
 #include <map>
 #include <vector>
 
-class CooldownOwner {
+class CCooltimerMgr {
 public:
-  CooldownOwner();
-  ~CooldownOwner();
+  CCooltimerMgr();
+  ~CCooltimerMgr();
   void Register(unsigned id, std::uint32_t duration, std::uint32_t start, std::uint32_t elapsed);
   void ClearReverseCommands();
 
@@ -42,15 +42,15 @@ private:
   __declspec(noinline) void DrawReverse(CooldownState& value);
 };
 
-extern CooldownOwner* g_cooldownOwner;
+extern CCooltimerMgr* g_cooldownOwner;
 
 bool CreateCooldownOwner();
 void DestroyCooldownOwner();
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(CooldownOwner) == 36);
-static_assert(offsetof(CooldownOwner, m_normal) == 0x04);
-static_assert(offsetof(CooldownOwner, m_reverse) == 0x10);
+static_assert(sizeof(CCooltimerMgr) == 36);
+static_assert(offsetof(CCooltimerMgr, m_normal) == 0x04);
+static_assert(offsetof(CCooltimerMgr, m_reverse) == 0x10);
 #endif
 
 #endif

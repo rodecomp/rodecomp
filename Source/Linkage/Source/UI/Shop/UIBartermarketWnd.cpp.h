@@ -126,3 +126,8 @@ inline std::list<BarterMarketItem,std::allocator<BarterMarketItem> >::list(const
     : _Mypair(std::_One_then_variadic_args_t{}, _Alnode_traits::select_on_container_copy_construction(_Right._Getal())) {
   _Construct_range_unchecked(_Right._Unchecked_begin(), _Right._Unchecked_end());
 }
+#include <utility>
+
+// OFFSET: 0x008402A0
+// FUNCTION: fn_47698
+template std::pair<std::string, int>::~pair();

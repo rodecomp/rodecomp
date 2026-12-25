@@ -45,7 +45,7 @@ struct RouletteQuad {
   __forceinline RouletteQuad() {}
 };
 
-class RouletteMgr {
+class CRoulletteMgr {
 public:
   static bool Create();
   static void Destroy();
@@ -73,8 +73,8 @@ public:
   /* 0288 */ ITEM_INFO m_resultItem;
   /* 0380 */ ITEM_INFO m_additionItem;
 
-  __declspec(noinline) RouletteMgr();
-  ~RouletteMgr();
+  CRoulletteMgr();
+  ~CRoulletteMgr();
   void AddItem(RouletteSlot slot);
 
   // INLINED
@@ -93,18 +93,18 @@ public:
   void SetResult(unsigned short index, unsigned char shown, unsigned char bonus);
 };
 
-extern RouletteMgr* g_rouletteMgr;
+extern CRoulletteMgr* g_rouletteMgr;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RouletteSlot) == 12);
 static_assert(sizeof(RouletteQuad) == 0xC0);
-static_assert(offsetof(RouletteMgr, m_currentQuad) == 0x1C);
-static_assert(offsetof(RouletteMgr, m_lastTick) == 0x25C);
-static_assert(offsetof(RouletteMgr, m_resultShown) == 0x278);
-static_assert(offsetof(RouletteMgr, m_items) == 0x27C);
-static_assert(offsetof(RouletteMgr, m_resultItem) == 0x288);
-static_assert(offsetof(RouletteMgr, m_additionItem) == 0x380);
-static_assert(sizeof(RouletteMgr) == 0x478);
+static_assert(offsetof(CRoulletteMgr, m_currentQuad) == 0x1C);
+static_assert(offsetof(CRoulletteMgr, m_lastTick) == 0x25C);
+static_assert(offsetof(CRoulletteMgr, m_resultShown) == 0x278);
+static_assert(offsetof(CRoulletteMgr, m_items) == 0x27C);
+static_assert(offsetof(CRoulletteMgr, m_resultItem) == 0x288);
+static_assert(offsetof(CRoulletteMgr, m_additionItem) == 0x380);
+static_assert(sizeof(CRoulletteMgr) == 0x478);
 #endif
 
 #endif

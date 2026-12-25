@@ -240,7 +240,7 @@ std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Empl
 }
 template __declspec(noinline) void std::vector<ActiveSkillEffect>::push_back(const ActiveSkillEffect&);
 template void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
-template bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
+template __forceinline bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
 template <>
 // OFFSET: 0x00D52A00
 // FUNCTION: fn_21899
@@ -663,7 +663,7 @@ inline auto std::list<GuildInfo::RelatedGuild,std::allocator<GuildInfo::RelatedG
 template <>
 // OFFSET: 0x00D52BC0
 // FUNCTION: fn_21906
-inline void std::list<GuildInfo::Unknown00ECEntry,std::allocator<GuildInfo::Unknown00ECEntry> >::clear() noexcept {
+inline void std::list<GuildInfo::BannedMember,std::allocator<GuildInfo::BannedMember> >::clear() noexcept {
   auto& _My_data = _Mypair._Myval2;
   _My_data._Orphan_non_end();
   _Node::_Free_non_head(_Getal(), _My_data._Myhead);

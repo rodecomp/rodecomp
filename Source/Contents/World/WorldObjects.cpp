@@ -673,7 +673,7 @@ CItem* CWorld::GetItemByAID(std::uint32_t aid) const {
 // FUNCTION: fn_17670
 CGameActor* CWorld::GetActorByGID(int gid) const {
   auto it = std::find_if(this->actors.begin(), this->actors.end(), [gid](CGameActor* actor) {
-    return !actor->objectType && gid == actor->GetPkState();
+    return !actor->objectType && gid == actor->GetGid();
   });
 
   if (it != this->actors.end()) {
@@ -806,9 +806,9 @@ void CGameMode::UpdateNameBalloon(CGameActor* actor) {
         StringFormat(path, sizeof(path), static_cast<std::size_t>(-1), "유저인터페이스\\clan_system\\clan_emblem%02d.bmp", g_clanInfo->m_clanId);
       }
       this->nameBalloon->SetIcon(path, 0);
-    } else if (actor->hasSp) {
+    } else if (actor->isClanMember) {
       std::memset(path, 0, sizeof(path));
-      std::sprintf(path, "유저인터페이스\\clan_system\\clan_emblem%02d.bmp", actor->spGaugeValue);
+      std::sprintf(path, "유저인터페이스\\clan_system\\clan_emblem%02d.bmp", actor->clanId);
       this->nameBalloon->SetIcon(path, 0);
     } else {
       this->nameBalloon->SetIcon("", 0);
@@ -863,7 +863,7 @@ void CGameMode::SetActorBalloonColor(UINameBalloonText* balloon, CGameActor* act
       }
     }
 
-    if (g_session.m_aid == actor->emblemVersion) {
+    if (g_session.m_aid == actor->ownerAid) {
       balloon->m_textColor = 0xC8C8C8;
       balloon->m_outlineColor = 0;
     }
@@ -1228,7 +1228,7 @@ void CGameMode::OpenActorMenu(const ActorPickInfo* pick, int handled) {
   menu->SendMsg(nullptr, UM_ADDBOUNDARY, 0, 0, 0, 0);
 
   if (CPc* pc = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(pick->accountId))) {
-    const std::string code = std::string("[C-Code] : ") + g_session.ShortcutFilename(pc->GetPkState());
+    const std::string code = std::string("[C-Code] : ") + g_session.ShortcutFilename(pc->GetGid());
     this->actorMenuIds.push_back(MENUID_COPY_CCODE);
     menu->SendMsg(nullptr, UM_ADDITEM, reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0, 0);
   }

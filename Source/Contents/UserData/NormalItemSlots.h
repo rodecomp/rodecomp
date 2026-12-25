@@ -190,7 +190,7 @@ struct ExchangeAcceptWndInfo : WindowPlacement {
 
 struct FriendOptionWndInfo : WindowPlacement {
   void Reset();
-  __declspec(noinline) int IsValid() const;
+  int IsValid() const;
 };
 
 struct GuildHelperWndInfo : WindowPlacement {

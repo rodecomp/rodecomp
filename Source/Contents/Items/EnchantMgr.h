@@ -13,7 +13,7 @@
 
 struct EnchantPerfectInfo {
   /* 0000 */ uint64_t cost;
-  /* 0008 */ std::map<int, int> materials;
+  /* 0008 */ std::map<int, unsigned long> materials;
 };
 
 struct EnchantRandomUpgradeInfo {
@@ -95,7 +95,7 @@ public:
   bool IsOverweight() const;
   bool CheckOverweight();
   EnchantInfo* GetEnchantInfo(uint64_t group);
-  std::map<int, int> ConvertMaterials(std::map<std::string, int> materials);
+  std::map<int, unsigned long> ConvertMaterials(std::map<std::string, int> materials);
   bool Init();
   void SetCaution(uint64_t group, const std::string& caution);
   void SetCondition(uint64_t group, uint32_t condition1, uint32_t condition2);

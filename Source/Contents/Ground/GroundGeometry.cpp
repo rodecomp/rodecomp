@@ -120,7 +120,7 @@ namespace {
 
 // OFFSET: 0x00ABD7D0
 // FUNCTION: fn_45862
-GroundBase::GroundBase() {
+C3dGround::C3dGround() {
   this->waterTexture = nullptr;
   this->cellSize = 10.0f;
   this->waterLevel = 0.0f;
@@ -136,19 +136,16 @@ GroundBase::GroundBase() {
 
 // OFFSET: 0x00ABDCA0
 // FUNCTION: fn_45863
-GroundBase::~GroundBase() = default;
+C3dGround::~C3dGround() = default;
 
 // OFFSET: 0x00ABD640
 // FUNCTION: fn_17546
-GroundGeometry::GroundGeometry() : waterColumns(1), waterRows(1) {
+C3dGround15::C3dGround15() : waterColumns(1), waterRows(1) {
 }
-
-// INLINED
-GroundGeometry::~GroundGeometry() = default;
 
 // OFFSET: 0x00AC3010
 // FUNCTION: fn_17595
-void GroundGeometry::ClearGeometry() {
+void C3dGround15::ClearGeometry() {
   this->tiles.clear();
   this->lighting.clear();
   this->cells.clear();
@@ -156,7 +153,7 @@ void GroundGeometry::ClearGeometry() {
 
 // OFFSET: 0x00AC0200
 // FUNCTION: fn_17563
-void GroundGeometry::Reset(int columns, int rows) {
+void C3dGround15::Reset(int columns, int rows) {
   this->ClearGeometry();
   this->width = columns;
   this->height = rows;
@@ -169,12 +166,12 @@ void GroundGeometry::Reset(int columns, int rows) {
 
 // OFFSET: 0x00AC0350
 // FUNCTION: fn_17564
-void GroundBase::Reset(int, int) {
+void C3dGround::Reset(int, int) {
 }
 
 // OFFSET: 0x00ABDEF0
 // FUNCTION: fn_17556
-void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const float* diffuse, const float* ambient) {
+void C3dGround15::Build(CGndRes& resource, const float* lightDirection, const float* diffuse, const float* ambient) {
   this->loaded = resource.loaded;
   this->Reset(resource.width, resource.height);
   CellNormals* normals = new CellNormals[resource.width * resource.height];
@@ -592,52 +589,52 @@ void GroundGeometry::Build(CGndRes& resource, const float* lightDirection, const
 
 // OFFSET: 0x00ABFB00
 // FUNCTION: fn_17557
-void GroundBase::Build(CGndRes&, const float*, const float*, const float*) {
+void C3dGround::Build(CGndRes&, const float*, const float*, const float*) {
 }
 
 // OFFSET: 0x00AC0990
 // FUNCTION: fn_17566
-void GroundGeometry::RenderLod(int) {
+void C3dGround15::RenderLod(int) {
 }
 
 // OFFSET: 0x00AC09A0
 // FUNCTION: fn_17567
-void GroundBase::RenderLod(int) {
+void C3dGround::RenderLod(int) {
 }
 
 // OFFSET: 0x00AC1510
 // FUNCTION: fn_17582
-void GroundBase::UpdateWater() {
+void C3dGround::UpdateWater() {
 }
 
 // OFFSET: 0x00AC1520
 // FUNCTION: fn_17583
-bool GroundGeometry::IsNewVer() {
+bool C3dGround15::IsNewVer() {
   return true;
 }
 
 // OFFSET: 0x00AC3080
 // FUNCTION: fn_17598
-void GroundBase::SetGndRiseAmount(float, int, int) {
+void C3dGround::SetGndRiseAmount(float, int, int) {
 }
 
 // OFFSET: 0x00AC1530
 // FUNCTION: fn_17584
-bool GroundBase::IsNewVer() {
+bool C3dGround::IsNewVer() {
   return false;
 }
 
 // OFFSET: 0x00AC3030
 // FUNCTION: fn_17596
-void GroundBase::ClearGeometry() {
+void C3dGround::ClearGeometry() {
 }
 
 // OFFSET: 0x00AC3370
 // FUNCTION: fn_17601
-void GroundBase::ImportWater(const CGndRes&) {
+void C3dGround::ImportWater(const CGndRes&) {
 }
 
 // OFFSET: 0x00AC38A0
 // FUNCTION: fn_17605
-void GroundBase::DrawTerrainOverlay(const float*, int, int, std::uint32_t, CTexture*) const {
+void C3dGround::DrawTerrainOverlay(const float*, int, int, std::uint32_t, CTexture*) const {
 }

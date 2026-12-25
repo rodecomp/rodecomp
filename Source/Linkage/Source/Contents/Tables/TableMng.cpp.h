@@ -83,3 +83,12 @@ inline std::_Tree_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<unsi
   _Mybase::operator++();
   return *this;
 }
+#include <map>
+
+// OFFSET: 0x00CA4AE0
+// FUNCTION: fn_20939
+template void std::map<unsigned int, EntryQueueInfo*>::_Mybase::clear() noexcept;
+
+// OFFSET: 0x00BA1A20
+// FUNCTION: fn_19656
+template void std::map<unsigned int, EntryQueueInfo*>::_Mybase::_Scary_val::_Erase_tree<std::map<unsigned int, EntryQueueInfo*>::_Mybase::_Alnode>(std::map<unsigned int, EntryQueueInfo*>::_Mybase::_Alnode&, std::map<unsigned int, EntryQueueInfo*>::_Mybase::_Nodeptr) noexcept;

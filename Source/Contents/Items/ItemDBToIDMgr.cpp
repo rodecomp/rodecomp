@@ -3,7 +3,8 @@
 #include <new>
 
 // GLOBAL: gl_24498
-CItemDBToIDMgr* g_itemDbToIdMgr = nullptr;
+template <>
+CItemDBToIDMgr* Singleton<CItemDBToIDMgr>::s_instance = nullptr;
 
 // OFFSET: 0x006C7400
 // FUNCTION: fn_06415

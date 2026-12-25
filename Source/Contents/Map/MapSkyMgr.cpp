@@ -21,6 +21,7 @@
 #include <cctype>
 #include <cstdlib>
 #include <new>
+#include <sstream>
 
 // GLOBAL: gl_24482
 CWeatherEffect g_weatherEffect;
@@ -502,7 +503,8 @@ void CMapSkyMgr::ApplyStars(const std::string& mapName) {
 }
 
 // GLOBAL: gl_24480
-CMapSkyMgr* g_mapSkyMgr;
+template <>
+CMapSkyMgr* Singleton<CMapSkyMgr>::s_instance = nullptr;
 
 // OFFSET: 0x00E5D100
 // FUNCTION: fn_24378

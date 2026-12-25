@@ -105,7 +105,7 @@ void UIMiniPartyWnd::OnLBtnDown(int x, int y) {
 // OFFSET: 0x00742E10
 // FUNCTION: fn_07743
 void UIMiniPartyWnd::OnLBtnUp(int x, int y) {
-  const int cell = CMiniPartyWndAreaMgr::Instance()->FindCell(this->geometry.x, this->geometry.y);
+  const int cell = CMiniPartyWndAreaMgr::GetInstance()->FindCell(this->geometry.x, this->geometry.y);
   if (cell != -1) {
     UIMiniPartyWnd* other = static_cast<UIMiniPartyWnd*>(g_windowMgr.FindSnapExcludedWindow(cell));
     if (other) {
@@ -114,7 +114,7 @@ void UIMiniPartyWnd::OnLBtnUp(int x, int y) {
       this->m_cell = cell;
       g_session.SetRecord0734Value(this->m_member.accountId, cell);
     } else {
-      CMiniPartyWndAreaMgr* area = CMiniPartyWndAreaMgr::Instance();
+      CMiniPartyWndAreaMgr* area = CMiniPartyWndAreaMgr::GetInstance();
       if (cell >= 0 && cell < area->rows * area->columns) {
         this->m_cell = cell;
         g_session.SetRecord0734Value(this->m_member.accountId, cell);
@@ -259,11 +259,3 @@ int UIMiniPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
   return 0;
 }
 
-// OFFSET: 0x007435C0
-// FUNCTION: fn_07745
-CMiniPartyWndAreaMgr* CMiniPartyWndAreaMgr::Instance() {
-  if (!g_miniPartyWndAreaMgr) {
-    g_miniPartyWndAreaMgr = new (std::nothrow) CMiniPartyWndAreaMgr;
-  }
-  return g_miniPartyWndAreaMgr;
-}

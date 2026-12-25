@@ -6,6 +6,11 @@
 #include <functional>
 #include <string>
 
+// OFFSET: 0x009E8430
+// FUNCTION: fn_14492
+CUICheckBox::CUICheckBox() : CUIImageButton(CUIImageButton::InlineInit), checked(false), onCheck() {
+}
+
 // OFFSET: 0x009E89B0
 // FUNCTION: fn_14495
 bool CUIRadioItem::IsChecked() {

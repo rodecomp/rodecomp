@@ -106,9 +106,9 @@ extern "C" {
 
 
 
-
 // GLOBAL: gl_24724
-EquipmentProperties::CEquipmentPropertiesMgr* g_equipmentPropertiesMgr;
+template <>
+EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::s_instance = nullptr;
 
 template <>
 // OFFSET: 0x006A21D0
@@ -178,7 +178,6 @@ EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
   this->store->Clear();
   delete this->store;
 }
-
 
 
 // OFFSET: 0x00DDE720
@@ -2783,7 +2782,7 @@ void CSession::AddPartyMember(MessengerMember& member) {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode && (mode->scene->isPKZone != 0 || mode->scene->isEventPVPMode != 0)) {
-    EffectActor* actor = static_cast<EffectActor*>(mode->scene->GetGameActorByAID(member.accountId));
+    CAbleToMakeEffect* actor = static_cast<CAbleToMakeEffect*>(mode->scene->GetGameActorByAID(member.accountId));
     if (actor && !actor->HasId(EF_PARTY)) {
       actor->LaunchEffect(EF_PARTY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
@@ -2959,7 +2958,7 @@ bool CGameMode::GetClosestValidCell(int* x, int* y) {
 
 // OFFSET: 0x00CD6E40
 // FUNCTION: fn_21290
-__declspec(noinline) void CGameMode::NotifyItemBounds() {
+void CGameMode::NotifyItemBounds() {
   if (this->playerGaugeWindow) {
     this->playerGaugeWindow->Invalidate();
   }
@@ -3476,114 +3475,6 @@ int CSession::GetNumCartItems() const {
   return static_cast<int>(this->m_cartItems.size());
 }
 
-
-struct MessengerLinkNode {
-  /* 0000 */ MessengerLinkNode* m_next;
-  /* 0004 */ MessengerLinkNode* m_prev;
-};
-
-struct MessengerIntrusiveLink {
-  /* 0000 */ unsigned int padding_0000;
-  /* 0004 */ MessengerLinkNode* m_prev;
-  /* 0008 */ MessengerLinkNode* m_next;
-
-  void Unlink68B6A0();
-  void Unlink6A6100();
-  void Unlink6A6120();
-  void Unlink6A6140();
-  void Unlink6A6160();
-  void Unlink6A6180();
-  void Unlink6A61A0();
-  void Unlink6A61C0();
-  void Unlink6A61E0();
-  void Unlink6A6200();
-  void Unlink6A6220();
-  void Unlink6A6240();
-};
-
-// OFFSET: 0x0068B6A0
-// FUNCTION: fn_05611
-void MessengerIntrusiveLink::Unlink68B6A0() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6100
-// FUNCTION: fn_06045
-void MessengerIntrusiveLink::Unlink6A6100() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6120
-// FUNCTION: fn_06046
-void MessengerIntrusiveLink::Unlink6A6120() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6140
-// FUNCTION: fn_06047
-void MessengerIntrusiveLink::Unlink6A6140() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6160
-// FUNCTION: fn_06048
-void MessengerIntrusiveLink::Unlink6A6160() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6180
-// FUNCTION: fn_06049
-void MessengerIntrusiveLink::Unlink6A6180() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A61A0
-// FUNCTION: fn_06050
-void MessengerIntrusiveLink::Unlink6A61A0() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A61C0
-// FUNCTION: fn_06051
-void MessengerIntrusiveLink::Unlink6A61C0() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A61E0
-// FUNCTION: fn_06052
-void MessengerIntrusiveLink::Unlink6A61E0() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6200
-// FUNCTION: fn_06053
-void MessengerIntrusiveLink::Unlink6A6200() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6220
-// FUNCTION: fn_06054
-void MessengerIntrusiveLink::Unlink6A6220() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
-
-// OFFSET: 0x006A6240
-// FUNCTION: fn_06055
-void MessengerIntrusiveLink::Unlink6A6240() {
-  this->m_prev->m_next = this->m_next;
-  this->m_next->m_prev = this->m_prev;
-}
 
 struct ClientMessengerSelf {
   ClientMessengerSelf* Self68D5B0();
@@ -4293,7 +4184,6 @@ void EquipmentProperties::CEquipmentPropertiesMgr::LoadEquipmentPropertiesOrder(
     ShowErrorDialog(fmt::format("Check error in '{0}' table and restart game ", name), 0);
   }
 }
-
 
 // OFFSET: 0x006B6C70
 // FUNCTION: fn_06201

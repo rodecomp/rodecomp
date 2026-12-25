@@ -258,7 +258,8 @@ struct ReplayTaggedRecordHeader {
     this->Clear();
   }
 
-  // INLINED
+  // OFFSET: 0x006D5150
+  // FUNCTION: fn_06567
   ~ReplayTaggedRecordHeader() {
     this->Clear();
   }

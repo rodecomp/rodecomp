@@ -12,16 +12,6 @@
 #include "UI/Window/WindowManagerWindows.h"
 #include <new>
 
-namespace {
-// INLINED
-inline CMiniPartyWndAreaMgr* MiniPartyArea() {
-  if (!g_miniPartyWndAreaMgr) {
-    g_miniPartyWndAreaMgr = new (std::nothrow) CMiniPartyWndAreaMgr;
-  }
-  return g_miniPartyWndAreaMgr;
-}
-}
-
 // OFFSET: 0x00AA9ED0
 // FUNCTION: fn_17263
 void UIWindowMgr::SetScreenSize(int width, int height) {
@@ -29,14 +19,14 @@ void UIWindowMgr::SetScreenSize(int width, int height) {
   this->screenHeight = height;
   this->chatWndX = 0;
   this->chatWndY = height - this->chatWndHeight;
-  MiniPartyArea()->BuildAvailableCells();
+  CMiniPartyWndAreaMgr::GetInstance()->BuildAvailableCells();
 }
 
 // OFFSET: 0x00AA2510
 // FUNCTION: fn_17214
 void UIWindowMgr::ArrangeMiniPartyWindows() {
   for (UIWindow* window : this->snapExcluded) {
-    const MiniPartyGridPoint position = MiniPartyArea()
+    const MiniPartyGridPoint position = CMiniPartyWndAreaMgr::GetInstance()
       ->GetCellPosition(static_cast<UIMiniPartyWnd*>(window)->m_cell);
     window->Move(position.x, position.y);
   }

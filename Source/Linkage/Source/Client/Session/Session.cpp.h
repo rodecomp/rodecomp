@@ -1183,3 +1183,10 @@ template char* EncryptedName<12, 0x2529F16B0375530DULL>::Text();
 template char* EncryptedName<14, 0x91DF1F5D3B014D45ULL>::Text();
 template char* EncryptedName<14, 0x0D7FA94DD32361A9ULL>::Text();
 template char* EncryptedName<14, 0x2F371DDDADDD53CFULL>::Text();
+
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+template __declspec(noinline) EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();
+
+// OFFSET: 0x00DC5750
+// FUNCTION: fn_48403
+template std::map<int, SessionShop>::~map() noexcept;

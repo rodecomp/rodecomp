@@ -248,3 +248,7 @@ inline auto std::_Tree<std::_Tmap_traits<char,UIWindow *,std::less<char>,std::al
 
   return _Result;
 }
+
+// OFFSET: 0x007CC3F0
+// FUNCTION: fn_52560
+template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<UIWindow* const, tagPOINT>, void*>>>::~_Tree_temp_node_alloc() noexcept;

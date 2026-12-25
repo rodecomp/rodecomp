@@ -74,15 +74,6 @@ CEnchantMgr::CEnchantMgr() {
   m_inputBlocked = true;
 }
 
-// INLINED
-__forceinline CItemDBToIDMgr* ItemDbToIdMgr() {
-  if (!g_itemDbToIdMgr) {
-    g_itemDbToIdMgr = new (std::nothrow) CItemDBToIDMgr;
-  }
-
-  return g_itemDbToIdMgr;
-}
-
 // OFFSET: 0x00681880
 // FUNCTION: fn_47480
 CEnchantMgr::~CEnchantMgr() {
@@ -313,11 +304,11 @@ void CEnchantMgr::RequestUpgradeRandomEnchant(uint64_t group, int16_t index, int
 // FUNCTION: fn_46505
 void CEnchantMgr::AddRandomUpgradeEnchant(uint64_t group, uint32_t optionKey, const std::string& baseItemName, const std::string& itemName,
                                          uint64_t rate) {
-  const int baseItemId = ItemDbToIdMgr()->GetItemID(baseItemName);
+  const int baseItemId = CItemDBToIDMgr::GetInstance()->GetItemID(baseItemName);
   if (baseItemId == ITEMID_NONE) {
     return;
   }
-  const int itemId = ItemDbToIdMgr()->GetItemID(itemName);
+  const int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(itemName);
   if (itemId == ITEMID_NONE) {
     return;
   }
@@ -327,7 +318,7 @@ void CEnchantMgr::AddRandomUpgradeEnchant(uint64_t group, uint32_t optionKey, co
 // OFFSET: 0x00682660
 // FUNCTION: fn_46492
 void CEnchantMgr::AddTargetItem(uint64_t group, const std::string& itemName) {
-  int itemId = ItemDbToIdMgr()->GetItemID(itemName);
+  int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(itemName);
   if (itemId != ITEMID_NONE) {
     m_enchants[group].targetItems.push_back(itemId);
   }
@@ -370,7 +361,7 @@ void CEnchantMgr::SetGradeBonus(uint64_t group, uint32_t optionKey, const std::m
 // FUNCTION: fn_46498
 void CEnchantMgr::SetRandomUpgradeRequire(uint64_t group, uint32_t optionKey, const std::string& itemName, uint64_t cost,
                                                  const std::map<std::string, int>& materials) {
-  int itemId = ItemDbToIdMgr()->GetItemID(itemName);
+  int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(itemName);
   if (itemId != ITEMID_NONE) {
     m_enchants[group].options[optionKey].randomUpgrades[itemId].require.cost = cost;
     m_enchants[group].options[optionKey].randomUpgrades[itemId].require.materials = ConvertMaterials(materials);
@@ -499,7 +490,7 @@ int L_ApproveRandomOption(lua_State* L) {
 // FUNCTION: fn_05572
 int L_GetSlotCount(lua_State* L) {
   if (lua_tostring(L, -1) != nullptr) {
-    int itemId = ItemDbToIdMgr()->GetItemID(lua_tostring(L, -1));
+    int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(lua_tostring(L, -1));
     if (itemId != ITEMID_NONE) {
       ITEM_INFO item;
       item.SetItemId(itemId);
@@ -661,7 +652,7 @@ void EnchantMgrNullSub() {
 // FUNCTION: fn_05537
 void CEnchantMgr::AddPerfectEnchant(uint64_t group, uint32_t optionKey, const std::string& itemName, uint64_t cost,
                                     const std::map<std::string, int>& materials) {
-  int itemId = ItemDbToIdMgr()->GetItemID(itemName);
+  int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(itemName);
   if (itemId != ITEMID_NONE) {
     m_enchants[group].options[optionKey].perfectEnchants[itemId].cost = cost;
     m_enchants[group].options[optionKey].perfectEnchants[itemId].materials = ConvertMaterials(materials);
@@ -672,12 +663,12 @@ void CEnchantMgr::AddPerfectEnchant(uint64_t group, uint32_t optionKey, const st
 // FUNCTION: fn_05538
 void CEnchantMgr::AddPerfectUpgradeEnchant(uint64_t group, uint32_t optionKey, const std::string& baseItemName, const std::string& itemName,
                                            uint64_t cost, const std::map<std::string, int>& materials) {
-  int baseItemId = ItemDbToIdMgr()->GetItemID(baseItemName);
+  int baseItemId = CItemDBToIDMgr::GetInstance()->GetItemID(baseItemName);
   if (baseItemId == ITEMID_NONE) {
     return;
   }
 
-  int itemId = ItemDbToIdMgr()->GetItemID(itemName);
+  int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(itemName);
   if (itemId == ITEMID_NONE) {
     return;
   }
@@ -733,10 +724,10 @@ EnchantInfo* CEnchantMgr::GetEnchantInfo(uint64_t group) {
 
 // OFFSET: 0x00682A00
 // FUNCTION: fn_05542
-std::map<int, int> CEnchantMgr::ConvertMaterials(std::map<std::string, int> materials) {
-  std::map<int, int> result;
+std::map<int, unsigned long> CEnchantMgr::ConvertMaterials(std::map<std::string, int> materials) {
+  std::map<int, unsigned long> result;
   for (auto it = materials.begin(); it != materials.end(); ++it) {
-    int itemId = ItemDbToIdMgr()->GetItemID(it->first);
+    int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(it->first);
     if (itemId != ITEMID_NONE) {
       result[itemId] = it->second;
     }
@@ -786,7 +777,7 @@ bool CEnchantMgr::Init() {
 void CEnchantMgr::SetEnchant(uint64_t group, uint32_t optionKey, uint32_t slot, const std::map<std::string, uint64_t>& enchants) {
   std::map<int, uint64_t> items;
   for (auto it = enchants.begin(); it != enchants.end(); ++it) {
-    int itemId = ItemDbToIdMgr()->GetItemID(it->first);
+    int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(it->first);
     if (itemId != ITEMID_NONE) {
       items[itemId] = it->second;
     }
@@ -1152,10 +1143,3 @@ inline std::_Tree_temp_node<AllocTreeNodeEnchantRandomUpgradeInfo>::~_Tree_temp_
   }
 }
 
-// OFFSET: 0x00518F90
-// FUNCTION: fn_47696
-template std::map<std::string, int>::_Mybase::~_Tree() noexcept;
-
-// OFFSET: 0x00519F30
-// FUNCTION: fn_47697
-template std::map<std::string, int>::~map() noexcept;

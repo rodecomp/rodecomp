@@ -152,6 +152,15 @@ void UIChangeMaterialWnd_List::SelectNextItem(int delta) {
   this->SetSelectedIndex(targetIndex);
 }
 
+// OFFSET: 0x005E11E0
+// FUNCTION: fn_03873
+static std::string ItemDisplayName(int id) {
+  ITEM_INFO item;
+  item.SetItemId(id);
+  item.identified = 1;
+  return item.DisplayName(0);
+}
+
 // OFFSET: 0x005E1120
 // FUNCTION: fn_03872
 ITEM_INFO* UIChangeMaterialWnd::GetItemAt(int x, int y) {

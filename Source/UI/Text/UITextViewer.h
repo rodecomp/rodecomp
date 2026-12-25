@@ -68,6 +68,9 @@ private:
 
 class UITextViewEX : public UITextViewer {
 public:
+  // INLINED
+  ~UITextViewEX() override {
+  }
   UITextViewEX();
   void Configure(int x, int y, int width, int height, unsigned char transparent) override;
   void OnCreate(int width, int height) override;

@@ -14,7 +14,7 @@ float g_groundGridUV[8] = {0, 0, 1, 0, 0, 1, 1, 1};
 
 // OFFSET: 0x00AC0A90
 // FUNCTION: fn_17569
-bool GroundGeometry::CellRectangle(int column, int row, float* vertices) const {
+bool C3dGround15::CellRectangle(int column, int row, float* vertices) const {
   if (column < 0) {
     return false;
   }
@@ -68,7 +68,7 @@ bool GroundGeometry::CellRectangle(int column, int row, float* vertices) const {
 namespace {
   // INLINED
   __forceinline void DrawDecal(
-    const GroundGeometry& ground, const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv,
+    const C3dGround15& ground, const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv,
     float bias
   ) {
     struct Point {
@@ -134,7 +134,7 @@ namespace {
 
 // OFFSET: 0x00AC3380
 // FUNCTION: fn_17602
-void GroundGeometry::DrawCellDecal(
+void C3dGround15::DrawCellDecal(
   const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv
 ) const {
   DrawDecal(*this, matrix, column, row, color, texture, uv, 0.10003052f);
@@ -142,12 +142,12 @@ void GroundGeometry::DrawCellDecal(
 
 // OFFSET: 0x00AC1710
 // FUNCTION: fn_17588
-void GroundBase::DrawGrid(const float*, int, int, std::uint32_t) const {
+void C3dGround::DrawGrid(const float*, int, int, std::uint32_t) const {
 }
 
 // OFFSET: 0x00AC1720
 // FUNCTION: fn_17589
-void GroundGeometry::DrawGridDecal(
+void C3dGround15::DrawGridDecal(
   const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv
 ) const {
   DrawDecal(*this, matrix, column, row, color, texture, uv, 3.0517578e-05f);
@@ -155,7 +155,7 @@ void GroundGeometry::DrawGridDecal(
 
 // OFFSET: 0x00AC16D0
 // FUNCTION: fn_17587
-void GroundGeometry::DrawGrid(
+void C3dGround15::DrawGrid(
   const float* matrix, int column, int row, std::uint32_t color
 ) const {
   this->DrawGridDecal(
@@ -165,12 +165,12 @@ void GroundGeometry::DrawGrid(
 
 // OFFSET: 0x00AC3600
 // FUNCTION: fn_17603
-void GroundBase::DrawCellDecal(const float*, int, int, std::uint32_t, CTexture&, const float*) const {
+void C3dGround::DrawCellDecal(const float*, int, int, std::uint32_t, CTexture&, const float*) const {
 }
 
 // OFFSET: 0x00AC3610
 // FUNCTION: fn_17604
-void GroundGeometry::DrawTerrainOverlay(
+void C3dGround15::DrawTerrainOverlay(
   const float* matrix, int column, int row, std::uint32_t color, CTexture* texture
 ) const {
   struct Point {
@@ -247,7 +247,7 @@ void GroundGeometry::DrawTerrainOverlay(
 
 // OFFSET: 0x00AC0C40
 // FUNCTION: fn_17570
-bool GroundGeometry::TerrainCellCorners(int column, int row, float* vertices) const {
+bool C3dGround15::TerrainCellCorners(int column, int row, float* vertices) const {
   if (column < 0 || 2 * this->width < column || row < 0 || 2 * this->height < row) {
     return false;
   }

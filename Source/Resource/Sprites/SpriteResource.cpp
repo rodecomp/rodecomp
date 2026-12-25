@@ -28,8 +28,6 @@ static_assert(sizeof(SpritePixel) == 4);
 CSprRes::CSprRes() : indexedCount(0) {
 }
 
-CSprRes::~CSprRes() = default;
-
 // OFFSET: 0x0075FE90
 // FUNCTION: fn_08053
 CSprRes* CSprRes::Create() {

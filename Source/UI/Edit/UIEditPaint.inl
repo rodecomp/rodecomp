@@ -12,7 +12,7 @@
 #include <string>
 
 // INLINED
-static int SelectedLength(const CLanguageBase& language) {
+static int SelectedLength(const CLanguage& language) {
   return std::abs(language.cursor - language.anchor);
 }
 

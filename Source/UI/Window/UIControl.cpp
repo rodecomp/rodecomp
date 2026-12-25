@@ -8,7 +8,6 @@
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Lists/UIListBoxTemplate.h"
 #include "UI/Lists/UIThumb.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
@@ -24,14 +23,9 @@
 #include "Render/Text/FontCache.h"
 #include "Script/LuaScript.h"
 #include "UI/Text/ColoredText.h"
-#include "UI/Window/UIRegisterMgr.h"
 #include "UI/Layout/SnapMgr.h"
 #include "Client/Input/InputCharset.h"
 #include "Render/Text/TextContext.h"
-#include "File/File.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "Utility/Text/Base64.h"
-#include "Utility/Threading/NSyncObject.h"
 #include "Render/Renderer.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -44,7 +38,6 @@
 #include <cmath>
 #include <cstdio>
 #include <new>
-#include <format>
 #include <windows.h>
 
 namespace {
@@ -72,14 +65,6 @@ inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<UIWindow* c
   }
 }
 
-template <>
-// OFFSET: 0x009EB400
-// FUNCTION: fn_49417
-inline std::map<int, std::function<CUIFrameWnd*()>>::_Mybase::~_Tree() noexcept {
-  const auto scary = this->_Get_scary();
-  scary->_Erase_head(this->_Getal());
-}
-
 enum ListItemState : int {
   LIST_ITEM_NORMAL = 0,
   LIST_ITEM_SELECTED = 1,
@@ -91,15 +76,6 @@ enum TabButtonState : int {
   TAB_BUTTON_SELECTED = 1,
   TAB_BUTTON_HOVER = 2,
 };
-
-// GLOBAL: gl_25174
-const char* g_uiInfoTempPath = "savedata\\UIInfo.temp";
-
-// GLOBAL: gl_25442
-const char* g_uiInfoPath = "savedata\\UIInfo.lua";
-
-// GLOBAL: gl_25443
-const char* g_uiInfoScriptPath = "Lua Files\\OptionInfo\\UIInfo_F";
 
 // INLINED
 static __forceinline void SetOnDrag(CUIThumb* thumb, std::function<void(int)> handler) {
@@ -151,18 +127,9 @@ CBitmapRes* CUIControl::LoadBitmapResource(const std::string& name, bool resolve
   return static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(name));
 }
 
-// INLINED
-__forceinline CUIButton::CUIButton() : CUIControl(), state(0), disabled(0), tooltip(), onClick(), onHover() {
-}
-
 // OFFSET: 0x009BDF40
 // FUNCTION: fn_13944
 CUIImageButton::CUIImageButton() : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {
-}
-
-// OFFSET: 0x009E8430
-// FUNCTION: fn_14492
-CUICheckBox::CUICheckBox() : CUIImageButton(CUIImageButton::InlineInit), checked(false), onCheck() {
 }
 
 // OFFSET: 0x009D5490
@@ -692,88 +659,6 @@ void CUITabButton::OnMouseLeave() {
   }
 }
 
-// OFFSET: 0x009ECCD0
-// FUNCTION: fn_14563
-void CUITextButton::DrawVerticalLabel() {
-  if (this->disabled) {
-    this->DrawVerticalText(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->disabledTextColor, this->bold);
-    return;
-  }
-
-  if (this->state == BUTTON_STATE_HOVER) {
-    if (this->shadow) {
-      this->DrawVerticalText(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->shadowColor, this->bold);
-    }
-    if (this->outline) {
-      this->DrawVerticalOutlinedText(
-        this->textX, this->textY, this->displayText.c_str(), 0, this->textColors[this->state], this->outlineColor, this->fontIndex, this->fontHeight, this->bold
-      );
-      return;
-    }
-    this->DrawVerticalText(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->textColors[this->state], this->bold);
-    return;
-  }
-
-  if (this->shadow) {
-    this->DrawVerticalText(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->shadowColor, this->bold);
-  }
-  if (this->outline) {
-    this->DrawVerticalOutlinedText(
-      this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->textColors[this->state], this->outlineColor, this->fontIndex, this->fontHeight,
-      this->bold
-    );
-    return;
-  }
-  this->DrawVerticalText(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->textColors[this->state], this->bold);
-}
-
-// OFFSET: 0x009ECF40
-// FUNCTION: fn_14564
-void CUITextButton::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-  this->DrawLabel();
-}
-
-// OFFSET: 0x009ECF60
-// FUNCTION: fn_14565
-void CUITextButton::OnMouseHover(int, int) {
-  if (this->tooltipText.size() > 0) {
-    int screenX = 0;
-    int screenY = -20;
-    this->ToScreen(screenX, screenY);
-    g_modeMgr.currentMode->ShowTooltip(this->tooltipText.c_str(), screenX, screenY, 0xFFFFFFFFu, 0, 1);
-  } else {
-    int screenX = -6;
-    int screenY = -4;
-    this->ToScreen(screenX, screenY);
-    g_modeMgr.currentMode->ShowTooltip(this->fullText.c_str(), screenX, screenY, 0xFFFFFFFFu, 0, 1);
-  }
-}
-
-// OFFSET: 0x009ED360
-// FUNCTION: fn_14571
-void CUITextButton::SetTextColors(std::uint32_t normal, std::uint32_t hover, std::uint32_t pressed, std::uint32_t disabled) {
-  this->textColors[BUTTON_STATE_NORMAL] = normal;
-  this->textColors[BUTTON_STATE_HOVER] = hover;
-  this->textColors[BUTTON_STATE_PRESSED] = pressed;
-  this->disabledTextColor = disabled;
-  this->Invalidate();
-}
-
-// OFFSET: 0x009ED430
-// FUNCTION: fn_14574
-void CUITextButton::SetOutline(bool enabled, std::uint32_t color) {
-  this->outline = enabled;
-  this->outlineColor = color;
-}
-
-// OFFSET: 0x009ED450
-// FUNCTION: fn_14575
-void CUITextButton::SetShadow(bool enabled, std::uint32_t color) {
-  this->shadow = enabled;
-  this->shadowColor = color;
-}
-
 // OFFSET: 0x009F26B0
 // FUNCTION: fn_14718
 void CUIThumb::LoadSkin(bool resolveSkin) {
@@ -960,28 +845,6 @@ void CUITabButton::LoadSkin(bool resolveSkin) {
   this->CUIImageTextButton::LoadSkin(resolveSkin);
 }
 
-// OFFSET: 0x009ED4B0
-// FUNCTION: fn_45741
-CUIEditCtrl::~CUIEditCtrl() = default;
-
-// OFFSET: 0x009ED6D0
-// FUNCTION: fn_14582
-void CUIEditCtrl::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-  this->PaintText();
-}
-
-// OFFSET: 0x009ED5A0
-// FUNCTION: fn_14579
-void CUIEditCtrl::Invalidate() {
-  UIWindow* window = this;
-  while (window->parent != nullptr) {
-    window = window->parent;
-  }
-
-  window->InvalidateChildren();
-}
-
 // OFFSET: 0x009F0780
 // FUNCTION: fn_14665
 void CUIStaticImage::Paint() {
@@ -1145,97 +1008,6 @@ void CUITitleBar::CloseParent() {
   g_windowMgr.CloseWindow(this->parent->geometry.id);
 }
 
-// OFFSET: 0x009ED680
-// FUNCTION: fn_14581
-void CUIEditBox::Paint() {
-  if (this->borderWidth > 0) {
-    this->ClearSurface(this->borderColor);
-    const int border = this->borderWidth;
-    this->FillRegion(border, border, this->geometry.width - border * 2, this->geometry.height - border * 2, this->backgroundColor);
-  } else {
-    this->ClearSurface(this->backgroundColor);
-  }
-}
-
-// OFFSET: 0x009ED6F0
-// FUNCTION: fn_14583
-void CUIEditBox::Resize(int width, int height) {
-  UIWindow::Resize(width, height);
-  this->edit->Resize(width + this->editRight - this->editLeft, height + this->editBottom - this->editTop);
-  this->edit->Move(this->editLeft, this->editTop);
-}
-
-// OFFSET: 0x009ED750
-// FUNCTION: fn_14584
-int CUIEditBox::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  if (message == 0 && this->onSubmit) {
-    this->onSubmit();
-  }
-  return UIWindow::SendMsg(sender, message, a, b, c, d);
-}
-
-// OFFSET: 0x009ED790
-// FUNCTION: fn_14585
-void CUIEditBox::SetBackgroundColor(std::uint32_t color) {
-  this->backgroundColor = color;
-  this->Invalidate();
-}
-
-// OFFSET: 0x009ED7B0
-// FUNCTION: fn_51444
-void CUIEditBox::SetEditFocus() {
-  g_windowMgr.SetFocus(this->edit);
-}
-
-// OFFSET: 0x009ED7D0
-// FUNCTION: fn_14586
-void CUIEditBox::SetTextColor(std::uint32_t color) {
-  this->edit->TextColor(GetRValue(color), GetGValue(color), GetBValue(color), 0xFFFFFFFFu);
-}
-
-// OFFSET: 0x009ED800
-// FUNCTION: fn_14587
-void CUIEditBox::SetBorderColor(std::uint32_t color) {
-  this->borderColor = color;
-  this->Invalidate();
-}
-
-// OFFSET: 0x009ED820
-// FUNCTION: fn_14588
-void CUIEditBox::SetBorderWidth(int width) {
-  this->borderWidth = width;
-  this->Invalidate();
-}
-
-// OFFSET: 0x009ED840
-// FUNCTION: fn_14589
-void CUIEditBox::SetMaximum(int value) {
-  this->edit->maximum = value;
-  this->edit->SetText(this->edit->Text());
-}
-
-// OFFSET: 0x009ED880
-// FUNCTION: fn_14590
-void CUIEditBox::SetEditBounds(int left, int top, int right, int bottom) {
-  this->editLeft = left;
-  this->editTop = top;
-  this->editRight = right;
-  this->editBottom = bottom;
-  this->Resize(this->geometry.width, this->geometry.height);
-}
-
-// OFFSET: 0x009ED8C0
-// FUNCTION: fn_45740
-void CUIEditBox::SetMask(char value) {
-  this->edit->mask = value;
-}
-
-// OFFSET: 0x009ED8E0
-// FUNCTION: fn_14591
-void CUIEditBox::SetText(const std::string& text) {
-  this->edit->SetText(text.c_str());
-}
-
 // OFFSET: 0x009EF860
 // FUNCTION: fn_14649
 void CUIImageButton::Paint() {
@@ -1324,38 +1096,6 @@ void CUICheckBox::OnLBtnUp(int, int) {
   if (this == g_windowMgr.Capture()) {
     g_windowMgr.ReleaseCapture();
   }
-}
-
-// OFFSET: 0x009E7D60
-// FUNCTION: fn_14486
-CUIImageTextButton::CUIImageTextButton() : CUITextButton(), images(), disabledImage(), imageNames(), disabledName() {
-  this->textColors[0] = 0;
-  this->textColors[1] = 0;
-  this->textColors[2] = 0;
-}
-
-// OFFSET: 0x009E7EB0
-// FUNCTION: fn_14487
-CUIImageTextButton::~CUIImageTextButton() = default;
-
-// OFFSET: 0x009E8150
-// FUNCTION: fn_14490
-void CUIImageTextButton::LoadSkin(bool resolveSkin) {
-  this->images[0] = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[0], resolveSkin));
-  this->images[1] = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[1], resolveSkin));
-  this->images[2] = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageNames[2], resolveSkin));
-  this->disabledImage = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->disabledName, resolveSkin));
-}
-
-// OFFSET: 0x009E8350
-// FUNCTION: fn_14491
-void CUIImageTextButton::SetImages(const std::string& normal, const std::string& hover, const std::string& pressed, const std::string& inactive) {
-  this->imageNames[BUTTON_STATE_NORMAL] = normal;
-  this->imageNames[BUTTON_STATE_HOVER] = hover;
-  this->imageNames[BUTTON_STATE_PRESSED] = pressed;
-  this->disabledName = inactive;
-  this->LoadSkin(0);
-  this->Invalidate();
 }
 
 // OFFSET: 0x009F01B0
@@ -2357,127 +2097,6 @@ void CUITitleBar::SetTitle(std::string_view title) {
   }
 }
 
-// OFFSET: 0x009ED010
-// FUNCTION: fn_14566
-void CUITextButton::UpdateText() {
-  if (this->fitText) {
-    if (this->orientation == 1) {
-      this->displayText = this->FitVerticalDisplayText(this->geometry.height, this->text.c_str(), this->fontIndex, this->fontHeight, this->bold);
-    } else {
-      this->displayText = this->FitDisplayText(this->geometry.width, this->text.c_str(), this->fontIndex, this->fontHeight, this->bold);
-    }
-    if (this->displayText != this->text) {
-      this->fullText = this->text;
-    }
-  } else {
-    this->displayText = this->text;
-    this->fullText.clear();
-  }
-
-  SIZE size;
-  if (this->orientation == 1) {
-    size = this->VerticalTextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
-  } else {
-    size = this->TextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
-  }
-
-  if (this->horizontalAlign == TA_LEFT) {
-    this->textX = 0;
-  } else if (this->horizontalAlign == TA_CENTER) {
-    this->textX = (this->geometry.width - size.cx) / 2;
-  } else if (this->horizontalAlign == TA_RIGHT) {
-    this->textX = this->geometry.width - size.cx;
-  }
-
-  if (this->verticalAlign == TA_TOP) {
-    this->textY = 0;
-  } else if (this->verticalAlign == TA_CENTER) {
-    this->textY = (this->geometry.height - size.cy) / 2;
-  } else if (this->verticalAlign == TA_BOTTOM) {
-    this->textY = this->geometry.height - size.cy;
-  }
-
-  this->Invalidate();
-}
-
-// OFFSET: 0x009ED2E0
-// FUNCTION: fn_14567
-void CUITextButton::SetAlign(int horizontal, int vertical) {
-  this->horizontalAlign = horizontal;
-  this->verticalAlign = vertical;
-  this->UpdateText();
-}
-
-// OFFSET: 0x009ED300
-// FUNCTION: fn_14568
-void CUITextButton::SetOrientation(int value) {
-  this->orientation = value;
-  this->UpdateText();
-}
-
-// OFFSET: 0x009ED320
-// FUNCTION: fn_14569
-void CUITextButton::SetFitText(bool enabled) {
-  this->fitText = enabled;
-  this->UpdateText();
-}
-
-// OFFSET: 0x009ED340
-// FUNCTION: fn_14570
-void CUITextButton::SetBold(unsigned char enabled) {
-  this->bold = enabled;
-  this->UpdateText();
-}
-
-// OFFSET: 0x009ED3E0
-// FUNCTION: fn_14572
-void CUITextButton::SetFontHeight(int height) {
-  this->fontHeight = height;
-  this->UpdateText();
-}
-
-// OFFSET: 0x009ED400
-// FUNCTION: fn_14573
-void CUITextButton::SetFont(const std::string& name) {
-  this->fontIndex = FallbackFontIndex(name);
-  this->UpdateText();
-}
-
-// OFFSET: 0x009ED470
-// FUNCTION: fn_14576
-__declspec(noinline) void CUITextButton::SetText(const std::string& value) {
-  this->text = value;
-  this->UpdateText();
-}
-
-// OFFSET: 0x009EC930
-// FUNCTION: fn_14561
-void CUITextButton::ResizeToText(int) {
-  if (this->orientation == 1) {
-    const int height = this->VerticalTextHeight(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold
-    );
-    this->Resize(this->geometry.width, height);
-    if (this->verticalAlign == TA_TOP) {
-      this->textY = 0;
-    } else if (this->verticalAlign == TA_CENTER) {
-      this->textY = (this->geometry.height - height) / 2;
-    } else if (this->verticalAlign == TA_BOTTOM) {
-      this->textY = this->geometry.height - height;
-    }
-  } else {
-    const int width = this->TextWidth(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0
-    );
-    this->Resize(width, this->geometry.height);
-    if (this->horizontalAlign == TA_LEFT) {
-      this->textX = 0;
-    } else if (this->horizontalAlign == TA_CENTER) {
-      this->textX = (this->geometry.width - width) / 2;
-    } else if (this->horizontalAlign == TA_RIGHT) {
-      this->textX = this->geometry.width - width;
-    }
-  }
-}
-
 // OFFSET: 0x009F1210
 // FUNCTION: fn_14688
 void CUITabButton::ResizeToText(int padding) {
@@ -2506,61 +2125,6 @@ void CUITabButton::ResizeToText(int padding) {
   }
 }
 
-// OFFSET: 0x009ECA30
-// FUNCTION: fn_14562
-void CUITextButton::DrawLabel() {
-  if (this->displayText.size() == 0) {
-    return;
-  }
-
-  if (this->orientation == 1) {
-    this->DrawVerticalLabel();
-    return;
-  }
-
-  if (this->disabled) {
-    this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight,
-      this->disabledTextColor, this->bold, 0
-    );
-    return;
-  }
-
-  if (this->state == BUTTON_STATE_HOVER) {
-    if (this->shadow) {
-      this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight,
-        this->shadowColor, this->bold, 0
-      );
-    }
-    if (this->outline) {
-      this->DrawOutlinedText(
-        this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->textColors[this->state], this->outlineColor, this->fontIndex,
-        this->fontHeight, this->bold, 0
-      );
-      return;
-    }
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex,
-      this->fontHeight, this->textColors[this->state], this->bold, 0
-    );
-    return;
-  }
-
-  if (this->shadow) {
-    this->DrawTextAt(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex,
-      this->fontHeight, this->shadowColor, this->bold, 0
-    );
-  }
-  if (this->outline) {
-    this->DrawOutlinedText(
-      this->textX, this->textY, this->displayText.c_str(), 0, this->textColors[this->state], this->outlineColor, this->fontIndex,
-      this->fontHeight, this->bold, 0
-    );
-    return;
-  }
-  this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight,
-    this->textColors[this->state], this->bold, 0
-  );
-}
-
 // OFFSET: 0x009F0980
 // FUNCTION: fn_14669
 void CUIStaticText::Paint() {
@@ -2586,37 +2150,6 @@ void CUIStaticText::Paint() {
   this->DrawTextAt(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight,
     this->color, this->bold, 0
   );
-}
-
-// OFFSET: 0x009E8070
-// FUNCTION: fn_52398
-CBitmapRes* CUIImageTextButton::FindImage(const int& state) {
-  const auto found = this->images.find(state);
-  if (found != this->images.end()) {
-    return found->second;
-  }
-  return nullptr;
-}
-
-// OFFSET: 0x009E80C0
-// FUNCTION: fn_14489
-__declspec(noinline) void CUIImageTextButton::Paint() {
-  this->ClearSurface(0xFFFF00FF);
-
-  CBitmapRes* image = nullptr;
-  if (this->disabled) {
-    image = this->disabledImage;
-  } else {
-    const auto found = this->images.find(this->state);
-    if (found != this->images.end()) {
-      image = found->second;
-    }
-  }
-
-  if (image) {
-    this->DrawBitmap(0, 0, image, false);
-  }
-  this->CUITextButton::DrawLabel();
 }
 
 // OFFSET: 0x009F1320
@@ -2663,17 +2196,6 @@ void CUITabButton::Paint() {
   }
 }
 
-// OFFSET: 0x009EC430
-// FUNCTION: fn_14559
-CUITextButton::CUITextButton()
-    : CUIButton(), text(), displayText(), fullText(), fitText(false), orientation(0), horizontalAlign(0), verticalAlign(0), fontIndex(0), fontHeight(12),
-      bold(0), textColors(), disabledTextColor(0x808080), shadow(0), shadowColor(0xFFFFFF), outline(0), outlineColor(0xFFFFFF), textX(0), textY(0),
-      tooltipText() {
-  this->textColors[0] = 0;
-  this->textColors[1] = 0;
-  this->textColors[2] = 0;
-}
-
 // OFFSET: 0x009E9F00
 // FUNCTION: fn_14513
 void CUITextViewer::OnCreate(int width, int height) {
@@ -2702,242 +2224,6 @@ void CUITextViewer::OnCreate(int width, int height) {
     }
   });
   this->AddChild(this->scrollBar);
-}
-
-// OFFSET: 0x009ED570
-// FUNCTION: fn_14578
-void CUIEditCtrl::DrawBlinkingCaret(const std::uint32_t& color) {
-  if (this == g_windowMgr.GetHoverWindow()) {
-    this->UIEditCtrl3::DrawBlinkingCaret(color);
-  }
-}
-
-namespace {
-// INLINED
-inline int MeasureTextWidth(UIWindow* window, const char* text, unsigned bytes, int family, int height, unsigned char bold, unsigned char italic) {
-  if (!text) {
-    return 0;
-  }
-
-  if (!bytes) {
-    bytes = static_cast<unsigned>(std::strlen(text));
-    if (!bytes) {
-      return 0;
-    }
-  }
-
-  TextContext context(*window->geometry.surface);
-  context.SetFont(family, height, bold, italic);
-  SIZE size;
-  context.Measure(text, bytes, &size);
-  return size.cx;
-}
-}
-
-// OFFSET: 0x00A829D0
-// FUNCTION: fn_16994
-const char* UIWindow::ClipTextToWidth(const char* text, int maxWidth, int family, int height, unsigned char bold) {
-  if (!text) {
-    return text;
-  }
-
-  const int width = this->TextWidth(text, std::strlen(text), family, height, bold, 0);
-  int ellipsisWidth;
-  {
-    TextContext context(*this->geometry.surface);
-    context.SetFont(family, height, bold, 0);
-    SIZE size;
-    context.Measure("...", 3, &size);
-    ellipsisWidth = size.cx;
-  }
-
-  if (width > maxWidth) {
-    int bytes = 0;
-    int total = 0;
-    const char* current = text;
-    const char* end = text + std::strlen(text);
-
-    if (current >= end) {
-      return text;
-    }
-
-    maxWidth -= ellipsisWidth;
-    while (current < end) {
-      const int previous = bytes;
-      const char* start = current;
-      current = g_serverLanguage->NextChar(start, static_cast<int>(end - start));
-      const int step = static_cast<int>(current - start);
-      const int stepWidth = MeasureTextWidth(this, start, step, family, height, bold, 0);
-      bytes += step;
-      total += stepWidth;
-      if (total > maxWidth) {
-        bytes = previous;
-        break;
-      }
-    }
-
-    if (bytes > 0) {
-      char* buffer = new char[bytes + 1];
-      std::memcpy(buffer, text, bytes);
-      buffer[bytes] = '\0';
-      // GLOBAL: gl_24797
-      static std::string clipped = "";
-      clipped = buffer + std::string("...");
-      delete[] buffer;
-      return clipped.c_str();
-    }
-  }
-
-  return text;
-}
-
-// OFFSET: 0x009EB8E0
-// FUNCTION: fn_50869
-void CUIRegisterMgr::Save() {
-  if (this->SaveTemporary()) {
-    std::remove(g_uiInfoPath);
-    if (std::rename(g_uiInfoTempPath, g_uiInfoPath) != 0) {
-      std::remove(g_uiInfoTempPath);
-    }
-  }
-}
-
-// OFFSET: 0x009EBF40
-// FUNCTION: fn_14557
-bool CUIRegisterMgr::SaveTemporary() {
-  std::string data;
-
-  if (this->windowPositions.size() != 0) {
-    data += "TblPos = \r\n";
-    data += "{\r\n";
-    for (const auto& position : this->windowPositions) {
-      const int key = position.first;
-      data += std::format("\t[ {} ] = {{ x = {}, y = {} }},\r\n", key, position.second.x, position.second.y);
-    }
-    data += "}\r\n";
-  }
-
-  if (this->windowSizes.size() != 0) {
-    data += "TblSize = \r\n";
-    data += "{\r\n";
-    for (const auto& size : this->windowSizes) {
-      const int key = size.first;
-      data += std::format("\t[ {} ] = {{ w = {}, h = {} }},\r\n", key, size.second.cx, size.second.cy);
-    }
-    data += "}\r\n";
-  }
-
-  bool saved;
-  if (data.size() != 0) {
-    {
-      NSyncObject sync(&this->lock);
-      CFile file;
-      if (file.Open(g_uiInfoTempPath, 0x1001, false, true)) {
-        data = EncodeBase64(data, false);
-        file.Write(data.c_str(), data.size());
-        file.Close();
-      }
-    }
-    saved = true;
-  } else {
-    saved = false;
-  }
-  return saved;
-}
-
-// OFFSET: 0x009D31F0
-// FUNCTION: fn_14029
-void CUIRegisterMgr::Register(int key, std::function<CUIFrameWnd*()> factory) {
-  this->entries[key] = factory;
-}
-
-// OFFSET: 0x009EB200
-// FUNCTION: fn_14549
-CUIRegisterMgr::CUIRegisterMgr() {
-  InitializeCriticalSection(&this->lock);
-}
-
-// OFFSET: 0x009EB560
-// FUNCTION: fn_49323
-// OFFSET: 0x009EB670
-// FUNCTION: fn_14554
-CUIRegisterMgr::~CUIRegisterMgr() {
-  this->Save();
-  DeleteCriticalSection(&this->lock);
-}
-
-// OFFSET: 0x009EB770
-// FUNCTION: fn_14555
-CUIFrameWnd* CUIRegisterMgr::Create(int key) {
-  auto entry = this->entries.find(key);
-  if (this->entries.end() == entry) {
-    return nullptr;
-  }
-
-  CUIFrameWnd* window = entry->second();
-  window->SetId(key);
-  window->Initialize();
-
-  if (window->m_ownsBackgroundColor) {
-    auto position = this->windowPositions.find(key);
-    if (this->windowPositions.end() != position) {
-      const BOOL onScreen = [&] {
-        RECT bounds{0, 0, g_renderer->viewport.width - window->geometry.width, g_renderer->viewport.height - window->geometry.height};
-        return PtInRect(&bounds, position->second);
-      }();
-      if (onScreen) {
-        window->Move(position->second.x, position->second.y);
-      }
-    }
-  }
-
-  if (window->m_ownsBorderColor) {
-    auto size = this->windowSizes.find(key);
-    if (this->windowSizes.end() != size) {
-      window->Grow(size->second.cx - window->geometry.width, size->second.cy - window->geometry.height);
-    }
-  }
-
-  if (window->m_resolveSkin) {
-    window->RefreshSkinColors();
-  }
-  return window;
-}
-
-// OFFSET: 0x009EB920
-// FUNCTION: fn_14556
-void CUIRegisterMgr::Load() {
-  CFile file;
-  if (!file.Open(g_uiInfoPath, 0, false, true)) return;
-  std::string data;
-  data.resize(file.GetSize(), '\0');
-  file.Read(data.data(), file.GetSize());
-  file.Close();
-  data = Base64Decode(data, false);
-
-  LuaScript script;
-  script.Open();
-  if (script.Execute(data.c_str(), data.size()) && script.Load(g_uiInfoScriptPath, true, false)) {
-    for (const auto& entry : this->entries) {
-      bool available = false;
-      POINT position;
-      position.x = 0;
-      position.y = 0;
-      script.Call("GetWindowPos", "d>bdd", entry.first, &available, &position.x, &position.y);
-      if (available) {
-        this->windowPositions[entry.first] = position;
-      }
-
-      SIZE size;
-      size.cx = 0;
-      size.cy = 0;
-      script.Call("GetWindowSize", "d>bdd", entry.first, &available, &size.cx, &size.cy);
-      if (available) {
-        this->windowSizes[entry.first] = size;
-      }
-    }
-  }
-  script.Close();
 }
 
 // INLINED
@@ -3047,16 +2333,6 @@ void CUIListItem::SetImageResources(CBitmapRes* normal, CBitmapRes* hover, CBitm
   this->images[LIST_ITEM_HIGHLIGHTED] = pressed;
   this->disabledImage = disabled;
   this->Invalidate();
-}
-
-// OFFSET: 0x009ED5C0
-// FUNCTION: fn_14580
-void CUIEditBox::OnCreate(int width, int height) {
-  this->edit = new CUIEditCtrl;
-  this->edit->SetSize(width, height);
-  this->edit->invalidatesParent = 1;
-  this->edit->multiline = 1;
-  this->AddChild(this->edit);
 }
 
 // OFFSET: 0x009E9990

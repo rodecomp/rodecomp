@@ -42,6 +42,7 @@
 #include <cctype>
 #include <cstdio>
 #include <cstdlib>
+#include <sstream>
 #include <vector>
 #include <string>
 

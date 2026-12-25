@@ -402,7 +402,7 @@ void CUIEditBoxEx::SetBackgroundColor(std::uint32_t color) {
 #include "UI/Window/UIWindowMgr.h"
 
 // INLINED
-static int SelectionLength(const CLanguageBase& language) {
+static int SelectionLength(const CLanguage& language) {
   return std::abs(language.cursor - language.anchor);
 }
 

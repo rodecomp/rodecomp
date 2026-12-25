@@ -51,6 +51,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <limits>
+#include <sstream>
 
 namespace {
 struct PrimitivePoolAccess : RenderPrimitivePool {
@@ -8208,7 +8209,7 @@ void CRagEffect::CloudSpread() {
 
 // OFFSET: 0x00C79C90
 // FUNCTION: fn_51808
-void EffectActor::LaunchGreenCasting() {
+void CAbleToMakeEffect::LaunchGreenCasting() {
   this->LaunchEffect(EF_GREENCASTING, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
 }
 

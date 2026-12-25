@@ -11,7 +11,7 @@ public:
 
 class CCashEmotionAction_Play : public ICashEmotionAction {
 public:
-  __declspec(noinline) CCashEmotionAction_Play();
+  CCashEmotionAction_Play();
   ~CCashEmotionAction_Play() override;
   bool Execute(int packId, int emotionId) override;
   void RefreshSpecialEmotions();

@@ -84,8 +84,8 @@ bool CShadowExceedNew::IsAlive() {
     if (this->frontEmitters.size() != 0 && this->backEmitters.size() != 0) {
       return true;
     }
-    if (!static_cast<EffectActor*>(actor)->HasId(EF_KAGEMUSYA)) {
-      static_cast<EffectActor*>(actor)->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    if (!static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_KAGEMUSYA)) {
+      static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_KAGEMUSYA, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
   }
   return false;

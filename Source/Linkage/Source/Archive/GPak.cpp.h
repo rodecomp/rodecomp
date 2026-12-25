@@ -541,22 +541,14 @@ std::shared_ptr<AES> std::make_shared<AES>() {
 template <>
 // OFFSET: 0x00657170
 // FUNCTION: fn_05084
-void std::_Hash_vec<PakHashOf<PakCipherAliasMap>::_Aliter>::_Tidy() noexcept {
-  _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
-  _Mypair._Get_first().deallocate(_Mypair._Myval2._Myfirst, size());
-  _Mypair._Myval2._Myfirst = nullptr;
-  _Mypair._Myval2._Mylast = nullptr;
-  _Mypair._Myval2._Myend = nullptr;
+std::_Hash_vec<PakHashOf<PakCipherAliasMap>::_Aliter>::~_Hash_vec() noexcept {
+  _Tidy();
 }
 template <>
 // OFFSET: 0x00657200
 // FUNCTION: fn_05085
-void std::_Hash_vec<PakHashOf<PakArchiveKeyMap>::_Aliter>::_Tidy() noexcept {
-  _Destroy_range(_Mypair._Myval2._Myfirst, _Mypair._Myval2._Mylast);
-  _Mypair._Get_first().deallocate(_Mypair._Myval2._Myfirst, size());
-  _Mypair._Myval2._Myfirst = nullptr;
-  _Mypair._Myval2._Mylast = nullptr;
-  _Mypair._Myval2._Myend = nullptr;
+std::_Hash_vec<PakHashOf<PakArchiveKeyMap>::_Aliter>::~_Hash_vec() noexcept {
+  _Tidy();
 }
 template <>
 // OFFSET: 0x006572F0

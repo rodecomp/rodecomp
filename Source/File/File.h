@@ -46,7 +46,7 @@ public:
   void* ReadPtr(std::uint32_t bytes);
   bool IsEOF() const;
   std::vector<unsigned char> GetUtf8Text() const;
-  __declspec(noinline) void Close();
+  void Close();
 
 protected:
   /* 0004 */ HANDLE m_handle;

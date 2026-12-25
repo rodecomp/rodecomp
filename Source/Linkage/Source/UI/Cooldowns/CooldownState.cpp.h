@@ -118,3 +118,8 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const 
     std::allocator<std::_Tree_node<std::pair<unsigned int const ,CooldownEdge>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
+#include <map>
+
+// OFFSET: 0x00CA59C0
+// FUNCTION: fn_20951
+template void std::map<unsigned, CooldownEdge>::_Mybase::clear() noexcept;

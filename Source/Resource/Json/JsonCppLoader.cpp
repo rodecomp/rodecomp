@@ -807,14 +807,6 @@ bool JsonCppLoader::GetStringListData(std::vector<std::string>* out) {
   return this->succeeded;
 }
 
-// OFFSET: 0x004F0A50
-// FUNCTION: fn_52799
-template jsoncons::key_value<std::string, jsoncons::json>::~key_value();
-
-// OFFSET: 0x00519FF0
-// FUNCTION: fn_52585
-template std::map<std::string, std::vector<int>>::~map();
-
 // OFFSET: 0x00505750
 // FUNCTION: fn_52935
 template void jsoncons::basic_json_parser<char, std::allocator<char>>::translate_conv_errc(jsoncons::unicode_traits::conv_errc, std::error_code&);

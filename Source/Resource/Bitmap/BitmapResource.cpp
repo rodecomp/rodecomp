@@ -174,8 +174,6 @@ CBitmapRes::CBitmapRes() {
 CGifRes::CGifRes() : loopCount(0), unknown_0132(0), currentFrame(0), lastFrameTime(0), animated(false), frameChanged(false) {
 }
 
-// INLINED
-CGifRes::~CGifRes() = default;
 // OFFSET: 0x00749910
 // FUNCTION: fn_07852
 CGifRes* CGifRes::Create() {

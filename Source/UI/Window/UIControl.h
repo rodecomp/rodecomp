@@ -168,6 +168,11 @@ public:
   /* 00C8 */ std::function<void()> onHover;
 };
 
+// OFFSET: 0x00A19C60
+// FUNCTION: fn_15346
+inline CUIButton::CUIButton() : CUIControl(), state(0), disabled(0), tooltip(), onClick(), onHover() {
+}
+
 // OFFSET: 0x009D3050
 // FUNCTION: fn_14027
 inline void CUIButton::SetOnClick(std::function<void()> handler) {
@@ -187,9 +192,9 @@ public:
   void SetOutline(bool enabled, std::uint32_t color);
   void UpdateText();
   void DrawVerticalLabel();
-  __declspec(noinline) void SetAlign(int horizontal, int vertical);
+  void SetAlign(int horizontal, int vertical);
   void SetOrientation(int value);
-  __declspec(noinline) void SetFitText(bool enabled);
+  void SetFitText(bool enabled);
   void SetBold(unsigned char enabled);
   void SetFontHeight(int height);
   void SetFont(const std::string& name);
@@ -287,7 +292,7 @@ class CUIImageButton : public CUIButton {
 public:
   enum InlineInitTag { InlineInit };
   // INLINED
-  __forceinline CUIImageButton(InlineInitTag) : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {}
+  CUIImageButton(InlineInitTag) : CUIButton(), images(), disabledImage(), transparent(0), imageNames(), disabledName() {}
   CUIImageButton();
   ~CUIImageButton() override;
   void Paint() override;

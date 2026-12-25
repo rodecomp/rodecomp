@@ -3,6 +3,8 @@
 #include "Render/Device/RenderAdapter.h"
 #include "Render/DX7/RenderSystemDX7.h"
 
+#include <sstream>
+
 // OFFSET: 0x0056B8C0
 // FUNCTION: fn_02326
 std::vector<RenderAdapterInfo> EnumerateAdaptersDX7() {

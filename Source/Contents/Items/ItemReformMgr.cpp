@@ -11,10 +11,12 @@ extern "C" {
 }
 
 #include <new>
+#include <sstream>
 #include <utility>
 
 // GLOBAL: gl_24923
-CItemReformMgr* g_itemReformMgr = nullptr;
+template <>
+CItemReformMgr* Singleton<CItemReformMgr>::s_instance = nullptr;
 
 // STRING: st_01024
 static const char kItemReformSystemPath[] = "LuaFiles514\\Lua Files\\ItemReform\\ItemReformSystem.lub";
@@ -94,14 +96,6 @@ bool CItemReformMgr::HasItem(int itemId) {
 }
 
 // INLINED
-static CItemDBToIDMgr* EnsureItemDbMgr() {
-  if (g_itemDbToIdMgr == nullptr) {
-    g_itemDbToIdMgr = new (std::nothrow) CItemDBToIDMgr;
-  }
-  return g_itemDbToIdMgr;
-}
-
-// INLINED
 static void TrimTrailingNewline(std::string& text) {
   if (!text.empty() && text.at(text.size() - 1) == '\n') {
     text.erase(text.size() - 1);
@@ -127,7 +121,7 @@ void CItemReformMgr::LoadReformInfo() {
       lua_pushstring(state, "BaseItem");
       lua_gettable(state, -2);
       if (lua_isstring(state, -1) != 0) {
-        info.baseItem = EnsureItemDbMgr()->GetItemID(lua_tostring(state, -1));
+        info.baseItem = CItemDBToIDMgr::GetInstance()->GetItemID(lua_tostring(state, -1));
       } else {
         ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find BaseItem", reformId).c_str(), 0);
       }
@@ -136,7 +130,7 @@ void CItemReformMgr::LoadReformInfo() {
       lua_pushstring(state, "ResultItem");
       lua_gettable(state, -2);
       if (lua_isstring(state, -1) != 0) {
-        info.resultItem = EnsureItemDbMgr()->GetItemID(lua_tostring(state, -1));
+        info.resultItem = CItemDBToIDMgr::GetInstance()->GetItemID(lua_tostring(state, -1));
       } else {
         ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find ResultItem", reformId).c_str(), 0);
       }
@@ -151,7 +145,7 @@ void CItemReformMgr::LoadReformInfo() {
             ShowErrorDialog(FormatOwnedString("Num of ReformInfo[ %I64u ].Material can't be more than %u", reformId, this->m_maxMaterials).c_str(), 0);
           }
 
-          const int materialId = EnsureItemDbMgr()->GetItemID(lua_tostring(state, -2));
+          const int materialId = CItemDBToIDMgr::GetInstance()->GetItemID(lua_tostring(state, -2));
           const unsigned int count = static_cast<unsigned int>(lua_tointeger(state, -1));
           info.materials[materialId] = count;
           lua_pop(state, 1);
@@ -283,7 +277,7 @@ void CItemReformMgr::LoadReformItemList() {
 
   for (lua_pushnil(state); lua_next(state, -2) != 0; lua_pop(state, 1)) {
     const std::string itemName(lua_tostring(state, -2));
-    const int itemId = EnsureItemDbMgr()->GetItemID(itemName);
+    const int itemId = CItemDBToIDMgr::GetInstance()->GetItemID(itemName);
 
     lua_pushnil(state);
     while (lua_next(state, -2) != 0) {

@@ -133,3 +133,17 @@ extern template CEnchantMgr* Singleton<CEnchantMgr>::GetInstance();
 // OFFSET: 0x004F83E0
 // FUNCTION: fn_52558
 template bool std::_Matcher<std::string::const_iterator, char, std::regex_traits<char>, std::string::const_iterator>::_Match_pat(std::_Node_base*);
+
+#include <functional>
+
+// OFFSET: 0x005AFE80
+// FUNCTION: fn_52509
+template std::function<CEfstAction*()>::~function() noexcept;
+
+// OFFSET: 0x005AFEE0
+// FUNCTION: fn_52504
+template std::function<CSkillAction*()>::~function() noexcept;
+
+// OFFSET: 0x005AFF40
+// FUNCTION: fn_52516
+template std::function<CSkillObjectAction*()>::~function() noexcept;

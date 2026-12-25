@@ -45,7 +45,8 @@ extern CWorldViewMgr g_worldViewMgr;
 
 class UIRoMapWnd;
 
-struct CKafraMoveMapServiceInfo {
+class CKafraMoveMapServiceInfo {
+public:
   CKafraMoveMapServiceInfo();
   // OFFSET: 0x00913CF0
   // FUNCTION: fn_49271
@@ -65,7 +66,7 @@ struct CKafraMoveMapServiceInfo {
 };
 
 class UIRoMapWnd : public UIFrameWnd {
-  friend struct CKafraMoveMapServiceInfo;
+  friend class CKafraMoveMapServiceInfo;
   friend class CFlyingShipRouteInfo;
 
 public:

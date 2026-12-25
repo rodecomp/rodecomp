@@ -2416,7 +2416,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       }
       std::string code("");
       if (auto* actor = dynamic_cast<CPc*>(this->scene->GetGameActorByAID(this->menuTargetAid))) {
-        code = g_session.ShortcutFilename(actor->GetPkState());
+        code = g_session.ShortcutFilename(actor->GetGid());
       }
       g_windowMgr.SendNotice(
         UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name.c_str()), reinterpret_cast<std::intptr_t>(category),
@@ -2501,7 +2501,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     case MENUID_COPY_GID: {
       char text[128];
       std::sprintf(text, "%s : %d (GID)", g_session.m_serverName.c_str(), this->menuTargetAid);
-      CLanguageBase* language = g_serverLanguage;
+      CLanguage* language = g_serverLanguage;
       language->ResetInput();
       language->Insert(text);
       break;
@@ -2561,7 +2561,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (!actor) {
         break;
       }
-      const std::string code = g_session.ShortcutFilename(actor->GetPkState());
+      const std::string code = g_session.ShortcutFilename(actor->GetGid());
       HGLOBAL memory = GlobalAlloc(0x42, code.size() + 1);
       void* destination = GlobalLock(memory);
       std::memcpy(destination, code.data(), code.size());
@@ -4424,7 +4424,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       g_windowMgr.Confirm(LookupMessage(MSI_NAMELENGTH_TOO_LONG), 0, true, false, 0, "메시지", 280, 120, 0);
       break;
     }
-    if (g_modeMgr.GetGameMode()->scene->player->hasSp == 1) {
+    if (g_modeMgr.GetGameMode()->scene->player->isClanMember == 1) {
       std::sprintf(text, LookupMessage(MSI_JOINED_IN_CLAN));
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
       break;
@@ -4444,7 +4444,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
   }
   case MM_REQ_JOIN_GUILD: {
     CGameActor* actor = this->scene->GetGameActorByAID(argument1);
-    if (actor == nullptr || actor->hasSp != 0) {
+    if (actor == nullptr || actor->isClanMember != 0) {
       break;
     }
     PACKET_CZ_REQ_JOIN_GUILD packet;
@@ -6584,6 +6584,9 @@ void CGameMode::InitializeCamera() {
 class CPingLiveSchedule : public CSchedule {
 public:
   // INLINED
+  ~CPingLiveSchedule() override {
+  }
+  // INLINED
   CPingLiveSchedule(const std::uint64_t& timestamp, const std::int64_t& interval)
       : CSchedule(timestamp, interval, SCHEDULE_FIXED_INTERVAL, ++g_schedulerSerial, 0) {
   }
@@ -7817,7 +7820,7 @@ void CGameMode::PlayItemUseEffect(int itemId, std::uint32_t aid) {
     break;
   case ITEMID_DURIAN:
     effectId = EF_POTION_BERSERK;
-    static_cast<EffectActor*>(actor)->LaunchEffect(EF_GUMGANG2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_GUMGANG2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
   case ITEMID_RAMADAN:
     effectId = EF_LAMADAN;
@@ -7915,8 +7918,8 @@ void CGameMode::PlayItemUseEffect(int itemId, std::uint32_t aid) {
     effectId = EF_FOOD03;
     break;
   case ITEMID_ASSUMPTIO_5_SCROLL:
-    static_cast<EffectActor*>(actor)->LaunchEffect(EF_ASSUMPTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    static_cast<EffectActor*>(actor)->LaunchEffect(EF_ASSUMPTIO2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_ASSUMPTIO, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_ASSUMPTIO2, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     break;
   case ITEMID_SPRAY_OF_FLOWERS:
   case ITEMID_LARGE_SPRAY_OF_FLOWERS:
@@ -8004,24 +8007,24 @@ void CGameMode::PlayItemUseEffect(int itemId, std::uint32_t aid) {
   }
 
   if (effectId > 0) {
-    while (static_cast<EffectActor*>(actor)->HasId(effectId)) {
+    while (static_cast<CAbleToMakeEffect*>(actor)->HasId(effectId)) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, effectId, 0, 0, 0, 0, 0);
     }
     if (g_effectMgr->HasAllocator(effectId)) {
       g_effectMgr->Spawn(actor->render.accountId, effectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     } else {
-      static_cast<EffectActor*>(actor)->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
   }
 
   if (secondEffectId > 0) {
-    while (static_cast<EffectActor*>(actor)->HasId(secondEffectId)) {
+    while (static_cast<CAbleToMakeEffect*>(actor)->HasId(secondEffectId)) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, secondEffectId, 0, 0, 0, 0, 0);
     }
     if (g_effectMgr->HasAllocator(secondEffectId)) {
       g_effectMgr->Spawn(actor->render.accountId, secondEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     } else {
-      static_cast<EffectActor*>(actor)->LaunchEffect(secondEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(secondEffectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
   }
 }
@@ -8289,7 +8292,7 @@ void CGameMode::InitializeState() {
     }
   }
 
-  GetMapSkyMgr()->Apply(this->mapName);
+  CMapSkyMgr::GetInstance()->Apply(this->mapName);
   if ((g_serviceType == ServiceMalaysia || g_serviceType == ServiceSingapore) && std::strcmp("comodo.rsw", this->mapName) == 0 && g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
     g_weatherEffect.Fireworks();
   }
@@ -8833,10 +8836,7 @@ void CGameMode::Initialize(const char* name) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFF, 0, 0, 0);
   }
 
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->RefreshShop();
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshShop();
   if (g_session.GetOption(SESSION_OPTION_WHISPER_BLOCK_SYNC) == 1) {
     const std::set<std::string>& names = g_whisperBlockMgr->Names();
     std::for_each(names.begin(), names.end(), [this](std::string name) { this->ExecuteTalkType(TT_REQ_WHISPER_PC_EX, &name); });
@@ -8871,10 +8871,7 @@ void CGameMode::ReceiveSkillUpdate(
     g_session.UpdateSkill(skill, 1);
   }
 
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->RefreshPretend();
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->RefreshPretend();
 }
 
 // OFFSET: 0x00CD0360
@@ -9546,7 +9543,7 @@ void CGameMode::Update() {
       do {
         g_effectMgr->Update();
         this->scene->OnProcess();
-        void (GroundGeometry::* const updateWater)() = &GroundGeometry::UpdateWater;
+        void (C3dGround15::* const updateWater)() = &C3dGround15::UpdateWater;
         (this->scene->ground->*updateWater)();
         this->camera->Update();
       } while (--frames != 0);

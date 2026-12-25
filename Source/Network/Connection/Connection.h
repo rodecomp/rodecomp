@@ -53,7 +53,6 @@ protected:
 class CRagConnection : public CConnection {
 public:
   CRagConnection();
-  ~CRagConnection() override;
   short GetPacketType(const char* packet);
   int GetPacketSize(int id);
   bool IsFixedLengthPacket(int id);

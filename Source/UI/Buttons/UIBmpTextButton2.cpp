@@ -5,6 +5,7 @@
 #include "UI/Buttons/UIBmpTextButton2.h"
 
 #include <cstddef>
+#include <sstream>
 
 // OFFSET: 0x00851270
 // FUNCTION: fn_51234

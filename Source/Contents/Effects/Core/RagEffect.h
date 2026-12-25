@@ -96,7 +96,7 @@ enum TexturedClassChangeKind : char {
   TCC_UNDEAD_MAGIC_CIRCLE = 105,
 };
 
-struct EffectActor;
+class CAbleToMakeEffect;
 class TextureCache;
 struct CEffectPrim;
 struct matrix;
@@ -530,7 +530,7 @@ struct CRagEffect : CRenderObject {
   virtual bool OnProcess2();
   virtual bool OnProcess3();
   virtual void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t first, std::int64_t second, std::int64_t third);
-  virtual void Init(EffectActor* parent, int id, vector3d deltaPos);
+  virtual void Init(CAbleToMakeEffect* parent, int id, vector3d deltaPos);
   void LoadScene(const char* name);
   virtual int GetDuration();
   void Sight2();

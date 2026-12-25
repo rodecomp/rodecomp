@@ -179,26 +179,26 @@ struct ModelVolume {
   /* 00E4 */ int flag;
 };
 
-class ModelNode {
+class C3dNodeRes {
 public:
-  ModelNode();
-  virtual ~ModelNode();
-  ModelNode(const ModelNode&) = delete;
-  ModelNode& operator=(const ModelNode&) = delete;
+  C3dNodeRes();
+  virtual ~C3dNodeRes();
+  C3dNodeRes(const C3dNodeRes&) = delete;
+  C3dNodeRes& operator=(const C3dNodeRes&) = delete;
   /* 0004 */ std::string name;
   /* 001C */ std::string parentName;
   /* 0034 */ C3dModelRes* model;
-  /* 0038 */ ModelNode* parent;
-  /* 003C */ std::list<ModelNode*> children;
+  /* 0038 */ C3dNodeRes* parent;
+  /* 003C */ std::list<C3dNodeRes*> children;
   /* 0044 */ std::vector<class CTexture*> textures;
   /* 0050 */ ModelMesh* mesh;
   /* 0054 */ unsigned char alpha;
 };
 
-class ModelNodeV1 : public ModelNode {
+class C3dNodeResV1 : public C3dNodeRes {
 public:
-  ModelNodeV1();
-  ~ModelNodeV1() override;
+  C3dNodeResV1();
+  ~C3dNodeResV1() override;
   /* 0058 */ float position[3];
   /* 0064 */ float axis[3];
   /* 0070 */ float angle;
@@ -207,10 +207,10 @@ public:
   /* 008C */ LegacyRotationTrack rotationKeys;
 };
 
-class ModelNodeV2 : public ModelNode {
+class C3dNodeResV2 : public C3dNodeRes {
 public:
-  ModelNodeV2();
-  ~ModelNodeV2() override;
+  C3dNodeResV2();
+  ~C3dNodeResV2() override;
   /* 0058 */ float transform[12];
   /* 0088 */ ModelScaleTrack scaleKeys;
   /* 0094 */ ModelRotationTrack rotationKeys;
@@ -219,9 +219,9 @@ public:
 };
 
 // INLINED
-inline ModelNodeV2::ModelNodeV2() = default;
+inline C3dNodeResV2::C3dNodeResV2() = default;
 class C3dModelRes : public CRes {
-  friend class ModelNode;
+  friend class C3dNodeRes;
 
 public:
   C3dModelRes();
@@ -230,11 +230,11 @@ public:
   ~C3dModelRes() override = default;
   bool Load(const char* name) override;
   void Unload() override;
-  ModelNode* FindNode(const char* name) const;
+  C3dNodeRes* FindNode(const char* name) const;
   void ForEachRootName(std::function<void(const std::string&)> callback) const;
   void RegisterMovies(vector3d position) const;
   /* 0110 */ int major;
-  /* 0114 */ std::list<ModelNode*> nodes;
+  /* 0114 */ std::list<C3dNodeRes*> nodes;
   /* 011C */ std::list<std::string> rootNames;
   /* 0124 */ std::map<std::string, ModelMesh*> meshes;
   /* 012C */ std::list<ModelVolume*> volumes;
@@ -248,7 +248,6 @@ class C3dModelResV1 : public C3dModelRes {
 public:
   C3dModelResV1();
   C3dModelResV1(const char* extension, const char* prefix);
-  ~C3dModelResV1() override;
   C3dModelResV1* Create() override;
   bool Load(const char* name) override;
   int animationLength;
@@ -258,7 +257,6 @@ class C3dModelResV2 : public C3dModelRes {
 public:
   C3dModelResV2();
   C3dModelResV2(const char* extension, const char* prefix);
-  ~C3dModelResV2() override;
   C3dModelResV2* Create() override;
   bool Load(const char* name) override;
   float framesPerSecond;
@@ -276,9 +274,9 @@ static_assert(sizeof(ModelScaleKey) == 32);
 static_assert(sizeof(ModelRotationKey) == 20);
 static_assert(sizeof(ModelVolume) == 232);
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(ModelNode) == 0x58);
-static_assert(sizeof(ModelNodeV1) == 0x98);
-static_assert(sizeof(ModelNodeV2) == 0xB4);
+static_assert(sizeof(C3dNodeRes) == 0x58);
+static_assert(sizeof(C3dNodeResV1) == 0x98);
+static_assert(sizeof(C3dNodeResV2) == 0xB4);
 #endif
 
 #endif

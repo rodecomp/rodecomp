@@ -3,12 +3,8 @@
 #include "Render/Device/DisplayMode.h"
 #include "Render/Device/RenderBackends.h"
 
-#include <algorithm>
-#include <atlbase.h>
-#include <d3d9.h>
 #include <fmt/core.h>
 #include <format>
-#include <utility>
 
 // OFFSET: 0x00569AF0
 // FUNCTION: fn_52644
@@ -46,42 +42,6 @@ std::vector<RenderResolutionInfo> EnumerateDisplayModes(int backend, unsigned de
   default:
     return {};
   }
-}
-
-// OFFSET: 0x0056DCF0
-// FUNCTION: fn_02372
-std::vector<RenderResolutionInfo> EnumerateDisplayModesDX9(UINT adapter) {
-  CComPtr<IDirect3D9Ex> direct3D;
-  const HRESULT createResult = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
-  if (FAILED(createResult)) {
-    return {};
-  }
-
-  const UINT count = direct3D->GetAdapterModeCount(adapter, D3DFMT_X8R8G8B8);
-  std::vector<std::pair<unsigned, unsigned>> dimensions;
-  dimensions.reserve(count);
-
-  for (UINT index = 0; index < count; ++index) {
-    D3DDISPLAYMODE mode;
-
-    if (SUCCEEDED(direct3D->EnumAdapterModes(adapter, D3DFMT_X8R8G8B8, index, &mode)) && mode.Height >= 664) {
-      dimensions.emplace_back(mode.Width, mode.Height);
-    }
-  }
-
-  std::sort(dimensions.begin(), dimensions.end());
-  const auto last = std::unique(dimensions.begin(), dimensions.end());
-  dimensions.erase(last, dimensions.end());
-
-  std::vector<RenderResolutionInfo> result;
-  result.reserve(dimensions.size());
-
-  for (const auto& [width, height] : dimensions) {
-    const std::string description = fmt::format("{} x {}", width, height);
-    result.push_back({width, height, 32, description});
-  }
-
-  return result;
 }
 
 // OFFSET: 0x0056A7E0

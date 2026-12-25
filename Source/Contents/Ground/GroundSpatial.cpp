@@ -28,7 +28,7 @@ GroundCell::GroundCell() {
 
 // OFFSET: 0x00AC0EA0
 // FUNCTION: fn_17573
-void GroundGeometry::HeightBounds(const int* rectangle, float& minimum, float& maximum) const {
+void C3dGround15::HeightBounds(const int* rectangle, float& minimum, float& maximum) const {
   enum RectangleComponent : int { minimumColumn, minimumRow, maximumColumn, maximumRow };
   bool outside = false;
 

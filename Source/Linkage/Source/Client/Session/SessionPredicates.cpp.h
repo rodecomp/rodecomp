@@ -24,3 +24,9 @@ template std::vector<SessionRecord6178Entry>::~vector() noexcept;
 template __declspec(noinline)
 std::_Tree_find_result<std::map<std::int64_t, std::int64_t>::_Mybase::_Nodeptr>
 std::map<std::int64_t, std::int64_t>::_Mybase::_Find_lower_bound<std::int64_t>(const std::int64_t&) const;
+#include <utility>
+#include <vector>
+
+// OFFSET: 0x00E04030
+// FUNCTION: fn_47474
+template void std::vector<std::pair<const char*, int>>::push_back(const std::pair<const char*, int>&);

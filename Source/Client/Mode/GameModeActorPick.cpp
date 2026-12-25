@@ -709,7 +709,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
       this->SetCursorAction(CURSOR_ACTION_DEFAULT);
       CGameActor* actor = this->scene->GetGameActorByAID(aid);
       if (actor != nullptr && actor->render.state != ST_DEAD) {
-        if (g_session.m_aid == static_cast<std::uint32_t>(actor->emblemVersion)) {
+        if (g_session.m_aid == static_cast<std::uint32_t>(actor->ownerAid)) {
           if (actor->objectType == NPC_HO_TYPE && this->skillId == AM_POTIONPITCHER) {
             result = MOUSE_INPUT_HANDLED;
             this->SetCursorAction(CURSOR_ACTION_SKILL_TARGET);
@@ -719,7 +719,7 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
           CWorld* scene = this->scene;
           if (scene->isPKZone == 1 || g_session.m_isSiegeZone == 1 || scene->isSiegeMode == 1) {
             if (scene->isSiegeMode == 1) {
-              CGameActor* owner = scene->GetGameActorByAID(actor->emblemVersion);
+              CGameActor* owner = scene->GetGameActorByAID(actor->ownerAid);
               if (owner == nullptr || g_session.IsLocalPlayerAid(owner->GetGdid()) == 1 || g_guildInfo.HasRelatedGuild(owner->GetGdid()) == true) {
                 break;
               }
@@ -1087,7 +1087,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
           case NPC_ELEMENTAL_TYPE:
           case NPC_ABR_TYPE:
           case NPC_BIONIC_TYPE: {
-            CGameActor* summoner = scene->GetGameActorByAID(actor->emblemVersion);
+            CGameActor* summoner = scene->GetGameActorByAID(actor->ownerAid);
             if (summoner) {
               if (g_session.IsLocalPlayerAid(summoner->GetGdid()) || guildInfo->HasRelatedGuild(summoner->GetGdid())) {
                 attack = 0;
@@ -1102,7 +1102,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
               } else {
                 attack = 1;
               }
-            } else if (this->scene->player->render.accountId == static_cast<std::uint32_t>(actor->emblemVersion)) {
+            } else if (this->scene->player->render.accountId == static_cast<std::uint32_t>(actor->ownerAid)) {
               attack = 0;
               if (skillMode) {
                 if (support) {
@@ -1260,7 +1260,7 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
       return;
     }
     this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-    g_hoverActorGid = actor->GetPkState();
+    g_hoverActorGid = actor->GetGid();
     this->isAutoMoveClickOn = 0;
   }
 

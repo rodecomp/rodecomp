@@ -35,7 +35,6 @@ public:
 class CChopChopClawMarks : public CharacterParticleBundle {
 public:
   bool IsAlive() override;
-  ~CChopChopClawMarks() override;
   void EmitParticles() override;
   void OnInit() override;
   void UpdateParticlePosition(CEZ2STRParticle* particle) override;

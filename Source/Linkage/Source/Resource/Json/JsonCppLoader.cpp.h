@@ -286,7 +286,7 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,ReputeInfoRecord>>>::
 template <>
 // OFFSET: 0x0051C600
 // FUNCTION: fn_01030
-std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+inline std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<int const,std::basic_string<char,std::char_traits<char>,std::allocator<char>>>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
@@ -1014,3 +1014,31 @@ template <>
 // FUNCTION: fn_52507
 constexpr std::vector<bool, std::allocator<bool>>::~vector() noexcept {
 }
+
+#include <jsoncons/json.hpp>
+#include <map>
+
+// OFFSET: 0x004F0A50
+// FUNCTION: fn_52799
+template jsoncons::key_value<std::string, jsoncons::json>::~key_value();
+
+// OFFSET: 0x00519FF0
+// FUNCTION: fn_52585
+template std::map<std::string, std::vector<int>>::~map();
+
+// OFFSET: 0x00518F90
+// FUNCTION: fn_47696
+template std::map<std::string, int>::_Mybase::~_Tree() noexcept;
+
+// OFFSET: 0x00519F30
+// FUNCTION: fn_47697
+template std::map<std::string, int>::~map() noexcept;
+
+// OFFSET: 0x00518BB0
+// FUNCTION: fn_47699
+template std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>>::~_Alloc_construct_ptr();
+
+// OFFSET: 0x00519440
+// FUNCTION: fn_47701
+template std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>>::~_Tree_temp_node();
+

@@ -5,7 +5,8 @@
 
 #include <cstddef>
 
-struct CEffectMaker : EffectActor {
+class CEffectMaker : public CAbleToMakeEffect {
+public:
   CEffectMaker();
   ~CEffectMaker() override;
   bool OnProcess() override;

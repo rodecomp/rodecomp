@@ -852,16 +852,16 @@ void CGameMode::ReceivePartyBookingUpdate(const unsigned char* packet) {
 
 // OFFSET: 0x00D3B9A0
 // FUNCTION: fn_21787
-void CGameMode::ReceiveToggleNotice(const unsigned char* data) {
+void CGameMode::ReceivePartyConfig(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_PARTY_CONFIG*>(data);
-  g_session.replaySessionFlag = packet->refuseInvite;
-  const char* message = LookupMessage(g_session.replaySessionFlag == 0 ? MSI_INVITE_PARTY_ACCEPT : MSI_INVITE_PARTY_REFUSE);
+  g_session.refusePartyInvite = packet->refuseInvite;
+  const char* message = LookupMessage(g_session.refusePartyInvite == 0 ? MSI_INVITE_PARTY_ACCEPT : MSI_INVITE_PARTY_REFUSE);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0x64FFFF, 0, 0, 0);
 }
 
 // OFFSET: 0x00D3BF00
 // FUNCTION: fn_21791
-void CGameMode::ReceivePendingResult(const unsigned char* packet) {
+void CGameMode::ReceiveCashPointUpdate(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PC_CASH_POINT_UPDATE*>(packet);
   std::string text;
   std::uint32_t color = 0xFF;
@@ -1468,7 +1468,7 @@ void CGameMode::ReceiveBillingInfo(const unsigned char* packet) {
 
 // OFFSET: 0x00D3E8B0
 // FUNCTION: fn_21810
-void CGameMode::ReceiveServerRateNotice(const unsigned char* packet) {
+void CGameMode::ReceivePartySetting(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_REQ_GROUPINFO_CHANGE_V2*>(packet);
   g_session.partyExpShare = value->expOption;
   g_session.partyItemCollect = value->itemPickupRule;
@@ -1834,7 +1834,7 @@ void CGameMode::ReceiveClanLeave(const unsigned char* packet) {
   g_clanInfo->Clear();
   this->nameCard.SetValue3(g_session.m_aid, g_clanInfo->m_clanName);
   if (this->scene->player) {
-    this->scene->player->SetSpGauge(0, 0);
+    this->scene->player->SetClanInfo(0, 0);
   }
 
   g_windowMgr.RefreshClanWnd();
@@ -2155,7 +2155,7 @@ void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
       static_cast<UIWindow*>(g_windowMgr.rodexContentsWnd)->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
     }
 
-    RodexMailStore* store = g_rodexMailStore;
+    CRodexSystemMgr* store = g_rodexMailStore;
     RodexMailMap::iterator mail = store->m_normalMails.find(mailId);
     if (mail != store->m_normalMails.end()) {
       if (!mail->second.isRead) {
@@ -2464,7 +2464,7 @@ void CGameMode::ReceiveAchievementResult(unsigned char result, int id) {
 
 // OFFSET: 0x00D5A380
 // FUNCTION: fn_49143
-void CGameMode::ApplyItemReward(ITEM_INFO reward, unsigned char result, std::uint16_t weight) {
+void CGameMode::ApplyMailAttachResult(ITEM_INFO reward, unsigned char result, std::uint16_t weight) {
   switch (result) {
   case MAIL_ATTACH_SUCCESS:
     g_session.AddStackedItem(reward);
@@ -2519,12 +2519,12 @@ void CGameMode::ReceiveItemReward2(const unsigned char* data) {
     item.grade = packet->grade;
   }
 
-  this->ApplyItemReward(item, packet->result, packet->weight);
+  this->ApplyMailAttachResult(item, packet->result, packet->weight);
 }
 
 // OFFSET: 0x00D684C0
 // FUNCTION: fn_22041
-void CGameMode::ReceiveItemReward(const unsigned char* data) {
+void CGameMode::ReceiveMailAttachResult(const unsigned char* data) {
   const ItemRewardPacket* packet = reinterpret_cast<const ItemRewardPacket*>(data);
   switch (packet->result) {
   case MAIL_ATTACH_SUCCESS: {

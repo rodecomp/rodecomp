@@ -108,6 +108,10 @@ inline std::map<unsigned long, RenewQuestRecommendedInfo>::_Mybase::~_Tree() noe
   this->_Get_scary()->_Erase_head(this->_Getal());
 }
 
+// INLINED
+CRenewQuestMgr::~CRenewQuestMgr() {
+}
+
 // OFFSET: 0x006765C0
 // FUNCTION: fn_05420
 RenewQuestInfo::RenewQuestInfo()

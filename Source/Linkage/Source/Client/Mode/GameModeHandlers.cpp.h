@@ -328,3 +328,6 @@ inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std:
 
   return _Result;
 }
+
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+template __declspec(noinline) EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();

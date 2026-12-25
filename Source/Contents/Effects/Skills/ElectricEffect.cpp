@@ -331,7 +331,7 @@ void CElectricEffect::OnProcess() {
 
 // OFFSET: 0x00B4F4B0
 // FUNCTION: fn_46285
-__declspec(noinline) void CElectricEffect::UpdateParticleState(CParticle* particle) {
+void CElectricEffect::UpdateParticleState(CParticle* particle) {
   if (!particle) {
     return;
   }

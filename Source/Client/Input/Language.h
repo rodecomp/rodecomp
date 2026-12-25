@@ -15,8 +15,9 @@ class UIWindow;
 #include "UI/Window/WindowManagerWindows.h"
 
 // VTABLE: vt_01604
-struct CLanguageBase {
-  virtual ~CLanguageBase();
+class CLanguage {
+public:
+  virtual ~CLanguage();
   virtual const char* DisplayText() const;
   virtual int DisplayLength() const;
   virtual void ProcessKey(unsigned char virtualKey);
@@ -49,7 +50,7 @@ struct CLanguageBase {
   /* 00B4 */ std::uint16_t alternateLanguage;
   /* 00B6 */ unsigned char padding_00B6[2];
 
-  CLanguageBase();
+  CLanguage();
   const char* Candidate(int index) const;
   const char* Prefix(bool alternate) const;
   const char* ServiceName(const char* name);
@@ -95,26 +96,28 @@ struct CLanguageBase {
 
 // OFFSET: 0x00ACEEB0
 // FUNCTION: fn_45450
-inline void CLanguageBase::SuggestChatCommand(const char* text) {
+inline void CLanguage::SuggestChatCommand(const char* text) {
   if (text && g_windowMgr.inputSuggestionsEnabled && ChatWindow() && ChatWindow()->m_chatEdit && g_windowMgr.GetHoverWindow() == ChatWindow()->m_chatEdit) {
     g_cashEmotionMgr->ProcessChatCommand(text);
   }
 }
 
 // VTABLE: vt_01607
-struct CLanguageArabic : CLanguageBase {
+class CLanguageARB : public CLanguage {
+public:
   /* 00B8 */ bool arabicInput;
 
-  CLanguageArabic();
+  CLanguageARB();
   void Character(unsigned value, LPARAM unused);
   void KeyDown(unsigned key, LPARAM unused);
   // OFFSET: 0x00ACD200
   // FUNCTION: fn_17757
-  ~CLanguageArabic() override = default;
+  ~CLanguageARB() override = default;
 };
 
 // VTABLE: vt_01606
-struct CLanguageTH : CLanguageBase {
+class CLanguageTH : public CLanguage {
+public:
   /* 00B8 */ bool lexiconLoaded;
 
   CLanguageTH();
@@ -125,20 +128,20 @@ struct CLanguageTH : CLanguageBase {
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(offsetof(CLanguageBase, fakeInput) == 0x0004);
-static_assert(offsetof(CLanguageBase, candidateList) == 0x0018);
-static_assert(offsetof(CLanguageBase, candidateStorage) == 0x0028);
-static_assert(offsetof(CLanguageBase, text) == 0x0034);
-static_assert(offsetof(CLanguageBase, cursor) == 0x0050);
-static_assert(offsetof(CLanguageBase, anchor) == 0x0054);
-static_assert(offsetof(CLanguageBase, composition) == 0x0058);
-static_assert(offsetof(CLanguageBase, candidate) == 0x0070);
-static_assert(offsetof(CLanguageBase, language) == 0x008E);
-static_assert(offsetof(CLanguageBase, codePage) == 0x0090);
-static_assert(offsetof(CLanguageBase, servicePrefix) == 0x009C);
-static_assert(offsetof(CLanguageBase, alternateLanguage) == 0x00B4);
-static_assert(sizeof(CLanguageBase) == 0x00B8);
-static_assert(sizeof(CLanguageArabic) == 0x00BC);
+static_assert(offsetof(CLanguage, fakeInput) == 0x0004);
+static_assert(offsetof(CLanguage, candidateList) == 0x0018);
+static_assert(offsetof(CLanguage, candidateStorage) == 0x0028);
+static_assert(offsetof(CLanguage, text) == 0x0034);
+static_assert(offsetof(CLanguage, cursor) == 0x0050);
+static_assert(offsetof(CLanguage, anchor) == 0x0054);
+static_assert(offsetof(CLanguage, composition) == 0x0058);
+static_assert(offsetof(CLanguage, candidate) == 0x0070);
+static_assert(offsetof(CLanguage, language) == 0x008E);
+static_assert(offsetof(CLanguage, codePage) == 0x0090);
+static_assert(offsetof(CLanguage, servicePrefix) == 0x009C);
+static_assert(offsetof(CLanguage, alternateLanguage) == 0x00B4);
+static_assert(sizeof(CLanguage) == 0x00B8);
+static_assert(sizeof(CLanguageARB) == 0x00BC);
 static_assert(sizeof(CLanguageTH) == 0x00BC);
 #endif
 

@@ -23,7 +23,7 @@ static std::string RobeNameOf(unsigned int robe) {
 
 // OFFSET: 0x00BAC050
 // FUNCTION: fn_19755
-std::string EquipmentResourceMgr::GetRobeResourceName(int type, int job, int sex, int robe, unsigned char riding, int, int costumeJob) {
+std::string CUIResourceMgr::GetRobeResourceName(int type, int job, int sex, int robe, unsigned char riding, int, int costumeJob) {
   if (robe <= 0) {
     return "";
   }
@@ -73,7 +73,7 @@ std::string EquipmentResourceMgr::GetRobeResourceName(int type, int job, int sex
 
 // OFFSET: 0x00BAC770
 // FUNCTION: fn_19756
-std::string EquipmentResourceMgr::GetRobeSprName(int robe, int) {
+std::string CUIResourceMgr::GetRobeSprName(int robe, int) {
   const char* name = nullptr;
   if (g_session.m_hotkeyScript->Call("ReqRobSprName", "d>s", robe, &name)) {
     return name;
@@ -83,13 +83,13 @@ std::string EquipmentResourceMgr::GetRobeSprName(int robe, int) {
 
 // OFFSET: 0x00BAC880
 // FUNCTION: fn_50924
-std::string EquipmentResourceMgr::GetRobeName(int robe, int) {
+std::string CUIResourceMgr::GetRobeName(int robe, int) {
   return g_session.GetRobeName(robe);
 }
 
 // OFFSET: 0x00BAC8E0
 // FUNCTION: fn_19757
-std::string EquipmentResourceMgr::GetShieldResourceName(int type, int job, int sex, int shield, int costumeJob) {
+std::string CUIResourceMgr::GetShieldResourceName(int type, int job, int sex, int shield, int costumeJob) {
   const int spriteJob = g_session.GetSpriteJob(job, costumeJob, true);
   std::string path = "";
   std::string sexName = "";

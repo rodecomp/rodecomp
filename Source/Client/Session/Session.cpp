@@ -860,8 +860,8 @@ bool CSession::ResetCharacterSlotState() {
   this->m_normalSlotCount = 1;
   this->m_premiumSlotCount = 1;
   this->m_billingSlotCount = 1;
-  this->m_producibleSlotCount = 1;
   this->m_validSlotCount = 1;
+  this->m_producibleSlotCount = 1;
   this->characterSlotState = 1;
   this->characterCount = 1;
   this->petJob = -1;
@@ -2772,7 +2772,7 @@ void CSession::RemovePartyMemberByName(const char* name) {
     }
 
     CRenderObject* actor = mode->scene->GetGameActorByAidIncludeMe(it->accountId);
-    if (actor != nullptr && static_cast<EffectActor*>(actor)->HasId(EF_PARTY) == true) {
+    if (actor != nullptr && static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_PARTY) == true) {
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PARTY, 0, 0, 0, 0, 0);
     }
 
@@ -3426,7 +3426,7 @@ void CSession::RefreshHpSpWindows() {
 
 // OFFSET: 0x00DD80A0
 // FUNCTION: fn_23304
-__declspec(noinline) void CSession::UpdateRandomStats() {
+void CSession::UpdateRandomStats() {
   if (g_resetMessengerRandomStats != 0) {
     g_resetMessengerRandomStats = 0;
     this->randomStatIndexC = std::ranges::max(std::rand() % 12, 0);
@@ -4213,7 +4213,7 @@ void CSession::Init() {
   this->m_itemSendTick = GetTickCount();
   this->m_renameGid = 0;
   std::sprintf(this->m_renameName, "");
-  this->replaySessionFlag = 0;
+  this->refusePartyInvite = 0;
   this->memorialWindowOpen = 0;
   this->memorialWindowX = -1;
   this->memorialWindowY = -1;
@@ -4229,9 +4229,9 @@ void CSession::Init() {
   this->m_normalSlotCount = 0;
   this->m_premiumSlotCount = 0;
   this->m_billingSlotCount = 0;
-  this->m_producibleSlotCount = 0;
-  this->blockedCharacterCount = 0;
   this->m_validSlotCount = 0;
+  this->blockedCharacterCount = 0;
+  this->m_producibleSlotCount = 0;
   this->m_noSubChatWnds.clear();
   this->m_subChatWnds.clear();
   this->m_hotkeyScript = nullptr;
@@ -4443,7 +4443,7 @@ void CSession::ClearItemContainers() {
   if (mode != nullptr) {
     for (std::list<MessengerMember>::iterator it = this->m_partyMembers.begin(); it != this->m_partyMembers.end(); ++it) {
       CRenderObject* actor = mode->scene->GetGameActorByAidIncludeMe(it->accountId);
-      if (actor != nullptr && static_cast<EffectActor*>(actor)->HasId(EF_PARTY) == true) {
+      if (actor != nullptr && static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_PARTY) == true) {
         actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_PARTY, 0, 0, 0, 0, 0);
       }
     }
@@ -5174,10 +5174,6 @@ void CSession::InitCommandTables() {
   this->m_shortcutCommands.push_back(const_cast<char*>("Alt + L"));
   this->m_shortcutCommands.push_back(const_cast<char*>("Alt + J"));
 }
-
-// OFFSET: 0x00DC5750
-// FUNCTION: fn_48403
-template std::map<int, SessionShop>::~map();
 
 // OFFSET: 0x00DC2B20
 // FUNCTION: fn_22763

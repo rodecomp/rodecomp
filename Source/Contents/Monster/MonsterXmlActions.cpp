@@ -10,7 +10,7 @@
 
 // OFFSET: 0x00AD1BE0
 // FUNCTION: fn_17812
-__declspec(noinline) bool IsAdminAccount(int aid) {
+bool IsAdminAccount(int aid) {
   return std::find(g_adminAccountIds.begin(), g_adminAccountIds.end(), aid) != g_adminAccountIds.end();
 }
 

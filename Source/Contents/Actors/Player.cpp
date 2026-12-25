@@ -5409,7 +5409,7 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
   }
 
   mode->WorldSubcell(this->placement.position.x, this->placement.position.z, column, row, subColumn, subRow);
-  GroundGeometry* ground = mode->scene->ground;
+  C3dGround15* ground = mode->scene->ground;
   column -= 2;
   row -= 2;
   const float groundSine = ClientSin(0.0f);

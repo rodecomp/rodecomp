@@ -17,7 +17,8 @@ public:
   UITagListBox();
   ~UITagListBox() override;
 
-  struct STagInfoV2 {
+  class STagInfoV2 {
+  public:
     /* 0004 */ int type;
     /* 0008 */ int startOffset;
     /* 000C */ int endOffset;

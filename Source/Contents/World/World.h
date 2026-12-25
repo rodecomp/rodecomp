@@ -19,7 +19,7 @@ class CGameObject;
 class CPlayer;
 class CRenderObject;
 class CSkill;
-class GroundGeometry;
+class C3dGround15;
 
 using ActorHealth = std::tuple<bool, std::int64_t, std::int64_t>;
 
@@ -91,7 +91,7 @@ public:
   /* 0010 */ std::list<CGameActor*> actors;
   /* 0018 */ std::list<CItem*> items;
   /* 0020 */ std::list<CSkill*> skills;
-  /* 0028 */ GroundGeometry* ground;
+  /* 0028 */ C3dGround15* ground;
   /* 002C */ CPlayer* player;
   /* 0030 */ C3dAttr* terrain;
   /* 0034 */ std::vector<C3dActor*> models;

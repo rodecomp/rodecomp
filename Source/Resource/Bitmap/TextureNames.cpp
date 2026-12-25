@@ -12,7 +12,7 @@
 
 // OFFSET: 0x00ACE510
 // FUNCTION: fn_17788
-const char* CLanguageBase::ServiceName(const char* name) {
+const char* CLanguage::ServiceName(const char* name) {
   if (g_serviceType != ServiceKorea && g_serviceType != ServiceJapan && g_serviceType != ServiceEu) {
     // STATIC: 0x016D3860
     // GLOBAL: gl_24372

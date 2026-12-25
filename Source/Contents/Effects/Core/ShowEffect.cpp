@@ -30,12 +30,12 @@ void CShowEffect::Add(int tag, int effectId) {
 
     CWorld* world = g_modeMgr.GetGameMode()->scene;
     if (g_session.m_aid == actorId) {
-      EffectActor* player = world->player;
+      CAbleToMakeEffect* player = world->player;
       if (!player || !player->LaunchTaggedEffect(effectId, tag)) {
         return;
       }
     } else {
-      EffectActor* target = static_cast<EffectActor*>(world->GetGameActorByAID(actorId));
+      CAbleToMakeEffect* target = static_cast<CAbleToMakeEffect*>(world->GetGameActorByAID(actorId));
       if (!target || !target->LaunchTaggedEffect(effectId, tag)) {
         return;
       }

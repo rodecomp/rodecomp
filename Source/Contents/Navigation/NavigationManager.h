@@ -146,7 +146,7 @@ class CNavi_Link;
 class CNavi_Object;
 class CSprRes;
 class CTexture;
-class GroundGeometry;
+class C3dGround15;
 class LuaScript;
 struct NavigationTarget;
 
@@ -167,7 +167,8 @@ struct NaviDataEntry {
 
   NaviDataEntry(int previous, CNavi_Link* link, int cost);
 
-  // INLINED
+  // OFFSET: 0x00B88510
+  // FUNCTION: fn_19370
   ~NaviDataEntry() {
     this->previous = -1;
     this->link = nullptr;
@@ -183,7 +184,6 @@ struct NaviDataEntry {
     return *this;
   }
 
-  void Reset();
   void Init();
   int GetPrevious() const;
   int GetCost() const;
@@ -467,7 +467,14 @@ struct NavigationTarget {
     this->cell.first = -1;
     this->cell.second = -1;
   }
-  NavigationTarget(int type, void* object);
+  // OFFSET: 0x00B92A70
+  // FUNCTION: fn_19554
+  NavigationTarget(int type, void* object) {
+    this->type = type;
+    this->object = object;
+    this->cell.first = -1;
+    this->cell.second = -1;
+  }
 
   // INLINED
   NavigationTarget(int type, void* object, int x, int y, std::string name) {
@@ -674,7 +681,7 @@ public:
   /* 1164 */ MovementRouteInterpolation movementRoute;
   /* 117C */ bool drawRoute;
   /* 1180 */ std::string labels[8];
-  /* 1240 */ GroundGeometry* ground;
+  /* 1240 */ C3dGround15* ground;
   /* 1244 */ CNaviInfo* playerMapInfo;
   /* 1248 */ bool hideWindow;
   /* 124C */ int savedCellX;

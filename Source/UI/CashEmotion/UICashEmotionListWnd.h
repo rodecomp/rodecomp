@@ -29,17 +29,17 @@ public:
 
   UIBitmapButton* CreateButton(int x, int y, int width, int height, int id, const char* format, bool hasDisabled);
   void RefreshCurrentList();
-  __declspec(noinline) void ShowPack(int packId);
+  void ShowPack(int packId);
   int SendPurchaseRequest();
   void RefreshPackLists();
-  __declspec(noinline) void ResetLists();
+  void ResetLists();
   int SetPeriod(int packId);
   void SetTab(char tab);
   void SelectTab(char tab);
   void StartExpirySchedule();
   __declspec(noinline) void UpdateExpiry(int packId, Timestamp* expiry);
   void RefreshSelection();
-  __declspec(noinline) void RestartExpirySchedule();
+  void RestartExpirySchedule();
 
   void SetSearchDisabled(bool disabled);
   const char* SearchText();

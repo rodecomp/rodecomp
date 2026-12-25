@@ -11,6 +11,9 @@ class UIItemTagButton : public UITextButton {
   friend class UIWindow;
 
 public:
+  // INLINED
+  ~UIItemTagButton() override {
+  }
   UIItemTagButton();
 
   void Paint() override;

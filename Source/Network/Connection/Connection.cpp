@@ -51,10 +51,6 @@ CConnection::~CConnection() = default;
 CRagConnection::CRagConnection() : m_replayMode(0) {
 }
 
-// INLINED
-CRagConnection::~CRagConnection() {
-}
-
 namespace {
   // INLINED
   unsigned long ResolveConnectionAddress(std::string address, std::string overrideAddress) {

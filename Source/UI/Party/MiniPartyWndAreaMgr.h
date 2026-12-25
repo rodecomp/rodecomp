@@ -10,8 +10,6 @@
 
 class CMiniPartyWndAreaMgr : public Singleton<CMiniPartyWndAreaMgr> {
 public:
-  static CMiniPartyWndAreaMgr* Instance();
-
   /* 0004 */ RECT area;
   /* 0014 */ int columns;
   /* 0018 */ int rows;
@@ -19,7 +17,9 @@ public:
   /* 0028 */ std::vector<int> available;
 
   // INLINED
-  virtual ~CMiniPartyWndAreaMgr() = default;
+  // INLINED
+  virtual ~CMiniPartyWndAreaMgr() {
+  }
 
   CMiniPartyWndAreaMgr();
   int FindFreeCell();
@@ -28,7 +28,8 @@ public:
   void BuildAvailableCells();
 };
 
-extern CMiniPartyWndAreaMgr* g_miniPartyWndAreaMgr;
+template <>
+CMiniPartyWndAreaMgr* Singleton<CMiniPartyWndAreaMgr>::s_instance;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(CMiniPartyWndAreaMgr, excluded) == 0x1C);

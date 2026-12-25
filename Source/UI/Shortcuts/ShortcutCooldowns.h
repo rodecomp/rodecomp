@@ -7,7 +7,7 @@
 #include <cstddef>
 #include <list>
 
-class CooldownOwner;
+class CCooltimerMgr;
 
 struct ShortcutCooldownIcon {
   // INLINED

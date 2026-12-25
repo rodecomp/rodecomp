@@ -16,14 +16,14 @@ namespace {
   }
 
   // INLINED
-  static void QueueReverse(CooldownOwner& owner, RenderCommand* command) {
+  static void QueueReverse(CCooltimerMgr& owner, RenderCommand* command) {
     owner.m_reverse.emplace_back(command);
   }
 }
 
 // OFFSET: 0x00CA66B0
 // FUNCTION: fn_20964
-void CooldownOwner::Draw(
+void CCooltimerMgr::Draw(
   int centerX, int centerY, int radiusX, int radiusY, CooldownState& value, int limit, int offsetX, int offsetY
 ) {
   if (value.x <= 0 || value.y <= 0) {
@@ -135,7 +135,7 @@ void CooldownOwner::Draw(
 
 // OFFSET: 0x00CA6F20
 // FUNCTION: fn_48877
-void CooldownOwner::DrawNormal(CooldownState& value, int limit, int offsetX, int offsetY) {
+void CCooltimerMgr::DrawNormal(CooldownState& value, int limit, int offsetX, int offsetY) {
   if (value.duration == 0) {
     return;
   }
@@ -188,7 +188,7 @@ void CooldownOwner::DrawNormal(CooldownState& value, int limit, int offsetX, int
 
 // OFFSET: 0x00CA6C00
 // FUNCTION: fn_20965
-void CooldownOwner::DrawReverse(CooldownState& value) {
+void CCooltimerMgr::DrawReverse(CooldownState& value) {
   if (value.duration == 0) {
     return;
   }
@@ -263,12 +263,12 @@ void CooldownOwner::DrawReverse(CooldownState& value) {
 
 // OFFSET: 0x00CA6670
 // FUNCTION: fn_20963
-void CooldownOwner::SubmitNormal() {
+void CCooltimerMgr::SubmitNormal() {
   Submit(this->m_normal);
 }
 
 // OFFSET: 0x00CA6630
 // FUNCTION: fn_20962
-void CooldownOwner::SubmitReverse() {
+void CCooltimerMgr::SubmitReverse() {
   Submit(this->m_reverse);
 }

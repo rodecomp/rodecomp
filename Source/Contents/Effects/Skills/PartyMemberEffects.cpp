@@ -1,3 +1,5 @@
+#include "Contents/Effects/Skills/PartyMemberEffects.h"
+
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Actors/ActorEnums.h"
@@ -20,28 +22,6 @@
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cstring>
-
-struct CRollingCutterRagEffect : CRagEffect {
-  __declspec(noinline) CRollingCutterRagEffect();
-  ~CRollingCutterRagEffect() override;
-
-  bool OnProcess() override;
-  int GetDuration() override;
-  void LaunchRings(std::int16_t alpha, const char* textureName);
-
-  /* 11CA8 */ int duration;
-  /* 11CAC */ int elapsed;
-};
-
-namespace {
-  // INLINED
-  void RecordLaunch(int effectId) {
-    std::uint32_t recent[32];
-    recent[0] = effectId;
-    std::memcpy(recent + 1, g_launchInfo, 31);
-    std::memcpy(g_launchInfo, recent, 8 * sizeof(recent[0]));
-  }
-}
 
 // OFFSET: 0x00611ED0
 // FUNCTION: fn_04336
@@ -172,84 +152,4 @@ bool CRollingCutterRagEffect::OnProcess() {
   }
 
   return true;
-}
-
-// OFFSET: 0x00CAA740
-// FUNCTION: fn_49053
-CRagEffect* EffectActor::CreateEffect(int effectId) {
-  switch (effectId) {
-  case EF_ROLLINGCAST:
-    return new CRollingCutterRagEffect();
-  case EF_KR_CHOP_CHOP_WHIRLWIND:
-    return new CWhirlwindEffect();
-  default:
-    return new CRagEffect();
-  }
-}
-
-// OFFSET: 0x00CADD60
-// FUNCTION: fn_21069
-CRagEffect* EffectActor::LaunchEffect(int effectId, vector3d deltaPos, float rotation) {
-  if (effectId == EF_POISONREACT2) {
-    this->effectLaunched = 1;
-  } else if (effectId < 0) {
-    return nullptr;
-  } else if (effectId > kEffectIdLimit) {
-    return nullptr;
-  }
-
-  RecordLaunch(effectId);
-
-  CRagEffect* effect = this->CreateEffect(effectId);
-  if (!effect) {
-    return nullptr;
-  }
-
-  bool force = false;
-  g_session.m_hotkeyScript->Call("IsForceRenderEffect", "d>b", effectId, &force);
-  effect->forceRender = force;
-
-  const int degrees = static_cast<int>(rotation);
-  const float sine = ClientSine(degrees);
-  const float cosine = ClientCosine(degrees);
-  const float x = deltaPos.x * cosine - deltaPos.z * sine;
-  const float z = deltaPos.z * cosine + deltaPos.x * sine;
-  deltaPos.x = x;
-  deltaPos.z = z;
-
-  if (effectId == EF_MAKEBLUR && this->render.isCharacter == 0) {
-    return nullptr;
-  }
-
-  if (!this) {
-    return nullptr;
-  }
-
-  effect->Init(this, effectId, deltaPos);
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  mode->scene->objects.push_back(effect);
-  this->effectList.push_back(effect);
-  return effect;
-}
-
-// OFFSET: 0x00CAE0F0
-// FUNCTION: fn_21070
-CRagEffect* EffectActor::LaunchEffect(int effectId, int duration) {
-  CRagEffect* effect = this->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-  if (effect) {
-    effect->SendMsg(nullptr, AM_SET_DURATION, duration, 0, 0);
-  }
-
-  return effect;
-}
-
-// OFFSET: 0x00CAE160
-// FUNCTION: fn_21071
-CRagEffect* EffectActor::LaunchTaggedEffect(int effectId, std::uint32_t tag) {
-  CRagEffect* effect = this->LaunchEffect(effectId, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-  if (effect) {
-    effect->tag = tag;
-  }
-
-  return effect;
 }

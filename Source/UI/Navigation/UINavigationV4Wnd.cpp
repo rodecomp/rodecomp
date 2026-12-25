@@ -471,6 +471,17 @@ void UIListBox_NaviSearch::OnCreate(int width, int height) {
   this->AddChild(this->horizontalBar);
 }
 
+// OFFSET: 0x005C7AD0
+// FUNCTION: fn_03622
+void UIListBox_NaviSearch::Resize(int width, int height) {
+  UIWindow::Resize(width, height);
+  this->verticalBar->Resize(12, height);
+  this->verticalBar->Move((width - 13), 0);
+  this->horizontalBar->Resize((width - 13), 12);
+  this->horizontalBar->Move(0, (height - 13));
+  this->Refresh();
+}
+
 // OFFSET: 0x005C6090
 // FUNCTION: fn_03586
 void UIListBox_NaviSearch::Paint() {

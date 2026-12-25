@@ -424,12 +424,12 @@ void GameSettings::SetOption(int id, bool value, bool notify) {
 
   const auto entry = this->actions.find(id);
   if (entry != this->actions.end()) {
-    const std::function<void(int, bool, bool, int, int)> action = entry->second;
+    const std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)> action = entry->second;
     if (action) {
-      action(id, value, notify, (*option)->enabledMessage, (*option)->disabledMessage);
+      action(static_cast<TALKTYPE>(id), value, notify, (*option)->enabledMessage, (*option)->disabledMessage);
     }
   } else {
-    ApplyServiceOption(id, value, notify, (*option)->enabledMessage, (*option)->disabledMessage);
+    ApplyServiceOption(static_cast<TALKTYPE>(id), value, notify, (*option)->enabledMessage, (*option)->disabledMessage);
   }
 }
 
@@ -582,11 +582,11 @@ bool GameSettings::ReadOptionTable() {
       if (lua_type(state, -1) > LUA_TNIL && lua_istable(state, -1)) {
         lua_pushnumber(state, 1.0);
         lua_gettable(state, -2);
-        const int enabledMessage = FindMessageId(lua_tostring(state, -1));
+        const MSGSTRINGID enabledMessage = static_cast<MSGSTRINGID>(FindMessageId(lua_tostring(state, -1)));
         lua_pop(state, 1);
         lua_pushnumber(state, 2.0);
         lua_gettable(state, -2);
-        const int disabledMessage = FindMessageId(lua_tostring(state, -1));
+        const MSGSTRINGID disabledMessage = static_cast<MSGSTRINGID>(FindMessageId(lua_tostring(state, -1)));
         lua_pop(state, 1);
         option.enabledMessage = enabledMessage;
         option.disabledMessage = disabledMessage;

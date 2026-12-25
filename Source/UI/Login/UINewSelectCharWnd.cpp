@@ -179,14 +179,14 @@ void UINewSelectCharWnd::UpdateSlotButton(int slot) {
   }
 
   this->m_slotButtons2[buttonIndex]->Enable(1);
-  if (slot >= g_session.m_producibleSlotCount) {
+  if (slot >= g_session.m_validSlotCount) {
     if (this->m_slotStatus[slot] == 1) {
       auto* button = this->m_slotButtons2[buttonIndex];
       button->SetDisabled(1);
       button->Invalidate();
     }
   } else {
-    if (this->m_slotStatus[slot] == 1 && slot >= g_session.m_validSlotCount) {
+    if (this->m_slotStatus[slot] == 1 && slot >= g_session.m_producibleSlotCount) {
       auto* button = this->m_slotButtons2[buttonIndex];
       button->SetDisabled(1);
       button->Invalidate();
@@ -683,7 +683,7 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
         this->m_pageSlot = argument2;
         this->SendMsg(this->m_slotButtons2[this->m_pageSlot], UM_COMMAND, ID_SLOT, 0, 0, 0);
       }
-      if (this->m_slotStatus[g_charInfo.slot] == 1 && g_charInfo.slot < g_session.m_producibleSlotCount &&
+      if (this->m_slotStatus[g_charInfo.slot] == 1 && g_charInfo.slot < g_session.m_validSlotCount &&
           g_windowMgr.EnsureWindow(WID_NEWMAKECHARWND) != nullptr) {
         g_windowMgr.CloseWindow(WID_NEWSELECTCHARWND);
       }
@@ -912,7 +912,7 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
           this->m_slotButtons2[column]->SetSlot(-1, index);
           this->m_characterWindows[column]->SetText("", 0);
           UISlotBmpButton* button = this->m_slotButtons2[column];
-          if (index >= static_cast<unsigned>(g_session.m_producibleSlotCount)) {
+          if (index >= static_cast<unsigned>(g_session.m_validSlotCount)) {
             button->SetDisabled(1);
             button->Invalidate();
           } else {
@@ -976,7 +976,7 @@ int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
           this->m_slotButtons2[column]->SetSlot(-1, index);
           this->m_characterWindows[column]->SetText("", 0);
           UISlotBmpButton* button = this->m_slotButtons2[column];
-          if (index >= static_cast<unsigned>(g_session.m_producibleSlotCount)) {
+          if (index >= static_cast<unsigned>(g_session.m_validSlotCount)) {
             button->SetDisabled(1);
             button->Invalidate();
           } else {
@@ -1208,10 +1208,10 @@ void UINewSelectCharWnd::UpdateSlotButtons() {
     }
 
     this->m_slotButtons2[index]->SetSlot(this->m_slotStatus[slot] ? -1 : slot, slot);
-    if (slot >= g_session.m_producibleSlotCount) {
+    if (slot >= g_session.m_validSlotCount) {
       this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
     } else if (this->m_slotStatus[slot] == 1) {
-      if (slot < g_session.m_validSlotCount) {
+      if (slot < g_session.m_producibleSlotCount) {
         this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 0, 0, 0, 0);
       } else {
         this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
@@ -1271,10 +1271,10 @@ void UINewSelectCharWnd::UpdateCharacterInfo() {
     }
 
     this->m_slotButtons2[index]->SetSlot(this->m_slotStatus[slot] ? -1 : slot, slot);
-    if (slot >= g_session.m_producibleSlotCount) {
+    if (slot >= g_session.m_validSlotCount) {
       this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);
     } else if (this->m_slotStatus[slot] == 1) {
-      if (slot < g_session.m_validSlotCount) {
+      if (slot < g_session.m_producibleSlotCount) {
         this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 0, 0, 0, 0);
       } else {
         this->m_slotButtons2[index]->SendMsg(nullptr, UM_SET_CHARACTER_SLOT_STYLE, 1, 0, 0, 0);

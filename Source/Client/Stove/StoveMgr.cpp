@@ -161,6 +161,9 @@ struct ConfirmPurchaseCallback {
 // VTABLE: vt_01960
 class CUpdateWindowScheduler : public CSchedule {
 public:
+  // INLINED
+  ~CUpdateWindowScheduler() override {
+  }
   CUpdateWindowScheduler(const std::uint64_t& timestamp, const std::int64_t& interval, const WindowId& windowId, UIWindow* window, const int& scheduleType);
   void Process(const std::uint64_t& now) override;
 

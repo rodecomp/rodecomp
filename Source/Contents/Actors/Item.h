@@ -15,7 +15,7 @@ enum ItemDropGrade : std::uint16_t {
   ITEM_DROP_GRADE_RED = 5,
 };
 
-class CItem : public EffectActor {
+class CItem : public CAbleToMakeEffect {
 public:
   CItem();
   ~CItem() override;

@@ -93,6 +93,7 @@
 #include "Contents/Configuration/GameSettingsMgr.h"
 #include "Contents/Sound/SoundMaker.h"
 #include "UI/GameSettings/GameSettingsUI.h"
+#include "Client/Replay/ReplayEvent.h"
 #include "Client/Replay/ReplayRecordOption.h"
 #include "Contents/RuneSystem/RuneSystem.h"
 #include "Contents/Map/MapPropertyMgr.h"
@@ -294,7 +295,8 @@ static_assert(offsetof(AddFriendPacket, name) == 2);
 }
 
 // GLOBAL: gl_24525
-CMiniPartyWndAreaMgr* g_miniPartyWndAreaMgr = nullptr;
+template <>
+CMiniPartyWndAreaMgr* Singleton<CMiniPartyWndAreaMgr>::s_instance = nullptr;
 
 // OFFSET: 0x0049E310
 // FUNCTION: fn_49178
@@ -1204,12 +1206,10 @@ ModalWindowStack::~ModalWindowStack() = default;
 // OFFSET: 0x00A8A1C0
 // FUNCTION: fn_17099
 UIWindowMgr::~UIWindowMgr() {
-  if (!g_miniPartyWndAreaMgr) {
-    g_miniPartyWndAreaMgr = new (std::nothrow) CMiniPartyWndAreaMgr;
-  }
-  if (g_miniPartyWndAreaMgr) {
-    delete g_miniPartyWndAreaMgr;
-    g_miniPartyWndAreaMgr = nullptr;
+  CMiniPartyWndAreaMgr::GetInstance();
+  if (Singleton<CMiniPartyWndAreaMgr>::s_instance) {
+    delete Singleton<CMiniPartyWndAreaMgr>::s_instance;
+    Singleton<CMiniPartyWndAreaMgr>::s_instance = nullptr;
   }
 
   this->Shutdown();
@@ -7981,4 +7981,45 @@ void UIWindowMgr::CloseLookedUpWindow(WindowId id) {
       break;
     }
   }
+}
+
+// OFFSET: 0x00AA8110
+// FUNCTION: fn_17241
+void UIWindowMgr::CloseWindowExcept251(int id) {
+  if (id != 251) {
+    this->CloseWindow(id);
+  }
+}
+
+// OFFSET: 0x00AA8A90
+// FUNCTION: fn_17246
+void UIWindowMgr::RecordWindowPacket(int argument) {
+  if (Replay::Instance().state == REPLAY_STATE_RECORDING &&
+      Replay::Instance().header.options.Get(ReplayRecordOption::Item) &&
+      Replay::Instance().header.options.Get(ReplayRecordOption::BasicInfo) &&
+      Replay::Instance().header.options.Get(ReplayRecordOption::Status)) {
+#pragma pack(push, 1)
+    struct {
+      std::uint32_t header;
+      std::uint16_t length;
+      std::uint32_t value;
+    } packet;
+#pragma pack(pop)
+    static_assert(sizeof(packet) == 10);
+    packet.header = ReplayUiRecordHeader(REPLAY_UI_OPEN_WINDOW);
+    packet.length = 10;
+    packet.value = static_cast<std::uint32_t>(argument);
+    Replay::Instance().Record(packet.length, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
+  }
+}
+
+// OFFSET: 0x00AA8F30
+// FUNCTION: fn_17250
+void UIWindowMgr::ClearPreviousMouseWnd() {
+  this->previousMouseWnd = nullptr;
+}
+
+// OFFSET: 0x00AA8F40
+// FUNCTION: fn_17251
+void UIWindowMgr::Nullsub370() {
 }

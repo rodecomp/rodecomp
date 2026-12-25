@@ -5,7 +5,7 @@
 
 class UIBitmapButton2 : public UIBitmapButton {
 public:
-  __declspec(noinline) UIBitmapButton2();
+  UIBitmapButton2();
   ~UIBitmapButton2() override;
   void DragAndDrop(int argument1, int argument2, std::intptr_t argument3) override;
   void OnLBtnUp(int x, int y) override;

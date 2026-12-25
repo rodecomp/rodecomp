@@ -9,9 +9,10 @@
 
 struct CRagEffect;
 
-struct EffectActor : CRenderObject {
-  EffectActor();
-  ~EffectActor() override;
+class CAbleToMakeEffect : public CRenderObject {
+public:
+  CAbleToMakeEffect();
+  ~CAbleToMakeEffect() override;
   void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
   bool HasId(int id) const;
   bool Contains(const CRagEffect* effect) const;
@@ -34,10 +35,10 @@ struct EffectActor : CRenderObject {
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(EffectActor) == 0x158);
-static_assert(offsetof(EffectActor, launchEffectId) == 0x138);
-static_assert(offsetof(EffectActor, effectList) == 0x144);
-static_assert(offsetof(EffectActor, secondEffect) == 0x150);
+static_assert(sizeof(CAbleToMakeEffect) == 0x158);
+static_assert(offsetof(CAbleToMakeEffect, launchEffectId) == 0x138);
+static_assert(offsetof(CAbleToMakeEffect, effectList) == 0x144);
+static_assert(offsetof(CAbleToMakeEffect, secondEffect) == 0x150);
 #endif
 
 #endif

@@ -188,7 +188,7 @@ void RotatePlayerDirection(bool clockwise) {
 
 // OFFSET: 0x006C41B0
 // FUNCTION: fn_06351
-void SendConfigServiceOption(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void SendConfigServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     ConfigPacket packet;
     packet.id = ID_CZ_CONFIG;
@@ -200,7 +200,7 @@ void SendConfigServiceOption(int id, bool value, bool notify, int enabledMessage
 
 // OFFSET: 0x006C4220
 // FUNCTION: fn_06352
-void ApplyServiceOptionFlags(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionFlags(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -213,7 +213,7 @@ void ApplyServiceOptionFlags(int id, bool value, bool notify, int enabledMessage
 
 // OFFSET: 0x006C4270
 // FUNCTION: fn_06353
-void ApplyServiceOption(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -265,7 +265,7 @@ void ToggleSitStand() {
 
 // OFFSET: 0x006C44A0
 // FUNCTION: fn_06355
-void ApplyServiceOptionXmasWeather(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionXmasWeather(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -290,7 +290,7 @@ void ApplyServiceOptionXmasWeather(int id, bool value, bool notify, int enabledM
 
 // OFFSET: 0x006C4660
 // FUNCTION: fn_06357
-void ApplyServiceOptionMapFog(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionMapFog(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -303,7 +303,7 @@ void ApplyServiceOptionMapFog(int id, bool value, bool notify, int enabledMessag
 
 // OFFSET: 0x006C46C0
 // FUNCTION: fn_06358
-void ApplyServiceOptionWithNotice(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWithNotice(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (g_serviceOptions.Get(TT_HIDE_AURA_ON_OFF)) {
@@ -320,7 +320,7 @@ void ApplyServiceOptionWithNotice(int id, bool value, bool notify, int enabledMe
 
 // OFFSET: 0x006C48F0
 // FUNCTION: fn_06360
-void ApplyServiceOptionActorRefresh(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionActorRefresh(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -347,7 +347,7 @@ void ShowHelpMessages() {
 
 // OFFSET: 0x006C5D10
 // FUNCTION: fn_06366
-void ApplyServiceOptionSessionFlag(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionSessionFlag(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -360,7 +360,7 @@ void ApplyServiceOptionSessionFlag(int id, bool value, bool notify, int enabledM
 
 // OFFSET: 0x006C5D60
 // FUNCTION: fn_06367
-void ApplyServiceOptionCursorClip(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionCursorClip(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -377,7 +377,7 @@ void ApplyServiceOptionCursorClip(int id, bool value, bool notify, int enabledMe
 
 // OFFSET: 0x006C5DF0
 // FUNCTION: fn_06369
-void ApplyServiceOptionAskOnDisable(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionAskOnDisable(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value == g_serviceOptions.Get(TT_PETINFO_ALERT_ONOFF)) {
     return;
   }
@@ -394,7 +394,7 @@ void ApplyServiceOptionAskOnDisable(int id, bool value, bool notify, int enabled
 
 // OFFSET: 0x006C5FC0
 // FUNCTION: fn_06371
-void ApplyServiceOptionWindow159(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWindow159(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -409,7 +409,7 @@ void ApplyServiceOptionWindow159(int id, bool value, bool notify, int enabledMes
 
 // OFFSET: 0x006C60F0
 // FUNCTION: fn_06375
-void ApplyServiceOptionWindow190(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWindow190(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -424,7 +424,7 @@ void ApplyServiceOptionWindow190(int id, bool value, bool notify, int enabledMes
 
 // OFFSET: 0x006C6150
 // FUNCTION: fn_06376
-void ApplyServiceOptionWindow267(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWindow267(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -439,7 +439,7 @@ void ApplyServiceOptionWindow267(int id, bool value, bool notify, int enabledMes
 
 // OFFSET: 0x006C61B0
 // FUNCTION: fn_06377
-void ApplyServiceOptionWindows189(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWindows189(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -452,7 +452,7 @@ void ApplyServiceOptionWindows189(int id, bool value, bool notify, int enabledMe
 
 // OFFSET: 0x006C6200
 // FUNCTION: fn_06378
-void ApplyServiceOptionNotifyWindow(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionNotifyWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -467,7 +467,7 @@ void ApplyServiceOptionNotifyWindow(int id, bool value, bool notify, int enabled
 
 // OFFSET: 0x006C6260
 // FUNCTION: fn_06379
-void ApplyServiceOptionWindow268(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWindow268(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -482,7 +482,7 @@ void ApplyServiceOptionWindow268(int id, bool value, bool notify, int enabledMes
 
 // OFFSET: 0x006C6300
 // FUNCTION: fn_06380
-void ApplyServiceOptionHideWindow(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionHideWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -526,7 +526,7 @@ void SendWhisperBlockPacket() {
 
 // OFFSET: 0x006C6450
 // FUNCTION: fn_06384
-void ApplyServiceOptionAndSnap(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionAndSnap(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -539,7 +539,7 @@ void ApplyServiceOptionAndSnap(int id, bool value, bool notify, int enabledMessa
 
 // OFFSET: 0x006C5A80
 // FUNCTION: fn_06363
-void ApplyServiceOptionWeatherFlag(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionWeatherFlag(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -575,7 +575,7 @@ CGameSettingsMgr* Singleton<CGameSettingsMgr>::s_instance = nullptr;
 
 // OFFSET: 0x006C45F0
 // FUNCTION: fn_06356
-void ApplyServiceOptionJitterScale(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyServiceOptionJitterScale(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {
@@ -600,7 +600,7 @@ void RequestModeAction48() {
 
 // OFFSET: 0x006C5A10
 // FUNCTION: fn_06362
-void ApplyItemWndServiceOption(int id, bool value, bool notify, int enabledMessage, int disabledMessage) {
+void ApplyItemWndServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   if (value != g_serviceOptions.Get(id)) {
     g_serviceOptions.Set(id, value);
     if (notify) {

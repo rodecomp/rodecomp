@@ -36,17 +36,17 @@ public:
   void MarkSurfacesLost();
   void AdjustTextureDimensions(std::uint32_t& width, std::uint32_t& height) const;
   bool SupportsTextureDimensions(std::uint32_t width, std::uint32_t height) const;
-  __declspec(noinline) void CaptureBackBufferImpl();
-  __declspec(noinline) void RestoreBackBufferImpl();
+  void CaptureBackBufferImpl();
+  void RestoreBackBufferImpl();
   void UpdateMipmapFiltering();
-  __declspec(noinline) void PrepareErrorDialog();
+  void PrepareErrorDialog();
   // INLINED
   void RestoreDisplayMode() {
     if (this->direct3D) {
       this->direct3D->EvictManagedTextures();
     }
   }
-  __declspec(noinline) HRESULT RestoreAllSurfaces();
+  HRESULT RestoreAllSurfaces();
   void SetDialogClipper(int enabled);
   bool CalibrateTextureCoordinates();
   CRenderer* CreateRenderer();

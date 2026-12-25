@@ -27,7 +27,7 @@ struct WaterVertex : RenderVertex {
 
 // INLINED
 static __forceinline RenderPrimitive* BuildWaterPrimitive(
-  const GroundGeometry& ground, GroundCell& cell, const float* matrix, const float* ambient, float middle, float first, float last
+  const C3dGround15& ground, GroundCell& cell, const float* matrix, const float* ambient, float middle, float first, float last
 ) {
   WaterVertex vertices[4];
 
@@ -93,7 +93,7 @@ static __forceinline void SetWaterTextureCoordinates(RenderPrimitive& primitive,
 
 // OFFSET: 0x00AC1540
 // FUNCTION: fn_45865
-__forceinline int GroundGeometry::WaterPartition(int column, int row) const {
+__forceinline int C3dGround15::WaterPartition(int column, int row) const {
   const int x = std::min(column / (this->width / this->waterColumns), this->waterColumns - 1);
   const int z = std::min(row / (this->height / this->waterRows), this->waterRows - 1);
   return z * this->waterColumns + x;
@@ -101,7 +101,7 @@ __forceinline int GroundGeometry::WaterPartition(int column, int row) const {
 
 // OFFSET: 0x00AC2B80
 // FUNCTION: fn_17594
-void GroundGeometry::DrawWaterCell(
+void C3dGround15::DrawWaterCell(
   int column, int row, GroundCell& cell, const float* matrix, const float* ambient
 ) {
   const float level = this->WaterLevel(column, row);
@@ -142,7 +142,7 @@ void GroundGeometry::DrawWaterCell(
 
 // OFFSET: 0x00AC27C0
 // FUNCTION: fn_46292
-void GroundGeometry::DrawLegacyWaterCell(int row, int column, GroundCell& cell, const float* matrix, const float* ambient) {
+void C3dGround15::DrawLegacyWaterCell(int row, int column, GroundCell& cell, const float* matrix, const float* ambient) {
   const float level = this->WaterLevel(column, row);
   float waterLevel[3];
   if (this->waterHeight != 0.0f) {

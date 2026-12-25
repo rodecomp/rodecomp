@@ -198,7 +198,6 @@ std::pair<bool, BarterMarketItem> UIBarterItemPurchaseWnd::GetBarterItemAt(int x
   return std::make_pair(false, BarterMarketItem());
 }
 
-
 // OFFSET: 0x00841850
 // FUNCTION: fn_52290
 bool UIBarterItemPurchaseWnd::HasInventoryItems(int itemId, int count) {
@@ -999,10 +998,6 @@ UIBarterItemPurchaseWnd::UIBarterItemPurchaseWnd() : UIItemPurchaseWnd() {
 // FUNCTION: fn_10539
 UIBartermarketWnd::UIBartermarketWnd() : UIItemShopWnd() {
 }
-
-// OFFSET: 0x008402A0
-// FUNCTION: fn_47698
-template std::pair<std::string, int>::~pair();
 
 // OFFSET: 0x008402F0
 // FUNCTION: fn_48542

@@ -691,7 +691,7 @@ void CGameMode::ReceiveRouletteResult(const unsigned char* packet) {
   case GENERATE_ROULETTE_SUCCESS: {
     g_rouletteMgr->m_stage = result->stage;
     g_rouletteMgr->SetAdditionItem(result->additionItemId);
-    RouletteMgr* manager = g_rouletteMgr;
+    CRoulletteMgr* manager = g_rouletteMgr;
     manager->SetPoints(result->goldPoint, result->silverPoint, result->bronzePoint);
     g_rouletteMgr->SetResult(result->index, 0, 0);
     g_rouletteMgr->StartSpin(
@@ -714,7 +714,7 @@ void CGameMode::ReceiveRouletteResult(const unsigned char* packet) {
   case GENERATE_ROULETTE_LOSING: {
     g_rouletteMgr->m_stage = result->stage;
     g_rouletteMgr->SetAdditionItem(result->additionItemId);
-    RouletteMgr* manager = g_rouletteMgr;
+    CRoulletteMgr* manager = g_rouletteMgr;
     manager->SetPoints(result->goldPoint, result->silverPoint, result->bronzePoint);
     g_rouletteMgr->SetResult(result->index, 0, 1);
     g_rouletteMgr->StartSpin(
@@ -983,7 +983,7 @@ void CGameMode::ReceiveEffectRemove(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ActorEffectPacket*>(data);
   CRenderObject* actor = this->scene->GetGameActorByAidIncludeMe(packet->aid);
   if (actor) {
-    while (static_cast<EffectActor*>(actor)->HasId(packet->effectId)) {
+    while (static_cast<CAbleToMakeEffect*>(actor)->HasId(packet->effectId)) {
       const std::int64_t effectId = packet->effectId;
       actor->SendMsg(nullptr, AM_DELETE_EFFECT, effectId, 0, 0, 0, 0, 0);
     }
@@ -1007,7 +1007,7 @@ void CGameMode::ReceiveCongratulation(const unsigned char* data) {
     const auto* packet = reinterpret_cast<const ActorPacket*>(data);
     CRenderObject* actor = packet->aid == g_session.m_aid ? this->scene->player : this->scene->GetGameActorByAID(packet->aid);
     if (actor && packet->aid) {
-      static_cast<EffectActor*>(actor)->LaunchEffect(EF_COLORPAPER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+      static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_COLORPAPER, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
   }
 }
@@ -1258,11 +1258,11 @@ void CGameMode::ReceiveMillenniumShield(const unsigned char* data) {
 
   if (0 == packet->state) {
     actor->SendMsg(nullptr, AM_DELETE_EFFECT, EF_CHOOKGI, 0, 0, 0, 0, 0);
-  } else if (1 != packet->state || static_cast<EffectActor*>(actor)->HasId(EF_CHOOKGI)) {
+  } else if (1 != packet->state || static_cast<CAbleToMakeEffect*>(actor)->HasId(EF_CHOOKGI)) {
     return;
   }
 
-  CRagEffect* effect = static_cast<EffectActor*>(actor)->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+  CRagEffect* effect = static_cast<CAbleToMakeEffect*>(actor)->LaunchEffect(EF_CHOOKGI, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
   if (effect) {
     vector3d position{static_cast<float>(packet->value), 0.0f, 0.0f};
     effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&position), 0, 0);
@@ -1657,7 +1657,7 @@ void CGameMode::ReceiveItemEffectResult(const unsigned char* data) {
 
 // OFFSET: 0x00D691A0
 // FUNCTION: fn_22045
-void CGameMode::ReceiveCharacterRenameResult(const unsigned char* packet) {
+void CGameMode::ReceiveStylingShopResult(const unsigned char* packet) {
   switch (reinterpret_cast<const ByteValuePacket*>(packet)->value) {
   case STYLING_SHOP_BUY_SUCCESS: {
     PacketIdOnly request;
@@ -2015,7 +2015,7 @@ void CGameMode::ReceiveRouletteOpen(const unsigned char* packet) {
     g_rouletteMgr->m_serial = open->serial;
     g_rouletteMgr->m_stage = open->stage;
     g_rouletteMgr->SetAdditionItem(open->additionItemId);
-    RouletteMgr* manager = g_rouletteMgr;
+    CRoulletteMgr* manager = g_rouletteMgr;
     manager->SetPoints(open->goldPoint, open->silverPoint, open->bronzePoint);
     const unsigned char index = open->index;
     g_rouletteMgr->SetResult(index, index != 0xFF, 0);
@@ -2567,7 +2567,7 @@ void CGameMode::ReceiveActorStatusValuePacket(const unsigned char* data) {
 // FUNCTION: fn_22145
 void CGameMode::ReceivePartyMemberEffect(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PartyMemberEffectPacket*>(data);
-  auto* actor = static_cast<EffectActor*>(this->scene->GetGameActorByAID(packet->aid));
+  auto* actor = static_cast<CAbleToMakeEffect*>(this->scene->GetGameActorByAID(packet->aid));
   if (!actor) {
     return;
   }
@@ -2608,7 +2608,7 @@ void CGameMode::ReceivePartyMemberEffect(const unsigned char* data) {
 
 // OFFSET: 0x00D79FD0
 // FUNCTION: fn_22185
-__declspec(noinline) void CGameMode::SetClairvoyance(unsigned char enable) {
+void CGameMode::SetClairvoyance(unsigned char enable) {
   if (enable == 1) {
     ActiveSkillEffect effect;
     effect.id = 184;
@@ -3855,7 +3855,7 @@ struct VendingItemRecord {
 
 // OFFSET: 0x00D70010
 // FUNCTION: fn_22129
-void CGameMode::ReceiveVendingItemList(
+void CGameMode::ReceiveMyBuyingStoreItemList(
   int aid, int storeId, char own, int count, std::uint32_t duration, const unsigned char* data, int value, int
 ) {
   const auto* records = reinterpret_cast<const VendingItemRecord*>(data);
@@ -3970,7 +3970,7 @@ static_assert(sizeof(PACKET_ZC_UPDATE_ITEM_FROM_BUYING_STORE) == 0xC);
 
 // OFFSET: 0x00D47720
 // FUNCTION: fn_21850
-void CGameMode::ReceiveVendingItemSoldNow(const unsigned char* data) {
+void CGameMode::ReceiveBuyingStoreItemUpdate(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_UPDATE_ITEM_FROM_BUYING_STORE*>(data);
   this->ProcessBuyingStorePurchase(static_cast<int>(_time32(nullptr)), packet->itemId, packet->amount, packet->zeny, 0, 0);
 }
@@ -7253,7 +7253,7 @@ void CGameMode::ReceiveGuildMemberExpelled(const unsigned char* data) {
     g_forbiddenWords.Mask(message, &masked);
   }
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-  GuildInfo::Unknown00ECEntry entry;
+  GuildInfo::BannedMember entry;
   entry.name = name;
   entry.reason = reason;
   guildInfo->AddBannedMember(entry);
@@ -7416,7 +7416,7 @@ void CGameMode::ReceiveGuildExpulsion2(const unsigned char* data) {
     g_forbiddenWords.Mask(message, &masked);
   }
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(message), 0xFFFF, CHAT_MESSAGE_GUILD, 0, 0);
-  GuildInfo::Unknown00ECEntry entry;
+  GuildInfo::BannedMember entry;
   entry.name = name.c_str();
   entry.reason = reason;
   guildInfo->AddBannedMember(entry);

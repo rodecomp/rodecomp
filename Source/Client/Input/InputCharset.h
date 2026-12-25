@@ -3,8 +3,8 @@
 
 #include "Client/Input/Language.h"
 
-using InputCharset = CLanguageBase;
+using InputCharset = CLanguage;
 
-extern CLanguageBase* g_serverLanguage;
+extern CLanguage* g_serverLanguage;
 
 #endif

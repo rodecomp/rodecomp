@@ -37,6 +37,8 @@ struct RodexMailItem {
 
 static_assert(sizeof(RodexMailItem) == 0x3C);
 
+// OFFSET: 0x007FE430
+// FUNCTION: fn_46597
 struct RodexMail {
   /* 0000 */ unsigned char isRead;
   /* 0001 */ unsigned char type;
@@ -56,14 +58,14 @@ struct RodexMail {
 
 typedef std::map<std::int64_t, RodexMail, std::greater<std::int64_t>> RodexMailMap;
 
-class RodexMailStore {
+class CRodexSystemMgr {
 public:
   // OFFSET: 0x007FE360
   // FUNCTION: fn_48634
-  ~RodexMailStore() = default;
+  ~CRodexSystemMgr() = default;
   // OFFSET: 0x007FE130
   // FUNCTION: fn_47499
-  RodexMailStore() {
+  CRodexSystemMgr() {
     this->m_isValid = false;
     this->m_normalMails.clear();
     this->m_accountMails.clear();
@@ -107,10 +109,10 @@ static_assert(offsetof(RodexMail, title) == 0x24);
 static_assert(offsetof(RodexMail, zeny) == 0x188);
 static_assert(offsetof(RodexMail, isReturned) == 0x190);
 static_assert(offsetof(RodexMail, isKnownSender) == 0x194);
-static_assert(sizeof(RodexMailStore) == 0x38);
-static_assert(offsetof(RodexMailStore, m_normalMails) == 0x20);
+static_assert(sizeof(CRodexSystemMgr) == 0x38);
+static_assert(offsetof(CRodexSystemMgr, m_normalMails) == 0x20);
 #endif
 
-extern RodexMailStore* g_rodexMailStore;
+extern CRodexSystemMgr* g_rodexMailStore;
 
 #endif

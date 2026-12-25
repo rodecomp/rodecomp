@@ -243,7 +243,7 @@ int CSkillAction_KR_CLAW_WAVE::GetSkillAttackMotion() {
 // FUNCTION: fn_03346
 void CSkillAction_KR_CLAW_WAVE::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL2, level / 16);
   }
 }
 
@@ -553,7 +553,7 @@ int CSkillAction_KR_SHARPEN_GUST::GetSkillAttackMotion() {
 // FUNCTION: fn_03373
 void CSkillAction_KR_SHARPEN_GUST::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
   }
 }
 
@@ -583,7 +583,7 @@ void CSkillAction_KR_SHARPEN_HAIL::OnSkillCast(int level, CGameActor* source) {
     return;
   }
 
-  static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
+  static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
 
   CEffectMgr* effects = g_effectMgr;
   if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY("sharpen_hail", 0x7FC1015DFFCF6D19ULL).Text()), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
@@ -672,7 +672,7 @@ int CSkillAction_KR_IRON_HOWLING::GetSkillAttackMotion() {
 // FUNCTION: fn_03383
 void CSkillAction_KR_IRON_HOWLING::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL2, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL2, level / 16);
   }
 }
 
@@ -704,7 +704,7 @@ int CSkillAction_KR_TYPHOON_WING::GetSkillAttackMotion() {
 // FUNCTION: fn_03389
 void CSkillAction_KR_TYPHOON_WING::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
   }
 }
 
@@ -740,7 +740,7 @@ int CSkillAction_KR_WIND_VEIL::GetSkillAttackMotion() {
 // FUNCTION: fn_03393
 void CSkillAction_KR_WIND_VEIL::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<EffectActor*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
+    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL4, level / 16);
   }
 }
 
@@ -821,7 +821,7 @@ void CEfstAction_CHOP_CHOP::OnEfstEnd(int efstId, int argument2, int argument3, 
 
 // OFFSET: 0x005B6A70
 // FUNCTION: fn_03403
-void CWhirlwindEffect::Init(EffectActor* parent, int id, vector3d deltaPos) {
+void CWhirlwindEffect::Init(CAbleToMakeEffect* parent, int id, vector3d deltaPos) {
   if (parent && !parent->HasId(EF_KR_CHOP_CHOP_WHIRLWIND)) {
     const std::int64_t angle = static_cast<std::int64_t>(parent->render.angle * 1000.0f);
     parent->instant.Values()[25] = angle;

@@ -26,7 +26,7 @@ namespace {
 
 // OFFSET: 0x00AC2530
 // FUNCTION: fn_17593
-void GroundGeometry::DrawSide(const float* matrix, const GroundQuad& quad, bool clip) {
+void C3dGround15::DrawSide(const float* matrix, const GroundQuad& quad, bool clip) {
   ScreenVertex vertices[4];
   constexpr unsigned cornerCount = sizeof(vertices) / sizeof(vertices[0]);
 
@@ -53,7 +53,7 @@ void GroundGeometry::DrawSide(const float* matrix, const GroundQuad& quad, bool 
 
 // OFFSET: 0x00AC19A0
 // FUNCTION: fn_17590
-void GroundGeometry::Draw(const float* matrix, const int* rectangle, bool clip) {
+void C3dGround15::Draw(const float* matrix, const int* rectangle, bool clip) {
   int row = rectangle[1];
 
   while (row <= rectangle[3]) {
@@ -88,5 +88,5 @@ void GroundGeometry::Draw(const float* matrix, const int* rectangle, bool clip) 
 
 // OFFSET: 0x00AC1D20
 // FUNCTION: fn_17591
-void GroundBase::Draw(const float*, const int*, bool) {
+void C3dGround::Draw(const float*, const int*, bool) {
 }

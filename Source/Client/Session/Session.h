@@ -660,7 +660,7 @@ public:
   /* 56E4 */ std::uint32_t m_loginAccountId;
   /* 56E8 */ std::int32_t m_passwordWndAccountId;
   /* 56EC */ bool m_launchAccountEnabled;
-  /* 56ED */ char m_loginErrorText[500];
+  /* 56ED */ char m_loginToken[500];
   /* 58E1 */ char m_launchAccountPassword[24];
   /* 58F9 */ char m_launchAccountSex;
   /* 58FA */ char m_launchServerName[0x18];
@@ -670,7 +670,7 @@ public:
   /* 5918 */ char m_renameName[24];
   /* 5930 */ int m_cashPoints;
   /* 5934 */ int m_kafraPoints;
-  /* 5938 */ unsigned char replaySessionFlag;
+  /* 5938 */ unsigned char refusePartyInvite;
   /* 5939 */ unsigned char padding_5939[3];
   /* 593C */ int memorialWindowOpen;
   /* 5940 */ int memorialWindowX;
@@ -689,9 +689,9 @@ public:
   /* 59C0 */ int m_normalSlotCount;
   /* 59C4 */ int m_premiumSlotCount;
   /* 59C8 */ int m_billingSlotCount;
-  /* 59CC */ int m_producibleSlotCount;
+  /* 59CC */ int m_validSlotCount;
   /* 59D0 */ int blockedCharacterCount;
-  /* 59D4 */ int m_validSlotCount;
+  /* 59D4 */ int m_producibleSlotCount;
   /* 59D8 */ LuaScript* m_hotkeyScript;
   /* 59DC */ bool m_showBattleFieldIcon;
   /* 59DD */ unsigned char padding_59DD[3];
@@ -713,7 +713,7 @@ public:
     struct {
       /* 5BE4 */ bool m_searchStoreInfoCreated;
       /* 5BE5 */ unsigned char m_storeSearchHasNext;
-      /* 5BE6 */ std::int16_t m_storeSearchPage;
+      /* 5BE6 */ std::int16_t m_storeSearchEffect;
     };
   };
   /* 5BE8 */ int storeSearchX;
@@ -1647,14 +1647,14 @@ static_assert(offsetof(CSession, m_launchAccountSex) == 0x58F9);
 static_assert(offsetof(CSession, m_showBattleFieldIcon) == 0x59DC);
 static_assert(offsetof(CSession, m_statusIconIds) == 0x59E0);
 static_assert(offsetof(CSession, m_searchStoreInfoCreated) == 0x5BE4);
-static_assert(offsetof(CSession, m_storeSearchPage) == 0x5BE6);
+static_assert(offsetof(CSession, m_storeSearchEffect) == 0x5BE6);
 static_assert(offsetof(CSession, m_mileageWndBonus) == 0x5C10);
 static_assert(offsetof(CSession, m_guildStorageInUse) == 0x5C38);
 static_assert(offsetof(CSession, m_sortPrivateTab) == 0x7ECC);
 static_assert(offsetof(CSession, m_swapEquipmentTick) == 0x7F78);
 static_assert(offsetof(CSession, m_overweightThresholdPercent) == 0x7F84);
 static_assert(offsetof(CSession, m_rodexSpamFilter) == 0x8098);
-static_assert(offsetof(CSession, replaySessionFlag) == 0x5938);
+static_assert(offsetof(CSession, refusePartyInvite) == 0x5938);
 static_assert(offsetof(CSession, m_mileageWndActive) == 0x5C04);
 static_assert(offsetof(CSession, m_monsterInfoActorId) == 0x5C18);
 static_assert(offsetof(CSession, cartType) == 0x5C1C);

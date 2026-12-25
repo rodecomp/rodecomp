@@ -10,6 +10,7 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include <algorithm>
+#include <sstream>
 #include <string>
 #include <vector>
 

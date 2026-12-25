@@ -68,7 +68,7 @@ public:
   void SetModifyFactorOfmotionSpeed(int value) override;
   void SetHonor(int value) override;
   void SetPropensityInfo(int first, int second) override;
-  int GetPkState() override;
+  int GetGid() override;
   void SetBodyCostume(int first, int second) override;
   int GetBodyCostume() override;
   void SetRiding(bool value) override;

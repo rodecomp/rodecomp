@@ -1956,10 +1956,7 @@ bool CSession::UnequipCostumeItem(int location) {
   if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.itemParamChangeDisplayWnd)) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
-  if (g_equipmentPropertiesMgr == nullptr) {
-    g_equipmentPropertiesMgr = new (std::nothrow) EquipmentProperties::CEquipmentPropertiesMgr;
-  }
-  g_equipmentPropertiesMgr->UnequipWearable(location);
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(location);
   return true;
 }
 

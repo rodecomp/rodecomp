@@ -14,7 +14,8 @@ struct TraditionalKeyMapping {
 };
 
 // VTABLE: vt_01605
-struct CLanguageTC : CLanguageBase {
+class CLanguageTC : public CLanguage {
+public:
   /* 00B8 */ std::list<std::uint8_t> keys;
   /* 00C0 */ TraditionalKeyMapping mappings[256];
   /* 04C0 */ unsigned char keyStrokeEnabled;

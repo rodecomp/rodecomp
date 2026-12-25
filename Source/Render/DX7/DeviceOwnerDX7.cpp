@@ -687,6 +687,16 @@ HRESULT DeviceOwnerDX7::RestoreDepthBuffer() {
   return this->draw->RestoreAllSurfaces();
 }
 
+// OFFSET: 0x0054AEB0
+// FUNCTION: fn_45505
+void DeviceOwnerDX7::RestoreBackBufferImpl() {
+  if (this->renderTarget && this->captureSurface) {
+    if (FAILED(this->renderTarget->Blt(nullptr, this->captureSurface, nullptr, DDBLT_ASYNC, nullptr))) {
+      this->renderTarget->Blt(nullptr, this->captureSurface, nullptr, DDBLT_WAIT, nullptr);
+    }
+  }
+}
+
 // OFFSET: 0x0054AF10
 // FUNCTION: fn_01903
 void DeviceOwnerDX7::MarkSurfacesLost() {
@@ -786,16 +796,20 @@ void DeviceOwnerDX7::AdjustTextureDimensions(std::uint32_t& width, std::uint32_t
   height = selectedHeight;
 }
 
+// OFFSET: 0x00549570
+// FUNCTION: fn_45504
+void DeviceOwnerDX7::CaptureBackBufferImpl() {
+  if (this->captureSurface && this->renderTarget) {
+    if (FAILED(this->captureSurface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_ASYNC, nullptr))) {
+      this->captureSurface->Blt(nullptr, this->renderTarget, nullptr, DDBLT_WAIT, nullptr);
+    }
+  }
+}
+
 // OFFSET: 0x0054AE50
 // FUNCTION: fn_01902
 bool DeviceOwnerDX7::SupportsTextureDimensions(std::uint32_t width, std::uint32_t height) const {
   return this->minTextureWidth <= width && width <= this->maxTextureWidth && this->minTextureHeight <= height && height <= this->maxTextureHeight;
-}
-
-// OFFSET: 0x0056B890
-// FUNCTION: fn_02324
-void CRenderSystemDX7::RestoreDisplayMode() {
-  this->m_device->RestoreDisplayMode();
 }
 
 // OFFSET: 0x0054AA10
@@ -814,28 +828,10 @@ void DeviceOwnerDX7::PrepareErrorDialog() {
   }
 }
 
-// OFFSET: 0x0056B8B0
-// FUNCTION: fn_02325
-void CRenderSystemDX7::PrepareErrorDialog() {
-  this->m_device->PrepareErrorDialog();
-}
-
-// OFFSET: 0x0056BB90
-// FUNCTION: fn_02327
-IDirect3D7* DeviceOwnerDX7::Direct3D() {
-  return this->direct3D;
-}
-
 // OFFSET: 0x0054AF00
 // FUNCTION: fn_45503
 HRESULT DeviceOwnerDX7::RestoreAllSurfaces() {
   return this->draw->RestoreAllSurfaces();
-}
-
-// OFFSET: 0x0056C4B0
-// FUNCTION: fn_02336
-HRESULT CRenderSystemDX7::TestDevice() {
-  return this->m_device->RestoreAllSurfaces();
 }
 
 // OFFSET: 0x0054A8D0

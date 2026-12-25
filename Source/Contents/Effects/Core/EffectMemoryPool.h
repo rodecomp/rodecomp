@@ -10,8 +10,7 @@ class CSpriteParticle;
 
 namespace {
 
-class IEffectMemoryPool {
-  public:
+struct IEffectMemoryPool {
   // INLINED
   virtual ~IEffectMemoryPool() {
   }

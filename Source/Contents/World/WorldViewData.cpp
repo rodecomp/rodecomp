@@ -166,7 +166,7 @@ void CWorldViewWorld::AddField(int mapId, const char* name, CWorldViewField* fie
 
 // OFFSET: 0x006137B0
 // FUNCTION: fn_04351
-__declspec(noinline) bool CWorldViewWorld::LoadTexture() {
+bool CWorldViewWorld::LoadTexture() {
   std::string path = "유저인터페이스\\";
   path += this->imageName;
   this->texture = g_texMgr.Load(path.c_str(), 0, true, true, false);
@@ -278,7 +278,7 @@ CWorldViewMap* CWorldViewWorld::MapAt(unsigned int& mapIndex, int x, int y) {
 
 // OFFSET: 0x00613F10
 // FUNCTION: fn_04358
-__declspec(noinline) void CWorldViewWorld::Draw(int, int x, int y, int width, int height) {
+void CWorldViewWorld::Draw(int, int x, int y, int width, int height) {
   {
     std::string path = "유저인터페이스\\";
     path += this->imageName;

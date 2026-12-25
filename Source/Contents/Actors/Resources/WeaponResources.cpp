@@ -19,7 +19,7 @@ static std::string WeaponNameOf(int weapon) {
 
 // OFFSET: 0x00BACEE0
 // FUNCTION: fn_19758
-std::string EquipmentResourceMgr::GetWeaponEffectResourceName(int type, int job, int sex, int weapon, int weaponItem, int effect, int costume) {
+std::string CUIResourceMgr::GetWeaponEffectResourceName(int type, int job, int sex, int weapon, int weaponItem, int effect, int costume) {
   std::string result("");
   std::string jobName("");
   std::string sexName("");
@@ -52,7 +52,7 @@ std::string EquipmentResourceMgr::GetWeaponEffectResourceName(int type, int job,
 
 // OFFSET: 0x00BAD420
 // FUNCTION: fn_19759
-std::string EquipmentResourceMgr::GetWeaponResourceName(int type, int job, int sex, int weapon, int weaponItem, int costume) {
+std::string CUIResourceMgr::GetWeaponResourceName(int type, int job, int sex, int weapon, int weaponItem, int costume) {
   std::string result("");
   std::string jobName("");
   std::string sexName("");

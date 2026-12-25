@@ -7,7 +7,7 @@
 
 extern int g_updateTick;
 
-class CGroundScope : public EffectActor {
+class CGroundScope : public CAbleToMakeEffect {
 public:
   CGroundScope();
   bool OnProcess() override;

@@ -1419,8 +1419,8 @@ bool CUINormalPerfect::LoadEnchantList() {
 
   for (const auto& entry : (*option)->perfectEnchants) {
     const bool lackZeny = g_session.m_zeny < entry.second.cost;
-    const bool lackMaterial = std::any_of(entry.second.materials.begin(), entry.second.materials.end(), [](const std::pair<const int, int>& material) {
-      return static_cast<unsigned int>(g_session.GetInventoryItemCount(material.first)) < static_cast<unsigned int>(material.second);
+    const bool lackMaterial = std::any_of(entry.second.materials.begin(), entry.second.materials.end(), [](const std::pair<const int, unsigned long>& material) {
+      return static_cast<unsigned int>(g_session.GetInventoryItemCount(material.first)) < material.second;
     });
     const bool frozen = lackZeny || lackMaterial;
     this->enchantList->AddData({entry.first, frozen}, false);
@@ -1717,8 +1717,8 @@ bool CUIUpgradePerfect::LoadEnchantList() {
 
   for (const auto& entry : base->second.enchants) {
     const bool lackZeny = g_session.m_zeny < entry.second.cost;
-    const bool lackMaterial = std::any_of(entry.second.materials.begin(), entry.second.materials.end(), [](const std::pair<const int, int>& material) {
-      return static_cast<unsigned int>(g_session.GetInventoryItemCount(material.first)) < static_cast<unsigned int>(material.second);
+    const bool lackMaterial = std::any_of(entry.second.materials.begin(), entry.second.materials.end(), [](const std::pair<const int, unsigned long>& material) {
+      return static_cast<unsigned int>(g_session.GetInventoryItemCount(material.first)) < material.second;
     });
     const bool frozen = lackZeny || lackMaterial;
     this->enchantList->AddData({entry.first, frozen}, false);

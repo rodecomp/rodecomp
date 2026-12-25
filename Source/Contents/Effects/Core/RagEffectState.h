@@ -11,7 +11,7 @@
 class CRes;
 struct EffectPrimitiveState;
 struct CEffectPrim;
-struct EffectActor;
+class CAbleToMakeEffect;
 
 struct RagEffectSegment {
   /* 0000 */ ZeroVector3d pos;

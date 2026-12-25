@@ -8,7 +8,7 @@ class AutomaticSkills {
 public:
   AutomaticSkills();
   ~AutomaticSkills();
-  __declspec(noinline) bool Contains(int id) const;
+  bool Contains(int id) const;
   int CancelOption(int id) const;
   void DisableAll();
   void Use(std::int16_t id, std::int16_t level, std::uint32_t target);

@@ -192,7 +192,7 @@ int CItem::GetRandomOptionEffect(int count) const {
 void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (message != 4) {
-    this->EffectActor::SendMsg(sender, message, b, c, d, e, 0, 0);
+    this->CAbleToMakeEffect::SendMsg(sender, message, b, c, d, e, 0, 0);
     return;
   }
 

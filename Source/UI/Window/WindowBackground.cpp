@@ -140,3 +140,74 @@ void UIWindow::DrawRobeSprite(int job, int sex, int robe, int x, int y, bool ove
     cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
   );
 }
+
+// OFFSET: 0x008D0920
+// FUNCTION: fn_12088
+int UIWindow::DrawButtonBar(int style, int width, int rows) {
+  if (width == 0) {
+    width = this->geometry.width;
+  }
+
+  int leftWidth = 0;
+  int rightWidth = 0;
+  int barHeight = 0;
+  char buffer[MAX_PATH];
+  const char* name;
+
+  if (style) {
+    std::sprintf(buffer, "유저인터페이스\\basic_interface\\btnbar_left%d.bmp", style);
+    name = buffer;
+  } else {
+    name = "유저인터페이스\\basic_interface\\btnbar_left.bmp";
+  }
+
+  auto* left = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  if (left) {
+    leftWidth = left->image.width;
+    barHeight = left->image.height;
+
+    for (int row = 1; row <= rows; ++row) {
+      this->DrawBitmap(0, this->geometry.height - row * barHeight, left, false);
+    }
+  }
+
+  if (style) {
+    std::sprintf(buffer, "유저인터페이스\\basic_interface\\btnbar_right%d.bmp", style);
+    name = buffer;
+  } else {
+    name = "유저인터페이스\\basic_interface\\btnbar_right.bmp";
+  }
+
+  auto* right = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  if (right) {
+    rightWidth = right->image.width;
+
+    for (int row = 1; row <= rows; ++row) {
+      this->DrawBitmap(width - rightWidth, this->geometry.height - row * barHeight, right, false);
+    }
+  }
+
+  if (style) {
+    std::sprintf(buffer, "유저인터페이스\\basic_interface\\btnbar_mid%d.bmp", style);
+    name = buffer;
+  } else {
+    name = "유저인터페이스\\basic_interface\\btnbar_mid.bmp";
+  }
+
+  auto* middle = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
+  if (middle) {
+    const int remaining = width - rightWidth - leftWidth;
+    const int middleWidth = middle->image.width;
+    const int count = (remaining % middleWidth != 0) + remaining / middle->image.width;
+
+    for (int row = 1; row <= rows; ++row) {
+      for (int column = 0; column < count; ++column) {
+        this->DrawBitmap(leftWidth + column * middleWidth, this->geometry.height - row * barHeight, middle, false);
+      }
+    }
+
+    return middle->image.height;
+  }
+
+  return 0;
+}

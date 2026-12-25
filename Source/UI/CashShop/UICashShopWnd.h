@@ -71,6 +71,9 @@ public:
 
 class UICashShopWnd_Cart : public UIWindow {
 public:
+  // INLINED
+  ~UICashShopWnd_Cart() override {
+  }
   UICashShopWnd_Cart();
 
   void DragAndDrop(int x, int y, std::intptr_t value) override;
@@ -90,6 +93,9 @@ public:
 
 class UICashShopWnd_Item : public UIWindow {
 public:
+  // INLINED
+  ~UICashShopWnd_Item() override {
+  }
   // OFFSET: 0x007CD930
   // FUNCTION: fn_46530
   UICashShopWnd_Item()

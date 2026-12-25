@@ -683,7 +683,7 @@ HANDLE StartClientProcess(char* program) {
     StringFormat(commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), "%s %s", program, g_commandLine);
   } else if (g_session.m_launchAccountEnabled) {
     StringFormat(
-      commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), "%s %s %s %c %s", program, g_session.m_loginErrorText, g_session.m_launchAccountPassword,
+      commandLine, sizeof(commandLine), static_cast<std::size_t>(-1), "%s %s %s %c %s", program, g_session.m_loginToken, g_session.m_launchAccountPassword,
       g_session.m_launchAccountSex, g_session.m_launchServerName
     );
   } else {
@@ -864,10 +864,10 @@ void ShutdownManagers() {
     Singleton<CEZ2STREffectMgr>::s_instance = nullptr;
   }
 
-  DestroyManager(g_mapSkyMgr);
+  DestroyManager(Singleton<CMapSkyMgr>::s_instance);
   DestroyManager(Singleton<CEnchantMgr>::s_instance);
-  DestroyManager(g_itemReformMgr);
-  DestroyManager(g_itemDbToIdMgr);
+  DestroyManager(Singleton<CItemReformMgr>::s_instance);
+  DestroyManager(Singleton<CItemDBToIDMgr>::s_instance);
   DestroyManager(Singleton<CReputeMgr>::s_instance);
   DestroySignBoardMgr();
   DestroyNavigationLinkParser();
@@ -890,11 +890,11 @@ void ShutdownManagers() {
   CAccountLinkedUserDataMgr::Shutdown();
   CCharacterLinkedUserDataMgr::Shutdown();
   CCURLMgr::Shutdown();
-  RouletteMgr::Destroy();
-  RodexMailStore::Destroy();
+  CRoulletteMgr::Destroy();
+  CRodexSystemMgr::Destroy();
   CMapPropertyMgr::Destroy();
   CChampionMonsterMgr::Destroy();
-  CClanInfo::Destroy();
+  CClanInfoMgr::Destroy();
   CGGHashMgr::Destroy();
   CNProtectGameGuardMgr::Destroy();
   CCashEmotionMgr::Shutdown();
@@ -902,7 +902,7 @@ void ShutdownManagers() {
   CRenewQuestMgr::Destroy();
   DestroyCooldownOwner();
   CTownInfoMgr::Destroy();
-  EquipmentResourceMgr::Destroy();
+  CUIResourceMgr::Destroy();
   CTimeScheduler::Destroy();
   DestroyEntryQueueMgr();
   DestroyEffectMemoryMgr();
@@ -918,9 +918,9 @@ void ShutdownManagers() {
   CConfigMgr::Destroy();
   CAdventurerAgencyMgr::Shutdown();
   UIRequestJoinPartyMgr::Shutdown();
-  if (g_equipmentPropertiesMgr != nullptr) {
-    delete g_equipmentPropertiesMgr;
-    g_equipmentPropertiesMgr = nullptr;
+  if (Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::s_instance != nullptr) {
+    delete Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::s_instance;
+    Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::s_instance = nullptr;
   }
 
   CAdventureGuideMgr::Destroy();
@@ -974,7 +974,7 @@ std::pair<bool, std::string> InitializeManagers() {
     return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CTimeScheduler::CreateInstance()", 0x31956551B311FD95ULL, char).Text()));
   }
 
-  if (!EquipmentResourceMgr::Create()) {
+  if (!CUIResourceMgr::Create()) {
     return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CUIResourceMgr::CreateInstance()", 0x393D916561BDC391ULL, char).Text()));
   }
 
@@ -997,7 +997,7 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   g_renewQuestMgr->LoadQuestInfo();
-  if (!CClanInfo::Create()) {
+  if (!CClanInfoMgr::Create()) {
     return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CClanInfoMgr::CreateInstance()", 0x955D4DF94DE9BB07ULL, char).Text()));
   }
 
@@ -1016,11 +1016,11 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   g_session.InitMapTypeInfoTable();
-  if (!RodexMailStore::Create()) {
+  if (!CRodexSystemMgr::Create()) {
     return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CRodexSystemMgr::CreateInstance()", 0x07112F85A39F4FABULL, char).Text()));
   }
 
-  if (!RouletteMgr::Create()) {
+  if (!CRoulletteMgr::Create()) {
     return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CRoulletteMgr::CreateInstance()", 0x45E3F103CBB5F157ULL, char).Text()));
   }
 
@@ -1083,9 +1083,9 @@ std::pair<bool, std::string> InitializeManagers() {
 
   Singleton<CReputeMgr>::GetInstance()->Load();
   CItemDBToIDMgr::GetInstance()->Load();
-  CItemReformMgr::Instance()->Load();
+  CItemReformMgr::GetInstance()->Load();
   Singleton<CEnchantMgr>::GetInstance()->Init();
-  GetMapSkyMgr()->LoadData();
+  CMapSkyMgr::GetInstance()->LoadData();
   Singleton<CSelectPackageItemMgr>::GetInstance()->LoadScript();
   Singleton<CUIRegisterMgr>::GetInstance()->Load();
   Singleton<CJobCodeForItem>::GetInstance()->Init();
@@ -1097,16 +1097,6 @@ std::pair<bool, std::string> InitializeManagers() {
   Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::GetInstance()->LoadScript();
   Singleton<NEO_PACKAGEITEM::CPaidPackageItemMgr>::GetInstance()->LoadScript();
   return std::pair<bool, std::string>(true, std::string(GoodResultName()().Text()));
-}
-
-// OFFSET: 0x00E5CE60
-// FUNCTION: fn_24373
-CItemDBToIDMgr* CItemDBToIDMgr::GetInstance() {
-  if (!g_itemDbToIdMgr) {
-    g_itemDbToIdMgr = new (std::nothrow) CItemDBToIDMgr;
-  }
-
-  return g_itemDbToIdMgr;
 }
 
 // OFFSET: 0x00E5D390
@@ -1232,8 +1222,8 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
       }
 
       int length = accountEnd - account;
-      std::strncpy(g_session.m_loginErrorText, account, length > 500 ? 500 : length);
-      g_session.m_loginErrorText[length > 499 ? 499 : length] = 0;
+      std::strncpy(g_session.m_loginToken, account, length > 500 ? 500 : length);
+      g_session.m_loginToken[length > 499 ? 499 : length] = 0;
 
       char* password = accountEnd + 1;
       char* passwordEnd = std::strstr(password, " ");
@@ -1275,7 +1265,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
       }
 
       g_session.m_launchAccountEnabled = false;
-      SecureZeroMemory(g_session.m_loginErrorText, sizeof(g_session.m_loginErrorText));
+      SecureZeroMemory(g_session.m_loginToken, sizeof(g_session.m_loginToken));
       SecureZeroMemory(g_session.m_launchAccountPassword, sizeof(g_session.m_launchAccountPassword));
     }
   }
@@ -1572,14 +1562,3 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 #include <functional>
 #include "Contents/Skills/SkillInfo.h"
 
-// OFFSET: 0x005AFE80
-// FUNCTION: fn_52509
-template std::function<CEfstAction*()>::~function();
-
-// OFFSET: 0x005AFEE0
-// FUNCTION: fn_52504
-template std::function<CSkillAction*()>::~function();
-
-// OFFSET: 0x005AFF40
-// FUNCTION: fn_52516
-template std::function<CSkillObjectAction*()>::~function();

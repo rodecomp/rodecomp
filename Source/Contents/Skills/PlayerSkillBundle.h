@@ -18,7 +18,8 @@ struct SkillIdHash {
 
 class CPlayerSkillBundle {
 public:
-  struct lcEXCInfo {
+  class lcEXCInfo {
+  public:
     lcEXCInfo();
     lcEXCInfo(std::int32_t previous, std::int32_t target);
     virtual ~lcEXCInfo();

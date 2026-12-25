@@ -1,7 +1,9 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_CONFIGURATION_GAMESETTINGSMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_CONFIGURATION_GAMESETTINGSMGR_H
 
+#include "Resource/MSGSTRINGID.h"
 #include "Script/LuaInstance.h"
+#include "UI/GameSettings/TalkType.h"
 #include "Utility/Singleton.h"
 
 #include <cstddef>
@@ -26,8 +28,8 @@ struct GameSettingsOption {
   /* 003C */ int tipBoxId = 0;
   /* 0040 */ std::string description;
   /* 0058 */ bool defaultValue;
-  /* 005C */ int enabledMessage = 4698;
-  /* 0060 */ int disabledMessage = 4698;
+  /* 005C */ MSGSTRINGID enabledMessage = MSI_EMPTY;
+  /* 0060 */ MSGSTRINGID disabledMessage = MSI_EMPTY;
 
   GameSettingsOption(const GameSettingsOption&) = default;
   GameSettingsOption(GameSettingsOption&&) = default;
@@ -45,7 +47,7 @@ public:
 
   /* 0004 */ CLuaInstance script;
   /* 000C */ std::vector<GameSettingsOption> options;
-  /* 0018 */ std::unordered_map<int, std::function<void(int, bool, bool, int, int)>> actions;
+  /* 0018 */ std::unordered_map<int, std::function<void(TALKTYPE, bool, bool, MSGSTRINGID, MSGSTRINGID)>> actions;
   /* 0038 */ std::unordered_map<int, std::function<void()>> functions;
 
   bool LoadSettings();
@@ -64,7 +66,7 @@ private:
 
 using GameSettings = CGameSettingsMgr;
 
-void ApplyServiceOption(int id, bool value, bool notify, int enabledMessage, int disabledMessage);
+void ApplyServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage);
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(GameSettingsOption) == 0x64);

@@ -19,7 +19,7 @@ struct RenderAdapterInfo {
   /* 0040 */ GUID deviceGuid{};
   /* 0050 */ std::string deviceName;
 
-  __declspec(noinline) bool Matches(const RenderAdapterInfo& selected) const;
+  bool Matches(const RenderAdapterInfo& selected) const;
 };
 
 RenderAdapterInfo SelectedRenderAdapter();

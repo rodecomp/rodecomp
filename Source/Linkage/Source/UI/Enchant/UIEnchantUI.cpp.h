@@ -97,7 +97,7 @@ constexpr std::vector<EnchantUI::CUITargetItem *, std::allocator<EnchantUI::CUIT
 template <>
 // OFFSET: 0x00A04A10
 // FUNCTION: fn_14960
-inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>,std::_Iterator_base0>::operator++() noexcept {
+inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,unsigned long>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,unsigned long>>>,std::_Iterator_base0>::operator++() noexcept {
   if (_Ptr->_Right->_Isnil) {
     _Nodeptr _Pnode;
     while (!(_Pnode = _Ptr->_Parent)->_Isnil && _Ptr == _Pnode->_Right) {
@@ -106,7 +106,7 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
     _Ptr = _Pnode;
   } else {
-    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const,int>>>::_Min(_Ptr->_Right);
+    _Ptr = std::_Tree_val<std::_Tree_simple_types<std::pair<int const,unsigned long>>>::_Min(_Ptr->_Right);
   }
 
   return *this;

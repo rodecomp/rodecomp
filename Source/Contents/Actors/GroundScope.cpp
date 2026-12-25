@@ -141,7 +141,7 @@ void CGroundScope::Render(int argument) {
   int cellY = this->m_cellY;
   g_modeMgr.GetGameMode();
   CGameMode* mode = g_modeMgr.GetGameMode();
-  GroundGeometry* ground = mode->scene->ground;
+  C3dGround15* ground = mode->scene->ground;
   cellX -= this->m_size / 2;
   cellY -= this->m_size / 2;
   const float center = static_cast<float>(this->m_size) * 0.5f;
@@ -225,5 +225,5 @@ void CGroundScope::SendMsg(CGameObject* sender, std::int64_t message, std::int64
       return;
   }
 
-  this->EffectActor::SendMsg(sender, message, b, c, d, e, 0, 0);
+  this->CAbleToMakeEffect::SendMsg(sender, message, b, c, d, e, 0, 0);
 }

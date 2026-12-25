@@ -86,7 +86,7 @@ void C3dActorV2::Assign(const C3dModelRes& resource) {
 
   auto* roots = &this->roots;
   resource.ForEachRootName([&resource, roots, this](const std::string& name) {
-    ModelNode* source = resource.FindNode(name.c_str());
+    C3dNodeRes* source = resource.FindNode(name.c_str());
     auto* root = new C3dNodeV2;
     root->model = this;
     root->Initialize(*source);

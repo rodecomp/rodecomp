@@ -7,7 +7,6 @@
 #include "Render/DX7/RenderSystemDX7.h"
 #include "UI/GameSettings/GameSettingsUI.h"
 
-#include <atlbase.h>
 #include <cstring>
 
 // OFFSET: 0x005699A0
@@ -51,8 +50,6 @@ bool RenderAdapterInfo::Matches(const RenderAdapterInfo& selected) const {
   }
 }
 
-__declspec(noinline) RenderAdapterInfo SelectedRenderAdapter();
-
 // OFFSET: 0x0056A0F0
 // FUNCTION: fn_02284
 RenderAdapterInfo SelectedRenderAdapter() {
@@ -75,56 +72,4 @@ RenderAdapterInfo SelectedRenderAdapter() {
   }
 
   return selected;
-}
-
-__declspec(noinline) std::vector<RenderAdapterInfo> EnumerateAdaptersDX9();
-
-// OFFSET: 0x0056D770
-// FUNCTION: fn_02368
-std::vector<RenderAdapterInfo> EnumerateAdaptersDX9() {
-  CComPtr<IDirect3D9Ex> direct3D;
-  const HRESULT result = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
-
-  if (FAILED(result)) {
-    return {};
-  }
-
-  const UINT count = direct3D->GetAdapterCount();
-  std::vector<RenderAdapterInfo> adapters;
-  adapters.reserve(count);
-
-  for (UINT ordinal = 0; ordinal < count; ++ordinal) {
-    D3DADAPTER_IDENTIFIER9 identifier;
-
-    if (SUCCEEDED(direct3D->GetAdapterIdentifier(ordinal, 0, &identifier))) {
-      adapters.push_back({2, ordinal, identifier.Description, g_defaultDrawGuidDX7, g_defaultDrawGuidDX7, identifier.DeviceIdentifier, identifier.DeviceName});
-    }
-  }
-
-  return adapters;
-}
-
-// OFFSET: 0x0056E270
-// FUNCTION: fn_02375
-HRESULT CRenderSystemDX9::Initialize(HWND window) {
-  const std::vector<RenderAdapterInfo> adapters = EnumerateAdaptersDX9();
-
-  if (adapters.size() == 0) {
-    MessageBoxA(nullptr, "No compatible devices", "Error", MB_OK);
-    return D3DERR_NOTAVAILABLE;
-  }
-
-  const RenderAdapterInfo selected = SelectedRenderAdapter();
-  UINT ordinal = D3DADAPTER_DEFAULT;
-
-  for (size_t i = 0; i < adapters.size(); ++i) {
-    const RenderAdapterInfo& adapter = adapters[i];
-
-    if (adapter.Matches(selected)) {
-      ordinal = adapter.ordinal;
-      break;
-    }
-  }
-
-  return this->m_device->Initialize(window, ordinal);
 }

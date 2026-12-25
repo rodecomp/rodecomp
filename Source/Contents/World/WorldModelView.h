@@ -12,7 +12,7 @@ enum ModelViewVisibility : int {
 
 struct OrientedBounds;
 struct WorldSpatialTree;
-class GroundGeometry;
+class C3dGround15;
 
 struct PlaneNormal {
   // INLINED

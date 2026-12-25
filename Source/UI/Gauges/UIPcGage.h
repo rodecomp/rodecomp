@@ -34,6 +34,9 @@ public:
 
 class UIRechargeGage : public UIGage {
 public:
+  // INLINED
+  ~UIRechargeGage() override {
+  }
   UIRechargeGage();
   void Paint() override;
   void SetValues(int current, int maximum);
@@ -44,6 +47,10 @@ public:
 
 class UIPlayerGage : public UIGage {
 public:
+  // OFFSET: 0x008715A0
+  // FUNCTION: fn_11107
+  ~UIPlayerGage() override {
+  }
   UIPlayerGage();
   bool NeedsFrameRefresh() override;
   void Paint() override;

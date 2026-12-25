@@ -61,8 +61,8 @@ constexpr __declspec(allocator) std::_List_node<ModelVolume *,void *>* std::allo
 template <>
 // OFFSET: 0x0075D5D0
 // FUNCTION: fn_08036
-constexpr __declspec(allocator) std::_List_node<ModelNode *,void *>* std::allocator<std::_List_node<ModelNode *,void *> >::allocate(const size_t _Count) {
-  return static_cast<std::_List_node<ModelNode *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
+constexpr __declspec(allocator) std::_List_node<C3dNodeRes *,void *>* std::allocator<std::_List_node<C3dNodeRes *,void *> >::allocate(const size_t _Count) {
+  return static_cast<std::_List_node<C3dNodeRes *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
 template <>

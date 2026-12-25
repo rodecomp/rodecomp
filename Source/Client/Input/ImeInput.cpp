@@ -11,7 +11,7 @@
 
 // OFFSET: 0x00ACE090
 // FUNCTION: fn_51934
-void CLanguageBase::ReadCompositionCursor() {
+void CLanguage::ReadCompositionCursor() {
   HIMC context = ImmGetContext(hWnd);
   if (!context) {
     this->candidate.resize(0);
@@ -24,7 +24,7 @@ void CLanguageBase::ReadCompositionCursor() {
 
 // OFFSET: 0x00ACE0F0
 // FUNCTION: fn_49055
-void CLanguageBase::ReadCompositionResult() {
+void CLanguage::ReadCompositionResult() {
   HIMC context = ImmGetContext(hWnd);
   if (!context) {
     this->candidate.resize(0);
@@ -45,7 +45,7 @@ void CLanguageBase::ReadCompositionResult() {
 
 // OFFSET: 0x00ACDC10
 // FUNCTION: fn_49057
-void CLanguageBase::ReadCandidateList() {
+void CLanguage::ReadCandidateList() {
   HIMC context = ImmGetContext(hWnd);
   if (context) {
     const auto bytes = ImmGetCandidateListW(context, 0, nullptr, 0);
@@ -68,7 +68,7 @@ void CLanguageBase::ReadCandidateList() {
 
 // OFFSET: 0x00ACEF00
 // FUNCTION: fn_17793
-LRESULT CLanguageBase::Message(HWND, UINT message, WPARAM value, LPARAM flags, std::uint8_t& handled) {
+LRESULT CLanguage::Message(HWND, UINT message, WPARAM value, LPARAM flags, std::uint8_t& handled) {
   switch (message) {
   case WM_INPUTLANGCHANGE: {
     const auto language = static_cast<std::uint16_t>(flags);
@@ -127,7 +127,7 @@ LRESULT CLanguageBase::Message(HWND, UINT message, WPARAM value, LPARAM flags, s
 
 // OFFSET: 0x00ACD840
 // FUNCTION: fn_17770
-const char* CLanguageBase::Candidate(int index) const {
+const char* CLanguage::Candidate(int index) const {
   // STATIC: 0x016D3978
   // GLOBAL: gl_24374
   static char output[256];
@@ -145,7 +145,7 @@ const char* CLanguageBase::Candidate(int index) const {
 
 // OFFSET: 0x00ACD4B0
 // FUNCTION: fn_52069
-void CLanguageBase::CancelComposition() {
+void CLanguage::CancelComposition() {
   HIMC context = ImmGetContext(hWnd);
   if (context) {
     ImmNotifyIME(context, NI_COMPOSITIONSTR, CPS_CANCEL, 0);

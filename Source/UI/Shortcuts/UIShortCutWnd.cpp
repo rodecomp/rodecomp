@@ -2168,7 +2168,7 @@ void UISerachStoreInfoWnd::OnLBtnDblClk(int x, int y) {
     return;
   }
 
-  const bool confirmed = g_session.m_storeSearchPage == 0 || g_windowMgr.Confirm(LookupMessage(MSI_OPEN_SEARCH_STORE), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES;
+  const bool confirmed = g_session.m_storeSearchEffect == 0 || g_windowMgr.Confirm(LookupMessage(MSI_OPEN_SEARCH_STORE), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES;
   if (!confirmed) {
     return;
   }

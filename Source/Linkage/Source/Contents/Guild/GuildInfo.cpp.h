@@ -52,7 +52,7 @@ inline void std::_List_node<GuildInfo::RelatedGuild,void *>::_Free_non_head<std:
 // FUNCTION: fn_18024
 template <>
 template <>
-inline void std::_List_node<GuildInfo::Unknown00ECEntry,void *>::_Free_non_head<std::allocator<std::_List_node<GuildInfo::Unknown00ECEntry,void *> >>(std::allocator<std::_List_node<GuildInfo::Unknown00ECEntry,void *> >& _Al, _Nodeptr _Head) noexcept {
+inline void std::_List_node<GuildInfo::BannedMember,void *>::_Free_non_head<std::allocator<std::_List_node<GuildInfo::BannedMember,void *> >>(std::allocator<std::_List_node<GuildInfo::BannedMember,void *> >& _Al, _Nodeptr _Head) noexcept {
   _Head->_Prev->_Next = nullptr;
 
   auto _Pnode = _Head->_Next;

@@ -90,10 +90,10 @@ namespace Concurrency {
       /* 0028 */ MEMORY_BASIC_INFORMATION regionInfo;
 
       Resource(int mode);
-      void sub_E88720();
-      void sub_E8BAF0();
-      void sub_E8CF10();
-      BOOL sub_E90560();
+      void RestoreChecksum();
+      void Protect();
+      void Relocate();
+      BOOL Unprotect();
     };
 
     class ResourceManager {
@@ -103,7 +103,7 @@ namespace Concurrency {
       /* 000C */ MMRESULT timer;
 
       ResourceManager();
-      void sub_E903F0(unsigned int key, Resource* resource);
+      void AddResource(unsigned int key, Resource* resource);
     };
 
   }
@@ -120,12 +120,12 @@ extern LogContext* g_logContext;
 
 void CALLBACK fptc(UINT timerId, UINT message, DWORD_PTR user, DWORD_PTR reserved1, DWORD_PTR reserved2);
 
-TimerLock* sub_E94520();
-char* sub_E939D0(char* text);
-char* sub_E93D70(char* text);
+TimerLock* GetTextLock();
+char* DecodeThreadText(char* text);
+char* DecodeNarrowText(char* text);
 wchar_t* DecodeWideText(wchar_t* text);
 wchar_t* EncodeWideText(const wchar_t* text);
-bool sub_E916F0(LogWriter* writer, const char* format, ...);
-void sub_E97C60(Rc4State* key, unsigned int length, const unsigned char* input, unsigned char* output);
+bool WriteLogLine(LogWriter* writer, const char* format, ...);
+void Rc4Crypt(Rc4State* key, unsigned int length, const unsigned char* input, unsigned char* output);
 
 #endif

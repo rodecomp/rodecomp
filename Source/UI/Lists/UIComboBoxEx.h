@@ -6,7 +6,7 @@
 
 class UIComboBoxEx : public UIListBoxEx {
 public:
-  __declspec(noinline) UIComboBoxEx();
+  UIComboBoxEx();
   // OFFSET: 0x00870770
   // FUNCTION: fn_47471
   ~UIComboBoxEx() override {

@@ -442,7 +442,7 @@ void UIRoulletteWnd::UpdateButtons() {
 // OFFSET: 0x0080CE40
 // FUNCTION: fn_10094
 int UIRoulletteWnd::CoinType() const {
-  const RouletteMgr* roulette = g_rouletteMgr;
+  const CRoulletteMgr* roulette = g_rouletteMgr;
   int type = 0;
 
   if (roulette->m_resultShown == 1) {

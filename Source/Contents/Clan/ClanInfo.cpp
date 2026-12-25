@@ -3,11 +3,11 @@
 #include <new>
 
 // GLOBAL: gl_24376
-CClanInfo* g_clanInfo;
+CClanInfoMgr* g_clanInfo;
 
 // OFFSET: 0x00ADED90
 // FUNCTION: fn_46478
-CClanInfo::CClanInfo() {
+CClanInfoMgr::CClanInfoMgr() {
   this->m_isInitialized = false;
   this->Clear();
   this->m_isInitialized = true;
@@ -15,18 +15,18 @@ CClanInfo::CClanInfo() {
 
 // OFFSET: 0x00ADEF30
 // FUNCTION: fn_46479
-CClanInfo::~CClanInfo() {
+CClanInfoMgr::~CClanInfoMgr() {
   this->m_relations.clear();
 }
 
 // OFFSET: 0x00ADF090
 // FUNCTION: fn_17964
-bool CClanInfo::Create() {
+bool CClanInfoMgr::Create() {
   if (g_clanInfo) {
     return false;
   }
 
-  g_clanInfo = new (std::nothrow) CClanInfo();
+  g_clanInfo = new (std::nothrow) CClanInfoMgr();
   if (!g_clanInfo) {
     return false;
   }
@@ -42,7 +42,7 @@ bool CClanInfo::Create() {
 
 // OFFSET: 0x00ADF240
 // FUNCTION: fn_17965
-void CClanInfo::Destroy() {
+void CClanInfoMgr::Destroy() {
   if (g_clanInfo) {
     delete g_clanInfo;
     g_clanInfo = nullptr;
@@ -51,7 +51,7 @@ void CClanInfo::Destroy() {
 
 // OFFSET: 0x00ADF260
 // FUNCTION: fn_17966
-void CClanInfo::Clear() {
+void CClanInfoMgr::Clear() {
   this->m_clanName = "";
   this->m_masterName = "";
   this->m_clanLevel = 0;

@@ -1,5 +1,4 @@
 #include "Contents/Messenger/WhisperBlockMgr.h"
-#include "Contents/Messenger/WhisperBlockMgrTreeTypes.h"
 #include "Contents/Sprites/SpriteLayerDrawing.h"
 #include "Network/TextEncoding.h"
 
@@ -93,26 +92,3 @@ void CWhisperBlockMgr::Reset() {
   this->m_tracking = false;
   this->m_changes = 0;
 }
-
-template <>
-// OFFSET: 0x00518BB0
-// FUNCTION: fn_47699
-constexpr std::_Alloc_construct_ptr<AllocTreeNodeStringInt>::~_Alloc_construct_ptr() {
-  if (this->_Ptr) {
-    this->_Al.deallocate(this->_Ptr, 1);
-  }
-}
-
-template <>
-// OFFSET: 0x00519440
-// FUNCTION: fn_47701
-inline std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node() {
-  if (this->_Ptr) {
-    std::_Destroy_in_place(this->_Ptr->_Left);
-    std::_Destroy_in_place(this->_Ptr->_Parent);
-    std::_Destroy_in_place(this->_Ptr->_Right);
-    std::allocator_traits<AllocTreeNodeStringInt>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
-  }
-}
-template __declspec(noinline) std::_Tree_temp_node<AllocTreeNodeStringInt>::~_Tree_temp_node();
-

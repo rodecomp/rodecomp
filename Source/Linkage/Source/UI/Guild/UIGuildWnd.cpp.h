@@ -73,7 +73,7 @@ inline GuildPositionEntry & std::map<int,GuildPositionEntry,std::less<int>,std::
 template <>
 // OFFSET: 0x00955710
 // FUNCTION: fn_13018
-inline unsigned long& std::map<int, unsigned long, std::less<int>, std::allocator<std::pair<int const, unsigned long>>>::operator[](int const& _Keyval) {
+inline GuildSortOrder& std::map<int, GuildSortOrder, std::less<int>, std::allocator<std::pair<int const, GuildSortOrder>>>::operator[](int const& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -125,7 +125,7 @@ inline std::list<GuildPositionEntry, std::allocator<GuildPositionEntry>>::~list(
 template <>
 // OFFSET: 0x00965C00
 // FUNCTION: fn_13145
-std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned long>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned long>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
+std::_Tree_val<std::_Tree_simple_types<std::pair<const int,GuildSortOrder>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,GuildSortOrder>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept {
   ++_Mysize;
   const auto _Head = _Myhead;
   _Newnode->_Parent = _Loc._Parent;
