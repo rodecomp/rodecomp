@@ -51,7 +51,7 @@ void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, 
   float firstWeight;
   float secondWeight;
 
-  if (epsilon > 1.0 - static_cast<double>(dotProduct)) {
+  if (epsilon > 1.0 - dotProduct) {
     secondWeight = amount;
     firstWeight = static_cast<float>(1.0 - amount);
   } else {
@@ -91,7 +91,7 @@ void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const 
   float firstWeight;
   float secondWeight;
 
-  if (epsilon > 1.0 - static_cast<double>(magnitude)) {
+  if (epsilon > 1.0 - magnitude) {
     secondWeight = amount;
     firstWeight = static_cast<float>(1.0 - amount);
   } else {
