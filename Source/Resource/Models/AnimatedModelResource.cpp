@@ -16,7 +16,8 @@
 // GLOBAL: gl_24742
 GrannyAnimationLibrary g_grannyAnimationLibrary;
 
-// INLINED
+// OFFSET: 0x00755310
+// FUNCTION: fn_07980
 AnimatedModelFrame::AnimatedModelFrame() : vertices(nullptr), textureVertices(nullptr) {
 }
 
