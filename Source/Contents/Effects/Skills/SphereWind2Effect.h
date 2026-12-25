@@ -2,7 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_SPHEREWIND2EFFECT_H
 
 #include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectPoint.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <cstddef>
 #include <vector>
@@ -22,7 +22,7 @@ public:
   void Close() override;
   bool IsAlive() override;
 
-  /* 00CC */ EffectPoint lastPoints[2];
+  /* 00CC */ ZeroVector3d lastPoints[2];
   /* 00E4 */ std::vector<CParticle*> particles;
 
 private:
