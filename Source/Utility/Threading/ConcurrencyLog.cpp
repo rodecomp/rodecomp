@@ -19,6 +19,14 @@ unsigned int g_logTextSlotCount;
 // GLOBAL: gl_26234
 DWORD g_logTextThreadIds[20];
 
+struct WindowSlot {
+  /* 0000 */ int active;
+  /* 0004 */ unsigned char padding_0004[796];
+};
+
+// GLOBAL: gl_31272
+WindowSlot* g_windowSlots;
+
 // OFFSET: 0x00E916F0
 // FUNCTION: fn_25523
 bool WriteLogLine(LogWriter* writer, const char* format, ...) {
@@ -124,6 +132,15 @@ static __forceinline void EncodeText(char* output) {
     output[2] = static_cast<char>(written >> 8 ^ lengthKey);
     output[3] = static_cast<char>(written ^ lowKey);
   }
+}
+
+// OFFSET: 0x00E939A0
+// FUNCTION: fn_52938
+int IsWindowSlotActive(unsigned int slot) {
+  if (slot < 50 && g_windowSlots[slot].active != 0) {
+    return 1;
+  }
+  return 0;
 }
 
 // OFFSET: 0x00E939D0
