@@ -1577,6 +1577,24 @@ void CFootprintStrEffect::Render() {
   }
 }
 
+// INLINED
+static bool IsAbyssEmitterAlive(const CParticle* emitter) {
+  if (0.0f == emitter->life) {
+    return true;
+  }
+
+  const float limit = emitter->life * 60.0f;
+  const float frames = static_cast<float>(emitter->elapsedFrames);
+  return limit > frames;
+}
+
+// INLINED
+static __forceinline vector3d TransformAbyssPoint(const matrix& transform, const vector3d point) {
+  return {point.x * transform.m[0][0] + point.y * transform.m[1][0] + point.z * transform.m[2][0] + transform.m[3][0],
+          point.x * transform.m[0][1] + point.y * transform.m[1][1] + point.z * transform.m[2][1] + transform.m[3][1],
+          point.x * transform.m[0][2] + point.y * transform.m[1][2] + point.z * transform.m[2][2] + transform.m[3][2]};
+}
+
 // OFFSET: 0x00714250
 // FUNCTION: fn_07259
 CFromTheAbyssEffect::CFromTheAbyssEffect() : CEffect(EF_NONE), maxLevel(5), level(0) {
@@ -1634,7 +1652,7 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
 
   switch (particle.second.kind) {
   case ABYSS_PARTICLE_CREATE:
-    if (IsEmitterAlive(emitter) != true) {
+    if (IsAbyssEmitterAlive(emitter) != true) {
       const double scale = emitter->m_scale;
       const vector3d offset = emitter->offset;
       FreeParticle(emitter);
@@ -1659,7 +1677,7 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
     this->ProcessEmitter(emitter);
     break;
   case ABYSS_PARTICLE_DIE:
-    if (IsEmitterAlive(emitter) != true) {
+    if (IsAbyssEmitterAlive(emitter) != true) {
       FreeParticle(emitter);
       AbyssParticle& entry = this->particles[id];
       entry.kind = ABYSS_PARTICLE_INACTIVE;
@@ -1680,11 +1698,11 @@ __forceinline void CFromTheAbyssEffect::ProcessEmitter(CEZ2STRParticle* emitter)
 
   const vector3d origin = this->positionVector;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  vector3d viewPosition = Transformed(view, origin);
+  vector3d viewPosition = TransformAbyssPoint(view, origin);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
   viewPosition += emitter->offset;
   vector3d& position = emitter->position;
-  position = Transformed(inverse, viewPosition);
+  position = TransformAbyssPoint(inverse, viewPosition);
   emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
