@@ -156,12 +156,6 @@ void CUIButton::SetState(int value) {
   }
 }
 
-// OFFSET: 0x009D3050
-// FUNCTION: fn_14027
-void CUIButton::SetOnClick(std::function<void()> handler) {
-  this->onClick = handler;
-}
-
 // OFFSET: 0x009EE920
 // FUNCTION: fn_14627
 void CUIButton::OnLBtnDblClk(int x, int y) {

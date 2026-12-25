@@ -168,6 +168,12 @@ public:
   /* 00C8 */ std::function<void()> onHover;
 };
 
+// OFFSET: 0x009D3050
+// FUNCTION: fn_14027
+inline void CUIButton::SetOnClick(std::function<void()> handler) {
+  this->onClick = handler;
+}
+
 class CUITextButton : public CUIButton {
 public:
   CUITextButton();
