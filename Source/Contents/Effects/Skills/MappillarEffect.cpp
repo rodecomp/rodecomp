@@ -2,9 +2,9 @@
 
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Core/EffectPoint.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <algorithm>
 #include <cstring>
@@ -28,6 +28,13 @@ static void SetIndices(CParticle* particle, int effectId, int column, int row, i
   particle->groupIndex = group;
 }
 
+// INLINED
+static void SetVertexPosition(RenderVertex& vertex, const vector3d& position) {
+  vertex.x = position.x;
+  vertex.y = position.y;
+  vertex.z = position.z;
+}
+
 // OFFSET: 0x00B4BA10
 // FUNCTION: fn_45990
 __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
@@ -49,34 +56,21 @@ __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
   const float spreadX = spread * cosine;
   const float spreadZ = spread * sine;
 
-  EffectPoint points[2];
-  points[0].x = particle->scale * cosine;
-  points[0].y = 0.0f;
-  points[0].z = particle->scale * sine;
-  const EffectPoint inner = points[0];
-  points[1].x = inner.x + spreadX;
-  points[1].y = inner.y - height;
-  points[1].z = inner.z + spreadZ;
+  ZeroVector3d points[2];
+  points[0].Set(particle->scale * cosine, 0.0f, particle->scale * sine);
+  const vector3d inner = points[0];
+  points[1].Set(inner.x + spreadX, inner.y - height, inner.z + spreadZ);
+  const vector3d outer = points[1];
 
   if (particle->columnIndex >= 1 && particle->columnIndex <= 20) {
-    particle->vertices[1].x = points[1].x;
-    particle->vertices[1].y = points[1].y;
-    particle->vertices[1].z = points[1].z;
-    particle->vertices[3].x = points[0].x;
-    particle->vertices[3].y = points[0].y;
-    particle->vertices[3].z = points[0].z;
-    particle->vertices[0].x = this->lastPoints[1].x;
-    particle->vertices[0].y = this->lastPoints[1].y;
-    particle->vertices[0].z = this->lastPoints[1].z;
-    particle->vertices[2].x = this->lastPoints[0].x;
-    particle->vertices[2].y = this->lastPoints[0].y;
-    particle->vertices[2].z = this->lastPoints[0].z;
+    SetVertexPosition(particle->vertices[1], outer);
+    SetVertexPosition(particle->vertices[3], inner);
+    SetVertexPosition(particle->vertices[0], this->lastPoints[1]);
+    SetVertexPosition(particle->vertices[2], this->lastPoints[0]);
   }
 
   for (int i = 0; i < 2; ++i) {
-    this->lastPoints[i].x = points[i].x;
-    this->lastPoints[i].y = points[i].y;
-    this->lastPoints[i].z = points[i].z;
+    this->lastPoints[i] = points[i];
   }
 }
 
