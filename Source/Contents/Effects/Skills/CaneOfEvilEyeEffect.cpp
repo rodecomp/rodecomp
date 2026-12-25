@@ -222,21 +222,7 @@ void CCaneOfEvilEyeEffect::UpdateEyes() {
   for (auto it = this->eyes.begin(); it != this->eyes.end(); ++it) {
     CEZ2STRParticle* eye = *it;
     if (eye) {
-      vector3d position;
-      position = eye->offset;
-      position += this->positionVector;
-
-      const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-      const float viewX = position.y * view[3] + position.x * view[0] + position.z * view[6] + view[9];
-      const float viewY = position.y * view[4] + position.x * view[1] + position.z * view[7] + view[10];
-      const float viewZ = position.y * view[5] + position.x * view[2] + position.z * view[8] + view[11];
-
-      const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
-      const vector3d world = {viewY * inverse[3] + viewX * inverse[0] + viewZ * inverse[6] + inverse[9],
-                              viewY * inverse[4] + viewX * inverse[1] + viewZ * inverse[7] + inverse[10],
-                              viewY * inverse[5] + viewX * inverse[2] + viewZ * inverse[8] + inverse[11]};
-      eye->position = world;
-      eye->Process(0.0f, 0.0f, 0.0f);
+      this->ProcessParticle(eye);
     }
   }
 }
@@ -275,8 +261,13 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
   for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     CEZ2STRParticle* light = *it;
     if (light) {
-      ZeroVector3d from;
-      from = vector3d{this->positionVector.x + light->origin.x, light->origin.y + this->positionVector.y, light->origin.z + this->positionVector.z};
+      vector3d lightPosition;
+      lightPosition = (*it)->origin;
+      lightPosition.y += this->positionVector.y;
+      lightPosition.x += this->positionVector.x;
+      lightPosition.z += this->positionVector.z;
+      vector3d from;
+      from = lightPosition;
 
       float fromReciprocalDepth = 0.0f;
       float toReciprocalDepth = 0.0f;
@@ -296,7 +287,7 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
       light->m_angle = static_cast<float>(angle);
       light->m_scale = SquareRoot(distance) * 0.0044f;
 
-      vector3d position = {this->position[0], this->position[1], this->position[2]};
+      vector3d position = {this->positionVector.x, this->positionVector.y, this->positionVector.z};
       position += light->offset;
 
       const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
