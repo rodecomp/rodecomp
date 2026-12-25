@@ -289,20 +289,28 @@ void UIRoMapWnd::DrawArrow(
   start = from;
   end = to;
   const ScreenPoint shifted = from + offset;
-  sideEnd = to + offset;
+  const ScreenPoint shiftedEnd = to + offset;
   while (start.x > startMin.x && startMax.x > start.x && start.y > startMin.y && startMax.y > start.y) {
-    start = {start.x + dirX, start.y + dirY};
+    start.x += dirX;
+    start.y += dirY;
   }
   while (end.x > endMin.x && endMax.x > end.x && end.y > endMin.y && endMax.y > end.y) {
-    end = {end.x - dirX, end.y - dirY};
+    end.x -= dirX;
+    end.y -= dirY;
   }
   sideStart = shifted;
-  while (sideStart.x > startMin.x && startMax.x > sideStart.x && sideStart.y > startMin.y && startMax.y > sideStart.y) {
-    sideStart.x += dirX;
-    sideStart.y += dirY;
+  if (sideStart.x > startMin.x) {
+    for (sideStart = shifted; sideStart.x > startMin.x && startMax.x > sideStart.x && sideStart.y > startMin.y && startMax.y > sideStart.y;) {
+      sideStart.x += dirX;
+      sideStart.y += dirY;
+    }
   }
-  while (sideEnd.x > endMin.x && endMax.x > sideEnd.x && sideEnd.y > endMin.y && endMax.y > sideEnd.y) {
-    sideEnd = {sideEnd.x - dirX, sideEnd.y - dirY};
+  sideEnd = shiftedEnd;
+  if (sideEnd.x > endMin.x) {
+    for (sideEnd = shiftedEnd; sideEnd.x > endMin.x && endMax.x > sideEnd.x && sideEnd.y > endMin.y && endMax.y > sideEnd.y;) {
+      sideEnd.x -= dirX;
+      sideEnd.y -= dirY;
+    }
   }
 
   const ScreenPoint reach = (end - start) * progress;
@@ -312,8 +320,7 @@ void UIRoMapWnd::DrawArrow(
     corner.x = mid.x + offset.x;
     corner.y = mid.y + offset.y;
   } else {
-    corner.x = (sideEnd.x - sideStart.x) + sideStart.x;
-    corner.y = (sideEnd.y - sideStart.y) + sideStart.y;
+    corner = {(sideEnd.x - sideStart.x) + sideStart.x, (sideEnd.y - sideStart.y) + sideStart.y};
   }
   DrawScreenQuad(start, sideStart, mid, corner, body, color);
   ScreenPoint tip;
