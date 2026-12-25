@@ -1912,8 +1912,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       }
       std::strcat(text, " !!  ");
       std::strcat(text, LookupMessage(MSI_LOVE_SKILL));
-      const int address = reinterpret_cast<int>(text);
-      actor->SendMsg(nullptr, AM_CHAT, address, 0, 0, 0, 0, 0);
+      actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(text), 0, 0, 0, 0, 0);
       break;
     } else if (callPartner) {
       wsprintfA(text, "%s", this->coupleName);
@@ -1923,8 +1922,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       }
       std::strcat(text, " !!  ");
       std::strcat(text, skillName);
-      const int address = reinterpret_cast<int>(text);
-      actor->SendMsg(nullptr, AM_CHAT, address, 0, 0, 0, 0, 0);
+      actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(text), 0, 0, 0, 0, 0);
       break;
     }
     if (argument1 == DC_SCREAM || argument1 == BA_FROSTJOKER || argument1 == ITEM_ENCHANTARMS ||
@@ -1933,8 +1931,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     std::strcpy(skillName, CSkillInfo::DisplayName(argument1));
     std::strcat(skillName, " !!");
-    const int address = reinterpret_cast<int>(skillName);
-    actor->SendMsg(nullptr, AM_CHAT, address, 0, 0, 0, 0, 0);
+    actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(skillName), 0, 0, 0, 0, 0);
     break;
   }
   case MM_TOGGLE_PLAYERGAGE: {
@@ -2379,8 +2376,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     if (g_windowMgr.itemStoreWnd || this->actorMenuIds.size() <= static_cast<std::uint32_t>(argument1)) {
       break;
     }
-    const int action = this->actorMenuIds[argument1];
-    switch (action) {
+    switch (this->actorMenuIds[argument1]) {
     case MENUID_DISCONNECT_CHARACTER:
       this->SendMsg(MM_DISCONNECT_CHARACTER, this->menuTargetAid, 0, 0, 0);
       break;
@@ -3891,8 +3887,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (g_session.IsHomunculusSkill(skill->id)) {
         target = g_session.m_homunAid;
       } else {
-        const bool mercenary = g_session.IsMercenarySkill(skill->id) != 0;
-        target = mercenary ? g_session.m_mercenaryAid : g_session.m_aid;
+        target = g_session.IsMercenarySkill(skill->id) != 0 ? g_session.m_mercenaryAid : g_session.m_aid;
       }
       this->SendMsg(MM_USE_SKILL, skill->id, target, argument2, argument3);
       this->SendMsg(MM_HANG_USE_SKILL, SUT_NOSKILL, 0, 0, 0);
@@ -5464,8 +5459,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       if (!item.identified || item.damaged != 0) {
         break;
       }
-      const bool special = item.itemIndex > 0 && (item.itemType == 10 || item.itemType == 16 || item.itemType == 17 || item.itemType == 19);
-      if (special) {
+      if (item.itemIndex > 0 && (item.itemType == 10 || item.itemType == 16 || item.itemType == 17 || item.itemType == 19)) {
         if (static_cast<std::uint32_t>(argument1) == g_session.swapArrowIndex) {
           break;
         }
