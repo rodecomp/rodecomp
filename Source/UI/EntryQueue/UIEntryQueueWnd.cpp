@@ -750,3 +750,32 @@ void UIEntryQueueHelpWnd::OnCreate(int width, int height) {
 // OFFSET: 0x00BA3990
 // FUNCTION: fn_51254
 UIEntryQueueHelpWnd::~UIEntryQueueHelpWnd() = default;
+
+namespace Concurrency {
+namespace details {
+
+class _UnrealizedChore;
+
+template <typename T>
+class Mailbox {
+private:
+  struct Segment;
+
+  class Slot {
+  private:
+    Slot(Segment* segment, unsigned int index);
+
+    /* 0000 */ Segment* m_segment;
+    /* 0004 */ unsigned int m_index;
+  };
+};
+
+// OFFSET: 0x00BA7BD0
+// FUNCTION: fn_19714
+template <>
+Mailbox<_UnrealizedChore>::Slot::Slot(Segment* segment, unsigned int index)
+    : m_segment(segment), m_index(index) {
+}
+
+}
+}
