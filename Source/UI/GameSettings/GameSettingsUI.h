@@ -34,8 +34,12 @@ public:
   explicit CUIComboBox()
       : CUIControl(), display(), button(), dropDownButton(), listBox(nullptr), width(), itemHeight(0), visibleItems(1), onSelect(), onChange() {
   }
+  // OFFSET: 0x00A19DC0
+  // FUNCTION: fn_52940
   // OFFSET: 0x00A19EC0
   // FUNCTION: fn_52941
+  // OFFSET: 0x00A19FC0
+  // FUNCTION: fn_52942
   // OFFSET: 0x00A1A0C0
   // FUNCTION: fn_52943
   ~CUIComboBox() override {
