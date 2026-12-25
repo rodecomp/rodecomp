@@ -1757,6 +1757,46 @@ static __forceinline void PushChatNotice(const char* text, int color, int type) 
 static __forceinline char* CopyText(char* destination, const char* source) {
   return std::strcpy(destination, source);
 }
+// INLINED
+static __forceinline void ExtendPair(char* buffer, int length) {
+  if (length + 3 < 0x16A) {
+    buffer[length + 2] = buffer[length];
+    buffer[length + 3] = buffer[length + 1];
+    buffer[length] = buffer[length - 2];
+    buffer[length + 1] = buffer[length - 1];
+  }
+}
+// INLINED
+static __forceinline void ExtendByte(char* buffer, const char* source) {
+  std::memcpy(buffer, source, 0x16A);
+  const int length = static_cast<int>(std::strlen(buffer));
+  if (length + 1 < 0x16A) {
+    buffer[length + 1] = buffer[length];
+    buffer[length] = buffer[length - 1];
+  }
+}
+// INLINED
+static __forceinline void ShortenByte(char* buffer, const char* source) {
+  std::memcpy(buffer, source, 0x16A);
+  const int length = static_cast<int>(std::strlen(buffer));
+  if (length + 1 < 0x16A) {
+    buffer[length - 1] = buffer[length];
+    buffer[length] = buffer[length + 1];
+  }
+}
+// INLINED
+static __forceinline void ShortenPair(char* buffer, const char* source) {
+  std::memcpy(buffer, source, 0x16A);
+  const int length = static_cast<int>(std::strlen(buffer));
+  if (length + 1 < 0x16A) {
+    buffer[length - 2] = buffer[length];
+    buffer[length - 1] = buffer[length + 1];
+  }
+}
+// INLINED
+static __forceinline void CopyCharsetPrefix(char* destination) {
+  std::strcpy(destination, g_serverLanguage->Prefix(false));
+}
 // OFFSET: 0x00CF10B0
 // FUNCTION: fn_45487
 int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, int argument4) {
@@ -2997,32 +3037,12 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     char shortenedByte[0x16A];
     char shortenedPair[0x16A];
     std::memcpy(extendedPair, text, sizeof(text));
-    int length = static_cast<int>(std::strlen(extendedPair));
+    const int length = static_cast<int>(std::strlen(extendedPair));
     if (length > 6) {
-      if (length + 3 < 0x16A) {
-        extendedPair[length + 2] = extendedPair[length];
-        extendedPair[length + 3] = extendedPair[length + 1];
-        extendedPair[length] = extendedPair[length - 2];
-        extendedPair[length + 1] = extendedPair[length - 1];
-      }
-      std::memcpy(extendedByte, text, sizeof(text));
-      length = static_cast<int>(std::strlen(extendedByte));
-      if (length + 1 < 0x16A) {
-        extendedByte[length + 1] = extendedByte[length];
-        extendedByte[length] = extendedByte[length - 1];
-      }
-      std::memcpy(shortenedByte, text, sizeof(text));
-      length = static_cast<int>(std::strlen(shortenedByte));
-      if (length + 1 < 0x16A) {
-        shortenedByte[length - 1] = shortenedByte[length];
-        shortenedByte[length] = shortenedByte[length + 1];
-      }
-      std::memcpy(shortenedPair, text, sizeof(text));
-      length = static_cast<int>(std::strlen(shortenedPair));
-      if (length + 1 < 0x16A) {
-        shortenedPair[length - 2] = shortenedPair[length];
-        shortenedPair[length - 1] = shortenedPair[length + 1];
-      }
+      ExtendPair(extendedPair, length);
+      ExtendByte(extendedByte, text);
+      ShortenByte(shortenedByte, text);
+      ShortenPair(shortenedPair, text);
     }
     const bool historyFull = this->recordChatCount >= 0 && this->recordChatCount == 10;
     if (historyFull) {
@@ -3283,7 +3303,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     if (std::strcmp(this->lastWhisperName.c_str(), g_session.DecodePlayerName()) != 0) {
       char message[0x152];
       if (g_inlineCharset != 0) {
-        CopyText(message, g_serverLanguage->Prefix(false));
+        CopyCharsetPrefix(message);
         std::strncpy(message + 3, g_windowMgr.ChatInputText(), 0x14E);
       } else {
         std::strncpy(message, g_windowMgr.ChatInputText(), 0x151);
@@ -4332,7 +4352,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.accountId = g_session.m_aid;
     packet.characterId = g_session.m_gid;
     if (g_inlineCharset) {
-      CopyText(packet.reason, g_serverLanguage->Prefix(false));
+      CopyCharsetPrefix(packet.reason);
       std::strncpy(packet.reason + 3, reinterpret_cast<const char*>(argument1), 36);
     } else {
       std::strncpy(packet.reason, reinterpret_cast<const char*>(argument1), 39);
@@ -4352,7 +4372,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.accountId = ids[1];
     packet.characterId = ids[2];
     if (g_inlineCharset != 0) {
-      CopyText(packet.reason, g_serverLanguage->Prefix(false));
+      CopyCharsetPrefix(packet.reason);
       std::strncpy(packet.reason + 3, reinterpret_cast<const char*>(argument2), 0x24);
     } else {
       std::strncpy(packet.reason, reinterpret_cast<const char*>(argument2), 0x27);
@@ -4470,9 +4490,9 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     packet.packetType = ID_CZ_GUILD_NOTICE;
     packet.guildId = static_cast<std::uint32_t>(argument1);
     if (g_inlineCharset != 0) {
-      CopyText(packet.subject, g_serverLanguage->Prefix(false));
+      CopyCharsetPrefix(packet.subject);
       std::strncpy(packet.subject + 3, reinterpret_cast<const char*>(argument2), 0x38);
-      CopyText(packet.notice, g_serverLanguage->Prefix(false));
+      CopyCharsetPrefix(packet.notice);
       std::strncpy(packet.notice + 3, reinterpret_cast<const char*>(argument3), 0x74);
     } else {
       std::strncpy(packet.subject, reinterpret_cast<const char*>(argument2), 0x3B);
