@@ -656,7 +656,7 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
             vec3 = vec4;
           }
 
-          if (ec != 0) {
+          if (ec > 0) {
             alpha = this->state.slots[ec].alphaB;
             if (ec == 1) {
               alpha /= 3;
@@ -664,7 +664,8 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
               alpha /= 2;
             }
             this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, tops[j], bottoms[j], wtm, 0, 0, 1, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-          } else {
+          }
+          if (ec == 0) {
             bottoms[j] = vec2;
             bottomsCopy[j] = vec2;
             tops[j] = vec4;
