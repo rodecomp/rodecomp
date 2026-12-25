@@ -148,26 +148,26 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->m_background = new CUIStaticImage();
   this->m_background->SetSize(231, 172);
   this->m_background->Move(0, 17);
-  this->m_background->SetImage(std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL)));
+  this->m_background->SetImage(OBFUSCATE_KEY("유저인터페이스\\MacroReport\\bg_macroreport.bmp", 0x2BAD156DE3E1F9D9ULL).Text());
   this->AddChild(this->m_background);
 
   this->m_titleBar = new CUITitleBar();
   this->m_titleBar->SetSize(231, 17);
   this->m_titleBar->Move(0, 0);
   this->m_titleBar->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x23BBD58F8B5FF5C9ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0xC517FB932D95BB6DULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x03772763F96D9DA5ULL)
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x23BBD58F8B5FF5C9ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0xC517FB932D95BB6DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x03772763F96D9DA5ULL).Text()
   );
   this->AddChild(this->m_titleBar);
 
   CUIStaticText* title = new CUIStaticText();
   title->SetSize(100, 17);
   title->Move(18, 0);
-  title->SetText(OBFUSCATE_TEXT("유저 신고", 0x0B7109397F6B1387ULL));
+  title->SetText(OBFUSCATE_KEY("유저 신고", 0x0B7109397F6B1387ULL).Text());
   title->SetFitText(0);
   title->SetAlign(0, 6);
-  title->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x13E33FA1A591AB67ULL));
+  title->SetFont(OBFUSCATE_KEY("Gulim", 0x13E33FA1A591AB67ULL).Text());
   title->SetFontHeight(12);
   title->SetBold(0);
   title->SetColor(0);
@@ -184,10 +184,10 @@ void CUIMacroReport::OnCreate(int width, int height) {
   menuButton->disabled = 0;
   menuButton->Invalidate();
   menuButton->SetImages(
-    OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x17A9E5BF39AD4737ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x9949BFD527532943ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xCD8F077123FB7D6FULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xD97D5DBDBB2F2709ULL)
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x17A9E5BF39AD4737ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x9949BFD527532943ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xCD8F077123FB7D6FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0xD97D5DBDBB2F2709ULL).Text()
   );
   this->m_titleBar->AddChild(menuButton);
 
@@ -198,17 +198,17 @@ void CUIMacroReport::OnCreate(int width, int height) {
   closeButton->disabled = 0;
   closeButton->Invalidate();
   closeButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xED796785D1DF137FULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xF14F79170939C7F1ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xA5FD29D7AB6DC59FULL),
-    OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xDD3913D5D7F97BE1ULL)
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xED796785D1DF137FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xF14F79170939C7F1ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_on.bmp", 0xA5FD29D7AB6DC59FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_close_off.bmp", 0xDD3913D5D7F97BE1ULL).Text()
   );
   this->m_titleBar->SetSecondButton(closeButton);
 
   this->m_messageEdit = new CUIEditBox();
   this->m_messageEdit->SetSize(215, 58);
   this->m_messageEdit->Move(8, 80);
-  this->m_messageEdit->SetText(OBFUSCATE_TEXT("신고 내용을 입력하세요.", 0x050505679903579BULL));
+  this->m_messageEdit->SetText(OBFUSCATE_KEY("신고 내용을 입력하세요.", 0x050505679903579BULL).Text());
   this->m_messageEdit->SetTextColor(0x808080);
   this->m_messageEdit->SetBackgroundColor(0xFFF3EE);
   this->m_messageEdit->SetBorderColor(0xD6C5BD);
@@ -221,10 +221,10 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->firstTypeText = new CUIStaticText();
   this->firstTypeText->SetSize(165, 12);
   this->firstTypeText->Move(28, 25);
-  this->firstTypeText->SetText(OBFUSCATE_TEXT("불법 프로그램 의심 신고", 0x83EFBFBB37EDBDBDULL));
+  this->firstTypeText->SetText(OBFUSCATE_KEY("불법 프로그램 의심 신고", 0x83EFBFBB37EDBDBDULL).Text());
   this->firstTypeText->SetFitText(0);
   this->firstTypeText->SetAlign(0, 0);
-  this->firstTypeText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0xBF2B4B31397FF5A7ULL));
+  this->firstTypeText->SetFont(OBFUSCATE_KEY("Gulim", 0xBF2B4B31397FF5A7ULL).Text());
   this->firstTypeText->SetFontHeight(12);
   this->firstTypeText->SetBold(0);
   this->firstTypeText->SetColor(0);
@@ -235,10 +235,10 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->secondTypeText = new CUIStaticText();
   this->secondTypeText->SetSize(165, 12);
   this->secondTypeText->Move(28, 43);
-  this->secondTypeText->SetText(OBFUSCATE_TEXT("버그 및 시스템 악용", 0x2FE993D1DDE1F197ULL));
+  this->secondTypeText->SetText(OBFUSCATE_KEY("버그 및 시스템 악용", 0x2FE993D1DDE1F197ULL).Text());
   this->secondTypeText->SetFitText(0);
   this->secondTypeText->SetAlign(0, 0);
-  this->secondTypeText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x39FF7FB50DEB998FULL));
+  this->secondTypeText->SetFont(OBFUSCATE_KEY("Gulim", 0x39FF7FB50DEB998FULL).Text());
   this->secondTypeText->SetFontHeight(12);
   this->secondTypeText->SetBold(0);
   this->secondTypeText->SetColor(0);
@@ -256,10 +256,10 @@ void CUIMacroReport::OnCreate(int width, int height) {
     control->Invalidate();
   }
   this->cancelButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_normal.bmp", 0x2F8B0F37118D157FULL),
-    OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_press.bmp", 0xAD075B8DB599F1CDULL),
-    OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_over.bmp", 0x4941FD9F21BBB9FDULL),
-    OBFUSCATE_TEXT("유저인터페이스\\btn_cancel2_disable.bmp", 0x35E5656B5DEDCD75ULL)
+    OBFUSCATE_KEY("유저인터페이스\\btn_cancel2_normal.bmp", 0x2F8B0F37118D157FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_cancel2_press.bmp", 0xAD075B8DB599F1CDULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_cancel2_over.bmp", 0x4941FD9F21BBB9FDULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_cancel2_disable.bmp", 0x35E5656B5DEDCD75ULL).Text()
   );
   this->AddChild(this->cancelButton);
 
@@ -273,10 +273,10 @@ void CUIMacroReport::OnCreate(int width, int height) {
     control->Invalidate();
   }
   this->reportButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\btn_report_normal.bmp", 0xB7FD8F670FC7B96BULL),
-    OBFUSCATE_TEXT("유저인터페이스\\btn_report_press.bmp", 0xE7978FB5A94DD7FDULL),
-    OBFUSCATE_TEXT("유저인터페이스\\btn_report_over.bmp", 0x7115D9F973F913C9ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\btn_report_disable.bmp", 0xCB1D253B7FE1F563ULL)
+    OBFUSCATE_KEY("유저인터페이스\\btn_report_normal.bmp", 0xB7FD8F670FC7B96BULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_report_press.bmp", 0xE7978FB5A94DD7FDULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_report_over.bmp", 0x7115D9F973F913C9ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\btn_report_disable.bmp", 0xCB1D253B7FE1F563ULL).Text()
   );
   this->AddChild(this->reportButton);
 
@@ -290,12 +290,12 @@ void CUIMacroReport::OnCreate(int width, int height) {
     control->Invalidate();
   }
   this->m_firstTypeButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x793F370985ED674FULL),
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0xE55723712993051DULL),
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x7DE349D717D7F123ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x0F15B16B5BAFD57FULL)
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x793F370985ED674FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0xE55723712993051DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x7DE349D717D7F123ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x0F15B16B5BAFD57FULL).Text()
   );
-  this->m_firstTypeButton->SetChecked(true);
+  this->m_firstTypeButton->SetChecked(true, false);
   this->AddChild(this->m_firstTypeButton);
 
   this->m_secondTypeButton = new CUIRadioButton();
@@ -308,21 +308,21 @@ void CUIMacroReport::OnCreate(int width, int height) {
     control->Invalidate();
   }
   this->m_secondTypeButton->SetImages(
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x7941D76335CFA14FULL),
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0x7321C3814F8799E1ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x839B27DF8F5967B3ULL),
-    OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xF3CB6F7711A71B6DULL)
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x7941D76335CFA14FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_on.bmp", 0x7321C3814F8799E1ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0x839B27DF8F5967B3ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\radiobtn_off.bmp", 0xF3CB6F7711A71B6DULL).Text()
   );
-  this->m_secondTypeButton->SetChecked(false);
+  this->m_secondTypeButton->SetChecked(false, false);
   this->AddChild(this->m_secondTypeButton);
 
   this->warningText = new CUIStaticText();
   this->warningText->SetSize(210, 13);
   this->warningText->Move(9, 142);
-  this->warningText->SetText(OBFUSCATE_TEXT("기능 악용 시 제재를 받을 수 있습니다.", 0x452FEF0D7FC95565ULL));
+  this->warningText->SetText(OBFUSCATE_KEY("기능 악용 시 제재를 받을 수 있습니다.", 0x452FEF0D7FC95565ULL).Text());
   this->warningText->SetFitText(0);
   this->warningText->SetAlign(0, 0);
-  this->warningText->SetFont(OBFUSCATE_SOURCE_TEXT("Gulim", 0x9FED7DA189490D5DULL));
+  this->warningText->SetFont(OBFUSCATE_KEY("Gulim", 0x9FED7DA189490D5DULL).Text());
   this->warningText->SetFontHeight(12);
   this->warningText->SetBold(0);
   this->warningText->SetColor(0x2D35F7);

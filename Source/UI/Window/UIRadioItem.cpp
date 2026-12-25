@@ -15,12 +15,7 @@ bool CUIRadioItem::IsChecked() {
 // OFFSET: 0x009E9120
 // FUNCTION: fn_45737
 void CUIRadioItem::SetChecked(bool checked, bool notify) {
-  CUIRadioButton* button = this->radioButton;
-  button->checked = checked;
-  if (notify && button->onCheck) {
-    button->onCheck(checked);
-  }
-  button->Invalidate();
+  this->radioButton->SetChecked(checked, notify);
 }
 
 // OFFSET: 0x009E9160

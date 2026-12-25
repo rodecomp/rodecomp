@@ -40,6 +40,14 @@ public:
     this->checked = value;
     this->Invalidate();
   }
+  // INLINED
+  void SetChecked(bool value, bool notify) {
+    this->checked = value;
+    if (notify && this->onCheck != nullptr) {
+      this->onCheck(value);
+    }
+    this->Invalidate();
+  }
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
