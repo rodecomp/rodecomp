@@ -7572,56 +7572,34 @@ void CEffectPrim::RenderPyramid2(matrix& wtm) {
   int rpCnt = 0;
   float uVal = 0.0f;
 
-  vec[0][0] = vector3d{-this->state.size, -this->state.size, 0.0f};
-  vec[0][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
-  vec[0][2] = vector3d{this->state.size, -this->state.size, 0.0f};
+  vec[0][0] = ZeroVector3d(vector3d{-this->state.size, -this->state.size, 0.0f});
+  vec[0][1] = ZeroVector3d(vector3d{0.0f, 0.0f, this->state.heightSize});
+  vec[0][2] = ZeroVector3d(vector3d{this->state.size, -this->state.size, 0.0f});
 
-  vec[1][0] = vector3d{-this->state.size, -this->state.size, 0.0f};
-  vec[1][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
-  vec[1][2] = vector3d{-this->state.size, this->state.size, 0.0f};
+  vec[1][0] = ZeroVector3d(vector3d{-this->state.size, -this->state.size, 0.0f});
+  vec[1][1] = ZeroVector3d(vector3d{0.0f, 0.0f, this->state.heightSize});
+  vec[1][2] = ZeroVector3d(vector3d{-this->state.size, this->state.size, 0.0f});
 
-  vec[2][0] = vector3d{-this->state.size, this->state.size, 0.0f};
-  vec[2][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
-  vec[2][2] = vector3d{this->state.size, this->state.size, 0.0f};
+  vec[2][0] = ZeroVector3d(vector3d{-this->state.size, this->state.size, 0.0f});
+  vec[2][1] = ZeroVector3d(vector3d{0.0f, 0.0f, this->state.heightSize});
+  vec[2][2] = ZeroVector3d(vector3d{this->state.size, this->state.size, 0.0f});
 
-  vec[3][0] = vector3d{this->state.size, this->state.size, 0.0f};
-  vec[3][1] = vector3d{0.0f, 0.0f, this->state.heightSize};
-  vec[3][2] = vector3d{this->state.size, -this->state.size, 0.0f};
+  vec[3][0] = ZeroVector3d(vector3d{this->state.size, this->state.size, 0.0f});
+  vec[3][1] = ZeroVector3d(vector3d{0.0f, 0.0f, this->state.heightSize});
+  vec[3][2] = ZeroVector3d(vector3d{this->state.size, -this->state.size, 0.0f});
 
   for (int i = 0; i < 4; ++i) {
-    const float x0 = vec[i][0].x;
-    const float y0 = vec[i][0].y;
-    SetVector(
-      rotVec[i][0],
-      x0 * this->state.rotTransform.values[0] + y0 * this->state.rotTransform.values[3] +
-        vec[i][0].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
-      x0 * this->state.rotTransform.values[1] + y0 * this->state.rotTransform.values[4] +
-        vec[i][0].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
-      x0 * this->state.rotTransform.values[2] + y0 * this->state.rotTransform.values[5] +
-        vec[i][0].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
-    );
-    const float x1 = vec[i][1].x;
-    const float y1 = vec[i][1].y;
-    SetVector(
-      rotVec[i][1],
-      x1 * this->state.rotTransform.values[0] + y1 * this->state.rotTransform.values[3] +
-        vec[i][1].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
-      x1 * this->state.rotTransform.values[1] + y1 * this->state.rotTransform.values[4] +
-        vec[i][1].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
-      x1 * this->state.rotTransform.values[2] + y1 * this->state.rotTransform.values[5] +
-        vec[i][1].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
-    );
-    const float x2 = vec[i][2].x;
-    const float y2 = vec[i][2].y;
-    SetVector(
-      rotVec[i][2],
-      x2 * this->state.rotTransform.values[0] + y2 * this->state.rotTransform.values[3] +
-        vec[i][2].z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9],
-      x2 * this->state.rotTransform.values[1] + y2 * this->state.rotTransform.values[4] +
-        vec[i][2].z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10],
-      x2 * this->state.rotTransform.values[2] + y2 * this->state.rotTransform.values[5] +
-        vec[i][2].z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11]
-    );
+    const auto rotate = [this](vector3d& result, const vector3d& v) {
+      result.x = v.x * this->state.rotTransform.values[0] + v.y * this->state.rotTransform.values[3] +
+        v.z * this->state.rotTransform.values[6] + this->state.rotTransform.values[9];
+      result.y = v.x * this->state.rotTransform.values[1] + v.y * this->state.rotTransform.values[4] +
+        v.z * this->state.rotTransform.values[7] + this->state.rotTransform.values[10];
+      result.z = v.x * this->state.rotTransform.values[2] + v.y * this->state.rotTransform.values[5] +
+        v.z * this->state.rotTransform.values[8] + this->state.rotTransform.values[11];
+    };
+    rotate(rotVec[i][0], vec[i][0]);
+    rotate(rotVec[i][1], vec[i][1]);
+    rotate(rotVec[i][2], vec[i][2]);
 
     this->state.triangles[rpCnt].vertices[0] = ProjectedVertex(wtm, this->placement.position + rotVec[i][0]);
     this->state.triangles[rpCnt].vertices[0].diffuse = this->state.argb;
