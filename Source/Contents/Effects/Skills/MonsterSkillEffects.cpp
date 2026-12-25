@@ -72,7 +72,9 @@ static bool IsEmitterAlive(const CParticle* emitter) {
     return true;
   }
 
-  return emitter->life * 60.0f > static_cast<float>(emitter->elapsedFrames);
+  const float limit = emitter->life * 60.0f;
+  const bool alive = limit > static_cast<float>(emitter->elapsedFrames);
+  return alive;
 }
 
 // INLINED
@@ -1642,7 +1644,7 @@ void CFromTheAbyssEffect::UpdateParticle(std::pair<long long, AbyssParticle> par
         dying->Load("from_the_abyss\\from_the_abyss_shadowball\\from_the_abyss_shadowball.str");
         dying->m_loop = 1;
         dying->m_scale = static_cast<float>(scale);
-        dying->offset = vector3d(offset);
+        dying->offset = offset;
       }
 
       AbyssParticle entry;
