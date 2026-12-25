@@ -6632,7 +6632,8 @@ int CGameMode::Run() {
     }
 
     this->Update();
-    Sleep(1);
+    const float delay = 1.0f;
+    Sleep(static_cast<DWORD>(delay));
   }
 
   this->FadeOutMode(0);
