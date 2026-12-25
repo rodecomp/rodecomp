@@ -1425,14 +1425,19 @@ void CGameMode::SetDragIds(int source, int id) {
   }
 }
 
+// INLINED
+static __forceinline void UpdateNoticeIds(std::unordered_set<std::uint32_t>& ids, const std::uint32_t& id, bool add) {
+  if (add == true) {
+    ids.insert(id);
+  } else {
+    ids.erase(id);
+  }
+}
+
 // OFFSET: 0x00CED190
 // FUNCTION: fn_21363
 __declspec(noinline) void CGameMode::UpdatePetFriendlyNoticeIds(std::uint32_t id, bool add) {
-  if (add == true) {
-    this->petFriendlyNoticeIds.insert(id);
-  } else {
-    this->petFriendlyNoticeIds.erase(id);
-  }
+  UpdateNoticeIds(this->petFriendlyNoticeIds, id, add);
 }
 
 // OFFSET: 0x00CF0070
@@ -6255,7 +6260,8 @@ void CGameMode::UpdatePetFriendlyWindow(int previousFriendly) {
   }
 
   if (previousFriendly < g_session.m_petFriendly && g_session.m_petFriendly > 99) {
-    this->petFriendlyNoticeIds.erase(g_session.petGid);
+    const std::uint32_t petId = g_session.petGid;
+    UpdateNoticeIds(this->petFriendlyNoticeIds, petId, false);
   }
 }
 
