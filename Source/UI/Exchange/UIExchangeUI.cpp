@@ -559,35 +559,64 @@ void CUIExchangeUI::SetZeny(int amount) {
   }
 }
 
+struct ZenyTexts {
+  CUIStaticText* colored[2];
+  CUIStaticText* shadow;
+};
+
+// INLINED
+static ZenyTexts OwnZenyTexts(const CUIExchangeUI& window) {
+  ZenyTexts texts;
+  texts.colored[0] = window.ownZenyHighlight;
+  texts.colored[1] = window.ownZenyText;
+  texts.shadow = window.ownZenyShadow;
+  return texts;
+}
+
+// INLINED
+static ZenyTexts PartnerZenyTexts(const CUIExchangeUI& window) {
+  ZenyTexts texts;
+  texts.colored[0] = window.partnerZenyHighlight;
+  texts.colored[1] = window.partnerZenyText;
+  texts.shadow = window.partnerZenyShadow;
+  return texts;
+}
+
+// INLINED
+static void SelectZenyTexts(const CUIExchangeUI& window, bool mine, ZenyTexts& texts) {
+  if (mine) {
+    texts = OwnZenyTexts(window);
+  } else {
+    texts = PartnerZenyTexts(window);
+  }
+}
+
+// INLINED
+static void SetZenyText(const ZenyTexts& texts, const char* amount) {
+  texts.colored[0]->SetText(amount);
+  texts.colored[1]->SetText(amount);
+  texts.shadow->SetText(amount);
+}
+
 // OFFSET: 0x00A18990
 // FUNCTION: fn_15307
 void CUIExchangeUI::UpdateZeny(bool mine) {
-  CUIStaticText* highlight;
-  CUIStaticText* label;
-  CUIStaticText* shadow;
+  ZenyTexts texts;
+  SelectZenyTexts(*this, mine, texts);
   int zeny;
   if (mine) {
-    label = this->ownZenyText;
-    highlight = this->ownZenyHighlight;
-    shadow = this->ownZenyShadow;
     zeny = g_session.exchangeMoney;
   } else {
-    highlight = this->partnerZenyHighlight;
-    label = this->partnerZenyText;
-    shadow = this->partnerZenyShadow;
     zeny = g_session.otherExchangeMoney;
   }
-  const std::int64_t amount = zeny;
 
-  char text[24];
-  FormatGroupedInteger(zeny, text, sizeof(text));
-  highlight->SetText(text);
-  label->SetText(text);
-  shadow->SetText(text);
+  char amount[24];
+  FormatGroupedInteger(zeny, amount, sizeof(amount));
+  SetZenyText(texts, amount);
 
-  const std::uint32_t color = PriceColor(amount).primary;
-  highlight->SetColor(color);
-  label->SetColor(color);
+  const std::uint32_t color = PriceColor(zeny).primary;
+  texts.colored[0]->SetColor(color);
+  texts.colored[1]->SetColor(color);
 }
 
 // OFFSET: 0x00A18AA0
