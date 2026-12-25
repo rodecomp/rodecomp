@@ -12,6 +12,16 @@
 
 namespace {
   // INLINED
+  inline float Longitude(const CView* view) {
+    return view->camera.yaw;
+  }
+
+  // INLINED
+  inline float Latitude(const CView* view) {
+    return view->camera.pitch;
+  }
+
+  // INLINED
   __forceinline int ClampedRandom(int range) {
     const int value = rand() % range;
     return value >= 0 ? value : 0;
@@ -28,10 +38,10 @@ namespace {
   // INLINED
   __forceinline void FaceCamera(EffectPrimitiveSlot* slots) {
     const CView* view = g_modeMgr.GetGameMode()->camera;
-    slots[0].alphaT = static_cast<std::int16_t>(view->camera.yaw);
+    slots[0].alphaT = static_cast<std::int16_t>(Longitude(view));
     slots[0].alphaT = 360 - slots[0].alphaT;
 
-    slots[1].alphaT = static_cast<std::int16_t>(view->camera.pitch);
+    slots[1].alphaT = static_cast<std::int16_t>(Latitude(view));
     slots[1].alphaT = 360 - slots[1].alphaT + 90;
 
     if (slots[1].alphaT >= 360) {
