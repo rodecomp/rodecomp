@@ -18588,6 +18588,22 @@ static int RandomScatterOffset() {
   return offset < 10 ? 10 : offset;
 }
 
+// INLINED
+static inline bool IsEffectLaunched(const CRagEffect* effect) {
+  if (effect != nullptr) {
+    return true;
+  }
+  return false;
+}
+
+// INLINED
+static inline bool IsMinimumEffect() {
+  if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+    return true;
+  }
+  return false;
+}
+
 // OFFSET: 0x00D7B640
 // FUNCTION: fn_22208
 void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t sourceAid, std::uint32_t targetAid, bool result) {
@@ -19034,12 +19050,12 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
       vector3d position{0.0f, 0.0f, 0.0f};
       position.y = static_cast<float>(target->render.accountId);
       CRagEffect* targetEffect = target->LaunchEffect(EF_LINKPARTICLE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      if (targetEffect != nullptr) {
+      if (IsEffectLaunched(targetEffect)) {
         targetEffect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<std::intptr_t>(&position), 0, 0);
       }
       position.y = static_cast<float>(source->render.accountId);
       CRagEffect* sourceEffect = source->LaunchEffect(EF_LINKPARTICLE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-      if (sourceEffect != nullptr) {
+      if (IsEffectLaunched(sourceEffect)) {
         sourceEffect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<std::intptr_t>(&position), 0, 0);
       }
       g_soundMgr->PlayWave("effect\\하모나이즈.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -19585,7 +19601,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
           source->placement.position.z - target->placement.position.z, 250, 40, 1.0f, 0
         );
       }
-      if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
+      if (IsMinimumEffect()) {
         g_effectMgr->Spawn(target->render.accountId, EF_MINEFFECT_SECRAMENT, target->placement.position, target->render.accountId, effectLevel, 0, 0);
       } else {
         g_effectMgr->Spawn(target->render.accountId, EF_NEW_SECRAMENT, target->placement.position, target->render.accountId, effectLevel, 0, 0);
@@ -21661,12 +21677,24 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case TR_NIPELHEIM_REQUIEM:
     if (source != nullptr) {
       source->SetFrameSequence(0x60, 1, 3, 0x60, 3, 1, 500, 0);
+    }
+    if (g_serviceType == ServiceKorea && source != nullptr) {
+      g_effectMgr->Spawn(source->render.accountId, EF_NIFLHEIM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      break;
+    }
+    if (source != nullptr) {
       g_effectMgr->Spawn(source->render.accountId, EF_NIFLHEIM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     }
     break;
   case AG_CRYSTAL_IMPACT:
     if (target != nullptr) {
       g_effectMgr->Spawn(target->render.accountId, EF_CRYSTAL_IMPACT, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    }
+    if (g_serviceType == ServiceKorea && target != nullptr) {
+      g_effectMgr->Spawn(target->render.accountId, EF_CRYSTAL_IMPACT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+      break;
+    }
+    if (target != nullptr) {
       g_effectMgr->Spawn(target->render.accountId, EF_CRYSTAL_IMPACT_BOTTOM, vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     }
     break;
