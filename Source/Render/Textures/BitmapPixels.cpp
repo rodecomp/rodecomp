@@ -853,7 +853,7 @@ void CDCBitmap::ScaleCopy(int x, int y, int sourceWidth, int sourceHeight, int d
   this->m_bitmap.dirty = true;
   const float scaleX = static_cast<float>(drawWidth) / static_cast<float>(sourceWidth);
   const float scaleY = static_cast<float>(drawHeight) / static_cast<float>(sourceHeight);
-  std::vector<std::uint32_t> scratch;
+  std::vector<unsigned long> scratch;
   if (scaleX >= 1) {
     if (scaleY >= 1) {
       scratch.resize(drawWidth * drawHeight);
