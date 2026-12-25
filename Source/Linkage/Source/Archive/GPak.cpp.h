@@ -927,9 +927,21 @@ std::_Hash_vec<PakDecryptFunctionMap::_Mybase::_Aliter>::~_Hash_vec() {
   this->_Tidy();
 }
 template <>
+// OFFSET: 0x0064A160
+// FUNCTION: fn_52530
+inline GPakEx::FixedSecureBlock<std::uint32_t, 3>::~FixedSecureBlock() {
+  SecureZeroMemory(this->m_data, sizeof(this->m_data));
+}
+template <>
 // OFFSET: 0x0064A180
 // FUNCTION: fn_52518
 inline GPakEx::FixedSecureBlock<std::uint32_t, 4>::~FixedSecureBlock() {
+  SecureZeroMemory(this->m_data, sizeof(this->m_data));
+}
+template <>
+// OFFSET: 0x00656FE0
+// FUNCTION: fn_52541
+inline GPakEx::FixedSecureBlock<std::uint32_t, 8>::~FixedSecureBlock() {
   SecureZeroMemory(this->m_data, sizeof(this->m_data));
 }
 template <>

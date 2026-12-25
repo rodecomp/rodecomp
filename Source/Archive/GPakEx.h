@@ -147,6 +147,16 @@ namespace GPakEx {
   public:
     // OFFSET: 0x00649930
     // FUNCTION: fn_52553
+    // OFFSET: 0x00656E80
+    // FUNCTION: fn_52723
+    // OFFSET: 0x006499E0
+    // FUNCTION: fn_52683
+    // OFFSET: 0x00649AF0
+    // FUNCTION: fn_52680
+    // OFFSET: 0x00649A40
+    // FUNCTION: fn_52693
+    // OFFSET: 0x00656F40
+    // FUNCTION: fn_52734
     ~BlockCipherFinal() override = default;
     bool IsForwardTransformation() const override;
   };
@@ -254,6 +264,12 @@ namespace GPakEx {
     // FUNCTION: fn_04902
     // OFFSET: 0x00649FB0
     // FUNCTION: fn_04903
+    // OFFSET: 0x00649E30
+    // FUNCTION: fn_52752
+    // OFFSET: 0x0064A0E0
+    // FUNCTION: fn_52582
+    // OFFSET: 0x0064A060
+    // FUNCTION: fn_52725
     ~CipherModeFinal() override = default;
     bool IsForwardTransformation() const override;
   };
@@ -365,7 +381,7 @@ namespace GPakEx {
 
       // OFFSET: 0x00657580
       // FUNCTION: fn_52552
-      __declspec(noinline) ~Base() override = default;
+      ~Base() override = default;
       unsigned int BlockSize() const override;
       unsigned int KeyLength() const override;
       void SetKey(std::span<const std::uint8_t> key) override;
@@ -373,13 +389,14 @@ namespace GPakEx {
 
     class Enc : public Base {
     public:
+      // OFFSET: 0x006577B0
+      // FUNCTION: fn_52699
       ~Enc() override = default;
       void ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const override;
     };
 
     class Dec : public Base {
     public:
-      ~Dec() override = default;
       void ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const override;
     };
   };
@@ -423,7 +440,7 @@ namespace GPakEx {
 
       // OFFSET: 0x0064A730
       // FUNCTION: fn_04908
-      __declspec(noinline) ~Base() override = default;
+      ~Base() override = default;
       unsigned int BlockSize() const override;
       unsigned int KeyLength() const override;
       void SetKey(std::span<const std::uint8_t> key) override;
@@ -458,7 +475,7 @@ namespace GPakEx {
 
       // OFFSET: 0x0064A880
       // FUNCTION: fn_04909
-      __declspec(noinline) ~Base() override = default;
+      ~Base() override = default;
       unsigned int BlockSize() const override;
       unsigned int KeyLength() const override;
       void SetKey(std::span<const std::uint8_t> key) override;
