@@ -803,8 +803,8 @@ static void SetTitleText(CUITitleBar* titleBar, CUIStaticText* text) {
 }
 
 // INLINED
-static void SetButtonText(CUITextButton* button, const char* value) {
-  button->SetText(value);
+static void SetTabPage(CUITabButton* button, UIWindow* page) {
+  button->page = page;
 }
 
 // OFFSET: 0x00A5E8C0
@@ -813,9 +813,11 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->titleBar = new CUITitleBar();
   this->titleBar->SetSize(352, 17);
   this->titleBar->Move(29, 0);
-  this->titleBar->SetImages(std::string(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL).Text()),
-  std::string(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x2BAD156DE3E1F9D9ULL).Text()),
-  std::string(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x637B959D55771F69ULL).Text()));
+  this->titleBar->SetImages(
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x2BAD156DE3E1F9D9ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x637B959D55771F69ULL).Text()
+  );
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
@@ -884,7 +886,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   recommendedButton->Move(0, 101);
   recommendedButton->SetOnClick([this]() { this->OnRecommendedTabClick(); });
   SetButtonDisabled(recommendedButton, 0);
-  SetButtonText(recommendedButton, "");
+  recommendedButton->SetText("");
   recommendedButton->SetFitText(0);
   recommendedButton->SetAlign(0, 0);
   recommendedButton->SetFont(OBFUSCATE_KEY("Gulim", 0x4F637DC51307B759ULL).Text());
@@ -956,7 +958,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
     OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7941D76335CFA14FULL).Text(),
     OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7321C3814F8799E1ULL).Text()
   );
-  this->checkBox->SetChecked(false);
+  this->checkBox->SetChecked(false, false);
   this->AddChild(this->checkBox);
 
   this->filterLabel = new CUIStaticText();
@@ -987,10 +989,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->AddChild(this->closeButton);
 
   for (int index = 0; index < 4; ++index) {
-    RenewQuestUI::CUIQuestList* list = new RenewQuestUI::CUIQuestList();
-    list->SetSize(343, 394);
-    this->AddChild(list);
-    this->questLists.push_back(list);
+    this->AddQuestList();
   }
   this->questLists[0]->Move(38, 17);
   this->questLists[1]->Move(38, 17);
@@ -1239,10 +1238,10 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   );
   this->AddChild(this->searchButton);
 
-  processButton->page = this->questLists[0];
-  recommendedButton->page = this->questLists[1];
-  holdButton->page = this->questLists[2];
-  waitButton->page = this->questLists[3];
+  SetTabPage(processButton, this->questLists[0]);
+  SetTabPage(recommendedButton, this->questLists[1]);
+  SetTabPage(holdButton, this->questLists[2]);
+  SetTabPage(waitButton, this->questLists[3]);
   this->tab->Select(processButton);
   this->filterPanel->Select(allButton);
 }
