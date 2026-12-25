@@ -178,12 +178,15 @@ void matrix::SetScale(float x, float y, float z) {
 // OFFSET: 0x005528C0
 // FUNCTION: fn_51721
 void EulerToQuaternion(RotationQuaternion& result, float yaw, float pitch, float roll) {
-  const float sinYaw = ClientSin(yaw * 0.5f);
-  const float sinPitch = ClientSin(pitch * 0.5f);
-  const float sinRoll = ClientSin(roll * 0.5f);
-  const float cosYaw = ClientCos(yaw * 0.5f);
-  const float cosPitch = ClientCos(pitch * 0.5f);
-  const float cosRoll = ClientCos(roll * 0.5f);
+  const float halfYaw = yaw * 0.5f;
+  const float sinYaw = ClientSin(halfYaw);
+  const float halfPitch = pitch * 0.5f;
+  const float sinPitch = ClientSin(halfPitch);
+  const float halfRoll = roll * 0.5f;
+  const float sinRoll = ClientSin(halfRoll);
+  const float cosYaw = ClientCos(halfYaw);
+  const float cosPitch = ClientCos(halfPitch);
+  const float cosRoll = ClientCos(halfRoll);
 
   result.x = sinRoll * cosPitch * cosYaw - cosRoll * sinPitch * sinYaw;
   result.y = cosRoll * sinPitch * cosYaw + sinRoll * cosPitch * sinYaw;
