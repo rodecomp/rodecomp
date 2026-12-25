@@ -1797,6 +1797,10 @@ static __forceinline void ShortenPair(char* buffer, const char* source) {
 static __forceinline void CopyCharsetPrefix(char* destination) {
   std::strcpy(destination, g_serverLanguage->Prefix(false));
 }
+// INLINED
+static __forceinline void CopySkillName(char* destination, int skill) {
+  std::strcpy(destination, CSkillInfo::DisplayName(skill));
+}
 // OFFSET: 0x00CF10B0
 // FUNCTION: fn_45487
 int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, int argument4) {
@@ -1902,7 +1906,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     if (argument1 == WE_MALE || argument1 == WE_FEMALE) {
       const std::string actorName = g_modeMgr.GetGameMode()->ActorName(argument3);
       CopyText(text, actorName.c_str());
-      CopyText(skillName, CSkillInfo::DisplayName(argument1));
+      CopySkillName(skillName, argument1);
       if (g_serviceType == ServiceKorea) {
         std::strcat(skillName, " \xA2\xBD");
       }
@@ -1913,7 +1917,7 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
       break;
     } else if (callPartner) {
       wsprintfA(text, "%s", this->coupleName);
-      CopyText(skillName, CSkillInfo::DisplayName(argument1));
+      CopySkillName(skillName, argument1);
       if (g_serviceType == ServiceKorea) {
         std::strcat(skillName, " \xA2\xBD");
       }
