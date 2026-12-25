@@ -165,9 +165,7 @@ struct NaviLink {
 struct NaviDataEntry {
   NaviDataEntry();
 
-  // OFFSET: 0x00B88090
-  // FUNCTION: fn_19362
-  NaviDataEntry(int previous, CNavi_Link* link, int cost) : previous(previous), link(link), cost(cost) {}
+  NaviDataEntry(int previous, CNavi_Link* link, int cost);
 
   // INLINED
   ~NaviDataEntry() {

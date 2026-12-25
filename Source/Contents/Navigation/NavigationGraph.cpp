@@ -496,6 +496,11 @@ int CNaviData::ObjectCount() const {
   return static_cast<int>(this->objects.size());
 }
 
+// OFFSET: 0x00B88090
+// FUNCTION: fn_19362
+NaviDataEntry::NaviDataEntry(int previous, CNavi_Link* link, int cost) : previous(previous), link(link), cost(cost) {
+}
+
 // OFFSET: 0x00B880B0
 // FUNCTION: fn_19363
 NaviDataEntry::NaviDataEntry() : previous(-1), link(nullptr), cost(0) {
