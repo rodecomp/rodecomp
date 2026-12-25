@@ -3763,8 +3763,7 @@ static __forceinline bool IsServantEmitterAlive(CEZ2STRParticle* emitter) {
     return true;
   }
 
-  const float frames = static_cast<float>(emitter->elapsedFrames);
-  return emitter->life * 60.0f > frames;
+  return emitter->life * 60.0f > static_cast<float>(emitter->elapsedFrames);
 }
 
 // INLINED
@@ -3775,15 +3774,20 @@ static __forceinline vector3d TransformServantPoint(const matrix& transform, con
 }
 
 // INLINED
-static __forceinline vector3d TransformServantEmitterPoint(const matrix& transform, const vector3d& point) {
+static __forceinline void TransformServantEmitterPoint(vector3d& out, const vector3d& point, const matrix& transform) {
   const float x = point.x;
   const float y = point.y;
   const float z = point.z;
-  vector3d result;
-  result.x = x * transform.m[0][0] + y * transform.m[1][0] + z * transform.m[2][0] + transform.m[3][0];
-  result.y = x * transform.m[0][1] + y * transform.m[1][1] + z * transform.m[2][1] + transform.m[3][1];
-  result.z = x * transform.m[0][2] + y * transform.m[1][2] + z * transform.m[2][2] + transform.m[3][2];
-  return result;
+  const vector3d result = {x * transform.m[0][0] + y * transform.m[1][0] + z * transform.m[2][0] + transform.m[3][0],
+                           x * transform.m[0][1] + y * transform.m[1][1] + z * transform.m[2][1] + transform.m[3][1],
+                           x * transform.m[0][2] + y * transform.m[1][2] + z * transform.m[2][2] + transform.m[3][2]};
+  out = result;
+}
+
+// INLINED
+static __forceinline void ReleaseServantEmitter(CEZ2STRParticle*& emitter) {
+  FreeParticle(emitter);
+  emitter = nullptr;
 }
 
 // OFFSET: 0x00724C90
@@ -3793,15 +3797,13 @@ __forceinline void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter
     return;
   }
 
-  vector3d origin = this->positionVector;
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  const matrix& view = mode->camera->frame.view;
-  vector3d viewPosition = TransformServantEmitterPoint(view, origin);
-  mode = g_modeMgr.GetGameMode();
-  const matrix& inverse = mode->camera->frame.inverse;
+  const vector3d origin = this->positionVector;
+  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+  vector3d viewPosition;
+  TransformServantEmitterPoint(viewPosition, origin, view);
+  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
   viewPosition += this->offsets[column];
-  vector3d& position = emitter->position;
-  position = TransformServantEmitterPoint(inverse, viewPosition);
+  TransformServantEmitterPoint(emitter->position, viewPosition, inverse);
   emitter->Process(0.0f, 0.0f, 0.0f);
   ++emitter->elapsedFrames;
 }
@@ -3822,26 +3824,28 @@ int CServantWeaponEffect::WeaponCount() {
 // FUNCTION: fn_07405
 void CServantWeaponEffect::OnProcess() {
   for (int column = 0; column < 5; ++column) {
-    CEZ2STRParticle* weapon = this->emitters[0][column];
-    this->ProcessEmitter(weapon, column);
+    CEZ2STRParticle* emitter = this->emitters[0][column];
+    this->ProcessEmitter(emitter, column);
 
     if (this->emitters[1][column] != nullptr) {
-      CEZ2STRParticle* emitter = this->emitters[1][column];
-      if (IsServantEmitterAlive(emitter) == true) {
-        this->ProcessEmitter(emitter, column);
+      CEZ2STRParticle*& weapon = this->emitters[1][column];
+      if (IsServantEmitterAlive(weapon) == true) {
+        this->ProcessEmitter(weapon, column);
       } else {
-        FreeParticle(emitter);
-        this->emitters[1][column] = nullptr;
+        if (weapon) {
+          FreeParticle(weapon);
+        }
+        weapon = nullptr;
         this->SetLoop(column);
       }
     }
 
-    if (this->emitters[2][column] != nullptr) {
-      if (IsServantEmitterAlive(this->emitters[2][column]) == true) {
-        this->ProcessEmitter(this->emitters[2][column], column);
+    emitter = this->emitters[2][column];
+    if (emitter != nullptr) {
+      if (IsServantEmitterAlive(emitter) == true) {
+        this->ProcessEmitter(emitter, column);
       } else {
-        FreeParticle(this->emitters[2][column]);
-        this->emitters[2][column] = nullptr;
+        ReleaseServantEmitter(this->emitters[2][column]);
       }
     }
   }
