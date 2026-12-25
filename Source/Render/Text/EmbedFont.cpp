@@ -17,6 +17,8 @@ CEmbedFont::CEmbedFont() {
   this->Reset();
 }
 
+// OFFSET: 0x00ADCCA0
+// FUNCTION: fn_17936
 CEmbedFont::~CEmbedFont() {
   this->UnloadModule();
 }
