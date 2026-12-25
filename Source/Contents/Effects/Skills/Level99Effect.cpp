@@ -116,45 +116,42 @@ void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
   const float radius = g_sinTable[index * 9] * particle->speedParameter;
   const float baseAngle = particle->angle;
   const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * index + baseAngle) % 360;
-  const int ringTilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
-  const float spread = radius * g_cosTable[ringTilt];
-  const float height = radius * g_sinTable[ringTilt];
+  const float spread = radius * g_cosTable[particle->phaseParameter];
+  const float height = radius * g_sinTable[particle->phaseParameter];
   const float offsetX = spread * cosine;
   const float offsetZ = spread * sine;
 
-  EffectPoint points[2];
-  const vector3d direction = {cosine, 0.0f, sine};
-  points[0].x = direction.x * particle->scale;
-  points[0].y = direction.y;
-  points[0].z = direction.z * particle->scale;
-  const EffectPoint inner = points[0];
-  points[1] = {inner.x + offsetX, inner.y - height, inner.z + offsetZ};
-  auto& vertices = particle->vertices;
-  vertices[3].y = points[0].y;
-  vertices[1].y = points[1].y;
-  vertices[3].x = points[0].x;
-  vertices[3].z = points[0].z;
-  vertices[1].x = points[1].x;
-  vertices[1].z = points[1].z;
-  EffectPoint& lastInner = this->previousRingPoints[0];
-  EffectPoint& lastOuter = this->previousRingPoints[1];
+  vector3d points[2];
+  vector3d& inner = points[0];
+  vector3d& outer = points[1];
+  RenderVertex& vertex0 = particle->vertices[0];
+  RenderVertex& vertex1 = particle->vertices[1];
+  RenderVertex& vertex2 = particle->vertices[2];
+  RenderVertex& vertex3 = particle->vertices[3];
+  const vector3d start(cosine * particle->scale, 0.0f, sine * particle->scale);
+  inner = start;
+  outer.x = start.x + offsetX;
+  outer.y = start.y - height;
+  outer.z = start.z + offsetZ;
+  vertex1.x = outer.x;
+  vertex1.y = outer.y;
+  vertex1.z = outer.z;
+  vertex3.x = inner.x;
+  vertex3.y = inner.y;
+  vertex3.z = inner.z;
   if (index != 0) {
-    vertices[0].x = lastOuter.x;
-    vertices[0].y = lastOuter.y;
-    vertices[0].z = lastOuter.z;
-    vertices[2].x = lastInner.x;
-    vertices[2].y = lastInner.y;
-    vertices[2].z = lastInner.z;
+    vertex0.x = this->previousRingPoints[1].x;
+    vertex0.y = this->previousRingPoints[1].y;
+    vertex0.z = this->previousRingPoints[1].z;
+    vertex2.x = this->previousRingPoints[0].x;
+    vertex2.y = this->previousRingPoints[0].y;
+    vertex2.z = this->previousRingPoints[0].z;
   }
 
-  lastInner.x = points[0].x;
-  lastInner.y = points[0].y;
-  lastInner.z = points[0].z;
-  lastOuter.x = points[1].x;
-  lastOuter.y = points[1].y;
-  lastOuter.z = points[1].z;
+  this->previousRingPoints[0] = inner;
+  this->previousRingPoints[1] = outer;
 }
 
 // OFFSET: 0x00B6AA60

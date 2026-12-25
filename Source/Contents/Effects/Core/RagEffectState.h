@@ -9,13 +9,12 @@
 #include "Utility/Math/Vector3d.h"
 
 class CRes;
-struct EffectPrimitiveState;
 struct CEffectPrim;
 class CAbleToMakeEffect;
 
 struct RagEffectSegment {
-  /* 0000 */ ZeroVector3d pos;
-  /* 000C */ ZeroVector3d deltaPos;
+  /* 0000 */ vector3d pos;
+  /* 000C */ vector3d deltaPos;
   /* 0018 */ float longitude;
   /* 001C */ float latitude;
   /* 0020 */ matrix mat;

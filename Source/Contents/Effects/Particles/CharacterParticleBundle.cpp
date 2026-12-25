@@ -93,17 +93,6 @@ auto std::vector<EZ2STREmitter*, std::allocator<EZ2STREmitter*>>::_Emplace_reall
   return _Newvec + _Whereoff;
 }
 
-namespace {
-
-  // INLINED
-  static __forceinline vector3d TransformPoint(const matrix& transform, const vector3d point) {
-    return vector3d{point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9],
-                    point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10],
-                    point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11]};
-  }
-
-}
-
 // OFFSET: 0x0040BD60
 // FUNCTION: fn_49172
 // GLOBAL: gl_24870
@@ -125,12 +114,15 @@ void CChopChopClawMarks::UpdateParticlePosition(CEZ2STRParticle* particle) {
   if (particle) {
     const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
     const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-    const vector3d origin = this->positionVector;
-    vector3d camera = TransformPoint(view, origin);
-    camera.x += this->offsetX;
-    camera.y -= this->offsetY;
-    camera += particle->offset;
-    particle->position = TransformPoint(inverse, camera);
+    const vector3d position = this->positionVector;
+    vector3d viewPosition;
+    viewPosition.MatrixMult(position, view);
+    viewPosition.x += this->offsetX;
+    viewPosition.y -= this->offsetY;
+    viewPosition += particle->offset;
+    vector3d worldPosition;
+    worldPosition.MatrixMult(viewPosition, inverse);
+    particle->position = worldPosition;
   }
 }
 

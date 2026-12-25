@@ -1,17 +1,10 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Render/Projection/RenderProjection.h"
 #include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
-#include <cstdlib>
-
-
-// INLINED
-static int Random(int range) {
-  const int value = std::rand() % range;
-  return value >= 0 ? value : 0;
-}
 
 // INLINED
 static void SetBladeCorner(vector3d& corner, int angle, const EffectPrimitiveSlot& slot) {
@@ -29,11 +22,11 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life != 1 || this->state.slots[ec].alphaB <= 0) {
+    if (this->slots[ec].life != 1 || this->slots[ec].alphaB <= 0) {
       continue;
     }
 
-    EffectPrimitiveSlot& slot = this->state.slots[static_cast<short>(ec)];
+    EffectPrimitiveSlot& slot = this->slots[static_cast<short>(ec)];
     float tilt = slot.height[tiltHeightIndex];
     const int angle1 = slot.fullDisplayAngle;
     float radius = slot.distance;
@@ -63,7 +56,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     const int angle4 = angle + (angle + 90 < 360 ? 90 : -270);
     vec4.x = radius * g_cosTable[angle4];
     vec4.z = radius * g_sinTable[angle4];
-    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
     vec1 += slot.vecBNow;
     vec2 += slot.vecBNow;
@@ -103,7 +96,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
 __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   matrix& wtm, int* rpCnt, float scale, short slotIndex, short pw, unsigned char red, unsigned char green, unsigned char blue
 ) {
-  EffectPrimitiveSlot& slot = this->state.slots[slotIndex];
+  EffectPrimitiveSlot& slot = this->slots[slotIndex];
   const float distance = slot.distance;
   const float scaled = distance * scale;
   float tilt = slot.height[8];
@@ -147,7 +140,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   vec3.z = radius * g_sinTable[angle3];
   vec4.x = radius * g_cosTable[angle4];
   vec4.z = radius * g_sinTable[angle4];
-  this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+  this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
   vec1.x = slot.vecBNow.x + vec1.x;
   vec1.y = slot.vecBNow.y + vec1.y;
@@ -190,50 +183,50 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
 // OFFSET: 0x00BF27D0
 // FUNCTION: fn_19990
 void CEffectPrim::RenderTrailingArc(matrix& wtm) {
-  ZeroVector3d prevT;
-  ZeroVector3d prevB;
-  ZeroVector3d curB;
-  ZeroVector3d curT;
+  vector3d prevT;
+  vector3d prevB;
+  vector3d curB;
+  vector3d curT;
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life != 1 || this->state.slots[ec].process <= 0) {
+    if (this->slots[ec].life != 1 || this->slots[ec].process <= 0) {
       continue;
     }
 
-    const int texture = this->state.slots[ec].process % this->state.totalTexture;
-    const int step = this->state.slots[ec].fullDisplayAngle / 20;
+    const int texture = this->slots[ec].process % this->totalTexture;
+    const int step = this->slots[ec].fullDisplayAngle / 20;
     int i = 0;
-    for (int offset = 0; offset <= this->state.slots[ec].fullDisplayAngle; offset += step) {
-      int angle = offset + this->state.slots[ec].rotStart;
+    for (int offset = 0; offset <= this->slots[ec].fullDisplayAngle; offset += step) {
+      int angle = offset + this->slots[ec].rotStart;
       angle %= 360;
-      if (this->state.slots[ec].fullDisplayAngle == 360 && i == 20) {
-        angle = this->state.slots[ec].rotStart;
+      if (this->slots[ec].fullDisplayAngle == 360 && i == 20) {
+        angle = this->slots[ec].rotStart;
       }
 
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
-      curB.x = cosine * this->state.slots[ec].distance;
-      curB.z = sine * this->state.slots[ec].distance;
+      curB.x = cosine * this->slots[ec].distance;
+      curB.z = sine * this->slots[ec].distance;
       curB.y = 0.0f;
 
-      const int riseAngle = this->state.slots[ec].riseAngle;
-      const float height = this->state.slots[ec].height[i];
+      const int riseAngle = this->slots[ec].riseAngle;
+      const float height = this->slots[ec].height[i];
       const float radial = g_cosTable[riseAngle] * height;
       const float vertical = g_sinTable[riseAngle] * height;
       curT.x = curB.x + cosine * radial;
       curT.z = curB.z + sine * radial;
       curT.y = -vertical;
 
-      const vector3d& displacement = this->state.slots[0].vecTNow;
+      const vector3d& displacement = this->slots[0].vecTNow;
       curB.x -= displacement.x * 0.75f;
       curB.z -= displacement.z * 0.75f;
       curT.x -= displacement.x;
       curT.z -= displacement.z;
 
       if (i > 0) {
-        this->state.size = this->state.slots[ec].vecTPre.x;
-        this->RenderTeiRect(&rpCnt, i - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, prevB, curB, curT, prevT, wtm, static_cast<char>(texture));
+        this->size = this->slots[ec].vecTPre.x;
+        this->RenderTeiRect(&rpCnt, i - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, prevB, curB, curT, prevT, wtm, static_cast<char>(texture));
       }
 
       ++i;
@@ -259,119 +252,119 @@ void CEffectPrim::RenderBladeQuads(matrix& wtm) {
   vector3d vec3{};
   int rpCnt = 0;
 
-  const int slotCount = sizeof(this->state.slots) / sizeof(this->state.slots[0]);
+  const int slotCount = sizeof(this->slots) / sizeof(this->slots[0]);
   for (int ec = 0; ec < slotCount; ++ec) {
-    if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0) {
-      angle = this->state.slots[ec].riseAngle - 2;
+    if (this->slots[ec].life == 1 && this->slots[ec].alphaB > 0) {
+      angle = this->slots[ec].riseAngle - 2;
       if (angle < 0) {
         angle += 360;
       }
       cosine = g_cosTable[angle];
       sine = g_sinTable[angle];
-      vec1.x = cosine * this->state.slots[ec].distance;
-      vec1.z = sine * this->state.slots[ec].distance;
+      vec1.x = cosine * this->slots[ec].distance;
+      vec1.z = sine * this->slots[ec].distance;
       radial = vec1.x;
-      cosine = g_cosTable[this->state.slots[ec].rotStart];
-      sine = g_sinTable[this->state.slots[ec].rotStart];
+      cosine = g_cosTable[this->slots[ec].rotStart];
+      sine = g_sinTable[this->slots[ec].rotStart];
       vec1.x = cosine * radial;
       vec1.y = sine * radial;
-      vec1.y += this->state.slots[ec].height[0];
+      vec1.y += this->slots[ec].height[0];
 
-      angle = this->state.slots[ec].riseAngle + 2;
+      angle = this->slots[ec].riseAngle + 2;
       if (angle >= 360) {
         angle -= 360;
       }
       cosine = g_cosTable[angle];
       sine = g_sinTable[angle];
-      vec2.x = cosine * this->state.slots[ec].distance;
-      vec2.z = sine * this->state.slots[ec].distance;
+      vec2.x = cosine * this->slots[ec].distance;
+      vec2.z = sine * this->slots[ec].distance;
       radial = vec2.x;
-      cosine = g_cosTable[this->state.slots[ec].rotStart];
-      sine = g_sinTable[this->state.slots[ec].rotStart];
+      cosine = g_cosTable[this->slots[ec].rotStart];
+      sine = g_sinTable[this->slots[ec].rotStart];
       vec2.x = cosine * radial;
       vec2.y = sine * radial;
-      vec2.y += this->state.slots[ec].height[0];
+      vec2.y += this->slots[ec].height[0];
 
-      angle = this->state.slots[ec].riseAngle - 182;
+      angle = this->slots[ec].riseAngle - 182;
       if (angle < 0) {
         angle += 360;
       }
       cosine = g_cosTable[angle];
       sine = g_sinTable[angle];
-      vec3.x = cosine * this->state.slots[ec].distance;
-      vec3.z = sine * this->state.slots[ec].distance;
+      vec3.x = cosine * this->slots[ec].distance;
+      vec3.z = sine * this->slots[ec].distance;
       radial = vec3.x;
-      cosine = g_cosTable[this->state.slots[ec].rotStart];
-      sine = g_sinTable[this->state.slots[ec].rotStart];
+      cosine = g_cosTable[this->slots[ec].rotStart];
+      sine = g_sinTable[this->slots[ec].rotStart];
       vec3.x = cosine * radial;
       vec3.y = sine * radial;
-      vec3.y += this->state.slots[ec].height[0];
+      vec3.y += this->slots[ec].height[0];
 
-      angle = this->state.slots[ec].riseAngle + 182;
+      angle = this->slots[ec].riseAngle + 182;
       if (angle >= 360) {
         angle -= 360;
       }
       cosine = g_cosTable[angle];
       sine = g_sinTable[angle];
-      vec4.x = cosine * this->state.slots[ec].distance;
-      vec4.z = sine * this->state.slots[ec].distance;
+      vec4.x = cosine * this->slots[ec].distance;
+      vec4.z = sine * this->slots[ec].distance;
       radial = vec4.x;
-      cosine = g_cosTable[this->state.slots[ec].rotStart];
-      sine = g_sinTable[this->state.slots[ec].rotStart];
+      cosine = g_cosTable[this->slots[ec].rotStart];
+      sine = g_sinTable[this->slots[ec].rotStart];
       vec4.x = cosine * radial;
       vec4.y = sine * radial;
-      vec4.y += this->state.slots[ec].height[0];
-      vec4 += this->state.slots[ec].vecBNow;
-      vec1 += this->state.slots[ec].vecBNow;
-      vec2 += this->state.slots[ec].vecBNow;
-      vec3 += this->state.slots[ec].vecBNow;
+      vec4.y += this->slots[ec].height[0];
+      vec4 += this->slots[ec].vecBNow;
+      vec1 += this->slots[ec].vecBNow;
+      vec2 += this->slots[ec].vecBNow;
+      vec3 += this->slots[ec].vecBNow;
 
-      if (this->state.slots[ec].flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[2] == BLADE_QUAD_WHITE_AND_YELLOW) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[2] == BLADE_QUAD_RED_AND_PINK) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[2] == BLADE_QUAD_PALE_BLUE_AND_BLUE) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      if (this->slots[ec].flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (this->slots[ec].flag1[2] == BLADE_QUAD_WHITE_AND_YELLOW) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (this->slots[ec].flag1[2] == BLADE_QUAD_RED_AND_PINK) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (this->slots[ec].flag1[2] == BLADE_QUAD_PALE_BLUE_AND_BLUE) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
 
-      angle = this->state.slots[ec].riseAngle - 8;
+      angle = this->slots[ec].riseAngle - 8;
       if (angle < 0) {
         angle += 360;
       }
-      SetBladeCorner(vec1, angle, this->state.slots[ec]);
+      SetBladeCorner(vec1, angle, this->slots[ec]);
 
-      angle = this->state.slots[ec].riseAngle + 8;
+      angle = this->slots[ec].riseAngle + 8;
       if (angle >= 360) {
         angle -= 360;
       }
-      SetBladeCorner(vec2, angle, this->state.slots[ec]);
+      SetBladeCorner(vec2, angle, this->slots[ec]);
 
-      angle = this->state.slots[ec].riseAngle - 188;
+      angle = this->slots[ec].riseAngle - 188;
       if (angle < 0) {
         angle += 360;
       }
-      SetBladeCorner(vec3, angle, this->state.slots[ec]);
+      SetBladeCorner(vec3, angle, this->slots[ec]);
 
-      angle = this->state.slots[ec].riseAngle + 188;
+      angle = this->slots[ec].riseAngle + 188;
       if (angle >= 360) {
         angle -= 360;
       }
-      SetBladeCorner(vec4, angle, this->state.slots[ec]);
-      vec4 += this->state.slots[ec].vecBNow;
-      vec1 += this->state.slots[ec].vecBNow;
-      vec2 += this->state.slots[ec].vecBNow;
-      vec3 += this->state.slots[ec].vecBNow;
+      SetBladeCorner(vec4, angle, this->slots[ec]);
+      vec4 += this->slots[ec].vecBNow;
+      vec1 += this->slots[ec].vecBNow;
+      vec2 += this->slots[ec].vecBNow;
+      vec3 += this->slots[ec].vecBNow;
 
-      if (this->state.slots[ec].flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[2] == BLADE_QUAD_WHITE_AND_YELLOW) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[2] == BLADE_QUAD_RED_AND_PINK) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 166, 210, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      } else if (this->state.slots[ec].flag1[2] == BLADE_QUAD_PALE_BLUE_AND_BLUE) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      if (this->slots[ec].flag1[2] == BLADE_QUAD_CYAN_AND_RED) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (this->slots[ec].flag1[2] == BLADE_QUAD_WHITE_AND_YELLOW) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 250, 250, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (this->slots[ec].flag1[2] == BLADE_QUAD_RED_AND_PINK) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 166, 210, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      } else if (this->slots[ec].flag1[2] == BLADE_QUAD_PALE_BLUE_AND_BLUE) {
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
     }
   }
@@ -387,23 +380,23 @@ __declspec(safebuffers) void CEffectPrim::RenderGlowSquare(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life != 1) {
+    if (this->slots[ec].life != 1) {
       continue;
     }
 
-    vec1.x = this->state.slots[ec].distance * g_cosTable[45];
+    vec1.x = this->slots[ec].distance * g_cosTable[45];
     vec1.y = 0.0f;
-    vec1.z = this->state.slots[ec].distance * g_sinTable[45];
-    vec2.x = this->state.slots[ec].distance * g_cosTable[135];
+    vec1.z = this->slots[ec].distance * g_sinTable[45];
+    vec2.x = this->slots[ec].distance * g_cosTable[135];
     vec2.y = 0.0f;
-    vec2.z = this->state.slots[ec].distance * g_sinTable[135];
-    vec3.x = this->state.slots[ec].distance * g_cosTable[225];
+    vec2.z = this->slots[ec].distance * g_sinTable[135];
+    vec3.x = this->slots[ec].distance * g_cosTable[225];
     vec3.y = 0.0f;
-    vec3.z = this->state.slots[ec].distance * g_sinTable[225];
-    vec4.x = this->state.slots[ec].distance * g_cosTable[315];
+    vec3.z = this->slots[ec].distance * g_sinTable[225];
+    vec4.x = this->slots[ec].distance * g_cosTable[315];
     vec4.y = 0.0f;
-    vec4.z = this->state.slots[ec].distance * g_sinTable[315];
-    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+    vec4.z = this->slots[ec].distance * g_sinTable[315];
+    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
     vector3d base1;
     base1 = vec1;
@@ -413,33 +406,33 @@ __declspec(safebuffers) void CEffectPrim::RenderGlowSquare(matrix& wtm) {
     base3 = vec3;
     vector3d base4;
     base4 = vec4;
-    vector3d& vecBNow = this->state.slots[ec].vecBNow;
+    vector3d& vecBNow = this->slots[ec].vecBNow;
     vec1 = vector3d{vecBNow.x + vec1.x, vecBNow.y + vec1.y, vecBNow.z + vec1.z};
     vec2 = vector3d{vecBNow.x + vec2.x, vecBNow.y + vec2.y, vecBNow.z + vec2.z};
     vec3 = vector3d{vecBNow.x + vec3.x, vecBNow.y + vec3.y, vecBNow.z + vec3.z};
     vec4 = vector3d{vecBNow.x + vec4.x, vecBNow.y + vec4.y, vecBNow.z + vec4.z};
 
-    const int alpha = this->state.slots[ec].alphaB < 0 ? 0 : this->state.slots[ec].alphaB;
-    if (this->state.slots[ec].flag1[0] == 0) {
+    const int alpha = this->slots[ec].alphaB < 0 ? 0 : this->slots[ec].alphaB;
+    if (this->slots[ec].flag1[0] == 0) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
-    } else if (this->state.slots[ec].flag1[0] == 1) {
+    } else if (this->slots[ec].flag1[0] == 1) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 160, 160, 0.0f, 1.0f, 0.0f, 1.0f, 1);
-    } else if (this->state.slots[ec].flag1[0] == 2) {
+    } else if (this->slots[ec].flag1[0] == 2) {
       this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 90, 90, 0.0f, 1.0f, 0.0f, 1.0f, 1);
     }
 
-    vec1.x = base1.x * 1.1f + this->state.slots[ec].vecBNow.x;
-    vec1.y = base1.y * 1.1f + this->state.slots[ec].vecBNow.y;
-    vec1.z = base1.z * 1.1f + this->state.slots[ec].vecBNow.z;
-    vec2.x = base2.x * 1.1f + this->state.slots[ec].vecBNow.x;
-    vec2.y = base2.y * 1.1f + this->state.slots[ec].vecBNow.y;
-    vec2.z = base2.z * 1.1f + this->state.slots[ec].vecBNow.z;
-    vec3.x = base3.x * 1.1f + this->state.slots[ec].vecBNow.x;
-    vec3.y = base3.y * 1.1f + this->state.slots[ec].vecBNow.y;
-    vec3.z = base3.z * 1.1f + this->state.slots[ec].vecBNow.z;
-    vec4.x = base4.x * 1.1f + this->state.slots[ec].vecBNow.x;
-    vec4.y = base4.y * 1.1f + this->state.slots[ec].vecBNow.y;
-    vec4.z = base4.z * 1.1f + this->state.slots[ec].vecBNow.z;
+    vec1.x = base1.x * 1.1f + this->slots[ec].vecBNow.x;
+    vec1.y = base1.y * 1.1f + this->slots[ec].vecBNow.y;
+    vec1.z = base1.z * 1.1f + this->slots[ec].vecBNow.z;
+    vec2.x = base2.x * 1.1f + this->slots[ec].vecBNow.x;
+    vec2.y = base2.y * 1.1f + this->slots[ec].vecBNow.y;
+    vec2.z = base2.z * 1.1f + this->slots[ec].vecBNow.z;
+    vec3.x = base3.x * 1.1f + this->slots[ec].vecBNow.x;
+    vec3.y = base3.y * 1.1f + this->slots[ec].vecBNow.y;
+    vec3.z = base3.z * 1.1f + this->slots[ec].vecBNow.z;
+    vec4.x = base4.x * 1.1f + this->slots[ec].vecBNow.x;
+    vec4.y = base4.y * 1.1f + this->slots[ec].vecBNow.y;
+    vec4.z = base4.z * 1.1f + this->slots[ec].vecBNow.z;
     this->RenderTeiRect(&rpCnt, alpha, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 1, 1, 0.0f, 1.0f, 0.0f, 1.0f, 1);
   }
 }
@@ -465,36 +458,36 @@ void CEffectPrim::RenderArcWalls(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->state.slots[ec].life != 1) {
+    if (this->slots[ec].life != 1) {
       continue;
     }
 
-    const int step = this->state.slots[ec].fullDisplayAngle / 4;
+    const int step = this->slots[ec].fullDisplayAngle / 4;
     int i = 0;
-    for (int offset = 0; offset <= this->state.slots[ec].fullDisplayAngle; offset += step) {
-      int angle = this->state.slots[ec].rotStart + offset;
+    for (int offset = 0; offset <= this->slots[ec].fullDisplayAngle; offset += step) {
+      int angle = this->slots[ec].rotStart + offset;
       angle %= 360;
-      if (this->state.slots[ec].fullDisplayAngle == 360 && i == 4) {
-        angle = this->state.slots[ec].rotStart;
+      if (this->slots[ec].fullDisplayAngle == 360 && i == 4) {
+        angle = this->slots[ec].rotStart;
       }
 
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
-      curB.x = cosine * this->state.slots[ec].distance;
-      curB.z = sine * this->state.slots[ec].distance;
+      curB.x = cosine * this->slots[ec].distance;
+      curB.z = sine * this->slots[ec].distance;
       curB.y = 0.0f;
-      const float riseX = g_cosTable[this->state.slots[ec].riseAngle] * this->state.slots[ec].height[i];
-      const float riseY = g_sinTable[this->state.slots[ec].riseAngle] * this->state.slots[ec].height[i];
+      const float riseX = g_cosTable[this->slots[ec].riseAngle] * this->slots[ec].height[i];
+      const float riseY = g_sinTable[this->slots[ec].riseAngle] * this->slots[ec].height[i];
       curT.x = curB.x + cosine * riseX;
       curT.z = curB.z + sine * riseX;
       curT.y = -riseY;
-      curB += this->state.slots[ec].vecBNow;
-      curB += this->state.slots[ec].vecTPre;
-      curT += this->state.slots[ec].vecBNow;
-      curT += this->state.slots[ec].vecTPre;
+      curB += this->slots[ec].vecBNow;
+      curB += this->slots[ec].vecTPre;
+      curT += this->slots[ec].vecBNow;
+      curT += this->slots[ec].vecTPre;
 
       if (i > 0) {
-        this->RenderTeiRect(&rpCnt, this->state.slots[ec].alphaB / 5, prevB, curB, prevT, curT, wtm, 1, 0, 0, 255, 10, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB / 5, prevB, curB, prevT, curT, wtm, 1, 0, 0, 255, 10, 10, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       }
 
       ++i;
@@ -506,30 +499,30 @@ void CEffectPrim::RenderArcWalls(matrix& wtm) {
     }
 
     i = 0;
-    for (int offset = 0; offset <= this->state.slots[ec].fullDisplayAngle; offset += step) {
-      int angle = this->state.slots[ec].rotStart + 45 + offset;
+    for (int offset = 0; offset <= this->slots[ec].fullDisplayAngle; offset += step) {
+      int angle = this->slots[ec].rotStart + 45 + offset;
       angle %= 360;
-      if (this->state.slots[ec].fullDisplayAngle == 360 && i == 4) {
-        angle = this->state.slots[ec].rotStart;
+      if (this->slots[ec].fullDisplayAngle == 360 && i == 4) {
+        angle = this->slots[ec].rotStart;
       }
 
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];
-      curB.x = cosine * this->state.slots[ec].distance * 1.5f;
-      curB.z = sine * this->state.slots[ec].distance * 1.5f;
+      curB.x = cosine * this->slots[ec].distance * 1.5f;
+      curB.z = sine * this->slots[ec].distance * 1.5f;
       curB.y = 0.0f;
-      const float riseX = g_cosTable[this->state.slots[ec].riseAngle] * this->state.slots[ec].height[i];
-      const float riseY = g_sinTable[this->state.slots[ec].riseAngle] * this->state.slots[ec].height[i];
+      const float riseX = g_cosTable[this->slots[ec].riseAngle] * this->slots[ec].height[i];
+      const float riseY = g_sinTable[this->slots[ec].riseAngle] * this->slots[ec].height[i];
       curT.x = curB.x + cosine * riseX;
       curT.z = curB.z + sine * riseX;
       curT.y = -riseY;
-      curB += this->state.slots[ec].vecBNow;
-      curB += this->state.slots[ec].vecTPre;
-      curT += this->state.slots[ec].vecBNow;
-      curT += this->state.slots[ec].vecTPre;
+      curB += this->slots[ec].vecBNow;
+      curB += this->slots[ec].vecTPre;
+      curT += this->slots[ec].vecBNow;
+      curT += this->slots[ec].vecTPre;
 
       if (i > 0) {
-        this->RenderTeiRect(&rpCnt, i - 1, this->state.slots[ec].alphaB, this->state.slots[ec].alphaB, prevB, curB, curT, prevT, wtm, 0);
+        this->RenderTeiRect(&rpCnt, i - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, prevB, curB, curT, prevT, wtm, 0);
       }
 
       ++i;
@@ -545,17 +538,17 @@ void CEffectPrim::RenderArcWalls(matrix& wtm) {
 // OFFSET: 0x00BF2AC0
 // FUNCTION: fn_19991
 void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
-  ZeroVector3d vec1;
-  ZeroVector3d vec2;
-  ZeroVector3d vec3;
-  ZeroVector3d vec4;
-  ZeroVector3d vecA;
-  ZeroVector3d vecB;
+  vector3d vec1;
+  vector3d vec2;
+  vector3d vec3;
+  vector3d vec4;
+  vector3d vecA;
+  vector3d vecB;
   int rpCnt = 0;
-  ZeroVector3d bottoms[20];
-  ZeroVector3d bottomsCopy[20];
-  ZeroVector3d tops[20];
-  ZeroVector3d topsCopy[20];
+  vector3d bottoms[20];
+  vector3d bottomsCopy[20];
+  vector3d tops[20];
+  vector3d topsCopy[20];
   float radius;
   short angle;
   int alpha;
@@ -572,50 +565,48 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
   float speed;
 
   for (ec = 0; ec < 4; ++ec) {
-    for (i = 0; i < this->state.slots[ec].vecTNow.y; ++i) {
-      heightR[i] = Random(7) * 0.1f - 0.3f;
-      distXR[i] = Random(7) * 0.1f - 0.3f;
-      distZR[i] = Random(7) * 0.1f - 0.3f;
+    for (i = 0; i < this->slots[ec].vecTNow.y; ++i) {
+      heightR[i] = SafeRandom(7) * 0.1f - 0.3f;
+      distXR[i] = SafeRandom(7) * 0.1f - 0.3f;
+      distZR[i] = SafeRandom(7) * 0.1f - 0.3f;
     }
 
-    if (this->state.slots[ec].life == 1 && this->state.slots[ec].alphaB > 0 && this->state.slots[ec].process > 0) {
-      for (j = 0; j < this->state.slots[ec].vecTNow.y; ++j) {
-        const float height1 = this->state.slots[ec].height[j];
+    if (this->slots[ec].life == 1 && this->slots[ec].alphaB > 0 && this->slots[ec].process > 0) {
+      for (j = 0; j < this->slots[ec].vecTNow.y; ++j) {
         speed = 0.0f;
-        if (height1 > 0.0f) {
-          rx = height1 / 90.0f;
-          rx *= this->state.slots[ec].distance;
+        if (this->slots[ec].height[j] > 0.0f) {
+          rx = this->slots[ec].height[j] / 90.0f;
+          rx *= this->slots[ec].distance;
           speed += rx;
         }
 
-        angle = static_cast<short>(height1);
-        vecA.y = -this->state.slots[ec].distance * g_sinTable[angle] * this->state.slots[ec].vecTNow.x;
-        vecA.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
-        vecA.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+        angle = static_cast<short>(this->slots[ec].height[j]);
+        vecA.y = -this->slots[ec].distance * g_sinTable[angle] * this->slots[ec].vecTNow.x;
+        vecA.x = speed * g_cosTable[this->slots[ec].riseAngle];
+        vecA.z = speed * g_sinTable[this->slots[ec].riseAngle];
         vecA.y += heightR[j] - 2.0f;
         vecA.x += distXR[j];
         vecA.z += distZR[j];
 
-        const float height2 = this->state.slots[ec].height[j + 1];
         speed = 0.0f;
-        if (height2 > 0.0f) {
-          rx = height2 / 90.0f;
-          rx *= this->state.slots[ec].distance;
+        if (this->slots[ec].height[j + 1] > 0.0f) {
+          rx = this->slots[ec].height[j + 1] / 90.0f;
+          rx *= this->slots[ec].distance;
           speed += rx;
         }
 
-        angle = static_cast<short>(height2);
-        vecB.y = -this->state.slots[ec].distance * g_sinTable[angle] * this->state.slots[ec].vecTNow.x;
-        vecB.x = speed * g_cosTable[this->state.slots[ec].riseAngle];
-        vecB.z = speed * g_sinTable[this->state.slots[ec].riseAngle];
+        angle = static_cast<short>(this->slots[ec].height[j + 1]);
+        vecB.y = -this->slots[ec].distance * g_sinTable[angle] * this->slots[ec].vecTNow.x;
+        vecB.x = speed * g_cosTable[this->slots[ec].riseAngle];
+        vecB.z = speed * g_sinTable[this->slots[ec].riseAngle];
         vecB.y += heightR[j + 1] - 2.0f;
         vecB.x += distXR[j + 1];
         vecB.z += distZR[j + 1];
 
         this->Get_Angle(vecA.x - vecB.x, vecA.z - vecB.z, &angle);
 
-        vecA += this->state.slots[ec].vecBNow;
-        vecB += this->state.slots[ec].vecBNow;
+        vecA += this->slots[ec].vecBNow;
+        vecB += this->slots[ec].vecBNow;
 
         angle += 90;
         if (angle >= 360) {
@@ -624,7 +615,7 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
 
         if (j > 0 && j < 19) {
           for (i = 0; i <= 3; ++i) {
-            radius = this->state.slots[ec].maxHeight;
+            radius = this->slots[ec].maxHeight;
             rx = radius * g_cosTable[i * 120];
             ry = radius * g_sinTable[i * 120];
             tx = rx;
@@ -642,10 +633,10 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
             vec4.z += rz;
 
             if (i > 0) {
-              alpha = this->state.slots[ec].alphaB - j * 5;
+              alpha = this->slots[ec].alphaB - j * 5;
               if (alpha > 0 && ec == 0) {
-                if (this->state.slots[ec].fullDisplayAngle == 3) {
-                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, Random(51), Random(26) + 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                if (this->slots[ec].fullDisplayAngle == 3) {
+                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, SafeRandom(51), SafeRandom(26) + 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
                 } else {
                   this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, j * 3, j * 3, 0.0f, 1.0f, 0.0f, 1.0f, 0);
                 }
@@ -657,7 +648,7 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
           }
 
           if (ec > 0) {
-            alpha = this->state.slots[ec].alphaB;
+            alpha = this->slots[ec].alphaB;
             if (ec == 1) {
               alpha /= 3;
             } else if (ec == 2) {

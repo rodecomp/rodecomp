@@ -6,7 +6,7 @@
 
 namespace {
   // INLINED
-  void Normalize(ZeroVector3d& vector) {
+  void Normalize(vector3d& vector) {
     const float squared = (vector.x * vector.x + vector.y * vector.y) + vector.z * vector.z;
     const float inverse = 1.0f / SquareRoot(squared);
 
@@ -59,7 +59,7 @@ ModelMesh::~ModelMesh() {
 // FUNCTION: fn_02011
 void ModelMesh::CalculateNormals() {
   if (!this->faceNormals) {
-    this->faceNormals = new ZeroVector3d[this->faceCount];
+    this->faceNormals = new vector3d[this->faceCount];
   }
 
   for (int index = 0; index < this->faceCount; ++index) {
@@ -88,7 +88,7 @@ void ModelMesh::CalculateNormals() {
   }
 
   if (!this->vertexNormals) {
-    this->vertexNormals = new ZeroVector3d[this->faceCount * 3];
+    this->vertexNormals = new vector3d[this->faceCount * 3];
   }
 
   for (int index = 0; index < this->faceCount; ++index) {
@@ -101,8 +101,8 @@ void ModelMesh::CalculateNormals() {
         const ModelFace& other = this->faces[*it];
         for (auto group = face.smoothing.begin(); group != face.smoothing.end(); ++group) {
           if (other.smoothing.end() != std::find(other.smoothing.begin(), other.smoothing.end(), *group)) {
-            const ZeroVector3d& faceNormal = this->faceNormals[*it];
-            ZeroVector3d& normal = this->vertexNormals[index * 3 + corner];
+            const vector3d& faceNormal = this->faceNormals[*it];
+            vector3d& normal = this->vertexNormals[index * 3 + corner];
             normal.x = normal.x + faceNormal.x;
             normal.y = faceNormal.y + normal.y;
             normal.z = faceNormal.z + normal.z;

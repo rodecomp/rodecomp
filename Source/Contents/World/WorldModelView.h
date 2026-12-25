@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <list>
 
+#include "Utility/Math/Vector3d.h"
+
 enum ModelViewVisibility : int {
   MODEL_VIEW_OUTSIDE = 0,
   MODEL_VIEW_INSIDE = 1,
@@ -14,19 +16,9 @@ struct OrientedBounds;
 struct WorldSpatialTree;
 class C3dGround15;
 
-struct PlaneNormal {
-  // INLINED
-  PlaneNormal() : x(0.0f), y(0.0f), z(0.0f) {
-  }
-
-  /* 0000 */ float x;
-  /* 0004 */ float y;
-  /* 0008 */ float z;
-};
-
 struct ModelViewPlanes {
   /* 0010 */ float planes[6][4];
-  /* 0070 */ PlaneNormal normals[6];
+  /* 0070 */ vector3d normals[6];
 };
 
 struct WorldViewSpatial {

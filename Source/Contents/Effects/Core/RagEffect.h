@@ -472,7 +472,6 @@ struct CRagEffect : CRenderObject {
   void TurnUndead();
   void WaterBallBurst();
 
-  void ErasePrimitiveRange(std::list<EffectPrimitiveState*>::iterator* out, std::list<EffectPrimitiveState*>::iterator first, std::list<EffectPrimitiveState*>::iterator last);
   void RedParticleSpray(int count);
   void Hit5();
   void Hit6();

@@ -59,10 +59,10 @@ public:
   /* 0002 */ unsigned char lightning;
   /* 0004 */ std::vector<std::pair<std::string, std::string>> mapWeathers;
   /* 0010 */ CAbleToMakeEffect* actor;
-  /* 0014 */ ZeroVector3d color;
-  /* 0020 */ ZeroVector3d targetColor;
-  /* 002C */ ZeroVector3d fog;
-  /* 0038 */ ZeroVector3d lightColor;
+  /* 0014 */ vector3d color;
+  /* 0020 */ vector3d targetColor;
+  /* 002C */ vector3d fog;
+  /* 0038 */ vector3d lightColor;
   /* 0044 */ CRagEffect* effect;
   /* 0048 */ unsigned char padding_0048[0x10];
   /* 0058 */ int counter;

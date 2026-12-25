@@ -529,7 +529,7 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
 
   CEffectMgr* effects = g_effectMgr;
   float angleOffset[1] = {0.0f};
-  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(effectName), ZeroVector3d(), 0, -1, 0, 0)) {
+  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(effectName), vector3d(), 0, -1, 0, 0)) {
     effect->SetDelay(static_cast<int>(scale));
     if (horizontal) {
       effect->SetFlipX(flag);
@@ -543,7 +543,7 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
   }
 
   effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("low_flight_bottom", 0x69FD1D9733D3CFC1ULL, bottomName)), ZeroVector3d(), 0, -1, 0, 0)) {
+  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("low_flight_bottom", 0x69FD1D9733D3CFC1ULL, bottomName)), vector3d(), 0, -1, 0, 0)) {
     effect->SetDelay(static_cast<int>(scale));
   }
 }

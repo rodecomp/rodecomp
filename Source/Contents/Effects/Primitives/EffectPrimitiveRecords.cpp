@@ -8,27 +8,27 @@
 // FUNCTION: fn_19768
 void CEffectPrim::InitSegment() {
   constexpr int colorChannelBits = 8;
-  for (int index = 0; index < this->state.numSegment; ++index) {
-    EffectPrimitiveRecord& record = this->state.records[index];
+  for (int index = 0; index < this->numSegment; ++index) {
+    EffectPrimitiveRecord& record = this->records[index];
     record.position = this->placement.position;
     for (int corner = 0; corner < 4; ++corner) {
-      record.corners[corner].x = this->state.segPos[corner].x;
-      record.corners[corner].y = this->state.segPos[corner].y;
-      record.corners[corner].z = this->state.segPos[corner].z;
+      record.corners[corner].x = this->segPos[corner].x;
+      record.corners[corner].y = this->segPos[corner].y;
+      record.corners[corner].z = this->segPos[corner].z;
     }
-    record.radius = this->state.radius;
-    record.scale = this->state.size;
-    record.angle = this->state.longitude;
-    std::memcpy(record.matrix, this->state.transform.values, sizeof(record.matrix));
-    record.alpha = this->state.alpha;
-    record.red = this->state.red;
-    record.green = this->state.green;
-    record.blue = this->state.blue;
+    record.radius = this->radius;
+    record.scale = this->size;
+    record.angle = this->longitude;
+    std::memcpy(record.matrix, this->transform.values, sizeof(record.matrix));
+    record.alpha = this->alpha;
+    record.red = this->red;
+    record.green = this->green;
+    record.blue = this->blue;
 
-    const int alpha = static_cast<int>(this->state.alpha);
-    record.color = static_cast<unsigned char>(this->state.blue) +
-                   ((static_cast<unsigned char>(this->state.green) +
-                     ((static_cast<unsigned char>(this->state.red) + (static_cast<std::uint32_t>(alpha) << colorChannelBits)) << colorChannelBits))
+    const int alpha = static_cast<int>(this->alpha);
+    record.color = static_cast<unsigned char>(this->blue) +
+                   ((static_cast<unsigned char>(this->green) +
+                     ((static_cast<unsigned char>(this->red) + (static_cast<std::uint32_t>(alpha) << colorChannelBits)) << colorChannelBits))
                     << colorChannelBits);
   }
 }

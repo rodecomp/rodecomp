@@ -3,20 +3,20 @@
 
 // INLINED
 static __forceinline void LimitAlpha(CEffectPrim& primitive) {
-  if ((primitive.state.pattern & 0x80u) != 0) {
-    if (primitive.state.alphaSpeed < 0.0f) {
-      if (primitive.state.alpha <= primitive.state.minAlpha) {
-        primitive.state.alphaSpeed *= -1.0f;
+  if ((primitive.pattern & 0x80u) != 0) {
+    if (primitive.alphaSpeed < 0.0f) {
+      if (primitive.alpha <= primitive.minAlpha) {
+        primitive.alphaSpeed *= -1.0f;
       }
-    } else if (primitive.state.alpha >= primitive.state.maxAlpha) {
-      primitive.state.alphaSpeed *= -1.0f;
+    } else if (primitive.alpha >= primitive.maxAlpha) {
+      primitive.alphaSpeed *= -1.0f;
     }
   }
 
-  if (primitive.state.isDisappear == 0 && primitive.state.duration - primitive.state.stateCnt > primitive.state.master->duration - primitive.state.master->stateCnt + 1) {
-    primitive.state.isDisappear = 1;
-    primitive.state.pattern &= ~0x80u;
-    primitive.state.alphaSpeed = -(primitive.state.alpha / static_cast<float>(primitive.state.master->duration - primitive.state.master->stateCnt));
+  if (primitive.isDisappear == 0 && primitive.duration - primitive.stateCnt > primitive.master->duration - primitive.master->stateCnt + 1) {
+    primitive.isDisappear = 1;
+    primitive.pattern &= ~0x80u;
+    primitive.alphaSpeed = -(primitive.alpha / static_cast<float>(primitive.master->duration - primitive.master->stateCnt));
   }
 }
 
@@ -25,56 +25,56 @@ static __forceinline void LimitAlpha(CEffectPrim& primitive) {
 void CEffectPrim::ProcessAlpha() {
   constexpr std::uint32_t colorChannelRadix = 256u;
   std::uint32_t pattern;
-  const float& speedRef = this->state.alphaSpeed;
+  const float& speedRef = this->alphaSpeed;
 
-  if (this->state.alphaCycle != 0) {
-    int index = this->state.colorCycleIndex;
+  if (this->alphaCycle != 0) {
+    int index = this->colorCycleIndex;
 
-    if (index < 0 || static_cast<std::uint32_t>(index) > this->state.chPoint.size() - 1) {
-      this->state.colorCycleIndex = 0;
+    if (index < 0 || static_cast<std::uint32_t>(index) > this->chPoint.size() - 1) {
+      this->colorCycleIndex = 0;
       index = 0;
     }
 
-    if (static_cast<float>(this->state.stateCnt) == this->state.chPoint[index]) {
-      this->state.alpha = this->state.chVal1[index];
-      this->state.maxAlpha = this->state.chVal2[index];
-      this->state.colorCycleIndex = index + 1;
+    if (static_cast<float>(this->stateCnt) == this->chPoint[index]) {
+      this->alpha = this->chVal1[index];
+      this->maxAlpha = this->chVal2[index];
+      this->colorCycleIndex = index + 1;
     }
 
     LimitAlpha(*this);
-    pattern = this->state.pattern;
+    pattern = this->pattern;
   } else {
-    if (this->state.alphaSpeedCycle != 0) {
-      int index = this->state.colorCycleIndex;
+    if (this->alphaSpeedCycle != 0) {
+      int index = this->colorCycleIndex;
 
-      if (index < 0 || static_cast<std::uint32_t>(index) >= this->state.chPoint.size()) {
-        this->state.colorCycleIndex = 0;
+      if (index < 0 || static_cast<std::uint32_t>(index) >= this->chPoint.size()) {
+        this->colorCycleIndex = 0;
         index = 0;
       }
 
-      if (static_cast<float>(this->state.stateCnt) == this->state.chPoint[index]) {
-        this->state.alphaSpeed = this->state.chVal1[index];
-        this->state.colorCycleIndex = index + 1;
+      if (static_cast<float>(this->stateCnt) == this->chPoint[index]) {
+        this->alphaSpeed = this->chVal1[index];
+        this->colorCycleIndex = index + 1;
       }
     }
 
     LimitAlpha(*this);
-    pattern = this->state.pattern;
+    pattern = this->pattern;
   }
 
-  if (this->state.stateCnt == this->state.fadeOutCnt) {
-    this->state.pattern = pattern & ~0x80u;
-    this->state.alphaSpeed = -(this->state.alpha / static_cast<float>(this->state.duration - this->state.stateCnt)) * this->state.alphaDelta;
+  if (this->stateCnt == this->fadeOutCnt) {
+    this->pattern = pattern & ~0x80u;
+    this->alphaSpeed = -(this->alpha / static_cast<float>(this->duration - this->stateCnt)) * this->alphaDelta;
   }
 
-  const float sum = speedRef + this->state.alpha;
-  auto& minAlphaRef = this->state.minAlpha;
+  const float sum = speedRef + this->alpha;
+  auto& minAlphaRef = this->minAlpha;
   const float minimum = minAlphaRef > sum ? minAlphaRef : sum;
-  const float bounded = this->state.maxAlpha < minimum ? this->state.maxAlpha : minimum;
-  this->state.alpha = bounded;
+  const float bounded = this->maxAlpha < minimum ? this->maxAlpha : minimum;
+  this->alpha = bounded;
   const int alpha = static_cast<int>(bounded);
   const auto color =
-    ((alpha * colorChannelRadix + static_cast<unsigned char>(this->state.red)) * colorChannelRadix + static_cast<unsigned char>(this->state.green)) * colorChannelRadix +
-    static_cast<unsigned char>(this->state.blue);
-  this->state.argb = color;
+    ((alpha * colorChannelRadix + static_cast<unsigned char>(this->red)) * colorChannelRadix + static_cast<unsigned char>(this->green)) * colorChannelRadix +
+    static_cast<unsigned char>(this->blue);
+  this->argb = color;
 }

@@ -170,10 +170,10 @@ public:
 
 static_assert(sizeof(ModelTextureKey) == 8);
 struct ModelVolume {
-  /* 0000 */ ZeroVector3d size;
-  /* 000C */ ZeroVector3d position;
-  /* 0018 */ ZeroVector3d rotation;
-  /* 0024 */ ZeroVector3d corners[8];
+  /* 0000 */ vector3d size;
+  /* 000C */ vector3d position;
+  /* 0018 */ vector3d rotation;
+  /* 0024 */ vector3d corners[8];
   /* 0084 */ matrix transform;
   /* 00B4 */ matrix inverseTransform;
   /* 00E4 */ int flag;

@@ -12,11 +12,6 @@
 
 namespace {
   // INLINED
-  inline vector3d operator+(const vector3d& a, const vector3d& b) {
-    return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
-  }
-
-  // INLINED
   __forceinline int ClampedRandom(int range) {
     const int value = rand() % range;
     return value >= 0 ? value : 0;
@@ -46,7 +41,7 @@ namespace {
 
   // INLINED
   __forceinline void FollowMaster(CEffectPrim& particle) {
-    const CRagEffect* master = particle.state.master;
+    const CRagEffect* master = particle.master;
     particle.placement.position = master->placement.position;
   }
 
@@ -56,7 +51,12 @@ namespace {
       return 0;
     }
 
-    return ClampedRandom(range);
+    int value = rand() % range;
+    if (value < 0) {
+      value = 0;
+    }
+
+    return value;
   }
 
   // INLINED

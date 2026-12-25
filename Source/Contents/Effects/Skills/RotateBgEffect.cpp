@@ -276,40 +276,30 @@ __forceinline void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
   const float offsetX = g_cosTable[particle->phaseParameter] * g_cosTable[angle];
   const float offsetZ = g_cosTable[particle->phaseParameter] * g_sinTable[angle];
 
-  EffectPoint points[2];
-  EffectPoint& innerEdge = points[0];
-  EffectPoint& outerEdge = points[1];
-  const vector3d start = {g_cosTable[angle] * particle->scale, -particle->animationParameter, g_sinTable[angle] * particle->scale};
-  innerEdge.x = start.x;
-  innerEdge.y = start.y;
-  innerEdge.z = start.z;
-  particle->vertices[3].x = innerEdge.x;
-  particle->vertices[3].y = innerEdge.y;
-  particle->vertices[3].z = innerEdge.z;
-
-  outerEdge.x = start.x + offsetX;
-  outerEdge.y = start.y - tiltSine;
-  outerEdge.z = start.z + offsetZ;
-  particle->vertices[1].x = outerEdge.x;
-  particle->vertices[1].y = outerEdge.y;
-  particle->vertices[1].z = outerEdge.z;
-
-  EffectPoint* previous = this->previousPoints;
+  RenderVertex* vertices = particle->vertices;
+  vector3d points[2];
+  points[0] = vector3d(g_cosTable[angle] * particle->scale, -particle->animationParameter, g_sinTable[angle] * particle->scale);
+  vertices[3].x = points[0].x;
+  vertices[3].y = points[0].y;
+  vertices[3].z = points[0].z;
+  points[1].x = points[0].x + offsetX;
+  points[1].y = points[0].y - tiltSine;
+  points[1].z = points[0].z + offsetZ;
+  vertices[1].x = points[1].x;
+  vertices[1].y = points[1].y;
+  vertices[1].z = points[1].z;
+  vector3d* previous = this->previousPoints;
   if (segment != 0) {
-    particle->vertices[0].x = previous[1].x;
-    particle->vertices[0].y = previous[1].y;
-    particle->vertices[0].z = previous[1].z;
-    particle->vertices[2].x = previous[0].x;
-    particle->vertices[2].y = previous[0].y;
-    particle->vertices[2].z = previous[0].z;
+    vertices[0].x = previous[1].x;
+    vertices[0].y = previous[1].y;
+    vertices[0].z = previous[1].z;
+    vertices[2].x = previous[0].x;
+    vertices[2].y = previous[0].y;
+    vertices[2].z = previous[0].z;
   }
 
-  previous[0].x = innerEdge.x;
-  previous[0].y = innerEdge.y;
-  previous[0].z = innerEdge.z;
-  previous[1].x = outerEdge.x;
-  previous[1].y = outerEdge.y;
-  previous[1].z = outerEdge.z;
+  previous[0] = points[0];
+  previous[1] = points[1];
 }
 
 // OFFSET: 0x00B73250

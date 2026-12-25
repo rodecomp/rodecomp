@@ -12,11 +12,6 @@
 
 #include <string>
 
-// INLINED
-static vector3d operator+(const vector3d& a, const vector3d& b) {
-  return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
-}
-
 // OFFSET: 0x00702960
 // FUNCTION: fn_46186
 CFuumaShouakuEffect::~CFuumaShouakuEffect() {

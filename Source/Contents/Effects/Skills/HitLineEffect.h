@@ -21,7 +21,7 @@ public:
   bool IsAlive() override;
 
   /* 00CC */ std::vector<CParticle*> particles;
-  /* 00D8 */ ZeroVector3d previous[2];
+  /* 00D8 */ vector3d previous[2];
 
 private:
   void CreateLines();

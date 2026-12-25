@@ -7,12 +7,6 @@
 // OFFSET: 0x00AC6450
 // FUNCTION: fn_17650
 WorldRayQuery::WorldRayQuery() {
-  this->origin.x = 0.0f;
-  this->origin.y = 0.0f;
-  this->origin.z = 0.0f;
-  this->direction.x = 0.0f;
-  this->direction.y = 0.0f;
-  this->direction.z = 0.0f;
 }
 
 // OFFSET: 0x00AC7C50

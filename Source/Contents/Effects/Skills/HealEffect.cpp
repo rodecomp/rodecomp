@@ -277,7 +277,7 @@ void CHealEffect::UpdateParticleVertices(CParticle* particle) {
 
   {
     const float scale = particle->scale;
-    EffectPoint points[4];
+    vector3d points[4];
 
     const int angle = particle->angleParameter;
     for (int i = 0; i < 4; ++i) {
@@ -459,12 +459,12 @@ __forceinline void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   const float rise = height * g_sinTable[particle->phaseParameter];
   const float offsetZ = height * g_cosTable[particle->phaseParameter] * sine;
 
-  EffectPoint points[2];
+  vector3d points[2];
   const float scale = particle->scale;
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
-  const EffectPoint& inner = points[0];
+  const vector3d& inner = points[0];
   points[1].x = points[0].x;
   points[1].x += offsetX;
   points[1].y = inner.y - rise;
@@ -478,8 +478,8 @@ __forceinline void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   particle->vertices[3].y = points[0].y;
   particle->vertices[3].z = points[0].z;
 
-  EffectPoint& lastInner = this->columnEdge[0];
-  EffectPoint& lastOuter = this->columnEdge[1];
+  vector3d& lastInner = this->columnEdge[0];
+  vector3d& lastOuter = this->columnEdge[1];
   if (segment != 0) {
     particle->vertices[0].x = lastOuter.x;
     particle->vertices[0].y = lastOuter.y;
@@ -520,12 +520,12 @@ __forceinline void CHealEffect::UpdateConeParticle(CParticle* particle) {
   const float rise = height * g_sinTable[particle->phaseParameter];
   const float offsetZ = height * g_cosTable[particle->phaseParameter] * sine;
 
-  EffectPoint points[2];
+  vector3d points[2];
   const float scale = particle->scale;
   points[0].x = scale * cosine;
   points[0].y = 0.0f;
   points[0].z = scale * sine;
-  const EffectPoint& inner = points[0];
+  const vector3d& inner = points[0];
   points[1].x = inner.x + offsetX;
   points[1].y = inner.y - rise;
   points[1].z = inner.z;
@@ -538,8 +538,8 @@ __forceinline void CHealEffect::UpdateConeParticle(CParticle* particle) {
   particle->vertices[3].y = points[0].y;
   particle->vertices[3].z = points[0].z;
 
-  EffectPoint& lastInner = this->coneEdge[0];
-  EffectPoint& lastOuter = this->coneEdge[1];
+  vector3d& lastInner = this->coneEdge[0];
+  vector3d& lastOuter = this->coneEdge[1];
   if (segment != 0) {
     particle->vertices[0].x = lastOuter.x;
     particle->vertices[0].y = lastOuter.y;
@@ -550,7 +550,7 @@ __forceinline void CHealEffect::UpdateConeParticle(CParticle* particle) {
   }
 
   for (int i = 0; i < 2; ++i) {
-    EffectPoint& edge = this->coneEdge[i];
+    vector3d& edge = this->coneEdge[i];
     edge.x = points[i].x;
     edge.y = points[i].y;
     edge.z = points[i].z;
@@ -708,7 +708,7 @@ void CHealEffect::Render() {
 
 // OFFSET: 0x00B69E30
 // FUNCTION: fn_19078
-void CHealEffect::RotateToCamera(EffectPoint* points) {
+void CHealEffect::RotateToCamera(vector3d* points) {
   const int yaw = 360 - static_cast<int>(g_modeMgr.GetGameMode()->camera->camera.yaw);
   const int pitch = (450 - static_cast<int>(g_modeMgr.GetGameMode()->camera->camera.pitch)) % 360;
 

@@ -92,8 +92,8 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   static ProjectedVertex legacyProjected[30000];
   const int vertexCount = this->mesh->vertexCount;
   const vector3d* meshVertices = this->mesh->vertices;
-  const ZeroVector3d lightColor = g_weatherEffect.lightColor;
-  const ZeroVector3d ambient = g_weatherEffect.fog;
+  const vector3d lightColor = g_weatherEffect.lightColor;
+  const vector3d ambient = g_weatherEffect.fog;
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();
@@ -218,8 +218,8 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
   static ProjectedVertex projected[30000];
   const vector3d* meshVertices = this->mesh->vertices;
   const int vertexCount = this->mesh->vertexCount;
-  const ZeroVector3d lightColor = g_weatherEffect.lightColor;
-  const ZeroVector3d ambient = g_weatherEffect.fog;
+  const vector3d lightColor = g_weatherEffect.lightColor;
+  const vector3d ambient = g_weatherEffect.fog;
 
   if (g_weatherEffect.enabled) {
     g_modeMgr.GetGameMode();
@@ -286,16 +286,13 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             }
           } else if (g_weatherEffect.enabled) {
             const int faceIndex = static_cast<int>(state - (faceState.empty() ? nullptr : &faceState[0]));
-
-            unsigned cornerOffset = 0;
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset] * lightColor.x);
-              color.green = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 1] * lightColor.y);
-              color.blue = static_cast<int>(this->faceValues[faceIndex * 9 + cornerOffset + 2] * lightColor.z);
+              color.red = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor.x);
+              color.green = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor.y);
+              color.blue = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor.z);
               output[corner].diffuseChannels = color;
-              cornerOffset += 3;
             }
           } else {
             for (int corner = 0; corner < 3; ++corner) {
@@ -351,7 +348,7 @@ static unsigned short g_modelCorderIndices[6][4] = {
 void C3dActor::DrawBounds(const float* matrix) {
   ProjectedVertex projected[8];
   for (int i = 0; i < sizeof(projected) / sizeof(projected[0]); ++i) {
-    const vector3d& corner = this->corners[i];
+    const vector3d& corner = this->oriented.corners[i];
     g_renderer->Project(&corner.x, matrix, projected[i]);
     projected[i].diffuse = 0xFFFFFFFF;
   }

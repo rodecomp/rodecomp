@@ -123,7 +123,7 @@ public:
   /* 00F0 */ RenderPrimitive primitive;
   /* 0198 */ matrix rotation;
   /* 01C8 */ matrix transform;
-  /* 01F8 */ RenderVertex vertices[4];
+  /* 01F8 */ RenderTriangleVertex vertices[4];
   /* 0278 */ vector3d corners[4];
   /* 02A8 */ int sourceBlend;
   /* 02AC */ int destinationBlend;
@@ -162,7 +162,9 @@ public:
   /* 3CC8 */ int m_clipLimit;
   /* 3CCC */ bool m_active[128];
   /* 3D4C */ int m_cursors[128];
-  /* 3F4C */ vector3d m_screen;
+  /* 3F4C */ float m_screenX;
+  /* 3F50 */ float m_screenY;
+  /* 3F54 */ float m_screenZ;
   /* 3F58 */ int m_frame;
   /* 3F5C */ unsigned char m_loop;
   /* 3F5D */ unsigned char m_hold = 0;
@@ -241,7 +243,7 @@ static_assert(sizeof(CParticle) == 0x2BC);
 static_assert(offsetof(CEZ2STRParticle, m_transforms) == 0x2C4);
 static_assert(offsetof(CEZ2STRParticle, m_finishedClips) == 0x3CC4);
 static_assert(offsetof(CEZ2STRParticle, m_cursors) == 0x3D4C);
-static_assert(offsetof(CEZ2STRParticle, m_screen) == 0x3F4C);
+static_assert(offsetof(CEZ2STRParticle, m_screenX) == 0x3F4C);
 static_assert(offsetof(CEZ2STRParticle, m_name) == 0x3F60);
 static_assert(offsetof(CEZ2STRParticle, m_texturePrefix) == 0x3F78);
 static_assert(offsetof(CEZ2STRParticle, m_endFrame) == 0x3F90);

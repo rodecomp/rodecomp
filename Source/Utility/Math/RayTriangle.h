@@ -8,7 +8,9 @@ struct ray3d {
   vector3d direction;
 };
 
-struct segment3d : ray3d {
+struct segment3d {
+  /* 0000 */ vector3d origin;
+  /* 000C */ vector3d direction;
   /* 0018 */ float length;
 };
 

@@ -261,13 +261,7 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
   for (auto it = this->lights.begin(); it != this->lights.end(); ++it) {
     CEZ2STRParticle* light = *it;
     if (light) {
-      vector3d lightPosition;
-      lightPosition = (*it)->origin;
-      lightPosition.y += this->positionVector.y;
-      lightPosition.x += this->positionVector.x;
-      lightPosition.z += this->positionVector.z;
-      vector3d from;
-      from = lightPosition;
+      vector3d from = (*it)->origin + this->positionVector;
 
       float fromReciprocalDepth = 0.0f;
       float toReciprocalDepth = 0.0f;
@@ -287,19 +281,14 @@ void CCaneOfEvilEyeEffect::UpdateLights() {
       light->m_angle = static_cast<float>(angle);
       light->m_scale = SquareRoot(distance) * 0.0044f;
 
-      vector3d position = {this->positionVector.x, this->positionVector.y, this->positionVector.z};
-      position += light->offset;
-
-      const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-      const float viewX = position.y * view[3] + position.x * view[0] + position.z * view[6] + view[9];
-      const float viewY = position.y * view[4] + position.x * view[1] + position.z * view[7] + view[10];
-      const float viewZ = position.y * view[5] + position.x * view[2] + position.z * view[8] + view[11];
-
-      const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
-      const vector3d world = {viewY * inverse[3] + viewX * inverse[0] + viewZ * inverse[6] + inverse[9],
-                              viewY * inverse[4] + viewX * inverse[1] + viewZ * inverse[7] + inverse[10],
-                              viewY * inverse[5] + viewX * inverse[2] + viewZ * inverse[8] + inverse[11]};
-      light->position = world;
+      vector3d position = light->offset + this->positionVector;
+      const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+      vector3d viewPosition;
+      viewPosition.MatrixMult(position, view);
+      const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+      vector3d worldPosition;
+      worldPosition.MatrixMult(viewPosition, inverse);
+      light->position = worldPosition;
       light->Process(0.0f, 0.0f, 0.0f);
     }
   }
@@ -329,20 +318,14 @@ __forceinline void CCaneOfEvilEyeEffect::RenderParticle(CEZ2STRParticle* particl
 // FUNCTION: fn_46281
 void CCaneOfEvilEyeEffect::ProcessParticle(CEZ2STRParticle* particle) {
   if (particle) {
-    vector3d position;
-    position = particle->offset;
-    position += this->positionVector;
-
-    const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
-    const vector3d viewPos = {position.y * view[3] + position.x * view[0] + position.z * view[6] + view[9],
-                              position.y * view[4] + position.x * view[1] + position.z * view[7] + view[10],
-                              position.y * view[5] + position.x * view[2] + position.z * view[8] + view[11]};
-
-    const float* inverse = g_modeMgr.GetGameMode()->camera->frame.inverse.values;
-    const vector3d world = {viewPos.y * inverse[3] + viewPos.x * inverse[0] + viewPos.z * inverse[6] + inverse[9],
-                            viewPos.y * inverse[4] + viewPos.x * inverse[1] + viewPos.z * inverse[7] + inverse[10],
-                            viewPos.y * inverse[5] + viewPos.x * inverse[2] + viewPos.z * inverse[8] + inverse[11]};
-    particle->position = world;
+    const vector3d position = this->positionVector + particle->offset;
+    const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+    vector3d viewPosition;
+    viewPosition.MatrixMult(position, view);
+    const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+    vector3d worldPosition;
+    worldPosition.MatrixMult(viewPosition, inverse);
+    particle->position = worldPosition;
     particle->Process(0.0f, 0.0f, 0.0f);
   }
 }

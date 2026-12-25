@@ -245,9 +245,6 @@ void C3dGrannyGameActor::SetAction(int animation, int, int repeat) {
 // OFFSET: 0x00CC5080
 // FUNCTION: fn_21173
 CGrannyCorpse3d::CGrannyCorpse3d(const char* name) {
-  this->position.x = 0.0f;
-  this->position.y = 0.0f;
-  this->position.z = 0.0f;
   this->alpha = 0xFF;
   this->instance = nullptr;
   this->control = nullptr;
@@ -542,7 +539,8 @@ void C3dGrannyGameActor::Render(int argument) {
 // FUNCTION: fn_50917
 void C3dGrannyGameActor::LaunchDragonSmoke(int mesh, const GrannyPNT332Vertex* source, int, int, int) {
   if (this->job == JT_ZOMBIE_DRAGON && mesh == 28) {
-    this->LaunchEffect(EF_DRAGONSMOKE, vector3d{source[64].position[0], source[64].position[1], source[64].position[2]}, -this->angle);
+    vector3d position(source[64].position[0], source[64].position[1], source[64].position[2]);
+    this->LaunchEffect(EF_DRAGONSMOKE, position, -this->angle);
   }
 }
 
@@ -785,7 +783,7 @@ void C3dGrannyGameActor::RenderShadowed(int argument) {
 
   ZeroVector3d position;
   auto* camera = mode->camera;
-  ZeroVector3d light;
+  vector3d light;
   camera->Forward(&light.x);
   const auto transformPoint = [](const matrix& transform, const vector3d& direction, vector3d& point) {
     point.x = direction.x * transform.values[0] + direction.y * transform.values[3] + direction.z * transform.values[6] + transform.values[9];

@@ -62,6 +62,15 @@ namespace {
     return result;
   }
 
+  struct CellCorner : vector3d {
+    // INLINED
+    void Set(float x, float y, float z) {
+      this->x = x;
+      this->y = y;
+      this->z = z;
+    }
+  };
+
   struct CellNormals {
     // OFFSET: 0x00ABD9A0
     // FUNCTION: fn_45866
@@ -213,10 +222,16 @@ void C3dGround15::Build(CGndRes& resource, const float* lightDirection, const fl
         cell.heights[corner] = record.heights[corner];
       }
 
-      cell.corners[0].Set(static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize);
-      cell.corners[1].Set(static_cast<float>(column + 1 - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize);
-      cell.corners[2].Set(static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row + 1 - this->height / 2) * this->cellSize);
-      cell.corners[3].Set(
+      reinterpret_cast<CellCorner&>(cell.corners[0]).Set(
+        static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize
+      );
+      reinterpret_cast<CellCorner&>(cell.corners[1]).Set(
+        static_cast<float>(column + 1 - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row - this->height / 2) * this->cellSize
+      );
+      reinterpret_cast<CellCorner&>(cell.corners[2]).Set(
+        static_cast<float>(column - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row + 1 - this->height / 2) * this->cellSize
+      );
+      reinterpret_cast<CellCorner&>(cell.corners[3]).Set(
         static_cast<float>(column + 1 - this->width / 2) * this->cellSize, 0.0f, static_cast<float>(row + 1 - this->height / 2) * this->cellSize
       );
 

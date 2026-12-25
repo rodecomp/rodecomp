@@ -121,6 +121,39 @@ void CEnchantMgr::OpenEnchant(uint64_t group) {
   }
 }
 
+// INLINED
+static __forceinline int EnchantSuccessEffectId(int packetType) {
+  switch (packetType) {
+  case ID_CZ_REQUEST_RANDOM_ENCHANT:
+  case ID_CZ_REQUEST_PERFECT_ENCHANT:
+    return EF_UI_ENCHANT_SUCCESS;
+  case ID_CZ_REQUEST_UPGRADE_ENCHANT:
+  case ID_CZ_REQ_UPGRADE_RANDOM_ENCHANT:
+  case ID_CZ_REQ_UPGRADE_PERFECT_ENCHANT:
+    return EF_UI_LEVELUP_SUCCESS;
+  case ID_CZ_REQUEST_RESET_ENCHANT:
+    return EF_UI_RESET_SUCCESS;
+  default:
+    return 0;
+  }
+}
+
+// INLINED
+static __forceinline int EnchantFailEffectId(int packetType) {
+  switch (packetType) {
+  case ID_CZ_REQUEST_RANDOM_ENCHANT:
+  case ID_CZ_REQUEST_PERFECT_ENCHANT:
+  case ID_CZ_REQUEST_UPGRADE_ENCHANT:
+  case ID_CZ_REQ_UPGRADE_RANDOM_ENCHANT:
+  case ID_CZ_REQ_UPGRADE_PERFECT_ENCHANT:
+    return EF_UI_ENCHANT_FAIL;
+  case ID_CZ_REQUEST_RESET_ENCHANT:
+    return EF_UI_RESET_FAIL;
+  default:
+    return 0;
+  }
+}
+
 // OFFSET: 0x006841D0
 // FUNCTION: fn_05551
 void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
@@ -150,47 +183,13 @@ void CEnchantMgr::HandleEnchantResult(int messageId, int itemId) {
 
     g_session.UpdateInventoryItem(item, 1);
     const int16_t packetType = this->m_request.packetType;
-    const vector3d position = {0.0f, 0.0f, 0.0f};
-    int effect;
     CEffectMgr* effectMgr = g_effectMgr;
-    switch (packetType) {
-    case ID_CZ_REQUEST_RANDOM_ENCHANT:
-    case ID_CZ_REQUEST_PERFECT_ENCHANT:
-      effect = EF_UI_ENCHANT_SUCCESS;
-      break;
-    case ID_CZ_REQUEST_UPGRADE_ENCHANT:
-    case ID_CZ_REQ_UPGRADE_RANDOM_ENCHANT:
-    case ID_CZ_REQ_UPGRADE_PERFECT_ENCHANT:
-      effect = EF_UI_LEVELUP_SUCCESS;
-      break;
-    case ID_CZ_REQUEST_RESET_ENCHANT:
-      effect = EF_UI_RESET_SUCCESS;
-      break;
-    default:
-      effect = 0;
-      break;
-    }
-    effectMgr->Spawn(g_session.m_aid, effect, ZeroVector3d(position), 0, -1, 0, 0);
+    vector3d position;
+    effectMgr->Spawn(g_session.m_aid, EnchantSuccessEffectId(packetType), position, 0, -1, 0, 0);
   } else if (messageId == MSI_ENCHANT_FAILED) {
-    const vector3d position = {0.0f, 0.0f, 0.0f};
-    int effect;
     CEffectMgr* effectMgr = g_effectMgr;
-    switch (this->m_request.packetType) {
-    case ID_CZ_REQUEST_RANDOM_ENCHANT:
-    case ID_CZ_REQUEST_PERFECT_ENCHANT:
-    case ID_CZ_REQUEST_UPGRADE_ENCHANT:
-    case ID_CZ_REQ_UPGRADE_RANDOM_ENCHANT:
-    case ID_CZ_REQ_UPGRADE_PERFECT_ENCHANT:
-      effect = EF_UI_ENCHANT_FAIL;
-      break;
-    case ID_CZ_REQUEST_RESET_ENCHANT:
-      effect = EF_UI_RESET_FAIL;
-      break;
-    default:
-      effect = 0;
-      break;
-    }
-    effectMgr->Spawn(g_session.m_aid, effect, ZeroVector3d(position), 0, -1, 0, 0);
+    vector3d position;
+    effectMgr->Spawn(g_session.m_aid, EnchantFailEffectId(this->m_request.packetType), position, 0, -1, 0, 0);
   } else {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(messageId)), 0xFF, 0, 0, 0);
   }

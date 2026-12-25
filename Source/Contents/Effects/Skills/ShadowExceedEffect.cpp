@@ -24,12 +24,6 @@ __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
   return particle->life * 60.0f > static_cast<float>(particle->elapsedFrames);
 }
 
-// INLINED
-__forceinline vector3d TransformPoint(const matrix& transform, const vector3d point) {
-  return vector3d{point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9],
-                  point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10],
-                  point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11]};
-}
 }
 
 // OFFSET: 0x00727CF0
@@ -141,20 +135,19 @@ void CShadowExceed::OnProcess() {
 // OFFSET: 0x00729030
 // FUNCTION: fn_46095
 __forceinline void CShadowExceed::UpdateEmitter(CEZ2STRParticle* emitter) {
-  if (!emitter) {
-    return;
+  if (emitter) {
+    const vector3d position = this->positionVector;
+    const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+    vector3d viewPosition;
+    viewPosition.MatrixMult(position, view);
+    const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+    viewPosition += vector3d(emitter->offsetX, emitter->offsetY, emitter->offsetZ);
+    vector3d& emitterPosition = emitter->position;
+    vector3d worldPosition;
+    worldPosition.MatrixMult(viewPosition, inverse);
+    emitterPosition = worldPosition;
+    emitter->Process(0.0f, 0.0f, 0.0f);
   }
-
-  const vector3d position = this->positionVector;
-  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  vector3d viewPos = TransformPoint(view, position);
-  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-  viewPos.x += emitter->offsetX;
-  viewPos.y += emitter->offsetY;
-  viewPos.z += emitter->offsetZ;
-  vector3d& emitterPosition = emitter->position;
-  emitterPosition = TransformPoint(inverse, viewPos);
-  emitter->Process(0.0f, 0.0f, 0.0f);
 }
 
 // OFFSET: 0x00729230

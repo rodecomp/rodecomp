@@ -244,35 +244,33 @@ __forceinline void CSaintCastingEffect::UpdateParticle(CParticle* particle) {
   const float height = radius * g_sinTable[tilt];
   const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
 
-  EffectPoint points[2];
-  const vector3d axis = {g_cosTable[angle], 0.0f, g_sinTable[angle]};
-  points[0].x = axis.x * particle->scale;
-  points[0].y = axis.y;
-  points[0].z = axis.z * particle->scale;
-  particle->vertices[3].x = points[0].x;
-  particle->vertices[3].y = points[0].y;
-  particle->vertices[3].z = points[0].z;
-  const EffectPoint inner = points[0];
-  points[1] = {inner.x + offsetX, inner.y - height, inner.z + offsetZ};
-  particle->vertices[1].x = points[1].x;
-  particle->vertices[1].y = points[1].y;
-  particle->vertices[1].z = points[1].z;
-  EffectPoint* previous = this->lastPoints;
+  vector3d points[2];
+  vector3d& inner = points[0];
+  vector3d& outer = points[1];
+  RenderVertex& vertex0 = particle->vertices[0];
+  RenderVertex& vertex1 = particle->vertices[1];
+  RenderVertex& vertex2 = particle->vertices[2];
+  RenderVertex& vertex3 = particle->vertices[3];
+  const vector3d start(g_cosTable[angle] * particle->scale, 0.0f, g_sinTable[angle] * particle->scale);
+  inner = start;
+  vertex3.x = inner.x;
+  vertex3.y = inner.y;
+  vertex3.z = inner.z;
+  outer = vector3d(start.x + offsetX, start.y - height, start.z + offsetZ);
+  vertex1.x = outer.x;
+  vertex1.y = outer.y;
+  vertex1.z = outer.z;
   if (segment != 0) {
-    particle->vertices[0].x = previous[1].x;
-    particle->vertices[0].y = previous[1].y;
-    particle->vertices[0].z = previous[1].z;
-    particle->vertices[2].x = previous[0].x;
-    particle->vertices[2].y = previous[0].y;
-    particle->vertices[2].z = previous[0].z;
+    vertex0.x = this->lastPoints[1].x;
+    vertex0.y = this->lastPoints[1].y;
+    vertex0.z = this->lastPoints[1].z;
+    vertex2.x = this->lastPoints[0].x;
+    vertex2.y = this->lastPoints[0].y;
+    vertex2.z = this->lastPoints[0].z;
   }
 
-  previous[0].x = points[0].x;
-  previous[0].y = points[0].y;
-  previous[0].z = points[0].z;
-  previous[1].x = points[1].x;
-  previous[1].y = points[1].y;
-  previous[1].z = points[1].z;
+  this->lastPoints[0] = inner;
+  this->lastPoints[1] = outer;
 }
 
 // OFFSET: 0x00B756B0
@@ -281,9 +279,7 @@ void CSaintCastingEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
-    position.x = this->positionVector.x;
-    position.y = this->positionVector.y;
-    position.z = this->positionVector.z;
+    position = this->positionVector;
     this->UpdateParticle(particle);
 
     ++particle->elapsedFrames;

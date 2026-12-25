@@ -110,7 +110,7 @@ bool CSphereWind2Effect::IsAlive() {
 }
 
 // INLINED
-static __forceinline void BuildSegmentPoints(const CParticle* particle, ZeroVector3d (&points)[4], int angle, int pitch, float scale) {
+static __forceinline void BuildSegmentPoints(const CParticle* particle, vector3d (&points)[4], int angle, int pitch, float scale) {
   points[0].x = g_cosTable[angle] * scale * g_cosTable[pitch];
   points[0].y = g_sinTable[angle] * scale * g_cosTable[pitch];
   points[0].z = scale * g_sinTable[pitch];
@@ -128,7 +128,7 @@ static __forceinline void BuildSegmentPoints(const CParticle* particle, ZeroVect
 }
 
 // INLINED
-static __forceinline void LinkSegment(ZeroVector3d (&lastPoints)[2], CParticle* particle, int texPart, const ZeroVector3d (&points)[4]) {
+static __forceinline void LinkSegment(vector3d (&lastPoints)[2], CParticle* particle, int texPart, const vector3d (&points)[4]) {
   if (texPart != 0) {
     particle->vertices[0].x = lastPoints[1].x;
     particle->vertices[0].y = lastPoints[1].y;
@@ -147,7 +147,7 @@ static __forceinline void LinkSegment(ZeroVector3d (&lastPoints)[2], CParticle* 
 }
 
 // INLINED
-static __forceinline void StoreSegment(ZeroVector3d (&lastPoints)[2], CParticle* particle, int texPart, const ZeroVector3d (&points)[4]) {
+static __forceinline void StoreSegment(vector3d (&lastPoints)[2], CParticle* particle, int texPart, const vector3d (&points)[4]) {
   particle->vertices[1].x = points[2].x;
   particle->vertices[1].y = points[2].y;
   particle->vertices[1].z = points[2].z;
@@ -165,7 +165,7 @@ void CSphereWind2Effect::UpdateSegmentVertices(CParticle* particle) {
     const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int pitch = static_cast<int>(step * texPart + particle->angle) % 360;
 
-    ZeroVector3d points[4];
+    vector3d points[4];
     const int angle = particle->phaseParameter;
     const float scale = particle->scale;
     BuildSegmentPoints(particle, points, angle, pitch, scale);
@@ -221,7 +221,7 @@ static __forceinline void AdvanceSegment(CParticle* particle, SegmentState& stat
 }
 
 // INLINED
-static __forceinline void SetSegmentAxes(const CParticle* particle, int angle, int pitch, float scale, ZeroVector3d (&points)[4]) {
+static __forceinline void SetSegmentAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
   const float cosPitch = g_cosTable[pitch];
   const float sinPitch = g_sinTable[pitch];
   const float cosAngle = g_cosTable[angle];
@@ -235,7 +235,7 @@ static __forceinline void BuildSegment(CSphereWind2Effect& effect, CParticle* pa
   if (IsSegmentActive(particle)) {
     const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int pitch = static_cast<int>(step * texPart + rotation) % 360;
-    ZeroVector3d points[4];
+    vector3d points[4];
     SetSegmentAxes(particle, angle, pitch, scale, points);
     const vector3d offset = {0.0f, particle->animationParameter, 0.0f};
     points[3] = points[0];
@@ -268,19 +268,27 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
 }
 
 // INLINED
+static __forceinline void SetProcessedAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
+  const float cosPitch = g_cosTable[pitch];
+  points[0].Set(g_cosTable[angle] * scale * cosPitch, g_sinTable[angle] * scale * cosPitch, g_sinTable[pitch] * scale);
+  points[1].Set(-g_sinTable[angle] * particle->speedParameter, g_cosTable[angle] * particle->speedParameter, 0.0f);
+}
+
+// INLINED
 static __forceinline void BuildProcessedSegment(CSphereWind2Effect& effect, CParticle* particle, int texPart, int angle, float scale, float rotation) {
   if (IsSegmentActive(particle)) {
     const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int pitch = static_cast<int>(step * texPart + rotation) % 360;
-    ZeroVector3d points[4];
-    SetSegmentAxes(particle, angle, pitch, scale, points);
-    const vector3d offset = {0.0f, particle->animationParameter, 0.0f};
-    points[2] = points[0];
-    points[2] -= points[1];
-    points[2] += offset;
+    vector3d points[4];
+    SetProcessedAxes(particle, angle, pitch, scale, points);
+    vector3d offset;
+    offset.y = particle->animationParameter;
     points[3] = points[0];
     points[3] += points[1];
     points[3] += offset;
+    points[2] = points[0];
+    points[2] -= points[1];
+    points[2] += offset;
     SetVertexPosition(particle->vertices[1], points[2]);
     SetVertexPosition(particle->vertices[3], points[3]);
     if (texPart != 0) {

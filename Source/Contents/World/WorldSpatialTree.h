@@ -32,10 +32,10 @@ struct WorldSpatialTree {
 
   /* 0000 */ WorldSpatialTree* parent;
   /* 0004 */ WorldSpatialTree* children[4];
-  /* 0014 */ ZeroVector3d minimum;
-  /* 0020 */ ZeroVector3d maximum;
-  /* 002C */ ZeroVector3d center;
-  /* 0038 */ ZeroVector3d halfSize;
+  /* 0014 */ vector3d minimum;
+  /* 0020 */ vector3d maximum;
+  /* 002C */ vector3d center;
+  /* 0038 */ vector3d halfSize;
   /* 0044 */ int dirty;
   /* 0048 */ std::vector<C3dActor*> objects;
   /* 0054 */ C3dGround15* ground;

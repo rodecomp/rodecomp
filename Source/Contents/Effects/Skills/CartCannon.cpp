@@ -14,15 +14,6 @@
 // OFFSET: 0x006FA900
 // FUNCTION: fn_06894
 CCartCannon::CCartCannon() : CEffect(EF_NONE) {
-  this->currentPosition.x = 0.0f;
-  this->currentPosition.y = 0.0f;
-  this->currentPosition.z = 0.0f;
-  this->stepDelta.x = 0.0f;
-  this->stepDelta.y = 0.0f;
-  this->stepDelta.z = 0.0f;
-  this->startPosition.x = 0.0f;
-  this->startPosition.y = 0.0f;
-  this->startPosition.z = 0.0f;
   this->rotationParameter = 0;
 }
 

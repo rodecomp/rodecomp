@@ -47,10 +47,10 @@ public:
   void RenderColumn(CParticle* particle);
   void RenderCone(CParticle* particle);
   void UpdateParticleVertices(CParticle* particle);
-  void RotateToCamera(EffectPoint* points);
+  void RotateToCamera(vector3d* points);
 
-  /* 00CC */ EffectPoint columnEdge[2];
-  /* 00E4 */ EffectPoint coneEdge[2];
+  /* 00CC */ vector3d columnEdge[2];
+  /* 00E4 */ vector3d coneEdge[2];
   /* 00FC */ int columnLifetime;
   /* 0100 */ int coneLifetime;
   /* 0104 */ int spawnTick;

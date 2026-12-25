@@ -31,7 +31,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinGlowSquares(matrix& wtm) {
   int rpCnt = 0;
 
   for (int ec = 0; ec < 4; ++ec) {
-    EffectPrimitiveSlot& slot = this->state.slots[ec];
+    EffectPrimitiveSlot& slot = this->slots[ec];
     if (slot.life != 1) {
       continue;
     }
@@ -48,7 +48,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinGlowSquares(matrix& wtm) {
     vec4.x = slot.distance * g_cosTable[315];
     vec4.y = 0.0f;
     vec4.z = slot.distance * g_sinTable[315];
-    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
+    this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
     const vector3d corner1{vec1.x, vec1.y, vec1.z};
     const vector3d corner2{vec2.x, vec2.y, vec2.z};

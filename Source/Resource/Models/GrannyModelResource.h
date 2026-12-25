@@ -234,7 +234,7 @@ struct GrannyHairPivot {
   /* 0000 */ int layer;
   /* 0004 */ int mesh;
   /* 0008 */ matrix transform;
-  /* 0038 */ ZeroVector3d position;
+  /* 0038 */ vector3d position;
 };
 
 static_assert(sizeof(GrannyHairPivot) == 0x44);
@@ -281,7 +281,7 @@ public:
   /* 0288 */ void* deformBuffer;
   /* 028C */ char fileName[MAX_PATH];
   /* 0390 */ const granny_model* model;
-  /* 0394 */ ZeroVector3d position;
+  /* 0394 */ vector3d position;
   /* 03A0 */ float baseHeight;
   /* 03A4 */ float topHeight;
   /* 03A8 */ GrannyAnimationLibrary* animations;

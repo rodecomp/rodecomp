@@ -23,7 +23,7 @@ public:
   void UpdateParticleTransform(CParticle* particle);
   void RenderParticle(CParticle* particle);
 
-  /* 00CC */ ZeroVector3d lastPoints[2];
+  /* 00CC */ vector3d lastPoints[2];
   /* 00E4 */ std::vector<CParticle*> particles;
 };
 

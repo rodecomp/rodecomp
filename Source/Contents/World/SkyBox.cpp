@@ -378,7 +378,7 @@ bool CSkyCube::IsVertexVisible(float horizontal, float vertical, vector3d positi
     out[2] = plane.x * matrix[6] + plane.y * matrix[7] + plane.z * matrix[8];
     out[3] = plane.x * matrix[9] + plane.y * matrix[10] + plane.z * matrix[11] + plane.w;
 
-    PlaneNormal& normal = view.normals[i];
+    vector3d& normal = view.normals[i];
     const float ny = view.planes[i][1];
     const float nz = view.planes[i][2];
     normal.x = view.planes[i][0];

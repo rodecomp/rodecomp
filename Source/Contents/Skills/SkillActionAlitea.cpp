@@ -506,7 +506,7 @@ void CEfstAction_BasicAction::OnEfstBegin(int efstId, int value, int argument3, 
   if (actor) {
     const int id = this->GetEffectId(efstId, argument4);
     if (id >= 0) {
-      g_effectMgr->Spawn(actor->render.accountId, id, ZeroVector3d(), 0, -1, 0, 0);
+      g_effectMgr->Spawn(actor->render.accountId, id, vector3d(), 0, -1, 0, 0);
     }
   }
 }
@@ -1052,7 +1052,7 @@ void CSkillAction_AT_ROARING_PIERCER::OnSkillEffect(int level, CGameActor* sourc
 
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_piercer_g", 0x078333BB9725B7C9ULL));
   CEffectMgr* effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(source->render.accountId, effectId, ZeroVector3d(), 0, -1, 0, 0)) {
+  if (CEffect* effect = effects->Spawn(source->render.accountId, effectId, vector3d(), 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
       &target->placement.position.x, &source->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
@@ -1073,7 +1073,7 @@ void CSkillAction_AT_ROARING_PIERCER_S::OnSkillEffect(int level, CGameActor* sou
 
   const int effectId = CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("roaring_piercer_y", 0x8F1B5BFD5F6175B5ULL));
   CEffectMgr* effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(source->render.accountId, effectId, ZeroVector3d(), 0, -1, 0, 0)) {
+  if (CEffect* effect = effects->Spawn(source->render.accountId, effectId, vector3d(), 0, -1, 0, 0)) {
     const float angle = ScreenAngle(
       &target->placement.position.x, &source->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
     );
@@ -1095,7 +1095,7 @@ void CSkillAction_AT_FURIOS_STORM::OnSkillEffect(int level, CGameActor* source, 
   }
 
   CEffectMgr* effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_cast_mute", 0x5B8F49AF09390D1BULL)), ZeroVector3d(), 0, -1, 0, 0)) {
+  if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("thundering_cast_mute", 0x5B8F49AF09390D1BULL)), vector3d(), 0, -1, 0, 0)) {
     effect->SetLifeTime(1000);
   }
 

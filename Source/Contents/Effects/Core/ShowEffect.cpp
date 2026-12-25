@@ -23,7 +23,7 @@ void CShowEffect::Add(int tag, int effectId) {
   }
 
   CEffectMgr* effects = g_effectMgr;
-  if (!effects->Spawn(actorId, effectId, ZeroVector3d(), 0, -1, 0, tag)) {
+  if (!effects->Spawn(actorId, effectId, vector3d(), 0, -1, 0, tag)) {
     if (!g_modeMgr.GetGameMode()) {
       return;
     }

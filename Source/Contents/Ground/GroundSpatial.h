@@ -40,7 +40,7 @@ struct GroundCell {
   GroundCell();
 
   /* 0000 */ float heights[4];
-  /* 0010 */ ZeroVector3d corners[4];
+  /* 0010 */ vector3d corners[4];
   /* 0040 */ GroundQuad* top;
   /* 0044 */ GroundQuad* side1;
   /* 0048 */ GroundQuad* side2;

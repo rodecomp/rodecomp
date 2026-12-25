@@ -4,6 +4,8 @@
 #include <cstddef>
 #include <cstring>
 
+#include "Utility/Math/Vector3d.h"
+
 extern float g_identityMatrix[12];
 extern float g_radTable[722];
 extern float g_sinTable[];
@@ -20,8 +22,6 @@ float SquareRoot(float value);
 
 struct ModelQuaternionKey;
 struct ModelRotationKey;
-
-struct vector3d;
 
 struct matrix {
   union {
@@ -46,6 +46,7 @@ struct matrix {
   void AppendYRotation(float radians);
   void AppendZRotation(float radians);
   void MakeTranslate(float x, float y, float z);
+  void MakeTranslate(const vector3d& position);
   void SetScale(float x, float y, float z);
   void AppendScale(float x, float y, float z);
   void AppendTranslate(const float* position);
@@ -85,6 +86,32 @@ void AxisAngleToQuaternion(RotationQuaternion& result, const vector3d& axis, con
 // INLINED
 inline void matrix::Identity() {
   std::memcpy(this->values, g_identityMatrix, sizeof(g_identityMatrix));
+}
+
+// INLINED
+inline void matrix::MakeTranslate(const vector3d& position) {
+  this->MakeTranslate(position.x, position.y, position.z);
+}
+
+// INLINED
+inline void vector3d::MatrixMult(const vector3d& point, const matrix& transform) {
+  x = point.x * transform.v11 + point.y * transform.v21 + point.z * transform.v31 + transform.v41;
+  y = point.x * transform.v12 + point.y * transform.v22 + point.z * transform.v32 + transform.v42;
+  z = point.x * transform.v13 + point.y * transform.v23 + point.z * transform.v33 + transform.v43;
+}
+
+// INLINED
+inline float vector3d::Magnitude() const {
+  return SquareRoot(x * x + y * y + z * z);
+}
+
+// INLINED
+inline void vector3d::Normalize() {
+  const float length = SquareRoot(x * x + y * y + z * z);
+  const float inverse = 1.0f / length;
+  x *= inverse;
+  y *= inverse;
+  z *= inverse;
 }
 
 static_assert(sizeof(matrix) == 48);

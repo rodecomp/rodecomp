@@ -131,29 +131,29 @@ __declspec(noinline) void CWeatherEffect::Play(char kind) {
   this->actor = mode->scene->player;
 
   if (kind == WEATHER_EFFECT_CLOUD) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD2) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD2, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD2, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD3) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD3, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD3, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD4) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD4, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD4, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD5) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD5, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD5, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD6) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD6, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD6, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD7) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD7, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD7, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD8) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD8, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD8, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_STARS) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD9, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD9, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CLOUD10) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD10, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_CLOUD10, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_CN_METEOR) {
-    this->effect = this->actor->LaunchEffect(EF_SU_CN_METEOR, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_SU_CN_METEOR, vector3d(), 0.0f);
   } else if (kind == WEATHER_EFFECT_HAMMER_OF_GOD) {
-    this->effect = this->actor->LaunchEffect(EF_RL_HAMMER_OF_GOD, ZeroVector3d(), 0.0f);
+    this->effect = this->actor->LaunchEffect(EF_RL_HAMMER_OF_GOD, vector3d(), 0.0f);
   }
 }
 
@@ -168,10 +168,10 @@ void CWeatherEffect::StartDarken() {
 void CWeatherEffect::Fireworks() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->actor->LaunchEffect(EF_POKJUK_SOUND, ZeroVector3d(), 0.0f);
+  this->actor->LaunchEffect(EF_POKJUK_SOUND, vector3d(), 0.0f);
 
   for (int count = 0; count < 160; ++count) {
-    this->actor->LaunchEffect(EF_POKJUK, ZeroVector3d(), 0.0f);
+    this->actor->LaunchEffect(EF_POKJUK, vector3d(), 0.0f);
   }
 }
 
@@ -186,7 +186,7 @@ void CWeatherEffect::Maple() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->effect = this->actor->LaunchEffect(EF_MAPLE, ZeroVector3d(), 0.0f);
+  this->effect = this->actor->LaunchEffect(EF_MAPLE, vector3d(), 0.0f);
 }
 
 // OFFSET: 0x00C7BAA0
@@ -200,7 +200,7 @@ void CWeatherEffect::Sakura() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->effect = this->actor->LaunchEffect(EF_SAKURA, ZeroVector3d(), 0.0f);
+  this->effect = this->actor->LaunchEffect(EF_SAKURA, vector3d(), 0.0f);
 }
 
 // OFFSET: 0x00C7BB20
@@ -214,7 +214,7 @@ void CWeatherEffect::Snow() {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   this->actor = mode->scene->player;
-  this->effect = this->actor->LaunchEffect(EF_SNOW, ZeroVector3d(), 0.0f);
+  this->effect = this->actor->LaunchEffect(EF_SNOW, vector3d(), 0.0f);
 }
 
 // OFFSET: 0x00C7BBA0
@@ -439,9 +439,11 @@ void CMapSkyMgr::CreateClouds(const std::string& mapName) {
       const int signZ = ClampedRandom(2);
       const int offsetZ = ClampedRandom(static_cast<int>(mapHeight * 0.5f));
       const float z = static_cast<float>((1 - 2 * signZ) * offsetZ);
-      const float y = static_cast<float>(posY);
+      vector3d position;
+      position = vector3d(x, static_cast<float>(posY), z);
 
-      CEffect* spawned = g_effectMgr->Spawn(0, EF_MAP_CLOUD, x, y, z, 0, -1, 0, 0);
+      CEffectMgr* effectMgr = g_effectMgr;
+      CEffect* spawned = effectMgr->Spawn(0, EF_MAP_CLOUD, position, 0, -1, 0, 0);
       if (!spawned) {
         continue;
       }

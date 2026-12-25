@@ -150,7 +150,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
   case MODEL_SHADE_SMOOTH: {
     const ModelFace* faces = this->mesh->faces;
     textureVertices = this->mesh->textureVertices;
-    const ZeroVector3d* normals = this->mesh->vertexNormals;
+    const vector3d* normals = this->mesh->vertexNormals;
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       for (int corner = 0; corner < 3; ++corner) {
         float light[3];
@@ -164,7 +164,7 @@ void C3dNode::Prepare(const float* matrix, const float* direction, const float* 
     ModelMesh* mesh = this->mesh;
     const ModelFace* faces = mesh->faces;
     textureVertices = mesh->textureVertices;
-    const ZeroVector3d* normals = mesh->faceNormals;
+    const vector3d* normals = mesh->faceNormals;
     for (int index = 0; index < this->mesh->faceCount; ++index) {
       float light[3];
       Light(&normals[index].x, rotation, direction, diffuse, ambient, light);

@@ -1910,7 +1910,7 @@ void CGameMode::SpawnSkillWarningPlanes(std::uint32_t aid, std::uint16_t skillId
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CWarningPlaneEffect* effect = static_cast<CWarningPlaneEffect*>(effects->Spawn(actor->render.accountId, EF_WARNING_PLANE, ZeroVector3d(), 0, -1, 0, 0));
+  CWarningPlaneEffect* effect = static_cast<CWarningPlaneEffect*>(effects->Spawn(actor->render.accountId, EF_WARNING_PLANE, vector3d(), 0, -1, 0, 0));
   if (!effect) {
     return;
   }
@@ -2190,10 +2190,10 @@ void CGameMode::ReceiveRuneGradeResult(int result, int tagId, int type, std::int
     const int state = CRuneSystemMgr::GetInstance()->SetRuneGrade(tagId, type, id, grade, gradeLevel);
     if (state == RUNE_GRADE_UPDATE_GRADE_INCREASED) {
       CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNESET_UPGRADE_SUCCESS, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      effect->SetWindowOffset(ZeroVector3d(vector3d{784.0f, 161.0f, 0.0f}), 1, WID_RUNESYSTEMWND);
+      effect->SetWindowOffset(vector3d(vector3d{784.0f, 161.0f, 0.0f}), 1, WID_RUNESYSTEMWND);
     } else if (state == RUNE_GRADE_UPDATE_LEVEL_INCREASED) {
       CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, EF_RUNESET_UPGRADE_FAIL, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
-      effect->SetWindowOffset(ZeroVector3d(vector3d{784.0f, 161.0f, 0.0f}), 1, WID_RUNESYSTEMWND);
+      effect->SetWindowOffset(vector3d(vector3d{784.0f, 161.0f, 0.0f}), 1, WID_RUNESYSTEMWND);
     } else {
       CEffect* effect = g_effectMgr->Spawn(g_session.m_aid, type != 0 ? EF_RUNE_ACTIVE_FINISH : EF_RUNESET_ACTIVE, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0);
       effect->SetWindowOffset(type == 0 ? vector3d{473.0f, 286.0f, 0.0f} : vector3d{598.0f, 271.0f, 0.0f}, 1, WID_RUNESYSTEMWND);

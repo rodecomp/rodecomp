@@ -26,7 +26,7 @@ public:
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 
-  /* 00CC */ ZeroVector3d lastInner[2];
+  /* 00CC */ vector3d lastInner[2];
   /* 00E4 */ std::vector<CParticle*> particles;
 };
 

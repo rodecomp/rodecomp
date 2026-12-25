@@ -148,7 +148,7 @@ void C3dGround15::DrawLightmapped(const float* matrix, const GroundQuad& quad, b
 // FUNCTION: fn_17585
 void C3dGround15::DrawLit(const float* matrix, const int* rectangle, bool clip) {
   EffectPoint corners[4];
-  const ZeroVector3d ambient = g_weatherEffect.fog;
+  const vector3d ambient = g_weatherEffect.fog;
   int row = rectangle[1];
 
   while (row <= rectangle[3]) {

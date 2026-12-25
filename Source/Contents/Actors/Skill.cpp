@@ -212,7 +212,7 @@ void CSkill::Render(int argument) {
 // FUNCTION: fn_24271
 __declspec(safebuffers) void CSkill::LaunchGroundEffects(int effectId, int, int duration) {
   if (g_effectMgr->HasAllocator(effectId)) {
-    g_effectMgr->Spawn(this->render.accountId, effectId, ZeroVector3d(), 0, -1, 1, 0);
+    g_effectMgr->Spawn(this->render.accountId, effectId, vector3d(), 0, -1, 1, 0);
   }
 
   unsigned interval = EffectLifetime(effectId) - 20;

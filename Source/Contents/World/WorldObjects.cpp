@@ -183,13 +183,13 @@ void WorldSpatialTree::RefreshBounds(int depth) {
 
     while (object != this->objects.end()) {
       if (*object) {
-        const float low = (*object)->minimum.y;
+        const float low = (*object)->bounds.minimum.y;
 
         if (this->minimum.y > low) {
           this->minimum.y = low;
         }
 
-        const float high = (*object)->maximum.y;
+        const float high = (*object)->bounds.maximum.y;
 
         if (high > this->maximum.y) {
           this->maximum.y = high;
@@ -372,16 +372,8 @@ static bool IntersectsBounds(const OrientedBounds& obb, const float* aabb) {
   afEB[2] = (aabb[5] - aabb[2]) / 2;
 
   vector3d aabbCenter;
-  const auto set = [](vector3d& v, float x, float y, float z) {
-    v.x = x;
-    v.y = y;
-    v.z = z;
-  };
-  set(aabbCenter, (aabb[3] + aabb[0]) / 2, (aabb[4] + aabb[1]) / 2, (aabb[5] + aabb[2]) / 2);
-  const auto subtract = [](const vector3d& a, const vector3d& b) {
-    return vector3d{a.x - b.x, a.y - b.y, a.z - b.z};
-  };
-  const vector3d kD = subtract(obb.center, aabbCenter);
+  aabbCenter.Set((aabb[3] + aabb[0]) / 2, (aabb[4] + aabb[1]) / 2, (aabb[5] + aabb[2]) / 2);
+  const vector3d kD = obb.center - aabbCenter;
 
   float aafC[3][3];
   float aafAbsC[3][3];

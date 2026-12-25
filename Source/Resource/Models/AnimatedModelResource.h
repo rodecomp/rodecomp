@@ -14,14 +14,6 @@ struct AnimatedModelFace {
   /* 0014 */ int smoothGroup;
 };
 
-struct AnimatedModelVertex {
-  // INLINED
-  AnimatedModelVertex() : position{0.0f, 0.0f, 0.0f} {
-  }
-
-  /* 0000 */ std::array<float, 3> position;
-};
-
 struct AnimatedModelFaceLight {
   /* 0000 */ std::uint32_t color[3];
 };
@@ -33,7 +25,7 @@ struct AnimatedModelFrame {
   void AllocateTextureVertices(int count);
   AnimatedModelFrame(const AnimatedModelFrame&) = delete;
   AnimatedModelFrame& operator=(const AnimatedModelFrame&) = delete;
-  /* 0000 */ AnimatedModelVertex* vertices;
+  /* 0000 */ vector3d* vertices;
   /* 0004 */ ModelTextureVertex* textureVertices;
 };
 
@@ -89,12 +81,11 @@ public:
   /* 0148 */ int animationLength;
   /* 014C */ float speed;
   /* 0150 */ std::uint32_t unknown_0150;
-  /* 0154 */ ZeroVector3d origin;
+  /* 0154 */ vector3d origin;
   /* 0160 */ std::uint32_t alpha;
 };
 
 static_assert(sizeof(AnimatedModelFace) == 24);
-static_assert(sizeof(AnimatedModelVertex) == 12);
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(AnimatedModelFrame) == 8);
 static_assert(offsetof(AnimatedModelFrame, textureVertices) == 0x04);

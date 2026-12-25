@@ -18,10 +18,6 @@
 // OFFSET: 0x006F5820
 // FUNCTION: fn_06837
 CAxeBoomerang::CAxeBoomerang() : CEffect(EF_NONE) {
-  this->particlePosition.x = 0.0f;
-  this->particlePosition.y = 0.0f;
-  this->particlePosition.z = 0.0f;
-  this->launchPosition.x = 0.0f;
   this->rotationParameter = 0;
   this->launchPosition = vector3d{0.0f, 0.0f, 0.0f};
 }

@@ -14,13 +14,6 @@
 #include <algorithm>
 #include <cstdlib>
 
-// INLINED
-static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
-  result.x = v.y * m.values[3] + v.x * m.values[0] + v.z * m.values[6] + m.values[9];
-  result.y = v.y * m.values[4] + v.x * m.values[1] + v.z * m.values[7] + m.values[10];
-  result.z = v.y * m.values[5] + v.x * m.values[2] + v.z * m.values[8] + m.values[11];
-}
-
 // OFFSET: 0x00B4CBE0
 // FUNCTION: fn_45992
 CSteal::CSteal() : CEffect(EF_STEAL), particles() {
@@ -62,14 +55,11 @@ void CSteal::SpawnParticles() {
     const int distanceRoll = rand() % 4;
     const int distance = (distanceRoll >= 0 ? distanceRoll : 0) + 4;
 
-    EffectPoint& offset = this->offsets[i];
-    offset.x = 0.0f;
-    offset.y = 0.0f;
-    offset.z = 0.0f;
+    this->offsets[i] = vector3d(0.0f, 0.0f, 0.0f);
 
     vector3d velocity;
-    MatrixMult(velocity, vector3d{0.0f, 0.0f, static_cast<float>(distance)}, rotation);
-    velocity += vector3d{0.0f, -10.0f, 0.0f};
+    velocity.MatrixMult(vector3d(0.0f, 0.0f, static_cast<float>(distance)), rotation);
+    velocity += vector3d(0.0f, -10.0f, 0.0f);
 
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
     particle->effectId = this->id;
@@ -145,16 +135,14 @@ void CSteal::UpdateParticle(CSpriteParticle* particle) {
   rotation.MakeYRotation(GetRadian(static_cast<int>(particle->animationParameters[0])));
 
   vector3d move;
-  MatrixMult(move, vector3d{0.0f, 0.0f, distance}, rotation);
+  move.MatrixMult(vector3d(0.0f, 0.0f, distance), rotation);
   this->offsets[index].x += move.x;
   this->offsets[index].y += lift;
   this->offsets[index].z += move.z;
 
-  const EffectPoint& offset = this->offsets[index];
-  position += origin;
-  position.x += offset.x;
-  position.y += offset.y;
-  position.z += offset.z;
+  const vector3d& offset = this->offsets[index];
+  position = position + origin;
+  position += offset;
 
   const float newScale = scaleStep + scale;
 

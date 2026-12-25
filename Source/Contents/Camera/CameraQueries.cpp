@@ -30,11 +30,10 @@ matrix CView::AlternateView(float yaw) const {
   matrix orbit;
   orbit.MakeXRotation((this->camera.pitch / 180.0f) * pi);
   orbit.AppendYRotation((yaw / 180.0f) * pi);
-  const vector3d point{0.0f, 0.0f, -this->camera.distance};
+  const vector3d point(0.0f, 0.0f, -this->camera.distance);
   vector3d eye;
-  eye.x = (((orbit.values[0] * point.y + orbit.values[3] * point.x) + point.z * orbit.values[6]) + orbit.values[9]) + this->camera.target.x;
-  eye.y = (((orbit.values[1] * point.y + orbit.values[4] * point.x) + point.z * orbit.values[7]) + orbit.values[10]) + this->camera.target.y;
-  eye.z = (((orbit.values[2] * point.y + orbit.values[5] * point.x) + point.z * orbit.values[8]) + orbit.values[11]) + this->camera.target.z;
+  eye.MatrixMult(point, orbit);
+  eye += this->camera.target;
   const float height = g_modeMgr.GetGameMode()->scene->terrain->Height(eye.x, eye.z);
 
   if (eye.y > height) {

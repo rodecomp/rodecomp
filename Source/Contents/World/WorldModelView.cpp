@@ -41,18 +41,10 @@ int WorldViewSpatial::ClassifyOriented(const OrientedBounds& bounds) const {
   bool clipped = false;
 
   for (int plane = 0; plane < 6; ++plane) {
-    const PlaneNormal& normal = view.normals[plane];
-    const float& x = normal.x;
-    const float& y = normal.y;
-    const float& z = normal.z;
-    const vector3d& axisU = bounds.u;
-    const vector3d& axisV = bounds.v;
-    const vector3d& axisW = bounds.w;
-    const float first = Absolute((x * axisU.x + y * axisU.y + z * axisU.z) * bounds.halfSize.x);
-    const float second = Absolute((x * axisV.x + y * axisV.y + z * axisV.z) * bounds.halfSize.y);
-    const float third = Absolute((x * axisW.x + y * axisW.y + z * axisW.z) * bounds.halfSize.z);
-    const float radius = first + second + third;
-    const float distance = bounds.center.x * x + bounds.center.y * y + bounds.center.z * z + view.planes[plane][3];
+    const vector3d& normal = view.normals[plane];
+    const float radius = Absolute(bounds.halfSize.x * normal.DotProduct(bounds.u)) + Absolute(bounds.halfSize.y * normal.DotProduct(bounds.v)) +
+                         Absolute(bounds.halfSize.z * normal.DotProduct(bounds.w));
+    const float distance = normal.x * bounds.center.x + normal.y * bounds.center.y + normal.z * bounds.center.z + view.planes[plane][3];
 
     if (!(distance > radius)) {
       const float negative = -radius;
@@ -102,7 +94,7 @@ void CView::Render() {
       bool clipped = false;
       bool outside = false;
       for (int plane = 0; plane < 6; ++plane) {
-        const PlaneNormal& normal = planes.normals[plane];
+        const vector3d& normal = planes.normals[plane];
         const float& x = spatial.planes.normals[plane].x;
         const float& y = normal.y;
         const float& z = normal.z;

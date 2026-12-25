@@ -54,18 +54,16 @@ public:
     this->dirty = 1;
   }
 
-  /* 0004 */ ZeroVector3d position;
-  /* 0010 */ ZeroVector3d rotation;
-  /* 001C */ ZeroVector3d scale;
-  /* 0028 */ ZeroVector3d offset;
+  /* 0004 */ vector3d position;
+  /* 0010 */ vector3d rotation;
+  /* 001C */ vector3d scale;
+  /* 0028 */ vector3d offset;
   /* 0034 */ matrix transform;
   /* 0064 */ matrix inverseTransform;
   /* 0094 */ unsigned char dirty;
   /* 0095 */ unsigned char padding_0095[3];
   /* 0098 */ OrientedBounds oriented;
-  /* 00D4 */ ZeroVector3d corners[8];
-  /* 0134 */ ZeroVector3d minimum;
-  /* 0140 */ ZeroVector3d maximum;
+  /* 0134 */ BoundingBox bounds;
   /* 014C */ unsigned char enabled;
   /* 014D */ unsigned char padding_014D[3];
   /* 0150 */ unsigned renderFrame;

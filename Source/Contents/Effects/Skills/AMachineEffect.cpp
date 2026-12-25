@@ -15,38 +15,6 @@ namespace {
   };
 }
 
-// INLINED
-static void TransformToView(vector3d& result, const vector3d& v, const float* view) {
-  const vector3d& point = v;
-  const float y = point.y;
-  const float x = point.x;
-  const float z = point.z;
-
-  const float xFromY = y * view[3];
-  result.x = x * view[0];
-  result.x += xFromY;
-  result.x += z * view[6];
-  result.x += view[9];
-
-  const float yFromY = y * view[4];
-  result.y = x * view[1];
-  result.y += yFromY;
-  result.y += z * view[7];
-  result.y += view[10];
-
-  result.z = y * view[5];
-  result.z += x * view[2];
-  result.z += z * view[8];
-  result.z += view[11];
-}
-
-// INLINED
-static __forceinline vector3d TransformPoint(const matrix& transform, const vector3d point) {
-  return vector3d{point.y * transform.values[3] + point.x * transform.values[0] + point.z * transform.values[6] + transform.values[9],
-                  point.y * transform.values[4] + point.x * transform.values[1] + point.z * transform.values[7] + transform.values[10],
-                  point.y * transform.values[5] + point.x * transform.values[2] + point.z * transform.values[8] + transform.values[11]};
-}
-
 // OFFSET: 0x006F6510
 // FUNCTION: fn_06846
 CAMachineEffect::CAMachineEffect() : CEffect(EF_NONE), state(A_MACHINE_ATTACK_WAITING) {
@@ -109,23 +77,21 @@ void CAMachineEffect::Close() {
 void CAMachineEffect::OnProcess() {
   const int key = this->state;
   std::map<int, CEZ2STRParticle*>::iterator it = this->stateParticles.find(key);
-  if (it == this->stateParticles.end()) {
-    return;
-  }
-
-  CEZ2STRParticle* particle = it->second;
+  CEZ2STRParticle* particle = it == this->stateParticles.end() ? nullptr : it->second;
   if (!particle) {
     return;
   }
 
-  const vector3d source = this->positionVector;
+  const vector3d position = this->positionVector;
   const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
-  vector3d viewPos;
-  TransformToView(viewPos, source, view.values);
+  vector3d viewPosition;
+  viewPosition.MatrixMult(position, view);
   const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
-  const vector3d offset{0.0f, -8.0f, 0.0f};
-  viewPos += offset;
-  particle->position = TransformPoint(inverse, viewPos);
+  viewPosition += vector3d(0.0f, -8.0f, 0.0f);
+  vector3d& particlePosition = particle->position;
+  vector3d worldPosition;
+  worldPosition.MatrixMult(viewPosition, inverse);
+  particlePosition = worldPosition;
   if (!particle->Process(0.0f, 0.0f, 0.0f)) {
     this->SetState(A_MACHINE_WAITING);
   }

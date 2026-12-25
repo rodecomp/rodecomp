@@ -2733,7 +2733,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     case EFST_PROPERTYUNDEAD:
       if (c == 0) {
         if (this->HasId(EF_UNDEADBODY)) {
-          vector3d position{0.0f, 0.0f, 0.0f};
+          vector3d position;
           do {
             this->SendMsg(nullptr, AM_DELETE_EFFECT, EF_UNDEADBODY, 0, 0, 0, 0, 0);
             this->LaunchEffect(EF_UNDEADBODY_DEL, position, 0.0f);
@@ -3111,7 +3111,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
       if (c != 0) {
         CRagEffect* effect = this->LaunchEffect(EF_CHOOKGI_N, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-        vector3d scale{0.0f, 0.0f, 0.0f};
+        vector3d scale;
         scale.x = 2.0f;
         if (effect) {
           effect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&scale), 0, 0);
@@ -4535,7 +4535,7 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         effect->SendMsg(nullptr, AM_SETCOUNT, SETCOUNT_EFFECT_COLOR, EF_FASTMOVE, 100);
       }
       if (CEffect* fallenAngel = g_effectMgr->Find(this->render.accountId, EF_FALLEN_ANGEL)) {
-        vector3d position{0.0f, 0.0f, 0.0f};
+        vector3d position;
         CGameMode* const gameMode = g_modeMgr.GetGameMode();
         gameMode->CellCenter(cellX, cellY, position.x, position.z);
         position.y = this->placement.position.y;
@@ -6709,7 +6709,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     if (ballType == TETRA_BALL_FIRE) {
       if (ball == nullptr) {
         CEffectMgr* effects = g_effectMgr;
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, ZeroVector3d(), 0, -1, 0, 0));
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_1, vector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
@@ -6719,7 +6719,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     } else if (ballType == TETRA_BALL_WIND) {
       if (ball == nullptr) {
         CEffectMgr* effects = g_effectMgr;
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, ZeroVector3d(), 0, -1, 0, 0));
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_3, vector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
@@ -6729,7 +6729,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     } else if (ballType == TETRA_BALL_WATER) {
       if (ball == nullptr) {
         CEffectMgr* effects = g_effectMgr;
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, ZeroVector3d(), 0, -1, 0, 0));
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_2, vector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }
@@ -6739,7 +6739,7 @@ void CGameActor::SetTetraBall(int index, int on, int value) {
     } else if (ballType == TETRA_BALL_EARTH) {
       if (ball == nullptr) {
         CEffectMgr* effects = g_effectMgr;
-        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, ZeroVector3d(), 0, -1, 0, 0));
+        CTetraBallEffect* spawned = dynamic_cast<CTetraBallEffect*>(effects->Spawn(this->render.accountId, EF_TETRA_VORTEX_BALL_4, vector3d(), 0, -1, 0, 0));
         if (spawned != nullptr) {
           spawned->MoveFirstTo(index);
         }

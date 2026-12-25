@@ -36,7 +36,7 @@ AnimatedModelFrame::~AnimatedModelFrame() {
 // OFFSET: 0x00759270
 // FUNCTION: fn_45852
 void AnimatedModelFrame::AllocateVertices(int count) {
-  this->vertices = new AnimatedModelVertex[count];
+  this->vertices = new vector3d[count];
 }
 
 // OFFSET: 0x00759200

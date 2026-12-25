@@ -56,7 +56,7 @@ __forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) 
   const float height = speed * g_sinTable[tilt];
   const float offsetX = spread * cosine;
   const float offsetZ = spread * sine;
-  ZeroVector3d points[2];
+  vector3d points[2];
   points[0].Set(particle->scale * cosine, 0.0f, particle->scale * sine);
   const vector3d inner = points[0];
   points[1].Set(inner.x + offsetX, inner.y - height, inner.z + offsetZ);

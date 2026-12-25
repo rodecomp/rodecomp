@@ -122,7 +122,7 @@ static __forceinline void MarkQuadRay(const float* ray, GroundCell& cell, Ground
     return;
   }
 
-  ZeroVector3d vertices[4];
+  vector3d vertices[4];
 
   for (unsigned corner = 0; corner < 4; ++corner) {
     vertices[corner].x = (cell.*member)->vertices[corner].position[0];

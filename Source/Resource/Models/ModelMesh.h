@@ -45,8 +45,8 @@ struct ModelMesh {
   /* 000C */ ModelFace* faces;
   /* 0010 */ int textureVertexCount;
   /* 0014 */ ModelTextureVertex* textureVertices;
-  /* 0018 */ ZeroVector3d* faceNormals;
-  /* 001C */ ZeroVector3d* vertexNormals;
+  /* 0018 */ vector3d* faceNormals;
+  /* 001C */ vector3d* vertexNormals;
   /* 0020 */ unsigned char parentMesh[4];
   /* 0024 */ std::vector<int> indices[32];
   /* 01A4 */ unsigned char padding_01A4[48];

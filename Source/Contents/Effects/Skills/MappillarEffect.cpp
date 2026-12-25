@@ -56,7 +56,7 @@ __forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
   const float spreadX = spread * cosine;
   const float spreadZ = spread * sine;
 
-  ZeroVector3d points[2];
+  vector3d points[2];
   points[0].Set(particle->scale * cosine, 0.0f, particle->scale * sine);
   const vector3d inner = points[0];
   points[1].Set(inner.x + spreadX, inner.y - height, inner.z + spreadZ);

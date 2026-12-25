@@ -1519,7 +1519,7 @@ void CNpc::LaunchPeriodicEffect() {
   const int interval = this->xSize * 1000;
   if (timeGetTime() > this->effectTick + interval) {
     this->effectTick = timeGetTime();
-    this->LaunchEffect(this->moveSpeed, ZeroVector3d(), 0.0f);
+    this->LaunchEffect(this->moveSpeed, vector3d(), 0.0f);
   }
 }
 

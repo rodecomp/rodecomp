@@ -145,7 +145,7 @@ __forceinline short CHitLineEffect::LineDirection(float dx, float dz) {
 void CHitLineEffect::RenderParticle(CParticle* particle) {
   if (particle && particle->effectParameter > 0 && particle->elapsedFrames > 0) {
     const int segment = particle->columnIndex;
-    ZeroVector3d points[2];
+    vector3d points[2];
     const int phase = particle->phaseParameter;
     for (int index = 0; index < 2; ++index) {
       const int count = particle->animationStates[segment + index];
@@ -179,7 +179,7 @@ void CHitLineEffect::RenderParticle(CParticle* particle) {
     for (int degree = 0; degree <= 360; degree += 120) {
       const float side = particle->scale * g_cosTable[degree];
       const vector3d offset = {side * g_cosTable[heading], particle->scale * g_sinTable[degree], side * g_sinTable[heading]};
-      ZeroVector3d edge[2];
+      vector3d edge[2];
       edge[0] = Sum(points[0], offset);
       edge[1] = Sum(points[1], offset);
 

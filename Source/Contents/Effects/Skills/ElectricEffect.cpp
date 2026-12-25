@@ -126,14 +126,14 @@ void CElectricEffect::SetHeadingFromVector(float x, float z, short* heading) {
 
 // OFFSET: 0x00B4EA20
 // FUNCTION: fn_46217
-void CElectricEffect::UpdateParticle(CParticle* particle) {
+__forceinline void CElectricEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
 
   const int strand = particle->groupIndex;
   const int segment = particle->columnIndex;
-  EffectPoint points[2];
+  vector3d edge[2];
 
   if (strand == 0) {
     for (int index = 0; index < 2; ++index) {
@@ -164,7 +164,6 @@ void CElectricEffect::UpdateParticle(CParticle* particle) {
     const float offsetZ = horizontal * g_sinTable[this->angle];
     const float offsetX = horizontal * g_cosTable[this->angle];
 
-    vector3d edge[2];
     edge[0].y = vertical + this->path[0].y;
     edge[0].z = offsetZ + this->path[0].z;
     edge[1].x = offsetX + this->path[1].x;
@@ -352,67 +351,7 @@ void CElectricEffect::UpdateParticleState(CParticle* particle) {
     particle->transform = rotation;
   }
 
-  const int segment = particle->columnIndex;
-  const int strand = particle->groupIndex;
-  {
-    EffectPoint points[2];
-  }
-  if (strand == 0) {
-    for (int index = 0; index < 2; ++index) {
-      vector3d& point = this->path[index];
-      const float bend = particle->animationValues[segment + index];
-      const float radius = bend / 90.0f * particle->scale;
-      point.x = radius * g_cosTable[particle->phaseParameter];
-      point.y = -particle->scale * g_sinTable[static_cast<int>(bend)] * particle->angle;
-      point.z = radius * g_sinTable[particle->phaseParameter];
-
-      const float jitterZ = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
-      const float jitterY = static_cast<float>(ClampedRandom(7)) * 0.1f - 0.3f;
-      const float jitterX = static_cast<float>(ClampedRandom(7)) * 0.1f - 2.3f;
-      point.x += jitterX;
-      point.y += jitterY;
-      point.z += jitterZ;
-    }
-
-    short heading;
-    this->SetHeadingFromVector(this->path[0].x - this->path[1].x, this->path[0].z - this->path[1].z, &heading);
-    this->angle = static_cast<short>((heading + 90) % 360);
-  }
-
-  if (segment >= 1 && segment <= 18) {
-    const float radius = particle->speedParameter;
-    const float horizontal = radius * g_cosTable[strand * 120];
-    const float vertical = radius * g_sinTable[strand * 120];
-    const float offsetZ = horizontal * g_sinTable[this->angle];
-    const float offsetX = horizontal * g_cosTable[this->angle];
-
-    vector3d edge[2];
-    edge[0].y = vertical + this->path[0].y;
-    edge[0].z = offsetZ + this->path[0].z;
-    edge[1].x = offsetX + this->path[1].x;
-    edge[1].y = vertical + this->path[1].y;
-    edge[1].z = offsetZ + this->path[1].z;
-    edge[0].x = offsetX + this->path[0].x;
-
-    particle->vertices[1].x = edge[0].x;
-    particle->vertices[1].y = edge[0].y;
-    particle->vertices[1].z = edge[0].z;
-    particle->vertices[3].x = edge[1].x;
-    particle->vertices[3].y = edge[1].y;
-    particle->vertices[3].z = edge[1].z;
-
-    if (strand != 0) {
-      particle->vertices[0].x = this->lastEdge[0].x;
-      particle->vertices[0].y = this->lastEdge[0].y;
-      particle->vertices[0].z = this->lastEdge[0].z;
-      particle->vertices[2].x = this->lastEdge[1].x;
-      particle->vertices[2].y = this->lastEdge[1].y;
-      particle->vertices[2].z = this->lastEdge[1].z;
-    }
-
-    this->lastEdge[0] = edge[0];
-    this->lastEdge[1] = edge[1];
-  }
+  this->UpdateParticle(particle);
 }
 
 // OFFSET: 0x00B4F930

@@ -457,38 +457,33 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
     const float vertical = radius * g_sinTable[tilt];
     const float offsetZ = radius * g_cosTable[tilt] * g_sinTable[angle];
 
-    EffectPoint corners[4];
-    EffectPoint& base = corners[3];
-    EffectPoint& edge = corners[1];
-    const vector3d start = {g_cosTable[angle] * particle->scale, -particle->speedParameter, g_sinTable[angle] * particle->scale};
-    base.x = start.x;
-    base.z = start.z;
-    base.y = start.y;
-    particle->vertices[3].x = base.x;
-    particle->vertices[3].y = base.y;
-    particle->vertices[3].z = base.z;
-    const vector3d end = {start.x + offsetX, start.y - vertical, offsetZ + start.z};
-    edge.x = end.x;
-    edge.y = end.y;
-    edge.z = end.z;
-    particle->vertices[1].x = edge.x;
-    particle->vertices[1].y = edge.y;
-    particle->vertices[1].z = edge.z;
+    vector3d corners[4];
+    vector3d& base = corners[3];
+    vector3d& edge = corners[1];
+    RenderVertex& vertex0 = particle->vertices[0];
+    RenderVertex& vertex1 = particle->vertices[1];
+    RenderVertex& vertex2 = particle->vertices[2];
+    RenderVertex& vertex3 = particle->vertices[3];
+    const vector3d start(g_cosTable[angle] * particle->scale, -particle->speedParameter, g_sinTable[angle] * particle->scale);
+    base = start;
+    vertex3.x = base.x;
+    vertex3.y = base.y;
+    vertex3.z = base.z;
+    edge = vector3d(start.x + offsetX, start.y - vertical, start.z + offsetZ);
+    vertex1.x = edge.x;
+    vertex1.y = edge.y;
+    vertex1.z = edge.z;
     if (segment != 0) {
-      particle->vertices[0].x = this->lastPoints[1].x;
-      particle->vertices[0].y = this->lastPoints[1].y;
-      particle->vertices[0].z = this->lastPoints[1].z;
-      particle->vertices[2].x = this->lastPoints[0].x;
-      particle->vertices[2].y = this->lastPoints[0].y;
-      particle->vertices[2].z = this->lastPoints[0].z;
+      vertex0.x = this->lastPoints[1].x;
+      vertex0.y = this->lastPoints[1].y;
+      vertex0.z = this->lastPoints[1].z;
+      vertex2.x = this->lastPoints[0].x;
+      vertex2.y = this->lastPoints[0].y;
+      vertex2.z = this->lastPoints[0].z;
     }
 
-    this->lastPoints[0].x = corners[3].x;
-    this->lastPoints[0].y = corners[3].y;
-    this->lastPoints[0].z = corners[3].z;
-    this->lastPoints[1].x = corners[1].x;
-    this->lastPoints[1].y = corners[1].y;
-    this->lastPoints[1].z = corners[1].z;
+    this->lastPoints[0] = base;
+    this->lastPoints[1] = edge;
   }
 }
 

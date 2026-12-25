@@ -13,7 +13,7 @@ namespace {
 // OFFSET: 0x00AB59A0
 // FUNCTION: fn_17461
 C3dActor::C3dActor()
-    : dirty(1), oriented{{}, {}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}, {0.0f, 0.0f, 0.0f}}, enabled(1), renderFrame(0), occlusionEnabled(0),
+    : dirty(1), enabled(1), renderFrame(0), occlusionEnabled(0),
       occluded(0), alpha(255), commandMode(0), color(0xFFFFFFFFu), playback(MODEL_PLAYBACK_LOOP), speed(0), shade(MODEL_SHADE_UNLIT) {
   this->scale.Set(1.0f, 1.0f, 1.0f);
 }

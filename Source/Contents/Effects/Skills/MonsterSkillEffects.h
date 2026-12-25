@@ -313,13 +313,24 @@ public:
     // INLINED
     AbyssParticle() : kind(0), emitter(nullptr) {}
 
+    // INLINED
+    template <class Kind, class Emitter>
+    AbyssParticle& operator=(std::pair<Kind, Emitter>&& state) {
+      kind = std::forward<Kind>(state.first);
+      emitter = std::forward<Emitter>(state.second);
+      return *this;
+    }
+
     /* 0000 */ int kind;
     /* 0004 */ CEZ2STRParticle* emitter;
   };
 
   struct AbyssWave {
-    AbyssWave() : scale(0.0f), offset{0.0f, 0.0f, 0.0f} {}
-    AbyssWave(float scale, const ZeroVector3d& offset) : scale(scale), offset(offset) {}
+    // INLINED
+    AbyssWave() : scale(0.0f) {}
+
+    // INLINED
+    AbyssWave(const float& scale, const vector3d& offset) : scale(scale), offset(offset) {}
 
     /* 0000 */ float scale;
     /* 0004 */ vector3d offset;
@@ -329,6 +340,9 @@ public:
   ~CFromTheAbyssEffect() override;
   void CreateBall(long long index);
   void KillBall(long long index);
+  void LoopBall(const long long& index, CEZ2STRParticle* previous);
+  void UpdateNewBall(const long long& index, CEZ2STRParticle* emitter);
+  void UpdateDyingBall(const long long& index, CEZ2STRParticle* emitter);
   void UpdateParticle(std::pair<long long, AbyssParticle> particle);
   void ProcessEmitter(CEZ2STRParticle* emitter);
   void SetLevel(long long level);

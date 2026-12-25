@@ -46,13 +46,6 @@ static void ClearVector(vector3d& vector) {
 // OFFSET: 0x00E4A550
 // FUNCTION: fn_24255
 CMsgEffect::CMsgEffect() {
-  this->m_drift.x = 0.0f;
-  this->m_drift.y = 0.0f;
-  this->m_drift.z = 0.0f;
-  this->origin.x = 0.0f;
-  this->origin.y = 0.0f;
-  this->origin.z = 0.0f;
-  this->m_velocity.x = 0.0f;
   this->Initialize();
 }
 
@@ -76,7 +69,9 @@ void CMsgEffect::Initialize() {
   this->m_digit = 0;
   this->activeMotion = 0;
   this->motionInitialized = 1;
-  ClearVector(this->m_drift);
+  this->m_drift.x = 0.0f;
+  this->m_drift.y = 0.0f;
+  this->m_drift.z = 0.0f;
   ClearVector(this->m_velocity);
   this->m_visible = true;
 }
