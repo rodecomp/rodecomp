@@ -23,8 +23,16 @@ __forceinline bool IsParticleActive(const CSpriteParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
-  return particle->life * 60.0f > static_cast<float>(particle->elapsedFrames);
+  const float elapsed = static_cast<float>(particle->elapsedFrames);
+  return particle->life * 60.0f > elapsed;
 }
+}
+
+// INLINED
+static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
+  result.x = v.y * m[3] + v.x * m[0] + v.z * m[6] + m[9];
+  result.y = v.y * m[4] + v.x * m[1] + v.z * m[7] + m[10];
+  result.z = v.y * m[5] + v.x * m[2] + v.z * m[8] + m[11];
 }
 
 // OFFSET: 0x006FC410
@@ -126,63 +134,25 @@ bool CCloudKillEffect::IsAlive() {
 
 // OFFSET: 0x006FD440
 // FUNCTION: fn_46273
-void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
+__forceinline void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   if (!particle) {
     return;
   }
 
-  const vector3d& origin = particle->origin;
-  vector3d pos = {origin.x + this->positionVector.x, origin.y + this->positionVector.y, origin.z + this->positionVector.z};
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
-  auto& frameDelay = particle->frameDelay;
-  const float speed = particle->acceleration + frameDelay;
-  frameDelay = speed;
-  const float* values = particle->rotation.values;
-  vector3d velocity = {values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9],
-                       values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10],
-                       values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
+  const vector3d& center = this->positionVector;
+  const vector3d& origin = particle->origin;
+  ZeroVector3d position;
+  position = vector3d{origin.x + center.x, origin.y + center.y, origin.z + center.z};
+  const float speed = particle->acceleration + particle->frameDelay;
+  particle->frameDelay = speed;
+  const vector3d offset{0.0f, 0.0f, speed};
+  vector3d velocity;
+  MatrixMult(velocity, offset, particle->rotation.values);
   velocity += particle->velocity;
   particle->velocity = velocity;
-  pos += particle->velocity;
-  particle->position = pos;
-  const float& spin = particle->spin;
-  particle->angle = spin + particle->angle;
-  const float& animationParameter = particle->animationParameter;
-  float fade = animationParameter;
-  const float alpha = static_cast<float>(particle->alpha);
-  const int age = particle->elapsedFrames;
-  if (age == fadeFrame) {
-    fade = -(alpha / static_cast<float>(this->spriteLifetimeFrames - age));
-  }
-  const float level = alpha + fade;
-  const float positive = level < 0.0f ? 0.0f : level;
-  particle->alpha = static_cast<int>(positive > 254.0f ? 254.0f : positive);
-  particle->animationParameter = fade;
-}
-
-// INLINED
-__forceinline void CCloudKillEffect::UpdateSpriteForProcess(CSpriteParticle* particle) {
-  if (!particle) {
-    return;
-  }
-
-  const vector3d origin = {particle->origin.x, particle->origin.y, particle->origin.z};
-  const vector3d center = {this->positionVector.x, this->positionVector.y, this->positionVector.z};
-  const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
-  const float speed = particle->acceleration + particle->frameDelay;
-  const float* values = particle->rotation.values;
-  particle->frameDelay = speed;
-  const vector3d velocity({values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9] + particle->velocity.x,
-                           values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10] + particle->velocity.y,
-                           values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11] + particle->velocity.z});
-  vector3d pos = origin;
-  particle->velocity = velocity;
-  pos += center;
-  pos += particle->velocity;
-  vector3d& position = particle->position;
-  position.y = pos.y;
-  position.x = pos.x;
-  position.z = pos.z;
+  position += velocity;
+  particle->position = position;
   const float& spin = particle->spin;
   particle->angle = spin + particle->angle;
   const float& animationParameter = particle->animationParameter;
@@ -206,13 +176,12 @@ __forceinline void CCloudKillEffect::UpdateParticle(CSpriteParticle* particle) {
   }
 
   const int fadeFrame = static_cast<int>(particle->animationParameters[0]);
-  const float* values = particle->rotation.values;
   float& angle = particle->angle;
   const float speed = particle->acceleration + particle->frameDelay;
   particle->frameDelay = speed;
-  vector3d velocity = {values[3] * 0.0f + values[0] * 0.0f + speed * values[6] + values[9],
-                             values[4] * 0.0f + values[1] * 0.0f + speed * values[7] + values[10],
-                             values[5] * 0.0f + values[2] * 0.0f + speed * values[8] + values[11]};
+  const vector3d offset{0.0f, 0.0f, speed};
+  ZeroVector3d velocity;
+  MatrixMult(velocity, offset, particle->rotation.values);
   velocity += particle->velocity;
   particle->velocity = velocity;
   velocity += this->positionVector;
@@ -239,7 +208,8 @@ void CCloudKillEffect::OnProcess() {
 
   for (auto it = this->particles.begin(); it != this->particles.end();) {
     CSpriteParticle* particle = *it;
-    if (IsParticleActive(particle) != true) {
+    const bool finished = IsParticleActive(particle) != true;
+    if (finished) {
       FreeParticle(particle);
       this->particles.erase(it++);
     } else {
@@ -255,11 +225,12 @@ void CCloudKillEffect::OnProcess() {
 
   for (auto it = this->sprites.begin(); it != this->sprites.end();) {
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(*it);
-    if (IsParticleActive(particle) != true) {
+    const bool finished = IsParticleActive(particle) != true;
+    if (finished) {
       FreeParticle(particle);
       this->sprites.erase(it++);
     } else {
-      this->UpdateSpriteForProcess(particle);
+      this->UpdateSprite(particle);
       ++particle->elapsedFrames;
       ++it;
     }
