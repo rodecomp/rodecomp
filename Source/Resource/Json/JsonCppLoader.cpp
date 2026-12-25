@@ -815,6 +815,10 @@ template jsoncons::key_value<std::string, jsoncons::json>::~key_value();
 // FUNCTION: fn_52585
 template std::map<std::string, std::vector<int>>::~map();
 
+// OFFSET: 0x00505750
+// FUNCTION: fn_52935
+template void jsoncons::basic_json_parser<char, std::allocator<char>>::translate_conv_errc(jsoncons::unicode_traits::conv_errc, std::error_code&);
+
 template <>
 // OFFSET: 0x004FCDE0
 // FUNCTION: fn_52757
