@@ -20,10 +20,11 @@ void CRenderer::Ray(int x, int y, const float* origin, const float* invViewMatri
   inverseView.v41 = 0.0f;
   inverseView.v42 = 0.0f;
   inverseView.v43 = 0.0f;
-  vector3d viewDirection;
-  viewDirection.x = centeredHorizontal * this->viewport.centerX / this->viewport.scaleX;
-  viewDirection.y = -centeredVertical * this->viewport.centerY / this->viewport.scaleY;
-  viewDirection.z = 1.0f;
+  vector3d viewDirection{
+    centeredHorizontal * this->viewport.centerX / this->viewport.scaleX,
+    -centeredVertical * this->viewport.centerY / this->viewport.scaleY,
+    1.0f
+  };
   float directionX = viewDirection.y * inverseView.v21;
   directionX += viewDirection.x * inverseView.v11;
   directionX += inverseView.v31;
