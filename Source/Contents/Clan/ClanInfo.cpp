@@ -1,3 +1,4 @@
+#include "Resource/Json/JsonCppLoader.h"
 #include "Contents/Clan/ClanInfo.h"
 
 #include <new>
