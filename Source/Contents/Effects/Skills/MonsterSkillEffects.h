@@ -499,6 +499,8 @@ public:
   void AddWeapon();
   void Shoot(int skill);
   int WeaponCount();
+  bool UpdateEmitter(CEZ2STRParticle*& emitter, int column);
+  void UpdateShot(int column);
   void ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column);
   void RenderEmitter(CEZ2STRParticle* emitter);
 
