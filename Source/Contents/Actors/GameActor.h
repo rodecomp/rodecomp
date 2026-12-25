@@ -54,7 +54,8 @@ struct ActorSkillInfo {
 
 struct ActorDamageMessage {
   ActorDamageMessage() {}
-  ActorDamageMessage(
+  // INLINED
+  __forceinline ActorDamageMessage(
     int action, int damage, std::uint32_t time, std::uint32_t targetAid, std::uint32_t attackerAid, int cellX, int cellY, int hitEffect, int effectId,
     int monsterValue, float motionSpeed, int skillId
   ) {

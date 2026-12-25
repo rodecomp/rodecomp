@@ -5779,24 +5779,10 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
       break;
     }
 
-    const auto attackerAid = this->render.accountId;
-    const auto attackTarget = this->hitTargetAid;
-    delay += timeGetTime();
-    ActorDamageMessage message;
-    message.targetAid = attackTarget;
-    message.action = action;
-    message.damage = damage;
-    message.time = delay;
-    message.attackerAid = attackerAid;
-    message.cellX = cellX;
-    message.cellY = cellY;
-    message.hitEffect = effect;
-    message.effectId = followEffect;
-    message.monsterValue = level;
-    message.blueDamage = 0;
-    message.skillTarget = 0;
-    message.motionSpeed = static_cast<float>(motionSpeed) / 288.0f;
-    message.skillId = skillId;
+    ActorDamageMessage message(
+      action, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level,
+      static_cast<float>(motionSpeed) / 288.0f, skillId
+    );
     if (skillId == PR_TURNUNDEAD) {
       message.time += 500;
     } else if (skillId == WL_TETRAVORTEX_WATER) {
