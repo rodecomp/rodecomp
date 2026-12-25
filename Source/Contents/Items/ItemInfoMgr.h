@@ -17,10 +17,7 @@ public:
     // INLINED
     lcData() : slotCount(0), classNum(0), isCostume(0), effectId(0), packageId(0) {
     }
-    // OFFSET: 0x00ADF820
-    // FUNCTION: fn_17970
-    virtual ~lcData() {
-    }
+    virtual ~lcData();
 
     /* 0004 */ std::string unidentifiedDisplayName;
     /* 001C */ std::string unidentifiedResourceName;

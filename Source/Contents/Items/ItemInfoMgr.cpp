@@ -24,6 +24,10 @@ CItemInfoMgr::CItemInfoMgr() {
   this->m_isValid = true;
 }
 
+// OFFSET: 0x00ADF820
+// FUNCTION: fn_17970
+CItemInfoMgr::lcData::~lcData() = default;
+
 // OFFSET: 0x00ADFDB0
 // FUNCTION: fn_17976
 bool CItemInfoMgr::Create() {
