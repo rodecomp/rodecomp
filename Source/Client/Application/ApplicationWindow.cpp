@@ -107,7 +107,7 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
         g_mouse.Reset();
         g_mouse.active = 0;
       }
-    } else if ((WA_CLICKACTIVE == state || WA_ACTIVE == state) && g_mouse.active != 1) {
+    } else if ((WA_ACTIVE == state || WA_CLICKACTIVE == state) && g_mouse.active != 1) {
       g_mouse.Reset();
       g_mouse.active = 1;
     }
@@ -116,25 +116,19 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       if (g_isAppActive == 1) {
         g_restoreSurfaces = 1;
         ShowWindow(window, SW_MAXIMIZE);
-        return 1;
-      }
-      CWebBrowser* browser = g_windowMgr.FindBrowser(reinterpret_cast<HWND>(lParam));
-      if (browser && browser->MatchesWindow(reinterpret_cast<HWND>(lParam))) {
-        SetApplicationActive(1);
       } else {
-        ShowWindow(window, SW_MINIMIZE);
+        CWebBrowser* browser = g_windowMgr.FindBrowser(reinterpret_cast<HWND>(lParam));
+        if (browser && browser->MatchesWindow(reinterpret_cast<HWND>(lParam))) {
+          SetApplicationActive(1);
+        } else {
+          ShowWindow(window, SW_MINIMIZE);
+        }
       }
-      return 1;
-    }
-
-    if (g_isAppActive == 1) {
+    } else if (g_isAppActive == 1) {
       g_restoreSurfaces = 1;
-      return 1;
     }
     return 1;
   }
-  case WM_ERASEBKGND:
-    return 1;
   case WM_GETMINMAXINFO:
     if (hWnd) {
       MINMAXINFO* info = reinterpret_cast<MINMAXINFO*>(lParam);
@@ -169,6 +163,8 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       }
     }
     return 0;
+  case WM_ERASEBKGND:
+    return 1;
   case WM_PAINT:
     ValidateRect(window, nullptr);
     return 0;
