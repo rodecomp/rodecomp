@@ -155,6 +155,8 @@ namespace GPakEx {
     // FUNCTION: fn_52680
     // OFFSET: 0x00649A40
     // FUNCTION: fn_52693
+    // OFFSET: 0x00656EE0
+    // FUNCTION: fn_52735
     // OFFSET: 0x00656F40
     // FUNCTION: fn_52734
     ~BlockCipherFinal() override = default;
@@ -397,6 +399,9 @@ namespace GPakEx {
 
     class Dec : public Base {
     public:
+      // OFFSET: 0x006575E0
+      // FUNCTION: fn_52719
+      ~Dec() override = default;
       void ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const override;
     };
   };
