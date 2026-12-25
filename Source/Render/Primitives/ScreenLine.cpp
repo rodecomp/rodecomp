@@ -66,8 +66,9 @@ void UIRoMapWnd::DrawDashedArrow(
   const float visibleDistance = PointDistance(start, end) * progress;
   const ScreenPoint delta(end.x - start.x, end.y - start.y);
   const float length = 1.0f / SquareRoot(delta.x * delta.x + delta.y * delta.y);
-  const ScreenPoint direction(length * delta.x, length * delta.y);
-  const float angle = PerpendicularAngle(direction);
+  const float directionX = length * delta.x;
+  const float directionY = length * delta.y;
+  const float angle = PerpendicularAngle(ScreenPoint(directionX, directionY));
   ScreenPoint axis(ClientCos(angle), ClientSin(angle));
   NormalizePoint(axis);
   const ScreenPoint normal = axis;
@@ -75,9 +76,9 @@ void UIRoMapWnd::DrawDashedArrow(
   const ScreenPoint side = {normal.x * static_cast<float>(thickness), normal.y * static_cast<float>(thickness)};
   std::uint32_t segmentColor = 0x33FFFFFF;
   ScreenPoint current = {start.x - normal.x * static_cast<float>(offset), start.y - normal.y * static_cast<float>(offset)};
-  const ScreenPoint step = direction * static_cast<float>(stepWidth);
+  const ScreenPoint step = {directionX * static_cast<float>(stepWidth), directionY * static_cast<float>(stepWidth)};
   ScreenPoint next = {current.x + step.x, current.y + step.y};
-  const ScreenPoint visibleEnd = start + direction * visibleDistance;
+  const ScreenPoint visibleEnd = start + ScreenPoint(directionX, directionY) * visibleDistance;
 
   if (PointDistance(start, next) < visibleDistance) {
     do {
@@ -94,22 +95,25 @@ void UIRoMapWnd::DrawDashedArrow(
         segmentColor += 0x33000000;
       }
 
-      current = next + step * 0.5f;
+      current = {next.x + step.x * 0.5f, next.y + step.y * 0.5f};
       next = step + current;
     } while (PointDistance(start, next) < visibleDistance);
   }
 
   if (progress < 1.0f) {
     ScreenPoint tip;
-    tip.y = next.y + side.y * 0.5f - direction.y * static_cast<float>(thickness);
-    tip.x = next.x + side.x * 0.5f - direction.x * static_cast<float>(thickness);
-    const float headY = normal.y * static_cast<float>(headSize);
+    tip.x = next.x + side.x * 0.5f - directionX * static_cast<float>(thickness);
+    tip.y = next.y + side.y * 0.5f - directionY * static_cast<float>(thickness);
+    const float forwardX = directionX * static_cast<float>(headSize);
     const float headX = normal.x * static_cast<float>(headSize);
-    const ScreenPoint reach = direction * static_cast<float>(headSize) * 2.0f;
-    const ScreenPoint p1(tip.x + headX, tip.y + headY);
-    const ScreenPoint p3(p1.x + reach.x, p1.y + reach.y);
+    const float forwardY = directionY * static_cast<float>(headSize);
+    const float headY = normal.y * static_cast<float>(headSize);
+    ScreenPoint p3 = {(forwardX + forwardX), (forwardY + forwardY)};
+    p3.x += tip.x + headX;
+    p3.y += tip.y + headY;
+    const ScreenPoint p2((tip.x - headX) + (forwardX + forwardX), (tip.y - headY) + (forwardY + forwardY));
     const ScreenPoint p0(tip.x - headX, tip.y - headY);
-    const ScreenPoint p2(p0.x + reach.x, p0.y + reach.y);
+    const ScreenPoint p1(tip.x + headX, tip.y + headY);
     DrawScreenQuad(p3, p2, p1, p0, head, color);
   }
 }
