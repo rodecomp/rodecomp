@@ -2,7 +2,6 @@
 #define RAGNAROK_SOURCE_CONTENTS_EFFECTS_SKILLS_FRIGGSONGEFFECT_H
 
 #include "Contents/Effects/Core/Effect.h"
-#include "Contents/Effects/Core/EffectPoint.h"
 #include "Utility/Math/Vector3d.h"
 
 #include <cstddef>
@@ -27,7 +26,7 @@ public:
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 
-  /* 00CC */ EffectPoint lastInner[2];
+  /* 00CC */ ZeroVector3d lastInner[2];
   /* 00E4 */ std::vector<CParticle*> particles;
 };
 
