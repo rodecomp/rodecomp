@@ -7,14 +7,14 @@
 
 enum RenderBackendType : std::int32_t { RENDER_BACKEND_NOT_INITIALIZED = -1, RENDER_BACKEND_DEFAULT = 0, RENDER_BACKEND_DX7 = 1, RENDER_BACKEND_DX9 = 2 };
 
-struct RenderBackend {
+struct RenderSystemInfo {
   /* 0000 */ std::int32_t identity;
   /* 0004 */ std::string name;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(RenderBackend) == 28);
+static_assert(sizeof(RenderSystemInfo) == 28);
 #endif
 
-std::vector<RenderBackend> EnumerateRenderBackends();
+std::vector<RenderSystemInfo> EnumerateRenderBackends();
 #endif

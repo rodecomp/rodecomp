@@ -24,6 +24,8 @@ public:
   void OnProcess() override;
   void Render() override;
   void Close() override;
+  // OFFSET: 0x007AB330
+  // FUNCTION: fn_09109
   bool IsAlive() override { return this->m_active; }
 
   void SetTarget(const vector3d& target);

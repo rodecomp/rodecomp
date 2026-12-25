@@ -1,5 +1,15 @@
 #include "Utility/Text/NameValidator.h"
 
+// OFFSET: 0x00BA7BD0
+// FUNCTION: fn_19714
+NameValidator::NameValidator(std::size_t minLength, std::size_t maxLength) : minLength(minLength), maxLength(maxLength) {
+}
+
+// OFFSET: 0x00BA7BF0
+// FUNCTION: fn_19715
+NameValidator::~NameValidator() {
+}
+
 // OFFSET: 0x00BA7C00
 // FUNCTION: fn_52231
 bool NameValidator::IsDigit(unsigned char character) {

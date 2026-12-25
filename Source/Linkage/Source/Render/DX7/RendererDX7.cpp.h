@@ -68,7 +68,6 @@ constexpr void std::vector<LightmappedCommand *,std::allocator<LightmappedComman
 }
 
 template __declspec(noinline) DepthPrimitive* std::allocator<DepthPrimitive>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<DepthPrimitive>::_Umove_if_noexcept(DepthPrimitive*, DepthPrimitive*, DepthPrimitive*);
 
 
 template <>

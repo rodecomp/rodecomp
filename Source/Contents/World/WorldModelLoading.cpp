@@ -43,23 +43,6 @@ vector3d g_worldAmbient;
 // GLOBAL: gl_24758
 vector3d g_worldLoadCenter;
 
-// INLINED
-inline bool operator<(const DeferredWorldModel& left, const DeferredWorldModel& right) {
-  if (left.distance < right.distance) {
-    return true;
-  }
-
-  if (right.distance < left.distance) {
-    return false;
-  }
-
-  if (left.distance == right.distance) {
-    return reinterpret_cast<std::uintptr_t>(left.placement) < reinterpret_cast<std::uintptr_t>(right.placement);
-  }
-
-  return false;
-}
-
 namespace {
   // INLINED
   inline C3dActor* CreateWorldModel(const WorldModelRecord& placement, C3dModelRes& resource) {
@@ -103,7 +86,7 @@ DWORD WINAPI CWorld::LoadDeferredModels(void* parameter) {
   std::sort(g_deferredWorldModels.begin(), g_deferredWorldModels.end());
 
   for (auto it = g_deferredWorldModels.begin(); it != g_deferredWorldModels.end(); ++it) {
-    const WorldModelRecord& placement = *it->placement;
+    const WorldModelRecord& placement = *it->second;
     auto* resource = static_cast<C3dModelRes*>(ResourceMgr::Instance().Load(placement.model));
 
     if (!resource) {

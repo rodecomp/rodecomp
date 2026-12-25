@@ -17,8 +17,6 @@
 #include <chrono>
 #include <vector>
 
-template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
-
 
 template <>
 template <>

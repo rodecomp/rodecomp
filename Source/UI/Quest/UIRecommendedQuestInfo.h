@@ -23,7 +23,7 @@ public:
   void OnFirstAction();
   void OnClose();
   virtual void Initialize();
-  void SetQuest(unsigned int questId);
+  void SetQuest(unsigned long questId);
 
   /* 00D8 */ CUITitleBar* titleBar;
   /* 00DC */ CUIStaticImage* background;
@@ -54,7 +54,7 @@ public:
   void OnInit() override;
   CUIQuestInfo* CreateQuestInfo();
   void SetQuestNpc(const std::string& sprite, const std::string& map, int x, int y);
-  void SetQuest(unsigned int questId);
+  void SetQuest(unsigned long questId);
 
   /* 0084 */ CUIStaticImage* background;
   /* 0088 */ CUIStaticImage* topImage;

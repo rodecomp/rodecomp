@@ -1,6 +1,8 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_PET_PETEVOLUTIONMGR_H
 #define RAGNAROK_SOURCE_CONTENTS_PET_PETEVOLUTIONMGR_H
 
+#include "UI/Lists/UIListBoxID.h"
+
 #include <map>
 #include <string>
 #include <utility>
@@ -18,11 +20,6 @@ struct PetEvolutionRecipe {
 
   /* 0000 */ int target;
   /* 0004 */ std::vector<std::pair<int, int>> materials;
-};
-
-struct PetEvolutionNote {
-  /* 0000 */ int value;
-  /* 0004 */ std::string text;
 };
 
 // VTABLE: vt_00355
@@ -51,7 +48,7 @@ public:
 
   /* 0004 */ bool m_isValid;
   /* 0008 */ std::map<int, std::vector<PetEvolutionRecipe>> m_recipes;
-  /* 0010 */ std::map<int, PetEvolutionNote> m_notes;
+  /* 0010 */ std::map<int, IdListLine> m_notes;
   /* 0018 */ std::vector<int> m_autoFeeding;
 };
 

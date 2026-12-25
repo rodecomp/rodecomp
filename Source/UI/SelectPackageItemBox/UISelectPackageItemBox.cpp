@@ -568,7 +568,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_mid.bmp", 0x75ADC57D87EFBD8FULL),
     OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_down.bmp", 0x2BAD156DE3E1F9D9ULL)
   );
-  this->tabList->AddNewItem();
+  this->tabList->RebuildItems();
   this->AddChild(this->tabList);
 
   CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>* itemList = new CUIListBoxEx<SelectPackageItemBox::CUIItemInfo, ITEM_INFO>();
@@ -601,7 +601,7 @@ void CUISelectPackageItemBox::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_mid.bmp", 0x9171997D6963C9F7ULL),
     OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_down.bmp", 0x4F99DF03C3EF31B7ULL)
   );
-  this->itemList->AddNewItem();
+  this->itemList->RebuildItems();
   this->AddChild(this->itemList);
 
   this->okButton = new CUIBasicButton();

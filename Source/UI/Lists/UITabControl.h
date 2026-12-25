@@ -58,7 +58,7 @@ public:
   /* 00AC */ int dragX;
   /* 00B0 */ int dragY;
   /* 00B4 */ std::vector<std::string> labels;
-  /* 00C0 */ std::vector<std::uint32_t> colors;
+  /* 00C0 */ std::vector<unsigned long> colors;
   /* 00CC */ std::vector<int> widths;
   /* 00D8 */ UIEditCtrl* edit;
   /* 00DC */ std::vector<std::string> tooltips;

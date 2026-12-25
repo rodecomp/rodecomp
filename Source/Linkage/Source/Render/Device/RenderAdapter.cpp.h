@@ -18,7 +18,7 @@ extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std
 template <>
 // OFFSET: 0x0056E710
 // FUNCTION: fn_02388
-constexpr void std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Reallocate_exactly(const size_type _Newcapacity) {
+constexpr void std::vector<RenderAdapterInfo,std::allocator<RenderAdapterInfo> >::_Reallocate_exactly(const size_type _Newcapacity) {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;
@@ -38,7 +38,7 @@ constexpr void std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Reall
 template <>
 // OFFSET: 0x00569A10
 // FUNCTION: fn_02269
-constexpr std::vector<RenderAdapter,std::allocator<RenderAdapter> >::~vector() noexcept {
+constexpr std::vector<RenderAdapterInfo,std::allocator<RenderAdapterInfo> >::~vector() noexcept {
   _Tidy();
 }
 
@@ -46,7 +46,7 @@ template <>
 template <>
 // OFFSET: 0x0056A990
 // FUNCTION: fn_02302
-constexpr auto std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Emplace_reallocate<RenderAdapter>(const pointer _Whereptr, RenderAdapter&& _Val0) -> pointer {
+constexpr auto std::vector<RenderAdapterInfo,std::allocator<RenderAdapterInfo> >::_Emplace_reallocate<RenderAdapterInfo>(const pointer _Whereptr, RenderAdapterInfo&& _Val0) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -65,7 +65,7 @@ constexpr auto std::vector<RenderAdapter,std::allocator<RenderAdapter> >::_Empla
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<RenderAdapter>(_Val0));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<RenderAdapterInfo>(_Val0));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {

@@ -39,7 +39,7 @@ FuncDrawWNDChar::FuncDrawWNDChar(
 template <>
 // OFFSET: 0x007E3CE0
 // FUNCTION: fn_09725
-inline CharacterResource& std::map<int, CharacterResource>::operator[](const int& _Keyval) {
+inline SpriteLayerResources& std::map<int, SpriteLayerResources>::operator[](const int& _Keyval) {
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
@@ -50,13 +50,13 @@ void FuncDrawWNDChar::Draw(bool option) {
   this->LoadResources(layers);
   for (std::list<int>::iterator it = layers.begin(); it != layers.end(); ++it) {
     int layer = *it;
-    const CharacterResource resource = this->Resource(layer);
-    if (!resource.sprite || !resource.act) {
+    const SpriteLayerResources resource = this->Resource(layer);
+    if (!resource.sprite || !resource.action) {
       continue;
     }
 
     FuncDrawOffset offset = this->DoramItemOffset(layer);
-    const ActionFrame* frame = &resource.act->Frame(this->m_action, this->m_motion);
+    const ActionFrame* frame = &resource.action->Frame(this->m_action, this->m_motion);
     if (layer == WNDCHAR_LAYER_HEAD) {
       const FuncDrawOffset body = this->BodyAnchorOffset(frame, option);
       if (this->customRendering == 1) {
@@ -65,11 +65,11 @@ void FuncDrawWNDChar::Draw(bool option) {
 
       offset = offset + body;
     } else if (this->IsHeadgearLayer(layer)) {
-      if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).act) {
-        this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).act->Frame(this->m_action, this->m_motion), option);
+      if (!this->hideHeadLayer && this->Resource(WNDCHAR_LAYER_HEAD).action) {
+        this->BodyAnchorOffset(&this->Resource(WNDCHAR_LAYER_HEAD).action->Frame(this->m_action, this->m_motion), option);
       }
 
-      const FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, resource.act);
+      const FuncDrawOffset anchor = this->LayerAnchorOffset(layer, &frame, resource.action);
       offset = offset + anchor;
     } else if (layer == WNDCHAR_LAYER_ROBE_BEHIND || layer == WNDCHAR_LAYER_ROBE_FRONT) {
       frame = this->SyncedFrame(layer);
@@ -155,7 +155,7 @@ std::list<int> FuncDrawWNDChar::DrawOrder() {
 
 // OFFSET: 0x007E4D40
 // FUNCTION: fn_48406
-void FuncDrawWNDChar::DrawLayer(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
+void FuncDrawWNDChar::DrawLayer(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
   const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
   if (cell.image == -1) {
     return;
@@ -189,7 +189,7 @@ void FuncDrawWNDChar::DrawLayer(int layer, const CharacterResource& resource, co
 
 // OFFSET: 0x007E4E80
 // FUNCTION: fn_48407
-void FuncDrawWNDChar::DrawLayerOverlay(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
+void FuncDrawWNDChar::DrawLayerOverlay(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y) {
   const SpriteFrameCell& cell = frame->Cell(this->IsSpecialLayer(layer));
   if (cell.image == -1) {
     return;
@@ -210,7 +210,7 @@ void FuncDrawWNDChar::DrawLayerOverlay(int layer, const CharacterResource& resou
   UIWindow* window = this->m_window;
   window->AddSpriteCellOverlay(
     this->m_x + x, this->m_y + y,
-    reinterpret_cast<int>(resource.act), reinterpret_cast<int>(resource.sprite), image, &cell, scale, static_cast<float>(cell.rotation), window->Color(),
+    reinterpret_cast<int>(resource.action), reinterpret_cast<int>(resource.sprite), image, &cell, scale, static_cast<float>(cell.rotation), window->Color(),
     palette, 1.0f
   );
 }
@@ -255,7 +255,7 @@ int FuncDrawWNDChar::IsSpecialLayer(int layer) {
 FuncDrawOffset FuncDrawWNDChar::BodyAnchorOffset(const ActionFrame* frame, bool keepScale) {
   FuncDrawOffset offset;
 
-  CActRes* act = this->Resource(1).act;
+  CActRes* act = this->Resource(1).action;
   const ActionFrame& base = act->Frame(this->m_action, this->m_motion);
   if (frame->anchorCount > 0 && base.anchorCount > 0) {
     const ActionAnchor* baseAnchor = base.anchors.data();
@@ -295,7 +295,7 @@ FuncDrawOffset FuncDrawWNDChar::LayerAnchorOffset(int layer, const ActionFrame**
   const ActionFrame* current = *frame;
   FuncDrawOffset offset;
 
-  CActRes* bodyAct = this->Resource(WNDCHAR_LAYER_HEAD).act;
+  CActRes* bodyAct = this->Resource(WNDCHAR_LAYER_HEAD).action;
   const ActionFrame& base = bodyAct->Frame(this->m_action, this->m_motion);
   int syncedMotion = 0;
   const ActionFrame* synced = g_session.GetSyncedFrame(bodyAct, act, this->m_action, this->m_motion, this->m_time, &syncedMotion);
@@ -388,12 +388,12 @@ const std::uint32_t* FuncDrawWNDChar::LayerPalette(int layer, const CSprRes* spr
 
 // OFFSET: 0x007E5710
 // FUNCTION: fn_46548
-CharacterResource FuncDrawWNDChar::Resource(int layer) {
+SpriteLayerResources FuncDrawWNDChar::Resource(int layer) {
   if (this->m_resources.end() != this->m_resources.find(layer)) {
     return this->m_resources[layer];
   }
 
-  return CharacterResource();
+  return SpriteLayerResources();
 }
 
 // OFFSET: 0x007E5780
@@ -401,13 +401,13 @@ CharacterResource FuncDrawWNDChar::Resource(int layer) {
 const ActionFrame* FuncDrawWNDChar::SyncedFrame(int layer) {
   int baseMotion = this->m_motion;
   int syncedMotion = this->m_motion;
-  CActRes* act = this->Resource(layer).act;
+  CActRes* act = this->Resource(layer).action;
   const int action = this->m_action;
   if ((action >= 0 && action < 8) || (action >= 16 && action < 24)) {
     baseMotion = 0;
   }
 
-  g_session.GetSyncedFrame(this->Resource(WNDCHAR_LAYER_BODY).act, act, action, baseMotion, this->m_time, &syncedMotion);
+  g_session.GetSyncedFrame(this->Resource(WNDCHAR_LAYER_BODY).action, act, action, baseMotion, this->m_time, &syncedMotion);
   return &act->Frame(this->m_action, syncedMotion);
 }
 
@@ -478,10 +478,10 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
         break;
     }
 
-    CharacterResource resource;
+    SpriteLayerResources resource;
     resource.sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName));
-    resource.act = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName));
-    if (resource.sprite && resource.act) {
+    resource.action = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName));
+    if (resource.sprite && resource.action) {
       this->m_resources.try_emplace(layer).first->second = resource;
     }
   }

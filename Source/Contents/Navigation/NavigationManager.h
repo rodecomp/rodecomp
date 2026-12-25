@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_CONTENTS_NAVIGATION_NAVIGATIONMANAGER_H
 #define RAGNAROK_SOURCE_CONTENTS_NAVIGATION_NAVIGATIONMANAGER_H
 
+#include "Contents/Navigation/NaviCell.h"
 #include "Contents/Movement/MovementRouteInterpolation.h"
 #include "Contents/Movement/TerrainPathSearch.h"
 
@@ -149,18 +150,6 @@ class GroundGeometry;
 class LuaScript;
 struct NavigationTarget;
 
-struct NaviCell {
-  // INLINED
-  NaviCell() {}
-  // INLINED
-  NaviCell(int x, int y) : x(x), y(y) {}
-
-  /* 0000 */ int x;
-  /* 0004 */ int y;
-
-  int GetY() const;
-};
-
 struct NaviLink {
   // INLINED
   NaviLink& operator=(const NaviLink& other) {
@@ -176,7 +165,8 @@ struct NaviLink {
 struct NaviDataEntry {
   NaviDataEntry();
 
-  // INLINED
+  // OFFSET: 0x00B88090
+  // FUNCTION: fn_19362
   NaviDataEntry(int previous, CNavi_Link* link, int cost) : previous(previous), link(link), cost(cost) {}
 
   // INLINED
@@ -728,7 +718,6 @@ static_assert(offsetof(CNavi_Link, depth) == 0x88);
 static_assert(offsetof(CNaviInfo, visited) == 0x40);
 static_assert(offsetof(NaviDataEntry, cost) == 0x08);
 static_assert(offsetof(CNavi_Link, linkedLinks) == 0x8C);
-static_assert(sizeof(NaviCell) == 0x08);
 static_assert(offsetof(NaviObjectRecord, name) == 0x12);
 static_assert(sizeof(NaviDataEntry) == 0x0C);
 static_assert(sizeof(NaviRouteLine) == 0x2C);

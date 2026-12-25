@@ -76,7 +76,6 @@ inline __declspec(noinline) std::function<void()>& std::function<void()>::operat
   return *this;
 }
 
-template __declspec(noinline) std::list<ExchangeUI::CItemData>::~list() noexcept;
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 template void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SetOnSelect(std::function<void(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&)>);
 template void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SetBinder(std::function<void(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&)>);

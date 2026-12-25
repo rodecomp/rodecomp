@@ -133,7 +133,7 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::Highl
 // OFFSET: 0x00A01FB0
 // FUNCTION: fn_14836
 template <>
-void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNewItem() {
+void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::RebuildItems() {
   if (this->itemWidth <= 0 || this->rowHeight <= 0) {
     return;
   }
@@ -151,7 +151,7 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNe
     }
     this->items.resize(count);
     for (EnchantUI::CUIEnchantItem*& slot : this->items) {
-      slot = this->CreateItem();
+      slot = this->AddNewItem();
     }
   }
 
@@ -162,7 +162,7 @@ void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNe
 // OFFSET: 0x00A020C0
 // FUNCTION: fn_14837
 template <>
-void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem() {
+void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::RebuildItems() {
   if (this->itemWidth <= 0 || this->rowHeight <= 0) {
     return;
   }
@@ -180,7 +180,7 @@ void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem() {
     }
     this->items.resize(count);
     for (EnchantUI::CUITargetItem*& slot : this->items) {
-      slot = this->CreateItem();
+      slot = this->AddNewItem();
     }
   }
 
@@ -851,7 +851,7 @@ void CUIUpgradeEnchantPage::SetSlot(int value) {
 // FUNCTION: fn_14972
 int CUIEnchantPage::FindEmptySlot() {
   const ITEM_INFO* info = this->gameItem->GetItemInfo();
-  const std::vector<int>& slots = this->enchantInfo->slots;
+  const std::vector<uint32_t>& slots = this->enchantInfo->slots;
   auto it = std::find_if(slots.begin(), slots.end(), [item = *info](int slot) {
     if (slot >= 4) {
       return true;
@@ -1808,7 +1808,7 @@ void CUIEnchantPage::OnCreate(int width, int height) {
     // GLOBAL: gl_25267
     this->enchantList->SetScrollBarThumbImage(std::string(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\scroll_btn.bmp", 0x7115D9F973F913C9ULL)));
   }
-  this->enchantList->AddNewItem();
+  this->enchantList->RebuildItems();
   this->AddChild(this->enchantList);
 
   this->costText = new CUIStaticText;
@@ -1990,7 +1990,7 @@ void CUIEnchantUI::OnCreate(int width, int height) {
     // GLOBAL: gl_25297
     this->targetList->SetScrollBarThumbImage(OBFUSCATE_TEXT("유저인터페이스\\EnchantUI\\scroll_btn.bmp", 0x01CB4F1DF9D3F931ULL));
   }
-  this->targetList->AddNewItem();
+  this->targetList->RebuildItems();
   this->AddChild(this->targetList);
 
   this->tab = new CUITab;

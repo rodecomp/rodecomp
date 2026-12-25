@@ -4,7 +4,7 @@
 
 template <>
 // INLINED
-constexpr void std::vector<RenderAdapter>::_Tidy() noexcept {
+constexpr void std::vector<RenderAdapterInfo>::_Tidy() noexcept {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;

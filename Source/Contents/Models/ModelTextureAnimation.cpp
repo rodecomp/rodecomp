@@ -64,7 +64,7 @@ void LegacyPositionTrack::Read(CFile& file) {
 
 // OFFSET: 0x00541160
 // FUNCTION: fn_01728
-void ModelKeyList1::Read(CFile& file) {
+void ModelPositionTrack::Read(CFile& file) {
   int serializedKeyCount = 0;
   file.Read(&serializedKeyCount, sizeof(serializedKeyCount));
   for (int i = 0; i < serializedKeyCount; ++i) {
@@ -76,7 +76,7 @@ void ModelKeyList1::Read(CFile& file) {
 
 // OFFSET: 0x005411E0
 // FUNCTION: fn_01729
-void ModelKeyList2::Read(CFile& file) {
+void LegacyRotationTrack::Read(CFile& file) {
   int count;
   file.Read(&count, sizeof(count));
   for (int i = 0; i < count; ++i) {
@@ -88,7 +88,7 @@ void ModelKeyList2::Read(CFile& file) {
 
 // OFFSET: 0x00541250
 // FUNCTION: fn_01730
-void ModelKeyList3::Read(CFile& file) {
+void ModelRotationTrack::Read(CFile& file) {
   int count = 0;
   file.Read(&count, sizeof(count));
   for (int i = 0; i < count; ++i) {
@@ -112,7 +112,7 @@ void LegacyScaleTrack::Read(CFile& file) {
 
 // OFFSET: 0x00541350
 // FUNCTION: fn_01731
-void ModelKeyList4::Read(CFile& file) {
+void ModelScaleTrack::Read(CFile& file) {
   int serializedKeyCount = 0;
   file.Read(&serializedKeyCount, sizeof(serializedKeyCount));
   for (int i = 0; i < serializedKeyCount; ++i) {
@@ -150,7 +150,7 @@ void LegacyPositionTrack::Clear() {
 
 // OFFSET: 0x005415A0
 // FUNCTION: fn_52388
-void ModelKeyList2::Clear() {
+void LegacyRotationTrack::Clear() {
   if (!this->empty()) {
     this->clear();
   }
@@ -172,7 +172,7 @@ void ModelTextureChannels::Clear() {
 
 // OFFSET: 0x00541610
 // FUNCTION: fn_51907
-void ModelKeyList1::Write(CFile& file) {
+void ModelPositionTrack::Write(CFile& file) {
   int count = static_cast<int>(this->size());
   file.Write(&count, sizeof(count));
   for (unsigned i = 0; i < this->size(); ++i) {
@@ -182,7 +182,7 @@ void ModelKeyList1::Write(CFile& file) {
 
 // OFFSET: 0x005416A0
 // FUNCTION: fn_51909
-void ModelKeyList3::Write(CFile& file) {
+void ModelRotationTrack::Write(CFile& file) {
   int count = static_cast<int>(this->size());
   file.Write(&count, sizeof(count));
   for (unsigned i = 0; i < this->size(); ++i) {
@@ -192,7 +192,7 @@ void ModelKeyList3::Write(CFile& file) {
 
 // OFFSET: 0x00541730
 // FUNCTION: fn_51911
-void ModelKeyList4::Write(CFile& file) {
+void ModelScaleTrack::Write(CFile& file) {
   int count = static_cast<int>(this->size());
   file.Write(&count, sizeof(count));
   for (unsigned i = 0; i < this->size(); ++i) {

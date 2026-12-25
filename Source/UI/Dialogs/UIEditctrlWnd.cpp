@@ -112,7 +112,7 @@ void UIMiniMapWnd::AddTownMarks() {
     if (info.type == TOWN_INFO_WARP) {
       const int y = this->MapToWindowY(static_cast<float>(info.y), 6);
       const int x = this->MapToWindowX(static_cast<float>(info.x), 6);
-      this->marks[2].push_back(MiniMapMark{x, y});
+      this->marks[2].push_back(NaviCell{x, y});
     } else {
       UIBitmapButton* button = new UIBitmapButton();
       button->SetBitmap(info.image.c_str(), BUTTON_STATE_NORMAL, 0);
@@ -520,7 +520,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 
   case UM_MINIMAP_SET_MARK_POS:
     if (static_cast<unsigned>(argument1) <= 2 && argument2 >= 0) {
-      std::vector<MiniMapMark>& markList = this->marks[argument1];
+      std::vector<NaviCell>& markList = this->marks[argument1];
       if (static_cast<unsigned>(argument2) < markList.size()) {
         const int half = argument1 == 2 ? 8 : 6;
         markList[argument2].x = static_cast<int>(static_cast<float>(argument3) * this->scale - half + this->originX);
@@ -533,7 +533,7 @@ int UIMiniMapWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
   case UM_MINIMAP_SET_MARK_COUNT:
     if (argument2 >= 0) {
       if (static_cast<unsigned>(argument2) != this->marks[argument1].size()) {
-        this->marks[argument1].resize(argument2, MiniMapMark{-100, -100});
+        this->marks[argument1].resize(argument2, NaviCell{-100, -100});
         this->Invalidate();
         break;
       }

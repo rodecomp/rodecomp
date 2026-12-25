@@ -21,7 +21,7 @@ class UIJobSlotButton;
 class UIComboBoxDef2Wnd;
 class UIPartyInfoWnd;
 struct AdvenPartyBoardWndInfo;
-struct ExtendedListLine;
+struct MiniPartyInfoEntry;
 struct PartyBoardPlacement {
   /* 0000 */ int x;
   /* 0004 */ int y;
@@ -64,7 +64,7 @@ public:
   /* 0128 */ UIEditCtrl* maximum;
   /* 012C */ UIJobSlotButton* jobs[4];
   /* 013C */ UIComboBoxDef2Wnd* types;
-  /* 0140 */ std::vector<ExtendedListLine> unknown_0140;
+  /* 0140 */ std::vector<MiniPartyInfoEntry> unknown_0140;
   /* 014C */ int selectedType;
   /* 0150 */ unsigned char searching;
 

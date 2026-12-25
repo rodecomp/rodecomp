@@ -13,7 +13,8 @@ namespace {
     lcSurfaceaAapter() : surface(nullptr) {
     }
 
-    // INLINED
+    // OFFSET: 0x00813BD0
+    // FUNCTION: fn_52937
     virtual ~lcSurfaceaAapter() {
       if (this->surface) {
         this->surface->Release();

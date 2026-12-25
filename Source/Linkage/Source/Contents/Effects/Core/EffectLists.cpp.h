@@ -590,5 +590,3 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::lis
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
-
-template __declspec(noinline) std::_Tree_node<std::pair<const int, std::list<CEffect*>>, void*>* std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::list<CEffect*>>>>::_Insert_node(const std::_Tree_id<std::_Tree_node<std::pair<const int, std::list<CEffect*>>, void*>*>, std::_Tree_node<std::pair<const int, std::list<CEffect*>>, void*>* const) noexcept;

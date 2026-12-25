@@ -198,9 +198,9 @@ void CRuneSystemMgr::AddRune(int tagId, int type, std::int64_t id, const std::st
   }
 
   rune->SetId(id);
-  rune->m_tagId = tagId;
+  rune->SetTagId(tagId);
   rune->SetResName(resName);
-  rune->m_activeType = activeType;
+  rune->SetActiveType(activeType);
   tag->m_runes[type].push_back(rune);
 }
 
@@ -890,6 +890,18 @@ void CRuneSystemMgr::SetSelectTag(int tagId) {
   } else {
     this->m_selectTag = this->m_tags.front()->m_id;
   }
+}
+
+// OFFSET: 0x00768900
+// FUNCTION: fn_08157
+void RuneData::SetTagId(int tagId) {
+  this->m_tagId = tagId;
+}
+
+// OFFSET: 0x00768910
+// FUNCTION: fn_08158
+void RuneData::SetActiveType(int activeType) {
+  this->m_activeType = activeType;
 }
 
 // OFFSET: 0x00768920

@@ -13789,7 +13789,7 @@ void CGameMode::SpawnStandingPc2(
 
 // OFFSET: 0x00D60D70
 // FUNCTION: fn_21975
-void CGameMode::SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y) {
+void CGameMode::SpawnMirrorActor(unsigned long aid, std::uint32_t owner, short x, short y) {
   const std::uint32_t actorId = aid;
   if (owner == g_session.m_aid) {
     CGameActor* actor = this->scene->GetGameActorByAID(actorId);
@@ -25785,7 +25785,7 @@ void CGameMode::ReceiveSkillDeleted(const unsigned char* data) {
 // FUNCTION: fn_50893
 void CGameMode::ReceiveSkillDisappear(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const DispelPacket*>(data);
-  std::vector<std::uint32_t>::iterator it = std::find(this->spriteMirrorActorIds.begin(), this->spriteMirrorActorIds.end(), packet->aid);
+  std::vector<unsigned long>::iterator it = std::find(this->spriteMirrorActorIds.begin(), this->spriteMirrorActorIds.end(), packet->aid);
   if (it != this->spriteMirrorActorIds.end()) {
     if (this->scene->RemoveItem(packet->aid) == true) {
       this->SendMsg(MM_DELETEREGISTERPOS, packet->aid, 0, 0, 0);

@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_NAVIGATION_UIMINIMAPWND_H
 #define RAGNAROK_SOURCE_UI_NAVIGATION_UIMINIMAPWND_H
 
+#include "Contents/Navigation/NaviCell.h"
 #include "UI/Window/UIFrameWnd.h"
 
 #include <map>
@@ -11,18 +12,6 @@ class UIButton;
 class UICheckBox;
 class UIHeadsprButton;
 struct MiniMapWndInfo;
-
-struct MiniMapMark {
-  // INLINED
-  MiniMapMark& operator=(const MiniMapMark& other) {
-    this->x = other.x;
-    this->y = other.y;
-    return *this;
-  }
-
-  /* 0000 */ int x;
-  /* 0004 */ int y;
-};
 
 class UIMiniMapWnd : public UIFrameWnd {
 public:
@@ -61,7 +50,7 @@ public:
   /* 0130 */ std::map<int, UIBitmapButton*> townButtons;
   /* 0138 */ std::map<int, UIBitmapButton*> questButtons;
   /* 0140 */ std::map<int, std::pair<int, int>> questMarks;
-  /* 0148 */ std::vector<MiniMapMark> marks[3];
+  /* 0148 */ std::vector<NaviCell> marks[3];
 };
 
 #endif

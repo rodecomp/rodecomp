@@ -8,8 +8,6 @@ inline unsigned int std::mersenne_twister<unsigned int,32,624,397,31,0x9908b0df,
 #include "Utility/Random/RandomBytes.h"
 #include <random>
 
-template __declspec(noinline) std::mt19937::mersenne_twister_engine(std::mt19937::result_type);
-
 
 template <>
 // OFFSET: 0x0061D210

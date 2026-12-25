@@ -4,7 +4,7 @@
 
 #include <list>
 
-extern template void std::list<RenderPrimitive*>::push_back(RenderPrimitive* const&);
+extern template void std::list<RenderCommand*>::push_back(RenderCommand*&&);
 template <>
 // OFFSET: 0x00812620
 // FUNCTION: fn_10115

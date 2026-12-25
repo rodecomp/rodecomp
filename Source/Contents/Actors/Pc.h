@@ -380,7 +380,7 @@ public:
   /* 2458 */ unsigned char padding_2458[0xF8];
   /* 2550 */ granny_world_pose* worldPose;
   /* 2554 */ CTexture* shadowTexture;
-  /* 2558 */ std::vector<vector3d> attachmentPositions;
+  /* 2558 */ std::vector<ZeroVector3d> attachmentPositions;
   /* 2564 */ GrannyHairPivot hairPivot;
 };
 

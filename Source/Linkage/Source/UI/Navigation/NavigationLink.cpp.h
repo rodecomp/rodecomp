@@ -214,9 +214,6 @@ constexpr auto std::vector<LineTextSegment,std::allocator<LineTextSegment> >::_E
   return _Newvec + _Whereoff;
 }
 
-template __declspec(noinline) void std::vector<LineFontState>::_Umove_if_noexcept(LineFontState*, LineFontState*, LineFontState*);
-template __declspec(noinline) LineFontState* std::vector<LineFontState>::_Umove(LineFontState*, LineFontState*, LineFontState*);
-
 
 template <>
 template <>
@@ -373,6 +370,4 @@ template <>
 // OFFSET: 0x008368D0
 // FUNCTION: fn_10432
 inline std::smatch::match_results() : _Org(), _Ready(false) {}
-
-template __declspec(noinline) std::smatch::match_results();
 

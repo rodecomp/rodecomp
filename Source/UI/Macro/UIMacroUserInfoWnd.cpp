@@ -719,7 +719,7 @@ int UIMacroReporterWnd::SendMsg(
           GetRagConnection().Send(length, buffer);
         }
       } else {
-        std::vector<unsigned int> accounts;
+        std::vector<unsigned long> accounts;
         for (auto it = this->m_entries.begin(); it != this->m_entries.end(); ++it) {
           if (accounts.end() == std::find(accounts.begin(), accounts.end(), it->id)) {
             accounts.push_back(it->id);

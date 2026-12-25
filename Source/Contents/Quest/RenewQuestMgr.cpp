@@ -97,14 +97,14 @@ CRenewQuestMgr* g_renewQuestMgr;
 template <>
 // OFFSET: 0x00676A50
 // FUNCTION: fn_49478
-inline std::map<unsigned int, RenewQuestOngoingInfo>::_Mybase::~_Tree() noexcept {
+inline std::map<unsigned long, RenewQuestOngoingInfo>::_Mybase::~_Tree() noexcept {
   this->_Get_scary()->_Erase_head(this->_Getal());
 }
 
 template <>
 // OFFSET: 0x00676AB0
 // FUNCTION: fn_49479
-inline std::map<unsigned int, RenewQuestRecommendedInfo>::_Mybase::~_Tree() noexcept {
+inline std::map<unsigned long, RenewQuestRecommendedInfo>::_Mybase::~_Tree() noexcept {
   this->_Get_scary()->_Erase_head(this->_Getal());
 }
 
@@ -376,7 +376,7 @@ std::string RenewQuestOngoingInfo::GetHuntText(int index) const {
 
 // OFFSET: 0x00679920
 // FUNCTION: fn_05443
-const RenewQuestOngoingInfo& CRenewQuestMgr::GetOngoingQuest(unsigned int id) {
+const RenewQuestOngoingInfo& CRenewQuestMgr::GetOngoingQuest(unsigned long id) {
   const auto found = this->m_ongoingQuests.find(id);
   if (this->m_ongoingQuests.end() != found) {
     return found->second;
@@ -389,7 +389,7 @@ const RenewQuestOngoingInfo& CRenewQuestMgr::GetOngoingQuest(unsigned int id) {
 
 // OFFSET: 0x00679A00
 // FUNCTION: fn_05444
-RenewQuestOngoingInfo* CRenewQuestMgr::FindOngoingQuest(unsigned int id) {
+RenewQuestOngoingInfo* CRenewQuestMgr::FindOngoingQuest(unsigned long id) {
   const auto found = this->m_ongoingQuests.find(id);
   if (this->m_ongoingQuests.end() != found) {
     return &found->second;
@@ -400,7 +400,7 @@ RenewQuestOngoingInfo* CRenewQuestMgr::FindOngoingQuest(unsigned int id) {
 
 // OFFSET: 0x00679A50
 // FUNCTION: fn_52103
-RenewQuestInfo* CRenewQuestMgr::FindQuest(bool ongoing, unsigned int id) {
+RenewQuestInfo* CRenewQuestMgr::FindQuest(bool ongoing, unsigned long id) {
   if (!ongoing) {
     return this->FindRecommendedQuest(id);
   }
@@ -410,7 +410,7 @@ RenewQuestInfo* CRenewQuestMgr::FindQuest(bool ongoing, unsigned int id) {
 
 // OFFSET: 0x00679AF0
 // FUNCTION: fn_05445
-const RenewQuestRecommendedInfo& CRenewQuestMgr::GetRecommendedQuest(unsigned int id) {
+const RenewQuestRecommendedInfo& CRenewQuestMgr::GetRecommendedQuest(unsigned long id) {
   const auto found = this->m_recommendedQuests.find(id);
   if (this->m_recommendedQuests.end() != found) {
     return found->second;
@@ -423,7 +423,7 @@ const RenewQuestRecommendedInfo& CRenewQuestMgr::GetRecommendedQuest(unsigned in
 
 // OFFSET: 0x00679BD0
 // FUNCTION: fn_05446
-RenewQuestRecommendedInfo* CRenewQuestMgr::FindRecommendedQuest(unsigned int id) {
+RenewQuestRecommendedInfo* CRenewQuestMgr::FindRecommendedQuest(unsigned long id) {
   const auto found = this->m_recommendedQuests.find(id);
   if (this->m_recommendedQuests.end() != found) {
     return &found->second;
@@ -533,7 +533,7 @@ void CRenewQuestMgr::AddNewQuest(unsigned long id) {
 
 // OFFSET: 0x0067A630
 // FUNCTION: fn_05451
-void CRenewQuestMgr::AddOngoingQuest(unsigned int id, RenewQuestOngoingInfo& info) {
+void CRenewQuestMgr::AddOngoingQuest(unsigned long id, RenewQuestOngoingInfo& info) {
   bool simpleView = true;
   const char* title = nullptr;
   const char* icon = nullptr;
@@ -572,16 +572,16 @@ void CRenewQuestMgr::AddOngoingQuest(unsigned int id, RenewQuestOngoingInfo& inf
   }
 
   this->m_ongoingQuests.erase(id);
-  this->m_ongoingQuests.insert(std::pair<const unsigned int, RenewQuestOngoingInfo>(id, info));
+  this->m_ongoingQuests.insert(std::pair<const unsigned long, RenewQuestOngoingInfo>(id, info));
   g_session.m_hotkeyScript->Call("GetOngoingDescription", "d", id);
   g_session.m_hotkeyScript->Call("GetOngoingRewardInfo", "d", id);
 }
 
 // OFFSET: 0x0067ACE0
 // FUNCTION: fn_05452
-void CRenewQuestMgr::AddRecommendedQuest(unsigned int id, const RenewQuestRecommendedInfo& info) {
+void CRenewQuestMgr::AddRecommendedQuest(unsigned long id, const RenewQuestRecommendedInfo& info) {
   this->m_recommendedQuests.erase(id);
-  this->m_recommendedQuests.insert(std::pair<const unsigned int, RenewQuestRecommendedInfo>(id, info));
+  this->m_recommendedQuests.insert(std::pair<const unsigned long, RenewQuestRecommendedInfo>(id, info));
 }
 
 // OFFSET: 0x0067AEB0
@@ -710,7 +710,7 @@ void CRenewQuestMgr::SendQuestStatusRequest() {
 
 // OFFSET: 0x0067B800
 // FUNCTION: fn_05462
-bool CRenewQuestMgr::SetOngoingQuestState(unsigned int id, bool state) {
+bool CRenewQuestMgr::SetOngoingQuestState(unsigned long id, bool state) {
   const auto found = this->m_ongoingQuests.find(id);
   if (this->m_ongoingQuests.end() != found) {
     found->second.m_state = state;
@@ -722,7 +722,7 @@ bool CRenewQuestMgr::SetOngoingQuestState(unsigned int id, bool state) {
 
 // OFFSET: 0x0067B850
 // FUNCTION: fn_05463
-bool CRenewQuestMgr::SetRecommendedQuestActive(unsigned int id, bool active) {
+bool CRenewQuestMgr::SetRecommendedQuestActive(unsigned long id, bool active) {
   const auto found = this->m_recommendedQuests.find(id);
   if (this->m_recommendedQuests.end() != found) {
     found->second.m_state = active;
@@ -734,7 +734,7 @@ bool CRenewQuestMgr::SetRecommendedQuestActive(unsigned int id, bool active) {
 
 // OFFSET: 0x0067B8A0
 // FUNCTION: fn_05464
-bool CRenewQuestMgr::SetOngoingSimpleView(unsigned int id, bool simpleView) {
+bool CRenewQuestMgr::SetOngoingSimpleView(unsigned long id, bool simpleView) {
   const auto found = this->m_ongoingQuests.find(id);
   if (this->m_ongoingQuests.end() == found) {
     return false;
@@ -865,7 +865,7 @@ void CRenewQuestMgr::SaveRecommendedActiveList() {
 // OFFSET: 0x0067E370
 // FUNCTION: fn_05493
 int CRenewQuestMgr::L_AddOngoingDescription(lua_State* state) {
-  const unsigned long id = static_cast<unsigned long>(luaL_checknumber(state, 1));
+  const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
   std::string description = luaL_checkstring(state, 2);
   DecodeTextEscapes(description);
   g_renewQuestMgr->m_ongoingQuests[id].m_descriptions.push_back(description);
@@ -875,7 +875,7 @@ int CRenewQuestMgr::L_AddOngoingDescription(lua_State* state) {
 // OFFSET: 0x0067E4C0
 // FUNCTION: fn_05494
 int CRenewQuestMgr::L_AddOngoingRewardInfo(lua_State* state) {
-  const unsigned long id = static_cast<unsigned long>(luaL_checknumber(state, 1));
+  const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
   const unsigned int item = static_cast<unsigned int>(luaL_checknumber(state, 2));
   const unsigned int count = static_cast<unsigned int>(luaL_checknumber(state, 3));
   g_renewQuestMgr->m_ongoingQuests[id].m_rewards.push_back(std::make_pair(item, count));
@@ -885,7 +885,7 @@ int CRenewQuestMgr::L_AddOngoingRewardInfo(lua_State* state) {
 // OFFSET: 0x0067E570
 // FUNCTION: fn_05495
 int CRenewQuestMgr::L_AddRecommendedQuestInfo(lua_State* state) {
-  const unsigned long id = static_cast<unsigned long>(luaL_checknumber(state, 1));
+  const unsigned int id = static_cast<unsigned int>(luaL_checknumber(state, 1));
   const int index = static_cast<int>(luaL_checknumber(state, 2));
   std::string description = luaL_checkstring(state, 3);
   DecodeTextEscapes(description);

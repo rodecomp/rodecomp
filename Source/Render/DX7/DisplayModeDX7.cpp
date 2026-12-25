@@ -7,7 +7,7 @@
 
 // OFFSET: 0x0056BDD0
 // FUNCTION: fn_02331
-std::vector<DisplayMode> EnumerateDisplayModesDX7(unsigned deviceIndex) {
+std::vector<RenderResolutionInfo> EnumerateDisplayModesDX7(unsigned deviceIndex) {
   if (DirectDrawEnumeration::DevicesSeen() == 0 && FAILED(DirectDrawEnumeration::Enumerate(AcceptAnyDirectDrawDevice))) {
     return {};
   }
@@ -16,7 +16,7 @@ std::vector<DisplayMode> EnumerateDisplayModesDX7(unsigned deviceIndex) {
     return {};
   }
 
-  std::vector<DisplayMode> result;
+  std::vector<RenderResolutionInfo> result;
 
   const auto& record = DirectDrawEnumeration::Devices()[deviceIndex];
 

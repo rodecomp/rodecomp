@@ -70,44 +70,44 @@ inline std::function<void __cdecl(GameSettingsUI::CUIOptionItem *,TALKTYPE const
   return *this;
 }
 
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectItem(CUIListItem*);
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectItem(CUIListItem*);
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectItem(CUIListItem*);
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectItem(CUIListItem*);
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectItem(CUIListItem*);
+template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectItem(CUIListItem*);
 template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectItem(CUIListItem*);
-template __declspec(noinline) std::list<RenderAdapter>::~list() noexcept;
-template __declspec(noinline) std::list<DisplayMode>::~list() noexcept;
-template __declspec(noinline) std::list<RenderBackend>::~list() noexcept;
+template __declspec(noinline) std::list<RenderAdapterInfo>::~list() noexcept;
+template __declspec(noinline) std::list<RenderResolutionInfo>::~list() noexcept;
+template __declspec(noinline) std::list<RenderSystemInfo>::~list() noexcept;
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Paint();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::Paint();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::Paint();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::Paint();
-template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::Selected() const;
-template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::Selected() const;
-template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::Selected() const;
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::Paint();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::Paint();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::Paint();
+template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::Selected() const;
+template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::Selected() const;
+template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::Selected() const;
 template unsigned int CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Selected() const;
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::UpdateListHeight();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::UpdateListHeight();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::UpdateListHeight();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::UpdateListHeight();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::UpdateListHeight();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::UpdateListHeight();
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::UpdateListHeight();
 template int CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::AddItem(const std::string& value, bool refresh);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::Create(int width, int itemHeight, int visibleItems);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::Create(int width, int itemHeight, int visibleItems);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::Create(int width, int itemHeight, int visibleItems);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::Create(int width, int itemHeight, int visibleItems);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::Create(int width, int itemHeight, int visibleItems);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::Create(int width, int itemHeight, int visibleItems);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Create(int width, int itemHeight, int visibleItems);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderAdapter&);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::OnListSelect(GameSettingsUI::CUIComboItem*, const DisplayMode&);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderBackend&);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderAdapterInfo&);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderResolutionInfo&);
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::OnListSelect(GameSettingsUI::CUIComboItem*, const RenderSystemInfo&);
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::OnListSelect(GameSettingsUI::CUIComboItem*, const std::string&);
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::ToggleDropDown();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::ToggleDropDown();
-template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::ToggleDropDown();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::ToggleDropDown();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::ToggleDropDown();
+template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::ToggleDropDown();
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::ToggleDropDown();
-template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectIndex(int index);
-template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectIndex(int index);
-template bool CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::SelectIndex(int index);
-template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectIndex(int index);
-template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::SelectIndex(int index);
-template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectIndex(int index);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectIndex(int index);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectIndex(int index);
+template bool CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectIndex(int index);
+template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectIndex(int index);
 template bool CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::SelectIndex(int index);
 template bool CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectIndex(int index);
 template int CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::AddData(const TALKTYPE& value, bool refresh);
@@ -142,7 +142,7 @@ template <>
 template <>
 // OFFSET: 0x00A3C230
 // FUNCTION: fn_15883
-__declspec(noinline) void std::_List_node<RenderAdapter,void *>::_Free_non_head<std::allocator<std::_List_node<RenderAdapter,void *> > >(std::allocator<std::_List_node<RenderAdapter,void *> > & _Al, _Nodeptr _Head) noexcept {
+__declspec(noinline) void std::_List_node<RenderAdapterInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderAdapterInfo,void *> > >(std::allocator<std::_List_node<RenderAdapterInfo,void *> > & _Al, _Nodeptr _Head) noexcept {
   FreeSettingsListNodes(_Al, _Head);
 }
 
@@ -150,7 +150,7 @@ template <>
 template <>
 // OFFSET: 0x00A3C2B0
 // FUNCTION: fn_15884
-__declspec(noinline) void std::_List_node<DisplayMode,void *>::_Free_non_head<std::allocator<std::_List_node<DisplayMode,void *> > >(std::allocator<std::_List_node<DisplayMode,void *> > & _Al, _Nodeptr _Head) noexcept {
+__declspec(noinline) void std::_List_node<RenderResolutionInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderResolutionInfo,void *> > >(std::allocator<std::_List_node<RenderResolutionInfo,void *> > & _Al, _Nodeptr _Head) noexcept {
   FreeSettingsListNodes(_Al, _Head);
 }
 
@@ -158,7 +158,7 @@ template <>
 template <>
 // OFFSET: 0x00A3C320
 // FUNCTION: fn_15885
-__declspec(noinline) void std::_List_node<RenderBackend,void *>::_Free_non_head<std::allocator<std::_List_node<RenderBackend,void *> > >(std::allocator<std::_List_node<RenderBackend,void *> > & _Al, _Nodeptr _Head) noexcept {
+__declspec(noinline) void std::_List_node<RenderSystemInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderSystemInfo,void *> > >(std::allocator<std::_List_node<RenderSystemInfo,void *> > & _Al, _Nodeptr _Head) noexcept {
   FreeSettingsListNodes(_Al, _Head);
 }
 
@@ -348,7 +348,7 @@ constexpr void std::vector<GameSettingsUI::CUIComboItem *,std::allocator<GameSet
 template <>
 // OFFSET: 0x00A1ABA0
 // FUNCTION: fn_15353
-inline std::list<RenderAdapter,std::allocator<RenderAdapter> >::~list() noexcept {
+inline std::list<RenderAdapterInfo,std::allocator<RenderAdapterInfo> >::~list() noexcept {
   auto& _Al = this->_Getal();
   auto& _My_data = this->_Mypair._Myval2;
   _My_data._Orphan_all();
@@ -359,7 +359,7 @@ inline std::list<RenderAdapter,std::allocator<RenderAdapter> >::~list() noexcept
 template <>
 // OFFSET: 0x00A1AC40
 // FUNCTION: fn_15354
-inline std::list<DisplayMode,std::allocator<DisplayMode> >::~list() noexcept {
+inline std::list<RenderResolutionInfo,std::allocator<RenderResolutionInfo> >::~list() noexcept {
   auto& _Al = this->_Getal();
   auto& _My_data = this->_Mypair._Myval2;
   _My_data._Orphan_all();
@@ -370,7 +370,7 @@ inline std::list<DisplayMode,std::allocator<DisplayMode> >::~list() noexcept {
 template <>
 // OFFSET: 0x00A1ACD0
 // FUNCTION: fn_15355
-inline std::list<RenderBackend,std::allocator<RenderBackend> >::~list() noexcept {
+inline std::list<RenderSystemInfo,std::allocator<RenderSystemInfo> >::~list() noexcept {
   auto& _Al = this->_Getal();
   auto& _My_data = this->_Mypair._Myval2;
   _My_data._Orphan_all();
@@ -381,7 +381,7 @@ inline std::list<RenderBackend,std::allocator<RenderBackend> >::~list() noexcept
 template <>
 // OFFSET: 0x00A1AED0
 // FUNCTION: fn_15358
-inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapter const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapter const &)>::operator=(const function& _Right) {
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapterInfo const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapterInfo const &)>::operator=(const function& _Right) {
   function(_Right).swap(*this);
   return *this;
 }
@@ -389,7 +389,7 @@ inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderAdapter c
 template <>
 // OFFSET: 0x00A1AF80
 // FUNCTION: fn_15359
-inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,DisplayMode const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,DisplayMode const &)>::operator=(const function& _Right) {
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderResolutionInfo const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderResolutionInfo const &)>::operator=(const function& _Right) {
   function(_Right).swap(*this);
   return *this;
 }
@@ -397,7 +397,7 @@ inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,DisplayMode con
 template <>
 // OFFSET: 0x00A1B030
 // FUNCTION: fn_15360
-inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderBackend const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderBackend const &)>::operator=(const function& _Right) {
+inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderSystemInfo const &)> & std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderSystemInfo const &)>::operator=(const function& _Right) {
   function(_Right).swap(*this);
   return *this;
 }
@@ -405,7 +405,7 @@ inline std::function<void __cdecl(GameSettingsUI::CUIComboItem *,RenderBackend c
 template <>
 // OFFSET: 0x00A3B2C0
 // FUNCTION: fn_15798
-inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderAdapter const &>::_Swap(_Func_class& _Right) noexcept {
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderAdapterInfo const &>::_Swap(_Func_class& _Right) noexcept {
   if (!_Local() && !_Right._Local()) {
     _Ptrt* _Temp = _Getimpl();
     _Set(_Right._Getimpl());
@@ -421,7 +421,7 @@ inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderAdapter c
 template <>
 // OFFSET: 0x00A3B420
 // FUNCTION: fn_15799
-inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,DisplayMode const &>::_Swap(_Func_class& _Right) noexcept {
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderResolutionInfo const &>::_Swap(_Func_class& _Right) noexcept {
   if (!_Local() && !_Right._Local()) {
     _Ptrt* _Temp = _Getimpl();
     _Set(_Right._Getimpl());
@@ -437,7 +437,7 @@ inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,DisplayMode con
 template <>
 // OFFSET: 0x00A3B580
 // FUNCTION: fn_15800
-inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderBackend const &>::_Swap(_Func_class& _Right) noexcept {
+inline void std::_Func_class<void,GameSettingsUI::CUIComboItem *,RenderSystemInfo const &>::_Swap(_Func_class& _Right) noexcept {
   if (!_Local() && !_Right._Local()) {
     _Ptrt* _Temp = _Getimpl();
     _Set(_Right._Getimpl());
@@ -482,8 +482,8 @@ inline void std::_Func_class<void,GameSettingsUI::CUIOptionItem *,enum TALKTYPE 
   }
 }
 
-template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::ClearItems();
-template void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::ClearItems();
-template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::ClearItems();
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::ClearItems();
 template void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::ClearItems();
 template void CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::ClearItems();

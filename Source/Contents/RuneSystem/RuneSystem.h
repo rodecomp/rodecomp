@@ -76,6 +76,8 @@ public:
   void SetName(const std::string& name);
   void SetId(std::int64_t id);
   void SetResName(const std::string& resName);
+  void SetTagId(int tagId);
+  void SetActiveType(int activeType);
 };
 
 #pragma pack(push, 1)

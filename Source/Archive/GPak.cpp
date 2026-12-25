@@ -1168,7 +1168,7 @@ void GPakEx::IDEA::Base::SetKey(std::span<const std::uint8_t> key) {
 // VIRTUALIZED: 2025-12-02 0x006045F0
 void GPakEx::RC6::Enc::ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const {
   const std::uint32_t* in = reinterpret_cast<const std::uint32_t*>(inBlock);
-  const std::uint32_t* sptr = this->m_sTable.data();
+  const unsigned long* sptr = this->m_sTable.data();
   std::uint32_t a = in[0];
   std::uint32_t b = in[1] + sptr[0];
   std::uint32_t c = in[2];
@@ -1198,7 +1198,7 @@ void GPakEx::RC6::Enc::ProcessAndXorBlock(const std::uint8_t* inBlock, const std
 // FUNCTION: fn_05137
 // VIRTUALIZED: 2025-12-02 0x00604570
 void GPakEx::RC5::Enc::ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const {
-  const std::uint32_t* sptr = this->m_sTable.data();
+  const unsigned long* sptr = this->m_sTable.data();
   std::uint32_t a;
   std::uint32_t b;
   BlockGetter<std::uint32_t, false>(inBlock)(a)(b);
@@ -1296,7 +1296,7 @@ void GPakEx::XTEA::Enc::ProcessAndXorBlock(const std::uint8_t* inBlock, const st
 // FUNCTION: fn_48686
 // VIRTUALIZED: 2025-12-02 0x00604460
 void GPakEx::RC6::Dec::ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const {
-  const std::uint32_t* sptr = this->m_sTable.data() + this->m_sTable.size();
+  const unsigned long* sptr = this->m_sTable.data() + this->m_sTable.size();
   std::uint32_t a;
   std::uint32_t b;
   std::uint32_t c;
@@ -1326,7 +1326,7 @@ void GPakEx::RC6::Dec::ProcessAndXorBlock(const std::uint8_t* inBlock, const std
 // FUNCTION: fn_48687
 // VIRTUALIZED: 2025-12-02 0x006043E0
 void GPakEx::RC5::Dec::ProcessAndXorBlock(const std::uint8_t* inBlock, const std::uint8_t* xorBlock, std::uint8_t* outBlock) const {
-  const std::uint32_t* sptr = this->m_sTable.data() + this->m_sTable.size();
+  const unsigned long* sptr = this->m_sTable.data() + this->m_sTable.size();
   std::uint32_t a;
   std::uint32_t b;
   BlockGetter<std::uint32_t, false>(inBlock)(a)(b);
@@ -1567,6 +1567,9 @@ enum PakHeaderCipher : std::uint8_t {
 };
 
 struct PakHeaderSource {
+  // INLINED
+  PakHeaderSource(const std::span<const std::uint8_t>& name, const PakAuxiliaryHeader* header) : name(name), header(header) {}
+
   /* 0000 */ const std::span<const std::uint8_t>& name;
   /* 0004 */ const PakAuxiliaryHeader* header;
 };
@@ -1647,6 +1650,21 @@ bool PakHeaderDecryptor::Decrypt(std::shared_ptr<AES>& cipher, const PakObfuscat
   return expected == decrypted;
 }
 
+// INLINED
+template <class Cipher> __forceinline std::shared_ptr<Cipher> CreateKeyedCipher(PakObfuscated<PakKeyMaterial>& material, std::size_t size) {
+  std::shared_ptr<Cipher> cipher = std::make_shared<Cipher>();
+  PakKeyMaterial key = material.Unmask();
+  cipher->SetKey(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(&key), size));
+  SecureZeroMemory(&key, sizeof(key));
+  return cipher;
+}
+
+// INLINED
+template <class Cipher> __forceinline std::shared_ptr<Cipher> CreateCipher(PakObfuscated<PakKeyMaterial>& material, std::size_t size) {
+  std::shared_ptr<Cipher> result = CreateKeyedCipher<Cipher>(material, size);
+  return std::shared_ptr<Cipher>(result);
+}
+
 // OFFSET: 0x00659000
 // FUNCTION: fn_05117
 // VIRTUALIZED: emulated 0x0065903E
@@ -1659,33 +1677,10 @@ void PakAuxiliary::Initialize() {
 
   this->m_headerCipher = CreateHeaderCipher(this->m_headerKey, std::make_shared<AES>());
   this->m_archiveKeyCipher = CreateHeaderCipher(this->m_archiveKeyBlockKey, std::make_shared<AES>());
-  this->m_ideaDecryption = std::make_shared<PakIdeaDecryption>();
-  {
-    PakKeyMaterial key = this->m_headerKey.Unmask();
-    this->m_ideaDecryption->SetKey(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(&key), 16));
-    SecureZeroMemory(&key, sizeof(key));
-  }
-
-  this->m_gostDecryption = std::make_shared<PakGostDecryption>();
-  {
-    PakKeyMaterial key = this->m_headerKey.Unmask();
-    this->m_gostDecryption->SetKey(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(&key), 32));
-    SecureZeroMemory(&key, sizeof(key));
-  }
-
-  this->m_gostStreamDecryption = std::make_shared<PakGostEncryption>();
-  {
-    PakKeyMaterial key = this->m_streamKey.Unmask();
-    this->m_gostStreamDecryption->SetKey(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(&key), 32));
-    SecureZeroMemory(&key, sizeof(key));
-  }
-
-  this->m_threeWayStreamDecryption = std::make_shared<PakThreeWayEncryption>();
-  {
-    PakKeyMaterial key = this->m_archiveKeyBlockKey.Unmask();
-    this->m_threeWayStreamDecryption->SetKey(std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(&key), 12));
-    SecureZeroMemory(&key, sizeof(key));
-  }
+  this->m_ideaDecryption = CreateCipher<PakIdeaDecryption>(this->m_headerKey, 16);
+  this->m_gostDecryption = CreateCipher<PakGostDecryption>(this->m_headerKey, 32);
+  this->m_gostStreamDecryption = CreateCipher<PakGostEncryption>(this->m_streamKey, 32);
+  this->m_threeWayStreamDecryption = CreateCipher<PakThreeWayEncryption>(this->m_archiveKeyBlockKey, 12);
 }
 
 // OFFSET: 0x006583D0
@@ -1697,7 +1692,7 @@ bool PakAuxiliary::Extract(
 ) {
   PakAuxiliaryHeader header;
   if (!this->DecodeHeader(
-        std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), const_cast<std::uint8_t*>(data.data()), data.size(), &header
+        std::span<const std::uint8_t>(reinterpret_cast<const std::uint8_t*>(name.data()), name.size()), data, &header
       )) {
     return false;
   }
@@ -1779,23 +1774,22 @@ bool PakAuxiliary::Extract(
 
 // OFFSET: 0x00658B90
 // FUNCTION: fn_05112
-bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t* data, std::uint32_t size, PakAuxiliaryHeader* header) {
-  PakAuxiliary* const& self = this;
-  if (size < sizeof(PakAuxiliaryHeader)) {
+bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::span<const std::uint8_t> data, PakAuxiliaryHeader* header) {
+  if (data.size() < sizeof(PakAuxiliaryHeader)) {
     return false;
   }
 
-  std::memcpy(header, data, sizeof(PakAuxiliaryHeader));
+  std::span<std::uint8_t> bytes(reinterpret_cast<std::uint8_t*>(header), sizeof(PakAuxiliaryHeader));
+  std::memcpy(bytes.data(), data.data(), bytes.size());
   if (header->version > 1) {
     return false;
   }
 
   const std::uint32_t inputCount = RevealConstant<0x60, 0xEB082218, 0x9C2B76A5>();
   const std::uint32_t& inputOffset = RevealConstant<8, 0xEB082218, 0x9C2B76A5>();
-  std::span<const std::uint8_t> input = std::span<const std::uint8_t>(data, size).subspan(inputOffset, inputCount);
+  std::span<const std::uint8_t> input = data.subspan(inputOffset, inputCount);
   std::span<std::uint8_t> output =
-    std::span<std::uint8_t>(reinterpret_cast<std::uint8_t*>(header), sizeof(PakAuxiliaryHeader))
-      .subspan(RevealConstant<8, 0xB575CB53, 0x7FD9BE32>(), RevealConstant<0x60, 0xB575CB53, 0x7FD9BE32>());
+    bytes.subspan(RevealConstant<8, 0xB575CB53, 0x7FD9BE32>(), RevealConstant<0x60, 0xB575CB53, 0x7FD9BE32>());
   const PakHeaderSource source = {name, header};
   const PakHeaderDecryptor decryptor = {source, input, output};
 
@@ -1803,17 +1797,17 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
   case PAK_HEADER_CIPHER_NONE:
     break;
   case PAK_HEADER_CIPHER_AES_CBC_KEY_IV:
-    if (!decryptor.Decrypt(self->m_headerCipher, self->m_headerKey, AES::CBC, PAK_HEADER_IV_KEY)) {
+    if (!decryptor.Decrypt(this->m_headerCipher, this->m_headerKey, AES::CBC, PAK_HEADER_IV_KEY)) {
       return false;
     }
     break;
   case PAK_HEADER_CIPHER_AES_CBC_NAME_IV:
-    if (!decryptor.Decrypt(self->m_headerCipher, self->m_headerKey, AES::CBC, PAK_HEADER_IV_NAME_HASH)) {
+    if (!decryptor.Decrypt(this->m_headerCipher, this->m_headerKey, AES::CBC, PAK_HEADER_IV_NAME_HASH)) {
       return false;
     }
     break;
   case PAK_HEADER_CIPHER_AES_CBC_CHECKSUM_IV:
-    if (!decryptor.Decrypt(self->m_headerCipher, self->m_headerKey, AES::CBC, PAK_HEADER_IV_CHECKSUM_HASH)) {
+    if (!decryptor.Decrypt(this->m_headerCipher, this->m_headerKey, AES::CBC, PAK_HEADER_IV_CHECKSUM_HASH)) {
       return false;
     }
     break;
@@ -1821,7 +1815,7 @@ bool PakAuxiliary::DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t
     return false;
   }
 
-  if (XxHash32(output.data(), output.size(), 0) != source.header->checksum) {
+  if (XxHash32(output.data(), output.size(), 0) != header->checksum) {
     return false;
   }
 

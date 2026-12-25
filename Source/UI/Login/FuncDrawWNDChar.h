@@ -1,6 +1,8 @@
 #ifndef RAGNAROK_SOURCE_UI_LOGIN_FUNCDRAWWNDCHAR_H
 #define RAGNAROK_SOURCE_UI_LOGIN_FUNCDRAWWNDCHAR_H
 
+#include "Contents/Sprites/SpriteLayerResources.h"
+
 #include <cstdint>
 #include <list>
 #include <map>
@@ -40,19 +42,6 @@ struct FuncDrawOffset {
   /* 0004 */ int y;
 };
 
-struct CharacterResource {
-  // INLINED
-  CharacterResource() : sprite(nullptr), act(nullptr) {
-  }
-
-  // INLINED
-  ~CharacterResource() {
-  }
-
-  /* 0000 */ CSprRes* sprite;
-  /* 0004 */ CActRes* act;
-};
-
 // VTABLE: vt_00803
 class FuncDrawWNDChar {
 public:
@@ -62,8 +51,8 @@ public:
   );
   virtual ~FuncDrawWNDChar();
   void Draw(bool option);
-  void DrawLayer(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
-  void DrawLayerOverlay(int layer, const CharacterResource& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
+  void DrawLayer(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
+  void DrawLayerOverlay(int layer, const SpriteLayerResources& resource, const ActionFrame* frame, const std::uint32_t* palette, int x, int y);
   bool DrawOnTop();
   std::list<int> DrawOrder();
   int IsSpecialLayer(int layer);
@@ -71,7 +60,7 @@ public:
   FuncDrawOffset LayerAnchorOffset(int layer, const ActionFrame** frame, CActRes* act);
   FuncDrawOffset DoramItemOffset(int layer);
   const std::uint32_t* LayerPalette(int layer, const CSprRes* sprite);
-  CharacterResource Resource(int layer);
+  SpriteLayerResources Resource(int layer);
   const ActionFrame* SyncedFrame(int layer);
   void Initialize();
   bool IsHeadgearLayer(int layer);
@@ -98,7 +87,7 @@ public:
   /* 0040 */ int m_time;
   /* 0044 */ bool m_helmRobe;
   /* 0045 */ bool m_drawOnTop;
-  /* 0048 */ std::map<int, CharacterResource> m_resources;
+  /* 0048 */ std::map<int, SpriteLayerResources> m_resources;
   /* 0050 */ std::string bodyPaletteName;
   /* 0068 */ std::string headPaletteName;
   /* 0080 */ std::map<int, int> m_layers;

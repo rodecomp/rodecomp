@@ -139,7 +139,8 @@ LexiconSerializer::~LexiconSerializer() {
   this->Destroy(this->root);
 }
 
-// INLINED
+// OFFSET: 0x00AC3D30
+// FUNCTION: fn_17627
 LexiconBoundary::LexiconBoundary() {
   this->serializer = nullptr;
 }

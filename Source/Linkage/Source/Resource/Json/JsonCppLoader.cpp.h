@@ -941,8 +941,6 @@ inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::code
     _END_LOCK()
 }
 
-template __declspec(noinline) const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::codecvt<char,char,_Mbstatet>>(const std::locale&);
-
 
 template <>
 // OFFSET: 0x0051DAB0

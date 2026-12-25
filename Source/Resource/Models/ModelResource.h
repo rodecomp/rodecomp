@@ -117,28 +117,56 @@ struct ModelTextureChannels {
 inline ModelTextureChannels::~ModelTextureChannels() {
 }
 
-struct ModelKeyList1 : std::vector<ModelRotationKey> {
-  void Read(CFile& file);
-  void Write(CFile& file);
-};
-
-struct ModelKeyList2 : std::vector<ModelRotationKey> {
+class LegacyPositionTrack : public std::vector<ModelPositionKey> {
+public:
+  using std::vector<ModelPositionKey>::operator=;
+  // OFFSET: 0x00756B60
+  // FUNCTION: fn_48923
+  ~LegacyPositionTrack() = default;
+  LegacyPositionTrack() = default;
+  LegacyPositionTrack(const LegacyPositionTrack&) = default;
+  LegacyPositionTrack(LegacyPositionTrack&&) = default;
+  LegacyPositionTrack& operator=(const LegacyPositionTrack&) = default;
+  LegacyPositionTrack& operator=(LegacyPositionTrack&&) = default;
+  void Add(int frame, float x, float y, float z);
   void Read(CFile& file);
   void Clear();
+  void Sample(int frame, matrix& output) const;
 };
 
-struct ModelKeyList3 : std::vector<ModelRotationKey> {
+class LegacyRotationTrack : public std::vector<ModelRotationKey> {
+public:
+  using std::vector<ModelRotationKey>::operator=;
+  void Add(int frame, float x, float y, float z, float angle);
+  void Read(CFile& file);
+  void Clear();
+  void Sample(int frame, matrix& output) const;
+};
+
+class ModelScaleTrack : public std::vector<ModelRotationKey> {
+public:
+  using std::vector<ModelRotationKey>::operator=;
+  void Read(CFile& file);
+  void Write(CFile& file);
+  void Sample(float frame, matrix& output) const;
+};
+
+class ModelPositionTrack : public std::vector<ModelRotationKey> {
+public:
+  using std::vector<ModelRotationKey>::operator=;
+  void Read(CFile& file);
+  void Write(CFile& file);
+  void Sample(float frame, const matrix& base, matrix& output) const;
+};
+
+class ModelRotationTrack : public std::vector<ModelRotationKey> {
+public:
+  using std::vector<ModelRotationKey>::operator=;
   void Add(ModelRotationKey& key);
   void Read(CFile& file);
   void Write(CFile& file);
+  void Sample(float frame, const matrix& base, matrix& output) const;
 };
-
-struct ModelKeyList4 : std::vector<ModelRotationKey> {
-  void Read(CFile& file);
-  void Write(CFile& file);
-};
-
-struct ModelPositionKeyList : std::vector<ModelPositionKey> {};
 
 static_assert(sizeof(ModelTextureKey) == 8);
 struct ModelVolume {
@@ -175,8 +203,8 @@ public:
   /* 0064 */ float axis[3];
   /* 0070 */ float angle;
   /* 0074 */ float scale[3];
-  /* 0080 */ ModelPositionKeyList legacyPositionKeys;
-  /* 008C */ ModelKeyList2 rotationKeys;
+  /* 0080 */ LegacyPositionTrack legacyPositionKeys;
+  /* 008C */ LegacyRotationTrack rotationKeys;
 };
 
 class ModelNodeV2 : public ModelNode {
@@ -184,9 +212,9 @@ public:
   ModelNodeV2();
   ~ModelNodeV2() override;
   /* 0058 */ float transform[12];
-  /* 0088 */ ModelKeyList4 scaleKeys;
-  /* 0094 */ ModelKeyList3 rotationKeys;
-  /* 00A0 */ ModelKeyList1 positionKeys;
+  /* 0088 */ ModelScaleTrack scaleKeys;
+  /* 0094 */ ModelRotationTrack rotationKeys;
+  /* 00A0 */ ModelPositionTrack positionKeys;
   /* 00AC */ std::map<int, ModelTextureChannels> textureKeys;
 };
 

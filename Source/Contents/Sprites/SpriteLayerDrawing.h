@@ -2,6 +2,7 @@
 #define RAGNAROK_SOURCE_CONTENTS_SPRITES_SPRITELAYERDRAWING_H
 
 #include "Contents/Actors/RenderObject.h"
+#include "Contents/Sprites/SpriteLayerResources.h"
 #include "Render/Primitives/SpriteQuad.h"
 #include "Utility/Math/Vector3d.h"
 
@@ -23,19 +24,6 @@ class CSprRes;
 struct ActionFrame;
 struct SpriteFrameCell;
 struct SpriteRleImage;
-
-struct SpriteLayerResources {
-  // INLINED
-  SpriteLayerResources() : sprite(nullptr), action(nullptr) {
-  }
-
-  // INLINED
-  SpriteLayerResources(CSprRes* sprite, CActRes* action) : sprite(sprite), action(action) {
-  }
-
-  /* 0000 */ CSprRes* sprite;
-  /* 0004 */ CActRes* action;
-};
 
 struct SpriteLayerCell {
   /* 0000 */ const SpriteRleImage* image;

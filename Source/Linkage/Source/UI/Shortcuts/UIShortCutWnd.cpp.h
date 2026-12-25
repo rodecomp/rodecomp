@@ -245,3 +245,5 @@ inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::
   const auto _Scary = _Get_scary();
   return iterator(_Erase_unchecked(_Where._Unwrapped()), _Scary);
 }
+
+#include "Linkage/Source/UI/Shop/SearchResultVectorClear.h"

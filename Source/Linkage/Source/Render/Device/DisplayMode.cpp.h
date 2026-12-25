@@ -78,7 +78,7 @@ constexpr void std::vector<std::pair<unsigned int,unsigned int>,std::allocator<s
 template <>
 // OFFSET: 0x0056E7D0
 // FUNCTION: fn_02389
-constexpr void std::vector<DisplayMode,std::allocator<DisplayMode> >::_Reallocate_exactly(const size_type _Newcapacity) {
+constexpr void std::vector<RenderResolutionInfo,std::allocator<RenderResolutionInfo> >::_Reallocate_exactly(const size_type _Newcapacity) {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;
@@ -99,7 +99,7 @@ template <>
 template <>
 // OFFSET: 0x0056ABC0
 // FUNCTION: fn_02303
-constexpr auto std::vector<DisplayMode,std::allocator<DisplayMode> >::_Emplace_reallocate<DisplayMode>(const pointer _Whereptr, DisplayMode&& _Val0) -> pointer {
+constexpr auto std::vector<RenderResolutionInfo,std::allocator<RenderResolutionInfo> >::_Emplace_reallocate<RenderResolutionInfo>(const pointer _Whereptr, RenderResolutionInfo&& _Val0) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -118,7 +118,7 @@ constexpr auto std::vector<DisplayMode,std::allocator<DisplayMode> >::_Emplace_r
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<DisplayMode>(_Val0));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<RenderResolutionInfo>(_Val0));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {

@@ -143,7 +143,7 @@ std::uint32_t CRenderSystemDX7::Width() {
 // OFFSET: 0x0056C2B0
 // FUNCTION: fn_02334
 HRESULT CRenderSystemDX7::Initialize(HWND window) {
-  const std::vector<RenderAdapter> adapters = EnumerateAdaptersDX7();
+  const std::vector<RenderAdapterInfo> adapters = EnumerateAdaptersDX7();
 
   if (adapters.size() == 0) {
     MessageBoxA(nullptr, "No compatible devices", "Error", 0);
@@ -152,10 +152,10 @@ HRESULT CRenderSystemDX7::Initialize(HWND window) {
 
   GUID drawIdentity = g_defaultDrawGuidDX7;
   GUID renderIdentity = IID_IDirect3DHALDevice;
-  const RenderAdapter selected = SelectedRenderAdapter();
+  const RenderAdapterInfo selected = SelectedRenderAdapter();
 
   for (std::size_t i = 0; i < adapters.size(); ++i) {
-    const RenderAdapter& adapter = adapters[i];
+    const RenderAdapterInfo& adapter = adapters[i];
     if (adapter.Matches(selected)) {
       drawIdentity = adapter.drawGuid;
       renderIdentity = adapter.renderGuid;

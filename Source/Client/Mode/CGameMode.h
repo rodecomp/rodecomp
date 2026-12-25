@@ -253,7 +253,7 @@ public:
   /* 0604 */ std::list<UIWindow*> notificationWindows;
   /* 060C */ unsigned char sameMapMove;
   /* 060D */ unsigned char padding_060D[0x3];
-  /* 0610 */ std::vector<std::uint32_t> spriteMirrorActorIds;
+  /* 0610 */ std::vector<unsigned long> spriteMirrorActorIds;
   /* 061C */ UIBroadcastBalloon* broadcastBalloon;
   /* 0620 */ UIBroadcastBalloon* noticeBalloon;
   /* 0624 */ unsigned char isInitializing;
@@ -1253,7 +1253,7 @@ public:
     std::uint32_t aid, int job, short cellX, short cellY, unsigned char sex, short head, std::int64_t weaponLook, short accessory, short accessory2,
     short accessory3, short headPalette, short bodyPalette, short robe, std::string name, short bodyCostume
   );
-  void SpawnMirrorActor(std::uint32_t aid, std::uint32_t owner, short x, short y);
+  void SpawnMirrorActor(unsigned long aid, std::uint32_t owner, short x, short y);
   void ReceiveActorMoveEntryOld(const unsigned char* data);
   void ReceiveActorMoveEntryOld2(const unsigned char* data);
   void ReceiveActorMoveEntryNamed(const unsigned char* data);

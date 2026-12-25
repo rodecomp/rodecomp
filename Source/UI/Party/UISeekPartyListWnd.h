@@ -35,11 +35,6 @@ struct PACKET_CZ_PARTY_BOOKING_REQ_SEARCH {
 };
 #pragma pack(pop)
 
-struct SeekPartyMapEntry {
-  /* 0000 */ std::string name;
-  /* 0018 */ unsigned int color;
-};
-
 class UISeekPartyListWnd : public UIFrameWnd {
 public:
   UISeekPartyListWnd();

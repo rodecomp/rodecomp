@@ -134,8 +134,8 @@ inline void CRendererDX9::DrawTopmostAlphaQueue() {
 inline void CRendererDX9::DrawNoDepthCustomBlendQueue() {
   ScopedDeviceStateDX9 restore = this->device->CaptureState();
   for (const DepthPrimitive& entry : this->noDepthCustomBlendQueue) {
-    RenderCommand* command = entry.primitive;
-    const float depth = entry.depth;
+    RenderCommand* command = entry.second;
+    const float depth = entry.first;
     BindQueueTexture(*this, 0, command->texture);
     this->SetTextureMode(command->textureMode);
     if (depth >= 0.99f) {

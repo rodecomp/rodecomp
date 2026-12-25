@@ -10,5 +10,3 @@
 #include <vector>
 #include <windows.h>
 #include <timeapi.h>
-
-template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(size_type);

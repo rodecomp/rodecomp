@@ -62,10 +62,10 @@ public:
               std::intptr_t argument4) override;
 
   void RefreshHuntTexts();
-  void SetQuest(unsigned int questId);
+  void SetQuest(unsigned long questId);
 
   /* 00B0 */ std::vector<UIStaticText*> m_huntTexts;
-  /* 00BC */ unsigned int m_questId;
+  /* 00BC */ unsigned long m_questId;
   /* 00C0 */ int m_lineHeight;
 };
 
@@ -81,7 +81,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3,
               std::intptr_t argument4) override;
 
-  void SetQuest(unsigned int questId);
+  void SetQuest(unsigned long questId);
 
   /* 00B0 */ int m_questId;
   /* 00B4 */ int m_lineHeight;
@@ -98,12 +98,12 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3,
               std::intptr_t argument4) override;
 
-  void SetQuest(unsigned int questId, bool recommended);
+  void SetQuest(unsigned long questId, bool recommended);
 
   /* 00B4 */ UIOngoingQuestScrollWnd* m_ongoingWnd;
   /* 00B8 */ UIRecommededQuestScrollWnd* m_recommendedWnd;
   /* 00BC */ UIBitmapButton* m_closeButton;
-  /* 00C0 */ unsigned int m_questId;
+  /* 00C0 */ unsigned long m_questId;
   /* 00C4 */ std::string m_timeText;
   /* 00DC */ std::string m_imageName;
   /* 00F4 */ bool m_recommended;
@@ -140,7 +140,7 @@ public:
               std::intptr_t argument4) override;
   void RefreshRows();
   void UpdateScroll();
-  void RefreshQuestLists(int type, unsigned int questId);
+  void RefreshQuestLists(int type, unsigned long questId);
   bool RowAt(int x, int y, unsigned int& row);
 
   /* 00B4 */ UITab* m_tabs;
@@ -153,7 +153,7 @@ public:
   /* 0138 */ int m_selected;
   /* 013C */ bool m_scrollable;
   /* 0140 */ int m_pressed;
-  /* 0144 */ std::vector<unsigned int> m_questIds[4];
+  /* 0144 */ std::vector<unsigned long> m_questIds[4];
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

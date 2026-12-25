@@ -9,7 +9,7 @@ template <>
 template <>
 // OFFSET: 0x00AF1C90
 // FUNCTION: fn_18213
-constexpr auto std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_Emplace_reallocate<float &,float &>(const pointer _Whereptr, float & _Val1, float & _Val2) -> pointer {
+constexpr auto std::vector<ScreenPoint,std::allocator<ScreenPoint> >::_Emplace_reallocate<float &,float &>(const pointer _Whereptr, float & _Val1, float & _Val2) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -51,7 +51,7 @@ constexpr auto std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_E
 template <>
 // OFFSET: 0x00AF9A60
 // FUNCTION: fn_18276
-constexpr void std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_Reallocate_exactly(const size_type _Newcapacity) {
+constexpr void std::vector<ScreenPoint,std::allocator<ScreenPoint> >::_Reallocate_exactly(const size_type _Newcapacity) {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;

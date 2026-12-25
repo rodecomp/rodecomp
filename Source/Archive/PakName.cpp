@@ -10,7 +10,8 @@ namespace myGPack {
     this->Assign("");
   }
 
-  // FOLDED: fn_18144
+  // OFFSET: 0x00AECDE0
+  // FUNCTION: fn_18144
   PakName::PakName(const char* name) {
     this->Assign(name);
   }

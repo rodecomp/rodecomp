@@ -270,5 +270,5 @@ inline void std::_Func_class<void,EnchantUI::CUITargetItem *,ITEM_INFO const &>:
   }
 }
 
-template __declspec(noinline) EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CreateItem();
-template __declspec(noinline) EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::CreateItem();
+template __declspec(noinline) EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNewItem();
+template __declspec(noinline) EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem();

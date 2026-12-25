@@ -136,7 +136,7 @@ int ResourceMgr::FindType(const char* extension) const {
 // OFFSET: 0x00AEE6B0
 // FUNCTION: fn_18174
 CRes* ResourceMgr::Find(int type, const char* name) const {
-  ResourceName key(name);
+  myGPack::PakName key(name);
   const auto entry = this->m_resources[type].find(&key);
   if (entry != this->m_resources[type].end()) {
     return entry->second;
@@ -375,7 +375,7 @@ void ResourceMgr::WriteNames(const char* path) const {
 
   for (auto resources = this->m_resources.begin(); resources != this->m_resources.end(); ++resources) {
     for (auto entry = resources->begin(); entry != resources->end(); ++entry) {
-      std::fprintf(file, "%s\n", entry->second->name.text);
+      std::fprintf(file, "%s\n", entry->second->name.m_name);
     }
   }
 

@@ -137,18 +137,18 @@ public:
   int GetPendingBackend();
   void LoadAdapters();
   void LoadModes();
-  void OnAdapterSelect(CUIComboItem* item, const RenderAdapter& adapter);
-  void OnModeSelect(CUIComboItem* item, const DisplayMode& mode);
-  void BindAdapterItem(CUIComboItem* item, const RenderAdapter& adapter);
-  void BindModeItem(CUIComboItem* item, const DisplayMode& mode);
+  void OnAdapterSelect(CUIComboItem* item, const RenderAdapterInfo& adapter);
+  void OnModeSelect(CUIComboItem* item, const RenderResolutionInfo& mode);
+  void BindAdapterItem(CUIComboItem* item, const RenderAdapterInfo& adapter);
+  void BindModeItem(CUIComboItem* item, const RenderResolutionInfo& mode);
 
-  /* 0084 */ CUIComboBox<CUIComboItem, RenderAdapter>* m_adapterCombo;
+  /* 0084 */ CUIComboBox<CUIComboItem, RenderAdapterInfo>* m_adapterCombo;
   /* 0088 */ CUIStaticText* m_modeText;
-  /* 008C */ CUIComboBox<CUIComboItem, DisplayMode>* m_modeCombo;
-  /* 0090 */ RenderAdapter m_adapter;
-  /* 00F8 */ RenderAdapter m_pendingAdapter;
-  /* 0160 */ DisplayMode m_mode;
-  /* 0184 */ DisplayMode m_pendingMode;
+  /* 008C */ CUIComboBox<CUIComboItem, RenderResolutionInfo>* m_modeCombo;
+  /* 0090 */ RenderAdapterInfo m_adapter;
+  /* 00F8 */ RenderAdapterInfo m_pendingAdapter;
+  /* 0160 */ RenderResolutionInfo m_mode;
+  /* 0184 */ RenderResolutionInfo m_pendingMode;
 };
 
 class CUIGroupGraphicsAPI : public CUIGroup {
@@ -161,10 +161,10 @@ public:
   void ApplyBackend();
   void Refresh() override;
   void LoadBackends();
-  void OnSelect(CUIComboItem* item, const RenderBackend& backend);
-  void BindItem(CUIComboItem* item, const RenderBackend& backend);
+  void OnSelect(CUIComboItem* item, const RenderSystemInfo& backend);
+  void BindItem(CUIComboItem* item, const RenderSystemInfo& backend);
 
-  /* 0084 */ CUIComboBox<CUIComboItem, RenderBackend>* m_combo;
+  /* 0084 */ CUIComboBox<CUIComboItem, RenderSystemInfo>* m_combo;
   /* 0088 */ int m_backend;
   /* 008C */ int m_pendingBackend;
 };

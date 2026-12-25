@@ -83,7 +83,7 @@ template <>
 bool CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::RebindIndex(int index);
 
 template <>
-void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNewItem();
+void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::RebuildItems();
 
 template <>
 void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::LoadSkin(bool resolveSkin);

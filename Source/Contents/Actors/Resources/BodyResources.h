@@ -3,9 +3,6 @@
 
 #include "Utility/Cipher/EncryptedName.h"
 
-template <>
-inline EncryptedName<14, 0xB5F3F779237315F3ULL>::EncryptedName(const char (&source)[14]);
-
 EncryptedName<14, 0xB5F3F779237315F3ULL>& MagicianBodyPath1();
 EncryptedName<14, 0x5FFD7FABB5D1EF57ULL>& AcolyteBodyPath3Encrypted();
 EncryptedName<6, 0x2F3D75DFCF678FF3ULL>& DruidJobName1();

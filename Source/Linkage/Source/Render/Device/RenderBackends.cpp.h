@@ -10,7 +10,7 @@ template <>
 template <>
 // OFFSET: 0x00569600
 // FUNCTION: fn_02265
-constexpr auto std::vector<RenderBackend,std::allocator<RenderBackend> >::_Emplace_reallocate<RenderBackend>(const pointer _Whereptr, RenderBackend&& _Val0) -> pointer {
+constexpr auto std::vector<RenderSystemInfo,std::allocator<RenderSystemInfo> >::_Emplace_reallocate<RenderSystemInfo>(const pointer _Whereptr, RenderSystemInfo&& _Val0) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -29,7 +29,7 @@ constexpr auto std::vector<RenderBackend,std::allocator<RenderBackend> >::_Empla
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<RenderBackend>(_Val0));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<RenderSystemInfo>(_Val0));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {

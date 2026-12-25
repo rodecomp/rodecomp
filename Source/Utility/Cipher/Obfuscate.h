@@ -112,16 +112,6 @@ namespace utility {
   }                                                                                                                                                            \
   ()
 
-#define OBFUSCATE_ARRAY_KEYED(text, key)                                                                                                                       \
-  []() -> EncryptedName<sizeof(text), key>& {                                                                                                                  \
-    constexpr std::size_t length = sizeof(text);                                                                                                               \
-    constexpr std::uint64_t seed = key;                                                                                                                        \
-    constexpr std::array<char, length> source = ::utility::Obfuscator<length, seed>(text).Array<char>();                                                       \
-    thread_local EncryptedName<length, seed> name(source);                                                                                                     \
-    return name;                                                                                                                                               \
-  }                                                                                                                                                            \
-  ()
-
 #define OBFUSCATE_ARRAY_TEXT(text, key, element)                                                                                                               \
   []() {                                                                                                                                                       \
     OBFUSCATE_NAME_ARRAY_(text, key, element, name);                                                                                                           \
@@ -160,12 +150,15 @@ namespace utility {
 #define OBFUSCATE_TEXT(text, key) OBFUSCATE_TEXT_NAMED(text, key, name)
 #define OBFUSCATE_SOURCE_TEXT(text, key) OBFUSCATE_SOURCE_TEXT_NAMED(text, key, name)
 
+#define OBFUSCATE_KEY_BODY(text, key)                                                                                                                          \
+  constexpr std::size_t length = sizeof(text);                                                                                                                 \
+  constexpr ::utility::Obfuscator<length, key> obfuscator(text);                                                                                               \
+  thread_local auto name((EncryptedName<length, key>(obfuscator)));                                                                                            \
+  return name
+
 #define OBFUSCATE_KEY(text, key)                                                                                                                               \
   []() -> EncryptedName<sizeof(text), key>& {                                                                                                                  \
-    constexpr std::size_t length = sizeof(text);                                                                                                               \
-    constexpr ::utility::Obfuscator<length, key> obfuscator(text);                                                                                             \
-    thread_local EncryptedName<length, key> name(obfuscator);                                                                                                  \
-    return name;                                                                                                                                               \
+    OBFUSCATE_KEY_BODY(text, key);                                                                                                                             \
   }                                                                                                                                                            \
   ()
 

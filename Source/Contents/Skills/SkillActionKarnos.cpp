@@ -1059,4 +1059,4 @@ static SkillActionRegistrar s_skillActionKrChopChop{KR_CHOP_CHOP, NewAction<CSki
 // OFFSET: 0x0040F3C0
 // FUNCTION: fn_49227
 // GLOBAL: gl_30055
-static std::unordered_map<int, std::vector<RadialGridPoint>> s_chopChopClawMarkRings;
+static std::unordered_map<int, std::vector<ScreenPoint>> s_chopChopClawMarkRings;

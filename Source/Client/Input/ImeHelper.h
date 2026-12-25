@@ -48,7 +48,8 @@ public:
   static ImeHelper* s_instance;
 
   ImeHelper();
-  // INLINED
+  // OFFSET: 0x00AFB2A0
+  // FUNCTION: fn_18303
   ~ImeHelper() {
     this->Stop();
   }

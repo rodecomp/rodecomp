@@ -337,7 +337,7 @@ void CUIRenewQuestUI::OnCallback56() {
 
 // OFFSET: 0x00A66FF0
 // FUNCTION: fn_16628
-void CUIRenewQuestUI::SelectQuest(unsigned int questId) {
+void CUIRenewQuestUI::SelectQuest(unsigned long questId) {
   for (auto* page : this->questLists) {
     const auto& data = page->list->data;
     const auto node = std::find(data.begin(), data.end(), questId);
@@ -479,7 +479,7 @@ void RenewQuestUI::CUIQuestList::OnSelectItem(CUIQuestItem* item, const unsigned
 
 // OFFSET: 0x00A665C0
 // FUNCTION: fn_16617
-void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned int& questId) {
+void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned long& questId) {
   item->questType = this->type;
   item->questId = questId;
   if (this->type == RENEW_QUEST_LIST_RECOMMENDED) {
@@ -520,7 +520,7 @@ void RenewQuestUI::CUIQuestList::BindItem(CUIQuestItem* item, const unsigned int
 
 // INLINED
 static void AddProgressingQuest(
-  CUIRenewQuestUI* window, CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>* listBox, const std::pair<const unsigned int, RenewQuestOngoingInfo>& quest
+  CUIRenewQuestUI* window, CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>* listBox, const std::pair<const unsigned long, RenewQuestOngoingInfo>& quest
 ) {
   const std::pair<const unsigned long, RenewQuestOngoingInfo> entry = quest;
   if (window->MatchesFilter(entry.second) && entry.second.questType != ONGOING_QUEST_COOLDOWN && entry.second.m_state != 0) {
@@ -781,7 +781,7 @@ void RenewQuestUI::CUIQuestList::OnCreate(int width, int height) {
     const std::string top(OBFUSCATE_TEXT("유저인터페이스\\Renew_QuestUI\\bt_scrollBar_up.bmp", 0x0B7109397F6B1387ULL));
     list->SetScrollBarThumbImages(top, middle, bottom);
   }
-  this->list->AddNewItem();
+  this->list->RebuildItems();
   this->AddChild(this->list);
 }
 
@@ -810,23 +810,21 @@ static void SetButtonText(CUITextButton* button, const char* value) {
 // OFFSET: 0x00A5E8C0
 // FUNCTION: fn_16436
 void CUIRenewQuestUI::OnCreate(int width, int height) {
-  __assume(width >= 0);
-  __assume(height >= 0);
   this->titleBar = new CUITitleBar();
   this->titleBar->SetSize(352, 17);
   this->titleBar->Move(29, 0);
-  this->titleBar->SetImages(std::string(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL, char).Text()),
-  std::string(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x2BAD156DE3E1F9D9ULL, char).Text()),
-  std::string(OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x637B959D55771F69ULL, char).Text()));
+  this->titleBar->SetImages(std::string(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_left.bmp", 0x75ADC57D87EFBD8FULL).Text()),
+  std::string(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_mid.bmp", 0x2BAD156DE3E1F9D9ULL).Text()),
+  std::string(OBFUSCATE_KEY("유저인터페이스\\basic_interface\\titlebar_right.bmp", 0x637B959D55771F69ULL).Text()));
   this->AddChild(this->titleBar);
 
   CUIStaticText* title = new CUIStaticText();
   title->SetSize(100, 17);
   title->Move(18, 0);
-  title->SetText(OBFUSCATE_ARRAY("QUEST", 0xD1413DBB01CD8B51ULL, std::uint8_t).Text());
+  title->SetText(OBFUSCATE_KEY("QUEST", 0xD1413DBB01CD8B51ULL).Text());
   title->SetFitText(0);
   title->SetAlign(0, 6);
-  title->SetFont(OBFUSCATE_ARRAY("Gulim", 0x758F1D0B4F7705B9ULL, std::uint8_t).Text());
+  title->SetFont(OBFUSCATE_KEY("Gulim", 0x758F1D0B4F7705B9ULL).Text());
   title->SetFontHeight(13);
   title->SetBold(0);
   title->SetColor(0);
@@ -840,17 +838,17 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   SetClickHandler(systemButton, [this]() { this->OnCallback6(); });
   SetButtonDisabled(systemButton, 0);
   systemButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x891B232D09451965ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xEF6D1D893F2B2DC5ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x234977DDB54BC71DULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x6FE153231D879777ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x891B232D09451965ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0xEF6D1D893F2B2DC5ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_on.bmp", 0x234977DDB54BC71DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\sys_base_off.bmp", 0x6FE153231D879777ULL).Text()
   );
   this->titleBar->AddChild(systemButton);
 
   this->background = new CUIStaticImage();
   this->background->SetSize(352, 449);
   this->background->Move(29, 17);
-  this->background->SetImage(OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\bg_quest.bmp", 0x39A39F87DD5F535BULL, char).Text());
+  this->background->SetImage(OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\bg_quest.bmp", 0x39A39F87DD5F535BULL).Text());
   this->AddChild(this->background);
 
   this->tab = new CUITab();
@@ -867,17 +865,17 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   processButton->SetText("");
   processButton->SetFitText(0);
   processButton->SetAlign(0, 0);
-  processButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x2FEB8739E5975BD1ULL, std::uint8_t).Text());
+  processButton->SetFont(OBFUSCATE_KEY("Gulim", 0x2FEB8739E5975BD1ULL).Text());
   processButton->SetFontHeight(12);
   processButton->SetBold(0);
   processButton->SetTextColors(0, 0, 0, 0);
   processButton->SetShadow(0, 0);
   processButton->SetOutline(0, 0);
   processButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_process_off.bmp", 0x33133B977BCD03CDULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_process_on.bmp", 0xA12DAB392545D72FULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_process_off.bmp", 0x6BA1C1132F033B75ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_process_off.bmp", 0x2DCB7567394DC1ABULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_process_off.bmp", 0x33133B977BCD03CDULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_process_on.bmp", 0xA12DAB392545D72FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_process_off.bmp", 0x6BA1C1132F033B75ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_process_off.bmp", 0x2DCB7567394DC1ABULL).Text()
   );
   this->tab->AddChild(processButton);
 
@@ -889,17 +887,17 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   SetButtonText(recommendedButton, "");
   recommendedButton->SetFitText(0);
   recommendedButton->SetAlign(0, 0);
-  recommendedButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x4F637DC51307B759ULL, std::uint8_t).Text());
+  recommendedButton->SetFont(OBFUSCATE_KEY("Gulim", 0x4F637DC51307B759ULL).Text());
   recommendedButton->SetFontHeight(12);
   recommendedButton->SetBold(0);
   recommendedButton->SetTextColors(0, 0, 0, 0);
   recommendedButton->SetShadow(0, 0);
   recommendedButton->SetOutline(0, 0);
   recommendedButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_recommended_off.bmp", 0x8D1D0FF1AF2B13F7ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_recommended_on.bmp", 0xB39FA7917BCFBB8DULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_recommended_off.bmp", 0x9171997D6963C9F7ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_recommended_off.bmp", 0x4F99DF03C3EF31B7ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_recommended_off.bmp", 0x8D1D0FF1AF2B13F7ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_recommended_on.bmp", 0xB39FA7917BCFBB8DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_recommended_off.bmp", 0x9171997D6963C9F7ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_recommended_off.bmp", 0x4F99DF03C3EF31B7ULL).Text()
   );
   this->tab->AddChild(recommendedButton);
 
@@ -911,17 +909,17 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   holdButton->SetText("");
   holdButton->SetFitText(0);
   holdButton->SetAlign(0, 0);
-  holdButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xE52DF30DCBAF7125ULL, std::uint8_t).Text());
+  holdButton->SetFont(OBFUSCATE_KEY("Gulim", 0xE52DF30DCBAF7125ULL).Text());
   holdButton->SetFontHeight(12);
   holdButton->SetBold(0);
   holdButton->SetTextColors(0, 0, 0, 0);
   holdButton->SetShadow(0, 0);
   holdButton->SetOutline(0, 0);
   holdButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_hold_off.bmp", 0xCFF3899D95AF355FULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_hold_on.bmp", 0xFBD599E117C547C1ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_hold_off.bmp", 0x176F138D5DD7F365ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_hold_off.bmp", 0x2D51E3B7236175EDULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_hold_off.bmp", 0xCFF3899D95AF355FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_hold_on.bmp", 0xFBD599E117C547C1ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_hold_off.bmp", 0x176F138D5DD7F365ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_hold_off.bmp", 0x2D51E3B7236175EDULL).Text()
   );
   this->tab->AddChild(holdButton);
 
@@ -933,17 +931,17 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   waitButton->SetText("");
   waitButton->SetFitText(0);
   waitButton->SetAlign(0, 0);
-  waitButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x0F41EBBDA32D1B17ULL, std::uint8_t).Text());
+  waitButton->SetFont(OBFUSCATE_KEY("Gulim", 0x0F41EBBDA32D1B17ULL).Text());
   waitButton->SetFontHeight(12);
   waitButton->SetBold(0);
   waitButton->SetTextColors(0, 0, 0, 0);
   waitButton->SetShadow(0, 0);
   waitButton->SetOutline(0, 0);
   waitButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_wait_off.bmp", 0x839B27DF8F5967B3ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_wait_on.bmp", 0xF3CB6F7711A71B6DULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_wait_off.bmp", 0x452FEF0D7FC95565ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\tab_wait_off.bmp", 0x9FED7DA189490D5DULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_wait_off.bmp", 0x839B27DF8F5967B3ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_wait_on.bmp", 0xF3CB6F7711A71B6DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_wait_off.bmp", 0x452FEF0D7FC95565ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\tab_wait_off.bmp", 0x9FED7DA189490D5DULL).Text()
   );
   this->tab->AddChild(waitButton);
 
@@ -953,10 +951,10 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->checkBox->SetOnCheck([this](bool checked) { this->RecordWindowFlag(checked); });
   SetButtonDisabled(this->checkBox, 0);
   this->checkBox->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7DE349D717D7F123ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\checkbox_on.bmp", 0x0F15B16B5BAFD57FULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7941D76335CFA14FULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7321C3814F8799E1ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7DE349D717D7F123ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_on.bmp", 0x0F15B16B5BAFD57FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7941D76335CFA14FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\checkbox_off.bmp", 0x7321C3814F8799E1ULL).Text()
   );
   this->checkBox->SetChecked(false);
   this->AddChild(this->checkBox);
@@ -967,7 +965,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterLabel->SetText("");
   this->filterLabel->SetFitText(0);
   this->filterLabel->SetAlign(0, 0);
-  this->filterLabel->SetFont(OBFUSCATE_ARRAY("Gulim", 0x7115D9F973F913C9ULL, std::uint8_t).Text());
+  this->filterLabel->SetFont(OBFUSCATE_KEY("Gulim", 0x7115D9F973F913C9ULL).Text());
   this->filterLabel->SetFontHeight(12);
   this->filterLabel->SetBold(0);
   this->filterLabel->SetColor(0);
@@ -981,10 +979,10 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->closeButton->SetOnClick([this]() { g_windowMgr.CloseWindow(WID_RENEWQUESTUI); });
   SetButtonDisabled(this->closeButton, 0);
   this->closeButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\btn_close.bmp", 0xCB1D253B7FE1F563ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\btn_close_b.bmp", 0x793F370985ED674FULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\btn_close_a.bmp", 0xE55723712993051DULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\basic_interface\\btn_close.bmp", 0x3FA3AFA7035DE3FFULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\btn_close.bmp", 0xCB1D253B7FE1F563ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\btn_close_b.bmp", 0x793F370985ED674FULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\btn_close_a.bmp", 0xE55723712993051DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\basic_interface\\btn_close.bmp", 0x3FA3AFA7035DE3FFULL).Text()
   );
   this->AddChild(this->closeButton);
 
@@ -1002,7 +1000,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->searchBackground = new CUIStaticImage();
   this->searchBackground->SetSize(352, 28);
   this->searchBackground->Move(29, 411);
-  this->searchBackground->SetImage(OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\bg_search.bmp", 0xDB27CB557D038759ULL, char).Text());
+  this->searchBackground->SetImage(OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\bg_search.bmp", 0xDB27CB557D038759ULL).Text());
   this->AddChild(this->searchBackground);
 
   this->filterPanel = new CUITab();
@@ -1020,17 +1018,17 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   allButton->SetText("");
   allButton->SetFitText(0);
   allButton->SetAlign(0, 0);
-  allButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x51BB39B763BBBD8DULL, std::uint8_t).Text());
+  allButton->SetFont(OBFUSCATE_KEY("Gulim", 0x51BB39B763BBBD8DULL).Text());
   allButton->SetFontHeight(12);
   allButton->SetBold(0);
   allButton->SetTextColors(0, 0, 0, 0);
   allButton->SetShadow(0, 0);
   allButton->SetOutline(0, 0);
   allButton->SetImages(
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_all_off.bmp", 0x87E3D1C50D572DEFULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_all_on.bmp", 0xDF8117FF49CFF551ULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_all_off.bmp", 0xADC51BF9C98B413DULL, char).Text(),
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_all_off.bmp", 0x7D5D0F110B6B8371ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_all_off.bmp", 0x87E3D1C50D572DEFULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_all_on.bmp", 0xDF8117FF49CFF551ULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_all_off.bmp", 0xADC51BF9C98B413DULL).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_all_off.bmp", 0x7D5D0F110B6B8371ULL).Text()
   );
   this->filterPanel->AddChild(allButton);
 
@@ -1045,7 +1043,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   normalButton->SetAlign(0, 0);
   // OFFSET: 0x00A5A550
   // FUNCTION: fn_16400
-  normalButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x114901C7E37F6D49ULL, std::uint8_t).Text());
+  normalButton->SetFont(OBFUSCATE_KEY("Gulim", 0x114901C7E37F6D49ULL).Text());
   normalButton->SetFontHeight(12);
   normalButton->SetBold(0);
   normalButton->SetTextColors(0, 0, 0, 0);
@@ -1054,16 +1052,16 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   normalButton->SetImages(
     // OFFSET: 0x00A5A620
     // FUNCTION: fn_16401
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_normal_off.bmp", 0x136F2F9915D1DBCFULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_normal_off.bmp", 0x136F2F9915D1DBCFULL).Text(),
     // OFFSET: 0x00A5A700
     // FUNCTION: fn_16402
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_normal_on.bmp", 0x0B23D10F2F49D72BULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_normal_on.bmp", 0x0B23D10F2F49D72BULL).Text(),
     // OFFSET: 0x00A5A7F0
     // FUNCTION: fn_16403
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_normal_off.bmp", 0x674D9F3975573D41ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_normal_off.bmp", 0x674D9F3975573D41ULL).Text(),
     // OFFSET: 0x00A5A8D0
     // FUNCTION: fn_16404
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_normal_off.bmp", 0x6BDF334F2BFDAD51ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_normal_off.bmp", 0x6BDF334F2BFDAD51ULL).Text()
   );
   this->filterPanel->AddChild(normalButton);
 
@@ -1078,7 +1076,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   subButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5A9B0
   // FUNCTION: fn_16405
-  subButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xB7AFBD2FD9FD7501ULL, std::uint8_t).Text());
+  subButton->SetFont(OBFUSCATE_KEY("Gulim", 0xB7AFBD2FD9FD7501ULL).Text());
   subButton->SetFontHeight(12);
   subButton->SetBold(0);
   subButton->SetTextColors(0, 0, 0, 0);
@@ -1087,16 +1085,16 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   subButton->SetImages(
     // OFFSET: 0x00A5AA80
     // FUNCTION: fn_16406
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_sub_off.bmp", 0x79E915E9AF6F55DDULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_sub_off.bmp", 0x79E915E9AF6F55DDULL).Text(),
     // OFFSET: 0x00A5AB70
     // FUNCTION: fn_16407
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_sub_on.bmp", 0xB3E307A5F753D5E3ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_sub_on.bmp", 0xB3E307A5F753D5E3ULL).Text(),
     // OFFSET: 0x00A5AC50
     // FUNCTION: fn_16408
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_sub_off.bmp", 0x192D654D29337BE5ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_sub_off.bmp", 0x192D654D29337BE5ULL).Text(),
     // OFFSET: 0x00A5AD40
     // FUNCTION: fn_16409
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_sub_off.bmp", 0xF15F8785CDE369BFULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_sub_off.bmp", 0xF15F8785CDE369BFULL).Text()
   );
   this->filterPanel->AddChild(subButton);
 
@@ -1111,7 +1109,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   dailyButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5AE30
   // FUNCTION: fn_16410
-  dailyButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xE33F2FF779878559ULL, std::uint8_t).Text());
+  dailyButton->SetFont(OBFUSCATE_KEY("Gulim", 0xE33F2FF779878559ULL).Text());
   dailyButton->SetFontHeight(12);
   dailyButton->SetBold(0);
   dailyButton->SetTextColors(0, 0, 0, 0);
@@ -1120,16 +1118,16 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   dailyButton->SetImages(
     // OFFSET: 0x00A5AF00
     // FUNCTION: fn_16411
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_daily_off.bmp", 0x49D33529F1556333ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_daily_off.bmp", 0x49D33529F1556333ULL).Text(),
     // OFFSET: 0x00A5AFF0
     // FUNCTION: fn_16412
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_daily_on.bmp", 0x792FFD1325418FB5ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_daily_on.bmp", 0x792FFD1325418FB5ULL).Text(),
     // OFFSET: 0x00A5B0E0
     // FUNCTION: fn_16413
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_daily_off.bmp", 0xC5B1BBCD9BC9C997ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_daily_off.bmp", 0xC5B1BBCD9BC9C997ULL).Text(),
     // OFFSET: 0x00A5B1D0
     // FUNCTION: fn_16414
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_daily_off.bmp", 0x01CB4F1DF9D3F931ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_daily_off.bmp", 0x01CB4F1DF9D3F931ULL).Text()
   );
   this->filterPanel->AddChild(dailyButton);
 
@@ -1144,7 +1142,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   eventButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5B2C0
   // FUNCTION: fn_16415
-  eventButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0x1767DDE18D779D8BULL, std::uint8_t).Text());
+  eventButton->SetFont(OBFUSCATE_KEY("Gulim", 0x1767DDE18D779D8BULL).Text());
   eventButton->SetFontHeight(12);
   eventButton->SetBold(0);
   eventButton->SetTextColors(0, 0, 0, 0);
@@ -1153,16 +1151,16 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   eventButton->SetImages(
     // OFFSET: 0x00A5B390
     // FUNCTION: fn_16416
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_event_off.bmp", 0xC1BB8111EDD183E1ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_event_off.bmp", 0xC1BB8111EDD183E1ULL).Text(),
     // OFFSET: 0x00A5B480
     // FUNCTION: fn_16417
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_event_on.bmp", 0x271B45771F83DD9FULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_event_on.bmp", 0x271B45771F83DD9FULL).Text(),
     // OFFSET: 0x00A5B570
     // FUNCTION: fn_16418
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_event_off.bmp", 0x8783C33941E15117ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_event_off.bmp", 0x8783C33941E15117ULL).Text(),
     // OFFSET: 0x00A5B660
     // FUNCTION: fn_16419
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_event_off.bmp", 0x0B8745519B1F95D7ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_event_off.bmp", 0x0B8745519B1F95D7ULL).Text()
   );
   this->filterPanel->AddChild(eventButton);
 
@@ -1177,7 +1175,7 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   etcButton->SetAlign(TA_LEFT, TA_TOP);
   // OFFSET: 0x00A5B750
   // FUNCTION: fn_16420
-  etcButton->SetFont(OBFUSCATE_ARRAY("Gulim", 0xC70319B5EB61598FULL, std::uint8_t).Text());
+  etcButton->SetFont(OBFUSCATE_KEY("Gulim", 0xC70319B5EB61598FULL).Text());
   etcButton->SetFontHeight(12);
   etcButton->SetBold(0);
   etcButton->SetTextColors(0, 0, 0, 0);
@@ -1186,16 +1184,16 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   etcButton->SetImages(
     // OFFSET: 0x00A5B820
     // FUNCTION: fn_16421
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_etc_off.bmp", 0xFFABE3D5D1BBEF73ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_etc_off.bmp", 0xFFABE3D5D1BBEF73ULL).Text(),
     // OFFSET: 0x00A5B910
     // FUNCTION: fn_16422
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_etc_on.bmp", 0xA597A7E7492B39D5ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_etc_on.bmp", 0xA597A7E7492B39D5ULL).Text(),
     // OFFSET: 0x00A5B9F0
     // FUNCTION: fn_16423
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_etc_off.bmp", 0xD5A78DB38D8DAFABULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_etc_off.bmp", 0xD5A78DB38D8DAFABULL).Text(),
     // OFFSET: 0x00A5BAE0
     // FUNCTION: fn_16424
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_etc_off.bmp", 0x0399459DAF454F0FULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_etc_off.bmp", 0x0399459DAF454F0FULL).Text()
   );
   this->filterPanel->AddChild(etcButton);
 
@@ -1228,16 +1226,16 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->searchButton->SetImages(
     // OFFSET: 0x00A5BBD0
     // FUNCTION: fn_16425
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_search_normal.bmp", 0xAD6153019F93A527ULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_search_normal.bmp", 0xAD6153019F93A527ULL).Text(),
     // OFFSET: 0x00A5BCB0
     // FUNCTION: fn_16426
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_search_press.bmp", 0x85E1F5A7A5755B7FULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_search_press.bmp", 0x85E1F5A7A5755B7FULL).Text(),
     // OFFSET: 0x00A5BD90
     // FUNCTION: fn_16427
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_search_over.bmp", 0x659975C121557D3DULL, char).Text(),
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_search_over.bmp", 0x659975C121557D3DULL).Text(),
     // OFFSET: 0x00A5BE70
     // FUNCTION: fn_16428
-    OBFUSCATE_ARRAY("유저인터페이스\\Renew_QuestUI\\btn_search_disable.bmp", 0xBFF5C517A1A77F59ULL, char).Text()
+    OBFUSCATE_KEY("유저인터페이스\\Renew_QuestUI\\btn_search_disable.bmp", 0xBFF5C517A1A77F59ULL).Text()
   );
   this->AddChild(this->searchButton);
 

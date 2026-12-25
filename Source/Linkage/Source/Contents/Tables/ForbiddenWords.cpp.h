@@ -15,12 +15,9 @@
 template <>
 // OFFSET: 0x00AE5E50
 // FUNCTION: fn_18060
-__declspec(noinline) constexpr std::vector<ForbiddenWord>::~vector() noexcept {
+constexpr std::vector<ForbiddenWord>::~vector() noexcept {
   this->_Tidy();
 }
-
-template __declspec(noinline) void std::vector<ForbiddenWord>::_Umove_if_noexcept(ForbiddenWord*, ForbiddenWord*, ForbiddenWord*);
-template __declspec(noinline) ForbiddenWord* std::vector<ForbiddenWord>::_Umove(ForbiddenWord*, ForbiddenWord*, ForbiddenWord*);
 
 template <>
 template <>

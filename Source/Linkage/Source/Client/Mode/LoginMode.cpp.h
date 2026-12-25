@@ -4,6 +4,8 @@
 
 extern template void std::string::reserve(std::string::size_type);
 #include <vector>
+
+template __forceinline void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 #include "Client/Mode/CLoginMode.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
@@ -125,8 +127,6 @@ template <>
 constexpr std::vector<LoginStringRecord>::~vector() noexcept {
   this->_Tidy();
 }
-
-template __declspec(noinline) void std::vector<MapStateEntry>::_Umove_if_noexcept(MapStateEntry*, MapStateEntry*, MapStateEntry*);
 
 
 template <>

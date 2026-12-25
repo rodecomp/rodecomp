@@ -147,7 +147,7 @@ void CSimpleStringMgr::AddString(STR_TYPE type, const char* key, const char* val
   if (this->m_tables.end() == table) {
     std::unordered_map<std::string, std::string> entries;
     entries.emplace(key, value);
-    this->m_tables.emplace(type, std::move(entries));
+    this->m_tables.emplace(type, entries);
   } else {
     table->second.try_emplace(std::string(key), value);
   }

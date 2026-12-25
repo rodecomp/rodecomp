@@ -763,7 +763,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
     const std::string thumbTop(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_up.bmp", 0xF14F79170939C7F1ULL));
     list->scrollBar->SetThumbImages(thumbTop, thumbMiddle, thumbBottom);
   }
-  this->firstList->AddNewItem();
+  this->firstList->RebuildItems();
   this->AddChild(this->firstList);
 
   this->ownZenyHighlight = new CUIStaticText();
@@ -890,7 +890,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
     const std::string thumbTop(OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_up.bmp", 0xB7FD8F670FC7B96BULL));
     list->scrollBar->SetThumbImages(thumbTop, thumbMiddle, thumbBottom);
   }
-  this->secondList->AddNewItem();
+  this->secondList->RebuildItems();
   this->AddChild(this->secondList);
 
   this->partnerZenyHighlight = new CUIStaticText();
@@ -1118,7 +1118,7 @@ static UIRegistration s_exchangeUIRegistered(10011, CreateExchangeUI);
 // OFFSET: 0x00A0FEC0
 // FUNCTION: fn_49603
 template <>
-ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::CreateItem() {
+ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::AddNewItem() {
   ExchangeUI::CUIItem* item = new ExchangeUI::CUIItem();
   item->SetSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
@@ -1159,7 +1159,7 @@ ExchangeUI::CUIItem* CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::C
 // OFFSET: 0x00A151F0
 // FUNCTION: fn_15195
 template <>
-void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::AddNewItem() {
+void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::RebuildItems() {
   if (this->itemWidth <= 0 || this->rowHeight <= 0) {
     return;
   }
@@ -1178,7 +1178,7 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::AddNewItem() {
     }
     this->items.resize(count);
     for (ExchangeUI::CUIItem*& slot : this->items) {
-      slot = this->CreateItem();
+      slot = this->AddNewItem();
     }
   }
 
@@ -1204,7 +1204,7 @@ void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::LoadSkin(bool res
 template <>
 void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::Resize(int width, int height) {
   UIWindow::Resize(width, height);
-  this->AddNewItem();
+  this->RebuildItems();
   this->scrollBar->Resize(this->scrollBar->geometry.width, height);
   this->scrollBar->SetTotal(this->data.size() * this->rowHeight + this->itemY);
   this->scrollBar->SetVisible(this->geometry.height);

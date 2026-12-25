@@ -29,7 +29,7 @@ void CRendererDX9::DrawAlphaQueues() {
 
   if (this->twoPass == 1) {
     const auto drawAlphaTested = [this](const DepthPrimitive& entry) {
-      RenderCommand* command = entry.primitive;
+      RenderCommand* command = entry.second;
       this->device->SetRenderState(D3DRS_ALPHAREF, WritesDepth(*command) ? 1 : 240);
       this->device->SetTexture(0, command->texture ? static_cast<CTextureDX9*>(command->texture)->NativeTexture() : nullptr);
       this->DrawPrimitive(command);
@@ -58,7 +58,7 @@ void CRendererDX9::DrawAlphaQueues() {
     this->DrawDepthQueue(true, this->alphaQueue);
   } else {
     const auto drawDepthWriting = [this](const DepthPrimitive& entry) {
-      RenderCommand* command = entry.primitive;
+      RenderCommand* command = entry.second;
       this->device->SetRenderState(D3DRS_ZWRITEENABLE, WritesDepth(*command));
       this->device->SetTexture(0, command->texture ? static_cast<CTextureDX9*>(command->texture)->NativeTexture() : nullptr);
       this->DrawPrimitive(command);

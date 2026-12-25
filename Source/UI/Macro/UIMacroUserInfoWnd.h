@@ -39,7 +39,7 @@ struct MacroReporterEntry {
   MacroReporterEntry(std::string name, int id, short reportValue);
 
   /* 0000 */ std::string name;
-  /* 0018 */ unsigned int id;
+  /* 0018 */ unsigned long id;
   /* 001C */ short reportValue;
 
   MacroReporterEntry(const MacroReporterEntry& other) = default;

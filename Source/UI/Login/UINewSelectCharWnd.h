@@ -9,6 +9,7 @@
 
 class UIBitmapButton;
 class UIBmpTextButton;
+class UISlotBmpButton;
 class UIStaticText;
 class CUIControl;
 struct CharacterInfo;
@@ -87,7 +88,7 @@ protected:
   /* 00C8 */ std::map<int, int> m_slotMap;
   /* 00D0 */ std::vector<UIStaticText*> m_slotButtons;
   /* 00DC */ std::vector<UIStaticText*> m_characterWindows;
-  /* 00E8 */ std::vector<UIWindow*> m_slotButtons2;
+  /* 00E8 */ std::vector<UISlotBmpButton*> m_slotButtons2;
   /* 00F4 */ UIBitmapButton* m_prevPageButton;
   /* 00F8 */ UIBitmapButton* m_nextPageButton;
   /* 00FC */ UIBmpTextButton* m_windowFC;

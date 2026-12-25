@@ -26,7 +26,6 @@ using BookItemNameTree =
   std::_Tree<std::_Tmap_traits<int, std::vector<const char*>, std::less<int>, std::allocator<std::pair<const int, std::vector<const char*>>>, false>>;
 template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, std::vector<const char*>>, void*>*>
 BookItemNameTree::_Find_lower_bound<int>(const int&) const;
-template __declspec(noinline) void std::vector<unsigned char>::_Tidy() noexcept;
 template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(const std::size_t);
 
 
@@ -363,8 +362,6 @@ inline auto std::_Tree<std::_Tmap_traits<int, ItemCardName, std::less<int>, std:
 
   return _Result;
 }
-
-template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ItemCardName>, void*>*> std::_Tree<std::_Tmap_traits<int, ItemCardName, std::less<int>, std::allocator<std::pair<const int, ItemCardName>>, false>>::_Find_lower_bound<int>(const int&) const;
 
 template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template __forceinline int std::string::compare(const std::string&) const noexcept;

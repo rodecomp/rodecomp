@@ -39,7 +39,7 @@ public:
   virtual ~CCharacterRender();
 
   void RenderRobe(
-    std::list<RenderPrimitive*>& primitives, bool drawOnTop, const void*, int& layer, const float* position, float x, float y, float scale,
+    std::list<RenderCommand*>& primitives, bool drawOnTop, const void*, int& layer, const float* position, float x, float y, float scale,
     float shift, float, CActRes* baseAct
   );
   void RenderRobeCommands(

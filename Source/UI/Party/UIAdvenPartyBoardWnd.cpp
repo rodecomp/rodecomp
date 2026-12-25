@@ -26,6 +26,7 @@
 #include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Party/UIJobSlotButton.h"
+#include "UI/Party/UIMiniPartyWnd.h"
 #include "UI/Party/UIPartyInfoWnd.h"
 #include "UI/Party/UIRegisterPartyWnd.h"
 #include "UI/Text/UIStaticText.h"

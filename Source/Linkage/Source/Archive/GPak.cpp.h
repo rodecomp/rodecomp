@@ -76,7 +76,7 @@ using PakHashOf = std::_Hash<PakTraitsOf<Map>>;
 template <>
 // OFFSET: 0x006468C0
 // FUNCTION: fn_04883
-__declspec(noinline) constexpr void std::fill<PakHashOf<PakCrypterMap>::_Unchecked_iterator*, PakHashOf<PakCrypterMap>::_Unchecked_iterator>(
+constexpr void std::fill<PakHashOf<PakCrypterMap>::_Unchecked_iterator*, PakHashOf<PakCrypterMap>::_Unchecked_iterator>(
   PakHashOf<PakCrypterMap>::_Unchecked_iterator* const _First, PakHashOf<PakCrypterMap>::_Unchecked_iterator* const _Last, const PakHashOf<PakCrypterMap>::_Unchecked_iterator& _Val
 ) {
   std::_Adl_verify_range(_First, _Last);
@@ -105,7 +105,7 @@ __declspec(noinline) constexpr void std::fill<PakHashOf<PakCrypterMap>::_Uncheck
 template <>
 // OFFSET: 0x00646930
 // FUNCTION: fn_04884
-__declspec(noinline) constexpr void std::fill<PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator*, PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator>(
+constexpr void std::fill<PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator*, PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator>(
   PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator* const _First, PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator* const _Last, const PakHashOf<PakDecryptFunctionMap>::_Unchecked_iterator& _Val
 ) {
   std::_Adl_verify_range(_First, _Last);
@@ -481,7 +481,7 @@ template void PakRanluxBase::_Seed<unsigned int>(unsigned int&, bool, std::true_
 template <>
 // OFFSET: 0x00656370
 // FUNCTION: fn_05072
-__declspec(noinline) constexpr void std::fill<PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator*, PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator>(
+constexpr void std::fill<PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator*, PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator>(
   PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator* const _First, PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator* const _Last, const PakHashOf<PakArchiveKeyMap>::_Unchecked_iterator& _Val
 ) {
   std::_Adl_verify_range(_First, _Last);
@@ -1379,7 +1379,7 @@ template <>
 template <>
 // OFFSET: 0x005455C0
 // FUNCTION: fn_01831
-constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+constexpr void std::vector<unsigned long,std::allocator<unsigned long> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
   if (_Newsize > max_size()) {
     _Xlength();
   }

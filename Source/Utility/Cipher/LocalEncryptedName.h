@@ -59,7 +59,7 @@ namespace {
     // INLINED
     explicit EncryptedName(const EncryptedSource<Length>& source) : m_encrypted(true) {
       for (std::uint64_t index = 0; index < Length; ++index) {
-        this->m_text[index] = static_cast<std::uint8_t>(source.data[index]);
+        this->m_text[index] = source.data[index];
       }
     }
 
@@ -76,7 +76,7 @@ namespace {
         this->m_encrypted = false;
       }
 
-      return reinterpret_cast<const char*>(this->m_text);
+      return this->m_text;
     }
 
     // INLINED
@@ -90,10 +90,10 @@ namespace {
     // INLINED
     const char* DecryptedText() {
       this->Decrypt();
-      return reinterpret_cast<const char*>(this->m_text);
+      return this->m_text;
     }
 
-    /* 0000 */ std::uint8_t m_text[Length];
+    /* 0000 */ char m_text[Length];
     bool m_encrypted;
   };
 }

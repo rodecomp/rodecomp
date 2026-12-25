@@ -74,7 +74,6 @@ constexpr void std::vector<myGPack::PakEntry,std::allocator<myGPack::PakEntry> >
   _Change_array(_Newvec, _Size, _Newcapacity);
 }
 
-template __declspec(noinline) std::pair<std::set<PakUsedBlock>::iterator, bool> std::set<PakUsedBlock>::_Mybase::insert<false, 0>(PakUsedBlock&&);
 template class std::_Func_impl_no_alloc<bool (*)(std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>), bool, std::string_view, std::span<const std::uint8_t, 60>, std::span<const std::uint8_t, 16>, std::span<const std::uint8_t>, std::span<std::uint8_t>>;
 
 

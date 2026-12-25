@@ -50,7 +50,7 @@ template <>
 template <>
 // OFFSET: 0x007D3DF0
 // FUNCTION: fn_09575
-constexpr void std::vector<UIWindow *,std::allocator<UIWindow *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+constexpr void std::vector<UISlotBmpButton *,std::allocator<UISlotBmpButton *> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
   if (_Newsize > max_size()) {
     _Xlength();
   }

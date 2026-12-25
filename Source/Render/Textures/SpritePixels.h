@@ -40,6 +40,8 @@ struct SpriteRleImage {
   /* 0008 */ CTexture* surface;
   /* 000C */ const std::uint8_t* runs;
 
+  // OFFSET: 0x00760FD0
+  // FUNCTION: fn_08061
   SpriteRleImage() : width(0), height(0), doubleWidth(0), doubleHeight(0), surface(nullptr), runs(nullptr) {}
 };
 

@@ -13,7 +13,7 @@
 // OFFSET: 0x00569AF0
 // FUNCTION: fn_52644
 template <>
-constexpr void std::vector<DisplayMode>::_Tidy() noexcept {
+constexpr void std::vector<RenderResolutionInfo>::_Tidy() noexcept {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;
@@ -31,13 +31,13 @@ constexpr void std::vector<DisplayMode>::_Tidy() noexcept {
 
 // OFFSET: 0x00569E60
 // FUNCTION: fn_02272
-bool DisplayMode::Matches(const DisplayMode& other) const {
+bool RenderResolutionInfo::Matches(const RenderResolutionInfo& other) const {
   return this->width == other.width && this->height == other.height && this->bitsPerPixel == other.bitsPerPixel;
 }
 
 // OFFSET: 0x0056A590
 // FUNCTION: fn_02291
-std::vector<DisplayMode> EnumerateDisplayModes(int backend, unsigned deviceIndex) {
+std::vector<RenderResolutionInfo> EnumerateDisplayModes(int backend, unsigned deviceIndex) {
   switch (backend) {
   case RENDER_BACKEND_DX7:
     return EnumerateDisplayModesDX7(deviceIndex);
@@ -50,7 +50,7 @@ std::vector<DisplayMode> EnumerateDisplayModes(int backend, unsigned deviceIndex
 
 // OFFSET: 0x0056DCF0
 // FUNCTION: fn_02372
-std::vector<DisplayMode> EnumerateDisplayModesDX9(UINT adapter) {
+std::vector<RenderResolutionInfo> EnumerateDisplayModesDX9(UINT adapter) {
   CComPtr<IDirect3D9Ex> direct3D;
   const HRESULT createResult = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
   if (FAILED(createResult)) {
@@ -73,7 +73,7 @@ std::vector<DisplayMode> EnumerateDisplayModesDX9(UINT adapter) {
   const auto last = std::unique(dimensions.begin(), dimensions.end());
   dimensions.erase(last, dimensions.end());
 
-  std::vector<DisplayMode> result;
+  std::vector<RenderResolutionInfo> result;
   result.reserve(dimensions.size());
 
   for (const auto& [width, height] : dimensions) {

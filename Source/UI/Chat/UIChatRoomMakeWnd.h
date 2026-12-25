@@ -1,6 +1,7 @@
 #ifndef RAGNAROK_SOURCE_UI_CHAT_UICHATROOMMAKEWND_H
 #define RAGNAROK_SOURCE_UI_CHAT_UICHATROOMMAKEWND_H
 
+#include "UI/Chat/UIChatRoomTitle.h"
 #include "UI/Window/UIFrameWnd.h"
 
 #include <cstddef>
@@ -12,22 +13,6 @@ class UIButton;
 class UIEditCtrl;
 class UIRadioBtn;
 class UIStaticText;
-
-struct ChatRoomSetting {
-  /* 0000 */ std::string title;
-  /* 0018 */ std::string password;
-  /* 0030 */ int isPublic;
-  /* 0034 */ int memberCount;
-  /* 0038 */ int limit;
-  /* 003C */ int roomId;
-
-  // OFFSET: 0x008C6DA0
-  // FUNCTION: fn_11922
-  ChatRoomSetting() = default;
-  // OFFSET: 0x00850F80
-  // FUNCTION: fn_10688
-  ~ChatRoomSetting() = default;
-};
 
 class UIChatRoomMakeWnd : public UIFrameWnd {
 public:
@@ -62,8 +47,6 @@ public:
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(ChatRoomSetting) == 0x40);
-static_assert(offsetof(ChatRoomSetting, roomId) == 0x3C);
 static_assert(offsetof(UIChatRoomMakeWnd, m_titleEdit) == 0xCC);
 static_assert(offsetof(UIChatRoomMakeWnd, m_types) == 0x11C);
 #endif

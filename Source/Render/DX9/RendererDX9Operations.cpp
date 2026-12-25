@@ -114,7 +114,7 @@ void CRendererDX9::DrawDepthQueue(bool sort, std::vector<DepthPrimitive>& queue)
   }
 
   for (const DepthPrimitive& entry : queue) {
-    RenderCommand* command = entry.primitive;
+    RenderCommand* command = entry.second;
     IDirect3DTexture9* nativeTexture = command->texture ? static_cast<CTextureDX9*>(command->texture)->NativeTexture() : nullptr;
     this->device->state.SetTexture(0, nativeTexture);
     this->DrawPrimitive(command);

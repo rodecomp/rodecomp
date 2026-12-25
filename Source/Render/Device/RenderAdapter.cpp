@@ -23,7 +23,7 @@ CSurface* RenderSystemHolder::CreateSurface(std::uint32_t width, std::uint32_t h
 
 // OFFSET: 0x00569FF0
 // FUNCTION: fn_02283
-std::vector<RenderAdapter> EnumerateRenderAdapters(int backend) {
+std::vector<RenderAdapterInfo> EnumerateRenderAdapters(int backend) {
   switch (backend) {
   case RENDER_BACKEND_DX7:
     return EnumerateAdaptersDX7();
@@ -36,7 +36,7 @@ std::vector<RenderAdapter> EnumerateRenderAdapters(int backend) {
 
 // OFFSET: 0x00569DA0
 // FUNCTION: fn_02271
-bool RenderAdapter::Matches(const RenderAdapter& selected) const {
+bool RenderAdapterInfo::Matches(const RenderAdapterInfo& selected) const {
   if (this->backend != selected.backend) {
     return false;
   }
@@ -51,12 +51,12 @@ bool RenderAdapter::Matches(const RenderAdapter& selected) const {
   }
 }
 
-__declspec(noinline) RenderAdapter SelectedRenderAdapter();
+__declspec(noinline) RenderAdapterInfo SelectedRenderAdapter();
 
 // OFFSET: 0x0056A0F0
 // FUNCTION: fn_02284
-RenderAdapter SelectedRenderAdapter() {
-  RenderAdapter selected;
+RenderAdapterInfo SelectedRenderAdapter() {
+  RenderAdapterInfo selected;
   selected.backend = g_configuredRenderBackend;
 
   if (selected.backend == RENDER_BACKEND_DEFAULT) {
@@ -77,11 +77,11 @@ RenderAdapter SelectedRenderAdapter() {
   return selected;
 }
 
-__declspec(noinline) std::vector<RenderAdapter> EnumerateAdaptersDX9();
+__declspec(noinline) std::vector<RenderAdapterInfo> EnumerateAdaptersDX9();
 
 // OFFSET: 0x0056D770
 // FUNCTION: fn_02368
-std::vector<RenderAdapter> EnumerateAdaptersDX9() {
+std::vector<RenderAdapterInfo> EnumerateAdaptersDX9() {
   CComPtr<IDirect3D9Ex> direct3D;
   const HRESULT result = Direct3DCreate9Ex(D3D_SDK_VERSION, &direct3D);
 
@@ -90,7 +90,7 @@ std::vector<RenderAdapter> EnumerateAdaptersDX9() {
   }
 
   const UINT count = direct3D->GetAdapterCount();
-  std::vector<RenderAdapter> adapters;
+  std::vector<RenderAdapterInfo> adapters;
   adapters.reserve(count);
 
   for (UINT ordinal = 0; ordinal < count; ++ordinal) {
@@ -107,18 +107,18 @@ std::vector<RenderAdapter> EnumerateAdaptersDX9() {
 // OFFSET: 0x0056E270
 // FUNCTION: fn_02375
 HRESULT CRenderSystemDX9::Initialize(HWND window) {
-  const std::vector<RenderAdapter> adapters = EnumerateAdaptersDX9();
+  const std::vector<RenderAdapterInfo> adapters = EnumerateAdaptersDX9();
 
   if (adapters.size() == 0) {
     MessageBoxA(nullptr, "No compatible devices", "Error", MB_OK);
     return D3DERR_NOTAVAILABLE;
   }
 
-  const RenderAdapter selected = SelectedRenderAdapter();
+  const RenderAdapterInfo selected = SelectedRenderAdapter();
   UINT ordinal = D3DADAPTER_DEFAULT;
 
   for (size_t i = 0; i < adapters.size(); ++i) {
-    const RenderAdapter& adapter = adapters[i];
+    const RenderAdapterInfo& adapter = adapters[i];
 
     if (adapter.Matches(selected)) {
       ordinal = adapter.ordinal;

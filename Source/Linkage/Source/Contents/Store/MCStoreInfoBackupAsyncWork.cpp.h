@@ -17,6 +17,5 @@
 #include <windows.h>
 #include <timeapi.h>
 
-extern template std::string& std::string::assign(const char*, std::string::size_type);
 template void std::deque<CMCStoreInfoBackupSaveAsyncWork*>::push_back(CMCStoreInfoBackupSaveAsyncWork*&&);
 template void std::deque<CMCStoreInfoBackupLoadAsyncWork*>::push_back(CMCStoreInfoBackupLoadAsyncWork*&&);

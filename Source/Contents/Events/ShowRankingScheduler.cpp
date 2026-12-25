@@ -105,7 +105,7 @@ std::map<int, RankingBoardStyle> RankingBoardStyles() {
 
 // OFFSET: 0x00638060
 // FUNCTION: fn_52032
-void CShowRankingScheduler::AddListedId(std::uint32_t id) {
+void CShowRankingScheduler::AddListedId(unsigned long id) {
   this->rankingList.push_back(id);
 }
 

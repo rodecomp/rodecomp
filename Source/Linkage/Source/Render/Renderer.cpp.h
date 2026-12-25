@@ -180,8 +180,6 @@ inline void std::deque<LightmappedPrimitive>::_Growmap(size_type _Count) {
   _Mapsize() += _Count;
 }
 
-template __declspec(noinline) void std::deque<LightmappedPrimitive>::_Growmap(std::size_t);
-
 
 template <>
 // OFFSET: 0x00561B90
@@ -189,6 +187,4 @@ template <>
 inline std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~forward_list() noexcept {
     clear();
 }
-
-template __declspec(noinline) std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~forward_list() noexcept;
 

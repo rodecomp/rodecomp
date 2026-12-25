@@ -152,18 +152,6 @@ struct AdventureGuideEntry {
   /* 0024 */ std::vector<std::string> values;
 };
 
-struct AdventureGuideResult {
-  AdventureGuideResult(bool ok, std::string_view message) : ok(ok), message(message) {
-  }
-
-  // INLINED
-  AdventureGuideResult(bool ok, const std::same_as<std::string> auto& message) : ok(ok), message(message) {
-  }
-
-  /* 0000 */ bool ok;
-  /* 0004 */ std::string message;
-};
-
 class AdventureGuideEpisodeList : public std::list<AdventureGuideEpisode> {
 public:
   AdventureGuideEpisodeList() = default;
@@ -210,27 +198,27 @@ public:
 
   // OFFSET: 0x006664B0
   // FUNCTION: fn_46609
-  AdventureGuideResult SetIntroTitle(std::string_view title) {
+  std::pair<bool, std::string> SetIntroTitle(std::string_view title) {
     introPage.title = title;
-    return AdventureGuideResult(true, "good");
+    return std::make_pair(true, "good");
   }
 
-  __declspec(noinline) AdventureGuideResult InsertGuideMenu(int type, int id, std::string_view name, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertIntroContents(int id, std::string_view title, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertEpisodeSubMenu(int id, int minLevel, int maxLevel, int questId, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second);
-  __declspec(noinline) AdventureGuideResult InsertEpisodeReward(int id, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertQuestSubMenu(int id, int minLevel, int maxLevel, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
-  __declspec(noinline) AdventureGuideResult InsertQuestReward(int id, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertDungeonSubMenu(int id, int minLevel, int maxLevel, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
-  __declspec(noinline) AdventureGuideResult InsertDungeonReward(int id, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertObtainGuide(int type, int id, std::string_view text);
-  __declspec(noinline) AdventureGuideResult InsertMonsterContents(std::string_view name, int minLevel, int maxLevel);
-  __declspec(noinline) AdventureGuideResult InsertMonsterReward(std::string_view name, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertGuideMenu(int type, int id, std::string_view name, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertIntroContents(int id, std::string_view title, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertEpisodeSubMenu(int id, int minLevel, int maxLevel, int questId, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second);
+  __declspec(noinline) std::pair<bool, std::string> InsertEpisodeReward(int id, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertQuestSubMenu(int id, int minLevel, int maxLevel, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
+  __declspec(noinline) std::pair<bool, std::string> InsertQuestReward(int id, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertDungeonSubMenu(int id, int minLevel, int maxLevel, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
+  __declspec(noinline) std::pair<bool, std::string> InsertDungeonReward(int id, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertObtainGuide(int type, int id, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string> InsertMonsterContents(std::string_view name, int minLevel, int maxLevel);
+  __declspec(noinline) std::pair<bool, std::string> InsertMonsterReward(std::string_view name, std::string_view text);
 
 private:
   bool CallGuideFunction(const std::string& function);
@@ -245,7 +233,7 @@ static_assert(offsetof(AdventureGuideIntro, details) == 0x34);
 static_assert(sizeof(Guide_Intro::Contents) == 0x30);
 static_assert(sizeof(AdventureGuideEpisodeSource) == 0x18);
 static_assert(sizeof(AdventureGuideEpisode) == 0x2C);
-static_assert(sizeof(AdventureGuideResult) == 0x1C);
+static_assert(sizeof(std::pair<bool, std::string>) == 0x1C);
 static_assert(offsetof(AdventureGuideEpisode, info) == 0x18);
 static_assert(offsetof(AdventureGuideEpisode, info) + offsetof(AdventureGuideEpisodeInfo, values) == 0x20);
 static_assert(sizeof(AdventureGuideContents) == 0x4C);

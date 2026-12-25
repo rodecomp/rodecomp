@@ -296,7 +296,7 @@ int UIOngoingQuestScrollWnd::SendMsg(UIWindow* sender, int message, std::intptr_
 
 // OFFSET: 0x007FA150
 // FUNCTION: fn_09948
-void UIOngoingQuestScrollWnd::SetQuest(unsigned int questId) {
+void UIOngoingQuestScrollWnd::SetQuest(unsigned long questId) {
   const RenewQuestOngoingInfo& quest = g_renewQuestMgr->GetOngoingQuest(questId);
   this->Clear();
   this->horizontalBar = nullptr;
@@ -569,7 +569,7 @@ static int BottomAligned(const UIWindow* parent, const UIWindow* child, int marg
 
 // OFFSET: 0x007FB190
 // FUNCTION: fn_09956
-void UIRecommededQuestScrollWnd::SetQuest(unsigned int questId) {
+void UIRecommededQuestScrollWnd::SetQuest(unsigned long questId) {
   const RenewQuestRecommendedInfo& quest = g_renewQuestMgr->GetRecommendedQuest(questId);
   this->Clear();
   this->horizontalBar = nullptr;
@@ -719,7 +719,7 @@ int UIRenewDetailQuestInfoWnd::SendMsg(UIWindow* sender, int message, std::intpt
 
 // OFFSET: 0x007FBB70
 // FUNCTION: fn_09963
-void UIRenewDetailQuestInfoWnd::SetQuest(unsigned int questId, bool recommended) {
+void UIRenewDetailQuestInfoWnd::SetQuest(unsigned long questId, bool recommended) {
   if (questId == 0) {
     return;
   }
@@ -873,12 +873,12 @@ void UIRenewQuestWnd::Paint() {
   for (int index = 0; index < 9; ++index) {
     const int y = index * 46;
     const unsigned int row = this->m_scroll + index;
-    const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
+    const std::vector<unsigned long>& ids = this->m_questIds[this->m_tab];
     if (row >= ids.size()) {
       break;
     }
 
-    const unsigned int questId = ids[row];
+    const unsigned long questId = ids[row];
     const RenewQuestInfo* quest;
     if (this->m_tab == RENEW_QUEST_TAB_RECOMMENDED) {
       quest = g_renewQuestMgr->FindRecommendedQuest(questId);
@@ -942,7 +942,7 @@ void UIRenewQuestWnd::OnLBtnDown(int x, int y) {
     this->Invalidate();
     UIRenewDetailQuestInfoWnd* detail = static_cast<UIRenewDetailQuestInfoWnd*>(g_windowMgr.EnsureWindow(WID_RENEWDETAILQUESTINFOWND));
     if (detail) {
-      const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
+      const std::vector<unsigned long>& ids = this->m_questIds[this->m_tab];
       const bool recommended = this->m_tab == RENEW_QUEST_TAB_RECOMMENDED;
       detail->SetQuest(ids.empty() ? 0 : ids[this->m_selected], recommended);
     }
@@ -975,7 +975,7 @@ void UIRenewQuestWnd::RefreshRows() {
   for (int i = 0; i < 9; ++i) {
     unsigned int index = this->m_scroll + i;
     if (this->m_tab == RENEW_QUEST_TAB_RECOMMENDED) {
-      const std::vector<unsigned int>& ids = this->m_questIds[1];
+      const std::vector<unsigned long>& ids = this->m_questIds[1];
       if (index < ids.size()) {
         const RenewQuestRecommendedInfo& quest = g_renewQuestMgr->GetRecommendedQuest(ids[index]);
         UICheckBox* lock = this->m_rows.lockBoxes[i];
@@ -993,7 +993,7 @@ void UIRenewQuestWnd::RefreshRows() {
         continue;
       }
     } else {
-      const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
+      const std::vector<unsigned long>& ids = this->m_questIds[this->m_tab];
       if (index < ids.size()) {
         const RenewQuestOngoingInfo& quest = g_renewQuestMgr->GetOngoingQuest(ids[index]);
         if (this->m_tab == RENEW_QUEST_TAB_COOLDOWN) {
@@ -1060,7 +1060,7 @@ void UIRenewQuestWnd::UpdateScroll() {
 
 // OFFSET: 0x007FD500
 // FUNCTION: fn_09980
-void UIRenewQuestWnd::RefreshQuestLists(int type, unsigned int questId) {
+void UIRenewQuestWnd::RefreshQuestLists(int type, unsigned long questId) {
   if (type == RENEW_QUEST_REFRESH_ALL || type == RENEW_QUEST_REFRESH_ONGOING) {
     this->m_questIds[0].clear();
     this->m_questIds[2].clear();
@@ -1097,7 +1097,7 @@ void UIRenewQuestWnd::RefreshQuestLists(int type, unsigned int questId) {
     return;
   }
 
-  const std::vector<unsigned int>& ids = this->m_questIds[this->m_tab];
+  const std::vector<unsigned long>& ids = this->m_questIds[this->m_tab];
   unsigned int index = 0;
   for (; index < ids.size(); ++index) {
     if (questId == ids[index]) {
@@ -1114,19 +1114,19 @@ void UIRenewQuestWnd::RefreshQuestLists(int type, unsigned int questId) {
 
   UIRenewDetailQuestInfoWnd* detail = static_cast<UIRenewDetailQuestInfoWnd*>(g_windowMgr.EnsureWindow(WID_RENEWDETAILQUESTINFOWND));
   if (detail) {
-    const std::vector<unsigned int>& current = this->m_questIds[this->m_tab];
+    const std::vector<unsigned long>& current = this->m_questIds[this->m_tab];
     const bool recommended = this->m_tab == RENEW_QUEST_TAB_RECOMMENDED;
     detail->SetQuest(current.empty() ? 0 : current[this->m_selected], recommended);
   }
 }
 
 // INLINED
-static void SetRecommendedQuestTitle(unsigned int id, CRenewQuestMgr* mgr, std::string title) {
+static void SetRecommendedQuestTitle(unsigned long id, CRenewQuestMgr* mgr, std::string title) {
   mgr->m_recommendedQuests[id].m_title = title;
 }
 
 // INLINED
-static void SetRecommendedQuestSummary(unsigned int id, CRenewQuestMgr* mgr, std::string summary) {
+static void SetRecommendedQuestSummary(unsigned long id, CRenewQuestMgr* mgr, std::string summary) {
   mgr->m_recommendedQuests[id].summary = summary;
 }
 
@@ -1160,7 +1160,7 @@ int UIRenewQuestWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
     case RENEWQUEST_ROW_8:
     case RENEWQUEST_ROW_9:
       if (sender) {
-        const unsigned int questId = this->m_questIds[this->m_tab][this->m_scroll + argument1 - RENEWQUEST_ROW_1];
+        const unsigned long questId = this->m_questIds[this->m_tab][this->m_scroll + argument1 - RENEWQUEST_ROW_1];
         const int checkMessage = static_cast<UICheckBox*>(sender)->m_message;
         if (this->m_tab == RENEW_QUEST_TAB_RECOMMENDED) {
           if (checkMessage == 1) {
@@ -1196,7 +1196,7 @@ int UIRenewQuestWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
       } else if (argument1 > 3) {
         this->m_tab = RENEW_QUEST_TAB_COOLDOWN;
       } else if (argument1 == 1 && g_renewQuestTitlesPending) {
-        std::vector<unsigned int>& recommended = this->m_questIds[1];
+        std::vector<unsigned long>& recommended = this->m_questIds[1];
         auto it = recommended.begin();
         if (it != recommended.end()) {
           for (; this->m_questIds[1].end() != it; it++) {

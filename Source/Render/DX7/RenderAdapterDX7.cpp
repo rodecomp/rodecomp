@@ -5,12 +5,12 @@
 
 // OFFSET: 0x0056B8C0
 // FUNCTION: fn_02326
-std::vector<RenderAdapter> EnumerateAdaptersDX7() {
+std::vector<RenderAdapterInfo> EnumerateAdaptersDX7() {
   if (DirectDrawEnumeration::DevicesSeen() == 0 && FAILED(DirectDrawEnumeration::Enumerate(AcceptAnyDirectDrawDevice))) {
     return {};
   }
 
-  std::vector<RenderAdapter> result;
+  std::vector<RenderAdapterInfo> result;
 
   const DirectDrawDeviceRecord* devices = DirectDrawEnumeration::Devices();
   const unsigned count = DirectDrawEnumeration::DeviceCount();

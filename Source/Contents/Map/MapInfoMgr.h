@@ -14,6 +14,10 @@ class CTexture;
 struct lua_State;
 
 struct MapInfo {
+  // INLINED
+  MapInfo() : m_showDisplayName(false) {
+  }
+
   /* 0000 */ std::string m_displayName;
   /* 0018 */ bool m_showDisplayName;
   /* 001C */ std::pair<std::string, std::string> m_sign;

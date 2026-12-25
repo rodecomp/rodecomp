@@ -38,7 +38,7 @@ template __declspec(noinline) std::_Tree_find_result<std::map<int, int>::_Mybase
 template <>
 // OFFSET: 0x0089EBE0
 // FUNCTION: fn_11606
-constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
+constexpr void std::vector<unsigned long,std::allocator<unsigned long> >::_Clear_and_reserve_geometric(const size_type _Newsize) {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;

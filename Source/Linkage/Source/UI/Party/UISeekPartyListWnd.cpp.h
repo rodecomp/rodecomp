@@ -33,7 +33,6 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::
 #include <cstring>
 
 template __declspec(noinline) std::pair<std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Nodeptr, bool> std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Emplace<std::pair<const int, std::vector<SeekPartyMapEntry>>>(std::pair<const int, std::vector<SeekPartyMapEntry>>&&);
-template __declspec(noinline) bool std::operator==(const std::string&, const char* const);
 
 
 template <>

@@ -67,20 +67,20 @@ namespace GPakEx {
 
   class SecureWordBuffer {
   public:
-    /* 0000 */ std::vector<std::uint32_t> m_words;
+    /* 0000 */ std::vector<unsigned long> m_words;
 
     // OFFSET: 0x0064A1C0
     // FUNCTION: fn_47483
     ~SecureWordBuffer() {
-      SecureZeroMemory(this->m_words.data(), this->m_words.size() * sizeof(std::uint32_t));
+      SecureZeroMemory(this->m_words.data(), this->m_words.size() * sizeof(unsigned long));
     }
 
     // INLINED
-    std::uint32_t* data() {
+    unsigned long* data() {
       return this->m_words.data();
     }
     // INLINED
-    const std::uint32_t* data() const {
+    const unsigned long* data() const {
       return this->m_words.data();
     }
     // INLINED
@@ -93,11 +93,11 @@ namespace GPakEx {
       this->m_words.resize(size);
     }
     // INLINED
-    std::uint32_t& operator[](unsigned int index) {
+    unsigned long& operator[](unsigned int index) {
       return this->m_words[index];
     }
     // INLINED
-    std::uint32_t operator[](unsigned int index) const {
+    unsigned long operator[](unsigned int index) const {
       return this->m_words[index];
     }
   };

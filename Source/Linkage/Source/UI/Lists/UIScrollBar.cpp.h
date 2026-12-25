@@ -387,7 +387,6 @@ constexpr void std::vector<bool>::push_back(const bool& _Val) {
 
 template __declspec(noinline) void std::vector<bool>::push_back(const bool&);
 
-
 template <>
 // OFFSET: 0x0086BCB0
 // FUNCTION: fn_11013

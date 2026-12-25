@@ -40,7 +40,7 @@ void CRendererDX7::DrawAlphaQueues() {
   this->device->SetRenderState(D3DRENDERSTATE_ALPHAFUNC, D3DCMP_GREATEREQUAL);
 
   const auto drawAlphaTested = [this](const DepthPrimitive& entry) {
-    RenderCommand* command = entry.primitive;
+    RenderCommand* command = entry.second;
     this->device->SetRenderState(D3DRENDERSTATE_ALPHAREF, WritesDepth(*command) ? 1 : 240);
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
@@ -66,13 +66,13 @@ void CRendererDX7::DrawAlphaQueues() {
     std::sort(this->alphaQueue.begin(), this->alphaQueue.end());
 
     for (auto it = this->alphaQueue.begin(); it != this->alphaQueue.end(); ++it) {
-      RenderCommand* command = it->primitive;
+      RenderCommand* command = it->second;
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       command->Draw(this->device);
     }
   } else {
     const auto drawDepthWriting = [this](const DepthPrimitive& entry) {
-      RenderCommand* command = entry.primitive;
+      RenderCommand* command = entry.second;
       this->device->SetRenderState(D3DRENDERSTATE_ZWRITEENABLE, WritesDepth(*command));
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       command->Draw(this->device);

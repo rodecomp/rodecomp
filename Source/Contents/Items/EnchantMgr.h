@@ -58,7 +58,7 @@ struct EnchantInfo {
   /* 000C */ uint32_t condition1;
   /* 0010 */ uint32_t condition2;
   /* 0014 */ bool approveRandomOption;
-  /* 0018 */ std::vector<int> slots;
+  /* 0018 */ std::vector<uint32_t> slots;
   /* 0028 */ EnchantResetInfo reset;
   /* 0048 */ std::string caution;
   /* 0060 */ std::map<uint32_t, EnchantOptionInfo> options;
@@ -104,7 +104,7 @@ public:
                                const std::map<std::string, int>& materials);
   void SetRequire(uint64_t group, uint32_t optionKey, uint64_t cost, const std::map<std::string, int>& materials);
   void SetReset(uint64_t group, bool enabled, uint64_t rate, uint64_t cost, const std::map<std::string, int>& materials);
-  void SetSlotOrder(uint64_t group, const std::vector<int>& slots);
+  void SetSlotOrder(uint64_t group, const std::vector<uint32_t>& slots);
   void SetSuccessRate(uint64_t group, uint32_t optionKey, uint64_t rate);
   void SetEnchant(uint64_t group, uint32_t optionKey, uint32_t slot, const std::map<std::string, uint64_t>& enchants);
   void SetRequest(int16_t packetType, uint64_t group, int16_t index, int16_t slot);

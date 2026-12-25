@@ -19,7 +19,7 @@
 template <>
 // OFFSET: 0x00912770
 // FUNCTION: fn_49452
-constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, std::vector<PartyBookingMapInfo>>, void*>>>::~_Alloc_construct_ptr() {
+constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>>>::~_Alloc_construct_ptr() {
   if (_Ptr) {
     _Al.deallocate(_Ptr, 1);
   }
@@ -28,7 +28,7 @@ constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<con
 // OFFSET: 0x00912F90
 // FUNCTION: fn_49453
 template <>
-inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, std::vector<PartyBookingMapInfo>>, void*>>>::~_Tree_temp_node() {
+inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>>>::~_Tree_temp_node() {
   if (this->_Ptr) {
     std::_Destroy_in_place(this->_Ptr->_Left);
     std::_Destroy_in_place(this->_Ptr->_Parent);
@@ -134,12 +134,12 @@ std::pair<bool, PartyBookingEntry> PartyBookingMgr::MakeEntry(PARTY_BOOKING_AD_I
     return std::make_pair(false, entry);
   }
 
-  std::vector<PartyBookingMapInfo> maps = found->second;
+  std::vector<SeekPartyMapEntry> maps = found->second;
   if (maps.size() < static_cast<unsigned int>(mapIndex)) {
     return std::make_pair(false, entry);
   }
 
-  PartyBookingMapInfo map = maps.at(mapIndex);
+  SeekPartyMapEntry map = maps.at(mapIndex);
 
   tm* expire = _localtime32(&info.expireTime);
   sprintf(buffer, " %02d : %02d ", expire->tm_hour, expire->tm_min);
@@ -298,21 +298,21 @@ void PartyBookingMgr::LoadMapList() {
   g_session.m_hotkeyScript->HasTable("map_list");
   for (int current = 2; current < region; ++current) {
     MapInfo info = {};
-    std::vector<PartyBookingMapInfo> maps;
+    std::vector<SeekPartyMapEntry> maps;
     for (int index = 1;; ++index) {
       if (g_session.m_hotkeyScript->Call("queryMapInfo", "dd>ddsddd", current, index, &info.x, &info.y, &info.name, &info.red, &info.green, &info.blue)) {
         if (!info.name) {
           break;
         }
 
-        PartyBookingMapInfo entry;
+        SeekPartyMapEntry entry;
         entry.name = info.name;
-        entry.id = (static_cast<unsigned char>(info.blue) << 16) | (static_cast<unsigned char>(info.green) << 8) | static_cast<unsigned char>(info.red);
-        maps.push_back(PartyBookingMapInfo(entry));
+        entry.color = RGB(info.red, info.green, info.blue);
+        maps.push_back(SeekPartyMapEntry(entry));
       }
     }
 
-    this->m_maps.insert(std::pair<const int, std::vector<PartyBookingMapInfo>>(current, maps));
+    this->m_maps.insert(std::pair<const int, std::vector<SeekPartyMapEntry>>(current, maps));
   }
 }
 

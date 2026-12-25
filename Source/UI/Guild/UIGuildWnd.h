@@ -195,7 +195,8 @@ class UIGuildNoticeWnd : public UIGuildWnd {
 public:
   UIGuildNoticeWnd();
   ~UIGuildNoticeWnd() override;
-  // INLINED
+  // OFFSET: 0x00957D60
+  // FUNCTION: fn_13047
   int Tab() override {
     return 5;
   }
@@ -214,7 +215,8 @@ class UIGuildPositionManageWnd : public UIGuildWnd {
 public:
   UIGuildPositionManageWnd();
   ~UIGuildPositionManageWnd() override;
-  // INLINED
+  // OFFSET: 0x00957D70
+  // FUNCTION: fn_13048
   int Tab() override {
     return 2;
   }

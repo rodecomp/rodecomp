@@ -21,6 +21,8 @@ struct HotkeyGuideEntry {
   /* 0000 */ int id;
   /* 0004 */ HotkeyGuideKeyPair keys;
 
+  // OFFSET: 0x009664D0
+  // FUNCTION: fn_13155
   HotkeyGuideEntry(int id, int firstKey, int secondKey) : id(id), keys(firstKey, secondKey) {
   }
 };

@@ -16,6 +16,5 @@
 
 #include <string>
 
-extern template std::string& std::string::assign(const char*, std::string::size_type);
 
 template void std::deque<CAccountLinkedUserDataSaveAsyncWork*>::push_back(CAccountLinkedUserDataSaveAsyncWork*&&);

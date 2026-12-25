@@ -9,7 +9,7 @@ void CRendererDX7::DrawDepthSortedQueue() {
   std::sort(this->depthSortedAlphaQueue.begin(), this->depthSortedAlphaQueue.end());
 
   for (auto it = this->depthSortedAlphaQueue.begin(); it != this->depthSortedAlphaQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }

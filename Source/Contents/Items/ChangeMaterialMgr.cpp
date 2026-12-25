@@ -163,7 +163,7 @@ bool CChangeMaterialMgr::Load() {
 
 // OFFSET: 0x005DD360
 // FUNCTION: fn_03819
-ChangeMaterialResult CChangeMaterialMgr::InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type) {
+std::pair<bool, std::string> CChangeMaterialMgr::InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type) {
   std::sort(materials.begin(), materials.end());
   MaterialKey key(materials);
 
@@ -172,7 +172,7 @@ ChangeMaterialResult CChangeMaterialMgr::InsertRecipe(std::vector<ChangeMaterial
     std::pair<std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess>::iterator, bool> inserted =
         this->m_library.insert(std::make_pair(key, ChangeMaterialRecipeList()));
     if (!inserted.second) {
-      return ChangeMaterialResult(false, "error m_Library.insert()");
+      return std::make_pair(false, "error m_Library.insert()");
     }
     it = inserted.first;
   }
@@ -182,17 +182,17 @@ ChangeMaterialResult CChangeMaterialMgr::InsertRecipe(std::vector<ChangeMaterial
 
 // OFFSET: 0x005DD6A0
 // FUNCTION: fn_03820
-ChangeMaterialResult ChangeMaterialRecipeList::Add(std::vector<ChangeMaterialEntry> materials, std::vector<ChangeMaterialProduct> products, int type) {
+std::pair<bool, std::string> ChangeMaterialRecipeList::Add(std::vector<ChangeMaterialEntry> materials, std::vector<ChangeMaterialProduct> products, int type) {
   ChangeMaterialRecipe recipe(materials, products, type);
 
   for (std::vector<ChangeMaterialRecipe>::iterator it = this->m_recipes.begin(); it != this->m_recipes.end(); ++it) {
     if (recipe.HasSameMaterials(*it)) {
-      return ChangeMaterialResult(false, "found same recipe");
+      return std::make_pair(false, "found same recipe");
     }
   }
 
   this->m_recipes.push_back(recipe);
-  return ChangeMaterialResult(true, "");
+  return std::make_pair(true, "");
 }
 
 // OFFSET: 0x005DD8A0

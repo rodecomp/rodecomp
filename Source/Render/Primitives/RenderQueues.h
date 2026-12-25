@@ -5,6 +5,7 @@
 #include "Render/Primitives/RenderPrimitive.h"
 
 #include <cstdint>
+#include <utility>
 #include <vector>
 
 enum RenderSubmitFlags : std::uint16_t {
@@ -20,20 +21,6 @@ enum RenderSubmitFlags : std::uint16_t {
   RSF_POST_OPAQUE = 0x1000,
 };
 
-struct DepthPrimitive {
-  DepthPrimitive& operator=(const DepthPrimitive& other) {
-    std::memcpy(this, &other, sizeof(*this));
-    return *this;
-  }
-  /* 0000 */ float depth;
-  /* 0004 */ RenderCommand* primitive;
-
-  auto operator<=>(const DepthPrimitive&) const = default;
-};
-
-#if defined(_WIN32) && !defined(_WIN64)
-static_assert(sizeof(DepthPrimitive) == 8);
-static_assert(offsetof(DepthPrimitive, primitive) == 0x0004);
-#endif
+using DepthPrimitive = std::pair<float, RenderCommand*>;
 
 #endif

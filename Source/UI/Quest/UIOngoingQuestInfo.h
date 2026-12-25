@@ -24,7 +24,7 @@ public:
   void OnClose();
   virtual void Initialize();
   void UpdateHuntInfo();
-  void SetQuest(unsigned int id);
+  void SetQuest(unsigned long id);
 
   /* 00D8 */ CUITitleBar* titleBar;
   /* 00DC */ CUIStaticImage* background;
@@ -32,7 +32,7 @@ public:
   /* 00E4 */ OngoingQuestInfo::CUIScrollWindow* scrollWindow;
   /* 00E8 */ CUIStaticText* dateText;
   /* 00EC */ CUIImageButton* closeButton;
-  /* 00F0 */ unsigned int questId;
+  /* 00F0 */ unsigned long questId;
 };
 
 namespace OngoingQuestInfo {
@@ -119,8 +119,8 @@ public:
   void OnWheel(int value) override;
 
   void OnScroll(int position);
-  void UpdateHuntInfo(unsigned int questId);
-  void SetQuest(unsigned int id);
+  void UpdateHuntInfo(unsigned long questId);
+  void SetQuest(unsigned long id);
 
   // INLINED
   int ContentHeight() {

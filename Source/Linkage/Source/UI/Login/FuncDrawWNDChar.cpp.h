@@ -1,8 +1,8 @@
 #pragma once
 #include <map>
-struct CharacterResource;
+struct SpriteLayerResources;
 template <>
-inline __declspec(noinline) CharacterResource& std::map<int, CharacterResource>::operator[](const int& _Keyval);
+inline __declspec(noinline) SpriteLayerResources& std::map<int, SpriteLayerResources>::operator[](const int& _Keyval);
 
 #include "UI/Login/FuncDrawWNDChar.h"
 #include "Client/Session/Session.h"
@@ -24,16 +24,20 @@ inline __declspec(noinline) CharacterResource& std::map<int, CharacterResource>:
 #include "Script/LuaScript.h"
 #include "UI/Window/UIWindow.h"
 
-using CharacterResourceMap = std::map<int, CharacterResource>;
+using CharacterResourceMap = std::map<int, SpriteLayerResources>;
 template __forceinline std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alnode>::_Tree_temp_node(
   CharacterResourceMap::_Mybase::_Alnode&, CharacterResourceMap::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<const int&>&&, std::tuple<>&&
 );
 
-template __forceinline std::pair<std::_Tree_node<std::pair<const int, CharacterResource>, void*>*, bool>
-std::map<int, CharacterResource>::_Try_emplace<const int&>(const int&);
-template __forceinline std::_Tree<std::_Tmap_traits<int, CharacterResource, std::less<int>, std::allocator<std::pair<const int, CharacterResource>>, false>>::~_Tree() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CharacterResource>>>::_Erase_head(
-  std::allocator<std::_Tree_node<std::pair<const int, CharacterResource>, void*>>&
+template __forceinline std::pair<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*, bool>
+std::map<int, SpriteLayerResources>::_Try_emplace<const int&>(const int&);
+template __forceinline std::_Tree<std::_Tmap_traits<int, SpriteLayerResources, std::less<int>, std::allocator<std::pair<const int, SpriteLayerResources>>, false>>::~_Tree() noexcept;
+template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(
+  std::allocator<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>>&
+) noexcept;
+extern template std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*
+std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Insert_node(
+  std::_Tree_id<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*>, std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>* const
 ) noexcept;
 
 template <>

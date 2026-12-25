@@ -162,7 +162,7 @@ unsigned int DeviceOwnerDX7Handle::PackColor(int red, int green, int blue) const
 void CRendererDX7::DrawHighAlphaRefQueue() {
   std::sort(this->highAlphaRefQueue.begin(), this->highAlphaRefQueue.end());
   for (auto it = this->highAlphaRefQueue.begin(); it != this->highAlphaRefQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }
@@ -172,10 +172,10 @@ void CRendererDX7::DrawHighAlphaRefQueue() {
 // FUNCTION: fn_48990
 void CRendererDX7::DrawNoDepthCustomBlendQueue() {
   for (auto it = this->noDepthCustomBlendQueue.begin(); it != this->noDepthCustomBlendQueue.end(); ++it) {
-    if (RenderCommand* command = it->primitive) {
+    if (RenderCommand* command = it->second) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->SetTextureMode(command->textureMode);
-      if (it->depth >= 0.99f) {
+      if (it->first >= 0.99f) {
         this->device->SetRenderState(D3DRENDERSTATE_SRCBLEND, D3DBLEND_SRCALPHA);
         this->device->SetRenderState(D3DRENDERSTATE_DESTBLEND, D3DBLEND_INVSRCALPHA);
       } else {
@@ -195,7 +195,7 @@ void CRendererDX7::DrawNoDepthCustomBlendQueue() {
 void CRendererDX7::DrawTopmostQueue() {
   std::sort(this->topmostAlphaQueue.begin(), this->topmostAlphaQueue.end());
   for (auto it = this->topmostAlphaQueue.begin(); it != this->topmostAlphaQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }
@@ -221,7 +221,7 @@ void CRendererDX7::DrawTopmostCustomBlendQueue() {
 // FUNCTION: fn_51047
 void CRendererDX7::DrawNoDepthAlphaQueue() {
   for (auto it = this->noDepthAlphaQueue.begin(); it != this->noDepthAlphaQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }
@@ -232,7 +232,7 @@ void CRendererDX7::DrawNoDepthAlphaQueue() {
 void CRendererDX7::DrawAlphaQueue() {
   std::sort(this->alphaQueue.begin(), this->alphaQueue.end());
   for (auto it = this->alphaQueue.begin(); it != this->alphaQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }
@@ -243,7 +243,7 @@ void CRendererDX7::DrawAlphaQueue() {
 void CRendererDX7::DrawDepthSortedAdditiveQueue() {
   std::sort(this->depthSortedAdditiveQueue.begin(), this->depthSortedAdditiveQueue.end());
   for (auto it = this->depthSortedAdditiveQueue.begin(); it != this->depthSortedAdditiveQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }
@@ -254,7 +254,7 @@ void CRendererDX7::DrawDepthSortedAdditiveQueue() {
 void CRendererDX7::DrawAdditiveQueue() {
   std::sort(this->additiveQueue.begin(), this->additiveQueue.end());
   for (auto it = this->additiveQueue.begin(); it != this->additiveQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }
@@ -265,7 +265,7 @@ void CRendererDX7::DrawAdditiveQueue() {
 void CRendererDX7::DrawNoDepthAdditiveQueue() {
   std::sort(this->noDepthAdditiveQueue.begin(), this->noDepthAdditiveQueue.end());
   for (auto it = this->noDepthAdditiveQueue.begin(); it != this->noDepthAdditiveQueue.end(); ++it) {
-    RenderCommand* command = it->primitive;
+    RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
   }

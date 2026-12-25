@@ -56,8 +56,8 @@ private:
 
 
 template <> __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::SelectItem(CUIListItem* item);
-template <> AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::CreateItem();
-template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::CreateItem();
+template <> AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::AddNewItem();
+template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::AddNewItem();
 
 // OFFSET: 0x009D4340
 // FUNCTION: fn_52401
@@ -1086,7 +1086,7 @@ void CUIAdventureGuide::OnInit() {
 
   const int level = g_session.m_level;
   for (const auto& [type, intro] : mgr->m_intros) {
-    AdventureGuide::CUITab* tab = this->tabs->CreateItem();
+    AdventureGuide::CUITab* tab = this->tabs->AddNewItem();
     tab->type = type;
     tab->labelText->SetText(intro.text);
     tab->title = intro.title;
@@ -1109,7 +1109,7 @@ void CUIAdventureGuide::OnInit() {
       CUIListBox<AdventureGuide::CUISubTab>* subTabs = tab->CreateSubTabList();
       subTabs->Resize(subTabs->geometry.width, subTabs->rowHeight * static_cast<int>(details.size()));
       for (const auto& [id, detail] : details) {
-        AdventureGuide::CUISubTab* subTab = subTabs->CreateItem();
+        AdventureGuide::CUISubTab* subTab = subTabs->AddNewItem();
         subTab->labelText->SetText(detail.text);
         subTab->id = id;
         subTab->questId = detail.questId;
@@ -1820,7 +1820,7 @@ CUITabInfo::CUITabInfo() : CUIListItem(), titleText(nullptr), descriptionText(nu
 // OFFSET: 0x009DB280
 // FUNCTION: fn_14306
 template <>
-AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::CreateItem() {
+AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::AddNewItem() {
   AdventureGuide::CUISubTab* item = new AdventureGuide::CUISubTab();
   item->SetSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
@@ -1843,7 +1843,7 @@ AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::CreateItem() {
 // OFFSET: 0x009DB4B0
 // FUNCTION: fn_14307
 template <>
-AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::CreateItem() {
+AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::AddNewItem() {
   AdventureGuide::CUITab* item = new AdventureGuide::CUITab();
   item->SetSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
@@ -2080,7 +2080,7 @@ void CUIIntro::OnCreate(int width, int height) {
   {
     this->contents->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0xED796785D1DF137FULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0xD97D5DBDBB2F2709ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0xA5FD29D7AB6DC59FULL)));
   }
-  this->contents->AddNewItem();
+  this->contents->RebuildItems();
   this->AddChild(this->contents);
 }
 
@@ -2115,7 +2115,7 @@ void CUIItem::OnCreate(int width, int height) {
   {
     this->itemList->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x3789496BE3E1D141ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x41CFCB831F6B6B91ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x5DE7712FAB613F75ULL)));
   }
-  this->itemList->AddNewItem();
+  this->itemList->RebuildItems();
   this->AddChild(this->itemList);
 
   this->findButton = new CUIImageButton();
@@ -2178,7 +2178,7 @@ void CUIQuest::OnCreate(int width, int height) {
   {
     this->questList->SetScrollBarThumbImages(std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x9FED7DA189490D5DULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x452FEF0D7FC95565ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x4F637DC51307B759ULL)));
   }
-  this->questList->AddNewItem();
+  this->questList->RebuildItems();
   this->AddChild(this->questList);
 
   this->findButton = new CUIImageButton();
@@ -2233,7 +2233,7 @@ void CUIMonster::OnCreate(int width, int height) {
   this->monsterList->SetScrollBarButtonImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_up.bmp", 0x01CB4F1DF9D3F931ULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_arrow_down.bmp", 0xC5B1BBCD9BC9C997ULL).Text());
   this->monsterList->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_bg_mid.bmp", 0xC1BB8111EDD183E1ULL).Text());
   this->monsterList->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_up.bmp", 0x1767DDE18D779D8BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_mid.bmp", 0x0B23D10F2F49D72BULL).Text(), OBFUSCATE_KEY("유저인터페이스\\AdventureGuide\\scroll_thumb_down.bmp", 0x136F2F9915D1DBCFULL).Text());
-  this->monsterList->AddNewItem();
+  this->monsterList->RebuildItems();
   this->AddChild(this->monsterList);
 
   this->navigationButton = new CUIImageButton();

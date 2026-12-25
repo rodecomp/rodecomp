@@ -407,7 +407,8 @@ public:
   void OnProcess() override;
   void Render() override;
   void Close() override;
-  // INLINED
+  // OFFSET: 0x00720890
+  // FUNCTION: fn_07361
   bool IsAlive() override {
     return this->active;
   }

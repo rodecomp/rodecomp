@@ -57,15 +57,6 @@ struct ChangeMaterialRecipe {
   ~ChangeMaterialRecipe() = default;
 };
 
-struct ChangeMaterialResult {
-  // INLINED
-  ChangeMaterialResult(bool success, std::string_view message) : success(success), message(message) {
-  }
-
-  /* 0000 */ bool success;
-  /* 0004 */ std::string message;
-};
-
 struct MaterialKey {
   explicit __declspec(noinline) MaterialKey(const std::vector<ChangeMaterialEntry>& materials);
   // INLINED
@@ -90,7 +81,7 @@ public:
   ChangeMaterialRecipeList(const ChangeMaterialRecipeList& other) : m_recipes(other.m_recipes) {
   }
 
-  ChangeMaterialResult Add(std::vector<ChangeMaterialEntry> materials, std::vector<ChangeMaterialProduct> products, int type);
+  std::pair<bool, std::string> Add(std::vector<ChangeMaterialEntry> materials, std::vector<ChangeMaterialProduct> products, int type);
 
   /* 0000 */ std::vector<ChangeMaterialRecipe> m_recipes;
 };
@@ -118,7 +109,7 @@ public:
   // INLINED
   std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess> GetLibrary() const { return this->m_library; }
   std::pair<unsigned int, std::vector<ChangeMaterialEntry>> FindProducts(std::vector<ChangeMaterialEntry>& materials);
-  ChangeMaterialResult InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type);
+  std::pair<bool, std::string> InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type);
 
   /* 0000 */ std::map<MaterialKey, ChangeMaterialRecipeList, MaterialKeyLess> m_library;
   /* 0008 */ bool m_isValid;
@@ -130,7 +121,6 @@ extern CChangeMaterialMgr* g_changeMaterialMgr;
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(ChangeMaterialRecipe) == 0x1C);
-static_assert(sizeof(ChangeMaterialResult) == 0x1C);
 static_assert(sizeof(CChangeMaterialMgr) == 0xC);
 #endif
 

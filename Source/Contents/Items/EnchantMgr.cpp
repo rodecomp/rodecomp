@@ -395,7 +395,7 @@ void CEnchantMgr::SetReset(uint64_t group, bool enabled, uint64_t rate, uint64_t
 
 // OFFSET: 0x00684E50
 // FUNCTION: fn_46501
-void CEnchantMgr::SetSlotOrder(uint64_t group, const std::vector<int>& slots) {
+void CEnchantMgr::SetSlotOrder(uint64_t group, const std::vector<uint32_t>& slots) {
   m_enchants[group].slots = slots;
 }
 
@@ -613,7 +613,7 @@ int L_SetSlotOrder(lua_State* L) {
   }
 
   uint64_t id = static_cast<uint64_t>(lua_tonumber(L, -2));
-  std::vector<int> slots;
+  std::vector<uint32_t> slots;
   lua_pushnil(L);
   while (lua_next(L, -2) != 0) {
     slots.push_back(static_cast<uint32_t>(lua_tonumber(L, -1)));

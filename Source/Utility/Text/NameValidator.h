@@ -15,6 +15,9 @@ enum NameValidationResult : int {
 
 class NameValidator {
 public:
+  NameValidator(std::size_t minLength, std::size_t maxLength);
+  ~NameValidator();
+
   bool IsDigit(unsigned char character);
   bool IsLatin(unsigned char character);
   bool IsCyrillic(unsigned char character);

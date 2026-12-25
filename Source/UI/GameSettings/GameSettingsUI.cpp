@@ -277,7 +277,7 @@ template <class T, class D> int CUIComboBox<T, D>::AddItem(const D& value, bool 
 // OFFSET: 0x00A3E7A0
 // FUNCTION: fn_52222
 template <>
-int CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::AddItem(const RenderAdapter& value, bool refresh) {
+int CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::AddItem(const RenderAdapterInfo& value, bool refresh) {
   const int index = this->listBox->AddData(value, false);
   if (refresh) {
     this->UpdateListHeight();
@@ -288,7 +288,7 @@ int CUIComboBox<GameSettingsUI::CUIComboItem, RenderAdapter>::AddItem(const Rend
 // OFFSET: 0x00A3E880
 // FUNCTION: fn_52224
 template <>
-int CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::AddItem(const DisplayMode& value, bool refresh) {
+int CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::AddItem(const RenderResolutionInfo& value, bool refresh) {
   const int index = this->listBox->AddData(value, false);
   if (refresh) {
     this->UpdateListHeight();
@@ -299,7 +299,7 @@ int CUIComboBox<GameSettingsUI::CUIComboItem, DisplayMode>::AddItem(const Displa
 // OFFSET: 0x00A3E980
 // FUNCTION: fn_52226
 template <>
-int CUIComboBox<GameSettingsUI::CUIComboItem, RenderBackend>::AddItem(const RenderBackend& value, bool refresh) {
+int CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::AddItem(const RenderSystemInfo& value, bool refresh) {
   const int index = this->listBox->AddData(value, false);
   if (refresh) {
     this->UpdateListHeight();
@@ -410,7 +410,7 @@ template <class T, class D> void CUIComboBox<T, D>::Create(int width, int itemHe
 
   this->listBox->SetScrollBarThumbImages(std::string(OBFUSCATE_KEY_TEXT("유저인터페이스\\scroll0bar_up.bmp", 0xE33F2FF779878559ULL)), std::string(OBFUSCATE_KEY_TEXT("유저인터페이스\\scroll0bar_mid.bmp", 0xF15F8785CDE369BFULL)), std::string(OBFUSCATE_KEY_TEXT("유저인터페이스\\scroll0bar_down.bmp", 0x792FFD1325418FB5ULL)));
 
-  this->listBox->AddNewItem();
+  this->listBox->RebuildItems();
 }
 
 // INLINED
@@ -506,7 +506,7 @@ std::optional<TALKTYPE*> CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::
 // OFFSET: 0x00A1F210
 // FUNCTION: fn_15384
 template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::OnCreate(int width, int height) {
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::OnCreate(int width, int height) {
   this->scrollBar = new CUIVScrollBar();
   this->scrollBar->Show(WINDOW_HIDDEN);
   this->scrollBar->SetOnChange([this](int position) { this->OnScroll(position); });
@@ -516,7 +516,7 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::OnCreate(int wid
 // OFFSET: 0x00A1F2E0
 // FUNCTION: fn_15385
 template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::OnCreate(int width, int height) {
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::OnCreate(int width, int height) {
   this->scrollBar = new CUIVScrollBar();
   this->scrollBar->Show(WINDOW_HIDDEN);
   this->scrollBar->SetOnChange([this](int position) { this->OnScroll(position); });
@@ -526,7 +526,7 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::OnCreate(int width
 // OFFSET: 0x00A1F3B0
 // FUNCTION: fn_15386
 template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::OnCreate(int width, int height) {
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::OnCreate(int width, int height) {
   this->scrollBar = new CUIVScrollBar();
   this->scrollBar->Show(WINDOW_HIDDEN);
   this->scrollBar->SetOnChange([this](int position) { this->OnScroll(position); });
@@ -665,18 +665,18 @@ int CUIGroupGraphics::GetPendingBackend() {
 void CUIGroupGraphics::LoadAdapters() {
   this->m_adapterCombo->listBox->ClearData();
 
-  const std::vector<RenderAdapter> adapters = EnumerateRenderAdapters(this->GetPendingBackend());
-  for (const RenderAdapter& adapter : adapters) {
+  const std::vector<RenderAdapterInfo> adapters = EnumerateRenderAdapters(this->GetPendingBackend());
+  for (const RenderAdapterInfo& adapter : adapters) {
     this->m_adapterCombo->AddItem(adapter, false);
   }
   this->m_adapterCombo->UpdateListHeight();
 
-  std::list<RenderAdapter>& data = this->m_adapterCombo->listBox->data;
+  std::list<RenderAdapterInfo>& data = this->m_adapterCombo->listBox->data;
   if (data.size() == 0) {
     return;
   }
 
-  const auto found = std::find_if(data.begin(), data.end(), [this](const RenderAdapter& adapter) { return this->m_pendingAdapter.Matches(adapter); });
+  const auto found = std::find_if(data.begin(), data.end(), [this](const RenderAdapterInfo& adapter) { return this->m_pendingAdapter.Matches(adapter); });
   const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
   this->m_adapterCombo->SelectIndex(index);
@@ -687,26 +687,26 @@ void CUIGroupGraphics::LoadAdapters() {
 void CUIGroupGraphics::LoadModes() {
   this->m_modeCombo->listBox->ClearData();
 
-  const std::vector<DisplayMode> modes = EnumerateDisplayModes(this->GetPendingBackend(), this->m_pendingAdapter.ordinal);
-  for (const DisplayMode& mode : modes) {
+  const std::vector<RenderResolutionInfo> modes = EnumerateDisplayModes(this->GetPendingBackend(), this->m_pendingAdapter.ordinal);
+  for (const RenderResolutionInfo& mode : modes) {
     this->m_modeCombo->AddItem(mode, false);
   }
   this->m_modeCombo->UpdateListHeight();
 
-  std::list<DisplayMode>& data = this->m_modeCombo->listBox->data;
+  std::list<RenderResolutionInfo>& data = this->m_modeCombo->listBox->data;
   if (data.size() == 0) {
     return;
   }
 
-  auto found = std::find_if(data.begin(), data.end(), [this](const DisplayMode& mode) { return this->m_pendingMode.Matches(mode); });
+  auto found = std::find_if(data.begin(), data.end(), [this](const RenderResolutionInfo& mode) { return this->m_pendingMode.Matches(mode); });
   if (found == data.end()) {
-    DisplayMode fallback;
+    RenderResolutionInfo fallback;
     ScreenDimensions screen;
     const ScreenDimensions* resolution = DefaultResolution(&screen);
     fallback.width = resolution->width;
     fallback.height = resolution->height;
     fallback.bitsPerPixel = g_configuredBitsPerPixel;
-    found = std::find_if(data.begin(), data.end(), [fallback](const DisplayMode& mode) { return fallback.Matches(mode); });
+    found = std::find_if(data.begin(), data.end(), [fallback](const RenderResolutionInfo& mode) { return fallback.Matches(mode); });
   }
   const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
@@ -715,8 +715,8 @@ void CUIGroupGraphics::LoadModes() {
 
 // OFFSET: 0x00A3F950
 // FUNCTION: fn_15951
-void CUIGroupGraphics::OnAdapterSelect(CUIComboItem* item, const RenderAdapter& adapter) {
-  CUIListBoxEx<CUIComboItem, RenderAdapter>* list = this->m_adapterCombo->listBox;
+void CUIGroupGraphics::OnAdapterSelect(CUIComboItem* item, const RenderAdapterInfo& adapter) {
+  CUIListBoxEx<CUIComboItem, RenderAdapterInfo>* list = this->m_adapterCombo->listBox;
   if (list->selected >= 0 && list->selected < list->data.size()) {
     auto node = list->data.begin();
     std::advance(node, list->selected);
@@ -736,18 +736,18 @@ void CUIGroupGraphics::Refresh() {
 void CUIGroupGraphicsAPI::LoadBackends() {
   this->m_combo->listBox->ClearData();
 
-  const std::vector<RenderBackend> backends = EnumerateRenderBackends();
-  for (const RenderBackend& backend : backends) {
+  const std::vector<RenderSystemInfo> backends = EnumerateRenderBackends();
+  for (const RenderSystemInfo& backend : backends) {
     this->m_combo->AddItem(backend, false);
   }
   this->m_combo->UpdateListHeight();
 
-  std::list<RenderBackend>& data = this->m_combo->listBox->data;
+  std::list<RenderSystemInfo>& data = this->m_combo->listBox->data;
   if (data.size() == 0) {
     return;
   }
 
-  const auto found = std::find_if(data.begin(), data.end(), [this](const RenderBackend& backend) { return this->m_pendingBackend == backend.identity; });
+  const auto found = std::find_if(data.begin(), data.end(), [this](const RenderSystemInfo& backend) { return this->m_pendingBackend == backend.identity; });
   const int index = found != data.end() ? std::distance(data.begin(), found) : 0;
 
   this->m_combo->SelectIndex(index);
@@ -755,8 +755,8 @@ void CUIGroupGraphicsAPI::LoadBackends() {
 
 // OFFSET: 0x00A3FAC0
 // FUNCTION: fn_15955
-void CUIGroupGraphicsAPI::OnSelect(CUIComboItem* item, const RenderBackend& backend) {
-  CUIListBoxEx<CUIComboItem, RenderBackend>* list = this->m_combo->listBox;
+void CUIGroupGraphicsAPI::OnSelect(CUIComboItem* item, const RenderSystemInfo& backend) {
+  CUIListBoxEx<CUIComboItem, RenderSystemInfo>* list = this->m_combo->listBox;
   if (list->selected >= 0 && list->selected < list->data.size()) {
     auto node = list->data.begin();
     std::advance(node, list->selected);
@@ -1306,19 +1306,19 @@ void CUIGameSettingsUI::OnTabChanged(UIWindow* window) {
 
 // OFFSET: 0x00A3F9B0
 // FUNCTION: fn_15952
-void GameSettingsUI::CUIGroupGraphics::BindAdapterItem(CUIComboItem* item, const RenderAdapter& adapter) {
+void GameSettingsUI::CUIGroupGraphics::BindAdapterItem(CUIComboItem* item, const RenderAdapterInfo& adapter) {
   item->m_text->SetText(adapter.description);
 }
 
 // OFFSET: 0x00A3FA90
 // FUNCTION: fn_15954
-void GameSettingsUI::CUIGroupGraphics::BindModeItem(CUIComboItem* item, const DisplayMode& mode) {
+void GameSettingsUI::CUIGroupGraphics::BindModeItem(CUIComboItem* item, const RenderResolutionInfo& mode) {
   item->m_text->SetText(mode.description);
 }
 
 // OFFSET: 0x00A3FB20
 // FUNCTION: fn_15956
-void GameSettingsUI::CUIGroupGraphicsAPI::BindItem(CUIComboItem* item, const RenderBackend& backend) {
+void GameSettingsUI::CUIGroupGraphicsAPI::BindItem(CUIComboItem* item, const RenderSystemInfo& backend) {
   item->m_text->SetText(backend.name);
 }
 
@@ -1423,7 +1423,7 @@ void GameSettingsUI::CUIGroupGraphics::OnInit() {
   this->m_modeText->SetText(LookupMessage(MSI_GRAPHIC_SETTING_RESOLUTION_SET));
   GetRenderSystemHolder();
   this->m_adapter = this->m_pendingAdapter = SelectedRenderAdapter();
-  this->m_mode = this->m_pendingMode = DisplayMode{static_cast<unsigned>(g_configuredScreenWidth), static_cast<unsigned>(g_configuredScreenHeight), static_cast<unsigned>(g_configuredBitsPerPixel)};
+  this->m_mode = this->m_pendingMode = RenderResolutionInfo{static_cast<unsigned>(g_configuredScreenWidth), static_cast<unsigned>(g_configuredScreenHeight), static_cast<unsigned>(g_configuredBitsPerPixel)};
 }
 
 // OFFSET: 0x00A41510
@@ -1484,7 +1484,7 @@ void GameSettingsUI::CUIGroupTrilinear::OnInit() {
 // OFFSET: 0x00A1F080
 // FUNCTION: fn_52326
 template <>
-std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::SelectedData() {
+std::optional<RenderAdapterInfo*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectedData() {
   const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
@@ -1497,7 +1497,7 @@ std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderA
 // OFFSET: 0x00A1F0D0
 // FUNCTION: fn_52327
 template <>
-std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::SelectedData() {
+std::optional<RenderResolutionInfo*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectedData() {
   const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
@@ -1510,7 +1510,7 @@ std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMo
 // OFFSET: 0x00A1F120
 // FUNCTION: fn_52328
 template <>
-std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::SelectedData() {
+std::optional<RenderSystemInfo*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectedData() {
   const int index = this->selected;
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
@@ -1523,7 +1523,7 @@ std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderB
 // OFFSET: 0x00A3FBE0
 // FUNCTION: fn_52330
 template <>
-std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::DataAt(int index) {
+std::optional<RenderAdapterInfo*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::DataAt(int index) {
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1535,7 +1535,7 @@ std::optional<RenderAdapter*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderA
 // OFFSET: 0x00A3FC30
 // FUNCTION: fn_52332
 template <>
-std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::DataAt(int index) {
+std::optional<RenderResolutionInfo*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::DataAt(int index) {
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1547,7 +1547,7 @@ std::optional<DisplayMode*> CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMo
 // OFFSET: 0x00A3FC80
 // FUNCTION: fn_52334
 template <>
-std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::DataAt(int index) {
+std::optional<RenderSystemInfo*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::DataAt(int index) {
   if (index >= 0 && index < this->data.size()) {
     auto node = this->data.begin();
     std::advance(node, index);
@@ -1559,7 +1559,7 @@ std::optional<RenderBackend*> CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderB
 // OFFSET: 0x00A34720
 // FUNCTION: fn_52339
 template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::HighlightItem(CUIListItem* item) {
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::HighlightItem(CUIListItem* item) {
   for (GameSettingsUI::CUIComboItem* other : this->items) {
     other->SetHighlighted(item == other);
   }
@@ -1568,7 +1568,7 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::HighlightItem(CU
 // OFFSET: 0x00A34770
 // FUNCTION: fn_52340
 template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::HighlightItem(CUIListItem* item) {
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::HighlightItem(CUIListItem* item) {
   for (GameSettingsUI::CUIComboItem* other : this->items) {
     other->SetHighlighted(item == other);
   }
@@ -1577,7 +1577,7 @@ void CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::HighlightItem(CUIL
 // OFFSET: 0x00A347C0
 // FUNCTION: fn_52341
 template <>
-void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::HighlightItem(CUIListItem* item) {
+void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::HighlightItem(CUIListItem* item) {
   for (GameSettingsUI::CUIComboItem* other : this->items) {
     other->SetHighlighted(item == other);
   }
@@ -1599,7 +1599,7 @@ std::optional<std::string*> CUIListBoxEx<GameSettingsUI::CUIComboItem, std::stri
 // OFFSET: 0x00A193A0
 // FUNCTION: fn_15341
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::CUIListBoxEx()
+__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1607,7 +1607,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapter>::
 // OFFSET: 0x00A19560
 // FUNCTION: fn_15342
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::CUIListBoxEx()
+__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1615,7 +1615,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, DisplayMode>::CU
 // OFFSET: 0x00A19720
 // FUNCTION: fn_15343
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderBackend>::CUIListBoxEx()
+__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1675,8 +1675,8 @@ void GameSettingsUI::CUIComboItem::OnCreate(int width, int height) {
 
 // OFFSET: 0x00A3F9E0
 // FUNCTION: fn_15953
-void GameSettingsUI::CUIGroupGraphics::OnModeSelect(CUIComboItem* item, const DisplayMode& mode) {
-  CUIListBoxEx<CUIComboItem, DisplayMode>* list = this->m_modeCombo->listBox;
+void GameSettingsUI::CUIGroupGraphics::OnModeSelect(CUIComboItem* item, const RenderResolutionInfo& mode) {
+  CUIListBoxEx<CUIComboItem, RenderResolutionInfo>* list = this->m_modeCombo->listBox;
   if (list->selected >= 0 && list->selected < list->data.size()) {
     auto node = list->data.begin();
     std::advance(node, list->selected);
@@ -1906,7 +1906,7 @@ void GameSettingsUI::CUIListPage::OnCreate(int width, int height) {
   this->m_optionList->SetScrollBarBackground(OBFUSCATE_KEY("유저인터페이스\\scroll0mid.bmp", 0xDB27CB557D038759ULL).Text());
   this->m_optionList->SetScrollBarThumbImages(OBFUSCATE_KEY("유저인터페이스\\scroll0bar_up.bmp", 0x3FA3AFA7035DE3FFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll0bar_mid.bmp", 0x87E3D1C50D572DEFULL).Text(), OBFUSCATE_KEY("유저인터페이스\\scroll0bar_down.bmp", 0x51BB39B763BBBD8DULL).Text());
 
-  this->m_optionList->AddNewItem();
+  this->m_optionList->RebuildItems();
   this->AddChild(this->m_optionList);
 }
 
@@ -2087,7 +2087,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   this->AddChild(title);
 
   auto& adapterCombo = this->m_adapterCombo;
-  adapterCombo = new CUIComboBox<CUIComboItem, RenderAdapter>();
+  adapterCombo = new CUIComboBox<CUIComboItem, RenderAdapterInfo>();
   adapterCombo->Create(162, 16, 5);
   adapterCombo->SetButton(
       18, 18, OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x0753A7E1EFA9E139ULL),
@@ -2095,8 +2095,8 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x474DC581D5E98357ULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x3F557BE333F95F6DULL));
   adapterCombo->Move(150, 9);
-  adapterCombo->SetOnSelect([this](CUIComboItem* item, const RenderAdapter& adapter) { this->OnAdapterSelect(item, adapter); });
-  adapterCombo->SetItemBinder([this](CUIComboItem* item, const RenderAdapter& adapter) {
+  adapterCombo->SetOnSelect([this](CUIComboItem* item, const RenderAdapterInfo& adapter) { this->OnAdapterSelect(item, adapter); });
+  adapterCombo->SetItemBinder([this](CUIComboItem* item, const RenderAdapterInfo& adapter) {
     this->BindAdapterItem(item, adapter);
   });
   this->AddChild(adapterCombo);
@@ -2117,7 +2117,7 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
   this->AddChild(modeText);
 
   auto& modeCombo = this->m_modeCombo;
-  modeCombo = new CUIComboBox<CUIComboItem, DisplayMode>();
+  modeCombo = new CUIComboBox<CUIComboItem, RenderResolutionInfo>();
   modeCombo->Create(162, 16, 5);
   modeCombo->SetButton(
       18, 18, OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x6DED3DD1CF75AD9BULL),
@@ -2125,8 +2125,8 @@ void GameSettingsUI::CUIGroupGraphics::OnCreate(int width, int height) {
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x1BF915E1F37DFDFDULL),
       OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x01FF9313695DD9DFULL));
   modeCombo->Move(150, 41);
-  modeCombo->SetOnSelect([this](CUIComboItem* item, const DisplayMode& mode) { this->OnModeSelect(item, mode); });
-  modeCombo->SetItemBinder([this](CUIComboItem* item, const DisplayMode& mode) {
+  modeCombo->SetOnSelect([this](CUIComboItem* item, const RenderResolutionInfo& mode) { this->OnModeSelect(item, mode); });
+  modeCombo->SetItemBinder([this](CUIComboItem* item, const RenderResolutionInfo& mode) {
     this->BindModeItem(item, mode);
   });
   this->AddChild(modeCombo);
@@ -2150,13 +2150,13 @@ void GameSettingsUI::CUIGroupGraphicsAPI::OnCreate(int width, int height) {
   this->AddChild(this->m_title);
 
   auto& combo = this->m_combo;
-  combo = new CUIComboBox<CUIComboItem, RenderBackend>();
+  combo = new CUIComboBox<CUIComboItem, RenderSystemInfo>();
   combo->Create(162, 16, 5);
   combo->SetButton(18, 18, std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x4F637DC51307B759ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x2DCB7567394DC1ABULL)),
                            std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0xB39FA7917BCFBB8DULL)), std::string(OBFUSCATE_SOURCE_TEXT("유저인터페이스\\basic_interface\\txtbox_btn_a.bmp", 0x8D1D0FF1AF2B13F7ULL)));
   combo->Move(150, 9);
-  combo->SetOnSelect([this](CUIComboItem* item, const RenderBackend& backend) { this->OnSelect(item, backend); });
-  combo->SetItemBinder([this](CUIComboItem* item, const RenderBackend& backend) {
+  combo->SetOnSelect([this](CUIComboItem* item, const RenderSystemInfo& backend) { this->OnSelect(item, backend); });
+  combo->SetItemBinder([this](CUIComboItem* item, const RenderSystemInfo& backend) {
     this->BindItem(item, backend);
   });
   this->AddChild(combo);

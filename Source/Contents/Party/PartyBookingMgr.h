@@ -10,12 +10,12 @@
 #include <utility>
 #include <vector>
 
-struct PartyBookingMapInfo {
+struct SeekPartyMapEntry {
   /* 0000 */ std::string name;
-  /* 0018 */ int id;
+  /* 0018 */ unsigned int color;
 };
 
-static_assert(sizeof(PartyBookingMapInfo) == 0x1C);
+static_assert(sizeof(SeekPartyMapEntry) == 0x1C);
 
 struct PartyBookingEntry {
   /* 0000 */ std::string time;
@@ -61,7 +61,7 @@ public:
   /* 0004 */ bool m_alarm;
   /* 0005 */ bool m_filterEnabled;
   /* 0008 */ std::vector<std::string> m_regionNames;
-  /* 0014 */ std::map<int, std::vector<PartyBookingMapInfo>> m_maps;
+  /* 0014 */ std::map<int, std::vector<SeekPartyMapEntry>> m_maps;
   /* 001C */ std::map<int, PartyBookingEntry> m_entries;
   /* 0024 */ std::map<int, PartyBookingEntry> m_pending;
   /* 002C */ bool m_lastPage;

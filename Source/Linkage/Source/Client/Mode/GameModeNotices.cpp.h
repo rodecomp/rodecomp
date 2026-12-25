@@ -139,7 +139,6 @@ template __forceinline void std::vector<std::string>::_Change_array(std::string*
 
 template __declspec(noinline) std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
 template __declspec(noinline) void std::vector<char>::_Buy_raw(size_type);
-template __declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Emplace<const char*, int>(const std::list<BroadcastBalloonLine>::_Nodeptr, const char*&&, int&&);
 
 template <>
 // OFFSET: 0x00D521C0
@@ -454,7 +453,6 @@ constexpr void std::vector<GuildStorageLogEntry,std::allocator<GuildStorageLogEn
 #include "Contents/Skills/ClientSkills.h"
 
 template __forceinline void std::vector<std::pair<unsigned int, unsigned int>>::_Buy_raw(const std::size_t);
-template __declspec(noinline) std::pair<unsigned int, unsigned int>* std::allocator<std::pair<unsigned int, unsigned int>>::allocate(const std::size_t);
 
 
 template <>

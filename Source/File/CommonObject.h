@@ -20,7 +20,8 @@ public:
   CCommonObject() {
     this->Clear();
   }
-  // INLINED
+  // OFFSET: 0x006D50F0
+  // FUNCTION: fn_52718
   virtual ~CCommonObject() {
     this->Clear();
   }

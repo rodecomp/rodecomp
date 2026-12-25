@@ -247,21 +247,14 @@ namespace {
     return tiles.quot + (tiles.rem != 0);
   }
 
-#pragma pack(push, 1)
-  struct ChatRoomRecordHeader {
-    /* 0000 */ std::uint16_t id;
-    /* 0002 */ std::uint32_t bytes;
-  };
-#pragma pack(pop)
-
   // INLINED
   inline std::vector<unsigned char> MakeChatRoomRecord(std::uint16_t id, const void* data, std::uint32_t bytes) {
-    std::vector<unsigned char> record(bytes + sizeof(ChatRoomRecordHeader), 0);
-    ChatRoomRecordHeader* header = reinterpret_cast<ChatRoomRecordHeader*>(record.data());
+    std::vector<unsigned char> record(bytes + sizeof(ReplayTaggedRecordHeader), 0);
+    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(record.data());
     header->id = id;
     header->bytes = bytes;
     if (bytes != 0) {
-      std::memcpy(record.data() + sizeof(ChatRoomRecordHeader), data, bytes);
+      std::memcpy(record.data() + sizeof(ReplayTaggedRecordHeader), data, bytes);
     }
     return record;
   }

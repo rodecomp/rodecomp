@@ -22,7 +22,7 @@ struct ResourceExtensionLess {
 
 struct ResourceNameLess {
   // INLINED
-  bool operator()(const ResourceName* left, const ResourceName* right) const {
+  bool operator()(const myGPack::PakName* left, const myGPack::PakName* right) const {
     return *left < *right;
   }
 };
@@ -59,7 +59,7 @@ private:
   /* 0000 */ std::map<const char*, int, ResourceExtensionLess> m_extensions;
   /* 0008 */ std::vector<const char*> m_prefixes;
   /* 0014 */ std::vector<CRes*> m_prototypes;
-  /* 0020 */ std::vector<std::map<const ResourceName*, CRes*, ResourceNameLess>> m_resources;
+  /* 0020 */ std::vector<std::map<const myGPack::PakName*, CRes*, ResourceNameLess>> m_resources;
   /* 002C */ CRITICAL_SECTION m_lock;
   /* 0044 */ std::map<std::string, std::string> m_aliases;
   /* 004C */ std::uint32_t unknown_004C;

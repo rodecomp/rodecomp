@@ -3469,20 +3469,20 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     break;
   }
   case MM_CREATE_CHATROOM: {
-    const ChatRoomSetting& setting = *reinterpret_cast<const ChatRoomSetting*>(argument1);
+    const ChatRoomTitleInfo& setting = *reinterpret_cast<const ChatRoomTitleInfo*>(argument1);
     this->chatRoom.title = setting.title;
-    this->chatRoom.type = setting.isPublic;
+    this->chatRoom.type = setting.type;
     this->chatRoom.memberCount = setting.memberCount;
-    this->chatRoom.memberLimit = setting.limit;
-    this->chatRoom.id = setting.roomId;
+    this->chatRoom.memberLimit = setting.memberLimit;
+    this->chatRoom.id = setting.id;
     this->chatRoom.password = setting.password;
     PACKET_CZ_CREATE_CHATROOM header;
     header.packetType = ID_CZ_CREATE_CHATROOM;
     std::memset(header.password, 0, sizeof(header.password));
     header.packetLength = static_cast<std::uint16_t>(setting.title.size() + sizeof(header));
     std::memcpy(header.password, setting.password.c_str(), setting.password.size());
-    header.limit = static_cast<std::uint16_t>(setting.limit);
-    header.type = static_cast<std::uint8_t>(setting.isPublic);
+    header.limit = static_cast<std::uint16_t>(setting.memberLimit);
+    header.type = static_cast<std::uint8_t>(setting.type);
     unsigned char packet[0x400];
     std::memcpy(packet, &header, sizeof(header));
     std::memcpy(packet + sizeof(header), setting.title.c_str(), setting.title.size());
@@ -3494,20 +3494,20 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     if (g_windowMgr.chatRoomWnd == nullptr) {
       break;
     }
-    const ChatRoomSetting& settings = *reinterpret_cast<const ChatRoomSetting*>(argument1);
+    const ChatRoomTitleInfo& settings = *reinterpret_cast<const ChatRoomTitleInfo*>(argument1);
     this->chatRoom.title = settings.title;
-    this->chatRoom.type = settings.isPublic;
+    this->chatRoom.type = settings.type;
     this->chatRoom.memberCount = settings.memberCount;
-    this->chatRoom.memberLimit = settings.limit;
-    this->chatRoom.id = settings.roomId;
+    this->chatRoom.memberLimit = settings.memberLimit;
+    this->chatRoom.id = settings.id;
     this->chatRoom.password = settings.password;
     PACKET_CZ_CHANGE_CHATROOM header;
     header.packetType = ID_CZ_CHANGE_CHATROOM;
     std::memset(header.password, 0, sizeof(header.password));
     header.packetLength = static_cast<std::uint16_t>(settings.title.size() + sizeof(header));
     std::memcpy(header.password, settings.password.c_str(), settings.password.size());
-    header.limit = static_cast<std::uint16_t>(settings.limit);
-    header.type = static_cast<std::uint8_t>(settings.isPublic);
+    header.limit = static_cast<std::uint16_t>(settings.memberLimit);
+    header.type = static_cast<std::uint8_t>(settings.type);
     unsigned char packet[0x400];
     std::memcpy(packet, &header, sizeof(header));
     std::memcpy(packet + sizeof(header), settings.title.c_str(), settings.title.size());

@@ -328,23 +328,16 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 #include <timeapi.h>
 #include "Contents/Guild/GuildInfo.h"
 
-template __declspec(noinline) vector3d* std::allocator<vector3d>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<vector3d>::_Change_array(vector3d* const, const std::size_t, const std::size_t);
-// INLINED
-template <>
-template <>
-constexpr void std::_Default_allocator_traits<std::allocator<vector3d>>::construct<vector3d>(std::allocator<vector3d>&, vector3d* const _Ptr) {
-  _Ptr->x = 0.0f;
-  _Ptr->y = 0.0f;
-  _Ptr->z = 0.0f;
-}
 
+
+template __declspec(noinline) ZeroVector3d* std::allocator<ZeroVector3d>::allocate(const std::size_t);
+template __declspec(noinline) void std::vector<ZeroVector3d>::_Change_array(ZeroVector3d* const, const std::size_t, const std::size_t);
 
 template <>
 template <>
 // OFFSET: 0x00CC4D40
 // FUNCTION: fn_21171
-constexpr auto std::vector<vector3d,std::allocator<vector3d> >::_Emplace_reallocate<vector3d const &>(const pointer _Whereptr, vector3d const & _Val0) -> pointer {
+constexpr auto std::vector<ZeroVector3d,std::allocator<ZeroVector3d> >::_Emplace_reallocate<ZeroVector3d const &>(const pointer _Whereptr, ZeroVector3d const & _Val0) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -363,7 +356,7 @@ constexpr auto std::vector<vector3d,std::allocator<vector3d> >::_Emplace_realloc
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<vector3d const &>(_Val0));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<ZeroVector3d const &>(_Val0));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
@@ -405,7 +398,7 @@ template <>
 template <>
 // OFFSET: 0x006F84E0
 // FUNCTION: fn_06868
-constexpr void std::vector<vector3d,std::allocator<vector3d> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+constexpr void std::vector<ZeroVector3d,std::allocator<ZeroVector3d> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
   if (_Newsize > max_size()) {
     _Xlength();
   }

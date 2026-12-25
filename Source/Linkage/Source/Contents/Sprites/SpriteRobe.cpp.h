@@ -16,4 +16,4 @@
 #include <string>
 #include <windows.h>
 
-template __declspec(noinline) void std::list<RenderPrimitive*>::push_back(RenderPrimitive* const&);
+template __declspec(noinline) void std::list<RenderCommand*>::push_back(RenderCommand*&&);

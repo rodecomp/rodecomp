@@ -123,7 +123,7 @@ inline auto std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair
 #include "Contents/Repute/ReputeMgr.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 template <>
-__declspec(noinline) inline std::pair<unsigned int const ,RenewQuestOngoingInfo>::~pair();
+__declspec(noinline) inline std::pair<unsigned long const ,RenewQuestOngoingInfo>::~pair();
 #include "Contents/Items/BarterMarketItemMgr.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Contents/Schedule/CheckGDISchedule.h"
@@ -218,8 +218,6 @@ __declspec(noinline) inline std::pair<unsigned int const ,RenewQuestOngoingInfo>
 #include "Contents/Items/ItemDescriptionCopy.h"
 #include "Render/Projection/RenderProjection.h"
 #include "UI/Dialogs/AccountLimitedOperation.h"
-template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 extern template std::vector<int>::vector(const std::vector<int>&);
@@ -230,7 +228,7 @@ template <>
 // OFFSET: 0x00D01210
 // FUNCTION: fn_21524
 template <>
-__declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Emplace<const char*, std::uint32_t&>(const _Nodeptr _Where, const char*&& _Val0, std::uint32_t& _Val1) {
+std::list<BroadcastBalloonLine>::_Nodeptr std::list<BroadcastBalloonLine>::_Emplace<const char*, std::uint32_t&>(const _Nodeptr _Where, const char*&& _Val0, std::uint32_t& _Val1) {
   size_type& _Mysize = _Mypair._Myval2._Mysize;
   if (_Mysize == max_size()) {
     std::_Xlength_error("list too long");
@@ -240,14 +238,13 @@ __declspec(noinline) std::list<BroadcastBalloonLine>::_Nodeptr std::list<Broadca
   ++_Mysize;
   return _Op._Transfer_before(_Where);
 }
-template __declspec(noinline) void std::list<CSkillInfo>::clear() noexcept;
 template __declspec(noinline) void std::vector<ActiveSkillEffect>::push_back(const ActiveSkillEffect&);
 template void std::list<BarterMarketItem>::push_back(const BarterMarketItem&);
 template bool std::operator==<char, std::char_traits<char>, std::allocator<char>>(const std::string&, const std::string&) noexcept;
 template <>
 // OFFSET: 0x00D52A00
 // FUNCTION: fn_21899
-__declspec(noinline) constexpr std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Umove(pointer _First, pointer _Last, pointer _Dest) {
+constexpr std::vector<SkillListEntry>::pointer std::vector<SkillListEntry>::_Umove(pointer _First, pointer _Last, pointer _Dest) {
   return std::_Uninitialized_move(_First, _Last, _Dest, _Getal());
 }
 template <>

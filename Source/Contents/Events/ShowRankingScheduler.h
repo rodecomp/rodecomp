@@ -31,13 +31,13 @@ public:
   ~CShowRankingScheduler() override;
   void Process(const std::uint64_t& now) override;
 
-  void AddListedId(std::uint32_t id);
+  void AddListedId(unsigned long id);
   void SetData(const void* data);
   void Show();
 
   /* 0030 */ RankingData rankingData;
   /* 0088 */ std::int64_t delay = 0;
-  /* 0090 */ std::vector<std::uint32_t> rankingList;
+  /* 0090 */ std::vector<unsigned long> rankingList;
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

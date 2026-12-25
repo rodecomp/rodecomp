@@ -260,7 +260,7 @@ public:
   void SelectItem(CUIListItem* item);
   bool SelectListItem(T* item);
   bool SelectFirstItem();
-  T* CreateItem();
+  T* AddNewItem();
 
   // INLINED
   void SetOnSelect(std::function<void(T*)> handler) {
@@ -549,7 +549,7 @@ public:
   // FUNCTION: fn_16671
   // OFFSET: 0x00A75D20
   // FUNCTION: fn_16814
-  void AddNewItem() {
+  void RebuildItems() {
     if (this->itemWidth <= 0 || this->rowHeight <= 0) {
       return;
     }
@@ -565,13 +565,15 @@ public:
       const unsigned int extra = this->geometry.height % this->rowHeight >= 2 ? 2 : 1;
       this->items.resize(rows + extra);
       for (T*& slot : this->items) {
-        slot = this->CreateItem();
+        slot = this->AddNewItem();
       }
     }
 
     this->scrollBar->SetTotal(this->geometry.height);
     this->scrollBar->SetVisible(this->geometry.height);
   }
+
+private:
   // OFFSET: 0x009C0C70
   // FUNCTION: fn_49091
   // OFFSET: 0x009C0DE0
@@ -606,7 +608,7 @@ public:
   // FUNCTION: fn_49498
   // OFFSET: 0x00A71760
   // FUNCTION: fn_49499
-  T* CreateItem() {
+  T* AddNewItem() {
     T* item = new T();
     item->SetSize(this->itemWidth, this->rowHeight);
     item->Show(WINDOW_HIDDEN);
@@ -620,6 +622,8 @@ public:
     this->AddChild(item);
     return item;
   }
+
+public:
   // OFFSET: 0x009D40B0
   // FUNCTION: fn_14039
   // OFFSET: 0x009D4130
@@ -656,7 +660,7 @@ public:
   // FUNCTION: fn_16816
   void Resize(int width, int height) override {
     UIWindow::Resize(width, height);
-    this->AddNewItem();
+    this->RebuildItems();
     this->scrollBar->Resize(this->scrollBar->geometry.width, height);
     this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
     this->scrollBar->SetVisible(this->geometry.height);

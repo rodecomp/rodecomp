@@ -254,11 +254,13 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
   return iterator(_Whereptr, std::addressof(_My_data));
 }
 
+template __forceinline void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
+
 template <>
 template <>
 // OFFSET: 0x00511AB0
 // FUNCTION: fn_00916
-constexpr auto std::vector<unsigned int,std::allocator<unsigned int> >::_Emplace_reallocate<unsigned int>(const pointer _Whereptr, unsigned int&& _Val0) -> pointer {
+constexpr auto std::vector<int,std::allocator<int> >::_Emplace_reallocate<int>(const pointer _Whereptr, int&& _Val0) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -277,7 +279,7 @@ constexpr auto std::vector<unsigned int,std::allocator<unsigned int> >::_Emplace
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<unsigned int>(_Val0));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<int>(_Val0));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {

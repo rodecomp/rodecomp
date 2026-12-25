@@ -158,7 +158,7 @@ struct PakAuxiliary {
     std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
     bool verify
   );
-  bool DecodeHeader(std::span<const std::uint8_t> name, std::uint8_t* data, std::uint32_t size, PakAuxiliaryHeader* header);
+  bool DecodeHeader(std::span<const std::uint8_t> name, std::span<const std::uint8_t> data, PakAuxiliaryHeader* header);
   void Initialize();
 
   /* 0000 */ PakArchiveKeyMap m_archiveKeys;

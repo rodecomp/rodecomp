@@ -5,7 +5,7 @@
 
 namespace utility {
 
-  void XorBytes(std::uint8_t* bytes, std::uint64_t length, std::uint64_t key);
+  void XorBytes(char* bytes, std::uint64_t length, std::uint64_t key);
 
 }
 

@@ -176,7 +176,7 @@ void CCaneOfEvilEyeEffect::Finish() {
 void CCaneOfEvilEyeEffect::Open() {
   this->retained = 1;
 
-  std::vector<vector3d> offsets;
+  std::vector<ZeroVector3d> offsets;
   offsets.resize(8);
   offsets[0] = {-20.0f, -12.0f, -20.0f};
   offsets[1] = {0.0f, -12.0f, -20.0f};

@@ -24,13 +24,13 @@ extern template std::string& std::string::replace(std::string::size_type, std::s
 template std::string& std::string::operator=(std::string&&) noexcept;
 
 
-template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
+template __declspec(noinline) unsigned long* std::allocator<unsigned long>::allocate(const std::size_t);
 
 
 template <>
 // OFFSET: 0x00638940
 // FUNCTION: fn_04744
-constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Reallocate_exactly(const size_type _Newcapacity) {
+constexpr void std::vector<unsigned long,std::allocator<unsigned long> >::_Reallocate_exactly(const size_type _Newcapacity) {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;

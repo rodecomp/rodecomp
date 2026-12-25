@@ -163,7 +163,7 @@ CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::~CUIListBo
 // OFFSET: 0x00A48550
 // FUNCTION: fn_52171
 template <>
-ProbabilityTable::CUIItem* CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::CreateItem() {
+ProbabilityTable::CUIItem* CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNewItem() {
   ProbabilityTable::CUIItem* item = new ProbabilityTable::CUIItem();
   item->SetSize(this->itemWidth, this->rowHeight);
   item->Show(WINDOW_HIDDEN);
@@ -288,7 +288,7 @@ void CUIItem::OnCreate(int width, int height) {
 // OFFSET: 0x00A4C090
 // FUNCTION: fn_16122
 template <>
-void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNewItem() {
+void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::RebuildItems() {
   if (this->itemWidth <= 0 || this->rowHeight <= 0) {
     return;
   }
@@ -307,7 +307,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::AddNe
     }
     this->items.resize(count);
     for (ProbabilityTable::CUIItem*& slot : this->items) {
-      slot = this->CreateItem();
+      slot = this->AddNewItem();
     }
   }
 
@@ -333,7 +333,7 @@ void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::LoadS
 template <>
 void CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Resize(int width, int height) {
   UIWindow::Resize(width, height);
-  this->AddNewItem();
+  this->RebuildItems();
   this->scrollBar->Resize(this->scrollBar->geometry.width, height);
   this->scrollBar->SetTotal(static_cast<int>(this->data.size()) * this->rowHeight + this->itemY);
   this->scrollBar->SetVisible(this->geometry.height);
@@ -737,7 +737,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
     OBFUSCATE_KEY("유저인터페이스\\scroll0bar_mid.bmp", 0xCB1D253B7FE1F563ULL).DecryptedText(),
     OBFUSCATE_KEY("유저인터페이스\\scroll0bar_down.bmp", 0x7941D76335CFA14FULL).DecryptedText()
   );
-  this->m_list->AddNewItem();
+  this->m_list->RebuildItems();
   this->AddChild(this->m_list);
 }
 

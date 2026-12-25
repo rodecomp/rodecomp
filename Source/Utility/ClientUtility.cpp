@@ -214,8 +214,8 @@ std::string FormatByteSize(std::uint64_t bytes, unsigned int precision) {
 
 // OFFSET: 0x00AF4F50
 // FUNCTION: fn_51890
-std::vector<RadialGridPoint> GenerateDiamondGrid(const RadialGridPoint& center, int radius) {
-  std::vector<RadialGridPoint> points;
+std::vector<ScreenPoint> GenerateDiamondGrid(const ScreenPoint& center, int radius) {
+  std::vector<ScreenPoint> points;
   points.reserve(2 * radius * (radius + 1) + 1);
   float pointX;
   float pointY;
@@ -352,8 +352,8 @@ char* FormatGroupedInteger(int value, char* output, int capacity) {
 
 // OFFSET: 0x00AF61A0
 // FUNCTION: fn_18251
-std::vector<RadialGridPoint> GenerateRadialGrid(const RadialGridPoint& center, int radius) {
-  std::vector<RadialGridPoint> points;
+std::vector<ScreenPoint> GenerateRadialGrid(const ScreenPoint& center, int radius) {
+  std::vector<ScreenPoint> points;
   const std::uint32_t diameter = static_cast<std::uint32_t>(radius) * 2u + 1u;
   points.reserve(diameter * diameter);
   float pointX;

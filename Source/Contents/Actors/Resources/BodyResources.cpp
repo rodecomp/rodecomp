@@ -12,15 +12,6 @@
 #include <cstdint>
 #include <string>
 
-// OFFSET: 0x00E281B0
-// FUNCTION: fn_23949
-template <>
-inline EncryptedName<14, 0xB5F3F779237315F3ULL>::EncryptedName(const char (&source)[14]) : m_encrypted(true) {
-  for (std::uint64_t index = 0; index < 14; ++index) {
-    this->m_text[index] = source[index];
-  }
-}
-
 // INLINED
 static std::string SexNameOf(int sex) {
   return g_session.GetSexName(sex);
@@ -149,7 +140,7 @@ std::string EquipmentResourceMgr::GetBodyRaceName(int job) {
 // OFFSET: 0x00DCAA60
 // FUNCTION: fn_23046
 EncryptedName<14, 0xB5F3F779237315F3ULL>& MagicianBodyPath1() {
-  OBFUSCATE_STRING_BODY("마법사\\마법사", 0xB5F3F779237315F3ULL);
+  OBFUSCATE_KEY_BODY("마법사\\마법사", 0xB5F3F779237315F3ULL);
 }
 
 // OFFSET: 0x00DCC480

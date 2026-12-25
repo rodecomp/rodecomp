@@ -67,14 +67,14 @@ void UITransBalloonText::AddText(const char* text) {
 
 // OFFSET: 0x008534F0
 // FUNCTION: fn_10739
-void UITransBalloonText::AddLine(const char* text, std::uint32_t color) {
+void UITransBalloonText::AddLine(const char* text, unsigned long color) {
   this->AddText(text);
   this->m_lineColors.push_back(color);
 }
 
 // OFFSET: 0x00868280
 // FUNCTION: fn_10957
-void UITransBalloonText::SetLine(const char* text, std::uint32_t color) {
+void UITransBalloonText::SetLine(const char* text, unsigned long color) {
   this->m_lines.clear();
   this->m_lineColors.clear();
   this->AddText(text);

@@ -143,7 +143,7 @@ void LegacyScaleTrack::Add(int frame, float scaleX, float scaleY, float scaleZ, 
 
 // OFFSET: 0x005402A0
 // FUNCTION: fn_52112
-void ModelKeyList3::Add(ModelRotationKey& key) {
+void ModelRotationTrack::Add(ModelRotationKey& key) {
   this->emplace_back(key);
 }
 

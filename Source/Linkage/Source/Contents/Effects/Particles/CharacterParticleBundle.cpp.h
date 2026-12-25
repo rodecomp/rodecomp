@@ -35,7 +35,7 @@ constexpr std::vector<CEZ2STRParticle *, std::allocator<CEZ2STRParticle *>>::~ve
 // FUNCTION: fn_03118
 template <>
 template <>
-inline auto std::_Hash<std::_Umap_traits<int,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> > > >,0> >::_Find_last<int>(const int& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
+inline auto std::_Hash<std::_Umap_traits<int,std::vector<ScreenPoint,std::allocator<ScreenPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<ScreenPoint,std::allocator<ScreenPoint> > > >,0> >::_Find_last<int>(const int& _Keyval, const std::size_t _Hashval) const -> std::_Hash_find_last_result<_Nodeptr> {
   const size_type _Bucket = _Hashval & _Mask;
   _Nodeptr _Where = _Vec._Mypair._Myval2._Myfirst[(_Bucket << 1) + 1]._Ptr;
   const _Nodeptr _End = _List._Mypair._Myval2._Myhead;
@@ -45,7 +45,7 @@ inline auto std::_Hash<std::_Umap_traits<int,std::vector<RadialGridPoint,std::al
 
   const _Nodeptr _Bucket_lo = _Vec._Mypair._Myval2._Myfirst[_Bucket << 1]._Ptr;
   for (;;) {
-    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> > > >,0> ::_Kfn(_Where->_Myval))) {
+    if (!_Traitsobj(_Keyval, std::_Umap_traits<int,std::vector<ScreenPoint,std::allocator<ScreenPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<ScreenPoint,std::allocator<ScreenPoint> > > >,0> ::_Kfn(_Where->_Myval))) {
       return {_Where->_Next, _Where};
     }
 
@@ -57,15 +57,15 @@ inline auto std::_Hash<std::_Umap_traits<int,std::vector<RadialGridPoint,std::al
   }
 }
 
-template __declspec(noinline) void std::vector<RadialGridPoint>::_Umove_if_noexcept(RadialGridPoint*, RadialGridPoint*, RadialGridPoint*);
-template __declspec(noinline) RadialGridPoint* std::vector<RadialGridPoint>::_Umove(RadialGridPoint*, RadialGridPoint*, RadialGridPoint*);
+template __declspec(noinline) void std::vector<ScreenPoint>::_Umove_if_noexcept(ScreenPoint*, ScreenPoint*, ScreenPoint*);
+template __declspec(noinline) ScreenPoint* std::vector<ScreenPoint>::_Umove(ScreenPoint*, ScreenPoint*, ScreenPoint*);
 
 
 template <>
 template <>
 // OFFSET: 0x005A28E0
 // FUNCTION: fn_03117
-constexpr auto std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_Emplace_reallocate<RadialGridPoint const &>(const pointer _Whereptr, RadialGridPoint const & _Val) -> pointer {
+constexpr auto std::vector<ScreenPoint,std::allocator<ScreenPoint> >::_Emplace_reallocate<ScreenPoint const &>(const pointer _Whereptr, ScreenPoint const & _Val) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -84,7 +84,7 @@ constexpr auto std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_E
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<RadialGridPoint const &>(_Val));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<ScreenPoint const &>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
@@ -107,7 +107,7 @@ constexpr auto std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_E
 template <>
 // OFFSET: 0x005A4340
 // FUNCTION: fn_03146
-constexpr void std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >::_Tidy() noexcept {
+constexpr void std::vector<ScreenPoint,std::allocator<ScreenPoint> >::_Tidy() noexcept {
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
   pointer& _Mylast = _My_data._Mylast;
@@ -127,7 +127,7 @@ template <>
 template <>
 // OFFSET: 0x005A2B90
 // FUNCTION: fn_03120
-inline auto std::_Hash<std::_Umap_traits<int,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> > > >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
+inline auto std::_Hash<std::_Umap_traits<int,std::vector<ScreenPoint,std::allocator<ScreenPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<ScreenPoint,std::allocator<ScreenPoint> > > >,0> >::_Try_emplace<int const &>(int const & _Keyval_arg) -> std::pair<_Nodeptr, bool> {
   const auto& _Keyval = _Keyval_arg;
   const auto _Hashval = _Traitsobj(_Keyval);
   auto _Target = _Find_last(_Keyval, _Hashval);
@@ -139,7 +139,7 @@ inline auto std::_Hash<std::_Umap_traits<int,std::vector<RadialGridPoint,std::al
   std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(std::forward<int const &>(_Keyval_arg)), std::forward_as_tuple());
   if (_Check_rehash_required_1()) {
     _Rehash_for_1();
-    _Target = _Find_last(std::_Umap_traits<int,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<RadialGridPoint,std::allocator<RadialGridPoint> > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
+    _Target = _Find_last(std::_Umap_traits<int,std::vector<ScreenPoint,std::allocator<ScreenPoint> >,std::_Uhash_compare<int,std::hash<int>,std::equal_to<int> >,std::allocator<std::pair<int const ,std::vector<ScreenPoint,std::allocator<ScreenPoint> > > >,0>::_Kfn(_Newnode._Ptr->_Myval), _Hashval);
   }
 
   return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};

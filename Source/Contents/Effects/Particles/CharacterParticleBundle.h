@@ -7,7 +7,7 @@
 #include <vector>
 
 class CEZ2STRParticle;
-struct RadialGridPoint;
+struct ScreenPoint;
 
 class CharacterParticleBundle : public CEffect {
 public:
@@ -40,8 +40,8 @@ public:
   void OnInit() override;
   void UpdateParticlePosition(CEZ2STRParticle* particle) override;
 
-  const std::vector<RadialGridPoint>& GetRing(int radius);
-  RadialGridPoint PickRingPoint(int radius);
+  const std::vector<ScreenPoint>& GetRing(int radius);
+  ScreenPoint PickRingPoint(int radius);
   void SpawnParticle();
 
   /* 00E8 */ long long lastSpawnTime = 0;

@@ -30,13 +30,13 @@ public:
   }
   void SetBackground(std::uint32_t color);
   __declspec(noinline) void AddText(const char* text);
-  void AddLine(const char* text, std::uint32_t color);
-  void SetLine(const char* text, std::uint32_t color);
+  void AddLine(const char* text, unsigned long color);
+  void SetLine(const char* text, unsigned long color);
   void ChangeText(const char* text, int line);
 
 private:
   /* 00A0 */ BalloonRectangle m_rectangle;
-  /* 00BC */ std::vector<std::uint32_t> m_lineColors;
+  /* 00BC */ std::vector<unsigned long> m_lineColors;
   /* 00C8 */ std::uint32_t m_borderColor;
 };
 

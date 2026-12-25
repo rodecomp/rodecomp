@@ -61,7 +61,7 @@ template <>
 template <>
 // OFFSET: 0x0099AE80
 // FUNCTION: fn_13546
-constexpr void std::vector<MiniMapMark,std::allocator<MiniMapMark> >::_Resize_reallocate<MiniMapMark>(const size_type _Newsize, MiniMapMark const& _Val) {
+constexpr void std::vector<NaviCell,std::allocator<NaviCell> >::_Resize_reallocate<NaviCell>(const size_type _Newsize, NaviCell const& _Val) {
   if (_Newsize > max_size()) {
     _Xlength();
   }

@@ -313,6 +313,12 @@ UIBookWnd::UIBookWnd()
 // FUNCTION: fn_48606
 UIBookWnd::~UIBookWnd() = default;
 
+// INLINED
+UIEquipWnd::~UIEquipWnd() {
+  this->m_damageSkinNames.clear();
+  this->m_damageSkinIcons.clear();
+}
+
 // OFFSET: 0x008C7860
 // FUNCTION: fn_11940
 UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swapButton(0), unequipButton(0) {
@@ -2413,7 +2419,7 @@ ITEM_INFO UIItemParamChangeDisplayWnd::FindEquippedItem(int location) {
 
 // OFFSET: 0x008CEA60
 // FUNCTION: fn_12070
-void UIMenuWnd::AddItem(const char* text, const std::uint32_t& color) {
+void UIMenuWnd::AddItem(const char* text, const unsigned long& color) {
   this->m_items.push_back(text);
   this->m_colors.push_back(color);
 }
@@ -2423,15 +2429,15 @@ void UIMenuWnd::AddItem(const char* text, const std::uint32_t& color) {
 int UIMenuWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
   switch (message) {
   case UM_ADDBOUNDARY: {
-    const std::uint32_t color = 0;
+    const unsigned long color = 0;
     this->AddItem(g_menuSeparator, color);
     this->Invalidate();
     return 0;
   }
   case UM_ADDITEM: {
-    std::uint32_t color = static_cast<std::uint32_t>(b);
+    unsigned long color = static_cast<unsigned long>(b);
     this->AddItem(reinterpret_cast<const char*>(a), color);
-    color = static_cast<std::uint32_t>(b);
+    color = static_cast<unsigned long>(b);
     this->AddItem(reinterpret_cast<const char*>(a), color);
     this->Invalidate();
     return 0;
@@ -6223,11 +6229,11 @@ int UIChatRoomMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         g_windowMgr.Confirm(message, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
-      ChatRoomSetting setting;
-      setting.limit = this->m_limit;
+      ChatRoomTitleInfo setting;
+      setting.memberLimit = this->m_limit;
       setting.memberCount = 0;
-      setting.isPublic = this->m_public != 1;
-      setting.roomId = -1;
+      setting.type = this->m_public != 1;
+      setting.id = -1;
       setting.title = this->m_titleEdit->Text();
       setting.password = this->m_passwordEdit->Text();
       g_modeMgr.currentMode->SendMsg(MM_CREATE_CHATROOM, reinterpret_cast<int>(&setting), 0, 0, 0);
@@ -6327,11 +6333,11 @@ int UIChatRoomChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         g_windowMgr.Confirm(message, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
-      ChatRoomSetting setting;
-      setting.limit = this->m_limit;
+      ChatRoomTitleInfo setting;
+      setting.memberLimit = this->m_limit;
       setting.memberCount = 0;
-      setting.isPublic = this->m_public != 1;
-      setting.roomId = -1;
+      setting.type = this->m_public != 1;
+      setting.id = -1;
       setting.title = this->m_titleEdit->Text();
       setting.password = this->m_passwordEdit->Text();
       g_modeMgr.currentMode->SendMsg(MM_CHANGE_CHATROOM, reinterpret_cast<int>(&setting), 0, 0, 0);
@@ -6381,15 +6387,15 @@ int UIChatRoomChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     }
     break;
   case UM_SETINFO: {
-    const ChatRoomSetting* setting = reinterpret_cast<const ChatRoomSetting*>(a);
-    this->m_limit = setting->limit;
+    const ChatRoomTitleInfo* setting = reinterpret_cast<const ChatRoomTitleInfo*>(a);
+    this->m_limit = setting->memberLimit;
     this->m_limitText->SetText(this->m_limitLabels[this->m_limitLabels.size() - 1].c_str(), 0);
     this->m_limitText->Invalidate();
     this->m_passwordEdit->SetText(setting->password.c_str());
     this->m_titleEdit->SetText(setting->title.c_str());
     g_windowMgr.SetFocus(this->m_titleEdit);
     this->m_titleEdit->SelectAll();
-    this->m_public = setting->isPublic == 0;
+    this->m_public = setting->type == 0;
     for (int i = 0; i < 2; ++i) {
       this->m_publicButtons[i]->Invalidate();
       if (i == this->m_public) {

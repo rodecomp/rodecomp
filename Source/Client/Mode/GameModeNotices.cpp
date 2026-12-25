@@ -5541,7 +5541,7 @@ void CGameMode::ReceiveRodexMailListRefresh(const unsigned char* data) {
 
 // OFFSET: 0x00D19000
 // FUNCTION: fn_21604
-void CRenewQuestMgr::SetOngoingQuest(unsigned int id, const RenewQuestOngoingInfo& info) {
+void CRenewQuestMgr::SetOngoingQuest(unsigned long id, const RenewQuestOngoingInfo& info) {
   this->m_ongoingQuests[id] = info;
 }
 

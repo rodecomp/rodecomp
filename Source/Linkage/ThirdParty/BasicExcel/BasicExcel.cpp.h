@@ -196,7 +196,7 @@ constexpr void std::vector<short,std::allocator<short> >::resize(const size_type
 template <>
 // OFFSET: 0x00CA3000
 // FUNCTION: fn_20918
-constexpr void std::vector<unsigned long,std::allocator<unsigned long> >::resize(const size_type _Newsize) {
+constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::resize(const size_type _Newsize) {
   _Resize(_Newsize, std::_Value_init_tag{});
 }
 

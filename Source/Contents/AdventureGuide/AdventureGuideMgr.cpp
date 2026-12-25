@@ -49,11 +49,11 @@ int InsertIntro(lua_State* state) {
   const std::string_view title = lua_tostring(state, -2);
   const std::string_view text = lua_tostring(state, -1);
   g_adventureGuideMgr->SetIntroTitle(title);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertGuideMenu(0, static_cast<int>(id), std::string_view(name, nameLength), text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertGuideMenu(0, static_cast<int>(id), std::string_view(name, nameLength), text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertInfo : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertInfo : %s", result.second.c_str()));
     return 2;
   }
 
@@ -87,11 +87,11 @@ int InsertIntroContents(lua_State* state) {
   const char* const title = lua_tostring(state, -2);
   const std::string_view titleView(title);
   const char* const text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertIntroContents(static_cast<int>(id), titleView, std::string_view(text));
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertIntroContents(static_cast<int>(id), titleView, std::string_view(text));
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertIntroContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertIntroContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -125,11 +125,11 @@ int InsertEpisode(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_EPISODE, id, name, text);
+  const std::pair<bool, std::string> result = manager->InsertGuideMenu(ADVENTURE_GUIDE_EPISODE, id, name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertEpisode : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertEpisode : %s", result.second.c_str()));
     return 2;
   }
 
@@ -176,11 +176,11 @@ int InsertEpisodeSubMenu(lua_State* state) {
   const int maxLevel = static_cast<int>(lua_tonumber(state, -3));
   const int questId = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEpisodeSubMenu(id, minLevel, maxLevel, questId, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEpisodeSubMenu(id, minLevel, maxLevel, questId, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertEpisodeSubMenu : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertEpisodeSubMenu : %s", result.second.c_str()));
     return 2;
   }
 
@@ -248,11 +248,11 @@ int InsertEpisodeContents(lua_State* state) {
   const bool flag = lua_tonumber(state, -3) != 0;
   const std::string first = lua_tostring(state, -2);
   const std::string second = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEpisodeContents(id, menu, minLevel, maxLevel, questId, flag, first, second);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEpisodeContents(id, menu, minLevel, maxLevel, questId, flag, first, second);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertEpisodeContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertEpisodeContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -278,11 +278,11 @@ int InsertEpisodeReward(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEpisodeReward(id, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEpisodeReward(id, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertEpisodeReward : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertEpisodeReward : %s", result.second.c_str()));
     return 2;
   }
 
@@ -316,11 +316,11 @@ int InsertMonster(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(2, id, name, text);
+  const std::pair<bool, std::string> result = manager->InsertGuideMenu(2, id, name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertMonster : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertMonster : %s", result.second.c_str()));
     return 2;
   }
 
@@ -354,11 +354,11 @@ int InsertMonsterContents(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -2));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -1));
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertMonsterContents(name, minLevel, maxLevel);
+  const std::pair<bool, std::string> result = manager->InsertMonsterContents(name, minLevel, maxLevel);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertMonsterContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertMonsterContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -385,11 +385,11 @@ int InsertMonsterReward(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertMonsterReward(name, text);
+  const std::pair<bool, std::string> result = manager->InsertMonsterReward(name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertMonsterReward : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertMonsterReward : %s", result.second.c_str()));
     return 2;
   }
 
@@ -423,11 +423,11 @@ int InsertQuest(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_QUEST, id, name, text);
+  const std::pair<bool, std::string> result = manager->InsertGuideMenu(ADVENTURE_GUIDE_QUEST, id, name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertQuest : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertQuest : %s", result.second.c_str()));
     return 2;
   }
 
@@ -467,11 +467,11 @@ int InsertQuestSubMenu(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -3));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertQuestSubMenu(id, minLevel, maxLevel, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertQuestSubMenu(id, minLevel, maxLevel, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertQuestSubMenu : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertQuestSubMenu : %s", result.second.c_str()));
     return 2;
   }
 
@@ -532,11 +532,11 @@ int InsertQuestContents(lua_State* state) {
   const bool flag = lua_tonumber(state, -3) != 0;
   const std::string first = lua_tostring(state, -2);
   const std::string second = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertQuestContents(id, menu, minLevel, maxLevel, flag, first, second);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertQuestContents(id, menu, minLevel, maxLevel, flag, first, second);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertQuestContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertQuestContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -562,11 +562,11 @@ int InsertQuestReward(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertQuestReward(id, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertQuestReward(id, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertQuestReward : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertQuestReward : %s", result.second.c_str()));
     return 2;
   }
 
@@ -600,11 +600,11 @@ int InsertDungeon(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_DUNGEON, id, name, text);
+  const std::pair<bool, std::string> result = manager->InsertGuideMenu(ADVENTURE_GUIDE_DUNGEON, id, name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertDungeon : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertDungeon : %s", result.second.c_str()));
     return 2;
   }
 
@@ -644,11 +644,11 @@ int InsertDungeonSubMenu(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -3));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertDungeonSubMenu(id, minLevel, maxLevel, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertDungeonSubMenu(id, minLevel, maxLevel, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertDungeonSubMenu : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertDungeonSubMenu : %s", result.second.c_str()));
     return 2;
   }
 
@@ -709,11 +709,11 @@ int InsertDungeonContents(lua_State* state) {
   const bool flag = lua_tonumber(state, -3) != 0;
   const std::string first = lua_tostring(state, -2);
   const std::string second = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertDungeonContents(id, menu, minLevel, maxLevel, flag, first, second);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertDungeonContents(id, menu, minLevel, maxLevel, flag, first, second);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertDungeonContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertDungeonContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -739,11 +739,11 @@ int InsertDungeonReward(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertDungeonReward(id, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertDungeonReward(id, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertDungeonReward : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertDungeonReward : %s", result.second.c_str()));
     return 2;
   }
 
@@ -777,11 +777,11 @@ int InsertWeapon(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_ITEM, id, name, text);
+  const std::pair<bool, std::string> result = manager->InsertGuideMenu(ADVENTURE_GUIDE_ITEM, id, name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertWeapon : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertWeapon : %s", result.second.c_str()));
     return 2;
   }
 
@@ -821,11 +821,11 @@ int InsertWeaponSubMenu(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -3));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEntrySubMenu(5, id, minLevel, maxLevel, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEntrySubMenu(5, id, minLevel, maxLevel, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertWeaponSubMenu : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertWeaponSubMenu : %s", result.second.c_str()));
     return 2;
   }
 
@@ -893,11 +893,11 @@ int InsertWeaponContents(lua_State* state) {
   const bool flag1 = lua_tonumber(state, -3) != 0;
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertWeaponContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertWeaponContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -923,11 +923,11 @@ int InsertWeaponObtainGuide(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertObtainGuide(ADVENTURE_GUIDE_ITEM, id, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertObtainGuide(ADVENTURE_GUIDE_ITEM, id, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertWeaponObtainGuide : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertWeaponObtainGuide : %s", result.second.c_str()));
     return 2;
   }
 
@@ -961,11 +961,11 @@ int InsertArmor(lua_State* state) {
   const std::string name = lua_tostring(state, -2);
   const std::string text = lua_tostring(state, -1);
   CAdventureGuideMgr* const manager = g_adventureGuideMgr;
-  const AdventureGuideResult result = manager->InsertGuideMenu(ADVENTURE_GUIDE_EQUIPMENT, id, name, text);
+  const std::pair<bool, std::string> result = manager->InsertGuideMenu(ADVENTURE_GUIDE_EQUIPMENT, id, name, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertArmor : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertArmor : %s", result.second.c_str()));
     return 2;
   }
 
@@ -1005,11 +1005,11 @@ int InsertArmorSubMenu(lua_State* state) {
   const int minLevel = static_cast<int>(lua_tonumber(state, -3));
   const int maxLevel = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertEntrySubMenu(6, id, minLevel, maxLevel, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEntrySubMenu(6, id, minLevel, maxLevel, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertArmorSubMenu : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertArmorSubMenu : %s", result.second.c_str()));
     return 2;
   }
 
@@ -1077,12 +1077,12 @@ int InsertArmorContents(lua_State* state) {
   const bool flag1 = lua_tonumber(state, -3) != 0;
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result =
+  const std::pair<bool, std::string> result =
     g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_EQUIPMENT, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertArmorContents : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertArmorContents : %s", result.second.c_str()));
     return 2;
   }
 
@@ -1108,11 +1108,11 @@ int InsertArmorObtainGuide(lua_State* state) {
 
   const int id = static_cast<int>(lua_tonumber(state, -2));
   const std::string text = lua_tostring(state, -1);
-  const AdventureGuideResult result = g_adventureGuideMgr->InsertObtainGuide(ADVENTURE_GUIDE_EQUIPMENT, id, text);
+  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertObtainGuide(ADVENTURE_GUIDE_EQUIPMENT, id, text);
 
-  if (!result.ok) {
+  if (!result.first) {
     lua_pushboolean(state, 0);
-    lua_pushstring(state, FormatString("InsertArmorObtainGuide : %s", result.message.c_str()));
+    lua_pushstring(state, FormatString("InsertArmorObtainGuide : %s", result.second.c_str()));
     return 2;
   }
 
@@ -1131,8 +1131,8 @@ AdventureGuideEpisode::AdventureGuideEpisode(AdventureGuideEpisodeSource&& sourc
 }
 
 // INLINED
-static AdventureGuideResult FailedResult(const std::string& message) {
-  return AdventureGuideResult(false, message);
+static std::pair<bool, std::string> FailedResult(const std::string& message) {
+  return std::pair<bool, std::string>(false, message);
 }
 
 // OFFSET: 0x0065F680
@@ -1308,7 +1308,7 @@ void CAdventureGuideMgr::GetEntryList(std::list<std::pair<int, AdventureGuideEnt
 
 // OFFSET: 0x00664EE0
 // FUNCTION: fn_05240
-AdventureGuideResult CAdventureGuideMgr::InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
   AdventureGuideContents contents;
   contents.minLevel = minLevel;
   contents.maxLevel = maxLevel;
@@ -1317,12 +1317,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertDungeonContents(int id, int menu,
   contents.first = first;
   contents.second = second;
   dungeonContents[menu].rows.try_emplace(id, std::as_const(contents));
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00665150
 // FUNCTION: fn_05241
-AdventureGuideResult CAdventureGuideMgr::InsertDungeonReward(int id, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertDungeonReward(int id, std::string_view text) {
   const auto it = std::find_if(dungeonContents.begin(), dungeonContents.end(), [id](const auto& entry) {
     return entry.second.rows.end() != entry.second.rows.find(id);
   });
@@ -1331,12 +1331,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertDungeonReward(int id, std::string
   }
 
   it->second.rows[id].values.emplace_back(text.data());
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00665340
 // FUNCTION: fn_05242
-AdventureGuideResult CAdventureGuideMgr::InsertDungeonSubMenu(int id, int minLevel, int maxLevel, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertDungeonSubMenu(int id, int minLevel, int maxLevel, std::string_view text) {
   AdventureGuideDetail detail;
   detail.minLevel = minLevel;
   detail.maxLevel = maxLevel;
@@ -1349,12 +1349,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertDungeonSubMenu(int id, int minLev
     }
   }
 
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x006654E0
 // FUNCTION: fn_05243
-AdventureGuideResult CAdventureGuideMgr::InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second) {
   AdventureGuideContents contents;
   contents.minLevel = minLevel;
   contents.maxLevel = maxLevel;
@@ -1363,12 +1363,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertEpisodeContents(int id, int menu,
   contents.first = first;
   contents.second = second;
   episodeContents[menu].rows.try_emplace(id, std::as_const(contents));
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00665750
 // FUNCTION: fn_05244
-AdventureGuideResult CAdventureGuideMgr::InsertEpisodeReward(int id, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeReward(int id, std::string_view text) {
   const auto it = std::find_if(episodeContents.begin(), episodeContents.end(), [id](const auto& entry) {
     return entry.second.rows.end() != entry.second.rows.find(id);
   });
@@ -1377,12 +1377,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertEpisodeReward(int id, std::string
   }
 
   it->second.rows[id].values.emplace_back(text.data());
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00665940
 // FUNCTION: fn_05245
-AdventureGuideResult CAdventureGuideMgr::InsertEpisodeSubMenu(int id, int minLevel, int maxLevel, int questId, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeSubMenu(int id, int minLevel, int maxLevel, int questId, std::string_view text) {
   AdventureGuideDetail detail;
   detail.minLevel = minLevel;
   detail.maxLevel = maxLevel;
@@ -1395,12 +1395,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertEpisodeSubMenu(int id, int minLev
     }
   }
 
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00665AD0
 // FUNCTION: fn_05246
-AdventureGuideResult CAdventureGuideMgr::InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text) {
   AdventureGuideEntry entry;
   entry.minLevel = minLevel;
   entry.maxLevel = maxLevel;
@@ -1417,12 +1417,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertEntryContents(int type, int id, i
     break;
   }
 
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00665CE0
 // FUNCTION: fn_05247
-AdventureGuideResult CAdventureGuideMgr::InsertObtainGuide(int type, int id, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertObtainGuide(int type, int id, std::string_view text) {
   std::map<int, AdventureGuideMenu<AdventureGuideEntry>>::iterator it{};
 
   switch (type) {
@@ -1445,12 +1445,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertObtainGuide(int type, int id, std
   }
 
   it->second.rows[id].values.emplace_back(text.data());
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666080
 // FUNCTION: fn_05248
-AdventureGuideResult CAdventureGuideMgr::InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text) {
   AdventureGuideDetail detail;
   detail.minLevel = minLevel;
   detail.maxLevel = maxLevel;
@@ -1463,24 +1463,24 @@ AdventureGuideResult CAdventureGuideMgr::InsertEntrySubMenu(int type, int id, in
     }
   }
 
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666220
 // FUNCTION: fn_05249
-AdventureGuideResult CAdventureGuideMgr::InsertIntroContents(int id, std::string_view title, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertIntroContents(int id, std::string_view title, std::string_view text) {
   Guide_Intro::Contents entry;
   entry.first = title;
   entry.second = text;
   introPage.texts.try_emplace(id, std::as_const(entry));
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666540
 // FUNCTION: fn_05250
-AdventureGuideResult CAdventureGuideMgr::InsertGuideMenu(int type, int id, std::string_view name, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertGuideMenu(int type, int id, std::string_view name, std::string_view text) {
   if (type != id) {
-    return AdventureGuideResult(false, "GuideType Error");
+    return std::make_pair(false, "GuideType Error");
   }
 
   AdventureGuideIntro intro;
@@ -1488,24 +1488,24 @@ AdventureGuideResult CAdventureGuideMgr::InsertGuideMenu(int type, int id, std::
   intro.text = text;
   intro.type = type;
   m_intros.try_emplace(id, std::as_const(intro));
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666860
 // FUNCTION: fn_05251
-AdventureGuideResult CAdventureGuideMgr::InsertMonsterContents(std::string_view name, int minLevel, int maxLevel) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterContents(std::string_view name, int minLevel, int maxLevel) {
   AdventureGuideEpisodeInfo info;
   info.minLevel = minLevel;
   info.maxLevel = maxLevel;
   m_episodes.emplace_back(std::make_pair(name.data(), info));
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666A50
 // FUNCTION: fn_05252
-AdventureGuideResult CAdventureGuideMgr::InsertMonsterReward(std::string_view name, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string_view name, std::string_view text) {
   if (m_episodes.empty()) {
-    return AdventureGuideResult(false, "Contents Empty");
+    return std::make_pair(false, "Contents Empty");
   }
 
   AdventureGuideEpisode& episode = m_episodes.back();
@@ -1516,12 +1516,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertMonsterReward(std::string_view na
 
   auto& values = episode.info.values;
   values.emplace_back(text.data());
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666C00
 // FUNCTION: fn_05253
-AdventureGuideResult CAdventureGuideMgr::InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
   AdventureGuideContents contents;
   contents.minLevel = minLevel;
   contents.maxLevel = maxLevel;
@@ -1530,12 +1530,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertQuestContents(int id, int menu, i
   contents.first = first;
   contents.second = second;
   questContents[menu].rows.try_emplace(id, std::as_const(contents));
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00666E70
 // FUNCTION: fn_05254
-AdventureGuideResult CAdventureGuideMgr::InsertQuestReward(int id, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertQuestReward(int id, std::string_view text) {
   const auto it = std::find_if(questContents.begin(), questContents.end(), [id](const auto& entry) {
     return entry.second.rows.end() != entry.second.rows.find(id);
   });
@@ -1544,12 +1544,12 @@ AdventureGuideResult CAdventureGuideMgr::InsertQuestReward(int id, std::string_v
   }
 
   it->second.rows[id].values.emplace_back(text.data());
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00667060
 // FUNCTION: fn_05255
-AdventureGuideResult CAdventureGuideMgr::InsertQuestSubMenu(int id, int minLevel, int maxLevel, std::string_view text) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertQuestSubMenu(int id, int minLevel, int maxLevel, std::string_view text) {
   AdventureGuideDetail detail;
   detail.minLevel = minLevel;
   detail.maxLevel = maxLevel;
@@ -1562,7 +1562,7 @@ AdventureGuideResult CAdventureGuideMgr::InsertQuestSubMenu(int id, int minLevel
     }
   }
 
-  return AdventureGuideResult(true, "good");
+  return std::make_pair(true, "good");
 }
 
 // OFFSET: 0x00663470

@@ -126,7 +126,7 @@ void UIListBox::Configure(int x, int y, int width, int height, unsigned char val
 
 // OFFSET: 0x00874E50
 // FUNCTION: fn_51846
-void UIChatHisBox3::AddTextWrapped(const char* text, std::uint32_t color, const char* prefix) {
+void UIChatHisBox3::AddTextWrapped(const char* text, unsigned long color, const char* prefix) {
   const int width = this->geometry.width - this->fontHeight * static_cast<int>(std::strlen(prefix)) * 2;
   std::vector<std::string> lines;
   std::vector<bool> breaks;
@@ -186,7 +186,7 @@ void UIListBox::Resize(int width, int height) {
 
 // OFFSET: 0x008750D0
 // FUNCTION: fn_11197
-void UIChatHisBox::AddTextWrapped(const char* text, std::uint32_t color, const char* style) {
+void UIChatHisBox::AddTextWrapped(const char* text, unsigned long color, const char* style) {
   std::vector<std::string> lines;
   const int width = this->verticalBar ? (this->geometry.width - 16) : this->geometry.width;
 
@@ -209,7 +209,7 @@ void UIChatHisBox::AddTextWrapped(const char* text, std::uint32_t color, const c
 
 // OFFSET: 0x008752F0
 // FUNCTION: fn_11198
-void UIChatHisBox3::AddText(const char* text, std::uint32_t color) {
+void UIChatHisBox3::AddText(const char* text, unsigned long color) {
   bool atBottom;
   if (this->verticalOverflow != 0) {
     atBottom = this->topLine == ((static_cast<int>(this->lines.size()) - this->geometry.height / this->lineHeight) + this->bottomMargin);
@@ -247,7 +247,7 @@ void UIChatHisBox3::AddText(const char* text, std::uint32_t color) {
 
 // OFFSET: 0x00875520
 // FUNCTION: fn_11199
-void UIChatHisBox::AddText(const char* text, std::uint32_t color, const char* style) {
+void UIChatHisBox::AddText(const char* text, unsigned long color, const char* style) {
   bool atBottom;
   if (this->verticalOverflow != 0) {
     atBottom = this->topLine == ((static_cast<int>(this->lines.size()) - this->geometry.height / this->lineHeight) + this->bottomMargin);

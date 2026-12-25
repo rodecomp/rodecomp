@@ -5388,7 +5388,7 @@ void CGrannyPc::RenderShadow(int argument, vector3d lightDirection, bool cached)
     const int offsetZ = static_cast<int>(this->placement.position.z - centerZ);
 
     std::memset(g_groundShadowPixels, 0, sizeof(g_groundShadowPixels));
-    for (std::vector<vector3d>::iterator point = this->attachmentPositions.begin(); point != this->attachmentPositions.end(); ++point) {
+    for (std::vector<ZeroVector3d>::iterator point = this->attachmentPositions.begin(); point != this->attachmentPositions.end(); ++point) {
       const float x = point->x * 0.35f;
       const float y = point->y * 0.35f;
       float rotatedX = x * sine;

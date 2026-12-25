@@ -4,7 +4,7 @@
 
 struct PathCell;
 template <>
-__declspec(noinline) constexpr auto std::vector<PathCell,std::allocator<PathCell> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
+constexpr auto std::vector<PathCell,std::allocator<PathCell> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
 
 #include <map>
 #include "Contents/Movement/MovementRouteInterpolation.h"

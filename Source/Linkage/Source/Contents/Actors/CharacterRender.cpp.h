@@ -84,7 +84,7 @@ template __forceinline std::map<int, SpriteLayerResources>::_Mybase::~_Tree() no
 
 // OFFSET: 0x007D46A0
 // FUNCTION: fn_47693
-template __declspec(noinline) std::map<int, SpriteLayerResources>::~map() noexcept;
+template std::map<int, SpriteLayerResources>::~map() noexcept;
 
 // OFFSET: 0x0080D680
 // FUNCTION: fn_47694

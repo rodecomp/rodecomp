@@ -24,6 +24,16 @@ namespace {
   };
 }
 
+template <std::size_t N> class SecureBytes {
+public:
+  /* 0000 */ std::uint8_t m_data[N];
+
+  // INLINED
+  ~SecureBytes() {
+    SecureZeroMemory(this->m_data, sizeof(this->m_data));
+  }
+};
+
 namespace utility {
   // OFFSET: 0x0061CBE0
   // FUNCTION: fn_04427
@@ -88,29 +98,27 @@ __declspec(noinline) void GenerateLoginDigest(std::span<std::uint8_t, 16> digest
   const std::uint8_t* text = reinterpret_cast<const std::uint8_t*>(salt.Text());
 
   constexpr std::uint8_t mask[8] = {0x1B, 0x51, 0x5E, 0x4F, 0x19, 0x42, 0x7E, 0x1B};
-  std::uint8_t prefix[8];
+  SecureBytes<8> prefix;
   for (std::size_t i = 0; i < 8; ++i) {
-    prefix[i] = mask[i] ^ text[i] ^ text[i + 8];
+    prefix.m_data[i] = mask[i] ^ text[i] ^ text[i + 8];
   }
 
   SHA3 sha(256);
-  sha.Add(prefix, sizeof(prefix));
+  sha.Add(prefix.m_data, sizeof(prefix));
   sha.Add(data.data(), static_cast<unsigned int>(data.size()));
 
-  std::uint8_t hash[32];
-  sha.GetHash(hash, sizeof(hash));
+  SecureBytes<32> hash;
+  sha.GetHash(hash.m_data, sizeof(hash));
 
-  std::uint8_t folded[8];
+  SecureBytes<8> folded;
   for (std::size_t i = 0; i < 8; ++i) {
-    folded[i] = hash[i] ^ hash[i + 8] ^ hash[i + 16] ^ hash[i + 24];
+    folded.m_data[i] = hash.m_data[i] ^ hash.m_data[i + 8] ^ hash.m_data[i + 16] ^ hash.m_data[i + 24];
   }
 
   for (std::size_t i = 0; i < 8; ++i) {
-    digest[i] ^= folded[i];
-    digest[i + 8] = folded[i];
+    digest[i] ^= folded.m_data[i];
+    digest[i + 8] = folded.m_data[i];
   }
 
-  SecureZeroMemory(prefix, sizeof(prefix));
-  SecureZeroMemory(hash, sizeof(hash));
   sha.Reset();
 }

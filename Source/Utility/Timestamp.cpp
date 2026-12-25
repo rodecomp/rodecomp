@@ -19,6 +19,11 @@ Timestamp::Timestamp(int year, int month, int day, int hour, int minute, int sec
 Timestamp::Timestamp(__time32_t value) : seconds(value) {
 }
 
+// OFFSET: 0x00AE8190
+// FUNCTION: fn_18083
+Timestamp::Timestamp() : seconds(0) {
+}
+
 // OFFSET: 0x00AE81A0
 // FUNCTION: fn_18084
 Timestamp::~Timestamp() {

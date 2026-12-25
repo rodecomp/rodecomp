@@ -155,8 +155,8 @@ public:
   static int L_AddRecommendedQuestInfo(lua_State* state);
   static int L_InsertRecommendedQuestInfo(lua_State* state);
 
-  /* 0004 */ std::map<unsigned int, RenewQuestOngoingInfo> m_ongoingQuests;
-  /* 000C */ std::map<unsigned int, RenewQuestRecommendedInfo> m_recommendedQuests;
+  /* 0004 */ std::map<unsigned long, RenewQuestOngoingInfo> m_ongoingQuests;
+  /* 000C */ std::map<unsigned long, RenewQuestRecommendedInfo> m_recommendedQuests;
   /* 0014 */ bool m_initialized;
   /* 0018 */ int m_parameter;
   /* 001C */ std::set<unsigned int> m_newQuests;
@@ -169,7 +169,7 @@ public:
   CRenewQuestMgr();
   bool Clear();
   void LoadQuestInfo();
-  void AddOngoingQuest(unsigned int id, RenewQuestOngoingInfo& info);
+  void AddOngoingQuest(unsigned long id, RenewQuestOngoingInfo& info);
   void ReadOngoingQuests(const char* buffer, unsigned int size);
   void RemoveStatusRequest(unsigned long id);
   void AddStatusRequest(unsigned long id);
@@ -177,21 +177,21 @@ public:
   std::string GetFilterName(int filter);
   std::string GetMonsterConditionText(unsigned int flags, int minLevel, int maxLevel);
   std::string GetIconTooltip(std::string_view icon);
-  const RenewQuestOngoingInfo& GetOngoingQuest(unsigned int id);
-  RenewQuestOngoingInfo* FindOngoingQuest(unsigned int id);
-  const RenewQuestRecommendedInfo& GetRecommendedQuest(unsigned int id);
-  RenewQuestRecommendedInfo* FindRecommendedQuest(unsigned int id);
-  RenewQuestInfo* FindQuest(bool ongoing, unsigned int id);
+  const RenewQuestOngoingInfo& GetOngoingQuest(unsigned long id);
+  RenewQuestOngoingInfo* FindOngoingQuest(unsigned long id);
+  const RenewQuestRecommendedInfo& GetRecommendedQuest(unsigned long id);
+  RenewQuestRecommendedInfo* FindRecommendedQuest(unsigned long id);
+  RenewQuestInfo* FindQuest(bool ongoing, unsigned long id);
   void WriteOngoingQuests(char* buffer);
   int GetOngoingQuestsSize();
   void AddNewQuest(unsigned long id);
-  void AddRecommendedQuest(unsigned int id, const RenewQuestRecommendedInfo& info);
+  void AddRecommendedQuest(unsigned long id, const RenewQuestRecommendedInfo& info);
   bool IsNewQuest(unsigned long id);
   bool IsInFilter(int filter, std::string_view icon);
   void SendQuestStatusRequest();
-  bool SetOngoingQuestState(unsigned int id, bool state);
-  bool SetRecommendedQuestActive(unsigned int id, bool active);
-  bool SetOngoingSimpleView(unsigned int id, bool simpleView);
+  bool SetOngoingQuestState(unsigned long id, bool state);
+  bool SetRecommendedQuestActive(unsigned long id, bool active);
+  bool SetOngoingSimpleView(unsigned long id, bool simpleView);
   void SetParameter(int key, int value);
   void SaveOngoingSimpleViewList();
   void SaveRecommendedActiveList();
@@ -199,7 +199,7 @@ public:
   void ShowQuestInfo(unsigned int questId);
   void UpdateOngoingQuestInfo();
   void UpdateQuestWindows();
-  void SetOngoingQuest(unsigned int id, const RenewQuestOngoingInfo& info);
+  void SetOngoingQuest(unsigned long id, const RenewQuestOngoingInfo& info);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

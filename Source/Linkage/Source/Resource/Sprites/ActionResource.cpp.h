@@ -255,5 +255,3 @@ constexpr std::vector<ActionAnimation>::~vector() noexcept {
   this->_Tidy();
 }
 
-template __declspec(noinline) std::vector<ActionAnimation>::~vector() noexcept;
-

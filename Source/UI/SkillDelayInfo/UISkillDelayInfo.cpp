@@ -689,7 +689,7 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
     OBFUSCATE_TEXT("유저인터페이스\\scroll0bar_mid.bmp", 0x7F2DFFC1ABE91F2BULL),
     OBFUSCATE_SOURCE_TEXT("유저인터페이스\\scroll0bar_down.bmp", 0xD98F5345098D630DULL)
   );
-  this->delayList->AddNewItem();
+  this->delayList->RebuildItems();
   this->AddChild(this->delayList);
 
   this->description = new CUITextViewer();

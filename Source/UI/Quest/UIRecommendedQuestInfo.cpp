@@ -299,7 +299,7 @@ static void SetCaption(CUIRecommendedQuestInfo* window, const RenewQuestRecommen
 
 // OFFSET: 0x00A58E00
 // FUNCTION: fn_16351
-void CUIRecommendedQuestInfo::SetQuest(unsigned int questId) {
+void CUIRecommendedQuestInfo::SetQuest(unsigned long questId) {
   const auto& quests = g_renewQuestMgr->m_recommendedQuests;
   const auto found = quests.find(questId);
   const unsigned int selectedQuestId = questId;
@@ -329,7 +329,7 @@ inline void CUIScrollWindow::SetQuestNpc(const std::string& sprite, const std::s
 
 // OFFSET: 0x00A58E80
 // FUNCTION: fn_16352
-void CUIScrollWindow::SetQuest(unsigned int questId) {
+void CUIScrollWindow::SetQuest(unsigned long questId) {
   for (CUIQuestInfo* info : this->questInfos) {
     info->textViewer->Clear();
   }

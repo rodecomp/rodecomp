@@ -17,6 +17,7 @@ class UIScrollBar;
 class UIEquipWnd : public UIFrameWnd {
 public:
   UIEquipWnd();
+  ~UIEquipWnd() override;
   const char* OptionOffTooltip();
   const char* CartTooltip();
   bool IsCartHidden() const;

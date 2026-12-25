@@ -66,8 +66,6 @@ constexpr auto std::vector<float,std::allocator<float> >::_Emplace_reallocate<fl
   return _Newvec + _Whereoff;
 }
 
-template __declspec(noinline) void std::vector<GroundWater>::_Umove_if_noexcept(GroundWater*, GroundWater*, GroundWater*);
-
 
 template <>
 template <>

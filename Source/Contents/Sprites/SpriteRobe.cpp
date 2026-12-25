@@ -18,7 +18,7 @@
 // OFFSET: 0x0080DBA0
 // FUNCTION: fn_10104
 void CCharacterRender::RenderRobe(
-  std::list<RenderPrimitive*>& primitives, bool drawOnTop, const void*, int& layer, const float* position, float x, float y, float scale,
+  std::list<RenderCommand*>& primitives, bool drawOnTop, const void*, int& layer, const float* position, float x, float y, float scale,
   float shift, float, CActRes* baseAct
 ) {
   if (this->robe <= 0 || this->isHelmRobe == 1 || (this->actionIndex >= 64 && this->actionIndex <= 71)
@@ -77,8 +77,7 @@ void CCharacterRender::RenderRobe(
       }
 
       quad.image = image;
-      RenderPrimitive* primitive = this->BuildSpriteQuad(quad, sprite->palette, this->bodyBlend, 0.0f, 0.0f);
-      primitives.push_back(primitive);
+      primitives.push_back(this->BuildSpriteQuad(quad, sprite->palette, this->bodyBlend, 0.0f, 0.0f));
     }
   }
 
