@@ -93,7 +93,7 @@ void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const 
 
   if (epsilon > 1.0 - magnitude) {
     secondWeight = amount;
-    firstWeight = static_cast<float>(1.0 - amount);
+    firstWeight = scaleFirstWeight;
   } else {
     const float angle = static_cast<float>(std::acos(static_cast<double>(magnitude)));
     const float denominator = ClientSin(angle);
