@@ -783,7 +783,8 @@ void matrix::MakeNormalized(const matrix& source) {
   const float secondScale = SquareRoot(source.v21 * source.v21 + source.v22 * source.v22 + source.v23 * source.v23);
   const float thirdScale = SquareRoot(source.v31 * source.v31 + source.v32 * source.v32 + source.v33 * source.v33);
 
-  for (int i = 0; i < 4; ++i) {
+  constexpr int rowCount = static_cast<int>(sizeof(m) / sizeof(m[0]));
+  for (int i = 0; i < rowCount; ++i) {
     m[i][0] = source.m[i][0] / firstScale;
     m[i][1] = source.m[i][1] / secondScale;
     m[i][2] = source.m[i][2] / thirdScale;
