@@ -71,10 +71,11 @@ std::uint8_t* CSprRes::ReduceSprite(const std::uint8_t* pixels, int width, int h
 // OFFSET: 0x0056F7B0
 // FUNCTION: fn_02405
 void ConvertSpritePalette(std::uint32_t* output, const std::uint8_t* input, int count) {
+  constexpr int bytesPerPaletteEntry = 4;
   for (int index = 0; index < count; ++index) {
-    const std::uint8_t blue = input[index * 4 + 2];
-    const std::uint8_t red = input[index * 4];
-    const std::uint8_t green = input[index * 4 + 1];
+    const std::uint8_t blue = input[index * bytesPerPaletteEntry + 2];
+    const std::uint8_t red = input[index * bytesPerPaletteEntry];
+    const std::uint8_t green = input[index * bytesPerPaletteEntry + 1];
     const std::uint32_t g = green;
     const std::uint32_t b = blue;
     const std::uint32_t r = red;
