@@ -25,7 +25,8 @@ class UIBalloonText : public UIWindow {
 
 public:
   UIBalloonText();
-  // INLINED
+  // OFFSET: 0x008510C0
+  // FUNCTION: fn_52596
   __forceinline ~UIBalloonText() override {}
 
   bool CanHitTest() override;
