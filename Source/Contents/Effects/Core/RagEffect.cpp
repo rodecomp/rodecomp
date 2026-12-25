@@ -16263,242 +16263,256 @@ void CRagEffect::TexturedRisingRing(const char* name) {
 // OFFSET: 0x00C52D20
 // FUNCTION: fn_20196
 bool CRagEffect::TexturedRisingRingStages(const char* name, char level) {
-  auto stored = [&]() -> CEffectPrim* { return this->lastPrim; };
   this->placement.position = this->parent->placement.position;
 
   if (this->stateCnt == 0) {
     this->lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
-    stored()->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-    stored()->state.duration = this->duration;
-    stored()->state.textures = new CTexture*[stored()->state.totalTexture];
-    stored()->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
-    stored()->state.size = TEI_RECT_LIME_GREEN;
+    if (level == 1) {
+      this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    } else {
+      this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    }
+    this->lastPrim->state.duration = this->duration;
+    this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+    this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
+    this->lastPrim->state.size = TEI_RECT_LIME_GREEN;
 
-    stored()->state.slots[0].life = 1;
-    stored()->state.slots[0].process = 0;
-    stored()->state.slots[0].fullDisplayAngle = 360;
-    stored()->state.slots[0].maxHeight = 13.0f;
-    stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-    stored()->state.slots[0].alphaB = 0;
-    stored()->state.slots[0].distance = 3.6f;
-    stored()->state.slots[0].riseAngle = 25;
-    stored()->state.slots[0].alphaT = 3080;
-    stored()->state.slots[0].vecBNow.y = 0.0f;
-    int slot0 = 0;
+    this->lastPrim->state.slots[0].life = 1;
+    this->lastPrim->state.slots[0].process = 0;
+    this->lastPrim->state.slots[0].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[0].maxHeight = 13.0f;
+    this->lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[0].alphaB = 0;
+    this->lastPrim->state.slots[0].distance = 3.6f;
+    this->lastPrim->state.slots[0].riseAngle = 25;
+    this->lastPrim->state.slots[0].alphaT = 3080;
+    this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
+    int slot = 0;
     for (int i = 0; i < 21; ++i) {
-      stored()->state.slots[slot0].height[i] = 0.0f;
-      stored()->state.slots[slot0].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
 
-    stored()->state.slots[1].life = 1;
-    stored()->state.slots[1].process = 0;
-    stored()->state.slots[1].fullDisplayAngle = 360;
-    stored()->state.slots[1].maxHeight = 14.0f;
-    stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-    stored()->state.slots[1].alphaB = 0;
-    stored()->state.slots[1].distance = 3.3f;
-    stored()->state.slots[1].riseAngle = 25;
-    stored()->state.slots[1].alphaT = 3080;
-    stored()->state.slots[1].vecBNow.y = 0.0f;
-    int slot1 = 1;
+    slot = 1;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 14.0f;
+    this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 3.3f;
+    this->lastPrim->state.slots[slot].riseAngle = 25;
+    this->lastPrim->state.slots[slot].alphaT = 3080;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (int i = 0; i < 21; ++i) {
-      stored()->state.slots[slot1].height[i] = 0.0f;
-      stored()->state.slots[slot1].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
 
-    stored()->state.slots[2].life = 1;
-    stored()->state.slots[2].process = 0;
-    stored()->state.slots[2].fullDisplayAngle = 360;
-    stored()->state.slots[2].maxHeight = 15.0f;
-    stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-    stored()->state.slots[2].alphaB = 0;
-    stored()->state.slots[2].distance = 3.0f;
-    stored()->state.slots[2].riseAngle = 25;
-    stored()->state.slots[2].alphaT = 3080;
-    stored()->state.slots[2].vecBNow.y = 0.0f;
-    int slot2 = 2;
+    slot = 2;
+    this->lastPrim->state.slots[slot].life = 1;
+    this->lastPrim->state.slots[slot].process = 0;
+    this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+    this->lastPrim->state.slots[slot].maxHeight = 15.0f;
+    this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+    this->lastPrim->state.slots[slot].alphaB = 0;
+    this->lastPrim->state.slots[slot].distance = 3.0f;
+    this->lastPrim->state.slots[slot].riseAngle = 25;
+    this->lastPrim->state.slots[slot].alphaT = 3080;
+    this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
     for (int i = 0; i < 21; ++i) {
-      stored()->state.slots[slot2].height[i] = 0.0f;
-      stored()->state.slots[slot2].flag1[i] = 0;
+      this->lastPrim->state.slots[slot].height[i] = 0.0f;
+      this->lastPrim->state.slots[slot].flag1[i] = 0;
     }
 
-    stored()->state.slots[3].life = 0;
+    this->lastPrim->state.slots[3].life = 0;
   }
 
   if (level == 1) {
     if (this->stateCnt == 30) {
       PlayEffectWaveAt(*this, "effect\\EF_GlassWall.wav", 0.0f);
       this->lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
-      stored()->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-      stored()->state.duration = this->duration;
-      stored()->state.textures = new CTexture*[stored()->state.totalTexture];
-      stored()->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
-      stored()->state.size = TEI_RECT_LIME_GREEN;
+      this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+      this->lastPrim->state.duration = this->duration;
+      this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+      this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
+      this->lastPrim->state.size = TEI_RECT_LIME_GREEN;
 
-      stored()->state.slots[0].life = 1;
-      stored()->state.slots[0].process = 0;
-      stored()->state.slots[0].fullDisplayAngle = 360;
-      stored()->state.slots[0].maxHeight = 24.0f;
-      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[0].alphaB = 0;
-      stored()->state.slots[0].distance = 3.6f;
-      stored()->state.slots[0].riseAngle = 90;
-      stored()->state.slots[0].alphaT = 3080;
-      stored()->state.slots[0].vecBNow.y = 0.0f;
-      int flagSlot = 0;
+      this->lastPrim->state.slots[0].life = 1;
+      this->lastPrim->state.slots[0].process = 0;
+      this->lastPrim->state.slots[0].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[0].maxHeight = 24.0f;
+      this->lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[0].alphaB = 0;
+      this->lastPrim->state.slots[0].distance = 3.6f;
+      this->lastPrim->state.slots[0].riseAngle = 90;
+      this->lastPrim->state.slots[0].alphaT = 3080;
+      this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
+      int slot = 0;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[0].height[i] = 0.0f;
-        stored()->state.slots[flagSlot].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[1].life = 1;
-      stored()->state.slots[1].process = 0;
-      stored()->state.slots[1].fullDisplayAngle = 360;
-      stored()->state.slots[1].maxHeight = 27.0f;
-      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[1].alphaB = 0;
-      stored()->state.slots[1].distance = 3.3f;
-      stored()->state.slots[1].riseAngle = 90;
-      stored()->state.slots[1].alphaT = 3080;
-      stored()->state.slots[1].vecBNow.y = 0.0f;
+      slot = 1;
+      this->lastPrim->state.slots[slot].life = 1;
+      this->lastPrim->state.slots[slot].process = 0;
+      this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[slot].maxHeight = 27.0f;
+      this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].distance = 3.3f;
+      this->lastPrim->state.slots[slot].riseAngle = 90;
+      this->lastPrim->state.slots[slot].alphaT = 3080;
+      this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[1].height[i] = 0.0f;
-        stored()->state.slots[1].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[2].life = 1;
-      stored()->state.slots[2].process = 0;
-      stored()->state.slots[2].fullDisplayAngle = 360;
-      stored()->state.slots[2].maxHeight = 30.0f;
-      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[2].alphaB = 0;
-      stored()->state.slots[2].distance = 3.0f;
-      stored()->state.slots[2].riseAngle = 90;
-      stored()->state.slots[2].alphaT = 3080;
-      stored()->state.slots[2].vecBNow.y = 0.0f;
+      slot = 2;
+      this->lastPrim->state.slots[slot].life = 1;
+      this->lastPrim->state.slots[slot].process = 0;
+      this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[slot].maxHeight = 30.0f;
+      this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].distance = 3.0f;
+      this->lastPrim->state.slots[slot].riseAngle = 90;
+      this->lastPrim->state.slots[slot].alphaT = 3080;
+      this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[2].height[i] = 0.0f;
-        stored()->state.slots[2].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[3].life = 0;
+      this->lastPrim->state.slots[3].life = 0;
     }
   } else {
     if (this->stateCnt == 30) {
       PlayEffectWaveAt(*this, "effect\\EF_GlassWall.wav", 0.0f);
       this->lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
-      stored()->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-      stored()->state.duration = this->duration;
-      stored()->state.textures = new CTexture*[stored()->state.totalTexture];
-      stored()->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
-      stored()->state.size = TEI_RECT_LIME_GREEN;
+      this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+      this->lastPrim->state.duration = this->duration;
+      this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+      this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
+      this->lastPrim->state.size = TEI_RECT_LIME_GREEN;
 
-      stored()->state.slots[0].life = 1;
-      stored()->state.slots[0].process = 0;
-      stored()->state.slots[0].fullDisplayAngle = 360;
-      stored()->state.slots[0].maxHeight = 34.0f;
-      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[0].alphaB = 0;
-      stored()->state.slots[0].distance = 3.6f;
-      stored()->state.slots[0].riseAngle = 90;
-      stored()->state.slots[0].alphaT = 3080;
-      stored()->state.slots[0].vecBNow.y = 0.0f;
+      this->lastPrim->state.slots[0].life = 1;
+      this->lastPrim->state.slots[0].process = 0;
+      this->lastPrim->state.slots[0].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[0].maxHeight = 34.0f;
+      this->lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[0].alphaB = 0;
+      this->lastPrim->state.slots[0].distance = 3.6f;
+      this->lastPrim->state.slots[0].riseAngle = 90;
+      this->lastPrim->state.slots[0].alphaT = 3080;
+      this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
+      int slot = 0;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[0].height[i] = 0.0f;
-        stored()->state.slots[0].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[1].life = 1;
-      stored()->state.slots[1].process = 0;
-      stored()->state.slots[1].fullDisplayAngle = 360;
-      stored()->state.slots[1].maxHeight = 37.0f;
-      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[1].alphaB = 0;
-      stored()->state.slots[1].distance = 3.3f;
-      stored()->state.slots[1].riseAngle = 90;
-      stored()->state.slots[1].alphaT = 3080;
-      stored()->state.slots[1].vecBNow.y = 0.0f;
+      slot = 1;
+      this->lastPrim->state.slots[slot].life = 1;
+      this->lastPrim->state.slots[slot].process = 0;
+      this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[slot].maxHeight = 37.0f;
+      this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].distance = 3.3f;
+      this->lastPrim->state.slots[slot].riseAngle = 90;
+      this->lastPrim->state.slots[slot].alphaT = 3080;
+      this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[1].height[i] = 0.0f;
-        stored()->state.slots[1].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[2].life = 1;
-      stored()->state.slots[2].process = 0;
-      stored()->state.slots[2].fullDisplayAngle = 360;
-      stored()->state.slots[2].maxHeight = 40.0f;
-      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[2].alphaB = 0;
-      stored()->state.slots[2].distance = 3.0f;
-      stored()->state.slots[2].riseAngle = 90;
-      stored()->state.slots[2].alphaT = 3080;
-      stored()->state.slots[2].vecBNow.y = 0.0f;
+      slot = 2;
+      this->lastPrim->state.slots[slot].life = 1;
+      this->lastPrim->state.slots[slot].process = 0;
+      this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[slot].maxHeight = 40.0f;
+      this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].distance = 3.0f;
+      this->lastPrim->state.slots[slot].riseAngle = 90;
+      this->lastPrim->state.slots[slot].alphaT = 3080;
+      this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[2].height[i] = 0.0f;
-        stored()->state.slots[2].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[3].life = 0;
+      this->lastPrim->state.slots[3].life = 0;
     }
 
     if (this->stateCnt == 60) {
       this->lastPrim = this->LaunchEffectPrim(PP_HEAL, vector3d{0.0f, 0.0f, 0.0f});
-      stored()->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-      stored()->state.duration = this->duration;
-      stored()->state.textures = new CTexture*[stored()->state.totalTexture];
-      stored()->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
-      stored()->state.size = TEI_RECT_LIME_GREEN;
+      this->lastPrim->state.renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+      this->lastPrim->state.duration = this->duration;
+      this->lastPrim->state.textures = new CTexture*[this->lastPrim->state.totalTexture];
+      this->lastPrim->state.textures[0] = g_texMgr.Load(name, 0, false, true, false);
+      this->lastPrim->state.size = TEI_RECT_LIME_GREEN;
 
-      stored()->state.slots[0].life = 1;
-      stored()->state.slots[0].process = 0;
-      stored()->state.slots[0].fullDisplayAngle = 360;
-      stored()->state.slots[0].maxHeight = 74.0f;
-      stored()->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[0].alphaB = 0;
-      stored()->state.slots[0].distance = 1.3f;
-      stored()->state.slots[0].riseAngle = 90;
-      stored()->state.slots[0].alphaT = 3080;
-      stored()->state.slots[0].vecBNow.y = 0.0f;
+      this->lastPrim->state.slots[0].life = 1;
+      this->lastPrim->state.slots[0].process = 0;
+      this->lastPrim->state.slots[0].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[0].maxHeight = 74.0f;
+      this->lastPrim->state.slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[0].alphaB = 0;
+      this->lastPrim->state.slots[0].distance = 1.3f;
+      this->lastPrim->state.slots[0].riseAngle = 90;
+      this->lastPrim->state.slots[0].alphaT = 3080;
+      this->lastPrim->state.slots[0].vecBNow.y = 0.0f;
+      int slot = 0;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[0].height[i] = 0.0f;
-        stored()->state.slots[0].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[1].life = 1;
-      stored()->state.slots[1].process = 0;
-      stored()->state.slots[1].fullDisplayAngle = 360;
-      stored()->state.slots[1].maxHeight = 77.0f;
-      stored()->state.slots[1].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[1].alphaB = 0;
-      stored()->state.slots[1].distance = 1.0f;
-      stored()->state.slots[1].riseAngle = 90;
-      stored()->state.slots[1].alphaT = 3080;
-      stored()->state.slots[1].vecBNow.y = 0.0f;
+      slot = 1;
+      this->lastPrim->state.slots[slot].life = 1;
+      this->lastPrim->state.slots[slot].process = 0;
+      this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[slot].maxHeight = 77.0f;
+      this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].distance = 1.0f;
+      this->lastPrim->state.slots[slot].riseAngle = 90;
+      this->lastPrim->state.slots[slot].alphaT = 3080;
+      this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[1].height[i] = 0.0f;
-        stored()->state.slots[1].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[2].life = 1;
-      stored()->state.slots[2].process = 0;
-      stored()->state.slots[2].fullDisplayAngle = 360;
-      stored()->state.slots[2].maxHeight = 80.0f;
-      stored()->state.slots[2].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-      stored()->state.slots[2].alphaB = 0;
-      stored()->state.slots[2].distance = 0.7f;
-      stored()->state.slots[2].riseAngle = 90;
-      stored()->state.slots[2].alphaT = 3080;
-      stored()->state.slots[2].vecBNow.y = 0.0f;
+      slot = 2;
+      this->lastPrim->state.slots[slot].life = 1;
+      this->lastPrim->state.slots[slot].process = 0;
+      this->lastPrim->state.slots[slot].fullDisplayAngle = 360;
+      this->lastPrim->state.slots[slot].maxHeight = 80.0f;
+      this->lastPrim->state.slots[slot].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
+      this->lastPrim->state.slots[slot].alphaB = 0;
+      this->lastPrim->state.slots[slot].distance = 0.7f;
+      this->lastPrim->state.slots[slot].riseAngle = 90;
+      this->lastPrim->state.slots[slot].alphaT = 3080;
+      this->lastPrim->state.slots[slot].vecBNow.y = 0.0f;
       for (int i = 0; i < 21; ++i) {
-        stored()->state.slots[2].height[i] = 0.0f;
-        stored()->state.slots[2].flag1[i] = 0;
+        this->lastPrim->state.slots[slot].height[i] = 0.0f;
+        this->lastPrim->state.slots[slot].flag1[i] = 0;
       }
 
-      stored()->state.slots[3].life = 0;
+      this->lastPrim->state.slots[3].life = 0;
     }
   }
 
-  return this->stateCnt != this->duration;
+  if (this->stateCnt == this->duration) {
+    return false;
+  }
+  return true;
 }
 
 // OFFSET: 0x00C60EE0
