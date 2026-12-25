@@ -10,7 +10,7 @@
 // FUNCTION: fn_01721
 void LegacyPositionTrack::Sample(int frame, matrix& output) const {
   const std::vector<ModelPositionKey>& keys = *this;
-  const unsigned count = keys.size();
+  const std::size_t count = keys.size();
 
   if (count == 0) {
     output.Identity();
@@ -23,7 +23,7 @@ void LegacyPositionTrack::Sample(int frame, matrix& output) const {
   }
 
   bool found = false;
-  unsigned next = 1;
+  std::size_t next = 1;
 
   for (; next < count; ++next) {
     if (keys[next].frame > frame) {
@@ -48,7 +48,7 @@ void LegacyPositionTrack::Sample(int frame, matrix& output) const {
 // FUNCTION: fn_01723
 void LegacyRotationTrack::Sample(int frame, matrix& output) const {
   const std::vector<ModelRotationKey>& keys = *this;
-  const unsigned count = keys.size();
+  const std::size_t count = keys.size();
 
   if (count == 0) {
     output.Identity();
@@ -61,7 +61,7 @@ void LegacyRotationTrack::Sample(int frame, matrix& output) const {
   }
 
   bool found = false;
-  unsigned next = 1;
+  std::size_t next = 1;
 
   for (; next < count; ++next) {
     if (keys[next].frame > frame) {
@@ -98,7 +98,7 @@ void LegacyRotationTrack::Sample(int frame, matrix& output) const {
 // FUNCTION: fn_01725
 void LegacyScaleTrack::Sample(int, matrix& output) const {
   const std::vector<ModelScaleKey>& keys = *this;
-  const unsigned count = keys.size();
+  const std::size_t count = keys.size();
 
   if (count == 0) {
     output.Identity();
@@ -129,7 +129,7 @@ void ModelPositionKey::Lerp(float amount, const ModelPositionKey& a, const Model
 // FUNCTION: fn_01726
 void ModelScaleTrack::Sample(float frame, matrix& output) const {
   const std::vector<ModelRotationKey>& keys = *this;
-  const unsigned count = keys.size();
+  const std::size_t count = keys.size();
 
   if (count == 0) {
     output.Identity();
@@ -153,7 +153,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   ModelRotationKey first{0, 1.0f, 1.0f, 1.0f, 1.0f};
   ModelRotationKey second{0, 1.0f, 1.0f, 1.0f, 1.0f};
 
-  for (unsigned next = 0; next < count; ++next) {
+  for (std::size_t next = 0; next < count; ++next) {
     if (keys[next].frame > frame) {
       if (next == 0) {
         second = keys[0];
@@ -182,7 +182,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
 // FUNCTION: fn_01722
 void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output) const {
   const std::vector<ModelRotationKey>& keys = *this;
-  const unsigned count = keys.size();
+  const std::size_t count = keys.size();
 
   if (count == 0) {
     output.v41 = base.v41;
@@ -208,7 +208,7 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
   ModelRotationKey first;
   ModelRotationKey second;
 
-  for (unsigned next = 0; next < count; ++next) {
+  for (std::size_t next = 0; next < count; ++next) {
     if (keys[next].frame > frame) {
       if (next == 0) {
         ModelRotationKey start;
@@ -287,7 +287,7 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
   const std::vector<ModelRotationKey>& keys = *this;
   matrix rotation;
   rotation.Identity();
-  const unsigned count = keys.size();
+  const std::size_t count = keys.size();
 
   if (count == 0) {
     rotation = base;
@@ -299,7 +299,7 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
     ModelRotationKey a{0, 0, 0, 0, 1};
     ModelRotationKey b{0, 0, 0, 0, 1};
 
-    for (unsigned next = 0; next < count; ++next) {
+    for (std::size_t next = 0; next < count; ++next) {
       if (keys[next].frame > frame) {
         if (next == 0) {
           a = base.GetRotation();
