@@ -80,13 +80,20 @@ static __forceinline void DecodeText(char* text) {
 }
 
 // INLINED
-static __forceinline int FindTextSlot(DWORD threadId) {
+static __forceinline int FindTextSlot() {
+  int slot = 0;
+  const DWORD threadId = GetCurrentThreadId();
   for (int index = 1; index < 20; ++index) {
     if (g_logTextThreadIds[index] == threadId) {
-      return index;
+      slot = index;
+      break;
     }
   }
-  return 0;
+  if (slot == 0 && g_logTextSlotCount < 19) {
+    g_logTextThreadIds[++g_logTextSlotCount] = threadId;
+    slot = g_logTextSlotCount;
+  }
+  return slot;
 }
 
 // INLINED
@@ -95,19 +102,17 @@ static __forceinline void EncodeText(char* output) {
   lstrcpynA(plain, output, sizeof(plain));
   const int length = lstrlenA(plain);
   if (length != 0) {
-    int index = 0;
     int out = 4;
-    const int seed = static_cast<unsigned char>(reinterpret_cast<std::uintptr_t>(plain));
     output[0] = 1;
-    output[1] = static_cast<char>(seed);
-    int key = seed;
+    int key = reinterpret_cast<std::uintptr_t>(plain) & 0xFF;
+    output[1] = static_cast<char>(key);
     key *= 3;
     const int lengthKey = key + 0x65;
     ++key;
     key *= 3;
     const int lowKey = key + 0x65;
     ++key;
-    for (; index < length; ++index) {
+    for (int index = 0; index < length; ++index) {
       key *= 3;
       output[out] = static_cast<char>((key + 0x65) ^ plain[index]);
       ++key;
@@ -123,26 +128,21 @@ static __forceinline void EncodeText(char* output) {
 // OFFSET: 0x00E939D0
 // FUNCTION: fn_25555
 char* DecodeThreadText(char* text) {
-  TimerLock* lock = GetTextLock();
-  if (lock->initialized != 0) {
-    EnterCriticalSection(lock);
+  ScopedTimerLock guard(GetTextLock());
+  if (text == nullptr) {
+    return nullptr;
   }
-  if (text != nullptr && *text == 1) {
-    DecodeText(text);
-    const DWORD threadId = GetCurrentThreadId();
-    int slot = FindTextSlot(threadId);
-    if (slot == 0 && g_logTextSlotCount < 19) {
-      slot = ++g_logTextSlotCount;
-      g_logTextThreadIds[slot] = threadId;
-    }
-    char* previous = g_logTextSlots[slot];
-    g_logTextSlots[slot] = text;
-    if (previous != nullptr && previous != text && *text != 1 && *previous != 1) {
-      EncodeText(previous);
-    }
+  if (*text != 1) {
+    return text;
   }
-  if (lock->initialized != 0) {
-    LeaveCriticalSection(lock);
+
+  DecodeText(text);
+
+  const int slot = FindTextSlot();
+  char* previous = g_logTextSlots[slot];
+  g_logTextSlots[slot] = text;
+  if (previous != nullptr && previous != text && *text != 1 && *previous != 1) {
+    EncodeText(previous);
   }
   return text;
 }
