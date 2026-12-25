@@ -39,7 +39,7 @@ void LegacyPositionTrack::Sample(int frame, matrix& output) const {
   const auto& a = keys[next - 1];
   const auto& b = keys[next];
   const float amount = static_cast<float>(frame - a.frame) / static_cast<float>(b.frame - a.frame);
-  const float previous = static_cast<float>(1.0 - static_cast<double>(amount));
+  const float previous = static_cast<float>(1.0 - amount);
   const vector3d position{previous * a.x + amount * b.x, previous * a.y + amount * b.y, previous * a.z + amount * b.z};
   output.MakeTranslate(position.x, position.y, position.z);
 }

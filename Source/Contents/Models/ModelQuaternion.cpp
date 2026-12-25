@@ -53,7 +53,7 @@ void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, 
 
   if (epsilon > 1.0 - static_cast<double>(dotProduct)) {
     secondWeight = amount;
-    firstWeight = static_cast<float>(1.0 - static_cast<double>(amount));
+    firstWeight = static_cast<float>(1.0 - amount);
   } else {
     const float angle = static_cast<float>(std::acos(static_cast<double>(dotProduct)));
     const float denominator = ClientSin(angle);
@@ -93,7 +93,7 @@ void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const 
 
   if (epsilon > 1.0 - static_cast<double>(magnitude)) {
     secondWeight = amount;
-    firstWeight = static_cast<float>(1.0 - static_cast<double>(amount));
+    firstWeight = static_cast<float>(1.0 - amount);
   } else {
     const float angle = static_cast<float>(std::acos(static_cast<double>(magnitude)));
     const float denominator = ClientSin(angle);
