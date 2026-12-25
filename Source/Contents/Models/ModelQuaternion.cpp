@@ -57,7 +57,7 @@ void ModelRotationKey::Interpolate(float amount, const ModelRotationKey& first, 
   } else {
     const float angle = static_cast<float>(std::acos(static_cast<double>(dotProduct)));
     const float denominator = ClientSin(angle);
-    const float phase = (static_cast<float>(spins) * 3.141592f + angle) * amount;
+    const float phase = (spins * 3.141592f + angle) * amount;
 
     firstWeight = ClientSin(angle - phase) / denominator;
     secondWeight = ClientSin(phase) / denominator;
@@ -98,7 +98,7 @@ void ModelScaleKey::Interpolate(float amount, const ModelScaleKey& first, const 
     const float angle = static_cast<float>(std::acos(static_cast<double>(magnitude)));
     const float denominator = ClientSin(angle);
     constexpr float pi = 3.141592f;
-    const float phase = (static_cast<float>(spins) * pi + angle) * amount;
+    const float phase = (spins * pi + angle) * amount;
 
     firstWeight = ClientSin(angle - phase) / denominator;
     secondWeight = ClientSin(phase) / denominator;

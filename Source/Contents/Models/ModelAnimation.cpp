@@ -143,7 +143,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
 
   const auto& last = keys[count - 1];
 
-  if (frame >= static_cast<float>(last.frame)) {
+  if (frame >= last.frame) {
     output.SetScale(last.x, last.y, last.z);
     return;
   }
@@ -154,7 +154,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   ModelRotationKey second{0, 1.0f, 1.0f, 1.0f, 1.0f};
 
   for (unsigned next = 0; next < count; ++next) {
-    if (static_cast<float>(keys[next].frame) > frame) {
+    if (keys[next].frame > frame) {
       if (next == 0) {
         second = keys[0];
       } else {
@@ -169,7 +169,7 @@ void ModelScaleTrack::Sample(float frame, matrix& output) const {
   float amount = 0.0f;
 
   if (second.frame != first.frame) {
-    amount = (frame - static_cast<float>(first.frame)) / static_cast<float>((second.frame - first.frame));
+    amount = (frame - first.frame) / static_cast<float>((second.frame - first.frame));
   }
 
   ModelRotationKey result;
@@ -198,7 +198,7 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
     return;
   }
 
-  if (frame >= static_cast<float>(keys[count - 1].frame)) {
+  if (frame >= keys[count - 1].frame) {
     output.v41 = keys[count - 1].x;
     output.v42 = keys[keys.size() - 1].y;
     output.v43 = keys[keys.size() - 1].z;
@@ -209,7 +209,7 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
   ModelRotationKey second;
 
   for (unsigned next = 0; next < count; ++next) {
-    if (static_cast<float>(keys[next].frame) > frame) {
+    if (keys[next].frame > frame) {
       if (next == 0) {
         ModelRotationKey start;
         start.frame = 0;
@@ -227,7 +227,7 @@ void ModelPositionTrack::Sample(float frame, const matrix& base, matrix& output)
     }
   }
 
-  const float amount = (frame - static_cast<float>(first.frame)) / static_cast<float>((second.frame - first.frame));
+  const float amount = (frame - first.frame) / static_cast<float>((second.frame - first.frame));
   const float previous = 1.0f - amount;
 
   const vector3d position{
@@ -293,14 +293,14 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
     rotation = base;
   } else if (count == 1) {
     rotation.MakeRotation(keys[0]);
-  } else if (frame >= static_cast<float>(keys[count - 1].frame)) {
+  } else if (frame >= keys[count - 1].frame) {
     rotation.MakeRotation(keys[count - 1]);
   } else {
     ModelRotationKey a{0, 0, 0, 0, 1};
     ModelRotationKey b{0, 0, 0, 0, 1};
 
     for (unsigned next = 0; next < count; ++next) {
-      if (static_cast<float>(keys[next].frame) > frame) {
+      if (keys[next].frame > frame) {
         if (next == 0) {
           a = base.GetRotation();
           a.frame = 0;
@@ -317,7 +317,7 @@ void ModelRotationTrack::Sample(float frame, const matrix& base, matrix& output)
     float amount = 0.0f;
 
     if (b.frame != a.frame) {
-      amount = (frame - static_cast<float>(a.frame)) / static_cast<float>(b.frame - a.frame);
+      amount = (frame - a.frame) / static_cast<float>(b.frame - a.frame);
     }
 
     ModelRotationKey result{0, 0, 0, 0, 1};
