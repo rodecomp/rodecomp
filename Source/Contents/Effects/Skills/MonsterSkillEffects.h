@@ -407,11 +407,7 @@ public:
   void OnProcess() override;
   void Render() override;
   void Close() override;
-  // OFFSET: 0x00720890
-  // FUNCTION: fn_07361
-  bool IsAlive() override {
-    return this->active;
-  }
+  bool IsAlive() override;
 
   /* 00CC */ bool active;
   /* 00CD */ unsigned char padding_00CD[3];

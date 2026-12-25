@@ -3039,6 +3039,12 @@ void CRandomHitEffect::Open() {
   }
 }
 
+// OFFSET: 0x00720890
+// FUNCTION: fn_07361
+bool CRandomHitEffect::IsAlive() {
+  return this->active;
+}
+
 // OFFSET: 0x007208A0
 // FUNCTION: fn_07362
 void CRandomHitEffect::OnProcess() {
