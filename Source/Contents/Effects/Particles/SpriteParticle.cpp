@@ -23,7 +23,7 @@
 #include <cstring>
 
 // INLINED
-static __forceinline float ToRadians(float degrees) {
+static __forceinline float ToRadians(const float& degrees) {
   return (degrees / 180.0f) * 3.141592f;
 }
 
@@ -108,21 +108,29 @@ void CSpriteParticle::UpdateFrame() {
 }
 
 namespace {
-struct QuadPoint : vector3d {
+struct QuadPoint {
+  float x;
+  float y;
+  float z;
+
   // INLINED
-  QuadPoint() {
-    this->x = 0.0f;
-    this->y = 0.0f;
-    this->z = 0.0f;
+  QuadPoint() : x(0.0f), y(0.0f), z(0.0f) {
+  }
+
+  // INLINED
+  void Set(float px, float py, float pz) {
+    this->x = px;
+    this->y = py;
+    this->z = pz;
+  }
+
+  // INLINED
+  void MatrixMult(const QuadPoint& point, const matrix& transform) {
+    this->x = point.x * transform.v11 + point.y * transform.v21 + point.z * transform.v31 + transform.v41;
+    this->y = point.x * transform.v12 + point.y * transform.v22 + point.z * transform.v32 + transform.v42;
+    this->z = point.x * transform.v13 + point.y * transform.v23 + point.z * transform.v33 + transform.v43;
   }
 };
-
-// INLINED
-void TransformPoint(const matrix& transform, const vector3d& point, vector3d& result) {
-  result.x = point.x * transform.values[0] + point.y * transform.values[3] + point.z * transform.values[6] + transform.values[9];
-  result.y = point.x * transform.values[1] + point.y * transform.values[4] + point.z * transform.values[7] + transform.values[10];
-  result.z = point.x * transform.values[2] + point.y * transform.values[5] + point.z * transform.values[8] + transform.values[11];
-}
 }
 
 // OFFSET: 0x00B40F30
@@ -165,15 +173,19 @@ void CSpriteParticle::Draw(char mode) {
     if (!texture) {
       texture = g_renderer->atlas.Find(image, sprite->palette, record);
       if (!texture) {
-        texture = g_renderer->atlas.Insert(image, sprite->palette, record);
+        CRenderer* renderer = g_renderer;
+        CTexture* inserted = renderer->atlas.Insert(image, sprite->palette, record);
+        if (renderer != nullptr) {
+          texture = inserted;
+        } else {
+          texture = inserted;
+        }
       }
     } else {
       record.u0 = 0.0f;
       record.v0 = 0.0f;
-      const CTexture* widthTexture = image->surface;
-      record.u1 = static_cast<float>(widthTexture->ImageWidth()) / static_cast<float>(widthTexture->TextureWidth());
-      const CTexture* heightTexture = image->surface;
-      record.v1 = static_cast<float>(heightTexture->ImageHeight()) / static_cast<float>(heightTexture->TextureHeight());
+      record.u1 = static_cast<float>(image->surface->ImageWidth()) / static_cast<float>(image->surface->TextureWidth());
+      record.v1 = static_cast<float>(image->surface->ImageHeight()) / static_cast<float>(image->surface->TextureHeight());
     }
 
     if ((cell.mirrored & 1) != 0) {
@@ -197,8 +209,10 @@ void CSpriteParticle::Draw(char mode) {
       }
     }
 
-    const float halfWidth = static_cast<float>(image->width) * g_depthAverageHalf;
-    const float halfHeight = static_cast<float>(image->height) * g_depthAverageHalf;
+    const float width = static_cast<float>(image->width);
+    const float height = static_cast<float>(image->height);
+    const float halfWidth = width * g_depthAverageHalf;
+    const float halfHeight = height * g_depthAverageHalf;
     const float cellScaleX = (scaleDistance * cell.scaleX) / (distance * g_renderer->viewport.scaleX);
     const float cellScaleY = (scaleDistance * cell.scaleY) / (distance * g_renderer->viewport.scaleY);
 
@@ -217,7 +231,14 @@ void CSpriteParticle::Draw(char mode) {
     QuadPoint cellVertices[4];
     for (int v = 0; v < 4; ++v) {
       const RenderVertex& vertex = primitive->vertices[v];
-      TransformPoint(cellMatrix, {vertex.x, vertex.y, vertex.z}, cellVertices[v]);
+      QuadPoint point;
+      point.x = vertex.x;
+      point.y = vertex.y;
+      point.z = vertex.z;
+      cellVertices[v].Set(
+          point.x * cellMatrix.values[0] + point.y * cellMatrix.values[3] + point.z * cellMatrix.values[6] + cellMatrix.values[9],
+          point.x * cellMatrix.values[1] + point.y * cellMatrix.values[4] + point.z * cellMatrix.values[7] + cellMatrix.values[10],
+          point.x * cellMatrix.values[2] + point.y * cellMatrix.values[5] + point.z * cellMatrix.values[8] + cellMatrix.values[11]);
     }
 
     matrix worldScale;
@@ -227,7 +248,8 @@ void CSpriteParticle::Draw(char mode) {
     worldRotation.AppendXRotation(ToRadians(g_modeMgr.GetGameMode()->camera->camera.pitch));
     worldRotation.AppendYRotation(ToRadians(g_modeMgr.GetGameMode()->camera->camera.yaw));
     matrix worldTranslate;
-    worldTranslate.MakeTranslate(this->position.x, this->position.y, this->position.z);
+    const vector3d& position = this->position;
+    worldTranslate.MakeTranslate(position.x, position.y, position.z);
 
     temp.Compose(worldScale, worldRotation);
     matrix world;
@@ -237,7 +259,7 @@ void CSpriteParticle::Draw(char mode) {
 
     QuadPoint worldVertices[4];
     for (int v = 0; v < 4; ++v) {
-      TransformPoint(finalTransform, cellVertices[v], worldVertices[v]);
+      worldVertices[v].MatrixMult(cellVertices[v], finalTransform);
       g_renderer->Project(&worldVertices[v].x, view, primitive->vertices[v]);
     }
 
@@ -258,10 +280,14 @@ void CSpriteParticle::Draw(char mode) {
       }
       offsetX *= scaleDistance;
       offsetY *= scaleDistance;
-      for (int v = 0; v < 4; ++v) {
-        primitive->vertices[v].x += offsetX;
-        primitive->vertices[v].y += offsetY;
-      }
+      primitive->vertices[0].x += offsetX;
+      primitive->vertices[0].y += offsetY;
+      primitive->vertices[1].x += offsetX;
+      primitive->vertices[1].y += offsetY;
+      primitive->vertices[2].x += offsetX;
+      primitive->vertices[2].y += offsetY;
+      primitive->vertices[3].x += offsetX;
+      primitive->vertices[3].y += offsetY;
     }
 
     const float depthOffset = static_cast<float>(i) * 0.00001f + this->depthOffset;
@@ -273,11 +299,7 @@ void CSpriteParticle::Draw(char mode) {
     }
 
     primitive->sourceBlend = 5;
-    int destinationBlend = 2;
-    if (this->flags != 5) {
-      destinationBlend = 6;
-    }
-    primitive->destinationBlend = destinationBlend;
+    primitive->destinationBlend = this->flags != 5 ? 6 : 2;
     g_renderer->Submit(primitive, this->flags);
   }
 }
