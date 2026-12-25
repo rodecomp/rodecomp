@@ -25300,8 +25300,8 @@ void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
 }
 
 // INLINED
-inline EquipmentProperties::CEquipmentWearable* FindEquippedProperty(int location) {
-  return EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->FindProperty1(GetEquipLocationIndex(location));
+static __forceinline EquipmentProperties::CEquipmentWearable* FindEquippedProperty(EquipmentProperties::CEquipmentPropertiesMgr* manager, int location) {
+  return manager->FindProperty1(GetEquipLocationIndex(location));
 }
 
 // OFFSET: 0x00D4CFA0
@@ -25309,7 +25309,7 @@ inline EquipmentProperties::CEquipmentWearable* FindEquippedProperty(int locatio
 void CGameMode::ReceiveEquipArrow(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_EQUIP_ARROW*>(data);
   if (0 == packet->index && 0 != g_session.equippedArrowIndex) {
-    if (FindEquippedProperty(EQP_AMMO)) {
+    if (FindEquippedProperty(EquipmentProperties::CEquipmentPropertiesMgr::GetInstance(), EQP_AMMO)) {
       EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(EQP_AMMO);
     }
   }
