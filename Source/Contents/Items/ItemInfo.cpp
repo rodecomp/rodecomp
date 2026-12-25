@@ -661,21 +661,3 @@ bool CSession::RemoveMerchantMyShopItem(const ITEM_INFO& item, int type, unsigne
   return false;
 }
 
-// OFFSET: 0x00DDAB30
-// FUNCTION: fn_23348
-void CSession::RemovePurchaseItem(const ITEM_INFO& item) {
-  for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
-    ITEM_INFO& owned = *it;
-    bool same = owned.itemIndex == item.itemIndex;
-    if (item.uniqueItem == 0) {
-      same = owned.itemId == item.itemId;
-    }
-    if (same == true) {
-      owned.quantity -= item.quantity;
-      if (owned.quantity <= 0) {
-        this->m_purchaseItems.erase(it);
-      }
-      return;
-    }
-  }
-}

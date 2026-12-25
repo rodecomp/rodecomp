@@ -47,18 +47,6 @@ const char* CSession::GetMapDisplayName(const char* mapName) {
   return mapInfoMgr->GetDisplayName(mapName);
 }
 
-// OFFSET: 0x00DDE800
-// FUNCTION: fn_23400
-std::uint32_t CSession::GetPartyMemberAid(const char* name) {
-  for (const MessengerMember& member : this->m_partyMembers) {
-    if (member.name == name) {
-      return member.accountId;
-    }
-  }
-
-  return 0;
-}
-
 // OFFSET: 0x00DE0A50
 // FUNCTION: fn_23466
 std::uint32_t CSession::GetServerTime() {
@@ -90,41 +78,6 @@ std::uint32_t CSession::SetServerTime(std::uint32_t serverTime) {
   this->m_serverTimeOffset = offset;
   this->m_serverTimeAdjustCount = 0;
   return offset;
-}
-
-// OFFSET: 0x00E00160
-// FUNCTION: fn_23638
-void CSession::SetHotkeyDescription(const char* description, int index) {
-  for (int slot = 9 * this->m_hotkeyPage; slot < 9 * (this->m_hotkeyPage + 1); ++slot) {
-    if (this->m_hotkeyDescriptions[slot] == description) {
-      this->m_hotkeyDescriptions[slot] = "nothing";
-    }
-  }
-
-  if (std::strlen(description) == 0) {
-    this->m_hotkeyDescriptions[index] = "nothing";
-  } else {
-    this->m_hotkeyDescriptions[index] = description;
-  }
-}
-
-// OFFSET: 0x00E26430
-// FUNCTION: fn_23914
-void CSession::SetHotkeyDescription(const char* description, std::uint32_t skillLevel, int index) {
-  for (int slot = 9 * this->m_hotkeyPage; slot < 9 * (this->m_hotkeyPage + 1); ++slot) {
-    if (this->m_hotkeyDescriptions[slot] == description && this->hotkeySkillLevels[slot] == skillLevel) {
-      this->m_hotkeyDescriptions[slot] = "nothing";
-      this->hotkeySkillLevels[slot] = 0;
-    }
-  }
-
-  if (std::strlen(description) == 0) {
-    this->m_hotkeyDescriptions[index] = "nothing";
-    this->hotkeySkillLevels[index] = 0;
-  } else {
-    this->m_hotkeyDescriptions[index] = description;
-    this->hotkeySkillLevels[index] = skillLevel;
-  }
 }
 
 // OFFSET: 0x00E26540

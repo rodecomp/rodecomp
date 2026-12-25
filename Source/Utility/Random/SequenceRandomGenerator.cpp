@@ -18,6 +18,18 @@ void EncryptSeed(std::uint32_t seed, std::uint32_t* output) {
   CryptonEncryptBlock(block, output);
 }
 
+// OFFSET: 0x00C7F410
+// FUNCTION: fn_20428
+CSequenceRandomGenerator::CSequenceRandomGenerator() {
+  this->Reset();
+  this->unknown_0010 = false;
+}
+
+// OFFSET: 0x00C7F440
+// FUNCTION: fn_20429
+CSequenceRandomGenerator::~CSequenceRandomGenerator() {
+}
+
 // OFFSET: 0x00C7F480
 // FUNCTION: fn_52249
 void CSequenceRandomGenerator::SetSeed(std::uint32_t id, std::uint32_t key) {

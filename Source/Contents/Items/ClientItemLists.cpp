@@ -137,34 +137,6 @@ namespace {
   };
 #pragma pack(pop)
 
-  // INLINED
-  bool IsSameItem(const ITEM_INFO& value, const ITEM_INFO& item) {
-    const auto* valueCards = value.cards;
-    const auto* itemCards = item.cards;
-
-    if (value.itemId != item.itemId || valueCards[0] != itemCards[0] || valueCards[1] != itemCards[1] ||
-        valueCards[2] != itemCards[2] || valueCards[3] != itemCards[3] || value.identified != item.identified ||
-        value.refiningLevel != item.refiningLevel || value.grade != item.grade) {
-      return false;
-    }
-
-    const int count = item.optionCount;
-
-    if (value.optionCount != count || value.optionCount >= 5) {
-      return false;
-    }
-
-    if (value.optionCount != 0) {
-      for (int index = 0; index < count; ++index) {
-        if (value.options[index].id != item.options[index].id || value.options[index].value != item.options[index].value ||
-            value.options[index].parameter != item.options[index].parameter) {
-          return false;
-        }
-      }
-    }
-
-    return true;
-  }
 }
 
 #if defined(_WIN32) && !defined(_WIN64)
@@ -979,50 +951,6 @@ void CSession::AppendShopItem(const ITEM_INFO& item) {
   this->m_shopItems.push_back(item);
 }
 
-// OFFSET: 0x00DD76D0
-// FUNCTION: fn_23293
-void CSession::MergeItem1718ByName(const ITEM_INFO& item) {
-  for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
-    if (it->itemId == item.itemId) {
-      it->quantity = it->quantity == -1 ? -1 : it->quantity + item.quantity;
-      return;
-    }
-  }
-
-  this->m_shopItems.push_back(item);
-}
-
-// OFFSET: 0x00DD7770
-// FUNCTION: fn_23294
-void CSession::MergeItem1720ByName(const ITEM_INFO& item) {
-  for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
-    if (it->itemId == item.itemId) {
-      it->quantity += item.quantity;
-      return;
-    }
-  }
-
-  this->m_purchaseItems.push_back(item);
-}
-
-// OFFSET: 0x00DD77F0
-// FUNCTION: fn_23295
-void CSession::MergePurchaseItem(const ITEM_INFO& item) {
-  for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
-    ITEM_INFO& value = *it;
-    bool same = value.itemIndex == item.itemIndex;
-    if (!item.uniqueItem) {
-      same = value.itemId == item.itemId;
-    }
-    if (same == true) {
-      value.quantity += item.quantity;
-      return;
-    }
-  }
-
-  this->m_purchaseItems.push_back(item);
-}
-
 // OFFSET: 0x00DD7890
 // FUNCTION: fn_23296
 void CSession::AddStorageItem(const ITEM_INFO& item) {
@@ -1123,19 +1051,6 @@ bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
   EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->EquipWearable(&item, *name == '\0');
   g_windowMgr.InvalidateFrames();
   return true;
-}
-
-// OFFSET: 0x00DD6E90
-// FUNCTION: fn_52050
-void CSession::AddSellItem(const ITEM_INFO& item) {
-  for (auto it = this->m_sellItems.begin(); it != this->m_sellItems.end(); ++it) {
-    if (it->itemId == item.itemId) {
-      it->quantity += item.quantity;
-      return;
-    }
-  }
-
-  this->m_sellItems.push_back(item);
 }
 
 // OFFSET: 0x00DFC9B0
@@ -1465,20 +1380,6 @@ void CSession::CopyItems1760To1770() {
   for (auto item = this->m_merchantHopeToSellItems.begin(); item != this->m_merchantHopeToSellItems.end(); ++item) {
     this->m_filteredInventoryItems.push_back(*item);
   }
-}
-
-// OFFSET: 0x00DD8EA0
-// FUNCTION: fn_23332
-std::pair<bool, ITEM_INFO> CSession::FindMerchantMyShopItem(const ITEM_INFO& item, unsigned char) {
-  auto found = this->m_merchantMyShopItems.begin();
-  for (; found != this->m_merchantMyShopItems.end(); ++found) {
-    const ITEM_INFO& value = *found;
-    if (IsSameItem(value, item)) {
-      break;
-    }
-  }
-
-  return found != this->m_merchantMyShopItems.end() ? std::make_pair(true, *found) : std::make_pair(false, ITEM_INFO());
 }
 
 // OFFSET: 0x00DD91C0

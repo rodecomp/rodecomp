@@ -6,7 +6,8 @@
 
 class CSequenceRandomGenerator {
 public:
-  virtual ~CSequenceRandomGenerator() = default;
+  CSequenceRandomGenerator();
+  virtual ~CSequenceRandomGenerator();
 
   void SetSeed(std::uint32_t id, std::uint32_t key);
   void Reset();

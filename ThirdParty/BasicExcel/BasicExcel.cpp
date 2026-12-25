@@ -4955,6 +4955,8 @@ void BasicExcel::New(int sheets)
 }
 
 // Load an Excel workbook from a file.
+// OFFSET: 0x00C915E0
+// FUNCTION: fn_20654
 bool BasicExcel::Load(const char* filename)
 {
    if (file_.IsOpen()) file_.Close();
@@ -5613,6 +5615,8 @@ void BasicExcel::UpdateYExcelWorksheet()
 }
 
 // Update worksheets_ using information from yesheets_.
+// OFFSET: 0x00C9A2E0
+// FUNCTION: fn_20739
 void BasicExcel::UpdateWorksheets()
 {
    // Constants.
@@ -6116,6 +6120,8 @@ bool BasicExcelWorksheet::EraseCell(size_t row, size_t col)
 }
 
 // Update cells using information from BasicExcel.worksheets_.
+// OFFSET: 0x00C99900
+// FUNCTION: fn_20737
 void BasicExcelWorksheet::UpdateCells()
 {
    // Define some reference
@@ -6321,6 +6327,8 @@ size_t BasicExcelCell::GetStringLength() const
 
 // Get an integer value.
 // Returns 0 if cell does not contain an integer.
+// OFFSET: 0x00C90B40
+// FUNCTION: fn_20643
 int BasicExcelCell::GetInteger() const
 {
    int val;
@@ -6341,6 +6349,8 @@ double BasicExcelCell::GetDouble() const
 
 // Get an ANSI string.
 // Returns 0 if cell does not contain an ANSI string.
+// OFFSET: 0x00C90CE0
+// FUNCTION: fn_20644
 const char* BasicExcelCell::GetString() const
 {
    vector<char> str(str_.size());
@@ -6350,6 +6360,8 @@ const char* BasicExcelCell::GetString() const
 
 // Get an Unicode string.
 // Returns 0 if cell does not contain an Unicode string.
+// OFFSET: 0x00C90E40
+// FUNCTION: fn_20647
 const wchar_t* BasicExcelCell::GetWString() const
 {
    vector<wchar_t> wstr(wstr_.size());
@@ -6358,6 +6370,8 @@ const wchar_t* BasicExcelCell::GetWString() const
 }
 
 // Set content of current Excel cell to an integer.
+// OFFSET: 0x00C990A0
+// FUNCTION: fn_20728
 void BasicExcelCell::Set(int val)
 {
    SetInteger(val);
@@ -6388,6 +6402,8 @@ void BasicExcelCell::Set(const wchar_t* str)
 }
 
 // Set content of current Excel cell to an integer.
+// OFFSET: 0x00C993F0
+// FUNCTION: fn_20732
 void BasicExcelCell::SetInteger(int val)
 {
    if (val >= 0 && val <= 500000000)

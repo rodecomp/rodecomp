@@ -112,6 +112,24 @@
 #include "UI/Skill/UINewSkillListWnd.h"
 #include "UI/Status/UIHomunInfoWnd.h"
 #include "UI/Status/UIMerInfoWnd.h"
+#include "Contents/Items/InventoryType.h"
+#include "Client/Replay/Replay.h"
+#include "Contents/ClientState.h"
+#include "Contents/Items/ItemInfo.h"
+#include "Contents/Messenger/MessengerMember.h"
+#include "UI/Items/UIItemParamChangeDisplayWnd.h"
+#include "UI/Items/UIItemWnd.h"
+#include "UI/Shop/UIBartermarketWnd.h"
+#include "UI/Shop/UIMerchantShopMakeWnd.h"
+#include "UI/Shortcuts/UIShortCutWnd.h"
+#include <cstddef>
+#include <new>
+#include <unordered_map>
+#include <utility>
+#include "Client/Mode/ModeDragState.h"
+#include "Client/Input/InputCharset.h"
+#include "Contents/Items/ItemDescription.h"
+#include "Resource/Bitmap/BitmapResource.h"
 
 template <>
 // OFFSET: 0x00B15E70
@@ -264,6 +282,70 @@ void CSession::ClearSellItems() {
   this->m_sellItems.erase(this->m_sellItems.begin(), this->m_sellItems.end());
 }
 
+namespace {
+// INLINED
+bool IsSameItem(const ITEM_INFO& value, const ITEM_INFO& item) {
+  const auto* valueCards = value.cards;
+  const auto* itemCards = item.cards;
+
+  if (value.itemId != item.itemId || valueCards[0] != itemCards[0] || valueCards[1] != itemCards[1] ||
+      valueCards[2] != itemCards[2] || valueCards[3] != itemCards[3] || value.identified != item.identified ||
+      value.refiningLevel != item.refiningLevel || value.grade != item.grade) {
+    return false;
+  }
+
+  const int count = item.optionCount;
+
+  if (value.optionCount != count || value.optionCount >= 5) {
+    return false;
+  }
+
+  if (value.optionCount != 0) {
+    for (int index = 0; index < count; ++index) {
+      if (value.options[index].id != item.options[index].id || value.options[index].value != item.options[index].value ||
+          value.options[index].parameter != item.options[index].parameter) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
+}
+
+// OFFSET: 0x00DD8EA0
+// FUNCTION: fn_23332
+std::pair<bool, ITEM_INFO> CSession::FindMerchantMyShopItem(const ITEM_INFO& item, unsigned char) {
+  auto found = this->m_merchantMyShopItems.begin();
+  for (; found != this->m_merchantMyShopItems.end(); ++found) {
+    const ITEM_INFO& value = *found;
+    if (IsSameItem(value, item)) {
+      break;
+    }
+  }
+
+  return found != this->m_merchantMyShopItems.end() ? std::make_pair(true, *found) : std::make_pair(false, ITEM_INFO());
+}
+
+// OFFSET: 0x00DDAB30
+// FUNCTION: fn_23348
+void CSession::RemovePurchaseItem(const ITEM_INFO& item) {
+  for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
+    ITEM_INFO& owned = *it;
+    bool same = owned.itemIndex == item.itemIndex;
+    if (item.uniqueItem == 0) {
+      same = owned.itemId == item.itemId;
+    }
+    if (same == true) {
+      owned.quantity -= item.quantity;
+      if (owned.quantity <= 0) {
+        this->m_purchaseItems.erase(it);
+      }
+      return;
+    }
+  }
+}
+
 // OFFSET: 0x00DDD190
 // FUNCTION: fn_23381
 std::string CSession::GetBodyImfName(int job, int sex, int head, int costumeJob) {
@@ -368,6 +450,18 @@ int g_sessionTableLoadCount;
 // FUNCTION: fn_52125
 int CSession::GetShapeShiftJob() {
   return ShapeShiftJob(this->shapeShift, this->m_job);
+}
+
+// OFFSET: 0x00DDE800
+// FUNCTION: fn_23400
+std::uint32_t CSession::GetPartyMemberAid(const char* name) {
+  for (const MessengerMember& member : this->m_partyMembers) {
+    if (member.name == name) {
+      return member.accountId;
+    }
+  }
+
+  return 0;
 }
 
 // OFFSET: 0x00DDE860
@@ -1220,6 +1314,42 @@ int CSession::IsFriendName(const char* name) const {
 // FUNCTION: fn_23889
 int CSession::GetSiegeMode() const {
   return g_modeMgr.GetGameMode()->scene->isSiegeMode;
+}
+
+// OFFSET: 0x00E24D10
+// FUNCTION: fn_23900
+bool CSession::HasEmotionHotkeyChanges() const {
+  auto saved = this->m_savedEmotionHotkeys.begin();
+  if (saved == this->m_savedEmotionHotkeys.end()) {
+    return true;
+  }
+
+  for (int i = 0; i < 10; ++i) {
+    if (saved[i] != this->m_emotionHotkeys[i]) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+// OFFSET: 0x00E26430
+// FUNCTION: fn_23914
+void CSession::SetHotkeyDescription(const char* description, std::uint32_t skillLevel, int index) {
+  for (int slot = 9 * this->m_hotkeyPage; slot < 9 * (this->m_hotkeyPage + 1); ++slot) {
+    if (this->m_hotkeyDescriptions[slot] == description && this->hotkeySkillLevels[slot] == skillLevel) {
+      this->m_hotkeyDescriptions[slot] = "nothing";
+      this->hotkeySkillLevels[slot] = 0;
+    }
+  }
+
+  if (std::strlen(description) == 0) {
+    this->m_hotkeyDescriptions[index] = "nothing";
+    this->hotkeySkillLevels[index] = 0;
+  } else {
+    this->m_hotkeyDescriptions[index] = description;
+    this->hotkeySkillLevels[index] = skillLevel;
+  }
 }
 
 // OFFSET: 0x00DDB4D0
@@ -3198,6 +3328,22 @@ void CSession::SetRecord0734Value(int id, std::uint32_t value) {
   }
 }
 
+// OFFSET: 0x00E00160
+// FUNCTION: fn_23638
+void CSession::SetHotkeyDescription(const char* description, int index) {
+  for (int slot = 9 * this->m_hotkeyPage; slot < 9 * (this->m_hotkeyPage + 1); ++slot) {
+    if (this->m_hotkeyDescriptions[slot] == description) {
+      this->m_hotkeyDescriptions[slot] = "nothing";
+    }
+  }
+
+  if (std::strlen(description) == 0) {
+    this->m_hotkeyDescriptions[index] = "nothing";
+  } else {
+    this->m_hotkeyDescriptions[index] = description;
+  }
+}
+
 // OFFSET: 0x00E31B20
 // FUNCTION: fn_24174
 ITEM_INFO CSession::GetSwapEquippedItem(int index) const {
@@ -5133,6 +5279,63 @@ CSession::~CSession() {
   this->m_default185LvAuraSub = 0;
   CSpecialPopupMgr::Destroy();
   CRuneSystemMgr::Destroy();
+}
+
+// OFFSET: 0x00DD6E90
+// FUNCTION: fn_52050
+void CSession::AddSellItem(const ITEM_INFO& item) {
+  for (auto it = this->m_sellItems.begin(); it != this->m_sellItems.end(); ++it) {
+    if (it->itemId == item.itemId) {
+      it->quantity += item.quantity;
+      return;
+    }
+  }
+
+  this->m_sellItems.push_back(item);
+}
+
+// OFFSET: 0x00DD76D0
+// FUNCTION: fn_23293
+void CSession::MergeItem1718ByName(const ITEM_INFO& item) {
+  for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
+    if (it->itemId == item.itemId) {
+      it->quantity = it->quantity == -1 ? -1 : it->quantity + item.quantity;
+      return;
+    }
+  }
+
+  this->m_shopItems.push_back(item);
+}
+
+// OFFSET: 0x00DD7770
+// FUNCTION: fn_23294
+void CSession::MergeItem1720ByName(const ITEM_INFO& item) {
+  for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
+    if (it->itemId == item.itemId) {
+      it->quantity += item.quantity;
+      return;
+    }
+  }
+
+  this->m_purchaseItems.push_back(item);
+}
+
+// OFFSET: 0x00DD77F0
+// FUNCTION: fn_23295
+void CSession::MergePurchaseItem(const ITEM_INFO& item) {
+  for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
+    ITEM_INFO& value = *it;
+    bool same = value.itemIndex == item.itemIndex;
+    if (!item.uniqueItem) {
+      same = value.itemId == item.itemId;
+    }
+    if (same == true) {
+      value.quantity += item.quantity;
+      return;
+    }
+  }
+
+  this->m_purchaseItems.push_back(item);
 }
 
 // OFFSET: 0x00DE7290

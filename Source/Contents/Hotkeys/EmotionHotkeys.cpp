@@ -26,23 +26,6 @@ void CAccountLinkedUserDataMgr::LoadEmotionHotkeys(Json::Value& data) {
   }
 }
 
-// OFFSET: 0x00E24D10
-// FUNCTION: fn_23900
-bool CSession::HasEmotionHotkeyChanges() const {
-  auto saved = this->m_savedEmotionHotkeys.begin();
-  if (saved == this->m_savedEmotionHotkeys.end()) {
-    return true;
-  }
-
-  for (int i = 0; i < 10; ++i) {
-    if (saved[i] != this->m_emotionHotkeys[i]) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
 // OFFSET: 0x00E48460
 // FUNCTION: fn_24220
 void CSession::SaveEmotionHotkeys() const {

@@ -20,7 +20,6 @@ constexpr std::string* std::vector<std::string>::_Ufill(std::string* _Dest, cons
 #include <io.h>
 #include <vector>
 
-extern template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 template <>
 template <>
 // OFFSET: 0x005BB050
