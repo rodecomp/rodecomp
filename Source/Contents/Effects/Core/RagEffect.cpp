@@ -15237,7 +15237,16 @@ void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
     this->parent = nullptr;
     break;
   case AM_EFFECT_LOOP_COUNT:
-    if (first == 735 || first == 736 || first == 737 || first == 738) {
+    if (first == EF_CHOOKGI_FIRE) {
+      this->lastPrim->state.isChangeProcessed = static_cast<std::uint32_t>(second);
+    }
+    if (first == EF_CHOOKGI_WIND) {
+      this->lastPrim->state.isChangeProcessed = static_cast<std::uint32_t>(second);
+    }
+    if (first == EF_CHOOKGI_WATER) {
+      this->lastPrim->state.isChangeProcessed = static_cast<std::uint32_t>(second);
+    }
+    if (first == EF_CHOOKGI_GROUND) {
       this->lastPrim->state.isChangeProcessed = static_cast<std::uint32_t>(second);
     }
     break;
@@ -15287,14 +15296,8 @@ void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
       }
     } else {
       this->count = static_cast<int>(first);
-      if (second > 0 && second % 0x100 > 50) {
-        if (this->count > 50) {
-          this->count = 50;
-        }
-      } else {
-        if (this->count > 50) {
-          this->count = 50;
-        }
+      if (this->count > 50) {
+        this->count = 50;
       }
     }
     break;
