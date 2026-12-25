@@ -24,15 +24,11 @@ struct BarterMarketItem {
   /* 0040 */ int location = 0;
   /* 0044 */ int viewSprite = 0;
 
-  // OFFSET: 0x00AE73A0
-  // FUNCTION: fn_18072
-  __declspec(noinline) BarterMarketItem() {}
+  BarterMarketItem();
   // OFFSET: 0x005D7020
   // FUNCTION: fn_03719
   BarterMarketItem(const BarterMarketItem& other) = default;
-  // OFFSET: 0x00AE7510
-  // FUNCTION: fn_18074
-  __declspec(noinline) ~BarterMarketItem() = default;
+  ~BarterMarketItem();
   ITEM_INFO ToItemInfo() const;
 };
 
@@ -102,9 +98,7 @@ struct BarterMarketEntry {
   /* 003C */ int viewSprite = 0;
   /* 0040 */ std::vector<BarterChunk16> chunks;
 
-  // OFFSET: 0x00AE7450
-  // FUNCTION: fn_18073
-  __declspec(noinline) BarterMarketEntry() {}
+  BarterMarketEntry();
 
   // OFFSET: 0x005D8DA0
   // FUNCTION: fn_03752
@@ -114,9 +108,7 @@ struct BarterMarketEntry {
   // FUNCTION: fn_10571
   BarterMarketEntry& operator=(const BarterMarketEntry& other) = default;
 
-  // OFFSET: 0x00AE7560
-  // FUNCTION: fn_18075
-  __declspec(noinline) ~BarterMarketEntry() = default;
+  ~BarterMarketEntry();
 
   ITEM_INFO ToItemInfo() const;
 };

@@ -575,6 +575,7 @@
   "Source/Client/Application/ReassemblySerialOutput.cpp": 0,
   "Source/Contents/Effects/Skills/PartyMemberEffects.cpp": 4,
   "Source/Contents/InstantVar.cpp": 0,
+  "Source/Contents/Items/BarterMarketItem.cpp": 4,
   "Source/Contents/World/WorldViewData.cpp": 4,
   "Source/Contents/World/WorldViewMgr.cpp": 3,
   "Source/Utility/Cipher/RijndaelDefaults.cpp": 0,

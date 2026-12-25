@@ -235,36 +235,6 @@ int UIBarterItemPurchaseWnd::GetInventoryItemCount(int itemId) {
   return 0;
 }
 
-// OFFSET: 0x00AE75C0
-// FUNCTION: fn_18076
-__declspec(noinline) ITEM_INFO BarterMarketItem::ToItemInfo() const {
-  ITEM_INFO item;
-  item.itemType = this->itemType;
-  item.quantity = this->value;
-  item.price = this->price;
-  item.itemId = this->name;
-  item.identified = 1;
-  item.location = this->location;
-  item.sprite = this->viewSprite;
-  return item;
-}
-
-// OFFSET: 0x00AE7660
-// FUNCTION: fn_18077
-__declspec(noinline) ITEM_INFO BarterMarketEntry::ToItemInfo() const {
-  ITEM_INFO item;
-  item.itemType = this->itemType;
-  item.quantity = this->value;
-  item.price = this->price;
-  item.itemId = this->name;
-  item.refiningLevel = this->refine;
-  item.identified = 1;
-  item.priceFactor = static_cast<std::uint16_t>(this->weight);
-  item.location = this->location;
-  item.sprite = this->viewSprite;
-  return item;
-}
-
 // OFFSET: 0x00843190
 // FUNCTION: fn_10556
 void UIBarterItemPurchaseWnd::OnLBtnDown(int x, int y) {
