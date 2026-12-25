@@ -139,11 +139,12 @@ bool CHealSp::IsAlive() {
 __forceinline void CHealSp::UpdateRing(CParticle* particle) {
   float* params = particle->animationValues;
   float fade = params[2];
-  const float spin = particle->speedParameter;
+  const float turn[2] = {particle->speedParameter, params[5]};
+  const float spin = turn[0];
   const float endFrame = params[3];
   const float maxAlpha = params[4];
   const float alpha = params[6];
-  const float angle = spin + params[5];
+  const float angle = spin + turn[1];
   matrix rotation;
   rotation.MakeYRotation(GetRadian(static_cast<int>(angle)));
   const float nextAngle = spin + angle;
@@ -167,25 +168,15 @@ __forceinline void CHealSp::UpdateRing(CParticle* particle) {
   particle->transform = rotation;
 }
 
-// INLINED
-static void SetSpriteState(CSpriteParticle* sprite, float lift, float fade, const vector3d& velocity, float x, float y, float z, int alpha) {
-  sprite->animationValues[2] = lift;
-  sprite->animationValues[5] = fade;
-  sprite->velocity = velocity;
-  sprite->position.x = x;
-  sprite->position.y = y;
-  sprite->position.z = z;
-  sprite->alpha = alpha;
-}
-
 // OFFSET: 0x00B45ED0
 // FUNCTION: fn_45977
 __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
   float* params = sprite->animationValues;
   const float radius = params[0];
   const float delay = params[4];
-  float fade = params[5];
-  const float alpha = static_cast<float>(sprite->alpha);
+  float fadeStep = params[5];
+  float& fade = fadeStep;
+  const float& alpha = static_cast<float>(sprite->alpha);
   vector3d velocity = sprite->velocity;
   const vector3d origin = this->positionVector;
   const float lift = params[3] + params[2];
@@ -197,13 +188,13 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
   MatrixMult(point, offset, rotation.values);
   const vector3d position = Sum(point, Sum(velocity, origin));
   const int elapsed = sprite->elapsedFrames;
-  float level;
+  float level = alpha;
   if (this->frame < this->holdFrame) {
     if (elapsed == static_cast<int>(delay)) {
       fade = -(alpha / static_cast<float>(30 - elapsed));
     }
 
-    level = alpha + fade;
+    level += fade;
     if (level < 0.0f) {
       level = 0.0f;
     }
@@ -214,7 +205,11 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
     level = static_cast<float>(this->alphaLevel);
   }
 
-  SetSpriteState(sprite, lift, fade, velocity, position.x, position.y, position.z, static_cast<int>(level));
+  sprite->animationValues[2] = lift;
+  sprite->animationValues[5] = fade;
+  sprite->velocity = velocity;
+  sprite->position = position;
+  sprite->alpha = static_cast<int>(level);
 }
 
 // OFFSET: 0x00B458E0
