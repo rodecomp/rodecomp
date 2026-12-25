@@ -38,7 +38,8 @@ namespace {
       InitializeCriticalSection(&this->m_criticalSection);
     }
 
-    // INLINED
+    // OFFSET: 0x00734160
+    // FUNCTION: fn_52936
     virtual ~ThreadSafeBuffer() {
       DeleteCriticalSection(&this->m_criticalSection);
     }
