@@ -6107,7 +6107,12 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
         case ABC_FROM_THE_ABYSS_ATK:
         case NPC_BO_THROWROCK:
         case NPC_BO_WOODEN_ATTACK:
-          effect = g_session.FindSkillEffectId(skillId);
+          const int hitEffect = g_session.FindSkillEffectId(skillId);
+          if (level != 0) {
+            effect = hitEffect;
+          } else {
+            effect = hitEffect;
+          }
           followEffect = g_session.FindSkillFollowEffect(skillId);
           break;
         }
