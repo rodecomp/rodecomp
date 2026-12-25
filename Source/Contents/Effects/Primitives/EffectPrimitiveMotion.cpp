@@ -59,6 +59,13 @@ namespace {
   }
 
   // INLINED
+  void SetVector(vector3d& vector, float x, float y, float z) {
+    vector.x = x;
+    vector.y = y;
+    vector.z = z;
+  }
+
+  // INLINED
   void Upward(vector3d& out, float distance, const float* matrix) {
     const vector3d point{0.0f, -distance, 0.0f};
     out.x = ((matrix[3] * point.y + matrix[0] * point.x) + point.z * matrix[6]) + matrix[9];
@@ -119,15 +126,15 @@ bool CEffectPrim::MoveEffectPrimitive() {
       this->state.speed3d.z = this->state.changeSpeed3d.z;
     }
 
-    this->state.changeAccel3d = {0.0001f, 0.0001f, 0.0001f};
+    SetVector(this->state.changeAccel3d, 0.0001f, 0.0001f, 0.0001f);
     this->state.changeWidthSpeed = 0.0001f;
     this->state.changeHeightSpeed = 0.0001f;
     this->state.changeSpeed = 0.0001f;
     this->state.changeWidthAccel = 0.0001f;
     this->state.changeHeightAccel = 0.0001f;
     this->state.changeAccel = 0.0001f;
-    this->state.changeSpeed3d = {0.0001f, 0.0001f, 0.0001f};
-    this->state.changeAccel3d = {0.0001f, 0.0001f, 0.0001f};
+    SetVector(this->state.changeSpeed3d, 0.0001f, 0.0001f, 0.0001f);
+    SetVector(this->state.changeAccel3d, 0.0001f, 0.0001f, 0.0001f);
   }
 
   this->state.speed3d += this->state.deltaPosAccel;
@@ -138,7 +145,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
   this->state.speed += this->state.accel;
 
   if ((this->state.pattern & 0x400u) != 0) {
-    this->state.speed3d = {0.0f, 0.0f, 0.0f};
+    this->state.speed3d = ZeroVector3d();
     Forward(this->state.speed3d, this->state.speed, this->state.transform.values);
     this->state.deltaPos += this->state.speed3d;
   } else if ((this->state.pattern & 0x100u) != 0) {
@@ -149,7 +156,8 @@ bool CEffectPrim::MoveEffectPrimitive() {
   }
 
   if ((this->state.pattern & 0x400u) != 0) {
-    if (g_masterReachDistance >= this->CalcDist(this->state.master->deltaPos.x, this->state.master->deltaPos.z)) {
+    const float distance = this->CalcDist(this->state.master->deltaPos.x, this->state.master->deltaPos.z);
+    if (g_masterReachDistance >= distance) {
       this->state.masterReached = 1;
       return false;
     }
@@ -160,8 +168,10 @@ bool CEffectPrim::MoveEffectPrimitive() {
   this->placement.position = this->state.orgPos + this->state.deltaPos;
   this->state.widthSize += this->state.widthSpeed;
   this->state.heightSize += this->state.heightSpeed;
-  this->state.longitude += this->state.longSpeed;
-  this->state.latitude += this->state.latiSpeed;
+  float& longitude = this->state.longitude;
+  longitude += this->state.longSpeed;
+  float& latitude = this->state.latitude;
+  latitude += this->state.latiSpeed;
 
   if (this->state.heightSize > this->state.maxHeightSize) {
     this->state.heightAccel = 0;
@@ -273,15 +283,14 @@ bool CEffectPrim::MoveEffectPrimitive() {
   this->ProcessAlpha();
 
   if (this->state.stateCnt % this->state.animSpeed == 0) {
-    const int next = this->render.curMotion + 1;
-    this->render.curMotion = next;
+    ++this->render.curMotion;
 
     if (this->state.repeatAnim == 0) {
-      if (next == this->state.totalTexture) {
+      if (this->render.curMotion == this->state.totalTexture) {
         return false;
       }
     } else {
-      this->render.curMotion = next % this->state.totalTexture;
+      this->render.curMotion %= this->state.totalTexture;
     }
   }
 
