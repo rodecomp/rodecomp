@@ -2096,6 +2096,12 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
         const int height = this->m_whisperPlacement.height;
         if (x > 0 && x + width < g_renderer->viewport.width - 17 && y > 0 && y + height < g_renderer->viewport.height - 17) {
           window->Move(this->m_whisperPlacement.x + count * 17, this->m_whisperPlacement.y + count * 17);
+        } else if (b == 0) {
+          const int offsetX = count * 17;
+          const int offsetY = count * 17;
+          if (offsetX > 0 && offsetX + width < g_renderer->viewport.width - 17 && offsetY > 0 && offsetY + height < g_renderer->viewport.height - 17) {
+            window->Move(offsetX, offsetY);
+          }
         } else {
           const int offsetX = count * 17;
           const int offsetY = count * 17;
