@@ -15207,11 +15207,6 @@ __declspec(safebuffers) void CRagEffect::SandScatter() {
 // OFFSET: 0x00C38D80
 // FUNCTION: fn_20100
 void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t first, std::int64_t second, std::int64_t third) {
-  LARGE_INTEGER parts;
-  parts.LowPart = static_cast<DWORD>(second);
-  parts.HighPart = static_cast<LONG>(second >> 32);
-  second = parts.QuadPart;
-
   switch (message) {
   case AM_CHILD_DEAD:
     if (first == 0) {
@@ -15225,8 +15220,8 @@ void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         }
       }
     } else {
-      for (CEffectPrim* prim : this->primList) {
-        prim->HandleMasterMessage(nullptr, 24, 0, 0, 0, 0, 0, 0, 0);
+      for (auto it = this->primList.begin(); it != this->primList.end(); ++it) {
+        (*it)->HandleMasterMessage(nullptr, 24, 0, 0, 0, 0, 0, 0, 0);
       }
       this->primList.erase(this->primList.begin(), this->primList.end());
     }
@@ -15291,8 +15286,16 @@ void CRagEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
         this->placement.position.z = -2.0f;
       }
     } else {
-      const int count = static_cast<int>(first);
-      this->count = count > 50 ? 50 : count;
+      this->count = static_cast<int>(first);
+      if (second > 0 && second % 0x100 > 50) {
+        if (this->count > 50) {
+          this->count = 50;
+        }
+      } else {
+        if (this->count > 50) {
+          this->count = 50;
+        }
+      }
     }
     break;
   case AM_SETPOS:
