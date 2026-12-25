@@ -9,15 +9,6 @@
 
 class CParticle;
 
-struct HitLineVector3d : vector3d {
-  // INLINED
-  HitLineVector3d() {
-    this->x = 0.0f;
-    this->y = 0.0f;
-    this->z = 0.0f;
-  }
-};
-
 class CHitLineEffect : public CEffect {
 public:
   CHitLineEffect();
@@ -30,15 +21,13 @@ public:
   bool IsAlive() override;
 
   /* 00CC */ std::vector<CParticle*> particles;
-  /* 00D8 */ HitLineVector3d previous[2];
+  /* 00D8 */ ZeroVector3d previous[2];
 
 private:
   void CreateLines();
   short LineDirection(float dx, float dz);
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
-  void RenderParticleTail(CParticle* particle, int segment, HitLineVector3d* points);
-  void RenderParticleTailRender(CParticle* particle, int segment, HitLineVector3d* points);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
