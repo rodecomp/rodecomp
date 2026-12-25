@@ -21,8 +21,8 @@ void CRenderer::Ray(int x, int y, const float* origin, const float* invViewMatri
   inverseView.v42 = 0.0f;
   inverseView.v43 = 0.0f;
   vector3d viewDirection;
-  viewDirection.x = centeredHorizontal * static_cast<float>(this->viewport.centerX) / this->viewport.scaleX;
-  viewDirection.y = -centeredVertical * static_cast<float>(this->viewport.centerY) / this->viewport.scaleY;
+  viewDirection.x = centeredHorizontal * this->viewport.centerX / this->viewport.scaleX;
+  viewDirection.y = -centeredVertical * this->viewport.centerY / this->viewport.scaleY;
   viewDirection.z = 1.0f;
   float directionX = viewDirection.y * inverseView.v21;
   directionX += viewDirection.x * inverseView.v11;
