@@ -17677,7 +17677,8 @@ void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t s
     return;
   }
 
-  if (g_effectMgr->HasAllocator(effectId)) {
+  CEffectMgr* effectMgr = g_effectMgr;
+  if (effectMgr->HasAllocator(effectId)) {
     g_effectMgr->Spawn(actor->render.accountId, effectId, actor->placement.position, 0, -1, 0, 0);
   } else {
     actor->SendMsg(nullptr, AM_MAKE_BEGIN_SPELL, effectId, delay / 16, 0, 0, 0, 0);
