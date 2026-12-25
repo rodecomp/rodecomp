@@ -8334,7 +8334,8 @@ bool CEffectPrim::OnProcess() {
       start.x = this->orgPos.x + this->radius * ClientSine(longitude);
       start.y = this->orgPos.y;
       start.z = this->orgPos.z - this->radius * ClientCosine(static_cast<int>(this->longitude));
-      end.x = this->orgPos.x + this->radius * ClientSine(static_cast<int>(this->longitude + this->longSpeed));
+      const int endLongitude = static_cast<int>(this->longitude + this->longSpeed);
+      end.x = this->orgPos.x + this->radius * ClientSine(endLongitude);
       end.y = this->orgPos.y;
       end.z = this->orgPos.z - this->radius * ClientCosine(static_cast<int>(this->longitude + this->longSpeed));
       this->segPos[0] = {start.x, start.y, start.z};
