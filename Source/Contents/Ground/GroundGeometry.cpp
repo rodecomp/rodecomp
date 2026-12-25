@@ -95,13 +95,13 @@ namespace {
   };
 
   // INLINED
-  float Greater(float a, float b) {
-    return a > b ? a : b;
+  float NonNegative(float value) {
+    return value > 0.0f ? value : 0.0f;
   }
 
   // INLINED
-  float Lower(float a, float b) {
-    return a < b ? a : b;
+  float ClampShade(float value) {
+    return value < 1.0f ? value : 1.0f;
   }
 
   // INLINED
@@ -519,10 +519,10 @@ void C3dGround15::Build(CGndRes& resource, const float* lightDirection, const fl
       if (cell->top) {
         for (corner = 0; corner < 4; ++corner) {
           smooth[corner].Normalize();
-          const float intensity = Greater(smooth[corner].DotProduct(light), 0.0f);
-          red = Lower(intensity * diffuse[0] + ambient[0], 1.0f);
-          green = Lower(intensity * diffuse[1] + ambient[1], 1.0f);
-          blue = Lower(intensity * diffuse[2] + ambient[2], 1.0f);
+          const float intensity = NonNegative(smooth[corner].DotProduct(light));
+          red = ClampShade(intensity * diffuse[0] + ambient[0]);
+          green = ClampShade(intensity * diffuse[1] + ambient[1]);
+          blue = ClampShade(intensity * diffuse[2] + ambient[2]);
           GroundCornerColor color;
           color.argb = 0xFFFFFFFFu;
           switch (corner) {
@@ -556,10 +556,10 @@ void C3dGround15::Build(CGndRes& resource, const float* lightDirection, const fl
 
       if (cell->side2) {
         for (corner = 0; corner < 4; ++corner) {
-          const float intensity = Greater(neighborNormals[CENTER]->side2.DotProduct(light), 0.0f);
-          red = Lower(intensity * diffuse[0] + ambient[0], 1.0f);
-          green = Lower(intensity * diffuse[1] + ambient[1], 1.0f);
-          blue = Lower(intensity * diffuse[2] + ambient[2], 1.0f);
+          const float intensity = NonNegative(neighborNormals[CENTER]->side2.DotProduct(light));
+          red = ClampShade(intensity * diffuse[0] + ambient[0]);
+          green = ClampShade(intensity * diffuse[1] + ambient[1]);
+          blue = ClampShade(intensity * diffuse[2] + ambient[2]);
           GroundCornerColor color;
           color.argb = 0xFFFFFFFFu;
           switch (corner) {
@@ -587,10 +587,10 @@ void C3dGround15::Build(CGndRes& resource, const float* lightDirection, const fl
 
       if (cell->side1) {
         for (corner = 0; corner < 4; ++corner) {
-          const float intensity = Greater(neighborNormals[CENTER]->side1.DotProduct(light), 0.0f);
-          red = Lower(intensity * diffuse[0] + ambient[0], 1.0f);
-          green = Lower(intensity * diffuse[1] + ambient[1], 1.0f);
-          blue = Lower(intensity * diffuse[2] + ambient[2], 1.0f);
+          const float intensity = NonNegative(neighborNormals[CENTER]->side1.DotProduct(light));
+          red = ClampShade(intensity * diffuse[0] + ambient[0]);
+          green = ClampShade(intensity * diffuse[1] + ambient[1]);
+          blue = ClampShade(intensity * diffuse[2] + ambient[2]);
           GroundCornerColor color;
           color.argb = 0xFFFFFFFFu;
           switch (corner) {
