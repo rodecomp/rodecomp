@@ -6413,12 +6413,7 @@ void BasicExcelCell::Set(const wchar_t* str)
 // FUNCTION: fn_20732
 void BasicExcelCell::SetInteger(int val)
 {
-   if (val >= 0 && val <= 500000000)
-   {
-       type_ = INT;
-       ival_ = val;
-   }
-   else
+   if (val < 0 || val > 500000000)
    {
        char str[260] = {};
        sprintf_s(str, sizeof(str), "%d", val);
@@ -6432,6 +6427,11 @@ void BasicExcelCell::SetInteger(int val)
            wstr_.clear();
        }
        else EraseContents();
+   }
+   else
+   {
+       type_ = INT;
+       ival_ = val;
    }
 }
 
