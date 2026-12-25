@@ -52,6 +52,11 @@ vector3d Transformed(const vector3d& v, const float* m) {
 }
 
 // INLINED
+vector3d Sum(vector3d a, vector3d b) {
+  return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
+}
+
+// INLINED
 __forceinline bool IsParticleActive(const CSpriteParticle* particle) {
   if (0.0f == particle->life) {
     return true;
@@ -190,10 +195,7 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
   const vector3d offset{0.0f, 0.0f, radius};
   vector3d point;
   MatrixMult(point, offset, rotation.values);
-  const float x = point.x + (velocity.x + origin.x);
-  auto calcY = [&]() { return point.y + (velocity.y + origin.y); };
-  const float y = calcY();
-  const float z = point.z + (velocity.z + origin.z);
+  const vector3d position = Sum(point, Sum(velocity, origin));
   const int elapsed = sprite->elapsedFrames;
   float level;
   if (this->frame < this->holdFrame) {
@@ -212,18 +214,7 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
     level = static_cast<float>(this->alphaLevel);
   }
 
-  SetSpriteState(sprite, lift, fade, velocity, x, y, z, static_cast<int>(level));
-}
-
-// INLINED
-static void SetMotion(CSpriteParticle* sprite, float radius, float angle, float lift, float acceleration, float delay, float fade) {
-  auto& particle = sprite;
-  particle->animationParameter = radius;
-  particle->animationParameters[0] = angle;
-  particle->animationParameters[1] = lift;
-  particle->animationParameters[2] = acceleration;
-  particle->animationParameters[3] = delay;
-  particle->animationParameters[4] = fade;
+  SetSpriteState(sprite, lift, fade, velocity, position.x, position.y, position.z, static_cast<int>(level));
 }
 
 // OFFSET: 0x00B458E0
@@ -239,7 +230,12 @@ void CHealSp::OnProcess() {
     CSpriteParticle* sprite = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
     sprite->life = 0.5f;
     sprite->scale = 0.55f;
-    SetMotion(sprite, 3.0f, angle, -1.2f, 0.02666667f, 20.0f, 0.0f);
+    sprite->animationParameter = 3.0f;
+    sprite->animationParameters[0] = angle;
+    sprite->animationParameters[1] = -1.2f;
+    sprite->animationParameters[2] = 0.02666667f;
+    sprite->animationParameters[3] = 20.0f;
+    sprite->animationParameters[4] = 0.0f;
     sprite->velocity = point;
     sprite->SetSprite("이팩트\\particle2.spr");
     sprite->SetAction("이팩트\\particle2.act");
