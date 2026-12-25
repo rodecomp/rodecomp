@@ -10,10 +10,17 @@
    "env": {
     "INCLUDE": "${TC}\\VC\\include;${TC}\\WinSDK\\Include"
    }
+  },
+  "ragnarok-vc1416": {
+   "compiler": "${TC}/VC/Tools/MSVC/14.16.27023/bin/Hostx86/x86/cl.exe",
+   "env": {
+    "INCLUDE": "${TC}\\VC\\Tools\\MSVC\\14.16.27023\\include;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\ucrt;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\shared;${TC}\\Program Files\\Windows Kits\\10\\Include\\10.0.19041.0\\um"
+   }
   }
  },
  "shapeToolchains": {
-  "13": "ragnarok-vc90"
+  "13": "ragnarok-vc90",
+  "7": "ragnarok-vc1416"
  },
  "shapes": [
   [

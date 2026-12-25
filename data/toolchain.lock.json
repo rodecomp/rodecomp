@@ -17,5 +17,18 @@
       "c2.dll": "e3dd31ec4cb066fdf27cea24efc37944bb9d6a2720e6310213217e571f288404"
     },
     "packageSha256": "070474db76a2e625513a5835df4595df9324d820f9cc97eab2a596dcbc2f5cbf"
+  },
+  "ragnarok-vc1416": {
+    "family": "msvc",
+    "version": "19.16.27054",
+    "machine": "x86",
+    "clSha256": "a9d9a05f5a843973ef79ddd465325251e43c9f444c9bc1faf21db8172b416fb4",
+    "compilerFiles": {
+      "c1.dll": "b516ffd6404770fe0421d1fe0b5b993a5ca874469a1382990ddb4af6d45573ae",
+      "c1xx.dll": "1a2e5324dee768562ec3ec97e04c3bf5a2bf819dcb4e03a8ad696749c7e24aee",
+      "c2.dll": "1457c71eaed3e71faea83c4f890a712876bf552d2462ebce237964a45c490c6b"
+    },
+    "sdkVersion": "10.0.19041.0",
+    "packageSha256": "d0f34b745627c0f0c0686db19bf7a342ffd67c3a7da437fdc70037a5cb2fc020"
   }
 }
