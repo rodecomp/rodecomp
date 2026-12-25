@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
+#include <mbstring.h>
 #include <new>
 
 // GLOBAL: gl_26237
@@ -159,6 +160,75 @@ __declspec(noinline) char* DecodeNarrowText(char* text) {
   }
   if (lock->initialized != 0) {
     LeaveCriticalSection(lock);
+  }
+  return text;
+}
+
+// OFFSET: 0x00E93EF0
+// FUNCTION: fn_52944
+char* DecodeHexText(char* text) {
+  ScopedTimerLock guard(GetTextLock());
+  char digits[3] = {};
+  const int count = lstrlenA(text) / 2;
+  for (int index = 0; index < count; ++index) {
+    _mbsnbcpy(reinterpret_cast<unsigned char*>(digits), reinterpret_cast<unsigned char*>(text + index * 2), 2);
+    text[index] = static_cast<char>(strtol(digits, nullptr, 16));
+  }
+  if (text != nullptr && *text == 2) {
+    int key = text[1];
+    key *= 7;
+    text[2] = static_cast<char>((key + 0x46) ^ text[2]);
+    ++key;
+    key *= 7;
+    text[3] = static_cast<char>((key + 0x46) ^ text[3]);
+    ++key;
+    const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
+
+    for (int index = 0; index < length; ++index) {
+      key *= 7;
+      text[index] = static_cast<char>((key + 0x46) ^ text[index + 4]);
+      ++key;
+    }
+    text[length] = '\0';
+  }
+  return text;
+}
+
+// OFFSET: 0x00E93FE0
+// FUNCTION: fn_52939
+char* EncodeHexText(char* text, int seed) {
+  char encoded[2048];
+  char digits[3];
+
+  ScopedTimerLock guard(GetTextLock());
+  const int length = lstrlenA(text);
+  if (length != 0) {
+    encoded[0] = 2;
+    int out = 4;
+    int key = seed & 0xFF;
+    encoded[1] = static_cast<char>(key);
+    key *= 7;
+    const int lengthKey = key + 0x46;
+    ++key;
+    key *= 7;
+    const int lowKey = key + 0x46;
+    ++key;
+
+    for (int index = 0; index < length; ++index) {
+      key *= 7;
+      encoded[out] = static_cast<char>((key + 0x46) ^ text[index]);
+      ++key;
+      ++out;
+    }
+    encoded[out] = '\0';
+    const int written = out - 4;
+    encoded[2] = static_cast<char>(written >> 8 ^ lengthKey);
+    encoded[3] = static_cast<char>(written ^ lowKey);
+    memset(text, 0, written);
+    for (int index = 0; index < out; ++index) {
+      sprintf(digits, "%02X", static_cast<unsigned char>(encoded[index]));
+      _mbsnbcat(reinterpret_cast<unsigned char*>(text), reinterpret_cast<unsigned char*>(digits), 2);
+    }
   }
   return text;
 }
