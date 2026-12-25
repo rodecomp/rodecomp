@@ -459,11 +459,12 @@ RotationQuaternion SlerpQuaternion(double amount, const RotationQuaternion& firs
     secondWeight = static_cast<float>(amount);
   }
 
-  RotationQuaternion result;
-  result.w = firstWeight * first.w + secondWeight * end.w;
-  result.x = firstWeight * first.x + secondWeight * end.x;
-  result.y = firstWeight * first.y + secondWeight * end.y;
-  result.z = firstWeight * first.z + secondWeight * end.z;
+  RotationQuaternion result{
+    firstWeight * first.w + secondWeight * end.w,
+    firstWeight * first.x + secondWeight * end.x,
+    firstWeight * first.y + secondWeight * end.y,
+    firstWeight * first.z + secondWeight * end.z,
+  };
   return result;
 }
 
