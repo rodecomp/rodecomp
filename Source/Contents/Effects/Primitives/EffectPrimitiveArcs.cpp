@@ -1219,106 +1219,138 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
 // FUNCTION: fn_19980
 __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   int rpCnt = 0;
-  EffectPrimitiveSlot& slot = this->state.slots[0];
 
-  if (slot.life != 1 || slot.alphaB <= 0) {
+  if (this->state.slots[0].life != 1 || this->state.slots[0].alphaB <= 0) {
     return;
   }
 
-  vector3d vecs[4];
-  vector3d& vec1 = vecs[0];
-  vector3d& vec2 = vecs[1];
-  vector3d& vec3 = vecs[2];
-  vector3d& vec4 = vecs[3];
+  vector3d vec1;
+  vector3d vec2;
+  vector3d vec3;
+  vector3d vec4;
+  float cs;
+  float sn;
+
+  const float wave = this->state.slots[0].distance * g_sinTable[static_cast<int>(this->state.slots[0].height[8])] * 0.05f;
+  float radius = wave + this->state.slots[0].distance;
+  int angle = this->state.slots[0].process * 2;
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec1.x = radius * cs;
+  vec1.z = radius * sn;
   vec1.y = 0.0f;
+
+  angle += 90;
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec2.x = radius * cs;
+  vec2.z = radius * sn;
   vec2.y = 0.0f;
+
+  angle += 90;
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec3.x = radius * cs;
+  vec3.z = radius * sn;
   vec3.y = 0.0f;
 
-  float radius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
-  int angle = slot.process * 2;
-  angle = angle % 360;
-  vec1.x = radius * g_cosTable[angle];
-  vec1.z = radius * g_sinTable[angle];
   angle += 90;
-  angle = angle % 360;
-  vec2.x = radius * g_cosTable[angle];
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec4.x = radius * cs;
+  vec4.z = radius * sn;
   vec4.y = 0.0f;
-  vec2.z = radius * g_sinTable[angle];
-  angle += 90;
-  angle = angle % 360;
-  vec3.x = radius * g_cosTable[angle];
-  vec3.z = radius * g_sinTable[angle];
-  angle += 90;
-  angle = angle % 360;
-  vec4.x = radius * g_cosTable[angle];
-  vec4.z = radius * g_sinTable[angle];
-  this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
+  this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-  vec1.x = slot.vecBNow.x + vec1.x;
-  vec1.y = slot.vecBNow.y + vec1.y;
-  vec1.z = slot.vecBNow.z + vec1.z;
-  vec2.x = slot.vecBNow.x + vec2.x;
-  vec2.y = slot.vecBNow.y + vec2.y;
-  vec2.z = slot.vecBNow.z + vec2.z;
-  vec3.x = slot.vecBNow.x + vec3.x;
-  vec3.y = slot.vecBNow.y + vec3.y;
-  vec3.z = slot.vecBNow.z + vec3.z;
-  vec4.x = slot.vecBNow.x + vec4.x;
-  vec4.y = slot.vecBNow.y + vec4.y;
-  vec4.z = slot.vecBNow.z + vec4.z;
+  vec1.x += this->state.slots[0].vecBNow.x;
+  vec1.y += this->state.slots[0].vecBNow.y;
+  vec1.z += this->state.slots[0].vecBNow.z;
+  vec2.x += this->state.slots[0].vecBNow.x;
+  vec2.y += this->state.slots[0].vecBNow.y;
+  vec2.z += this->state.slots[0].vecBNow.z;
+  vec3.x += this->state.slots[0].vecBNow.x;
+  vec3.y += this->state.slots[0].vecBNow.y;
+  vec3.z += this->state.slots[0].vecBNow.z;
+  vec4.x += this->state.slots[0].vecBNow.x;
+  vec4.y += this->state.slots[0].vecBNow.y;
+  vec4.z += this->state.slots[0].vecBNow.z;
 
-  if (slot.flag1[0] == 10) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[0] == 11) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[0] == 12) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[0] == 13) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 100, 150, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  if (this->state.slots[0].flag1[0] == 10) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  } else if (this->state.slots[0].flag1[0] == 11) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  } else if (this->state.slots[0].flag1[0] == 12) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  } else if (this->state.slots[0].flag1[0] == 13) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 100, 150, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   } else {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 0, 0, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   }
 
+  int pulse = this->state.slots[0].process * 5;
+  pulse %= 90;
+  radius = this->state.slots[0].distance * g_sinTable[static_cast<int>(this->state.slots[0].height[8])] * 0.05f +
+           (g_sinTable[pulse] * 2.0f + g_projectionDepthNumerator) * this->state.slots[0].distance;
+  angle = this->state.slots[0].process * 2;
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec1.x = radius * cs;
+  vec1.z = radius * sn;
   vec1.y = 0.0f;
-  int pulse = slot.process * 5;
-  pulse = pulse % 90;
-  radius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f +
-           (g_sinTable[pulse] * 2.0f + g_projectionDepthNumerator) * slot.distance;
-  angle = slot.process * 2;
-  angle = angle % 360;
-  vec1.x = radius * g_cosTable[angle];
-  vec1.z = radius * g_sinTable[angle];
+
   angle += 90;
-  angle = angle % 360;
-  vec2.x = radius * g_cosTable[angle];
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec2.x = radius * cs;
+  vec2.z = radius * sn;
   vec2.y = 0.0f;
-  vec2.z = radius * g_sinTable[angle];
+
   angle += 90;
-  angle = angle % 360;
-  vec3.x = radius * g_cosTable[angle];
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec3.x = radius * cs;
+  vec3.z = radius * sn;
   vec3.y = 0.0f;
-  vec3.z = radius * g_sinTable[angle];
+
   angle += 90;
-  angle = angle % 360;
-  vec4.x = radius * g_cosTable[angle];
+  angle %= 360;
+  cs = g_cosTable[angle];
+  sn = g_sinTable[angle];
+  vec4.x = radius * cs;
+  vec4.z = radius * sn;
   vec4.y = 0.0f;
-  vec4.z = radius * g_sinTable[angle];
-  this->Tei_TowardScreen(vec1, vec2, vec3, vec4, slot.alphaT, this->state.slots[1].alphaT);
+  this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->state.slots[0].alphaT, this->state.slots[1].alphaT);
 
-  const EffectPrimitiveSlot& constSlot = slot;
-  auto addAll = [&]() { vec1 += constSlot.vecBNow; vec2 += constSlot.vecBNow; vec3 += constSlot.vecBNow; vec4 += constSlot.vecBNow; };
-  addAll();
+  vec1.x += this->state.slots[0].vecBNow.x;
+  vec1.y += this->state.slots[0].vecBNow.y;
+  vec1.z += this->state.slots[0].vecBNow.z;
+  vec2.x += this->state.slots[0].vecBNow.x;
+  vec2.y += this->state.slots[0].vecBNow.y;
+  vec2.z += this->state.slots[0].vecBNow.z;
+  vec3.x += this->state.slots[0].vecBNow.x;
+  vec3.y += this->state.slots[0].vecBNow.y;
+  vec3.z += this->state.slots[0].vecBNow.z;
+  vec4.x += this->state.slots[0].vecBNow.x;
+  vec4.y += this->state.slots[0].vecBNow.y;
+  vec4.z += this->state.slots[0].vecBNow.z;
 
-  if (slot.flag1[0] == 10) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 1, 0, 255, 20, 20, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[0] == 11) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[0] == 12) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-  } else if (slot.flag1[0] == 13) {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 100, 150, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  if (this->state.slots[0].flag1[0] == 10) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 1, 0, 255, 20, 20, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  } else if (this->state.slots[0].flag1[0] == 11) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 200, 200, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  } else if (this->state.slots[0].flag1[0] == 12) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 50, 50, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+  } else if (this->state.slots[0].flag1[0] == 13) {
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 100, 150, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   } else {
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(&rpCnt, this->state.slots[0].alphaB, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
   }
 }
 
