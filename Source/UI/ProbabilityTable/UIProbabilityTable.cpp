@@ -583,11 +583,6 @@ static void SetClickHandler(CUIImageButton* button, std::function<void()> handle
   button->onClick = handler;
 }
 
-// INLINED
-static void SetSubmitHandler(CUIEditBoxEx* edit, std::function<void()> handler) {
-  edit->onSubmit = handler;
-}
-
 // OFFSET: 0x00A493D0
 // FUNCTION: fn_16119
 void CUIProbabilityTable::OnCreate(int width, int height) {
@@ -668,7 +663,7 @@ void CUIProbabilityTable::OnCreate(int width, int height) {
   this->m_searchEdit->SetEditBounds(0, 0, 0, 0);
   this->m_searchEdit->SetMask(0);
   this->m_searchEdit->SetAlignment(0);
-  SetSubmitHandler(this->m_searchEdit,[this]() { this->Search(); });
+  this->m_searchEdit->SetOnSubmit([this]() { this->Search(); });
   this->AddChild(this->m_searchEdit);
 
   this->m_searchButton = new CUIImageButton();

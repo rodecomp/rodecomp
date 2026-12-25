@@ -70,11 +70,7 @@ inline void std::_Func_class<void,bool>::_Swap(_Func_class& _Right) noexcept {
 
 // OFFSET: 0x00A0FDE0
 // FUNCTION: fn_15185
-template <>
-inline __declspec(noinline) std::function<void()>& std::function<void()>::operator=(const function& _Right) {
-  function(_Right).swap(*this);
-  return *this;
-}
+template __declspec(noinline) std::function<void()>& std::function<void()>::operator=(const std::function<void()>&);
 
 template std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const std::function<void(CUIListItem*)>&);
 template void CUIListBoxEx<ExchangeUI::CUIItem, ExchangeUI::CItemData>::SetOnSelect(std::function<void(ExchangeUI::CUIItem*, const ExchangeUI::CItemData&)>);

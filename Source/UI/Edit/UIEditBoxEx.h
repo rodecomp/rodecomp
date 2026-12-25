@@ -117,4 +117,10 @@ public:
   /* 00A0 */ std::function<void()> onSubmit;
 };
 
+// OFFSET: 0x00A63B90
+// FUNCTION: fn_16440
+inline void CUIEditBoxEx::SetOnSubmit(std::function<void()> handler) {
+  this->onSubmit = handler;
+}
+
 #endif

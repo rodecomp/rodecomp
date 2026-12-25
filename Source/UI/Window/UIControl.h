@@ -382,6 +382,10 @@ public:
   void SetMask(char value);
   void SetText(const std::string& text);
   void SetTextColor(std::uint32_t color);
+  // INLINED
+  void SetOnSubmit(std::function<void()> handler) {
+    this->onSubmit = handler;
+  }
 
   /* 0080 */ std::uint32_t backgroundColor;
   /* 0084 */ std::uint32_t borderColor;

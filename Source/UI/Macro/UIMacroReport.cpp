@@ -137,11 +137,6 @@ static void SetClickHandler(CUIImageButton* button, std::function<void()> handle
   button->onClick = handler;
 }
 
-// INLINED
-static void SetSubmitHandler(CUIEditBox* edit, std::function<void()> handler) {
-  edit->onSubmit = handler;
-}
-
 // OFFSET: 0x00A44240
 // FUNCTION: fn_16053
 void CUIMacroReport::OnCreate(int width, int height) {
@@ -215,7 +210,7 @@ void CUIMacroReport::OnCreate(int width, int height) {
   this->m_messageEdit->SetBorderWidth(1);
   this->m_messageEdit->SetMaximum(100);
   this->m_messageEdit->SetEditBounds(0, 5, 0, 0);
-  SetSubmitHandler(this->m_messageEdit, [this]() { this->OnEditSubmit(); });
+  this->m_messageEdit->SetOnSubmit([this]() { this->OnEditSubmit(); });
   this->AddChild(this->m_messageEdit);
 
   this->firstTypeText = new CUIStaticText();

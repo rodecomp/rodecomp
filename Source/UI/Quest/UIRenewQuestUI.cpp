@@ -439,12 +439,6 @@ void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::OnCreate(int width
   this->AddChild(this->scrollBar);
 }
 
-// OFFSET: 0x00A63B90
-// FUNCTION: fn_16440
-void CUIEditBoxEx::SetOnSubmit(std::function<void()> handler) {
-  this->onSubmit = handler;
-}
-
 // OFFSET: 0x00A67190
 // FUNCTION: fn_46607
 void RenewQuestUI::CUIQuestItem::OpenQuestInfo() {

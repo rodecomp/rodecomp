@@ -648,11 +648,6 @@ void ExchangeUI::CUIItem::OnCreate(int width, int height) {
   this->AddChild(this->itemNameText);
 }
 
-// INLINED
-static void SetSubmitHandler(CUIEditBoxEx* edit, std::function<void()> handler) {
-  edit->onSubmit = handler;
-}
-
 // OFFSET: 0x00A103F0
 // FUNCTION: fn_15191
 void CUIExchangeUI::OnCreate(int width, int height) {
@@ -846,7 +841,7 @@ void CUIExchangeUI::OnCreate(int width, int height) {
   zenyEditRef->SetEditBounds(0, 0, 0, 0);
   zenyEditRef->SetMask(0);
   zenyEditRef->SetAlignment(0);
-  SetSubmitHandler(this->zenyEdit, [this]() { this->OnEditSubmit(); });
+  this->zenyEdit->SetOnSubmit([this]() { this->OnEditSubmit(); });
   this->AddChild(this->zenyEdit);
 
   ExchangeUI::CItemListBox* secondList = new ExchangeUI::CItemListBox();
