@@ -102,12 +102,6 @@ static CItemDBToIDMgr* EnsureItemDbMgr() {
 }
 
 // INLINED
-template <typename... Args>
-static void ShowFormattedError(const char* format, Args... args) {
-  ShowErrorDialog(FormatOwnedString(format, args...).c_str(), 0);
-}
-
-// INLINED
 static void TrimTrailingNewline(std::string& text) {
   if (!text.empty() && text.at(text.size() - 1) == '\n') {
     text.erase(text.size() - 1);
@@ -135,7 +129,7 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_isstring(state, -1) != 0) {
         info.baseItem = EnsureItemDbMgr()->GetItemID(lua_tostring(state, -1));
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find BaseItem", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find BaseItem", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -144,7 +138,7 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_isstring(state, -1) != 0) {
         info.resultItem = EnsureItemDbMgr()->GetItemID(lua_tostring(state, -1));
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find ResultItem", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find ResultItem", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -154,7 +148,7 @@ void CItemReformMgr::LoadReformInfo() {
         lua_pushnil(state);
         while (lua_next(state, -2) != 0) {
           if (this->m_maxMaterials <= info.materials.size()) {
-            ShowFormattedError("Num of ReformInfo[ %I64u ].Material can't be more than %u", reformId, this->m_maxMaterials);
+            ShowErrorDialog(FormatOwnedString("Num of ReformInfo[ %I64u ].Material can't be more than %u", reformId, this->m_maxMaterials).c_str(), 0);
           }
 
           const int materialId = EnsureItemDbMgr()->GetItemID(lua_tostring(state, -2));
@@ -163,7 +157,7 @@ void CItemReformMgr::LoadReformInfo() {
           lua_pop(state, 1);
         }
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find Material", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find Material", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -172,11 +166,11 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_isnumber(state, -1) != 0) {
         const std::int64_t needRefineMin = lua_tointeger(state, -1);
         if (needRefineMin < 0) {
-          ShowFormattedError("ReformInfo[ %I64u ].NeedRefineMin can't be less than 0", reformId);
+          ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ].NeedRefineMin can't be less than 0", reformId).c_str(), 0);
         }
         info.needRefineMin = needRefineMin;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find NeedRefineMin", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find NeedRefineMin", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -185,11 +179,11 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_isnumber(state, -1) != 0) {
         const std::int64_t needRefineMax = lua_tointeger(state, -1);
         if (info.needRefineMin > needRefineMax || needRefineMax > 20) {
-          ShowFormattedError("ReformInfo[ %I64u ].needRefineMax must be between needRefineMin and 20", reformId);
+          ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ].needRefineMax must be between needRefineMin and 20", reformId).c_str(), 0);
         }
         info.needRefineMax = needRefineMax;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find NeedRefineMax", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find NeedRefineMax", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -198,11 +192,11 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_isnumber(state, -1) != 0) {
         const std::int64_t needOptionNumMin = lua_tointeger(state, -1);
         if (needOptionNumMin < 0) {
-          ShowFormattedError("ReformInfo[ %I64u ].needRanOptNum can't be less than 0", reformId);
+          ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ].needRanOptNum can't be less than 0", reformId).c_str(), 0);
         }
         info.needOptionNumMin = needOptionNumMin;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find NeedOptionNumMin", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find NeedOptionNumMin", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -211,7 +205,7 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_type(state, -1) == LUA_TBOOLEAN) {
         info.isEmptySocket = lua_toboolean(state, -1) > 0;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find IsEmptySocket", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find IsEmptySocket", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -220,11 +214,11 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_isnumber(state, -1) != 0) {
         const std::int64_t changeRefineValue = lua_tointeger(state, -1);
         if (changeRefineValue < -20 || changeRefineValue > 20) {
-          ShowFormattedError("ReformInfo[ %I64u ].ChangeRefineValue can't be less than 0 and more than 20", reformId);
+          ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ].ChangeRefineValue can't be less than 0 and more than 20", reformId).c_str(), 0);
         }
         info.changeRefineValue = changeRefineValue;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find ChangeRefineValue", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find ChangeRefineValue", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -238,7 +232,7 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_type(state, -1) == LUA_TBOOLEAN) {
         info.preserveSocketItem = lua_toboolean(state, -1) > 0;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find PreserveSocketItem", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find PreserveSocketItem", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -247,7 +241,7 @@ void CItemReformMgr::LoadReformInfo() {
       if (lua_type(state, -1) == LUA_TBOOLEAN) {
         info.preserveGrade = lua_toboolean(state, -1) > 0;
       } else {
-        ShowFormattedError("ReformInfo[ %I64u ] : Can't find PreserveGrade", reformId);
+        ShowErrorDialog(FormatOwnedString("ReformInfo[ %I64u ] : Can't find PreserveGrade", reformId).c_str(), 0);
       }
       lua_pop(state, 1);
 
@@ -293,10 +287,9 @@ void CItemReformMgr::LoadReformItemList() {
 
     lua_pushnil(state);
     while (lua_next(state, -2) != 0) {
-      const auto end = this->m_reformInfo.end();
       const std::uint64_t reformId = static_cast<std::uint32_t>(lua_tointeger(state, -1));
-      if (end == this->m_reformInfo.find(reformId)) {
-        ShowFormattedError("ReformItemList[ %s ] : Can't find [ %I64u ] in ReformInfo", itemName.c_str(), reformId);
+      if (this->m_reformInfo.end() == this->m_reformInfo.find(reformId)) {
+        ShowErrorDialog(FormatOwnedString("ReformItemList[ %s ] : Can't find [ %I64u ] in ReformInfo", itemName.c_str(), reformId).c_str(), 0);
       } else {
         this->m_reformItemList[itemId].push_back(reformId);
       }
