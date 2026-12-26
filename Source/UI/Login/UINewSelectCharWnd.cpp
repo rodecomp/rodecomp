@@ -225,7 +225,10 @@ void UINewSelectCharWnd::DrawServiceText(int slot) {
   if (g_session.m_premiumSlotCount > 0 && slot >= g_session.m_normalSlotCount && slot < g_session.m_normalSlotCount + g_session.m_premiumSlotCount) {
     this->DrawTextAt(column * 163 + 136, 50, "Premium ", 0, 1, 15, 0xFF, 0, 0);
     this->DrawTextAt(column * 163 + 142, 63, "Service", 0, 1, 15, 0xFF, 0, 0);
-  } else if (g_session.m_billingSlotCount > 0 && slot >= g_session.m_normalSlotCount + g_session.m_premiumSlotCount && slot < g_session.m_billingSlotCount + g_session.m_normalSlotCount + g_session.m_premiumSlotCount) {
+  } else if (
+    g_session.m_billingSlotCount > 0 && slot >= g_session.m_normalSlotCount + g_session.m_premiumSlotCount &&
+    slot < g_session.m_billingSlotCount + g_session.m_normalSlotCount + g_session.m_premiumSlotCount
+  ) {
     this->DrawTextAt(column * 163 + 136, 50, "Billing ", 0, 1, 15, 0xFF, 0, 0);
     this->DrawTextAt(column * 163 + 142, 63, "Service", 0, 1, 15, 0xFF, 0, 0);
   }
@@ -636,7 +639,9 @@ void UINewSelectCharWnd::OnProcess() {
 // OFFSET: 0x007D77D0
 // FUNCTION: fn_09594
 int UINewSelectCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
-  if (g_windowMgr.secondPasswordEditWnd != nullptr || g_windowMgr.secondPasswordInputWnd != nullptr || g_windowMgr.LookupWindow(WID_NEWMAKECHARWND) != nullptr) {
+  if (
+    g_windowMgr.secondPasswordEditWnd != nullptr || g_windowMgr.secondPasswordInputWnd != nullptr || g_windowMgr.LookupWindow(WID_NEWMAKECHARWND) != nullptr
+  ) {
     return 0;
   }
 

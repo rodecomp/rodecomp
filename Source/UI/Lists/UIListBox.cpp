@@ -228,7 +228,10 @@ void UIChatHisBox3::AddText(const char* text, unsigned long color) {
   int mode = LINK_WRAP_WITH_BREAKS;
   const auto* bytes = reinterpret_cast<const unsigned char*>(text);
 
-  if (_mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str())) || _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagEnd.c_str()))) {
+  if (
+    _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str())) ||
+    _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagEnd.c_str()))
+  ) {
     this->AddItemLinkLine(text, color, reinterpret_cast<int>(&mode));
   } else if (GetNavigationLinkParser()->HasLink(std::string(text))) {
     this->AddNavigationLinkLine(text, color, reinterpret_cast<int>(&mode));
@@ -270,7 +273,10 @@ void UIChatHisBox::AddText(const char* text, unsigned long color, const char* st
 
   const auto* bytes = reinterpret_cast<const unsigned char*>(text);
 
-  if (_mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str())) || _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagEnd.c_str()))) {
+  if (
+    _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagBegin.c_str())) ||
+    _mbsstr(bytes, reinterpret_cast<const unsigned char*>(g_itemLinkTagEnd.c_str()))
+  ) {
     int mode = LINK_WRAP_PIXEL_TEXT;
     this->AddItemLinkLine(text, color, reinterpret_cast<int>(&mode));
   } else if (GetNavigationLinkParser()->HasLink(std::string(text))) {

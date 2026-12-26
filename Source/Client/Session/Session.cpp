@@ -4112,7 +4112,12 @@ void CSession::Init() {
   GetModuleFileNameA(nullptr, modulePath, MAX_PATH);
   const char* fileName = std::strrchr(modulePath, '\\') + 1;
   std::strncpy(directory, modulePath, std::strlen(modulePath) - std::strlen(fileName));
-  if (HKEY key; RegCreateKeyExA(HKEY_CURRENT_USER, OBFUSCATE_ARRAY_TEXT("Software\\Gravity\\RagnarokOnline", 0x2FE993D1DDE1F197ULL, char), 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, nullptr) == ERROR_SUCCESS) {
+  if (
+    HKEY key; RegCreateKeyExA(
+                HKEY_CURRENT_USER, OBFUSCATE_ARRAY_TEXT("Software\\Gravity\\RagnarokOnline", 0x2FE993D1DDE1F197ULL, char), 0, nullptr, 0, KEY_ALL_ACCESS,
+                nullptr, &key, nullptr
+              ) == ERROR_SUCCESS
+  ) {
     std::string valueName = OBFUSCATE_ARRAY_TEXT("RagPath", 0xE7978FB5A94DD7FDULL, char);
     if (g_serviceMode == ServerSakray) {
       std::string sakrayValueName = OBFUSCATE_ARRAY_TEXT("SakrayPath", 0xB7FD8F670FC7B96BULL, char);

@@ -1345,11 +1345,18 @@ void CSkillAction_RA_UNLIMIT::OnSkillEffect(int level, CGameActor* source, CGame
 void CSkillAction_AG_ENERGY_CONVERSION::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_conversion_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_conversion_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_conversion_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("energy_conversion_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1360,11 +1367,17 @@ void CSkillAction_AG_ENERGY_CONVERSION::OnSkillCast(int level, CGameActor* sourc
 void CSkillAction_CD_DIVINUS_FLOS::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("divinus_flos_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("divinus_flos_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("divinus_flos_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("divinus_flos_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1435,11 +1448,18 @@ void CSkillAction_SHC_CROSS_SLASH::OnSkillDamage(CGameActor* source, CGameActor*
 void CSkillAction_SHC_DANCING_KNIFE::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dancing_knife_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dancing_knife_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dancing_knife_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dancing_knife_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1459,7 +1479,10 @@ void CSkillAction_SHC_DANCING_KNIFE::OnSkillDamage(CGameActor* source, CGameActo
 void CSkillAction_SHC_SHADOW_EXCEED::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shadow_exceed_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shadow_exceed_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1503,11 +1526,17 @@ void CSkillAction_ABC_CHASING_BREAK::OnSkillEffect(int level, CGameActor* source
 void CSkillAction_ABC_CHASING_SHOT::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("chasing_shot_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("chasing_shot_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("chasing_shot_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("chasing_shot_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1568,11 +1597,17 @@ void CSkillAction_ABC_HIT_AND_SLIDING::OnSkillDamage(CGameActor* source, CGameAc
 void CSkillAction_ABC_ABYSS_FLAME::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("abyss_flame_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("abyss_flame_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("abyss_flame_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("abyss_flame_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1619,7 +1654,10 @@ void CSkillAction_ABC_ABYSS_FLAME_ATK::OnSkillDamage(CGameActor* source, CGameAc
 void CSkillAction_EM_PSYCHIC_STREAM::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("psychic_stream_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("psychic_stream_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1650,11 +1688,18 @@ void CSkillAction_EM_PSYCHIC_STREAM::OnSkillDamage(CGameActor* source, CGameActo
 void CSkillAction_IQ_BLAZING_FLAME_BLAST::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("blazing_flame_blast_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("blazing_flame_blast_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("blazing_flame_blast_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("blazing_flame_blast_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -1707,11 +1752,17 @@ void CEfstAction_GenderChange::OnEfstBegin(int efstId, int value, int argument3,
   }
 
   CEffectMgr* effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+  if (
+    CEffect* effect =
+      effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+  ) {
     effect->SetScale(1.5f);
   }
   effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change_loop"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+  if (
+    CEffect* effect =
+      effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change_loop"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+  ) {
     effect->SetScale(1.5f);
   }
 }
@@ -1728,7 +1779,10 @@ void CEfstAction_GenderChange::OnEfstEnd(int efstId, int argument2, int argument
   effects = g_effectMgr;
   effects->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change_cast"));
   effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+  if (
+    CEffect* effect =
+      effects->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("gender_change"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+  ) {
     effect->SetScale(1.5f);
   }
 }
@@ -1777,7 +1831,10 @@ void CSkillAction_SHC_SHADOW_STAB::OnSkillEffect(int level, CGameActor* source, 
     &source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values
   );
   CEffectMgr* effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shadow_stab"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+  if (
+    CEffect* effect =
+      effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shadow_stab"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+  ) {
     effect->SetAngle(angle);
   }
 }
@@ -1817,7 +1874,10 @@ void CSkillAction_IQ_BLAZING_FLAME_BLAST::OnSkillEffect(int level, CGameActor* s
 
   const float scale = source->attackMotion * source->render.speed * 16.0f;
   CEffectMgr* effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("blazing_flame_blast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+  if (
+    CEffect* effect =
+      effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("blazing_flame_blast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+  ) {
     effect->SetDelay(static_cast<int>(scale));
   }
 }
@@ -2350,20 +2410,33 @@ void CSkillAction_DK_SERVANT_W_PHANTOM::OnSkillHit(CGameActor* source, CGameActo
     effects = g_effectMgr;
     effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_phantom_down"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servantweapon_hit_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servantweapon_hit_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetDelay(duration);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servantweapon_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servantweapon_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetDelay(duration);
     }
   } else {
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_phantom_sub_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect = effects->Spawn(
+        target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_phantom_sub_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )
+    ) {
       effect->SetDelay(duration);
     }
     effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_phantom_sub"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_phantom_sub"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetDelay(duration);
     }
   }
@@ -2383,7 +2456,11 @@ void CSkillAction_DK_SERVANT_W_DEMOL::OnSkillHit(CGameActor* source, CGameActor*
   if (source) {
     const int duration = static_cast<int>(source->render.speed * 100.0f + 100.0f);
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_demolition_collect"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("servant_demolition_collect"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )
+    ) {
       effect->SetDelay(duration);
     }
   }
@@ -2467,7 +2544,10 @@ void CSkillAction_DK_MADNESS_CRUSHER::OnSkillDamage(CGameActor* source, CGameAct
 void CSkillAction_DK_DRAGONIC_PIERCE::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dragonic_pierce_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dragonic_pierce_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -2532,7 +2612,10 @@ void CSkillAction_DK_DRAGONIC_PIERCE::OnSkillEffect(int level, CGameActor* sourc
   }
 
   effects = g_effectMgr;
-  if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dragonic_pierce_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+  if (
+    CEffect* effect =
+      effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("dragonic_pierce_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+  ) {
     effect->SetDelay(static_cast<int>(scale));
   }
 }

@@ -174,7 +174,10 @@ bool CSkillAction_WH_CRESCIVE_BOLT::SuppressAttackSkillArrow() {
 void CSkillAction_WH_CRESCIVE_BOLT::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("crescivebolt_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("crescivebolt_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }
@@ -185,7 +188,10 @@ void CSkillAction_WH_CRESCIVE_BOLT::OnSkillCast(int level, CGameActor* source) {
 void CSkillAction_WH_CRESCIVE_BOLT::OnSkillHit(CGameActor* source, CGameActor* target, CRenderObject* targetSkill) {
   if (source && target) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("crescivebolt"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("crescivebolt"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
       effect->SetAngle(angle + 180.0f);
       effect->SetDelay(static_cast<int>(source->attackMotion * source->render.speed * 16.0f));
@@ -207,7 +213,10 @@ void CSkillAction_WH_CRESCIVE_BOLT::OnSkillDamage(CGameActor* source, CGameActor
 void CSkillAction_WH_WILD_WALK::OnSkillCast(int level, CGameActor* source) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
@@ -233,7 +242,10 @@ void CSkillAction_WH_WILD_WALK::OnSkillEffect(int level, CGameActor* source, CGa
 void CSkillAction_WH_WILD_WALK::OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) {
   if (source && target) {
     CEffectMgr* effects = g_effectMgr;
-    if (CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
       effect->SetAngle(angle);
     }

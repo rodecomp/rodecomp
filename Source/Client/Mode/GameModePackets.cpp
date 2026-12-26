@@ -11162,7 +11162,10 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     PushSkillFailureNotice(packet->value);
     break;
   case USESKILL_FAIL:
-    if (packet->skillId == WL_TETRAVORTEX || packet->skillId == WL_TETRAVORTEX_FIRE || packet->skillId == WL_TETRAVORTEX_WATER || packet->skillId == WL_TETRAVORTEX_WIND || packet->skillId == WL_TETRAVORTEX_GROUND) {
+    if (
+      packet->skillId == WL_TETRAVORTEX || packet->skillId == WL_TETRAVORTEX_FIRE || packet->skillId == WL_TETRAVORTEX_WATER ||
+      packet->skillId == WL_TETRAVORTEX_WIND || packet->skillId == WL_TETRAVORTEX_GROUND
+    ) {
       this->scene->player->SendMsg(nullptr, AM_EFFECT_LOOP_COUNT, EF_CHOOKGI_FIRE, DRIFTING_ORB_IDLE, 0, 0, 0, 0);
       this->scene->player->SendMsg(nullptr, AM_EFFECT_LOOP_COUNT, EF_CHOOKGI_WIND, DRIFTING_ORB_IDLE, 0, 0, 0, 0);
       this->scene->player->SendMsg(nullptr, AM_EFFECT_LOOP_COUNT, EF_CHOOKGI_WATER, DRIFTING_ORB_IDLE, 0, 0, 0, 0);
@@ -12239,7 +12242,10 @@ void CGameMode::ReceiveActorAction(
     }
   }
 
-  if (actor->render.state == ST_STAND && static_cast<CGameActor*>(actor)->hitTargetAid != targetAid && act.type != DMG_PICKUP_ITEM && act.type != DMG_SIT_DOWN && act.type != DMG_STAND_UP) {
+  if (
+    actor->render.state == ST_STAND && static_cast<CGameActor*>(actor)->hitTargetAid != targetAid && act.type != DMG_PICKUP_ITEM && act.type != DMG_SIT_DOWN &&
+    act.type != DMG_STAND_UP
+  ) {
     if (sourceAid == g_session.m_aid) {
       CGameActor* const pet = this->scene->GetGameActorByAID(g_session.petGid);
       if (pet != nullptr) {
@@ -24405,7 +24411,10 @@ void CGameMode::ReceiveNpcSpriteChange(const unsigned char* data) {
 // FUNCTION: fn_48550
 void CGameMode::ReceiveMonsterInfo(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_MONSTER_INFO*>(data);
-  if (packet->monsterId != JT_ARCHER_GUARDIAN && packet->monsterId != JT_KNIGHT_GUARDIAN && packet->monsterId != JT_SOLDIER_GUARDIAN && packet->monsterId != JT_SWORD_GUARDIAN && packet->monsterId != JT_BOW_GUARDIAN) {
+  if (
+    packet->monsterId != JT_ARCHER_GUARDIAN && packet->monsterId != JT_KNIGHT_GUARDIAN && packet->monsterId != JT_SOLDIER_GUARDIAN &&
+    packet->monsterId != JT_SWORD_GUARDIAN && packet->monsterId != JT_BOW_GUARDIAN
+  ) {
     g_windowMgr.EnsureWindow(WID_MONSTERINFOWND)->SendMsg(nullptr, UM_SET_MONSTER_INFO, reinterpret_cast<std::intptr_t>(data), 0, 0, 0);
   }
 }

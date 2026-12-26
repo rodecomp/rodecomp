@@ -460,12 +460,18 @@ void CLoginMode::Hc_Ack_Change_CharName(const char* data) {
     }
     return;
   case CHARACTER_RENAME_IN_GUILD:
-    if (g_windowMgr.Confirm(LookupMessage(MSI_FAILED_RENAME_BELONGS_TO_GUILD), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) == ID_OK && g_windowMgr.changeNameWnd) {
+    if (
+      g_windowMgr.Confirm(LookupMessage(MSI_FAILED_RENAME_BELONGS_TO_GUILD), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) == ID_OK &&
+      g_windowMgr.changeNameWnd
+    ) {
       g_windowMgr.CloseWindow(WID_CHANGENAMEWND);
     }
     return;
   case CHARACTER_RENAME_IN_PARTY:
-    if (g_windowMgr.Confirm(LookupMessage(MSI_FAILED_RENAME_BELONGS_TO_PARTY), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) == ID_OK && g_windowMgr.changeNameWnd) {
+    if (
+      g_windowMgr.Confirm(LookupMessage(MSI_FAILED_RENAME_BELONGS_TO_PARTY), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) == ID_OK &&
+      g_windowMgr.changeNameWnd
+    ) {
       g_windowMgr.CloseWindow(WID_CHANGENAMEWND);
     }
     return;
@@ -1363,7 +1369,10 @@ void CLoginMode::CheckConnectionTimeout(int value) {
   case LOGIN_STATE_CONNECT_CHARACTER_SERVER:
     if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x13880) {
       GetRagConnection().Close();
-      if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+      if (
+        g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) !=
+        ID_CONNECTION_FAILED_UNUSED_269
+      ) {
         this->otpStarted = timeGetTime();
         g_charServerAccountIdPending = 0;
         this->pendingCursorType = LOGIN_STATE_LOGIN;
@@ -1373,7 +1382,10 @@ void CLoginMode::CheckConnectionTimeout(int value) {
   case LOGIN_STATE_CONNECT_ZONE_SERVER:
     if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x3A98) {
       GetRagConnection().Close();
-      if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+      if (
+        g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) !=
+        ID_CONNECTION_FAILED_UNUSED_269
+      ) {
         this->otpStarted = timeGetTime();
         g_charServerAccountIdPending = 0;
         this->pendingCursorType = LOGIN_STATE_LOGIN;
@@ -1383,7 +1395,10 @@ void CLoginMode::CheckConnectionTimeout(int value) {
   case LOGIN_STATE_SELECT_SERVER:
     if (static_cast<int>(timeGetTime()) > this->otpStarted + 0x3A98) {
       GetRagConnection().Close();
-      if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+      if (
+        g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) !=
+        ID_CONNECTION_FAILED_UNUSED_269
+      ) {
         g_modeMgr.Quit();
       }
     }
@@ -3119,7 +3134,9 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
   switch (event) {
   case MM_SOCKETERROR:
     GetRagConnection().Close();
-    if (g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+    if (
+      g_windowMgr.Confirm(LookupMessage(MSI_UNABLE_TO_CONNECT_SERVER), MESSAGE_BOX_OK, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269
+    ) {
       g_charServerAccountIdPending = 0;
       this->pendingCursorType = LOGIN_STATE_LOGIN;
     }
@@ -3373,7 +3390,9 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
     break;
   case LMM_DISCONNECT_ACSVR:
     GetRagConnection().Close();
-    if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
+    if (
+      g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269
+    ) {
       this->otpStarted = timeGetTime();
       g_charServerAccountIdPending = 0;
       this->pendingCursorType = LOGIN_STATE_LOGIN;

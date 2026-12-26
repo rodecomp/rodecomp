@@ -229,12 +229,18 @@ bool FuncDrawWNDChar::DrawOnTop() {
 
     bool drawOnTop = true;
     int layer = ridden;
-    if (g_session.m_hotkeyScript->Call(std::string("_New_DrawOnTop", 14), "ddddd>bd", this->m_robe, this->m_sex, ridden, this->m_action, this->m_motion, &drawOnTop, &layer) == 1) {
+    if (
+      g_session.m_hotkeyScript->Call(
+        std::string("_New_DrawOnTop", 14), "ddddd>bd", this->m_robe, this->m_sex, ridden, this->m_action, this->m_motion, &drawOnTop, &layer
+      ) == 1
+    ) {
       return drawOnTop;
     }
   } else {
     bool drawOnTop = true;
-    if (g_session.m_hotkeyScript->Call(std::string("DrawOnTop", 9), "ddddd>b", this->m_robe, this->m_sex, job, this->m_action, this->m_motion, &drawOnTop) == 1) {
+    if (
+      g_session.m_hotkeyScript->Call(std::string("DrawOnTop", 9), "ddddd>b", this->m_robe, this->m_sex, job, this->m_action, this->m_motion, &drawOnTop) == 1
+    ) {
       return drawOnTop;
     }
   }

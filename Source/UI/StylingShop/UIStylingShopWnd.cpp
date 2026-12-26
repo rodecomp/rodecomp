@@ -1279,7 +1279,10 @@ void UIMyStyleWnd::SaveLikeList() {
     for (int i = 0; i < size; ++i) {
       switch (data[i]) {
       case '*':
-        if (_mbsstr(reinterpret_cast<const unsigned char*>(characterName), reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) != nullptr || style.slotNum > 2) {
+        if (
+          _mbsstr(reinterpret_cast<const unsigned char*>(characterName), reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) != nullptr ||
+          style.slotNum > 2
+        ) {
           break;
         }
         {
@@ -1559,7 +1562,10 @@ int UIStylingShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argum
   case STYLINGSHOP_TAB_ACCESSORY:
   case STYLINGSHOP_LAYOUT_2ND_COSTUME:
   case STYLINGSHOP_TAB_COSTUME_CHANGE:
-    if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) || g_session.IsTreeGroupTwo(g_session.GetDisplayJob()) || argument1 != STYLINGSHOP_TAB_COSTUME_CHANGE) {
+    if (
+      g_session.IsTreeGroupThree(g_session.GetDisplayJob()) || g_session.IsTreeGroupTwo(g_session.GetDisplayJob()) ||
+      argument1 != STYLINGSHOP_TAB_COSTUME_CHANGE
+    ) {
       std::map<UIWindow*, UIStylingshopTabParentWnd*>::iterator it;
       for (it = this->m_tabs.begin(); it != this->m_tabs.end(); ++it) {
         if (it->second->geometry.visible == 1) {
@@ -2153,7 +2159,10 @@ void UIMyStyleWnd::LoadLikeList() {
     for (int i = 0; i < size; ++i) {
       switch (data[i]) {
       case '*': {
-        if (_mbsstr(reinterpret_cast<const unsigned char*>(characterName), reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) == nullptr || style.slotNum > 2) {
+        if (
+          _mbsstr(reinterpret_cast<const unsigned char*>(characterName), reinterpret_cast<const unsigned char*>(g_session.DecodePlayerName())) == nullptr ||
+          style.slotNum > 2
+        ) {
           break;
         }
 

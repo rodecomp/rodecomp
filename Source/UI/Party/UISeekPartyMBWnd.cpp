@@ -428,7 +428,11 @@ void UISeekPartyMBWnd::LoadRegionMaps() {
     MapInfo mapInfo = {};
     std::vector<SeekPartyMapEntry> maps;
     for (int index = 1;; ++index) {
-      if (g_session.m_hotkeyScript->Call("queryMapInfo", "dd>ddsddd", region, index, &mapInfo.id, &mapInfo.level, &mapInfo.name, &mapInfo.red, &mapInfo.green, &mapInfo.blue)) {
+      if (
+        g_session.m_hotkeyScript->Call(
+          "queryMapInfo", "dd>ddsddd", region, index, &mapInfo.id, &mapInfo.level, &mapInfo.name, &mapInfo.red, &mapInfo.green, &mapInfo.blue
+        )
+      ) {
         if (!mapInfo.name) {
           break;
         }

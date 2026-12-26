@@ -212,7 +212,10 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->master->deltaPos = this->deltaPos2 + this->deltaPos;
   }
 
-  if ((this->pattern & 4u) != 0 && this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
+  if (
+    (this->pattern & 4u) != 0 &&
+    this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)
+  ) {
     this->pattern &= ~4u;
     this->stateCnt = this->duration - 25;
     this->speed = 0;
@@ -2691,7 +2694,10 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
     this->master->deltaPos = this->deltaPos2 + this->deltaPos;
   }
 
-  if ((this->pattern & 4u) != 0 && this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)) {
+  if (
+    (this->pattern & 4u) != 0 &&
+    this->placement.position.y > g_modeMgr.GetGameMode()->scene->terrain->Height(this->placement.position.x, this->placement.position.z)
+  ) {
     this->pattern &= ~4u;
     this->stateCnt = this->duration - 25;
     this->speed = 0;

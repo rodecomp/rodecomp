@@ -433,7 +433,10 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     case TYPE_HEAL:
     case TYPE_SCHANGE:
     case TYPE_SPECIAL:
-      if (item.GetItemId() != ITEMID_TIME_GUARDIAN_BOX || g_windowMgr.Confirm(LookupMessage(MSI_CONFIRM_TO_OPEN_EVENT_ITEM), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) != ID_NO) {
+      if (
+        item.GetItemId() != ITEMID_TIME_GUARDIAN_BOX ||
+        g_windowMgr.Confirm(LookupMessage(MSI_CONFIRM_TO_OPEN_EVENT_ITEM), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) != ID_NO
+      ) {
         mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
       }
 
@@ -1661,7 +1664,12 @@ int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
           break;
         case UM_UPPUSH:
           if (g_session.m_manner >= 0) {
-            if (g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_CONFIRM_TO_OPEN_CASH_ITEM), item.DisplayName(0).c_str()).c_str(), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0) == ID_YES) {
+            if (
+              g_windowMgr.Confirm(
+                FormatOwnedString(LookupMessage(MSI_CONFIRM_TO_OPEN_CASH_ITEM), item.DisplayName(0).c_str()).c_str(), MESSAGE_BOX_YES_NO, false, false, 0,
+                "메시지", 280, 120, 0
+              ) == ID_YES
+            ) {
               mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
             }
           }

@@ -1004,7 +1004,9 @@ int CGameMode::HandleActorPick(ActorPickInfo* pick, int result) {
     this->SetCursorAction(CURSOR_ACTION_DEFAULT);
     if (g_session.IsMercenaryJob(pick->job)) {
       CWorld* scene = this->scene;
-      if (this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid))) {
+      if (
+        this->skillId == AM_POTIONPITCHER || ((scene->isPKZone != 0 || scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid))
+      ) {
         result = MOUSE_INPUT_UNHANDLED;
         if ((this->scene->isPKZone != 0 || this->scene->isSiegeMode != 0 || g_session.m_isSiegeZone != 0) && !g_session.IsHomunAid(aid)) {
           this->SetCursorAction(CURSOR_ACTION_ATTACK);
@@ -1155,7 +1157,10 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
 
   const std::uint32_t& homunAid = g_session.m_homunAid;
   const std::uint32_t& mercenaryAid = g_session.m_mercenaryAid;
-  if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.homunAlive != 0 && g_mouse.buttons[1] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if (
+    (attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.homunAlive != 0 &&
+    g_mouse.buttons[1] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))
+  ) {
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       CGameActor* homun = this->scene->GetGameActorByAID(homunAid);
       if (homun && homun->HasActiveHomunculusAI()) {
@@ -1197,7 +1202,10 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
     return;
   }
 
-  if ((attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.mercenaryAlive != 0 && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))) {
+  if (
+    (attack || this->scene->isSiegeMode != 0) && actor->render.state != ST_DEAD && !skillMode && g_session.mercenaryAlive != 0 &&
+    g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && HIBYTE(GetAsyncKeyState(VK_MENU))
+  ) {
     if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       CGameActor* mercenary = this->scene->GetGameActorByAID(mercenaryAid);
       if (mercenary && mercenary->HasActiveMercenaryAI()) {

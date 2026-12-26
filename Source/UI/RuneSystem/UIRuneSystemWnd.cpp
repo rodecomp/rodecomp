@@ -1846,7 +1846,10 @@ int UIRune_Decom::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       break;
     case RUNE_BUTTON_DECOMPOSE:
       g_windowMgr.CloseWindow(WID_RUNESYSTEM_DECOMRESULTWND);
-      if (!CRuneSystemMgr::GetInstance()->IsRequestPending() && (!this->parent || this->parent->SendMsg(this, UM_SET_DISABLE, 50, 0, 0, 0) != 0) && this->m_ownedCount) {
+      if (
+        !CRuneSystemMgr::GetInstance()->IsRequestPending() && (!this->parent || this->parent->SendMsg(this, UM_SET_DISABLE, 50, 0, 0, 0) != 0) &&
+        this->m_ownedCount
+      ) {
         if (static_cast<float>(g_session.m_weight) > static_cast<float>(g_session.m_maxWeight) * 0.7f ||
             g_session.GetNumInventoryItems() + g_session.CountDistinctEquippedItems() + g_session.CountDistinctCostumeItems() + 8 >=
               g_session.extraInventorySlots + 100) {

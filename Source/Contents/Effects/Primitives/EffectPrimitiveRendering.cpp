@@ -5220,7 +5220,10 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
 
         this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
-        if (this->slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED || this->slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED_QUICK_FADE || this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW) {
+        if (
+          this->slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED || this->slots[ec].flag1[4] == HALO_LAYER_TIGHT_RAISED_QUICK_FADE ||
+          this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW
+        ) {
           vec1.y -= 40.0f;
           vec2.y -= 40.0f;
           vec3.y -= 40.0f;
@@ -5250,7 +5253,10 @@ __declspec(safebuffers) void CEffectPrim::RenderHaloLayers(matrix& wtm) {
           }
         }
 
-        if (this->slots[ec].flag1[4] == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW || this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW || this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW) {
+        if (
+          this->slots[ec].flag1[4] == HALO_LAYER_TIGHT_WHITE_WITH_BLUE_GLOW || this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_BLUE_GLOW ||
+          this->slots[ec].flag1[4] == HALO_LAYER_WIDE_WHITE_WITH_RED_GLOW
+        ) {
           this->slots[ec].vecBPre *= 1.1f;
           this->slots[ec].vecBNow *= 1.1f;
           this->slots[ec].vecTPre *= 1.1f;

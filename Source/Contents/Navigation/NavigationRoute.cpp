@@ -3202,7 +3202,9 @@ bool CNavigationManager::RouteToSavedTarget(std::pair<int, int> cell) {
         cost = 0;
         if ((*it)->GetLinkedCell().first == target.first && (*it)->GetLinkedCell().second == target.second) {
           cost = 1;
-        } else if (this->pathFinder.FindPath(1, (*it)->GetLinkedCell().first, (*it)->GetLinkedCell().second, 8, 8, target.first, target.second, 10, route, 15)) {
+        } else if (
+          this->pathFinder.FindPath(1, (*it)->GetLinkedCell().first, (*it)->GetLinkedCell().second, 8, 8, target.first, target.second, 10, route, 15)
+        ) {
           cost = static_cast<int>(route.points.size());
         } else {
           continue;

@@ -58,7 +58,10 @@ void CMiniPartyWndAreaMgr::BuildAvailableCells() {
     bool excluded = false;
 
     for (const RECT& rectangle : this->excluded) {
-      if (position.x < rectangle.right && position.x + g_miniPartyCellWidth > rectangle.left && position.y < rectangle.bottom && position.y + g_miniPartyCellHeight > rectangle.top) {
+      if (
+        position.x < rectangle.right && position.x + g_miniPartyCellWidth > rectangle.left && position.y < rectangle.bottom &&
+        position.y + g_miniPartyCellHeight > rectangle.top
+      ) {
         excluded = true;
         break;
       }

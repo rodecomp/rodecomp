@@ -728,7 +728,9 @@ void CGameActor::RenderMercenary(const float* matrix, int job) {
         std::uint32_t color;
         SpriteColor colorChannels;
       };
-      if (!this->PrepareSprite(index, index, distanceScale, cell, x, y, &position.x, scale, &bottomRhw, &topRhw, image, &quad, &box, &color, offsetX, offsetY, 0)) {
+      if (!this->PrepareSprite(
+            index, index, distanceScale, cell, x, y, &position.x, scale, &bottomRhw, &topRhw, image, &quad, &box, &color, offsetX, offsetY, 0
+          )) {
         continue;
       }
 
@@ -1963,7 +1965,9 @@ void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t
           preMessage = AM_MAKE_CRITICAL_EFFECT;
           kind = MET_NUMBER_CRITICAL;
           color = 0xFFFFFF00;
-        } else if ((this->GetEffectiveJob(-1) >= JT_WARPNPC && this->GetEffectiveJob(-1) < JT_MON_BEGIN) || g_session.IsMonsterClass(this->GetEffectiveJob(-1))) {
+        } else if (
+          (this->GetEffectiveJob(-1) >= JT_WARPNPC && this->GetEffectiveJob(-1) < JT_MON_BEGIN) || g_session.IsMonsterClass(this->GetEffectiveJob(-1))
+        ) {
           value = monsterValue;
           if (message == AM_ATTACKED_MANYTIMES2) {
             preMessage = AM_MAKE_BLUE_EFFECT;

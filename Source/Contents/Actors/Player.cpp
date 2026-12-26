@@ -923,7 +923,9 @@ void CPc::DrawRobe(bool drawOnTop, int, int* order, const float* position, float
   }
 
   if (this->IsDrawOnTop() == drawOnTop) {
-    if (this->sex == 0 && (this->GetEffectiveJob(-1) == JT_MADOGEAR || this->GetEffectiveJob(-1) == JT_MADOGEAR_H || this->GetEffectiveJob(-1) == JT_MADOGEAR_B)) {
+    if (
+      this->sex == 0 && (this->GetEffectiveJob(-1) == JT_MADOGEAR || this->GetEffectiveJob(-1) == JT_MADOGEAR_H || this->GetEffectiveJob(-1) == JT_MADOGEAR_B)
+    ) {
       return;
     }
 

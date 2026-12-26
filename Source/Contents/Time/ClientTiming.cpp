@@ -302,7 +302,10 @@ void CSession::LoadRobeAlpha() {
     alpha.to = 0;
     LuaScript* script = this->m_hotkeyScript;
 
-    if (!script->Call(OBFUSCATE_SOURCE_TEXT("querytransparentiteminfo", 0xD51953E763B94747ULL), OBFUSCATE_TEXT("d>dddd", 0x6373E5456BAD7B71ULL), index, &robeId, &alpha.from, &alpha.to, &alpha.period)) {
+    if (!script->Call(
+          OBFUSCATE_SOURCE_TEXT("querytransparentiteminfo", 0xD51953E763B94747ULL), OBFUSCATE_TEXT("d>dddd", 0x6373E5456BAD7B71ULL), index, &robeId,
+          &alpha.from, &alpha.to, &alpha.period
+        )) {
       char message[260];
       std::memset(message, 0, sizeof(message));
       std::sprintf(message, OBFUSCATE_SOURCE_TEXT("querytransparentiteminfo // %d 읽기 실패", 0x6BE143F5D31307DBULL), index);

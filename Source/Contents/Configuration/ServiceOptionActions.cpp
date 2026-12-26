@@ -230,7 +230,9 @@ static int FacingDirection(float angle) {
 // OFFSET: 0x006C42B0
 // FUNCTION: fn_06354
 void ToggleSitStand() {
-  if (std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) { return effect.id == EFST_SUHIDE; }) != g_activeSkillEffects.end()) {
+  if (std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
+        return effect.id == EFST_SUHIDE;
+      }) != g_activeSkillEffects.end()) {
     return;
   }
 

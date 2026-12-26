@@ -1597,7 +1597,10 @@ int CSession::GetMapProperty0F() const {
 // OFFSET: 0x00E1DB20
 // FUNCTION: fn_23868
 bool CSession::IsEquipItemType(int type) const {
-  if (type == TYPE_ARMOR || type == TYPE_ARMORTM || type == TYPE_ARMORTB || type == TYPE_ARMORMB || type == TYPE_ARMORTMB || type == TYPE_WEAPON || type == TYPE_BOW || type == TYPE_BOTHHAND || type == TYPE_GUN) {
+  if (
+    type == TYPE_ARMOR || type == TYPE_ARMORTM || type == TYPE_ARMORTB || type == TYPE_ARMORMB || type == TYPE_ARMORTMB || type == TYPE_WEAPON ||
+    type == TYPE_BOW || type == TYPE_BOTHHAND || type == TYPE_GUN
+  ) {
     return true;
   }
   return false;
@@ -1606,7 +1609,10 @@ bool CSession::IsEquipItemType(int type) const {
 // OFFSET: 0x00E1DB60
 // FUNCTION: fn_23869
 bool CSession::IsMiscItemType(int type) const {
-  if (type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+  if (
+    type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON ||
+    type == TYPE_CANNONBALL
+  ) {
     return true;
   }
   return false;

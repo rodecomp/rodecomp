@@ -2927,7 +2927,10 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     }
     if (this->scene->player->render.state == ST_SIT) {
       const int itemId = item.GetItemId();
-        if (itemId == ITEMID_WING_OF_FLY || itemId == ITEMID_WING_OF_BUTTERFLY || itemId == ITEMID_MAGNIFIER || itemId == ITEMID_ANODYNE || itemId == ITEMID_ALOEBERA || itemId == ITEMID_ANODYNE_B) {
+      if (
+        itemId == ITEMID_WING_OF_FLY || itemId == ITEMID_WING_OF_BUTTERFLY || itemId == ITEMID_MAGNIFIER || itemId == ITEMID_ANODYNE ||
+        itemId == ITEMID_ALOEBERA || itemId == ITEMID_ANODYNE_B
+      ) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANT_USE_WHEN_SITDOWN)), 0xFF, 0, 0, 0);
         break;
       }
@@ -8043,17 +8046,29 @@ void CGameMode::PlayItemUseEffect(int itemId, std::uint32_t aid) {
     break;
   }
 
-  if ((itemId >= ITEMID_STR_DISH01 && itemId <= ITEMID_STR_DISH05) || (itemId >= ITEMID_STR_DISH06 && itemId <= ITEMID_STR_DISH10) || itemId == ITEMID_STR_DISH10_) {
+  if (
+    (itemId >= ITEMID_STR_DISH01 && itemId <= ITEMID_STR_DISH05) || (itemId >= ITEMID_STR_DISH06 && itemId <= ITEMID_STR_DISH10) || itemId == ITEMID_STR_DISH10_
+  ) {
     effectId = EF_FOOD01;
-  } else if ((itemId >= ITEMID_INT_DISH01 && itemId <= ITEMID_INT_DISH05) || (itemId >= ITEMID_INT_DISH06 && itemId <= ITEMID_INT_DISH10) || itemId == ITEMID_INT_DISH10_) {
+  } else if (
+    (itemId >= ITEMID_INT_DISH01 && itemId <= ITEMID_INT_DISH05) || (itemId >= ITEMID_INT_DISH06 && itemId <= ITEMID_INT_DISH10) || itemId == ITEMID_INT_DISH10_
+  ) {
     effectId = EF_FOOD02;
-  } else if ((itemId >= ITEMID_VIT_DISH01 && itemId <= ITEMID_VIT_DISH05) || (itemId >= ITEMID_VIT_DISH06 && itemId <= ITEMID_VIT_DISH10) || itemId == ITEMID_VIT_DISH10_) {
+  } else if (
+    (itemId >= ITEMID_VIT_DISH01 && itemId <= ITEMID_VIT_DISH05) || (itemId >= ITEMID_VIT_DISH06 && itemId <= ITEMID_VIT_DISH10) || itemId == ITEMID_VIT_DISH10_
+  ) {
     effectId = EF_FOOD03;
-  } else if ((itemId >= ITEMID_AGI_DISH01 && itemId <= ITEMID_AGI_DISH05) || (itemId >= ITEMID_AGI_DISH06 && itemId <= ITEMID_AGI_DISH10) || itemId == ITEMID_AGI_DISH10_) {
+  } else if (
+    (itemId >= ITEMID_AGI_DISH01 && itemId <= ITEMID_AGI_DISH05) || (itemId >= ITEMID_AGI_DISH06 && itemId <= ITEMID_AGI_DISH10) || itemId == ITEMID_AGI_DISH10_
+  ) {
     effectId = EF_FOOD04;
-  } else if ((itemId >= ITEMID_DEX_DISH01 && itemId <= ITEMID_DEX_DISH05) || (itemId >= ITEMID_DEX_DISH06 && itemId <= ITEMID_DEX_DISH10) || itemId == ITEMID_DEX_DISH10_) {
+  } else if (
+    (itemId >= ITEMID_DEX_DISH01 && itemId <= ITEMID_DEX_DISH05) || (itemId >= ITEMID_DEX_DISH06 && itemId <= ITEMID_DEX_DISH10) || itemId == ITEMID_DEX_DISH10_
+  ) {
     effectId = EF_FOOD05;
-  } else if ((itemId >= ITEMID_LUK_DISH01 && itemId <= ITEMID_LUK_DISH05) || (itemId >= ITEMID_LUK_DISH06 && itemId <= ITEMID_LUK_DISH10) || itemId == ITEMID_LUK_DISH10_) {
+  } else if (
+    (itemId >= ITEMID_LUK_DISH01 && itemId <= ITEMID_LUK_DISH05) || (itemId >= ITEMID_LUK_DISH06 && itemId <= ITEMID_LUK_DISH10) || itemId == ITEMID_LUK_DISH10_
+  ) {
     effectId = EF_FOOD06;
   }
 
@@ -8344,7 +8359,10 @@ void CGameMode::InitializeState() {
   }
 
   CMapSkyMgr::GetInstance()->Apply(this->mapName);
-  if ((g_serviceType == ServiceMalaysia || g_serviceType == ServiceSingapore) && std::strcmp("comodo.rsw", this->mapName) == 0 && g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
+  if (
+    (g_serviceType == ServiceMalaysia || g_serviceType == ServiceSingapore) && std::strcmp("comodo.rsw", this->mapName) == 0 &&
+    g_serviceOptions.Get(TT_EFFECT_ON_OFF)
+  ) {
     g_weatherEffect.Fireworks();
   }
 
@@ -9439,7 +9457,10 @@ int CGameMode::ProcessGroundClick(int result) {
           bool findClosest = true;
           const TerrainHeightCell* cell = GroundCellAt(this->scene->terrain, pickedColumn, pickedRow);
           const int destinationRow = row;
-          if (cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF && (pickedColumn != this->scene->player->destCellX || destinationRow != this->scene->player->destCellZ)) {
+          if (
+            cell && cell->type != TERRAIN_CELL_BLOCKED && cell->type != TERRAIN_CELL_CLIFF &&
+            (pickedColumn != this->scene->player->destCellX || destinationRow != this->scene->player->destCellZ)
+          ) {
             int startColumn;
             int startRow;
             int startSubColumn;
@@ -9447,7 +9468,10 @@ int CGameMode::ProcessGroundClick(int result) {
             this->WorldSubcell(
               this->scene->player->placement.position.x, this->scene->player->placement.position.z, startColumn, startRow, startSubColumn, startSubRow
             );
-            if (this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, destinationRow) && !this->IsRegisterCell(pickedColumn, destinationRow)) {
+            if (
+              this->CanFindPath(startColumn, startRow, startSubColumn, startSubRow, pickedColumn, destinationRow) &&
+              !this->IsRegisterCell(pickedColumn, destinationRow)
+            ) {
               findClosest = false;
             }
           }

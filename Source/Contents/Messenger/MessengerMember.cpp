@@ -1378,7 +1378,9 @@ int UIMessengerGroupWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
         if (this->selected != -1) {
           const MessengerMember& target = this->MemberAtIndex(this->selected);
           if (target.valid && !target.offline) {
-            if (g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_YIELD_PARTYMASTER), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) == ID_YES) {
+            if (
+              g_windowMgr.Confirm(LookupMessage(MSI_DO_YOU_REALLY_WANT_YIELD_PARTYMASTER), MESSAGE_BOX_YES_NO, false, false, 0, aMessage, 280, 120, 0) == ID_YES
+            ) {
               g_modeMgr.currentMode->SendMsg(MM_GROUP_CHANGE_MASTER, target.accountId, 0, 0, 0);
             }
           } else {

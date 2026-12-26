@@ -328,7 +328,10 @@ int MerchantItemShopWndInfo::IsValid(bool wide) const {
     return 0;
   }
 
-  if (this->height >= 120 && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 && this->y <= g_renderer->viewport.height - this->height) {
+  if (
+    this->height >= 120 && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 &&
+    this->y <= g_renderer->viewport.height - this->height
+  ) {
     return 1;
   }
 
