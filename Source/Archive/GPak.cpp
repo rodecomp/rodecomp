@@ -905,8 +905,8 @@ void GPakEx::GOST::Base::PrecalculateSTable() {
   if (!s_sTableCalculated) {
     for (unsigned int i = 0; i < 4; ++i) {
       for (unsigned int j = 0; j < 256; ++j) {
-        const unsigned int temp = s_sbox[2 * i][j % 16] | (s_sbox[2 * i + 1][j / 16] << 4);
-        s_sTable[i][j] = _rotl(temp, 11 + 8 * i);
+        const unsigned int nibbles = s_sbox[2 * i][j % 16] | (s_sbox[2 * i + 1][j / 16] << 4);
+        s_sTable[i][j] = _rotl(nibbles, 11 + 8 * i);
       }
     }
     s_sTableCalculated = true;

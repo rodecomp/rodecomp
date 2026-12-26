@@ -1670,22 +1670,22 @@ void CEffectPrim::RenderScrollColumn(matrix& wtm) {
         }
 
         if (this->slots[ec].flag1[0] == 1) {
-          float temp;
-          temp = vec1.x;
+          float savedX;
+          savedX = vec1.x;
           vec1.x = vec1.z;
-          vec1.z = temp;
+          vec1.z = savedX;
 
-          temp = vec2.x;
+          savedX = vec2.x;
           vec2.x = vec2.z;
-          vec2.z = temp;
+          vec2.z = savedX;
 
-          temp = vec4.x;
+          savedX = vec4.x;
           vec4.x = vec4.z;
-          vec4.z = temp;
+          vec4.z = savedX;
 
-          temp = vec3.x;
+          savedX = vec3.x;
           vec3.x = vec3.z;
-          vec3.z = temp;
+          vec3.z = savedX;
         }
 
         alpha = this->slots[ec].alphaB;
@@ -6913,9 +6913,9 @@ void CEffectPrim::Render2DCircle() {
   float uInc = 0.0f;
   int rpCnt = 0;
   const float innerSize = this->radius - this->size;
-  const float temp = 360.0f - this->arcAngle;
+  const float maxAngle = 360.0f - this->arcAngle;
 
-  for (float i = 0.0f; i <= temp; i += this->arcAngle) {
+  for (float i = 0.0f; i <= maxAngle; i += this->arcAngle) {
     const float cs1 = g_cosTable[static_cast<int>(i)];
     const float sn1 = g_sinTable[static_cast<int>(i)];
     const float cs2 = g_cosTable[static_cast<int>(i + this->arcAngle)];
@@ -7108,7 +7108,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRecordQuads(matrix& wtm) {
 // FUNCTION: fn_19858
 __declspec(safebuffers) void CEffectPrim::RenderRecordRings(matrix& wtm) {
   float innerSize;
-  float temp;
+  float maxAngle;
   float i;
   float uInc = 0.0f;
   int rpCnt = 0;
@@ -7121,13 +7121,13 @@ __declspec(safebuffers) void CEffectPrim::RenderRecordRings(matrix& wtm) {
   vector3d vec3;
   vector3d vec4;
 
-  temp = g_fullCircleAngle - this->arcAngle;
+  maxAngle = g_fullCircleAngle - this->arcAngle;
 
   for (int j = 0; j < this->numSegment; ++j) {
     i = 0.0f;
     innerSize = this->records[j].radius - this->size;
 
-    for (; i <= temp; i += this->arcAngle) {
+    for (; i <= maxAngle; i += this->arcAngle) {
       cs1 = g_cosTable[static_cast<int>(i)];
       sn1 = g_sinTable[static_cast<int>(i)];
       cs2 = g_cosTable[static_cast<int>(i + this->arcAngle)];
@@ -7324,7 +7324,7 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
 // FUNCTION: fn_19860
 __declspec(safebuffers) void CEffectPrim::RenderArcBand(matrix& wtm) {
   float i;
-  float temp;
+  float maxAngle;
   float cs1;
   float sn1;
   float cs2;
@@ -7336,9 +7336,9 @@ __declspec(safebuffers) void CEffectPrim::RenderArcBand(matrix& wtm) {
   int rpCnt = 0;
   float uInc = 0.0f;
 
-  temp = 360.0f - this->arcAngle;
+  maxAngle = 360.0f - this->arcAngle;
 
-  for (i = 0.0f; i <= temp; i += this->arcAngle) {
+  for (i = 0.0f; i <= maxAngle; i += this->arcAngle) {
     cs1 = g_cosTable[static_cast<int>(i)];
     sn1 = g_sinTable[static_cast<int>(i)];
     cs2 = g_cosTable[static_cast<int>(i + this->arcAngle)];
@@ -9190,8 +9190,8 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
 void CEffectPrim::RenderSphere(matrix& wtm) {
   float i;
   float j;
-  float temp;
-  float temp1;
+  float maxAngle;
+  float maxLatitude;
   matrix mat1;
   matrix mat2;
   matrix mat3;
@@ -9206,13 +9206,13 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
   float uVal;
   float vVal = 0.0f;
 
-  temp = g_fullCircleAngle - this->arcAngle;
-  temp1 = g_cameraYawOffset - this->arcAngle;
+  maxAngle = g_fullCircleAngle - this->arcAngle;
+  maxLatitude = g_cameraYawOffset - this->arcAngle;
 
-  for (i = -90.0f; i <= temp1; i += this->arcAngle) {
+  for (i = -90.0f; i <= maxLatitude; i += this->arcAngle) {
     uVal = 0.0f;
 
-    for (j = 0.0f; j <= temp; j += this->arcAngle) {
+    for (j = 0.0f; j <= maxAngle; j += this->arcAngle) {
       const float longitude0 = GetRadian(static_cast<int>(j + this->longitude));
       const float latitude0 = GetRadian(static_cast<int>(i));
       const float longitude1 = GetRadian(static_cast<int>(j + this->arcAngle + 0.25f + this->longitude));
