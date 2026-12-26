@@ -2162,8 +2162,8 @@ bool GPakEx::Crypter_SUB_XOR_BlockCipher_A<ID, CIPHER, MODE, KEY_OFFSET, IV_OFFS
 template <
   int ID, int AES_MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET, std::size_t PLAIN_SIZE,
   std::size_t BLOCK_SIZE>
-int GPakEx::Crypter_SUB_XOR_AES_A<ID, AES_MODE, KEY_OFFSET, IV_OFFSET, MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET, PLAIN_SIZE, BLOCK_SIZE>::Id() const {
-  return Obfuscated<0x3821881D, 0x842316C1, int>(ID);
+std::uint16_t GPakEx::Crypter_SUB_XOR_AES_A<ID, AES_MODE, KEY_OFFSET, IV_OFFSET, MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET, PLAIN_SIZE, BLOCK_SIZE>::Id() const {
+  return ObfuscatedConstant<0x83491382, int, ID>();
 }
 
 // OFFSET: 0x006546D0
@@ -2217,8 +2217,8 @@ int GPakEx::Crypter_SUB_XOR_AES_A<ID, AES_MODE, KEY_OFFSET, IV_OFFSET, MASK_CIPH
 template <
   int ID, class CIPHER, class MODE, std::size_t KEY_OFFSET, std::size_t IV_OFFSET, class MASK_CIPHER, bool MASK_BY_NAME, std::size_t MASK_IV_OFFSET,
   std::size_t PLAIN_SIZE, std::size_t BLOCK_SIZE>
-int GPakEx::Crypter_SUB_XOR_BlockCipher_A<ID, CIPHER, MODE, KEY_OFFSET, IV_OFFSET, MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET, PLAIN_SIZE, BLOCK_SIZE>::Id() const {
-  return Obfuscated<0x2B225215, 0x9DF4E919, int>(ID);
+std::uint16_t GPakEx::Crypter_SUB_XOR_BlockCipher_A<ID, CIPHER, MODE, KEY_OFFSET, IV_OFFSET, MASK_CIPHER, MASK_BY_NAME, MASK_IV_OFFSET, PLAIN_SIZE, BLOCK_SIZE>::Id() const {
+  return ObfuscatedConstant<0x43E932EB, int, ID>();
 }
 
 // OFFSET: 0x0064ED60
@@ -2334,6 +2334,19 @@ namespace {
   // GLOBAL: gl_26225
   GPakEx::Crypter_SUB_XOR_BlockCipher_A<0x203, GPakEx::ThreeWay, GPakEx::OFB_Mode, 24, 44, GPakEx::IDEA, true, 0x31, 1024, 1024> s_crypter203;
 
+  // INLINED
+  __forceinline void RegisterDecryptFunctions() {
+    g_pakDecryptFunctions.emplace(0x005, DecryptSubXorAesBody<1, 0, 16, GPakEx::IDEA, true, 0x30, 0, 1024>);
+    g_pakDecryptFunctions.emplace(0x006, DecryptSubXorAesBody<2, 16, 32, GPakEx::IDEA, true, 0x31, 0, 1024>);
+    g_pakDecryptFunctions.emplace(0x007, DecryptSubXorAesBody<1, 28, 44, GPakEx::IDEA, false, 0x34, 0, 1024>);
+    g_pakDecryptFunctions.emplace(0x008, DecryptSubXorAesBody<1, 0, 16, GPakEx::IDEA, true, 0x32, 1024, 1024>);
+    g_pakDecryptFunctions.emplace(0x080, DecryptXorAesBody080);
+    g_pakDecryptFunctions.emplace(0x100, DecryptSubXorBlockCipherBody<GPakEx::TEA, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>);
+    g_pakDecryptFunctions.emplace(0x101, DecryptSubXorBlockCipherBody<GPakEx::RC5, GPakEx::OFB_Mode, 16, 32, GPakEx::IDEA, true, 0x31, 0, 1024>);
+    g_pakDecryptFunctions.emplace(0x106, DecryptSubXorBlockCipherBody<GPakEx::TEA, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, false, 0x32, 0, 1024>);
+    g_pakDecryptFunctions.emplace(0x10D, DecryptSubXorBlockCipherBody<GPakEx::RC5, GPakEx::OFB_Mode, 16, 0, GPakEx::IDEA, true, 0x32, 2048, 1024>);
+  }
+
   class PakCrypterRegistrar {
   public:
     PakCrypterRegistrar();
@@ -2343,119 +2356,193 @@ namespace {
   // FUNCTION: fn_46739
   // VIRTUALIZED: emulated 0x027805D6
   PakCrypterRegistrar::PakCrypterRegistrar() {
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter005.Id()), &s_crypter005);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter006.Id()), &s_crypter006);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter007.Id()), &s_crypter007);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter008.Id()), &s_crypter008);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter009.Id()), &s_crypter009);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00A.Id()), &s_crypter00A);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00B.Id()), &s_crypter00B);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00C.Id()), &s_crypter00C);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00D.Id()), &s_crypter00D);
-    g_pakCrypters.emplace(static_cast<std::uint16_t>(s_crypter00E.Id()), &s_crypter00E);
-    const auto registerCrypter = [](std::uint32_t id, auto& crypter, std::uint32_t key, std::uint32_t mask) {
-      volatile std::uint32_t encoded = id ^ key ^ mask;
-      volatile std::uint32_t decoded = encoded ^ key;
-      decoded = decoded ^ mask;
-      std::uint16_t decodedId = static_cast<std::uint16_t>(decoded);
-      g_pakCrypters.emplace(decodedId, &crypter);
-    };
-
-    registerCrypter(0x00F, s_crypter00F, 0x3821881D, Triple32Hash(0x842316C1));
-    const std::uint32_t aesIdHash = Triple32Hash(0x83491382);
-    const std::uint32_t aesIdKey = aesIdHash * 0x5A17445D;
-    const std::uint32_t aesIdMask = Triple32Hash(aesIdHash);
-    registerCrypter(0x080, s_crypter080, aesIdKey, aesIdMask);
-    const std::uint32_t blockIdHash = Triple32Hash(0x43E932EB);
-    const std::uint32_t blockIdKey = blockIdHash * 0x5A17445D;
-    const std::uint32_t blockIdMask = Triple32Hash(blockIdHash);
-    registerCrypter(0x081, s_crypter081, blockIdKey, blockIdMask);
-    registerCrypter(0x082, s_crypter082, blockIdKey, blockIdMask);
-    registerCrypter(0x100, s_crypter100, blockIdKey, blockIdMask);
-    registerCrypter(0x101, s_crypter101, blockIdKey, blockIdMask);
-    registerCrypter(0x102, s_crypter102, blockIdKey, blockIdMask);
-    registerCrypter(0x103, s_crypter103, blockIdKey, blockIdMask);
-    registerCrypter(0x104, s_crypter104, blockIdKey, blockIdMask);
-    registerCrypter(0x105, s_crypter105, blockIdKey, blockIdMask);
-    registerCrypter(0x106, s_crypter106, blockIdKey, blockIdMask);
-    registerCrypter(0x107, s_crypter107, blockIdKey, blockIdMask);
-    registerCrypter(0x108, s_crypter108, blockIdKey, blockIdMask);
-    registerCrypter(0x109, s_crypter109, blockIdKey, blockIdMask);
+    {
+      auto* crypter = &s_crypter005;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter006;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter007;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter008;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter009;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter00A;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter00B;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter00C;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter00D;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter00E;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter00F;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter080;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter081;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter082;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter100;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter101;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter102;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter103;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter104;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter105;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter106;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter107;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter108;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
+    {
+      auto* crypter = &s_crypter109;
+      auto id = crypter->Id();
+      g_pakCrypters.emplace(id, crypter);
+    }
     {
       auto* crypter = &s_crypter10A;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter10B;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter10C;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter10D;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter10E;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter10F;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter110;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter111;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter112;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter113;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter201;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter202;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
     {
       auto* crypter = &s_crypter203;
-      auto id = static_cast<std::uint16_t>(crypter->Id());
+      auto id = crypter->Id();
       g_pakCrypters.emplace(id, crypter);
     }
 
-    g_pakDecryptFunctions.emplace(0x005, DecryptSubXorAesBody<1, 0, 16, GPakEx::IDEA, true, 0x30, 0, 1024>);
-    g_pakDecryptFunctions.emplace(0x006, DecryptSubXorAesBody<2, 16, 32, GPakEx::IDEA, true, 0x31, 0, 1024>);
-    g_pakDecryptFunctions.emplace(0x007, DecryptSubXorAesBody<1, 28, 44, GPakEx::IDEA, false, 0x34, 0, 1024>);
-    g_pakDecryptFunctions.emplace(0x008, DecryptSubXorAesBody<1, 0, 16, GPakEx::IDEA, true, 0x32, 1024, 1024>);
-    g_pakDecryptFunctions.emplace(0x080, DecryptXorAesBody080);
-    g_pakDecryptFunctions.emplace(0x10D, DecryptSubXorBlockCipherBody<GPakEx::RC5, GPakEx::OFB_Mode, 16, 0, GPakEx::IDEA, true, 0x32, 2048, 1024>);
-    g_pakDecryptFunctions.emplace(0x106, DecryptSubXorBlockCipherBody<GPakEx::TEA, GPakEx::CFB_Mode, 0, 32, GPakEx::IDEA, false, 0x32, 0, 1024>);
-    g_pakDecryptFunctions.emplace(0x101, DecryptSubXorBlockCipherBody<GPakEx::RC5, GPakEx::OFB_Mode, 16, 32, GPakEx::IDEA, true, 0x31, 0, 1024>);
-    g_pakDecryptFunctions.emplace(0x100, DecryptSubXorBlockCipherBody<GPakEx::TEA, GPakEx::CFB_Mode, 28, 44, GPakEx::IDEA, true, 0x31, 1024, 1024>);
+    RegisterDecryptFunctions();
   }
 
   // OFFSET: 0x00425CF0
