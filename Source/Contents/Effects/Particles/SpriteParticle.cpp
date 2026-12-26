@@ -223,10 +223,10 @@ void CSpriteParticle::Draw(char mode) {
     matrix cellTranslate;
     cellTranslate.MakeTranslate((static_cast<float>(cell.x) + halfWidth) * cellScaleX, (static_cast<float>(cell.y) + halfHeight) * cellScaleY, 0.0f);
 
-    matrix temp;
-    temp.Compose(scaleMatrix, cellRotation);
+    matrix scratch;
+    scratch.Compose(scaleMatrix, cellRotation);
     matrix cellMatrix;
-    cellMatrix.Compose(temp, cellTranslate);
+    cellMatrix.Compose(scratch, cellTranslate);
 
     QuadPoint cellVertices[4];
     for (int v = 0; v < 4; ++v) {
@@ -251,9 +251,9 @@ void CSpriteParticle::Draw(char mode) {
     const vector3d& position = this->position;
     worldTranslate.MakeTranslate(position.x, position.y, position.z);
 
-    temp.Compose(worldScale, worldRotation);
+    scratch.Compose(worldScale, worldRotation);
     matrix world;
-    world.Compose(temp, worldTranslate);
+    world.Compose(scratch, worldTranslate);
     matrix finalTransform;
     finalTransform.Compose(world, this->transform);
 

@@ -4576,7 +4576,7 @@ void CEffectPrim::PrimPulseRing() {
           this->slots[index].fullDisplayAngle -= 360;
         }
 
-        int temp = this->slots[index].fullDisplayAngle;
+        int angle = this->slots[index].fullDisplayAngle;
 
         if (this->slots[index].process > this->slots[index].alphaT) {
           this->slots[index].alphaB -= 2;
@@ -4587,10 +4587,10 @@ void CEffectPrim::PrimPulseRing() {
         }
 
         if (this->slots[index].height[3] == 0) {
-          this->slots[index].height[2] = this->slots[index].maxHeight * g_sinTable[temp] * 0.35f;
+          this->slots[index].height[2] = this->slots[index].maxHeight * g_sinTable[angle] * 0.35f;
           this->slots[index].height[2] += this->slots[index].maxHeight * 0.65f;
         } else {
-          const float sine = g_sinTable[temp];
+          const float sine = g_sinTable[angle];
           this->slots[index].height[2] = this->slots[index].maxHeight * sine * 0.35f;
           this->slots[index].height[2] += this->slots[index].maxHeight * 0.65f;
         }
@@ -5762,10 +5762,10 @@ void CEffectPrim::PrimFallingPetals() {
           this->slots[ec].vecBPre.z=SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
-            int temp;
-            temp = this->slots[ec].vecBPre.x;
+            int savedX;
+            savedX = this->slots[ec].vecBPre.x;
             this->slots[ec].vecBPre.x = this->slots[ec].vecBPre.z;
-            this->slots[ec].vecBPre.z = temp;
+            this->slots[ec].vecBPre.z = savedX;
           }
         }
       }
@@ -5786,10 +5786,10 @@ void CEffectPrim::PrimFallingPetals() {
           this->slots[ec].vecBNow.z=SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
-            int temp;
-            temp = this->slots[ec].vecBNow.x;
+            int savedX;
+            savedX = this->slots[ec].vecBNow.x;
             this->slots[ec].vecBNow.x = this->slots[ec].vecBNow.z;
-            this->slots[ec].vecBNow.z = temp;
+            this->slots[ec].vecBNow.z = savedX;
           }
         }
       }
@@ -5810,10 +5810,10 @@ void CEffectPrim::PrimFallingPetals() {
           this->slots[ec].vecTPre.z=SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
-            int temp;
-            temp = this->slots[ec].vecTPre.x;
+            int savedX;
+            savedX = this->slots[ec].vecTPre.x;
             this->slots[ec].vecTPre.x = this->slots[ec].vecTPre.z;
-            this->slots[ec].vecTPre.z = temp;
+            this->slots[ec].vecTPre.z = savedX;
           }
         }
       }
@@ -5834,10 +5834,10 @@ void CEffectPrim::PrimFallingPetals() {
           this->slots[ec].vecTNow.z=SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
-            int temp;
-            temp = this->slots[ec].vecTNow.x;
+            int savedX;
+            savedX = this->slots[ec].vecTNow.x;
             this->slots[ec].vecTNow.x = this->slots[ec].vecTNow.z;
-            this->slots[ec].vecTNow.z = temp;
+            this->slots[ec].vecTNow.z = savedX;
           }
         }
       }
