@@ -1307,9 +1307,10 @@ void CAdventureGuideMgr::GetEntryList(std::list<std::pair<int, AdventureGuideEnt
   });
 }
 
+std::pair<bool, std::string>
 // OFFSET: 0x00664EE0
 // FUNCTION: fn_05240
-std::pair<bool, std::string> CAdventureGuideMgr::InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
+CAdventureGuideMgr::InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
   AdventureGuideContents contents;
   contents.minLevel = minLevel;
   contents.maxLevel = maxLevel;
