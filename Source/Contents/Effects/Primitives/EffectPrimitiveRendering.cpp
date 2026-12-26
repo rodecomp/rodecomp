@@ -1361,7 +1361,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   const int finalGreen = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : green;
   const int finalBlue = master.colorChannels[2] != -1 ? static_cast<unsigned char>(master.colorChannels[2]) : blue;
   const int destBlend = master.colorChannels[3] != -1 ? master.colorChannels[3] : blend;
-  const std::uint32_t color =
+  const std::uint32_t color = 
     (((((static_cast<std::uint32_t>(alpha) << 8) + static_cast<unsigned char>(finalRed)) << 8) + static_cast<unsigned char>(finalGreen)) << 8) +
     static_cast<unsigned char>(finalBlue);
 
@@ -1452,7 +1452,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     return;
   }
 
-  const std::uint32_t color =
+  const std::uint32_t color = 
     (((((static_cast<std::uint32_t>(alphaB) << 8) + static_cast<unsigned char>(red)) << 8) + static_cast<unsigned char>(green)) << 8) +
     static_cast<unsigned char>(blue);
   float top = static_cast<float>(texPart) / 21.0f;
@@ -4543,45 +4543,45 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
   vector3d vecM = {0.0f, 0.0f, 0.0f};
   int ec;
 
-  for (ec=0 ; ec<4 ; ec++)
+  for (ec = 0 ; ec<4 ; ec++)
   {
     if (this->slots[ec].life == 1 && this->slots[ec].alphaB > 0)
     {
 
-      Rx=this->slots[ec].distance;
-      Ry=0;
-      Rz=0;
+      Rx = this->slots[ec].distance;
+      Ry = 0;
+      Rz = 0;
 
       cs1 = g_cosTable[this->slots[ec].fullDisplayAngle];
       sn1 = g_sinTable[this->slots[ec].fullDisplayAngle];
 
-      vecM.x=(cs1*Rx) - (sn1*Ry);
-      vecM.y=(sn1*Rx) + (cs1*Ry);
+      vecM.x = (cs1*Rx) - (sn1*Ry);
+      vecM.y = (sn1*Rx) + (cs1*Ry);
 
-      Rx=vecM.x;
+      Rx = vecM.x;
 
       cs1 = g_cosTable[this->slots[ec].riseAngle];
       sn1 = g_sinTable[this->slots[ec].riseAngle];
 
-      vecM.x=(cs1*Rx) - (sn1*Rz);
-      vecM.z=(sn1*Rx) + (cs1*Rz);
+      vecM.x = (cs1*Rx) - (sn1*Rz);
+      vecM.z = (sn1*Rx) + (cs1*Rz);
 
       AngleXZ = int(this->slots[ec].height[2]);
       Angle = this->slots[ec].rotStart;
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      Rx=cs1*this->slots[ec].height[1];
+      Rx = cs1*this->slots[ec].height[1];
 
-      vec1.y=sn1*this->slots[ec].height[1];
+      vec1.y = sn1*this->slots[ec].height[1];
 
-      Rz=0;
+      Rz = 0;
 
       cs1 = g_cosTable[AngleXZ];
       sn1 = g_sinTable[AngleXZ];
 
-      vec1.x=(cs1*Rx) - (sn1*Rz);
-      vec1.z=(sn1*Rx) + (cs1*Rz);
+      vec1.x = (cs1*Rx) - (sn1*Rz);
+      vec1.z = (sn1*Rx) + (cs1*Rz);
 
       Angle+=90;
       if (Angle>=360)
@@ -4589,17 +4589,17 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      Rx=cs1*this->slots[ec].height[1];
+      Rx = cs1*this->slots[ec].height[1];
 
-      vec2.y=sn1*this->slots[ec].height[1];
+      vec2.y = sn1*this->slots[ec].height[1];
 
-      Rz=0;
+      Rz = 0;
 
       cs1 = g_cosTable[AngleXZ];
       sn1 = g_sinTable[AngleXZ];
 
-      vec2.x=(cs1*Rx) - (sn1*Rz);
-      vec2.z=(sn1*Rx) + (cs1*Rz);
+      vec2.x = (cs1*Rx) - (sn1*Rz);
+      vec2.z = (sn1*Rx) + (cs1*Rz);
 
       Angle+=90;
       if (Angle>=360)
@@ -4607,17 +4607,17 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      Rx=cs1*this->slots[ec].height[1];
+      Rx = cs1*this->slots[ec].height[1];
 
-      vec3.y=sn1*this->slots[ec].height[1];
+      vec3.y = sn1*this->slots[ec].height[1];
 
-      Rz=0;
+      Rz = 0;
 
       cs1 = g_cosTable[AngleXZ];
       sn1 = g_sinTable[AngleXZ];
 
-      vec3.x=(cs1*Rx) - (sn1*Rz);
-      vec3.z=(sn1*Rx) + (cs1*Rz);
+      vec3.x = (cs1*Rx) - (sn1*Rz);
+      vec3.z = (sn1*Rx) + (cs1*Rz);
 
       Angle+=90;
       if (Angle>=360)
@@ -4625,17 +4625,17 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      Rx=cs1*this->slots[ec].height[1];
+      Rx = cs1*this->slots[ec].height[1];
 
-      vec4.y=sn1*this->slots[ec].height[1];
+      vec4.y = sn1*this->slots[ec].height[1];
 
-      Rz=0;
+      Rz = 0;
 
       cs1 = g_cosTable[AngleXZ];
       sn1 = g_sinTable[AngleXZ];
 
-      vec4.x=(cs1*Rx) - (sn1*Rz);
-      vec4.z=(sn1*Rx) + (cs1*Rz);
+      vec4.x = (cs1*Rx) - (sn1*Rz);
+      vec4.z = (sn1*Rx) + (cs1*Rz);
 
       const short alpha = this->slots[ec].alphaB;
       const char kind = this->slots[ec].flag1[0];
@@ -6734,52 +6734,52 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
 
   Angle = 45;
 
-  for (ec=0 ; ec<4 ; ec++)
+  for (ec = 0 ; ec<4 ; ec++)
   {
     if (this->slots[ec].life == 1)
     {
-      Rx=this->slots[ec].distance;
+      Rx = this->slots[ec].distance;
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      vec1.x=cs1*Rx;
-      vec1.z=sn1*Rx;
-      vec1.y=0;
+      vec1.x = cs1*Rx;
+      vec1.z = sn1*Rx;
+      vec1.y = 0;
 
       cs1 = g_cosTable[Angle+90];
       sn1 = g_sinTable[Angle+90];
-      vec2.x=cs1*Rx;
-      vec2.z=sn1*Rx;
-      vec2.y=0;
+      vec2.x = cs1*Rx;
+      vec2.z = sn1*Rx;
+      vec2.y = 0;
 
       cs1 = g_cosTable[Angle+180];
       sn1 = g_sinTable[Angle+180];
-      vec3.x=cs1*Rx;
-      vec3.z=sn1*Rx;
-      vec3.y=0;
+      vec3.x = cs1*Rx;
+      vec3.z = sn1*Rx;
+      vec3.y = 0;
 
       cs1 = g_cosTable[Angle+270];
       sn1 = g_sinTable[Angle+270];
-      vec4.x=cs1*Rx;
-      vec4.z=sn1*Rx;
-      vec4.y=0;
+      vec4.x = cs1*Rx;
+      vec4.z = sn1*Rx;
+      vec4.y = 0;
 
       this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->slots[0].alphaT,this->slots[1].alphaT);
 
-      vec5=vec1;
-      vec6=vec2;
-      vec7=vec3;
-      vec8=vec4;
+      vec5 = vec1;
+      vec6 = vec2;
+      vec7 = vec3;
+      vec8 = vec4;
 
-      vec1=vec5+this->slots[ec].vecBPre;
-      vec2=vec6+this->slots[ec].vecBPre;
-      vec3=vec7+this->slots[ec].vecBPre;
-      vec4=vec8+this->slots[ec].vecBPre;
+      vec1 = vec5+this->slots[ec].vecBPre;
+      vec2 = vec6+this->slots[ec].vecBPre;
+      vec3 = vec7+this->slots[ec].vecBPre;
+      vec4 = vec8+this->slots[ec].vecBPre;
 
-      count=this->slots[ec].height[12];
+      count = this->slots[ec].height[12];
 
       if (count<0)
-        count=0;
+        count = 0;
       if (vec1.y<=0)
       {
         if (this->slots[ec].height[15]==0)
@@ -6795,15 +6795,15 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
       }
 
       {
-        vec1=vec5+this->slots[ec].vecBNow;
-        vec2=vec6+this->slots[ec].vecBNow;
-        vec3=vec7+this->slots[ec].vecBNow;
-        vec4=vec8+this->slots[ec].vecBNow;
+        vec1 = vec5+this->slots[ec].vecBNow;
+        vec2 = vec6+this->slots[ec].vecBNow;
+        vec3 = vec7+this->slots[ec].vecBNow;
+        vec4 = vec8+this->slots[ec].vecBNow;
 
-        count=this->slots[ec].height[13];
+        count = this->slots[ec].height[13];
 
         if (count<0)
-          count=0;
+          count = 0;
         if (vec1.y<=0)
         {
           if (this->slots[ec].height[15]==0)
@@ -6818,15 +6818,15 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
             this->RenderTeiRect(&rpCnt, count, vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 10, 10, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
         }
 
-        vec1=vec5+this->slots[ec].vecTPre;
-        vec2=vec6+this->slots[ec].vecTPre;
-        vec3=vec7+this->slots[ec].vecTPre;
-        vec4=vec8+this->slots[ec].vecTPre;
+        vec1 = vec5+this->slots[ec].vecTPre;
+        vec2 = vec6+this->slots[ec].vecTPre;
+        vec3 = vec7+this->slots[ec].vecTPre;
+        vec4 = vec8+this->slots[ec].vecTPre;
 
-        count=this->slots[ec].height[14];
+        count = this->slots[ec].height[14];
 
         if (count<0)
-          count=0;
+          count = 0;
         if (vec1.y<=0)
         {
           if ( this->slots[ec].height[15] == 0 )
@@ -7212,7 +7212,7 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
   float Rx;
   int ec;
 
-  for (ec=0 ; ec<4 ; ec++)
+  for (ec = 0 ; ec<4 ; ec++)
   {
     if (this->slots[ec].life == 1)
     {
@@ -7223,28 +7223,18 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
         else if (this->size == SIZED_SQUARE_ROTATING_WHITE)
           Angle = this->slots[ec].rotStart;
         else if (this->size != SIZED_SQUARE_ROTATING_WHITE_ALPHA_BLEND)
-          Angle=ec*23;
+          Angle = ec*23;
         else
           Angle = this->slots[ec].rotStart;
 
         cs1 = g_cosTable[Angle];
         sn1 = g_sinTable[Angle];
 
-        Rx=this->slots[ec].distance*0.1f*(g_sinTable[this->slots[ec].riseAngle]+1);
+        Rx = this->slots[ec].distance*0.1f*(g_sinTable[this->slots[ec].riseAngle]+1);
 
-        this->slots[ec].vecBPre.x=cs1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecBPre.z=sn1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecBPre.y=this->slots[ec].height[0];
-
-        Angle+=90;
-        if (Angle>=360)
-          Angle-=360;
-
-        cs1 = g_cosTable[Angle];
-        sn1 = g_sinTable[Angle];
-        this->slots[ec].vecBNow.x=cs1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecBNow.z=sn1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecBNow.y=this->slots[ec].height[0];
+        this->slots[ec].vecBPre.x = cs1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecBPre.z = sn1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecBPre.y = this->slots[ec].height[0];
 
         Angle+=90;
         if (Angle>=360)
@@ -7252,9 +7242,9 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
 
         cs1 = g_cosTable[Angle];
         sn1 = g_sinTable[Angle];
-        this->slots[ec].vecTNow.x=cs1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecTNow.z=sn1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecTNow.y=this->slots[ec].height[0];
+        this->slots[ec].vecBNow.x = cs1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecBNow.z = sn1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecBNow.y = this->slots[ec].height[0];
 
         Angle+=90;
         if (Angle>=360)
@@ -7262,9 +7252,19 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
 
         cs1 = g_cosTable[Angle];
         sn1 = g_sinTable[Angle];
-        this->slots[ec].vecTPre.x=cs1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecTPre.z=sn1*( this->slots[ec].distance*0.8 + Rx );
-        this->slots[ec].vecTPre.y=this->slots[ec].height[0];
+        this->slots[ec].vecTNow.x = cs1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecTNow.z = sn1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecTNow.y = this->slots[ec].height[0];
+
+        Angle+=90;
+        if (Angle>=360)
+          Angle-=360;
+
+        cs1 = g_cosTable[Angle];
+        sn1 = g_sinTable[Angle];
+        this->slots[ec].vecTPre.x = cs1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecTPre.z = sn1*( this->slots[ec].distance*0.8 + Rx );
+        this->slots[ec].vecTPre.y = this->slots[ec].height[0];
 
         if (this->size == SIZED_SQUARE_DOUBLE_RED)
         {
@@ -9299,7 +9299,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
   int ec;
   int alpha;
 
-  for (ec=0 ; ec<4 ; ec++)
+  for (ec = 0 ; ec<4 ; ec++)
   {
     EffectPrimitiveSlot& slot = this->slots[ec];
     if (slot.life == 1)
@@ -9307,16 +9307,16 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       alpha = this->slots[ec].alphaB;
       if (alpha > 0)
       {
-      Angle=this->slots[ec].fullDisplayAngle;
+      Angle = this->slots[ec].fullDisplayAngle;
 
-      Rx=this->slots[ec].distance;
+      Rx = this->slots[ec].distance;
       Rx+=g_sinTable[int(this->slots[ec].height[8])]*this->slots[ec].distance*0.05f;
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      vec1.x=cs1*Rx;
-      vec1.z=sn1*Rx;
-      vec1.y=0;
+      vec1.x = cs1*Rx;
+      vec1.z = sn1*Rx;
+      vec1.y = 0;
 
       if (slot.height[10] == 0)
       {
@@ -9339,9 +9339,9 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      vec2.x=cs1*Rx;
-      vec2.z=sn1*Rx;
-      vec2.y=0;
+      vec2.x = cs1*Rx;
+      vec2.z = sn1*Rx;
+      vec2.y = 0;
 
       if (slot.height[10] == 0)
       {
@@ -9364,9 +9364,9 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      vec3.x=cs1*Rx;
-      vec3.z=sn1*Rx;
-      vec3.y=0;
+      vec3.x = cs1*Rx;
+      vec3.z = sn1*Rx;
+      vec3.y = 0;
 
       if (slot.height[10] == 0)
       {
@@ -9389,9 +9389,9 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 
       cs1 = g_cosTable[Angle];
       sn1 = g_sinTable[Angle];
-      vec4.x=cs1*Rx;
-      vec4.z=sn1*Rx;
-      vec4.y=0;
+      vec4.x = cs1*Rx;
+      vec4.z = sn1*Rx;
+      vec4.y = 0;
 
       if (this->slots[ec].flag1[2] == 3)
       {

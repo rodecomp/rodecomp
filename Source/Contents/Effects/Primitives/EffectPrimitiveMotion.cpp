@@ -5722,12 +5722,12 @@ void CEffectPrim::PrimFallingPetals() {
 
   int ec;
 
-  for (ec=0;ec<4;ec++)
+  for (ec = 0;ec<4;ec++)
   {
     int i;
     if (this->slots[ec].life == 1)
     {
-      for (i=0;i<16;i+=2)
+      for (i = 0;i<16;i+=2)
       {
         if (this->slots[ec].height[i+1] > this->slots[ec].height[i])
         {
@@ -5755,11 +5755,11 @@ void CEffectPrim::PrimFallingPetals() {
         if (this->slots[ec].vecBPre.y<-8)
         {
           if (this->slots[ec].flag1[12] == 0)
-            this->slots[ec].vecBPre.x=SafeRandom(45)-22;
+            this->slots[ec].vecBPre.x = SafeRandom(45)-22;
           else
-            this->slots[ec].vecBPre.x=SafeRandom(25)-12;
-          this->slots[ec].vecBPre.y=SafeRandom(30);
-          this->slots[ec].vecBPre.z=SafeRandom(11)-5;
+            this->slots[ec].vecBPre.x = SafeRandom(25)-12;
+          this->slots[ec].vecBPre.y = SafeRandom(30);
+          this->slots[ec].vecBPre.z = SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
             int savedX;
@@ -5779,11 +5779,11 @@ void CEffectPrim::PrimFallingPetals() {
         if (this->slots[ec].vecBNow.y<-8)
         {
           if (this->slots[ec].flag1[12] == 0)
-            this->slots[ec].vecBNow.x=SafeRandom(45)-22;
+            this->slots[ec].vecBNow.x = SafeRandom(45)-22;
           else
-            this->slots[ec].vecBNow.x=SafeRandom(25)-12;
-          this->slots[ec].vecBNow.y=SafeRandom(30);
-          this->slots[ec].vecBNow.z=SafeRandom(11)-5;
+            this->slots[ec].vecBNow.x = SafeRandom(25)-12;
+          this->slots[ec].vecBNow.y = SafeRandom(30);
+          this->slots[ec].vecBNow.z = SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
             int savedX;
@@ -5803,11 +5803,11 @@ void CEffectPrim::PrimFallingPetals() {
         if (this->slots[ec].vecTPre.y<-8)
         {
           if (this->slots[ec].flag1[12] == 0)
-            this->slots[ec].vecTPre.x=SafeRandom(45)-22;
+            this->slots[ec].vecTPre.x = SafeRandom(45)-22;
           else
-            this->slots[ec].vecTPre.x=SafeRandom(25)-12;
-          this->slots[ec].vecTPre.y=SafeRandom(30);
-          this->slots[ec].vecTPre.z=SafeRandom(11)-5;
+            this->slots[ec].vecTPre.x = SafeRandom(25)-12;
+          this->slots[ec].vecTPre.y = SafeRandom(30);
+          this->slots[ec].vecTPre.z = SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
             int savedX;
@@ -5827,11 +5827,11 @@ void CEffectPrim::PrimFallingPetals() {
         if (this->slots[ec].vecTNow.y<-8)
         {
           if (this->slots[ec].flag1[12] == 0)
-            this->slots[ec].vecTNow.x=SafeRandom(45)-22;
+            this->slots[ec].vecTNow.x = SafeRandom(45)-22;
           else
-            this->slots[ec].vecTNow.x=SafeRandom(25)-12;
-          this->slots[ec].vecTNow.y=SafeRandom(30);
-          this->slots[ec].vecTNow.z=SafeRandom(11)-5;
+            this->slots[ec].vecTNow.x = SafeRandom(25)-12;
+          this->slots[ec].vecTNow.y = SafeRandom(30);
+          this->slots[ec].vecTNow.z = SafeRandom(11)-5;
           if (this->slots[ec].flag1[11] == 1)
           {
             int savedX;
