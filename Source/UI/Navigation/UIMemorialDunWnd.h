@@ -6,7 +6,6 @@
 class UIBitmapButton;
 class UIBasicButton;
 
-
 class UIMemorialDunWnd : public UIFrameWnd {
 public:
   UIMemorialDunWnd();

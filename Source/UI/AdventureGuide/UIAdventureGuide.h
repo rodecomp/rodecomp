@@ -173,7 +173,6 @@ public:
 
 }
 
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(AdventureGuide::CUIIntro) == 0x8C);
 static_assert(sizeof(AdventureGuide::CUIMonster) == 0xA0);

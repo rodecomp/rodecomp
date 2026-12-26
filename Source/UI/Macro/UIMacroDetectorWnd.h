@@ -28,7 +28,6 @@ public:
   void SetCountdown(unsigned char count, std::uint32_t duration);
   void InitImageData(unsigned short size);
 
-
   /* 00B4 */ UICaptchaImage* m_image;
   /* 00B8 */ UIEditCtrl* m_editCtrl;
   /* 00BC */ UIBitmapButton* m_button;

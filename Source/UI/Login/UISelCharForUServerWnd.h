@@ -13,7 +13,6 @@ class UICheckBox;
 class UICharInfoBalloonText;
 struct CharacterInfo;
 
-
 class UISelCharForUServerWnd : public UIFrameWnd {
 public:
   UISelCharForUServerWnd();

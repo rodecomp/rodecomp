@@ -106,7 +106,6 @@ public:
   void UpdateQuestLists(unsigned int flags);
   void SelectQuest(unsigned long questId);
 
-
   /* 00D8 */ CUITitleBar* titleBar;
   /* 00DC */ CUIStaticImage* background;
   /* 00E0 */ CUITab* tab;
@@ -121,7 +120,6 @@ public:
   /* 010C */ int filter;
   /* 0110 */ std::string searchText;
 };
-
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(RenewQuestUI::CUIQuestItem) == 0x110);

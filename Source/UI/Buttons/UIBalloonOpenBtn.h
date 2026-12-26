@@ -26,5 +26,4 @@ protected:
   /* 00D0 */ UIBitmapButton* m_button;
 };
 
-
 #endif

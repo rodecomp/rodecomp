@@ -6,7 +6,6 @@
 
 #include <vector>
 
-
 class LegacyScaleTrack : public std::vector<ModelScaleKey> {
 public:
   using std::vector<ModelScaleKey>::operator=;

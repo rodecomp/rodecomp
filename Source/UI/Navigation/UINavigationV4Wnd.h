@@ -119,5 +119,4 @@ public:
   /* 00B4 */ UIListBox_NaviSearch* routeList;
 };
 
-
 #endif

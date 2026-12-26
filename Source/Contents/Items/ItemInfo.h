@@ -162,7 +162,6 @@ std::list<int> SearchItemIds(std::string query, unsigned char cardsOnly, unsigne
 int ReadItemList(std::list<ITEM_INFO>& items, int offset, int size, const std::vector<unsigned char>& data);
 int ReadItemArray(ITEM_INFO* items, int offset, int size, const std::vector<unsigned char>& data);
 
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(ITEM_INFO) == 248);
 static_assert(sizeof(ItemOption) == 6);

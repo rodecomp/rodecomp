@@ -11,7 +11,6 @@
 
 class UIStaticText;
 
-
 class UIParaItemPurchaseWnd : public UIItemPurchaseWnd {
 public:
   UIParaItemPurchaseWnd();

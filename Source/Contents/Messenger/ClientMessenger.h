@@ -6,7 +6,6 @@
 #include <list>
 #include <string>
 
-
 enum EquipmentLocationIndex : unsigned int {
   EQUIP_LOCATION_HEAD_LOW = 1,
   EQUIP_LOCATION_ARMOR = 2,
@@ -53,6 +52,5 @@ enum EquipmentStatVariable : int {
 };
 
 int GetEquipLocationIndex(const int& mask);
-
 
 #endif

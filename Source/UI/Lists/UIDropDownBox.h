@@ -3,7 +3,6 @@
 
 #include "UI/Window/UIControl.h"
 
-
 class CUIDropDownBox : public CUIControl {
 public:
   CUIDropDownBox();

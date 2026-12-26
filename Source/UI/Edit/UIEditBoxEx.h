@@ -34,7 +34,6 @@ public:
   void UpdateScrollBar() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
-
   __declspec(noinline) void RefreshPlaceholder();
   __forceinline void SetPlaceholder(const std::string& value, std::uint32_t color);
   void HandleKeyDown(int key, std::intptr_t lparam);

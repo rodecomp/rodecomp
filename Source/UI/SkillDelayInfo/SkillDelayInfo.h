@@ -94,7 +94,6 @@ public:
   /* 010C */ int skillId;
 };
 
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(SkillDelayInfo::CDelayItemData) == 0x0C);
 #endif

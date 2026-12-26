@@ -23,5 +23,4 @@ public:
   /* 00D4 */ int targetId;
 };
 
-
 #endif

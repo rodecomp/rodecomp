@@ -44,7 +44,6 @@ public:
   /* 0288 */ std::uint32_t m_frameTick;
 };
 
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(UIDescriptRaceText) == 0x148);
 #endif

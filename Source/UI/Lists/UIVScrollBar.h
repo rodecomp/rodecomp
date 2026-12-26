@@ -37,7 +37,6 @@ public:
   __declspec(noinline) void SetBackground(const std::string& name);
   void SetOnChange(std::function<void(int)> handler);
 
-
   /* 0080 */ CUIImageButton* upButton;
   /* 0084 */ CUIImageButton* downButton;
   /* 0088 */ CUIThumb* thumb;

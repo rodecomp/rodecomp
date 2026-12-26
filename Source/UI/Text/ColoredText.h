@@ -33,7 +33,6 @@ enum TextFontFamily : int {
   TEXT_FONT_FAMILY_RIX_JJANGU = 28,
 };
 
-
 extern unsigned char g_hexDigits[256];
 
 #endif

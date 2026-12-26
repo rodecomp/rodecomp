@@ -16,7 +16,6 @@ struct CameraFrame {
   /* 00C8 */ matrix inverse;
 };
 
-
 static_assert(sizeof(CameraFrame) == 120);
 
 #if defined(_WIN32) && !defined(_WIN64)

@@ -19,7 +19,6 @@ enum SwapEquipmentSlot : int {
   SWAPEQUIP_SLOT_HEAD_MID = 9,
 };
 
-
 class UISwapBitmapButton : public UIBitmapButton {
 public:
   using UIBitmapButton::UIBitmapButton;

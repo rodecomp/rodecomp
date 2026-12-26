@@ -283,7 +283,6 @@ static_assert(offsetof(CPlayer, proceedTargetGid) == 0x51C);
 static_assert(offsetof(CPlayer, skillEffect) == 0x544);
 #endif
 
-
 class CGrannyPc : public CGameActor {
 public:
   CGrannyPc();

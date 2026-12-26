@@ -455,5 +455,4 @@ public:
   /* 00FC */ CUIImageButton* m_closeButton;
 };
 
-
 #endif

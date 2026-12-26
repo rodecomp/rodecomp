@@ -3,7 +3,6 @@
 
 #include <vector>
 
-
 void __stdcall SetPetInfoAlert(bool enabled);
 
 // OFFSET: 0x00E4A180

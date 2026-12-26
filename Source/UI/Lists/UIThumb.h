@@ -18,7 +18,6 @@ public:
   __declspec(noinline) void SetImages(const std::string& top, const std::string& middle, const std::string& bottom);
   __declspec(noinline) void SetImage(const std::string& name);
 
-
   /* 0080 */ unsigned char resizable;
   /* 0084 */ CResPtr<CBitmapRes> top;
   /* 0088 */ CResPtr<CBitmapRes> middle;

@@ -38,7 +38,6 @@ public:
   /* 00D8 */ std::string name;
 };
 
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(MonsterInfo) == 29);
 #endif

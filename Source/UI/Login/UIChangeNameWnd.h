@@ -28,5 +28,4 @@ public:
   /* 00C4 */ CharacterInfo m_info;
 };
 
-
 #endif

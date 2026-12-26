@@ -432,7 +432,6 @@ public:
     this->onResize = handler;
   }
 
-
   /* 0080 */ CResPtr<CBitmapRes> image;
   /* 0084 */ int minWidth;
   /* 0088 */ int minHeight;

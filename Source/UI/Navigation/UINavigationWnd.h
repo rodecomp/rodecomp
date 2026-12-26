@@ -19,8 +19,6 @@ class UIEditCtrl;
 class UIListBoxNavi;
 class UIResizer;
 
-
-
 struct NavigationWindowInfo;
 
 class UINavigationWnd : public UIFrameWnd {

@@ -582,7 +582,6 @@ struct CRagEffect : CRenderObject {
   /* 11CA1 */ unsigned char padding_11CA1[7];
 };
 
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CRagEffect) == 0x11CA8);
 static_assert(offsetof(CRagEffect, parent) == 0x138);

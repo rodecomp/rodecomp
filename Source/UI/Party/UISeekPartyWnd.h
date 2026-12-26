@@ -9,7 +9,6 @@ class UIBitmapButton;
 class UIStaticText;
 struct SeekPartyWndInfo;
 
-
 class UISeekPartyWnd : public UIFrameWnd {
 public:
   UISeekPartyWnd();

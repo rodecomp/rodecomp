@@ -27,7 +27,6 @@ public:
   __declspec(noinline) ITEM_INFO ItemAt(int x, int y);
   __declspec(noinline) void UpdateButtons();
 
-
   /* 00B4 */ UIBitmapButton* m_startButton;
   /* 00B8 */ UISpriteButton* m_startSprite;
   /* 00BC */ UIBitmapButton* m_prizeButton;

@@ -448,5 +448,4 @@ static_assert(sizeof(QuestWndInfo) == 0x1C);
 extern int g_defaultPlacementWidth;
 extern int g_defaultPlacementHeight;
 
-
 #endif

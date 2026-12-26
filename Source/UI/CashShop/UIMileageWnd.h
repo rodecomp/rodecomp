@@ -27,5 +27,4 @@ protected:
   /* 00C4 */ std::string m_tooltip;
 };
 
-
 #endif

@@ -13,5 +13,4 @@ class CDC;
 class FontCache;
 struct TextLocale;
 
-
 #endif

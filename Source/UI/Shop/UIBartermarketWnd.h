@@ -137,5 +137,4 @@ public:
   std::string FormatChunkText(int refine, std::string name, int amount);
 };
 
-
 #endif

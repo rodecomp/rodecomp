@@ -143,7 +143,6 @@ public:
 
 }
 
-
 template <>
 __declspec(noinline) CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::CUIListBoxEx();
 

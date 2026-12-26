@@ -98,8 +98,6 @@ public:
   /* 00F0 */ int packageId;
 };
 
-
-
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(SelectPackageItemBox::CTabInfoData) == 0x20);
 #endif

@@ -101,5 +101,4 @@ static_assert(offsetof(UISecondPasswordInputWnd, instructionText) == 0x164);
 static_assert(sizeof(UISecondPasswordInputWnd) == 0x168);
 #endif
 
-
 #endif

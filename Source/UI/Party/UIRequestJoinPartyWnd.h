@@ -16,7 +16,6 @@ class UIStaticText;
 class UIBitmapButton;
 struct PartyJoinRequest;
 
-
 class UIRequestJoinPartyWnd : public UIFrameWnd {
 public:
   UIRequestJoinPartyWnd();
