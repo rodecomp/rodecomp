@@ -64,7 +64,8 @@ void CHealSp::AddRing(float inner, float outer, float height, int duration) {
   }
 }
 
-// INLINED
+// OFFSET: 0x00B45490
+// FUNCTION: fn_45975
 __forceinline void CHealSp::CreateSprite() {
   matrix rotation;
   const int roll = rand() % 360;
@@ -223,7 +224,8 @@ void CHealSp::OnProcess() {
   }
 }
 
-// INLINED
+// OFFSET: 0x00B460E0
+// FUNCTION: fn_45978
 __forceinline void CHealSp::RenderRing(CParticle* particle) {
   const float height = particle->scale;
   const float outer = particle->animationParameters[0];
