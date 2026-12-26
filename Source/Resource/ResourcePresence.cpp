@@ -9,10 +9,10 @@
 namespace {
   // INLINED
   void ToLower(char* text) {
-    unsigned char* temp = reinterpret_cast<unsigned char*>(text);
-    while (*temp) {
-      *temp = g_lowercaseTable[*temp];
-      ++temp;
+    unsigned char* cursor = reinterpret_cast<unsigned char*>(text);
+    while (*cursor) {
+      *cursor = g_lowercaseTable[*cursor];
+      ++cursor;
     }
   }
 }

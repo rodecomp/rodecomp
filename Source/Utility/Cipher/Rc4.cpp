@@ -14,13 +14,13 @@
 
 #define RC4_KEY_LOOP(n)                    \
   {                                        \
-    tmp = d[n];                            \
-    id2 = (data[id1] + tmp + id2) & 0xFF;  \
+    value = d[n];                            \
+    id2 = (data[id1] + value + id2) & 0xFF;  \
     if (++id1 == length) {                 \
       id1 = 0;                             \
     }                                      \
     d[n] = d[id2];                         \
-    d[id2] = tmp;                          \
+    d[id2] = value;                          \
   }
 
 // OFFSET: 0x0076E270
@@ -159,7 +159,7 @@ void RC4(RC4_KEY* key, std::size_t length, const unsigned char* input, unsigned 
 // OFFSET: 0x0076E9F0
 // FUNCTION: fn_51976
 void RC4_set_key(RC4_KEY* key, int length, const unsigned char* data) {
-  unsigned int tmp;
+  unsigned int value;
   unsigned int* d = key->data;
   int id1;
   int id2;

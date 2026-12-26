@@ -94,10 +94,10 @@ unsigned char g_lowercaseTable[256] = {
 // OFFSET: 0x00AF0750
 // FUNCTION: fn_52013
 char* ResourceMgr::ToLower(char* text) const {
-  unsigned char* temp = reinterpret_cast<unsigned char*>(text);
-  while (*temp) {
-    *temp = g_lowercaseTable[*temp];
-    ++temp;
+  unsigned char* cursor = reinterpret_cast<unsigned char*>(text);
+  while (*cursor) {
+    *cursor = g_lowercaseTable[*cursor];
+    ++cursor;
   }
   return text;
 }
