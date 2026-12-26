@@ -61,10 +61,11 @@ public:
   }
 };
 
+template <>
+__declspec(noinline) WhisperNameAppender
 // OFFSET: 0x005BB190
 // FUNCTION: fn_03454
-template <>
-__declspec(noinline) WhisperNameAppender std::for_each(std::set<std::string>::const_iterator first, std::set<std::string>::const_iterator last, WhisperNameAppender function) {
+std::for_each(std::set<std::string>::const_iterator first, std::set<std::string>::const_iterator last, WhisperNameAppender function) {
   std::_Adl_verify_range(first, last);
   auto unwrappedFirst = std::_Get_unwrapped(first);
   const auto unwrappedLast = std::_Get_unwrapped(last);
