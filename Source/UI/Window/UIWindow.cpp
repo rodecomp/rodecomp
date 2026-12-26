@@ -309,7 +309,9 @@ struct WindowActionRunner {
 
 // OFFSET: 0x00A79F80
 // FUNCTION: fn_16918
-bool WindowActionRunner::operator()(bool primary, bool secondary, int value, int limit, std::function<void()> primaryAction, std::function<void()> secondaryAction) const {
+bool WindowActionRunner::operator()(
+  bool primary, bool secondary, int value, int limit, std::function<void()> primaryAction, std::function<void()> secondaryAction
+) const {
   if (!primary && !secondary) {
     return false;
   }
@@ -794,7 +796,9 @@ bool UIWindow::Update(int redraw) {
         this->parent->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *static_cast<CDCBitmap*>(this->geometry.surface));
       }
     } else {
-      this->parent->geometry.surface->BlendFrom(this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *static_cast<CDCBitmap*>(this->geometry.surface));
+      this->parent->geometry.surface->BlendFrom(
+        this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *static_cast<CDCBitmap*>(this->geometry.surface)
+      );
     }
     return true;
   }
@@ -1001,7 +1005,8 @@ static __forceinline void MoveWindowToScreenPosition(UIWindow* window, int x, in
 }
 
 // INLINED
-static __forceinline bool MoveWindowHorizontally(bool canMoveLeft, bool canMoveRight, int left, int right, std::function<void()> moveLeft, std::function<void()> moveRight) {
+static __forceinline bool
+MoveWindowHorizontally(bool canMoveLeft, bool canMoveRight, int left, int right, std::function<void()> moveLeft, std::function<void()> moveRight) {
   if (!canMoveLeft && !canMoveRight) {
     return false;
   }
@@ -1625,7 +1630,9 @@ void UIWindow::DrawBitmapRegion(int x, int y, CBitmapRes* bitmap, bool transpare
 
   this->geometry.surface->SetAlpha(bitmap->image.alpha != 0);
   if (whole) {
-    this->geometry.surface->CopyRegion(x, y, 0, 0, bitmap->image.width, bitmap->image.height, bitmap->image.pixels, bitmap->image.width, bitmap->image.height, transparent, false);
+    this->geometry.surface->CopyRegion(
+      x, y, 0, 0, bitmap->image.width, bitmap->image.height, bitmap->image.pixels, bitmap->image.width, bitmap->image.height, transparent, false
+    );
   } else {
     this->geometry.surface->CopyRegion(x, y, left, top, right, bottom, bitmap->image.pixels, bitmap->image.width, bitmap->image.height, transparent, false);
   }
@@ -2760,7 +2767,8 @@ void UIWindow::DrawActionSprite(
 // OFFSET: 0x00A85850
 // FUNCTION: fn_17017
 void UIWindow::DrawAlignedText(
-  int x, int y, std::string text, int width, int align, std::uint32_t color, int outlineColor, int family, int height, unsigned char bold, unsigned char outlined
+  int x, int y, std::string text, int width, int align, std::uint32_t color, int outlineColor, int family, int height, unsigned char bold,
+  unsigned char outlined
 ) {
   const int textWidth = this->TextWidth(text.c_str(), text.size(), family, height, bold, 0);
   const int drawX = AlignedTextLeft(x, width, textWidth, align);
@@ -3358,7 +3366,9 @@ template <>
 template <>
 // OFFSET: 0x00A79430
 // FUNCTION: fn_16907
-constexpr auto std::vector<ColoredTextSegment,std::allocator<ColoredTextSegment> >::_Emplace_reallocate<ColoredTextSegment const &>(const pointer _Whereptr, ColoredTextSegment const & _Val0) -> pointer {
+constexpr auto std::vector<ColoredTextSegment, std::allocator<ColoredTextSegment>>::_Emplace_reallocate<ColoredTextSegment const&>(
+  const pointer _Whereptr, ColoredTextSegment const& _Val0
+) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;

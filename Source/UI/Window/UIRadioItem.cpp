@@ -59,7 +59,12 @@ void CUIRadioItem::OnCreate(int width, int height) {
     // GLOBAL: gl_25962
     // GLOBAL: gl_25963
     // GLOBAL: gl_25964
-    this->radioButton->SetImages(std::string(OBFUSCATE_KEY_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x2BAD156DE3E1F9D9ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0xF161095D0DE18F95ULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xEDC74F6D13DF71EFULL)), std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x758F1D0B4F7705B9ULL)));
+    this->radioButton->SetImages(
+      std::string(OBFUSCATE_KEY_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x2BAD156DE3E1F9D9ULL)),
+      std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_on.bmp", 0xF161095D0DE18F95ULL)),
+      std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0xEDC74F6D13DF71EFULL)),
+      std::string(OBFUSCATE_TEXT("유저인터페이스\\radiobtn_off.bmp", 0x758F1D0B4F7705B9ULL))
+    );
   }
   this->SetChecked(true, false);
   this->AddChild(this->radioButton);

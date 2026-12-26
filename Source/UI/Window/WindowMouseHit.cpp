@@ -51,7 +51,10 @@ static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) 
     return;
   }
 
-  if (manager->LookupWindow(WID_NEWMAKECHARWND) || manager->LookupWindow(WID_MAKECHARWND) || manager->LookupWindow(WID_SECONDPASSWORDINPUTWND) || manager->LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+  if (
+    manager->LookupWindow(WID_NEWMAKECHARWND) || manager->LookupWindow(WID_MAKECHARWND) || manager->LookupWindow(WID_SECONDPASSWORDINPUTWND) ||
+    manager->LookupWindow(WID_SECONDPASSWORDEDITWND)
+  ) {
     return;
   }
 

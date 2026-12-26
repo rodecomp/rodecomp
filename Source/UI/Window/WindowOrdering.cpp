@@ -216,7 +216,10 @@ __forceinline void UIWindowMgr::Promote(UIWindow* window) {
     return;
   }
 
-  if (this->LookupWindow(WID_NEWMAKECHARWND) || this->LookupWindow(WID_MAKECHARWND) || this->LookupWindow(WID_SECONDPASSWORDINPUTWND) || this->LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+  if (
+    this->LookupWindow(WID_NEWMAKECHARWND) || this->LookupWindow(WID_MAKECHARWND) || this->LookupWindow(WID_SECONDPASSWORDINPUTWND) ||
+    this->LookupWindow(WID_SECONDPASSWORDEDITWND)
+  ) {
     return;
   }
 

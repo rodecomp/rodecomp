@@ -51,7 +51,9 @@ bool WriteLogLine(LogWriter* writer, const char* format, ...) {
   va_end(arguments);
 
   GetLocalTime(&writer->time);
-  sprintf(writer->buffer, DecodeNarrowText(g_logLineFormat), writer->time.wHour, writer->time.wMinute, writer->time.wSecond, writer->time.wMilliseconds, message);
+  sprintf(
+    writer->buffer, DecodeNarrowText(g_logLineFormat), writer->time.wHour, writer->time.wMinute, writer->time.wSecond, writer->time.wMilliseconds, message
+  );
   DWORD length = static_cast<DWORD>(strlen(writer->buffer));
 
   if (writer->xorKey != 0) {

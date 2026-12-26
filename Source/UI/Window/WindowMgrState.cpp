@@ -406,7 +406,9 @@ void UIWindowMgr::LoadUIRectInfo() {
       RegQueryValueExA(key, "SHORTENITEMWNDINFO.Y", nullptr, &type, reinterpret_cast<BYTE*>(&this->shortenItemWndInfo.y), &size);
       RegQueryValueExA(key, "SHORTENITEMWNDINFO.W", nullptr, &type, reinterpret_cast<BYTE*>(&this->shortenItemWndInfo.width), &size);
       RegQueryValueExA(key, "SHORTENITEMWNDINFO.H", nullptr, &type, reinterpret_cast<BYTE*>(&this->shortenItemWndInfo.height), &size);
-      if (RegQueryValueExA(key, "SHORTENITEMWNDINFO.SHOW", nullptr, &type, reinterpret_cast<BYTE*>(&this->shortenItemWndInfo.visible), &size) != ERROR_SUCCESS) {
+      if (
+        RegQueryValueExA(key, "SHORTENITEMWNDINFO.SHOW", nullptr, &type, reinterpret_cast<BYTE*>(&this->shortenItemWndInfo.visible), &size) != ERROR_SUCCESS
+      ) {
         this->shortenItemWndInfo.visible = 0;
       }
       RegQueryValueExA(key, "CHATROOMWNDINFO.X", nullptr, &type, reinterpret_cast<BYTE*>(&this->chatRoomWndInfo.x), &size);
@@ -476,13 +478,21 @@ void UIWindowMgr::LoadUIRectInfo() {
       RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.Y", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.y), &size);
       RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.W", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.width), &size);
       RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.H", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.height), &size);
-      if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SHOW", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.visible), &size) != ERROR_SUCCESS) {
+      if (
+        RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SHOW", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.visible), &size) !=
+        ERROR_SUCCESS
+      ) {
         this->messengerGroupWndInfo.visible = 0;
       }
-      if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.RADIO", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.mode), &size) != ERROR_SUCCESS) {
+      if (
+        RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.RADIO", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.mode), &size) != ERROR_SUCCESS
+      ) {
         this->messengerGroupWndInfo.mode = MESSENGER_TAB_PARTY;
       }
-      if (RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.sizeMode), &size) != ERROR_SUCCESS) {
+      if (
+        RegQueryValueExA(key, "MESSENGERGROUPWNDINFO.SIZEMODE", nullptr, &type, reinterpret_cast<BYTE*>(&this->messengerGroupWndInfo.sizeMode), &size) !=
+        ERROR_SUCCESS
+      ) {
         this->messengerGroupWndInfo.sizeMode = 0;
       }
       RegQueryValueExA(key, "EXCHANGEACCEPTWNDINFO.X", nullptr, &type, reinterpret_cast<BYTE*>(&this->exchangeAcceptWndInfo.x), &size);
@@ -529,8 +539,12 @@ void UIWindowMgr::LoadUIRectInfo() {
       RegQueryValueExA(key, "ITEMCOLLECTIONWNDINFO.H", nullptr, &type, reinterpret_cast<BYTE*>(&this->itemCollectionWndInfo.height), &size);
       RegQueryValueExA(key, "COMBINEDCARDITEMCOLLECTIONWNDINFO.X", nullptr, &type, reinterpret_cast<BYTE*>(&this->combinedCardItemCollectionWndInfo.x), &size);
       RegQueryValueExA(key, "COMBINEDCARDITEMCOLLECTIONWNDINFO.Y", nullptr, &type, reinterpret_cast<BYTE*>(&this->combinedCardItemCollectionWndInfo.y), &size);
-      RegQueryValueExA(key, "COMBINEDCARDITEMCOLLECTIONWNDINFO.W", nullptr, &type, reinterpret_cast<BYTE*>(&this->combinedCardItemCollectionWndInfo.width), &size);
-      RegQueryValueExA(key, "COMBINEDCARDITEMCOLLECTIONWNDINFO.H", nullptr, &type, reinterpret_cast<BYTE*>(&this->combinedCardItemCollectionWndInfo.height), &size);
+      RegQueryValueExA(
+        key, "COMBINEDCARDITEMCOLLECTIONWNDINFO.W", nullptr, &type, reinterpret_cast<BYTE*>(&this->combinedCardItemCollectionWndInfo.width), &size
+      );
+      RegQueryValueExA(
+        key, "COMBINEDCARDITEMCOLLECTIONWNDINFO.H", nullptr, &type, reinterpret_cast<BYTE*>(&this->combinedCardItemCollectionWndInfo.height), &size
+      );
       RegQueryValueExA(key, "ITEMPARAMCHANGEDISPLAYWNDINFO.X", nullptr, &type, reinterpret_cast<BYTE*>(&this->itemParamChangeDisplayWndInfo.x), &size);
       RegQueryValueExA(key, "ITEMPARAMCHANGEDISPLAYWNDINFO.Y", nullptr, &type, reinterpret_cast<BYTE*>(&this->itemParamChangeDisplayWndInfo.y), &size);
       RegQueryValueExA(key, "ITEMPARAMCHANGEDISPLAYWNDINFO.W", nullptr, &type, reinterpret_cast<BYTE*>(&this->itemParamChangeDisplayWndInfo.width), &size);

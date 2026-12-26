@@ -1264,7 +1264,9 @@ const char* g_newWhisperWave = "..\\..\\BGM\\Msg_NewMsg.wav";
 int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, std::uint32_t accountId) {
   const int isFriend = g_session.IsFriendName(name) != 0;
   int shown = 0;
-  if ((g_session.m_autoOpenWhisperWindow != 0 && !static_cast<char>(isFriend)) || (g_session.m_autoOpenFriendWhisperWindow != 0 && static_cast<char>(isFriend))) {
+  if (
+    (g_session.m_autoOpenWhisperWindow != 0 && !static_cast<char>(isFriend)) || (g_session.m_autoOpenFriendWhisperWindow != 0 && static_cast<char>(isFriend))
+  ) {
     const char* label = nullptr;
     if (isFriend) {
       label = LookupMessage(MSI_FRIEND);
@@ -1276,7 +1278,10 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_ID_WARNING_GUILD)), 0xFFFF, 0, 0, 0);
     }
 
-    shown = this->SendNotice(UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name), reinterpret_cast<std::intptr_t>(label), reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(accountId).c_str()), 0, 0);
+    shown = this->SendNotice(
+      UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name), reinterpret_cast<std::intptr_t>(label),
+      reinterpret_cast<std::intptr_t>(g_session.ShortcutFilename(accountId).c_str()), 0, 0
+    );
     if (shown) {
       if (ResourceMgr::Instance().Exists(g_newWhisperWave)) {
         g_soundMgr->PlayWave(g_newWhisperWave, 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
@@ -1399,7 +1404,9 @@ void UIWindowMgr::AddRenderedFront(UIWindow* window) {
 
 // OFFSET: 0x00A8BA10
 // FUNCTION: fn_51980
-void UIWindowMgr::BroadcastMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+void UIWindowMgr::BroadcastMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   const auto end = this->rendered.end();
   for (auto it = this->rendered.begin(); it != end; ++it) {
     (*it)->PropagateMsg(sender, message, argument1, argument2, argument3, argument4);
@@ -3588,7 +3595,16 @@ bool UIWindowMgr::CloseWindow(int id) {
       closed = true;
     }
     break;
-  case WID_MULTIILLUSTWND_SLOT_0: case WID_MULTIILLUSTWND_SLOT_1: case WID_MULTIILLUSTWND_SLOT_2: case WID_MULTIILLUSTWND_SLOT_3: case WID_MULTIILLUSTWND_SLOT_4: case WID_MULTIILLUSTWND_SLOT_5: case WID_MULTIILLUSTWND_SLOT_6: case WID_MULTIILLUSTWND_SLOT_7: case WID_MULTIILLUSTWND_SLOT_8: case WID_MULTIILLUSTWND_SLOT_9:
+  case WID_MULTIILLUSTWND_SLOT_0:
+  case WID_MULTIILLUSTWND_SLOT_1:
+  case WID_MULTIILLUSTWND_SLOT_2:
+  case WID_MULTIILLUSTWND_SLOT_3:
+  case WID_MULTIILLUSTWND_SLOT_4:
+  case WID_MULTIILLUSTWND_SLOT_5:
+  case WID_MULTIILLUSTWND_SLOT_6:
+  case WID_MULTIILLUSTWND_SLOT_7:
+  case WID_MULTIILLUSTWND_SLOT_8:
+  case WID_MULTIILLUSTWND_SLOT_9:
     if (this->multiIllustWnds[id - 216]) {
       this->Schedule(this->multiIllustWnds[id - 216]);
       this->multiIllustWnds[id - 216] = nullptr;
@@ -3979,7 +3995,13 @@ bool UIWindowMgr::CloseWindow(int id) {
       }
     }
     break;
-  case WID_ITEMSTORESUBWND_TAB_0: case WID_ITEMSTORESUBWND_TAB_1: case WID_ITEMSTORESUBWND_TAB_2: case WID_ITEMSTORESUBWND_TAB_3: case WID_ITEMSTORESUBWND_TAB_4: case WID_ITEMSTORESUBWND_TAB_5: case WID_ITEMSTORESUBWND_TAB_6:
+  case WID_ITEMSTORESUBWND_TAB_0:
+  case WID_ITEMSTORESUBWND_TAB_1:
+  case WID_ITEMSTORESUBWND_TAB_2:
+  case WID_ITEMSTORESUBWND_TAB_3:
+  case WID_ITEMSTORESUBWND_TAB_4:
+  case WID_ITEMSTORESUBWND_TAB_5:
+  case WID_ITEMSTORESUBWND_TAB_6:
     if (this->itemStoreTabWnds[id - 146]) {
       this->Schedule(this->itemStoreTabWnds[id - 146]);
       this->itemStoreTabWnds[id - 146] = nullptr;
@@ -4049,7 +4071,16 @@ bool UIWindowMgr::CloseWindow(int id) {
       closed = true;
     }
     break;
-  case WID_HOTKEYWND: case WID_RELOADLUASCRIPTWND: case WID_QUIKSLOTWND: case WID_BATTLEFIELD_DESCRIBEWND: case WID_BATTLEFIELD_STATUSWND: case WID_BATTLEFIELD_HELPWND: case WID_UNKNOWN_171: case WID_SEARCH_STORE_INFO: case WID_SHOWINFO_TESTLAYER: case WID_EXMACRO_SETUPWND:
+  case WID_HOTKEYWND:
+  case WID_RELOADLUASCRIPTWND:
+  case WID_QUIKSLOTWND:
+  case WID_BATTLEFIELD_DESCRIBEWND:
+  case WID_BATTLEFIELD_STATUSWND:
+  case WID_BATTLEFIELD_HELPWND:
+  case WID_UNKNOWN_171:
+  case WID_SEARCH_STORE_INFO:
+  case WID_SHOWINFO_TESTLAYER:
+  case WID_EXMACRO_SETUPWND:
     if (this->LookupWindow(windowId)) {
       this->CloseLookedUpWindow(windowId);
       closed = true;
@@ -4893,15 +4924,139 @@ fail:
 // FUNCTION: fn_17192
 bool UIWindowMgr::IsOrderFixed(int id) {
   switch (id) {
-  case WID_BASICINFOWND: case WID_CHATWND: case WID_SELECTSERVERWND: case WID_LOGINWND: case WID_MAKECHARWND: case WID_WAITWND: case WID_LOADINGWND: case WID_TOOLTIPWND: case WID_MINIMAPZOOMWND: case WID_ITEMDROPCNTWND: case WID_SAYDIALOGWND: case WID_CHOOSEWND: case WID_MENUWND: case WID_NOTICECONFIRMWND: case WID_NOTIFYLEVELUPWND: case WID_ITEMSHOPWND: case WID_ITEMPURCHASEWND:
-  case WID_ITEMSELLWND: case WID_COMBOBOXWND: case WID_CHATROOMWND: case WID_PASSWORDWND: case WID_EXCHANGEWND: case WID_EXCHANGEACCEPTWND: case WID_ITEMSTOREWND: case WID_MESSENGERGROUPWND: case WID_JOINPARTYACCEPTWND: case WID_SHORTCUTWND: case WID_CHOOSEWARPWND: case WID_MERCHANTMIRRORITEMWND: case WID_MERCHANTITEMMYSHOPWND: case WID_NOTIFYJOBLEVELUPWND: case WID_ITEMPARAMCHANGEDISPLAYWND: case WID_NPCEDITDIALOGWND:
-  case WID_NOTIFYITEMOBTAINWND: case WID_GUILDINFOMANAGEWND: case WID_GUILDMEMBERMANAGEWND: case WID_GUILDPOSITIONMANAGEWND: case WID_GUILDSKILLWND: case WID_GUILDBANISHEDMEMBERWND: case WID_GUILDNOTICEWND: case WID_GUILDTOTALINFOWND: case WID_WHISPERWND: case WID_JOINGUILDACCEPTWND: case WID_ITEMIDENTIFYWND: case WID_ITEMCOMPOSITIONWND: case WID_ILLUSTWND: case WID_MAKETARGETLISTWND: case WID_MAKETARGETPROCESSWND: case WID_MAKETARGETRESULTWND:
-  case WID_PETEGGLISTWND: case WID_PETTAMINGDECEIVEWND: case WID_MAKINGARROWLISTWND: case WID_SELECTCARTWND: case WID_SPELLLISTWND: case WID_NPCTEXTEDITDIALOGWND: case WID_GRAFFISTRBOXWND: case WID_COUPLEACCEPTWND: case WID_BABYACCEPTWND: case WID_ITEMREPAIRWND: case WID_JOINFRIENDACCEPTWND: case WID_WEAPONREFINEWND: case WID_STOREPASSWORDINPUTWND: case WID_AUTOMESSAGEWND: case WID_UNKNOWN_123:
-  case WID_UNKNOWN_124: case WID_SELCHARFORUSERVERWND: case WID_CHANGENAMEWND: case WID_SUBCHATHISWND: case WID_SUBCHATHISWND2: case WID_SUBCHATMINIWND: case WID_ROSHOPWND: case WID_MEMORIALDUNWND: case WID_YOURITEMWND: case WID_UNKNOWN_144: case WID_UNKNOWN_154: case WID_HOTKEYWND: case WID_RELOADLUASCRIPTWND: case WID_QUIKSLOTWND:
-  case WID_ITEMSHOPWND2: case WID_ITEMSELLWND2: case WID_SEEKPARTYWND: case WID_MERCHANTMIRRORITEMWND_MODE_1: case WID_MERCHANTITEMMYSHOPWND_MODE_1: case WID_MERCHANTITEMSHOPWND_MODE_1: case WID_MERCHANTMIRRORITEMWND_MODE_2: case WID_LOGINOTPWND: case WID_SHOWINFO_TESTLAYER: case WID_SELECTREPLAYDATAWND: case WID_REPLAYCONTROLWND: case WID_MERCHANTSHOPTITLE: case WID_NCASH_CALLWND: case WID_COLLECTIONSYSTEMWND:
-  case WID_REPLAYRECCONTROLWND: case WID_SECONDPASSWORDINPUTWND: case WID_SECONDPASSWORDEDITWND: case WID_QUESTDISPLAY: case WID_MULTIILLUSTWND_SLOT_0: case WID_MULTIILLUSTWND_SLOT_1: case WID_MULTIILLUSTWND_SLOT_2: case WID_MULTIILLUSTWND_SLOT_3: case WID_MULTIILLUSTWND_SLOT_4: case WID_MULTIILLUSTWND_SLOT_5: case WID_MULTIILLUSTWND_SLOT_6: case WID_MULTIILLUSTWND_SLOT_7: case WID_MULTIILLUSTWND_SLOT_8: case WID_MULTIILLUSTWND_SLOT_9:
-  case WID_SAYDIALOGWND_OVERLAY: case WID_MERGEITEMWND: case WID_GUILD_STORAGE_LOG: case WID_MERCHANTITEMLOGWND_MODE_0: case WID_MERCHANTITEMLOGWND_MODE_1: case WID_OPENMAILBOXWND: case WID_MILEAGEWND: case WID_OPENROULLETTEWND: case WID_ROULLETTEWND: case WID_ACHTRACINGWND: case WID_NEWSELECTCHARWND: case WID_NEWMAKECHARWND: case WID_CAPTCHAREGISTERWND: case WID_MACRODETECTORWND:
-  case WID_MACROREPORTERWND: case WID_VIEWCAMERAINFOWND: case WID_REFININGWND: case WID_MINIPARTYWND: case WID_MENUICONWND: case WID_RPIMAGEWND2: case WID_DISCONNECTEDSERVERMSGWND: case WID_GRADEENCHANTWND: case WID_BALLOONOPENBTN: case WID_MACROBLACKLISTCHECKWND: case WID_REPLAYMESSAGEBOXWND: case WID_EXCHANGEUI: case WID_DEBUFFREMOVEWND:
+  case WID_BASICINFOWND:
+  case WID_CHATWND:
+  case WID_SELECTSERVERWND:
+  case WID_LOGINWND:
+  case WID_MAKECHARWND:
+  case WID_WAITWND:
+  case WID_LOADINGWND:
+  case WID_TOOLTIPWND:
+  case WID_MINIMAPZOOMWND:
+  case WID_ITEMDROPCNTWND:
+  case WID_SAYDIALOGWND:
+  case WID_CHOOSEWND:
+  case WID_MENUWND:
+  case WID_NOTICECONFIRMWND:
+  case WID_NOTIFYLEVELUPWND:
+  case WID_ITEMSHOPWND:
+  case WID_ITEMPURCHASEWND:
+  case WID_ITEMSELLWND:
+  case WID_COMBOBOXWND:
+  case WID_CHATROOMWND:
+  case WID_PASSWORDWND:
+  case WID_EXCHANGEWND:
+  case WID_EXCHANGEACCEPTWND:
+  case WID_ITEMSTOREWND:
+  case WID_MESSENGERGROUPWND:
+  case WID_JOINPARTYACCEPTWND:
+  case WID_SHORTCUTWND:
+  case WID_CHOOSEWARPWND:
+  case WID_MERCHANTMIRRORITEMWND:
+  case WID_MERCHANTITEMMYSHOPWND:
+  case WID_NOTIFYJOBLEVELUPWND:
+  case WID_ITEMPARAMCHANGEDISPLAYWND:
+  case WID_NPCEDITDIALOGWND:
+  case WID_NOTIFYITEMOBTAINWND:
+  case WID_GUILDINFOMANAGEWND:
+  case WID_GUILDMEMBERMANAGEWND:
+  case WID_GUILDPOSITIONMANAGEWND:
+  case WID_GUILDSKILLWND:
+  case WID_GUILDBANISHEDMEMBERWND:
+  case WID_GUILDNOTICEWND:
+  case WID_GUILDTOTALINFOWND:
+  case WID_WHISPERWND:
+  case WID_JOINGUILDACCEPTWND:
+  case WID_ITEMIDENTIFYWND:
+  case WID_ITEMCOMPOSITIONWND:
+  case WID_ILLUSTWND:
+  case WID_MAKETARGETLISTWND:
+  case WID_MAKETARGETPROCESSWND:
+  case WID_MAKETARGETRESULTWND:
+  case WID_PETEGGLISTWND:
+  case WID_PETTAMINGDECEIVEWND:
+  case WID_MAKINGARROWLISTWND:
+  case WID_SELECTCARTWND:
+  case WID_SPELLLISTWND:
+  case WID_NPCTEXTEDITDIALOGWND:
+  case WID_GRAFFISTRBOXWND:
+  case WID_COUPLEACCEPTWND:
+  case WID_BABYACCEPTWND:
+  case WID_ITEMREPAIRWND:
+  case WID_JOINFRIENDACCEPTWND:
+  case WID_WEAPONREFINEWND:
+  case WID_STOREPASSWORDINPUTWND:
+  case WID_AUTOMESSAGEWND:
+  case WID_UNKNOWN_123:
+  case WID_UNKNOWN_124:
+  case WID_SELCHARFORUSERVERWND:
+  case WID_CHANGENAMEWND:
+  case WID_SUBCHATHISWND:
+  case WID_SUBCHATHISWND2:
+  case WID_SUBCHATMINIWND:
+  case WID_ROSHOPWND:
+  case WID_MEMORIALDUNWND:
+  case WID_YOURITEMWND:
+  case WID_UNKNOWN_144:
+  case WID_UNKNOWN_154:
+  case WID_HOTKEYWND:
+  case WID_RELOADLUASCRIPTWND:
+  case WID_QUIKSLOTWND:
+  case WID_ITEMSHOPWND2:
+  case WID_ITEMSELLWND2:
+  case WID_SEEKPARTYWND:
+  case WID_MERCHANTMIRRORITEMWND_MODE_1:
+  case WID_MERCHANTITEMMYSHOPWND_MODE_1:
+  case WID_MERCHANTITEMSHOPWND_MODE_1:
+  case WID_MERCHANTMIRRORITEMWND_MODE_2:
+  case WID_LOGINOTPWND:
+  case WID_SHOWINFO_TESTLAYER:
+  case WID_SELECTREPLAYDATAWND:
+  case WID_REPLAYCONTROLWND:
+  case WID_MERCHANTSHOPTITLE:
+  case WID_NCASH_CALLWND:
+  case WID_COLLECTIONSYSTEMWND:
+  case WID_REPLAYRECCONTROLWND:
+  case WID_SECONDPASSWORDINPUTWND:
+  case WID_SECONDPASSWORDEDITWND:
+  case WID_QUESTDISPLAY:
+  case WID_MULTIILLUSTWND_SLOT_0:
+  case WID_MULTIILLUSTWND_SLOT_1:
+  case WID_MULTIILLUSTWND_SLOT_2:
+  case WID_MULTIILLUSTWND_SLOT_3:
+  case WID_MULTIILLUSTWND_SLOT_4:
+  case WID_MULTIILLUSTWND_SLOT_5:
+  case WID_MULTIILLUSTWND_SLOT_6:
+  case WID_MULTIILLUSTWND_SLOT_7:
+  case WID_MULTIILLUSTWND_SLOT_8:
+  case WID_MULTIILLUSTWND_SLOT_9:
+  case WID_SAYDIALOGWND_OVERLAY:
+  case WID_MERGEITEMWND:
+  case WID_GUILD_STORAGE_LOG:
+  case WID_MERCHANTITEMLOGWND_MODE_0:
+  case WID_MERCHANTITEMLOGWND_MODE_1:
+  case WID_OPENMAILBOXWND:
+  case WID_MILEAGEWND:
+  case WID_OPENROULLETTEWND:
+  case WID_ROULLETTEWND:
+  case WID_ACHTRACINGWND:
+  case WID_NEWSELECTCHARWND:
+  case WID_NEWMAKECHARWND:
+  case WID_CAPTCHAREGISTERWND:
+  case WID_MACRODETECTORWND:
+  case WID_MACROREPORTERWND:
+  case WID_VIEWCAMERAINFOWND:
+  case WID_REFININGWND:
+  case WID_MINIPARTYWND:
+  case WID_MENUICONWND:
+  case WID_RPIMAGEWND2:
+  case WID_DISCONNECTEDSERVERMSGWND:
+  case WID_GRADEENCHANTWND:
+  case WID_BALLOONOPENBTN:
+  case WID_MACROBLACKLISTCHECKWND:
+  case WID_REPLAYMESSAGEBOXWND:
+  case WID_EXCHANGEUI:
+  case WID_DEBUFFREMOVEWND:
     return true;
   case WID_UNKNOWN_145: {
     UIWindow* window = g_windowMgr.LookupWindow(WID_UNKNOWN_145);
@@ -7144,7 +7299,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       break;
     }
     if (this->LookupWindow(WID_GRADEENCHANTWND)) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_OPEN_BANKING_DURING_GRADE_ENCHANT)), 255, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_OPEN_BANKING_DURING_GRADE_ENCHANT)), 255, 0, 0, 0
+      );
       break;
     }
     if (this->LookupWindow(WID_ENCHANTUI)) {
@@ -7152,7 +7309,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       break;
     }
     if (this->LookupWindow(WID_EXPANDEDBARTERMARKETWND)) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_OPEN_BANKING_DURING_EXPANDED_BARTERMARKET)), 255, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_OPEN_BANKING_DURING_EXPANDED_BARTERMARKET)), 255, 0, 0, 0
+      );
       break;
     }
     if (g_windowMgr.LookupWindow(WID_RUNESYSTEMWND)) {
@@ -7470,7 +7629,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     if (this->LookupWindow(WID_PREVIEWEQUIPWND) == nullptr) {
       window = new UIPreviewEquipWnd();
       window->SetSize(280, 260);
-      window->Move(static_cast<int>((g_renderer->viewport.width - 280) * g_depthAverageHalf), static_cast<int>((g_renderer->viewport.height - 260) * g_depthAverageHalf));
+      window->Move(
+        static_cast<int>((g_renderer->viewport.width - 280) * g_depthAverageHalf), static_cast<int>((g_renderer->viewport.height - 260) * g_depthAverageHalf)
+      );
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->previewEquipWndInfo), 0, 0, 0);
       this->AddRendered(window);
     } else {
@@ -7648,7 +7809,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_EXPANDEDBARTERMARKETWND:
     if (this->LookupWindow(WID_BANK_NEWWND)) {
       g_windowMgr.CloseWindow(WID_BANK_NEWWND);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CLOSE_BANKING_FOR_EXPANDED_BARTERMARKET)), 255, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CLOSE_BANKING_FOR_EXPANDED_BARTERMARKET)), 255, 0, 0, 0
+      );
     }
     if (this->LookupWindow(WID_EXPANDEDBARTERMARKETWND) == nullptr) {
       window = new UIExpandedBartermarketWnd();
@@ -7834,7 +7997,9 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       }
       window = new UIRuneSystemWnd();
       window->SetSize(910, 539);
-      window->Move(static_cast<int>((g_renderer->viewport.width - window->geometry.width) * 0.5), static_cast<int>((g_renderer->viewport.height - window->Height()) * 0.5));
+      window->Move(
+        static_cast<int>((g_renderer->viewport.width - window->geometry.width) * 0.5), static_cast<int>((g_renderer->viewport.height - window->Height()) * 0.5)
+      );
       this->AddRendered(window);
     }
     window->Show(WINDOW_VISIBLE);

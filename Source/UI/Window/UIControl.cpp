@@ -469,7 +469,8 @@ void CUIVScrollBar::UpdateThumb() {
   } else if (this->total - this->visible <= 0) {
     this->thumb->Move(0, this->upButton->geometry.height);
   } else {
-    const float offset = static_cast<float>(this->position * (this->trackLength - this->thumb->geometry.height)) / static_cast<float>(this->total - this->visible);
+    const float offset =
+      static_cast<float>(this->position * (this->trackLength - this->thumb->geometry.height)) / static_cast<float>(this->total - this->visible);
     this->thumb->Move(0, static_cast<int>(offset + static_cast<float>(this->upButton->geometry.height)));
   }
 }
@@ -718,7 +719,8 @@ void CUITab::Select(CUITabButton* button) {
 // OFFSET: 0x009F0FF0
 // FUNCTION: fn_14686
 void CUITab::SelectPage(UIWindow* page) {
-  auto found = std::find_if(this->m_children.begin(), this->m_children.end(), [page](UIWindow* child) { return static_cast<CUITabButton*>(child)->page == page; });
+  auto found =
+    std::find_if(this->m_children.begin(), this->m_children.end(), [page](UIWindow* child) { return static_cast<CUITabButton*>(child)->page == page; });
   CUITabButton* button = found != this->m_children.end() ? static_cast<CUITabButton*>(*found) : nullptr;
   if (this->current == button) {
     return;
@@ -1291,7 +1293,8 @@ void CUIHScrollBar::UpdateThumb() {
   } else if (this->total - this->visible <= 0) {
     this->thumb->Move(this->upButton->geometry.width, 0);
   } else {
-    const float offset = static_cast<float>((this->trackLength - this->thumb->geometry.width) * this->position) / static_cast<float>(this->total - this->visible);
+    const float offset =
+      static_cast<float>((this->trackLength - this->thumb->geometry.width) * this->position) / static_cast<float>(this->total - this->visible);
     this->thumb->Move(static_cast<int>(offset + static_cast<float>(this->upButton->geometry.width)), 0);
   }
 }
@@ -2141,8 +2144,8 @@ void CUIStaticText::Paint() {
   }
   if (this->outline) {
     this->DrawOutlinedText(
-      this->textX, this->textY + outlineVerticalOffset, this->displayText.c_str(), 0, this->color, this->outlineColor, this->fontIndex, this->fontHeight, this->bold,
-      0
+      this->textX, this->textY + outlineVerticalOffset, this->displayText.c_str(), 0, this->color, this->outlineColor, this->fontIndex, this->fontHeight,
+      this->bold, 0
     );
     return;
   }

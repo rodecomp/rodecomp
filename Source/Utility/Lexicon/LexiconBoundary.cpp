@@ -384,7 +384,10 @@ unsigned int LexiconBoundary::SegmentText(const unsigned char* text, int length,
       } else {
         for (candidate = count - 1; candidate >= 0; candidate--) {
           weight = this->MatchLexicon(data, start, start + positions[candidate], end, 0);
-          if (weight + positions[candidate] > best || (weight + positions[candidate] == best && (weight > positions[candidate] ? weight : positions[candidate]) <= longest)) {
+          if (
+            weight + positions[candidate] > best ||
+            (weight + positions[candidate] == best && (weight > positions[candidate] ? weight : positions[candidate]) <= longest)
+          ) {
             best = (weight > 1 ? weight : 1) + positions[candidate];
             longest = (weight > positions[candidate] ? weight : positions[candidate]);
             chosen = candidate;

@@ -85,9 +85,12 @@ bool AES::DeriveKey(std::span<const UCHAR> password, std::span<const UCHAR> salt
   if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, nullptr, BCRYPT_ALG_HANDLE_HMAC_FLAG) < 0) {
     return false;
   }
-  if (BCryptDeriveKeyPBKDF2(
-        algorithm, const_cast<PUCHAR>(password.data()), password.size(), const_cast<PUCHAR>(salt.data()), salt.size(), iterations, derivedKey.data(), derivedKey.size(), 0
-      ) < 0) {
+  if (
+    BCryptDeriveKeyPBKDF2(
+      algorithm, const_cast<PUCHAR>(password.data()), password.size(), const_cast<PUCHAR>(salt.data()), salt.size(), iterations, derivedKey.data(),
+      derivedKey.size(), 0
+    ) < 0
+  ) {
     BCryptCloseAlgorithmProvider(algorithm, 0);
     return false;
   }

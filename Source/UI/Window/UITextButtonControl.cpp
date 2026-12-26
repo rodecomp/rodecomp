@@ -119,7 +119,9 @@ void CUITextButton::DrawVerticalLabel() {
       );
       return;
     }
-    this->DrawVerticalText(this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->textColors[this->state], this->bold);
+    this->DrawVerticalText(
+      this->textX, this->textY, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->textColors[this->state], this->bold
+    );
     return;
   }
 
@@ -133,7 +135,9 @@ void CUITextButton::DrawVerticalLabel() {
     );
     return;
   }
-  this->DrawVerticalText(this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->textColors[this->state], this->bold);
+  this->DrawVerticalText(
+    this->textX + 1, this->textY + 1, this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->textColors[this->state], this->bold
+  );
 }
 
 // OFFSET: 0x009ECF40

@@ -63,13 +63,17 @@ __declspec(noinline) void Concurrency::details::Resource::RestoreChecksum() {
     if (this->initialized == 0 || this->allocation == nullptr) {
       return;
     }
-    if (this->allocation[this->seed % this->regionSize] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])) {
+    if (
+      this->allocation[this->seed % this->regionSize] ==
+      (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])
+    ) {
       return;
     }
     if (!this->Unprotect()) {
       return;
     }
-    this->allocation[this->seed % this->regionSize] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
+    this->allocation[this->seed % this->regionSize] =
+      reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
     this->Protect();
   } else {
     if (this->initialized == 0 || this->allocation == nullptr) {
@@ -145,7 +149,9 @@ BOOL Concurrency::details::Resource::Unprotect() {
   BOOL result = VirtualProtect(this->regionInfo.AllocationBase, this->size, PAGE_READWRITE, &oldProtect);
   if (result && oldProtect != PAGE_READONLY && this->isProtected) {
     if (g_logContext != nullptr) {
-      WriteLogLine(&g_logContext->writer, DecodeThreadText(g_protectLogFormat), result, oldProtect, this->isProtected, this->allocation[0], this->allocation[1]);
+      WriteLogLine(
+        &g_logContext->writer, DecodeThreadText(g_protectLogFormat), result, oldProtect, this->isProtected, this->allocation[0], this->allocation[1]
+      );
     }
     result = FALSE;
   }

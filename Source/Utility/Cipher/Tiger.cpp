@@ -241,24 +241,24 @@ typedef unsigned char byte;
 
 #define round(a0, a1, b0, b1, c0, c1, x0, x1, mul)                                                                                                             \
   xor64(c0, c1, x0, x1);                                                                                                                                       \
-  roundLo = t1[((c0) >> (0 * 8)) & 0xFF][0];                                                                                                                     \
-  roundHi = t1[((c0) >> (0 * 8)) & 0xFF][1];                                                                                                                     \
-  roundLo ^= t2[((c0) >> (2 * 8)) & 0xFF][0];                                                                                                                    \
-  roundHi ^= t2[((c0) >> (2 * 8)) & 0xFF][1];                                                                                                                    \
-  roundLo ^= t3[((c1) >> (0 * 8)) & 0xFF][0];                                                                                                                    \
-  roundHi ^= t3[((c1) >> (0 * 8)) & 0xFF][1];                                                                                                                    \
-  roundLo ^= t4[((c1) >> (2 * 8)) & 0xFF][0];                                                                                                                    \
-  roundHi ^= t4[((c1) >> (2 * 8)) & 0xFF][1];                                                                                                                    \
-  sub64(a0, a1, roundLo, roundHi);                                                                                                                                 \
-  roundLo = t4[((c0) >> (1 * 8)) & 0xFF][0];                                                                                                                     \
-  roundHi = t4[((c0) >> (1 * 8)) & 0xFF][1];                                                                                                                     \
-  roundLo ^= t3[((c0) >> (3 * 8)) & 0xFF][0];                                                                                                                    \
-  roundHi ^= t3[((c0) >> (3 * 8)) & 0xFF][1];                                                                                                                    \
-  roundLo ^= t2[((c1) >> (1 * 8)) & 0xFF][0];                                                                                                                    \
-  roundHi ^= t2[((c1) >> (1 * 8)) & 0xFF][1];                                                                                                                    \
-  roundLo ^= t1[((c1) >> (3 * 8)) & 0xFF][0];                                                                                                                    \
-  roundHi ^= t1[((c1) >> (3 * 8)) & 0xFF][1];                                                                                                                    \
-  add64(b0, b1, roundLo, roundHi);                                                                                                                                 \
+  roundLo = t1[((c0) >> (0 * 8)) & 0xFF][0];                                                                                                                   \
+  roundHi = t1[((c0) >> (0 * 8)) & 0xFF][1];                                                                                                                   \
+  roundLo ^= t2[((c0) >> (2 * 8)) & 0xFF][0];                                                                                                                  \
+  roundHi ^= t2[((c0) >> (2 * 8)) & 0xFF][1];                                                                                                                  \
+  roundLo ^= t3[((c1) >> (0 * 8)) & 0xFF][0];                                                                                                                  \
+  roundHi ^= t3[((c1) >> (0 * 8)) & 0xFF][1];                                                                                                                  \
+  roundLo ^= t4[((c1) >> (2 * 8)) & 0xFF][0];                                                                                                                  \
+  roundHi ^= t4[((c1) >> (2 * 8)) & 0xFF][1];                                                                                                                  \
+  sub64(a0, a1, roundLo, roundHi);                                                                                                                             \
+  roundLo = t4[((c0) >> (1 * 8)) & 0xFF][0];                                                                                                                   \
+  roundHi = t4[((c0) >> (1 * 8)) & 0xFF][1];                                                                                                                   \
+  roundLo ^= t3[((c0) >> (3 * 8)) & 0xFF][0];                                                                                                                  \
+  roundHi ^= t3[((c0) >> (3 * 8)) & 0xFF][1];                                                                                                                  \
+  roundLo ^= t2[((c1) >> (1 * 8)) & 0xFF][0];                                                                                                                  \
+  roundHi ^= t2[((c1) >> (1 * 8)) & 0xFF][1];                                                                                                                  \
+  roundLo ^= t1[((c1) >> (3 * 8)) & 0xFF][0];                                                                                                                  \
+  roundHi ^= t1[((c1) >> (3 * 8)) & 0xFF][1];                                                                                                                  \
+  add64(b0, b1, roundLo, roundHi);                                                                                                                             \
   if ((mul) == 5) {                                                                                                                                            \
     mul5(b0, b1);                                                                                                                                              \
   } else if ((mul) == 7) {                                                                                                                                     \
@@ -305,23 +305,23 @@ typedef unsigned char byte;
     if (pass_no != 0) {                                                                                                                                        \
       key_schedule                                                                                                                                             \
     }                                                                                                                                                          \
-    pass(a0, a1, b0, b1, c0, c1, (pass_no == 0 ? 5 : pass_no == 1 ? 7 : 9)) swapValue = a0;                                                                         \
+    pass(a0, a1, b0, b1, c0, c1, (pass_no == 0 ? 5 : pass_no == 1 ? 7 : 9)) swapValue = a0;                                                                    \
     a0 = c0;                                                                                                                                                   \
     c0 = b0;                                                                                                                                                   \
-    b0 = swapValue;                                                                                                                                                 \
-    swapValue = a1;                                                                                                                                                 \
+    b0 = swapValue;                                                                                                                                            \
+    swapValue = a1;                                                                                                                                            \
     a1 = c1;                                                                                                                                                   \
     c1 = b1;                                                                                                                                                   \
-    b1 = swapValue;                                                                                                                                                 \
+    b1 = swapValue;                                                                                                                                            \
   }                                                                                                                                                            \
   feedforward
 
 #define tiger_compress_macro(str, state)                                                                                                                       \
   {                                                                                                                                                            \
-    register word32 a0, a1, b0, b1, c0, c1, swapValue;                                                                                                              \
+    register word32 a0, a1, b0, b1, c0, c1, swapValue;                                                                                                         \
     word32 aa0, aa1, bb0, bb1, cc0, cc1;                                                                                                                       \
     word32 x00, x01, x10, x11, x20, x21, x30, x31, x40, x41, x50, x51, x60, x61, x70, x71;                                                                     \
-    register word32 roundLo, roundHi, mulLo, mulHi, addend, carry;                                                                                              \
+    register word32 roundLo, roundHi, mulLo, mulHi, addend, carry;                                                                                             \
     word32 i;                                                                                                                                                  \
     int pass_no;                                                                                                                                               \
                                                                                                                                                                \
