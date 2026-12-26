@@ -246,16 +246,16 @@ void matrix::AppendTranslate(const float* position) {
   *(translationWritable + 11) = pos[2];
   const float* translationConst = translation.values;
   const float* translationValues = translation.values;
-  float r4 = translationValues[4];
-  const float& r3 = translationValues[3];
-  const float& r7 = translationConst[7];
-  const float& r5 = translationValues[5];
-  const float& r6 = translationConst[6];
-  const float& r1 = translationConst[1];
-  const float& r8 = translationConst[8];
-  const float& r0 = translationConst[0];
+  float v22 = translationValues[4];
+  const float& v21 = translationValues[3];
+  const float& v32 = translationConst[7];
+  const float& v23 = translationValues[5];
+  const float& v31 = translationConst[6];
+  const float& v12 = translationConst[1];
+  const float& v33 = translationConst[8];
+  const float& v11 = translationConst[0];
   unsigned index = 0;
-  const float& r2 = translationConst[2];
+  const float& v13 = translationConst[2];
   for (int row = 0; row <= 3; row++, index += 3) {
     float rowX = *(values + index);
     float yValue = *(values + index + 1);
@@ -270,25 +270,25 @@ void matrix::AppendTranslate(const float* position) {
     float xr2 = xValues[row];
     float yr2 = yPtr[row];
     float zr2 = zValues[row];
-    const float newX = (xr2 * r0 + yr2 * r3) + zr2 * r6;
+    const float newX = (xr2 * v11 + yr2 * v21) + zr2 * v31;
     values[index] = (newX);
     float xr = xValues[row];
     float yr = yPtr[row];
     float zr = zValues[row];
-    const float newY = (xr * r1 + yr * r4) + zr * r7;
+    const float newY = (xr * v12 + yr * v22) + zr * v32;
     *(values + index + 1) = (newY);
-    const float newZ = (xr2 * r2 + yr2 * r5) + zr2 * r8;
+    const float newZ = (xr2 * v13 + yr2 * v23) + zr2 * v33;
     resultValues[index + 2] = (newZ);
   }
-  const float& r9 = translationValues[9];
-  const float& r10 = translationValues[10];
-  const float& r11 = translationValues[11];
-  float& t9 = values[9];
-  float& t10 = values[10];
-  float& t11 = values[11];
-  resultValues[9] = (r9 + t9);
-  resultValues[10] = (r10 + t10);
-  resultValues[11] = (r11 + t11);
+  const float& v41 = translationValues[9];
+  const float& v42 = translationValues[10];
+  const float& v43 = translationValues[11];
+  float& resultV41 = values[9];
+  float& resultV42 = values[10];
+  float& resultV43 = values[11];
+  resultValues[9] = (v41 + resultV41);
+  resultValues[10] = (v42 + resultV42);
+  resultValues[11] = (v43 + resultV43);
 }
 
 // OFFSET: 0x005554B0
