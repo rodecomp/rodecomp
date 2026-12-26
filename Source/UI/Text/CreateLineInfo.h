@@ -39,7 +39,8 @@ enum LineSegmentType {
 
 struct LineTextStyle {
   // INLINED
-  LineTextStyle(std::uint32_t color, int fontHeight, unsigned char bold, unsigned char italic) : color(color), fontHeight(fontHeight), bold(bold), italic(italic) {
+  LineTextStyle(std::uint32_t color, int fontHeight, unsigned char bold, unsigned char italic)
+      : color(color), fontHeight(fontHeight), bold(bold), italic(italic) {
   }
 
   /* 0000 */ std::uint32_t color;
