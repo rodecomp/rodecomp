@@ -59,6 +59,22 @@ void ShuffleValues(std::vector<unsigned int>::iterator first, std::vector<unsign
   std::shuffle(first, last, engine);
 }
 
+// OFFSET: 0x0061DAA0
+// FUNCTION: fn_52945
+// VIRTUALIZED: emulated 0x02772B67
+__declspec(noinline) void GetAuxiliarySalt(std::span<std::uint8_t, 16> output) {
+  std::memcpy(output.data(), "A)L=A*i#bAoK2(xS", output.size());
+
+  EncryptedName<17, 0x73D1674B61DF7B0BULL>& salt = OBFUSCATE_STRING("%S4%X=HN`7]_bIvm", 0x73D1674B61DF7B0BULL);
+  std::memcpy(output.data(), salt.Text(), output.size());
+
+  constexpr std::uint32_t mask[4] = {0x7E673D48, 0x2D3A732B, 0x31396C53, 0x36443132};
+  std::uint32_t* words = reinterpret_cast<std::uint32_t*>(output.data());
+  for (std::size_t i = 0; i < 4; ++i) {
+    words[i] ^= mask[i];
+  }
+}
+
 // OFFSET: 0x0061D450
 // FUNCTION: fn_46731
 // VIRTUALIZED: emulated 0x027AABCA
@@ -66,12 +82,11 @@ void DeriveAuxiliaryKey(std::span<const std::uint8_t, 16> digest, std::uint8_t* 
   constexpr std::uint32_t seed[2] = {0x7E644C48, 0x3869416E};
   std::memcpy(key, seed, sizeof(seed));
 
-  EncryptedName<17, 0x73D1674B61DF7B0BULL>& salt = OBFUSCATE_STRING("%S4%X=HN`7]_bIvm", 0x73D1674B61DF7B0BULL);
-  const std::uint8_t* text = reinterpret_cast<const std::uint8_t*>(salt.Text());
+  SecureBytes<16> salt;
+  GetAuxiliarySalt(salt.m_data);
 
-  constexpr std::uint8_t mask[8] = {0x1B, 0x51, 0x5E, 0x4F, 0x19, 0x42, 0x7E, 0x1B};
   for (std::size_t i = 0; i < 8; ++i) {
-    key[i] = mask[i] ^ text[i] ^ text[i + 8] ^ digest[i] ^ digest[i + 8];
+    key[i] = salt.m_data[i] ^ salt.m_data[i + 8] ^ digest[i] ^ digest[i + 8];
   }
 }
 
