@@ -1798,9 +1798,10 @@ ITEM_INFO* CSession::FindInventoryCategoryItem(int list, int itemId) {
 // OFFSET: 0x00DF9AC0
 // FUNCTION: fn_51309
 bool CSession::IsMapObjectLightEnabled(const char* name) const {
-  auto found = std::lower_bound(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), name, [](const std::pair<const char*, bool>& entry, const char* value) {
-    return std::strcmp(entry.first, value) < 0;
-  });
+  auto found =
+    std::lower_bound(this->m_mapObjectLights.begin(), this->m_mapObjectLights.end(), name, [](const std::pair<const char*, bool>& entry, const char* value) {
+      return std::strcmp(entry.first, value) < 0;
+    });
   if (found != this->m_mapObjectLights.end() && std::strcmp(found->first, name) == 0) {
     return found->second;
   }
@@ -3395,7 +3396,8 @@ ITEM_INFO CSession::GetCardItemAt(std::size_t index) const {
 // OFFSET: 0x00E31DE0
 // FUNCTION: fn_24177
 bool CSession::IsRequestReady(int requestId) {
-  std::list<ShortcutCooldownRecord>::iterator it = std::find_if(this->m_requestTimers.begin(), this->m_requestTimers.end(), [requestId](const ShortcutCooldownRecord& record) {
+  std::list<ShortcutCooldownRecord>::iterator it =
+    std::find_if(this->m_requestTimers.begin(), this->m_requestTimers.end(), [requestId](const ShortcutCooldownRecord& record) {
       return requestId == record.id || record.id == 0x241;
     });
   if (it != this->m_requestTimers.end() && it->end - 100 > timeGetTime()) {
