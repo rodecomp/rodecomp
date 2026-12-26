@@ -18,22 +18,20 @@ bool CRendererDX9::Draw() {
   static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dLib\\RendererDX9.cpp";
   g_renderDiagnostic.line = 116;
   g_renderDiagnostic.file = source;
-  CRendererDX9* renderer = this;
-  DeviceOwnerDX9* device = renderer->device;
-  if (device->Begin()) {
+  if (this->device->Begin()) {
     if (!CThemidaMgr::IsProtected()) {
       return false;
     }
 
     g_renderDiagnostic.file = source;
     g_renderDiagnostic.line = 131;
-    renderer->DrawQueues();
+    this->DrawQueues();
     g_renderDiagnostic.file = source;
     g_renderDiagnostic.line = 134;
-    renderer->ClearFrame();
+    this->ClearFrame();
     g_renderDiagnostic.file = source;
     g_renderDiagnostic.line = 137;
-    device->End();
+    this->device->End();
     g_renderDiagnostic.file = source;
     g_renderDiagnostic.line = 140;
     return true;

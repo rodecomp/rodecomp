@@ -491,27 +491,27 @@ bool CRendererDX7::Draw() {
   this->screenWidth = g_deviceOwnerDX7 ? g_deviceOwnerDX7->width : 0;
   this->screenHeight = g_deviceOwnerDX7 ? g_deviceOwnerDX7->height : 0;
 
-  if (FAILED(this->device->BeginScene())) {
+  if (SUCCEEDED(this->device->BeginScene())) {
+    if (!CThemidaMgr::IsProtected()) {
+      return false;
+    }
+
+    // STRING: st_16857
+    static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dlib\\Renderer.cpp";
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 325;
+    this->FlushRenderList();
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 327;
     this->ClearFrame();
-    return false;
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 328;
+    this->device->EndScene();
+    g_renderDiagnostic.file = source;
+    g_renderDiagnostic.line = 330;
+    return true;
   }
 
-  if (!CThemidaMgr::IsProtected()) {
-    return false;
-  }
-
-  // STRING: st_16857
-  static constexpr char source[] = "C:\\repositories\\RagnarokClient\\RagnarokClient\\3dlib\\Renderer.cpp";
-  g_renderDiagnostic.file = source;
-  g_renderDiagnostic.line = 325;
-  this->FlushRenderList();
-  g_renderDiagnostic.file = source;
-  g_renderDiagnostic.line = 327;
   this->ClearFrame();
-  g_renderDiagnostic.file = source;
-  g_renderDiagnostic.line = 328;
-  this->device->EndScene();
-  g_renderDiagnostic.file = source;
-  g_renderDiagnostic.line = 330;
-  return true;
+  return false;
 }

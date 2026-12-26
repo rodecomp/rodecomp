@@ -1078,7 +1078,7 @@ unsigned int GPakEx::GOST::Base::KeyLength() const {
 
 // OFFSET: 0x0065A760
 // FUNCTION: fn_46752
-__declspec(noinline) void GPakEx::IDEA::Base::DeKey() {
+void GPakEx::IDEA::Base::DeKey() {
   FixedSecureBlock<std::uint32_t, 6 * ROUNDS + 4> inverseKey;
   unsigned int i;
   for (i = 0; i < ROUNDS; ++i) {
@@ -1098,7 +1098,7 @@ __declspec(noinline) void GPakEx::IDEA::Base::DeKey() {
 
 // OFFSET: 0x0065A920
 // FUNCTION: fn_46753
-__declspec(noinline) void GPakEx::IDEA::Base::EnKey(const std::uint8_t* userKey) {
+void GPakEx::IDEA::Base::EnKey(const std::uint8_t* userKey) {
   unsigned int i;
   for (i = 0; i < 8; ++i) {
     this->m_key[i] = (static_cast<std::uint32_t>(userKey[2 * i]) << 8) | userKey[2 * i + 1];
@@ -1872,15 +1872,7 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
     for (std::size_t offset = 0; offset + sizeof(PakArchiveKeyRecord) <= records.size(); offset += sizeof(PakArchiveKeyRecord)) {
       PakArchiveKeyRecord record;
       std::memcpy(&record, records.data() + offset, sizeof(record));
-      PakObfuscated<PakArchiveKeyRecord> stored;
-      PakUniformRandom random(1, 0xfe, std::random_device{}());
-      std::generate(stored.m_mask.begin(), stored.m_mask.end(), std::ref(random));
-      const std::uint8_t* bytes = reinterpret_cast<const std::uint8_t*>(&record);
-      for (std::size_t i = 0; i < sizeof(record); ++i) {
-        stored.m_data[i] = bytes[i] ^ stored.m_mask[i % 4] ^ stored.m_mask[i % 4 + 1];
-      }
-
-      this->m_archiveKeys.try_emplace(static_cast<std::uint16_t>(record.id), stored);
+      this->m_archiveKeys.try_emplace(static_cast<std::uint16_t>(record.id), record);
     }
   }
 
