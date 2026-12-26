@@ -58,7 +58,8 @@ reproduced offline to 4 decimals.
 - **Equal-size trap.** At equal size the score is positional, so a variant much closer by
   instruction diff can score far lower (fn_02480 0.8980 -> 0.7354 at 19 differing instructions;
   fn_12087 0.9200 -> 0.8186). Finish such variants to exact or drop them; never submit them
-  halfway.
+  halfway. Both named variants were on the right path and are exact now (`70061647b`,
+  `0a9f6da94`): keep an equal-size variant as the new starting point even when its score is lower.
 - Under the positional branch, one inserted/deleted byte early on makes everything after it
   mismatch. A faithful fix in a giant function can LOWER its score by breaking lucky alignment
   (fn_11306, fn_11624, fn_09727, fn_21254 85.5 -> 8.8, fn_21323). Record such fixes for the
@@ -110,7 +111,14 @@ reproduced offline to 4 decimals.
 8. Build a fast harness: compile the unit's preprocessed `.i` with the shape's flags and diff
    one function (< 1 s per variant vs ~1 min per `td check`). Automate the variant search
    (statement order, declaration order, spellings), confirm the winner with `td check`: a
-   smaller instruction-level diff does not always score higher (section 0.3).
+   smaller instruction-level diff does not always score higher (section 0.3). Two traps:
+   - Many copies of one function in a single unit are only valid if the unchanged copy still gives
+     the score of `td check`: single-use helpers stop being inlined when 40 copies call them (only
+     22 of 82 functions tried were usable this way).
+   - Never let a search regroup a float product or sum. `(scale * cosPitch) * sinAngle` is not
+     `(scale * sinAngle) * cosPitch`: such a variant of fn_46045 scored higher, passed peer review
+     and had to be corrected (`ca3a134e0`, `66eee6397`). Compare the `mulss`/`addss` order with
+     the original before submitting.
 9. **Look for an old reference first**: older client reconstructions (HighPriest), PDB-backed
    sources, library upstream sources. Many exacts came from copying the shape (locals, loop
    forms, helper boundaries) of 2008-era code. For small, low-scoring functions (below 0.85 and
@@ -171,6 +179,16 @@ reproduced offline to 4 decimals.
   "partially inlined `~basic_string`" in long string-heavy functions) are not fixable faithfully.
   Some functions are simply far from their threshold: fn_09312 (UIAdvenPartyBoardWnd::SendMsg)
   did not flip with 50 extra statements (its fix was a helper boundary, see 2.5).
+- **What the details log says about one site** (`/d2inlinelogfull:<caller>` plus
+  `/d2inlinelogdetails:<callee>`, repeated with small test files). A callee is inlined when its
+  final threshold stays at or below the speed limit (78 in every test); the starting value is twice
+  the callee's size. Position in the control flow moves it: a destructor of size 12 starts at 24
+  and gets 24 in straight-line code, 27 inside an `if`, 34 inside two nested `if`s, 4 inside a loop.
+  So the same call is easier to reject the deeper it sits in cold branches.
+- **`for` before the site counts, `while` does not.** The same `if` block after a counted `for` loop
+  is rated like straight-line code (24), after the equivalent `while` loop like a cold branch (27).
+  Small, but it decides sites close to the limit. Shown in a test file only; no exact function
+  proves it alone.
 - c2 inliner knobs (`/d2inlT*`, inlS, inld, inlcsw, DeepThoughtInliner-) are closed.
 
 ### 2.3 Unit composition and instantiation users (see section 3 for the moves)
@@ -280,8 +298,23 @@ or before the site where the budget should run out.
   score is positional and can fall sharply (fn_16994, fn_19139); a one-byte difference keeps the
   more forgiving LCS scoring.
 - **Hand-copied helpers.** A faithful copy compiles to the same code as the inlined helper, so
-  replacing it only pays where the copy differs; most similarity-scan candidates were false
-  positives.
+  replacing it only pays where the copy differs, or where the copies hide callers from the inliner
+  (section 3.5); most similarity-scan candidates were false positives.
+- **Two hand-tuned copies of one body** (a standalone function plus an inlined `...Body` or
+  `...ForProcess` variant with other statement order): the original usually had one body. Write that
+  one from the disassembly and use it in both places. fn_07544 0.870 -> 0.977 (`8d5c100fc`), exact
+  together with the standalone fn_46087 later (`64bf51ffd`). Limits: one body for fn_46206 and
+  fn_07039 keeps the first exact but gives the second 0.813 against 0.973, and fn_46022 and
+  fn_19225 are exact with two bodies.
+- **Code without a symbol can prove a helper.** The original holds bodies between known functions
+  that nothing calls: helpers the compiler inlined everywhere and still emitted. If such a body has
+  the calls, fields and constants of a block in your function, that block was this helper. Take its
+  boundary, parameters and return type from there. fn_09727 0.835 -> 0.971 with five helpers exact
+  (`b98fe3cc4`). Most of these bodies are dead code left out of the symbol database on purpose: use
+  them as evidence, register one only together with its port.
+- **Packet and message dispatchers: one method per case.** The original called one `Receive*`
+  method per packet and inlined them; written-out cases give other frame slots and other inline
+  decisions. CLoginMode: 28 handlers exact in one batch (`c00b3e8f5`).
 - **Undo invented helpers the original wrote inline.** Ours shared ReadPalette/DecodeIndexedRows
   forceinline helpers between two branches; dhxj LoadBMPData writes each copy literally (palette
   loops per branch, `int padded = (width + 3) & ~3`, width re-read every inner iteration).
@@ -354,8 +387,8 @@ or before the site where the budget should run out.
     (`_Adjust_manually_vector_aligned`, vector ctor) or scheduling. An IIFE around a large block
     (loops, a forceinline helper inside) is NOT inlined (size drops), so the lever only fits
     small straight-line blocks. No help for the no-ebx / one-more-spill class (fn_05278,
-    fn_05455, fn_19044, fn_21975, fn_01856, fn_03436: IIFE probes neutral or worse; that class
-    is section 5.7).
+    fn_05455, fn_19044, fn_21975, fn_01856, fn_03436: IIFE probes neutral or worse; all six are
+    exact now, see section 5.9).
 
 ### 2.6 Linkage prelude lines (`Source/Linkage/Source/<path>.cpp.h`)
 Mechanism: per-TU explicit instantiations, force-included by `td check`:
@@ -593,7 +626,31 @@ map each call site to its unit by address range. Read inline decisions with `/d2
   - A header-inline function that the new unit now emits needs its task held: `td region claim`
     on its unit (`td claim` of a done task returns 409).
 
-### 3.5 Limits
+### 3.5 Header functions: a displaced address and a `noinline` marker
+
+- **Symptom.** A small function lies between the functions of another unit, several units call it
+  out of line, and our source needs `__declspec(noinline)` on it or a hand-written copy of its body
+  at some sites.
+- **Cause.** It was an inline function in a header. Every unit with several calls emits a copy, the
+  linker keeps the first, so its address shows the unit that emitted it. A copy written by hand
+  hides a caller: the remaining single call is then inlined, which is what `noinline` repaired.
+- **Source form.** Define it in the class in the header (the `// OFFSET` and `// FUNCTION` lines
+  move with it), write **every** hand copy as the call, remove `noinline`. Moving the definition
+  alone lowers the units that still hold copies (measured for one helper: two callers at 0.681 and
+  0.922, exact again with their copies written as calls).
+- **Proof** (all byte-identical): `UIWindowMgr::SetChatInputText` fn_11818 (`994ae94f1`),
+  `CRenderObject::GetElapsedFrames` fn_21056 without `noinline` (`15f46f67a`), the
+  `CenterOnViewportX/Y` helpers, which replaced local duplicates in many files (`553b9a937`).
+- **When it is not one.** No caller and no vtable entry, or callers only in units other than the
+  surrounding one: an inline function would not have been emitted there, so it is an ordinary
+  function of the surrounding unit (76 of 120 displaced functions). A caller unit with a single
+  out-of-line call also speaks against it, unless our split of that unit is wrong. Refused:
+  `CSession::SetTraitStat` fn_21599 (two callers fall to 0.097 and 0.866),
+  `CSession::IsMonsterClass` fn_21065 (six exact callers fall).
+- An inline virtual is kept from the first unit that emits the vtable; its address says nothing
+  about hand copies.
+
+### 3.6 Limits
 - Early TU moves done WITHOUT the inline log were 4/4 net losses (fn_03506 76.7 -> 23.3); each
   unit's prelude encodes per-TU choices the moved function doesn't share.
 - Of 22 (function, helper) pairs, only 5 fit the single-caller pattern and all 3 moves prototyped
@@ -796,6 +853,14 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
   reassociate: `const std::size_t packetSize = length + 4; char* packet =
   static_cast<char*>(_malloca(packetSize));` gives the original's `lea eax,[len+4]; lea
   ecx,[eax+8]`; without the local MSVC folds to `lea ecx,[len+12]` (fn_45487, two sites).
+- **Name the arguments before a call with several of them** when only the registers of the pushed
+  values are swapped (ecx/edx). fn_19755, fn_21993, fn_12132 exact (`3bd7a821a`, `f07ce2fc2`,
+  `792812fba`; the commits also change other lines). The reverse exists: a name that
+  keeps a value in a slot or evaluates it too early has to go; fn_21194, fn_13420 (`54a05444b`,
+  `6518208e8`: `LookupMessage(...)` back inside the call).
+- **Name a condition once and derive the second value from it after the branch:** `const bool
+  mipmapped = a && b; if (mipmapped) {...} const UINT levels = mipmapped ? 0 : 1;` instead of
+  setting `levels` in both arms (fn_02480 exact, `70061647b`).
 - **Named intermediates keep idiv + imul unfolded.** Re-read the field and name the steps:
   `const int row = (y - 17) / rowHeight; const int rowTop = row * this->m_rowHeight; y = rowTop +
   4;` (fn_12287 exact, 34604).
@@ -870,6 +935,11 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
 - **Pass dword fields without a narrowing cast** when the original pushes the dword (fn_19925).
 
 ### 5.5 Small aggregates and arrays as locals
+
+A one-element array or pair around a scalar is a sign that the real form has not been found: nobody
+writes it, and the exact bytes do not prove it. Use it to learn that a value must look like memory,
+then search for the form that explains it (a vector, a struct member, a buffer). fn_46022 became
+exact when two such arrays were replaced by whole vectors (`4b276821b`).
 
 - **Read a value through a one-element aggregate.** `char* buffers[1] = {s_buf}; _itoa(v,
   buffers[0], 10);` (also `std::pair`, `std::array`): the value becomes constant only after SROA,
@@ -985,7 +1055,7 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
   instructions (fn_02081 80 -> 25, fn_22670 1065 -> 618, fn_19044 30 -> 13, fn_06948 86 -> 35,
   fn_19566 48 -> 22, fn_05278 26 -> 12), the original has a trigger ours lacks; it doesn't say
   which. Originals without `xorps`/`andps` need a temporary, not a negation. Never submit the probe
-  (section 21 bans volatile steering). Unsolved: fn_19633 (no floats in the function), fn_19044.
+  (section 21 bans volatile steering).
 
 ### 5.8 Scope: per-block and per-case locals
 
@@ -1008,6 +1078,47 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
   height = std::min(count * 16, 48);` replacing `if (height > 48) height = 48;`, made fn_11805
   exact (34464). Angles likewise: declare each next to its first use when the original interleaves
   angle wraps with table loads (fn_19985 +0.062, 34724).
+
+### 5.9 One more spill or no ebx, without a class temporary
+
+The remaining cases of this class had small, different causes. Check these before looking for a trigger
+of section 5.7:
+- **Convert at the read.** `const int id = static_cast<int>(lua_tonumber(state, -3));` instead of a
+  `lua_Number` local that is converted later (fn_05455 exact, `8fbee0c41`).
+- **Which of two strings is a `string_view` and which a pointer with its length.** Swapping the two
+  forms gave fn_05278 exact (`7745ebae8`).
+- **Two related scalars were a pair.** `float scaled[2] = {x, y};` then two member stores (fn_19044
+  exact, `a2427bf92`); a `std::pair<int, int>` position parameter instead of `int x, int y`
+  (fn_19633 exact, `b4c9b8e9d`, which also gives each `GetCell` call its own buffer).
+- **Read the receiver and the arguments of a call into locals first**, plus the `ZeroVector3d()`
+  temporary (fn_21975 exact, `582df1623`).
+- **The true unsigned type** instead of `int64` plus casts (fn_01856 exact, `b480578ee`), and an
+  initialising helper that stores its fields in the natural order (fn_03436 exact, `39b35773e`).
+
+### 5.10 /GS parameter copies (`$GSCopy$`)
+
+- **Symptom.** The original reads a parameter from its home (`[ebp+8]`) after a call; ours loads it at
+  function entry and keeps it in a register or in a slot our listing calls `_x$GSCopy$`.
+- **Cause.** `/GS` copies a parameter when both hold: (1) the function has a buffer local:
+  `char[5]` or larger, `int[3]`, a struct with an array, a 16-byte struct without pointers,
+  `std::string`; not `char[4]`, `int[2]`, an 8-byte struct, a 16-byte struct with a pointer,
+  `std::vector`. (2) the parameter, or a value read through it, visibly reaches a store address, a
+  `memcpy` destination, a call argument, or a local whose address is passed on. Only reading it for
+  arithmetic, or copying from it into a global, does not count. The declared type of the parameter
+  does not matter.
+- **Source form.** The compiler loses the trail in a class object with a constructor.
+
+  | copied | not copied |
+  |---|---|
+  | `v->front().a`, `v->back().a`, `v->data()`, `(*v)[i].a` | `v->begin()->a`, `v->rbegin()->a` |
+  | range-for whose element goes to a call | `for (auto it = v->begin(); ...)` with `it->a` |
+  | `memcpy(x, ...)` | `memcpy(std::span(x, n).data(), ...)` |
+
+  One direct use is enough to bring the copy back, so change every use. If the original has the copy
+  and ours does not, go the other way.
+- **Proof.** fn_51452 0.9644 -> exact by `front()`/`back()` -> `begin()->`/`rbegin()->`
+  (`62a0c354b`). All rows were also compiled alone with the unit flags; with `/GS-` none of them
+  loads the parameter early.
 
 ---
 
@@ -1065,6 +1176,12 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
   field; int d = step - b + a;` for the original's sub-then-add order (fn_12678 realdiff 14 -> 4).
 - **Float operation order is real** (not associative): match `(end + 1.0f - start)` vs
   `(end - start + 1.0f)` exactly (fn_16922).
+- **Scale or offset a vector as a whole first.** Signature: wrong xmm register or load order around
+  `a.x * k + b.x + ...` written per component. `const vector3d ahead = forward * k;` and then
+  `right.x * step + baseX + ahead.x`: fn_03154 exact (`f1f990d99`, the only change). Build a corner
+  as one `const vector3d start = {...};` and copy it to its target: fn_46087, fn_46022 exact
+  (`64bf51ffd`, `4b276821b`). Limit: no gain on fn_07056, fn_45459, fn_07039, fn_46193, fn_06930,
+  fn_18903.
 - **Table reads inside products.** Float products with the wrong operand order where the code reads
   sin/cos tables into named locals: read the tables inside each product (`g_sinTable[tilt] * scale
   * g_cosTable[index]`) and compute the single-factor term first, like the exact sibling (fn_46232
@@ -1082,10 +1199,10 @@ set of locals: remove the ones it didn't have, add the ones it did, and give the
   reference loop shapes: section 8.1.
 - **dhxj per-case order in big switches.** Port each case's statement order literally; give each
   case group its own full body instead of a shared tail (fn_24301 exact).
-- **Case order in giant switches.** MSVC lays out a jump-table cluster's case bodies in source
-  order: a block moved in the binary = a case in a different place in the original source. Find
-  them by matching jmp-split segments and taking the longest increasing subsequence; `.rdata`
-  string order confirms (fn_22208 realdiff 5355 -> 3449).
+- **Case order in giant switches.** MSVC lays out a jump table's case bodies in source order, not
+  by case value (repeated in a test file): a block moved in the binary = a case in a different
+  place in the original source. Find them by matching jmp-split segments and taking the longest
+  increasing subsequence; `.rdata` string order confirms (fn_22208 realdiff 5355 -> 3449).
 - **Call-order comparison finds misplaced statements.** Diff the original's call sequence against
   ours; reorder the source statements to match (fn_12750 0.868 -> 0.906, 34809).
 
@@ -1143,6 +1260,13 @@ merged block ends up is the compiler's choice; fix the groups, not the placement
   ternary.** `test al,al; je L; push A; jmp M; L: push B; M: push ...; call` comes from
   `if (c) f(..., A, ...); else f(..., B, ...);`; `c ? A : B` gives `cmovne`. fn_23895
   PlaySkillEffect SR_TIGERCANNON 0.9647 -> 0.9667 (batch 34359).
+- **A resource name chosen by a condition: write the whole call in both arms.** The most frequent
+  fix among recent near misses. `const char* name = c ? A : B; Draw(x, y, Load(name));` becomes
+  `if (c) { Draw(x, y, Load(A)); } else { Draw(x, y, Load(B)); }`: fn_09209, fn_04314
+  (`893dda2e0`, `8039c6c4c`, both with a plain comparison from section 7.4), fn_21153 exact with
+  three arms of which two are equal (`b543d2fa5`, the only change). cl may still merge the
+  arms into one call with a `cmov`; the argument order then differs (nested call before the constant
+  pushes), which is enough to recognise the form.
 - **Duplicate a shared tail call into both arms** when the original loads the callee before the
   if/else (fn_09598 97.6 -> 97.9).
 - **Per-branch duplicated store keeps the diamond (blocks the cmov).** The original selects two
@@ -1221,13 +1345,16 @@ merged block ends up is the compiler's choice; fix the groups, not the placement
   batch 34743). Within one group, `case` value order doesn't matter; identical case bodies merge
   and can't be unmerged except by the group split above.
 - **if/else-if chain on one variable -> `switch`** where the original compare-jumps (+0.2 on 45 KB).
-- **`default:` position: conflicting evidence.** 11 synthetic compiles moving it changed zero
-  bytes (MSVC lays bodies out by case value), yet moving `default` to the original's position
-  (between MERSOL and ABR) was one of three fixes that took fn_45488 to 98.4. [INFERENCE,
-  unverified] Position alone is inert in simple switches but may matter when cases have their own
-  scope blocks (fn_45488 also got per-case scoping) or when `default` shares or falls into a
-  neighbouring body. Don't sweep it; try it only with per-case scoping, on a switch whose
-  default-body placement differs in the diff.
+- **`default:` position is inert in simple switches.** Case bodies follow source order, but the
+  `default:` body comes last wherever it stands (test file with `default:` first and in the
+  middle; 11 earlier compiles agree). Moving it was one of three changes that took fn_45488 to
+  98.4; the per-case scopes of the same change are the likelier cause. Don't sweep it.
+- **Which block holds the shared `return 0`.** Rules from test files, useful to read the original's
+  layout: with `return 0;` exits it is the first block in source order that falls through into a
+  return; with only `break` exits it sits after the last breaking case; one falling-through
+  `return 0` wins over all breaks. If the code after the switch is the same `return 0` and no
+  `default:` returns something else, `break` and `return 0` give the same code. In very large
+  functions a later merge pass can move the block (fn_45487).
 
 ### 7.3 Branch order and exit shape
 
@@ -1305,9 +1432,8 @@ merged block ends up is the compiler's choice; fix the groups, not the placement
   0.9155). Adding the missing second `Default()` call was safe with it because the size no longer
   equalled the original.
 - **Two-constant cmov = explicit two-constant ternary.** The original's cmov between 0x400/0x600
-  came from `c ? B : A|B`; `(c ? 0 : A) | B` is CSE'd with an earlier `c ? 0 : A` (fn_02480). It made
-  the size equal (616) but positional score dropped 0.898 -> 0.7354; remaining gaps were one load
-  scheduled before a store and a tail-duplicated `xor ecx,ecx`.
+  came from `c ? B : A|B`; `(c ? 0 : A) | B` is CSE'd with an earlier `c ? 0 : A` (fn_02480; the
+  rest of that function was the named condition of section 5.2).
 - **Flag as if/else vs bool expression.** `bool f = false; if (c) f = true;` gives the original's
   `mov ecx,1; movzx; cmovg` + byte compare (fn_12342). HighPriest's `if (caps & F) x = TRUE; else
   x = FALSE;` on the by-value caps result (no caps local) kept a later `this->device` load below the
@@ -1317,6 +1443,20 @@ merged block ends up is the compiler's choice; fix the groups, not the placement
   on addresses plus extra temps; the original's `if (x < 1) x = 1; if (x > lim) x = lim;` matched
   (fn_12342 +0.04, batch 34819). `std::min(a,(unsigned)b)` gives `cmovb`, a ternary gives a branch;
   match the original.
+- **Clamp with a real branch instead of `cmov`:** put the decrement into the condition and leave the
+  second test empty: `else if (frame > 50 && --alpha < 0) { alpha = 0; } else if (frame > 50) { }
+  else if (frame < 12) { ++alpha; }`. `alpha -= 1;` followed by an `if` or a ternary always gives a
+  `cmov` (test file). fn_46022 exact (`f0de69c1d`, finished in `4b276821b`), which older versions
+  of this guide called unreachable.
+- **`minss`/`maxss` in ours, compare and branch in the original:** the clamp assigned through a
+  `float&`. Assign the member through a reference to the struct: `auto& vertex = p->vertices[3]; if
+  (b < 0.0f) vertex.v = 0.0f; else if (b > 1.0f) vertex.v = 1.0f; else vertex.v = b;` (fn_07476
+  exact, `062146e47`, the only change; repeated in a test file).
+- **Write the plain comparison.** cl keeps the spelling: `x >= 1` gives `cmp x,1; jl`, `x > 0`
+  gives a test against 0; `i - *s >= 0` gives `sub; js`, `i >= *s` gives `cmp; jl`; a down-counting
+  loop with `i != 0` gives `sub esi,1; jne`, with `i >= 1` gives `dec; cmp esi,1; jge` (all in a
+  test file). fn_04314, fn_09209, fn_12087 (`robe <= 0`), fn_19868 (loop) exact, each together
+  with other changes.
 - **Running-angle steps.** `cmovl eax,edx; lea edx,[eax+ecx]` is the HighPriest form on one
   variable: `int angle = a1; angle += 90; if (angle >= 360) angle -= 360; const int a2 = angle;
   ...`, with all angles computed before any table use; per-corner `a + (a < 270 ? 90 : -270)`
@@ -1383,7 +1523,7 @@ merged block ends up is the compiler's choice; fix the groups, not the placement
   `Window/UISys.cpp` (fn_16992 exact).
 - **`std::transform` in-place loop.** A store to `[base+delta]` (delta = destination begin minus
   source begin) with movzx means `std::transform(b, e, b, [](unsigned char c){ return
-  (char)std::tolower(c); })` (fn_18061; not submitted, hits the equal-size trap, see section 23).
+  (char)std::tolower(c); })` (fn_18061, exact with it, `520f8caa3`).
 - **Pre-offset the origin outside nested loops.** `cellX -= 9; tileX = cellX + column` instead of
   adding the offset inside; compute u0/v0/u1/v1 in the inner loop with the uv math in two passes
   (rotate all 8, then normalize all 8) (fn_24291 exact; HighPriest shape).
@@ -1422,6 +1562,10 @@ merged block ends up is the compiler's choice; fix the groups, not the placement
   middle) * m2` with `middle = (21 - 1) / 2; m2 = 90 / middle` as function-scope ints, instead of a
   folded `sample * 9`; it changes how `g_sinTable` is addressed (SIB displacement) (fn_19772,
   fn_19775 exact). Untried candidates: fn_46268, fn_45950, fn_46227, fn_19244, fn_46123, fn_19769.
+- **`v[i]` against `*(v.begin() + i)`.** Both directions occur when an element address is cached in
+  ours and rebuilt in the original, or the base and index are swapped: fn_12346 needed the iterator
+  form, fn_10108 `operator[]` (`43d97308b`, `0f9f1d010`). Try both, and index the member at every
+  use instead of holding a reference to the slot (fn_12171, `160956a9f`).
 - **Index the member directly, no local pointer alias.** Drop `const float* m = t.values` and
   write `t.values[i]`, including inside inlined helpers (`transform.values[k]`) (fn_08008 0.896 ->
   0.976, with the whole-vector subtraction of section 9.2).
@@ -1498,11 +1642,25 @@ fn_21185 of the same unit. Always compare the whole unit before and after.
 - **Seesaw** (two inlined copies flip opposite ways): combine one phase-flipping change
   (`x = cond ? TRUE : FALSE`) with one per-copy change (`const char* file = "..."; path = file;`)
   (fn_01949).
-- **Count the symbols.** Sweep 1..40 dead `int` locals; if only the count matters and every fixing
-  count breaks another byte, the original had FEWER locals: inline redundant named locals
-  (fn_08219). Dead locals for single-site swaps otherwise don't work (60 placements in one
-  function changed nothing); exception: in unrolled loops, large numbers of dead locals sometimes
-  flipped the loop order.
+- **Count the initialised locals.** Swapped commutative operands (`[eax+ebx]` against `[ebx+eax]`,
+  `lea [a+b]` against `lea [b+a]`) and some scheduling follow the NUMBER of initialised named locals
+  in the function, those of inlined functions included.
+  - Diagnosis: insert n lines `int zzN = N;` at the function start, n = 0..40, and compare. They
+    produce no code themselves. Uninitialised unused ones have no effect.
+  - If some n removes the difference and n is small, give n values the code already computes a
+    readable name and remove the dummies. If all fixing counts are large, the original had FEWER
+    locals: inline redundant ones (fn_08219). If no n helps, the form differs: look elsewhere.
+  - Proof: fn_48972 0.9991 -> exact (`11492dda8`) with `textLength`, `mark` and `candidateEnd`, plus
+    a pointer to the terminator for the last store. Scan repeated on the version before: n = 3..6
+    removes the swap, 7..20 adds others, 24..38 has as many as n = 0.
+  - Limits: there is no fixed period (a repeat after 32 was expected and did not come on
+    fn_48972; fn_45459 returns to its first state at every multiple of 8). Where the dummies stand
+    matters little at small n, but is not neutral at large n. Of about 20 near misses only
+    fn_48972 was solved; many do not react at all (fn_17201, fn_21196, fn_23847, fn_07056,
+    fn_07039, fn_46193, fn_06930, fn_18903). Scan once, then drop it.
+  - **The dummies are a measuring tool. Filler locals, unused values and dead stores are never
+    submitted** (section 21), also when they give the exact bytes: fn_19980 has such a form with an
+    overwritten `vec1.z = 0.0f` and is therefore still open.
 
 ### 9.3 Many identical inlined lambdas (obfuscated-name switches)
 
@@ -1513,13 +1671,27 @@ outside the lambda) took fn_23814 GetPetTalkName from 53 to 31 swaps (0.9982 -> 
 34331). Measured as no help: `break` after return, single exit, identifier names, preceding unit
 globals, compile shapes 0-5, compiler 30153, lambda-free `thread_local` per case (worse). Moving
 `default:` to the top keeps the layout (31 -> 28), and most adjacent case swaps also keep it but
-only nudge the counter. Floor with dead locals: 16 (not natural). Exact not reachable.
+only nudge the counter. Solved since: the function is exact with **one** macro of another family,
+`OBFUSCATE_KEY(text, key).Text()`, in every case (`bd5f2896d`). A mix of macro variants that raises
+the score is a sign of the wrong family: look for the one macro that fits all cases.
 
-### 9.4 Leave alone
+### 9.4 Which value gets which callee-saved register
+
+Rules from test files (one loop, two values; repeated for this guide):
+- The value with more references wins, references inside a loop count more, and one extra use, also
+  after the loop, breaks a tie.
+- On a tie the value defined first wins. Declaration order, the order of the uses and extra calls
+  between definition and loop change nothing.
+- A parameter loses a tie against a local (it has its own home on the stack).
+
+So exact size with swapped registers means a different number of uses somewhere, often in a helper
+that is inlined after the loop; it does not mean another declaration order.
+
+### 9.5 Leave alone
 
 Everything else in this class (lone SIB swaps, esi/edi swaps, `[eax+edi]` vs `[edi+eax]`) is
-register allocation. Exception: a function-wide register change with `mov eax,[eax+N]; call eax`
-virtual calls and no `push ebx` has a source trigger (section 5.7).
+register allocation: test the local count once (9.2), then go on. Exception: a function-wide
+register change with `mov eax,[eax+N]; call eax` virtual calls and no `push ebx` has a source trigger (section 5.7).
 
 ---
 
@@ -1659,9 +1831,15 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 ### 12.1 Slot order and scope
 
 - **Declaration order does NOT change the layout.** Arrays and address-taken structs sit next to the
-  cookie (smaller nearer), then 4-byte scalars, then 8-byte; within a group the most-used
-  (loop-weighted) local gets the highest address. Slot mismatches signal a different shape, type or
-  size.
+  cookie (smaller nearer), then 4-byte scalars, then 8-byte; within a group the local with the most
+  references gets the highest address. References are counted, not weighted by loops: three uses in
+  straight code beat two uses inside a loop (test file; older versions said loop-weighted). Slot
+  mismatches signal a different shape, type or size. Treat the order as a hint: for class-type
+  locals it is not monotonic in fn_19991 and fn_12344.
+- **Two locals share a slot only if their enclosing blocks don't overlap.** Live ranges don't count:
+  a local declared after a loop still gets its own slot next to the loop's temporaries, and `{ }`
+  around it lets them share (test file). A frame that is too large by one aggregate often lacks such
+  a block. The `$N` suffixes in a listing are assigned after layout and explain nothing.
 - **Narrow a local's scope to the case that uses it** when the diff shows mismatched offsets
   (fn_12947 98.8 -> EXACT). On frames that already match it lost every time; never move a local with
   a destructor into a narrower block unless the original has an EH state there.
@@ -1679,8 +1857,9 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 - **/GS frame order follows the local's TYPE**: an array of a class type with a base class and user
   ctor counts as a buffer next to the cookie; a standalone POD struct moves it (fn_45842
   75.8 -> 86.0 -> EXACT after re-trying earlier idioms). Re-try failed idioms after a frame fix.
-- **`$GSCopy` slots** (/GS copies of pointer params) cost slots no source local controls; check the
-  listing before removing a local to shrink the frame.
+- **`$GSCopy` slots** (/GS copies of parameters) cost slots no source local controls, but the way the
+  parameter is used does: section 5.10. Check the listing for them before removing a local to shrink
+  the frame.
 - **`__declspec(safebuffers)` is legit** wherever the original has no `__security_check_cookie`
   (removing it: fn_23600 100 -> 93.8).
 - **Aligned frame (`and esp,-16`) comes from an XMM spill**: replace a `vector3d` temp with separate
@@ -1764,8 +1943,7 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
   zero-fills (use `T x;`), init-list `m_x()` value-inits (drop it). fn_02326/fn_02368 exact,
   RenderAdapter (needs maintainer: patch removing 4 annotated implicit members).
 - **Two unwind states for one string object, both with parent 0** = the original inlined a callee
-  taking `std::string` by value. Our MSVC refuses to inline SetTagButtonData there, so fn_13870 is
-  unsolved, but the signature identifies the cause.
+  taking `std::string` by value (seen in fn_13870).
 - **Function-scope EH flag bit = string returned by value.** `or edi,1` / `and edi,~1` with the
   flag slot zeroed at entry: write `MapName() == "..."`, not `std::string(mapName) == ...`
   (fn_19880).
@@ -1964,7 +2142,7 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
   reverse direction). Fill null sizes from the original's `ret` offset.
 - **No "+5 int3 for noexcept EH functions" rule.** The DB extent stops at the last instruction;
   the cc run after these functions reaches 16-byte alignment (more than 5 bytes), so it is
-  padding. Open for the maintainer (fn_18381, fn_48567; see section 23).
+  padding. Open for the maintainer (fn_18381, fn_48567).
 
 ### 16.3 Records and annotations
 
@@ -2016,7 +2194,7 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 - **Compare the decompile branch by branch against `td disasm`.** Found: not-found path returning
   a copy instead of `{false, std::vector<T>()}` (fn_05369 67.7 -> 88.8, fn_05370 72.6 -> 81.3);
   float add order; `continue` vs `break`; missing `break`; wrong job IDs; wrong colour constants;
-  shared effect object across timer branches (fn_21953, see section 23).
+  shared effect object across timer branches (fn_21953, exact since `da231647e`).
 - **Yield is low.** ~230 manual audits found 2 bugs; an automated diff of call targets,
   immediates, message ids and constants over 971 functions found none. Best place: low-scoring
   SMALL functions. Always submittable, but not a score lever below ~80%.
@@ -2054,7 +2232,12 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 - **Prelude batches: link once before submitting.** `td check` compiles units one at a time and
   never links; run `td compile --out build/exe` and grep link.log for LNK2005/LNK2019 (rules in
   section 2.6, link safety).
-- **Identical compiled code -> `td maintenance submit`; changed code -> task revision.** Any
+- **Clean-ups with identical machine code.** A rewritten function that is byte-identical to the
+  original merges as a normal batch, also when its code does not change (fn_16950, batch 39582;
+  46 more in the same series). A function that is not exact and compiles to the code on main is
+  withdrawn ("not changed"), so put helpers in place before its first submission. A patch that only changes
+  declarations or includes comes back whole and needs a maintainer.
+- **Otherwise identical compiled code -> `td maintenance submit`; changed code -> task revision.** Any
   newly scored id counts as function work. compile.json changes need a direct maintainer commit.
 
 ### 19.2 Return reasons and follow-up
@@ -2111,10 +2294,10 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 | 99.0-99.99% band (equal size) | compiler noise |
 | Near-exact small (<300 B, 90-99.9%); small size deltas 1-16 B at 80-98% | closed |
 | Exact-size targeting > 2 KB | closed (section 0) |
-| Declaration order of register-resident locals; dead locals for single swaps | byte-identical |
+| Declaration order of register-resident locals | byte-identical |
+| Dead locals placed at one site to fix a swap there | the place hardly matters, the count does (section 9.2); never submitted |
 | Statement order of stores to distinct globals, computed float stores, vertex order, field copies | closed |
-| Compound-condition shape; case value order; identical case bodies | closed (`default:` position: disputed, see section 7.2) |
-| Clamp branch vs `cmov` (fn_46022, fn_19225) | original duplicated the shared store tail into the clamp arms before if-conversion; 19.29 (30153 and 30159) if-converts every faithful spelling (~120 variants). Branch survives only with memory-only RMW, a second side effect in an arm, or a conditional join, all unfaithful there |
+| Compound-condition shape; case value order; identical case bodies | closed (`default:` position is inert, section 7.2) |
 | String-temporary form sweeps | closed |
 | Struct zero-init form for packet structs | closed |
 | `vector3d` default ctor (empty ctor, zeroing ctor, `= default` plus 3-float ctor) | net negative over 14,605 functions (-452 to -3566 bytes); keep the current one |
@@ -2122,14 +2305,19 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 | Out-of-line dtor because one site calls it (~ITEM_INFO, ~MessengerMember) | big net loss |
 | Redundant `this`/EH-state store pairs in destructors | one pair per MSVC-inlined implicit/STL destructor layer (~map -> ~_Tree) under /EHa; not caused by prelude forceinline; no source lever (236 destructors) |
 | Unwind-state count matching | closed |
-| Float add form, escape theory, SIB spellings, register-only swaps, `$GSCopy` slots | not reachable |
+| Float add form, escape theory, SIB spellings, register-only swaps | not reachable by spelling (local count: section 9.2) |
 | Padding toward the original's length | below baseline |
 | Re-sweeping existing linkage lines | justified as is |
 | Broad permuter sweeps over score bands | thousands of checks for +0.0001 |
 | Logic audits as a score lever | coverage complete |
 | One-off recipes as sweeps (loop zeroing, accumulation order, LookupMessage hoist, etc.) | 0-1 further cases each |
-| Keeping a duplicate tail the original keeps (fn_45487 ITEMTHROW `CANCEL_DRAG` copy, +21 B) | merge is the late machine-level cross-jump (`/d2ssa-cfg-merge-/-sink-/-clean-` keep the copy); no source spelling found |
-| Near `ja` where a short one fits (fn_45487 O+0xa76b); constant propagated where the original reloads a parameter | internal block order / compiler; not steerable |
+| fn_22596 RenderModel (0.9817) | `mesh < meshCount` gives the exact size 2101 with one wrong pair (third component: original `movss xmm0,[m8]; mulss xmm0,z`). A named `z` flips every component that uses it, two or more at a time. About 200 spellings, 6 component orders and n = 0..33 locals: never the third alone |
+| fn_09727 Draw (0.9851) | `offset = offset + anchor` gives the exact size 2076; left is the argument order of one inlined draw call. Local count and by-value offset: no gain, the latter breaks two exact helpers |
+| fn_09590 OnCreate (0.9963) | `index * 4` is kept because of the `AddChild(m_slotButtons[index])` use; 12 loop forms and 10 local counts no better |
+| fn_17201, fn_21196, fn_23847 (0.995-0.998) | no reaction to the local count; about 45, 10 and 2 forms, main is best |
+| fn_51693, fn_02019 (0.995) | never below 4 differing lines over n = 0..59; fn_51693 also 72 orders of deltas and axes x 34 counts. The third axis block of the original recomputes only `deltaX`; the form is open |
+| fn_46108 SetupParticle (0.9866) | only xmm5/xmm6 swapped; 470 temporary and statement orders no better |
+| fn_07056, fn_45459, fn_07039, fn_46193, fn_06930, fn_18903 | whole vectors and local count: no gain |
 | Compensating rewrites that fix the size by adding a different error (fn_45487 `recordChat` loop, 0.53) | don't use |
 
 ---
@@ -2139,6 +2327,10 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 - `volatile` casts/locals/refs used only to force a reload or memory operand; dead volatile locals
   to create a slot. (Legit: anti-analysis store/xor/reload chains the original visibly performs.)
 - Narrowing a type only to shift registers.
+- Filler that only moves a counter or the inline budget: dummy or unused locals, dead stores, empty
+  step macros, a value assigned and overwritten before use. They are for diagnosis on your machine
+  only. Existing uses on main are no model. The same holds for `__assume` hints and for one-element
+  arrays around a scalar (section 5.5).
 - Calling reserved STL internals (`std::_Traits_find`, `_Tidy`, `_Buy_raw`, `_Emplace_reallocate`)
   from a user function body; inline control belongs in the linkage header. (Legit inside explicit
   specialisations of STL templates.)
@@ -2158,7 +2350,7 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 |---|---|
 | refresh the slot before a baseline | `td sync` |
 | compile + compare a unit (4-decimal scores) | `td check <unit.cpp> [linkage .cpp.h] [--json] [--includers] [--strict]` |
-| merged functions that still differ | `td improvable [--max-score N] [--by-unit] [--sort gain] [--json]` |
+| merged functions that still differ | `td improvable --all --max-score 100 --limit 500 [--by-unit] [--sort gain] [--json]` (without `--max-score` and `--limit` the list can be empty or stop at 20) |
 | owner unit, address, decorated name | `td symbol <id\|name\|0xaddr>` |
 | original's disassembly / decompile | `td disasm <symbol>`, `td decompile <symbol>` |
 | batch / returned-function state | `td batch <id>`, `td returned`, `td result <attemptId>` |
@@ -2191,6 +2383,9 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
   function, confirm the winner with `td check`.
 - **COFF / jump tables / EH:** read the `.obj` symbol and relocation tables; walk handler ->
   `__ehfuncinfo` -> `__unwindtable` -> funclets as the scorer does.
+- **Small test file for one rule:** a few functions that differ in one spelling, compiled with the
+  flags of `data/compile.json` and `/FAcs`, plus the same with the suspected switch off (`/GS-`).
+  Takes a minute and settles whether a rule exists before you search a large function for it.
 - **Behavioural proof:** emulate the original and ours on the same inputs (an x86 emulator such
   as Unicorn) before claiming a logic change is equivalent.
 
@@ -2199,34 +2394,21 @@ virtual calls and no `push ebx` has a source trigger (section 5.7).
 ## 23. Open leads (not closed, not yet tried or not finished)
 
 Named as possible or partially done work, with no closing verdict. Re-check each against current
-main (`td sync`, `td improvable`) before starting: some may already be stale.
+main (`td sync`, `td improvable`) before starting: some may already be stale. Fewer than 100
+functions are listed as improvable; the leads that became exact were removed.
 
 | lead | state / what's needed |
 |---|---|
-| fn_21657 (push 0xFFFFFF after lea at +0x176), fn_21755 (push order at +0x131), fn_21756, fn_21758 | untouched GameModePackets scheduling near misses with "possibly easy" leads; siblings fn_21765-21780 were unreachable, so expect low yield |
-| fn_21953 ApplyStatusChange 53% | real STRUCTURAL difference: the original shares one effect object across the timer branches and computes `expiration = remaining == 9999 ? 999999 : now + remaining` before the branches; ours is 2.7x more instructions. Big but genuine fix |
-| fn_20087 | 672 relocs unlined because every case's `jmp end` rel32 is off by 32; +26 of it is EF_NEW_CROSSIMPACT_HIT, which ours if-converts into a string select while the original (and our identical EF_ABC_CROSSIMPACT_LINE) keeps per-branch calls. Fixing that case is worth about +0.05 |
-| fn_12750 UINewChatWnd::SendMsg | merging UIChangeNameWnd.cpp into UINewChatWnd.cpp reproduces the out-of-line `find` (correct TU), but size 9351 vs 9379: fix the other 28 bytes in the body FIRST (ID_OK tail layout, `parts[3]` dtor on 2 return paths, early return at +0xa29, out-of-line `operator+=`), then re-apply the merge |
-| Tail-into-arm on the other `OnProcess*` dispatchers | sweep single `else`-switch arms one at a time as in section 7.2 (fn_20087/fn_20088 paid; never flip all arms) |
-| fn_19541 (0xB90FA0) / fn_19573 | fn_19541 = `vector<PathCell>::_Emplace_reallocate<const PathCell&>`, unnamed in the DB (needs maintainer: DB rename); fn_19573 needs a one-site-inline lever (see 2.4-2.5) |
-| fn_45487 CGameMode::SendMsg 76.8%, 52,952 vs 52,956 B | `GameMode.cpp.h:139` (`template __declspec(noinline) ... std::allocator<BarterChunk16>::allocate`) exists for fn_03752, but the original SendMsg INLINES that allocate (O+0x17f2 `cmp ecx,0xfffffff; ja`). Cost ~19 B plus a ~6 KB region (O+0x18f1..0x2fd8) out of line-up; needs fn_03752 scored only in its owner unit (BarterMarketItemMgr.cpp) and the `library` flag cleared on fn_03741 (maintainer, GitHub issue #9). Other leads: own `return` copy at O+0x6eed..0x7ad6, MM_USEITEM notice hosting (O+0x365b..0x3dc0), ITEMTHROW tail copy. Single and pair exit-flip scans find nothing better (batches 34166/34212) |
-| Float-constant symbols | reconcile gl_28552 vs gl_25986 (`g_zeroValue`, 0x010df4e8); define gl_28505 `g_jitterDistanceScale` (400.0f @0x01112bec, fn_21121); then re-test fn_21117/21118/20002/18958, where swapping literals for globals did not score until symbol ids line up |
-| 0x008A9480 (UIMessageBox unit, 0x8BB bytes) | unregistered, unreferenced DrawSkinBox-like function: register it as a function and reconstruct |
-| 0x00960F90 (UIGuildWnd) | unregistered second caller of the CFile ctor for fn_13127: registering it may restore the multi-caller condition (see 3.1) |
-| fn_12652 | the original re-adds `this + slot*0x15c` at each use where ours CSEs it: try `m_slots` as a pointer member or a different element type |
-| fn_17556 GroundGeometry::Build | `movss` vs `mov` copy of tile uv fields: `GroundTileRecord` uv fields may have the wrong type (float vs int) |
-| fn_21121 HoverHeight | the original's `and eax,0x40000` suggests a bitfield or typed member in RenderObjectState.h (header change) |
-| fn_20362-style NSDMI movq stores in MapSkyMgr.h | 71 includers: needs a maintainer-reviewed header change |
-| fn_12623 UpdateRoute | the original calls `_Traits_equal` out of line for the first name check: linkage-lever candidate if every site in the unit calls it |
-| fn_09128 / fn_12171 `$T` EH flags in a register | the original keeps the flag in a register from entry (`xor esi,esi` ... `or esi,1` / `and esi,~1`) in loop-free code; ours stores constants (`mov [flag],1`). In mini-TUs only a real loop around the temporaries reproduces it; do-while(false), `for(;;){break;}`, `/d2` 30153 and statement order do not; no loop-free example among exact functions (see section 13.3) |
-| idiv vs magic multiply (unproven) | `int a = (int)f; a %= 360;` gives `imul 0xb60b60b7`, where the single initializer `(int)f % 360` gave `idiv [ebp-N]` with the divisor in a stack slot (inlined UpdateCircleParticle); find a function where the original uses the other form |
-| fn_22313 / fn_22260 forceinline `vector::_Destroy` | a prelude forceinline of `vector::_Destroy` improves both (local result, not merged); prelude-only and the task is skipped for workers (needs maintainer: apply the prelude line) |
-| fn_25125 / fn_25187 `#undef _DLL` | exact with `#undef _DLL` (section 17), tasks skipped for workers (needs maintainer: apply) |
-| DB renames ready to apply | stand-in funclet dtor names (fn_47693/47694/47697/47698/47700/48403/48405 -> fn_47695, fn_22599, fn_14335 exact); misnamed container dtors (fn_18384/18381/21231/21286); fn_48633 implicit `~map`; 47 STL helper names (fn_07958/08250/06297/06296/05602). See section 16 (needs maintainer: DB rename) |
-| trailing-cc sizes fn_18381, fn_48567 | cc run reaches past 16-byte alignment, so it is padding, not part of the extent; maintainer to decide the size (section 16.2) |
-| Prelude link hygiene | rules in section 2.6 (link safety); ~3,700 stray `#include` lines copied into preludes by batches 33863/33869/33876 still need a cleanup batch. A server gate that links the full build, or rejects a non-inline, non-constexpr `template <>` in `Source/Linkage/*.cpp.h`, would prevent recurrence (maintainer) |
-| Scorer-blocked faithful fixes | re-test if the scorer ever drops position-only scoring or masks stack displacements: fn_11624 `colored` ctor, fn_09727 `IsSpecialLayer` noinline, fn_11306 `label` assign, `noexcept` ModelFace effects on fn_07950/08021/08022, fn_13420 `~ITEM_INFO` noinline alignment, fn_17500 inline attempt, ModelNode rendering merge; also fn_18061 `std::transform` in-place tolower (correct form found, hits the equal-size trap) |
-| Maintainer-only items | x87 helper for mixed x87/SSE2 functions fn_02033/02034 (rule change); Lua lcode.c; volatile/`_Traits_find`/union cleanups (fn_22154, fn_16962, fn_47691) |
+| fn_21595 ProcessIncomingPackets (0.8058, 61,880 B) | the original has one method per packet, inlined (section 2.5). A build in that shape reaches 61,900 B but 0.73, because one early drift unlines about 2,100 jump-table entries (section 0.2). Needed: the right node count before the late `std::string` constructors, so that they are rejected as in the original |
+| fn_22208 (0.9739), fn_20087 (0.9945) | arms of the `OnProcess*` dispatchers: sweep single arms as in section 7.2, never all |
+| fn_17556 GroundGeometry::Build (0.9423) | `movss` vs `mov` copy of tile uv fields: `GroundTileRecord` uv fields may have the wrong type. The local count alone moves it only between 0.934 and 0.942 |
+| fn_21248 (0.9489) | the original inlines the helper call with `false` at the erase site and keeps the call with `true` out of line; ours does the opposite. One shared helper breaks fn_21363 |
+| fn_18826 (0.9822) | plain member reads in the loop give the exact size 2411; left is the second unrolled copy of the rotation loop, which loads `m[0]` and `m[3]` before the point |
+| fn_06930 (0.9906) | with the body of the exact fn_46273 inlined, the speed computation is in the right place; left is that `origin.y` must be loaded first |
+| fn_19761 (0.9192) | exact with a flat CEffectPrim layout, which lowers 43 other functions: the layout has to be solved for all of them (maintainer: header change) |
+| fn_19980 (0.9961) | each addition of the second block flips at its own local count, and the component assigned FIRST in the function decides the order. The original fits `z` before `x` and `y`; a natural statement that does this is missing |
+| fn_12344 (0.9965) | the original has a heavier 8-byte local with one store after the select |
+| Maintainer-only items | x87 helper for mixed x87/SSE2 functions fn_02033/02034 (rule change); Lua lcode.c; stray `#include` lines copied into preludes (rules in section 2.6, link safety). A server gate that links the full build, or rejects a non-inline, non-constexpr `template <>` in `Source/Linkage/*.cpp.h`, would prevent new link errors |
 
 ---
 
@@ -2244,5 +2426,8 @@ main (`td sync`, `td improvable`) before starting: some may already be stale.
 6. Inlined helper and its standalone copy must both match: small source forms (a `const&` local,
    inline member via `this->member`, per-branch if/else) often fix both at once.
 7. Real logic differences in low-scoring SMALL functions (beware the equal-size trap >2048 B).
-8. Clean batches: list every changed task, include moved files, rebase whole-file payloads.
-9. The open leads in section 23.
+8. Plain forms first: the whole call in both arms (7.1), the plain comparison (7.4), one whole
+   vector (6.3), the real helper instead of a copy (2.5, 3.5). Write the function from the
+   disassembly, then search; searching from main's text found nothing in 15 functions.
+9. Clean batches: list every changed task, include moved files, rebase whole-file payloads.
+10. The open leads in section 23.
