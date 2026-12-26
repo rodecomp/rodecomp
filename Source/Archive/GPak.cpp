@@ -1687,8 +1687,7 @@ void PakAuxiliary::Initialize() {
 // FUNCTION: fn_05111
 // VIRTUALIZED: emulated 0x02781AA4
 bool PakAuxiliary::Extract(
-  std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
-  bool verify
+  std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, std::span<std::uint8_t> output, bool verify
 ) {
   PakAuxiliaryHeader header;
   if (!this->DecodeHeader(
@@ -1697,7 +1696,7 @@ bool PakAuxiliary::Extract(
     return false;
   }
 
-  if (outputSize < header.outputSize || scratch.size() < header.compressedSize) {
+  if (output.size() < header.outputSize || scratch.size() < header.compressedSize) {
     return false;
   }
 
@@ -1710,15 +1709,7 @@ bool PakAuxiliary::Extract(
       return false;
     }
 
-    PakArchiveKeyRecord record;
-    std::uint8_t bytes[sizeof(record)];
-    const std::uint8_t* source = found->second.m_data;
-    const std::uint8_t* mask = found->second.m_mask.data();
-    std::uint8_t* destination = bytes;
-    for (std::size_t i = 0; i < sizeof(record); ++i) {
-      *destination++ = source[i] ^ mask[i % 4] ^ mask[i % 4 + 1];
-    }
-    record = std::bit_cast<PakArchiveKeyRecord>(bytes);
+    PakArchiveKeyRecord record = found->second.Unmask();
     std::memcpy(key, record.material, sizeof(key));
     SecureZeroMemory(&record, sizeof(record));
   }
@@ -1745,26 +1736,25 @@ bool PakAuxiliary::Extract(
     }
   }
 
-  if (header.compression == static_cast<std::uint8_t>(RevealConstant<1, 0x817B6EC5, 0x077B8495>())) {
-    const std::span<std::uint8_t> destination(static_cast<std::uint8_t*>(output), outputSize);
-    if (utility::DecompressZlib(std::span<const std::uint8_t>(work), destination) < 0) {
+  if (static_cast<std::uint8_t>(RevealConstant<1, 0x66C2E43B, 0x047DADB4>()) == header.compression) {
+    if (utility::DecompressZlib(work, output) < 0) {
       return false;
     }
-  } else if (header.compression == static_cast<std::uint8_t>(RevealConstant<2, 0x568000F0, 0x7F8F35D2>())) {
-    if (utility::DecompressLz4(work, output, outputSize) < 0) {
+  } else if (static_cast<std::uint8_t>(RevealConstant<2, 0x4CE160C7, 0x646D4A39>()) == header.compression) {
+    if (utility::DecompressLz4(work, output.data(), output.size()) < 0) {
       return false;
     }
   } else {
-    if (work.size() > outputSize) {
+    if (work.size() > output.size()) {
       return false;
     }
 
-    std::memcpy(output, work.data(), work.size());
+    std::memcpy(output.data(), work.data(), work.size());
   }
 
   if (verify) {
-    const XXH128_hash_t hash = XXH3_128bits(output, header.outputSize);
-    if (std::memcmp(&hash, header.outputHash, sizeof(header.outputHash)) != 0) {
+    const XXH128_hash_t hash = XXH3_128bits(output.data(), header.outputSize);
+    if (std::memcmp(header.outputHash, &hash, sizeof(hash)) != 0) {
       return false;
     }
   }

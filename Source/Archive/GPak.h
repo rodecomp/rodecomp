@@ -121,8 +121,8 @@ template <class T> struct PakObfuscated {
 
   // INLINED
   T Unmask() const {
-    std::uint8_t bytes[sizeof(T)];
-    for (std::size_t i = 0; i < sizeof(T); ++i) {
+    std::array<std::uint8_t, sizeof(T)> bytes;
+    for (std::size_t i = 0; i < bytes.size(); ++i) {
       bytes[i] = MaskedByte(this->m_data, this->m_mask.data(), i);
     }
 
@@ -155,8 +155,7 @@ struct PakAuxiliary {
 
   bool Apply(std::span<const std::uint8_t> data, std::span<const std::uint8_t> auxiliary);
   bool Extract(
-    std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, void* output, std::uint32_t outputSize,
-    bool verify
+    std::string_view name, std::span<const std::uint8_t> data, std::span<const std::uint8_t> scratch, std::span<std::uint8_t> output, bool verify
   );
   bool DecodeHeader(std::span<const std::uint8_t> name, std::span<const std::uint8_t> data, PakAuxiliaryHeader* header);
   void Initialize();
