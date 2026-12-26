@@ -1361,7 +1361,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   const int finalGreen = master.colorChannels[1] != -1 ? static_cast<unsigned char>(master.colorChannels[1]) : green;
   const int finalBlue = master.colorChannels[2] != -1 ? static_cast<unsigned char>(master.colorChannels[2]) : blue;
   const int destBlend = master.colorChannels[3] != -1 ? master.colorChannels[3] : blend;
-  const std::uint32_t color = 
+  const std::uint32_t color =
     (((((static_cast<std::uint32_t>(alpha) << 8) + static_cast<unsigned char>(finalRed)) << 8) + static_cast<unsigned char>(finalGreen)) << 8) +
     static_cast<unsigned char>(finalBlue);
 
@@ -1452,7 +1452,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     return;
   }
 
-  const std::uint32_t color = 
+  const std::uint32_t color =
     (((((static_cast<std::uint32_t>(alphaB) << 8) + static_cast<unsigned char>(red)) << 8) + static_cast<unsigned char>(green)) << 8) +
     static_cast<unsigned char>(blue);
   float top = static_cast<float>(texPart) / 21.0f;
@@ -4543,7 +4543,7 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
   vector3d vecM = {0.0f, 0.0f, 0.0f};
   int ec;
 
-  for (ec = 0 ; ec<4 ; ec++)
+  for (ec = 0; ec < 4; ec++)
   {
     if (this->slots[ec].life == 1 && this->slots[ec].alphaB > 0)
     {
@@ -6734,7 +6734,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
 
   Angle = 45;
 
-  for (ec = 0 ; ec<4 ; ec++)
+  for (ec = 0; ec < 4; ec++)
   {
     if (this->slots[ec].life == 1)
     {
@@ -7212,7 +7212,7 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
   float Rx;
   int ec;
 
-  for (ec = 0 ; ec<4 ; ec++)
+  for (ec = 0; ec < 4; ec++)
   {
     if (this->slots[ec].life == 1)
     {
@@ -9299,7 +9299,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
   int ec;
   int alpha;
 
-  for (ec = 0 ; ec<4 ; ec++)
+  for (ec = 0; ec < 4; ec++)
   {
     EffectPrimitiveSlot& slot = this->slots[ec];
     if (slot.life == 1)

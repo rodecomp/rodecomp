@@ -12944,7 +12944,7 @@ int UIProhibitListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   }
   case UM_SETINFO:
     this->m_aid = static_cast<std::uint32_t>(a);
-  
+
     break;
   case UM_COMBOBOX_SELECTED: {
     CGameMode* mode = g_modeMgr.GetGameMode();
