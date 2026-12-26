@@ -1856,7 +1856,7 @@ __declspec(noinline) bool PakAuxiliary::Apply(std::span<const std::uint8_t> data
     std::memcpy(records.data(), defaultKeys, count * sizeof(PakArchiveKeyRecord));
   } else {
     std::uint8_t key[8];
-    DeriveAuxiliaryKey(data.data(), key);
+    DeriveAuxiliaryKey(data.first<16>(), key);
     std::uint8_t hash[32];
     SHA3 sha(256);
     sha.Add(key, sizeof(key));

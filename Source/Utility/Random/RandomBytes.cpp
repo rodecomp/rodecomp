@@ -62,7 +62,7 @@ void ShuffleValues(std::vector<unsigned int>::iterator first, std::vector<unsign
 // OFFSET: 0x0061D450
 // FUNCTION: fn_46731
 // VIRTUALIZED: emulated 0x027AABCA
-void DeriveAuxiliaryKey(const std::uint8_t* digest, std::uint8_t* key) {
+void DeriveAuxiliaryKey(std::span<const std::uint8_t, 16> digest, std::uint8_t* key) {
   constexpr std::uint32_t seed[2] = {0x7E644C48, 0x3869416E};
   std::memcpy(key, seed, sizeof(seed));
 
