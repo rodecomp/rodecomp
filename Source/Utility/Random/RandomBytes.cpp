@@ -94,14 +94,9 @@ __declspec(noinline) void GenerateLoginDigest(std::span<std::uint8_t, 16> digest
   constexpr std::uint8_t seed[8] = {0x31, 0x5C, 0x78, 0x46, 0x5D, 0x1C, 0x7C, 0x09};
   std::memcpy(digest.data(), seed, sizeof(seed));
 
-  EncryptedName<17, 0x73D1674B61DF7B0BULL>& salt = OBFUSCATE_STRING("%S4%X=HN`7]_bIvm", 0x73D1674B61DF7B0BULL);
-  const std::uint8_t* text = reinterpret_cast<const std::uint8_t*>(salt.Text());
-
-  constexpr std::uint8_t mask[8] = {0x1B, 0x51, 0x5E, 0x4F, 0x19, 0x42, 0x7E, 0x1B};
+  constexpr std::uint8_t prefixBytes[8] = {0x5E, 0x35, 0x37, 0x35, 0x23, 0x36, 0x40, 0x38};
   SecureBytes<8> prefix;
-  for (std::size_t i = 0; i < 8; ++i) {
-    prefix.m_data[i] = mask[i] ^ text[i] ^ text[i + 8];
-  }
+  std::memcpy(prefix.m_data, prefixBytes, sizeof(prefix));
 
   SHA3 sha(256);
   sha.Add(prefix.m_data, sizeof(prefix));
