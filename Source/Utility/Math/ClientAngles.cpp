@@ -272,10 +272,7 @@ void matrix::AppendTranslate(const float* position) {
     float zr2 = zValues[row];
     const float newX = (xr2 * v11 + yr2 * v21) + zr2 * v31;
     values[index] = (newX);
-    float xr = xValues[row];
-    float yr = yPtr[row];
-    float zr = zValues[row];
-    const float newY = (xr * v12 + yr * v22) + zr * v32;
+    const float newY = (xr2 * v12 + yr2 * v22) + zr2 * v32;
     *(values + index + 1) = (newY);
     const float newZ = (xr2 * v13 + yr2 * v23) + zr2 * v33;
     resultValues[index + 2] = (newZ);
