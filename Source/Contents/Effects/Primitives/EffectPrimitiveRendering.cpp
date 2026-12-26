@@ -4538,8 +4538,8 @@ __declspec(safebuffers) void CEffectPrim::RenderOrbitSquare(matrix& wtm) {
   vector3d vec3 = {0.0f, 0.0f, 0.0f};
   vector3d vec4 = {0.0f, 0.0f, 0.0f};
   int      rpCnt = 0;
-  int Angle,AngleXZ;
-  float Rx,Rz,Ry;
+  int Angle, AngleXZ;
+  float Rx, Rz, Ry;
   vector3d vecM = {0.0f, 0.0f, 0.0f};
   int ec;
 
@@ -6764,7 +6764,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSoulParticle(matrix& wtm) {
       vec4.z = sn1*Rx;
       vec4.y = 0;
 
-      this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->slots[0].alphaT,this->slots[1].alphaT);
+      this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
       vec5 = vec1;
       vec6 = vec2;
@@ -9413,7 +9413,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
         vec4.z+=6.0f;
       }
 
-      this->Tei_TowardScreen(vec1,vec2,vec3,vec4,this->slots[0].alphaT,this->slots[1].alphaT);
+      this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
       vec1 += slot.vecBNow;
       vec2.x += slot.vecBNow.x;

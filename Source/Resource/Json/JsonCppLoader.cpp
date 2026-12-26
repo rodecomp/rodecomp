@@ -820,7 +820,7 @@ inline void jsoncons::basic_json_parser<char, std::allocator<char>>::end_string_
     auto result = unicode_traits::validate(s, length);
     if (result.ec != unicode_traits::conv_errc())
     {
-        translate_conv_errc(result.ec,ec);
+        translate_conv_errc(result.ec, ec);
         position_ += (result.ptr - s);
         return;
     }
@@ -848,7 +848,7 @@ inline void jsoncons::basic_json_parser<char, std::allocator<char>>::end_string_
     }
     case json_parse_state::root:
     {
-        auto it = std::find_if(string_double_map_.begin(),string_double_map_.end(),string_maps_to_double{sv});
+        auto it = std::find_if(string_double_map_.begin(), string_double_map_.end(), string_maps_to_double{sv});
         if (it != string_double_map_.end())
         {
             more_ = visitor.double_value(it->second, semantic_tag::none, *this, ec);
@@ -924,7 +924,7 @@ string_u1:
                     return;
                 }
 
-                string_buffer_.append(sb,input_ptr_-sb);
+                string_buffer_.append(sb, input_ptr_-sb);
                 ++input_ptr_;
                 state_ = json_parse_state::string;
                 return;
@@ -981,7 +981,7 @@ string_u1:
             }
             case '\\':
             {
-                string_buffer_.append(sb,input_ptr_-sb);
+                string_buffer_.append(sb, input_ptr_-sb);
                 position_ += (input_ptr_ - sb + 1);
                 ++input_ptr_;
                 goto escape;
@@ -991,13 +991,13 @@ string_u1:
                 position_ += (input_ptr_ - sb + 1);
                 if (string_buffer_.length() == 0)
                 {
-                    end_string_value(sb,input_ptr_-sb, visitor, ec);
+                    end_string_value(sb, input_ptr_-sb, visitor, ec);
                     if (ec) {return;}
                 }
                 else
                 {
-                    string_buffer_.append(sb,input_ptr_-sb);
-                    end_string_value(string_buffer_.data(),string_buffer_.length(), visitor, ec);
+                    string_buffer_.append(sb, input_ptr_-sb);
+                    end_string_value(string_buffer_.data(), string_buffer_.length(), visitor, ec);
                     if (ec) {return;}
                 }
                 ++input_ptr_;
@@ -1011,7 +1011,7 @@ string_u1:
 
 
     {
-        string_buffer_.append(sb,input_ptr_-sb);
+        string_buffer_.append(sb, input_ptr_-sb);
         position_ += (input_ptr_ - sb);
         state_ = json_parse_state::string;
         return;

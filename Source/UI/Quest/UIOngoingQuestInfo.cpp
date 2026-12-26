@@ -529,7 +529,7 @@ void CUIOngoingQuestInfo::OnCreate(int width, int height) {
   closeButton->Invalidate();
   this->closeButton->SetImages(
     "유저인터페이스\\basic_interface\\btn_close.bmp", "유저인터페이스\\basic_interface\\btn_close_b.bmp",
-    "유저인터페이스\\basic_interface\\btn_close_a.bmp","유저인터페이스\\basic_interface\\btn_close.bmp"
+    "유저인터페이스\\basic_interface\\btn_close_a.bmp", "유저인터페이스\\basic_interface\\btn_close.bmp"
   );
   this->AddChild(this->closeButton);
 }
