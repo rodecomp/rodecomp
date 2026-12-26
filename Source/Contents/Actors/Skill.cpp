@@ -315,7 +315,9 @@ void CSkill::ShowModel(const char* modelName) {
 
 // OFFSET: 0x00E51BD0
 // FUNCTION: fn_24302
-void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
+void CSkill::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
+) {
   CGameMode* mode = g_modeMgr.GetGameMode();
 
   switch (message) {

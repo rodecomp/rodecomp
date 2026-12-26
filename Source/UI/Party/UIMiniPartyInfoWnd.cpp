@@ -104,7 +104,9 @@ void UIMiniPartyInfoWnd::OnRBtnUp(int, int) {
 
 // OFFSET: 0x007412A0
 // FUNCTION: fn_07735
-int UIMiniPartyInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIMiniPartyInfoWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_REFRESHITEM: {
     if (this->m_owner->GetMember().valid) {

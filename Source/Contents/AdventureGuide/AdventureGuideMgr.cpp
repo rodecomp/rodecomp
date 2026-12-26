@@ -1356,7 +1356,9 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertDungeonSubMenu(int id, in
 
 // OFFSET: 0x006654E0
 // FUNCTION: fn_05243
-std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second) {
+std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeContents(
+  int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second
+) {
   AdventureGuideContents contents;
   contents.minLevel = minLevel;
   contents.maxLevel = maxLevel;
@@ -1400,9 +1402,10 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertEpisodeSubMenu(int id, in
   return std::make_pair(true, "good");
 }
 
+std::pair<bool, std::string>
 // OFFSET: 0x00665AD0
 // FUNCTION: fn_05246
-std::pair<bool, std::string> CAdventureGuideMgr::InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text) {
+CAdventureGuideMgr::InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text) {
   AdventureGuideEntry entry;
   entry.minLevel = minLevel;
   entry.maxLevel = maxLevel;
@@ -1521,9 +1524,10 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string
   return std::make_pair(true, "good");
 }
 
+std::pair<bool, std::string>
 // OFFSET: 0x00666C00
 // FUNCTION: fn_05253
-std::pair<bool, std::string> CAdventureGuideMgr::InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
+CAdventureGuideMgr::InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second) {
   AdventureGuideContents contents;
   contents.minLevel = minLevel;
   contents.maxLevel = maxLevel;

@@ -52,7 +52,9 @@ bool CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::Rebin
 
 // OFFSET: 0x00A4E490
 // FUNCTION: fn_16207
-int CUIProbabilityTable::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int CUIProbabilityTable::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message == UM_FINDPUSH) {
     this->m_searchEdit->SetFocus();
   }

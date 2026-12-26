@@ -4485,7 +4485,10 @@ namespace {
 template <>
 // OFFSET: 0x00DC22F0
 // FUNCTION: fn_22751
-constexpr auto std::lower_bound<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator, const char*, ParameterNameLess>(std::vector<std::pair<std::string, std::vector<std::string>>>::iterator _First, const std::vector<std::pair<std::string, std::vector<std::string>>>::iterator _Last, const char* const& _Val, ParameterNameLess _Pred) -> std::vector<std::pair<std::string, std::vector<std::string>>>::iterator {
+constexpr auto std::lower_bound<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator, const char*, ParameterNameLess>(
+  std::vector<std::pair<std::string, std::vector<std::string>>>::iterator _First,
+  const std::vector<std::pair<std::string, std::vector<std::string>>>::iterator _Last, const char* const& _Val, ParameterNameLess _Pred
+) -> std::vector<std::pair<std::string, std::vector<std::string>>>::iterator {
   std::_Adl_verify_range(_First, _Last);
   auto _UFirst = std::_Get_unwrapped(_First);
   std::_Iter_diff_t<std::vector<std::pair<std::string, std::vector<std::string>>>::iterator> _Count = std::distance(_UFirst, std::_Get_unwrapped(_Last));
@@ -7602,10 +7605,13 @@ struct RswNameLess {
   bool operator()(const char* left, const char* right) const { return std::strcmp(left, right) < 0; }
 };
 
+template <>
 // OFFSET: 0x00DC0E70
 // FUNCTION: fn_22739
-template <>
-constexpr void std::_Sort_unchecked<std::pair<char const *,char const *> *, BgmFileNameLess>(std::pair<char const *,char const *> * _First, std::pair<char const *,char const *> * _Last, std::_Iter_diff_t<std::pair<char const *,char const *> *> _Ideal, BgmFileNameLess _Pred) {
+constexpr void std::_Sort_unchecked<std::pair<char const*, char const*>*, BgmFileNameLess>(
+  std::pair<char const*, char const*>* _First, std::pair<char const*, char const*>* _Last, std::_Iter_diff_t<std::pair<char const*, char const*>*> _Ideal,
+  BgmFileNameLess _Pred
+) {
   for (;;) {
     if (_Last - _First <= _ISORT_MAX) {
       _Insertion_sort_unchecked(_First, _Last, _Pred);

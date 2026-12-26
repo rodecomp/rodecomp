@@ -1128,7 +1128,9 @@ void UIMemorialDunWnd::ArrangeButtons() {
 
 // OFFSET: 0x00935850
 // FUNCTION: fn_12747
-int UIMemorialDunWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIMemorialDunWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_DEFPUSH: {
     this->SendMsg(nullptr, UM_COMMAND, this->m_message0, 0, 0, 0);
@@ -1293,7 +1295,9 @@ void UISubChatHisWnd::Resize(int width, int height) {
 
 // OFFSET: 0x0093C210
 // FUNCTION: fn_12761
-int UISubChatHisWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UISubChatHisWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_DEFPUSH:
     if (sender == this->m_edit && this->m_edit->geometry.x != -100) {
@@ -1947,7 +1951,9 @@ void UISerachStoreInfoWnd::OnRBtnDown(int x, int y) {
 
 // OFFSET: 0x0093A9F0
 // FUNCTION: fn_12759
-int UISerachStoreInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UISerachStoreInfoWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     switch (argument1) {

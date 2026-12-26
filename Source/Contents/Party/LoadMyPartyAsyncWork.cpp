@@ -25,7 +25,8 @@ const char* g_loadMyPartyPoolName = OBFUSCATE_TEXT("MyParty_Load", 0x93E7A3A1F58
 // OFFSET: 0x005CF1B0
 // FUNCTION: fn_03685
 CLoadMyPartyAsyncWork::CLoadMyPartyAsyncWork()
-    : NAsyncWork(g_loadMyPartyPoolName), m_accountId(0), m_characterId(0), m_diagnostic(false, std::string(OBFUSCATE_TEXT("unknwon", 0x2FF3C5036D070127ULL)), sourceFile, 28) {
+    : NAsyncWork(g_loadMyPartyPoolName), m_accountId(0), m_characterId(0),
+      m_diagnostic(false, std::string(OBFUSCATE_TEXT("unknwon", 0x2FF3C5036D070127ULL)), sourceFile, 28) {
 }
 
 // OFFSET: 0x005CF4A0

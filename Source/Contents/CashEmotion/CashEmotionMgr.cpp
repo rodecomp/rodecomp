@@ -801,14 +801,17 @@ static __forceinline int FindEmotionIdByName(CCashEmotionMgr* mgr, const char* n
 }
 
 // INLINED
-static __forceinline int RegisterSpecialEmotion(std::unordered_map<CashEmotionSpecial, int, CashEmotionSpecialHash>& specials, CashEmotionSpecial& type, int& emotionId) {
+static __forceinline int
+RegisterSpecialEmotion(std::unordered_map<CashEmotionSpecial, int, CashEmotionSpecialHash>& specials, CashEmotionSpecial& type, int& emotionId) {
   auto [key, value] = std::tie(type, emotionId);
   specials.emplace(key, value);
   return emotionId;
 }
 
 // INLINED
-static __forceinline int RegisterSpecialEmotion(CCashEmotionMgr* mgr, std::unordered_map<CashEmotionSpecial, int, CashEmotionSpecialHash>& specials, CashEmotionSpecial type, const char* name) {
+static __forceinline int RegisterSpecialEmotion(
+  CCashEmotionMgr* mgr, std::unordered_map<CashEmotionSpecial, int, CashEmotionSpecialHash>& specials, CashEmotionSpecial type, const char* name
+) {
   int emotionId = FindEmotionIdByName(mgr, name);
   return RegisterSpecialEmotion(specials, type, emotionId);
 }

@@ -52,7 +52,9 @@ template <>
 template <>
 // OFFSET: 0x005A2710
 // FUNCTION: fn_03116
-auto std::vector<EZ2STREmitter*, std::allocator<EZ2STREmitter*>>::_Emplace_reallocate<EZ2STREmitter* const&>(const pointer _Whereptr, EZ2STREmitter* const& _Val0) -> pointer {
+auto std::vector<EZ2STREmitter*, std::allocator<EZ2STREmitter*>>::_Emplace_reallocate<EZ2STREmitter* const&>(
+  const pointer _Whereptr, EZ2STREmitter* const& _Val0
+) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;

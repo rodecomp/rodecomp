@@ -5441,7 +5441,10 @@ struct RodexReadMailPacket {
 
 // OFFSET: 0x00D5A960
 // FUNCTION: fn_51973
-__forceinline void CGameMode::ReadRodexMail(bool* found, RodexMailMap::iterator* mail, const char* text, unsigned char itemCount, unsigned char type, std::int16_t textLength, std::int64_t mailId, std::int64_t zeny) {
+__forceinline void CGameMode::ReadRodexMail(
+  bool* found, RodexMailMap::iterator* mail, const char* text, unsigned char itemCount, unsigned char type, std::int16_t textLength, std::int64_t mailId,
+  std::int64_t zeny
+) {
   if (*found == false) {
     RodexMailMap::iterator& mailIt = *mail;
     g_rodexMailStore->currentMailId = mailId;

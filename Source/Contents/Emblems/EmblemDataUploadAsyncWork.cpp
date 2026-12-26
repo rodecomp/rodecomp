@@ -41,7 +41,9 @@ void CEmblemDataUploadAsyncWork::Reset() {
 
 // OFFSET: 0x005EC450
 // FUNCTION: fn_03980
-void CEmblemDataUploadAsyncWork::Bind(std::string url, std::uint32_t accountId, std::string token, std::string worldName, std::uint32_t guildId, std::string path) {
+void CEmblemDataUploadAsyncWork::Bind(
+  std::string url, std::uint32_t accountId, std::string token, std::string worldName, std::uint32_t guildId, std::string path
+) {
   this->m_group = timeGetTime();
   this->m_key = 0;
   this->m_url = url;

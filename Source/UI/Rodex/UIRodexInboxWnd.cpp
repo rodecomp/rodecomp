@@ -558,7 +558,9 @@ void UIRodexInboxWnd::SetButtonsDisabled(unsigned char disabled) {
 
 // OFFSET: 0x008090C0
 // FUNCTION: fn_10057
-void UIRodexInboxWnd::SetMailRow(int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char returned, int noAttachment) {
+void UIRodexInboxWnd::SetMailRow(
+  int row, std::int64_t mailId, std::string name, std::string subject, unsigned char read, unsigned char returned, int noAttachment
+) {
   std::string nameText = name;
   std::string subjectText = subject;
   const std::pair<bool, std::string> stripped = GetNavigationLinkParser()->RemoveLineBreakTag(subjectText);
@@ -942,7 +944,9 @@ void UIRodexInboxWnd::RequestAllAttachments() {
 
 // OFFSET: 0x00807AA0
 // FUNCTION: fn_10055
-int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIRodexInboxWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (g_windowMgr.rodexComposeWnd != nullptr || g_windowMgr.rodexContentsWnd != nullptr) {
     return 0;
   }

@@ -93,7 +93,9 @@ void UIRoundBoxTooltipWnd::Paint() {
 
 // OFFSET: 0x0099A430
 // FUNCTION: fn_13543
-int UIColoringTextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIColoringTextViewer::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_SETTEXT) {
     return UIListBox::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -110,7 +112,9 @@ int UIColoringTextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
 // OFFSET: 0x0099A5E0
 // FUNCTION: fn_13544
-int UIRoundBoxTooltipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIRoundBoxTooltipWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     if (argument1 == ID_CLOSE) {

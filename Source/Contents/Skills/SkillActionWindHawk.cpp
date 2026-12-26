@@ -220,8 +220,10 @@ void CSkillAction_WH_WILD_WALK::OnSkillCast(int level, CGameActor* source) {
       effect->SetLifeTime(level);
     }
     effects = g_effectMgr;
-    if (CEffect* effect =
-            effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)) {
+    if (
+      CEffect* effect =
+        effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_walk_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0)
+    ) {
       effect->SetLifeTime(level);
     }
   }

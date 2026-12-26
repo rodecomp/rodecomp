@@ -102,7 +102,8 @@ EquipmentProperties::CEquipment::CEquipment(const int& id) : m_id(id), m_info(nu
 
 // OFFSET: 0x00689FA0
 // FUNCTION: fn_49010
-EquipmentProperties::CEquipmentAttachable::CEquipmentAttachable(const int& id, const int& index, CEquipment* owner) : CEquipment(id), m_slotIndex(index), m_owner(owner) {
+EquipmentProperties::CEquipmentAttachable::CEquipmentAttachable(const int& id, const int& index, CEquipment* owner)
+    : CEquipment(id), m_slotIndex(index), m_owner(owner) {
 }
 
 // OFFSET: 0x0068A0C0

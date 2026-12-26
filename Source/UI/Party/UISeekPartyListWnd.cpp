@@ -297,7 +297,9 @@ void UISeekPartyListWnd::Paint() {
 
 // OFFSET: 0x009393E0
 // FUNCTION: fn_12755
-int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UISeekPartyListWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
 
   switch (message) {
   case UM_SETINFO:

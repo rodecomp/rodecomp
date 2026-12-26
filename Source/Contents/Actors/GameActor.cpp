@@ -1076,7 +1076,9 @@ void CGameActor::ApplySavedShapeShift() {
 
 // OFFSET: 0x00CB4100
 // FUNCTION: fn_21111
-void CAbleToMakeEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t, std::int64_t, std::int64_t, std::int64_t) {
+void CAbleToMakeEffect::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t, std::int64_t, std::int64_t, std::int64_t
+) {
   switch (message) {
     case AM_MASTER_DEAD:
       for (auto it = this->effectList.begin(); it != this->effectList.end(); ++it) {
@@ -1288,7 +1290,9 @@ static inline CWorld* GetModeWorld(const CGameMode* mode) {
 
 // OFFSET: 0x00CB4800
 // FUNCTION: fn_21112
-void CGameActor::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
+void CGameActor::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
+) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   bool visible = true;
   CEffectMgr* effects;

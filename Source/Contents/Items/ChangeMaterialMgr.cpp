@@ -161,9 +161,10 @@ bool CChangeMaterialMgr::Load() {
   return true;
 }
 
+std::pair<bool, std::string>
 // OFFSET: 0x005DD360
 // FUNCTION: fn_03819
-std::pair<bool, std::string> CChangeMaterialMgr::InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type) {
+CChangeMaterialMgr::InsertRecipe(std::vector<ChangeMaterialEntry> materials, const std::vector<ChangeMaterialProduct>& products, int type) {
   std::sort(materials.begin(), materials.end());
   MaterialKey key(materials);
 

@@ -277,7 +277,9 @@ void UIRodexContentsWnd::OnRBtnDown(int x, int y) {
 
 // OFFSET: 0x008029E0
 // FUNCTION: fn_10025
-int UIRodexContentsWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIRodexContentsWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     switch (argument1) {
@@ -409,7 +411,9 @@ int UIRodexContentsWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 
 // OFFSET: 0x008030A0
 // FUNCTION: fn_10026
-void UIRodexContentsWnd::SetMailContents(std::string title, std::string sender, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags) {
+void UIRodexContentsWnd::SetMailContents(
+  std::string title, std::string sender, std::string body, unsigned char hasItem, std::int64_t zeny, unsigned char flags
+) {
   this->m_title = title;
   this->m_sender = sender;
   std::string text = body;

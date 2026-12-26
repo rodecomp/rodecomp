@@ -25,7 +25,8 @@ const char* g_loadPartyInfoPoolName = OBFUSCATE_TEXT("PartyInfo_Load", 0x93E7A3A
 // OFFSET: 0x005D0470
 // FUNCTION: fn_03692
 CLoadPartyInfoAsyncWork::CLoadPartyInfoAsyncWork()
-    : NAsyncWork(g_loadPartyInfoPoolName), m_accountId(0), m_characterId(0), m_diagnostic(false, std::string(OBFUSCATE_TEXT("unknown", 0x2FF3C5036D070127ULL)), sourceFile, 25) {
+    : NAsyncWork(g_loadPartyInfoPoolName), m_accountId(0), m_characterId(0),
+      m_diagnostic(false, std::string(OBFUSCATE_TEXT("unknown", 0x2FF3C5036D070127ULL)), sourceFile, 25) {
 }
 
 // OFFSET: 0x005D0760

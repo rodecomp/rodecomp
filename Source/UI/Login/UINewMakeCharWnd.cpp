@@ -53,7 +53,8 @@ UIHairBitmap::UIHairBitmap() : UIBitmapButton() {
 
 // OFFSET: 0x007D99C0
 // FUNCTION: fn_09608
-UIHairStyleButton::UIHairStyleButton(int style, int sex) : UIBitmapButton(), m_style(style), m_sex(sex), m_race(CREATION_RACE_HUMAN), m_preview(nullptr), m_selected(false) {
+UIHairStyleButton::UIHairStyleButton(int style, int sex)
+    : UIBitmapButton(), m_style(style), m_sex(sex), m_race(CREATION_RACE_HUMAN), m_preview(nullptr), m_selected(false) {
 }
 
 // OFFSET: 0x007D9A50
@@ -274,7 +275,9 @@ void UINewMakeCharWnd::OnProcess() {
 
 // OFFSET: 0x007DB400
 // FUNCTION: fn_09624
-int UIHairStyleButton::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIHairStyleButton::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_SETSTATE: {
     const bool previous = this->m_selected;
@@ -552,7 +555,9 @@ void UINewMakeCharWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x007DB630
 // FUNCTION: fn_09625
-int UINewMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UINewMakeCharWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     switch (argument1) {

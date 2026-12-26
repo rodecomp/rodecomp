@@ -1651,7 +1651,9 @@ void CMsgEffect::Render(int argument) {
 
 // OFFSET: 0x00E512B0
 // FUNCTION: fn_24301
-void CMsgEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
+void CMsgEffect::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
+) {
   const vector3d* position = reinterpret_cast<const vector3d*>(b);
   switch (message) {
     case AM_REQ_ATTACK:

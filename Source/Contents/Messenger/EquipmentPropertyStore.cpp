@@ -75,18 +75,20 @@ extern "C" {
 #include "Contents/Messenger/EquipmentProperties.h"
 
 template <>
+constexpr std::_Alloc_construct_ptr<std::allocator<
 // OFFSET: 0x0068AB10
 // FUNCTION: fn_49444
-constexpr std::_Alloc_construct_ptr<std::allocator<std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>>::~_Alloc_construct_ptr() {
+  std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>>::~_Alloc_construct_ptr() {
   if (_Ptr) {
     _Al.deallocate(_Ptr, 1);
   }
 }
 
+template <>
+inline std::_Tree_temp_node<std::allocator<
 // OFFSET: 0x00696390
 // FUNCTION: fn_49225
-template <>
-inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>>::~_Tree_temp_node() {
+  std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>>::~_Tree_temp_node() {
   if (this->_Ptr) {
     std::_Destroy_in_place(this->_Ptr->_Left);
     std::_Destroy_in_place(this->_Ptr->_Parent);

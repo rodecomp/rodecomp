@@ -141,9 +141,10 @@ HRESULT STDMETHODCALLTYPE CIOleInPlaceSiteEx::OnUIActivate() {
   return S_OK;
 }
 
+HRESULT STDMETHODCALLTYPE
 // OFFSET: 0x00AB1820
 // FUNCTION: fn_17367
-HRESULT STDMETHODCALLTYPE CIOleInPlaceSiteEx::GetWindowContext(IOleInPlaceFrame** frame, IOleInPlaceUIWindow** document, RECT*, RECT*, OLEINPLACEFRAMEINFO* info) {
+CIOleInPlaceSiteEx::GetWindowContext(IOleInPlaceFrame** frame, IOleInPlaceUIWindow** document, RECT*, RECT*, OLEINPLACEFRAMEINFO* info) {
   *frame = this->m_frame;
   *document = nullptr;
   info->fMDIApp = FALSE;

@@ -706,7 +706,10 @@ void CGameMode::ReceiveGroundSkillExtended(const unsigned char* record) {
 
 // OFFSET: 0x00D413F0
 // FUNCTION: fn_21824
-void CGameMode::SpawnGroundSkill(std::uint32_t aid, std::uint32_t owner, int characterId, std::int16_t x, std::int16_t y, int type, signed char range, unsigned char visible, unsigned char level) {
+void CGameMode::SpawnGroundSkill(
+  std::uint32_t aid, std::uint32_t owner, int characterId, std::int16_t x, std::int16_t y, int type, signed char range, unsigned char visible,
+  unsigned char level
+) {
   if (type != UNT_SHINKIROU) {
     SkillUnitMessage data;
     data.aid = aid;
@@ -746,7 +749,6 @@ void CGameMode::SpawnGroundSkill(std::uint32_t aid, std::uint32_t owner, int cha
   } else {
     this->SpawnMirrorActor(aid, owner, x, y);
   }
-
 }
 
 struct GameOptionEntry {

@@ -13110,7 +13110,9 @@ void CGameMode::ApplyGuildStorageLog(std::uint16_t result, const std::vector<Gui
 
 // OFFSET: 0x00D5E930
 // FUNCTION: fn_21967
-void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* target, std::uint32_t targetAid, std::uint16_t skillId, short x, short y, int delay) {
+void LaunchSkillCastEffect(
+  CGameMode* mode, CGameActor* source, CGameActor* target, std::uint32_t targetAid, std::uint16_t skillId, short x, short y, int delay
+) {
   CSkillActionMgr::GetInstance()->OnGroundSkillCast(skillId, delay, target, x, y);
 
   if (targetAid == 0) {

@@ -63,7 +63,9 @@ inline std::vector<ITEM_INFO>& CSelectPackageItemMgr::GetItems(const int& packag
 
 // OFFSET: 0x0061EB70
 // FUNCTION: fn_46619
-inline void CSelectPackageItemMgr::AddItem(int packageId, int tabIndex, int slot, int itemId, int quantity, int duration, int refiningLevel, bool placeholder, short grade, unsigned char kind) {
+inline void CSelectPackageItemMgr::AddItem(
+  int packageId, int tabIndex, int slot, int itemId, int quantity, int duration, int refiningLevel, bool placeholder, short grade, unsigned char kind
+) {
   std::vector<ITEM_INFO>& items = this->GetItems(packageId, tabIndex);
   if (slot >= 0 && static_cast<std::size_t>(slot) < items.size()) {
     ITEM_INFO& item = items[slot];

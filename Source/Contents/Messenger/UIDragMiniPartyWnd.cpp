@@ -19,7 +19,9 @@ template <>
 template <>
 // OFFSET: 0x00738100
 // FUNCTION: fn_07663
-constexpr void std::vector<MiniPartyIconPosition,std::allocator<MiniPartyIconPosition> >::_Resize_reallocate<std::_Value_init_tag>(const size_type _Newsize, std::_Value_init_tag const& _Val) {
+constexpr void std::vector<MiniPartyIconPosition, std::allocator<MiniPartyIconPosition>>::_Resize_reallocate<std::_Value_init_tag>(
+  const size_type _Newsize, std::_Value_init_tag const& _Val
+) {
   if (_Newsize > max_size()) {
     _Xlength();
   }

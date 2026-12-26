@@ -106,7 +106,9 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
 
 // OFFSET: 0x00E50500
 // FUNCTION: fn_24295
-void CArrowEffect::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
+void CArrowEffect::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
+) {
   if (message == AM_SETPOS) {
     const char* sprite;
     const char* action;

@@ -44,7 +44,9 @@ template <>
 template <>
 // OFFSET: 0x00B80D90
 // FUNCTION: fn_19254
-constexpr auto std::vector<IEffectMemoryPool *,std::allocator<IEffectMemoryPool *> >::_Emplace_reallocate<IEffectMemoryPool *>(const pointer _Whereptr, IEffectMemoryPool *&& _Val0) -> pointer {
+constexpr auto std::vector<IEffectMemoryPool*, std::allocator<IEffectMemoryPool*>>::_Emplace_reallocate<IEffectMemoryPool*>(
+  const pointer _Whereptr, IEffectMemoryPool*&& _Val0
+) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;

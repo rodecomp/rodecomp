@@ -142,7 +142,9 @@ void CGraffiSkill::Render(int argument) {
 
 // OFFSET: 0x00E50D10
 // FUNCTION: fn_24298
-void CGraffiSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
+void CGraffiSkill::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
+) {
   const std::uint64_t id = static_cast<std::uint64_t>(message);
   if (id == AM_SETMASTERGID) {
     this->skillAid = static_cast<std::uint32_t>(b);

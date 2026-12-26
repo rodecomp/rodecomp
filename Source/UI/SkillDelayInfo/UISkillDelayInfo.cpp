@@ -142,10 +142,11 @@ void CUISkillDelayInfo::Initialize() {
   this->SetSkinColors(0, 0, 0, 0);
 }
 
+template <>
+__forceinline void
 // OFFSET: 0x00A719B0
 // FUNCTION: fn_45783
-template <>
-__forceinline void CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SetListSize(int width, int height, int itemWidth, int rowHeight) {
+CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SetListSize(int width, int height, int itemWidth, int rowHeight) {
   this->itemWidth = itemWidth;
   this->rowHeight = rowHeight;
   this->SetSize(width, height);
@@ -374,7 +375,9 @@ void CUITime::SetTime(int milliseconds) {
 
 // OFFSET: 0x00A78190
 // FUNCTION: fn_16888
-int CUISkillDelayInfo::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int CUISkillDelayInfo::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_REFRESH) {
     return CUIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }

@@ -203,7 +203,9 @@ void CGroundScope::Render(int argument) {
 
 // OFFSET: 0x00E50DB0
 // FUNCTION: fn_24299
-void CGroundScope::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) {
+void CGroundScope::SendMsg(
+  CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
+) {
   switch (message) {
     case AM_SETMASTERGID:
       this->m_masterGid = static_cast<int>(b);

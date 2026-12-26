@@ -4419,7 +4419,9 @@ void CEffectPrim::RenderFanBeam(matrix& wtm) {
 
 // OFFSET: 0x00BE34D0
 // FUNCTION: fn_50927
-void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
+void CEffectPrim::RenderFlatRect(
+  int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue
+) {
   vector3d corners[4];
   constexpr int cornerCount = sizeof(corners) / sizeof(corners[0]);
   for (int i = 0; i < cornerCount; ++i) {
@@ -4439,7 +4441,9 @@ void CEffectPrim::RenderFlatRect(int* rpCnt, short alpha, float x, float z, floa
 
 // OFFSET: 0x00BE3640
 // FUNCTION: fn_50928
-void CEffectPrim::RenderFlatRectAtZero(int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue) {
+void CEffectPrim::RenderFlatRectAtZero(
+  int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue
+) {
   vector3d corners[4];
   constexpr int cornerCount = sizeof(corners) / sizeof(corners[0]);
   for (int i = 0; i < cornerCount; ++i) {

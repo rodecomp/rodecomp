@@ -226,7 +226,9 @@ void OnStovePurchaseStarted(Stove::PCSDK::CallbackResult callbackResult, Stove::
 
 // OFFSET: 0x0063A9D0
 // FUNCTION: fn_04776
-void OnStovePurchaseConfirmed(Stove::PCSDK::CallbackResult callbackResult, bool purchased, int productCount, unsigned int count, int remainingCount, int resultCode) {
+void OnStovePurchaseConfirmed(
+  Stove::PCSDK::CallbackResult callbackResult, bool purchased, int productCount, unsigned int count, int remainingCount, int resultCode
+) {
   static_cast<const ConfirmPurchaseCallback*>(nullptr)->operator()(callbackResult, purchased, productCount, count, remainingCount, resultCode);
 }
 
