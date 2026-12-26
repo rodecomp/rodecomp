@@ -25,6 +25,10 @@ template void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult*, Searc
 #include "Contents/Items/BarterMarketItemMgr.h"
 
 template __declspec(noinline) void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
+template std::vector<BarterChunk16>::~vector() noexcept;
+template std::vector<BarterChunk16>::vector(const std::vector<BarterChunk16>&);
+
+#include "Linkage/Source/UI/Shop/BarterChunkVectorCopy.h"
 
 
 #include "Contents/Achievement/AchievementMgr.h"
