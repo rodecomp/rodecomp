@@ -51,7 +51,9 @@ bool NFileLog::Initialize(const char* directoryName, const char* filePrefix) {
       if (lastExisting >= 0) {
         char filename[1024]{};
         char lastBase[1024]{};
-        StringFormat(lastBase, sizeof(lastBase), static_cast<std::size_t>(-1), "%s\\%s(%04d%02d%02d)", this->directory, this->prefix, this->year, this->month, this->day);
+        StringFormat(
+          lastBase, sizeof(lastBase), static_cast<std::size_t>(-1), "%s\\%s(%04d%02d%02d)", this->directory, this->prefix, this->year, this->month, this->day
+        );
         if (lastExisting == 0) {
           StringFormat(filename, sizeof(filename), static_cast<std::size_t>(-1), "%s.txt", lastBase);
         } else {
@@ -88,7 +90,9 @@ void NFileLog::DeleteExpiredLogs(const char* directoryName, const char* prefix, 
   __time32_t cutoffTime = _time32(nullptr) - days * 86400;
   const std::tm cutoff = *_localtime32(&cutoffTime);
   char cutoffPrefix[260]{};
-  StringFormat(cutoffPrefix, sizeof(cutoffPrefix), static_cast<std::size_t>(-1), "%s(%04d%02d%2d)", prefix, cutoff.tm_year + 1900, cutoff.tm_mon, cutoff.tm_mday);
+  StringFormat(
+    cutoffPrefix, sizeof(cutoffPrefix), static_cast<std::size_t>(-1), "%s(%04d%02d%2d)", prefix, cutoff.tm_year + 1900, cutoff.tm_mon, cutoff.tm_mday
+  );
   char filename[1024]{};
   StringFormat(filename, sizeof(filename), static_cast<std::size_t>(-1), "%s\\%s*.*", directoryName, prefix);
   WIN32_FIND_DATAA found{};

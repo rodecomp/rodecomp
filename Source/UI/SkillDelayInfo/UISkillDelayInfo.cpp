@@ -448,7 +448,9 @@ void CUISkillDelayInfo::SetSkill(void* skill) {
     this->Resize(this->geometry.width, this->delayList->geometry.y + this->delayList->geometry.height + 10);
   } else {
     this->description->Show(WINDOW_VISIBLE);
-    this->description->Resize(this->description->geometry.width, this->description->contentHeight + this->description->paddingBottom + this->description->paddingTop);
+    this->description->Resize(
+      this->description->geometry.width, this->description->contentHeight + this->description->paddingBottom + this->description->paddingTop
+    );
     this->description->Move(this->description->geometry.x, this->delayList->geometry.y + this->delayList->geometry.height + 10);
     this->Resize(this->geometry.width, this->description->geometry.y + this->description->geometry.height + 10);
   }
@@ -664,7 +666,8 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   columns[3]->SetOutline(0, 0xFFFFFF);
   this->AddChild(columns[3]);
 
-  CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>* listBox = new CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>();
+  CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>* listBox =
+    new CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>();
   this->delayList = listBox;
   listBox->SetListSize(325, 220, 325, 22);
   this->delayList->Move(10, 104);

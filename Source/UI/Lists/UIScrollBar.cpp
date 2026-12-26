@@ -473,11 +473,20 @@ void UIScrollBar::Paint() {
     }
     this->FillRegion(this->geometry.width - this->arrowLength, 0, 13, this->geometry.height, 0xFFFF00FFu);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
-      this->DrawBitmap(this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))), true);
+      this->DrawBitmap(
+        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))),
+        true
+      );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
-      this->DrawBitmap(this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))), true);
+      this->DrawBitmap(
+        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))),
+        true
+      );
     } else {
-      this->DrawBitmap(this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))), true);
+      this->DrawBitmap(
+        this->geometry.width - this->arrowLength - 1, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll1right.bmp"))),
+        true
+      );
     }
     {
       const int thumb = this->arrowLength + this->ThumbOffset();
@@ -508,11 +517,20 @@ void UIScrollBar::Paint() {
     }
     this->FillRegion(0, this->geometry.height - this->arrowLength, this->geometry.width, 13, 0xFFFF00FFu);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))), true);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))),
+        true
+      );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))), true);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))),
+        true
+      );
     } else {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))), true);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\scroll0down.bmp"))),
+        true
+      );
     }
     {
       const int thumb = this->arrowLength + this->ThumbOffset();
@@ -1458,7 +1476,10 @@ int UITabControl::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
       const int previousWidth = this->geometry.width;
       this->RecalculateWidths();
       if (this->parent) {
-        this->parent->SendMsg(this, UM_CHILD_CHANGED, reinterpret_cast<std::intptr_t>(text.c_str()), this->activeTabIndex, previousWidth > this->geometry.width ? previousWidth : 0, 0);
+        this->parent->SendMsg(
+          this, UM_CHILD_CHANGED, reinterpret_cast<std::intptr_t>(text.c_str()), this->activeTabIndex, previousWidth > this->geometry.width ? previousWidth : 0,
+          0
+        );
       }
     }
   }

@@ -113,7 +113,8 @@ UINewMakeCharWnd::UINewMakeCharWnd()
     this->m_character.head = static_cast<short>(head);
     this->m_view.bodyPalette = bodyPalette;
     if (bodyPalette > 0) {
-      this->m_view.bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(this->m_character.job, this->m_character.sex, bodyPalette, 0, 0, 0));
+      this->m_view.bodyPaletteName =
+        static_cast<const std::string&>(g_session.GetBodyPalName(this->m_character.job, this->m_character.sex, bodyPalette, 0, 0, 0));
     }
 
     const int headPalette = this->m_character.headPalette;
@@ -351,8 +352,10 @@ void UIHairStyleButton::OnCreate(int width, int height) {
 // OFFSET: 0x007DBFD0
 // FUNCTION: fn_09626
 void UINewMakeCharWnd::UpdatePreviewResources() {
-  this->m_view.actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(this->m_character.job, this->m_character.sex, this->m_character.job, 0));
-  this->m_view.spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(this->m_character.job, this->m_character.sex, this->m_character.job, 0));
+  this->m_view.actionNames[0] =
+    static_cast<const std::string&>(g_session.GetBodyActionResourceName(this->m_character.job, this->m_character.sex, this->m_character.job, 0));
+  this->m_view.spriteNames[0] =
+    static_cast<const std::string&>(g_session.GetBodySprName(this->m_character.job, this->m_character.sex, this->m_character.job, 0));
   int head = this->m_character.head;
   this->m_view.actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(this->m_character.job, this->m_character.sex, &head));
   this->m_view.spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(this->m_character.job, this->m_character.sex, &head));
@@ -361,7 +364,8 @@ void UINewMakeCharWnd::UpdatePreviewResources() {
   this->m_character.head = static_cast<short>(head);
   this->m_view.bodyPalette = bodyPalette;
   if (bodyPalette > 0) {
-    this->m_view.bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(this->m_character.job, this->m_character.sex, bodyPalette, this->m_character.job, 0, 0));
+    this->m_view.bodyPaletteName =
+      static_cast<const std::string&>(g_session.GetBodyPalName(this->m_character.job, this->m_character.sex, bodyPalette, this->m_character.job, 0, 0));
   }
 
   const int headPalette = this->m_character.headPalette;

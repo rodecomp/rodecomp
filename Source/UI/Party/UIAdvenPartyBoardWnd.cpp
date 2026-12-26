@@ -334,7 +334,9 @@ int UIRegisterPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
         this->NormalizeLevels();
 
         if (std::atoi(this->minimum->Text()) > std::atoi(this->maximum->Text())) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CHECK_LEVEL_BEFORE_REGISTER_AGENCY)), 0xFF, 0, 0, 0);
+          g_windowMgr.SendNotice(
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CHECK_LEVEL_BEFORE_REGISTER_AGENCY)), 0xFF, 0, 0, 0
+          );
           return 0;
         }
 
@@ -513,7 +515,10 @@ int UIApplyForPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
       const char* group = g_session.IsGuildMemberAccount(this->info.accountId) ? "GuildMember" : relationship;
       std::string code("");
       code = g_session.ShortcutFilename(this->info.characterId);
-      g_windowMgr.SendNotice(UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name.c_str()), reinterpret_cast<std::intptr_t>(group), reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_MAKE_WHISPER_WINDOW, reinterpret_cast<std::intptr_t>(name.c_str()), reinterpret_cast<std::intptr_t>(group),
+        reinterpret_cast<std::intptr_t>(code.c_str()), 0, 0
+      );
       break;
     }
     }
@@ -593,7 +598,8 @@ void UIAdvenPartyBoardWnd::OnCreate(int, int) {
   this->AddChild(this->maximum);
 
   const int positions[][2] = {{160, 23}, {178, 23}, {196, 23}, {214, 23}};
-  const char* images[] = {"btn_job_def_on", "btn_job_def_off", "btn_job_heal_on", "btn_job_heal_off", "btn_job_atk_on", "btn_job_atk_off", "btn_job_buf_on", "btn_job_buf_off"};
+  const char* images[] = {"btn_job_def_on", "btn_job_def_off", "btn_job_heal_on", "btn_job_heal_off",
+                          "btn_job_atk_on", "btn_job_atk_off", "btn_job_buf_on",  "btn_job_buf_off"};
   const std::string path = "유저인터페이스\\UIadventurerAgency\\";
   const char* tooltips[] = {LookupMessage(MSI_ADVEN_TANKER), LookupMessage(MSI_ADVEN_HEALER), LookupMessage(MSI_ADVEN_DEARER), LookupMessage(MSI_ADVEN_ASSIST)};
 

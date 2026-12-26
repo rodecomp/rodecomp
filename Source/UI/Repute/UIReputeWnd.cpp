@@ -162,11 +162,17 @@ void UIReputeWnd::Paint() {
     if (point < 0) {
       const std::int64_t value = -point;
       for (std::uint64_t k = 0; k < info->maxPointNegative / 1000; ++k) {
-        this->DrawBitmap(left + 12 + static_cast<int>(k) * 14, top + 72, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true);
+        this->DrawBitmap(
+          left + 12 + static_cast<int>(k) * 14, top + 72,
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true
+        );
       }
 
       for (std::uint64_t k = 0; k < value / 1000; ++k) {
-        this->DrawBitmap(left + 12 + static_cast<int>(k) * 14, top + 72, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_red.bmp"))), true);
+        this->DrawBitmap(
+          left + 12 + static_cast<int>(k) * 14, top + 72,
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_red.bmp"))), true
+        );
       }
 
       const std::uint64_t remain = value % 1000;
@@ -174,11 +180,17 @@ void UIReputeWnd::Paint() {
       this->DrawRightAlignedText(left + 311, top + 114, FormatOwnedString(LookupMessage(MSI_REPUTE_POINT), remain).c_str(), 0, 0, 12, 0, 1);
     } else {
       for (std::uint64_t k = 0; k < info->maxPointPositive / 1000; ++k) {
-        this->DrawBitmap(left + 12 + static_cast<int>(k) * 14, top + 72, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true);
+        this->DrawBitmap(
+          left + 12 + static_cast<int>(k) * 14, top + 72,
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_empty.bmp"))), true
+        );
       }
 
       for (std::uint64_t k = 0; k < info->point / 1000; ++k) {
-        this->DrawBitmap(left + 12 + static_cast<int>(k) * 14, top + 72, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_blue.bmp"))), true);
+        this->DrawBitmap(
+          left + 12 + static_cast<int>(k) * 14, top + 72,
+          static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\Reputation\\light_blue.bmp"))), true
+        );
       }
 
       const std::uint64_t remain = info->point % 1000;

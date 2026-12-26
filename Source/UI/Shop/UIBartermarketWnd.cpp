@@ -346,7 +346,8 @@ void UIBarterItemPurchaseWnd::OnMouseHover(int x, int y) {
   std::string text;
   BarterMarketItem item = found.second;
   ITEM_DESC description = FindItemDescription(item.currencyItemId);
-  text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, item.value * item.currencyAmount));
+  text =
+    static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BARTERITEM_NAME_COUNT), description.identifiedName, item.value * item.currencyAmount));
   CMode* tooltip = g_modeMgr.currentMode;
   ITEM_INFO info = item.ToItemInfo();
   if (tooltip) {

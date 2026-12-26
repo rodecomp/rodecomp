@@ -131,7 +131,8 @@ void CSession::RefreshTrackedAchievement(int id) {
         int value = progress.objectives[i];
         std::string count = FormatOwnedString("(%d/%d)", value, info.rewards[i].targetCount);
         if (info.rewards[i].text.size() + count.size() > 40) {
-          found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s...%s", info.rewards[i].text.substr(0, 40 - count.size()).c_str(), count.c_str()));
+          found->objectives[i].text =
+            static_cast<const std::string&>(FormatOwnedString("- %s...%s", info.rewards[i].text.substr(0, 40 - count.size()).c_str(), count.c_str()));
         } else {
           found->objectives[i].text = static_cast<const std::string&>(FormatOwnedString("- %s %s", info.rewards[i].text.c_str(), count.c_str()));
         }

@@ -62,7 +62,10 @@ void CRendererDX9::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
       sizeof(LightmappedVertex)
     );
   } else {
-    this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices, sizeof(LightmappedVertex));
+    this->nativeDevice->DrawPrimitiveUP(
+      type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices,
+      sizeof(LightmappedVertex)
+    );
   }
 }
 

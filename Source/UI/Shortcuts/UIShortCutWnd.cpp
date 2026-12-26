@@ -441,8 +441,10 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
     case TYPE_CASH_POINT_ITEM:
       if (g_session.m_manner >= 0) {
-        const int result =
-          g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_CONFIRM_TO_OPEN_CASH_ITEM), item.DisplayName(0).c_str()).c_str(), MESSAGE_BOX_YES_NO, false, false, 0, "메시지", 280, 120, 0);
+        const int result = g_windowMgr.Confirm(
+          FormatOwnedString(LookupMessage(MSI_CONFIRM_TO_OPEN_CASH_ITEM), item.DisplayName(0).c_str()).c_str(), MESSAGE_BOX_YES_NO, false, false, 0, "메시지",
+          280, 120, 0
+        );
         if (result == ID_YES) {
           mode->SendMsg(MM_USEITEM, item.itemIndex, 0, 0, 0);
         }
@@ -715,7 +717,8 @@ void UINewChatWnd::Paint() {
 
   if (this->geometry.state > 0) {
     if (g_windowMgr.chatModeChanged) {
-      const char* chatModeName = g_windowMgr.inputSuggestionsEnabled ? "유저인터페이스\\basic_interface\\chatmode_on.bmp" : "유저인터페이스\\basic_interface\\chatmode_off.bmp";
+      const char* chatModeName =
+        g_windowMgr.inputSuggestionsEnabled ? "유저인터페이스\\basic_interface\\chatmode_on.bmp" : "유저인터페이스\\basic_interface\\chatmode_off.bmp";
       auto* chatMode = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(chatModeName)));
       if (chatMode) {
         this->m_chatModeX = this->m_chatModeButton->geometry.x - chatMode->image.width - 2;
@@ -1582,7 +1585,9 @@ void UINewChatWnd::OnCreate(int width, int height) {
   };
   const int buttonIds[3] = {0xE1, 0xD4, 0xEE};
   const int buttonPositions[3][2] = {{0x61, base + 3}, {0x24A, base + 7}, {0x23C, base + 7}};
-  const char* const tooltips[3] = {LookupMessage(MSI_CHATWND_RECEIVER_LIST), LookupMessage(MSI_CHATWND_CHANGE_SIZE), LookupMessage(MSI_CHATWND_RECEPTIVE_GROUP_LIST)};
+  const char* const tooltips[3] = {
+    LookupMessage(MSI_CHATWND_RECEIVER_LIST), LookupMessage(MSI_CHATWND_CHANGE_SIZE), LookupMessage(MSI_CHATWND_RECEPTIVE_GROUP_LIST)
+  };
   for (int index = 0; index < 3; ++index) {
     this->m_inputButtons[index] = new UIBitmapButton();
     this->m_inputButtons[index]->SetBitmap((basePath + buttonNames[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
@@ -1706,7 +1711,8 @@ int UIQuickSlotWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
           std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
           const auto record = std::find_if(records.begin(), records.end(), [itemId](const ShortcutCooldownRecord& value) { return value.id == itemId; });
           if (record != records.end()) {
-            const auto state = std::find_if(record->alternate.begin(), record->alternate.end(), [index](const CooldownState& value) { return value.slot == index; });
+            const auto state =
+              std::find_if(record->alternate.begin(), record->alternate.end(), [index](const CooldownState& value) { return value.slot == index; });
             if (state != record->alternate.end()) {
               record->alternate.erase(state);
             }
@@ -2162,7 +2168,8 @@ void UISerachStoreInfoWnd::OnLBtnDblClk(int x, int y) {
     return;
   }
 
-  const bool confirmed = g_session.m_storeSearchEffect == 0 || g_windowMgr.Confirm(LookupMessage(MSI_OPEN_SEARCH_STORE), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES;
+  const bool confirmed = g_session.m_storeSearchEffect == 0 ||
+                         g_windowMgr.Confirm(LookupMessage(MSI_OPEN_SEARCH_STORE), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0) == ID_YES;
   if (!confirmed) {
     return;
   }

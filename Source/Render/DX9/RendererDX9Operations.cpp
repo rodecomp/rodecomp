@@ -81,7 +81,9 @@ void CRendererDX9::DrawPrimitive(RenderCommand* primitive) {
       sizeof(RenderVertex)
     );
   } else {
-    this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices, sizeof(RenderVertex));
+    this->nativeDevice->DrawPrimitiveUP(
+      type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices, sizeof(RenderVertex)
+    );
   }
 }
 
@@ -102,7 +104,10 @@ void CRendererDX9::DrawLightmappedPrimitive(LightmappedPrimitive* primitive) {
       sizeof(LightmappedVertex)
     );
   } else {
-    this->nativeDevice->DrawPrimitiveUP(type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices, sizeof(LightmappedVertex));
+    this->nativeDevice->DrawPrimitiveUP(
+      type, primitive->vertexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->vertices,
+      sizeof(LightmappedVertex)
+    );
   }
 }
 

@@ -141,8 +141,9 @@ int UICaptchaRegisterWnd::SendMsg(
       } else if (this->m_decompressedSize <= 0) {
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("compress data size error"), 0xFF, 0, 0, 0);
       } else {
-        const int result =
-          g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_MACRO_CHECK_ANSWER), this->m_editCtrl->Text()).c_str(), MESSAGE_BOX_YES_NO, 0, 0, 0, "메시지", 280, 120, 0);
+        const int result = g_windowMgr.Confirm(
+          FormatOwnedString(LookupMessage(MSI_MACRO_CHECK_ANSWER), this->m_editCtrl->Text()).c_str(), MESSAGE_BOX_YES_NO, 0, 0, 0, "메시지", 280, 120, 0
+        );
         if (result != ID_NO) {
           UIBitmapButton* button = this->registerButton;
           button->SetDisabled(1);

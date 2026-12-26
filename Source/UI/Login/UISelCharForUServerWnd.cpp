@@ -96,20 +96,28 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
       this->m_slots[slotIndex].action = 0;
       this->m_slots[slotIndex].frame = 0;
 
-      this->m_slots[slotIndex].actionNames[0] = static_cast<const std::string&>(g_session.GetBodyActionResourceName(info->job, g_session.GetCurrentSex(), info->bodyCostume, 0));
-      this->m_slots[slotIndex].spriteNames[0] = static_cast<const std::string&>(g_session.GetBodySprName(info->job, g_session.GetCurrentSex(), info->bodyCostume, 0));
+      this->m_slots[slotIndex].actionNames[0] =
+        static_cast<const std::string&>(g_session.GetBodyActionResourceName(info->job, g_session.GetCurrentSex(), info->bodyCostume, 0));
+      this->m_slots[slotIndex].spriteNames[0] =
+        static_cast<const std::string&>(g_session.GetBodySprName(info->job, g_session.GetCurrentSex(), info->bodyCostume, 0));
 
       int head = info->head;
       this->m_slots[slotIndex].actionNames[1] = static_cast<const std::string&>(g_session.GetHeadActName(info->job, g_session.GetCurrentSex(), &head));
       this->m_slots[slotIndex].spriteNames[1] = static_cast<const std::string&>(g_session.GetHeadSprName(info->job, g_session.GetCurrentSex(), &head));
-      this->m_slots[slotIndex].actionNames[2] = static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory3));
-      this->m_slots[slotIndex].spriteNames[2] = static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory3));
+      this->m_slots[slotIndex].actionNames[2] =
+        static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory3));
+      this->m_slots[slotIndex].spriteNames[2] =
+        static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory3));
       info->head = static_cast<std::int16_t>(head);
-      this->m_slots[slotIndex].actionNames[3] = static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory2));
-      this->m_slots[slotIndex].spriteNames[3] = static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory2));
+      this->m_slots[slotIndex].actionNames[3] =
+        static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory2));
+      this->m_slots[slotIndex].spriteNames[3] =
+        static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory2));
       this->accessory2[slotIndex] = info->accessory2;
-      this->m_slots[slotIndex].actionNames[4] = static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory));
-      this->m_slots[slotIndex].spriteNames[4] = static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory));
+      this->m_slots[slotIndex].actionNames[4] =
+        static_cast<const std::string&>(g_session.GetAccessoryActName(info->job, g_session.GetCurrentSex(), head, info->accessory));
+      this->m_slots[slotIndex].spriteNames[4] =
+        static_cast<const std::string&>(g_session.GetAccessorySprName(info->job, g_session.GetCurrentSex(), head, info->accessory));
 
       if (info->bodyCostume <= 0) {
         this->m_slots[slotIndex].bodyPalette = g_session.GetBodyStyle(info->job, info->bodyStyle, info->bodyCostume);
@@ -123,7 +131,8 @@ void UISelCharForUServerWnd::OnCreate(int, int) {
 
       this->m_slots[slotIndex].headPalette = info->headPalette;
       if (this->m_slots[slotIndex].headPalette != 0) {
-        this->m_slots[slotIndex].headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(head, info->job, g_session.GetCurrentSex(), this->m_slots[slotIndex].headPalette));
+        this->m_slots[slotIndex].headPaletteName =
+          static_cast<const std::string&>(g_session.GetHeadPalName(head, info->job, g_session.GetCurrentSex(), this->m_slots[slotIndex].headPalette));
       }
 
       this->m_slots[slotIndex].imfName = g_session.GetBodyImfName(info->job, g_session.GetCurrentSex(), info->head, info->bodyCostume);

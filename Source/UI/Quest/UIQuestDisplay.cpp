@@ -94,7 +94,9 @@ void UIQuestDisplay::Paint() {
           } else if (0 != info.m_huntMinLevel[index] && 0 == info.m_huntMaxLevel[index]) {
             hunt = static_cast<const std::string&>(FormatOwnedString("%s Lv.%d▲", info.m_huntName[index], info.m_huntMinLevel[index]));
           } else {
-            hunt = static_cast<const std::string&>(FormatOwnedString("%s Lv.%d~Lv.%d", info.m_huntName[index], info.m_huntMinLevel[index], info.m_huntMaxLevel[index]));
+            hunt = static_cast<const std::string&>(
+              FormatOwnedString("%s Lv.%d~Lv.%d", info.m_huntName[index], info.m_huntMinLevel[index], info.m_huntMaxLevel[index])
+            );
           }
         } else {
           const int maxLevel = info.m_huntMaxLevel[index];

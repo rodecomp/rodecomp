@@ -214,7 +214,10 @@ void CEfstAction_INTENSIVE_AIM_COUNT::OnEfstBegin(int efstId, int value, int arg
     CEffectMgr* effectLists = g_effectMgr;
     effectLists->Retire(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("intensiveaim_full"));
     effectLists = g_effectMgr;
-    effectLists->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(FormatOwnedString("intensive_aim_%02d", value)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    effectLists->Spawn(
+      actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(FormatOwnedString("intensive_aim_%02d", value)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0,
+      0
+    );
     if (value == 10) {
       effectLists = g_effectMgr;
       effectLists->Spawn(actor->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("intensiveaim_full"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
@@ -268,7 +271,9 @@ void CSkillAction_NW_GRENADE_FRAGMENT::OnSkillEffect(int level, CGameActor* sour
     break;
   case SKILL_ELEMENT_DARKNESS:
     effectLists = g_effectMgr;
-    effectLists->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("grenade_fragment_darkness"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    effectLists->Spawn(
+      source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("grenade_fragment_darkness"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+    );
     break;
   case SKILL_ELEMENT_HOLY:
     effectLists = g_effectMgr;
@@ -300,7 +305,9 @@ int CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING::GetSkillAttackMotion() {
 void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("the_vigilante_at_night_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    effects->Spawn(
+      source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("the_vigilante_at_night_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+    );
   }
 
   if (!target) {
@@ -317,7 +324,10 @@ void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING::OnSkillEffect(int level
 
     const int first = rand() % 15;
     const int second = rand() % 15;
-    effect->positionVector = vector3d{static_cast<float>(index % 2 * 15 - (second >= 0 ? second : 0)) + target->placement.position.x, static_cast<float>(index % 4 / 2 * 15 - (first >= 0 ? first : 0)) + target->placement.position.y, target->placement.position.z + 0.0f};
+    effect->positionVector = vector3d{
+      static_cast<float>(index % 2 * 15 - (second >= 0 ? second : 0)) + target->placement.position.x,
+      static_cast<float>(index % 4 / 2 * 15 - (first >= 0 ? first : 0)) + target->placement.position.y, target->placement.position.z + 0.0f
+    };
     effect->SetDelay(index * 32);
     effect->SetScale(static_cast<float>(ClampedRandom(51) + 50) * 0.01f);
   }
@@ -334,7 +344,9 @@ int CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN::GetSkillAttackMotion() {
 void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   if (source) {
     CEffectMgr* effects = g_effectMgr;
-    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("the_vigilante_at_night_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+    effects->Spawn(
+      source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("the_vigilante_at_night_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+    );
   }
 
   if (!target) {
@@ -351,7 +363,10 @@ void CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN::OnSkillEffect(int level
 
     const int first = rand() % 10;
     const int second = rand() % 10;
-    effect->positionVector = vector3d{static_cast<float>(index % 2 * 10 - (second >= 0 ? second : 0)) + target->placement.position.x, static_cast<float>(index % 4 / 2 * 10 - (first >= 0 ? first : 0)) + target->placement.position.y, target->placement.position.z + 0.0f};
+    effect->positionVector = vector3d{
+      static_cast<float>(index % 2 * 10 - (second >= 0 ? second : 0)) + target->placement.position.x,
+      static_cast<float>(index % 4 / 2 * 10 - (first >= 0 ? first : 0)) + target->placement.position.y, target->placement.position.z + 0.0f
+    };
     effect->SetDelay(index * 32);
     effect->SetScale(static_cast<float>(ClampedRandom(31) + 70) * 0.01f);
   }
@@ -389,7 +404,8 @@ void CSkillAction_NW_ONLY_ONE_BULLET::OnSkillDamage(CGameActor* source, CGameAct
 
   const float angle = ScreenAngle(&source->placement.position.x, &target->placement.position.x, g_modeMgr.GetGameMode()->camera->frame.view.values);
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("only_one_bullet_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  CEffect* effect =
+    effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("only_one_bullet_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   if (effect) {
     effect->SetAngle(angle);
   }
@@ -727,7 +743,8 @@ void CSkillAction_NW_WILD_SHOT::OnSkillCast(int level, CGameActor* source) {
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  CEffect* effect =
+    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   if (effect) {
     effect->SetLifeTime(level);
   }
@@ -775,7 +792,8 @@ void CSkillAction_NW_WILD_SHOT::OnSkillDamage(CGameActor* source, CGameActor* ta
   CEffectMgr* effects = g_effectMgr;
   effects->Retire(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot_hit"));
   effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  CEffect* effect =
+    effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("wild_shot_hit"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   if (effect) {
     effect->SetScale(0.8f);
   }
@@ -801,7 +819,8 @@ void CSkillAction_NW_MIDNIGHT_FALLEN::OnSkillCast(int level, CGameActor* source)
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("midnight_fallen_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  CEffect* effect =
+    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("midnight_fallen_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   if (effect) {
     effect->SetLifeTime(level);
   }
@@ -921,11 +940,15 @@ static SkillActionRegistrar s_skillActionNwTheVigilanteAtNight{NW_THE_VIGILANTE_
 // OFFSET: 0x0045CCF0
 // FUNCTION: fn_48014
 // GLOBAL: gl_25840
-static SkillActionRegistrar s_skillActionNwTheVigilanteAtNightGunGatling{NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING, CSkillAction>};
+static SkillActionRegistrar s_skillActionNwTheVigilanteAtNightGunGatling{
+  NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_GATLING, CSkillAction>
+};
 // OFFSET: 0x0045CD70
 // FUNCTION: fn_48015
 // GLOBAL: gl_25841
-static SkillActionRegistrar s_skillActionNwTheVigilanteAtNightGunShotgun{NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN, CSkillAction>};
+static SkillActionRegistrar s_skillActionNwTheVigilanteAtNightGunShotgun{
+  NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN, NewAction<CSkillAction_NW_THE_VIGILANTE_AT_NIGHT_GUN_SHOTGUN, CSkillAction>
+};
 // OFFSET: 0x0045CDF0
 // FUNCTION: fn_48016
 // GLOBAL: gl_25842

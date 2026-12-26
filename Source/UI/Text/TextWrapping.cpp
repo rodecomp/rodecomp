@@ -157,7 +157,8 @@ void WrapRichText(
     }
 
     while (*current == '[') {
-      const char* bracket = reinterpret_cast<const char*>(_mbsstr(reinterpret_cast<const unsigned char*>(current), reinterpret_cast<const unsigned char*>("]")));
+      const char* bracket =
+        reinterpret_cast<const char*>(_mbsstr(reinterpret_cast<const unsigned char*>(current), reinterpret_cast<const unsigned char*>("]")));
       const int extent = bracket - current + 1;
 
       if (current + extent >= limit) {

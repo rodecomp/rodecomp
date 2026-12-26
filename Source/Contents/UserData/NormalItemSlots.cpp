@@ -111,13 +111,15 @@ int ChatRoomWndInfo::IsValid() const {
 // OFFSET: 0x009A5260
 // FUNCTION: fn_13624
 int ChooseWndInfo::IsValid() const {
-  return this->width == 280 && this->height == 120 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 && this->y <= g_renderer->viewport.height - 120;
+  return this->width == 280 && this->height == 120 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 120;
 }
 
 // OFFSET: 0x009A52B0
 // FUNCTION: fn_13625
 int ClanWndInfo::IsValid() const {
-  return this->width == 400 && this->height == 317 && this->x >= 0 && this->x <= g_renderer->viewport.width - 400 && this->y >= 0 && this->y <= g_renderer->viewport.height - 317;
+  return this->width == 400 && this->height == 317 && this->x >= 0 && this->x <= g_renderer->viewport.width - 400 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 317;
 }
 
 // OFFSET: 0x009A5300
@@ -130,7 +132,8 @@ int CombinedCardItemCollectionWndInfo::IsValid() const {
 // OFFSET: 0x009A5350
 // FUNCTION: fn_51625
 int DetailLevelWndInfo::IsValid() const {
-  return this->width == 260 && this->height == 175 && this->x >= 0 && this->x <= g_renderer->viewport.width - 260 && this->y >= 0 && this->y <= g_renderer->viewport.height - 175;
+  return this->width == 260 && this->height == 175 && this->x >= 0 && this->x <= g_renderer->viewport.width - 260 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 175;
 }
 
 // OFFSET: 0x009A53A0
@@ -168,7 +171,8 @@ int EquipWndInfo::IsValid() const {
 // OFFSET: 0x009A5460
 // FUNCTION: fn_13629
 int ExchangeAcceptWndInfo::IsValid() const {
-  return this->width == 280 && this->height == 120 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 && this->y <= g_renderer->viewport.height - 120;
+  return this->width == 280 && this->height == 120 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 120;
 }
 
 // OFFSET: 0x009A54B0
@@ -210,7 +214,8 @@ int ItemCollectionWndInfo::IsValid() const {
 // OFFSET: 0x009A5620
 // FUNCTION: fn_13635
 int ItemCompositionWndInfo::IsValid() const {
-  return this->width == 200 && this->height == 200 && this->x >= 0 && this->x <= g_renderer->viewport.width - 200 && this->y >= 0 && this->y <= g_renderer->viewport.height - 200;
+  return this->width == 200 && this->height == 200 && this->x >= 0 && this->x <= g_renderer->viewport.width - 200 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 200;
 }
 
 // OFFSET: 0x009A5670
@@ -223,13 +228,15 @@ int ItemStoreFindWndInfo::IsValid() const {
 // OFFSET: 0x009A56C0
 // FUNCTION: fn_13637
 int ItemIdentifyWndInfo::IsValid() const {
-  return this->width == 200 && this->height == 200 && this->x >= 0 && this->x <= g_renderer->viewport.width - 200 && this->y >= 0 && this->y <= g_renderer->viewport.height - 200;
+  return this->width == 200 && this->height == 200 && this->x >= 0 && this->x <= g_renderer->viewport.width - 200 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 200;
 }
 
 // OFFSET: 0x009A5710
 // FUNCTION: fn_13638
 int ItemParamChangeDisplayWndInfo::IsValid() const {
-  return this->width == 280 && this->height == 34 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 && this->y <= g_renderer->viewport.height - 34;
+  return this->width == 280 && this->height == 34 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 34;
 }
 
 // OFFSET: 0x009A5760
@@ -345,7 +352,8 @@ int MerchantMirrorItemWndInfo::IsValid() const {
 // OFFSET: 0x009A5BA0
 // FUNCTION: fn_13653
 int MerchantShopMakeWndInfo::IsValid() const {
-  return this->width == 280 && this->height == 220 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 && this->y <= g_renderer->viewport.height - 220;
+  return this->width == 280 && this->height == 220 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 220;
 }
 
 // OFFSET: 0x009A5BF0
@@ -367,7 +375,8 @@ int NCashWndInfo::IsValid() const {
 int NavigationWindowInfo::IsValid() const {
   const bool expanded = this->expanded;
   const bool validSize = this->width > 0 && ((expanded && this->x <= 272) || (!expanded && this->x <= 228)) && this->height > 0 && this->x <= 338;
-  return validSize && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 && this->y <= g_renderer->viewport.height - this->height;
+  return validSize && this->x >= 0 && this->x <= g_renderer->viewport.width - this->width && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - this->height;
 }
 
 // OFFSET: 0x009A5D00
@@ -407,7 +416,8 @@ int JobListWndInfo::IsValid() const {
 // OFFSET: 0x009A5E50
 // FUNCTION: fn_13661
 int PartySettingWndInfo::IsValid() const {
-  return this->width == 280 && this->height == 180 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 && this->y <= g_renderer->viewport.height - 180;
+  return this->width == 280 && this->height == 180 && this->x >= 0 && this->x <= g_renderer->viewport.width - 280 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 180;
 }
 
 // OFFSET: 0x009A5EA0
@@ -454,13 +464,15 @@ int SayDialogWndInfo::IsValid() const {
 // OFFSET: 0x009A6070
 // FUNCTION: fn_51629
 int ShortenItemWndInfo::IsValid() const {
-  return this->width == 140 && this->height == 30 && this->x >= 0 && this->x <= g_renderer->viewport.width - 140 && this->y >= 0 && this->y <= g_renderer->viewport.height - 30;
+  return this->width == 140 && this->height == 30 && this->x >= 0 && this->x <= g_renderer->viewport.width - 140 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 30;
 }
 
 // OFFSET: 0x009A60C0
 // FUNCTION: fn_51630
 int UnusedWndInfoD::IsValid() const {
-  return this->width == 140 && this->height == 30 && this->x >= 0 && this->x <= g_renderer->viewport.width - 140 && this->y >= 0 && this->y <= g_renderer->viewport.height - 30;
+  return this->width == 140 && this->height == 30 && this->x >= 0 && this->x <= g_renderer->viewport.width - 140 && this->y >= 0 &&
+         this->y <= g_renderer->viewport.height - 30;
 }
 
 // OFFSET: 0x009A6110

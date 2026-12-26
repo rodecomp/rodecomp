@@ -282,7 +282,9 @@ void CAccountLinkedUserDataMgr::Save() {
   Json::StyledWriter writer;
   const std::string response = writer.write(root);
   CAsyncWorkMgr* asyncWorkMgr = g_asyncWorkMgr;
-  asyncWorkMgr->SaveAccount(this->m_accountId, this->m_worldName, this->SaveUrl(), std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), response);
+  asyncWorkMgr->SaveAccount(
+    this->m_accountId, this->m_worldName, this->SaveUrl(), std::string(g_session.m_webAuthToken, g_session.m_webAuthToken + 16), response
+  );
   ++this->m_pendingLoads;
 }
 

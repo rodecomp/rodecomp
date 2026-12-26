@@ -192,11 +192,23 @@ void UIRodexScrollBar::Paint() {
   case SCROLLBAR_VERTICAL: {
     this->FillRegion(0, 0, 5, this->geometry.height, 0xFFFFFF);
     if (this->state == SCROLLBAR_STATE_UP_HOVER) {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))), false);
+      this->DrawBitmap(
+        0, 0,
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
+        false
+      );
     } else if (this->state == SCROLLBAR_STATE_UP_PRESSED) {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))), false);
+      this->DrawBitmap(
+        0, 0,
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
+        false
+      );
     } else {
-      this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))), false);
+      this->DrawBitmap(
+        0, 0,
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_upper.bmp"))),
+        false
+      );
     }
 
     int offset = this->ThumbOffset() + this->arrowLength;
@@ -211,11 +223,23 @@ void UIRodexScrollBar::Paint() {
 
     this->FillRegion(0, offset, 5, length, 0xE9E9E9);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength,
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
+        false
+      );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength,
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
+        false
+      );
     } else {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength,
+        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\scrollbar_arrow_down.bmp"))),
+        false
+      );
     }
     break;
   }
@@ -499,16 +523,22 @@ int UIRodexComposeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
 void UIRodexComposeWnd::Paint() {
   this->ClearSurface(0x00FF00FF);
 
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false);
+  this->DrawBitmap(
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_read.bmp"))), false
+  );
 
   if (this->m_confirmedRecipientEdit->geometry.visible == 1) {
-    this->DrawBitmap(161, 21, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_id_balloon.bmp"))), true);
+    this->DrawBitmap(
+      161, 21, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_id_balloon.bmp"))), true
+    );
   }
 
   this->DrawTextAt(261, 276, fmt::format("/ {}", 1000).c_str(), 0, 0, 10, 0xD66E44, 0, 0);
   this->DrawRightAlignedText(258, 276, FormatOwnedString("%d", this->m_contents->Length() + this->m_contents->tagTextLength).c_str(), 0, 0, 10, 0xD66E44, 0);
 
-  this->DrawBitmap(199, 305, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_weight.bmp"))), true);
+  this->DrawBitmap(
+    199, 305, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_weight.bmp"))), true
+  );
 
   this->DrawTextAt(245, 316, LookupMessage(MSI_MAX_WEIGHT_IN_RODEX_CLIENT), 0, 0, 11, 0x737373, 0, 0);
   this->DrawRightAlignedText(244, 316, FormatOwnedString("%d", g_session.rodexAttachedWeight).c_str(), 0, 0, 11, 0x737373, 0);
@@ -516,7 +546,9 @@ void UIRodexComposeWnd::Paint() {
   this->FillRegion(35, 347, 95, 16, 0xFFFFFF);
   this->DrawRectOutline(35, 347, 95, 16, 0xA6A6A6);
 
-  this->DrawBitmap(19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true);
+  this->DrawBitmap(
+    19, 342, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true
+  );
 
   this->DrawTextAt(135, 350, "/", 0, 0, 11, 0x737373, 0, 0);
 
@@ -549,20 +581,32 @@ void UIRodexComposeWnd::Paint() {
   }
 
   for (int x = 26; x < 196; x += 34) {
-    this->DrawBitmap(x, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_off.bmp"))), true);
+    this->DrawBitmap(
+      x, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_off.bmp"))),
+      true
+    );
   }
 
   int index = 0;
   for (auto item = this->m_items.begin(); item != this->m_items.end(); ++item) {
     int itemX = index * 34 + 30;
-    this->DrawBitmap(itemX - 4, 319, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
+    this->DrawBitmap(
+      itemX - 4, 319,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
+    );
     if (this->m_tax > g_session.m_zeny) {
       this->DrawItemAndQuantityAuxiliary(2, itemX, 309, *item, item->identified, 0);
     } else {
       this->DrawItemAndQuantity(itemX, 309, *item, 0, 0);
     }
     if (0 < item->grade) {
-      this->DrawBitmap(itemX, 321, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", static_cast<int>(item->grade)).c_str()))), true);
+      this->DrawBitmap(
+        itemX, 321,
+        static_cast<CBitmapRes*>(
+          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", static_cast<int>(item->grade)).c_str()))
+        ),
+        true
+      );
     }
     ++index;
   }

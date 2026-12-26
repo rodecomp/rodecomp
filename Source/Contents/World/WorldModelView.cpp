@@ -106,7 +106,9 @@ void CView::Render() {
         const float first = Absolute(((bounds.u.x * x + bounds.u.y * y) + bounds.u.z * z) * half0);
         const float third = Absolute(((bounds.w.x * x + bounds.w.y * y) + bounds.w.z * z) * half2);
         const float radius = (second + first) + third;
-        const float distance = ((bounds.center.x * spatial.planes.normals[plane].x + bounds.center.y * spatial.planes.normals[plane].y) + bounds.center.z * spatial.planes.normals[plane].z) + spatial.planes.planes[plane][3];
+        const float distance = ((bounds.center.x * spatial.planes.normals[plane].x + bounds.center.y * spatial.planes.normals[plane].y) +
+                                bounds.center.z * spatial.planes.normals[plane].z) +
+                               spatial.planes.planes[plane][3];
         if (!(distance > radius)) {
           const float negative = -radius;
           if (!(distance > negative)) {
@@ -210,7 +212,10 @@ void CView::Render() {
   renderer->viewDirectionY = y;
   renderer->viewDirectionX = x;
   renderer->viewDirectionZ = z;
-  const float inverseLength = 1.0f / SquareRoot(renderer->viewDirectionX * renderer->viewDirectionX + renderer->viewDirectionY * renderer->viewDirectionY + renderer->viewDirectionZ * renderer->viewDirectionZ);
+  const float inverseLength = 1.0f / SquareRoot(
+                                       renderer->viewDirectionX * renderer->viewDirectionX + renderer->viewDirectionY * renderer->viewDirectionY +
+                                       renderer->viewDirectionZ * renderer->viewDirectionZ
+                                     );
   renderer->viewDirectionX *= inverseLength;
   renderer->viewDirectionY *= inverseLength;
   renderer->viewDirectionZ *= inverseLength;

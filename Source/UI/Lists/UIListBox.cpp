@@ -393,7 +393,10 @@ void UIListBox::Paint() {
     int y = (row * this->lineHeight);
 
     if (this->centerVertically == 1) {
-      y = static_cast<int>(static_cast<float>((this->lineHeight - this->TextHeight(this->lines[index].c_str(), 0, 0, 12, 0, 0))) * 0.5f + static_cast<float>((row * this->lineHeight)));
+      y = static_cast<int>(
+        static_cast<float>((this->lineHeight - this->TextHeight(this->lines[index].c_str(), 0, 0, 12, 0, 0))) * 0.5f +
+        static_cast<float>((row * this->lineHeight))
+      );
     }
 
     this->DrawColoredText(x, y, this->lines[index].c_str(), this->lines[index].size(), color, 0, 12, false);

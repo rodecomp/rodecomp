@@ -123,14 +123,32 @@ void UIRodexInboxWnd::DrawMailIcons(int row, int attachmentType, unsigned char r
 
   const unsigned char attachments = static_cast<unsigned char>(attachmentType);
   if ((attachments & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) == (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) {
-    this->DrawBitmap(216, y + 139, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
-    this->DrawBitmap(219, y + 127, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny_n_item.bmp"))), true);
+    this->DrawBitmap(
+      216, y + 139,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
+    );
+    this->DrawBitmap(
+      219, y + 127,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny_n_item.bmp"))), true
+    );
   } else if ((attachments & MAIL_TYPE_ZENY) != 0) {
-    this->DrawBitmap(216, y + 139, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
-    this->DrawBitmap(219, y + 127, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))), true);
+    this->DrawBitmap(
+      216, y + 139,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
+    );
+    this->DrawBitmap(
+      219, y + 127, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_zeny.bmp"))),
+      true
+    );
   } else if ((attachments & MAIL_TYPE_ITEM) != 0) {
-    this->DrawBitmap(216, y + 139, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true);
-    this->DrawBitmap(219, y + 127, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_item.bmp"))), true);
+    this->DrawBitmap(
+      216, y + 139,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\shadow_item_on.bmp"))), true
+    );
+    this->DrawBitmap(
+      219, y + 127, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\icon_item.bmp"))),
+      true
+    );
   }
 }
 
@@ -153,8 +171,12 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->returnTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->returnTab->SetLabel(LookupMessage(MSI_RODEX_TAB_RETURN));
   {
-    const int textX = static_cast<int>(static_cast<float>(this->returnTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
-    const int textY = static_cast<int>(static_cast<float>(this->returnTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf);
+    const int textX = static_cast<int>(
+      static_cast<float>(this->returnTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+    );
+    const int textY = static_cast<int>(
+      static_cast<float>(this->returnTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+    );
     this->returnTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->returnTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
     this->returnTab->AddText(2, 12, 0x9C3E1F, true, false, textX, textY);
@@ -169,8 +191,12 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->accountTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->accountTab->SetLabel(LookupMessage(MSI_RODEX_TAB_ADMIN));
   {
-    const int textX = static_cast<int>(static_cast<float>(this->accountTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
-    const int textY = static_cast<int>(static_cast<float>(this->accountTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf);
+    const int textX = static_cast<int>(
+      static_cast<float>(this->accountTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+    );
+    const int textY = static_cast<int>(
+      static_cast<float>(this->accountTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+    );
     this->accountTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->accountTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
     this->accountTab->AddText(2, 12, 0x9C3E1F, true, false, textX, textY);
@@ -185,8 +211,12 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->mailTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->mailTab->SetLabel(LookupMessage(MSI_RODEX_TAB_DEFAULT));
   {
-    const int textX = static_cast<int>(static_cast<float>(this->mailTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
-    const int textY = static_cast<int>(static_cast<float>(this->mailTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf);
+    const int textX = static_cast<int>(
+      static_cast<float>(this->mailTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+    );
+    const int textY = static_cast<int>(
+      static_cast<float>(this->mailTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+    );
     this->mailTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->mailTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
     this->mailTab->AddText(2, 12, 0x9C3E1F, true, false, textX, textY);
@@ -230,7 +260,9 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   for (int row = 0; row < 6; ++row) {
     this->checks[row] = new UICheckBox();
     this->checks[row]->SetSize(14, 14);
-    this->checks[row]->SetBitmaps("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_on.bmp", "유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_off.bmp");
+    this->checks[row]->SetBitmaps(
+      "유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_on.bmp", "유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_off.bmp"
+    );
     this->checks[row]->Move(17, row * 44 + 108);
     this->checks[row]->SetChecked(CHECKBOX_UNCHECKED);
     this->checks[row]->m_message = 0;
@@ -305,7 +337,10 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   for (int index = 0; index < 2; ++index) {
     this->searchModeButtons[index] = new UIRadioBtn();
     this->searchModeButtons[index]->SetSize(51, 12);
-    this->searchModeButtons[index]->SetBitmaps("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_search_on.bmp", "유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_search_off.bmp");
+    this->searchModeButtons[index]->SetBitmaps(
+      "유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_search_on.bmp",
+      "유저인터페이스\\basic_interface\\rodexsystem\\renewal\\checkbox_search_off.bmp"
+    );
     this->searchModeButtons[index]->SetText(LookupMessage(searchTexts[index]));
     this->searchModeButtons[index]->textColor = 0x654939;
     this->searchModeButtons[index]->Move(index * 51 + 22, 68);
@@ -338,8 +373,12 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->searchTab->SetBitmap("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\btn_listtab_empty_press.bmp", BUTTON_STATE_PRESSED);
   this->searchTab->SetLabel(LookupMessage(MSI_RODEX_TAB_SEARCH));
   {
-    const int textX = static_cast<int>(static_cast<float>(this->searchTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0)) * g_depthAverageHalf);
-    const int textY = static_cast<int>(static_cast<float>(this->searchTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf);
+    const int textX = static_cast<int>(
+      static_cast<float>(this->searchTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+    );
+    const int textY = static_cast<int>(
+      static_cast<float>(this->searchTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+    );
     this->searchTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->searchTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
     this->searchTab->AddText(2, 12, 0x9C3E1F, true, false, textX, textY);
@@ -370,13 +409,17 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
 // FUNCTION: fn_10048
 void UIRodexInboxWnd::Paint() {
   this->ClearSurface(0xFF00FF);
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_list.bmp"))), false);
+  this->DrawBitmap(
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\bg_rodex_list.bmp"))), false
+  );
   for (int i = 0; i < 6; ++i) {
     this->returnButtons[i]->Enable(0);
   }
 
   if (!g_rodexMailStore->isPageComplete) {
-    this->DrawBitmap(31, 154, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\img_notice.bmp"))), true);
+    this->DrawBitmap(
+      31, 154, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\rodexsystem\\renewal\\img_notice.bmp"))), true
+    );
     this->DrawWrappedFormattedText(31, 229, std::string(LookupMessage(MSI_RODEX_DOWNLOADING)), 248, 3, 6, 0, 12, 0, 0);
     this->DrawCenteredText(31, 270, LookupMessage(MSI_RODEX_NOW_LOADING), 248, 0, 18, 0xC89482, 1);
     return;

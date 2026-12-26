@@ -541,7 +541,8 @@ void SpriteLayerRenderer::DrawLayer(
     const std::pair<int, int> itemOffset = this->GetItemOffset(layer);
     offsetX += itemOffset.first;
     offsetY += itemOffset.second;
-    const SpriteLayerCell resolved = this->ResolveCell(layer, cell, cellIndex, resources.sprite, resources.action, frame, image, animation, frameIndex, replaced);
+    const SpriteLayerCell resolved =
+      this->ResolveCell(layer, cell, cellIndex, resources.sprite, resources.action, frame, image, animation, frameIndex, replaced);
     offsetX += resolved.offsetX;
     offsetY += resolved.offsetY;
     auto& pcRef = this->pc;

@@ -62,8 +62,11 @@ int WorldViewSpatial::ClassifyAxisAligned(const WorldSpatialTree& bounds) const 
   bool clipped = false;
 
   for (int plane = 0; plane < 6; ++plane) {
-    const float radius = (std::fabs(this->planes.normals[plane].x * bounds.halfSize.x) + std::fabs(this->planes.normals[plane].y * bounds.halfSize.y)) + std::fabs(this->planes.normals[plane].z * bounds.halfSize.z);
-    const float distance = ((this->planes.normals[plane].x * bounds.center.x + this->planes.normals[plane].y * bounds.center.y) + this->planes.normals[plane].z * bounds.center.z) + this->planes.planes[plane][3];
+    const float radius = (std::fabs(this->planes.normals[plane].x * bounds.halfSize.x) + std::fabs(this->planes.normals[plane].y * bounds.halfSize.y)) +
+                         std::fabs(this->planes.normals[plane].z * bounds.halfSize.z);
+    const float distance =
+      ((this->planes.normals[plane].x * bounds.center.x + this->planes.normals[plane].y * bounds.center.y) + this->planes.normals[plane].z * bounds.center.z) +
+      this->planes.planes[plane][3];
 
     if (!(distance > radius)) {
       const float negative = -radius;

@@ -1302,14 +1302,18 @@ int UINavigationV4Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
         mapName = mapName.substr(0, mapName.find(".rsw")) + ".gat";
         CPrivateAirplaneMgr* airplaneItems = g_privateAirplaneItems;
         if (!airplaneItems->IsStartableMap(mapName)) {
-          window->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PRIVATE_AIRPLANE_FAILED_ISNOT_STARTABLE_MAP)), 0, 0, 0);
+          window->SendMsg(
+            nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PRIVATE_AIRPLANE_FAILED_ISNOT_STARTABLE_MAP)), 0, 0, 0
+          );
           window->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
         }
 
         std::string targetName = g_navigationManager.GetCurrentTargetName() + ".gat";
         airplaneItems = g_privateAirplaneItems;
         if (!airplaneItems->IsEndableMap(targetName)) {
-          window->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PRIVATE_AIRPLANE_FAILED_ISNOT_ENDABLE_MAP)), 0, 0, 0);
+          window->SendMsg(
+            nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_PRIVATE_AIRPLANE_FAILED_ISNOT_ENDABLE_MAP)), 0, 0, 0
+          );
           window->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
         }
 
@@ -1498,7 +1502,10 @@ void UINavigationRuideWnd::RefreshRoute() {
   }
 
   if (g_navigationManager.GetDestinationCell().first > 0) {
-    std::sprintf(text, "%s (%d %d)", g_navigationManager.GetDestinationInfo()->GetName(), g_navigationManager.GetDestinationCell().first, g_navigationManager.GetDestinationCell().second);
+    std::sprintf(
+      text, "%s (%d %d)", g_navigationManager.GetDestinationInfo()->GetName(), g_navigationManager.GetDestinationCell().first,
+      g_navigationManager.GetDestinationCell().second
+    );
   } else {
     std::sprintf(text, "%s", g_navigationManager.GetDestinationInfo()->GetName());
   }

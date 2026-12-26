@@ -326,7 +326,8 @@ void CSkillAction_SS_HITOUAKUMU::OnSkillEffect(int level, CGameActor* source, CG
     const std::vector<int> order = shuffle(count);
     for (int index = 0; index < count; ++index) {
       effects = g_effectMgr;
-      CEffect* effect = effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(FormatOwnedString("hitouakumu_%02d", ring)), source->placement.position, 0, -1, 0, 0);
+      CEffect* effect =
+        effects->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(FormatOwnedString("hitouakumu_%02d", ring)), source->placement.position, 0, -1, 0, 0);
       if (effect) {
         effect->SetAngle(index * step + RandomBelow(static_cast<int>(step)));
         effect->SetDelay((order[index] + ring * 10) * 32);

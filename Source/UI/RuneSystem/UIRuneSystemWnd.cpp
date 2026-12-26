@@ -199,7 +199,9 @@ void UIRuneSetReWard::Paint() {
 // OFFSET: 0x0081A1D0
 // FUNCTION: fn_10184
 void UIRuneSystemTab::Paint() {
-  this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString(this->m_bitmapFormat.c_str(), this->geometry.state).c_str()))), false);
+  this->DrawBitmap(
+    0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString(this->m_bitmapFormat.c_str(), this->geometry.state).c_str()))), false
+  );
 }
 
 // OFFSET: 0x0081BD10
@@ -217,7 +219,10 @@ void UIRuneSetList::DrawScrollBar(bool drawLine) {
   }
 
   this->DrawBitmap(x, 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\scrollbar_arrow_upper.bmp"))), true);
-  this->DrawBitmap(x, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\scrollbar_arrow_down.bmp"))), true);
+  this->DrawBitmap(
+    x, this->geometry.height - this->arrowLength - 1,
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\scrollbar_arrow_down.bmp"))), true
+  );
 
   const int top = this->arrowLength + 1 + this->ThumbOffset();
   this->DrawBitmap(x, top, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\runesystem\\scrollBar_up.bmp"))), true);
@@ -1056,7 +1061,8 @@ void UIRuneSystem_Decom_RadioBtn::Paint() {
     bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledBitmap.c_str())));
     color = 0xECD5C4;
   } else {
-    bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->geometry.state == 0 ? this->checkedBitmap.c_str() : this->uncheckedBitmap.c_str())));
+    bitmap =
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->geometry.state == 0 ? this->checkedBitmap.c_str() : this->uncheckedBitmap.c_str())));
   }
 
   if (bitmap) {
@@ -1502,7 +1508,8 @@ void UIRuneSystem_tagListWnd::Paint() {
       continue;
     }
 
-    const std::string name = FormatOwnedString("유저인터페이스\\runesystem\\tag\\bt_tag_%d%s", tag->m_id, CRuneSystemMgr::GetInstance()->GetTag(-1) == tag ? "_1.bmp" : "_0.bmp");
+    const std::string name =
+      FormatOwnedString("유저인터페이스\\runesystem\\tag\\bt_tag_%d%s", tag->m_id, CRuneSystemMgr::GetInstance()->GetTag(-1) == tag ? "_1.bmp" : "_0.bmp");
     this->DrawBitmap(x, 4, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name.c_str()))), true);
   }
 }
@@ -2300,7 +2307,8 @@ void UIRune_Decom::Paint() {
       this->DrawTextAt(x - width + 35, y + 19, text.c_str(), 0, 0, 12, 0xFFF7E7, 0, 0);
       this->DrawTextAt(x - width + 34, y + 18, text.c_str(), 0, 0, 12, 0x875F51, 0, 0);
 
-      text = static_cast<const std::string&>(FormatOwnedString("%d ~ %d", this->m_decomList->data()[index].m_minCount, this->m_decomList->data()[index].m_maxCount));
+      text =
+        static_cast<const std::string&>(FormatOwnedString("%d ~ %d", this->m_decomList->data()[index].m_minCount, this->m_decomList->data()[index].m_maxCount));
       width = this->TextWidth(text.c_str(), text.size(), 0, 12, 0, 0);
       const int halfWidth = static_cast<int>(static_cast<float>(width) * 0.5f);
       this->DrawTextAt(x - halfWidth + 19, y + 35, text.c_str(), 0, 0, 11, 0x875F51, 0, 0);

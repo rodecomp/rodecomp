@@ -373,7 +373,9 @@ void UINavigationWnd::RefreshRouteList() {
     this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
 
     std::memset(text, 0, sizeof(text));
-    std::sprintf(text, LookupMessage(MSI_NAVIGATION_TARGET_D_D), g_navigationManager.GetDestinationCell().first, g_navigationManager.GetDestinationCell().second);
+    std::sprintf(
+      text, LookupMessage(MSI_NAVIGATION_TARGET_D_D), g_navigationManager.GetDestinationCell().first, g_navigationManager.GetDestinationCell().second
+    );
     this->SendMsg(nullptr, UM_ADDITEM, NAVI_SEARCH_LIST, reinterpret_cast<std::intptr_t>(text), 0, 0);
     lineOffset = 5;
   } else {

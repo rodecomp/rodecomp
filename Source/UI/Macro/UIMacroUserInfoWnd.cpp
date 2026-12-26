@@ -396,7 +396,9 @@ bool UIMacroReporterWnd::ValidateTarget(unsigned char notify) {
   std::string text = this->m_target;
   if (text.empty() || text.size() - 4 > 4) {
     if (notify == 1) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s", LookupMessage(MSI_MACRO_REPORTER_WRONG_NUMBER)).c_str()), 0xFF, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s", LookupMessage(MSI_MACRO_REPORTER_WRONG_NUMBER)).c_str()), 0xFF, 0, 0, 0
+      );
     }
     return false;
   }
@@ -409,7 +411,9 @@ bool UIMacroReporterWnd::ValidateTarget(unsigned char notify) {
 
   if (value == 0 && text.compare(buffer) != 0) {
     if (notify == 1) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s", LookupMessage(MSI_MACRO_REPORTER_WRONG_NUMBER)).c_str()), 0xFF, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s", LookupMessage(MSI_MACRO_REPORTER_WRONG_NUMBER)).c_str()), 0xFF, 0, 0, 0
+      );
     }
     return false;
   }
@@ -424,7 +428,9 @@ bool UIMacroReporterWnd::ValidateTarget(unsigned char notify) {
 
   if (text.compare(buffer) != 0) {
     if (notify == 1) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s", LookupMessage(MSI_MACRO_REPORTER_WRONG_NUMBER)).c_str()), 0xFF, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s", LookupMessage(MSI_MACRO_REPORTER_WRONG_NUMBER)).c_str()), 0xFF, 0, 0, 0
+      );
     }
     return false;
   }
@@ -512,8 +518,14 @@ void UIMacroReporterWnd::OnCreate(int, int) {
   this->m_reportButton->SetId(ID_SEND);
   this->AddChild(this->m_reportButton);
 
-  std::string labels[4] = {LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_CHAR), LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_CELL), LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_MAP), LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_QUIZ)};
-  std::string tooltips[4] = {LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_CHAR), LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_CELL), LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_MAP), LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_QUIZ)};
+  std::string labels[4] = {
+    LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_CHAR), LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_CELL), LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_MAP),
+    LookupMessage(MSI_MACRO_REPORTER_SELECT_MODE_QUIZ)
+  };
+  std::string tooltips[4] = {
+    LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_CHAR), LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_CELL), LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_MAP),
+    LookupMessage(MSI_MACRO_REPORTER_TOOLTIP_QUIZ)
+  };
 
   int index = 0;
   for (; index < 2; ++index) {
@@ -651,7 +663,9 @@ int UIMacroReporterWnd::SendMsg(
       if (entry != this->m_entries.end()) {
         this->m_entries.erase(entry);
       }
-      auto row = std::find_if(this->m_rows.begin(), this->m_rows.end(), [sender](const std::pair<UIBitmapButton*, UITextButton*>& item) { return sender == item.first; });
+      auto row = std::find_if(this->m_rows.begin(), this->m_rows.end(), [sender](const std::pair<UIBitmapButton*, UITextButton*>& item) {
+        return sender == item.first;
+      });
       if (row != this->m_rows.end()) {
         SetDisabledState(row->first, 1);
         UIButton* first = row->first;

@@ -74,7 +74,9 @@ void UIMacroBlackListCheckWnd::OnCreate(int width, int height) {
 
   directory = "유저인터페이스\\basic_interface\\";
 
-  const int ids[11] = {ID_STORE_PASSWORD_NUM0, ID_STORE_PASSWORD_NUM1, ID_STORE_PASSWORD_NUM2, ID_STORE_PASSWORD_NUM3, ID_STORE_PASSWORD_NUM4, ID_STORE_PASSWORD_NUM5, ID_STORE_PASSWORD_NUM6, ID_STORE_PASSWORD_NUM7, ID_STORE_PASSWORD_NUM8, ID_STORE_PASSWORD_NUM9, ID_STORE_PASSWORD_NUM_RESET};
+  const int ids[11] = {ID_STORE_PASSWORD_NUM0, ID_STORE_PASSWORD_NUM1, ID_STORE_PASSWORD_NUM2,     ID_STORE_PASSWORD_NUM3,
+                       ID_STORE_PASSWORD_NUM4, ID_STORE_PASSWORD_NUM5, ID_STORE_PASSWORD_NUM6,     ID_STORE_PASSWORD_NUM7,
+                       ID_STORE_PASSWORD_NUM8, ID_STORE_PASSWORD_NUM9, ID_STORE_PASSWORD_NUM_RESET};
   const char* const names[11][3] = {
     {"0-a", "0-b", "0-c"}, {"1-a", "1-b", "1-c"}, {"2-a", "2-b", "2-c"}, {"3-a", "3-b", "3-c"},
     {"4-a", "4-b", "4-c"}, {"5-a", "5-b", "5-c"}, {"6-a", "6-b", "6-c"}, {"7-a", "7-b", "7-c"},
@@ -116,8 +118,12 @@ void UIMacroBlackListCheckWnd::Paint() {
   this->DrawButtonBar(2, this->geometry.width + 1, 1);
 
   this->DrawAlignedText(7, 36, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_NOTICE1)).c_str(), 526, 6, 0, 0, 0, 12, 1, 0);
-  this->DrawAlignedText(7, 345, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_NOTICE2), this->resultState).c_str(), 526, 6, 0x3939FF, 0, 0, 12, 1, 0);
-  this->DrawAlignedText(79, 246, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_ANSWER_INPUT), this->resultState).c_str(), 162, 6, 0, 0, 0, 12, 0, 0);
+  this->DrawAlignedText(
+    7, 345, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_NOTICE2), this->resultState).c_str(), 526, 6, 0x3939FF, 0, 0, 12, 1, 0
+  );
+  this->DrawAlignedText(
+    79, 246, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_ANSWER_INPUT), this->resultState).c_str(), 162, 6, 0, 0, 0, 12, 0, 0
+  );
 
   std::string stars;
   for (int i = 0; i < this->inputLength; ++i) {

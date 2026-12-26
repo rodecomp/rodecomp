@@ -119,7 +119,32 @@ void UIMenuIconWnd::Move(int x, int y) {
 // OFFSET: 0x0084A9A0
 // FUNCTION: fn_10616
 void UIMenuIconWnd::OnCreate(int width, int height) {
-  const int ids[24] = {ID_STATUS, ID_EQUIP, ID_ITEMS, ID_SKILL, ID_SELECT_PARTY_LISTING, ID_FRIEND, MENUICON_GUILD, MENUICON_BATTLE, ID_QUEST, ID_MAP, MENUICON_NAVIGATION, ID_OPTION, MENUICON_BANK, MENUICON_REC, MENUICON_MAIL, MENUICON_ACHIEVEMENT, MENUICON_TIP, MENUICON_SHOP, ID_OPEN_HOTKEY, MENUICON_ATTENDANCE, ID_TOGGLE_PARTY_BOARD, MENUICON_REPUTE, MENUICON_ADVENTURE_GUIDE, MENUICON_PROBABILITY};
+  const int ids[24] = {
+    ID_STATUS,
+    ID_EQUIP,
+    ID_ITEMS,
+    ID_SKILL,
+    ID_SELECT_PARTY_LISTING,
+    ID_FRIEND,
+    MENUICON_GUILD,
+    MENUICON_BATTLE,
+    ID_QUEST,
+    ID_MAP,
+    MENUICON_NAVIGATION,
+    ID_OPTION,
+    MENUICON_BANK,
+    MENUICON_REC,
+    MENUICON_MAIL,
+    MENUICON_ACHIEVEMENT,
+    MENUICON_TIP,
+    MENUICON_SHOP,
+    ID_OPEN_HOTKEY,
+    MENUICON_ATTENDANCE,
+    ID_TOGGLE_PARTY_BOARD,
+    MENUICON_REPUTE,
+    MENUICON_ADVENTURE_GUIDE,
+    MENUICON_PROBABILITY
+  };
   std::string names[24] = {
     "status", "equip", "item", "skill", "booking", "party", "guild", "battle", "quest", "map", "navigation", "option",
     "bank", "rec", "mail", "achievement", "tip", "shop", "keyboard", "attendance", "adventurerAgency", "repute", "adventureguide", "probability",
@@ -452,7 +477,9 @@ int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
           break;
         }
         if (g_windowMgr.LookupWindow(WID_GRADEENCHANTWND)) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_OPEN_RODEX_DURING_GRADE_ENCHANT)), 255, 0, 0, 0);
+          g_windowMgr.SendNotice(
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_CANNOT_OPEN_RODEX_DURING_GRADE_ENCHANT)), 255, 0, 0, 0
+          );
           break;
         }
         if (g_windowMgr.LookupWindow(WID_ENCHANTUI)) {

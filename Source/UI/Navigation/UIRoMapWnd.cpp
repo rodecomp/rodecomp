@@ -1206,7 +1206,10 @@ void UIRoMapWnd::DrawLevelAreas() {
 void UIRoMapWnd::DrawWorldSelection() {
   if (!g_worldViewMgr.selection.name.empty() && g_worldViewMgr.currentWorld == g_worldViewMgr.selection.worldIndex) {
     const WorldViewArea area = g_worldViewMgr.selection.area;
-    DrawTexturedRectangle(area.left, area.top, area.right - area.left, area.bottom - area.top, 0xEEFFFFFF, g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_Select.bmp", 0, false, true, false));
+    DrawTexturedRectangle(
+      area.left, area.top, area.right - area.left, area.bottom - area.top, 0xEEFFFFFF,
+      g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_Select.bmp", 0, false, true, false)
+    );
   }
 }
 
@@ -1225,7 +1228,10 @@ void UIRoMapWnd::DrawPreviewTexture() {
 void UIRoMapWnd::DrawPreviewOverlay() {
   const WorldViewRecord* selected = this->selectedRecord;
   if (selected != nullptr && this->previewArea != nullptr) {
-    DrawAlphaRectangle(selected->area.left, selected->area.top, selected->area.right - selected->area.left, selected->area.bottom - selected->area.top, g_worldViewMgr.selectBoxColor);
+    DrawAlphaRectangle(
+      selected->area.left, selected->area.top, selected->area.right - selected->area.left, selected->area.bottom - selected->area.top,
+      g_worldViewMgr.selectBoxColor
+    );
     this->DrawPreviewTexture();
   }
 

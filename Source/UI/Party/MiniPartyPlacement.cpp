@@ -7,7 +7,8 @@
 
 // INLINED
 static bool ContainsCell(const RECT& bounds, const MiniPartyGridPoint& position) {
-  return bounds.left <= position.x && position.x + g_miniPartyCellWidth <= bounds.right && bounds.top <= position.y && position.y + g_miniPartyCellHeight <= bounds.bottom;
+  return bounds.left <= position.x && position.x + g_miniPartyCellWidth <= bounds.right && bounds.top <= position.y &&
+         position.y + g_miniPartyCellHeight <= bounds.bottom;
 }
 
 // OFFSET: 0x00737680

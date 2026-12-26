@@ -288,7 +288,10 @@ void CSkillAction_DR_WERERAPTOR::OnSkillEffect(int level, CGameActor* source, CG
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("wereraptor", 0xD3755DD95F47A909ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("wereraptor", 0xD3755DD95F47A909ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00620190
@@ -387,7 +390,10 @@ void CSkillAction_DR_HUNGER::OnSkillEffect(int level, CGameActor* source, CGameA
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("hunger_target", 0x3375B1C7DBB5FD55ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("hunger_target", 0x3375B1C7DBB5FD55ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00620BE0
@@ -398,7 +404,10 @@ void CSkillAction_DR_HUNGER::OnSkillHit(CGameActor* source, CGameActor* target, 
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("hunger", 0x1D6D75EDE7CD311FULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("hunger", 0x1D6D75EDE7CD311FULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00620DE0
@@ -491,10 +500,16 @@ void CSkillAction_DR_FLICKING_TONADO::OnSkillEffect(int level, CGameActor* sourc
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("flicking_tonado", 0x2FF3C5036D070127ULL)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT("flicking_tonado", 0x2FF3C5036D070127ULL)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 
   effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("flicking_tonado_bottom", 0x17359BF953C367B3ULL, bottomName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("flicking_tonado_bottom", 0x17359BF953C367B3ULL, bottomName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00621C00
@@ -572,7 +587,10 @@ void CSkillAction_DR_NATURE_SHIELD::OnSkillCast(int level, CGameActor* source) {
 // FUNCTION: fn_04504
 void CSkillAction_DR_NATURE_SHIELD::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("nature_shield", 0xF5657D1F3DE5CDC7ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("nature_shield", 0xF5657D1F3DE5CDC7ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00622440
@@ -715,10 +733,16 @@ void CSkillAction_DR_TRUTH_OF_EARTH::OnSkillEffect(int level, CGameActor* source
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_earth", 0xC7912587FFF31B71ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_earth", 0xC7912587FFF31B71ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 
   effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_earth_bottom", 0x69D345DB950F336DULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_earth_bottom", 0x69D345DB950F336DULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x006233D0
@@ -761,10 +785,16 @@ void CSkillAction_DR_TRUTH_OF_ICE::OnSkillEffect(int level, CGameActor* source, 
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_ice", 0x2D394DBD0F332733ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_ice", 0x2D394DBD0F332733ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 
   effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_ice_bottom", 0x151F77EBEBBB2147ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_ice_bottom", 0x151F77EBEBBB2147ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00623820
@@ -807,10 +837,16 @@ void CSkillAction_DR_TRUTH_OF_WIND::OnSkillEffect(int level, CGameActor* source,
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_wind", 0x61FF87ED7BF39BE1ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_wind", 0x61FF87ED7BF39BE1ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 
   effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_wind_bottom", 0x7D993F650D2785FFULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("truth_of_wind_bottom", 0x7D993F650D2785FFULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00623C70
@@ -867,7 +903,10 @@ void CSkillAction_DR_CUTTING_WIND::OnSkillDamage(CGameActor* source, CGameActor*
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("cutting_wind_hit", 0xA1A55B4D1597EDD3ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("cutting_wind_hit", 0xA1A55B4D1597EDD3ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00624170
@@ -916,7 +955,10 @@ void CSkillAction_DR_WIND_BOMB::OnSkillDamage(CGameActor* source, CGameActor* ta
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("wind_bomb_hit", 0x91E147EBBD47C39FULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("wind_bomb_hit", 0x91E147EBBD47C39FULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00624640
@@ -927,10 +969,16 @@ void CSkillAction_DR_AROUND_FLOWER::OnSkillEffect(int level, CGameActor* source,
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("around_flower", 0x6DED3DD1CF75AD9BULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("around_flower", 0x6DED3DD1CF75AD9BULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 
   effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("around_flower_bottom", 0x49C3759B77DBD3C1ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("around_flower_bottom", 0x49C3759B77DBD3C1ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x006249E0
@@ -941,10 +989,16 @@ void CSkillAction_DR_EARTH_FLOWER::OnSkillEffect(int level, CGameActor* source, 
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("earth_flower", 0x1BF915E1F37DFDFDULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("earth_flower", 0x1BF915E1F37DFDFDULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 
   effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("earth_flower_bottom", 0x01FF9313695DD9DFULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("earth_flower_bottom", 0x01FF9313695DD9DFULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00624D80
@@ -955,7 +1009,10 @@ void CSkillAction_DR_ICE_CLOUD::OnSkillEffect(int level, CGameActor* source, CGa
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("ice_cloud", 0x474DC581D5E98357ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("ice_cloud", 0x474DC581D5E98357ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00624F80
@@ -966,7 +1023,10 @@ void CSkillAction_DR_ICE_TOTEM::OnSkillEffect(int level, CGameActor* source, CGa
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("ice_totem", 0x3F557BE333F95F6DULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("ice_totem", 0x3F557BE333F95F6DULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00625180
@@ -986,7 +1046,10 @@ void CSkillAction_DR_WEREWOLF::OnSkillEffect(int level, CGameActor* source, CGam
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("werewolf", 0x490FFB43A12F0DB9ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("werewolf", 0x490FFB43A12F0DB9ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x006253A0
@@ -1009,7 +1072,10 @@ void CSkillAction_DR_ENRAGE_WOLF::OnSkillEffect(int level, CGameActor* source, C
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("enrage_wolf", 0x31D7C1EDA345E36DULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("enrage_wolf", 0x31D7C1EDA345E36DULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00620530
@@ -1020,7 +1086,10 @@ void CSkillAction_DR_BLOOD_HOWLING::OnSkillEffect(int level, CGameActor* source,
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("blood_howling", 0xD98F03A52D35636DULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("blood_howling", 0xD98F03A52D35636DULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x006207B0
@@ -1031,7 +1100,10 @@ void CSkillAction_DR_NOMERCY_CLAW::OnSkillEffect(int level, CGameActor* source, 
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("nomercy_claw", 0x0F0F8B6B8F9D19D1ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("nomercy_claw", 0x0F0F8B6B8F9D19D1ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x006210B0
@@ -1042,7 +1114,10 @@ void CSkillAction_DR_ENRAGE_RAPTOR::OnSkillEffect(int level, CGameActor* source,
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("enrage_raptor", 0x812BE72BCD5707B7ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("enrage_raptor", 0x812BE72BCD5707B7ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00621370
@@ -1053,7 +1128,10 @@ void CSkillAction_DR_PREENING::OnSkillEffect(int level, CGameActor* source, CGam
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("preening", 0xC52FB5FBB94FF917ULL, effectName)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("preening", 0xC52FB5FBB94FF917ULL, effectName)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x00620DF0
@@ -1068,7 +1146,10 @@ void CSkillAction_DR_CRUEL_BITE::OnSkillEffect(int level, CGameActor* source, CG
   }
 
   CEffectMgr* effects = g_effectMgr;
-  effects->Spawn(target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("cruel_bite", 0x59278F63D79F3DA1ULL, name)), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
+  effects->Spawn(
+    target->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_KEY_TEXT_NAMED("cruel_bite", 0x59278F63D79F3DA1ULL, name)),
+    vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+  );
 }
 
 // OFFSET: 0x006215E0
