@@ -51,7 +51,11 @@ std::string CUIResourceMgr::GetRobeResourceName(int type, int job, int sex, int 
   if (type == 1) {
     path.assign(static_cast<const std::string&>(FormatOwnedString("sprite\\로브\\%s\\%s.%s", robeName.c_str(), robeName.c_str(), extension)));
     if (g_session.IsDoramJob(job)) {
-      path.assign(static_cast<const std::string&>(FormatOwnedString("sprite\\로브\\%s\\%s_Doram.%s", robeName.c_str(), robeName.c_str(), g_equipmentResourceExtensions[1])));
+      path.assign(
+        static_cast<const std::string&>(
+          FormatOwnedString("sprite\\로브\\%s\\%s_Doram.%s", robeName.c_str(), robeName.c_str(), g_equipmentResourceExtensions[1])
+        )
+      );
     }
 
     if (!ResourceMgr::Instance().Exists(path.c_str())) {
@@ -102,7 +106,9 @@ std::string CUIResourceMgr::GetShieldResourceName(int type, int job, int sex, in
   }
   bool exists = false;
   if (shield >= 5 && g_session.HasJobShieldSprite(job, shield) == true) {
-    path = static_cast<const std::string&>(FormatOwnedString("방패\\%s_%s_%d_방패.%s", g_session.m_shieldJobNames[spriteJob], sexName.c_str(), shield, g_equipmentResourceExtensions[type]));
+    path = static_cast<const std::string&>(
+      FormatOwnedString("방패\\%s_%s_%d_방패.%s", g_session.m_shieldJobNames[spriteJob], sexName.c_str(), shield, g_equipmentResourceExtensions[type])
+    );
     exists = ResourceMgr::Instance().Exists(path.c_str());
   }
 
@@ -115,7 +121,9 @@ std::string CUIResourceMgr::GetShieldResourceName(int type, int job, int sex, in
       const std::string& name = RobeNameOf(shieldView);
       shieldName = name;
     }
-    path = static_cast<const std::string&>(FormatOwnedString("방패\\%s_%s%s.%s", g_session.m_shieldJobNames[spriteJob], sexName.c_str(), shieldName.c_str(), g_equipmentResourceExtensions[type]));
+    path = static_cast<const std::string&>(
+      FormatOwnedString("방패\\%s_%s%s.%s", g_session.m_shieldJobNames[spriteJob], sexName.c_str(), shieldName.c_str(), g_equipmentResourceExtensions[type])
+    );
     exists = ResourceMgr::Instance().Exists(path.c_str());
   }
 

@@ -86,7 +86,8 @@ std::pair<bool, std::vector<std::pair<int, int>>> CPetEvolutionMgr::GetMaterials
     return std::make_pair(false, materials);
   }
 
-  const auto recipe = std::find_if(found->second.begin(), found->second.end(), [target](const PetEvolutionRecipe& candidate) { return candidate.target == target; });
+  const auto recipe =
+    std::find_if(found->second.begin(), found->second.end(), [target](const PetEvolutionRecipe& candidate) { return candidate.target == target; });
 
   if (recipe == found->second.end()) {
     return std::make_pair(false, materials);

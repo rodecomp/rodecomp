@@ -102,7 +102,10 @@ void CCloud::ResetParticles() {
 
   this->particle->elapsedFrames = 0;
   CParticle* particle = this->particle;
-  SetOffset(particle, static_cast<float>(Random(static_cast<int>(this->offsetRangeX))), static_cast<float>(Random(static_cast<int>(this->offsetRangeY))), static_cast<float>(Random(static_cast<int>(this->offsetRangeZ))));
+  SetOffset(
+    particle, static_cast<float>(Random(static_cast<int>(this->offsetRangeX))), static_cast<float>(Random(static_cast<int>(this->offsetRangeY))),
+    static_cast<float>(Random(static_cast<int>(this->offsetRangeZ)))
+  );
 
   this->particle->SetColor(this->red, this->green, this->blue);
   this->particle->alpha = 0;

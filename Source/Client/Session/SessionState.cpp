@@ -259,7 +259,10 @@ void CSession::UnequipSwapCostumeItem(const ITEM_INFO& item) {
     ITEM_INFO equipped = g_session.FindItemByIdentity(item.itemIndex, location);
     if (equipped.itemIndex > 0) {
       const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF, CHAT_MESSAGE_EQUIP, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", equipped.DisplayName(0).c_str(), message).c_str()), 0xFF,
+        CHAT_MESSAGE_EQUIP, 0, 0
+      );
     }
     this->SetSwapArrowIndex(0);
   } else {
@@ -335,7 +338,9 @@ void CSession::SetSwapArrowIndex(std::uint32_t value) {
     return;
   }
 
-  const auto it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) { return effect.id == EFST_CLIENT_ONLY_EQUIP_ARROW; });
+  const auto it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
+    return effect.id == EFST_CLIENT_ONLY_EQUIP_ARROW;
+  });
   if (it == g_activeSkillEffects.end()) {
     if (value) {
       ActiveSkillEffect effect;

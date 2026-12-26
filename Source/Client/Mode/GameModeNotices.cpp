@@ -748,19 +748,29 @@ void CGameMode::NotifyMacroBlacklistCheckResult(unsigned char result, unsigned s
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF00, 0, 0, 0);
     break;
   case MACRO_BLACKLIST_CHECK_COOLDOWN:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_COOLTIME)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_COOLTIME)), 0xFF, 0, 0, 0
+    );
     break;
   case MACRO_BLACKLIST_CHECK_INVALID_MAP:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_MAPNAME)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_MAPNAME)), 0xFF, 0, 0, 0
+    );
     break;
   case MACRO_BLACKLIST_CHECK_INVALID_PARAMETER:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_PARAM)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_PARAM)), 0xFF, 0, 0, 0
+    );
     break;
   case MACRO_BLACKLIST_CHECK_INVALID_QUESTION:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_QUESTION)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_QUESTION)), 0xFF, 0, 0, 0
+    );
     break;
   case MACRO_BLACKLIST_CHECK_MAP_COUNT_EXCEEDED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_MAPNAME_COUNT)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_RESULT_FAIL_MAPNAME_COUNT)), 0xFF, 0, 0, 0
+    );
     break;
   }
 }
@@ -806,7 +816,10 @@ void CGameMode::ReceiveNamedResult(std::uint32_t, std::string name, int result) 
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MACRO_USER_REPORT_COUNTLIMIT)), 0x64FFFF, 0, 0, 0);
     break;
   case MACRO_REPORT_SUCCESS: {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_MACRO_USER_REPORT_SUCCESS), name.c_str()).c_str()), 0x64FFFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_MACRO_USER_REPORT_SUCCESS), name.c_str()).c_str()), 0x64FFFF,
+      0, 0, 0
+    );
 
     CWorld* scene = g_modeMgr.GetGameMode()->scene;
     if (scene) {
@@ -910,7 +923,9 @@ void CGameMode::ReceiveWindow154Result(std::int16_t value) {
     break;
   }
   case ACCOUNT_LIMITED_APPLY_ALREADY_REGISTERED:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BARGAINSALE_TOOLWND_ALREADY_REGISTERED_MSG)), 0xFF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BARGAINSALE_TOOLWND_ALREADY_REGISTERED_MSG)), 0xFF, 0, 0, 0
+    );
     break;
   }
 }
@@ -1204,7 +1219,11 @@ void CGameMode::ReceivePartyItemPickup(const unsigned char* data) {
     item.refiningLevel = packet->refine;
     item.grade = packet->grade;
 
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_PICKUP_PARTY), member.name.c_str(), item.DisplayName(0).c_str()).c_str()), 0xFFFF00, CHAT_MESSAGE_PARTY_ITEM_PICKUP, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_PICKUP_PARTY), member.name.c_str(), item.DisplayName(0).c_str()).c_str()),
+      0xFFFF00, CHAT_MESSAGE_PARTY_ITEM_PICKUP, 0, 0
+    );
   }
 }
 
@@ -2492,16 +2511,28 @@ void CGameMode::ReceiveTypedNotice(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const TypedNoticePacket*>(data);
   switch (packet->type) {
   case RANKING_POINT_BLACKSMITH:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_BLACKSMITH_POINT), packet->first, packet->second).c_str()), 0xCDCDCD, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_BLACKSMITH_POINT), packet->first, packet->second).c_str()),
+      0xCDCDCD, 0, 0, 0
+    );
     break;
   case RANKING_POINT_ALCHEMIST:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ALCHEMIST_POINT), packet->first, packet->second).c_str()), 0xCDFFCD, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ALCHEMIST_POINT), packet->first, packet->second).c_str()),
+      0xCDFFCD, 0, 0, 0
+    );
     break;
   case RANKING_POINT_TAEKWON:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_TAEKWON_POINT), packet->first, packet->second).c_str()), 0xFFCDCD, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_TAEKWON_POINT), packet->first, packet->second).c_str()),
+      0xFFCDCD, 0, 0, 0
+    );
     break;
   case RANKING_POINT_KILLER:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_KILLER_POINT), packet->first, packet->second).c_str()), 0xCDCDCD, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_KILLER_POINT), packet->first, packet->second).c_str()),
+      0xCDCDCD, 0, 0, 0
+    );
     break;
   }
 }
@@ -3871,7 +3902,8 @@ void CGameMode::ReceiveMyBuyingStoreItemList(
       g_session.AddMerchantPurchaseItem(item);
     }
 
-    UIMerchantItemMyShopWnd* window = dynamic_cast<UIMerchantItemMyShopWnd*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1)));
+    UIMerchantItemMyShopWnd* window =
+      dynamic_cast<UIMerchantItemMyShopWnd*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_MERCHANTITEMMYSHOPWND_MODE_1)));
     if (window) {
       window->OpenShop();
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -5153,7 +5185,9 @@ void CGameMode::ReceiveOngoingQuestList(const unsigned char* data) {
         } else if (mobId == QUEST_HUNT_PVP) {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_PVP));
         } else if (mobId == QUEST_HUNT_MAP_VISIT) {
-          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str()));
+          StringFormat(
+            info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str())
+          );
         } else {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetJobName(mobId, 99));
         }
@@ -5207,7 +5241,9 @@ void CGameMode::ReceiveOngoingQuestList2(const unsigned char* data) {
         } else if (mobId == QUEST_HUNT_PVP) {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", LookupMessage(MSI_PVP));
         } else if (mobId == QUEST_HUNT_MAP_VISIT) {
-          StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str()));
+          StringFormat(
+            info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetMapDisplayName(FormatOwnedString("%s.rsw", hunt->name).c_str())
+          );
         } else {
           StringFormat(info.m_huntName[i], 0x33, static_cast<std::size_t>(-1), "%s", g_session.GetJobName(mobId, 99));
         }
@@ -5375,9 +5411,11 @@ void CGameMode::ReceiveGradeEnchantBroadcast(const unsigned char* data) {
 
   std::string text;
   if (packet->success == 1) {
-    text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BROADCASTING_GRADE_ENCHANT_SUCCESS), name.c_str(), grade.c_str(), itemName.c_str()));
+    text =
+      static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BROADCASTING_GRADE_ENCHANT_SUCCESS), name.c_str(), grade.c_str(), itemName.c_str()));
   } else {
-    text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BROADCASTING_GRADE_ENCHANT_FAIL), name.c_str(), grade.c_str(), itemName.c_str()));
+    text =
+      static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_BROADCASTING_GRADE_ENCHANT_FAIL), name.c_str(), grade.c_str(), itemName.c_str()));
   }
 
   if (UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon()) {
@@ -5450,7 +5488,10 @@ void CGameMode::ReceiveRodexReadMail(const unsigned char* data) {
   this->ReadRodexMail(&found, &mail, text, packet->itemCount, packet->type, packet->textLength, packet->mailId, packet->zeny);
   if (found == true) {
     for (long long i = 0; i < packet->itemCount; ++i) {
-      memcpy_s(&mail->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i], sizeof(RodexMailItem));
+      memcpy_s(
+        &mail->second.attachments.items[i], sizeof(RodexMailItem), &reinterpret_cast<const RodexMailItem*>(packet->text + packet->textLength)[i],
+        sizeof(RodexMailItem)
+      );
 
       ITEM_INFO item;
       item.itemType = mail->second.attachments.items[i].type;
@@ -5698,7 +5739,9 @@ void CGameMode::ReceiveQuestHuntUpdate(const unsigned char* data) {
       } else {
         name.assign(info.m_huntName[index]);
       }
-      name = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_CLEAR_QUEST_MONSTER), info.m_title.c_str(), name.c_str(), info.m_huntKillCount[index], entry.maxCount));
+      name = static_cast<const std::string&>(
+        FormatOwnedString(LookupMessage(MSI_CLEAR_QUEST_MONSTER), info.m_title.c_str(), name.c_str(), info.m_huntKillCount[index], entry.maxCount)
+      );
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name.c_str()), 0xFFFF, CHAT_MESSAGE_QUEST_INFO, 0, 0);
       g_renewQuestMgr->SetOngoingQuest(entry.questId, info);
       break;
@@ -5746,7 +5789,9 @@ void CGameMode::ReceiveQuestHuntUpdate2(const unsigned char* data) {
       } else {
         name.assign(info.m_huntName[index]);
       }
-      name = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_CLEAR_QUEST_MONSTER), info.m_title.c_str(), name.c_str(), info.m_huntKillCount[index], entry.maxCount));
+      name = static_cast<const std::string&>(
+        FormatOwnedString(LookupMessage(MSI_CLEAR_QUEST_MONSTER), info.m_title.c_str(), name.c_str(), info.m_huntKillCount[index], entry.maxCount)
+      );
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(name.c_str()), 0xFFFF, CHAT_MESSAGE_QUEST_INFO, 0, 0);
       g_renewQuestMgr->SetOngoingQuest(entry.questId, info);
       break;
@@ -7779,7 +7824,9 @@ void CGameMode::ReceiveRankingList(const unsigned char* data) {
     );
   }
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("==========================================="), color, 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("MY POINT    :  %4d POINT ", packet->myPoint).c_str()), background, 0, 0, 0);
+  g_windowMgr.SendNotice(
+    UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("MY POINT    :  %4d POINT ", packet->myPoint).c_str()), background, 0, 0, 0
+  );
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>("==========================================="), color, 0, 0, 0);
 }
 
@@ -8007,9 +8054,15 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
   if (std::strcmp(name.c_str(), g_session.DecodePlayerName()) != 0) {
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
     if (flag) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(prefix.c_str()), 0xFFFF, CHAT_MESSAGE_ALL_TABS, reinterpret_cast<std::intptr_t>(sender.c_str()), 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(prefix.c_str()), 0xFFFF, CHAT_MESSAGE_ALL_TABS,
+        reinterpret_cast<std::intptr_t>(sender.c_str()), 0
+      );
     } else {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(prefix.c_str()), 0xFFFF, CHAT_MESSAGE_WHISPER, reinterpret_cast<std::intptr_t>(sender.c_str()), 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(prefix.c_str()), 0xFFFF, CHAT_MESSAGE_WHISPER, reinterpret_cast<std::intptr_t>(sender.c_str()),
+        0
+      );
     }
     g_windowMgr.AddWhisperName(name.c_str());
     if (flag) {

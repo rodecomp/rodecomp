@@ -2855,7 +2855,8 @@ MessengerMember CSession::PartyAt(int index) const {
 // OFFSET: 0x00DE05F0
 // FUNCTION: fn_52044
 MessengerMember* CSession::FindPartyMember(std::uint32_t accountId) {
-  const auto member = std::find_if(this->m_partyMembers.begin(), this->m_partyMembers.end(), [accountId](const MessengerMember& value) { return accountId == value.accountId; });
+  const auto member =
+    std::find_if(this->m_partyMembers.begin(), this->m_partyMembers.end(), [accountId](const MessengerMember& value) { return accountId == value.accountId; });
   return member == this->m_partyMembers.end() ? nullptr : &*member;
 }
 
@@ -5284,4 +5285,5 @@ inline std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<unsigned int, v
     this->_Mycont->_Erase_head(this->_Al);
   }
 }
-template __declspec(noinline) std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<unsigned int, void*>>, std::_Tree_val<std::_Tree_simple_types<unsigned int>>>::~_Tree_head_scoped_ptr();
+template __declspec(noinline) std::_Tree_head_scoped_ptr<
+  std::allocator<std::_Tree_node<unsigned int, void*>>, std::_Tree_val<std::_Tree_simple_types<unsigned int>>>::~_Tree_head_scoped_ptr();

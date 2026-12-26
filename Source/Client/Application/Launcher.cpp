@@ -817,7 +817,9 @@ int InitApp(HINSTANCE instance, int showCommand) {
     }
   }
 
-  hWnd = CreateWindowExA(0, windowClass.lpszClassName, g_windowName, style, x, y, static_cast<int>(width), static_cast<int>(height), nullptr, nullptr, instance, nullptr);
+  hWnd = CreateWindowExA(
+    0, windowClass.lpszClassName, g_windowName, style, x, y, static_cast<int>(width), static_cast<int>(height), nullptr, nullptr, instance, nullptr
+  );
   if (!hWnd) {
     const char* caption = OBFUSCATE_KEY("ERROR", 0x078333BB9725B7C9ULL).Text();
     MessageBoxA(nullptr, OBFUSCATE_KEY("Window Creation Failed", 0x8F1B5BFD5F6175B5ULL).Text(), caption, MB_OK);
@@ -1033,7 +1035,9 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   if (!CCharacterLinkedUserDataMgr::Initialize()) {
-    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_ARRAY("CCharacterLinkedUserDataMgr::CreateInstance()", 0x6B3301E1A3079125ULL, char).Text()));
+    return std::pair<bool, std::string>(
+      false, std::string(OBFUSCATE_ARRAY("CCharacterLinkedUserDataMgr::CreateInstance()", 0x6B3301E1A3079125ULL, char).Text())
+    );
   }
 
   if (!NMessageMgr::Initialize()) {
@@ -1065,7 +1069,9 @@ std::pair<bool, std::string> InitializeManagers() {
   }
 
   if (!CreateNavigationLinkParser()) {
-    return std::pair<bool, std::string>(false, std::string(OBFUSCATE_DECRYPT(0xA7471985F93F9BDFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CTagMgr::CreateInstance()", 0xA7471985F93F9BDFULL))));
+    return std::pair<bool, std::string>(
+      false, std::string(OBFUSCATE_DECRYPT(0xA7471985F93F9BDFULL, OBFUSCATE_SOURCE_ARRAY_CHAR("CTagMgr::CreateInstance()", 0xA7471985F93F9BDFULL)))
+    );
   }
 
   if (!CreateSignBoardMgr()) {

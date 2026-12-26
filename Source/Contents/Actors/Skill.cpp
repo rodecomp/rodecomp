@@ -648,7 +648,9 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
     }
     case UNT_MAGMA_ERUPTION: {
       const vector3d& player = g_modeMgr.GetGameMode()->scene->player->placement.position;
-      g_soundMgr->PlayWave("effect\\NC_MAGMA_ERUPTION.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0);
+      g_soundMgr->PlayWave(
+        "effect\\NC_MAGMA_ERUPTION.wav", this->placement.position.x - player.x, 0.0f, this->placement.position.z - player.z, 250, 40, 1.0f, 0
+      );
       this->render.trackBounds = 0;
       break;
     }
@@ -751,7 +753,8 @@ void CSkill::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, 
           g_effectMgr->Retire(this->render.accountId, static_cast<int>(effectId));
         }
         CEffectMgr* effects = g_effectMgr;
-        CEZ2STREffect* effect = static_cast<CEZ2STREffect*>(effects->Spawn(this->render.accountId, static_cast<int>(effectId), this->placement.position, 0, unit->level, 0, 0));
+        CEZ2STREffect* effect =
+          static_cast<CEZ2STREffect*>(effects->Spawn(this->render.accountId, static_cast<int>(effectId), this->placement.position, 0, unit->level, 0, 0));
         if (effect != nullptr) {
           effect->SetAngle(90.0f);
           effect->followCamera = 1;

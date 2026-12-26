@@ -383,7 +383,11 @@ bool CSession::EquipInventoryItem(const ITEM_INFO& item, const char* name) {
 // OFFSET: 0x00DFC9B0
 // FUNCTION: fn_23599
 bool CSession::OnItemEquipped(ITEM_INFO& item) {
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), LookupMessage(MSI_ITEM_IS_EQUIPED)).c_str()), 0xC8FF00, CHAT_MESSAGE_EQUIP, 0, 0);
+  g_windowMgr.SendNotice(
+    UIM_PUSHINTOCHATHISTORY,
+    reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), LookupMessage(MSI_ITEM_IS_EQUIPED)).c_str()), 0xC8FF00,
+    CHAT_MESSAGE_EQUIP, 0, 0
+  );
   if (item.bindOnEquip == 1) {
     item.bindOnEquip = 2;
   }
@@ -424,14 +428,20 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
     const std::uint32_t id = identity;
     const ITEM_INFO item = g_session.LookupClientItemByIdentity(id);
     if (item.itemIndex > 0) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), LookupMessage(MSI_ITEM_IS_REMOVED)).c_str()), 0xFF, CHAT_MESSAGE_EQUIP, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY,
+        reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", item.DisplayName(0).c_str(), LookupMessage(MSI_ITEM_IS_REMOVED)).c_str()), 0xFF,
+        CHAT_MESSAGE_EQUIP, 0, 0
+      );
     }
     this->equippedArrowIndex = 0;
     g_windowMgr.InvalidateFrames();
 
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode != nullptr) {
-      auto it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) { return effect.id == EFST_CLIENT_ONLY_EQUIP_ARROW; });
+      auto it = std::find_if(g_activeSkillEffects.begin(), g_activeSkillEffects.end(), [](const ActiveSkillEffect& effect) {
+        return effect.id == EFST_CLIENT_ONLY_EQUIP_ARROW;
+      });
       if (it != g_activeSkillEffects.end()) {
         g_activeSkillEffects.erase(it);
       }
@@ -448,7 +458,10 @@ bool CSession::UnequipItem(int location, std::uint32_t identity) {
       if (slot != -1) {
         const char* message = LookupMessage(MSI_ITEM_IS_REMOVED);
         const ITEM_INFO& removed = items[slot];
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", removed.DisplayName(0).c_str(), message).c_str()), 0xFF, CHAT_MESSAGE_EQUIP, 0, 0);
+        g_windowMgr.SendNotice(
+          UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", removed.DisplayName(0).c_str(), message).c_str()), 0xFF,
+          CHAT_MESSAGE_EQUIP, 0, 0
+        );
         ITEM_INFO& item = this->equippedItems[slot];
         item.wearLocation = 0;
 

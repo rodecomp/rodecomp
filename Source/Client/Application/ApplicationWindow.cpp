@@ -67,7 +67,8 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       for (int i = 0; i < count; ++i) {
         candidates[i] = g_serverLanguage->Candidate(first + i);
       }
-      g_windowMgr.EnsureWindow(WID_CANDIDATEWND)->SendMsg(nullptr, UM_IME_SET_CANDIDATE, reinterpret_cast<std::intptr_t>(candidates), reinterpret_cast<std::intptr_t>(info), 0, 0);
+      g_windowMgr.EnsureWindow(WID_CANDIDATEWND)
+        ->SendMsg(nullptr, UM_IME_SET_CANDIDATE, reinterpret_cast<std::intptr_t>(candidates), reinterpret_cast<std::intptr_t>(info), 0, 0);
     } else {
       g_windowMgr.CloseWindow(WID_CANDIDATEWND);
     }

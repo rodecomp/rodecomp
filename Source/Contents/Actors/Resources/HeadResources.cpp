@@ -203,7 +203,9 @@ std::string CUIResourceMgr::GetHeadName(int type, int job, int sex, int* head) {
 
   sexName = SexNameOf(sex);
   result = static_cast<const std::string&>(this->GetBodyRacePrefix(job)) +
-           static_cast<const std::string&>(FormatOwnedString("\\머리통\\%s\\%s_%s.%s", sexName.c_str(), headName.c_str(), sexName.c_str(), g_equipmentResourceExtensions[type]));
+           static_cast<const std::string&>(
+             FormatOwnedString("\\머리통\\%s\\%s_%s.%s", sexName.c_str(), headName.c_str(), sexName.c_str(), g_equipmentResourceExtensions[type])
+           );
   return result;
 }
 

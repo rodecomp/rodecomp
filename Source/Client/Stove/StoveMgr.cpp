@@ -44,7 +44,9 @@ void OnStoveAllProductsFetched(Stove::PCSDK::CallbackResult callbackResult, cons
 void OnStoveInitialized(Stove::PCSDK::CallbackResult callbackResult);
 void OnStoveShutdown(Stove::PCSDK::CallbackResult callbackResult, Stove::PCSDK::Base::StovePCShutdown shutdown);
 void OnStovePurchaseStarted(Stove::PCSDK::CallbackResult callbackResult, Stove::PCSDK::IAP::StovePCPurchaseResult purchaseResult);
-void OnStovePurchaseConfirmed(Stove::PCSDK::CallbackResult callbackResult, bool purchased, int productCount, unsigned int count, int remainingCount, int resultCode);
+void OnStovePurchaseConfirmed(
+  Stove::PCSDK::CallbackResult callbackResult, bool purchased, int productCount, unsigned int count, int remainingCount, int resultCode
+);
 
 // STRING: st_01259
 const wchar_t g_stoveCategoryIdA[] = L"44C71118750747D";
@@ -312,8 +314,12 @@ void FetchProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackResu
       const int guidQuantity = product.GetGuidQuantity();
       item.purchaseCount = product.GetPurchaseLimitCount() - guidQuantity;
       item.quantity = product.GetPurchaseLimitCount();
-      item.startTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate()))));
-      item.endTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate()))));
+      item.startTime = static_cast<__time32_t>(
+        std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate())))
+      );
+      item.endTime = static_cast<__time32_t>(
+        std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate())))
+      );
       g_session.AddInventoryCategoryItem(item, 9);
     }
   } else {
@@ -429,8 +435,12 @@ void CategoryProductsCallback::operator()(Stove::PCSDK::CallbackResult callbackR
         const int guidQuantity = product.GetGuidQuantity();
         item.purchaseCount = product.GetPurchaseLimitCount() - guidQuantity;
         item.quantity = product.GetPurchaseLimitCount();
-        item.startTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate()))));
-        item.endTime = static_cast<__time32_t>(std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate()))));
+        item.startTime = static_cast<__time32_t>(
+          std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleBeginDate())))
+        );
+        item.endTime = static_cast<__time32_t>(
+          std::chrono::system_clock::to_time_t(std::chrono::system_clock::time_point(std::chrono::milliseconds(product.GetSaleEndDate())))
+        );
         g_session.AddInventoryCategoryItem(item, 9);
       } else {
         if (product.GetPurchaseLimitCount() != 0 || 0 != product.GetSaleBeginDate() || 0 != product.GetSaleEndDate()) {
@@ -481,7 +491,10 @@ void InitializeCallback::operator()(Stove::PCSDK::CallbackResult callbackResult)
 // OFFSET: 0x0063D490
 // FUNCTION: fn_04790
 EncryptedName<129, 0x2D3B15774149D5DDULL>& PurchaseCheckingMessage::operator()() const {
-  OBFUSCATE_STRING_BODY("\xBE\xC6\xC0\xCC\xC5\xDB \xB1\xB8\xB8\xC5 \xC8\xAE\xC0\xCE \xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9....\x0A\x0A\x0A^ff0000\xC1\xD6\xC0\xC7! Stove \xC6\xE4\xC0\xCC\xC1\xF6\xBF\xA1\xBC\xAD \xB1\xB8\xB8\xC5 \xBF\xCF\xB7\xE1 \xC8\xC4 [\xC8\xAE\xC0\xCE] \xB9\xF6\xC6\xB0\xC0\xBB \xB4\xAD\xB7\xAF\xBE\xDF \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xCC \xC1\xA4\xBB\xF3 \xC1\xF6\xB1\xDE\xB5\xCB\xB4\xCF\xB4\xD9.^000000", 0x2D3B15774149D5DDULL);
+  OBFUSCATE_STRING_BODY(
+    "\xBE\xC6\xC0\xCC\xC5\xDB \xB1\xB8\xB8\xC5 \xC8\xAE\xC0\xCE \xC1\xDF\xC0\xD4\xB4\xCF\xB4\xD9....\x0A\x0A\x0A^ff0000\xC1\xD6\xC0\xC7! Stove \xC6\xE4\xC0\xCC\xC1\xF6\xBF\xA1\xBC\xAD \xB1\xB8\xB8\xC5 \xBF\xCF\xB7\xE1 \xC8\xC4 [\xC8\xAE\xC0\xCE] \xB9\xF6\xC6\xB0\xC0\xBB \xB4\xAD\xB7\xAF\xBE\xDF \xBE\xC6\xC0\xCC\xC5\xDB\xC0\xCC \xC1\xA4\xBB\xF3 \xC1\xF6\xB1\xDE\xB5\xCB\xB4\xCF\xB4\xD9.^000000",
+    0x2D3B15774149D5DDULL
+  );
 }
 
 // OFFSET: 0x0063D5D0

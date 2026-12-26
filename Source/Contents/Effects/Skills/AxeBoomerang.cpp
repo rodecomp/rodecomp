@@ -119,7 +119,10 @@ __forceinline void CAxeBoomerang::UpdateParticle(CEZ2STRParticle* emitter) {
   matrix rotation;
   rotation.MakeYRotation(angle);
 
-  const vector3d delta{this->launchPosition.x - actor->placement.position.x, this->launchPosition.y - actor->placement.position.y, this->launchPosition.z - actor->placement.position.z};
+  const vector3d delta{
+    this->launchPosition.x - actor->placement.position.x, this->launchPosition.y - actor->placement.position.y,
+    this->launchPosition.z - actor->placement.position.z
+  };
   const float invDist = 1.0f / SquareRoot(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
   const vector3d target = actor->placement.position;
   const vector3d launch = this->launchPosition;

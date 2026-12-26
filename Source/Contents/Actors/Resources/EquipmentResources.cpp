@@ -100,14 +100,22 @@ std::string CUIResourceMgr::GetAccessoryResourceName(int type, int job, int sex,
   }
 
   if (g_session.IsDoramJob(job) == true) {
-    path.assign(static_cast<const std::string&>(FormatOwnedString("악세사리\\%s_doram\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])));
+    path.assign(
+      static_cast<const std::string&>(
+        FormatOwnedString("악세사리\\%s_doram\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])
+      )
+    );
 
     if (ResourceMgr::Instance().Exists(path.c_str()) == true) {
       return path;
     }
   }
 
-  path.assign(static_cast<const std::string&>(FormatOwnedString("악세사리\\%s\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])));
+  path.assign(
+    static_cast<const std::string&>(
+      FormatOwnedString("악세사리\\%s\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])
+    )
+  );
   return path;
 }
 
@@ -118,7 +126,9 @@ std::string CUIResourceMgr::GetNamedAccessoryResourceName(int type, int sex, std
   std::string sexName = "";
 
   sexName = SexNameOf(sex);
-  path = static_cast<const std::string&>(FormatOwnedString("sprite\\악세사리\\%s\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type]));
+  path = static_cast<const std::string&>(
+    FormatOwnedString("sprite\\악세사리\\%s\\%s%s.%s", sexName.c_str(), sexName.c_str(), accessoryName.c_str(), g_equipmentResourceExtensions[type])
+  );
   return path;
 }
 
@@ -143,11 +153,14 @@ std::string CUIResourceMgr::GetBodyPalName(int job, int sex, int palette, int co
       result = static_cast<const std::string&>(FormatOwnedString("%s\\body\\costume_%d\\%s_%s_%d_%d.pal", this->GetBodyRacePrefix(raceJob).c_str(), 1, g_session.m_palJobNames[spriteJob],
                                  sexName.c_str(), style, 1));
     } else {
-      result = static_cast<const std::string&>(FormatOwnedString("%s\\body\\%s_%s_%d.pal", this->GetBodyRacePrefix(raceJob).c_str(), g_session.m_palJobNames[spriteJob], sexName.c_str(), style));
+      result = static_cast<const std::string&>(
+        FormatOwnedString("%s\\body\\%s_%s_%d.pal", this->GetBodyRacePrefix(raceJob).c_str(), g_session.m_palJobNames[spriteJob], sexName.c_str(), style)
+      );
     }
   } else {
     if (secondJob == true) {
-      result = static_cast<const std::string&>(FormatOwnedString("몸\\costume_%d\\%s_%s_%d_%d.pal", 1, g_session.m_palJobNames[spriteJob], sexName.c_str(), style, 1));
+      result =
+        static_cast<const std::string&>(FormatOwnedString("몸\\costume_%d\\%s_%s_%d_%d.pal", 1, g_session.m_palJobNames[spriteJob], sexName.c_str(), style, 1));
     } else {
       result = static_cast<const std::string&>(FormatOwnedString("몸\\%s_%s_%d.pal", g_session.m_palJobNames[spriteJob], sexName.c_str(), style));
     }
@@ -186,7 +199,9 @@ std::string CUIResourceMgr::GetRaceBodyResourceName(int type, int raceJob, int j
                                g_equipmentResourceExtensions[type]));
   } else {
     result = static_cast<const std::string&>(this->GetBodyRacePrefix(raceJob)) +
-             static_cast<const std::string&>(FormatOwnedString("\\몸통\\%s\\%s_%s.%s", sexName.c_str(), jobName.c_str(), sexName.c_str(), g_equipmentResourceExtensions[type]));
+             static_cast<const std::string&>(
+               FormatOwnedString("\\몸통\\%s\\%s_%s.%s", sexName.c_str(), jobName.c_str(), sexName.c_str(), g_equipmentResourceExtensions[type])
+             );
   }
 
   return result;
@@ -213,7 +228,9 @@ std::string CUIResourceMgr::GetHeadPalName(int head, int job, int sex, int palet
 
     if (!ResourceMgr::Instance().Exists(result.c_str())) {
       sexName = SexNameOf(sex);
-      result = static_cast<const std::string&>(FormatOwnedString("%s\\머리\\머리%s_%s_%d.pal", this->GetBodyRacePrefix(job).c_str(), headName.c_str(), sexName.c_str(), palette));
+      result = static_cast<const std::string&>(
+        FormatOwnedString("%s\\머리\\머리%s_%s_%d.pal", this->GetBodyRacePrefix(job).c_str(), headName.c_str(), sexName.c_str(), palette)
+      );
     }
 
     return result;

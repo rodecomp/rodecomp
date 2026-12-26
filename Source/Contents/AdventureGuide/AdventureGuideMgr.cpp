@@ -893,7 +893,8 @@ int InsertWeaponContents(lua_State* state) {
   const bool flag1 = lua_tonumber(state, -3) != 0;
   const bool flag2 = lua_tonumber(state, -2) != 0;
   const std::string text = lua_tostring(state, -1);
-  const std::pair<bool, std::string> result = g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
+  const std::pair<bool, std::string> result =
+    g_adventureGuideMgr->InsertEntryContents(ADVENTURE_GUIDE_ITEM, id, menu, minLevel, maxLevel, flag0, flag1, flag2, text);
 
   if (!result.first) {
     lua_pushboolean(state, 0);

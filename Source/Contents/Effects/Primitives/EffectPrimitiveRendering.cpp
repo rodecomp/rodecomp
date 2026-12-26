@@ -1777,7 +1777,10 @@ void CEffectPrim::RenderRiseArc(matrix& wtm) {
       this->slots[ec].vecTNow.y = -(riseY + this->slots[ec].maxHeight);
 
       if (i > 0) {
-        this->RenderTeiRect(&rpCnt, i - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0);
+        this->RenderTeiRect(
+          &rpCnt, i - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow,
+          this->slots[ec].vecTPre, wtm, 0
+        );
       }
 
       ++i;
@@ -1959,7 +1962,10 @@ void CEffectPrim::RenderHalfSphere2(matrix& wtm) {
           this->slots[ec].vecTNow.y = -ry;
 
           if (order > 0) {
-            this->RenderTeiRect(&rpCnt, order - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0);
+            this->RenderTeiRect(
+              &rpCnt, order - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow,
+              this->slots[ec].vecTPre, wtm, 0
+            );
           }
 
           order++;
@@ -2118,12 +2124,30 @@ void CEffectPrim::RenderHermode(matrix& wtm) {
     vec4 = slot.vecTNow;
     vec4.y -= slot.distance;
 
-    this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, vec2, vec1, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 220, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecBNow, slot.vecTNow, vec4, vec2, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 190, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecTNow, slot.vecTPre, vec3, vec4, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 130, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, slot.alphaB, slot.vecTPre, slot.vecBPre, vec1, vec3, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 160, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, slot.alphaB, vec1, vec2, vec4, vec3, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(
+      &rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, slot.vecTNow, slot.vecTPre, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]),
+      static_cast<unsigned char>(slot.flag1[0]), 250, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, slot.alphaB, slot.vecBPre, slot.vecBNow, vec2, vec1, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]),
+      static_cast<unsigned char>(slot.flag1[0]), 220, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, slot.alphaB, slot.vecBNow, slot.vecTNow, vec4, vec2, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]),
+      static_cast<unsigned char>(slot.flag1[0]), 190, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, slot.alphaB, slot.vecTNow, slot.vecTPre, vec3, vec4, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]),
+      static_cast<unsigned char>(slot.flag1[0]), 130, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, slot.alphaB, slot.vecTPre, slot.vecBPre, vec1, vec3, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]),
+      static_cast<unsigned char>(slot.flag1[0]), 160, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, slot.alphaB, vec1, vec2, vec4, vec3, wtm, 0, 0, 0, static_cast<unsigned char>(slot.flag1[0]), static_cast<unsigned char>(slot.flag1[0]), 250,
+      0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
   }
 }
 
@@ -2408,7 +2432,10 @@ void CEffectPrim::RenderMagnum2(matrix& wtm) {
       this->slots[ec].vecTNow.z = sn1 * rx + this->slots[ec].vecBNow.z;
 
       if (order > 0 && this->slots[ec].alphaB > 0) {
-        this->RenderTeiRect(&rpCnt, order - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0);
+        this->RenderTeiRect(
+          &rpCnt, order - 1, this->slots[ec].alphaB, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow,
+          this->slots[ec].vecTPre, wtm, 0
+        );
       }
 
       ++order;
@@ -3426,7 +3453,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         green = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else if (mode == 3.0f) {
       if (level == 0.0f) {
@@ -3447,7 +3477,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         blue = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else if (mode == 4.0f) {
       if (level == 0.0f) {
@@ -3468,7 +3501,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         green = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else if (mode == 5.0f) {
       if (level == 0.0f) {
@@ -3489,7 +3525,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         red = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else if (mode == 6.0f) {
       if (level == 0.0f) {
@@ -3510,7 +3549,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         blue = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else if (mode == static_cast<float>(COLOR_PANEL_FOREGROUND_CYAN)) {
       if (level == 0.0f) {
@@ -3531,7 +3573,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         green = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else if (mode == static_cast<float>(COLOR_PANEL_FOREGROUND_GRAYSCALE)) {
       if (level == 0.0f) {
@@ -3552,7 +3597,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         green = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          1
+        );
       }
     } else {
       if (level == 0.0f) {
@@ -3573,7 +3621,10 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
         blue = 255;
       }
       if (size > 0.0f) {
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec3, vec4, wtm, 0, 0, 0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f,
+          0
+        );
       }
     }
   }
@@ -3743,7 +3794,9 @@ __declspec(safebuffers) void CEffectPrim::RenderSpiralBlades(matrix& wtm) {
       switch (this->slots[0].flag1[2]) {
       case SPIRAL_BLADE_UNKNOWN_0:
       case SPIRAL_BLADE_UNKNOWN_3:
-        this->RenderTeiRect(&rpCnt, slot.alphaB, p1, p2, p3, p4, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, slot.alphaB, p1, p2, p3, p4, wtm, 1, static_cast<unsigned char>(slot.flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case SPIRAL_BLADE_TORCH_RED:
         this->RenderTeiRect(
@@ -3820,7 +3873,9 @@ void CEffectPrim::RenderTube(matrix& wtm) {
               if (this->slots[ec].height[4] == 2.0f) {
                 this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 0, 0, 1, 0, 100, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
               } else if (this->slots[ec].height[4] == 3.0f) {
-                this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 0, 0, 1, 255, 89, 182, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                this->RenderTeiRect(
+                  &rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 0, 0, 1, 255, 89, 182, 0.0f, 1.0f, 0.0f, 1.0f, 0
+                );
               } else if (this->slots[ec].height[4] == 4.0f) {
                 alpha = this->slots[ec].alphaB / 2;
                 this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 1, 0, 1, 50, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
@@ -3833,7 +3888,9 @@ void CEffectPrim::RenderTube(matrix& wtm) {
                 this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 0, 0, 1, 255, 50, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
               } else if (this->slots[ec].height[4] == 3.0f) {
                 alpha = 2 * this->slots[ec].alphaB;
-                this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 0, 0, 1, 255, 89, 182, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                this->RenderTeiRect(
+                  &rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 0, 0, 1, 255, 89, 182, 0.0f, 1.0f, 0.0f, 1.0f, 0
+                );
               } else if (this->slots[ec].height[4] == 4.0f) {
                 this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), prevStart, start, finish, prevEnd, wtm, 1, 0, 1, 50, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
               } else {
@@ -3936,80 +3993,152 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
 
     switch (this->slots[0].flag1[2]) {
       case FIELD_PANEL_WHITE_ALPHA_BLEND:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_PALE_BLUE:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 150, 150, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 150, 150, 250, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_REVERSED_BLUE:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 130, 130, 250, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_MUTED_YELLOW:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 200, 200, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 200, 200, 100, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_REVERSED_WHITE_ALPHA_BLEND:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_REVERSED_WHITE:
       case FIELD_PANEL_ANIMATED_WHITE:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_PALE_GREEN:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 135, 255, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 135, 255, 135, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_SELECTED_TINT: {
         const char tint = this->slots[0].flag1[3];
         if (tint == FIELD_PANEL_TINT_RED) {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 135, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 135, 135, 0.0f, 1.0f,
+            0.0f, 1.0f, 0
+          );
         } else if (tint == FIELD_PANEL_TINT_ORANGE) {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 205, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 205, 135, 0.0f, 1.0f,
+            0.0f, 1.0f, 0
+          );
         } else if (tint == FIELD_PANEL_TINT_YELLOW) {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 135, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 135, 0.0f, 1.0f,
+            0.0f, 1.0f, 0
+          );
         } else if (tint == FIELD_PANEL_TINT_WHITE_ALPHA_BLEND) {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f,
+            0.0f, 1.0f, 0
+          );
         } else if (tint == FIELD_PANEL_TINT_BLUE) {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 135, 135, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 135, 135, 255, 0.0f, 1.0f,
+            0.0f, 1.0f, 0
+          );
         } else if (tint == FIELD_PANEL_TINT_WHITE_ADDITIVE) {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f,
+            0.0f, 1.0f, 0
+          );
         }
         break;
       }
       case FIELD_PANEL_PALE_YELLOW:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 250, 250, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 250, 250, 150, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_PALE_MINT:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 220, 250, 220, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 220, 250, 220, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_PEACH:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 252, 171, 143, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 252, 171, 143, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_SOFT_RED:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 250, 100, 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 250, 100, 100, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_DARK_RED:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 94, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 94, 0, 0, 0.0f, 1.0f, 0.0f,
+          1.0f, 0
+        );
         break;
       case FIELD_PANEL_PALE_MAGENTA:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 200, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 200, 255, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_BLACK:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 0, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 0, 0, 0, 0.0f, 1.0f, 0.0f,
+          1.0f, 0
+        );
         break;
       case FIELD_PANEL_PALE_RED:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 180, 180, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 180, 180, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_HALF_ALPHA_WHITE:
-        this->RenderTeiRect(&rpCnt, static_cast<short>(this->slots[ec].alphaB / 2), vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, static_cast<short>(this->slots[ec].alphaB / 2), vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255,
+          255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_INDIGO:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 63, 72, 204, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 63, 72, 204, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       case FIELD_PANEL_LOWERED_WHITE:
         vec1.y -= 110.0f;
         vec2.y -= 110.0f;
         vec3.y -= 110.0f;
         vec4.y -= 110.0f;
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, static_cast<unsigned char>(this->slots[ec].flag1[0]), 1, 255, 255, 255, 0.0f, 1.0f,
+          0.0f, 1.0f, 0
+        );
         break;
       default:
         break;
@@ -4516,7 +4645,9 @@ void CEffectPrim::RenderLightningTube(matrix& wtm) {
                 alpha = this->slots[ec].alphaB - (j - 10) * 15;
               }
               if (alpha > 0) {
-                this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, SafeRandom(121), SafeRandom(121), 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                this->RenderTeiRect(
+                  &rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, SafeRandom(121), SafeRandom(121), 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+                );
               }
             }
 
@@ -4969,9 +5100,15 @@ void CEffectPrim::RenderLightningArc(matrix& wtm) {
               alpha = this->slots[ec].alphaB - j * 5;
               if (alpha > 0) {
                 if (this->slots[ec].fullDisplayAngle == 3) {
-                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 200 + SafeRandom(50), SafeRandom(100), 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                  this->RenderTeiRect(
+                    &rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 200 + SafeRandom(50), SafeRandom(100), 255, 0.0f, 1.0f, 0.0f, 1.0f,
+                    0
+                  );
                 } else {
-                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 120 - (20 - j) * 6, 120 - (20 - j) * 6, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                  this->RenderTeiRect(
+                    &rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 120 - (20 - j) * 6, 120 - (20 - j) * 6, 255, 0.0f, 1.0f, 0.0f,
+                    1.0f, 0
+                  );
                 }
               }
             }
@@ -6382,10 +6519,18 @@ void CEffectPrim::RenderRectUp(matrix& wtm) {
         p = true;
       }
 
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec2, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBNow, this->slots[ec].vecTNow, vec4, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTNow, this->slots[ec].vecTPre, vec3, vec4, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTPre, this->slots[ec].vecBPre, vec1, vec3, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec2, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBNow, this->slots[ec].vecTNow, vec4, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTNow, this->slots[ec].vecTPre, vec3, vec4, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTPre, this->slots[ec].vecBPre, vec1, vec3, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
 
       if (this->slots[ec].height[3] == static_cast<float>(PULSE_RING_CROSS_BRACED_GRAY_ALPHA_BLEND)) {
         int alpha;
@@ -6393,8 +6538,12 @@ void CEffectPrim::RenderRectUp(matrix& wtm) {
         if (alpha > 255) {
           alpha = 255;
         }
-        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), this->slots[ec].vecBPre, this->slots[ec].vecTNow, vec4, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), this->slots[ec].vecBNow, this->slots[ec].vecTPre, vec3, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, static_cast<short>(alpha), this->slots[ec].vecBPre, this->slots[ec].vecTNow, vec4, vec1, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
+        this->RenderTeiRect(
+          &rpCnt, static_cast<short>(alpha), this->slots[ec].vecBNow, this->slots[ec].vecTPre, vec3, vec2, wtm, p, 0, 0, r, g, b, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
       }
     }
   }
@@ -6883,7 +7032,9 @@ void CEffectPrim::RenderSphereWind(matrix& wtm) {
       vecM.x = cs1 * (g_cosTable[this->slots[ec].riseAngle] * this->slots[ec].distance);
       vecM.z = sn1 * this->slots[ec].distance;
       vecM.y = cs1 * (g_sinTable[this->slots[ec].riseAngle] * this->slots[ec].distance);
-      const vector3d vecA{-(this->slots[ec].maxHeight * g_sinTable[this->slots[ec].riseAngle]), this->slots[ec].maxHeight * g_cosTable[this->slots[ec].riseAngle], 0.0f};
+      const vector3d vecA{
+        -(this->slots[ec].maxHeight * g_sinTable[this->slots[ec].riseAngle]), this->slots[ec].maxHeight * g_cosTable[this->slots[ec].riseAngle], 0.0f
+      };
       vec2.x = vecM.x + vecA.x;
       vec2.z = vecM.z + vecA.z;
       vec2.y = vecM.y + vecA.y + this->slots[ec].height[0];
@@ -7268,54 +7419,99 @@ void CEffectPrim::RenderSizedSquare(matrix& wtm)
 
         if (this->size == SIZED_SQUARE_DOUBLE_RED)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            255, 0, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_CYAN)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            255, 255, 0, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_ROTATING_BLUE)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 55, 55, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            55, 55, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_ROTATING_SOFT_GREEN)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 105, 225, 105, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            105, 225, 105, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_DOUBLE_WHITE)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_WHITE_ALPHA_BLEND)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 0, 0,
+            255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_FOREGROUND_BLUE)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 5,
+            5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 1
+          );
         }
         else if (this->size == SIZED_SQUARE_FOREGROUND_RED)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 155, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 1);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            155, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 1
+          );
         }
         else if (this->size == SIZED_SQUARE_GREEN)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 35, 255, 35, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            35, 255, 35, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_PALE_BLUE)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size == SIZED_SQUARE_BLUE)
         {
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 35, 35, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            35, 35, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         }
         else if (this->size != SIZED_SQUARE_ROTATING_WHITE_ALPHA_BLEND)
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0,
+            255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
         else
-          this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+          this->RenderTeiRect(
+            &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 0, 0,
+            255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          );
     }
   }
 }
@@ -8926,14 +9122,28 @@ void CEffectPrim::RenderGrandCross2(matrix& wtm) {
     vec4 = this->slots[ec].vecTNow;
     vec4.y -= this->slots[ec].height[2];
 
-    this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec2, vec1, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBNow, this->slots[ec].vecTNow, vec4, vec2, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTNow, this->slots[ec].vecTPre, vec3, vec4, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTPre, this->slots[ec].vecBPre, vec1, vec3, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(
+      &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBPre, this->slots[ec].vecBNow, vec2, vec1, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecBNow, this->slots[ec].vecTNow, vec4, vec2, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTNow, this->slots[ec].vecTPre, vec3, vec4, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, this->slots[ec].alphaB, this->slots[ec].vecTPre, this->slots[ec].vecBPre, vec1, vec3, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+    );
 
     const short alpha = static_cast<short>(this->slots[ec].alphaB / 2);
-    this->RenderTeiRect(&rpCnt, alpha, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-    this->RenderTeiRect(&rpCnt, alpha, this->slots[ec].vecTPre, this->slots[ec].vecTNow, this->slots[ec].vecBNow, this->slots[ec].vecBPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+    this->RenderTeiRect(
+      &rpCnt, alpha, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f,
+      1.0f, 0.0f, 1.0f, 0
+    );
+    this->RenderTeiRect(
+      &rpCnt, alpha, this->slots[ec].vecTPre, this->slots[ec].vecTNow, this->slots[ec].vecBNow, this->slots[ec].vecBPre, wtm, 0, 0, 0, 255, 255, 255, 0.0f,
+      1.0f, 0.0f, 1.0f, 0
+    );
   }
 }
 
@@ -9145,7 +9355,8 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       const EffectPrimitiveRecord& record = this->records[seg];
       const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
       const float top = static_cast<float>(cell.y * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
-      const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
+      const float bottom =
+        static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * static_cast<double>(record.scale) * cell.scaleY * distanceScale + screenY);
       if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
         continue;
       }
@@ -9153,14 +9364,16 @@ void CEffectPrim::RenderSegmentSprites2(matrix& wtm) {
       float left;
       float right;
       if ((cell.mirrored & 1) != 0) {
-        left = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
+        left =
+          static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         right = static_cast<float>(cell.x * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
           continue;
         }
       } else {
         left = static_cast<float>(cell.x * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
-        right = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
+        right =
+          static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(record.scale) * cell.scaleX * distanceScale + screenX);
         if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
           continue;
         }
@@ -9426,38 +9639,60 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
       {
       case 0:
       case 3:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec1, vec2, vec3, vec4, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case 2:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 130, 130, 250, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
       case 4:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
       case 5:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 125, 255, 125, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 125, 255, 125, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
       case 10:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 150, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 150, 150, 150, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
       case 12:
         this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 50, 50, 50, 0.0f, 1.0f, 0.0f, 1.0f, 0);
       case 15:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 51, 153, 153, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 51, 153, 153, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case 16:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 3);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 3
+        );
         break;
       case 17:
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case 18:
         this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 5, 5, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 155, 155, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 155, 155, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case 19:
         this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 5, 255, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 155, 255, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 155, 255, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case 20:
         this->RenderTeiRect(&rpCnt, alpha, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);
-        this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+        this->RenderTeiRect(
+          &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 155, 155, 0.0f, 1.0f, 0.0f, 1.0f, 0
+        );
         break;
       case 32:
         this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 5, 5, 0.0f, 1.0f, 0.0f, 1.0f, 0);

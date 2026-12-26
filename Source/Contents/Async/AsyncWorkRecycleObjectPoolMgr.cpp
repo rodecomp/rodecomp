@@ -41,19 +41,25 @@ void CAsyncWorkRecycleObjectPoolMgr::DeletePools() {
 // OFFSET: 0x00578F30
 // FUNCTION: fn_02566
 bool CAsyncWorkRecycleObjectPoolMgr::RegisterPools() {
-  const auto inserted1 = this->m_pools.insert(std::make_pair(g_accountLinkedUserDataLoadPoolName, new (std::nothrow) NRecycleObjectPool<CAccountLinkedUserDataLoadAsyncWork>(2)));
+  const auto inserted1 =
+    this->m_pools.insert(std::make_pair(g_accountLinkedUserDataLoadPoolName, new (std::nothrow) NRecycleObjectPool<CAccountLinkedUserDataLoadAsyncWork>(2)));
   if (!inserted1.second) {
     return false;
   }
-  const auto inserted2 = this->m_pools.insert(std::make_pair(g_accountLinkedUserDataSavePoolName, new (std::nothrow) NRecycleObjectPool<CAccountLinkedUserDataSaveAsyncWork>(2)));
+  const auto inserted2 =
+    this->m_pools.insert(std::make_pair(g_accountLinkedUserDataSavePoolName, new (std::nothrow) NRecycleObjectPool<CAccountLinkedUserDataSaveAsyncWork>(2)));
   if (!inserted2.second) {
     return false;
   }
-  const auto inserted3 = this->m_pools.insert(std::make_pair(g_characterLinkedUserDataLoadPoolName, new (std::nothrow) NRecycleObjectPool<CCharacterLinkedUserDataLoadAsyncWork>(2)));
+  const auto inserted3 = this->m_pools.insert(
+    std::make_pair(g_characterLinkedUserDataLoadPoolName, new (std::nothrow) NRecycleObjectPool<CCharacterLinkedUserDataLoadAsyncWork>(2))
+  );
   if (!inserted3.second) {
     return false;
   }
-  const auto inserted4 = this->m_pools.insert(std::make_pair(g_characterLinkedUserDataSavePoolName, new (std::nothrow) NRecycleObjectPool<CCharacterLinkedUserDataSaveAsyncWork>(2)));
+  const auto inserted4 = this->m_pools.insert(
+    std::make_pair(g_characterLinkedUserDataSavePoolName, new (std::nothrow) NRecycleObjectPool<CCharacterLinkedUserDataSaveAsyncWork>(2))
+  );
   if (!inserted4.second) {
     return false;
   }
@@ -61,15 +67,18 @@ bool CAsyncWorkRecycleObjectPoolMgr::RegisterPools() {
   if (!inserted5.second) {
     return false;
   }
-  const auto inserted6 = this->m_pools.insert(std::make_pair(g_emblemDataDownloadPoolName, new (std::nothrow) NRecycleObjectPool<CEmblemDataDownloadAsyncWork>(2)));
+  const auto inserted6 =
+    this->m_pools.insert(std::make_pair(g_emblemDataDownloadPoolName, new (std::nothrow) NRecycleObjectPool<CEmblemDataDownloadAsyncWork>(2)));
   if (!inserted6.second) {
     return false;
   }
-  const auto inserted7 = this->m_pools.insert(std::make_pair(g_mcStoreInfoBackupLoadPoolName, new (std::nothrow) NRecycleObjectPool<CMCStoreInfoBackupLoadAsyncWork>(2)));
+  const auto inserted7 =
+    this->m_pools.insert(std::make_pair(g_mcStoreInfoBackupLoadPoolName, new (std::nothrow) NRecycleObjectPool<CMCStoreInfoBackupLoadAsyncWork>(2)));
   if (!inserted7.second) {
     return false;
   }
-  const auto inserted8 = this->m_pools.insert(std::make_pair(g_mcStoreInfoBackupSavePoolName, new (std::nothrow) NRecycleObjectPool<CMCStoreInfoBackupSaveAsyncWork>(2)));
+  const auto inserted8 =
+    this->m_pools.insert(std::make_pair(g_mcStoreInfoBackupSavePoolName, new (std::nothrow) NRecycleObjectPool<CMCStoreInfoBackupSaveAsyncWork>(2)));
   if (!inserted8.second) {
     return false;
   }
@@ -89,7 +98,8 @@ bool CAsyncWorkRecycleObjectPoolMgr::RegisterPools() {
   if (!inserted12.second) {
     return false;
   }
-  const auto inserted13 = this->m_pools.insert(std::make_pair(g_changePartyMasterPoolName, new (std::nothrow) NRecycleObjectPool<CChangePartyMasterAsyncWork>(2)));
+  const auto inserted13 =
+    this->m_pools.insert(std::make_pair(g_changePartyMasterPoolName, new (std::nothrow) NRecycleObjectPool<CChangePartyMasterAsyncWork>(2)));
   if (!inserted13.second) {
     return false;
   }

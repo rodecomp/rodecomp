@@ -70,7 +70,10 @@ void CLoginMode::ReceiveBillingInfo(const unsigned char* data) {
   } else if (remainingTime > 0 && packet->remainingFreeTime > 0) {
     const std::uint32_t freeTime = packet->remainingFreeTime;
     const char* message = LookupMessage(MSI_BILLING_BOTH);
-    sprintf(text, message, remainingTime / (60 * 24), remainingTime / minutesPerHour % hoursPerDay, remainingTime % minutesPerHour, freeTime / minutesPerHour, freeTime % minutesPerHour);
+    sprintf(
+      text, message, remainingTime / (60 * 24), remainingTime / minutesPerHour % hoursPerDay, remainingTime % minutesPerHour, freeTime / minutesPerHour,
+      freeTime % minutesPerHour
+    );
   } else if (remainingTime > 0) {
     const char* message = LookupMessage(MSI_BILLING_100);
     // GLOBAL: gl_25064

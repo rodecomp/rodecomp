@@ -42,7 +42,9 @@ CUnhandledExceptionHandler::~CUnhandledExceptionHandler() = default;
 CUnhandledExceptionHandler::CUnhandledExceptionHandler(int (*callback)()) {
   g_unhandledExceptionCallback = callback;
   GetModuleFileNameA(nullptr, g_filename, MAX_PATH);
-  StringFormat(g_moduleBaseName, sizeof(g_moduleBaseName), static_cast<size_t>(-1), "%s", strrchr(g_filename, '\\') ? strrchr(g_filename, '\\') + 1 : g_filename);
+  StringFormat(
+    g_moduleBaseName, sizeof(g_moduleBaseName), static_cast<size_t>(-1), "%s", strrchr(g_filename, '\\') ? strrchr(g_filename, '\\') + 1 : g_filename
+  );
 
   if (strrchr(g_filename, '\\')) {
     *strrchr(g_filename, '\\') = '\0';

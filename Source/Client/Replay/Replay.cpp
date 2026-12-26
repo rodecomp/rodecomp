@@ -233,7 +233,9 @@ std::vector<unsigned char> Replay::BuildMetadata() {
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_BEGIN, nullptr, 0));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SERVICE, &this->header.service, sizeof(this->header.service)));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SERVICE_TYPE, &this->header.serviceType, sizeof(this->header.serviceType)));
-  AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SESSION_SYNC_VALUE, &this->header.sessionSyncValue, sizeof(this->header.sessionSyncValue)));
+  AppendBytes(
+    metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_SESSION_SYNC_VALUE, &this->header.sessionSyncValue, sizeof(this->header.sessionSyncValue))
+  );
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_CHARACTER_NAME, this->header.characterName, sizeof(this->header.characterName)));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_MAP_NAME, this->header.mapName, sizeof(this->header.mapName)));
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_ACCOUNT_ID, &this->header.accountId, sizeof(this->header.accountId)));
@@ -244,7 +246,9 @@ std::vector<unsigned char> Replay::BuildMetadata() {
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_RECORDS, &this->header.records, sizeof(this->header.records)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_FILE_OFFSET, &this->header.fileOffset, sizeof(this->header.fileOffset)));
   AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_OPTIONS, &this->header.options, sizeof(this->header.options)));
-  AppendBytes(metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_CLOSING_SIGNATURE, &this->header.closingSignature, sizeof(this->header.closingSignature)));
+  AppendBytes(
+    metadata, BuildReplayTaggedRecord(REPLAY_CHUNK_METADATA_CLOSING_SIGNATURE, &this->header.closingSignature, sizeof(this->header.closingSignature))
+  );
   AppendBytes(metadata, MakeReplayTaggedRecord(REPLAY_CHUNK_METADATA_END, nullptr, 0));
   return metadata;
 }
@@ -1087,7 +1091,8 @@ bool Replay::SetState(int state) {
   }
   if (state >= REPLAY_STATE_IDLE && state <= REPLAY_STATE_PLAYING_MAP_CHANGE) {
     this->state = state;
-    g_replayAnimationScaling = static_cast<unsigned>(state - REPLAY_STATE_IDLE) <= REPLAY_STATE_RECORDING_MAP_CHANGE - REPLAY_STATE_IDLE ? 0 : g_replayAnimationScaling;
+    g_replayAnimationScaling =
+      static_cast<unsigned>(state - REPLAY_STATE_IDLE) <= REPLAY_STATE_RECORDING_MAP_CHANGE - REPLAY_STATE_IDLE ? 0 : g_replayAnimationScaling;
   } else {
     this->state = REPLAY_STATE_IDLE;
   }

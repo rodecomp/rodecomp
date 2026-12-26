@@ -4635,7 +4635,8 @@ bool CGameActor::FindRoute(int startX, int startY, int fractionX, int fractionY,
   bool found;
   if (g_replayAnimationScaling != 0) {
     scaledSpeed = Replay::Instance().DelayScale() * static_cast<float>(speed);
-    found = g_pathFinder.FindPath(this->routeStartTick, startX, startY, fractionX, fractionY, destX, destY, static_cast<int>(scaledSpeed), route, this->objectType);
+    found =
+      g_pathFinder.FindPath(this->routeStartTick, startX, startY, fractionX, fractionY, destX, destY, static_cast<int>(scaledSpeed), route, this->objectType);
   } else {
     found = g_pathFinder.FindPath(this->routeStartTick, startX, startY, fractionX, fractionY, destX, destY, speed, route, this->objectType);
   }
@@ -5708,7 +5709,9 @@ void CGameActor::SetState(int state, bool resetPosition) {
     break;
   case ST_A_DOWN:
     this->render.sequenceInterval = 5;
-    this->SetAnimationSequence(SPRITE_ACTION_ATTACK, 3, SPRITE_ACTION_ATTACK, 5, SPRITE_ACTION_ATTACK, 7, SPRITE_ACTION_ATTACK, 8, SPRITE_ACTION_ATTACK, 2, 1, 500, 0);
+    this->SetAnimationSequence(
+      SPRITE_ACTION_ATTACK, 3, SPRITE_ACTION_ATTACK, 5, SPRITE_ACTION_ATTACK, 7, SPRITE_ACTION_ATTACK, 8, SPRITE_ACTION_ATTACK, 2, 1, 500, 0
+    );
     break;
   case ST_R_TURN:
     this->render.sequenceInterval = 10;

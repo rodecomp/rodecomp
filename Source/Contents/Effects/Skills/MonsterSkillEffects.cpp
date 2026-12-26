@@ -2498,7 +2498,8 @@ void CNewCloudKillEffect::UpdateMistParticle(CParticle* particle) {
   particle->offsetY -= fall;
   particle->offsetZ += 0.0f;
 
-  particle->position = vector3d{particle->offsetX + this->positionVector.x, particle->offsetY + this->positionVector.y, particle->offsetZ + this->positionVector.z};
+  particle->position =
+    vector3d{particle->offsetX + this->positionVector.x, particle->offsetY + this->positionVector.y, particle->offsetZ + this->positionVector.z};
 
   matrix scale;
   scale.SetScale(particle->scale, particle->scale, 1.0f);
@@ -2647,7 +2648,8 @@ void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
   particle->offsetY -= fall;
   particle->offsetZ += 0.0f;
 
-  particle->position = vector3d{particle->offsetX + this->positionVector.x, particle->offsetY + this->positionVector.y, particle->offsetZ + this->positionVector.z};
+  particle->position =
+    vector3d{particle->offsetX + this->positionVector.x, particle->offsetY + this->positionVector.y, particle->offsetZ + this->positionVector.z};
 
   matrix scale;
   scale.SetScale(particle->scale, particle->scale, 1.0f);

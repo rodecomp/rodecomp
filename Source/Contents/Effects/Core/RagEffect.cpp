@@ -11093,7 +11093,9 @@ void CRagEffect::SnowDrift(char flag) {
     this->lastPrim->slots[index].height[8] = 0.0f;
     this->lastPrim->slots[index].alphaB = 0;
     this->lastPrim->deltaPos = this->deltaPos;
-    this->lastPrim->Get_Angle(this->placement.position.x - this->deltaPos.x, this->placement.position.z - this->deltaPos.z, &this->lastPrim->slots[index].riseAngle);
+    this->lastPrim->Get_Angle(
+      this->placement.position.x - this->deltaPos.x, this->placement.position.z - this->deltaPos.z, &this->lastPrim->slots[index].riseAngle
+    );
     this->lastPrim->slots[index].riseAngle += rand() % 41 + 160;
 
     if (this->lastPrim->slots[index].riseAngle >= 360) {
@@ -16651,7 +16653,8 @@ void CRagEffect::Cloud11Burst(char kind) {
       }
     } else {
       this->lastPrim->slots[slot].alphaT = 1;
-      this->lastPrim->slots[slot].distance = kind == 1 ? static_cast<float>(ClampedRandomAtZero(101)) * 0.01f + 2.5f : static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
+      this->lastPrim->slots[slot].distance =
+        kind == 1 ? static_cast<float>(ClampedRandomAtZero(101)) * 0.01f + 2.5f : static_cast<float>(ClampedRandomAtZero(101)) * 0.03f + 4.5f;
     }
 
     this->lastPrim->slots[slot].riseAngle = static_cast<std::int16_t>(ClampedRandomAtZero(21) + 80);
@@ -23520,26 +23523,30 @@ bool CRagEffect::OnProcess3() {
     break;
   case EF_CRUEL_BITE_LINE:
     {
-      const char* line = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\DR_CRUEL_BITE\\min_cruel_bite_line\\line_red.tga" : "effect\\DRUID\\DR_CRUEL_BITE\\cruel_bite_line\\line_red.tga";
-      const char* black = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\DR_CRUEL_BITE\\min_cruel_bite_line\\line_black.tga" : "effect\\DRUID\\DR_CRUEL_BITE\\cruel_bite_line\\line_black.tga";
-      for (int index = 0; index < 2; ++index) {
-        this->TexturedSwirl(1, black);
-        this->TexturedSwirl(0, black);
-        this->TexturedSwirl(1, line);
-        this->TexturedSwirl(0, line);
-      }
+    const char* line = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\DR_CRUEL_BITE\\min_cruel_bite_line\\line_red.tga"
+                                                                  : "effect\\DRUID\\DR_CRUEL_BITE\\cruel_bite_line\\line_red.tga";
+    const char* black = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\DR_CRUEL_BITE\\min_cruel_bite_line\\line_black.tga"
+                                                                   : "effect\\DRUID\\DR_CRUEL_BITE\\cruel_bite_line\\line_black.tga";
+    for (int index = 0; index < 2; ++index) {
+      this->TexturedSwirl(1, black);
+      this->TexturedSwirl(0, black);
+      this->TexturedSwirl(1, line);
+      this->TexturedSwirl(0, line);
+    }
     }
     break;
   case EF_QUILL_SPEAR_LINE:
     {
-      const char* line = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\AT_QUILL_SPEAR\\min_quill_spear_line\\line_color.tga" : "effect\\DRUID\\AT_QUILL_SPEAR\\quill_spear_line\\line_color.tga";
-      const char* black = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\AT_QUILL_SPEAR\\min_quill_spear_line\\line_black.tga" : "effect\\DRUID\\AT_QUILL_SPEAR\\quill_spear_line\\line_black.tga";
-      for (int index = 0; index < 2; ++index) {
-        this->TexturedSwirl(1, black);
-        this->TexturedSwirl(0, black);
-        this->TexturedSwirl(1, line);
-        this->TexturedSwirl(0, line);
-      }
+    const char* line = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\AT_QUILL_SPEAR\\min_quill_spear_line\\line_color.tga"
+                                                                  : "effect\\DRUID\\AT_QUILL_SPEAR\\quill_spear_line\\line_color.tga";
+    const char* black = g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) ? "effect\\DRUID\\AT_QUILL_SPEAR\\min_quill_spear_line\\line_black.tga"
+                                                                   : "effect\\DRUID\\AT_QUILL_SPEAR\\quill_spear_line\\line_black.tga";
+    for (int index = 0; index < 2; ++index) {
+      this->TexturedSwirl(1, black);
+      this->TexturedSwirl(0, black);
+      this->TexturedSwirl(1, line);
+      this->TexturedSwirl(0, line);
+    }
     }
     break;
   case EF_RG_COIN_BLUE:

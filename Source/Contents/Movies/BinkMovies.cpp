@@ -147,7 +147,9 @@ void NamedBinkMovie::UpdateVolume() {
     }
 
     if (this->radius > nearest) {
-      BinkSetVolume(this->decoder->Handle(), 0, static_cast<int>((static_cast<float>(g_soundMgr->sampleVolume) / this->radius) * (this->radius - nearest)) * 256);
+      BinkSetVolume(
+        this->decoder->Handle(), 0, static_cast<int>((static_cast<float>(g_soundMgr->sampleVolume) / this->radius) * (this->radius - nearest)) * 256
+      );
     } else {
       BinkSetVolume(this->decoder->Handle(), 0, 0);
     }

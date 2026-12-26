@@ -442,7 +442,8 @@ void CLevel150SubEffect::SetColor(short red, short green, short blue) {
 // OFFSET: 0x00B47850
 // FUNCTION: fn_18921
 void CLevel150SubEffect::Init() {
-  const int colors[12][3] = {{105, 105, 255}, {5, 5, 255}, {55, 55, 255}, {155, 155, 255}, {255, 255, 105}, {255, 255, 5}, {255, 255, 55}, {255, 255, 155}, {255, 105, 105}, {255, 5, 5}, {255, 55, 55}, {255, 155, 155}};
+  const int colors[12][3] = {{105, 105, 255}, {5, 5, 255},     {55, 55, 255},   {155, 155, 255}, {255, 255, 105}, {255, 255, 5},
+                             {255, 255, 55},  {255, 255, 155}, {255, 105, 105}, {255, 5, 5},     {255, 55, 55},   {255, 155, 155}};
   const int effectId = this->id;
   for (int ring = 0; ring < 4; ++ring) {
     for (int index = 0; index < 2; ++index) {

@@ -636,7 +636,10 @@ void CEffectPrim::RenderJitterSweeps(matrix& wtm) {
               alpha = this->slots[ec].alphaB - j * 5;
               if (alpha > 0 && ec == 0) {
                 if (this->slots[ec].fullDisplayAngle == 3) {
-                  this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, SafeRandom(51), SafeRandom(26) + 100, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+                  this->RenderTeiRect(
+                    &rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, SafeRandom(51), SafeRandom(26) + 100, 0.0f, 1.0f, 0.0f, 1.0f,
+                    0
+                  );
                 } else {
                   this->RenderTeiRect(&rpCnt, static_cast<short>(alpha), vec2, vec4, vec3, vec1, wtm, 0, 0, 1, 255, j * 3, j * 3, 0.0f, 1.0f, 0.0f, 1.0f, 0);
                 }

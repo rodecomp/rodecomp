@@ -40,11 +40,15 @@ std::string CUIResourceMgr::GetWeaponEffectResourceName(int type, int job, int s
   const char* const suffix = effects[effect];
   if (weaponItem == -1) {
     result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), suffix, g_equipmentResourceExtensions[type]));
+             static_cast<const std::string&>(
+               FormatOwnedString("\\%s_%s%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), suffix, g_equipmentResourceExtensions[type])
+             );
   } else {
     const char* const className = g_session.GetWeaponClassName(weaponItem);
     result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s%s.%s", jobName.c_str(), sexName.c_str(), className, suffix, g_equipmentResourceExtensions[type]));
+             static_cast<const std::string&>(
+               FormatOwnedString("\\%s_%s%s%s.%s", jobName.c_str(), sexName.c_str(), className, suffix, g_equipmentResourceExtensions[type])
+             );
   }
 
   return result;
@@ -71,7 +75,9 @@ std::string CUIResourceMgr::GetWeaponResourceName(int type, int job, int sex, in
       weaponName = name;
     }
     result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob)) +
-      static_cast<const std::string&>(FormatOwnedString("\\%s_%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), g_equipmentResourceExtensions[type]));
+             static_cast<const std::string&>(
+               FormatOwnedString("\\%s_%s%s.%s", jobName.c_str(), sexName.c_str(), weaponName.c_str(), g_equipmentResourceExtensions[type])
+             );
   } else {
     const char* const className = g_session.GetWeaponClassName(weaponItem);
     result = static_cast<const std::string&>(this->GetBodyRacePrefix(spriteJob + JOB_SPRITE_INDEX_OFFSET)) +

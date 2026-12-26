@@ -354,7 +354,9 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
 
         const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
         const float top = static_cast<float>(cell.y * static_cast<double>(this->records[seg].scale) * cell.scaleY * distanceScale + screenY);
-        const float bottom = static_cast<float>(((image->doubleHeight + 1) * image->height + cell.y) * static_cast<double>(this->records[seg].scale) * cell.scaleY * distanceScale + screenY);
+        const float bottom = static_cast<float>(
+          ((image->doubleHeight + 1) * image->height + cell.y) * static_cast<double>(this->records[seg].scale) * cell.scaleY * distanceScale + screenY
+        );
         if (top >= static_cast<float>(g_renderer->viewport.height) || bottom <= 0.0f) {
           continue;
         }
@@ -362,14 +364,18 @@ __declspec(safebuffers) void CEffectPrim::RenderSegmentSprites(matrix& wtm) {
         float left;
         float right;
         if ((cell.mirrored & 1) != 0) {
-          left = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(this->records[seg].scale) * cell.scaleX * distanceScale + screenX);
+          left = static_cast<float>(
+            ((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(this->records[seg].scale) * cell.scaleX * distanceScale + screenX
+          );
           right = static_cast<float>(cell.x * static_cast<double>(this->records[seg].scale) * cell.scaleX * distanceScale + screenX);
           if (right >= static_cast<float>(g_renderer->viewport.width) || left <= 0.0f) {
             continue;
           }
         } else {
           left = static_cast<float>(cell.x * static_cast<double>(this->records[seg].scale) * cell.scaleX * distanceScale + screenX);
-          right = static_cast<float>(((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(this->records[seg].scale) * cell.scaleX * distanceScale + screenX);
+          right = static_cast<float>(
+            ((image->doubleWidth + 1) * image->width + cell.x) * static_cast<double>(this->records[seg].scale) * cell.scaleX * distanceScale + screenX
+          );
           if (left >= static_cast<float>(g_renderer->viewport.width) || right <= 0.0f) {
             continue;
           }
@@ -608,7 +614,9 @@ __declspec(safebuffers) void CEffectPrim::RenderJitterQuads(matrix& wtm) {
 
     switch (this->slots[0].flag1[1]) {
     case JITTER_QUAD_BLUE_GLOW:
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
       this->RenderTeiRect(
         &rpCnt, this->slots[ec].alphaB / 2, vector3d{vec2.x + 0.2f, vec2.y + 0.0f, vec2.z + 0.0f}, vector3d{vec1.x + 0.2f, vec1.y + 0.0f, vec1.z + 0.0f},
         vector3d{vec4.x + 0.2f, vec4.y + 0.0f, vec4.z + 0.0f}, vector3d{vec3.x + 0.2f, vec3.y + 0.0f, vec3.z + 0.0f}, wtm, 0,
@@ -631,7 +639,9 @@ __declspec(safebuffers) void CEffectPrim::RenderJitterQuads(matrix& wtm) {
       );
       break;
     case JITTER_QUAD_WHITE_ADDITIVE:
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 0, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
       this->RenderTeiRect(
         &rpCnt, this->slots[ec].alphaB / 2, vector3d{vec2.x + 0.2f, vec2.y + 0.0f, vec2.z + 0.0f}, vector3d{vec1.x + 0.2f, vec1.y + 0.0f, vec1.z + 0.0f},
         vector3d{vec4.x + 0.2f, vec4.y + 0.0f, vec4.z + 0.0f}, vector3d{vec3.x + 0.2f, vec3.y + 0.0f, vec3.z + 0.0f}, wtm, 0,
@@ -654,7 +664,9 @@ __declspec(safebuffers) void CEffectPrim::RenderJitterQuads(matrix& wtm) {
       );
       break;
     default:
-      this->RenderTeiRect(&rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
+      this->RenderTeiRect(
+        &rpCnt, this->slots[ec].alphaB, vec2, vec1, vec4, vec3, wtm, 1, this->slots[ec].flag1[0], 1, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+      );
       this->RenderTeiRect(
         &rpCnt, this->slots[ec].alphaB / 2, vector3d{vec2.x + 0.2f, vec2.y + 0.0f, vec2.z + 0.0f}, vector3d{vec1.x + 0.2f, vec1.y + 0.0f, vec1.z + 0.0f},
         vector3d{vec4.x + 0.2f, vec4.y + 0.0f, vec4.z + 0.0f}, vector3d{vec3.x + 0.2f, vec3.y + 0.0f, vec3.z + 0.0f}, wtm, 0,

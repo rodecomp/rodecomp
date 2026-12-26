@@ -47,7 +47,9 @@ void CGameMode::ReceiveEmblem(std::uint16_t state, std::uint32_t guild, std::uin
     break;
   case EMBLEM_RECEIVE_DATA:
     if (guild == manager->m_receivedEmblem.guildId && revision == manager->m_receivedEmblem.version) {
-      manager->m_receivedEmblem.data.insert(manager->m_receivedEmblem.data.end(), reinterpret_cast<const char*>(bytes), reinterpret_cast<const char*>(bytes) + size);
+      manager->m_receivedEmblem.data.insert(
+        manager->m_receivedEmblem.data.end(), reinterpret_cast<const char*>(bytes), reinterpret_cast<const char*>(bytes) + size
+      );
     }
     break;
   case EMBLEM_RECEIVE_END:

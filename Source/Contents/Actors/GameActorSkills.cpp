@@ -676,12 +676,21 @@ void CGameActor::SpawnDamageDigits(int, int damage, std::uint32_t color, int typ
     effect->SendMsg(nullptr, AM_SETMASTERGID, static_cast<std::uint32_t>(this->render.accountId), type, 0, 0, 0, 0);
     if (value >= 100000000 && g_session.m_damageMillionUnit == 2) {
       if (index == 0) {
-        effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 + 4), 0, 0, 0);
+        effect->SendMsg(
+          nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it),
+          static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 + 4), 0, 0, 0
+        );
       } else {
-        effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 - index * 8), 0, 0, 0);
+        effect->SendMsg(
+          nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it),
+          static_cast<std::uint32_t>((static_cast<int>(digits.size()) - 1) * 3 - index * 8), 0, 0, 0
+        );
       }
     } else {
-      effect->SendMsg(nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it), static_cast<std::uint32_t>((static_cast<int>(digits.size()) - index * 2) * 4 - 4), 0, 0, 0);
+      effect->SendMsg(
+        nullptr, AM_SETPOS2, reinterpret_cast<std::intptr_t>(&this->placement.position), static_cast<int>(*it),
+        static_cast<std::uint32_t>((static_cast<int>(digits.size()) - index * 2) * 4 - 4), 0, 0, 0
+      );
     }
     effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
     effect->render.useGroundLighting = 0;
@@ -1336,7 +1345,9 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
         }
       }
 
-      ActorDamageMessage message(0x60, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level, speed, skillId);
+      ActorDamageMessage message(
+        0x60, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level, speed, skillId
+      );
       target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
       return true;
     }
@@ -1358,7 +1369,10 @@ bool CGameActor::SendSplashEndureSkillDamage(CGameActor* target, int skillId, in
   if (target != nullptr) {
     if (!this->IsSkillWithoutAction(skillId)) {
       unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
-      ActorDamageMessage message(0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f, skillId);
+      ActorDamageMessage message(
+        0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f,
+        skillId
+      );
       target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
       return true;
     }

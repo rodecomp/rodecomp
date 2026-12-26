@@ -170,7 +170,8 @@ void EffectResourceSwitcher::OnProcess() {
   this->sourceName = this->targetName;
   this->targetName = "";
   CEffectMgr* effectMgr = g_effectMgr;
-  this->effect = static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
+  this->effect =
+    static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
   this->active = 0;
   if (previous) {
     previous->EndLoop(0);
@@ -272,7 +273,8 @@ void EffectResourceSwitcher::Switch() {
   this->sourceName = this->targetName;
   this->targetName = "";
   CEffectMgr* effectMgr = g_effectMgr;
-  this->effect = static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
+  this->effect =
+    static_cast<CEZ2STREffectEx*>(effectMgr->Spawn(0, CEZ2STREffectMgr::GetInstance()->EffectId(this->sourceName), this->spawnPosition, 0, -1, 0, 0));
   this->active = 0;
   if (previous) {
     previous->EndLoop(0);
