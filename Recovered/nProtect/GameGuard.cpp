@@ -59,6 +59,6 @@ int CheckNPGameMon() {
 
 // OFFSET: 0x00E92780
 // STUB: fn_25535
-const char* sub_E92780() {
+const char* GetGameMonInfo() {
   return nullptr;
 }

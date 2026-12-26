@@ -207,11 +207,11 @@ const char* CNProtectGameGuardMgr::GetInfo() {
     return OBFUSCATE_TEXT("unknown", 0xCB1D253B7FE1F563ULL);
   }
 
-  if (sub_E92780() == nullptr) {
+  if (GetGameMonInfo() == nullptr) {
     return OBFUSCATE_TEXT("unknown", 0x7115D9F973F913C9ULL);
   }
 
-  return sub_E92780();
+  return GetGameMonInfo();
 }
 
 // OFFSET: 0x0076D840
