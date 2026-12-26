@@ -383,7 +383,7 @@ CSurfaceWallpaperDX7::CSurfaceWallpaperDX7(DeviceOwnerDX7& owner, int width, int
 // OFFSET: 0x00543990
 // FUNCTION: fn_01806
 void CSurfaceWallpaperDX7::Upload(int, int, int width, int height, const std::uint32_t* pixels, int, int) {
-  CSurfaceDX7 temporary(*this->m_owner, width, height);
-  temporary.Upload(0, 0, width, height, pixels, 0, 0);
-  this->m_surface->Blt(nullptr, temporary.m_surface, nullptr, DDBLT_WAIT, nullptr);
+  CSurfaceDX7 temporarySurface(*this->m_owner, width, height);
+  temporarySurface.Upload(0, 0, width, height, pixels, 0, 0);
+  this->m_surface->Blt(nullptr, temporarySurface.m_surface, nullptr, DDBLT_WAIT, nullptr);
 }

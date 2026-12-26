@@ -3887,8 +3887,8 @@ void CLoginMode::OnChangeState(int value) {
         std::memcpy(buffer + offsetof(SsoLoginPacket, token), g_session.m_loginToken, tokenLength);
         GetRagConnection().Send(packet.length, &buffer);
       }
-      UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
-      tempWaitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+      UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+      waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
     } else {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {
@@ -3926,8 +3926,8 @@ void CLoginMode::OnChangeState(int value) {
     packet.userLevel = g_session.m_userLevel;
     packet.sex = static_cast<unsigned char>(g_session.m_sex);
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-    UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
-    tempWaitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+    UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+    waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
     CAccountLinkedUserDataMgr* userDataMgr = g_accountLinkedUserDataMgr;
     userDataMgr->Load(g_session.m_aid, g_session.m_worldName);
     break;
@@ -3972,8 +3972,8 @@ void CLoginMode::OnChangeState(int value) {
     } else {
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
     }
-    UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
-    tempWaitWnd->SetMessage(LookupMessage(MSI_DELETING_CHARACTER), 17, 1);
+    UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+    waitWindow->SetMessage(LookupMessage(MSI_DELETING_CHARACTER), 17, 1);
     break;
   }
   case LOGIN_STATE_REQUEST_SELECT_CHARACTER: {
@@ -3984,8 +3984,8 @@ void CLoginMode::OnChangeState(int value) {
     packet.slot = g_charInfo.slot;
     g_cashEmotionMgr->ClearOwnedPacks();
     GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
-    UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
-    tempWaitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+    UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+    waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
     break;
   }
   case LOGIN_STATE_CONNECT_ZONE_SERVER: {
@@ -4020,8 +4020,8 @@ void CLoginMode::OnChangeState(int value) {
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
       g_session.SetOption(SESSION_OPTION_ZONE_ENTER_PENDING, 1);
       GetRagConnection().SetBlock(1);
-      UIWaitWnd* tempWaitWnd = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
-      tempWaitWnd->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
+      UIWaitWnd* waitWindow = static_cast<UIWaitWnd*>(g_windowMgr.EnsureWindow(WID_WAITWND));
+      waitWindow->SetMessage(LookupMessage(MSI_WAITING_RESPONSE_FROM_SERVER), 16, 1);
     } else {
       GetRagConnection().Close();
       if (g_windowMgr.Confirm(LookupMessage(MSI_SERVER_CONNECTION_FAILED), 1, true, true, 0, "메시지", 280, 120, 0) != ID_CONNECTION_FAILED_UNUSED_269) {

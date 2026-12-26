@@ -305,20 +305,20 @@ typedef unsigned char byte;
     if (pass_no != 0) {                                                                                                                                        \
       key_schedule                                                                                                                                             \
     }                                                                                                                                                          \
-    pass(a0, a1, b0, b1, c0, c1, (pass_no == 0 ? 5 : pass_no == 1 ? 7 : 9)) tmpa = a0;                                                                         \
+    pass(a0, a1, b0, b1, c0, c1, (pass_no == 0 ? 5 : pass_no == 1 ? 7 : 9)) swapValue = a0;                                                                         \
     a0 = c0;                                                                                                                                                   \
     c0 = b0;                                                                                                                                                   \
-    b0 = tmpa;                                                                                                                                                 \
-    tmpa = a1;                                                                                                                                                 \
+    b0 = swapValue;                                                                                                                                                 \
+    swapValue = a1;                                                                                                                                                 \
     a1 = c1;                                                                                                                                                   \
     c1 = b1;                                                                                                                                                   \
-    b1 = tmpa;                                                                                                                                                 \
+    b1 = swapValue;                                                                                                                                                 \
   }                                                                                                                                                            \
   feedforward
 
 #define tiger_compress_macro(str, state)                                                                                                                       \
   {                                                                                                                                                            \
-    register word32 a0, a1, b0, b1, c0, c1, tmpa;                                                                                                              \
+    register word32 a0, a1, b0, b1, c0, c1, swapValue;                                                                                                              \
     word32 aa0, aa1, bb0, bb1, cc0, cc1;                                                                                                                       \
     word32 x00, x01, x10, x11, x20, x21, x30, x31, x40, x41, x50, x51, x60, x61, x70, x71;                                                                     \
     register word32 roundLo, roundHi, mulLo, mulHi, addend, carry;                                                                                              \

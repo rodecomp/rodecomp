@@ -1079,21 +1079,21 @@ unsigned int GPakEx::GOST::Base::KeyLength() const {
 // OFFSET: 0x0065A760
 // FUNCTION: fn_46752
 __declspec(noinline) void GPakEx::IDEA::Base::DeKey() {
-  FixedSecureBlock<std::uint32_t, 6 * ROUNDS + 4> tempkey;
+  FixedSecureBlock<std::uint32_t, 6 * ROUNDS + 4> inverseKey;
   unsigned int i;
   for (i = 0; i < ROUNDS; ++i) {
-    tempkey[i * 6 + 0] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 0]);
-    tempkey[i * 6 + 1] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 1 + (i > 0)]);
-    tempkey[i * 6 + 2] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 2 - (i > 0)]);
-    tempkey[i * 6 + 3] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 3]);
-    tempkey[i * 6 + 4] = this->m_key[(ROUNDS - i) * 6 - 2];
-    tempkey[i * 6 + 5] = this->m_key[(ROUNDS - i) * 6 - 1];
+    inverseKey[i * 6 + 0] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 0]);
+    inverseKey[i * 6 + 1] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 1 + (i > 0)]);
+    inverseKey[i * 6 + 2] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 2 - (i > 0)]);
+    inverseKey[i * 6 + 3] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 3]);
+    inverseKey[i * 6 + 4] = this->m_key[(ROUNDS - i) * 6 - 2];
+    inverseKey[i * 6 + 5] = this->m_key[(ROUNDS - i) * 6 - 1];
   }
-  tempkey[i * 6 + 0] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 0]);
-  tempkey[i * 6 + 1] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 1]);
-  tempkey[i * 6 + 2] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 2]);
-  tempkey[i * 6 + 3] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 3]);
-  this->m_key = tempkey;
+  inverseKey[i * 6 + 0] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 0]);
+  inverseKey[i * 6 + 1] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 1]);
+  inverseKey[i * 6 + 2] = IdeaAddInv(this->m_key[(ROUNDS - i) * 6 + 2]);
+  inverseKey[i * 6 + 3] = IdeaMulInv(this->m_key[(ROUNDS - i) * 6 + 3]);
+  this->m_key = inverseKey;
 }
 
 // OFFSET: 0x0065A920
