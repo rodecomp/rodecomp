@@ -237,7 +237,9 @@ void UITextViewer::Paint() {
   if (this->plainTextMode == 0) {
     for (index = first; index < end; ++index) {
       if (this->outline != 0) {
-        this->DrawOutlinedColoredText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), this->lines[index].size(), color, this->backgroundColor, 0, 12, this->bold);
+        this->DrawOutlinedColoredText(
+          3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), this->lines[index].size(), color, this->backgroundColor, 0, 12, this->bold
+        );
       } else {
         this->DrawColoredText(3, (index - first) * this->lineHeight + 4, this->lines[index].c_str(), this->lines[index].size(), color, 0, 12, false);
       }

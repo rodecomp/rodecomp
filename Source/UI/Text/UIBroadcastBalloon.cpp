@@ -80,7 +80,10 @@ void UIBroadcastBalloon::DrawTransBox() {
   for (const auto& entry : this->m_messages) {
     for (const BroadcastBalloonMessage& message : entry.second) {
       if (message.lines.size() != 0) {
-        DrawAlphaRectangle(this->geometry.x + backgroundInset + (this->geometry.width - message.width) / 2, this->geometry.y + backgroundInset + y, message.width - backgroundExtentReduction, message.height - backgroundExtentReduction, message.backgroundColor);
+        DrawAlphaRectangle(
+          this->geometry.x + backgroundInset + (this->geometry.width - message.width) / 2, this->geometry.y + backgroundInset + y,
+          message.width - backgroundExtentReduction, message.height - backgroundExtentReduction, message.backgroundColor
+        );
         y += message.height + messageSpacing;
       }
     }
@@ -121,7 +124,9 @@ void UIBroadcastBalloon::Paint() {
         this->DrawRoundedOutline(x, y, message.width, message.height, 0xFF5C5C5C);
         y += lineSpacing;
         for (const BroadcastBalloonLine& line : message.lines) {
-          this->DrawShadowedText(x + horizontalTextPadding, y, line.text.c_str(), 0, line.color, line.outlineColor, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0);
+          this->DrawShadowedText(
+            x + horizontalTextPadding, y, line.text.c_str(), 0, line.color, line.outlineColor, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0
+          );
           int lineHeight = this->TextHeight(line.text.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, message.fontHeight, 0, 0);
           y += lineSpacing + lineHeight;
         }

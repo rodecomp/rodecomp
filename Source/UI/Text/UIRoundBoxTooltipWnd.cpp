@@ -76,7 +76,10 @@ void UIColoringTextViewer::Paint() {
   }
 
   for (int index = first; index < static_cast<int>(end); ++index) {
-    this->DrawColoredText(3, this->lineHeight * (index - first) + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), this->color, TEXT_FONT_FAMILY_DEFAULT, 12, false);
+    this->DrawColoredText(
+      3, this->lineHeight * (index - first) + 4, this->lines[index].c_str(), static_cast<unsigned>(this->lines[index].size()), this->color,
+      TEXT_FONT_FAMILY_DEFAULT, 12, false
+    );
   }
 }
 
