@@ -150,8 +150,8 @@ bool UIWindowMgr::OpensWhisperWindow(bool isFriend) {
 // FUNCTION: fn_17203
 bool UIWindowMgr::HasPendingDialog() {
   return this->exchangeAcceptWnd || this->joinPartyAcceptWnd || this->coupleAcceptWnd || this->starPlaceAcceptWnd || this->mixAcceptWnd || this->yourItemWnd ||
-         this->babyAcceptWnd || this->babyAcceptWnd2 || this->joinGuildAcceptWnd || this->allyGuildAcceptWnd || this->joinFriendAcceptWnd || this->sayDialogWnd ||
-         this->sayDialogOverlayWnd;
+         this->babyAcceptWnd || this->babyAcceptWnd2 || this->joinGuildAcceptWnd || this->allyGuildAcceptWnd || this->joinFriendAcceptWnd ||
+         this->sayDialogWnd || this->sayDialogOverlayWnd;
 }
 
 // INLINED

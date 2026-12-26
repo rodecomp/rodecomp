@@ -2239,7 +2239,8 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
       this->SendMsg(MM_QUIT, 0, 0, 0, 0);
     } else {
       g_windowMgr.Confirm(
-        FormatOwnedString(LookupMessage(MSI_SECOND_PASSWORD_LOGIN_FAILED), 3 - this->passwordRetryCount).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0
+        FormatOwnedString(LookupMessage(MSI_SECOND_PASSWORD_LOGIN_FAILED), 3 - this->passwordRetryCount).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280,
+        120, 0
       );
     }
     break;
@@ -3410,7 +3411,8 @@ int CLoginMode::SendMsg(int event, int argument1, int argument2, int argument3, 
       ConnectionEndpoint endpoint;
       wsprintfA(
         endpoint.address, OBFUSCATE_KEY("%d.%d.%d.%d", 0xF161095D0DE18F95ULL).Text(), servers[this->selectedServer].address.ip & 0xFF,
-        (servers[this->selectedServer].address.ip >> 8) & 0xFF, (servers[this->selectedServer].address.ip >> 16) & 0xFF, servers[this->selectedServer].address.ip >> 24
+        (servers[this->selectedServer].address.ip >> 8) & 0xFF, (servers[this->selectedServer].address.ip >> 16) & 0xFF,
+        servers[this->selectedServer].address.ip >> 24
       );
       endpoint.port = servers[this->selectedServer].address.port;
       StringFormat(

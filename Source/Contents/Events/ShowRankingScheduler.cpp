@@ -156,7 +156,8 @@ void CShowRankingScheduler::Show() {
 
     g_windowMgr.SendNotice(
       UIM_PUSHINTOCHATHISTORY,
-      reinterpret_cast<std::intptr_t>(FormatOwnedString("[ %2d ] %s  :  %4d POINT", index + 1, name.c_str(), this->rankingData.points[index]).c_str()), background, 0, 0, 0
+      reinterpret_cast<std::intptr_t>(FormatOwnedString("[ %2d ] %s  :  %4d POINT", index + 1, name.c_str(), this->rankingData.points[index]).c_str()),
+      background, 0, 0, 0
     );
   }
 

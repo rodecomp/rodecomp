@@ -102,8 +102,8 @@ void CPartialShutDownSchedule::Process(const std::uint64_t& now) {
       char text[256];
       std::memset(text, 0, 255);
       std::sprintf(
-        text, LookupMessage(MSI_SHOUTDOWN_TIME), this->endTime->Year(), this->endTime->Month(), this->endTime->Day(), this->endTime->Hour(), this->endTime->Minute(),
-        this->endTime->Second()
+        text, LookupMessage(MSI_SHOUTDOWN_TIME), this->endTime->Year(), this->endTime->Month(), this->endTime->Day(), this->endTime->Hour(),
+        this->endTime->Minute(), this->endTime->Second()
       );
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
       ++this->noticeIndex;

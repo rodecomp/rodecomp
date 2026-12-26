@@ -83,7 +83,8 @@ void UINavigationWnd::OnCreate(int width, int height) {
   path += "navigation_interface\\";
 
   const char* tooltips[6] = {
-    LookupMessage(MSI_NAVIGATION_SEARCH), LookupMessage(MSI_NAVIGATION_TARGETGO), LookupMessage(MSI_NAVIGATION_ROUTEINFO), LookupMessage(MSI_NAVIGATION_SEARCHINFO), LookupMessage(MSI_NAVIGATION_VIEWCHANGE), LookupMessage(MSI_NAVIGATION_LIGHTCHANGE),
+    LookupMessage(MSI_NAVIGATION_SEARCH),     LookupMessage(MSI_NAVIGATION_TARGETGO),   LookupMessage(MSI_NAVIGATION_ROUTEINFO),
+    LookupMessage(MSI_NAVIGATION_SEARCHINFO), LookupMessage(MSI_NAVIGATION_VIEWCHANGE), LookupMessage(MSI_NAVIGATION_LIGHTCHANGE),
   };
   const char* names[6] = {"NaviSearch", "NaviStart", "NaviRoute", "NaviList", "Navisyschange2", "navifolder"};
   const int ids[6] = {ID_SEARCH, ID_OK, ID_BUTTON1, ID_BUTTON2, ID_CHARGE, NAVI_BUTTON_DATA};
@@ -654,8 +655,8 @@ void UINavigationWnd::Paint() {
   if (g_navigationManager.previewTexture != nullptr) {
     const float scale = static_cast<float>(size) / static_cast<float>(g_navigationManager.previewTexture->Width());
     this->geometry.surface->DrawScaledSurface(
-      mapX, mapY, size, size, g_navigationManager.previewTexture, g_navigationManager.previewTexture->Width(), g_navigationManager.previewTexture->Height(), scale, scale, 0xFFFFFFFFu, false, 0, 0, 0,
-      0
+      mapX, mapY, size, size, g_navigationManager.previewTexture, g_navigationManager.previewTexture->Width(), g_navigationManager.previewTexture->Height(),
+      scale, scale, 0xFFFFFFFFu, false, 0, 0, 0, 0
     );
   }
 

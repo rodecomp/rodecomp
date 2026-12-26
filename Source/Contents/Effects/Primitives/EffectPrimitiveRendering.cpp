@@ -6024,8 +6024,8 @@ void CEffectPrim::RenderOrbitIcons(matrix& wtm, float scale, unsigned char red, 
       vec3.y -= this->slots[ec].height[20];
       vec4.y -= this->slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[1])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[2]), 0, red, green, blue,
-        0.0f, 1.0f, 0.0f, 1.0f, 2
+        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[1])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[2]),
+        0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->slots[ec].height[7] - this->slots[0].alphaT);
       if (this->slots[ec].height[6] == 0.0f || this->slots[ec].height[6] == 2.0f) {
@@ -6057,8 +6057,8 @@ void CEffectPrim::RenderOrbitIcons(matrix& wtm, float scale, unsigned char red, 
       vec3.y -= this->slots[ec].height[20];
       vec4.y -= this->slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[5])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[6]), 0, red, green, blue,
-        0.0f, 1.0f, 0.0f, 1.0f, 2
+        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[5])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[6]),
+        0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->slots[ec].height[11] - this->slots[0].alphaT);
       if (this->slots[ec].height[10] == 0.0f || this->slots[ec].height[10] == 2.0f) {
@@ -6090,8 +6090,8 @@ void CEffectPrim::RenderOrbitIcons(matrix& wtm, float scale, unsigned char red, 
       vec3.y -= this->slots[ec].height[20];
       vec4.y -= this->slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[9])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[10]), 0, red, green, blue,
-        0.0f, 1.0f, 0.0f, 1.0f, 2
+        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[9])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[10]),
+        0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 2
       );
       dif = static_cast<int>(this->slots[ec].height[15] - this->slots[0].alphaT);
       if (this->slots[ec].height[14] == 0.0f || this->slots[ec].height[14] == 2.0f) {
@@ -6123,8 +6123,8 @@ void CEffectPrim::RenderOrbitIcons(matrix& wtm, float scale, unsigned char red, 
       vec3.y -= this->slots[ec].height[20];
       vec4.y -= this->slots[ec].height[20];
       this->RenderTeiRect(
-        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[13])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[14]), 0, red, green, blue,
-        0.0f, 1.0f, 0.0f, 1.0f, 2
+        &rpCnt, static_cast<short>(static_cast<int>(this->slots[ec].height[13])), vec1, vec2, vec3, vec4, wtm, 0, static_cast<char>(this->slots[ec].height[14]),
+        0, red, green, blue, 0.0f, 1.0f, 0.0f, 1.0f, 2
       );
     }
   }

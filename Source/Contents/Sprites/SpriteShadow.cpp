@@ -35,7 +35,8 @@ RenderPrimitive* CCharacterRender::DrawShadow(const float* matrix, float scale) 
     g_renderer->ProjectViewport(&position.x, matrix, &screenX, &screenY, &reciprocalDepth);
   } else {
     g_renderer->ProjectViewportCentered(
-      &position.x, matrix, &screenX, &screenY, &reciprocalDepth, static_cast<float>(this->viewportWidth) + this->viewportOffsetX, static_cast<float>(this->viewportHeight) + this->viewportOffsetY
+      &position.x, matrix, &screenX, &screenY, &reciprocalDepth, static_cast<float>(this->viewportWidth) + this->viewportOffsetX,
+      static_cast<float>(this->viewportHeight) + this->viewportOffsetY
     );
   }
   const float distanceScale = g_renderer->ScaleDistance(reciprocalDepth);

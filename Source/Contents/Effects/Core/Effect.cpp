@@ -21,8 +21,8 @@
 // OFFSET: 0x00B4DAE0
 // FUNCTION: fn_18979
 CEffect::CEffect(int value)
-    : id(value), position{0.0f, 0.0f, 0.0f}, sourcePosition{0.0f, 0.0f, 0.0f}, actor(0), sourceActor(0), frame(0), effectLifetime(60), effectArgument(1), outsideRange(0), range(130),
-      effectLevel(-1) {
+    : id(value), position{0.0f, 0.0f, 0.0f}, sourcePosition{0.0f, 0.0f, 0.0f}, actor(0), sourceActor(0), frame(0), effectLifetime(60), effectArgument(1),
+      outsideRange(0), range(130), effectLevel(-1) {
   this->retained = 0;
   this->forceRender = 0;
   this->headAttached = 0;

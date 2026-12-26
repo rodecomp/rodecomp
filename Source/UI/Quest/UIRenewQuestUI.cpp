@@ -1231,8 +1231,8 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
 // OFFSET: 0x00A659B0
 // FUNCTION: fn_16597
 RenewQuestUI::CUIQuestItem::CUIQuestItem()
-    : CUIListItem(), icon(nullptr), titleText(nullptr), descriptionText(nullptr), simpleViewCheckBox(nullptr), activeCheckBox(nullptr), questType(RENEW_QUEST_LIST_PROGRESS),
-      questId(0), pressed(0), baseX(0), baseY(0) {
+    : CUIListItem(), icon(nullptr), titleText(nullptr), descriptionText(nullptr), simpleViewCheckBox(nullptr), activeCheckBox(nullptr),
+      questType(RENEW_QUEST_LIST_PROGRESS), questId(0), pressed(0), baseX(0), baseY(0) {
 }
 
 // OFFSET: 0x00A65A70

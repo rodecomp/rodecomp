@@ -303,9 +303,9 @@ void UIRodexComposeWnd::OnRBtnDown(int x, int y) {
 // OFFSET: 0x007FEDD0
 // FUNCTION: fn_09992
 UIRodexComposeWnd::UIRodexComposeWnd()
-    : UIFrameWnd(0), m_recipientEdit(nullptr), m_confirmedRecipientEdit(nullptr), m_confirmRecipientButton(nullptr), m_recipientLevelText(nullptr), m_recipientJobText(nullptr),
-      m_recipientIdText(nullptr), m_recipientId(0), m_titleEdit(nullptr), m_contents(nullptr), m_sendButton(nullptr), m_zeny(nullptr), m_reservedStateA(0),
-      m_reservedStateB(0) {
+    : UIFrameWnd(0), m_recipientEdit(nullptr), m_confirmedRecipientEdit(nullptr), m_confirmRecipientButton(nullptr), m_recipientLevelText(nullptr),
+      m_recipientJobText(nullptr), m_recipientIdText(nullptr), m_recipientId(0), m_titleEdit(nullptr), m_contents(nullptr), m_sendButton(nullptr),
+      m_zeny(nullptr), m_reservedStateA(0), m_reservedStateB(0) {
   this->m_tagCtrl = nullptr;
   this->m_tax = 0;
   this->m_itemIndex = 0;

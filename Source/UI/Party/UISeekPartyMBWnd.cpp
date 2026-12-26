@@ -276,8 +276,9 @@ void UISeekPartyMBWnd::ShowJobCategory(int category) {
 // OFFSET: 0x00911EE0
 // FUNCTION: fn_12524
 UISeekPartyMBWnd::UISeekPartyMBWnd()
-    : UIFrameWnd(0), m_titleText(nullptr), m_levelText(nullptr), mapLabel(nullptr), jobLabel(nullptr), m_levelEdit(nullptr), m_regionCombo(nullptr), m_mapCombo(nullptr), m_jobCategoryCombo(nullptr),
-      m_jobChecks(), m_regionMaps(), cancelButton(nullptr), confirmButton(nullptr), m_jobCategory(-1), m_mapIndex(0), m_restoreHeight(0), m_minimized(0) {
+    : UIFrameWnd(0), m_titleText(nullptr), m_levelText(nullptr), mapLabel(nullptr), jobLabel(nullptr), m_levelEdit(nullptr), m_regionCombo(nullptr),
+      m_mapCombo(nullptr), m_jobCategoryCombo(nullptr), m_jobChecks(), m_regionMaps(), cancelButton(nullptr), confirmButton(nullptr), m_jobCategory(-1),
+      m_mapIndex(0), m_restoreHeight(0), m_minimized(0) {
 }
 
 // OFFSET: 0x009146D0

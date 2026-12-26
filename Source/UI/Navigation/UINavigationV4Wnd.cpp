@@ -230,8 +230,8 @@ void UINavigationV4Wnd::DrawMapTexture(int x, int y, int size) {
     this->FillRegion(x, y, size, size, 0);
     const float scale = static_cast<float>(size) / static_cast<float>(g_navigationManager.previewTexture->Width());
     this->geometry.surface->DrawScaledSurface(
-      x, y, size, size, g_navigationManager.previewTexture, g_navigationManager.previewTexture->Width(), g_navigationManager.previewTexture->Height(), scale, scale, 0xFFFFFFFFu, false, 0, 0, 0,
-      0
+      x, y, size, size, g_navigationManager.previewTexture, g_navigationManager.previewTexture->Width(), g_navigationManager.previewTexture->Height(), scale,
+      scale, 0xFFFFFFFFu, false, 0, 0, 0, 0
     );
   }
 }

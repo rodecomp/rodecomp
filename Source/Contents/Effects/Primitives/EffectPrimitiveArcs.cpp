@@ -530,12 +530,12 @@ void CEffectPrim::RenderGroundSquareBlend(matrix& wtm) {
     }
 
     this->RenderTeiRect(
-      &rpCnt, alpha, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f,
-      1.0f, 0
+      &rpCnt, alpha, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 0, 0, 255, 255, 255, 0.0f,
+      1.0f, 0.0f, 1.0f, 0
     );
     this->RenderTeiRect(
-      &rpCnt, 255 - alpha, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 1, 0, 255, 255, 255, 0.0f, 1.0f,
-      0.0f, 1.0f, 0
+      &rpCnt, 255 - alpha, this->slots[ec].vecBPre, this->slots[ec].vecBNow, this->slots[ec].vecTNow, this->slots[ec].vecTPre, wtm, 1, 1, 0, 255, 255, 255,
+      0.0f, 1.0f, 0.0f, 1.0f, 0
     );
   }
 }
@@ -897,8 +897,10 @@ void CEffectPrim::RenderFanTrail(matrix& wtm) {
 
       if (dist > 0.0f) {
         this->RenderTeiRect(
-          &rpCnt, this->slots[ec].alphaB, vector3d{backRight.x + offX, backRight.y + 0.0f, backRight.z + offZ}, vector3d{left.x + offX, left.y + 0.0f, left.z + offZ}, vector3d{right.x + offX, right.y + 0.0f, right.z + offZ}, vector3d{backLeft.x + offX, backLeft.y + 0.0f, backLeft.z + offZ}, wtm, 0,
-          static_cast<unsigned char>(this->slots[ec].height[1]), 0, 105, 105, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0
+          &rpCnt, this->slots[ec].alphaB, vector3d{backRight.x + offX, backRight.y + 0.0f, backRight.z + offZ},
+          vector3d{left.x + offX, left.y + 0.0f, left.z + offZ}, vector3d{right.x + offX, right.y + 0.0f, right.z + offZ},
+          vector3d{backLeft.x + offX, backLeft.y + 0.0f, backLeft.z + offZ}, wtm, 0, static_cast<unsigned char>(this->slots[ec].height[1]), 0, 105, 105, 255,
+          0.0f, 1.0f, 0.0f, 1.0f, 0
         );
       }
     }

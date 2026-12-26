@@ -180,8 +180,8 @@ void FuncDrawWNDChar::DrawLayer(int layer, const SpriteLayerResources& resource,
 
   if (clip <= top) {
     this->m_window->geometry.surface->DrawSurface(
-      left, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - __min(this->m_y + cell.y + y, 0)), image->width, image->height + clip,
-      cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
+      left, top, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f - __min(this->m_y + cell.y + y, 0)), image->width,
+      image->height + clip, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
     );
   }
 }

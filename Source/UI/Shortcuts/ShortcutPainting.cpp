@@ -32,7 +32,9 @@ namespace {
   // INLINED
   void DrawGradeIcon(UIWindow& window, int x, int y, const ITEM_INFO& item) {
     window.DrawBitmap(
-      x, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))), true
+      x, y,
+      static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", item.grade).c_str()))),
+      true
     );
   }
 

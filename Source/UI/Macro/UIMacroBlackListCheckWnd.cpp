@@ -147,8 +147,9 @@ void UIMacroBlackListCheckWnd::Paint() {
   const unsigned remainingMin = remainingSec / 60u;
   if (remainingSec < 60u) {
     this->DrawAlignedText(
-      0x4F, 0xA4, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_REMAIN_TIME), 0, static_cast<int>(remainingMin), static_cast<int>(remainingSec)).c_str(), 0xA2, 6, 0xFF, 0, 0,
-      0xD, 1, 0
+      0x4F, 0xA4,
+      FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_REMAIN_TIME), 0, static_cast<int>(remainingMin), static_cast<int>(remainingSec)).c_str(),
+      0xA2, 6, 0xFF, 0, 0, 0xD, 1, 0
     );
   } else {
     this->DrawAlignedText(79, 164, FormatOwnedString(LookupMessage(MSI_MACRO_BLACKLIST_USER_CHCEK_REMAIN_TIME), 0, 0, 0).c_str(), 162, 6, 0xFF, 0, 0, 13, 1, 0);

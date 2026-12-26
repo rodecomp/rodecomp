@@ -196,9 +196,9 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
 
   for (auto iconIt = g_session.m_alternateCooldownIcons.begin(); iconIt != g_session.m_alternateCooldownIcons.end(); ++iconIt) {
     const ShortcutCooldownIcon& icon = *iconIt;
-    if (icon.id == start->id &&
-        std::find_if(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end(), [&](const ShortcutCooldownRecord& record) { return record.id == icon.id; }) ==
-          g_session.m_requestTimers.end()) {
+    if (icon.id == start->id && std::find_if(g_session.m_requestTimers.begin(), g_session.m_requestTimers.end(), [&](const ShortcutCooldownRecord& record) {
+                                  return record.id == icon.id;
+                                }) == g_session.m_requestTimers.end()) {
       value.alternate.push_back(CooldownState(icon.slot, icon.x, icon.y, start->duration, value.end - start->duration, 0, 0));
       g_session.m_requestTimers.push_back(value);
     }
@@ -207,7 +207,8 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
 
 // INLINED
 __forceinline void PaintCooldowns(
-  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values, int limit, const int& x, const int& y, CCooltimerMgr* const& owner
+  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values,
+  int limit, const int& x, const int& y, CCooltimerMgr* const& owner
 ) {
   const std::uint32_t now = CooldownNow();
 
@@ -615,7 +616,8 @@ void UISelCharForUServerWnd::Paint() {
         int syncedFrame = 0;
         const ActionFrame* synced = g_session.GetSyncedFrame(
           static_cast<CActRes*>(ResourceMgr::Instance().Load(this->m_slots[index].actionNames[1].c_str())),
-          static_cast<CActRes*>(ResourceMgr::Instance().Load(this->m_slots[index].actionNames[layer].c_str())), this->m_slots[index].action, this->m_slots[index].frame, this->m_startTime, &syncedFrame
+          static_cast<CActRes*>(ResourceMgr::Instance().Load(this->m_slots[index].actionNames[layer].c_str())), this->m_slots[index].action,
+          this->m_slots[index].frame, this->m_startTime, &syncedFrame
         );
         if (synced && syncedFrame != this->m_slots[index].frame) {
           frame = synced;
@@ -675,8 +677,8 @@ void UISelCharForUServerWnd::Paint() {
       }
 
       this->geometry.surface->DrawSurface(
-        cell.x + offsetX + this->m_slots[index].x, cell.y + offsetY + this->m_slots[index].y, texture, static_cast<int>(record.u0 * 256.0f), static_cast<int>(record.v0 * 256.0f),
-        image->width, image->height, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
+        cell.x + offsetX + this->m_slots[index].x, cell.y + offsetY + this->m_slots[index].y, texture, static_cast<int>(record.u0 * 256.0f),
+        static_cast<int>(record.v0 * 256.0f), image->width, image->height, cell.mirrored, image->doubleWidth + 1, image->doubleHeight + 1, 0
       );
     }
   }

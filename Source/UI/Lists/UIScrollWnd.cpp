@@ -248,7 +248,8 @@ RenderPrimitive* UIScrollWnd::DrawPrimitive() {
   }
 
   return this->BuildPrimitive(
-    this->geometry.x, this->geometry.y, this->horizontalScrollPosition, this->scrollPosition, this->geometry.width, this->geometry.height, this->m_texture, this->Color()
+    this->geometry.x, this->geometry.y, this->horizontalScrollPosition, this->scrollPosition, this->geometry.width, this->geometry.height, this->m_texture,
+    this->Color()
   );
 }
 

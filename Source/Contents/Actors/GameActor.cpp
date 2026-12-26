@@ -8101,10 +8101,11 @@ void CGameActor::SetStatusStates(int bodyState, std::uint32_t stateFlags, int he
     this->render.isMotionFreezed = false;
   }
 
-  if ((this->healthState & (OPT2_DPOISON | OPT2_POISON | OPT2_CURSE)) == 0 && this->bodyState != OPT1_FREEZE && this->bodyState != OPT1_STONE && this->bodyState != OPT1_STONEWAIT &&
-      this->GetInstant(3) != 1 && this->GetInstant(12) != 1 &&
-      this->GetInstant(13) != 1 && this->GetInstant(14) != 1 &&
-      this->GetInstant(15) != 1) {
+  if (
+    (this->healthState & (OPT2_DPOISON | OPT2_POISON | OPT2_CURSE)) == 0 && this->bodyState != OPT1_FREEZE && this->bodyState != OPT1_STONE &&
+    this->bodyState != OPT1_STONEWAIT && this->GetInstant(3) != 1 && this->GetInstant(12) != 1 && this->GetInstant(13) != 1 && this->GetInstant(14) != 1 &&
+    this->GetInstant(15) != 1
+  ) {
     this->render.colorLocked = 0;
     color.green = 0xFF;
     color.red = 0xFF;

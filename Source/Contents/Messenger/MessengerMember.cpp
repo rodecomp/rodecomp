@@ -545,12 +545,22 @@ void UIMessengerGroupWnd::OnCreate(int, int) {
                    ID_OPEN_PARTY_INVITATION,
                    ID_SORT_MINIPARTY};
     const char* friendTooltips[10] = {
-      LookupMessage(MSI_MSG),  LookupMessage(MSI_1ON1),  LookupMessage(MSI_CHARACTER_INFO),  LookupMessage(MSI_FRIEND_SETTING), LookupMessage(MSI_DELETE),
-      LookupMessage(MSI_LOCK_MOUSE), LookupMessage(MSI_UNLOCK_MOUSE), LookupMessage(MSI_CREATE_PARTY), LookupMessage(MSI_WITHDRAW_PARTY), LookupMessage(MSI_INVITE_PARTY),
+      LookupMessage(MSI_MSG),
+      LookupMessage(MSI_1ON1),
+      LookupMessage(MSI_CHARACTER_INFO),
+      LookupMessage(MSI_FRIEND_SETTING),
+      LookupMessage(MSI_DELETE),
+      LookupMessage(MSI_LOCK_MOUSE),
+      LookupMessage(MSI_UNLOCK_MOUSE),
+      LookupMessage(MSI_CREATE_PARTY),
+      LookupMessage(MSI_WITHDRAW_PARTY),
+      LookupMessage(MSI_INVITE_PARTY),
     };
     const char* partyTooltips[11] = {
-      LookupMessage(MSI_ADVENTURER_AGENCY), LookupMessage(MSI_1ON1),  LookupMessage(MSI_CHARACTER_INFO),  LookupMessage(MSI_PARTY_SETTING),  LookupMessage(MSI_EXPEL),  LookupMessage(MSI_LOCK_MOUSE),
-      LookupMessage(MSI_UNLOCK_MOUSE), LookupMessage(MSI_CREATE_PARTY), LookupMessage(MSI_WITHDRAW_PARTY), LookupMessage(MSI_INVITE_PARTY), LookupMessage(MSI_SORT_MINIPARTY),
+      LookupMessage(MSI_ADVENTURER_AGENCY), LookupMessage(MSI_1ON1),           LookupMessage(MSI_CHARACTER_INFO),
+      LookupMessage(MSI_PARTY_SETTING),     LookupMessage(MSI_EXPEL),          LookupMessage(MSI_LOCK_MOUSE),
+      LookupMessage(MSI_UNLOCK_MOUSE),      LookupMessage(MSI_CREATE_PARTY),   LookupMessage(MSI_WITHDRAW_PARTY),
+      LookupMessage(MSI_INVITE_PARTY),      LookupMessage(MSI_SORT_MINIPARTY),
     };
     unsigned char disabled[11] = {1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0};
     this->hiddenButtons[0] = 0;

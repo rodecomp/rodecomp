@@ -837,20 +837,20 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
   switch (skillId) {
   case ABR_BATTLE_BUSTER:
     g_soundMgr->PlayWave(
-      "effect\\MT_SUMMON_ABR_BATTLE_WARIOR.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40,
-      1.0f, 0
+      "effect\\MT_SUMMON_ABR_BATTLE_WARIOR.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250,
+      40, 1.0f, 0
     );
     break;
   case ABR_DUAL_CANNON_FIRE:
     g_soundMgr->PlayWave(
-      "effect\\MT_SUMMON_ABR_DUAL_CANNON.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40,
-      1.0f, 0
+      "effect\\MT_SUMMON_ABR_DUAL_CANNON.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250,
+      40, 1.0f, 0
     );
     break;
   case ABR_INFINITY_BUSTER:
     g_soundMgr->PlayWave(
-      "effect\\MT_SUMMON_ABR_INFINITY.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40, 1.0f,
-      0
+      "effect\\MT_SUMMON_ABR_INFINITY.wav", this->placement.position.x - player.x, this->placement.position.y, this->placement.position.z - player.z, 250, 40,
+      1.0f, 0
     );
     break;
   }

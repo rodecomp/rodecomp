@@ -4734,8 +4734,12 @@ bool CEffectPrim::PrimFieldFireflies() {
         if (this->slots[index].process < 80) {
           this->slots[index].alphaB += 2;
         }
-      } else if (static_cast<float>(FIELD_FIREFLY_DARK_RED_CLOUD) == this->slots[index].height[7] || static_cast<float>(FIELD_FIREFLY_BLACK_CLOUD) == this->slots[index].height[7] ||
-                 static_cast<float>(FIELD_FIREFLY_PALE_RED_CLOUD) == this->slots[index].height[7] || static_cast<float>(FIELD_FIREFLY_INDIGO_CLOUD) == this->slots[index].height[7]) {
+      } else if (
+        static_cast<float>(FIELD_FIREFLY_DARK_RED_CLOUD) == this->slots[index].height[7] ||
+        static_cast<float>(FIELD_FIREFLY_BLACK_CLOUD) == this->slots[index].height[7] ||
+        static_cast<float>(FIELD_FIREFLY_PALE_RED_CLOUD) == this->slots[index].height[7] ||
+        static_cast<float>(FIELD_FIREFLY_INDIGO_CLOUD) == this->slots[index].height[7]
+      ) {
         if (this->slots[index].process < 70) {
           ++this->slots[index].alphaB;
         }

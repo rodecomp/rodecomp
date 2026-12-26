@@ -539,7 +539,8 @@ void CSkillAction_DR_LOW_FLIGHT::OnSkillEffect(int level, CGameActor* source, CG
   const bool horizontal = (direction & 1) != 0;
 
   const std::string effectName(
-    horizontal ? std::string(OBFUSCATE_KEY_TEXT_NAMED("low_flight_horizon", 0x8B65CD61012B5931ULL, horizonName)) : std::string(OBFUSCATE_KEY_TEXT_NAMED("low_flight_vertical", 0xF7530137154D8FE5ULL, verticalName))
+    horizontal ? std::string(OBFUSCATE_KEY_TEXT_NAMED("low_flight_horizon", 0x8B65CD61012B5931ULL, horizonName))
+               : std::string(OBFUSCATE_KEY_TEXT_NAMED("low_flight_vertical", 0xF7530137154D8FE5ULL, verticalName))
   );
 
   CEffectMgr* effects = g_effectMgr;

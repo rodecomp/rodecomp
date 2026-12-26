@@ -856,15 +856,18 @@ void CGameMode::ReceiveStatDump(const unsigned char* packet) {
   );
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
   std::sprintf(
-    text, "standard STR=%3d      AGI=%3d      VIT=%3d      INT=%3d      DEX=%3d      LUK=%2d", p->standardStr, p->standardAgi, p->standardVit, p->standardInt, p->standardDex, p->standardLuk
+    text, "standard STR=%3d      AGI=%3d      VIT=%3d      INT=%3d      DEX=%3d      LUK=%2d", p->standardStr, p->standardAgi, p->standardVit, p->standardInt,
+    p->standardDex, p->standardLuk
   );
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF37, 0, 0, 0);
   std::sprintf(
-    text, "    attPower=%3d    refiningPow=%3d    MAXmatPow=%3d    MINmatPower=%3d       ASPD=%3d", p->attPower, p->refiningPower, p->maxMattPower, p->minMattPower, p->aspd
+    text, "    attPower=%3d    refiningPow=%3d    MAXmatPow=%3d    MINmatPower=%3d       ASPD=%3d", p->attPower, p->refiningPower, p->maxMattPower,
+    p->minMattPower, p->aspd
   );
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFFFF, 0, 0, 0);
   std::sprintf(
-    text, "itemdefPow=%3d     plusdefPow=%3d    mdefPower=%3d    plusmdefPow=%3d    plusASPD=%3d", p->itemdefPower, p->plusdefPower, p->mdefPower, p->plusmdefPower, p->plusAspd
+    text, "itemdefPow=%3d     plusdefPow=%3d    mdefPower=%3d    plusmdefPow=%3d    plusASPD=%3d", p->itemdefPower, p->plusdefPower, p->mdefPower,
+    p->plusmdefPower, p->plusAspd
   );
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF37, 0, 0, 0);
   std::sprintf(
@@ -2670,7 +2673,8 @@ void CGameMode::ProcessVendingSale(int time, int index, int amount, int totalPri
   g_session.RemoveMerchantPurchaseItem(item);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   g_windowMgr.SendNotice(
-    UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_IS_SOLD), item.DisplayName(0).c_str(), item.quantity).c_str()), 0xFFFF64, 0, 0, 0
+    UIM_PUSHINTOCHATHISTORY,
+    reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_IS_SOLD), item.DisplayName(0).c_str(), item.quantity).c_str()), 0xFFFF64, 0, 0, 0
   );
   UIWindow* myShopWnd = g_windowMgr.merchantItemMyShopWnd;
   if (g_windowMgr.merchantItemWnd != nullptr) {
@@ -8347,9 +8351,11 @@ __declspec(noinline) void CGameMode::ReceiveItemSellResult(const unsigned char* 
     const int total = p->price * count;
     g_windowMgr.SendNotice(
       UIM_PUSHINTOCHATHISTORY,
-      reinterpret_cast<std::intptr_t>(
-        FormatOwnedString(LookupMessage(MSI_BUYINGSTORE_TRADE_SELLCOMPLETE), g_session.LookupClientItemByIdentity(p->index).DisplayName(0).c_str(), count, total).c_str()
-      ),
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(
+                                        LookupMessage(MSI_BUYINGSTORE_TRADE_SELLCOMPLETE),
+                                        g_session.LookupClientItemByIdentity(p->index).DisplayName(0).c_str(), count, total
+      )
+                                        .c_str()),
       0xFFFF64, 0, 0, 0
     );
   }
@@ -8540,22 +8546,26 @@ void CGameMode::ReceiveWeaponRefineResult(const unsigned char* packet) {
   switch (p->result) {
   case MSG_WEAPONREFINE_SUCCESS:
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_SUCCEESS), item.DisplayName(0).c_str()).c_str()), 0xFFFF00, 0, 0, 0
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_SUCCEESS), item.DisplayName(0).c_str()).c_str()),
+      0xFFFF00, 0, 0, 0
     );
     break;
   case MSG_WEAPONREFINE_FAIL:
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_FAIL), item.DisplayName(0).c_str()).c_str()), 0xCDCD00, 0, 0, 0
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_FAIL), item.DisplayName(0).c_str()).c_str()),
+      0xCDCD00, 0, 0, 0
     );
     break;
   case MSG_WEAPONREFINE_FAIL_LEVEL:
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_FAIL_LEVEL), item.DisplayName(0).c_str()).c_str()), 0xC8C8FF, 0, 0, 0
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_FAIL_LEVEL), item.DisplayName(0).c_str()).c_str()), 0xC8C8FF, 0, 0, 0
     );
     break;
   case MSG_WEAPONREFINE_FAIL_ITEM:
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_FAIL_MATERIAL), item.DisplayName(0).c_str()).c_str()), 0xC8C8FF, 0, 0, 0
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_REFINE_FAIL_MATERIAL), item.DisplayName(0).c_str()).c_str()), 0xC8C8FF, 0, 0, 0
     );
     break;
   }
@@ -8766,7 +8776,8 @@ __declspec(noinline) void CGameMode::ReceivePartyItemPickupNotice(const unsigned
     item.refiningLevel = p->refine;
 
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_PICKUP_PARTY), member.name.c_str(), item.DisplayName(0).c_str()).c_str()),
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_ITEM_PICKUP_PARTY), member.name.c_str(), item.DisplayName(0).c_str()).c_str()),
       0xFFFF00, 9, 0, 0
     );
   }
@@ -10210,7 +10221,8 @@ void CGameMode::ReceiveItemPickupAck2(const unsigned char* data) {
 
     g_session.AddInventoryItem(item, 1);
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount).c_str()), 0xFFFF00, 6, 0, 0
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount).c_str()), 0xFFFF00, 6, 0, 0
     );
 
     const int amount = packet->amount;
@@ -10314,7 +10326,8 @@ void CGameMode::ReceiveItemPickupAck3(const unsigned char* data) {
 
     g_session.AddInventoryItem(item, 1);
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount).c_str()), 0xFFFF00, 6, 0, 0
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount).c_str()), 0xFFFF00, 6, 0, 0
     );
 
     const int amount = packet->amount;
@@ -10422,7 +10435,8 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
 
     g_session.AddInventoryItem(item, 1);
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount).c_str()), 0xFFFF00, 6, 0, 0
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), packet->amount).c_str()), 0xFFFF00, 6, 0, 0
     );
 
     const int amount = packet->amount;
@@ -10533,7 +10547,8 @@ namespace {
 
     g_session.AddInventoryItem(item, 1);
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()), 0xFFFF00, 6, 0, 0
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
+      0xFFFF00, 6, 0, 0
     );
 
     UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
@@ -11739,7 +11754,8 @@ namespace {
 
     g_session.AddInventoryItem(item, 1);
     g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()), 0xFFFF00, 6, 0, 0
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
+      0xFFFF00, 6, 0, 0
     );
 
     UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
@@ -11923,7 +11939,8 @@ void CGameMode::ReceiveActorChat(const unsigned char* data) {
   } else {
     if (IsMonsterJob(p->gid)) {
       g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.data()), g_serviceType == ServiceThai ? 0xFFFF00 : (g_serviceType == ServiceGermany ? 0x1D8DFF : 0xFFFF), 1, 0, 0
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.data()),
+        g_serviceType == ServiceThai ? 0xFFFF00 : (g_serviceType == ServiceGermany ? 0x1D8DFF : 0xFFFF), 1, 0, 0
       );
     } else if (MonsterJobColor(p->gid)) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text.data()), MonsterJobColor(p->gid), 0, 0, 0);
@@ -13209,27 +13226,48 @@ void CGameMode::ReceiveVendingPurchaseResult(const unsigned char* data) {
     switch (packet->result) {
     case PURCHASE_FAIL_MONEY:
       g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT), item.DisplayName(0).c_str(), LookupMessage(MSI_INSUFFICIENT_MONEY)).c_str()), 0x6464FF, 0, 0, 0
+        UIM_PUSHINTOCHATHISTORY,
+        reinterpret_cast<std::intptr_t>(
+          FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT), item.DisplayName(0).c_str(), LookupMessage(MSI_INSUFFICIENT_MONEY)).c_str()
+        ),
+        0x6464FF, 0, 0, 0
       );
       break;
     case PURCHASE_FAIL_WEIGHT:
       g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT), item.DisplayName(0).c_str(), LookupMessage(MSI_OVER_WEIGHT)).c_str()), 0x6464FF, 0, 0, 0
+        UIM_PUSHINTOCHATHISTORY,
+        reinterpret_cast<std::intptr_t>(
+          FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT), item.DisplayName(0).c_str(), LookupMessage(MSI_OVER_WEIGHT)).c_str()
+        ),
+        0x6464FF, 0, 0, 0
       );
       break;
     case VENDING_PURCHASE_NO_STOCK:
       g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT_NO_STOCK), item.DisplayName(0).c_str(), packet->value).c_str()), 0x6464FF, 0, 0, 0
+        UIM_PUSHINTOCHATHISTORY,
+        reinterpret_cast<std::intptr_t>(
+          FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT_NO_STOCK), item.DisplayName(0).c_str(), packet->value).c_str()
+        ),
+        0x6464FF, 0, 0, 0
       );
       break;
     case VENDING_PURCHASE_EXCHANGING:
       g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_ITEM_EXCHANGING), item.DisplayName(0).c_str(), packet->value).c_str()), 0x6464FF, 0, 0, 0
+        UIM_PUSHINTOCHATHISTORY,
+        reinterpret_cast<std::intptr_t>(
+          FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_ITEM_EXCHANGING), item.DisplayName(0).c_str(), packet->value).c_str()
+        ),
+        0x6464FF, 0, 0, 0
       );
       break;
     case VENDING_PURCHASE_SELLER_ZENY_LIMIT:
       g_windowMgr.SendNotice(
-        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT), item.DisplayName(0).c_str(), LookupMessage(MSI_MCSTORE_FAIL_SELLER_MONEY_GIVE)).c_str()), 0x6464FF, 0, 0, 0
+        UIM_PUSHINTOCHATHISTORY,
+        reinterpret_cast<std::intptr_t>(
+          FormatOwnedString(LookupMessage(MSI_FAIL_BUY_ITEM_FROM_MERCHANT), item.DisplayName(0).c_str(), LookupMessage(MSI_MCSTORE_FAIL_SELLER_MONEY_GIVE))
+            .c_str()
+        ),
+        0x6464FF, 0, 0, 0
       );
       break;
     }
@@ -13317,7 +13355,8 @@ void ApplyActorSkillState(CGameActor* actor, std::uint16_t skillId, int duration
 // OFFSET: 0x00D5B030
 // FUNCTION: fn_21963
 void CGameMode::NotifySkillCasting(
-  std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay, unsigned char silent, int
+  std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay,
+  unsigned char silent, int
 ) {
   CGameActor* source = static_cast<CGameActor*>(this->scene->GetGameActorByAidIncludeMe(sourceAid));
   if (!source) {
@@ -13409,7 +13448,8 @@ void CGameMode::ReceiveExpChange(const unsigned char* packet) {
       if (p->value && gained) {
         const std::int64_t remaining = (nextExp - exp) / gained;
         StringFormat(
-          text, sizeof(text), static_cast<std::size_t>(-1), "%lld : %lld/%lld More : %lld", p->value - exp, static_cast<std::int64_t>(p->value), nextExp, remaining
+          text, sizeof(text), static_cast<std::size_t>(-1), "%lld : %lld/%lld More : %lld", p->value - exp, static_cast<std::int64_t>(p->value), nextExp,
+          remaining
         );
         g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xF51EF5, 0, 0, 0);
       }
@@ -25049,8 +25089,11 @@ void CGameMode::ReceiveMvpItem(const unsigned char* data) {
   item.identified = 0;
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   const char *suffix = LookupMessage(MSI_YOU_RECEIVE_MVP_ITEM2);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", LookupMessage(MSI_YOU_RECEIVE_MVP_ITEM), item.DisplayName(0).c_str(), suffix).c_str()),
-                         0xFFFF00, 0, 0, 0);
+  g_windowMgr.SendNotice(
+    UIM_PUSHINTOCHATHISTORY,
+    reinterpret_cast<std::intptr_t>(FormatOwnedString("%s%s", LookupMessage(MSI_YOU_RECEIVE_MVP_ITEM), item.DisplayName(0).c_str(), suffix).c_str()), 0xFFFF00,
+    0, 0, 0
+  );
 }
 
 // OFFSET: 0x00D332B0
@@ -25741,8 +25784,10 @@ void CGameMode::ReceiveCashEmotionPurchaseResult(const unsigned char* data) {
     );
     break;
   case CASH_EMOTION_PURCHASE_BASIC_SKILL_LEVEL_TOO_LOW:
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 0xFF, 0,
-                           0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 0xFF, 0, 0,
+      0
+    );
     break;
   case CASH_EMOTION_PURCHASE_SALE_NOT_STARTED:
     g_windowMgr.SendNotice(
@@ -30146,8 +30191,10 @@ void CGameMode::ReceiveItemThrowAck(const unsigned char* data) {
 
   ITEM_INFO item = g_session.LookupClientItemByIdentity(packet->index);
   if (item.itemIndex > 0 && packet->count > 0) {
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_DROP_ITEM), item.DisplayName(0).c_str(), packet->count).c_str()),
-                           0xFFFF00, 6, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_DROP_ITEM), item.DisplayName(0).c_str(), packet->count).c_str()), 0xFFFF00, 6, 0, 0
+    );
   }
   g_session.RemoveInventoryItem(packet->index, packet->count);
   this->waitingItemThrowAck = 0;
@@ -30169,7 +30216,8 @@ void CGameMode::ReceiveExchangeCancel(const unsigned char* data) {
 // OFFSET: 0x00D075D0
 // FUNCTION: fn_51371
 void CGameMode::AddGroundItem(
-  std::uint32_t aid, int itemId, unsigned char identified, std::int16_t count, std::int16_t column, std::int16_t row, unsigned char subColumn, unsigned char subRow
+  std::uint32_t aid, int itemId, unsigned char identified, std::int16_t count, std::int16_t column, std::int16_t row, unsigned char subColumn,
+  unsigned char subRow
 ) {
   ItemFallEntry entry = {};
   entry.count = count;

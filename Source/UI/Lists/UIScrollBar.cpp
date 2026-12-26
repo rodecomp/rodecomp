@@ -2165,9 +2165,9 @@ bool UIGage::CanHitTest() {
 // OFFSET: 0x0087C3F0
 // FUNCTION: fn_11253
 void UITabControl::Configure(
-  int layout, int tabHeight, int tabPadding, unsigned char uniformWidths, unsigned char skipTabFill, unsigned char allowTabRename, std::uint32_t activeFillColor,
-  std::uint32_t inactiveFillColor, std::uint32_t activeBorderColor, std::uint32_t inactiveBorderColor, std::uint32_t activeTextColor,
-  std::uint32_t inactiveTextColor
+  int layout, int tabHeight, int tabPadding, unsigned char uniformWidths, unsigned char skipTabFill, unsigned char allowTabRename,
+  std::uint32_t activeFillColor, std::uint32_t inactiveFillColor, std::uint32_t activeBorderColor, std::uint32_t inactiveBorderColor,
+  std::uint32_t activeTextColor, std::uint32_t inactiveTextColor
 ) {
   this->OnCreate(0, 0);
 

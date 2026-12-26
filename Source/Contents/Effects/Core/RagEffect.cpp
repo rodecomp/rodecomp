@@ -2302,10 +2302,12 @@ __declspec(safebuffers) bool CRagEffect::Signum() {
   if (this->stateCnt == 30) {
     const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
     g_soundMgr->PlayWave(
-      "effect\\EF_Signum.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+      "effect\\EF_Signum.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250,
+      40, 1.0f, 0
     );
     g_soundMgr->PlayWave(
-      "effect\\EF_Bash.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+      "effect\\EF_Bash.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250,
+      40, 1.0f, 0
     );
 
     this->lastPrim = this->LaunchEffectPrim(PP_2DCIRCLE, vector3d{0.0f, 0.0f, 0.0f});
@@ -5434,7 +5436,8 @@ void CRagEffect::FirstAid() {
 
   const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
   g_soundMgr->PlayWave(
-    "_heal_effect.wav", this->placement.position.x - player->placement.position.x, 150.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+    "_heal_effect.wav", this->placement.position.x - player->placement.position.x, 150.0f, this->placement.position.z - player->placement.position.z, 250, 40,
+    1.0f, 0
   );
 
   this->lastPrim = this->LaunchEffectPrim(PP_FIRSTAID, vector3d{0.0f, 0.0f, 0.0f});
@@ -7541,13 +7544,13 @@ void CRagEffect::TexturedRisingOrbs(const char* name, char kind) {
     const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
     if (kind == 0) {
       g_soundMgr->PlayWave(
-        "_heal_effect.wav", render.placement.position.x - player->placement.position.x, -40.0f, render.placement.position.z - player->placement.position.z, 250, 40,
-        1.0f, 0
+        "_heal_effect.wav", render.placement.position.x - player->placement.position.x, -40.0f, render.placement.position.z - player->placement.position.z, 250,
+        40, 1.0f, 0
       );
     } else if (kind == 1) {
       g_soundMgr->PlayWave(
-        "effect\\흡기.wav", render.placement.position.x - player->placement.position.x, -80.0f, render.placement.position.z - player->placement.position.z, 250, 40, 1.0f,
-        0
+        "effect\\흡기.wav", render.placement.position.x - player->placement.position.x, -80.0f, render.placement.position.z - player->placement.position.z, 250,
+        40, 1.0f, 0
       );
     }
   }
@@ -7905,7 +7908,8 @@ __declspec(safebuffers) bool CRagEffect::AgilityChange(char increase, const std:
       CEffectPrim& rising = *this->lastPrim;
       rising.accel = -(rising.speed / rising.duration) * 1.2f;
       g_soundMgr->PlayWave(
-        "effect\\EF_IncAgility.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+        "effect\\EF_IncAgility.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z,
+        250, 40, 1.0f, 0
       );
     } else {
       this->lastPrim->deltaPos2.y -= 80.0f;
@@ -7914,7 +7918,8 @@ __declspec(safebuffers) bool CRagEffect::AgilityChange(char increase, const std:
       CEffectPrim& falling = *this->lastPrim;
       falling.accel = -(falling.speed / falling.duration);
       g_soundMgr->PlayWave(
-        "effect\\EF_DecAgility.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+        "effect\\EF_DecAgility.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z,
+        250, 40, 1.0f, 0
       );
     }
 
@@ -10004,8 +10009,8 @@ void CRagEffect::BeginSpellSwirl(int, const char*, char alpha) {
 
   const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
   g_soundMgr->PlayWave(
-    "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-    1.0f, 0
+    "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z,
+    250, 40, 1.0f, 0
   );
 
   if (this->duration < 120) {
@@ -10096,8 +10101,8 @@ void CRagEffect::SevereRainstormCylinder(int, const char*, char alpha, float dis
 
   const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
   g_soundMgr->PlayWave(
-    "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-    1.0f, 0
+    "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z,
+    250, 40, 1.0f, 0
   );
 
   if (this->duration < 120) {
@@ -19285,8 +19290,8 @@ void CRagEffect::BlueSpellRings() {
   if (this->stateCnt == 0) {
     const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
     g_soundMgr->PlayWave(
-      "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-      1.0f, 0
+      "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f,
+      this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
     );
     this->TexturedQuadRingSized(45, "effect\\ring_blue.tga", 5);
     this->TexturedQuadRingSized(25, "effect\\ring_blue.tga", 5);
@@ -19301,8 +19306,8 @@ void CRagEffect::WhiteSpellRings() {
   if (this->stateCnt == 0) {
     const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
     g_soundMgr->PlayWave(
-      "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-      1.0f, 0
+      "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f,
+      this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
     );
     this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 15);
     this->TexturedQuadRingSized(25, "effect\\ring_white.tga", 15);
@@ -19330,8 +19335,8 @@ void CRagEffect::BlackSpellRings(char silent) {
     if (silent == 0) {
       const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
       g_soundMgr->PlayWave(
-        "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-        1.0f, 0
+        "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z,
+        250, 40, 1.0f, 0
       );
     }
 
@@ -21338,7 +21343,8 @@ bool CRagEffect::OnProcess3() {
       const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
       if (this->stateCnt == 0) {
         g_soundMgr->PlayWave(
-          "hundred.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "hundred.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
+          1.0f, 0
         );
       }
     }
@@ -22201,12 +22207,14 @@ bool CRagEffect::OnProcess3() {
       const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
       if (this->stateCnt == 0) {
         g_soundMgr->PlayWave(
-          "effect\\T_캐스팅.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "effect\\T_캐스팅.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z,
+          250, 40, 1.0f, 0
         );
       }
       if (this->stateCnt == 145) {
         g_soundMgr->PlayWave(
-          "effect\\T_영혼.wav", this->placement.position.x - player->placement.position.x, -50.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "effect\\T_영혼.wav", this->placement.position.x - player->placement.position.x, -50.0f, this->placement.position.z - player->placement.position.z,
+          250, 40, 1.0f, 0
         );
       }
     }
@@ -22983,9 +22991,12 @@ bool CRagEffect::OnProcess3() {
           matrix rotation;
           rotation.MakeYRotation(static_cast<float>(index) * 5.0f * 20.0f / 180.0f * 3.141592f);
           const vector3d position{
-            rotation.values[0] * static_cast<float>(distance) + rotation.values[3] * offset.y + rotation.values[6] * offset.z + rotation.values[9] + this->placement.position.x,
-            rotation.values[1] * static_cast<float>(distance) + rotation.values[4] * offset.y + rotation.values[7] * offset.z + rotation.values[10] + this->placement.position.y,
-            rotation.values[2] * static_cast<float>(distance) + rotation.values[5] * offset.y + rotation.values[8] * offset.z + rotation.values[11] + this->placement.position.z,
+            rotation.values[0] * static_cast<float>(distance) + rotation.values[3] * offset.y + rotation.values[6] * offset.z + rotation.values[9] +
+              this->placement.position.x,
+            rotation.values[1] * static_cast<float>(distance) + rotation.values[4] * offset.y + rotation.values[7] * offset.z + rotation.values[10] +
+              this->placement.position.y,
+            rotation.values[2] * static_cast<float>(distance) + rotation.values[5] * offset.y + rotation.values[8] * offset.z + rotation.values[11] +
+              this->placement.position.z,
           };
           if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
             g_effectMgr->Spawn(0, EF_MINEFFECT_JACKFROST_RUNE, position, 0, -1, 0, 0);
@@ -23045,7 +23056,8 @@ bool CRagEffect::OnProcess3() {
       {
         const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
         g_soundMgr->PlayWave(
-          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f,
+          this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
         );
       }
       this->TexturedQuadRingSized(45, "effect\\ring_blue.tga", 20);
@@ -23058,7 +23070,8 @@ bool CRagEffect::OnProcess3() {
       {
         const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
         g_soundMgr->PlayWave(
-          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f,
+          this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
         );
       }
       this->TexturedQuadRingSized(45, "effect\\ring_red.tga", 44);
@@ -23071,7 +23084,8 @@ bool CRagEffect::OnProcess3() {
       {
         const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
         g_soundMgr->PlayWave(
-          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f,
+          this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
         );
       }
       this->TexturedQuadRingSized(90, "effect\\new_pramen\\ring_blue.tga", 5);
@@ -23253,7 +23267,8 @@ bool CRagEffect::OnProcess3() {
       {
         const auto* player = static_cast<const CRenderObject*>(g_modeMgr.GetGameMode()->scene->player);
         g_soundMgr->PlayWave(
-          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f, this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
+          "effect\\EF_BeginSpell.wav", this->placement.position.x - player->placement.position.x, -100.0f,
+          this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
         );
       }
       this->TexturedQuadRingSized(45, "effect\\ring_white.tga", 31);
@@ -24084,13 +24099,13 @@ bool CRagEffect::Lord() {
   switch (this->stateCnt) {
   case 0:
     g_soundMgr->PlayWave(
-      "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-      1.0f, 0
+      "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z,
+      250, 40, 1.0f, 0
     );
   case 10:
     g_soundMgr->PlayWave(
-      "effect\\hunter_blastmine.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250,
-      40, 1.0f, 0
+      "effect\\hunter_blastmine.wav", this->placement.position.x - player->placement.position.x, 0.0f,
+      this->placement.position.z - player->placement.position.z, 250, 40, 1.0f, 0
     );
     break;
   case 20:
@@ -24102,8 +24117,8 @@ bool CRagEffect::Lord() {
   case 180:
   case 200:
     g_soundMgr->PlayWave(
-      "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z, 250, 40,
-      1.0f, 0
+      "effect\\wizard_meteo.wav", this->placement.position.x - player->placement.position.x, 0.0f, this->placement.position.z - player->placement.position.z,
+      250, 40, 1.0f, 0
     );
     break;
   }

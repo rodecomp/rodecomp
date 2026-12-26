@@ -74,7 +74,8 @@ static __forceinline void OffsetParticleDepth(RenderVertex& vertex, float offset
 
 // INLINED
 static __forceinline std::uint32_t ClipColor(const EZeffectTransform& transform, float alpha) {
-  return (((((static_cast<int>(transform.crA * alpha) << 8) + static_cast<unsigned char>(transform.crR)) << 8) + static_cast<unsigned char>(transform.crG)) << 8) +
+  return (((((static_cast<int>(transform.crA * alpha) << 8) + static_cast<unsigned char>(transform.crR)) << 8) + static_cast<unsigned char>(transform.crG))
+          << 8) +
          static_cast<unsigned char>(transform.crB);
 }
 

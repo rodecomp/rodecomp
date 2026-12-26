@@ -77,8 +77,8 @@ void CRendererDX9::DrawPrimitive(RenderCommand* primitive) {
   this->device->state.SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1);
   if (primitive->indexCount) {
     this->nativeDevice->DrawIndexedPrimitiveUP(
-      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
-      sizeof(RenderVertex)
+      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->indices,
+      D3DFMT_INDEX16, primitive->vertices, sizeof(RenderVertex)
     );
   } else {
     this->nativeDevice->DrawPrimitiveUP(
@@ -100,8 +100,8 @@ void CRendererDX9::DrawLightmappedPrimitive(LightmappedPrimitive* primitive) {
   this->device->state.SetFVF(D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2);
   if (primitive->indexCount) {
     this->nativeDevice->DrawIndexedPrimitiveUP(
-      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->indices, D3DFMT_INDEX16, primitive->vertices,
-      sizeof(LightmappedVertex)
+      type, 0, primitive->vertexCount, primitive->indexCount / (type == D3DPT_TRIANGLELIST ? triangleListElements : otherPrimitiveElements), primitive->indices,
+      D3DFMT_INDEX16, primitive->vertices, sizeof(LightmappedVertex)
     );
   } else {
     this->nativeDevice->DrawPrimitiveUP(

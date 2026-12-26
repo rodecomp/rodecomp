@@ -763,11 +763,11 @@ void UISeekPartyListWnd::SelectJobCategory(int category) {
 // OFFSET: 0x00911CD0
 // FUNCTION: fn_12523
 UISeekPartyListWnd::UISeekPartyListWnd()
-    : UIFrameWnd(0), m_title(nullptr), m_levelLabel(nullptr),
-      m_mapLabel(nullptr), m_jobLabel(nullptr), m_timeHeader(nullptr), m_nameHeader(nullptr), m_levelHeader(nullptr), m_mapHeader(nullptr),
-      unknown_00D4(nullptr), m_footerText(nullptr), m_searchEdit(nullptr), m_regionCombo(nullptr), m_mapCombo(nullptr), m_jobCategoryCombo(nullptr), m_jobCombo(nullptr), m_alarmCheck(nullptr),
-      m_findButton(nullptr), m_okButton(nullptr), m_chatButton(nullptr), m_scrollBar(nullptr), unknown_010C(), m_regionMaps(), m_jobOptions(), m_region(0),
-      m_jobCategory(0), m_jobIndex(0), unknown_0194(0), m_menuItems(), m_restoreHeight(0), m_minimized(0) {
+    : UIFrameWnd(0), m_title(nullptr), m_levelLabel(nullptr), m_mapLabel(nullptr), m_jobLabel(nullptr), m_timeHeader(nullptr), m_nameHeader(nullptr),
+      m_levelHeader(nullptr), m_mapHeader(nullptr), unknown_00D4(nullptr), m_footerText(nullptr), m_searchEdit(nullptr), m_regionCombo(nullptr),
+      m_mapCombo(nullptr), m_jobCategoryCombo(nullptr), m_jobCombo(nullptr), m_alarmCheck(nullptr), m_findButton(nullptr), m_okButton(nullptr),
+      m_chatButton(nullptr), m_scrollBar(nullptr), unknown_010C(), m_regionMaps(), m_jobOptions(), m_region(0), m_jobCategory(0), m_jobIndex(0),
+      unknown_0194(0), m_menuItems(), m_restoreHeight(0), m_minimized(0) {
   this->unknown_01C1 = 1;
   this->m_filter.mapId = -5;
   this->m_filter.job = -5;

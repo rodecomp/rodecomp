@@ -1718,17 +1718,23 @@ void UIStylingShopWnd::OnCreate(int, int) {
 
   if (g_session.IsTreeGroupThree(g_session.GetDisplayJob()) == true || g_session.IsTreeGroupTwo(g_session.GetDisplayJob()) == 1) {
     UICostumeChangeWnd* costume = new UICostumeChangeWnd();
-    this->AddTab("유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_on_over.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_on.bmp", STYLINGSHOP_TAB_COSTUME_CHANGE,
-                 costume, LookupMessage(MSI_STYLING_SHOP_2NDCOSTUMEWND));
+    this->AddTab(
+      "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_on_over.bmp",
+      "유저인터페이스\\styleshop\\tab_2ndcostume_on.bmp", STYLINGSHOP_TAB_COSTUME_CHANGE, costume, LookupMessage(MSI_STYLING_SHOP_2NDCOSTUMEWND)
+    );
   } else {
     UICostumeChangeWnd* costume = new UICostumeChangeWnd();
-    this->AddTab("유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", STYLINGSHOP_TAB_COSTUME_CHANGE,
-                 costume, LookupMessage(MSI_STYLING_SHOP_2NDCOSTUMEWND));
+    this->AddTab(
+      "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp",
+      "유저인터페이스\\styleshop\\tab_2ndcostume_off.bmp", STYLINGSHOP_TAB_COSTUME_CHANGE, costume, LookupMessage(MSI_STYLING_SHOP_2NDCOSTUMEWND)
+    );
   }
 
   UIMyStyleWnd* myStyle = new (std::nothrow) UIMyStyleWnd();
-  this->AddTab("유저인터페이스\\styleshop\\tab_favorite_off.bmp", "유저인터페이스\\styleshop\\tab_favorite_off_over.bmp", "유저인터페이스\\styleshop\\tab_favorite_on.bmp", STYLINGSHOP_TAB_FAVORITE,
-               myStyle, LookupMessage(MSI_STYLING_SHOP_LIKELISTWND));
+  this->AddTab(
+    "유저인터페이스\\styleshop\\tab_favorite_off.bmp", "유저인터페이스\\styleshop\\tab_favorite_off_over.bmp", "유저인터페이스\\styleshop\\tab_favorite_on.bmp",
+    STYLINGSHOP_TAB_FAVORITE, myStyle, LookupMessage(MSI_STYLING_SHOP_LIKELISTWND)
+  );
 
   this->m_preview = new UIDisplayCharacter();
   this->m_preview->SetSize(120, 120);
