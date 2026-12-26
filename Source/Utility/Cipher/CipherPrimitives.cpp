@@ -1475,7 +1475,7 @@ void CryptonGenerateTables() {
 // OFFSET: 0x00B103A0
 // FUNCTION: fn_18406
 unsigned int* CryptonSetKey(const unsigned int* input, unsigned int keyBits) {
-  unsigned int i, rc, t0, t1, tmp[4];
+  unsigned int i, rc, t0, t1, keyWords[4];
 
   if (!g_cryptonTablesReady) {
     CryptonGenerateTables();
@@ -1498,25 +1498,25 @@ unsigned int* CryptonSetKey(const unsigned int* input, unsigned int keyBits) {
     g_cryptonEncryptKey[5] = input[3];
   }
 
-  tmp[0] = CRYPTON_PI(g_cryptonEncryptKey, 0, 1, 2, 3) ^ g_cryptonKeyConstants[0];
-  tmp[1] = CRYPTON_PI(g_cryptonEncryptKey, 1, 2, 3, 0) ^ g_cryptonKeyConstants[1];
-  tmp[2] = CRYPTON_PI(g_cryptonEncryptKey, 2, 3, 0, 1) ^ g_cryptonKeyConstants[2];
-  tmp[3] = CRYPTON_PI(g_cryptonEncryptKey, 3, 0, 1, 2) ^ g_cryptonKeyConstants[3];
+  keyWords[0] = CRYPTON_PI(g_cryptonEncryptKey, 0, 1, 2, 3) ^ g_cryptonKeyConstants[0];
+  keyWords[1] = CRYPTON_PI(g_cryptonEncryptKey, 1, 2, 3, 0) ^ g_cryptonKeyConstants[1];
+  keyWords[2] = CRYPTON_PI(g_cryptonEncryptKey, 2, 3, 0, 1) ^ g_cryptonKeyConstants[2];
+  keyWords[3] = CRYPTON_PI(g_cryptonEncryptKey, 3, 0, 1, 2) ^ g_cryptonKeyConstants[3];
 
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[0], tmp, 0, g_cryptonSboxes[0], g_cryptonSboxes[1]);
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[1], tmp, 1, g_cryptonSboxes[1], g_cryptonSboxes[0]);
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[2], tmp, 2, g_cryptonSboxes[0], g_cryptonSboxes[1]);
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[3], tmp, 3, g_cryptonSboxes[1], g_cryptonSboxes[0]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[0], keyWords, 0, g_cryptonSboxes[0], g_cryptonSboxes[1]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[1], keyWords, 1, g_cryptonSboxes[1], g_cryptonSboxes[0]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[2], keyWords, 2, g_cryptonSboxes[0], g_cryptonSboxes[1]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[3], keyWords, 3, g_cryptonSboxes[1], g_cryptonSboxes[0]);
 
-  tmp[0] = CRYPTON_PI(g_cryptonEncryptKey + 4, 1, 2, 3, 0) ^ g_cryptonKeyConstants[4];
-  tmp[1] = CRYPTON_PI(g_cryptonEncryptKey + 4, 2, 3, 0, 1) ^ g_cryptonKeyConstants[5];
-  tmp[2] = CRYPTON_PI(g_cryptonEncryptKey + 4, 3, 0, 1, 2) ^ g_cryptonKeyConstants[6];
-  tmp[3] = CRYPTON_PI(g_cryptonEncryptKey + 4, 0, 1, 2, 3) ^ g_cryptonKeyConstants[7];
+  keyWords[0] = CRYPTON_PI(g_cryptonEncryptKey + 4, 1, 2, 3, 0) ^ g_cryptonKeyConstants[4];
+  keyWords[1] = CRYPTON_PI(g_cryptonEncryptKey + 4, 2, 3, 0, 1) ^ g_cryptonKeyConstants[5];
+  keyWords[2] = CRYPTON_PI(g_cryptonEncryptKey + 4, 3, 0, 1, 2) ^ g_cryptonKeyConstants[6];
+  keyWords[3] = CRYPTON_PI(g_cryptonEncryptKey + 4, 0, 1, 2, 3) ^ g_cryptonKeyConstants[7];
 
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[4], tmp, 0, g_cryptonSboxes[1], g_cryptonSboxes[0]);
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[5], tmp, 1, g_cryptonSboxes[0], g_cryptonSboxes[1]);
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[6], tmp, 2, g_cryptonSboxes[1], g_cryptonSboxes[0]);
-  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[7], tmp, 3, g_cryptonSboxes[0], g_cryptonSboxes[1]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[4], keyWords, 0, g_cryptonSboxes[1], g_cryptonSboxes[0]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[5], keyWords, 1, g_cryptonSboxes[0], g_cryptonSboxes[1]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[6], keyWords, 2, g_cryptonSboxes[1], g_cryptonSboxes[0]);
+  CRYPTON_GAMMA_TAU(g_cryptonEncryptKey[7], keyWords, 3, g_cryptonSboxes[0], g_cryptonSboxes[1]);
 
   t0 = g_cryptonEncryptKey[0] ^ g_cryptonEncryptKey[1] ^ g_cryptonEncryptKey[2] ^ g_cryptonEncryptKey[3];
   t1 = g_cryptonEncryptKey[4] ^ g_cryptonEncryptKey[5] ^ g_cryptonEncryptKey[6] ^ g_cryptonEncryptKey[7];
@@ -1859,7 +1859,7 @@ void MistyClearKey(unsigned int* ek) {
 // OFFSET: 0x00B11650
 // FUNCTION: fn_18410
 int ShaTransform(const unsigned char* state, int i, unsigned int* digest) {
-  unsigned int h0, h1, h2, h3, h4, a, b, c, d, e, temp;
+  unsigned int h0, h1, h2, h3, h4, a, b, c, d, e, newA;
   const unsigned char* kp;
   unsigned int w[80];
 
@@ -1889,37 +1889,37 @@ int ShaTransform(const unsigned char* state, int i, unsigned int* digest) {
   e = h4;
 
   for (i = 0; i < 20; i++) {
-    temp = ((a >> 27) | (a << 5)) + ((b & c) | (~b & d)) + e + w[i] + 0x5a827998;
+    newA = ((a >> 27) | (a << 5)) + ((b & c) | (~b & d)) + e + w[i] + 0x5a827998;
     e = d;
     d = c;
     c = (b >> 2) | (b << 30);
     b = a;
-    a = temp;
+    a = newA;
   }
 
   for (i = 20; i < 40; i++) {
-    temp = ((a >> 27) | (a << 5)) + (b ^ c ^ d) + e + w[i] + 0x6ef9eba1;
+    newA = ((a >> 27) | (a << 5)) + (b ^ c ^ d) + e + w[i] + 0x6ef9eba1;
     e = d;
     d = c;
     c = (b >> 2) | (b << 30);
     b = a;
-    a = temp;
+    a = newA;
   }
   for (i = 40; i < 60; i++) {
-    temp = ((a >> 27) | (a << 5)) + ((b & c) | (b & d) | (c & d)) + e + w[i] + 0x7f1cbcdc;
+    newA = ((a >> 27) | (a << 5)) + ((b & c) | (b & d) | (c & d)) + e + w[i] + 0x7f1cbcdc;
     e = d;
     d = c;
     c = (b >> 2) | (b << 30);
     b = a;
-    a = temp;
+    a = newA;
   }
   for (i = 60; i < 80; i++) {
-    temp = ((a >> 27) | (a << 5)) + (b ^ c ^ d) + e + w[i] + 0xaa62d1d6;
+    newA = ((a >> 27) | (a << 5)) + (b ^ c ^ d) + e + w[i] + 0xaa62d1d6;
     e = d;
     d = c;
     c = (b >> 2) | (b << 30);
     b = a;
-    a = temp;
+    a = newA;
   }
 
   digest[0] = h0 + a;

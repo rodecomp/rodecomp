@@ -199,37 +199,37 @@ typedef unsigned char byte;
 #define t4 (reinterpret_cast<word32(*)[2]>(g_tigerTable3))
 
 #define sub64(s0, s1, p0, p1)                                                                                                                                  \
-  temps0 = (p0);                                                                                                                                               \
-  tcarry = s0 < temps0;                                                                                                                                        \
-  s0 -= temps0;                                                                                                                                                \
-  s1 -= (p1) + tcarry;
+  addend = (p0);                                                                                                                                               \
+  carry = s0 < addend;                                                                                                                                        \
+  s0 -= addend;                                                                                                                                                \
+  s1 -= (p1) + carry;
 
 #define add64(s0, s1, p0, p1)                                                                                                                                  \
-  temps0 = (p0);                                                                                                                                               \
-  s0 += temps0;                                                                                                                                                \
-  tcarry = s0 < temps0;                                                                                                                                        \
-  s1 += (p1) + tcarry;
+  addend = (p0);                                                                                                                                               \
+  s0 += addend;                                                                                                                                                \
+  carry = s0 < addend;                                                                                                                                        \
+  s1 += (p1) + carry;
 
 #define xor64(s0, s1, p0, p1)                                                                                                                                  \
   s0 ^= (p0);                                                                                                                                                  \
   s1 ^= (p1);
 
 #define mul5(s0, s1)                                                                                                                                           \
-  tempt0 = s0 << 2;                                                                                                                                            \
-  tempt1 = (s1 << 2) | (s0 >> 30);                                                                                                                             \
-  add64(s0, s1, tempt0, tempt1);
+  mulLo = s0 << 2;                                                                                                                                            \
+  mulHi = (s1 << 2) | (s0 >> 30);                                                                                                                             \
+  add64(s0, s1, mulLo, mulHi);
 
 #define mul7(s0, s1)                                                                                                                                           \
-  tempt0 = s0 << 3;                                                                                                                                            \
-  tempt1 = (s1 << 3) | (s0 >> 29);                                                                                                                             \
-  sub64(tempt0, tempt1, s0, s1);                                                                                                                               \
-  s0 = tempt0;                                                                                                                                                 \
-  s1 = tempt1;
+  mulLo = s0 << 3;                                                                                                                                            \
+  mulHi = (s1 << 3) | (s0 >> 29);                                                                                                                             \
+  sub64(mulLo, mulHi, s0, s1);                                                                                                                               \
+  s0 = mulLo;                                                                                                                                                 \
+  s1 = mulHi;
 
 #define mul9(s0, s1)                                                                                                                                           \
-  tempt0 = s0 << 3;                                                                                                                                            \
-  tempt1 = (s1 << 3) | (s0 >> 29);                                                                                                                             \
-  add64(s0, s1, tempt0, tempt1);
+  mulLo = s0 << 3;                                                                                                                                            \
+  mulHi = (s1 << 3) | (s0 >> 29);                                                                                                                             \
+  add64(s0, s1, mulLo, mulHi);
 
 #define save_abc                                                                                                                                               \
   aa0 = a0;                                                                                                                                                    \
@@ -241,24 +241,24 @@ typedef unsigned char byte;
 
 #define round(a0, a1, b0, b1, c0, c1, x0, x1, mul)                                                                                                             \
   xor64(c0, c1, x0, x1);                                                                                                                                       \
-  temp0 = t1[((c0) >> (0 * 8)) & 0xFF][0];                                                                                                                     \
-  temp1 = t1[((c0) >> (0 * 8)) & 0xFF][1];                                                                                                                     \
-  temp0 ^= t2[((c0) >> (2 * 8)) & 0xFF][0];                                                                                                                    \
-  temp1 ^= t2[((c0) >> (2 * 8)) & 0xFF][1];                                                                                                                    \
-  temp0 ^= t3[((c1) >> (0 * 8)) & 0xFF][0];                                                                                                                    \
-  temp1 ^= t3[((c1) >> (0 * 8)) & 0xFF][1];                                                                                                                    \
-  temp0 ^= t4[((c1) >> (2 * 8)) & 0xFF][0];                                                                                                                    \
-  temp1 ^= t4[((c1) >> (2 * 8)) & 0xFF][1];                                                                                                                    \
-  sub64(a0, a1, temp0, temp1);                                                                                                                                 \
-  temp0 = t4[((c0) >> (1 * 8)) & 0xFF][0];                                                                                                                     \
-  temp1 = t4[((c0) >> (1 * 8)) & 0xFF][1];                                                                                                                     \
-  temp0 ^= t3[((c0) >> (3 * 8)) & 0xFF][0];                                                                                                                    \
-  temp1 ^= t3[((c0) >> (3 * 8)) & 0xFF][1];                                                                                                                    \
-  temp0 ^= t2[((c1) >> (1 * 8)) & 0xFF][0];                                                                                                                    \
-  temp1 ^= t2[((c1) >> (1 * 8)) & 0xFF][1];                                                                                                                    \
-  temp0 ^= t1[((c1) >> (3 * 8)) & 0xFF][0];                                                                                                                    \
-  temp1 ^= t1[((c1) >> (3 * 8)) & 0xFF][1];                                                                                                                    \
-  add64(b0, b1, temp0, temp1);                                                                                                                                 \
+  roundLo = t1[((c0) >> (0 * 8)) & 0xFF][0];                                                                                                                     \
+  roundHi = t1[((c0) >> (0 * 8)) & 0xFF][1];                                                                                                                     \
+  roundLo ^= t2[((c0) >> (2 * 8)) & 0xFF][0];                                                                                                                    \
+  roundHi ^= t2[((c0) >> (2 * 8)) & 0xFF][1];                                                                                                                    \
+  roundLo ^= t3[((c1) >> (0 * 8)) & 0xFF][0];                                                                                                                    \
+  roundHi ^= t3[((c1) >> (0 * 8)) & 0xFF][1];                                                                                                                    \
+  roundLo ^= t4[((c1) >> (2 * 8)) & 0xFF][0];                                                                                                                    \
+  roundHi ^= t4[((c1) >> (2 * 8)) & 0xFF][1];                                                                                                                    \
+  sub64(a0, a1, roundLo, roundHi);                                                                                                                                 \
+  roundLo = t4[((c0) >> (1 * 8)) & 0xFF][0];                                                                                                                     \
+  roundHi = t4[((c0) >> (1 * 8)) & 0xFF][1];                                                                                                                     \
+  roundLo ^= t3[((c0) >> (3 * 8)) & 0xFF][0];                                                                                                                    \
+  roundHi ^= t3[((c0) >> (3 * 8)) & 0xFF][1];                                                                                                                    \
+  roundLo ^= t2[((c1) >> (1 * 8)) & 0xFF][0];                                                                                                                    \
+  roundHi ^= t2[((c1) >> (1 * 8)) & 0xFF][1];                                                                                                                    \
+  roundLo ^= t1[((c1) >> (3 * 8)) & 0xFF][0];                                                                                                                    \
+  roundHi ^= t1[((c1) >> (3 * 8)) & 0xFF][1];                                                                                                                    \
+  add64(b0, b1, roundLo, roundHi);                                                                                                                                 \
   if ((mul) == 5) {                                                                                                                                            \
     mul5(b0, b1);                                                                                                                                              \
   } else if ((mul) == 7) {                                                                                                                                     \
@@ -321,7 +321,7 @@ typedef unsigned char byte;
     register word32 a0, a1, b0, b1, c0, c1, tmpa;                                                                                                              \
     word32 aa0, aa1, bb0, bb1, cc0, cc1;                                                                                                                       \
     word32 x00, x01, x10, x11, x20, x21, x30, x31, x40, x41, x50, x51, x60, x61, x70, x71;                                                                     \
-    register word32 temp0, temp1, tempt0, tempt1, temps0, tcarry;                                                                                              \
+    register word32 roundLo, roundHi, mulLo, mulHi, addend, carry;                                                                                              \
     word32 i;                                                                                                                                                  \
     int pass_no;                                                                                                                                               \
                                                                                                                                                                \
@@ -370,7 +370,7 @@ void TigerCompress(const std::uint64_t* block, std::uint64_t* state) {
 void TigerHash(const std::uint64_t* data, word32 length, std::uint64_t* state) {
   word32 i;
   word32 j;
-  byte temp[64];
+  byte block[64];
 
   state[0] = 0x0123456789ABCDEFULL;
   state[1] = 0xFEDCBA9876543210ULL;
@@ -382,27 +382,27 @@ void TigerHash(const std::uint64_t* data, word32 length, std::uint64_t* state) {
   }
 
   for (j = 0; j < i; j++) {
-    temp[j] = reinterpret_cast<const byte*>(data)[j];
+    block[j] = reinterpret_cast<const byte*>(data)[j];
   }
 
-  temp[j++] = 0x01;
+  block[j++] = 0x01;
   for (; j & 7; j++) {
-    temp[j] = 0;
+    block[j] = 0;
   }
 
   if (j > 56) {
     for (; j < 64; j++) {
-      temp[j] = 0;
+      block[j] = 0;
     }
-    TigerCompress(reinterpret_cast<const std::uint64_t*>(temp), state);
+    TigerCompress(reinterpret_cast<const std::uint64_t*>(block), state);
     j = 0;
   }
 
   for (; j < 56; j++) {
-    temp[j] = 0;
+    block[j] = 0;
   }
 
-  reinterpret_cast<word32*>(&temp[56])[0] = length << 3;
-  reinterpret_cast<word32*>(&temp[56])[1] = 0;
-  TigerCompress(reinterpret_cast<const std::uint64_t*>(temp), state);
+  reinterpret_cast<word32*>(&block[56])[0] = length << 3;
+  reinterpret_cast<word32*>(&block[56])[1] = 0;
+  TigerCompress(reinterpret_cast<const std::uint64_t*>(block), state);
 }
