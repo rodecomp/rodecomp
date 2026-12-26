@@ -1,7 +1,6 @@
 #include "Contents/Hotkeys/InterfaceHotkey.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/Text/FontCache.h"

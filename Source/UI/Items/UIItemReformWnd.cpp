@@ -3,7 +3,6 @@
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Items/UIItemReformWnd.h"
-#include "UI/Window/UIEnums.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Client/Input/Mouse.h"

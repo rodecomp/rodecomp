@@ -2,7 +2,6 @@
 #include "Client/Mode/ModeDragState.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Items/UILapineScrollBar.h"
-#include "UI/Window/UIEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"

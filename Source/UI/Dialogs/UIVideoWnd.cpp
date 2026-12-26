@@ -3,7 +3,6 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Dialogs/UIVideoWnd.h"
 
 #include "Contents/Tables/MessageTable.h"

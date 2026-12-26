@@ -6,7 +6,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Input/Mouse.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
@@ -42,10 +41,6 @@
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Window/UIResizer.h"
-#include "UI/Window/WindowBorder.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Client/Mode/CMode.h"
 
 #include "Resource/MSGSTRINGID.h"

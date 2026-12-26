@@ -11,7 +11,6 @@
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Chat/UINewChatWnd.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Window/InputFocus.h"

@@ -93,7 +93,6 @@
 #include "Utility/Text/FormatString.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "UI/Text/UIBroadcastBalloon.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Text/UITextViewer.h"
 #include <algorithm>
@@ -3792,7 +3791,6 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* data) {
   }
 }
 
-#include "Client/Application/Launcher.h"
 
 #pragma pack(push, 1)
 struct TypedItemEntry {

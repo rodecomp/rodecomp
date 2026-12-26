@@ -60,7 +60,6 @@ __declspec(noinline) unsigned char IsValidIdentChar(char value) {
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/StringUtil.h"
 #include "Utility/Text/TextEscapes.h"
-#include "Utility/Text/TextTokens.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <string>

@@ -132,7 +132,6 @@
 #include "UI/Status/UIStatusWnd.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/PixelTextWrapping.h"
-#include "UI/Text/TextWrapping.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/UITagTextViewer.h"
 #include "UI/Text/UITextViewer.h"

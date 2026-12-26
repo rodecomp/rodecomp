@@ -3,7 +3,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/CMode.h"

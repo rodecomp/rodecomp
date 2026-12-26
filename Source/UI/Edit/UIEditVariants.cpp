@@ -1,6 +1,5 @@
 #include "UI/Window/UIEnums.h"
 #include "Client/Input/InputCharset.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Input/Language.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Render/Text/FontCache.h"
@@ -1275,7 +1274,6 @@ UIShowAndEditTimeCtrl::UIShowAndEditTimeCtrl() : UIWindow(0) {
   this->second = 0;
 }
 
-#include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Edit/UIEditPaint.inl"
 
 // OFFSET: 0x0085C4F0

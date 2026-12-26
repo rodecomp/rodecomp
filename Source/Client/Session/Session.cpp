@@ -68,7 +68,6 @@
 #include "Client/Application/ApplicationWindow.h"
 #include "Client/Session/SessionOptionId.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Jobs/JobNames.h"
 #include "Contents/Tables/SimpleStringMgr.h"
 #include "Contents/Tables/TipBoxTitles.h"

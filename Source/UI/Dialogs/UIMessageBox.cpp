@@ -6,7 +6,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Render/Text/FontCache.h"
 #include "Contents/Items/ItemDescription.h"
 #include "Contents/CombatTypes.h"

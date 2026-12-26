@@ -9424,7 +9424,6 @@ int CGameMode::ProcessGroundClick(int result) {
 #include "Client/Stove/StovePCSDK.h"
 #include "Utility/Hash/GGHashMgr.h"
 #include "Contents/Actors/GroundScope.h"
-#include "Contents/Ground/GroundGeometry.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 

@@ -2,7 +2,6 @@
 #include "UI/Window/UIEnums.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "UI/Dialogs/UINormalMB.h"
-#include "UI/Window/UIEnums.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Render/Renderer.h"
 #include "Resource/ResourceMgr.h"

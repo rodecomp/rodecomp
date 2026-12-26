@@ -4,7 +4,6 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Edit/ItemDropCountMode.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/CMode.h"

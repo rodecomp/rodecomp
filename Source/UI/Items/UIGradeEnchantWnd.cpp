@@ -1,6 +1,5 @@
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Login/UINewSelectCharWnd.h"

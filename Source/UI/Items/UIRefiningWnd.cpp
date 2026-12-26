@@ -2,7 +2,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Items/UIRefiningWnd.h"
 
 #include "Client/Application/ApplicationWindow.h"

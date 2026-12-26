@@ -4,7 +4,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Render/Renderer.h"
@@ -2700,8 +2699,6 @@ void UIScrollBar_Custom::SetThumbBitmaps(std::string top, std::string middle, st
 #include "UI/Dialogs/UINpcEditDialogWnd.h"
 #include "UI/Dialogs/UITipboxWnd.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CLoginMode.h"
 
 #include <fmt/core.h>
@@ -3438,8 +3435,6 @@ int UISlotBmpButton::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
 #include "UI/Text/TextWrapping.h"
 #include "Utility/Timestamp.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/CLoginMode.h"
 
 // OFFSET: 0x0088EBC0
 // FUNCTION: fn_11385

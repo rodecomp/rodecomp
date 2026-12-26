@@ -10,7 +10,6 @@
 #include "Resource/Bitmap/EmblemResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Text/TextWrapping.h"
 #include "UI/Text/UIBalloonText.h"
 #include "UI/Text/UINameBalloonText.h"

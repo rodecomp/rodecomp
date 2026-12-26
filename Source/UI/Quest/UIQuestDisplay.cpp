@@ -2,7 +2,6 @@
 #include "Resource/Json/JsonCppLoader.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Quest/UIQuestDisplay.h"
 #include "Client/Input/Mouse.h"
 #include "Contents/Tables/MessageTable.h"

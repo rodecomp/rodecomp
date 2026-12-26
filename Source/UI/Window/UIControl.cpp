@@ -32,7 +32,6 @@
 #include "UI/AdventureGuide/UIAdventureGuide.h"
 #include "UI/Window/FrameSkin.h"
 #include "UI/Text/CreateLineInfo.h"
-#include "UI/Layout/SnapMgr.h"
 
 #include <algorithm>
 #include <cmath>

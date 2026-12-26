@@ -1,7 +1,6 @@
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Input/Language.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/CMode.h"

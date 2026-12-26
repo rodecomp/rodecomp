@@ -1,5 +1,4 @@
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Repute/UIReputeWnd.h"

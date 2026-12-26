@@ -38,7 +38,6 @@
 #include "Render/Textures/TextureCache.h"
 #include "Contents/Movies/BinkMovies.h"
 #include "Contents/Sound/SoundMgr.h"
-#include "Contents/Sound/SoundMgr.h"
 #include "Contents/Actors/MousePointer.h"
 #include "Contents/Actors/Npc.h"
 #include "Contents/Actors/Pc.h"

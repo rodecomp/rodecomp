@@ -492,7 +492,6 @@ void CUISkillDelayInfo::OnInit() {
   this->description->scrollBar->SetHidden(1);
 }
 
-#include "UI/Window/UIWindowMgr.h"
 
 // OFFSET: 0x00A720A0
 // FUNCTION: fn_16810

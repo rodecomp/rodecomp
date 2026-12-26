@@ -1,6 +1,5 @@
 #include "Render/DeviceContext/DeviceContext.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/UIEnums.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/SkinPalette.h"

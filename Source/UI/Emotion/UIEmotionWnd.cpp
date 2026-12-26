@@ -1,7 +1,6 @@
 #include "UI/Emotion/UIEmotionWnd.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 
 #include "Client/Session/Session.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"

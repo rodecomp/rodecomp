@@ -2,7 +2,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowPolicy.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "Client/Mode/ModeMgr.h"
@@ -1623,7 +1622,6 @@ struct StyleChangeItem {
 #pragma pack(pop)
 
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/World/World.h"
 #include "UI/Text/UIStaticText.h"
@@ -2105,7 +2103,6 @@ void UIAccessoryShowCase::AddAccessories(int& loaded, int& skipped, const char* 
   }
 }
 
-#include "Contents/Items/ItemDescription.h"
 
 // OFFSET: 0x0082AAC0
 // FUNCTION: fn_10362

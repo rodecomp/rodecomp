@@ -3,7 +3,6 @@
 #include "Client/Session/Session.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Map/MapInfoMgr.h"
 #include "Contents/Tables/MessageTable.h"

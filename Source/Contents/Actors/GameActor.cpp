@@ -85,7 +85,6 @@
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
 #include "Client/Application/LaunchInfo.h"
 #include <algorithm>
-#include "UI/Chat/UINewChatWnd.h"
 #include <cmath>
 #include <cstdint>
 #include <cstdio>

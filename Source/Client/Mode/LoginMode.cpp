@@ -3,7 +3,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "Client/Mode/ModeMessage.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/ModeResultEnums.h"

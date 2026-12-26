@@ -5,7 +5,6 @@
 #include "UI/Edit/ItemDropCountMode.h"
 #include "UI/Window/WindowId.h"
 #include "Contents/Items/ItemType.h"
-#include "UI/Window/UIEnums.h"
 #include "Render/Text/TextContext.h"
 #include "UI/Items/UIParaItemShopWnd.h"
 

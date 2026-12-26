@@ -3,7 +3,6 @@
 #include "Contents/Sprites/SpriteLayerOrder.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Actors/AccessoryId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "Client/Session/Session.h"

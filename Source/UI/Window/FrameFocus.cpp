@@ -1,7 +1,6 @@
 #include "UI/Window/WindowId.h"
 #include "Contents/Actors/GameActor.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Lists/UIDropDownBox.h"

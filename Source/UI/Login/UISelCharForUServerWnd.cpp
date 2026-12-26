@@ -8,7 +8,6 @@
 #include "Contents/Actors/Resources/EquipmentResourceMgr.h"
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Client/Session/Session.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"

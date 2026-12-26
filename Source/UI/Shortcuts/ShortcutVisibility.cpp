@@ -1,7 +1,6 @@
 #include "UI/Window/WindowId.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Replay/Replay.h"
-#include "UI/Window/WindowId.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"

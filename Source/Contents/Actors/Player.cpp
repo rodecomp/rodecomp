@@ -44,8 +44,6 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Skills/ClientSkills.h"
 #include "Contents/Actors/Skill.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Sound/SoundMgr.h"
 #include "Contents/Sprites/SpriteLayerDrawing.h"
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Contents/World/World.h"

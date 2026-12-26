@@ -31,7 +31,6 @@
 #include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 #include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Projection/RenderProjection.h"
 
 #include <algorithm>
 #include <cmath>

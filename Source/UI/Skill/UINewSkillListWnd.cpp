@@ -6,7 +6,6 @@
 #include "Client/Mode/GameModeEnums.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "UI/Skill/UINewSkillListWnd.h"
 #include "Client/Mode/CGameMode.h"

@@ -10,7 +10,6 @@
 #include "Client/Mode/GameModeEnums.h"
 #include "Render/Text/FontCache.h"
 #include "Contents/Items/ItemType.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Input/Language.h"
 #include "Client/Input/Mouse.h"

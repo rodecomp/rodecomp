@@ -1,7 +1,6 @@
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Quest/UIRenewQuestUI.h"
-#include "UI/Window/UIEnums.h"
 #include "Utility/Cipher/EncryptedName.h"
 #include "Client/Replay/Replay.h"
 #include "Contents/Tables/MessageTable.h"

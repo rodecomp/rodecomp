@@ -3,7 +3,6 @@
 #include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Window/ReplayChunkTag.h"
 
 #include "Client/Input/InputCharset.h"

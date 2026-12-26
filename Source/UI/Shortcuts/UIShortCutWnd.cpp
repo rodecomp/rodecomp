@@ -12,7 +12,6 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
 #include "Client/Session/MemorialDungeonState.h"
 #include "Client/Session/Session.h"
 #include "Client/Input/Mouse.h"
@@ -27,7 +26,6 @@
 #include "UI/Window/UIWindowMgr.inl"
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "UI/Shortcuts/UIQuickSlotWnd.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Chat/UISubChatHisWnd.h"
 #include "UI/Chat/UISubChatMiniWnd.h"
@@ -57,8 +55,6 @@
 #include "Client/Application/Launcher.h"
 #include "Client/Replay/Replay.h"
 #include "Client/Session/SessionOptionId.h"
-#include "Contents/Navigation/NavigationManager.h"
-#include "UI/Navigation/UINavigationWnd.h"
 #include "Utility/Text/FormatString.h"
 #include "UI/Text/ColoredText.h"
 #include "UI/Text/PixelTextWrapping.h"
@@ -1287,7 +1283,6 @@ void UISubChatHisWnd::Resize(int width, int height) {
   g_session.m_subChatWnds[this->m_index].height = this->geometry.height;
 }
 
-#include "UI/Edit/UIEditCtrl.h"
 
 #include <mbstring.h>
 

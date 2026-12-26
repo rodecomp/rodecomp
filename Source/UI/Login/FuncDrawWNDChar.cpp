@@ -20,7 +20,6 @@
 #include "Resource/Bitmap/PaletteResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/SpriteResource.h"
-#include "Script/LuaScript.h"
 #include "UI/Window/UIWindow.h"
 
 // OFFSET: 0x007E3860
