@@ -208,8 +208,13 @@ struct CEffectPrim : CRenderObject {
   bool PrimGlowDisc();
   bool AnimTexture();
   void Tei_TowardScreen(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1);
-  void RenderFlatRect(int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue);
-  void RenderFlatRectAtZero(int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue);
+  void RenderFlatRect(
+    int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green,
+    unsigned char blue
+  );
+  void RenderFlatRectAtZero(
+    int* rpCnt, short alpha, float x, float z, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green, unsigned char blue
+  );
 
   unsigned char AnimMotion();
   void ProcessAlpha();
@@ -219,9 +224,15 @@ struct CEffectPrim : CRenderObject {
   bool FollowMasterAndTickSlots2();
   void ShiftSegment();
   void InitSegment();
-  void RenderTeiRect(int* rpCnt, short alpha, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, short pw, char tn, char f1, unsigned char r, unsigned char g, unsigned char b, float ty1, float ty2, float tx, float tx2, char extra);
+  void RenderTeiRect(
+    int* rpCnt, short alpha, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, short pw, char tn, char f1, unsigned char r,
+    unsigned char g, unsigned char b, float ty1, float ty2, float tx, float tx2, char extra
+  );
   void RenderTeiRect(int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char pw);
-  void RenderTeiRect(int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char pw, unsigned char r, unsigned char g, unsigned char b);
+  void RenderTeiRect(
+    int* rpCnt, int texPart, short alphaB, short alphaT, vector3d vec1, vector3d vec2, vector3d vec3, vector3d vec4, matrix& wtm, char pw, unsigned char r,
+    unsigned char g, unsigned char b
+  );
   void RenderHalfSphere(matrix& wtm);
   void RenderHalfSphere2(matrix& wtm);
   void RenderHermode(matrix& wtm);

@@ -183,7 +183,9 @@ namespace EquipmentProperties {
     /* 0194 */ std::set<std::uint64_t> functionPairs;
     /* 019C */ std::unordered_map<int, EquipmentValueC> displayValues;
     /* 01BC */ std::unordered_map<int, std::unordered_map<unsigned int, std::unordered_map<unsigned int, float>>, CEquipmentValueHash> levelRates;
-    /* 01DC */ std::unordered_map<int, std::unordered_map<int, std::unordered_map<int, EquipmentEntryB, CEquipmentValueHash>, CEquipmentValueHash>, CEquipmentValueHash> categoryValues;
+    /* 01DC */ std::unordered_map<
+      int, std::unordered_map<int, std::unordered_map<int, EquipmentEntryB, CEquipmentValueHash>, CEquipmentValueHash>, CEquipmentValueHash>
+      categoryValues;
 
     CEquipmentPropertiesMgr();
     virtual ~CEquipmentPropertiesMgr();

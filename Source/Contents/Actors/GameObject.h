@@ -8,7 +8,8 @@ public:
   CGameObject();
   virtual ~CGameObject();
   virtual bool OnProcess();
-  virtual void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g);
+  virtual void
+  SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g);
   virtual void Render(int argument);
   virtual int Get8Dir(float angle);
   int Get8Dir2(float rot, int flag);

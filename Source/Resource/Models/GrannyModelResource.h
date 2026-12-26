@@ -165,7 +165,8 @@ __declspec(dllimport) void WINAPI GrannyDeformVertices(
 __declspec(dllimport) std::int32_t WINAPI GrannyGetMeshBytesPerIndex(const granny_mesh* mesh);
 __declspec(dllimport) const void* WINAPI GrannyGetMeshIndices(const granny_mesh* mesh);
 __declspec(dllimport) void WINAPI GrannySetModelClock(granny_model_instance* instance, float seconds);
-__declspec(dllimport) void WINAPI GrannySampleModelAnimations(granny_model_instance* instance, std::int32_t firstBone, std::int32_t boneCount, granny_local_pose* pose);
+__declspec(dllimport) void WINAPI
+GrannySampleModelAnimations(granny_model_instance* instance, std::int32_t firstBone, std::int32_t boneCount, granny_local_pose* pose);
 __declspec(dllimport) void WINAPI GrannyBuildWorldPose(
   const granny_skeleton* skeleton, std::int32_t firstBone, std::int32_t boneCount, const granny_local_pose* localPose, const float* offset,
   granny_world_pose* worldPose

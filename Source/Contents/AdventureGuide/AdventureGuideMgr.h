@@ -206,16 +206,20 @@ public:
   __declspec(noinline) std::pair<bool, std::string> InsertGuideMenu(int type, int id, std::string_view name, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertIntroContents(int id, std::string_view title, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertEpisodeSubMenu(int id, int minLevel, int maxLevel, int questId, std::string_view text);
-  __declspec(noinline) std::pair<bool, std::string> InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second);
+  __declspec(noinline) std::pair<bool, std::string>
+  InsertEpisodeContents(int id, int menu, int minLevel, int maxLevel, int questId, bool flag, std::string_view first, std::string_view second);
   __declspec(noinline) std::pair<bool, std::string> InsertEpisodeReward(int id, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertQuestSubMenu(int id, int minLevel, int maxLevel, std::string_view text);
-  __declspec(noinline) std::pair<bool, std::string> InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
+  __declspec(noinline) std::pair<bool, std::string>
+  InsertQuestContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
   __declspec(noinline) std::pair<bool, std::string> InsertQuestReward(int id, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertDungeonSubMenu(int id, int minLevel, int maxLevel, std::string_view text);
-  __declspec(noinline) std::pair<bool, std::string> InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
+  __declspec(noinline) std::pair<bool, std::string>
+  InsertDungeonContents(int id, int menu, int minLevel, int maxLevel, bool flag, std::string_view first, std::string_view second);
   __declspec(noinline) std::pair<bool, std::string> InsertDungeonReward(int id, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertEntrySubMenu(int type, int id, int minLevel, int maxLevel, std::string_view text);
-  __declspec(noinline) std::pair<bool, std::string> InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text);
+  __declspec(noinline) std::pair<bool, std::string>
+  InsertEntryContents(int type, int id, int menu, int minLevel, int maxLevel, bool flag0, bool flag1, bool flag2, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertObtainGuide(int type, int id, std::string_view text);
   __declspec(noinline) std::pair<bool, std::string> InsertMonsterContents(std::string_view name, int minLevel, int maxLevel);
   __declspec(noinline) std::pair<bool, std::string> InsertMonsterReward(std::string_view name, std::string_view text);

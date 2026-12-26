@@ -39,7 +39,8 @@ public:
   CSelectPackageItemMgr();
   ~CSelectPackageItemMgr() override;
 
-  void AddItem(int packageId, int tabIndex, int slot, int itemId, int quantity, int duration, int refiningLevel, bool placeholder, short grade, unsigned char kind);
+  void
+  AddItem(int packageId, int tabIndex, int slot, int itemId, int quantity, int duration, int refiningLevel, bool placeholder, short grade, unsigned char kind);
   void AddTab(int packageId, int tabIndex, const std::string& name, int itemCount);
   std::optional<std::vector<ITEM_INFO>*> FindItems(int packageId, int tabIndex);
   std::vector<ITEM_INFO>& GetItems(const int& packageId, const int& tabIndex);

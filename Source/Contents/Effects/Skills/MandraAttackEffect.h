@@ -11,7 +11,8 @@ public:
   void Initialize();
   ~CMandraAttackEffect() override;
   bool OnProcess() override;
-  void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
+  void
+  SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
 
   /* 0138 */ float startFrame;
   /* 013C */ int padding_013C;

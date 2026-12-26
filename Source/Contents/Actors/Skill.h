@@ -27,7 +27,8 @@ public:
   explicit CSkill(std::uint32_t aid);
   ~CSkill() override;
   bool OnProcess() override;
-  void SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
+  void
+  SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g) override;
 
   void Init(std::uint32_t aid);
   const char* GetTrapModelName();

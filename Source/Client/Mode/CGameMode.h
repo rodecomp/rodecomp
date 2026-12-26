@@ -525,7 +525,8 @@ public:
   void ReceiveSkillInfoUpdate2(const unsigned char* data);
   void LaunchNumberEffect(const vector3d& position, int value, std::uint32_t color, std::uint32_t masterGid);
   void AddGroundItem(
-    std::uint32_t aid, int itemId, unsigned char identified, std::int16_t count, std::int16_t column, std::int16_t row, unsigned char subColumn, unsigned char subRow
+    std::uint32_t aid, int itemId, unsigned char identified, std::int16_t count, std::int16_t column, std::int16_t row, unsigned char subColumn,
+    unsigned char subRow
   );
   void ReceiveSkillInfoList3(const unsigned char* data);
   void ForwardWindowCommand(WindowCommandPacket* packet);
@@ -759,7 +760,10 @@ public:
   void ReceiveGuildStorageLogItems(const unsigned char* data);
   void ReceiveWhisper2(const unsigned char* data);
   void ProcessWhisper(int shortcutId, std::string name, std::string text, bool flag);
-  void SpawnGroundSkill(std::uint32_t aid, std::uint32_t owner, int characterId, std::int16_t x, std::int16_t y, int type, signed char range, unsigned char visible, unsigned char level);
+  void SpawnGroundSkill(
+    std::uint32_t aid, std::uint32_t owner, int characterId, std::int16_t x, std::int16_t y, int type, signed char range, unsigned char visible,
+    unsigned char level
+  );
   void Zc_Skill_Entry(unsigned char* record);
   void ReceiveStatusChangeEntry(const unsigned char* record);
   void ReceiveBroadcastBalloonNotice(const unsigned char* packet);
@@ -1040,8 +1044,8 @@ public:
   void ApplyCooldownStart(const void* packet);
   void LoadCooldownRecords(const void* packet);
   void NotifySkillCasting(
-    std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay, unsigned char silent,
-    int result
+    std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay,
+    unsigned char silent, int result
   );
   void ReceiveItem1718List(const unsigned char* packet);
   void Zc_Spirits2(const unsigned char* data);
@@ -1296,7 +1300,9 @@ public:
 
 bool LaunchLuaSkillEffect(int skillId, int level, CGameActor* source, CGameActor* target);
 void LaunchRollingCutterEffect(CGameActor* actor);
-void LaunchSkillCastEffect(CGameMode* mode, CGameActor* source, CGameActor* target, std::uint32_t targetAid, std::uint16_t skillId, short x, short y, int delay);
+void LaunchSkillCastEffect(
+  CGameMode* mode, CGameActor* source, CGameActor* target, std::uint32_t targetAid, std::uint16_t skillId, short x, short y, int delay
+);
 void LaunchSkillActorEffect(CGameActor* actor, short x, short y, std::uint16_t skillId, int delay, int effectId);
 void DecodeSrcDst(const unsigned char* packed, int* srcX, int* srcY, int* dstX, int* dstY, int* subX, int* subY);
 #if defined(_WIN32) && !defined(_WIN64)
