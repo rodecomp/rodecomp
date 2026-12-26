@@ -148,15 +148,7 @@ template __forceinline void std::_Tree<std::_Tset_traits<unsigned int, std::less
 template __declspec(noinline) std::string fmt::format<const char*&, int>(fmt::format_string<const char*&, int>, const char*&, int&&);
 template __declspec(noinline) std::string fmt::format<unsigned int&, int>(fmt::format_string<unsigned int&, int>, unsigned int&, int&&);
 template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>>::~_Tree_head_scoped_ptr();
-template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
-using EquipmentPropertyMap = std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>;
-using EquipmentPropertyNode = std::_Tree_node<std::pair<const unsigned int, EquipmentPropertyMap>, void*>;
-template std::_Tree_temp_node<std::allocator<EquipmentPropertyNode>>::~_Tree_temp_node();
-
-// OFFSET: 0x00696550
-// FUNCTION: fn_49226
-template std::pair<const unsigned int, EquipmentPropertyMap>::~pair() noexcept;
 template class std::_Func_impl_no_alloc<void (*)(), void>;
 
 

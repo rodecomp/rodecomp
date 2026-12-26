@@ -140,6 +140,10 @@ inline std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const
 }
 template __declspec(noinline) std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>::_Mybase::~_Tree() noexcept;
 
+// OFFSET: 0x00696550
+// FUNCTION: fn_49226
+template std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>::~pair() noexcept;
+
 
 template <>
 // OFFSET: 0x00689A90
