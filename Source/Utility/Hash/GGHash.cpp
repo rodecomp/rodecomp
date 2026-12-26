@@ -29,11 +29,11 @@ static const DWORD* FindHash(const DWORD* table, DWORD count, DWORD value) {
 // OFFSET: 0x004016E0
 // FUNCTION: fn_46728
 static const GGHashEntry* FindEntry(const GGHashEntry* table, DWORD count, GGHashEntry key) {
-  DWORD remaining = count;
+  DWORD left = count;
   const GGHashEntry* base = table;
 
-  while (remaining > 0) {
-    const DWORD half = remaining >> 1;
+  while (left > 0) {
+    const DWORD half = left >> 1;
     const DWORD midNameHash = base[half].nameHash;
     const DWORD midFileHash = base[half].fileHash;
     const GGHashEntry* mid = &base[half];
@@ -42,9 +42,9 @@ static const GGHashEntry* FindEntry(const GGHashEntry* table, DWORD count, GGHas
     }
     if (key.fileHash >= midFileHash && (key.fileHash > midFileHash || key.nameHash > midNameHash)) {
       base = mid + 1;
-      --remaining;
+      --left;
     }
-    remaining >>= 1;
+    left >>= 1;
   }
   return NULL;
 }
