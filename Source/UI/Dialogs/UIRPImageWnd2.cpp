@@ -30,4 +30,3 @@ UIRPImageWnd2::UIRPImageWnd2() : UIFrameWnd(1), m_drawImage(0) {
 // OFFSET: 0x00947A70
 // FUNCTION: fn_51247
 UIRPImageWnd2::~UIRPImageWnd2() = default;
-

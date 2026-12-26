@@ -92,4 +92,3 @@ void CEmblemDataUploadAsyncWork::Complete() {
   CEmblemDataMgr* emblems = g_emblemDataMgr;
   emblems->CompleteUpload(this->m_diagnostic, this->m_response, this->m_guildId);
 }
-

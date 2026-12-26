@@ -171,4 +171,3 @@ void CSteal::Render() {
 void CSteal::RenderParticle(CSpriteParticle* particle) {
   particle->Draw(1);
 }
-

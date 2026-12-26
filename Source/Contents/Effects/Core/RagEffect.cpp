@@ -235,7 +235,6 @@ static __forceinline void SendAfterimageColor(CGameObject& target, CRagEffect& s
   target.SendMsg(&sender, 0, red, green, blue, 0, 0, 0);
 }
 
-
 // OFFSET: 0x00C11C60
 // FUNCTION: fn_20039
 __declspec(safebuffers) void CRagEffect::Endure() {
@@ -11487,7 +11486,6 @@ void CRagEffect::Portal() {
   }
 }
 
-
 // OFFSET: 0x00C40450
 // FUNCTION: fn_20125
 void CRagEffect::YufitelHit(char kind) {
@@ -12433,8 +12431,6 @@ void CRagEffect::RingSpinBurst() {
   this->lastPrim->slots[3].life = 0;
 }
 
-
-
 // OFFSET: 0x00C66C90
 // FUNCTION: fn_20276
 void CRagEffect::TANJI2() {
@@ -12623,7 +12619,6 @@ void CRagEffect::ParticleTime(const char* name, char kind) {
     this->lastPrim->slots[i].height[7] = 0.0f;
   }
 }
-
 
 // OFFSET: 0x00C68B20
 // FUNCTION: fn_20286
@@ -13049,7 +13044,6 @@ __declspec(safebuffers) void CRagEffect::Flasher() {
     }
   }
 }
-
 
 // OFFSET: 0x00C666B0
 // FUNCTION: fn_20275
@@ -13572,7 +13566,6 @@ void CRagEffect::StoneWall() {
     this->lastPrim->textures[0] = g_texMgr.Load("effect\\stone.bmp", 0, false, true, false);
   }
 }
-
 
 // INLINED
 static __forceinline void LaunchTintedFireballVolley(CRagEffect& effect, int turn, int red, int green, int blue, int fade) {

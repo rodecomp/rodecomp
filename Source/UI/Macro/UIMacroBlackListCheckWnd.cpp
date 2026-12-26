@@ -136,7 +136,6 @@ void UIMacroBlackListCheckWnd::Paint() {
     this->DrawAlignedText(base + i * 23, this->charColors[i], this->code + i, 0, 0, 0, 0, 0, this->charSizes[i], this->charFlags[i], 0);
   }
 
-
   const unsigned remainingMs = this->startTick + static_cast<unsigned>(this->duration) - timeGetTime();
   const unsigned remainingSec = remainingMs / 1000u;
   const unsigned remainingMin = remainingSec / 60u;

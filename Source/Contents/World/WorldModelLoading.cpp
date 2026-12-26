@@ -30,7 +30,6 @@
 #include <timeapi.h>
 #include <windows.h>
 
-
 // GLOBAL: gl_24754
 vector3d g_worldLightDirection;
 

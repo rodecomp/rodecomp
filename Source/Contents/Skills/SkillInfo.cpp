@@ -441,7 +441,6 @@ CSkillAction* NewAction<CSkillAction_DK_MADNESS_CRUSHER, CSkillAction>() {
   return new CSkillAction_DK_MADNESS_CRUSHER;
 }
 
-
 class CSkillAction_NPC_BLOCK_EXPLOSION : public CSkillAction {
 public:
   void OnSkillCast(int level, CGameActor* source) override;
@@ -3010,7 +3009,6 @@ CSkillObjectAction* NewAction<CSkillObjectAction_HN_JACK_FROST_NOVA, CSkillObjec
   return new CSkillObjectAction_HN_JACK_FROST_NOVA;
 }
 
-
 // OFFSET: 0x00782850
 // FUNCTION: fn_08515
 int CSkillAction_NPC_AIMED_SHOWER::GetSkillAttackMotion() {
@@ -3685,7 +3683,6 @@ void CSkillAction_HN_OVERCOMING_CRISIS::OnSkillEffect(int level, CGameActor* sou
     effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("overcoming_crisis_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
   }
 }
-
 
 // OFFSET: 0x00786450
 // FUNCTION: fn_08576

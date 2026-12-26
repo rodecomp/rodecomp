@@ -64,4 +64,3 @@ UIPartyBookingHelpWnd::UIPartyBookingHelpWnd()
 // OFFSET: 0x009143C0
 // FUNCTION: fn_51292
 UIPartyBookingHelpWnd::~UIPartyBookingHelpWnd() = default;
-

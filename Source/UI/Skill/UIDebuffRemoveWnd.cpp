@@ -62,4 +62,3 @@ UIDebuffRemoveWnd::UIDebuffRemoveWnd()
 // OFFSET: 0x009476B0
 // FUNCTION: fn_51299
 UIDebuffRemoveWnd::~UIDebuffRemoveWnd() = default;
-

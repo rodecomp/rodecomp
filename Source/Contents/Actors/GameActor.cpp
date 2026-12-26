@@ -97,7 +97,6 @@
 #include <utility>
 #include <windows.h>
 
-
 namespace {
   // VTABLE: vt_01828
   class CGameObjectIDGenerator {
@@ -295,7 +294,6 @@ void CRenderObject::Render(int argument) {
     this->DrawSprite(argument, false, 0.0f);
   }
 }
-
 
 // OFFSET: 0x00CB20F0
 // FUNCTION: fn_21103
@@ -1019,7 +1017,6 @@ void CRenderObject::DrawFlippedQuad(SpriteQuad& quad, const std::uint32_t* palet
   quad.angle = 180.0f;
   this->DrawQuad(quad, palette, blend, (x - quad.right) + (x - quad.left), (y - quad.bottom) + (y - quad.top), depthOffset);
 }
-
 
 // OFFSET: 0x00CB3FA0
 // FUNCTION: fn_21108

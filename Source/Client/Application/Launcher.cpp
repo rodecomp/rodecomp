@@ -1560,4 +1560,3 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 }
 
 #include <functional>
-

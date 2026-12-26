@@ -84,4 +84,3 @@ void CLoadPartyInfoAsyncWork::Complete() {
   CAdventurerAgencyMgr* manager = g_adventurerAgencyMgr;
   manager->CompletePartyInfo(this->m_diagnostic, this->m_response);
 }
-

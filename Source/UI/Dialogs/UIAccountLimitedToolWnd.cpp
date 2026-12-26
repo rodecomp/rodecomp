@@ -438,4 +438,3 @@ UIAccountLimitedToolWnd::UIAccountLimitedToolWnd()
 // OFFSET: 0x009475D0
 // FUNCTION: fn_51241
 UIAccountLimitedToolWnd::~UIAccountLimitedToolWnd() = default;
-

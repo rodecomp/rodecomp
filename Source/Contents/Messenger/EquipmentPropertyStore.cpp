@@ -111,7 +111,6 @@ EquipmentProperties::CEquipmentProperties1Dim::CEquipmentProperties1Dim(Equipmen
 EquipmentProperties::CEquipmentProperties2Dim::CEquipmentProperties2Dim(EquipmentPropertyDefinition* definition) : CEquipmentProperties(definition) {
 }
 
-
 // OFFSET: 0x00698550
 // FUNCTION: fn_05768
 EquipmentProperties::CEquipmentProperties* EquipmentProperties::CEquipmentProperties::Accumulate(CEquipmentProperties*) {

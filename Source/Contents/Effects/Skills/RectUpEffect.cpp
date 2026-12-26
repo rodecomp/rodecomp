@@ -314,4 +314,3 @@ void CRectUpEffect::UpdateParticlePositions(float x, float y, float z) {
     this->particles.push_back(particle);
   }
 }
-

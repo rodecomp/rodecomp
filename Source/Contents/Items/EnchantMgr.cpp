@@ -1141,4 +1141,3 @@ inline std::_Tree_temp_node<AllocTreeNodeEnchantRandomUpgradeInfo>::~_Tree_temp_
     std::allocator_traits<AllocTreeNodeEnchantRandomUpgradeInfo>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
   }
 }
-

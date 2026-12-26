@@ -79,4 +79,3 @@ bool CAccountLinkedUserDataSaveAsyncWork::Execute() {
 void CAccountLinkedUserDataSaveAsyncWork::Complete() {
   g_accountLinkedUserDataMgr->CompleteSave();
 }
-

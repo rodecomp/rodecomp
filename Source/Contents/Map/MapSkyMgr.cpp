@@ -29,7 +29,6 @@ CWeatherEffect g_weatherEffect;
 // GLOBAL: gl_24633
 float g_depthAverageHalf = 0.5f;
 
-
 static_assert(sizeof(std::vector<std::string>) == 12);
 
 // OFFSET: 0x005B8D50

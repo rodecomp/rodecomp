@@ -1009,7 +1009,6 @@ string_u1:
         ++input_ptr_;
     }
 
-
     {
         string_buffer_.append(sb, input_ptr_-sb);
         position_ += (input_ptr_ - sb);

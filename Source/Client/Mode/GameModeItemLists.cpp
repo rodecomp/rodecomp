@@ -497,7 +497,6 @@ namespace {
   }
 }
 
-
 // OFFSET: 0x00D42FB0
 // FUNCTION: fn_21831
 void CGameMode::ReceiveEquipListPart(unsigned char listType, int count, const unsigned char* data) {

@@ -257,4 +257,3 @@ int UIMiniPartyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argumen
 
   return 0;
 }
-

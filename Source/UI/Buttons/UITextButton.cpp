@@ -3500,4 +3500,3 @@ void UISlotBmpButton::Paint() {
     }
   }
 }
-

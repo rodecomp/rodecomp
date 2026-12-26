@@ -158,4 +158,3 @@ UIMileageWnd::UIMileageWnd()
 // OFFSET: 0x009477E0
 // FUNCTION: fn_51237
 UIMileageWnd::~UIMileageWnd() = default;
-

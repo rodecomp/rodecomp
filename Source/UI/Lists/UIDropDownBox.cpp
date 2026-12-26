@@ -62,4 +62,3 @@ void CUIDropDownBox::Paint() {
   const std::uint32_t border = 0x00C6C6C6u;
   this->DrawRectOutline(0, 0, this->geometry.width, this->geometry.height, border);
 }
-

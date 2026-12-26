@@ -4170,7 +4170,6 @@ int UIBookWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intp
   return 0;
 }
 
-
 // OFFSET: 0x008F8860
 // FUNCTION: fn_12332
 int UIChooseSellBuyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -7620,7 +7619,6 @@ void UIWhisperWnd::StoreInfo() {
   g_windowMgr.UnregisterNamedWindow(this->m_target);
 }
 
-
 // OFFSET: 0x008D88F0
 // FUNCTION: fn_12130
 ITEM_INFO UInCashWnd::ItemAt(int x, int y) {
@@ -9753,7 +9751,6 @@ template <class Record> inline void AppendReplayRecord(std::vector<unsigned char
   records.insert(records.end(), record.begin(), record.end());
 }
 }
-
 
 // OFFSET: 0x008D3AB0
 // FUNCTION: fn_12104

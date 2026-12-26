@@ -256,7 +256,6 @@ static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* 
   }
 }
 
-
 // OFFSET: 0x00B73690
 // FUNCTION: fn_46068
 __forceinline void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {

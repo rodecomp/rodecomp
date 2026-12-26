@@ -1268,7 +1268,6 @@ bool CSession::IsJobWeaponAllowed(int job, int slot, std::int64_t weapon) const 
   return result;
 }
 
-
 // OFFSET: 0x00E0AB60
 // FUNCTION: fn_23803
 std::string CSession::GetWeaponName(int weapon) {

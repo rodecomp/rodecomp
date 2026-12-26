@@ -3791,7 +3791,6 @@ void CGameMode::ReceiveNotifyEffect(const unsigned char* data) {
   }
 }
 
-
 #pragma pack(push, 1)
 struct TypedItemEntry {
   /* 0000 */ int itemId;
@@ -7715,7 +7714,6 @@ void CGameMode::ReceiveWhisper(const unsigned char* data) {
   std::string text(packet->message, reinterpret_cast<const char*>(data) + packet->length);
   this->ProcessWhisper(0, std::string(nameBuffer), text, packet->isAdmin != 0);
 }
-
 
 // OFFSET: 0x00D1A330
 // FUNCTION: fn_21617

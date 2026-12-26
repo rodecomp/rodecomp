@@ -715,7 +715,6 @@ CSkillObjectAction* NewAction<CSkillObjectAction_SS_SBUNSHIN, CSkillObjectAction
   return new CSkillObjectAction_SS_SBUNSHIN;
 }
 
-
 // OFFSET: 0x00793A40
 // FUNCTION: fn_08757
 int CSkillAction_SS_KAGENOMAI::GetSkillAttackMotion() {

@@ -766,7 +766,6 @@ public:
   void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
 };
 
-
 class CEfstAction_IG_GRAND_JUDGEMENT : public CEfstAction {
 public:
   void OnEfstBegin(int efstId, int value, int argument3, int argument4, CRenderObject* actor, bool argument6) override;

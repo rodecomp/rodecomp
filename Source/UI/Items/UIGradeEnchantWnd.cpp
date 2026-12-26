@@ -749,7 +749,6 @@ void UIGradeEnchantWnd::SetResult(int state, int result) {
   this->Invalidate();
 }
 
-
 // OFFSET: 0x007E7050
 // FUNCTION: fn_09748
 void UIGradeEnchantWnd::UpdateEnchantMessages() {

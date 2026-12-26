@@ -125,4 +125,3 @@ void AutomaticSkills::Use(std::int16_t id, std::int16_t level, std::uint32_t tar
     g_session.SetOption(ActiveOption(id), 1);
   }
 }
-

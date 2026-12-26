@@ -492,7 +492,6 @@ void CUISkillDelayInfo::OnInit() {
   this->description->scrollBar->SetHidden(1);
 }
 
-
 // OFFSET: 0x00A720A0
 // FUNCTION: fn_16810
 void CUISkillDelayInfo::OnCreate(int width, int height) {

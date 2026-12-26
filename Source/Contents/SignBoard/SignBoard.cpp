@@ -193,4 +193,3 @@ void CSignBoardMgr::LoadList() {
     this->m_entries.push_back(info);
   }
 }
-

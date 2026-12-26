@@ -104,8 +104,6 @@ extern "C" {
 #include <lualib.h>
 }
 
-
-
 // GLOBAL: gl_24724
 template <>
 EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::s_instance = nullptr;
@@ -178,7 +176,6 @@ EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
   this->store->Clear();
   delete this->store;
 }
-
 
 // OFFSET: 0x00DDE720
 // FUNCTION: fn_23398
@@ -3474,7 +3471,6 @@ int CSession::GetNumShopItems() const {
 int CSession::GetNumCartItems() const {
   return static_cast<int>(this->m_cartItems.size());
 }
-
 
 struct ClientMessengerSelf {
   ClientMessengerSelf* Self68D5B0();

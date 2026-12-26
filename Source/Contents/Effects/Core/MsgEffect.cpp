@@ -32,7 +32,6 @@
 #include <windows.h>
 #include <timeapi.h>
 
-
 // GLOBAL: gl_24975
 bool g_msgEffectShowSpecial = true;
 

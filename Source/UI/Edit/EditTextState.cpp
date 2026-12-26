@@ -6,7 +6,6 @@
 
 #include <cstring>
 
-
 // OFFSET: 0x00868450
 // FUNCTION: fn_10959
 void UIEditCtrl::Trim() {
@@ -40,4 +39,3 @@ void UIEditCtrl::SelectAll() {
     this->cursor = static_cast<int>(this->text.size());
   }
 }
-

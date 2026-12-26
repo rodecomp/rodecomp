@@ -341,4 +341,3 @@ int UIBattleMsgOptionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 // OFFSET: 0x00913F40
 // FUNCTION: fn_51257
 UIBattleMsgOptionWnd::~UIBattleMsgOptionWnd() = default;
-

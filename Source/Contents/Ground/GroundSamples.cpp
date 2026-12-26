@@ -116,4 +116,3 @@ void C3dGround15::LightmapSample(int column, int row, unsigned char& alpha, unsi
 
   blue = value;
 }
-

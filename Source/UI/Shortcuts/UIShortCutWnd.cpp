@@ -1283,7 +1283,6 @@ void UISubChatHisWnd::Resize(int width, int height) {
   g_session.m_subChatWnds[this->m_index].height = this->geometry.height;
 }
 
-
 #include <mbstring.h>
 
 // OFFSET: 0x0093C210

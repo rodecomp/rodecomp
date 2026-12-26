@@ -380,7 +380,6 @@ unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
   return 1;
 }
 
-
 // OFFSET: 0x005FF210
 // FUNCTION: fn_04141
 UILapineScrollBar::UILapineScrollBar() : UIScrollBar() {

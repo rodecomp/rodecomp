@@ -91,4 +91,3 @@ void SnapRectangle::Snap(const SnapRectangle& other, int& dx, int& dy) const {
     }
   }
 }
-

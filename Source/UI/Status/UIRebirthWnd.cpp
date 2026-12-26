@@ -82,4 +82,3 @@ UIRebirthWnd::UIRebirthWnd() : UIFrameWnd(0) {
 // OFFSET: 0x00914460
 // FUNCTION: fn_51304
 UIRebirthWnd::~UIRebirthWnd() = default;
-

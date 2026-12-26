@@ -54,7 +54,6 @@ private:
   /* 0004 */ CUIListBoxEx<T, D>* listBox;
 };
 
-
 template <> __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::SelectItem(CUIListItem* item);
 template <> AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::AddNewItem();
 template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::AddNewItem();

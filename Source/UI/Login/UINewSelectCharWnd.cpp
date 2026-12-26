@@ -44,7 +44,6 @@
 #include <cstdio>
 #include <cstring>
 
-
 #pragma pack(push, 1)
 struct CharacterGidPacket {
   /* 0000 */ std::int16_t id;
@@ -61,7 +60,6 @@ struct CharacterMovePacket {
 
 static_assert(sizeof(CharacterGidPacket) == 6);
 static_assert(sizeof(CharacterMovePacket) == 8);
-
 
 template <>
 template <>

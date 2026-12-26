@@ -319,4 +319,3 @@ void UIChatEditCtrl::InsertItemTag(int tagId) {
   UIItemTagOnChat* const tags = this->itemTags;
   tags->taggedText = this->text;
 }
-

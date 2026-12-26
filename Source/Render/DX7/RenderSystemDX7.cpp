@@ -211,4 +211,3 @@ HRESULT CRenderSystemDX7::TestDevice() {
 HRESULT CRenderSystemDX7::Present(bool option) {
   return this->m_device->Present(option);
 }
-

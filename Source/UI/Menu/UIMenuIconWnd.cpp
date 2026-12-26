@@ -47,7 +47,6 @@ struct MenuIconOpenUiPacket {
 };
 #pragma pack(pop)
 
-
 // OFFSET: 0x0084A1E0
 // FUNCTION: fn_10606
 UIMenuIcon::UIMenuIcon() {}
@@ -513,4 +512,3 @@ int UIMenuIconWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 // OFFSET: 0x0084A560
 // FUNCTION: fn_51286
 UIMenuIconWnd::~UIMenuIconWnd() = default;
-

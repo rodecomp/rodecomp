@@ -46,7 +46,6 @@ void CCooltimerMgr::ClearReverseCommands() {
 // GLOBAL: gl_24487
 CCooltimerMgr* g_cooldownOwner = nullptr;
 
-
 // OFFSET: 0x00CA64C0
 // FUNCTION: fn_20960
 bool CreateCooldownOwner() {

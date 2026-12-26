@@ -142,4 +142,3 @@ void UIBitmapButton::Paint() {
     this->parent->Invalidate();
   }
 }
-

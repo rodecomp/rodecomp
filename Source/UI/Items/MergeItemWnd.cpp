@@ -42,7 +42,6 @@ struct MergeItemCancelPacket {
   /* 0000 */ std::int16_t id;
 };
 
-
 // OFFSET: 0x007DEC20
 // FUNCTION: fn_09659
 CMergeItemWnd::CMergeItemWnd()
@@ -88,7 +87,6 @@ void CMergeItemWnd::SelectSameItems(int id) {
 // FUNCTION: fn_46370
 CMergeItemWnd::~CMergeItemWnd() {
 }
-
 
 // OFFSET: 0x007DF350
 // FUNCTION: fn_50836

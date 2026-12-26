@@ -1322,4 +1322,3 @@ void UIRefiningWnd::Paint() {
 // OFFSET: 0x007F4ED0
 // FUNCTION: fn_51269
 UIRefining_Notice::~UIRefining_Notice() = default;
-

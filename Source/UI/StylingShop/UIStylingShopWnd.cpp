@@ -44,7 +44,6 @@ UIDisplayCharacter::~UIDisplayCharacter() {
   this->m_jobs.clear();
 }
 
-
 // OFFSET: 0x00823A30
 // FUNCTION: fn_49290
 // OFFSET: 0x008241F0
@@ -52,7 +51,6 @@ UIDisplayCharacter::~UIDisplayCharacter() {
 UIMyStyleWnd::~UIMyStyleWnd() {
   this->SaveLikeList();
 }
-
 
 struct PACKET_CZ_CLOSE_UI_STYLINGSHOP {
   /* 0000 */ std::int16_t packetType;
@@ -2102,7 +2100,6 @@ void UIAccessoryShowCase::AddAccessories(int& loaded, int& skipped, const char* 
     ++loaded;
   }
 }
-
 
 // OFFSET: 0x0082AAC0
 // FUNCTION: fn_10362

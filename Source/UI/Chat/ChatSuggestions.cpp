@@ -200,4 +200,3 @@ void UINewChatWnd::ResizeRows(int count) {
   this->ApplyHeaderLayout();
   this->ApplyInputLayout();
 }
-

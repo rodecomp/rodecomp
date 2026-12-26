@@ -102,7 +102,6 @@ void UIChatHisBox::DecodeOptions(std::vector<int>& options, const char* text, in
   }
 }
 
-
 // OFFSET: 0x0087A810
 // FUNCTION: fn_11237
 std::string UIItemTagCtrl::ItemLinkNumberText(int value) {

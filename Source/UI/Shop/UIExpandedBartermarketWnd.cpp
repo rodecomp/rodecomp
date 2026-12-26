@@ -914,7 +914,6 @@ void UIExpandedBarterPurchaseButton::OnMouseHover(int x, int y) {
   }
 }
 
-
 // OFFSET: 0x00846DB0
 // FUNCTION: fn_50865
 int UIExpandedBarterItemPurchaseWnd::GetInventoryItemCount(int itemId) {

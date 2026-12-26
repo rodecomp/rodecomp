@@ -1237,4 +1237,3 @@ std::vector<unsigned char> BuildRenewQuestReplayRecords() {
 }
 
 template __declspec(noinline) void std::vector<char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);
-

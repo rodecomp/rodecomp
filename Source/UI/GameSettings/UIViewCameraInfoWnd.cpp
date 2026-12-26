@@ -53,4 +53,3 @@ int UIViewCameraInfoWnd::SendMsg(
 // OFFSET: 0x00A78B60
 // FUNCTION: fn_51259
 UIViewCameraInfoWnd::~UIViewCameraInfoWnd() = default;
-

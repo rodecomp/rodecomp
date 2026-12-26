@@ -9068,7 +9068,6 @@ int CGameMode::ProcessMousePick(int result, ActorPickInfo* pick) {
     return result;
   }
 
-
   if (this->lockOnMouse != 0) {
     this->SetCursorAction(CURSOR_ACTION_ATTACK);
     if (this->forcedAttack != 0) {

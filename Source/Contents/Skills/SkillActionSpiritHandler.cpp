@@ -263,7 +263,6 @@ CSkillAction* NewAction<CSkillAction_SH_TEMPORARY_COMMUNION, CSkillAction>() {
   return new CSkillAction_SH_TEMPORARY_COMMUNION;
 }
 
-
 // OFFSET: 0x0079EB70
 // FUNCTION: fn_08931
 int CSkillAction_SH_CHUL_HO_SONIC_CLAW::GetSkillAttackMotion() {

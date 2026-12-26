@@ -215,7 +215,6 @@ void UIHotKeyWnd::SaveHotkeys() {
   }
 }
 
-
 // OFFSET: 0x0091BD80
 // FUNCTION: fn_12609
 int UIHotKeyWnd::RowFromPoint(int x, int y) {
@@ -378,12 +377,6 @@ void UISerachStoreInfoWnd::OnMouseHover(int x, int y) {
 
   this->Invalidate();
 }
-
-
-
-
-
-
 
 // OFFSET: 0x0092BEC0
 // FUNCTION: fn_12663

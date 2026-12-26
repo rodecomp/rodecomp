@@ -201,4 +201,3 @@ int UIChangeNameWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::intpt
 // OFFSET: 0x00913FB0
 // FUNCTION: fn_51279
 UIChangeNameWnd::~UIChangeNameWnd() = default;
-

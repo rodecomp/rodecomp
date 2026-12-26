@@ -98,4 +98,3 @@ void CChangePartyMasterAsyncWork::Complete() {
   CAdventurerAgencyMgr* manager = g_adventurerAgencyMgr;
   manager->CompleteChangeMaster(this->m_diagnostic, this->m_response);
 }
-

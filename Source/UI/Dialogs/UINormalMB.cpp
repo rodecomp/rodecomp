@@ -134,4 +134,3 @@ void UINormalMB::Create(UIWindow* owner, const char* text, int type, bool defaul
 // OFFSET: 0x00947840
 // FUNCTION: fn_51243
 UINormalMB::~UINormalMB() = default;
-

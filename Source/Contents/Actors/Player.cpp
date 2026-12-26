@@ -620,7 +620,6 @@ void CGrannyPc::SetModifyFactorOfmotionSpeed(int value) {
   this->render.motionSpeedScale = static_cast<float>(value) / 432.0f;
 }
 
-
 // OFFSET: 0x00DA7FC0
 // FUNCTION: fn_49005
 float CPc::CalcMotionSpeedScale(int speed) {
@@ -5115,7 +5114,6 @@ void CPc::SetState(int state, bool resetPosition) {
   } else {
     action = this->JobActionBase(state);
   }
-
 
   switch (state) {
   case ST_BEGIN_SKILL:

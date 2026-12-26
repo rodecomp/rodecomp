@@ -1757,8 +1757,6 @@ void CHalluPC::Render(int argument) {
   }
 }
 
-
-
 // OFFSET: 0x00DA59B0
 // FUNCTION: fn_22433
 void CNpc::SetState(int state, bool) {

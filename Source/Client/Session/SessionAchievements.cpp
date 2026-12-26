@@ -33,7 +33,6 @@ template __declspec(noinline) int* std::_Insertion_sort_unchecked<int*, JobTitle
 template __declspec(noinline) void std::_Make_heap_unchecked<int*, JobTitleLess>(int*, int*, JobTitleLess);
 template __declspec(noinline) void std::_Pop_heap_hole_by_index<int*, int, JobTitleLess>(int*, int, const int, int&&, JobTitleLess);
 
-
 // OFFSET: 0x00E05C10
 // FUNCTION: fn_23726
 template <>

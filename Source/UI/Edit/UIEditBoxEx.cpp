@@ -726,7 +726,6 @@ void CUIEditBoxEx::Create(int width, int height, bool withScrollBar) {
   this->SetSize(width, height);
 }
 
-
 // OFFSET: 0x009E4660
 // FUNCTION: fn_14435
 void CUIEditCtrlEx::PaintText() {

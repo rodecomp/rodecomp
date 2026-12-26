@@ -78,7 +78,6 @@ UIGuildMemberManageWnd::~UIGuildMemberManageWnd() = default;
 // GLOBAL: gl_24994
 std::string g_guildNamelessTag = "<NAMELESS>";
 
-
 // OFFSET: 0x00957D30
 // FUNCTION: fn_13044
 int UIGuildBanishedMemberWnd::Tab() {

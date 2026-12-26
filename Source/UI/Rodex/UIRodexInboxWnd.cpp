@@ -1282,4 +1282,3 @@ int UIRodexInboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 // OFFSET: 0x00805260
 // FUNCTION: fn_51294
 UIRodexInboxWnd::~UIRodexInboxWnd() = default;
-

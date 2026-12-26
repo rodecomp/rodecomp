@@ -81,4 +81,3 @@ void CStopRecruitingAsyncWork::Complete() {
   CAdventurerAgencyMgr* manager = g_adventurerAgencyMgr;
   manager->CompleteStopRecruiting(this->m_diagnostic, this->m_response);
 }
-

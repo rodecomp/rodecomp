@@ -658,4 +658,3 @@ bool CEZ2STREffectMgr::Load() {
   std::for_each(records.begin(), records.end(), InfoInserter{this});
   return true;
 }
-

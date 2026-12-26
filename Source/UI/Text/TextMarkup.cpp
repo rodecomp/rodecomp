@@ -23,4 +23,3 @@ void UITextViewer::SplitTextLinkArguments(std::string text, UITextButton* button
 
   button->AddLine(remaining);
 }
-

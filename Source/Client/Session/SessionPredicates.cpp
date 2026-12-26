@@ -125,4 +125,3 @@ int CSession::IsPetAid(std::uint32_t aid) const {
   }
   return aid == this->petGid;
 }
-
