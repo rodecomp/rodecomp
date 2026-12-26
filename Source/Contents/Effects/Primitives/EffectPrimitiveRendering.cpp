@@ -9725,6 +9725,15 @@ static __forceinline void RotatePairY(vector3d& point, int angle) {
   point.z = z * g_cosTable[angle] + x * g_sinTable[angle];
 }
 
+// OFFSET: 0x00BE7270
+// FUNCTION: fn_51929
+void CEffectPrim::Tei_TowardScreen2(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1) {
+  vec1.y = vec1.y * g_cosTable[rot1] + vec1.z * g_sinTable[rot1];
+  vec2.y = vec2.y * g_cosTable[rot1] + vec2.z * g_sinTable[rot1];
+  vec3.y = vec3.y * g_cosTable[rot1] + vec3.z * g_sinTable[rot1];
+  vec4.y = vec4.y * g_cosTable[rot1] + vec4.z * g_sinTable[rot1];
+}
+
 // OFFSET: 0x00BE7320
 // FUNCTION: fn_19932
 void CEffectPrim::Tei_TowardScreen(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1) {

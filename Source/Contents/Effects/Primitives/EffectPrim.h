@@ -208,6 +208,7 @@ struct CEffectPrim : CRenderObject {
   bool PrimGlowDisc();
   bool AnimTexture();
   void Tei_TowardScreen(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1);
+  void Tei_TowardScreen2(vector3d& vec1, vector3d& vec2, vector3d& vec3, vector3d& vec4, short rot0, short rot1);
   void RenderFlatRect(
     int* rpCnt, short alpha, float x, float z, float y, float width, float depth, matrix& wtm, char tn, unsigned char red, unsigned char green,
     unsigned char blue
