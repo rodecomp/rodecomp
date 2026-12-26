@@ -12,46 +12,6 @@
 
 namespace {
 // INLINED
-void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
-  const float y = v.y;
-  const float x = v.x;
-  const float z = v.z;
-  result.x = y * m[3];
-  result.x += x * m[0];
-  result.x += z * m[6];
-  result.x += m[9];
-  result.y = y * m[4];
-  result.y += x * m[1];
-  result.y += z * m[7];
-  result.y += m[10];
-  result.z = y * m[5];
-  result.z += x * m[2];
-  result.z += z * m[8];
-  result.z += m[11];
-}
-
-// INLINED
-vector3d Transformed(const vector3d& v, const float* m) {
-  vector3d result;
-  const float y = v.y;
-  const float x = v.x;
-  const float z = v.z;
-  result.x = y * m[3];
-  result.x += x * m[0];
-  result.x += z * m[6];
-  result.x += m[9];
-  result.y = x * m[1];
-  result.y += y * m[4];
-  result.y += z * m[7];
-  result.y += m[10];
-  result.z = y * m[5];
-  result.z += x * m[2];
-  result.z += z * m[8];
-  result.z += m[11];
-  return result;
-}
-
-// INLINED
 vector3d Sum(vector3d a, vector3d b) {
   return vector3d{a.x + b.x, a.y + b.y, a.z + b.z};
 }
@@ -102,6 +62,31 @@ void CHealSp::AddRing(float inner, float outer, float height, int duration) {
     particle->SetTexture("effect\\alpha_down.tga");
     this->particles.push_back(particle);
   }
+}
+
+// INLINED
+__forceinline void CHealSp::CreateSprite() {
+  matrix rotation;
+  const int roll = rand() % 360;
+  const float angle = static_cast<float>(roll >= 0 ? roll : 0);
+  rotation.MakeYRotation(GetRadian(static_cast<int>(angle)));
+  const vector3d offset{0.0f, 0.0f, 3.0f};
+  vector3d point;
+  point.MatrixMult(offset, rotation);
+  CSpriteParticle* sprite = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
+  sprite->life = 0.5f;
+  sprite->scale = 0.55f;
+  sprite->animationParameter = 3.0f;
+  sprite->animationParameters[0] = angle;
+  sprite->animationParameters[1] = -1.2f;
+  sprite->animationParameters[2] = 0.02666667f;
+  sprite->animationParameters[3] = 20.0f;
+  sprite->animationParameters[4] = 0.0f;
+  sprite->velocity = point;
+  sprite->SetSprite("이팩트\\particle2.spr");
+  sprite->SetAction("이팩트\\particle2.act");
+  sprite->alpha = 254;
+  this->sprites.push_back(sprite);
 }
 
 // OFFSET: 0x00B456A0
@@ -185,7 +170,7 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
   rotation.MakeYRotation(GetRadian(static_cast<int>(params[1])));
   const vector3d offset{0.0f, 0.0f, radius};
   vector3d point;
-  MatrixMult(point, offset, rotation.values);
+  point.MatrixMult(offset, rotation);
   const vector3d position = Sum(point, Sum(velocity, origin));
   const int elapsed = sprite->elapsedFrames;
   float level = alpha;
@@ -216,26 +201,7 @@ __forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
 // FUNCTION: fn_18903
 void CHealSp::OnProcess() {
   if (this->frame % 2 == 0) {
-    matrix rotation;
-    const int roll = rand() % 360;
-    const float angle = static_cast<float>(roll >= 0 ? roll : 0);
-    rotation.MakeYRotation(GetRadian(static_cast<int>(angle)));
-    const vector3d offset{0.0f, 0.0f, 3.0f};
-    const vector3d point = Transformed(offset, rotation.values);
-    CSpriteParticle* sprite = static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 1));
-    sprite->life = 0.5f;
-    sprite->scale = 0.55f;
-    sprite->animationParameter = 3.0f;
-    sprite->animationParameters[0] = angle;
-    sprite->animationParameters[1] = -1.2f;
-    sprite->animationParameters[2] = 0.02666667f;
-    sprite->animationParameters[3] = 20.0f;
-    sprite->animationParameters[4] = 0.0f;
-    sprite->velocity = point;
-    sprite->SetSprite("이팩트\\particle2.spr");
-    sprite->SetAction("이팩트\\particle2.act");
-    sprite->alpha = 254;
-    this->sprites.push_back(sprite);
+    this->CreateSprite();
   }
 
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
@@ -257,6 +223,46 @@ void CHealSp::OnProcess() {
   }
 }
 
+// INLINED
+__forceinline void CHealSp::RenderRing(CParticle* particle) {
+  const float height = particle->scale;
+  const float outer = particle->animationParameters[0];
+  const float inner = particle->animationParameter;
+  const float startCos = g_cosTable[particle->columnIndex * 36];
+  const float startSin = g_sinTable[particle->columnIndex * 36];
+  const float endCos = g_cosTable[particle->columnIndex * 36 + 36];
+  const float endSin = g_sinTable[particle->columnIndex * 36 + 36];
+
+  RenderVertex* vertices = particle->vertices;
+  const vector3d outerStart = {startCos * outer, 0.0f, startSin * outer};
+  vertices[0].x = outerStart.x;
+  vertices[0].y = outerStart.y;
+  vertices[0].z = outerStart.z;
+  const vector3d outerEnd = {endCos * outer, 0.0f, endSin * outer};
+  vertices[1].x = outerEnd.x;
+  vertices[1].y = outerEnd.y;
+  vertices[1].z = outerEnd.z;
+  const vector3d innerStart = {startCos * inner, -height, startSin * inner};
+  vertices[2].x = innerStart.x;
+  vertices[2].y = innerStart.y;
+  vertices[2].z = innerStart.z;
+  const vector3d innerEnd = {endCos * inner, -height, endSin * inner};
+  vertices[3].x = innerEnd.x;
+  vertices[3].y = innerEnd.y;
+  vertices[3].z = innerEnd.z;
+
+  const float left = static_cast<float>(particle->columnIndex % 4) * 0.25f;
+  ParticleQuad quad;
+  quad.billboard = false;
+  quad.unused = false;
+  quad.depth = true;
+  quad.top = 1.0f;
+  quad.bottom = 0.0f;
+  quad.left = left;
+  quad.right = left + 0.25f;
+  particle->Render(quad);
+}
+
 // OFFSET: 0x00B463D0
 // FUNCTION: fn_45979
 __forceinline void CHealSp::RenderSprite(CSpriteParticle* sprite) {
@@ -267,44 +273,7 @@ __forceinline void CHealSp::RenderSprite(CSpriteParticle* sprite) {
 // FUNCTION: fn_18905
 void CHealSp::Render() {
   for (std::vector<CParticle*>::iterator it = this->particles.begin(); it != this->particles.end(); ++it) {
-    CParticle* particle = *it;
-    const int segment = particle->columnIndex;
-    const float height = particle->scale;
-    const float outer = particle->animationParameters[0];
-    const float inner = particle->animationParameter;
-    const float startCos = g_cosTable[segment * 36];
-    const float startSin = g_sinTable[segment * 36];
-    const float endCos = g_cosTable[segment * 36 + 36];
-    const float endSin = g_sinTable[segment * 36 + 36];
-
-    RenderVertex* vertices = particle->vertices;
-    const vector3d outerStart = {startCos * outer, 0.0f, startSin * outer};
-    vertices[0].x = outerStart.x;
-    vertices[0].y = outerStart.y;
-    vertices[0].z = outerStart.z;
-    const vector3d outerEnd = {endCos * outer, 0.0f, endSin * outer};
-    vertices[1].x = outerEnd.x;
-    vertices[1].y = outerEnd.y;
-    vertices[1].z = outerEnd.z;
-    const vector3d innerStart = {startCos * inner, -height, startSin * inner};
-    vertices[2].x = innerStart.x;
-    vertices[2].y = innerStart.y;
-    vertices[2].z = innerStart.z;
-    const vector3d innerEnd = {endCos * inner, -height, endSin * inner};
-    vertices[3].x = innerEnd.x;
-    vertices[3].y = innerEnd.y;
-    vertices[3].z = innerEnd.z;
-
-    const float left = static_cast<float>(particle->columnIndex % 4) * 0.25f;
-    ParticleQuad quad;
-    quad.billboard = false;
-    quad.unused = false;
-    quad.depth = true;
-    quad.top = 1.0f;
-    quad.bottom = 0.0f;
-    quad.left = left;
-    quad.right = left + 0.25f;
-    particle->Render(quad);
+    this->RenderRing(*it);
   }
 
   for (std::list<CSpriteParticle*>::iterator it = this->sprites.begin(); it != this->sprites.end(); ++it) {
