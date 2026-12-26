@@ -179,7 +179,9 @@ static_assert(sizeof(CUpdateWindowScheduler) == 0x38);
 
 // OFFSET: 0x0063A600
 // FUNCTION: fn_51398
-CUpdateWindowScheduler::CUpdateWindowScheduler(const std::uint64_t& timestamp, const std::int64_t& interval, const WindowId& windowId, UIWindow* window, const int& scheduleType)
+CUpdateWindowScheduler::CUpdateWindowScheduler(
+  const std::uint64_t& timestamp, const std::int64_t& interval, const WindowId& windowId, UIWindow* window, const int& scheduleType
+)
     : CSchedule(timestamp, interval, scheduleType, ++g_schedulerSerial, 0), window(window), windowId(windowId) {
 }
 
