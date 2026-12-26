@@ -9428,9 +9428,9 @@ void CRagEffect::FrostScatter(char swapAxes, char narrow) {
       this->lastPrim->slots[index].height[2] = static_cast<float>(ClampedRandomAtZero(360));
       this->lastPrim->slots[index].height[3] = static_cast<float>(ClampedRandomAtZero(360));
       if (this->lastPrim->slots[index].flag1[11] == 1) {
-        const int temp = static_cast<int>(this->lastPrim->slots[index].vecBPre.x);
+        const int savedX = static_cast<int>(this->lastPrim->slots[index].vecBPre.x);
         this->lastPrim->slots[index].vecBPre.x = this->lastPrim->slots[index].vecBPre.z;
-        this->lastPrim->slots[index].vecBPre.z = static_cast<float>(temp);
+        this->lastPrim->slots[index].vecBPre.z = static_cast<float>(savedX);
       }
 
       if (this->lastPrim->slots[index].flag1[12] == 0) {
@@ -9445,9 +9445,9 @@ void CRagEffect::FrostScatter(char swapAxes, char narrow) {
       this->lastPrim->slots[index].height[6] = static_cast<float>(ClampedRandomAtZero(360));
       this->lastPrim->slots[index].height[7] = static_cast<float>(ClampedRandomAtZero(360));
       if (this->lastPrim->slots[index].flag1[11] == 1) {
-        const int temp = static_cast<int>(this->lastPrim->slots[index].vecBNow.x);
+        const int savedX = static_cast<int>(this->lastPrim->slots[index].vecBNow.x);
         this->lastPrim->slots[index].vecBNow.x = this->lastPrim->slots[index].vecBNow.z;
-        this->lastPrim->slots[index].vecBNow.z = static_cast<float>(temp);
+        this->lastPrim->slots[index].vecBNow.z = static_cast<float>(savedX);
       }
 
       if (this->lastPrim->slots[index].flag1[12] == 0) {
@@ -9462,9 +9462,9 @@ void CRagEffect::FrostScatter(char swapAxes, char narrow) {
       this->lastPrim->slots[index].height[10] = static_cast<float>(ClampedRandomAtZero(360));
       this->lastPrim->slots[index].height[11] = static_cast<float>(ClampedRandomAtZero(360));
       if (this->lastPrim->slots[index].flag1[11] == 1) {
-        const int temp = static_cast<int>(this->lastPrim->slots[index].vecTPre.x);
+        const int savedX = static_cast<int>(this->lastPrim->slots[index].vecTPre.x);
         this->lastPrim->slots[index].vecTPre.x = this->lastPrim->slots[index].vecTPre.z;
-        this->lastPrim->slots[index].vecTPre.z = static_cast<float>(temp);
+        this->lastPrim->slots[index].vecTPre.z = static_cast<float>(savedX);
       }
 
       if (this->lastPrim->slots[index].flag1[12] == 0) {
@@ -9479,9 +9479,9 @@ void CRagEffect::FrostScatter(char swapAxes, char narrow) {
       this->lastPrim->slots[index].height[14] = static_cast<float>(ClampedRandomAtZero(360));
       this->lastPrim->slots[index].height[15] = static_cast<float>(ClampedRandomAtZero(360));
       if (this->lastPrim->slots[index].flag1[11] == 1) {
-        const int temp = static_cast<int>(this->lastPrim->slots[index].vecTNow.x);
+        const int savedX = static_cast<int>(this->lastPrim->slots[index].vecTNow.x);
         this->lastPrim->slots[index].vecTNow.x = this->lastPrim->slots[index].vecTNow.z;
-        this->lastPrim->slots[index].vecTNow.z = static_cast<float>(temp);
+        this->lastPrim->slots[index].vecTNow.z = static_cast<float>(savedX);
       }
 
       this->lastPrim->slots[index].flag1[0] = 2;

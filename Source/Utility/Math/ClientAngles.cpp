@@ -29,12 +29,12 @@ namespace {
     float z[4];
     for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
       float vref = *(values + index);
-      float tmp0 = *(values + index + 1);
-      y[row] = tmp0;
-      float tmp1 = vref;
-      x[row] = tmp1;
-      float tmp2 = *(values + index + 2);
-      z[row] = tmp2;
+      float yValue = *(values + index + 1);
+      y[row] = yValue;
+      float xValue = vref;
+      x[row] = xValue;
+      float zValue = *(values + index + 2);
+      z[row] = zValue;
     }
 
     for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
@@ -126,7 +126,7 @@ void matrix::AppendXRotation(float radians) {
 // OFFSET: 0x00553270
 // FUNCTION: fn_02017
 void matrix::AppendYRotation(float radians) {
-  matrix temp;
+  matrix composed;
   matrix rotation;
   rotation.MakeYRotation(radians);
   auto compose = [](matrix& result, const matrix& first, const matrix& second) {
@@ -143,18 +143,18 @@ void matrix::AppendYRotation(float radians) {
       result.values[6] = first.values[6] * second.values[0] + first.values[7] * second.values[3] + first.values[8] * second.values[6];
       result.values[9] = first.values[9] * second.values[0] + first.values[10] * second.values[3] + first.values[11] * second.values[6] + second.values[9];
   };
-  compose(temp, *this, rotation);
-  *this = temp;
+  compose(composed, *this, rotation);
+  *this = composed;
 }
 
 // OFFSET: 0x00553570
 // FUNCTION: fn_02018
 void matrix::AppendZRotation(float radians) {
-  matrix temp;
+  matrix composed;
   matrix rotation;
   rotation.MakeZRotation(radians);
-  temp.Compose(*this, rotation);
-  *this = temp;
+  composed.Compose(*this, rotation);
+  *this = composed;
 }
 
 // OFFSET: 0x005550C0
@@ -197,7 +197,7 @@ void EulerToQuaternion(RotationQuaternion& result, float yaw, float pitch, float
 // OFFSET: 0x005529C0
 // FUNCTION: fn_02014
 void matrix::AppendScale(float x, float y, float z) {
-  matrix temp;
+  matrix composed;
   matrix scale;
   scale.SetScale(x, y, z);
   auto compose = [](matrix& result, const matrix& first, const matrix& second) {
@@ -214,8 +214,8 @@ void matrix::AppendScale(float x, float y, float z) {
       result.v33 = first.v31 * second.v13 + first.v32 * second.v23 + first.v33 * second.v33;
       result.v43 = first.v41 * second.v13 + first.v42 * second.v23 + first.v43 * second.v33 + second.v43;
   };
-  compose(temp, *this, scale);
-  *this = temp;
+  compose(composed, *this, scale);
+  *this = composed;
 }
 
 // OFFSET: 0x00552CA0
@@ -258,27 +258,27 @@ void matrix::AppendTranslate(const float* position) {
   const float& r2 = rotation[2];
   for (int row = 0; row <= 3; row++, index += 3) {
     float vref = *(values + index);
-    float tmp0 = *(values + index + 1);
-    yref[row] = tmp0;
-    float tmp1 = vref;
-    xp[row] = tmp1;
-    float tmp2 = *(values + index + 2);
-    zref[row] = tmp2;
+    float yValue = *(values + index + 1);
+    yref[row] = yValue;
+    float xValue = vref;
+    xp[row] = xValue;
+    float zValue = *(values + index + 2);
+    zref[row] = zValue;
   }
   index = 0;
   for (int row = 0; row <= 3; ++row, index += 3) {
     float xr2 = xref[row];
     float yr2 = yp[row];
     float zr2 = zref[row];
-    const float tmp0 = (xr2 * r0 + yr2 * r3) + zr2 * r6;
-    values[index] = (tmp0);
+    const float newX = (xr2 * r0 + yr2 * r3) + zr2 * r6;
+    values[index] = (newX);
     float xr = xref[row];
     float yr = yp[row];
     float zr = zref[row];
-    const float tmp = (xr * r1 + yr * r4) + zr * r7;
-    *(values + index + 1) = (tmp);
-    const float tmp2 = (xr2 * r2 + yr2 * r5) + zr2 * r8;
-    vref12[index + 2] = (tmp2);
+    const float newY = (xr * r1 + yr * r4) + zr * r7;
+    *(values + index + 1) = (newY);
+    const float newZ = (xr2 * r2 + yr2 * r5) + zr2 * r8;
+    vref12[index + 2] = (newZ);
   }
   const float& r9 = rref12[9];
   const float& r10 = rref12[10];
