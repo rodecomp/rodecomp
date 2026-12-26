@@ -524,7 +524,9 @@ void UIBasicItemCtrl::OnMouseHover(int, int) {
     text = this->m_tooltip;
   } else if (this->m_item.itemIndex > 0) {
     if (this->m_item.optionCount != 0) {
-      text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA5), this->m_item.DisplayName(0).c_str(), this->m_item.optionCount, this->m_item.quantity));
+      text = static_cast<const std::string&>(
+        FormatOwnedString(LookupMessage(MSI_EA5), this->m_item.DisplayName(0).c_str(), this->m_item.optionCount, this->m_item.quantity)
+      );
     } else {
       text = static_cast<const std::string&>(FormatOwnedString(LookupMessage(MSI_EA2), this->m_item.DisplayName(0).c_str(), this->m_item.quantity));
     }
@@ -812,7 +814,9 @@ int TableBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, st
 
 // OFFSET: 0x008984E0
 // FUNCTION: fn_11547
-int UIComboBoxV2Wnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIComboBoxV2Wnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND: {
     if (argument1 != 273) {
@@ -1899,11 +1903,20 @@ void UIScrollBar2::Paint() {
     const int thumb = this->ThumbOffset() + this->arrowLength;
     this->FillRegion(0, thumb + 1, 10, this->ThumbLength() - 1, 0xAFAAA5);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))),
+        false
+      );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))),
+        false
+      );
     } else {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength - 1, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down.bmp").c_str()))),
+        false
+      );
     }
     break;
   }
@@ -1942,11 +1955,20 @@ void UIScrollBar3::Paint() {
 
     this->FillRegion(0, thumb + 1, 9, length - 1, 0xE9E9E9);
     if (this->state == SCROLLBAR_STATE_DOWN_HOVER) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))),
+        false
+      );
     } else if (this->state == SCROLLBAR_STATE_DOWN_PRESSED) {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))),
+        false
+      );
     } else {
-      this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))), false);
+      this->DrawBitmap(
+        0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve((path + "dialscr_down1.bmp").c_str()))),
+        false
+      );
     }
     break;
   }
@@ -2055,7 +2077,10 @@ void UIZeroQuestScrollBar::Paint() {
 
   this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_up.bmp"))), true);
 
-  this->DrawBitmap(0, this->geometry.height - this->arrowLength, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_down.bmp"))), true);
+  this->DrawBitmap(
+    0, this->geometry.height - this->arrowLength,
+    static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\UIRenewal\\questui\\btn_scroll_arrow_down.bmp"))), true
+  );
 
   int extent = this->geometry.height;
   switch (this->vertical) {
@@ -3071,7 +3096,10 @@ void UIListBox2::Paint() {
     int y = (row * this->lineHeight);
 
     if (this->centerVertically == 1) {
-      y = static_cast<int>(static_cast<float>((this->lineHeight - this->TextHeight(this->lines[index].c_str(), 0, 0, 12, 0, 0))) * 0.5f + static_cast<float>((row * this->lineHeight)));
+      y = static_cast<int>(
+        static_cast<float>((this->lineHeight - this->TextHeight(this->lines[index].c_str(), 0, 0, 12, 0, 0))) * 0.5f +
+        static_cast<float>((row * this->lineHeight))
+      );
     }
 
     this->DrawStyledColoredText(
@@ -3107,9 +3135,13 @@ void UIPcGage::Paint() {
       const float percent = static_cast<float>(this->current * 100 / this->maximum);
       if (0.0f != percent) {
         if (25.0f > percent) {
-          this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width) * percent / 100.0f - 2.0f), this->geometry.height - 2, this->colors[4]);
+          this->FillRegion(
+            1, 1, static_cast<int>(static_cast<float>(this->geometry.width) * percent / 100.0f - 2.0f), this->geometry.height - 2, this->colors[4]
+          );
         } else {
-          this->FillRegion(1, 1, static_cast<int>(static_cast<float>(this->geometry.width) * percent / 100.0f - 2.0f), this->geometry.height - 2, this->colors[2]);
+          this->FillRegion(
+            1, 1, static_cast<int>(static_cast<float>(this->geometry.width) * percent / 100.0f - 2.0f), this->geometry.height - 2, this->colors[2]
+          );
         }
       }
     }
@@ -3408,7 +3440,9 @@ void UIString::Paint() {
 
 // OFFSET: 0x00899780
 // FUNCTION: fn_11557
-int UISlotBmpButton::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UISlotBmpButton::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_SETSTATE:
     this->m_selected = argument1 != 0;
@@ -3455,7 +3489,10 @@ void UISlotBmpButton::Paint() {
       }
     } else if (this->m_displayMode == 1 && this->m_selected == 1) {
       CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(
-        fmt::format("유저인터페이스\\select_character_ver3\\img_{}_select{}.bmp", this->m_inRange ? "buyslot" : "slot", this->m_animationTick / this->m_frameInterval).c_str()
+        fmt::format(
+          "유저인터페이스\\select_character_ver3\\img_{}_select{}.bmp", this->m_inRange ? "buyslot" : "slot", this->m_animationTick / this->m_frameInterval
+        )
+          .c_str()
       )));
       if (bitmap) {
         this->DrawBitmap(0, 0, bitmap, false);
@@ -3464,7 +3501,10 @@ void UISlotBmpButton::Paint() {
   }
 
   if (this->m_index == 0 && g_session.characterSlotState == 0) {
-    this->DrawBitmap(this->geometry.width / 2 - 46, 26, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\balloon.bmp"))), false);
+    this->DrawBitmap(
+      this->geometry.width / 2 - 46, 26, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\select_character_ver3\\balloon.bmp"))),
+      false
+    );
 
     std::vector<std::string> lines;
     WrapPlainText(LookupMessage(MSI_CREATE_CHARACTER), lines, 20);

@@ -339,7 +339,9 @@ void UICashEmotionListChildWnd_Abstract::OnWheel(int delta) {
 
 // OFFSET: 0x007C3B10
 // FUNCTION: fn_09345
-int UICashEmotionListChildWnd_Abstract::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashEmotionListChildWnd_Abstract::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_SCROLLVERT:
     this->scrollPosition += argument1;
@@ -481,7 +483,9 @@ void UICashEmotionListChildWnd_Basic::OnProcess() {
 
 // OFFSET: 0x007C4490
 // FUNCTION: fn_09356
-int UICashEmotionListChildWnd_Basic::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashEmotionListChildWnd_Basic::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   ICashEmotionAction* action;
   switch (message) {
   case UM_CASH_EMOTION_ACTIVATE:
@@ -610,7 +614,9 @@ void UICashEmotionListChildWnd_Purchase::Paint() {
 
 // OFFSET: 0x007C52B0
 // FUNCTION: fn_09370
-int UICashEmotionListChildWnd_Purchase::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashEmotionListChildWnd_Purchase::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_CASH_EMOTION_ACTIVATE) {
     return UICashEmotionListChildWnd_Abstract::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -735,7 +741,9 @@ void UICashEmotionListChildWnd_Search::Paint() {
 
 // OFFSET: 0x007C5DA0
 // FUNCTION: fn_09385
-int UICashEmotionListChildWnd_Search::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashEmotionListChildWnd_Search::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_CASH_EMOTION_ACTIVATE) {
     return UICashEmotionListChildWnd_Abstract::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -861,7 +869,9 @@ void UICashEmotionListChildWnd_UnPurchased::SelectPack(int packId) {
 
 // OFFSET: 0x007C6AC0
 // FUNCTION: fn_09396
-int UICashEmotionListChildWnd_UnPurchased::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashEmotionListChildWnd_UnPurchased::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_CASH_EMOTION_SELECT_PACK) {
     return UICashEmotionListChildWnd_Abstract::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -1187,7 +1197,9 @@ void UICashEmotionListWnd::RestartExpirySchedule() {
 
 // OFFSET: 0x007C8170
 // FUNCTION: fn_09417
-int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashEmotionListWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_DEFPUSH:
     this->RefreshCurrentList();
@@ -1273,7 +1285,9 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
         const bool free = price == 0;
         if (!free && g_session.GetInventoryItemCount(g_cashEmotionMgr->purchaseItemId) < price) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 255, 0, 0, 0);
+          g_windowMgr.SendNotice(
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_NYANGVINE")), 255, 0, 0, 0
+          );
           break;
         }
 
@@ -1310,7 +1324,10 @@ int UICashEmotionListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
         break;
       }
 
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0, 0);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(g_simpleStringMgr->GetString("EMSG_EMOTION_EXPANTION_NOT_ENOUGH_BASICSKILL_LEVEL")), 255, 0, 0,
+        0
+      );
       break;
     }
     }

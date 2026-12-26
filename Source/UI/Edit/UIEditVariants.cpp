@@ -1118,7 +1118,9 @@ void UIEditCtrlVarId::OnWheel(int value) {
 
 // OFFSET: 0x00864CE0
 // FUNCTION: fn_10915
-int UIEditCtrlVarId::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIEditCtrlVarId::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_DEFPUSH) {
     return UIEditCtrl::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -1159,7 +1161,9 @@ void UIWhisperEditCtrl::SetText(const char* value) {
 
 // OFFSET: 0x00864D20
 // FUNCTION: fn_10916
-int UIEditCtrl_OldList::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIEditCtrl_OldList::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   int step;
   switch (message) {
   case UM_UPPUSH:
@@ -1209,7 +1213,9 @@ void UIShowAndEditTimeCtrl::OnCreate(int, int) {
 
 // OFFSET: 0x008996B0
 // FUNCTION: fn_11556
-int UIShowAndEditTimeCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIShowAndEditTimeCtrl::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message == UM_COMMAND && argument1 == ID_OK) {
     for (int index = 0; index < 2; ++index) {
       if (sender == this->fields[index]) {

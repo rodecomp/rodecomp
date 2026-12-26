@@ -124,7 +124,8 @@ void CDCBitmap::Fill(const RECT* rectangle, std::uint32_t color) {
   }
 
   this->m_bitmap.dirty = true;
-  const std::uint32_t converted = static_cast<std::uint32_t>(GetBValue(color)) + (static_cast<std::uint32_t>(GetRValue(color)) << 16) + (color & 0xFF000000) + (color & 0xFF00);
+  const std::uint32_t converted =
+    static_cast<std::uint32_t>(GetBValue(color)) + (static_cast<std::uint32_t>(GetRValue(color)) << 16) + (color & 0xFF000000) + (color & 0xFF00);
   if (rectangle) {
     for (int y = rectangle->top; y < rectangle->bottom; ++y) {
       for (int x = rectangle->left; x < rectangle->right; ++x) {
@@ -262,7 +263,9 @@ static int BrightenChannel(int value, int amount) {
 // FUNCTION: fn_01857
 void CDCBitmap::Brighten(int x, int y, int copyWidth, int copyHeight, int amount) {
   constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
-  if (x < 0 || y < 0 || this->m_bitmap.width < static_cast<unsigned>(x) || this->m_bitmap.height < static_cast<unsigned>(y) || copyWidth < 1 || copyHeight < 1) {
+  if (
+    x < 0 || y < 0 || this->m_bitmap.width < static_cast<unsigned>(x) || this->m_bitmap.height < static_cast<unsigned>(y) || copyWidth < 1 || copyHeight < 1
+  ) {
     return;
   }
 
@@ -285,7 +288,9 @@ void CDCBitmap::Brighten(int x, int y, int copyWidth, int copyHeight, int amount
 // OFFSET: 0x00548650
 // FUNCTION: fn_01855
 void CDCBitmap::Dim(int x, int y, int copyWidth, int copyHeight, int percent) {
-  if (x < 0 || y < 0 || this->m_bitmap.width < static_cast<unsigned>(x) || this->m_bitmap.height < static_cast<unsigned>(y) || copyWidth < 1 || copyHeight < 1) {
+  if (
+    x < 0 || y < 0 || this->m_bitmap.width < static_cast<unsigned>(x) || this->m_bitmap.height < static_cast<unsigned>(y) || copyWidth < 1 || copyHeight < 1
+  ) {
     return;
   }
 

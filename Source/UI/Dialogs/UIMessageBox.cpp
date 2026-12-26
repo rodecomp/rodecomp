@@ -325,7 +325,8 @@ UIMakeCharWnd::UIMakeCharWnd()
   this->m_info.head = static_cast<std::int16_t>(head);
   this->m_view.bodyPalette = bodyPalette;
   if (bodyPalette) {
-    this->m_view.bodyPaletteName = static_cast<const std::string&>(g_session.GetBodyPalName(this->m_info.job, this->m_info.sex, bodyPalette, this->m_info.bodyCostume, 0, 0));
+    this->m_view.bodyPaletteName =
+      static_cast<const std::string&>(g_session.GetBodyPalName(this->m_info.job, this->m_info.sex, bodyPalette, this->m_info.bodyCostume, 0, 0));
   }
 
   const int headPalette = this->m_info.headPalette;
@@ -846,7 +847,9 @@ void UIMessageBox::Configure(
   const COLORREF rgb = RGB(red, green, blue);
   this->viewer->SetBackgroundColor(rgb | 0xFF000000u);
   this->AddChild(this->viewer);
-  this->viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->messageText.data()), static_cast<int>(static_cast<double>(width) / 7.5), 0, 0);
+  this->viewer->SendMsg(
+    nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->messageText.data()), static_cast<int>(static_cast<double>(width) / 7.5), 0, 0
+  );
   if (type == MESSAGE_BOX_YES_NO) {
     this->m_message0 = ID_NO;
   } else {
@@ -2217,11 +2220,25 @@ void UIReplayRECControlWnd::OnCreate(int, int) {
     "replay_recrun_1", "replay_recrun_2", "replay_recrun_3", "replay_recrun_4", "replay_recrun_5",
   };
   const char* tooltips[16] = {
-    LookupMessage(MSI_REPLAY_START), LookupMessage(MSI_REPLAY_STOP), LookupMessage(MSI_REPLAY_START2), LookupMessage(MSI_REPLAY_OPENOPTION), LookupMessage(MSI_REPLAY_CLOSEOPION), LookupMessage(MSI_REPLAY_END),
-    LookupMessage(MSI_REPLAY_TIME), LookupMessage(MSI_CHARACTER_INFO),  LookupMessage(MSI_EQUIPED_ITEM),  LookupMessage(MSI_ITEM),  LookupMessage(MSI_SKILLLIST), LookupMessage(MSI_REPLAY_PARTYFRIEND),
-    LookupMessage(MSI_REPLAY_CHAT), LookupMessage(MSI_REPLAY_SHORTCUTS), LookupMessage(MSI_REPLAY_AUTOMATICFILENAME), LookupMessage(MSI_REPLAY_CHECKINGFILE),
+    LookupMessage(MSI_REPLAY_START),
+    LookupMessage(MSI_REPLAY_STOP),
+    LookupMessage(MSI_REPLAY_START2),
+    LookupMessage(MSI_REPLAY_OPENOPTION),
+    LookupMessage(MSI_REPLAY_CLOSEOPION),
+    LookupMessage(MSI_REPLAY_END),
+    LookupMessage(MSI_REPLAY_TIME),
+    LookupMessage(MSI_CHARACTER_INFO),
+    LookupMessage(MSI_EQUIPED_ITEM),
+    LookupMessage(MSI_ITEM),
+    LookupMessage(MSI_SKILLLIST),
+    LookupMessage(MSI_REPLAY_PARTYFRIEND),
+    LookupMessage(MSI_REPLAY_CHAT),
+    LookupMessage(MSI_REPLAY_SHORTCUTS),
+    LookupMessage(MSI_REPLAY_AUTOMATICFILENAME),
+    LookupMessage(MSI_REPLAY_CHECKINGFILE),
   };
-  int ids[6] = {ID_START_REPLAY_RECORDING, ID_STOP_REPLAY_RECORDING, ID_CONFIRM_REPLAY_RECORDING_PATH, ID_REPLAY_RECORDING_OPTIONS, ID_CANCEL_REPLAY_RECORDING_OPTIONS, ID_CLOSE_REPLAY_RECORDING};
+  int ids[6] = {ID_START_REPLAY_RECORDING,   ID_STOP_REPLAY_RECORDING,           ID_CONFIRM_REPLAY_RECORDING_PATH,
+                ID_REPLAY_RECORDING_OPTIONS, ID_CANCEL_REPLAY_RECORDING_OPTIONS, ID_CLOSE_REPLAY_RECORDING};
 
   for (int index = 0; index < 2; ++index) {
     this->buttons[index] = new UIReplayButton();
@@ -2631,8 +2648,12 @@ int UIReplayRECControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
         break;
       }
 
-      if (_mbsstr(reinterpret_cast<const unsigned char*>(this->filenameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
-          _mbsstr(reinterpret_cast<const unsigned char*>(this->filenameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
+      if (
+        _mbsstr(
+          reinterpret_cast<const unsigned char*>(this->filenameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())
+        ) ||
+        _mbsstr(reinterpret_cast<const unsigned char*>(this->filenameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))
+      ) {
         g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
@@ -3018,7 +3039,9 @@ void UICntWnd::OnCreate(int, int) {
 
 // OFFSET: 0x008C0B20
 // FUNCTION: fn_11813
-int UIReplayControlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIReplayControlWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     switch (argument1) {
@@ -4625,8 +4648,10 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         g_windowMgr.Confirm(LookupMessage(MSI_HOMUN_NAME_IN23), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
-      if (_mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
-          _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
+      if (
+        _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
+        _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))
+      ) {
         g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         return 0;
       }
@@ -4686,7 +4711,9 @@ int UIHomunInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (sender == this->feedConfirmation && b == ID_YES) {
         if (g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_HOMUN_AUTO_FEEDING_BY_ITEMACTION)), 255, 0, 0, 0);
+          g_windowMgr.SendNotice(
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_HOMUN_AUTO_FEEDING_BY_ITEMACTION)), 255, 0, 0, 0
+          );
         } else {
           mode->SendMsg(MM_COMMAND_HOMUN, 1, 0, 0, 0);
         }
@@ -4834,8 +4861,10 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         g_windowMgr.Confirm(LookupMessage(MSI_PETNAME_IN23), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
-      if (_mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
-          _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
+      if (
+        _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
+        _mbsstr(reinterpret_cast<const unsigned char*>(this->nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))
+      ) {
         g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         break;
       }
@@ -4914,7 +4943,9 @@ int UIPetInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
       CGameMode* mode = g_modeMgr.GetGameMode();
       if (sender == this->feedConfirmationWnd && b == ID_YES) {
         if (g_windowMgr.LookupWindow(WID_EXCHANGEUI)) {
-          g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_PET_AUTO_FEEDING_BY_ITEMACTION)), 255, 0, 0, 0);
+          g_windowMgr.SendNotice(
+            UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_FAILED_PET_AUTO_FEEDING_BY_ITEMACTION)), 255, 0, 0, 0
+          );
           this->feedConfirmationWnd = nullptr;
           break;
         }
@@ -5196,8 +5227,12 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
   case UM_COMMAND:
     switch (a) {
     case ID_OK: {
-      if (_mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())) ||
-          _mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))) {
+      if (
+        _mbsstr(
+          reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkOpening.c_str())
+        ) ||
+        _mbsstr(reinterpret_cast<const unsigned char*>(this->m_nameEdit->Text()), reinterpret_cast<const unsigned char*>(s_messageBoxItemLinkClosing.c_str()))
+      ) {
         g_windowMgr.Confirm(LookupMessage(MSI_NOT_USING_TAG_TO_NAME), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         this->m_nameEdit->SetText("");
         break;
@@ -5364,7 +5399,8 @@ int UIMakeCharWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
 
       this->m_view.headPalette = this->m_hairColor;
       if (this->m_view.headPalette) {
-        this->m_view.headPaletteName = static_cast<const std::string&>(g_session.GetHeadPalName(this->m_info.head, this->m_info.job, sex, this->m_view.headPalette));
+        this->m_view.headPaletteName =
+          static_cast<const std::string&>(g_session.GetHeadPalName(this->m_info.head, this->m_info.job, sex, this->m_view.headPalette));
       }
       this->m_info.headPalette = static_cast<std::int16_t>(this->m_view.headPalette);
       return this->m_hairColor - previous;

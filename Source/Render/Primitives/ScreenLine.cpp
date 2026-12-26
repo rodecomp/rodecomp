@@ -154,7 +154,10 @@ void UINewChatWnd::DrawTransBox() {
 
   for (int i = 0; i < static_cast<int>(this->m_tabControl->labels.size()); ++i) {
     const int inactive = i != this->m_currentTab;
-    DrawAlphaRectangle(x + 1 + this->m_tabWidth * i, y + 1 + inactive, this->m_tabWidth - 1, this->m_inputOffsetY - inactive, i == this->m_currentTab ? blackAlpha40 : blackAlpha60);
+    DrawAlphaRectangle(
+      x + 1 + this->m_tabWidth * i, y + 1 + inactive, this->m_tabWidth - 1, this->m_inputOffsetY - inactive,
+      i == this->m_currentTab ? blackAlpha40 : blackAlpha60
+    );
   }
   DrawAlphaRectangle(this->m_transBox.x + 1, this->m_transBox.y + 1, this->m_transBox.width - 2, this->m_transBox.height - 1, this->m_transBox.color);
 }

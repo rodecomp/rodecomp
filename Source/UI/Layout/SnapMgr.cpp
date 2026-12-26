@@ -193,7 +193,8 @@ bool CSnapMgr::ConnectedToRoot(UIWindow* window) {
 // OFFSET: 0x007E2D40
 // FUNCTION: fn_51547
 bool SnapObject::Overlaps(int start, int otherStart, int end, int otherEnd) const {
-  return (end >= otherStart && end <= otherEnd) || (otherEnd >= start && otherEnd <= end) || (start >= otherStart && start <= otherEnd) || (otherStart >= start && otherStart <= end);
+  return (end >= otherStart && end <= otherEnd) || (otherEnd >= start && otherEnd <= end) || (start >= otherStart && start <= otherEnd) ||
+         (otherStart >= start && otherStart <= end);
 }
 
 // OFFSET: 0x007E2770

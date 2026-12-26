@@ -214,7 +214,8 @@ void UIMiniMapWnd::OnCreate(int width, int height) {
   this->FitMapToWindow();
 
   this->questCheckBox = this->AddCheckBox(ID_QUEST, 100, 12, LookupMessage(MSI_MINIMAP_MSG_02), 20, bottom - 19, 1, LookupMessage(MSI_MINIMAP_MSG_03));
-  this->townCheckBox = this->AddCheckBox(ID_TOGGLE_MINIMAP_TOWNS, 100, 12, LookupMessage(MSI_MINIMAP_MSG_04), 120, bottom - 19, 1, LookupMessage(MSI_MINIMAP_MSG_05));
+  this->townCheckBox =
+    this->AddCheckBox(ID_TOGGLE_MINIMAP_TOWNS, 100, 12, LookupMessage(MSI_MINIMAP_MSG_04), 120, bottom - 19, 1, LookupMessage(MSI_MINIMAP_MSG_05));
   this->guildCheckBox = this->AddCheckBox(ID_GUILD, 100, 12, LookupMessage(MSI_MINIMAP_MSG_06), 220, bottom - 19, 1, LookupMessage(MSI_MINIMAP_MSG_07));
   this->AddCloseButton(LookupMessage(MSI_MINIMAP_MSG_01), 0);
   this->AddNumberedButton(356, this->geometry.width - 120, bottom - 23, "minimap\\memo_ready", LookupMessage(MSI_MINIMAP_MSG_08), true);
@@ -303,7 +304,9 @@ int UIEditctrlWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
       FILE* file = std::fopen(text.c_str(), "ab");
       if (file) {
         std::fseek(file, 0, SEEK_END);
-        text = static_cast<const std::string&>(FormatOwnedString(g_miniMapMemoLineFormat, g_windowMgr.miniMapWndInfo.memoX, g_windowMgr.miniMapWndInfo.memoY, this->edit->Text()));
+        text = static_cast<const std::string&>(
+          FormatOwnedString(g_miniMapMemoLineFormat, g_windowMgr.miniMapWndInfo.memoX, g_windowMgr.miniMapWndInfo.memoY, this->edit->Text())
+        );
         std::fwrite(text.c_str(), text.size(), 1, file);
         std::fclose(file);
         if (g_windowMgr.miniMapWnd) {
@@ -425,7 +428,9 @@ int UIMiniMapWnd::SaveMemos() {
   const auto tooltipOf = [](const UIBitmapButton* button) -> std::string { return button->m_tooltip; };
   for (int index = 0; index < 20; ++index) {
     if (this->memoButtons[index]->geometry.x > 0 && this->memoButtons[index]->geometry.y > 0) {
-      text = static_cast<const std::string&>(FormatOwnedString(g_miniMapMemoLineFormat, this->memoButtons[index]->geometry.x, this->memoButtons[index]->geometry.y, tooltipOf(this->memoButtons[index]).c_str()));
+      text = static_cast<const std::string&>(FormatOwnedString(
+        g_miniMapMemoLineFormat, this->memoButtons[index]->geometry.x, this->memoButtons[index]->geometry.y, tooltipOf(this->memoButtons[index]).c_str()
+      ));
       std::fwrite(text.c_str(), text.size(), 1, file);
       ++count;
     }

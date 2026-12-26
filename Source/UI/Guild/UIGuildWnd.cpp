@@ -1640,7 +1640,9 @@ void UIGuildPositionManageWnd::Paint() {
     if (storageCheck) {
       storageCheck->geometry.state = canStorage;
       storageCheck->Invalidate();
-      this->storageChecks[drawn]->Move(g_guildPositionColumnWidths[0] + 12 + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[1], y);
+      this->storageChecks[drawn]->Move(
+        g_guildPositionColumnWidths[0] + 12 + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[1], y
+      );
     } else {
       std::sprintf(path, "유저인터페이스\\checkbox_%d.bmp", canStorage != 0);
       this->DrawBitmap(
@@ -1653,7 +1655,9 @@ void UIGuildPositionManageWnd::Paint() {
       std::sprintf(buffer, "%d", position->tax);
       this->taxEdits[drawn]->SetText(buffer);
       this->taxEdits[drawn]->Move(
-        g_guildPositionColumnWidths[0] + 13 + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[4] + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[1], y - 2
+        g_guildPositionColumnWidths[0] + 13 + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[4] + g_guildPositionColumnWidths[2] +
+          g_guildPositionColumnWidths[1],
+        y - 2
       );
       this->DrawTextAt(g_guildPositionColumnWidths[5] / 2 + g_guildPositionColumnWidths[4] + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[2] +
           g_guildPositionColumnWidths[1] + g_guildPositionColumnWidths[0] + 13,
@@ -1663,7 +1667,9 @@ void UIGuildPositionManageWnd::Paint() {
       std::sprintf(buffer, "%d %s", position->tax, "%");
       this->taxLabels[drawn]->SetText(buffer, 0);
       this->taxLabels[drawn]->Move(
-        g_guildPositionColumnWidths[0] + 13 + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[4] + g_guildPositionColumnWidths[2] + g_guildPositionColumnWidths[1], y - 2
+        g_guildPositionColumnWidths[0] + 13 + g_guildPositionColumnWidths[3] + g_guildPositionColumnWidths[4] + g_guildPositionColumnWidths[2] +
+          g_guildPositionColumnWidths[1],
+        y - 2
       );
     }
 
@@ -2693,7 +2699,10 @@ int UIGuildPositionManageWnd::SendMsg(UIWindow* sender, int message, std::intptr
         if (found) {
           position.tax = std::atoi(this->taxEdits[row]->Text());
           if (position.tax < 0 || position.tax > 50) {
-            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_CANNOT_OFFER_GUILD_EXP_MAX_RATE), 50, 0).c_str()), 0xFF, 0, 0, 0);
+            g_windowMgr.SendNotice(
+              UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_CANNOT_OFFER_GUILD_EXP_MAX_RATE), 50, 0).c_str()),
+              0xFF, 0, 0, 0
+            );
             position.tax = position.tax < 0 ? 0 : (position.tax > 50 ? 50 : position.tax);
           }
           this->m_positionMap[position.positionId] = position;
@@ -3451,7 +3460,9 @@ int UIGuildInfoManageWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
     this->m_guildId = g_guildInfo.m_guildId;
     if (g_guildInfo.isMaster != 0) {
       this->m_editButton->Move(this->geometry.width - this->m_editButton->geometry.width - 8, 69);
-      this->m_disbandButton->Move(this->geometry.width - this->m_disbandButton->geometry.width - 15, this->geometry.height - this->m_disbandButton->geometry.height - 5);
+      this->m_disbandButton->Move(
+        this->geometry.width - this->m_disbandButton->geometry.width - 15, this->geometry.height - this->m_disbandButton->geometry.height - 5
+      );
     } else {
       this->m_editButton->Move(-200, -200);
       this->m_disbandButton->Move(-200, -200);

@@ -18,7 +18,9 @@ void CRenderer::Ray(int x, int y, const float* origin, const float* invViewMatri
   inverseView.m[3][0] = 0.0f;
   inverseView.m[3][1] = 0.0f;
   inverseView.m[3][2] = 0.0f;
-  viewDirection.Set(centeredHorizontal * this->viewport.centerX / this->viewport.scaleX, -centeredVertical * this->viewport.centerY / this->viewport.scaleY, 1.0f);
+  viewDirection.Set(
+    centeredHorizontal * this->viewport.centerX / this->viewport.scaleX, -centeredVertical * this->viewport.centerY / this->viewport.scaleY, 1.0f
+  );
   ray.direction.MatrixMult(viewDirection, inverseView);
   ray.direction.Normalize();
 }

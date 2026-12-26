@@ -264,7 +264,10 @@ bool UILapineBox_IngredientListWnd::CanUseIngredient(std::uint32_t identity) {
   }
 
   if (material->quantity > item.quantity) {
-    this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_LAPINE_FAIL_NOT_ENOUGH_ITEM_COUNT), material->quantity).c_str()), 0, 0, 0);
+    this->parent->SendMsg(
+      this, UM_RECEIVE_MSG,
+      reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_LAPINE_FAIL_NOT_ENOUGH_ITEM_COUNT), material->quantity).c_str()), 0, 0, 0
+    );
     return false;
   }
   if (this->minRefine > item.refiningLevel) {
@@ -467,7 +470,10 @@ int UILapineBox_IngredientListWnd::SendMsg(UIWindow* sender, int message, std::i
 
     const int need = found->quantity;
     if (need > selected->item.quantity) {
-      this->parent->SendMsg(this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_LAPINE_FAIL_NOT_ENOUGH_ITEM_COUNT), found->quantity).c_str()), 0, 0, 0);
+      this->parent->SendMsg(
+        this, UM_RECEIVE_MSG, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_LAPINE_FAIL_NOT_ENOUGH_ITEM_COUNT), found->quantity).c_str()),
+        0, 0, 0
+      );
       return -1;
     }
 

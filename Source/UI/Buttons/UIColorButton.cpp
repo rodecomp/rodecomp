@@ -40,11 +40,13 @@ void UIColorButton::Paint() {
   case BUTTON_STATE_PRESSED:
     color = RGB(this->activeRed, this->activeGreen, this->activeBlue);
     this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, color);
-    this->DrawTextAt((this->geometry.width - textWidth) / 2 + 2, (this->geometry.height - labelFontHeight) / 2 + 2, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, labelFontHeight,
-      0xFFFFFF, 0, 0
+    this->DrawTextAt(
+      (this->geometry.width - textWidth) / 2 + 2, (this->geometry.height - labelFontHeight) / 2 + 2, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT,
+      labelFontHeight, 0xFFFFFF, 0, 0
     );
-    this->DrawTextAt((this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - labelFontHeight) / 2 + 1, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, labelFontHeight, 0,
-      0, 0
+    this->DrawTextAt(
+      (this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - labelFontHeight) / 2 + 1, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT,
+      labelFontHeight, 0, 0, 0
     );
     return;
   default:
@@ -52,8 +54,12 @@ void UIColorButton::Paint() {
   }
 
   this->FillRegion(1, 1, this->geometry.width - 2, this->geometry.height - 2, color);
-  this->DrawTextAt((this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - labelFontHeight) / 2 + 1, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, labelFontHeight, 0xFFFFFF,
+  this->DrawTextAt(
+    (this->geometry.width - textWidth) / 2 + 1, (this->geometry.height - labelFontHeight) / 2 + 1, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT,
+    labelFontHeight, 0xFFFFFF, 0, 0
+  );
+  this->DrawTextAt(
+    (this->geometry.width - textWidth) / 2, (this->geometry.height - labelFontHeight) / 2, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, labelFontHeight, 0,
     0, 0
   );
-  this->DrawTextAt((this->geometry.width - textWidth) / 2, (this->geometry.height - labelFontHeight) / 2, this->label.c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, labelFontHeight, 0, 0, 0);
 }

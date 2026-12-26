@@ -332,7 +332,9 @@ void UICreateGuildWnd::OnCreate(int, int) {
 // FUNCTION: fn_13058
 void UIGuildHelperWnd::OnCreate(int width, int height) {
   const std::string prefix("유저인터페이스\\guild_helper\\");
-  const char* names[3][3] = {{"btn_help", "btn_help_a", "btn_help_b"}, {"create_guild", "create_guild_a", "create_guild_b"}, {"btn_ok", "btn_ok_a", "btn_ok_b"}};
+  const char* names[3][3] = {
+    {"btn_help", "btn_help_a", "btn_help_b"}, {"create_guild", "create_guild_a", "create_guild_b"}, {"btn_ok", "btn_ok_a", "btn_ok_b"}
+  };
   const int ids[3] = {ID_HELP, ID_CREATE_GUILD, ID_OK};
 
   for (unsigned int i = 0; i < 3; ++i) {

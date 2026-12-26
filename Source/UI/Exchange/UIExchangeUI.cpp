@@ -1106,9 +1106,9 @@ void CUIExchangeUI::OnCreate(int width, int height) {
 // OFFSET: 0x00A16C50
 // FUNCTION: fn_15282
 CUIExchangeUI::CUIExchangeUI()
-    : titleBar(nullptr), partnerText(nullptr), backgroundImage(nullptr), firstList(nullptr), ownZenyHighlight(nullptr), ownZenyText(nullptr), ownZenyShadow(nullptr),
-      zenyEdit(nullptr), secondList(nullptr), partnerZenyHighlight(nullptr), partnerZenyText(nullptr), partnerZenyShadow(nullptr), logCheckBox(nullptr), screenshotLabel(nullptr),
-      lockButton(nullptr), tradeButton(nullptr), cancelButton(nullptr) {
+    : titleBar(nullptr), partnerText(nullptr), backgroundImage(nullptr), firstList(nullptr), ownZenyHighlight(nullptr), ownZenyText(nullptr),
+      ownZenyShadow(nullptr), zenyEdit(nullptr), secondList(nullptr), partnerZenyHighlight(nullptr), partnerZenyText(nullptr), partnerZenyShadow(nullptr),
+      logCheckBox(nullptr), screenshotLabel(nullptr), lockButton(nullptr), tradeButton(nullptr), cancelButton(nullptr) {
 }
 
 // OFFSET: 0x00A16FE0

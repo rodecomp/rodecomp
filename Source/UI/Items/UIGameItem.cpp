@@ -179,7 +179,8 @@ void CUIGameItem::SetItem(const ITEM_INFO& item) {
   this->image = CResPtr<CBitmapRes>(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(path)));
 
   if (0 < item.grade) {
-    this->overlay = CResPtr<CBitmapRes>(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(std::format("유저인터페이스\\grade_enchant\\grade_icon{}.bmp", item.grade))));
+    this->overlay =
+      CResPtr<CBitmapRes>(static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(std::format("유저인터페이스\\grade_enchant\\grade_icon{}.bmp", item.grade))));
   }
 
   this->Invalidate();

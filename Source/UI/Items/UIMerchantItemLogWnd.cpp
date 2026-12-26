@@ -164,7 +164,10 @@ void UIMerchantItemLogWnd::Paint() {
 
           char date[20] = {};
           Timestamp stamp(log->time);
-          StringFormat(date, sizeof(date), static_cast<std::size_t>(-1), "%02d/%02d - %02d:%02d:%02d", stamp.Month(), stamp.Day(), stamp.Hour(), stamp.Minute(), stamp.Second());
+          StringFormat(
+            date, sizeof(date), static_cast<std::size_t>(-1), "%02d/%02d - %02d:%02d:%02d", stamp.Month(), stamp.Day(), stamp.Hour(), stamp.Minute(),
+            stamp.Second()
+          );
           this->DrawTextAt(textX, textY, date, static_cast<int>(std::strlen(date)), 0, 12, 0, 0, 0);
           ++visible;
         }

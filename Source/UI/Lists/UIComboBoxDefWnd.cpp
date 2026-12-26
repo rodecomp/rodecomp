@@ -328,7 +328,12 @@ void UIComboBoxDef2Wnd::OnCreate(int width, int) {
   if (this->alignment == 0) {
     this->label->Move(2, (this->textOffset + 3));
   } else if (this->alignment == 1) {
-    this->label->Move(static_cast<int>(static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f), (this->textOffset + 3));
+    this->label->Move(
+      static_cast<int>(
+        static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f
+      ),
+      (this->textOffset + 3)
+    );
   }
 
   this->label->shadow = 1;
@@ -344,11 +349,18 @@ void UIComboBoxDef2Wnd::Paint() {
     return;
   }
 
-  const int x = static_cast<int>(static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f);
+  const int x = static_cast<int>(
+    static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f
+  );
 
   if (x != this->previousTextX) {
     this->previousTextX = x;
-    this->label->Move(static_cast<int>(static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f), (this->textOffset + 3));
+    this->label->Move(
+      static_cast<int>(
+        static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f
+      ),
+      (this->textOffset + 3)
+    );
     this->label->Invalidate();
   }
 }
@@ -397,7 +409,9 @@ void UINewComboBoxCtrl::OnCreate(int, int) {
 
 // OFFSET: 0x008994B0
 // FUNCTION: fn_11555
-int UINewComboBoxCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UINewComboBoxCtrl::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     if (message != UM_COMBOBOX_SELECTED) {
       return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
@@ -639,7 +653,8 @@ void UIDescriptRace::DrawRaceDescription() {
     const std::uint32_t* palette = sprite->palette;
     POINT point = imf->GetLongPoint(layer, action, frame);
     if (layer == SPRITE_LAYER_HEAD) {
-      const ActionFrame* body = &static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(job, g_session.m_sex, job, 0)))->Frame(action, frame);
+      const ActionFrame* body =
+        &static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetBodyActionResourceName(job, g_session.m_sex, job, 0)))->Frame(action, frame);
       [&]() {
         if (actionFrame->anchorCount != 0 && body->anchorCount != 0 && actionFrame->anchors[0].attachmentId == body->anchors[0].attachmentId) {
           point.x += body->anchors[0].x - actionFrame->anchors[0].x;

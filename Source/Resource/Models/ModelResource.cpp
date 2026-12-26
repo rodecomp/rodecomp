@@ -851,7 +851,9 @@ namespace {
 
 // OFFSET: 0x00757850
 // FUNCTION: fn_08007
-void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const float* light, const float* diffuse, const float* ambient, int shadeType, int alpha) {
+void AnimatedModelNode::CalcFaceLight(
+  const float* matrix, int frame, const float* light, const float* diffuse, const float* ambient, int shadeType, int alpha
+) {
   // GLOBAL: gl_24735
   static vector3d faceNormals[30000];
   // GLOBAL: gl_24736
@@ -901,7 +903,8 @@ void AnimatedModelNode::CalcFaceLight(const float* matrix, int frame, const floa
         }
         const ModelTextureVertex& textureVertex = this->frames[source].textureVertices[face.textureVertices[corner]];
         const float scale = textureVertex.shaded ? 128.0f : 255.0f;
-        this->faceColors[faceIndex].color[corner] = ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
+        this->faceColors[faceIndex].color[corner] =
+          ((((alpha << 8) | static_cast<int>(scale * red)) << 8 | static_cast<int>(scale * green)) << 8) | static_cast<int>(scale * blue);
       }
     }
     break;

@@ -13,7 +13,8 @@ extern "C" __declspec(dllimport) void __stdcall AIL_mem_free_lock(void* ptr);
 extern "C" __declspec(dllimport) int __stdcall AIL_file_type(const void* data, unsigned int size);
 extern "C" __declspec(dllimport) int __stdcall AIL_WAV_info(const void* data, MilesSoundInfo* info);
 extern "C" __declspec(dllimport) int __stdcall AIL_decompress_ADPCM(const MilesSoundInfo* info, void** out, unsigned int* outSize);
-extern "C" __declspec(dllimport) int __stdcall AIL_decompress_ASI(const void* data, unsigned int size, const char* name, void** out, unsigned int* outSize, void* fn);
+extern "C" __declspec(dllimport) int __stdcall
+AIL_decompress_ASI(const void* data, unsigned int size, const char* name, void** out, unsigned int* outSize, void* fn);
 
 // OFFSET: 0x007618D0
 // FUNCTION: fn_08070

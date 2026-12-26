@@ -612,7 +612,9 @@ int UINewChatWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
         this->m_tabControl->AddTab(info.name.c_str(), "");
         this->m_tabWidth = this->m_tabControl->geometry.width / g_session.m_noSubChatWnds.size();
         UIChatHisBox* box = new UIChatHisBox();
-        static_cast<UIChatHisBox*>(box)->Configure(0, 0, this->geometry.width - 8, this->geometry.height - this->m_inputAreaHeight - this->m_inputOffsetY - 4, 0);
+        static_cast<UIChatHisBox*>(box)->Configure(
+          0, 0, this->geometry.width - 8, this->geometry.height - this->m_inputAreaHeight - this->m_inputOffsetY - 4, 0
+        );
         box->Move(-100 - this->geometry.width, -100);
         this->AddChild(box);
         this->m_tabs.push_back(box);

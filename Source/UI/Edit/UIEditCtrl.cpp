@@ -708,12 +708,14 @@ void UIBmpTextButton2::DrawLabels() {
     int shadowY = 0;
 
     if (x == -1000) {
-      const int width = this->TextWidth(this->labels[index].text.c_str(), this->labels[index].text.size(), 0, this->labels[index].height, this->labels[index].bold, 0);
+      const int width =
+        this->TextWidth(this->labels[index].text.c_str(), this->labels[index].text.size(), 0, this->labels[index].height, this->labels[index].bold, 0);
       x = static_cast<int>((this->geometry.width - width) * 0.5);
     }
 
     if (y == -1000) {
-      const int height = this->TextHeight(this->labels[index].text.c_str(), this->labels[index].text.size(), 0, this->labels[index].height, this->labels[index].bold, 0);
+      const int height =
+        this->TextHeight(this->labels[index].text.c_str(), this->labels[index].text.size(), 0, this->labels[index].height, this->labels[index].bold, 0);
       y = static_cast<int>((this->geometry.height - height) * 0.5);
     }
 
@@ -924,7 +926,9 @@ int UIEditCtrl3::DecodeLinkNumber(std::string text) {
 
 // OFFSET: 0x008603D0
 // FUNCTION: fn_10899
-void UIEditCtrl3::DecodeLinkOptions(std::vector<int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate) {
+void UIEditCtrl3::DecodeLinkOptions(
+  std::vector<int>& options, const char* text, int& position, const int& length, const char& separator, const char& alternate
+) {
   std::string value("");
   for (++position; position < length + 1; ++position) {
     const char byte = text[position];

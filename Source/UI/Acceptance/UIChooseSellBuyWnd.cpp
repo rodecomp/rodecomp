@@ -616,7 +616,11 @@ void UIEquipWnd::Paint() {
   }
 
   const int viewOther = this->m_viewOther;
-  if (CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(viewOther != 0 ? "유저인터페이스\\basic_interface\\equipwin_bg.bmp" : "유저인터페이스\\basic_interface\\equipwin_bg2.bmp")))) {
+  if (
+    CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(
+      Resolve(viewOther != 0 ? "유저인터페이스\\basic_interface\\equipwin_bg.bmp" : "유저인터페이스\\basic_interface\\equipwin_bg2.bmp")
+    ))
+  ) {
     this->DrawBitmap(0, this->m_contentTop + 17, bitmap, false);
   }
 
@@ -839,7 +843,10 @@ void UIMinimapZoomWnd::OnCreate(int, int) {
   const int xs[5] = {1, this->geometry.width - 55, this->geometry.width - 41, this->geometry.width - 27, this->geometry.width - 13};
   const int ys[5] = {128, 128, 128, 128, 128};
   const int ids[5] = {ID_TOGGLE_MINIMAP_MARKERS, ID_PLUS, ID_MINUS, ID_BUTTON1, ID_OPEN_WORLD_MAP};
-  const char* tooltips[5] = {LookupMessage(MSI_MINIMAP_TIP_POS_ON), LookupMessage(MSI_MINIMAP_TIP_ZOOM_IN), LookupMessage(MSI_MINIMAP_TIP_ZOOM_OUT), LookupMessage(MSI_MINIMAP_TIP_MAP_VIEW), LookupMessage(MSI_MINIMAP_TIP_WORLD_VIEW)};
+  const char* tooltips[5] = {
+    LookupMessage(MSI_MINIMAP_TIP_POS_ON), LookupMessage(MSI_MINIMAP_TIP_ZOOM_IN), LookupMessage(MSI_MINIMAP_TIP_ZOOM_OUT),
+    LookupMessage(MSI_MINIMAP_TIP_MAP_VIEW), LookupMessage(MSI_MINIMAP_TIP_WORLD_VIEW)
+  };
   const char* names[5] = {"object", "plus", "minus", "mini", "viewon"};
   const std::string prefix("minimap\\i_");
 
@@ -865,7 +872,9 @@ void UIMinimapZoomWnd::OnCreate(int, int) {
 
 // OFFSET: 0x008FF130
 // FUNCTION: fn_12357
-int UIMinimapZoomWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIMinimapZoomWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return this->UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -1097,7 +1106,9 @@ void UINpcTextEditDialogWnd::Paint() {
 
 // OFFSET: 0x008FFC90
 // FUNCTION: fn_12365
-int UINpcEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UINpcEditDialogWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (g_windowMgr.rodexComposeWnd) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_CHOOSEWND_FAILED)), 0x64FFFF, 0, 0, 0);
     return 0;
@@ -1125,7 +1136,9 @@ int UINpcEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 
 // OFFSET: 0x008FFD70
 // FUNCTION: fn_12366
-int UINpcTextEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UINpcTextEditDialogWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND: {
     this->RecordResponse(static_cast<int>(argument1), argument2, argument3, argument4);
@@ -1168,7 +1181,9 @@ int UINpcTextEditDialogWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
           this->edit->SetText("");
           break;
         }
-        mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->m_tagCtrl->linkedText.c_str()), 0);
+        mode->SendMsg(
+          MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), reinterpret_cast<int>(this->m_tagCtrl->linkedText.c_str()), 0
+        );
       } else {
         mode->SendMsg(MM_SEND_TEXT_TO_NPC, this->npcId, reinterpret_cast<int>(this->edit->Text()), 0, 0);
       }
@@ -1228,7 +1243,9 @@ void UIPasswordWnd::Paint() {
 
 // OFFSET: 0x009002D0
 // FUNCTION: fn_12367
-int UIPartyInvitationToWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIPartyInvitationToWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -1296,7 +1313,9 @@ int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
           std::string name("");
           name = this->m_nameEdit->Text();
           if (name.find("#") != std::string::npos) {
-            g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_SPECIALLETTERS_ON_PARTYNAME)), 0xFF, 0, 0, 0);
+            g_windowMgr.SendNotice(
+              UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_NOT_USING_SPECIALLETTERS_ON_PARTYNAME)), 0xFF, 0, 0, 0
+            );
             break;
           }
           if (name.find(s_partyItemLinkOpen) != std::string::npos || name.find(s_partyItemLinkClose) != std::string::npos) {
@@ -1715,7 +1734,8 @@ void UIStatusWnd::Paint() {
     }
   }
 
-  const int required[6] = {g_session.m_statusPointCost[0], g_session.m_statusPointCost[1], g_session.m_statusPointCost[2], g_session.m_statusPointCost[3], g_session.m_statusPointCost[4], g_session.m_statusPointCost[5]};
+  const int required[6] = {g_session.m_statusPointCost[0], g_session.m_statusPointCost[1], g_session.m_statusPointCost[2],
+                           g_session.m_statusPointCost[3], g_session.m_statusPointCost[4], g_session.m_statusPointCost[5]};
   const int* cost = required;
   for (int y = 23; y < 119; y += 16, ++cost) {
     this->DrawRightAlignedText(101, y, FormatOwnedString("%d", *cost).c_str(), 0, 1, 14, 0, 0);
@@ -2256,12 +2276,14 @@ void UIStatusWnd::OnMouseHover(int x, int y) {
     int y;
   };
   const Point stats[16] = {
-    {6, 25}, {6, 41}, {6, 57}, {6, 73}, {6, 89}, {6, 105}, {108, 24}, {108, 40}, {108, 56}, {108, 72}, {108, 88}, {108, 104}, {194, 24}, {194, 40}, {194, 56}, {194, 72},
+    {6, 25},   {6, 41},   {6, 57},   {6, 73},    {6, 89},   {6, 105},  {108, 24}, {108, 40},
+    {108, 56}, {108, 72}, {108, 88}, {108, 104}, {194, 24}, {194, 40}, {194, 56}, {194, 72},
   };
   const char* statTexts[16] = {
-    LookupMessage(MSI_DESC_STR2), LookupMessage(MSI_DESC_AGI2), LookupMessage(MSI_DESC_VIT2), LookupMessage(MSI_DESC_INT2), LookupMessage(MSI_DESC_DEX2), LookupMessage(MSI_DESC_LUK2),
-    LookupMessage(MSI_DESC_ATK2), LookupMessage(MSI_DESC_MATK2), LookupMessage(MSI_DESC_HIT2), LookupMessage(MSI_DESC_CRI2), LookupMessage(MSI_DESC_POINT2), LookupMessage(MSI_DESC_GUILD2),
-    LookupMessage(MSI_DESC_DEF2), LookupMessage(MSI_DESC_MDEF2), LookupMessage(MSI_DESC_FLEE2), LookupMessage(MSI_DESC_ASPD2),
+    LookupMessage(MSI_DESC_STR2), LookupMessage(MSI_DESC_AGI2),  LookupMessage(MSI_DESC_VIT2),   LookupMessage(MSI_DESC_INT2),
+    LookupMessage(MSI_DESC_DEX2), LookupMessage(MSI_DESC_LUK2),  LookupMessage(MSI_DESC_ATK2),   LookupMessage(MSI_DESC_MATK2),
+    LookupMessage(MSI_DESC_HIT2), LookupMessage(MSI_DESC_CRI2),  LookupMessage(MSI_DESC_POINT2), LookupMessage(MSI_DESC_GUILD2),
+    LookupMessage(MSI_DESC_DEF2), LookupMessage(MSI_DESC_MDEF2), LookupMessage(MSI_DESC_FLEE2),  LookupMessage(MSI_DESC_ASPD2),
   };
 
   for (int index = 0; index < 16; ++index) {
@@ -2283,8 +2305,19 @@ void UIStatusWnd::OnMouseHover(int x, int y) {
     {6, 146}, {6, 162}, {6, 178}, {6, 194}, {6, 210}, {6, 226}, {108, 145}, {108, 161}, {108, 177}, {108, 193}, {108, 209}, {194, 145}, {194, 161},
   };
   const char* traitTexts[13] = {
-    LookupMessage(MSI_DESC_POW), LookupMessage(MSI_DESC_STA), LookupMessage(MSI_DESC_WIS), LookupMessage(MSI_DESC_SPL), LookupMessage(MSI_DESC_CON), LookupMessage(MSI_DESC_CRT), LookupMessage(MSI_DESC_ADV_STATUS_POWER_ATK),
-    LookupMessage(MSI_DESC_ADV_STATUS_SPELL_MATK), LookupMessage(MSI_DESC_ADV_STATUS_CREATIVE_HEALPULS), LookupMessage(MSI_DESC_ADV_STATUS_CREATIVE_CRIDAMAGE_RATE), LookupMessage(MSI_DESC_ADV_POINT), LookupMessage(MSI_DESC_ADV_STATUS_STAMINA_RESIST), LookupMessage(MSI_DESC_ADV_STATUS_WISDOM_MRESIST),
+    LookupMessage(MSI_DESC_POW),
+    LookupMessage(MSI_DESC_STA),
+    LookupMessage(MSI_DESC_WIS),
+    LookupMessage(MSI_DESC_SPL),
+    LookupMessage(MSI_DESC_CON),
+    LookupMessage(MSI_DESC_CRT),
+    LookupMessage(MSI_DESC_ADV_STATUS_POWER_ATK),
+    LookupMessage(MSI_DESC_ADV_STATUS_SPELL_MATK),
+    LookupMessage(MSI_DESC_ADV_STATUS_CREATIVE_HEALPULS),
+    LookupMessage(MSI_DESC_ADV_STATUS_CREATIVE_CRIDAMAGE_RATE),
+    LookupMessage(MSI_DESC_ADV_POINT),
+    LookupMessage(MSI_DESC_ADV_STATUS_STAMINA_RESIST),
+    LookupMessage(MSI_DESC_ADV_STATUS_WISDOM_MRESIST),
   };
 
   for (int index = 0; index < 13; ++index) {
@@ -2387,7 +2420,10 @@ const char* UIEquipWnd::OptionOffTooltip() {
     }
   } else if (IsRidingMadogear(g_session.m_jobFlags)) {
     tooltip = LookupMessage(MSI_MADOOFF);
-  } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)) {
+  } else if (
+    IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) ||
+    IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)
+  ) {
     tooltip = LookupMessage(MSI_DRAGONOFF);
   }
   if (g_session.cartType > 0) {
@@ -2494,7 +2530,8 @@ void UITipboxWnd::UpdatePageText() {
     std::strlen(IntToString((g_itemTagOwner->paragraphIndex < 0 ? 0 : g_itemTagOwner->paragraphIndex) + 1, 0).c_str()), 0, 12, 1
   );
   const int totalWidth = this->ColoredTextWidth(
-    (separator + IntToString(static_cast<int>(g_itemTagOwner->m_currentEntry.paragraphs.size()), 0)).c_str(), std::strlen((separator + IntToString(static_cast<int>(g_itemTagOwner->m_currentEntry.paragraphs.size()), 0)).c_str()), 0, 12, 0
+    (separator + IntToString(static_cast<int>(g_itemTagOwner->m_currentEntry.paragraphs.size()), 0)).c_str(),
+    std::strlen((separator + IntToString(static_cast<int>(g_itemTagOwner->m_currentEntry.paragraphs.size()), 0)).c_str()), 0, 12, 0
   );
 
   this->m_pageText->Move((36 - totalWidth - pageWidth) / 2 + 426, 320);
@@ -3007,7 +3044,9 @@ void UIComboBoxWnd::Resize(int width, int height) {
 
 // OFFSET: 0x008F9520
 // FUNCTION: fn_12336
-int UICombinedCardItemCollection_ComparisonWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICombinedCardItemCollection_ComparisonWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_SETINFO) {
     return this->UIItemCollectionWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -3018,7 +3057,9 @@ int UICombinedCardItemCollection_ComparisonWnd::SendMsg(UIWindow* sender, int me
 
 // OFFSET: 0x008F9460
 // FUNCTION: fn_12335
-int UICombinedCardItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICombinedCardItemCollectionWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_SETINFO:
     this->m_cardPlacement = reinterpret_cast<CombinedCardItemCollectionWndInfo*>(argument1);
@@ -3220,7 +3261,9 @@ int UIItemIdentifyWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
 // OFFSET: 0x008FD5F0
 // FUNCTION: fn_12347
-int UIItemCollection_ComparisonWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIItemCollection_ComparisonWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_SETINFO) {
     return this->UIItemCollectionWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -3231,7 +3274,9 @@ int UIItemCollection_ComparisonWnd::SendMsg(UIWindow* sender, int message, std::
 
 // OFFSET: 0x008F9570
 // FUNCTION: fn_12337
-int UIComboBoxIDWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIComboBoxIDWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (this->m_owner && message == UM_COMBOBOX_SELECTED) {
     return this->m_owner->SendMsg(this, UM_COMBOBOX_SELECTED, argument1, argument2, argument3, argument4);
   }
@@ -3249,7 +3294,9 @@ int UIComboBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
 // OFFSET: 0x008F97D0
 // FUNCTION: fn_12340
-int UIDisconnectedServerMsgWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIDisconnectedServerMsgWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -3453,13 +3500,17 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         enabled = true;
       }
       if (IsRidingPeco(g_session.m_jobFlags)) {
-        notice = LookupMessage(g_session.GetDisplayJob() == JT_ROYAL_CHICKEN || g_session.GetDisplayJob() == JT_ROYAL_CHICKEN_H || g_session.GetDisplayJob() == JT_ROYAL_CHICKEN_B
-                                 ? MSI_ROYAL_CHIKENOFF
-                                 : MSI_CHIKENOFF);
+        notice = LookupMessage(
+          g_session.GetDisplayJob() == JT_ROYAL_CHICKEN || g_session.GetDisplayJob() == JT_ROYAL_CHICKEN_H || g_session.GetDisplayJob() == JT_ROYAL_CHICKEN_B
+            ? MSI_ROYAL_CHIKENOFF
+            : MSI_CHIKENOFF
+        );
       } else if (IsRidingMadogear(g_session.m_jobFlags)) {
         notice = LookupMessage(MSI_MADOOFF);
-      } else if (IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) ||
-                 IsRidingRedDragon(g_session.m_jobFlags)) {
+      } else if (
+        IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) ||
+        IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags)
+      ) {
         notice = LookupMessage(MSI_DRAGONOFF);
       } else {
         notice.clear();
@@ -3537,8 +3588,10 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       }
       break;
     case ID_EQUIP_OPTION_OPEN:
-      if ((g_replayAnimationScaling == 0 || Replay::Instance().header.options.Get(ReplayRecordOption::Item) != 0) && !g_windowMgr.LookupWindow(WID_MERGEITEMWND) &&
-          !g_windowMgr.CloseWindow(WID_MERCHANTITEMWND) && g_session.cartType > 0) {
+      if (
+        (g_replayAnimationScaling == 0 || Replay::Instance().header.options.Get(ReplayRecordOption::Item) != 0) &&
+        !g_windowMgr.LookupWindow(WID_MERGEITEMWND) && !g_windowMgr.CloseWindow(WID_MERCHANTITEMWND) && g_session.cartType > 0
+      ) {
         g_windowMgr.EnsureWindow(WID_MERCHANTITEMWND);
       }
       break;
@@ -3823,7 +3876,9 @@ void UIEquipWnd::OnCreate(int width, int height) {
     this->m_scrollBar->SetRange(std::max(0, count - 4), 4, count);
     this->AddChild(this->m_scrollBar);
 
-    const char* labels[4] = {LookupMessage(MSI_DAMAGE_DIR_DEFAULT), LookupMessage(MSI_DAMAGE_DIR_RIGHT), LookupMessage(MSI_DAMAGE_DIR_CENTER), LookupMessage(MSI_DAMAGE_DIR_LEFT)};
+    const char* labels[4] = {
+      LookupMessage(MSI_DAMAGE_DIR_DEFAULT), LookupMessage(MSI_DAMAGE_DIR_RIGHT), LookupMessage(MSI_DAMAGE_DIR_CENTER), LookupMessage(MSI_DAMAGE_DIR_LEFT)
+    };
     for (int index = 0; index < 4; ++index) {
       this->damageSkinRadios[index] = new UIRadioBtn();
       this->damageSkinRadios[index]->SetSize(60, 12);
@@ -4323,7 +4378,9 @@ void UIItemCollectionWnd::OnCreate(int width, int height) {
   this->m_resizer = new UIResizer();
   this->m_resizer->SetSize(16, 16);
   this->m_resizer->SetDirection(RESIZE_BOTTOM_RIGHT);
-  this->m_resizer->SetBitmapName(this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\btn_resize.bmp" : "유저인터페이스\\basic_interface\\btn_comparison_resize.bmp");
+  this->m_resizer->SetBitmapName(
+    this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\btn_resize.bmp" : "유저인터페이스\\basic_interface\\btn_comparison_resize.bmp"
+  );
   this->m_resizer->SetColors(0xFFFF00FF, 0xFFFF00FF);
   this->m_resizer->Move(width - 17, height - 17);
   this->AddChild(this->m_resizer);
@@ -5971,7 +6028,9 @@ void UISayDialogWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x008FF810
 // FUNCTION: fn_12359
-int UIMonsterDisplayWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIMonsterDisplayWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND: {
     if (argument1 == ID_CLOSE) {
@@ -6067,8 +6126,11 @@ bool UIEquipWnd::IsEquipViewHidden() const {
     return false;
   }
 
-  if (HasFalcon(g_session.m_jobFlags) || IsRidingPeco(g_session.m_jobFlags) || IsRidingGreenDragon(g_session.m_jobFlags) || IsRidingBrownDragon(g_session.m_jobFlags) ||
-      IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) || IsRidingRedDragon(g_session.m_jobFlags) || IsRidingMadogear(g_session.m_jobFlags)) {
+  if (
+    HasFalcon(g_session.m_jobFlags) || IsRidingPeco(g_session.m_jobFlags) || IsRidingGreenDragon(g_session.m_jobFlags) ||
+    IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) ||
+    IsRidingRedDragon(g_session.m_jobFlags) || IsRidingMadogear(g_session.m_jobFlags)
+  ) {
     return false;
   }
 
@@ -6697,7 +6759,27 @@ void UInCashWnd::OnCreate(int width, int height) {
     {"NC_PrevPage", "NC_PrevPage", "NC_PrevPage"}, {"NC_NextPage", "NC_NextPage", "NC_NextPage"}, {"NC_LastPage", "NC_LastPage", "NC_LastPage"},
     {"btn_buy", "btn_buy_a", "btn_buy_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}, {"btn_close", "btn_close_a", "btn_close_b"},
     {"btn_find", "btn_find_a", "btn_find_b"}, {"btn_refresh", "btn_refresh_a", "btn_refresh_b"}};
-  const int ids[NCASH_BUTTON_COUNT] = {ID_CASHSHOP_TAB_NEW, ID_CASHSHOP_TAB_POPULAR, ID_CASHSHOP_TAB_LIMITED, ID_CASHSHOP_TAB_RENTAL_EQUIP, ID_CASHSHOP_TAB_PERMANENT_EQUIP, ID_CASHSHOP_TAB_BUFF, ID_CASHSHOP_TAB_RECOVERY, ID_CASHSHOP_TAB_ETC, ID_CASHSHOP_TAB_BARGAIN, ID_CASHSHOP_TAB_SEARCH, ID_FIRST_PAGE, ID_PREV_PAGE, ID_NEXT_PAGE, ID_LAST_PAGE, ID_BUY, ID_RESET_CART, ID_CLOSE, ID_FIND, ID_REFRESH};
+  const int ids[NCASH_BUTTON_COUNT] = {
+    ID_CASHSHOP_TAB_NEW,
+    ID_CASHSHOP_TAB_POPULAR,
+    ID_CASHSHOP_TAB_LIMITED,
+    ID_CASHSHOP_TAB_RENTAL_EQUIP,
+    ID_CASHSHOP_TAB_PERMANENT_EQUIP,
+    ID_CASHSHOP_TAB_BUFF,
+    ID_CASHSHOP_TAB_RECOVERY,
+    ID_CASHSHOP_TAB_ETC,
+    ID_CASHSHOP_TAB_BARGAIN,
+    ID_CASHSHOP_TAB_SEARCH,
+    ID_FIRST_PAGE,
+    ID_PREV_PAGE,
+    ID_NEXT_PAGE,
+    ID_LAST_PAGE,
+    ID_BUY,
+    ID_RESET_CART,
+    ID_CLOSE,
+    ID_FIND,
+    ID_REFRESH
+  };
   int positions[NCASH_BUTTON_COUNT][2] = {
     {4, this->m_listHeight + 42}, {4, this->m_listHeight + 87}, {4, this->m_listHeight + 132}, {4, this->m_listHeight + 177},
     {4, this->m_listHeight + 222}, {4, this->m_listHeight + 267}, {4, this->m_listHeight + 312}, {4, this->m_listHeight + 357},
@@ -8551,7 +8633,11 @@ void UIRestartWnd::OnCreate(int, int) {
   const std::string prefix("유저인터페이스\\");
   int ids[4] = {ID_RESTART, ID_TO_CHARACTER_SELECT, ID_QUIT, ID_CANCEL};
   const char* names[4][4] = {
-      {"esc_04a", "esc_04b", "esc_04c", nullptr}, {"esc_01a", "esc_01b", "esc_01c", nullptr}, {"esc_03a", "esc_03b", "esc_03c", nullptr}, {"esc_02a", "esc_02b", "esc_02c", nullptr}};
+    {"esc_04a", "esc_04b", "esc_04c", nullptr},
+    {"esc_01a", "esc_01b", "esc_01c", nullptr},
+    {"esc_03a", "esc_03b", "esc_03c", nullptr},
+    {"esc_02a", "esc_02b", "esc_02c", nullptr}
+  };
   int positions[4][4] = {{29, 22, 0, 0}, {29, 45, 0, 0}, {29, 68, 0, 0}, {29, 96, 0, 0}};
 
   for (int i = 0; i < 4; ++i) {
@@ -9771,7 +9857,8 @@ std::vector<unsigned char> UIChooseSellBuyWnd::GetReplayData() {
 }
 
 // INLINED
-template <class Window> static __forceinline void AppendAcceptanceReplayRecords(std::vector<unsigned char>& records, Window* window, std::uint16_t id, int message) {
+template <class Window>
+static __forceinline void AppendAcceptanceReplayRecords(std::vector<unsigned char>& records, Window* window, std::uint16_t id, int message) {
   AppendReplayRecord(records, MakeReplayTaggedRecord(id, nullptr, 0));
 
   char text[260];
@@ -9858,7 +9945,8 @@ struct ReplayItemListHeader {
 static_assert(sizeof(ReplayItemListHeader) == 4);
 
 // INLINED
-static __forceinline void AppendItemListReplayRecords(std::vector<unsigned char>& records, const std::list<ITEM_INFO>& items, std::uint16_t id, std::int16_t packetId) {
+static __forceinline void
+AppendItemListReplayRecords(std::vector<unsigned char>& records, const std::list<ITEM_INFO>& items, std::uint16_t id, std::int16_t packetId) {
   AppendReplayRecord(records, MakeReplayTaggedRecord(id, nullptr, 0));
 
   std::vector<unsigned char> packet(items.size() * sizeof(std::int16_t) + sizeof(ReplayItemListHeader), 0);
@@ -10234,7 +10322,10 @@ void UIItemCollectionWnd::Paint() {
     if (this->m_item.identified == 1 && this->m_optionCount > 0) {
       for (std::map<int, std::list<std::string>>::iterator card = this->m_cardTexts.begin(); card != this->m_cardTexts.end(); card++) {
         const int boxHeight = static_cast<int>(card->second.size()) * 15 + 14;
-        this->DrawSkinBox(this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\sysbox_" : "유저인터페이스\\basic_interface\\sysbox_comparison_", 0, bottom + offset, this->geometry.width, boxHeight, true);
+        this->DrawSkinBox(
+          this->m_kind != WID_ITEMCOLLECTION_COMPARISONWND ? "유저인터페이스\\sysbox_" : "유저인터페이스\\basic_interface\\sysbox_comparison_", 0,
+          bottom + offset, this->geometry.width, boxHeight, true
+        );
         offset += 8;
         for (std::list<std::string>::iterator line = card->second.begin();;) {
           if (*line == LookupMessage(MSI_NEW_RANDOM_OPTION)) {
@@ -10265,7 +10356,8 @@ void UIItemCollectionWnd::Paint() {
         } else {
           CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\empty_card_slot.bmp")));
           if (this->m_kind == WID_ITEMCOLLECTION_COMPARISONWND) {
-            const char* name = slot >= this->m_item.SlotCount() ? "유저인터페이스\\basic_interface\\comparison_disable_card_slot.bmp" : "유저인터페이스\\basic_interface\\comparison_empty_card_slot.bmp";
+            const char* name = slot >= this->m_item.SlotCount() ? "유저인터페이스\\basic_interface\\comparison_disable_card_slot.bmp"
+                                                                : "유저인터페이스\\basic_interface\\comparison_empty_card_slot.bmp";
             bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(name)));
           } else if (slot >= this->m_item.SlotCount()) {
             bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\disable_card_slot.bmp")));
@@ -10383,7 +10475,9 @@ UISpellListWnd::UISpellListWnd() : UIItemIdentifyWnd() {
 
 // OFFSET: 0x00900B10
 // FUNCTION: fn_12370
-int UIPetEggListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIPetEggListWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_ADDITEM: {
     const char* itemName = reinterpret_cast<const char*>(argument1);
@@ -11287,7 +11381,9 @@ void UIStorePasswordInputWnd::Paint() {
 
   std::string prefix("유저인터페이스\\");
   {
-    const char* names[3][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}, {"btn_change", "btn_change_a", "btn_change_b"}};
+    const char* names[3][3] = {
+      {"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}, {"btn_change", "btn_change_a", "btn_change_b"}
+    };
     int ids[3] = {ID_OK, ID_CANCEL, ID_CHANGE_STORE_PASSWORD};
     int positions[3][2] = {{this->geometry.width - 91, 146}, {this->geometry.width - 46, 146}, {this->geometry.width - 210, 146}};
     const int count = g_session.m_passwordInputAlternate ? 2 : 3;
@@ -11312,7 +11408,9 @@ void UIStorePasswordInputWnd::Paint() {
       {"btn_num7", "btn_num7_a", "btn_num7_b"}, {"btn_num8", "btn_num8_a", "btn_num8_b"}, {"btn_num9", "btn_num9_a", "btn_num9_b"},
       {"btn_num0", "btn_num0_a", "btn_num0_b"}, {"btn_numR", "btn_numR_a", "btn_numR_b"}
     };
-    int ids[11] = {ID_STORE_PASSWORD_NUM1, ID_STORE_PASSWORD_NUM2, ID_STORE_PASSWORD_NUM3, ID_STORE_PASSWORD_NUM4, ID_STORE_PASSWORD_NUM5, ID_STORE_PASSWORD_NUM6, ID_STORE_PASSWORD_NUM7, ID_STORE_PASSWORD_NUM8, ID_STORE_PASSWORD_NUM9, ID_STORE_PASSWORD_NUM0, ID_STORE_PASSWORD_NUM_RESET};
+    int ids[11] = {ID_STORE_PASSWORD_NUM1, ID_STORE_PASSWORD_NUM2, ID_STORE_PASSWORD_NUM3,     ID_STORE_PASSWORD_NUM4,
+                   ID_STORE_PASSWORD_NUM5, ID_STORE_PASSWORD_NUM6, ID_STORE_PASSWORD_NUM7,     ID_STORE_PASSWORD_NUM8,
+                   ID_STORE_PASSWORD_NUM9, ID_STORE_PASSWORD_NUM0, ID_STORE_PASSWORD_NUM_RESET};
     int positions[11][2] = {{10, 25}, {40, 25}, {70, 25}, {10, 55}, {40, 55}, {70, 55}, {10, 85}, {40, 85}, {70, 85}, {10, 115}, {40, 115}};
     int used[10];
     for (int i = 0; i < 10; ++i) {
@@ -12185,7 +12283,9 @@ void UIBookWnd::OnProcess() {
       this->m_autoLine = line + 1;
     }
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(this->StripColorCodes(this->m_lines[this->m_autoLine].c_str())), 0xE1E4FF, 0, 0, 0);
+    g_windowMgr.SendNotice(
+      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(this->StripColorCodes(this->m_lines[this->m_autoLine].c_str())), 0xE1E4FF, 0, 0, 0
+    );
     UITransBalloonText* balloon = this->m_balloon;
     if (balloon == nullptr) {
       balloon = new UITransBalloonText();
@@ -13048,7 +13148,13 @@ void UIExchangeWnd::Paint() {
     this->DrawItemAndQuantity(16, y + 21, *it, 0, 0);
     this->DrawFittedItemName(48, y + 29, &*it, 0, 0, 12, 1);
     if (0 < it->grade) {
-      this->DrawBitmap(16, y + 33, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))), true);
+      this->DrawBitmap(
+        16, y + 33,
+        static_cast<CBitmapRes*>(
+          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+        ),
+        true
+      );
     }
     if (row == 9) {
       break;
@@ -13068,7 +13174,13 @@ void UIExchangeWnd::Paint() {
     this->DrawItemAndQuantity(295, y + 21, *it, 0, 0);
     this->DrawFittedItemName(327, y + 29, &*it, 0, 0, 12, 1);
     if (0 < it->grade) {
-      this->DrawBitmap(295, y + 33, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))), true);
+      this->DrawBitmap(
+        295, y + 33,
+        static_cast<CBitmapRes*>(
+          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", it->grade).c_str()))
+        ),
+        true
+      );
     }
     if (otherRow == 9) {
       break;
@@ -13115,7 +13227,9 @@ bool UIItemCollectionWnd::MatchesDisplayedItem(const ITEM_INFO& item) const {
 
 // OFFSET: 0x008FB960
 // FUNCTION: fn_12346
-int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIItemCollectionWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_SETINFO: {
     this->m_placement = reinterpret_cast<ItemCollectionWndInfo*>(argument1);
@@ -13272,7 +13386,9 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
         }
       }
       if (this->m_item.durationInHours) {
-        StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_PACKAGEITEM_TIME), this->m_item.expireTime / 24, this->m_item.expireTime % 24);
+        StringFormat(
+          text, sizeof(text), static_cast<std::size_t>(-1), LookupMessage(MSI_PACKAGEITEM_TIME), this->m_item.expireTime / 24, this->m_item.expireTime % 24
+        );
       }
       this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text), color, 0, 0);
     }
@@ -13326,7 +13442,9 @@ int UIItemCollectionWnd::SendMsg(UIWindow* sender, int message, std::intptr_t ar
     this->Invalidate();
     g_windowMgr.Promote(this);
     if (argument2 != 0 && g_windowMgr.itemParamChangeDisplayWnd) {
-      g_windowMgr.itemParamChangeDisplayWnd->SendMsg(nullptr, UM_PARAM, reinterpret_cast<std::intptr_t>(this->m_item.itemId.c_str()), this->m_item.identified, 0, 0);
+      g_windowMgr.itemParamChangeDisplayWnd->SendMsg(
+        nullptr, UM_PARAM, reinterpret_cast<std::intptr_t>(this->m_item.itemId.c_str()), this->m_item.identified, 0, 0
+      );
     }
     if (this->m_kind == WID_ITEMCOLLECTIONWND) {
       ITEM_INFO* equipped = g_session.GetEquippedItem(&this->m_item);

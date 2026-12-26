@@ -592,11 +592,15 @@ void UICashShopWnd_Item::Paint() {
     _time32(&now);
     const tm startTime = *_localtime32(&this->m_item.startTime);
     const tm endTime = *_localtime32(&this->m_item.endTime);
-    std::string startText = FormatOwnedString(LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_START_DATE), startTime.tm_mon + 1, startTime.tm_mday, startTime.tm_hour, startTime.tm_min);
-    std::string endText =
-      FormatOwnedString(LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_NEXT_NEWDATE), endTime.tm_year + 1900, endTime.tm_mon + 1, endTime.tm_mday, endTime.tm_hour, endTime.tm_min);
+    std::string startText =
+      FormatOwnedString(LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_START_DATE), startTime.tm_mon + 1, startTime.tm_mday, startTime.tm_hour, startTime.tm_min);
+    std::string endText = FormatOwnedString(
+      LookupMessage(MSI_ACCOUNT_LIMITED_SALE_ITEM_NEXT_NEWDATE), endTime.tm_year + 1900, endTime.tm_mon + 1, endTime.tm_mday, endTime.tm_hour, endTime.tm_min
+    );
 
-    this->DrawTextAt(static_cast<int>(this->geometry.width / 2 - this->TextWidth(startText.c_str(), 0, 0, 12, 0, 0) * 0.5), 160, startText.c_str(), 0, 0, 11, 0, 0, 0);
+    this->DrawTextAt(
+      static_cast<int>(this->geometry.width / 2 - this->TextWidth(startText.c_str(), 0, 0, 12, 0, 0) * 0.5), 160, startText.c_str(), 0, 0, 11, 0, 0, 0
+    );
     this->DrawTextAt(158 - this->TextWidth(endText.c_str(), 0, 0, 12, 0, 0), 173, endText.c_str(), 0, 0, 11, 0, 0, 0);
   } else {
     this->DrawBitmap(
@@ -1125,7 +1129,9 @@ int UICashShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
 // OFFSET: 0x007D2C00
 // FUNCTION: fn_09559
-int UICashShopWnd_Banner::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashShopWnd_Banner::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message == UM_COMMAND && argument1 == ID_RADIOBTN) {
     for (unsigned int index = 0; index < this->m_buttons.size(); ++index) {
       if (sender == this->m_buttons[index]) {
@@ -1145,7 +1151,9 @@ int UICashShopWnd_Banner::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
 // OFFSET: 0x007D2CB0
 // FUNCTION: fn_09560
-int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashShopWnd_Cart::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_ADDITEM: {
     if (argument1 == 0) {
@@ -1165,8 +1173,10 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 
     if (this->m_cartItems.end() == it) {
       if (g_session.m_launchPassCommandLine && !this->m_cartItems.empty()) {
-        const int result =
-          g_windowMgr.Confirm(FormatOwnedString(CashShopReplaceCartItemText()().Text(), item->displayName.c_str()).c_str(), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120, 0);
+        const int result = g_windowMgr.Confirm(
+          FormatOwnedString(CashShopReplaceCartItemText()().Text(), item->displayName.c_str()).c_str(), MESSAGE_BOX_YES_NO, true, false, 0, "메시지", 280, 120,
+          0
+        );
         if (result != ID_YES) {
           break;
         }
@@ -1181,7 +1191,10 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       ITEM_INFO entry(*item);
       if (entry.purchaseCount != 0) {
         if (argument2 > entry.purchaseCount) {
-          g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), entry.purchaseCount).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+          g_windowMgr.Confirm(
+            FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), entry.purchaseCount).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지",
+            280, 120, 0
+          );
         }
         argument2 = argument2 > entry.purchaseCount ? entry.purchaseCount : argument2;
       }
@@ -1190,7 +1203,10 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       this->SendMsg(this, UM_SCROLLVERT, 1, 0, 0, 0);
     } else {
       if (it->purchaseCount != 0 && it->quantity + argument2 > it->purchaseCount) {
-        g_windowMgr.Confirm(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), it->purchaseCount).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+        g_windowMgr.Confirm(
+          FormatOwnedString(LookupMessage(MSI_BARGAINSALE_CASHSHOP_CHECK_COUNT_MSG), it->purchaseCount).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280,
+          120, 0
+        );
         argument2 = it->purchaseCount - it->quantity;
         if (argument2 == 0) {
           return -1;
@@ -1286,7 +1302,9 @@ int UICashShopWnd_Cart::SendMsg(UIWindow* sender, int message, std::intptr_t arg
 
 // OFFSET: 0x007D3430
 // FUNCTION: fn_09561
-int UICashShopWnd_CartItem::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashShopWnd_CartItem::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     switch (argument1) {
@@ -1322,7 +1340,9 @@ int UICashShopWnd_CartItem::SendMsg(UIWindow* sender, int message, std::intptr_t
 
 // OFFSET: 0x007D3540
 // FUNCTION: fn_09562
-int UICashShopWnd_Item::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICashShopWnd_Item::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     if (argument1 == 0xE0 && this->parent != nullptr) {

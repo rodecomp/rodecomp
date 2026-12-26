@@ -26,7 +26,9 @@ void UITransMenuWnd::Paint() {
     std::uint32_t color = this->m_items[i].enabled ? enabledTextColor : disabledTextColor;
     if (i == this->m_selected) {
       color = selectedTextColor;
-      this->FillRegion(0, (i - 1) * (this->m_margin / 2) + cellHeight * i + this->m_margin, this->geometry.width, cellHeight + this->m_margin / 2, selectedFillColor);
+      this->FillRegion(
+        0, (i - 1) * (this->m_margin / 2) + cellHeight * i + this->m_margin, this->geometry.width, cellHeight + this->m_margin / 2, selectedFillColor
+      );
     }
 
     const int margin = this->m_margin;

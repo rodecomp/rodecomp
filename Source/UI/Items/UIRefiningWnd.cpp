@@ -82,9 +82,9 @@ inline void UIRefining_Notice::SetNoticeInline(const char* value, int duration, 
 // OFFSET: 0x007F4920
 // FUNCTION: fn_09890
 UIRefiningWnd::UIRefiningWnd()
-    : UIFrameWnd(0), refiningButton(nullptr), returnButton(nullptr),
-      cancelButton(nullptr), state(REFINING_STATE_WAIT), result(7), frameInterval(100), stateTick(0), frame(0), selectedMaterial(-1), materials(), catalystEnabled(0),
-      catalystItemId(0), catalystCount(0), item(0), requestPending(0), nextMaterials(), nextCatalystCount(0), nextItem(0) {
+    : UIFrameWnd(0), refiningButton(nullptr), returnButton(nullptr), cancelButton(nullptr), state(REFINING_STATE_WAIT), result(7), frameInterval(100),
+      stateTick(0), frame(0), selectedMaterial(-1), materials(), catalystEnabled(0), catalystItemId(0), catalystCount(0), item(0), requestPending(0),
+      nextMaterials(), nextCatalystCount(0), nextItem(0) {
   this->catalystItemId = 6635;
 }
 
@@ -1197,11 +1197,15 @@ void UIRefiningWnd::Paint() {
     background = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining_wait_%02d.bmp", this->frame));
     break;
   case REFINING_STATE_READY:
-    background = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_ready_%02d.bmp", this->catalystCount > 0 ? "A" : g_gradeBLiteral, this->frame));
+    background = static_cast<const std::string&>(
+      FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_ready_%02d.bmp", this->catalystCount > 0 ? "A" : g_gradeBLiteral, this->frame)
+    );
     break;
   case REFINING_STATE_PROCESS:
     if (this->frame <= 8) {
-      background = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_process_%02d.bmp", this->catalystEnabled == 1 ? "A" : g_gradeBLiteral, this->frame));
+      background = static_cast<const std::string&>(
+        FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_process_%02d.bmp", this->catalystEnabled == 1 ? "A" : g_gradeBLiteral, this->frame)
+      );
     } else {
       background = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining_process_%02d.bmp", this->frame));
     }
@@ -1220,9 +1224,13 @@ void UIRefiningWnd::Paint() {
 
   if (this->state == REFINING_STATE_READY) {
     if (this->selectedMaterial >= 0) {
-      this->DrawBitmap(this->selectedMaterial * 49 + 11, 55,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\refining_renewal\\slot_select_blue%d.bmp", this->selectedMaterial).c_str()))),
-        false);
+      this->DrawBitmap(
+        this->selectedMaterial * 49 + 11, 55,
+        static_cast<CBitmapRes*>(
+          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\refining_renewal\\slot_select_blue%d.bmp", this->selectedMaterial).c_str()))
+        ),
+        false
+      );
     }
 
     if (this->catalystEnabled == 1) {
@@ -1259,9 +1267,13 @@ void UIRefiningWnd::Paint() {
   if (this->item.itemIndex > 0) {
     this->DrawItemIcon(120, 212, this->item, 0);
     if (0 < this->item.grade) {
-      this->DrawBitmap(120, 224,
-        static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", this->item.grade).c_str()))),
-        true);
+      this->DrawBitmap(
+        120, 224,
+        static_cast<CBitmapRes*>(
+          ResourceMgr::Instance().Load(Resolve(FormatOwnedString("유저인터페이스\\grade_enchant\\grade_icon%d.bmp", this->item.grade).c_str()))
+        ),
+        true
+      );
     }
   }
 

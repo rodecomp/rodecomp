@@ -191,7 +191,9 @@ void UIAccountLimitedToolWnd::Paint() {
 
 // OFFSET: 0x0094F410
 // FUNCTION: fn_12938
-int UIAccountLimitedToolWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIAccountLimitedToolWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     switch (argument1) {
@@ -349,9 +351,10 @@ int UIAccountLimitedToolWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       }
       case ACCOUNT_LIMITED_APPLY_SUCCESS: {
         const std::string text = FormatOwnedString(
-          LookupMessage(MSI_ACCOUNT_LIMITED_TOOL_RESULT_NEWFORMAT), this->m_edits[0]->Text(), std::atoi(this->m_edits[1]->Text()), std::atoi(this->m_edits[3]->Text()),
-          std::atoi(this->m_edits[4]->Text()), std::atoi(this->m_edits[5]->Text()), std::atoi(this->m_edits[6]->Text()), std::atoi(this->m_edits[7]->Text()),
-          std::atoi(this->m_edits[8]->Text()), std::atoi(this->m_edits[9]->Text()), std::atoi(this->m_edits[10]->Text()), std::atoi(this->m_edits[11]->Text())
+          LookupMessage(MSI_ACCOUNT_LIMITED_TOOL_RESULT_NEWFORMAT), this->m_edits[0]->Text(), std::atoi(this->m_edits[1]->Text()),
+          std::atoi(this->m_edits[3]->Text()), std::atoi(this->m_edits[4]->Text()), std::atoi(this->m_edits[5]->Text()), std::atoi(this->m_edits[6]->Text()),
+          std::atoi(this->m_edits[7]->Text()), std::atoi(this->m_edits[8]->Text()), std::atoi(this->m_edits[9]->Text()), std::atoi(this->m_edits[10]->Text()),
+          std::atoi(this->m_edits[11]->Text())
         );
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(text.c_str()), 60, 0, 0);
         this->m_viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_BARGAINSALE_TOOLWND_APPLY_SUCCESS_MSG)), 60, 0, 0);
@@ -382,7 +385,9 @@ int UIAccountLimitedToolWnd::SendMsg(UIWindow* sender, int message, std::intptr_
         }
       } else {
         this->m_viewer->SendMsg(
-          nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_TOOLWND_DELETE_SUCCESS_MSG), this->m_edits[0]->Text()).c_str()), 60, 0, 0
+          nullptr, UM_SETTEXT,
+          reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_BARGAINSALE_TOOLWND_DELETE_SUCCESS_MSG), this->m_edits[0]->Text()).c_str()), 60,
+          0, 0
         );
         UITextViewer* viewer = this->m_viewer;
         if (viewer->verticalOverflow != 0) {

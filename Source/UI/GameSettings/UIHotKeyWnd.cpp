@@ -83,7 +83,9 @@ void UIHotKeyWnd::OnCreate(int, int) {
   this->m_tabs->Move(this->m_horizontalMargin, this->m_verticalMargin + this->m_titleHeight);
   this->AddChild(this->m_tabs);
 
-  const char* tabs[4] = {LookupMessage(MSI_HOTKEYWND_TAB1), LookupMessage(MSI_HOTKEYWND_SKILLBAR2), LookupMessage(MSI_HOTKEYWND_TAB2), LookupMessage(MSI_HOTKEYWND_TAB3)};
+  const char* tabs[4] = {
+    LookupMessage(MSI_HOTKEYWND_TAB1), LookupMessage(MSI_HOTKEYWND_SKILLBAR2), LookupMessage(MSI_HOTKEYWND_TAB2), LookupMessage(MSI_HOTKEYWND_TAB3)
+  };
   for (int index = 0; index < 4; ++index) {
     this->m_tabs->AddTab(tabs[index], "");
   }

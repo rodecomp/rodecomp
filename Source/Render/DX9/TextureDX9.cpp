@@ -539,7 +539,11 @@ bool CTextureDX9::CopyTexture(CTexture* source, int sourceX, int sourceY, int so
   RECT dst{x, y, x + width, y + height};
   constexpr DWORD linearSurfaceFilter = 3;
   constexpr D3DCOLOR noColorKey = 0;
-  if (FAILED(D3DXLoadSurfaceFromSurface(this->m_surface, nullptr, &dst, static_cast<CTextureDX9*>(source)->m_surface, nullptr, &src, linearSurfaceFilter, noColorKey))) {
+  if (
+    FAILED(
+      D3DXLoadSurfaceFromSurface(this->m_surface, nullptr, &dst, static_cast<CTextureDX9*>(source)->m_surface, nullptr, &src, linearSurfaceFilter, noColorKey)
+    )
+  ) {
     return false;
   }
 

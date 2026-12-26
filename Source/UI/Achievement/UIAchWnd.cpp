@@ -598,7 +598,9 @@ void UIAchSummaryWnd::Paint() {
       this->DrawBitmap(offset + 272, 360, AchievementBitmap("유저인터페이스\\achievement_re\\list_rewardbox_not_receive.bmp"), true);
     }
 
-    this->DrawOutlinedText(offset + 257, 366, FormatOwnedString("%4d.%2d.%2d", record.year, record.month, record.day).c_str(), 0, 0x635AA5, 0xFFFFFF, 0, 10, 0, 0);
+    this->DrawOutlinedText(
+      offset + 257, 366, FormatOwnedString("%4d.%2d.%2d", record.year, record.month, record.day).c_str(), 0, 0x635AA5, 0xFFFFFF, 0, 10, 0, 0
+    );
     offset += 316;
   }
 }
@@ -1219,7 +1221,8 @@ void UIAchTracingWnd::Paint() {
 
       y += 15;
       if (g_session.trackedAchievements[index].expanded == 1) {
-        for (auto conditionIt = g_session.trackedAchievements[index].objectives.begin(); conditionIt != g_session.trackedAchievements[index].objectives.end(); ++conditionIt) {
+        for (auto conditionIt = g_session.trackedAchievements[index].objectives.begin(); conditionIt != g_session.trackedAchievements[index].objectives.end();
+             ++conditionIt) {
           this->DrawTextAt(21, y + 1, conditionIt->text.c_str(), 0, 0, 12, 0, 0, 0);
           const std::uint32_t color = conditionIt->completed ? 0xDFF6F : 0xFFFFFF;
           this->DrawTextAt(20, y, conditionIt->text.c_str(), 0, 0, 12, color, 0, 0);
@@ -1233,7 +1236,9 @@ void UIAchTracingWnd::Paint() {
 
 // OFFSET: 0x007BA920
 // FUNCTION: fn_09270
-int UIAchTracingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIAchTracingWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_SETINFO:
     this->info = reinterpret_cast<AchTracingWndInfo*>(argument1);
@@ -1396,7 +1401,9 @@ void UIAchUpperWnd::SetLevelPoints(int points, int total) {
 
 // OFFSET: 0x007B8340
 // FUNCTION: fn_09249
-int UIAchievementWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIAchievementWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
   case UM_COMMAND:
     if (argument1 == ID_CLOSE) {
@@ -1652,8 +1659,8 @@ UIAchSummaryWnd::UIAchSummaryWnd() : UIWindow(0), visibleCount(7) {
 // OFFSET: 0x007B21D0
 // FUNCTION: fn_09184
 UIAchUpperWnd::UIAchUpperWnd()
-    : UIWindow(0), achievementPoints(0), nextLevelPoints(0), completedCount(0), achievementCount(0), levelGauge(nullptr), completionGauge(nullptr), buttons{nullptr, nullptr},
-      selected(0) {
+    : UIWindow(0), achievementPoints(0), nextLevelPoints(0), completedCount(0), achievementCount(0), levelGauge(nullptr), completionGauge(nullptr),
+      buttons{nullptr, nullptr}, selected(0) {
 }
 
 // OFFSET: 0x007B22B0

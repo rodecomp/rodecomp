@@ -160,7 +160,9 @@ int UIIllustWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1,
 
 // OFFSET: 0x0096D010
 // FUNCTION: fn_13191
-int UIMultiIllustWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIMultiIllustWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   switch (message) {
     case UM_COMMAND:
       if (argument1 == ID_CLOSE) {
