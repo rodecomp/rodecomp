@@ -123,10 +123,7 @@ namespace EquipmentProperties {
     // INLINED
     CEquipment() : m_info(nullptr), m_pretend(false) {
     }
-    // OFFSET: 0x00689F30
-    // FUNCTION: fn_47494
-    explicit CEquipment(const int& id) : m_id(id), m_info(nullptr), m_pretend(false) {
-    }
+    explicit CEquipment(const int& id);
     virtual ~CEquipment();
     virtual void Load(bool force) = 0;
     virtual void Clear();
