@@ -379,9 +379,9 @@ int UISeekPartyListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t arg
       packet.pageSize = 10;
       GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
 
-      this->m_filter.job= packet.job;
-      this->m_filter.level= packet.level;
-      this->m_filter.mapId= packet.mapId;
+      this->m_filter.job = packet.job;
+      this->m_filter.level = packet.level;
+      this->m_filter.mapId = packet.mapId;
 
       std::string title(LookupMessage(MSI_PARTY_BOOKING_SEARCH));
       if (packet.level > 0) {
