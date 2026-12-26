@@ -286,7 +286,9 @@ void UIAccBitmapButton::OnRBtnUp(int, int) {
 
 // OFFSET: 0x0082CCB0
 // FUNCTION: fn_10366
-int UI2ndCostumeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UI2ndCostumeWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -315,7 +317,9 @@ int UI2ndCostumeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
 // OFFSET: 0x0082CD70
 // FUNCTION: fn_10367
-int UIAccessoryCusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIAccessoryCusWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -326,7 +330,9 @@ int UIAccessoryCusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
 
 // OFFSET: 0x0082D100
 // FUNCTION: fn_10369
-int UIBasicStylingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIBasicStylingWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -372,7 +378,9 @@ int UIBasicStylingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argu
 
 // OFFSET: 0x0082D3A0
 // FUNCTION: fn_10370
-int UICostumeChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UICostumeChangeWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   UIWindow* preview = g_windowMgr.LookupWindow(WID_STYLINGSHOPWND);
   if (message != UM_COMMAND) {
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
@@ -475,7 +483,9 @@ int UIShowInfoWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
 // OFFSET: 0x0082DC90
 // FUNCTION: fn_10374
-int UISlotOfMyStyleWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UISlotOfMyStyleWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
@@ -1195,7 +1205,9 @@ void UIShowInfoWnd::UpdateChangedStyles() {
 
 // OFFSET: 0x0082D550
 // FUNCTION: fn_10371
-int UIDisplayCharacter::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIDisplayCharacter::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   UIStylingShopWnd* shop = static_cast<UIStylingShopWnd*>(g_windowMgr.LookupWindow(WID_STYLINGSHOPWND));
   if (message != UM_COMMAND) {
     return UIWindow::SendMsg(sender, message, argument1, argument2, argument3, argument4);
@@ -1481,7 +1493,9 @@ UIStylingShopWnd::UIStylingShopWnd()
 
 // OFFSET: 0x0082CDA0
 // FUNCTION: fn_10368
-int UIAccessoryShowCase::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIAccessoryShowCase::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   char table[64];
   UIWindow* shop = g_windowMgr.LookupWindow(WID_STYLINGSHOPWND);
   switch (message) {
@@ -1551,7 +1565,9 @@ int UIAccessoryShowCase::SendMsg(UIWindow* sender, int message, std::intptr_t ar
 
 // OFFSET: 0x0082DCC0
 // FUNCTION: fn_10375
-int UIStylingShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
+int UIStylingShopWnd::SendMsg(
+  UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
+) {
   if (message != UM_COMMAND) {
     return UIFrameWnd::SendMsg(sender, message, argument1, argument2, argument3, argument4);
   }
