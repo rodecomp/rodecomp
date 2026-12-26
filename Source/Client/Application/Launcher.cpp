@@ -540,8 +540,8 @@ void DestroyApplicationWindow() {
     const int deltaX = cursor.x - g_windowDragStart.x;
     const int deltaY = cursor.y - g_windowDragStart.y;
     if (deltaX != 0 || deltaY != 0) {
-      const int height = g_windowDragRect.bottom - g_windowDragRect.top;
       const int width = g_windowDragRect.right - g_windowDragRect.left;
+      const int height = g_windowDragRect.bottom - g_windowDragRect.top;
       MoveWindow(hWnd, g_windowDragRect.left + deltaX, g_windowDragRect.top + deltaY, width, height, TRUE);
     }
 
@@ -1186,7 +1186,12 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
 
   const std::array<char, 6> rocSource = OBFUSCATE_SOURCE_ARRAY_CHAR("1roc1", 0xE3FB23537D2785BFULL);
   EncryptedName<sizeof(rocSource), 0xE3FB23537D2785BFULL>& roc = OBFUSCATE_DECRYPT_NAME(0xE3FB23537D2785BFULL, rocSource);
-  g_session.SetOption(18, std::strstr(commandLine, roc.Text()) != nullptr);
+  if (std::strstr(commandLine, roc.Text())) {
+    g_session.SetOption(18, 1);
+  } else {
+    g_session.SetOption(18, 0);
+  }
+
   const std::array<char, 15> stoveSandboxSource = OBFUSCATE_SOURCE_ARRAY_CHAR("/stove_sandbox", 0x1FDB81175D1557E3ULL);
   EncryptedName<sizeof(stoveSandboxSource), 0x1FDB81175D1557E3ULL>& stoveSandbox = OBFUSCATE_DECRYPT_NAME(0x1FDB81175D1557E3ULL, stoveSandboxSource);
   if (std::strstr(commandLine, stoveSandbox.Text())) {
@@ -1487,37 +1492,7 @@ int WINAPI WinMain(HINSTANCE instance, HINSTANCE previous, LPSTR commandLine, in
   SaveDisplayDeviceSettings();
   GetRenderSystemHolder()->DestroyRenderer(g_renderer);
   GetRenderSystemHolder()->Close();
-  MSG message;
-  while (PeekMessageA(&message, nullptr, 0, 0, PM_REMOVE)) {
-    if (message.message == WM_KEYDOWN && message.wParam == VK_PROCESSKEY) {
-      g_serverLanguage->ProcessKey(ImmGetVirtualKey(message.hwnd));
-    }
-
-    TranslateMessage(&message);
-    DispatchMessageA(&message);
-  }
-
-  if (g_windowDragging == true) {
-    POINT cursor;
-    GetCursorPos(&cursor);
-    const int deltaX = cursor.x - g_windowDragStart.x;
-    const int deltaY = cursor.y - g_windowDragStart.y;
-    if (deltaX != 0 || deltaY != 0) {
-      const int height = g_windowDragRect.bottom - g_windowDragRect.top;
-      const int width = g_windowDragRect.right - g_windowDragRect.left;
-      MoveWindow(hWnd, g_windowDragRect.left + deltaX, g_windowDragRect.top + deltaY, width, height, TRUE);
-    }
-
-    if ((GetAsyncKeyState(VK_LBUTTON) & 0x8000) == 0) {
-      g_windowDragging = false;
-      if (g_serviceOptions.Get(ServiceOption::ConfineCursor)) {
-        ClipApplicationCursor();
-      }
-    }
-  }
-
-  CoUninitialize();
-  DestroyWindow(hWnd);
+  DestroyApplicationWindow();
   RemoveProtectionTools();
   ShutdownManagers();
   CSoundMgr::Destroy();
