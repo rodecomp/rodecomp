@@ -205,44 +205,6 @@ void CGameMode::ApplyCooldownStart(const void* packet) {
   }
 }
 
-// INLINED
-__forceinline void PaintCooldowns(
-  std::list<ShortcutCooldownRecord>& records, const std::list<ShortcutCooldownIcon>& icons, std::list<CooldownState> ShortcutCooldownRecord::* values,
-  int limit, const int& x, const int& y, CCooltimerMgr* const& owner
-) {
-  const std::uint32_t now = CooldownNow();
-
-  for (auto entry = records.begin(); entry != records.end();) {
-    if (entry->end > now) {
-      for (auto icon = icons.begin(); icon != icons.end(); ++icon) {
-        if (entry->id == icon->id || (entry->id == 577 && !g_session.IsHomunculusSkill(icon->id))) {
-          const auto previous =
-            std::find_if(((*entry).*values).begin(), ((*entry).*values).end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
-          if (previous == ((*entry).*values).end()) {
-            ((*entry).*values).push_back(CooldownState(icon->slot, icon->x, icon->y, entry->duration, entry->end - entry->duration, 0, 0));
-          }
-        }
-
-        if ((g_session.IsHomunculusSkill(icon->id) || g_session.IsMercenarySkill(icon->id)) && entry->id == 9999) {
-          const auto previous =
-            std::find_if(((*entry).*values).begin(), ((*entry).*values).end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
-          if (previous == ((*entry).*values).end()) {
-            ((*entry).*values).push_back(CooldownState(icon->slot, icon->x, icon->y, entry->duration, entry->end - entry->duration, 0, 0));
-          }
-        }
-      }
-
-      for (auto state = ((*entry).*values).begin(); state != ((*entry).*values).end(); ++state) {
-        owner->Draw(0, 0, 12, 12, *state, limit, x, y);
-      }
-
-      ++entry;
-    } else {
-      entry = records.erase(entry);
-    }
-  }
-}
-
 // OFFSET: 0x0092DDE0
 // FUNCTION: fn_12673
 void UIRebirthWnd::Paint() {
@@ -369,9 +331,37 @@ void UIQuickSlotWnd::Paint() {
     }
   }
 
-  PaintCooldowns(
-    g_session.m_requestTimers, g_session.m_alternateCooldownIcons, &ShortcutCooldownRecord::alternate, 0, this->geometry.x, this->geometry.y, g_cooldownOwner
-  );
+  const std::uint32_t now = CooldownNow();
+
+  for (auto entry = g_session.m_requestTimers.begin(); entry != g_session.m_requestTimers.end();) {
+    if (entry->end > now) {
+      for (auto icon = g_session.m_alternateCooldownIcons.begin(); icon != g_session.m_alternateCooldownIcons.end(); ++icon) {
+        if (entry->id == icon->id || (entry->id == 577 && !g_session.IsHomunculusSkill(icon->id))) {
+          const auto previous =
+            std::find_if(entry->alternate.begin(), entry->alternate.end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
+          if (previous == entry->alternate.end()) {
+            entry->alternate.push_back(CooldownState(icon->slot, icon->x, icon->y, entry->duration, entry->end - entry->duration, 0, 0));
+          }
+        }
+
+        if ((g_session.IsHomunculusSkill(icon->id) || g_session.IsMercenarySkill(icon->id)) && entry->id == 9999) {
+          const auto previous =
+            std::find_if(entry->alternate.begin(), entry->alternate.end(), [&](const CooldownState& state) { return state.slot == icon->slot; });
+          if (previous == entry->alternate.end()) {
+            entry->alternate.push_back(CooldownState(icon->slot, icon->x, icon->y, entry->duration, entry->end - entry->duration, 0, 0));
+          }
+        }
+      }
+
+      for (auto state = entry->alternate.begin(); state != entry->alternate.end(); ++state) {
+        g_cooldownOwner->Draw(0, 0, 12, 12, *state, 0, this->geometry.x, this->geometry.y);
+      }
+
+      ++entry;
+    } else {
+      entry = g_session.m_requestTimers.erase(entry);
+    }
+  }
 }
 
 // OFFSET: 0x00924A50
