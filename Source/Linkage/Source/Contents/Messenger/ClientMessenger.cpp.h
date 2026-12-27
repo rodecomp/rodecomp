@@ -135,7 +135,7 @@ NameToIdTree::_Find_lower_bound<std::string>(const std::string&) const;
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template std::set<unsigned int>::_Mybase::~_Tree() noexcept;
 template __forceinline std::map<int, int>::_Mybase::~_Tree() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
 extern template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>>::~_Tree_head_scoped_ptr();
 template __forceinline std::set<unsigned int>::~set() noexcept;
 template __declspec(noinline) int& std::map<int, int>::operator[](const int&);
