@@ -256,7 +256,7 @@ void CSkillAction_WH_WILD_WALK::OnSkillDamage(CGameActor* source, CGameActor* ta
 
 struct EfstActionRegistration {
   // INLINED
-  __forceinline EfstActionRegistration(int efstId, std::function<CEfstAction*()> factory) {
+  EfstActionRegistration(int efstId, std::function<CEfstAction*()> factory) {
     CSkillActionMgr::GetInstance()->RegisterEfstAction(efstId, factory);
   }
 };
