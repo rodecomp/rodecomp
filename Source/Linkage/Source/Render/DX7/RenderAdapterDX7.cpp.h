@@ -21,4 +21,4 @@ constexpr void std::vector<RenderAdapterInfo>::_Tidy() noexcept {
   }
 }
 #include <string>
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
