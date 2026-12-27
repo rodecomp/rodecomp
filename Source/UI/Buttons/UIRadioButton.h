@@ -29,7 +29,7 @@ public:
 
   enum NoInlineInitTag { NoInlineInit };
   // INLINED
-  __forceinline CUICheckBox(NoInlineInitTag) : CUIImageButton(), checked(false), onCheck() {
+  CUICheckBox(NoInlineInitTag) : CUIImageButton(), checked(false), onCheck() {
   }
   CUICheckBox();
   ~CUICheckBox() override;
@@ -59,7 +59,7 @@ public:
 
   enum CheckBoxInitTag { CheckBoxInit };
   // INLINED
-  __forceinline CUIRadioButton(CheckBoxInitTag) : CUICheckBox(), onSelect() {
+  CUIRadioButton(CheckBoxInitTag) : CUICheckBox(), onSelect() {
   }
   CUIRadioButton();
   ~CUIRadioButton() override;
