@@ -22,7 +22,7 @@
 #include "Script/LuaScript.h"
 #include "Resource/MSGSTRINGID.h"
 
-template __declspec(noinline) std::string::basic_string(const std::string&);
+template std::string::basic_string(const std::string&);
 
 
 #include "UI/Window/WindowId.h"
@@ -97,4 +97,4 @@ constexpr std::vector<SecondCostumeEntry,std::allocator<SecondCostumeEntry> >::~
   _Tidy();
 }
 #include <string>
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
