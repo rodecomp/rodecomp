@@ -52,7 +52,7 @@ public:
   void OnInit() override;
   void Paint() override;
 
-  __declspec(noinline) void UpdateHeight();
+  void UpdateHeight();
 
   // INLINED
   void EnableClip() {
@@ -90,7 +90,7 @@ public:
   void SetRewardNpc(const std::string& sprite, const std::string& map, int x, int y);
   void OnPrepareItem(CUIRewardItem* item, const CRewardItemData& data);
   void OnBindItem(CUIRewardItem* item, const CRewardItemData& data);
-  __declspec(noinline) void UpdateHeight();
+  void UpdateHeight();
 
   // INLINED
   void EnableClip() {
@@ -144,7 +144,7 @@ public:
 }
 
 template <>
-__declspec(noinline) CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::CUIListBoxEx();
+CUIListBoxEx<OngoingQuestInfo::CUIRewardItem, OngoingQuestInfo::CRewardItemData>::CUIListBoxEx();
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(OngoingQuestInfo::CUIContents) == 0x8C);
