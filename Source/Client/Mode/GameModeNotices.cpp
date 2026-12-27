@@ -8427,3 +8427,14 @@ void CGameMode::ReceiveColorBroadcast(const unsigned char* data) {
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY2, reinterpret_cast<std::intptr_t>(message.c_str()), color, CHAT_MESSAGE_ALL_TABS, 0, 0);
   }
 }
+
+// OFFSET: 0x009D8F50
+// FUNCTION: fn_14273
+AdventureGuide::CUICharacterInfo::CUICharacterInfo() : CUIControl(), jobIcon(nullptr), level(nullptr), jobLevel(nullptr), name(nullptr) {
+}
+
+// OFFSET: 0x009D8FE0
+// FUNCTION: fn_14274
+AdventureGuide::CUIIntro::CUIIntro() : CUIPage(), banner(nullptr), image(nullptr), contents(nullptr) {
+}
+

@@ -1075,7 +1075,7 @@ void CUIListBoxItemSelector::SetHighlightedEntry(CUIListItem* const& item) {
 // FUNCTION: fn_45710
 // OFFSET: 0x009DE600
 // FUNCTION: fn_45709
-template <class T> __forceinline bool CUIListBox<T>::SelectFirstItem() {
+template <class T> inline bool CUIListBox<T>::SelectFirstItem() {
   if (this->items.empty()) {
     return false;
   }
@@ -1271,16 +1271,6 @@ CUIMonster::~CUIMonster() = default;
 // OFFSET: 0x009DAB90
 // FUNCTION: fn_14297
 CUIQuest::~CUIQuest() = default;
-
-// OFFSET: 0x009D8F50
-// FUNCTION: fn_14273
-__declspec(noinline) CUICharacterInfo::CUICharacterInfo() : CUIControl(), jobIcon(nullptr), level(nullptr), jobLevel(nullptr), name(nullptr) {
-}
-
-// OFFSET: 0x009D8FE0
-// FUNCTION: fn_14274
-__declspec(noinline) CUIIntro::CUIIntro() : CUIPage(), banner(nullptr), image(nullptr), contents(nullptr) {
-}
 
 // OFFSET: 0x009D9150
 // FUNCTION: fn_14276
@@ -1843,7 +1833,7 @@ CUIFrameWnd* CreateAdventureGuide() {
 
 struct UIRegistration {
   // INLINED
-  __forceinline UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
+  inline UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
     Singleton<CUIRegisterMgr>::GetInstance()->Register(id, factory);
   }
 };
