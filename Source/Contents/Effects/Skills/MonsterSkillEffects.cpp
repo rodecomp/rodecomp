@@ -1632,7 +1632,7 @@ __forceinline void CFromTheAbyssEffect::UpdateNewBall(const long long& index, CE
 }
 
 // INLINED
-__forceinline void CFromTheAbyssEffect::UpdateDyingBall(const long long& index, CEZ2STRParticle* emitter) {
+void CFromTheAbyssEffect::UpdateDyingBall(const long long& index, CEZ2STRParticle* emitter) {
   if (IsAbyssEmitterAlive(emitter) == true) {
     this->ProcessEmitter(emitter);
   } else {
