@@ -28,7 +28,7 @@ public:
   friend void RequestTextButtonService(UITextButton* button);
   friend void OpenTextButtonNavigation(UITextButton* button);
 
-  __declspec(noinline) UITextButton();
+  UITextButton();
   ~UITextButton() override;
   void Paint() override;
   void OnMouseMove(int x, int y) override;
