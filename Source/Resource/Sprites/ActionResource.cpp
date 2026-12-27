@@ -33,7 +33,7 @@ CActRes* CActRes::Create() {
 
 // OFFSET: 0x007474A0
 // FUNCTION: fn_45820
-__forceinline void CActRes::ReCalcClipXY(SpriteFrameCell* cell, int width, int height, int doubleWidth,
+void CActRes::ReCalcClipXY(SpriteFrameCell* cell, int width, int height, int doubleWidth,
                                                int doubleHeight) {
   if (!cell) {
     this->Unload();
