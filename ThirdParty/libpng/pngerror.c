@@ -113,7 +113,7 @@ png_err,(png_const_structrp png_ptr),PNG_NORETURN)
  */
 // OFFSET: 0x00E75200
 // FUNCTION: fn_25190
-__declspec(noinline) size_t
+size_t
 png_safecat(png_charp buffer, size_t bufsize, size_t pos,
     png_const_charp string)
 {

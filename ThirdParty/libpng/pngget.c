@@ -353,7 +353,7 @@ png_get_y_offset_pixels(png_const_structrp png_ptr, png_const_inforp info_ptr)
 #ifdef PNG_INCH_CONVERSIONS_SUPPORTED
 // OFFSET: 0x00E7BE20
 // FUNCTION: fn_25266
-__declspec(noinline) static png_uint_32
+static png_uint_32
 ppi_from_ppm(png_uint_32 ppm)
 {
 #if 0
