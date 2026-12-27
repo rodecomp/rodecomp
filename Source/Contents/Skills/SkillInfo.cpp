@@ -3835,7 +3835,7 @@ struct EfstActionRegistration {
 
 struct SkillActionRegistration {
   // INLINED
-  __forceinline SkillActionRegistration(int skillId, std::function<CSkillAction*()> factory) {
+  SkillActionRegistration(int skillId, std::function<CSkillAction*()> factory) {
     CSkillActionMgr::GetInstance()->RegisterSkillAction(skillId, factory);
   }
 };
