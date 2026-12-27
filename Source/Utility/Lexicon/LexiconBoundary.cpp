@@ -486,7 +486,7 @@ int LexiconSerializer::SiblingCount(const LexiconNode* node) const {
 
 // OFFSET: 0x00AC4B70
 // FUNCTION: fn_51580
-__forceinline std::uint32_t LexiconSerializer::InsertSubWord(LexiconNode* node, unsigned char length, std::uint32_t start) {
+std::uint32_t LexiconSerializer::InsertSubWord(LexiconNode* node, unsigned char length, std::uint32_t start) {
   LexiconNode* walk = node;
   unsigned char index;
   std::uint32_t next = start;
