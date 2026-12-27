@@ -120,7 +120,7 @@ CUIFrameWnd* CreateSkillDelayInfo() {
 
 struct UIRegistration {
   // INLINED
-  __forceinline UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
+  UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
     Singleton<CUIRegisterMgr>::GetInstance()->Register(id, factory);
   }
 };
@@ -143,7 +143,7 @@ void CUISkillDelayInfo::Initialize() {
 }
 
 template <>
-__forceinline void
+void
 // OFFSET: 0x00A719B0
 // FUNCTION: fn_45783
 CUIListBoxEx<SkillDelayInfo::CUIDelayItem, SkillDelayInfo::CDelayItemData>::SetListSize(int width, int height, int itemWidth, int rowHeight) {
@@ -166,7 +166,7 @@ namespace SkillDelayInfo {
 
 // OFFSET: 0x00A71A40
 // FUNCTION: fn_45782
-__forceinline CUITime* CUIDelayItem::AddTime() {
+CUITime* CUIDelayItem::AddTime() {
   CUITime* time = new CUITime();
   time->SetSize(70, 21);
   this->AddChild(time);
