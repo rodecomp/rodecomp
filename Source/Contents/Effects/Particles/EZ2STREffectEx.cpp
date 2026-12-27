@@ -74,3 +74,12 @@ unsigned char CEZ2STREffectEx::IsFinished() {
 
   return this->emitter->m_finishedClips >= this->emitter->m_clipLimit;
 }
+
+// OFFSET: 0x006FFF50
+// FUNCTION: fn_06975
+void CEZ2STREffectEx::EndLoop(unsigned char fadeOut) {
+  if (this->emitter) {
+    this->emitter->m_loop = 0;
+    this->emitter->m_hold = fadeOut;
+  }
+}

@@ -476,14 +476,6 @@ void CEZ2STREffectEx::SetFlipY(bool flipY) {
   }
 }
 
-// OFFSET: 0x006FFF50
-// FUNCTION: fn_06975
-__declspec(noinline) void CEZ2STREffectEx::EndLoop(unsigned char fadeOut) {
-  if (this->emitter) {
-    this->emitter->m_loop = 0;
-    this->emitter->m_hold = fadeOut;
-  }
-}
 
 // OFFSET: 0x006FFF80
 // FUNCTION: fn_06976
