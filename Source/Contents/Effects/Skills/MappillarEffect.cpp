@@ -37,7 +37,7 @@ static void SetVertexPosition(RenderVertex& vertex, const vector3d& position) {
 
 // OFFSET: 0x00B4BA10
 // FUNCTION: fn_45990
-__forceinline void CMappillarEffect::UpdateParticle(CParticle* particle) {
+void CMappillarEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -104,7 +104,7 @@ void CMappillarEffect::Open() {
 
 // OFFSET: 0x00B4BE90
 // FUNCTION: fn_46193
-__forceinline void CMappillarEffect::InitializeParticle(CParticle* particle) {
+inline void CMappillarEffect::InitializeParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -142,7 +142,7 @@ void CMappillarEffect::OnProcess() {
 
 // OFFSET: 0x00B4C2F0
 // FUNCTION: fn_46194
-__forceinline void CMappillarEffect::UpdateParticleTransform(CParticle* particle) {
+void CMappillarEffect::UpdateParticleTransform(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -189,7 +189,7 @@ void CMappillarEffect::Render() {
 
 // OFFSET: 0x00B4C560
 // FUNCTION: fn_46195
-__forceinline void CMappillarEffect::RenderParticle(CParticle* particle) {
+void CMappillarEffect::RenderParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
