@@ -54,7 +54,7 @@ template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<c
 RenewQuestRecommendedTree::_Find_lower_bound<unsigned long>(const unsigned long&) const;
 extern template std::function<void()>& std::function<void()>::operator=(const std::function<void()>&);
 template void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::ClearData();
-template __declspec(noinline) void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectItem(CUIListItem*);
+extern template void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectItem(CUIListItem*);
 
 
 template char* EncryptedName<6, 0xE33F2FF779878559ULL>::Text();
@@ -215,7 +215,7 @@ inline void std::_Func_class<void,RenewQuestUI::CUIQuestItem *,unsigned long con
   }
 }
 
-template __forceinline char* EncryptedName<45, 0x87E3D1C50D572DEFULL>::Text();
+template char* EncryptedName<45, 0x87E3D1C50D572DEFULL>::Text();
 
 template <>
 // OFFSET: 0x009BEED0
