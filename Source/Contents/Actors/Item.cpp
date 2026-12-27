@@ -252,3 +252,27 @@ void CItem::SendMsg(CGameObject* sender, std::int64_t message, std::int64_t b, s
     }
   }
 }
+
+#include "Contents/Actors/ActorStateFlags.h"
+#include "Contents/Actors/Pc.h"
+#include "Contents/Effects/Core/MsgEffect.h"
+
+// OFFSET: 0x00DB4E70
+// FUNCTION: fn_22653
+void CPlayer::UpdateMsgEffect(bool show) {
+  if (IsCloaking(this->stateFlags) || IsInvisible(this->stateFlags) || IsHiding(this->stateFlags)) {
+    show = false;
+  }
+
+  if (show) {
+    if (!this->msgEffect) {
+      CMsgEffect* effect = g_modeMgr.GetGameMode()->SpawnMsgEffect(MAKETYPE_COSTUME_BODY_EFFECT, &this->placement.position, this->render.accountId, true);
+      this->AddMsgEffect(effect);
+      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
+      this->msgEffect = effect;
+    }
+  } else if (this->msgEffect) {
+    this->msgEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
+    this->msgEffect = nullptr;
+  }
+}

@@ -3285,26 +3285,6 @@ void CPc::SetSprJob(int job) {
   this->SetImfFileName();
 }
 
-// OFFSET: 0x00DB4E70
-// FUNCTION: fn_22653
-__declspec(noinline) void CPlayer::UpdateMsgEffect(bool show) {
-  if (IsCloaking(this->stateFlags) || IsInvisible(this->stateFlags) || IsHiding(this->stateFlags)) {
-    show = false;
-  }
-
-  if (show) {
-    if (!this->msgEffect) {
-      CMsgEffect* effect = g_modeMgr.GetGameMode()->SpawnMsgEffect(MAKETYPE_COSTUME_BODY_EFFECT, &this->placement.position, this->render.accountId, true);
-      this->AddMsgEffect(effect);
-      effect->SendMsg(this, AM_SET_MASTER_POINTER, 0, 0, 0, 0, 0, 0);
-      this->msgEffect = effect;
-    }
-  } else if (this->msgEffect) {
-    this->msgEffect->SendMsg(nullptr, AM_DISAPPEAR, 0, 0, 0, 0, 0, 0);
-    this->msgEffect = nullptr;
-  }
-}
-
 // OFFSET: 0x00DB0FC0
 // FUNCTION: fn_22634
 void CGrannyPc::SetSprActFull(int first, int second, int third, std::int64_t weapon, int sixth, int seventh, int eighth, int ninth, int tenth, int eleventh) {
