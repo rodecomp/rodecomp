@@ -222,42 +222,6 @@ static CCharacterRender* NpcCharacterRender(CCharacterNpc* self) {
   return self->characterRender;
 }
 
-// INLINED
-static __forceinline void FillCharacterNpcRender(CCharacterNpc* self, const ActorStandEntry* entry) {
-  {
-    CCharacterRender* render = NpcCharacterRender(self);
-    render->position = self->placement.position;
-  }
-  NpcCharacterRender(self)->job = self->job;
-  NpcCharacterRender(self)->appearance[0] = self->sex;
-  NpcCharacterRender(self)->appearance[1] = self->headType;
-  NpcCharacterRender(self)->appearance[2] = entry->bodyPalette;
-  NpcCharacterRender(self)->appearance[3] = entry->headPalette;
-  NpcCharacterRender(self)->lowerHeadgear = entry->accessory;
-  NpcCharacterRender(self)->upperHeadgear = entry->accessory2;
-  NpcCharacterRender(self)->middleHeadgear = entry->accessory3;
-  NpcCharacterRender(self)->SetRobe(entry->robe);
-  NpcCharacterRender(self)->bodyCostume = entry->bodyCostume;
-}
-
-// INLINED
-static __forceinline void FillCharacterNpcRender(CCharacterNpc* self, const ActorMoveEntry* entry) {
-  {
-    CCharacterRender* render = NpcCharacterRender(self);
-    render->position = self->placement.position;
-  }
-  NpcCharacterRender(self)->job = self->job;
-  NpcCharacterRender(self)->appearance[0] = self->sex;
-  NpcCharacterRender(self)->appearance[1] = self->headType;
-  NpcCharacterRender(self)->appearance[2] = entry->bodyPalette;
-  NpcCharacterRender(self)->appearance[3] = entry->headPalette;
-  NpcCharacterRender(self)->lowerHeadgear = entry->accessory;
-  NpcCharacterRender(self)->upperHeadgear = entry->accessory2;
-  NpcCharacterRender(self)->middleHeadgear = entry->accessory3;
-  NpcCharacterRender(self)->SetRobe(entry->robe);
-  NpcCharacterRender(self)->bodyCostume = entry->bodyCostume;
-}
-
 // OFFSET: 0x005A1530
 // FUNCTION: fn_03053
 void CCharacterNpc::SendMsg(
@@ -273,7 +237,20 @@ void CCharacterNpc::SendMsg(
       return;
     }
     this->characterRender = new CCharacterRender(0, 0);
-    FillCharacterNpcRender(this, entry);
+    {
+      CCharacterRender* render = NpcCharacterRender(this);
+      render->position = this->placement.position;
+    }
+    NpcCharacterRender(this)->job = this->job;
+    NpcCharacterRender(this)->appearance[0] = this->sex;
+    NpcCharacterRender(this)->appearance[1] = this->headType;
+    NpcCharacterRender(this)->appearance[2] = entry->bodyPalette;
+    NpcCharacterRender(this)->appearance[3] = entry->headPalette;
+    NpcCharacterRender(this)->lowerHeadgear = entry->accessory;
+    NpcCharacterRender(this)->upperHeadgear = entry->accessory2;
+    NpcCharacterRender(this)->middleHeadgear = entry->accessory3;
+    NpcCharacterRender(this)->SetRobe(entry->robe);
+    NpcCharacterRender(this)->bodyCostume = entry->bodyCostume;
     return;
   }
   case AM_STANDENTRY:
@@ -281,7 +258,23 @@ void CCharacterNpc::SendMsg(
     if (this->characterRender == nullptr) {
       return;
     }
-    FillCharacterNpcRender(this, reinterpret_cast<const ActorStandEntry*>(b));
+    {
+      const ActorStandEntry* entry = reinterpret_cast<const ActorStandEntry*>(b);
+      {
+        CCharacterRender* render = NpcCharacterRender(this);
+        render->position = this->placement.position;
+      }
+      NpcCharacterRender(this)->job = this->job;
+      NpcCharacterRender(this)->appearance[0] = this->sex;
+      NpcCharacterRender(this)->appearance[1] = this->headType;
+      NpcCharacterRender(this)->appearance[2] = entry->bodyPalette;
+      NpcCharacterRender(this)->appearance[3] = entry->headPalette;
+      NpcCharacterRender(this)->lowerHeadgear = entry->accessory;
+      NpcCharacterRender(this)->upperHeadgear = entry->accessory2;
+      NpcCharacterRender(this)->middleHeadgear = entry->accessory3;
+      NpcCharacterRender(this)->SetRobe(entry->robe);
+      NpcCharacterRender(this)->bodyCostume = entry->bodyCostume;
+    }
     return;
   case AM_INITMOVEENTRY:
   case AM_INITMOVEENTRY2:
@@ -290,7 +283,23 @@ void CCharacterNpc::SendMsg(
       return;
     }
     this->characterRender = new CCharacterRender(0, 0);
-    FillCharacterNpcRender(this, reinterpret_cast<const ActorMoveEntry*>(b));
+    {
+      const ActorMoveEntry* entry = reinterpret_cast<const ActorMoveEntry*>(b);
+      {
+        CCharacterRender* render = NpcCharacterRender(this);
+        render->position = this->placement.position;
+      }
+      NpcCharacterRender(this)->job = this->job;
+      NpcCharacterRender(this)->appearance[0] = this->sex;
+      NpcCharacterRender(this)->appearance[1] = this->headType;
+      NpcCharacterRender(this)->appearance[2] = entry->bodyPalette;
+      NpcCharacterRender(this)->appearance[3] = entry->headPalette;
+      NpcCharacterRender(this)->lowerHeadgear = entry->accessory;
+      NpcCharacterRender(this)->upperHeadgear = entry->accessory2;
+      NpcCharacterRender(this)->middleHeadgear = entry->accessory3;
+      NpcCharacterRender(this)->SetRobe(entry->robe);
+      NpcCharacterRender(this)->bodyCostume = entry->bodyCostume;
+    }
     return;
   case AM_MOVEENTRY:
   case AM_MOVEENTRY2:
@@ -298,7 +307,23 @@ void CCharacterNpc::SendMsg(
     if (this->characterRender == nullptr) {
       return;
     }
-    FillCharacterNpcRender(this, reinterpret_cast<const ActorMoveEntry*>(b));
+    {
+      const ActorMoveEntry* entry = reinterpret_cast<const ActorMoveEntry*>(b);
+      {
+        CCharacterRender* render = NpcCharacterRender(this);
+        render->position = this->placement.position;
+      }
+      NpcCharacterRender(this)->job = this->job;
+      NpcCharacterRender(this)->appearance[0] = this->sex;
+      NpcCharacterRender(this)->appearance[1] = this->headType;
+      NpcCharacterRender(this)->appearance[2] = entry->bodyPalette;
+      NpcCharacterRender(this)->appearance[3] = entry->headPalette;
+      NpcCharacterRender(this)->lowerHeadgear = entry->accessory;
+      NpcCharacterRender(this)->upperHeadgear = entry->accessory2;
+      NpcCharacterRender(this)->middleHeadgear = entry->accessory3;
+      NpcCharacterRender(this)->SetRobe(entry->robe);
+      NpcCharacterRender(this)->bodyCostume = entry->bodyCostume;
+    }
     return;
   default:
     CNpc::SendMsg(sender, message, b, c, d, e, 0, 0);
