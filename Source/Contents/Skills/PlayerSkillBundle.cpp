@@ -486,3 +486,9 @@ bool CPlayerSkillBundle::HasExtra(std::uint32_t id) {
                                   [id](const CSkillInfo& value) { return id == value.id; });
   return entry != this->extra.end();
 }
+
+// OFFSET: 0x00E16510
+// FUNCTION: fn_23832
+CSkillInfo* CSession::FindGroupedSkill(std::uint32_t id) {
+  return this->m_skillBundle.FindGrouped(id);
+}

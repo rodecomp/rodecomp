@@ -2523,11 +2523,6 @@ int GetPureJob(lua_State* state) {
   return 1;
 }
 
-// OFFSET: 0x00E16510
-// FUNCTION: fn_23832
-__declspec(noinline) CSkillInfo* CSession::FindGroupedSkill(std::uint32_t id) {
-  return this->m_skillBundle.FindGrouped(id);
-}
 
 // OFFSET: 0x00E16520
 // FUNCTION: fn_52095
