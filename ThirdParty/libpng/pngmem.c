@@ -115,7 +115,7 @@ png_malloc_base,(png_const_structrp png_ptr, png_alloc_size_t size),
  */
 // OFFSET: 0x00E7E1E0
 // FUNCTION: fn_25299
-static __declspec(noinline) png_voidp
+static png_voidp
 png_malloc_array_checked(png_const_structrp png_ptr, int nelements,
     size_t element_size)
 {
@@ -185,7 +185,7 @@ png_realloc_array,(png_const_structrp png_ptr, png_const_voidp old_array,
 // OFFSET: 0x00E7E180
 // FUNCTION: fn_25297
 PNG_FUNCTION(png_voidp,PNGAPI
-png_malloc,(png_const_structrp png_ptr, png_alloc_size_t size),PNG_ALLOCATED __declspec(noinline))
+png_malloc,(png_const_structrp png_ptr, png_alloc_size_t size),PNG_ALLOCATED)
 {
    png_voidp ret;
 
@@ -250,7 +250,7 @@ png_malloc_warn,(png_const_structrp png_ptr, png_alloc_size_t size),
  */
 // OFFSET: 0x00E7E100
 // FUNCTION: fn_25296
-__declspec(noinline) void PNGAPI
+void PNGAPI
 png_free(png_const_structrp png_ptr, png_voidp ptr)
 {
    if (png_ptr == NULL || ptr == NULL)
