@@ -76,12 +76,6 @@ enum TabButtonState : int {
   TAB_BUTTON_HOVER = 2,
 };
 
-// INLINED
-static __forceinline void SetOnDrag(CUIThumb* thumb, std::function<void(int)> handler) {
-  std::function<void(int)>& target = thumb->onDrag;
-  std::function<void(int)>(handler).swap(target);
-}
-
 // OFFSET: 0x009EEB00
 // FUNCTION: fn_51446
 void CUIControl::DrawSkinFrame(int x, int y, int width, int height, unsigned short alpha, const std::string& imagePrefix) {
@@ -2063,7 +2057,10 @@ void CUIHScrollBar::OnCreate(int, int) {
   if (!this->thumb) {
     this->thumb = new CUIHThumb();
     this->thumb->Show(WINDOW_HIDDEN);
-    SetOnDrag(this->thumb, [this](int value) { this->ScrollBy(value); });
+    [this](CUIThumb* thumb, std::function<void(int)> handler) {
+      std::function<void(int)>& target = thumb->onDrag;
+      std::function<void(int)>(handler).swap(target);
+    }(this->thumb, [this](int value) { this->ScrollBy(value); });
     this->AddChild(this->thumb);
   }
 }
@@ -2086,7 +2083,10 @@ void CUIVScrollBar::OnCreate(int, int) {
   if (!this->thumb) {
     this->thumb = new CUIVThumb();
     this->thumb->Show(WINDOW_HIDDEN);
-    SetOnDrag(this->thumb, [this](int value) { this->ScrollBy(value); });
+    [this](CUIThumb* thumb, std::function<void(int)> handler) {
+      std::function<void(int)>& target = thumb->onDrag;
+      std::function<void(int)>(handler).swap(target);
+    }(this->thumb, [this](int value) { this->ScrollBy(value); });
     this->AddChild(this->thumb);
   }
 }
