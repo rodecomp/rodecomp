@@ -535,26 +535,6 @@ granny_file* GrannyAnimationLibrary::ReadModelFile(const char* name, const char*
   return result;
 }
 
-// OFFSET: 0x007594B0
-// FUNCTION: fn_08013
-__declspec(noinline) void GrannyAnimationLibrary::FreeInstance() {
-  if (GrannyModelInstance* instance = this->instance) {
-    for (int index = 0; index < instance->meshCount; ++index) {
-      GrannyMeshEntry& entry = instance->meshes[index];
-      GrannyFreeMeshBinding(entry.binding);
-      GrannyFreeMeshDeformer(entry.deformer);
-      delete entry.indices;
-    }
-
-    GrannyFreeModelInstance(instance->instance);
-    GrannyFreeWorldPose(instance->worldPose);
-    delete[] instance->meshes;
-  }
-
-  delete this->instance;
-  this->instance = nullptr;
-}
-
 // OFFSET: 0x00759550
 // FUNCTION: fn_08014
 void C3dModelRes::ForEachRootName(std::function<void(const std::string&)> callback) const {
@@ -592,7 +572,7 @@ bool C3dModelRes::Load(const char*) {
 
 // OFFSET: 0x00758A60
 // FUNCTION: fn_45843
-__forceinline void GrannyAnimationLibrary::InitializeMesh(GrannyMeshEntry& entry, granny_mesh* mesh, granny_model_instance* instance) {
+inline void GrannyAnimationLibrary::InitializeMesh(GrannyMeshEntry& entry, granny_mesh* mesh, granny_model_instance* instance) {
   entry.mesh = mesh;
   granny_skeleton* skeleton = GrannyGetSourceSkeleton(instance);
   entry.binding = GrannyNewMeshBinding(mesh, skeleton, skeleton);

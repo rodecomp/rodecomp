@@ -6,6 +6,7 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Render/Projection/RenderProjection.h"
+#include "Resource/Models/GrannyModelResource.h"
 #include "Resource/Models/ModelResource.h"
 
 #include <algorithm>
@@ -968,4 +969,24 @@ void matrix::MakeYAxisBasis(vector3d direction) {
   v41 = 0.0f;
   v42 = 0.0f;
   v43 = 0.0f;
+}
+
+// OFFSET: 0x007594B0
+// FUNCTION: fn_08013
+void GrannyAnimationLibrary::FreeInstance() {
+  if (GrannyModelInstance* instance = this->instance) {
+    for (int index = 0; index < instance->meshCount; ++index) {
+      GrannyMeshEntry& entry = instance->meshes[index];
+      GrannyFreeMeshBinding(entry.binding);
+      GrannyFreeMeshDeformer(entry.deformer);
+      delete entry.indices;
+    }
+
+    GrannyFreeModelInstance(instance->instance);
+    GrannyFreeWorldPose(instance->worldPose);
+    delete[] instance->meshes;
+  }
+
+  delete this->instance;
+  this->instance = nullptr;
 }
