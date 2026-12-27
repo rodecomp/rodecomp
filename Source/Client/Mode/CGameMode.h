@@ -278,7 +278,7 @@ public:
   void StartSchedules();
   void UpdateCursorOffset(ActorPickInfo* pick, int handled);
   void InitializeState();
-  __declspec(noinline) std::string GetMapResource(unsigned int index);
+  std::string GetMapResource(unsigned int index);
   void RequestPlayerAction(std::uint32_t target, int argument);
   void UpdateLoopSounds();
   void FollowHoverActor();
@@ -300,7 +300,7 @@ public:
   void RefreshStatusStateEffect(int actorId);
   void RefreshNotificationWindows(int value);
   void UpdatePetFriendlyWindow(int previousFriendly);
-  __declspec(noinline) bool SaveEmblemFile(const std::vector<unsigned char>& data);
+  bool SaveEmblemFile(const std::vector<unsigned char>& data);
   void SendNpcInputText(std::uint32_t npcId, const char* text, const char* replacement, int unused);
   std::string HuntTargetText(const RenewQuestOngoingInfo& quest, int index);
   std::vector<unsigned char> SaveActiveSkillEffects();
@@ -558,7 +558,7 @@ public:
   void ShowHoverActorName(CGameActor* actor);
   const char* DragItemName();
   void AddPendingItemPickup(int value);
-  __declspec(noinline) bool IsOverWeight(bool notify);
+  bool IsOverWeight(bool notify);
   void CompleteGuildMemberStatusLookup(std::uint32_t id, const std::string& text);
   std::string GetActiveSkillEffectTimeText(int skillId, int* activeSkillId);
   void ProcessStatusIconTooltip(int x, int y);
@@ -734,7 +734,7 @@ public:
   void RequestAdminStatus();
   void RecordChatRoomSettings();
   unsigned ReadReplayGuildInfo(const std::vector<unsigned char>& data);
-  __declspec(noinline) unsigned ReadReplayGroundItems(const std::vector<unsigned char>& data);
+  unsigned ReadReplayGroundItems(const std::vector<unsigned char>& data);
   unsigned ReadReplayActors(const std::vector<unsigned char>& data);
   unsigned ReadReplayGroundSkills(const std::vector<unsigned char>& data);
   unsigned ReadReplayQuestState(const std::vector<unsigned char>& data);
