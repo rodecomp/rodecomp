@@ -950,59 +950,37 @@ void CUIGroupSound::OnEffectScroll(int position) {
 // FUNCTION: fn_16032
 void CUIGroupEmblem::Refresh() {
   const bool enabled = g_serviceOptions.Get(TT_EMBLEM_FRAME_ON_OFF);
-  auto* const onButton = this->m_onButton;
-  onButton->checked = enabled;
-  onButton->Invalidate();
-  auto* const offButton = this->m_offButton;
-  offButton->checked = !enabled;
-  offButton->Invalidate();
+  this->m_onButton->SetChecked(enabled);
+  this->m_offButton->SetChecked(!enabled);
 }
 
 // OFFSET: 0x00A436A0
 // FUNCTION: fn_16033
 void CUIGroupFullscreen::Refresh() {
-  auto* const onButton = this->m_onButton;
-  onButton->checked = g_configuredFullscreen != 0;
-  onButton->Invalidate();
-  auto* const offButton = this->m_offButton;
-  offButton->checked = g_configuredFullscreen == 0;
-  offButton->Invalidate();
+  this->m_onButton->SetChecked(g_configuredFullscreen != 0);
+  this->m_offButton->SetChecked(g_configuredFullscreen == 0);
 }
 
 // OFFSET: 0x00A43700
 // FUNCTION: fn_16036
 void CUIGroupLogInOut::Refresh() {
-  auto* const onButton = this->m_onButton;
-  onButton->checked = g_serviceOptions.Get(TT_LOGINOUT_ON_OFF);
-  onButton->Invalidate();
-  auto* const offButton = this->m_offButton;
-  offButton->checked = !g_serviceOptions.Get(TT_LOGINOUT_ON_OFF);
-  offButton->Invalidate();
+  this->m_onButton->SetChecked(g_serviceOptions.Get(TT_LOGINOUT_ON_OFF));
+  this->m_offButton->SetChecked(!g_serviceOptions.Get(TT_LOGINOUT_ON_OFF));
 }
 
 // OFFSET: 0x00A43760
 // FUNCTION: fn_16037
 void CUIGroupProcessPriority::Refresh() {
-  auto* const highButton = this->m_highButton;
-  highButton->checked = g_session.m_priorityClass == HIGH_PRIORITY_CLASS;
-  highButton->Invalidate();
-  auto* const normalButton = this->m_normalButton;
-  normalButton->checked = g_session.m_priorityClass == NORMAL_PRIORITY_CLASS;
-  normalButton->Invalidate();
-  auto* const idleButton = this->m_idleButton;
-  idleButton->checked = g_session.m_priorityClass == IDLE_PRIORITY_CLASS;
-  idleButton->Invalidate();
+  this->m_highButton->SetChecked(g_session.m_priorityClass == HIGH_PRIORITY_CLASS);
+  this->m_normalButton->SetChecked(g_session.m_priorityClass == NORMAL_PRIORITY_CLASS);
+  this->m_idleButton->SetChecked(g_session.m_priorityClass == IDLE_PRIORITY_CLASS);
 }
 
 // OFFSET: 0x00A437D0
 // FUNCTION: fn_16038
 void CUIGroupRodexSpam::Refresh() {
-  auto* const onButton = this->m_onButton;
-  onButton->checked = g_session.m_rodexSpamFilter;
-  onButton->Invalidate();
-  auto* const offButton = this->m_offButton;
-  offButton->checked = !g_session.m_rodexSpamFilter;
-  offButton->Invalidate();
+  this->m_onButton->SetChecked(g_session.m_rodexSpamFilter);
+  this->m_offButton->SetChecked(!g_session.m_rodexSpamFilter);
 }
 
 // OFFSET: 0x00A43810
@@ -1032,9 +1010,7 @@ void CUIGroupSound::Refresh() {
   CUIVScrollBar* const bgmSlider = this->m_bgmSlider;
   bgmSlider->dragging = bgmMuted;
   bgmSlider->Invalidate();
-  CUICheckBox* const bgmMute = this->m_bgmMute;
-  bgmMute->checked = bgmMuted;
-  bgmMute->Invalidate();
+  this->m_bgmMute->SetChecked(bgmMuted);
 
   this->m_effectSlider->SetTotal(135);
   this->m_effectSlider->SetVisible(this->m_effectSlider->PositionFromOffset(8));
@@ -1046,9 +1022,7 @@ void CUIGroupSound::Refresh() {
   CUIVScrollBar* const effectSlider = this->m_effectSlider;
   effectSlider->dragging = effectMuted;
   effectSlider->Invalidate();
-  CUICheckBox* const effectMute = this->m_effectMute;
-  effectMute->checked = effectMuted;
-  effectMute->Invalidate();
+  this->m_effectMute->SetChecked(effectMuted);
 }
 
 // OFFSET: 0x00A43A40
@@ -1070,12 +1044,8 @@ void CUIGroupTextureDetailLevel::Refresh() {
 // OFFSET: 0x00A43AC0
 // FUNCTION: fn_16043
 void CUIGroupTrilinear::Refresh() {
-  auto* const onButton = this->m_onButton;
-  onButton->checked = g_textureFiltering != 0;
-  onButton->Invalidate();
-  auto* const offButton = this->m_offButton;
-  offButton->checked = g_textureFiltering == 0;
-  offButton->Invalidate();
+  this->m_onButton->SetChecked(g_textureFiltering != 0);
+  this->m_offButton->SetChecked(g_textureFiltering == 0);
 }
 
 // OFFSET: 0x00A43B70
