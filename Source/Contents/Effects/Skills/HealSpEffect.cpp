@@ -17,7 +17,7 @@ vector3d Sum(vector3d a, vector3d b) {
 }
 
 // INLINED
-__forceinline bool IsParticleActive(const CSpriteParticle* particle) {
+inline bool IsParticleActive(const CSpriteParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -66,7 +66,7 @@ void CHealSp::AddRing(float inner, float outer, float height, int duration) {
 
 // OFFSET: 0x00B45490
 // FUNCTION: fn_45975
-__forceinline void CHealSp::CreateSprite() {
+inline void CHealSp::CreateSprite() {
   matrix rotation;
   const int roll = rand() % 360;
   const float angle = static_cast<float>(roll >= 0 ? roll : 0);
@@ -122,7 +122,7 @@ bool CHealSp::IsAlive() {
 
 // OFFSET: 0x00B457C0
 // FUNCTION: fn_45976
-__forceinline void CHealSp::UpdateRing(CParticle* particle) {
+inline void CHealSp::UpdateRing(CParticle* particle) {
   float* params = particle->animationValues;
   float fade = params[2];
   const float turn[2] = {particle->speedParameter, params[5]};
@@ -156,7 +156,7 @@ __forceinline void CHealSp::UpdateRing(CParticle* particle) {
 
 // OFFSET: 0x00B45ED0
 // FUNCTION: fn_45977
-__forceinline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
+inline void CHealSp::UpdateSprite(CSpriteParticle* sprite) {
   float* params = sprite->animationValues;
   const float radius = params[0];
   const float delay = params[4];
@@ -226,7 +226,7 @@ void CHealSp::OnProcess() {
 
 // OFFSET: 0x00B460E0
 // FUNCTION: fn_45978
-__forceinline void CHealSp::RenderRing(CParticle* particle) {
+inline void CHealSp::RenderRing(CParticle* particle) {
   const float height = particle->scale;
   const float outer = particle->animationParameters[0];
   const float inner = particle->animationParameter;
@@ -267,7 +267,7 @@ __forceinline void CHealSp::RenderRing(CParticle* particle) {
 
 // OFFSET: 0x00B463D0
 // FUNCTION: fn_45979
-__forceinline void CHealSp::RenderSprite(CSpriteParticle* sprite) {
+inline void CHealSp::RenderSprite(CSpriteParticle* sprite) {
   sprite->Draw(1);
 }
 
