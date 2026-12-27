@@ -25,7 +25,7 @@ static ModelColor g_modelFaceColors[90000];
 
 namespace {
   // INLINED
-  __forceinline void Light(const float* normal, const matrix transform, const float* direction, const float* diffuse, const float* ambient, float* output) {
+  inline void Light(const float* normal, const matrix transform, const float* direction, const float* diffuse, const float* ambient, float* output) {
     float transformed[3];
     transformed[0] = ((normal[0] * transform.values[0] + normal[1] * transform.values[3]) + normal[2] * transform.values[6]) + 0.0f;
     transformed[1] = ((normal[0] * transform.values[1] + normal[1] * transform.values[4]) + normal[2] * transform.values[7]) + 0.0f;
@@ -60,7 +60,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void GroundPosition(vector3d& world, const C3dNode* node, const float* matrix, const vector3d& vertex) {
+  void GroundPosition(vector3d& world, const C3dNode* node, const float* matrix, const vector3d& vertex) {
     const vector3d position{
       ((vertex.y * matrix[3] + vertex.x * matrix[0]) + vertex.z * matrix[6]) + matrix[9],
       ((vertex.x * matrix[1] + vertex.y * matrix[4]) + vertex.z * matrix[7]) + matrix[10],
