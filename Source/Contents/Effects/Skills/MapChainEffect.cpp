@@ -153,7 +153,7 @@ void CMapChainEffect::Open() {
 
 // OFFSET: 0x00B4B020
 // FUNCTION: fn_46233
-__forceinline void CMapChainEffect::ResetParticle(CParticle* particle) {
+void CMapChainEffect::ResetParticle(CParticle* particle) {
   particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
   particle->position = this->positionVector;
   particle->speedParameter = this->areaSize;
