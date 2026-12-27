@@ -144,7 +144,7 @@ public:
   void Reset();
   void ClearOwnedPacks();
   void ClearCommands();
-  __declspec(noinline) void HideSuggestions();
+  void HideSuggestions();
   int FindEmotionId(const char* name);
   int FindEmotionIdByKey(const std::string& name);
   void AddEmotionId(std::string& name, int id);
@@ -171,7 +171,7 @@ public:
   std::vector<int> SortOwnedPacks(const char* filter);
   unsigned int GetPackEndTime(int packId);
   unsigned int GetPackStartTime(int packId);
-  __declspec(noinline) void Search(
+  void Search(
     const char* text, std::vector<std::pair<int, int>>& basePack, std::vector<std::pair<int, int>>& ownedPacks, std::vector<std::pair<int, int>>& otherPacks
   );
   void AddSearchResult(std::vector<std::pair<int, int>>& results, const std::pair<int, int>& entry);

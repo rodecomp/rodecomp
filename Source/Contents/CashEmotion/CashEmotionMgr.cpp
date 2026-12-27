@@ -278,14 +278,6 @@ void CCashEmotionMgr::Shutdown() {
   }
 }
 
-// OFFSET: 0x00599020
-// FUNCTION: fn_02937
-void CCashEmotionMgr::HideSuggestions() {
-  if (ChatWindow()) {
-    ChatWindow()->ShowSuggestions(0);
-  }
-}
-
 // OFFSET: 0x00599040
 // FUNCTION: fn_02938
 void CCashEmotionMgr::RefreshCommands() {

@@ -161,3 +161,11 @@ CCashEmotionAction_Register::~CCashEmotionAction_Register() {
 // FUNCTION: fn_51347
 CCashEmotionAction_SelectedUnPurchasedPack::~CCashEmotionAction_SelectedUnPurchasedPack() {
 }
+
+// OFFSET: 0x00599020
+// FUNCTION: fn_02937
+void CCashEmotionMgr::HideSuggestions() {
+  if (ChatWindow()) {
+    ChatWindow()->ShowSuggestions(0);
+  }
+}
