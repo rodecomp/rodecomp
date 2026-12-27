@@ -680,41 +680,6 @@ void CUIScrollWindow::OnCreate(int width, int height) {
 }
 
 namespace OngoingQuestInfo {
-// OFFSET: 0x00A54D00
-// FUNCTION: fn_16289
-CUIContents::CUIContents() : CUIControl(), icon(nullptr), title(nullptr), textViewer(nullptr) {
-}
-}
-
-// OFFSET: 0x00A54D90
-// FUNCTION: fn_16290
-CUIOngoingQuestInfo::CUIOngoingQuestInfo()
-    : titleBar(nullptr), background(nullptr), titleText(nullptr), scrollWindow(nullptr), dateText(nullptr), closeButton(nullptr), questId(0) {
-}
-
-namespace OngoingQuestInfo {
-// OFFSET: 0x00A54F20
-// FUNCTION: fn_16292
-CUIRewards::CUIRewards()
-    : CUIControl(), icon(nullptr), title(nullptr), firstLabel(nullptr), firstText(nullptr), secondLabel(nullptr), secondText(nullptr), thirdLabel(nullptr),
-      rewardList(nullptr), npcSprite(nullptr) {
-}
-
-// OFFSET: 0x00A54FF0
-// FUNCTION: fn_16293
-CUIScrollWindow::CUIScrollWindow()
-    : CUIControl(), firstContents(nullptr), firstLine(nullptr), secondContents(nullptr), secondLine(nullptr), rewards(nullptr), scrollBar(nullptr) {
-}
-}
-
-namespace OngoingQuestInfo {
-// OFFSET: 0x00A54EA0
-// FUNCTION: fn_16291
-CUIRewardItem::CUIRewardItem() : CUIListItem(), background(nullptr), gameItem(nullptr), nameText(nullptr), countText(nullptr) {
-}
-}
-
-namespace OngoingQuestInfo {
 // OFFSET: 0x00A51ED0
 // FUNCTION: fn_16229
 void CUIRewards::OnCreate(int width, int height) {

@@ -17,7 +17,7 @@ class CUIScrollWindow;
 class CUIOngoingQuestInfo : public CUIFrameWnd {
 public:
   ~CUIOngoingQuestInfo() override;
-  __declspec(noinline) CUIOngoingQuestInfo();
+  CUIOngoingQuestInfo();
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void OnFirstAction();
@@ -46,7 +46,7 @@ public:
 class CUIContents : public CUIControl {
 public:
   ~CUIContents() override;
-  __declspec(noinline) CUIContents();
+  CUIContents();
 
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -67,7 +67,7 @@ public:
 class CUIRewardItem : public CUIListItem {
 public:
   ~CUIRewardItem() override;
-  __declspec(noinline) CUIRewardItem();
+  CUIRewardItem();
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;
@@ -81,7 +81,7 @@ public:
 class CUIRewards : public CUIControl {
 public:
   ~CUIRewards() override;
-  __declspec(noinline) CUIRewards();
+  CUIRewards();
 
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -111,7 +111,7 @@ public:
 class CUIScrollWindow : public CUIControl {
 public:
   ~CUIScrollWindow() override;
-  __declspec(noinline) CUIScrollWindow();
+  CUIScrollWindow();
 
   void OnCreate(int width, int height) override;
   void OnInit() override;
