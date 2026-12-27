@@ -727,7 +727,7 @@ void UIToolTipBitmapWnd::OnRBtnDown(int x, int y) {
 
 // OFFSET: 0x007B8760
 // FUNCTION: fn_46560
-__forceinline void UIAchListWnd::SelectAchievementById(int id) {
+void UIAchListWnd::SelectAchievementById(int id) {
   int index = 0;
   for (std::vector<int>::iterator it = this->ids.begin(); it != this->ids.end() && id != *it; ++it) {
     ++index;
