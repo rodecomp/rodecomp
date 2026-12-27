@@ -72,7 +72,7 @@ public:
   /* 00EC */ CUIStaticText* name;
 
   int GetItemId() const;
-  __forceinline void SetItemId(int itemId);
+  void SetItemId(int itemId);
   void OnCreate(int width, int height) override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
@@ -147,7 +147,7 @@ public:
   void ResetSlots();
   bool SetItem(const ITEM_INFO& item);
 
-  __forceinline void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
+  void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
 
   int FindEmptySlot();
   std::optional<EnchantOptionInfo*> FindOption(uint32_t key);
@@ -234,7 +234,7 @@ public:
 
   void OnInit() override;
 
-  __forceinline void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
+  void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
   void SetSlot(int value);
   void SetPageEnabled(CUIEnchantPage* page, bool enabled);
 };
