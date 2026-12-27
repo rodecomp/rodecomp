@@ -5422,7 +5422,7 @@ void CEZ2STREffect::InitParticle(CEZ2STRParticle* particle, int id) {
 
 // OFFSET: 0x00B663D0
 // FUNCTION: fn_46000
-__forceinline void CEZ2STREffect::UpdateCameraAngle() {
+void CEZ2STREffect::UpdateCameraAngle() {
   if (this->particle) {
     double yaw = g_modeMgr.GetGameMode()->camera->camera.yaw;
     if (yaw != this->cameraAngle) {
@@ -5441,7 +5441,7 @@ __forceinline void CEZ2STREffect::UpdateCameraAngle() {
 
 // OFFSET: 0x00B66140
 // FUNCTION: fn_45998
-__forceinline void CEZ2STREffect::ProcessParticle(CEZ2STRParticle* particle) {
+void CEZ2STREffect::ProcessParticle(CEZ2STRParticle* particle) {
   if (particle) {
     if (this->ApplyHeadOffset(particle) || this->id == EF_NEW_RANGEDATTACK) {
       particle->Process(0.0f, 0.0f, 0.0f);
@@ -5498,7 +5498,7 @@ void CEZ2STREffect::OnProcess() {
 
 // OFFSET: 0x00B662C0
 // FUNCTION: fn_45999
-__forceinline void CEZ2STREffect::RenderParticle(CEZ2STRParticle* particle) {
+void CEZ2STREffect::RenderParticle(CEZ2STRParticle* particle) {
   if (!particle) {
     return;
   }
