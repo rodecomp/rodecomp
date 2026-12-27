@@ -437,7 +437,7 @@ void CHealEffect::SpawnParticles() {
 
 // OFFSET: 0x00B68300
 // FUNCTION: fn_45996
-__forceinline void CHealEffect::UpdateColumnParticle(CParticle* particle) {
+inline void CHealEffect::UpdateColumnParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -498,7 +498,7 @@ __forceinline void CHealEffect::UpdateColumnParticle(CParticle* particle) {
 
 // OFFSET: 0x00B684F0
 // FUNCTION: fn_45997
-__forceinline void CHealEffect::UpdateConeParticle(CParticle* particle) {
+inline void CHealEffect::UpdateConeParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -574,7 +574,7 @@ static void UpdateParticleAlpha(CParticle* particle, int lifetime) {
 
 // OFFSET: 0x00B69740
 // FUNCTION: fn_46261
-__forceinline void CHealEffect::ProcessColumn(CParticle* particle) {
+inline void CHealEffect::ProcessColumn(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -584,7 +584,7 @@ __forceinline void CHealEffect::ProcessColumn(CParticle* particle) {
 
 // OFFSET: 0x00B69960
 // FUNCTION: fn_46262
-__forceinline void CHealEffect::ProcessCone(CParticle* particle) {
+inline void CHealEffect::ProcessCone(CParticle* particle) {
   if (!particle) {
     return;
   }
