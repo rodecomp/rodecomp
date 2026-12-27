@@ -35,7 +35,7 @@ static void MatrixMult(vector3d& result, vector3d v, const matrix& m) {
 
 // OFFSET: 0x0072BD80
 // FUNCTION: fn_46129
-__forceinline void CStarEmperorEffect::BuildRings() {
+inline void CStarEmperorEffect::BuildRings() {
   int index[1] = {0};
   int& i = index[0];
   for (; i < 10; ++i) {
@@ -290,7 +290,7 @@ void CStarEmperorEffect::OnProcess() {
 
 // OFFSET: 0x0072CAA0
 // FUNCTION: fn_46130
-__forceinline void CStarEmperorEffect::UpdateSphereParticle(CParticle* particle) {
+inline void CStarEmperorEffect::UpdateSphereParticle(CParticle* particle) {
   if (particle) {
     const int frame = particle->elapsedFrames;
     int step = frame + 1;
@@ -332,7 +332,7 @@ __forceinline void CStarEmperorEffect::UpdateSphereParticle(CParticle* particle)
 
 // OFFSET: 0x0072CC60
 // FUNCTION: fn_46131
-__forceinline void CStarEmperorEffect::RenderRing(CParticle* particle) {
+inline void CStarEmperorEffect::RenderRing(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 0.25f, false, true);
   }
@@ -352,7 +352,7 @@ void CStarEmperorEffect::Render() {
 
 // OFFSET: 0x0072CD60
 // FUNCTION: fn_46132
-__forceinline void CStarEmperorEffect::RenderSphereParticle(CParticle* particle) {
+inline void CStarEmperorEffect::RenderSphereParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, particle->vertices[0].v, particle->vertices[3].v, particle->vertices[0].u, particle->vertices[3].u, false, true);
   }
