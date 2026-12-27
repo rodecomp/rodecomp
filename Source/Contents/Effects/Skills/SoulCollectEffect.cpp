@@ -35,7 +35,7 @@ void CSoulCollectEffect::Close() {
 
 // OFFSET: 0x0072A3F0
 // FUNCTION: fn_46276
-__forceinline void CSoulCollectEffect::AddParticlePair() {
+void CSoulCollectEffect::AddParticlePair() {
   for (int layer = 0; layer < 2; ++layer) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     if (!particle) {
