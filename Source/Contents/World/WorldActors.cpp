@@ -2,6 +2,7 @@
 #include "Contents/Actors/Pc.h"
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/World/World.h"
+#include "Contents/Guild/GuildInfo.h"
 #include "UI/Gauges/UIPcGage.h"
 
 // OFFSET: 0x00AC8260
@@ -38,4 +39,25 @@ void CWorld::CreatePlayer() {
   CPlayer* player = new CPlayer();
   this->player = player;
   this->objects.push_back(player);
+}
+
+// INLINED
+inline static bool IsGuildMasterActor(const std::list<CGameActor*>& actors, std::uint32_t aid) {
+  for (auto it = actors.begin(); it != actors.end(); ++it) {
+    if ((*it)->render.accountId == aid) {
+      CGameActor* actor = *it;
+      if (actor && static_cast<int>(g_guildInfo.masterCharacterId) == actor->GetGid()) {
+        return true;
+      }
+      break;
+    }
+  }
+
+  return false;
+}
+
+// OFFSET: 0x00AC8BA0
+// FUNCTION: fn_17679
+bool CWorld::IsGuildMaster(std::uint32_t aid) {
+  return IsGuildMasterActor(this->actors, aid);
 }

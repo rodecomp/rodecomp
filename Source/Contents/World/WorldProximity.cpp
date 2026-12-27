@@ -57,7 +57,7 @@ void CWorld::UpdateGuildMasterApproach(std::function<bool()> isNearby) {
 
 // OFFSET: 0x00AC9390
 // FUNCTION: fn_46299
-__forceinline float CWorld::ActorCellKey(const CellFloatPos& cell) const {
+inline float CWorld::ActorCellKey(const CellFloatPos& cell) const {
   return static_cast<float>(this->terrain->width) * cell.z + cell.x;
 }
 
@@ -76,7 +76,7 @@ bool CWorld::FindActorInCell(const float* position, std::function<bool(std::uint
 }
 
 // INLINED
-__forceinline static bool IsGuildMasterActor(const std::list<CGameActor*>& actors, std::uint32_t aid) {
+inline static bool IsGuildMasterActor(const std::list<CGameActor*>& actors, std::uint32_t aid) {
   for (auto it = actors.begin(); it != actors.end(); ++it) {
     if ((*it)->render.accountId == aid) {
       CGameActor* actor = *it;
@@ -88,12 +88,6 @@ __forceinline static bool IsGuildMasterActor(const std::list<CGameActor*>& actor
   }
 
   return false;
-}
-
-// OFFSET: 0x00AC8BA0
-// FUNCTION: fn_17679
-__declspec(noinline) bool CWorld::IsGuildMaster(std::uint32_t aid) {
-  return IsGuildMasterActor(this->actors, aid);
 }
 
 // OFFSET: 0x00AC8750
@@ -273,7 +267,7 @@ void CWorld::AddPcPosFromCell(std::uint32_t aid, const int* cell) {
 
 // OFFSET: 0x00ACABE0
 // FUNCTION: fn_17701
-__forceinline void CWorld::AddPcPosUnindexed(std::uint32_t aid, const CellFloatPos& cell) {
+inline void CWorld::AddPcPosUnindexed(std::uint32_t aid, const CellFloatPos& cell) {
   this->RemovePcPos(aid, false);
 
   this->RemovePcPosForMove(aid, false);
