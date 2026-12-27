@@ -10,10 +10,10 @@
 #include <utility>
 #include <map>
 
-template __forceinline
+template
 std::_Tree_find_result<std::map<int, POINT>::_Mybase::_Nodeptr>
 std::map<int, POINT>::_Mybase::_Find_lower_bound<int>(const int&) const;
-template __forceinline
+template
 std::_Tree_find_result<std::map<int, SIZE>::_Mybase::_Nodeptr>
 std::map<int, SIZE>::_Mybase::_Find_lower_bound<int>(const int&) const;
 
