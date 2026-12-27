@@ -13,7 +13,7 @@
 
 namespace {
 // INLINED
-__forceinline int ClampedRandom(int range) {
+int ClampedRandom(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
@@ -179,102 +179,6 @@ void CRedLineEffect::UpdateSegment(CParticle* particle) {
   this->UpdateSegmentVertices(particle);
 }
 
-// INLINED
-static __forceinline void UpdateSegmentInlined(CRedLineEffect* self, CParticle* particle) {
-  if (!particle) {
-    return;
-  }
-
-  float spin = particle->angle + 1.0f;
-  const int age = particle->elapsedFrames;
-  if (spin >= 360.0f) {
-    spin -= 360.0f;
-  }
-  particle->angle = spin;
-
-  if (age >= 125) {
-    const int alpha = particle->alpha - 15;
-    if (alpha < 0) {
-      particle->alpha = 0;
-    } else {
-      particle->alpha = alpha;
-    }
-    particle->speedParameter = std::max(particle->speedParameter - 5.0f, 0.0f);
-  }
-
-  const int segment = particle->columnIndex;
-  float width;
-
-  if (age < 100) {
-    width = 0.0f;
-  } else if (age <= 115) {
-    width = g_sinTable[(age - 100) * 6] * particle->speedParameter;
-  } else {
-    width = particle->speedParameter;
-  }
-
-  width = std::max(width, 0.0f);
-
-  const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
-  const float rotation = static_cast<float>(step * segment) + particle->angle;
-  const float cosAngle = g_cosTable[static_cast<int>(rotation) % 360];
-  const float sinAngle = g_sinTable[static_cast<int>(rotation) % 360];
-  const float flat = width * g_cosTable[particle->phaseParameter];
-  const float rise = width * g_sinTable[particle->phaseParameter];
-  float outer[3];
-  float& outerX = outer[0];
-  float& outerY = outer[1];
-  float& outerZ = outer[2];
-  outerX = flat * cosAngle;
-  outerZ = flat * sinAngle;
-
-  EffectPoint points[2];
-  float innerX = particle->scale * cosAngle;
-  float innerY = 0.0f;
-  float innerZ = particle->scale * sinAngle;
-
-  if (1.0f == particle->animationParameter) {
-    innerX *= 1.5f;
-    innerZ *= 1.5f;
-  }
-
-  outerX += innerX;
-  outerY = innerY - rise;
-  outerZ += innerZ;
-
-  RenderVertex& outerVertex = particle->vertices[1];
-  RenderVertex& innerVertex = particle->vertices[3];
-  const vector3d& offset = particle->offset;
-  innerX += offset.x;
-  innerY += offset.y;
-  innerZ += offset.z;
-  outerX += offset.x;
-  outerY += offset.y;
-  outerZ += offset.z;
-
-  outerVertex.x = outerX;
-  outerVertex.y = outerY;
-  outerVertex.z = outerZ;
-  innerVertex.x = innerX;
-  innerVertex.y = innerY;
-  innerVertex.z = innerZ;
-
-  if (segment != 0) {
-    particle->vertices[0].x = self->previousPoints[1].x;
-    particle->vertices[0].y = self->previousPoints[1].y;
-    particle->vertices[0].z = self->previousPoints[1].z;
-    particle->vertices[2].x = self->previousPoints[0].x;
-    particle->vertices[2].y = self->previousPoints[0].y;
-    particle->vertices[2].z = self->previousPoints[0].z;
-  }
-
-  self->previousPoints[0].x = innerX;
-  self->previousPoints[0].y = innerY;
-  self->previousPoints[0].z = innerZ;
-  self->previousPoints[1].x = outerX;
-  self->previousPoints[1].y = outerY;
-  self->previousPoints[1].z = outerZ;
-}
 
 // OFFSET: 0x00B71B80
 // FUNCTION: fn_19135
@@ -307,7 +211,98 @@ void CRedLineEffect::OnProcess() {
     CParticle* particle = *it;
     particle->position = this->positionVector;
 
-    UpdateSegmentInlined(this, particle);
+    if (particle) {
+
+    float spin = particle->angle + 1.0f;
+    const int age = particle->elapsedFrames;
+    if (spin >= 360.0f) {
+      spin -= 360.0f;
+    }
+    particle->angle = spin;
+
+    if (age >= 125) {
+      const int alpha = particle->alpha - 15;
+      if (alpha < 0) {
+        particle->alpha = 0;
+      } else {
+        particle->alpha = alpha;
+      }
+      particle->speedParameter = std::max(particle->speedParameter - 5.0f, 0.0f);
+    }
+
+    const int segment = particle->columnIndex;
+    float width;
+
+    if (age < 100) {
+      width = 0.0f;
+    } else if (age <= 115) {
+      width = g_sinTable[(age - 100) * 6] * particle->speedParameter;
+    } else {
+      width = particle->speedParameter;
+    }
+
+    width = std::max(width, 0.0f);
+
+    const int step = static_cast<int>(static_cast<float>(particle->angleParameter) / 20.0f);
+    const float rotation = static_cast<float>(step * segment) + particle->angle;
+    const float cosAngle = g_cosTable[static_cast<int>(rotation) % 360];
+    const float sinAngle = g_sinTable[static_cast<int>(rotation) % 360];
+    const float flat = width * g_cosTable[particle->phaseParameter];
+    const float rise = width * g_sinTable[particle->phaseParameter];
+    float outer[3];
+    float& outerX = outer[0];
+    float& outerY = outer[1];
+    float& outerZ = outer[2];
+    outerX = flat * cosAngle;
+    outerZ = flat * sinAngle;
+
+    EffectPoint points[2];
+    float innerX = particle->scale * cosAngle;
+    float innerY = 0.0f;
+    float innerZ = particle->scale * sinAngle;
+
+    if (1.0f == particle->animationParameter) {
+      innerX *= 1.5f;
+      innerZ *= 1.5f;
+    }
+
+    outerX += innerX;
+    outerY = innerY - rise;
+    outerZ += innerZ;
+
+    RenderVertex& outerVertex = particle->vertices[1];
+    RenderVertex& innerVertex = particle->vertices[3];
+    const vector3d& offset = particle->offset;
+    innerX += offset.x;
+    innerY += offset.y;
+    innerZ += offset.z;
+    outerX += offset.x;
+    outerY += offset.y;
+    outerZ += offset.z;
+
+    outerVertex.x = outerX;
+    outerVertex.y = outerY;
+    outerVertex.z = outerZ;
+    innerVertex.x = innerX;
+    innerVertex.y = innerY;
+    innerVertex.z = innerZ;
+
+    if (segment != 0) {
+      particle->vertices[0].x = this->previousPoints[1].x;
+      particle->vertices[0].y = this->previousPoints[1].y;
+      particle->vertices[0].z = this->previousPoints[1].z;
+      particle->vertices[2].x = this->previousPoints[0].x;
+      particle->vertices[2].y = this->previousPoints[0].y;
+      particle->vertices[2].z = this->previousPoints[0].z;
+    }
+
+    this->previousPoints[0].x = innerX;
+    this->previousPoints[0].y = innerY;
+    this->previousPoints[0].z = innerZ;
+    this->previousPoints[1].x = outerX;
+    this->previousPoints[1].y = outerY;
+    this->previousPoints[1].z = outerZ;
+    }
 
     ++particle->elapsedFrames;
   }
