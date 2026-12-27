@@ -472,7 +472,6 @@
   "Source/Render/DX9/BackBufferDX9.cpp": 0,
   "Source/Render/Text/FontCache.cpp": 0,
   "Source/Contents/Movement/ActorMovementRoute.cpp": 4,
-  "Source/Contents/Sprites/SpriteRobeCommands.cpp": 4,
   "Source/Contents/World/WorldSpatialInitialization.cpp": 3,
   "Source/Render/Drawing/BlendColor.cpp": 0,
   "Source/Render/Primitives/RenderCommandPool.cpp": 0,
