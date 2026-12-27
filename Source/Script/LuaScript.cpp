@@ -852,13 +852,6 @@ int AddItmeToExceptionMiniMapPosList(lua_State* state) {
   return 0;
 }
 
-// OFFSET: 0x00933CB0
-// FUNCTION: fn_12736
-__declspec(noinline) void RegisterLuaKafraServiceMaps(lua_State* state) {
-  lua_register(state, "AddItmeTokafraServiceMapList", AddItmeTokafraServiceMapList);
-  lua_register(state, "AddItmeToExceptionMiniMapPosList", AddItmeToExceptionMiniMapPosList);
-}
-
 // OFFSET: 0x00AFC830
 // FUNCTION: fn_18323
 LuaScript::LuaScript() : m_state(nullptr) {

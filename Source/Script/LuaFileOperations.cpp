@@ -1,4 +1,5 @@
 #include "Script/LuaFileOperations.h"
+#include "Script/LuaScript.h"
 #include "File/File.h"
 #include "File/FileCreation.h"
 
@@ -53,3 +54,11 @@ bool LoadLuaResource(lua_State* state, const std::string& name, unsigned char al
   file.Close();
   return true;
 }
+
+// OFFSET: 0x00933CB0
+// FUNCTION: fn_12736
+void RegisterLuaKafraServiceMaps(lua_State* state) {
+  lua_register(state, "AddItmeTokafraServiceMapList", AddItmeTokafraServiceMapList);
+  lua_register(state, "AddItmeToExceptionMiniMapPosList", AddItmeToExceptionMiniMapPosList);
+}
+

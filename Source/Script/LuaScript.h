@@ -18,6 +18,10 @@ enum LuaTableKeyType : int {
   LUA_TABLE_KEY_UNKNOWN_2 = 2,
 };
 
+int AddItmeTokafraServiceMapList(lua_State* state);
+int AddItmeToExceptionMiniMapPosList(lua_State* state);
+void RegisterLuaKafraServiceMaps(lua_State* state);
+
 class LuaScript {
 public:
   LuaScript();
