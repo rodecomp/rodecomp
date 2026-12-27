@@ -12,12 +12,12 @@
 
 namespace {
 // INLINED
-__forceinline int RandomIndex(int range) {
+int RandomIndex(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
 // INLINED
-__forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
+bool IsParticleActive(const CEZ2STRParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -129,7 +129,7 @@ bool CAstralStrikeEffect::IsAlive() {
 
 // OFFSET: 0x006F5730
 // FUNCTION: fn_46278
-__forceinline void CAstralStrikeEffect::ProcessParticle(CEZ2STRParticle* particle) {
+void CAstralStrikeEffect::ProcessParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->Process(0.0f, 0.0f, 0.0f);
   }
@@ -168,7 +168,7 @@ void CAstralStrikeEffect::OnProcess() {
 
 // OFFSET: 0x006F57F0
 // FUNCTION: fn_46279
-__forceinline void CAstralStrikeEffect::RenderParticle(CEZ2STRParticle* particle) {
+void CAstralStrikeEffect::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
