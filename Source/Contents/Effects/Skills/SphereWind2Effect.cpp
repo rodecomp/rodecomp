@@ -23,7 +23,7 @@ struct SegmentState {
 };
 
 // INLINED
-__forceinline int Random(int range) {
+int Random(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
@@ -54,7 +54,7 @@ void CSphereWind2Effect::Close() {
 
 // OFFSET: 0x00B76F70
 // FUNCTION: fn_46043
-__forceinline void CSphereWind2Effect::CreateRings(int baseAngle) {
+void CSphereWind2Effect::CreateRings(int baseAngle) {
   for (int ring = 0; ring < 4; ++ring) {
     const int angle = ring * 45 + baseAngle;
     const int delay = -Random(20);
@@ -110,7 +110,7 @@ bool CSphereWind2Effect::IsAlive() {
 }
 
 // INLINED
-static __forceinline void BuildSegmentPoints(const CParticle* particle, vector3d (&points)[4], int angle, int pitch, float scale) {
+static void BuildSegmentPoints(const CParticle* particle, vector3d (&points)[4], int angle, int pitch, float scale) {
   points[0].x = g_cosTable[angle] * scale * g_cosTable[pitch];
   points[0].y = g_sinTable[angle] * scale * g_cosTable[pitch];
   points[0].z = scale * g_sinTable[pitch];
@@ -128,7 +128,7 @@ static __forceinline void BuildSegmentPoints(const CParticle* particle, vector3d
 }
 
 // INLINED
-static __forceinline void LinkSegment(vector3d (&lastPoints)[2], CParticle* particle, int texPart, const vector3d (&points)[4]) {
+static void LinkSegment(vector3d (&lastPoints)[2], CParticle* particle, int texPart, const vector3d (&points)[4]) {
   if (texPart != 0) {
     particle->vertices[0].x = lastPoints[1].x;
     particle->vertices[0].y = lastPoints[1].y;
@@ -147,7 +147,7 @@ static __forceinline void LinkSegment(vector3d (&lastPoints)[2], CParticle* part
 }
 
 // INLINED
-static __forceinline void StoreSegment(vector3d (&lastPoints)[2], CParticle* particle, int texPart, const vector3d (&points)[4]) {
+static void StoreSegment(vector3d (&lastPoints)[2], CParticle* particle, int texPart, const vector3d (&points)[4]) {
   particle->vertices[1].x = points[2].x;
   particle->vertices[1].y = points[2].y;
   particle->vertices[1].z = points[2].z;
@@ -221,7 +221,7 @@ static __forceinline void AdvanceSegment(CParticle* particle, SegmentState& stat
 }
 
 // INLINED
-static __forceinline void SetSegmentAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
+static void SetSegmentAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
   const float cosPitch = g_cosTable[pitch];
   const float sinPitch = g_sinTable[pitch];
   const float cosAngle = g_cosTable[angle];
@@ -231,7 +231,7 @@ static __forceinline void SetSegmentAxes(const CParticle* particle, int angle, i
 }
 
 // INLINED
-static __forceinline void BuildSegment(CSphereWind2Effect& effect, CParticle* particle, int texPart, int angle, float scale, float rotation) {
+static void BuildSegment(CSphereWind2Effect& effect, CParticle* particle, int texPart, int angle, float scale, float rotation) {
   if (IsSegmentActive(particle)) {
     const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int pitch = static_cast<int>(step * texPart + rotation) % 360;
@@ -268,14 +268,14 @@ void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
 }
 
 // INLINED
-static __forceinline void SetProcessedAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
+static void SetProcessedAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
   const float cosPitch = g_cosTable[pitch];
   points[0].Set(g_cosTable[angle] * scale * cosPitch, g_sinTable[angle] * scale * cosPitch, g_sinTable[pitch] * scale);
   points[1].Set(-g_sinTable[angle] * particle->speedParameter, g_cosTable[angle] * particle->speedParameter, 0.0f);
 }
 
 // INLINED
-static __forceinline void BuildProcessedSegment(CSphereWind2Effect& effect, CParticle* particle, int texPart, int angle, float scale, float rotation) {
+static void BuildProcessedSegment(CSphereWind2Effect& effect, CParticle* particle, int texPart, int angle, float scale, float rotation) {
   if (IsSegmentActive(particle)) {
     const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int pitch = static_cast<int>(step * texPart + rotation) % 360;
@@ -319,7 +319,7 @@ void CSphereWind2Effect::OnProcess() {
 
 // OFFSET: 0x00B77BF0
 // FUNCTION: fn_46046
-__forceinline void CSphereWind2Effect::RenderSegment(CParticle* particle) {
+void CSphereWind2Effect::RenderSegment(CParticle* particle) {
   if (particle && particle->elapsedFrames > 0 && particle->columnIndex > 0) {
     const int texPart = particle->columnIndex;
     ParticleQuad quad;
