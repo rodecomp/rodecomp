@@ -49,29 +49,6 @@ CTexture* TextureCache::Default() {
   return GetRenderSystemHolder()->BackBufferTexture();
 }
 
-// OFFSET: 0x005715E0
-// FUNCTION: fn_02449
-CTexture* TextureCache::Upload(int width, int height, const std::uint32_t* pixels, int format, int option, bool fullSize, bool dynamic, bool renderTarget) {
-  int outputWidth;
-  int outputHeight;
-
-  if (fullSize == true) {
-    outputWidth = width;
-    outputHeight = height;
-  } else {
-    outputWidth = width / g_textureReduction;
-    outputHeight = height / g_textureReduction;
-  }
-
-  CTexture* texture = GetRenderSystemHolder()->CreateTexture(outputWidth, outputHeight, format, dynamic, renderTarget);
-  if (texture) {
-    texture->Upload(0, 0, width, height, pixels, option, 0);
-    texture->fullSize = fullSize;
-  }
-
-  return texture;
-}
-
 // OFFSET: 0x00571660
 // FUNCTION: fn_02450
 CTexture* TextureCache::CreateTexture(std::uint32_t width, std::uint32_t height, std::int32_t format, bool dynamic, bool renderTarget) {
