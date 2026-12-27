@@ -23,12 +23,12 @@
 #include <cstring>
 
 // INLINED
-static __forceinline float ToRadians(const float& degrees) {
+static float ToRadians(const float& degrees) {
   return (degrees / 180.0f) * 3.141592f;
 }
 
 // INLINED
-static __forceinline bool IsParticleActive(const CSpriteParticle* particle) {
+static bool IsParticleActive(const CSpriteParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -49,7 +49,7 @@ CSpriteParticle::~CSpriteParticle() {
 
 // OFFSET: 0x00B40D60
 // FUNCTION: fn_45984
-__forceinline void CSpriteParticle::ScaleByActorFadePulse(float& scale) const {
+void CSpriteParticle::ScaleByActorFadePulse(float& scale) const {
   if (CRenderObject* actor = FindRenderObject(this->actorId)) {
     actor->ScaleByFadePulse(scale);
   }
