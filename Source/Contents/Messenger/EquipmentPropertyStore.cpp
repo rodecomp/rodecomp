@@ -143,7 +143,7 @@ EquipmentProperties::CEquipmentProperties* EquipmentProperties::CEquipmentProper
 
 // OFFSET: 0x00699070
 // FUNCTION: fn_05778
-__declspec(noinline) void EquipmentProperties::CEquipmentProperties1Dim::SetValue(const int& value, const unsigned int& key) {
+void EquipmentProperties::CEquipmentProperties1Dim::SetValue(const int& value, const unsigned int& key) {
   this->m_value = value;
   if (key != -1) {
     this->m_keys.insert(key);
@@ -152,7 +152,7 @@ __declspec(noinline) void EquipmentProperties::CEquipmentProperties1Dim::SetValu
 
 // OFFSET: 0x006990A0
 // FUNCTION: fn_05779
-__declspec(noinline) void EquipmentProperties::CEquipmentProperties2Dim::SetValue(const int& index, const int& value, const unsigned int& key) {
+void EquipmentProperties::CEquipmentProperties2Dim::SetValue(const int& index, const int& value, const unsigned int& key) {
   this->m_values[index] = value;
   if (key != -1) {
     this->m_keys.insert(key);
@@ -236,7 +236,7 @@ EquipmentPropertyStore::~EquipmentPropertyStore() {
 
 // OFFSET: 0x00699040
 // FUNCTION: fn_05775
-__declspec(noinline) std::map<unsigned int, std::map<unsigned int, EquipmentProperty*>>& EquipmentPropertyStore::GetProperties() {
+std::map<unsigned int, std::map<unsigned int, EquipmentProperty*>>& EquipmentPropertyStore::GetProperties() {
   return this->properties;
 }
 
@@ -254,7 +254,7 @@ std::unordered_map<std::string, std::string>& EquipmentPropertyStore::GetNames()
 
 // OFFSET: 0x0069B9F0
 // FUNCTION: fn_05805
-__declspec(noinline) EquipmentPropertyGroup::EquipmentPropertyGroup(const char* name) : name(name) {
+EquipmentPropertyGroup::EquipmentPropertyGroup(const char* name) : name(name) {
 }
 
 // OFFSET: 0x0069BB80
@@ -273,13 +273,13 @@ std::string& EquipmentPropertyGroup::GetName() {
 
 // OFFSET: 0x0069BD00
 // FUNCTION: fn_05809
-__declspec(noinline) std::map<std::uint64_t, EquipmentPropertyDefinition*>& EquipmentPropertyGroup::GetDefinitions() {
+std::map<std::uint64_t, EquipmentPropertyDefinition*>& EquipmentPropertyGroup::GetDefinitions() {
   return this->definitions;
 }
 
 // OFFSET: 0x00698560
 // FUNCTION: fn_05769
-__declspec(noinline) EquipmentPropertyStore& EquipmentPropertyStore::operator+=(EquipmentPropertyStore& other) {
+EquipmentPropertyStore& EquipmentPropertyStore::operator+=(EquipmentPropertyStore& other) {
   for (const auto& group : std::as_const(other.properties)) {
     for (const auto& entry : group.second) {
       EquipmentPropertyDefinition* definition = entry.second->m_definition;
@@ -301,7 +301,7 @@ __declspec(noinline) EquipmentPropertyStore& EquipmentPropertyStore::operator+=(
 
 // OFFSET: 0x00698C30
 // FUNCTION: fn_05770
-__declspec(noinline) EquipmentPropertyStore& EquipmentPropertyStore::operator+=(EquipmentProperty* property) {
+EquipmentPropertyStore& EquipmentPropertyStore::operator+=(EquipmentProperty* property) {
   EquipmentPropertyDefinition* definition = property->m_definition;
   if (definition == nullptr) {
     return *this;

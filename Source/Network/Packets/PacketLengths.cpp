@@ -6,7 +6,7 @@ PacketLengths g_packetLengths;
 
 // OFFSET: 0x00B09E50
 // FUNCTION: fn_18388
-__declspec(noinline) PacketLengthResult PacketLengths::Lookup(int id) const {
+PacketLengthResult PacketLengths::Lookup(int id) const {
   const auto entry = this->m_values.find(id);
   if (entry == this->m_values.end()) {
     return {-1, 4};
@@ -233,7 +233,7 @@ void PacketLengths::InitializeProtected() {
 
 // OFFSET: 0x00B02260
 // FUNCTION: fn_18387
-__declspec(noinline) void PacketLengths::Initialize() {
+void PacketLengths::Initialize() {
   this->InitializeProtected();
 #define PACKET_LENGTH(id, length, variable, record) this->Register(id, length, variable, record);
 #include "Network/Packets/PacketRegistrations.inc"
@@ -249,7 +249,7 @@ PacketLengths::PacketLengths() {
 PacketLengths::~PacketLengths() = default;
 // OFFSET: 0x00B02100
 // FUNCTION: fn_18385
-__declspec(noinline) void PacketLengths::Register(int id, int length, int variable, int record) {
+void PacketLengths::Register(int id, int length, int variable, int record) {
   this->m_values.insert(std::make_pair(id, PacketLengthValue{length, variable, record}));
 }
 

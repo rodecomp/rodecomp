@@ -87,12 +87,12 @@ EquipmentPropertyStore::EquipmentPropertyStore() = default;
 
 // OFFSET: 0x0068B490
 // FUNCTION: fn_05610
-__declspec(noinline) EquipmentProperties::CEquipmentProperties::~CEquipmentProperties() {
+EquipmentProperties::CEquipmentProperties::~CEquipmentProperties() {
 }
 
 // OFFSET: 0x0068B3F0
 // FUNCTION: fn_05609
-__declspec(noinline) EquipmentProperties::CEquipmentProperties2Dim::~CEquipmentProperties2Dim() {
+EquipmentProperties::CEquipmentProperties2Dim::~CEquipmentProperties2Dim() {
 }
 
 // OFFSET: 0x00689F30
@@ -142,7 +142,7 @@ EquipmentProperties::CEquipment::~CEquipment() {
 
 // OFFSET: 0x0068CE10
 // FUNCTION: fn_05638
-__declspec(noinline) void EquipmentProperties::CEquipment::Clear() {
+void EquipmentProperties::CEquipment::Clear() {
   this->m_properties.Clear();
 }
 
@@ -159,13 +159,13 @@ int EquipmentProperties::CEquipment::GetValue(const int& key) {
 
 // OFFSET: 0x0068C0F0
 // FUNCTION: fn_05628
-__declspec(noinline) int& EquipmentProperties::CEquipment::GetId() {
+int& EquipmentProperties::CEquipment::GetId() {
   return this->m_id;
 }
 
 // OFFSET: 0x0068C140
 // FUNCTION: fn_05633
-__declspec(noinline) EquipmentPropertyStore& EquipmentProperties::CEquipment::GetProperties() {
+EquipmentPropertyStore& EquipmentProperties::CEquipment::GetProperties() {
   return this->m_properties;
 }
 
@@ -211,7 +211,7 @@ int EquipmentProperties::CEquipmentWearable::GetType() {
 
 // OFFSET: 0x0068C010
 // FUNCTION: fn_05623
-__declspec(noinline) std::vector<EquipmentProperties::CEquipmentAttachable>& EquipmentProperties::CEquipmentWearable::GetAttachables() {
+std::vector<EquipmentProperties::CEquipmentAttachable>& EquipmentProperties::CEquipmentWearable::GetAttachables() {
   return this->m_attachables;
 }
 

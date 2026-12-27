@@ -95,7 +95,7 @@ CWorldViewWorld::CWorldViewWorld(const std::string& name, const std::string& ima
 
 // OFFSET: 0x00612C70
 // FUNCTION: fn_04345
-__declspec(noinline) CWorldViewWorld::CWorldViewWorld(const char* name, const char* imageName) {
+CWorldViewWorld::CWorldViewWorld(const char* name, const char* imageName) {
   this->name = name;
   this->imageName = imageName;
 }
@@ -112,7 +112,7 @@ CWorldViewField::CWorldViewField() = default;
 
 // OFFSET: 0x00613050
 // FUNCTION: fn_04346
-__declspec(noinline) CWorldViewField::CWorldViewField(WorldViewArea area, const char* name, const char* fieldName, const char* description) {
+CWorldViewField::CWorldViewField(WorldViewArea area, const char* name, const char* fieldName, const char* description) {
   this->area = area;
   if (name) {
     this->name = name;
@@ -136,7 +136,7 @@ __forceinline void CWorldViewWorld::ClearMaps() {
 
 // OFFSET: 0x00613360
 // FUNCTION: fn_04349
-__declspec(noinline) CWorldViewWorld::~CWorldViewWorld() {
+CWorldViewWorld::~CWorldViewWorld() {
   this->ClearMaps();
 }
 
@@ -205,7 +205,7 @@ CWorldViewField* CWorldViewWorld::FieldAt(unsigned int& mapIndex, int x, int y) 
 
 // OFFSET: 0x00613B80
 // FUNCTION: fn_04353
-__declspec(noinline) CWorldViewField* CWorldViewWorld::FindField(unsigned int& mapIndex, const char* name) {
+CWorldViewField* CWorldViewWorld::FindField(unsigned int& mapIndex, const char* name) {
   for (unsigned int index = 0; index < this->maps.size(); ++index) {
     if (CWorldViewField* field = this->maps[index]->FindField(name)) {
       mapIndex = index;
@@ -218,7 +218,7 @@ __declspec(noinline) CWorldViewField* CWorldViewWorld::FindField(unsigned int& m
 
 // OFFSET: 0x00613C30
 // FUNCTION: fn_04354
-__declspec(noinline) CWorldViewField* CWorldViewWorld::FindField(const char* name) {
+CWorldViewField* CWorldViewWorld::FindField(const char* name) {
   for (std::vector<CWorldViewMap*>::iterator it = this->maps.begin(); it != this->maps.end(); ++it) {
     if (CWorldViewField* field = (*it)->FindField(name)) {
       return field;
