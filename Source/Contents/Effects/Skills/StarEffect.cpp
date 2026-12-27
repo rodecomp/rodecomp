@@ -17,7 +17,7 @@
 namespace {
 
 // INLINED
-__forceinline int Random(int range) {
+inline int Random(int range) {
   if (range == 0) {
     return 0;
   }
@@ -120,7 +120,7 @@ void CStarEffect::OnProcess() {
 
 // OFFSET: 0x00B79E00
 // FUNCTION: fn_46027
-__forceinline void CStarEffect::AdvanceTexture(CParticle* particle) {
+inline void CStarEffect::AdvanceTexture(CParticle* particle) {
   StarParticleState& state = particle->starState;
   const int frame = particle->elapsedFrames;
   if (frame % 14 == 0) {
@@ -135,7 +135,7 @@ __forceinline void CStarEffect::AdvanceTexture(CParticle* particle) {
 
 // OFFSET: 0x00B7A5E0
 // FUNCTION: fn_46029
-__forceinline void CStarEffect::UpdateAlpha(CParticle* particle) {
+inline void CStarEffect::UpdateAlpha(CParticle* particle) {
   int alpha = particle->alpha;
   if (particle->elapsedFrames < 80) {
     alpha += 3;
@@ -151,7 +151,7 @@ __forceinline void CStarEffect::UpdateAlpha(CParticle* particle) {
 
 // OFFSET: 0x00B7A620
 // FUNCTION: fn_46030
-__forceinline void CStarEffect::UpdatePosition(CParticle* particle) {
+inline void CStarEffect::UpdatePosition(CParticle* particle) {
   StarParticleState& state = particle->starState;
   float* angle = state.angles;
   for (int pair = 0; pair < 2; ++pair) {
@@ -186,7 +186,7 @@ __forceinline void CStarEffect::UpdatePosition(CParticle* particle) {
 
 // OFFSET: 0x00B7A760
 // FUNCTION: fn_46031
-__forceinline void CStarEffect::UpdateScale(CParticle* particle) {
+inline void CStarEffect::UpdateScale(CParticle* particle) {
   StarParticleState& state = particle->starState;
   int phase = static_cast<int>(state.phase + 1.0f);
   if (phase >= 360) {
@@ -199,7 +199,7 @@ __forceinline void CStarEffect::UpdateScale(CParticle* particle) {
 
 // OFFSET: 0x00B7A7C0
 // FUNCTION: fn_46032
-__forceinline void CStarEffect::UpdateTransform(CParticle* particle) {
+inline void CStarEffect::UpdateTransform(CParticle* particle) {
   matrix rotation;
   rotation.Identity();
   rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
@@ -228,7 +228,7 @@ void CStarEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x00B7A5A0
 // FUNCTION: fn_46028
-__forceinline void CStarEffect::RenderParticle(CParticle* particle) {
+inline void CStarEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
