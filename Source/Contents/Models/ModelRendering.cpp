@@ -48,7 +48,7 @@ namespace {
 }
 
 // INLINED
-__forceinline void TransformModelUV(float& u, float& v, const ModelTextureTransform& transform) {
+void TransformModelUV(float& u, float& v, const ModelTextureTransform& transform) {
   const float cosineU = ClientCos(transform.values[4]) * (u - g_depthAverageHalf);
   const float rotatedU = cosineU - ClientSin(transform.values[4]) * (v - g_depthAverageHalf);
   const float resultU = rotatedU * transform.values[2] + g_depthAverageHalf + transform.values[0];
