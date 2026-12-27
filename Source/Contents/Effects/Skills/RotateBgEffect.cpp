@@ -112,7 +112,7 @@ bool CRotateBgEffect::IsAlive() {
 
 // OFFSET: 0x00B72FD0
 // FUNCTION: fn_46064
-__forceinline void CRotateBgEffect::UpdateRing(CParticle* particle) {
+void CRotateBgEffect::UpdateRing(CParticle* particle) {
   if (particle) {
     int alpha = particle->alpha;
     if (this->frame > 60) {
@@ -258,7 +258,7 @@ static __forceinline void UpdateSegmentBody(CRotateBgEffect* effect, CParticle* 
 
 // OFFSET: 0x00B73690
 // FUNCTION: fn_46068
-__forceinline void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
+void CRotateBgEffect::UpdateSegmentVertices(CParticle* particle) {
   constexpr int segmentCount = 21;
   if (!particle) {
     return;
