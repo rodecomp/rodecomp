@@ -46,7 +46,7 @@ template std::map<int, int>::map(const std::map<int, int>&);
 template std::vector<int>::~vector() noexcept;
 template std::vector<const char*>::~vector() noexcept;
 template std::pair<bool, BarterMarketItem> std::make_pair<bool, BarterMarketItem&>(bool&&, BarterMarketItem&);
-template __forceinline std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEntry&>(bool&&, BarterMarketEntry&);
+template std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEntry&>(bool&&, BarterMarketEntry&);
 
 
 template <>
