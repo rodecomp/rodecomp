@@ -22,7 +22,7 @@ inline PopupData& std::map<int, PopupData, std::less<int>, std::allocator<std::p
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
-template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+extern template std::string std::operator+(std::string&&, const char* const);
 
 
 template <>
