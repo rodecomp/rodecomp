@@ -45,7 +45,7 @@ CBarterMarketItemMgr::CBarterMarketItemMgr()
 
 // OFFSET: 0x005D75D0
 // FUNCTION: fn_46450
-__declspec(noinline) CBarterMarketItemMgr::~CBarterMarketItemMgr()
+CBarterMarketItemMgr::~CBarterMarketItemMgr()
 {
 }
 
@@ -336,7 +336,7 @@ CExpandedBarterMarketItemMgr::CExpandedBarterMarketItemMgr() : total(0)
 
 // OFFSET: 0x005D9590
 // FUNCTION: fn_46454
-__declspec(noinline) CExpandedBarterMarketItemMgr::~CExpandedBarterMarketItemMgr()
+CExpandedBarterMarketItemMgr::~CExpandedBarterMarketItemMgr()
 {
 }
 

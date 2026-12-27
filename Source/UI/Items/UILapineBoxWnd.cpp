@@ -214,7 +214,7 @@ void UIIngredientInfoWnd::OnRBtnDown(int, int) {
 
 // OFFSET: 0x006024F0
 // FUNCTION: fn_04181
-__declspec(noinline) std::pair<int, int> UILapineBoxWnd::MaterialPosition(int index) {
+std::pair<int, int> UILapineBoxWnd::MaterialPosition(int index) {
   if (index >= 0) {
     const unsigned int count = this->items.size();
     if (count >= static_cast<unsigned int>(index)) {
@@ -234,7 +234,7 @@ __declspec(noinline) std::pair<int, int> UILapineBoxWnd::MaterialPosition(int in
 
 // OFFSET: 0x00602410
 // FUNCTION: fn_04180
-__declspec(noinline) ITEM_INFO UILapineBoxWnd::ReadMaterial(int x, int y) {
+ITEM_INFO UILapineBoxWnd::ReadMaterial(int x, int y) {
   for (unsigned int index = 0; index < this->items.size(); ++index) {
     const auto position = this->MaterialPosition(index);
     if (x >= position.first && x <= position.first + 24 && y >= position.second && y <= position.second + 24) {

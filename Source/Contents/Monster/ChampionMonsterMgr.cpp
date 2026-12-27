@@ -39,7 +39,7 @@ CChampionMonsterMgr::lcData::~lcData() {
 
 // OFFSET: 0x00ADDF50
 // FUNCTION: fn_17951
-__declspec(noinline) void CChampionMonsterMgr::AddItem(int id, float value) {
+void CChampionMonsterMgr::AddItem(int id, float value) {
   lcData data;
   data.m_value = value;
   this->m_items.insert(std::pair<int, lcData>(id, data));
@@ -155,7 +155,7 @@ int CChampionMonsterMgr::ApplyEffects(int id, CGameActor* actor, int aid) {
 
 // OFFSET: 0x00ADE6D0
 // FUNCTION: fn_17956
-static __declspec(noinline) std::string FormatChampionMessage(const char* format, ...) {
+static std::string FormatChampionMessage(const char* format, ...) {
   char buffer[2049];
   std::memset(buffer, 0, sizeof(buffer));
   va_list arguments;

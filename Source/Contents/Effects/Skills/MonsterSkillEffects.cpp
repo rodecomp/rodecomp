@@ -4546,7 +4546,7 @@ void CSevereRainStorm::SpawnSevereRain() {
 
 // OFFSET: 0x00726E30
 // FUNCTION: fn_07419
-__declspec(noinline) void CSevereRainStorm::SpawnTwinklingGalaxy(int index) {
+void CSevereRainStorm::SpawnTwinklingGalaxy(int index) {
   CEZ2STRParticle* emitter = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
   if (emitter) {
     emitter->Load(std::string("SKY_EMPEROR\\SKE_TWINKLING_GALAXY\\twinkling_galaxy_bottom\\ske_twinkling_galaxy_bottom.str"));
@@ -5253,7 +5253,7 @@ struct CylinderSlice {
 
 // OFFSET: 0x0070F800
 // FUNCTION: fn_07190
-__declspec(noinline) CylinderEdge CylinderSlice::ComputePoints(double angle) {
+CylinderEdge CylinderSlice::ComputePoints(double angle) {
   const float baseZ = static_cast<float>(ClientSin(static_cast<float>(angle)) * this->radius);
   const float baseX = static_cast<float>(ClientCos(static_cast<float>(angle)) * this->radius);
   vector3d bottom;

@@ -344,7 +344,7 @@ static_assert(offsetof(CharacterSlotCountsPacket, extension) == 0xA);
 static_assert(sizeof(BlockedCharacter) == 0x18);
 static_assert(offsetof(AcceptEnterPacket, characters) == 0x1B);
 struct CharacterInfo2SizeErrorFormat {
-  __declspec(noinline) EncryptedName<75, 0xED15938D333D2DB9ULL>& operator()() const;
+  EncryptedName<75, 0xED15938D333D2DB9ULL>& operator()() const;
 };
 
 // OFFSET: 0x00D8CA50
@@ -354,7 +354,7 @@ EncryptedName<75, 0xED15938D333D2DB9ULL>& CharacterInfo2SizeErrorFormat::operato
 }
 
 struct PasswordRetryExceededMessage {
-  __declspec(noinline) EncryptedName<103, 0xBF2B4B31397FF5A7ULL>& operator()() const;
+  EncryptedName<103, 0xBF2B4B31397FF5A7ULL>& operator()() const;
 };
 
 // OFFSET: 0x00D8CB50

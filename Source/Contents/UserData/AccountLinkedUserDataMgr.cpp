@@ -46,7 +46,7 @@ CAccountLinkedUserDataMgr::CAccountLinkedUserDataMgr()
 
 // OFFSET: 0x005BBB00
 // FUNCTION: fn_46464
-__declspec(noinline) CAccountLinkedUserDataMgr::~CAccountLinkedUserDataMgr() = default;
+CAccountLinkedUserDataMgr::~CAccountLinkedUserDataMgr() = default;
 
 class WhisperNameAppender {
   /* 0000 */ Json::Value& values;
@@ -62,7 +62,7 @@ public:
 };
 
 template <>
-__declspec(noinline) WhisperNameAppender
+WhisperNameAppender
 // OFFSET: 0x005BB190
 // FUNCTION: fn_03454
 std::for_each(std::set<std::string>::const_iterator first, std::set<std::string>::const_iterator last, WhisperNameAppender function) {

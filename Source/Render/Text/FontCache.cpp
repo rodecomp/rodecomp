@@ -108,7 +108,7 @@ const char* FontEntry::FindSystemFace() const {
 
 // OFFSET: 0x0054DC90
 // FUNCTION: fn_01947
-__declspec(noinline) void FontEntry::CreateSystemFont() {
+void FontEntry::CreateSystemFont() {
   const char* face = this->FindSystemFace();
   const DWORD italic = this->italic != 0;
   const int weight = this->bold ? FW_BOLD : FW_NORMAL;
@@ -174,7 +174,7 @@ HFONT FontEntry::CreateEmbeddedFont(int height, std::int16_t family) {
 
 // OFFSET: 0x0054DEE0
 // FUNCTION: fn_01949
-__declspec(noinline) bool FontEntry::CreatePrivateFont() {
+bool FontEntry::CreatePrivateFont() {
   std::string path;
   if (this->family == 29) {
     if (this->bold == 1) {
