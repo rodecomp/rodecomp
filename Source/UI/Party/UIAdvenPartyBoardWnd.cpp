@@ -280,7 +280,7 @@ void UIRegisterPartyWnd::Paint() {
 
 // OFFSET: 0x007C0250
 // FUNCTION: fn_45798
-__forceinline void UIRegisterPartyWnd::RequestRegistration() {
+inline void UIRegisterPartyWnd::RequestRegistration() {
   CAdvenPartyInfo info;
   info.tanker = this->jobs[0]->selected;
   info.healer = this->jobs[1]->selected;
@@ -755,7 +755,7 @@ void UIAdvenPartyBoardWnd::OnCreate(int, int) {
 
 // OFFSET: 0x007C0050
 // FUNCTION: fn_45797
-__forceinline void UIAdvenPartyBoardWnd::SetPageButtonEnabled(PageButton button, int enabled) {
+inline void UIAdvenPartyBoardWnd::SetPageButtonEnabled(PageButton button, int enabled) {
   switch (button) {
   case PageButton::Previous:
     if (enabled == 1) {
@@ -852,7 +852,7 @@ void UIAdvenPartyBoardWnd::SetOwnParty(CAdvenPartyInfo value) {
 
 // OFFSET: 0x007C03A0
 // FUNCTION: fn_45799
-__forceinline void UIPartyInfoWnd::Reset() {
+inline void UIPartyInfoWnd::Reset() {
   this->m_drawLabel = 0;
   this->memo = "";
   this->levels = "";
@@ -863,41 +863,6 @@ __forceinline void UIPartyInfoWnd::Reset() {
   this->name = "";
   this->m_disabled = 1;
   this->Invalidate();
-}
-
-// INLINED
-__forceinline void UIAdvenPartyBoardWnd::RefreshRows() {
-  for (int index = 0; index < 10; ++index) {
-    this->rows[index]->Reset();
-  }
-
-  const auto entries = g_adventurerAgencyMgr->Entries();
-
-  int index = 0;
-
-  for (auto entry = entries.begin(); entry != entries.end(); ++entry) {
-    if (index > 9) {
-      break;
-    }
-
-    this->rows[index]->SetInfo(*entry);
-    this->rows[index]->Invalidate();
-    ++index;
-  }
-
-  char text[1024] = {};
-  StringFormat(text, sizeof(text), _TRUNCATE, "%d / %d", this->page, this->totalPages);
-  const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
-  this->pageText->Resize((width + 1), 16);
-  this->pageText->SetText(text, 0);
-  const int halfWidth = width / 2;
-  this->pageText->Move(this->geometry.width / 2 - halfWidth, 319);
-  this->previous->Move(this->geometry.width / 2 - this->previous->geometry.width - halfWidth - 3, 319);
-  this->next->Move(halfWidth + this->geometry.width / 2 + 3, 319);
-  this->Registration(g_adventurerAgencyMgr->registered);
-  this->SendMsg(nullptr, UM_UPDATE_PARTY_PAGINATION, 0, 0, 0, 0);
-  this->Invalidate();
-  this->InvalidateChildren();
 }
 
 // INLINED
@@ -959,9 +924,40 @@ int UIAdvenPartyBoardWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a
 
     this->Move(this->saved->x, this->saved->y);
     return 0;
-  case UM_REFRESH:
-    this->RefreshRows();
+  case UM_REFRESH: {
+  for (int index = 0; index < 10; ++index) {
+    this->rows[index]->Reset();
+  }
+
+  const auto entries = g_adventurerAgencyMgr->Entries();
+
+  int index = 0;
+
+  for (auto entry = entries.begin(); entry != entries.end(); ++entry) {
+    if (index > 9) {
+      break;
+    }
+
+    this->rows[index]->SetInfo(*entry);
+    this->rows[index]->Invalidate();
+    ++index;
+  }
+
+  char text[1024] = {};
+  StringFormat(text, sizeof(text), _TRUNCATE, "%d / %d", this->page, this->totalPages);
+  const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
+  this->pageText->Resize((width + 1), 16);
+  this->pageText->SetText(text, 0);
+  const int halfWidth = width / 2;
+  this->pageText->Move(this->geometry.width / 2 - halfWidth, 319);
+  this->previous->Move(this->geometry.width / 2 - this->previous->geometry.width - halfWidth - 3, 319);
+  this->next->Move(halfWidth + this->geometry.width / 2 + 3, 319);
+  this->Registration(g_adventurerAgencyMgr->registered);
+  this->SendMsg(nullptr, UM_UPDATE_PARTY_PAGINATION, 0, 0, 0, 0);
+  this->Invalidate();
+  this->InvalidateChildren();
     return 0;
+  }
   case UM_UPDATE_PARTY_PAGINATION:
     this->UpdatePagination();
     return 0;
