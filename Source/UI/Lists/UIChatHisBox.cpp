@@ -10,7 +10,9 @@
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Network/TextEncoding.h"
 #include "UI/Buttons/UIItemTagButton.h"
+#include "UI/Buttons/UINaviLinkButton.h"
 #include "UI/Lists/UIChatHisBox.h"
+#include "UI/Window/UIEnums.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <cstring>
@@ -105,3 +107,52 @@ UIChatHisBox::UIChatHisBox() : UIListBox() {
   this->historyColors.reserve(240);
   this->historyItemIds.reserve(240);
 }
+
+// OFFSET: 0x0087F430
+// FUNCTION: fn_11271
+void UIChatHisBox::PlaceNaviLinks(int line) {
+  const int top = this->topLine;
+  const unsigned int end = std::min(
+    static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size()
+  );
+
+  for (auto it = this->naviLinks.begin(); it != this->naviLinks.end(); ++it) {
+    std::vector<UINaviLinkButton*>& row = *it;
+    for (unsigned int index = 0; index < row.size(); ++index) {
+      UINaviLinkButton* button = row[index];
+      if (button->geometry.id != ID_NAVI_LINK) {
+        continue;
+      }
+
+      const int buttonLine = button->line;
+      if (buttonLine < top || buttonLine > static_cast<int>(end - 1)) {
+        button->Move(-100, -100);
+      } else if (line == buttonLine) {
+        button->Move(button->column + 1, (line - top) * this->lineHeight + 2);
+      }
+    }
+  }
+}
+
+// OFFSET: 0x0087EF30
+// FUNCTION: fn_11268
+void UIChatHisBox::PlaceItemTags(int line) {
+  const int top = this->topLine;
+  const unsigned int end = std::min(
+    static_cast<unsigned int>(this->geometry.height / this->lineHeight - this->bottomMargin + top), this->lines.size()
+  );
+
+  for (auto it = this->itemTags.begin(); it != this->itemTags.end(); ++it) {
+    std::vector<UIItemTagButton*>& row = *it;
+    for (unsigned int index = 0; index < row.size(); ++index) {
+      UIItemTagButton* button = row[index];
+      const int buttonLine = button->line;
+      if (buttonLine < top || buttonLine > static_cast<int>(end - 1)) {
+        button->Move(-100, -100);
+      } else if (line == buttonLine) {
+        button->Move(button->column + 1, (line - top) * this->lineHeight + 2);
+      }
+    }
+  }
+}
+

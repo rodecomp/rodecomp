@@ -38,7 +38,7 @@ public:
   const char* HistoryText(unsigned int index);
   int SaveChatLog(const char* path);
   int PlainTextLength(std::string text);
-  __declspec(noinline) void PlaceNaviLinks(int line);
+  void PlaceNaviLinks(int line);
   void DropOldestLines();
   void ShiftNaviLinks();
   void ClearNaviLinks();
@@ -46,7 +46,7 @@ public:
   void AddLinkRecord(const char* name, unsigned long value, const char* detail);
   virtual void ResetContents();
   void ShiftItemTags();
-  __declspec(noinline) void PlaceItemTags(int line);
+  void PlaceItemTags(int line);
   void CopyHistory(const UIChatHisBox& other);
   void Resize(int width, int height, bool flag);
   void RebuildHistory();
