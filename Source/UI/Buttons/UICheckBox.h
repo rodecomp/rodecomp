@@ -50,7 +50,6 @@ protected:
 
 private:
   void InvalidateCheckState();
-  void Notify();
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

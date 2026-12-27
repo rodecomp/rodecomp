@@ -72,14 +72,6 @@ inline void UICheckBox::InvalidateCheckState() {
   }
 }
 
-// INLINED
-__forceinline void UICheckBox::Notify() {
-  this->InvalidateCheckState();
-  if (this->parent) {
-    this->parent->SendMsg(this, UM_COMMAND, this->geometry.id, this->geometry.state, 0, 0);
-  }
-}
-
 // OFFSET: 0x008658D0
 // FUNCTION: fn_10932
 void UICheckBox::SetChecked(int value) {
@@ -88,7 +80,10 @@ void UICheckBox::SetChecked(int value) {
   }
 
   this->geometry.state = value;
-  this->Notify();
+  this->InvalidateCheckState();
+  if (this->parent) {
+    this->parent->SendMsg(this, UM_COMMAND, this->geometry.id, this->geometry.state, 0, 0);
+  }
 }
 
 // OFFSET: 0x00865930
@@ -116,7 +111,10 @@ void UICheckBox::OnLBtnDown(int, int) {
   }
 
   this->geometry.state = CHECKBOX_CHECKED - this->geometry.state;
-  this->Notify();
+  this->InvalidateCheckState();
+  if (this->parent) {
+    this->parent->SendMsg(this, UM_COMMAND, this->geometry.id, this->geometry.state, 0, 0);
+  }
   if (this->m_notify != 0) {
     this->parent->SendMsg(this, UM_TOGGLEPUSH, this->m_message, 0, 0, 0);
   }
