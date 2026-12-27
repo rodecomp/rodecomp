@@ -360,6 +360,41 @@ bool CNavigationManager::ParseFlags(const char* text, bool* first, bool* second,
   return false;
 }
 
+// OFFSET: 0x00B94B50
+// FUNCTION: fn_19569
+__declspec(noinline) std::vector<char> CNavigationManager::WriteObject(CNavi_Object* object) {
+  std::vector<char> buffer;
+  if (object != nullptr) {
+    const int type = object->GetType();
+    const int index = object->GetIndex();
+    const std::pair<int, int> cell = object->GetCell();
+    std::string name = object->GetName();
+    std::string title = object->GetTitle();
+    std::string map = object->GetInfo()->GetName();
+
+    buffer.resize(map.size() + 22 + title.size() + name.size(), '\0');
+
+    reinterpret_cast<NaviObjectRecord*>(buffer.data())->type = type;
+    reinterpret_cast<NaviObjectRecord*>(buffer.data())->index = index;
+    std::memcpy(&reinterpret_cast<NaviObjectRecord*>(buffer.data())->cellX, &cell, sizeof(cell));
+
+    std::int16_t length = static_cast<std::int16_t>(name.size());
+    reinterpret_cast<NaviObjectRecord*>(buffer.data())->nameLength = length;
+    std::memcpy(reinterpret_cast<NaviObjectRecord*>(buffer.data())->name, name.c_str(), length);
+    std::size_t offset = length + offsetof(NaviObjectRecord, name);
+    length = static_cast<std::int16_t>(title.size());
+    reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
+    offset += 2;
+    std::memcpy(buffer.data() + offset, title.c_str(), length);
+    offset += length;
+    length = static_cast<std::int16_t>(map.size());
+    reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
+    std::memcpy(buffer.data() + offset + 2, map.c_str(), length);
+  }
+
+  return buffer;
+}
+
 // OFFSET: 0x00B938F0
 // FUNCTION: fn_19564
 __forceinline NaviCell CNavigationManager::ParseCell(const char* text) {
@@ -484,41 +519,6 @@ std::vector<char> CNavigationManager::WriteTarget(NavigationTarget target) {
   } else if (target.type == NAVIGATION_TARGET_NPC) {
     std::vector<char> object = this->WriteObject(static_cast<CNavi_Object*>(target.object));
     buffer.insert(buffer.end(), object.begin(), object.end());
-  }
-
-  return buffer;
-}
-
-// OFFSET: 0x00B94B50
-// FUNCTION: fn_19569
-__declspec(noinline) std::vector<char> CNavigationManager::WriteObject(CNavi_Object* object) {
-  std::vector<char> buffer;
-  if (object != nullptr) {
-    const int type = object->GetType();
-    const int index = object->GetIndex();
-    const std::pair<int, int> cell = object->GetCell();
-    std::string name = object->GetName();
-    std::string title = object->GetTitle();
-    std::string map = object->GetInfo()->GetName();
-
-    buffer.resize(map.size() + 22 + title.size() + name.size(), '\0');
-
-    reinterpret_cast<NaviObjectRecord*>(buffer.data())->type = type;
-    reinterpret_cast<NaviObjectRecord*>(buffer.data())->index = index;
-    std::memcpy(&reinterpret_cast<NaviObjectRecord*>(buffer.data())->cellX, &cell, sizeof(cell));
-
-    std::int16_t length = static_cast<std::int16_t>(name.size());
-    reinterpret_cast<NaviObjectRecord*>(buffer.data())->nameLength = length;
-    std::memcpy(reinterpret_cast<NaviObjectRecord*>(buffer.data())->name, name.c_str(), length);
-    std::size_t offset = length + offsetof(NaviObjectRecord, name);
-    length = static_cast<std::int16_t>(title.size());
-    reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
-    offset += 2;
-    std::memcpy(buffer.data() + offset, title.c_str(), length);
-    offset += length;
-    length = static_cast<std::int16_t>(map.size());
-    reinterpret_cast<NaviStringRecord*>(buffer.data() + offset)->length = length;
-    std::memcpy(buffer.data() + offset + 2, map.c_str(), length);
   }
 
   return buffer;
@@ -1764,127 +1764,6 @@ std::string CNavigationManager::RouteText() {
   return this->routeText;
 }
 
-// OFFSET: 0x00B98780
-// FUNCTION: fn_19609
-__declspec(noinline) void CNavigationManager::ShowRouteResult(int result, int mode) {
-  std::string message;
-  switch (result) {
-  case NAVIGATION_RESULT_UNKNOWN:
-    message = LookupMessage(MSI_NAVIGATION_RS_UNKNOWN);
-    break;
-  case NAVIGATION_RESULT_NOT_SAME_MAP:
-    message = LookupMessage(MSI_NAVIGATION_RS_NOTSAMEMAP);
-    break;
-  case NAVIGATION_RESULT_FAIL_START_DATA:
-    message = LookupMessage(MSI_NAVIGATION_RS_FAILSTARTDATA);
-    break;
-  case NAVIGATION_RESULT_FAIL_TARGET:
-    message = LookupMessage(MSI_NAVIGATION_RS_FAILTARGET);
-    break;
-  case NAVIGATION_RESULT_FAIL_ROUTE:
-    message = LookupMessage(MSI_NAVIGATION_RS_FAILROUTE);
-    break;
-  case NAVIGATION_RESULT_FAIL_PLAYER:
-    message = LookupMessage(MSI_NAVIGATION_RS_FAILPLAYER);
-    break;
-  case NAVIGATION_RESULT_NO_DATA:
-    message = LookupMessage(MSI_NAVIGATION_RS_NODATA);
-    break;
-  case NAVIGATION_RESULT_MAP_NOT_NAVIGATION:
-    message = LookupMessage(MSI_NAVIGATION_RS_MAPNOTNAVIGATION);
-    break;
-  case NAVIGATION_RESULT_FAIL_TARGET_ROUTE:
-    message = LookupMessage(MSI_NAVIGATION_RS_FAILTARGETROUTE);
-    break;
-  case NAVIGATION_RESULT_SUCCESS:
-    message = LookupMessage(MSI_NAVIGATION_RS_SUCCESS);
-    break;
-  case NAVIGATION_RESULT_START:
-    message = LookupMessage(MSI_NAVIGATION_RS_START);
-    break;
-  case NAVIGATION_RESULT_MOB_TARGET_MAP:
-    message = LookupMessage(MSI_NAVIGATION_RS_MOBTARGETMAP);
-    break;
-  case NAVIGATION_RESULT_TARGET_MAP:
-    message = LookupMessage(MSI_NAVIGATION_RS_TARGETMAP);
-    break;
-  case NAVIGATION_RESULT_SCROLL:
-    message = LookupMessage(MSI_NAVIGATION_RS_SCROLL);
-    break;
-  case NAVIGATION_RESULT_ROUTE_SUCCESS:
-    message = LookupMessage(MSI_NAVIGATION_RS_ROUTE_SUCCESS);
-    break;
-  case NAVIGATION_RESULT_MAP_TO_MAP_SUCCESS:
-    message = LookupMessage(MSI_NAVIGATION_RS_MAPTMAP_SUCCESS);
-    break;
-  case NAVIGATION_RESULT_NPC_TO_MAP_SUCCESS:
-    message = LookupMessage(MSI_NAVIGATION_RS_NPCTMAP_SUCCESS);
-    break;
-  case NAVIGATION_RESULT_MOB_TO_MAP_SUCCESS:
-    message = LookupMessage(MSI_NAVIGATION_RS_MOBTMAP_SUCCESS);
-    break;
-  case NAVIGATION_RESULT_POST_MAP_SUCCESS:
-    message = LookupMessage(MSI_NAVIGATION_RS_POSTMAP_SUCCESS);
-    break;
-  case NAVIGATION_RESULT_SAME_TARGET:
-    message = LookupMessage(MSI_NAVIGATION_RS_SAMETARGET);
-    break;
-  case NAVIGATION_RESULT_HERE:
-    message = LookupMessage(MSI_NAVIGATION_RS_HERE);
-    break;
-  case NAVIGATION_RESULT_UNABLE_TO_GUIDE_MAP:
-    message = LookupMessage(MSI_NAVIGATION_UNABLETOGUIDEMAP);
-    break;
-  default:
-    message = "NoMsg.";
-    break;
-  }
-
-  if (mode == NAVIGATION_RESULT_DISPLAY_CHAT_AND_DIALOG || mode == NAVIGATION_RESULT_DISPLAY_CHAT) {
-    char buffer[250];
-    std::memset(buffer, 0, sizeof(buffer));
-    std::sprintf(buffer, LookupMessage(MSI_NAVIGATION_PRINT_S), message.c_str());
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 0x62B0FF, 0, 0, 0);
-
-    if (result == NAVIGATION_RESULT_ROUTE_SUCCESS && this->selectedNode != -1 && this->nodes.size() > static_cast<unsigned>(this->selectedNode)) {
-      const int type = this->nodes[this->selectedNode]->GetType();
-      if (type == NAVIGATION_OBJECT_NPC_WARP || type == NAVIGATION_OBJECT_UNKNOWN_202 || type == NAVIGATION_OBJECT_UNKNOWN_203 ||
-          type == NAVIGATION_OBJECT_SERVICE_WARP) {
-        std::sprintf(buffer, LookupMessage(MSI_NAVIGATION_PRINT_GO_S), this->nodes[this->selectedNode]->GetName());
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 0x62B0FF, 0, 0, 0);
-
-        CNaviInfo* info = static_cast<CNavi_Link*>(this->nodes[this->selectedNode])->GetLinkedInfo();
-        if (info != nullptr) {
-          char text[0x104];
-          std::memset(text, 0, sizeof(text));
-          std::sprintf(text, " %s[ %s ] ", info->GetTitle(), info->GetName());
-          std::sprintf(buffer, LookupMessage(MSI_NAVIGATION_PRINT_MAP_S), text);
-        }
-      } else if (type == NAVIGATION_OBJECT_AIRSHIP) {
-        std::sprintf(buffer, LookupMessage(MSI_NAVIGATION_PRINT_GO_S), this->nodes[this->selectedNode]->GetName());
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 0x62B0FF, 0, 0, 0);
-        std::sprintf(buffer, LookupMessage(MSI_NAVIGATION_PRINT_PLANE));
-      } else {
-        std::sprintf(buffer, LookupMessage(MSI_NAVIGATION_PRINT_WARP));
-      }
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(buffer), 0x62B0FF, 0, 0, 0);
-    }
-  }
-
-  if (mode == NAVIGATION_RESULT_DISPLAY_CHAT_AND_DIALOG || mode == NAVIGATION_RESULT_DISPLAY_DIALOG) {
-    g_windowMgr.Confirm(message.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    if (mode == NAVIGATION_RESULT_DISPLAY_UNKNOWN_4) {
-      const int count = static_cast<int>(g_navigationManager.nodes.size());
-      CNavi_Link* node = count == 0 ? nullptr : g_navigationManager.nodes[0];
-      std::string text(LookupMessage(MSI_NAVIGATION_PRINT_ITEM));
-      text += node->GetName();
-      text += " ";
-      text += node->GetLinkedName();
-      g_windowMgr.Confirm(text.c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    }
-  }
-}
-
 // OFFSET: 0x00B97FC0
 // FUNCTION: fn_19604
 std::string CNavigationManager::SelectedNodeText() {
@@ -2209,7 +2088,7 @@ void CNavigationManager::SaveSettings() {
   }
 }
 
-__forceinline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes);
+inline std::vector<unsigned char> MakeReplayTaggedRecord(std::uint16_t id, const void* data, std::uint32_t bytes);
 
 namespace {
 #pragma pack(push, 1)
