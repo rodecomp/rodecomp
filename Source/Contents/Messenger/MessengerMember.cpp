@@ -280,12 +280,6 @@ void UIFriendOptionWnd::StoreInfo() {
   }
 }
 
-// OFFSET: 0x00739330
-// FUNCTION: fn_07685
-__declspec(noinline) UIJobIconButton::UIJobIconButton() : UIBitmapButton() {
-  this->offline = 0;
-}
-
 // OFFSET: 0x00739390
 // FUNCTION: fn_49266
 // OFFSET: 0x007393E0

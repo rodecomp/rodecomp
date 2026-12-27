@@ -6,6 +6,7 @@
 #include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Resource/ResourceMgr.h"
+#include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Gauges/UIPcGage.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowId.h"
@@ -212,3 +213,10 @@ void UIDragMiniPartyWnd::SetDragStartPosition(int first, int second) {
 void UIDragMiniPartyWnd::SetGaugeValues(int current, int maximum) {
   this->gauge->SetValues(current, maximum);
 }
+
+// OFFSET: 0x00739330
+// FUNCTION: fn_07685
+UIJobIconButton::UIJobIconButton() : UIBitmapButton() {
+  this->offline = 0;
+}
+
