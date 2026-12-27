@@ -259,38 +259,6 @@ void CUIControl::LoadSkin(bool) {
 CUIVScrollBar::~CUIVScrollBar() {
 }
 
-// OFFSET: 0x009F2B70
-// FUNCTION: fn_14726
-void CUIVScrollBar::SetTotal(int value) {
-  this->total = std::max(1, value);
-  this->visible = std::min(this->visible, this->total);
-  this->maximum = this->total - this->visible;
-  this->Invalidate();
-}
-
-// OFFSET: 0x009F2E80
-// FUNCTION: fn_14732
-void CUIVScrollBar::SetVisible(int value) {
-  this->visible = std::min(value, this->total);
-  this->maximum = this->total - this->visible;
-  this->Invalidate();
-}
-
-// OFFSET: 0x009F2530
-// FUNCTION: fn_14716
-void CUIVScrollBar::SetPosition(int value) {
-  const int clamped = std::clamp(value, 0, this->maximum);
-  if (!this->dragging) {
-    this->position = clamped;
-  }
-  this->Show(this->total > this->visible);
-  this->UpdateThumb();
-  if (this->onChange) {
-    this->onChange(this->position);
-  }
-  this->Invalidate();
-}
-
 // OFFSET: 0x009F23B0
 // FUNCTION: fn_14709
 void CUIVScrollBar::OnLBtnDown(int, int y) {
@@ -514,28 +482,6 @@ void CUIVScrollBar::Resize(int width, int height) {
   this->trackLength = this->geometry.height - this->upButton->geometry.height - this->downButton->geometry.height;
 }
 
-// OFFSET: 0x009F28F0
-// FUNCTION: fn_14721
-void CUIVScrollBar::SetButtonImages(const std::string& up, const std::string& down) {
-  CBitmapRes* image = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(up));
-  if (image) {
-    this->upButton->Resize(image->image.width, image->image.height);
-    this->upButton->Move(0, 0);
-    this->upButton->SetImages(up, up, up, up);
-    this->upButton->Show(WINDOW_VISIBLE);
-  }
-
-  image = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(down));
-  if (image) {
-    this->downButton->Resize(image->image.width, image->image.height);
-    this->downButton->Move(0, this->geometry.height - image->image.height);
-    this->downButton->SetImages(down, down, down, down);
-    this->downButton->Show(WINDOW_VISIBLE);
-  }
-
-  this->Invalidate();
-}
-
 // OFFSET: 0x009F2A50
 // FUNCTION: fn_14723
 void CUIVScrollBar::SetTransparent(bool transparent) {
@@ -545,58 +491,10 @@ void CUIVScrollBar::SetTransparent(bool transparent) {
   this->thumb->transparent = transparent;
 }
 
-// OFFSET: 0x009F2BE0
-// FUNCTION: fn_14728
-void CUIVScrollBar::SetThumbImages(const std::string& top, const std::string& middle, const std::string& bottom) {
-  this->trackLength = this->geometry.height - this->downButton->geometry.height - this->upButton->geometry.height;
-  const int length = static_cast<int>((static_cast<float>(this->visible) / static_cast<float>(this->total)) * static_cast<float>(this->trackLength));
-  this->thumb->Resize(this->geometry.width, length > 1 ? length : 1);
-  this->thumb->Move(0, this->upButton->geometry.height);
-  this->thumb->Show(WINDOW_VISIBLE);
-
-  CUIThumb* bar = this->thumb;
-  bar->resizable = 1;
-  bar->topName = top;
-  bar->middleName = middle;
-  bar->bottomName = bottom;
-  bar->LoadSkin(0);
-  bar->Invalidate();
-  this->Invalidate();
-}
-
-// OFFSET: 0x009F2D00
-// FUNCTION: fn_14729
-void CUIVScrollBar::SetThumbImage(const std::string& name) {
-  this->trackLength = this->geometry.height - this->downButton->geometry.height - this->upButton->geometry.height;
-
-  CBitmapRes* image = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(name));
-  if (image) {
-    this->thumb->Resize(image->image.width, image->image.height);
-    this->thumb->Move(0, this->upButton->geometry.height);
-    this->thumb->Show(WINDOW_VISIBLE);
-
-    CUIThumb* bar = this->thumb;
-    bar->resizable = 0;
-    bar->middleName = name;
-    bar->LoadSkin(0);
-    bar->Invalidate();
-  }
-
-  this->Invalidate();
-}
-
 // OFFSET: 0x009F2E10
 // FUNCTION: fn_14730
 void CUIVScrollBar::SetThumbTooltip(const std::string& text) {
   this->thumb->tooltip = text;
-}
-
-// OFFSET: 0x009F2E40
-// FUNCTION: fn_14731
-void CUIVScrollBar::SetBackground(const std::string& name) {
-  this->backgroundName = name;
-  this->LoadSkin(0);
-  this->Invalidate();
 }
 
 // OFFSET: 0x009F2280
@@ -1201,18 +1099,6 @@ void CUIListBox<AdventureGuide::CUITab>::LoadSkin(bool resolveSkin) {
   for (AdventureGuide::CUITab* item : this->items) {
     item->SetImageResources(this->NormalImage(), this->hoverImage, this->pressedImage, this->disabledImage);
   }
-}
-
-// OFFSET: 0x009F1D40
-// FUNCTION: fn_14703
-void CUIVScrollBar::PageUp() {
-  this->SetPosition(this->position - this->step);
-}
-
-// OFFSET: 0x009F1D60
-// FUNCTION: fn_14704
-void CUIVScrollBar::PageDown() {
-  this->SetPosition(this->position + this->step);
 }
 
 // OFFSET: 0x009F1D80
