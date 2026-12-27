@@ -41,7 +41,7 @@ template PakArchiveKeyMap::~unordered_map();
 
 // OFFSET: 0x00656B60
 // FUNCTION: fn_05078
-__declspec(noinline) PakUniformRandom::PakUniformRandom(int minimum, int maximum, unsigned int seed) : m_engine(seed), m_distribution(minimum, maximum) {
+PakUniformRandom::PakUniformRandom(int minimum, int maximum, unsigned int seed) : m_engine(seed), m_distribution(minimum, maximum) {
 }
 
 // OFFSET: 0x00658FC0

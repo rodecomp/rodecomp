@@ -3,7 +3,7 @@
 #include "Render/Primitives/RenderPrimitive.h"
 #include "Render/Primitives/TextureQuad.h"
 
-__declspec(noinline) std::uint32_t DepthAlpha(float reciprocalDepth);
+std::uint32_t DepthAlpha(float reciprocalDepth);
 
 // OFFSET: 0x0055D120
 // FUNCTION: fn_45881

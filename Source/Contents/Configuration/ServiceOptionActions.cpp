@@ -69,7 +69,7 @@ extern "C" {
 #include <windows.h>
 #include <timeapi.h>
 
-__declspec(noinline) void NotifyServiceOption(bool enabled, int enabledMessage, int disabledMessage, int color);
+void NotifyServiceOption(bool enabled, int enabledMessage, int disabledMessage, int color);
 
 // OFFSET: 0x006C48C0
 // FUNCTION: fn_45461

@@ -11,7 +11,7 @@
 #include <json/value.h>
 #include <io.h>
 
-template __declspec(noinline) bool
+template bool
 std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 // OFFSET: 0x005BC230
