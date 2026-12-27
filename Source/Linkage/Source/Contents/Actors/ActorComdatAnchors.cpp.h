@@ -69,3 +69,5 @@ template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<con
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 
 template std::string& std::string::operator=(const char* const);
+
+template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);

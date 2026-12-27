@@ -166,7 +166,7 @@ constexpr void std::vector<ReplayCachedPacket,std::allocator<ReplayCachedPacket>
 #include "Contents/ClientState.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Messenger/MessengerMember.h"
-template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
+extern template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
 template <>
 template <>
