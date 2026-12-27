@@ -22,7 +22,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline int Random(int range) {
+  inline int Random(int range) {
     if (range == 0) {
       return 0;
     }
@@ -105,7 +105,7 @@ void CLevel99Orb1Effect::OnProcess() {
 
 // OFFSET: 0x00B6B960
 // FUNCTION: fn_46230
-__forceinline void CLevel99Orb1Effect::UpdateParticle(CParticle* particle) {
+inline void CLevel99Orb1Effect::UpdateParticle(CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex + particle->rowIndex * 4;
     const float speed = particle->speedParameter;
@@ -184,7 +184,7 @@ void CLevel99Orb1Effect::Render() {
 
 // OFFSET: 0x00B6BDB0
 // FUNCTION: fn_46231
-__forceinline void CLevel99Orb1Effect::RenderParticle(CParticle* particle) {
+inline void CLevel99Orb1Effect::RenderParticle(CParticle* particle) {
   if (particle) {
     for (int pass = 0; pass < 2; ++pass) {
       particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
