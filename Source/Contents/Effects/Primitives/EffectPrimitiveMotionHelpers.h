@@ -70,7 +70,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void DriftSlotAngles(EffectPrimitiveSlot& slot, int count, float rise = 1.0f, float fall = 1.0f) {
+  inline void DriftSlotAngles(EffectPrimitiveSlot& slot, int count, float rise = 1.0f, float fall = 1.0f) {
     for (int axis = 0; axis < count * 2; axis += 2) {
       if (slot.height[axis + 1] > slot.height[axis]) {
         slot.height[axis] += rise;

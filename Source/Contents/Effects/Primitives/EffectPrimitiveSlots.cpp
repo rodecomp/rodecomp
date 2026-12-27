@@ -1536,7 +1536,25 @@ bool CEffectPrim::PrimDriftingSparks() {
     ++slot.alphaB;
   }
 
-  DriftSlotAngles(slot, 3);
+  for (int axis = 0; axis < 3 * 2; axis += 2) {
+    if (slot.height[axis + 1] > slot.height[axis]) {
+      slot.height[axis] += 1.0f;
+      if (slot.height[axis] > 359.0f) {
+        slot.height[axis] = 359.0f;
+      }
+      if (slot.height[axis] > slot.height[axis + 1]) {
+        slot.height[axis + 1] = static_cast<float>(SafeRandom(static_cast<int>(slot.height[axis])));
+      }
+    } else {
+      slot.height[axis] -= 1.0f;
+      if (slot.height[axis] < 0.0f) {
+        slot.height[axis] = 0.0f;
+      }
+      if (slot.height[axis] <= slot.height[axis + 1]) {
+        slot.height[axis + 1] = static_cast<float>(359 - SafeRandom(static_cast<int>(slot.height[axis])));
+      }
+    }
+  }
 
   if ((slot.process & 1) == 0) {
     slot.height[6] += 1.0f;

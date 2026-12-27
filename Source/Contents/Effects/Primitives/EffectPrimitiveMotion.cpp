@@ -5570,7 +5570,25 @@ bool CEffectPrim::PrimDriftingOrbs() {
       ++this->slots[ec].alphaB;
     }
 
-    DriftSlotAngles(this->slots[ec], 3);
+    for (int axis = 0; axis < 3 * 2; axis += 2) {
+      if (this->slots[ec].height[axis + 1] > this->slots[ec].height[axis]) {
+        this->slots[ec].height[axis] += 1.0f;
+        if (this->slots[ec].height[axis] > 359.0f) {
+          this->slots[ec].height[axis] = 359.0f;
+        }
+        if (this->slots[ec].height[axis] > this->slots[ec].height[axis + 1]) {
+          this->slots[ec].height[axis + 1] = static_cast<float>(SafeRandom(static_cast<int>(this->slots[ec].height[axis])));
+        }
+      } else {
+        this->slots[ec].height[axis] -= 1.0f;
+        if (this->slots[ec].height[axis] < 0.0f) {
+          this->slots[ec].height[axis] = 0.0f;
+        }
+        if (this->slots[ec].height[axis] <= this->slots[ec].height[axis + 1]) {
+          this->slots[ec].height[axis + 1] = static_cast<float>(359 - SafeRandom(static_cast<int>(this->slots[ec].height[axis])));
+        }
+      }
+    }
 
     if (this->slots[ec].flag1[0] != DRIFTING_ORB_STYLE_DEFAULT && this->slots[ec].flag1[0] < DRIFTING_ORB_STYLE_ONE_EXTRA_GLOW) {
       if (this->slots[ec].flag1[0] >= DRIFTING_ORB_STYLE_FIRE) {
