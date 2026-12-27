@@ -586,11 +586,6 @@ bool GPakEx::GOST::Base::s_sTableCalculated;
 // GLOBAL: gl_25484
 unsigned int GPakEx::GOST::Base::s_sTable[4][256];
 
-// OFFSET: 0x00642A60
-// FUNCTION: fn_04823
-GPakEx::BlockCipher::~BlockCipher() {
-}
-
 // OFFSET: 0x00642B80
 // FUNCTION: fn_04827
 unsigned int GPakEx::BlockCipher::AdvancedProcessBlocks(
@@ -853,24 +848,6 @@ void GPakEx::CipherModeBase::SetKey(std::span<const std::uint8_t> key) {
 __declspec(noinline) void GPakEx::CipherModeBase::SetKeyWithIV(std::span<const std::uint8_t> key, std::span<const std::uint8_t> iv) {
   this->m_cipher->SetKey(key);
   this->ResetIV(iv);
-}
-
-// OFFSET: 0x006434B0
-// FUNCTION: fn_04838
-void GPakEx::XorBuffers(std::uint8_t* output, const std::uint8_t* input, const std::uint8_t* mask, unsigned int length) {
-  while (length >= 16) {
-    _mm_storeu_si128(
-      reinterpret_cast<__m128i*>(output),
-      _mm_xor_si128(_mm_loadu_si128(reinterpret_cast<const __m128i*>(input)), _mm_loadu_si128(reinterpret_cast<const __m128i*>(mask)))
-    );
-    output += 16;
-    input += 16;
-    mask += 16;
-    length -= 16;
-  }
-  for (unsigned int i = 0; i < length; ++i) {
-    output[i] = input[i] ^ mask[i];
-  }
 }
 
 // OFFSET: 0x00643600

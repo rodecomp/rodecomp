@@ -20,7 +20,7 @@ namespace GPakEx {
     return pointer ? pointer + offset : nullptr;
   }
 
-  __declspec(noinline) void XorBuffers(std::uint8_t* output, const std::uint8_t* input, const std::uint8_t* mask, unsigned int length);
+  void XorBuffers(std::uint8_t* output, const std::uint8_t* input, const std::uint8_t* mask, unsigned int length);
   void XorBuffers(std::uint8_t* buffer, const std::uint8_t* mask, unsigned int length);
   void ByteReverse(std::uint32_t* output, const std::uint32_t* input, unsigned int byteCount);
 
@@ -131,7 +131,7 @@ namespace GPakEx {
       InBlockIsCounter = 4,
     };
 
-    __declspec(noinline) virtual ~BlockCipher();
+    virtual ~BlockCipher();
     virtual bool IsForwardTransformation() const = 0;
     virtual unsigned int BlockSize() const = 0;
     virtual unsigned int KeyLength() const = 0;
