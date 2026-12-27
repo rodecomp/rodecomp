@@ -899,7 +899,7 @@ bool CCashEmotionMgr::AddEmotion(int packId, int emotionId, const char* name, in
 
 // OFFSET: 0x0059BB20
 // FUNCTION: fn_48924
-__forceinline void CCashEmotionMgr::AddSearchKey(int packId, int emotionId, const char* key) {
+void CCashEmotionMgr::AddSearchKey(int packId, int emotionId, const char* key) {
   if (!key || std::strlen(key) == 0) {
     return;
   }
@@ -923,7 +923,13 @@ void CCashEmotionMgr::InsertEmotion(const int packId, const int emotionId, int a
   std::string name = FormatOwnedString("%s_%s", baseName, packName);
   this->AddEmotion(packId, emotionId, name.c_str(), actionIndex, frameIndex, actFile, sprFile);
 
-  this->AddSearchKey(packId, emotionId, name.c_str());
+  auto addSearchKey = [this](int packId, int emotionId, const char* key) {
+    if (!key || std::strlen(key) == 0) {
+      return;
+    }
+    this->m_searchIndex.try_emplace(key, packId, emotionId);
+  };
+  addSearchKey(packId, emotionId, name.c_str());
 
   if (std::strlen(baseName) > 1) {
     this->AddShortcut(baseName + 1, packId, emotionId);
