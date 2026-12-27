@@ -11,24 +11,6 @@ int CWebBrowser::AuxiliaryHeight() {
   return 0;
 }
 
-// OFFSET: 0x00AB3060
-// FUNCTION: fn_17421
-void CWebBrowser::Resize(int requestedWidth, int requestedHeight) {
-  if (!this->browser) {
-    return;
-  }
-
-  this->width = this->screenWidth != requestedWidth ? requestedWidth : requestedWidth - 1;
-  const int height = this->screenHeight != requestedHeight ? requestedHeight : requestedHeight - 1;
-  this->height = height - this->AuxiliaryHeight();
-  this->browser->put_Width(this->width);
-  this->browser->put_Height(this->height);
-
-  if (this->rebar) {
-    SetWindowPos(this->rebar, nullptr, 0, 0, requestedWidth, requestedHeight, SWP_NOMOVE);
-  }
-}
-
 // OFFSET: 0x00AB3120
 // FUNCTION: fn_17422
 void CWebBrowser::ShowAuxiliary(unsigned char value) {
