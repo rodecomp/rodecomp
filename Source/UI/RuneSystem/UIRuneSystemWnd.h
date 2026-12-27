@@ -171,7 +171,7 @@ public:
   void Paint() override;
   void AddLine(std::string text, std::uint32_t color, bool bold);
   void ClearLines();
-  __forceinline void UpdateScroll();
+  void UpdateScroll();
 
   /* 00C0 */ std::vector<RuneSetInfoLine> m_lines;
 };
