@@ -214,15 +214,6 @@ struct SaktestexeProcessName {
   EncryptedName<15, 0x0F0F8B6B8F9D19D1ULL>& operator()() const;
 };
 
-// INLINED
-static __forceinline void ToUpperName(char* name) {
-  for (char* cursor = name; *cursor; ++cursor) {
-    if (islower(*cursor)) {
-      *cursor -= 'a' - 'A';
-    }
-  }
-}
-
 // OFFSET: 0x00E599D0
 // FUNCTION: fn_46733
 static bool CheckClientProcess9x() {
@@ -260,7 +251,11 @@ static bool CheckClientProcess9x() {
           }
 
           std::strcpy(name, &entry.szExeFile[start]);
-          ToUpperName(name);
+          for (char* cursor = name; *cursor; ++cursor) {
+            if (islower(*cursor)) {
+              *cursor -= 'a' - 'A';
+            }
+          }
           puts(name);
           if (std::strcmp(name, RagexeProcessName()().Text()) == 0 || std::strcmp(name, SakexeProcessName()().Text()) == 0 ||
               std::strcmp(name, RagexereProcessName()().Text()) == 0 || std::strcmp(name, RagtestexeProcessName()().Text()) == 0 ||
@@ -312,7 +307,11 @@ static bool CheckClientProcessNT() {
         HMODULE module;
         if (process && enumProcessModules(process, &module, sizeof(module), &needed)) {
           getModuleBaseName(process, module, name, MAX_PATH);
-          ToUpperName(name);
+          for (char* cursor = name; *cursor; ++cursor) {
+            if (islower(*cursor)) {
+              *cursor -= 'a' - 'A';
+            }
+          }
           puts(name);
           if (std::strcmp(name, RagexeModuleName()().Text()) == 0 || std::strcmp(name, SakexeModuleName()().Text()) == 0 ||
               std::strcmp(name, RagexereModuleName()().Text()) == 0) {
