@@ -31,7 +31,7 @@ void CScatterEffect::Close() {
 
 // OFFSET: 0x00B76020
 // FUNCTION: fn_46190
-__forceinline void CScatterEffect::InitializeParticle(CSpriteParticle* particle) {
+void CScatterEffect::InitializeParticle(CSpriteParticle* particle) {
   if (particle && this->id == EF_KO_HUUMARANKA) {
     this->effectLifetime = 300;
     particle->SetSprite("이팩트\\sakura01.spr");
@@ -79,7 +79,7 @@ bool CScatterEffect::IsAlive() {
 
 // OFFSET: 0x00B76280
 // FUNCTION: fn_46191
-__forceinline void CScatterEffect::UpdateParticle(CSpriteParticle* particle) {
+void CScatterEffect::UpdateParticle(CSpriteParticle* particle) {
   if (particle) {
     particle->alpha = std::ranges::max(particle->alpha - 3, 0);
 
@@ -113,7 +113,7 @@ void CScatterEffect::OnProcess() {
 
 // OFFSET: 0x00B763C0
 // FUNCTION: fn_46192
-__forceinline void CScatterEffect::RenderParticle(CSpriteParticle* particle) {
+void CScatterEffect::RenderParticle(CSpriteParticle* particle) {
   if (particle) {
     particle->Draw(1);
   }
