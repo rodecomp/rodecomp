@@ -89,7 +89,7 @@ bool CStormCannonEffect::IsAlive() {
 
 // OFFSET: 0x0072D4B0
 // FUNCTION: fn_46080
-__forceinline void CStormCannonEffect::UpdateEmitter(CEZ2STRParticle* emitter) {
+void CStormCannonEffect::UpdateEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->m_alpha = static_cast<float>(this->Alpha() / 255.0);
     const vector3d position = {this->positionVector.x - 1.5f, this->positionVector.y - 17.0f, this->positionVector.z + 0.0f};
@@ -117,7 +117,7 @@ void CStormCannonEffect::OnProcess() {
 
 // OFFSET: 0x0072D590
 // FUNCTION: fn_46081
-__forceinline void CStormCannonEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CStormCannonEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
