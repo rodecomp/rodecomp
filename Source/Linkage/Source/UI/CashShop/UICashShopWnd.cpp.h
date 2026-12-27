@@ -57,8 +57,8 @@
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
-template __declspec(noinline) void std::_Destroy_range<std::allocator<std::pair<std::string, std::string>>>(
+template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+extern template void std::_Destroy_range<std::allocator<std::pair<std::string, std::string>>>(
   std::pair<std::string, std::string>*, std::pair<std::string, std::string>* const, std::allocator<std::pair<std::string, std::string>>&
 ) noexcept;
 
@@ -280,4 +280,4 @@ inline void std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::clear() noexcept {
   _My_data._Myhead->_Prev = _My_data._Myhead;
   _My_data._Mysize = 0;
 }
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
