@@ -53,7 +53,7 @@ public:
     void operator()(const std::pair<const std::string, EZ2STREffectRecord>& entry) const;
   };
 
-  __declspec(noinline) EZ2STREffectInfo* FindById(int id);
+  EZ2STREffectInfo* FindById(int id);
   int EffectId(const std::string& name);
   std::vector<unsigned int> EffectIds();
   std::string EffectName(int id);

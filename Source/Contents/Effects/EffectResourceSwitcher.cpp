@@ -565,18 +565,6 @@ void CEZ2STREffectMgr::InfoInserter::operator()(const std::pair<const std::strin
   this->manager->effects.insert(std::pair<const std::string, EZ2STREffectInfo>(key, info));
 }
 
-// OFFSET: 0x00700A10
-// FUNCTION: fn_06988
-EZ2STREffectInfo* CEZ2STREffectMgr::FindById(int id) {
-  auto it = this->effects.cbegin();
-  const auto end = this->effects.cend();
-  while (it != end && id != it->second.id + 10000) {
-    ++it;
-  }
-
-  return it != end ? const_cast<EZ2STREffectInfo*>(&it->second) : nullptr;
-}
-
 // OFFSET: 0x00700A90
 // FUNCTION: fn_06989
 int CEZ2STREffectMgr::EffectId(const std::string& name) {
