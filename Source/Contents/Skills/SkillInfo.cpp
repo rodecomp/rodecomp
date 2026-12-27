@@ -537,12 +537,6 @@ CSkillInfo::CSkillInfo(const CSkillInfo& other)
 // FUNCTION: fn_08312
 CSkillInfo::~CSkillInfo() = default;
 
-// OFFSET: 0x00774710
-// FUNCTION: fn_08325
-bool CSkillInfo::IsValid(const CSkillInfo& skill) {
-  return skill.available != 0 && skill.level != 0;
-}
-
 // OFFSET: 0x00776540
 // FUNCTION: fn_08348
 int CSkillAction_SHC_IMPACT_CRATER::GetSkillAttackMotion() {

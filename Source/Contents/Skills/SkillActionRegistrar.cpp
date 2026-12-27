@@ -13,3 +13,10 @@ EfstActionRegistrar::EfstActionRegistrar(int efstId, std::function<CEfstAction*(
 SkillActionRegistrar::SkillActionRegistrar(int skillId, std::function<CSkillAction*()> factory) {
   CSkillActionMgr::GetInstance()->RegisterSkillAction(skillId, factory);
 }
+
+// OFFSET: 0x00774710
+// FUNCTION: fn_08325
+bool CSkillInfo::IsValid(const CSkillInfo& skill) {
+  return skill.available != 0 && skill.level != 0;
+}
+
