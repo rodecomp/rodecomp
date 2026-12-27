@@ -141,7 +141,7 @@ void CCommonFloorEffect::OnProcess() {
 
 // OFFSET: 0x006FDF20
 // FUNCTION: fn_46140
-__forceinline void CCommonFloorEffect::UpdateParticle(CParticle* particle) {
+void CCommonFloorEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     int angle = static_cast<int>(particle->speedParameter + particle->angle);
     if (angle >= 360) {
