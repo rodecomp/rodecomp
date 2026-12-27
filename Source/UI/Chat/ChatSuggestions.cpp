@@ -116,7 +116,7 @@ void UISubChatHisWnd::ApplyButtonLayout() {
 
 namespace {
 // INLINED
-__forceinline void LayoutInputEdits(UINewChatWnd* wnd, UIWindow& chat) {
+void LayoutInputEdits(UINewChatWnd* wnd, UIWindow& chat) {
   wnd->m_whisperEdit->Move(6, chat.geometry.height - wnd->m_inputAreaHeight + 4);
   wnd->m_chatEdit->Move(110, chat.geometry.height - wnd->m_inputAreaHeight + 4);
   UIWindow* child = wnd->m_inputResizer;
