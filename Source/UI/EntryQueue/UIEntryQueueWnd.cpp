@@ -77,11 +77,6 @@ int UIEntryQueueHelpWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
   return 0;
 }
 
-// OFFSET: 0x00BA42E0
-// FUNCTION: fn_19684
-__declspec(noinline) UIEntryQueueListBox::UIEntryQueueListBox() : UIListBox() {
-}
-
 // OFFSET: 0x00BA4370
 // FUNCTION: fn_46368
 UIEntryQueueListBox::~UIEntryQueueListBox() {

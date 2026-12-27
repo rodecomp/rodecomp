@@ -12,6 +12,7 @@
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UIComboBox.h"
 #include "UI/Lists/UIListBox.h"
+#include "UI/EntryQueue/UIEntryQueueWnd.h"
 #include "UI/Lists/UIListBoxID.h"
 #include "UI/Lists/UIMemberListBox.h"
 #include "Render/Text/FontCache.h"
@@ -594,3 +595,9 @@ void UIListBox2::SetFont(int family, int height, unsigned char boldValue, unsign
   this->italic = italicValue;
   this->Invalidate();
 }
+
+// OFFSET: 0x00BA42E0
+// FUNCTION: fn_19684
+UIEntryQueueListBox::UIEntryQueueListBox() : UIListBox() {
+}
+

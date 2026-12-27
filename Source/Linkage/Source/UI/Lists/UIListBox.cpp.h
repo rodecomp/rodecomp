@@ -13,6 +13,7 @@
 #include "UI/Text/ColoredText.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UIListBox.h"
+#include "UI/EntryQueue/UIEntryQueueWnd.h"
 #include "UI/Lists/UIListBoxID.h"
 #include "UI/Lists/UIMemberListBox.h"
 #include "Render/Text/FontCache.h"
