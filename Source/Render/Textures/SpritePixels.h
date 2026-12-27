@@ -45,7 +45,7 @@ struct SpriteRleImage {
   SpriteRleImage() : width(0), height(0), doubleWidth(0), doubleHeight(0), surface(nullptr), runs(nullptr) {}
 };
 
-__declspec(noinline) void DecodeSprite(const SpriteRleImage& image, const std::uint32_t* palette, void* pixels, int pitch);
+void DecodeSprite(const SpriteRleImage& image, const std::uint32_t* palette, void* pixels, int pitch);
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(offsetof(SpriteFrameCell, imageType) == 0x20);
 static_assert(sizeof(SpriteRleImage) == 0x10);
