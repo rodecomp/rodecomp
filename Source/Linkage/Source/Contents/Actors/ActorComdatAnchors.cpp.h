@@ -67,3 +67,5 @@ template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<con
 #include "Contents/Actors/ActorNameCard.h"
 #include "Contents/Effects/Core/EffectMemoryPool.h"
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
+
+template std::string& std::string::operator=(const char* const);
