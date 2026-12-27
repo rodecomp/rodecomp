@@ -15,7 +15,7 @@ extern "C" {
 #include <new>
 #include <windows.h>
 
-template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+extern template std::string std::operator+(std::string&&, const char* const);
 
 
 template <>
@@ -110,4 +110,4 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,CItemInf
   return _Newnode;
 }
 #include <string>
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
