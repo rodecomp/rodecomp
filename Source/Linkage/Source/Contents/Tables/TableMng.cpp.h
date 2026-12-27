@@ -46,7 +46,7 @@ constexpr void std::vector<YExcel::Worksheet::CellTable::RowBlock,std::allocator
   }
 }
 
-template __declspec(noinline) void std::_Destroy_range<std::allocator<YExcel::BasicExcelCell>>(YExcel::BasicExcelCell*, YExcel::BasicExcelCell* const, std::allocator<YExcel::BasicExcelCell>&) noexcept;
+extern template void std::_Destroy_range<std::allocator<YExcel::BasicExcelCell>>(YExcel::BasicExcelCell*, YExcel::BasicExcelCell* const, std::allocator<YExcel::BasicExcelCell>&) noexcept;
 
 template <>
 // OFFSET: 0x00CA0EB0
@@ -67,8 +67,8 @@ constexpr void std::vector<YExcel::BasicExcelCell,std::allocator<YExcel::BasicEx
   }
 }
 
-template __declspec(noinline) void std::vector<YExcel::BasicExcelCell>::_Tidy() noexcept;
-template __declspec(noinline) void std::vector<std::vector<YExcel::BasicExcelCell>>::_Tidy() noexcept;
+extern template void std::vector<YExcel::BasicExcelCell>::_Tidy() noexcept;
+extern template void std::vector<std::vector<YExcel::BasicExcelCell>>::_Tidy() noexcept;
 // OFFSET: 0x00C88D20
 // FUNCTION: fn_20549
 template <>
