@@ -10,7 +10,7 @@ class RenderPrimitivePool {
 
 public:
   // INLINED
-  __forceinline RenderPrimitivePool() {
+  RenderPrimitivePool() {
     this->m_current = this->m_commands.begin();
   }
 
