@@ -1,4 +1,5 @@
 #include "UI/Lists/TableBox.h"
+#include "UI/Lists/UIThumb.h"
 #include "Resource/ResourceMgr.h"
 #include "UI/Lists/UIVScrollBar.h"
 
@@ -180,5 +181,25 @@ int UIListBox::LineAt(int x, int y) const {
 
   const int index = (this->topLine + y / this->lineHeight);
   return index >= 0 && static_cast<unsigned>(index) < this->lines.size() ? index : -1;
+}
+
+// OFFSET: 0x009F2A90
+// FUNCTION: fn_14724
+void CUIThumb::SetImages(const std::string& top, const std::string& middle, const std::string& bottom) {
+  this->resizable = 1;
+  this->topName = top;
+  this->middleName = middle;
+  this->bottomName = bottom;
+  this->LoadSkin(0);
+  this->Invalidate();
+}
+
+// OFFSET: 0x009F2B20
+// FUNCTION: fn_14725
+void CUIThumb::SetImage(const std::string& name) {
+  this->resizable = 0;
+  this->middleName = name;
+  this->LoadSkin(0);
+  this->Invalidate();
 }
 

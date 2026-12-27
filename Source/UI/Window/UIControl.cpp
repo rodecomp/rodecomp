@@ -399,26 +399,6 @@ void CUIVScrollBar::OnWheel(int value) {
   this->SetPosition(value > 0 ? this->position - this->step : this->step + this->position);
 }
 
-// OFFSET: 0x009F2A90
-// FUNCTION: fn_14724
-void CUIThumb::SetImages(const std::string& top, const std::string& middle, const std::string& bottom) {
-  this->resizable = 1;
-  this->topName = top;
-  this->middleName = middle;
-  this->bottomName = bottom;
-  this->LoadSkin(0);
-  this->Invalidate();
-}
-
-// OFFSET: 0x009F2B20
-// FUNCTION: fn_14725
-void CUIThumb::SetImage(const std::string& name) {
-  this->resizable = 0;
-  this->middleName = name;
-  this->LoadSkin(0);
-  this->Invalidate();
-}
-
 // OFFSET: 0x009F2BC0
 // FUNCTION: fn_14727
 void CUIVScrollBar::Show(int visible) {
