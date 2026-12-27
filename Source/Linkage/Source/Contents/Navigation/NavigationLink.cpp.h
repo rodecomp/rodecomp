@@ -103,7 +103,7 @@ template <>
 template <>
 // OFFSET: 0x00B8B090
 // FUNCTION: fn_19407
-constexpr auto std::vector<NavigationTarget,std::allocator<NavigationTarget> >::_Emplace_reallocate<NavigationTarget const &>(const pointer _Whereptr, NavigationTarget const & _Val) -> pointer {
+constexpr auto std::vector<NavigationTarget>::_Emplace_reallocate<const NavigationTarget&>(const pointer _Whereptr, const value_type& _Val) -> pointer {
   _Alty& _Al = _Getal();
   auto& _My_data = _Mypair._Myval2;
   pointer& _Myfirst = _My_data._Myfirst;
@@ -122,7 +122,7 @@ constexpr auto std::vector<NavigationTarget,std::allocator<NavigationTarget> >::
   pointer _Constructed_first = _Constructed_last;
 
   _TRY_BEGIN
-  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<NavigationTarget const &>(_Val));
+  _Alty_traits::construct(_Al, std::_Unfancy(_Newvec + _Whereoff), std::forward<const value_type&>(_Val));
   _Constructed_first = _Newvec + _Whereoff;
 
   if (_Whereptr == _Mylast) {
