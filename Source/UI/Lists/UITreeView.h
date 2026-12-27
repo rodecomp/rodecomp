@@ -14,7 +14,7 @@ class UITVTextButton;
 
 struct UITreeNode {
 #ifdef UITREEVIEW_NODE_DESTRUCTOR
-  __declspec(noinline) ~UITreeNode() = default;
+  ~UITreeNode() = default;
 #endif
   /* 0000 */ int id;
   /* 0004 */ int expanded;

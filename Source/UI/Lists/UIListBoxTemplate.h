@@ -17,7 +17,7 @@
 
 class CUIListItem : public CUIControl {
 public:
-  __declspec(noinline) CUIListItem();
+  CUIListItem();
   ~CUIListItem() override;
 
   void OnLBtnDown(int x, int y) override;
@@ -29,7 +29,7 @@ public:
   virtual void SetHighlighted(bool highlighted);
   virtual void SetFrozen(bool frozen);
   void ChangeState(int state);
-  __declspec(noinline) void SetImageResources(CBitmapRes* normal, CBitmapRes* hover, CBitmapRes* pressed, CBitmapRes* disabled);
+  void SetImageResources(CBitmapRes* normal, CBitmapRes* hover, CBitmapRes* pressed, CBitmapRes* disabled);
   // INLINED
   void SetOnHover(std::function<void(CUIListItem*)> callback) { this->onHover = callback; }
   // INLINED
@@ -112,7 +112,7 @@ public:
 
 class CUIMonsterInfo : public CUIListItem {
 public:
-  __declspec(noinline) CUIMonsterInfo();
+  CUIMonsterInfo();
   ~CUIMonsterInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -147,7 +147,7 @@ public:
 
 class CUITabInfo : public CUIListItem {
 public:
-  __declspec(noinline) CUITabInfo();
+  CUITabInfo();
   ~CUITabInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;

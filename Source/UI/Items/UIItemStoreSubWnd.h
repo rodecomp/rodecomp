@@ -24,7 +24,7 @@ public:
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
 
-  __declspec(noinline) ITEM_INFO GetItemAt(int x, int y);
+  ITEM_INFO GetItemAt(int x, int y);
   void SetTabIndex(int index);
   void SetTitle(std::string title);
   bool Sort2();
