@@ -208,7 +208,7 @@ __forceinline static float MsgEffectDriftDirection(CMsgEffect* effect) {
 }
 
 // INLINED
-__forceinline static void MsgEffectDriftHeight(CMsgEffect* effect, float elapsed) {
+static void MsgEffectDriftHeight(CMsgEffect* effect, float elapsed) {
   float height = effect->m_baseY + 8.0f - (2.0f - elapsed / 30.0f) * elapsed + effect->m_drift.y;
   effect->placement.position.y = height;
   if (height > 0.0f) {
