@@ -23,7 +23,7 @@ static bool AreaContains(int left, int top, int right, int bottom, int x, int y)
 
 // OFFSET: 0x00612DF0
 // FUNCTION: fn_46304
-__forceinline CWorldViewMap::CWorldViewMap(int mapId, WorldViewArea bounds, const char* mapName, const char* mapDisplayName) {
+CWorldViewMap::CWorldViewMap(int mapId, WorldViewArea bounds, const char* mapName, const char* mapDisplayName) {
   if (mapName) {
     this->name = mapName;
   }
@@ -72,7 +72,7 @@ CWorldViewField* CWorldViewMap::FieldAt(int x, int y) {
 
 // OFFSET: 0x00613EB0
 // FUNCTION: fn_46309
-__forceinline bool CWorldViewMap::Contains(int x, int y) const {
+bool CWorldViewMap::Contains(int x, int y) const {
   return AreaContains(this->left, this->top, this->right, this->bottom, x, y);
 }
 
@@ -127,7 +127,7 @@ CWorldViewField::CWorldViewField(WorldViewArea area, const char* name, const cha
 
 // OFFSET: 0x006138F0
 // FUNCTION: fn_46317
-__forceinline void CWorldViewWorld::ClearMaps() {
+void CWorldViewWorld::ClearMaps() {
   for (std::vector<CWorldViewMap*>::iterator it = this->maps.begin(); it != this->maps.end(); ++it) {
     delete *it;
   }
