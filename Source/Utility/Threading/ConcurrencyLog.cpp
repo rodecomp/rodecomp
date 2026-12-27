@@ -71,71 +71,6 @@ bool WriteLogLine(LogWriter* writer, const char* format, ...) {
   return true;
 }
 
-// INLINED
-static __forceinline void DecodeText(char* text) {
-  int key = text[1];
-  key *= 3;
-  text[2] = static_cast<char>((key + 0x65) ^ text[2]);
-  ++key;
-  key *= 3;
-  text[3] = static_cast<char>((key + 0x65) ^ text[3]);
-  ++key;
-  const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
-
-  for (int index = 0; index < length; ++index) {
-    key *= 3;
-    text[index] = static_cast<char>((key + 0x65) ^ text[index + 4]);
-    ++key;
-  }
-  text[length] = '\0';
-}
-
-// INLINED
-static __forceinline int FindTextSlot() {
-  int slot = 0;
-  const DWORD threadId = GetCurrentThreadId();
-  for (int index = 1; index < 20; ++index) {
-    if (g_logTextThreadIds[index] == threadId) {
-      slot = index;
-      break;
-    }
-  }
-  if (slot == 0 && g_logTextSlotCount < 19) {
-    g_logTextThreadIds[++g_logTextSlotCount] = threadId;
-    slot = g_logTextSlotCount;
-  }
-  return slot;
-}
-
-// INLINED
-static __forceinline void EncodeText(char* output) {
-  char plain[2048];
-  lstrcpynA(plain, output, sizeof(plain));
-  const int length = lstrlenA(plain);
-  if (length != 0) {
-    int out = 4;
-    output[0] = 1;
-    int key = reinterpret_cast<std::uintptr_t>(plain) & 0xFF;
-    output[1] = static_cast<char>(key);
-    key *= 3;
-    const int lengthKey = key + 0x65;
-    ++key;
-    key *= 3;
-    const int lowKey = key + 0x65;
-    ++key;
-    for (int index = 0; index < length; ++index) {
-      key *= 3;
-      output[out] = static_cast<char>((key + 0x65) ^ plain[index]);
-      ++key;
-      ++out;
-    }
-    output[out] = '\0';
-    const int written = out - 4;
-    output[2] = static_cast<char>(written >> 8 ^ lengthKey);
-    output[3] = static_cast<char>(written ^ lowKey);
-  }
-}
-
 // OFFSET: 0x00E939A0
 // FUNCTION: fn_52938
 int IsWindowSlotActive(unsigned int slot) {
@@ -156,13 +91,68 @@ char* DecodeThreadText(char* text) {
     return text;
   }
 
-  DecodeText(text);
+  {
+  int key = text[1];
+  key *= 3;
+  text[2] = static_cast<char>((key + 0x65) ^ text[2]);
+  ++key;
+  key *= 3;
+  text[3] = static_cast<char>((key + 0x65) ^ text[3]);
+  ++key;
+  const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
 
-  const int slot = FindTextSlot();
+  for (int index = 0; index < length; ++index) {
+    key *= 3;
+    text[index] = static_cast<char>((key + 0x65) ^ text[index + 4]);
+    ++key;
+  }
+  text[length] = '\0';
+  }
+
+  int slot = 0;
+  {
+  const DWORD threadId = GetCurrentThreadId();
+  for (int index = 1; index < 20; ++index) {
+    if (g_logTextThreadIds[index] == threadId) {
+      slot = index;
+      break;
+    }
+  }
+  if (slot == 0 && g_logTextSlotCount < 19) {
+    g_logTextThreadIds[++g_logTextSlotCount] = threadId;
+    slot = g_logTextSlotCount;
+  }
+  }
   char* previous = g_logTextSlots[slot];
   g_logTextSlots[slot] = text;
   if (previous != nullptr && previous != text && *text != 1 && *previous != 1) {
-    EncodeText(previous);
+    {
+    char plain[2048];
+    lstrcpynA(plain, previous, sizeof(plain));
+    const int length = lstrlenA(plain);
+    if (length != 0) {
+      int out = 4;
+      previous[0] = 1;
+      int key = reinterpret_cast<std::uintptr_t>(plain) & 0xFF;
+      previous[1] = static_cast<char>(key);
+      key *= 3;
+      const int lengthKey = key + 0x65;
+      ++key;
+      key *= 3;
+      const int lowKey = key + 0x65;
+      ++key;
+      for (int index = 0; index < length; ++index) {
+        key *= 3;
+        previous[out] = static_cast<char>((key + 0x65) ^ plain[index]);
+        ++key;
+        ++out;
+      }
+      previous[out] = '\0';
+      const int written = out - 4;
+      previous[2] = static_cast<char>(written >> 8 ^ lengthKey);
+      previous[3] = static_cast<char>(written ^ lowKey);
+    }
+    }
   }
   return text;
 }
@@ -175,7 +165,23 @@ __declspec(noinline) char* DecodeNarrowText(char* text) {
     EnterCriticalSection(lock);
   }
   if (text != nullptr && *text == 1) {
-    DecodeText(text);
+    {
+    int key = text[1];
+    key *= 3;
+    text[2] = static_cast<char>((key + 0x65) ^ text[2]);
+    ++key;
+    key *= 3;
+    text[3] = static_cast<char>((key + 0x65) ^ text[3]);
+    ++key;
+    const int length = (static_cast<unsigned char>(text[2]) << 8) | static_cast<unsigned char>(text[3]);
+
+    for (int index = 0; index < length; ++index) {
+      key *= 3;
+      text[index] = static_cast<char>((key + 0x65) ^ text[index + 4]);
+      ++key;
+    }
+    text[length] = '\0';
+    }
   }
   if (lock->initialized != 0) {
     LeaveCriticalSection(lock);
