@@ -7790,7 +7790,7 @@ int UIItemStoreSubWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 }
 
 // INLINED
-static __forceinline void ScanItemStoreReplay(UIItemStoreWnd& wnd, std::intptr_t a, std::intptr_t b) {
+static inline void ScanItemStoreReplay(UIItemStoreWnd& wnd, std::intptr_t a, std::intptr_t b) {
   const auto* bytes = reinterpret_cast<const unsigned char*>(a);
   ReplayTaggedRecordHeader header;
   header = *reinterpret_cast<const ReplayTaggedRecordHeader*>(bytes);
