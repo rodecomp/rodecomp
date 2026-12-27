@@ -9,7 +9,7 @@ class CActorNameCard;
 
 class UINameBalloonText : public UIBalloonText {
 public:
-  __declspec(noinline) UINameBalloonText();
+  UINameBalloonText();
   ~UINameBalloonText() override;
   void OnProcess() override;
   void Paint() override;

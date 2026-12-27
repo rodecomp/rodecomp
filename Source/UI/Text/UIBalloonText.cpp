@@ -307,15 +307,6 @@ void UIVerticalNameBalloonText::SetIcon(const char* name) {
   this->Invalidate();
 }
 
-// OFFSET: 0x0084FED0
-// FUNCTION: fn_10668
-UINameBalloonText::UINameBalloonText() : UIBalloonText(), monsterType(MONSTER_BALLOON_NO_ICON), framed(0) {
-  this->m_textColor = 0xFFFFFF;
-  this->m_outlineColor = 0;
-  this->nameWidth = 0;
-  this->textFlags = 0;
-}
-
 // OFFSET: 0x00CCDFF0
 // FUNCTION: fn_21219
 UIVerticalNameBalloonText::UIVerticalNameBalloonText() : UINameBalloonText() {

@@ -1,4 +1,5 @@
 #include "UI/Text/UICharInfoBalloonText.h"
+#include "UI/Text/UINameBalloonText.h"
 #include "UI/Text/ColoredText.h"
 
 // OFFSET: 0x0092BCE0
@@ -27,3 +28,13 @@ void UICharInfoBalloonText::Paint() {
 // OFFSET: 0x00914000
 // FUNCTION: fn_51312
 UICharInfoBalloonText::~UICharInfoBalloonText() = default;
+
+// OFFSET: 0x0084FED0
+// FUNCTION: fn_10668
+UINameBalloonText::UINameBalloonText() : UIBalloonText(), monsterType(MONSTER_BALLOON_NO_ICON), framed(0) {
+  this->m_textColor = 0xFFFFFF;
+  this->m_outlineColor = 0;
+  this->nameWidth = 0;
+  this->textFlags = 0;
+}
+
