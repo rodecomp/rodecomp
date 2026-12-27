@@ -30,7 +30,7 @@ enum RenewQuestListType : int {
 namespace RenewQuestUI {
 class CUIQuestItem : public CUIListItem {
 public:
-  __declspec(noinline) CUIQuestItem();
+  CUIQuestItem();
   ~CUIQuestItem() override;
 
   void OnCreate(int width, int height) override;
@@ -60,7 +60,7 @@ public:
 
 class CUIQuestList : public CUIControl {
 public:
-  __declspec(noinline) CUIQuestList();
+  CUIQuestList();
   ~CUIQuestList() override;
   void OnCreate(int width, int height) override;
   void Paint() override;
@@ -75,7 +75,7 @@ public:
 
 class CUIRenewQuestUI : public CUIFrameWnd {
 public:
-  __declspec(noinline) CUIRenewQuestUI();
+  CUIRenewQuestUI();
   ~CUIRenewQuestUI() override;
 
   void OnCreate(int width, int height) override;

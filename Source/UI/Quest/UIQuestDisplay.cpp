@@ -3,6 +3,7 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Quest/UIQuestDisplay.h"
+#include "UI/Quest/UIRenewQuestUI.h"
 #include "UI/Quest/UIRenewQuestWnd.h"
 #include "Client/Input/Mouse.h"
 #include "Contents/Tables/MessageTable.h"
@@ -310,4 +311,33 @@ void UINpcSprWnd::SetDestination(std::string mapName, int x, int y) {
 UIRenewQuestScrollBar::UIRenewQuestScrollBar() : UIScrollBar() {
   this->arrowLength = 3;
   this->thickness = 7;
+}
+
+// OFFSET: 0x00A659B0
+// FUNCTION: fn_16597
+RenewQuestUI::CUIQuestItem::CUIQuestItem()
+    : CUIListItem(), icon(nullptr), titleText(nullptr), descriptionText(nullptr), simpleViewCheckBox(nullptr), activeCheckBox(nullptr),
+      questType(RENEW_QUEST_LIST_PROGRESS), questId(0), pressed(0), baseX(0), baseY(0) {
+}
+
+// OFFSET: 0x00A65A70
+// FUNCTION: fn_16598
+RenewQuestUI::CUIQuestList::CUIQuestList() : CUIControl(), list(nullptr), type(RENEW_QUEST_LIST_PROGRESS) {
+}
+
+// OFFSET: 0x00A65AF0
+// FUNCTION: fn_16599
+CUIRenewQuestUI::CUIRenewQuestUI()
+    : tab(nullptr), checkBox(nullptr), filterLabel(nullptr), closeButton(nullptr), questLists(), searchBackground(nullptr), filterPanel(nullptr),
+      searchEdit(nullptr), searchButton(nullptr), filter(QUEST_FILTER_ALL), searchText(),
+      titleBar(nullptr), background(nullptr) {
+}
+
+// OFFSET: 0x00A65DB0
+// FUNCTION: fn_48398
+// OFFSET: 0x00A65F20
+// FUNCTION: fn_16603
+CUIRenewQuestUI::~CUIRenewQuestUI() {
+  g_windowMgr.CloseWindow(WID_RECOMMENDEDQUESTINFO);
+  g_windowMgr.CloseWindow(WID_ONGOINGQUESTINFO);
 }

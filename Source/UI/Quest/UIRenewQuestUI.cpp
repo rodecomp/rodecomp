@@ -171,15 +171,6 @@ void CQuestItemSelector::Select(CUIListItem* const& item) {
 }
 
 
-// OFFSET: 0x00A65DB0
-// FUNCTION: fn_48398
-// OFFSET: 0x00A65F20
-// FUNCTION: fn_16603
-CUIRenewQuestUI::~CUIRenewQuestUI() {
-  g_windowMgr.CloseWindow(WID_RECOMMENDEDQUESTINFO);
-  g_windowMgr.CloseWindow(WID_ONGOINGQUESTINFO);
-}
-
 
 // OFFSET: 0x00A66140
 // FUNCTION: fn_16610
@@ -1222,18 +1213,6 @@ void CUIRenewQuestUI::OnCreate(int width, int height) {
   this->filterPanel->Select(allButton);
 }
 
-// OFFSET: 0x00A659B0
-// FUNCTION: fn_16597
-RenewQuestUI::CUIQuestItem::CUIQuestItem()
-    : CUIListItem(), icon(nullptr), titleText(nullptr), descriptionText(nullptr), simpleViewCheckBox(nullptr), activeCheckBox(nullptr),
-      questType(RENEW_QUEST_LIST_PROGRESS), questId(0), pressed(0), baseX(0), baseY(0) {
-}
-
-// OFFSET: 0x00A65A70
-// FUNCTION: fn_16598
-RenewQuestUI::CUIQuestList::CUIQuestList() : CUIControl(), list(nullptr), type(RENEW_QUEST_LIST_PROGRESS) {
-}
-
 // OFFSET: 0x00A67E90
 // FUNCTION: fn_45515
 void CUIRenewQuestUI::OnProcessTabClick() {
@@ -1313,14 +1292,6 @@ void CUIRenewQuestUI::OnClose() {
 void CUIRenewQuestUI::OnSearchButton() {
   this->searchText = this->searchEdit->edit->Text();
   this->UpdateQuestLists(RENEW_QUEST_LIST_ALL);
-}
-
-// OFFSET: 0x00A65AF0
-// FUNCTION: fn_16599
-CUIRenewQuestUI::CUIRenewQuestUI()
-    : tab(nullptr), checkBox(nullptr), filterLabel(nullptr), closeButton(nullptr), questLists(), searchBackground(nullptr), filterPanel(nullptr),
-      searchEdit(nullptr), searchButton(nullptr), filter(QUEST_FILTER_ALL), searchText(),
-      titleBar(nullptr), background(nullptr) {
 }
 
 // INLINED
