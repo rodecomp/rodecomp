@@ -36,7 +36,7 @@ public:
 
 class CUIDelayItem : public CUIListItem {
 public:
-  __declspec(noinline) CUIDelayItem();
+  CUIDelayItem();
   ~CUIDelayItem() override;
   CUITime* AddTime();
   void OnCreate(int width, int height) override;
@@ -51,13 +51,13 @@ public:
 
 class CUITime : public CUIControl {
 public:
-  __declspec(noinline) CUITime();
+  CUITime();
   ~CUITime() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Paint() override;
 
-  __declspec(noinline) void SetTime(int milliseconds);
+  void SetTime(int milliseconds);
 
   /* 0080 */ CUIStaticText* text;
 };
@@ -68,7 +68,7 @@ class CUITextViewer;
 
 class CUISkillDelayInfo : public CUIFrameWnd {
 public:
-  __declspec(noinline) CUISkillDelayInfo();
+  CUISkillDelayInfo();
   ~CUISkillDelayInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;

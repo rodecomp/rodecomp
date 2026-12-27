@@ -265,27 +265,6 @@ void SkillDelayInfoSelectCallback::operator()(CUIListItem* const& item) {
   }
 }
 
-// OFFSET: 0x00A77200
-// FUNCTION: fn_16872
-CUISkillDelayInfo::CUISkillDelayInfo()
-    : titleBar(nullptr), skillNameText(nullptr), labels{nullptr, nullptr, nullptr}, columns{nullptr, nullptr, nullptr, nullptr},
-      delayList(nullptr), description(nullptr), backgroundColor(0), borderColor(0), skillId(SKILLID_NORMAL_END) {
-}
-
-namespace SkillDelayInfo {
-// OFFSET: 0x00A77160
-// FUNCTION: fn_16871
-CUIDelayItem::CUIDelayItem() : CUIListItem(), level(nullptr), times(), backgroundColor(0), borderColor(0) {
-}
-}
-
-namespace SkillDelayInfo {
-// OFFSET: 0x00A77350
-// FUNCTION: fn_16873
-CUITime::CUITime() : CUIControl(), text(nullptr) {
-}
-}
-
 // OFFSET: 0x00A77720
 // FUNCTION: fn_49378
 // OFFSET: 0x00A77850
@@ -293,13 +272,6 @@ CUITime::CUITime() : CUIControl(), text(nullptr) {
 CUISkillDelayInfo::~CUISkillDelayInfo() {
 }
 
-namespace SkillDelayInfo {
-// OFFSET: 0x00A77770
-// FUNCTION: fn_49273
-// OFFSET: 0x00A778C0
-// FUNCTION: fn_16877
-CUITime::~CUITime() = default;
-}
 
 // OFFSET: 0x00A77A70
 // FUNCTION: fn_16879
@@ -371,6 +343,7 @@ void CUITime::OnInit() {
 void CUITime::SetTime(int milliseconds) {
   this->text->SetText(FormatDecimal(static_cast<float>(milliseconds) / 1000.0f, 3, true) + LookupMessage(MSI_SECOND));
 }
+
 }
 
 // OFFSET: 0x00A78190
@@ -723,6 +696,3 @@ void CUISkillDelayInfo::OnCreate(int width, int height) {
   this->AddChild(this->description);
 }
 
-// OFFSET: 0x00A776C0
-// FUNCTION: fn_51302
-SkillDelayInfo::CUIDelayItem::~CUIDelayItem() = default;
