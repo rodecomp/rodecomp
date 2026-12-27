@@ -623,7 +623,7 @@ public:
   void ClearMapWindows();
   void SetScreenSize(int width, int height);
   void ArrangeMiniPartyWindows();
-  __declspec(noinline) void AddMiniPartyWindow(UIWindow* window);
+  void AddMiniPartyWindow(UIWindow* window);
   void RearrangeMiniPartyWindows();
   void RebuildMiniPartyWindows();
   void RetireMiniPartyWindows();
@@ -669,11 +669,11 @@ public:
   UIWindow* EnsureWindow(int id);
   UIWindow* CreateLayoutWindow(int id);
   RECT GetMiniPartyUsableArea();
-  __declspec(noinline) UIWindow* FindSnapExcludedWindow(int cell);
+  UIWindow* FindSnapExcludedWindow(int cell);
   void BroadcastPageDown();
   void BroadcastMsg3();
   void Schedule(UIWindow* window);
-  __declspec(noinline) void AddRendered(UIWindow* window);
+  void AddRendered(UIWindow* window);
   void RegisterWindow(UIWindow* window);
   void UnregisterWindow(UIWindow* window);
   void InvalidateRegisteredWindows();
@@ -741,7 +741,7 @@ public:
   void NotifyMemberWindows(const MessengerMember* target);
   int SendMsg(int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4, std::intptr_t argument5);
   bool IsOrderFixed(int id);
-  __declspec(noinline) void RemoveOrder(int id);
+  void RemoveOrder(int id);
   void BringToFront(int id);
   void CloseMiniPartyWindow(int id);
   bool ProcessEnterKey();
@@ -825,7 +825,7 @@ public:
   bool ProcessKeyDown(int key, int keyData, int pressed);
   void ShowWaitDBSaveWindow();
   void LoadSkillUseLevelRegistry();
-  __declspec(noinline) void CloseWaitDBSaveWindow();
+  void CloseWaitDBSaveWindow();
   void ResetWindowStates();
   void SendEmotion(int index);
   void SendEmotionHotkey(int index);

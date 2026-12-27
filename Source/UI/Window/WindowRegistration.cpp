@@ -81,3 +81,8 @@ UIWindow* UIWindowMgr::HitTestWindows(int x, int y) {
   return nullptr;
 }
 
+// OFFSET: 0x00A8B9D0
+// FUNCTION: fn_17125
+void UIWindowMgr::AddRendered(UIWindow* window) {
+  this->rendered.push_back(window);
+}

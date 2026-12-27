@@ -306,12 +306,6 @@ static const char g_windowManagerDiagnosticFile[] = "C:\\repositories\\RagnarokC
 // GLOBAL: gl_24696
 RenderDiagnostic g_renderDiagnostic = {0, ""};
 
-// OFFSET: 0x00A8B9D0
-// FUNCTION: fn_17125
-void UIWindowMgr::AddRendered(UIWindow* window) {
-  this->rendered.push_back(window);
-}
-
 // OFFSET: 0x00A8C200
 // FUNCTION: fn_17130
 void UIWindowMgr::ForgetWindowReferences(UIWindow* removed) {
