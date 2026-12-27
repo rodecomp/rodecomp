@@ -4230,643 +4230,643 @@ bool EquipmentProperties::CEquipmentPropertiesMgr::InitializeLua() {
   // OFFSET: 0x006A7210
   // FUNCTION: fn_06077
   this->script.SetGlobal("AddAttrTolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddAttrTolerace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddAttrTolerace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7A50
   // FUNCTION: fn_06088
   this->script.SetGlobal("addattrtolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("addattrtolerace", state, 3, 2, -1, -1);
+    GetInstance()->ApplyProperty("addattrtolerace", state, 3, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8290
   // FUNCTION: fn_06099
   this->script.SetGlobal("AddBowAttackDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddBowAttackDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddBowAttackDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8AD0
   // FUNCTION: fn_06110
   this->script.SetGlobal("AddCRIPercent_Race", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddCRIPercent_Race", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddCRIPercent_Race", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9310
   // FUNCTION: fn_06121
   this->script.SetGlobal("AddDamage_CRI", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddDamage_CRI", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddDamage_CRI", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9B50
   // FUNCTION: fn_06132
   this->script.SetGlobal("AddDamage_HIT", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddDamage_HIT", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddDamage_HIT", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA390
   // FUNCTION: fn_06143
   this->script.SetGlobal("AddDamage_Property", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddDamage_Property", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("AddDamage_Property", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AABD0
   // FUNCTION: fn_06154
   this->script.SetGlobal("AddDamage_SKID", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddDamage_SKID", state, 3, 3, 2, -1);
+    GetInstance()->ApplyProperty("AddDamage_SKID", state, 3, 3, 2, -1);
     return 0;
   });
   // OFFSET: 0x006AB410
   // FUNCTION: fn_06165
   this->script.SetGlobal("AddDamage_Size", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddDamage_Size", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("AddDamage_Size", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6A90
   // FUNCTION: fn_06067
   this->script.SetGlobal("AddEXPPercent_KillRace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddEXPPercent_KillRace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddEXPPercent_KillRace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6B50
   // FUNCTION: fn_06068
   this->script.SetGlobal("AddExtParam", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddExtParam", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("AddExtParam", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6C10
   // FUNCTION: fn_06069
   this->script.SetGlobal("AddGuideAttack", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddGuideAttack", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddGuideAttack", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6CD0
   // FUNCTION: fn_06070
   this->script.SetGlobal("AddHPdrain", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddHPdrain", state, 2, 1, 2, -1);
+    GetInstance()->ApplyProperty("AddHPdrain", state, 2, 1, 2, -1);
     return 0;
   });
   // OFFSET: 0x006A6D90
   // FUNCTION: fn_06071
   this->script.SetGlobal("AddHealModifyPercent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddHealModifyPercent", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddHealModifyPercent", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6E50
   // FUNCTION: fn_06072
   this->script.SetGlobal("AddHealValue", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddHealValue", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddHealValue", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6F10
   // FUNCTION: fn_06073
   this->script.SetGlobal("AddIgnore_MRES_RacePercent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddIgnore_MRES_RacePercent", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddIgnore_MRES_RacePercent", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6FD0
   // FUNCTION: fn_06074
   this->script.SetGlobal("AddIgnore_RES_RacePercent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddIgnore_RES_RacePercent", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddIgnore_RES_RacePercent", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7090
   // FUNCTION: fn_06075
   this->script.SetGlobal("AddMDamage_Property", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddMDamage_Property", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("AddMDamage_Property", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7150
   // FUNCTION: fn_06076
   this->script.SetGlobal("AddMDamage_Size", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddMDamage_Size", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("AddMDamage_Size", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A72D0
   // FUNCTION: fn_06078
   this->script.SetGlobal("AddMdamage_Class", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddMdamage_Class", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddMdamage_Class", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7390
   // FUNCTION: fn_06079
   this->script.SetGlobal("AddMdamage_Race", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddMdamage_Race", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddMdamage_Race", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7450
   // FUNCTION: fn_06080
   this->script.SetGlobal("AddMeleeAttackDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddMeleeAttackDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddMeleeAttackDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7510
   // FUNCTION: fn_06081
   this->script.SetGlobal("AddMeleeAttackReflect", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddMeleeAttackReflect", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddMeleeAttackReflect", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A75D0
   // FUNCTION: fn_06082
   this->script.SetGlobal("AddNeverknockback", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddNeverknockback", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddNeverknockback", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7690
   // FUNCTION: fn_06083
   this->script.SetGlobal("AddRaceTolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddRaceTolerace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddRaceTolerace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7750
   // FUNCTION: fn_06084
   this->script.SetGlobal("AddRangeAttackDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddRangeAttackDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddRangeAttackDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7810
   // FUNCTION: fn_06085
   this->script.SetGlobal("AddReceiveItem_Equip", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddReceiveItem_Equip", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddReceiveItem_Equip", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A78D0
   // FUNCTION: fn_06086
   this->script.SetGlobal("AddReflectMagic", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddReflectMagic", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddReflectMagic", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7990
   // FUNCTION: fn_06087
   this->script.SetGlobal("AddReflectTolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddReflectTolerace", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddReflectTolerace", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7B10
   // FUNCTION: fn_06089
   this->script.SetGlobal("AddSFCTEquipAmount", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSFCTEquipAmount", state, 3, 2, 3, 1);
+    GetInstance()->ApplyProperty("AddSFCTEquipAmount", state, 3, 2, 3, 1);
     return 0;
   });
   // OFFSET: 0x006A7BD0
   // FUNCTION: fn_06090
   this->script.SetGlobal("AddSFCTEquipPermill", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSFCTEquipPermill", state, 3, 3, 3, 1);
+    GetInstance()->ApplyProperty("AddSFCTEquipPermill", state, 3, 3, 3, 1);
     return 0;
   });
   // OFFSET: 0x006A7C90
   // FUNCTION: fn_06091
   this->script.SetGlobal("AddSPconsumption", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSPconsumption", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddSPconsumption", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A7D50
   // FUNCTION: fn_06092
   this->script.SetGlobal("addspconsumption", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("addspconsumption", state, 2, 1, 2, -1);
+    GetInstance()->ApplyProperty("addspconsumption", state, 2, 1, 2, -1);
     return 0;
   });
   // OFFSET: 0x006A7E10
   // FUNCTION: fn_06093
   this->script.SetGlobal("AddSPdrain", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSPdrain", state, 2, 1, 2, -1);
+    GetInstance()->ApplyProperty("AddSPdrain", state, 2, 1, 2, -1);
     return 0;
   });
   // OFFSET: 0x006A7ED0
   // FUNCTION: fn_06094
   this->script.SetGlobal("AddSkillDelay", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSkillDelay", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("AddSkillDelay", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A7F90
   // FUNCTION: fn_06095
   this->script.SetGlobal("AddSkillMDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSkillMDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("AddSkillMDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8050
   // FUNCTION: fn_06096
   this->script.SetGlobal("AddSkillSP", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSkillSP", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("AddSkillSP", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A8110
   // FUNCTION: fn_06097
   this->script.SetGlobal("AddSpecificSpellCastTime", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSpecificSpellCastTime", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("AddSpecificSpellCastTime", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A81D0
   // FUNCTION: fn_06098
   this->script.SetGlobal("AddSpellCastTime", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSpellCastTime", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddSpellCastTime", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8350
   // FUNCTION: fn_06100
   this->script.SetGlobal("AddSpellDelay", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("AddSpellDelay", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("AddSpellDelay", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8410
   // FUNCTION: fn_06101
   this->script.SetGlobal("BodyAttribute", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("BodyAttribute", state, 1, -1, -1, -1);
+    GetInstance()->ApplyProperty("BodyAttribute", state, 1, -1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A84D0
   // FUNCTION: fn_06102
   this->script.SetGlobal("Clairvoyance", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("Clairvoyance", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("Clairvoyance", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8590
   // FUNCTION: fn_06103
   this->script.SetGlobal("ClassAddDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("ClassAddDamage", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("ClassAddDamage", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8650
   // FUNCTION: fn_06104
   this->script.SetGlobal("ClassSubDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("ClassSubDamage", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("ClassSubDamage", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8710
   // FUNCTION: fn_06105
   this->script.SetGlobal("Condition", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("Condition", state, 3, -1, -1, -1);
+    GetInstance()->ApplyProperty("Condition", state, 3, -1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A87D0
   // FUNCTION: fn_06106
   this->script.SetGlobal("DisableSkill", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("DisableSkill", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("DisableSkill", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A8890
   // FUNCTION: fn_06107
   this->script.SetGlobal("EnableSkill", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("EnableSkill", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("EnableSkill", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A8950
   // FUNCTION: fn_06108
   this->script.SetGlobal("IndestructibleArmor", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("IndestructibleArmor", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("IndestructibleArmor", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8A10
   // FUNCTION: fn_06109
   this->script.SetGlobal("IndestructibleWeapon", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("IndestructibleWeapon", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("IndestructibleWeapon", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8B90
   // FUNCTION: fn_06111
   this->script.SetGlobal("Magicimmune", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("Magicimmune", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("Magicimmune", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8C50
   // FUNCTION: fn_06112
   this->script.SetGlobal("NoDispell", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("NoDispell", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("NoDispell", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8D10
   // FUNCTION: fn_06113
   this->script.SetGlobal("NoJamstone", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("NoJamstone", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("NoJamstone", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8DD0
   // FUNCTION: fn_06114
   this->script.SetGlobal("NoMadogearfuel", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("NoMadogearfuel", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("NoMadogearfuel", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8E90
   // FUNCTION: fn_06115
   this->script.SetGlobal("PerfectDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("PerfectDamage", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("PerfectDamage", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A8F50
   // FUNCTION: fn_06116
   this->script.SetGlobal("RaceAddDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("RaceAddDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("RaceAddDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9010
   // FUNCTION: fn_06117
   this->script.SetGlobal("RaceAddDamageSelf", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("RaceAddDamageSelf", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("RaceAddDamageSelf", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A90D0
   // FUNCTION: fn_06118
   this->script.SetGlobal("RaceSubDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("RaceSubDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("RaceSubDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9190
   // FUNCTION: fn_06119
   this->script.SetGlobal("RaceSubDamageSelf", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("RaceSubDamageSelf", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("RaceSubDamageSelf", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9250
   // FUNCTION: fn_06120
   this->script.SetGlobal("Reincarnation", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("Reincarnation", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("Reincarnation", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A93D0
   // FUNCTION: fn_06122
   this->script.SetGlobal("SetIgnoreDEFClass", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetIgnoreDEFClass", state, 1, -1, -1, -1);
+    GetInstance()->ApplyProperty("SetIgnoreDEFClass", state, 1, -1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9490
   // FUNCTION: fn_06123
   this->script.SetGlobal("SetIgnoreDEFRace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetIgnoreDEFRace", state, 1, -1, -1, -1);
+    GetInstance()->ApplyProperty("SetIgnoreDEFRace", state, 1, -1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9550
   // FUNCTION: fn_06124
   this->script.SetGlobal("SetIgnoreDefClass_Percent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetIgnoreDefClass_Percent", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SetIgnoreDefClass_Percent", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9610
   // FUNCTION: fn_06125
   this->script.SetGlobal("SetIgnoreDefRace_Percent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetIgnoreDefRace_Percent", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SetIgnoreDefRace_Percent", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A96D0
   // FUNCTION: fn_06126
   this->script.SetGlobal("SetIgnoreMdefClass", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetIgnoreMdefClass", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SetIgnoreMdefClass", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9790
   // FUNCTION: fn_06127
   this->script.SetGlobal("SetIgnoreMdefRace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetIgnoreMdefRace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SetIgnoreMdefRace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9850
   // FUNCTION: fn_06128
   this->script.SetGlobal("SetInvestigate", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SetInvestigate", state, 0, -1, -1, -1);
+    GetInstance()->ApplyProperty("SetInvestigate", state, 0, -1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9910
   // FUNCTION: fn_06129
   this->script.SetGlobal("SplashAttack", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SplashAttack", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SplashAttack", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A99D0
   // FUNCTION: fn_06130
   this->script.SetGlobal("SubAttrTolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubAttrTolerace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubAttrTolerace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9A90
   // FUNCTION: fn_06131
   this->script.SetGlobal("subattrtolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("subattrtolerace", state, 3, 2, -1, -1);
+    GetInstance()->ApplyProperty("subattrtolerace", state, 3, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9C10
   // FUNCTION: fn_06133
   this->script.SetGlobal("SubBowAttackDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubBowAttackDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubBowAttackDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9CD0
   // FUNCTION: fn_06134
   this->script.SetGlobal("SubCRIPercent_Race", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubCRIPercent_Race", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubCRIPercent_Race", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9D90
   // FUNCTION: fn_06135
   this->script.SetGlobal("SubDamage_CRI", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubDamage_CRI", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubDamage_CRI", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9E50
   // FUNCTION: fn_06136
   this->script.SetGlobal("SubDamage_HIT", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubDamage_HIT", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubDamage_HIT", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9F10
   // FUNCTION: fn_06137
   this->script.SetGlobal("SubDamage_Property", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubDamage_Property", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("SubDamage_Property", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A9FD0
   // FUNCTION: fn_06138
   this->script.SetGlobal("SubDamage_SKID", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubDamage_SKID", state, 3, 3, 2, -1);
+    GetInstance()->ApplyProperty("SubDamage_SKID", state, 3, 3, 2, -1);
     return 0;
   });
   // OFFSET: 0x006AA090
   // FUNCTION: fn_06139
   this->script.SetGlobal("SubDamage_Size", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubDamage_Size", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("SubDamage_Size", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA150
   // FUNCTION: fn_06140
   this->script.SetGlobal("SubEXPPercent_KillRace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubEXPPercent_KillRace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubEXPPercent_KillRace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA210
   // FUNCTION: fn_06141
   this->script.SetGlobal("SubExtParam", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubExtParam", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("SubExtParam", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA2D0
   // FUNCTION: fn_06142
   this->script.SetGlobal("SubGuideAttack", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubGuideAttack", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubGuideAttack", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA450
   // FUNCTION: fn_06144
   this->script.SetGlobal("SubHPdrain", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubHPdrain", state, 2, 1, 2, -1);
+    GetInstance()->ApplyProperty("SubHPdrain", state, 2, 1, 2, -1);
     return 0;
   });
   // OFFSET: 0x006AA510
   // FUNCTION: fn_06145
   this->script.SetGlobal("SubHealModifyPercent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubHealModifyPercent", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubHealModifyPercent", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA5D0
   // FUNCTION: fn_06146
   this->script.SetGlobal("SubHealValue", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubHealValue", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubHealValue", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA690
   // FUNCTION: fn_06147
   this->script.SetGlobal("SubIgnore_MRES_RacePercent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubIgnore_MRES_RacePercent", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubIgnore_MRES_RacePercent", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA750
   // FUNCTION: fn_06148
   this->script.SetGlobal("SubIgnore_RES_RacePercent", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubIgnore_RES_RacePercent", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubIgnore_RES_RacePercent", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA810
   // FUNCTION: fn_06149
   this->script.SetGlobal("SubMDamage_Property", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubMDamage_Property", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("SubMDamage_Property", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA8D0
   // FUNCTION: fn_06150
   this->script.SetGlobal("SubMDamage_Size", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubMDamage_Size", state, 3, 3, -1, -1);
+    GetInstance()->ApplyProperty("SubMDamage_Size", state, 3, 3, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AA990
   // FUNCTION: fn_06151
   this->script.SetGlobal("SubMdamage_Class", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubMdamage_Class", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubMdamage_Class", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAA50
   // FUNCTION: fn_06152
   this->script.SetGlobal("SubMdamage_Race", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubMdamage_Race", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubMdamage_Race", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAB10
   // FUNCTION: fn_06153
   this->script.SetGlobal("SubMeleeAttackDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubMeleeAttackDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubMeleeAttackDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAC90
   // FUNCTION: fn_06155
   this->script.SetGlobal("SubMeleeAttackReflect", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubMeleeAttackReflect", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubMeleeAttackReflect", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAD50
   // FUNCTION: fn_06156
   this->script.SetGlobal("SubNeverknockback", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubNeverknockback", state, 0, -1, -1, -1);
+    GetInstance()->ApplyProperty("SubNeverknockback", state, 0, -1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAE10
   // FUNCTION: fn_06157
   this->script.SetGlobal("SubRaceTolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubRaceTolerace", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubRaceTolerace", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAED0
   // FUNCTION: fn_06158
   this->script.SetGlobal("SubRangeAttackDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubRangeAttackDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubRangeAttackDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AAF90
   // FUNCTION: fn_06159
   this->script.SetGlobal("SubReceiveItem_Equip", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubReceiveItem_Equip", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubReceiveItem_Equip", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AB050
   // FUNCTION: fn_06160
   this->script.SetGlobal("SubReflectMagic", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubReflectMagic", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubReflectMagic", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AB110
   // FUNCTION: fn_06161
   this->script.SetGlobal("SubReflectTolerace", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubReflectTolerace", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubReflectTolerace", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006AB1D0
   // FUNCTION: fn_06162
   this->script.SetGlobal("SubSFCTEquipAmount", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSFCTEquipAmount", state, 3, 2, 3, 1);
+    GetInstance()->ApplyProperty("SubSFCTEquipAmount", state, 3, 2, 3, 1);
     return 0;
   });
   // OFFSET: 0x006AB290
   // FUNCTION: fn_06163
   this->script.SetGlobal("SubSFCTEquipPermill", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSFCTEquipPermill", state, 3, 2, 3, 1);
+    GetInstance()->ApplyProperty("SubSFCTEquipPermill", state, 3, 2, 3, 1);
     return 0;
   });
   // OFFSET: 0x006AB350
   // FUNCTION: fn_06164
   this->script.SetGlobal("SubSPconsumption", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSPconsumption", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubSPconsumption", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6490
   // FUNCTION: fn_06059
   this->script.SetGlobal("subspconsumption", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("subspconsumption", state, 2, 1, 2, -1);
+    GetInstance()->ApplyProperty("subspconsumption", state, 2, 1, 2, -1);
     return 0;
   });
   // OFFSET: 0x006A6550
   // FUNCTION: fn_06060
   this->script.SetGlobal("SubSPdrain", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSPdrain", state, 2, 1, 2, -1);
+    GetInstance()->ApplyProperty("SubSPdrain", state, 2, 1, 2, -1);
     return 0;
   });
   // OFFSET: 0x006A6610
   // FUNCTION: fn_06061
   this->script.SetGlobal("SubSkillDelay", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSkillDelay", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("SubSkillDelay", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A66D0
   // FUNCTION: fn_06062
   this->script.SetGlobal("SubSkillMDamage", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSkillMDamage", state, 2, 2, -1, -1);
+    GetInstance()->ApplyProperty("SubSkillMDamage", state, 2, 2, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A6790
   // FUNCTION: fn_06063
   this->script.SetGlobal("SubSkillSP", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSkillSP", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("SubSkillSP", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A6850
   // FUNCTION: fn_06064
   this->script.SetGlobal("SubSpecificSpellCastTime", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSpecificSpellCastTime", state, 2, 2, 1, -1);
+    GetInstance()->ApplyProperty("SubSpecificSpellCastTime", state, 2, 2, 1, -1);
     return 0;
   });
   // OFFSET: 0x006A6910
   // FUNCTION: fn_06065
   this->script.SetGlobal("SubSpellCastTime", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSpellCastTime", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubSpellCastTime", state, 1, 1, -1, -1);
     return 0;
   });
   // OFFSET: 0x006A69D0
   // FUNCTION: fn_06066
   this->script.SetGlobal("SubSpellDelay", [](lua_State* state) {
-    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->ApplyProperty("SubSpellDelay", state, 1, 1, -1, -1);
+    GetInstance()->ApplyProperty("SubSpellDelay", state, 1, 1, -1, -1);
     return 0;
   });
   this->script.SetGlobal("SetEquipTempValue", ::SetEquipTempValue);
