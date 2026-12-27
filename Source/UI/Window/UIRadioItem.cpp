@@ -31,7 +31,7 @@ void CUIRadioItem::SetButtonImages(const std::string& normal, const std::string&
 
 // OFFSET: 0x009E90A0
 // FUNCTION: fn_49260
-__forceinline void CUIRadioItem::OnSelect(CUIRadioButton*) {
+void CUIRadioItem::OnSelect(CUIRadioButton*) {
   if (this->parent) {
     for (UIWindow* child : this->parent->m_children) {
       CUIRadioItem* item = dynamic_cast<CUIRadioItem*>(child);
