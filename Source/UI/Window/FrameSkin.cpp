@@ -3,6 +3,7 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Window/UIRegisterMgr.h"
+#include "UI/Exchange/UIExchangeUI.h"
 #include "UI/Window/WindowBorder.h"
 
 #include <new>
@@ -88,4 +89,17 @@ void CUIFrameWnd::SetSkinColors(int backgroundColumn, int backgroundRow, int bor
 
   this->m_backgroundColor = g_skinInfo.PaletteColor(this->m_backgroundCell, this->m_resolveSkin);
   this->m_borderColor = g_skinInfo.PaletteColor(this->m_borderCell, this->m_resolveSkin);
+}
+
+// OFFSET: 0x00A16C50
+// FUNCTION: fn_15282
+CUIExchangeUI::CUIExchangeUI()
+    : titleBar(nullptr), partnerText(nullptr), backgroundImage(nullptr), firstList(nullptr), ownZenyHighlight(nullptr), ownZenyText(nullptr),
+      ownZenyShadow(nullptr), zenyEdit(nullptr), secondList(nullptr), partnerZenyHighlight(nullptr), partnerZenyText(nullptr), partnerZenyShadow(nullptr),
+      logCheckBox(nullptr), screenshotLabel(nullptr), lockButton(nullptr), tradeButton(nullptr), cancelButton(nullptr) {
+}
+
+// OFFSET: 0x00A16E10
+// FUNCTION: fn_15283
+ExchangeUI::CUIItem::CUIItem() : CUIListItem(), slotBackground(nullptr), itemIcon(nullptr), quantityText(nullptr), itemNameText(nullptr) {
 }
