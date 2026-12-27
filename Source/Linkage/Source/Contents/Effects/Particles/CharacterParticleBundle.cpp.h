@@ -57,8 +57,8 @@ inline auto std::_Hash<std::_Umap_traits<int,std::vector<ScreenPoint,std::alloca
   }
 }
 
-template __declspec(noinline) void std::vector<ScreenPoint>::_Umove_if_noexcept(ScreenPoint*, ScreenPoint*, ScreenPoint*);
-template __declspec(noinline) ScreenPoint* std::vector<ScreenPoint>::_Umove(ScreenPoint*, ScreenPoint*, ScreenPoint*);
+template void std::vector<ScreenPoint>::_Umove_if_noexcept(ScreenPoint*, ScreenPoint*, ScreenPoint*);
+template ScreenPoint* std::vector<ScreenPoint>::_Umove(ScreenPoint*, ScreenPoint*, ScreenPoint*);
 
 
 template <>
