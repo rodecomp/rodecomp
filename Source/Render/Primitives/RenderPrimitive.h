@@ -28,7 +28,7 @@ struct RenderVertex {
 
 struct RenderTriangleVertex : RenderVertex {
   // INLINED
-  __forceinline RenderTriangleVertex() {
+  RenderTriangleVertex() {
     this->x = 0;
     this->y = 0;
     this->z = 0;
