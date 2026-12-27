@@ -61,7 +61,7 @@ public:
   CTipBoxMgr();
   virtual ~CTipBoxMgr();
 
-  __declspec(noinline) void AddParagraph(int id, std::string text);
+  void AddParagraph(int id, std::string text);
   TipBoxEntry& SelectRandomTip();
   const TipBoxEntry& GetTip(int id) const;
   void UpdateImage();
@@ -71,7 +71,7 @@ public:
   bool HasImages() const;
   bool HasSearchResults() const;
   std::vector<int>& Search(std::string& keyword);
-  __declspec(noinline) void SelectTip(int id);
+  void SelectTip(int id);
   static bool Create();
   static void Destroy();
   void AddTip(int id, std::string title, int randomEligible, std::string bitmapName);
