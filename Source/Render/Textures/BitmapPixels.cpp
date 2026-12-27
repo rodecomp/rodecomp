@@ -288,6 +288,7 @@ void CDCBitmap::Brighten(int x, int y, int copyWidth, int copyHeight, int amount
 // OFFSET: 0x00548650
 // FUNCTION: fn_01855
 void CDCBitmap::Dim(int x, int y, int copyWidth, int copyHeight, int percent) {
+  constexpr std::uint32_t transparentMagenta = 0xFFFF00FFu;
   if (
     x < 0 || y < 0 || this->m_bitmap.width < static_cast<unsigned>(x) || this->m_bitmap.height < static_cast<unsigned>(y) || copyWidth < 1 || copyHeight < 1
   ) {
@@ -300,7 +301,7 @@ void CDCBitmap::Dim(int x, int y, int copyWidth, int copyHeight, int percent) {
   for (int row = y; row < bottom; ++row) {
     for (int column = x; column < right; ++column) {
       std::uint32_t& pixel = this->m_bitmap.pixels[column + row * this->m_bitmap.width];
-      if (pixel != 0xFFFF00FF) {
+      if (pixel != transparentMagenta) {
         const int red = static_cast<int>(static_cast<BYTE>(pixel >> 16) * factor);
         const int green = static_cast<int>(static_cast<BYTE>(pixel >> 8) * factor);
         const int blue = static_cast<int>(static_cast<BYTE>(pixel) * factor);
