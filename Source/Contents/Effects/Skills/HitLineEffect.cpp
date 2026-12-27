@@ -33,7 +33,7 @@ void CHitLineEffect::Close() {
 
 // OFFSET: 0x00704EF0
 // FUNCTION: fn_46203
-__forceinline void CHitLineEffect::CreateLines() {
+void CHitLineEffect::CreateLines() {
   for (int line = 0; line < 4; ++line) {
     const int delayRoll = rand() % 26;
     const int delay = -(delayRoll >= 0 ? delayRoll : 0);
@@ -82,7 +82,7 @@ bool CHitLineEffect::IsAlive() {
 
 // OFFSET: 0x007053F0
 // FUNCTION: fn_46205
-__forceinline void CHitLineEffect::UpdateParticle(CParticle* particle) {
+void CHitLineEffect::UpdateParticle(CParticle* particle) {
   if (particle && particle->elapsedFrames > 0) {
     int& brightness = particle->effectParameter;
     short level = static_cast<short>(brightness);
@@ -125,7 +125,7 @@ static vector3d Sum(const vector3d& left, const vector3d& right) {
 
 // OFFSET: 0x00705080
 // FUNCTION: fn_46204
-__forceinline short CHitLineEffect::LineDirection(float dx, float dz) {
+short CHitLineEffect::LineDirection(float dx, float dz) {
   const float length = SquareRoot(dx * dx + dz * dz);
   const float cosine = dx / length;
   const float sine = dz / length;
