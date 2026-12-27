@@ -37,7 +37,7 @@ public:
   void SetTab(char tab);
   void SelectTab(char tab);
   void StartExpirySchedule();
-  __declspec(noinline) void UpdateExpiry(int packId, Timestamp* expiry);
+  void UpdateExpiry(int packId, Timestamp* expiry);
   void RefreshSelection();
   void RestartExpirySchedule();
 

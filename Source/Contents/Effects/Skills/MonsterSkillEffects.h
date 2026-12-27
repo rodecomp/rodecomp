@@ -547,7 +547,7 @@ public:
   void SpawnBombardHits();
   void SpawnCrystalRain();
   void SpawnSevereRain();
-  __declspec(noinline) void SpawnTwinklingGalaxy(int index);
+  void SpawnTwinklingGalaxy(int index);
   void SpawnStarCannon();
   void SpawnGalaxyStar();
   void ProcessEmitter(CEZ2STRParticle* emitter);
