@@ -21,7 +21,7 @@ std::list<std::pair<const std::string, NRecycleObjectPoolInter*>>::~list() noexc
 }
 
 #include "Utility/Async/NRecycleObjectPoolMgr.h"
-template __forceinline bool stdext::hash_compare<std::string, std::less<std::string>>::operator()(const std::string&, const std::string&) const;
+template bool stdext::hash_compare<std::string, std::less<std::string>>::operator()(const std::string&, const std::string&) const;
 template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template __forceinline std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
 template __forceinline int std::string::compare(const std::string&) const noexcept;
