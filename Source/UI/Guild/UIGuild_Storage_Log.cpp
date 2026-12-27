@@ -143,22 +143,31 @@ int UIGuild_Storage_Log::SendMsg(UIWindow* sender, int message, std::intptr_t a,
   }
 }
 
-// INLINED
-__forceinline void UIGuild_Storage_Log::FillLogRows(const std::vector<GuildStorageLogEntry>& logs, int index) {
-  auto it = logs.begin();
+// OFFSET: 0x00948FE0
+// FUNCTION: fn_12883
+void UIGuild_Storage_Log::FillRows() {
+  const unsigned page = this->m_page;
+  char pages[10];
+  pages[9] = pages[8] = 0;
+  std::memset(pages, 0, 8);
+  if (this->m_category == 0) {
+    std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[0]);
+    this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
+    {
+  auto it = g_session.guildStorageAllLogs.begin();
   char number[256];
   std::memset(number, 0, 255);
-  for (; it != logs.end(); ++this->m_row, ++it, ++this->m_offset) {
-    if (static_cast<unsigned>(this->m_row) >= 11 || this->m_offset >= this->m_categoryCounts[index]) {
+  for (; it != g_session.guildStorageAllLogs.end(); ++this->m_row, ++it, ++this->m_offset) {
+    if (static_cast<unsigned>(this->m_row) >= 11 || this->m_offset >= this->m_categoryCounts[0]) {
       break;
     }
 
     std::string itemName;
-    itemName = logs[this->m_offset].itemName;
-    this->m_operations.push_back(logs[this->m_offset].operation);
-    _itoa(logs[this->m_offset].quantity, number, 10);
+    itemName = g_session.guildStorageAllLogs[this->m_offset].itemName;
+    this->m_operations.push_back(g_session.guildStorageAllLogs[this->m_offset].operation);
+    _itoa(g_session.guildStorageAllLogs[this->m_offset].quantity, number, 10);
 
-    if (logs[this->m_offset].category == 1) {
+    if (g_session.guildStorageAllLogs[this->m_offset].category == 1) {
       this->m_itemTexts[this->m_row - 1]->SetColor(255, 0, 0);
       this->m_countTexts[this->m_row - 1]->SetColor(255, 0, 0);
       this->m_userTexts[this->m_row - 1]->SetColor(255, 0, 0);
@@ -172,23 +181,11 @@ __forceinline void UIGuild_Storage_Log::FillLogRows(const std::vector<GuildStora
 
     this->m_itemTexts[this->m_row - 1]->SetTextFitted(itemName.c_str());
     this->m_countTexts[this->m_row - 1]->SetTextFitted(number);
-    this->m_userTexts[this->m_row - 1]->SetTextFitted(logs[this->m_offset].characterName);
-    this->m_timeTexts[this->m_row - 1]->SetTextFitted(logs[this->m_offset].timestamp);
+    this->m_userTexts[this->m_row - 1]->SetTextFitted(g_session.guildStorageAllLogs[this->m_offset].characterName);
+    this->m_timeTexts[this->m_row - 1]->SetTextFitted(g_session.guildStorageAllLogs[this->m_offset].timestamp);
     this->m_logTextHeight += 15;
   }
-}
-
-// OFFSET: 0x00948FE0
-// FUNCTION: fn_12883
-void UIGuild_Storage_Log::FillRows() {
-  const unsigned page = this->m_page;
-  char pages[10];
-  pages[9] = pages[8] = 0;
-  std::memset(pages, 0, 8);
-  if (this->m_category == 0) {
-    std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[0]);
-    this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
-    this->FillLogRows(g_session.guildStorageAllLogs, 0);
+    }
   } else if (this->m_category == 1) {
     if (this->m_pageCounts[1] == 0) {
       std::sprintf(pages, "%02d / 01", page);
@@ -196,7 +193,39 @@ void UIGuild_Storage_Log::FillRows() {
       std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[1]);
     }
     this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
-    this->FillLogRows(g_session.guildStorageDepositLogs, 1);
+    {
+  auto it = g_session.guildStorageDepositLogs.begin();
+  char number[256];
+  std::memset(number, 0, 255);
+  for (; it != g_session.guildStorageDepositLogs.end(); ++this->m_row, ++it, ++this->m_offset) {
+    if (static_cast<unsigned>(this->m_row) >= 11 || this->m_offset >= this->m_categoryCounts[1]) {
+      break;
+    }
+
+    std::string itemName;
+    itemName = g_session.guildStorageDepositLogs[this->m_offset].itemName;
+    this->m_operations.push_back(g_session.guildStorageDepositLogs[this->m_offset].operation);
+    _itoa(g_session.guildStorageDepositLogs[this->m_offset].quantity, number, 10);
+
+    if (g_session.guildStorageDepositLogs[this->m_offset].category == 1) {
+      this->m_itemTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_countTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_userTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_timeTexts[this->m_row - 1]->SetColor(255, 0, 0);
+    } else {
+      this->m_itemTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_countTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_userTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_timeTexts[this->m_row - 1]->SetColor(0, 0, 0);
+    }
+
+    this->m_itemTexts[this->m_row - 1]->SetTextFitted(itemName.c_str());
+    this->m_countTexts[this->m_row - 1]->SetTextFitted(number);
+    this->m_userTexts[this->m_row - 1]->SetTextFitted(g_session.guildStorageDepositLogs[this->m_offset].characterName);
+    this->m_timeTexts[this->m_row - 1]->SetTextFitted(g_session.guildStorageDepositLogs[this->m_offset].timestamp);
+    this->m_logTextHeight += 15;
+  }
+    }
   } else {
     if (this->m_pageCounts[2] == 0) {
       std::sprintf(pages, "%02d / 01", page);
@@ -204,7 +233,39 @@ void UIGuild_Storage_Log::FillRows() {
       std::sprintf(pages, "%02d / %02d", page, this->m_pageCounts[2]);
     }
     this->DrawTextAt(175, 228, pages, 0, 0, 12, 0, 0, 0);
-    this->FillLogRows(g_session.guildStorageWithdrawLogs, 2);
+    {
+  auto it = g_session.guildStorageWithdrawLogs.begin();
+  char number[256];
+  std::memset(number, 0, 255);
+  for (; it != g_session.guildStorageWithdrawLogs.end(); ++this->m_row, ++it, ++this->m_offset) {
+    if (static_cast<unsigned>(this->m_row) >= 11 || this->m_offset >= this->m_categoryCounts[2]) {
+      break;
+    }
+
+    std::string itemName;
+    itemName = g_session.guildStorageWithdrawLogs[this->m_offset].itemName;
+    this->m_operations.push_back(g_session.guildStorageWithdrawLogs[this->m_offset].operation);
+    _itoa(g_session.guildStorageWithdrawLogs[this->m_offset].quantity, number, 10);
+
+    if (g_session.guildStorageWithdrawLogs[this->m_offset].category == 1) {
+      this->m_itemTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_countTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_userTexts[this->m_row - 1]->SetColor(255, 0, 0);
+      this->m_timeTexts[this->m_row - 1]->SetColor(255, 0, 0);
+    } else {
+      this->m_itemTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_countTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_userTexts[this->m_row - 1]->SetColor(0, 0, 0);
+      this->m_timeTexts[this->m_row - 1]->SetColor(0, 0, 0);
+    }
+
+    this->m_itemTexts[this->m_row - 1]->SetTextFitted(itemName.c_str());
+    this->m_countTexts[this->m_row - 1]->SetTextFitted(number);
+    this->m_userTexts[this->m_row - 1]->SetTextFitted(g_session.guildStorageWithdrawLogs[this->m_offset].characterName);
+    this->m_timeTexts[this->m_row - 1]->SetTextFitted(g_session.guildStorageWithdrawLogs[this->m_offset].timestamp);
+    this->m_logTextHeight += 15;
+  }
+    }
   }
 }
 

@@ -43,7 +43,6 @@ protected:
   /* 0178 */ std::uint32_t m_categoryCounts[3];
   /* 0184 */ std::vector<int> m_operations;
 
-  void FillLogRows(const std::vector<GuildStorageLogEntry>& logs, int index);
   void FillRows();
 };
 
