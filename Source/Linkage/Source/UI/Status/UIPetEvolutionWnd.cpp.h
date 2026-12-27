@@ -5,8 +5,8 @@
 class UITextButton;
 
 template __declspec(noinline) void std::vector<UITextButton*>::_Tidy() noexcept;
-template __declspec(noinline) UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<UITextButton*>::_Change_array(UITextButton** const, const std::size_t, const std::size_t);
+template UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
+template void std::vector<UITextButton*>::_Change_array(UITextButton** const, const std::size_t, const std::size_t);
 template __forceinline std::pair<int, int>* std::allocator<std::pair<int, int>>::allocate(const std::size_t);
 
 template <>
