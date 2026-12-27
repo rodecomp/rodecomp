@@ -38,7 +38,7 @@ float g_fireflyModeFive = 5.0f;
 float g_fireflyModeTwelve = 12.0f;
 
 // INLINED
-static __forceinline void ZeroVector(vector3d& v) {
+static void ZeroVector(vector3d& v) {
   v.x = 0.0f;
   v.y = 0.0f;
   v.z = 0.0f;
