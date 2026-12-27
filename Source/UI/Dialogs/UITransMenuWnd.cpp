@@ -51,7 +51,7 @@ void UITransMenuWnd::OnLBtnDown(int x, int y) {
 
 // OFFSET: 0x00949A40
 // FUNCTION: fn_45703
-__forceinline int UITransMenuWnd::ItemIndexAt(const int& x, const int& y) const {
+int UITransMenuWnd::ItemIndexAt(const int& x, const int& y) const {
   const int margin = this->m_margin;
   if (margin <= y && (this->m_lineHeight + margin / 2) * this->m_items.size() + margin >= static_cast<unsigned>(y)) {
     const int cellHeight = (this->geometry.height - 2 * margin) / this->m_items.size();
