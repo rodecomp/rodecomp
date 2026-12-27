@@ -122,7 +122,7 @@ void CEnchantMgr::OpenEnchant(uint64_t group) {
 }
 
 // INLINED
-static __forceinline int EnchantSuccessEffectId(int packetType) {
+static int EnchantSuccessEffectId(int packetType) {
   switch (packetType) {
   case ID_CZ_REQUEST_RANDOM_ENCHANT:
   case ID_CZ_REQUEST_PERFECT_ENCHANT:
@@ -139,7 +139,7 @@ static __forceinline int EnchantSuccessEffectId(int packetType) {
 }
 
 // INLINED
-static __forceinline int EnchantFailEffectId(int packetType) {
+static int EnchantFailEffectId(int packetType) {
   switch (packetType) {
   case ID_CZ_REQUEST_RANDOM_ENCHANT:
   case ID_CZ_REQUEST_PERFECT_ENCHANT:
