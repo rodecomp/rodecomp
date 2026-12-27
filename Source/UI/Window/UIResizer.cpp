@@ -58,7 +58,7 @@ void UIResizer::OnMouseHover(int, int) {
 }
 
 // INLINED
-static __forceinline void DragResizer(UIResizer* self, int x, int y) {
+static inline void DragResizer(UIResizer* self, int x, int y) {
   int screenX = x;
   int screenY = y;
   self->ToScreen(screenX, screenY);
