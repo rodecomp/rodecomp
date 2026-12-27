@@ -1,6 +1,7 @@
 #include "UI/Window/WindowId.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Quest/UIOngoingQuestInfo.h"
+#include "UI/Quest/UIRecommendedQuestInfo.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
@@ -802,3 +803,30 @@ void CUIRewards::OnCreate(int width, int height) {
   this->AddChild(this->rewardList);
 }
 }
+
+namespace RecommendedQuestInfo {
+
+// OFFSET: 0x00A58640
+// FUNCTION: fn_16339
+CUIQuestInfo::CUIQuestInfo() : CUIControl(), textViewer(nullptr) {
+}
+
+// OFFSET: 0x00A587C0
+// FUNCTION: fn_16341
+CUIScrollWindow::CUIScrollWindow()
+    : CUIControl(), background(nullptr), topImage(nullptr), bottomImage(nullptr), questInfos(), npcSprite(nullptr) {
+}
+
+}
+
+// OFFSET: 0x00A586C0
+// FUNCTION: fn_16340
+CUIRecommendedQuestInfo::CUIRecommendedQuestInfo()
+    : titleBar(nullptr), background(nullptr), titleText(nullptr), scrollWindow(nullptr), closeButton(nullptr) {
+}
+
+// OFFSET: 0x00A589C0
+// FUNCTION: fn_49372
+// OFFSET: 0x00A58B10
+// FUNCTION: fn_16345
+RecommendedQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;

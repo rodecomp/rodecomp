@@ -27,12 +27,6 @@ RecommendedQuestInfo::CUIQuestInfo::~CUIQuestInfo() = default;
 // FUNCTION: fn_16344
 CUIRecommendedQuestInfo::~CUIRecommendedQuestInfo() = default;
 
-// OFFSET: 0x00A589C0
-// FUNCTION: fn_49372
-// OFFSET: 0x00A58B10
-// FUNCTION: fn_16345
-RecommendedQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;
-
 // OFFSET: 0x00A568E0
 // FUNCTION: fn_16321
 void CUIRecommendedQuestInfo::Initialize() {
@@ -252,27 +246,6 @@ void CUIScrollWindow::OnInit() {
   this->AddChild(this->npcSprite);
 }
 
-}
-
-namespace RecommendedQuestInfo {
-
-// OFFSET: 0x00A58640
-// FUNCTION: fn_16339
-CUIQuestInfo::CUIQuestInfo() : CUIControl(), textViewer(nullptr) {
-}
-
-// OFFSET: 0x00A587C0
-// FUNCTION: fn_16341
-CUIScrollWindow::CUIScrollWindow()
-    : CUIControl(), background(nullptr), topImage(nullptr), bottomImage(nullptr), questInfos(), npcSprite(nullptr) {
-}
-
-}
-
-// OFFSET: 0x00A586C0
-// FUNCTION: fn_16340
-CUIRecommendedQuestInfo::CUIRecommendedQuestInfo()
-    : titleBar(nullptr), background(nullptr), titleText(nullptr), scrollWindow(nullptr), closeButton(nullptr) {
 }
 
 // OFFSET: 0x00A56860
