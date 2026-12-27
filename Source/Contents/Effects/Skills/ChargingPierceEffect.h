@@ -63,7 +63,7 @@ public:
 
   void SetCount(int count);
 
-  __declspec(noinline) CEZ2STRParticle* CreateParticle(const vector3d* position);
+  CEZ2STRParticle* CreateParticle(const vector3d* position);
   void RenderParticle(CEZ2STRParticle* particle);
 
   /* 00CC */ std::list<CEZ2STRParticle*> emitters;

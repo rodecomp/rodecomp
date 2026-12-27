@@ -24,7 +24,7 @@ public:
   void OnWheel(int value) override;
   void Paint() override;
 
-  __declspec(noinline) ITEM_INFO GetItemAt(int x, int y);
+  ITEM_INFO GetItemAt(int x, int y);
   void SetTitle(std::string title);
   void SetTabIndex(int index);
   bool Sort();

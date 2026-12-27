@@ -23,7 +23,7 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnWheel(int delta) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  __declspec(noinline) void CreateControls();
+  void CreateControls();
   void Create();
   void HideItems();
   void BuildPacket(std::vector<std::uint16_t>& ids, std::vector<char>& packet);
@@ -34,13 +34,13 @@ public:
   void DrawSlotFrames();
   void DrawItems();
   int ItemIdOf(int id);
-  __declspec(noinline) int ItemAt(int x, int y);
+  int ItemAt(int x, int y);
   void UpdateItemQuantity(int id, int quantity);
   void CancelMerge();
   void FitToGrid(int width, int height);
   bool CollectSelected(std::vector<std::uint16_t>& ids);
   bool RequestMerge();
-  __declspec(noinline) void UpdateScroll();
+  void UpdateScroll();
 
   /* 00B4 */ int m_cellSize;
   /* 00B8 */ int m_gridTop;

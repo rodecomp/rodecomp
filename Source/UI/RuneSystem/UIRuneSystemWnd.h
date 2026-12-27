@@ -127,7 +127,7 @@ public:
   void Select(int index);
   void Create(int width, int height);
   void ResetSelection();
-  __declspec(noinline) void DrawRuneIcon(int x, int y, const char* name, bool active);
+  void DrawRuneIcon(int x, int y, const char* name, bool active);
 
   /* 00B4 */ int m_itemHeight;
   /* 00B8 */ int m_slotSpacing;
@@ -169,8 +169,8 @@ public:
   ~UIRuneSetinfoList() override;
 
   void Paint() override;
-  __declspec(noinline) void AddLine(std::string text, std::uint32_t color, bool bold);
-  __declspec(noinline) void ClearLines();
+  void AddLine(std::string text, std::uint32_t color, bool bold);
+  void ClearLines();
   __forceinline void UpdateScroll();
 
   /* 00C0 */ std::vector<RuneSetInfoLine> m_lines;
@@ -178,7 +178,7 @@ public:
 
 class UIGage_Circle : public UIWindow {
 public:
-  __declspec(noinline) UIGage_Circle();
+  UIGage_Circle();
 
   void Paint() override;
 
@@ -199,7 +199,7 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   int HitTestItem(int x, int y);
-  __declspec(noinline) void DrawCount(int x, int y, int count, int total, std::uint32_t color, int fontHeight);
+  void DrawCount(int x, int y, int count, int total, std::uint32_t color, int fontHeight);
 
   /* 007C */ int m_columns;
   /* 0080 */ int m_rows;
@@ -247,9 +247,9 @@ public:
   void OnLBtnDblClk(int x, int y) override;
   void OnMouseHover(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  __declspec(noinline) void UpdateRewards();
-  __declspec(noinline) void Refresh();
-  __declspec(noinline) void RefreshDescription();
+  void UpdateRewards();
+  void Refresh();
+  void RefreshDescription();
   int SlotAt(int x, int y) const;
   void SetRuneSet(RuneSetData* runeSet);
 
@@ -275,7 +275,7 @@ public:
   void OnCreate(int width, int height) override;
   void Paint() override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  __declspec(noinline) void UpdateActivation();
+  void UpdateActivation();
   void SetRune(RuneData* rune);
 
   /* 007C */ RuneData* m_rune;
@@ -293,10 +293,10 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  __declspec(noinline) void Reset();
+  void Reset();
   int HitTestItem(int x, int y);
   void SelectDecomType(unsigned int type);
-  __declspec(noinline) void SetItem(int itemId);
+  void SetItem(int itemId);
 
   /* 007C */ std::string m_itemName;
   /* 0094 */ std::string m_itemImagePath;
@@ -366,7 +366,7 @@ public:
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  __declspec(noinline) void SelectTab();
+  void SelectTab();
   void PlayRewardEffect(int index);
   void SetNextTick(std::int64_t delay);
   bool AcquireNextTick(std::int64_t delay);
