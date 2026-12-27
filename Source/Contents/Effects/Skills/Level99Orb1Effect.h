@@ -24,7 +24,7 @@ public:
 
 private:
   __forceinline void UpdateParticle(CParticle* particle);
-  __forceinline void RenderParticle(CParticle* particle);
+  void RenderParticle(CParticle* particle);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
