@@ -31,11 +31,11 @@ public:
     this->guildName = value;
   }
   // INLINED
-  __forceinline void SetClanName(std::string value) {
+  void SetClanName(std::string value) {
     this->clanName = value;
   }
   // INLINED
-  __forceinline void SetTitle(std::string value) {
+  void SetTitle(std::string value) {
     this->title = value;
   }
   // INLINED
