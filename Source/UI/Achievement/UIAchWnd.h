@@ -31,7 +31,7 @@ public:
 
 class UICustomGageBar : public UIWindow {
 public:
-  __declspec(noinline) UICustomGageBar();
+  UICustomGageBar();
   ~UICustomGageBar() override;
 
   /* 007C */ int value;
@@ -73,8 +73,8 @@ public:
   void SelectAchievement(int index);
   bool HitTestRow(int x, int y, int* row);
   void SelectAchievementById(int id);
-  __declspec(noinline) void SetAchievements(std::map<int, AchievementInfo>* achievements, int mode);
-  __declspec(noinline) void UpdateScroll();
+  void SetAchievements(std::map<int, AchievementInfo>* achievements, int mode);
+  void UpdateScroll();
 
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
@@ -146,8 +146,8 @@ public:
   void DrawGroup(int group);
   void NotifySelection(int group, int sub);
   std::string Label(int group, int sub);
-  __declspec(noinline) bool HitTestTab(int x, int y, int* a, int* b);
-  __declspec(noinline) void UpdateScrollBar();
+  bool HitTestTab(int x, int y, int* a, int* b);
+  void UpdateScrollBar();
   void Refresh();
   void SetLabel(const char* text, int group, int sub);
 
@@ -189,7 +189,7 @@ public:
   /* 00B4 */ int iconX;
   /* 00B8 */ int iconY;
 
-  __forceinline void DrawItem(int itemId, int x, int y);
+  void DrawItem(int itemId, int x, int y);
   void Paint() override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
@@ -211,7 +211,7 @@ public:
   /* 00E0 */ int achievementId;
   /* 00E4 */ AchievementInfo* info;
 
-  __declspec(noinline) void UpdateInfo();
+  void UpdateInfo();
 
   // OFFSET: 0x007B8C00
   // FUNCTION: fn_46518
@@ -264,7 +264,7 @@ public:
   /* 0098 */ UITextButton* buttons[2];
 
   int GaugeValue(int index) const;
-  __declspec(noinline) void UpdateInfo();
+  void UpdateInfo();
   int GaugeMaximum(int index);
 
   void Show(int visible) override;
@@ -294,7 +294,7 @@ public:
   void CreateTab();
   void SetTabLabel(int messageId, int group, int sub, bool always);
   void SelectAchievement(int id);
-  __declspec(noinline) void SelectTab(int group, int sub);
+  void SelectTab(int group, int sub);
 };
 
 struct AchTracingWndInfo;
