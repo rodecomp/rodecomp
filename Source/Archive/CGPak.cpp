@@ -13,6 +13,6 @@ myGPack::CGPakUpdate::CGPakUpdate() {
 
 // OFFSET: 0x00E55940
 // FUNCTION: fn_24308
-__declspec(noinline) myGPack::CGPakUpdate::~CGPakUpdate() {
+myGPack::CGPakUpdate::~CGPakUpdate() {
   this->Close();
 }
