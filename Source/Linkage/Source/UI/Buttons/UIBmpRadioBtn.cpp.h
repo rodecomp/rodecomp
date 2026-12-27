@@ -5,7 +5,7 @@
 
 template __declspec(noinline) void std::vector<UIItemTagButton*>::_Tidy() noexcept;
 template __declspec(noinline) void std::vector<UINaviLinkButton*>::_Tidy() noexcept;
-template __declspec(noinline) std::list<std::vector<UIItemTagButton*>>::~list() noexcept;
+template std::list<std::vector<UIItemTagButton*>>::~list() noexcept;
 template __declspec(noinline) std::list<std::vector<UINaviLinkButton*>>::~list() noexcept;
 
 
