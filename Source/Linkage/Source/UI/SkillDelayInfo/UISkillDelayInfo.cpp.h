@@ -157,7 +157,7 @@ constexpr std::_Vector_iterator<std::_Vector_val<std::_Simple_types<SkillDelayIn
 
 // INLINED
 template <class Allocator, class Node>
-static __forceinline void FreeDelayListNodes(Allocator& _Al, Node* _Head) noexcept {
+static inline void FreeDelayListNodes(Allocator& _Al, Node* _Head) noexcept {
   _Head->_Prev->_Next = nullptr;
   auto _Pnode = _Head->_Next;
   for (Node* _Pnext; _Pnode; _Pnode = _Pnext) {
