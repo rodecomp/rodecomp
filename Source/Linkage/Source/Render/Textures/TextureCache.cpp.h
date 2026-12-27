@@ -17,7 +17,7 @@
 #include <timeapi.h>
 #include <map>
 
-template __declspec(noinline) std::string::basic_string(const char* const);
+extern template std::string::basic_string(const char* const);
 using TextureMap = std::map<const char*, CTexture*, TextureNameLess>;
 template TextureMap::iterator TextureMap::_Mybase::find(const char* const&);
 

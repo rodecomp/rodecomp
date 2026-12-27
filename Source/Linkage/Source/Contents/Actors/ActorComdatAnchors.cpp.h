@@ -71,3 +71,8 @@ template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<con
 template std::string& std::string::operator=(const char* const);
 
 template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
+
+#include "Render/Primitives/RenderVertexPool.h"
+template void std::wstring::reserve(size_type);
+template std::string::basic_string(const char* const);
+template std::vector<RenderVertexPool::Vertex>::~vector();
