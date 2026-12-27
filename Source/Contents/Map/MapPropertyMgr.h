@@ -6,11 +6,11 @@
 
 class CMapProperty {
 public:
-  __declspec(noinline) CMapProperty();
+  CMapProperty();
   virtual ~CMapProperty();
 
-  __declspec(noinline) void SetValue(int key, int value);
-  __declspec(noinline) int GetValue(int key);
+  void SetValue(int key, int value);
+  int GetValue(int key);
 
   /* 0004 */ std::map<int, int> m_values;
 };

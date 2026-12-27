@@ -5,32 +5,6 @@
 // GLOBAL: gl_24816
 CMapPropertyMgr* g_mapPropertyMgr;
 
-// OFFSET: 0x00CA7640
-// FUNCTION: fn_20970
-CMapProperty::CMapProperty() {
-}
-
-// OFFSET: 0x00CA76C0
-// FUNCTION: fn_20971
-__declspec(noinline) CMapProperty::~CMapProperty() {
-}
-
-// OFFSET: 0x00CA7790
-// FUNCTION: fn_20973
-void CMapProperty::SetValue(int key, int value) {
-  this->m_values[key] = value;
-}
-
-// OFFSET: 0x00CA7880
-// FUNCTION: fn_20974
-int CMapProperty::GetValue(int key) {
-  std::map<int, int>::iterator found = this->m_values.find(key);
-  if (found == this->m_values.end()) {
-    return 0;
-  }
-  return found->second;
-}
-
 // OFFSET: 0x00CA79B0
 // FUNCTION: fn_46525
 CMapPropertyMgr::CMapPropertyMgr() {
