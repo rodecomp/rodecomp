@@ -837,22 +837,6 @@ bool CSession::IsRestrictedCharacterSlot(int value) const {
   return this->m_normalSlotCount - this->restrictedCharacterSlots <= value;
 }
 
-// OFFSET: 0x00E3D390
-// FUNCTION: fn_24189
-__declspec(noinline) int CSession::HasSwapEquipmentItem(std::uint32_t id) const {
-  if (id == 0) {
-    return 0;
-  }
-
-  for (int i = 0; i < 10; ++i) {
-    if (id == this->swapCostumeItems[i].itemIndex || id == this->swapEquippedItems[i].itemIndex) {
-      return 1;
-    }
-  }
-
-  return 0;
-}
-
 // OFFSET: 0x00E3DB20
 // FUNCTION: fn_24194
 bool CSession::ResetCharacterSlotState() {
@@ -1687,7 +1671,7 @@ ITEM_INFO CSession::GetInventoryItemAt(int index) const {
 }
 
 // INLINED
-static __forceinline ITEM_INFO* FindItemInListByItemId(std::list<ITEM_INFO>& items, int itemId, bool identifiedOnly) {
+static ITEM_INFO* FindItemInListByItemId(std::list<ITEM_INFO>& items, int itemId, bool identifiedOnly) {
   if (items.size() == 0) {
     return nullptr;
   }

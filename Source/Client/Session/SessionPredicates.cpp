@@ -125,3 +125,20 @@ int CSession::IsPetAid(std::uint32_t aid) const {
   }
   return aid == this->petGid;
 }
+
+// OFFSET: 0x00E3D390
+// FUNCTION: fn_24189
+int CSession::HasSwapEquipmentItem(std::uint32_t id) const {
+  if (id == 0) {
+    return 0;
+  }
+
+  for (int i = 0; i < 10; ++i) {
+    if (id == this->swapCostumeItems[i].itemIndex || id == this->swapEquippedItems[i].itemIndex) {
+      return 1;
+    }
+  }
+
+  return 0;
+}
+
