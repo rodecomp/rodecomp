@@ -12,7 +12,7 @@ struct CTagMgr {
   bool HasUnownedItemLink(std::string text);
   bool ExtractInnerItemLink(std::string& text, std::string& link, int& offset, const char* source);
   bool HasLink(std::string text);
-  __declspec(noinline) std::string ExpandMessages(std::string text);
+  std::string ExpandMessages(std::string text);
   std::string EncodeNavigationNumber(int value);
   int DecodeNavigationNumber(std::string value);
   bool ParseNavigationLink(std::string value, std::string& name, int& x, int& y);
