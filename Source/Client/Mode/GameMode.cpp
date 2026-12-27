@@ -10957,7 +10957,7 @@ void CGameMode::ExecuteTalkType(int talkType, std::string* arguments) {
 
 
 // INLINED
-static __forceinline void FormatArrowTooltip(std::string& extra, std::uint32_t& color) {
+static void FormatArrowTooltip(std::string& extra, std::uint32_t& color) {
   ITEM_INFO item = g_session.LookupClientItemByIdentity(g_session.equippedArrowIndex);
   if (item.itemIndex > 0) {
     extra = static_cast<const std::string&>(FormatOwnedString("%s : %d", item.DisplayName(0).c_str(), item.quantity));
@@ -10965,7 +10965,7 @@ static __forceinline void FormatArrowTooltip(std::string& extra, std::uint32_t& 
   }
 }
 // INLINED
-static __forceinline void FormatOverheatTooltip(std::string& extra) {
+static void FormatOverheatTooltip(std::string& extra) {
   if (timeGetTime() - g_session.overheatTick > 10000) {
     g_session.overheatLimitPoint = 0;
   } else if (g_session.overheatLimitPoint != 0) {
