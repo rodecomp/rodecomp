@@ -13,7 +13,7 @@
 
 namespace {
 // INLINED
-__forceinline bool IsParticleActive(const CParticle* particle) {
+inline bool IsParticleActive(const CParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -31,7 +31,7 @@ void CNyanggrassEffect::Render() {
 
 // OFFSET: 0x00708900
 // FUNCTION: fn_46133
-__forceinline void CNyanggrassEffect::RenderParticle(CEZ2STRParticle* particle) {
+inline void CNyanggrassEffect::RenderParticle(CEZ2STRParticle* particle) {
   if (particle != nullptr) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     particle->DrawScreen(mode->camera->frame.view);
@@ -102,7 +102,7 @@ void CCompetentia::OnProcess() {
 
 // OFFSET: 0x00708D80
 // FUNCTION: fn_46135
-__forceinline void CCompetentia::UpdateParticle(CEZ2STRParticle* particle) {
+inline void CCompetentia::UpdateParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->Process(0.0f, -80.0f, 0.0f);
   }
@@ -118,7 +118,7 @@ void CCompetentia::Render() {
 
 // OFFSET: 0x00708E00
 // FUNCTION: fn_46136
-__forceinline void CCompetentia::RenderParticle(CEZ2STRParticle* particle) {
+inline void CCompetentia::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     particle->DrawScreen(mode->camera->frame.view);
