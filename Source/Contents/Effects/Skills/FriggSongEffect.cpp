@@ -38,7 +38,7 @@ CFriggSongEffect::~CFriggSongEffect() {
 
 // OFFSET: 0x00701D40
 // FUNCTION: fn_46107
-__forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) {
+void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -76,7 +76,7 @@ __forceinline void CFriggSongEffect::UpdateSegmentVertices(CParticle* particle) 
 
 // OFFSET: 0x007021C0
 // FUNCTION: fn_46108
-__forceinline void CFriggSongEffect::SetupParticle(CParticle* particle) {
+inline void CFriggSongEffect::SetupParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -204,7 +204,7 @@ void CFriggSongEffect::OnProcess() {
 
 // OFFSET: 0x00702840
 // FUNCTION: fn_46259
-__forceinline void CFriggSongEffect::RenderParticle(CParticle* particle) {
+void CFriggSongEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     const int texPart = particle->columnIndex;
     ParticleQuad quad;
