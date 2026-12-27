@@ -116,31 +116,6 @@ bool C3dGround15::CellVertices(float* vertices, int column, int row) const {
   return true;
 }
 
-// INLINED
-static __forceinline void MarkQuadRay(const float* ray, GroundCell& cell, GroundQuad* GroundCell::* member, float limit, float& u, float& v, float& distance) {
-  if (!(cell.*member)) {
-    return;
-  }
-
-  vector3d vertices[4];
-
-  for (unsigned corner = 0; corner < 4; ++corner) {
-    vertices[corner].x = (cell.*member)->vertices[corner].position[0];
-    vertices[corner].y = (cell.*member)->vertices[corner].position[1];
-    vertices[corner].z = (cell.*member)->vertices[corner].position[2];
-  }
-
-  const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
-
-  if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
-    (cell.*member)->selected = 1;
-  }
-
-  if ((cell.*member)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
-    (cell.*member)->selected = 1;
-  }
-}
-
 // OFFSET: 0x00ABFD60
 // FUNCTION: fn_17560
 void C3dGround15::MarkRay(const float* ray, int column, int row, float limit) {
@@ -152,9 +127,63 @@ void C3dGround15::MarkRay(const float* ray, int column, int row, float limit) {
   float u;
   float v;
   float distance;
-  MarkQuadRay(ray, cell, &GroundCell::top, limit, u, v, distance);
-  MarkQuadRay(ray, cell, &GroundCell::side2, limit, u, v, distance);
-  MarkQuadRay(ray, cell, &GroundCell::side1, limit, u, v, distance);
+  if (cell.top) {
+    vector3d vertices[4];
+
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      vertices[corner].x = (cell.top)->vertices[corner].position[0];
+      vertices[corner].y = (cell.top)->vertices[corner].position[1];
+      vertices[corner].z = (cell.top)->vertices[corner].position[2];
+    }
+
+    const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
+
+    if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
+      (cell.top)->selected = 1;
+    }
+
+    if ((cell.top)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
+      (cell.top)->selected = 1;
+    }
+  }
+  if (cell.side2) {
+    vector3d vertices[4];
+
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      vertices[corner].x = (cell.side2)->vertices[corner].position[0];
+      vertices[corner].y = (cell.side2)->vertices[corner].position[1];
+      vertices[corner].z = (cell.side2)->vertices[corner].position[2];
+    }
+
+    const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
+
+    if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
+      (cell.side2)->selected = 1;
+    }
+
+    if ((cell.side2)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
+      (cell.side2)->selected = 1;
+    }
+  }
+  if (cell.side1) {
+    vector3d vertices[4];
+
+    for (unsigned corner = 0; corner < 4; ++corner) {
+      vertices[corner].x = (cell.side1)->vertices[corner].position[0];
+      vertices[corner].y = (cell.side1)->vertices[corner].position[1];
+      vertices[corner].z = (cell.side1)->vertices[corner].position[2];
+    }
+
+    const ray3d& line = *reinterpret_cast<const ray3d*>(ray);
+
+    if (IntersectRayTriangle(line, vertices[0], vertices[1], vertices[2], u, v, distance) && limit > distance) {
+      (cell.side1)->selected = 1;
+    }
+
+    if ((cell.side1)->selected == 0 && IntersectRayTriangle(line, vertices[1], vertices[3], vertices[2], u, v, distance) && limit > distance) {
+      (cell.side1)->selected = 1;
+    }
+  }
 }
 
 // OFFSET: 0x00AC0170
