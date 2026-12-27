@@ -132,7 +132,7 @@ template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(size_typ
 template __forceinline std::vector<unsigned char>::vector(const size_type, const unsigned char&, const allocator_type&);
 template __forceinline void std::vector<unsigned char>::_Construct_n_copies_of_ty<unsigned char>(const size_type, const unsigned char&);
 template std::string::size_type std::string::find(const char* const, const std::string::size_type) const noexcept;
-template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+template bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 
 template <>
 // OFFSET: 0x008A5C60
