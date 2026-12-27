@@ -314,7 +314,7 @@ void UIWindowMgr::AddRendered(UIWindow* window) {
 
 // OFFSET: 0x00A8C200
 // FUNCTION: fn_17130
-__forceinline void UIWindowMgr::ForgetWindowReferences(UIWindow* removed) {
+void UIWindowMgr::ForgetWindowReferences(UIWindow* removed) {
   if (this->inputWindow && (this->inputWindow == removed || this->inputWindow->IsDescendantOf(removed))) {
     this->inputWindow = nullptr;
   }
