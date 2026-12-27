@@ -20,18 +20,6 @@ namespace {
     return static_cast<HRESULT>(0x82000000u | code);
   }
 
-  __declspec(noinline) void SurfaceDescription(DDSURFACEDESC2* result, DWORD flags, DWORD caps);
-
-  // OFFSET: 0x00548C00
-  // FUNCTION: fn_01862
-  void SurfaceDescription(DDSURFACEDESC2* result, DWORD flags, DWORD caps) {
-    std::memset(result, 0, sizeof(*result));
-    result->dwSize = sizeof(*result);
-    result->dwFlags = flags;
-    result->ddsCaps.dwCaps = caps;
-    result->ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT);
-  }
-
   // OFFSET: 0x0054AA50
   // FUNCTION: fn_01900
   RECT ClientRectangle(HWND window) {

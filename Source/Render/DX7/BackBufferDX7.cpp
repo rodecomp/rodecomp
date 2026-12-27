@@ -1,6 +1,8 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DX7/RendererDX7.h"
 
+#include <cstring>
+
 // OFFSET: 0x0055A080
 // FUNCTION: fn_02075
 void CRendererDX7::CaptureBackBuffer() {
@@ -41,4 +43,14 @@ int CRendererDX7::LockBackBuffer() {
 void CRendererDX7::UnlockBackBuffer() {
   IDirectDrawSurface7* renderTarget = g_deviceOwnerDX7 ? g_deviceOwnerDX7->renderTarget : nullptr;
   renderTarget->Unlock(nullptr);
+}
+
+// OFFSET: 0x00548C00
+// FUNCTION: fn_01862
+void SurfaceDescription(DDSURFACEDESC2* result, DWORD flags, DWORD caps) {
+  std::memset(result, 0, sizeof(*result));
+  result->dwSize = sizeof(*result);
+  result->dwFlags = flags;
+  result->ddsCaps.dwCaps = caps;
+  result->ddpfPixelFormat.dwSize = sizeof(DDPIXELFORMAT);
 }

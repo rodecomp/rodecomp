@@ -10,6 +10,8 @@ class CDCBitmap;
 class CRenderer;
 class CSurface;
 
+void SurfaceDescription(DDSURFACEDESC2* result, DWORD flags, DWORD caps);
+
 class DeviceOwnerDX7 {
 public:
   DeviceOwnerDX7();
