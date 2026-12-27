@@ -6825,28 +6825,6 @@ void CRenderObject::UpdateTlvertex(const float* matrix) {
   this->SetTlvert(x, y);
 }
 
-// OFFSET: 0x00CABE60
-// FUNCTION: fn_21039
-int CGameActor::ActionBase(int state) {
-  int base = MONSTER_SPRITE_ACTION_ATTACK;
-  switch (state) {
-  case ST_STAND:
-    base = MONSTER_SPRITE_ACTION_STAND;
-    break;
-  case ST_MOVE:
-    base = MONSTER_SPRITE_ACTION_MOVE;
-    break;
-  case ST_DAMAGE:
-    base = MONSTER_SPRITE_ACTION_DAMAGE;
-    break;
-  case ST_DEAD:
-    base = MONSTER_SPRITE_ACTION_DEAD;
-    break;
-  }
-
-  return base;
-}
-
 // OFFSET: 0x00CAC730
 // FUNCTION: fn_21043
 int ShapeShiftJob(int form, int job) {

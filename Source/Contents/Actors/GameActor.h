@@ -294,7 +294,7 @@ public:
   bool HasActiveHomunculusAI();
   bool HasActiveMercenaryAI();
   void SetCharm(int type, int count);
-  __declspec(noinline) int ActionBase(int state);
+  int ActionBase(int state);
   void SetMonsterTransformJob(int value);
   void SetShapeShift(int value);
   bool FindRoute(int startX, int startY, int fractionX, int fractionY, int destX, int destY, int speed);

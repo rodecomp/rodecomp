@@ -1415,3 +1415,25 @@ bool CGameActor::KeepsSkillMotion(int skillId, int type) {
   }
   return found ? result : CSkillActionMgr::GetInstance()->KeepSkillAttackMotion(skillId, type);
 }
+
+// OFFSET: 0x00CABE60
+// FUNCTION: fn_21039
+int CGameActor::ActionBase(int state) {
+  int base = MONSTER_SPRITE_ACTION_ATTACK;
+  switch (state) {
+  case ST_STAND:
+    base = MONSTER_SPRITE_ACTION_STAND;
+    break;
+  case ST_MOVE:
+    base = MONSTER_SPRITE_ACTION_MOVE;
+    break;
+  case ST_DAMAGE:
+    base = MONSTER_SPRITE_ACTION_DAMAGE;
+    break;
+  case ST_DEAD:
+    base = MONSTER_SPRITE_ACTION_DEAD;
+    break;
+  }
+
+  return base;
+}
