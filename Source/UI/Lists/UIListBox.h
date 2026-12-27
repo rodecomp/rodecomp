@@ -13,7 +13,7 @@ class UIScrollBar;
 
 class UIListBox : public UIWindow {
 public:
-  __declspec(noinline) UIListBox();
+  UIListBox();
   ~UIListBox() override;
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
@@ -29,7 +29,7 @@ public:
   virtual void Clear();
   virtual void Refresh();
   void SetScrollPosition(int value);
-  __declspec(noinline) int LineAt(int x, int y) const;
+  int LineAt(int x, int y) const;
   int LineCount() const;
   bool CopyText(char* buffer, int length);
   int TextLength();

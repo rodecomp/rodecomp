@@ -3,6 +3,9 @@
 #include "UI/Lists/UIVScrollBar.h"
 
 #include <algorithm>
+#include "Contents/Skin/SkinMgr.h"
+#include "Resource/Bitmap/SkinPalette.h"
+#include "UI/Lists/UIListBox.h"
 
 // OFFSET: 0x0086C120
 // FUNCTION: fn_11021
@@ -143,3 +146,39 @@ void CUIVScrollBar::PageUp() {
 void CUIVScrollBar::PageDown() {
   this->SetPosition(this->position + this->step);
 }
+
+// OFFSET: 0x0086D940
+// FUNCTION: fn_11055
+UIListBox::UIListBox() : UIWindow(0) {
+  this->textColor = 0;
+  this->textInset = 3;
+  this->selected = 0;
+  this->topLine = 0;
+  this->horizontalOffset = 0;
+  this->contentWidth = 0;
+  this->verticalBar = nullptr;
+  this->horizontalBar = nullptr;
+  this->verticalOverflow = 0;
+  this->bottomMargin = 0;
+  this->transparent = 0;
+  this->lineHeight = 16;
+  this->backgroundRed = 255;
+  this->backgroundGreen = 255;
+  this->backgroundBlue = 255;
+  const SkinPaletteCell cell = {3, 2};
+  this->selectionColor = g_skinInfo.PaletteColor(cell, g_skinInfo.Selected());
+  this->selectable = 1;
+  this->centerVertically = 0;
+}
+
+// OFFSET: 0x008805F0
+// FUNCTION: fn_11277
+int UIListBox::LineAt(int x, int y) const {
+  if (x < 0 || y < 0 || x >= this->geometry.width || y >= this->geometry.height || this->selectable == 0) {
+    return -1;
+  }
+
+  const int index = (this->topLine + y / this->lineHeight);
+  return index >= 0 && static_cast<unsigned>(index) < this->lines.size() ? index : -1;
+}
+
