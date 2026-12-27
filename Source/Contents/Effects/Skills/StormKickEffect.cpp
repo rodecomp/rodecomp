@@ -15,7 +15,7 @@
 
 namespace {
 // INLINED
-__forceinline int ClampedRandom(int range) {
+inline int ClampedRandom(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
@@ -44,7 +44,7 @@ CStormKickEffect::~CStormKickEffect() {
 
 // OFFSET: 0x00B7BE30
 // FUNCTION: fn_46019
-__forceinline void CStormKickEffect::SetStormColor(CParticle* particle, int effectId) {
+inline void CStormKickEffect::SetStormColor(CParticle* particle, int effectId) {
   switch (effectId) {
   case EF_STORMKICK:
     particle->SetColor(50, 50, 255);
@@ -201,7 +201,7 @@ void CStormKickEffect::Close() {
 
 // OFFSET: 0x00B7BD70
 // FUNCTION: fn_46018
-__forceinline void CStormKickEffect::SetEffectLifetime() {
+inline void CStormKickEffect::SetEffectLifetime() {
   switch (this->id) {
   case EF_STORMKICK:
   case EF_STORMKICK1:
@@ -273,7 +273,7 @@ bool CStormKickEffect::IsAlive() {
 
 // OFFSET: 0x00B7C3D0
 // FUNCTION: fn_46020
-__forceinline void CStormKickEffect::RotateActor() {
+inline void CStormKickEffect::RotateActor() {
   CRenderObject* actor = FindRenderObject(this->actor);
   if (!actor) {
     return;
@@ -510,7 +510,7 @@ void CStormKickEffect::OnProcess() {
 
 // OFFSET: 0x00B7CA90
 // FUNCTION: fn_46024
-__forceinline void CStormKickEffect::RenderCloud(CParticle* particle) {
+inline void CStormKickEffect::RenderCloud(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -533,7 +533,7 @@ __forceinline void CStormKickEffect::RenderCloud(CParticle* particle) {
 
 // OFFSET: 0x00B7C990
 // FUNCTION: fn_46023
-__forceinline void CStormKickEffect::RenderStorm(CParticle* particle) {
+inline void CStormKickEffect::RenderStorm(CParticle* particle) {
   const int alpha = particle->alpha;
   const float* motion = particle->animationParameters;
 
