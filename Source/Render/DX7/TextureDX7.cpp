@@ -91,14 +91,6 @@ bool MatchesTextureFormatDX7(const DDPIXELFORMAT& format, TextureFormat requeste
   return true;
 }
 
-// OFFSET: 0x00543B00
-// FUNCTION: fn_01807
-CTextureDX7::CTextureDX7(DeviceOwnerDX7& owner) : m_owner(&owner), m_surface(nullptr) {
-  this->m_textureWidth = this->m_width = 1;
-  this->m_textureHeight = this->m_height = 1;
-  this->m_format = TextureFormat::A1R5G5B5;
-}
-
 // OFFSET: 0x00543B90
 // FUNCTION: fn_01808
 CTextureDX7::CTextureDX7(DeviceOwnerDX7& owner, int width, int height, int format) : m_owner(&owner), m_surface(nullptr) {
@@ -434,4 +426,10 @@ bool CTextureDX7::CopyTexture(CTexture* source, int sourceX, int sourceY, int so
   RECT update{0, 0, static_cast<LONG>(this->m_textureWidth), static_cast<LONG>(this->m_textureHeight)};
   this->Update(&update);
   return true;
+}
+
+// OFFSET: 0x00544120
+// FUNCTION: fn_01813
+bool CTextureDX7::CopySurface(IDirectDrawSurface7* source, const RECT* rectangle) {
+  return this->m_surface && SUCCEEDED(this->m_surface->Blt(const_cast<RECT*>(rectangle), source, const_cast<RECT*>(rectangle), DDBLT_WAIT, nullptr));
 }

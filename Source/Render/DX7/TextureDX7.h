@@ -12,7 +12,7 @@ class CRenderSystemBase;
 
 class CTextureDX7 : public CTexture {
 public:
-  __declspec(noinline) explicit CTextureDX7(DeviceOwnerDX7& owner);
+  explicit CTextureDX7(DeviceOwnerDX7& owner);
   CTextureDX7(DeviceOwnerDX7& owner, int width, int height, int format);
   ~CTextureDX7() override;
   bool Resize(int width, int height) override;
@@ -26,7 +26,7 @@ public:
   void UploadSprite(int x, int y, int width, int height, const SpriteRleImage* image, const std::uint32_t* palette) override;
   bool CopyTexture(CTexture* source, int sourceX, int sourceY, int sourceWidth, int sourceHeight, int x, int y, int width, int height) override;
   bool Create(int width, int height, int format) override;
-  __declspec(noinline) bool CopySurface(IDirectDrawSurface7* source, const RECT* rectangle);
+  bool CopySurface(IDirectDrawSurface7* source, const RECT* rectangle);
   // INLINED
   IDirectDrawSurface7* NativeSurface() const {
     return this->m_surface;
