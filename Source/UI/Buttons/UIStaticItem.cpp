@@ -19,7 +19,7 @@ UIStaticItem_Illust::UIStaticItem_Illust() {
 
 // OFFSET: 0x00871A00
 // FUNCTION: fn_11109
-__forceinline UIStaticItem::~UIStaticItem() {
+UIStaticItem::~UIStaticItem() {
 }
 
 // OFFSET: 0x00871A80
