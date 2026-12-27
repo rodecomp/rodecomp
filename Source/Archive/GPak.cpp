@@ -656,21 +656,6 @@ void GPakEx::IncrementCounterByOne(std::uint8_t* counter, unsigned int size) {
   }
 }
 
-// OFFSET: 0x00642C80
-// FUNCTION: fn_04828
-__declspec(noinline) unsigned int GPakEx::CipherModeBase::CiphertextLength(unsigned int length, bool pad) const {
-  const unsigned int blockSize = this->m_cipher->BlockSize();
-  if (length == 0) {
-    return pad ? blockSize : 0;
-  }
-  if (pad) {
-    const unsigned int& padding = blockSize - length % blockSize;
-    __assume(padding != 0);
-    return length + padding;
-  }
-  const unsigned int rounded = length + blockSize - 1;
-  return rounded - rounded % blockSize;
-}
 
 // OFFSET: 0x00642D60
 // FUNCTION: fn_04829
@@ -809,18 +794,7 @@ unsigned int GPakEx::CipherModeBase::Process(std::span<const std::uint8_t> input
   return processed;
 }
 
-// OFFSET: 0x006432A0
-// FUNCTION: fn_51649
-void GPakEx::CipherModeBase::ResetIV(std::span<const std::uint8_t> iv) {
-  memcpy(this->m_register.data(), iv.data(), this->m_register.size());
-}
 
-// OFFSET: 0x006432C0
-// FUNCTION: fn_04834
-__declspec(noinline) void GPakEx::CBC_Decryption::ResizeBuffers() {
-  CipherModeBase::ResizeBuffers();
-  this->m_temp.resize(this->m_cipher->BlockSize());
-}
 
 // OFFSET: 0x00643330
 // FUNCTION: fn_04835
@@ -843,12 +817,6 @@ void GPakEx::CipherModeBase::SetKey(std::span<const std::uint8_t> key) {
   this->m_cipher->SetKey(key);
 }
 
-// OFFSET: 0x00643480
-// FUNCTION: fn_04837
-__declspec(noinline) void GPakEx::CipherModeBase::SetKeyWithIV(std::span<const std::uint8_t> key, std::span<const std::uint8_t> iv) {
-  this->m_cipher->SetKey(key);
-  this->ResetIV(iv);
-}
 
 // OFFSET: 0x00643600
 // FUNCTION: fn_46736
