@@ -109,7 +109,7 @@ static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
 
 // OFFSET: 0x00706970
 // FUNCTION: fn_46252
-__forceinline void CClimaxEffect::PositionEmitter(CEZ2STRParticle* emitter) {
+inline void CClimaxEffect::PositionEmitter(CEZ2STRParticle* emitter) {
   if (FindRenderObject(this->actor)) {
     vector3d position = emitter->position;
     const float* view = g_modeMgr.GetGameMode()->camera->frame.view.values;
@@ -125,7 +125,7 @@ __forceinline void CClimaxEffect::PositionEmitter(CEZ2STRParticle* emitter) {
 
 // OFFSET: 0x007070E0
 // FUNCTION: fn_46253
-__forceinline void CClimaxEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+inline void CClimaxEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     this->PositionEmitter(emitter);
     emitter->Process(0.0f, 0.0f, 0.0f);
@@ -153,7 +153,7 @@ void CClimaxEffect::OnProcess() {
 
 // OFFSET: 0x007072B0
 // FUNCTION: fn_46254
-__forceinline void CClimaxEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+inline void CClimaxEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
