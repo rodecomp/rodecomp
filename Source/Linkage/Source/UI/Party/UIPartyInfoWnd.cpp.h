@@ -13,5 +13,5 @@
 #include "Utility/Text/FormatString.h"
 #include "Resource/MSGSTRINGID.h"
 
-template __declspec(noinline) std::string::basic_string(const std::string&);
-template __declspec(noinline) std::string& std::string::operator=(std::string&&) noexcept;
+extern template std::string::basic_string(const std::string&);
+extern template std::string& std::string::operator=(std::string&&) noexcept;
