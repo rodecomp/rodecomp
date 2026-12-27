@@ -997,7 +997,7 @@ void UIWindow::PlaceBeside(UIWindow* anchor) {
 }
 
 // INLINED
-static __forceinline void MoveWindowToScreenPosition(UIWindow* window, int x, int y) {
+static void MoveWindowToScreenPosition(UIWindow* window, int x, int y) {
   int parentX;
   int parentY;
   WindowScreenPosition(window->parent, parentX, parentY);
