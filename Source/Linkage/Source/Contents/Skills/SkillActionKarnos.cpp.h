@@ -6,8 +6,8 @@
 
 struct ScreenPoint;
 using ClawRingNode = std::_List_node<std::pair<const int, std::vector<ScreenPoint>>, void*>;
-template __declspec(noinline) void ClawRingNode::_Free_non_head<std::allocator<ClawRingNode>>(std::allocator<ClawRingNode>&, ClawRingNode*) noexcept;
-template __declspec(noinline) void std::vector<ScreenPoint>::_Tidy() noexcept;
+extern template void ClawRingNode::_Free_non_head<std::allocator<ClawRingNode>>(std::allocator<ClawRingNode>&, ClawRingNode*) noexcept;
+extern template void std::vector<ScreenPoint>::_Tidy() noexcept;
 
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Effects/Core/EffectTypes.h"
