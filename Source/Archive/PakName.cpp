@@ -1,3 +1,4 @@
+#include "Archive/MemMapPakFile.h"
 #include "Archive/PakFile.h"
 #include "Archive/PakName.h"
 
@@ -115,3 +116,23 @@ namespace myGPack {
     return true;
   }
 }
+
+// OFFSET: 0x00AECA50
+// FUNCTION: fn_18139
+void CMemMapPakFile::Close() {
+  if (this->m_windowSize && this->m_view) {
+    UnmapViewOfFile(this->m_view);
+    this->m_view = nullptr;
+  }
+
+  if (this->m_mapping) {
+    CloseHandle(this->m_mapping);
+    this->m_mapping = nullptr;
+  }
+
+  if (this->m_handle) {
+    CloseHandle(this->m_handle);
+    this->m_handle = nullptr;
+  }
+}
+

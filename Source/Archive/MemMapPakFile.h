@@ -14,7 +14,7 @@ public:
 
   void Initialize();
   bool Open(const char* filename);
-  __declspec(noinline) void Close();
+  void Close();
   std::uint64_t GetSize() const override;
   std::uint8_t* Read(std::uint64_t offset, std::uint32_t length) override;
 

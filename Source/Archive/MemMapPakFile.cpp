@@ -51,25 +51,6 @@ bool CMemMapPakFile::Open(const char* filename) {
   return true;
 }
 
-// OFFSET: 0x00AECA50
-// FUNCTION: fn_18139
-void CMemMapPakFile::Close() {
-  if (this->m_windowSize && this->m_view) {
-    UnmapViewOfFile(this->m_view);
-    this->m_view = nullptr;
-  }
-
-  if (this->m_mapping) {
-    CloseHandle(this->m_mapping);
-    this->m_mapping = nullptr;
-  }
-
-  if (this->m_handle) {
-    CloseHandle(this->m_handle);
-    this->m_handle = nullptr;
-  }
-}
-
 // OFFSET: 0x00AECBB0
 // FUNCTION: fn_18142
 std::uint8_t* CMemMapPakFile::Read(std::uint64_t offset, std::uint32_t length) {
