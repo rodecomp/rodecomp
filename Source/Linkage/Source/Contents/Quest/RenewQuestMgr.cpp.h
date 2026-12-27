@@ -1017,7 +1017,7 @@ inline auto std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long
     return _Erasednode;
 }
 
-template __declspec(noinline) std::_Tree_node<std::pair<const unsigned long, RenewQuestRecommendedInfo>, void*>* std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long, RenewQuestRecommendedInfo>>>::_Extract(std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long, RenewQuestRecommendedInfo>>>, std::_Iterator_base0>) noexcept;
+template std::_Tree_node<std::pair<const unsigned long, RenewQuestRecommendedInfo>, void*>* std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long, RenewQuestRecommendedInfo>>>::_Extract(std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned long, RenewQuestRecommendedInfo>>>, std::_Iterator_base0>) noexcept;
 
 template <>
 // OFFSET: 0x0067E2A0
