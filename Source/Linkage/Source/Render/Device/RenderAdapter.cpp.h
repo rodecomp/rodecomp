@@ -22,4 +22,4 @@ template <>
 constexpr std::vector<RenderAdapterInfo,std::allocator<RenderAdapterInfo> >::~vector() noexcept {
   _Tidy();
 }
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
