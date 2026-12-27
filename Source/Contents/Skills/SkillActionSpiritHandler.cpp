@@ -746,7 +746,7 @@ static EfstActionRegistrar s_efstActionTemporaryCommunion{EFST_TEMPORARY_COMMUNI
 
 struct SkillObjectActionRegistration {
   // INLINED
-  __forceinline SkillObjectActionRegistration(int skillId, std::function<CSkillObjectAction*()> factory) {
+  SkillObjectActionRegistration(int skillId, std::function<CSkillObjectAction*()> factory) {
     CSkillActionMgr::GetInstance()->RegisterSkillObjectAction(skillId, factory);
   }
 };
