@@ -29,7 +29,7 @@ void CSquareRangeEffect::Close() {
 
 // OFFSET: 0x00B4C860
 // FUNCTION: fn_46221
-__forceinline void CSquareRangeEffect::SetParticleStyle(CParticle* particle) {
+inline void CSquareRangeEffect::SetParticleStyle(CParticle* particle) {
   if (this->id == EF_KG_KAGEHUMI) {
     this->effectLifetime = 300;
     particle->SetColor(92, 92, 92);
@@ -39,7 +39,7 @@ __forceinline void CSquareRangeEffect::SetParticleStyle(CParticle* particle) {
 
 // OFFSET: 0x00B4C8A0
 // FUNCTION: fn_46222
-__forceinline void CSquareRangeEffect::SetInitialSize() {
+inline void CSquareRangeEffect::SetInitialSize() {
   if (this->id == EF_KG_KAGEHUMI) {
     this->size = 7.0f;
   }
@@ -76,7 +76,7 @@ bool CSquareRangeEffect::IsAlive() {
 
 // OFFSET: 0x00B4CA30
 // FUNCTION: fn_46223
-__forceinline void CSquareRangeEffect::UpdateParticle(CParticle* particle) {
+inline void CSquareRangeEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     if (this->resize) {
       particle->scale = this->size * 2.5f;
@@ -109,7 +109,7 @@ void CSquareRangeEffect::OnProcess() {
 
 // OFFSET: 0x00B4CBA0
 // FUNCTION: fn_46224
-__forceinline void CSquareRangeEffect::RenderParticle(CParticle* particle) {
+inline void CSquareRangeEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
