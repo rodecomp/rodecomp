@@ -55,8 +55,8 @@ public:
     int layer, const SpriteFrameCell* cell, int cellIndex, CSprRes* sprite, CActRes* action, const ActionFrame* frame,
     const SpriteRleImage* image, int animation, int frameIndex, bool replaced
   );
-  __declspec(noinline) std::pair<int, int> GetItemOffset(int layer);
-  __declspec(noinline) const std::uint32_t* GetPalette(int layer, CSprRes* sprite, CActRes* action);
+  std::pair<int, int> GetItemOffset(int layer);
+  const std::uint32_t* GetPalette(int layer, CSprRes* sprite, CActRes* action);
   __declspec(noinline) std::pair<bool, SpriteLayerResources> FindLayer(int layer);
   std::pair<bool, std::string> GetLayerSound(int layer, CActRes* action, int sound);
   void DrawLayer(
