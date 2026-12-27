@@ -14,7 +14,7 @@
 #include "Resource/ResourceMgr.h"
 
 // INLINED
-static __forceinline float ToRadians(float degrees) {
+static float ToRadians(float degrees) {
   return (degrees / 180.0f) * 3.141592f;
 }
 
