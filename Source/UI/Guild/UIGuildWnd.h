@@ -85,7 +85,7 @@ public:
 
 protected:
   void CreateTabs();
-  __forceinline void DrawTabs(int tab);
+  void DrawTabs(int tab);
   std::string StripNamelessTag(const std::string& name);
 
   /* 00B4 */ GuildWndInfo* m_saved;
