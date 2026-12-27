@@ -215,7 +215,7 @@ static __forceinline void AdvanceRouletteFrame(CRoulletteMgr& roulette) {
 
 // OFFSET: 0x0080B050
 // FUNCTION: fn_46716
-__forceinline void CRoulletteMgr::UpdateFinalCycle() {
+void CRoulletteMgr::UpdateFinalCycle() {
   if (8 - this->m_stage - this->m_index <= this->m_frame) {
     this->m_resultShown = 1;
     const int originY = static_cast<int>(g_renderer->viewport.height * 0.5 - 240.0);
