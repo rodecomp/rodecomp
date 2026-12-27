@@ -1132,6 +1132,8 @@ Never alter protected or virtualized functions as part of routine matching.
 
 ## 20. When to stop experimenting
 
+Results already measured on this target are in `BYTEMATCHING_LEADS.md`. Check it before a sweep.
+
 | Repeated symptom | Better next step |
 |---|---|
 | Many spellings yield the same object code | Reconsider the type, overload or helper boundary. |
