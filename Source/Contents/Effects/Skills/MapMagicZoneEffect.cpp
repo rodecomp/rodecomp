@@ -87,7 +87,7 @@ void CMapMagicZoneEffect::Close() {
 
 // OFFSET: 0x00B6DDA0
 // FUNCTION: fn_46225
-__forceinline void CMapMagicZoneEffect::AddPetals() {
+inline void CMapMagicZoneEffect::AddPetals() {
   for (int index = 0; index < 2; ++index) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     if (particle) {
@@ -110,7 +110,7 @@ __forceinline void CMapMagicZoneEffect::AddPetals() {
 
 // OFFSET: 0x00B6DE70
 // FUNCTION: fn_46226
-__forceinline void CMapMagicZoneEffect::AddRibbon() {
+inline void CMapMagicZoneEffect::AddRibbon() {
   for (int row = 0; row < 3; ++row) {
     for (int segment = 0; segment <= 21; ++segment) {
       CParticle* particle = CreateParticle(&this->positionVector, 5);
@@ -148,7 +148,7 @@ bool CMapMagicZoneEffect::IsAlive() {
 
 // OFFSET: 0x00B6EB70
 // FUNCTION: fn_46228
-__forceinline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
+inline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
   if (particle) {
     ZoneVector3d corners[4];
     const int angle = particle->columnIndex * 23;
@@ -184,7 +184,7 @@ __forceinline void CMapMagicZoneEffect::UpdatePetal(CParticle* particle) {
 }
 
 // INLINED
-static __forceinline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CParticle* particle) {
+static inline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CParticle* particle) {
   if (particle) {
     particle->angle = static_cast<float>(static_cast<int>(particle->rowIndex + particle->angle + 3.0f));
 
