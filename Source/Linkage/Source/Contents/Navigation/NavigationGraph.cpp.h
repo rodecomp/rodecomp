@@ -12,7 +12,7 @@ constexpr std::vector<NaviLink>::~vector() noexcept {
 
 #include "Contents/Navigation/NavigationManager.h"
 
-template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
+extern template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 template __declspec(noinline) CNavi_Link** std::allocator<CNavi_Link*>::allocate(const std::size_t);
 template __declspec(noinline) void std::vector<CNavi_Link*>::_Change_array(CNavi_Link** const, const std::size_t, const std::size_t);
 
