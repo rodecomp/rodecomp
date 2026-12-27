@@ -70,13 +70,13 @@ inline std::function<void __cdecl(GameSettingsUI::CUIOptionItem *,TALKTYPE const
   return *this;
 }
 
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectItem(CUIListItem*);
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectItem(CUIListItem*);
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectItem(CUIListItem*);
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectItem(CUIListItem*);
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectItem(CUIListItem*);
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectItem(CUIListItem*);
 template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectItem(CUIListItem*);
-template __declspec(noinline) std::list<RenderAdapterInfo>::~list() noexcept;
-template __declspec(noinline) std::list<RenderResolutionInfo>::~list() noexcept;
-template __declspec(noinline) std::list<RenderSystemInfo>::~list() noexcept;
+extern template std::list<RenderAdapterInfo>::~list() noexcept;
+extern template std::list<RenderResolutionInfo>::~list() noexcept;
+extern template std::list<RenderSystemInfo>::~list() noexcept;
 template void CUIComboBox<GameSettingsUI::CUIComboItem, std::string>::Paint();
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderSystemInfo>::Paint();
 template void CUIComboBox<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::Paint();
