@@ -77,7 +77,7 @@ inline GuildSortOrder& std::map<int, GuildSortOrder, std::less<int>, std::alloca
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
-template __declspec(noinline) std::string& std::string::operator=(const char* const);
+extern template std::string& std::string::operator=(const char* const);
 // OFFSET: 0x00965EC0
 // FUNCTION: fn_13148
 template <>
