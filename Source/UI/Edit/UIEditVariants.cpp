@@ -419,27 +419,6 @@ int UIWhisperEditCtrl::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   return 0;
 }
 
-// OFFSET: 0x00853760
-// FUNCTION: fn_10741
-void UIEditCtrl_OldList::RecallHistory(int step) {
-  if (this->historyIndex == -1) {
-    return;
-  }
-
-  this->historyIndex += step;
-  if (this->historyIndex < 0) {
-    this->historyIndex = static_cast<int>(this->history.size()) - 1;
-  }
-
-  if (this->history.size() <= static_cast<std::size_t>(this->historyIndex)) {
-    this->historyIndex = 0;
-  }
-
-  this->SetText(this->history[this->historyIndex].c_str());
-  this->OnBeginEdit();
-  this->Invalidate();
-}
-
 // STRING: st_16838
 static const char caret_pipe[] = "|";
 

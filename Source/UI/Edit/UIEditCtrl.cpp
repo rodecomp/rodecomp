@@ -1561,3 +1561,25 @@ bool UIEditCtrl3::ExtractItemLink(std::string& text, std::string& link, int& pos
 
   return true;
 }
+
+// OFFSET: 0x00853760
+// FUNCTION: fn_10741
+void UIEditCtrl_OldList::RecallHistory(int step) {
+  if (this->historyIndex == -1) {
+    return;
+  }
+
+  this->historyIndex += step;
+  if (this->historyIndex < 0) {
+    this->historyIndex = static_cast<int>(this->history.size()) - 1;
+  }
+
+  if (this->history.size() <= static_cast<std::size_t>(this->historyIndex)) {
+    this->historyIndex = 0;
+  }
+
+  this->SetText(this->history[this->historyIndex].c_str());
+  this->OnBeginEdit();
+  this->Invalidate();
+}
+
