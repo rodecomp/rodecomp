@@ -147,62 +147,32 @@ static int CountItemOptions(const ItemRandomOption* options) {
   return count;
 }
 
-// INLINED
-static __forceinline void AddCartPacketItem(std::int16_t index, int amount, int itemId, unsigned char type,
-                                            unsigned char identified, unsigned char damaged, unsigned char refine,
-                                            std::uint32_t card1, std::uint32_t card2, std::uint32_t card3,
-                                            std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
-  ITEM_INFO item;
-  item.itemIndex = index;
-  item.quantity = amount;
-  item.SetItemId(itemId);
-  item.identified = identified;
-  item.damaged = damaged;
-  item.refiningLevel = refine;
-  item.itemType = type;
-  int* cards = item.cards;
-  cards[0] = card1;
-  cards[1] = card2;
-  cards[2] = card3;
-  cards[3] = card4;
-  item.optionCount = CountItemOptions(options.values);
-  for (int index = 0; index < item.optionCount; ++index) {
-    item.options[index] = options.values[index];
-  }
-  item.grade = grade;
-  g_session.AddCartItem(item, 1);
-}
 
-// INLINED
-static __forceinline void AddMerchantShopPacketItem(std::int16_t index, int amount, int itemId, unsigned char type,
-                                                    unsigned char identified, unsigned char damaged,
-                                                    unsigned char refine, std::uint32_t card1, std::uint32_t card2,
-                                                    std::uint32_t card3, std::uint32_t card4,
-                                                    ItemRandomOptions options, std::int16_t grade) {
-  ITEM_INFO item;
-  item.itemIndex = index;
-  item.quantity = amount;
-  item.SetItemId(itemId);
-  item.identified = identified;
-  item.damaged = damaged;
-  item.refiningLevel = refine;
-  item.itemType = type;
-  int* cards = item.cards;
-  cards[0] = card1;
-  cards[1] = card2;
-  cards[2] = card3;
-  cards[3] = card4;
-  item.optionCount = CountItemOptions(options.values);
-  for (int index = 0; index < item.optionCount; ++index) {
-    item.options[index] = options.values[index];
-  }
-  item.grade = grade;
-  g_session.AddMerchantShopItem(item);
-}
 
 // OFFSET: 0x00D1F5A0
 // FUNCTION: fn_21640
 void CGameMode::ReceiveItem1738Add(const unsigned char* data) {
+  auto AddCartPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
+    ITEM_INFO item;
+    item.itemIndex = index;
+    item.quantity = amount;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.itemType = type;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.optionCount = CountItemOptions(options.values);
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    item.grade = grade;
+    g_session.AddCartItem(item, 1);
+  };
   const auto* packet = reinterpret_cast<const ItemAddPacket*>(data);
   ItemRandomOptions options = {0};
   AddCartPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified, packet->damaged,
@@ -291,6 +261,27 @@ void CGameMode::ReceiveItemSlotOptions(const unsigned char* data) {
 // OFFSET: 0x00D1FDA0
 // FUNCTION: fn_21644
 void CGameMode::ReceiveItem1740Add(const unsigned char* data) {
+  auto AddMerchantShopPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
+    ITEM_INFO item;
+    item.itemIndex = index;
+    item.quantity = amount;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.itemType = type;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.optionCount = CountItemOptions(options.values);
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    item.grade = grade;
+    g_session.AddMerchantShopItem(item);
+  };
   const auto* packet = reinterpret_cast<const ItemAddPacket*>(data);
   ItemRandomOptions options = {0};
   AddMerchantShopPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified,
@@ -301,6 +292,27 @@ void CGameMode::ReceiveItem1740Add(const unsigned char* data) {
 // OFFSET: 0x00D1FF70
 // FUNCTION: fn_21645
 void CGameMode::ReceiveItem1740AddOptions(const unsigned char* data) {
+  auto AddMerchantShopPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
+    ITEM_INFO item;
+    item.itemIndex = index;
+    item.quantity = amount;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.itemType = type;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.optionCount = CountItemOptions(options.values);
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    item.grade = grade;
+    g_session.AddMerchantShopItem(item);
+  };
   const auto* packet = reinterpret_cast<const ItemAddOptionsPacket*>(data);
   AddMerchantShopPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified,
                             packet->damaged, packet->refine, packet->cards[0], packet->cards[1], packet->cards[2],
@@ -310,6 +322,27 @@ void CGameMode::ReceiveItem1740AddOptions(const unsigned char* data) {
 // OFFSET: 0x00D20180
 // FUNCTION: fn_21646
 void CGameMode::ReceiveItem1740AddGrade(const unsigned char* data) {
+  auto AddMerchantShopPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
+    ITEM_INFO item;
+    item.itemIndex = index;
+    item.quantity = amount;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.itemType = type;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.optionCount = CountItemOptions(options.values);
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    item.grade = grade;
+    g_session.AddMerchantShopItem(item);
+  };
   const auto* packet = reinterpret_cast<const ItemAddGradePacket*>(data);
   AddMerchantShopPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified,
                             packet->damaged, packet->refine, packet->cards[0], packet->cards[1], packet->cards[2],
@@ -319,6 +352,27 @@ void CGameMode::ReceiveItem1740AddGrade(const unsigned char* data) {
 // OFFSET: 0x00D204B0
 // FUNCTION: fn_21647
 void CGameMode::ReceiveItem1738AddOptions(const unsigned char* data) {
+  auto AddCartPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
+    ITEM_INFO item;
+    item.itemIndex = index;
+    item.quantity = amount;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.itemType = type;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.optionCount = CountItemOptions(options.values);
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    item.grade = grade;
+    g_session.AddCartItem(item, 1);
+  };
   const auto* packet = reinterpret_cast<const ItemAddOptionsPacket*>(data);
   AddCartPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified, packet->damaged,
                     packet->refine, packet->cards[0], packet->cards[1], packet->cards[2], packet->cards[3],
@@ -328,6 +382,27 @@ void CGameMode::ReceiveItem1738AddOptions(const unsigned char* data) {
 // OFFSET: 0x00D206C0
 // FUNCTION: fn_21648
 void CGameMode::ReceiveItem1738AddGrade(const unsigned char* data) {
+  auto AddCartPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
+    ITEM_INFO item;
+    item.itemIndex = index;
+    item.quantity = amount;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.itemType = type;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.optionCount = CountItemOptions(options.values);
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    item.grade = grade;
+    g_session.AddCartItem(item, 1);
+  };
   const auto* packet = reinterpret_cast<const ItemAddGradePacket*>(data);
   AddCartPacketItem(packet->index, packet->amount, packet->itemId, packet->type, packet->identified, packet->damaged,
                     packet->refine, packet->cards[0], packet->cards[1], packet->cards[2], packet->cards[3],
