@@ -99,7 +99,7 @@ void CFlowerCastingEffect::AddRing(int kind) {
 }
 
 // INLINED
-static __forceinline void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effect, CParticle* particle, int segment) {
+static void UpdateFlowerSegmentVertices(CFlowerCastingEffect* effect, CParticle* particle, int segment) {
   if (!particle) {
     return;
   }
@@ -243,7 +243,7 @@ bool CFlowerCastingEffect::IsAlive() {
 }
 
 // INLINED
-static __forceinline void UpdateFlowerSegment(CFlowerCastingEffect* effect, CParticle* particle) {
+static inline void UpdateFlowerSegment(CFlowerCastingEffect* effect, CParticle* particle) {
   if (!particle || particle->elapsedFrames <= 0) {
     return;
   }
@@ -349,7 +349,7 @@ void CFlowerCastingEffect::OnProcess() {
 
 // OFFSET: 0x00B67290
 // FUNCTION: fn_46005
-__forceinline void CFlowerCastingEffect::RenderSegment(CParticle* particle) {
+void CFlowerCastingEffect::RenderSegment(CParticle* particle) {
   if (!particle || particle->columnIndex <= 0) {
     return;
   }
