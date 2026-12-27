@@ -7,4 +7,4 @@
 #include "Utility/Text/FormatString.h"
 #include <string>
 
-template __declspec(noinline) std::string std::operator+(const std::string&, const std::string&);
+extern template std::string std::operator+(const std::string&, const std::string&);

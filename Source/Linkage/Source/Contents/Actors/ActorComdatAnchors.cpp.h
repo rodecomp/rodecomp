@@ -78,3 +78,5 @@ template std::string::basic_string(const char* const);
 template std::vector<RenderVertexPool::Vertex>::~vector();
 
 template std::string& std::string::assign(const std::string&);
+
+template std::string std::operator+(const std::string&, const std::string&);
