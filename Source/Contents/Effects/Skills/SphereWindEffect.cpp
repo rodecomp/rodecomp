@@ -43,7 +43,7 @@ static void SetSegment(CParticle* particle, int effectId, int column, int row) {
 
 // OFFSET: 0x00B77E00
 // FUNCTION: fn_46242
-__forceinline void CSphereWindEffect::CreateRings(int start) {
+void CSphereWindEffect::CreateRings(int start) {
   const int id = this->id;
   for (int ring = 0; ring < 4; ++ring) {
     const int tilt = ring * 45 + start;
@@ -112,7 +112,7 @@ void CSphereWindEffect::OnProcess() {
 }
 
 // INLINED
-static __forceinline void StoreSegment(CSphereWindEffect& effect, CParticle* particle, int segment, const EffectPoint (&points)[4]) {
+static void StoreSegment(CSphereWindEffect& effect, CParticle* particle, int segment, const EffectPoint (&points)[4]) {
   particle->vertices[1].x = points[2].x;
   particle->vertices[1].y = points[2].y;
   particle->vertices[1].z = points[2].z;
@@ -139,7 +139,7 @@ static __forceinline void StoreSegment(CSphereWindEffect& effect, CParticle* par
 
 // OFFSET: 0x00B77FE0
 // FUNCTION: fn_46243
-__forceinline void CSphereWindEffect::UpdateVertices(CParticle* particle) {
+void CSphereWindEffect::UpdateVertices(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -190,7 +190,7 @@ void CSphereWindEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x00B787C0
 // FUNCTION: fn_46244
-__forceinline void CSphereWindEffect::RenderSegment(CParticle* particle) {
+void CSphereWindEffect::RenderSegment(CParticle* particle) {
   if (!particle || particle->columnIndex <= 0) {
     return;
   }
