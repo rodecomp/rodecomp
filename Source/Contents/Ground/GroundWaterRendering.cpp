@@ -93,7 +93,7 @@ static __forceinline void SetWaterTextureCoordinates(RenderPrimitive& primitive,
 
 // OFFSET: 0x00AC1540
 // FUNCTION: fn_45865
-__forceinline int C3dGround15::WaterPartition(int column, int row) const {
+int C3dGround15::WaterPartition(int column, int row) const {
   const int x = std::min(column / (this->width / this->waterColumns), this->waterColumns - 1);
   const int z = std::min(row / (this->height / this->waterRows), this->waterRows - 1);
   return z * this->waterColumns + x;
