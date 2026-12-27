@@ -29,7 +29,7 @@ CAxeBoomerang::~CAxeBoomerang() {
 
 // OFFSET: 0x006F5990
 // FUNCTION: fn_46150
-__forceinline vector3d CAxeBoomerang::EvaluateTrajectory(vector3d start, vector3d control, vector3d end, float t) {
+inline vector3d CAxeBoomerang::EvaluateTrajectory(vector3d start, vector3d control, vector3d end, float t) {
   const float oneMinusT = 1.0f - t;
   const vector3d first = start * static_cast<float>(std::pow(static_cast<double>(oneMinusT), 2.0));
   const vector3d third = end * static_cast<float>(std::pow(static_cast<double>(t), 2.0));
@@ -150,7 +150,7 @@ void CAxeBoomerang::Render() {
 
 // OFFSET: 0x006F6420
 // FUNCTION: fn_46152
-__forceinline void CAxeBoomerang::RenderParticle(CEZ2STRParticle* particle) {
+inline void CAxeBoomerang::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     CGameMode* mode = g_modeMgr.GetGameMode();
     particle->DrawScreen(mode->camera->frame.view);
