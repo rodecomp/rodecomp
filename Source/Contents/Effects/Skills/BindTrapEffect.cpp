@@ -88,7 +88,7 @@ void CBindTrapEffect::OnProcess() {
 
 // OFFSET: 0x006FB790
 // FUNCTION: fn_46168
-__forceinline void CBindTrapEffect::UpdateParticle(CParticle* particle) {
+void CBindTrapEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
