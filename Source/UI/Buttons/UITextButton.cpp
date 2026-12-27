@@ -65,6 +65,10 @@
 #include <cstring>
 #include "Resource/MSGSTRINGID.h"
 
+enum TextButtonSurfaceColor : std::uint32_t {
+  TEXT_BUTTON_SURFACE_CLEAR = 0xFFFF00FF,
+};
+
 template std::map<int, IdListLine>::map(const std::map<int, IdListLine>&);
 
 // OFFSET: 0x0086D400
@@ -155,7 +159,7 @@ void UITextButton::Configure(const char* text, std::uint32_t color, int family, 
 // OFFSET: 0x0088F820
 // FUNCTION: fn_11392
 void UITextButton::Paint() {
-  this->ClearSurface(0xFFFF00FFu);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->parent) {
     this->parent->Invalidate();
   }
@@ -1419,7 +1423,7 @@ void UIStaticItem::Paint() {
 // OFFSET: 0x0088F5C0
 // FUNCTION: fn_11389
 void UITVTextButton::Paint() {
-  this->ClearSurface(0xFFFF00FFu);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
 
   if (this->parent) {
     this->parent->Invalidate();
@@ -1762,7 +1766,7 @@ void UIINT64BarGraph::Paint() {
 // OFFSET: 0x0088B070
 // FUNCTION: fn_11361
 void UIItemMoveInfo::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
 
   if (this->parent) {
     this->parent->Invalidate();
@@ -1782,7 +1786,7 @@ void UIItemMoveInfo::Paint() {
 // OFFSET: 0x0088B4E0
 // FUNCTION: fn_11364
 void UIItemTagButton::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
 
   if (this->parent) {
     this->parent->Invalidate();
@@ -1804,7 +1808,7 @@ void UIItemTagButton::Paint() {
 // FUNCTION: fn_11369
 void UIListBoxNavi::Paint() {
   if (this->transparent != 0) {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
 
     if (this->parent) {
       this->parent->Invalidate();
@@ -1883,7 +1887,7 @@ UIScrollBar3::UIScrollBar3() : UIScrollBar() {
 // OFFSET: 0x0088D750
 // FUNCTION: fn_11378
 void UIScrollBar2::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->maximum == 0) {
     return;
   }
@@ -1926,7 +1930,7 @@ void UIScrollBar2::Paint() {
 // OFFSET: 0x0088DBF0
 // FUNCTION: fn_11379
 void UIScrollBar3::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->maximum == 0) {
     return;
   }
@@ -1980,7 +1984,7 @@ void UIScrollBar3::Paint() {
 // OFFSET: 0x0088E0B0
 // FUNCTION: fn_11380
 void UIScrollBar4::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->maximum == 0) {
     return;
   }
@@ -1999,7 +2003,7 @@ void UIScrollBar4::Paint() {
 // OFFSET: 0x0088E730
 // FUNCTION: fn_11382
 void UIScrollBar_Custom::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->maximum == 0) {
     return;
   }
@@ -2212,7 +2216,7 @@ void UIBasicItemCtrl::DrawItemBackground(int x, int y) {
 // OFFSET: 0x00888C10
 // FUNCTION: fn_11343
 void UIBasicItemCtrl::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   this->DrawItemBackground(0, 0);
   this->DrawItemIcon(4, 0, 0, false);
 }
@@ -2220,7 +2224,7 @@ void UIBasicItemCtrl::Paint() {
 // OFFSET: 0x00888C90
 // FUNCTION: fn_11344
 void UIBasicSkillCtrl::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   bool drawn = false;
   if (this->m_skillId >= 0) {
     CSkillInfo skill = g_session.LookupSkill(static_cast<std::uint32_t>(this->m_skillId));
@@ -2254,7 +2258,7 @@ void UIBasicSkillCtrl::Paint() {
 // OFFSET: 0x00888EA0
 // FUNCTION: fn_11345
 void UIBmpRadioBtn::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   CBitmapRes* bitmap;
   if (this->m_disabled == true) {
     bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->m_disabledName.c_str())));
@@ -2487,7 +2491,7 @@ int UIListBoxNavi::LineOffset() {
 // OFFSET: 0x0088AB70
 // FUNCTION: fn_11356
 void UIComboBoxV2Wnd::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
 
   if (!this->text.empty()) {
     this->DrawBitmap(0, 0, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(this->text.c_str()))), false);
@@ -2655,7 +2659,7 @@ void UINewComboBoxCtrl::Paint() {
 // OFFSET: 0x0088EB70
 // FUNCTION: fn_11384
 void UIShowAndEditTimeCtrl::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   this->DrawTextAt(22, 3, "m", 0, 0, 12, 0, 0, 0);
   this->DrawTextAt(60, 3, "s", 0, 0, 12, 0, 0, 0);
 }
@@ -2938,7 +2942,7 @@ void UISlotBmpButton::SetSlot(int slot, int fallback) {
 // FUNCTION: fn_11368
 void UIListBoxID::Paint() {
   if (this->transparent != 0) {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
     if (this->parent) {
       this->parent->Invalidate();
     }
@@ -2968,7 +2972,7 @@ void UIListBoxID::Paint() {
 // FUNCTION: fn_11370
 void UIListBoxTitle::Paint() {
   if (this->transparent == 1) {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
     if (this->parent) {
       this->parent->Invalidate();
     }
@@ -3072,7 +3076,7 @@ void UIItemStoreComboBox::Paint() {
 // FUNCTION: fn_11365
 void UIListBox2::Paint() {
   if (this->transparent != 0) {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
     if (this->parent) {
       this->parent->Invalidate();
     }
@@ -3221,7 +3225,7 @@ void UIString::OnLBtnUp(int, int) {
 // OFFSET: 0x0088F6C0
 // FUNCTION: fn_11390
 void UITabControl::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->parent) {
     this->parent->SendMsg(this, UM_CHILD_CHANGED, 0, 0, 0, 0);
   }
@@ -3261,7 +3265,7 @@ namespace {
 // FUNCTION: fn_11393
 void UITextViewEX::Paint() {
   if (this->transparent) {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
     if (this->parent) {
       this->parent->Invalidate();
     }
@@ -3376,7 +3380,7 @@ void UIChatHisBox2::Paint() {
 // FUNCTION: fn_11348
 void UIChatHisBox3::Paint() {
   if (this->transparent) {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
     if (this->parent) {
       this->parent->Invalidate();
     }
@@ -3397,7 +3401,7 @@ void UIChatHisBox3::Paint() {
 // OFFSET: 0x0088FDC0
 // FUNCTION: fn_11395
 void UITreeView::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   if (this->parent) {
     this->parent->Invalidate();
   }
@@ -3473,7 +3477,7 @@ int UISlotBmpButton::SendMsg(
 // OFFSET: 0x0088EBC0
 // FUNCTION: fn_11385
 void UISlotBmpButton::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(TEXT_BUTTON_SURFACE_CLEAR);
   this->UIBitmapButton::Paint();
 
   if (this->m_disabled == 0) {
