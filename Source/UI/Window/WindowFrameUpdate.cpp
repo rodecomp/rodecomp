@@ -16,3 +16,19 @@ void UIWindowMgr::UpdateFrameWindows() {
     window->second->OnProcess();
   }
 }
+
+// OFFSET: 0x00A91B30
+// FUNCTION: fn_17168
+UIWindow* UIWindowMgr::FindRenderedUid(std::uint32_t uid) {
+  for (UIWindow* window : this->rendered) {
+    if (uid == window->m_uid) {
+      return window;
+    }
+    if (UIWindow* found = window->FindUid(uid)) {
+      return found;
+    }
+  }
+
+  return nullptr;
+}
+

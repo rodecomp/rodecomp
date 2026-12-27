@@ -1,3 +1,4 @@
+#include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 
@@ -38,5 +39,45 @@ void UIWindowMgr::InvalidateRegisteredWindows() {
 // FUNCTION: fn_17160
 UIWindow* UIWindowMgr::Top() const {
   return this->modalWindows.empty() ? nullptr : this->modalWindows.back();
+}
+
+
+// OFFSET: 0x00A91C70
+// FUNCTION: fn_17171
+UIWindow* UIWindowMgr::HitTestWindows(int x, int y) {
+  for (auto entry = this->rendered.rbegin(); entry != this->rendered.rend(); ++entry) {
+    UIWindow* hit = (*entry)->HitTest(x, y);
+
+    if (hit && hit->geometry.visible != 0) {
+      this->previousHitUid = this->currentHitUid;
+      this->currentHitUid = hit->Uid();
+      if (this->previousHitUid != this->currentHitUid) {
+        hit->OnMouseEnter();
+
+        if (UIWindow* old = this->FindRenderedUid(this->previousHitUid)) {
+          old->OnMouseLeave();
+        }
+      }
+
+      return hit;
+    }
+  }
+
+  for (auto entry = this->overlays.rbegin(); entry != this->overlays.rend(); ++entry) {
+    UIWindow* hit = entry->second->HitTest(x, y);
+    if (hit && hit->geometry.visible != 0) {
+      return hit;
+    }
+  }
+
+  this->previousHitUid = this->currentHitUid;
+  this->currentHitUid = 0;
+  if (this->previousHitUid != 0) {
+    if (UIWindow* old = this->FindRenderedUid(this->previousHitUid)) {
+      old->OnMouseLeave();
+    }
+  }
+
+  return nullptr;
 }
 

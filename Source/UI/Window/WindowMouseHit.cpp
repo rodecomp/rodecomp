@@ -80,21 +80,6 @@ static __forceinline void PromoteWindow(UIWindowMgr* manager, UIWindow* window) 
   }
 }
 
-// OFFSET: 0x00A91B30
-// FUNCTION: fn_17168
-__declspec(noinline) UIWindow* UIWindowMgr::FindRenderedUid(std::uint32_t uid) {
-  for (UIWindow* window : this->rendered) {
-    if (uid == window->m_uid) {
-      return window;
-    }
-    if (UIWindow* found = window->FindUid(uid)) {
-      return found;
-    }
-  }
-
-  return nullptr;
-}
-
 // OFFSET: 0x00A91B70
 // FUNCTION: fn_45428
 void __stdcall WindowScreenPosition(const UIWindow* window, int& x, int& y) {
@@ -132,45 +117,6 @@ void __stdcall WindowScreenBounds(const UIWindow* window, int& left, int& top, i
     right = (window->geometry.width + left);
     bottom = (window->geometry.height + top);
   }
-}
-
-// OFFSET: 0x00A91C70
-// FUNCTION: fn_17171
-__declspec(noinline) UIWindow* UIWindowMgr::HitTestWindows(int x, int y) {
-  for (auto entry = this->rendered.rbegin(); entry != this->rendered.rend(); ++entry) {
-    UIWindow* hit = (*entry)->HitTest(x, y);
-
-    if (hit && hit->geometry.visible != 0) {
-      this->previousHitUid = this->currentHitUid;
-      this->currentHitUid = hit->Uid();
-      if (this->previousHitUid != this->currentHitUid) {
-        hit->OnMouseEnter();
-
-        if (UIWindow* old = this->FindRenderedUid(this->previousHitUid)) {
-          old->OnMouseLeave();
-        }
-      }
-
-      return hit;
-    }
-  }
-
-  for (auto entry = this->overlays.rbegin(); entry != this->overlays.rend(); ++entry) {
-    UIWindow* hit = entry->second->HitTest(x, y);
-    if (hit && hit->geometry.visible != 0) {
-      return hit;
-    }
-  }
-
-  this->previousHitUid = this->currentHitUid;
-  this->currentHitUid = 0;
-  if (this->previousHitUid != 0) {
-    if (UIWindow* old = this->FindRenderedUid(this->previousHitUid)) {
-      old->OnMouseLeave();
-    }
-  }
-
-  return nullptr;
 }
 
 // OFFSET: 0x00A90130
