@@ -3,6 +3,7 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Quest/UIQuestDisplay.h"
+#include "UI/Quest/UIRenewQuestWnd.h"
 #include "Client/Input/Mouse.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Quest/RenewQuestMgr.h"
@@ -288,3 +289,25 @@ UIQuestDisplay::UIQuestDisplay() : UIWindow(0) {
 // OFFSET: 0x00947A10
 // FUNCTION: fn_45796
 UIQuestDisplay::~UIQuestDisplay() = default;
+
+// OFFSET: 0x007F9070
+// FUNCTION: fn_09931
+UINpcSprWnd::UINpcSprWnd()
+    : UIWindow(0), m_mapName(), m_action(nullptr), m_sprite(nullptr), m_destinationX(0), m_destinationY(0) {
+  this->m_mapName.clear();
+}
+
+// OFFSET: 0x007F9820
+// FUNCTION: fn_09938
+void UINpcSprWnd::SetDestination(std::string mapName, int x, int y) {
+  this->m_mapName = mapName;
+  this->m_destinationX = x;
+  this->m_destinationY = y;
+}
+
+// OFFSET: 0x007FBF60
+// FUNCTION: fn_09966
+UIRenewQuestScrollBar::UIRenewQuestScrollBar() : UIScrollBar() {
+  this->arrowLength = 3;
+  this->thickness = 7;
+}

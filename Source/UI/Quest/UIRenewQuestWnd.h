@@ -32,7 +32,7 @@ class UITab;
 
 class UINpcSprWnd : public UIWindow {
 public:
-  __declspec(noinline) UINpcSprWnd();
+  UINpcSprWnd();
   ~UINpcSprWnd() override;
   void Paint() override;
   void ResetCursor(int x, int y) override;
@@ -40,7 +40,7 @@ public:
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
 
   void SetSprite(int width, int height, std::string name);
-  __declspec(noinline) void SetDestination(std::string mapName, int x, int y);
+  void SetDestination(std::string mapName, int x, int y);
 
   /* 007C */ std::string m_mapName;
   /* 0094 */ CActRes* m_action;
@@ -111,7 +111,7 @@ public:
 
 class UIRenewQuestScrollBar : public UIScrollBar {
 public:
-  __declspec(noinline) UIRenewQuestScrollBar();
+  UIRenewQuestScrollBar();
   ~UIRenewQuestScrollBar() override;
   // INLINED
   explicit UIRenewQuestScrollBar(int) : UIScrollBar() {
