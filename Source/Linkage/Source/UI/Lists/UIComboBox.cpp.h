@@ -9,4 +9,4 @@
 #include <algorithm>
 
 extern template IdListLine& std::map<int, IdListLine>::operator[](const int&);
-template __declspec(noinline) std::map<int, int>::iterator std::map<int, int>::_Mybase::find(const int&);
+extern template std::map<int, int>::iterator std::map<int, int>::_Mybase::find(const int&);
