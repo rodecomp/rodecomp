@@ -27,7 +27,7 @@ public:
   bool IsAlive() override;
 
   void PlayEnd();
-  __declspec(noinline) void UpdateParticle(CEZ2STRParticle* particle);
+  void UpdateParticle(CEZ2STRParticle* particle);
 
 private:
   void RenderParticle(CEZ2STRParticle* particle);

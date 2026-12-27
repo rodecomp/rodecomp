@@ -1,4 +1,5 @@
 #include "Contents/Effects/Skills/SoulCollectEffect.h"
+#include "Contents/Effects/Skills/TalismanMarkEffect.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
 #include "Client/Mode/CGameMode.h"
@@ -9,6 +10,7 @@
 #include "Render/Projection/RenderProjection.h"
 #include "Render/Textures/Texture.h"
 #include "Utility/Math/AffineMatrix.h"
+#include "Utility/Math/Vector3d.h"
 
 #include <algorithm>
 #include <cmath>
@@ -196,3 +198,41 @@ void CSoulCollectEffect::Render() {
     this->RenderParticle(*it);
   }
 }
+
+namespace {
+// INLINED
+vector3d TransformPoint(const matrix& transform, const vector3d point) {
+  return vector3d{point.y * transform.values[3] + point.x * transform.values[0] + point.z * transform.values[6] + transform.values[9],
+                  point.y * transform.values[4] + point.x * transform.values[1] + point.z * transform.values[7] + transform.values[10],
+                  point.y * transform.values[5] + point.x * transform.values[2] + point.z * transform.values[8] + transform.values[11]};
+}
+}
+
+// OFFSET: 0x0072E3F0
+// FUNCTION: fn_07506
+void CTalismanMarkEffect::UpdateParticle(CEZ2STRParticle* particle) {
+  if (!particle) {
+    return;
+  }
+
+  const vector3d center = this->positionVector;
+  const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
+  const vector3d viewPos = {center.x * view.values[0] + center.y * view.values[3] + center.z * view.values[6] + view.values[9],
+                            center.x * view.values[1] + center.y * view.values[4] + center.z * view.values[7] + view.values[10],
+                            center.x * view.values[2] + center.y * view.values[5] + center.z * view.values[8] + view.values[11]};
+
+  const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
+  int angle = particle->phaseParameter;
+  if (particle->animationState == TALISMAN_MARK_LOOP) {
+    angle = (angle + 1) % 360;
+    particle->phaseParameter = angle;
+  }
+
+  const float radians = static_cast<float>(angle) / 180.0f * 3.141592f;
+  const float offsetY = ClientSin(radians) * 8.5f - 20.0f;
+  const float offsetX = ClientCos(radians) * 8.5f;
+  const vector3d local = {offsetX + viewPos.x, offsetY + viewPos.y, viewPos.z + 0.0f};
+  particle->position = TransformPoint(inverse, local);
+  particle->Process(0.0f, 0.0f, 0.0f);
+}
+
