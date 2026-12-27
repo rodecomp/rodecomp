@@ -1288,3 +1288,15 @@ int UIRenewQuestWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argume
 
   return 0;
 }
+
+
+// OFFSET: 0x00A65FD0
+// FUNCTION: fn_16604
+template <>
+int CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddData(const unsigned long& value, bool refresh) {
+  this->data.push_back(value);
+  if (refresh) {
+    this->UpdateScrollBar();
+  }
+  return this->data.size() - 1;
+}
