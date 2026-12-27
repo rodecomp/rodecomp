@@ -72,6 +72,8 @@ namespace {
 
 template <class T>
 struct CEffectAllocator : CAllocator {
+  using EffectType = T;
+
   CEffectAllocator();
   // INLINED
   ~CEffectAllocator() override {}
