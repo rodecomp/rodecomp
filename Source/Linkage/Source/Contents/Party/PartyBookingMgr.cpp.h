@@ -17,7 +17,7 @@ template <>
 template <>
 inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> >,std::less<int>,std::allocator<std::pair<int const ,std::vector<SeekPartyMapEntry,std::allocator<SeekPartyMapEntry> > > >,false> >::_Find_lower_bound<int>(int const& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 
-template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>*>
+template std::_Tree_find_result<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>*>
 std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) std::vector<SeekPartyMapEntry>::vector(const std::vector<SeekPartyMapEntry>&);
 template __declspec(noinline) std::string std::operator+(const std::string&, const char* const);
