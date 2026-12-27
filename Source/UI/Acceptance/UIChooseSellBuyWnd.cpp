@@ -702,18 +702,6 @@ void UIGraffiStrboxWnd::Paint() {
   this->DrawTextAt(16, 22, LookupMessage(MSI_TALKBOX_WINDOW_MSG), 0, 0, 12, 0, 0, 0);
 }
 
-// INLINED
-static __forceinline void DrawParamChangeArrow(UIWindow& window, int x, const int& before, const int& after) {
-  if (before < after) {
-    window.FillTriangleRegion(x + 4, 11, x, 19, x + 8, 19, 0xFF);
-  } else if (before == after) {
-    window.FillTriangleRegion(x, 13, x + 8, 13, x, 17, 0x505050);
-    window.FillTriangleRegion(x + 8, 13, x, 17, x + 8, 17, 0x505050);
-  } else {
-    window.FillTriangleRegion(x, 11, x + 8, 11, x + 4, 19, 0xFF0000);
-  }
-}
-
 // OFFSET: 0x008EE9D0
 // FUNCTION: fn_12227
 void UIItemParamChangeDisplayWnd::Paint() {
@@ -723,7 +711,14 @@ void UIItemParamChangeDisplayWnd::Paint() {
   this->DrawTextAt(20, 10, text, 0, 0, 12, 0, 0, 0);
   std::sprintf(text, "%d", this->m_before);
   this->DrawTextAt(70, 10, text, 0, 0, 12, 0, 0, 0);
-  DrawParamChangeArrow(*this, 90, this->m_before, this->m_after);
+  if (this->m_before < this->m_after) {
+    this->FillTriangleRegion(90 + 4, 11, 90, 19, 90 + 8, 19, 0xFF);
+  } else if (this->m_before == this->m_after) {
+    this->FillTriangleRegion(90, 13, 90 + 8, 13, 90, 17, 0x505050);
+    this->FillTriangleRegion(90 + 8, 13, 90, 17, 90 + 8, 17, 0x505050);
+  } else {
+    this->FillTriangleRegion(90, 11, 90 + 8, 11, 90 + 4, 19, 0xFF0000);
+  }
   std::sprintf(text, "%d", this->m_after);
   this->DrawTextAt(110, 10, text, 0, 0, 12, 0, 0, 0);
 
@@ -731,7 +726,14 @@ void UIItemParamChangeDisplayWnd::Paint() {
   this->DrawTextAt(152, 10, text, 0, 0, 12, 0, 0, 0);
   std::sprintf(text, "%d", this->m_beforeSecond);
   this->DrawTextAt(202, 10, text, 0, 0, 12, 0, 0, 0);
-  DrawParamChangeArrow(*this, 222, this->m_beforeSecond, this->m_afterSecond);
+  if (this->m_beforeSecond < this->m_afterSecond) {
+    this->FillTriangleRegion(222 + 4, 11, 222, 19, 222 + 8, 19, 0xFF);
+  } else if (this->m_beforeSecond == this->m_afterSecond) {
+    this->FillTriangleRegion(222, 13, 222 + 8, 13, 222, 17, 0x505050);
+    this->FillTriangleRegion(222 + 8, 13, 222, 17, 222 + 8, 17, 0x505050);
+  } else {
+    this->FillTriangleRegion(222, 11, 222 + 8, 11, 222 + 4, 19, 0xFF0000);
+  }
   std::sprintf(text, "%d", this->m_afterSecond);
   this->DrawTextAt(242, 10, text, 0, 0, 12, 0, 0, 0);
 }
@@ -2175,7 +2177,7 @@ void UICombinedCardItemCollectionWnd::OnLBtnUp(int x, int y) {
 
 // OFFSET: 0x008D7F90
 // FUNCTION: fn_45762
-__forceinline int UIEquipWnd::DamageSkinSlotAt(int x, int y) const {
+inline int UIEquipWnd::DamageSkinSlotAt(int x, int y) const {
   for (int index = 0; index < 4; ++index) {
     const int left = 6 + index * 68;
     if (left <= x && x <= left + 64 && y >= 58 && y <= 150) {
@@ -5888,7 +5890,7 @@ void UIPetTamingDeceiveWnd::OnCreate(int, int) {
 
 // OFFSET: 0x0090AE30
 // FUNCTION: fn_45763
-__forceinline void UITipboxWnd::UpdateBlinkingAnimations() {
+inline void UITipboxWnd::UpdateBlinkingAnimations() {
   for (unsigned int i = 0; i < this->m_animations.size(); ++i) {
     if (this->m_animations[i].blink != 0 && this->m_frameTime - this->m_animations[i].blinkStart >= 500) {
       this->m_animations[i].visible = true;
@@ -5902,7 +5904,7 @@ __forceinline void UITipboxWnd::UpdateBlinkingAnimations() {
 
 // OFFSET: 0x008DB040
 // FUNCTION: fn_45764
-__forceinline void UITipboxWnd::UpdateMovingAnimations() {
+inline void UITipboxWnd::UpdateMovingAnimations() {
   for (unsigned int i = 0; i < this->m_animations.size(); ++i) {
     if (this->m_animations[i].fromX != this->m_animations[i].toX || this->m_animations[i].fromY != this->m_animations[i].toY) {
       const std::uint32_t frameTime = this->m_frameTime;
@@ -9241,7 +9243,7 @@ UIStatusWnd::UIStatusWnd()
 UIStatusWnd::~UIStatusWnd() = default;
 
 // INLINED
-static __forceinline void WriteShowTipsAtStartup(const int& enabled) {
+static inline void WriteShowTipsAtStartup(const int& enabled) {
   HKEY key;
   DWORD disposition = 0;
   if (RegCreateKeyExA(HKEY_LOCAL_MACHINE, g_subKey, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, &disposition) == ERROR_SUCCESS) {
@@ -9252,7 +9254,7 @@ static __forceinline void WriteShowTipsAtStartup(const int& enabled) {
 
 // OFFSET: 0x0090B370
 // FUNCTION: fn_45759
-__forceinline void UITipOfTheDayWnd::SaveStartupPreference() const {
+inline void UITipOfTheDayWnd::SaveStartupPreference() const {
   WriteShowTipsAtStartup(this->m_showTipsAtStartup);
 }
 
@@ -9310,21 +9312,6 @@ int UITipOfTheDayWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
   }
 }
 
-// INLINED
-static __forceinline void RequestStatusPointUp(UIStatusWnd* window, CMode* mode, int index) {
-  if (g_session.m_statusPointCost[index] <= g_session.m_statusPoint) {
-    mode->SendMsg(MM_STATUS_CHANGE, 13 + index, 1, 0, 0);
-    window->SendMsg(window, UM_REFRESHBUTTON, 0, 0, 0, 0);
-  }
-}
-
-// INLINED
-static __forceinline void RequestTraitPointUp(CMode* mode, int index) {
-  if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[index] > 0) {
-    mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + index, 1, 0, 0);
-  }
-}
-
 // OFFSET: 0x00905830
 // FUNCTION: fn_12383
 int UIStatusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -9352,22 +9339,40 @@ int UIStatusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
       g_windowMgr.CloseWindow(WID_STATUSWND);
       break;
     case ID_STR:
-      RequestStatusPointUp(this, mode, 0);
+      if (g_session.m_statusPointCost[0] <= g_session.m_statusPoint) {
+        mode->SendMsg(MM_STATUS_CHANGE, 13 + 0, 1, 0, 0);
+        this->SendMsg(this, UM_REFRESHBUTTON, 0, 0, 0, 0);
+      }
       break;
     case ID_AGI:
-      RequestStatusPointUp(this, mode, 1);
+      if (g_session.m_statusPointCost[1] <= g_session.m_statusPoint) {
+        mode->SendMsg(MM_STATUS_CHANGE, 13 + 1, 1, 0, 0);
+        this->SendMsg(this, UM_REFRESHBUTTON, 0, 0, 0, 0);
+      }
       break;
     case ID_VIT:
-      RequestStatusPointUp(this, mode, 2);
+      if (g_session.m_statusPointCost[2] <= g_session.m_statusPoint) {
+        mode->SendMsg(MM_STATUS_CHANGE, 13 + 2, 1, 0, 0);
+        this->SendMsg(this, UM_REFRESHBUTTON, 0, 0, 0, 0);
+      }
       break;
     case ID_INT:
-      RequestStatusPointUp(this, mode, 3);
+      if (g_session.m_statusPointCost[3] <= g_session.m_statusPoint) {
+        mode->SendMsg(MM_STATUS_CHANGE, 13 + 3, 1, 0, 0);
+        this->SendMsg(this, UM_REFRESHBUTTON, 0, 0, 0, 0);
+      }
       break;
     case ID_LUK:
-      RequestStatusPointUp(this, mode, 5);
+      if (g_session.m_statusPointCost[5] <= g_session.m_statusPoint) {
+        mode->SendMsg(MM_STATUS_CHANGE, 13 + 5, 1, 0, 0);
+        this->SendMsg(this, UM_REFRESHBUTTON, 0, 0, 0, 0);
+      }
       break;
     case ID_DEX:
-      RequestStatusPointUp(this, mode, 4);
+      if (g_session.m_statusPointCost[4] <= g_session.m_statusPoint) {
+        mode->SendMsg(MM_STATUS_CHANGE, 13 + 4, 1, 0, 0);
+        this->SendMsg(this, UM_REFRESHBUTTON, 0, 0, 0, 0);
+      }
       break;
     case ID_TOGGLE_STATUS_EXPAND: {
       if (this->m_extended == 1) {
@@ -9387,22 +9392,34 @@ int UIStatusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
       break;
     }
     case ID_POW:
-      RequestTraitPointUp(mode, 0);
+      if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[0] > 0) {
+        mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + 0, 1, 0, 0);
+      }
       break;
     case ID_STA:
-      RequestTraitPointUp(mode, 1);
+      if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[1] > 0) {
+        mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + 1, 1, 0, 0);
+      }
       break;
     case ID_WIS:
-      RequestTraitPointUp(mode, 2);
+      if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[2] > 0) {
+        mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + 2, 1, 0, 0);
+      }
       break;
     case ID_SPL:
-      RequestTraitPointUp(mode, 3);
+      if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[3] > 0) {
+        mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + 3, 1, 0, 0);
+      }
       break;
     case ID_CON:
-      RequestTraitPointUp(mode, 4);
+      if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[4] > 0) {
+        mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + 4, 1, 0, 0);
+      }
       break;
     case ID_CRT:
-      RequestTraitPointUp(mode, 5);
+      if (g_session.GetTraitStat(231) > 0 && g_session.m_traitPoints[5] > 0) {
+        mode->SendMsg(MM_ADVANCED_STATUS_CHANGE, 219 + 5, 1, 0, 0);
+      }
       break;
     default:
       return 0;
@@ -9856,26 +9873,20 @@ std::vector<unsigned char> UIChooseSellBuyWnd::GetReplayData() {
   return records;
 }
 
-// INLINED
-template <class Window>
-static __forceinline void AppendAcceptanceReplayRecords(std::vector<unsigned char>& records, Window* window, std::uint16_t id, int message) {
-  AppendReplayRecord(records, MakeReplayTaggedRecord(id, nullptr, 0));
-
-  char text[260];
-  std::memset(text, 0, sizeof(text));
-  window->viewer->CopyText(text, 0);
-  std::string decoration("()");
-  decoration.append(LookupMessage(message));
-  AppendReplayRecord(records, BuildReplayTaggedRecord(id + 2, text + 1, window->viewer->TextLength() - decoration.size()));
-
-  AppendReplayRecord(records, MakeReplayTaggedRecord(id + 1, nullptr, 0));
-}
-
 // OFFSET: 0x008D4A40
 // FUNCTION: fn_12109
 std::vector<unsigned char> UIExchangeAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN, MSI_SUGGEST_DEAL);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN, nullptr, 0));
+
+  char text[260];
+  std::memset(text, 0, sizeof(text));
+  this->viewer->CopyText(text, 0);
+  std::string decoration("()");
+  decoration.append(LookupMessage(MSI_SUGGEST_DEAL));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN + 2, text + 1, this->viewer->TextLength() - decoration.size()));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_EXCHANGE_ACCEPT_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -9883,7 +9894,16 @@ std::vector<unsigned char> UIExchangeAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12105
 std::vector<unsigned char> UIBabyAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_BABY_ACCEPT_BEGIN, MSI_SUGGEST_BABY);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_BABY_ACCEPT_BEGIN, nullptr, 0));
+
+  char text[260];
+  std::memset(text, 0, sizeof(text));
+  this->viewer->CopyText(text, 0);
+  std::string decoration("()");
+  decoration.append(LookupMessage(MSI_SUGGEST_BABY));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_BABY_ACCEPT_BEGIN + 2, text + 1, this->viewer->TextLength() - decoration.size()));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_BABY_ACCEPT_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -9891,7 +9911,16 @@ std::vector<unsigned char> UIBabyAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12113
 std::vector<unsigned char> UIJoinFriendAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN, MSI_SUGGEST_JOIN_FRIEND);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN, nullptr, 0));
+
+  char text[260];
+  std::memset(text, 0, sizeof(text));
+  this->viewer->CopyText(text, 0);
+  std::string decoration("()");
+  decoration.append(LookupMessage(MSI_SUGGEST_JOIN_FRIEND));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN + 2, text + 1, this->viewer->TextLength() - decoration.size()));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_JOIN_FRIEND_ACCEPT_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -9899,7 +9928,16 @@ std::vector<unsigned char> UIJoinFriendAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12114
 std::vector<unsigned char> UIJoinGuildAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN, MSI_SUGGEST_JOIN_GUILD);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN, nullptr, 0));
+
+  char text[260];
+  std::memset(text, 0, sizeof(text));
+  this->viewer->CopyText(text, 0);
+  std::string decoration("()");
+  decoration.append(LookupMessage(MSI_SUGGEST_JOIN_GUILD));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN + 2, text + 1, this->viewer->TextLength() - decoration.size()));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_JOIN_GUILD_ACCEPT_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -9907,7 +9945,16 @@ std::vector<unsigned char> UIJoinGuildAcceptWnd::GetReplayData() {
 // FUNCTION: fn_12115
 std::vector<unsigned char> UIJoinPartyAcceptWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendAcceptanceReplayRecords(records, this, REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN, MSI_SUGGEST_JOIN_PARTY);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN, nullptr, 0));
+
+  char text[260];
+  std::memset(text, 0, sizeof(text));
+  this->viewer->CopyText(text, 0);
+  std::string decoration("()");
+  decoration.append(LookupMessage(MSI_SUGGEST_JOIN_PARTY));
+  AppendReplayRecord(records, BuildReplayTaggedRecord(REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN + 2, text + 1, this->viewer->TextLength() - decoration.size()));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_JOIN_PARTY_ACCEPT_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -9944,32 +9991,26 @@ struct ReplayItemListHeader {
 
 static_assert(sizeof(ReplayItemListHeader) == 4);
 
-// INLINED
-static __forceinline void
-AppendItemListReplayRecords(std::vector<unsigned char>& records, const std::list<ITEM_INFO>& items, std::uint16_t id, std::int16_t packetId) {
-  AppendReplayRecord(records, MakeReplayTaggedRecord(id, nullptr, 0));
-
-  std::vector<unsigned char> packet(items.size() * sizeof(std::int16_t) + sizeof(ReplayItemListHeader), 0);
-  ReplayItemListHeader* header = reinterpret_cast<ReplayItemListHeader*>(packet.data());
-  header->packetId = packetId;
-  header->length = static_cast<std::int16_t>(packet.size());
-  std::int16_t* index = reinterpret_cast<std::int16_t*>(packet.data() + sizeof(ReplayItemListHeader));
-  if (index) {
-    const std::list<ITEM_INFO>::const_iterator end = items.end();
-    for (std::list<ITEM_INFO>::const_iterator item = items.begin(); item != end; ++item) {
-      *index++ = static_cast<std::int16_t>(item->itemIndex);
-    }
-  }
-  AppendReplayRecord(records, MakeFramedMessage(id + 3, packet));
-
-  AppendReplayRecord(records, MakeReplayTaggedRecord(id + 1, nullptr, 0));
-}
-
 // OFFSET: 0x008D59B0
 // FUNCTION: fn_12112
 std::vector<unsigned char> UIItemIdentifyWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendItemListReplayRecords(records, this->m_items, REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN, 0x177);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN, nullptr, 0));
+
+  std::vector<unsigned char> packet(this->m_items.size() * sizeof(std::int16_t) + sizeof(ReplayItemListHeader), 0);
+  ReplayItemListHeader* header = reinterpret_cast<ReplayItemListHeader*>(packet.data());
+  header->packetId = 0x177;
+  header->length = static_cast<std::int16_t>(packet.size());
+  std::int16_t* index = reinterpret_cast<std::int16_t*>(packet.data() + sizeof(ReplayItemListHeader));
+  if (index) {
+    const std::list<ITEM_INFO>::const_iterator end = this->m_items.end();
+    for (std::list<ITEM_INFO>::const_iterator item = this->m_items.begin(); item != end; ++item) {
+      *index++ = static_cast<std::int16_t>(item->itemIndex);
+    }
+  }
+  AppendReplayRecord(records, MakeFramedMessage(REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN + 3, packet));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEM_IDENTIFY_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -9977,7 +10018,22 @@ std::vector<unsigned char> UIItemIdentifyWnd::GetReplayData() {
 // FUNCTION: fn_12111
 std::vector<unsigned char> UIItemCompositionWnd::GetReplayData() {
   std::vector<unsigned char> records;
-  AppendItemListReplayRecords(records, this->m_items, REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN, 0x17B);
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN, nullptr, 0));
+
+  std::vector<unsigned char> packet(this->m_items.size() * sizeof(std::int16_t) + sizeof(ReplayItemListHeader), 0);
+  ReplayItemListHeader* header = reinterpret_cast<ReplayItemListHeader*>(packet.data());
+  header->packetId = 0x17B;
+  header->length = static_cast<std::int16_t>(packet.size());
+  std::int16_t* index = reinterpret_cast<std::int16_t*>(packet.data() + sizeof(ReplayItemListHeader));
+  if (index) {
+    const std::list<ITEM_INFO>::const_iterator end = this->m_items.end();
+    for (std::list<ITEM_INFO>::const_iterator item = this->m_items.begin(); item != end; ++item) {
+      *index++ = static_cast<std::int16_t>(item->itemIndex);
+    }
+  }
+  AppendReplayRecord(records, MakeFramedMessage(REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN + 3, packet));
+
+  AppendReplayRecord(records, MakeReplayTaggedRecord(REPLAY_CHUNK_ITEM_COMPOSITION_BEGIN + 1, nullptr, 0));
   return records;
 }
 
@@ -10989,7 +11045,7 @@ int UIMakingArrowListWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std::
 
 // OFFSET: 0x008F6050
 // FUNCTION: fn_45761
-__forceinline void UITipboxWnd::AdvanceDots() {
+inline void UITipboxWnd::AdvanceDots() {
   if (this->m_frameTime - this->m_buildTime >= 300) {
     this->m_buildTime = timeGetTime();
     for (std::size_t index = 0; index < this->m_dots.size(); ++index) {
@@ -12334,16 +12390,6 @@ void UITipboxWnd::PaintAnimations() {
   }
 }
 
-// INLINED
-static __forceinline void AppendItemNameText(char*& cursor, int& remaining, const char* text) {
-  const int error = strncpy_s(cursor, remaining, text, _TRUNCATE);
-  if (error == 0 || error == STRUNCATE) {
-    const std::size_t bytes = strnlen_s(cursor, remaining);
-    cursor += bytes;
-    remaining -= bytes;
-  }
-}
-
 // OFFSET: 0x008DA690
 // FUNCTION: fn_12148
 int UIFrameWnd::BuildItemName(
@@ -12381,7 +12427,12 @@ int UIFrameWnd::BuildItemName(
           *creatorColor = 0xE04040;
         } else {
           g_windowMgr.RegisterWindow(this);
-          AppendItemNameText(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER));
+          const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
+          if (error == 0 || error == STRUNCATE) {
+            const std::size_t bytes = strnlen_s(*cursor, *remaining);
+            *cursor += bytes;
+            *remaining -= bytes;
+          }
           *creatorColor = 0x4040E0;
         }
         breaks->push_back(*cursor);
@@ -12401,7 +12452,12 @@ int UIFrameWnd::BuildItemName(
           *creatorColor = 0xE04040;
         } else {
           g_windowMgr.RegisterWindow(this);
-          AppendItemNameText(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER));
+          const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
+          if (error == 0 || error == STRUNCATE) {
+            const std::size_t bytes = strnlen_s(*cursor, *remaining);
+            *cursor += bytes;
+            *remaining -= bytes;
+          }
           *creatorColor = 0x4040E0;
         }
         breaks->push_back(*cursor);
@@ -12443,7 +12499,12 @@ int UIFrameWnd::BuildItemName(
             *creatorColor = 0xE04040;
           } else {
             g_windowMgr.RegisterWindow(this);
-            AppendItemNameText(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER));
+            const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
+            if (error == 0 || error == STRUNCATE) {
+              const std::size_t bytes = strnlen_s(*cursor, *remaining);
+              *cursor += bytes;
+              *remaining -= bytes;
+            }
             *creatorColor = 0x4040E0;
           }
           breaks->push_back(*cursor);
@@ -12465,7 +12526,12 @@ int UIFrameWnd::BuildItemName(
             *creatorColor = 0xE04040;
           } else {
             g_windowMgr.RegisterWindow(this);
-            AppendItemNameText(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER));
+            const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
+            if (error == 0 || error == STRUNCATE) {
+              const std::size_t bytes = strnlen_s(*cursor, *remaining);
+              *cursor += bytes;
+              *remaining -= bytes;
+            }
             *creatorColor = 0x4040E0;
           }
           breaks->push_back(*cursor);
@@ -12483,7 +12549,12 @@ int UIFrameWnd::BuildItemName(
             *creatorColor = 0xE04040;
           } else {
             g_windowMgr.RegisterWindow(this);
-            AppendItemNameText(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER));
+            const int error = strncpy_s(*cursor, *remaining, LookupMessage(MSI_NAMELESS_USER), _TRUNCATE);
+            if (error == 0 || error == STRUNCATE) {
+              const std::size_t bytes = strnlen_s(*cursor, *remaining);
+              *cursor += bytes;
+              *remaining -= bytes;
+            }
           }
           breaks->push_back(*cursor);
           if (splitCreator) {
@@ -12776,7 +12847,7 @@ void UITipboxWnd::RefreshTip() {
 
 // OFFSET: 0x0090A240
 // FUNCTION: fn_45715
-__forceinline void UITipboxWnd::SetPageButtonEnabled(PageButton pageButton, int enabled) {
+inline void UITipboxWnd::SetPageButtonEnabled(PageButton pageButton, int enabled) {
   switch (pageButton) {
   case PageButton::Previous: {
     if (enabled == 1) {
@@ -12811,7 +12882,7 @@ __forceinline void UITipboxWnd::SetPageButtonEnabled(PageButton pageButton, int 
 
 // OFFSET: 0x0090B3E0
 // FUNCTION: fn_45760
-__forceinline void UITipboxWnd::SaveStartupPreference() const {
+inline void UITipboxWnd::SaveStartupPreference() const {
   WriteShowTipsAtStartup(this->showAtStartup);
 }
 
@@ -13204,7 +13275,7 @@ void UIExchangeWnd::Paint() {
 }
 
 // INLINED
-__forceinline bool UIItemCollectionWnd::MatchesItemCards(const ITEM_INFO& item) const {
+inline bool UIItemCollectionWnd::MatchesItemCards(const ITEM_INFO& item) const {
   return item.itemId == this->m_item.itemId && item.refiningLevel == this->m_item.refiningLevel &&
          item.cards[0] == this->m_item.cards[0] && item.cards[1] == this->m_item.cards[1] &&
          item.cards[2] == this->m_item.cards[2] && item.cards[3] == this->m_item.cards[3];
