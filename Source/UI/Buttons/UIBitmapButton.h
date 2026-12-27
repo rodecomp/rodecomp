@@ -8,7 +8,7 @@ class UIBitmapButton : public UIButton {
   friend class UIAchViewWnd;
 
 public:
-  __declspec(noinline) UIBitmapButton();
+  UIBitmapButton();
   ~UIBitmapButton() override;
   void Paint() override;
   bool SetBitmap(const char* name, int state, unsigned char exactSize);
