@@ -655,7 +655,7 @@ void CHealEffect::OnProcess() {
 }
 
 // INLINED
-static __forceinline void RenderStripParticle(CParticle* particle) {
+static void RenderStripParticle(CParticle* particle) {
   if (particle && particle->columnIndex > 0) {
     const int segment = particle->columnIndex;
     ParticleQuad quad;
