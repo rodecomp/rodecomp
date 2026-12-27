@@ -15,6 +15,7 @@
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Skills/SkillInfo.h"
+#include "Contents/Skills/SkillActionForms.h"
 #include "Utility/Math/Vector3d.h"
 
 class CSkillAction_MT_SPARK_BLASTER : public CSkillAction {
@@ -329,3 +330,27 @@ static SkillActionRegistrar s_skillActionMtTripleLaser{MT_TRIPLE_LASER, NewActio
 // FUNCTION: fn_47966
 // GLOBAL: gl_25821
 static EfstActionRegistrar s_efstActionGradualGravity{EFST_GRADUAL_GRAVITY, NewAction<CEfstAction_GRADUAL_GRAVITY, CEfstAction>};
+
+// OFFSET: 0x005A5D50
+// FUNCTION: fn_03164
+int CSkillAction_Direction::GetDirection(float angle) {
+  if (angle > 60.0f && angle <= 120.0f) {
+    return 0;
+  }
+  if (angle > 120.0f && angle <= 240.0f) {
+    return 1;
+  }
+  if (angle > 240.0f && angle <= 300.0f) {
+    return 2;
+  }
+  if ((angle > 300.0f && angle <= 360.0f) || (angle >= 0.0f && angle <= 60.0f)) {
+    return 3;
+  }
+  return -1;
+}
+
+// OFFSET: 0x005A5E50
+// FUNCTION: fn_03170
+bool CSkillAction_AnimalForm::CanUse(CGameActor* actor) {
+  return actor && actor->HasShapeShift() && this->IsInForm(actor);
+}

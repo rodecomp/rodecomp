@@ -429,24 +429,6 @@ int CSkillAction_Thundering::GetSkillCastMotion() {
   return 61;
 }
 
-// OFFSET: 0x005A5D50
-// FUNCTION: fn_03164
-int CSkillAction_Direction::GetDirection(float angle) {
-  if (angle > 60.0f && angle <= 120.0f) {
-    return 0;
-  }
-  if (angle > 120.0f && angle <= 240.0f) {
-    return 1;
-  }
-  if (angle > 240.0f && angle <= 300.0f) {
-    return 2;
-  }
-  if ((angle > 300.0f && angle <= 360.0f) || (angle >= 0.0f && angle <= 60.0f)) {
-    return 3;
-  }
-  return -1;
-}
-
 // OFFSET: 0x005A5DE0
 // FUNCTION: fn_03165
 int CSkillAction_Earthing::GetSkillAttackMotion() {
@@ -1649,12 +1631,6 @@ void CEfstAction_INSANE3::OnEfstBegin(int efstId, int value, int argument3, int 
 // FUNCTION: fn_03285
 bool CSkillAction::KeepSkillAttackMotion(int argument) {
   return false;
-}
-
-// OFFSET: 0x005A5E50
-// FUNCTION: fn_03170
-bool CSkillAction_AnimalForm::CanUse(CGameActor* actor) {
-  return actor && actor->HasShapeShift() && this->IsInForm(actor);
 }
 
 // OFFSET: 0x005AC580

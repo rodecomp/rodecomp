@@ -7,22 +7,22 @@
 
 class CSkillAction_AnimalForm : public CSkillAction {
 public:
-  __declspec(noinline) bool CanUse(CGameActor* actor);
+  bool CanUse(CGameActor* actor);
   virtual bool IsInForm(CGameActor* actor) = 0;
   virtual void PlayFormAttackEffect(CGameActor* actor) = 0;
 };
 
 class CSkillAction_Direction {
 public:
-  __declspec(noinline) int GetDirection(float angle);
+  int GetDirection(float angle);
   bool IsValidDirection(unsigned int direction);
 };
 
 class CSkillAction_DamageWereRaptorForm : public CSkillAction_AnimalForm, public CSkillAction_Direction {
 public:
   void SpawnAttack00Effect(CGameActor* source, CGameActor* target);
-  __declspec(noinline) void SpawnAttack01Effect(CGameActor* source, CGameActor* target);
-  __declspec(noinline) void SpawnAttack02Effect(CGameActor* source, CGameActor* target);
+  void SpawnAttack01Effect(CGameActor* source, CGameActor* target);
+  void SpawnAttack02Effect(CGameActor* source, CGameActor* target);
   void SpawnDirectionalEffect(CGameActor* source, CGameActor* target, std::string_view name);
   void OnSkillDamage(CGameActor* source, CGameActor* target, int hitIndex) override;
   bool IsInForm(CGameActor* actor) override;
