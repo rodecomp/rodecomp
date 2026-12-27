@@ -30,7 +30,7 @@ CRotateBgEffect::~CRotateBgEffect() {
 
 // OFFSET: 0x00B72530
 // FUNCTION: fn_46062
-__forceinline void CRotateBgEffect::CreateRings() {
+inline void CRotateBgEffect::CreateRings() {
   for (int ring = 0; ring < 2; ++ring) {
     const int startRoll = rand() % 360;
     const int start = startRoll >= 0 ? startRoll : 0;
@@ -56,7 +56,7 @@ __forceinline void CRotateBgEffect::CreateRings() {
 
 // OFFSET: 0x00B72630
 // FUNCTION: fn_46063
-__forceinline void CRotateBgEffect::CreateSegments() {
+inline void CRotateBgEffect::CreateSegments() {
   int layer = 0;
   for (int angle = 0; angle < 360; angle += 90) {
     const int spanRoll = rand() % 21;
@@ -366,7 +366,7 @@ void CRotateBgEffect::OnProcess() {
 
 // OFFSET: 0x00B735D0
 // FUNCTION: fn_46066
-__forceinline void CRotateBgEffect::RenderRing(CParticle* particle) {
+inline void CRotateBgEffect::RenderRing(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
@@ -374,7 +374,7 @@ __forceinline void CRotateBgEffect::RenderRing(CParticle* particle) {
 
 // OFFSET: 0x00B73610
 // FUNCTION: fn_46067
-__forceinline void CRotateBgEffect::RenderSegment(CParticle* particle) {
+inline void CRotateBgEffect::RenderSegment(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     ParticleQuad quad;
