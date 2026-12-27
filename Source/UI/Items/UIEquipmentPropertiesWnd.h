@@ -11,7 +11,7 @@
 namespace EquipmentPropertiesWnd {
 class CUIItemEquipmentPropertiesLine : public CUIListItem {
 public:
-  __declspec(noinline) CUIItemEquipmentPropertiesLine();
+  CUIItemEquipmentPropertiesLine();
   ~CUIItemEquipmentPropertiesLine() override;
 
   /* 00E8 */ CUIStaticText* labelText;

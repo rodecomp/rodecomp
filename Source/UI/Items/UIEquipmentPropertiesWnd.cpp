@@ -69,12 +69,6 @@ void CUIListBoxEx<EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine, std::s
   }
 }
 
-// OFFSET: 0x00A0EBF0
-// FUNCTION: fn_15152
-EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::CUIItemEquipmentPropertiesLine()
-    : CUIListItem(), labelText(nullptr), valueText(nullptr), evenRowColor(0), oddRowColor(0) {
-}
-
 // OFFSET: 0x00A0ED10
 // FUNCTION: fn_49361
 // OFFSET: 0x00A0EE20
