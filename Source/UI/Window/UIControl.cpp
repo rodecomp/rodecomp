@@ -2042,7 +2042,7 @@ __forceinline CUIVThumb::CUIVThumb() : CUIThumb() {
 }
 
 // INLINED
-__forceinline CUIHThumb::CUIHThumb() : CUIVThumb() {
+CUIHThumb::CUIHThumb() : CUIVThumb() {
 }
 
 // OFFSET: 0x009EDBE0
