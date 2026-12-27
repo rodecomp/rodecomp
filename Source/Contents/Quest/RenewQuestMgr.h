@@ -49,7 +49,7 @@ struct RenewQuestInfo {
   RenewQuestInfo& operator=(const RenewQuestInfo&) = default;
   // OFFSET: 0x006773A0
   // FUNCTION: fn_05425
-  __declspec(noinline) ~RenewQuestInfo() {
+  ~RenewQuestInfo() {
   }
 };
 
