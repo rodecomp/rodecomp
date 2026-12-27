@@ -84,7 +84,7 @@ template std::pair<bool, BarterMarketEntry> std::make_pair<bool, BarterMarketEnt
 #include <new>
 #include <string>
 
-template __declspec(noinline) void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
+extern template void std::vector<BarterChunk16>::_Buy_raw(const std::size_t);
 
 #include "Linkage/Source/UI/Shop/BarterChunkVectorCopy.h"
 
