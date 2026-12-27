@@ -71,7 +71,7 @@ inline EnchantInfo & std::map<unsigned __int64,EnchantInfo,std::less<unsigned __
 }
 
 template EnchantInfo& std::map<uint64_t, EnchantInfo>::operator[](uint64_t&&);
-template __forceinline EnchantPerfectUpgradeInfo& std::map<int, EnchantPerfectUpgradeInfo>::operator[](const int&);
+template EnchantPerfectUpgradeInfo& std::map<int, EnchantPerfectUpgradeInfo>::operator[](const int&);
 template __forceinline std::map<std::string, int>::~map() noexcept;
 
 
@@ -332,7 +332,7 @@ constexpr void std::vector<unsigned int,std::allocator<unsigned int> >::_Clear_a
 #include <new>
 
 template CEnchantMgr* Singleton<CEnchantMgr>::GetInstance();
-template __forceinline void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
+template void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
 
 
 template <>
