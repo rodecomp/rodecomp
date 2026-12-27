@@ -10,8 +10,8 @@ inline std::list<unsigned long>::~list() noexcept {
 }
 
 #include <vector>
-template __declspec(noinline) std::vector<unsigned int>::vector(const std::vector<unsigned int>&);
-template __declspec(noinline) void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
+extern template std::vector<unsigned int>::vector(const std::vector<unsigned int>&);
+extern template void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
 
 #include "Client/Application/Launcher.h"
 #include "Utility/Cipher/EncryptedName.h"
