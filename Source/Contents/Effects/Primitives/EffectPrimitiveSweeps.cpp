@@ -438,7 +438,7 @@ __declspec(safebuffers) void CEffectPrim::RenderGlowSquare(matrix& wtm) {
 }
 
 // INLINED
-static __forceinline vector3d ZeroVector() {
+static vector3d ZeroVector() {
   return vector3d();
 }
 
