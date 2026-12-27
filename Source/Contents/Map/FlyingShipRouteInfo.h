@@ -43,7 +43,7 @@ public:
   bool IsRouteMap(std::string mapName);
   void Draw(UIRoMapWnd* wnd);
   void BuildRoute(const std::vector<std::string>& mapNames);
-  __declspec(noinline) bool UpdateRoute(WorldViewRecord* record);
+  bool UpdateRoute(WorldViewRecord* record);
   void UpdateAnimation(UIRoMapWnd* wnd, float elapsed);
   void Update(UIRoMapWnd* wnd, float elapsed);
   void Reset();

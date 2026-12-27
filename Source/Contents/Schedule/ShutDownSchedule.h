@@ -11,7 +11,7 @@ public:
   CShutDownSchedule(const std::uint64_t& timestamp, const std::int64_t& interval, int scheduleType);
   ~CShutDownSchedule() override;
   void Process(const std::uint64_t& now) override;
-  __declspec(noinline) void UpdateNotice();
+  void UpdateNotice();
 
   void SetStartTime(__time32_t startTime);
   bool IsInShutdownHours() const;
