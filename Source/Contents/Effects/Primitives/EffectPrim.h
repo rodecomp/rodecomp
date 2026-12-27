@@ -277,14 +277,14 @@ struct CEffectPrim : CRenderObject {
   void RenderRotatedPlate(matrix& wtm);
   void RenderColorPlane(matrix& wtm);
   void RenderSMA3(matrix& wtm);
-  __declspec(noinline) void RenderBeam(matrix& wtm);
+  void RenderBeam(matrix& wtm);
   void RenderCone(matrix& wtm);
-  __declspec(noinline) void RenderPeong(matrix& wtm);
+  void RenderPeong(matrix& wtm);
   void RenderFloorRect(matrix& wtm);
   void RenderRotatedRing(matrix& wtm);
   void RenderFloorSquare(matrix& wtm);
   void RenderFloorSquare2(matrix& wtm);
-  __declspec(noinline) void RenderRing(matrix& wtm);
+  void RenderRing(matrix& wtm);
   void RenderPentagon(matrix& wtm);
   void RenderGrid(matrix& wtm);
   void RenderRectUp2(matrix& wtm);
