@@ -131,7 +131,7 @@ C3dModelResV1* C3dModelResV1::Create() {
 
 // OFFSET: 0x007593C0
 // FUNCTION: fn_08012
-__declspec(noinline) C3dNodeRes* C3dModelRes::FindNode(const char* name) const {
+C3dNodeRes* C3dModelRes::FindNode(const char* name) const {
   for (std::list<C3dNodeRes*>::const_iterator it = this->nodes.begin(); it != this->nodes.end(); ++it) {
     if ((*it)->name.compare(name) == 0) {
       return *it;

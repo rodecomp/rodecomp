@@ -45,7 +45,7 @@ void CMapSkyMgr::Unused() {
 
 // OFFSET: 0x005B8DE0
 // FUNCTION: fn_46466
-__declspec(noinline) CMapSkyMgr::~CMapSkyMgr() {
+CMapSkyMgr::~CMapSkyMgr() {
   if (this->m_script) {
     this->m_script->Close();
     delete this->m_script;

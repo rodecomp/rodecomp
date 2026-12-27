@@ -927,7 +927,7 @@ void UIShowInfoWnd::ArrangeCheckBoxes(const int& layout) {
 
 // OFFSET: 0x0082E500
 // FUNCTION: fn_10378
-__declspec(noinline) void UIAccessoryShowCase::ToggleStylingAccessory(int itemId, int slot) {
+void UIAccessoryShowCase::ToggleStylingAccessory(int itemId, int slot) {
   UIStylingShopWnd* shop = static_cast<UIStylingShopWnd*>(g_windowMgr.LookupWindow(WID_STYLINGSHOPWND));
   UIStylingshopTabParentWnd* tab = shop->GetAccessoryTab();
 

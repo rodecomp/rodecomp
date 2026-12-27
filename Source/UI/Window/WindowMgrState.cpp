@@ -182,7 +182,7 @@ void UIWindowMgr::NotifyMemberWindows(const MessengerMember* target) {
 
 // OFFSET: 0x00AAAF10
 // FUNCTION: fn_17276
-__declspec(noinline) void UIWindowMgr::NotifyItemWindows(int accountId, int lower, int upper) {
+void UIWindowMgr::NotifyItemWindows(int accountId, int lower, int upper) {
   for (std::list<UIWindow*>::iterator it = this->snapExcluded.begin(); it != this->snapExcluded.end(); ++it) {
     if (static_cast<unsigned int>(accountId) != static_cast<UIMiniPartyWnd*>(*it)->GetMember().accountId) {
       continue;
