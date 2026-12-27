@@ -19,11 +19,11 @@
 #include <string>
 #include <vector>
 
-template __declspec(noinline) std::string std::string::substr(std::string::size_type, std::string::size_type) const;
+extern template std::string std::string::substr(std::string::size_type, std::string::size_type) const;
 
 
-template __declspec(noinline) UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<UITextButton*>::_Change_array(UITextButton** const, const std::size_t, const std::size_t);
+extern template UITextButton** std::allocator<UITextButton*>::allocate(const std::size_t);
+extern template void std::vector<UITextButton*>::_Change_array(UITextButton** const, const std::size_t, const std::size_t);
 
 
 template <>
