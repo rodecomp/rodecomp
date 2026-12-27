@@ -34,8 +34,8 @@ public:
   int GetInventoryItemCount(int itemId, int refine);
   void UpdateScrollBar();
   void DrawBackground();
-  __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
-  __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
+  std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
+  std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
   bool IsInEntryArea(int x, int y);
   bool ExceedsItemLimit(int count, int added);
@@ -67,8 +67,8 @@ public:
   void DrawEntryFrames(const BarterMarketEntry& entry, int row);
   void DrawHoverRegion(int x, int y);
   void UpdateScrollBar();
-  __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
-  __declspec(noinline) std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
+  std::pair<bool, BarterMarketEntry> GetEntryAt(int x, int y);
+  std::pair<bool, BarterMarketEntry> GetEntryOrChunkAt(int x, int y);
   int GetEntryIndexAt(int x, int y);
   bool IsInEntryArea(int x, int y);
 
@@ -97,8 +97,8 @@ public:
   bool IsItemArea(int x, int y) const;
   bool IsItemOrPriceArea(int x, int y) const;
   bool ExceedsItemLimit(int owned, int added) const;
-  __declspec(noinline) std::pair<bool, BarterMarketItem> GetBarterItemOrPriceAt(int x, int y);
-  __declspec(noinline) std::pair<bool, BarterMarketItem> GetBarterItemAt(int x, int y);
+  std::pair<bool, BarterMarketItem> GetBarterItemOrPriceAt(int x, int y);
+  std::pair<bool, BarterMarketItem> GetBarterItemAt(int x, int y);
   int GetInventoryItemCount(int itemId);
 };
 
@@ -113,8 +113,8 @@ public:
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-  __declspec(noinline) std::pair<bool, BarterMarketItem> GetBarterItemAt(int x, int y);
-  __declspec(noinline) std::pair<bool, BarterMarketItem> GetBarterItemOrPriceAt(int x, int y);
+  std::pair<bool, BarterMarketItem> GetBarterItemAt(int x, int y);
+  std::pair<bool, BarterMarketItem> GetBarterItemOrPriceAt(int x, int y);
   int GetBarterItemIndexAt(int x, int y);
 };
 

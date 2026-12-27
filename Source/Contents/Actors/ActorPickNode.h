@@ -52,7 +52,7 @@ public:
   }
   virtual ~CActorPickNode();
   void AddPickInfo(ActorPickInfo* info);
-  __declspec(noinline) void Clear();
+  void Clear();
   ActorPickInfo* Pick(vector2d point);
   void MakeQuardTree(int depth, ActorPickBounds bounds);
   int QuadrantAt(int x, int y) const;

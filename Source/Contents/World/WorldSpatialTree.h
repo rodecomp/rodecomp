@@ -14,8 +14,8 @@ class C3dGround15;
 class C3dActor;
 
 struct WorldSpatialTree {
-  __declspec(noinline) WorldSpatialTree();
-  __declspec(noinline) ~WorldSpatialTree();
+  WorldSpatialTree();
+  ~WorldSpatialTree();
   WorldSpatialTree(const WorldSpatialTree&) = delete;
   WorldSpatialTree& operator=(const WorldSpatialTree&) = delete;
   void Subdivide(int depth);

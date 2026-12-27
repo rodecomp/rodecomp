@@ -213,7 +213,7 @@ public:
   void Reset();
   void ClearCurRuneSet();
   void LoadDefaultTag();
-  __declspec(noinline) bool HasRequiredItems(int listId);
+  bool HasRequiredItems(int listId);
   int SendRequest(int packetId, RuneData* rune, int value);
   int UpdateOwnedDecomItems();
   void SetCurRuneSet(int tagId, int runeSetId, int grade, int slotCount);

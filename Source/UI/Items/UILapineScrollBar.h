@@ -106,8 +106,8 @@ public:
   void OnRBtnDown(int x, int y) override;
   void SetIngredient(int id);
   void AddMaterial(int id, int quantity);
-  __declspec(noinline) ITEM_INFO ReadMaterial(int x, int y);
-  __declspec(noinline) std::pair<int, int> MaterialPosition(int index);
+  ITEM_INFO ReadMaterial(int x, int y);
+  std::pair<int, int> MaterialPosition(int index);
   void SetWaiting(unsigned char waiting);
 
   /* 00B4 */ UIBitmapButton* cancelButton;

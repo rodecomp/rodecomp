@@ -17,7 +17,7 @@ class UIItemStoreWnd : public UIItemBaseWnd {
 public:
   std::vector<unsigned char> GetReplayData() override;
   UIItemStoreWnd();
-  __declspec(noinline) ~UIItemStoreWnd() override;
+  ~UIItemStoreWnd() override;
   void DragAndDrop(int x, int y, std::intptr_t value) override;
   void OnMouseHover(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
@@ -26,7 +26,7 @@ public:
   void Paint() override;
   void OnCreate(int width, int height) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) override;
-  __declspec(noinline) ITEM_INFO GetItemAt(int x, int y);
+  ITEM_INFO GetItemAt(int x, int y);
   void SetTabChecked(int index, bool checked);
   void SetTitle(std::string title);
   bool Sort();
