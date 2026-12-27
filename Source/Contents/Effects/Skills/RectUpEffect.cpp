@@ -13,7 +13,7 @@
 
 namespace {
 // INLINED
-__forceinline int ClampedRandom(int range) {
+int ClampedRandom(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
