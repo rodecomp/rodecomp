@@ -61,7 +61,7 @@ float g_fullCircleAngle = 360.0f;
 float g_masterReachDistance = 3.0f;
 
 // INLINED
-static __forceinline void MatrixMult(vector3d& result, const vector3d& v, const matrix& m) {
+static inline void MatrixMult(vector3d& result, const vector3d& v, const matrix& m) {
   result.MatrixMult(v, m);
 }
 
@@ -9714,7 +9714,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiFacingSlots(matrix& wtm) {
 }
 
 // INLINED
-static __forceinline void RotatePairX(vector3d& point, int angle) {
+static inline void RotatePairX(vector3d& point, int angle) {
   const float z = point.z;
   const float y = point.y;
   point.z = z * g_cosTable[angle] - y * g_sinTable[angle];
@@ -9722,7 +9722,7 @@ static __forceinline void RotatePairX(vector3d& point, int angle) {
 }
 
 // INLINED
-static __forceinline void RotatePairY(vector3d& point, int angle) {
+static inline void RotatePairY(vector3d& point, int angle) {
   const float x = point.x;
   const float z = point.z;
   point.x = x * g_cosTable[angle] - z * g_sinTable[angle];
