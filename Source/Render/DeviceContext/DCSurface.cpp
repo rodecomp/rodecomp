@@ -1,4 +1,5 @@
 #include "Render/DeviceContext/DCSurface.h"
+#include "Render/DeviceContext/DCBitmap.h"
 #include "Render/RenderSystemBase.h"
 #include "Render/Textures/Surface.h"
 #include "Render/DX7/RenderSystemDX7.h"
@@ -306,3 +307,11 @@ int CSession::RenderSystemResetPolicy() {
   }
   return result;
 }
+
+// OFFSET: 0x00545790
+// FUNCTION: fn_01832
+CDCBitmap::CDCBitmap(int width, int height) : m_alpha(false) {
+  this->m_bitmap.dc = CreateCompatibleDC(nullptr);
+  this->Create(width, height);
+}
+

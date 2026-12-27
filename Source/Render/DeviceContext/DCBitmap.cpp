@@ -1,13 +1,6 @@
 #include "Render/DeviceContext/DCBitmap.h"
 #include "Render/Textures/SpritePixels.h"
 
-// OFFSET: 0x00545790
-// FUNCTION: fn_01832
-CDCBitmap::CDCBitmap(int width, int height) : m_alpha(false) {
-  this->m_bitmap.dc = CreateCompatibleDC(nullptr);
-  this->Create(width, height);
-}
-
 // OFFSET: 0x005459F0
 // FUNCTION: fn_46355
 CDCBitmap::~CDCBitmap() {
