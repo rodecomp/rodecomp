@@ -135,7 +135,7 @@
 #include "UI/Text/TextWrapping.h"
 
 // INLINED
-static __forceinline void RaiseWindow(UIWindow* window) {
+static void RaiseWindow(UIWindow* window) {
   if (g_windowMgr.lastWindowId != window->geometry.id) {
     g_windowMgr.BringToFront(window->geometry.id);
     g_windowMgr.lastWindowId = window->geometry.id;
