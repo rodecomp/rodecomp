@@ -46,7 +46,7 @@ namespace {
 
 // OFFSET: 0x00918940
 // FUNCTION: fn_45758
-__forceinline void UIShortCutWnd::DrawShortcutItem(int x, int y, const ITEM_INFO& item, unsigned char identified) {
+void UIShortCutWnd::DrawShortcutItem(int x, int y, const ITEM_INFO& item, unsigned char identified) {
   this->DrawItemIcon(x, y, item, identified);
   if (item.quantity != 0) {
     char text[16];
