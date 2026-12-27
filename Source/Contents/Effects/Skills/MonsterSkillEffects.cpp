@@ -48,7 +48,7 @@
 
 namespace {
 // INLINED
-__forceinline int ClampedRandom(int range) {
+int ClampedRandom(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
@@ -119,7 +119,7 @@ CRootTwistEffect::~CRootTwistEffect() {
 }
 
 // INLINED
-static __forceinline vector3d EmitterPosition(const vector3d& offset, const vector3d& base) {
+static vector3d EmitterPosition(const vector3d& offset, const vector3d& base) {
   vector3d position;
   position.y = base.y + offset.y;
   position.z = base.z + offset.z;
@@ -770,7 +770,7 @@ void CWarningPlaneEffect::OnProcess() {
 
 // OFFSET: 0x0070F510
 // FUNCTION: fn_48673
-__forceinline void CWarningPlaneEffect::ProcessEmitter(CParticle* particle) {
+void CWarningPlaneEffect::ProcessEmitter(CParticle* particle) {
   {
     if (this->expireTime != 0 && particle) {
       matrix rotation;
@@ -829,7 +829,7 @@ void CCylinderEffect::Render() {
 
 // OFFSET: 0x00710050
 // FUNCTION: fn_46303
-__forceinline void CCylinderEffect::RenderParticle(CParticle* particle) {
+void CCylinderEffect::RenderParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -876,7 +876,7 @@ void CDancingKnifeEffect::Render() {
 
 // OFFSET: 0x00710AB0
 // FUNCTION: fn_48441
-__forceinline void CDancingKnifeEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CDancingKnifeEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -944,7 +944,7 @@ void CEternalSlashAttackEffect::OnProcess() {
 
 // OFFSET: 0x00711030
 // FUNCTION: fn_48442
-__forceinline void CEternalSlashAttackEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CEternalSlashAttackEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     const vector3d& offset = emitter->offset;
     emitter->position = Add(offset, this->positionVector);
@@ -962,7 +962,7 @@ void CEternalSlashAttackEffect::Render() {
 
 // OFFSET: 0x007110F0
 // FUNCTION: fn_48443
-__forceinline void CEternalSlashAttackEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CEternalSlashAttackEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -1087,7 +1087,7 @@ void CFallenAngelEffect::OnProcess() {
 
 // OFFSET: 0x007117C0
 // FUNCTION: fn_48444
-__forceinline void CFallenAngelEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CFallenAngelEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   emitter->Process(0.0f, -80.0f, 0.0f);
 }
 
@@ -1099,7 +1099,7 @@ void CFallenAngelEffect::Render() {
 
 // OFFSET: 0x00711820
 // FUNCTION: fn_48445
-__forceinline void CFallenAngelEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CFallenAngelEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -1174,7 +1174,7 @@ void CFloralFlareRoad::OnProcess() {
 
 // OFFSET: 0x00711EA0
 // FUNCTION: fn_48446
-__forceinline void CFloralFlareRoad::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CFloralFlareRoad::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->Process(0.0f, -80.0f, 0.0f);
   }
@@ -1192,7 +1192,7 @@ void CFloralFlareRoad::Render() {
 
 // OFFSET: 0x00711F50
 // FUNCTION: fn_48447
-__forceinline void CFloralFlareRoad::RenderEmitter(CEZ2STRParticle* emitter) {
+void CFloralFlareRoad::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -1519,7 +1519,7 @@ void CFootprintStrEffect::OnProcess() {
 
 // OFFSET: 0x00713F30
 // FUNCTION: fn_48461
-__forceinline bool CFootprintStrEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+bool CFootprintStrEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter->Process(0.0f, 0.0f, 0.0f)) {
     return true;
   }
@@ -1540,7 +1540,7 @@ void CFootprintStrEffect::Render() {
 }
 
 // INLINED
-static __forceinline bool IsAbyssEmitterAlive(const CParticle* emitter) {
+static inline bool IsAbyssEmitterAlive(const CParticle* emitter) {
   if (0.0f == emitter->life) {
     return true;
   }
@@ -1552,7 +1552,7 @@ static __forceinline bool IsAbyssEmitterAlive(const CParticle* emitter) {
 }
 
 // INLINED
-static __forceinline vector3d TransformAbyssPoint(const vector3d& point, const matrix& transform) {
+static inline vector3d TransformAbyssPoint(const vector3d& point, const matrix& transform) {
   vector3d result;
   result.x = transform.v11 * point.x + transform.v21 * point.y + transform.v31 * point.z + transform.v41;
   result.y = transform.v12 * point.x + transform.v22 * point.y + transform.v32 * point.z + transform.v42;
@@ -1691,7 +1691,7 @@ void CFromTheAbyssEffect::Render() {
 
 // OFFSET: 0x00715D00
 // FUNCTION: fn_48462
-__forceinline void CFromTheAbyssEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CFromTheAbyssEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -1721,7 +1721,7 @@ void CFromTheAbyssEffect::CreateBall(long long index) {
 
 // OFFSET: 0x00715210
 // FUNCTION: fn_48677
-__forceinline void CFromTheAbyssEffect::KillBall(long long index) {
+void CFromTheAbyssEffect::KillBall(long long index) {
   auto& particles = this->particles;
   auto it = particles.find(index);
   if (it != this->particles.end() && it->second.emitter) {
@@ -1954,7 +1954,7 @@ void CGaleStorm::Render() {
 
 // OFFSET: 0x00718090
 // FUNCTION: fn_48449
-__forceinline void CGaleStorm::RenderEmitter(CEZ2STRParticle* emitter) {
+void CGaleStorm::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -2066,7 +2066,7 @@ void CHawkVumerangEffect::Render() {
 
 // OFFSET: 0x00718EC0
 // FUNCTION: fn_48463
-__forceinline void CHawkVumerangEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CHawkVumerangEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -2355,7 +2355,7 @@ void CJupitelThunderHit::OnProcess() {
 
 // OFFSET: 0x0071C890
 // FUNCTION: fn_48674
-__forceinline void CJupitelThunderHit::ProcessHitEmitter(CParticle* particle) {
+void CJupitelThunderHit::ProcessHitEmitter(CParticle* particle) {
   if (particle) {
       const signed char state = particle->animationState;
       const std::size_t nextIndex = state + 1;
@@ -2377,7 +2377,7 @@ __forceinline void CJupitelThunderHit::ProcessHitEmitter(CParticle* particle) {
 
 // OFFSET: 0x0071CA30
 // FUNCTION: fn_48675
-__forceinline void CJupitelThunderHit::ProcessEmitter(CParticle* particle) {
+void CJupitelThunderHit::ProcessEmitter(CParticle* particle) {
   if (particle) {
       if (particle->elapsedFrames == 10) {
         particle->elapsedFrames = -10;
@@ -2667,7 +2667,7 @@ void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
 }
 
 // INLINED
-__forceinline void CNewCloudKillEffect::UpdateLightningParticleForProcess(CParticle* particle) {
+void CNewCloudKillEffect::UpdateLightningParticleForProcess(CParticle* particle) {
   if (particle->elapsedFrames >= particle->phaseParameter) {
     ResetLightning(particle);
     return;
@@ -2815,7 +2815,7 @@ void CPetitioEffect::OnProcess() {
 
 // OFFSET: 0x0071FB10
 // FUNCTION: fn_48467
-__forceinline void CPetitioEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CPetitioEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     const vector3d position = {this->positionVector.x + 0.0f, this->positionVector.y - 12.0f, this->positionVector.z + 0.0f};
     emitter->position = position;
@@ -2833,7 +2833,7 @@ void CPetitioEffect::Render() {
 
 // OFFSET: 0x0071FBC0
 // FUNCTION: fn_48464
-__forceinline void CPetitioEffect::RenderEmitter(CEZ2STRParticle* emitter) {
+void CPetitioEffect::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
@@ -3255,7 +3255,7 @@ bool CRandomOptEffect::IsAlive() {
 
 // OFFSET: 0x00721370
 // FUNCTION: fn_49230
-__forceinline void CRandomOptEffect::UpdateParticle(CParticle* particle) {
+void CRandomOptEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     const int angle = static_cast<int>(particle->rowIndex + particle->angle + 3.0f);
     particle->angle = static_cast<float>(angle);
@@ -3427,7 +3427,7 @@ void CSavageImpactEffect::OnProcess() {
 
 // OFFSET: 0x00722500
 // FUNCTION: fn_48465
-__forceinline void CSavageImpactEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CSavageImpactEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   const vector3d position = {this->positionVector.x + 0.0f, this->positionVector.y - 12.0f, this->positionVector.z + 0.0f};
   emitter->position = position;
   emitter->Process(0.0f, 0.0f, 0.0f);
@@ -3731,7 +3731,7 @@ CEZ2STRParticle* CServantWeaponNewEffect::CreateShot(float angle, int skill) {
 }
 
 // INLINED
-static __forceinline bool IsServantEmitterAlive(const CEZ2STRParticle* emitter) {
+static inline bool IsServantEmitterAlive(const CEZ2STRParticle* emitter) {
   if (0.0f == emitter->life) {
     return true;
   }
@@ -3739,7 +3739,7 @@ static __forceinline bool IsServantEmitterAlive(const CEZ2STRParticle* emitter) 
 }
 
 // INLINED
-static __forceinline void TransformInPlace(vector3d& point, const matrix& transform) {
+static inline void TransformInPlace(vector3d& point, const matrix& transform) {
   const float x = point.x;
   const float y = point.y;
   const float z = point.z;
@@ -4712,7 +4712,7 @@ void CSevereRainStorm::OnProcess() {
 
 // OFFSET: 0x00727C40
 // FUNCTION: fn_48466
-__forceinline void CSevereRainStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CSevereRainStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->Process(0.0f, 0.0f, 0.0f);
   }
@@ -5114,7 +5114,7 @@ void CDancingKnifeEffect::OnProcess() {
 
 // OFFSET: 0x007109C0
 // FUNCTION: fn_48440
-__forceinline void CDancingKnifeEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CDancingKnifeEffect::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     const vector3d position = {this->positionVector.x + 0.0f, this->positionVector.y - 12.0f, this->positionVector.z + 0.0f};
     emitter->position = position;
@@ -5497,7 +5497,7 @@ void CGaleStorm::OnProcess() {
 
 // OFFSET: 0x00718010
 // FUNCTION: fn_48448
-__forceinline void CGaleStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
+void CGaleStorm::ProcessEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->Process(0.0f, 0.0f, 0.0f);
   }

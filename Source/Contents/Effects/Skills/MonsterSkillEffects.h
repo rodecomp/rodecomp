@@ -157,7 +157,7 @@ public:
   bool IsAlive() override;
   void Close() override;
   void SpawnParticles();
-  __forceinline void RenderParticle(CParticle* particle);
+  void RenderParticle(CParticle* particle);
   void UpdateParticle(CParticle* particle);
 
   /* 00CC */ unsigned int startTime;
