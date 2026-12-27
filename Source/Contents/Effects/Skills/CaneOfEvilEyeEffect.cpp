@@ -16,7 +16,7 @@
 
 namespace {
 // INLINED
-__forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
+bool IsParticleActive(const CEZ2STRParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -308,7 +308,7 @@ void CCaneOfEvilEyeEffect::Render() {
 
 // OFFSET: 0x006F9DD0
 // FUNCTION: fn_46162
-__forceinline void CCaneOfEvilEyeEffect::RenderParticle(CEZ2STRParticle* particle) {
+void CCaneOfEvilEyeEffect::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
