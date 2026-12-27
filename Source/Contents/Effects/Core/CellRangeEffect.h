@@ -19,7 +19,7 @@ public:
   bool IsAlive() override {
     return this->ActorExists();
   }
-  __declspec(noinline) void SetCellTexture(CParticle* particle);
+  void SetCellTexture(CParticle* particle);
   void UpdateParticle(CParticle* particle);
   void RenderParticle(CParticle* particle);
 

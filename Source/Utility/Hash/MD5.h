@@ -19,7 +19,7 @@ public:
   unsigned int HashFile(const char* filename);
 
 private:
-  __declspec(noinline) const unsigned char* Decode(unsigned int* output, const unsigned char* input, unsigned int count);
+  const unsigned char* Decode(unsigned int* output, const unsigned char* input, unsigned int count);
   void Transform(unsigned int* state, const unsigned int* input);
 
   union {
