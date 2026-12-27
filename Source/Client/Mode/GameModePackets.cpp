@@ -10071,7 +10071,7 @@ struct StorageNormalItemRecord {
 void CGameMode::ReceiveInventoryItemFlags(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.KeepEquipment();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(StorageNormalItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageNormalItemRecord);
   for (int i = 0; i < count; ++i) {
     const StorageNormalItemRecord *record = reinterpret_cast<const StorageNormalItemRecord*>(packet + 1) + i;
     ITEM_INFO item;
@@ -13688,7 +13688,7 @@ void CGameMode::ReceiveEquipItemListOld(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(EquipItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(EquipItemRecord);
   const EquipItemRecord *records = reinterpret_cast<const EquipItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
@@ -22265,7 +22265,7 @@ void CGameMode::HandleCameraInfo(const unsigned char* data) {
 // FUNCTION: fn_48420
 void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(EquipItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(EquipItemRecord);
   const EquipItemRecord *records = reinterpret_cast<const EquipItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
@@ -22290,7 +22290,7 @@ void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
 // FUNCTION: fn_48421
 void CGameMode::ReceiveItem1740EquipFlags(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(StorageEquipItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageEquipItemRecord);
   for (int i = 0; i < count; ++i) {
     const StorageEquipItemRecord *record = reinterpret_cast<const StorageEquipItemRecord*>(packet + 1) + i;
     ITEM_INFO item;
@@ -22319,7 +22319,7 @@ void CGameMode::ReceiveItem1740EquipFlags(const unsigned char* data) {
 // FUNCTION: fn_48422
 void CGameMode::ReceiveItem1740Flags(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(StorageNormalItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageNormalItemRecord);
   for (int i = 0; i < count; ++i) {
     const StorageNormalItemRecord *record = reinterpret_cast<const StorageNormalItemRecord*>(packet + 1) + i;
     ITEM_INFO item;
@@ -22346,7 +22346,7 @@ void CGameMode::ReceiveItem1740Flags(const unsigned char* data) {
 // FUNCTION: fn_48423
 void CGameMode::ReceiveItem1740ListCard(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemRecord);
   const CardItemRecord *records = reinterpret_cast<const CardItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
@@ -22371,7 +22371,7 @@ void CGameMode::ReceiveItem1740ListCard(const unsigned char* data) {
 // FUNCTION: fn_48424
 void CGameMode::ReceiveItem1740ListCardExpiry(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(CardItemExpiryRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemExpiryRecord);
   const CardItemExpiryRecord *entries = reinterpret_cast<const CardItemExpiryRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
@@ -22397,7 +22397,7 @@ void CGameMode::ReceiveItem1740ListCardExpiry(const unsigned char* data) {
 // FUNCTION: fn_48425
 void CGameMode::ReceiveItem1740ListNormal(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(NormalItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(NormalItemRecord);
   const NormalItemRecord* records = reinterpret_cast<const NormalItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     const NormalItemRecord* record = &records[i];
@@ -25551,7 +25551,7 @@ void CGameMode::ReceivePetEggList(const unsigned char* data) {
 void CGameMode::ReceivePcPurchaseItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.ClearTradeItems();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(ShopItemRecord);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(ShopItemRecord);
   for (int i = 0; i < count; ++i) {
     const ShopItemRecord record = reinterpret_cast<const ShopItemRecord*>(packet + 1)[i];
     RawItemBasic item = {};
@@ -25577,7 +25577,7 @@ void CGameMode::ReceivePcPurchaseItemList(const unsigned char* data) {
 void CGameMode::ReceiveNpcMarketItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   g_session.ClearTradeItems();
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(PACKET_ZC_NPC_MARKET_OPEN_sub);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_NPC_MARKET_OPEN_sub);
   for (int i = 0; i < count; ++i) {
     const PACKET_ZC_NPC_MARKET_OPEN_sub entry = reinterpret_cast<const PACKET_ZC_NPC_MARKET_OPEN_sub*>(packet + 1)[i];
     RawItemBasic item = {};
@@ -25602,7 +25602,7 @@ void CGameMode::ReceiveNpcMarketItemList(const unsigned char* data) {
 // FUNCTION: fn_48710
 void CGameMode::ReceiveHuntingQuestInfo(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = static_cast<unsigned int>(packet->length - 4) / sizeof(PACKET_ZC_QUEST_UPDATE_sub);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(PACKET_ZC_QUEST_UPDATE_sub);
   const auto* records = reinterpret_cast<const PACKET_ZC_QUEST_UPDATE_sub*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     const RenewQuestOngoingInfo &quest = g_renewQuestMgr->GetOngoingQuest(records[i].questId);

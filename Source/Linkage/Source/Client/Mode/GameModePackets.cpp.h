@@ -729,7 +729,7 @@ inline std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allo
 template <>
 // OFFSET: 0x00D557B0
 // FUNCTION: fn_21950
-inline auto std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> > >::operator[](key_type&& _Keyval) -> mapped_type& {
+inline auto std::map<__int64, __int64>::operator[](key_type&& _Keyval) -> mapped_type& {
   return _Try_emplace(std::move(_Keyval)).first->_Myval.second;
 }
 
