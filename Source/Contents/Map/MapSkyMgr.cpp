@@ -117,45 +117,6 @@ vector3d CWeatherEffect::GetWindDirection() const {
   return direction;
 }
 
-// OFFSET: 0x00C7B790
-// FUNCTION: fn_20367
-__declspec(noinline) void CWeatherEffect::Play(char kind) {
-  if (this->effect) {
-    if (this->effect->GetDuration() - this->effect->stateCnt <= 300) {
-      return;
-    }
-  }
-
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  this->actor = mode->scene->player;
-
-  if (kind == WEATHER_EFFECT_CLOUD) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD2) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD2, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD3) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD3, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD4) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD4, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD5) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD5, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD6) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD6, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD7) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD7, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD8) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD8, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_STARS) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD9, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CLOUD10) {
-    this->effect = this->actor->LaunchEffect(EF_CLOUD10, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_CN_METEOR) {
-    this->effect = this->actor->LaunchEffect(EF_SU_CN_METEOR, vector3d(), 0.0f);
-  } else if (kind == WEATHER_EFFECT_HAMMER_OF_GOD) {
-    this->effect = this->actor->LaunchEffect(EF_RL_HAMMER_OF_GOD, vector3d(), 0.0f);
-  }
-}
-
 // OFFSET: 0x00C7B9E0
 // FUNCTION: fn_20368
 void CWeatherEffect::StartDarken() {
