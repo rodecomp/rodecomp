@@ -6,14 +6,6 @@
 
 #include <cstring>
 
-// INLINED
-static __forceinline bool IsTaekwonDisplayJob() {
-  return (g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
-         g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
-         (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
-         g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2;
-}
-
 // OFFSET: 0x00E166E0
 // FUNCTION: fn_23833
 const char* CSession::GetEFSTImgFileName(int efstId, int type) {
@@ -59,7 +51,10 @@ const char* CSession::GetEFSTImgFileName(int efstId, int type) {
         case EFST_NOEQUIPHELM:
           return "effect\\스트립헬름.tga";
         case EFST_PROPERTYFIRE:
-          if (IsTaekwonDisplayJob()) {
+          if (((g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
+              g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
+              (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
+              g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2)) {
             return "effect\\i_p_FIRE.tga";
           }
           return "effect\\프레임런쳐.tga";
@@ -171,12 +166,18 @@ const char* CSession::GetEFSTImgFileName(int efstId, int type) {
         case EFST_REFLECTSHIELD:
           return "effect\\리플렉트쉴드.tga";
         case EFST_PROPERTYWATER:
-          if (IsTaekwonDisplayJob()) {
+          if (((g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
+              g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
+              (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
+              g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2)) {
             return "effect\\i_p_WATER.tga";
           }
           return "effect\\프로스트웨폰.tga";
         case EFST_PROPERTYWIND:
-          if (IsTaekwonDisplayJob()) {
+          if (((g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
+              g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
+              (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
+              g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2)) {
             return "effect\\i_p_WIND.tga";
           }
           return "effect\\라이트닝로더.tga";
@@ -616,7 +617,10 @@ const char* CSession::GetEFSTImgFileName(int efstId, int type) {
         case EFST_PROTECTHELM:
           return "effect\\케미컬프로텍션[헬름].tga";
         case EFST_PROPERTYGROUND:
-          if (IsTaekwonDisplayJob()) {
+          if (((g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
+              g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
+              (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
+              g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2)) {
             return "effect\\i_p_EARTH.tga";
           }
           return "effect\\사이즈믹웨폰.tga";
@@ -658,12 +662,18 @@ const char* CSession::GetEFSTImgFileName(int efstId, int type) {
         case EFST_SLOWPOISON:
           return "effect\\슬로우포이즌.tga";
         case EFST_ASPERSIO:
-          if (IsTaekwonDisplayJob()) {
+          if (((g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
+              g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
+              (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
+              g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2)) {
             return "effect\\i_p_SAINT.tga";
           }
           return "effect\\아스페르시오.tga";
         case EFST_WEAPONPROPERTY:
-          if (IsTaekwonDisplayJob()) {
+          if (((g_session.GetDisplayJob() >= JT_TAEKWON && g_session.GetDisplayJob() <= JT_LINKER) || g_session.GetDisplayJob() == JT_TAEKWON_B ||
+              g_session.GetDisplayJob() == JT_STAR_B || g_session.GetDisplayJob() == JT_STAR2_B || g_session.GetDisplayJob() == JT_LINKER_B ||
+              (g_session.GetDisplayJob() >= JT_STAR_EMPEROR && g_session.GetDisplayJob() <= JT_STAR2_EMPEROR_B) || g_session.GetDisplayJob() == JT_SKY_EMPEROR ||
+              g_session.GetDisplayJob() == JT_SOUL_ASCETIC || g_session.GetDisplayJob() == JT_SKY_EMPEROR2)) {
             return "effect\\i_p_SAINT.tga";
           }
           return "effect\\아스페르시오.tga";
