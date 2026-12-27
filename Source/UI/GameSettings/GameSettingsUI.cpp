@@ -1720,16 +1720,6 @@ GameSettingsUI::CUIGraphicsPage::CUIGraphicsPage()
       m_trilinear(nullptr) {
 }
 
-// OFFSET: 0x00A3C680
-// FUNCTION: fn_15890
-GameSettingsUI::CUIGroupEmblem::CUIGroupEmblem() {
-  this->m_title = nullptr;
-  this->m_onButton = nullptr;
-  this->m_onText = nullptr;
-  this->m_offButton = nullptr;
-  this->m_offText = nullptr;
-}
-
 // OFFSET: 0x00A3C730
 // FUNCTION: fn_15891
 GameSettingsUI::CUIGroupFullscreen::CUIGroupFullscreen() {

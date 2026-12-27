@@ -1362,3 +1362,14 @@ bool UIWindowMgr::IsWindowHotkey() {
   g_session.m_hotkeyScript->Call("IsBeHaviorOfWindow", "d>b", this->GetHotkeyBehavior(), &behavior);
   return behavior;
 }
+
+// OFFSET: 0x00A3C680
+// FUNCTION: fn_15890
+GameSettingsUI::CUIGroupEmblem::CUIGroupEmblem() {
+  this->m_title = nullptr;
+  this->m_onButton = nullptr;
+  this->m_onText = nullptr;
+  this->m_offButton = nullptr;
+  this->m_offText = nullptr;
+}
+

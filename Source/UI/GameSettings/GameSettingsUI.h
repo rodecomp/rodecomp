@@ -102,7 +102,7 @@ public:
 class CUIGroupEmblem : public CUIGroup {
 public:
   ~CUIGroupEmblem() override;
-  __declspec(noinline) CUIGroupEmblem();
+  CUIGroupEmblem();
   void OnCreate(int width, int height) override;
   void OnInit() override;
   void Apply() override;
