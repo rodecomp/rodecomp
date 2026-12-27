@@ -17,7 +17,7 @@
 
 namespace {
 // INLINED
-__forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
+bool IsParticleActive(const CEZ2STRParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -134,7 +134,7 @@ void CShadowExceed::OnProcess() {
 
 // OFFSET: 0x00729030
 // FUNCTION: fn_46095
-__forceinline void CShadowExceed::UpdateEmitter(CEZ2STRParticle* emitter) {
+void CShadowExceed::UpdateEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     const vector3d position = this->positionVector;
     const matrix& view = g_modeMgr.GetGameMode()->camera->frame.view;
@@ -160,7 +160,7 @@ void CShadowExceed::Render() {
 
 // OFFSET: 0x00729310
 // FUNCTION: fn_46096
-__forceinline void CShadowExceed::RenderEmitter(CEZ2STRParticle* emitter) {
+void CShadowExceed::RenderEmitter(CEZ2STRParticle* emitter) {
   if (emitter) {
     emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
