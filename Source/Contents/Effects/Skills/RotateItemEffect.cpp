@@ -121,7 +121,7 @@ void CRotateItemEffect::OnProcess() {
 
 // OFFSET: 0x00B74170
 // FUNCTION: fn_46071
-__forceinline void CRotateItemEffect::RenderParticle(CParticle* particle) {
+void CRotateItemEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
