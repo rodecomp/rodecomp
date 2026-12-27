@@ -37,6 +37,6 @@ constexpr void std::vector<int>::_Resize_reallocate<std::_Value_init_tag>(const 
 
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
-template __declspec(noinline) int* std::allocator<int>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
+extern template int* std::allocator<int>::allocate(const std::size_t);
+extern template void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 
