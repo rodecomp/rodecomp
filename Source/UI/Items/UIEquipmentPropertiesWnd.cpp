@@ -727,12 +727,6 @@ void CUIEquipmentPropertiesWnd::OnChangeTab(CUITabButton* button) {
 void CUIEquipmentPropertiesWnd::OnClickButton2() {
 }
 
-// OFFSET: 0x00A0EAF0
-// FUNCTION: fn_15151
-__declspec(noinline) CUIEquipmentPropertiesWnd::CUIEquipmentPropertiesWnd()
-    : titleBar(nullptr), list(nullptr), tabs(nullptr), resizer(nullptr), currentTab(-1) {
-}
-
 // OFFSET: 0x00A0EC70
 // FUNCTION: fn_48395
 // OFFSET: 0x00A0ED60
@@ -749,7 +743,7 @@ CUIFrameWnd* CreateEquipmentPropertiesWnd() {
 
 struct UIRegistration {
   // INLINED
-  __forceinline UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
+  UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
     Singleton<CUIRegisterMgr>::GetInstance()->Register(id, factory);
   }
 };
