@@ -26,6 +26,9 @@
 #include "Resource/Sprites/SpriteResource.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Login/UINewSelectCharWnd.h"
+#include "Utility/Timestamp.h"
+#include "Client/Mode/CLoginMode.h"
+#include "UI/Buttons/UIButton.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Buttons/ButtonState.h"
@@ -786,3 +789,47 @@ int UINewMakeCharWnd::SendMsg(
 
   return 0;
 }
+
+// OFFSET: 0x007D90E0
+// FUNCTION: fn_09596
+void UINewSelectCharWnd::UpdateDeleteButtons() {
+  const int slot = this->m_slotsPerPage * this->m_page + this->m_pageSlot;
+  if (slot >= this->m_totalSlots) {
+    return;
+  }
+
+  if (this->m_slotStatus[slot] == 1) {
+    UIButton* button = this->m_windowC0;
+    button->SetDisabled(1);
+    button->Invalidate();
+    this->m_windowC4->Enable(0);
+    this->m_window100->Enable(0);
+    return;
+  }
+
+  const CharacterInfo* info = reinterpret_cast<const CharacterInfo*>(g_modeMgr.currentMode->SendMsg(MM_QUERYCHARICTORINFO, slot, 0, 0, 0));
+  if (!info) {
+    return;
+  }
+
+  if (info->deleteDate > 0) {
+    UIButton* button = this->m_windowC0;
+    button->SetDisabled(1);
+    button->Invalidate();
+    this->m_window100->Enable(1);
+    this->m_windowC4->Enable(1);
+    Timestamp deleteDate(info->deleteDate);
+    if (deleteDate.IsBeforeNow() == 1) {
+      this->m_window100->Enable(1);
+    } else {
+      this->m_window100->Enable(0);
+    }
+  } else {
+    UIButton* button = this->m_windowC0;
+    button->SetDisabled(0);
+    button->Invalidate();
+    this->m_window100->Enable(0);
+    this->m_windowC4->Enable(0);
+  }
+}
+
