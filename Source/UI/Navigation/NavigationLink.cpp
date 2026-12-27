@@ -2005,7 +2005,7 @@ UIEmotion::UIEmotion() : UIWindow(0), m_animation(0), m_frame(0), m_maxLoops(0) 
 
 // OFFSET: 0x00836EA0
 // FUNCTION: fn_10437
-__forceinline UIItemImage::UIItemImage() : UIWindow(0), m_itemId("") {
+inline UIItemImage::UIItemImage() : UIWindow(0), m_itemId("") {
   this->m_clip = 1;
 }
 
