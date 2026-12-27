@@ -48,7 +48,7 @@ public:
   }
   ~CUIEnchantUI() override;
   bool CanHitTest() override;
-  __declspec(noinline) void OnCreate(int width, int height) override;
+  void OnCreate(int width, int height) override;
   void OnInit() override;
   void OnLBtnDown(int x, int y) override;
   virtual void Initialize();
@@ -113,7 +113,7 @@ public:
   /* 0090 */ CUIStaticText* requiredText;
 
   void OnCreate(int width, int height) override;
-  __declspec(noinline) void SetMaterial(int itemId, int required);
+  void SetMaterial(int itemId, int required);
 };
 
 class CUIEnchantPage : public CUIControl {
@@ -149,9 +149,9 @@ public:
 
   __forceinline void LoadTarget(uint64_t targetGroup, EnchantInfo* info, const ITEM_INFO& item);
 
-  __declspec(noinline) int FindEmptySlot();
-  __declspec(noinline) std::optional<EnchantOptionInfo*> FindOption(uint32_t key);
-  __declspec(noinline) void SetCost(const EnchantPerfectInfo& info);
+  int FindEmptySlot();
+  std::optional<EnchantOptionInfo*> FindOption(uint32_t key);
+  void SetCost(const EnchantPerfectInfo& info);
   void UpdateEnchantItem(CUIEnchantItem* item, const CEnchantItemData& data);
 };
 
@@ -225,7 +225,7 @@ public:
 
 class CUIMainPage : public CUIControl {
 public:
-  __declspec(noinline) CUIMainPage();
+  CUIMainPage();
   ~CUIMainPage() override;
 
   /* 0080 */ CUIEnchantPage* firstPage;
@@ -323,10 +323,10 @@ public:
 }
 
 template <>
-__declspec(noinline) void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::RebuildItems();
+void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::RebuildItems();
 template <>
-__declspec(noinline) void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::RebuildItems();
+void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::RebuildItems();
 template <>
-__declspec(noinline) CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CUIListBoxEx();
+CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::CUIListBoxEx();
 
 #endif
