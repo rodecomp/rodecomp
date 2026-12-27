@@ -11,4 +11,4 @@ inline IdListLine& std::map<int, IdListLine, std::less<int>, std::allocator<std:
   return _Try_emplace(_Keyval).first->_Myval.second;
 }
 
-template __declspec(noinline) IdListLine& std::map<int, IdListLine>::operator[](const int&);
+template IdListLine& std::map<int, IdListLine>::operator[](const int&);
