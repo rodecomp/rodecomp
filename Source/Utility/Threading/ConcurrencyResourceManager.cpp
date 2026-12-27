@@ -22,81 +22,6 @@ char g_resourceLogFormat[23] = "\x01\xB6\x87\xDC\xED\x72\xDB\x36\x4B\xD2\x12\xA6
 char g_protectLogFormat[73] =
   "\x01\x0D\x8C\x99\x93\xE7\x64\x91\xCF\x0E\x2E\x29\x00\xC9\x54\x65\x25\x71\x4E\xEF\x15\xFD\xEE\x95\x7D\x25\xD0\x0D\xA4\x0E\xEB\x49\xCC\x0B\xEC\xAD\x68\x4C\x0C\xB9\xD8\x4C\xC3\x6F\x26\x35\x25\x62\x72\x31\x49\x19\x9C\x69\x70\x14\xEC\x60\x06\xCD\x25\x4C\xC8\xC5\x8A\x90\x6F\x36\x6A\x09\x91\x20";
 
-// OFFSET: 0x00E87CE0
-// FUNCTION: fn_25441
-__declspec(noinline) Concurrency::details::ResourceManager::ResourceManager() {
-  this->timer = timeSetEvent(10000, 0, fptc, 0, TIME_PERIODIC);
-  this->lock = new TimerLock;
-}
-
-// OFFSET: 0x00E87DB0
-// FUNCTION: fn_25442
-__declspec(noinline) Concurrency::details::Resource::Resource(int mode) {
-  this->mode = mode;
-  srand(GetTickCount());
-  this->seed = rand();
-  if (this->seed == 0) {
-    this->seed = 1;
-  }
-
-  this->regionSize = this->mode == 0 ? 2 : this->seed % 20 + 10;
-  this->size = this->regionSize * 4;
-  this->allocation = static_cast<unsigned int*>(VirtualAlloc(nullptr, this->size, MEM_COMMIT, PAGE_READONLY));
-  if (this->allocation != nullptr) {
-    VirtualQuery(this->allocation, &this->regionInfo, sizeof(this->regionInfo));
-    this->pages = this->regionInfo.RegionSize / this->size;
-    this->lock = new TimerLock;
-  }
-
-  if (g_logContext != nullptr) {
-    WriteLogLine(&g_logContext->writer, DecodeThreadText(g_resourceLogFormat), this->allocation, this->size, this->mode);
-  }
-  this->initialized = 0;
-}
-
-// OFFSET: 0x00E88720
-// FUNCTION: fn_25450
-__declspec(noinline) void Concurrency::details::Resource::RestoreChecksum() {
-  ScopedTimerLock guard(this->lock);
-
-  if (this->mode != 0) {
-    if (this->initialized == 0 || this->allocation == nullptr) {
-      return;
-    }
-    if (
-      this->allocation[this->seed % this->regionSize] ==
-      (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])
-    ) {
-      return;
-    }
-    if (!this->Unprotect()) {
-      return;
-    }
-    this->allocation[this->seed % this->regionSize] =
-      reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
-    this->Protect();
-  } else {
-    if (this->initialized == 0 || this->allocation == nullptr) {
-      return;
-    }
-    if (this->allocation[0] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1])) {
-      return;
-    }
-    if (!this->Unprotect()) {
-      return;
-    }
-    this->allocation[0] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1];
-    this->Protect();
-  }
-}
-
-// OFFSET: 0x00E8BAF0
-// FUNCTION: fn_25483
-__declspec(noinline) void Concurrency::details::Resource::Protect() {
-  DWORD oldProtect;
-  this->isProtected = VirtualProtect(this->regionInfo.AllocationBase, this->size, PAGE_READONLY, &oldProtect);
-}
-
 // OFFSET: 0x00E8CE30
 // FUNCTION: fn_25496
 void CALLBACK fptc(UINT, UINT, DWORD_PTR, DWORD_PTR, DWORD_PTR) {
@@ -106,36 +31,6 @@ void CALLBACK fptc(UINT, UINT, DWORD_PTR, DWORD_PTR, DWORD_PTR) {
     it->second->RestoreChecksum();
     it->second->Relocate();
   }
-}
-
-// OFFSET: 0x00E8CF10
-// FUNCTION: fn_25497
-__declspec(noinline) void Concurrency::details::Resource::Relocate() {
-  if (this->allocation == nullptr) {
-    return;
-  }
-
-  unsigned int* target;
-  do {
-    const unsigned int offset = this->size * (rand() % this->pages);
-    target = reinterpret_cast<unsigned int*>(static_cast<unsigned char*>(this->regionInfo.AllocationBase) + offset);
-  } while (this->allocation == target);
-
-  ScopedTimerLock guard(this->lock);
-  if (this->Unprotect()) {
-    if (target != nullptr) {
-      memcpy(target, this->allocation, this->size);
-      this->allocation = target;
-    }
-    this->Protect();
-  }
-}
-
-// OFFSET: 0x00E903F0
-// FUNCTION: fn_25503
-__declspec(noinline) void Concurrency::details::ResourceManager::AddResource(unsigned int key, Resource* resource) {
-  ScopedTimerLock guard(this->lock);
-  this->resources[key] = resource;
 }
 
 // OFFSET: 0x00E90560
@@ -158,24 +53,50 @@ BOOL Concurrency::details::Resource::Unprotect() {
   return result;
 }
 
-// OFFSET: 0x00E90470
-// FUNCTION: fn_25504
-int CreateResource(int key, int mode) {
-  if (g_resourceState == nullptr) {
-    g_resourceState = new Concurrency::details::ResourceManager;
-    if (g_resourceState == nullptr) {
-      return 0;
-    }
-  }
 
-  Concurrency::details::Resource* resource = new Concurrency::details::Resource(mode);
-  if (resource == nullptr) {
-    if (g_logContext != nullptr) {
-      WriteLogLine(&g_logContext->writer, DecodeThreadText(g_versionLogMessage));
-    }
-    return 0;
-  }
-
-  g_resourceState->AddResource(key, resource);
-  return 1;
+// OFFSET: 0x00E87CE0
+// FUNCTION: fn_25441
+Concurrency::details::ResourceManager::ResourceManager() {
+  this->timer = timeSetEvent(10000, 0, fptc, 0, TIME_PERIODIC);
+  this->lock = new TimerLock;
 }
+
+// OFFSET: 0x00E8BAF0
+// FUNCTION: fn_25483
+void Concurrency::details::Resource::Protect() {
+  DWORD oldProtect;
+  this->isProtected = VirtualProtect(this->regionInfo.AllocationBase, this->size, PAGE_READONLY, &oldProtect);
+}
+
+// OFFSET: 0x00E903F0
+// FUNCTION: fn_25503
+void Concurrency::details::ResourceManager::AddResource(unsigned int key, Resource* resource) {
+  ScopedTimerLock guard(this->lock);
+  this->resources[key] = resource;
+}
+
+// OFFSET: 0x00E87DB0
+// FUNCTION: fn_25442
+Concurrency::details::Resource::Resource(int mode) {
+  this->mode = mode;
+  srand(GetTickCount());
+  this->seed = rand();
+  if (this->seed == 0) {
+    this->seed = 1;
+  }
+
+  this->regionSize = this->mode == 0 ? 2 : this->seed % 20 + 10;
+  this->size = this->regionSize * 4;
+  this->allocation = static_cast<unsigned int*>(VirtualAlloc(nullptr, this->size, MEM_COMMIT, PAGE_READONLY));
+  if (this->allocation != nullptr) {
+    VirtualQuery(this->allocation, &this->regionInfo, sizeof(this->regionInfo));
+    this->pages = this->regionInfo.RegionSize / this->size;
+    this->lock = new TimerLock;
+  }
+
+  if (g_logContext != nullptr) {
+    WriteLogLine(&g_logContext->writer, DecodeThreadText(g_resourceLogFormat), this->allocation, this->size, this->mode);
+  }
+  this->initialized = 0;
+}
+

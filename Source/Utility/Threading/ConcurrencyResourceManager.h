@@ -117,6 +117,8 @@ static_assert(sizeof(Concurrency::details::ResourceManager) == 0x10, "");
 #endif
 
 extern LogContext* g_logContext;
+extern Concurrency::details::ResourceManager* g_resourceState;
+extern char g_versionLogMessage[28];
 
 void CALLBACK fptc(UINT timerId, UINT message, DWORD_PTR user, DWORD_PTR reserved1, DWORD_PTR reserved2);
 

@@ -409,3 +409,84 @@ void Rc4Crypt(Rc4State* key, unsigned int length, const unsigned char* input, un
   key->x = x;
   key->y = y;
 }
+
+// OFFSET: 0x00E8CF10
+// FUNCTION: fn_25497
+void Concurrency::details::Resource::Relocate() {
+  if (this->allocation == nullptr) {
+    return;
+  }
+
+  unsigned int* target;
+  do {
+    const unsigned int offset = this->size * (rand() % this->pages);
+    target = reinterpret_cast<unsigned int*>(static_cast<unsigned char*>(this->regionInfo.AllocationBase) + offset);
+  } while (this->allocation == target);
+
+  ScopedTimerLock guard(this->lock);
+  if (this->Unprotect()) {
+    if (target != nullptr) {
+      memcpy(target, this->allocation, this->size);
+      this->allocation = target;
+    }
+    this->Protect();
+  }
+}
+
+// OFFSET: 0x00E88720
+// FUNCTION: fn_25450
+void Concurrency::details::Resource::RestoreChecksum() {
+  ScopedTimerLock guard(this->lock);
+
+  if (this->mode != 0) {
+    if (this->initialized == 0 || this->allocation == nullptr) {
+      return;
+    }
+    if (
+      this->allocation[this->seed % this->regionSize] ==
+      (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])
+    ) {
+      return;
+    }
+    if (!this->Unprotect()) {
+      return;
+    }
+    this->allocation[this->seed % this->regionSize] =
+      reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
+    this->Protect();
+  } else {
+    if (this->initialized == 0 || this->allocation == nullptr) {
+      return;
+    }
+    if (this->allocation[0] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1])) {
+      return;
+    }
+    if (!this->Unprotect()) {
+      return;
+    }
+    this->allocation[0] = reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1];
+    this->Protect();
+  }
+}
+
+// OFFSET: 0x00E90470
+// FUNCTION: fn_25504
+int CreateResource(int key, int mode) {
+  if (g_resourceState == nullptr) {
+    g_resourceState = new Concurrency::details::ResourceManager;
+    if (g_resourceState == nullptr) {
+      return 0;
+    }
+  }
+
+  Concurrency::details::Resource* resource = new Concurrency::details::Resource(mode);
+  if (resource == nullptr) {
+    if (g_logContext != nullptr) {
+      WriteLogLine(&g_logContext->writer, DecodeThreadText(g_versionLogMessage));
+    }
+    return 0;
+  }
+
+  g_resourceState->AddResource(key, resource);
+  return 1;
+}
