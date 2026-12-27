@@ -15,7 +15,7 @@ class CAsyncWorkMgr;
 
 class CGuild {
 public:
-  __declspec(noinline) CGuild();
+  CGuild();
   virtual ~CGuild();
 
   /* 0004 */ int m_emblemVersion;
