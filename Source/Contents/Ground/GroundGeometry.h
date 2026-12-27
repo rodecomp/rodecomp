@@ -38,7 +38,7 @@ public:
   GroundLightmapSet();
   ~GroundLightmapSet();
   void Build(CGndRes& resource);
-  __declspec(noinline) void Clear();
+  void Clear();
 
   /* 0000 */ std::vector<GroundLightmap> lightmaps;
   /* 000C */ std::vector<CTexture*> lightmapTextures;
@@ -133,13 +133,13 @@ public:
   void DrawGridDecal(const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv) const;
   void DrawWaterCell(int column, int row, GroundCell& cell, const float* matrix, const float* ambient);
   void DrawLegacyWaterCell(int row, int column, GroundCell& cell, const float* matrix, const float* ambient);
-  __declspec(noinline) void DrawLightmapped(const float* matrix, const GroundQuad& quad, bool clip);
+  void DrawLightmapped(const float* matrix, const GroundQuad& quad, bool clip);
   void DrawSide(const float* matrix, const GroundQuad& quad, bool clip);
   void WorldColor(vector3d position, std::uint32_t* output) const;
   void LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const;
   bool TerrainCellCorners(int column, int row, float* vertices) const;
   float WaterLevel(int column, int row) const;
-  __forceinline int WaterPartition(int column, int row) const;
+  int WaterPartition(int column, int row) const;
 
   /* 0064 */ std::vector<GroundQuad> tiles;
   /* 0070 */ std::vector<std::array<float, 3>> lighting;

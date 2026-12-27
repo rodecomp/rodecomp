@@ -3,17 +3,6 @@
 #include "Render/Textures/TextureCache.h"
 #include "Resource/World/GroundResource.h"
 
-// OFFSET: 0x00AC3040
-// FUNCTION: fn_17597
-void GroundLightmapSet::Clear() {
-  this->lightmaps.clear();
-
-  while (this->lightmapTextures.size() != 0) {
-    delete this->lightmapTextures.back();
-    this->lightmapTextures.pop_back();
-  }
-}
-
 // OFFSET: 0x00AC0360
 // FUNCTION: fn_17565
 void GroundLightmapSet::Build(CGndRes& resource) {

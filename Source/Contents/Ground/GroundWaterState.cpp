@@ -1,4 +1,5 @@
 #include "Contents/Ground/GroundGeometry.h"
+#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/World/GroundResource.h"
 #include "Utility/Text/FormatString.h"
@@ -97,5 +98,16 @@ void C3dGround15::UpdateWater() {
     if (phase > 180.0f) {
       it->phase = phase - 360.0f;
     }
+  }
+}
+
+// OFFSET: 0x00AC3040
+// FUNCTION: fn_17597
+void GroundLightmapSet::Clear() {
+  this->lightmaps.clear();
+
+  while (this->lightmapTextures.size() != 0) {
+    delete this->lightmapTextures.back();
+    this->lightmapTextures.pop_back();
   }
 }
