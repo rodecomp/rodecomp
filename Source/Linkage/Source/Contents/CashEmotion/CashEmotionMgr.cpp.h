@@ -175,7 +175,7 @@ template __forceinline std::size_t std::unordered_map<std::string, CashEmotionCo
 template __forceinline void std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Rehash_for_1();
 template std::string fmt::format<int&>(fmt::format_string<int&>, int&);
 template std::vector<CashEmotionEntry>::~vector();
-template __forceinline void std::vector<CashEmotionEntry>::_Tidy() noexcept;
+template void std::vector<CashEmotionEntry>::_Tidy() noexcept;
 
 template <>
 // OFFSET: 0x007C8BD0
