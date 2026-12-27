@@ -30,6 +30,7 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
+#include "UI/Rodex/UIRodexInboxWnd.h"
 #include "UI/Shop/ItemDrawing.h"
 #include "UI/Navigation/NavigationLink.h"
 #include "UI/Window/UIWindowMgr.h"
@@ -505,3 +506,24 @@ void UIRodexContentsWnd::SetZenyButtonDisabled(unsigned char disabled) {
   button->Invalidate();
   this->Invalidate();
 }
+
+// OFFSET: 0x008054D0
+// FUNCTION: fn_10043
+bool UIRodexInboxWnd::RequestMailAction(int type, std::int64_t mailId) {
+  RodexMailMap* mails = RodexMailsOfType(type);
+  if (mails == nullptr) {
+    return false;
+  }
+
+  RodexMailMap::iterator mail = mails->find(mailId);
+  if (mail == mails->end() || (mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) != 0) {
+    return false;
+  }
+
+  g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(mailId), type, 0, 0);
+  if (g_windowMgr.rodexContentsWnd != 0) {
+    g_windowMgr.CloseWindow(WID_RODEXCONTENTSWND);
+  }
+  return true;
+}
+

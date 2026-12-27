@@ -846,26 +846,6 @@ bool RodexMailEntryLess::operator()(const RodexMailEntry& left, const RodexMailE
   return leftMail->second.sentAt > rightMail->second.sentAt;
 }
 
-// OFFSET: 0x008054D0
-// FUNCTION: fn_10043
-__declspec(noinline) bool UIRodexInboxWnd::RequestMailAction(int type, std::int64_t mailId) {
-  RodexMailMap* mails = RodexMailsOfType(type);
-  if (mails == nullptr) {
-    return false;
-  }
-
-  RodexMailMap::iterator mail = mails->find(mailId);
-  if (mail == mails->end() || (mail->second.type & (MAIL_TYPE_ZENY | MAIL_TYPE_ITEM)) != 0) {
-    return false;
-  }
-
-  g_modeMgr.GetGameMode()->SendMsg(MM_DELETE_MAIL, static_cast<int>(mailId), type, 0, 0);
-  if (g_windowMgr.rodexContentsWnd != 0) {
-    g_windowMgr.CloseWindow(WID_RODEXCONTENTSWND);
-  }
-  return true;
-}
-
 // OFFSET: 0x00805570
 // FUNCTION: fn_10044
 void UIRodexInboxWnd::RequestAllMailActions() {
