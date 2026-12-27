@@ -20,6 +20,6 @@ extern RECT g_windowDragRect;
 extern POINT g_windowDragStart;
 extern RECT Rect;
 
-__declspec(noinline) HANDLE StartClientProcess(char* program);
+HANDLE StartClientProcess(char* program);
 
 #endif
