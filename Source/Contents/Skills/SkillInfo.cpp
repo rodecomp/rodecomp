@@ -466,7 +466,7 @@ struct DustExplosionSpawner {
 };
 
 // INLINED
-static __forceinline int ClampedRandom(int range) {
+static int ClampedRandom(int range) {
   const int value = std::rand() % range;
   return value >= 0 ? value : 0;
 }
@@ -496,7 +496,7 @@ CSkillObjectAction* CSkillActionMgr::CreateSkillObjectAction(int skillId) {
 CSkillActionMgr* g_skillActionMgr;
 
 // INLINED
-__forceinline CSkillActionMgr* GetSkillActionMgr() {
+CSkillActionMgr* GetSkillActionMgr() {
   if (!g_skillActionMgr) {
     g_skillActionMgr = new (std::nothrow) CSkillActionMgr;
   }
