@@ -379,6 +379,7 @@ bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify) {
   return this->UpdateSkill(value, notify, 1);
 }
 
+
 // OFFSET: 0x00E07540
 // FUNCTION: fn_23746
 __declspec(noinline) bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify, unsigned char updateType) {
@@ -737,7 +738,7 @@ std::int64_t CSession::FindSummonMaxHp(std::int64_t key) const {
 }
 
 // INLINED
-static __forceinline void SplitDate(const __time32_t& time, std::int16_t& year, std::int16_t& month, std::int16_t& day) {
+static inline void SplitDate(const __time32_t& time, std::int16_t& year, std::int16_t& month, std::int16_t& day) {
   const std::tm local = *_localtime32(&time);
   year = static_cast<std::int16_t>(local.tm_year + 1900);
   month = static_cast<std::int16_t>(local.tm_mon + 1);
@@ -828,12 +829,6 @@ int CSession::CountSelectionItems() const {
   return count;
 }
 
-// OFFSET: 0x00E09080
-// FUNCTION: fn_23775
-__declspec(noinline) void SessionRecord6144::SplitDate(__time32_t time, std::int16_t& year, std::int16_t& month, std::int16_t& day) const {
-  __time32_t clamped = time > 0 ? time : 0;
-  ::SplitDate(clamped, year, month, day);
-}
 
 // OFFSET: 0x00E091F0
 // FUNCTION: fn_23776
@@ -926,29 +921,7 @@ CSkillInfo* CSession::FindOwnedSkill(std::uint32_t id) {
   return g_session.m_skillBundle.FindInSkills(id);
 }
 
-// OFFSET: 0x00E251C0
-// FUNCTION: fn_23902
-__declspec(noinline) void CSession::NotifyHomunSkillWindows() {
-  if (g_windowMgr.homunculusSkillWnd) {
-    g_windowMgr.homunculusSkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  }
 
-  if (g_windowMgr.shortCutWnd) {
-    g_windowMgr.shortCutWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  }
-}
-
-// OFFSET: 0x00E25200
-// FUNCTION: fn_23903
-__declspec(noinline) void CSession::NotifyMercSkillWindows() {
-  if (g_windowMgr.mercenarySkillWnd) {
-    g_windowMgr.mercenarySkillWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  }
-
-  if (g_windowMgr.shortCutWnd) {
-    g_windowMgr.shortCutWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  }
-}
 
 // OFFSET: 0x00E08260
 // FUNCTION: fn_23753
