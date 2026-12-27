@@ -68,10 +68,6 @@ namespace {
 }
 
 namespace myGPack {
-  // OFFSET: 0x005F7790
-  // FUNCTION: fn_04046
-  __declspec(noinline) CReadPakFile::CReadPakFile() : m_handle(INVALID_HANDLE_VALUE), m_size(0) {
-  }
 
 // OFFSET: 0x005EF790
 // FUNCTION: fn_51479
@@ -888,14 +884,6 @@ namespace myGPack {
     return this->m_size;
   }
 
-  // OFFSET: 0x005F7810
-  // FUNCTION: fn_04047
-  __declspec(noinline) void CReadPakFile::Close() {
-    if (this->m_handle) {
-      CloseHandle(this->m_handle);
-      this->m_handle = nullptr;
-    }
-  }
 
   // OFFSET: 0x005F7830
   // FUNCTION: fn_48553
@@ -912,20 +900,6 @@ namespace myGPack {
     return false;
   }
 
-  // OFFSET: 0x005F7890
-  // FUNCTION: fn_04048
-  __declspec(noinline) bool CWritePakFile::Open(const char* filename) {
-    this->m_handle = CreateFileA(filename, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_FLAG_WRITE_THROUGH | FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (this->m_handle != INVALID_HANDLE_VALUE) {
-      LARGE_INTEGER size;
-
-      GetFileSizeEx(this->m_handle, &size);
-      this->m_size = static_cast<std::uint64_t>(size.QuadPart);
-      return true;
-    }
-
-    return false;
-  }
 
   // OFFSET: 0x005F78F0
   // FUNCTION: fn_04049
@@ -949,22 +923,4 @@ namespace myGPack {
     return nullptr;
   }
 
-  // OFFSET: 0x005F79C0
-  // FUNCTION: fn_04050
-  __declspec(noinline) bool CWritePakFile::Write(std::uint64_t offset, const void* bytes, std::uint32_t length) {
-    LARGE_INTEGER position;
-    position.QuadPart = static_cast<std::int64_t>(offset);
-    SetFilePointerEx(this->m_handle, position, nullptr, FILE_BEGIN);
-
-    DWORD written;
-    if (!WriteFile(this->m_handle, bytes, length, &written, nullptr) || written != length) {
-      return false;
-    }
-
-    if (this->m_size < offset + length) {
-      this->m_size = offset + length;
-    }
-
-    return true;
-  }
 }

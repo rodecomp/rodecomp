@@ -1,3 +1,4 @@
+#include "Archive/PakFile.h"
 #include "Archive/PakName.h"
 
 #include <cstdlib>
@@ -65,5 +66,52 @@ namespace myGPack {
     }
 
     return std::strcmp(this->m_name, other.m_name) < 0;
+  }
+}
+
+namespace myGPack {
+  // OFFSET: 0x005F7790
+  // FUNCTION: fn_04046
+  CReadPakFile::CReadPakFile() : m_handle(INVALID_HANDLE_VALUE), m_size(0) {
+  }
+  // OFFSET: 0x005F7810
+  // FUNCTION: fn_04047
+  void CReadPakFile::Close() {
+    if (this->m_handle) {
+      CloseHandle(this->m_handle);
+      this->m_handle = nullptr;
+    }
+  }
+  // OFFSET: 0x005F7890
+  // FUNCTION: fn_04048
+  bool CWritePakFile::Open(const char* filename) {
+    this->m_handle = CreateFileA(filename, GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_ALWAYS, FILE_FLAG_WRITE_THROUGH | FILE_ATTRIBUTE_NORMAL, nullptr);
+    if (this->m_handle != INVALID_HANDLE_VALUE) {
+      LARGE_INTEGER size;
+
+      GetFileSizeEx(this->m_handle, &size);
+      this->m_size = static_cast<std::uint64_t>(size.QuadPart);
+      return true;
+    }
+
+    return false;
+  }
+  // OFFSET: 0x005F79C0
+  // FUNCTION: fn_04050
+  bool CWritePakFile::Write(std::uint64_t offset, const void* bytes, std::uint32_t length) {
+    LARGE_INTEGER position;
+    position.QuadPart = static_cast<std::int64_t>(offset);
+    SetFilePointerEx(this->m_handle, position, nullptr, FILE_BEGIN);
+
+    DWORD written;
+    if (!WriteFile(this->m_handle, bytes, length, &written, nullptr) || written != length) {
+      return false;
+    }
+
+    if (this->m_size < offset + length) {
+      this->m_size = offset + length;
+    }
+
+    return true;
   }
 }
