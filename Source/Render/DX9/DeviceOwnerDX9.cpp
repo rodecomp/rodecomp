@@ -404,3 +404,9 @@ HRESULT DeviceOwnerDX9::Present(unsigned char) {
   this->lastPresent = this->device->Present(nullptr, nullptr, nullptr, nullptr);
   return this->lastPresent;
 }
+
+// OFFSET: 0x005650F0
+// FUNCTION: fn_02213
+ScopedDeviceStateDX9 DeviceOwnerDX9::SaveState() {
+  return ScopedDeviceStateDX9(this->state);
+}
