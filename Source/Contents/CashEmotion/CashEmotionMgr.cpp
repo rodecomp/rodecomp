@@ -801,7 +801,7 @@ static __forceinline int FindEmotionIdByName(CCashEmotionMgr* mgr, const char* n
 }
 
 // INLINED
-static __forceinline int
+static int
 RegisterSpecialEmotion(std::unordered_map<CashEmotionSpecial, int, CashEmotionSpecialHash>& specials, CashEmotionSpecial& type, int& emotionId) {
   auto [key, value] = std::tie(type, emotionId);
   specials.emplace(key, value);
