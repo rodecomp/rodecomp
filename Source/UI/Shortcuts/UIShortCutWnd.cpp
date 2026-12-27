@@ -167,231 +167,9 @@ void UIShortCutWnd::OnLBtnUp(int x, int y) {
   this->StoreInfo();
 }
 
-// INLINED
-__forceinline void UIShortCutWnd::ClickControl(int id) {
-  switch (id) {
-  case ID_MINUS:
-    if (this->m_grid.rows > 1) {
-      --this->m_grid.rows;
-    }
 
-    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
-    return;
 
-  case ID_PLUS:
-    if (this->geometry.visible == 0) {
-      g_windowMgr.ShowWindowById(WID_SHORTCUTWND, 1);
-      return;
-    }
 
-    ++this->m_grid.rows;
-    if (this->m_grid.rows > 4) {
-      this->m_grid.rows = 1;
-      g_windowMgr.ShowWindowById(WID_SHORTCUTWND, 0);
-    }
-
-    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
-    return;
-
-  case ID_CLOSE:
-    g_windowMgr.ShowWindowById(WID_SHORTCUTWND, 0);
-    return;
-
-  case SHORTCUT_BUTTON_BANK: {
-    const int bank = g_session.GetOption(10);
-    g_session.SetOption(10, !bank);
-    {
-      UICheckBox* checkBox = this->m_bank;
-      checkBox->geometry.state = bank == 0;
-      checkBox->Invalidate();
-    }
-
-    for (std::list<ShortcutCooldownRecord>::iterator record = g_session.m_requestTimers.begin(); record != g_session.m_requestTimers.end(); ++record) {
-      record->main.clear();
-    }
-
-    this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-    return;
-  }
-
-  case SHORTCUT_BUTTON_HIDE_ITEMS:
-    g_session.ItemSlotActive() = false;
-    this->m_showItems->Enable(1);
-    {
-      UIBitmapButton* button = this->m_showItems;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    this->m_hideItems->Enable(0);
-    {
-      UIBitmapButton* button = this->m_hideItems;
-      button->SetDisabled(1);
-      button->Invalidate();
-    }
-    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
-    return;
-
-  case SHORTCUT_BUTTON_SHOW_ITEMS:
-    g_session.ItemSlotActive() = true;
-    this->m_showItems->Enable(0);
-    {
-      UIBitmapButton* button = this->m_showItems;
-      button->SetDisabled(1);
-      button->Invalidate();
-    }
-    this->m_hideItems->Enable(1);
-    {
-      UIBitmapButton* button = this->m_hideItems;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
-    return;
-
-  default:
-    return;
-  }
-}
-
-// INLINED
-__forceinline void UIShortCutWnd::PlaceRowButtons() {
-  this->m_decrease->Move(this->geometry.width - this->m_decrease->geometry.width - 2, this->m_grid.rows * 33 - 28);
-  this->m_increase->Move(this->geometry.width - this->m_increase->geometry.width - 2, this->m_grid.rows * 33 - 13);
-  switch (this->m_grid.rows) {
-  case 1:
-    this->m_decrease->Enable(0);
-    this->m_increase->Enable(1);
-    {
-      UIBitmapButton* button = this->m_increase;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    break;
-
-  case 4:
-    this->m_decrease->Enable(1);
-    this->m_increase->Enable(1);
-    {
-      UIBitmapButton* button = this->m_increase;
-      button->SetDisabled(1);
-      button->Invalidate();
-    }
-    break;
-
-  default:
-    this->m_decrease->Enable(1);
-    this->m_increase->Enable(1);
-    {
-      UIBitmapButton* button = this->m_increase;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    break;
-  }
-}
-
-// INLINED
-__forceinline void UIShortCutWnd::ResizeRows() {
-  int height = this->m_grid.rows * 33;
-  int extra;
-  if (g_session.ItemSlotActive()) {
-    extra = 43;
-  } else {
-    extra = 10;
-  }
-  [&] { height += extra; }();
-  if (height == this->geometry.height) {
-    return;
-  }
-
-  this->Resize(this->geometry.width, height);
-
-  this->m_decrease->Move(this->geometry.width - this->m_decrease->geometry.width - 2, this->m_grid.rows * 33 - 28);
-  this->m_increase->Move(this->geometry.width - this->m_increase->geometry.width - 2, this->m_grid.rows * 33 - 13);
-  this->m_showItems->Move(247, height - 10);
-  this->m_hideItems->Move(247, height - 10);
-  switch (this->m_grid.rows) {
-  case 1:
-    this->m_decrease->Enable(0);
-    this->m_increase->Enable(1);
-    {
-      UIBitmapButton* button = this->m_increase;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    break;
-
-  case 4:
-    this->m_decrease->Enable(1);
-    this->m_increase->Enable(1);
-    {
-      UIBitmapButton* button = this->m_increase;
-      button->SetDisabled(1);
-      button->Invalidate();
-    }
-    break;
-
-  default:
-    this->m_decrease->Enable(1);
-    this->m_increase->Enable(1);
-    {
-      UIBitmapButton* button = this->m_increase;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    break;
-  }
-  this->StoreInfo();
-}
-
-// INLINED
-__forceinline void UIShortCutWnd::RestoreLayout(NormalItemSlotWindow* value) {
-  this->m_saved = value;
-  if (!this->m_saved->IsValid()) {
-    this->m_saved->Reset();
-  }
-
-  int height = this->m_saved->height;
-  if (g_session.ItemSlotActive()) {
-    height -= 43;
-    this->Resize(this->geometry.width, this->m_saved->height);
-    this->m_showItems->Move(247, this->m_saved->height - 10);
-    this->m_hideItems->Move(247, this->m_saved->height - 10);
-    this->m_showItems->Enable(0);
-    {
-      UIBitmapButton* button = this->m_showItems;
-      button->SetDisabled(1);
-      button->Invalidate();
-    }
-    this->m_hideItems->Enable(1);
-    {
-      UIBitmapButton* button = this->m_hideItems;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-  } else {
-    this->Resize(this->geometry.width, this->m_saved->height);
-    this->m_showItems->Move(247, height - 10);
-    this->m_hideItems->Move(247, height - 10);
-    this->m_showItems->Enable(1);
-    {
-      UIBitmapButton* button = this->m_showItems;
-      button->SetDisabled(0);
-      button->Invalidate();
-    }
-    this->m_hideItems->Enable(0);
-    {
-      UIBitmapButton* button = this->m_hideItems;
-      button->SetDisabled(1);
-      button->Invalidate();
-    }
-  }
-
-  this->m_grid.rows = height / 33;
-  this->PlaceRowButtons();
-  this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-  this->Move(this->m_saved->x, this->m_saved->y);
-}
 
 // OFFSET: 0x0093B450
 // FUNCTION: fn_12760
@@ -529,17 +307,230 @@ int UIShortCutWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
     return 0;
   }
 
-  case UM_SETINFO:
-    this->RestoreLayout(reinterpret_cast<NormalItemSlotWindow*>(a));
-    return 0;
+  case UM_SETINFO: {
+    NormalItemSlotWindow* value = reinterpret_cast<NormalItemSlotWindow*>(a);
+  this->m_saved = value;
+  if (!this->m_saved->IsValid()) {
+    this->m_saved->Reset();
+  }
 
-  case UM_COMMAND:
-    this->ClickControl(static_cast<int>(a));
-    return 0;
+  int height = this->m_saved->height;
+  if (g_session.ItemSlotActive()) {
+    height -= 43;
+    this->Resize(this->geometry.width, this->m_saved->height);
+    this->m_showItems->Move(247, this->m_saved->height - 10);
+    this->m_hideItems->Move(247, this->m_saved->height - 10);
+    this->m_showItems->Enable(0);
+    {
+      UIBitmapButton* button = this->m_showItems;
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+    this->m_hideItems->Enable(1);
+    {
+      UIBitmapButton* button = this->m_hideItems;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+  } else {
+    this->Resize(this->geometry.width, this->m_saved->height);
+    this->m_showItems->Move(247, height - 10);
+    this->m_hideItems->Move(247, height - 10);
+    this->m_showItems->Enable(1);
+    {
+      UIBitmapButton* button = this->m_showItems;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    this->m_hideItems->Enable(0);
+    {
+      UIBitmapButton* button = this->m_hideItems;
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+  }
 
-  case UM_RESIZE:
-    this->ResizeRows();
+  this->m_grid.rows = height / 33;
+  {
+  this->m_decrease->Move(this->geometry.width - this->m_decrease->geometry.width - 2, this->m_grid.rows * 33 - 28);
+  this->m_increase->Move(this->geometry.width - this->m_increase->geometry.width - 2, this->m_grid.rows * 33 - 13);
+  switch (this->m_grid.rows) {
+  case 1:
+    this->m_decrease->Enable(0);
+    this->m_increase->Enable(1);
+    {
+      UIBitmapButton* button = this->m_increase;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    break;
+
+  case 4:
+    this->m_decrease->Enable(1);
+    this->m_increase->Enable(1);
+    {
+      UIBitmapButton* button = this->m_increase;
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+    break;
+
+  default:
+    this->m_decrease->Enable(1);
+    this->m_increase->Enable(1);
+    {
+      UIBitmapButton* button = this->m_increase;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    break;
+  }
+  }
+  this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+  this->Move(this->m_saved->x, this->m_saved->y);
     return 0;
+  }
+
+  case UM_COMMAND: {
+    const int id = static_cast<int>(a);
+  switch (id) {
+  case ID_MINUS:
+    if (this->m_grid.rows > 1) {
+      --this->m_grid.rows;
+    }
+
+    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
+    break;
+
+  case ID_PLUS:
+    if (this->geometry.visible == 0) {
+      g_windowMgr.ShowWindowById(WID_SHORTCUTWND, 1);
+      break;
+    }
+
+    ++this->m_grid.rows;
+    if (this->m_grid.rows > 4) {
+      this->m_grid.rows = 1;
+      g_windowMgr.ShowWindowById(WID_SHORTCUTWND, 0);
+    }
+
+    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
+    break;
+
+  case ID_CLOSE:
+    g_windowMgr.ShowWindowById(WID_SHORTCUTWND, 0);
+    break;
+
+  case SHORTCUT_BUTTON_BANK: {
+    const int bank = g_session.GetOption(10);
+    g_session.SetOption(10, !bank);
+    {
+      UICheckBox* checkBox = this->m_bank;
+      checkBox->geometry.state = bank == 0;
+      checkBox->Invalidate();
+    }
+
+    for (std::list<ShortcutCooldownRecord>::iterator record = g_session.m_requestTimers.begin(); record != g_session.m_requestTimers.end(); ++record) {
+      record->main.clear();
+    }
+
+    this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    break;
+  }
+
+  case SHORTCUT_BUTTON_HIDE_ITEMS:
+    g_session.ItemSlotActive() = false;
+    this->m_showItems->Enable(1);
+    {
+      UIBitmapButton* button = this->m_showItems;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    this->m_hideItems->Enable(0);
+    {
+      UIBitmapButton* button = this->m_hideItems;
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
+    break;
+
+  case SHORTCUT_BUTTON_SHOW_ITEMS:
+    g_session.ItemSlotActive() = true;
+    this->m_showItems->Enable(0);
+    {
+      UIBitmapButton* button = this->m_showItems;
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+    this->m_hideItems->Enable(1);
+    {
+      UIBitmapButton* button = this->m_hideItems;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    this->SendMsg(nullptr, UM_RESIZE, 0, 0, 0, 0);
+    break;
+
+  default:
+    break;
+  }
+    return 0;
+  }
+
+  case UM_RESIZE: {
+  int height = this->m_grid.rows * 33;
+  int extra;
+  if (g_session.ItemSlotActive()) {
+    extra = 43;
+  } else {
+    extra = 10;
+  }
+  [&] { height += extra; }();
+  if (height == this->geometry.height) {
+    return 0;
+  }
+
+  this->Resize(this->geometry.width, height);
+
+  this->m_decrease->Move(this->geometry.width - this->m_decrease->geometry.width - 2, this->m_grid.rows * 33 - 28);
+  this->m_increase->Move(this->geometry.width - this->m_increase->geometry.width - 2, this->m_grid.rows * 33 - 13);
+  this->m_showItems->Move(247, height - 10);
+  this->m_hideItems->Move(247, height - 10);
+  switch (this->m_grid.rows) {
+  case 1:
+    this->m_decrease->Enable(0);
+    this->m_increase->Enable(1);
+    {
+      UIBitmapButton* button = this->m_increase;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    break;
+
+  case 4:
+    this->m_decrease->Enable(1);
+    this->m_increase->Enable(1);
+    {
+      UIBitmapButton* button = this->m_increase;
+      button->SetDisabled(1);
+      button->Invalidate();
+    }
+    break;
+
+  default:
+    this->m_decrease->Enable(1);
+    this->m_increase->Enable(1);
+    {
+      UIBitmapButton* button = this->m_increase;
+      button->SetDisabled(0);
+      button->Invalidate();
+    }
+    break;
+  }
+  this->StoreInfo();
+    return 0;
+  }
 
   case UM_ROTATE_SHORTCUT_ROWS: {
     const int amount = static_cast<int>(a);
