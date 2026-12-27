@@ -5,8 +5,8 @@
 #include "Utility/Math/AffineMatrix.h"
 #include <vector>
 
-template __declspec(noinline) ModelPositionKey* std::allocator<ModelPositionKey>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<ModelPositionKey>::_Change_array(ModelPositionKey* const, const std::size_t, const std::size_t);
+extern template ModelPositionKey* std::allocator<ModelPositionKey>::allocate(const std::size_t);
+extern template void std::vector<ModelPositionKey>::_Change_array(ModelPositionKey* const, const std::size_t, const std::size_t);
 
 
 template <>
@@ -52,8 +52,8 @@ constexpr auto std::vector<ModelPositionKey,std::allocator<ModelPositionKey> >::
   return _Newvec + _Whereoff;
 }
 
-template __declspec(noinline) ModelScaleKey* std::allocator<ModelScaleKey>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<ModelScaleKey>::_Change_array(ModelScaleKey* const, const std::size_t, const std::size_t);
+extern template ModelScaleKey* std::allocator<ModelScaleKey>::allocate(const std::size_t);
+extern template void std::vector<ModelScaleKey>::_Change_array(ModelScaleKey* const, const std::size_t, const std::size_t);
 
 
 template <>
