@@ -20,12 +20,6 @@
 
 namespace {
   // INLINED
-  __forceinline void Refresh(UIWindow& window) {
-    window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-    window.Invalidate();
-  }
-
-  // INLINED
   __forceinline void RemoveFirst(std::list<ShortcutCooldownRecord>& cooldowns, int slot) {
     for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
       for (std::list<CooldownState>::iterator state = record->main.begin(), stop = record->main.end(); state != stop; ++state) {
@@ -38,7 +32,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline std::list<ShortcutCooldownRecord>::iterator FindCooldownRecord(std::list<ShortcutCooldownRecord>& records, const int& id) {
+  inline std::list<ShortcutCooldownRecord>::iterator FindCooldownRecord(std::list<ShortcutCooldownRecord>& records, const int& id) {
     if (!g_session.IsHomunculusSkill(id) && !g_session.IsMercenarySkill(id)) {
       return std::find_if(records.begin(), records.end(), [&](const ShortcutCooldownRecord& entry) { return entry.id == id; });
     }
@@ -121,7 +115,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
           }
         }
 
-        Refresh(window);
+        window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+        window.Invalidate();
       }
     } else if (value.slot != -1) {
       CSkillInfo skill = g_session.LookupSkill(id);
@@ -141,7 +136,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       }
 
       g_session.AssignShortcut(1, 0, 0, value.slot, static_cast<int>(bank));
-      Refresh(window);
+      window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+      window.Invalidate();
     }
   } else {
     if (value.source == DRAG_ITEM_STORAGE) {
@@ -172,7 +168,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
         if (9 * this->m_grid.rows <= index) {
           if (g_session.ItemSlotActive()) {
             g_session.AssignItemShortcut(static_cast<std::uint32_t>(item.GetItemId()), column);
-            Refresh(window);
+            window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+            window.Invalidate();
           }
 
           if (g_modeMgr.currentMode) {
@@ -222,7 +219,8 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
           RemoveFirst(g_session.m_requestTimers, index);
         }
 
-        Refresh(window);
+        window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+        window.Invalidate();
       }
 
       break;
