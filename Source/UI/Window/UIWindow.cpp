@@ -2545,8 +2545,9 @@ std::string UIWindow::FitTextToWidth(const std::string& source, int width) {
   return text;
 }
 
-// INLINED
-static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes* sprite, int width, int height, int* x, int* y, float* scale) {
+// OFFSET: 0x00A83FD0
+// FUNCTION: fn_17008
+bool UIWindow::FitSprite(const ActionFrame* frame, const CSprRes* sprite, int width, int height, int* x, int* y, float* scale) {
   if (!width || !height || !frame || !sprite || !x || !y || !scale) {
     return false;
   }
@@ -2639,16 +2640,6 @@ static __forceinline bool FitSpriteFrame(const ActionFrame* frame, const CSprRes
   return true;
 }
 
-// OFFSET: 0x00A83FD0
-// FUNCTION: fn_17008
-bool UIWindow::FitSprite(const ActionFrame* frame, const CSprRes* sprite, int width, int height, int* x, int* y, float* scale) {
-  if (!FitSpriteFrame(frame, sprite, width, height, x, y, scale)) {
-    return false;
-  }
-
-  return true;
-}
-
 #pragma pack(push, 1)
 struct EditTextsRecord {
   /* 0000 */ std::uint32_t marker;
@@ -2730,8 +2721,96 @@ void UIWindow::DrawActionSprite(
   int offsetX;
   int offsetY;
   float scale;
-  if (!FitSpriteFrame(&(*frames)[0], sprite, width, height, &offsetX, &offsetY, &scale)) {
-    return;
+  {
+    const ActionFrame* frame = &(*frames)[0];
+    if (!width || !height || !frame || !sprite) {
+      return;
+    }
+
+    const SpriteFrameCell* first = &frame->Cell(0);
+    if (!first || first->image == -1) {
+      return;
+    }
+
+    const SpriteRleImage* image = sprite->images[first->imageType][first->image];
+    if (!image) {
+      return;
+    }
+
+    int bounds[4];
+    const int firstX = static_cast<int>(static_cast<float>(first->x) * first->scaleX);
+    const int firstWidth = static_cast<int>(static_cast<float>(image->width) * first->scaleX);
+    const int firstY = static_cast<int>(static_cast<float>(first->y) * first->scaleY);
+    const int firstHeight = static_cast<int>(static_cast<float>(image->height) * first->scaleY);
+    bounds[0] = firstX;
+    bounds[1] = firstX + firstWidth;
+    bounds[2] = firstY;
+    bounds[3] = firstY + firstHeight;
+    int originX = -firstX;
+    int originY = -firstY;
+
+    for (int index = 1; index < frame->cellCount; ++index) {
+      const SpriteFrameCell* cell = &frame->Cell(index);
+      if (!cell || cell->image == -1) {
+        continue;
+      }
+
+      const SpriteRleImage* part = sprite->images[cell->imageType][cell->image];
+      if (!part) {
+        continue;
+      }
+
+      const int cellX = static_cast<int>(static_cast<float>(cell->x) * cell->scaleX);
+      const int cellWidth = static_cast<int>(static_cast<float>(part->width) * cell->scaleX);
+      const int cellY = static_cast<int>(static_cast<float>(cell->y) * cell->scaleY);
+      const int cellHeight = static_cast<int>(static_cast<float>(part->height) * cell->scaleY);
+      if (bounds[0] > cellX) {
+        bounds[0] = cellX;
+        originX = -bounds[0];
+      }
+      if (bounds[1] < cellX + cellWidth) {
+        bounds[1] = cellX + cellWidth;
+      }
+      if (bounds[2] > cellY) {
+        bounds[2] = cellY;
+        originY = -bounds[2];
+      }
+      if (bounds[3] < cellY + cellHeight) {
+        bounds[3] = cellY + cellHeight;
+      }
+    }
+
+    const int spanX = std::abs(bounds[0] - bounds[1]);
+    const int spanY = std::abs(bounds[2] - bounds[3]);
+    bool horizontal = true;
+    if (spanX < spanY) {
+      horizontal = false;
+      if (height < spanY) {
+        scale = static_cast<float>(height) / static_cast<float>(spanY);
+      } else {
+        scale = 1.0f;
+      }
+    } else {
+      if (width < spanX) {
+        scale = static_cast<float>(width) / static_cast<float>(spanX);
+      } else {
+        scale = 1.0f;
+      }
+    }
+
+    if (1.0 == scale) {
+      offsetX = originX + static_cast<int>(static_cast<float>(width - spanX) * 0.5f);
+      offsetY = originY + static_cast<int>(static_cast<float>(height - spanY) * 0.5f);
+    } else {
+    offsetX = static_cast<int>(static_cast<float>(originX) * scale);
+    offsetY = static_cast<int>(static_cast<float>(originY) * scale);
+    if (horizontal) {
+      offsetY += static_cast<int>((static_cast<float>(height) - static_cast<float>(spanY) * scale) * 0.5f);
+    } else {
+      offsetX += static_cast<int>((static_cast<float>(width) - static_cast<float>(spanX) * scale) * 0.5f);
+    }
+    }
+
   }
 
   if (!scaled) {
