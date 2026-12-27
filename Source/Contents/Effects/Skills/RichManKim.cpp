@@ -39,7 +39,7 @@ void CRichManKim::Open() {
 
 // OFFSET: 0x0070B2A0
 // FUNCTION: fn_46178
-__forceinline void CRichManKim::ConfigureParticle(CParticle* particle) {
+void CRichManKim::ConfigureParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -79,7 +79,7 @@ void CRichManKim::OnProcess() {
 
 // OFFSET: 0x0070B5A0
 // FUNCTION: fn_46179
-__forceinline void CRichManKim::UpdateParticle(CParticle* particle) {
+void CRichManKim::UpdateParticle(CParticle* particle) {
   if (particle) {
     ++this->angleIndex;
     if (this->angleIndex > 360) {
@@ -121,7 +121,7 @@ void CRichManKim::Render() {
 
 // OFFSET: 0x0070B7E0
 // FUNCTION: fn_46180
-__forceinline void CRichManKim::RenderParticle(CParticle* particle) {
+void CRichManKim::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
