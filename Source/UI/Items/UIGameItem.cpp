@@ -126,7 +126,7 @@ void CUIGameItem::OnRBtnDown(int, int) {
 
 // OFFSET: 0x009E77B0
 // FUNCTION: fn_45731
-__forceinline void CUIGameItem::ClearItem() {
+void CUIGameItem::ClearItem() {
   this->itemInfo.Reset();
   this->name = "";
   this->image = nullptr;
