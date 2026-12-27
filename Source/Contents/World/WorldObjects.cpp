@@ -152,7 +152,7 @@ void CWorld::OnExitFrame() {
 
 // OFFSET: 0x00ACA2B0
 // FUNCTION: fn_46302
-__forceinline bool CWorld::RemoveActor(CGameObject* object) {
+bool CWorld::RemoveActor(CGameObject* object) {
   auto it = std::find(this->actors.begin(), this->actors.end(), object);
   if (it == this->actors.end()) {
     return false;
