@@ -89,3 +89,7 @@ UIPetInfoBarGraph::UIPetInfoBarGraph() : UIWindow(0), percentage(0) {
 // OFFSET: 0x00871550
 // FUNCTION: fn_45794
 UIPetInfoBarGraph::~UIPetInfoBarGraph() = default;
+
+// OFFSET: 0x0086FFA0
+// FUNCTION: fn_11097
+UIBarGraph3::~UIBarGraph3() = default;

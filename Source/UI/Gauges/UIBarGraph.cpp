@@ -55,10 +55,6 @@ TableBox::~TableBox() = default;
 // FUNCTION: fn_45785
 UIBarGraph2::~UIBarGraph2() = default;
 
-// OFFSET: 0x0086FFA0
-// FUNCTION: fn_11097
-__declspec(noinline) UIBarGraph3::~UIBarGraph3() = default;
-
 // OFFSET: 0x008A4CC0
 // FUNCTION: fn_45788
 UIBarGraph4::~UIBarGraph4() = default;
