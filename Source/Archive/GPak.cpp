@@ -107,7 +107,7 @@ namespace {
 
 template <>
 // INLINED
-__forceinline void PakHashOf<PakDecryptFunctionMap>::clear() noexcept {
+inline void PakHashOf<PakDecryptFunctionMap>::clear() noexcept {
   const auto _Oldsize = _List._Mypair._Myval2._Mysize;
   if (_Oldsize == 0) {
     return;
@@ -1492,7 +1492,7 @@ PakDecryptFunctionMap g_pakDecryptFunctions;
 PakCrypterMap g_pakCrypters;
 
 // INLINED
-template <std::uint32_t Value, std::uint32_t First, std::uint32_t Second> __forceinline std::uint32_t RevealConstant() {
+template <std::uint32_t Value, std::uint32_t First, std::uint32_t Second> inline std::uint32_t RevealConstant() {
   volatile std::uint32_t value = Value ^ First ^ Second;
   value ^= First;
   value ^= Second;
