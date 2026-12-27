@@ -139,7 +139,7 @@ template void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64
 extern template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>>::~_Tree_head_scoped_ptr();
 template std::set<unsigned int>::~set() noexcept;
 template __declspec(noinline) int& std::map<int, int>::operator[](const int&);
-template __forceinline std::map<int, int>::~map() noexcept;
+template std::map<int, int>::~map() noexcept;
 template __declspec(noinline) std::wstring fmt::vformat<wchar_t>(fmt::basic_string_view<wchar_t>, fmt::basic_format_args<fmt::buffer_context<wchar_t>>);
 template __declspec(noinline) std::wstring fmt::format<std::wstring, std::wstring>(fmt::wformat_string<std::wstring, std::wstring>, std::wstring&&, std::wstring&&);
 template __forceinline void std::_Hash<std::_Umap_traits<std::string, std::string, std::_Uhash_compare<std::string, std::hash<std::string>, std::equal_to<std::string>>, std::allocator<std::pair<const std::string, std::string>>, false>>::clear() noexcept;
