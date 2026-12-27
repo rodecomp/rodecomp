@@ -117,12 +117,82 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
   if (this->transientWnd != nullptr) {
     UIDragMiniPartyWnd* transient = static_cast<UIDragMiniPartyWnd*>(this->transientWnd);
     if (transient != nullptr && transient->member.valid != 0 && transient->geometry.state == 0) {
-      this->Promote(transient);
+      {
+        UIWindow* window = transient;
+        if (window && !(this->roMapWnd != nullptr && this->navigationWnd != window)) {
+          if (
+            !this->LookupWindow(WID_NEWMAKECHARWND) && !this->LookupWindow(WID_MAKECHARWND) && !this->LookupWindow(WID_SECONDPASSWORDINPUTWND) &&
+            !this->LookupWindow(WID_SECONDPASSWORDEDITWND)
+          ) {
+            const int id = window->geometry.id;
+            int companion = -1;
+
+            if (id == WID_ITEMCOLLECTIONWND) {
+              companion = 234;
+            }
+            if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+              companion = 250;
+            }
+
+            if (companion != -1) {
+              for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+                if ((*it)->geometry.id == companion) {
+                  RaiseEntry(*this, it);
+                  break;
+                }
+              }
+            }
+
+            const auto end = this->rendered.end();
+            const auto entry = std::find(this->rendered.begin(), end, window);
+
+            if (entry != end) {
+              this->rendered.erase(entry);
+              this->rendered.push_back(window);
+            }
+          }
+        }
+      }
     }
   }
 
   if (this->menuWnd != nullptr) {
-    this->Promote(this->menuWnd);
+    {
+      UIWindow* window = this->menuWnd;
+      if (window && !(this->roMapWnd != nullptr && this->navigationWnd != window)) {
+        if (
+          !this->LookupWindow(WID_NEWMAKECHARWND) && !this->LookupWindow(WID_MAKECHARWND) && !this->LookupWindow(WID_SECONDPASSWORDINPUTWND) &&
+          !this->LookupWindow(WID_SECONDPASSWORDEDITWND)
+        ) {
+          const int id = window->geometry.id;
+          int companion = -1;
+
+          if (id == WID_ITEMCOLLECTIONWND) {
+            companion = 234;
+          }
+          if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+            companion = 250;
+          }
+
+          if (companion != -1) {
+            for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+              if ((*it)->geometry.id == companion) {
+                RaiseEntry(*this, it);
+                break;
+              }
+            }
+          }
+
+          const auto end = this->rendered.end();
+          const auto entry = std::find(this->rendered.begin(), end, window);
+
+          if (entry != end) {
+            this->rendered.erase(entry);
+            this->rendered.push_back(window);
+          }
+        }
+      }
+    }
   }
 }
 
@@ -211,7 +281,7 @@ void UIWindowMgr::UpdateSnapRectangles() {
 
 // OFFSET: 0x00A976C0
 // FUNCTION: fn_17206
-__forceinline void UIWindowMgr::Promote(UIWindow* window) {
+void UIWindowMgr::Promote(UIWindow* window) {
   if (!window || (this->roMapWnd != nullptr && this->navigationWnd != window)) {
     return;
   }
