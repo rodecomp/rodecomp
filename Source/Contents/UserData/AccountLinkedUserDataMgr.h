@@ -23,7 +23,7 @@ public:
   static void Shutdown();
   std::string SaveUrl() const;
   std::string LoadUrl() const;
-  __declspec(noinline) void RefreshUrls();
+  void RefreshUrls();
 
   void CompleteLoad(
     AsyncDiagnostic diagnostic, std::uint32_t accountId, std::string worldName, std::string response
