@@ -684,7 +684,7 @@ __forceinline void CHealEffect::RenderCone(CParticle* particle) {
 
 // OFFSET: 0x00B69B80
 // FUNCTION: fn_46263
-__forceinline void CHealEffect::RenderSpark(CParticle* particle) {
+void CHealEffect::RenderSpark(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
