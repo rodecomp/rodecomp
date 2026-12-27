@@ -46,7 +46,7 @@ void CBash::Close() {
 
 // OFFSET: 0x00B41FA0
 // FUNCTION: fn_45934
-__forceinline void CBash::CreateRays() {
+inline void CBash::CreateRays() {
   const int fadeFrame = this->effectLifetime - 10;
   const vector3d* origin = &this->positionVector;
   for (int index = 0; index < 10; ++index) {
@@ -69,7 +69,7 @@ __forceinline void CBash::CreateRays() {
 
 // OFFSET: 0x00B42090
 // FUNCTION: fn_45935
-__forceinline void CBash::CreateSparks() {
+inline void CBash::CreateSparks() {
   int count = 20;
   if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF)) {
     count = 10;
@@ -187,7 +187,7 @@ void CBash::OnProcess() {
 
 // OFFSET: 0x00B42870
 // FUNCTION: fn_45938
-__forceinline void CBash::RenderRay(CParticle* particle) {
+inline void CBash::RenderRay(CParticle* particle) {
   const int angle = static_cast<int>(particle->angle);
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
@@ -236,7 +236,7 @@ __forceinline void CBash::RenderRay(CParticle* particle) {
 
 // OFFSET: 0x00B42A60
 // FUNCTION: fn_45939
-__forceinline void CBash::RenderSpark(CParticle* particle) {
+inline void CBash::RenderSpark(CParticle* particle) {
   const float angle = particle->animationValues[0];
   const float width = particle->animationValues[3];
   const float radius = particle->animationValues[4];
