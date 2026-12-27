@@ -528,7 +528,7 @@ bool CEffectPrim::UpdateFireWall() {
   int middle;
   int m2;
 
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   middle = (21 - 1) / 2;
   m2 = 90 / middle;
@@ -537,7 +537,7 @@ bool CEffectPrim::UpdateFireWall() {
     if (this->size == 3.0f && ec < 3) {
       ec = 3;
     }
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       this->slots[ec].process += 1;
 
       if (ec < 3) {
@@ -641,7 +641,7 @@ bool CEffectPrim::UpdateStoneCurse() {
   int middle;
   int m2;
 
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   middle = (21 - 1) / 2;
   m2 = 90 / middle;
@@ -651,7 +651,7 @@ bool CEffectPrim::UpdateStoneCurse() {
       ec = 3;
     }
 
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       this->slots[ec].process += 1;
 
       if (ec < 3) {
@@ -788,11 +788,10 @@ void CEffectPrim::PrimBottom() {
 
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       ++this->slots[ec].process;
 
       if (this->slots[ec].process % 6 == 0) {
@@ -900,11 +899,10 @@ void CEffectPrim::PrimBottomOut() {
 void CEffectPrim::PrimBubbleDrop() {
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       ++this->slots[ec].process;
 
       if (this->slots[ec].process > 0) {
@@ -986,13 +984,12 @@ void CEffectPrim::PrimBubbleDrop() {
 void CEffectPrim::PrimChemical2() {
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->slots[index];
 
-    if (slot.life != 1) {
+    if (!IsActive(slot)) {
       continue;
     }
 
@@ -1363,11 +1360,10 @@ void CEffectPrim::PrimShieldBoomerang3() {
 
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       ++this->slots[ec].process;
 
       if (this->slots[ec].process > 0) {
@@ -1464,7 +1460,7 @@ void CEffectPrim::PrimShieldBoomerang() {
   FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       ++this->slots[ec].process;
 
       if (this->slots[ec].process > 0) {
@@ -1608,7 +1604,7 @@ bool CEffectPrim::PrimKouenka() {
   FollowMaster(*this);
 
   for (int index = 0; index < 1; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       for (int i = 0; i < 4; i += 2) {
         if (this->slots[index].height[i + 1] > this->slots[index].height[i]) {
           this->slots[index].height[i] += 3;
@@ -1674,7 +1670,7 @@ bool CEffectPrim::PrimSakura() {
 
   EffectPrimitiveSlot& slot = this->slots[0];
 
-  if (slot.life == 1) {
+  if (IsActive(slot)) {
     for (int i = 0; i < 4; i += 2) {
       if (slot.height[i + 1] > slot.height[i]) {
         slot.height[i] += 3;
@@ -1733,10 +1729,10 @@ bool CEffectPrim::PrimSakura() {
 // FUNCTION: fn_19843
 void CEffectPrim::PrimTeiHit2() {
   FaceCamera(this->slots);
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 4; ++ec) {
-    if (this->slots[ec].life != 1) {
+    if (!IsActive(this->slots[ec])) {
       continue;
     }
 
@@ -1934,11 +1930,10 @@ void CEffectPrim::PrimTanji2() {
 
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       ++this->slots[ec].process;
 
       if (this->slots[ec].process > 0) {
@@ -2044,7 +2039,7 @@ bool CEffectPrim::PrimGhost() {
   FollowMaster(*this);
 
   for (int index = 0; index < 1; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       if (this->slots[index].process <= 250) {
@@ -2170,11 +2165,10 @@ void CEffectPrim::PrimThrowItem() {
 
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       float a;
       float b;
 
@@ -2943,7 +2937,7 @@ static inline void ShrinkLast(EffectPrimitiveSlot& slot, int value, float growth
 // OFFSET: 0x00BB9FA0
 // FUNCTION: fn_19787
 bool CEffectPrim::PrimAcidDemon() {
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   const int middle = (21 - 1) / 2;
   const int m2 = 90 / middle;
@@ -3014,7 +3008,7 @@ bool CEffectPrim::PrimAsuraCasting() {
   }
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -3228,7 +3222,7 @@ void CEffectPrim::PrimElectric() {
 // FUNCTION: fn_19803
 void CEffectPrim::PrimElectric2() {
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -3289,7 +3283,7 @@ bool CEffectPrim::PrimFlowerCast() {
   const int m2 = 90 / middle;
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       if (this->slots[index].rotStart >= 360) {
@@ -3398,7 +3392,7 @@ bool CEffectPrim::PrimMapParticle() {
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       for (int value = 0; value < 4; value += 2) {
         if (this->slots[index].height[value + 1] > this->slots[index].height[value]) {
           this->slots[index].height[value] += 1.0f;
@@ -3477,7 +3471,7 @@ void CEffectPrim::PrimParticleSpread() {
   for (int index = 0; index < 4; ++index) {
     float speed;
 
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       speed = this->slots[index].maxHeight * g_sinTable[static_cast<int>(this->slots[index].height[2])];
@@ -3566,7 +3560,7 @@ bool CEffectPrim::PrimPeongUp() {
   FaceCamera(this->slots);
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -3606,7 +3600,7 @@ void CEffectPrim::PrimPokJuk() {
   int beatPeriod = 20;
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       if (this->slots[index].process > 0) {
@@ -3843,7 +3837,7 @@ bool CEffectPrim::PrimSoulParticle() {
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       for (int value = 0; value < 12; value += 2) {
@@ -3958,7 +3952,7 @@ bool CEffectPrim::PrimTwilight() {
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       if (this->slots[index].process < 50) {
@@ -4017,7 +4011,7 @@ bool CEffectPrim::PrimTwilight() {
 // FUNCTION: fn_19847
 bool CEffectPrim::PrimWind() {
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       ++this->slots[index].process;
 
       if (this->slots[index].process > 0) {
@@ -4102,12 +4096,12 @@ bool CEffectPrim::PrimWind() {
 bool CEffectPrim::PrimDriftingSquares() {
   FaceCamera(this->slots);
 
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   for (int ec = 0; ec < 4; ++ec) {
     float speed = 0.05f;
     ++this->slots[ec].process;
-    if (this->slots[ec].life != 1) {
+    if (!IsActive(this->slots[ec])) {
       continue;
     }
 
@@ -4571,7 +4565,7 @@ void CEffectPrim::PrimWaveSpin() {
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->slots[index];
 
-    if (slot.life != 1) {
+    if (!IsActive(slot)) {
       continue;
     }
 
@@ -4780,12 +4774,11 @@ bool CEffectPrim::PrimRisingFan2() {
   FaceCamera(this->slots);
 
   if (this->slots[0].flag1[4] == RIPPLE_FOLLOW_MASTER) {
-    const CRagEffect* master = this->master;
-    this->placement.position = master->placement.position;
+    FollowMaster(*this);
   }
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -4838,11 +4831,10 @@ namespace {
 bool CEffectPrim::PrimFloatingBubbles() {
   FaceCamera(this->slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -4896,10 +4888,10 @@ bool CEffectPrim::PrimPulsingColumns() {
     this->slots[2].alphaT = 360 - this->slots[2].alphaT;
   }
 
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   for (ec = 0; ec < 4; ec++) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       this->slots[ec].process += 1;
 
       if (this->slots[ec].flag1[0] == PULSING_COLUMN_FAST_SPIN) {
@@ -4985,10 +4977,10 @@ bool CEffectPrim::PrimRippleRings() {
   int i;
   int ec;
 
-  this->placement.position = this->master->placement.position;
+  FollowMaster(*this);
 
   for (ec = 0; ec < 3; ec++) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       this->slots[ec].process += 1;
       if (ec == 0) {
         this->slots[3].process += 1;
@@ -5129,7 +5121,7 @@ namespace {
 // FUNCTION: fn_19828
 void CEffectPrim::PrimFadingColumns() {
   for (int index = 0; index < 2; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -5145,7 +5137,7 @@ void CEffectPrim::PrimFadingColumns() {
   }
 
   for (int index = 2; index < 4; ++index) {
-    if (this->slots[index].life != 1) {
+    if (!IsActive(this->slots[index])) {
       continue;
     }
 
@@ -5166,8 +5158,7 @@ void CEffectPrim::PrimFadingColumns() {
     FadeColumnHeight(*this, index);
   }
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 }
 
 // OFFSET: 0x00BBCC20
@@ -5179,7 +5170,7 @@ void CEffectPrim::PrimAuraGlow() {
   for (int ec = 0; ec < 1; ++ec) {
     EffectPrimitiveSlot& slot = this->slots[ec];
 
-    if (slot.life != 1) {
+    if (!IsActive(slot)) {
       continue;
     }
 
@@ -5304,7 +5295,7 @@ void CEffectPrim::PrimBubbleSwirl() {
   placement.position = master->placement.position;
 
   for (int ec = 0; ec < 1; ++ec) {
-    if (this->slots[ec].life == 1) {
+    if (IsActive(this->slots[ec])) {
       ++this->slots[ec].process;
 
       if (this->slots[ec].process > 0) {
@@ -5563,7 +5554,7 @@ bool CEffectPrim::PrimDriftingOrbs() {
   FollowMaster(*this);
 
   int ec = 0;
-  if (this->slots[ec].life == 1) {
+  if (IsActive(this->slots[ec])) {
     ++this->slots[ec].process;
 
     if (this->slots[ec].process <= 200) {
@@ -6064,8 +6055,7 @@ bool CEffectPrim::PrimFloatingMotes() {
   auto& slots = this->slots;
   FaceCamera(slots);
 
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
+  FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
     if (slots[index].life != 1) {
@@ -7971,7 +7961,7 @@ bool CEffectPrim::PrimBottomSpr() {
 // FUNCTION: fn_51483
 bool CEffectPrim::PrimSMA2() {
   for (int index = 0; index < 4; ++index) {
-    if (this->slots[index].life == 1) {
+    if (IsActive(this->slots[index])) {
       this->slots[index].process += 1;
       this->slots[index].rotStart += index + 3;
 
