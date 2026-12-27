@@ -37,32 +37,6 @@ void UIWindowMgr::BroadcastMsg3() {
   }
 }
 
-// OFFSET: 0x00AA2C90
-// FUNCTION: fn_17219
-__declspec(noinline) void UIWindowMgr::Schedule(UIWindow* window) {
-  if (window == this->newSelectCharWnd) {
-    this->newSelectCharWnd = nullptr;
-  }
-
-  if (window == this->selCharForUServerWnd) {
-    this->selCharForUServerWnd = nullptr;
-  }
-
-  if (window == this->changeNameWnd) {
-    this->changeNameWnd = nullptr;
-  }
-
-  if (window == this->previousMouseWnd) {
-    this->previousMouseWnd = nullptr;
-  }
-
-  if (window == this->waitDBSaveWnd) {
-    this->waitDBSaveWnd = nullptr;
-  }
-
-  this->retired.push_back(window);
-}
-
 // OFFSET: 0x00AA7250
 // FUNCTION: fn_17237
 void UIWindowMgr::Destroy(UIWindow* window) {

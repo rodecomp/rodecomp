@@ -1,6 +1,10 @@
 #include "UI/Window/UIFrameWnd.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Login/UIChangeNameWnd.h"
+#include "UI/Login/UINewSelectCharWnd.h"
+#include "UI/Login/UISelCharForUServerWnd.h"
+#include "UI/Login/UIWaitDBSaveWnd.h"
 
 // OFFSET: 0x00A8B060
 // FUNCTION: fn_17120
@@ -86,3 +90,30 @@ UIWindow* UIWindowMgr::HitTestWindows(int x, int y) {
 void UIWindowMgr::AddRendered(UIWindow* window) {
   this->rendered.push_back(window);
 }
+
+// OFFSET: 0x00AA2C90
+// FUNCTION: fn_17219
+void UIWindowMgr::Schedule(UIWindow* window) {
+  if (window == this->newSelectCharWnd) {
+    this->newSelectCharWnd = nullptr;
+  }
+
+  if (window == this->selCharForUServerWnd) {
+    this->selCharForUServerWnd = nullptr;
+  }
+
+  if (window == this->changeNameWnd) {
+    this->changeNameWnd = nullptr;
+  }
+
+  if (window == this->previousMouseWnd) {
+    this->previousMouseWnd = nullptr;
+  }
+
+  if (window == this->waitDBSaveWnd) {
+    this->waitDBSaveWnd = nullptr;
+  }
+
+  this->retired.push_back(window);
+}
+
