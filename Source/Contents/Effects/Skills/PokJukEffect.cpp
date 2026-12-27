@@ -30,7 +30,7 @@ struct CornerVector : vector3d {
 };
 
 // INLINED
-__forceinline int ClampedRandom(int range) {
+int ClampedRandom(int range) {
   const int value = rand() % range;
   return value >= 0 ? value : 0;
 }
@@ -48,7 +48,7 @@ CPokJukEffect::~CPokJukEffect() {
 
 // OFFSET: 0x00B6F6C0
 // FUNCTION: fn_46076
-__forceinline void CPokJukEffect::SetRandomColor(CParticle* particle) {
+void CPokJukEffect::SetRandomColor(CParticle* particle) {
   switch (ClampedRandom(5)) {
   case 0:
     particle->SetColor(70, 70, 255);
@@ -224,7 +224,7 @@ __forceinline void CPokJukEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x00B70200
 // FUNCTION: fn_46078
-__forceinline void CPokJukEffect::RenderParticle(CParticle* particle) {
+void CPokJukEffect::RenderParticle(CParticle* particle) {
   if (particle && particle->alpha > 0) {
     const int index = particle->rowIndex * 160 + particle->columnIndex;
     float shrink = 0.0f;
