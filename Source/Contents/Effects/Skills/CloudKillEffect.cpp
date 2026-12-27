@@ -19,7 +19,7 @@ int ClampedRandom(int range) {
 }
 
 // INLINED
-__forceinline bool IsParticleActive(const CSpriteParticle* particle) {
+inline bool IsParticleActive(const CSpriteParticle* particle) {
   bool active = true;
   if (0.0f != particle->life) {
     active = particle->life * 60.0f > static_cast<float>(particle->elapsedFrames);
@@ -126,7 +126,7 @@ bool CCloudKillEffect::IsAlive() {
 
 // OFFSET: 0x006FD440
 // FUNCTION: fn_46273
-__forceinline void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
+inline void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
   if (!particle) {
     return;
   }
@@ -157,7 +157,7 @@ __forceinline void CCloudKillEffect::UpdateSprite(CSpriteParticle* particle) {
 
 // OFFSET: 0x006FCCD0
 // FUNCTION: fn_46120
-__forceinline void CCloudKillEffect::UpdateParticle(CSpriteParticle* particle) {
+inline void CCloudKillEffect::UpdateParticle(CSpriteParticle* particle) {
   if (!particle) {
     return;
   }
@@ -229,7 +229,7 @@ void CCloudKillEffect::OnProcess() {
 
 // OFFSET: 0x006FD620
 // FUNCTION: fn_46274
-__forceinline void CCloudKillEffect::RenderParticle(CParticle* particle) {
+inline void CCloudKillEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     static_cast<CSpriteParticle*>(particle)->Draw(1);
   }
@@ -237,7 +237,7 @@ __forceinline void CCloudKillEffect::RenderParticle(CParticle* particle) {
 
 // OFFSET: 0x006FD690
 // FUNCTION: fn_46275
-__forceinline void CCloudKillEffect::RenderSprite(CParticle* particle) {
+inline void CCloudKillEffect::RenderSprite(CParticle* particle) {
   this->RenderParticle(particle);
 }
 
