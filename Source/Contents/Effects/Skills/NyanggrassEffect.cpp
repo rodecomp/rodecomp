@@ -140,7 +140,7 @@ CNyanggrassEffect::~CNyanggrassEffect() {
 
 // OFFSET: 0x007083D0
 // FUNCTION: fn_46100
-__forceinline void CNyanggrassEffect::Init() {
+void CNyanggrassEffect::Init() {
   for (int row = 0; row < this->gridSize; ++row) {
     for (int column = 0; column < this->gridSize; ++column) {
       CEZ2STRParticle* effect = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 1));
@@ -214,7 +214,7 @@ void CNyanggrassEffect::OnProcess() {
 
 // OFFSET: 0x00708880
 // FUNCTION: fn_46101
-__forceinline void CNyanggrassEffect::UpdateParticle(CEZ2STRParticle* particle) {
+void CNyanggrassEffect::UpdateParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->Process(0.0f, 0.0f, 0.0f);
   }
