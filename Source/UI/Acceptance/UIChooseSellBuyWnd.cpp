@@ -5375,15 +5375,6 @@ int CTipOfTheDay::Size() {
   return static_cast<int>(this->m_tipList.size());
 }
 
-// OFFSET: 0x00909D20
-// FUNCTION: fn_12401
-void UITipboxWnd::TrimAt(std::string& text, const char* marker) {
-  const std::size_t position = text.find(marker);
-  if (position != std::string::npos) {
-    text = text.substr(0, position);
-  }
-}
-
 // OFFSET: 0x00909DF0
 // FUNCTION: fn_12402
 void UIChooseWnd::StoreInfo() {

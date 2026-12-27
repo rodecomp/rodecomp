@@ -2070,3 +2070,12 @@ void RequestTextButtonService(UITextButton* button) {
   const int value = std::atoi(button->GetLine(0).c_str());
   g_modeMgr.GetGameMode()->ReceiveServiceRequest(6, value);
 }
+
+// OFFSET: 0x00909D20
+// FUNCTION: fn_12401
+void UITipboxWnd::TrimAt(std::string& text, const char* marker) {
+  const std::size_t position = text.find(marker);
+  if (position != std::string::npos) {
+    text = text.substr(0, position);
+  }
+}
