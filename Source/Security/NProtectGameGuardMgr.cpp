@@ -1,3 +1,4 @@
+#include "Security/ReassemblyPacketMgr.h"
 #include "Security/NProtectGameGuardMgr.h"
 #include "Security/NProtectGameMon.h"
 #include "Client/Application/ApplicationWindow.h"
@@ -341,4 +342,42 @@ bool CNProtectGameGuardMgr::Initialize() {
 
   SetCallbackToGameMon(GameGuardCallback);
   return true;
+}
+
+// OFFSET: 0x00B156D0
+// FUNCTION: fn_47503
+bool CReassemblyPacketMgr::Init() {
+  return CReassemblyPacketImpl::Create() != false;
+}
+
+// OFFSET: 0x00B156E0
+// FUNCTION: fn_18424
+bool CReassemblyPacketMgr::CreateInstance() {
+  if (g_reassemblyPacketMgr == nullptr) {
+    g_reassemblyPacketMgr = new (std::nothrow) CReassemblyPacketMgr();
+    if (g_reassemblyPacketMgr != nullptr) {
+      if (!g_reassemblyPacketMgr->m_valid) {
+        delete g_reassemblyPacketMgr;
+        g_reassemblyPacketMgr = nullptr;
+        return false;
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
+// OFFSET: 0x00B157A0
+// FUNCTION: fn_18425
+void CReassemblyPacketMgr::Release() {
+  CReassemblyPacketImpl::Destroy();
+}
+
+// OFFSET: 0x00B157B0
+// FUNCTION: fn_18426
+void CReassemblyPacketMgr::DestroyInstance() {
+  if (g_reassemblyPacketMgr != nullptr) {
+    delete g_reassemblyPacketMgr;
+    g_reassemblyPacketMgr = nullptr;
+  }
 }

@@ -7,8 +7,8 @@ class CReassemblyPacketImpl {
 public:
   CReassemblyPacketImpl();
 
-  __declspec(noinline) static bool Create();
-  __declspec(noinline) static void Destroy();
+  static bool Create();
+  static void Destroy();
 
   void Attach();
   int IsReady();
