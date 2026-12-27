@@ -1,5 +1,16 @@
 #include "Contents/Movement/TerrainPathSearch.h"
 
+#include <algorithm>
+#include <cstdlib>
+namespace {
+  enum PathNodeState : int {
+    PATH_NODE_UNVISITED = 0,
+    PATH_NODE_OPEN = 1,
+    PATH_NODE_CLOSED = 2,
+  };
+}
+
+
 // OFFSET: 0x00AD9550
 // FUNCTION: fn_17879
 bool CPathFinder::CanMove(int startX, int startY, int targetX, int targetY, char flag) const {
@@ -28,4 +39,13 @@ bool CPathFinder::CanMove(int startX, int startY, int targetX, int targetY, char
   }
 
   return true;
+}
+
+// OFFSET: 0x00AD9840
+// FUNCTION: fn_17885
+void CPathFinder::Reset() {
+  this->nodePool.erase(this->nodePool.begin(), this->nodePool.end());
+  this->nodeMap.erase(this->nodeMap.begin(), this->nodeMap.end());
+  std::vector<PathNode*>& open = this->openList.Nodes();
+  open.erase(open.begin(), open.end());
 }

@@ -185,15 +185,6 @@ void CPathFinder::Clear() {
   this->attrCache.clear();
 }
 
-// OFFSET: 0x00AD9840
-// FUNCTION: fn_17885
-void CPathFinder::Reset() {
-  this->nodePool.erase(this->nodePool.begin(), this->nodePool.end());
-  this->nodeMap.erase(this->nodeMap.begin(), this->nodeMap.end());
-  std::vector<PathNode*>& open = this->openList.Nodes();
-  open.erase(open.begin(), open.end());
-}
-
 // OFFSET: 0x00AD9920
 // FUNCTION: fn_17888
 void CPathFinder::SetAttr(C3dAttr* attr) {

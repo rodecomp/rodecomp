@@ -47,11 +47,11 @@ public:
 
   void Clear();
   std::uint32_t FirstStepTick(std::uint32_t tick, const MovementRouteInterpolation& route, int stepDuration) const;
-  __declspec(noinline) void Reset();
+  void Reset();
   bool CanMove(int startX, int startY, int targetX, int targetY, char flag) const;
   bool Walkable(int column, int row) const;
   PathNode* AllocateNode();
-  __declspec(noinline) PathNode* FindOrCreateNode(int x, int y);
+  PathNode* FindOrCreateNode(int x, int y);
   __declspec(noinline) bool AddNeighbor(PathNode* current, int cost, int nextX, int nextY, int metadata);
   void BuildMovementRoute(std::uint32_t tick, const PathNode* last, int stepDuration, MovementRouteInterpolation& route);
   bool FindPath(
