@@ -1192,7 +1192,7 @@ void CGameMode::ApplyAdditionalSkillPacket(const void* data) {
 }
 
 // INLINED
-static __forceinline void SetItemStoreTitle(UIItemStoreWnd* window, std::string title) {
+static inline void SetItemStoreTitle(UIItemStoreWnd* window, std::string title) {
   window->title->SetTextFitted(title.c_str());
 }
 
