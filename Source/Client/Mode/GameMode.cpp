@@ -1392,14 +1392,6 @@ bool CGameMode::HasResurrectionItem() {
   return item.itemIndex > 0 && item.quantity > 0;
 }
 
-// OFFSET: 0x00CD5CD0
-// FUNCTION: fn_21287
-void CGameMode::SendMousePointerState(int value) {
-  if (this->mousePointer) {
-    this->mousePointer->SendMsg(nullptr, AM_HIDEMOUSE, value, 0, 0, 0, 0, 0);
-  }
-}
-
 // OFFSET: 0x00CECE00
 // FUNCTION: fn_21360
 void CGameMode::ClearGroundAlphaCheck() {
@@ -1554,12 +1546,6 @@ bool CGameMode::IsActiveSkillEffectId(std::uint32_t id) {
   }
 
   return false;
-}
-
-// OFFSET: 0x00D07720
-// FUNCTION: fn_21582
-int CGameMode::IsExcludedSkillEffectId(std::uint32_t id) {
-  return id == 0x28 || id == 0x2A;
 }
 
 // OFFSET: 0x00D07740
@@ -5902,16 +5888,6 @@ void CGameMode::AddSceneObject(CGameObject* object) {
   }
 }
 
-// OFFSET: 0x00CED2E0
-// FUNCTION: fn_21365
-void CGameMode::SendMousePointerPosition(float x, float y, int value) {
-  float position[2];
-  position[0] = x;
-  position[1] = y;
-  const std::intptr_t address = reinterpret_cast<std::intptr_t>(position);
-  this->mousePointer->SendMsg(nullptr, AM_SETPOSMOUSE, address, value, 0, 0, 0, 0);
-}
-
 // OFFSET: 0x00CED330
 // FUNCTION: fn_21366
 void ShowCurrentMapName() {
@@ -6018,25 +5994,6 @@ void CGameMode::LaunchBulletSpriteEffect(const vector3d* position, int actorId, 
   }
 }
 
-// OFFSET: 0x00CE8F10
-// FUNCTION: fn_21344
-void CGameMode::RecordWhisper(const void* info, const unsigned char* data) {
-  if (Replay::Instance().state != REPLAY_STATE_RECORDING) {
-    return;
-  }
-
-  if (Replay::Instance().header.options.recordRestricted == 0) {
-    return;
-  }
-
-  GameModeReplayPacket packet;
-  packet.header = ReplayUiRecordHeader(REPLAY_UI_WHISPER);
-  packet.length = 0xFE;
-  std::memcpy(&packet.info, info, sizeof(packet.info));
-  std::memcpy(packet.data, data, sizeof(packet.data));
-  Replay::Instance().Record(packet.length, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
-}
-
 // OFFSET: 0x00CDFAF0
 // FUNCTION: fn_21325
 void CGameMode::IgnorePacket() {
@@ -6065,25 +6022,6 @@ struct GameModeMessageRecord {
 #pragma pack(pop)
 
 static_assert(sizeof(GameModeMessageRecord) == 0x16);
-// OFFSET: 0x00CE8FC0
-// FUNCTION: fn_21345
-bool CGameMode::RecordReplayMessage(int message, int value, int first, int second) {
-  if (Replay::Instance().state != REPLAY_STATE_RECORDING || message != 0x45 || value != TARGET_SELECTION_SKILL_CAPTURE) {
-    return false;
-  }
-
-  GameModeMessageRecord record;
-  record.header = ReplayUiRecordHeader(REPLAY_UI_MODE_MESSAGE);
-  record.length = sizeof(GameModeMessageRecord);
-  record.message = 0x45;
-  record.value = TARGET_SELECTION_SKILL_CAPTURE;
-  record.first = first;
-  record.second = second;
-
-  Replay::Instance().Record(record.length, &record, REPLAY_PACKET_TIME_CURRENT, 0);
-  return true;
-}
-
 // OFFSET: 0x00CED260
 // FUNCTION: fn_21364
 void CGameMode::UpdateReplayActionSpeeds() {
@@ -6102,20 +6040,6 @@ int ConfirmGameModeAction96() {
     return 0;
   }
   g_modeMgr.currentMode->SendMsg(MM_COMMAND_PET, 1, 0, 0, 0);
-  return 0;
-}
-
-// OFFSET: 0x00CF1060
-// FUNCTION: fn_21425
-std::uint32_t CGameMode::StopReplayRecording() {
-  if (Replay::Instance().state == REPLAY_STATE_RECORDING) {
-    Replay::Instance().SetState(REPLAY_STATE_IDLE);
-    Replay::Instance().UpdateDuration();
-    const std::uint32_t duration = Replay::Instance().Duration();
-    Replay::Instance().CloseFile();
-    return duration;
-  }
-
   return 0;
 }
 
