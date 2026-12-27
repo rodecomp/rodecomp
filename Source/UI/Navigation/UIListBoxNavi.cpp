@@ -1,4 +1,5 @@
 #include "UI/Navigation/UIListBoxNavi.h"
+#include "Utility/Text/TextTokens.h"
 
 #include <algorithm>
 #include <string>
@@ -23,4 +24,10 @@ void UIListBoxNavi::AddLine(const char* text) {
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
   this->Refresh();
+}
+
+// OFFSET: 0x0054FFA0
+// FUNCTION: fn_01965
+unsigned char IsValidIdentChar(char value) {
+  return g_colorHexDigit[static_cast<unsigned char>(value)];
 }

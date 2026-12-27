@@ -5,11 +5,7 @@
 #include "UI/Navigation/NavigationLink.h"
 #include "Utility/Text/TextTokens.h"
 
-// OFFSET: 0x0054FFA0
-// FUNCTION: fn_01965
-__declspec(noinline) unsigned char IsValidIdentChar(char value) {
-  return g_colorHexDigit[static_cast<unsigned char>(value)];
-}
+unsigned char IsValidIdentChar(char value);
 #include "Client/Mode/CMode.h"
 
 #include <algorithm>
