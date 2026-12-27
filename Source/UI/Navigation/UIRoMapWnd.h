@@ -56,7 +56,7 @@ public:
 
   void Build(std::string mapName);
   void SetCurrentMarker(const WorldViewRecord& record);
-  __declspec(noinline) void Update(UIRoMapWnd* wnd, float elapsed);
+  void Update(UIRoMapWnd* wnd, float elapsed);
   void Draw(UIRoMapWnd* wnd);
 
   /* 0004 */ std::vector<RoMapMarker> markers;
@@ -79,23 +79,23 @@ public:
   void OnLBtnUp(int x, int y) override;
   bool PopulateFieldNames(int x, int y);
   void SelectRecordAt(int x, int y);
-  __forceinline int CenteredTextX(std::string text, int fontHeight, int bold, int left, int right);
+  int CenteredTextX(std::string text, int fontHeight, int bold, int left, int right);
   void OnRBtnUp(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   void ClearRecords();
   void ResetKafraBounds();
-  __declspec(noinline) void UpdateNavigationButtons();
+  void UpdateNavigationButtons();
   void DrawHoverTooltip();
   void DrawMapNames();
   void DrawFieldLabels();
   void DrawRecordBorders();
   void DrawRecordLabels();
-  __declspec(noinline) void DrawDungeonLinks();
-  __declspec(noinline) void DrawMarks();
+  void DrawDungeonLinks();
+  void DrawMarks();
   void DrawWorldSelection();
   void DrawLevelAreas();
   void DrawPreviewOverlay();
-  __declspec(noinline) void DrawRecordFaces(int unused);
+  void DrawRecordFaces(int unused);
   void DrawRecordAreas();
   void DrawSelectedMapPreview();
   void ApplyExceptionMiniMapOffset(WorldViewRecord* record);
@@ -109,16 +109,16 @@ public:
     ScreenPoint start, ScreenPoint end, int stepWidth, int thickness, CTexture* body, int headSize, CTexture* head, float progress, std::uint32_t color,
     int offset
   );
-  __declspec(noinline) void DrawKafraMarkers(float elapsed);
-  __declspec(noinline) void DrawMapMarker(const RoMapMarker& marker, unsigned char skipSelected);
+  void DrawKafraMarkers(float elapsed);
+  void DrawMapMarker(const RoMapMarker& marker, unsigned char skipSelected);
   void RefreshWorldMapMarks();
   void RefreshWorldMapSelection();
   void RefreshWorldMapLevels();
   void UpdateFlyingShipRoute(CFlyingShipRouteInfo* route, float elapsed);
   void DrawWorld();
-  __declspec(noinline) void RefreshPartyRecords();
+  void RefreshPartyRecords();
   bool AddRelatedName(std::string map, std::string name);
-  __declspec(noinline) bool LocateRecord(WorldViewRecord& record);
+  bool LocateRecord(WorldViewRecord& record);
   bool IsSelectedArea(const WorldViewArea& area) const;
   int MapPositionListAt(int x, int y) const;
   float ElapsedSeconds();
