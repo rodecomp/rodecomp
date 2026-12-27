@@ -3,6 +3,7 @@
 #include "Contents/Jobs/JobId.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMessage.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/GameActor.h"
 #include "Contents/Guild/GuildMgr.h"
@@ -139,3 +140,14 @@ bool CGameMode::AppendGuildEmblem(std::vector<char>& output, std::vector<std::st
   names.push_back(name);
   return true;
 }
+
+// OFFSET: 0x00CCFCF0
+// FUNCTION: fn_21247
+void CGameMode::CompleteGuildMemberStatusLookup(std::uint32_t id, const std::string& text) {
+  auto it = this->guildMemberStatusCache.find(id);
+  if (it != this->guildMemberStatusCache.end()) {
+    this->SendMsg(MM_GUILD_MEMBER_STATUS_CHANGE, reinterpret_cast<int>(text.c_str()), it->second, 0, 0);
+    this->guildMemberStatusCache.erase(it);
+  }
+}
+
