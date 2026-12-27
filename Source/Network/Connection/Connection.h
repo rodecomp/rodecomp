@@ -17,7 +17,7 @@ public:
   CConnection();
   virtual ~CConnection();
   virtual bool Connect(const ConnectionEndpoint& endpoint);
-  __declspec(noinline) void Close();
+  void Close();
   bool Receive();
   bool Flush();
   bool Update();

@@ -152,20 +152,6 @@ bool CConnection::Connect(const ConnectionEndpoint& endpoint) {
   return false;
 }
 
-// OFFSET: 0x00C7C830
-// FUNCTION: fn_20390
-void CConnection::Close() {
-  if (this->m_socket != INVALID_SOCKET) {
-    closesocket(this->m_socket);
-    this->m_socket = INVALID_SOCKET;
-    this->m_output.Init(0xA000);
-    this->m_pending.Init(0xA000);
-  }
-
-  this->m_status = 0;
-  g_session.m_options.Values()[SESSION_OPTION_ACTORINIT_PENDING] = 0;
-}
-
 // OFFSET: 0x00C7C9C0
 // FUNCTION: fn_20392
 short CRagConnection::GetPacketType(const char* packet) {
