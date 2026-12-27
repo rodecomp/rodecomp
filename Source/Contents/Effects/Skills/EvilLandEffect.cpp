@@ -104,7 +104,7 @@ void CEvilLandEffect::OnProcess() {
 
 // OFFSET: 0x006FE950
 // FUNCTION: fn_46240
-__forceinline void CEvilLandEffect::RenderParticle(CMultiTexParticle* particle) {
+void CEvilLandEffect::RenderParticle(CMultiTexParticle* particle) {
   if (particle) {
     CGameMode* gameMode = g_modeMgr.GetGameMode();
     if (gameMode) {
