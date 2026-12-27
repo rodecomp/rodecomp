@@ -558,7 +558,7 @@ __forceinline void CHealEffect::UpdateConeParticle(CParticle* particle) {
 }
 
 // INLINED
-static __forceinline void UpdateParticleAlpha(CParticle* particle, int lifetime) {
+static void UpdateParticleAlpha(CParticle* particle, int lifetime) {
   const int age = particle->elapsedFrames;
   int alpha = particle->alpha;
   if (lifetime < 0 || lifetime > age) {
