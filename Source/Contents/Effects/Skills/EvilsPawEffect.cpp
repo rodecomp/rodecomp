@@ -24,7 +24,7 @@ CEvilsPawEffect::~CEvilsPawEffect() {
 
 // OFFSET: 0x006FEC10
 // FUNCTION: fn_46142
-__forceinline void CEvilsPawEffect::AddParticle() {
+inline void CEvilsPawEffect::AddParticle() {
   CParticle* particle = CreateParticle(&this->positionVector, 5);
   if (!particle) {
     return;
@@ -63,7 +63,7 @@ void CEvilsPawEffect::Open() {
 
 // OFFSET: 0x006FEF50
 // FUNCTION: fn_46143
-__forceinline void CEvilsPawEffect::InitializeParticle(CParticle* particle) {
+inline void CEvilsPawEffect::InitializeParticle(CParticle* particle) {
   particle->SetColor(255, 255, 255);
   particle->alpha = 255;
   particle->scale = static_cast<float>(this->size);
@@ -90,7 +90,7 @@ bool CEvilsPawEffect::IsAlive() {
 }
 
 // INLINED
-static __forceinline vector3d Sum(const vector3d& left, const vector3d& right) {
+static inline vector3d Sum(const vector3d& left, const vector3d& right) {
   return vector3d{left.x + right.x, left.y + right.y, left.z + right.z};
 }
 
@@ -149,7 +149,7 @@ void CEvilsPawEffect::Render() {
 
 // OFFSET: 0x006FF440
 // FUNCTION: fn_46284
-__forceinline void CEvilsPawEffect::RenderParticle(CParticle* particle) {
+inline void CEvilsPawEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
