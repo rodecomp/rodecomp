@@ -8,7 +8,7 @@
 class UISpriteButton : public UIButton {
 public:
   UISpriteButton();
-  __declspec(noinline) ~UISpriteButton() override;
+  ~UISpriteButton() override;
   void Paint() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;
