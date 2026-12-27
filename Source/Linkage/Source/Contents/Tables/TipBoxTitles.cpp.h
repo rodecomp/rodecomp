@@ -59,7 +59,7 @@ constexpr __declspec(allocator) TipBoxImage * std::allocator<TipBoxImage>::alloc
   return static_cast<TipBoxImage *>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
-template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+extern template std::string std::operator+(std::string&&, const char* const);
 
 
 // OFFSET: 0x007ABD40
