@@ -65,3 +65,5 @@ template std::list<CUserHotkeyMgr::Hotkey>::list(const std::list<CUserHotkeyMgr:
 template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>>::~_Tree_temp_node_alloc() noexcept;
 
 #include "Contents/Actors/ActorNameCard.h"
+#include "Contents/Effects/Core/EffectMemoryPool.h"
+#include "Contents/Effects/Core/EffectMemoryMgr.h"

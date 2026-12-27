@@ -9,31 +9,6 @@
 #include <vector>
 #include <windows.h>
 
-class CEffectMemoryMgr {
-  public:
-  // OFFSET: 0x00B81160
-  // FUNCTION: fn_47489
-  CEffectMemoryMgr() {
-    this->m_initialized = false;
-    if (this->Init()) {
-      this->m_initialized = true;
-    }
-  }
-
-  // OFFSET: 0x00B818B0
-  // FUNCTION: fn_52927
-  virtual ~CEffectMemoryMgr() {
-    this->Destroy();
-  }
-
-  bool Init();
-  void Destroy();
-  CParticle* Alloc(int type);
-  void Free(int type, CParticle* particle);
-
-  /* 0004 */ bool m_initialized;
-  /* 0008 */ std::vector<IEffectMemoryPool*> m_pools;
-};
 
 #if defined(_WIN32) && !defined(_WIN64)
 static_assert(sizeof(CEffectMemoryMgr) == 0x14);
@@ -229,12 +204,6 @@ void CEffectMemoryPool<T>::Free(CParticle* particle) {
 
 }
 
-// OFFSET: 0x00B820C0
-// FUNCTION: fn_19271
-__declspec(noinline) CParticle* CEffectMemoryMgr::Alloc(int type) {
-  return this->m_pools[type]->Alloc();
-}
-
 // OFFSET: 0x00B82500
 // FUNCTION: fn_19274
 void DestroyEffectMemoryMgr() {
@@ -242,12 +211,6 @@ void DestroyEffectMemoryMgr() {
     delete g_effectMemoryMgr;
     g_effectMemoryMgr = nullptr;
   }
-}
-
-// OFFSET: 0x00B82760
-// FUNCTION: fn_19279
-__declspec(noinline) void CEffectMemoryMgr::Free(int type, CParticle* particle) {
-  this->m_pools[type]->Free(particle);
 }
 
 // OFFSET: 0x00B82ED0
