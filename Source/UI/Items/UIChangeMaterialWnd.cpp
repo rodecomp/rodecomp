@@ -729,13 +729,13 @@ void UIChangeMaterialWnd_List::OnMouseHover(int x, int y) {
 }
 
 // INLINED
-static __forceinline void SetButtonText(UIBmpTextButton* button, std::string value) {
+static void SetButtonText(UIBmpTextButton* button, std::string value) {
   button->text = value;
   button->Invalidate();
 }
 
 // INLINED
-__forceinline void UIChangeMaterialWnd_CheckBox::SetLabels(std::string ascending, std::string descending) {
+void UIChangeMaterialWnd_CheckBox::SetLabels(std::string ascending, std::string descending) {
   this->ascendingText = ascending;
   this->descendingText = descending;
   this->Invalidate();
