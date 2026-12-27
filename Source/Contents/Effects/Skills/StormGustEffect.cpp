@@ -38,7 +38,7 @@ void CStormGustEffect::Close() {
 
 // OFFSET: 0x00B7AC50
 // FUNCTION: fn_46036
-__forceinline void CStormGustEffect::SetupParticle(CParticle* particle) {
+void CStormGustEffect::SetupParticle(CParticle* particle) {
   if (particle) {
     particle->SetTexture("effect\\ice.tga");
     particle->alpha = 250;
@@ -93,7 +93,7 @@ bool CStormGustEffect::IsAlive() {
 
 // OFFSET: 0x00B7B2E0
 // FUNCTION: fn_46039
-__forceinline void CStormGustEffect::UpdateAlpha(CParticle* particle) {
+void CStormGustEffect::UpdateAlpha(CParticle* particle) {
   if (particle) {
     const int frame = this->frame;
     int alpha = particle->alpha;
@@ -113,7 +113,7 @@ __forceinline void CStormGustEffect::UpdateAlpha(CParticle* particle) {
 
 // OFFSET: 0x00B7B020
 // FUNCTION: fn_46037
-__forceinline void CStormGustEffect::UpdateParticle(CParticle* particle) {
+void CStormGustEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     if (particle->elapsedFrames == 3) {
       particle->speedParameter = 0.0f;
@@ -158,7 +158,7 @@ void CStormGustEffect::OnProcess() {
 
 // OFFSET: 0x00B7B2A0
 // FUNCTION: fn_46038
-__forceinline void CStormGustEffect::RenderParticle(CParticle* particle) {
+void CStormGustEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
