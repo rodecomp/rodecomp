@@ -582,7 +582,7 @@ namespace myGPack {
 
   // OFFSET: 0x005F51B0
   // FUNCTION: fn_04017
-  __declspec(noinline) void CGPakRead::CollectNames(std::set<std::string>& names) const {
+  void CGPakRead::CollectNames(std::set<std::string>& names) const {
     for (const PakEntry& entry : this->m_entries) {
       if (std::strrchr(entry.name.m_name, '.')) {
         const char* name = entry.name.m_name;

@@ -54,7 +54,7 @@ private:
   /* 0004 */ CUIListBoxEx<T, D>* listBox;
 };
 
-template <> __declspec(noinline) void CUIListBox<AdventureGuide::CUISubTab>::SelectItem(CUIListItem* item);
+template <> void CUIListBox<AdventureGuide::CUISubTab>::SelectItem(CUIListItem* item);
 template <> AdventureGuide::CUISubTab* CUIListBox<AdventureGuide::CUISubTab>::AddNewItem();
 template <> AdventureGuide::CUITab* CUIListBox<AdventureGuide::CUITab>::AddNewItem();
 
@@ -1291,7 +1291,7 @@ __declspec(noinline) CUIIntro::CUIIntro() : CUIPage(), banner(nullptr), image(nu
 
 // OFFSET: 0x009D9150
 // FUNCTION: fn_14276
-__declspec(noinline) CUIItemInfo::CUIItemInfo()
+CUIItemInfo::CUIItemInfo()
     : CUIListItem(), image(nullptr), nameText(nullptr), descriptionViewer(nullptr), optionsViewer(nullptr), sourcesViewer(nullptr), itemId(-1),
       type(TYPE_UNKNOWN_21), location(-1),
       description() {
@@ -1305,7 +1305,7 @@ CUIMonsterInfo::CUIMonsterInfo()
 
 // OFFSET: 0x009D9420
 // FUNCTION: fn_14280
-__declspec(noinline) CUIQuestInfo::CUIQuestInfo()
+CUIQuestInfo::CUIQuestInfo()
     : CUIListItem(), stampImage(nullptr), titleViewer(nullptr), linesViewer(nullptr), statusViewer(nullptr), title(), questId(0) {
 }
 

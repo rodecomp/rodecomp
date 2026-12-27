@@ -1852,7 +1852,7 @@ void CEffectPrim::PrimTeiHit2() {
 
 // OFFSET: 0x00BC3C70
 // FUNCTION: fn_19840
-__declspec(noinline) bool CEffectPrim::PrimSuperAngel() {
+bool CEffectPrim::PrimSuperAngel() {
   this->placement.position.x = this->master->placement.position.x;
   this->placement.position.y = this->master->placement.position.y;
   this->placement.position.z = this->master->placement.position.z;
@@ -3350,7 +3350,7 @@ void CEffectPrim::PrimElectric2() {
 
 // OFFSET: 0x00BBD560
 // FUNCTION: fn_19806
-__declspec(noinline) bool CEffectPrim::PrimFlowerCast() {
+bool CEffectPrim::PrimFlowerCast() {
   FollowMaster(*this);
 
   const int middle = (21 - 1) / 2;
@@ -4083,7 +4083,7 @@ bool CEffectPrim::PrimTwilight() {
 
 // OFFSET: 0x00BC5440
 // FUNCTION: fn_19847
-__declspec(noinline) bool CEffectPrim::PrimWind() {
+bool CEffectPrim::PrimWind() {
   for (int index = 0; index < 4; ++index) {
     if (this->slots[index].life == 1) {
       ++this->slots[index].process;

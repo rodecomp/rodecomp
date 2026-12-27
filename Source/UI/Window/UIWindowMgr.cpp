@@ -1352,7 +1352,7 @@ void UIWindowMgr::RefreshFrameSkins() {
 
 // OFFSET: 0x00A8B840
 // FUNCTION: fn_17124
-__declspec(noinline) void UIWindowMgr::RegisterNamedWindow(std::string name, UIWindow* window) {
+void UIWindowMgr::RegisterNamedWindow(std::string name, UIWindow* window) {
   const auto entry = this->namedWindows.find(name);
   if (entry == this->namedWindows.end()) {
     this->namedWindows[name] = window;
@@ -2207,7 +2207,7 @@ __declspec(noinline) void UIWindowMgr::BroadcastMessage21() {
 
 // OFFSET: 0x00AB1120
 // FUNCTION: fn_17332
-__declspec(noinline) bool UIWindowMgr::IsHoverOnWindow01C8Button() {
+bool UIWindowMgr::IsHoverOnWindow01C8Button() {
   const UIWindow* window = this->chatWnd;
   if (window) {
     const UINewChatWnd* const chat = static_cast<const UINewChatWnd*>(window);
