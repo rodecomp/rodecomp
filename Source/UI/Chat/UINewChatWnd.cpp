@@ -72,7 +72,7 @@ void UINewChatWnd::SetStickOn(unsigned char enabled) {
 }
 
 // INLINED
-__forceinline int UINewChatWnd::HandleCase_detachdrag(UIWindow* sender, std::intptr_t a, UIWindow* window) {
+int UINewChatWnd::HandleCase_detachdrag(UIWindow* sender, std::intptr_t a, UIWindow* window) {
     if (sender != this) {
       int x = 0;
       int y = 0;
