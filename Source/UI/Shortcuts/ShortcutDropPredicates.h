@@ -23,10 +23,6 @@ namespace {
     }
   };
 
-  // INLINED
-  __forceinline std::list<CooldownState>::iterator FindCooldownState(std::list<CooldownState>& states, const int& slot) {
-    return std::find_if(states.begin(), states.end(), SlotMatches{slot});
-  }
 }
 
 #endif

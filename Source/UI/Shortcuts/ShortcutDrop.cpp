@@ -99,7 +99,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
         }
 
         if (record != records.end() && record->end > timeGetTime()) {
-          const auto previous = FindCooldownState(record->main, value.slot);
+          const auto previous = std::find_if(record->main.begin(), record->main.end(), SlotMatches{value.slot});
           const int targetX = 29 * column + 16;
           const int targetY = 33 * g_session.m_hotkeyPage + 4;
 
@@ -129,7 +129,7 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
       }
 
       if (record != records.end()) {
-        const auto previous = FindCooldownState(record->main, value.slot);
+        const auto previous = std::find_if(record->main.begin(), record->main.end(), SlotMatches{value.slot});
         if (previous != record->main.end()) {
           record->main.erase(previous);
         }
@@ -266,7 +266,7 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
 
         const std::list<ShortcutCooldownRecord>::iterator record = FindCooldownRecord(records, skill.id);
         if (record != records.end() && record->end > timeGetTime()) {
-          const std::list<CooldownState>::iterator previous = FindCooldownState(record->alternate, value.slot);
+          const std::list<CooldownState>::iterator previous = std::find_if(record->alternate.begin(), record->alternate.end(), SlotMatches{value.slot});
           if (previous != record->alternate.end()) {
             const int slotX = this->SlotX(slot);
             previous->slot = slot;
@@ -294,7 +294,7 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
       }
       if (record != records.end()) {
         std::list<CooldownState>& states = record->alternate;
-        const std::list<CooldownState>::iterator previous = FindCooldownState(states, value.slot);
+        const std::list<CooldownState>::iterator previous = std::find_if(states.begin(), states.end(), SlotMatches{value.slot});
         if (previous != states.end()) {
           states.erase(previous);
         }
