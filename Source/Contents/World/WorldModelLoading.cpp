@@ -107,19 +107,6 @@ DWORD WINAPI CWorld::LoadDeferredModels(void* parameter) {
   return 0;
 }
 
-// OFFSET: 0x00ACB6C0
-// FUNCTION: fn_17705
-__declspec(noinline) void CWorld::FinishModelLoading() {
-  if (hObject) {
-    WaitForSingleObject(hObject, INFINITE);
-    CloseHandle(hObject);
-    hObject = nullptr;
-  }
-
-  g_deferredWorldModels.clear();
-  this->pending = 0;
-}
-
 // OFFSET: 0x00AC94C0
 // FUNCTION: fn_17684
 void CWorld::InitWorld() {

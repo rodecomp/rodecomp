@@ -8,6 +8,7 @@
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Sound/SoundMaker.h"
 #include "Contents/World/World.h"
+#include "Contents/World/WorldModelLoading.h"
 #include "Contents/World/WorldModelView.h"
 #include "Contents/World/WorldSpatialTree.h"
 #include "Render/Renderer.h"
@@ -224,3 +225,17 @@ void CView::Render() {
 
   this->scene->ground->RenderLod(reinterpret_cast<int>(matrix));
 }
+
+// OFFSET: 0x00ACB6C0
+// FUNCTION: fn_17705
+void CWorld::FinishModelLoading() {
+  if (hObject) {
+    WaitForSingleObject(hObject, INFINITE);
+    CloseHandle(hObject);
+    hObject = nullptr;
+  }
+
+  g_deferredWorldModels.clear();
+  this->pending = 0;
+}
+
