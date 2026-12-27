@@ -28,7 +28,7 @@ public:
 
 class CUIItem : public CUIListItem {
 public:
-  __declspec(noinline) CUIItem();
+  CUIItem();
   ~CUIItem() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -48,7 +48,7 @@ class CUITitleBar;
 class CUIStaticText;
 class CUIProbabilityTable : public CUIFrameWnd {
 public:
-  __declspec(noinline) CUIProbabilityTable();
+  CUIProbabilityTable();
   ~CUIProbabilityTable() override;
 
   void OnCreate(int width, int height) override;
