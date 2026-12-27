@@ -24,7 +24,7 @@
 namespace {
 
 // INLINED
-__forceinline const char* WaitSpriteName() {
+const char* WaitSpriteName() {
   constexpr auto spriteSourceText = OBFUSCATE_SOURCE("WaitDBSave\\NowLoading.spr", 0x078143534999254DULL);
   const auto& spriteSource = spriteSourceText.data;
   thread_local EncryptedName<sizeof(spriteSource), 0x078143534999254DULL> spriteName(spriteSource);
@@ -32,7 +32,7 @@ __forceinline const char* WaitSpriteName() {
 }
 
 // INLINED
-__forceinline const char* WaitActionName() {
+const char* WaitActionName() {
   constexpr auto actionSourceText = OBFUSCATE_SOURCE("WaitDBSave\\NowLoading.act", 0x17FFC98B398FAF61ULL);
   const auto& actionSource = actionSourceText.data;
   thread_local EncryptedName<sizeof(actionSource), 0x17FFC98B398FAF61ULL> actionName(actionSource);
