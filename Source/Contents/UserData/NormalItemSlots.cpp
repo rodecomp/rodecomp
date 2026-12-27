@@ -575,64 +575,43 @@ void BasicInfoWndInfo::Reset() {
 // OFFSET: 0x009A6430
 // FUNCTION: fn_13679
 void CashEmotionListWndInfo::Reset() {
-  this->x = 200;
-  this->y = 150;
-  this->width = 298;
-  this->height = 380;
+  *this = {{200, 150, 298, 380}};
 }
 
 // OFFSET: 0x009A6450
 // FUNCTION: fn_13680
 void ChatRoomWndInfo::Reset() {
-  this->x = 500;
-  this->y = 180;
-  this->width = 280;
-  this->height = 120;
+  *this = {{500, 180, 280, 120}};
 }
 
 // OFFSET: 0x009A6470
 // FUNCTION: fn_13681
 void ChooseWndInfo::Reset() {
-  this->x = 200;
-  this->y = 300;
-  this->width = 280;
-  this->height = 120;
+  *this = {{200, 300, 280, 120}};
 }
 
 // OFFSET: 0x009A6490
 // FUNCTION: fn_13682
 void ClanWndInfo::Reset() {
-  this->x = 0;
-  this->y = 34;
-  this->width = 400;
-  this->height = 317;
+  *this = {{0, 34, 400, 317}};
 }
 
 // OFFSET: 0x009A64B0
 // FUNCTION: fn_13683
 void CombinedCardItemCollectionWndInfo::Reset() {
-  this->x = 280;
-  this->y = 278;
-  this->width = 280;
-  this->height = 120;
+  *this = {{280, 278, 280, 120}};
 }
 
 // OFFSET: 0x009A64D0
 // FUNCTION: fn_13684
 void DetailLevelWndInfo::Reset() {
-  this->x = 200;
-  this->y = 200;
-  this->width = 260;
-  this->height = 175;
+  *this = {{200, 200, 260, 175}};
 }
 
 // OFFSET: 0x009A64F0
 // FUNCTION: fn_13685
 void EmotionWndInfo::Reset() {
-  this->x = 200;
-  this->y = 150;
-  this->width = 375;
-  this->height = 280;
+  *this = {{200, 150, 375, 280}};
 }
 
 // OFFSET: 0x009A6510
@@ -649,28 +628,19 @@ void EquipWndInfo::Reset() {
 // OFFSET: 0x009A6540
 // FUNCTION: fn_13687
 void ExchangeAcceptWndInfo::Reset() {
-  this->x = 200;
-  this->y = 200;
-  this->width = 280;
-  this->height = 120;
+  *this = {{200, 200, 280, 120}};
 }
 
 // OFFSET: 0x009A6560
 // FUNCTION: fn_13688
 void FriendOptionWndInfo::Reset() {
-  this->x = 200;
-  this->y = 120;
-  this->width = 280;
-  this->height = 120;
+  *this = {{200, 120, 280, 120}};
 }
 
 // OFFSET: 0x009A6580
 // FUNCTION: fn_13689
 void GuildHelperWndInfo::Reset() {
-  this->x = 230;
-  this->y = 0;
-  this->width = 200;
-  this->height = 150;
+  *this = {{230, 0, 200, 150}};
 }
 
 // OFFSET: 0x009A65A0
@@ -686,19 +656,13 @@ void GuildWndInfo::Reset() {
 // OFFSET: 0x009A65D0
 // FUNCTION: fn_13691
 void HomunInfoWndInfo::Reset() {
-  this->x = 150;
-  this->y = 100;
-  this->width = 280;
-  this->height = 180;
+  *this = {{150, 100, 280, 180}};
 }
 
 // OFFSET: 0x009A65F0
 // FUNCTION: fn_13692
 void ItemCollectionWndInfo::Reset() {
-  this->x = 280;
-  this->y = 126;
-  this->width = 280;
-  this->height = 120;
+  *this = {{280, 126, 280, 120}};
 }
 
 // OFFSET: 0x009A6610
@@ -713,10 +677,7 @@ void ItemCompositionWndInfo::Reset() {
 // OFFSET: 0x009A6660
 // FUNCTION: fn_13694
 void ItemStoreFindWndInfo::Reset() {
-  this->x = 510;
-  this->y = 360;
-  this->width = 280;
-  this->height = 312;
+  *this = {{510, 360, 280, 312}};
 }
 
 // OFFSET: 0x009A6680
@@ -731,37 +692,25 @@ void ItemIdentifyWndInfo::Reset() {
 // OFFSET: 0x009A66D0
 // FUNCTION: fn_13696
 void ItemParamChangeDisplayWndInfo::Reset() {
-  this->x = 280;
-  this->y = 246;
-  this->width = 280;
-  this->height = 34;
+  *this = {{280, 246, 280, 34}};
 }
 
 // OFFSET: 0x009A66F0
 // FUNCTION: fn_13697
 void ItemPurchaseWndInfo::Reset() {
-  this->x = 280;
-  this->y = 280;
-  this->width = 280;
-  this->height = 152;
+  *this = {{280, 280, 280, 152}};
 }
 
 // OFFSET: 0x009A6710
 // FUNCTION: fn_13698
 void ItemSellWndInfo::Reset() {
-  this->x = 280;
-  this->y = 280;
-  this->width = 280;
-  this->height = 152;
+  *this = {{280, 280, 280, 152}};
 }
 
 // OFFSET: 0x009A6730
 // FUNCTION: fn_13699
 void ItemShopWndInfo::Reset() {
-  this->x = 0;
-  this->y = 120;
-  this->width = 280;
-  this->height = 312;
+  *this = {{0, 120, 280, 312}};
 }
 
 // OFFSET: 0x009A6750
@@ -826,28 +775,19 @@ void MiniMapWndInfo::Reset() {
 // OFFSET: 0x009A68C0
 // FUNCTION: fn_13705
 void MerInfoWndInfo::Reset() {
-  this->x = 150;
-  this->y = 100;
-  this->width = 280;
-  this->height = 180;
+  *this = {{150, 100, 280, 180}};
 }
 
 // OFFSET: 0x009A68E0
 // FUNCTION: fn_13706
 void MerchantItemMyShopWndInfo::Reset() {
-  this->x = 200;
-  this->y = 120;
-  this->width = 280;
-  this->height = 120;
+  *this = {{200, 120, 280, 120}};
 }
 
 // OFFSET: 0x009A6900
 // FUNCTION: fn_13707
 void MerchantItemPurchaseWndInfo::Reset() {
-  this->x = 280;
-  this->y = 280;
-  this->width = 280;
-  this->height = 152;
+  *this = {{280, 280, 280, 152}};
 }
 
 // OFFSET: 0x009A6920
@@ -862,28 +802,19 @@ void MerchantItemShopWndInfo::Reset(bool wide) {
 // OFFSET: 0x009A6950
 // FUNCTION: fn_13709
 void MerchantItemWndInfo::Reset() {
-  this->x = 200;
-  this->y = 120;
-  this->width = 280;
-  this->height = 120;
+  *this = {{200, 120, 280, 120}};
 }
 
 // OFFSET: 0x009A6970
 // FUNCTION: fn_13710
 void MerchantMirrorItemWndInfo::Reset() {
-  this->x = 0;
-  this->y = 120;
-  this->width = 280;
-  this->height = 120;
+  *this = {{0, 120, 280, 120}};
 }
 
 // OFFSET: 0x009A6990
 // FUNCTION: fn_13711
 void MerchantShopMakeWndInfo::Reset() {
-  this->x = 0;
-  this->y = 240;
-  this->width = 280;
-  this->height = 220;
+  *this = {{0, 240, 280, 220}};
 }
 
 // OFFSET: 0x009A69B0
@@ -901,10 +832,7 @@ void MessengerGroupWndInfo::Reset() {
 // OFFSET: 0x009A69F0
 // FUNCTION: fn_13713
 void NCashWndInfo::Reset() {
-  this->x = 0;
-  this->y = 30;
-  this->width = 640;
-  this->height = 508;
+  *this = {{0, 30, 640, 508}};
 }
 
 // OFFSET: 0x009A6A10
@@ -931,55 +859,37 @@ void OptionWndInfo::Reset() {
 // OFFSET: 0x009A6AA0
 // FUNCTION: fn_13715
 void SeekPartyWndInfo::Reset() {
-  this->x = 510;
-  this->y = 360;
-  this->width = 152;
-  this->height = 199;
+  *this = {{510, 360, 152, 199}};
 }
 
 // OFFSET: 0x009A6AC0
 // FUNCTION: fn_13716
 void SeekPartyListWndInfo::Reset() {
-  this->x = 510;
-  this->y = 360;
-  this->width = 550;
-  this->height = 350;
+  *this = {{510, 360, 550, 350}};
 }
 
 // OFFSET: 0x009A6AE0
 // FUNCTION: fn_13717
 void SeekPartyMBWndInfo::Reset() {
-  this->x = 510;
-  this->y = 360;
-  this->width = 360;
-  this->height = 350;
+  *this = {{510, 360, 360, 350}};
 }
 
 // OFFSET: 0x009A6B00
 // FUNCTION: fn_13718
 void JobListWndInfo::Reset() {
-  this->x = 510;
-  this->y = 360;
-  this->width = 152;
-  this->height = 199;
+  *this = {{510, 360, 152, 199}};
 }
 
 // OFFSET: 0x009A6B20
 // FUNCTION: fn_13719
 void PartySettingWndInfo::Reset() {
-  this->x = 280;
-  this->y = 246;
-  this->width = 280;
-  this->height = 180;
+  *this = {{280, 246, 280, 180}};
 }
 
 // OFFSET: 0x009A6B40
 // FUNCTION: fn_13720
 void PetInfoWndInfo::Reset() {
-  this->x = 150;
-  this->y = 100;
-  this->width = 280;
-  this->height = 200;
+  *this = {{150, 100, 280, 200}};
 }
 
 // OFFSET: 0x009A6B60
@@ -1012,19 +922,13 @@ void QuickSlotWndInfo::Reset() {
 // OFFSET: 0x009A6BE0
 // FUNCTION: fn_13723
 void ReplayRECControlWndInfo::Reset() {
-  this->x = 259;
-  this->y = 230;
-  this->width = 194;
-  this->height = 34;
+  *this = {{259, 230, 194, 34}};
 }
 
 // OFFSET: 0x009A6C00
 // FUNCTION: fn_13724
 void SayDialogWndInfo::Reset() {
-  this->x = 200;
-  this->y = 100;
-  this->width = 280;
-  this->height = 180;
+  *this = {{200, 100, 280, 180}};
 }
 
 // OFFSET: 0x009A6C50
@@ -1040,19 +944,13 @@ void ShortenItemWndInfo::Reset() {
 // OFFSET: 0x009A6C80
 // FUNCTION: fn_13727
 void UnusedWndInfoD::Reset() {
-  this->x = 185;
-  this->y = 300;
-  this->width = 140;
-  this->height = 30;
+  *this = {{185, 300, 140, 30}};
 }
 
 // OFFSET: 0x009A6CA0
 // FUNCTION: fn_13728
 void SkillListWndInfo::Reset() {
-  this->x = 360;
-  this->y = 200;
-  this->width = 280;
-  this->height = 240;
+  *this = {{360, 200, 280, 240}};
 }
 
 // OFFSET: 0x009A6CC0
@@ -1087,28 +985,19 @@ void SubChatHisWndInfo::Reset(int side) {
 // OFFSET: 0x009A6D40
 // FUNCTION: fn_13731
 void AdvenPartyBoardWndInfo::Reset() {
-  this->x = 200;
-  this->y = 200;
-  this->width = 480;
-  this->height = 340;
+  *this = {{200, 200, 480, 340}};
 }
 
 // OFFSET: 0x009A6D60
 // FUNCTION: fn_13732
 void ApplyForPartyWndInfo::Reset() {
-  this->x = 200;
-  this->y = 200;
-  this->width = 220;
-  this->height = 190;
+  *this = {{200, 200, 220, 190}};
 }
 
 // OFFSET: 0x009A6D80
 // FUNCTION: fn_13733
 void RegisterPartyWndInfo::Reset() {
-  this->x = 200;
-  this->y = 200;
-  this->width = 220;
-  this->height = 197;
+  *this = {{200, 200, 220, 197}};
 }
 
 // OFFSET: 0x009A6DA0
