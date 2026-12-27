@@ -11,7 +11,7 @@ class RenderCommandPool {
 
 public:
   // INLINED
-  __forceinline RenderCommandPool() {
+  RenderCommandPool() {
     this->m_current = this->m_commands.begin();
   }
 
