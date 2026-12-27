@@ -40,29 +40,6 @@ CAdvenPartyInfo* UIPartyInfoWnd::Info() {
   return &this->info;
 }
 
-// OFFSET: 0x007BBF00
-// FUNCTION: fn_09294
-const char* UIPartyInfoWnd::TypeName(int value) {
-  switch (value) {
-  case ADVEN_PARTY_ALL:
-    return LookupMessage(MSI_ALL_AREA);
-  case ADVEN_PARTY_QUEST:
-    return LookupMessage(MSI_ADVEN_QUEST);
-  case ADVEN_PARTY_FIELD:
-    return LookupMessage(MSI_ADVEN_FIELD);
-  case ADVEN_PARTY_DUNGEON:
-    return LookupMessage(MSI_ADVEN_DUNJUN);
-  case ADVEN_PARTY_MEMORIAL_DUNGEON:
-    return LookupMessage(MSI_ADVEN_MD);
-  case ADVEN_PARTY_EDEN_GROUP:
-    return LookupMessage(MSI_ADVEN_EDEN_GROUP);
-  case ADVEN_PARTY_OTHER:
-    return LookupMessage(MSI_ADVEN_ETC);
-  default:
-    return "";
-  }
-}
-
 // OFFSET: 0x007C1E20
 // FUNCTION: fn_09320
 void UIPartyInfoWnd::SetInfo(const CAdvenPartyInfo& value) {
