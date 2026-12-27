@@ -16,7 +16,7 @@ inline const float& Maximum4(const float& a, const float& b, const float& c, con
 }
 
 // INLINED
-__forceinline bool GroundQuadVisible(const RenderVertex* vertices) {
+inline bool GroundQuadVisible(const RenderVertex* vertices) {
   const float minimumX = Minimum4(vertices[0].x, vertices[1].x, vertices[2].x, vertices[3].x);
 
   if (minimumX >= static_cast<float>(g_renderer->viewport.width)) {
