@@ -5,7 +5,7 @@
 
 // OFFSET: 0x00859050
 // FUNCTION: fn_45622
-__forceinline bool WindowsOverlap(const UIWindow* first, const UIWindow* second) {
+bool WindowsOverlap(const UIWindow* first, const UIWindow* second) {
   if (first && second) {
     const WindowGeometry& secondGeometry = second->geometry;
     const int secondBounds[4] = {
