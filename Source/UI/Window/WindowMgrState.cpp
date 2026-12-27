@@ -33,6 +33,7 @@
 #include "Contents/Configuration/GameSettingsMgr.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/Tables/MessageTable.h"
+#include "UI/Buttons/UIRadioButton.h"
 #include "UI/GameSettings/GameSettingsUI.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "UI/Party/UIMiniPartyWnd.h"
@@ -1557,4 +1558,20 @@ GameSettingsUI::CUIGroupTrilinear::CUIGroupTrilinear() {
 // OFFSET: 0x00A3CF00
 // FUNCTION: fn_15902
 GameSettingsUI::CUIListPage::CUIListPage() : CUIControl(), m_optionList(nullptr) {
+}
+
+// OFFSET: 0x00A43BF0
+// FUNCTION: fn_16047
+void GameSettingsUI::CUIListPage::RefreshOptions() {
+  if (!this->m_optionList->items.empty()) {
+    for (CUIOptionItem* item : this->m_optionList->items) {
+      if (!item->geometry.visible) {
+        continue;
+      }
+      CUICheckBox* check = item->m_check;
+      check->checked = IsServiceOption(item->m_optionId) ^ g_serviceOptions.Get(item->m_optionId);
+      check->Invalidate();
+    }
+  }
+  this->RefreshHotkeyLabels();
 }

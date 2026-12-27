@@ -378,7 +378,7 @@ public:
   virtual void LoadOptions(int tab) final;
   virtual void RefreshOptions() final;
   virtual bool SetOptionChecked(int id) final;
-  __declspec(noinline) void RefreshHotkeyLabels();
+  void RefreshHotkeyLabels();
   std::string GetHotkeyText(int tab, int index);
 
   /* 0080 */ CUIListBoxEx<CUIOptionItem, TALKTYPE>* m_optionList;
