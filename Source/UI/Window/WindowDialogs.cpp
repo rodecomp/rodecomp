@@ -109,12 +109,6 @@ bool UIWindowMgr::ProcessDialogKey(int, int key) {
   }
 }
 
-// OFFSET: 0x00A91450
-// FUNCTION: fn_17160
-__declspec(noinline) UIWindow* UIWindowMgr::Top() const {
-  return this->modalWindows.empty() ? nullptr : this->modalWindows.back();
-}
-
 // OFFSET: 0x00A90D50
 // FUNCTION: fn_52160
 bool UIWindowMgr::ProcessDialogCharacter(int character, int) {

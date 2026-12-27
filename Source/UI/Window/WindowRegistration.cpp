@@ -33,3 +33,10 @@ void UIWindowMgr::InvalidateRegisteredWindows() {
 
   this->registeredWindows.clear();
 }
+
+// OFFSET: 0x00A91450
+// FUNCTION: fn_17160
+UIWindow* UIWindowMgr::Top() const {
+  return this->modalWindows.empty() ? nullptr : this->modalWindows.back();
+}
+
