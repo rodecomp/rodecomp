@@ -8,7 +8,7 @@
 #include "zutil.h"
 
 local uLong adler32_combine_ OF((uLong adler1, uLong adler2, z_off64_t len2));
-__declspec(noinline) local uLong adler32_combine_forward OF((uLong adler1, uLong adler2, z_off64_t len2));
+local uLong adler32_combine_forward OF((uLong adler1, uLong adler2, z_off64_t len2));
 
 #define BASE 65521U     /* largest prime smaller than 65536 */
 #define NMAX 5552
@@ -176,7 +176,7 @@ local uLong adler32_combine_(adler1, adler2, len2)
 }
 
 // INLINED
-__declspec(noinline) local uLong adler32_combine_forward(uLong adler1, uLong adler2, z_off64_t len2)
+local uLong adler32_combine_forward(uLong adler1, uLong adler2, z_off64_t len2)
 {
     return adler32_combine_(adler1, adler2, len2);
 }
