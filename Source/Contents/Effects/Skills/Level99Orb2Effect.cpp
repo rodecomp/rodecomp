@@ -16,7 +16,7 @@
 
 namespace {
   // INLINED
-  __forceinline int Random(int range) {
+  int Random(int range) {
     if (range == 0) {
       return 0;
     }
@@ -35,7 +35,7 @@ CLevel99Orb2Effect::CLevel99Orb2Effect() : CEffect(EF_LEVEL99_ORB2) {
 // FUNCTION: fn_46246
 // OFFSET: 0x00B6BF00
 // FUNCTION: fn_19097
-__forceinline CLevel99Orb2Effect::~CLevel99Orb2Effect() {
+CLevel99Orb2Effect::~CLevel99Orb2Effect() {
 }
 
 // OFFSET: 0x00B6BF80
@@ -99,7 +99,7 @@ void CLevel99Orb2Effect::OnProcess() {
 
 // OFFSET: 0x00B6C540
 // FUNCTION: fn_46247
-__forceinline void CLevel99Orb2Effect::UpdateParticle(CParticle* particle) {
+void CLevel99Orb2Effect::UpdateParticle(CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex + particle->rowIndex * 4;
     const float speed = particle->speedParameter;
@@ -181,7 +181,7 @@ void CLevel99Orb2Effect::Render() {
 
 // OFFSET: 0x00B6C9A0
 // FUNCTION: fn_46248
-__forceinline void CLevel99Orb2Effect::RenderParticle(CParticle* particle) {
+void CLevel99Orb2Effect::RenderParticle(CParticle* particle) {
   if (particle) {
     for (int pass = 0; pass < 2; ++pass) {
       particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
