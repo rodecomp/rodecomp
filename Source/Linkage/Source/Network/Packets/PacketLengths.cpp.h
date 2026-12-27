@@ -7,7 +7,7 @@
 using PacketLengthNodeAllocator = std::allocator<std::_Tree_node<std::pair<const int, PacketLengthValue>, void*>>;
 
 template std::map<int, PacketLengthValue>::~map() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, PacketLengthValue>>>::_Erase_head<PacketLengthNodeAllocator>(PacketLengthNodeAllocator&) noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, PacketLengthValue>>>::_Erase_head<PacketLengthNodeAllocator>(PacketLengthNodeAllocator&) noexcept;
 template <>
 template <>
 inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,PacketLengthValue> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,PacketLengthValue>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,PacketLengthValue>,void *> >& _Al, _Nodeptr _Rootnode) noexcept;
