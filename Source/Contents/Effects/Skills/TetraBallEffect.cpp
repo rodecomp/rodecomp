@@ -103,7 +103,7 @@ void CTetraBallEffect::OnProcess() {
 
 // OFFSET: 0x0072EB80
 // FUNCTION: fn_46174
-__forceinline void CTetraBallEffect::UpdateBall(CEZ2STRParticle* ball) {
+void CTetraBallEffect::UpdateBall(CEZ2STRParticle* ball) {
   if (ball) {
     ball->position = this->positionVector;
     ball->Process(0.0f, 0.0f, 0.0f);
@@ -121,7 +121,7 @@ void CTetraBallEffect::Render() {
 
 // OFFSET: 0x0072EC10
 // FUNCTION: fn_46175
-__forceinline void CTetraBallEffect::RenderBall(CEZ2STRParticle* ball) {
+void CTetraBallEffect::RenderBall(CEZ2STRParticle* ball) {
   if (ball) {
     ball->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
