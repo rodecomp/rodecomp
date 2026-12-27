@@ -372,7 +372,7 @@ int UITagListBox::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
 
 // OFFSET: 0x009B8320
 // FUNCTION: fn_45777
-__forceinline void UITagListBox::AppendTaggedText(const char* text, int width) {
+inline void UITagListBox::AppendTaggedText(const char* text, int width) {
   std::vector<STagInfoV2> tags;
   const std::string parsed = this->ParseTaggedText(std::string(text), tags);
   this->AppendTaggedLines(parsed, tags, width);
@@ -464,7 +464,7 @@ std::string infoTagClosing = "</INFO>";
 
 // OFFSET: 0x009B9B90
 // FUNCTION: fn_45781
-__forceinline std::string UITagListBox::ItemName(int id) {
+inline std::string UITagListBox::ItemName(int id) {
   ITEM_DESC description = FindItemDescription(id);
   return description.identifiedName;
 }
@@ -639,7 +639,7 @@ std::string UITagListBox::ParseTaggedText(std::string text, std::vector<STagInfo
 
 // OFFSET: 0x009B8480
 // FUNCTION: fn_45778
-__forceinline int UITagListBox::WrappedLineLength(const char* text, int length, int width) const {
+inline int UITagListBox::WrappedLineLength(const char* text, int length, int width) const {
   if (text == nullptr) {
     return -1;
   }
