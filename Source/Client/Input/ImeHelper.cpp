@@ -313,3 +313,14 @@ void CVietnameseIme::Reset() {
     this->m_input->Reset(1);
   }
 }
+
+// OFFSET: 0x00AFBB20
+// FUNCTION: fn_18307
+TELEXInputMode::TELEXInputMode() {
+}
+
+// OFFSET: 0x00AFC1F0
+// FUNCTION: fn_18317
+VNIInputMode::VNIInputMode() {
+}
+

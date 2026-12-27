@@ -21,11 +21,6 @@ unsigned short g_vietUpperChars[74] = {
   0xDE55, 0xF255, 0x0055, 0xECDD, 0xCCDD, 0xD2DD, 0xDEDD, 0xF2DD, 0x00DD, 0xEC59, 0xCC59, 0xD259, 0xDE59, 0xF259, 0x0059, 0x0044, 0x00D0,
 };
 
-// OFFSET: 0x00AFBB20
-// FUNCTION: fn_18307
-TELEXInputMode::TELEXInputMode() {
-}
-
 // OFFSET: 0x00AFBB40
 // FUNCTION: fn_18308
 int TELEXInputMode::Convert(char key, char vowel, int value) {
@@ -295,11 +290,6 @@ void CVietnameseInput::Reset(int resetMode) {
   this->m_state = VIETNAMESE_COMPOSE_IDLE;
   this->m_count = 0;
   this->m_vowel = 0;
-}
-
-// OFFSET: 0x00AFC1F0
-// FUNCTION: fn_18317
-VNIInputMode::VNIInputMode() {
 }
 
 // OFFSET: 0x00AFC210
