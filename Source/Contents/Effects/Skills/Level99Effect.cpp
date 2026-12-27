@@ -42,7 +42,7 @@ void CLevel99Effect::SetParticleTexture(std::string name) {
 }
 
 // INLINED
-static __forceinline void SetIndices(CParticle* particle, int effectId, int column, int row, int group) {
+static inline void SetIndices(CParticle* particle, int effectId, int column, int row, int group) {
   particle->effectId = effectId;
   particle->columnIndex = column;
   particle->rowIndex = row;
@@ -86,7 +86,7 @@ void CLevel99Effect::AddRings() {
 
 // OFFSET: 0x00B6A7E0
 // FUNCTION: fn_46122
-__forceinline void CLevel99Effect::AddSparkles() {
+inline void CLevel99Effect::AddSparkles() {
   for (int index = 0; index < 2; ++index) {
     CParticle* particle = CreateParticle(&this->positionVector, 13);
     if (particle) {
@@ -189,7 +189,7 @@ bool CLevel99Effect::IsBaseEffect() const {
 
 // OFFSET: 0x00B6ABD0
 // FUNCTION: fn_46124
-__forceinline void CLevel99Effect::UpdateRing(CParticle* particle) {
+inline void CLevel99Effect::UpdateRing(CParticle* particle) {
   if (particle) {
     float& baseAngle = particle->angle;
     const float degrees = static_cast<float>(static_cast<int>(particle->rowIndex + baseAngle + 3.0f));
@@ -225,7 +225,7 @@ void CLevel99Effect::OnProcess() {
 
 // OFFSET: 0x00B6AF10
 // FUNCTION: fn_46125
-__forceinline void CLevel99Effect::UpdateSparkle(CParticle* particle) {
+inline void CLevel99Effect::UpdateSparkle(CParticle* particle) {
   if (particle) {
     matrix rotation;
     rotation.Identity();
@@ -251,7 +251,7 @@ __forceinline void CLevel99Effect::UpdateSparkle(CParticle* particle) {
 
 // OFFSET: 0x00B6B060
 // FUNCTION: fn_46126
-__forceinline void CLevel99Effect::RenderRing(CParticle* particle) {
+inline void CLevel99Effect::RenderRing(CParticle* particle) {
   if (particle && particle->columnIndex > 0) {
     const int frame = particle->columnIndex;
     ParticleQuad quad;
@@ -280,7 +280,7 @@ void CLevel99Effect::Render() {
 
 // OFFSET: 0x00B6B1D0
 // FUNCTION: fn_46127
-__forceinline void CLevel99Effect::RenderSparkle(CParticle* particle) {
+inline void CLevel99Effect::RenderSparkle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
