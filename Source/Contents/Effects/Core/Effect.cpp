@@ -8,6 +8,8 @@
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Effects/Core/EffectActor.h"
 #include "Contents/Effects/Core/EffectLists.h"
+#include "Contents/Effects/Particles/Particle.h"
+#include "Script/LuaScript.h"
 #include "Contents/World/World.h"
 #include "Client/Mode/CGameMode.h"
 #include "Contents/Actors/Pc.h"
@@ -247,3 +249,11 @@ void CEffectMgr::ClearRetired() {
 
   this->retired.clear();
 }
+
+// OFFSET: 0x00B3B0A0
+// FUNCTION: fn_18795
+void ReadEffectScriptV1(std::string name) {
+  g_session.m_hotkeyScript->Call("ReadEmitterInfoz_ver_1_0", "s", EmitterInfoKey(name).c_str());
+  g_session.m_hotkeyScript->Call("ReadEffectInfoz", "s", EffectFunctionName(name).c_str());
+}
+

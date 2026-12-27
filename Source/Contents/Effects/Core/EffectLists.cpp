@@ -201,7 +201,7 @@ std::string CurrentMapScriptName() {
 
 // OFFSET: 0x00B3C1C0
 // FUNCTION: fn_18806
-__declspec(noinline) std::string EffectFunctionName(std::string name) {
+std::string EffectFunctionName(std::string name) {
   std::string result = "_" + name + "_Effect";
   const std::size_t at = result.find("@");
   if (at != std::string::npos) {
@@ -564,7 +564,7 @@ EncryptedName<0x44, 0x2F8B0F37118D157FULL>& ThunderingOrbName::operator()() cons
 
 // OFFSET: 0x00B1ACA0
 // FUNCTION: fn_46540
-__forceinline CEffectMgr::CEffectMgr() {
+CEffectMgr::CEffectMgr() {
   this->initialized = false;
   if (this->RegisterAllocators()) {
     this->initialized = true;
@@ -5672,13 +5672,6 @@ bool HasEffectScript(std::string path, std::string name) {
   std::string emitterKey = EmitterKey(name, "emitterInfo");
   g_session.m_hotkeyScript->Call("IsExistValue", "s>b", emitterKey.c_str(), &exists);
   return exists ? true : false;
-}
-
-// OFFSET: 0x00B3B0A0
-// FUNCTION: fn_18795
-void ReadEffectScriptV1(std::string name) {
-  g_session.m_hotkeyScript->Call("ReadEmitterInfoz_ver_1_0", "s", EmitterInfoKey(name).c_str());
-  g_session.m_hotkeyScript->Call("ReadEffectInfoz", "s", EffectFunctionName(name).c_str());
 }
 
 // OFFSET: 0x00B3B240
