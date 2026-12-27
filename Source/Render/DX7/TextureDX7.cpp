@@ -123,7 +123,7 @@ CTextureDX7::~CTextureDX7() {
 
 // OFFSET: 0x00544230
 // FUNCTION: fn_01815
-__forceinline bool CTextureDX7::Create(int width, int height, int format) {
+bool CTextureDX7::Create(int width, int height, int format) {
   unsigned selected = format;
   this->m_textureWidth = width;
   this->m_textureHeight = height;
