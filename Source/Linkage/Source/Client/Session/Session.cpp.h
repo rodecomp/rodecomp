@@ -419,7 +419,7 @@ constexpr void std::vector<std::pair<char const *,char const *>,std::allocator<s
 template <>
 // OFFSET: 0x00E03FD0
 // FUNCTION: fn_23709
-constexpr void std::vector<char *,std::allocator<char *> >::push_back(value_type&& _Val) {
+constexpr void std::vector<char*>::push_back(value_type&& _Val) {
   emplace_back(std::move(_Val));
 }
 
@@ -943,10 +943,10 @@ inline std::map<std::basic_string<char,std::char_traits<char>,std::allocator<cha
 // FUNCTION: fn_22696
 template <>
 template <>
-inline void std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,SessionShop> > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >>(std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >& _Al, _Nodeptr _Rootnode) noexcept {
+inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SessionShop>>>::_Erase_tree<>(std::allocator<std::remove_pointer_t<_Nodeptr>>& _Al, _Nodeptr _Rootnode) noexcept {
   while (!_Rootnode->_Isnil) {
     _Erase_tree(_Al, _Rootnode->_Right);
-    std::allocator<std::_Tree_node<std::pair<int const ,SessionShop>,void *> >::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
+    std::remove_pointer_t<_Nodeptr>::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
 template __forceinline std::basic_string<char>::~basic_string();
