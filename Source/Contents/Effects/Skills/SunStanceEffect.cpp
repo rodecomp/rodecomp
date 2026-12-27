@@ -22,7 +22,7 @@ CSunStanceEffect::~CSunStanceEffect() {
 
 // OFFSET: 0x0072D790
 // FUNCTION: fn_46090
-__forceinline void CSunStanceEffect::Init() {
+void CSunStanceEffect::Init() {
   for (int index = 0; index < 3; ++index) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     if (!particle) {
@@ -97,7 +97,7 @@ void CSunStanceEffect::OnProcess() {
 
 // OFFSET: 0x0072DC80
 // FUNCTION: fn_46091
-__forceinline void CSunStanceEffect::UpdateParticle(CParticle* particle) {
+void CSunStanceEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -132,7 +132,7 @@ void CSunStanceEffect::Render() {
 
 // OFFSET: 0x0072DE30
 // FUNCTION: fn_46092
-__forceinline void CSunStanceEffect::RenderParticle(CParticle* particle) {
+void CSunStanceEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
