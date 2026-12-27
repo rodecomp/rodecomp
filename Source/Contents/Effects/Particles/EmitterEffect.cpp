@@ -11,7 +11,7 @@
 
 namespace {
 // INLINED
-__forceinline bool IsParticleAlive(const CParticle* particle) {
+bool IsParticleAlive(const CParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
