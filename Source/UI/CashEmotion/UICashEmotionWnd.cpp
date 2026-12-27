@@ -152,7 +152,7 @@ protected:
 
 class UICashEmotionScrollBar : public UIScrollBar {
 public:
-  __declspec(noinline) explicit UICashEmotionScrollBar();
+  explicit UICashEmotionScrollBar();
   ~UICashEmotionScrollBar() override;
 
   void Paint() override;
@@ -294,7 +294,7 @@ UICashEmotionListChildWnd_Abstract::UICashEmotionListChildWnd_Abstract(int width
 
 // OFFSET: 0x007C3990
 // FUNCTION: fn_09343
-__declspec(noinline) void UICashEmotionScrollWnd::UpdateScrollBars() {
+void UICashEmotionScrollWnd::UpdateScrollBars() {
   const int width = this->geometry.width;
   const int height = this->geometry.height;
 
@@ -405,7 +405,7 @@ const char* UICashEmotionListChildWnd_Basic::Filter() {
 
 // OFFSET: 0x007C4110
 // FUNCTION: fn_09352
-__declspec(noinline) void UICashEmotionListChildWnd_Basic::Refresh(const char* filter) {
+void UICashEmotionListChildWnd_Basic::Refresh(const char* filter) {
   for (UICashEmotionPiece* item : this->m_items) {
     this->RemoveChild(item, 0);
   }
@@ -513,7 +513,7 @@ UICashEmotionListChildWnd_Purchase::UICashEmotionListChildWnd_Purchase(int width
 
 // OFFSET: 0x007C4AD0
 // FUNCTION: fn_09364
-__declspec(noinline) UICashEmotionListChildWnd_Purchase::~UICashEmotionListChildWnd_Purchase() {
+UICashEmotionListChildWnd_Purchase::~UICashEmotionListChildWnd_Purchase() {
   delete this->playAction;
   this->playAction = nullptr;
   this->m_items.clear();
@@ -540,7 +540,7 @@ const char* UICashEmotionListChildWnd_Purchase::Filter() {
 
 // OFFSET: 0x007C4D30
 // FUNCTION: fn_09367
-__declspec(noinline) void UICashEmotionListChildWnd_Purchase::Refresh(const char* filter) {
+void UICashEmotionListChildWnd_Purchase::Refresh(const char* filter) {
   if (!filter) {
     this->m_filter = "";
   } else {
@@ -651,7 +651,7 @@ UICashEmotionListChildWnd_Search::UICashEmotionListChildWnd_Search(int width, in
 
 // OFFSET: 0x007C5720
 // FUNCTION: fn_09377
-__declspec(noinline) UICashEmotionListChildWnd_Search::~UICashEmotionListChildWnd_Search() {
+UICashEmotionListChildWnd_Search::~UICashEmotionListChildWnd_Search() {
   delete this->m_action;
   this->m_action = nullptr;
   this->m_items.clear();
@@ -702,7 +702,7 @@ __declspec(noinline) void UICashEmotionListChildWnd_Search::AddResults(char type
 
 // OFFSET: 0x007C5B10
 // FUNCTION: fn_09382
-__declspec(noinline) void UICashEmotionListChildWnd_Search::Refresh(const char* filter) {
+void UICashEmotionListChildWnd_Search::Refresh(const char* filter) {
   g_windowMgr.ClearPreviousMouseWnd();
   this->m_items.clear();
   this->Clear();
@@ -755,7 +755,7 @@ int UICashEmotionListChildWnd_Search::SendMsg(
 
 // OFFSET: 0x007C62C0
 // FUNCTION: fn_49331
-__declspec(noinline) UICashEmotionListChildWnd_UnPurchased::~UICashEmotionListChildWnd_UnPurchased() {
+UICashEmotionListChildWnd_UnPurchased::~UICashEmotionListChildWnd_UnPurchased() {
   this->m_items.clear();
 }
 
@@ -787,7 +787,7 @@ const char* UICashEmotionListChildWnd_UnPurchased::Filter() {
 
 // OFFSET: 0x007C6540
 // FUNCTION: fn_09393
-__declspec(noinline) void UICashEmotionListChildWnd_UnPurchased::Refresh(const char* filter) {
+void UICashEmotionListChildWnd_UnPurchased::Refresh(const char* filter) {
   if (!filter) {
     this->m_filter = "";
   } else {
