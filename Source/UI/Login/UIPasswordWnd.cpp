@@ -169,3 +169,7 @@ void UISecondPasswordInputWnd::EnableKeypad() {
     button->Invalidate();
   }
 }
+
+// OFFSET: 0x0096F740
+// FUNCTION: fn_13235
+UIItemDropCntWnd::~UIItemDropCntWnd() {}
