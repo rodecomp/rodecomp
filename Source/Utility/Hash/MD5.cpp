@@ -14,7 +14,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void Encode(unsigned char* output, const unsigned int* input, unsigned int length) {
+  inline void Encode(unsigned char* output, const unsigned int* input, unsigned int length) {
     for (unsigned int i = 0; i < length / 4; ++i) {
       const unsigned int value = input[i];
       output[i * 4] = static_cast<unsigned char>(value & 0xFF);
