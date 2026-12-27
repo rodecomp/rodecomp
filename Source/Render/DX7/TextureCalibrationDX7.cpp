@@ -1,11 +1,14 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
+#include "Render/DX7/RendererFogDX7.h"
+#include "Utility/Math/AffineMatrix.h"
 #include "Render/Primitives/RenderPrimitive.h"
 #include "Render/DX7/SurfaceDX7.h"
 #include "Render/DX7/TextureDX7.h"
 #include "Render/Projection/ScreenGeometry.h"
 
 #include <bit>
+#include <cmath>
 #include <cstring>
 
 // OFFSET: 0x0054A740
@@ -135,3 +138,28 @@ bool DeviceOwnerDX7::CalibrateTextureCoordinates() {
   this->device->SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTFG_LINEAR);
   return true;
 }
+
+// OFFSET: 0x00548C30
+// FUNCTION: fn_01863
+HRESULT PerspectiveMatrixDX7(D3DMATRIX& matrix, float fov, float aspect, float nearPlane, float farPlane) {
+  if (std::fabs(farPlane - nearPlane) < 0.01f) {
+    return E_INVALIDARG;
+  }
+  if (std::fabs(ClientSin(fov / 2)) < 0.01f) {
+    return E_INVALIDARG;
+  }
+
+  const float width = aspect * (ClientCos(fov / 2) / ClientSin(fov / 2));
+  const float height = 1.0f * (ClientCos(fov / 2) / ClientSin(fov / 2));
+  const float depth = farPlane / (farPlane - nearPlane);
+
+  ZeroMemory(&matrix, sizeof(D3DMATRIX));
+  matrix._11 = width;
+  matrix._22 = height;
+  matrix._33 = depth;
+  matrix._34 = 1.0f;
+  matrix._43 = -depth * nearPlane;
+
+  return S_OK;
+}
+
