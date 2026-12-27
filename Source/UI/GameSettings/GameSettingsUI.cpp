@@ -460,17 +460,6 @@ void CUIComboBox<T, D>::SetButton(int width, int height, const std::string& norm
   }
 }
 
-// OFFSET: 0x00A3C440
-// FUNCTION: fn_15887
-__declspec(noinline) GameSettingsUI::CUIComboItem::CUIComboItem() : CUIListItem(), m_text(nullptr) {
-}
-
-// OFFSET: 0x00A3CF80
-// FUNCTION: fn_15903
-__declspec(noinline) GameSettingsUI::CUIOptionItem::CUIOptionItem()
-    : CUIListItem(), m_check(nullptr), m_runButton(nullptr), m_label(nullptr), m_description(nullptr), m_optionId(static_cast<TALKTYPE>(300)) {
-}
-
 // OFFSET: 0x00A37070
 // FUNCTION: fn_52416
 template <>
@@ -1215,13 +1204,6 @@ void CUIGameSettingsUI::OnTitleClose() {
   g_windowMgr.CloseWindow(WID_GAMESETTINGSUI);
 }
 
-// OFFSET: 0x00A40240
-// FUNCTION: fn_15967
-__declspec(noinline) bool CUIGameSettingsUI::IsTab4Selected() {
-  const int id = this->m_tab->current ? this->m_tab->current->geometry.id : -1;
-  return id == 4;
-}
-
 // OFFSET: 0x00A43380
 // FUNCTION: fn_16024
 void CUIGameSettingsUI::OnBasicTabClick() {
@@ -1268,12 +1250,6 @@ void CUIGameSettingsUI::UpdateApplyButton() {
   GameSettingsUI::CUIGraphicsPage* page = this->m_graphicsPage;
   const bool visible = this->m_tab->current && this->m_tab->current->geometry.id == 3 && page->HasPendingChanges();
   this->m_applyButton->Show(visible);
-}
-
-// OFFSET: 0x00A41E10
-// FUNCTION: fn_45466
-__declspec(noinline) void CUIGameSettingsUI::SelectTab4() {
-  this->m_tab->Select(static_cast<CUITabButton*>(this->m_tab->FindChildById(4)));
 }
 
 // OFFSET: 0x00A41E50
@@ -1380,7 +1356,7 @@ CUIFrameWnd* CreateGameSettingsUI() {
 
 struct UIRegistration {
   // INLINED
-  __forceinline UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
+  inline UIRegistration(int id, std::function<CUIFrameWnd*()> factory) {
     Singleton<CUIRegisterMgr>::GetInstance()->Register(id, factory);
   }
 };

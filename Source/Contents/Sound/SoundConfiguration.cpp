@@ -103,3 +103,27 @@ int ReadSetup() {
 
   return 1;
 }
+
+// OFFSET: 0x00A3C440
+// FUNCTION: fn_15887
+GameSettingsUI::CUIComboItem::CUIComboItem() : CUIListItem(), m_text(nullptr) {
+}
+
+// OFFSET: 0x00A3CF80
+// FUNCTION: fn_15903
+GameSettingsUI::CUIOptionItem::CUIOptionItem()
+    : CUIListItem(), m_check(nullptr), m_runButton(nullptr), m_label(nullptr), m_description(nullptr), m_optionId(static_cast<TALKTYPE>(300)) {
+}
+
+// OFFSET: 0x00A40240
+// FUNCTION: fn_15967
+bool CUIGameSettingsUI::IsTab4Selected() {
+  const int id = this->m_tab->current ? this->m_tab->current->geometry.id : -1;
+  return id == 4;
+}
+
+// OFFSET: 0x00A41E10
+// FUNCTION: fn_45466
+void CUIGameSettingsUI::SelectTab4() {
+  this->m_tab->Select(static_cast<CUITabButton*>(this->m_tab->FindChildById(4)));
+}
