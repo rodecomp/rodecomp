@@ -24,7 +24,7 @@ extern template std::string& std::string::replace(std::string::size_type, std::s
 template std::string& std::string::operator=(std::string&&) noexcept;
 
 
-template __declspec(noinline) unsigned long* std::allocator<unsigned long>::allocate(const std::size_t);
+extern template unsigned long* std::allocator<unsigned long>::allocate(const std::size_t);
 
 
 template <>
