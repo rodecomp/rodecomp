@@ -5,6 +5,7 @@
 #include "Render/Textures/TextureCache.h"
 
 #include <algorithm>
+#include <climits>
 
 // OFFSET: 0x00548380
 // FUNCTION: fn_01854
@@ -83,4 +84,32 @@ void CDCBitmap::Draw(int x, int y, int width, int height, std::uint32_t color) {
       }
     }
   }
+}
+
+// OFFSET: 0x00547A80
+// FUNCTION: fn_01845
+HGDIOBJ CDCBitmap::Create(int width, int height) {
+  this->m_bitmap.width = width;
+  this->m_bitmap.dirty = true;
+  this->m_bitmap.height = height;
+  this->ClearTextures();
+  BITMAPINFO info;
+  info.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+  info.bmiHeader.biWidth = this->m_bitmap.width;
+  info.bmiHeader.biHeight = -static_cast<int>(this->m_bitmap.height);
+  info.bmiHeader.biPlanes = 1;
+  info.bmiHeader.biBitCount = static_cast<WORD>(sizeof(*this->m_bitmap.pixels) * CHAR_BIT);
+  info.bmiHeader.biCompression = BI_RGB;
+  info.bmiHeader.biSizeImage = 0;
+  info.bmiHeader.biXPelsPerMeter = 100;
+  info.bmiHeader.biYPelsPerMeter = 100;
+  info.bmiHeader.biClrUsed = 0;
+  info.bmiHeader.biClrImportant = 0;
+  this->m_bitmap.bitmap = CreateDIBSection(nullptr, &info, DIB_RGB_COLORS, reinterpret_cast<void**>(&this->m_bitmap.pixels), nullptr, 0);
+  if (!this->m_bitmap.bitmap) {
+    this->m_bitmap.pixels = nullptr;
+  }
+
+  this->m_bitmap.previous = SelectObject(this->m_bitmap.dc, this->m_bitmap.bitmap);
+  return this->m_bitmap.previous;
 }
