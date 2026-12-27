@@ -1,4 +1,5 @@
 #include "Utility/Text/StringUtil.h"
+#include "Utility/Text/Base64.h"
 #include "Archive/GPak.h"
 #include "Archive/PakCipher.h"
 #include "Utility/Threading/NSyncObject.h"
@@ -456,3 +457,10 @@ std::string Truncate(std::string text, std::size_t length, std::string_view suff
 
   return text;
 }
+
+// OFFSET: 0x00619CF0
+// FUNCTION: fn_04412
+std::string Base64Decode(const std::string& encoded, bool removeLinebreaks) {
+  return DecodeBase64(encoded, removeLinebreaks);
+}
+

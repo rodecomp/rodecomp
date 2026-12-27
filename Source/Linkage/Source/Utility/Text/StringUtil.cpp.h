@@ -1,4 +1,6 @@
 #pragma once
+
+#include "Utility/Text/Base64.h"
 #include "Utility/Text/StringUtil.h"
 #include "Archive/GPak.h"
 #include "Archive/PakCipher.h"

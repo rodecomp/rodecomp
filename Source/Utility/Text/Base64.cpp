@@ -76,12 +76,6 @@ std::string DecodeBase64(std::string encoded, bool removeLinebreaks) {
   return ret;
 }
 
-// OFFSET: 0x00619CF0
-// FUNCTION: fn_04412
-__declspec(noinline) std::string Base64Decode(const std::string& encoded, bool removeLinebreaks) {
-  return DecodeBase64(encoded, removeLinebreaks);
-}
-
 // INLINED
 template <typename String> static std::string Encode(String bytes, bool urlSafe) {
   return EncodeBase64(reinterpret_cast<const unsigned char*>(bytes.data()), static_cast<unsigned int>(bytes.length()), urlSafe);
