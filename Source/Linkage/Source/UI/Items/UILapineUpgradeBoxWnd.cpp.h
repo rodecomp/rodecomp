@@ -36,7 +36,7 @@
 #include <windows.h>
 #include <timeapi.h>
 
-template __declspec(noinline) std::vector<int>::~vector() noexcept;
+extern template std::vector<int>::~vector() noexcept;
 
 
 template <>
