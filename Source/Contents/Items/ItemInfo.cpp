@@ -429,17 +429,6 @@ bool ITEM_INFO::IsForgeMaterial() const {
   return std::atoi(this->itemId.c_str()) == ITEMID_STAR_CRUMB || this->IsElementalStone();
 }
 
-// OFFSET: 0x006D8980
-// FUNCTION: fn_06602
-__declspec(noinline) bool IsNumericText(const char* text) {
-  for (unsigned index = 0; index < std::strlen(text); ++index) {
-    if (!g_digitCharacters[static_cast<unsigned char>(text[index])]) {
-      return false;
-    }
-  }
-
-  return true;
-}
 
 // OFFSET: 0x006D8A10
 // FUNCTION: fn_06604
@@ -663,25 +652,6 @@ int ITEM_INFO::GetIdDisplayName(char* output, int& capacity, unsigned char consu
   return this->WriteText(output, capacity, " ", consume);
 }
 
-// OFFSET: 0x006D8810
-// FUNCTION: fn_06597
-__declspec(noinline) bool ITEM_INFO::IsEquipment() const {
-  switch (this->itemType) {
-  case TYPE_ARMOR:
-  case TYPE_WEAPON:
-  case TYPE_BOW:
-  case TYPE_BOTHHAND:
-  case TYPE_ARMORTM:
-  case TYPE_ARMORTB:
-  case TYPE_ARMORMB:
-  case TYPE_ARMORTMB:
-  case TYPE_GUN:
-  case TYPE_UNKNOWN_21:
-    return true;
-  default:
-    return false;
-  }
-}
 
 namespace {
   // GLOBAL: gl_25966

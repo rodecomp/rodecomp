@@ -298,3 +298,35 @@ int CTagMgr::ItemLinkMessageId(const std::string& text) {
 
   return -1;
 }
+
+// OFFSET: 0x006D8810
+// FUNCTION: fn_06597
+bool ITEM_INFO::IsEquipment() const {
+  switch (this->itemType) {
+  case TYPE_ARMOR:
+  case TYPE_WEAPON:
+  case TYPE_BOW:
+  case TYPE_BOTHHAND:
+  case TYPE_ARMORTM:
+  case TYPE_ARMORTB:
+  case TYPE_ARMORMB:
+  case TYPE_ARMORTMB:
+  case TYPE_GUN:
+  case TYPE_UNKNOWN_21:
+    return true;
+  default:
+    return false;
+  }
+}
+
+// OFFSET: 0x006D8980
+// FUNCTION: fn_06602
+bool IsNumericText(const char* text) {
+  for (unsigned index = 0; index < std::strlen(text); ++index) {
+    if (!g_digitCharacters[static_cast<unsigned char>(text[index])]) {
+      return false;
+    }
+  }
+
+  return true;
+}
