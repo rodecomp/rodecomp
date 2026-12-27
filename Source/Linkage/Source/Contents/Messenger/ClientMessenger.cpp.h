@@ -140,7 +140,7 @@ extern template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::p
 template std::set<unsigned int>::~set() noexcept;
 template __declspec(noinline) int& std::map<int, int>::operator[](const int&);
 template std::map<int, int>::~map() noexcept;
-template __declspec(noinline) std::wstring fmt::vformat<wchar_t>(fmt::basic_string_view<wchar_t>, fmt::basic_format_args<fmt::buffer_context<wchar_t>>);
+template std::wstring fmt::vformat<wchar_t>(fmt::basic_string_view<wchar_t>, fmt::basic_format_args<fmt::buffer_context<wchar_t>>);
 template __declspec(noinline) std::wstring fmt::format<std::wstring, std::wstring>(fmt::wformat_string<std::wstring, std::wstring>, std::wstring&&, std::wstring&&);
 template __forceinline void std::_Hash<std::_Umap_traits<std::string, std::string, std::_Uhash_compare<std::string, std::hash<std::string>, std::equal_to<std::string>>, std::allocator<std::pair<const std::string, std::string>>, false>>::clear() noexcept;
 template __forceinline std::_Hash_find_last_result<std::_List_node<std::pair<const int, int>, void*>*> std::_Hash<std::_Umap_traits<int, int, std::_Uhash_compare<int, EquipmentProperties::CEquipmentValueHash, std::equal_to<int>>, std::allocator<std::pair<const int, int>>, false>>::_Find_last<int>(const int&, const std::size_t) const;
