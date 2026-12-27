@@ -30513,3 +30513,34 @@ void CGameMode::ReceiveExchangeItemUndo(const unsigned char*) {
   this->isWaitingCancelExchangeItem = 0;
   g_session.ResetSlots();
 }
+
+#pragma pack(push, 1)
+struct ShortcutPagePayload {
+  /* 0000 */ NormalItemSlot slots[36];
+  /* 00FC */ NormalItemSlot quickSlot;
+  /* 0103 */ NormalItemSlot alternateQuickSlot;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x00D18BD0
+// FUNCTION: fn_21601
+void ReceiveShortcutPage(int position, const ShortcutPagePayload* payload, std::int16_t bank) {
+  int base = 0;
+  if (0 == bank) {
+    g_session.ClearShortcutSlots();
+    memcpy_s(g_session.m_shortcutSlots, sizeof(g_session.m_shortcutSlots), payload, sizeof(payload->slots));
+    g_session.ClearQuickSlots();
+    g_session.quickSlot = payload->quickSlot;
+    g_session.alternateQuickSlot = payload->alternateQuickSlot;
+    base = g_session.mainShortcutRow;
+  } else if (1 == bank) {
+    g_session.ClearSecondaryShortcutSlots();
+    memcpy_s(g_session.m_secondaryShortcutSlots, sizeof(g_session.m_secondaryShortcutSlots), payload, sizeof(payload->slots));
+    base = g_session.alternateShortcutRow;
+  }
+
+  if (g_windowMgr.shortCutWnd) {
+    g_windowMgr.shortCutWnd->SendMsg(nullptr, UM_ROTATE_SHORTCUT_ROWS, position - base + 4, bank, 0, 0);
+  }
+}
+

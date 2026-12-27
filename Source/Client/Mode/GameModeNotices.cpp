@@ -1378,27 +1378,7 @@ struct AchievementStatePacket {
   /* 0002 */ std::int16_t type;
 };
 
-// OFFSET: 0x00D18BD0
-// FUNCTION: fn_21601
-__declspec(noinline) void ReceiveShortcutPage(int position, const ShortcutPagePayload* payload, std::int16_t bank) {
-  int base = 0;
-  if (0 == bank) {
-    g_session.ClearShortcutSlots();
-    memcpy_s(g_session.m_shortcutSlots, sizeof(g_session.m_shortcutSlots), payload, sizeof(payload->slots));
-    g_session.ClearQuickSlots();
-    g_session.quickSlot = payload->quickSlot;
-    g_session.alternateQuickSlot = payload->alternateQuickSlot;
-    base = g_session.mainShortcutRow;
-  } else if (1 == bank) {
-    g_session.ClearSecondaryShortcutSlots();
-    memcpy_s(g_session.m_secondaryShortcutSlots, sizeof(g_session.m_secondaryShortcutSlots), payload, sizeof(payload->slots));
-    base = g_session.alternateShortcutRow;
-  }
-
-  if (g_windowMgr.shortCutWnd) {
-    g_windowMgr.shortCutWnd->SendMsg(nullptr, UM_ROTATE_SHORTCUT_ROWS, position - base + 4, bank, 0, 0);
-  }
-}
+void ReceiveShortcutPage(int position, const ShortcutPagePayload* payload, std::int16_t bank);
 
 // OFFSET: 0x00D18F60
 // FUNCTION: fn_21603
@@ -3392,7 +3372,7 @@ void CGameMode::ReceiveStorageEquipList2(const unsigned char* data) {
 }
 
 // INLINED
-static __forceinline void SetItemStoreTitle(UIItemStoreWnd* window, std::string title) {
+static inline void SetItemStoreTitle(UIItemStoreWnd* window, std::string title) {
   window->title->SetTextFitted(title.c_str());
 }
 
@@ -3431,7 +3411,7 @@ void CGameMode::ReceiveStorageEquipList3(const unsigned char* data) {
 }
 
 // INLINED
-static __forceinline void AddStorageEquipItem(
+static inline void AddStorageEquipItem(
   unsigned char type, int location, std::int16_t index, int wearState, std::uint32_t card0, std::uint32_t card1, std::uint32_t card2,
   std::uint32_t card3, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, int expireTime,
   std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char etcTab, ItemSlotOptions options
@@ -3967,7 +3947,7 @@ struct VendingItemRecord2 {
 #pragma pack(pop)
 
 // INLINED
-static __forceinline void FillVendingItem(ITEM_INFO& item, const VendingItemRecord2& record) {
+static inline void FillVendingItem(ITEM_INFO& item, const VendingItemRecord2& record) {
   item.itemIndex = record.index;
   item.price = record.price;
   item.realPrice = record.price;
