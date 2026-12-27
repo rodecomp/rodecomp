@@ -811,7 +811,7 @@ bool Replay::IsLive() const {
 
 // OFFSET: 0x00B84870
 // FUNCTION: fn_49165
-__forceinline bool ReplayFileList::PathExists() {
+bool ReplayFileList::PathExists() {
   auto file = this->files.begin();
   const auto end = this->files.end();
   char existing[0x104];
@@ -826,10 +826,22 @@ __forceinline bool ReplayFileList::PathExists() {
 }
 
 // INLINED
-static __forceinline int MakeRecordPath(ReplayFileList* list, char (&name)[0x104]) {
+static int MakeRecordPath(ReplayFileList* list, char (&name)[0x104]) {
   list->Refresh();
   if (list->pathEnabled) {
-    if (list->rejectExistingName && list->PathExists()) {
+    if (list->rejectExistingName && [&]() -> bool {
+  auto file = list->files.begin();
+  const auto end = list->files.end();
+  char existing[0x104];
+  std::memset(existing, 0, sizeof(existing));
+  std::sprintf(existing, g_replayExtensionFormat, list->path);
+  for (; file != end; ++file) {
+    if (std::strcmp(existing, file->name) == 0) {
+      return true;
+    }
+  }
+  return false;
+    }()) {
       std::memset(list->path, 0, sizeof(list->path));
       return -2;
     }
@@ -857,7 +869,44 @@ static __forceinline int MakeRecordPath(ReplayFileList* list, char (&name)[0x104
 // FUNCTION: fn_49164
 int ReplayFileList::BuildRecordPath() {
   char name[0x104];
-  return MakeRecordPath(this, name);
+  return [&, this]() -> int {
+  this->Refresh();
+  if (this->pathEnabled) {
+    if (this->rejectExistingName && [&, this]() -> bool {
+  auto file = this->files.begin();
+  const auto end = this->files.end();
+  char existing[0x104];
+  std::memset(existing, 0, sizeof(existing));
+  std::sprintf(existing, g_replayExtensionFormat, this->path);
+  for (; file != end; ++file) {
+    if (std::strcmp(existing, file->name) == 0) {
+      return true;
+    }
+  }
+  return false;
+    }()) {
+      std::memset(this->path, 0, sizeof(this->path));
+      return -2;
+    }
+
+    std::memset(name, 0, sizeof(name));
+    std::sprintf(name, g_replayPathFormat, this->path);
+    std::memcpy(this->path, name, sizeof(this->path));
+  } else {
+    int index = 1;
+
+    for (auto it = this->files.begin(); it != this->files.end(); ++it) {
+      if (it->index == index) {
+        ++index;
+      }
+    }
+
+    std::memset(this->path, 0, sizeof(this->path));
+    std::sprintf(this->path, g_replayNewFileFormat, index);
+  }
+
+  return 1;
+  }();
 }
 
 // OFFSET: 0x00B86B50
@@ -881,7 +930,44 @@ int ReplayFileList::Open(int mode, int argument1, int argument2) {
     }
   } else {
     char name[0x104];
-    const int result = MakeRecordPath(this, name);
+    const int result = [&, this]() -> int {
+  this->Refresh();
+  if (this->pathEnabled) {
+    if (this->rejectExistingName && [&, this]() -> bool {
+  auto file = this->files.begin();
+  const auto end = this->files.end();
+  char existing[0x104];
+  std::memset(existing, 0, sizeof(existing));
+  std::sprintf(existing, g_replayExtensionFormat, this->path);
+  for (; file != end; ++file) {
+    if (std::strcmp(existing, file->name) == 0) {
+      return true;
+    }
+  }
+  return false;
+    }()) {
+      std::memset(this->path, 0, sizeof(this->path));
+      return -2;
+    }
+
+    std::memset(name, 0, sizeof(name));
+    std::sprintf(name, g_replayPathFormat, this->path);
+    std::memcpy(this->path, name, sizeof(this->path));
+  } else {
+    int index = 1;
+
+    for (auto it = this->files.begin(); it != this->files.end(); ++it) {
+      if (it->index == index) {
+        ++index;
+      }
+    }
+
+    std::memset(this->path, 0, sizeof(this->path));
+    std::sprintf(this->path, g_replayNewFileFormat, index);
+  }
+
+  return 1;
+    }();
     if (result != 1) {
       return result;
     }
