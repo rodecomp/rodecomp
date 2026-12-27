@@ -54,7 +54,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline int Random(int range) {
+  inline int Random(int range) {
     if (range == 0) {
       return 0;
     }
@@ -491,38 +491,6 @@ bool CEffectPrim::Prim3DCylinderHalf() {
   return true;
 }
 
-// OFFSET: 0x00BB8610
-// FUNCTION: fn_19784
-__declspec(noinline) void CEffectPrim::AdvanceEffectPrimitive() {
-  this->orgPos = {
-    this->master->placement.position.x + this->deltaPos2.x, this->master->placement.position.y + this->deltaPos2.y,
-    this->master->placement.position.z + this->deltaPos2.z
-  };
-
-  if (this->stateCnt == this->changePoint) {
-    this->speed = this->changeSpeed;
-    this->accel = this->changeAccel;
-  }
-
-  this->speed = this->accel + this->speed;
-  Forward(this->speed3d, this->speed, this->transform.values);
-  this->deltaPos += this->speed3d;
-  this->placement.position = this->deltaPos + this->orgPos;
-
-  if ((this->pattern & 1u) != 0 && this->stateCnt == this->chCnt) {
-    this->accel = 0;
-    this->speed = 0;
-  }
-
-  if ((this->pattern & 2u) != 0) {
-    if (this->stateCnt == this->duration - 30) {
-      this->speed = this->changeSpeedY;
-      this->accel = this->changeAccelY;
-    }
-  } else {
-    this->ProcessAlpha();
-  }
-}
 
 // OFFSET: 0x00BAE3A0
 // FUNCTION: fn_19764
@@ -1261,42 +1229,6 @@ void CEffectPrim::PrimIntimidate() {
   }
 }
 
-// OFFSET: 0x00BC09F0
-// FUNCTION: fn_19824
-__declspec(noinline) void CEffectPrim::PrimPoison() {
-  FaceCamera(this->slots);
-
-  const CRagEffect* master = this->master;
-  this->placement.position = master->placement.position;
-
-  for (int index = 0; index < 4; ++index) {
-    EffectPrimitiveSlot& slot = this->slots[index];
-
-    if (slot.life != 1) {
-      continue;
-    }
-
-    ++slot.process;
-
-    if (slot.maxHeight >= 30.0f) {
-      slot.maxHeight -= 30.0f;
-    }
-
-    if (slot.flag1[10] == 1) {
-      if (slot.process < 10) {
-        if (slot.alphaB <= 45) {
-          slot.alphaB += 10;
-        }
-      } else if (slot.process > 65) {
-        if (slot.alphaB >= 10) {
-          slot.alphaB -= 10;
-        }
-      }
-    } else if (slot.alphaB <= 45) {
-      slot.alphaB += 5;
-    }
-  }
-}
 
 // OFFSET: 0x00BBEA00
 // FUNCTION: fn_19813
@@ -2995,7 +2927,7 @@ void CEffectPrim::ShiftSegment() {
 }
 
 // INLINED
-static __forceinline void ShrinkLast(EffectPrimitiveSlot& slot, int value, float growth) {
+static inline void ShrinkLast(EffectPrimitiveSlot& slot, int value, float growth) {
   const float height = slot.height[value] - 5.0f;
   slot.height[value] = height;
 
@@ -4895,7 +4827,7 @@ bool CEffectPrim::PrimRisingFan2() {
 
 namespace {
   // INLINED
-  __forceinline int NonNegativeRandom(int range) {
+  inline int NonNegativeRandom(int range) {
     const int value = rand() % range;
     return value >= 0 ? value : 0;
   }
@@ -5156,7 +5088,7 @@ bool CEffectPrim::PrimRippleRings() {
 
 namespace {
   // INLINED
-  __forceinline void FadeColumnHeight(CEffectPrim& prim, int index) {
+  inline void FadeColumnHeight(CEffectPrim& prim, int index) {
     if (prim.slots[index].height[4] >= static_cast<float>(FADING_COLUMN_MOVE_SENSITIVE_BLUE) && prim.slots[index].process > 200 &&
         (prim.placement.position.x != prim.master->placement.position.x || prim.placement.position.z != prim.master->placement.position.z) &&
         prim.slots[index].alphaT > 2000) {
@@ -6004,7 +5936,7 @@ bool CEffectPrim::Move2DPrimitive() {
 
 namespace {
   // INLINED
-  __forceinline void MoveFloatingMote(
+  inline void MoveFloatingMote(
     EffectPrimitiveSlot& slot, vector3d& point, int angleX, int angleZ, char& counter, bool riseSubtractX, bool riseSubtractZ,
     bool subtractX, bool subtractZ
   ) {

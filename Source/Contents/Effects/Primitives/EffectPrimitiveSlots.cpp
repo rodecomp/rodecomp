@@ -1826,3 +1826,73 @@ void CEffectPrim::PrimFallingPetals2() {
     this->slots[index].vecTNow.y -= this->slots[index].maxHeight;
   }
 }
+
+// OFFSET: 0x00BB8610
+// FUNCTION: fn_19784
+void CEffectPrim::AdvanceEffectPrimitive() {
+  this->orgPos = {
+    this->master->placement.position.x + this->deltaPos2.x, this->master->placement.position.y + this->deltaPos2.y,
+    this->master->placement.position.z + this->deltaPos2.z
+  };
+
+  if (this->stateCnt == this->changePoint) {
+    this->speed = this->changeSpeed;
+    this->accel = this->changeAccel;
+  }
+
+  this->speed = this->accel + this->speed;
+  Forward(this->speed3d, this->speed, this->transform.values);
+  this->deltaPos += this->speed3d;
+  this->placement.position = this->deltaPos + this->orgPos;
+
+  if ((this->pattern & 1u) != 0 && this->stateCnt == this->chCnt) {
+    this->accel = 0;
+    this->speed = 0;
+  }
+
+  if ((this->pattern & 2u) != 0) {
+    if (this->stateCnt == this->duration - 30) {
+      this->speed = this->changeSpeedY;
+      this->accel = this->changeAccelY;
+    }
+  } else {
+    this->ProcessAlpha();
+  }
+}
+
+// OFFSET: 0x00BC09F0
+// FUNCTION: fn_19824
+void CEffectPrim::PrimPoison() {
+  FaceCamera(this->slots);
+
+  const CRagEffect* master = this->master;
+  this->placement.position = master->placement.position;
+
+  for (int index = 0; index < 4; ++index) {
+    EffectPrimitiveSlot& slot = this->slots[index];
+
+    if (slot.life != 1) {
+      continue;
+    }
+
+    ++slot.process;
+
+    if (slot.maxHeight >= 30.0f) {
+      slot.maxHeight -= 30.0f;
+    }
+
+    if (slot.flag1[10] == 1) {
+      if (slot.process < 10) {
+        if (slot.alphaB <= 45) {
+          slot.alphaB += 10;
+        }
+      } else if (slot.process > 65) {
+        if (slot.alphaB >= 10) {
+          slot.alphaB -= 10;
+        }
+      }
+    } else if (slot.alphaB <= 45) {
+      slot.alphaB += 5;
+    }
+  }
+}
