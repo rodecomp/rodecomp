@@ -142,8 +142,8 @@ constexpr auto std::vector<ModelRotationKey,std::allocator<ModelRotationKey> >::
   return _Newvec + _Whereoff;
 }
 
-template __declspec(noinline) ModelTextureKey* std::allocator<ModelTextureKey>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<ModelTextureKey>::_Change_array(ModelTextureKey* const, const std::size_t, const std::size_t);
+extern template ModelTextureKey* std::allocator<ModelTextureKey>::allocate(const std::size_t);
+extern template void std::vector<ModelTextureKey>::_Change_array(ModelTextureKey* const, const std::size_t, const std::size_t);
 
 
 template <>
