@@ -130,7 +130,7 @@ png_set_interlace_handling(png_structrp png_ptr)
  */
 // OFFSET: 0x00E7A9F0
 // FUNCTION: fn_25242
-__declspec(noinline) void PNGAPI
+void PNGAPI
 png_set_filler(png_structrp png_ptr, png_uint_32 filler, int filler_loc)
 {
    if (png_ptr == NULL)

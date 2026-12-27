@@ -38,7 +38,7 @@ png_set_bKGD(png_const_structrp png_ptr, png_inforp info_ptr,
 #ifdef PNG_cHRM_SUPPORTED
 // OFFSET: 0x00E81940
 // FUNCTION: fn_25362
-__declspec(noinline) void PNGFAPI
+void PNGFAPI
 png_set_cHRM_fixed(png_const_structrp png_ptr, png_inforp info_ptr,
     png_fixed_point white_x, png_fixed_point white_y, png_fixed_point red_x,
     png_fixed_point red_y, png_fixed_point green_x, png_fixed_point green_y,
