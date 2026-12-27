@@ -1,4 +1,5 @@
 #include "Contents/Tables/TipOfTheDay.h"
+#include "Contents/Tables/TipBoxTitles.h"
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
@@ -109,4 +110,26 @@ StringList& CTipOfTheDay::GetTip(int index) {
   }
 
   return this->m_tipList[index];
+}
+
+// OFFSET: 0x009B45D0
+// FUNCTION: fn_13832
+void SplitTitle(const char* text, std::vector<std::string>& lines, int width) {
+  const char* current = text;
+  const char* end = current + std::char_traits<char>::length(current);
+  const char* limit = current + width;
+  const char* begin = current;
+
+  while (current < end) {
+    if (current >= limit || *current == '\n') {
+      {
+        const std::string line(begin, current);
+        lines.push_back(line);
+      }
+      begin = current;
+      limit = current + width;
+    }
+
+    current = g_serverLanguage->NextChar(current, 0);
+  }
 }

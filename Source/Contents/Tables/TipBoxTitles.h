@@ -7,6 +7,8 @@
 #include <string>
 #include <vector>
 
+void SplitTitle(const char* text, std::vector<std::string>& lines, int width);
+
 struct TipBoxImage {
   /* 0000 */ int kind;
   /* 0004 */ int blink;
