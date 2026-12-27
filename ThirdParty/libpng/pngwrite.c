@@ -516,7 +516,7 @@ png_create_write_struct,(png_const_charp user_png_ver, png_voidp error_ptr,
 PNG_FUNCTION(png_structp,PNGAPI
 png_create_write_struct_2,(png_const_charp user_png_ver, png_voidp error_ptr,
     png_error_ptr error_fn, png_error_ptr warn_fn, png_voidp mem_ptr,
-    png_malloc_ptr malloc_fn, png_free_ptr free_fn),PNG_ALLOCATED __declspec(noinline))
+    png_malloc_ptr malloc_fn, png_free_ptr free_fn),PNG_ALLOCATED)
 {
    png_structrp png_ptr = png_create_png_struct(user_png_ver, error_ptr,
        error_fn, warn_fn, mem_ptr, malloc_fn, free_fn);
@@ -607,7 +607,7 @@ png_write_rows(png_structrp png_ptr, png_bytepp row,
  */
 // OFFSET: 0x00E7D380
 // FUNCTION: fn_25287
-__declspec(noinline) void PNGAPI
+void PNGAPI
 png_write_image(png_structrp png_ptr, png_bytepp image)
 {
    png_uint_32 i; /* row index */
@@ -706,7 +706,7 @@ png_do_write_intrapixel(png_row_infop row_info, png_bytep row)
 #endif /* MNG_FEATURES */
 
 /* Called by user to write a row of image data */
-__declspec(noinline) void PNGAPI
+void PNGAPI
 png_write_row(png_structrp png_ptr, png_const_bytep row)
 {
    /* 1.5.6: moved from png_struct to be a local structure: */
@@ -953,7 +953,7 @@ png_write_flush(png_structrp png_ptr)
 /* Free any memory used in png_ptr struct without freeing the struct itself. */
 // OFFSET: 0x00E7D130
 // FUNCTION: fn_25284
-static __declspec(noinline) void
+static void
 png_write_destroy(png_structrp png_ptr)
 {
    png_debug(1, "in png_write_destroy");
@@ -999,7 +999,7 @@ png_write_destroy(png_structrp png_ptr)
  */
 // OFFSET: 0x00E7BFF0
 // FUNCTION: fn_25272
-__declspec(noinline) void PNGAPI
+void PNGAPI
 png_destroy_write_struct(png_structpp png_ptr_ptr, png_infopp info_ptr_ptr)
 {
    png_debug(1, "in png_destroy_write_struct");
@@ -1516,7 +1516,7 @@ png_write_png(png_structrp png_ptr, png_inforp info_ptr,
 /* Initialize the write structure - general purpose utility. */
 // OFFSET: 0x00E7C5B0
 // FUNCTION: fn_25275
-static __declspec(noinline) int
+static int
 png_image_write_init(png_imagep image)
 {
    png_structp png_ptr = png_create_write_struct(PNG_LIBPNG_VER_STRING, image,
