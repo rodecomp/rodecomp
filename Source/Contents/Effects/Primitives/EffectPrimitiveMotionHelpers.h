@@ -22,7 +22,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline int ClampedRandom(int range) {
+  inline int ClampedRandom(int range) {
     const int value = rand() % range;
     return value >= 0 ? value : 0;
   }
@@ -56,7 +56,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline int SafeRandom(int range) {
+  inline int SafeRandom(int range) {
     if (range == 0) {
       return 0;
     }
@@ -97,7 +97,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void RaiseFanHeights(EffectPrimitiveSlot& slot, float step) {
+  inline void RaiseFanHeights(EffectPrimitiveSlot& slot, float step) {
     slot.height[1] += step;
 
     if (slot.height[1] >= 70.0f) {
