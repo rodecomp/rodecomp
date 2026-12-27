@@ -23,7 +23,7 @@
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include <vector>
 
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 
 
 template <>
@@ -69,4 +69,4 @@ constexpr auto std::vector<std::pair<std::basic_string<char,std::char_traits<cha
   return _Newvec + _Whereoff;
 }
 #include <string>
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
