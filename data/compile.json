@@ -19,8 +19,8 @@
   }
  },
  "shapeToolchains": {
-  "13": "ragnarok-vc90",
-  "7": "ragnarok-vc1416"
+  "7": "ragnarok-vc1416",
+  "13": "ragnarok-vc90"
  },
  "shapes": [
   [
@@ -607,6 +607,7 @@
   "Source/Contents/Store/StoreBackupData.cpp": 4,
   "Source/Contents/Store/MCStoreInfoBackupAsyncWork.cpp": 4,
   "Source/Contents/Actors/PlayerNameDictionary.cpp": 4,
+  "Source/Contents/Actors/PlayerNameDictionaryEntry.cpp": 4,
   "Source/Contents/Repute/ReputeMgr.cpp": 4,
   "Source/UI/Repute/UIReputeWnd.cpp": 2,
   "Source/Contents/Messenger/WhisperBlockMgr.cpp": 4,
