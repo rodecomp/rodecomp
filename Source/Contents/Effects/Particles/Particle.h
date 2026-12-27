@@ -57,7 +57,7 @@ struct StarParticleState {
 
 class CParticle {
 public:
-  __declspec(noinline) CParticle(vector3d position, int flags);
+  CParticle(vector3d position, int flags);
   virtual ~CParticle();
   virtual void ReleaseResource() {}
 

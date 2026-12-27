@@ -28,59 +28,24 @@
 #include <regex>
 
 // INLINED
-static __forceinline float ToRadians(float degrees) {
+static inline float ToRadians(float degrees) {
   return (degrees / 180.0f) * 3.141592f;
 }
 
 // INLINED
-static __forceinline void SetClipCorners(RenderVertex* vertices, const EZeffectTransform& transform) {
-  if (transform.ax[1] > transform.ax[0]) {
-    vertices[0].x = transform.ax[3];
-    vertices[1].x = transform.ax[0];
-    vertices[2].x = transform.ax[2];
-    vertices[3].x = transform.ax[1];
-    vertices[0].u = vertices[1].u = transform.u;
-    vertices[2].u = vertices[3].u = transform.us + transform.u;
-  } else {
-    vertices[0].x = transform.ax[2];
-    vertices[1].x = transform.ax[1];
-    vertices[2].x = transform.ax[3];
-    vertices[3].x = transform.ax[0];
-    vertices[0].u = vertices[1].u = transform.us + transform.u;
-    vertices[2].u = vertices[3].u = transform.u;
-  }
-
-  if (transform.ay[2] > transform.ay[1]) {
-    vertices[0].y = transform.ay[3];
-    vertices[1].y = transform.ay[0];
-    vertices[2].y = transform.ay[2];
-    vertices[3].y = transform.ay[1];
-    vertices[1].v = vertices[3].v = transform.v;
-    vertices[0].v = vertices[2].v = transform.vs + transform.v;
-  } else {
-    vertices[0].y = transform.ay[0];
-    vertices[1].y = transform.ay[3];
-    vertices[2].y = transform.ay[1];
-    vertices[3].y = transform.ay[2];
-    vertices[0].v = vertices[2].v = transform.v;
-    vertices[1].v = vertices[3].v = transform.vs + transform.v;
-  }
-}
-
-// INLINED
-static __forceinline void OffsetParticleDepth(RenderVertex& vertex, float offset) {
+static inline void OffsetParticleDepth(RenderVertex& vertex, float offset) {
   vertex.rhw += offset;
 }
 
 // INLINED
-static __forceinline std::uint32_t ClipColor(const EZeffectTransform& transform, float alpha) {
+static inline std::uint32_t ClipColor(const EZeffectTransform& transform, float alpha) {
   return (((((static_cast<int>(transform.crA * alpha) << 8) + static_cast<unsigned char>(transform.crR)) << 8) + static_cast<unsigned char>(transform.crG))
           << 8) +
          static_cast<unsigned char>(transform.crB);
 }
 
 // INLINED
-static __forceinline CTexture* ClipTexture(EZeffectClip* clip, const EZeffectTransform& transform, const CEZ2STRParticle& particle) {
+static inline CTexture* ClipTexture(EZeffectClip* clip, const EZeffectTransform& transform, const CEZ2STRParticle& particle) {
   const int frame = static_cast<int>(transform.aniframe);
   if (particle.m_texturePrefix.size() == 0) {
     return clip->Texture(frame < 0 ? 0 : frame);
@@ -511,7 +476,37 @@ void CEZ2STRParticle::DrawScreen(const matrix& view) {
 void CEZ2STRParticle::RenderBillboard(EZeffectClip* clip, EZeffectTransform* transform, const matrix& view, int index) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
-  SetClipCorners(vertices, *transform);
+  if (transform->ax[1] > transform->ax[0]) {
+    vertices[0].x = transform->ax[3];
+    vertices[1].x = transform->ax[0];
+    vertices[2].x = transform->ax[2];
+    vertices[3].x = transform->ax[1];
+    vertices[0].u = vertices[1].u = transform->u;
+    vertices[2].u = vertices[3].u = transform->us + transform->u;
+  } else {
+    vertices[0].x = transform->ax[2];
+    vertices[1].x = transform->ax[1];
+    vertices[2].x = transform->ax[3];
+    vertices[3].x = transform->ax[0];
+    vertices[0].u = vertices[1].u = transform->us + transform->u;
+    vertices[2].u = vertices[3].u = transform->u;
+  }
+
+  if (transform->ay[2] > transform->ay[1]) {
+    vertices[0].y = transform->ay[3];
+    vertices[1].y = transform->ay[0];
+    vertices[2].y = transform->ay[2];
+    vertices[3].y = transform->ay[1];
+    vertices[1].v = vertices[3].v = transform->v;
+    vertices[0].v = vertices[2].v = transform->vs + transform->v;
+  } else {
+    vertices[0].y = transform->ay[0];
+    vertices[1].y = transform->ay[3];
+    vertices[2].y = transform->ay[1];
+    vertices[3].y = transform->ay[2];
+    vertices[0].v = vertices[2].v = transform->v;
+    vertices[1].v = vertices[3].v = transform->vs + transform->v;
+  }
 
   CTexture* texture = ClipTexture(clip, *transform, *this);
   const float scaleU = static_cast<float>(texture->ImageWidth()) / static_cast<float>(texture->TextureWidth());
@@ -575,7 +570,37 @@ static vector3d Transformed(const matrix& transform, const vector3d& point) {
 void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transform, const matrix& view, int index) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
-  SetClipCorners(vertices, *transform);
+  if (transform->ax[1] > transform->ax[0]) {
+    vertices[0].x = transform->ax[3];
+    vertices[1].x = transform->ax[0];
+    vertices[2].x = transform->ax[2];
+    vertices[3].x = transform->ax[1];
+    vertices[0].u = vertices[1].u = transform->u;
+    vertices[2].u = vertices[3].u = transform->us + transform->u;
+  } else {
+    vertices[0].x = transform->ax[2];
+    vertices[1].x = transform->ax[1];
+    vertices[2].x = transform->ax[3];
+    vertices[3].x = transform->ax[0];
+    vertices[0].u = vertices[1].u = transform->us + transform->u;
+    vertices[2].u = vertices[3].u = transform->u;
+  }
+
+  if (transform->ay[2] > transform->ay[1]) {
+    vertices[0].y = transform->ay[3];
+    vertices[1].y = transform->ay[0];
+    vertices[2].y = transform->ay[2];
+    vertices[3].y = transform->ay[1];
+    vertices[1].v = vertices[3].v = transform->v;
+    vertices[0].v = vertices[2].v = transform->vs + transform->v;
+  } else {
+    vertices[0].y = transform->ay[0];
+    vertices[1].y = transform->ay[3];
+    vertices[2].y = transform->ay[1];
+    vertices[3].y = transform->ay[2];
+    vertices[0].v = vertices[2].v = transform->v;
+    vertices[1].v = vertices[3].v = transform->vs + transform->v;
+  }
 
   float screenY;
   float screenX;
@@ -689,7 +714,37 @@ void CEZ2STRParticle::RenderScreen(EZeffectClip* clip, EZeffectTransform* transf
 void CEZ2STRParticle::RenderGround(EZeffectClip* clip, EZeffectTransform* transform, const matrix& view, int index) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
-  SetClipCorners(vertices, *transform);
+  if (transform->ax[1] > transform->ax[0]) {
+    vertices[0].x = transform->ax[3];
+    vertices[1].x = transform->ax[0];
+    vertices[2].x = transform->ax[2];
+    vertices[3].x = transform->ax[1];
+    vertices[0].u = vertices[1].u = transform->u;
+    vertices[2].u = vertices[3].u = transform->us + transform->u;
+  } else {
+    vertices[0].x = transform->ax[2];
+    vertices[1].x = transform->ax[1];
+    vertices[2].x = transform->ax[3];
+    vertices[3].x = transform->ax[0];
+    vertices[0].u = vertices[1].u = transform->us + transform->u;
+    vertices[2].u = vertices[3].u = transform->u;
+  }
+
+  if (transform->ay[2] > transform->ay[1]) {
+    vertices[0].y = transform->ay[3];
+    vertices[1].y = transform->ay[0];
+    vertices[2].y = transform->ay[2];
+    vertices[3].y = transform->ay[1];
+    vertices[1].v = vertices[3].v = transform->v;
+    vertices[0].v = vertices[2].v = transform->vs + transform->v;
+  } else {
+    vertices[0].y = transform->ay[0];
+    vertices[1].y = transform->ay[3];
+    vertices[2].y = transform->ay[1];
+    vertices[3].y = transform->ay[2];
+    vertices[0].v = vertices[2].v = transform->v;
+    vertices[1].v = vertices[3].v = transform->vs + transform->v;
+  }
 
   CTexture* texture = ClipTexture(clip, *transform, *this);
   const float scaleU = static_cast<float>(texture->ImageWidth()) / static_cast<float>(texture->TextureWidth());
