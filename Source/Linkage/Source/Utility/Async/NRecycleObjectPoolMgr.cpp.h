@@ -24,7 +24,7 @@ std::list<std::pair<const std::string, NRecycleObjectPoolInter*>>::~list() noexc
 template bool stdext::hash_compare<std::string, std::less<std::string>>::operator()(const std::string&, const std::string&) const;
 template bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
-template __forceinline int std::string::compare(const std::string&) const noexcept;
+template int std::string::compare(const std::string&) const noexcept;
 
 template <>
 // OFFSET: 0x00736FE0
