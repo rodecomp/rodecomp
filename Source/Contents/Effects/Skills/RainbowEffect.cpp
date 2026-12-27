@@ -24,7 +24,7 @@ CRainbowEffect::~CRainbowEffect() {
 
 // OFFSET: 0x00B70930
 // FUNCTION: fn_46056
-__forceinline void CRainbowEffect::CreateBands() {
+void CRainbowEffect::CreateBands() {
   CGameMode* mode = g_modeMgr.GetGameMode();
   const int angle = (360 - static_cast<int>(mode->camera->camera.yaw)) % 360;
   for (int row = 0; row < 7; ++row) {
@@ -351,7 +351,7 @@ void CRainbowEffect::UpdateBand(CParticle* particle) {
 
 // OFFSET: 0x00B71570
 // FUNCTION: fn_46059
-__forceinline void CRainbowEffect::RenderBand(CParticle* particle) {
+void CRainbowEffect::RenderBand(CParticle* particle) {
   if (particle && particle->columnIndex > 0) {
     const int segment = particle->columnIndex;
     ParticleQuad quad;
