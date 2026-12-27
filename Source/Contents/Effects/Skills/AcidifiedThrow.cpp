@@ -1,4 +1,5 @@
 #include "Contents/Effects/Skills/AcidifiedThrow.h"
+#include "Contents/Effects/Skills/ThrowEffects.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 
@@ -248,4 +249,21 @@ void CAcidifiedThrow::Render() {
       this->impactEmitters[i]->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
     }
   }
+}
+
+// OFFSET: 0x00B7D810
+// FUNCTION: fn_19233
+void CThrowItemEffect::InitSpinParticle(CParticle* particle) {
+  this->effectLifetime = 200;
+  this->arcHeight = 1.0f;
+  particle->scale = 2.0f;
+  particle->SetColor(255, 200, 255);
+  particle->angle = 330.0f;
+  particle->speedParameter = 3.0f;
+  particle->alpha = 255;
+  const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
+  particle->offsetX = offset.x;
+  particle->offsetY = offset.y;
+  particle->offsetZ = offset.z;
+  particle->destinationBlend = 6;
 }
