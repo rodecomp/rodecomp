@@ -1626,7 +1626,7 @@ static __forceinline std::vector<unsigned char> MakeReplayMarker(std::int16_t ta
 }
 
 // INLINED
-static __forceinline std::vector<unsigned char> MakeReplayValue(std::int16_t tag, const int& value) {
+static std::vector<unsigned char> MakeReplayValue(std::int16_t tag, const int& value) {
   std::vector<unsigned char> chunk(10, 0);
   ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
   header->id = tag;
@@ -1636,7 +1636,7 @@ static __forceinline std::vector<unsigned char> MakeReplayValue(std::int16_t tag
 }
 
 // INLINED
-static __forceinline std::vector<unsigned char> MakeReplayChunk(int tag, const std::vector<unsigned char>& state) {
+static std::vector<unsigned char> MakeReplayChunk(int tag, const std::vector<unsigned char>& state) {
   std::vector<unsigned char> chunk(state.size() + 6, 0);
   ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
   header->id = static_cast<std::int16_t>(tag);
