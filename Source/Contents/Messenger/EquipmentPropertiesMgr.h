@@ -206,7 +206,7 @@ namespace EquipmentProperties {
     void SetCurrentEquipment(CEquipment* equipment);
     void RefreshPretend();
     void NotifyWindow();
-    __declspec(noinline) void RefreshShop();
+    void RefreshShop();
     void Rebuild();
     void GetDescriptions(const int& group, std::list<std::string>& lines);
     void ApplyProperty(const char* name, lua_State* state, const int& count, const int& valuePosition, const int& indexPosition, const int& keyPosition);
