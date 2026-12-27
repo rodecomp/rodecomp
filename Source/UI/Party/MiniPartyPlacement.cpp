@@ -29,11 +29,6 @@ CMiniPartyWndSortArea::CMiniPartyWndSortArea(const RECT& bounds) {
   }
 }
 
-// OFFSET: 0x007379A0
-// FUNCTION: fn_07653
-__declspec(noinline) CMiniPartyWndSortArea::~CMiniPartyWndSortArea() {
-}
-
 // OFFSET: 0x00737830
 // FUNCTION: fn_07651
 void Nullsub228() {

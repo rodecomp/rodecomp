@@ -23,6 +23,11 @@ MiniPartyGridPoint CMiniPartyWndSortArea::GetWindowPosition(int index) const {
           this->area.top + g_miniPartyCellHeight * (index % this->rows)};
 }
 
+// OFFSET: 0x007379A0
+// FUNCTION: fn_07653
+CMiniPartyWndSortArea::~CMiniPartyWndSortArea() {
+}
+
 // OFFSET: 0x00737F20
 // FUNCTION: fn_07661
 int CMiniPartyWndAreaMgr::FindCell(int x, int y) const {
