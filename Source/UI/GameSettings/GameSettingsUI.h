@@ -353,7 +353,7 @@ public:
   CUIGraphicsPage();
   bool HasPendingChanges();
   void OnCreate(int width, int height) override;
-  __declspec(noinline) bool IsModified();
+  bool IsModified();
   void ApplySettings();
   int GetPendingBackend();
   void LoadAdapters();
