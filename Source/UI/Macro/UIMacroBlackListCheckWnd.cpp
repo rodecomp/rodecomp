@@ -1,4 +1,5 @@
 #include "UI/Macro/UIMacroBlackListCheckWnd.h"
+#include "UI/Macro/UIMacroReport.h"
 #include "UI/Window/UIEnums.h"
 
 #include "Contents/Tables/MessageTable.h"
@@ -333,3 +334,11 @@ void UIMacroBlackListCheckWnd::Activate(unsigned char state, int duration) {
   this->duration = duration;
   this->Invalidate();
 }
+
+// OFFSET: 0x00A477F0
+// FUNCTION: fn_16096
+CUIMacroReport::CUIMacroReport()
+    : m_background(nullptr), m_titleBar(nullptr), m_messageEdit(nullptr), firstTypeText(nullptr), secondTypeText(nullptr), cancelButton(nullptr),
+      reportButton(nullptr), m_firstTypeButton(nullptr), m_secondTypeButton(nullptr), warningText(nullptr), targetId(0), m_reportType(0) {
+}
+

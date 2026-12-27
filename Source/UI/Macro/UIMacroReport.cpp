@@ -44,13 +44,6 @@ static_assert(sizeof(ReportUserPacket) == 0x89);
 static_assert(offsetof(ReportUserPacket, type) == 0x22);
 static_assert(offsetof(ReportUserPacket, message) == 0x24);
 
-// OFFSET: 0x00A477F0
-// FUNCTION: fn_16096
-CUIMacroReport::CUIMacroReport()
-    : m_background(nullptr), m_titleBar(nullptr), m_messageEdit(nullptr), firstTypeText(nullptr), secondTypeText(nullptr), cancelButton(nullptr),
-      reportButton(nullptr), m_firstTypeButton(nullptr), m_secondTypeButton(nullptr), warningText(nullptr), targetId(0), m_reportType(0) {
-}
-
 // OFFSET: 0x00A47950
 // FUNCTION: fn_49363
 // OFFSET: 0x00A479B0
