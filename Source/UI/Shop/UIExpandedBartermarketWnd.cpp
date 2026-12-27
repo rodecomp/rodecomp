@@ -680,7 +680,7 @@ int UIExpandedBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intpt
 
 // OFFSET: 0x00845E80
 // FUNCTION: fn_51568
-__forceinline int UIExpandedBarterItemPurchaseWnd::GetEntryIndexAt(int x, int y) {
+inline int UIExpandedBarterItemPurchaseWnd::GetEntryIndexAt(int x, int y) {
   if (!this->IsInEntryArea(x, y)) {
     return -1;
   }
@@ -722,7 +722,7 @@ void UIExpandedBarterItemPurchaseWnd::OnLBtnDown(int x, int y) {
 
 // OFFSET: 0x00845EF0
 // FUNCTION: fn_51575
-__forceinline int UIExpandedBartermarketWnd::GetEntryIndexAt(int x, int y) {
+inline int UIExpandedBartermarketWnd::GetEntryIndexAt(int x, int y) {
   if (!this->IsInEntryArea(x, y)) {
     return -1;
   }
