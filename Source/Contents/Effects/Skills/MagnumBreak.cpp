@@ -40,7 +40,7 @@ void CMagnumBreak::AddRings() {
 
 // OFFSET: 0x00B49BD0
 // FUNCTION: fn_45969
-__forceinline void CMagnumBreak::AddWaves() {
+void CMagnumBreak::AddWaves() {
   const float growth = -(1.15f / static_cast<float>(this->effectLifetime)) * 0.5f;
 
   for (int tilt = -90; tilt <= 54; tilt += 36) {
@@ -91,7 +91,7 @@ bool CMagnumBreak::IsAlive() {
 
 // OFFSET: 0x00B4A030
 // FUNCTION: fn_45970
-__forceinline void CMagnumBreak::AdvanceRing(CParticle* ring) {
+void CMagnumBreak::AdvanceRing(CParticle* ring) {
   float speed = ring->animationParameter + ring->speedParameter;
   const float angle = ring->animationParameters[1];
   speed = 0.0f > speed ? 0.0f : speed;
@@ -187,7 +187,7 @@ void CMagnumBreak::OnProcess() {
 
 // OFFSET: 0x00B4A4D0
 // FUNCTION: fn_45973
-__forceinline void CMagnumBreak::RenderWave(CParticle* wave) {
+void CMagnumBreak::RenderWave(CParticle* wave) {
   CMagnumBreak::UpdateWave(wave);
   const float column = static_cast<float>(wave->columnIndex / 36);
   const float row = static_cast<float>(static_cast<int>((wave->rowIndex + 90.0f) / 36.0f));
