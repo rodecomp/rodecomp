@@ -9,7 +9,7 @@ class UICashEmotionSprBtn;
 
 class UICashEmotionPiece : public UIWindow {
 public:
-  __declspec(noinline) UICashEmotionPiece();
+  UICashEmotionPiece();
   ~UICashEmotionPiece() override;
   void OnCreate(int width, int height) override;
   void OnProcess() override;

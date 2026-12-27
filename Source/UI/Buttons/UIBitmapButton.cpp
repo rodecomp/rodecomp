@@ -1,3 +1,4 @@
+#include "UI/CashEmotion/UICashEmotionPiece.h"
 #include "UI/Buttons/ButtonState.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
@@ -142,3 +143,10 @@ void UIBitmapButton::Paint() {
     this->parent->Invalidate();
   }
 }
+
+// OFFSET: 0x007CB9F0
+// FUNCTION: fn_09479
+UICashEmotionPiece::UICashEmotionPiece()
+    : UIWindow(0), m_packId(0), m_emotionId(0), m_button(nullptr), m_hoverable(false), m_hovered(false) {
+}
+

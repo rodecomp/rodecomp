@@ -2253,12 +2253,6 @@ void UICashEmotionPack_Unpurchase::Select() {
   }
 }
 
-// OFFSET: 0x007CB9F0
-// FUNCTION: fn_09479
-UICashEmotionPiece::UICashEmotionPiece()
-    : UIWindow(0), m_packId(0), m_emotionId(0), m_button(nullptr), m_hoverable(false), m_hovered(false) {
-}
-
 // OFFSET: 0x007CBA70
 // FUNCTION: fn_51236
 UICashEmotionPiece::~UICashEmotionPiece() = default;
