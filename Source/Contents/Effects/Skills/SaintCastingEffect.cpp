@@ -24,7 +24,7 @@ CSaintCastingEffect::~CSaintCastingEffect() {
 
 // OFFSET: 0x00B754F0
 // FUNCTION: fn_46266
-__forceinline void CSaintCastingEffect::SetRingColor(CParticle* particle, int effectId) {
+void CSaintCastingEffect::SetRingColor(CParticle* particle, int effectId) {
   switch (effectId) {
   case EF_BEGINSPELL:
     particle->SetColor(255, 255, 170);
@@ -48,7 +48,7 @@ __forceinline void CSaintCastingEffect::SetRingColor(CParticle* particle, int ef
 
 // OFFSET: 0x00B755A0
 // FUNCTION: fn_46267
-__forceinline void CSaintCastingEffect::InitializeRing(CParticle* particle, int effectId) {
+void CSaintCastingEffect::InitializeRing(CParticle* particle, int effectId) {
   particle->angleParameter = 360;
   particle->scale = 4.1f;
   particle->phaseParameter = 80;
@@ -288,7 +288,7 @@ void CSaintCastingEffect::OnProcess() {
 
 // OFFSET: 0x00B75C70
 // FUNCTION: fn_46269
-__forceinline void CSaintCastingEffect::RenderParticle(CParticle* particle) {
+void CSaintCastingEffect::RenderParticle(CParticle* particle) {
   if (!particle || particle->columnIndex <= 0) {
     return;
   }
