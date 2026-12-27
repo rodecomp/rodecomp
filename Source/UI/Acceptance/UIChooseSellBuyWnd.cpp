@@ -338,10 +338,12 @@ UIEquipWnd::UIEquipWnd() : UIFrameWnd(0), swapWindow(nullptr), swapState(0), swa
   this->costumeJob = 0;
   this->swapButton = 0;
   this->m_scrollBar = nullptr;
-  for (int index = 0; index < 2; ++index) {
+  constexpr int damageSkinButtonCount = sizeof(this->damageSkinButtons) / sizeof(this->damageSkinButtons[0]);
+  for (int index = 0; index < damageSkinButtonCount; ++index) {
     this->damageSkinButtons[index] = nullptr;
   }
-  for (int index = 0; index < 4; ++index) {
+  constexpr int damageSkinRadioCount = sizeof(this->damageSkinRadios) / sizeof(this->damageSkinRadios[0]);
+  for (int index = 0; index < damageSkinRadioCount; ++index) {
     this->damageSkinRadios[index] = nullptr;
   }
   this->m_firstSlot = 0;
@@ -388,7 +390,8 @@ void UIChooseSellBuyWnd::OnCreate(int width, int height) {
   int ids[3] = {ID_BUY, ID_SELL, ID_CANCEL};
   int positions[3][2] = {{144, 96}, {189, 96}, {234, 96}};
 
-  for (int i = 0; i < 3; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((buttonPrefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((buttonPrefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -442,7 +445,8 @@ void UIChooseWarpWnd::OnCreate(int width, int height) {
   const char* names[2][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
   int ids[2] = {ID_OK, ID_CANCEL};
 
-  for (int i = 0; i < 2; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -637,7 +641,8 @@ void UIEquipWnd::Paint() {
   if (this->m_page == EQUIPMENT_PAGE_NORMAL || this->m_page == EQUIPMENT_PAGE_COSTUME) {
     if (CBitmapRes* invert = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\item_invert.bmp")))) {
       int columns[2] = {4, 248};
-      for (int i = 0; i < 3; ++i) {
+      constexpr int highlightCount = sizeof(this->m_highlight) / sizeof(this->m_highlight[0]);
+      for (int i = 0; i < highlightCount; ++i) {
         const int slot = this->m_highlight[i];
         if (slot >= 0 && slot <= 7) {
           this->DrawBitmap(columns[slot / 4], this->m_contentTop + 51 + 26 * (slot % 4), invert, true);
@@ -774,10 +779,8 @@ void UIMenuWnd::Paint() {
       separator = 0;
     }
     int unique = 1;
-    if (index > 0) {
-      if (this->m_items[index - 1] == this->m_items[index]) {
-        unique = 0;
-      }
+    if (index > 0 && this->m_items[index - 1] == this->m_items[index]) {
+      unique = 0;
     }
     if (index == this->m_selected) {
       if (!separator) {
@@ -853,7 +856,8 @@ void UIMinimapZoomWnd::OnCreate(int, int) {
   const std::string prefix("minimap\\i_");
 
   this->m_buttons.clear();
-  for (int i = 0; i < 5; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     const char* tooltip = tooltips[i];
     const std::string name = prefix + names[i];
     UIBitmapButton* button = this->AddNumberedButton(ids[i], xs[i], ys[i], name.c_str(), tooltip, true);
@@ -1275,6 +1279,7 @@ int UIPartyInvitationToWnd::SendMsg(
 // OFFSET: 0x00900490
 // FUNCTION: fn_12368
 int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  constexpr int expShareButtonCount = sizeof(this->m_expShareButtons) / sizeof(this->m_expShareButtons[0]);
   switch (message) {
   case UM_REFRESH:
     if (this->m_mode == PARTY_SETTING_LAYOUT_PARTY_COUNT) {
@@ -1286,7 +1291,7 @@ int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     this->m_expShare = g_session.partyExpShare;
     this->m_itemShare = g_session.partyItemCollect;
     this->m_itemDistribute = g_session.partyItemDistribute;
-    for (int i = 0; i < 2; ++i) {
+    for (int i = 0; i < expShareButtonCount; ++i) {
       this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_expShare == i, 0, 0, 0);
       if (this->m_itemShareButtons[i]) {
         this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, this->m_itemShare == i, 0, 0, 0);
@@ -1358,7 +1363,7 @@ int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       }
 
       if (sender == this->m_expShareButtons[0] || sender == this->m_expShareButtons[1]) {
-        for (int i = 0; i < 2; ++i) {
+        for (int i = 0; i < expShareButtonCount; ++i) {
           if (sender == this->m_expShareButtons[i]) {
             this->m_expShare = i;
             this->m_expShareButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
@@ -1368,7 +1373,8 @@ int UIPartySettingWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         }
       }
       if (sender == this->m_itemShareButtons[0] || sender == this->m_itemShareButtons[1]) {
-        for (int i = 0; i < 2; ++i) {
+        constexpr int itemShareButtonCount = sizeof(this->m_itemShareButtons) / sizeof(this->m_itemShareButtons[0]);
+        for (int i = 0; i < itemShareButtonCount; ++i) {
           if (sender == this->m_itemShareButtons[i]) {
             this->m_itemShare = i;
             this->m_itemShareButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
@@ -1716,7 +1722,8 @@ void UIStatusWnd::Paint() {
     {g_session.m_standardStats[4], g_session.dexterityBonus},
     {g_session.m_standardStats[5], g_session.luckBonus},
   };
-  for (int i = 0; i < 6; ++i) {
+  constexpr int statCount = sizeof(stats) / sizeof(stats[0]);
+  for (int i = 0; i < statCount; ++i) {
     const int y = i * 16 + 23;
     const int value = stats[i][0];
     this->DrawTextAt(36, y, FormatOwnedString("%d", value).c_str(), 0, 1, 14, 0, 0, 0);
@@ -2077,7 +2084,8 @@ void UISelectCartWnd::AddCart(int index, int type) {
 void UISelectCartWnd::CollectCartTypes(int level) {
   this->cartTypes.clear();
   const int levels[] = {0, 40, 65, 80, 90, 100, 110, 120, 130};
-  for (int i = 0; i < 9; ++i) {
+  constexpr int levelCount = sizeof(levels) / sizeof(levels[0]);
+  for (int i = 0; i < levelCount; ++i) {
     if (level <= levels[i]) {
       break;
     }
@@ -2288,7 +2296,8 @@ void UIStatusWnd::OnMouseHover(int x, int y) {
     LookupMessage(MSI_DESC_DEF2), LookupMessage(MSI_DESC_MDEF2), LookupMessage(MSI_DESC_FLEE2),  LookupMessage(MSI_DESC_ASPD2),
   };
 
-  for (int index = 0; index < 16; ++index) {
+  constexpr int statCount = sizeof(stats) / sizeof(stats[0]);
+  for (int index = 0; index < statCount; ++index) {
     const Point& point = stats[index];
     if (point.x <= x && x <= point.x + 80 && point.y <= y && y <= point.y + 12) {
       int tipX = point.x - this->m_offsetX;
@@ -2322,7 +2331,8 @@ void UIStatusWnd::OnMouseHover(int x, int y) {
     LookupMessage(MSI_DESC_ADV_STATUS_WISDOM_MRESIST),
   };
 
-  for (int index = 0; index < 13; ++index) {
+  constexpr int traitCount = sizeof(traits) / sizeof(traits[0]);
+  for (int index = 0; index < traitCount; ++index) {
     const Point& point = traits[index];
     if (point.x <= x && x <= point.x + 80 && point.y <= y && y <= point.y + 12) {
       int tipX = point.x - 16;
@@ -2675,7 +2685,8 @@ void UIExchangeWnd::LayoutButtons() {
   y[1] = this->isLocalTrader != 0 && this->localConfirmed != 0 && this->localAccepted == 0 ? 0 : 120;
   y[2] = 0;
 
-  for (int index = 0; index < 3; ++index) {
+  constexpr int buttonCount = sizeof(this->m_buttons) / sizeof(this->m_buttons[0]);
+  for (int index = 0; index < buttonCount; ++index) {
     this->m_buttons[index]->Move(x[index], this->geometry.height - 23 + y[index]);
   }
   this->Invalidate();
@@ -3325,6 +3336,7 @@ namespace {
 // OFFSET: 0x008F9880
 // FUNCTION: fn_12342
 int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  constexpr int damageSkinRadioCount = sizeof(this->damageSkinRadios) / sizeof(this->damageSkinRadios[0]);
   int index;
   switch (message) {
   case UM_TAB:
@@ -3343,7 +3355,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         if (g_session.damageSkinCount > 4) {
           this->m_scrollBar->Show(WINDOW_VISIBLE);
         }
-        for (index = 0; index < 4; ++index) {
+        for (index = 0; index < damageSkinRadioCount; ++index) {
           UIRadioBtn* radio = this->damageSkinRadios[index];
           radio->Show(WINDOW_VISIBLE);
         }
@@ -3355,7 +3367,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
         this->damageSkinButtons[0]->Enable(0);
         this->damageSkinButtons[1]->Enable(0);
         this->m_scrollBar->Show(WINDOW_HIDDEN);
-        for (index = 0; index < 4; ++index) {
+        for (index = 0; index < damageSkinRadioCount; ++index) {
           UIRadioBtn* radio = this->damageSkinRadios[index];
           radio->Show(WINDOW_HIDDEN);
         }
@@ -3579,7 +3591,7 @@ int UIEquipWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       g_windowMgr.CloseWindow(this->m_viewOther != 1 ? WID_EQUIPWND : WID_EQUIPWND_VIEWOTHER_1);
       break;
     case ID_RADIOBTN:
-      for (index = 0; index < 4; ++index) {
+      for (index = 0; index < damageSkinRadioCount; ++index) {
         this->damageSkinRadios[index]->Invalidate();
         if (sender == this->damageSkinRadios[index]) {
           this->damageSkinMode = index;
@@ -3881,7 +3893,8 @@ void UIEquipWnd::OnCreate(int width, int height) {
     const char* labels[4] = {
       LookupMessage(MSI_DAMAGE_DIR_DEFAULT), LookupMessage(MSI_DAMAGE_DIR_RIGHT), LookupMessage(MSI_DAMAGE_DIR_CENTER), LookupMessage(MSI_DAMAGE_DIR_LEFT)
     };
-    for (int index = 0; index < 4; ++index) {
+    constexpr int damageSkinRadioCount = sizeof(this->damageSkinRadios) / sizeof(this->damageSkinRadios[0]);
+    for (int index = 0; index < damageSkinRadioCount; ++index) {
       this->damageSkinRadios[index] = new UIRadioBtn();
       this->damageSkinRadios[index]->SetSize(60, 12);
       if (index == 0) {
@@ -4322,7 +4335,8 @@ void UIBookWnd::OnCreate(int width, int height) {
   const int ids[4] = {ID_BOOKMARK, ID_PREVIEW, ID_NEXTVIEW, ID_CLOSE};
   const char* tooltips[4] = {LookupMessage(MSI_BOOK_KEEP), LookupMessage(MSI_BOOK_PREV), LookupMessage(MSI_BOOK_NEXT), LookupMessage(MSI_BOOK_CLOSE)};
 
-  for (int index = 0; index < 4; ++index) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int index = 0; index < buttonCount; ++index) {
     this->m_buttons[index] = new UISpriteButton();
     this->m_buttons[index]->SetSprite((prefix + names[index] + ".spr").c_str());
     this->m_buttons[index]->SetActName((prefix + names[index] + ".act").c_str());
@@ -4366,7 +4380,8 @@ void UIItemCollectionWnd::OnCreate(int width, int height) {
   const char* names[2] = {"책읽기", "책읽기"};
   const int ids[2] = {ID_BOOKITEM, ID_AUTOBOOKITEM};
   const char* tooltips[2] = {LookupMessage(MSI_BOOK_READ), LookupMessage(MSI_BOOK_AUTOREAD)};
-  for (int index = 0; index < 2; ++index) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int index = 0; index < buttonCount; ++index) {
     this->m_readButtons[index] = new UISpriteButton();
     this->m_readButtons[index]->SetSprite((prefix + names[index] + ".spr").c_str());
     this->m_readButtons[index]->SetActName((prefix + names[index] + ".act").c_str());
@@ -4469,7 +4484,8 @@ void UIItemIdentifyWnd::OnCreate(int, int) {
   const char* okNames[1][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}};
   int okPositions[1][2] = {{this->geometry.width - 92, this->geometry.height - 24}};
   int okIds[1] = {184};
-  for (int i = 0; i < 1; ++i) {
+  constexpr int okButtonCount = sizeof(okNames) / sizeof(okNames[0]);
+  for (int i = 0; i < okButtonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((okPrefix + okNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((okPrefix + okNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -4485,7 +4501,8 @@ void UIItemIdentifyWnd::OnCreate(int, int) {
   const char* cancelNames[1][3] = {{"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
   int cancelPositions[1][2] = {{this->geometry.width - 46, this->geometry.height - 24}};
   int cancelIds[1] = {185};
-  for (int i = 0; i < 1; ++i) {
+  constexpr int cancelButtonCount = sizeof(cancelNames) / sizeof(cancelNames[0]);
+  for (int i = 0; i < cancelButtonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((cancelPrefix + cancelNames[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((cancelPrefix + cancelNames[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -4556,7 +4573,8 @@ void UIStatusWnd::OnCreate(int, int) {
   {
     const int ids[12] = {ID_STR, ID_AGI, ID_VIT, ID_INT, ID_DEX, ID_LUK};
     const std::string arrow = "유저인터페이스\\basic_interface\\arw_right.bmp";
-    for (int i = 0; i < 6; ++i) {
+    constexpr int statButtonCount = sizeof(this->m_statButtons) / sizeof(this->m_statButtons[0]);
+    for (int i = 0; i < statButtonCount; ++i) {
       this->m_statButtons[i] = new UIBitmapButton();
       this->m_statButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_statButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_HOVER, 0);
@@ -4571,7 +4589,8 @@ void UIStatusWnd::OnCreate(int, int) {
   {
     const int ids[12] = {ID_POW, ID_STA, ID_WIS, ID_SPL, ID_CON, ID_CRT};
     const std::string arrow = "유저인터페이스\\basic_interface\\arw_right.bmp";
-    for (int i = 0; i < 6; ++i) {
+    constexpr int extendedButtonCount = sizeof(this->m_extendedButtons) / sizeof(this->m_extendedButtons[0]);
+    for (int i = 0; i < extendedButtonCount; ++i) {
       this->m_extendedButtons[i] = new UIBitmapButton();
       this->m_extendedButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_NORMAL, 0);
       this->m_extendedButtons[i]->SetBitmap(arrow.c_str(), BUTTON_STATE_HOVER, 0);
@@ -4651,7 +4670,8 @@ void UIToolTipWnd::OnCreate(int width, int height) {
   int ids[2] = {ID_OK, ID_CANCEL};
   int positions[2][2] = {{this->geometry.width - 91, this->geometry.height - 24}, {this->geometry.width - 46, this->geometry.height - 24}};
 
-  for (int i = 0; i < 2; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -5199,7 +5219,8 @@ void UIWhisperWnd::WriteChatToFile() {
 // OFFSET: 0x0090C350
 // FUNCTION: fn_12443
 int UISecondPasswordInputWnd::FindKeypadDigit(unsigned int target) {
-  for (int i = 0; i < 10; ++i) {
+  constexpr int digitCount = sizeof(this->m_digits) / sizeof(this->m_digits[0]);
+  for (int i = 0; i < digitCount; ++i) {
     if (this->m_digits[i] == target) {
       return i;
     }
@@ -5210,12 +5231,14 @@ int UISecondPasswordInputWnd::FindKeypadDigit(unsigned int target) {
 // OFFSET: 0x0090C380
 // FUNCTION: fn_12444
 void UISecondPasswordInputWnd::DisableButtons() {
-  for (int i = 0; i < 11; ++i) {
+  constexpr int keypadButtonCount = sizeof(this->keypadButtons) / sizeof(this->keypadButtons[0]);
+  for (int i = 0; i < keypadButtonCount; ++i) {
     UIButton* button = this->keypadButtons[i];
     button->SetDisabled(1);
     button->Invalidate();
   }
-  for (int i = 0; i < 5; ++i) {
+  constexpr int actionButtonCount = sizeof(this->actionButtons) / sizeof(this->actionButtons[0]);
+  for (int i = 0; i < actionButtonCount; ++i) {
     UIButton* button = this->actionButtons[i];
     button->SetDisabled(1);
     button->Invalidate();
@@ -6073,7 +6096,8 @@ void UIExchangeWnd::OnCreate(int, int) {
   y[1] = this->isLocalTrader != 0 && this->localConfirmed != 0 && this->localAccepted == 0 ? 0 : 120;
   y[2] = 0;
 
-  for (int index = 0; index < 3; ++index) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int index = 0; index < buttonCount; ++index) {
     this->m_buttons[index] = new UIBitmapButton();
     this->m_buttons[index]->SetBitmap((path + names[index] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     this->m_buttons[index]->SetBitmap((path + names[index] + "_a.bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -6174,7 +6198,8 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
     const char* names[2][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
     int ids[2] = {ID_OK, ID_CANCEL};
     int positions[2][2] = {{189, 96}, {234, 96}};
-    for (int index = 0; index < 2; ++index) {
+    constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+    for (int index = 0; index < buttonCount; ++index) {
       UIBitmapButton* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -6192,7 +6217,8 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
     const char* names[2][3] = {{"txtbox_btn_a", "txtbox_btn_b", "txtbox_btn_c"}, {"txtbox_btn_a", "txtbox_btn_b", "txtbox_btn_c"}};
     int ids[2] = {ID_NUMCOMBO, ID_CLASSCOMBO};
     int positions[2][2] = {{119, 46}, {256, 46}};
-    for (int index = 0; index < 2; ++index) {
+    constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+    for (int index = 0; index < buttonCount; ++index) {
       UIBitmapButton* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -6256,6 +6282,7 @@ void UIChatRoomMakeWnd::OnCreate(int width, int height) {
 // OFFSET: 0x008F80B0
 // FUNCTION: fn_12330
 int UIChatRoomMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  constexpr int publicButtonCount = sizeof(this->m_publicButtons) / sizeof(this->m_publicButtons[0]);
   switch (message) {
   case UM_COMMAND:
     switch (a) {
@@ -6298,7 +6325,7 @@ int UIChatRoomMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
       g_windowMgr.CloseWindow(WID_CHATROOMMAKEWND);
       break;
     case ID_RADIOBTN:
-      for (int i = 0; i < 2; ++i) {
+      for (int i = 0; i < publicButtonCount; ++i) {
         this->m_publicButtons[i]->Invalidate();
         if (sender == this->m_publicButtons[i]) {
           this->m_public = i;
@@ -6449,7 +6476,8 @@ int UIChatRoomChangeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a,
     g_windowMgr.SetFocus(this->m_titleEdit);
     this->m_titleEdit->SelectAll();
     this->m_public = setting->type == 0;
-    for (int i = 0; i < 2; ++i) {
+    constexpr int publicButtonCount = sizeof(this->m_publicButtons) / sizeof(this->m_publicButtons[0]);
+    for (int i = 0; i < publicButtonCount; ++i) {
       this->m_publicButtons[i]->Invalidate();
       if (i == this->m_public) {
         this->m_publicButtons[i]->SendMsg(this, UM_SETSTATE, 1, 0, 0, 0);
@@ -8053,7 +8081,8 @@ UIStorePasswordInputWnd::~UIStorePasswordInputWnd() = default;
 // FUNCTION: fn_11972
 UISecondPasswordInputWnd::UISecondPasswordInputWnd()
     : UIStorePasswordInputWnd(), passwordLength(4), inputMode(0), unknown_0120(0), instructionText(nullptr) {
-  for (int i = 0; i < 11; ++i) {
+  constexpr int keypadButtonCount = sizeof(this->keypadButtons) / sizeof(this->keypadButtons[0]);
+  for (int i = 0; i < keypadButtonCount; ++i) {
     this->keypadButtons[i] = nullptr;
   }
   this->actionButtons[0] = nullptr;
@@ -8266,7 +8295,8 @@ void UIPartySettingWnd::OnCreate(int width, int height) {
     int ids[2] = {ID_OK, ID_CANCEL};
     int positions[2][2] = {{this->geometry.width - 92, this->geometry.height - 24}, {this->geometry.width - 46, this->geometry.height - 24}};
 
-    for (int i = 0; i < 2; ++i) {
+    constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+    for (int i = 0; i < buttonCount; ++i) {
       auto* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -8475,7 +8505,8 @@ void UINoticeConfirmWnd::OnCreate(int width, int height) {
   int ids[2] = {ID_OK, ID_CANCEL};
   int positions[2][2] = {{189, 96}, {234, 96}};
 
-  for (int i = 0; i < 2; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -8606,7 +8637,8 @@ void UIQuitWnd::OnCreate(int, int) {
   int ids[3] = {ID_RESTART, ID_EXIT, ID_CANCEL};
   int positions[3][3] = {{29, 30}, {29, 61}, {29, 96}};
 
-  for (int i = 0; i < 3; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -8633,7 +8665,8 @@ void UIRestartWnd::OnCreate(int, int) {
   };
   int positions[4][4] = {{29, 22, 0, 0}, {29, 45, 0, 0}, {29, 68, 0, 0}, {29, 96, 0, 0}};
 
-  for (int i = 0; i < 4; ++i) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int i = 0; i < buttonCount; ++i) {
     auto* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -8696,7 +8729,8 @@ void UIPartyInvitationToWnd::OnCreate(int, int) {
     const char* names[2][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
     int ids[2] = {ID_OK, ID_CANCEL};
 
-    for (int i = 0; i < 2; ++i) {
+    constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+    for (int i = 0; i < buttonCount; ++i) {
       auto* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -9434,17 +9468,19 @@ int UIStatusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
     if (this->geometry.state == 0) {
       const int* statCosts = g_session.m_statusPointCost;
       int costs[6] = {statCosts[0], statCosts[1], statCosts[2], statCosts[3], statCosts[4], statCosts[5]};
-      for (int i = 0; i < 6; ++i) {
+      constexpr int statButtonCount = sizeof(this->m_statButtons) / sizeof(this->m_statButtons[0]);
+      for (int i = 0; i < statButtonCount; ++i) {
         if (costs[i] != 0 && g_session.m_statusPoint >= costs[i]) {
           this->m_statButtons[i]->Move(78, i * 16 + 24);
         } else {
           this->m_statButtons[i]->Move(-100, -100);
         }
       }
+      constexpr int extendedButtonCount = sizeof(this->m_extendedButtons) / sizeof(this->m_extendedButtons[0]);
       if (g_session.GetTraitStat(231) >= 1) {
         const std::int64_t* points = g_session.m_traitPoints;
         std::int64_t traitCosts[6] = {points[0], points[1], points[2], points[3], points[4], points[5]};
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < extendedButtonCount; ++i) {
           if (0 != traitCosts[i]) {
             this->m_extendedButtons[i]->Move(78, i * 16 + 145);
           } else {
@@ -9452,7 +9488,7 @@ int UIStatusWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
           }
         }
       } else {
-        for (int i = 0; i < 6; ++i) {
+        for (int i = 0; i < extendedButtonCount; ++i) {
           this->m_extendedButtons[i]->Move(-100, -100);
         }
       }
@@ -11230,7 +11266,8 @@ void UITipOfTheDayWnd::OnCreate(int width, int height) {
   int positions[3][2] = {{144, this->geometry.height - 24}, {189, this->geometry.height - 24}, {234, this->geometry.height - 24}};
   const char* tooltips[3] = {"", "", "/tip"};
 
-  for (int index = 0; index < 3; ++index) {
+  constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+  for (int index = 0; index < buttonCount; ++index) {
     UIBitmapButton* button = new UIBitmapButton();
     button->SetBitmap((prefix + names[index][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
     button->SetBitmap((prefix + names[index][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
@@ -11460,22 +11497,24 @@ void UIStorePasswordInputWnd::Paint() {
                    ID_STORE_PASSWORD_NUM9, ID_STORE_PASSWORD_NUM0, ID_STORE_PASSWORD_NUM_RESET};
     int positions[11][2] = {{10, 25}, {40, 25}, {70, 25}, {10, 55}, {40, 55}, {70, 55}, {10, 85}, {40, 85}, {70, 85}, {10, 115}, {40, 115}};
     int used[10];
-    for (int i = 0; i < 10; ++i) {
+    constexpr int digitCount = sizeof(used) / sizeof(used[0]);
+    for (int i = 0; i < digitCount; ++i) {
       used[i] = 0;
     }
     int placed = 0;
 
-    for (int i = 0; i < 11; ++i) {
+    constexpr int buttonCount = sizeof(names) / sizeof(names[0]);
+    for (int i = 0; i < buttonCount; ++i) {
       auto* button = new UIBitmapButton();
       button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
       button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
       button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
       button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-      if (i == 10) {
-        button->Move(positions[10][0], positions[10][1]);
+      if (i == digitCount) {
+        button->Move(positions[digitCount][0], positions[digitCount][1]);
       } else {
-        int slot = rand() % 10;
-        while (placed != 10) {
+        int slot = rand() % digitCount;
+        while (placed != digitCount) {
           if (used[slot] == 0) {
             used[slot] = 1;
             const auto& position = positions[slot];
@@ -11483,7 +11522,7 @@ void UIStorePasswordInputWnd::Paint() {
             ++placed;
             break;
           }
-          slot = rand() % 10;
+          slot = rand() % digitCount;
         }
       }
       button->SetId(ids[i]);
@@ -11529,15 +11568,16 @@ void UIStorePasswordInputWnd::Paint() {
 void UISecondPasswordInputWnd::ShuffleKeypad()
 {
   unsigned char digits[10];
-  for (int index = 0; index < 10; ++index)
+  constexpr int digitCount = sizeof(digits) / sizeof(digits[0]);
+  for (int index = 0; index < digitCount; ++index)
     digits[index] = static_cast<unsigned char>(index);
   std::mt19937 engine(std::random_device{}());
-  std::shuffle(digits, digits + 10, engine);
+  std::shuffle(digits, digits + digitCount, engine);
   const int positions[11][2] = {
     {219, 78}, {279, 78}, {339, 78}, {219, 138}, {279, 138}, {339, 138},
     {219, 198}, {279, 198}, {339, 198}, {219, 258}, {279, 258}
   };
-  for (int index = 0; index < 10; ++index)
+  for (int index = 0; index < digitCount; ++index)
     keypadButtons[index]->Move(positions[digits[index]][0], positions[digits[index]][1]);
   Invalidate();
 }
@@ -12812,7 +12852,8 @@ void UITipboxWnd::RefreshTip() {
   std::vector<std::string> lines;
   WrapPlainText(title.c_str(), lines, 30);
 
-  for (int index = 0; index < 2; ++index) {
+  constexpr int titleTextCount = sizeof(this->m_titleTexts) / sizeof(this->m_titleTexts[0]);
+  for (int index = 0; index < titleTextCount; ++index) {
     this->m_titleTexts[index]->SetText("", 0);
     this->m_titleTexts[index]->Show(WINDOW_HIDDEN);
   }
@@ -12955,7 +12996,8 @@ int UITipboxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::in
       this->searchResults->Show(WINDOW_VISIBLE);
       this->searchResults->Clear();
       this->tipViewer->Clear();
-      for (int index = 0; index < 2; ++index) {
+      constexpr int titleTextCount = sizeof(this->m_titleTexts) / sizeof(this->m_titleTexts[0]);
+      for (int index = 0; index < titleTextCount; ++index) {
         this->m_titleTexts[index]->SetText("", 0);
       }
       this->m_pageText->SetText("", 0);
@@ -13419,7 +13461,8 @@ int UIItemCollectionWnd::SendMsg(
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode->HasInventoryItem(std::atoi(this->m_item.itemId.c_str()))) {
       const int offset = IsBookItem(std::atoi(this->m_item.itemId.c_str())) * 100;
-      for (int index = 0; index < 2; ++index) {
+      constexpr int readButtonCount = sizeof(this->m_readButtons) / sizeof(this->m_readButtons[0]);
+      for (int index = 0; index < readButtonCount; ++index) {
         this->m_readButtons[index]->Move(this->m_readButtons[index]->FrameWidth(0, 0) * index + 6, offset - 94);
       }
       if (IsBookItem(std::atoi(this->m_item.itemId.c_str()))) {
@@ -13625,7 +13668,8 @@ int UIItemCollectionWnd::SendMsg(
     CGameMode* mode = g_modeMgr.GetGameMode();
     if (mode->HasInventoryItem(std::atoi(this->m_item.itemId.c_str()))) {
       const int offset = IsBookItem(std::atoi(this->m_item.itemId.c_str())) * 100;
-      for (int index = 0; index < 2; ++index) {
+      constexpr int readButtonCount = sizeof(this->m_readButtons) / sizeof(this->m_readButtons[0]);
+      for (int index = 0; index < readButtonCount; ++index) {
         this->m_readButtons[index]->Move(this->m_readButtons[index]->FrameWidth(0, 0) * index + 6, offset - 94);
       }
     }
