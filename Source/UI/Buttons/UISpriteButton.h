@@ -18,7 +18,7 @@ public:
   int FrameHeight(int action, int frame);
   int FrameWidth(int action, int frame);
   void SetActName(const char* name);
-  __declspec(noinline) void SetSprite(const char* name);
+  void SetSprite(const char* name);
   void SetPalette(const char* name);
 
 public:
@@ -47,7 +47,7 @@ public:
 
 class UISpriteButton2 : public UISpriteButton {
 public:
-  __declspec(noinline) UISpriteButton2(UIWindow* target);
+  UISpriteButton2(UIWindow* target);
   ~UISpriteButton2() override;
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;

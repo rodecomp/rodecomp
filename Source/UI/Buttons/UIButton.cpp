@@ -259,3 +259,16 @@ void UIButton::SetState(int state) {
   this->geometry.state = state;
   this->Invalidate();
 }
+
+// OFFSET: 0x00867AD0
+// FUNCTION: fn_10946
+void UISpriteButton::SetSprite(const char* name) {
+  char baseName[256];
+  std::size_t length = std::strlen(name);
+  std::strcpy(baseName, name);
+  baseName[length - 3] = '\0';
+  this->spriteName = baseName;
+  this->spriteName += "spr";
+  this->actionName = baseName;
+  this->actionName += "act";
+}
