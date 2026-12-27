@@ -644,4 +644,4 @@ template void std::unordered_map<int, int>::_Mybase::_Forced_rehash(size_type);
 #include "Linkage/Source/UI/Items/ItemInfoVectorGrowth.h"
 
 template void std::vector<ITEM_INFO>::push_back(const ITEM_INFO&);
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
