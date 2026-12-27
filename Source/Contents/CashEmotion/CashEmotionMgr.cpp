@@ -1540,3 +1540,39 @@ int CCashEmotionMgr::InsertPackInfo(lua_State* state) {
   manager->AddPack(packId, name, price, startTime, endTime, period, saleBadge);
   return 1;
 }
+
+
+// OFFSET: 0x007CA8F0
+// FUNCTION: fn_09454
+void UICashEmotionPack::SetTitle(const char* title) {
+  if (title) {
+    this->m_title = title;
+  } else {
+    this->m_title.clear();
+  }
+
+  if (this->m_titleText) {
+    this->m_titleText->Show(!this->m_title.empty());
+  }
+}
+
+// OFFSET: 0x007CC870
+// FUNCTION: fn_09499
+UICashEmotionSprBtn::UICashEmotionSprBtn(UIWindow* target)
+    : UISpriteButton2(target), m_selected(false) {
+}
+
+// OFFSET: 0x007CCE10
+// FUNCTION: fn_09503
+void UICashEmotionSprBtn::SetSelected(bool selected) {
+  if (selected != this->m_selected) {
+    this->m_selected = selected;
+    this->Invalidate();
+  }
+}
+
+// OFFSET: 0x00865380
+// FUNCTION: fn_10924
+void UISpriteButton::SetActName(const char* name) {
+  this->actionName = name;
+}

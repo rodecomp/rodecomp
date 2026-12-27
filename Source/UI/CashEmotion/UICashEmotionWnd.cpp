@@ -1786,28 +1786,6 @@ void UICashEmotionPack::UpdateExpiry(Timestamp* expiry) {
   this->m_titleText->SetTextFitted(text.c_str());
 }
 
-// OFFSET: 0x007CA100
-// FUNCTION: fn_09443
-__declspec(noinline) std::string UICashEmotionPack::GetPriceText(int packId) {
-  const int price = g_cashEmotionMgr->GetPackPrice(packId);
-  if (price > 0) {
-    const char* format = g_simpleStringMgr->GetString("EMSG_PURCHASE_PRICE");
-    if (format) {
-      return fmt::format(format, price);
-    }
-
-    return std::to_string(price);
-  }
-
-  if (price == 0) {
-    const char* text = g_simpleStringMgr->GetString("EMSG_PURCHASE_FREE_PRICE");
-    if (text) {
-      return text;
-    }
-  }
-
-  return "";
-}
 
 // OFFSET: 0x007CA2C0
 // FUNCTION: fn_09444
@@ -1975,19 +1953,6 @@ void UICashEmotionPack::SetSaleBadge(char type) {
   }
 }
 
-// OFFSET: 0x007CA8F0
-// FUNCTION: fn_09454
-__declspec(noinline) void UICashEmotionPack::SetTitle(const char* title) {
-  if (title) {
-    this->m_title = title;
-  } else {
-    this->m_title.clear();
-  }
-
-  if (this->m_titleText) {
-    this->m_titleText->Show(!this->m_title.empty());
-  }
-}
 
 // OFFSET: 0x007CAAC0
 // FUNCTION: fn_09457
@@ -2576,11 +2541,6 @@ void UICashEmotionScrollWnd::UpdateScrollRange() {
   }
 }
 
-// OFFSET: 0x007CC870
-// FUNCTION: fn_09499
-__declspec(noinline) UICashEmotionSprBtn::UICashEmotionSprBtn(UIWindow* target)
-    : UISpriteButton2(target), m_selected(false) {
-}
 
 // OFFSET: 0x007CC990
 // FUNCTION: fn_09501
@@ -2712,14 +2672,6 @@ void UICashEmotionSprBtn::PaintSelected() {
   }
 }
 
-// OFFSET: 0x007CCE10
-// FUNCTION: fn_09503
-__declspec(noinline) void UICashEmotionSprBtn::SetSelected(bool selected) {
-  if (selected != this->m_selected) {
-    this->m_selected = selected;
-    this->Invalidate();
-  }
-}
 
 // OFFSET: 0x007CCD90
 // FUNCTION: fn_09502
@@ -2985,11 +2937,6 @@ void UISpriteButton2::OnWheel(int delta) {
   }
 }
 
-// OFFSET: 0x00865380
-// FUNCTION: fn_10924
-__declspec(noinline) void UISpriteButton::SetActName(const char* name) {
-  this->actionName = name;
-}
 
 // OFFSET: 0x00867AA0
 // FUNCTION: fn_10945
@@ -3022,3 +2969,26 @@ UICashEmotionPack_Unpurchase::~UICashEmotionPack_Unpurchase() = default;
 // OFFSET: 0x007CBFA0
 // FUNCTION: fn_52703
 UICashEmotionScrollBar::~UICashEmotionScrollBar() = default;
+
+// OFFSET: 0x007CA100
+// FUNCTION: fn_09443
+__declspec(noinline) std::string UICashEmotionPack::GetPriceText(int packId) {
+  const int price = g_cashEmotionMgr->GetPackPrice(packId);
+  if (price > 0) {
+    const char* format = g_simpleStringMgr->GetString("EMSG_PURCHASE_PRICE");
+    if (format) {
+      return fmt::format(format, price);
+    }
+
+    return std::to_string(price);
+  }
+
+  if (price == 0) {
+    const char* text = g_simpleStringMgr->GetString("EMSG_PURCHASE_FREE_PRICE");
+    if (text) {
+      return text;
+    }
+  }
+
+  return "";
+}
