@@ -17,14 +17,14 @@ public:
   void Render() override;
   void Close() override;
   bool IsAlive() override;
-  __forceinline ~CLevel99Orb2Effect() override;
+  ~CLevel99Orb2Effect() override;
 
   /* 00CC */ EffectPoint offsets[16];
   /* 018C */ std::vector<CParticle*> particles;
 
 private:
-  __forceinline void UpdateParticle(CParticle* particle);
-  __forceinline void RenderParticle(CParticle* particle);
+  void UpdateParticle(CParticle* particle);
+  void RenderParticle(CParticle* particle);
 };
 
 #if defined(_WIN32) && !defined(_WIN64)
