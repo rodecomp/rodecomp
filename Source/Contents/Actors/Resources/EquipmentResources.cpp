@@ -10,12 +10,12 @@
 #include <string>
 
 // INLINED
-static __forceinline const std::string SexNameOf(int sex) {
+static inline const std::string SexNameOf(int sex) {
   return g_session.GetSexName(sex);
 }
 
 // INLINED
-static __forceinline const std::string BodyJobNameOf(int job) {
+static inline const std::string BodyJobNameOf(int job) {
   return g_session.GetBodyJobName(job);
 }
 
