@@ -63,3 +63,5 @@ template std::list<CUserHotkeyMgr::Hotkey>::list(const std::list<CUserHotkeyMgr:
 // OFFSET: 0x00519A50
 // FUNCTION: fn_47700
 template std::_Tree_temp_node_alloc<std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>>::~_Tree_temp_node_alloc() noexcept;
+
+#include "Contents/Actors/ActorNameCard.h"
