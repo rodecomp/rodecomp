@@ -26,7 +26,7 @@ extern template bool std::_Traits_equal<std::char_traits<char>>(const char*, std
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 
 
-template __forceinline RuneSetInfoLine * std::_Uninitialized_move<RuneSetInfoLine *,std::allocator<RuneSetInfoLine> >(RuneSetInfoLine * const,RuneSetInfoLine * const,RuneSetInfoLine *,std::allocator<RuneSetInfoLine> &);
+template RuneSetInfoLine * std::_Uninitialized_move<RuneSetInfoLine *,std::allocator<RuneSetInfoLine> >(RuneSetInfoLine * const,RuneSetInfoLine * const,RuneSetInfoLine *,std::allocator<RuneSetInfoLine> &);
 
 template <>
 // OFFSET: 0x0081F4C0
