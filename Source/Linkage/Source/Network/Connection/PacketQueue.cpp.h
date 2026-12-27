@@ -5,8 +5,8 @@
 #include <cstring>
 #include <vector>
 
-template __declspec(noinline) char* std::allocator<char>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
+extern template char* std::allocator<char>::allocate(const std::size_t);
+extern template void std::vector<char>::_Change_array(char* const, const std::size_t, const std::size_t);
 
 
 template <>
