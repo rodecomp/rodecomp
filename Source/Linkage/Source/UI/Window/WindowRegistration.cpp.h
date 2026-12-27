@@ -7,6 +7,10 @@
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Login/UISelCharForUServerWnd.h"
 #include "UI/Login/UIWaitDBSaveWnd.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Window/UIEnums.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "UI/GameSettings/TalkType.h"
 
 #include <list>
 

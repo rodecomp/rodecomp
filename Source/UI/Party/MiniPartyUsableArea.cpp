@@ -2,6 +2,7 @@
 #include "UI/Party/MiniPartyGrid.h"
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
+#include "UI/Party/MiniPartyWndAreaMgr.h"
 
 // OFFSET: 0x00A918B0
 // FUNCTION: fn_17166
@@ -20,4 +21,10 @@ RECT UIWindowMgr::GetMiniPartyUsableArea() {
   area.left = 0;
   area.bottom = height - g_miniPartyCellHeight * reservedBottomRows;
   return area;
+}
+
+// OFFSET: 0x007375E0
+// FUNCTION: fn_07649
+CMiniPartyWndAreaMgr::CMiniPartyWndAreaMgr() {
+  SetRect(&this->area, 0, 0, g_windowMgr.screenWidth, g_windowMgr.screenHeight);
 }

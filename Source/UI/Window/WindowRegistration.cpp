@@ -5,6 +5,11 @@
 #include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Login/UISelCharForUServerWnd.h"
 #include "UI/Login/UIWaitDBSaveWnd.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/WindowId.h"
+#include "UI/Dialogs/UIBookWnd.h"
 
 // OFFSET: 0x00A8B060
 // FUNCTION: fn_17120
@@ -117,3 +122,38 @@ void UIWindowMgr::Schedule(UIWindow* window) {
   this->retired.push_back(window);
 }
 
+// OFFSET: 0x00A8C150
+// FUNCTION: fn_17129
+void UIWindowMgr::ShowWindows189(unsigned char show) {
+  for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+    if ((*it)->geometry.id != WID_MERCHANTSHOPTITLE) {
+      continue;
+    }
+
+    if (show == 1) {
+      if (!g_serviceOptions.Get(TT_SHOW_MERCHANT_SHOP_ON_OFF)) {
+        (*it)->Show(WINDOW_HIDDEN);
+      } else {
+        (*it)->Show(WINDOW_VISIBLE);
+      }
+    } else {
+      (*it)->Show(WINDOW_HIDDEN);
+    }
+  }
+}
+
+// OFFSET: 0x00AA8F50
+// FUNCTION: fn_17252
+void UIWindowMgr::BroadcastMessage21() {
+  if (this->changeNameWnd) {
+    this->changeNameWnd->SendMsg(nullptr, UM_RIGHTPUSH, 0, 0, 0, 0);
+  } else if (this->bookWnd) {
+    this->bookWnd->SendMsg(nullptr, UM_RIGHTPUSH, 0, 0, 0, 0);
+  } else {
+    for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
+      if ((*it)->IsFrameWnd()) {
+        (*it)->SendMsg(nullptr, UM_RIGHTPUSH, 0, 0, 0, 0);
+      }
+    }
+  }
+}
