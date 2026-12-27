@@ -520,6 +520,14 @@ The compiler loses the trail in a class object with a constructor:
 One direct use brings the copy back, so check every use. If only the original has the copy, look
 for the opposite form. Preserve the behavior for empty containers.
 
+The copy can also live in a register: the original loads the parameter into a callee-saved
+register at entry (`mov edi, [ebp+10h]`) although only some branches use it. Converting an integer
+argument to a pointer in the source can produce this. In `UIPetEggListWnd::SendMsg` (fn_12370,
+`e6565d273`), `reinterpret_cast<const char*>(argument1)` gives the original's entry load; the same
+code with an integer local, or without the cast, does not. Read the load as a hint that the
+original used the argument as a pointer, and look for that use. Do not add an unused pointer local
+just to get the register (section 21).
+
 ## 6. Statement and declaration order
 
 ### 6.1 Stores and loads
