@@ -77,11 +77,6 @@ jsoncons::json JsonCppLoader::GetValue(const std::string& key, const jsoncons::j
   return value;
 }
 
-// OFFSET: 0x004F3820
-// FUNCTION: fn_00484
-__declspec(noinline) jsoncons::json_type JsonCppLoader::GetValueType(const jsoncons::json& value) {
-  return NormalizeValueType(value);
-}
 
 // OFFSET: 0x00509940
 // FUNCTION: fn_00891
