@@ -3,6 +3,7 @@
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Items/UICollectionSystemWnd.h"
+#include "UI/Items/UIRefiningWnd.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
@@ -125,3 +126,24 @@ int CUICollectionSystemWnd::SendMsg(UIWindow*, int message, std::intptr_t a, std
 // OFFSET: 0x00913D70
 // FUNCTION: fn_51262
 CUICollectionSystemWnd::~CUICollectionSystemWnd() = default;
+
+// OFFSET: 0x007F8EA0
+// FUNCTION: fn_09928
+void UIRefining_Notice::SetNotice(const char* value, int duration, unsigned char highlight) {
+  this->highlight = highlight;
+  this->text = value;
+  if (duration == 0) {
+    this->saved.text = value;
+    this->saved.highlight = highlight;
+  } else {
+    this->expireTick = timeGetTime() + duration;
+    if (this->geometry.visible == 0) {
+      this->autoShown = 1;
+      this->geometry.visible = 1;
+    }
+  }
+  this->Invalidate();
+  if (this->parent) {
+    this->parent->Invalidate();
+  }
+}

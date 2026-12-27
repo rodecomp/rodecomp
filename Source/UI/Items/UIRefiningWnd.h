@@ -93,7 +93,7 @@ public:
   ~UIRefining_Notice() override;
   void OnProcess() override;
   void Paint() override;
-  __declspec(noinline) void SetNotice(const char* value, int duration, unsigned char highlight);
+  void SetNotice(const char* value, int duration, unsigned char highlight);
   void SetNoticeInline(const char* value, int duration, unsigned char highlight);
 
   /* 00D8 */ RefiningNoticeText saved;

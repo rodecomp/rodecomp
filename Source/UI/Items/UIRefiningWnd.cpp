@@ -1164,27 +1164,6 @@ void UIRefiningWnd::SetState(int state, int result) {
   this->Invalidate();
 }
 
-// OFFSET: 0x007F8EA0
-// FUNCTION: fn_09928
-void UIRefining_Notice::SetNotice(const char* value, int duration, unsigned char highlight) {
-  this->highlight = highlight;
-  this->text = value;
-  if (duration == 0) {
-    this->saved.text = value;
-    this->saved.highlight = highlight;
-  } else {
-    this->expireTick = timeGetTime() + duration;
-    if (this->geometry.visible == 0) {
-      this->autoShown = 1;
-      this->geometry.visible = 1;
-    }
-  }
-  this->Invalidate();
-  if (this->parent) {
-    this->parent->Invalidate();
-  }
-}
-
 // OFFSET: 0x007F6280
 // FUNCTION: fn_09908
 void UIRefiningWnd::Paint() {
