@@ -94,7 +94,7 @@ bool CTriangleShotArrow::IsAlive() {
 
 // OFFSET: 0x0072F3B0
 // FUNCTION: fn_46012
-__forceinline void CTriangleShotArrow::UpdateArrow(CEZ2STRParticle* particle) {
+void CTriangleShotArrow::UpdateArrow(CEZ2STRParticle* particle) {
   if (particle) {
     const float step = static_cast<float>(this->step);
     this->current.x = step * this->direction.x + this->origin.x;
@@ -120,7 +120,7 @@ void CTriangleShotArrow::OnProcess() {
 
 // OFFSET: 0x0072F4A0
 // FUNCTION: fn_46013
-__forceinline void CTriangleShotArrow::RenderArrow(CEZ2STRParticle* particle) {
+void CTriangleShotArrow::RenderArrow(CEZ2STRParticle* particle) {
   if (particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
