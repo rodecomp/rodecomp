@@ -162,7 +162,7 @@ void CMagicFloorEffect::Open() {
 
 // OFFSET: 0x00B48DE0
 // FUNCTION: fn_45961
-__forceinline void CMagicFloorEffect::ResetFloor(CParticle* particle) {
+inline void CMagicFloorEffect::ResetFloor(CParticle* particle) {
   particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
   particle->position = this->positionVector;
   particle->scale = this->scaleParameter;
@@ -191,7 +191,7 @@ bool CMagicFloorEffect::IsAlive() {
 
 // OFFSET: 0x00B493A0
 // FUNCTION: fn_45962
-__forceinline void CMagicFloorEffect::UpdateFloor(CParticle* particle) {
+inline void CMagicFloorEffect::UpdateFloor(CParticle* particle) {
   if (particle) {
     int angle = 0;
     switch (particle->columnIndex) {
@@ -237,7 +237,7 @@ __forceinline void CMagicFloorEffect::UpdateFloor(CParticle* particle) {
 
 // OFFSET: 0x00B49530
 // FUNCTION: fn_45963
-__forceinline void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
+inline void CMagicFloorEffect::UpdateCloud(CParticle* particle) {
   if (particle) {
     const int direction = static_cast<int>(particle->angle + 5.0f) % 360;
     particle->angle = static_cast<float>(direction);
@@ -330,7 +330,7 @@ void CMagicFloorEffect::OnProcess() {
 
 // OFFSET: 0x00B49850
 // FUNCTION: fn_45964
-__forceinline void CMagicFloorEffect::RenderFloor(CParticle* particle) {
+inline void CMagicFloorEffect::RenderFloor(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
@@ -338,7 +338,7 @@ __forceinline void CMagicFloorEffect::RenderFloor(CParticle* particle) {
 
 // OFFSET: 0x00B49890
 // FUNCTION: fn_45965
-__forceinline void CMagicFloorEffect::RenderCloud(CParticle* particle) {
+inline void CMagicFloorEffect::RenderCloud(CParticle* particle) {
   if (particle && particle->columnIndex > 0) {
     ParticleQuad quad;
     quad.billboard = false;
