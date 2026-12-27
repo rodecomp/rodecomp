@@ -58,7 +58,7 @@ constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,ExtendedLis
 #include "Contents/Jobs/JobId.h"
 #include <vector>
 
-template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<std::pair<const int, ExtendedListLine>, void*>*>
+extern template std::_Tree_find_result<std::_Tree_node<std::pair<const int, ExtendedListLine>, void*>*>
 std::_Tree<std::_Tmap_traits<int, ExtendedListLine, std::less<int>, std::allocator<std::pair<const int, ExtendedListLine>>, false>>::_Find_lower_bound<int>(const int&) const;
 
 template <>
