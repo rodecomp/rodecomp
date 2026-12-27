@@ -254,7 +254,7 @@ public:
   void Refresh() override;
   void SetBgmEnabled(bool enabled);
   void SetBgmVolume(int volume);
-  __forceinline void SetEffectEnabled(bool enabled);
+  void SetEffectEnabled(bool enabled);
   void SetEffectVolume(int volume);
   void OnBgmMute(bool muted);
   void OnEffectMute(bool muted);
