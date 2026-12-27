@@ -234,3 +234,61 @@ UISubChatHisWnd::UISubChatHisWnd()
 // OFFSET: 0x009148F0
 // FUNCTION: fn_45708
 UISubChatHisWnd::~UISubChatHisWnd() = default;
+
+// OFFSET: 0x00933980
+// FUNCTION: fn_12732
+void UINewChatWnd::ApplyInputLayout() {
+  if (g_windowMgr.inputSuggestionsEnabled) {
+    this->m_whisperEdit->Move(6, this->geometry.height - this->m_inputAreaHeight + 4);
+    this->m_chatEdit->Move(110, this->geometry.height - this->m_inputAreaHeight + 4);
+    UIWindow* child = this->m_inputResizer;
+    child->Move(3, this->geometry.height - child->geometry.height);
+
+    this->m_inputButtons[0]->Move(97, this->geometry.height - this->m_inputAreaHeight + 3);
+    this->m_inputButtons[1]->Move(586, this->geometry.height - this->m_inputAreaHeight + 7);
+    this->m_inputButtons[2]->Move(572, this->geometry.height - this->m_inputAreaHeight + 7);
+  } else {
+    this->m_whisperEdit->Move(-100, -100);
+    this->m_chatEdit->Move(-100, -100);
+    this->m_inputResizer->Move(-100, -100);
+    for (int index = 0; index < 3; ++index) {
+      this->m_inputButtons[index]->Move(-100, -100);
+    }
+  }
+
+  this->Invalidate();
+}
+
+// OFFSET: 0x009337F0
+// FUNCTION: fn_12730
+void UINewChatWnd::ApplyHeaderLayout() {
+  if (!g_session.m_canDragWnd && this->geometry.state != 0) {
+    this->m_headerButtons[1]->Move(-100, -100);
+    this->m_headerButtons[0]->Move(-100, -100);
+    this->m_headerButton->Move(-100, -100);
+    this->m_chatModeButton->Move(this->m_lockButtonX - this->m_chatModeButton->geometry.width - 2, 4);
+    return;
+  }
+
+  if (this->geometry.state == 0) {
+    this->m_headerButtons[1]->Move(-100, -100);
+    this->m_headerButtons[0]->Move(-100, -100);
+    this->m_headerButton->Move(-100, -100);
+    this->m_chatModeButton->Move(-100, -100);
+    return;
+  }
+
+  UIWindow* button = this->m_headerButtons[1];
+  int x = this->m_lockButtonX - button->geometry.width - 2;
+  button->Move(x, 4);
+  button = this->m_headerButtons[0];
+  x -= (button->geometry.width + 2);
+  button->Move(x, 4);
+  button = this->m_headerButton;
+  x -= (button->geometry.width + 2);
+  button->Move(x, 4);
+  button = this->m_chatModeButton;
+  x -= (button->geometry.width + 2);
+  button->Move(x, 4);
+}
+
