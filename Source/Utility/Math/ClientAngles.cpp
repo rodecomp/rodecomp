@@ -21,41 +21,6 @@ float g_identityMatrix[12] = {1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0};
 vector3d g_worldUp = {0.0f, 1.0f, 0.0f};
 
 namespace {
-  // INLINED
-  __forceinline void Rotate(float* values, const matrix& transform) {
-    const float* rotation = transform.values;
-    float x[4];
-    float y[4];
-    float z[4];
-    for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
-      float vref = *(values + index);
-      float yValue = *(values + index + 1);
-      y[row] = yValue;
-      float xValue = vref;
-      x[row] = xValue;
-      float zValue = *(values + index + 2);
-      z[row] = zValue;
-    }
-
-    for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
-      float sum0 = x[row] * *(rotation + 0);
-      sum0 += y[row] * *(rotation + 3);
-      sum0 += z[row] * *(rotation + 6);
-      *(values + index) = sum0;
-      float sum1 = x[row] * *(rotation + 1);
-      sum1 += y[row] * *(rotation + 4);
-      sum1 += z[row] * *(rotation + 7);
-      *(values + index + 1) = sum1;
-      float sum2 = x[row] * *(rotation + 2);
-      sum2 += y[row] * *(rotation + 5);
-      sum2 += z[row] * *(rotation + 8);
-      *(values + index + 2) = sum2;
-    }
-
-    values[9] += rotation[9];
-    values[10] += rotation[10];
-    values[11] += rotation[11];
-  }
 
   // INLINED
   __forceinline matrix Multiply(const matrix& a, const matrix& b) {
@@ -120,7 +85,38 @@ void matrix::MakeZRotation(float radians) {
 void matrix::AppendXRotation(float radians) {
   matrix rotation;
   rotation.MakeXRotation(radians);
-  Rotate(this->values, rotation);
+  const float* rotationValues = rotation.values;
+  float x[4];
+  float y[4];
+  float z[4];
+  for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
+    float vref = *(this->values + index);
+    float yValue = *(this->values + index + 1);
+    y[row] = yValue;
+    float xValue = vref;
+    x[row] = xValue;
+    float zValue = *(this->values + index + 2);
+    z[row] = zValue;
+  }
+
+  for (unsigned row = 0, index = 0; row < 4; ++row, index += 3) {
+    float sum0 = x[row] * *(rotationValues + 0);
+    sum0 += y[row] * *(rotationValues + 3);
+    sum0 += z[row] * *(rotationValues + 6);
+    *(this->values + index) = sum0;
+    float sum1 = x[row] * *(rotationValues + 1);
+    sum1 += y[row] * *(rotationValues + 4);
+    sum1 += z[row] * *(rotationValues + 7);
+    *(this->values + index + 1) = sum1;
+    float sum2 = x[row] * *(rotationValues + 2);
+    sum2 += y[row] * *(rotationValues + 5);
+    sum2 += z[row] * *(rotationValues + 8);
+    *(this->values + index + 2) = sum2;
+  }
+
+  this->values[9] += rotationValues[9];
+  this->values[10] += rotationValues[10];
+  this->values[11] += rotationValues[11];
 }
 
 // OFFSET: 0x00553270
