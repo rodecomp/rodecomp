@@ -118,7 +118,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void SetTileCoordinates(GroundQuad& tile, const GroundTileRecord& tileRecord, GroundLightmapSet& lightmapSet) {
+  inline void SetTileCoordinates(GroundQuad& tile, const GroundTileRecord& tileRecord, GroundLightmapSet& lightmapSet) {
     const float width = static_cast<float>(tile.texture->ImageWidth());
     const float textureWidth = static_cast<float>(tile.texture->TextureWidth());
     const float height = static_cast<float>(tile.texture->ImageHeight());
