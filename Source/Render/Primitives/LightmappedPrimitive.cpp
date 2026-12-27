@@ -77,3 +77,12 @@ void LightmappedPrimitive::ApplyDepthAlpha() {
     this->vertices[index].specular = DepthAlpha(reciprocalDepth);
   }
 }
+
+// OFFSET: 0x00569520
+// FUNCTION: fn_02262
+void LightmappedCommand::ApplyAuxiliaryDepthAlpha() {
+  for (int index = 0; index < this->vertexCount; ++index) {
+    const float reciprocalDepth = this->vertices[index].rhw;
+    this->vertices[index].specular = DepthAlpha(reciprocalDepth);
+  }
+}
