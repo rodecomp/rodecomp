@@ -71,7 +71,7 @@ private:
 
 class CUIControl : public UIWindow {
 public:
-  __declspec(noinline) CBitmapRes* LoadBitmapResource(const std::string& name, bool resolveSkin);
+  CBitmapRes* LoadBitmapResource(const std::string& name, bool resolveSkin);
 
   // INLINED
   CUIControl() : UIWindow(0), hitEnabled(1) {
@@ -87,7 +87,7 @@ public:
   void OnLBtnDown(int x, int y) override;
   void OnLBtnDblClk(int x, int y) override;
   void OnMouseMove(int x, int y) override;
-  __declspec(noinline) void OnMouseHover(int x, int y) override;
+  void OnMouseHover(int x, int y) override;
   void ResetCursor(int x, int y) override;
   void OnLBtnUp(int x, int y) override;
   void OnRBtnDown(int x, int y) override;
@@ -119,7 +119,7 @@ public:
   void Paint() override;
 
   CUITabButton* FindButton(UIWindow* page);
-  __declspec(noinline) void Select(CUITabButton* button);
+  void Select(CUITabButton* button);
   void SelectPage(UIWindow* page);
   bool SelectIndex(unsigned int index);
   void SetOnChange(std::function<void(CUITabButton*)> handler);
@@ -274,7 +274,7 @@ public:
   void LoadSkin(bool resolveSkin) override;
   void ResizeToText(int padding) override;
 
-  __declspec(noinline) void SetSelected(bool selected);
+  void SetSelected(bool selected);
   void SetSkinColors(int normalColumn, int normalRow, int selectedColumn, int selectedRow, int borderColumn, int borderRow);
 
   /* 01C0 */ UIWindow* page;

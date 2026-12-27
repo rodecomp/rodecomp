@@ -169,14 +169,6 @@ void CUIControl::OnMouseMove(int x, int y) {
   }
 }
 
-// OFFSET: 0x009EF6E0
-// FUNCTION: fn_14641
-void CUIControl::OnMouseHover(int x, int y) {
-  if (this->parent) {
-    this->parent->OnMouseHover(x + this->geometry.x, y + this->geometry.y);
-  }
-}
-
 // OFFSET: 0x009EF740
 // FUNCTION: fn_14643
 void CUIControl::ResetCursor(int x, int y) {
@@ -560,40 +552,6 @@ CUITabButton* CUITab::FindButton(UIWindow* page) {
   return nullptr;
 }
 
-// OFFSET: 0x009F0F10
-// FUNCTION: fn_14685
-void CUITab::Select(CUITabButton* button) {
-  if (this->current == button) {
-    return;
-  }
-
-  if (!button) {
-    this->current = nullptr;
-    for (UIWindow* child : this->m_children) {
-      static_cast<CUITabButton*>(child)->SetSelected(false);
-    }
-  } else {
-    if (button->disabled) {
-      return;
-    }
-    if (this->onChanging && !this->onChanging(this->current, button)) {
-      return;
-    }
-
-    this->current = button;
-    for (UIWindow* child : this->m_children) {
-      if (this->current != child) {
-        static_cast<CUITabButton*>(child)->SetSelected(false);
-      }
-    }
-    this->current->SetSelected(true);
-  }
-
-  if (this->onChange) {
-    this->onChange(this->current);
-  }
-}
-
 // OFFSET: 0x009F0FF0
 // FUNCTION: fn_14686
 void CUITab::SelectPage(UIWindow* page) {
@@ -670,19 +628,6 @@ bool CUITab::SelectIndex(unsigned int index) {
     this->onChange(this->current);
   }
   return true;
-}
-
-// OFFSET: 0x009F16F0
-// FUNCTION: fn_14695
-void CUITabButton::SetSelected(bool selected) {
-  this->SetState(selected);
-  if (this->page) {
-    this->page->Show(selected);
-  }
-  if (selected && this->onClick) {
-    this->onClick();
-  }
-  this->Invalidate();
 }
 
 // OFFSET: 0x009F1740
