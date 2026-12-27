@@ -1,4 +1,7 @@
 #include "Client/Replay/Replay.h"
+#include "Render/DeviceContext/RenderSystemHolder.h"
+#include "Render/Textures/Surface.h"
+#include "Resource/Bitmap/BitmapResource.h"
 #include "Contents/Hotkeys/InterfaceHotkey.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowPolicy.h"
@@ -82,3 +85,24 @@ bool UIWindowMgr::IsReplayHotkeyAllowed(int hotkey) {
   }
   return false;
 }
+
+// OFFSET: 0x00AA9FD0
+// FUNCTION: fn_17265
+void UIWindowMgr::SetBackgroundSurface(CBitmapRes* bitmap) {
+  if (!bitmap) {
+    if (this->backgroundSurface) {
+      delete this->backgroundSurface;
+      this->backgroundSurface = nullptr;
+    }
+    return;
+  }
+
+  if (!this->backgroundSurface) {
+    this->backgroundSurface = GetRenderSystemHolder()->CreateSurfaceOrTexture(bitmap->image.width, bitmap->image.height);
+    if (!this->backgroundSurface) {
+      return;
+    }
+  }
+  this->backgroundSurface->Upload(0, 0, bitmap->image.width, bitmap->image.height, bitmap->image.pixels, 0, 0);
+}
+

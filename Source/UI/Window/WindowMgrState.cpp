@@ -1,6 +1,3 @@
-struct RenderSystemHolder;
-__declspec(noinline) RenderSystemHolder* GetRenderSystemHolder();
-
 #include "Script/LuaScript.h"
 #include "Client/Mode/ModeMessage.h"
 #include "Render/Drawing/BitmapDrawing.h"
@@ -1115,26 +1112,6 @@ void UIWindowMgr::RefreshWindow01C8Edits() {
       edit->SetText(edit->Text());
     }
   }
-}
-
-// OFFSET: 0x00AA9FD0
-// FUNCTION: fn_17265
-void UIWindowMgr::SetBackgroundSurface(CBitmapRes* bitmap) {
-  if (!bitmap) {
-    if (this->backgroundSurface) {
-      delete this->backgroundSurface;
-      this->backgroundSurface = nullptr;
-    }
-    return;
-  }
-
-  if (!this->backgroundSurface) {
-    this->backgroundSurface = GetRenderSystemHolder()->CreateSurfaceOrTexture(bitmap->image.width, bitmap->image.height);
-    if (!this->backgroundSurface) {
-      return;
-    }
-  }
-  this->backgroundSurface->Upload(0, 0, bitmap->image.width, bitmap->image.height, bitmap->image.pixels, 0, 0);
 }
 
 // OFFSET: 0x00AAA050
