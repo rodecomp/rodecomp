@@ -28,7 +28,7 @@ CEnergyOrbEffect::CEnergyOrbEffect() : CEffect(EF_NONE), count(0), mode(2), part
 // FUNCTION: fn_46241
 // OFFSET: 0x00B50E00
 // FUNCTION: fn_19023
-__forceinline CEnergyOrbEffect::~CEnergyOrbEffect() {
+inline CEnergyOrbEffect::~CEnergyOrbEffect() {
 }
 
 // OFFSET: 0x00B50E80
@@ -79,7 +79,7 @@ void CEnergyOrbEffect::Open() {
 
 // OFFSET: 0x00B51120
 // FUNCTION: fn_46103
-__forceinline void CEnergyOrbEffect::ConfigureParticle(CParticle* particle) {
+inline void CEnergyOrbEffect::ConfigureParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -135,7 +135,7 @@ void CEnergyOrbEffect::OnProcess() {
 
 // OFFSET: 0x00B514F0
 // FUNCTION: fn_46104
-__forceinline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
+inline void CEnergyOrbEffect::UpdateParticle(CParticle* particle) {
   if (particle) {
     if (particle->elapsedFrames <= 200) {
       ++particle->alpha;
@@ -191,7 +191,7 @@ void CEnergyOrbEffect::Render() {
 
 // OFFSET: 0x00B517B0
 // FUNCTION: fn_46105
-__forceinline void CEnergyOrbEffect::RenderParticle(CParticle* particle) {
+inline void CEnergyOrbEffect::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
