@@ -119,7 +119,7 @@ void CWindEffect::Render() {
 
 // OFFSET: 0x00730C70
 // FUNCTION: fn_46087
-__forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
+void CWindEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -204,7 +204,7 @@ __forceinline void CWindEffect::UpdateParticle(CParticle* particle) {
 
 // OFFSET: 0x007310E0
 // FUNCTION: fn_46088
-__forceinline void CWindEffect::RenderParticle(CParticle* particle) {
+void CWindEffect::RenderParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
