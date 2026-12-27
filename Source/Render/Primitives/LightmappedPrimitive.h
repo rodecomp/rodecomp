@@ -66,7 +66,7 @@ struct LightmappedPrimitive : LightmappedCommand {
 class LightmappedPrimitivePool {
 public:
   // INLINED
-  __forceinline LightmappedPrimitivePool() {
+  LightmappedPrimitivePool() {
     this->m_current = this->m_commands.begin();
   }
 
