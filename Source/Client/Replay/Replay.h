@@ -225,7 +225,7 @@ public:
 
   // OFFSET: 0x00B83820
   // FUNCTION: fn_46524
-  __forceinline ReplayFileList()
+  inline ReplayFileList()
       : replay(nullptr),
         path(),
         pathEnabled(true),
