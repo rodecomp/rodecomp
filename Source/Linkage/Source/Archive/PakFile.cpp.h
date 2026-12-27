@@ -32,7 +32,8 @@ constexpr myGPack::PakEntry* std::allocator<myGPack::PakEntry>::allocate(const s
 #include <algorithm>
 #include <cstring>
 #include <zlib.h>
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+extern template std::_Tree_find_result<std::_Tree_node<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,void *>*> std::_Tree<std::_Tset_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,0> >::_Find_lower_bound<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >&) const;
 
 template <>
 // OFFSET: 0x005F7150
