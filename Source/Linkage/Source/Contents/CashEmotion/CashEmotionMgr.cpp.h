@@ -174,7 +174,7 @@ template std::size_t std::unordered_map<std::string, CashEmotionCommand*>::_Myba
 template __forceinline std::size_t std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Desired_grow_bucket_count(const std::size_t) const noexcept;
 template __forceinline void std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Rehash_for_1();
 template std::string fmt::format<int&>(fmt::format_string<int&>, int&);
-template __forceinline std::vector<CashEmotionEntry>::~vector();
+template std::vector<CashEmotionEntry>::~vector();
 template __forceinline void std::vector<CashEmotionEntry>::_Tidy() noexcept;
 
 template <>
