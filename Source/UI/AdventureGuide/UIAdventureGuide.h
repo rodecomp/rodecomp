@@ -32,7 +32,7 @@ class CUIQuest;
 
 class CUIAdventureGuide : public CUIFrameWnd {
 public:
-  __declspec(noinline) CUIAdventureGuide();
+  CUIAdventureGuide();
   ~CUIAdventureGuide() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -98,11 +98,7 @@ public:
 
 class CUIItem : public CUIPage {
 public:
-  // OFFSET: 0x009D9080
-  // FUNCTION: fn_14275
-  __declspec(noinline) explicit CUIItem()
-      : CUIPage(), itemList(nullptr), findButton(nullptr), navigationButton(nullptr), navigationTarget(), location(-1) {
-  }
+  explicit CUIItem();
   ~CUIItem() override;
 
   void OnCreate(int width, int height) override;
@@ -124,10 +120,7 @@ public:
 
 class CUIMonster : public CUIPage {
 public:
-  // OFFSET: 0x009D9220
-  // FUNCTION: fn_14277
-  __declspec(noinline) explicit CUIMonster() : CUIPage(), monsterList(nullptr), navigationButton(nullptr), navigationTarget() {
-  }
+  explicit CUIMonster();
   ~CUIMonster() override;
 
   void OnCreate(int width, int height) override;
@@ -147,10 +140,7 @@ public:
 
 class CUIQuest : public CUIPage {
 public:
-  // OFFSET: 0x009D9360
-  // FUNCTION: fn_14279
-  __declspec(noinline) explicit CUIQuest() : CUIPage(), questList(nullptr), findButton(nullptr), navigationButton(nullptr), navigationTarget() {
-  }
+  explicit CUIQuest();
   ~CUIQuest() override;
 
   void OnCreate(int width, int height) override;

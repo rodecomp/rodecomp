@@ -203,13 +203,6 @@ void CUIListBoxExItemSelector<AdventureGuide::CUITabInfo, Guide_Intro::Contents>
   }
 }
 
-// OFFSET: 0x009D8E30
-// FUNCTION: fn_14272
-CUIAdventureGuide::CUIAdventureGuide()
-    : background(nullptr), titleBar(nullptr), characterInfo(nullptr), titleText(nullptr), intro(nullptr), quest(nullptr), monster(nullptr), item(nullptr),
-      tabs(nullptr) {
-}
-
 template void CUIListBox<AdventureGuide::CUISubTab>::OnScroll(int position);
 template void CUIListBox<AdventureGuide::CUITab>::OnScroll(int position);
 
