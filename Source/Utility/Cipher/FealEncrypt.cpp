@@ -1,5 +1,19 @@
 #include "Utility/Cipher/Feal.h"
 
+unsigned char FealRotate2(unsigned char value);
+
+// OFFSET: 0x00B0C4A0
+// FUNCTION: fn_18402
+unsigned char FealS0(unsigned char a, unsigned char b) {
+  return FealRotate2(static_cast<unsigned char>(a + b));
+}
+
+// OFFSET: 0x00B0C4C0
+// FUNCTION: fn_18403
+unsigned char FealS1(unsigned char a, unsigned char b) {
+  return FealRotate2(static_cast<unsigned char>(a + 1 + b));
+}
+
 // OFFSET: 0x00B0BDD0
 // FUNCTION: fn_18399
 void StoreLittleEndian32(unsigned int value, unsigned char* bytes) {

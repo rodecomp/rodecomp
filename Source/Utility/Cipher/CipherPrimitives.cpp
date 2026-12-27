@@ -1,5 +1,8 @@
 #include "Utility/Cipher/Feal.h"
 
+unsigned char FealS0(unsigned char a, unsigned char b);
+unsigned char FealS1(unsigned char a, unsigned char b);
+
 #include <cstdlib>
 #include <cstring>
 
@@ -1612,18 +1615,6 @@ unsigned char FealRotate2(unsigned char value) {
     g_fealRotateTableDirty = 0;
   }
   return g_fealRotateTable[value];
-}
-
-// OFFSET: 0x00B0C4A0
-// FUNCTION: fn_18402
-__declspec(noinline) unsigned char FealS0(unsigned char a, unsigned char b) {
-  return FealRotate2(static_cast<unsigned char>(a + b));
-}
-
-// OFFSET: 0x00B0C4C0
-// FUNCTION: fn_18403
-__declspec(noinline) unsigned char FealS1(unsigned char a, unsigned char b) {
-  return FealRotate2(static_cast<unsigned char>(a + 1 + b));
 }
 
 // OFFSET: 0x00B11070
