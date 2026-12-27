@@ -86,8 +86,8 @@ constexpr auto std::vector<int,std::allocator<int> >::erase(const_iterator _Firs
 }
 
 #include <vector>
-template __declspec(noinline) C3dActor** std::allocator<C3dActor*>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<C3dActor*>::_Change_array(C3dActor** const, const std::size_t, const std::size_t);
+extern template C3dActor** std::allocator<C3dActor*>::allocate(const std::size_t);
+extern template void std::vector<C3dActor*>::_Change_array(C3dActor** const, const std::size_t, const std::size_t);
 
 
 template <>
