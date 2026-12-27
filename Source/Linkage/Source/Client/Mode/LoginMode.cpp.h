@@ -5,7 +5,7 @@
 extern template void std::string::reserve(std::string::size_type);
 #include <vector>
 
-template __forceinline void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
+template void std::vector<int>::_Change_array(int* const, const std::size_t, const std::size_t);
 #include "Client/Mode/CLoginMode.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/ModeMessage.h"
@@ -112,7 +112,7 @@ template __forceinline void std::vector<int>::_Change_array(int* const, const st
 #include <new>
 #include <random>
 #include <timeapi.h>
-template __declspec(noinline) unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
+template unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
 
 template <>
 // OFFSET: 0x00D8C850
