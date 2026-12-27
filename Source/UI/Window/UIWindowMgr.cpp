@@ -1648,7 +1648,7 @@ static std::vector<unsigned char> MakeReplayChunk(int tag, const std::vector<uns
 }
 
 // INLINED
-static __forceinline void AppendReplayChunk(std::vector<unsigned char>& data, const std::vector<unsigned char>& chunk) {
+static void AppendReplayChunk(std::vector<unsigned char>& data, const std::vector<unsigned char>& chunk) {
   data.insert(data.end(), chunk.begin(), chunk.end());
 }
 
