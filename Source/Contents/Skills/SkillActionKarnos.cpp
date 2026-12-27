@@ -1058,7 +1058,7 @@ static EfstActionRegistrar s_efstActionWindVeil{EFST_WIND_VEIL, NewAction<CEfstA
 
 struct SkillObjectActionRegistration {
   // INLINED
-  __forceinline SkillObjectActionRegistration(int skillId, std::function<CSkillObjectAction*()> factory) {
+  SkillObjectActionRegistration(int skillId, std::function<CSkillObjectAction*()> factory) {
     CSkillActionMgr::GetInstance()->RegisterSkillObjectAction(skillId, factory);
   }
 };
