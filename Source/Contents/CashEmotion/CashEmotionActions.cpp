@@ -5,6 +5,8 @@
 #include "Client/Mode/ModeMessage.h"
 #include "Contents/Tables/SimpleStringMgr.h"
 #include "UI/CashEmotion/UICashEmotionListWnd.h"
+#include "UI/CashEmotion/UICashEmotionPack.h"
+#include <fmt/core.h>
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Emotion/UIEmotionWnd.h"
@@ -168,4 +170,27 @@ void CCashEmotionMgr::HideSuggestions() {
   if (ChatWindow()) {
     ChatWindow()->ShowSuggestions(0);
   }
+}
+
+// OFFSET: 0x007CA100
+// FUNCTION: fn_09443
+std::string UICashEmotionPack::GetPriceText(int packId) {
+  const int price = g_cashEmotionMgr->GetPackPrice(packId);
+  if (price > 0) {
+    const char* format = g_simpleStringMgr->GetString("EMSG_PURCHASE_PRICE");
+    if (format) {
+      return fmt::format(format, price);
+    }
+
+    return std::to_string(price);
+  }
+
+  if (price == 0) {
+    const char* text = g_simpleStringMgr->GetString("EMSG_PURCHASE_FREE_PRICE");
+    if (text) {
+      return text;
+    }
+  }
+
+  return "";
 }

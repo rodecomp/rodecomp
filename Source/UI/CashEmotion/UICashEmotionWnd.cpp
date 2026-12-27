@@ -2951,25 +2951,3 @@ UICashEmotionPack_Unpurchase::~UICashEmotionPack_Unpurchase() = default;
 // FUNCTION: fn_52703
 UICashEmotionScrollBar::~UICashEmotionScrollBar() = default;
 
-// OFFSET: 0x007CA100
-// FUNCTION: fn_09443
-__declspec(noinline) std::string UICashEmotionPack::GetPriceText(int packId) {
-  const int price = g_cashEmotionMgr->GetPackPrice(packId);
-  if (price > 0) {
-    const char* format = g_simpleStringMgr->GetString("EMSG_PURCHASE_PRICE");
-    if (format) {
-      return fmt::format(format, price);
-    }
-
-    return std::to_string(price);
-  }
-
-  if (price == 0) {
-    const char* text = g_simpleStringMgr->GetString("EMSG_PURCHASE_FREE_PRICE");
-    if (text) {
-      return text;
-    }
-  }
-
-  return "";
-}
