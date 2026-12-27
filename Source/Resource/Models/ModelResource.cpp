@@ -106,7 +106,7 @@ C3dNodeRes::~C3dNodeRes() {
 }
 
 // INLINED
-__forceinline C3dNodeResV1::C3dNodeResV1() = default;
+C3dNodeResV1::C3dNodeResV1() = default;
 // OFFSET: 0x00756A20
 // FUNCTION: fn_45858
 C3dNodeResV1::~C3dNodeResV1() = default;
@@ -370,7 +370,7 @@ void C3dGrannyModelRes::RebindMeshes(const C3dGrannyModelRes& target) {
 
 // OFFSET: 0x00759430
 // FUNCTION: fn_45846
-__forceinline GrannyTextureEntry* C3dGrannyModelRes::FindMaterialTexture(const granny_material* material) const {
+GrannyTextureEntry* C3dGrannyModelRes::FindMaterialTexture(const granny_material* material) const {
   const granny_texture* texture = GrannyGetMaterialTextureByType(material, 2);
   if (texture) {
     for (int index = 0; index < this->textureCount; ++index) {
@@ -386,7 +386,7 @@ __forceinline GrannyTextureEntry* C3dGrannyModelRes::FindMaterialTexture(const g
 
 // OFFSET: 0x00758B30
 // FUNCTION: fn_45844
-__forceinline void C3dGrannyModelRes::InitializeMesh(GrannyMeshEntry& entry, granny_mesh* mesh, granny_model_instance* instance) {
+void C3dGrannyModelRes::InitializeMesh(GrannyMeshEntry& entry, granny_mesh* mesh, granny_model_instance* instance) {
   entry.mesh = mesh;
   granny_skeleton* skeleton = GrannyGetSourceSkeleton(instance);
   entry.binding = GrannyNewMeshBinding(mesh, skeleton, skeleton);
@@ -619,7 +619,7 @@ __forceinline void GrannyAnimationLibrary::InitializeMesh(GrannyMeshEntry& entry
 
 // OFFSET: 0x00758CE0
 // FUNCTION: fn_45845
-__forceinline void GrannyAnimationLibrary::InstantiateModel(GrannyModelInstance* target, const granny_model* model) {
+void GrannyAnimationLibrary::InstantiateModel(GrannyModelInstance* target, const granny_model* model) {
   const int boneCount = model->skeleton->boneCount;
 
   if (this->maxBoneCount < boneCount) {
@@ -638,7 +638,7 @@ __forceinline void GrannyAnimationLibrary::InstantiateModel(GrannyModelInstance*
 
 // OFFSET: 0x00759840
 // FUNCTION: fn_45855
-__forceinline granny_animation* GrannyAnimationLibrary::LoadAnimation(const GrannyModelInstance* instance, char* name, const char* suffix) {
+granny_animation* GrannyAnimationLibrary::LoadAnimation(const GrannyModelInstance* instance, char* name, const char* suffix) {
   granny_animation* animation = nullptr;
   if (char* extension = std::strchr(name, '.')) {
     *extension = '\0';
