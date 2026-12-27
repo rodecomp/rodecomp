@@ -306,7 +306,7 @@ inline void CStormKickEffect::RotateActor() {
 
 // OFFSET: 0x00B7C440
 // FUNCTION: fn_46021
-__forceinline void CStormKickEffect::AdvanceStorm(CParticle* particle) {
+void CStormKickEffect::AdvanceStorm(CParticle* particle) {
   if (particle) {
     int alpha = particle->alpha;
     if (particle->elapsedFrames > 60 && this->id != EF_STORMKICK7) {
