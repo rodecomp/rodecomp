@@ -15,7 +15,7 @@
 
 // OFFSET: 0x009B43C0
 // FUNCTION: fn_13830
-__declspec(noinline) static void AppendLine(std::vector<std::string>& lines, const char* first, const char* last) {
+static void AppendLine(std::vector<std::string>& lines, const char* first, const char* last) {
   const std::string line(first, last);
   lines.push_back(line);
 }

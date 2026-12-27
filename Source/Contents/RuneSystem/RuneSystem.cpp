@@ -729,7 +729,7 @@ bool RuneSetData::IsRewardStep(int step) const {
 
 // OFFSET: 0x00767FF0
 // FUNCTION: fn_08151
-__declspec(noinline) bool CRuneSystemMgr::HasRequiredItems(int listId) {
+bool CRuneSystemMgr::HasRequiredItems(int listId) {
   const auto found = this->m_itemLists.find(listId);
   if (this->m_itemLists.end() == found) {
     return false;

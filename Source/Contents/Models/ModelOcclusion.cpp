@@ -4,7 +4,7 @@
 #include <cmath>
 // OFFSET: 0x00553850
 // FUNCTION: fn_02019
-__declspec(noinline) int Intersects(const segment3d& ray, const OrientedBounds& bounds) {
+int Intersects(const segment3d& ray, const OrientedBounds& bounds) {
   float entry = -999999.0f;
   float exit = 999999.0f;
   const vector3d offset = bounds.center - ray.origin;

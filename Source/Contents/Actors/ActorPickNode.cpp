@@ -36,7 +36,7 @@ bool CPathFinder::Walkable(int column, int row) const {
 
 // OFFSET: 0x00ADA690
 // FUNCTION: fn_17906
-__declspec(noinline) CActorPickNode::~CActorPickNode() {
+CActorPickNode::~CActorPickNode() {
   this->Clear();
 }
 

@@ -27,7 +27,7 @@ CParticle::CParticle(vector3d position, int flags) : flags(flags), position(posi
 
 // OFFSET: 0x00B3F950
 // FUNCTION: fn_18831
-__declspec(noinline) CParticle::~CParticle() {
+CParticle::~CParticle() {
 }
 
 // OFFSET: 0x00B3F990

@@ -120,7 +120,7 @@ void CChargingPierceEffect::SetCount(std::uint64_t count) {
 
 // OFFSET: 0x00703C70
 // FUNCTION: fn_46210
-__declspec(noinline) CEZ2STRParticle* CChargingPierceNewEffect::CreateParticle(const vector3d* position) {
+CEZ2STRParticle* CChargingPierceNewEffect::CreateParticle(const vector3d* position) {
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(position, 5));
   if (particle) {
     particle->Load(std::string("DRAGON_KNIGHT\\DK_CHARGINGPIERCE\\chargingpierce_cast2\\chargingpierce_cast2.str"));

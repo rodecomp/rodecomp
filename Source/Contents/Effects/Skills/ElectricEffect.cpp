@@ -62,7 +62,7 @@ CElectricEffect::CElectricEffect() : CEffect(EF_NONE) {
 
 // OFFSET: 0x00B4E7B0
 // FUNCTION: fn_45994
-__declspec(noinline) CElectricEffect::~CElectricEffect() {
+CElectricEffect::~CElectricEffect() {
 }
 
 // OFFSET: 0x00B4E890

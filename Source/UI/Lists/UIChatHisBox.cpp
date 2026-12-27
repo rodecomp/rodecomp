@@ -78,7 +78,7 @@ std::string UIChatHisBox::ResolvePlayerTags(const char* name) {
 
 // OFFSET: 0x0089C080
 // FUNCTION: fn_11581
-__declspec(noinline) void UIChatHisBox::RebuildHistory() {
+void UIChatHisBox::RebuildHistory() {
   this->Clear();
   this->ClearNaviLinks();
 

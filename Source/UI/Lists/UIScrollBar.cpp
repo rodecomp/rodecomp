@@ -1543,7 +1543,7 @@ void UIChatHisBox::ShiftNaviLinks() {
 
 // OFFSET: 0x0087CA70
 // FUNCTION: fn_11255
-__declspec(noinline) void UIChatHisBox::ClearNaviLinks() {
+void UIChatHisBox::ClearNaviLinks() {
   for (auto row = this->itemTags.begin(); row != this->itemTags.end();) {
     for (unsigned int index = 0; index < row->size(); ++index) {
       this->RemoveChild((*row)[index], 1);

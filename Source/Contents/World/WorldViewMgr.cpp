@@ -171,7 +171,7 @@ unsigned int CWorldViewMgr::FindWorld(int mapId) {
 
 // OFFSET: 0x00616C20
 // FUNCTION: fn_04377
-__declspec(noinline) void CWorldViewMgr::ResetSelection() {
+void CWorldViewMgr::ResetSelection() {
   this->selection.worldIndex = 0;
   this->selection.mapIndex = 0;
   this->selection.name.clear();

@@ -197,7 +197,7 @@ void UIRefiningWnd::DragAndDrop(int x, int y, std::intptr_t value) {
 
 // OFFSET: 0x007F52D0
 // FUNCTION: fn_09903
-__declspec(noinline) void UIRefiningWnd::Reset() {
+void UIRefiningWnd::Reset() {
   this->requestPending = 0;
   this->item = ITEM_INFO(0);
   this->selectedMaterial = -1;

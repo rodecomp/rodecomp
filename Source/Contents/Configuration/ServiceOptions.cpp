@@ -399,7 +399,7 @@ int FindServiceOptionId(const char* name) {
 
 // OFFSET: 0x006BFE60
 // FUNCTION: fn_06299
-__declspec(noinline) CGameSettingsMgr::CGameSettingsMgr() {
+CGameSettingsMgr::CGameSettingsMgr() {
 }
 
 // OFFSET: 0x006C01A0

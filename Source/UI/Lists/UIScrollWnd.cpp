@@ -181,7 +181,7 @@ bool UIScrollWnd::UpdateCached(int redraw) {
 
 // OFFSET: 0x009ACF80
 // FUNCTION: fn_13780
-__declspec(noinline) bool UIScrollWnd::UpdateChild(UIWindow* child, int redraw) {
+bool UIScrollWnd::UpdateChild(UIWindow* child, int redraw) {
   if (child->m_dirty == 1) {
     child->Paint();
     redraw = 1;

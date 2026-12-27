@@ -125,7 +125,7 @@ void UIEditCtrl::MoveCursorToEnd() {
 
 // OFFSET: 0x008550E0
 // FUNCTION: fn_10750
-__declspec(noinline) void UIEditCtrl::SnapLinkSelection(const std::string& prefix, const int& bytes) {
+void UIEditCtrl::SnapLinkSelection(const std::string& prefix, const int& bytes) {
   if (g_windowMgr.rodexComposeWnd && g_windowMgr.rodexComposeWnd->m_contents != g_windowMgr.GetHoverWindow()) {
     return;
   }

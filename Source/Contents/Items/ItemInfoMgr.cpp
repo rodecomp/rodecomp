@@ -130,7 +130,7 @@ bool CItemInfoMgr::Load() {
 
 // OFFSET: 0x00AE0270
 // FUNCTION: fn_17983
-static __declspec(noinline) std::string FormatItemInfoMessage(const char* format, ...) {
+static std::string FormatItemInfoMessage(const char* format, ...) {
   char buffer[2049];
   std::memset(buffer, 0, sizeof(buffer));
   va_list arguments;

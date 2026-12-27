@@ -44,7 +44,7 @@ CSpriteParticle::CSpriteParticle(vector3d position, int flags)
 
 // OFFSET: 0x00B40CA0
 // FUNCTION: fn_45983
-__declspec(noinline) CSpriteParticle::~CSpriteParticle() {
+CSpriteParticle::~CSpriteParticle() {
 }
 
 // OFFSET: 0x00B40D60

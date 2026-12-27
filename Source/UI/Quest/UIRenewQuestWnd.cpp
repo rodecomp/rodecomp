@@ -781,7 +781,7 @@ UIRenewQuestWnd::UIRenewQuestWnd()
 
 // OFFSET: 0x007FC120
 // FUNCTION: fn_48995
-__declspec(noinline) UIRenewQuestWnd::~UIRenewQuestWnd() {
+UIRenewQuestWnd::~UIRenewQuestWnd() {
   g_windowMgr.CloseWindow(WID_RENEWDETAILQUESTINFOWND);
 }
 

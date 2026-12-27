@@ -426,7 +426,7 @@ void CLensFlare::Init() {
 
 // OFFSET: 0x0075EA20
 // FUNCTION: fn_08051
-__declspec(noinline) void CLensFlare::Update(float unused, vector3d eye, vector3d target) {
+void CLensFlare::Update(float unused, vector3d eye, vector3d target) {
   this->m_position = g_weatherEffect.GetWindDirection();
   this->m_position.x += eye.x;
   this->m_position.z += eye.z;

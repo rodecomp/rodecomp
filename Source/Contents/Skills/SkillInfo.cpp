@@ -462,7 +462,7 @@ public:
 };
 
 struct DustExplosionSpawner {
-  __declspec(noinline) CEffect* operator()(int quadrant, const vector3d& position) const;
+  CEffect* operator()(int quadrant, const vector3d& position) const;
 };
 
 // INLINED

@@ -1060,7 +1060,7 @@ void UIAchListWnd::SetAchievements(std::map<int, AchievementInfo>* achievements,
 
 // OFFSET: 0x007B8C20
 // FUNCTION: fn_09251
-__declspec(noinline) void UIToolTipBitmapWnd::Set(const char* name, const char* text, int item) {
+void UIToolTipBitmapWnd::Set(const char* name, const char* text, int item) {
   if (text) {
     this->tooltip = std::string(text);
   }
