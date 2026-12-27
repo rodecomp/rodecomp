@@ -14,8 +14,8 @@ template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(c
 template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(const std::size_t);
 template void std::vector<unsigned char>::_Change_array(unsigned char* const, const std::size_t, const std::size_t);
 extern template void std::string::reserve(std::size_t);
-template __declspec(noinline) void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
-template __declspec(noinline) char** std::allocator<char*>::allocate(const std::size_t);
+extern template void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
+extern template char** std::allocator<char*>::allocate(const std::size_t);
 template __declspec(noinline) void std::list<int>::push_back(const int&);
 
 // OFFSET: 0x006D3FB0
