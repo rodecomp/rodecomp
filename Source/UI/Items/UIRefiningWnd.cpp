@@ -278,22 +278,6 @@ static bool LacksItems(int required, const ITEM_INFO& item) {
   return required > item.quantity;
 }
 
-// INLINED
-static __forceinline int SelectedSuccessRate(const UIRefiningWnd* window) {
-  if (window->item.itemIndex <= 0) {
-    return 0;
-  }
-  const unsigned count = window->materials.size();
-  if (count == 0) {
-    return 0;
-  }
-  const int selected = window->selectedMaterial;
-  if (selected < 0 || count <= static_cast<unsigned>(selected)) {
-    return 0;
-  }
-  return window->materials[selected].successRate;
-}
-
 // OFFSET: 0x007F8E60
 // FUNCTION: fn_46574
 inline void UIRefining_BtnAgain::SetSuccess(unsigned char value) {
@@ -1278,10 +1262,24 @@ void UIRefiningWnd::Paint() {
       break;
     }
 
-    const std::string label = FormatOwnedString("%s %d%%", LookupMessage(MSI_SUCCESS), SelectedSuccessRate(this));
+    const auto selectedSuccessRate = [this]() -> int {
+      if (this->item.itemIndex <= 0) {
+        return 0;
+      }
+      const unsigned count = this->materials.size();
+      if (count == 0) {
+        return 0;
+      }
+      const int selected = this->selectedMaterial;
+      if (selected < 0 || count <= static_cast<unsigned>(selected)) {
+        return 0;
+      }
+      return this->materials[selected].successRate;
+    };
+    const std::string label = FormatOwnedString("%s %d%%", LookupMessage(MSI_SUCCESS), selectedSuccessRate());
     const int labelWidth = this->TextWidth(label.c_str(), 0, 0, 12, 1, 0);
 
-    const std::string percent = FormatOwnedString("%d%%", SelectedSuccessRate(this));
+    const std::string percent = FormatOwnedString("%d%%", selectedSuccessRate());
     const int percentWidth = this->TextWidth(percent.c_str(), 0, 0, 12, 1, 0);
 
     const int x = static_cast<int>((this->geometry.width - labelWidth) * 0.5);
