@@ -80,7 +80,7 @@ CWorldViewMgr::~CWorldViewMgr() {
 
 // OFFSET: 0x00617880
 // FUNCTION: fn_46323
-__forceinline void CWorldViewMgr::ScaleArea(int* area, int topOffset, int textureWidth, int textureHeight) {
+void CWorldViewMgr::ScaleArea(int* area, int topOffset, int textureWidth, int textureHeight) {
   if (!area) {
     return;
   }
