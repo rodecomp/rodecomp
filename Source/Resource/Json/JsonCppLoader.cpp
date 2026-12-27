@@ -209,7 +209,7 @@ bool JsonCppLoader::Load(const std::vector<unsigned char>& buffer, bool bson) {
 
 // OFFSET: 0x004F3DF0
 // FUNCTION: fn_00488
-__declspec(noinline) bool JsonCppLoader::LoadBson(const std::vector<unsigned char>& buffer) {
+bool JsonCppLoader::LoadBson(const std::vector<unsigned char>& buffer) {
   if (buffer.empty()) {
     this->Fail("비어있는 버퍼가 전달되었습니다.");
     return false;
@@ -227,7 +227,7 @@ __declspec(noinline) bool JsonCppLoader::LoadBson(const std::vector<unsigned cha
 
 // OFFSET: 0x004F4040
 // FUNCTION: fn_00490
-__declspec(noinline) bool JsonCppLoader::LoadJson(const std::vector<unsigned char>& buffer) {
+bool JsonCppLoader::LoadJson(const std::vector<unsigned char>& buffer) {
   if (buffer.empty()) {
     this->Fail("비어있는 버퍼가 전달되었습니다.");
     return false;
@@ -390,7 +390,7 @@ bool JsonCppLoader::GetMapStringIntVectorValue(const jsoncons::json& node, const
 
 // OFFSET: 0x00509D40
 // FUNCTION: fn_00892
-__declspec(noinline) bool JsonCppLoader::GetIntVectorValue(const jsoncons::json& node, const std::string& key, std::vector<int>* out) {
+bool JsonCppLoader::GetIntVectorValue(const jsoncons::json& node, const std::string& key, std::vector<int>* out) {
   jsoncons::json value = this->GetValue(key, node, jsoncons::json_type::array_value);
   if (value.is_null() == true) {
     this->Fail("key 에 해당하는 데이터를 찾지 못했습니다. (keyName : %s)", key.c_str());

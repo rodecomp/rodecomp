@@ -2070,7 +2070,7 @@ int CPc::MapMotion(int motion) {
 
 // OFFSET: 0x00DAA2E0
 // FUNCTION: fn_22570
-__declspec(noinline) void CGrannyPc::ReleaseMeshes() {
+void CGrannyPc::ReleaseMeshes() {
   for (int i = 0; i < 20; ++i) {
     if (this->controls[i]) {
       this->controls[i] = nullptr;
@@ -2325,7 +2325,7 @@ int CPc::GetMotionFrameCount(int state) {
 
 // OFFSET: 0x00DAAD80
 // FUNCTION: fn_22577
-__declspec(noinline) int CPc::JobActionBase(int state) {
+int CPc::JobActionBase(int state) {
   int base = 0;
   switch (state) {
     case ST_BEGIN_SKILL:

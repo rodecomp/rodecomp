@@ -1597,7 +1597,7 @@ unsigned int FealCombineSubkeys(const unsigned int* subkeys) {
 
 // OFFSET: 0x00B0C440
 // FUNCTION: fn_18401
-__declspec(noinline) unsigned char FealRotate2(unsigned char value) {
+unsigned char FealRotate2(unsigned char value) {
   if (g_fealRotateTableDirty) {
     int low = 0;
     int high = 0;
