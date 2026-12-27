@@ -24,7 +24,7 @@ static void TickLiveSlots(EffectPrimitiveSlot* slots) {
 namespace {
   // INLINED
   template <typename Retarget>
-  __forceinline void StepTowardAngle(float& angle, float target, float step, Retarget retarget) {
+  inline void StepTowardAngle(float& angle, float target, float step, Retarget retarget) {
     const float difference = angle - target;
 
     if (difference < 180.0f && difference >= 0.0f) {
@@ -49,7 +49,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void WrapAngle(float& angle) {
+  inline void WrapAngle(float& angle) {
     if (angle < 0.0f) {
       angle += 360.0f;
     }
@@ -60,7 +60,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void MoveWanderingSlot(EffectPrimitiveSlot& slot) {
+  inline void MoveWanderingSlot(EffectPrimitiveSlot& slot) {
     const float* angles = slot.height;
     const float speed = slot.maxHeight;
     slot.vecBPre.x += speed * g_cosTable[static_cast<int>(angles[2])];
