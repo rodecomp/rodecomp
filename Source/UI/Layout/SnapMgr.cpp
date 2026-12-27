@@ -411,7 +411,7 @@ void SnapObject::MoveBranch(int dx, int dy, int side) {
 
 // OFFSET: 0x007E2F20
 // FUNCTION: fn_51555
-__forceinline bool CSnapMgr::AtTop(SnapObject* object) {
+bool CSnapMgr::AtTop(SnapObject* object) {
   int up = 0;
   object->AccumulateHeight(up, snapTop);
   return object->window->geometry.y + object->window->geometry.height - up == 0;
@@ -419,7 +419,7 @@ __forceinline bool CSnapMgr::AtTop(SnapObject* object) {
 
 // OFFSET: 0x007E2EE0
 // FUNCTION: fn_51552
-__forceinline bool CSnapMgr::AtBottom(SnapObject* object, int dy) {
+bool CSnapMgr::AtBottom(SnapObject* object, int dy) {
   int down = 0;
   object->AccumulateHeight(down, 3);
   return object->window->geometry.y - dy + down == g_renderer->viewport.height;
