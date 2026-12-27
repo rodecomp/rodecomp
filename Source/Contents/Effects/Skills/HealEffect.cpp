@@ -672,13 +672,13 @@ static __forceinline void RenderStripParticle(CParticle* particle) {
 
 // OFFSET: 0x00B69D30
 // FUNCTION: fn_46264
-__forceinline void CHealEffect::RenderColumn(CParticle* particle) {
+void CHealEffect::RenderColumn(CParticle* particle) {
   RenderStripParticle(particle);
 }
 
 // OFFSET: 0x00B69DB0
 // FUNCTION: fn_46265
-__forceinline void CHealEffect::RenderCone(CParticle* particle) {
+void CHealEffect::RenderCone(CParticle* particle) {
   RenderStripParticle(particle);
 }
 
