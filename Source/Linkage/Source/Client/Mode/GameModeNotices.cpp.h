@@ -138,7 +138,7 @@ template void std::vector<std::string>::_Change_array(std::string* const, const 
 #include "Linkage/Source/UI/Edit/StringVectorGrowth.h"
 
 template std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
-template __declspec(noinline) void std::vector<char>::_Buy_raw(size_type);
+extern template void std::vector<char>::_Buy_raw(size_type);
 
 template <>
 // OFFSET: 0x00D521C0
