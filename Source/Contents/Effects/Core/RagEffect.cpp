@@ -220,19 +220,11 @@ static bool HasTint(const CRenderObject& parent) {
 }
 
 // INLINED
-static __forceinline void SetBlendedTint(CRenderObject& target, const CRenderObject& parent, const vector3d& color) {
+static inline void SetBlendedTint(CRenderObject& target, const CRenderObject& parent, const vector3d& color) {
   target.SetColor(
     -1, static_cast<int>(parent.render.targetTintChannels.red + color.x) >> 1, static_cast<int>(parent.render.targetTintChannels.green + color.y) >> 1,
     static_cast<int>(parent.render.targetTintChannels.blue + color.z) >> 1
   );
-}
-
-// INLINED
-static __forceinline void SendAfterimageColor(CGameObject& target, CRagEffect& sender, const vector3d& color) {
-  const int red = static_cast<int>(color.x);
-  const int green = static_cast<int>(color.y);
-  const int blue = static_cast<int>(color.z);
-  target.SendMsg(&sender, 0, red, green, blue, 0, 0, 0);
 }
 
 // OFFSET: 0x00C11C60
@@ -7596,28 +7588,6 @@ void CRagEffect::TexturedQuadRing(std::int16_t baseAlpha, const char* name, char
   }
 }
 
-// INLINED
-static __forceinline void LaunchTwinkleRing(CRagEffect& effect, const char* name, char level) {
-  effect.lastPrim = effect.LaunchEffectPrim(PP_COLOR_PANEL, vector3d{0.0f, 0.0f, 0.0f});
-  effect.lastPrim->renderFlag = 0;
-  effect.lastPrim->renderFlag |= 1u;
-  effect.lastPrim->renderFlag |= 5u;
-  effect.lastPrim->duration = effect.duration;
-  effect.lastPrim->textures = new CTexture*[effect.lastPrim->totalTexture];
-  effect.lastPrim->textures[0] = g_texMgr.Load(name, 0, false, true, false);
-  effect.lastPrim->size = 1.0f;
-  for (int i = 0; i < 4; ++i) {
-    effect.lastPrim->slots[i].life = 1;
-    effect.lastPrim->slots[i].process = i * -20;
-    effect.lastPrim->slots[i].fullDisplayAngle = static_cast<std::int16_t>(ClampedRandom(360));
-    effect.lastPrim->slots[i].maxHeight = 10.0f;
-    effect.lastPrim->slots[i].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
-    effect.lastPrim->slots[i].alphaB = 100;
-    effect.lastPrim->slots[i].height[4] = 10.0f;
-    effect.lastPrim->slots[i].height[3] = static_cast<float>(i);
-    effect.lastPrim->slots[i].height[5] = static_cast<float>(level);
-  }
-}
 
 // OFFSET: 0x00C704E0
 // FUNCTION: fn_20312
@@ -7626,11 +7596,47 @@ void CRagEffect::TexturedTwinkleRing(const char* name, char level) {
   this->placement.position = parent.placement.position;
 
   if (this->stateCnt == 0) {
-    LaunchTwinkleRing(*this, name, level);
+    this->lastPrim = this->LaunchEffectPrim(PP_COLOR_PANEL, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = 0;
+    this->lastPrim->renderFlag |= 1u;
+    this->lastPrim->renderFlag |= 5u;
+    this->lastPrim->duration = this->duration;
+    this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
+    this->lastPrim->textures[0] = g_texMgr.Load(name, 0, false, true, false);
+    this->lastPrim->size = 1.0f;
+    for (int i = 0; i < 4; ++i) {
+      this->lastPrim->slots[i].life = 1;
+      this->lastPrim->slots[i].process = i * -20;
+      this->lastPrim->slots[i].fullDisplayAngle = static_cast<std::int16_t>(ClampedRandom(360));
+      this->lastPrim->slots[i].maxHeight = 10.0f;
+      this->lastPrim->slots[i].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
+      this->lastPrim->slots[i].alphaB = 100;
+      this->lastPrim->slots[i].height[4] = 10.0f;
+      this->lastPrim->slots[i].height[3] = static_cast<float>(i);
+      this->lastPrim->slots[i].height[5] = static_cast<float>(level);
+    }
   }
 
   if (this->stateCnt == 10) {
-    LaunchTwinkleRing(*this, name, level);
+    this->lastPrim = this->LaunchEffectPrim(PP_COLOR_PANEL, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = 0;
+    this->lastPrim->renderFlag |= 1u;
+    this->lastPrim->renderFlag |= 5u;
+    this->lastPrim->duration = this->duration;
+    this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
+    this->lastPrim->textures[0] = g_texMgr.Load(name, 0, false, true, false);
+    this->lastPrim->size = 1.0f;
+    for (int i = 0; i < 4; ++i) {
+      this->lastPrim->slots[i].life = 1;
+      this->lastPrim->slots[i].process = i * -20;
+      this->lastPrim->slots[i].fullDisplayAngle = static_cast<std::int16_t>(ClampedRandom(360));
+      this->lastPrim->slots[i].maxHeight = 10.0f;
+      this->lastPrim->slots[i].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
+      this->lastPrim->slots[i].alphaB = 100;
+      this->lastPrim->slots[i].height[4] = 10.0f;
+      this->lastPrim->slots[i].height[3] = static_cast<float>(i);
+      this->lastPrim->slots[i].height[5] = static_cast<float>(level);
+    }
   }
 }
 
@@ -7729,44 +7735,6 @@ void CRagEffect::TetraVortexPillar(char kind) {
   this->lastPrim->slots[0].flag1[4] = kind;
 }
 
-// INLINED
-static __forceinline void LaunchFireballVolley(CRagEffect& effect, int turn, int shade, int fade) {
-  g_modeMgr.GetGameMode();
-  effect.lastPrim = effect.LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-  effect.lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
-  effect.lastPrim->duration = 20;
-  effect.lastPrim->pattern |= 0x120u;
-  effect.lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
-  effect.lastPrim->Face(effect.deltaPos.x, effect.deltaPos.z);
-  if (turn != 0) {
-    effect.lastPrim->render.angle = effect.lastPrim->render.angle + static_cast<float>(turn);
-    if (effect.lastPrim->render.angle < 0.0f) {
-      effect.lastPrim->render.angle = effect.lastPrim->render.angle + 360.0f;
-    }
-
-    if (effect.lastPrim->render.angle >= 360.0f) {
-      effect.lastPrim->render.angle = effect.lastPrim->render.angle - 360.0f;
-    }
-  }
-
-  effect.lastPrim->longitude = -effect.lastPrim->render.angle;
-  effect.lastPrim->render.angle = 180.0f - effect.lastPrim->render.angle;
-  if (effect.lastPrim->render.angle < 0.0f) {
-    effect.lastPrim->render.angle = effect.lastPrim->render.angle + 360.0f;
-  }
-
-  effect.lastPrim->speed = -(effect.lastPrim->CalcDist(effect.deltaPos.x, effect.deltaPos.z) / effect.lastPrim->duration);
-  effect.lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(effect.lastPrim->longitude)));
-  effect.lastPrim->size = 1.0f;
-  effect.lastPrim->animSpeed = 1;
-  effect.lastPrim->red = shade;
-  effect.lastPrim->green = shade;
-  effect.lastPrim->blue = 255;
-  effect.lastPrim->alpha = static_cast<float>((fade - effect.stateCnt) * 40);
-  effect.lastPrim->SetSpriteName("이팩트\\fireball.spr");
-  effect.lastPrim->SetActionName("이팩트\\fireball.act");
-  effect.lastPrim->InitSegment();
-}
 
 // OFFSET: 0x00C721A0
 // FUNCTION: fn_20323
@@ -7776,15 +7744,117 @@ void CRagEffect::BlueFireballVolley() {
   }
 
   if (this->stateCnt == 0 || this->stateCnt == 1 || this->stateCnt == 2 || this->stateCnt == 3) {
-    LaunchFireballVolley(*this, 0, 55, 5);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (0 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(0);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 55;
+    this->lastPrim->green = 55;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((5 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 
   if (this->stateCnt == 6 || this->stateCnt == 7 || this->stateCnt == 8 || this->stateCnt == 9) {
-    LaunchFireballVolley(*this, -5, 30, 11);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (-5 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(-5);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 30;
+    this->lastPrim->green = 30;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((11 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 
   if (this->stateCnt == 12 || this->stateCnt == 13 || this->stateCnt == 14 || this->stateCnt == 15) {
-    LaunchFireballVolley(*this, 5, 5, 17);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (5 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(5);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 5;
+    this->lastPrim->green = 5;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((17 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 }
 
@@ -7796,15 +7866,117 @@ void CRagEffect::PaleFireballVolley() {
   }
 
   if (this->stateCnt == 0 || this->stateCnt == 1 || this->stateCnt == 2 || this->stateCnt == 3) {
-    LaunchFireballVolley(*this, 0, 155, 5);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (0 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(0);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 155;
+    this->lastPrim->green = 155;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((5 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 
   if (this->stateCnt == 6 || this->stateCnt == 7 || this->stateCnt == 8 || this->stateCnt == 9) {
-    LaunchFireballVolley(*this, -5, 130, 11);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (-5 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(-5);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 130;
+    this->lastPrim->green = 130;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((11 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 
   if (this->stateCnt == 12 || this->stateCnt == 13 || this->stateCnt == 14 || this->stateCnt == 15) {
-    LaunchFireballVolley(*this, 5, 105, 17);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->renderFlag = RSF_ALPHA | RSF_CUSTOM_BLEND;
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (5 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(5);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 105;
+    this->lastPrim->green = 105;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((17 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 }
 
@@ -9169,7 +9341,7 @@ void CRagEffect::SpawnBlurAfterimage() {
       blur = new CBlurPC(static_cast<CPc*>(this->parent));
     }
 
-    SendAfterimageColor(*blur, *this, this->placement.position);
+    blur->SendMsg(this, 0, static_cast<int>(this->placement.position.x), static_cast<int>(this->placement.position.y), static_cast<int>(this->placement.position.z), 0, 0, 0);
     WorldObjects().push_back(blur);
   }
 }
@@ -9201,7 +9373,7 @@ void CRagEffect::SpawnHallucinationOnce() {
   }
 
   CHalluPC* hallu = new CHalluPC(static_cast<CPc*>(this->parent));
-  SendAfterimageColor(*hallu, *this, this->placement.position);
+  hallu->SendMsg(this, 0, static_cast<int>(this->placement.position.x), static_cast<int>(this->placement.position.y), static_cast<int>(this->placement.position.z), 0, 0, 0);
   CRenderObject* object = hallu;
   WorldObjects().push_back(object);
 }
@@ -9245,7 +9417,11 @@ void CRagEffect::SpawnHallucinationTrail() {
 // FUNCTION: fn_20084
 void CRagEffect::SpawnActorHallucination() {
   if (HasTint(*this->parent)) {
-    SetBlendedTint(*this->parent, *this->parent, this->placement.position);
+    this->parent->SetColor(
+      -1, static_cast<int>(this->parent->render.targetTintChannels.red + this->placement.position.x) >> 1,
+      static_cast<int>(this->parent->render.targetTintChannels.green + this->placement.position.y) >> 1,
+      static_cast<int>(this->parent->render.targetTintChannels.blue + this->placement.position.z) >> 1
+    );
     if (this->stateCnt == 9998) {
       this->stateCnt = 0;
     } else if (this->stateCnt % 20 != 0) {
@@ -9254,11 +9430,19 @@ void CRagEffect::SpawnActorHallucination() {
 
     if (!g_session.IsPlayerJob(static_cast<CGameActor*>(this->parent)->GetEffectiveJob(-1))) {
       CRenderObject* hallu = new CHalluNPC(static_cast<CGameActor*>(this->parent));
-      SetBlendedTint(*hallu, *this->parent, this->placement.position);
+      hallu->SetColor(
+        -1, static_cast<int>(this->parent->render.targetTintChannels.red + this->placement.position.x) >> 1,
+        static_cast<int>(this->parent->render.targetTintChannels.green + this->placement.position.y) >> 1,
+        static_cast<int>(this->parent->render.targetTintChannels.blue + this->placement.position.z) >> 1
+      );
       WorldObjects().push_back(hallu);
     } else {
       CRenderObject* hallu = new CHalluPC(static_cast<CPc*>(this->parent));
-      SetBlendedTint(*hallu, *this->parent, this->placement.position);
+      hallu->SetColor(
+        -1, static_cast<int>(this->parent->render.targetTintChannels.red + this->placement.position.x) >> 1,
+        static_cast<int>(this->parent->render.targetTintChannels.green + this->placement.position.y) >> 1,
+        static_cast<int>(this->parent->render.targetTintChannels.blue + this->placement.position.z) >> 1
+      );
       WorldObjects().push_back(hallu);
     }
     return;
@@ -9277,11 +9461,11 @@ void CRagEffect::SpawnActorHallucination() {
 
   if (!g_session.IsPlayerJob(static_cast<CGameActor*>(this->parent)->GetEffectiveJob(-1))) {
     CRenderObject* hallu = new CHalluNPC(static_cast<CGameActor*>(this->parent));
-    SendAfterimageColor(*hallu, *this, this->placement.position);
+    hallu->SendMsg(this, 0, static_cast<int>(this->placement.position.x), static_cast<int>(this->placement.position.y), static_cast<int>(this->placement.position.z), 0, 0, 0);
     WorldObjects().push_back(hallu);
   } else {
     CRenderObject* hallu = new CHalluPC(static_cast<CPc*>(this->parent));
-    SendAfterimageColor(*hallu, *this, this->placement.position);
+    hallu->SendMsg(this, 0, static_cast<int>(this->placement.position.x), static_cast<int>(this->placement.position.y), static_cast<int>(this->placement.position.z), 0, 0, 0);
     WorldObjects().push_back(hallu);
   }
 }
@@ -12108,43 +12292,6 @@ void CRagEffect::StoneWall() {
   }
 }
 
-// INLINED
-static __forceinline void LaunchTintedFireballVolley(CRagEffect& effect, int turn, int red, int green, int blue, int fade) {
-  g_modeMgr.GetGameMode();
-  effect.lastPrim = effect.LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
-  effect.lastPrim->duration = 20;
-  effect.lastPrim->pattern |= 0x120u;
-  effect.lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
-  effect.lastPrim->Face(effect.deltaPos.x, effect.deltaPos.z);
-  if (turn != 0) {
-    effect.lastPrim->render.angle = effect.lastPrim->render.angle + static_cast<float>(turn);
-    if (effect.lastPrim->render.angle < 0.0f) {
-      effect.lastPrim->render.angle = effect.lastPrim->render.angle + 360.0f;
-    }
-
-    if (effect.lastPrim->render.angle >= 360.0f) {
-      effect.lastPrim->render.angle = effect.lastPrim->render.angle - 360.0f;
-    }
-  }
-
-  effect.lastPrim->longitude = -effect.lastPrim->render.angle;
-  effect.lastPrim->render.angle = 180.0f - effect.lastPrim->render.angle;
-  if (effect.lastPrim->render.angle < 0.0f) {
-    effect.lastPrim->render.angle = effect.lastPrim->render.angle + 360.0f;
-  }
-
-  effect.lastPrim->speed = -(effect.lastPrim->CalcDist(effect.deltaPos.x, effect.deltaPos.z) / effect.lastPrim->duration);
-  effect.lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(effect.lastPrim->longitude)));
-  effect.lastPrim->size = 1.0f;
-  effect.lastPrim->animSpeed = 1;
-  effect.lastPrim->red = red;
-  effect.lastPrim->green = green;
-  effect.lastPrim->blue = blue;
-  effect.lastPrim->alpha = static_cast<float>((fade - effect.stateCnt) * 40);
-  effect.lastPrim->SetSpriteName("이팩트\\fireball.spr");
-  effect.lastPrim->SetActionName("이팩트\\fireball.act");
-  effect.lastPrim->InitSegment();
-}
 
 // OFFSET: 0x00C13D80
 // FUNCTION: fn_20045
@@ -12154,15 +12301,114 @@ void CRagEffect::ShadedFireballVolley() {
   }
 
   if (this->stateCnt == 0 || this->stateCnt == 1 || this->stateCnt == 2 || this->stateCnt == 3) {
-    LaunchTintedFireballVolley(*this, 0, 155, 155, 255, 5);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (0 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(0);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 155;
+    this->lastPrim->green = 155;
+    this->lastPrim->blue = 255;
+    this->lastPrim->alpha = static_cast<float>((5 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 
   if (this->stateCnt == 6 || this->stateCnt == 7 || this->stateCnt == 8 || this->stateCnt == 9) {
-    LaunchTintedFireballVolley(*this, -5, 155, 255, 155, 11);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (-5 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(-5);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 155;
+    this->lastPrim->green = 255;
+    this->lastPrim->blue = 155;
+    this->lastPrim->alpha = static_cast<float>((11 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 
   if (this->stateCnt == 12 || this->stateCnt == 13 || this->stateCnt == 14 || this->stateCnt == 15) {
-    LaunchTintedFireballVolley(*this, 5, 255, 155, 155, 17);
+    g_modeMgr.GetGameMode();
+    this->lastPrim = this->LaunchEffectPrim(PP_3DPARTICLE, vector3d{0.0f, 0.0f, 0.0f});
+    this->lastPrim->duration = 20;
+    this->lastPrim->pattern |= 0x120u;
+    this->lastPrim->deltaPos2 = {0.0f, -15.0f, 0.0f};
+    this->lastPrim->Face(this->deltaPos.x, this->deltaPos.z);
+    if (5 != 0) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + static_cast<float>(5);
+      if (this->lastPrim->render.angle < 0.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+      }
+
+      if (this->lastPrim->render.angle >= 360.0f) {
+        this->lastPrim->render.angle = this->lastPrim->render.angle - 360.0f;
+      }
+    }
+
+    this->lastPrim->longitude = -this->lastPrim->render.angle;
+    this->lastPrim->render.angle = 180.0f - this->lastPrim->render.angle;
+    if (this->lastPrim->render.angle < 0.0f) {
+      this->lastPrim->render.angle = this->lastPrim->render.angle + 360.0f;
+    }
+
+    this->lastPrim->speed = -(this->lastPrim->CalcDist(this->deltaPos.x, this->deltaPos.z) / this->lastPrim->duration);
+    this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
+    this->lastPrim->size = 1.0f;
+    this->lastPrim->animSpeed = 1;
+    this->lastPrim->red = 255;
+    this->lastPrim->green = 155;
+    this->lastPrim->blue = 155;
+    this->lastPrim->alpha = static_cast<float>((17 - this->stateCnt) * 40);
+    this->lastPrim->SetSpriteName("이팩트\\fireball.spr");
+    this->lastPrim->SetActionName("이팩트\\fireball.act");
+    this->lastPrim->InitSegment();
   }
 }
 
