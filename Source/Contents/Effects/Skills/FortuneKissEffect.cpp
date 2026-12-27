@@ -30,7 +30,7 @@ void CFortuneKiss::Close() {
 
 // OFFSET: 0x00701650
 // FUNCTION: fn_46256
-__forceinline void CFortuneKiss::InitializeParticle(CParticle* particle) {
+void CFortuneKiss::InitializeParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -71,7 +71,7 @@ bool CFortuneKiss::IsAlive() {
 
 // OFFSET: 0x00701930
 // FUNCTION: fn_46257
-__forceinline void CFortuneKiss::UpdateParticle(CParticle* particle) {
+void CFortuneKiss::UpdateParticle(CParticle* particle) {
   if (particle) {
     ++this->angle;
     if (this->angle > 360) {
@@ -116,7 +116,7 @@ void CFortuneKiss::OnProcess() {
 
 // OFFSET: 0x00701B70
 // FUNCTION: fn_46258
-__forceinline void CFortuneKiss::RenderParticle(CParticle* particle) {
+void CFortuneKiss::RenderParticle(CParticle* particle) {
   if (particle) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
