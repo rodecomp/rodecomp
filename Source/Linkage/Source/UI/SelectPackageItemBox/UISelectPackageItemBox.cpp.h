@@ -72,23 +72,18 @@ constexpr std::vector<SelectPackageItemBox::CUITabInfo *, std::allocator<SelectP
   this->_Tidy();
 }
 
-// INLINED
-template <class Allocator, class Node>
-static __forceinline void FreePackageListNodes(Allocator& _Al, Node* _Head) noexcept {
-  _Head->_Prev->_Next = nullptr;
-  auto _Pnode = _Head->_Next;
-  for (Node* _Pnext; _Pnode; _Pnode = _Pnext) {
-    _Pnext = _Pnode->_Next;
-    Node::_Freenode(_Al, _Pnode);
-  }
-}
-
 // OFFSET: 0x00A6F380
 // FUNCTION: fn_16770
 template <>
 template <>
 __declspec(noinline) void std::_List_node<SelectPackageItemBox::CTabInfoData,void *>::_Free_non_head<std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > >(std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > & _Al, _Nodeptr _Head) noexcept {
-  FreePackageListNodes(_Al, _Head);
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
 }
 
 template <>
@@ -208,7 +203,14 @@ inline std::list<SelectPackageItemBox::CTabInfoData,std::allocator<SelectPackage
   auto& _Al = this->_Getal();
   auto& _My_data = this->_Mypair._Myval2;
   _My_data._Orphan_all();
-  FreePackageListNodes(_Al, _My_data._Myhead);
+  auto* _Head = _My_data._Myhead;
+  _Head->_Prev->_Next = nullptr;
+
+  _Node* _Pnode = _Head->_Next;
+  for (_Node* _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Node::_Freenode(_Al, _Pnode);
+  }
   _Node::_Freenode0(_Al, _My_data._Myhead);
 }
 
