@@ -6,7 +6,7 @@ constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char
 
 #include <string>
 
-template __declspec(noinline) void std::string::reserve(const std::size_t);
+extern template void std::string::reserve(const std::size_t);
 
 
 #include "Client/Application/ErrorDialog.h"
