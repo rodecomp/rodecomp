@@ -15,7 +15,7 @@
 
 namespace {
   // INLINED
-  __forceinline int Random(int range) {
+ int Random(int range) {
     if (range == 0) {
       return 0;
     }
@@ -37,7 +37,7 @@ namespace {
   }
 
   // INLINED
-  __forceinline void SetOffset(CParticle* particle, float x, float y, float z) {
+ void SetOffset(CParticle* particle, float x, float y, float z) {
     particle->offsetX = x;
     particle->offsetY = y;
     particle->offsetZ = z;
@@ -147,7 +147,7 @@ void CCloud::Render() {
 
 // OFFSET: 0x006FC0D0
 // FUNCTION: fn_46170
-__forceinline void CCloud::UpdateAlpha() {
+void CCloud::UpdateAlpha() {
   CParticle* particle = this->particle;
   const int frame = particle->elapsedFrames;
   if (frame < this->fadeInEnd) {
@@ -180,14 +180,14 @@ void CCloud::Drift() {
 
 // OFFSET: 0x006FC300
 // FUNCTION: fn_46171
-__forceinline void CCloud::UpdateScale() {
+void CCloud::UpdateScale() {
   this->phase = (this->phase + 1) % 360;
   this->particle->scale = this->baseScale * this->scaleAmplitude * g_sinTable[this->phase] + this->baseScale;
 }
 
 // OFFSET: 0x006FC350
 // FUNCTION: fn_46172
-__forceinline void CCloud::UpdateTransform() {
+void CCloud::UpdateTransform() {
   matrix scale;
   scale.SetScale(this->particle->scale, this->particle->scale, 1.0f);
   matrix rotation;
