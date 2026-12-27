@@ -278,39 +278,34 @@ void CSkill::SetRenderInfo(const float* box, float x, float y) {
   this->SetTlvert(x, y);
 }
 
-// INLINED
-static __forceinline void ShowModelImpl(CSkill* skill, const char* modelName) {
-  if (modelName == nullptr || skill->render.enabled == 0) {
+// OFFSET: 0x00E55320
+// FUNCTION: fn_24304
+void CSkill::ShowModel(const char* modelName) {
+  if (modelName == nullptr || this->render.enabled == 0) {
     return;
   }
 
-  skill->ReleaseModel();
+  this->ReleaseModel();
   const vector3d diffuse{0.5f, 0.7f, 0.5f};
   const vector3d white{1.0f, 1.0f, 1.0f};
   const vector3d ambient{0.5f, 0.5f, 0.5f};
   auto* resource = static_cast<C3dModelRes*>(ResourceMgr::Instance().Load(modelName));
   if (resource->major == 1) {
-    skill->m_model = new C3dActorV1;
+    this->m_model = new C3dActorV1;
   } else if (resource->major == 2) {
-    skill->m_model = new C3dActorV2;
+    this->m_model = new C3dActorV2;
   }
 
-  skill->m_model->CopyVolumes(resource->volumes);
-  skill->m_model->SetSpeed(1.0f);
-  const vector3d position = skill->placement.position;
-  skill->m_model->SetPosition(position);
-  skill->m_model->Assign(*resource);
-  skill->m_model->Animate(3.0);
-  skill->m_model->occlusionEnabled = 0;
-  skill->m_model->playback = 0;
-  skill->m_model->Prepare(&diffuse.x, &white.x, &ambient.x);
-  g_modeMgr.GetGameMode()->scene->spatial.InsertModelAfter(skill->m_model, 0);
-}
-
-// OFFSET: 0x00E55320
-// FUNCTION: fn_24304
-void CSkill::ShowModel(const char* modelName) {
-  ShowModelImpl(this, modelName);
+  this->m_model->CopyVolumes(resource->volumes);
+  this->m_model->SetSpeed(1.0f);
+  const vector3d position = this->placement.position;
+  this->m_model->SetPosition(position);
+  this->m_model->Assign(*resource);
+  this->m_model->Animate(3.0);
+  this->m_model->occlusionEnabled = 0;
+  this->m_model->playback = 0;
+  this->m_model->Prepare(&diffuse.x, &white.x, &ambient.x);
+  g_modeMgr.GetGameMode()->scene->spatial.InsertModelAfter(this->m_model, 0);
 }
 
 // OFFSET: 0x00E51BD0
@@ -544,12 +539,12 @@ void CSkill::SendMsg(
     case UNT_VERDURETRAP:
       this->m_effectId = EF_SANDMAN;
       this->render.trackBounds = 0;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_ELECTRICSHOCKER:
       this->m_effectId = EF_CLAYMORE;
       this->render.trackBounds = 0;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       if (!this->HasId(EF_SHOCKWAVE)) {
         this->LaunchEffect(EF_SHOCKWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
@@ -558,12 +553,12 @@ void CSkill::SendMsg(
     case UNT_CLUSTERBOMB:
       this->m_effectId = EF_CLAYMORE;
       this->render.trackBounds = 0;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_ICEBOUNDTRAP:
       this->m_effectId = EF_FREEZING;
       this->render.trackBounds = 0;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_GROUNDDRIFT_WATER:
       this->m_effectId = EF_FREEZING;
@@ -580,12 +575,12 @@ void CSkill::SendMsg(
     }
     case UNT_TRAP:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_BLASTMINE:
       this->render.trackBounds = 1;
       this->m_effectId = EF_BLASTMINEBOMB;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_REVERBERATION:
     case UNT_NETHERWORLD:
@@ -598,31 +593,31 @@ void CSkill::SendMsg(
     case UNT_TALKIEBOX:
     case UNT_THORNS_TRAP:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_SANDMAN:
       this->render.trackBounds = 1;
       this->m_effectId = EF_SANDMAN;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_FLASHER:
       this->render.trackBounds = 1;
       this->m_effectId = EF_FLASHER;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_FREEZINGTRAP:
       this->render.trackBounds = 1;
       this->m_effectId = EF_FREEZING;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_CLAYMORETRAP:
       this->render.trackBounds = 1;
       this->m_effectId = EF_CLAYMORE;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       break;
     case UNT_SHOCKWAVE:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       if (this->render.enabled && !this->HasId(EF_SHOCKWAVE)) {
         this->LaunchEffect(EF_SHOCKWAVE, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
       }
@@ -850,28 +845,28 @@ void CSkill::SendMsg(
       break;
     case UNT_DEEPBLINDTRAP:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       if (this->render.enabled) {
         g_effectMgr->Spawn(this->render.accountId, EF_DEEP_BLIND_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case UNT_SOLIDTRAP:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       if (this->render.enabled) {
         g_effectMgr->Spawn(this->render.accountId, EF_SOLID_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case UNT_SWIFTTRAP:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       if (this->render.enabled) {
         g_effectMgr->Spawn(this->render.accountId, EF_SWIFT_TRAP, this->placement.position, 0, -1, 0, 0);
       }
       break;
     case UNT_FLAMETRAP:
       this->render.trackBounds = 1;
-      ShowModelImpl(this, this->GetTrapModelName());
+      ShowModel(this->GetTrapModelName());
       if (this->render.enabled) {
         g_effectMgr->Spawn(this->render.accountId, EF_FLAME_TRAP, this->placement.position, 0, -1, 0, 0);
       }
