@@ -23,7 +23,7 @@ struct Corners {
 }
 
 // INLINED
-static __forceinline bool ParticleAlive(const CParticle* particle) {
+static bool ParticleAlive(const CParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
