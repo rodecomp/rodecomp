@@ -31,7 +31,7 @@ static void MatrixMult(vector3d& result, const vector3d& v, const float* m) {
 }
 
 // INLINED
-static __forceinline bool IsParticleActive(const CEZ2STRParticle* particle) {
+static inline bool IsParticleActive(const CEZ2STRParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
@@ -54,7 +54,7 @@ CBlastForge::~CBlastForge() {
 
 // OFFSET: 0x006F74C0
 // FUNCTION: fn_46146
-__forceinline void CBlastForge::CreateLoopParticles() {
+inline void CBlastForge::CreateLoopParticles() {
   this->openToggle = (this->openToggle == 0);
   this->loopParticle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
   this->loopBottomParticle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
@@ -157,7 +157,7 @@ void CBlastForge::Render() {
 
 // OFFSET: 0x006F7F50
 // FUNCTION: fn_46148
-__forceinline void CBlastForge::RenderParticle(CEZ2STRParticle* particle) {
+inline void CBlastForge::RenderParticle(CEZ2STRParticle* particle) {
   if (particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
