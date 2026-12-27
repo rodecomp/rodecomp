@@ -1616,7 +1616,7 @@ std::optional<std::string*> CUIListBoxEx<GameSettingsUI::CUIComboItem, std::stri
 // OFFSET: 0x00A193A0
 // FUNCTION: fn_15341
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::CUIListBoxEx()
+CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1624,7 +1624,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInf
 // OFFSET: 0x00A19560
 // FUNCTION: fn_15342
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::CUIListBoxEx()
+CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1632,7 +1632,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolution
 // OFFSET: 0x00A19720
 // FUNCTION: fn_15343
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::CUIListBoxEx()
+CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1640,7 +1640,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo
 // OFFSET: 0x00A198E0
 // FUNCTION: fn_15344
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::CUIListBoxEx()
+CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }
@@ -1648,7 +1648,7 @@ __declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::CU
 // OFFSET: 0x00A19AA0
 // FUNCTION: fn_15345
 template <>
-__declspec(noinline) CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::CUIListBoxEx()
+CUIListBoxEx<GameSettingsUI::CUIOptionItem, TALKTYPE>::CUIListBoxEx()
     : CUIControl(), scrollBar(nullptr), itemWidth(0), rowHeight(0), itemX(0), itemY(0), layoutFlag(0), selected(-1),
       selectionFlag(1), rebind(0) {
 }

@@ -7327,7 +7327,7 @@ int UISayDialogWnd::ButtonX(UIBitmapButton* button) {
 
 // OFFSET: 0x008D76B0
 // FUNCTION: fn_12122
-__declspec(noinline) int UIItemCollectionWnd::CardSlotAt(int x, int y, int* slotX, int* slotY) {
+int UIItemCollectionWnd::CardSlotAt(int x, int y, int* slotX, int* slotY) {
   x -= 3;
   *slotX = x / 25 * 25 + 4;
   *slotY = this->geometry.height - 50;
@@ -7399,7 +7399,7 @@ ITEM_INFO UIEquipWnd::GetSlotItem(int slot) {
 
 // OFFSET: 0x008D8580
 // FUNCTION: fn_12127
-__declspec(noinline) ITEM_INFO UIEquipWnd::ItemIconAt(int x, int y) {
+ITEM_INFO UIEquipWnd::ItemIconAt(int x, int y) {
   int slot = -1;
   const int top = this->m_contentTop;
   if (y < top + 17 || y > top + 145) {
@@ -7634,7 +7634,7 @@ void UIExchangeWnd::OnRBtnDown(int x, int y) {
 
 // OFFSET: 0x008D87F0
 // FUNCTION: fn_12129
-__declspec(noinline) ITEM_INFO UIItemIdentifyWnd::GetItem(int index, int* found) {
+ITEM_INFO UIItemIdentifyWnd::GetItem(int index, int* found) {
   int position = 0;
   *found = 1;
   for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it, ++position) {
@@ -8162,7 +8162,7 @@ UICardItemIllustWnd::UICardItemIllustWnd()
 
 // OFFSET: 0x008CA530
 // FUNCTION: fn_46441
-__declspec(noinline) UICardItemIllustWnd::~UICardItemIllustWnd() = default;
+UICardItemIllustWnd::~UICardItemIllustWnd() = default;
 
 // OFFSET: 0x008C8390
 // FUNCTION: fn_11953
@@ -8182,7 +8182,7 @@ UIMonsterDisplayWnd::UIMonsterDisplayWnd()
 
 // OFFSET: 0x008CB280
 // FUNCTION: fn_46447
-__declspec(noinline) UIMonsterDisplayWnd::~UIMonsterDisplayWnd() = default;
+UIMonsterDisplayWnd::~UIMonsterDisplayWnd() = default;
 
 // OFFSET: 0x008C8900
 // FUNCTION: fn_11963
@@ -8192,7 +8192,7 @@ UIPartyInvitationToWnd::UIPartyInvitationToWnd()
 
 // OFFSET: 0x008CB550
 // FUNCTION: fn_46448
-__declspec(noinline) UIPartyInvitationToWnd::~UIPartyInvitationToWnd() {
+UIPartyInvitationToWnd::~UIPartyInvitationToWnd() {
 }
 
 // OFFSET: 0x008E60A0

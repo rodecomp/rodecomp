@@ -370,11 +370,11 @@ UIMessengerGroupWnd::UIMessengerGroupWnd() : UIFrameWnd(0) {
 
 // OFFSET: 0x0073A080
 // FUNCTION: fn_07700
-__declspec(noinline) UIMessengerGroupWnd::~UIMessengerGroupWnd() = default;
+UIMessengerGroupWnd::~UIMessengerGroupWnd() = default;
 
 // OFFSET: 0x0073A1C0
 // FUNCTION: fn_07702
-__declspec(noinline) void UIMessengerGroupWnd::DropMember(int x, int y, int index) {
+void UIMessengerGroupWnd::DropMember(int x, int y, int index) {
   g_windowMgr.RetireTransientWindow();
   if (x > this->geometry.x && x < this->geometry.x + this->geometry.width && y > this->geometry.y && y < this->geometry.y + this->geometry.height) {
     return;
@@ -410,7 +410,7 @@ __declspec(noinline) void UIMessengerGroupWnd::DropMember(int x, int y, int inde
 
 // OFFSET: 0x0073A3F0
 // FUNCTION: fn_07704
-__declspec(noinline) MessengerMember UIMessengerGroupWnd::MemberAt(int x, int y) {
+MessengerMember UIMessengerGroupWnd::MemberAt(int x, int y) {
   this->selected = -1;
   if (x < 2 || x > this->geometry.width - 2) {
     return MessengerMember(0);
@@ -435,7 +435,7 @@ __declspec(noinline) MessengerMember UIMessengerGroupWnd::MemberAt(int x, int y)
 
 // OFFSET: 0x0073A330
 // FUNCTION: fn_07703
-__declspec(noinline) void UIMessengerGroupWnd::OpenMiniPartyWnd(int cell, const MessengerMember& member) {
+void UIMessengerGroupWnd::OpenMiniPartyWnd(int cell, const MessengerMember& member) {
   UIMiniPartyWnd* window = new UIMiniPartyWnd();
   window->SetSize(174, 52);
   window->m_cell = cell;
@@ -446,7 +446,7 @@ __declspec(noinline) void UIMessengerGroupWnd::OpenMiniPartyWnd(int cell, const 
 
 // OFFSET: 0x0073A540
 // FUNCTION: fn_07705
-__declspec(noinline) MessengerMember UIMessengerGroupWnd::MemberAtIndex(int index) {
+MessengerMember UIMessengerGroupWnd::MemberAtIndex(int index) {
   int position = 0;
   for (auto it = this->members.begin(); it != this->members.end(); ++it, ++position) {
     if (index == position) {

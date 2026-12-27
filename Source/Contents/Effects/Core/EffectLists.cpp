@@ -116,7 +116,7 @@ inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<const int, 
 
 // OFFSET: 0x00B25750
 // FUNCTION: fn_18783
-__declspec(noinline) CEffect* CEffectMgr::Find(int actor, int id) const {
+CEffect* CEffectMgr::Find(int actor, int id) const {
   const auto found = this->active.find(actor);
 
   if (found != this->active.end()) {
@@ -553,7 +553,7 @@ void DestroyEffectMgr() {
 }
 
 struct ThunderingOrbName {
-  __declspec(noinline) EncryptedName<0x44, 0x2F8B0F37118D157FULL>& operator()() const;
+  EncryptedName<0x44, 0x2F8B0F37118D157FULL>& operator()() const;
 };
 
 // OFFSET: 0x00B1D9E0
@@ -1832,7 +1832,7 @@ CEffect* CEffectAllocator<EffectResourceSwitcher>::Create() {
 
 // OFFSET: 0x00B1D630
 // FUNCTION: fn_51484
-__declspec(noinline) CGravityControlEffect::~CGravityControlEffect() {
+CGravityControlEffect::~CGravityControlEffect() {
 }
 
 // OFFSET: 0x00B3A550
@@ -1843,12 +1843,12 @@ bool CGravityControlEffect::IsAlive() {
 
 // OFFSET: 0x00B1D680
 // FUNCTION: fn_46483
-__declspec(noinline) CMeteorEffect::~CMeteorEffect() {
+CMeteorEffect::~CMeteorEffect() {
 }
 
 // OFFSET: 0x00B1D6E0
 // FUNCTION: fn_18558
-__declspec(noinline) CShadowExceedNew::~CShadowExceedNew() {
+CShadowExceedNew::~CShadowExceedNew() {
 }
 
 CSprArrowEffect::~CSprArrowEffect() {
