@@ -112,8 +112,8 @@ constexpr auto std::vector<UIStaticText *,std::allocator<UIStaticText *> >::_Emp
   return _Newvec + _Whereoff;
 }
 
-template __declspec(noinline) unsigned long* std::allocator<unsigned long>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<unsigned long>::_Change_array(unsigned long* const, const std::size_t, const std::size_t);
+extern template unsigned long* std::allocator<unsigned long>::allocate(const std::size_t);
+extern template void std::vector<unsigned long>::_Change_array(unsigned long* const, const std::size_t, const std::size_t);
 
 
 template <>
