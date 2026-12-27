@@ -4,4 +4,4 @@
 
 class CGameObject;
 
-template __declspec(noinline) void std::list<CGameObject*>::push_back(CGameObject*&&);
+extern template void std::list<CGameObject*>::push_back(CGameObject*&&);
