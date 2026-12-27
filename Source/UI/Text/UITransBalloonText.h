@@ -29,7 +29,7 @@ public:
     this->m_outlineColor = outline;
   }
   void SetBackground(std::uint32_t color);
-  __declspec(noinline) void AddText(const char* text);
+  void AddText(const char* text);
   void AddLine(const char* text, unsigned long color);
   void SetLine(const char* text, unsigned long color);
   void ChangeText(const char* text, int line);
