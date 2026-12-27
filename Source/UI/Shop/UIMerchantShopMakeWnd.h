@@ -29,7 +29,7 @@ public:
   void OnLBtnDown(int x, int y) override;
   void OnWheel(int value) override;
 
-  __declspec(noinline) ITEM_INFO GetItemAt(int x, int y);
+  ITEM_INFO GetItemAt(int x, int y);
   void UpdateLayout();
   void UpdateScrollBar();
   void SetSelection(short column, short row);

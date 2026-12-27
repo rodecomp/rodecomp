@@ -24,8 +24,8 @@ public:
   void OnRBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   int CoinType() const;
-  __declspec(noinline) ITEM_INFO ItemAt(int x, int y);
-  __declspec(noinline) void UpdateButtons();
+  ITEM_INFO ItemAt(int x, int y);
+  void UpdateButtons();
 
   /* 00B4 */ UIBitmapButton* m_startButton;
   /* 00B8 */ UISpriteButton* m_startSprite;

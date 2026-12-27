@@ -39,7 +39,7 @@ public:
   /* 001C */ std::map<unsigned, CooldownState> m_values;
 
 private:
-  __declspec(noinline) void DrawReverse(CooldownState& value);
+  void DrawReverse(CooldownState& value);
 };
 
 extern CCooltimerMgr* g_cooldownOwner;

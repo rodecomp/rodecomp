@@ -34,7 +34,7 @@ public:
   void LayoutTabs();
   void ApplyMinimized();
   void SetHeight(int height);
-  __declspec(noinline) void RefreshHeaderTexts(int mode);
+  void RefreshHeaderTexts(int mode);
   void RefreshRouteList();
   std::string MobAmountText(int flag);
   void FillSearchResults();
