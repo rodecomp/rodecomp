@@ -21,7 +21,7 @@ void SetParticleIndices(CParticle& particle, int group, int column, int row) {
 }
 
 // INLINED
-__forceinline int RandomSpan(int range) {
+inline int RandomSpan(int range) {
   if (range == 0) {
     return 0;
   }
@@ -43,7 +43,7 @@ CPowderingEffect::~CPowderingEffect() {
 
 // OFFSET: 0x007090B0
 // FUNCTION: fn_46154
-__forceinline void CPowderingEffect::CreateSpriteParticles() {
+inline void CPowderingEffect::CreateSpriteParticles() {
   for (int i = 0; i < this->particleGridSize * this->particleGridSize; ++i) {
     CSpriteParticle* particle = static_cast<CSpriteParticle*>(
       CreateSpriteParticle(&this->positionVector, 1)
@@ -66,7 +66,7 @@ __forceinline void CPowderingEffect::CreateSpriteParticles() {
 
 // OFFSET: 0x00709170
 // FUNCTION: fn_46155
-__forceinline void CPowderingEffect::CreateSmokeParticles() {
+inline void CPowderingEffect::CreateSmokeParticles() {
   for (int i = 0; i < this->particleGridSize * this->particleGridSize; ++i) {
     CParticle* particle = CreateParticle(&this->positionVector, 5);
     if (!particle) {
@@ -97,7 +97,7 @@ __forceinline void CPowderingEffect::CreateSmokeParticles() {
 
 // OFFSET: 0x00709B40
 // FUNCTION: fn_46156
-__forceinline void CPowderingEffect::UpdateParticle(CParticle* particle) {
+inline void CPowderingEffect::UpdateParticle(CParticle* particle) {
   if (!particle || particle->animationState == 2) {
     return;
   }
@@ -235,7 +235,7 @@ bool CPowderingEffect::IsAlive() {
 
 // OFFSET: 0x00709C80
 // FUNCTION: fn_46270
-__forceinline void CPowderingEffect::UpdateSmokeParticle(CParticle* particle) {
+inline void CPowderingEffect::UpdateSmokeParticle(CParticle* particle) {
   if (!particle || particle->animationState == 2) {
     return;
   }
@@ -299,7 +299,7 @@ void CPowderingEffect::OnProcess() {
 
 // OFFSET: 0x00709F00
 // FUNCTION: fn_46272
-__forceinline void CPowderingEffect::RenderSmokeParticle(CParticle* particle) {
+inline void CPowderingEffect::RenderSmokeParticle(CParticle* particle) {
   if (particle && particle->animationState != 2) {
     particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
   }
@@ -307,7 +307,7 @@ __forceinline void CPowderingEffect::RenderSmokeParticle(CParticle* particle) {
 
 // OFFSET: 0x00709ED0
 // FUNCTION: fn_46271
-__forceinline void CPowderingEffect::RenderSpriteParticle(CSpriteParticle* particle) {
+inline void CPowderingEffect::RenderSpriteParticle(CSpriteParticle* particle) {
   if (particle && particle->animationState != 2) {
     particle->Draw(1);
   }

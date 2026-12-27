@@ -23,8 +23,8 @@ public:
 
   void InitSpriteParticle(CParticle* particle);
   void InitSmokeParticle(CParticle* particle);
-  __forceinline void CreateSpriteParticles();
-  __forceinline void CreateSmokeParticles();
+  inline void CreateSpriteParticles();
+  inline void CreateSmokeParticles();
   void UpdateParticle(CParticle* particle);
   void UpdateSmokeParticle(CParticle* particle);
   void RenderSmokeParticle(CParticle* particle);
