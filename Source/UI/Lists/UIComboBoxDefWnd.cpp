@@ -39,10 +39,6 @@
 namespace {
   constexpr char prefix[] = "유저인터페이스\\";
 
-  // INLINED
-  __forceinline const char* LineText(UIListBoxEx* list, int index) {
-    return list->lines[index].text.c_str();
-  }
 }
 
 // OFFSET: 0x0086CC20
@@ -175,8 +171,9 @@ void UIString::SetColor(int red, int green, int blue) {
 // OFFSET: 0x008A2730
 // FUNCTION: fn_11642
 void UIComboBoxDefWnd::Select(int index) {
+  const auto lineText = [](UIListBoxEx* list, int index) { return list->lines[index].text.c_str(); };
   this->list->SendMsg(nullptr, UM_SETCURITEM, index, 0, 0, 0);
-  this->label->SetText(LineText(this->list, index), 0);
+  this->label->SetText(lineText(this->list, index), 0);
 }
 
 // OFFSET: 0x008A28B0
@@ -193,6 +190,7 @@ void TrimTrailing(std::string& text, const char* characters) {
 // OFFSET: 0x00897E90
 // FUNCTION: fn_11544
 int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  const auto lineText = [](UIListBoxEx* list, int index) { return list->lines[index].text.c_str(); };
   switch (message) {
   case UM_COMMAND:
     if (a == ID_OPEN_MEMBER_POS_COMBO) {
@@ -223,7 +221,7 @@ int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
       return 0;
     }
 
-    this->label->SetText(LineText(this->list, value), 0);
+    this->label->SetText(lineText(this->list, value), 0);
     this->SendMsg(nullptr, UM_COMMAND, ID_OPEN_MEMBER_POS_COMBO, 0, 0, 0);
     this->parent->SendMsg(this, UM_COMBOBOX_SELECTED, value, 0, 0, 0);
     return 0;
@@ -231,7 +229,7 @@ int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
   case UM_CHANGEMSG: {
     const int value = a;
     if (value >= 0) {
-      this->label->SetText(LineText(this->list, value), 0);
+      this->label->SetText(lineText(this->list, value), 0);
       this->Invalidate();
     }
 
@@ -245,6 +243,7 @@ int UIComboBoxDefWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, st
 // OFFSET: 0x00898940
 // FUNCTION: fn_11551
 int UIItemStoreComboBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  const auto lineText = [](UIListBoxEx* list, int index) { return list->lines[index].text.c_str(); };
   switch (message) {
   case UM_COMMAND:
     if (a == ID_OPEN_MEMBER_POS_COMBO) {
@@ -276,7 +275,7 @@ int UIItemStoreComboBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       return 0;
     }
 
-    this->label->SetText(LineText(this->list, value), 0);
+    this->label->SetText(lineText(this->list, value), 0);
     this->SendMsg(nullptr, UM_COMMAND, ID_OPEN_MEMBER_POS_COMBO, 0, 0, 0);
     this->parent->SendMsg(this, UM_COMBOBOX_SELECTED, value, 0, 0, 0);
     return 0;
