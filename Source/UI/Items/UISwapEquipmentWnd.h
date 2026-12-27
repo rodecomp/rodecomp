@@ -43,7 +43,7 @@ public:
   void OnRBtnDown(int x, int y) override;
   int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
   ITEM_INFO ItemAtPoint(int x, int y);
-  __declspec(noinline) ITEM_INFO GetSlotItem(int slot);
+  ITEM_INFO GetSlotItem(int slot);
   int SlotAtPoint(int x, int y);
   int SlotFlagAtPoint(int x, int y);
   void SetSlotValue(int index, int value);

@@ -184,7 +184,7 @@ public:
   virtual ~CGPak();
 
   bool Open(CPakFile* file);
-  __declspec(noinline) void Reset();
+  void Reset();
   bool Find(const myGPack::PakName& name, myGPack::PakEntry* entry) const;
   bool Extract(const myGPack::PakEntry* entry, void* buffer);
   void ReadAuxiliary(std::vector<std::uint8_t>& output, std::int64_t* identifier = nullptr);
