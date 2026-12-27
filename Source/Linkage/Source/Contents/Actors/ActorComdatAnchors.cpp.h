@@ -76,3 +76,5 @@ template void std::vector<char>::_Change_array(char* const, const std::size_t, c
 template void std::wstring::reserve(size_type);
 template std::string::basic_string(const char* const);
 template std::vector<RenderVertexPool::Vertex>::~vector();
+
+template std::string& std::string::assign(const std::string&);
