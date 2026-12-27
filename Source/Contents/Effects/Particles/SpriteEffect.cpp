@@ -417,7 +417,7 @@ void CSpriteEffect::Render() {
 }
 
 // INLINED
-static __forceinline bool IsParticleActive(const CSpriteParticle* particle) {
+static bool IsParticleActive(const CSpriteParticle* particle) {
   if (0.0f == particle->life) {
     return true;
   }
