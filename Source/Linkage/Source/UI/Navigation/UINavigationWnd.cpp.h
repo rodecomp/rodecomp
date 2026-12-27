@@ -2,4 +2,4 @@
 
 #include <string>
 
-template __declspec(noinline) std::string& std::string::operator=(const char* const);
+extern template std::string& std::string::operator=(const char* const);
