@@ -928,7 +928,7 @@ public:
   void UnflagMerchantShopItem(int id);
   void UnflagCartItem(int id);
   std::uint32_t SyncServerTime(std::uint32_t serverTime);
-  __declspec(noinline) int DefaultRenderBackend();
+  int DefaultRenderBackend();
   int RenderSystemResetPolicy();
   void LoadOptionInfo();
   void SaveOptionInfo();
@@ -1031,7 +1031,7 @@ public:
   const char* GetPetTalkName(int job);
   __declspec(noinline) const char* GetPetTalkActionName(int action);
   void GetPetTalkText(int job, int hungerState, int action, char* text);
-  __declspec(noinline) const char* GetStateName(int event);
+  const char* GetStateName(int event);
   void GetMonsterTalkText(int job, int event, int skill, char* text, std::uint32_t aid);
   void FormatMonsterSpeech(char* text, char* output, std::uint32_t aid, int feminine);
   bool UpdateHomunSkill(const CSkillInfo& value, unsigned char notify);
@@ -1235,7 +1235,7 @@ public:
   void MergeShopItem(const ITEM_INFO& item);
   bool AddCartItem(const ITEM_INFO& item, unsigned char refresh);
   void RemoveItem1758ByItemId(ITEM_INFO& item);
-  __declspec(noinline) void RemoveInventoryItem(std::uint32_t id, int quantity);
+  void RemoveInventoryItem(std::uint32_t id, int quantity);
   bool AddExchangeItem(ITEM_INFO item);
   void PutExchangeItem(ITEM_INFO item);
   void PutItemSlot(ITEM_INFO item);
@@ -1380,7 +1380,7 @@ public:
   bool HasInventoryItem(std::uint32_t id) const;
   bool HasItemId(int itemId) const;
   bool HasItemCount(int itemId, int count) const;
-  __declspec(noinline) void NormalizeHead(int* head, int job);
+  void NormalizeHead(int* head, int job);
   int GetDisplayJob();
   int GetShapeShiftJob();
   const char* GetHitWaveName(int job);
@@ -1449,7 +1449,7 @@ public:
   std::uint16_t FindInventoryIndexByItemId(int itemId);
   std::vector<int> FindInventoryIndicesByItemId(int itemId, unsigned char identifiedOnly);
   std::vector<char> BuildStatusReplayPacket();
-  __declspec(noinline) ITEM_INFO GetInventoryItemAt(int index) const;
+  ITEM_INFO GetInventoryItemAt(int index) const;
   std::uint32_t GetItemNameColor(const ITEM_INFO& item) const;
   ITEM_INFO* FindInventoryItemByItemId(int itemId, bool identifiedOnly);
   ITEM_INFO* FindInventoryItem(int id);

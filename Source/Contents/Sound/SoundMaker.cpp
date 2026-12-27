@@ -19,6 +19,7 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Pet/PetEnums.h"
+#include "Contents/Monster/EnemyMonsterTalk.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Mode/CGameMode.h"
@@ -1961,4 +1962,38 @@ void CNpc::SetState(int state, bool) {
   this->render.previousAnimation = this->render.animation + this->Get8Dir(this->render.angle);
   this->render.state = state;
   this->render.motionStartTime = timeGetTime();
+}
+
+// OFFSET: 0x00E19090
+// FUNCTION: fn_23834
+const char* CSession::GetStateName(int event) {
+  switch (event) {
+  case MONSTER_TALK_ATTACK:
+    return "attack";
+  case MONSTER_TALK_CAST_SKILL:
+    return "castskill";
+  case MONSTER_TALK_USE_SKILL:
+    return "useskill";
+  case MONSTER_TALK_SKILL_ATTACKED:
+    return "skillattacked";
+  case MONSTER_TALK_HP_50:
+    return "hp50";
+  case MONSTER_TALK_HP_25:
+    return "hp25";
+  case MONSTER_TALK_DEAD:
+    return "dead";
+  default:
+    return nullptr;
+  }
+}
+
+// OFFSET: 0x00E30A50
+// FUNCTION: fn_24169
+int CSession::DefaultRenderBackend() {
+  const int value = this->m_hotkeyScript->GlobalInteger("RenderSystemDefault");
+  int result = 0;
+  if (value > 0) {
+    result = value;
+  }
+  return result;
 }

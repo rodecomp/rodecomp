@@ -720,17 +720,6 @@ int CSession::GetMaxJobLevel(int job) const {
   return g_session.m_maxJobLevelUpperJob;
 }
 
-// OFFSET: 0x00E30A50
-// FUNCTION: fn_24169
-int CSession::DefaultRenderBackend() {
-  const int value = this->m_hotkeyScript->GlobalInteger("RenderSystemDefault");
-  int result = 0;
-  if (value > 0) {
-    result = value;
-  }
-  return result;
-}
-
 // OFFSET: 0x00E3CFF0
 // FUNCTION: fn_24179
 bool CSession::IsDoramJob(int job) const {
