@@ -15118,7 +15118,7 @@ void CRagEffect::ForestLight(const char* name, char flag) {
 }
 
 // INLINED
-static __forceinline void SetAniClipCorners(RenderVertex* vertices, const EZeffectTransform& transform) {
+static void SetAniClipCorners(RenderVertex* vertices, const EZeffectTransform& transform) {
   if (transform.ax[0] < transform.ax[1]) {
     vertices[1].x = transform.ax[0];
     vertices[1].u = transform.u;
