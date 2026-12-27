@@ -7,7 +7,7 @@
 
 namespace {
   // INLINED
-  __forceinline void Submit(std::vector<RenderCommand*>& commands) {
+ void Submit(std::vector<RenderCommand*>& commands) {
     for (auto it = commands.begin(); it != commands.end(); ++it) {
       static_cast<CRendererDX9*>(g_renderer)->Submit(*it, 0x201);
     }
