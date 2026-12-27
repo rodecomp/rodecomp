@@ -16,7 +16,7 @@ public:
   void Render() override;
   void Close() override;
   bool IsAlive() override;
-  __forceinline ~CEnergyOrbEffect() override;
+  inline ~CEnergyOrbEffect() override;
 
   void SetCount(int value);
 
