@@ -13,7 +13,7 @@
 #include <vector>
 
 template __declspec(noinline) std::_Tree_find_result<std::map<int, std::int64_t>::_Mybase::_Nodeptr> std::map<int, std::int64_t>::_Mybase::_Find_lower_bound<int>(const int&) const;
-template __declspec(noinline) std::_Tree_find_result<std::set<UIWindow*>::_Mybase::_Nodeptr> std::set<UIWindow*>::_Mybase::_Find_lower_bound<UIWindow*>(UIWindow* const&) const;
+extern template std::_Tree_find_result<std::set<UIWindow*>::_Mybase::_Nodeptr> std::set<UIWindow*>::_Mybase::_Find_lower_bound<UIWindow*>(UIWindow* const&) const;
 
 template <>
 template <>
