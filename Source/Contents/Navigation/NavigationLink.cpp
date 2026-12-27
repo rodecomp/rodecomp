@@ -372,7 +372,7 @@ CNavi_Object& CNavi_Object::operator=(const CNavi_Object& other) {
 // OFFSET: 0x00B8CF90
 // FUNCTION: fn_51710
 bool CNavi_Link::HasCell(const std::pair<int, int>& cell) const {
-  return this->cell == cell;
+  return CNavi_Object::HasCell(cell);
 }
 
 // OFFSET: 0x00B8CFC0
@@ -422,13 +422,13 @@ bool CNavi_Object::IsSameObject(const CNavi_Object& other) const {
 // OFFSET: 0x00B8D4B0
 // FUNCTION: fn_51716
 bool CNavi_Link::NameContains(const std::string& text) const {
-  return std::strstr(this->name.c_str(), text.c_str()) != nullptr;
+  return CNavi_Object::NameContains(text);
 }
 
 // OFFSET: 0x00B8D4E0
 // FUNCTION: fn_51718
 bool CNavi_Link::NameContains(const char* text) const {
-  return std::strstr(this->name.c_str(), text) != nullptr;
+  return CNavi_Object::NameContains(text);
 }
 
 // OFFSET: 0x00B8D510
@@ -458,7 +458,7 @@ bool CNavi_Object::NameContains(const char* text) const {
 // OFFSET: 0x00B8D5D0
 // FUNCTION: fn_51725
 bool CNavi_Link::operator<(const CNavi_Link& other) const {
-  return std::strcmp(this->name.c_str(), other.name.c_str()) < 0;
+  return CNavi_Object::operator<(other);
 }
 
 // OFFSET: 0x00B8D630
@@ -476,7 +476,7 @@ bool CNavi_Object::operator<(const CNavi_Object& other) const {
 // OFFSET: 0x00B8D750
 // FUNCTION: fn_51728
 bool CNavi_Link::IsFollowedBy(const CNavi_Link& other) const {
-  return std::strcmp(other.name.c_str(), this->name.c_str()) > 0;
+  return CNavi_Object::IsFollowedBy(other);
 }
 
 // OFFSET: 0x00B8D7B0
@@ -494,19 +494,19 @@ bool CNavi_Object::IsFollowedBy(const CNavi_Object& other) const {
 // OFFSET: 0x00B8E5F0
 // FUNCTION: fn_19473
 const char* CNavi_Link::GetTitle() const {
-  return this->title.c_str();
+  return CNavi_Object::GetTitle();
 }
 
 // OFFSET: 0x00B8E610
 // FUNCTION: fn_19475
 const char* CNavi_Link::GetName() const {
-  return this->name.c_str();
+  return CNavi_Object::GetName();
 }
 
 // OFFSET: 0x00B8E7D0
 // FUNCTION: fn_19483
 std::pair<int, int> CNavi_Link::GetCell() const {
-  return this->cell;
+  return CNavi_Object::GetCell();
 }
 
 // OFFSET: 0x00B8E830
@@ -518,13 +518,13 @@ int CNavi_Link::GetIndex() const {
 // OFFSET: 0x00B8E8A0
 // FUNCTION: fn_19492
 int CNavi_Link::GetType() const {
-  return this->type;
+  return CNavi_Object::GetType();
 }
 
 // OFFSET: 0x00B8E8C0
 // FUNCTION: fn_19494
 int CNavi_Link::GetId() const {
-  return this->id;
+  return CNavi_Object::GetId();
 }
 
 // OFFSET: 0x00B8DEB0
@@ -627,7 +627,7 @@ void CNavi_Link::AddLinkedLink(const NaviLink& link) {
 // OFFSET: 0x00B8DAA0
 // FUNCTION: fn_19442
 void CNavi_Link::AddLink(const NaviLink& link) {
-  this->links.push_back(link);
+  CNavi_Object::AddLink(link);
 }
 
 // OFFSET: 0x00B8DAE0
@@ -639,7 +639,7 @@ void CNavi_Object::AddLink(const NaviLink& link) {
 // OFFSET: 0x00B8DB40
 // FUNCTION: fn_19445
 std::vector<NaviLink>::iterator CNavi_Link::LinksBegin() {
-  return this->links.begin();
+  return CNavi_Object::LinksBegin();
 }
 
 // OFFSET: 0x00B8DB50
@@ -688,14 +688,7 @@ CNavi_Link* CNavi_Object::FindLinkAt(std::pair<int, int> target) {
 // OFFSET: 0x00B8DC50
 // FUNCTION: fn_19449
 CNavi_Link* CNavi_Link::FindLinkTo(int x, int y) {
-  for (std::vector<NaviLink>::iterator it = this->links.begin(); it != this->links.end(); ++it) {
-    CNavi_Link* link = it->link;
-    if (link->linkedCell.first == x && link->linkedCell.second == y) {
-      return link;
-    }
-  }
-
-  return nullptr;
+  return CNavi_Object::FindLinkTo(x, y);
 }
 
 // OFFSET: 0x00B8DC90
@@ -720,7 +713,7 @@ void CNavi_Link::ClearLinkedLinks() {
 // OFFSET: 0x00B8DCE0
 // FUNCTION: fn_19452
 void CNavi_Link::ClearLinks() {
-  this->links.clear();
+  CNavi_Object::ClearLinks();
 }
 
 // OFFSET: 0x00B8DCF0
@@ -738,7 +731,7 @@ void CNavi_Link::EraseLinkedLink(std::vector<NaviLink>::iterator& it) {
 // OFFSET: 0x00B8DDE0
 // FUNCTION: fn_19454
 void CNavi_Link::EraseLink(std::vector<NaviLink>::iterator& it) {
-  it = this->links.erase(it);
+  CNavi_Object::EraseLink(it);
 }
 
 // OFFSET: 0x00B8DE20
@@ -750,7 +743,7 @@ void CNavi_Object::EraseLink(std::vector<NaviLink>::iterator& it) {
 // OFFSET: 0x00B8DE80
 // FUNCTION: fn_19457
 std::vector<NaviLink>::iterator CNavi_Link::LinksEnd() {
-  return this->links.end();
+  return CNavi_Object::LinksEnd();
 }
 
 // OFFSET: 0x00B8DE90
@@ -808,12 +801,7 @@ void CNavi_Object::SetType(int type) {
 // OFFSET: 0x00B904A0
 // FUNCTION: fn_19512
 bool CNavi_Link::SetId(int id) {
-  if (this->id != -1) {
-    return false;
-  }
-
-  this->id = id;
-  return true;
+  return CNavi_Object::SetId(id);
 }
 
 // OFFSET: 0x00B904C0
@@ -854,7 +842,7 @@ int CNavi_Link::LinkedLinkCount() const {
 // OFFSET: 0x00B90520
 // FUNCTION: fn_19518
 int CNavi_Link::LinkCount() const {
-  return static_cast<int>(this->links.size());
+  return CNavi_Object::LinkCount();
 }
 
 // OFFSET: 0x00B90530
