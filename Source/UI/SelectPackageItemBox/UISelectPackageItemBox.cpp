@@ -331,16 +331,6 @@ void ListSelectCallback<SelectPackageItemBox::CUITabInfo, SelectPackageItemBox::
   }
 }
 
-// OFFSET: 0x00A6F3F0
-// FUNCTION: fn_16771
-SelectPackageItemBox::CUIItemInfo::CUIItemInfo() : image(nullptr), gameItem(nullptr), nameText(nullptr) {
-}
-
-// OFFSET: 0x00A6F580
-// FUNCTION: fn_16773
-SelectPackageItemBox::CUITabInfo::CUITabInfo() : nameText(nullptr) {
-}
-
 // OFFSET: 0x00A6FBC0
 // FUNCTION: fn_16779
 void CUISelectPackageItemBox::OnCancel() {
@@ -742,8 +732,3 @@ struct UIRegistration {
 // FUNCTION: fn_45555
 static UIRegistration s_registered(10033, CreateSelectPackageItemBox);
 
-// OFFSET: 0x00A6F470
-// FUNCTION: fn_16772
-CUISelectPackageItemBox::CUISelectPackageItemBox()
-    : title(nullptr), tabList(nullptr), itemList(nullptr), okButton(nullptr), cancelButton(nullptr), sourceIndex(-1), packageId(0) {
-}

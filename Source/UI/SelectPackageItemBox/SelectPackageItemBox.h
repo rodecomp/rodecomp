@@ -35,7 +35,7 @@ public:
 
 class CUIItemInfo : public CUIListItem {
 public:
-  __declspec(noinline) CUIItemInfo();
+  CUIItemInfo();
   ~CUIItemInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -48,7 +48,7 @@ public:
 
 class CUITabInfo : public CUIListItem {
 public:
-  __declspec(noinline) CUITabInfo();
+  CUITabInfo();
   ~CUITabInfo() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
@@ -73,7 +73,7 @@ inline std::_Func_class<void, SelectPackageItemBox::CUITabInfo*, const SelectPac
 
 class CUISelectPackageItemBox : public CUIFrameWnd {
 public:
-  __declspec(noinline) CUISelectPackageItemBox();
+  CUISelectPackageItemBox();
   ~CUISelectPackageItemBox() override;
   void OnCreate(int width, int height) override;
   void OnInit() override;
