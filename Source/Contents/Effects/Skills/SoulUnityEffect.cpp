@@ -73,7 +73,7 @@ void CSoulUnityEffect::OnProcess() {
 
 // OFFSET: 0x0072B680
 // FUNCTION: fn_46207
-__forceinline void CSoulUnityEffect::UpdateParticle(CParticle* particle) {
+void CSoulUnityEffect::UpdateParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
@@ -119,7 +119,7 @@ void CSoulUnityEffect::Render() {
 
 // OFFSET: 0x0072BA90
 // FUNCTION: fn_46208
-__forceinline void CSoulUnityEffect::RenderParticle(CParticle* particle) {
+void CSoulUnityEffect::RenderParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
