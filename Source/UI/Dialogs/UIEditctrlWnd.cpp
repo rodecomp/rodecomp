@@ -77,13 +77,13 @@ UIMiniMapWnd::UIMiniMapWnd()
 
 // OFFSET: 0x0099DD10
 // FUNCTION: fn_45721
-__forceinline int UIMiniMapWnd::MapToWindowX(float x, int halfWidth) const {
+inline int UIMiniMapWnd::MapToWindowX(float x, int halfWidth) const {
   return static_cast<int>(x * this->scale - halfWidth + this->originX);
 }
 
 // OFFSET: 0x0099DD40
 // FUNCTION: fn_45722
-__forceinline int UIMiniMapWnd::MapToWindowY(float y, int halfHeight) const {
+inline int UIMiniMapWnd::MapToWindowY(float y, int halfHeight) const {
   return static_cast<int>(this->originY - (y * this->scale + halfHeight));
 }
 
@@ -240,7 +240,7 @@ void UIMiniMapWnd::OnCreate(int width, int height) {
 
 // OFFSET: 0x0099DA40
 // FUNCTION: fn_45725
-__forceinline void UIMiniMapWnd::FitMapToWindow() {
+inline void UIMiniMapWnd::FitMapToWindow() {
   const float terrainWidth = static_cast<float>(g_modeMgr.GetGameMode()->TerrainWidth());
   const float terrainHeight = static_cast<float>(g_modeMgr.GetGameMode()->TerrainHeight());
   this->originX = 2.0f;
