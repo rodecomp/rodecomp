@@ -8042,7 +8042,7 @@ void CRagEffect::TexturedQuadSpiral(const char* name) {
     this->lastPrim->slots[static_cast<int>(i)].rotStart = static_cast<std::int16_t>(i * 90);
     this->lastPrim->slots[static_cast<int>(i)].alphaB = 0;
     this->lastPrim->slots[static_cast<int>(i)].alphaT = 5;
-    this->lastPrim->slots[static_cast<int>(i)].distance = static_cast<float>(i) + g_projectionDepthNumerator;
+    this->lastPrim->slots[static_cast<int>(i)].distance = static_cast<float>(i) + 1.0f;
     this->lastPrim->slots[static_cast<int>(i)].vecBNow.y = 0.0f;
     this->lastPrim->accel = 99.0f;
     for (long long j = 0; j < 21; ++j) {

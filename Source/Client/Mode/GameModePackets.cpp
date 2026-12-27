@@ -71,7 +71,6 @@
 #include "Contents/Camera/Camera.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/RenderSystemBase.h"
 #include "Render/Renderer.h"
 #include "Render/DeviceContext/DCSurface.h"
@@ -21142,7 +21141,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
   case LG_EARTHDRIVE:
     if (source != nullptr) {
       vector3d position = source->placement.position;
-      float scale = g_projectionDepthNumerator;
+      float scale = 1.0f;
       if (effectLevel == 1 || effectLevel == 2) {
         scale = g_depthAverageHalf;
       } else if (effectLevel == 3 || effectLevel == 4) {
@@ -21722,7 +21721,7 @@ void CGameMode::ReceiveSkillUse(std::uint16_t skillId, int level, std::uint32_t 
     }
     break;
   case MT_AXE_STOMP: {
-    float scale = g_projectionDepthNumerator;
+    float scale = 1.0f;
     if (level == 1 || level == 2) {
       scale = 0.7f;
     } else if (level == 5) {

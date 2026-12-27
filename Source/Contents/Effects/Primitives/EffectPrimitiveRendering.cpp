@@ -1123,7 +1123,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
   unsigned char green = 255;
   unsigned char blue = 255;
   int alpha = alphaB;
-  float textureV = g_projectionDepthNumerator;
+  float textureV = 1.0f;
 
   switch (static_cast<int>(this->size)) {
   case TEI_RECT_WHITE_ALPHA_BLEND:
@@ -3640,8 +3640,9 @@ void CEffectPrim::RenderGlowDisc(matrix& wtm) {
   }
 
   int rpCnt = 0;
-  float rx = (static_cast<float>(slot.alphaB) / 255.0f * 0.2f + g_projectionDepthNumerator) * slot.distance
-    + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f;
+  float rx = static_cast<float>(slot.alphaB) / 255.0f;
+  rx = rx * 0.2f + 1.0f;
+  rx = rx * slot.distance + slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f;
   vector3d vec1;
   vector3d vec2;
   vector3d vec3;
@@ -9424,8 +9425,8 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
   vector3d vec3;
   vector3d vec4;
   int rpCnt = 0;
-  float incU = g_projectionDepthNumerator / (g_fullCircleAngle / this->arcAngle);
-  float incV = g_projectionDepthNumerator / (g_angleDivisor / this->arcAngle);
+  float incU = 1.0f / (g_fullCircleAngle / this->arcAngle);
+  float incV = 1.0f / (g_angleDivisor / this->arcAngle);
   float uVal;
   float vVal = 0.0f;
 

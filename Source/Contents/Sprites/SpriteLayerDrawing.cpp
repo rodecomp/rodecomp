@@ -15,7 +15,6 @@
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Contents/Sprites/SpriteRidingPolicy.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Resource/Sprites/ImfResource.h"
 #include "Resource/Bitmap/PaletteResource.h"
@@ -419,11 +418,10 @@ SpriteLayerCell SpriteLayerRenderer::ResolveCell(
       }
       offset.second = offsetY;
 
-      const float projectionDepthNumerator = g_projectionDepthNumerator;
-      if (projectionDepthNumerator != resolvedCell->scaleX) {
+      if (1.0f != resolvedCell->scaleX) {
         offset.first = static_cast<int>(static_cast<float>(offset.first) / resolvedCell->scaleX);
       }
-      if (projectionDepthNumerator != resolvedCell->scaleY) {
+      if (1.0f != resolvedCell->scaleY) {
         offset.second = static_cast<int>(static_cast<float>(offset.second) / resolvedCell->scaleY);
       }
       break;

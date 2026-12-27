@@ -4,7 +4,6 @@
 #include "Render/Primitives/RenderQueues.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Utility/Math/AffineMatrix.h"
 
@@ -133,7 +132,7 @@ void C3dGround15::DrawWaterCell(
   if (!primitive) {
     return;
   }
-  SetWaterTextureCoordinates(*primitive, column, row, g_projectionDepthNumerator);
+  SetWaterTextureCoordinates(*primitive, column, row, 1.0f);
 
   primitive->depthTest = 1;
   primitive->texture = this->waterSurfaces[partition].texture;
@@ -162,7 +161,7 @@ void C3dGround15::DrawLegacyWaterCell(int row, int column, GroundCell& cell, con
   if (!primitive) {
     return;
   }
-  SetWaterTextureCoordinates(*primitive, column, row, g_projectionDepthNumerator);
+  SetWaterTextureCoordinates(*primitive, column, row, 1.0f);
   if (!this->waterTexture) {
     this->UpdateWater();
   }

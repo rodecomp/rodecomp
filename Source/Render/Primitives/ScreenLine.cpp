@@ -12,7 +12,6 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/Primitives/AlphaRectangle.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Projection/ScreenGeometry.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
@@ -323,7 +322,7 @@ void UIRoMapWnd::DrawArrow(
   const ScreenPoint reach = (end - start) * progress;
   mid.x = reach.x + start.x;
   mid.y = reach.y + start.y;
-  if (progress != g_projectionDepthNumerator) {
+  if (progress != 1.0f) {
     corner.x = mid.x + offset.x;
     corner.y = mid.y + offset.y;
   } else {
@@ -334,7 +333,7 @@ void UIRoMapWnd::DrawArrow(
   ScreenPoint left;
   ScreenPoint right;
   ScreenPoint point;
-  if (progress < g_projectionDepthNumerator) {
+  if (progress < 1.0f) {
     const float width = static_cast<float>(bodyWidth);
     const float size = static_cast<float>(headWidth);
     tip.x = (offset.x * g_depthAverageHalf + mid.x) - width * dirX;

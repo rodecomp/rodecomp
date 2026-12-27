@@ -222,7 +222,7 @@ void CAcidifiedThrow::OnProcess() {
         this->impactEmitters[i] = nullptr;
       } else {
         vector3d position = this->impactPosition;
-        position.x -= g_projectionDepthNumerator;
+        position.x -= 1.0f;
         position.y -= 14.0f;
         this->impactEmitters[i]->position = position;
         this->impactEmitters[i]->Process(0.0f, 0.0f, 0.0f);

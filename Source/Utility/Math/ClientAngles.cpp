@@ -5,7 +5,6 @@
 
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Map/MapSkyMgr.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Resource/Models/GrannyModelResource.h"
 #include "Resource/Models/ModelResource.h"
 
@@ -312,7 +311,7 @@ void matrix::MakeInverse(const matrix& source) {
   const float determinant = ((source.values[4] * source.values[8] - source.values[5] * source.values[7]) * source.values[0] -
                              (source.values[3] * source.values[8] - source.values[6] * source.values[5]) * source.values[1]) +
                             (source.values[3] * source.values[7] - source.values[6] * source.values[4]) * source.values[2];
-  const float inverse = g_projectionDepthNumerator / determinant;
+  const float inverse = 1.0f / determinant;
   const float negative = -inverse;
   const float firstX = (source.values[4] * source.values[8] - source.values[5] * source.values[7]) * inverse;
   values[0] = firstX;
@@ -470,10 +469,10 @@ RotationQuaternion SlerpQuaternion(double amount, const RotationQuaternion& firs
 // FUNCTION: fn_46341
 void MatrixToQuaternion(RotationQuaternion& result, const matrix& rotation) {
   const float* m = rotation.values;
-  const float z = -m[0] - m[4] + m[8] + g_projectionDepthNumerator;
-  const float x = m[0] - m[4] - m[8] + g_projectionDepthNumerator;
-  const float y = m[4] - m[0] - m[8] + g_projectionDepthNumerator;
-  const float w = m[4] + m[0] + m[8] + g_projectionDepthNumerator;
+  const float z = -m[0] - m[4] + m[8] + 1.0f;
+  const float x = m[0] - m[4] - m[8] + 1.0f;
+  const float y = m[4] - m[0] - m[8] + 1.0f;
+  const float w = m[4] + m[0] + m[8] + 1.0f;
   const float wz = z > w ? z : w;
   const float wyz = y > wz ? y : wz;
   const float largest = x > wyz ? x : wyz;
@@ -542,7 +541,7 @@ void CreateTrigonometricTable() {
 // FUNCTION: fn_02022
 ModelQuaternionKey matrix::GetRotation() const {
   ModelQuaternionKey result;
-  const float trace = ((this->values[0] + g_projectionDepthNumerator) + this->values[4]) + this->values[8];
+  const float trace = ((this->values[0] + 1.0f) + this->values[4]) + this->values[8];
   const float root = SquareRoot(trace);
   const float w = root * g_depthAverageHalf;
   result.w = w;
@@ -696,11 +695,11 @@ void QuaternionToMatrix(matrix& result, const RotationQuaternion& quaternion) {
 // FUNCTION: fn_48537
 void matrix::MakeInverseScaled(const matrix& source) {
   const float firstScale =
-    g_projectionDepthNumerator / (source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
+    1.0f / (source.values[0] * source.values[0] + source.values[1] * source.values[1] + source.values[2] * source.values[2]);
   const float secondScale =
-    g_projectionDepthNumerator / (source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
+    1.0f / (source.values[3] * source.values[3] + source.values[4] * source.values[4] + source.values[5] * source.values[5]);
   const float thirdScale =
-    g_projectionDepthNumerator / (source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
+    1.0f / (source.values[6] * source.values[6] + source.values[7] * source.values[7] + source.values[8] * source.values[8]);
 
   values[0] = source.values[0];
   values[3] = source.values[1];

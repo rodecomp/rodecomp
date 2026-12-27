@@ -13,7 +13,6 @@
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Contents/Sprites/SpriteRidingPolicy.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Primitives/RenderPrimitive.h"
 #include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
@@ -621,10 +620,10 @@ std::list<CharacterRenderDrawItem> CCharacterRender::BuildDrawList(unsigned char
           offsetY += g_headAnchorOffsetY;
         }
 
-        if (g_projectionDepthNumerator != cell->scaleX) {
+        if (1.0f != cell->scaleX) {
           offsetX = static_cast<int>(static_cast<float>(offsetX) / cell->scaleX);
         }
-        if (g_projectionDepthNumerator != cell->scaleY) {
+        if (1.0f != cell->scaleY) {
           offsetY = static_cast<int>(static_cast<float>(offsetY) / cell->scaleY);
         }
         break;

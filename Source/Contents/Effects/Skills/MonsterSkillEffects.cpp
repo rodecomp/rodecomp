@@ -2040,7 +2040,7 @@ void CHawkVumerangEffect::OnProcess() {
   for (auto it = this->emitters.begin(); it != this->emitters.end(); ++it, ++index) {
     CEZ2STRParticle* current = *it;
     if (current) {
-      const double alpha = g_projectionDepthNumerator - g_projectionDepthNumerator / static_cast<float>(this->count) * static_cast<float>(index);
+      const double alpha = 1.0f - 1.0f / static_cast<float>(this->count) * static_cast<float>(index);
       current->m_scale = static_cast<float>(alpha);
       current->m_alpha = static_cast<float>(alpha);
       this->ProcessEmitter(current);
@@ -2495,13 +2495,9 @@ void CNewCloudKillEffect::UpdateMistParticle(CParticle* particle) {
     particle->scale = (particle->scale / static_cast<float>(maximum)) * static_cast<float>(alpha);
   }
 
-  const float fall = particle->speedParameter * g_projectionDepthNumerator;
-  particle->offsetX += 0.0f;
-  particle->offsetY -= fall;
-  particle->offsetZ += 0.0f;
+  particle->offset = Add(particle->offset, vector3d{0.0f, particle->speedParameter * -1.0f, 0.0f});
 
-  particle->position =
-    vector3d{particle->offsetX + this->positionVector.x, particle->offsetY + this->positionVector.y, particle->offsetZ + this->positionVector.z};
+  particle->position = Add(particle->offset, this->positionVector);
 
   matrix scale;
   scale.SetScale(particle->scale, particle->scale, 1.0f);
@@ -2528,7 +2524,7 @@ void CNewCloudKillEffect::UpdateCircleParticle(CParticle* particle) {
     return;
   }
 
-  int angle = static_cast<int>(particle->angle + g_projectionDepthNumerator);
+  int angle = static_cast<int>(particle->angle + 1.0f);
   angle %= 360;
   particle->angle = static_cast<float>(angle);
   particle->alpha = static_cast<int>(particle->elapsedFrames * 4.25f);
@@ -2645,13 +2641,9 @@ void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
     particle->scale -= particle->scale / static_cast<float>(alpha);
   }
 
-  const float fall = particle->speedParameter * g_projectionDepthNumerator;
-  particle->offsetX += 0.0f;
-  particle->offsetY -= fall;
-  particle->offsetZ += 0.0f;
+  particle->offset = Add(particle->offset, vector3d{0.0f, particle->speedParameter * -1.0f, 0.0f});
 
-  particle->position =
-    vector3d{particle->offsetX + this->positionVector.x, particle->offsetY + this->positionVector.y, particle->offsetZ + this->positionVector.z};
+  particle->position = Add(particle->offset, this->positionVector);
 
   matrix scale;
   scale.SetScale(particle->scale, particle->scale, 1.0f);

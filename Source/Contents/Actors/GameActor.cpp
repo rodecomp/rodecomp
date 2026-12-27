@@ -25,7 +25,6 @@
 #include "Contents/Actors/RenderObject.h"
 #include "Contents/Effects/Core/EffectLists.h"
 #include "Contents/Effects/Core/RagEffect.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Projection/RendererViewport.h"
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"
@@ -845,8 +844,8 @@ void CRenderObject::DrawShadow(int argument, float scale) {
   quad.left = static_cast<float>(this->render.spriteOffsetX) + left;
   quad.right = static_cast<float>(this->render.spriteOffsetX) + right;
   quad.color = (((((cell.colorChannels.alpha << 8) + cell.colorChannels.red) << 8) + cell.colorChannels.green) << 8) + cell.colorChannels.blue;
-  quad.bottomRhw = g_projectionDepthNumerator / (depth - (bottom - screenY) * g_cotangent) + 0.00001f;
-  quad.topRhw = g_projectionDepthNumerator / (depth - (top - screenY) * g_cotangent) + 0.00001f;
+  quad.bottomRhw = 1.0f / (depth - (bottom - screenY) * g_cotangent) + 0.00001f;
+  quad.topRhw = 1.0f / (depth - (top - screenY) * g_cotangent) + 0.00001f;
   quad.angle = static_cast<float>(cell.rotation);
   quad.image = image;
 
@@ -8978,7 +8977,7 @@ void CRenderObject::ProcessMotion() {
 
     this->render.curMotion = motion % count;
     progress /= static_cast<float>(count);
-    if (progress >= g_projectionDepthNumerator) {
+    if (progress >= 1.0f) {
       this->render.curMotion = count - 1;
       if (progress >= this->render.motionFinishThreshold) {
         this->render.isMotionFinished = true;
@@ -9808,7 +9807,7 @@ float CGameActor::GetNameOffset() {
       if (index < 90) {
         index = 90;
       }
-      scale = (g_sinTable[index] + g_projectionDepthNumerator) * 0.25f + g_depthAverageHalf;
+      scale = (g_sinTable[index] + 1.0f) * 0.25f + g_depthAverageHalf;
     }
   }
 

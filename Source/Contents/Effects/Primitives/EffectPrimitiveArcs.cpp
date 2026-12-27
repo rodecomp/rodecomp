@@ -6,7 +6,6 @@
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Primitives/SpriteQuad.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Textures/SpritePixels.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
@@ -302,7 +301,7 @@ void CEffectPrim::RenderGroundArcStep(matrix& wtm) {
       if (this->slots[ec].maxHeight == 6.001f) {
         curT.y = -(2.0f + riseY);
       } else if (this->slots[ec].maxHeight == 24.001f) {
-        curT.y = -(g_projectionDepthNumerator + riseY);
+        curT.y = -(1.0f + riseY);
       } else {
         curT.y = -riseY;
       }
@@ -1340,7 +1339,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   int pulse = slot.process * 5;
   pulse %= 90;
   float outerRadius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f +
-                      (g_sinTable[pulse] * 2.0f + g_projectionDepthNumerator) * slot.distance;
+                      (g_sinTable[pulse] * 2.0f + 1.0f) * slot.distance;
   SetSquare(corners, slot.process * 2, outerRadius);
   this->Tei_TowardScreen(corners.first, corners.second, corners.third, corners.fourth, slot.alphaT, this->slots[1].alphaT);
   corners.Move(slot.vecBNow);
