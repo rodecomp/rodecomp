@@ -1841,28 +1841,6 @@ void UINavigationV4Wnd::RefreshLayout() {
   this->Invalidate();
 }
 
-// OFFSET: 0x005C9FE0
-// FUNCTION: fn_03637
-void UINavigationV4Wnd::SelectRouteNode(int node) {
-  if (node == -1) {
-    return;
-  }
-
-  g_navigationManager.selectedPathNode = node;
-  if (!g_navigationManager.SelectNodeState()) {
-    g_navigationManager.selectedPathNode = 0;
-    g_navigationManager.SelectNodeState();
-  }
-
-  UIListBox_NaviSearch* list = this->searchList;
-  list->selected = g_navigationManager.selectedPathNode;
-  list->Invalidate();
-  if (g_windowMgr.roMapWnd) {
-    g_windowMgr.roMapWnd->RefreshWorldMapSelection();
-  }
-  this->Invalidate();
-}
-
 // OFFSET: 0x005C9D00
 // FUNCTION: fn_03635
 void UINavigationV4Wnd::SetRoadIcon(int slot) {
