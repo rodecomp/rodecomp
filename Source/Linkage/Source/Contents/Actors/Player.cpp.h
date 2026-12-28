@@ -330,8 +330,8 @@ constexpr void std::vector<CSprRes *,std::allocator<CSprRes *> >::_Resize_reallo
 
 
 
-template __declspec(noinline) ZeroVector3d* std::allocator<ZeroVector3d>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<ZeroVector3d>::_Change_array(ZeroVector3d* const, const std::size_t, const std::size_t);
+extern template ZeroVector3d* std::allocator<ZeroVector3d>::allocate(const std::size_t);
+extern template void std::vector<ZeroVector3d>::_Change_array(ZeroVector3d* const, const std::size_t, const std::size_t);
 
 template <>
 template <>
