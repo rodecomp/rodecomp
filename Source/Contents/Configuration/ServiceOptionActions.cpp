@@ -201,12 +201,7 @@ void SendConfigServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID e
 // OFFSET: 0x006C4220
 // FUNCTION: fn_06352
 void ApplyServiceOptionFlags(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_session.SetServiceFlags(value, value);
 }
@@ -268,12 +263,7 @@ void ToggleSitStand() {
 // OFFSET: 0x006C44A0
 // FUNCTION: fn_06355
 void ApplyServiceOptionXmasWeather(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (!mode) {
@@ -293,12 +283,7 @@ void ApplyServiceOptionXmasWeather(TALKTYPE id, bool value, bool notify, MSGSTRI
 // OFFSET: 0x006C4660
 // FUNCTION: fn_06357
 void ApplyServiceOptionMapFog(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_modeMgr.GetGameMode()->ApplyMapFog(value);
 }
@@ -323,12 +308,7 @@ void ApplyServiceOptionWithNotice(TALKTYPE id, bool value, bool notify, MSGSTRIN
 // OFFSET: 0x006C48F0
 // FUNCTION: fn_06360
 void ApplyServiceOptionActorRefresh(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_modeMgr.GetGameMode()->RefreshActorJobEffects(false);
 }
@@ -350,12 +330,7 @@ void ShowHelpMessages() {
 // OFFSET: 0x006C5D10
 // FUNCTION: fn_06366
 void ApplyServiceOptionSessionFlag(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_session.m_serviceOption229 = value;
 }
@@ -363,12 +338,7 @@ void ApplyServiceOptionSessionFlag(TALKTYPE id, bool value, bool notify, MSGSTRI
 // OFFSET: 0x006C5D60
 // FUNCTION: fn_06367
 void ApplyServiceOptionCursorClip(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (value) {
     ClipApplicationCursor();
@@ -397,12 +367,7 @@ void ApplyServiceOptionAskOnDisable(TALKTYPE id, bool value, bool notify, MSGSTR
 // OFFSET: 0x006C5FC0
 // FUNCTION: fn_06371
 void ApplyServiceOptionWindow159(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.EnsureWindow(WID_QUIKSLOTWND)) {
     window->Show(value);
@@ -412,12 +377,7 @@ void ApplyServiceOptionWindow159(TALKTYPE id, bool value, bool notify, MSGSTRING
 // OFFSET: 0x006C60F0
 // FUNCTION: fn_06375
 void ApplyServiceOptionWindow190(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_NCASH_CALLWND)) {
     window->Show(value);
@@ -427,12 +387,7 @@ void ApplyServiceOptionWindow190(TALKTYPE id, bool value, bool notify, MSGSTRING
 // OFFSET: 0x006C6150
 // FUNCTION: fn_06376
 void ApplyServiceOptionWindow267(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_MILEAGEWND)) {
     window->Show(value);
@@ -442,12 +397,7 @@ void ApplyServiceOptionWindow267(TALKTYPE id, bool value, bool notify, MSGSTRING
 // OFFSET: 0x006C61B0
 // FUNCTION: fn_06377
 void ApplyServiceOptionWindows189(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_windowMgr.SetWindows189Visible(value);
 }
@@ -455,12 +405,7 @@ void ApplyServiceOptionWindows189(TALKTYPE id, bool value, bool notify, MSGSTRIN
 // OFFSET: 0x006C6200
 // FUNCTION: fn_06378
 void ApplyServiceOptionNotifyWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.minimapZoomWnd)) {
     window->SendMsg(nullptr, UM_COMMAND, ID_REFRESH_MINIMAP_BUTTONS, 0, 0, 0);
@@ -470,12 +415,7 @@ void ApplyServiceOptionNotifyWindow(TALKTYPE id, bool value, bool notify, MSGSTR
 // OFFSET: 0x006C6260
 // FUNCTION: fn_06379
 void ApplyServiceOptionWindow268(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_OPENROULLETTEWND)) {
     window->Show(value);
@@ -485,12 +425,7 @@ void ApplyServiceOptionWindow268(TALKTYPE id, bool value, bool notify, MSGSTRING
 // OFFSET: 0x006C6300
 // FUNCTION: fn_06380
 void ApplyServiceOptionHideWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
 
@@ -529,12 +464,7 @@ void SendWhisperBlockPacket() {
 // OFFSET: 0x006C6450
 // FUNCTION: fn_06384
 void ApplyServiceOptionAndSnap(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_windowMgr.UpdateSnapRectangles();
 }
@@ -542,12 +472,7 @@ void ApplyServiceOptionAndSnap(TALKTYPE id, bool value, bool notify, MSGSTRINGID
 // OFFSET: 0x006C5A80
 // FUNCTION: fn_06363
 void ApplyServiceOptionWeatherFlag(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   g_weatherEffect.enabled = value ^ 1;
 }
@@ -578,12 +503,7 @@ CGameSettingsMgr* Singleton<CGameSettingsMgr>::s_instance = nullptr;
 // OFFSET: 0x006C45F0
 // FUNCTION: fn_06356
 void ApplyServiceOptionJitterScale(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (value) {
     g_serviceOptionJitterScale = 480.0f;
@@ -603,12 +523,7 @@ void RequestModeAction48() {
 // OFFSET: 0x006C5A10
 // FUNCTION: fn_06362
 void ApplyItemWndServiceOption(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
-  if (value != g_serviceOptions.Get(id)) {
-    g_serviceOptions.Set(id, value);
-    if (notify) {
-      NotifyServiceOption(value, enabledMessage, disabledMessage, 0x64FFFF);
-    }
-  }
+  ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (g_windowMgr.itemWnd) {
     g_windowMgr.itemWnd->RefreshOptionBox();
