@@ -1558,8 +1558,9 @@ void CNavigationManager::DrawRoute(const float* matrix) {
   const int blink = static_cast<int>(timeGetTime() % 1000 / 100);
 
   for (unsigned index = 0; index < this->movementRoute.points.size() - 1; index += 2) {
-    const int x = this->movementRoute.points[index].x;
-    const int y = this->movementRoute.points[index].y;
+    const PathCell& point = this->movementRoute.points[index];
+    const int x = point.x;
+    const int y = point.y;
     if (minX < x && maxX > x && minY < y && maxY > y) {
       ++visible;
       CTexture* texture = g_texMgr.Load(this->labels[this->movementRoute.points[index + 1].metadata].c_str(), 0, false, true, false);
