@@ -36,7 +36,6 @@ public:
 
 private:
   void AddButton(const char* name, int id, int x, int y);
-  void FormatCountdown();
 };
 
 #if defined(_WIN32) && !defined(_WIN64)

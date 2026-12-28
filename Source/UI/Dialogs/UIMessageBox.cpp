@@ -798,13 +798,6 @@ void UIFrameWnd::DrawSkinBox(const char* name, int x, int y, int width, int heig
   }
 }
 
-// INLINED
-__forceinline void UIMessageBox::FormatCountdown() {
-  char text[512];
-  std::sprintf(text, this->format.c_str(), this->remaining);
-  this->messageText = text;
-}
-
 // OFFSET: 0x008A7350
 // FUNCTION: fn_11713
 void UIMessageBox::Configure(
@@ -819,7 +812,11 @@ void UIMessageBox::Configure(
 
   if (timeout) {
     this->counting = 1;
-    this->FormatCountdown();
+    {
+      char text[512];
+      std::sprintf(text, this->format.c_str(), this->remaining);
+      this->messageText = text;
+    }
   } else {
     this->counting = 0;
   }
@@ -954,7 +951,11 @@ void UIMessageBox::OnProcess() {
   this->remaining = (this->deadline - timeGetTime()) / 1000 + fraction;
 
   if (previous != this->remaining) {
-    this->FormatCountdown();
+    {
+      char text[512];
+      std::sprintf(text, this->format.c_str(), this->remaining);
+      this->messageText = text;
+    }
     this->viewer->Clear();
     this->viewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(this->messageText.data()), 38, 0, 0);
   }
