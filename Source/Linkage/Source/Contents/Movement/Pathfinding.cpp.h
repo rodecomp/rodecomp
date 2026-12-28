@@ -8,13 +8,9 @@ extern template std::map<int, PathNode*>::_Mybase::~_Tree() noexcept;
 // OFFSET: 0x00AD83D0
 // FUNCTION: fn_17863
 template <>
-__declspec(noinline) constexpr std::vector<PathNode *, std::allocator<PathNode *>>::~vector() noexcept {
-  this->_Tidy();
-}
+constexpr std::vector<PathNode *, std::allocator<PathNode *>>::~vector() noexcept;
 
 // OFFSET: 0x00AD84F0
 // FUNCTION: fn_17864
 template <>
-__declspec(noinline) constexpr std::vector<PathNode, std::allocator<PathNode>>::~vector() noexcept {
-  this->_Tidy();
-}
+constexpr std::vector<PathNode, std::allocator<PathNode>>::~vector() noexcept;

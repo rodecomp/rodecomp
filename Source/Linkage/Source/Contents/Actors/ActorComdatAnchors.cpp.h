@@ -185,3 +185,45 @@ template int& std::map<int, int>::operator[](const int&);
 template decltype(auto) std::list<unsigned int>::emplace_back<unsigned int&>(unsigned int&);
 #include <vector>
 template void std::vector<char>::_Buy_raw(std::vector<char>::size_type);
+
+
+template <>
+template <>
+inline std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string* _First, std::string* _Last, std::string* _Dest) {
+  return std::_Uninitialized_copy(_First, _Last, _Dest, _Getal());
+}
+
+#include "Contents/Movement/TerrainPathSearch.h"
+
+// OFFSET: 0x00AD83D0
+// FUNCTION: fn_17863
+template <>
+constexpr std::vector<PathNode *, std::allocator<PathNode *>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+// OFFSET: 0x00AD84F0
+// FUNCTION: fn_17864
+template <>
+constexpr std::vector<PathNode, std::allocator<PathNode>>::~vector() noexcept {
+  this->_Tidy();
+}
+
+template <>
+// OFFSET: 0x0051DBF0
+// FUNCTION: fn_01043
+inline constexpr void std::vector<std::vector<int>>::_Tidy() noexcept {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Myfirst = _My_data._Myfirst;
+  pointer& _Mylast = _My_data._Mylast;
+  pointer& _Myend = _My_data._Myend;
+
+  _My_data._Orphan_all();
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
+    _Myfirst = nullptr;
+    _Mylast = nullptr;
+    _Myend = nullptr;
+  }
+}

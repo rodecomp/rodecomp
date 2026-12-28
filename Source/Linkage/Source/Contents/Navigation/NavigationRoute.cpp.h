@@ -138,21 +138,7 @@ constexpr auto std::vector<std::vector<int,std::allocator<int> >,std::allocator<
 template <>
 // OFFSET: 0x0051DBF0
 // FUNCTION: fn_01043
-__declspec(noinline) constexpr void std::vector<std::vector<int>>::_Tidy() noexcept {
-  auto& _My_data = _Mypair._Myval2;
-  pointer& _Myfirst = _My_data._Myfirst;
-  pointer& _Mylast = _My_data._Mylast;
-  pointer& _Myend = _My_data._Myend;
-
-  _My_data._Orphan_all();
-  if (_Myfirst) {
-    _Destroy(_Myfirst, _Mylast);
-    _Getal().deallocate(_Myfirst, static_cast<size_type>(_Myend - _Myfirst));
-    _Myfirst = nullptr;
-    _Mylast = nullptr;
-    _Myend = nullptr;
-  }
-}
+constexpr void std::vector<std::vector<int>>::_Tidy() noexcept;
 
 template <>
 // OFFSET: 0x0051A570
