@@ -1697,7 +1697,7 @@ void CNavigationManager::RequestPrivateAirship(std::string mapName, int itemId) 
 
 // OFFSET: 0x00B97DD0
 // FUNCTION: fn_51527
-__forceinline std::pair<int, int> CNavigationManager::MapCellToView(CNaviInfo* info, int cellX, int cellY, float size) const {
+std::pair<int, int> CNavigationManager::MapCellToView(CNaviInfo* info, int cellX, int cellY, float size) const {
   std::pair<int, int> view(-1, -1);
   if (info == nullptr) {
     return view;
@@ -2653,12 +2653,48 @@ bool CNavigationManager::LoadTargetPreview() {
       if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE || targetType == NAVIGATION_TARGET_CELL) {
         if (targetType == NAVIGATION_TARGET_NPC || targetType == NAVIGATION_TARGET_ROUTE_NODE) {
           CNavi_Object* target = static_cast<CNavi_Object*>(this->currentTarget.object);
-          this->previewCell = this->MapCellToView(target->GetInfo(), target->GetCell().first, target->GetCell().second, 126.0f);
+          this->previewCell = [&, this](CNaviInfo* info, int cellX, int cellY, float size) {
+  std::pair<int, int> view(-1, -1);
+  if (info == nullptr) {
+    return view;
+  }
+
+  int offsetX;
+  int offsetY;
+  const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), size);
+  view.first = static_cast<int>(cellX * scale + offsetX);
+  view.second = static_cast<int>(static_cast<int>(size) - (cellY * scale + offsetY));
+  return view;
+}(target->GetInfo(), target->GetCell().first, target->GetCell().second, 126.0f);
         } else if (this->currentTarget.cell.first < 0) {
-          this->previewCell = this->MapCellToView(this->data.GetInfo(), this->data.GetCell().first, this->data.GetCell().second, 126.0f);
+          this->previewCell = [&, this](CNaviInfo* info, int cellX, int cellY, float size) {
+  std::pair<int, int> view(-1, -1);
+  if (info == nullptr) {
+    return view;
+  }
+
+  int offsetX;
+  int offsetY;
+  const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), size);
+  view.first = static_cast<int>(cellX * scale + offsetX);
+  view.second = static_cast<int>(static_cast<int>(size) - (cellY * scale + offsetY));
+  return view;
+}(this->data.GetInfo(), this->data.GetCell().first, this->data.GetCell().second, 126.0f);
         } else {
           this->previewCell =
-            this->MapCellToView(static_cast<CNaviInfo*>(this->currentTarget.object), this->currentTarget.cell.first, this->currentTarget.cell.second, 126.0f);
+            [&, this](CNaviInfo* info, int cellX, int cellY, float size) {
+  std::pair<int, int> view(-1, -1);
+  if (info == nullptr) {
+    return view;
+  }
+
+  int offsetX;
+  int offsetY;
+  const float scale = this->FitToSquare(&offsetX, &offsetY, info->GetCellX(), info->GetCellY(), size);
+  view.first = static_cast<int>(cellX * scale + offsetX);
+  view.second = static_cast<int>(static_cast<int>(size) - (cellY * scale + offsetY));
+  return view;
+}(static_cast<CNaviInfo*>(this->currentTarget.object), this->currentTarget.cell.first, this->currentTarget.cell.second, 126.0f);
         }
       }
     }
