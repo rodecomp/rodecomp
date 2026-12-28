@@ -640,11 +640,6 @@ bool AcquireInstanceMutex(HANDLE* mutex) {
 // GLOBAL: gl_24515
 char* g_commandLine;
 
-// OFFSET: 0x00425ED0
-// FUNCTION: fn_49171
-// GLOBAL: gl_26186
-std::unordered_set<DWORD> s_threadIds;
-
 enum LaunchServerKind : char {
   LAUNCH_SERVER_KIND_UNKNOWN_2 = 2,
 };

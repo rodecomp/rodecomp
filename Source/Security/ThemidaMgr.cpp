@@ -126,3 +126,8 @@ void CThemidaMgr::StopThread() {
   value = 0;
   s_themidaKeyA.Generate(reinterpret_cast<const unsigned char*>(&value));
 }
+
+// OFFSET: 0x00425ED0
+// FUNCTION: fn_49171
+// GLOBAL: gl_26186
+std::unordered_set<DWORD> s_threadIds;
