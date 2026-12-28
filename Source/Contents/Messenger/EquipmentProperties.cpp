@@ -332,7 +332,7 @@ void EquipmentProperties::CEquipmentAttachable::Load(bool force) {
     return;
   }
 
-  this->m_properties.Clear();
+  this->CEquipment::Clear();
   CEquipmentPropertiesMgr::GetInstance()->SetCurrentEquipment(this);
   lua_getfield(state, LUA_GLOBALSINDEX, "Item");
   if (lua_type(state, -1) == LUA_TTABLE) {
@@ -361,7 +361,7 @@ void EquipmentProperties::CEquipmentCombiitem::Load(bool force) {
     return;
   }
 
-  this->m_properties.Clear();
+  this->CEquipment::Clear();
   CEquipmentPropertiesMgr::GetInstance()->SetCurrentEquipment(this);
   lua_getfield(state, LUA_GLOBALSINDEX, "Combiitem");
   if (lua_type(state, -1) == LUA_TTABLE) {
@@ -395,7 +395,7 @@ void EquipmentProperties::CEquipmentExpansion::Load(bool force) {
     return;
   }
 
-  this->m_properties.Clear();
+  this->CEquipment::Clear();
   CEquipmentPropertiesMgr::GetInstance()->SetCurrentEquipment(this);
   lua_getfield(state, LUA_GLOBALSINDEX, "Item");
   if (lua_type(state, -1) == LUA_TTABLE) {
@@ -512,14 +512,14 @@ void EquipmentProperties::CEquipmentWearable::Load(bool force) {
 // FUNCTION: fn_05639
 void EquipmentProperties::CEquipmentCombiitem::Clear() {
   this->NotifyProperties(g_equipmentClearColor, true, "(C)");
-  this->m_properties.Clear();
+  this->CEquipment::Clear();
 }
 
 // OFFSET: 0x0068CE50
 // FUNCTION: fn_05640
 void EquipmentProperties::CEquipmentExpansion::Clear() {
   this->NotifyProperties(g_equipmentClearColor, true, this->GetSuffix());
-  this->m_properties.Clear();
+  this->CEquipment::Clear();
 }
 
 // OFFSET: 0x0068CEA0
@@ -531,7 +531,7 @@ void EquipmentProperties::CEquipmentWearable::Clear() {
   for (CEquipmentAttachable& attachable : this->m_attachables) {
     attachable.Clear();
   }
-  this->m_properties.Clear();
+  this->CEquipment::Clear();
 }
 
 // OFFSET: 0x0068CF10
