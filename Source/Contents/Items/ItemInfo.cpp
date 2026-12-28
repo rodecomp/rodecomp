@@ -225,12 +225,6 @@ ITEM_INFO& ITEM_INFO::AssignBasic(const RawItemBasic& item) {
   return *this;
 }
 
-// OFFSET: 0x006D54C0
-// FUNCTION: fn_06571
-bool ITEM_INFO::operator<(const ITEM_INFO& other) const {
-  return this->displayName < other.displayName;
-}
-
 // INLINED
 static bool HasItemCardName(int id) {
   return g_itemCardNames.find(id) != g_itemCardNames.end();

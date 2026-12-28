@@ -172,3 +172,12 @@ void BinkMovies::DeleteMovies() {
     delete movie;
   });
 }
+
+#include "Contents/Items/ItemInfo.h"
+
+// OFFSET: 0x006D54C0
+// FUNCTION: fn_06571
+bool ITEM_INFO::operator<(const ITEM_INFO& other) const {
+  return this->displayName < other.displayName;
+}
+
