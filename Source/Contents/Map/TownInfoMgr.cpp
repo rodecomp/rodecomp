@@ -66,8 +66,7 @@ bool CTownInfoMgr::Create() {
     g_townInfoMgr = new (std::nothrow) CTownInfoMgr();
     if (g_townInfoMgr != nullptr) {
       if (!g_townInfoMgr->m_isValid) {
-        delete g_townInfoMgr;
-        g_townInfoMgr = nullptr;
+        Destroy();
         return false;
       }
       return true;
