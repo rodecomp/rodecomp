@@ -17,6 +17,7 @@
 #include "UI/CashEmotion/UICashEmotionMiniWnd.h"
 #include "UI/CashEmotion/UICashEmotionSprBtn.h"
 #include "UI/CashEmotion/UICashEmotionPack.h"
+#include "UI/CashEmotion/UICashEmotionPackDerived.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "Contents/Tables/MessageTable.h"
@@ -59,6 +60,7 @@
 #include <vector>
 
 namespace {
+
 enum CashEmotionSearchPackKind : char {
   CASH_EMOTION_SEARCH_PACK_BASIC = 1,
   CASH_EMOTION_SEARCH_PACK_OWNED = 2,
@@ -127,27 +129,6 @@ public:
 
 protected:
   /* 00E0 */ ICashEmotionAction* m_action;
-};
-
-class UICashEmotionPack_Unpurchase : public UICashEmotionPack {
-  friend class UICashEmotionListChildWnd_UnPurchased;
-
-public:
-  explicit __declspec(noinline) UICashEmotionPack_Unpurchase();
-  ~UICashEmotionPack_Unpurchase() override;
-  void Paint() override;
-  void OnLBtnDown(int x, int y) override;
-  void OnLBtnDblClk(int x, int y) override;
-  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
-
-  int SetPack(int packId, bool showTooltip, bool hoverable) override;
-
-  void Select();
-  __declspec(noinline) void SetPressed(bool pressed, bool force);
-
-protected:
-  /* 00E0 */ bool m_pressed;
-  /* 00E4 */ std::string priceText;
 };
 
 class UICashEmotionScrollBar : public UIScrollBar {
@@ -286,11 +267,6 @@ inline void UICashEmotionListWnd::SelectTab(char tab) {
   }
 }
 
-// OFFSET: 0x007C37A0
-// FUNCTION: fn_09340
-UICashEmotionListChildWnd_Abstract::UICashEmotionListChildWnd_Abstract(int width, int height, unsigned char cached)
-    : UICashEmotionScrollWnd(width, height, cached) {
-}
 
 // OFFSET: 0x007C3990
 // FUNCTION: fn_09343
@@ -367,14 +343,6 @@ int UICashEmotionListChildWnd_Abstract::SendMsg(
   return 0;
 }
 
-// OFFSET: 0x007C3D60
-// FUNCTION: fn_09347
-UICashEmotionListChildWnd_Basic::UICashEmotionListChildWnd_Basic(int width, int height, unsigned char cached)
-    : UICashEmotionListChildWnd_Abstract(width, height, cached) {
-  this->m_selectAction = new (std::nothrow) CCashEmotionAction_Play();
-  this->m_playAction = new (std::nothrow) CCashEmotionAction_Register();
-  static_cast<UIWindow*>(this)->OnCreate(width, height);
-}
 
 // INLINED
 template <class T>
@@ -503,21 +471,7 @@ int UICashEmotionListChildWnd_Basic::SendMsg(
   return 0;
 }
 
-// OFFSET: 0x007C4810
-// FUNCTION: fn_09362
-UICashEmotionListChildWnd_Purchase::UICashEmotionListChildWnd_Purchase(int width, int height)
-    : UICashEmotionListChildWnd_Abstract(width, height, 0) {
-  this->playAction = new (std::nothrow) CCashEmotionAction_Play();
-  static_cast<UIWindow*>(this)->OnCreate(width, height);
-}
 
-// OFFSET: 0x007C4AD0
-// FUNCTION: fn_09364
-UICashEmotionListChildWnd_Purchase::~UICashEmotionListChildWnd_Purchase() {
-  delete this->playAction;
-  this->playAction = nullptr;
-  this->m_items.clear();
-}
 
 // OFFSET: 0x007C4CC0
 // FUNCTION: fn_52093
@@ -626,36 +580,8 @@ int UICashEmotionListChildWnd_Purchase::SendMsg(
   return 0;
 }
 
-// OFFSET: 0x007C52F0
-// FUNCTION: fn_09371
-void UICashEmotionListChildWnd_Purchase::UpdateExpiry(int packId, Timestamp* expiry) {
-  auto it = this->m_items.begin();
-  for (; it != this->m_items.end(); ++it) {
-    if (packId == (*it)->packId) {
-      break;
-    }
-  }
 
-  if (this->m_items.end() != it) {
-    (*it)->UpdateExpiry(expiry);
-  }
-}
 
-// OFFSET: 0x007C5590
-// FUNCTION: fn_09375
-UICashEmotionListChildWnd_Search::UICashEmotionListChildWnd_Search(int width, int height)
-    : UICashEmotionListChildWnd_Abstract(width, height, 0) {
-  this->m_action = new (std::nothrow) CCashEmotionAction_Play();
-  static_cast<UIWindow*>(this)->OnCreate(width, height);
-}
-
-// OFFSET: 0x007C5720
-// FUNCTION: fn_09377
-UICashEmotionListChildWnd_Search::~UICashEmotionListChildWnd_Search() {
-  delete this->m_action;
-  this->m_action = nullptr;
-  this->m_items.clear();
-}
 
 // OFFSET: 0x007C5970
 // FUNCTION: fn_52100
@@ -668,6 +594,7 @@ void UICashEmotionListChildWnd_Search::Create(int width, int height) {
 const char* UICashEmotionListChildWnd_Search::Filter() {
   return this->m_filter.c_str();
 }
+
 
 // OFFSET: 0x007C59A0
 // FUNCTION: fn_09381
@@ -753,18 +680,7 @@ int UICashEmotionListChildWnd_Search::SendMsg(
   return 0;
 }
 
-// OFFSET: 0x007C62C0
-// FUNCTION: fn_49331
-UICashEmotionListChildWnd_UnPurchased::~UICashEmotionListChildWnd_UnPurchased() {
-  this->m_items.clear();
-}
 
-// OFFSET: 0x007C6030
-// FUNCTION: fn_09389
-UICashEmotionListChildWnd_UnPurchased::UICashEmotionListChildWnd_UnPurchased(int width, int height)
-    : UICashEmotionListChildWnd_Abstract(width, height, 0) {
-  static_cast<UIWindow*>(this)->OnCreate(width, height);
-}
 
 // OFFSET: 0x007C64D0
 // FUNCTION: fn_52307
@@ -882,20 +798,6 @@ int UICashEmotionListChildWnd_UnPurchased::SendMsg(
   return 0;
 }
 
-// OFFSET: 0x007C6B50
-// FUNCTION: fn_52366
-void UICashEmotionListChildWnd_UnPurchased::UpdateExpiry(int packId, Timestamp* expiry) {
-  auto it = this->m_items.begin();
-  for (; it != this->m_items.end(); ++it) {
-    if (packId == (*it)->packId) {
-      break;
-    }
-  }
-
-  if (this->m_items.end() != it) {
-    (*it)->UpdateExpiry(expiry);
-  }
-}
 
 // OFFSET: 0x007C6CB0
 // FUNCTION: fn_09401
@@ -1954,6 +1856,7 @@ void UICashEmotionPack::SetSaleBadge(char type) {
 }
 
 
+
 // OFFSET: 0x007CAAC0
 // FUNCTION: fn_09457
 UICashEmotionPack_Purchase::UICashEmotionPack_Purchase() : UICashEmotionPack() {
@@ -2143,11 +2046,6 @@ int UICashEmotionPack_Search_Normal::SendMsg(
   return 0;
 }
 
-// OFFSET: 0x007CB3A0
-// FUNCTION: fn_09468
-UICashEmotionPack_Search_UnPurchased::UICashEmotionPack_Search_UnPurchased() : UICashEmotionPack_Search() {
-  this->m_action = new (std::nothrow) CCashEmotionAction_SelectedUnPurchasedPack;
-}
 
 // OFFSET: 0x007CB4C0
 // FUNCTION: fn_09469
@@ -2179,13 +2077,6 @@ int UICashEmotionPack_Search_UnPurchased::SendMsg(
   }
 }
 
-// OFFSET: 0x007CB5E0
-// FUNCTION: fn_09471
-UICashEmotionPack_Unpurchase::UICashEmotionPack_Unpurchase() : UICashEmotionPack(), m_pressed(false) {
-  this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_normal.bmp");
-  this->m_pressed = false;
-  static_cast<UIWindow*>(this)->Invalidate();
-}
 
 // OFFSET: 0x007CB790
 // FUNCTION: fn_09473
@@ -2216,20 +2107,6 @@ void UICashEmotionPack_Unpurchase::OnLBtnDown(int, int) {
   this->Select();
 }
 
-// OFFSET: 0x007CB8F0
-// FUNCTION: fn_09477
-void UICashEmotionPack_Unpurchase::SetPressed(bool pressed, bool force) {
-  if (force || pressed != this->m_pressed) {
-    if (pressed) {
-      this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_press.bmp");
-    } else {
-      this->m_background = Resolve("유저인터페이스\\cashemotion\\bg_list_normal.bmp");
-    }
-
-    this->m_pressed = pressed;
-    this->Invalidate();
-  }
-}
 
 // OFFSET: 0x007CB970
 // FUNCTION: fn_09478
@@ -2473,25 +2350,7 @@ void UICashEmotionScrollBar::Paint() {
   }
 }
 
-// OFFSET: 0x007CC290
-// FUNCTION: fn_09493
-__declspec(noinline) void UICashEmotionScrollBar::SetDisabled(bool disabled) {
-  if (disabled != this->m_disabled) {
-    this->m_disabled = disabled;
-    this->Invalidate();
-  }
-}
 
-// OFFSET: 0x007CC2B0
-// FUNCTION: fn_09494
-UICashEmotionScrollWnd::UICashEmotionScrollWnd(int width, int height, unsigned char cached)
-    : UIScrollWnd(width, height, cached) {
-  this->RemoveChild(this->horizontalBar, 1);
-  this->RemoveChild(this->scrollBar, 1);
-  this->horizontalBar = nullptr;
-  this->scrollBar = nullptr;
-  this->scrollBarWidth = 11;
-}
 
 // OFFSET: 0x007CC440
 // FUNCTION: fn_09495
@@ -2951,3 +2810,124 @@ UICashEmotionPack_Unpurchase::~UICashEmotionPack_Unpurchase() = default;
 // FUNCTION: fn_52703
 UICashEmotionScrollBar::~UICashEmotionScrollBar() = default;
 
+
+
+
+
+
+
+// OFFSET: 0x007C52F0
+// FUNCTION: fn_09371
+void UICashEmotionListChildWnd_Purchase::UpdateExpiry(int packId, Timestamp* expiry) {
+  auto it = this->m_items.begin();
+  for (; it != this->m_items.end(); ++it) {
+    if (packId == (*it)->packId) {
+      break;
+    }
+  }
+
+  if (this->m_items.end() != it) {
+    (*it)->UpdateExpiry(expiry);
+  }
+}
+
+// OFFSET: 0x007C6B50
+// FUNCTION: fn_52366
+void UICashEmotionListChildWnd_UnPurchased::UpdateExpiry(int packId, Timestamp* expiry) {
+  auto it = this->m_items.begin();
+  for (; it != this->m_items.end(); ++it) {
+    if (packId == (*it)->packId) {
+      break;
+    }
+  }
+
+  if (this->m_items.end() != it) {
+    (*it)->UpdateExpiry(expiry);
+  }
+}
+
+// OFFSET: 0x007CC290
+// FUNCTION: fn_09493
+__declspec(noinline) void UICashEmotionScrollBar::SetDisabled(bool disabled) {
+  if (disabled != this->m_disabled) {
+    this->m_disabled = disabled;
+    this->Invalidate();
+  }
+}
+
+// OFFSET: 0x007CC2B0
+// FUNCTION: fn_09494
+UICashEmotionScrollWnd::UICashEmotionScrollWnd(int width, int height, unsigned char cached)
+    : UIScrollWnd(width, height, cached) {
+  this->RemoveChild(this->horizontalBar, 1);
+  this->RemoveChild(this->scrollBar, 1);
+  this->horizontalBar = nullptr;
+  this->scrollBar = nullptr;
+  this->scrollBarWidth = 11;
+}
+
+// OFFSET: 0x007C4AD0
+// FUNCTION: fn_09364
+UICashEmotionListChildWnd_Purchase::~UICashEmotionListChildWnd_Purchase() {
+  delete this->playAction;
+  this->playAction = nullptr;
+  this->m_items.clear();
+}
+
+// OFFSET: 0x007C5720
+// FUNCTION: fn_09377
+UICashEmotionListChildWnd_Search::~UICashEmotionListChildWnd_Search() {
+  delete this->m_action;
+  this->m_action = nullptr;
+  this->m_items.clear();
+}
+
+// OFFSET: 0x007C62C0
+// FUNCTION: fn_49331
+UICashEmotionListChildWnd_UnPurchased::~UICashEmotionListChildWnd_UnPurchased() {
+  this->m_items.clear();
+}
+
+// OFFSET: 0x007C37A0
+// FUNCTION: fn_09340
+UICashEmotionListChildWnd_Abstract::UICashEmotionListChildWnd_Abstract(int width, int height, unsigned char cached)
+    : UICashEmotionScrollWnd(width, height, cached) {
+}
+
+// OFFSET: 0x007C3D60
+// FUNCTION: fn_09347
+UICashEmotionListChildWnd_Basic::UICashEmotionListChildWnd_Basic(int width, int height, unsigned char cached)
+    : UICashEmotionListChildWnd_Abstract(width, height, cached) {
+  this->m_selectAction = new (std::nothrow) CCashEmotionAction_Play();
+  this->m_playAction = new (std::nothrow) CCashEmotionAction_Register();
+  static_cast<UIWindow*>(this)->OnCreate(width, height);
+}
+
+// OFFSET: 0x007C4810
+// FUNCTION: fn_09362
+UICashEmotionListChildWnd_Purchase::UICashEmotionListChildWnd_Purchase(int width, int height)
+    : UICashEmotionListChildWnd_Abstract(width, height, 0) {
+  this->playAction = new (std::nothrow) CCashEmotionAction_Play();
+  static_cast<UIWindow*>(this)->OnCreate(width, height);
+}
+
+// OFFSET: 0x007C5590
+// FUNCTION: fn_09375
+UICashEmotionListChildWnd_Search::UICashEmotionListChildWnd_Search(int width, int height)
+    : UICashEmotionListChildWnd_Abstract(width, height, 0) {
+  this->m_action = new (std::nothrow) CCashEmotionAction_Play();
+  static_cast<UIWindow*>(this)->OnCreate(width, height);
+}
+
+// OFFSET: 0x007C6030
+// FUNCTION: fn_09389
+UICashEmotionListChildWnd_UnPurchased::UICashEmotionListChildWnd_UnPurchased(int width, int height)
+    : UICashEmotionListChildWnd_Abstract(width, height, 0) {
+  static_cast<UIWindow*>(this)->OnCreate(width, height);
+}
+
+// OFFSET: 0x007CB3A0
+// FUNCTION: fn_09468
+UICashEmotionPack_Search_UnPurchased::UICashEmotionPack_Search_UnPurchased() : UICashEmotionPack_Search() {
+  this->m_action = new (std::nothrow) CCashEmotionAction_SelectedUnPurchasedPack;
+}

@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+class ICashEmotionAction;
 class Timestamp;
 class UIStaticText;
 
