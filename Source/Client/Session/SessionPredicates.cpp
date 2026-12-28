@@ -102,22 +102,6 @@ int CSession::IsMercenaryAid(std::uint32_t aid) const {
   return aid == this->m_mercenaryAid;
 }
 
-// OFFSET: 0x00E1DE30
-// FUNCTION: fn_23883
-int CSession::IsCompanionAid(std::uint32_t aid) const {
-  if (aid == INVALID_AID) {
-    return 0;
-  }
-  if (aid == this->m_homunAid || aid == this->m_mercenaryAid || aid == this->petGid || aid == static_cast<std::uint32_t>(this->elementalGid)) {
-    return 1;
-  }
-  auto it = this->summonHp.find(aid);
-  if (this->summonHp.end() == it || -1 == it->second) {
-    return 0;
-  }
-  return 1;
-}
-
 // OFFSET: 0x00E1DF00
 // FUNCTION: fn_23885
 int CSession::IsPetAid(std::uint32_t aid) const {
