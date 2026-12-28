@@ -117,10 +117,8 @@ bool CSession::IsClassicJob(int job) const {
 // OFFSET: 0x00DFA600
 // FUNCTION: fn_23576
 bool CSession::IsNpcJob(int job) const {
-  if ((job >= JT_WARPNPC && job < JT_MON_BEGIN) || (job >= JT_4_TOWER_14 && job <= JT_NPC_END)) {
-    return true;
-  }
-  return false;
+  return (job >= JT_WARPNPC && job < JT_MON_BEGIN) ||
+         (job >= JT_4_TOWER_14 && job <= JT_NPC_END);
 }
 
 // OFFSET: 0x00DFA630
@@ -150,16 +148,7 @@ bool CSession::IsNavigationAllowed() const {
 // OFFSET: 0x00DFA810
 // FUNCTION: fn_23579
 bool CSession::IsNavigationActive() {
-  if (g_windowMgr.itemShopWnd != 0) {
-    return false;
-  }
-  if (g_windowMgr.HasNavigationBlocker() == true) {
-    return false;
-  }
-  if (g_windowMgr.nCashWnd != 0) {
-    return false;
-  }
-  return true;
+  return g_windowMgr.itemShopWnd == 0 && g_windowMgr.HasNavigationBlocker() != true && g_windowMgr.nCashWnd == 0;
 }
 
 // OFFSET: 0x00DFA840
@@ -1426,10 +1415,8 @@ bool CSession::IsShadowItemType(int type) const {
 // OFFSET: 0x00E1D980
 // FUNCTION: fn_23856
 bool CSession::IsConsumableItemType(int type) const {
-  if (type == TYPE_HEAL || type == TYPE_SCHANGE || type == TYPE_SPECIAL || type == TYPE_CASH_POINT_ITEM) {
-    return true;
-  }
-  return false;
+  return type == TYPE_HEAL || type == TYPE_SCHANGE ||
+         type == TYPE_SPECIAL || type == TYPE_CASH_POINT_ITEM;
 }
 
 // OFFSET: 0x00E1D9B0
@@ -1583,19 +1570,15 @@ int CSession::IsPlayerJobId(int job) const {
 // OFFSET: 0x00E1E050
 // FUNCTION: fn_23892
 bool CSession::IsSuperNoviceJob(int job) const {
-  if (job == JT_SUPERNOVICE || job == JT_SUPERNOVICE_B || job == JT_PORING_SNOVICE || job == JT_PORING_SNOVICE_B) {
-    return true;
-  }
-  return false;
+  return job == JT_SUPERNOVICE || job == JT_SUPERNOVICE_B ||
+         job == JT_PORING_SNOVICE || job == JT_PORING_SNOVICE_B;
 }
 
 // OFFSET: 0x00E1E080
 // FUNCTION: fn_23893
 bool CSession::IsSuperNoviceClass(int job) const {
-  if (this->IsSuperNoviceJob(job) || this->IsSuperNovice2Job(job) || job == JT_HYPER_NOVICE || job == JT_HYPER_NOVICE_RIDING) {
-    return true;
-  }
-  return false;
+  return this->IsSuperNoviceJob(job) || this->IsSuperNovice2Job(job) ||
+         job == JT_HYPER_NOVICE || job == JT_HYPER_NOVICE_RIDING;
 }
 
 // OFFSET: 0x00E24550
