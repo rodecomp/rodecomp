@@ -190,11 +190,8 @@ public:
   // FUNCTION: fn_02580
   void Release(NRecycleObject* object) override {
     NSyncObject held(&this->m_criticalSection);
-    if (object) {
-      auto owned = std::find(this->m_objects.begin(), this->m_objects.end(), object);
-      if (owned != this->m_objects.end()) {
-        this->m_free.push_back(object);
-      }
+    if (object && std::find(this->m_objects.begin(), this->m_objects.end(), object) != this->m_objects.end()) {
+      this->m_free.push_back(object);
     }
   }
 
