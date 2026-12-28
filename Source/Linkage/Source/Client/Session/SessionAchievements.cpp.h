@@ -238,3 +238,5 @@ auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allo
   return {_Where, _Ok};
 }
 template std::basic_string<char>::~basic_string();
+
+template void std::vector<SessionRecord6178Entry>::_Tidy() noexcept;
