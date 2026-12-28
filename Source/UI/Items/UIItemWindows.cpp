@@ -176,29 +176,6 @@ static void AppendReplayRecord(std::vector<unsigned char>& records, const std::v
   records.insert(records.end(), record.begin(), record.end());
 }
 
-// INLINED
-static __forceinline void ToggleItemStoreTab(UIItemStoreWnd& wnd, const int& index, int windowId) {
-  UICheckBox* tab = wnd.tabs[index];
-  if (!tab) {
-    return;
-  }
-
-  if (tab->geometry.state != CHECKBOX_UNCHECKED) {
-    wnd.m_tabWindows[index] = nullptr;
-    wnd.m_tabWindows[index] = g_windowMgr.EnsureWindow(windowId);
-    if (wnd.m_tabWindows[index]) {
-      wnd.m_tabWindows[index]->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
-    }
-    wnd.saved->openTabs |= 1 << index;
-    return;
-  }
-
-  g_windowMgr.CloseWindow(windowId);
-  if (wnd.m_tabWindows[index]) {
-    wnd.saved->openTabs ^= 1 << index;
-    wnd.m_tabWindows[index] = nullptr;
-  }
-}
 
 // OFFSET: 0x0096F410
 // FUNCTION: fn_13233
@@ -7929,10 +7906,52 @@ int UIItemStoreWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
     case WID_ITEMSTORESUBWND_TAB_4:
     case WID_ITEMSTORESUBWND_TAB_5:
     case WID_ITEMSTORESUBWND_TAB_6:
-      ToggleItemStoreTab(*this, a - WID_ITEMSTORESUBWND_TAB_0, a);
+      [](UIItemStoreWnd& wnd, const int& index, int windowId) {
+  UICheckBox* tab = wnd.tabs[index];
+  if (!tab) {
+    return;
+  }
+
+  if (tab->geometry.state != CHECKBOX_UNCHECKED) {
+    wnd.m_tabWindows[index] = nullptr;
+    wnd.m_tabWindows[index] = g_windowMgr.EnsureWindow(windowId);
+    if (wnd.m_tabWindows[index]) {
+      wnd.m_tabWindows[index]->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    }
+    wnd.saved->openTabs |= 1 << index;
+    return;
+  }
+
+  g_windowMgr.CloseWindow(windowId);
+  if (wnd.m_tabWindows[index]) {
+    wnd.saved->openTabs ^= 1 << index;
+    wnd.m_tabWindows[index] = nullptr;
+  }
+      }(*this, a - WID_ITEMSTORESUBWND_TAB_0, a);
       break;
     case WID_ITEMSTORESUBWND_TAB_7:
-      ToggleItemStoreTab(*this, 7, WID_ITEMSTORESUBWND_TAB_7);
+      [](UIItemStoreWnd& wnd, const int& index, int windowId) {
+  UICheckBox* tab = wnd.tabs[index];
+  if (!tab) {
+    return;
+  }
+
+  if (tab->geometry.state != CHECKBOX_UNCHECKED) {
+    wnd.m_tabWindows[index] = nullptr;
+    wnd.m_tabWindows[index] = g_windowMgr.EnsureWindow(windowId);
+    if (wnd.m_tabWindows[index]) {
+      wnd.m_tabWindows[index]->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    }
+    wnd.saved->openTabs |= 1 << index;
+    return;
+  }
+
+  g_windowMgr.CloseWindow(windowId);
+  if (wnd.m_tabWindows[index]) {
+    wnd.saved->openTabs ^= 1 << index;
+    wnd.m_tabWindows[index] = nullptr;
+  }
+      }(*this, 7, WID_ITEMSTORESUBWND_TAB_7);
       break;
     case ID_OPEN_ITEM_STORE_FIND:
       if (!this->m_searchWindow) {
