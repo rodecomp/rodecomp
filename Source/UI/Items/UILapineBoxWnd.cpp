@@ -579,8 +579,7 @@ void UIIngredientInfoWnd::SetIngredientItem(std::uint32_t id) {
 
   {
     std::vector<const char*> breaks;
-    char name[260];
-    std::memset(name, 0, sizeof(name));
+    char name[260] = {};
     char* highlight = nullptr;
     int remaining = sizeof(name);
     char* cursor = name;
