@@ -2012,29 +2012,28 @@ bool UIShowInfoWnd::SendStyleChange() {
     if (type == STYLE_TABLE_HEAD_PALETTE) {
       if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
-        int table = STYLE_TABLE_HEAD_PALETTE;
         int seq = 0;
         g_session.m_hotkeyScript->Call(
-          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(table).c_str(), this->m_display->headPalette, &seq
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_HEAD_PALETTE).c_str(), this->m_display->headPalette, &seq
         );
         value = seq;
       }
     } else if (type == STYLE_TABLE_HEAD_STYLE) {
       if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
-        int table = STYLE_TABLE_HEAD_STYLE;
         int seq = 0;
-        g_session.m_hotkeyScript->Call("StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(table).c_str(), this->m_display->head, &seq);
+        g_session.m_hotkeyScript->Call(
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_HEAD_STYLE).c_str(), this->m_display->head, &seq
+        );
         kind = g_session.IsDoramJob(g_session.GetDisplayJob()) == true ? STYLE_CHANGE_DORAM_HAIR : STYLE_CHANGE_HAIR;
         value = seq;
       }
     } else if (type == STYLE_TABLE_BODY_PALETTE) {
       if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
-        int table = STYLE_TABLE_BODY_PALETTE;
         int seq = 0;
         g_session.m_hotkeyScript->Call(
-          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(table).c_str(), this->m_display->bodyStyle, &seq
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_BODY_PALETTE).c_str(), this->m_display->bodyStyle, &seq
         );
         kind = g_session.IsDoramJob(g_session.GetDisplayJob()) == true ? STYLE_CHANGE_DORAM_BODY_PALETTE : STYLE_CHANGE_BODY_PALETTE;
         value = seq;
@@ -2042,10 +2041,10 @@ bool UIShowInfoWnd::SendStyleChange() {
     } else if (type == STYLE_TABLE_TOP_ACCESSORY) {
       if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
-        int table = STYLE_TABLE_TOP_ACCESSORY;
         int seq = 0;
         g_session.m_hotkeyScript->Call(
-          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(table).c_str(), this->m_display->topAccessoryItemId, &seq
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_TOP_ACCESSORY).c_str(), this->m_display->topAccessoryItemId,
+          &seq
         );
         kind = STYLE_CHANGE_TOP_ACCESSORY;
         value = seq;
@@ -2053,10 +2052,10 @@ bool UIShowInfoWnd::SendStyleChange() {
     } else if (type == STYLE_TABLE_MID_ACCESSORY) {
       if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
-        int table = STYLE_TABLE_MID_ACCESSORY;
         int seq = 0;
         g_session.m_hotkeyScript->Call(
-          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(table).c_str(), this->m_display->middleAccessoryItemId, &seq
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_MID_ACCESSORY).c_str(),
+          this->m_display->middleAccessoryItemId, &seq
         );
         kind = STYLE_CHANGE_MID_ACCESSORY;
         value = seq;
@@ -2064,10 +2063,10 @@ bool UIShowInfoWnd::SendStyleChange() {
     } else if (type == STYLE_TABLE_BOTTOM_ACCESSORY) {
       if (this->m_checks[index]->geometry.state != CHECKBOX_UNCHECKED) {
         changed = true;
-        int table = STYLE_TABLE_BOTTOM_ACCESSORY;
         int seq = 0;
         g_session.m_hotkeyScript->Call(
-          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(table).c_str(), this->m_display->bottomAccessoryItemId, &seq
+          "StylingShop_GetSeqnumber_by_goods", "sd>d", this->m_display->GetStyleTable(STYLE_TABLE_BOTTOM_ACCESSORY).c_str(),
+          this->m_display->bottomAccessoryItemId, &seq
         );
         kind = STYLE_CHANGE_BOTTOM_ACCESSORY;
         value = seq;
