@@ -24951,14 +24951,15 @@ void CGameMode::ReceiveInventoryNormalListOld(const unsigned char* data) {
   const NormalItemRecord *records = reinterpret_cast<const NormalItemRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
     ITEM_INFO item;
-    item.itemType = records[i].type;
+    const auto& record = records[i];
+    item.itemType = record.type;
     item.location = 0;
-    item.itemIndex = records[i].index;
-    item.wearLocation = records[i].wearState;
-    item.quantity = records[i].amount;
+    item.itemIndex = record.index;
+    item.wearLocation = record.wearState;
+    item.quantity = record.amount;
     std::memset(item.cards, 0, sizeof(item.cards));
-    item.SetItemId(records[i].itemId);
-    item.identified = records[i].identified;
+    item.SetItemId(record.itemId);
+    item.identified = record.identified;
     item.damaged = 0;
     item.refiningLevel = 0;
     g_session.UpdateInventoryItem(item, 0);
