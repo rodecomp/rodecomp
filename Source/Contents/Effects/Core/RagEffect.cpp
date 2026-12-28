@@ -11408,11 +11408,7 @@ void CRagEffect::ParticleTime(const char* name, char kind) {
   }
 
   const int maxCount = kind != 2 ? 80 : 120;
-  if (this->stateCnt > maxCount) {
-    return;
-  }
-
-  if (this->stateCnt % 4 != 0) {
+  if (this->stateCnt > maxCount || this->stateCnt % 4 != 0) {
     return;
   }
 
@@ -13790,11 +13786,8 @@ static void SetAniClipCorners(RenderVertex* vertices, const EZeffectTransform& t
 // FUNCTION: fn_20097
 void CRagEffect::Render(int argument) {
   const matrix& view = *reinterpret_cast<const matrix*>(argument);
-  if (!g_session.IsEffectRenderEnabled() || !this->PartyEffectVisible()) {
-    return;
-  }
-
-  if (!this->resourceData || !this->parent) {
+  if (!g_session.IsEffectRenderEnabled() || !this->PartyEffectVisible() ||
+      !this->resourceData || !this->parent) {
     return;
   }
 
@@ -17156,11 +17149,7 @@ void CRagEffect::HealBurst(const char* name, char flag) {
     return;
   }
 
-  if (this->stateCnt > limit) {
-    return;
-  }
-
-  if (this->stateCnt % 6 != 0) {
+  if (this->stateCnt > limit || this->stateCnt % 6 != 0) {
     return;
   }
 
