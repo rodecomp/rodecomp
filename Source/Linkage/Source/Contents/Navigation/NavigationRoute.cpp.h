@@ -9,7 +9,7 @@ extern template void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCe
 extern template NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
 extern template std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
 extern template std::string& std::string::operator=(std::string&&) noexcept;
-template __declspec(noinline) std::string& std::string::append(std::size_t, char);
+template std::string& std::string::append(std::size_t, char);
 
 template <>
 // OFFSET: 0x005BDA40
