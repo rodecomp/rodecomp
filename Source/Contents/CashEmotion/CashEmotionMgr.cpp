@@ -789,7 +789,8 @@ void CCashEmotionMgr::LoadScripts() {
 }
 
 // INLINED
-static __forceinline int FindEmotionIdByName(CCashEmotionMgr* mgr, const char* name) {
+template <int Site>
+static inline int FindEmotionIdByName(CCashEmotionMgr* mgr, const char* name) {
   std::string key(name);
   return mgr->FindEmotionIdByKey(key);
 }
@@ -803,10 +804,11 @@ RegisterSpecialEmotion(std::unordered_map<CashEmotionSpecial, int, CashEmotionSp
 }
 
 // INLINED
-static __forceinline int RegisterSpecialEmotion(
+template <int Site>
+static inline int RegisterSpecialEmotion(
   CCashEmotionMgr* mgr, std::unordered_map<CashEmotionSpecial, int, CashEmotionSpecialHash>& specials, CashEmotionSpecial type, const char* name
 ) {
-  int emotionId = FindEmotionIdByName(mgr, name);
+  int emotionId = FindEmotionIdByName<Site>(mgr, name);
   return RegisterSpecialEmotion(specials, type, emotionId);
 }
 
@@ -815,11 +817,11 @@ static __forceinline int RegisterSpecialEmotion(
 int CCashEmotionMgr::LookupSpecialEmotion(CashEmotionSpecial type) {
   switch (type) {
   case CashEmotionSpecial::ChatProhibit:
-    return RegisterSpecialEmotion(this, this->m_specials, type, "ET_CHAT_PROHIBIT");
+    return RegisterSpecialEmotion<0>(this, this->m_specials, type, "ET_CHAT_PROHIBIT");
   case CashEmotionSpecial::Yut:
-    return RegisterSpecialEmotion(this, this->m_specials, type, "ET_YUT1");
+    return RegisterSpecialEmotion<1>(this, this->m_specials, type, "ET_YUT1");
   case CashEmotionSpecial::Dice:
-    return RegisterSpecialEmotion(this, this->m_specials, type, "ET_DICE1");
+    return RegisterSpecialEmotion<2>(this, this->m_specials, type, "ET_DICE1");
   case CashEmotionSpecial::Sweat:
     return this->LookupSpecialEmotion(type, "ET_SWEAT");
   case CashEmotionSpecial::Chup:
