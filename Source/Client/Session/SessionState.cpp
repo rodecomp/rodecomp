@@ -108,25 +108,25 @@ void CSession::LoadSkillDelayList(int skillId, std::vector<std::map<int, long>>&
   this->m_hotkeyScript->Call("GetSkillMaxLv", "d>d", skillId, &maxLevel);
   delays.resize(maxLevel);
   lua_State* L = this->m_hotkeyScript->GetState();
-  lua_getfield(L, LUA_GLOBALSINDEX, "SKILL_DELAY_LIST");
-  if (lua_type(L, -1) == LUA_TTABLE) {
+  lua_getglobal(L, "SKILL_DELAY_LIST");
+  if (lua_istable(L, -1)) {
     lua_pushnumber(L, skillId);
     lua_gettable(L, -2);
-    if (lua_type(L, -1) == LUA_TTABLE) {
+    if (lua_istable(L, -1)) {
       lua_pushstring(L, "SkillFlag");
       lua_gettable(L, -2);
-      if (lua_type(L, -1) == LUA_TTABLE) {
+      if (lua_istable(L, -1)) {
         lua_pushnil(L);
         while (lua_next(L, -2) != 0) {
           skillFlag += lua_tonumber(L, -1);
-          lua_settop(L, -2);
+          lua_pop(L, 1);
         }
       }
-          lua_settop(L, -2);
+      lua_pop(L, 1);
       for (const SkillDelayField& field : g_skillDelayFields) {
         lua_pushstring(L, field.name);
         lua_gettable(L, -2);
-        if (lua_type(L, -1) == LUA_TTABLE) {
+        if (lua_istable(L, -1)) {
           lua_pushnil(L);
           while (lua_next(L, -2) != 0) {
             const int level = static_cast<int>(lua_tonumber(L, -2) - 1.0);
@@ -134,15 +134,15 @@ void CSession::LoadSkillDelayList(int skillId, std::vector<std::map<int, long>>&
               const int delay = static_cast<int>(lua_tonumber(L, -1));
               delays[level][field.type] = delay;
             }
-            lua_settop(L, -2);
+            lua_pop(L, 1);
           }
         }
-        lua_settop(L, -2);
+        lua_pop(L, 1);
       }
     }
-    lua_settop(L, -2);
+    lua_pop(L, 1);
   }
-          lua_settop(L, -2);
+  lua_pop(L, 1);
   if (skillId == SO_EL_ACTION) {
     if (delays.empty()) {
       delays.resize(1);
