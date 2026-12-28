@@ -1,25 +1,6 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Core/RagEffect.h"
 
-// INLINED
-static __forceinline void LimitAlpha(CEffectPrim& primitive) {
-  if ((primitive.pattern & 0x80u) != 0) {
-    if (primitive.alphaSpeed < 0.0f) {
-      if (primitive.alpha <= primitive.minAlpha) {
-        primitive.alphaSpeed *= -1.0f;
-      }
-    } else if (primitive.alpha >= primitive.maxAlpha) {
-      primitive.alphaSpeed *= -1.0f;
-    }
-  }
-
-  if (primitive.isDisappear == 0 && primitive.duration - primitive.stateCnt > primitive.master->duration - primitive.master->stateCnt + 1) {
-    primitive.isDisappear = 1;
-    primitive.pattern &= ~0x80u;
-    primitive.alphaSpeed = -(primitive.alpha / static_cast<float>(primitive.master->duration - primitive.master->stateCnt));
-  }
-}
-
 // OFFSET: 0x00BC5E00
 // FUNCTION: fn_19849
 void CEffectPrim::ProcessAlpha() {
@@ -41,7 +22,21 @@ void CEffectPrim::ProcessAlpha() {
       this->colorCycleIndex = index + 1;
     }
 
-    LimitAlpha(*this);
+  if ((this->pattern & 0x80u) != 0) {
+    if (this->alphaSpeed < 0.0f) {
+      if (this->alpha <= this->minAlpha) {
+        this->alphaSpeed *= -1.0f;
+      }
+    } else if (this->alpha >= this->maxAlpha) {
+      this->alphaSpeed *= -1.0f;
+    }
+  }
+
+  if (this->isDisappear == 0 && this->duration - this->stateCnt > this->master->duration - this->master->stateCnt + 1) {
+    this->isDisappear = 1;
+    this->pattern &= ~0x80u;
+    this->alphaSpeed = -(this->alpha / static_cast<float>(this->master->duration - this->master->stateCnt));
+  }
     pattern = this->pattern;
   } else {
     if (this->alphaSpeedCycle != 0) {
@@ -58,7 +53,21 @@ void CEffectPrim::ProcessAlpha() {
       }
     }
 
-    LimitAlpha(*this);
+  if ((this->pattern & 0x80u) != 0) {
+    if (this->alphaSpeed < 0.0f) {
+      if (this->alpha <= this->minAlpha) {
+        this->alphaSpeed *= -1.0f;
+      }
+    } else if (this->alpha >= this->maxAlpha) {
+      this->alphaSpeed *= -1.0f;
+    }
+  }
+
+  if (this->isDisappear == 0 && this->duration - this->stateCnt > this->master->duration - this->master->stateCnt + 1) {
+    this->isDisappear = 1;
+    this->pattern &= ~0x80u;
+    this->alphaSpeed = -(this->alpha / static_cast<float>(this->master->duration - this->master->stateCnt));
+  }
     pattern = this->pattern;
   }
 
