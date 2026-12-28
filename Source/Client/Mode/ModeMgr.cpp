@@ -40,12 +40,9 @@ CWorld* CModeMgr::GetWorld() {
 // OFFSET: 0x00AD64E0
 // FUNCTION: fn_52134
 bool CModeMgr::IsPlayerState(int value) {
-  CGameMode* mode = this->GetGameMode();
-  if (mode) {
-    CPlayer* player = mode->Player();
-    if (player) {
-      return value == player->render.state;
-    }
+  CPlayer* player = this->GetPlayer();
+  if (player) {
+    return value == player->render.state;
   }
 
   return false;
