@@ -24,17 +24,6 @@ namespace {
     return value >= 0 ? value : 0;
   }
 
-  // INLINED
-  __forceinline void StepDrift(int& angle, int& target) {
-    int goal = target;
-    if (goal > angle) {
-      angle = std::min(360, angle + 1);
-      target = goal < angle ? Random(angle) : goal;
-    } else {
-      angle = std::max(0, angle - 1);
-      target = goal >= angle ? 360 - Random(angle) : goal;
-    }
-  }
 
   // INLINED
  void SetOffset(CParticle* particle, float x, float y, float z) {
@@ -165,8 +154,26 @@ void CCloud::UpdateAlpha() {
 // OFFSET: 0x006FC160
 // FUNCTION: fn_06922
 void CCloud::Drift() {
-  StepDrift(this->driftX, this->driftTargetX);
-  StepDrift(this->driftZ, this->driftTargetZ);
+  [](int& angle, int& target) {
+    int goal = target;
+    if (goal > angle) {
+      angle = std::min(360, angle + 1);
+      target = goal < angle ? Random(angle) : goal;
+    } else {
+      angle = std::max(0, angle - 1);
+      target = goal >= angle ? 360 - Random(angle) : goal;
+    }
+  }(this->driftX, this->driftTargetX);
+  [](int& angle, int& target) {
+    int goal = target;
+    if (goal > angle) {
+      angle = std::min(360, angle + 1);
+      target = goal < angle ? Random(angle) : goal;
+    } else {
+      angle = std::max(0, angle - 1);
+      target = goal >= angle ? 360 - Random(angle) : goal;
+    }
+  }(this->driftZ, this->driftTargetZ);
 
   CParticle* particle = this->particle;
   vector3d offset = particle->offset;
