@@ -105,7 +105,7 @@ int CSkillAction_MT_TRIPLE_LASER::GetSkillAttackMotion() {
 // FUNCTION: fn_08655
 void CSkillAction_MT_TRIPLE_LASER::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_BATTLE_W_ENTITY, level / 16);
+    source->LaunchEffect(EF_NEW_BATTLE_W_ENTITY, level / 16);
   }
 }
 
@@ -218,7 +218,7 @@ void CSkillAction_MT_RUSH_STRIKE::OnSkillEffect(int level, CGameActor* source, C
     return;
   }
 
-  if (CRagEffect* ragEffect = static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_CROSSIMPACT_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
+  if (CRagEffect* ragEffect = source->LaunchEffect(EF_NEW_CROSSIMPACT_HIT, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
     ragEffect->SendMsg(nullptr, AM_SETPOS, reinterpret_cast<int>(&target->placement.position), 0, 0);
   }
   CEffectMgr* effects = g_effectMgr;
