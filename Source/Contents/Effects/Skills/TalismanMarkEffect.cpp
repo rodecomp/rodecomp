@@ -197,11 +197,7 @@ void CTalismanMarkEffect::OnProcess() {
 // OFFSET: 0x0072E210
 // FUNCTION: fn_07504
 bool CTalismanMarkEffect::IsAlive() {
-  if (this->ActorExists() == true && !this->particles.empty()) {
-    return true;
-  }
-
-  return false;
+  return this->ActorExists() == true && !this->particles.empty();
 }
 
 // OFFSET: 0x0072E640
