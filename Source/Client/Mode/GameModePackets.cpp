@@ -572,8 +572,8 @@ namespace {
   }
 
   // INLINED
-  template <typename AddItem>
-  __forceinline void AddStoreEquipItem(
+  template <int Site, typename AddItem>
+  void AddStoreEquipItem(
     unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card0, std::uint32_t card1, std::uint32_t card2,
     std::uint32_t card3, int itemId, bool identified, bool damaged, unsigned char refine, std::uint32_t expireTime, std::uint16_t bindOnEquip,
     std::uint16_t sprite, bool placeEtcTab, PickupItemOptions options, std::int16_t grade, AddItem addItem
@@ -605,7 +605,8 @@ namespace {
   }
 
   // INLINED
-  __forceinline void AddCartEquipItem(
+  template <int Site>
+  void AddCartEquipItem(
     unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card0, std::uint32_t card1, std::uint32_t card2,
     std::uint32_t card3, int itemId, bool identified, bool damaged, unsigned char refine, std::uint32_t expireTime, std::uint16_t bindOnEquip,
     std::uint16_t sprite, bool placeEtcTab, PickupItemOptions options
@@ -1180,7 +1181,7 @@ void CGameMode::ReceiveItem1738EquipList(const unsigned char* data) {
   PickupItemOptions options = {0};
   for (int i = 0; i < count; ++i) {
     const StoreEquipRecord* record = &records[i];
-    AddCartEquipItem(
+    AddCartEquipItem<0>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->identified, record->damaged, record->refine, record->expireTime, record->bindOnEquip, record->sprite, record->placeEtcTab, options
     );
@@ -1202,7 +1203,7 @@ void CGameMode::ReceiveItem1738EquipListOptions(const unsigned char* data) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(packet + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddCartEquipItem(
+    AddCartEquipItem<1>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options
@@ -2291,7 +2292,7 @@ void CGameMode::ReceiveItem1740EquipList(const unsigned char* packet) {
   PickupItemOptions options = {0};
   for (int i = 0; i < count; ++i) {
     const StoreEquipRecord* record = &records[i];
-    AddStoreEquipItem(
+    AddStoreEquipItem<0>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->identified, record->damaged, record->refine, record->expireTime, record->bindOnEquip, record->sprite, record->placeEtcTab, options, 0,
       [](const ITEM_INFO& item) {
@@ -2311,7 +2312,7 @@ void CGameMode::ReceiveItem1740EquipListOptions(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
     const StoreEquipOptionRecord* record = &records[i];
-    AddStoreEquipItem(
+    AddStoreEquipItem<1>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options, 0,
@@ -9576,7 +9577,7 @@ void CGameMode::ReceiveEquipWindowMicroscope4(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddStoreEquipItem(
+    AddStoreEquipItem<2>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options, 0, EquipWindowItem
@@ -9635,7 +9636,7 @@ void CGameMode::ReceiveEquipWindowMicroscope5(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddStoreEquipItem(
+    AddStoreEquipItem<3>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options, 0, EquipWindowItem
@@ -9671,7 +9672,7 @@ void CGameMode::ReceiveEquipWindowMicroscope6(const unsigned char* packet) {
   const EquipWindowGradeRecord* records = reinterpret_cast<const EquipWindowGradeRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const EquipWindowGradeRecord* record = &records[index];
-    AddStoreEquipItem(
+    AddStoreEquipItem<4>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options, record->grade, EquipWindowItem
@@ -9743,7 +9744,7 @@ void CGameMode::ReceiveInventoryEquipList(const unsigned char* packet) {
   PickupItemOptions options = {0};
   for (int index = 0; index < count; ++index) {
     const StoreEquipRecord* record = &records[index];
-    AddStoreEquipItem(
+    AddStoreEquipItem<5>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->identified, record->damaged, record->refine, record->expireTime, record->bindOnEquip, record->sprite, record->placeEtcTab, options, 0,
       AddInventoryEquipItem
@@ -9765,7 +9766,7 @@ void CGameMode::ReceiveInventoryEquipList2(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddStoreEquipItem(
+    AddStoreEquipItem<6>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options, 0, AddInventoryEquipItem
@@ -9972,7 +9973,7 @@ void CGameMode::ReceiveInventoryEquipList3(const unsigned char* packet) {
   const EquipWindowGradeRecord* records = reinterpret_cast<const EquipWindowGradeRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const EquipWindowGradeRecord* record = &records[index];
-    AddStoreEquipItem(
+    AddStoreEquipItem<7>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
       record->options, record->grade, AddInventoryEquipItem
