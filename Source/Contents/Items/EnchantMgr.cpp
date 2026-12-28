@@ -1141,3 +1141,15 @@ inline std::_Tree_temp_node<AllocTreeNodeEnchantRandomUpgradeInfo>::~_Tree_temp_
     std::allocator_traits<AllocTreeNodeEnchantRandomUpgradeInfo>::destroy(this->_Al, std::addressof(this->_Ptr->_Myval));
   }
 }
+
+namespace EnchantUI {
+// OFFSET: 0x009F99B0
+// FUNCTION: fn_14812
+CUIIngredient* CUIEnchantPage::CreateIngredient() {
+  CUIIngredient* ingredient = new CUIIngredient();
+  ingredient->SetSize(70, 50);
+  ingredient->Move(4, 200);
+  this->AddChild(ingredient);
+  return ingredient;
+}
+}

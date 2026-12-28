@@ -372,16 +372,6 @@ void CUITargetItem::OnCreate(int width, int height) {
 void CUIEnchantPage::OnSelectSlot(int) {
 }
 
-// OFFSET: 0x009F99B0
-// FUNCTION: fn_14812
-CUIIngredient* CUIEnchantPage::CreateIngredient() {
-  CUIIngredient* ingredient = new CUIIngredient();
-  ingredient->SetSize(70, 50);
-  ingredient->Move(4, 200);
-  this->AddChild(ingredient);
-  return ingredient;
-}
-
 // OFFSET: 0x009FB800
 // FUNCTION: fn_14818
 void CUIIngredient::OnCreate(int width, int height) {

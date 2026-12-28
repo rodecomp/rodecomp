@@ -143,7 +143,7 @@ public:
   virtual void OnSelectSlot(int value);
   virtual void SetSlot(int value);
 
-  __declspec(noinline) CUIIngredient* CreateIngredient();
+  CUIIngredient* CreateIngredient();
   void ResetSlots();
   bool SetItem(const ITEM_INFO& item);
 
