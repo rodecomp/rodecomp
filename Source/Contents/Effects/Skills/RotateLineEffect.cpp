@@ -139,93 +139,97 @@ void CRotateLineEffect::UpdateVertices(CParticle* particle) {
 namespace {
 
 // INLINED
-__forceinline void UpdateParticleInlined(CRotateLineEffect* self, CParticle* particle) {
-  if (particle) {
-    if (particle->columnIndex == 0) {
-      self->angle = static_cast<int>(particle->angle);
-      self->spread = particle->angleParameter;
-      self->alpha = particle->alpha;
-      self->scale = particle->scale;
-      self->started = true;
-    } else if (!self->started) {
-      return;
-    }
-
-    self->angle += 5;
-    particle->angle = static_cast<float>(self->angle % 360);
-    self->spread += 3;
-    if (self->spread > 180) {
-      self->spread = 180;
-    }
-    particle->angleParameter = self->spread;
-
-    if (particle->elapsedFrames <= 12) {
-      particle->alpha = ++self->alpha;
-    } else {
-      self->scale += 0.1f;
-      particle->scale = self->scale;
-      if (particle->elapsedFrames > 50) {
-        if (--self->alpha < 0) {
-          self->alpha = 0;
-        }
-        particle->alpha = self->alpha;
-      }
-    }
-
-
-  if (particle) {
-    const int segment = particle->columnIndex;
-    const int& particleSpread = particle->angleParameter;
-    const float& particleAngle = particle->angle;
-    int index = static_cast<int>(static_cast<int>(particleSpread / 21.0f) * segment + particleAngle) % 360;
-    if (particleSpread == 360 && segment == 20) {
-      index = static_cast<int>(particleAngle);
-    }
-    const int& tilt = particle->phaseParameter;
-    const float tiltSine = g_sinTable[tilt];
-    const float offsetX = g_cosTable[tilt] * g_cosTable[index];
-    const float offsetZ = g_cosTable[tilt] * g_sinTable[index];
-    EffectPoint points[2];
-    const float height = particle->animationParameters[0];
-    float inner[3];
-    float outer[3];
-    inner[1] = -particle->animationParameter;
-    inner[2] = g_sinTable[index] * particle->scale;
-    inner[0] = g_cosTable[index] * particle->scale;
-    outer[0] = inner[0] + offsetX;
-    outer[1] = height - tiltSine + inner[1];
-    outer[2] = inner[2] + offsetZ;
-    points[0].x = inner[0];
-    points[0].y = inner[1];
-    points[0].z = inner[2];
-    points[1].x = outer[0];
-    points[1].y = outer[1];
-    points[1].z = outer[2];
-
-    particle->vertices[3].x = points[0].x;
-    particle->vertices[3].y = points[0].y;
-    particle->vertices[3].z = points[0].z;
-    particle->vertices[1].x = points[1].x;
-    particle->vertices[1].y = points[1].y;
-    particle->vertices[1].z = points[1].z;
-    if (segment != 0) {
-      particle->vertices[0].x = self->previous[1].x;
-      particle->vertices[0].y = self->previous[1].y;
-      particle->vertices[0].z = self->previous[1].z;
-      particle->vertices[2].x = self->previous[0].x;
-      particle->vertices[2].y = self->previous[0].y;
-      particle->vertices[2].z = self->previous[0].z;
-    }
-    self->previous[0].x = points[0].x;
-    self->previous[0].y = points[0].y;
-    self->previous[0].z = points[0].z;
-    self->previous[1].x = points[1].x;
-    self->previous[1].y = points[1].y;
-    self->previous[1].z = points[1].z;
+template <int Site>
+static inline bool BeginRotateLineParticle(CRotateLineEffect* self, CParticle* particle) {
+  if (particle->columnIndex == 0) {
+    self->angle = static_cast<int>(particle->angle);
+    self->spread = particle->angleParameter;
+    self->alpha = particle->alpha;
+    self->scale = particle->scale;
+    self->started = true;
+  } else if (!self->started) {
+    return false;
   }
+  return true;
+}
+
+// INLINED
+template <int Site>
+static inline void AdvanceRotateLineParticle(CRotateLineEffect* self, CParticle* particle) {
+  self->angle += 5;
+  particle->angle = static_cast<float>(self->angle % 360);
+  self->spread += 3;
+  if (self->spread > 180) {
+    self->spread = 180;
+  }
+  particle->angleParameter = self->spread;
+
+  if (particle->elapsedFrames <= 12) {
+    particle->alpha = ++self->alpha;
+  } else {
+    self->scale += 0.1f;
+    particle->scale = self->scale;
+    if (particle->elapsedFrames > 50) {
+      if (--self->alpha < 0) {
+        self->alpha = 0;
+      }
+      particle->alpha = self->alpha;
+    }
   }
 }
 
+// INLINED
+template <int Site>
+static inline void BuildRotateLineVertices(CRotateLineEffect* self, CParticle* particle) {
+  const int segment = particle->columnIndex;
+  const int& particleSpread = particle->angleParameter;
+  const float& particleAngle = particle->angle;
+  int index = static_cast<int>(static_cast<int>(particleSpread / 21.0f) * segment + particleAngle) % 360;
+  if (particleSpread == 360 && segment == 20) {
+    index = static_cast<int>(particleAngle);
+  }
+  const int& tilt = particle->phaseParameter;
+  const float tiltSine = g_sinTable[tilt];
+  const float offsetX = g_cosTable[tilt] * g_cosTable[index];
+  const float offsetZ = g_cosTable[tilt] * g_sinTable[index];
+  EffectPoint points[2];
+  const float height = particle->animationParameters[0];
+  float inner[3];
+  float outer[3];
+  inner[1] = -particle->animationParameter;
+  inner[2] = g_sinTable[index] * particle->scale;
+  inner[0] = g_cosTable[index] * particle->scale;
+  outer[0] = inner[0] + offsetX;
+  outer[1] = height - tiltSine + inner[1];
+  outer[2] = inner[2] + offsetZ;
+  points[0].x = inner[0];
+  points[0].y = inner[1];
+  points[0].z = inner[2];
+  points[1].x = outer[0];
+  points[1].y = outer[1];
+  points[1].z = outer[2];
+
+  particle->vertices[3].x = points[0].x;
+  particle->vertices[3].y = points[0].y;
+  particle->vertices[3].z = points[0].z;
+  particle->vertices[1].x = points[1].x;
+  particle->vertices[1].y = points[1].y;
+  particle->vertices[1].z = points[1].z;
+  if (segment != 0) {
+    particle->vertices[0].x = self->previous[1].x;
+    particle->vertices[0].y = self->previous[1].y;
+    particle->vertices[0].z = self->previous[1].z;
+    particle->vertices[2].x = self->previous[0].x;
+    particle->vertices[2].y = self->previous[0].y;
+    particle->vertices[2].z = self->previous[0].z;
+  }
+  self->previous[0].x = points[0].x;
+  self->previous[0].y = points[0].y;
+  self->previous[0].z = points[0].z;
+  self->previous[1].x = points[1].x;
+  self->previous[1].y = points[1].y;
+  self->previous[1].z = points[1].z;
+}
 
 }
 
@@ -321,7 +325,10 @@ void CRotateLineEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     (*it)->position = this->positionVector;
-    UpdateParticleInlined(this, particle);
+    if (particle && BeginRotateLineParticle<0>(this, particle)) {
+      AdvanceRotateLineParticle<0>(this, particle);
+      BuildRotateLineVertices<0>(this, particle);
+    }
     ++particle->elapsedFrames;
   }
 }
