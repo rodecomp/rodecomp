@@ -274,10 +274,7 @@ bool CNumEffect::OnProcess() {
     this->render.scale = 1.0f;
   }
 
-  if (elapsed > 120.0f) {
-    return false;
-  }
-  return true;
+  return !(elapsed > 120.0f);
 }
 
 // OFFSET: 0x00DA3A60
@@ -1255,13 +1252,9 @@ void CNpc::Render(int argument) {
             if (this->objectType == NPC_MOB_TYPE && (!this->render.visible || !this->render.enabled)) {
               this->SetColor(-1, 0, 0, 0);
               const int job = this->GetEffectiveJob(-1);
-              bool monster;
-              if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
-                  (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END)) {
-                monster = true;
-              } else {
-                monster = false;
-              }
+              const bool monster =
+                  (job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
+                  (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END);
               this->DrawSprite(argument, monster, 0.0f);
               return;
             }
@@ -1306,10 +1299,7 @@ bool CBlowEffect::OnProcess() {
   const int frameCount = this->GetActRes()->FrameCount(this->render.previousAnimation);
   this->render.curMotion = static_cast<int>(frame / this->render.speed) % frameCount;
   this->PlayFrameSounds();
-  if (frame / this->render.speed / static_cast<float>(frameCount) >= 1.0f) {
-    return false;
-  }
-  return true;
+  return !(frame / this->render.speed / static_cast<float>(frameCount) >= 1.0f);
 }
 
 // OFFSET: 0x00DA3DF0
