@@ -76,15 +76,7 @@ constexpr std::vector<SelectPackageItemBox::CUITabInfo *, std::allocator<SelectP
 // FUNCTION: fn_16770
 template <>
 template <>
-__declspec(noinline) void std::_List_node<SelectPackageItemBox::CTabInfoData,void *>::_Free_non_head<std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > >(std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > & _Al, _Nodeptr _Head) noexcept {
-  _Head->_Prev->_Next = nullptr;
-
-  auto _Pnode = _Head->_Next;
-  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
-    _Pnext = _Pnode->_Next;
-    _Freenode(_Al, _Pnode);
-  }
-}
+void std::_List_node<SelectPackageItemBox::CTabInfoData,void *>::_Free_non_head<std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > >(std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > & _Al, _Nodeptr _Head) noexcept;
 
 template <>
 template <>

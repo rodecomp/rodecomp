@@ -227,3 +227,21 @@ inline constexpr void std::vector<std::vector<int>>::_Tidy() noexcept {
     _Myend = nullptr;
   }
 }
+
+#include "UI/SelectPackageItemBox/SelectPackageItemBox.h"
+
+// OFFSET: 0x00A6F380
+// FUNCTION: fn_16770
+template <>
+template <>
+void std::_List_node<SelectPackageItemBox::CTabInfoData,void *>::_Free_non_head<std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > >(std::allocator<std::_List_node<SelectPackageItemBox::CTabInfoData,void *> > & _Al, _Nodeptr _Head) noexcept {
+  _Head->_Prev->_Next = nullptr;
+
+  auto _Pnode = _Head->_Next;
+  for (_Nodeptr _Pnext; _Pnode; _Pnode = _Pnext) {
+    _Pnext = _Pnode->_Next;
+    _Freenode(_Al, _Pnode);
+  }
+}
+
+
