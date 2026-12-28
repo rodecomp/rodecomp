@@ -135,7 +135,7 @@ template __declspec(noinline) std::string& std::string::operator=(std::string&&)
 template void std::_Tree<std::_Tmap_traits<std::uint32_t, std::pair<int, int>, std::less<std::uint32_t>, std::allocator<std::pair<const std::uint32_t, std::pair<int, int>>>, false>>::clear() noexcept;
 template __forceinline void std::_Tree<std::_Tmap_traits<std::uint32_t, MiniMapMember, std::less<std::uint32_t>, std::allocator<std::pair<const std::uint32_t, MiniMapMember>>, false>>::clear() noexcept;
 template __declspec(noinline) std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>* std::allocator<std::_Tree_node<std::pair<const int, MiniMapTooltip>, void*>>::allocate(const std::size_t);
-template __forceinline std::_List_node<UIWindow*, void*>* std::allocator<std::_List_node<UIWindow*, void*>>::allocate(const std::size_t);
+template std::_List_node<UIWindow*, void*>* std::allocator<std::_List_node<UIWindow*, void*>>::allocate(const std::size_t);
 
 template <>
 // OFFSET: 0x00CEE8D0

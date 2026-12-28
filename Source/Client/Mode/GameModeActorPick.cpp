@@ -1280,3 +1280,9 @@ void CGameMode::ProcessActorPick(int& handled, ActorPickInfo* pick, CGameActor* 
   }
   this->ShowActorNameBalloon(balloonAid);
 }
+
+// OFFSET: 0x00CEFB30
+// FUNCTION: fn_21404
+void CGameMode::AddNotificationWindow(UIWindow* window) {
+  this->notificationWindows.push_back(window);
+}

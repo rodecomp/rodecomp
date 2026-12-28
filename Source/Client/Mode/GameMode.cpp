@@ -5718,11 +5718,6 @@ void CGameMode::RemoveNotificationWindow(UIWindow* target) {
   }
 }
 
-// OFFSET: 0x00CEFB30
-// FUNCTION: fn_21404
-void CGameMode::AddNotificationWindow(UIWindow* window) {
-  this->notificationWindows.push_back(window);
-}
 
 #pragma pack(push, 1)
 struct AdminStatusRequestPacket {
