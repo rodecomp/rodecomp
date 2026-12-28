@@ -134,7 +134,7 @@ ResourceMgr& ResourceMgr::Instance() {
 }
 
 // INLINED
-__forceinline void ResourceMgr::ReleaseResources() {
+void ResourceMgr::ReleaseResources() {
   this->m_transient.clear();
   for (std::size_t type = 0; type < this->m_resources.size(); ++type) {
     auto& resources = this->m_resources[type];
@@ -150,7 +150,18 @@ __forceinline void ResourceMgr::ReleaseResources() {
 // OFFSET: 0x00AEE070
 // FUNCTION: fn_18169
 ResourceMgr::~ResourceMgr() {
-  this->ReleaseResources();
+  auto releaseResources = [this]() {
+    this->m_transient.clear();
+    for (std::size_t type = 0; type < this->m_resources.size(); ++type) {
+      auto& resources = this->m_resources[type];
+      for (auto entry = resources.begin(); entry != resources.end(); ++entry) {
+        entry->second->Unload();
+        delete entry->second;
+      }
+      resources.clear();
+    }
+  };
+  releaseResources();
   DeleteCriticalSection(&this->m_lock);
 }
 
@@ -341,7 +352,13 @@ CRes* ResourceMgr::Load(std::string name) {
 // OFFSET: 0x00AF0780
 // FUNCTION: fn_18190
 void ResourceMgr::Remove(CRes* resource) {
-  this->EraseTransient(resource);
+  auto eraseTransient = [this](CRes* resource) {
+    auto entry = std::find(this->m_transient.begin(), this->m_transient.end(), resource);
+    if (entry != this->m_transient.end()) {
+      this->m_transient.erase(entry);
+    }
+  };
+  eraseTransient(resource);
   const int type = resource->type;
   const auto entry = this->m_resources[type].find(&resource->name);
   entry->second->Unload();
@@ -350,7 +367,7 @@ void ResourceMgr::Remove(CRes* resource) {
 }
 
 // INLINED
-__forceinline void ResourceMgr::EraseTransient(CRes* resource) {
+void ResourceMgr::EraseTransient(CRes* resource) {
   auto entry = std::find(this->m_transient.begin(), this->m_transient.end(), resource);
   if (entry != this->m_transient.end()) {
     this->m_transient.erase(entry);
@@ -360,18 +377,46 @@ __forceinline void ResourceMgr::EraseTransient(CRes* resource) {
 // OFFSET: 0x00AF0680
 // FUNCTION: fn_18189
 void ResourceMgr::UnloadAll() {
-  this->ReleaseResources();
+  auto releaseResources = [this]() {
+    this->m_transient.clear();
+    for (std::size_t type = 0; type < this->m_resources.size(); ++type) {
+      auto& resources = this->m_resources[type];
+      for (auto entry = resources.begin(); entry != resources.end(); ++entry) {
+        entry->second->Unload();
+        delete entry->second;
+      }
+      resources.clear();
+    }
+  };
+  releaseResources();
 }
 
 // OFFSET: 0x00AF0840
 // FUNCTION: fn_52064
 void ResourceMgr::Clear() {
-  this->ReleaseResources();
+  auto releaseResources = [this]() {
+    this->m_transient.clear();
+    for (std::size_t type = 0; type < this->m_resources.size(); ++type) {
+      auto& resources = this->m_resources[type];
+      for (auto entry = resources.begin(); entry != resources.end(); ++entry) {
+        entry->second->Unload();
+        delete entry->second;
+      }
+      resources.clear();
+    }
+  };
+  releaseResources();
 }
 
 // OFFSET: 0x00AF0A10
 // FUNCTION: fn_18192
 void ResourceMgr::ClearUnused(const char* extension) {
+  auto eraseTransient = [this](CRes* resource) {
+    auto entry = std::find(this->m_transient.begin(), this->m_transient.end(), resource);
+    if (entry != this->m_transient.end()) {
+      this->m_transient.erase(entry);
+    }
+  };
   const int type = this->FindType(extension);
   if (type < 0) {
     return;
@@ -382,7 +427,13 @@ void ResourceMgr::ClearUnused(const char* extension) {
   for (auto entry = resources.begin(); entry != resources.end();) {
     CRes* resource = entry->second;
     if (resource->references == 0) {
-      this->EraseTransient(resource);
+      auto eraseTransient = [this](CRes* resource) {
+    auto entry = std::find(this->m_transient.begin(), this->m_transient.end(), resource);
+    if (entry != this->m_transient.end()) {
+      this->m_transient.erase(entry);
+    }
+  };
+  eraseTransient(resource);
       entry->second->Unload();
       delete entry->second;
       entry = resources.erase(entry);
@@ -401,7 +452,13 @@ void ResourceMgr::ClearUnused() {
     for (auto entry = resources.begin(); entry != resources.end();) {
       CRes* resource = entry->second;
       if (resource->references == 0) {
-        this->EraseTransient(resource);
+        auto eraseTransient = [this](CRes* resource) {
+    auto entry = std::find(this->m_transient.begin(), this->m_transient.end(), resource);
+    if (entry != this->m_transient.end()) {
+      this->m_transient.erase(entry);
+    }
+  };
+  eraseTransient(resource);
         entry->second->Unload();
         delete entry->second;
         entry = resources.erase(entry);
@@ -451,7 +508,13 @@ void ResourceMgr::ClearExpired() {
         continue;
       }
 
-      this->EraseTransient(resource);
+      auto eraseTransient = [this](CRes* resource) {
+    auto entry = std::find(this->m_transient.begin(), this->m_transient.end(), resource);
+    if (entry != this->m_transient.end()) {
+      this->m_transient.erase(entry);
+    }
+  };
+  eraseTransient(resource);
       entry->second->Unload();
       delete entry->second;
       entry = resources.erase(entry);
