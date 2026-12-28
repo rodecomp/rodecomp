@@ -27,67 +27,6 @@ void UIWindowMgr::StoreSnapRectangle(UIWindow* window) {
   rectangle.Set(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height);
 }
 
-// OFFSET: 0x00A914A0
-// FUNCTION: fn_17161
-void UIWindowMgr::ConstrainSnap(UIWindow* window, int& dx, int& dy, int groupMember) {
-  bool needsHorizontalSnap = true, needsVerticalSnap = true;
-  dx = 0;
-  dy = 0;
-  int screenSnapX = 0, screenSnapY = 0;
-  SnapRectangle moving;
-  moving.Set(window->geometry.x, window->geometry.y, window->geometry.width, window->geometry.height);
-  SnapRectangle screen;
-  screen.Set(0, 0, this->screenWidth, this->screenHeight);
-  screen.ReverseEdges();
-  screen.Snap(moving, screenSnapX, screenSnapY);
-
-  if (screenSnapX != 0) {
-    needsHorizontalSnap = false;
-    dx = screenSnapX;
-  }
-
-  if (screenSnapY != 0) {
-    needsVerticalSnap = false;
-    dy = screenSnapY;
-  }
-
-  if (!needsHorizontalSnap && !needsVerticalSnap) {
-    return;
-  }
-
-  int neighborSnapX = 0, neighborSnapY = 0;
-  const bool root = g_snapMgr.IsRoot(window);
-
-  for (auto it = this->snapRectangles.begin(); it != this->snapRectangles.end(); ++it) {
-    SnapRectangle& rectangle = it->second;
-    const bool connected = g_snapMgr.Connected(window, it->first);
-    const bool otherRoot = g_snapMgr.IsRoot(it->first);
-    UIWindow* const other = it->first;
-    const bool otherConnected = g_snapMgr.ConnectedToRoot(other);
-
-    const bool skip = groupMember != 0 ? window == other || otherRoot || connected || otherConnected
-                                       : window == other || (root && (otherConnected || connected));
-    if (skip) {
-      continue;
-    }
-
-    rectangle.Snap(moving, neighborSnapX, neighborSnapY);
-    if (neighborSnapX != 0 && needsHorizontalSnap) {
-      needsHorizontalSnap = false;
-      dx = neighborSnapX;
-    }
-
-    if (neighborSnapY != 0 && needsVerticalSnap) {
-      needsVerticalSnap = false;
-      dy = neighborSnapY;
-    }
-
-    if (!needsHorizontalSnap && !needsVerticalSnap) {
-      return;
-    }
-  }
-}
-
 // OFFSET: 0x00AA7250
 // FUNCTION: fn_17237
 void UIWindowMgr::Destroy(UIWindow* window) {
