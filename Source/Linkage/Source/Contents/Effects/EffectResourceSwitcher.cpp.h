@@ -23,8 +23,6 @@
 #include <new>
 #include <vector>
 
-template __forceinline void std::vector<unsigned int>::_Change_array(unsigned int* const, const std::size_t, const std::size_t);
-
 template <>
 template <>
 // OFFSET: 0x0067EE70
@@ -64,7 +62,22 @@ constexpr auto std::vector<unsigned int,std::allocator<unsigned int> >::_Emplace
   _RERAISE;
   _CATCH_END
 
-  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  {
+    auto& _Data = _Mypair._Myval2;
+    pointer& _First = _Data._Myfirst;
+    pointer& _Last = _Data._Mylast;
+    pointer& _End = _Data._Myend;
+
+    _Data._Orphan_all();
+    if (_First) {
+      _Destroy(_First, _Last);
+      _Getal().deallocate(_First, static_cast<size_type>(_End - _First));
+    }
+
+    _First = _Newvec;
+    _Last = _Newvec + _Newsize;
+    _End = _Newvec + _Newcapacity;
+  }
   return _Newvec + _Whereoff;
 }
 #include "Render/Primitives/RenderQueues.h"
