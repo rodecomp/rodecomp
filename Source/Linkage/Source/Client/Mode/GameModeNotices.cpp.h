@@ -562,3 +562,5 @@ inline decltype(auto) std::list<BroadcastBalloonLine,std::allocator<BroadcastBal
 
   return _Result;
 }
+
+extern template void std::_Hash_vec<std::allocator<std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<unsigned int>>, std::_Iterator_base0>>>::_Assign_grow(const std::size_t, const std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<unsigned int>>, std::_Iterator_base0>);

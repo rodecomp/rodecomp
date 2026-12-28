@@ -1416,11 +1416,6 @@ static inline void UpdateNoticeIds(std::unordered_set<std::uint32_t>& ids, const
   }
 }
 
-// OFFSET: 0x00CED190
-// FUNCTION: fn_21363
-__declspec(noinline) void CGameMode::UpdatePetFriendlyNoticeIds(std::uint32_t id, bool add) {
-  UpdateNoticeIds<0>(this->petFriendlyNoticeIds, id, add);
-}
 
 // OFFSET: 0x00CF0070
 // FUNCTION: fn_21410

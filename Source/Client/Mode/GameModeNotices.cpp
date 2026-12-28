@@ -8437,3 +8437,13 @@ AdventureGuide::CUICharacterInfo::CUICharacterInfo() : CUIControl(), jobIcon(nul
 AdventureGuide::CUIIntro::CUIIntro() : CUIPage(), banner(nullptr), image(nullptr), contents(nullptr) {
 }
 
+
+// OFFSET: 0x00CED190
+// FUNCTION: fn_21363
+void CGameMode::UpdatePetFriendlyNoticeIds(std::uint32_t id, bool add) {
+  if (add == true) {
+    this->petFriendlyNoticeIds.insert(id);
+  } else {
+    this->petFriendlyNoticeIds.erase(id);
+  }
+}
