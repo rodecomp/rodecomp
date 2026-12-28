@@ -16,6 +16,21 @@
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "UI/Text/UINameBalloonText.h"
 #include "Utility/Text/FormatString.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Buttons/ButtonState.h"
+#include "UI/Dialogs/MessageBoxType.h"
+#include "Contents/Items/ItemId.h"
+#include "UI/Window/WindowId.h"
+#include "Contents/Effects/Primitives/EffectPrimitiveState.h"
+#include "Contents/Map/MapSkyMgr.h"
+#include "Contents/RuneSystem/RuneSystem.h"
+#include "Contents/Tables/MessageTable.h"
+#include "Resource/Bitmap/BitmapResource.h"
+#include "UI/RuneSystem/UIRuneSystemWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "Client/Mode/CMode.h"
+#include "Network/Packets/PacketId.h"
+#include "Resource/MSGSTRINGID.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -599,3 +614,25 @@ void CUIEquipmentPropertiesWnd::SetTab(const int& tab) {
   }
 }
 
+// OFFSET: 0x0081C510
+// FUNCTION: fn_10207
+void UIRuneSetReWard::OnMouseHover(int, int) {
+  if (!this->m_itemId) {
+    return;
+  }
+
+  ITEM_INFO item;
+  item.SetItemId(this->m_itemId);
+  if (std::string("Unknown Item") == item.DisplayName(0)) {
+    return;
+  }
+
+  item.identified = 1;
+  int x = 0;
+  int y = 0;
+  this->ToScreen(x, y);
+  CMode* tooltip = g_modeMgr.currentMode;
+  if (tooltip) {
+    tooltip->ShowTooltip(item.DisplayName(0).c_str(), x, y - 10, 0xFFFFFF, 0, 1);
+  }
+}
