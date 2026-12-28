@@ -824,9 +824,7 @@ int CRuneSystemMgr::UpdateOwnedDecomItems() {
   this->m_ownedDecomItems.clear();
   for (int i = 0; i < g_session.GetNumInventoryItems(); ++i) {
     ITEM_INFO item = g_session.GetInventoryItemAt(i);
-    const auto decom = this->m_itemDecoms.find(std::atoi(item.itemId.c_str()));
-    const DecomTypes* types = this->m_itemDecoms.end() == decom ? nullptr : &decom->second;
-    if (types) {
+    if (this->FindItemDecom(std::atoi(item.itemId.c_str()))) {
       this->m_ownedDecomItems.push_back(std::atoi(item.itemId.c_str()));
     }
   }
