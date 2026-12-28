@@ -28,7 +28,8 @@ public:
   myResouceGetErrorMessageOutput() {
     InitializeCriticalSection(&this->m_lock);
   }
-  // INLINED
+  // OFFSET: 0x00AEE240
+  // FUNCTION: fn_52946
   virtual ~myResouceGetErrorMessageOutput() {
   }
 
