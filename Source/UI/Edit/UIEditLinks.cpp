@@ -253,7 +253,7 @@ void UIEditCtrl::UpdateLinks() {
     const std::string name = parser->FormatNavigationLink(button->Link(), false);
     const std::string fitted = this->FitTextToWidth(name, this->geometry.width / 2);
     std::string display = "<";
-    display.append(fitted.c_str(), fitted.size());
+    [&] { display.append(fitted.c_str(), fitted.size()); }();
     display += ">";
     const int found = static_cast<int>(remaining.find(display));
 
