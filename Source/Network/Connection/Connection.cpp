@@ -38,9 +38,7 @@ bool CRagConnection::IsFixedLengthPacket(int id) {
 // OFFSET: 0x00C7C110
 // FUNCTION: fn_20382
 CConnection::CConnection() : m_socket(INVALID_SOCKET), m_deferred(0), m_sendDeadline(0) {
-  this->m_input.Init(0xA000);
-  this->m_output.Init(0xA000);
-  this->m_pending.Init(0xA000);
+  this->ResetQueue();
 }
 
 // OFFSET: 0x00C7C280
@@ -124,9 +122,7 @@ void Cleanup() {
 // FUNCTION: fn_20389
 bool CConnection::Connect(const ConnectionEndpoint& endpoint) {
   this->SetBlock(0);
-  this->m_input.Init(0xA000);
-  this->m_output.Init(0xA000);
-  this->m_pending.Init(0xA000);
+  this->ResetQueue();
   this->m_socket = socket(AF_INET, SOCK_STREAM, 0);
   if (this->m_socket == INVALID_SOCKET) {
     return false;
