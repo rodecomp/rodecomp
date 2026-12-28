@@ -70,24 +70,7 @@ void CCommonFloorEffect::Close() {
 // OFFSET: 0x006FDB70
 // FUNCTION: fn_06938
 void CCommonFloorEffect::Open() {
-  for (int i = 0; i < 2; ++i) {
-    const int angle = i * 180;
-    CParticle* particle = CreateParticle(&this->positionVector, 5);
-    if (particle) {
-      particle->SetTexture("effect\\ra_unlimit.tga");
-      particle->effectId = this->id;
-      particle->columnIndex = i;
-      particle->rowIndex = 0;
-      particle->groupIndex = 1;
-      particle->alpha = 90;
-      particle->angle = static_cast<float>(angle);
-      particle->phaseParameter = angle;
-      particle->speedParameter = 6.0f;
-      particle->scale = 15.0f;
-      particle->InitParticleQuad(particle->vertices);
-      this->particles.push_back(particle);
-    }
-  }
+  this->SpawnParticles();
 }
 
 // OFFSET: 0x006FDC50
@@ -110,16 +93,7 @@ void CCommonFloorEffect::ResetParticle(CParticle* particle) {
 void CCommonFloorEffect::ResetParticles() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    particle->flags = RSF_ALPHA | RSF_CUSTOM_BLEND;
-    particle->position = this->positionVector;
-    particle->scale = this->scaleParameter;
-    particle->angle = static_cast<float>(this->baseAngle);
-    particle->phaseParameter = static_cast<int>(particle->rowIndex * this->rotationParameter);
-    particle->alpha = this->baseAlpha;
-    particle->sourceBlend = 5;
-    particle->destinationBlend = 7;
-    particle->InitParticleQuad(particle->vertices);
-    particle->elapsedFrames = 0;
+    this->ResetParticle(particle);
   }
 }
 // OFFSET: 0x006FDD90
