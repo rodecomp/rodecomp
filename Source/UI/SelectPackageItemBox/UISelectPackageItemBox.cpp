@@ -369,7 +369,7 @@ void CUISelectPackageItemBox::OnOk() {
 // OFFSET: 0x00A6FE00
 // FUNCTION: fn_45493
 void CUISelectPackageItemBox::OnClose() {
-  g_windowMgr.CloseWindow(WID_SELECTPACKAGEITEMBOX);
+  this->OnClickClose();
 }
 
 // OFFSET: 0x00A6FE10
