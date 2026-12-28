@@ -9274,12 +9274,7 @@ bool CGameActor::ProcessState() {
 // OFFSET: 0x00CA82E0
 // FUNCTION: fn_20987
 CAbleToMakeEffect::CAbleToMakeEffect() {
-  this->launchEffectId = -1;
-  this->launchSkillLevel = 0;
-  this->effectLaunched = 0;
-  this->firstEffect = nullptr;
-  this->secondEffect = nullptr;
-  this->hover.translucentOther[0] = 0;
+  this->ResetEffectState();
 }
 
 // OFFSET: 0x00CA83A0
@@ -9528,10 +9523,7 @@ void CGameActor::ReleaseAttachments() {
     this->sceneNameWindow = nullptr;
   }
 
-  if (this->actorTitleWindow) {
-    g_windowMgr.Schedule(this->actorTitleWindow);
-    this->actorTitleWindow = nullptr;
-  }
+  this->CloseActorTitleWindow();
 }
 
 // OFFSET: 0x00CB0220
