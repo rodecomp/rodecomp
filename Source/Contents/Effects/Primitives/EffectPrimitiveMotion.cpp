@@ -2408,33 +2408,28 @@ bool CEffectPrim::Prim3DParticle() {
     this->deltaPos.x += this->deltaPos3.x;
   }
 
-  if ((this->pattern & 4u) != 0) {
-    if (this->stateCnt % this->chCnt == 0) {
-      this->speed = static_cast<float>(ClampedRandom(35) + 15) / 100.0f;
-      this->longitude = (this->longitude - 40.0f) + static_cast<float>(ClampedRandom(80));
-      this->latitude = (this->latitude - 40.0f) + static_cast<float>(ClampedRandom(80));
-      this->transform.MakeYRotation(GetRadian(static_cast<int>(this->longitude)));
-      this->transform.AppendXRotation(GetRadian(static_cast<int>(this->latitude)));
-      this->chCnt = ClampedRandom(10) + 5;
-    }
+  if ((this->pattern & 4u) != 0 && this->stateCnt % this->chCnt == 0) {
+    this->speed = static_cast<float>(ClampedRandom(35) + 15) / 100.0f;
+    this->longitude = (this->longitude - 40.0f) + static_cast<float>(ClampedRandom(80));
+    this->latitude = (this->latitude - 40.0f) + static_cast<float>(ClampedRandom(80));
+    this->transform.MakeYRotation(GetRadian(static_cast<int>(this->longitude)));
+    this->transform.AppendXRotation(GetRadian(static_cast<int>(this->latitude)));
+    this->chCnt = ClampedRandom(10) + 5;
   }
 
-  if ((this->pattern & 8u) != 0) {
-    if (this->stateCnt % this->chCnt == 0) {
-      this->longitude = (this->longitude - 5.0f) + static_cast<float>(ClampedRandom(10));
-      this->latitude = (this->latitude - 5.0f) + static_cast<float>(ClampedRandom(10));
-      this->transform.MakeXRotation(GetRadian(static_cast<int>(this->latitude)));
-      this->transform.AppendYRotation(GetRadian(static_cast<int>(this->longitude)));
-      this->chCnt = ClampedRandom(15) + 5;
-    }
+  if ((this->pattern & 8u) != 0 && this->stateCnt % this->chCnt == 0) {
+    this->longitude = (this->longitude - 5.0f) + static_cast<float>(ClampedRandom(10));
+    this->latitude = (this->latitude - 5.0f) + static_cast<float>(ClampedRandom(10));
+    this->transform.MakeXRotation(GetRadian(static_cast<int>(this->latitude)));
+    this->transform.AppendYRotation(GetRadian(static_cast<int>(this->longitude)));
+    this->chCnt = ClampedRandom(15) + 5;
   }
 
   this->placement.position = this->orgPos + this->deltaPos;
 
-  if ((this->pattern & 0x100u) != 0) {
-    if (this->CalcDist(this->master->deltaPos.x, this->master->deltaPos.z) <= 3.0f) {
-      return false;
-    }
+  if ((this->pattern & 0x100u) != 0 &&
+      this->CalcDist(this->master->deltaPos.x, this->master->deltaPos.z) <= 3.0f) {
+    return false;
   }
 
   if ((this->pattern & 0x20u) != 0) {
