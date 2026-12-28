@@ -84,10 +84,7 @@ CMercenaryAI::CMercenaryAI(int kind) : state(nullptr), actionStarted(0), actionD
 // OFFSET: 0x00D9E430
 // FUNCTION: fn_22328
 CMercenaryAI::~CMercenaryAI() {
-  if (this->state) {
-    lua_close(this->state);
-    this->state = nullptr;
-  }
+  this->Shutdown();
 }
 
 // OFFSET: 0x00D9E500
@@ -123,10 +120,7 @@ int CMercenaryAI::Load(const char* path) {
     return 1;
   }
 
-  if (this->state) {
-    lua_close(this->state);
-    this->state = nullptr;
-  }
+  this->Shutdown();
 
   this->state = luaL_newstate();
   if (!this->state) {
