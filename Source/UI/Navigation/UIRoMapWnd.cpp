@@ -1169,27 +1169,7 @@ void UIRoMapWnd::UpdateFlyingShipRoute(CFlyingShipRouteInfo* route, float elapse
       return;
     }
 
-    const int last = static_cast<int>(route->entries.size()) - 1;
-    if (last > 0) {
-      route->m_moving = 1;
-      if (route->travelledDistance > route->segmentLength) {
-        if (route->segmentIndex >= last - 1) {
-          this->Invalidate();
-          route->segmentIndex = -1;
-        }
-        route->travelledDistance = 0.0f;
-        ++route->segmentIndex;
-      }
-
-      const float dy = route->entries[route->segmentIndex].center.y - route->entries[route->segmentIndex + 1].center.y;
-      const float dx = route->entries[route->segmentIndex].center.x - route->entries[route->segmentIndex + 1].center.x;
-      const float distance = SquareRoot(dx * dx + dy * dy);
-      if (route->travelledDistance == 0.0f) {
-        route->segmentLength = distance;
-      }
-      route->travelledDistance = elapsed * 200.0f + route->travelledDistance;
-      route->segmentProgress = route->travelledDistance / route->segmentLength;
-    }
+    route->UpdateAnimation(this, elapsed);
     route->Draw(this);
   }
 }
