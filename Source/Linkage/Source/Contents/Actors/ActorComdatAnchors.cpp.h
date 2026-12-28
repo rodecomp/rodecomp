@@ -10,7 +10,6 @@ template std::vector<std::string>::~vector() noexcept;
 
 #include <map>
 
-template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template __forceinline int std::string::compare(const std::string&) const noexcept;
 template __forceinline std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*> std::map<std::string, int>::_Mybase::_Find_lower_bound<std::string>(const std::string&) const;
 template std::pair<std::_Tree_node<std::pair<const std::string, int>, void*>*, bool> std::map<std::string, int>::_Try_emplace<std::string>(std::string&&);
