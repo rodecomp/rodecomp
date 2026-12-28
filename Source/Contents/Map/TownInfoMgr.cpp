@@ -224,3 +224,29 @@ int CMapProperty::GetValue(int key) {
 // FUNCTION: fn_20971
 CMapProperty::~CMapProperty() {
 }
+
+// OFFSET: 0x00611160
+// FUNCTION: fn_04327
+void CWhisperBlockMgr::Add(std::string name) {
+  if (this->m_tracking) {
+    ++this->m_changes;
+  }
+
+  this->m_names.insert(std::string(name.c_str()));
+}
+
+// OFFSET: 0x00611370
+// FUNCTION: fn_04328
+bool CWhisperBlockMgr::Contains(std::string name) const {
+  return this->m_names.end() != this->m_names.find(std::string(name.c_str()));
+}
+
+// OFFSET: 0x006114D0
+// FUNCTION: fn_04329
+void CWhisperBlockMgr::Remove(std::string name) {
+  if (this->m_tracking) {
+    ++this->m_changes;
+  }
+
+  this->m_names.erase(std::string(name.c_str()));
+}

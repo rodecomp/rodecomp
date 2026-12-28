@@ -16,6 +16,7 @@ inline std::map<std::string, std::vector<TownInfo>>::_Mybase::~_Tree() noexcept 
   scary->_Erase_head(this->_Getal());
 }
 #include "Contents/Map/TownInfoMgr.h"
+#include "Contents/Messenger/WhisperBlockMgr.h"
 #include "Script/NLuaState.h"
 extern "C" {
 #include <lauxlib.h>
