@@ -126,7 +126,7 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>:
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
-template __declspec(noinline) std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept;
+template std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const int,UIWindow *>>>::_Insert_node(const std::_Tree_id<_Nodeptr> _Loc, const _Nodeptr _Newnode) noexcept;
 
 template <>
 // OFFSET: 0x00BA3710
@@ -325,7 +325,7 @@ constexpr auto std::vector<std::pair<char const *,int>,std::allocator<std::pair<
 #include <utility>
 #include <vector>
 #include <windows.h>
-template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 template <>
 template <>
@@ -370,7 +370,7 @@ constexpr auto std::vector<std::pair<std::basic_string<char,std::char_traits<cha
   return _Newvec + _Whereoff;
 }
 
-template __forceinline std::pair<std::_Tree_node<std::pair<const std::string, std::vector<std::string>>, void*>*, bool> std::map<std::string, std::vector<std::string>>::_Try_emplace<const std::string&>(const std::string&);
-template __forceinline std::_Tree_temp_node<std::map<std::string, std::vector<std::string>>::_Mybase::_Alnode>::_Tree_temp_node(
+template inline std::pair<std::_Tree_node<std::pair<const std::string, std::vector<std::string>>, void*>*, bool> std::map<std::string, std::vector<std::string>>::_Try_emplace<const std::string&>(const std::string&);
+template inline std::_Tree_temp_node<std::map<std::string, std::vector<std::string>>::_Mybase::_Alnode>::_Tree_temp_node(
   std::map<std::string, std::vector<std::string>>::_Mybase::_Alnode&, std::map<std::string, std::vector<std::string>>::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<const std::string&>&&, std::tuple<>&&
 );
