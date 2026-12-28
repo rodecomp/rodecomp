@@ -471,11 +471,13 @@ void ITEM_INFO::SetCard(const int& card, const int& index) {
 // OFFSET: 0x006D95B0
 // FUNCTION: fn_52148
 void ITEM_INFO::AddWritten(int written, int& total, int& capacity, unsigned char consume) const {
-  if (written > 0) {
-    total += written;
-    if (consume) {
-      capacity -= written;
-    }
+  if (written <= 0) {
+    return;
+  }
+
+  total += written;
+  if (consume) {
+    capacity -= written;
   }
 }
 
