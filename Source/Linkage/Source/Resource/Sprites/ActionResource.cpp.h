@@ -23,7 +23,7 @@ constexpr auto std::vector<ActionFrame,std::allocator<ActionFrame> >::_Ufill(poi
 #include <algorithm>
 #include <cstring>
 
-template __declspec(noinline) void std::vector<std::string>::resize(const std::vector<std::string>::size_type);
+extern template void std::vector<std::string>::resize(const std::vector<std::string>::size_type);
 template std::string std::operator+(std::string&&, std::string&&);
 
 
