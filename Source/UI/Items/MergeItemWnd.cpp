@@ -178,9 +178,7 @@ void CMergeItemWnd::Paint() {
   this->DrawSlotFrames();
 
   const int first = this->m_scrollRow * this->m_columns;
-  for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
-    (*it)->SetHidden(true);
-  }
+  this->HideItems();
 
   for (int index = 0; index < this->m_visibleCount; ++index) {
     if (first + index >= this->m_itemCount) {
@@ -209,9 +207,7 @@ void CMergeItemWnd::Paint() {
 // FUNCTION: fn_50839
 void CMergeItemWnd::DrawItems() {
   const int first = this->m_scrollRow * this->m_columns;
-  for (auto it = this->m_items.begin(); it != this->m_items.end(); ++it) {
-    (*it)->SetHidden(true);
-  }
+  this->HideItems();
 
   for (int index = 0; index < this->m_visibleCount; ++index) {
     if (first + index >= this->m_itemCount) {
