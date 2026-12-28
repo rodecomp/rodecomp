@@ -98,11 +98,7 @@ bool CEffect::IsVisible() {
 // OFFSET: 0x00B4E150
 // FUNCTION: fn_18987
 bool CEffect::IsAlive() {
-  if (this->actor != 0 && !FindRenderObject(this->actor)) {
-    return false;
-  }
-
-  return true;
+  return this->ActorExists();
 }
 
 // OFFSET: 0x00B4E170
