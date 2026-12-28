@@ -32,8 +32,7 @@ bool CWhisperBlockMgr::Initialize() {
   }
 
   if (!g_whisperBlockMgr->m_enabled) {
-    delete g_whisperBlockMgr;
-    g_whisperBlockMgr = nullptr;
+    Shutdown();
     return false;
   }
 
