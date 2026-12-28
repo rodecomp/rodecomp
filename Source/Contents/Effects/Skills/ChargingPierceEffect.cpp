@@ -381,13 +381,7 @@ void CChargingPierceNewEffect::OnProcess() {
 void CChargingPierceEffect::Render() {
   for (int index = 0; index < 10; ++index) {
     CParticle* spark = this->sparks[index];
-    if (spark) {
-      const float left = g_textureOffsetX / spark->texture->TextureWidth();
-      const float right = (spark->texture->Width() + g_textureOffsetX) / spark->texture->TextureWidth();
-      const float top = g_textureOffsetY / spark->texture->TextureHeight();
-      const float bottom = (spark->texture->Height() + g_textureOffsetY) / spark->texture->TextureHeight();
-      spark->Render(true, bottom, top, left, right, false, true);
-    }
+    this->RenderSpark(spark);
 
     if (this->emitters[index]) {
       this->emitters[index]->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
