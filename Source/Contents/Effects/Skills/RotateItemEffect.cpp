@@ -64,47 +64,64 @@ bool CRotateItemEffect::IsAlive() {
   return !this->IsFinished();
 }
 
+// INLINED
+template <int Site>
+static inline void AdvanceParticleAngle(CRotateItemEffect* self, CParticle* particle) {
+  float& particleAngle = particle->angle;
+  if (particle->columnIndex == 0) {
+    particleAngle = static_cast<float>(static_cast<int>(particle->speedParameter * 45.0f + particleAngle) % 360);
+    if (self->id != EF_ROTATE_HUUMARANKA) {
+      if (CRenderObject* object = FindRenderObject(self->actor)) {
+        object->render.angle = static_cast<float>(static_cast<int>(particle->speedParameter * 45.0f + object->render.angle) % 360);
+      }
+    }
+  } else {
+    self->alpha -= particle->columnIndex != 1 ? 25 : 150;
+    particle->alpha = self->alpha;
+    particleAngle = self->angle;
+  }
+}
+
+// INLINED
+template <int Site>
+static inline void PositionParticle(CRotateItemEffect* self, CParticle* particle) {
+  const int index = static_cast<int>(particle->angle);
+  const float radius = particle->animationParameter;
+  particle->offset = vector3d{radius * g_cosTable[index], -8.0f, radius * g_sinTable[index]};
+  self->angle = static_cast<float>(static_cast<int>(particle->angle - 5.0f) % 360);
+  self->alpha = particle->alpha;
+}
+
+// INLINED
+template <int Site>
+static inline void BuildParticleTransform(CParticle* particle) {
+  if (particle->alpha > 0) {
+    matrix rotation;
+    rotation.Identity();
+    CGameMode* mode = g_modeMgr.GetGameMode();
+    rotation.MakeXRotation(mode->camera->camera.pitch / 180.0f * 3.141592f);
+    rotation.AppendYRotation(static_cast<int>(particle->angle + 45.0f) % 360 / 180.0f * 3.141592f);
+    matrix scale;
+    scale.Identity();
+    scale.SetScale(particle->scale, particle->scale, 1.0f);
+    matrix translate;
+    translate.Identity();
+    translate.MakeTranslate(particle->offsetX, particle->offsetY, particle->offsetZ);
+    matrix first;
+    first.Compose(scale, rotation);
+    matrix result;
+    result.Compose(first, translate);
+    particle->transform = result;
+  }
+}
+
 // OFFSET: 0x00B73E20
 // FUNCTION: fn_46070
-__forceinline void CRotateItemEffect::UpdateParticle(CParticle* particle) {
+void CRotateItemEffect::UpdateParticle(CParticle* particle) {
   if (particle && this->frame >= 5) {
-    float& particleAngle = particle->angle;
-    if (particle->columnIndex == 0) {
-      particleAngle = static_cast<float>(static_cast<int>(particle->speedParameter * 45.0f + particleAngle) % 360);
-      if (this->id != EF_ROTATE_HUUMARANKA) {
-        if (CRenderObject* object = FindRenderObject(this->actor)) {
-          object->render.angle = static_cast<float>(static_cast<int>(particle->speedParameter * 45.0f + object->render.angle) % 360);
-        }
-      }
-    } else {
-      this->alpha -= particle->columnIndex != 1 ? 25 : 150;
-      particle->alpha = this->alpha;
-      particleAngle = this->angle;
-    }
-
-    const int index = static_cast<int>(particleAngle);
-    const float radius = particle->animationParameter;
-    particle->offset = vector3d{radius * g_cosTable[index], -8.0f, radius * g_sinTable[index]};
-    this->angle = static_cast<float>(static_cast<int>(particleAngle - 5.0f) % 360);
-    this->alpha = particle->alpha;
-    if (particle->alpha > 0) {
-      matrix rotation;
-      rotation.Identity();
-      CGameMode* mode = g_modeMgr.GetGameMode();
-      rotation.MakeXRotation(mode->camera->camera.pitch / 180.0f * 3.141592f);
-      rotation.AppendYRotation(static_cast<int>(particleAngle + 45.0f) % 360 / 180.0f * 3.141592f);
-      matrix scale;
-      scale.Identity();
-      scale.SetScale(particle->scale, particle->scale, 1.0f);
-      matrix translate;
-      translate.Identity();
-      translate.MakeTranslate(particle->offsetX, particle->offsetY, particle->offsetZ);
-      matrix first;
-      first.Compose(scale, rotation);
-      matrix result;
-      result.Compose(first, translate);
-      particle->transform = result;
-    }
+    AdvanceParticleAngle<1>(this, particle);
+    PositionParticle<1>(this, particle);
+    BuildParticleTransform<1>(particle);
   }
 }
 
@@ -114,7 +131,11 @@ void CRotateItemEffect::OnProcess() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
     particle->position = this->positionVector;
-    this->UpdateParticle(particle);
+    if (particle && this->frame >= 5) {
+      AdvanceParticleAngle<0>(this, particle);
+      PositionParticle<0>(this, particle);
+      BuildParticleTransform<0>(particle);
+    }
     ++particle->elapsedFrames;
   }
 }
