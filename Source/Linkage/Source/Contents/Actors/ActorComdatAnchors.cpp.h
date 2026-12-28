@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-template __declspec(noinline) void std::vector<std::string>::_Tidy() noexcept;
+template void std::vector<std::string>::_Tidy() noexcept;
 template std::vector<std::string>::~vector() noexcept;
 
 #include "Linkage/Source/Contents/Tables/StringVectorDestructor.h"
