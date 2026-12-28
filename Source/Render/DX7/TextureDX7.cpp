@@ -222,10 +222,7 @@ void CTextureDX7::ReleaseDC(HDC dc) {
 void CTextureDX7::Upload(int x, int y, int width, int height, const std::uint32_t* pixels, int option, int sourceWidth) {
   this->SetImageSize(width, height);
   this->transparent = static_cast<std::uint8_t>(option);
-  if (!this->m_surface) {
-    return;
-  }
-  if (pixels == nullptr) {
+  if (!this->m_surface || !pixels) {
     return;
   }
 
