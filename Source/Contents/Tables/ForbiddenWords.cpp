@@ -29,21 +29,11 @@ ForbiddenWords::ForbiddenWords() {
 ForbiddenWords::~ForbiddenWords() {
 }
 
+char* Lowercase(char* text);
+
 namespace {
   // INLINED
   char* LowercaseMatchedWord(char* text) {
-    for (char* current = text; current < text + std::strlen(text); current = CharNextExA(static_cast<unsigned short>(g_textCodePage), current, 0)) {
-      if (*current > 0 && std::isupper(*current)) {
-        *current += 32;
-      }
-    }
-
-    return text;
-  }
-
-  // OFFSET: 0x00AE7060
-  // FUNCTION: fn_18065
-  __declspec(noinline) char* Lowercase(char* text) {
     for (char* current = text; current < text + std::strlen(text); current = CharNextExA(static_cast<unsigned short>(g_textCodePage), current, 0)) {
       if (*current > 0 && std::isupper(*current)) {
         *current += 32;

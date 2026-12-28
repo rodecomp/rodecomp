@@ -8,7 +8,12 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Text/TextWrapping.h"
 
+#include "Network/TextEncoding.h"
+
+#include <cctype>
 #include <cstdio>
+#include <cstring>
+#include <windows.h>
 
 // GLOBAL: gl_24741
 CTipOfTheDay g_tipOfTheDay;
@@ -132,4 +137,16 @@ void SplitTitle(const char* text, std::vector<std::string>& lines, int width) {
 
     current = g_serverLanguage->NextChar(current, 0);
   }
+}
+
+// OFFSET: 0x00AE7060
+// FUNCTION: fn_18065
+char* Lowercase(char* text) {
+  for (char* current = text; current < text + std::strlen(text); current = CharNextExA(static_cast<unsigned short>(g_textCodePage), current, 0)) {
+    if (*current > 0 && std::isupper(*current)) {
+      *current += 32;
+    }
+  }
+
+  return text;
 }
