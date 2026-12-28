@@ -143,9 +143,7 @@ int CVietnameseInput::ChangeMode(int type) {
     return 1;
   }
 
-  if (this->m_mode) {
-    delete this->m_mode;
-  }
+  this->Release();
   this->m_type = type;
   if (type == 0) {
     this->m_mode = new VNIInputMode;
@@ -245,9 +243,7 @@ int CVietnameseInput::Compose(char key, unsigned short* output, int* replaced) {
 // FUNCTION: fn_18314
 int CVietnameseInput::SetMode(int type) {
   this->m_type = type;
-  if (this->m_mode) {
-    delete this->m_mode;
-  }
+  this->Release();
   if (this->m_type == 0) {
     this->m_mode = new VNIInputMode;
   } else if (this->m_type == 1) {
