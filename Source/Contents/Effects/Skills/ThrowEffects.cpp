@@ -104,7 +104,7 @@ void CThrowItemEffect::InitKunaiParticle(CParticle* particle) {
 
 // OFFSET: 0x00B7D770
 // FUNCTION: fn_50841
-__forceinline void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
+void CThrowItemEffect::InitCoinParticle(CParticle* particle) {
   this->effectLifetime = 200;
   this->arcHeight = 10.0f;
   particle->SetTexture("effect\\coin_a.bmp");
@@ -135,6 +135,21 @@ short CThrowItemEffect::CalculateTrajectoryOffset(CParticle* particle) {
 // OFFSET: 0x00B7CD30
 // FUNCTION: fn_19230
 void CThrowItemEffect::Open() {
+  auto InitCoinParticle = [this](CParticle* particle) {
+    this->effectLifetime = 200;
+    this->arcHeight = 10.0f;
+    particle->SetTexture("effect\\coin_a.bmp");
+    particle->scale = 2.5f;
+    particle->SetColor(255, 200, 0);
+    particle->angle = 330.0f;
+    particle->speedParameter = 2.0f;
+    particle->alpha = 255;
+    const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
+    particle->offsetX = offset.x;
+    particle->offsetY = offset.y;
+    particle->offsetZ = offset.z;
+    particle->destinationBlend = 6;
+  };
   this->InitProjectileCount();
 
   for (int row = 0; row < this->projectileCount; ++row) {
@@ -249,7 +264,7 @@ void CThrowItemEffect::Open() {
         break;
       }
       case EF_THROW_MULTIPLE_COIN:
-        this->InitCoinParticle(particle);
+        InitCoinParticle(particle);
         break;
       case EF_KAIHOU:
         if (CGameActor* owner = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
@@ -286,6 +301,22 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
   if (!particle) {
     return;
   }
+
+  auto InitCoinParticle = [this](CParticle* particle) {
+    this->effectLifetime = 200;
+    this->arcHeight = 10.0f;
+    particle->SetTexture("effect\\coin_a.bmp");
+    particle->scale = 2.5f;
+    particle->SetColor(255, 200, 0);
+    particle->angle = 330.0f;
+    particle->speedParameter = 2.0f;
+    particle->alpha = 255;
+    const vector3d offset = {this->positionVector.x, this->positionVector.y - 8.0f, this->positionVector.z};
+    particle->offsetX = offset.x;
+    particle->offsetY = offset.y;
+    particle->offsetZ = offset.z;
+    particle->destinationBlend = 6;
+  };
 
   switch (this->id) {
   case EF_THROWITEM: {
@@ -356,7 +387,7 @@ void CThrowItemEffect::InitializeParticle(CParticle* particle) {
     this->InitKunaiParticle(particle);
     break;
   case EF_THROW_MULTIPLE_COIN:
-    this->InitCoinParticle(particle);
+    InitCoinParticle(particle);
     break;
   case EF_KAIHOU:
     if (CGameActor* owner = static_cast<CGameActor*>(FindRenderObject(this->actor))) {
