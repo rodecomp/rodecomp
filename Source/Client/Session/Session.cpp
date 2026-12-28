@@ -1734,11 +1734,7 @@ int CSession::GetSpPercent() const {
 // OFFSET: 0x00DDD810
 // FUNCTION: fn_51305
 ITEM_INFO* CSession::FindInventoryItem(int id) {
-  if (this->m_inventoryItems.size() == 0) {
-    return nullptr;
-  }
-
-  if (id <= 0) {
+  if (this->m_inventoryItems.size() == 0 || id <= 0) {
     return nullptr;
   }
 
@@ -3463,15 +3459,7 @@ void CSession::RefreshMercenaryInfo() {
 // FUNCTION: fn_23519
 bool CSession::IsBlankString(const char* text) const {
   const std::size_t length = std::strlen(text);
-  if (length == 0) {
-    return true;
-  }
-
-  if (text[0] == ' ') {
-    return true;
-  }
-
-  if (text[length - 1] == ' ') {
+  if (length == 0 || text[0] == ' ' || text[length - 1] == ' ') {
     return true;
   }
 
@@ -3527,11 +3515,7 @@ bool CSession::IsKnownName(std::string name) const {
   }
 
   GuildInfo* guildInfo = &g_guildInfo;
-  if (guildInfo->GetMemberAccountId(name.c_str()) != -1) {
-    return true;
-  }
-
-  if (name.find(s_messageEndTag) != std::string::npos) {
+  if (guildInfo->GetMemberAccountId(name.c_str()) != -1 || name.find(s_messageEndTag) != std::string::npos) {
     return true;
   }
 
