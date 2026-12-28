@@ -28,7 +28,7 @@
 #include <string>
 #include <vector>
 
-template __declspec(noinline) std::vector<int>::~vector() noexcept;
+extern template std::vector<int>::~vector() noexcept;
 template std::string& std::string::operator=(std::string&&) noexcept;
 
 template std::array<std::string, 4>::~array();
