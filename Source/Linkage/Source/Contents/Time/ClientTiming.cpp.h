@@ -45,7 +45,7 @@ constexpr auto std::vector<std::map<int,std::pair<int,int>,std::less<int>,std::a
 
 extern template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template std::pair<std::string, std::vector<std::string>>::pair(std::string&, std::vector<std::string>&);
-template __declspec(noinline) std::_Tree_find_result<std::map<int, RobeAlpha>::_Mybase::_Nodeptr> std::map<int, RobeAlpha>::_Mybase::_Find_lower_bound<int>(const int&) const;
+template std::_Tree_find_result<std::map<int, RobeAlpha>::_Mybase::_Nodeptr> std::map<int, RobeAlpha>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template __declspec(noinline) std::_Tree_find_result<std::map<int, SessionRecord6144>::_Mybase::_Nodeptr> std::map<int, SessionRecord6144>::_Mybase::_Find_lower_bound<int>(const int&) const;
 extern template SessionRecord6178Entry* std::vector<SessionRecord6178Entry>::_Ucopy<SessionRecord6178Entry*>(SessionRecord6178Entry*, SessionRecord6178Entry*, SessionRecord6178Entry*);
 extern template SessionRecord6178Entry* std::allocator<SessionRecord6178Entry>::allocate(std::size_t);
@@ -242,7 +242,7 @@ template <>
 template <>
 // OFFSET: 0x00DBC6C0
 // FUNCTION: fn_22707
-inline auto std::_Tree<std::_Tmap_traits<int,RobeAlpha,std::less<int>,std::allocator<std::pair<int const ,RobeAlpha> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
+auto std::_Tree<std::_Tmap_traits<int,RobeAlpha,std::less<int>,std::allocator<std::pair<int const ,RobeAlpha> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Result{{_Scary->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary->_Myhead};
   _Nodeptr _Trynode = _Result._Location._Parent;
