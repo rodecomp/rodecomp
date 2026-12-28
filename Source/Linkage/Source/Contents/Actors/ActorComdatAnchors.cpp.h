@@ -85,3 +85,12 @@ template std::string std::operator+(const std::string&, const std::string&);
 template std::_Tree_find_result<std::map<int, IdListLine>::_Mybase::_Nodeptr> std::map<int, IdListLine>::_Mybase::_Find_lower_bound<int>(const int&) const;
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
 template EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();
+
+#include "Contents/Navigation/NavigationManager.h"
+template std::vector<int>* std::allocator<std::vector<int>>::allocate(const std::size_t);
+template std::string* std::allocator<std::string>::allocate(const std::size_t);
+template NaviCell* std::allocator<NaviCell>::allocate(const std::size_t);
+template void std::vector<NaviCell>::_Change_array(NaviCell* const, const std::size_t, const std::size_t);
+template void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCell*, NaviCell*);
+template NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
+template std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);

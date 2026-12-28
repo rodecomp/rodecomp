@@ -1,13 +1,13 @@
 #pragma once
 #include "Contents/Navigation/NavigationManager.h"
 
-template __declspec(noinline) std::vector<int>* std::allocator<std::vector<int>>::allocate(const std::size_t);
-template __declspec(noinline) std::string* std::allocator<std::string>::allocate(const std::size_t);
-template __declspec(noinline) NaviCell* std::allocator<NaviCell>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<NaviCell>::_Change_array(NaviCell* const, const std::size_t, const std::size_t);
-template __declspec(noinline) void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCell*, NaviCell*);
-template __declspec(noinline) NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
-template __declspec(noinline) std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
+extern template std::vector<int>* std::allocator<std::vector<int>>::allocate(const std::size_t);
+extern template std::string* std::allocator<std::string>::allocate(const std::size_t);
+extern template NaviCell* std::allocator<NaviCell>::allocate(const std::size_t);
+extern template void std::vector<NaviCell>::_Change_array(NaviCell* const, const std::size_t, const std::size_t);
+extern template void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCell*, NaviCell*);
+extern template NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
+extern template std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
 extern template std::string& std::string::operator=(std::string&&) noexcept;
 template __declspec(noinline) std::string& std::string::append(std::size_t, char);
 
