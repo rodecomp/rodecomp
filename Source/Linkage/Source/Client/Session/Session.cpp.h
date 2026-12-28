@@ -763,7 +763,7 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<std::basic_string<c
 #include "UI/Status/UIMerInfoWnd.h"
 extern template char** std::allocator<char*>::allocate(const std::size_t);
 extern template void std::vector<char*>::_Change_array(char** const, const std::size_t, const std::size_t);
-template __declspec(noinline) const char** std::allocator<const char*>::allocate(const std::size_t);
+extern template const char** std::allocator<const char*>::allocate(const std::size_t);
 extern template void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
 
 template <>
