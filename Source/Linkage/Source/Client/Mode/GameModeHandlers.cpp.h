@@ -13,6 +13,7 @@ template <>
 constexpr void std::vector<SearchStoreResult>::_Destroy(SearchStoreResult* _First, SearchStoreResult* _Last);
 
 #include "Client/Mode/CGameMode.h"
+#include "UI/Status/UIPetTamingDeceiveWnd.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Actors/ActorEnums.h"
