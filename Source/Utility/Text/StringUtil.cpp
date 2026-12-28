@@ -266,28 +266,19 @@ bool IsValidUtf8(std::string_view text) {
       }
 
       byte = text[position++];
-      if ((byte & 0xC0) != 0x80) {
+      if ((byte & utf8ContinuationMask) != utf8ContinuationPrefix) {
         return false;
       }
       character = (character << 6) | (byte & 0x3F);
     }
 
-    if (character > 0x10FFFF) {
+    if (character > 0x10FFFF || (character >= 0xD800 && character <= 0xDFFF)) {
       return false;
     }
-    if (character >= 0xD800 && character <= 0xDFFF) {
-      return false;
-    }
-    if (character <= 0x7F && length != 1) {
-      return false;
-    }
-    if (character >= 0x80 && character <= 0x7FF && length != 2) {
-      return false;
-    }
-    if (character >= 0x800 && character <= 0xFFFF && length != 3) {
-      return false;
-    }
-    if (character >= 0x10000 && character <= 0x1FFFFF && length != 4) {
+    if (
+      (character <= 0x7F && length != 1) || (character >= 0x80 && character <= 0x7FF && length != 2) ||
+      (character >= 0x800 && character <= 0xFFFF && length != 3) || (character >= 0x10000 && character <= 0x1FFFFF && length != 4)
+    ) {
       return false;
     }
   }
