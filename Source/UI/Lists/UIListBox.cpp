@@ -601,3 +601,18 @@ void UIListBox2::SetFont(int family, int height, unsigned char boldValue, unsign
 UIEntryQueueListBox::UIEntryQueueListBox() : UIListBox() {
 }
 
+
+// OFFSET: 0x0086DBD0
+// FUNCTION: fn_11057
+UIListBoxID::UIListBoxID()
+    : UIWindow(0), lines(), selected(0), topLine(0), horizontalOffset(0), contentWidth(0), verticalBar(nullptr),
+      horizontalBar(nullptr) {
+  this->verticalOverflow = 0;
+  this->bottomMargin = 0;
+  this->transparent = 0;
+  this->lineHeight = 16;
+  for (int i = 0; i < 3; ++i) {
+    this->backgroundColor[i] = 255;
+  }
+  this->selectionColor = g_skinInfo.PaletteColor({3, 2}, g_skinInfo.Selected());
+}

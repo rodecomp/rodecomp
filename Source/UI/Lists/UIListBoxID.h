@@ -24,7 +24,7 @@ struct IdListLine {
 
 class UIListBoxID : public UIWindow {
 public:
-  __declspec(noinline) UIListBoxID();
+  UIListBoxID();
   ~UIListBoxID() override;
   void Resize(int width, int height) override;
   void OnCreate(int width, int height) override;
