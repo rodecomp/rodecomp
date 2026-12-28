@@ -7329,10 +7329,9 @@ void CGameMode::ReceiveUiDragMessage(const unsigned char* message) {
       if (packet->itemType <= TYPE_EVENT || packet->itemType == TYPE_PETEGG) {
         this->isDragAllowed = this->IsAllowedPair(kind, packet->source);
       }
-    } else if (kind == WID_ITEMSHOPWND) {
-      if (packet->itemType <= TYPE_EVENT || packet->itemType == TYPE_PETEGG) {
-        this->isDragAllowed = this->IsAllowedPair(WID_ITEMSHOPWND, packet->source);
-      }
+    } else if (kind == WID_ITEMSHOPWND &&
+               (packet->itemType <= TYPE_EVENT || packet->itemType == TYPE_PETEGG)) {
+      this->isDragAllowed = this->IsAllowedPair(WID_ITEMSHOPWND, packet->source);
     }
   }
 
