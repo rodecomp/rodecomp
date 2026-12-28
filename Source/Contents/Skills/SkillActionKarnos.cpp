@@ -921,8 +921,14 @@ bool CWhirlwindEffect::OnProcess() {
 
 // OFFSET: 0x005B6D00
 // FUNCTION: fn_03405
-__declspec(noinline) void CWhirlwindEffect::SetLifetime(int milliseconds) {
+void CWhirlwindEffect::SetLifetime(int milliseconds) {
   this->endTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(milliseconds);
+}
+
+// OFFSET: 0x005B6D50
+// FUNCTION: fn_03406
+void CWhirlwindEffect::SetDuration(int duration) {
+  this->duration = duration;
 }
 
 // OFFSET: 0x005B0A20
@@ -1008,33 +1014,6 @@ void CSkillAction_KR_IRON_HOWLING::OnSkillEffect(int level, CGameActor* source, 
     source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT_NAMED("iron_howling", 0x91E147EBBD47C39FULL, effectName)),
     vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
   );
-}
-
-// OFFSET: 0x005B6040
-// FUNCTION: fn_03400
-void CSkillAction_SKID_KR_CHOP_CHOP::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
-  if (!this->CanUse(source)) {
-    return;
-  }
-
-  if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, EF_KR_CHOP_CHOP, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
-    effect->effectLifetime = 1;
-  }
-
-  CEffectMgr* effects = g_effectMgr;
-  if (
-    CEffect* effect = effects->Spawn(
-      source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("chop_chop_sub", 0x7D750DADBDE9C3F1ULL)), vector3d{0.0f, 0.0f, 0.0f},
-      0, -1, 0, 0
-    )
-  ) {
-    effect->SetAngle(static_cast<float>(std::ranges::max(rand() % 360, 0)));
-  }
-
-  if (CRagEffect* effect = source->LaunchEffect(EF_KR_CHOP_CHOP_WHIRLWIND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
-    static_cast<CWhirlwindEffect*>(effect)->SetLifetime(1000);
-    static_cast<CWhirlwindEffect*>(effect)->SetDuration(500);
-  }
 }
 
 // OFFSET: 0x0040E6F0

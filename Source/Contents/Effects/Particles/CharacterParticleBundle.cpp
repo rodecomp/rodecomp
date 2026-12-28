@@ -1,5 +1,9 @@
 #include "Contents/Effects/Particles/CharacterParticleBundle.h"
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
+#include "Contents/Actors/GameActor.h"
+#include "Contents/Effects/Particles/EZ2STREffectEx.h"
+#include "Contents/Skills/SkillActionForms.h"
+#include "Contents/Effects/Core/EffectLists.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -313,9 +317,37 @@ void CharacterParticleBundle::RenderParticle(CEZ2STRParticle* particle) {
   }
 }
 
-// OFFSET: 0x005B6D50
-// FUNCTION: fn_03406
-void CWhirlwindEffect::SetDuration(int duration) {
-  this->duration = duration;
+
+class CSkillAction_SKID_KR_CHOP_CHOP : public CSkillAction_DamageWereWolfForm {
+public:
+  int GetSkillAttackMotion() override;
+  void OnSkillEffect(int level, CGameActor* source, CGameActor* target) override;
+};
+
+// OFFSET: 0x005B6040
+// FUNCTION: fn_03400
+void CSkillAction_SKID_KR_CHOP_CHOP::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
+  if (!this->CanUse(source)) {
+    return;
+  }
+
+  if (CEffect* effect = g_effectMgr->Spawn(source->render.accountId, EF_KR_CHOP_CHOP, 0.0f, 0.0f, 0.0f, 0, -1, 0, 0)) {
+    effect->effectLifetime = 1;
+  }
+
+  CEffectMgr* effects = g_effectMgr;
+  if (
+    CEffect* effect = effects->Spawn(
+      source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId(OBFUSCATE_TEXT("chop_chop_sub", 0x7D750DADBDE9C3F1ULL)), vector3d{0.0f, 0.0f, 0.0f},
+      0, -1, 0, 0
+    )
+  ) {
+    effect->SetAngle(static_cast<float>(std::ranges::max(rand() % 360, 0)));
+  }
+
+  if (CRagEffect* effect = source->LaunchEffect(EF_KR_CHOP_CHOP_WHIRLWIND, vector3d{0.0f, 0.0f, 0.0f}, 0.0f)) {
+    static_cast<CWhirlwindEffect*>(effect)->SetLifetime(1000);
+    static_cast<CWhirlwindEffect*>(effect)->SetDuration(500);
+  }
 }
 
