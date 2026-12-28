@@ -616,26 +616,6 @@ UIRenewDetailQuestInfoWnd::UIRenewDetailQuestInfoWnd()
 // FUNCTION: fn_09958
 UIRenewDetailQuestInfoWnd::~UIRenewDetailQuestInfoWnd() = default;
 
-// OFFSET: 0x007FB6C0
-// FUNCTION: fn_09959
-void UIRenewDetailQuestInfoWnd::OnCreate(int, int) {
-  this->m_ongoingWnd = new UIOngoingQuestScrollWnd(342, 322);
-  this->m_ongoingWnd->Move(0, 62);
-  this->AddChild(this->m_ongoingWnd);
-
-  this->m_recommendedWnd = new UIRecommededQuestScrollWnd(342, 322);
-  this->m_recommendedWnd->Move(0, 62);
-  this->AddChild(this->m_recommendedWnd);
-
-  this->m_closeButton = new UIBitmapButton();
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close.bmp", BUTTON_STATE_NORMAL, 0);
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_a.bmp", BUTTON_STATE_HOVER, 0);
-  this->m_closeButton->SetBitmap("유저인터페이스\\basic_interface\\btn_close_b.bmp", BUTTON_STATE_PRESSED, 0);
-  this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
-  this->m_closeButton->Move(288, 388);
-  this->m_closeButton->SetId(ID_CLOSE);
-  this->AddChild(this->m_closeButton);
-}
 
 // OFFSET: 0x007FB860
 // FUNCTION: fn_09960

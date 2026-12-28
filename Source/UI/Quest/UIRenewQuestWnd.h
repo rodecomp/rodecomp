@@ -51,7 +51,7 @@ public:
 
 class UIOngoingQuestScrollWnd : public UIScrollWnd {
 public:
-  __declspec(noinline) UIOngoingQuestScrollWnd(int width, int height);
+  UIOngoingQuestScrollWnd(int width, int height);
   ~UIOngoingQuestScrollWnd() override;
   void Create(int width, int height);
   void OnCreate(int width, int height) override;
@@ -71,7 +71,7 @@ public:
 
 class UIRecommededQuestScrollWnd : public UIScrollWnd {
 public:
-  __declspec(noinline) UIRecommededQuestScrollWnd(int width, int height);
+  UIRecommededQuestScrollWnd(int width, int height);
   ~UIRecommededQuestScrollWnd() override;
   void Create(int width, int height);
   void OnCreate(int width, int height) override;
