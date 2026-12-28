@@ -1926,11 +1926,10 @@ void CNpc::SetState(int state, bool) {
           this->render.trackBounds = 0;
           if (this->GetEffectiveJob(-1) >= JT_MER_ARCHER01 && this->GetEffectiveJob(-1) <= JT_MER_SWORDMAN10) {
             this->SetAction(SPRITE_ACTION_DEAD, 4, MT_ONETIME);
-            this->UnRegisterPos();
           } else {
             this->SetAction(MONSTER_SPRITE_ACTION_DEAD, 8, MT_ONETIME);
-            this->UnRegisterPos();
           }
+          this->UnRegisterPos();
           break;
         case ST_SLEEP:
           if (this->bodyState == OPT1_FREEZE) {
