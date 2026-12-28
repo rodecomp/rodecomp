@@ -1038,10 +1038,8 @@ void CRuneSystemMgr::InsertRuneDescription(int tagId, std::int64_t runeSetId, in
 // FUNCTION: fn_49256
 void CRuneSystemMgr::InsertRuneGrade(int tagId, std::int64_t runeSetId, int grade, int count) {
   RuneSetData* runeSet = static_cast<RuneSetData*>(this->FindRune(tagId, 0, runeSetId, nullptr));
-  if (runeSet) {
-    if (grade < 15) {
-      runeSet->m_gradeList[grade] = count;
-    }
+  if (runeSet && grade < 15) {
+    runeSet->m_gradeList[grade] = count;
   }
 }
 
