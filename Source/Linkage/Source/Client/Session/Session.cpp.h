@@ -130,7 +130,7 @@ template __declspec(noinline) std::_Tree_node<std::pair<const int, MapPosEntry>,
 std::allocator<std::_Tree_node<std::pair<const int, MapPosEntry>, void*>>::allocate(const std::size_t);
 extern template std::_Tree_node<std::pair<const int, RobeAlpha>, void*>*
 std::allocator<std::_Tree_node<std::pair<const int, RobeAlpha>, void*>>::allocate(const std::size_t);
-template __declspec(noinline) std::_Tree_node<std::pair<const std::string, int>, void*>*
+extern template std::_Tree_node<std::pair<const std::string, int>, void*>*
 std::allocator<std::_Tree_node<std::pair<const std::string, int>, void*>>::allocate(const std::size_t);
 template __declspec(noinline) std::_Tree_node<std::pair<const int, SessionShop>, void*>*
 std::allocator<std::_Tree_node<std::pair<const int, SessionShop>, void*>>::allocate(const std::size_t);
