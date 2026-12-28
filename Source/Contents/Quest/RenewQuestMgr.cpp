@@ -988,3 +988,5 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string
   return std::make_pair(true, "good");
 }
 
+
+template bool std::string_view::_Equal(const std::string_view) const noexcept;
