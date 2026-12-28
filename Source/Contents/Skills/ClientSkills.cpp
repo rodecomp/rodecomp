@@ -362,15 +362,8 @@ std::string CSession::GetDefaultOptionValue(const char* name, const char* fallba
 // OFFSET: 0x00E08640
 // FUNCTION: fn_51073
 bool CSession::IsSameShortcut(NormalItemSlot slot, unsigned char enabled, int itemId, int value, int) const {
-  if (itemId == slot.itemId && value == slot.value && enabled == slot.enabled) {
-    return true;
-  }
-
-  if (!CSkillInfo::UsesLevel(slot.itemId) && itemId == slot.itemId && enabled == slot.enabled) {
-    return true;
-  }
-
-  return false;
+  return (itemId == slot.itemId && value == slot.value && enabled == slot.enabled) ||
+         (!CSkillInfo::UsesLevel(slot.itemId) && itemId == slot.itemId && enabled == slot.enabled);
 }
 
 // OFFSET: 0x00E07520
