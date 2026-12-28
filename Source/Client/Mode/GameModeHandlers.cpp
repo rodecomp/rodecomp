@@ -2176,41 +2176,6 @@ void CGameMode::ReceiveRuneRewardSteps(const unsigned char* data) {
   }
 }
 
-// OFFSET: 0x00D66B10
-// FUNCTION: fn_22021
-void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
-  if (result == 0) {
-    if (g_windowMgr.rodexContentsWnd) {
-      g_windowMgr.rodexContentsWnd->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
-    }
-
-    CRodexSystemMgr* store = g_rodexMailStore;
-    RodexMailMap::iterator mail = store->m_normalMails.find(mailId);
-    if (mail != store->m_normalMails.end()) {
-      if (!mail->second.isRead) {
-        --store->unreadCount;
-        store = g_rodexMailStore;
-        if (store->unreadCount == 0) {
-          if (UIWindow* window = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-            window->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, MENUICON_MAIL, 0, 0);
-          }
-          store = g_rodexMailStore;
-        }
-      }
-
-      store->m_normalMails.erase(mail);
-      if (g_windowMgr.rodexInboxWnd) {
-        g_windowMgr.rodexInboxWnd->RemoveInboxMail(mailId);
-      }
-    }
-    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, false);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_SUCCESS)), 0x64FFFF, 0, 0, 0);
-  } else {
-    g_windowMgr.Confirm(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, false);
-    g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_RODEX_SPAMOPTION_RETURN_FAIL)), 0x64FFFF, 0, 0, 0);
-  }
-}
-
 // OFFSET: 0x00D67360
 // FUNCTION: fn_22027
 void CGameMode::ReceiveRuneGradeResult(int result, int tagId, int type, std::int64_t id, int grade, int gradeLevel) {

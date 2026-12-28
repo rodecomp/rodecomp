@@ -47,6 +47,7 @@ inline auto std::list<BroadcastBalloonLine,std::allocator<BroadcastBalloonLine> 
 #include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 #include "Contents/Rodex/RodexMailStore.h"
+#include "UI/Dialogs/MessageBoxType.h"
 #include "Contents/Events/RouletteMgr.h"
 #include "Contents/Schedule/CaptchaUploadSchedule.h"
 #include "Contents/Schedule/CheckGDISchedule.h"
