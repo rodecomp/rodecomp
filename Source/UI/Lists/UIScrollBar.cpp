@@ -2647,3 +2647,32 @@ void UIString::SetText(int width, int height, std::string text) {
 // OFFSET: 0x00871C50
 // FUNCTION: fn_51276
 UITabControl::~UITabControl() = default;
+
+// OFFSET: 0x00896FA0
+// FUNCTION: fn_11523
+void UITabControl::RecalculateWidths() {
+  if (this->uniformWidths) {
+    int widest = 0;
+
+    for (int index = 0; index < static_cast<int>(this->labels.size()); ++index) {
+      int width;
+
+      if (this->layout != 0 && this->layout != 2) {
+        width = this->TextWidth(this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, 0, 0) + this->tabPadding;
+      } else {
+        width = this->VerticalTextHeight(this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, 0) + this->tabPadding;
+      }
+
+      if (width > widest) {
+        widest = width;
+      }
+    }
+
+    for (int index = 0; index < static_cast<int>(this->labels.size()); ++index) {
+      this->widths[index] = widest;
+    }
+  }
+
+  this->FitToTabs();
+}
+

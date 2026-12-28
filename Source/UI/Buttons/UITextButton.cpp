@@ -689,34 +689,6 @@ void UIComboBox::OnCreate(int width, int height) {
   UIListBox::OnCreate(width, height);
 }
 
-// OFFSET: 0x00896FA0
-// FUNCTION: fn_11523
-void UITabControl::RecalculateWidths() {
-  if (this->uniformWidths) {
-    int widest = 0;
-
-    for (int index = 0; index < static_cast<int>(this->labels.size()); ++index) {
-      int width;
-
-      if (this->layout != 0 && this->layout != 2) {
-        width = this->TextWidth(this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, 0, 0) + this->tabPadding;
-      } else {
-        width = this->VerticalTextHeight(this->labels[index].c_str(), 0, TEXT_FONT_FAMILY_DEFAULT, this->fontSize, 0) + this->tabPadding;
-      }
-
-      if (width > widest) {
-        widest = width;
-      }
-    }
-
-    for (int index = 0; index < static_cast<int>(this->labels.size()); ++index) {
-      this->widths[index] = widest;
-    }
-  }
-
-  this->FitToTabs();
-}
-
 // OFFSET: 0x008970F0
 // FUNCTION: fn_11524
 void UIChatHisBox::Resize(int width, int height, bool flag) {
@@ -800,7 +772,7 @@ void UITextButton::ResizeToTextClipped(int width, int height) {
 
 // OFFSET: 0x00897A50
 // FUNCTION: fn_11539
-__declspec(noinline) void UITabControl::FitToTabs() {
+void UITabControl::FitToTabs() {
   if (this->layout != 0 && this->layout != 2) {
     this->Resize(this->TabOffset(static_cast<int>(this->labels.size())) + 1, this->tabHeight + 1);
   } else {
