@@ -249,13 +249,7 @@ void UIRuneSet_Info::OnLBtnDblClk(int x, int y) {
     return;
   }
 
-  int slot = -1;
-  for (int index = x >= 201; index < 6; index += 2) {
-    if (g_runeSetSlotX[index] < x && g_runeSetSlotX[index] + 90 > x && g_runeSetSlotY[index] < y && g_runeSetSlotY[index] + 120 > y) {
-      slot = index;
-      break;
-    }
-  }
+  const int slot = this->SlotAt(x, y);
 
   if (slot != -1 && runeSet->m_slots.size() > static_cast<unsigned int>(slot) && runeSet->m_slots[slot]) {
     const int tagId = runeSet->GetTagId();
@@ -317,11 +311,7 @@ void UIRuneSystemWnd::OnLBtnDown(int, int) {
 // OFFSET: 0x0081C0F0
 // FUNCTION: fn_10201
 void UIRuneSystem_tagListWnd::OnLBtnDown(int x, int) {
-  if (x < 20 || this->geometry.width - 23 < x) {
-    return;
-  }
-
-  const int index = (x - 20) / 27;
+  const int index = this->TagIndexAt(x);
   if (index > -1 && CRuneSystemMgr::GetInstance()->GetTagCount() > index) {
     CTagData* tag = CRuneSystemMgr::GetInstance()->GetTagByIndex(index);
     if (tag) {
@@ -484,11 +474,7 @@ void UIRuneSet_Info::OnMouseHover(int x, int y) {
 // OFFSET: 0x0081C960
 // FUNCTION: fn_10210
 void UIRuneSystem_tagListWnd::OnMouseHover(int x, int) {
-  if (x < 20 || this->geometry.width - 23 < x) {
-    return;
-  }
-
-  const int index = (x - 20) / 27;
+  const int index = this->TagIndexAt(x);
   if (index > -1 && CRuneSystemMgr::GetInstance()->GetTagCount() > index) {
     std::string name = CRuneSystemMgr::GetInstance()->GetTagByIndex(index)->m_name;
     if (!name.empty()) {
@@ -1137,8 +1123,7 @@ void UIDecomlist::Paint() {
     this->DrawBitmap(0, y, static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(background.c_str()))), true);
 
     ITEM_INFO item = g_session.LookupClientItem(itemId, 0);
-    char text[128];
-    std::memset(text, 0, sizeof(text));
+    char text[128] = {};
     g_session.IconPath(item.itemId.c_str(), text, 1);
     CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(text)));
     if (!icon) {
@@ -1392,8 +1377,7 @@ void UIRuneSystem_ActiveWnd::Paint() {
       ITEM_INFO item;
       item.identified = 1;
       item.SetItemId(entry.first);
-      char path[128];
-      std::memset(path, 0, sizeof(path));
+      char path[128] = {};
       g_session.IconPath(item.itemId.c_str(), path, 1);
       CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
       if (!icon) {
@@ -1432,8 +1416,7 @@ void UIRuneSystem_DecomItemWnd::Paint() {
       ITEM_INFO item;
       item.identified = 1;
       item.SetItemId(entry.first);
-      char path[128];
-      std::memset(path, 0, sizeof(path));
+      char path[128] = {};
       g_session.IconPath(item.itemId.c_str(), path, 1);
       CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
       if (!icon) {
@@ -1475,8 +1458,7 @@ void UIRuneSystem_DecomResultWnd::Paint() {
       ITEM_INFO item;
       item.SetItemId(this->m_itemIds[index]);
       item.identified = 1;
-      char path[128];
-      std::memset(path, 0, sizeof(path));
+      char path[128] = {};
       g_session.IconPath(item.itemId.c_str(), path, 1);
       CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
       if (!icon) {
@@ -1629,7 +1611,8 @@ UIRuneSystem_DecomResultWnd::UIRuneSystem_DecomResultWnd()
   button->SetSize(button->BitmapWidth(), button->BitmapHeight());
   button->Move(static_cast<int>(static_cast<float>(240 - button->geometry.width) * 0.5f), 154);
   button->SetId(ID_OK);
-  std::memset(this->m_itemIds, 0, sizeof(this->m_itemIds) + sizeof(this->m_counts));
+  std::memset(this->m_itemIds, 0, sizeof(this->m_itemIds));
+  std::memset(this->m_counts, 0, sizeof(this->m_counts));
 }
 
 // OFFSET: 0x00815020
@@ -2178,8 +2161,7 @@ void UIRuneSet_Info::Paint() {
         }
 
         item.SetItemId(static_cast<int>(itemId));
-        char iconPath[128];
-        std::memset(iconPath, 0, sizeof(iconPath));
+        char iconPath[128] = {};
         g_session.IconPath(item.itemId.c_str(), iconPath, 1);
         CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(iconPath)));
         if (icon) {
@@ -2269,8 +2251,7 @@ void UIRune_Decom::Paint() {
       ITEM_INFO item;
       item.identified = 1;
       item.SetItemId(this->m_decomList->data()[index].m_itemId);
-      char iconPath[128];
-      std::memset(iconPath, 0, sizeof(iconPath));
+      char iconPath[128] = {};
       g_session.IconPath(item.itemId.c_str(), iconPath, 1);
       CBitmapRes* icon = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(iconPath)));
       if (!icon) {
