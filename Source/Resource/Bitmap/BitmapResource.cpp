@@ -203,29 +203,7 @@ bool CGifRes::Decode(const char* name, const void* data, int bytes, bool iconOnl
     return this->DecodeGif(data, bytes, iconOnly);
   }
 
-  const char* extension = std::strrchr(name, '.');
-  if (!extension) {
-    return false;
-  }
-
-  if (lstrcmpiA(extension, ".bmp") == 0) {
-    return this->DecodeBitmap(data, bytes, iconOnly);
-  }
-
-  if (lstrcmpiA(extension, ".tga") == 0) {
-    return this->DecodeTga(data, bytes);
-  }
-
-  if (lstrcmpiA(extension, ".jpg") == 0) {
-    return this->DecodeJpeg(data, bytes);
-  }
-
-  if (lstrcmpiA(extension, ".png") == 0) {
-    return this->DecodePng(data, bytes, name);
-  }
-
-  ShowErrorDialog("Unsupport fileformat!", 0);
-  return false;
+  return CBitmapRes::Decode(name, data, bytes, iconOnly);
 }
 
 // OFFSET: 0x00749C60
