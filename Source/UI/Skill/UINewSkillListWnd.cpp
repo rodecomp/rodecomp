@@ -85,15 +85,6 @@ static int SkillTabOf(int skillId) {
   return 1;
 }
 
-namespace {
-// INLINED
-inline int SessionOption(int id) {
-  const auto entry = g_session.m_options.Values().find(static_cast<int>(id));
-  const std::int64_t value = entry == g_session.m_options.Values().end() ? 0 : entry->second;
-  return static_cast<int>(value);
-}
-}
-
 // OFFSET: 0x009B3E70
 // FUNCTION: fn_13826
 void UINewSkillListWnd::StoreInfo() {
@@ -1007,35 +998,6 @@ void UINewSkillListWnd::Paint() {
   }
 
   this->m_needsRedraw = 0;
-}
-
-// OFFSET: 0x009B2590
-// FUNCTION: fn_13816
-void UINewSkillListWnd::OnLBtnDblClk(int x, int y) {
-  if (SessionOption(5) > 0) {
-    return;
-  }
-
-  if (y < this->m_topMargin) {
-    UIFrameWnd::OnLBtnDown(x, y);
-    return;
-  }
-
-  if (this->m_selectedSkill == -1) {
-    return;
-  }
-
-  CSkillInfo skill = this->SkillAt(this->m_selectedSkill, false);
-  if (skill.available != 0 && skill.level != 0) {
-    AutomaticSkills& automatic = g_session.m_automaticSkills;
-    if (automatic.Contains(skill.id)) {
-      const int option = automatic.CancelOption(skill.id);
-      g_session.SetOption(option, 1);
-    } else {
-      automatic.DisableAll();
-    }
-    this->SendMsg(nullptr, UM_USESKILL, reinterpret_cast<std::intptr_t>(&skill), 0, 0, 0);
-  }
 }
 
 // OFFSET: 0x009B26D0

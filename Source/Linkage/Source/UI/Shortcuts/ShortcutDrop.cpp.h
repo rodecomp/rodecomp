@@ -1,5 +1,7 @@
 #pragma once
 
+#include "UI/Skill/UINewSkillListWnd.h"
+
 #include "Contents/Items/ItemType.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
