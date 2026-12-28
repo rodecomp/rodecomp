@@ -43,7 +43,7 @@ constexpr auto std::vector<int,std::allocator<int> >::_Ufill(pointer _Dest, cons
   return std::_Uninitialized_fill_n(_Dest, _Count, _Val, _Getal());
 }
 
-template __declspec(noinline) std::string std::operator+(std::string&&, const char* const);
+extern template std::string std::operator+(std::string&&, const char* const);
 
 
 template <>
