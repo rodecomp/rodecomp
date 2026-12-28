@@ -428,15 +428,7 @@ bool CSoundMgr::IsComplete() const {
     return false;
   }
 
-  if (AIL_stream_status(this->secondaryStream) == 2) {
-    return true;
-  }
-
-  if (AIL_stream_status(this->stream) == 2) {
-    return true;
-  }
-
-  return false;
+  return AIL_stream_status(this->secondaryStream) == 2 || AIL_stream_status(this->stream) == 2;
 }
 
 // OFFSET: 0x00639AC0
