@@ -1727,7 +1727,7 @@ int CSession::IsMercenaryJob(int job) const {
   if (job >= JT_MER_LIF && job <= JT_MER_VANILMIRTH_H2) {
     return 1;
   }
-  if (job >= JT_MER_EIRA && job <= JT_MER_ELEANOR) {
+  if (this->IsNewMercenaryJob(job)) {
     return 1;
   }
   return 0;
