@@ -70,14 +70,6 @@ int C3dGround::Lighting(int, int, float&, float&, float&) const {
   return 0;
 }
 
-// INLINED
-static __forceinline unsigned char ReadLightmapSample(const GroundCell& cell, unsigned sample, unsigned char& alpha, unsigned char& red, unsigned char& green) {
-  alpha = cell.top->lightmap->cornerColors[sample].a;
-  red = cell.top->lightmap->cornerColors[sample].r;
-  green = cell.top->lightmap->cornerColors[sample].g;
-  return cell.top->lightmap->cornerColors[sample].b;
-}
-
 // OFFSET: 0x00AC11D0
 // FUNCTION: fn_17579
 void C3dGround15::LightmapSample(int column, int row, unsigned char& alpha, unsigned char& red, unsigned char& green, unsigned char& blue) const {
@@ -99,13 +91,25 @@ void C3dGround15::LightmapSample(int column, int row, unsigned char& alpha, unsi
   unsigned char value;
   if (lit) {
     if (column % samplesPerCellAxis == 0 && row % samplesPerCellAxis == 0) {
-      value = ReadLightmapSample(*cell, 0, alpha, red, green);
+      alpha = cell->top->lightmap->cornerColors[0].a;
+      red = cell->top->lightmap->cornerColors[0].r;
+      green = cell->top->lightmap->cornerColors[0].g;
+      value = cell->top->lightmap->cornerColors[0].b;
     } else if (column % samplesPerCellAxis == 0 && row % samplesPerCellAxis == 1) {
-      value = ReadLightmapSample(*cell, 2, alpha, red, green);
+      alpha = cell->top->lightmap->cornerColors[2].a;
+      red = cell->top->lightmap->cornerColors[2].r;
+      green = cell->top->lightmap->cornerColors[2].g;
+      value = cell->top->lightmap->cornerColors[2].b;
     } else if (column % samplesPerCellAxis == 1 && row % samplesPerCellAxis == 0) {
-      value = ReadLightmapSample(*cell, 1, alpha, red, green);
+      alpha = cell->top->lightmap->cornerColors[1].a;
+      red = cell->top->lightmap->cornerColors[1].r;
+      green = cell->top->lightmap->cornerColors[1].g;
+      value = cell->top->lightmap->cornerColors[1].b;
     } else {
-      value = ReadLightmapSample(*cell, 3, alpha, red, green);
+      alpha = cell->top->lightmap->cornerColors[3].a;
+      red = cell->top->lightmap->cornerColors[3].r;
+      green = cell->top->lightmap->cornerColors[3].g;
+      value = cell->top->lightmap->cornerColors[3].b;
     }
   } else {
     alpha = 255;
