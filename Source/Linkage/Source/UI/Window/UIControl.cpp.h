@@ -118,7 +118,7 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int,unsigned 
 template <>
 // OFFSET: 0x009C0380
 // FUNCTION: fn_13967
-inline __declspec(noinline) std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const function& _Right) {
+inline std::function<void(CUIListItem*)>& std::function<void(CUIListItem*)>::operator=(const function& _Right) {
   function(_Right).swap(*this);
   return *this;
 }
@@ -134,14 +134,14 @@ template void CUIListBox<AdventureGuide::CUISubTab>::Paint();
 template void CUIListBox<AdventureGuide::CUITab>::Paint();
 template void CUIListBox<AdventureGuide::CUISubTab>::OnWheel(int);
 template void CUIListBox<AdventureGuide::CUITab>::OnWheel(int);
-template __forceinline std::map<int, unsigned int>::_Mybase::~_Tree() noexcept;
-template __forceinline std::map<int, CBitmapRes*>::_Mybase::~_Tree() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, unsigned int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, unsigned int>, void*>>&) noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CBitmapRes*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>>&) noexcept;
-template __forceinline std::map<int, unsigned int>::~map() noexcept;
-template __forceinline std::map<int, CBitmapRes*>::~map() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, unsigned int>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const int, unsigned int>, void*>>&, std::_Tree_node<std::pair<const int, unsigned int>, void*>*) noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CBitmapRes*>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>>&, std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>*) noexcept;
+template std::map<int, unsigned int>::_Mybase::~_Tree() noexcept;
+template std::map<int, CBitmapRes*>::_Mybase::~_Tree() noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, unsigned int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, unsigned int>, void*>>&) noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CBitmapRes*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>>&) noexcept;
+template std::map<int, unsigned int>::~map() noexcept;
+template std::map<int, CBitmapRes*>::~map() noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, unsigned int>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const int, unsigned int>, void*>>&, std::_Tree_node<std::pair<const int, unsigned int>, void*>*) noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, CBitmapRes*>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>>&, std::_Tree_node<std::pair<const int, CBitmapRes*>, void*>*) noexcept;
 template __forceinline bool std::_Func_class<bool, CUITabButton*, CUITabButton*>::operator()(CUITabButton*, CUITabButton*) const;
 
 
@@ -416,7 +416,7 @@ std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage *, std::less<int>, std
   scary->_Erase_head(this->_Getal());
 }
 
-template __declspec(noinline) std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage*, std::less<int>, std::allocator<std::pair<int const, AdventureGuide::CUIPage*>>, 0>>::~_Tree() noexcept;
+template std::_Tree<std::_Tmap_traits<int, AdventureGuide::CUIPage*, std::less<int>, std::allocator<std::pair<int const, AdventureGuide::CUIPage*>>, 0>>::~_Tree() noexcept;
 
 // OFFSET: 0x009E1200
 // FUNCTION: fn_14393
