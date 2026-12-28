@@ -694,7 +694,7 @@ void UIRune_Decom::SelectDecomType(unsigned int type) {
 
 // OFFSET: 0x0081F090
 // FUNCTION: fn_48863
-__forceinline void UIRuneSetList::SetScrollPosition(int value) {
+void UIRuneSetList::SetScrollPosition(int value) {
   const int previous = this->position;
   const int next = value > this->maximum ? this->maximum : value;
   this->position = next;
@@ -706,7 +706,12 @@ __forceinline void UIRuneSetList::SetScrollPosition(int value) {
 // OFFSET: 0x0081F230
 // FUNCTION: fn_10233
 void UIRuneSetList::Select(int index) {
-  this->SetScrollPosition(index);
+  const int previous = this->position;
+  const int next = index > this->maximum ? this->maximum : index;
+  this->position = next;
+  if (previous != next) {
+    this->Invalidate();
+  }
   this->m_selected = index;
   this->Invalidate();
 }
@@ -1965,7 +1970,12 @@ void UIRuneSystemWnd::OnCreate(int, int) {
 // FUNCTION: fn_52270
 void UIRuneSetList::ResetSelection() {
   this->m_selected = -1;
-  this->SetScrollPosition(0);
+  const int previous = this->position;
+  const int next = 0 > this->maximum ? this->maximum : 0;
+  this->position = next;
+  if (previous != next) {
+    this->Invalidate();
+  }
   this->Invalidate();
 }
 
@@ -2539,7 +2549,12 @@ int UIRuneSystemWnd::SendMsg(
         decomList->SetRange(std::max(count - 10, 0), 10, count);
         decomList = this->m_lists[2];
         decomList->m_selected = -1;
-        decomList->SetScrollPosition(0);
+        const int previous = decomList->position;
+        const int next = 0 > decomList->maximum ? decomList->maximum : 0;
+        decomList->position = next;
+        if (previous != next) {
+          decomList->Invalidate();
+        }
         decomList->Invalidate();
         this->m_runeDecom->Reset();
       } else {
