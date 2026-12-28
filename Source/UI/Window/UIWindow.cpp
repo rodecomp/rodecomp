@@ -941,7 +941,7 @@ void UIWindow::ToScreen(int& x, int& y) const {
   x += this->geometry.x;
   y += this->geometry.y;
 
-  for (const UIWindow* node = this->parent; node; node = node->parent) {
+  for (const UIWindow* node = this->Parent(); node; node = node->Parent()) {
     x += node->geometry.x;
     y += node->geometry.y;
   }
@@ -953,7 +953,7 @@ POINT UIWindow::ScreenToParent(int x, int y) const {
   int left = 0;
   int top = 0;
 
-  for (const UIWindow* node = this->parent; node; node = node->parent) {
+  for (const UIWindow* node = this->Parent(); node; node = node->Parent()) {
     left += node->geometry.x;
     top += node->geometry.y;
   }
@@ -991,7 +991,7 @@ void UIWindow::PlaceBeside(UIWindow* anchor) {
 
   int parentX = 0;
   int parentY = 0;
-  for (UIWindow* node = this->parent; node; node = node->parent) {
+  for (UIWindow* node = this->Parent(); node; node = node->Parent()) {
     parentX += node->geometry.x;
     parentY += node->geometry.y;
   }
@@ -1123,8 +1123,8 @@ UIWindow* UIWindow::FindUid(std::uint32_t uid) {
 UIWindow* UIWindow::Root() {
   UIWindow* root = this;
 
-  while (root->parent) {
-    root = root->parent;
+  while (root->Parent()) {
+    root = root->Parent();
   }
 
   return root;
@@ -2999,7 +2999,7 @@ std::list<int> UIWindow::WrapText(std::string text, std::list<std::string>* line
 // OFFSET: 0x00A81C90
 // FUNCTION: fn_16985
 bool UIWindow::IsDescendantOf(const UIWindow* ancestor) const {
-  for (const UIWindow* node = this->parent; node; node = node->parent) {
+  for (const UIWindow* node = this->Parent(); node; node = node->Parent()) {
     if (node == ancestor) {
       return true;
     }
