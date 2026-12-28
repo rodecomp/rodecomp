@@ -44,10 +44,10 @@ extern template std::string& std::string::operator+=(const char*);
 extern template std::string& std::string::operator=(const std::string&);
 extern template std::string std::string::substr(std::string::size_type, std::string::size_type) const;
 extern template std::string* std::_Move_unchecked<std::string*, std::string*>(std::string*, std::string*, std::string*);
-template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
-template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
-template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>& std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>::operator++() noexcept;
-template __declspec(noinline) std::string::size_type std::string::find(const char, const std::string::size_type) const noexcept;
+extern template std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
+extern template void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
+extern template std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>& std::_Tree_unchecked_const_iterator<std::map<int, UIWindow*>::_Mybase::_Scary_val>::operator++() noexcept;
+extern template std::string::size_type std::string::find(const char, const std::string::size_type) const noexcept;
 
 
 template <>

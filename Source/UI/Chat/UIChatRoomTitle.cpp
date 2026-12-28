@@ -189,3 +189,7 @@ int UIChatRoomTitle::SendMsg(UIWindow* sender, int message, std::intptr_t a, std
   this->Invalidate();
   return 0;
 }
+
+template std::string::size_type std::string::find(const char, const std::string::size_type) const noexcept;
+
+template void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
