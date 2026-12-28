@@ -71,7 +71,7 @@ template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemDat
 template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::OnScroll(int);
 template void CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::ClearItems();
 template void CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::ClearItems();
-template __declspec(noinline) int CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddData(const EnchantUI::CEnchantItemData&, bool);
+extern template int CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddData(const EnchantUI::CEnchantItemData&, bool);
 
 
 // OFFSET: 0x009F7D40
@@ -264,5 +264,5 @@ inline void std::_Func_class<void,EnchantUI::CUITargetItem *,ITEM_INFO const &>:
   }
 }
 
-template __declspec(noinline) EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNewItem();
-template __declspec(noinline) EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem();
+extern template EnchantUI::CUIEnchantItem* CUIListBoxEx<EnchantUI::CUIEnchantItem, EnchantUI::CEnchantItemData>::AddNewItem();
+extern template EnchantUI::CUITargetItem* CUIListBoxEx<EnchantUI::CUITargetItem, ITEM_INFO>::AddNewItem();
