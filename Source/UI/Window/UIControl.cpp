@@ -1285,8 +1285,8 @@ void CUITextViewer::OnWheel(int value) {
 
   if (!bar->dragging && bar->total > bar->visible) {
     bar->OnWheel(value);
-  } else if (this->parent) {
-    this->parent->OnWheel(value);
+  } else {
+    CUIControl::OnWheel(value);
   }
 }
 
