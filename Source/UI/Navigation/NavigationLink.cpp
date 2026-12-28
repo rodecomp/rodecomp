@@ -1919,8 +1919,7 @@ void UIItemImage::OnMouseHover(int, int) {
   int y = -17;
   this->ToScreen(x, y);
 
-  if (g_modeMgr.currentMode) {
-    CMode* tooltip = g_modeMgr.currentMode;
+  if (CMode* tooltip = g_modeMgr.currentMode) {
     const std::uint32_t color = g_session.GetItemNameColor(item);
     tooltip->ShowTooltip(item.DisplayName(0).c_str(), x, y, color, 0, 1);
   }
