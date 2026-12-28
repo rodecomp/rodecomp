@@ -715,8 +715,8 @@ void CBlurPC::SendMsg(
         this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
-        this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->fadeStep = static_cast<int>(c) << 24;
+        this->render.color &= (static_cast<std::uint32_t>(b) << 24) + 0x00FFFFFFu;
+        this->fadeStep = static_cast<std::uint32_t>(c) << 24;
         return;
       case BM_MOTIONY: {
         float motionY;
@@ -777,8 +777,8 @@ void CHalluNPC::SendMsg(
         this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
-        this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->fadeStep = static_cast<int>(c) << 24;
+        this->render.color &= (static_cast<std::uint32_t>(b) << 24) + 0x00FFFFFFu;
+        this->fadeStep = static_cast<std::uint32_t>(c) << 24;
         return;
       case BM_MOTIONY: {
         float offset;
@@ -805,8 +805,8 @@ void CHalluPC2::SendMsg(
         this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
-        this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->fadeStep = static_cast<int>(c) << 24;
+        this->render.color &= (static_cast<std::uint32_t>(b) << 24) + 0x00FFFFFFu;
+        this->fadeStep = static_cast<std::uint32_t>(c) << 24;
         return;
       case BM_MOTIONY: {
         float motionY;
@@ -833,8 +833,8 @@ void CHalluPC::SendMsg(
         this->fadeStep = 0x8000000;
         return;
       case BM_ALPHA:
-        this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
-        this->fadeStep = static_cast<int>(c) << 24;
+        this->render.color &= (static_cast<std::uint32_t>(b) << 24) + 0x00FFFFFFu;
+        this->fadeStep = static_cast<std::uint32_t>(c) << 24;
         return;
       case BM_MOTIONY: {
         float motionY;
@@ -855,21 +855,19 @@ void CHalluPC::SendMsg(
 void CHalluPlant::SendMsg(
   CGameObject* sender, std::int64_t message, std::int64_t b, std::int64_t c, std::int64_t d, std::int64_t e, std::int64_t f, std::int64_t g
 ) {
-  if (message != 0) {
-    if (message == 1) {
-      this->render.color &= (static_cast<int>(b) << 24) + 0xFFFFFF;
+  switch (message) {
+    case BM_RGB:
+      this->SetColor(180, static_cast<int>(b), static_cast<int>(c), static_cast<int>(d));
       return;
-    }
-
-    if (message == 3) {
+    case BM_ALPHA:
+      this->render.color &= (static_cast<std::uint32_t>(b) << 24) + 0x00FFFFFFu;
+      return;
+    case BM_MOTION_FREEZE:
       this->render.isMotionFreezed = 1;
       return;
-    }
-
-    CNpc::SendMsg(sender, message, b, c, d, e, 0, 0);
-  } else {
-    this->SetColor(180, static_cast<int>(b), static_cast<int>(c), static_cast<int>(d));
   }
+
+  CNpc::SendMsg(sender, message, b, c, d, e, 0, 0);
 }
 struct NpcAppearInfo {
   /* 0000 */ int aid;
