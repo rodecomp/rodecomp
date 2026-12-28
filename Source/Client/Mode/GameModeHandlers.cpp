@@ -2097,7 +2097,8 @@ void CGameMode::ReceiveRuneSetGrades(const unsigned char* data) {
   }
 
   for (int i = 0; i < count; ++i) {
-    g_runeSystemMgr->SetRuneGrade(packet->tagId, 0, packet->entries[i].id, packet->entries[i].grade, packet->entries[i].gradeLevel);
+    const auto& entry = packet->entries[i];
+    g_runeSystemMgr->SetRuneGrade(packet->tagId, 0, entry.id, entry.grade, entry.gradeLevel);
   }
 
   CTagData* tag = g_runeSystemMgr->GetTag(packet->tagId);
