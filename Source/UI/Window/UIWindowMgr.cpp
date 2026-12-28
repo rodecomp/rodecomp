@@ -8288,3 +8288,29 @@ void UIWindowMgr::ClearPreviousMouseWnd() {
 // FUNCTION: fn_17251
 void UIWindowMgr::Nullsub370() {
 }
+
+// OFFSET: 0x00A91200
+// FUNCTION: fn_17157
+int UIWindowMgr::GetHotkeyBehavior() {
+  int behavior = -1;
+  const std::int64_t mode = g_session.m_options.Get(SESSION_OPTION_SHORTCUT_BANK);
+  g_session.m_hotkeyScript->Call("GetBehaviorOfHotKey2", "ddd>d", static_cast<int>(mode), this->keyCode, this->modifierKey, &behavior);
+  if (behavior != -1) {
+    return behavior;
+  }
+
+  if (this->modifierKey == VK_SHIFT && !g_windowMgr.inputSuggestionsEnabled) {
+    UIWindow* parent = this->hoverWindow ? this->hoverWindow->parent : nullptr;
+    if (!parent || parent == this->chatWnd || parent->geometry.visible == 0) {
+      const int count = g_session.HotkeyCount(0);
+      for (int index = 0; index < count; ++index) {
+        const HotkeyInfo hotkey = g_session.GetHotkeyInfo(0, index);
+        if (hotkey.key1 == this->keyCode && g_session.m_shortcutSlots[index].enabled != 0) {
+          return index;
+        }
+      }
+    }
+  }
+
+  return -1;
+}
