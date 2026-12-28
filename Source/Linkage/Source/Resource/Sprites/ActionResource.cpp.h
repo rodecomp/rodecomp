@@ -255,3 +255,9 @@ constexpr std::vector<ActionAnimation>::~vector() noexcept {
   this->_Tidy();
 }
 
+template <>
+// OFFSET: 0x00746E40
+// FUNCTION: fn_52947
+constexpr void std::vector<ActionFrame, std::allocator<ActionFrame>>::resize(const size_type _Newsize) {
+  _Resize(_Newsize, std::_Value_init_tag{});
+}
