@@ -1045,15 +1045,17 @@ void CGameMode::ReceivePetAct(unsigned char* packet) {
   char talk[256];
   std::memset(talk, 0, sizeof(talk));
   g_session.GetPetTalkText(pet->data / 10, value % 10, pet->data % 10, talk);
-  if (talk[0]) {
-    char speech[256];
-    g_session.FormatMonsterSpeech(talk, speech, pet->GID, 1 - kind);
-    if (std::strcmp(speech, "") != 0) {
-      const std::int64_t text = reinterpret_cast<std::intptr_t>(speech);
-      actor->SendMsg(nullptr, AM_CHAT, text, 0, 0, 0, 0, 0);
-      if (!g_serviceOptions.Get(TT_NOTALKMSG_ON_OFF) && !g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
-        g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(speech), 0xFAFAFA, 0, 0, 0);
-      }
+  if (!talk[0]) {
+    return;
+  }
+
+  char speech[256];
+  g_session.FormatMonsterSpeech(talk, speech, pet->GID, 1 - kind);
+  if (std::strcmp(speech, "") != 0) {
+    const std::int64_t text = reinterpret_cast<std::intptr_t>(speech);
+    actor->SendMsg(nullptr, AM_CHAT, text, 0, 0, 0, 0, 0);
+    if (!g_serviceOptions.Get(TT_NOTALKMSG_ON_OFF) && !g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
+      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(speech), 0xFAFAFA, 0, 0, 0);
     }
   }
 }
@@ -1293,11 +1295,13 @@ void CGameMode::ReceiveMinimapMarker(const unsigned char* data) {
   this->minimapMarkers[packet->key].y = y;
   this->minimapMarkers[packet->key].effectType = packet->type;
   this->minimapMarkers[packet->key].questIconId = packet->questIconId;
-  if (g_windowMgr.miniMapWnd) {
-    for (auto it = this->minimapMarkers.begin(); it != this->minimapMarkers.end(); ++it) {
-      if (0 != it->second.questIconId) {
-        g_windowMgr.miniMapWnd->SendMsg(nullptr, UM_MINIMAP_ADD_QUEST_MARK, it->second.effectType, it->second.questIconId, it->second.x, it->second.y);
-      }
+  if (!g_windowMgr.miniMapWnd) {
+    return;
+  }
+
+  for (auto it = this->minimapMarkers.begin(); it != this->minimapMarkers.end(); ++it) {
+    if (0 != it->second.questIconId) {
+      g_windowMgr.miniMapWnd->SendMsg(nullptr, UM_MINIMAP_ADD_QUEST_MARK, it->second.effectType, it->second.questIconId, it->second.x, it->second.y);
     }
   }
 }
