@@ -1009,7 +1009,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     }
 
     ActorDamageMessage message(
-      action, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level,
+      std::integral_constant<int, 0>(), action, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level,
       static_cast<float>(motionSpeed) / 288.0f, skillId
     );
     if (skillId == PR_TURNUNDEAD) {
@@ -1348,7 +1348,7 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
       }
 
       ActorDamageMessage message(
-        0x60, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level, speed, skillId
+        std::integral_constant<int, 1>(), 0x60, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, effect, followEffect, level, speed, skillId
       );
       target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);
       return true;
@@ -1372,7 +1372,7 @@ bool CGameActor::SendSplashEndureSkillDamage(CGameActor* target, int skillId, in
     if (!this->IsSkillWithoutAction(skillId)) {
       unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
       ActorDamageMessage message(
-        0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f,
+        std::integral_constant<int, 2>(), 0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f,
         skillId
       );
       target->SendMsg(this, AM_WILL_BE_ATTACKED, reinterpret_cast<int>(&message), 0, 0, 0, 0, 0);

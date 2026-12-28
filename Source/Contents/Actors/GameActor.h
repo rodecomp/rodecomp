@@ -10,6 +10,7 @@
 #include <list>
 #include <set>
 #include <string>
+#include <type_traits>
 
 enum {
   BODYSTATE_NORMAL,
@@ -55,8 +56,9 @@ struct ActorSkillInfo {
 struct ActorDamageMessage {
   ActorDamageMessage() {}
   // INLINED
-  __forceinline ActorDamageMessage(
-    int action, int damage, std::uint32_t time, std::uint32_t targetAid, std::uint32_t attackerAid, int cellX, int cellY, int hitEffect, int effectId,
+  template<int Site>
+  ActorDamageMessage(
+    std::integral_constant<int, Site>, int action, int damage, std::uint32_t time, std::uint32_t targetAid, std::uint32_t attackerAid, int cellX, int cellY, int hitEffect, int effectId,
     int monsterValue, float motionSpeed, int skillId
   ) {
     this->targetAid = targetAid;
