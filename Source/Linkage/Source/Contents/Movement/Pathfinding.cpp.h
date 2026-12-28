@@ -3,8 +3,7 @@
 #include "Contents/Movement/TerrainPathSearch.h"
 #include "Resource/World/TerrainResource.h"
 
-template __declspec(noinline) std::map<int, PathNode*>::_Mybase::~_Tree() noexcept;
-
+extern template std::map<int, PathNode*>::_Mybase::~_Tree() noexcept; 
 
 // OFFSET: 0x00AD83D0
 // FUNCTION: fn_17863
