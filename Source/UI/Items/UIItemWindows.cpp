@@ -3328,10 +3328,7 @@ bool UIItemWnd::FilterItem(ITEM_INFO& item) {
       case TYPE_GUN:
         switch (this->equipmentFilter) {
         case INVENTORY_EQUIPMENT_FILTER_WEAPON:
-          if (type == TYPE_WEAPON || type == TYPE_BOTHHAND || type == TYPE_BOW) {
-            return true;
-          }
-          return false;
+          return type == TYPE_WEAPON || type == TYPE_BOTHHAND || type == TYPE_BOW;
         case INVENTORY_EQUIPMENT_FILTER_ARMOR:
           switch (type) {
           case TYPE_ARMOR:
