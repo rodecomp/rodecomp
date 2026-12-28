@@ -795,11 +795,11 @@ bool UIWindow::Update(int redraw) {
       }
 
       if (width > 0 && height > 0) {
-        this->parent->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *static_cast<CDCBitmap*>(this->geometry.surface));
+        this->parent->geometry.surface->CopyFrom(x, y, sourceX, sourceY, width, height, *this->geometry.surface);
       }
     } else {
       this->parent->geometry.surface->BlendFrom(
-        this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *static_cast<CDCBitmap*>(this->geometry.surface)
+        this->geometry.x, this->geometry.y, this->geometry.width, this->geometry.height, *this->geometry.surface
       );
     }
     return true;
