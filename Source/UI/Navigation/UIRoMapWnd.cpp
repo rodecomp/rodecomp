@@ -39,6 +39,9 @@
 #include <cstring>
 #include <new>
 #include <vector>
+#include "Contents/Effects/Skills/ClimaxEffect.h"
+#include "Contents/Effects/Core/EffectMemoryMgr.h"
+#include "Contents/Effects/Particles/Particle.h"
 
 enum FlyingShipRouteType : int {
   FLYING_SHIP_ROUTE_IZLUDE = 0,
@@ -1565,3 +1568,38 @@ int UIEntryQueueListBox::EntryValue(int index) {
 
   return -1;
 }
+
+// OFFSET: 0x00706B00
+// FUNCTION: fn_07050
+void CClimaxEffect::Open() {
+  this->retained = 1;
+
+  CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 5));
+  particle->Load("climax\\climax\\climax.str");
+  particle->m_loop = true;
+  this->particles[0] = particle;
+
+  CEZ2STRParticle* bottom = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&this->positionVector, 13));
+  switch (this->effectLevel) {
+    case 1:
+      bottom->Load("climax\\climax_bottom\\climax_bottom_1.str");
+      break;
+    case 2:
+      bottom->Load("climax\\climax_bottom\\climax_bottom_2.str");
+      break;
+    case 3:
+      bottom->Load("climax\\climax_bottom\\climax_bottom_3.str");
+      break;
+    case 4:
+      bottom->Load("climax\\climax_bottom\\climax_bottom_4.str");
+      break;
+    case 5:
+      bottom->Load("climax\\climax_bottom\\climax_bottom_5.str");
+      break;
+  }
+
+  bottom->m_loop = true;
+  this->particles[1] = bottom;
+  this->AddEvent(EFFECT_EVENT_SOUND, "effect\\AG_CLIMAX.wav", 0, 0);
+}
+
