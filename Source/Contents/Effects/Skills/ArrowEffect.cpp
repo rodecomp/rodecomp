@@ -30,9 +30,7 @@ void CArrowEffect::Reset() {
   this->render.animation = 0;
   this->startPos = this->placement.position;
   this->startFrame = 0.0f;
-  this->velocity.x = 0.0f;
-  this->velocity.y = 0.0f;
-  this->velocity.z = 0.0f;
+  this->velocity = vector3d{};
   this->render.curMotion = 0;
   this->frameCount = 0;
 }
