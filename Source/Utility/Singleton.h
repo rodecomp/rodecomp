@@ -37,7 +37,7 @@ public:
   // FUNCTION: fn_24377
   static T* GetInstance() {
     if (!s_instance) {
-      s_instance = new (std::nothrow) T;
+      s_instance = []() { return new (std::nothrow) T; }();
     }
 
     return s_instance;

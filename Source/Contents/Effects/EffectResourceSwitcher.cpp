@@ -286,7 +286,7 @@ void EffectResourceSwitcher::Switch() {
 void CEZ2STREffectEx::Open() {
   CEZ2STREffectMgr* manager = CEZ2STREffectMgr::s_instance;
   if (!manager) {
-    manager = new (std::nothrow) CEZ2STREffectMgr;
+    manager = []() { return new (std::nothrow) CEZ2STREffectMgr; }();
     CEZ2STREffectMgr::s_instance = manager;
   }
 

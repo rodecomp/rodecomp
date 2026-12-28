@@ -41,7 +41,7 @@ struct EZ2STREffectRecord {
 class CEZ2STREffectMgr : public Singleton<CEZ2STREffectMgr> {
 public:
 // INLINED
-  __forceinline CEZ2STREffectMgr() {
+  CEZ2STREffectMgr() {
   }
   ~CEZ2STREffectMgr() override;
 
