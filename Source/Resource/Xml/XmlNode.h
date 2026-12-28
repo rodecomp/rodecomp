@@ -11,7 +11,7 @@ struct XmlNode {
   XmlNode* AppendSibling(XmlNode* node);
   void Clear();
   XmlNode* FindChild(const char* name);
-  __declspec(noinline) XmlNode* FindSibling(const char* name);
+  XmlNode* FindSibling(const char* name);
   const std::string& Text();
   std::string DecodeEntity(const char* begin, const char* end);
 

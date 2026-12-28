@@ -63,21 +63,6 @@ void XmlNode::Clear() {
   this->sourceEnd = 0;
 }
 
-// OFFSET: 0x00AFA6B0
-// FUNCTION: fn_18296
-XmlNode* XmlNode::FindChild(const char* name) {
-  XmlNode* first = this->child;
-  if (first == nullptr) {
-    return nullptr;
-  }
-
-  if (std::strcmp(first->name, name) == 0) {
-    return first;
-  }
-
-  return first->FindSibling(name);
-}
-
 // OFFSET: 0x00AFA710
 // FUNCTION: fn_18297
 XmlNode* XmlNode::FindSibling(const char* name) {
