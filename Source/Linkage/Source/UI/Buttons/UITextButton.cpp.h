@@ -81,6 +81,7 @@ inline auto std::_Tree<std::_Tmap_traits<int,IdListLine,std::less<int>,std::allo
 #include "UI/Dialogs/UINpcEditDialogWnd.h"
 #include "UI/Dialogs/UITipboxWnd.h"
 #include "UI/Lists/UIComboBoxDefWnd.h"
+#include "UI/Text/UIStaticText.h"
 #include "Client/Mode/CLoginMode.h"
 #include <fmt/core.h>
 #include "Network/TextEncoding.h"

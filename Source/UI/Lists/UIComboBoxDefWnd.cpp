@@ -56,70 +56,7 @@ UIComboBoxDefWnd::~UIComboBoxDefWnd() = default;
 // FUNCTION: fn_51355
 UIItemStoreComboBoxWnd::~UIItemStoreComboBoxWnd() = default;
 
-// OFFSET: 0x00885920
-// FUNCTION: fn_11319
-void UIComboBoxDefWnd::OnCreate(int, int) {
-  const std::string path = "유저인터페이스\\basic_interface\\";
 
-  this->button = new UIBitmapButton();
-  this->button->SetBitmap((path + "txtbox_btn_a" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-  this->button->SetBitmap((path + "txtbox_btn_b" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-  this->button->SetBitmap((path + "txtbox_btn_c" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
-  this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
-  this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
-  this->AddChild(this->button);
-
-  this->list = new UIComboBoxEx();
-  this->list->SetSize(this->geometry.width, this->dropdownHeight);
-  this->list->Move(0, this->button->BitmapHeight());
-  this->AddChild(this->list);
-
-  {
-    char text[12] = {};
-    std::sprintf(text, "(NO SELECT)");
-    this->label = new UIStaticText();
-    this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
-    this->label->SetText(text, 0);
-  }
-  this->label->Move(2, 3);
-  this->label->shadow = 1;
-  this->AddChild(this->label);
-}
-
-// OFFSET: 0x00878DF0
-// FUNCTION: fn_11213
-void UIComboBox_BmpWnd::Create(int width, int height, const char* path, const char* name) {
-  UIWindow::Resize(width, height);
-  this->name = name;
-  const std::string base(path);
-
-  this->button = new UIBitmapButton();
-  this->button->SetBitmap((base + "_out.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-  this->button->SetBitmap((base + "_over.bmp").c_str(), BUTTON_STATE_HOVER, 0);
-  this->button->SetBitmap((base + "_press.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
-  this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
-  this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
-  this->AddChild(this->button);
-
-  this->list = new UIComboBoxEx();
-  this->list->SetSize(this->geometry.width, this->dropdownHeight);
-  this->list->Move(0, this->button->BitmapHeight());
-  this->AddChild(this->list);
-
-  {
-    char text[12] = {};
-    std::sprintf(text, "(NO SELECT)");
-    this->label = new UIStaticText();
-    this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
-    this->label->SetText(text, 0);
-  }
-  this->label->Move(2, 3);
-  this->label->shadow = 1;
-  this->AddChild(this->label);
-}
 
 // OFFSET: 0x00889D60
 // FUNCTION: fn_11352
@@ -295,49 +232,6 @@ UIComboBoxDef2Wnd::UIComboBoxDef2Wnd()
 // FUNCTION: fn_45655
 UIComboBoxDef2Wnd::~UIComboBoxDef2Wnd() = default;
 
-// OFFSET: 0x00885250
-// FUNCTION: fn_11318
-void UIComboBoxDef2Wnd::OnCreate(int width, int) {
-  std::string path = "유저인터페이스\\UIadventurerAgency\\";
-  if (this->skin == 1) {
-    path = "유저인터페이스\\login_interface\\";
-  }
-
-  this->button = new UIBitmapButton();
-  this->button->SetBitmap((path + "btn_dropdown_out" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-  this->button->SetBitmap((path + "btn_dropdown_over" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-  this->button->SetBitmap((path + "btn_dropdown_press" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
-  this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
-  this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
-  this->AddChild(this->button);
-
-  auto* list = new UIComboBoxEx2();
-  this->list = list;
-  list->alignment = this->alignment;
-  this->list->SetSize(width, (this->dropdownHeight + 2));
-  this->list->Move(0, this->button->BitmapHeight());
-  this->AddChild(this->list);
-
-  this->label = new UIStaticText();
-  this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), (this->button->BitmapHeight() - 6));
-  this->label->SetText("", 0);
-
-  if (this->alignment == 0) {
-    this->label->Move(2, (this->textOffset + 3));
-  } else if (this->alignment == 1) {
-    this->label->Move(
-      static_cast<int>(
-        static_cast<float>(this->geometry.width) * 0.5f - static_cast<float>(this->TextWidth(this->label->GetText().c_str(), 0, 0, 12, 0, 0)) * 0.5f
-      ),
-      (this->textOffset + 3)
-    );
-  }
-
-  this->label->shadow = 1;
-  this->AddChild(this->label);
-}
 
 // OFFSET: 0x00889BB0
 // FUNCTION: fn_11351
@@ -385,26 +279,6 @@ void UINewComboBoxCtrl::Select(int index) {
   }
 }
 
-// OFFSET: 0x00886C30
-// FUNCTION: fn_11329
-void UINewComboBoxCtrl::OnCreate(int, int) {
-  const std::string base = "유저인터페이스\\basic_interface\\txtbox_btn_";
-  this->button = new UIBitmapButton();
-  this->button->SetBitmap((base + "a.bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-  this->button->SetBitmap((base + "b.bmp").c_str(), BUTTON_STATE_HOVER, 0);
-  this->button->SetBitmap((base + "c.bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->button->SetSize(this->button->BitmapWidth(), this->button->BitmapHeight());
-  this->button->Move((this->geometry.width - this->button->BitmapWidth()), 0);
-  this->button->SetId(ID_OPEN_MEMBER_POS_COMBO);
-  this->AddChild(this->button);
-
-  this->label = new UIStaticText();
-  this->label->SetSize((this->geometry.width - this->button->BitmapWidth()), this->button->BitmapHeight());
-  this->label->SetText("(No Select)", 0);
-  this->label->Move(2, 3);
-  this->label->shadow = 1;
-  this->AddChild(this->label);
-}
 
 // OFFSET: 0x008994B0
 // FUNCTION: fn_11555
