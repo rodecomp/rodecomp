@@ -148,30 +148,6 @@ CSkyBox::~CSkyBox() {
   }
 }
 
-// INLINED
-static __forceinline void DrawSkyFace(const char* textureName, const SkyCubeVertex* projected, int first, int second, int third, int fourth) {
-  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
-  primitive->SetPosition(0, &projected[first].x);
-  primitive->SetPosition(1, &projected[second].x);
-  primitive->SetPosition(2, &projected[third].x);
-  primitive->SetPosition(3, &projected[fourth].x);
-  primitive->vertices[0].u = 0.0f;
-  primitive->vertices[0].v = 0.0f;
-  primitive->vertices[1].u = 1.0f;
-  primitive->vertices[1].v = 0.0f;
-  primitive->vertices[2].u = 0.0f;
-  primitive->vertices[2].v = 1.0f;
-  primitive->vertices[3].u = 1.0f;
-  primitive->vertices[3].v = 1.0f;
-  primitive->sourceBlend = 5;
-  primitive->destinationBlend = 6;
-  primitive->texture = g_texMgr.Load(textureName, 0, false, true, false);
-  primitive->vertices[0].diffuse = projected[first].diffuse;
-  primitive->vertices[1].diffuse = projected[second].diffuse;
-  primitive->vertices[2].diffuse = projected[third].diffuse;
-  primitive->vertices[3].diffuse = projected[fourth].diffuse;
-  g_renderer->Submit(primitive, RSF_ALPHA | RSF_ADDITIVE);
-}
 
 // OFFSET: 0x0075FA20
 // FUNCTION: fn_45842
@@ -291,18 +267,128 @@ void CSkyCube::Render(const matrix& camera, const vector3d& position, float rota
   }
 
   if (rotation > 270.0f || rotation < 90.0f) {
-    DrawSkyFace("effect\\skybox_back.bmp", projected, 0, 1, 2, 3);
+    [](const char* textureName, const SkyCubeVertex* projected, int first, int second, int third, int fourth) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  primitive->SetPosition(0, &projected[first].x);
+  primitive->SetPosition(1, &projected[second].x);
+  primitive->SetPosition(2, &projected[third].x);
+  primitive->SetPosition(3, &projected[fourth].x);
+  primitive->vertices[0].u = 0.0f;
+  primitive->vertices[0].v = 0.0f;
+  primitive->vertices[1].u = 1.0f;
+  primitive->vertices[1].v = 0.0f;
+  primitive->vertices[2].u = 0.0f;
+  primitive->vertices[2].v = 1.0f;
+  primitive->vertices[3].u = 1.0f;
+  primitive->vertices[3].v = 1.0f;
+  primitive->sourceBlend = 5;
+  primitive->destinationBlend = 6;
+  primitive->texture = g_texMgr.Load(textureName, 0, false, true, false);
+  primitive->vertices[0].diffuse = projected[first].diffuse;
+  primitive->vertices[1].diffuse = projected[second].diffuse;
+  primitive->vertices[2].diffuse = projected[third].diffuse;
+  primitive->vertices[3].diffuse = projected[fourth].diffuse;
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_ADDITIVE);
+    }("effect\\skybox_back.bmp", projected, 0, 1, 2, 3);
   }
   if (rotation >= 90.0f && rotation < 270.0f) {
-    DrawSkyFace("effect\\skybox_front.bmp", projected, 4, 5, 6, 7);
+    [](const char* textureName, const SkyCubeVertex* projected, int first, int second, int third, int fourth) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  primitive->SetPosition(0, &projected[first].x);
+  primitive->SetPosition(1, &projected[second].x);
+  primitive->SetPosition(2, &projected[third].x);
+  primitive->SetPosition(3, &projected[fourth].x);
+  primitive->vertices[0].u = 0.0f;
+  primitive->vertices[0].v = 0.0f;
+  primitive->vertices[1].u = 1.0f;
+  primitive->vertices[1].v = 0.0f;
+  primitive->vertices[2].u = 0.0f;
+  primitive->vertices[2].v = 1.0f;
+  primitive->vertices[3].u = 1.0f;
+  primitive->vertices[3].v = 1.0f;
+  primitive->sourceBlend = 5;
+  primitive->destinationBlend = 6;
+  primitive->texture = g_texMgr.Load(textureName, 0, false, true, false);
+  primitive->vertices[0].diffuse = projected[first].diffuse;
+  primitive->vertices[1].diffuse = projected[second].diffuse;
+  primitive->vertices[2].diffuse = projected[third].diffuse;
+  primitive->vertices[3].diffuse = projected[fourth].diffuse;
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_ADDITIVE);
+    }("effect\\skybox_front.bmp", projected, 4, 5, 6, 7);
   }
   if (rotation >= 180.0f) {
-    DrawSkyFace("effect\\skybox_left.bmp", projected, 0, 2, 4, 6);
+    [](const char* textureName, const SkyCubeVertex* projected, int first, int second, int third, int fourth) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  primitive->SetPosition(0, &projected[first].x);
+  primitive->SetPosition(1, &projected[second].x);
+  primitive->SetPosition(2, &projected[third].x);
+  primitive->SetPosition(3, &projected[fourth].x);
+  primitive->vertices[0].u = 0.0f;
+  primitive->vertices[0].v = 0.0f;
+  primitive->vertices[1].u = 1.0f;
+  primitive->vertices[1].v = 0.0f;
+  primitive->vertices[2].u = 0.0f;
+  primitive->vertices[2].v = 1.0f;
+  primitive->vertices[3].u = 1.0f;
+  primitive->vertices[3].v = 1.0f;
+  primitive->sourceBlend = 5;
+  primitive->destinationBlend = 6;
+  primitive->texture = g_texMgr.Load(textureName, 0, false, true, false);
+  primitive->vertices[0].diffuse = projected[first].diffuse;
+  primitive->vertices[1].diffuse = projected[second].diffuse;
+  primitive->vertices[2].diffuse = projected[third].diffuse;
+  primitive->vertices[3].diffuse = projected[fourth].diffuse;
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_ADDITIVE);
+    }("effect\\skybox_left.bmp", projected, 0, 2, 4, 6);
   } else {
-    DrawSkyFace("effect\\skybox_right.bmp", projected, 1, 3, 5, 7);
+    [](const char* textureName, const SkyCubeVertex* projected, int first, int second, int third, int fourth) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  primitive->SetPosition(0, &projected[first].x);
+  primitive->SetPosition(1, &projected[second].x);
+  primitive->SetPosition(2, &projected[third].x);
+  primitive->SetPosition(3, &projected[fourth].x);
+  primitive->vertices[0].u = 0.0f;
+  primitive->vertices[0].v = 0.0f;
+  primitive->vertices[1].u = 1.0f;
+  primitive->vertices[1].v = 0.0f;
+  primitive->vertices[2].u = 0.0f;
+  primitive->vertices[2].v = 1.0f;
+  primitive->vertices[3].u = 1.0f;
+  primitive->vertices[3].v = 1.0f;
+  primitive->sourceBlend = 5;
+  primitive->destinationBlend = 6;
+  primitive->texture = g_texMgr.Load(textureName, 0, false, true, false);
+  primitive->vertices[0].diffuse = projected[first].diffuse;
+  primitive->vertices[1].diffuse = projected[second].diffuse;
+  primitive->vertices[2].diffuse = projected[third].diffuse;
+  primitive->vertices[3].diffuse = projected[fourth].diffuse;
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_ADDITIVE);
+    }("effect\\skybox_right.bmp", projected, 1, 3, 5, 7);
   }
   if (height > -11.0f) {
-    DrawSkyFace("effect\\skybox_top.bmp", projected, 0, 1, 4, 5);
+    [](const char* textureName, const SkyCubeVertex* projected, int first, int second, int third, int fourth) {
+  RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
+  primitive->SetPosition(0, &projected[first].x);
+  primitive->SetPosition(1, &projected[second].x);
+  primitive->SetPosition(2, &projected[third].x);
+  primitive->SetPosition(3, &projected[fourth].x);
+  primitive->vertices[0].u = 0.0f;
+  primitive->vertices[0].v = 0.0f;
+  primitive->vertices[1].u = 1.0f;
+  primitive->vertices[1].v = 0.0f;
+  primitive->vertices[2].u = 0.0f;
+  primitive->vertices[2].v = 1.0f;
+  primitive->vertices[3].u = 1.0f;
+  primitive->vertices[3].v = 1.0f;
+  primitive->sourceBlend = 5;
+  primitive->destinationBlend = 6;
+  primitive->texture = g_texMgr.Load(textureName, 0, false, true, false);
+  primitive->vertices[0].diffuse = projected[first].diffuse;
+  primitive->vertices[1].diffuse = projected[second].diffuse;
+  primitive->vertices[2].diffuse = projected[third].diffuse;
+  primitive->vertices[3].diffuse = projected[fourth].diffuse;
+  g_renderer->Submit(primitive, RSF_ALPHA | RSF_ADDITIVE);
+    }("effect\\skybox_top.bmp", projected, 0, 1, 4, 5);
   }
 
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
