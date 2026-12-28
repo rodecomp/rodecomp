@@ -125,7 +125,7 @@ bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char
       if (!alternate) {
         value.quantity += item.quantity;
         if (refresh == 1) {
-          if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantShopMakeWnd)) {
+          if (UIWindow* window = g_windowMgr.merchantShopMakeWnd) {
             window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           }
         }
@@ -136,7 +136,7 @@ bool CSession::AddMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned char
 
   this->m_merchantPurchaseSavedItems.push_back(item);
   if (refresh == 1) {
-    UIWindow* window = static_cast<UIWindow*>(alternate ? g_windowMgr.buyingShopMakeWnd : g_windowMgr.merchantShopMakeWnd);
+    UIWindow* window = alternate ? g_windowMgr.buyingShopMakeWnd : g_windowMgr.merchantShopMakeWnd;
     if (window) {
       window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     }
@@ -150,7 +150,7 @@ bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
   for (ITEM_INFO& value : this->m_merchantShopItems) {
     if (value.itemIndex == item.itemIndex) {
       value.quantity += item.quantity;
-      if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantItemWnd)) {
+      if (UIWindow* window = g_windowMgr.merchantItemWnd) {
         window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
       return false;
@@ -158,7 +158,7 @@ bool CSession::AddMerchantShopItem(const ITEM_INFO& item) {
   }
 
   this->m_merchantShopItems.push_back(item);
-  if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantItemWnd)) {
+  if (UIWindow* window = g_windowMgr.merchantItemWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
   return true;
@@ -415,7 +415,7 @@ bool CSession::OnItemEquipped(ITEM_INFO& item) {
   if (item.wearLocation != EQP_AMMO) {
     this->RemoveInventoryItem(item.itemIndex, 1);
   }
-  if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.itemParamChangeDisplayWnd)) {
+  if (UIWindow* window = g_windowMgr.itemParamChangeDisplayWnd) {
     window->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
   return true;
@@ -876,7 +876,7 @@ void CSession::RemoveInventoryItem(std::uint32_t id, int quantity) {
 // OFFSET: 0x00DFF0E0
 // FUNCTION: fn_23609
 void CSession::RefreshItem1768Window(unsigned char alternate, int argument) {
-  if (UIWindow* window = static_cast<UIWindow*>(alternate ? g_windowMgr.buyingShopMakeWnd : g_windowMgr.merchantShopMakeWnd)) {
+  if (UIWindow* window = alternate ? g_windowMgr.buyingShopMakeWnd : g_windowMgr.merchantShopMakeWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, argument, 0, 0, 0);
   }
 }
@@ -926,13 +926,13 @@ bool CSession::RemoveMerchantShopItem(const ITEM_INFO& item) {
           break;
         }
       }
-      if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantItemWnd)) {
+      if (UIWindow* window = g_windowMgr.merchantItemWnd) {
         window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
       return true;
     }
   }
-  if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantItemWnd)) {
+  if (UIWindow* window = g_windowMgr.merchantItemWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
   return false;
