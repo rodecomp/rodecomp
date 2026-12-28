@@ -772,3 +772,5 @@ void CCellRangeEffect::SetCellTexture(CParticle* particle) {
   }
 }
 
+
+template std::string::basic_string(const std::string&);
