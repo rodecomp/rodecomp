@@ -416,10 +416,8 @@ bool CEffectPrim::Prim3DCylinder() {
     this->heightSize = this->maxHeightSize;
   }
 
-  if ((this->pattern & 1u) != 0) {
-    if (this->stateCnt == this->fadeOutCnt) {
-      this->outerSpeed = -(this->outerSize / static_cast<float>(this->duration - this->stateCnt + 1));
-    }
+  if ((this->pattern & 1u) != 0 && this->stateCnt == this->fadeOutCnt) {
+    this->outerSpeed = -(this->outerSize / static_cast<float>(this->duration - this->stateCnt + 1));
   }
 
   this->ProcessAlpha();
@@ -467,10 +465,8 @@ bool CEffectPrim::Prim3DCylinderHalf() {
     this->heightSize = this->maxHeightSize;
   }
 
-  if ((this->pattern & 1u) != 0) {
-    if (this->stateCnt == this->fadeOutCnt) {
-      this->outerSpeed = -(this->outerSize / static_cast<float>(this->duration - this->stateCnt + 1));
-    }
+  if ((this->pattern & 1u) != 0 && this->stateCnt == this->fadeOutCnt) {
+    this->outerSpeed = -(this->outerSize / static_cast<float>(this->duration - this->stateCnt + 1));
   }
 
   this->ProcessAlpha();
@@ -4433,10 +4429,8 @@ void CEffectPrim::PrimSpinFade() {
           if (this->slots[index].process > 120) {
             this->slots[index].alphaB -= 1;
           }
-        } else if (this->slots[index].flag1[5] != 10) {
-          if (this->slots[index].process > 60) {
-            this->slots[index].alphaB -= 1;
-          }
+        } else if (this->slots[index].flag1[5] != 10 && this->slots[index].process > 60) {
+          this->slots[index].alphaB -= 1;
         }
 
         if (this->slots[index].process <= 40) {
@@ -6594,10 +6588,8 @@ void CEffectPrim::PrimCallZone() {
     if (IsActive(this->slots[index])) {
       this->slots[index].process++;
 
-      if (this->slots[index].process <= 10) {
-        if (this->slots[index].alphaB < 100) {
-          this->slots[index].alphaB += 1;
-        }
+      if (this->slots[index].process <= 10 && this->slots[index].alphaB < 100) {
+        this->slots[index].alphaB += 1;
       }
     }
   }
@@ -7061,10 +7053,8 @@ void CEffectPrim::PrimHalfSphere() {
       this->slots[index].vecTNow.x = cosine * 5.0f;
       this->slots[index].vecTNow.z = g_sinTable[angle] * 5.0f;
 
-      if (this->slots[index].process <= 50) {
-        if (this->slots[index].alphaB < 120) {
-          this->slots[index].alphaB += 5;
-        }
+      if (this->slots[index].process <= 50 && this->slots[index].alphaB < 120) {
+        this->slots[index].alphaB += 5;
       }
     }
   }
@@ -7258,10 +7248,8 @@ void CEffectPrim::PrimLightSphere() {
         this->slots[index].distance *= 1.02f;
       }
 
-      if (this->slots[index].process > 500) {
-        if (this->slots[index].alphaB > 0) {
-          this->slots[index].alphaB--;
-        }
+      if (this->slots[index].process > 500 && this->slots[index].alphaB > 0) {
+        this->slots[index].alphaB--;
       }
 
       this->slots[index].fullDisplayAngle += this->slots[index].maxHeight;
