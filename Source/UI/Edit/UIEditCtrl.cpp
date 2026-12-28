@@ -1320,11 +1320,7 @@ int UIEditCtrl_Currency::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 // OFFSET: 0x00859200
 // FUNCTION: fn_10774
 bool IsInputSuggestionAllowed() {
-  if (g_windowMgr.IsHoverOnWindow01C8Button() && !g_windowMgr.inputSuggestionsEnabled) {
-    return false;
-  }
-
-  return true;
+  return !(g_windowMgr.IsHoverOnWindow01C8Button() && !g_windowMgr.inputSuggestionsEnabled);
 }
 
 // OFFSET: 0x00860080
