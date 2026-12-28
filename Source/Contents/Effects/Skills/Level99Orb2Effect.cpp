@@ -64,10 +64,7 @@ void CLevel99Orb2Effect::Open() {
 
         EffectPoint offset;
         offset.y = static_cast<float>(Random(100));
-        EffectPoint& target = this->offsets[row * 4 + column];
-        target.x = offset.x;
-        target.y = offset.y;
-        target.z = offset.z;
+        this->offsets[row * 4 + column] = offset;
 
         for (int i = 0; i < 4; ++i) {
           particle->animationValues[i] = static_cast<float>(Random(360));
@@ -101,10 +98,7 @@ void CLevel99Orb2Effect::OnProcess() {
           offset.x = 0.0f;
           offset.y = static_cast<float>(Random(100));
           offset.z = 0.0f;
-          EffectPoint& target = this->offsets[index];
-          target.x = offset.x;
-          target.y = offset.y;
-          target.z = offset.z;
+          this->offsets[index] = offset;
 
           for (int i = 0; i < 4; ++i) {
             particle->animationValues[i] = static_cast<float>(Random(360));
@@ -176,10 +170,7 @@ void CLevel99Orb2Effect::UpdateParticle(CParticle* particle) {
         offset.x = 0.0f;
         offset.y = static_cast<float>(Random(100));
         offset.z = 0.0f;
-        EffectPoint& target = this->offsets[index];
-        target.x = offset.x;
-        target.y = offset.y;
-        target.z = offset.z;
+        this->offsets[index] = offset;
 
         for (int i = 0; i < 4; ++i) {
           particle->animationValues[i] = static_cast<float>(Random(360));
