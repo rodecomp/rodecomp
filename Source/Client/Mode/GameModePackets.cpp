@@ -11023,7 +11023,8 @@ namespace {
 }
 
 // INLINED
-static __forceinline void PushSkillFailureNotice(int messageId) {
+template <int Site>
+static void PushSkillFailureNotice(int messageId) {
   const char* notice = LookupMessage(messageId);
   g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(notice), 0xFF, 0xB, 0, 0);
 }
@@ -11040,7 +11041,7 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
   const unsigned char showMessage = g_serviceOptions.Get(TT_SKILLFAIL_ON_OFF);
   switch (packet->cause) {
   case USESKILL_FAIL_SH_TEMPORARY_COMMUNION:
-    PushSkillFailureNotice(packet->value);
+    PushSkillFailureNotice<0>(packet->value);
     break;
   case USESKILL_FAIL:
     if (
@@ -11055,61 +11056,61 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     if (!showMessage) {
       return;
     }
-    PushSkillFailureNotice(MSI_USESKILL_FAIL);
+    PushSkillFailureNotice<1>(MSI_USESKILL_FAIL);
     break;
   case USESKILL_FAIL_REDJAMSTONE:
-    PushSkillFailureNotice(MSI_NEED_REDJAMSTONE);
+    PushSkillFailureNotice<2>(MSI_NEED_REDJAMSTONE);
     break;
   case USESKILL_FAIL_BLUEJAMSTONE:
-    PushSkillFailureNotice(MSI_NEED_BLUEJAMSTONE);
+    PushSkillFailureNotice<3>(MSI_NEED_BLUEJAMSTONE);
     break;
   case USESKILL_FAIL_THIS_WEAPON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NOT_SUITABLE_WEAPON);
+    PushSkillFailureNotice<4>(MSI_USESKILL_FAIL_NOT_SUITABLE_WEAPON);
     break;
   case USESKILL_FAIL_SP_INSUFFICIENT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SP_INSUFFICIENT);
+    PushSkillFailureNotice<5>(MSI_USESKILL_FAIL_SP_INSUFFICIENT);
     break;
   case USESKILL_FAIL_HP_INSUFFICIENT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_HP_INSUFFICIENT);
+    PushSkillFailureNotice<6>(MSI_USESKILL_FAIL_HP_INSUFFICIENT);
     break;
   case USESKILL_FAIL_MONEY:
-    PushSkillFailureNotice(MSI_SKILL_FAIL_MONEY);
+    PushSkillFailureNotice<7>(MSI_SKILL_FAIL_MONEY);
     break;
   case USESKILL_FAIL_STUFF_INSUFFICIENT:
-    PushSkillFailureNotice(MSI_NOT_ENOUGH_SOURCE);
+    PushSkillFailureNotice<8>(MSI_NOT_ENOUGH_SOURCE);
     break;
   case USESKILL_FAIL_LEVEL:
     g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
     if (packet->skillId == NV_BASIC) {
       switch (packet->value) {
       case ZCSK_ITEMEXCHANGE:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE1);
+        PushSkillFailureNotice<9>(MSI_NOT_ENOUGH_SKILLLEVE1);
         return;
       case ZCSK_EMOTION:
         this->isEmotionRequested = 0;
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE2);
+        PushSkillFailureNotice<10>(MSI_NOT_ENOUGH_SKILLLEVE2);
         return;
       case ZCSK_SIT:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE3);
+        PushSkillFailureNotice<11>(MSI_NOT_ENOUGH_SKILLLEVE3);
         return;
       case ZCSK_CHAT:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE4);
+        PushSkillFailureNotice<12>(MSI_NOT_ENOUGH_SKILLLEVE4);
         return;
       case ZCSK_PARTY:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE5);
+        PushSkillFailureNotice<13>(MSI_NOT_ENOUGH_SKILLLEVE5);
         return;
       case ZCSK_SHOUT:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE6);
+        PushSkillFailureNotice<14>(MSI_NOT_ENOUGH_SKILLLEVE6);
         return;
       case ZCSK_PK:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE7);
+        PushSkillFailureNotice<15>(MSI_NOT_ENOUGH_SKILLLEVE7);
         return;
       case ZCSK_MANNERPOINT: {
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_FOR_MANNER_POINT);
+        PushSkillFailureNotice<16>(MSI_NOT_ENOUGH_FOR_MANNER_POINT);
       }
         [[fallthrough]];
       case ZCSK_JOINPARTY:
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE5_2);
+        PushSkillFailureNotice<17>(MSI_NOT_ENOUGH_SKILLLEVE5_2);
         return;
       default:
         return;
@@ -11117,94 +11118,94 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     } else {
       switch (packet->skillId) {
       case AL_WARP:
-        PushSkillFailureNotice(MSI_NOTENOUGHSKILLLEVEL);
+        PushSkillFailureNotice<18>(MSI_NOTENOUGHSKILLLEVEL);
         return;
       case TF_STEAL:
-        PushSkillFailureNotice(MSI_FAIL_STEAL);
+        PushSkillFailureNotice<19>(MSI_FAIL_STEAL);
         return;
       case TF_POISON:
-        PushSkillFailureNotice(MSI_FAIL_POISON);
+        PushSkillFailureNotice<20>(MSI_FAIL_POISON);
         return;
       default:
         if (!showMessage) {
           return;
         }
-        PushSkillFailureNotice(MSI_NOT_ENOUGH_SKILLLEVE8);
+        PushSkillFailureNotice<21>(MSI_NOT_ENOUGH_SKILLLEVE8);
         return;
       }
     }
     break;
   case USESKILL_FAIL_WEIGHTOVER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_WEIGHTOVER);
+    PushSkillFailureNotice<22>(MSI_USESKILL_FAIL_WEIGHTOVER);
     break;
   case USESKILL_FAIL_TOTARGET:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_TOTARGET);
+    PushSkillFailureNotice<23>(MSI_USESKILL_FAIL_TOTARGET);
     break;
   case USESKILL_FAIL_ANCILLA_NUMOVER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_ANCILLA_NUMOVER);
+    PushSkillFailureNotice<24>(MSI_USESKILL_FAIL_ANCILLA_NUMOVER);
     break;
   case USESKILL_FAIL_HOLYWATER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_HOLYWATER);
+    PushSkillFailureNotice<25>(MSI_USESKILL_FAIL_HOLYWATER);
     break;
   case USESKILL_FAIL_ANCILLA:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_ANCILLA);
+    PushSkillFailureNotice<26>(MSI_USESKILL_FAIL_ANCILLA);
     break;
   case USESKILL_FAIL_DUPLICATE_RANGEIN:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_DUPLICATE_RANGEIN);
+    PushSkillFailureNotice<27>(MSI_USESKILL_FAIL_DUPLICATE_RANGEIN);
     break;
   case USESKILL_FAIL_NEED_OTHER_SKILL:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_OTHER_SKILL);
+    PushSkillFailureNotice<28>(MSI_USESKILL_FAIL_NEED_OTHER_SKILL);
     break;
   case USESKILL_FAIL_NEED_HELPER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_HELPER);
+    PushSkillFailureNotice<29>(MSI_USESKILL_FAIL_NEED_HELPER);
     break;
   case USESKILL_FAIL_INVALID_DIR:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_INVALID_DIR);
+    PushSkillFailureNotice<30>(MSI_USESKILL_FAIL_INVALID_DIR);
     break;
   case USESKILL_FAIL_SUMMON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SUMMON);
+    PushSkillFailureNotice<31>(MSI_USESKILL_FAIL_SUMMON);
     break;
   case USESKILL_FAIL_SUMMON_NONE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SUMMON_NONE);
+    PushSkillFailureNotice<32>(MSI_USESKILL_FAIL_SUMMON_NONE);
     break;
   case USESKILL_FAIL_IMITATION_SKILL_NONE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_IMITATION_SKILL_NONE);
+    PushSkillFailureNotice<33>(MSI_USESKILL_FAIL_IMITATION_SKILL_NONE);
     break;
   case USESKILL_FAIL_DUPLICATE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_DUPLICATE);
+    PushSkillFailureNotice<34>(MSI_USESKILL_FAIL_DUPLICATE);
     break;
   case USESKILL_FAIL_CONDITION:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_CONDITION);
+    PushSkillFailureNotice<35>(MSI_USESKILL_FAIL_CONDITION);
     break;
   case USESKILL_FAIL_PAINTBRUSH:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_PAINTBRUSH);
+    PushSkillFailureNotice<36>(MSI_USESKILL_FAIL_PAINTBRUSH);
     break;
   case USESKILL_FAIL_POS:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_POS);
+    PushSkillFailureNotice<37>(MSI_USESKILL_FAIL_POS);
     break;
   case USESKILL_FAIL_HELPER_SP_INSUFFICIENT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_HELPER_SP_INSUFFICIENT);
+    PushSkillFailureNotice<38>(MSI_USESKILL_FAIL_HELPER_SP_INSUFFICIENT);
     break;
   case USESKILL_FAIL_GC_WEAPONBLOCKING:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_GC_WEAPONBLOCKING);
+    PushSkillFailureNotice<39>(MSI_USESKILL_FAIL_GC_WEAPONBLOCKING);
     break;
   case USESKILL_FAIL_NEED_WEAPON_BLOCKING:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_GC_WEAPONBLOCK_ON);
+    PushSkillFailureNotice<40>(MSI_USESKILL_FAIL_GC_WEAPONBLOCK_ON);
     break;
   case USESKILL_FAIL_GC_POISONINGWEAPON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_GC_POISONINGWEAPON);
+    PushSkillFailureNotice<41>(MSI_USESKILL_FAIL_GC_POISONINGWEAPON);
     break;
   case USESKILL_FAIL_MADOGEAR:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_MADOGEAR);
+    PushSkillFailureNotice<42>(MSI_USESKILL_FAIL_MADOGEAR);
     break;
   case USESKILL_FAIL_CANONBALL:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_CANONBALL);
+    PushSkillFailureNotice<43>(MSI_USESKILL_FAIL_CANONBALL);
     break;
   case USESKILL_FAIL_MADOGEAR_HOVERING:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_MADOGEAR_HOVERING);
+    PushSkillFailureNotice<44>(MSI_USESKILL_FAIL_MADOGEAR_HOVERING);
     break;
   case USESKILL_FAIL_GUILLONTINE_POISON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_GUILLONTINE_POISON);
+    PushSkillFailureNotice<45>(MSI_USESKILL_FAIL_GUILLONTINE_POISON);
     break;
   case USESKILL_FAIL_SKILLINTERVAL: {
     if (HidesUseFailureMessage(packet->skillId) || !showMessage) {
@@ -11216,25 +11217,25 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     return;
   }
   case USESKILL_FAIL_MADOGEAR_RIDE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_MADOGEAR_RIDE);
+    PushSkillFailureNotice<46>(MSI_USESKILL_FAIL_MADOGEAR_RIDE);
     break;
   case USESKILL_FAIL_SPELLBOOK:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SPELLBOOK);
+    PushSkillFailureNotice<47>(MSI_USESKILL_FAIL_SPELLBOOK);
     break;
   case USESKILL_FAIL_SPELLBOOK_DIFFICULT_SLEEP:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SPELLBOOK_DIFFICULT_SLEEP);
+    PushSkillFailureNotice<48>(MSI_USESKILL_FAIL_SPELLBOOK_DIFFICULT_SLEEP);
     break;
   case USESKILL_FAIL_SPELLBOOK_PRESERVATION_POINT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SPELLBOOK_PRESERVATION_POINT);
+    PushSkillFailureNotice<49>(MSI_USESKILL_FAIL_SPELLBOOK_PRESERVATION_POINT);
     break;
   case USESKILL_FAIL_SPELLBOOK_READING:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SPELLBOOK_READING);
+    PushSkillFailureNotice<50>(MSI_USESKILL_FAIL_SPELLBOOK_READING);
     break;
   case USESKILL_FAIL_CART:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_CART);
+    PushSkillFailureNotice<51>(MSI_USESKILL_FAIL_CART);
     break;
   case USESKILL_FAIL_NO_MORE_SPELL:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NO_MORE_SPELL);
+    PushSkillFailureNotice<52>(MSI_USESKILL_FAIL_NO_MORE_SPELL);
     break;
   case USESKILL_FAIL_NEED_ITEM: {
     ITEM_INFO item;
@@ -11279,84 +11280,84 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
   case USESKILL_FAIL_NEED_EQUIPPED_WEAPON_CLASS: {
     const int reason = packet->value;
     if (reason == 0x15) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_GUN_GRANADE);
+      PushSkillFailureNotice<53>(MSI_FAIL_NEED_EQUIPPED_GUN_GRANADE);
       return;
     }
     if (reason == 0x11) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_GUN_HANDGUN);
+      PushSkillFailureNotice<54>(MSI_FAIL_NEED_EQUIPPED_GUN_HANDGUN);
       return;
     }
     if (reason == 0x12) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_GUN_RIFLE);
+      PushSkillFailureNotice<55>(MSI_FAIL_NEED_EQUIPPED_GUN_RIFLE);
       return;
     }
     if (reason == 0x14) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_GUN_SHOTGUN);
+      PushSkillFailureNotice<56>(MSI_FAIL_NEED_EQUIPPED_GUN_SHOTGUN);
       return;
     }
     if (reason == 0x13) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_GUN_GATLING);
+      PushSkillFailureNotice<57>(MSI_FAIL_NEED_EQUIPPED_GUN_GATLING);
       return;
     }
     if (reason == 0xB) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_BOW);
+      PushSkillFailureNotice<58>(MSI_FAIL_NEED_EQUIPPED_BOW);
       return;
     }
     if (reason == 0xD || reason == 0xE) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_INSTRUMENT_WHIP);
+      PushSkillFailureNotice<59>(MSI_FAIL_NEED_EQUIPPED_INSTRUMENT_WHIP);
       return;
     }
     if (reason == 4) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_SPEAR);
+      PushSkillFailureNotice<60>(MSI_FAIL_NEED_EQUIPPED_SPEAR);
       return;
     }
     if (reason == 0x16) {
-      PushSkillFailureNotice(MSI_FAIL_NEED_EQUIPPED_SYURIKEN);
+      PushSkillFailureNotice<61>(MSI_FAIL_NEED_EQUIPPED_SYURIKEN);
       return;
     }
     return;
   }
   case USESKILL_FAIL_EL_SUMMON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_EL_SUMMON);
+    PushSkillFailureNotice<62>(MSI_USESKILL_FAIL_EL_SUMMON);
     break;
   case USESKILL_FAIL_RELATIONGRADE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_RELATIONGRADE);
+    PushSkillFailureNotice<63>(MSI_USESKILL_FAIL_RELATIONGRADE);
     break;
   case USESKILL_FAIL_STYLE_CHANGE_FIGHTER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_STYLE_CHANGE_FIGHTER);
+    PushSkillFailureNotice<64>(MSI_USESKILL_FAIL_STYLE_CHANGE_FIGHTER);
     break;
   case USESKILL_FAIL_STYLE_CHANGE_GRAPPLER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_STYLE_CHANGE_GRAPPLER);
+    PushSkillFailureNotice<65>(MSI_USESKILL_FAIL_STYLE_CHANGE_GRAPPLER);
     break;
   case USESKILL_FAIL_DRAGON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_DRAGON);
+    PushSkillFailureNotice<66>(MSI_USESKILL_FAIL_DRAGON);
     break;
   case USESKILL_FAIL_NEER_WALL:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEER_WALL);
+    PushSkillFailureNotice<67>(MSI_USESKILL_FAIL_NEER_WALL);
     break;
   case USESKILL_FAIL_NEED_EXP_1PERCENT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_EXP_1PERCENT);
+    PushSkillFailureNotice<68>(MSI_USESKILL_FAIL_NEED_EXP_1PERCENT);
     break;
   case USESKILL_FAIL_CHORUS_SP_INSUFFICIENT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_CHORUS_SP_INSUFFICIENT);
+    PushSkillFailureNotice<69>(MSI_USESKILL_FAIL_CHORUS_SP_INSUFFICIENT);
     break;
   case USESKILL_FAIL_NEED_EQUIPMENT_KUNAI:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_EQUIPMENT_KUNAI);
+    PushSkillFailureNotice<70>(MSI_USESKILL_FAIL_NEED_EQUIPMENT_KUNAI);
     break;
   case USESKILL_FAIL_SIZE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SIZE);
+    PushSkillFailureNotice<71>(MSI_USESKILL_FAIL_SIZE);
     break;
   case USESKILL_FAIL_TOTARGET_PLAYER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_TOTARGET_PLAYER);
+    PushSkillFailureNotice<72>(MSI_USESKILL_FAIL_TOTARGET_PLAYER);
     break;
   case USESKILL_FAIL_THERE_ARE_NPC_AROUND:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_THERE_ARE_NPC_AROUND);
+    PushSkillFailureNotice<73>(MSI_USESKILL_FAIL_THERE_ARE_NPC_AROUND);
     break;
   case USESKILL_FAIL_NEED_MORE_BULLET:
-    PushSkillFailureNotice(MSI_NEED_MORE_BULLET);
+    PushSkillFailureNotice<74>(MSI_NEED_MORE_BULLET);
     break;
   case USESKILL_FAIL_MAP:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_MAP);
+    PushSkillFailureNotice<75>(MSI_USESKILL_FAIL_MAP);
     break;
   case USESKILL_FAIL_COINS: {
     char text[256];
@@ -11370,10 +11371,10 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     return;
   }
   case USESKILL_FAIL_NEED_SUMMON_SP:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SUMMON_SP_INSUFFICIENT);
+    PushSkillFailureNotice<76>(MSI_USESKILL_FAIL_SUMMON_SP_INSUFFICIENT);
     break;
   case USESKILL_FAIL_SAME_VEND:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_EXIST_STORE_ASSISTANT);
+    PushSkillFailureNotice<77>(MSI_USESKILL_FAIL_EXIST_STORE_ASSISTANT);
     break;
   case USESKILL_FAIL_NEED_BULLETS: {
     g_windowMgr.SendNotice(
@@ -11397,16 +11398,16 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     return;
   }
   case USESKILL_FAIL_NEED_PARTY_LEADER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NOT_PARTY_MASTER);
+    PushSkillFailureNotice<78>(MSI_USESKILL_FAIL_NOT_PARTY_MASTER);
     break;
   case USESKILL_FAIL_NEED_PARTNER_SP:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_ENSEMBLE_PARTYNER);
+    PushSkillFailureNotice<79>(MSI_USESKILL_FAIL_ENSEMBLE_PARTYNER);
     break;
   case USESKILL_FAIL_NEED_WEAPON:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_EQUIPPED_WEAPONE);
+    PushSkillFailureNotice<80>(MSI_USESKILL_FAIL_NEED_EQUIPPED_WEAPONE);
     break;
   case USESKILL_FAIL_NEED_ENERGY_SPHERE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_EMPTY_SOUL_ENERGY);
+    PushSkillFailureNotice<81>(MSI_USESKILL_FAIL_EMPTY_SOUL_ENERGY);
     break;
   case USESKILL_FAIL_MAX_TRAPS: {
     g_windowMgr.SendNotice(
@@ -11416,10 +11417,10 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     return;
   }
   case USESKILL_FAIL_NEED_MAGIC_SPELLBOOK:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_SPELLBOOK_NONE);
+    PushSkillFailureNotice<82>(MSI_USESKILL_FAIL_SPELLBOOK_NONE);
     break;
   case USESKILL_FAIL_AP_INSUFFICIENT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_AP_INSUFFICIENT);
+    PushSkillFailureNotice<83>(MSI_USESKILL_FAIL_AP_INSUFFICIENT);
     break;
   case USESKILL_FAIL_NEED_SERVANT_WEAPON: {
     g_windowMgr.SendNotice(
@@ -11429,50 +11430,50 @@ void CGameMode::ReceiveSkillFailure(const unsigned char* data) {
     return;
   }
   case USESKILL_FAIL_NEED_TWINKLING_GALAXY:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_TWINKLING_GALAXY_AREA);
+    PushSkillFailureNotice<84>(MSI_USESKILL_FAIL_NEED_TWINKLING_GALAXY_AREA);
     break;
   case USESKILL_FAIL_NEED_SOUL_ENGERY:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_SOULCOLLECT);
+    PushSkillFailureNotice<85>(MSI_USESKILL_FAIL_NEED_SOULCOLLECT);
     break;
   case USESKILL_FAIL_NEED_AMULET:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_CHARMS);
+    PushSkillFailureNotice<86>(MSI_USESKILL_FAIL_NEED_CHARMS);
     break;
   case USESKILL_FAIL_NEED_GATLING_SHOTGUT:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_GATLING_OR_SHOTGUN);
+    PushSkillFailureNotice<87>(MSI_USESKILL_FAIL_NEED_GATLING_OR_SHOTGUN);
     break;
   case USESKILL_FAIL_NEED_RIFLE_REVOLVER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_RIFLE_OR_HANDGUN);
+    PushSkillFailureNotice<88>(MSI_USESKILL_FAIL_NEED_RIFLE_OR_HANDGUN);
     break;
   case USESKILL_FAIL_NEED_GLAUNCHER_RIFLE:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_GRANADE_OR_RIFLE);
+    PushSkillFailureNotice<89>(MSI_USESKILL_FAIL_NEED_GRANADE_OR_RIFLE);
     break;
   case USESKILL_FAIL_NEED_GATLING_REVOLVER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_GATLING_OR_HANDGUN);
+    PushSkillFailureNotice<90>(MSI_USESKILL_FAIL_NEED_GATLING_OR_HANDGUN);
     break;
   case USESKILL_FAIL_NEED_SHOTGUN_GLAUNCHER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_SHOTGUN_OR_GRANADE);
+    PushSkillFailureNotice<91>(MSI_USESKILL_FAIL_NEED_SHOTGUN_OR_GRANADE);
     break;
   case USESKILL_FAIL_NEED_SHIELD:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_SHIELD_WEAPON);
+    PushSkillFailureNotice<92>(MSI_USESKILL_FAIL_NEED_SHIELD_WEAPON);
     break;
   case USESKILL_FAIL_TARGET_SHADOW_SPACE:
-    PushSkillFailureNotice(MSI_FAIL_NO_SPACE_BEHIND_THE_TARGET);
+    PushSkillFailureNotice<93>(MSI_FAIL_NO_SPACE_BEHIND_THE_TARGET);
     break;
   case USESKILL_FAIL_CALLHOMUN_INVALID_JOBTYPE:
-    PushSkillFailureNotice(MSI_FAIL_CALLHOMUN_INVALID_JOBTYPE);
+    PushSkillFailureNotice<94>(MSI_FAIL_CALLHOMUN_INVALID_JOBTYPE);
     break;
   case USESKILL_FAIL_CALLHOMUN_OVER_100LEVEL:
-    PushSkillFailureNotice(MSI_FAIL_CALLHOMUN_OVER_100LEVEL);
+    PushSkillFailureNotice<95>(MSI_FAIL_CALLHOMUN_OVER_100LEVEL);
     break;
   case USESKILL_FAIL_STRIPSHADOW_TO_MADO:
-    PushSkillFailureNotice(MSI_FAIL_STRIPSHADOW_TO_MADO_NOTICE);
+    PushSkillFailureNotice<96>(MSI_FAIL_STRIPSHADOW_TO_MADO_NOTICE);
     break;
   case USESKILL_FAIL_NEED_SHOTGUN_GATLING_GLAUNCHER:
-    PushSkillFailureNotice(MSI_USESKILL_FAIL_NEED_SHOTGUN_OR_GATLING_OR_GRANADE);
+    PushSkillFailureNotice<97>(MSI_USESKILL_FAIL_NEED_SHOTGUN_OR_GATLING_OR_GRANADE);
     break;
   case USESKILL_FAIL_UNKNOWN_116:
   case USESKILL_FAIL_UNKNOWN_117:
-    PushSkillFailureNotice(packet->value == 0 ? static_cast<int>(MSI_USESKILL_FAIL_COMMON_MESSAGE) : packet->value);
+    PushSkillFailureNotice<98>(packet->value == 0 ? static_cast<int>(MSI_USESKILL_FAIL_COMMON_MESSAGE) : packet->value);
     break;
   default:
     return;
