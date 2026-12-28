@@ -11566,19 +11566,25 @@ void UISecondPasswordInputWnd::ShuffleKeypad()
 
 namespace {
 #pragma pack(push, 1)
-struct SecondPasswordPacket {
+struct SecondPasswordHeader {
   /* 0000 */ std::int16_t packetType;
   /* 0002 */ std::int32_t accountId;
+};
+
+struct SecondPasswordPacket {
+  /* 0000 */ SecondPasswordHeader header;
   /* 0006 */ char password[4];
 };
 
 struct SecondPasswordChangePacket {
-  /* 0000 */ std::int16_t packetType;
-  /* 0002 */ std::int32_t accountId;
+  /* 0000 */ SecondPasswordHeader header;
   /* 0006 */ char password[4];
   /* 000A */ char newPassword[4];
 };
 #pragma pack(pop)
+
+static_assert(sizeof(SecondPasswordPacket) == 10);
+static_assert(sizeof(SecondPasswordChangePacket) == 14);
 }
 
 // OFFSET: 0x00903230
@@ -11590,10 +11596,10 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
       if (std::strlen(this->currentPassword) == static_cast<std::size_t>(this->passwordLength)) {
         std::atoi(this->currentPassword);
         SecondPasswordPacket packet;
-        packet.packetType = ID_CH_NOT_AVAILABLE_SECOND_PASSWD;
-        packet.accountId = g_session.m_passwordWndAccountId;
+        packet.header.packetType = ID_CH_NOT_AVAILABLE_SECOND_PASSWD;
+        packet.header.accountId = g_session.m_passwordWndAccountId;
         std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.header.packetType), &packet);
         this->DisableButtons();
         break;
       }
@@ -11612,13 +11618,13 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
       switch (this->passwordStage) {
       case PASSWORD_INPUT_CURRENT:
         if (std::strlen(this->currentPassword) == static_cast<std::size_t>(this->passwordLength)) {
-        std::atoi(this->currentPassword);
-        SecondPasswordPacket packet;
-        packet.packetType = ID_CH_SECOND_PASSWD_ACK;
-        packet.accountId = g_session.m_passwordWndAccountId;
-        std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        this->DisableButtons();
+          std::atoi(this->currentPassword);
+          SecondPasswordPacket packet;
+          packet.header.packetType = ID_CH_SECOND_PASSWD_ACK;
+          packet.header.accountId = g_session.m_passwordWndAccountId;
+          std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.header.packetType), &packet);
+          this->DisableButtons();
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
@@ -11659,11 +11665,11 @@ int UISecondPasswordInputWnd::SendMsg(UIWindow* sender, int message, std::intptr
             std::atoi(this->currentPassword);
             std::atoi(this->confirmPassword);
             SecondPasswordChangePacket packet;
-            packet.packetType = ID_CH_EDIT_SECOND_PASSWD;
-            packet.accountId = g_session.m_passwordWndAccountId;
+            packet.header.packetType = ID_CH_EDIT_SECOND_PASSWD;
+            packet.header.accountId = g_session.m_passwordWndAccountId;
             std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
             std::memcpy(packet.newPassword, this->confirmPassword, sizeof(packet.newPassword));
-            GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+            GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.header.packetType), &packet);
             this->DisableButtons();
           } else {
             g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_MISMATCH), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
@@ -11941,10 +11947,10 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       if (std::strlen(this->currentPassword) == static_cast<std::size_t>(this->passwordLength)) {
         std::atoi(this->currentPassword);
         SecondPasswordPacket packet;
-        packet.packetType = ID_CH_NOT_AVAILABLE_SECOND_PASSWD;
-        packet.accountId = g_session.m_passwordWndAccountId;
+        packet.header.packetType = ID_CH_NOT_AVAILABLE_SECOND_PASSWD;
+        packet.header.accountId = g_session.m_passwordWndAccountId;
         std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.header.packetType), &packet);
         this->DisableButtons();
         break;
       }
@@ -11963,13 +11969,13 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
       switch (this->passwordStage) {
       case PASSWORD_INPUT_CURRENT:
         if (std::strlen(this->currentPassword) == static_cast<std::size_t>(this->passwordLength)) {
-        std::atoi(this->currentPassword);
-        SecondPasswordPacket packet;
-        packet.packetType = ID_CH_DELETE_SECOND_PASSWD;
-        packet.accountId = g_session.m_passwordWndAccountId;
-        std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
-        GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
-        this->DisableButtons();
+          std::atoi(this->currentPassword);
+          SecondPasswordPacket packet;
+          packet.header.packetType = ID_CH_DELETE_SECOND_PASSWD;
+          packet.header.accountId = g_session.m_passwordWndAccountId;
+          std::memcpy(packet.password, this->currentPassword, sizeof(packet.password));
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.header.packetType), &packet);
+          this->DisableButtons();
           break;
         }
         g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_4_6), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
@@ -12002,10 +12008,10 @@ int UISecondPasswordEditWnd::SendMsg(UIWindow* sender, int message, std::intptr_
             std::atoi(this->currentPassword);
             std::atoi(this->confirmPassword);
             SecondPasswordPacket packet;
-            packet.packetType = ID_CH_MAKE_SECOND_PASSWD;
-            packet.accountId = g_session.m_passwordWndAccountId;
+            packet.header.packetType = ID_CH_MAKE_SECOND_PASSWD;
+            packet.header.accountId = g_session.m_passwordWndAccountId;
             std::memcpy(packet.password, this->confirmPassword, sizeof(packet.password));
-            GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+            GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.header.packetType), &packet);
             this->DisableButtons();
           } else {
             g_windowMgr.Confirm(LookupMessage(MSI_STORE_PASSWORD_MISMATCH), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
