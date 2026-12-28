@@ -971,8 +971,7 @@ void UIWindowMgr::RetireTransientWindow() {
 // OFFSET: 0x00AAB070
 // FUNCTION: fn_17277
 void UIWindowMgr::RefreshGameSettingOption(int option) {
-  CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI));
-  if (settings) {
+  if (auto* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI))) {
     settings->RefreshOption(option);
   }
 }
@@ -980,8 +979,7 @@ void UIWindowMgr::RefreshGameSettingOption(int option) {
 // OFFSET: 0x00AAB090
 // FUNCTION: fn_17278
 void UIWindowMgr::RefreshGameSettings() {
-  CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI));
-  if (settings) {
+  if (auto* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI))) {
     settings->RefreshOptions();
   }
 }
@@ -989,8 +987,7 @@ void UIWindowMgr::RefreshGameSettings() {
 // OFFSET: 0x00AAB0B0
 // FUNCTION: fn_17279
 void UIWindowMgr::RefreshGameSettingHotkeys() {
-  CUIGameSettingsUI* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI));
-  if (settings) {
+  if (auto* settings = static_cast<CUIGameSettingsUI*>(this->LookupWindow(WID_GAMESETTINGSUI))) {
     settings->RefreshHotkeyLabels();
   }
 }
@@ -1288,8 +1285,7 @@ int UIWindowMgr::ShowWhisperFrom(const char* name, const char* text, int color, 
     g_windowMgr.AddWhisperName(name);
   }
 
-  const auto entry = this->namedWindows.find(name);
-  if (entry != this->namedWindows.end()) {
+  if (const auto entry = this->namedWindows.find(name); entry != this->namedWindows.end()) {
     UIWindow* window = entry->second;
     window->SendMsg(nullptr, UM_ADDCHAT, reinterpret_cast<std::intptr_t>(text), color, 2, 0);
     PromoteWindow(*this, window);
@@ -1342,8 +1338,7 @@ void UIWindowMgr::RefreshFrameSkins() {
 // OFFSET: 0x00A8B840
 // FUNCTION: fn_17124
 void UIWindowMgr::RegisterNamedWindow(std::string name, UIWindow* window) {
-  const auto entry = this->namedWindows.find(name);
-  if (entry == this->namedWindows.end()) {
+  if (const auto entry = this->namedWindows.find(name); entry == this->namedWindows.end()) {
     this->namedWindows[name] = window;
   }
 }
@@ -1396,9 +1391,8 @@ void UIWindowMgr::AddRenderedFront(UIWindow* window) {
 void UIWindowMgr::BroadcastMsg(
   UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4
 ) {
-  const auto end = this->rendered.end();
-  for (auto it = this->rendered.begin(); it != end; ++it) {
-    (*it)->PropagateMsg(sender, message, argument1, argument2, argument3, argument4);
+  for (UIWindow* window : this->rendered) {
+    window->PropagateMsg(sender, message, argument1, argument2, argument3, argument4);
   }
 }
 
@@ -1518,8 +1512,7 @@ void UIWindowMgr::DestroyPersistentWindows() {
 // FUNCTION: fn_17140
 void UIWindowMgr::RemoveSnapRectangle(UIWindow* window) {
   if (g_serviceOptions.Get(TT_WINDOW_SNAP_ON_OFF)) {
-    const auto entry = this->snapRectangles.find(window);
-    if (entry != this->snapRectangles.end()) {
+    if (const auto entry = this->snapRectangles.find(window); entry != this->snapRectangles.end()) {
       this->snapRectangles.erase(entry);
     }
   }
@@ -1528,8 +1521,7 @@ void UIWindowMgr::RemoveSnapRectangle(UIWindow* window) {
 // OFFSET: 0x00A8CDE0
 // FUNCTION: fn_17141
 void UIWindowMgr::ReleaseRetainedWindow(int id) {
-  const auto entry = this->retainedWindows.find(id);
-  if (entry != this->retainedWindows.end()) {
+  if (const auto entry = this->retainedWindows.find(id); entry != this->retainedWindows.end()) {
     this->Schedule(entry->second);
     this->retainedWindows.erase(entry);
   }
@@ -1538,8 +1530,7 @@ void UIWindowMgr::ReleaseRetainedWindow(int id) {
 // OFFSET: 0x00A8CE50
 // FUNCTION: fn_17142
 void UIWindowMgr::UnregisterNamedWindow(std::string name) {
-  const auto entry = this->namedWindows.find(name);
-  if (entry != this->namedWindows.end()) {
+  if (const auto entry = this->namedWindows.find(name); entry != this->namedWindows.end()) {
     this->namedWindows.erase(entry);
   }
 }
@@ -1547,8 +1538,7 @@ void UIWindowMgr::UnregisterNamedWindow(std::string name) {
 // OFFSET: 0x00AAD8E0
 // FUNCTION: fn_17285
 void UIWindowMgr::SendMsgToNamedWindow(const char* name) {
-  const auto entry = this->namedWindows.find(name);
-  if (entry != this->namedWindows.end()) {
+  if (const auto entry = this->namedWindows.find(name); entry != this->namedWindows.end()) {
     this->namedWindows[name]->SendMsg(nullptr, UM_MENU_SELECTED, 0, 0, 0, 0);
   }
 }
