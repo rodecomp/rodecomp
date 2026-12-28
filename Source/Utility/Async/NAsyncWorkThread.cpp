@@ -52,9 +52,9 @@ unsigned NAsyncWorkThread::Run() {
       }
     } else if (ready == WAIT_OBJECT_0 + 1) {
       NAsyncWorkPtr work = this->m_requests->Pop();
-      if (work.Get()) {
-        auto group = work.Get()->GroupKey();
-        if (work.Get()->Execute()) {
+      if (NAsyncWork* request = work.Get()) {
+        auto group = request->GroupKey();
+        if (request->Execute()) {
           this->m_requests->PushFront(work);
         } else {
           this->m_responses->Push(work);
