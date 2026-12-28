@@ -857,8 +857,8 @@ int CSkillAction_SS_AKUMUKESU::GetSkillAttackMotion() {
 // FUNCTION: fn_08751
 void CSkillAction_SS_AKUMUKESU::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_GUMGANG6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL, level / 16);
+    source->LaunchEffect(EF_GUMGANG6, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
+    source->LaunchEffect(EF_BEGINSPELL, level / 16);
   }
 }
 
