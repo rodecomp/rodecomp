@@ -11,7 +11,7 @@
 
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
-template __declspec(noinline) void std::vector<unsigned char>::_Buy_raw(const std::size_t);
+extern template void std::vector<unsigned char>::_Buy_raw(const std::size_t);
 template void std::vector<unsigned char>::_Change_array(unsigned char* const, const std::size_t, const std::size_t);
 extern template void std::string::reserve(std::size_t);
 extern template void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
