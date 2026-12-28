@@ -75,7 +75,6 @@ template std::vector<CSprRes*>::~vector() noexcept;
 template void std::list<CharacterRenderDrawItem>::push_back(const CharacterRenderDrawItem&);
 template std::map<int, SpriteLayerQuad>::_Mybase::~_Tree() noexcept;
 
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>>&) noexcept;
 template __forceinline std::map<int, SpriteLayerResources>::_Mybase::~_Tree() noexcept;
 
 // OFFSET: 0x007D46A0
