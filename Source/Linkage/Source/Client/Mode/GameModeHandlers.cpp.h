@@ -6,7 +6,7 @@ template <>
 inline auto std::_Tree<std::_Tmap_traits<__int64,RodexMail,std::greater<__int64>,std::allocator<std::pair<__int64 const ,RodexMail> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 template <>
 template <>
-__declspec(noinline) inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
+inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std::allocator<std::pair<__int64 const ,__int64> >,0> >::_Find_lower_bound<__int64>(const __int64& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 #include <vector>
 struct SearchStoreResult;
 template <>
@@ -330,4 +330,4 @@ inline auto std::_Tree<std::_Tmap_traits<__int64,__int64,std::less<__int64>,std:
 }
 
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
-template __declspec(noinline) EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();
+extern template EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();

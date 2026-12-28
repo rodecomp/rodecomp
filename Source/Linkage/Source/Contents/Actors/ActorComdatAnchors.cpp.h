@@ -83,3 +83,5 @@ template std::string std::operator+(const std::string&, const std::string&);
 
 #include "UI/Lists/UIListBoxID.h"
 template std::_Tree_find_result<std::map<int, IdListLine>::_Mybase::_Nodeptr> std::map<int, IdListLine>::_Mybase::_Find_lower_bound<int>(const int&) const;
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+template EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();
