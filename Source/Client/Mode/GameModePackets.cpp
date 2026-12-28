@@ -3073,15 +3073,6 @@ void CGameMode::ReceiveActorMessage7(const unsigned char* packet) {
   const std::int64_t value = reinterpret_cast<std::intptr_t>(text);
   actor->SendMsg(nullptr, AM_CHAT, value, 0, 0, 0, 0, 0);
 }
-// OFFSET: 0x00D7AEB0
-// FUNCTION: fn_22194
-__declspec(noinline) void CGameMode::Zc_Start_Baby(const unsigned char*) {
-  this->skillId = TARGET_SELECTION_SKILL_BABY;
-  this->skillAttackRange = 5;
-  this->skillUseLevel = 0;
-  this->skillUseType = SUT_TO_CHARACTER;
-}
-
 // OFFSET: 0x00D7AEE0
 // FUNCTION: fn_22195
 __declspec(noinline) void CGameMode::Zc_Start_Capture(const unsigned char*) {

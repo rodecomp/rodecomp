@@ -3395,3 +3395,12 @@ void CGameMode::ReceiveSearchStoreItemsOld(const unsigned char* packet) {
     window->SendMsg(nullptr, UM_REFRESH, 1, 184, 0, 0);
   }
 }
+
+// OFFSET: 0x00D7AEB0
+// FUNCTION: fn_22194
+void CGameMode::Zc_Start_Baby(const unsigned char*) {
+  this->skillId = TARGET_SELECTION_SKILL_BABY;
+  this->skillAttackRange = 5;
+  this->skillUseLevel = 0;
+  this->skillUseType = SUT_TO_CHARACTER;
+}
