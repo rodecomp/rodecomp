@@ -509,11 +509,6 @@ void UIBarterItemPurchaseWnd::OnCreate(int width, int height) {
   this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
 }
 
-// INLINED
-__forceinline static void PushItem(std::list<ITEM_INFO>& items, const ITEM_INFO& item) {
-  items.push_back(item);
-}
-
 // OFFSET: 0x00843FA0
 // FUNCTION: fn_10563
 int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
@@ -673,7 +668,7 @@ int UIBarterItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_
     this->items.erase(this->items.begin(), this->items.end());
     std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetAllItems();
     for (std::list<BarterMarketItem>::iterator it = items->begin(); it != items->end(); ++it) {
-      PushItem(this->items, it->ToItemInfo());
+      this->items.push_back(it->ToItemInfo());
     }
     this->Invalidate();
     this->UpdateScrollBar();
@@ -758,7 +753,7 @@ int UIBartermarketWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
     this->items.erase(this->items.begin(), this->items.end());
     std::list<BarterMarketItem>* items = g_barterMarketItemMgr->GetItems();
     for (std::list<BarterMarketItem>::iterator it = items->begin(); it != items->end(); ++it) {
-      PushItem(this->items, it->ToItemInfo());
+      this->items.push_back(it->ToItemInfo());
     }
     this->Invalidate();
     this->UpdateScrollBar();
