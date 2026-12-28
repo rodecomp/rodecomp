@@ -1313,35 +1313,37 @@ void UIMyStyleWnd::SaveLikeList() {
       case '\r':
         line = &data[i + 1];
         break;
-      case ':':
+      case ':': {
         data[i] = '\0';
-        if (_mbsstr(reinterpret_cast<const unsigned char*>("characterName"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        const unsigned char* const fieldName = reinterpret_cast<const unsigned char*>(line);
+        if (_mbsstr(reinterpret_cast<const unsigned char*>("characterName"), fieldName) != nullptr) {
           ++i;
           char value[24] = {};
           for (int length = 0; data[i] != '\n' && data[i] != '\r'; ++i, ++length) {
             value[length] += data[i];
           }
           strcpy_s(characterName, sizeof(characterName), value);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("slotNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("slotNum"), fieldName) != nullptr) {
           style.slotNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headPaletteNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headPaletteNum"), fieldName) != nullptr) {
           style.headPaletteNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headStyle"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headStyle"), fieldName) != nullptr) {
           style.headStyle = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyPaletteNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyPaletteNum"), fieldName) != nullptr) {
           style.bodyPaletteNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("topAccNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("topAccNum"), fieldName) != nullptr) {
           style.topAccNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("midAccNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("midAccNum"), fieldName) != nullptr) {
           style.midAccNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bottomAccNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bottomAccNum"), fieldName) != nullptr) {
           style.bottomAccNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("Robe"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("Robe"), fieldName) != nullptr) {
           style.robe = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyStyle"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyStyle"), fieldName) != nullptr) {
           style.bodyStyle = atoi(&data[++i]);
         }
         break;
+      }
       }
     }
     if (data != nullptr) {
@@ -2250,35 +2252,37 @@ void UIMyStyleWnd::LoadLikeList() {
       case '\r':
         line = &data[i + 1];
         break;
-      case ':':
+      case ':': {
         data[i] = '\0';
-        if (_mbsstr(reinterpret_cast<const unsigned char*>("characterName"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        const unsigned char* const fieldName = reinterpret_cast<const unsigned char*>(line);
+        if (_mbsstr(reinterpret_cast<const unsigned char*>("characterName"), fieldName) != nullptr) {
           ++i;
           char value[24] = {};
           for (int length = 0; data[i] != '\n' && data[i] != '\r'; ++i, ++length) {
             value[length] += data[i];
           }
           strcpy_s(characterName, sizeof(characterName), value);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("slotNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("slotNum"), fieldName) != nullptr) {
           style.slotNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headPaletteNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headPaletteNum"), fieldName) != nullptr) {
           style.headPaletteNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headStyle"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("headStyle"), fieldName) != nullptr) {
           style.headStyle = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyPaletteNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyPaletteNum"), fieldName) != nullptr) {
           style.bodyPaletteNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("topAccNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("topAccNum"), fieldName) != nullptr) {
           style.topAccNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("midAccNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("midAccNum"), fieldName) != nullptr) {
           style.midAccNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bottomAccNum"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bottomAccNum"), fieldName) != nullptr) {
           style.bottomAccNum = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("Robe"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("Robe"), fieldName) != nullptr) {
           style.robe = atoi(&data[++i]);
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyStyle"), reinterpret_cast<const unsigned char*>(line)) != nullptr) {
+        } else if (_mbsstr(reinterpret_cast<const unsigned char*>("bodyStyle"), fieldName) != nullptr) {
           style.bodyStyle = atoi(&data[++i]);
         }
         break;
+      }
       }
     }
     if (data != nullptr) {
