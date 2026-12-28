@@ -1,3 +1,4 @@
+#include "UI/Window/UIControl.h"
 #include "Contents/Items/ItemInfo.h"
 #include "UI/RuneSystem/UIRuneSystemWnd.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
@@ -103,6 +104,7 @@
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
 #include "UI/Text/UIStaticText.h"
+#include "UI/Text/UIStaticTextControl.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Shop/PriceCommission.h"
 #include "UI/Shop/PriceColor.h"
@@ -2486,3 +2488,39 @@ void UIRuneSetReWard::OnMouseHover(int, int) {
     tooltip->ShowTooltip(item.DisplayName(0).c_str(), x, y - 10, 0xFFFFFF, 0, 1);
   }
 }
+
+// OFFSET: 0x009F0AE0
+// FUNCTION: fn_14671
+void CUIStaticText::UpdateText() {
+  this->tooltip.clear();
+  if (this->fitText) {
+    this->displayText = this->FitDisplayText(this->geometry.width, this->text.c_str(), this->fontIndex, this->fontHeight, this->bold);
+    if (this->displayText != this->text) {
+      this->tooltip = this->text;
+    }
+  } else {
+    this->displayText = this->text;
+  }
+
+  const SIZE size =
+    this->TextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
+
+  if (this->horizontalAlign == TA_LEFT) {
+    this->textX = 0;
+  } else if (this->horizontalAlign == TA_CENTER) {
+    this->textX = static_cast<int>(std::round(static_cast<float>(this->geometry.width - size.cx) * 0.5f));
+  } else if (this->horizontalAlign == TA_RIGHT) {
+    this->textX = this->geometry.width - size.cx;
+  }
+
+  if (this->verticalAlign == TA_TOP) {
+    this->textY = 0;
+  } else if (this->verticalAlign == TA_CENTER) {
+    this->textY = static_cast<int>(std::round(static_cast<float>(this->geometry.height - size.cy) * 0.5f));
+  } else if (this->verticalAlign == TA_BOTTOM) {
+    this->textY = this->geometry.height - size.cy;
+  }
+
+  this->Invalidate();
+}
+

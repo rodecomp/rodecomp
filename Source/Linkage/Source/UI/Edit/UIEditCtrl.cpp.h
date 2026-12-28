@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include "UI/Window/UIControl.h"
 #include "Contents/Items/ItemInfo.h"
 #include "UI/RuneSystem/UIRuneSystemWnd.h"
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
@@ -119,6 +120,7 @@ constexpr void std::allocator<UIItemTagButton *>::deallocate(UIItemTagButton ** 
 #include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
 #include "UI/Text/UIStaticText.h"
+#include "UI/Text/UIStaticTextControl.h"
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Shop/PriceCommission.h"
 #include "UI/Shop/PriceColor.h"

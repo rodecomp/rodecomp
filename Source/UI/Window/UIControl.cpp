@@ -568,7 +568,7 @@ void CUITab::SelectPage(UIWindow* page) {
       static_cast<CUITabButton*>(child)->SetSelected(false);
     }
   } else {
-    if (button->disabled || (this->onChanging && !this->onChanging(this->current, button))) {
+    if (button->disabled || (this->onChanging && ![this, button]() { return this->onChanging(this->current, button); }())) {
       return;
     }
 
@@ -605,7 +605,7 @@ bool CUITab::SelectIndex(unsigned int index) {
       static_cast<CUITabButton*>(child)->SetSelected(false);
     }
   } else {
-    if (button->disabled || (this->onChanging && !this->onChanging(this->current, button))) {
+    if (button->disabled || (this->onChanging && ![this, button]() { return this->onChanging(this->current, button); }())) {
       return true;
     }
 
@@ -1824,41 +1824,6 @@ void CUIStaticText::OnMouseHover(int x, int y) {
   y = -4;
   this->ToScreen(x, y);
   g_modeMgr.currentMode->ShowTooltip(this->tooltip.c_str(), x, y, 0xFFFFFFFFu, 0, 1);
-}
-
-// OFFSET: 0x009F0AE0
-// FUNCTION: fn_14671
-void CUIStaticText::UpdateText() {
-  this->tooltip.clear();
-  if (this->fitText) {
-    this->displayText = this->FitDisplayText(this->geometry.width, this->text.c_str(), this->fontIndex, this->fontHeight, this->bold);
-    if (this->displayText != this->text) {
-      this->tooltip = this->text;
-    }
-  } else {
-    this->displayText = this->text;
-  }
-
-  const SIZE size =
-    this->TextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
-
-  if (this->horizontalAlign == TA_LEFT) {
-    this->textX = 0;
-  } else if (this->horizontalAlign == TA_CENTER) {
-    this->textX = static_cast<int>(std::round(static_cast<float>(this->geometry.width - size.cx) * 0.5f));
-  } else if (this->horizontalAlign == TA_RIGHT) {
-    this->textX = this->geometry.width - size.cx;
-  }
-
-  if (this->verticalAlign == TA_TOP) {
-    this->textY = 0;
-  } else if (this->verticalAlign == TA_CENTER) {
-    this->textY = static_cast<int>(std::round(static_cast<float>(this->geometry.height - size.cy) * 0.5f));
-  } else if (this->verticalAlign == TA_BOTTOM) {
-    this->textY = this->geometry.height - size.cy;
-  }
-
-  this->Invalidate();
 }
 
 // OFFSET: 0x009F0D40
