@@ -52,7 +52,9 @@ public:
   void SetIngredient(int id);
   void AddMaterial(int id);
   __forceinline bool SelectItem(std::uint32_t identity);
-  __forceinline bool RemoveItem(int itemIndex);
+  bool RemoveItem(int itemIndex);
+  template <int Site>
+  bool RemoveItemPiece(int itemIndex);
 
   /* 00B4 */ UIBitmapButton* closeButton;
   /* 00B8 */ UIBitmapButton* upgradeButton;

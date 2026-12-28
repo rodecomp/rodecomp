@@ -609,6 +609,12 @@ void UILapineUpgradeBox_IngredientInfoWnd::SetItem(std::uint32_t identity) {
 // OFFSET: 0x00605690
 // FUNCTION: fn_50870
 bool UILapineUpgradeBoxWnd::RemoveItem(int itemIndex) {
+  return this->RemoveItemPiece<1>(itemIndex);
+}
+
+// INLINED
+template <int Site>
+bool UILapineUpgradeBoxWnd::RemoveItemPiece(int itemIndex) {
   if (this->item.itemIndex != itemIndex) {
     return false;
   }
@@ -705,7 +711,7 @@ int UILapineUpgradeBoxWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
     }
     break;
   case UM_DECITEM:
-    if (this->item.itemIndex != 0 && this->RemoveItem(a)) {
+    if (this->item.itemIndex != 0 && this->RemoveItemPiece<0>(a)) {
       this->ingredientList->AddIngredient(static_cast<std::uint32_t>(a));
       return 0;
     }
