@@ -108,11 +108,7 @@ bool UIWindowMgr::ProcessDialogKey(int, int key) {
 // OFFSET: 0x00A90D50
 // FUNCTION: fn_52160
 bool UIWindowMgr::ProcessDialogCharacter(int character, int) {
-  if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0) {
-    return false;
-  }
-
-  if (!this->shortCutWnd) {
+  if (g_session.quitBlocked == 0 || g_session.quitAllowed != 0 || !this->shortCutWnd) {
     return false;
   }
 
