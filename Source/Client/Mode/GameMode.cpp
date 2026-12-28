@@ -11142,7 +11142,7 @@ void CGameMode::ShowMonsterTalk(CGameActor* actor, int job, int event, int skill
   if (std::strcmp(text, "") != 0) {
     actor->SendMsg(nullptr, AM_CHAT, reinterpret_cast<int>(text), 0, 0, 0, 0, 0);
     if (!g_serviceOptions.Get(TT_NOTALKMSG_ON_OFF) && !g_serviceOptions.Get(TT_NOTALKMSG2_ON_OFF)) {
-      g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFAFAFA, 0, 0, 0);
+      PushChatNotice(text, 0xFAFAFA, 0);
     }
   }
 }
@@ -11163,7 +11163,7 @@ void PrintTimedChatTrace(const char* format, ...) {
   va_end(arguments);
   char text[1024] = {};
   StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), "%s %s", stamp, message);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0xFF, 0, 0, 0);
+  PushChatNotice(text, 0xFF, 0);
 }
 
 // OFFSET: 0x00CF0DB0
@@ -11174,7 +11174,7 @@ void PrintChatTrace(const char* format, ...) {
   va_start(arguments, format);
   _vsnprintf_s(text, _TRUNCATE, format, arguments);
   va_end(arguments);
-  g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(text), 0x6E96FF, 0, 0, 0);
+  PushChatNotice(text, 0x6E96FF, 0);
 }
 
 #pragma pack(push, 1)
