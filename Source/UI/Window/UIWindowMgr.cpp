@@ -5478,9 +5478,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_EQUIPWND:
     window = this->equipWnd;
     if (window == nullptr) {
-      window = new UIEquipWnd();
-      this->equipWnd = static_cast<UIEquipWnd*>(window);
-      static_cast<UIEquipWnd*>(window)->m_viewOther = 0;
+      UIEquipWnd* equipment = new UIEquipWnd();
+      window = equipment;
+      this->equipWnd = equipment;
+      equipment->m_viewOther = 0;
       window->SetSize(280, 167);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
@@ -6902,9 +6903,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_SKILLLISTWND_SKILLTAB_0:
     if (this->homunculusSkillWnd == nullptr) {
-      window = new UISkillListWnd();
-      this->homunculusSkillWnd = static_cast<UISkillListWnd*>(window);
-      static_cast<UISkillListWnd*>(window)->skillTab = SKILL_LIST_TAB_HOMUNCULUS;
+      UISkillListWnd* skillList = new UISkillListWnd();
+      window = skillList;
+      this->homunculusSkillWnd = skillList;
+      skillList->skillTab = SKILL_LIST_TAB_HOMUNCULUS;
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
@@ -7010,9 +7012,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     break;
   case WID_SKILLLISTWND_SKILLTAB_1:
     if (this->mercenarySkillWnd == nullptr) {
-      window = new UISkillListWnd();
-      this->mercenarySkillWnd = static_cast<UISkillListWnd*>(window);
-      static_cast<UISkillListWnd*>(window)->skillTab = SKILL_LIST_TAB_MERCENARY;
+      UISkillListWnd* skillList = new UISkillListWnd();
+      window = skillList;
+      this->mercenarySkillWnd = skillList;
+      skillList->skillTab = SKILL_LIST_TAB_MERCENARY;
       window->SetSize(280, 120);
       window->Move(CenterOnViewportX(200), ScaleByScreenHeight(200));
       this->AddRendered(window);
@@ -7133,9 +7136,10 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
   case WID_EQUIPWND_VIEWOTHER_1:
     window = this->otherEquipWnd;
     if (window == nullptr) {
-      window = new UIEquipWnd();
-      this->otherEquipWnd = static_cast<UIEquipWnd*>(window);
-      static_cast<UIEquipWnd*>(window)->m_viewOther = 1;
+      UIEquipWnd* equipment = new UIEquipWnd();
+      window = equipment;
+      this->otherEquipWnd = equipment;
+      equipment->m_viewOther = 1;
       window->SetSize(280, 167);
       window->Move(CenterOnViewportX(185), ScaleByScreenHeight(300));
       this->AddRendered(window);
