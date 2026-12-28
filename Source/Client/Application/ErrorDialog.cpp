@@ -32,6 +32,5 @@ int ShowErrorDialog(CRenderSystemBase* renderSystem, const char* text, UINT type
 int ShowErrorDialog(int code) {
   char text[80];
   wsprintfA(text, "%d\n", code);
-  GetRenderSystemHolder()->PrepareErrorDialog();
-  return MessageBoxA(nullptr, text, "Error", MB_OK);
+  return ShowErrorDialog(text, MB_OK);
 }
