@@ -66,28 +66,21 @@ bool C3dGround15::CellRectangle(int column, int row, float* vertices) const {
 }
 
 namespace {
-  // INLINED
-  __forceinline void DrawDecal(
-    const C3dGround15& ground, const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv,
-    float bias
-  ) {
-    struct Point {
-      // INLINED
-      Point() : x(0), y(0), z(0) {
-      }
-
-      float x;
-      float y;
-      float z;
-    };
-    Point vertices[4];
-
-    if (!ground.CellRectangle(column, row, &vertices[0].x)) {
-      return;
+  struct DecalPoint {
+    // INLINED
+    DecalPoint() : x(0), y(0), z(0) {
     }
 
+    float x;
+    float y;
+    float z;
+  };
+
+  // INLINED
+  template <int Site>
+  inline void ClipDecalVertices(int column, int row, DecalPoint* vertices) {
     for (int index = 0; index < 4; ++index) {
-      Point& vertex = vertices[index];
+      DecalPoint& vertex = vertices[index];
       if (column & 1) {
         if (vertices[1].x > vertex.x) {
           vertex.x = (vertices[1].x - vertex.x) * 0.5f + vertex.x;
@@ -104,14 +97,23 @@ namespace {
         vertex.z = vertex.z - (vertex.z - vertices[0].z) * 0.5f;
       }
     }
+  }
 
+  // INLINED
+  template <int Site>
+  inline RenderPrimitive* ProjectDecal(const float* matrix, float bias, DecalPoint* vertices) {
     RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
 
     for (int corner = 0; corner < 4; ++corner) {
       g_renderer->Project(&vertices[corner].x, matrix, primitive->vertices[corner]);
       primitive->vertices[corner].z = primitive->vertices[corner].z - bias;
     }
+    return primitive;
+  }
 
+  // INLINED
+  template <int Site>
+  inline void FinishDecal(RenderPrimitive* primitive, std::uint32_t color, CTexture& texture, const float* uv) {
     const float scaleU = static_cast<float>(texture.ImageWidth()) / static_cast<float>(texture.TextureWidth());
     const float scaleV = static_cast<float>(texture.ImageHeight()) / static_cast<float>(texture.TextureHeight());
 
@@ -130,6 +132,7 @@ namespace {
 
     g_renderer->Submit(primitive, RSF_ALPHA);
   }
+
 }
 
 // OFFSET: 0x00AC3380
@@ -137,7 +140,12 @@ namespace {
 void C3dGround15::DrawCellDecal(
   const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv
 ) const {
-  DrawDecal(*this, matrix, column, row, color, texture, uv, 0.10003052f);
+  DecalPoint vertices[4];
+  if (!this->CellRectangle(column, row, &vertices[0].x)) {
+    return;
+  }
+  ClipDecalVertices<0>(column, row, vertices);
+  FinishDecal<0>(ProjectDecal<0>(matrix, 0.10003052f, vertices), color, texture, uv);
 }
 
 // OFFSET: 0x00AC1710
@@ -150,7 +158,12 @@ void C3dGround::DrawGrid(const float*, int, int, std::uint32_t) const {
 void C3dGround15::DrawGridDecal(
   const float* matrix, int column, int row, std::uint32_t color, CTexture& texture, const float* uv
 ) const {
-  DrawDecal(*this, matrix, column, row, color, texture, uv, 3.0517578e-05f);
+  DecalPoint vertices[4];
+  if (!this->CellRectangle(column, row, &vertices[0].x)) {
+    return;
+  }
+  ClipDecalVertices<1>(column, row, vertices);
+  FinishDecal<1>(ProjectDecal<1>(matrix, 3.0517578e-05f, vertices), color, texture, uv);
 }
 
 // OFFSET: 0x00AC16D0
