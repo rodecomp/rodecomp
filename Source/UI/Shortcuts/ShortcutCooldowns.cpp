@@ -367,30 +367,6 @@ void UIQuickSlotWnd::Paint() {
 // OFFSET: 0x00924A50
 // FUNCTION: fn_12646
 void UIQuickSlotWnd::OnCreate(int, int) {}
-
-// OFFSET: 0x00930610
-// FUNCTION: fn_12686
-void UIQuickSlotWnd::OnLBtnDblClk(int x, int y) {
-  if (static_cast<int>(g_session.m_options.Get(SESSION_OPTION_ACTORINIT_PENDING)) > 0) {
-    return;
-  }
-
-  const int slot = this->SlotAt(x, y);
-  if (slot == -1) {
-    return;
-  }
-
-  AutomaticSkills& automatic = g_session.m_automaticSkills;
-  if (this->m_entries[slot].skill && automatic.Contains(static_cast<std::uint16_t>(this->m_entries[slot].id))) {
-    const int option = automatic.CancelOption(static_cast<std::uint16_t>(this->m_entries[slot].id));
-    g_session.SetOption(option, 1);
-  } else {
-    automatic.DisableAll();
-  }
-
-  this->SendMsg(nullptr, UM_USE_SHORTEN_ITEM, slot, 0, 0, 0);
-}
-
 // OFFSET: 0x00932E80
 // FUNCTION: fn_12718
 void UIQuickSlotWnd::OnProcess() {
