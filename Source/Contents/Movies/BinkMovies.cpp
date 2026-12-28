@@ -181,3 +181,32 @@ bool ITEM_INFO::operator<(const ITEM_INFO& other) const {
   return this->displayName < other.displayName;
 }
 
+
+#include "Client/Session/Session.h"
+
+// OFFSET: 0x00DE3B10
+// FUNCTION: fn_23485
+int CSession::FindShopId(std::string name) {
+  std::string mapName = name;
+  if (mapName.empty()) {
+    mapName = this->m_navigationPlayerMap;
+  }
+
+  const auto found = this->m_nameToId.find(mapName);
+  if (found == this->m_nameToId.end()) {
+    return -1;
+  }
+  return found->second;
+}
+
+// OFFSET: 0x00E006E0
+// FUNCTION: fn_23643
+bool CSession::AddShopName(std::string name, int shopId) {
+  if (this->FindShopId(name) != -1) {
+    return true;
+  }
+
+  this->m_nameToId[name] = shopId;
+  return false;
+}
+
