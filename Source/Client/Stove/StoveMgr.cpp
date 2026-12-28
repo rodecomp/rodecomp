@@ -72,17 +72,7 @@ void CStoveMgr::FetchAllProducts() {
   allParam.SetPageSize(0x7FFFFFFF);
   IAP_FetchProducts(&allParam, OnStoveAllProductsFetched);
   this->WaitForCallback();
-  g_session.ClearInventoryCategoryItems(9);
-  Stove::PCSDK::IAP::StovePCFetchProductParam categoryParam;
-  if (this->m_environment == 2) {
-    categoryParam.SetCategoryId(g_stoveCategoryIdA);
-  } else {
-    categoryParam.SetCategoryId(g_stoveCategoryIdB);
-  }
-  categoryParam.SetPageNumber(1);
-  categoryParam.SetPageSize(0x7FFFFFFF);
-  IAP_FetchProducts(&categoryParam, OnStoveCategoryProductsFetched);
-  this->WaitForCallback();
+  this->FetchCategoryProducts();
 }
 
 // OFFSET: 0x0063F030
