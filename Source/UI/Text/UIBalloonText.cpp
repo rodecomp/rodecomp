@@ -12,12 +12,15 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Text/TextWrapping.h"
 #include "UI/Text/UIBalloonText.h"
+#include "UI/Items/UIEquipmentPropertiesWnd.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
 #include "UI/Text/UINameBalloonText.h"
 #include "Utility/Text/FormatString.h"
 
 #include <algorithm>
 #include <cstdio>
 #include <cstring>
+#include <list>
 #include <string>
 #include <utility>
 
@@ -579,6 +582,20 @@ void UISelectReplayDataWnd::OnCreate(int width, int height) {
     (*text)->SetColor(100, 100, 200);
     this->AddChild(*text);
     ++text;
+  }
+}
+
+// OFFSET: 0x00A0F370
+// FUNCTION: fn_15171
+void CUIEquipmentPropertiesWnd::SetTab(const int& tab) {
+  this->currentTab = tab;
+  std::list<std::string> lines;
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDescriptions(static_cast<int>(this->currentTab), lines);
+
+  if (this->list->data != lines) {
+    auto* listBox = this->list;
+    std::swap(listBox->data, lines);
+    listBox->UpdateScrollBar();
   }
 }
 

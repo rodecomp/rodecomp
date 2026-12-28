@@ -683,20 +683,6 @@ void EquipmentPropertiesWnd::CUIItemEquipmentPropertiesLine::LoadSkin(bool resol
   this->oddRowColor = RGB(red, green, blue);
 }
 
-// OFFSET: 0x00A0F370
-// FUNCTION: fn_15171
-void CUIEquipmentPropertiesWnd::SetTab(const int& tab) {
-  this->currentTab = tab;
-  std::list<std::string> lines;
-  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDescriptions(static_cast<int>(this->currentTab), lines);
-
-  if (this->list->data != lines) {
-    auto* listBox = this->list;
-    std::swap(listBox->data, lines);
-    listBox->UpdateScrollBar();
-  }
-}
-
 // OFFSET: 0x00A0F550
 // FUNCTION: fn_15172
 int CUIEquipmentPropertiesWnd::SendMsg(
