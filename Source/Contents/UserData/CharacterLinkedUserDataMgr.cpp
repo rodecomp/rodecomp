@@ -36,8 +36,7 @@ bool CCharacterLinkedUserDataMgr::Initialize() {
   }
 
   if (!g_characterLinkedUserDataMgr->m_enabled) {
-    delete g_characterLinkedUserDataMgr;
-    g_characterLinkedUserDataMgr = nullptr;
+    Shutdown();
     return false;
   }
 
