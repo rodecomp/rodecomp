@@ -2304,7 +2304,7 @@ void UIRune_Info::SetRune(RuneData* rune) {
 
 // OFFSET: 0x0081F0C0
 // FUNCTION: fn_48868
-__forceinline void UIRuneSet_Info::SetRuneSet(RuneSetData* runeSet) {
+void UIRuneSet_Info::SetRuneSet(RuneSetData* runeSet) {
   if (!runeSet) {
     return;
   }
@@ -2402,7 +2402,47 @@ int UIRuneSystemWnd::SendMsg(
           break;
         }
 
-        this->m_runeSetInfo->SetRuneSet(static_cast<RuneSetData*>(rune));
+        {
+          UIRuneSet_Info* info = this->m_runeSetInfo;
+          RuneSetData* runeSet = static_cast<RuneSetData*>(rune);
+          if (runeSet) {
+            info->m_runeSet = runeSet;
+            UIRuneSystem_ActiveWnd* activeWnd = info->m_activeWnd;
+            activeWnd->m_listId = runeSet->GetActiveType();
+            activeWnd->Invalidate();
+            UIRuneSystem_ActiveWnd* gradeItems = info->m_gradeItems;
+            gradeItems->m_listId = info->m_runeSet->GetGradeValue();
+            gradeItems->Invalidate();
+            info->RefreshDescription();
+            const int slotCount = info->m_runeSet->CountSlots();
+            const int activeCount = info->m_runeSet->CountActiveSlots();
+            for (int index = 0; index < 7; ++index) {
+              if (0 == info->m_runeSet->m_reward.values[0]) {
+                info->m_rewards[index]->SendMsg(info, UM_SETID, RUNE_SET_REWARD_EMPTY, 0, 0, 0);
+              }
+
+              if (index < info->m_runeSet->m_rewardStep) {
+                info->m_rewards[index]->SendMsg(info, UM_SETID, RUNE_SET_REWARD_CLAIMED, static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0);
+              } else if (index == 0) {
+                info->m_rewards[index]->SendMsg(
+                  info, UM_SETID, info->m_runeSet->GetActiveState() ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+                  static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+                );
+              } else if (index == 6) {
+                info->m_rewards[index]->SendMsg(
+                  info, UM_SETID, slotCount == activeCount ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+                  static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+                );
+              } else {
+                info->m_rewards[index]->SendMsg(
+                  info, UM_SETID, index < activeCount ? RUNE_SET_REWARD_CLAIMABLE : RUNE_SET_REWARD_LOCKED,
+                  static_cast<int>(info->m_runeSet->m_reward.values[index + 1]), 0, 0
+                );
+              }
+            }
+            info->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
+          }
+        }
         this->m_runeSetInfo->Invalidate();
         break;
       }
