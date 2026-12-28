@@ -37,49 +37,6 @@ void UIWindowMgr::BroadcastMsg3() {
   }
 }
 
-// OFFSET: 0x00AA7250
-// FUNCTION: fn_17237
-void UIWindowMgr::Destroy(UIWindow* window) {
-  const bool snappingEnabled = g_serviceOptions.Get(TT_WINDOW_SNAP_ON_OFF);
-
-  if (!window) {
-    return;
-  }
-
-  const auto rendered = std::find(this->rendered.begin(), this->rendered.end(), window);
-
-  if (rendered != this->rendered.end()) {
-    if (snappingEnabled) {
-      UIWindow* const key = window;
-      if (g_serviceOptions.Get(TT_WINDOW_SNAP_ON_OFF) != 0) {
-        const auto snap = this->snapRectangles.find(key);
-        if (snap != this->snapRectangles.end()) {
-          this->snapRectangles.erase(snap);
-        }
-      }
-    }
-
-    g_snapMgr.Remove(*rendered);
-    (*rendered)->StoreInfo();
-    delete *rendered;
-
-    this->rendered.erase(rendered);
-    return;
-  }
-
-  for (auto entry = this->overlays.begin(); entry != this->overlays.end(); ++entry) {
-    if (entry->second != window) {
-      continue;
-    }
-
-    entry->second->StoreInfo();
-    delete entry->second;
-
-    this->overlays.erase(entry);
-    return;
-  }
-}
-
 // OFFSET: 0x00AA71E0
 // FUNCTION: fn_17235
 void UIWindowMgr::DismissTransient() {
