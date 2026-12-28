@@ -26,8 +26,7 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 
   return *this;
 }
-template __declspec(noinline) std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>::operator++() noexcept;
-
+extern template std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>& std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<int const,PathNode *>>>,std::_Iterator_base0>::operator++() noexcept; 
 #include <map>
 #include "Contents/Movement/TerrainPathSearch.h"
 #include "Utility/Math/AffineMatrix.h"
