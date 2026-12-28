@@ -2694,11 +2694,7 @@ void CNewCloudKillEffect::OnProcess() {
   for (auto it = this->circleEmitters.begin(); it != this->circleEmitters.end(); ++it) {
     if (now - this->circleResetTime > 5000) {
       CParticle* particle = *it;
-      particle->alpha = 0xFF;
-      particle->angle = 0.0f;
-      particle->elapsedFrames = 60;
-      particle->animationState = 0;
-      particle->InitParticleQuad(particle->vertices);
+      this->ResetCircleParticle(particle);
     }
 
     UpdateCircleParticle(*it);
