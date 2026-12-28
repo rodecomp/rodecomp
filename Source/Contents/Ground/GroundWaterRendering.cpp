@@ -25,14 +25,13 @@ struct WaterVertex : RenderVertex {
 };
 
 // INLINED
-static __forceinline RenderPrimitive* BuildWaterPrimitive(
-  const C3dGround15& ground, GroundCell& cell, const float* matrix, const float* ambient, float middle, float first, float last
+template <int Site>
+static inline bool ProjectWaterVertices(
+  GroundCell& cell, const float* matrix, float middle, float first, float last, WaterVertex* vertices
 ) {
-  WaterVertex vertices[4];
-
   if (!(cell.top->vertices[0].position[1] > middle || cell.top->vertices[1].position[1] > middle ||
         cell.top->vertices[2].position[1] > middle || cell.top->vertices[3].position[1] > middle)) {
-    return nullptr;
+    return false;
   }
 
   cell.corners[0].y = first;
@@ -45,9 +44,14 @@ static __forceinline RenderPrimitive* BuildWaterPrimitive(
   }
 
   if (!((vertices[2].y - vertices[0].y) * (vertices[1].x - vertices[0].x) < (vertices[1].y - vertices[0].y) * (vertices[2].x - vertices[0].x))) {
-    return nullptr;
+    return false;
   }
+  return true;
+}
 
+// INLINED
+template <int Site>
+static inline RenderPrimitive* FillWaterPrimitive(const C3dGround15& ground, const float* ambient, WaterVertex* vertices) {
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   primitive->SetPosition(0, &vertices[0].x);
   primitive->SetPosition(1, &vertices[1].x);
@@ -128,10 +132,11 @@ void C3dGround15::DrawWaterCell(
     middle = first = last = level;
   }
 
-  RenderPrimitive* primitive = BuildWaterPrimitive(*this, cell, matrix, ambient, middle, first, last);
-  if (!primitive) {
+  WaterVertex vertices[4];
+  if (!ProjectWaterVertices<0>(cell, matrix, middle, first, last, vertices)) {
     return;
   }
+  RenderPrimitive* primitive = FillWaterPrimitive<0>(*this, ambient, vertices);
   SetWaterTextureCoordinates(*primitive, column, row, 1.0f);
 
   primitive->depthTest = 1;
@@ -157,10 +162,11 @@ void C3dGround15::DrawLegacyWaterCell(int row, int column, GroundCell& cell, con
     waterLevel[0] = waterLevel[1] = waterLevel[2] = level;
   }
 
-  RenderPrimitive* primitive = BuildWaterPrimitive(*this, cell, matrix, ambient, waterLevel[0], waterLevel[1], waterLevel[2]);
-  if (!primitive) {
+  WaterVertex vertices[4];
+  if (!ProjectWaterVertices<1>(cell, matrix, waterLevel[0], waterLevel[1], waterLevel[2], vertices)) {
     return;
   }
+  RenderPrimitive* primitive = FillWaterPrimitive<1>(*this, ambient, vertices);
   SetWaterTextureCoordinates(*primitive, column, row, 1.0f);
   if (!this->waterTexture) {
     this->UpdateWater();
