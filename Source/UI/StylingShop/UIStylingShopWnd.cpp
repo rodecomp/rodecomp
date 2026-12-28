@@ -23,6 +23,13 @@
 #include <cstring>
 #include <mbstring.h>
 #include "Resource/MSGSTRINGID.h"
+#include "Client/Mode/CMode.h"
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "Contents/Tables/ForbiddenWords.h"
+#include "UI/Shop/UIMerchantShopTitle.h"
+#include "UI/Window/WindowBorder.h"
+#include "UI/Text/ColoredText.h"
 
 // OFFSET: 0x008238A0
 // FUNCTION: fn_49287
@@ -2780,4 +2787,82 @@ void UIDisplayCharacter::SelectPreviousJob() {
     --it;
   }
   this->job = it->first;
+}
+
+// INLINED
+static void SetLabelFont(UIStaticText* label, int family, int height) {
+  label->fontFamily = family;
+  label->fontHeight = height;
+  label->bold = 0;
+  label->italic = 0;
+}
+
+// OFFSET: 0x00864DB0
+// FUNCTION: fn_10918
+int UIMerchantShopTitle::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+  switch (message) {
+  case UM_COMMAND:
+    break;
+
+  case UM_SETINFO: {
+    char* text = reinterpret_cast<char*>(a);
+    if (g_forbiddenWords.Contains(text) == true) {
+      std::string masked = "";
+      g_forbiddenWords.Mask(text, &masked);
+    }
+
+    std::string title(text);
+    const std::size_t end = title.find('\r');
+    if (end != std::string::npos) {
+      title = title.substr(0, end);
+    }
+
+    const char* fitted = title.c_str();
+    this->fontStyle = static_cast<std::int16_t>(b);
+    switch (this->fontStyle) {
+    case TEXT_FONT_STYLE_RIX_LOVEANGEL:
+      SetLabelFont(this->label, 21, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_SQUIRREL:
+      SetLabelFont(this->label, 20, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_NHCGOGO:
+      SetLabelFont(this->label, 22, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_DIARY:
+      SetLabelFont(this->label, 23, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_MINI_HEART:
+      SetLabelFont(this->label, 24, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_FRESHMAN:
+      SetLabelFont(this->label, 25, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_KID:
+      SetLabelFont(this->label, 26, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_MAGIC:
+      SetLabelFont(this->label, 27, 12);
+      break;
+    case TEXT_FONT_STYLE_RIX_JJANGU:
+      SetLabelFont(this->label, 28, 12);
+      break;
+    default:
+      SetLabelFont(this->label, 0, 12);
+      break;
+    }
+    this->label->SetTextFitted(fitted);
+    this->Invalidate();
+    break;
+  }
+
+  case UM_SETNAID:
+    this->ownerAid = a;
+    break;
+
+  default:
+    return UIWindow::SendMsg(sender, message, a, b, c, d);
+  }
+
+  return 0;
 }

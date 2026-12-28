@@ -20,4 +20,3 @@
 #include "UI/Text/UIStaticText.h"
 
 extern template std::string& std::string::operator=(std::string&&) noexcept;
-template __declspec(noinline) std::string& std::string::operator=(std::string&&) noexcept;
