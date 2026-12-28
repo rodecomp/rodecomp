@@ -1833,13 +1833,15 @@ int UITreeView::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::int
       this->parent->SendMsg(this, UM_TEXT_RBTN_UP, a, sender->geometry.x + b, sender->geometry.height / 2 + sender->geometry.y, 0);
     }
     break;
-  case UM_BEGIN_DRAG_BTN:
-    this->dragNode = reinterpret_cast<UITreeNode*>(a);
-    this->selectedNode = reinterpret_cast<UITreeNode*>(a);
+  case UM_BEGIN_DRAG_BTN: {
+    UITreeNode* node = reinterpret_cast<UITreeNode*>(a);
+    this->dragNode = node;
+    this->selectedNode = node;
     if (this->dragNode->draggable == 0) {
       this->dragNode = nullptr;
     }
     break;
+  }
   case UM_MOUSE_HOVER_BTN:
     g_modeMgr.currentMode->SetCursorAction(CURSOR_ACTION_DEFAULT);
     if (this->dragNode && this->dragNode->id != a) {
