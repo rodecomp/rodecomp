@@ -14,6 +14,8 @@
 #include <unordered_map>
 #include <vector>
 
+extern const COLORREF g_equipmentApplyColor;
+
 namespace EquipmentProperties {
   class CEquipmentProperties;
 }
