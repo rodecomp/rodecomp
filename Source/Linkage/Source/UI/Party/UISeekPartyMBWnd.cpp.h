@@ -27,7 +27,7 @@
 #include <map>
 #include <vector>
 
-template __declspec(noinline) std::pair<std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Nodeptr, bool> std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Emplace<std::pair<const int, std::vector<SeekPartyMapEntry>>>(std::pair<const int, std::vector<SeekPartyMapEntry>>&&);
+extern template std::pair<std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Nodeptr, bool> std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Emplace<std::pair<const int, std::vector<SeekPartyMapEntry>>>(std::pair<const int, std::vector<SeekPartyMapEntry>>&&);
 
 template <>
 // OFFSET: 0x00941F20

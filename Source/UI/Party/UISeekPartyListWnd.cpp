@@ -778,3 +778,252 @@ UISeekPartyListWnd::UISeekPartyListWnd()
 // FUNCTION: fn_45683
 UISeekPartyListWnd::~UISeekPartyListWnd() {
 }
+
+namespace {
+#pragma pack(push, 1)
+struct PACKET_CZ_PARTY_BOOKING_REQ_REGISTER {
+  /* 0000 */ short packetType;
+  /* 0002 */ PARTY_BOOKING_DETAIL detail;
+};
+#pragma pack(pop)
+}
+
+// OFFSET: 0x009458B0
+// FUNCTION: fn_12835
+void UISeekPartyMBWnd::LoadRegionMaps() {
+  struct RegionInfo {
+    int id;
+    const char* name;
+  };
+  struct MapInfo {
+    int id;
+    int level;
+    const char* name;
+    int red;
+    int green;
+    int blue;
+  };
+
+  g_session.m_hotkeyScript->HasTable("map_list");
+  std::string unused;
+
+  int regionCount = 2;
+  for (;; ++regionCount) {
+    RegionInfo regionInfo = {};
+    if (g_session.m_hotkeyScript->Call("queryRegionInfo", "d>ds", regionCount, &regionInfo.id, &regionInfo.name)) {
+      if (!regionInfo.name) {
+        break;
+      }
+      this->m_regionCombo->AddOption(regionInfo.name, 0);
+    }
+  }
+
+  g_session.m_hotkeyScript->HasTable("map_list");
+  for (int region = 2; region < regionCount; ++region) {
+    MapInfo mapInfo = {};
+    std::vector<SeekPartyMapEntry> maps;
+    for (int index = 1;; ++index) {
+      if (
+        g_session.m_hotkeyScript->Call(
+          "queryMapInfo", "dd>ddsddd", region, index, &mapInfo.id, &mapInfo.level, &mapInfo.name, &mapInfo.red, &mapInfo.green, &mapInfo.blue
+        )
+      ) {
+        if (!mapInfo.name) {
+          break;
+        }
+        SeekPartyMapEntry option;
+        option.name = mapInfo.name;
+        option.color = RGB(mapInfo.red, mapInfo.green, mapInfo.blue);
+        maps.push_back(SeekPartyMapEntry(option));
+      }
+    }
+    this->m_regionMaps.insert({region, maps});
+  }
+
+  this->m_regionCombo->Select(0);
+  this->SendMsg(this->m_regionCombo, UM_COMBOBOX_SELECTED, 0, 0, 0, 0);
+}
+
+// OFFSET: 0x00945E60
+// FUNCTION: fn_46632
+void UISeekPartyMBWnd::FillMapCombo(int region) {
+  this->m_mapCombo->Clear();
+
+  auto found = this->m_regionMaps.find(region);
+  if (found == this->m_regionMaps.end()) {
+    return;
+  }
+  const std::vector<SeekPartyMapEntry> entries = found->second;
+  for (auto it = entries.begin(), end = entries.end(); it != end; ++it) {
+    SeekPartyMapEntry entry = *it;
+    this->m_mapCombo->AddOption(entry.name.c_str(), entry.color);
+  }
+}
+
+// OFFSET: 0x00939EE0
+// FUNCTION: fn_12756
+int UISeekPartyMBWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
+
+  switch (message) {
+  case UM_COMMAND:
+    switch (a) {
+    case ID_OK: {
+      for (int i = 0; i < 6; ++i) {
+        this->m_registration.detail.job[i] = -1;
+      }
+
+      int count = 0;
+      for (int category = 0; category < 8; ++category) {
+        std::map<unsigned short, UICheckBox*>& checks = this->m_jobChecks[category];
+        auto it = checks.begin();
+        auto end = checks.end();
+        if (it == end) {
+          break;
+        }
+
+        for (; it != end; ++it) {
+          if (it->second->geometry.state) {
+            if (count < 6) {
+              this->m_registration.detail.job[count] = it->first;
+            }
+            ++count;
+          }
+        }
+      }
+
+      if (count == 0) {
+        g_windowMgr.Confirm(LookupMessage(MSI_PARTY_BOOKING_ERR2), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+        break;
+      }
+
+      if (count > 6) {
+        char text[100];
+        std::memset(text, 0, sizeof(text));
+        std::sprintf(text, LookupMessage(MSI_PARTY_BOOKING_ERR3), count);
+        g_windowMgr.Confirm(text, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+        break;
+      }
+
+      std::string level(this->m_levelEdit->Text());
+      for (unsigned int i = 0; i < level.size(); ++i) {
+        if (level[i] < '/' || level[i] > '9') {
+          g_windowMgr.Confirm(LookupMessage(MSI_PARTY_BOOKING_ERR4), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+          return 0;
+        }
+      }
+
+      this->m_registration.detail.level = static_cast<short>(std::atoi(this->m_levelEdit->Text()));
+      g_session.m_partyBookingLevelLimit = this->m_registration.detail.level;
+      const int maximum = g_session.m_maxLevel;
+      if (this->m_registration.detail.level >= 1 && this->m_registration.detail.level <= maximum) {
+        this->m_registration.detail.mapId = static_cast<short>((this->m_region + 1) * 256 | this->m_mapIndex);
+        if (!g_windowMgr.CloseWindow(WID_SEEKPARTYWND)) {
+          PACKET_CZ_PARTY_BOOKING_REQ_REGISTER packet;
+          packet.packetType = ID_CZ_PARTY_BOOKING_REQ_REGISTER;
+          packet.detail = this->m_registration.detail;
+          GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
+        }
+      } else {
+        char text[260];
+        std::memset(text, 0, sizeof(text));
+        const char* format = LookupMessage(MSI_PARTY_BOOKING_ERR5R2);
+        StringFormat(text, sizeof(text), static_cast<std::size_t>(-1), format, maximum);
+        g_windowMgr.Confirm(text, MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
+        break;
+      }
+      break;
+    }
+    case ID_MINI:
+      if (this->m_minimized) {
+        this->Resize(this->geometry.width, this->m_restoreHeight);
+      } else {
+        this->m_restoreHeight = this->geometry.height;
+        this->Resize(this->geometry.width, 17);
+      }
+
+      this->m_minimized = !this->m_minimized;
+      this->Invalidate();
+      break;
+    case ID_CANCEL:
+    case ID_CLOSE:
+      g_windowMgr.CloseWindow(WID_SEEKPARTYMBWND);
+      g_windowMgr.CloseWindow(WID_JOBLISTWND);
+      break;
+    }
+    break;
+  case UM_SETINFO:
+    this->m_saved = reinterpret_cast<SeekPartyMBWndInfo*>(a);
+    if (!this->m_saved->IsValid()) {
+      this->m_saved->Reset();
+    }
+
+    this->Move(this->m_saved->x, this->m_saved->y);
+    this->SendMsg(nullptr, UM_RESIZE, RESIZE_BOTTOM, this->m_saved->width, this->m_saved->height, 0);
+    this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+    break;
+  case UM_COMBOBOX_SELECTED:
+    if (sender == this->m_regionCombo) {
+      this->FillMapCombo(a + 2);
+
+      this->m_region = static_cast<short>(a);
+      this->m_mapCombo->Select(0);
+      this->m_mapIndex = 0;
+    } else if (sender == this->m_mapCombo) {
+      this->m_mapIndex = static_cast<short>(a);
+    } else if (sender == this->m_jobCategoryCombo) {
+      this->ShowJobCategory(a);
+    }
+    break;
+  default:
+    return UIFrameWnd::SendMsg(sender, message, a, b, c, d);
+  }
+
+  return 0;
+}
+
+// OFFSET: 0x00944370
+// FUNCTION: fn_12831
+void UISeekPartyMBWnd::CreateJobChecks() {
+  int counts[8] = {4, 6, 13, 6, 7, 6, 13, 8};
+  int message = 0;
+  int starts[8] = {1, 5, 11, 24, 30, 37, 43, 56};
+
+  for (int i = 0; i < 4; ++i) {
+    UICheckBox* check = new UICheckBox();
+    check->SetSize(110, 12);
+    const int job = i + 1;
+    check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_JOB_ATTACKER + (job - 1)));
+    if (i < 8) {
+      check->Move(54, 99 + i * 25);
+    } else {
+      check->Move(180, 99 + (i - 8) * 25);
+    }
+    check->SetChecked(CHECKBOX_UNCHECKED);
+    check->SetHidden(true);
+    check->m_disabled = 1;
+    this->AddChild(check);
+    this->m_jobChecks[0].insert({job, check});
+  }
+
+  for (int category = 1; category < 8; ++category) {
+    for (int i = 0; i < counts[category]; ++i) {
+      UICheckBox* check = new UICheckBox();
+      check->SetSize(110, 12);
+      check->SetImages("유저인터페이스\\checkbox_1.bmp", "유저인터페이스\\checkbox_0.bmp", LookupMessage(MSI_JOB_SWORDMAN + message));
+      if (i < 8) {
+        check->Move(54, 99 + i * 25);
+      } else {
+        check->Move(180, 99 + (i - 8) * 25);
+      }
+      check->SetChecked(CHECKBOX_UNCHECKED);
+      check->SetHidden(true);
+      check->m_disabled = 1;
+      this->AddChild(check);
+      this->m_jobChecks[category].insert({starts[category] + i, check});
+      ++message;
+    }
+  }
+
+  this->ShowJobCategory(0);
+}
+
