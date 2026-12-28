@@ -1506,24 +1506,6 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterContents(std::stri
   return std::make_pair(true, "good");
 }
 
-// OFFSET: 0x00666A50
-// FUNCTION: fn_05252
-std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string_view name, std::string_view text) {
-  if (m_episodes.empty()) {
-    return std::make_pair(false, "Contents Empty");
-  }
-
-  AdventureGuideEpisode& episode = m_episodes.back();
-  const std::string_view episodeName = m_episodes.back().name;
-  if (name != episodeName) {
-    return FailedResult(FormatOwnedString("[%s] cannot be find", name));
-  }
-
-  auto& values = episode.info.values;
-  values.emplace_back(text.data());
-  return std::make_pair(true, "good");
-}
-
 std::pair<bool, std::string>
 // OFFSET: 0x00666C00
 // FUNCTION: fn_05253
