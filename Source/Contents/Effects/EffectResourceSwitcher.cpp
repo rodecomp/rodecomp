@@ -437,9 +437,9 @@ void CEZ2STREffectEx::Render() {
   }
 
   if (this->alternateRender) {
-    static_cast<CEZ2STRParticle*>(this->emitter)->DrawGround(g_modeMgr.GetGameMode()->camera->frame.view);
+    this->emitter->DrawGround(g_modeMgr.GetGameMode()->camera->frame.view);
   } else {
-    static_cast<CEZ2STRParticle*>(this->emitter)->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
+    this->emitter->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
 
