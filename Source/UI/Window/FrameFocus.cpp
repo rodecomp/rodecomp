@@ -41,11 +41,7 @@ UIWindow* UIWindowMgr::Capture() const {
 // OFFSET: 0x00A96A20
 // FUNCTION: fn_51933
 bool UIWindowMgr::IsDropDownVisible() {
-  if (this->dropDownBoxWnd && this->dropDownBoxWnd->geometry.visible) {
-    return true;
-  }
-
-  return false;
+  return this->dropDownBoxWnd && this->dropDownBoxWnd->geometry.visible;
 }
 
 // OFFSET: 0x00A96A40
@@ -69,9 +65,7 @@ bool UIWindowMgr::IsFirstFocus(UIWindow* value) {
 bool UIWindowMgr::IsHoverParentVisible() {
   if (this->hoverWindow) {
     UIWindow* parent = this->hoverWindow->parent;
-    if (parent && parent != this->chatWnd && parent->geometry.visible) {
-      return true;
-    }
+    return parent && parent != this->chatWnd && parent->geometry.visible;
   }
 
   return false;
