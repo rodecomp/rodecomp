@@ -7463,10 +7463,8 @@ void CGameMode::OpenWordDisplay(CGameActor* actor) {
     return;
   }
 
-  if (!IsAdminAccount(g_session.m_aid)) {
-    if (IsCloaking(actor->GetStateFlags()) || IsHiding(actor->GetStateFlags()) || IsInvisible(actor->GetStateFlags())) {
-      return;
-    }
+  if (!IsAdminAccount(g_session.m_aid) && (IsCloaking(actor->GetStateFlags()) || IsHiding(actor->GetStateFlags()) || IsInvisible(actor->GetStateFlags()))) {
+    return;
   }
 
   UIWordDisplayWnd* window = new UIWordDisplayWnd();
