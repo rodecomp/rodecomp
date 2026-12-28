@@ -64,6 +64,12 @@ inline std::_Tree_temp_node<std::allocator<std::_Tree_node<std::pair<UIWindow* c
   }
 }
 
+enum ControlSurfaceColor : std::uint32_t {
+  CONTROL_SURFACE_CLEAR = 0xFFFF00FF,
+  CONTROL_SURFACE_LIST_ITEM_SELECTED = 0xFFDECE,
+  CONTROL_SURFACE_LIST_ITEM_HIGHLIGHTED = 0xEF9C73,
+};
+
 enum ListItemState : int {
   LIST_ITEM_NORMAL = 0,
   LIST_ITEM_SELECTED = 1,
@@ -259,7 +265,7 @@ void CUIVScrollBar::OnLBtnDown(int, int y) {
 // OFFSET: 0x009F0F00
 // FUNCTION: fn_14684
 void CUITab::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 }
 
 // OFFSET: 0x009F2400
@@ -297,7 +303,7 @@ CUIVThumb::~CUIVThumb() = default;
 // OFFSET: 0x009EE080
 // FUNCTION: fn_14598
 void CUIHThumb::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 
   if (this->resizable) {
     int x = 0;
@@ -412,7 +418,7 @@ void CUIVScrollBar::UpdateThumb() {
 // OFFSET: 0x009F2180
 // FUNCTION: fn_14707
 void CUIVScrollBar::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 
   if (!this->background) {
     return;
@@ -466,7 +472,7 @@ void CUIVScrollBar::SetThumbTooltip(const std::string& text) {
 // OFFSET: 0x009F2280
 // FUNCTION: fn_14708
 void CUIVThumb::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 
   if (this->resizable) {
     int y = 0;
@@ -666,7 +672,7 @@ void CUITabButton::LoadSkin(bool resolveSkin) {
 // OFFSET: 0x009F0780
 // FUNCTION: fn_14665
 void CUIStaticImage::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 
   if (this->image == nullptr) {
     return;
@@ -829,7 +835,7 @@ void CUITitleBar::CloseParent() {
 // OFFSET: 0x009EF860
 // FUNCTION: fn_14649
 void CUIImageButton::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 
   CBitmapRes* image;
   if (this->disabled) {
@@ -1043,7 +1049,7 @@ void CUIVScrollBar::SetHidden(int) {
 // OFFSET: 0x009EDF80
 // FUNCTION: fn_14597
 void CUIHScrollBar::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
 
   if (!this->background) {
     return;
@@ -1174,7 +1180,7 @@ void CUIProgressBar::Paint() {
   if (this->background) {
     this->DrawBitmap(0, 0, this->background, false);
   } else {
-    this->ClearSurface(0xFFFF00FF);
+    this->ClearSurface(CONTROL_SURFACE_CLEAR);
   }
 
   CBitmapRes* bar = this->bar;
@@ -1247,7 +1253,7 @@ void CUIRadioButton::OnLBtnDown(int, int) {
 // OFFSET: 0x009EA1B0
 // FUNCTION: fn_14514
 void CUIPadding::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
   this->FillRegion(0, 0, this->left, this->geometry.height, this->color);
   this->FillRegion(0, 0, this->geometry.width, this->top, this->color);
   this->FillRegion(this->geometry.width - this->right, 0, this->right, this->geometry.height, this->color);
@@ -1493,7 +1499,7 @@ void CUITextViewer::ScrollTo(int position) {
 // OFFSET: 0x009E9400
 // FUNCTION: fn_14503
 void CUIResizer::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
   if (this->image) {
     this->DrawBitmap(0, 0, this->image, false);
   }
@@ -1930,7 +1936,7 @@ void CUITabButton::ResizeToText(int padding) {
 void CUIStaticText::Paint() {
   constexpr int shadowOffset = 1;
   constexpr int outlineVerticalOffset = 1;
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
   if (this->displayText.size() == 0) {
     return;
   }
@@ -1955,7 +1961,7 @@ void CUIStaticText::Paint() {
 // OFFSET: 0x009F1320
 // FUNCTION: fn_14689
 void CUITabButton::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
   if (this->useSkinColors) {
     if (this->orientation == 1) {
       if (this->state == TAB_BUTTON_SELECTED) {
@@ -2111,7 +2117,7 @@ CUIListItem::CUIListItem() : CUIControl(), images(), selected(LIST_ITEM_NORMAL),
 // OFFSET: 0x009F0110
 // FUNCTION: fn_14655
 void CUIListItem::Paint() {
-  this->ClearSurface(0xFFFF00FF);
+  this->ClearSurface(CONTROL_SURFACE_CLEAR);
   if (this->frozen) {
     if (this->disabledImage) {
       this->DrawBitmap(0, 0, this->disabledImage, false);
@@ -2119,10 +2125,10 @@ void CUIListItem::Paint() {
   } else if (!this->images[this->selected]) {
     switch (this->selected) {
     case LIST_ITEM_SELECTED:
-      this->ClearSurface(0xFFDECE);
+      this->ClearSurface(CONTROL_SURFACE_LIST_ITEM_SELECTED);
       break;
     case LIST_ITEM_HIGHLIGHTED:
-      this->ClearSurface(0xEF9C73);
+      this->ClearSurface(CONTROL_SURFACE_LIST_ITEM_HIGHLIGHTED);
       break;
     }
   } else {
