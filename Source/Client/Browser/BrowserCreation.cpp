@@ -36,13 +36,5 @@ bool CWebBrowser::Create(HWND parent, HINSTANCE instance, int width, int height)
   SetParent(this->browserWindow, this->host);
   SetWindowLongA(this->browserWindow, GWL_STYLE, WS_CHILD);
 
-  if (!this->AttachSite()) {
-    return false;
-  }
-
-  if (!this->CreateAddressBar(width, 22)) {
-    return false;
-  }
-
-  return true;
+  return this->AttachSite() && this->CreateAddressBar(width, 22);
 }
