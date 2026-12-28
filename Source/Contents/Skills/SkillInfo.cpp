@@ -1299,22 +1299,14 @@ std::pair<bool, int> CSkillActionMgr::GetSkillAttackMotion(int skillId) {
 // FUNCTION: fn_08410
 bool CSkillActionMgr::KeepSkillAttackMotion(int skillId, int skillMessageType) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  if (!action) {
-    return false;
-  }
-
-  return action->KeepSkillAttackMotion(skillMessageType);
+  return !action ? false : action->KeepSkillAttackMotion(skillMessageType);
 }
 
 // OFFSET: 0x0077B3A0
 // FUNCTION: fn_08411
 bool CSkillActionMgr::IsSkillWithoutMotion(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  if (!action) {
-    return false;
-  }
-
-  return action->IsSkillWithoutMotion();
+  return !action ? false : action->IsSkillWithoutMotion();
 }
 
 // OFFSET: 0x0077B460
@@ -1881,44 +1873,28 @@ void CSkillAction_IQ_BLAZING_FLAME_BLAST::OnSkillEffect(int level, CGameActor* s
 // FUNCTION: fn_08414
 bool CSkillActionMgr::SuppressAttackSkillArrow(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  if (!action) {
-    return false;
-  }
-
-  return action->SuppressAttackSkillArrow();
+  return !action ? false : action->SuppressAttackSkillArrow();
 }
 
 // OFFSET: 0x0077B620
 // FUNCTION: fn_08415
 bool CSkillActionMgr::SuppressSupportSkillArrow(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  if (!action) {
-    return false;
-  }
-
-  return action->SuppressSupportSkillArrow();
+  return !action ? false : action->SuppressSupportSkillArrow();
 }
 
 // OFFSET: 0x0077B6E0
 // FUNCTION: fn_08416
 bool CSkillActionMgr::UseGroundSkillLastFrame(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  if (!action) {
-    return false;
-  }
-
-  return action->UseGroundSkillLastFrame();
+  return !action ? false : action->UseGroundSkillLastFrame();
 }
 
 // OFFSET: 0x0077B7A0
 // FUNCTION: fn_08417
 bool CSkillActionMgr::KeepSkillAttackSpeed(int skillId) {
   std::unique_ptr<CSkillAction> action(this->CreateSkillAction(skillId));
-  if (!action) {
-    return false;
-  }
-
-  return action->KeepSkillAttackSpeed();
+  return !action ? false : action->KeepSkillAttackSpeed();
 }
 
 // OFFSET: 0x0077B860
