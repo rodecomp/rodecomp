@@ -12,13 +12,15 @@ what you tried and the measured result, so nobody repeats it.
 On 2026-12-27 `td improvable` listed no function that still differs, apart from 40 marked
 `// VIRTUALIZED:`, which only maintainers change. There is no open function lead.
 
-These maintainer items come from the 2026-12-24 notes and were not rechecked:
+One maintainer item is open:
 
 | item | what is needed |
 |---|---|
-| Lua `lcode.c` | The notes name it as maintainer-only without details. |
-| Stray `#include` lines copied into linkage preludes | A cleanup batch. Link-safety rules: section 2.6. |
-| Server gate for prelude link errors | Link the full build, or reject a non-inline, non-constexpr `template <>` in `Source/Linkage/*.cpp.h`. |
+| Unneeded and repeated `#include` lines in sources, headers and linkage preludes | A cleanup batch. An include can change inlining (section 2.7), so compare every affected unit and link the full build. |
+
+Two earlier items are closed. All 44 annotated functions of Lua `lcode.c` were exact on 2026-12-27.
+The server now returns batches that define a function twice (LNK2005) or remove the last definition
+of one still in use (LNK2019).
 
 ## 2. Dead ends
 
@@ -96,6 +98,7 @@ contain other changes.
 | fn_07039 `CHitLineEffect::Render` | whole vectors and local count gave no gain | `65f9533ce` |
 | fn_46193 `CMappillarEffect::InitializeParticle` | whole vectors and local count gave no gain | `add74b741` |
 | fn_18903 `CHealSp::OnProcess` | whole vectors and local count gave no gain | `ea75b2afa` |
+| fn_05593 `_Hash::_Find_last<std::string>` | the linker keeps the `SimpleStringMgr` copy, where `_Traits_equal` was inlined; its prelude needs the `noinline` instantiation | `fed01fe9c` |
 
 The full experiment log, with scores and variants per function, is in the older guide:
 `git show d848af600:BYTEMATCHING.md`.
