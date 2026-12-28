@@ -33,7 +33,7 @@ inline auto std::_Tree<std::_Tmap_traits<int,std::vector<SeekPartyMapEntry,std::
 #include <cstdlib>
 #include <cstring>
 
-template __declspec(noinline) std::pair<std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Nodeptr, bool> std::map<int, std::vector<SeekPartyMapEntry>>::_Mybase::_Emplace<std::pair<const int, std::vector<SeekPartyMapEntry>>>(std::pair<const int, std::vector<SeekPartyMapEntry>>&&);
+
 
 template <>
 std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Insert_node(const std::_Tree_id<std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Nodeptr> _Loc, const std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned short,UICheckBox *>>>::_Nodeptr _Newnode) noexcept;
