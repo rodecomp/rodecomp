@@ -102,8 +102,7 @@ bool CAccountLinkedUserDataMgr::Initialize() {
   }
 
   if (!g_accountLinkedUserDataMgr->m_enabled) {
-    delete g_accountLinkedUserDataMgr;
-    g_accountLinkedUserDataMgr = nullptr;
+    Shutdown();
     return false;
   }
 
