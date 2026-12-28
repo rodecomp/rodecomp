@@ -722,12 +722,13 @@ void CUIGroupGraphics::LoadModes() {
 // FUNCTION: fn_15951
 void CUIGroupGraphics::OnAdapterSelect(CUIComboItem* item, const RenderAdapterInfo& adapter) {
   CUIListBoxEx<CUIComboItem, RenderAdapterInfo>* list = this->m_adapterCombo->listBox;
-  if (list->selected >= 0 && list->selected < list->data.size()) {
-    auto node = list->data.begin();
-    std::advance(node, list->selected);
-    this->m_pendingAdapter = *node;
-    this->LoadModes();
+  if (list->selected < 0 || list->selected >= list->data.size()) {
+    return;
   }
+  auto node = list->data.begin();
+  std::advance(node, list->selected);
+  this->m_pendingAdapter = *node;
+  this->LoadModes();
 }
 
 // OFFSET: 0x00A436E0
@@ -762,12 +763,13 @@ void CUIGroupGraphicsAPI::LoadBackends() {
 // FUNCTION: fn_15955
 void CUIGroupGraphicsAPI::OnSelect(CUIComboItem* item, const RenderSystemInfo& backend) {
   CUIListBoxEx<CUIComboItem, RenderSystemInfo>* list = this->m_combo->listBox;
-  if (list->selected >= 0 && list->selected < list->data.size()) {
-    auto node = list->data.begin();
-    std::advance(node, list->selected);
-    this->m_pendingBackend = node->identity;
-    static_cast<CUIGraphicsPage*>(this->parent)->LoadAdapters();
+  if (list->selected < 0 || list->selected >= list->data.size()) {
+    return;
   }
+  auto node = list->data.begin();
+  std::advance(node, list->selected);
+  this->m_pendingBackend = node->identity;
+  static_cast<CUIGraphicsPage*>(this->parent)->LoadAdapters();
 }
 
 // OFFSET: 0x00A436F0
