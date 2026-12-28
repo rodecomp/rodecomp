@@ -376,12 +376,14 @@ std::vector<int> CCashEmotionMgr::FindBaseEmotions(const char* filter) {
 
     for (int emotionId : it->second) {
       const char* name = this->GetBaseEmotionName(emotionId);
-      if (name) {
-        if (std::strstr(name, filter)) {
-          result.push_back(emotionId);
-        } else {
-          others.push_back(emotionId);
-        }
+      if (!name) {
+        continue;
+      }
+
+      if (std::strstr(name, filter)) {
+        result.push_back(emotionId);
+      } else {
+        others.push_back(emotionId);
       }
     }
 
@@ -939,14 +941,16 @@ void CCashEmotionMgr::InsertEmotion(const int packId, const int emotionId, int a
 // OFFSET: 0x0059C4F0
 // FUNCTION: fn_02976
 bool CCashEmotionMgr::PlaySearchedEmotion(const std::string& name) {
-  if (this->m_action) {
-    const std::pair<int, int>* emotion = this->FindSearchEntry(name);
-    if (emotion) {
-      return this->m_action->Execute(emotion->first, emotion->second);
-    }
+  if (!this->m_action) {
+    return false;
   }
 
-  return false;
+  const auto* emotion = this->FindSearchEntry(name);
+  if (!emotion) {
+    return false;
+  }
+
+  return this->m_action->Execute(emotion->first, emotion->second);
 }
 
 // OFFSET: 0x0059BED0
@@ -1293,22 +1297,23 @@ std::string CCashEmotionMgr::UtcTimeText(const __time32_t* time) {
 // FUNCTION: fn_02986
 bool CCashEmotionMgr::UpdatePurchasedPackExpiry() {
   auto* listWnd = g_windowMgr.cashEmotionListWnd;
-  if (listWnd) {
-    for (auto it = this->m_expiry.begin(); it != this->m_expiry.end();) {
-      if (it->second.IsBeforeNow()) {
-        this->RemoveOwnedPack(it->first, false, false);
-        it = this->m_expiry.erase(it);
-      } else {
-        listWnd->UpdateExpiry(it->first, &it->second);
-        ++it;
-      }
-    }
-
-    listWnd->RefreshPackLists();
-    if (this->m_expiry.size() != 0) {
-      return true;
-    }
+  if (!listWnd) {
     return false;
+  }
+
+  for (auto it = this->m_expiry.begin(); it != this->m_expiry.end();) {
+    if (it->second.IsBeforeNow()) {
+      this->RemoveOwnedPack(it->first, false, false);
+      it = this->m_expiry.erase(it);
+    } else {
+      listWnd->UpdateExpiry(it->first, &it->second);
+      ++it;
+    }
+  }
+
+  listWnd->RefreshPackLists();
+  if (this->m_expiry.size() != 0) {
+    return true;
   }
 
   return false;
