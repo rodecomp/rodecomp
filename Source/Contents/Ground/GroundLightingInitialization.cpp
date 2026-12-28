@@ -12,6 +12,7 @@ void C3dGround15::InitializeLighting() {
   // GLOBAL: gl_25590
   static int offsets[5][2] = {{0, 0}, {0, -1}, {0, 1}, {1, 0}, {-1, 0}};
 
+  constexpr int sampleCount = sizeof(offsets) / sizeof(offsets[0]);
   for (int row = 0; row < 2 * this->height; ++row) {
     for (int column = 0; column < 2 * this->width; ++column) {
       const TerrainHeightCell* cell = this->terrain->CellAt(column, row);
@@ -35,7 +36,7 @@ void C3dGround15::InitializeLighting() {
         int greenSum = 0;
         int blueSum = 0;
 
-        for (int i = 0; i < 5; ++i) {
+        for (int i = 0; i < sampleCount; ++i) {
           unsigned char alpha;
           unsigned char sampleRed;
           unsigned char sampleGreen;
@@ -47,10 +48,10 @@ void C3dGround15::InitializeLighting() {
           blueSum += sampleBlue;
         }
 
-        const float alpha = (static_cast<float>(alphaSum) / 5.0f) / 255.0f;
-        red = ((static_cast<float>(redSum) / 5.0f) * 0.0078125f) + alpha;
-        green = ((static_cast<float>(greenSum) / 5.0f) * 0.0078125f) + alpha;
-        blue = ((static_cast<float>(blueSum) / 5.0f) * 0.0078125f) + alpha;
+        const float alpha = (static_cast<float>(alphaSum) / static_cast<float>(sampleCount)) / 255.0f;
+        red = ((static_cast<float>(redSum) / static_cast<float>(sampleCount)) * 0.0078125f) + alpha;
+        green = ((static_cast<float>(greenSum) / static_cast<float>(sampleCount)) * 0.0078125f) + alpha;
+        blue = ((static_cast<float>(blueSum) / static_cast<float>(sampleCount)) * 0.0078125f) + alpha;
         const float first = green > red ? green : red;
         const float largest = blue > first ? blue : first;
 
