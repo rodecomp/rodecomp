@@ -3183,10 +3183,7 @@ int CLuaInstance::GetUInt(unsigned int& value, int index) {
 // FUNCTION: fn_51441
 bool CGameMode::IsCellClear(int x, int y) {
   const TerrainHeightCell* cell = this->scene->terrain->CellAt(x, y);
-  if (cell == nullptr || cell->type == TERRAIN_CELL_CLIFF || cell->type != TERRAIN_CELL_BLOCKED) {
-    return true;
-  }
-  return false;
+  return cell == nullptr || cell->type == TERRAIN_CELL_CLIFF || cell->type != TERRAIN_CELL_BLOCKED;
 }
 
 // OFFSET: 0x00CD6F00
@@ -3314,20 +3311,14 @@ bool CGameMode::IsWithinRange(const int& x1, const int& y1, const int& x2, const
 // FUNCTION: fn_51445
 bool CGameMode::IsWalkableCell(int x, int y) {
   const TerrainHeightCell* cell = this->scene->terrain->CellAt(x, y);
-  if (cell == nullptr || cell->type == TERRAIN_CELL_BLOCKED || cell->type == TERRAIN_CELL_CLIFF) {
-    return false;
-  }
-  return true;
+  return !(cell == nullptr || cell->type == TERRAIN_CELL_BLOCKED || cell->type == TERRAIN_CELL_CLIFF);
 }
 
 // OFFSET: 0x00CD7450
 // FUNCTION: fn_51448
 bool CGameMode::IsUnwalkableCell(int x, int y) {
   const TerrainHeightCell* cell = this->scene->terrain->CellAt(x, y);
-  if (cell == nullptr || cell->type == TERRAIN_CELL_BLOCKED || cell->type == TERRAIN_CELL_CLIFF) {
-    return true;
-  }
-  return false;
+  return cell == nullptr || cell->type == TERRAIN_CELL_BLOCKED || cell->type == TERRAIN_CELL_CLIFF;
 }
 
 // OFFSET: 0x00CD74B0
