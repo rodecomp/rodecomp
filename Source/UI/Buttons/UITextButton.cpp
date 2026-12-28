@@ -38,6 +38,8 @@
 #include "UI/Buttons/UIBitmapButton2.h"
 #include "UI/Buttons/UISlotBmpButton.h"
 #include "UI/Buttons/UIStaticBitmap.h"
+template std::_Tree_find_result<std::_Tree_node<std::pair<const int, IdListLine>, void*>*>
+IdListLineTree::_Find_lower_bound<int>(const int&) const;
 #include "UI/Buttons/UITVBitmapButton.h"
 #include "UI/Buttons/UITVTextButton.h"
 #include "UI/Lists/UIComboBox.h"
