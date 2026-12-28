@@ -20,6 +20,11 @@
 #include <bit>
 #include <cstdint>
 
+enum PrimitiveVertexFormat : DWORD {
+  texturedVertexFormat = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1,
+  lightmappedVertexFormat = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2,
+};
+
 struct LightmappedPrimitiveTextureLess {
   // INLINED
   bool operator()(const LightmappedPrimitive* left, const LightmappedPrimitive* right) const {
@@ -98,11 +103,11 @@ void CRendererDX7::DrawPrimitive(RenderCommand* primitive) {
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
   if (primitive->indexCount > 0) {
     this->device->DrawIndexedPrimitive(
-      type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1, primitive->vertices, primitive->vertexCount, primitive->indices,
+      type, texturedVertexFormat, primitive->vertices, primitive->vertexCount, primitive->indices,
       primitive->indexCount, 0
     );
   } else {
-    this->device->DrawPrimitive(type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1, primitive->vertices, primitive->vertexCount, 0);
+    this->device->DrawPrimitive(type, texturedVertexFormat, primitive->vertices, primitive->vertexCount, 0);
   }
 }
 
@@ -116,11 +121,11 @@ void CRendererDX7::DrawLightmappedPrimitive(LightmappedPrimitive* primitive) {
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
   if (primitive->indexCount > 0) {
     this->device->DrawIndexedPrimitive(
-      type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2, primitive->vertices, primitive->vertexCount, primitive->indices,
+      type, lightmappedVertexFormat, primitive->vertices, primitive->vertexCount, primitive->indices,
       primitive->indexCount, 0
     );
   } else {
-    this->device->DrawPrimitive(type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2, primitive->vertices, primitive->vertexCount, 0);
+    this->device->DrawPrimitive(type, lightmappedVertexFormat, primitive->vertices, primitive->vertexCount, 0);
   }
 }
 
@@ -134,11 +139,11 @@ void CRendererDX7::DrawAuxiliaryPrimitive(LightmappedCommand* primitive) {
   const auto type = static_cast<D3DPRIMITIVETYPE>(primitive->primitiveType);
   if (primitive->indexCount > 0) {
     this->device->DrawIndexedPrimitive(
-      type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2, primitive->vertices, primitive->vertexCount, primitive->indices,
+      type, lightmappedVertexFormat, primitive->vertices, primitive->vertexCount, primitive->indices,
       primitive->indexCount, 0
     );
   } else {
-    this->device->DrawPrimitive(type, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2, primitive->vertices, primitive->vertexCount, 0);
+    this->device->DrawPrimitive(type, lightmappedVertexFormat, primitive->vertices, primitive->vertexCount, 0);
   }
 }
 
@@ -171,7 +176,8 @@ void CRendererDX7::DrawHighAlphaRefQueue() {
 // OFFSET: 0x0055BB50
 // FUNCTION: fn_48990
 void CRendererDX7::DrawNoDepthCustomBlendQueue() {
-  for (auto it = this->noDepthCustomBlendQueue.begin(); it != this->noDepthCustomBlendQueue.end(); ++it) {
+  auto& queue = this->noDepthCustomBlendQueue;
+  for (auto it = queue.begin(); it != queue.end(); ++it) {
     if (RenderCommand* command = it->second) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->SetTextureMode(command->textureMode);
@@ -204,7 +210,8 @@ void CRendererDX7::DrawTopmostQueue() {
 // OFFSET: 0x0055C1B0
 // FUNCTION: fn_45497
 void CRendererDX7::DrawTopmostCustomBlendQueue() {
-  for (auto it = this->topmostCustomBlendQueue.begin(); it != this->topmostCustomBlendQueue.end(); ++it) {
+  auto& queue = this->topmostCustomBlendQueue;
+  for (auto it = queue.begin(); it != queue.end(); ++it) {
     if (RenderCommand* command = *it) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->SetTextureMode(command->textureMode);
@@ -220,7 +227,8 @@ void CRendererDX7::DrawTopmostCustomBlendQueue() {
 // OFFSET: 0x0055B560
 // FUNCTION: fn_51047
 void CRendererDX7::DrawNoDepthAlphaQueue() {
-  for (auto it = this->noDepthAlphaQueue.begin(); it != this->noDepthAlphaQueue.end(); ++it) {
+  auto& queue = this->noDepthAlphaQueue;
+  for (auto it = queue.begin(); it != queue.end(); ++it) {
     RenderCommand* command = it->second;
     this->BindTexture(static_cast<CTextureDX7*>(command->texture));
     command->Draw(this->device);
@@ -286,7 +294,8 @@ void CRendererDX7::DrawPostOpaqueQueue() {
 // FUNCTION: fn_51053
 void CRendererDX7::DrawCustomBlendQueue() {
   this->device->SetTextureStageState(0, D3DTSS_ADDRESS, D3DTADDRESS_WRAP);
-  for (auto it = this->customBlendQueue.begin(); it != this->customBlendQueue.end(); ++it) {
+  auto& queue = this->customBlendQueue;
+  for (auto it = queue.begin(); it != queue.end(); ++it) {
     if (RenderCommand* command = *it) {
       this->BindTexture(static_cast<CTextureDX7*>(command->texture));
       this->SetTextureMode(command->textureMode);
