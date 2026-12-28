@@ -193,14 +193,7 @@ void CGameMode::ReceiveItem1738Add(const unsigned char* data) {
   };
 
   struct ItemAddSlotOptionsPacket {
-    /* 0000 */ std::int16_t id;
-    /* 0002 */ int itemId;
-    /* 0006 */ unsigned char type;
-    /* 0007 */ int amount;
-    /* 000B */ unsigned char identified;
-    /* 000C */ unsigned char damaged;
-    /* 000D */ unsigned char refine;
-    /* 000E */ std::uint32_t cards[4];
+    /* 0000 */ ItemAddSlotPacket item;
     /* 001E */ ItemRandomOptions options;
   };
 #pragma pack(pop)
@@ -253,8 +246,9 @@ void CGameMode::ReceiveItemSlot(const unsigned char* data) {
 // FUNCTION: fn_21642
 void CGameMode::ReceiveItemSlotOptions(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemAddSlotOptionsPacket*>(data);
-  AddExchangePacketItem(packet->itemId, packet->type, packet->amount, packet->identified, packet->damaged,
-                        packet->refine, packet->cards[0], packet->cards[1], packet->cards[2], packet->cards[3],
+  const ItemAddSlotPacket& item = packet->item;
+  AddExchangePacketItem(item.itemId, item.type, item.amount, item.identified, item.damaged,
+                        item.refine, item.cards[0], item.cards[1], item.cards[2], item.cards[3],
                         packet->options);
 }
 
