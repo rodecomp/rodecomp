@@ -611,11 +611,7 @@ void UIMemberListBox::OnMouseHover(int, int y) {
   const int lineHeight = lineHeightRef;
   const unsigned end = this->geometry.height / lineHeight - this->bottomMargin + first;
   const int line = y / lineHeight + first;
-  if (line < first) {
-    return;
-  }
-
-  if (line >= static_cast<int>(std::min(end, count))) {
+  if (line < first || line >= static_cast<int>(std::min(end, count))) {
     return;
   }
 
