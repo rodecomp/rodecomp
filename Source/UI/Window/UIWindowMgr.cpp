@@ -1606,46 +1606,6 @@ void UIWindowMgr::ShowWindowsWithId(int id, unsigned char show) {
   });
 }
 
-namespace {
-
-#pragma pack(push, 1)
-struct ReplaySettingValue {
-  /* 0000 */ ReplayTaggedRecordHeader header;
-  /* 0006 */ int value;
-};
-#pragma pack(pop)
-
-static_assert(sizeof(ReplaySettingValue) == 10);
-
-}
-
-// INLINED
-static std::vector<unsigned char> MakeReplayValue(std::int16_t tag, const int& value) {
-  std::vector<unsigned char> chunk(10, 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-  header->id = tag;
-  header->bytes = sizeof(value);
-  std::memcpy(&reinterpret_cast<ReplaySettingValue*>(chunk.data())->value, &value, sizeof(value));
-  return chunk;
-}
-
-// INLINED
-static std::vector<unsigned char> MakeReplayChunk(int tag, const std::vector<unsigned char>& state) {
-  std::vector<unsigned char> chunk(state.size() + 6, 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-  header->id = static_cast<std::int16_t>(tag);
-  header->bytes = static_cast<int>(state.size());
-  if (state.size()) {
-    std::memcpy(chunk.data() + 6, state.data(), state.size());
-  }
-  return chunk;
-}
-
-// INLINED
-static void AppendReplayChunk(std::vector<unsigned char>& data, const std::vector<unsigned char>& chunk) {
-  data.insert(data.end(), chunk.begin(), chunk.end());
-}
-
 // OFFSET: 0x00AA80A0
 // FUNCTION: fn_17240
 void UIWindowMgr::DrawCenteredBackground() {
@@ -1656,49 +1616,6 @@ void UIWindowMgr::DrawCenteredBackground() {
     int y = (GetRenderSystemHolder()->Height() - height) / 2;
     this->backgroundSurface->Stretch(x, y, this->screenWidth, height);
   }
-}
-
-// OFFSET: 0x00AA8130
-// FUNCTION: fn_17242
-std::vector<unsigned char> UIWindowMgr::SaveReplaySettings() {
-  std::vector<unsigned char> data;
-  AppendReplayChunk(data, []() {
-    std::vector<unsigned char> chunk(6, 0);
-    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-    header->id = REPLAY_CHUNK_SETTINGS_BEGIN;
-    header->bytes = 0;
-    return chunk;
-  }());
-  AppendReplayChunk(data, MakeReplayValue(REPLAY_CHUNK_SETTINGS_DRAG_ALL_ITEMS, this->dragAllItems));
-  AppendReplayChunk(data, []() {
-    std::vector<unsigned char> chunk(6, 0);
-    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-    header->id = REPLAY_CHUNK_SETTINGS_END;
-    header->bytes = 0;
-    return chunk;
-  }());
-  return data;
-}
-
-// OFFSET: 0x00AA8440
-// FUNCTION: fn_17243
-std::vector<unsigned char> UIWindowMgr::SaveReplayReserved() {
-  std::vector<unsigned char> data;
-  AppendReplayChunk(data, []() {
-    std::vector<unsigned char> chunk(6, 0);
-    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-    header->id = REPLAY_CHUNK_RESERVED_BEGIN;
-    header->bytes = 0;
-    return chunk;
-  }());
-  AppendReplayChunk(data, []() {
-    std::vector<unsigned char> chunk(6, 0);
-    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-    header->id = REPLAY_CHUNK_RESERVED_END;
-    header->bytes = 0;
-    return chunk;
-  }());
-  return data;
 }
 
 // OFFSET: 0x00AA8980
@@ -2329,33 +2246,6 @@ int UIWindowMgr::TranslateHotkey(int key, int keyData) {
     std::swap(primary, modifier);
   }
   return HOTKEY_ASSIGN_CHECK_CONFLICT;
-}
-
-// OFFSET: 0x00AA8660
-// FUNCTION: fn_17244
-std::vector<unsigned char> UIWindowMgr::SaveReplayWindows() {
-  std::vector<unsigned char> data;
-  AppendReplayChunk(data, []() {
-    std::vector<unsigned char> chunk(6, 0);
-    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-    header->id = REPLAY_CHUNK_WINDOWS_BEGIN;
-    header->bytes = 0;
-    return chunk;
-  }());
-  for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
-    const unsigned id = static_cast<unsigned>((*it)->geometry.id);
-    if (id <= 10040 && this->policy[id].actions[7]) {
-      AppendReplayChunk(data, MakeReplayChunk((*it)->geometry.id + REPLAY_CHUNK_WINDOW_BASE, (*it)->GetReplayData()));
-    }
-  }
-  AppendReplayChunk(data, []() {
-    std::vector<unsigned char> chunk(6, 0);
-    ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(chunk.data());
-    header->id = REPLAY_CHUNK_WINDOWS_END;
-    header->bytes = 0;
-    return chunk;
-  }());
-  return data;
 }
 
 // OFFSET: 0x00A8C4B0

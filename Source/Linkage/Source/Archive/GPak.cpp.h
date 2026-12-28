@@ -1406,3 +1406,7 @@ template PakHashOf<PakDecryptFunctionMap>::_Range_eraser::~_Range_eraser() noexc
 // OFFSET: 0x00657820
 // FUNCTION: fn_05092
 template PakHashOf<PakArchiveKeyMap>::_Range_eraser::~_Range_eraser() noexcept;
+#include "UI/Window/UIWindowMgr.h"
+#include "Client/Replay/Replay.h"
+#include "UI/Window/UIWindow.h"
+#include "UI/Window/ReplayChunkTag.h"
