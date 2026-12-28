@@ -18,13 +18,11 @@ void UIWindowMgr::RemoveBrowser(HWND window) {
   const auto found = this->browsers.find(window);
   if (found != this->browsers.end()) {
     CWebBrowser* browser = found->second;
-    if (browser) {
-      if (browser == this->specialBrowser) {
-        this->specialBrowser = nullptr;
-      }
-
-      delete browser;
+    if (browser && browser == this->specialBrowser) {
+      this->specialBrowser = nullptr;
     }
+
+    delete browser;
 
     this->browsers.erase(found);
     return;
