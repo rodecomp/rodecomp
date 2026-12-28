@@ -1273,7 +1273,7 @@ UINewChatWnd::~UINewChatWnd() {
 // FUNCTION: fn_12738
 void UISubChatHisWnd::Resize(int width, int height) {
   this->UIFrameWnd::Resize(width, height);
-  this->m_chatBox->Resize(this->geometry.width - 8, this->geometry.height - this->headerHeight - this->m_inputHeight - 4, true);
+  this->ChatBox()->Resize(this->geometry.width - 8, this->geometry.height - this->headerHeight - this->m_inputHeight - 4, true);
   this->m_resizer->Move(this->geometry.width - 15, this->geometry.height - 15);
   this->m_miniButton->Move(this->m_inputWidth + 26, 5);
   this->m_transBox.width = this->geometry.width;
