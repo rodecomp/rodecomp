@@ -236,8 +236,7 @@ int UIClanWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a1, std::int
 // FUNCTION: fn_10635
 void UIClanInfoManageWnd::LoadEmblem() {
   if (g_clanInfo->m_hasClan == true) {
-    char path[256];
-    std::memset(path, 0, sizeof(path));
+    char path[256] = {};
     std::sprintf(path, "유저인터페이스\\clan_system\\clan_emblem%02d.bmp", g_clanInfo->m_clanId);
     this->m_emblem = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
     if (!this->m_emblem) {
