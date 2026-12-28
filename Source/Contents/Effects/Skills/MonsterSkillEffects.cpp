@@ -355,10 +355,7 @@ void CSpriteMableEffect::Open() {
       continue;
     }
 
-    particle->effectId = this->id;
-    particle->columnIndex = i;
-    particle->rowIndex = 0;
-    particle->groupIndex = 1;
+    SetIndices(particle, this->id, 1, i, 0);
     particle->scale = 0.3f;
     particle->alpha = 200;
     particle->animationParameter = static_cast<float>(i) * 2.0943947f;
@@ -422,10 +419,7 @@ void CStemSpearEffect::Open() {
       continue;
     }
 
-    particle->effectId = this->id;
-    particle->columnIndex = i;
-    particle->rowIndex = 0;
-    particle->groupIndex = 1;
+    SetIndices(particle, this->id, 1, i, 0);
     particle->SetSprite("이팩트\\sv_stemspear\\sv_stemspear.spr");
     particle->SetAction("이팩트\\sv_stemspear\\sv_stemspear.act");
 
@@ -739,10 +733,7 @@ void CCylinderEffect::SpawnParticles() {
       continue;
     }
 
-    particle->effectId = this->id;
-    particle->columnIndex = static_cast<int>(i);
-    particle->rowIndex = 0;
-    particle->groupIndex = 1;
+    SetIndices(particle, this->id, 1, static_cast<int>(i), 0);
     particle->InitParticleQuad(particle->vertices);
     particle->angle = 0;
     if (this->id == EF_NIFLHEIM_CAST_CYLINDER) {
@@ -4816,10 +4807,7 @@ void CTunaPartyEffect::Open() {
 
   CSpriteParticle* particle = created;
 
-  particle->effectId = this->id;
-  particle->columnIndex = 1;
-  particle->rowIndex = 0;
-  particle->groupIndex = 1;
+  SetIndices(particle, this->id, 1, 1, 0);
   particle->SetSprite("이팩트\\su_tunaparty\\su_tunaparty.spr");
   particle->SetAction("이팩트\\su_tunaparty\\su_tunaparty.act");
   particle->animationParameter = 0.0f;
@@ -4863,10 +4851,7 @@ void CRootTwistEffect::Open() {
       static_cast<CSpriteParticle*>(CreateSpriteParticle(&this->positionVector, 0x101));
   if (created) {
     CSpriteParticle* particle = created;
-    particle->effectId = this->id;
-    particle->columnIndex = 0;
-    particle->rowIndex = 0;
-    particle->groupIndex = 1;
+    SetIndices(particle, this->id, 1, 0, 0);
     particle->SetSprite("이팩트\\su_sv_roottwist\\su_sv_roottwist.spr");
     particle->SetAction("이팩트\\su_sv_roottwist\\su_sv_roottwist.act");
     particle->renderOptions |= 0x200;
@@ -5215,10 +5200,7 @@ void CSprArrowEffect::Open() {
   }
 
   CSpriteParticle* particle = this->spriteParticle;
-  particle->effectId = this->id;
-  particle->columnIndex = 0;
-  particle->rowIndex = 0;
-  particle->groupIndex = 1;
+  SetIndices(particle, this->id, 1, 0, 0);
   this->spriteParticle->velocity = {0.0f, -10.0f, 0.0f};
   particle = this->spriteParticle;
   particle->position.x = position->x;
