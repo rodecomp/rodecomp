@@ -700,12 +700,7 @@ void UIRuneSetList::SetScrollPosition(int value) {
 // OFFSET: 0x0081F230
 // FUNCTION: fn_10233
 void UIRuneSetList::Select(int index) {
-  const int previous = this->position;
-  const int next = index > this->maximum ? this->maximum : index;
-  this->position = next;
-  if (previous != next) {
-    this->Invalidate();
-  }
+  this->SetScrollPosition(index);
   this->m_selected = index;
   this->Invalidate();
 }
@@ -1956,12 +1951,7 @@ void UIRuneSystemWnd::OnCreate(int, int) {
 // FUNCTION: fn_52270
 void UIRuneSetList::ResetSelection() {
   this->m_selected = -1;
-  const int previous = this->position;
-  const int next = 0 > this->maximum ? this->maximum : 0;
-  this->position = next;
-  if (previous != next) {
-    this->Invalidate();
-  }
+  this->SetScrollPosition(0);
   this->Invalidate();
 }
 
