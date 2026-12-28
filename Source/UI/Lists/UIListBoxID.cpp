@@ -32,11 +32,7 @@ UIListBoxTitle::~UIListBoxTitle() = default;
 // OFFSET: 0x0087B5F0
 // FUNCTION: fn_11244
 void UIComboBoxID::Configure(int x, int y, int width, int height, unsigned char transparent) {
-  this->transparent = transparent;
-  UIWindow::Resize(width, height);
-  this->Move(x, y);
-  this->OnCreate(width, height);
-  this->OnSize(width, height);
+  UIListBoxID::Configure(x, y, width, height, transparent);
 }
 
 // OFFSET: 0x0087B6E0
