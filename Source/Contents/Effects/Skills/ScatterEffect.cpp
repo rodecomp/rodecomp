@@ -36,14 +36,10 @@ void CScatterEffect::InitializeParticle(CSpriteParticle* particle) {
     this->effectLifetime = 300;
     particle->SetSprite("이팩트\\sakura01.spr");
     particle->SetAction("이팩트\\sakura01.act");
-    const int scaleRoll = rand() % 6;
-    particle->scale = static_cast<float>((scaleRoll >= 0 ? scaleRoll : 0) + 22) / 70.0f;
-    const int delayRoll = rand() % 3;
-    particle->frameDelay = static_cast<float>((delayRoll >= 0 ? delayRoll : 0) + 2) * 0.15f;
-    const int spinRoll = rand() % 360;
-    particle->angle = static_cast<float>(spinRoll >= 0 ? spinRoll : 0);
-    const int angleRoll = rand() % 360;
-    const int angle = angleRoll >= 0 ? angleRoll : 0;
+    particle->scale = static_cast<float>(std::ranges::max(rand() % 6, 0) + 22) / 70.0f;
+    particle->frameDelay = static_cast<float>(std::ranges::max(rand() % 3, 0) + 2) * 0.15f;
+    particle->angle = static_cast<float>(std::ranges::max(rand() % 360, 0));
+    const int angle = std::ranges::max(rand() % 360, 0);
     particle->velocity = vector3d{0.0f, 0.0f, 0.0f};
     particle->phaseParameter = angle;
     particle->alpha = 250;
