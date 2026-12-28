@@ -175,8 +175,7 @@ void UISwapEquipmentWnd::DrawCharacter() {
 // OFFSET: 0x0082FD00
 // FUNCTION: fn_51436
 void UISwapEquipmentWnd::DrawSlotIcon(int x, int y, const char* id, unsigned char identified) {
-  char path[128];
-  std::memset(path, 0, sizeof(path));
+  char path[128] = {};
   g_session.IconPath(id, path, identified);
   CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
   if (bitmap) {
