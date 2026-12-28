@@ -1,3 +1,4 @@
+template bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 
 
 // OFFSET: 0x005BEA30
