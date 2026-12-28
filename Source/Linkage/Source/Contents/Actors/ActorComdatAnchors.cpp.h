@@ -259,12 +259,9 @@ inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std:
   return {iterator(_Result.first, _Get_scary()), _Result.second};
 }
 
-template <>
 // OFFSET: 0x00E040C0
 // FUNCTION: fn_23712
-inline constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::resize(const size_type _Newsize, const value_type& _Val) {
-  _Resize(_Newsize, _Val);
-}
+template void std::vector<std::string>::resize(size_type, const std::string&);
 
 #include <memory>
 #include "Render/DX7/SurfaceDX7.h"
@@ -405,3 +402,36 @@ template <>
 constexpr void std::allocator<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *> >::deallocate(std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *>* const _Ptr, const size_t _Count) {
   std::_Deallocate<std::_New_alignof<std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *>>>(_Ptr, sizeof(std::_List_node<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,NRecycleObjectPoolInter *>,void *>) * _Count);
 }
+
+template std::string& std::string::assign(std::string&&) noexcept;
+template std::pair<std::string, std::vector<std::string>>::pair(std::string&, std::vector<std::string>&);
+template std::map<unsigned, const char*>::iterator std::map<unsigned, const char*>::_Mybase::find(const unsigned&);
+template std::map<int, EnchantPerfectInfo>::iterator std::map<int, EnchantPerfectInfo>::_Mybase::find(const int&);
+
+#include <deque>
+#include <string_view>
+template void std::deque<std::uint32_t>::pop_front() noexcept;
+template std::list<std::string>::const_iterator std::find<std::list<std::string>::const_iterator, std::string_view>(std::list<std::string>::const_iterator, const std::list<std::string>::const_iterator, const std::string_view&);
+
+#include "Resource/Models/ModelResource.h"
+template void std::vector<ModelTextureKey>::_Change_array(ModelTextureKey* const, const std::size_t, const std::size_t);
+
+#include "Script/MiniMapPosition.h"
+template std::_Tree_find_result<std::map<std::string, MiniMapPosition>::_Mybase::_Nodeptr> std::map<std::string, MiniMapPosition>::_Mybase::_Find_lower_bound<std::string>(const std::string&) const;
+template MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
+
+#include "UI/Cooldowns/CooldownState.h"
+template std::_Tree<std::_Tmap_traits<unsigned, CooldownEdge, std::less<unsigned>, std::allocator<std::pair<const unsigned, CooldownEdge>>, false>>::~_Tree() noexcept;
+
+#include "UI/SkillDelayInfo/SkillDelayInfo.h"
+template void std::_List_node<SkillDelayInfo::CDelayItemData, void*>::_Free_non_head(std::allocator<std::_List_node<SkillDelayInfo::CDelayItemData, void*>>&, std::_List_node<SkillDelayInfo::CDelayItemData, void*>*) noexcept;
+
+#include "UI/Quest/UIRenewQuestUI.h"
+template void CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectItem(CUIListItem*);
+
+#include <jsoncons/json.hpp>
+template <>
+jsoncons::detail::string_wrapper<char, std::allocator<char>>::~string_wrapper() noexcept;
+template <>
+jsoncons::detail::tagged_string_wrapper<unsigned char, std::allocator<char>>::~tagged_string_wrapper() noexcept;
+template jsoncons::json& jsoncons::json::at(const jsoncons::json::string_view_type&);
