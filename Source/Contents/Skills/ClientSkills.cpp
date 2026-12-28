@@ -641,33 +641,6 @@ std::int64_t CSession::FindSummonMaxHp(std::int64_t key) const {
   return -1;
 }
 
-// INLINED
-static inline void SplitDate(const __time32_t& time, std::int16_t& year, std::int16_t& month, std::int16_t& day) {
-  const std::tm local = *_localtime32(&time);
-  year = static_cast<std::int16_t>(local.tm_year + 1900);
-  month = static_cast<std::int16_t>(local.tm_mon + 1);
-  day = static_cast<std::int16_t>(local.tm_mday);
-}
-
-// OFFSET: 0x00E06FD0
-// FUNCTION: fn_23738
-void CSession::UpdateAchievementRecord(const AchievementRecordPacket& packet) {
-  auto found = this->achievements.find(packet.id);
-  if (found != this->achievements.end()) {
-    found->second.completed = packet.completed;
-    std::memcpy(found->second.objectives, packet.objectives, sizeof(found->second.objectives));
-    found->second.completedAt = packet.completedAt;
-    found->second.rewarded = packet.rewarded;
-    found->second.SplitDate(packet.completedAt, found->second.year, found->second.month, found->second.day);
-    return;
-  }
-
-  SessionRecord6144 record(packet);
-  __time32_t time = record.completedAt > 0 ? record.completedAt : 0;
-  ::SplitDate(time, record.year, record.month, record.day);
-  this->achievements.insert(std::make_pair(packet.id, record));
-}
-
 // OFFSET: 0x00E08A00
 // FUNCTION: fn_23769
 int CSession::GetBeginEffectId(int skillId) const {
