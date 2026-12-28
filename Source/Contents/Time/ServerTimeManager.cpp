@@ -30,9 +30,8 @@ void ServerTimeManager::AddOffset(const std::chrono::seconds& seconds, const std
   this->offset += seconds + minutes + hours;
   this->now += this->offset;
 
-  const std::time_t time = std::chrono::system_clock::to_time_t(this->now);
   std::tm local;
-  if (localtime_s(&local, &time) == 0) {
+  if (this->GetLocalTime(&local)) {
     this->year = local.tm_year + 1900;
     this->month = local.tm_mon + 1;
     this->day = local.tm_mday;
@@ -157,9 +156,8 @@ void ServerTimeManager::Update() {
   this->now = std::chrono::system_clock::now();
   this->now += this->offset;
 
-  const std::time_t seconds = std::chrono::system_clock::to_time_t(this->now);
   std::tm local;
-  if (localtime_s(&local, &seconds) == 0) {
+  if (this->GetLocalTime(&local)) {
     this->year = local.tm_year + 1900;
     this->month = local.tm_mon + 1;
     this->day = local.tm_mday;
