@@ -70,7 +70,8 @@ void CGlassWall::OpenScreenEffect() {
   this->effect->SetSourceActor(this->sourceActor);
   {
     CEffect* effect = this->effect;
-    for (int i = 0; i < 3; ++i) {
+    constexpr int coordinateCount = sizeof(effect->position) / sizeof(effect->position[0]);
+    for (int i = 0; i < coordinateCount; ++i) {
       effect->position[i] = this->position[i];
     }
   }
