@@ -1004,28 +1004,6 @@ static void MoveWindowToScreenPosition(UIWindow* window, int x, int y) {
   window->Move(static_cast<unsigned>(x) - parentX, static_cast<unsigned>(y) - parentY);
 }
 
-// INLINED
-static __forceinline bool
-MoveWindowHorizontally(bool canMoveLeft, bool canMoveRight, int left, int right, std::function<void()> moveLeft, std::function<void()> moveRight) {
-  if (!canMoveLeft && !canMoveRight) {
-    return false;
-  }
-
-  if (canMoveLeft) {
-    if (canMoveRight) {
-      if (left > right) {
-        moveRight();
-        return true;
-      }
-      moveLeft();
-      return true;
-    }
-    moveLeft();
-    return true;
-  }
-  moveRight();
-  return true;
-}
 
 // OFFSET: 0x00A7AB50
 // FUNCTION: fn_45626
@@ -1073,7 +1051,26 @@ bool UIWindow::CalculateUIPosNearSide(UIWindow* anchor) {
   };
   const WindowActionRunner runWindowAction{};
   if (nearestHorizontal < nearestVertical) {
-    if (MoveWindowHorizontally(left > 0, right > 0, left, right, moveLeftAction, moveRightAction)) {
+    if (([&](bool canMoveLeft, bool canMoveRight, int left, int right, std::function<void()> moveLeft, std::function<void()> moveRight) -> bool {
+  if (!canMoveLeft && !canMoveRight) {
+    return false;
+  }
+
+  if (canMoveLeft) {
+    if (canMoveRight) {
+      if (left > right) {
+        moveRight();
+        return true;
+      }
+      moveLeft();
+      return true;
+    }
+    moveLeft();
+    return true;
+  }
+  moveRight();
+  return true;
+  })(left > 0, right > 0, left, right, moveLeftAction, moveRightAction)) {
       return true;
     }
     return runWindowAction(canMoveAbove, canMoveBelow, top, bottom, moveAboveAction, moveBelowAction);
@@ -1081,7 +1078,26 @@ bool UIWindow::CalculateUIPosNearSide(UIWindow* anchor) {
   if (runWindowAction(canMoveAbove, canMoveBelow, top, bottom, moveAboveAction, moveBelowAction)) {
     return true;
   }
-  return MoveWindowHorizontally(left > 0, right > 0, left, right, moveLeftAction, moveRightAction);
+  return ([&](bool canMoveLeft, bool canMoveRight, int left, int right, std::function<void()> moveLeft, std::function<void()> moveRight) -> bool {
+  if (!canMoveLeft && !canMoveRight) {
+    return false;
+  }
+
+  if (canMoveLeft) {
+    if (canMoveRight) {
+      if (left > right) {
+        moveRight();
+        return true;
+      }
+      moveLeft();
+      return true;
+    }
+    moveLeft();
+    return true;
+  }
+  moveRight();
+  return true;
+  })(left > 0, right > 0, left, right, moveLeftAction, moveRightAction);
 }
 
 // OFFSET: 0x00A81A30
