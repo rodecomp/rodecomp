@@ -443,13 +443,11 @@ void UINavigationWnd::RefreshRouteList() {
 
   if (g_navigationManager.GetSelectedNode() == -1) {
     if (g_navigationManager.GetRouteFlag()) {
-      this->m_routePanel->SetLineColor(nodeCount, 1);
-      this->m_routePanel->Invalidate();
+      this->SetSearchLineColor(nodeCount, 1);
     }
   } else {
     const int selected = g_navigationManager.GetSelectedNode();
-    this->m_routePanel->SetLineColor(selected, 1);
-    this->m_routePanel->Invalidate();
+    this->SetSearchLineColor(selected, 1);
   }
 }
 
