@@ -985,15 +985,17 @@ void CNavigationManager::ResetCurrentTarget() {
 // OFFSET: 0x00B94E90
 // FUNCTION: fn_19570
 void CNavigationManager::CheckArrival(int cellX, int cellY) {
-  if (this->viewMode == NAVIGATION_VIEW_ROUTE) {
-    if (g_windowMgr.navigationWnd != nullptr) {
-      g_windowMgr.navigationWnd->Invalidate();
-    }
-    if (this->routeFlag) {
-      const std::pair<int, int> cell = this->data.GetCell();
-      if (std::abs(cell.first - cellX) <= 5 && std::abs(cell.second - cellY) <= 5) {
-        this->CancelRoute();
-      }
+  if (this->viewMode != NAVIGATION_VIEW_ROUTE) {
+    return;
+  }
+
+  if (g_windowMgr.navigationWnd != nullptr) {
+    g_windowMgr.navigationWnd->Invalidate();
+  }
+  if (this->routeFlag) {
+    const std::pair<int, int> cell = this->data.GetCell();
+    if (std::abs(cell.first - cellX) <= 5 && std::abs(cell.second - cellY) <= 5) {
+      this->CancelRoute();
     }
   }
 }
@@ -2267,7 +2269,7 @@ std::vector<char> CNavigationManager::WriteStates() {
     reinterpret_cast<NaviStateDataRecord*>(buffer.data() + offset)->y = it->cell.second;
     const int length = static_cast<int>(it->name.size());
     reinterpret_cast<NaviStateDataRecord*>(buffer.data() + offset)->nameLength = length;
-    offset += 0x20;
+    offset += sizeof(NaviStateDataRecord);
     if (length > 0) {
       std::memcpy(buffer.data() + offset, it->name.c_str(), length);
       offset += length;
