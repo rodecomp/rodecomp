@@ -218,16 +218,16 @@ EfstActionMessage CEfstAction_IG_GUARDIAN_SHIELD::GetEfstEndMessage() {
 // FUNCTION: fn_08596
 void CSkillAction_IG_HOLY_SHIELD::OnSkillCast(int level, CGameActor* source) {
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_holy_shield_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_holy_shield_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 
   effects = g_effectMgr;
-  effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_holy_shield_cast_bottom"),
-                          vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_holy_shield_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -297,16 +297,16 @@ void CSkillAction_IG_JUDGEMENT_CROSS::OnSkillCast(int level, CGameActor* source)
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 
   effects = g_effectMgr;
-  effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_cast_bottom"),
-                          vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_judgement_cross_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -356,9 +356,9 @@ void CSkillAction_IG_OVERSLASH::OnSkillCast(int level, CGameActor* source) {
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_overslash_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_overslash_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -391,16 +391,16 @@ void CSkillAction_IG_REBOUND_SHIELD::OnSkillCast(int level, CGameActor* source) 
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_rebound_shield_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_rebound_shield_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 
   effects = g_effectMgr;
-  effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_rebound_shield_cast_bottom"),
-                          vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_rebound_shield_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -510,9 +510,9 @@ void CSkillAction_IG_RADIANT_SPEAR::OnSkillCast(int level, CGameActor* source) {
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("radiant_spear_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("radiant_spear_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -549,9 +549,9 @@ void CSkillAction_IG_IMPERIAL_PRESSURE::OnSkillCast(int level, CGameActor* sourc
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("imperal_pressure_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("imperal_pressure_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -586,9 +586,9 @@ int CSkillAction_IG_SHIELD_SHOOTING::GetSkillAttackMotion() {
 // FUNCTION: fn_08632
 void CSkillAction_IG_SHIELD_SHOOTING::OnSkillCast(int level, CGameActor* source) {
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shield_shooting_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("shield_shooting_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -634,16 +634,16 @@ void CSkillAction_IG_ATTACK_STANCE::OnSkillCast(int level, CGameActor* source) {
   effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast_start"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 
   effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level - 100);
   }
 
   effects = g_effectMgr;
-  effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast_bottom"),
-                          vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_attack_stance_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level - 100);
   }
 }
@@ -712,16 +712,16 @@ void CSkillAction_IG_GUARD_STANCE::OnSkillCast(int level, CGameActor* source) {
   effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast_start"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
 
   effects = g_effectMgr;
-  CEffect* effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast"),
-                                   vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level - 100);
   }
 
   effects = g_effectMgr;
-  effect = effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast_bottom"),
-                          vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_guard_stance_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level - 100);
   }
 }
@@ -944,15 +944,15 @@ void CSkillAction_IG_CROSS_RAIN::OnSkillCast(int level, CGameActor* source) {
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect =
-    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
   effects = g_effectMgr;
-  effect =
-    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_cross_rain_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
@@ -981,16 +981,15 @@ void CSkillAction_IG_GRAND_JUDGEMENT::OnSkillCast(int level, CGameActor* source)
   }
 
   CEffectMgr* effects = g_effectMgr;
-  CEffect* effect =
-    effects->Spawn(source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0);
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_cast"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
   effects = g_effectMgr;
-  effect = effects->Spawn(
-    source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
-  );
-  if (effect) {
+  if (CEffect* effect = effects->Spawn(
+        source->render.accountId, CEZ2STREffectMgr::GetInstance()->EffectId("new_grand_judgement_cast_bottom"), vector3d{0.0f, 0.0f, 0.0f}, 0, -1, 0, 0
+      )) {
     effect->SetLifeTime(level);
   }
 }
