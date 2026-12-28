@@ -244,4 +244,4 @@ void std::_List_node<SelectPackageItemBox::CTabInfoData,void *>::_Free_non_head<
   }
 }
 
-
+template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;

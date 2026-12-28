@@ -123,7 +123,8 @@ extern template void std::vector<unsigned int>::_Change_array(unsigned int* cons
 
 using ThreadIdIterator = std::_List_unchecked_const_iterator<std::_List_val<std::_List_simple_types<DWORD>>, std::_Iterator_base0>;
 template __forceinline void std::fill(ThreadIdIterator* const, ThreadIdIterator* const, const ThreadIdIterator&);
-template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+template <>
+bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 template NEO_PACKAGEITEM::CNeoPackageItemMgr* Singleton<NEO_PACKAGEITEM::CNeoPackageItemMgr>::GetInstance();
 template NEO_PACKAGEITEM::CPaidPackageItemMgr* Singleton<NEO_PACKAGEITEM::CPaidPackageItemMgr>::GetInstance();
