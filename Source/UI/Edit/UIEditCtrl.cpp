@@ -539,11 +539,7 @@ void UIEditCtrl::TextColor(int red, int green, int blue, std::uint32_t secondary
 // OFFSET: 0x00856EB0
 // FUNCTION: fn_10756
 void UIEditCtrl3::DrawBlinkingCaret(const std::uint32_t& color) {
-  if (1 == timeGetTime() / 500 % 2) {
-    return;
-  }
-
-  if (g_windowMgr.IsHoverOnWindow01C8Button() && !g_windowMgr.inputSuggestionsEnabled) {
+  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsHoverOnWindow01C8Button() && !g_windowMgr.inputSuggestionsEnabled)) {
     return;
   }
 
