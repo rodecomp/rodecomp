@@ -25,8 +25,8 @@ public:
   void Refresh(int first);
   void Next();
   void SetIndex(int index);
-  __forceinline void Activate(CashEmotionData* data);
-  __forceinline void SetPiece(UICashEmotionPiece* piece, int index);
+  void Activate(CashEmotionData* data);
+  void SetPiece(UICashEmotionPiece* piece, int index);
 
   CashEmotionData* GetSelectedEmotion();
   void EnablePrevious(int enabled);

@@ -1331,12 +1331,41 @@ void UICashEmotionMiniWnd::Previous() {
 // OFFSET: 0x007C92B0
 // FUNCTION: fn_09430
 void UICashEmotionMiniWnd::Refresh(int first) {
-  this->SetPiece(this->m_pieces[0], first);
-  this->SetPiece(this->m_pieces[1], first + 1);
-  this->SetPiece(this->m_pieces[2], first + 2);
+  [this](UICashEmotionPiece* piece, int index) {
+    if (piece) {
+      if (this->m_selected) {
+        CashEmotionEntry entry = this->m_selected->Get(index);
+        const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
+        piece->Set(entry.packId, entry.emotionId, false, false, !owned);
+      } else {
+        piece->Set(-1, -1, false, false, false);
+      }
+    }
+  }(this->m_pieces[0], first);
+  [this](UICashEmotionPiece* piece, int index) {
+    if (piece) {
+      if (this->m_selected) {
+        CashEmotionEntry entry = this->m_selected->Get(index);
+        const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
+        piece->Set(entry.packId, entry.emotionId, false, false, !owned);
+      } else {
+        piece->Set(-1, -1, false, false, false);
+      }
+    }
+  }(this->m_pieces[1], first + 1);
+  [this](UICashEmotionPiece* piece, int index) {
+    if (piece) {
+      if (this->m_selected) {
+        CashEmotionEntry entry = this->m_selected->Get(index);
+        const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
+        piece->Set(entry.packId, entry.emotionId, false, false, !owned);
+      } else {
+        piece->Set(-1, -1, false, false, false);
+      }
+    }
+  }(this->m_pieces[2], first + 2);
   this->Invalidate();
 }
-
 // OFFSET: 0x007C9410
 // FUNCTION: fn_50846
 void UICashEmotionMiniWnd::SetPiece(UICashEmotionPiece* piece, int index) {
@@ -1466,7 +1495,23 @@ int UICashEmotionMiniWnd::SendMsg(
     break;
 
   case UM_CASH_EMOTION_ACTIVATE:
-    this->Activate(g_cashEmotionMgr->GetEmotionData(argument1, argument2));
+    [this](CashEmotionData* data) {
+        if (!data) {
+          return;
+        }
+
+        int id = data->id;
+        if (g_cashEmotionMgr->BasePackId() == id || g_cashEmotionMgr->IsOwnedPack(id)) {
+          if (UINewChatWnd* chat = ChatWindow()) {
+            if (chat->m_chatEdit) {
+              chat->m_chatEdit->SetText(data->name.c_str());
+            }
+            chat->ShowSuggestions(0);
+          }
+        } else if (this->m_action) {
+          this->m_action->Execute(id, 0);
+        }
+    }(g_cashEmotionMgr->GetEmotionData(argument1, argument2));
     break;
 
   case UM_COMMAND:
@@ -1485,7 +1530,23 @@ int UICashEmotionMiniWnd::SendMsg(
     case VK_RETURN:
       if (this->m_selected) {
         CashEmotionEntry selected = this->m_selected->Get(this->m_selectedIndex);
-        this->Activate(g_cashEmotionMgr->GetEmotionData(selected.packId, selected.emotionId));
+        [this](CashEmotionData* data) {
+            if (!data) {
+              return;
+            }
+
+            int id = data->id;
+            if (g_cashEmotionMgr->BasePackId() == id || g_cashEmotionMgr->IsOwnedPack(id)) {
+              if (UINewChatWnd* chat = ChatWindow()) {
+                if (chat->m_chatEdit) {
+                  chat->m_chatEdit->SetText(data->name.c_str());
+                }
+                chat->ShowSuggestions(0);
+              }
+            } else if (this->m_action) {
+              this->m_action->Execute(id, 0);
+            }
+        }(g_cashEmotionMgr->GetEmotionData(selected.packId, selected.emotionId));
       }
       break;
     case VK_LEFT:
