@@ -33,12 +33,7 @@ CEffectMaker::~CEffectMaker() {
 // OFFSET: 0x00E4A2B0
 // FUNCTION: fn_24251
 CEffectMaker::CEffectMaker() {
-  this->effectId = EF_NONE;
-  this->spawnInterval = 360;
-  this->elapsedFrames = 360;
-  for (int i = 0; i < 4; ++i) {
-    this->parameters[i] = 0;
-  }
+  this->Reset();
 }
 
 // OFFSET: 0x00E4BA80
