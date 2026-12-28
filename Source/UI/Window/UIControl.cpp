@@ -638,11 +638,13 @@ void CUITabButton::SetSkinColors(int normalColumn, int normalRow, int selectedCo
 // OFFSET: 0x009F1600
 // FUNCTION: fn_14690
 void CUITabButton::OnLBtnDown(int, int) {
-  if (!this->disabled) {
-    g_windowMgr.SetCapture(this);
-    if (this->parent) {
-      static_cast<CUITab*>(this->parent)->Select(this);
-    }
+  if (this->disabled) {
+    return;
+  }
+
+  g_windowMgr.SetCapture(this);
+  if (this->parent) {
+    static_cast<CUITab*>(this->parent)->Select(this);
   }
 }
 
@@ -919,11 +921,13 @@ void CUICheckBox::OnLBtnUp(int, int) {
 // OFFSET: 0x009F01B0
 // FUNCTION: fn_14656
 void CUIListItem::OnLBtnDown(int, int) {
-  if (!this->frozen) {
-    g_windowMgr.SetCapture(this);
-    if (this->onPress) {
-      this->onPress(this);
-    }
+  if (this->frozen) {
+    return;
+  }
+
+  g_windowMgr.SetCapture(this);
+  if (this->onPress) {
+    this->onPress(this);
   }
 }
 
@@ -954,6 +958,24 @@ void CUIListItem::OnMouseMove(int, int) {
 // OFFSET: 0x009F00E0
 // FUNCTION: fn_52399
 void CUIListItem::ChangeState(int state) {
+  if (this->selected == state) {
+    return;
+  }
+
+  this->selected = state;
+  if (!this->frozen) {
+    this->Invalidate();
+  }
+}
+
+// OFFSET: 0x009F0250
+// FUNCTION: fn_14660
+void CUIListItem::SetHighlighted(bool highlighted) {
+  if (this->selected == LIST_ITEM_SELECTED) {
+    return;
+  }
+
+  const int state = highlighted * LIST_ITEM_HIGHLIGHTED;
   if (this->selected != state) {
     this->selected = state;
     if (!this->frozen) {
@@ -962,28 +984,16 @@ void CUIListItem::ChangeState(int state) {
   }
 }
 
-// OFFSET: 0x009F0250
-// FUNCTION: fn_14660
-void CUIListItem::SetHighlighted(bool highlighted) {
-  if (this->selected != LIST_ITEM_SELECTED) {
-    const int state = highlighted * LIST_ITEM_HIGHLIGHTED;
-    if (this->selected != state) {
-      this->selected = state;
-      if (!this->frozen) {
-        this->Invalidate();
-      }
-    }
-  }
-}
-
 // OFFSET: 0x009F0290
 // FUNCTION: fn_14661
 void CUIListItem::SetSelected(bool selected) {
-  if (this->selected != selected) {
-    this->selected = selected;
-    if (!this->frozen) {
-      this->Invalidate();
-    }
+  if (this->selected == selected) {
+    return;
+  }
+
+  this->selected = selected;
+  if (!this->frozen) {
+    this->Invalidate();
   }
 }
 
@@ -1569,13 +1579,15 @@ void CUIResizer::OnMouseMove(int x, int y) {
 
   width -= this->startSize.x;
   height -= this->startSize.y;
-  if (width != this->deltaX || height != this->deltaY) {
-    if (this->onResize) {
-      this->onResize(width - this->deltaX, height - this->deltaY);
-    }
-    this->deltaX = width;
-    this->deltaY = height;
+  if (width == this->deltaX && height == this->deltaY) {
+    return;
   }
+
+  if (this->onResize) {
+    this->onResize(width - this->deltaX, height - this->deltaY);
+  }
+  this->deltaX = width;
+  this->deltaY = height;
 }
 
 // OFFSET: 0x009E96B0
@@ -1588,11 +1600,13 @@ void CUIResizer::ResetCursor(int, int) {
 // FUNCTION: fn_14508
 void CUIResizer::LoadSkin(bool resolveSkin) {
   this->image = CResPtr<CBitmapRes>(this->LoadBitmapResource(this->imageName, resolveSkin));
-  if (this->image) {
-    this->Resize(this->image->image.width, this->image->image.height);
-    if (this->parent) {
-      this->Move(this->parent->geometry.width - this->geometry.width, this->parent->geometry.height - this->geometry.height);
-    }
+  if (!this->image) {
+    return;
+  }
+
+  this->Resize(this->image->image.width, this->image->image.height);
+  if (this->parent) {
+    this->Move(this->parent->geometry.width - this->geometry.width, this->parent->geometry.height - this->geometry.height);
   }
 }
 
