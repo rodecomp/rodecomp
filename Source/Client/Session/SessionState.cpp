@@ -60,7 +60,7 @@ static const SkillDelayField g_skillDelayFields[] = {
 // OFFSET: 0x00E2FBB0
 // FUNCTION: fn_45611
 int CSession::GetElementalSize() const {
-  CGameActor* actor = static_cast<CGameActor*>(g_modeMgr.GetGameMode()->scene->GetGameActorByAID(this->elementalGid));
+  CGameActor* actor = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(this->elementalGid);
   if (!actor) {
     return 0;
   }
