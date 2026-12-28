@@ -2855,15 +2855,7 @@ CSkillInfo UISkillListWnd::GetVisibleSkill(int row) {
 // OFFSET: 0x00974570
 // FUNCTION: fn_13303
 bool UIMerchantShopMakeWnd::HasSelection() const {
-  if (0 > this->selectedColumn) {
-    return false;
-  }
-
-  if (0 > this->selectedRow) {
-    return false;
-  }
-
-  return true;
+  return 0 <= this->selectedColumn && 0 <= this->selectedRow;
 }
 
 // OFFSET: 0x00974590
