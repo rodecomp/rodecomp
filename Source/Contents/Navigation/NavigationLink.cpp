@@ -214,12 +214,14 @@ void CNaviInfo::SearchMobs(const std::vector<std::string>& keywords, std::vector
 void CNaviInfo::CollectMobsByTitle(std::string title, std::vector<NavigationTarget>& out) {
   NavigationTarget target(NAVIGATION_TARGET_MOB, nullptr);
   for (std::vector<CNavi_Object*>::iterator it = this->mobs.begin(); it != this->mobs.end(); ++it) {
-    if (std::strcmp((*it)->GetTitle(), title.c_str()) == 0) {
-      target.cell = (*it)->GetCell();
-      target.name = (*it)->GetName();
-      target.object = *it;
-      out.push_back(target);
+    if (std::strcmp((*it)->GetTitle(), title.c_str()) != 0) {
+      continue;
     }
+
+    target.cell = (*it)->GetCell();
+    target.name = (*it)->GetName();
+    target.object = *it;
+    out.push_back(target);
   }
 }
 
