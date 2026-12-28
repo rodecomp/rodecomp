@@ -22,88 +22,86 @@
 #include <timeapi.h>
 
 // INLINED
-static __forceinline void DrawSpriteInl(
-  int x, int y, const CActRes* action, const CSprRes* sprite, int animation, int frame, float scale, float angle, std::uint32_t color, int flags
-) {
-  if (!action || !sprite) {
-    return;
+template <int Site>
+static inline void PlaceCellVertices(RenderVertex* vertices, int x, int y, float x1, float y1, float x2, float y2, float angle, int cellMirrored, float align) {
+  if (angle != 0.0f) {
+    const float cosine = ClientCosine(static_cast<int>(angle));
+    const float sine = ClientSine(static_cast<int>(angle));
+    vertices[0].x = x + (x1 * cosine - y1 * sine) + align;
+    vertices[0].y = y + (x1 * sine + y1 * cosine) + align;
+    vertices[1].x = x + (x2 * cosine - y1 * sine) + align;
+    vertices[1].y = y + (x2 * sine + y1 * cosine) + align;
+    vertices[2].x = x + (x2 * cosine - y2 * sine) + align;
+    vertices[2].y = y + (x2 * sine + y2 * cosine) + align;
+    vertices[3].x = x + (x1 * cosine - y2 * sine) + align;
+    vertices[3].y = y + (x1 * sine + y2 * cosine) + align;
+  } else {
+    const int mirrored = cellMirrored & 1;
+    const float x11 = !mirrored ? x1 : x2;
+    const float x22 = !mirrored ? x2 : x1;
+    vertices[0].x = x + x11 + align;
+    vertices[0].y = y + y1 + align;
+    vertices[1].x = x + x22 + align;
+    vertices[1].y = y + y1 + align;
+    vertices[2].x = x + x11 + align;
+    vertices[2].y = y + y2 + align;
+    vertices[3].x = x + x22 + align;
+    vertices[3].y = y + y2 + align;
   }
+}
 
-  const float align = 0.5f;
-  SpriteAtlasRecord record{};
-  const ActionFrame& current = action->Frame(animation, frame);
-  for (int index = 0; index < current.cellCount; ++index) {
-    RenderPrimitive* primitive = g_renderer->primitives.Acquire();
-    RenderVertex* vertices = primitive->quad;
-    const SpriteFrameCell& cell = current.Cell(index);
-    if (cell.image == -1) {
-      continue;
-    }
-
-    const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
-    const float x1 = cell.x * scale * cell.scaleX;
-    const float y1 = cell.y * scale * cell.scaleY;
-    const float x2 = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
-    const float y2 = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
-    CTexture* texture;
-    if (cell.imageType == 0) {
-      texture = g_renderer->atlas.Find(image, sprite->palette, record);
-      if (!texture) {
-        texture = g_renderer->atlas.Insert(image, sprite->palette, record);
-      }
-    } else {
-      texture = image->surface;
-    }
-    primitive->texture = texture;
-
-    if (angle != 0.0f) {
-      const float cosine = ClientCosine(static_cast<int>(angle));
-      const float sine = ClientSine(static_cast<int>(angle));
-      vertices[0].x = x + (x1 * cosine - y1 * sine) + align;
-      vertices[0].y = y + (x1 * sine + y1 * cosine) + align;
-      vertices[1].x = x + (x2 * cosine - y1 * sine) + align;
-      vertices[1].y = y + (x2 * sine + y1 * cosine) + align;
-      vertices[2].x = x + (x2 * cosine - y2 * sine) + align;
-      vertices[2].y = y + (x2 * sine + y2 * cosine) + align;
-      vertices[3].x = x + (x1 * cosine - y2 * sine) + align;
-      vertices[3].y = y + (x1 * sine + y2 * cosine) + align;
-    } else {
-      const int mirrored = cell.mirrored & 1;
-      const float x11 = !mirrored ? x1 : x2;
-      const float x22 = !mirrored ? x2 : x1;
-      vertices[0].x = x + x11 + align;
-      vertices[0].y = y + y1 + align;
-      vertices[1].x = x + x22 + align;
-      vertices[1].y = y + y1 + align;
-      vertices[2].x = x + x11 + align;
-      vertices[2].y = y + y2 + align;
-      vertices[3].x = x + x22 + align;
-      vertices[3].y = y + y2 + align;
-    }
-
-    vertices[0].z = 0.000001f;
-    vertices[0].rhw = 0.999999f;
-    vertices[0].u = record.u0;
-    vertices[0].v = record.v0;
-    vertices[0].diffuse = color;
-    vertices[1].z = 0.000001f;
-    vertices[1].rhw = 0.999999f;
-    vertices[1].u = record.u1;
-    vertices[1].v = record.v0;
-    vertices[1].diffuse = color;
-    vertices[2].z = 0.000001f;
-    vertices[2].rhw = 0.999999f;
-    vertices[2].u = record.u0;
-    vertices[2].v = record.v1;
-    vertices[2].diffuse = color;
-    vertices[3].z = 0.000001f;
-    vertices[3].rhw = 0.999999f;
-    vertices[3].u = record.u1;
-    vertices[3].v = record.v1;
-    vertices[3].diffuse = color;
-
-    g_renderer->Submit(primitive, flags);
+// INLINED
+template <int Site>
+static inline void PlaceCellVertices(RenderVertex* vertices, int x, int y, float x1, float y1, float x2, float y2, float angle, const SpriteFrameCell& cell, float align) {
+  if (angle != 0.0f) {
+    const float cosine = ClientCosine(static_cast<int>(angle));
+    const float sine = ClientSine(static_cast<int>(angle));
+    vertices[0].x = x + (x1 * cosine - y1 * sine) + align;
+    vertices[0].y = y + (x1 * sine + y1 * cosine) + align;
+    vertices[1].x = x + (x2 * cosine - y1 * sine) + align;
+    vertices[1].y = y + (x2 * sine + y1 * cosine) + align;
+    vertices[2].x = x + (x2 * cosine - y2 * sine) + align;
+    vertices[2].y = y + (x2 * sine + y2 * cosine) + align;
+    vertices[3].x = x + (x1 * cosine - y2 * sine) + align;
+    vertices[3].y = y + (x1 * sine + y2 * cosine) + align;
+  } else {
+    const int mirrored = cell.mirrored & 1;
+    const float x11 = !mirrored ? x1 : x2;
+    const float x22 = !mirrored ? x2 : x1;
+    vertices[0].x = x + x11 + align;
+    vertices[0].y = y + y1 + align;
+    vertices[1].x = x + x22 + align;
+    vertices[1].y = y + y1 + align;
+    vertices[2].x = x + x11 + align;
+    vertices[2].y = y + y2 + align;
+    vertices[3].x = x + x22 + align;
+    vertices[3].y = y + y2 + align;
   }
+}
+
+// INLINED
+template <int Site>
+static inline void FillCellVertices(RenderVertex* vertices, const SpriteAtlasRecord& record, std::uint32_t color) {
+  vertices[0].z = 0.000001f;
+  vertices[0].rhw = 0.999999f;
+  vertices[0].u = record.u0;
+  vertices[0].v = record.v0;
+  vertices[0].diffuse = color;
+  vertices[1].z = 0.000001f;
+  vertices[1].rhw = 0.999999f;
+  vertices[1].u = record.u1;
+  vertices[1].v = record.v0;
+  vertices[1].diffuse = color;
+  vertices[2].z = 0.000001f;
+  vertices[2].rhw = 0.999999f;
+  vertices[2].u = record.u0;
+  vertices[2].v = record.v1;
+  vertices[2].diffuse = color;
+  vertices[3].z = 0.000001f;
+  vertices[3].rhw = 0.999999f;
+  vertices[3].u = record.u1;
+  vertices[3].v = record.v1;
+  vertices[3].diffuse = color;
 }
 
 // OFFSET: 0x00AD5480
@@ -177,7 +175,42 @@ void CMode::DrawCursor() {
   g_windowMgr.SendNotice(UIM_SET_CURSOR_ACTION_FRAME, this->cursorActionFrame, 0, 0, 0, 0);
   const int y = static_cast<int>(g_mouse.y + this->cursorOffsetY);
   const int x = static_cast<int>(g_mouse.x + this->cursorOffsetX);
-  DrawSpriteInl(x, y, action, sprite, this->cursorAction, this->cursorActionFrame, 1.0f, 0.0f, 0xFAFFFFFF, 0x205);
+  if (!action || !sprite) {
+    return;
+  }
+
+  const float align = 0.5f;
+  const float scale = 1.0f;
+  const float angle = 0.0f;
+  SpriteAtlasRecord record{};
+  const ActionFrame& current = action->Frame(this->cursorAction, this->cursorActionFrame);
+  for (int index = 0; index < current.cellCount; ++index) {
+    RenderPrimitive* primitive = g_renderer->primitives.Acquire();
+    RenderVertex* vertices = primitive->quad;
+    const SpriteFrameCell& cell = current.Cell(index);
+    if (cell.image == -1) {
+      continue;
+    }
+
+    const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
+    const float x1 = cell.x * scale * cell.scaleX;
+    const float y1 = cell.y * scale * cell.scaleY;
+    const float x2 = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
+    const float y2 = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
+    CTexture* texture;
+    if (cell.imageType == 0) {
+      texture = g_renderer->atlas.Find(image, sprite->palette, record);
+      if (!texture) {
+        texture = g_renderer->atlas.Insert(image, sprite->palette, record);
+      }
+    } else {
+      texture = image->surface;
+    }
+    primitive->texture = texture;
+    PlaceCellVertices<0>(vertices, x, y, x1, y1, x2, y2, angle, cell.mirrored, align);
+    FillCellVertices<0>(vertices, record, 0xFAFFFFFF);
+    g_renderer->Submit(primitive, 0x205);
+  }
 }
 
 // OFFSET: 0x00AD5A70
@@ -185,7 +218,40 @@ void CMode::DrawCursor() {
 void CMode::DrawActionSprite(
   int x, int y, const CActRes* action, const CSprRes* sprite, int animation, int frame, float scale, float angle, std::uint32_t color, int flags
 ) {
-  DrawSpriteInl(x, y, action, sprite, animation, frame, scale, angle, color, flags);
+  if (!action || !sprite) {
+    return;
+  }
+
+  const float align = 0.5f;
+  SpriteAtlasRecord record{};
+  const ActionFrame& current = action->Frame(animation, frame);
+  for (int index = 0; index < current.cellCount; ++index) {
+    RenderPrimitive* primitive = g_renderer->primitives.Acquire();
+    RenderVertex* vertices = primitive->quad;
+    const SpriteFrameCell& cell = current.Cell(index);
+    if (cell.image == -1) {
+      continue;
+    }
+
+    const SpriteRleImage* image = sprite->images[cell.imageType][cell.image];
+    const float x1 = cell.x * scale * cell.scaleX;
+    const float y1 = cell.y * scale * cell.scaleY;
+    const float x2 = (cell.x + image->width * (image->doubleWidth + 1) - 1) * scale * cell.scaleX;
+    const float y2 = (cell.y + image->height * (image->doubleHeight + 1) - 1) * scale * cell.scaleY;
+    CTexture* texture;
+    if (cell.imageType == 0) {
+      texture = g_renderer->atlas.Find(image, sprite->palette, record);
+      if (!texture) {
+        texture = g_renderer->atlas.Insert(image, sprite->palette, record);
+      }
+    } else {
+      texture = image->surface;
+    }
+    primitive->texture = texture;
+    PlaceCellVertices<1>(vertices, x, y, x1, y1, x2, y2, angle, cell, align);
+    FillCellVertices<1>(vertices, record, color);
+    g_renderer->Submit(primitive, flags);
+  }
 }
 
 // OFFSET: 0x00AD5FA0
