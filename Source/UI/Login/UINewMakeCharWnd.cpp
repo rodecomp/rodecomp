@@ -300,8 +300,7 @@ int UIHairStyleButton::SendMsg(
     break;
   }
   case UM_SETCURITEM: {
-    char name[128];
-    memset(name, 0, sizeof(name));
+    char name[128] = {};
     if (this->m_race == CREATION_RACE_HUMAN) {
       if (this->m_style > 22) {
         if (this->m_preview) {
