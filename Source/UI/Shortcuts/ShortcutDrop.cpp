@@ -20,18 +20,6 @@
 
 namespace {
   // INLINED
-  __forceinline void RemoveFirst(std::list<ShortcutCooldownRecord>& cooldowns, int slot) {
-    for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
-      for (std::list<CooldownState>::iterator state = record->main.begin(), stop = record->main.end(); state != stop; ++state) {
-        if (state->slot == slot) {
-          record->main.erase(state);
-          return;
-        }
-      }
-    }
-  }
-
-  // INLINED
   inline std::list<ShortcutCooldownRecord>::iterator FindCooldownRecord(std::list<ShortcutCooldownRecord>& records, const int& id) {
     if (!g_session.IsHomunculusSkill(id) && !g_session.IsMercenarySkill(id)) {
       return std::find_if(records.begin(), records.end(), [&](const ShortcutCooldownRecord& entry) { return entry.id == id; });
@@ -87,7 +75,17 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
         g_session.AssignShortcut(1, skill.id, value.skillLevel, index, static_cast<int>(bank));
 
         if (value.slot != index) {
-          RemoveFirst(g_session.m_requestTimers, index);
+          [&](std::list<ShortcutCooldownRecord>& cooldowns, int slot) {
+
+            for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
+              for (std::list<CooldownState>::iterator state = record->main.begin(), stop = record->main.end(); state != stop; ++state) {
+                if (state->slot == slot) {
+                  record->main.erase(state);
+                  return;
+                }
+              }
+            }
+          }(g_session.m_requestTimers, index);
         }
 
         std::list<ShortcutCooldownRecord>& records = g_session.m_requestTimers;
@@ -216,7 +214,17 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
         const std::uint32_t itemId = item.GetItemId();
         g_session.AssignShortcut(0, itemId, 0, index, static_cast<int>(bank));
         if (value.slot != index) {
-          RemoveFirst(g_session.m_requestTimers, index);
+          [&](std::list<ShortcutCooldownRecord>& cooldowns, int slot) {
+
+            for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
+              for (std::list<CooldownState>::iterator state = record->main.begin(), stop = record->main.end(); state != stop; ++state) {
+                if (state->slot == slot) {
+                  record->main.erase(state);
+                  return;
+                }
+              }
+            }
+          }(g_session.m_requestTimers, index);
         }
 
         window.SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -229,24 +237,6 @@ void UIShortCutWnd::DragAndDrop(int x, int y, std::intptr_t argument) {
   }
 
   g_modeMgr.currentMode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
-}
-
-namespace {
-  // INLINED
-  __forceinline void RemoveAlternate(std::list<ShortcutCooldownRecord>& cooldowns, const ModeDragState& value, int slot) {
-    for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
-      if (value.slot == slot) {
-        continue;
-      }
-
-      for (std::list<CooldownState>::iterator state = record->alternate.begin(), stop = record->alternate.end(); state != stop; ++state) {
-        if (state->slot == slot) {
-          record->alternate.erase(state);
-          return;
-        }
-      }
-    }
-  }
 }
 
 // OFFSET: 0x00917100
@@ -262,7 +252,21 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
       CSkillInfo skill = g_session.LookupSkill(value.id);
       if (skill.level != 0 && skill.available != 0) {
         g_session.SetHotkeyEntry(1, skill.id, value.skillLevel, slot);
-        RemoveAlternate(g_session.m_requestTimers, value, slot);
+        [&](std::list<ShortcutCooldownRecord>& cooldowns, const ModeDragState& value, int slot) {
+
+          for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
+            if (value.slot == slot) {
+              continue;
+            }
+
+            for (std::list<CooldownState>::iterator state = record->alternate.begin(), stop = record->alternate.end(); state != stop; ++state) {
+              if (state->slot == slot) {
+                record->alternate.erase(state);
+                return;
+              }
+            }
+          }
+        }(g_session.m_requestTimers, value, slot);
 
         const std::list<ShortcutCooldownRecord>::iterator record = FindCooldownRecord(records, skill.id);
         if (record != records.end() && record->end > timeGetTime()) {
@@ -331,7 +335,21 @@ void UIQuickSlotWnd::DragAndDrop(int x, int y, std::intptr_t dragState) {
         if (slot != -1) {
           dragState = item.GetItemId();
           g_session.SetHotkeyEntry(0, dragState, 0, slot);
-          RemoveAlternate(g_session.m_requestTimers, value, slot);
+          [&](std::list<ShortcutCooldownRecord>& cooldowns, const ModeDragState& value, int slot) {
+
+            for (std::list<ShortcutCooldownRecord>::iterator record = cooldowns.begin(); record != cooldowns.end(); ++record) {
+              if (value.slot == slot) {
+                continue;
+              }
+
+              for (std::list<CooldownState>::iterator state = record->alternate.begin(), stop = record->alternate.end(); state != stop; ++state) {
+                if (state->slot == slot) {
+                  record->alternate.erase(state);
+                  return;
+                }
+              }
+            }
+          }(g_session.m_requestTimers, value, slot);
           this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
           this->Invalidate();
         }
