@@ -13324,12 +13324,12 @@ void CGameMode::ReceiveExpChange(const unsigned char* packet) {
     }
     exp = p->value;
     g_session.InvalidateWindowFrames();
-    static_cast<UIINT64BarGraph*>(g_windowMgr.basicInfoWnd->baseExpBar)->SetValues(exp, nextExp);
+    g_windowMgr.basicInfoWnd->baseExpBar->SetValues(exp, nextExp);
     break;
   case SP_JOBEXP:
     jobExp = p->value;
     g_session.InvalidateWindowFrames();
-    static_cast<UIINT64BarGraph*>(g_windowMgr.basicInfoWnd->jobExpBar)->SetValues(jobExp, nextJobExp);
+    g_windowMgr.basicInfoWnd->jobExpBar->SetValues(jobExp, nextJobExp);
     break;
   case SP_ZENY:
     if (this->isWaitingCancelExchangeItem) {
@@ -13343,12 +13343,12 @@ void CGameMode::ReceiveExpChange(const unsigned char* packet) {
   case SP_NEXTBASEEXP:
     nextExp = p->value;
     g_session.InvalidateWindowFrames();
-    static_cast<UIINT64BarGraph*>(g_windowMgr.basicInfoWnd->baseExpBar)->SetValues(exp, nextExp);
+    g_windowMgr.basicInfoWnd->baseExpBar->SetValues(exp, nextExp);
     break;
   case SP_NEXTJOBEXP:
     nextJobExp = p->value;
     g_session.InvalidateWindowFrames();
-    static_cast<UIINT64BarGraph*>(g_windowMgr.basicInfoWnd->jobExpBar)->SetValues(jobExp, nextJobExp);
+    g_windowMgr.basicInfoWnd->jobExpBar->SetValues(jobExp, nextJobExp);
     break;
   }
 }
