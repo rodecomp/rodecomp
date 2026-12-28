@@ -98,13 +98,14 @@ void CUIListBoxExItemSelector<AdventureGuide::CUIItemInfo, AdventureGuide::CItem
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
+  if (!listBox->onSelect || listBox->selected < 0 || listBox->selected >= listBox->data.size()) {
+    return;
   }
+  auto node = listBox->data.begin();
+  for (int count = listBox->selected; count > 0; --count) {
+    ++node;
+  }
+  listBox->onSelect(selectedItem, *node);
 }
 
 // OFFSET: 0x009D66F0
@@ -130,13 +131,14 @@ void CUIListBoxExItemSelector<AdventureGuide::CUIMonsterInfo, AdventureGuide::CM
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
+  if (!listBox->onSelect || listBox->selected < 0 || listBox->selected >= listBox->data.size()) {
+    return;
   }
+  auto node = listBox->data.begin();
+  for (int count = listBox->selected; count > 0; --count) {
+    ++node;
+  }
+  listBox->onSelect(selectedItem, *node);
 }
 
 // OFFSET: 0x009D67D0
@@ -162,13 +164,14 @@ void CUIListBoxExItemSelector<AdventureGuide::CUIQuestInfo, AdventureGuide::CQue
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
+  if (!listBox->onSelect || listBox->selected < 0 || listBox->selected >= listBox->data.size()) {
+    return;
   }
+  auto node = listBox->data.begin();
+  for (int count = listBox->selected; count > 0; --count) {
+    ++node;
+  }
+  listBox->onSelect(selectedItem, *node);
 }
 
 // OFFSET: 0x009D68B0
@@ -194,13 +197,14 @@ void CUIListBoxExItemSelector<AdventureGuide::CUITabInfo, Guide_Intro::Contents>
     return;
   }
   listBox->selected = selectedItem->index;
-  if (listBox->onSelect && listBox->selected >= 0 && listBox->selected < listBox->data.size()) {
-    auto node = listBox->data.begin();
-    for (int count = listBox->selected; count > 0; --count) {
-      ++node;
-    }
-    listBox->onSelect(selectedItem, *node);
+  if (!listBox->onSelect || listBox->selected < 0 || listBox->selected >= listBox->data.size()) {
+    return;
   }
+  auto node = listBox->data.begin();
+  for (int count = listBox->selected; count > 0; --count) {
+    ++node;
+  }
+  listBox->onSelect(selectedItem, *node);
 }
 
 template void CUIListBox<AdventureGuide::CUISubTab>::OnScroll(int position);
