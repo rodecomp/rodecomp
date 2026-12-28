@@ -119,7 +119,7 @@ template std::set<unsigned int>::_Mybase::~_Tree() noexcept;
 template std::map<int, int>::_Mybase::~_Tree() noexcept;
 template void std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Erase_head(std::allocator<std::_Tree_node<unsigned int, void*>>&) noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>&) noexcept;
-template __declspec(noinline) void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
+extern template void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
 template std::set<unsigned int>::~set() noexcept;
 template std::map<int, int>::~map() noexcept;
 template std::string fmt::format<const char*&, int&>(fmt::format_string<const char*&, int&>, const char*&, int&);
