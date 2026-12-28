@@ -88,7 +88,7 @@ bool LexiconBoundary::Matches(unsigned char previous, unsigned char current, uns
     return true;
   }
 
-  if (HaveType(this->flags, previous, 0x1) && HaveType(this->flags, current, 0x2100)) {
+  if (this->HasFlag(previous, 0x1) && this->HasFlag(current, 0x2100)) {
     return true;
   }
 
@@ -99,21 +99,21 @@ bool LexiconBoundary::Matches(unsigned char previous, unsigned char current, uns
   }
 
   if ((options & 2) != 0) {
-    if ((HaveType(this->flags, previous, 0x470) ? 1 : 0) != (HaveType(this->flags, current, 0x470) ? 1 : 0)) {
+    if ((this->HasFlag(previous, 0x470) ? 1 : 0) != (this->HasFlag(current, 0x470) ? 1 : 0)) {
       return false;
     }
 
-    return (HaveType(this->flags, previous, 0x1000) && HaveType(this->flags, current, 0x1)) ||
-           (HaveType(this->flags, previous, 0x470) && HaveType(this->flags, current, 0x470)) ||
-           (HaveType(this->flags, previous, 0x2) && HaveType(this->flags, current, 0x2));
+    return (this->HasFlag(previous, 0x1000) && this->HasFlag(current, 0x1)) ||
+           (this->HasFlag(previous, 0x470) && this->HasFlag(current, 0x470)) ||
+           (this->HasFlag(previous, 0x2) && this->HasFlag(current, 0x2));
   } else {
-    if (HaveType(this->flags, current, 0x10) && !HaveType(this->flags, previous, 0x10)) {
+    if (this->HasFlag(current, 0x10) && !this->HasFlag(previous, 0x10)) {
       return false;
     }
 
-    return HaveType(this->flags, current, 0x60) || HaveType(this->flags, current, 0x40) || HaveType(this->flags, previous, 0x10) ||
-           (HaveType(this->flags, previous, 0x1000) && HaveType(this->flags, current, 0x1)) ||
-           (HaveType(this->flags, previous, 0x400) && HaveType(this->flags, current, 0x10002)) || HaveType(this->flags, current, 0x400);
+    return this->HasFlag(current, 0x60) || this->HasFlag(current, 0x40) || this->HasFlag(previous, 0x10) ||
+           (this->HasFlag(previous, 0x1000) && this->HasFlag(current, 0x1)) ||
+           (this->HasFlag(previous, 0x400) && this->HasFlag(current, 0x10002)) || this->HasFlag(current, 0x400);
   }
 
   return false;
@@ -154,7 +154,7 @@ LexiconBoundary::~LexiconBoundary() {
 // OFFSET: 0x00AC4A20
 // FUNCTION: fn_51941
 bool LexiconBoundary::HasFlag(unsigned char character, std::uint32_t mask) const {
-  return (this->flags[character] & mask) != 0;
+  return (this->GetFlags(character) & mask) != 0;
 }
 
 // OFFSET: 0x00AC4A40
