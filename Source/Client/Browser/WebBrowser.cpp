@@ -107,16 +107,12 @@ bool CWebBrowser::MatchesWindow(HWND window) const {
   return this->host == window || this->host == GetParent(window);
 }
 
+static int AuxiliaryHeightOf(CWebBrowser* browser);
+
 // OFFSET: 0x00AB26D0
 // FUNCTION: fn_17415
 int CWebBrowser::AddressBarHeight() {
-  if (this->rebar && this->auxiliaryVisible) {
-    RECT rectangle;
-    GetClientRect(this->rebar, &rectangle);
-    return rectangle.bottom - rectangle.top + 4;
-  }
-
-  return 0;
+  return AuxiliaryHeightOf(this);
 }
 
 // INLINED
