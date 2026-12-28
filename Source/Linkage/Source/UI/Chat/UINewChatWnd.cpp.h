@@ -37,6 +37,7 @@
 #include <vector>
 #include "UI/Chat/ChatTarget.h"
 #include "UI/Text/UITextViewer.h"
+#include "UI/Window/UIResizer.h"
 
 template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char* const, std::size_t, const char* const, std::size_t) noexcept;
 extern template std::string& std::string::operator+=(const char*);

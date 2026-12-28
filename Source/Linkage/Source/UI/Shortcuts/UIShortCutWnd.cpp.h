@@ -87,11 +87,7 @@ inline auto std::_Tree<std::_Tmap_traits<int,SubChatWndInfo,std::less<int>,std::
 
 extern template std::string* std::_Move_unchecked<std::string*, std::string*>(std::string*, std::string*, std::string*);
 template char* std::allocator<char>::allocate(const std::size_t);
-template __declspec(noinline) std::map<int, SubChatWndInfo>::iterator std::map<int, SubChatWndInfo>::_Mybase::find(const int&);
-template __declspec(noinline) std::map<int, SubChatWndInfo>::iterator std::map<int, SubChatWndInfo>::_Mybase::erase(std::map<int, SubChatWndInfo>::iterator) noexcept;
-template __declspec(noinline) std::map<int, SubChatWndInfo>::map(const std::map<int, SubChatWndInfo>&);
 extern template void std::map<int, SubChatWndInfo>::_Mybase::clear() noexcept;
-template __declspec(noinline) std::map<int, SubChatWndInfo>::~map() noexcept;
 template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](const int&);
 // OFFSET: 0x00915170
 // FUNCTION: fn_12553
@@ -112,7 +108,6 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
   return *this;
 }
 
-template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
 extern template void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
 
 
