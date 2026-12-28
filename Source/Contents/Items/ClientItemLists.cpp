@@ -568,8 +568,8 @@ void CSession::ClearInventory() {
 // OFFSET: 0x00DD88C0
 // FUNCTION: fn_23314
 void CSession::ClearItems1760And1748() {
-  this->m_merchantHopeToSellItems.erase(this->m_merchantHopeToSellItems.begin(), this->m_merchantHopeToSellItems.end());
-  this->m_merchantMirrorItems.erase(this->m_merchantMirrorItems.begin(), this->m_merchantMirrorItems.end());
+  this->ClearMerchantHopeToSellItems();
+  this->ClearMerchantMirrorItems();
 }
 
 // OFFSET: 0x00DD8900
