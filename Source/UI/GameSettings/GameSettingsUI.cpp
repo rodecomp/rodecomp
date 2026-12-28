@@ -13,6 +13,7 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Network/Connection/Connection.h"
+#include "Network/Packets/PacketId.h"
 #include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/NoticeEnums.h"
 #include "Render/DeviceContext/DCSurface.h"
@@ -583,8 +584,7 @@ void CUIGroupLogInOut::Apply() {
 // OFFSET: 0x00A404F0
 // FUNCTION: fn_15974
 void CUIGroupRodexSpam::Apply() {
-  RodexSpamOptionPacket packet = {0x0B93, USER_CONFIG_RODEX_SPAM_FILTER, 1};
-  GetRagConnection().Send(GetRagConnection().GetPacketSize(static_cast<std::int16_t>(packet.id)), &packet);
+  this->SetSpamAllowed(false);
 }
 
 // OFFSET: 0x00A40550
@@ -837,7 +837,7 @@ void CUIGroupProcessPriority::SetPriority(int priorityClass) {
 // OFFSET: 0x00A3F640
 // FUNCTION: fn_52230
 void CUIGroupRodexSpam::SetSpamAllowed(bool allowed) {
-  RodexSpamOptionPacket packet = {0x0B93, USER_CONFIG_RODEX_SPAM_FILTER, !allowed};
+  RodexSpamOptionPacket packet = {ID_CZ_SET_USERCONFIG, USER_CONFIG_RODEX_SPAM_FILTER, !allowed};
   GetRagConnection().Send(GetRagConnection().GetPacketSize(static_cast<std::int16_t>(packet.id)), &packet);
 }
 
@@ -932,8 +932,7 @@ void CUIGroupProcessPriority::OnSelect(CUIRadioButton* button) {
 // OFFSET: 0x00A41F30
 // FUNCTION: fn_16007
 void CUIGroupRodexSpam::OnSelect(CUIRadioButton* button) {
-  RodexSpamOptionPacket packet = {0x0B93, USER_CONFIG_RODEX_SPAM_FILTER, this->m_offButton != button};
-  GetRagConnection().Send(GetRagConnection().GetPacketSize(static_cast<std::int16_t>(packet.id)), &packet);
+  this->SetSpamAllowed(this->m_offButton == button);
 }
 
 // OFFSET: 0x00A42FE0
