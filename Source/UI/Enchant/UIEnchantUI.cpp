@@ -1326,11 +1326,14 @@ void CUIEnchantPage::UpdateEnchantInfo() {
   }
 
   const bool ready = this->LoadEnchantList();
-  if (CUIMainPage* mainPage = dynamic_cast<CUIMainPage*>(this->parent)) {
-    if (CUITabButton* button = mainPage->tab->FindButton(this)) {
-      button->disabled = !ready;
-      button->Invalidate();
-    }
+  CUIMainPage* mainPage = dynamic_cast<CUIMainPage*>(this->parent);
+  if (!mainPage) {
+    return;
+  }
+
+  if (CUITabButton* button = mainPage->tab->FindButton(this)) {
+    button->disabled = !ready;
+    button->Invalidate();
   }
 }
 
@@ -1492,9 +1495,11 @@ void CUINormalPerfect::OnSelectEnchant(CUIEnchantItem* item, const CEnchantItemD
   if (option && (*option)->perfectEnchants.size() != 0) {
     const int itemId = item->GetItemId();
     auto it = (*option)->perfectEnchants.find(itemId);
-    if (it != (*option)->perfectEnchants.end()) {
-      this->SetCost(it->second);
+    if (it == (*option)->perfectEnchants.end()) {
+      return;
     }
+
+    this->SetCost(it->second);
   }
 }
 
@@ -1515,9 +1520,11 @@ void CUIUpgradePerfect::OnSelectEnchant(CUIEnchantItem* item, const CEnchantItem
       auto& enchants = base->second.enchants;
       const int itemId = item->GetItemId();
       auto it = enchants.find(itemId);
-      if (it != enchants.end()) {
-        this->SetCost(it->second);
+      if (it == enchants.end()) {
+        return;
       }
+
+      this->SetCost(it->second);
     }
   }
 }
