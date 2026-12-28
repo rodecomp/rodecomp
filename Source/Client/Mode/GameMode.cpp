@@ -6676,17 +6676,19 @@ void CGameMode::TargetActorByAid(int aid) {
     }
   }
 
-  if (allowed && g_mouse.buttons[0] == MOUSE_BUTTON_PRESSED && force != 0 && !HIBYTE(GetAsyncKeyState(VK_MENU))) {
-    this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
-    this->isAutoMoveClickOn = 0;
-    if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
-      this->RequestPlayerAction(aid, 0);
-      this->forcedAttack = 1;
-      return;
-    }
-    this->RequestPlayerAction(aid, 1);
-    this->forcedAttack = 0;
+  if (!allowed || g_mouse.buttons[0] != MOUSE_BUTTON_PRESSED || force == 0 || HIBYTE(GetAsyncKeyState(VK_MENU))) {
+    return;
   }
+
+  this->SendMsg(MM_SETLOCKONMOUSE, 1, 0, 0, 0);
+  this->isAutoMoveClickOn = 0;
+  if (g_session.GetSiegeMode() == 0 && (HIBYTE(GetAsyncKeyState(VK_CONTROL)) || forceOption != 0)) {
+    this->RequestPlayerAction(aid, 0);
+    this->forcedAttack = 1;
+    return;
+  }
+  this->RequestPlayerAction(aid, 1);
+  this->forcedAttack = 0;
 }
 
 #include "Contents/Actors/Skill.h"
@@ -8052,17 +8054,19 @@ void CGameMode::InitNameBalloonPosFromReg() {
   std::strcat(subKey, "\\");
   std::strcat(subKey, g_session.m_serverName.c_str());
   HKEY key;
-  if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_QUERY_VALUE, &key) == ERROR_SUCCESS) {
-    RegCloseKey(key);
-    HKEY valueKey;
-    if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_ALL_ACCESS, &valueKey) == ERROR_SUCCESS) {
-      DWORD position = 0;
-      DWORD type = REG_DWORD;
-      DWORD size = sizeof(position);
-      RegQueryValueExA(valueKey, "POS", nullptr, &type, reinterpret_cast<BYTE*>(&position), &size);
-      g_serviceOptions.Set(TT_NAME_ABOVE_HEAD_ON_OFF, position == 1);
-      RegCloseKey(valueKey);
-    }
+  if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_QUERY_VALUE, &key) != ERROR_SUCCESS) {
+    return;
+  }
+
+  RegCloseKey(key);
+  HKEY valueKey;
+  if (RegOpenKeyExA(HKEY_LOCAL_MACHINE, subKey, 0, KEY_ALL_ACCESS, &valueKey) == ERROR_SUCCESS) {
+    DWORD position = 0;
+    DWORD type = REG_DWORD;
+    DWORD size = sizeof(position);
+    RegQueryValueExA(valueKey, "POS", nullptr, &type, reinterpret_cast<BYTE*>(&position), &size);
+    g_serviceOptions.Set(TT_NAME_ABOVE_HEAD_ON_OFF, position == 1);
+    RegCloseKey(valueKey);
   }
 }
 
@@ -9437,20 +9441,22 @@ std::uint32_t g_spriteAtlasClearTick;
 // OFFSET: 0x00CD09A0
 // FUNCTION: fn_46335
 void CGameMode::DrawDragCursor() {
-  if (this->drag.source != DRAG_NONE && (g_windowMgr.itemDropCntWnd == nullptr || g_windowMgr.itemDropCntWnd->geometry.visible == 0)) {
-    if (this->drag.source == DRAG_MESSENGER_MEMBER) {
-      if (g_windowMgr.Window4F250Ready() == 1) {
-        g_windowMgr.MoveTransient(g_mouse.x, g_mouse.y);
-      }
-    } else if (this->drag.resource.empty()) {
-      this->ClearDrag();
-    } else {
-      const std::string resource = this->drag.resource;
-      this->DrawActionSprite(
-        g_mouse.x, g_mouse.y, static_cast<CActRes*>(ResourceMgr::Instance().Load((resource + ".act").c_str())),
-        static_cast<CSprRes*>(ResourceMgr::Instance().Load((resource + ".spr").c_str())), 0, 0, 1.0f, 0.0f, 0xFAFFFFFF, 0x201
-      );
+  if (this->drag.source == DRAG_NONE || (g_windowMgr.itemDropCntWnd != nullptr && g_windowMgr.itemDropCntWnd->geometry.visible != 0)) {
+    return;
+  }
+
+  if (this->drag.source == DRAG_MESSENGER_MEMBER) {
+    if (g_windowMgr.Window4F250Ready() == 1) {
+      g_windowMgr.MoveTransient(g_mouse.x, g_mouse.y);
     }
+  } else if (this->drag.resource.empty()) {
+    this->ClearDrag();
+  } else {
+    const std::string resource = this->drag.resource;
+    this->DrawActionSprite(
+      g_mouse.x, g_mouse.y, static_cast<CActRes*>(ResourceMgr::Instance().Load((resource + ".act").c_str())),
+      static_cast<CSprRes*>(ResourceMgr::Instance().Load((resource + ".spr").c_str())), 0, 0, 1.0f, 0.0f, 0xFAFFFFFF, 0x201
+    );
   }
 }
 
@@ -9614,29 +9620,31 @@ void CGameMode::FollowHoverActor() {
   }
 
   g_followLostTick = 0;
-  if (timeGetTime() - g_followUpdateTick > 1000) {
-    g_followUpdateTick = timeGetTime();
-    std::array<int, 2> cell;
-    {
-      cell[0] = actor->destinationCellX;
-      int closestX = cell[0];
-      cell[1] = actor->destCellY;
-      int closestY = cell[1];
-      if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
-        if (!this->IsValidCell(cell[0], cell[1])) {
-          if (!this->GetClosestValidCell(&closestX, &closestY)) {
-            return;
-          }
-          cell[0] = closestX;
-          cell[1] = closestY;
+  if (timeGetTime() - g_followUpdateTick <= 1000) {
+    return;
+  }
+
+  g_followUpdateTick = timeGetTime();
+  std::array<int, 2> cell;
+  {
+    cell[0] = actor->destinationCellX;
+    int closestX = cell[0];
+    cell[1] = actor->destCellY;
+    int closestY = cell[1];
+    if (g_windowMgr.chatRoomWnd == nullptr && this->scene->player->render.state != ST_SIT) {
+      if (!this->IsValidCell(cell[0], cell[1])) {
+        if (!this->GetClosestValidCell(&closestX, &closestY)) {
+          return;
         }
-        if (g_windowMgr.menuWnd != nullptr) {
-          g_windowMgr.CloseWindow(WID_MENUWND);
-        }
-        this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, cell[0], cell[1], 0, 0, 0, 0);
-      } else {
-        this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, cell[0], cell[1], 0, 0, 0, 0);
+        cell[0] = closestX;
+        cell[1] = closestY;
       }
+      if (g_windowMgr.menuWnd != nullptr) {
+        g_windowMgr.CloseWindow(WID_MENUWND);
+      }
+      this->scene->player->SendMsg(nullptr, AM_REQ_MOVE, cell[0], cell[1], 0, 0, 0, 0);
+    } else {
+      this->scene->player->SendMsg(nullptr, AM_REQ_CHANGE_DIR, cell[0], cell[1], 0, 0, 0, 0);
     }
   }
 }
@@ -9646,36 +9654,38 @@ void CGameMode::FollowHoverActor() {
 void CGameMode::UpdateCursorOffset(ActorPickInfo* pick, int handled) {
   this->cursorOffsetX = 0.0f;
   this->cursorOffsetY = 0.0f;
-  if (handled == MOUSE_INPUT_UNHANDLED) {
-    const std::intptr_t mode = this->skillUseType;
-    g_session.UpdateMonsterInfoEnabled(mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL);
-    if (pick) {
-      int eligible = 0;
-      int offset;
-      if (this->skillId == AM_POTIONPITCHER) {
-        offset = g_session.IsCompanionJob(pick->job) && pick->kind == ACTOR_PICK_COMPANION;
-      } else {
-        if (g_session.monsterInfoEnabled && g_session.IsMonsterClass(pick->job)) {
-          eligible = 1;
-        } else if (g_serviceOptions.Get(TT_ITEM_SNAP_ON_OFF) && pick->kind == ACTOR_PICK_ITEM) {
-          eligible = 1;
-        }
-        offset = 0;
-        switch (pick->kind) {
-        case ACTOR_PICK_PET:
-        case ACTOR_PICK_COMPANION:
-          break;
-        default:
-          offset = eligible;
-          break;
-        }
+  if (handled != MOUSE_INPUT_UNHANDLED) {
+    return;
+  }
+
+  const std::intptr_t mode = this->skillUseType;
+  g_session.UpdateMonsterInfoEnabled(mode == SUT_TO_CHARACTER || mode == SUT_TO_ALL);
+  if (pick) {
+    int eligible = 0;
+    int offset;
+    if (this->skillId == AM_POTIONPITCHER) {
+      offset = g_session.IsCompanionJob(pick->job) && pick->kind == ACTOR_PICK_COMPANION;
+    } else {
+      if (g_session.monsterInfoEnabled && g_session.IsMonsterClass(pick->job)) {
+        eligible = 1;
+      } else if (g_serviceOptions.Get(TT_ITEM_SNAP_ON_OFF) && pick->kind == ACTOR_PICK_ITEM) {
+        eligible = 1;
       }
-      if (offset) {
-        const float bottom = pick->corners[1].y;
-        const float halfHeight = (pick->corners[0].y - bottom) * g_depthAverageHalf;
-        this->cursorOffsetX = (pick->corners[0].x - pick->corners[1].x) * g_depthAverageHalf + pick->corners[1].x - static_cast<float>(g_mouse.x);
-        this->cursorOffsetY = halfHeight + bottom - static_cast<float>(g_mouse.y);
+      offset = 0;
+      switch (pick->kind) {
+      case ACTOR_PICK_PET:
+      case ACTOR_PICK_COMPANION:
+        break;
+      default:
+        offset = eligible;
+        break;
       }
+    }
+    if (offset) {
+      const float bottom = pick->corners[1].y;
+      const float halfHeight = (pick->corners[0].y - bottom) * g_depthAverageHalf;
+      this->cursorOffsetX = (pick->corners[0].x - pick->corners[1].x) * g_depthAverageHalf + pick->corners[1].x - static_cast<float>(g_mouse.x);
+      this->cursorOffsetY = halfHeight + bottom - static_cast<float>(g_mouse.y);
     }
   }
 }
@@ -9880,19 +9890,21 @@ static_assert(sizeof(TalkSelectPacket) == 8);
 // OFFSET: 0x00CD8650
 // FUNCTION: fn_46325
 void CGameMode::InitializeChatLog() {
-  if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) != 0) {
-    char directory[2048];
-    this->chatLogLines = 0;
-    int index = 0;
-    std::sprintf(directory, "%s\\Chat", g_applicationDirectory);
-    if (_access(directory, 0) == 0 || _mkdir(directory) == 0) {
-      std::sprintf(g_chatLogPath, "%s\\Chat\\Chat.txt", g_applicationDirectory);
-      if (_access(g_chatLogPath, 0) == 0) {
-        do {
-          ++index;
-          std::sprintf(g_chatLogPath, "%s\\Chat\\Chat%03d.txt", g_applicationDirectory, index);
-        } while (_access(g_chatLogPath, 0) == 0);
-      }
+  if (g_session.IsAdminSubMode(ADMIN_SUBMODE_PRIVILEGED) == 0) {
+    return;
+  }
+
+  char directory[2048];
+  this->chatLogLines = 0;
+  int index = 0;
+  std::sprintf(directory, "%s\\Chat", g_applicationDirectory);
+  if (_access(directory, 0) == 0 || _mkdir(directory) == 0) {
+    std::sprintf(g_chatLogPath, "%s\\Chat\\Chat.txt", g_applicationDirectory);
+    if (_access(g_chatLogPath, 0) == 0) {
+      do {
+        ++index;
+        std::sprintf(g_chatLogPath, "%s\\Chat\\Chat%03d.txt", g_applicationDirectory, index);
+      } while (_access(g_chatLogPath, 0) == 0);
     }
   }
 }
