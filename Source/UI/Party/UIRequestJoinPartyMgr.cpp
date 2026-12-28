@@ -37,8 +37,7 @@ bool UIRequestJoinPartyMgr::Initialize() {
   }
 
   if (!g_requestJoinPartyMgr->m_enabled) {
-    delete g_requestJoinPartyMgr;
-    g_requestJoinPartyMgr = nullptr;
+    Shutdown();
     return false;
   }
 
