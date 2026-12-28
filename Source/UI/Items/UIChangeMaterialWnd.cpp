@@ -759,7 +759,8 @@ void UIChangeMaterialWnd_List::OnMouseHover(int x, int y) {
   int screenY = y;
   this->ToScreen(screenX, screenY);
 
-  const std::string text = FormatOwnedString(LookupMessage(MSI_EA2), ItemDisplayName(entry->results.front().itemId).c_str(), entry->results.front().count);
+  const ChangeMaterialProduct& product = entry->results.front();
+  const std::string text = FormatOwnedString(LookupMessage(MSI_EA2), ItemDisplayName(product.itemId).c_str(), product.count);
   CMode* const mode = g_modeMgr.currentMode;
   mode->ShowTooltip(text.c_str(), screenX + 5, screenY - 5, -1, 0, 1);
 }
