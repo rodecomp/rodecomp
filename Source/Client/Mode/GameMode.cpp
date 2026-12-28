@@ -8905,7 +8905,7 @@ void CGameMode::ShowActorNameBalloon(std::uint32_t id) {
   CWorld* scene = this->scene;
   if (id == g_session.m_aid) {
     this->isNameBalloonPlaced = 0;
-    this->UpdateNameBalloon(static_cast<CGameActor*>(scene->player));
+    this->UpdateNameBalloon(scene->player);
     return;
   }
 
