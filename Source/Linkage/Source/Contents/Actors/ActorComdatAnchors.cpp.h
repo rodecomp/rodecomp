@@ -254,3 +254,12 @@ template <>
 std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionData>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
+
+#include "Contents/Sprites/SpriteLayerDrawing.h"
+
+template <>
+template <>
+inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std::allocator<std::pair<int const ,SpriteLayerQuad> >,0>>::emplace<std::pair<int,SpriteLayerQuad> >(std::pair<int,SpriteLayerQuad>&& _Vals) -> std::pair<iterator, bool> {
+  const auto _Result = _Emplace(std::forward<std::pair<int,SpriteLayerQuad> >(_Vals));
+  return {iterator(_Result.first, _Get_scary()), _Result.second};
+}

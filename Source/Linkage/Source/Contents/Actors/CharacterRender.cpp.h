@@ -50,10 +50,7 @@ template <>
 template <>
 // OFFSET: 0x0080CF10
 // FUNCTION: fn_10096
-inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std::allocator<std::pair<int const ,SpriteLayerQuad> >,0>>::emplace<std::pair<int,SpriteLayerQuad> >(std::pair<int,SpriteLayerQuad>&& _Vals) -> std::pair<iterator, bool> {
-  const auto _Result = _Emplace(std::forward<std::pair<int,SpriteLayerQuad> >(_Vals));
-  return {iterator(_Result.first, _Get_scary()), _Result.second};
-}
+inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std::allocator<std::pair<int const ,SpriteLayerQuad> >,0>>::emplace<std::pair<int,SpriteLayerQuad> >(std::pair<int,SpriteLayerQuad>&& _Vals) -> std::pair<iterator, bool>;
 
 template <>
 // OFFSET: 0x0080D060
@@ -76,7 +73,6 @@ template __declspec(noinline) std::vector<CSprRes*>::vector(const size_type, CSp
 template std::vector<CActRes*>::~vector() noexcept;
 template std::vector<CSprRes*>::~vector() noexcept;
 template void std::list<CharacterRenderDrawItem>::push_back(const CharacterRenderDrawItem&);
-template __declspec(noinline) std::pair<std::map<int, SpriteLayerQuad>::iterator, bool> std::map<int, SpriteLayerQuad>::_Mybase::emplace<std::pair<int, SpriteLayerQuad>>(std::pair<int, SpriteLayerQuad>&&);
 template std::map<int, SpriteLayerQuad>::_Mybase::~_Tree() noexcept;
 
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>>&) noexcept;
