@@ -1065,10 +1065,7 @@ void CUIListBoxItemSelector::SetHighlighted(CUIListItem* const& item) {
 // OFFSET: 0x009E0AD0
 // FUNCTION: fn_14372
 void CUIListBoxItemSelector::SetHighlightedEntry(CUIListItem* const& item) {
-  CUIListItem* const target = item;
-  for (CUIListItem* entry : this->listBox->items) {
-    entry->SetHighlighted(target == entry);
-  }
+  this->SetHighlighted(item);
 }
 
 // OFFSET: 0x009DE640
