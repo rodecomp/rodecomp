@@ -853,11 +853,7 @@ void CPc::LoadEquipSprites(const std::vector<std::string>& names) {
 // OFFSET: 0x00DB23A0
 // FUNCTION: fn_22643
 void CPc::SetSprRobe(int first, int second) {
-  if (this->robe == first) {
-    return;
-  }
-
-  if (static_cast<unsigned char>(second) != 0) {
+  if (this->robe == first || static_cast<unsigned char>(second) != 0) {
     return;
   }
 
