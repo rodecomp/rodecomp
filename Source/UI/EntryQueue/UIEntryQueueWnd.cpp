@@ -195,8 +195,7 @@ void UIEntryQueueRequestWnd::Paint() {
   this->DrawTitleBar(true, LookupMessage(MSI_BATTLEFIELD_REQUEST_JOIN), 0);
   this->DrawPanelBackground(17, 0, "");
 
-  char text[100];
-  std::memset(text, 0, sizeof(text));
+  char text[100] = {};
   const int remaining = 20 - static_cast<int>(this->m_elapsed / 1000 % 60);
   if (remaining <= 0) {
     this->SendMsg(nullptr, UM_COMMAND, 1, 0, 0, 0);
