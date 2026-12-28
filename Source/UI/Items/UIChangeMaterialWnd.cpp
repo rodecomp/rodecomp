@@ -493,9 +493,45 @@ int UIChangeMaterialWnd::SendMsg(
       break;
     }
     break;
-  case UM_REFRESHITEM:
-    this->SelectEntry(reinterpret_cast<const MaterialListEntry*>(argument1));
+  case UM_REFRESHITEM: {
+    const MaterialListEntry* entry = reinterpret_cast<const MaterialListEntry*>(argument1);
+    if (entry) {
+      this->m_materials.clear();
+      this->m_resultItem.SetItemId(entry->results.begin()->itemId);
+      this->m_resultItem.quantity = entry->results.begin()->count;
+
+      for (auto it = entry->materials.begin(); it != entry->materials.end(); ++it) {
+        ITEM_INFO info;
+        info.SetItemId(it->itemId);
+        info.quantity = it->count;
+        const ITEM_INFO stock = g_session.LookupClientItem(it->itemId, 1);
+        info.itemIndex = stock.itemIndex;
+        info.identified = stock.quantity >= it->count;
+        this->m_materials.push_back(info);
+      }
+
+      if (entry->results.size() > 1) {
+        int total = 0;
+        for (const ChangeMaterialProduct& result : entry->results) {
+          total += result.rate;
+        }
+        this->m_successRate = total > 1000 ? total : 1000;
+        this->m_resultText = static_cast<const std::string&>(FormatOwnedString(
+          LookupMessage(MSI_CHANGE_MATERIAL_MESSAGE), ItemDisplayName(entry->results.begin()->itemId).c_str(), entry->results.begin()->count,
+          entry->results.rbegin()->count
+        ));
+      } else {
+        this->m_successRate = entry->results.begin()->rate;
+        this->m_resultText = "";
+      }
+
+      UIButton* button = this->m_button;
+      button->SetDisabled(entry->state != 1);
+      button->Invalidate();
+      this->Invalidate();
+    }
     break;
+  }
   default:
     break;
   }
