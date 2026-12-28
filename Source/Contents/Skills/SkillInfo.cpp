@@ -2557,12 +2557,7 @@ void CSkillAction_DK_DRAGONIC_PIERCE::OnSkillEffect(int level, CGameActor* sourc
   const int direction = screen.second;
 
   const float scale = source->attackMotion * source->render.speed * 16.0f;
-  bool flip;
-  if (direction == 1 || direction == 2) {
-    flip = false;
-  } else {
-    flip = true;
-  }
+  const bool flip = direction != 1 && direction != 2;
   const bool horizontal = (direction & 1) != 0;
   const std::string name(horizontal ? "dragonic_pierce_horizon" : "dragonic_pierce_vertical");
   CEffectMgr* effects = g_effectMgr;
