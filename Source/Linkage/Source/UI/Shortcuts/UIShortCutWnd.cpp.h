@@ -90,7 +90,7 @@ template char* std::allocator<char>::allocate(const std::size_t);
 template __declspec(noinline) std::map<int, SubChatWndInfo>::iterator std::map<int, SubChatWndInfo>::_Mybase::find(const int&);
 template __declspec(noinline) std::map<int, SubChatWndInfo>::iterator std::map<int, SubChatWndInfo>::_Mybase::erase(std::map<int, SubChatWndInfo>::iterator) noexcept;
 template __declspec(noinline) std::map<int, SubChatWndInfo>::map(const std::map<int, SubChatWndInfo>&);
-template __declspec(noinline) void std::map<int, SubChatWndInfo>::_Mybase::clear() noexcept;
+extern template void std::map<int, SubChatWndInfo>::_Mybase::clear() noexcept;
 template __declspec(noinline) std::map<int, SubChatWndInfo>::~map() noexcept;
 template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](const int&);
 // OFFSET: 0x00915170
@@ -113,7 +113,7 @@ std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::
 }
 
 template __declspec(noinline) std::map<int, UIWindow*>::map(const std::map<int, UIWindow*>&);
-template __declspec(noinline) void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
+extern template void std::map<int, UIWindow*>::_Mybase::clear() noexcept;
 
 
 template <>
