@@ -378,13 +378,9 @@ bool CNavi_Link::HasCell(const std::pair<int, int>& cell) const {
 // OFFSET: 0x00B8CFC0
 // FUNCTION: fn_51712
 bool CNavi_Link::IsSameLink(const CNavi_Link& other) const {
-  if (this->cell != other.cell || this->linkedCell != other.linkedCell) {
-    return false;
-  }
-  if (this->info == nullptr || std::strcmp(this->info->name.c_str(), other.info->name.c_str()) != 0) {
-    return false;
-  }
-  if (this->linkedInfo == nullptr) {
+  if (this->cell != other.cell || this->linkedCell != other.linkedCell ||
+      this->info == nullptr || std::strcmp(this->info->name.c_str(), other.info->name.c_str()) != 0 ||
+      this->linkedInfo == nullptr) {
     return false;
   }
 
@@ -1210,10 +1206,7 @@ std::vector<NaviLink> CNavi_Object::CopyLinks() const {
 // OFFSET: 0x00B8F500
 // FUNCTION: fn_19503
 bool CNaviInfo::IsSearchable(const char* name) const {
-  if (std::strcmp(name, "gl_in01") != 0 && std::strstr(name, "_in") != nullptr) {
-    return false;
-  }
-  return true;
+  return std::strcmp(name, "gl_in01") == 0 || std::strstr(name, "_in") == nullptr;
 }
 
 // OFFSET: 0x00B8E920
