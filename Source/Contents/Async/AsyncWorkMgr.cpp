@@ -79,8 +79,7 @@ bool CAsyncWorkMgr::Initialize(std::uint32_t workers) {
   }
 
   if (!g_asyncWorkMgr->m_ready) {
-    delete g_asyncWorkMgr;
-    g_asyncWorkMgr = nullptr;
+    Shutdown();
     return false;
   }
 
