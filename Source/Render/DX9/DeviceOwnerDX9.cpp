@@ -124,13 +124,7 @@ HRESULT DeviceOwnerDX9::CheckState() {
       Sleep(16);
     } else {
       if (result == S_PRESENT_MODE_CHANGED) {
-        if (!this->device) {
-          result = invalidDevice;
-        } else if (this->presentation.Windowed == 1) {
-          result = this->device->ResetEx(&this->presentation, nullptr);
-        } else {
-          result = this->device->ResetEx(&this->presentation, &this->displayMode);
-        }
+        result = this->Reset();
       } else if (FAILED(result)) {
         if (lastReported != result) {
           const std::string message = fmt::format("{} : {}", Direct3DErrorName(result), Direct3DErrorDescription(result));
