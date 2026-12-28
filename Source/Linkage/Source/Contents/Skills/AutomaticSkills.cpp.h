@@ -1,5 +1,18 @@
 #pragma once
 
+#include "Client/Mode/CGameMode.h"
+#include "Client/Mode/ModeMgr.h"
+#include "Contents/Actors/ActorStateFlags.h"
+#include "Contents/Actors/GameActor.h"
+#include "Contents/World/World.h"
+#include "Network/Packets/PacketLengths.h"
+#include <windows.h>
+#include <timeapi.h>
+extern "C" {
+#include <lauxlib.h>
+#include <lua.h>
+}
+
 #include <cstdint>
 #include <map>
 #include "Contents/Skills/AutomaticSkills.h"
