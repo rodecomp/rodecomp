@@ -11,18 +11,23 @@
 
 #include <cmath>
 
+// INLINED
+template <int Site>
+CBezierArcThrowEffect::CBezierArcThrowEffect(const std::string& name, BezierArcTag<Site>) : CEffect(EF_NONE), m_name(name) {
+}
+
 // OFFSET: 0x007AAE10
 // FUNCTION: fn_46533
-__forceinline CBezierArcThrowEffect::CBezierArcThrowEffect(const std::string& name) : CEffect(EF_NONE), m_name(name) {
+CBezierArcThrowEffect::CBezierArcThrowEffect(const std::string& name) : CEffect(EF_NONE), m_name(name) {
 }
 
 // OFFSET: 0x007AAEA0
 // FUNCTION: fn_09102
-CThunderingOrb::CThunderingOrb(const std::string& name) : CBezierArcThrowEffect(name) {}
+CThunderingOrb::CThunderingOrb(const std::string& name) : CBezierArcThrowEffect(name, BezierArcTag<0>()) {}
 
 // OFFSET: 0x007AAF40
 // FUNCTION: fn_09103
-CWindBomb::CWindBomb(const std::string& name) : CBezierArcThrowEffect(name) {}
+CWindBomb::CWindBomb(const std::string& name) : CBezierArcThrowEffect(name, BezierArcTag<1>()) {}
 
 // OFFSET: 0x007AAFE0
 // FUNCTION: fn_46016

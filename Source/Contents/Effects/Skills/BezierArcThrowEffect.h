@@ -8,9 +8,18 @@
 #include <cstddef>
 #include <string>
 
+// INLINED
+template <int Site>
+struct BezierArcTag {
+};
+
 class CBezierArcThrowEffect : public CEffect {
 public:
   explicit CBezierArcThrowEffect(const std::string& name);
+
+  // INLINED
+  template <int Site>
+  CBezierArcThrowEffect(const std::string& name, BezierArcTag<Site>);
 
   ~CBezierArcThrowEffect() override;
 
