@@ -65,7 +65,7 @@ void UIMakeTargetProcessWnd::DragAndDrop(int x, int y, std::intptr_t value) {
         this->materials[emptySlot].quantity = 1;
         g_session.RemoveInventoryItem(item.itemIndex, 1);
         if (g_windowMgr.itemWnd) {
-          static_cast<UIWindow*>(g_windowMgr.itemWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+          g_windowMgr.itemWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
         }
         this->Invalidate();
       }
@@ -234,7 +234,7 @@ int UIMakeTargetProcessWnd::SendMsg(UIWindow* sender, int message, std::intptr_t
       }
 
       if (g_windowMgr.itemWnd) {
-        static_cast<UIWindow*>(g_windowMgr.itemWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+        g_windowMgr.itemWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
 
       g_windowMgr.CloseWindow(WID_MAKETARGETPROCESSWND);
