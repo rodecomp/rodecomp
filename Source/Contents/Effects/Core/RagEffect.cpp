@@ -17360,11 +17360,12 @@ void CRagEffect::FreezingCircle(char kind) {
     if (kindRef == 3) {
       this->lastPrim->slots[i].vecBNow.x = static_cast<float>(ClampedRandom(15) - 8);
       this->lastPrim->slots[i].vecBNow.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kindRef == 6) {
-      this->lastPrim->slots[i].vecBNow.x = static_cast<float>(ClampedRandom(35) - 17);
-      this->lastPrim->slots[i].vecBNow.z = 0.0f;
     } else {
-      this->lastPrim->slots[i].vecBNow.x = 0.0f;
+      if (kindRef == 6) {
+        this->lastPrim->slots[i].vecBNow.x = static_cast<float>(ClampedRandom(35) - 17);
+      } else {
+        this->lastPrim->slots[i].vecBNow.x = 0.0f;
+      }
       this->lastPrim->slots[i].vecBNow.z = 0.0f;
     }
 
@@ -17377,11 +17378,12 @@ void CRagEffect::FreezingCircle(char kind) {
     if (kindRef == 3) {
       this->lastPrim->slots[i].vecTPre.x = static_cast<float>(ClampedRandom(15) - 8);
       this->lastPrim->slots[i].vecTPre.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kindRef == 6) {
-      this->lastPrim->slots[i].vecTPre.x = static_cast<float>(ClampedRandom(35) - 17);
-      this->lastPrim->slots[i].vecTPre.z = 0.0f;
     } else {
-      this->lastPrim->slots[i].vecTPre.x = 0.0f;
+      if (kindRef == 6) {
+        this->lastPrim->slots[i].vecTPre.x = static_cast<float>(ClampedRandom(35) - 17);
+      } else {
+        this->lastPrim->slots[i].vecTPre.x = 0.0f;
+      }
       this->lastPrim->slots[i].vecTPre.z = 0.0f;
     }
 
@@ -17394,11 +17396,12 @@ void CRagEffect::FreezingCircle(char kind) {
     if (kindRef == 3) {
       this->lastPrim->slots[i].vecTNow.x = static_cast<float>(ClampedRandom(15) - 8);
       this->lastPrim->slots[i].vecTNow.z = static_cast<float>(ClampedRandom(15) - 8);
-    } else if (kindRef == 6) {
-      this->lastPrim->slots[i].vecTNow.x = static_cast<float>(ClampedRandom(35) - 17);
-      this->lastPrim->slots[i].vecTNow.z = 0.0f;
     } else {
-      this->lastPrim->slots[i].vecTNow.x = 0.0f;
+      if (kindRef == 6) {
+        this->lastPrim->slots[i].vecTNow.x = static_cast<float>(ClampedRandom(35) - 17);
+      } else {
+        this->lastPrim->slots[i].vecTNow.x = 0.0f;
+      }
       this->lastPrim->slots[i].vecTNow.z = 0.0f;
     }
 
