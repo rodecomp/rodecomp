@@ -21,8 +21,8 @@ constexpr void std::vector<int,std::allocator<int> >::resize(const size_type _Ne
   _Resize(_Newsize, _Val);
 }
 
-template __declspec(noinline) const char** std::allocator<const char*>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
+extern template const char** std::allocator<const char*>::allocate(const std::size_t);
+extern template void std::vector<const char*>::_Change_array(const char** const, const std::size_t, const std::size_t);
 
 
 template <>
