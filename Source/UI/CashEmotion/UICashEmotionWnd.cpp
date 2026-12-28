@@ -1332,36 +1332,42 @@ void UICashEmotionMiniWnd::Previous() {
 // FUNCTION: fn_09430
 void UICashEmotionMiniWnd::Refresh(int first) {
   [this](UICashEmotionPiece* piece, int index) {
-    if (piece) {
-      if (this->m_selected) {
-        CashEmotionEntry entry = this->m_selected->Get(index);
-        const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
-        piece->Set(entry.packId, entry.emotionId, false, false, !owned);
-      } else {
-        piece->Set(-1, -1, false, false, false);
-      }
+    if (!piece) {
+      return;
+    }
+
+    if (this->m_selected) {
+      CashEmotionEntry entry = this->m_selected->Get(index);
+      const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
+      piece->Set(entry.packId, entry.emotionId, false, false, !owned);
+    } else {
+      piece->Set(-1, -1, false, false, false);
     }
   }(this->m_pieces[0], first);
   [this](UICashEmotionPiece* piece, int index) {
-    if (piece) {
-      if (this->m_selected) {
-        CashEmotionEntry entry = this->m_selected->Get(index);
-        const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
-        piece->Set(entry.packId, entry.emotionId, false, false, !owned);
-      } else {
-        piece->Set(-1, -1, false, false, false);
-      }
+    if (!piece) {
+      return;
+    }
+
+    if (this->m_selected) {
+      CashEmotionEntry entry = this->m_selected->Get(index);
+      const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
+      piece->Set(entry.packId, entry.emotionId, false, false, !owned);
+    } else {
+      piece->Set(-1, -1, false, false, false);
     }
   }(this->m_pieces[1], first + 1);
   [this](UICashEmotionPiece* piece, int index) {
-    if (piece) {
-      if (this->m_selected) {
-        CashEmotionEntry entry = this->m_selected->Get(index);
-        const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
-        piece->Set(entry.packId, entry.emotionId, false, false, !owned);
-      } else {
-        piece->Set(-1, -1, false, false, false);
-      }
+    if (!piece) {
+      return;
+    }
+
+    if (this->m_selected) {
+      CashEmotionEntry entry = this->m_selected->Get(index);
+      const bool owned = g_cashEmotionMgr->BasePackId() == entry.packId ? true : g_cashEmotionMgr->IsOwnedPack(entry.packId);
+      piece->Set(entry.packId, entry.emotionId, false, false, !owned);
+    } else {
+      piece->Set(-1, -1, false, false, false);
     }
   }(this->m_pieces[2], first + 2);
   this->Invalidate();
