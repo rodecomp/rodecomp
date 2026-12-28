@@ -136,7 +136,8 @@ extern template std::_Tree_node<std::pair<const int, SessionShop>, void*>*
 std::allocator<std::_Tree_node<std::pair<const int, SessionShop>, void*>>::allocate(const std::size_t);
 extern template std::_List_node<int, void*>*
 std::allocator<std::_List_node<int, void*>>::allocate(const std::size_t);
-template __declspec(noinline) std::map<std::string, MapPosEntry>::map();
+template <>
+std::map<std::string, MapPosEntry>::map();
 template <>
 __declspec(noinline) inline std::pair<int const, PartyBookingEntry>::~pair();
 extern template void std::vector<std::map<int, std::pair<int, int>>>::_Tidy() noexcept;
@@ -934,10 +935,6 @@ inline std::list<ITEM_INFO,std::allocator<ITEM_INFO> >::list() : _Mypair(std::_Z
   _Alloc_sentinel_and_proxy();
 }
 
-template <>
-// OFFSET: 0x00DC2870
-// FUNCTION: fn_22759
-inline std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,MapPosEntry,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry> > >::map() : _Mybase(key_compare()) {}
 
 // OFFSET: 0x00DBC1E0
 // FUNCTION: fn_22696

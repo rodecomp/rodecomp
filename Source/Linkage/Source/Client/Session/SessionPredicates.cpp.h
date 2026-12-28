@@ -30,3 +30,8 @@ std::map<std::int64_t, std::int64_t>::_Mybase::_Find_lower_bound<std::int64_t>(c
 // OFFSET: 0x00E04030
 // FUNCTION: fn_47474
 template void std::vector<std::pair<const char*, int>>::push_back(const std::pair<const char*, int>&);
+
+template <>
+// OFFSET: 0x00DC2870
+// FUNCTION: fn_22759
+inline std::map<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,MapPosEntry,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,MapPosEntry> > >::map() : _Mybase(key_compare()) {}
