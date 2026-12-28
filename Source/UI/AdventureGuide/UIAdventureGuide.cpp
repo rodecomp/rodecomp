@@ -585,9 +585,7 @@ void CUIItem::OnSelectItem(CUIItemInfo* item, const CItemData&) {
   if (item) {
     this->navigationTarget = item->description;
   }
-  const bool selected = !this->navigationTarget.empty();
-  this->findButton->Show(selected);
-  this->navigationButton->Show(selected);
+  this->ShowButtons(!this->navigationTarget.empty());
 }
 
 // OFFSET: 0x009DC270
@@ -605,9 +603,7 @@ void CUIQuest::OnSelectQuest(CUIQuestInfo* item, const CQuestInfo&) {
   if (item) {
     this->navigationTarget = item->title;
   }
-  const bool selected = !this->navigationTarget.empty();
-  this->findButton->Show(selected);
-  this->navigationButton->Show(selected);
+  this->ShowButtons(!this->navigationTarget.empty());
 }
 
 // OFFSET: 0x009E02E0
