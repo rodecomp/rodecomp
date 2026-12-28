@@ -167,10 +167,8 @@ void UILapineBoxWnd::DragAndDrop(int, int, std::intptr_t value) {
 void UILapineBox_IngredientListWnd::DragAndDrop(int, int, std::intptr_t value) {
   CGameMode* mode = g_modeMgr.GetGameMode();
   const ModeDragState* drag = reinterpret_cast<const ModeDragState*>(value);
-  if (drag->source == DRAG_LAPINE_BOX) {
-    if (this->AddIngredient(drag->id) == 1) {
-      this->parent->SendMsg(this, UM_DECITEM, drag->id, 0, 0, 0);
-    }
+  if (drag->source == DRAG_LAPINE_BOX && this->AddIngredient(drag->id) == 1) {
+    this->parent->SendMsg(this, UM_DECITEM, drag->id, 0, 0, 0);
   }
   mode->SendMsg(MM_CANCEL_DRAG, 0, 0, 0, 0);
 }
@@ -222,9 +220,7 @@ void UILapineBox_IngredientListWnd::OnCreate(int width, int height) {
   this->scrollBarWidth = 9;
   if (this->scrollBar != nullptr) {
     this->RemoveChild(this->scrollBar, 0);
-    if (this->scrollBar != nullptr) {
-      delete this->scrollBar;
-    }
+    delete this->scrollBar;
     this->scrollBar = nullptr;
   }
 
@@ -333,11 +329,7 @@ unsigned char UILapineBox_IngredientListWnd::AddIngredient(std::uint32_t id) {
   }
 
   const int itemId = std::atoi(owned.itemId.c_str());
-  if (g_session.IsPetEgg(itemId) == 1 && owned.damaged == 1) {
-    return 0;
-  }
-
-  if (g_session.HasSwapEquipmentItem(owned.itemIndex) == 1) {
+  if ((g_session.IsPetEgg(itemId) == 1 && owned.damaged == 1) || g_session.HasSwapEquipmentItem(owned.itemIndex) == 1) {
     return 0;
   }
 
