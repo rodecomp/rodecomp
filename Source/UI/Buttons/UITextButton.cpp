@@ -1115,8 +1115,7 @@ void UIBitmapButton2::OnRBtnDown(int, int) {
 // OFFSET: 0x00892A50
 // FUNCTION: fn_11482
 void UIMemberListBox::OnRBtnDown(int x, int y) {
-  this->selected = this->LineAt(x, y);
-  this->Invalidate();
+  UIMemberListBox::OnLBtnDown(x, y);
 }
 
 // OFFSET: 0x00892A80
