@@ -1046,17 +1046,6 @@ void Replay::RestartClock() {
   }
 }
 
-// OFFSET: 0x00B86440
-// FUNCTION: fn_19329
-void Replay::CachePacket(std::int16_t id, std::uint16_t size, const unsigned char* data) {
-  if (0 < size && 0 <= id && id <= 3142 && data != nullptr) {
-    if (this->cachedPackets[id].enabled) {
-      this->cachedPackets[id].bytes.resize(size);
-      this->cachedPackets[id].bytes.assign(data, data + size);
-    }
-  }
-}
-
 // OFFSET: 0x00B83CB0
 // FUNCTION: fn_46521
 ReplayCachedPacket::~ReplayCachedPacket() {
@@ -1253,4 +1242,4 @@ std::vector<unsigned char> BuildRenewQuestReplayRecords() {
   return g_session.BuildRenewQuestReplayRecords();
 }
 
-template __declspec(noinline) void std::vector<char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);
+template void std::vector<char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);

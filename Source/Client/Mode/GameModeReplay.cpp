@@ -5,6 +5,7 @@
 
 #include <cstring>
 
+
 #include <windows.h>
 #include <timeapi.h>
 
@@ -170,3 +171,15 @@ bool Replay::Cipher(std::uint32_t bytes, void* data) {
 
   return true;
 }
+
+// OFFSET: 0x00B86440
+// FUNCTION: fn_19329
+void Replay::CachePacket(std::int16_t id, std::uint16_t size, const unsigned char* data) {
+  if (0 < size && 0 <= id && id <= 3142 && data != nullptr) {
+    if (this->cachedPackets[id].enabled) {
+      this->cachedPackets[id].bytes.resize(size);
+      this->cachedPackets[id].bytes.assign(data, data + size);
+    }
+  }
+}
+
