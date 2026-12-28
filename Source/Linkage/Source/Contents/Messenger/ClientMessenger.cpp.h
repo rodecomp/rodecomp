@@ -138,7 +138,7 @@ template std::map<int, int>::_Mybase::~_Tree() noexcept;
 template void std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>&) noexcept;
 extern template std::_Tree_head_scoped_ptr<std::allocator<std::_Tree_node<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>, void*>>, std::_Tree_val<std::_Tree_simple_types<std::pair<const std::uint64_t, EquipmentPropertyDefinition*>>>>::~_Tree_head_scoped_ptr();
 template std::set<unsigned int>::~set() noexcept;
-template __declspec(noinline) int& std::map<int, int>::operator[](const int&);
+extern template int& std::map<int, int>::operator[](const int&);
 template std::map<int, int>::~map() noexcept;
 template std::wstring fmt::vformat<wchar_t>(fmt::basic_string_view<wchar_t>, fmt::basic_format_args<fmt::buffer_context<wchar_t>>);
 template std::wstring fmt::format<std::wstring, std::wstring>(fmt::wformat_string<std::wstring, std::wstring>, std::wstring&&, std::wstring&&);

@@ -171,3 +171,13 @@ void std::_List_node<ExchangeUI::CItemData,void *>::_Free_non_head<std::allocato
     _Freenode(_Al, _Pnode);
   }
 }
+
+#include <iterator>
+template std::back_insert_iterator<std::vector<int>> std::copy(std::vector<int>::const_iterator, std::vector<int>::const_iterator, std::back_insert_iterator<std::vector<int>>);
+
+#include <regex>
+template void std::_Parser<const char *,char,std::regex_traits<char> >::_Error(std::regex_constants::error_type);
+template std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_Begin_capture_group(unsigned int);
+template std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_New_node(std::_Node_type);
+
+template int& std::map<int, int>::operator[](const int&);
