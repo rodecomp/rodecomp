@@ -142,6 +142,8 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 #include "UI/Edit/UICandidateWnd.h"
 #include "UI/Emotion/UIEmotionWnd.h"
 #include "UI/EntryQueue/UIEntryQueueWnd.h"
+#include "UI/Shop/UISerachStoreInfoWnd.h"
+#include "UI/Shortcuts/UIQuickSlotWnd.h"
 #include "UI/Guild/UIGuildHelperWnd.h"
 #include "UI/Guild/UIGuildWnd.h"
 #include "UI/Guild/UIGuild_Storage_Log.h"
