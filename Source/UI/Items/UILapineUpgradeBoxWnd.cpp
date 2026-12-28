@@ -555,10 +555,7 @@ bool UILapineUpgradeBoxWnd::SelectItem(std::uint32_t identity) {
 // FUNCTION: fn_04220
 bool UILapineUpgradeBox_IngredientListWnd::AddIngredient(std::uint32_t identity) {
   ITEM_INFO owned = g_session.LookupClientItemByIdentity(identity);
-  if (owned.itemIndex <= 0) {
-    return false;
-  }
-  if (this->minRefine > owned.refiningLevel || this->maxRefine < owned.refiningLevel || this->minOptionCount > owned.optionCount) {
+  if (owned.itemIndex <= 0 || this->minRefine > owned.refiningLevel || this->maxRefine < owned.refiningLevel || this->minOptionCount > owned.optionCount) {
     return false;
   }
   const int itemId = std::atoi(owned.itemId.c_str());
