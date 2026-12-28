@@ -1092,3 +1092,7 @@ template <>
 inline std::basic_string<char,std::char_traits<char>,std::allocator<char> > std::operator+<char,std::char_traits<char>,std::allocator<char>>(const std::basic_string<char,std::char_traits<char>,std::allocator<char> >& _Left, std::basic_string<char,std::char_traits<char>,std::allocator<char> >&& _Right) {
   return std::move(_Right.insert(0, _Left));
 }
+#include "UI/Edit/UIItemTagCtrl.h"
+#include "UI/Rodex/UIRodexComposeWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include <string>

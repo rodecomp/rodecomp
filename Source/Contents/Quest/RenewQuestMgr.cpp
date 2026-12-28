@@ -990,3 +990,42 @@ std::pair<bool, std::string> CAdventureGuideMgr::InsertMonsterReward(std::string
 
 
 template bool std::string_view::_Equal(const std::string_view) const noexcept;
+
+// OFFSET: 0x00884870
+// FUNCTION: fn_11311
+void UIItemTagOnMail::PlaceTagButton(UIWindow* button, const std::string& name, const int&, const int&) {
+  UIRodexComposeWnd* compose = g_windowMgr.rodexComposeWnd;
+  if (!compose) {
+    return;
+  }
+
+  const int left = compose->m_contents->geometry.x;
+  const int top = compose->m_contents->geometry.y;
+  const int lineHeight = g_windowMgr.rodexComposeWnd->m_contents->lineHeight;
+  unsigned line = 0;
+  int consumed = 0;
+  std::string rest = name;
+  const int firstLine = g_windowMgr.rodexComposeWnd->m_contents->firstVisibleLine;
+  const int visibleLines = g_windowMgr.rodexComposeWnd->m_contents->geometry.height / lineHeight;
+
+  if (!this->m_lines.empty()) {
+    for (; line < this->m_lines.size(); ++line) {
+      const std::size_t length = this->m_lines[line].size();
+      if (rest.size() < length) {
+        break;
+      }
+
+      rest = rest.substr(length);
+      consumed += g_windowMgr.rodexComposeWnd->MeasureText(this->m_lines[line], 0);
+    }
+  }
+
+  compose = g_windowMgr.rodexComposeWnd;
+  const int width = compose->MeasureText(name.c_str(), 0);
+  const int row = static_cast<int>(line) - firstLine;
+  if (row < 0 || static_cast<int>(line) >= firstLine + visibleLines) {
+    button->Move(1000, 1000);
+  } else {
+    button->Move(left + 2 + (width - consumed), row * lineHeight + top);
+  }
+}
