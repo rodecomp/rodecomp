@@ -103,16 +103,7 @@ void __stdcall WindowScreenBounds(const UIWindow* window, int& left, int& top, i
   top = 0;
   left = 0;
 
-  int horizontal = 0;
-  int vertical = 0;
-
-  for (const UIWindow* node = window; node; node = node->parent) {
-    horizontal = (horizontal + node->geometry.x);
-    vertical = (vertical + node->geometry.y);
-  }
-
-  left = horizontal;
-  top = vertical;
+  WindowScreenPosition(window, left, top);
   if (window) {
     right = (window->geometry.width + left);
     bottom = (window->geometry.height + top);
