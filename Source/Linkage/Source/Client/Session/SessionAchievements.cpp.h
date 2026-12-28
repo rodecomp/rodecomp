@@ -30,7 +30,7 @@ extern template int std::_Traits_compare<std::char_traits<char>>(const char*, st
 template int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 template std::string& std::string::assign(const char*, const std::size_t);
 template std::vector<SessionRecord6178Entry>::~vector() noexcept;
-template __declspec(noinline) std::pair<std::_Tree_node<std::pair<const int, SessionRecord6144>, void*>*, bool> std::map<int, SessionRecord6144>::_Mybase::_Emplace<std::pair<int, SessionRecord6144>>(std::pair<int, SessionRecord6144>&&);
+template std::pair<std::_Tree_node<std::pair<const int, SessionRecord6144>, void*>*, bool> std::map<int, SessionRecord6144>::_Mybase::_Emplace<std::pair<int, SessionRecord6144>>(std::pair<int, SessionRecord6144>&&);
 
 template <>
 template <>
@@ -218,7 +218,7 @@ template <>
 template <>
 // OFFSET: 0x00E05F20
 // FUNCTION: fn_23731
-inline auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0> >::_Emplace<std::pair<int,SessionRecord6144>>(std::pair<int,SessionRecord6144>&& _Val) -> std::pair<_Nodeptr, bool> {
+auto std::_Tree<std::_Tmap_traits<int,SessionRecord6144,std::less<int>,std::allocator<std::pair<int const ,SessionRecord6144> >,0> >::_Emplace<std::pair<int,SessionRecord6144>>(std::pair<int,SessionRecord6144>&& _Val) -> std::pair<_Nodeptr, bool> {
   const auto _Scary = _Get_scary();
   std::_Tree_find_result<_Nodeptr> _Loc;
   _Nodeptr _Inserted;
