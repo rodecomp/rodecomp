@@ -42,7 +42,6 @@ template void std::vector<std::map<int, std::pair<int, int>>>::_Tidy() noexcept;
 #include "Linkage/Source/Contents/Time/MapPairVectorTidy.h"
 #include "Contents/Party/PartyBookingMgr.h"
 
-template __declspec(noinline) void std::vector<SeekPartyMapEntry>::_Tidy() noexcept;
 template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::vector<SeekPartyMapEntry>>>>::_Erase_tree<std::allocator<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>>&, std::_Tree_node<std::pair<const int, std::vector<SeekPartyMapEntry>>, void*>*) noexcept;
 
 #include <set>
