@@ -87,3 +87,9 @@ void CActorNameCardHolder::ProcessRequests() {
     this->requests.push_back({ id, timeGetTime() });
   }
 }
+
+// OFFSET: 0x005C0190
+// FUNCTION: fn_03503
+bool CActorNameCardHolder::Contains(std::uint32_t id) const {
+  return this->cards.end() != this->cards.find(id);
+}

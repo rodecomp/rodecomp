@@ -20,11 +20,6 @@ std::uint32_t CActorNameCardHolder::FindId(std::string name) {
   return it != this->cards.end() ? it->first : 0;
 }
 
-// OFFSET: 0x005C0190
-// FUNCTION: fn_03503
-bool CActorNameCardHolder::Contains(std::uint32_t id) const {
-  return this->cards.end() != this->cards.find(id);
-}
 
 // OFFSET: 0x00B8C0B0
 // FUNCTION: fn_19420
