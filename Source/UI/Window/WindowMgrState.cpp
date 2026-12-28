@@ -887,14 +887,15 @@ void UIWindowMgr::SaveUIRectInfo() {
     std::memset(name, 0, sizeof(name) - 1);
     RegSetValueExA(key, "ITEMSTOREWNDNUM", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreWindowCount), 4);
     for (int index = 0; index < 8; ++index) {
+      const ItemStoreFindSlotInfo& slot = this->itemStoreFindSlots[index];
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.X", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].x), 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&slot.x), 4);
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.Y", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].y), 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&slot.y), 4);
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.W", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].width), 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&slot.width), 4);
       std::sprintf(name, "ITEMSTOREWNDINFO_%d.H", index);
-      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindSlots[index].height), 4);
+      RegSetValueExA(key, name, 0, REG_DWORD, reinterpret_cast<const BYTE*>(&slot.height), 4);
     }
     RegSetValueExA(key, "ITEMSTOREWNDINFO.findWnd", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindWndCount), 4);
     RegSetValueExA(key, "ITEMSTOREFINDWNDINFO.X", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&this->itemStoreFindWndInfo.x), 4);
