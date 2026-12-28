@@ -568,10 +568,7 @@ void CUITab::SelectPage(UIWindow* page) {
       static_cast<CUITabButton*>(child)->SetSelected(false);
     }
   } else {
-    if (button->disabled) {
-      return;
-    }
-    if (this->onChanging && !this->onChanging(this->current, button)) {
+    if (button->disabled || (this->onChanging && !this->onChanging(this->current, button))) {
       return;
     }
 
@@ -608,10 +605,7 @@ bool CUITab::SelectIndex(unsigned int index) {
       static_cast<CUITabButton*>(child)->SetSelected(false);
     }
   } else {
-    if (button->disabled) {
-      return true;
-    }
-    if (this->onChanging && !this->onChanging(this->current, button)) {
+    if (button->disabled || (this->onChanging && !this->onChanging(this->current, button))) {
       return true;
     }
 
