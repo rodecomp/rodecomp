@@ -3712,7 +3712,7 @@ static inline void TransformInPlace(vector3d& point, const matrix& transform) {
 // INLINED
 inline bool CServantWeaponEffect::UpdateEmitter(CEZ2STRParticle*& emitter, int column) {
   if (IsServantEmitterAlive(emitter) == true) {
-    this->ProcessEmitter(emitter, column);
+    this->ProcessEmitter<0>(emitter, column);
     return true;
   } else {
     FreeParticle(emitter);
@@ -3724,7 +3724,7 @@ inline bool CServantWeaponEffect::UpdateEmitter(CEZ2STRParticle*& emitter, int c
 // INLINED
 inline void CServantWeaponEffect::UpdateShot(int column) {
   if (IsServantEmitterAlive(this->emitters[2][column]) == true) {
-    this->ProcessEmitter(this->emitters[2][column], column);
+    this->ProcessEmitter<1>(this->emitters[2][column], column);
   } else {
     FreeParticle(this->emitters[2][column]);
     this->emitters[2][column] = nullptr;
@@ -3733,7 +3733,8 @@ inline void CServantWeaponEffect::UpdateShot(int column) {
 
 // OFFSET: 0x00724C90
 // FUNCTION: fn_48858
-__forceinline void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column) {
+template <int Site>
+void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column) {
   if (!emitter || column >= 5) {
     return;
   }
@@ -3753,6 +3754,8 @@ __forceinline void CServantWeaponEffect::ProcessEmitter(CEZ2STRParticle* emitter
   ++emitter->elapsedFrames;
 }
 
+template void CServantWeaponEffect::ProcessEmitter<3>(CEZ2STRParticle* emitter, unsigned int column);
+
 // OFFSET: 0x00723770
 // FUNCTION: fn_50875
 int CServantWeaponEffect::WeaponCount() {
@@ -3769,7 +3772,7 @@ int CServantWeaponEffect::WeaponCount() {
 // FUNCTION: fn_07405
 void CServantWeaponEffect::OnProcess() {
   for (int column = 0; column < 5; ++column) {
-    this->ProcessEmitter(this->emitters[0][column], column);
+    this->ProcessEmitter<2>(this->emitters[0][column], column);
     if (this->emitters[1][column] != nullptr) {
       if (this->UpdateEmitter(this->emitters[1][column], column) != true) {
         this->SetLoop(column);

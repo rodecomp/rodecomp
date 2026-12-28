@@ -501,6 +501,7 @@ public:
   int WeaponCount();
   bool UpdateEmitter(CEZ2STRParticle*& emitter, int column);
   void UpdateShot(int column);
+  template <int Site>
   void ProcessEmitter(CEZ2STRParticle* emitter, unsigned int column);
   void RenderEmitter(CEZ2STRParticle* emitter);
 
