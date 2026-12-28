@@ -1,5 +1,13 @@
 #pragma once
 #include <map>
+struct ExtendedListLine;
+template <>
+// OFFSET: 0x0086F690
+// FUNCTION: fn_49419
+inline std::map<int, ExtendedListLine>::_Mybase::~_Tree() noexcept {
+  const auto scary = this->_Get_scary();
+  scary->_Erase_head(this->_Getal());
+}
 struct IdListLine;
 template <>
 template <>
@@ -1064,3 +1072,18 @@ constexpr std::pair<
                         std::allocator<std::pair<unsigned int const, EquipmentProperties::CEquipmentProperties*>>>>::
   pair(std::piecewise_construct_t, std::tuple<unsigned int const&> _Val1, std::tuple<> _Val2)
     : pair(_Val1, _Val2, std::index_sequence_for<unsigned int const &>{}, std::index_sequence_for<>{}) {}
+
+#include <map>
+
+struct ExtendedListLine;
+
+
+#include <cstddef>
+#include <string>
+#include "UI/Buttons/UIBitmapButton.h"
+#include "UI/Items/UIItemStoreComboBox.h"
+#include "UI/Text/UIStaticText.h"
+#include "UI/Window/UIEnums.h"
+#include "UI/Window/UIWindow.h"
+#include <cstdio>
+
