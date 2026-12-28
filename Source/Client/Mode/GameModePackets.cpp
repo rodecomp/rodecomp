@@ -13226,12 +13226,12 @@ void CGameMode::NotifySkillCasting(
   std::uint32_t sourceAid, std::uint32_t targetAid, std::uint16_t x, std::uint16_t y, std::uint16_t skillId, int property, std::uint32_t delay,
   unsigned char silent, int
 ) {
-  CGameActor* source = static_cast<CGameActor*>(this->scene->GetGameActorByAidIncludeMe(sourceAid));
+  CGameActor* source = this->scene->GetGameActorByAidIncludeMe(sourceAid);
   if (!source) {
     return;
   }
 
-  CGameActor* target = static_cast<CGameActor*>(this->scene->GetGameActorByAidIncludeMe(targetAid));
+  CGameActor* target = this->scene->GetGameActorByAidIncludeMe(targetAid);
   NoticeSkillUse(source, target, skillId, silent);
 
   if (delay == 0 && skillId == RL_FALLEN_ANGEL) {
@@ -30272,7 +30272,7 @@ void CGameMode::ReceiveActorHighJump(const unsigned char* data) {
     CPlayer* player = this->scene->player;
     player->damageDest = {position.x, position.z};
     this->scene->player->placement.position = position;
-  } else if (CGameActor* actor = static_cast<CGameActor*>(this->scene->GetGameActorByAID(packet->aid))) {
+  } else if (CGameActor* actor = this->scene->GetGameActorByAID(packet->aid)) {
     actor->damageDest = {position.x, position.z};
     actor->placement.position = position;
   }
