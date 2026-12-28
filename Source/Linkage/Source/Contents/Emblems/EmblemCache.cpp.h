@@ -48,7 +48,7 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Inser
 
     const size_type _Newsize = _Oldsize + _Count;
     const size_type _Newcapacity = _Calculate_growth(_Newsize);
-    const pointer _Newvec = _Getal().allocate(_Newcapacity);
+    const pointer _Newvec = _Alty_traits::allocate(_Getal(), _Newcapacity);
     const auto _Whereoff = static_cast<size_type>(_Whereptr - _Oldfirst);
     const pointer _Constructed_last = _Newvec + _Whereoff + _Count;
     pointer _Constructed_first = _Constructed_last;
@@ -122,5 +122,4 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Inser
   }
 }
 
-template __forceinline unsigned char* std::allocator<unsigned char>::allocate(const std::size_t);
 
