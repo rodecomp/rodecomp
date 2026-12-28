@@ -200,19 +200,6 @@ void CRoulletteMgr::SetResult(unsigned short index, unsigned char shown, unsigne
   }
 }
 
-// INLINED
-static __forceinline void AdvanceRouletteFrame(CRoulletteMgr& roulette) {
-  for (int index = 0; index < 6; ++index) {
-    if (roulette.m_currentQuad.vertices[index].x > roulette.m_targetQuad.vertices[index].x) {
-      roulette.m_currentQuad.vertices[index].x -= 36.0f;
-    }
-  }
-
-  const DWORD now = timeGetTime();
-  ++roulette.m_frame;
-  roulette.m_lastTick = now;
-}
-
 // OFFSET: 0x0080B050
 // FUNCTION: fn_46716
 void CRoulletteMgr::UpdateFinalCycle() {
@@ -231,7 +218,15 @@ void CRoulletteMgr::UpdateFinalCycle() {
     return;
   }
 
-  AdvanceRouletteFrame(*this);
+  for (int index = 0; index < 6; ++index) {
+    if (this->m_currentQuad.vertices[index].x > this->m_targetQuad.vertices[index].x) {
+      this->m_currentQuad.vertices[index].x -= 36.0f;
+    }
+  }
+
+  const DWORD now = timeGetTime();
+  ++this->m_frame;
+  this->m_lastTick = now;
 }
 
 // OFFSET: 0x0080ADC0
@@ -261,5 +256,13 @@ void CRoulletteMgr::Update() {
     return;
   }
 
-  AdvanceRouletteFrame(*this);
+  for (int index = 0; index < 6; ++index) {
+    if (this->m_currentQuad.vertices[index].x > this->m_targetQuad.vertices[index].x) {
+      this->m_currentQuad.vertices[index].x -= 36.0f;
+    }
+  }
+
+  const DWORD now = timeGetTime();
+  ++this->m_frame;
+  this->m_lastTick = now;
 }
