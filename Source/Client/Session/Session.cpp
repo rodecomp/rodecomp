@@ -3674,8 +3674,7 @@ void CSession::RefreshSkillTree() {
     g_windowMgr.skillListWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
 
-  if (g_windowMgr.basicInfoWnd) {
-    UIBasicInfoWnd* info = g_windowMgr.basicInfoWnd;
+  if (UIBasicInfoWnd* info = g_windowMgr.basicInfoWnd) {
     info->SetHeight(info->geometry.height);
   }
 }
