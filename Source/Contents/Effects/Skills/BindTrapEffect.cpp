@@ -112,9 +112,7 @@ void CBindTrapEffect::UpdateParticle(CParticle* particle) {
 void CBindTrapEffect::Render() {
   for (auto it = this->particles.begin(); it != this->particles.end(); ++it) {
     CParticle* particle = *it;
-    if (particle) {
-      particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
-    }
+    this->RenderParticle(particle);
   }
 }
 
