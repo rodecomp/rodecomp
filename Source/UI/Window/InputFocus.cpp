@@ -33,13 +33,9 @@ void UIWindowMgr::FocusFirst() {
         return;
       }
     }
-
-    if (this->hoverWindow) {
-      this->hoverWindow->OnFinishEdit(0);
-    }
   }
 
-  this->hoverWindow = nullptr;
+  this->SetFocus(nullptr);
 }
 
 // OFFSET: 0x00AA9C70
@@ -55,13 +51,9 @@ void UIWindowMgr::FocusLast() {
         return;
       }
     }
-
-    if (this->hoverWindow) {
-      this->hoverWindow->OnFinishEdit(0);
-    }
   }
 
-  this->hoverWindow = nullptr;
+  this->SetFocus(nullptr);
 }
 
 // OFFSET: 0x00AA9D20
