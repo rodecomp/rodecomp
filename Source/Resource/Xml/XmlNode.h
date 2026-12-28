@@ -9,7 +9,7 @@ struct XmlNode {
   ~XmlNode();
   XmlNode* AppendChild(XmlNode* node);
   XmlNode* AppendSibling(XmlNode* node);
-  __declspec(noinline) void Clear();
+  void Clear();
   XmlNode* FindChild(const char* name);
   __declspec(noinline) XmlNode* FindSibling(const char* name);
   const std::string& Text();
