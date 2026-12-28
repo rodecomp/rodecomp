@@ -5983,20 +5983,6 @@ void CGameMode::ReceiveParChange(unsigned char* data) {
   }
 }
 
-// INLINED
-static __forceinline void SpawnSpellFistEffects(CGameActor* actor, int value3) {
-  const int element = value3 & 0xFF;
-  if (element == MG_FIREBOLT) {
-    g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d(), 0, -1, 0, 0);
-    g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d(), 0, -1, 0, 0);
-  } else if (element == MG_LIGHTNINGBOLT) {
-    g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d(), 0, -1, 0, 0);
-  } else if (element == MG_COLDBOLT) {
-    g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d(), 0, -1, 0, 0);
-    g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d(), 0, -1, 0, 0);
-  }
-}
-
 // OFFSET: 0x00D55AB0
 // FUNCTION: fn_21953
 void CGameMode::ApplyStatusChange(
@@ -6020,7 +6006,18 @@ void CGameMode::ApplyStatusChange(
     }
 
     if (type == EFST_SPELLFIST && actor) {
-      SpawnSpellFistEffects(actor, value3);
+      [](CGameActor* actor, int value3) {
+        const int element = value3 & 0xFF;
+        if (element == MG_FIREBOLT) {
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d(), 0, -1, 0, 0);
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d(), 0, -1, 0, 0);
+        } else if (element == MG_LIGHTNINGBOLT) {
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d(), 0, -1, 0, 0);
+        } else if (element == MG_COLDBOLT) {
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d(), 0, -1, 0, 0);
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d(), 0, -1, 0, 0);
+        }
+      }(actor, value3);
     }
   }
 
@@ -6879,7 +6876,18 @@ void CGameMode::ApplyStatusChange(
       {
         CGameActor* actor = this->scene->GetGameActorByAidIncludeMe(aid);
         if (actor) {
-          SpawnSpellFistEffects(actor, value3);
+          [](CGameActor* actor, int value3) {
+        const int element = value3 & 0xFF;
+        if (element == MG_FIREBOLT) {
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE, vector3d(), 0, -1, 0, 0);
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_FIRE_BOTTOM, vector3d(), 0, -1, 0, 0);
+        } else if (element == MG_LIGHTNINGBOLT) {
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WIND, vector3d(), 0, -1, 0, 0);
+        } else if (element == MG_COLDBOLT) {
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER, vector3d(), 0, -1, 0, 0);
+          g_effectMgr->Spawn(actor->render.accountId, EF_NEW_SPELLFIST_WATER_BOTTOM, vector3d(), 0, -1, 0, 0);
+        }
+      }(actor, value3);
         }
         break;
       }
