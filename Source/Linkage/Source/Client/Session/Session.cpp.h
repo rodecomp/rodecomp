@@ -949,7 +949,7 @@ inline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SessionS
     std::remove_pointer_t<_Nodeptr>::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
   }
 }
-template __forceinline std::basic_string<char>::~basic_string();
+template std::basic_string<char>::~basic_string();
 template char* EncryptedName<10, 0x4755C1355575FD37ULL>::Text();
 template char* EncryptedName<18, 0x8F3F2FA959977F9FULL>::Text();
 template char* EncryptedName<10, 0x490FFB43A12F0DB9ULL>::Text();
