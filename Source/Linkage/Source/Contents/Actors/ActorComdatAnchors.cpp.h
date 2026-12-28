@@ -36,7 +36,7 @@ template std::pair<int, AchievementInfo>::pair(int&, AchievementInfo&);
 
 template std::map<__int64, RodexMail, std::greater<__int64>>::_Mybase::iterator std::map<__int64, RodexMail, std::greater<__int64>>::_Mybase::find(const __int64&);
 
-template __declspec(noinline) void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<int, int>>>>::_Erase_head<std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>&) noexcept;
+extern template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<int, int>>>>::_Erase_head<std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>&) noexcept;
 template void std::vector<std::map<int, std::pair<int, int>>>::_Tidy() noexcept;
 
 #include "Linkage/Source/Contents/Time/MapPairVectorTidy.h"

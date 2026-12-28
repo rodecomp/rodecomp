@@ -957,3 +957,6 @@ extern template EquipmentProperties::CEquipmentPropertiesMgr* Singleton<Equipmen
 // OFFSET: 0x00DC5750
 // FUNCTION: fn_48403
 template std::map<int, SessionShop>::~map() noexcept;
+
+#include <map>
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::pair<int, int>>>>::_Erase_head<std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>>(std::allocator<std::_Tree_node<std::pair<const int, std::pair<int, int>>, void*>>&) noexcept;
