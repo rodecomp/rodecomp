@@ -56,10 +56,8 @@ void CWebBrowser::PollCursor() {
   POINT point;
   GetCursorPos(&point);
   if (hWnd != WindowFromPoint(point)) {
-    if (this->cursorState != 1) {
-      this->SetCursorState(1);
-    }
-  } else if (this->cursorState != 0) {
+    this->SetCursorState(1);
+  } else {
     this->SetCursorState(0);
   }
 }
