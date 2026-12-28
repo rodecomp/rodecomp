@@ -1,3 +1,4 @@
+#include "Contents/Actors/Pc.h"
 #include "Client/Session/Session.h"
 #include "Contents/CombatTypes.h"
 #include "UI/Window/UIEnums.h"
@@ -2408,3 +2409,34 @@ void CUIMonster::SearchNavigation() {
 }
 
 }
+
+// OFFSET: 0x00DAA3F0
+// FUNCTION: fn_22571
+std::vector<std::string> CPc::GetEquipActionNames() const {
+  std::vector<std::string> names(9);
+  for (int slot = 0; slot < 9; ++slot) {
+    if (this->equipActions[slot]) {
+      names[slot] = this->equipActions[slot]->GetName();
+    } else {
+      names[slot] = "";
+    }
+  }
+
+  return names;
+}
+
+// OFFSET: 0x00DAB010
+// FUNCTION: fn_22578
+std::vector<std::string> CPc::GetEquipSpriteNames() const {
+  std::vector<std::string> names(9);
+  for (int slot = 0; slot < 9; ++slot) {
+    if (this->equipSprites[slot]) {
+      names[slot] = this->equipSprites[slot]->GetName();
+    } else {
+      names[slot] = "";
+    }
+  }
+
+  return names;
+}
+
