@@ -108,7 +108,7 @@ constexpr std::vector<GameSettingsUI::CUIOptionItem *, std::allocator<GameSettin
 
 // INLINED
 template <class Allocator, class Node>
-static __forceinline void FreeSettingsListNodes(Allocator& _Al, Node* _Head) noexcept {
+static inline void FreeSettingsListNodes(Allocator& _Al, Node* _Head) noexcept {
   _Head->_Prev->_Next = nullptr;
   auto _Pnode = _Head->_Next;
   for (Node* _Pnext; _Pnode; _Pnode = _Pnext) {
@@ -119,27 +119,15 @@ static __forceinline void FreeSettingsListNodes(Allocator& _Al, Node* _Head) noe
 
 template <>
 template <>
-// OFFSET: 0x00A3C230
-// FUNCTION: fn_15883
-__declspec(noinline) void std::_List_node<RenderAdapterInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderAdapterInfo,void *> > >(std::allocator<std::_List_node<RenderAdapterInfo,void *> > & _Al, _Nodeptr _Head) noexcept {
-  FreeSettingsListNodes(_Al, _Head);
-}
+void std::_List_node<RenderAdapterInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderAdapterInfo,void *> > >(std::allocator<std::_List_node<RenderAdapterInfo,void *> > & _Al, _Nodeptr _Head) noexcept;
 
 template <>
 template <>
-// OFFSET: 0x00A3C2B0
-// FUNCTION: fn_15884
-__declspec(noinline) void std::_List_node<RenderResolutionInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderResolutionInfo,void *> > >(std::allocator<std::_List_node<RenderResolutionInfo,void *> > & _Al, _Nodeptr _Head) noexcept {
-  FreeSettingsListNodes(_Al, _Head);
-}
+void std::_List_node<RenderResolutionInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderResolutionInfo,void *> > >(std::allocator<std::_List_node<RenderResolutionInfo,void *> > & _Al, _Nodeptr _Head) noexcept;
 
 template <>
 template <>
-// OFFSET: 0x00A3C320
-// FUNCTION: fn_15885
-__declspec(noinline) void std::_List_node<RenderSystemInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderSystemInfo,void *> > >(std::allocator<std::_List_node<RenderSystemInfo,void *> > & _Al, _Nodeptr _Head) noexcept {
-  FreeSettingsListNodes(_Al, _Head);
-}
+void std::_List_node<RenderSystemInfo,void *>::_Free_non_head<std::allocator<std::_List_node<RenderSystemInfo,void *> > >(std::allocator<std::_List_node<RenderSystemInfo,void *> > & _Al, _Nodeptr _Head) noexcept;
 
 // OFFSET: 0x00A3C1E0
 // FUNCTION: fn_15882
