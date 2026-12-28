@@ -2353,10 +2353,9 @@ void UIItemWnd::OnLBtnDblClk(int x, int y) {
     if (!item.identified) {
       break;
     }
-    if (item.itemIndex <= 0 || item.location == 0 || item.wearLocation != 0) {
-      if (!g_session.IsPetAccessory(item.GetItemId())) {
-        break;
-      }
+    if ((item.itemIndex <= 0 || item.location == 0 || item.wearLocation != 0) &&
+        !g_session.IsPetAccessory(item.GetItemId())) {
+      break;
     }
     if (GetAsyncKeyState(VK_CONTROL) && g_session.m_swapEquipmentMode) {
       mode->SendMsg(MM_WEAR_SWAP_EQUIP, static_cast<int>(item.itemIndex), static_cast<int>(item.location), 0, 0);
@@ -4752,10 +4751,8 @@ int UISkillListWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
         if (g_session.m_homunSkillPoint == 0) {
           break;
         }
-      } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY) {
-        if (g_session.m_mercenarySkillPoint == 0) {
-          break;
-        }
+      } else if (this->skillTab == SKILL_LIST_TAB_MERCENARY && g_session.m_mercenarySkillPoint == 0) {
+        break;
       }
       const int index = this->scroll - 239 + a;
       if (g_skillTooltipActive == 0) {
