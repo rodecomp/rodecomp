@@ -3795,9 +3795,10 @@ void CEffectPrim::PrimSTIN4() {
 
     if (slot.process % 3 == 0) {
       for (int trail = 2; trail > -1; --trail) {
-        slots[trail + 1].vecBNow = slots[trail].vecBNow;
-        slots[trail + 1].alphaB = static_cast<std::int16_t>(slots[trail].alphaB * 0.8f);
-        slots[trail + 1].riseAngle = slots[trail].riseAngle;
+        const EffectPrimitiveSlot& previous = slots[trail];
+        slots[trail + 1].vecBNow = previous.vecBNow;
+        slots[trail + 1].alphaB = static_cast<std::int16_t>(previous.alphaB * 0.8f);
+        slots[trail + 1].riseAngle = previous.riseAngle;
       }
     }
   }
@@ -5538,9 +5539,10 @@ void CEffectPrim::PrimSTIN3() {
 
     if (slot.process % 3 == 0) {
       for (int trail = 2; trail > -1; --trail) {
-        slots[trail + 1].vecBNow = slots[trail].vecBNow;
-        slots[trail + 1].alphaB = static_cast<std::int16_t>(slots[trail].alphaB * 0.8f);
-        slots[trail + 1].riseAngle = slots[trail].riseAngle;
+        const EffectPrimitiveSlot& previous = slots[trail];
+        slots[trail + 1].vecBNow = previous.vecBNow;
+        slots[trail + 1].alphaB = static_cast<std::int16_t>(previous.alphaB * 0.8f);
+        slots[trail + 1].riseAngle = previous.riseAngle;
       }
     }
   }
