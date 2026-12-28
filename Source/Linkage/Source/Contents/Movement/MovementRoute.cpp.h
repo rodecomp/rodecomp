@@ -39,8 +39,7 @@ inline std::map<int, PathNode*>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
-template __declspec(noinline) std::map<int, PathNode*>::_Mybase::~_Tree() noexcept;
-
+extern template std::map<int, PathNode*>::_Mybase::~_Tree() noexcept; 
 
 template <>
 template <>
