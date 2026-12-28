@@ -42,6 +42,14 @@ constexpr auto std::vector<std::basic_string<char,std::char_traits<char>,std::al
   _RERAISE;
   _CATCH_END
 
-  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  _My_data._Orphan_all();
+  if (_Myfirst) {
+    _Destroy(_Myfirst, _Mylast);
+    _Getal().deallocate(_Myfirst, static_cast<size_type>(_My_data._Myend - _Myfirst));
+  }
+
+  _Myfirst = _Newvec;
+  _Mylast = _Newvec + _Newsize;
+  _My_data._Myend = _Newvec + _Newcapacity;
   return _Newvec + _Whereoff;
 }
