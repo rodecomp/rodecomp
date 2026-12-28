@@ -692,7 +692,7 @@ UICashEmotionListWnd::UICashEmotionListWnd()
 // FUNCTION: fn_09404
 UICashEmotionListWnd::~UICashEmotionListWnd() {
   g_cashEmotionMgr->selectedPackId = -1;
-  g_timeScheduler->RemoveSchedulesByKey(7);
+  this->StopExpirySchedule();
 }
 
 // OFFSET: 0x007C7170
@@ -969,7 +969,7 @@ int UICashEmotionListWnd::SetPeriod(int packId) {
 // OFFSET: 0x007C80C0
 // FUNCTION: fn_09416
 void UICashEmotionListWnd::RestartExpirySchedule() {
-  g_timeScheduler->RemoveSchedulesByKey(7);
+  this->StopExpirySchedule();
   if (g_cashEmotionMgr->m_expiry.size() != 0) {
     const std::uint64_t now = _Xtime_get_ticks();
     g_timeScheduler->AddSchedule(new CEmotionPurchaseUseableTimeUISchedule(now, 30000, 1));
