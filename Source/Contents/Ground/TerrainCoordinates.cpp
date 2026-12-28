@@ -34,11 +34,14 @@ void CWorld::WorldToCell(float x, float z, int& column, int& row) const {
   row = static_cast<int>(z) / this->terrain->cellSize + this->terrain->height / 2;
 }
 
+constexpr int kSubcellsPerCell = 16;
+constexpr float kSubcellScale = 1.0f / kSubcellsPerCell;
+
 // OFFSET: 0x00CD36E0
 // FUNCTION: fn_21270
 void CGameMode::CellCenter(int column, int row, float& x, float& z) const {
   const auto terrain = [this]() { return this->scene->terrain; };
-  const float offset = static_cast<float>(terrain()->cellSize) * 8.0f * 0.0625f;
+  const float offset = static_cast<float>(terrain()->cellSize) * (kSubcellsPerCell / 2) * kSubcellScale;
   x = (static_cast<float>(column) - static_cast<float>(terrain()->width) * 0.5f) * static_cast<float>(terrain()->cellSize) + offset;
   z = (static_cast<float>(row) - static_cast<float>(terrain()->height) * 0.5f) * static_cast<float>(terrain()->cellSize) + offset;
 }
@@ -48,9 +51,9 @@ void CGameMode::CellCenter(int column, int row, float& x, float& z) const {
 void CGameMode::SubcellPosition(int column, int row, int subColumn, int subRow, float& x, float& z) const {
   const auto terrain = [this]() { return this->scene->terrain; };
   x = (static_cast<float>(column) - static_cast<float>(terrain()->width) * 0.5f) * static_cast<float>(terrain()->cellSize) +
-    static_cast<float>(subColumn) * static_cast<float>(terrain()->cellSize) * 0.0625f;
+    static_cast<float>(subColumn) * static_cast<float>(terrain()->cellSize) * kSubcellScale;
   z = (static_cast<float>(row) - static_cast<float>(terrain()->height) * 0.5f) * static_cast<float>(terrain()->cellSize) +
-    static_cast<float>(subRow) * static_cast<float>(terrain()->cellSize) * 0.0625f;
+    static_cast<float>(subRow) * static_cast<float>(terrain()->cellSize) * kSubcellScale;
 }
 
 // OFFSET: 0x00CD50A0
@@ -68,11 +71,11 @@ void CGameMode::WorldSubcell(float x, float z, int& column, int& row, int& subCo
   row = static_cast<int>(flooredZ);
 
   const float fractionX = (static_cast<float>(this->scene->terrain->width / 2) + localX) - static_cast<float>(column);
-  const float sixteenthsX = std::floor(fractionX * 16.0f);
-  subColumn = static_cast<int>(sixteenthsX) % 16;
+  const float sixteenthsX = std::floor(fractionX * kSubcellsPerCell);
+  subColumn = static_cast<int>(sixteenthsX) % kSubcellsPerCell;
   const float fractionZ = (static_cast<float>(this->scene->terrain->height / 2) + localZ) - static_cast<float>(row);
-  const float sixteenthsZ = std::floor(fractionZ * 16.0f);
-  subRow = static_cast<int>(sixteenthsZ) % 16;
+  const float sixteenthsZ = std::floor(fractionZ * kSubcellsPerCell);
+  subRow = static_cast<int>(sixteenthsZ) % kSubcellsPerCell;
 }
 
 // OFFSET: 0x00A8C790
