@@ -250,3 +250,25 @@ void CWhisperBlockMgr::Remove(std::string name) {
 
   this->m_names.erase(std::string(name.c_str()));
 }
+
+// OFFSET: 0x00AD9980
+// FUNCTION: fn_17889
+bool CPathFinder::LoadAttr(std::string name) {
+  C3dAttr* attr;
+  const auto found = this->attrCache.find(name);
+  if (found != this->attrCache.end()) {
+    attr = found->second;
+  } else {
+    attr = new C3dAttr;
+    if (attr == nullptr) {
+      return false;
+    }
+
+    this->attrCache[name] = attr;
+    name += ".gat";
+    attr->Load(name.c_str());
+  }
+  this->attr = attr;
+  return true;
+}
+

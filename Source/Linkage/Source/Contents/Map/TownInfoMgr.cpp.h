@@ -1,4 +1,8 @@
 #pragma once
+
+#include "Contents/Movement/TerrainPathSearch.h"
+#include "Resource/World/TerrainResource.h"
+extern template std::_Tree_val<std::_Tree_simple_types<std::pair<const std::string, C3dAttr*>>>::_Nodeptr std::_Tree_val<std::_Tree_simple_types<std::pair<const std::string, C3dAttr*>>>::_Insert_node(const std::_Tree_id<std::_Tree_val<std::_Tree_simple_types<std::pair<const std::string, C3dAttr*>>>::_Nodeptr>, const std::_Tree_val<std::_Tree_simple_types<std::pair<const std::string, C3dAttr*>>>::_Nodeptr) noexcept;
 #include <vector>
 struct TownInfo;
 template <>
