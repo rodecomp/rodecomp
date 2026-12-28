@@ -115,7 +115,7 @@ template std::unordered_map<int, EquipmentValueC>::unordered_map();
 template std::unordered_map<int, int>::unordered_map();
 template std::unordered_map<unsigned int, int>::unordered_map();
 template std::unordered_map<int, int>::~unordered_map();
-template __forceinline std::set<unsigned int>::_Mybase::~_Tree() noexcept;
+template std::set<unsigned int>::_Mybase::~_Tree() noexcept;
 template __forceinline std::map<int, int>::_Mybase::~_Tree() noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<unsigned int>>::_Erase_head(std::allocator<std::_Tree_node<unsigned int, void*>>&) noexcept;
 template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, int>>>::_Erase_head(std::allocator<std::_Tree_node<std::pair<const int, int>, void*>>&) noexcept;
