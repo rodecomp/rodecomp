@@ -1290,8 +1290,7 @@ void CUIRenewQuestUI::OnClose() {
 // OFFSET: 0x00A66370
 // FUNCTION: fn_45520
 void CUIRenewQuestUI::OnSearchButton() {
-  this->searchText = this->searchEdit->edit->Text();
-  this->UpdateQuestLists(RENEW_QUEST_LIST_ALL);
+  this->OnSearchSubmit();
 }
 
 // INLINED
