@@ -197,11 +197,7 @@ void CCaneOfEvilEyeEffect::Open() {
 // OFFSET: 0x006F9340
 // FUNCTION: fn_06879
 bool CCaneOfEvilEyeEffect::IsAlive() {
-  if (this->ActorExists() && (!this->eyes.empty() || !this->lights.empty())) {
-    return true;
-  }
-
-  return false;
+  return this->ActorExists() && (!this->eyes.empty() || !this->lights.empty());
 }
 
 // OFFSET: 0x006F9370
