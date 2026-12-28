@@ -1,5 +1,6 @@
 template bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
 template std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, int>, void*>*> std::map<std::string, int>::_Mybase::_Find_lower_bound<std::string>(const std::string&) const;
+template void std::_Destroy_range<std::allocator<SearchStoreResult>>(SearchStoreResult*, SearchStoreResult* const, std::allocator<SearchStoreResult>&) noexcept;
 
 
 // OFFSET: 0x005BEA30
