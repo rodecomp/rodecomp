@@ -644,23 +644,25 @@ void UIAchViewWnd::Paint() {
     }
   }
 
-  if (HasReward(this->info->reward)) {
-    int width = 0;
-    int count = 0;
-    for (int index = 0; index < 3; ++index) {
-      if (this->rewards[index]->geometry.visible == 1) {
-        width += this->rewards[index]->geometry.width;
-        ++count;
-      }
-    }
+  if (!HasReward(this->info->reward)) {
+    return;
+  }
 
-    int x = static_cast<int>((this->geometry.width - count * 8 - width + 8) * 0.5);
-    for (int index = 0; index < 3; ++index) {
-      if (this->rewards[index]->geometry.visible == 1) {
-        const int left = x;
-        x += 70;
-        this->rewards[index]->Move(left, 304);
-      }
+  int width = 0;
+  int count = 0;
+  for (int index = 0; index < 3; ++index) {
+    if (this->rewards[index]->geometry.visible == 1) {
+      width += this->rewards[index]->geometry.width;
+      ++count;
+    }
+  }
+
+  int x = static_cast<int>((this->geometry.width - count * 8 - width + 8) * 0.5);
+  for (int index = 0; index < 3; ++index) {
+    if (this->rewards[index]->geometry.visible == 1) {
+      const int left = x;
+      x += 70;
+      this->rewards[index]->Move(left, 304);
     }
   }
 }
