@@ -380,7 +380,7 @@ void CGameMode::ReceiveStatus(const unsigned char* data) {
   g_session.InvalidateWindowFrames();
   g_session.m_plusAspd = packet->values[13];
   g_session.InvalidateWindowFrames();
-  if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.statusWnd)) {
+  if (UIWindow* window = g_windowMgr.statusWnd) {
     window->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
   }
 }
@@ -440,7 +440,7 @@ void CGameMode::ReceiveStatusChange(const unsigned char* data) {
     break;
   }
 
-  if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.statusWnd)) {
+  if (UIWindow* window = g_windowMgr.statusWnd) {
     window->SendMsg(nullptr, UM_REFRESHBUTTON, 0, 0, 0, 0);
   }
 }
@@ -456,7 +456,7 @@ void CGameMode::ReceiveStatusChangeEffect(const unsigned char* data) {
 // FUNCTION: fn_21841
 void CGameMode::ReceiveStatusChangeAck(const unsigned char* data) {
   this->waitingReqStatusAck = 0;
-  UIWindow* window = static_cast<UIWindow*>(g_windowMgr.statusWnd);
+  UIWindow* window = g_windowMgr.statusWnd;
   const auto* packet = reinterpret_cast<const StatusChangeAckPacket*>(data);
   if (!packet->result) {
     return;
@@ -2688,7 +2688,7 @@ void CGameMode::ReceiveActorStatusValuePacket(const unsigned char* data) {
 // FUNCTION: fn_22145
 void CGameMode::ReceivePartyMemberEffect(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PartyMemberEffectPacket*>(data);
-  auto* actor = static_cast<CAbleToMakeEffect*>(this->scene->GetGameActorByAID(packet->aid));
+  CAbleToMakeEffect* actor = this->scene->GetGameActorByAID(packet->aid);
   if (!actor) {
     return;
   }
