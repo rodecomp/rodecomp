@@ -587,28 +587,7 @@ void CLevel150SubEffect::OnProcess() {
       }
       particle->animationParameter = size;
 
-      {
-  const int angle = static_cast<int>(particle->angle);
-  CGameMode* mode = g_modeMgr.GetGameMode();
-  const int yaw = static_cast<int>(mode->camera->camera.yaw);
-  const float scale = particle->animationParameter;
-  const float height = particle->animationParameters[0];
-
-  matrix rotation;
-  rotation.Identity();
-  rotation.MakeYRotation(static_cast<float>(angle) / 180.0f * 3.141592f - static_cast<float>(yaw) / 180.0f * 3.141592f);
-  matrix scaling;
-  scaling.Identity();
-  scaling.SetScale(scale * 0.5f, scale * 0.5f, 1.0f);
-  matrix translate;
-  translate.Identity();
-  translate.MakeTranslate(0.0f, -height, 0.0f);
-  matrix first;
-  first.Compose(scaling, rotation);
-  matrix result;
-  result.Compose(first, translate);
-  particle->transform = result;
-    }
+      this->UpdateParticleTransform(particle);
     }
 
     ++particle->elapsedFrames;
