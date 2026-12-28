@@ -1,3 +1,4 @@
+#include "Render/Device/RenderBackends.h"
 #include "Contents/Async/AsyncWorkMgr.h"
 #include "Contents/Emblems/EmblemDataMgr.h"
 #include "Client/Session/Session.h"
@@ -85,4 +86,14 @@ bool CEmblemDataMgr::Upload(std::uint32_t guildId, std::string path) {
   workMgr->UploadEmblem(this->m_uploadUrl, g_session.m_aid, token, g_session.m_worldName, guildId, path);
 
   return true;
+}
+
+// OFFSET: 0x0056A2A0
+// FUNCTION: fn_02289
+std::vector<RenderSystemInfo> EnumerateRenderBackends() {
+  std::vector<RenderSystemInfo> backends;
+  backends.push_back({RENDER_BACKEND_DX7, "DirectX 7"});
+  backends.push_back({RENDER_BACKEND_DX9, "DirectX 9"});
+
+  return backends;
 }
