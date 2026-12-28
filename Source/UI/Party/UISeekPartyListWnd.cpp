@@ -503,11 +503,10 @@ void UISeekPartyListWnd::NotifyNewAd() {
 // OFFSET: 0x009435F0
 // FUNCTION: fn_12825
 bool UISeekPartyListWnd::MatchesFilter(PARTY_BOOKING_AD_INFO info) {
-  if (this->m_filter.level> 0 && (this->m_filter.level> info.detail.level || this->m_filter.level+ 15 < info.detail.level)) {
-    return false;
-  }
-
-  if (this->m_filter.mapId> 0 && this->m_filter.mapId!= info.detail.mapId) {
+  if (
+    (this->m_filter.level > 0 && (this->m_filter.level > info.detail.level || this->m_filter.level + 15 < info.detail.level)) ||
+    (this->m_filter.mapId > 0 && this->m_filter.mapId != info.detail.mapId)
+  ) {
     return false;
   }
 
@@ -542,11 +541,7 @@ void UISeekPartyListWnd::OnWheel(int delta) {
 // OFFSET: 0x0091BB10
 // FUNCTION: fn_12607
 int UISeekPartyListWnd::HitTestRow(int x, int y) {
-  if (x > this->geometry.width - 20 || x < 20) {
-    return -1;
-  }
-
-  if (y < 120 || y > this->geometry.height - 30) {
+  if (x > this->geometry.width - 20 || x < 20 || y < 120 || y > this->geometry.height - 30) {
     return -1;
   }
 
