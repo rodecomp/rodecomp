@@ -2524,3 +2524,46 @@ void CUIStaticText::UpdateText() {
   this->Invalidate();
 }
 
+// OFFSET: 0x009ED010
+// FUNCTION: fn_14566
+void CUITextButton::UpdateText() {
+  if (this->fitText) {
+    if (this->orientation == 1) {
+      this->displayText = this->FitVerticalDisplayText(this->geometry.height, this->text.c_str(), this->fontIndex, this->fontHeight, this->bold);
+    } else {
+      this->displayText = this->FitDisplayText(this->geometry.width, this->text.c_str(), this->fontIndex, this->fontHeight, this->bold);
+    }
+    if (this->displayText != this->text) {
+      this->fullText = this->text;
+    }
+  } else {
+    this->displayText = this->text;
+    this->fullText.clear();
+  }
+
+  SIZE size;
+  if (this->orientation == 1) {
+    size = this->VerticalTextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
+  } else {
+    size = this->TextSize(this->displayText.c_str(), 0, this->fontIndex, this->fontHeight, this->bold, 0);
+  }
+
+  if (this->horizontalAlign == TA_LEFT) {
+    this->textX = 0;
+  } else if (this->horizontalAlign == TA_CENTER) {
+    this->textX = (this->geometry.width - size.cx) / 2;
+  } else if (this->horizontalAlign == TA_RIGHT) {
+    this->textX = this->geometry.width - size.cx;
+  }
+
+  if (this->verticalAlign == TA_TOP) {
+    this->textY = 0;
+  } else if (this->verticalAlign == TA_CENTER) {
+    this->textY = (this->geometry.height - size.cy) / 2;
+  } else if (this->verticalAlign == TA_BOTTOM) {
+    this->textY = this->geometry.height - size.cy;
+  }
+
+  this->Invalidate();
+}
+
