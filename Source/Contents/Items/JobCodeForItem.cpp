@@ -23,20 +23,18 @@
 // FUNCTION: fn_06429
 template <typename... Groups>
 void CJobCodeForItem::AddJobCodeFromGroups(unsigned long code, Groups... groups) {
-  std::set<unsigned int> groupSet = {static_cast<unsigned int>(groups)...};
+  std::set<unsigned int> groupSet{static_cast<unsigned int>(groups)...};
   if (groupSet.empty()) {
     return;
   }
   std::set<JobId> jobs;
   for (const unsigned int& group : groupSet) {
-    auto groupIt = this->m_jobGroups.find(group);
-    if (this->m_jobGroups.end() != groupIt) {
-      jobs.merge(std::set<JobId>(groupIt->second));
+    if (const auto it = this->m_jobGroups.find(group); this->m_jobGroups.end() != it) {
+      jobs.merge(std::set<JobId>(it->second));
     }
   }
 
-  auto it = this->m_jobCodes.find(code);
-  if (this->m_jobCodes.end() == it) {
+  if (const auto it = this->m_jobCodes.find(code); this->m_jobCodes.end() == it) {
     this->m_jobCodes[code] = jobs;
   } else {
     it->second.merge(jobs);
@@ -63,12 +61,11 @@ void CJobCodeForItem::AddJobCodeFromGroups(unsigned long code, Groups... groups)
 // FUNCTION: fn_48597
 template <typename... Jobs>
 void CJobCodeForItem::AddJobCode(unsigned long code, Jobs... jobs) {
-  std::set<JobId> jobSet = {jobs...};
+  std::set<JobId> jobSet{jobs...};
   if (jobSet.empty()) {
     return;
   }
-  auto it = this->m_jobCodes.find(code);
-  if (this->m_jobCodes.end() == it) {
+  if (const auto it = this->m_jobCodes.find(code); this->m_jobCodes.end() == it) {
     this->m_jobCodes[code] = jobSet;
   } else {
     it->second.merge(jobSet);
@@ -97,12 +94,11 @@ void CJobCodeForItem::AddJobCode(unsigned long code, Jobs... jobs) {
 // FUNCTION: fn_49013
 template <typename... Jobs>
 void CJobCodeForItem::AddJobGroup(unsigned int group, Jobs... jobs) {
-  std::set<JobId> jobSet = {jobs...};
+  std::set<JobId> jobSet{jobs...};
   if (jobSet.empty()) {
     return;
   }
-  auto it = this->m_jobGroups.find(group);
-  if (this->m_jobGroups.end() == it) {
+  if (const auto it = this->m_jobGroups.find(group); this->m_jobGroups.end() == it) {
     this->m_jobGroups[group] = jobSet;
   } else {
     it->second.merge(jobSet);
