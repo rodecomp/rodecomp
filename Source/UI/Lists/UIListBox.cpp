@@ -556,29 +556,6 @@ void UIChatHisBox::CopyHistory(const UIChatHisBox& other) {
   this->RebuildHistory();
 }
 
-// OFFSET: 0x00875860
-// FUNCTION: fn_11200
-void UIComboBoxID::AddLine(const char* text, int id, int data) {
-  const int index = static_cast<int>(this->lines.size());
-  this->lines.insert({index, std::make_pair(id, text)});
-  const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
-  this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
-
-  if (data != 0) {
-    this->lineData.insert({index, data});
-  }
-}
-
-// OFFSET: 0x00875DD0
-// FUNCTION: fn_11203
-void UIListBoxID::AddLine(const char* text, int id) {
-  this->lines.insert({static_cast<int>(this->lines.size()), std::make_pair(id, text)});
-  const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
-  this->contentWidth = std::max(this->contentWidth, width);
-  this->Refresh();
-}
-
 // OFFSET: 0x0086D8C0
 // FUNCTION: fn_11054
 UIListBox2::UIListBox2() : UIListBox(), fontFamily(0), fontHeight(12), bold(0), italic(0) {
@@ -619,43 +596,5 @@ UIListBoxID::UIListBoxID()
     this->backgroundColor[i] = 255;
   }
   this->selectionColor = g_skinInfo.PaletteColor({3, 2}, g_skinInfo.Selected());
-}
-
-// OFFSET: 0x0082F720
-// FUNCTION: fn_52121
-void UISwapEquipmentWnd::GetLayerOrder(int* order) {
-  for (int index = 0; index < 8; ++index) {
-    order[index] = index;
-  }
-
-  std::map<int, int> layers;
-  for (int layer = 4; layer <= 6; ++layer) {
-    int view = 0;
-    int type = 0;
-    switch (layer) {
-    case 4:
-      view = this->midAccessory;
-      type = 4;
-      break;
-    case 5:
-      view = this->topAccessory;
-      type = 3;
-      break;
-    case 6:
-      view = this->bottomAccessory;
-      type = 2;
-      break;
-    }
-
-    int priority = -1;
-    g_session.m_hotkeyScript->Call("GetLayerPriority", "ddd>d", 0, type, view, &priority);
-    const std::pair<int, int> entry(priority, layer);
-    layers.insert(entry);
-  }
-
-  int index = 4;
-  for (std::map<int, int>::iterator layer = layers.begin(); layer != layers.end(); ++layer, ++index) {
-    order[index] = layer->second;
-  }
 }
 

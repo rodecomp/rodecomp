@@ -317,3 +317,7 @@ constexpr void std::vector<UIString*>::_Tidy() noexcept {
     _Myend = nullptr;
   }
 }
+#include "UI/Lists/UIListBox.h"
+#include <algorithm>
+#include "UI/Items/UISwapEquipmentWnd.h"
+#include "Script/LuaScript.h"
