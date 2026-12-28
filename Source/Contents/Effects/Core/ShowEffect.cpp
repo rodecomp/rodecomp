@@ -35,7 +35,7 @@ void CShowEffect::Add(int tag, int effectId) {
         return;
       }
     } else {
-      CAbleToMakeEffect* target = static_cast<CAbleToMakeEffect*>(world->GetGameActorByAID(actorId));
+      CAbleToMakeEffect* target = world->GetGameActorByAID(actorId);
       if (!target || !target->LaunchTaggedEffect(effectId, tag)) {
         return;
       }
