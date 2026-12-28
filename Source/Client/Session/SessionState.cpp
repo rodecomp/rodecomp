@@ -356,28 +356,6 @@ void CSession::SetSwapArrowIndex(std::uint32_t value) {
   mode->scene->player->skillEffect->SendMsg(nullptr, AM_SETCOUNT, 1, 0, 0);
 }
 
-// OFFSET: 0x00E49930
-// FUNCTION: fn_24238
-void CSession::ResolvePendingActorName(unsigned long id, const char* name) {
-  if (!name || std::strlen(name) == 0) {
-    return;
-  }
-
-  UIWindow* chat = g_windowMgr.chatWnd;
-  if (!chat) {
-    return;
-  }
-
-  std::uint32_t key = id;
-  if (this->pendingActorNames.ids.end() == this->pendingActorNames.ids.find(key)) {
-    return;
-  }
-
-  chat->SendMsg(nullptr, UM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(name), 0, 0, 0);
-  g_windowMgr.SendNotice(UIM_RESOLVE_PLAYER_TAGS, reinterpret_cast<std::intptr_t>(name), 0, 0, 0, 0);
-  this->pendingActorNames.ids.erase(id);
-}
-
 // OFFSET: 0x00E1A5E0
 // FUNCTION: fn_23849
 void CSession::InitSkillEffectIds() {
