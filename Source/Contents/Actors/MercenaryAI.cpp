@@ -273,20 +273,16 @@ int AiHomunAttack(lua_State* state) {
 
   std::uint32_t aid = static_cast<std::uint32_t>(luaL_checknumber(state, 1));
   std::uint32_t target = static_cast<std::uint32_t>(luaL_checknumber(state, 2));
-  if (!g_session.IsHomunAid(aid)) {
-    return 0;
-  }
-  if (g_session.m_mercenaryAid != 0 && g_session.IsMercenaryAid(target)) {
+  if (!g_session.IsHomunAid(aid) || (g_session.m_mercenaryAid != 0 && g_session.IsMercenaryAid(target))) {
     return 0;
   }
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   CGameActor* actor = mode->scene->GetGameActorByAID(aid);
   CGameActor* targetActor = mode->scene->GetGameActorByAID(target);
-  if (!actor || !targetActor) {
-    return 0;
-  }
-  if (IsInvisible(targetActor->GetStateFlags()) || IsHiding(targetActor->GetStateFlags()) || IsCloaking(targetActor->GetStateFlags())) {
+  if (
+    !actor || !targetActor || IsInvisible(targetActor->GetStateFlags()) || IsHiding(targetActor->GetStateFlags()) || IsCloaking(targetActor->GetStateFlags())
+  ) {
     return 0;
   }
 
@@ -310,20 +306,16 @@ int AiHomunAttack(lua_State* state) {
 int AiMercenaryAttack(lua_State* state) {
   std::uint32_t aid = static_cast<std::uint32_t>(luaL_checknumber(state, 1));
   std::uint32_t target = static_cast<std::uint32_t>(luaL_checknumber(state, 2));
-  if (!g_session.IsMercenaryAid(aid)) {
-    return 0;
-  }
-  if (g_session.m_homunAid != 0 && g_session.IsHomunAid(target)) {
+  if (!g_session.IsMercenaryAid(aid) || (g_session.m_homunAid != 0 && g_session.IsHomunAid(target))) {
     return 0;
   }
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   CGameActor* actor = mode->scene->GetGameActorByAID(aid);
   CGameActor* targetActor = mode->scene->GetGameActorByAID(target);
-  if (!actor || !targetActor) {
-    return 0;
-  }
-  if (IsInvisible(targetActor->GetStateFlags()) || IsHiding(targetActor->GetStateFlags()) || IsCloaking(targetActor->GetStateFlags())) {
+  if (
+    !actor || !targetActor || IsInvisible(targetActor->GetStateFlags()) || IsHiding(targetActor->GetStateFlags()) || IsCloaking(targetActor->GetStateFlags())
+  ) {
     return 0;
   }
 
@@ -1090,10 +1082,10 @@ int AiSkillGround(lua_State* state) {
   skillArgs[2] = static_cast<int>(luaL_checknumber(state, 5));
   skillArgs[3] = static_cast<int>(luaL_checknumber(state, 2));
 
-  if (!g_session.IsHomunAid(aid) && !g_session.IsMercenaryAid(aid)) {
-    return 0;
-  }
-  if (!g_session.IsHomunculusSkill(static_cast<unsigned>(skillArgs[0])) && !g_session.IsMercenarySkill(static_cast<unsigned>(skillArgs[0]))) {
+  if (
+    (!g_session.IsHomunAid(aid) && !g_session.IsMercenaryAid(aid)) ||
+    (!g_session.IsHomunculusSkill(static_cast<unsigned>(skillArgs[0])) && !g_session.IsMercenarySkill(static_cast<unsigned>(skillArgs[0])))
+  ) {
     return 0;
   }
 
@@ -1115,11 +1107,7 @@ int AiSkillObject(lua_State* state) {
   std::uint32_t target = static_cast<std::uint32_t>(luaL_checknumber(state, 4));
 
   CSkillInfo skill = g_session.LookupSkill(skillId);
-  if (!skill.available) {
-    return 0;
-  }
-
-  if (!g_session.IsHomunAid(aid) && !g_session.IsMercenaryAid(aid)) {
+  if (!skill.available || (!g_session.IsHomunAid(aid) && !g_session.IsMercenaryAid(aid))) {
     return 0;
   }
 
