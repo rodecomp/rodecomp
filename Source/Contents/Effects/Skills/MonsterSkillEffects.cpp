@@ -196,11 +196,7 @@ bool CSprArrowEffect::IsAlive() {
 void CSprArrowEffect::OnProcess() {
   const float ticks = static_cast<float>((timeGetTime() - this->startTick) / 24.0);
   float delay = this->delayFrames;
-  if (ticks < delay) {
-    return;
-  }
-
-  if (!this->spriteParticle || !this->spriteParticle->action) {
+  if (ticks < delay || !this->spriteParticle || !this->spriteParticle->action) {
     return;
   }
 
@@ -2128,11 +2124,7 @@ void CItemDropEffect::InitEvents() {
 // OFFSET: 0x00719660
 // FUNCTION: fn_07309
 bool CItemDropEffect::IsAlive() {
-  if (this->actor == 0) {
-    return false;
-  }
-
-  if (!g_modeMgr.GetGameMode()->scene->GetItemByAID(this->actor)) {
+  if (this->actor == 0 || !g_modeMgr.GetGameMode()->scene->GetItemByAID(this->actor)) {
     return false;
   }
 
@@ -3212,20 +3204,12 @@ void CRandomOptEffect::Open() {
 // OFFSET: 0x00721230
 // FUNCTION: fn_07371
 bool CRandomOptEffect::IsAlive() {
-  if (this->actor == 0) {
-    return false;
-  }
-
-  if (!g_modeMgr.GetGameMode()) {
+  if (this->actor == 0 || !g_modeMgr.GetGameMode()) {
     return false;
   }
 
   CWorld* world = g_modeMgr.GetGameMode()->scene;
-  if (!world) {
-    return false;
-  }
-
-  if (!world->GetItemByAID(this->actor)) {
+  if (!world || !world->GetItemByAID(this->actor)) {
     return false;
   }
 
