@@ -2045,7 +2045,7 @@ void CRagEffect::Steal() {
 // OFFSET: 0x00C3CC40
 // FUNCTION: fn_20112
 bool CRagEffect::ProcessEZ2STRC3CC40() {
-  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+  return this->EZ2STROnlyEffect();
 }
 
 // OFFSET: 0x00C3FE00
@@ -2102,7 +2102,7 @@ bool CRagEffect::LexDivina() {
     PlayEffectWaveAt(*this, "effect\\priest_lexdivina.wav", 0.0f);
   }
 
-  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+  return this->EZ2STROnlyEffect();
 }
 
 // OFFSET: 0x00C37A60
@@ -14312,7 +14312,7 @@ bool CRagEffect::StormGust() {
     }
   }
 
-  return this->ProcessEZ2STR(0.0f, -80.0f, 0.0f) ? true : false;
+  return this->EZ2STROnlyEffect();
 }
 
 // OFFSET: 0x00C0F7E0
