@@ -12,7 +12,7 @@
 #include <timeapi.h>
 #include <map>
 
-template __declspec(noinline) void std::deque<std::uint32_t>::pop_front() noexcept;
+extern template void std::deque<std::uint32_t>::pop_front() noexcept;
 template __declspec(noinline) std::map<std::uint32_t, CPlayerNameDictionary::Entry>::_Mybase::iterator
 std::map<std::uint32_t, CPlayerNameDictionary::Entry>::_Mybase::find(const std::uint32_t&);
 template <>
