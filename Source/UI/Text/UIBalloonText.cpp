@@ -26,7 +26,7 @@ int g_nameBalloonFontHeight = 12;
 
 // OFFSET: 0x0084E970
 // FUNCTION: fn_10648
-__declspec(noinline) UIBalloonText::UIBalloonText() : UIWindow(0) {
+UIBalloonText::UIBalloonText() : UIWindow(0) {
   this->m_richText = 0;
   this->balloonFlag = 0;
   this->m_fontHeight = 12;
