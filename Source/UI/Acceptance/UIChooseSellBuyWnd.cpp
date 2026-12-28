@@ -2759,11 +2759,7 @@ void UINpcTextEditDialogWnd::InsertSkillTag(int tagId) {
     }
   }
 
-  if (this->m_tagCtrl->tags.size() >= 3) {
-    return;
-  }
-
-  if (this->edit->Length() + this->edit->tagTextLength > this->edit->maximum) {
+  if (this->m_tagCtrl->tags.size() >= 3 || this->edit->Length() + this->edit->tagTextLength > this->edit->maximum) {
     return;
   }
 
@@ -2862,11 +2858,7 @@ void UIPetTamingDeceiveWnd::OnProcess() {
     return;
   }
 
-  if (this->m_frame != this->m_tick / this->m_delay || this->m_delay > this->m_maxDelay) {
-    return;
-  }
-
-  if (timeGetTime() - this->m_finishTime < 2000) {
+  if (this->m_frame != this->m_tick / this->m_delay || this->m_delay > this->m_maxDelay || timeGetTime() - this->m_finishTime < 2000) {
     return;
   }
 
@@ -4852,11 +4844,7 @@ void UIMenuWnd::OnCreate(int, int) {
 // OFFSET: 0x008CED30
 // FUNCTION: fn_12072
 void UIFrameWnd::FitLastTextLine(int width, unsigned lineCount, int family, int height, FrameTextLines& lines) {
-  if (lines.begin() == lines.end()) {
-    return;
-  }
-
-  if (static_cast<unsigned>(lines.end() - lines.begin()) < lineCount - 1) {
+  if (lines.begin() == lines.end() || static_cast<unsigned>(lines.end() - lines.begin()) < lineCount - 1) {
     return;
   }
 
@@ -6139,15 +6127,9 @@ void UIComboBoxIDWnd::OnCreate(int width, int height) {
 // OFFSET: 0x008D9F20
 // FUNCTION: fn_12139
 bool UIEquipWnd::IsEquipViewHidden() const {
-  if (g_session.cartType > 0) {
-    return false;
-  }
-
-  if (
-    HasFalcon(g_session.m_jobFlags) || IsRidingPeco(g_session.m_jobFlags) || IsRidingGreenDragon(g_session.m_jobFlags) ||
+  if (g_session.cartType > 0 || HasFalcon(g_session.m_jobFlags) || IsRidingPeco(g_session.m_jobFlags) || IsRidingGreenDragon(g_session.m_jobFlags) ||
     IsRidingBrownDragon(g_session.m_jobFlags) || IsRidingGrayDragon(g_session.m_jobFlags) || IsRidingBlueDragon(g_session.m_jobFlags) ||
-    IsRidingRedDragon(g_session.m_jobFlags) || IsRidingMadogear(g_session.m_jobFlags)
-  ) {
+    IsRidingRedDragon(g_session.m_jobFlags) || IsRidingMadogear(g_session.m_jobFlags)) {
     return false;
   }
 
@@ -13317,13 +13299,10 @@ inline bool UIItemCollectionWnd::MatchesItemCards(const ITEM_INFO& item) const {
 // OFFSET: 0x008DA380
 // FUNCTION: fn_45765
 bool UIItemCollectionWnd::MatchesDisplayedItem(const ITEM_INFO& item) const {
-  if (item.itemId != this->m_item.itemId || item.refiningLevel != this->m_item.refiningLevel) {
-    return false;
-  }
-  if (item.cards[0] != this->m_item.cards[0] || item.cards[1] != this->m_item.cards[1]) {
-    return false;
-  }
-  if (item.cards[2] != this->m_item.cards[2] || item.cards[3] != this->m_item.cards[3]) {
+  if (
+    item.itemId != this->m_item.itemId || item.refiningLevel != this->m_item.refiningLevel || item.cards[0] != this->m_item.cards[0] ||
+    item.cards[1] != this->m_item.cards[1] || item.cards[2] != this->m_item.cards[2] || item.cards[3] != this->m_item.cards[3]
+  ) {
     return false;
   }
   return true;
