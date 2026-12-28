@@ -238,11 +238,11 @@ struct SpriteLayerResources;
 #include "UI/Window/UIWindow.h"
 
 using CharacterResourceMap = std::map<int, SpriteLayerResources>;
-template __forceinline std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alnode>::_Tree_temp_node(
+template std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alnode>::_Tree_temp_node(
   CharacterResourceMap::_Mybase::_Alnode&, CharacterResourceMap::_Mybase::_Nodeptr, const std::piecewise_construct_t&, std::tuple<const int&>&&, std::tuple<>&&
 );
 
-template __forceinline std::pair<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*, bool>
+template std::pair<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*, bool>
 std::map<int, SpriteLayerResources>::_Try_emplace<const int&>(const int&);
 template std::_Tree<std::_Tmap_traits<int, SpriteLayerResources, std::less<int>, std::allocator<std::pair<const int, SpriteLayerResources>>, false>>::~_Tree() noexcept;
 template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(

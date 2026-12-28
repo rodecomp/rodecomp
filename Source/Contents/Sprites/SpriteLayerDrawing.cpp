@@ -1282,7 +1282,7 @@ void FuncDrawWNDChar::LoadResources(const std::list<int>& layers) {
     resource.sprite = static_cast<CSprRes*>(ResourceMgr::Instance().Load(sprName));
     resource.action = static_cast<CActRes*>(ResourceMgr::Instance().Load(actName));
     if (resource.sprite && resource.action) {
-      this->m_resources.try_emplace(layer).first->second = resource;
+      this->m_resources[layer] = resource;
     }
   }
 
