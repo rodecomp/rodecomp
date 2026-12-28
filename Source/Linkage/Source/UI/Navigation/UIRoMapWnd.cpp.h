@@ -45,6 +45,16 @@ constexpr std::vector<RoMapMarker,std::allocator<RoMapMarker> >::~vector() noexc
 
 template __declspec(noinline) std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
 template __declspec(noinline) int std::_Traits_compare<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
+#include "Script/MiniMapPosition.h"
+using KafraServiceMapTree = std::_Tree<std::_Tmap_traits<
+  std::string, std::vector<std::string>, std::less<std::string>, std::allocator<std::pair<const std::string, std::vector<std::string>>>, false>>;
+extern template std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, std::vector<std::string>>, void*>*>
+KafraServiceMapTree::_Find_lower_bound<std::string>(const std::string&) const;
+using MiniMapPositionTree =
+  std::_Tree<std::_Tmap_traits<std::string, MiniMapPosition, std::less<std::string>, std::allocator<std::pair<const std::string, MiniMapPosition>>, false>>;
+extern template std::_Tree_find_result<std::_Tree_node<std::pair<const std::string, MiniMapPosition>, void*>*>
+MiniMapPositionTree::_Find_lower_bound<std::string>(const std::string&) const;
+extern template MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
 extern template std::string* std::vector<std::string>::_Ucopy<std::string*>(std::string*, std::string*, std::string*);
 template __forceinline std::basic_string<char>::~basic_string() noexcept;
 // OFFSET: 0x0090FAE0
