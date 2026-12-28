@@ -66,7 +66,7 @@ bool PartyBookingMgr::FlushPending() {
 
   int count = 0;
   for (auto it = this->m_pending.begin(), end = this->m_pending.end(); it != end; ++it, ++count) {
-    this->m_entries.insert(std::pair<const int, PartyBookingEntry>(it->first, it->second));
+    this->m_entries.insert({it->first, it->second});
 
     if (this->m_pending.size() == 1) {
       this->m_pending.clear();
@@ -221,7 +221,7 @@ void PartyBookingMgr::OnAdvertisement(PARTY_BOOKING_AD_INFO info) {
     if (this->m_lastPage) {
       std::pair<bool, PartyBookingEntry> result = this->MakeEntry(info);
       if (result.first) {
-        this->m_pending.insert(std::pair<const int, PartyBookingEntry>(info.index, result.second));
+        this->m_pending.insert({info.index, result.second});
       }
       window->NotifyNewAd();
     } else {
@@ -239,7 +239,7 @@ void PartyBookingMgr::AddEntries(const PARTY_BOOKING_AD_INFO* infos, int count, 
   for (int i = 0; i < count; ++i) {
     std::pair<bool, PartyBookingEntry> result = this->MakeEntry(infos[i]);
     if (result.first) {
-      this->m_entries.insert(std::pair<const int, PartyBookingEntry>(infos[i].index, result.second));
+      this->m_entries.insert({infos[i].index, result.second});
       this->m_lastIndex = infos[i].index;
       if (!more) {
         more = this->FlushPending();
@@ -250,7 +250,7 @@ void PartyBookingMgr::AddEntries(const PARTY_BOOKING_AD_INFO* infos, int count, 
   if (more == true) {
     PartyBookingEntry last;
     last.isEnd = true;
-    this->m_entries.insert(std::pair<const int, PartyBookingEntry>(this->m_lastIndex + 1, last));
+    this->m_entries.insert({this->m_lastIndex + 1, last});
   }
 }
 
@@ -312,7 +312,7 @@ void PartyBookingMgr::LoadMapList() {
       }
     }
 
-    this->m_maps.insert(std::pair<const int, std::vector<SeekPartyMapEntry>>(current, maps));
+    this->m_maps.insert({current, maps});
   }
 }
 
