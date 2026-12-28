@@ -4621,10 +4621,8 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     return true;
   }
 
-  if (this->modalResponse == 0) {
-    if (this->LookupWindow(WID_SELECTPACKAGEITEMBOX) || this->LookupWindow(WID_WAITDBSAVEWND)) {
-      return false;
-    }
+  if (this->modalResponse == 0 && (this->LookupWindow(WID_SELECTPACKAGEITEMBOX) || this->LookupWindow(WID_WAITDBSAVEWND))) {
+    return false;
   }
 
   switch (hotkey) {
