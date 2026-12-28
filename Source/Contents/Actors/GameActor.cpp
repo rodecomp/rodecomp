@@ -5331,12 +5331,11 @@ void CGameActor::SetGuildInfo(int guildId, int version) {
 
   this->guildId = guildId;
   if (this->GetEffectiveJob(-1) != JT_GUILD_SKILL_FLAG) {
-    if (this->GetEffectiveJob(-1) != JT_GUILD_FLAG && version <= 0) {
-      return;
-    }
-    if (!g_session.IsNpcJob(this->GetEffectiveJob(-1)) && !g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) &&
-        !g_session.IsGuardianJob(this->GetEffectiveJob(-1)) && this->GetEffectiveJob(-1) != JT_GUILD_FLAG &&
-        this->GetEffectiveJob(-1) != JT_EMPELIUM) {
+    if (
+      (this->GetEffectiveJob(-1) != JT_GUILD_FLAG && version <= 0) ||
+      (!g_session.IsNpcJob(this->GetEffectiveJob(-1)) && !g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) &&
+       !g_session.IsGuardianJob(this->GetEffectiveJob(-1)) && this->GetEffectiveJob(-1) != JT_GUILD_FLAG && this->GetEffectiveJob(-1) != JT_EMPELIUM)
+    ) {
       return;
     }
   }
@@ -7537,10 +7536,7 @@ void CGameActor::ClearSiegeNameWindow() {
 // OFFSET: 0x00CAE5E0
 // FUNCTION: fn_21075
 void CGameActor::RefreshGuildEmblemWindow() {
-  if (g_session.GetSiegeMode() == 0) {
-    return;
-  }
-  if (g_session.m_aid == this->render.accountId) {
+  if (g_session.GetSiegeMode() == 0 || g_session.m_aid == this->render.accountId) {
     return;
   }
 
@@ -7552,11 +7548,7 @@ void CGameActor::RefreshGuildEmblemWindow() {
 // OFFSET: 0x00CC4640
 // FUNCTION: fn_21165
 void CGameActor::NotifyCellMove(const float* x, const float* z) {
-  if (this->GetGdid() < 1) {
-    return;
-  }
-
-  if (g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) == 0) {
+  if (this->GetGdid() < 1 || g_session.IsPlayerJobId(this->GetEffectiveJob(-1)) == 0) {
     return;
   }
 
