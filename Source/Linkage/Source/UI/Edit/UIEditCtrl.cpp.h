@@ -348,7 +348,6 @@ constexpr std::vector<UIItemTagButton *,std::allocator<UIItemTagButton *> >::vec
 }
 
 template unsigned int* std::allocator<unsigned int>::allocate(const std::size_t);
-template __forceinline std::string* std::allocator<std::string>::allocate(const std::size_t);
 
 template <>
 // OFFSET: 0x0086A950
