@@ -1,3 +1,7 @@
+#include "UI/Items/UISwapEquipmentWnd.h"
+#include "Client/Session/Session.h"
+#include "Script/LuaScript.h"
+#include <map>
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
@@ -616,3 +620,42 @@ UIListBoxID::UIListBoxID()
   }
   this->selectionColor = g_skinInfo.PaletteColor({3, 2}, g_skinInfo.Selected());
 }
+
+// OFFSET: 0x0082F720
+// FUNCTION: fn_52121
+void UISwapEquipmentWnd::GetLayerOrder(int* order) {
+  for (int index = 0; index < 8; ++index) {
+    order[index] = index;
+  }
+
+  std::map<int, int> layers;
+  for (int layer = 4; layer <= 6; ++layer) {
+    int view = 0;
+    int type = 0;
+    switch (layer) {
+    case 4:
+      view = this->midAccessory;
+      type = 4;
+      break;
+    case 5:
+      view = this->topAccessory;
+      type = 3;
+      break;
+    case 6:
+      view = this->bottomAccessory;
+      type = 2;
+      break;
+    }
+
+    int priority = -1;
+    g_session.m_hotkeyScript->Call("GetLayerPriority", "ddd>d", 0, type, view, &priority);
+    const std::pair<int, int> entry(priority, layer);
+    layers.insert(entry);
+  }
+
+  int index = 4;
+  for (std::map<int, int>::iterator layer = layers.begin(); layer != layers.end(); ++layer, ++index) {
+    order[index] = layer->second;
+  }
+}
+
