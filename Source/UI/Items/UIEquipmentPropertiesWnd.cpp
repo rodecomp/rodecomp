@@ -623,7 +623,8 @@ void CUIEquipmentPropertiesWnd::BindLine(EquipmentPropertiesWnd::CUIItemEquipmen
     line->valueText->SetText(parts[1]);
   } else {
     line->labelText->SetText("");
-    line->valueText->SetText(parts[0].c_str(), parts[0].size());
+    const std::string& value = parts[0];
+    line->valueText->SetText(value.c_str(), value.size());
   }
 }
 
