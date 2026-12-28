@@ -263,3 +263,10 @@ inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std:
   const auto _Result = _Emplace(std::forward<std::pair<int,SpriteLayerQuad> >(_Vals));
   return {iterator(_Result.first, _Get_scary()), _Result.second};
 }
+
+template <>
+// OFFSET: 0x00E040C0
+// FUNCTION: fn_23712
+inline constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::resize(const size_type _Newsize, const value_type& _Val) {
+  _Resize(_Newsize, _Val);
+}
