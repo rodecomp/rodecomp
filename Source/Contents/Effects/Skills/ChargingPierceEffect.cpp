@@ -263,18 +263,7 @@ void CChargingPierceEffect::OnProcess() {
       } else {
         FreeParticle(emitter);
         this->emitters[index] = nullptr;
-        if (!this->sparks[index]) {
-          CParticle* spark = CreateParticle(&this->positionVector, 0x101);
-          spark->effectId = this->id;
-          spark->columnIndex = 1;
-          spark->rowIndex = 0;
-          spark->groupIndex = 1;
-          spark->SetTexture("effect\\new_chargingpierce\\cha_orb.bmp");
-          spark->scale = 1.5f;
-          spark->depthOffset = 0.035f;
-          spark->InitParticleQuad(spark->vertices);
-          this->sparks[index] = spark;
-        }
+        this->CreateSpark(index, 0);
       }
     }
   }
