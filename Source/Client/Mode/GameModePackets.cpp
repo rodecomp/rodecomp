@@ -14338,7 +14338,7 @@ static_assert(sizeof(ActorTypedEntryPacket) == 0x37);
 static_assert(sizeof(NpcStandEntryPacket) == 0x2C);
 
 // INLINED
-static __forceinline bool IsMonsterOrCompanionJob(short job) {
+static inline bool IsMonsterOrCompanionJob(short job) {
   const int id = job;
   return (JT_MON_BEGIN < job && JT_MONSTER_LAST > job) ||
          static_cast<std::uint16_t>(job - JT_EXTENDED_JOB_NAME_START) <= JT_EXTENDED_JOB_NAME_END - JT_EXTENDED_JOB_NAME_START - 1 ||
@@ -25475,7 +25475,7 @@ void CGameMode::ReceiveGuildEmblemImage(const unsigned char* data) {
 }
 
 // INLINED
-static __forceinline EquipmentProperties::CEquipmentWearable* FindEquippedProperty(EquipmentProperties::CEquipmentPropertiesMgr* manager, int location) {
+static inline EquipmentProperties::CEquipmentWearable* FindEquippedProperty(EquipmentProperties::CEquipmentPropertiesMgr* manager, int location) {
   return manager->FindProperty1(GetEquipLocationIndex(location));
 }
 
