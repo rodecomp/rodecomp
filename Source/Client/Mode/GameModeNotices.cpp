@@ -653,7 +653,7 @@ void CGameMode::ReceiveRodexMailDeleted(const unsigned char* packet) {
   }
 
   if (g_windowMgr.rodexInboxWnd) {
-    static_cast<UIWindow*>(g_windowMgr.rodexInboxWnd)->Invalidate();
+    g_windowMgr.rodexInboxWnd->Invalidate();
   }
 }
 
@@ -1149,7 +1149,7 @@ void CGameMode::ReceiveExtraInventorySlots(const unsigned char* data) {
   if (100 >= packet->value) {
     g_session.extraInventorySlots = packet->value;
     if (g_windowMgr.itemWnd) {
-      static_cast<UIWindow*>(g_windowMgr.itemWnd)->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
+      g_windowMgr.itemWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
     }
   }
 }
