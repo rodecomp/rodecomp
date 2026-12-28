@@ -912,13 +912,6 @@ int ITEM_INFO::Slots(char* output, int& capacity, unsigned char consume) const {
   return 0;
 }
 
-namespace {
-  // INLINED
-  __forceinline void AppendText(std::string& result, const char* text) {
-    result.append(text, std::strlen(text));
-  }
-}
-
 // OFFSET: 0x006D59A0
 // FUNCTION: fn_06581
 std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
@@ -929,15 +922,15 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
 
   if (this->identified == 1) {
     if (this->IsApprenticeItem() && CardId(*this, 3) == 1) {
-      AppendText(result, this->Apprentice(text, capacity, 0) <= 0 ? "" : text);
-      AppendText(result, this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
+      [&](const char* text) { result.append(text, std::strlen(text)); }(this->Apprentice(text, capacity, 0) <= 0 ? "" : text);
+      [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
     } else if (CardId(*this, 0) == 254 && CardId(*this, 1) == 0) {
       if (this->refiningLevel > 0) {
-        AppendText(result, this->Refine(text, capacity, 0) <= 0 ? "" : text);
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->Refine(text, capacity, 0) <= 0 ? "" : text);
       }
 
       if (0 < this->grade) {
-        AppendText(result, this->Grade(text, capacity, 0) > 0 ? text : "");
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->Grade(text, capacity, 0) > 0 ? text : "");
       }
 
       if (g_serviceType != ServiceBrazil && g_serviceType != ServiceRussia) {
@@ -945,9 +938,9 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         result += this->Element(text, capacity, 0) <= 0 ? "" : text;
         result += this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text;
       } else {
-        AppendText(result, this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
-        AppendText(result, this->Element(text, capacity, 0) <= 0 ? "" : text);
-        AppendText(result, this->Creator(text, capacity, 0) > 0 ? text : "");
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->Element(text, capacity, 0) <= 0 ? "" : text);
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->Creator(text, capacity, 0) > 0 ? text : "");
       }
     } else {
       bool equipment = true;
@@ -968,24 +961,24 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
         break;
       }
       if (!equipment && detailed == 0) {
-        AppendText(result, this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
+        [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
       } else {
         if (this->refiningLevel > 0) {
-          AppendText(result, this->Refine(text, capacity, 0) <= 0 ? "" : text);
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Refine(text, capacity, 0) <= 0 ? "" : text);
         }
 
         if (0 < this->grade) {
-          AppendText(result, this->Grade(text, capacity, 0) > 0 ? text : "");
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Grade(text, capacity, 0) > 0 ? text : "");
         }
 
         if (this->HasCards() == true) {
-          AppendText(result, this->Prefixes(text, capacity, 0) > 0 ? text : "");
-          AppendText(result, this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
-          AppendText(result, this->Suffixes(text, capacity, 0) > 0 ? text : "");
-          AppendText(result, this->Slots(text, capacity, 0) <= 0 ? "" : text);
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Prefixes(text, capacity, 0) > 0 ? text : "");
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Suffixes(text, capacity, 0) > 0 ? text : "");
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Slots(text, capacity, 0) <= 0 ? "" : text);
         } else if (CardId(*this, 0) != 254 && CardId(*this, 0) != 255) {
-          AppendText(result, this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
-          AppendText(result, this->Slots(text, capacity, 0) > 0 ? text : "");
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text);
+          [&](const char* text) { result.append(text, std::strlen(text)); }(this->Slots(text, capacity, 0) > 0 ? text : "");
         } else {
           if (g_serviceType == ServiceBrazil) {
             result += this->GetIdDisplayName(text, capacity, 0) <= 0 ? "" : text;
@@ -1009,7 +1002,7 @@ std::string ITEM_INFO::DisplayName(unsigned char detailed) const {
       }
     }
   } else {
-    AppendText(result, this->UnidentifiedName(text, capacity, 0) <= 0 ? "" : text);
+    [&](const char* text) { result.append(text, std::strlen(text)); }(this->UnidentifiedName(text, capacity, 0) <= 0 ? "" : text);
   }
 
 finished:
