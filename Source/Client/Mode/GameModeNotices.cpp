@@ -1109,7 +1109,7 @@ void CGameMode::ReceiveWindow154Close(std::int16_t value) {
 void CGameMode::SetWindow16Align(unsigned char align) {
   UISayDialogWnd* window = static_cast<UISayDialogWnd*>(g_windowMgr.LookupWindow(WID_SAYDIALOGWND));
   if (window) {
-    static_cast<UITagTextViewer*>(window->m_viewer)->SetAlign(align);
+    window->m_viewer->SetAlign(align);
   }
 }
 
