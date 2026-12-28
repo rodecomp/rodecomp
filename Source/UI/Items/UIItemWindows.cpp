@@ -346,7 +346,7 @@ void UIItemWnd::DragAndDrop(int x, int y, std::intptr_t value) {
     g_windowMgr.itemDropCntWnd->SendMsg(nullptr, UM_SETSTATE, ITEM_DROP_COUNT_INVENTORY, 0, 0, 0);
     return;
   case DRAG_METAL_PROCESS: {
-    UIWindow* target = static_cast<UIWindow*>(g_windowMgr.makeTargetProcessWnd);
+    UIWindow* target = g_windowMgr.makeTargetProcessWnd;
 
     if (target) {
       target->SendMsg(nullptr, UM_CLEAR_ITEM, reinterpret_cast<std::intptr_t>(drag->name.c_str()), 0, 0, 0);
@@ -4514,7 +4514,7 @@ void UIItemShopWnd2::OnLBtnDblClk(int x, int y) {
     return;
   }
 
-  UIWindow* target = static_cast<UIWindow*>(g_windowMgr.itemSellWnd2);
+  UIWindow* target = g_windowMgr.itemSellWnd2;
 
   if (target) {
     this->OnLBtnDown(x, y);
@@ -4531,7 +4531,7 @@ void UIItemShopWnd::OnLBtnDblClk(int x, int y) {
     return;
   }
 
-  UIWindow* target = static_cast<UIWindow*>(g_windowMgr.itemSellWnd);
+  UIWindow* target = g_windowMgr.itemSellWnd;
 
   if (target) {
     this->OnLBtnDown(x, y);
