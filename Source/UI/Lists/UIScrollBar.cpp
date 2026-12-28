@@ -381,33 +381,33 @@ void UIScrollBar::OnMouseMove(int x, int y) {
   case SB_DNBTN:
     this->state = SCROLLBAR_STATE_DOWN_HOVER;
     break;
-  default:
-    break;
   }
 
   if (previous != this->state) {
     this->Invalidate();
   }
 
-  if (g_windowMgr.Capture() == this && this->parent) {
-    switch (this->vertical) {
-    case SCROLLBAR_HORIZONTAL: {
-      const int delta = (x - this->pressX) * (this->maximum + 1) / this->Travel() - this->dragAmount;
+  if (g_windowMgr.Capture() != this || !this->parent) {
+    return;
+  }
 
-      if (delta != 0) {
-        this->dragAmount += this->parent->SendMsg(this, UM_SCROLLHORZ, delta, 0, 0, 0);
-      }
-      break;
-    }
-    case SCROLLBAR_VERTICAL: {
-      const int delta = (y - this->pressY) * (this->maximum + 1) / this->Travel() - this->dragAmount;
+  switch (this->vertical) {
+  case SCROLLBAR_HORIZONTAL: {
+    const int delta = (x - this->pressX) * (this->maximum + 1) / this->Travel() - this->dragAmount;
 
-      if (delta != 0) {
-        this->dragAmount += this->parent->SendMsg(this, UM_SCROLLVERT, delta, 0, 0, 0);
-      }
-      break;
+    if (delta != 0) {
+      this->dragAmount += this->parent->SendMsg(this, UM_SCROLLHORZ, delta, 0, 0, 0);
     }
+    break;
+  }
+  case SCROLLBAR_VERTICAL: {
+    const int delta = (y - this->pressY) * (this->maximum + 1) / this->Travel() - this->dragAmount;
+
+    if (delta != 0) {
+      this->dragAmount += this->parent->SendMsg(this, UM_SCROLLVERT, delta, 0, 0, 0);
     }
+    break;
+  }
   }
 }
 
@@ -890,17 +890,18 @@ void UIBasicItemCtrl::DrawItemIcon(int x, int y, int, bool compact) {
     const std::string count = FormatOwnedString("%d", this->m_item.quantity);
     if (compact) {
       this->DrawTextAt(x + 16, y + 20, count.c_str(), 0, 0, 11, 0, 0, 0);
-    } else {
-      const char* text = count.c_str();
-      const int textY = y + 15;
-      const int offset = this->m_item.quantity < 1000 ? 14 : 0;
-      const int textX = x + offset;
-      this->DrawTextAt(textX + 1, textY, text, 0, 0, 11, 0xFFFFFF, 0, 0);
-      this->DrawTextAt(textX - 1, textY, count.c_str(), 0, 0, 11, 0xFFFFFF, 0, 0);
-      this->DrawTextAt(textX, y + 16, count.c_str(), 0, 0, 11, 0xFFFFFF, 0, 0);
-      this->DrawTextAt(textX, y + 14, count.c_str(), 0, 0, 11, 0xFFFFFF, 0, 0);
-      this->DrawTextAt(textX, textY, count.c_str(), 0, 0, 11, 0, 0, 0);
+      return;
     }
+
+    const char* text = count.c_str();
+    const int textY = y + 15;
+    const int offset = this->m_item.quantity < 1000 ? 14 : 0;
+    const int textX = x + offset;
+    this->DrawTextAt(textX + 1, textY, text, 0, 0, 11, 0xFFFFFF, 0, 0);
+    this->DrawTextAt(textX - 1, textY, count.c_str(), 0, 0, 11, 0xFFFFFF, 0, 0);
+    this->DrawTextAt(textX, y + 16, count.c_str(), 0, 0, 11, 0xFFFFFF, 0, 0);
+    this->DrawTextAt(textX, y + 14, count.c_str(), 0, 0, 11, 0xFFFFFF, 0, 0);
+    this->DrawTextAt(textX, textY, count.c_str(), 0, 0, 11, 0, 0, 0);
   }
 }
 
