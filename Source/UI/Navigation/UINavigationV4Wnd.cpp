@@ -713,8 +713,6 @@ void UINavigationroadiconWnd::OnCreate(int, int) {
 // OFFSET: 0x005C34B0
 // FUNCTION: fn_03558
 inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int height, const CBitmapRes* background) {
-  UINavigationV4Wnd* const owner = this;
-
   if (!g_navigationManager.GetCurrentTarget().object) {
     return;
   }
@@ -722,7 +720,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   CNavi_Object* target = static_cast<CNavi_Object*>(g_navigationManager.GetCurrentTarget().object);
   NaviNpcLook look = target->look;
   if (!look.job) {
-    owner->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, x, y, width, height, 1500, true, background);
+    this->DrawActionSprite(g_navigationManager.previewSprite, g_navigationManager.previewAction, x, y, width, height, 1500, true, background);
     return;
   }
 
@@ -742,7 +740,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
     return;
   }
 
-  if (!owner->FitSprite(&(*fitFrames)[0], sprites[0], width, height, &offsetX, &offsetY, &scale)) {
+  if (!this->FitSprite(&(*fitFrames)[0], sprites[0], width, height, &offsetX, &offsetY, &scale)) {
     return;
   }
 
@@ -750,7 +748,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   offsetY += 10;
   if (background) {
     const BitmapImage& image = background->image;
-    CDC* surface = owner->geometry.surface;
+    CDC* surface = this->geometry.surface;
     surface->Copy(offsetX - image.width / 2 + x, offsetY - image.height / 2 + y, image.width, image.height, image.pixels, true);
   }
 
@@ -772,7 +770,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   s_navigationBodyFrame = 0;
   const int bodyCount = static_cast<int>(bodyFrames->size());
   const int bodyElapsed = static_cast<int>(now - bodyTime);
-  if (bodyElapsed / (owner->animationDuration / bodyCount) >= bodyCount) {
+  if (bodyElapsed / (this->animationDuration / bodyCount) >= bodyCount) {
     bodyTime = now;
   }
 
@@ -784,7 +782,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
       if (robeFrames && !robeFrames->empty()) {
         const ActionFrame* robeFrame = &(*robeFrames)[s_navigationBodyFrame];
         if (robeFrame) {
-          owner->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[8], robeFrame, offsetX, offsetY, scale, nullptr);
+          this->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[8], robeFrame, offsetX, offsetY, scale, nullptr);
         }
       }
     }
@@ -802,7 +800,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
   }
 
   const ActionFrame* body = &(*bodyFrames)[s_navigationBodyFrame];
-  owner->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[0], body, offsetX, offsetY, 1.0f, bodyPalette);
+  this->geometry.surface->DrawScaledSprite(x, y, width, height, sprites[0], body, offsetX, offsetY, 1.0f, bodyPalette);
 
   actions[1] = static_cast<CActRes*>(ResourceMgr::Instance().Load(g_session.GetHeadActName(look.job, look.sex, &look.head)));
   sprites[1] = static_cast<CSprRes*>(ResourceMgr::Instance().Load(g_session.GetHeadSprName(look.job, look.sex, &look.head)));
@@ -820,7 +818,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
       }
 
       const int& drawX = x + headX;
-      owner->geometry.surface->DrawScaledSprite(drawX, y + headY, width, height, sprites[1], headFrame, offsetX, offsetY, scale, headPalette);
+      this->geometry.surface->DrawScaledSprite(drawX, y + headY, width, height, sprites[1], headFrame, offsetX, offsetY, scale, headPalette);
     }
   }
 
@@ -833,7 +831,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         const ActionFrame* frame = &(*accessoryFrames)[0];
         const int count = static_cast<int>(accessoryFrames->size());
         const int elapsed = static_cast<int>(now - accessoryTime0);
-        if (elapsed / (owner->animationDuration / count) >= count) {
+        if (elapsed / (this->animationDuration / count) >= count) {
           accessoryTime0 = now;
           frame = &(*accessoryFrames)[0];
         }
@@ -842,7 +840,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         s_navigationAccessoryFrame0 = 0;
         const int accessoryX = body->anchors[0].x - anchor->x;
         const int accessoryY = body->anchors[0].y - anchor->y;
-        owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[2], frame, offsetX, offsetY, scale, nullptr);
+        this->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[2], frame, offsetX, offsetY, scale, nullptr);
       }
     }
   }
@@ -856,7 +854,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         const ActionFrame* frame = &(*accessoryFrames)[0];
         const int count = static_cast<int>(accessoryFrames->size());
         const int elapsed = static_cast<int>(now - accessoryTime1);
-        if (elapsed / (owner->animationDuration / count) >= count) {
+        if (elapsed / (this->animationDuration / count) >= count) {
           accessoryTime1 = now;
           frame = &(*accessoryFrames)[0];
         }
@@ -865,7 +863,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         s_navigationAccessoryFrame1 = 0;
         const int accessoryX = body->anchors[0].x - anchor->x;
         const int accessoryY = body->anchors[0].y - anchor->y;
-        owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[3], frame, offsetX, offsetY, scale, nullptr);
+        this->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[3], frame, offsetX, offsetY, scale, nullptr);
       }
     }
   }
@@ -879,7 +877,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         const ActionFrame* frame = &(*accessoryFrames)[0];
         const int count = static_cast<int>(accessoryFrames->size());
         const int elapsed = static_cast<int>(now - accessoryTime2);
-        if (elapsed / (owner->animationDuration / count) >= count) {
+        if (elapsed / (this->animationDuration / count) >= count) {
           accessoryTime2 = now;
           frame = &(*accessoryFrames)[0];
         }
@@ -888,7 +886,7 @@ inline void UINavigationV4Wnd::DrawTargetSprite(int x, int y, int width, int hei
         s_navigationAccessoryFrame2 = 0;
         const int accessoryX = body->anchors[0].x - anchor->x;
         const int accessoryY = body->anchors[0].y - anchor->y;
-        owner->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[4], frame, offsetX, offsetY, scale, nullptr);
+        this->geometry.surface->DrawScaledSprite(x + accessoryX, y + accessoryY, width, height, sprites[4], frame, offsetX, offsetY, scale, nullptr);
       }
     }
   }
