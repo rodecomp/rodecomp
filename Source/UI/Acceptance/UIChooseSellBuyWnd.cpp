@@ -8935,9 +8935,10 @@ int UINotifyItemObtainWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
       this->m_message = text;
       this->m_itemId = "";
     } else {
-      this->m_itemId = reinterpret_cast<const char*>(c);
+      const char* itemId = reinterpret_cast<const char*>(c);
+      this->m_itemId = itemId;
       ITEM_INFO item;
-      item.itemId = reinterpret_cast<const char*>(c);
+      item.itemId = itemId;
       item.identified = this->m_identified;
       item.refiningLevel = 0;
       std::sprintf(text, LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount);
