@@ -3141,9 +3141,7 @@ bool CNavigationManager::IsPlayerAtTarget(std::pair<int, int> cell) {
     CNavi_Object* object = static_cast<CNavi_Object*>(this->savedTarget.object);
     info = object->GetInfo();
     target = object->GetCell();
-  } else if (type == NAVIGATION_TARGET_MOB) {
-    return false;
-  } else if (type == NAVIGATION_TARGET_MAP) {
+  } else if (type == NAVIGATION_TARGET_MOB || type == NAVIGATION_TARGET_MAP) {
     return false;
   } else if (type == NAVIGATION_TARGET_CELL) {
     info = static_cast<CNaviInfo*>(this->savedTarget.object);
