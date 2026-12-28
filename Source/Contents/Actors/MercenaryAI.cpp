@@ -92,9 +92,7 @@ CMercenaryAI::~CMercenaryAI() {
 int ClampTargetAttackRange(std::uint32_t aid, int distance) {
   CGameActor* actor = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(aid);
   if (actor) {
-    CGameActor* target = static_cast<CGameActor*>(
-      g_modeMgr.GetGameMode()->scene->GetGameActorByAID(static_cast<std::uint32_t>(actor->homunMsg.target))
-    );
+    CGameActor* target = g_modeMgr.GetGameMode()->scene->GetGameActorByAID(static_cast<std::uint32_t>(actor->homunMsg.target));
     if (target) {
       if (distance < target->GetNpcLocationRadius()) {
         distance = target->GetNpcLocationRadius();
