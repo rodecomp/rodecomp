@@ -1,4 +1,5 @@
 #include "Client/Application/ErrorDialog.h"
+#include "File/File.h"
 #include "File/ResourcePath.h"
 #include "Resource/ResourceMgr.h"
 #include "UI/Window/UIEnums.h"
@@ -520,5 +521,69 @@ void ResourceMgr::ClearExpired() {
       delete entry->second;
       entry = resources.erase(entry);
     }
+  }
+}
+
+// OFFSET: 0x00AEF500
+// FUNCTION: fn_18180
+const char* ResourceMgr::Resolve(const char* name) const {
+  auto entry = this->m_aliases.find(name);
+  if (entry == this->m_aliases.end()) {
+    std::string key(name);
+    const std::size_t marker = key.rfind("@");
+    if (marker != std::string::npos && marker >= 4) {
+      key.erase(marker - 4, 3);
+      entry = this->m_aliases.find(key);
+      if (entry != this->m_aliases.end()) {
+        name = entry->second.c_str();
+      }
+    }
+
+    return name;
+  }
+
+  return entry->second.c_str();
+}
+
+// OFFSET: 0x00AEFE50
+// FUNCTION: fn_18187
+void ResourceMgr::LoadAliases(int) {
+  this->m_aliases.clear();
+  CFile file;
+  if (!file.Open("ResNameTable.txt", 0, true, false)) {
+    return;
+  }
+
+  const std::uint32_t bytes = file.GetSize();
+  auto* contents = new char[bytes + 1];
+  file.Read(contents, bytes);
+  contents[bytes] = '\0';
+  file.Close();
+
+  const char* token = contents;
+  std::string name;
+  std::string replacement;
+  name.clear();
+  replacement.clear();
+  for (int index = 0; index < static_cast<int>(bytes); ++index) {
+    if (contents[index] == '\n' || contents[index] == '\r') {
+      contents[index] = '\0';
+      token = contents + index + 1;
+    } else if (contents[index] == '#') {
+      contents[index] = '\0';
+      if (name.empty()) {
+        name = token;
+      } else {
+        replacement = token;
+        this->m_aliases.insert({name, replacement});
+        name.clear();
+        replacement.clear();
+      }
+      token = contents + index + 1;
+    }
+  }
+
+  if (contents) {
+    delete[] contents;
   }
 }
