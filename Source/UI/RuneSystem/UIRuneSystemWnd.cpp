@@ -379,10 +379,7 @@ void UIEquipRuneSetWnd::OnMouseHover(int x, int y) {
   }
 
   const int column = (x - 22) / 40;
-  if (x - column * 40 - 22 > 37) {
-    return;
-  }
-  if (runeSet->m_slots.size() <= static_cast<unsigned int>(column)) {
+  if (x - column * 40 - 22 > 37 || runeSet->m_slots.size() <= static_cast<unsigned int>(column)) {
     return;
   }
 
@@ -425,10 +422,7 @@ void UIRuneSetList::OnMouseHover(int x, int y) {
   }
 
   RuneSetData* runeSet = dynamic_cast<RuneSetData*>(CRuneSystemMgr::GetInstance()->GetCurrentRune(0, this->position + row));
-  if (!runeSet) {
-    return;
-  }
-  if (runeSet->m_slots.size() <= static_cast<unsigned int>(column)) {
+  if (!runeSet || runeSet->m_slots.size() <= static_cast<unsigned int>(column)) {
     return;
   }
 
