@@ -1734,15 +1734,6 @@ static __forceinline char* CopyText(char* destination, const char* source) {
   return std::strcpy(destination, source);
 }
 // INLINED
-static __forceinline void ExtendPair(char* buffer, int length) {
-  if (length + 3 < 0x16A) {
-    buffer[length + 2] = buffer[length];
-    buffer[length + 3] = buffer[length + 1];
-    buffer[length] = buffer[length - 2];
-    buffer[length + 1] = buffer[length - 1];
-  }
-}
-// INLINED
 static __forceinline void ExtendByte(char* buffer, const char* source) {
   std::memcpy(buffer, source, 0x16A);
   const int length = static_cast<int>(std::strlen(buffer));
@@ -3036,7 +3027,14 @@ int CGameMode::SendMsg(int event, int argument1, int argument2, int argument3, i
     std::memcpy(extendedPair, text, sizeof(text));
     const int length = static_cast<int>(std::strlen(extendedPair));
     if (length > 6) {
-      ExtendPair(extendedPair, length);
+      [](char* buffer, int length) {
+        if (length + 3 < 0x16A) {
+          buffer[length + 2] = buffer[length];
+          buffer[length + 3] = buffer[length + 1];
+          buffer[length] = buffer[length - 2];
+          buffer[length + 1] = buffer[length - 1];
+        }
+      }(extendedPair, length);
       ExtendByte(extendedByte, text);
       ShortenByte(shortenedByte, text);
       ShortenPair(shortenedPair, text);
