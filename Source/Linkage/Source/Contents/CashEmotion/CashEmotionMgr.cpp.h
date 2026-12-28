@@ -518,9 +518,7 @@ std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::
 // OFFSET: 0x00597310
 // FUNCTION: fn_02923
 template <>
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionData>>>>>>::~_Hash_vec() {
-  this->_Tidy();
-}
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionData>>>>>>::~_Hash_vec();
 
 template <>
 template <>

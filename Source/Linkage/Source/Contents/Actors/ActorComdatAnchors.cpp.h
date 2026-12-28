@@ -245,3 +245,12 @@ void std::_List_node<SelectPackageItemBox::CTabInfoData,void *>::_Free_non_head<
 }
 
 template bool std::_Traits_equal<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
+
+#include "Contents/CashEmotion/CashEmotionMgr.h"
+
+// OFFSET: 0x00597310
+// FUNCTION: fn_02923
+template <>
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionData>>>>>>::~_Hash_vec() {
+  this->_Tidy();
+}
