@@ -360,10 +360,9 @@ void UIWindow::RecordResponse(int response, std::intptr_t b, std::intptr_t c, st
   };
 #pragma pack(pop)
   static_assert(sizeof(Response) == 26);
-  char buffer[sizeof(Response)];
-  Response& packet = *reinterpret_cast<Response*>(buffer);
+  Response packet;
   packet.marker = ReplayUiRecordHeader(REPLAY_UI_RESPONSE);
-  packet.bytes = sizeof(Response);
+  packet.bytes = sizeof(packet);
   packet.windowId = this->geometry.id;
   packet.response = response;
   packet.arguments[0] = static_cast<std::uint32_t>(b);
@@ -401,9 +400,11 @@ void UIWindow::RecordDrop(int x, int y, const ModeDragState& drag, int target) {
   packet.identified = drag.identified;
   packet.skillLevel = drag.skillLevel;
   packet.skill = drag.skill;
-  std::memcpy(packet.resource, drag.resource.c_str(), static_cast<int>(drag.resource.size()) > 100 ? 100 : drag.resource.size());
-  std::memcpy(packet.name, drag.name.c_str(), static_cast<int>(drag.name.size()) > 100 ? 100 : drag.name.size());
-  std::memcpy(packet.skillName, drag.skillName.c_str(), static_cast<int>(drag.skillName.size()) > 100 ? 100 : drag.skillName.size());
+  constexpr int textCapacity = sizeof(packet.resource);
+  static_assert(sizeof(packet.name) == textCapacity && sizeof(packet.skillName) == textCapacity);
+  std::memcpy(packet.resource, drag.resource.c_str(), static_cast<int>(drag.resource.size()) > textCapacity ? textCapacity : drag.resource.size());
+  std::memcpy(packet.name, drag.name.c_str(), static_cast<int>(drag.name.size()) > textCapacity ? textCapacity : drag.name.size());
+  std::memcpy(packet.skillName, drag.skillName.c_str(), static_cast<int>(drag.skillName.size()) > textCapacity ? textCapacity : drag.skillName.size());
   std::memcpy(packet.cards, drag.cards, sizeof(packet.cards));
   packet.optionCount = drag.optionCount;
   for (int index = 0; index < 5; ++index) {
@@ -428,7 +429,8 @@ int UIWindow::RecordData(std::uint16_t type, std::vector<char> data) {
   const std::size_t bytes = record.size();
   char* buffer = record.data();
   std::memcpy(buffer, header, 4);
-  *reinterpret_cast<std::uint16_t*>(buffer + 4) = static_cast<std::uint16_t>(bytes);
+  const std::uint16_t packetBytes = static_cast<std::uint16_t>(bytes);
+  std::memcpy(buffer + 4, &packetBytes, sizeof(packetBytes));
   Replay::Instance().RecordPacket(record, REPLAY_PACKET_TIME_ZERO, 0);
   return static_cast<int>(record.size());
 }
@@ -440,8 +442,7 @@ void UIWindow::RecordValues(int value, int argument1, int argument2, int argumen
     return;
   }
 
-  char buffer[sizeof(ValuesRecord)];
-  ValuesRecord& packet = *reinterpret_cast<ValuesRecord*>(buffer);
+  ValuesRecord packet;
   packet.marker = ReplayUiRecordHeader(REPLAY_UI_WINDOW_VALUES);
   packet.bytes = sizeof(packet);
   packet.windowId = this->geometry.id;
@@ -462,12 +463,12 @@ void UIWindow::RecordMessageText(int message, int argument, const char* text) {
 
   MessageTextRecord packet;
   std::memset(packet.text, 0, sizeof(packet.text));
-  packet.marker = 0x038C08AEu;
+  packet.marker = ReplayUiRecordHeader(REPLAY_UI_NAVIGATION_MESSAGE);
   packet.bytes = sizeof(packet);
   packet.windowId = this->geometry.id;
   packet.message = message;
   packet.argument = argument;
-  std::memcpy(packet.text, text, std::min(static_cast<int>(std::strlen(text)), 100));
+  std::memcpy(packet.text, text, std::min<int>(static_cast<int>(std::strlen(text)), sizeof(packet.text)));
   Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
@@ -484,7 +485,7 @@ void UIWindow::RecordText(int event, const char* text) {
   packet.bytes = sizeof(packet);
   packet.windowId = this->geometry.id;
   packet.event = event;
-  std::memcpy(packet.text, text, std::min(static_cast<int>(std::strlen(text)), 100));
+  std::memcpy(packet.text, text, std::min<int>(static_cast<int>(std::strlen(text)), sizeof(packet.text)));
   Replay::Instance().Record(packet.bytes, &packet, REPLAY_PACKET_TIME_CURRENT, 0);
 }
 
