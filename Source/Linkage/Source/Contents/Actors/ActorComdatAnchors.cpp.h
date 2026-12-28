@@ -10,7 +10,7 @@ template std::vector<std::string>::~vector() noexcept;
 
 #include <map>
 
-template __forceinline int std::string::compare(const std::string&) const noexcept;
+template int std::string::compare(const std::string&) const noexcept;
 template std::pair<std::_Tree_node<std::pair<const std::string, int>, void*>*, bool> std::map<std::string, int>::_Try_emplace<std::string>(std::string&&);
 
 #include "Client/Session/Session.h"
