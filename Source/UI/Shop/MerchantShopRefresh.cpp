@@ -10,24 +10,19 @@
 #include <cstdlib>
 #include <cstring>
 
-// INLINED
-static __forceinline std::string StoredTitle(const CMCStoreInfoBackup& backup) {
-  return backup.title;
-}
-
 // OFFSET: 0x00970E60
 // FUNCTION: fn_13262
 void UIMerchantShopMakeWnd::Refresh() {
   CMCStoreInfoBackup& backup = g_session.m_storeInfoBackup;
 
-  if (StoredTitle(backup).empty()) {
+  if ([](const CMCStoreInfoBackup& backup) { return backup.title; }(backup).empty()) {
     UIBasicButton* button = this->actionButton;
     button->SetDisabled(0);
     button->Invalidate();
     return;
   }
 
-  this->titleEdit->SetText(StoredTitle(backup).c_str());
+  this->titleEdit->SetText([](const CMCStoreInfoBackup& backup) { return backup.title; }(backup).c_str());
   this->titleEdit->Invalidate();
 
   for (int index = 0; index < this->slotCount; ++index) {
