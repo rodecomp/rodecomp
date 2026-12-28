@@ -149,24 +149,10 @@ bool CNavigationManager::IsCurrentTarget(const char* name) const {
     return false;
   }
 
-  void* object = this->currentTarget.object;
-  if (object == nullptr) {
+  const CNaviInfo* info = this->GetTargetMap(this->currentTarget);
+  if (info == nullptr) {
     return false;
   }
-
-  const int type = this->currentTarget.type;
-  if (type != NAVIGATION_TARGET_CELL && type != NAVIGATION_TARGET_MAP) {
-    if (type != NAVIGATION_TARGET_NPC && type != NAVIGATION_TARGET_MOB && type != NAVIGATION_TARGET_ROUTE_NODE) {
-      return false;
-    }
-
-    object = static_cast<CNavi_Object*>(object)->GetInfo();
-    if (object == nullptr) {
-      return false;
-    }
-  }
-
-  const CNaviInfo* info = static_cast<CNaviInfo*>(object);
   if (std::strcmp(info->GetName(), name) == 0) {
     return true;
   }
