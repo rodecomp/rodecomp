@@ -2,6 +2,7 @@
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Quest/UIOngoingQuestInfo.h"
 #include "UI/Quest/UIRecommendedQuestInfo.h"
+#include "UI/Quest/UIRenewQuestUI.h"
 
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
@@ -342,104 +343,7 @@ void CUIRewards::OnInit() {
 }
 
 }
-
-// OFFSET: 0x00A55CC0
-// FUNCTION: fn_46603
-void OngoingQuestInfo::CUIScrollWindow::UpdateHuntInfo(unsigned long questId) {
-  this->secondContents->textViewer->Clear();
-  auto& quests = g_renewQuestMgr->m_ongoingQuests;
-  const auto found = quests.find(questId);
-  if (found != quests.end()) {
-    RenewQuestOngoingInfo& quest = found->second;
-    for (int index = 0; index < quest.m_huntCount; ++index) {
-      this->secondContents->textViewer->AddLine(quest.GetHuntText(index));
-    }
-  }
-
-  this->firstContents->UpdateHeight();
-  this->secondContents->UpdateHeight();
-  this->rewards->UpdateHeight();
-
-  const int total = this->ContentHeight();
-  this->scrollBar->SetTotal((std::max)(this->geometry.height, total));
-  this->scrollBar->SetPosition(0);
-}
-
-// OFFSET: 0x00A55B70
-// FUNCTION: fn_16313
-void CUIOngoingQuestInfo::UpdateHuntInfo() {
-  this->scrollWindow->UpdateHuntInfo(this->questId);
-}
-
-// OFFSET: 0x00A56050
-// FUNCTION: fn_16317
-void CUIOngoingQuestInfo::SetQuest(unsigned long id) {
-  const auto found = g_renewQuestMgr->m_ongoingQuests.find(id);
-  if (found != g_renewQuestMgr->m_ongoingQuests.end()) {
-    const RenewQuestOngoingInfo& quest = found->second;
-    this->titleText->SetText(quest.m_title);
-    this->dateText->SetText(quest.GetDateString());
-    this->scrollWindow->SetQuest(id);
-    this->questId = id;
-  }
-}
-
 namespace OngoingQuestInfo {
-
-// OFFSET: 0x00A55F70
-// FUNCTION: fn_46620
-inline void CUIRewards::SetRewardNpc(const std::string& sprite, const std::string& map, int x, int y) {
-  if (sprite.empty()) {
-    this->npcSprite->Show(WINDOW_HIDDEN);
-    return;
-  }
-
-  this->npcSprite->SetSprite(75, 145, sprite);
-  if (!map.empty()) {
-    this->npcSprite->SetDestination(map, x, y);
-  }
-  this->npcSprite->Move(this->geometry.width - this->npcSprite->geometry.width - 23, 9);
-  this->npcSprite->Show(WINDOW_VISIBLE);
-}
-
-// OFFSET: 0x00A56150
-// FUNCTION: fn_16318
-void CUIScrollWindow::SetQuest(unsigned long id) {
-  this->firstContents->textViewer->Clear();
-  this->secondContents->textViewer->Clear();
-  this->rewards->rewardList->ClearData();
-
-  const auto found = g_renewQuestMgr->m_ongoingQuests.find(id);
-  if (found != g_renewQuestMgr->m_ongoingQuests.end()) {
-    const RenewQuestOngoingInfo& quest = found->second;
-    for (const std::string& description : quest.m_descriptions) {
-      this->firstContents->textViewer->AddLine(description);
-    }
-    for (int index = 0; index < quest.m_huntCount; ++index) {
-      this->secondContents->textViewer->AddLine(quest.GetHuntText(index));
-    }
-    this->rewards->firstText->SetText(quest.baseExpReward);
-    this->rewards->secondText->SetText(quest.jobExpReward);
-    for (const auto [itemId, count] : quest.m_rewards) {
-      const CRewardItemData data{static_cast<int>(itemId), static_cast<int>(count)};
-      this->rewards->rewardList->AddData(data, false);
-    }
-    this->rewards->rewardList->UpdateScrollBar();
-
-    this->rewards->SetRewardNpc(quest.npcSprite, quest.destinationMap, quest.destinationX, quest.destinationY);
-  } else {
-    g_windowMgr.Confirm(std::format("Not found Quest Info = %lu", id).c_str(), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-  }
-
-  this->firstContents->UpdateHeight();
-  this->secondContents->UpdateHeight();
-  this->rewards->UpdateHeight();
-
-  const int total = this->ContentHeight();
-  this->scrollBar->SetTotal((std::max)(this->geometry.height, total));
-  this->scrollBar->SetPosition(0);
-}
-
 }
 
 // OFFSET: 0x00A50970
@@ -830,3 +734,35 @@ CUIRecommendedQuestInfo::CUIRecommendedQuestInfo()
 // OFFSET: 0x00A58B10
 // FUNCTION: fn_16345
 RecommendedQuestInfo::CUIScrollWindow::~CUIScrollWindow() = default;
+
+// OFFSET: 0x00A67190
+// FUNCTION: fn_46607
+void RenewQuestUI::CUIQuestItem::OpenQuestInfo() {
+  if (this->questId == 0) {
+    return;
+  }
+
+  if (this->questType == RENEW_QUEST_LIST_RECOMMENDED) {
+    if (CUIRecommendedQuestInfo* info = dynamic_cast<CUIRecommendedQuestInfo*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_RECOMMENDEDQUESTINFO)))) {
+      info->SetQuest(this->questId);
+      if (UIWindow* other = g_windowMgr.LookupWindow(WID_ONGOINGQUESTINFO)) {
+        info->Move(other->geometry.x, other->geometry.y);
+        g_windowMgr.CloseWindow(WID_ONGOINGQUESTINFO);
+      }
+    }
+  } else {
+    if (CUIOngoingQuestInfo* info = dynamic_cast<CUIOngoingQuestInfo*>(static_cast<UIFrameWnd*>(g_windowMgr.EnsureWindow(WID_ONGOINGQUESTINFO)))) {
+      info->SetQuest(this->questId);
+      if (UIWindow* other = g_windowMgr.LookupWindow(WID_RECOMMENDEDQUESTINFO)) {
+        info->Move(other->geometry.x, other->geometry.y);
+        g_windowMgr.CloseWindow(WID_RECOMMENDEDQUESTINFO);
+      }
+    }
+  }
+}
+
+// OFFSET: 0x00A664C0
+// FUNCTION: fn_16616
+void RenewQuestUI::CUIQuestList::OnSelectItem(CUIQuestItem* item, const unsigned long& questId) {
+  item->OpenQuestInfo();
+}
