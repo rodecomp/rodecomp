@@ -7,11 +7,12 @@
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 
+constexpr std::uint32_t kRectangleAlphaMask = 0xFF000000u;
+
 // OFFSET: 0x0054E590
 // FUNCTION: fn_01953
 void DrawBlendedRectangle(int x, int y, int width, int height, std::uint32_t color) {
-  constexpr std::uint32_t alphaChannelMask = 0xFF000000u;
-  if ((color & alphaChannelMask) == 0) {
+  if ((color & kRectangleAlphaMask) == 0) {
     return;
   }
 
@@ -55,8 +56,7 @@ void DrawBlendedRectangle(int x, int y, int width, int height, std::uint32_t col
 // OFFSET: 0x0054ED40
 // FUNCTION: fn_01954
 void DrawTexturedRectangle(int x, int y, int width, int height, std::uint32_t color, CTexture* texture) {
-  constexpr std::uint32_t alphaChannelMask = 0xFF000000u;
-  if ((color & alphaChannelMask) == 0) {
+  if ((color & kRectangleAlphaMask) == 0) {
     return;
   }
 
@@ -103,8 +103,7 @@ void DrawTexturedRectangle(int x, int y, int width, int height, std::uint32_t co
 // OFFSET: 0x0054EE80
 // FUNCTION: fn_51711
 void DrawAtlasRectangle(int x, int y, int width, int height, std::uint32_t color, SpriteAtlasRecord record, CTexture* texture) {
-  constexpr std::uint32_t alphaChannelMask = 0xFF000000u;
-  if ((color & alphaChannelMask) == 0) {
+  if ((color & kRectangleAlphaMask) == 0) {
     return;
   }
 
@@ -151,7 +150,7 @@ void DrawAtlasRectangle(int x, int y, int width, int height, std::uint32_t color
 // OFFSET: 0x0054EFD0
 // FUNCTION: fn_01955
 void DrawTextureRegion(float x, float y, float width, float height, std::uint32_t color, CTexture* texture) {
-  if ((color & 0xFF000000u) == 0) {
+  if ((color & kRectangleAlphaMask) == 0) {
     return;
   }
 
