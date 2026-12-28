@@ -219,7 +219,7 @@ bool C3dAnimModelRes::Load(const char* name) {
     for (int frameIndex = 0; frameIndex < this->frameCount; ++frameIndex) {
       AnimatedModelFrame& frame = node->frames[frameIndex];
       frame.AllocateVertices(node->vertexCount);
-      file.Read(node->frames[frameIndex].vertices, node->vertexCount * 12);
+      file.Read(node->frames[frameIndex].vertices, node->vertexCount * sizeof(vector3d));
     }
 
     file.Read(&node->textureVertexCount, 4);
@@ -228,19 +228,19 @@ bool C3dAnimModelRes::Load(const char* name) {
     if (node->sharedTextureVertices) {
       AnimatedModelFrame& frame = node->frames[0];
       frame.AllocateTextureVertices(node->textureVertexCount);
-      file.Read(node->frames[0].textureVertices, node->textureVertexCount * 12);
+      file.Read(node->frames[0].textureVertices, node->textureVertexCount * sizeof(ModelTextureVertex));
     } else {
       for (int frameIndex = 0; frameIndex < this->frameCount; ++frameIndex) {
         AnimatedModelFrame& frame = node->frames[frameIndex];
         frame.AllocateTextureVertices(node->textureVertexCount);
-        file.Read(node->frames[frameIndex].textureVertices, node->textureVertexCount * 12);
+        file.Read(node->frames[frameIndex].textureVertices, node->textureVertexCount * sizeof(ModelTextureVertex));
       }
     }
 
     file.Read(&node->faceCount, 4);
     node->faceColors = new AnimatedModelFaceLight[node->faceCount];
     node->faces = new AnimatedModelFace[node->faceCount];
-    file.Read(node->faces, node->faceCount * 24);
+    file.Read(node->faces, node->faceCount * sizeof(AnimatedModelFace));
     this->nodes.push_back(node);
     std::uint32_t footer;
     file.Read(&footer, 4);
