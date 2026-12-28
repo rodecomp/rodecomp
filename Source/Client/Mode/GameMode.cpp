@@ -5734,11 +5734,7 @@ static_assert(sizeof(AdminStatusRequestPacket) == 9);
 // OFFSET: 0x00CEFCA0
 // FUNCTION: fn_21405
 void CGameMode::RequestAdminStatus() {
-  if (IsAdminAccount(g_session.m_aid)) {
-    return;
-  }
-
-  if (g_serviceMode == ServerInstantEvent) {
+  if (IsAdminAccount(g_session.m_aid) || g_serviceMode == ServerInstantEvent) {
     return;
   }
 
