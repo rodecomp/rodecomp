@@ -681,13 +681,13 @@ void UIWindow::RefreshSnap() {
 int UIWindow::SendMsg(UIWindow*, int message, std::intptr_t, std::intptr_t, std::intptr_t, std::intptr_t) {
   switch (message) {
   case UM_DEFPUSH:
-    if (this->parent) {
-      this->Parent()->SendMsg(this, UM_DEFPUSH, 0, 0, 0, 0);
+    if (UIWindow* parentWindow = this->Parent()) {
+      parentWindow->SendMsg(this, UM_DEFPUSH, 0, 0, 0, 0);
     }
     break;
   case UM_CANCELPUSH:
-    if (this->parent) {
-      this->Parent()->SendMsg(this, UM_CANCELPUSH, 0, 0, 0, 0);
+    if (UIWindow* parentWindow = this->Parent()) {
+      parentWindow->SendMsg(this, UM_CANCELPUSH, 0, 0, 0, 0);
     }
     break;
   }
@@ -699,8 +699,9 @@ int UIWindow::SendMsg(UIWindow*, int message, std::intptr_t, std::intptr_t, std:
 // FUNCTION: fn_16983
 void UIWindow::Invalidate() {
   this->m_dirty = 1;
-  if (this->parent && this->Parent()->m_cached == 1) {
-    this->Parent()->Invalidate();
+  UIWindow* parentWindow = this->Parent();
+  if (parentWindow && parentWindow->m_cached == 1) {
+    parentWindow->Invalidate();
   }
 }
 
