@@ -193,7 +193,7 @@ void UISeekPartyMBWnd::CreateJobChecks() {
     check->SetHidden(true);
     check->m_disabled = 1;
     this->AddChild(check);
-    this->m_jobChecks[0].insert(std::pair<const unsigned short, UICheckBox*>(job, check));
+    this->m_jobChecks[0].insert({job, check});
   }
 
   for (int category = 1; category < 8; ++category) {
@@ -210,7 +210,7 @@ void UISeekPartyMBWnd::CreateJobChecks() {
       check->SetHidden(true);
       check->m_disabled = 1;
       this->AddChild(check);
-      this->m_jobChecks[category].insert(std::pair<const unsigned short, UICheckBox*>(starts[category] + i, check));
+      this->m_jobChecks[category].insert({starts[category] + i, check});
       ++message;
     }
   }
@@ -443,7 +443,7 @@ void UISeekPartyMBWnd::LoadRegionMaps() {
         maps.push_back(SeekPartyMapEntry(option));
       }
     }
-    this->m_regionMaps.insert(std::pair<const int, std::vector<SeekPartyMapEntry>>(region, maps));
+    this->m_regionMaps.insert({region, maps});
   }
 
   this->m_regionCombo->Select(0);
