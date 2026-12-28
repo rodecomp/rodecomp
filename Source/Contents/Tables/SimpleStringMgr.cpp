@@ -31,8 +31,7 @@ bool CSimpleStringMgr::Create() {
   }
 
   if (!g_simpleStringMgr->m_initialized) {
-    delete g_simpleStringMgr;
-    g_simpleStringMgr = nullptr;
+    Destroy();
     return false;
   }
 
