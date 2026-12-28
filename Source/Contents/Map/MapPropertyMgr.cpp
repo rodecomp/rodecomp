@@ -32,8 +32,7 @@ bool CMapPropertyMgr::Create() {
     g_mapPropertyMgr = new (std::nothrow) CMapPropertyMgr;
     if (g_mapPropertyMgr != nullptr) {
       if (!g_mapPropertyMgr->m_valid) {
-        delete g_mapPropertyMgr;
-        g_mapPropertyMgr = nullptr;
+        Destroy();
         return false;
       }
       return true;
