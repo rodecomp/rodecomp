@@ -1,6 +1,7 @@
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/WindowId.h"
 #include "UI/Navigation/UIRoMapWnd.h"
+#include "UI/EntryQueue/UIEntryQueueWnd.h"
 #include "UI/Window/UIEnums.h"
 #include "Script/LuaScript.h"
 #include "Script/MiniMapPosition.h"
@@ -1542,4 +1543,25 @@ void UIRoMapWnd::DrawSelectedMapPreview() {
     name = g_session.GetMapDisplayName(this->selectedRecord->name.c_str());
     this->DrawOutlinedText(x + 3, y + 3, name.c_str(), 0, 0xD2FF, 0, 0, 12, 1, 0);
   }
+}
+
+// OFFSET: 0x00BA4490
+// FUNCTION: fn_19686
+void UIEntryQueueListBox::AddEntry(const char* name, int value) {
+  const auto result = this->m_entries.insert(std::map<std::string, int>::value_type(name, value));
+  if (result.second) {
+    this->AddLine(name);
+  }
+}
+
+// OFFSET: 0x00BA46A0
+// FUNCTION: fn_19687
+int UIEntryQueueListBox::EntryValue(int index) {
+  const std::string name = this->lines[index];
+  const auto it = this->m_entries.find(name);
+  if (it != this->m_entries.end()) {
+    return it->second;
+  }
+
+  return -1;
 }
