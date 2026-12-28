@@ -36,14 +36,13 @@ namespace {
   }
 
   // INLINED
-  __forceinline void FaceCamera(EffectPrimitiveSlot* slots) {
+  template <int Site>
+  inline void FaceCamera(EffectPrimitiveSlot* slots) {
     const CView* view = g_modeMgr.GetGameMode()->camera;
     slots[0].alphaT = static_cast<std::int16_t>(Longitude(view));
     slots[0].alphaT = 360 - slots[0].alphaT;
-
     slots[1].alphaT = static_cast<std::int16_t>(Latitude(view));
     slots[1].alphaT = 360 - slots[1].alphaT + 90;
-
     if (slots[1].alphaT >= 360) {
       slots[1].alphaT -= 360;
     }

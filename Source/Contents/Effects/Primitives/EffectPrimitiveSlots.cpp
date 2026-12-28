@@ -219,7 +219,7 @@ void CEffectPrim::PrimGI1() {
 // OFFSET: 0x00BE8900
 // FUNCTION: fn_19946
 bool CEffectPrim::PrimCHOOKGI() {
-  FaceCamera(this->slots);
+  FaceCamera<39>(this->slots);
   FollowMaster(*this);
 
   int ec = 0;
@@ -390,7 +390,7 @@ void CEffectPrim::PrimScrollTexture() {
 // OFFSET: 0x00BE95C0
 // FUNCTION: fn_19953
 void CEffectPrim::PrimFrameFade() {
-  FaceCamera(this->slots);
+  FaceCamera<40>(this->slots);
 
   int frameDelay = 3;
   for (int index = 0; index < 4; ++index) {
@@ -418,7 +418,7 @@ void CEffectPrim::PrimFrameFade() {
 // OFFSET: 0x00BEB3E0
 // FUNCTION: fn_19969
 void CEffectPrim::PrimRiseFollow() {
-  FaceCamera(this->slots);
+  FaceCamera<41>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -447,7 +447,7 @@ void CEffectPrim::PrimRiseFollow() {
 // OFFSET: 0x00BE99A0
 // FUNCTION: fn_19956
 void CEffectPrim::PrimRandomSpin() {
-  FaceCamera(this->slots);
+  FaceCamera<42>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -573,7 +573,7 @@ bool CEffectPrim::PrimTwinSpin() {
 // OFFSET: 0x00BE90C0
 // FUNCTION: fn_19948
 void CEffectPrim::PrimFlashFade() {
-  FaceCamera(this->slots);
+  FaceCamera<43>(this->slots);
 
   for (int index = 0; index < 4; ++index) {
     EffectPrimitiveSlot& slot = this->slots[index];
@@ -750,7 +750,7 @@ void CEffectPrim::ScaleByMaster(float& scale) const {
 // OFFSET: 0x00BE87D0
 // FUNCTION: fn_19945
 void CEffectPrim::PrimHoverFollow() {
-  FaceCamera(this->slots);
+  FaceCamera<44>(this->slots);
   this->placement.position = this->master->placement.position;
 
   for (int index = 0; index < 1; ++index) {
@@ -779,7 +779,7 @@ void CEffectPrim::PrimHoverFollow() {
 // FUNCTION: fn_19954
 void CEffectPrim::PrimGlowFollow() {
   CEffectPrim& prim = *this;
-  FaceCamera(prim.slots);
+  FaceCamera<45>(prim.slots);
   this->placement.position = prim.master->placement.position;
 
   if (prim.slots[0].life != 1) {
@@ -818,7 +818,7 @@ void CEffectPrim::PrimGlowFollow() {
 // OFFSET: 0x00BEA100
 // FUNCTION: fn_19960
 bool CEffectPrim::PrimOrbitFade() {
-  FaceCamera(this->slots);
+  FaceCamera<46>(this->slots);
 
   for (int index = 0; index < 4; ++index) {
     if (this->slots[index].life != 1) {
@@ -1128,7 +1128,7 @@ bool CEffectPrim::PrimDriftingRings() {
 // OFFSET: 0x00BEAE20
 // FUNCTION: fn_19965
 bool CEffectPrim::PrimSpiralFade() {
-  FaceCamera(this->slots);
+  FaceCamera<47>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -1466,7 +1466,7 @@ bool CEffectPrim::PrimWanderingSlots() {
 // OFFSET: 0x00BE83F0
 // FUNCTION: fn_19942
 bool CEffectPrim::PrimRisingFan() {
-  FaceCamera(this->slots);
+  FaceCamera<48>(this->slots);
 
   if (this->slots[0].flag1[4] == HALO_LAYER_FOLLOW_MASTER) {
     const CRagEffect* master = this->master;
@@ -1520,7 +1520,7 @@ bool CEffectPrim::PrimRisingFan() {
 // OFFSET: 0x00BE8CE0
 // FUNCTION: fn_19947
 bool CEffectPrim::PrimDriftingSparks() {
-  FaceCamera(this->slots);
+  FaceCamera<49>(this->slots);
   FollowMaster(*this);
 
   EffectPrimitiveSlot& slot = this->slots[0];
@@ -1625,7 +1625,7 @@ bool CEffectPrim::PrimDriftingSparks() {
 // FUNCTION: fn_19963
 bool CEffectPrim::PrimWanderingFlames() {
   EffectPrimitiveSlot* slots = this->slots;
-  FaceCamera(slots);
+  FaceCamera<50>(slots);
 
   EffectPrimitiveSlot* slot = slots;
   for (int index = 0; index < 4; ++index, ++slot) {
@@ -1678,7 +1678,7 @@ bool CEffectPrim::PrimWanderingFlames() {
 // FUNCTION: fn_19964
 bool CEffectPrim::PrimWanderingFlames2() {
   EffectPrimitiveSlot* slots = this->slots;
-  FaceCamera(slots);
+  FaceCamera<51>(slots);
 
   EffectPrimitiveSlot* slot = slots;
   for (int index = 0; index < 4; ++index, ++slot) {
@@ -1730,7 +1730,7 @@ bool CEffectPrim::PrimWanderingFlames2() {
 // OFFSET: 0x00BEB4D0
 // FUNCTION: fn_19970
 void CEffectPrim::PrimFallingPetals2() {
-  FaceCamera(this->slots);
+  FaceCamera<52>(this->slots);
 
   for (int index = 0; index < 4; ++index) {
     if (this->slots[index].life != 1) {
@@ -1880,7 +1880,7 @@ void CEffectPrim::AdvanceEffectPrimitive() {
 // OFFSET: 0x00BC09F0
 // FUNCTION: fn_19824
 void CEffectPrim::PrimPoison() {
-  FaceCamera(this->slots);
+  FaceCamera<53>(this->slots);
 
   const CRagEffect* master = this->master;
   this->placement.position = master->placement.position;

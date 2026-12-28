@@ -775,7 +775,7 @@ void CEffectPrim::PrimBottom2() {
 void CEffectPrim::PrimBottom() {
   int i;
 
-  FaceCamera(this->slots);
+  FaceCamera<1>(this->slots);
 
   FollowMaster(*this);
 
@@ -835,7 +835,7 @@ void CEffectPrim::PrimBottom() {
 // OFFSET: 0x00BBAF30
 // FUNCTION: fn_19792
 void CEffectPrim::PrimBottomOut() {
-  FaceCamera(this->slots);
+  FaceCamera<2>(this->slots);
 
   FollowMaster(*this);
 
@@ -886,7 +886,7 @@ void CEffectPrim::PrimBottomOut() {
 // OFFSET: 0x00BBB120
 // FUNCTION: fn_19793
 void CEffectPrim::PrimBubbleDrop() {
-  FaceCamera(this->slots);
+  FaceCamera<3>(this->slots);
 
   FollowMaster(*this);
 
@@ -971,7 +971,7 @@ void CEffectPrim::PrimBubbleDrop() {
 // OFFSET: 0x00BBB9D0
 // FUNCTION: fn_19795
 void CEffectPrim::PrimChemical2() {
-  FaceCamera(this->slots);
+  FaceCamera<4>(this->slots);
 
   FollowMaster(*this);
 
@@ -999,7 +999,7 @@ void CEffectPrim::PrimChemical2() {
 // OFFSET: 0x00BBBB40
 // FUNCTION: fn_19796
 void CEffectPrim::PrimChemical3() {
-  FaceCamera(this->slots);
+  FaceCamera<5>(this->slots);
 
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
@@ -1041,7 +1041,7 @@ void CEffectPrim::PrimChemical3() {
 // OFFSET: 0x00BBBC40
 // FUNCTION: fn_19797
 void CEffectPrim::PrimChemical() {
-  FaceCamera(this->slots);
+  FaceCamera<6>(this->slots);
 
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
@@ -1063,7 +1063,7 @@ void CEffectPrim::PrimChemical() {
 // OFFSET: 0x00BBCB30
 // FUNCTION: fn_19800
 void CEffectPrim::PrimEffectTexture2() {
-  FaceCamera(this->slots);
+  FaceCamera<7>(this->slots);
 
   for (int index = 0; index < 1; index++) {
     if (IsActive(this->slots[index])) {
@@ -1095,7 +1095,7 @@ void CEffectPrim::PrimEffectTexture2() {
 // OFFSET: 0x00BBCF10
 // FUNCTION: fn_19802
 void CEffectPrim::PrimEffectTexture_Ani() {
-  FaceCamera(this->slots);
+  FaceCamera<8>(this->slots);
 
   int tcount;
 
@@ -1137,7 +1137,7 @@ void CEffectPrim::PrimEffectTexture_Ani() {
 // OFFSET: 0x00BBD480
 // FUNCTION: fn_19805
 void CEffectPrim::PrimFirstAid() {
-  FaceCamera(this->slots);
+  FaceCamera<9>(this->slots);
 
   FollowMaster(*this);
 
@@ -1169,7 +1169,7 @@ void CEffectPrim::PrimFirstAid() {
 // OFFSET: 0x00BBF3F0
 // FUNCTION: fn_19816
 void CEffectPrim::PrimIntimidate() {
-  FaceCamera(this->slots);
+  FaceCamera<10>(this->slots);
 
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
@@ -1347,7 +1347,7 @@ void CEffectPrim::PrimSMA() {
 void CEffectPrim::PrimShieldBoomerang3() {
   char ra;
 
-  FaceCamera(this->slots);
+  FaceCamera<11>(this->slots);
 
   FollowMaster(*this);
 
@@ -1445,7 +1445,7 @@ void CEffectPrim::PrimShieldBoomerang() {
   std::int16_t angle;
   char ra;
 
-  FaceCamera(this->slots);
+  FaceCamera<12>(this->slots);
   FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
@@ -1717,7 +1717,7 @@ bool CEffectPrim::PrimSakura() {
 // OFFSET: 0x00BC4410
 // FUNCTION: fn_19843
 void CEffectPrim::PrimTeiHit2() {
-  FaceCamera(this->slots);
+  FaceCamera<13>(this->slots);
   FollowMaster(*this);
 
   for (int ec = 0; ec < 4; ++ec) {
@@ -1917,7 +1917,7 @@ void CEffectPrim::PrimTanji2() {
   float rz;
   char ra;
 
-  FaceCamera(this->slots);
+  FaceCamera<14>(this->slots);
 
   FollowMaster(*this);
 
@@ -2152,7 +2152,7 @@ void CEffectPrim::PrimThrowItem() {
   float rx;
   float rz;
 
-  FaceCamera(this->slots);
+  FaceCamera<15>(this->slots);
 
   FollowMaster(*this);
 
@@ -2267,7 +2267,7 @@ void CEffectPrim::PrimThrowItem() {
 // OFFSET: 0x00BC06B0
 // FUNCTION: fn_19822
 bool CEffectPrim::PrimPeong() {
-  FaceCamera(this->slots);
+  FaceCamera<16>(this->slots);
 
   float sn1;
 
@@ -2985,7 +2985,7 @@ bool CEffectPrim::PrimAcidDemon() {
 // OFFSET: 0x00BBA1D0
 // FUNCTION: fn_19788
 bool CEffectPrim::PrimAsuraCasting() {
-  FaceCamera(this->slots);
+  FaceCamera<17>(this->slots);
 
   if (this->slots[0].flag1[4] == HALO_LAYER_FOLLOW_MASTER) {
     FollowMaster(*this);
@@ -3372,7 +3372,7 @@ void CEffectPrim::PrimForest() {
 // OFFSET: 0x00BBFDD0
 // FUNCTION: fn_19819
 bool CEffectPrim::PrimMapParticle() {
-  FaceCamera(this->slots);
+  FaceCamera<18>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -3449,7 +3449,7 @@ bool CEffectPrim::PrimMapParticle() {
 // OFFSET: 0x00BC02F0
 // FUNCTION: fn_19820
 void CEffectPrim::PrimParticleSpread() {
-  FaceCamera(this->slots);
+  FaceCamera<19>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -3494,7 +3494,7 @@ void CEffectPrim::PrimParticleSpread() {
 // OFFSET: 0x00BC0540
 // FUNCTION: fn_19821
 void CEffectPrim::PrimParticleUp() {
-  FaceCamera(this->slots);
+  FaceCamera<20>(this->slots);
 
   FollowMaster(*this);
 
@@ -3541,7 +3541,7 @@ void CEffectPrim::PrimParticleUp() {
 // OFFSET: 0x00BC07F0
 // FUNCTION: fn_19823
 bool CEffectPrim::PrimPeongUp() {
-  FaceCamera(this->slots);
+  FaceCamera<21>(this->slots);
 
   for (int index = 0; index < 4; ++index) {
     if (!IsActive(this->slots[index])) {
@@ -3577,7 +3577,7 @@ bool CEffectPrim::PrimPeongUp() {
 // OFFSET: 0x00BC0AE0
 // FUNCTION: fn_19825
 void CEffectPrim::PrimPokJuk() {
-  FaceCamera(this->slots);
+  FaceCamera<22>(this->slots);
   FollowMaster(*this);
 
   int trailPeriod = 3;
@@ -3818,7 +3818,7 @@ void CEffectPrim::PrimSaintWing() {
 // OFFSET: 0x00BC3720
 // FUNCTION: fn_19837
 bool CEffectPrim::PrimSoulParticle() {
-  FaceCamera(this->slots);
+  FaceCamera<23>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -3933,7 +3933,7 @@ void CEffectPrim::PrimSphereWind2() {
 // OFFSET: 0x00BC4BF0
 // FUNCTION: fn_19845
 bool CEffectPrim::PrimTwilight() {
-  FaceCamera(this->slots);
+  FaceCamera<24>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
@@ -4079,7 +4079,7 @@ bool CEffectPrim::PrimWind() {
 // OFFSET: 0x00BC5580
 // FUNCTION: fn_19848
 bool CEffectPrim::PrimDriftingSquares() {
-  FaceCamera(this->slots);
+  FaceCamera<25>(this->slots);
 
   FollowMaster(*this);
 
@@ -4294,7 +4294,7 @@ bool CEffectPrim::PrimDriftingSquares() {
 // OFFSET: 0x00BBAA10
 // FUNCTION: fn_19789
 void CEffectPrim::PrimFadeInFollow() {
-  FaceCamera(this->slots);
+  FaceCamera<26>(this->slots);
 
   FollowMaster(*this);
 
@@ -4312,7 +4312,7 @@ void CEffectPrim::PrimFadeInFollow() {
 // OFFSET: 0x00BBD390
 // FUNCTION: fn_19804
 void CEffectPrim::PrimAnimatedFlash() {
-  FaceCamera(this->slots);
+  FaceCamera<27>(this->slots);
 
   for (int index = 0; index < 1; index++) {
     if (IsActive(this->slots[index])) {
@@ -4610,7 +4610,7 @@ void CEffectPrim::PrimWaveSpin() {
 // OFFSET: 0x00BBC080
 // FUNCTION: fn_19799
 bool CEffectPrim::PrimFieldFireflies() {
-  FaceCamera(this->slots);
+  FaceCamera<28>(this->slots);
   this->placement.position = this->master->placement.position;
 
   for (int index = 0; index < 4; ++index) {
@@ -4754,7 +4754,7 @@ bool CEffectPrim::PrimFieldFireflies() {
 // OFFSET: 0x00BBD830
 // FUNCTION: fn_19808
 bool CEffectPrim::PrimRisingFan2() {
-  FaceCamera(this->slots);
+  FaceCamera<29>(this->slots);
 
   if (this->slots[0].flag1[4] == RIPPLE_FOLLOW_MASTER) {
     FollowMaster(*this);
@@ -4812,7 +4812,7 @@ namespace {
 // OFFSET: 0x00BBEAF0
 // FUNCTION: fn_19814
 bool CEffectPrim::PrimFloatingBubbles() {
-  FaceCamera(this->slots);
+  FaceCamera<30>(this->slots);
 
   FollowMaster(*this);
 
@@ -5147,7 +5147,7 @@ void CEffectPrim::PrimFadingColumns() {
 // OFFSET: 0x00BBCC20
 // FUNCTION: fn_19801
 void CEffectPrim::PrimAuraGlow() {
-  FaceCamera(this->slots);
+  FaceCamera<31>(this->slots);
   FollowMaster(*this);
 
   for (int ec = 0; ec < 1; ++ec) {
@@ -5271,7 +5271,7 @@ void CEffectPrim::PrimAuraGlow() {
 // OFFSET: 0x00BC1080
 // FUNCTION: fn_19827
 void CEffectPrim::PrimBubbleSwirl() {
-  FaceCamera(this->slots);
+  FaceCamera<32>(this->slots);
 
   const CRagEffect* master = this->master;
   RenderPlacement& placement = this->placement;
@@ -5533,7 +5533,7 @@ void CEffectPrim::PrimSTIN3() {
 // OFFSET: 0x00BBB410
 // FUNCTION: fn_19794
 bool CEffectPrim::PrimDriftingOrbs() {
-  FaceCamera(this->slots);
+  FaceCamera<33>(this->slots);
 
   FollowMaster(*this);
 
@@ -5652,7 +5652,7 @@ bool CEffectPrim::PrimDriftingOrbs() {
 // OFFSET: 0x00BC4E70
 // FUNCTION: fn_19846
 void CEffectPrim::PrimFallingPetals() {
-  FaceCamera(this->slots);
+  FaceCamera<34>(this->slots);
 
   int ec;
 
@@ -6037,7 +6037,7 @@ namespace {
 // FUNCTION: fn_19771
 bool CEffectPrim::PrimFloatingMotes() {
   auto& slots = this->slots;
-  FaceCamera(slots);
+  FaceCamera<35>(slots);
 
   FollowMaster(*this);
 
@@ -6670,7 +6670,7 @@ void CEffectPrim::PrimColorPanel() {
 // OFFSET: 0x00BBC910
 // FUNCTION: fn_48816
 void CEffectPrim::PrimBladeTrail() {
-  FaceCamera(this->slots);
+  FaceCamera<36>(this->slots);
 
   for (int index = 0; index < 4; index++) {
     if (IsActive(this->slots[index])) {
@@ -7197,7 +7197,7 @@ bool CEffectPrim::PrimGlowDisc() {
     return true;
   }
 
-  FaceCamera(this->slots);
+  FaceCamera<37>(this->slots);
   FollowMaster(*this);
   this->slots[0].process += 1;
 
@@ -7638,7 +7638,7 @@ void CEffectPrim::PrimSoulBreaker() {
 // OFFSET: 0x00BC35A0
 // FUNCTION: fn_48785
 bool CEffectPrim::PrimSoulLinkLight() {
-  FaceCamera(this->slots);
+  FaceCamera<38>(this->slots);
   FollowMaster(*this);
 
   for (int index = 0; index < 4; ++index) {
