@@ -226,10 +226,7 @@ void CUITime::OnCreate(int width, int height) {
 // OFFSET: 0x00A768F0
 // FUNCTION: fn_16833
 void SkillDelayInfoFreezeCallback::operator()(CUIListItem* const& item) {
-  CUIListItem* selectedItem = item;
-  for (SkillDelayInfo::CUIDelayItem* row : this->list->items) {
-    row->SetHighlighted(selectedItem == row);
-  }
+  this->list->HighlightItem(item);
 }
 
 // OFFSET: 0x00A76960
@@ -256,13 +253,14 @@ void SkillDelayInfoSelectCallback::operator()(CUIListItem* const& item) {
   }
   const int selectedIndex = delayItem->index;
   list->selected = selectedIndex;
-  if (list->onSelect && selectedIndex >= 0 && static_cast<unsigned int>(selectedIndex) < list->data.size()) {
-    auto node = list->data.begin();
-    for (int index = selectedIndex; index > 0; --index) {
-      ++node;
-    }
-    list->onSelect(delayItem, *node);
+  if (!list->onSelect || selectedIndex < 0 || static_cast<unsigned int>(selectedIndex) >= list->data.size()) {
+    return;
   }
+  auto node = list->data.begin();
+  for (int index = selectedIndex; index > 0; --index) {
+    ++node;
+  }
+  list->onSelect(delayItem, *node);
 }
 
 // OFFSET: 0x00A77720
