@@ -1243,3 +1243,17 @@ std::vector<unsigned char> BuildRenewQuestReplayRecords() {
 }
 
 template void std::vector<char>::assign<const unsigned char*, 0>(const unsigned char*, const unsigned char*);
+
+// OFFSET: 0x0090C8C0
+// FUNCTION: fn_12450
+std::vector<unsigned char> MakeFramedMessage(std::uint16_t type, const std::vector<unsigned char>& body) {
+  std::vector<unsigned char> message(body.size() + sizeof(ReplayTaggedRecordHeader), 0);
+  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(message.data());
+  header->id = type;
+  header->bytes = static_cast<std::uint32_t>(body.size());
+  if (body.size() != 0) {
+    std::memcpy(message.data() + sizeof(ReplayTaggedRecordHeader), body.data(), body.size());
+  }
+  return message;
+}
+

@@ -5233,19 +5233,6 @@ void UISecondPasswordInputWnd::DisableButtons() {
   }
 }
 
-// OFFSET: 0x0090C8C0
-// FUNCTION: fn_12450
-__declspec(noinline) std::vector<unsigned char> MakeFramedMessage(std::uint16_t type, const std::vector<unsigned char>& body) {
-  std::vector<unsigned char> message(body.size() + sizeof(ReplayTaggedRecordHeader), 0);
-  ReplayTaggedRecordHeader* header = reinterpret_cast<ReplayTaggedRecordHeader*>(message.data());
-  header->id = type;
-  header->bytes = static_cast<std::uint32_t>(body.size());
-  if (body.size() != 0) {
-    std::memcpy(message.data() + sizeof(ReplayTaggedRecordHeader), body.data(), body.size());
-  }
-  return message;
-}
-
 // OFFSET: 0x00901370
 // FUNCTION: fn_12373
 int UIQuitWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) {
