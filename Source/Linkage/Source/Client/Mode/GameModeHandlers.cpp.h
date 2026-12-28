@@ -109,7 +109,7 @@ extern template std::_Tree_find_result<std::_Tree_node<std::pair<const std::int6
 RodexMailTree::_Find_lower_bound<std::int64_t>(const std::int64_t&) const;
 extern template decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
 extern template std::list<BroadcastBalloonLine>::~list();
-template __declspec(noinline) void std::list<ShortcutCooldownRecord>::push_back(const ShortcutCooldownRecord&);
+template void std::list<ShortcutCooldownRecord>::push_back(const ShortcutCooldownRecord&);
 template void std::_Destroy_range<std::allocator<SearchStoreResult>>(SearchStoreResult*, SearchStoreResult* const, std::allocator<SearchStoreResult>&) noexcept;
 template void std::vector<SearchStoreResult>::clear() noexcept;
 
