@@ -212,7 +212,7 @@ void CEnchantMgr::RequestPerfectEnchant(uint64_t group, int16_t index, int16_t s
   packet.itemId = itemId;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
   m_inputBlocked = true;
-  m_request = EnchantRequest{0xB9C, group, index, slot};
+  m_request = EnchantRequest{ID_CZ_REQUEST_PERFECT_ENCHANT, group, index, slot};
 }
 
 // OFFSET: 0x00683D10
@@ -228,7 +228,7 @@ void CEnchantMgr::RequestRandomEnchant(uint64_t group, int16_t index, int16_t sl
   packet.index = index;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
   m_inputBlocked = true;
-  m_request = EnchantRequest{0xB9B, group, index, slot};
+  m_request = EnchantRequest{ID_CZ_REQUEST_RANDOM_ENCHANT, group, index, slot};
 }
 
 // OFFSET: 0x00683E00
@@ -244,7 +244,7 @@ void CEnchantMgr::RequestResetEnchant(uint64_t group, int16_t index) {
   packet.index = index;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
   m_inputBlocked = true;
-  m_request = EnchantRequest{0xB9E, group, index, -1};
+  m_request = EnchantRequest{ID_CZ_REQUEST_RESET_ENCHANT, group, index, -1};
 }
 
 // OFFSET: 0x00683EF0
@@ -279,7 +279,7 @@ void CEnchantMgr::RequestUpgradeEnchant(uint64_t group, int16_t index, int16_t s
   packet.slot = slot;
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.packetType), &packet);
   m_inputBlocked = true;
-  m_request = EnchantRequest{0xB9D, group, index, slot};
+  m_request = EnchantRequest{ID_CZ_REQUEST_UPGRADE_ENCHANT, group, index, slot};
 }
 
 // OFFSET: 0x006840E0
