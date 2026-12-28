@@ -365,3 +365,22 @@ void C3dActor::DrawBounds(const float* matrix) {
     g_renderer->Submit(primitive, 0);
   }
 }
+
+// OFFSET: 0x00AB9210
+// FUNCTION: fn_17508
+void C3dNodeV2::Animate(double frame) {
+  this->transform.Identity();
+  const float selected = static_cast<float>(frame);
+  this->scaleKeys.Sample(selected, this->transform);
+  this->rotationKeys.Sample(selected, this->localTransform, this->transform);
+  this->positionKeys.Sample(selected, this->localTransform, this->transform);
+  this->textureTransforms.clear();
+
+  for (auto it = this->textureKeys.begin(); it != this->textureKeys.end(); ++it) {
+    it->second.Sample(selected, this->textureTransforms[it->first]);
+  }
+
+  for (auto it = this->children.begin(); it != this->children.end(); ++it) {
+    (*it)->Animate(frame);
+  }
+}

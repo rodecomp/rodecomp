@@ -148,22 +148,3 @@ void C3dNodeV1::Animate(double frame) {
     (*it)->Animate(frame);
   }
 }
-
-// OFFSET: 0x00AB9210
-// FUNCTION: fn_17508
-void C3dNodeV2::Animate(double frame) {
-  this->transform.Identity();
-  const float selected = static_cast<float>(frame);
-  this->scaleKeys.Sample(selected, this->transform);
-  this->rotationKeys.Sample(selected, this->localTransform, this->transform);
-  this->positionKeys.Sample(selected, this->localTransform, this->transform);
-  this->textureTransforms.clear();
-
-  for (auto it = this->textureKeys.begin(); it != this->textureKeys.end(); ++it) {
-    it->second.Sample(selected, this->textureTransforms[it->first]);
-  }
-
-  for (auto it = this->children.begin(); it != this->children.end(); ++it) {
-    (*it)->Animate(frame);
-  }
-}

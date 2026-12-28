@@ -11,8 +11,6 @@ inline auto std::_Tree<std::_Tmap_traits<int,ModelTextureTransform,std::less<int
 #include <memory>
 #include <vector>
 
-template __declspec(noinline) std::_Tree_find_result<std::map<int, ModelTextureTransform>::_Mybase::_Nodeptr>
-std::map<int, ModelTextureTransform>::_Mybase::_Find_lower_bound<int>(const int&) const;
 // OFFSET: 0x00AB60B0
 // FUNCTION: fn_17467
 template <>
