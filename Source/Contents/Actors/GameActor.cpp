@@ -1275,11 +1275,8 @@ inline int Random(int range) {
 // OFFSET: 0x00CADC90
 // FUNCTION: fn_21065
 bool CSession::IsMonsterClass(int job) {
-  if ((job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
-      (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END)) {
-    return true;
-  }
-  return false;
+  return (job > JT_MON_BEGIN && job < JT_MONSTER_LAST) ||
+      (job >= JT_EXTENDED_JOB_NAME_START && job < JT_EXTENDED_JOB_NAME_END);
 }
 
 // INLINED
