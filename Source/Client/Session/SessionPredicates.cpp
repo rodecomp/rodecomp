@@ -192,10 +192,7 @@ bool CSession::IsTreeGroupThree(int job) const {
   if (job >= JT_SKY_EMPEROR && job < JT_UPPER_EXTENDED_JOB2_END) {
     return true;
   }
-  if (job == JT_ALITEA || job == JT_ALITEA_RIDING) {
-    return true;
-  }
-  return false;
+  return job == JT_ALITEA || job == JT_ALITEA_RIDING;
 }
 
 // OFFSET: 0x00E19530
