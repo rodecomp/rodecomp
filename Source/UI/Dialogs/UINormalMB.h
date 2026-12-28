@@ -32,7 +32,6 @@ protected:
   /* 00F0 */ std::map<int, void (*)()> m_actions;
 
 private:
-  void AddButton(const char* normal, const char* hover, const char* pressed, int x, int y, int id);
 };
 
 #endif
