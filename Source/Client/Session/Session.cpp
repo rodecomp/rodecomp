@@ -2875,7 +2875,7 @@ void CSession::RefreshMessengerGroupWindow() {
 // OFFSET: 0x00DFF080
 // FUNCTION: fn_23607
 void CSession::RefreshItem1740Window() {
-  if (UIWindow* window = static_cast<UIWindow*>(g_windowMgr.merchantItemWnd)) {
+  if (UIWindow* window = g_windowMgr.merchantItemWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
 }
