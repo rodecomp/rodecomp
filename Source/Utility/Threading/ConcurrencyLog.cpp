@@ -439,12 +439,10 @@ void Concurrency::details::Resource::RestoreChecksum() {
   ScopedTimerLock guard(this->lock);
 
   if (this->mode != 0) {
-    if (this->initialized == 0 || this->allocation == nullptr) {
-      return;
-    }
     if (
+      this->initialized == 0 || this->allocation == nullptr ||
       this->allocation[this->seed % this->regionSize] ==
-      (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])
+        (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize])
     ) {
       return;
     }
@@ -455,10 +453,10 @@ void Concurrency::details::Resource::RestoreChecksum() {
       reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[(this->seed + 8) % this->regionSize];
     this->Protect();
   } else {
-    if (this->initialized == 0 || this->allocation == nullptr) {
-      return;
-    }
-    if (this->allocation[0] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1])) {
+    if (
+      this->initialized == 0 || this->allocation == nullptr ||
+      this->allocation[0] == (reinterpret_cast<unsigned int>(this->regionInfo.AllocationBase) / this->seed ^ this->allocation[1])
+    ) {
       return;
     }
     if (!this->Unprotect()) {
