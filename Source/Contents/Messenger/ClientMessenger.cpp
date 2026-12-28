@@ -957,8 +957,6 @@ int GetEquipLocationIndex(const int& mask) {
     index = EQUIP_LOCATION_COSTUME_HEAD_MID;
     break;
   case (EQP_COSTUME_HEAD_TOP | EQP_COSTUME_HEAD_MID):
-    index = EQUIP_LOCATION_COSTUME_HEAD_TOP;
-    break;
   case (EQP_COSTUME_HEAD_TOP | EQP_COSTUME_HEAD_LOW):
     index = EQUIP_LOCATION_COSTUME_HEAD_TOP;
     break;
