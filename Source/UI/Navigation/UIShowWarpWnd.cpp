@@ -15,13 +15,6 @@
 #include <string>
 #include <string_view>
 
-namespace {
-  // INLINED
-  __forceinline bool MatchesWarpOption(std::string_view value, const char (&literal)[7]) {
-    return value.size() == sizeof(literal) - 1 && std::memcmp(value.data(), literal, sizeof(literal) - 1) == 0;
-  }
-}
-
 // OFFSET: 0x00947BD0
 // FUNCTION: fn_51291
 UIShowWarpWnd::~UIShowWarpWnd() = default;
@@ -82,9 +75,9 @@ int UIShowWarpWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument
 
   case UM_SETINFO: {
     const char* name = reinterpret_cast<const char*>(argument1);
-    if (MatchesWarpOption(std::string(name), "Random")) {
+    if ([](std::string_view value, const char (&literal)[7]) { return value.size() == sizeof(literal) - 1 && std::memcmp(value.data(), literal, sizeof(literal) - 1) == 0; }(std::string(name), "Random")) {
       this->m_list->AddLine(LookupMessage(MSI_RANDOM_POS));
-    } else if (MatchesWarpOption(std::string(name), "cancel")) {
+    } else if ([](std::string_view value, const char (&literal)[7]) { return value.size() == sizeof(literal) - 1 && std::memcmp(value.data(), literal, sizeof(literal) - 1) == 0; }(std::string(name), "cancel")) {
       this->m_list->AddLine(LookupMessage(MSI_CANCEL));
     } else {
       this->m_list->AddLine(g_session.GetMapDisplayName(g_session.GatName2RswName(name)));
