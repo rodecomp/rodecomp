@@ -1480,7 +1480,7 @@ void CGameMode::ReceivePartySetting(const unsigned char* packet) {
   g_session.partyItemCollect = value->itemPickupRule;
   g_session.partyItemDistribute = value->itemShareRule;
   if (g_windowMgr.partySettingWnd) {
-    static_cast<UIWindow*>(g_windowMgr.partySettingWnd)->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
+    g_windowMgr.partySettingWnd->SendMsg(nullptr, UM_REFRESH, 0, 0, 0, 0);
   }
 
   char text[128];
@@ -2181,7 +2181,7 @@ void CGameMode::ReceiveRuneRewardSteps(const unsigned char* data) {
 void CGameMode::ReceiveRodexMailDeleteResult(int mailId, int result) {
   if (result == 0) {
     if (g_windowMgr.rodexContentsWnd) {
-      static_cast<UIWindow*>(g_windowMgr.rodexContentsWnd)->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
+      g_windowMgr.rodexContentsWnd->SendMsg(nullptr, UM_COMMAND, ID_CLOSE, 0, 0, 0);
     }
 
     CRodexSystemMgr* store = g_rodexMailStore;
