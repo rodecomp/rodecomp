@@ -172,15 +172,7 @@ void CDCBitmap::BlendFrom(std::uint32_t x, std::uint32_t y, int copyWidth, int c
   x = position[0];
   y = position[1];
   std::uint32_t* pixels = this->m_bitmap.pixels;
-  if (!pixels) {
-    return;
-  }
-
-  if (x >= this->m_bitmap.width) {
-    return;
-  }
-
-  if (y >= this->m_bitmap.height) {
+  if (!pixels || x >= this->m_bitmap.width || y >= this->m_bitmap.height) {
     return;
   }
 
