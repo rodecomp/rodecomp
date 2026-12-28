@@ -44,8 +44,8 @@ extern "C" {
 template __declspec(noinline) std::string& std::string::insert(std::string::size_type, const char*, std::string::size_type);
 template __declspec(noinline) std::_Tree_find_result<std::map<int, std::int64_t>::_Mybase::_Nodeptr> std::map<int, std::int64_t>::_Mybase::_Find_lower_bound<int>(const int&) const;
 template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](int&&);
-template __declspec(noinline) std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
-template __declspec(noinline) MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
+extern template std::vector<std::string>& std::map<std::string, std::vector<std::string>>::operator[](const std::string&);
+extern template MiniMapPosition& std::map<std::string, MiniMapPosition>::operator[](const std::string&);
 
 extern template void std::vector<std::string>::_Tidy() noexcept;
 
@@ -197,8 +197,8 @@ inline std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int,Entry
   return _Newnode;
 }
 
-template __declspec(noinline) std::string* std::allocator<std::string>::allocate(const std::size_t);
-template __declspec(noinline) void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
+extern template std::string* std::allocator<std::string>::allocate(const std::size_t);
+extern template void std::vector<std::string>::_Change_array(std::string* const, const std::size_t, const std::size_t);
 
 
 template <>
