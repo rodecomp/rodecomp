@@ -123,7 +123,7 @@ inline auto std::map<__int64,__int64,std::less<__int64>,std::allocator<std::pair
 #include "Contents/Repute/ReputeMgr.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 template <>
-__declspec(noinline) inline std::pair<unsigned long const ,RenewQuestOngoingInfo>::~pair();
+inline std::pair<unsigned long const ,RenewQuestOngoingInfo>::~pair();
 #include "Contents/Items/BarterMarketItemMgr.h"
 #include "Contents/Skills/SkillInfo.h"
 #include "Contents/Schedule/CheckGDISchedule.h"
@@ -223,7 +223,7 @@ extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std:
 extern template std::vector<int>::vector(const std::vector<int>&);
 extern template std::vector<const char*>::vector(const std::vector<const char*>&);
 
-template __declspec(noinline) decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
+template decltype(auto) std::list<BroadcastBalloonLine>::emplace_back<std::string&, const int&>(std::string&, const int&);
 template <>
 // OFFSET: 0x00D01210
 // FUNCTION: fn_21524
