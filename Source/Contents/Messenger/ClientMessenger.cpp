@@ -1814,10 +1814,7 @@ int EquipmentProperties::CEquipmentPropertiesMgr::GetRefiningBonus(const int& fi
     return 0;
   }
   auto middle = outer->second.find(second);
-  if (outer->second.end() == middle) {
-    return 0;
-  }
-  if (third == 0 || third > middle->second.size()) {
+  if (outer->second.end() == middle || third == 0 || third > middle->second.size()) {
     return 0;
   }
   auto inner = middle->second.find(third);
@@ -3199,10 +3196,7 @@ bool CGameMode::IsLineClear(int x1, int y1, int x2, int y2, bool walkableOnly) {
     for (int i = 1; i < length; ++i) {
       const int x = x1 + i;
       const int y = static_cast<int>(static_cast<float>(i) * slope + static_cast<float>(y1));
-      if (!this->IsCellClear(x, y)) {
-        return false;
-      }
-      if (walkableOnly && this->IsUnwalkableCell(x, y)) {
+      if (!this->IsCellClear(x, y) || (walkableOnly && this->IsUnwalkableCell(x, y))) {
         return false;
       }
     }
@@ -3217,10 +3211,7 @@ bool CGameMode::IsLineClear(int x1, int y1, int x2, int y2, bool walkableOnly) {
     for (int i = 1; i < length; ++i) {
       const int x = static_cast<int>(static_cast<float>(i) * slope + static_cast<float>(x1));
       const int y = y1 + i;
-      if (!this->IsCellClear(x, y)) {
-        return false;
-      }
-      if (walkableOnly && this->IsUnwalkableCell(x, y)) {
+      if (!this->IsCellClear(x, y) || (walkableOnly && this->IsUnwalkableCell(x, y))) {
         return false;
       }
     }
@@ -3332,10 +3323,7 @@ bool CGameMode::IsRegisterCell(int x, int y) {
   for (auto it = this->actorPosList.begin(); it != this->actorPosList.end(); ++it) {
     if (it->second.first == x && it->second.second == y) {
       CGameActor* actor = this->scene->GetGameActorByAID(it->first);
-      if (actor == nullptr) {
-        return true;
-      }
-      if (!IsHiding(actor->GetStateFlags())) {
+      if (actor == nullptr || !IsHiding(actor->GetStateFlags())) {
         return true;
       }
     }
@@ -3435,10 +3423,7 @@ int CSession::GetNumMerchantMirrorItems() const {
 // OFFSET: 0x00DDF920
 // FUNCTION: fn_23435
 int CSession::GetInventoryCategorySize(int index) const {
-  if (index < 0) {
-    return 0;
-  }
-  if (index >= std::size(this->inventoryCategories)) {
+  if (index < 0 || index >= std::size(this->inventoryCategories)) {
     return 0;
   }
   return static_cast<int>(this->inventoryCategories[index].size());
