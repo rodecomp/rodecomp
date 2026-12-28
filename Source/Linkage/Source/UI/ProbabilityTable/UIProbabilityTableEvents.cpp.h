@@ -23,4 +23,3 @@
 #include <utility>
 #include <windows.h>
 
-template __declspec(noinline) std::list<ProbabilityTable::CItemData>::iterator std::next(std::list<ProbabilityTable::CItemData>::iterator, std::ptrdiff_t);

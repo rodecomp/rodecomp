@@ -477,6 +477,23 @@ void CUIProbabilityTable::OnClose() {
   g_windowMgr.CloseWindow(WID_PROBABILITYTABLE);
 }
 
+// OFFSET: 0x00A4E3B0
+// FUNCTION: fn_16206
+template <>
+bool CUIListBoxEx<ProbabilityTable::CUIItem, ProbabilityTable::CItemData>::RebindIndex(int index) {
+  if (index == -1) {
+    return false;
+  }
+
+  auto found = std::find_if(this->items.begin(), this->items.end(), [index](ProbabilityTable::CUIItem* item) { return index == item->index; });
+  if (found == this->items.end() || !this->binder) {
+    return false;
+  }
+
+  this->binder(*found, *std::next(this->data.begin(), index));
+  return true;
+}
+
 // OFFSET: 0x00A4DCA0
 // FUNCTION: fn_16196
 void CUIProbabilityTable::Search() {
