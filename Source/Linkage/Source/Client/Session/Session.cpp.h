@@ -955,7 +955,7 @@ template char* EncryptedName<18, 0x8F3F2FA959977F9FULL>::Text();
 template char* EncryptedName<10, 0x490FFB43A12F0DB9ULL>::Text();
 
 #include "Contents/Messenger/EquipmentPropertiesMgr.h"
-template __declspec(noinline) EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();
+extern template EquipmentProperties::CEquipmentPropertiesMgr* Singleton<EquipmentProperties::CEquipmentPropertiesMgr>::GetInstance();
 
 // OFFSET: 0x00DC5750
 // FUNCTION: fn_48403
