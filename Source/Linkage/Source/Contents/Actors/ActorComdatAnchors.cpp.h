@@ -46,7 +46,6 @@ template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, std::v
 
 #include <set>
 
-template __declspec(noinline) std::_Tree_find_result<std::_Tree_node<int, void*>*> std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false>>::_Find_lower_bound<int>(const int&) const;
 template std::pair<std::set<int>::iterator, bool> std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false>>::insert<0, 0>(const int&);
 
 #include "Contents/Hotkeys/UserHotkeyMgr.h"
