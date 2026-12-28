@@ -8,7 +8,6 @@
 #include "UI/Cooldowns/CooldownOwner.h"
 #include <vector>
 
-template __forceinline void std::vector<RenderCommand*>::_Change_array(RenderCommand** const, const std::size_t, const std::size_t);
 
 
 template <>
@@ -50,6 +49,21 @@ constexpr auto std::vector<RenderCommand *,std::allocator<RenderCommand *> >::_E
   _RERAISE;
   _CATCH_END
 
-  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  {
+    auto& _Data = _Mypair._Myval2;
+    pointer& _First = _Data._Myfirst;
+    pointer& _Last = _Data._Mylast;
+    pointer& _End = _Data._Myend;
+
+    _Data._Orphan_all();
+    if (_First) {
+      _Destroy(_First, _Last);
+      _Getal().deallocate(_First, static_cast<size_type>(_End - _First));
+    }
+
+    _First = _Newvec;
+    _Last = _Newvec + _Newsize;
+    _End = _Newvec + _Newcapacity;
+  }
   return _Newvec + _Whereoff;
 }
