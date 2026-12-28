@@ -288,7 +288,7 @@ void CCashEmotionMgr::RefreshCommands() {
     for (const CashEmotionEntry entry : shortcut.second->entries) {
       const int packId = entry.packId;
       const int emotionId = entry.emotionId;
-      if (this->basePackId != packId && !this->IsOwnedPack(packId) && !this->IsPackAvailable(now, packId)) {
+      if (this->BasePackId() != packId && !this->IsOwnedPack(packId) && !this->IsPackAvailable(now, packId)) {
         continue;
       }
 
@@ -401,7 +401,7 @@ std::vector<int> CCashEmotionMgr::FindBaseEmotions(const char* filter) {
 // OFFSET: 0x00599C60
 // FUNCTION: fn_02945
 CashEmotionTable* CCashEmotionMgr::GetBasePackEmotions() {
-  return this->GetPackEmotionTable(this->basePackId);
+  return this->GetPackEmotionTable(this->BasePackId());
 }
 
 // OFFSET: 0x00599CA0
@@ -454,7 +454,7 @@ const char* CCashEmotionMgr::GetEmotionName(int packId, int emotionId) {
 // OFFSET: 0x00599910
 // FUNCTION: fn_45928
 const char* CCashEmotionMgr::GetBaseEmotionName(int emotionId) {
-  return this->GetEmotionName(this->basePackId, emotionId);
+  return this->GetEmotionName(this->BasePackId(), emotionId);
 }
 
 // OFFSET: 0x00599DE0
@@ -663,7 +663,7 @@ void CCashEmotionMgr::Search(
       continue;
     }
 
-    if (this->basePackId == entry.second.first) {
+    if (this->BasePackId() == entry.second.first) {
       this->AddSearchResult(basePack, entry.second);
     } else if (this->IsOwnedPack(entry.second.first)) {
       this->AddSearchResult(ownedPacks, entry.second);
