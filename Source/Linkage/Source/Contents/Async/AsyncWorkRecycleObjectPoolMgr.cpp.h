@@ -79,9 +79,9 @@ inline auto std::_Hash<stdext::_Hmap_traits<std::basic_string<char,std::char_tra
   }
 }
 
-template __forceinline bool stdext::hash_compare<std::string, std::less<std::string>>::operator()(const std::string&, const std::string&) const;
-template __forceinline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
-template __forceinline std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
+template inline bool stdext::hash_compare<std::string, std::less<std::string>>::operator()(const std::string&, const std::string&) const;
+template inline bool std::less<std::string>::operator()(const std::string&, const std::string&) const;
+template inline std::strong_ordering std::operator<=>(const std::string&, const std::string&) noexcept;
 template __forceinline int std::string::compare(const std::string&) const noexcept;
 
 
