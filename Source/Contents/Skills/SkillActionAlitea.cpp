@@ -1130,11 +1130,7 @@ void CSkillAction_AT_ROARING_CHARGE_S::OnSkillEffect(int level, CGameActor* sour
 // OFFSET: 0x005A9F50
 // FUNCTION: fn_03234
 void CSkillAction_AT_ROARING_PIERCER::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
-  if (!source) {
-    return;
-  }
-
-  if (!target) {
+  if (!source || !target) {
     return;
   }
 
@@ -1151,11 +1147,7 @@ void CSkillAction_AT_ROARING_PIERCER::OnSkillEffect(int level, CGameActor* sourc
 // OFFSET: 0x005AA180
 // FUNCTION: fn_03235
 void CSkillAction_AT_ROARING_PIERCER_S::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
-  if (!source) {
-    return;
-  }
-
-  if (!target) {
+  if (!source || !target) {
     return;
   }
 
