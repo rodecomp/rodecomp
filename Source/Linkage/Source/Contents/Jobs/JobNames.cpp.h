@@ -4,7 +4,7 @@
 
 #include "Client/Session/Session.h"
 
-template __declspec(noinline) std::_Tree_find_result<std::map<unsigned, const char*>::_Mybase::_Nodeptr>
+extern template std::_Tree_find_result<std::map<unsigned, const char*>::_Mybase::_Nodeptr>
 std::map<unsigned, const char*>::_Mybase::_Find_lower_bound<unsigned>(const unsigned&) const;
 extern template std::map<unsigned, const char*>::iterator std::map<unsigned, const char*>::_Mybase::find(const unsigned&);
 #include "Contents/Jobs/JobNames.h"

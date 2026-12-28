@@ -463,3 +463,6 @@ void CSession::InitJobNameTable() {
   this->m_mercSkillLevels.resize(258, 0);
   this->m_homunSkillLevels.resize(61, 0);
 }
+
+template std::_Tree_find_result<std::map<unsigned, const char*>::_Mybase::_Nodeptr>
+std::map<unsigned, const char*>::_Mybase::_Find_lower_bound<unsigned>(const unsigned&) const;
