@@ -71,15 +71,6 @@ UICreateGuildWnd::~UICreateGuildWnd() = default;
 // FUNCTION: fn_49356
 UIGuildBanReasonDescWnd::~UIGuildBanReasonDescWnd() = default;
 
-// OFFSET: 0x0095DB20
-// FUNCTION: fn_13071
-void UIGuildHelperWnd::Paint() {
-  this->DrawTitleBar(true, LookupMessage(MSI_GUILD_HELPER), 0);
-  this->DrawPanelBackground(17, 0, "");
-  this->DrawButtonBar(2, 0, 1);
-  this->DrawTextAt(15, 32, LookupMessage(MSI_NO_GUILD_CURRENTLY_PARTICIPATED_IN), 0, 0, 12, 0, 0, 0);
-}
-
 // OFFSET: 0x0095FCB0
 // FUNCTION: fn_13084
 void UIGuildHelperWnd::OnLBtnDown(int x, int y) {
@@ -114,24 +105,6 @@ void UIGuildHelperWnd::OnMouseMove(int x, int y) {
   }
 }
 
-// OFFSET: 0x0095D5C0
-// FUNCTION: fn_13069
-void UICreateGuildWnd::Paint() {
-  this->DrawPanelBackground(17, 0, "");
-  this->DrawButtonBar(2, 0, 1);
-  const auto drawPrompt = [this](int titleId, int promptId) {
-    const char* title = LookupMessage(titleId);
-    this->DrawTitleBar(true, title, 0);
-    const char* prompt = LookupMessage(promptId);
-    this->DrawTextAt(16, 23, prompt, 0, 0, 12, 0, 0, 0);
-  };
-  if (this->m_mode == 0) {
-    drawPrompt(MSI_CREATE_GUILD, MIS_PUT_GUILD_NAME_IN);
-  } else {
-    drawPrompt(MSI_GUILD_DISBAND, MSI_PUT_DISBAND_GUILDNAME);
-  }
-}
-
 // OFFSET: 0x0095FBE0
 // FUNCTION: fn_13082
 void UICreateGuildWnd::OnLBtnDown(int, int) {
@@ -145,20 +118,6 @@ void UICreateGuildWnd::OnMouseMove(int, int) {
 // OFFSET: 0x00960120
 // FUNCTION: fn_13094
 void UICreateGuildWnd::OnLBtnUp(int, int) {
-}
-
-// OFFSET: 0x0095F420
-// FUNCTION: fn_13078
-void UIGuildTipWnd::Paint() {
-  this->DrawTitleBar(true, LookupMessage(MIS_GUILD_TIP), 0);
-  this->DrawPanelBackground(17, 0, "");
-  this->DrawButtonBar(2, 0, 1);
-}
-
-// OFFSET: 0x0095E310
-// FUNCTION: fn_13073
-void UIGuildLeaveReasonDescWnd::Paint() {
-  this->DrawBorder(0, 0, 0, 0);
 }
 
 // OFFSET: 0x00965650
@@ -297,62 +256,6 @@ int UIGuildTipWnd::SendMsg(UIWindow*, int message, std::intptr_t a1, std::intptr
   return 0;
 }
 
-// OFFSET: 0x00958070
-// FUNCTION: fn_13055
-void UICreateGuildWnd::OnCreate(int, int) {
-  this->m_nameEdit = new UIEditCtrl();
-  this->m_nameEdit->SetSize(124, 20);
-  this->m_nameEdit->Move(13, 42);
-  this->m_nameEdit->maximum = 23;
-  this->m_nameEdit->Background(230, 230, 230);
-  this->AddChild(this->m_nameEdit);
-
-  {
-    const std::string prefix("유저인터페이스\\");
-    int positions[2][2] = {{this->geometry.width - 92, this->geometry.height - 24}, {this->geometry.width - 46, this->geometry.height - 24}};
-    const char* names[2][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
-    int ids[2] = {ID_OK, ID_CANCEL};
-    for (unsigned int i = 0; i < 2; ++i) {
-      UIBitmapButton* button = new UIBitmapButton();
-      button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-      button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-      button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-      button->Move(positions[i][0], positions[i][1]);
-      button->SetId(ids[i]);
-      this->AddChild(button);
-    }
-  }
-
-  g_windowMgr.SetFocus(this->m_nameEdit);
-  this->m_message0 = ID_OK;
-}
-
-// OFFSET: 0x00958990
-// FUNCTION: fn_13058
-void UIGuildHelperWnd::OnCreate(int width, int height) {
-  const std::string prefix("유저인터페이스\\guild_helper\\");
-  const char* names[3][3] = {
-    {"btn_help", "btn_help_a", "btn_help_b"}, {"create_guild", "create_guild_a", "create_guild_b"}, {"btn_ok", "btn_ok_a", "btn_ok_b"}
-  };
-  const int ids[3] = {ID_HELP, ID_CREATE_GUILD, ID_OK};
-
-  for (unsigned int i = 0; i < 3; ++i) {
-    this->m_button = new UIBitmapButton();
-    this->m_button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-    this->m_button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-    this->m_button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-    this->m_button->SetSize(this->m_button->BitmapWidth(), this->m_button->BitmapHeight());
-    if (static_cast<int>(i) < 2) {
-      this->m_button->Move(i * 62 + 8, height - 24);
-    } else {
-      this->m_button->Move(width - 52, height - 24);
-    }
-    this->m_button->SetId(ids[i]);
-    this->AddChild(this->m_button);
-  }
-}
-
 // OFFSET: 0x00958700
 // FUNCTION: fn_13056
 void UIGuildBanReasonDescWnd::OnCreate(int width, int height) {
@@ -361,85 +264,4 @@ void UIGuildBanReasonDescWnd::OnCreate(int width, int height) {
   if (this->m_reasonText != nullptr) {
     this->m_reasonText->SetText(LookupMessage(MSI_PELASE_INPUT_WHY_EXPEL), 0);
   }
-}
-
-// OFFSET: 0x009597E0
-// FUNCTION: fn_13060
-void UIGuildLeaveReasonDescWnd::OnCreate(int, int) {
-  this->m_reasonEdit = new UIEditCtrl();
-  this->m_reasonEdit->SetSize(this->geometry.width - 32, 16);
-  this->m_reasonEdit->Move(15, 22);
-  this->m_reasonEdit->maximum = 39;
-  this->m_reasonEdit->Background(232, 232, 232);
-  this->m_reasonEdit->SetText("");
-  this->AddChild(this->m_reasonEdit);
-
-  g_windowMgr.SetFocus(this->m_reasonEdit);
-
-  this->m_reasonText = new UIStaticText();
-  this->m_reasonText->SetSize(this->geometry.width - 30, 15);
-  this->m_reasonText->Move(15, 6);
-  this->m_reasonText->SetText(LookupMessage(MSI_PLEASE_INPUT_WHY_LEAVING), 0);
-  this->AddChild(this->m_reasonText);
-
-  {
-    const std::string prefix("유저인터페이스\\");
-    int positions[2][2] = {{this->geometry.width - 101, this->geometry.height - 32}, {this->geometry.width - 55, this->geometry.height - 32}};
-    const char* names[2][3] = {{"btn_ok", "btn_ok_a", "btn_ok_b"}, {"btn_cancel", "btn_cancel_a", "btn_cancel_b"}};
-    int ids[2] = {ID_OK, ID_CANCEL};
-
-    for (int i = 0; i < 2; ++i) {
-      UIBitmapButton* button = new UIBitmapButton();
-      button->SetBitmap((prefix + names[i][0] + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-      button->SetBitmap((prefix + names[i][1] + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-      button->SetBitmap((prefix + names[i][2] + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-      button->SetSize(button->BitmapWidth(), button->BitmapHeight());
-      button->Move(positions[i][0], positions[i][1]);
-      button->SetId(ids[i]);
-      this->AddChild(button);
-    }
-  }
-
-  this->m_message0 = ID_OK;
-}
-
-// OFFSET: 0x0095CCD0
-// FUNCTION: fn_13065
-void UIGuildTipWnd::OnCreate(int width, int height) {
-  this->m_textViewer = new UITextViewer();
-  this->m_textViewer->Configure(10, 22, width - 15, height - 55, 0);
-
-  unsigned int red;
-  unsigned int green;
-  unsigned int blue;
-  g_skinInfo.PaletteChannels(2, 2, red, green, blue);
-  UITextViewer* viewer = this->m_textViewer;
-  const COLORREF color = RGB(red, green, blue);
-  viewer->SetBackgroundColor(color | 0xFF000000);
-  this->AddChild(this->m_textViewer);
-
-  bool needsLoad = !g_guildTip.m_bTryLoading;
-  if (needsLoad) {
-    g_guildTip.Load();
-  }
-
-  if (g_guildTip.m_tipList.size() != 0) {
-    std::vector<StringList> tipList = g_guildTip.GetTipList();
-    for (auto tipIt = tipList.begin(); tipIt != tipList.end(); ++tipIt) {
-      const auto& tip = *tipIt;
-      for (unsigned int i = 0; i < tip.size(); ++i) {
-        this->m_textViewer->SendMsg(nullptr, UM_SETTEXT, reinterpret_cast<std::intptr_t>(tip[i].c_str()), 50, 0, 0);
-      }
-    }
-  }
-
-  const std::string prefix("유저인터페이스\\");
-  this->m_closeButton = new UIBitmapButton();
-  this->m_closeButton->SetBitmap((prefix + "btn_close" + ".bmp").c_str(), BUTTON_STATE_NORMAL, 0);
-  this->m_closeButton->SetBitmap((prefix + "btn_close_a" + ".bmp").c_str(), BUTTON_STATE_HOVER, 0);
-  this->m_closeButton->SetBitmap((prefix + "btn_close_b" + ".bmp").c_str(), BUTTON_STATE_PRESSED, 0);
-  this->m_closeButton->SetSize(this->m_closeButton->BitmapWidth(), this->m_closeButton->BitmapHeight());
-  this->m_closeButton->Move(width - 50, height - 24);
-  this->m_closeButton->SetId(ID_CLOSE);
-  this->AddChild(this->m_closeButton);
 }
