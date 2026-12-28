@@ -25358,10 +25358,9 @@ static inline EquipmentProperties::CEquipmentWearable* FindEquippedProperty(Equi
 // FUNCTION: fn_48426
 void CGameMode::ReceiveEquipArrow(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PACKET_ZC_EQUIP_ARROW*>(data);
-  if (0 == packet->index && 0 != g_session.equippedArrowIndex) {
-    if (FindEquippedProperty(EquipmentProperties::CEquipmentPropertiesMgr::GetInstance(), EQP_AMMO)) {
-      EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(EQP_AMMO);
-    }
+  if (0 == packet->index && 0 != g_session.equippedArrowIndex &&
+      FindEquippedProperty(EquipmentProperties::CEquipmentPropertiesMgr::GetInstance(), EQP_AMMO)) {
+    EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->UnequipWearable(EQP_AMMO);
   }
   g_session.SetEquippedArrowIndex(packet->index);
   this->waitingWearEquipAck = timeGetTime() - 2000;
