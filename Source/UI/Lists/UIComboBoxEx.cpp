@@ -161,47 +161,6 @@ int UIComboBoxEx::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::i
   return 0;
 }
 
-// OFFSET: 0x0088A360
-// FUNCTION: fn_11354
-void UIComboBoxEx::Paint() {
-  unsigned red, green, blue;
-  g_skinInfo.PaletteChannels(6, 6, red, green, blue);
-  this->ClearSurface(RGB(red, green, blue));
-  g_skinInfo.PaletteChannels(2, 2, red, green, blue);
-  this->FillRegion(1, 1, (this->geometry.width - 2), (this->geometry.height - 2), RGB(red, green, blue));
-
-  auto* leftUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_lu.bmp")));
-  this->DrawBitmap(0, 0, leftUp, false);
-  auto* leftDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ld.bmp")));
-  this->DrawBitmap(0, (this->geometry.height - leftDown->image.height), leftDown, false);
-  auto* rightUp = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_ru.bmp")));
-  this->DrawBitmap((this->geometry.width - rightUp->image.width), 0, rightUp, false);
-  auto* rightDown = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve("유저인터페이스\\basic_interface\\sysboxs_rd.bmp")));
-  this->DrawBitmap(
-    (this->geometry.width - rightDown->image.width), (this->geometry.height - rightDown->image.height), rightDown, false
-  );
-
-  const int top = this->topLine;
-  const int end = static_cast<int>(std::min(
-    static_cast<unsigned>((top + (this->geometry.height / this->lineHeight - this->bottomMargin))), this->lines.size()
-  ));
-
-  for (int row = top; row < end; ++row) {
-    if (row == this->selected) {
-      g_skinInfo.PaletteChannels(6, 2, red, green, blue);
-      this->FillRegion(3, ((this->lineHeight * (row - top)) + 1), (this->geometry.width - 6), (this->lineHeight - 2), RGB(red, green, blue));
-    }
-    this->DrawTextAt(3 - this->horizontalOffset, this->lineHeight * (row - top) + 2, this->lines[row].text.c_str(), 0, 0, 12, this->lines[row].color, 0, 0);
-  }
-
-  if (this->verticalOverflow != 0) {
-    g_skinInfo.PaletteChannels(2, 2, red, green, blue);
-    this->FillRegion((this->geometry.width - 16), 0, 16, this->geometry.height, RGB(red, green, blue));
-  }
-
-  this->parent->Invalidate();
-}
-
 // OFFSET: 0x0086E6E0
 // FUNCTION: fn_11075
 UIScrollBar_Navi::UIScrollBar_Navi() : UIScrollBar() {
