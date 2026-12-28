@@ -1136,7 +1136,7 @@ bool CFlyingShipRouteInfo::UpdateRoute(WorldViewRecord* record) {
 
 // OFFSET: 0x00932BA0
 // FUNCTION: fn_45685
-__forceinline void CFlyingShipRouteInfo::UpdateAnimation(UIRoMapWnd* wnd, float elapsed) {
+void CFlyingShipRouteInfo::UpdateAnimation(UIRoMapWnd* wnd, float elapsed) {
   const int last = static_cast<int>(this->entries.size()) - 1;
   if (last > 0) {
     this->m_moving = 1;
@@ -1160,21 +1160,37 @@ __forceinline void CFlyingShipRouteInfo::UpdateAnimation(UIRoMapWnd* wnd, float 
   }
 }
 
-// INLINED
-__forceinline void CFlyingShipRouteInfo::Update(UIRoMapWnd* wnd, float elapsed) {
-  if (!this->UpdateRoute(wnd->selectedRecord)) {
-    return;
-  }
-
-  this->UpdateAnimation(wnd, elapsed);
-  this->Draw(wnd);
-}
 
 // OFFSET: 0x00940400
 // FUNCTION: fn_45686
 void UIRoMapWnd::UpdateFlyingShipRoute(CFlyingShipRouteInfo* route, float elapsed) {
   if (this != nullptr) {
-    route->Update(this, elapsed);
+    if (!route->UpdateRoute(this->selectedRecord)) {
+      return;
+    }
+
+    const int last = static_cast<int>(route->entries.size()) - 1;
+    if (last > 0) {
+      route->m_moving = 1;
+      if (route->travelledDistance > route->segmentLength) {
+        if (route->segmentIndex >= last - 1) {
+          this->Invalidate();
+          route->segmentIndex = -1;
+        }
+        route->travelledDistance = 0.0f;
+        ++route->segmentIndex;
+      }
+
+      const float dy = route->entries[route->segmentIndex].center.y - route->entries[route->segmentIndex + 1].center.y;
+      const float dx = route->entries[route->segmentIndex].center.x - route->entries[route->segmentIndex + 1].center.x;
+      const float distance = SquareRoot(dx * dx + dy * dy);
+      if (route->travelledDistance == 0.0f) {
+        route->segmentLength = distance;
+      }
+      route->travelledDistance = elapsed * 200.0f + route->travelledDistance;
+      route->segmentProgress = route->travelledDistance / route->segmentLength;
+    }
+    route->Draw(this);
   }
 }
 
@@ -1300,8 +1316,62 @@ void UIRoMapWnd::DrawWorld() {
   this->m_lastTime = now;
   const float elapsed = static_cast<float>(delta) / 1000.0f;
   this->DrawKafraMarkers(elapsed);
-  this->m_einbrochRoute.Update(this, elapsed);
-  this->m_izludeRoute.Update(this, elapsed);
+  [this](CFlyingShipRouteInfo& route, float elapsed) {
+    if (!route.UpdateRoute(this->selectedRecord)) {
+      return;
+    }
+
+    const int last = static_cast<int>(route.entries.size()) - 1;
+    if (last > 0) {
+      route.m_moving = 1;
+      if (route.travelledDistance > route.segmentLength) {
+        if (route.segmentIndex >= last - 1) {
+          this->Invalidate();
+          route.segmentIndex = -1;
+        }
+        route.travelledDistance = 0.0f;
+        ++route.segmentIndex;
+      }
+
+      const float dy = route.entries[route.segmentIndex].center.y - route.entries[route.segmentIndex + 1].center.y;
+      const float dx = route.entries[route.segmentIndex].center.x - route.entries[route.segmentIndex + 1].center.x;
+      const float distance = SquareRoot(dx * dx + dy * dy);
+      if (route.travelledDistance == 0.0f) {
+        route.segmentLength = distance;
+      }
+      route.travelledDistance = elapsed * 200.0f + route.travelledDistance;
+      route.segmentProgress = route.travelledDistance / route.segmentLength;
+    }
+    route.Draw(this);
+  }(this->m_einbrochRoute, elapsed);
+  [this](CFlyingShipRouteInfo& route, float elapsed) {
+    if (!route.UpdateRoute(this->selectedRecord)) {
+      return;
+    }
+
+    const int last = static_cast<int>(route.entries.size()) - 1;
+    if (last > 0) {
+      route.m_moving = 1;
+      if (route.travelledDistance > route.segmentLength) {
+        if (route.segmentIndex >= last - 1) {
+          this->Invalidate();
+          route.segmentIndex = -1;
+        }
+        route.travelledDistance = 0.0f;
+        ++route.segmentIndex;
+      }
+
+      const float dy = route.entries[route.segmentIndex].center.y - route.entries[route.segmentIndex + 1].center.y;
+      const float dx = route.entries[route.segmentIndex].center.x - route.entries[route.segmentIndex + 1].center.x;
+      const float distance = SquareRoot(dx * dx + dy * dy);
+      if (route.travelledDistance == 0.0f) {
+        route.segmentLength = distance;
+      }
+      route.travelledDistance = elapsed * 200.0f + route.travelledDistance;
+      route.segmentProgress = route.travelledDistance / route.segmentLength;
+    }
+    route.Draw(this);
+  }(this->m_izludeRoute, elapsed);
 }
 
 // INLINED
