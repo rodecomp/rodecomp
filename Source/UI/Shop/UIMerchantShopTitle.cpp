@@ -21,6 +21,14 @@
 // FUNCTION: fn_45642
 UIMerchantShopTitle::~UIMerchantShopTitle() = default;
 
+// INLINED
+static void SetLabelFont(UIStaticText* label, int family, int height) {
+  label->fontFamily = family;
+  label->fontHeight = height;
+  label->bold = 0;
+  label->italic = 0;
+}
+
 // OFFSET: 0x0085ACE0
 // FUNCTION: fn_10788
 void UIMerchantShopTitle::OnCreate(int, int) {
@@ -28,11 +36,7 @@ void UIMerchantShopTitle::OnCreate(int, int) {
   this->label->SetSize(this->geometry.width - 34, 15);
   this->label->Move(31, 8);
   this->label->SetTextFitted("");
-  auto* const label = this->label;
-  label->fontFamily = 0;
-  label->fontHeight = 12;
-  label->bold = 0;
-  label->italic = 0;
+  SetLabelFont(this->label, 0, 12);
   this->AddChild(this->label);
 }
 
@@ -101,14 +105,6 @@ void UIMerchantShopTitle::OnRBtnDown(int, int) {
 // FUNCTION: fn_10667
 UIMerchantShopTitle::UIMerchantShopTitle(int buyingShop) : UIWindow(0), buyingShop(buyingShop) {
   this->geometry.id = 189;
-}
-
-// INLINED
-static void SetLabelFont(UIStaticText* label, int family, int height) {
-  label->fontFamily = family;
-  label->fontHeight = height;
-  label->bold = 0;
-  label->italic = 0;
 }
 
 // OFFSET: 0x00864DB0
