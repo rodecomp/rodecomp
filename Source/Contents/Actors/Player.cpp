@@ -259,17 +259,18 @@ void fn_22664() {
 // FUNCTION: fn_22607
 void CPc::SetBodyCostume(int first, int second) {
   this->bodyCostume = first;
-  if (static_cast<unsigned char>(second) != 0) {
-    int job;
-    if (this->IsShapeShifted()) {
-      job = this->GetShapeShiftJob();
-    } else {
-      job = this->GetEffectiveJob(-1);
-    }
-    this->SetSprJob(job);
-    this->SetSprWeapon2(this->weaponPair);
-    this->SetBodyPaletteName();
+  if (static_cast<unsigned char>(second) == 0) {
+    return;
   }
+  int job;
+  if (this->IsShapeShifted()) {
+    job = this->GetShapeShiftJob();
+  } else {
+    job = this->GetEffectiveJob(-1);
+  }
+  this->SetSprJob(job);
+  this->SetSprWeapon2(this->weaponPair);
+  this->SetBodyPaletteName();
 }
 
 // OFFSET: 0x00DB0000
@@ -2662,12 +2663,13 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
     g_renderer->Submit(command, 0);
   }
 
-  if (model == this->model) {
-    if (this->model->ProjectBounds(bounds, view, rotation, &camera->frame.eye.x)) {
-      this->SetRenderInfo(bounds, screenX, screenY);
-    } else {
-      this->SetTlvert(screenX, screenY);
-    }
+  if (model != this->model) {
+    return;
+  }
+  if (this->model->ProjectBounds(bounds, view, rotation, &camera->frame.eye.x)) {
+    this->SetRenderInfo(bounds, screenX, screenY);
+  } else {
+    this->SetTlvert(screenX, screenY);
   }
 }
 
