@@ -3710,7 +3710,7 @@ static inline void TransformInPlace(vector3d& point, const matrix& transform) {
 }
 
 // INLINED
-__forceinline bool CServantWeaponEffect::UpdateEmitter(CEZ2STRParticle*& emitter, int column) {
+inline bool CServantWeaponEffect::UpdateEmitter(CEZ2STRParticle*& emitter, int column) {
   if (IsServantEmitterAlive(emitter) == true) {
     this->ProcessEmitter(emitter, column);
     return true;
@@ -3722,7 +3722,7 @@ __forceinline bool CServantWeaponEffect::UpdateEmitter(CEZ2STRParticle*& emitter
 }
 
 // INLINED
-__forceinline void CServantWeaponEffect::UpdateShot(int column) {
+inline void CServantWeaponEffect::UpdateShot(int column) {
   if (IsServantEmitterAlive(this->emitters[2][column]) == true) {
     this->ProcessEmitter(this->emitters[2][column], column);
   } else {
