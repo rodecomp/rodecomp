@@ -144,35 +144,48 @@ EquipmentProperties::CEquipmentPropertiesMgr::CEquipmentPropertiesMgr()
     : loadValid(1), unknown_0010(-1), shopId(-1), store(new EquipmentPropertyStore), currentEquipment(0), notifyWindow(0) {
 }
 
-// INLINED
-static __forceinline void ClearEquipment(EquipmentProperties::CEquipmentPropertiesMgr* manager) {
-  manager->currentEquipment = 0;
-  manager->activeItems.clear();
-  for (auto& property : manager->wearables) {
-    delete property.second;
-  }
-  manager->wearables.clear();
-  for (auto& property : manager->expansions) {
-    delete property.second;
-  }
-  manager->expansions.clear();
-  for (auto& property : manager->combinations) {
-    delete property.second;
-  }
-  manager->combinations.clear();
-  manager->store->Clear();
-}
-
 // OFFSET: 0x006ABE90
 // FUNCTION: fn_06170
 __declspec(noinline) void EquipmentProperties::CEquipmentPropertiesMgr::Clear() {
-  ClearEquipment(this);
+  [](EquipmentProperties::CEquipmentPropertiesMgr* manager) {
+    manager->currentEquipment = 0;
+    manager->activeItems.clear();
+    for (auto& property : manager->wearables) {
+      delete property.second;
+    }
+    manager->wearables.clear();
+    for (auto& property : manager->expansions) {
+      delete property.second;
+    }
+    manager->expansions.clear();
+    for (auto& property : manager->combinations) {
+      delete property.second;
+    }
+    manager->combinations.clear();
+    manager->store->Clear();
+  }(this);
 }
 
 // OFFSET: 0x006A56C0
 // FUNCTION: fn_06044
 EquipmentProperties::CEquipmentPropertiesMgr::~CEquipmentPropertiesMgr() {
-  ClearEquipment(this);
+  [](EquipmentProperties::CEquipmentPropertiesMgr* manager) {
+    manager->currentEquipment = 0;
+    manager->activeItems.clear();
+    for (auto& property : manager->wearables) {
+      delete property.second;
+    }
+    manager->wearables.clear();
+    for (auto& property : manager->expansions) {
+      delete property.second;
+    }
+    manager->expansions.clear();
+    for (auto& property : manager->combinations) {
+      delete property.second;
+    }
+    manager->combinations.clear();
+    manager->store->Clear();
+  }(this);
   this->store->Clear();
   delete this->store;
 }
