@@ -78,9 +78,7 @@ void CMsgEffect::Initialize() {
 // OFFSET: 0x00E4A9B0
 // FUNCTION: fn_24258
 CMsgEffect::~CMsgEffect() {
-  if (this->m_owner != nullptr) {
-    this->m_owner->SendMsg(this, AM_MSGEFFECT_DEAD, 0, 0, 0, 0, 0, 0);
-  }
+  this->NotifyOwner();
 }
 
 // OFFSET: 0x00E4B960
