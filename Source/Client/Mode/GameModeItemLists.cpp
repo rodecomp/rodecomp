@@ -538,38 +538,6 @@ namespace {
     }
   }
 
-  // INLINED
-  __forceinline void AddCartEquipItem(
-    unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3,
-    std::uint32_t card4, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t expireTime,
-    std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, ItemRandomOptions options, std::int16_t grade
-  ) {
-    ITEM_INFO item;
-    item.itemType = type;
-    item.location = location;
-    item.itemIndex = index;
-    item.wearLocation = wearState;
-    item.quantity = 1;
-    int* cards = item.cards;
-    cards[0] = card1;
-    cards[1] = card2;
-    cards[2] = card3;
-    cards[3] = card4;
-    item.SetItemId(itemId);
-    item.identified = identified;
-    item.damaged = damaged;
-    item.refiningLevel = refine;
-    item.expireTime = expireTime;
-    item.bindOnEquip = bindOnEquip;
-    item.sprite = sprite;
-    item.placeEtcTab = placeEtcTab;
-    item.optionCount = CountItemOptions(options.values);
-    item.grade = grade;
-    for (int index = 0; index < item.optionCount; ++index) {
-      item.options[index] = options.values[index];
-    }
-    g_session.AddMerchantShopItem(item);
-  }
 }
 
 // OFFSET: 0x00D42FB0
@@ -599,7 +567,37 @@ void CGameMode::ReceiveEquipListPart(unsigned char listType, int count, const un
   case INVTYPE_CART:
     for (int i = 0; i < count; ++i) {
       const EquipListRecord& record = records[i];
-      AddCartEquipItem(
+      [&](
+    unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3,
+    std::uint32_t card4, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t expireTime,
+    std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, ItemRandomOptions options, std::int16_t grade
+  ) {
+    ITEM_INFO item;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
+    item.quantity = 1;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.expireTime = expireTime;
+    item.bindOnEquip = bindOnEquip;
+    item.sprite = sprite;
+    item.placeEtcTab = placeEtcTab;
+    item.optionCount = CountItemOptions(options.values);
+    item.grade = grade;
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    g_session.AddMerchantShopItem(item);
+}(
         record.type, record.location, record.index, record.wearState, record.cards[0], record.cards[1], record.cards[2], record.cards[3], record.itemId,
         record.identified, record.damaged, record.refine, record.expireTime, record.bindOnEquip, record.sprite, record.etcTab, record.options, 0
       );
@@ -637,7 +635,37 @@ void CGameMode::ReceiveEquipItemList(const unsigned char* packet) {
   case INVTYPE_CART:
     for (std::int64_t i = 0; i < count; ++i) {
       const EquipItemListRecord& record = records[i];
-      AddCartEquipItem(
+      [&](
+    unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3,
+    std::uint32_t card4, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t expireTime,
+    std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, ItemRandomOptions options, std::int16_t grade
+  ) {
+    ITEM_INFO item;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
+    item.quantity = 1;
+    int* cards = item.cards;
+    cards[0] = card1;
+    cards[1] = card2;
+    cards[2] = card3;
+    cards[3] = card4;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.expireTime = expireTime;
+    item.bindOnEquip = bindOnEquip;
+    item.sprite = sprite;
+    item.placeEtcTab = placeEtcTab;
+    item.optionCount = CountItemOptions(options.values);
+    item.grade = grade;
+    for (int index = 0; index < item.optionCount; ++index) {
+      item.options[index] = options.values[index];
+    }
+    g_session.AddMerchantShopItem(item);
+}(
         record.type, record.location, record.index, record.wearState, record.cards[0], record.cards[1], record.cards[2], record.cards[3], record.itemId,
         record.identified, record.damaged, record.refine, record.expireTime, record.bindOnEquip, record.sprite, record.placeEtcTab, record.options, record.grade
       );
