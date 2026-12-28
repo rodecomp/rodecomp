@@ -511,7 +511,7 @@ public:
   // FUNCTION: fn_51113
   // OFFSET: 0x00A43200
   // FUNCTION: fn_51110
-  __forceinline bool SelectIndex(int index) {
+  bool SelectIndex(int index) {
     this->scrollBar->SetPosition(this->rowHeight * index);
     auto it = std::find_if(this->items.begin(), this->items.end(), [index](T* item) { return index == item->index; });
     if (it != this->items.end()) {

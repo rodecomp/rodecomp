@@ -338,7 +338,14 @@ template <class T, class D> void SetScrollStep(CUIListBoxEx<T, D>* list, int ste
 // OFFSET: 0x00A431A0
 // FUNCTION: fn_51118
 template <class T, class D> bool CUIComboBox<T, D>::SelectIndex(int index) {
-  return this->listBox->SelectIndex(index);
+  CUIListBoxEx<T, D>* listBox = this->listBox;
+  listBox->scrollBar->SetPosition(listBox->rowHeight * index);
+  auto it = std::find_if(listBox->items.begin(), listBox->items.end(), [index](T* item) { return index == item->index; });
+  if (it != listBox->items.end()) {
+    listBox->SelectItem(*it);
+    return true;
+  }
+  return false;
 }
 
 // OFFSET: 0x00A1EF40
