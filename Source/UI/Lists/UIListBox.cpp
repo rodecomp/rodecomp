@@ -556,20 +556,20 @@ void UIChatHisBox::CopyHistory(const UIChatHisBox& other) {
 // FUNCTION: fn_11200
 void UIComboBoxID::AddLine(const char* text, int id, int data) {
   const int index = static_cast<int>(this->lines.size());
-  this->lines.insert(std::pair<const int, IdListLine>(index, std::make_pair(id, text)));
+  this->lines.insert({index, std::make_pair(id, text)});
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
   this->Refresh();
 
   if (data != 0) {
-    this->lineData.insert(std::pair<const int, int>(index, data));
+    this->lineData.insert({index, data});
   }
 }
 
 // OFFSET: 0x00875DD0
 // FUNCTION: fn_11203
 void UIListBoxID::AddLine(const char* text, int id) {
-  this->lines.insert(std::pair<const int, IdListLine>(static_cast<int>(this->lines.size()), std::make_pair(id, text)));
+  this->lines.insert({static_cast<int>(this->lines.size()), std::make_pair(id, text)});
   const int width = this->TextWidth(text, 0, 0, 12, 0, 0);
   this->contentWidth = std::max(this->contentWidth, width);
   this->Refresh();
