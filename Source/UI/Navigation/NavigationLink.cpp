@@ -645,7 +645,8 @@ std::string CTagMgr::FormatMessageArguments(std::string value, int messageId) {
         const std::string remainder = result.substr(end);
         char buffer[164] = {};
 
-        if (_mbsstr(reinterpret_cast<const unsigned char*>(conversion), reinterpret_cast<const unsigned char*>("s"))) {
+        const unsigned char* conversionBytes = reinterpret_cast<const unsigned char*>(conversion);
+        if (_mbsstr(conversionBytes, reinterpret_cast<const unsigned char*>("s"))) {
           if (arguments[index].find("MsgStr(") != std::string::npos) {
             StripMessageString(arguments, index);
             const std::string nested = LookupMessage(std::atoi(arguments[index].c_str()));
@@ -653,9 +654,9 @@ std::string CTagMgr::FormatMessageArguments(std::string value, int messageId) {
           } else {
             std::sprintf(buffer, format.c_str(), arguments[index].c_str());
           }
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>(conversion), reinterpret_cast<const unsigned char*>("d"))) {
+        } else if (_mbsstr(conversionBytes, reinterpret_cast<const unsigned char*>("d"))) {
           std::sprintf(buffer, format.c_str(), std::atoi(arguments[index].c_str()));
-        } else if (_mbsstr(reinterpret_cast<const unsigned char*>(conversion), reinterpret_cast<const unsigned char*>("f"))) {
+        } else if (_mbsstr(conversionBytes, reinterpret_cast<const unsigned char*>("f"))) {
           std::sprintf(buffer, format.c_str(), std::atof(arguments[index].c_str()));
         }
 
