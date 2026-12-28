@@ -736,7 +736,7 @@ void CPc::UpdateBodyExtent() {
     return;
   }
 
-  CActRes* baseAction = static_cast<CActRes*>(this->equipActions[SPRITE_LAYER_HEAD]);
+  CActRes* baseAction = this->equipActions[SPRITE_LAYER_HEAD];
   if (!baseAction) {
     return;
   }
@@ -2683,7 +2683,7 @@ void CPc::DrawBody(int, int layer, const float* position, float x, float y, floa
   bounds.bottom = 0.0f;
   bounds.offset = depth;
 
-  CSprRes* sprite = static_cast<CSprRes*>(this->equipSprites[0]);
+  CSprRes* sprite = this->equipSprites[0];
   CActRes* action = static_cast<CActRes*>(this->GetEquipAction(0));
 
   int motion;
@@ -2794,7 +2794,7 @@ void CPc::RenderOverlaySprite(const float* matrix, int) {
   }
 
   CActRes* action = static_cast<CActRes*>(this->GetEquipAction(layer));
-  CSprRes* sprite = static_cast<CSprRes*>(this->equipSprites[layer]);
+  CSprRes* sprite = this->equipSprites[layer];
   const int frameCount = action->FrameCount(this->render.previousAnimation);
   if (this->render.curMotion >= frameCount) {
     return;
