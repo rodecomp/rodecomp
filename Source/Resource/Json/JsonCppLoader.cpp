@@ -95,7 +95,7 @@ bool JsonCppLoader::GetMapStringBoolValue(const jsoncons::json& node, const std:
       return false;
     }
 
-    const auto inserted = out->insert(std::map<std::string, bool>::value_type(name, element.as<bool>()));
+    const auto inserted = out->insert({name, element.as<bool>()});
     if (!inserted.second) {
       this->Fail("중복키가 입력되었습니다. (keyName : %s)", key.c_str());
       return false;
@@ -309,7 +309,7 @@ bool JsonCppLoader::GetMapStringIntValue(const jsoncons::json& node, const std::
       return false;
     }
 
-    const auto inserted = out->insert(std::map<std::string, int>::value_type(name, element.as<int>()));
+    const auto inserted = out->insert({name, element.as<int>()});
     if (!inserted.second) {
       this->Fail("중복키가 입력되었습니다. (keyName : %s)", key.c_str());
       return false;
@@ -336,7 +336,7 @@ bool JsonCppLoader::GetMapStringStringValue(const jsoncons::json& node, const st
       return false;
     }
 
-    const auto inserted = out->insert(std::map<std::string, std::string>::value_type(name, element.as<std::string>()));
+    const auto inserted = out->insert({name, element.as<std::string>()});
     if (!inserted.second) {
       this->Fail("중복키가 입력되었습니다. (keyName : %s)", key.c_str());
       return false;
@@ -373,7 +373,7 @@ bool JsonCppLoader::GetMapStringIntVectorValue(const jsoncons::json& node, const
       values.push_back(item.as<int>());
     }
 
-    const auto inserted = out->insert(std::map<std::string, std::vector<int>>::value_type(name, values));
+    const auto inserted = out->insert({name, values});
     if (!inserted.second) {
       this->Fail("중복키가 입력되었습니다. (keyName : %s)", key.c_str());
       return false;
@@ -413,8 +413,7 @@ bool JsonCppLoader::GetDoubleVectorValue(const jsoncons::json& node, const std::
     return false;
   }
 
-  auto range = value.array_range();
-  for (const jsoncons::json& item : range) {
+  for (const jsoncons::json& item : value.array_range()) {
     if (this->GetValueType(item) != jsoncons::json_type::double_value) {
       this->Fail("잘못된 데이터가 입력되었습니다. doubleValue 가 입력되어야 합니다. (keyName : %s)", key.c_str());
       return false;
@@ -764,7 +763,7 @@ bool JsonCppLoader::GetSelectPackageItemData(std::map<std::string, std::vector<s
       }
       groups[atoi(key.c_str())] = items;
     }
-    out->insert(std::map<std::string, std::vector<std::vector<SelectPackageItemRecord>>>::value_type(name, groups));
+    out->insert({name, groups});
   }
 
   return this->succeeded;
