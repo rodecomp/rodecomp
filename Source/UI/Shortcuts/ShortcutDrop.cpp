@@ -32,6 +32,7 @@
 #include <cstring>
 #include <iterator>
 #include <new>
+template std::list<CooldownState>::iterator std::find_if<std::list<CooldownState>::iterator, SlotMatches>(std::list<CooldownState>::iterator, std::list<CooldownState>::iterator, SlotMatches);
 
 namespace {
   // INLINED
