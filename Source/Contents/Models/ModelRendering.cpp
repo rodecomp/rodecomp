@@ -165,9 +165,10 @@ void C3dNodeV1::Draw(const float* matrix, unsigned char reversed, bool clip, uns
         for (int corner = 0; corner < 3; ++corner) {
           SpriteColor color = state->colorChannels[corner];
           color.alpha = alpha;
-          color.red = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor.x);
-          color.green = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor.y);
-          color.blue = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor.z);
+          const int channel = faceIndex * 9 + corner * 3;
+          color.red = static_cast<std::uint8_t>(this->faceValues[channel] * lightColor.x);
+          color.green = static_cast<std::uint8_t>(this->faceValues[channel + 1] * lightColor.y);
+          color.blue = static_cast<std::uint8_t>(this->faceValues[channel + 2] * lightColor.z);
           output[corner].diffuseChannels = color;
         }
       } else {
@@ -289,9 +290,10 @@ void C3dNodeV2::Draw(const float* matrix, unsigned char reversed, bool clip, uns
             for (int corner = 0; corner < 3; ++corner) {
               SpriteColor color = state->colorChannels[corner];
               color.alpha = alpha;
-              color.red = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3] * lightColor.x);
-              color.green = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 1] * lightColor.y);
-              color.blue = static_cast<std::uint8_t>(this->faceValues[faceIndex * 9 + corner * 3 + 2] * lightColor.z);
+              const int channel = faceIndex * 9 + corner * 3;
+              color.red = static_cast<std::uint8_t>(this->faceValues[channel] * lightColor.x);
+              color.green = static_cast<std::uint8_t>(this->faceValues[channel + 1] * lightColor.y);
+              color.blue = static_cast<std::uint8_t>(this->faceValues[channel + 2] * lightColor.z);
               output[corner].diffuseChannels = color;
             }
           } else {
