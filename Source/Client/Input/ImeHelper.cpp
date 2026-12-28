@@ -193,8 +193,7 @@ void CVietnameseIme::ReplaceCharacter(int character) {
   }
 
   SendMessageA(this->m_window, WM_USER + 100, 8, 1);
-  SendMessageA(this->m_window, WM_USER + 100, character, 1);
-  this->m_lastCharacter = character;
+  this->OutputCharacter(character);
 }
 
 // OFFSET: 0x00AFB800
@@ -205,8 +204,7 @@ void CVietnameseIme::ReplaceComposed(int character) {
   }
 
   SendMessageA(this->m_window, WM_USER + 100, 8, 1);
-  SendMessageA(this->m_window, WM_USER + 100, character, 1);
-  this->m_lastCharacter = character;
+  this->OutputCharacter(character);
 }
 
 // OFFSET: 0x00AFB850
