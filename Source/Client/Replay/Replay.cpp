@@ -603,11 +603,7 @@ bool Replay::ReadRecord(unsigned char* buffer, std::uint16_t& id, bool force) {
 // OFFSET: 0x00B854C0
 // FUNCTION: fn_19324
 bool Replay::AllowsEvent(int event) const {
-  if (!g_replayAnimationScaling) {
-    return false;
-  }
-
-  if (event == 271 || event == 510 || event == 201 || event == 286 || event == 580) {
+  if (!g_replayAnimationScaling || event == 271 || event == 510 || event == 201 || event == 286 || event == 580) {
     return false;
   }
 
