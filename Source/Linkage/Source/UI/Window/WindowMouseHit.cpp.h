@@ -27,6 +27,22 @@
 #include "UI/Navigation/UINavigationV4Wnd.h"
 #include "UI/Shop/UInCash_CallWnd.h"
 #include "UI/Skill/UINewSkillListWnd.h"
+#include "UI/Party/MiniPartyGrid.h"
+#include "UI/Party/MiniPartyPlacement.h"
+#include "UI/Party/MiniPartyWndAreaMgr.h"
+#include "UI/Window/UIEnums.h"
+#include "Contents/Messenger/ClientMessenger.h"
+#include "UI/Dialogs/UIMenuWnd.h"
+#include "UI/Login/UIChangeNameWnd.h"
+#include "UI/Login/UIWaitDBSaveWnd.h"
+#include <new>
+#include "UI/GameSettings/TalkType.h"
+#include "Contents/Configuration/ServiceOptions.h"
+#include "UI/Window/UIWindowMgr.inl"
+#include "UI/Login/UIPasswordWnd.h"
+#include "UI/Shortcuts/UIShortCutWnd.h"
+#include "UI/Skill/UISkillDescribeWnd.h"
+#include "UI/Text/UIRoundBoxTooltipWnd.h"
 #include <algorithm>
 
 template <>
