@@ -1271,38 +1271,6 @@ struct SquareCorners {
   }
 };
 
-// INLINED
-static __forceinline void SetSquare(SquareCorners& corners, int angle, float radius) {
-  float cs;
-  float sn;
-  angle %= 360;
-  cs = g_cosTable[angle];
-  sn = g_sinTable[angle];
-  corners.first.x = cs * radius;
-  corners.first.z = sn * radius;
-  corners.first.y = 0.0f;
-  angle += 90;
-  angle %= 360;
-  cs = g_cosTable[angle];
-  sn = g_sinTable[angle];
-  corners.second.x = cs * radius;
-  corners.second.z = sn * radius;
-  corners.second.y = 0.0f;
-  angle += 90;
-  angle %= 360;
-  cs = g_cosTable[angle];
-  sn = g_sinTable[angle];
-  corners.third.x = cs * radius;
-  corners.third.z = sn * radius;
-  corners.third.y = 0.0f;
-  angle += 90;
-  angle %= 360;
-  cs = g_cosTable[angle];
-  sn = g_sinTable[angle];
-  corners.fourth.x = cs * radius;
-  corners.fourth.z = sn * radius;
-  corners.fourth.y = 0.0f;
-}
 
 // OFFSET: 0x00BEE900
 // FUNCTION: fn_19980
@@ -1316,7 +1284,37 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   }
 
   float radius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f + slot.distance;
-  SetSquare(corners, slot.process * 2, radius);
+  [](SquareCorners& corners, int angle, float radius) {
+    float cs;
+    float sn;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.first.x = cs * radius;
+    corners.first.z = sn * radius;
+    corners.first.y = 0.0f;
+    angle += 90;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.second.x = cs * radius;
+    corners.second.z = sn * radius;
+    corners.second.y = 0.0f;
+    angle += 90;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.third.x = cs * radius;
+    corners.third.z = sn * radius;
+    corners.third.y = 0.0f;
+    angle += 90;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.fourth.x = cs * radius;
+    corners.fourth.z = sn * radius;
+    corners.fourth.y = 0.0f;
+  }(corners, slot.process * 2, radius);
   this->Tei_TowardScreen(corners.first, corners.second, corners.third, corners.fourth, slot.alphaT, this->slots[1].alphaT);
   corners.Move(slot.vecBNow);
 
@@ -1340,7 +1338,37 @@ __declspec(safebuffers) void CEffectPrim::RenderTwinFacingSquares(matrix& wtm) {
   pulse %= 90;
   float outerRadius = slot.distance * g_sinTable[static_cast<int>(slot.height[8])] * 0.05f +
                       (g_sinTable[pulse] * 2.0f + 1.0f) * slot.distance;
-  SetSquare(corners, slot.process * 2, outerRadius);
+  [](SquareCorners& corners, int angle, float radius) {
+    float cs;
+    float sn;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.first.x = cs * radius;
+    corners.first.z = sn * radius;
+    corners.first.y = 0.0f;
+    angle += 90;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.second.x = cs * radius;
+    corners.second.z = sn * radius;
+    corners.second.y = 0.0f;
+    angle += 90;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.third.x = cs * radius;
+    corners.third.z = sn * radius;
+    corners.third.y = 0.0f;
+    angle += 90;
+    angle %= 360;
+    cs = g_cosTable[angle];
+    sn = g_sinTable[angle];
+    corners.fourth.x = cs * radius;
+    corners.fourth.z = sn * radius;
+    corners.fourth.y = 0.0f;
+  }(corners, slot.process * 2, outerRadius);
   this->Tei_TowardScreen(corners.first, corners.second, corners.third, corners.fourth, slot.alphaT, this->slots[1].alphaT);
   corners.Move(slot.vecBNow);
 
