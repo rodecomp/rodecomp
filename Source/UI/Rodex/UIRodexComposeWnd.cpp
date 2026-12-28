@@ -151,11 +151,7 @@ void UIRodexComposeWnd::InsertSkillTag(int tagId) {
     }
   }
 
-  if (this->m_tagCtrl->tags.size() >= 3) {
-    return;
-  }
-
-  if (this->m_contents->Length() + this->m_contents->tagTextLength > this->m_contents->maximum) {
+  if (this->m_tagCtrl->tags.size() >= 3 || this->m_contents->Length() + this->m_contents->tagTextLength > this->m_contents->maximum) {
     return;
   }
 
