@@ -911,10 +911,7 @@ void LuaScript::Register() {
 // OFFSET: 0x00AFDDD0
 // FUNCTION: fn_18337
 void LuaScript::Open() {
-  if (this->m_state) {
-    lua_close(this->m_state);
-    this->m_state = nullptr;
-  }
+  this->Close();
 
   this->m_state = luaL_newstate();
   if (!this->m_state) {
