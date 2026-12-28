@@ -925,12 +925,6 @@ __declspec(noinline) void CWhirlwindEffect::SetLifetime(int milliseconds) {
   this->endTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(milliseconds);
 }
 
-// OFFSET: 0x005B6D50
-// FUNCTION: fn_03406
-__declspec(noinline) void CWhirlwindEffect::SetDuration(int duration) {
-  this->duration = duration;
-}
-
 // OFFSET: 0x005B0A20
 // FUNCTION: fn_03343
 void CSkillAction_KR_NASTY_SLASH::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {

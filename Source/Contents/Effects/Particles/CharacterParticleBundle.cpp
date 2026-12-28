@@ -1,4 +1,5 @@
 #include "Contents/Effects/Particles/CharacterParticleBundle.h"
+#include "Contents/Effects/Skills/WhirlwindEffect.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
 #include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
@@ -311,3 +312,10 @@ void CharacterParticleBundle::RenderParticle(CEZ2STRParticle* particle) {
     particle->DrawScreen(g_modeMgr.GetGameMode()->camera->frame.view);
   }
 }
+
+// OFFSET: 0x005B6D50
+// FUNCTION: fn_03406
+void CWhirlwindEffect::SetDuration(int duration) {
+  this->duration = duration;
+}
+
