@@ -2784,7 +2784,7 @@ void CSession::AddPartyMember(MessengerMember& member) {
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode && (mode->scene->isPKZone != 0 || mode->scene->isEventPVPMode != 0)) {
-    CAbleToMakeEffect* actor = static_cast<CAbleToMakeEffect*>(mode->scene->GetGameActorByAID(member.accountId));
+    CAbleToMakeEffect* actor = mode->scene->GetGameActorByAID(member.accountId);
     if (actor && !actor->HasId(EF_PARTY)) {
       actor->LaunchEffect(EF_PARTY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
     }
