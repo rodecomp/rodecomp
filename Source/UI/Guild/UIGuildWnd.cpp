@@ -212,11 +212,13 @@ void UIGuildSkillWnd::OnRBtnUp(int, int) {
   this->SendMsg(nullptr, UM_MAKEMENU, 0, 0, 0, 0);
 }
 
+enum { kGuildWheelMaxRows = 3 };
+
 // OFFSET: 0x00960960
 // FUNCTION: fn_13111
 void UIGuildBanishedMemberWnd::OnWheel(int delta) {
   if (this->m_scrollable != 0) {
-    const int step = std::min(this->m_visibleRows - 1, 3);
+    const int step = std::min<int>(this->m_visibleRows - 1, kGuildWheelMaxRows);
     if (delta < 0) {
       this->SendMsg(this->m_scrollBar, UM_SCROLLVERT, step, 0, 0, 0);
     } else {
@@ -229,7 +231,7 @@ void UIGuildBanishedMemberWnd::OnWheel(int delta) {
 // FUNCTION: fn_13112
 void UIGuildMemberManageWnd::OnWheel(int delta) {
   if (this->m_scrollable != 0) {
-    const int step = std::min(this->m_visibleRows - 1, 3);
+    const int step = std::min<int>(this->m_visibleRows - 1, kGuildWheelMaxRows);
     if (delta < 0) {
       this->SendMsg(this->m_scrollBar, UM_SCROLLVERT, step, 0, 0, 0);
     } else {
@@ -242,7 +244,7 @@ void UIGuildMemberManageWnd::OnWheel(int delta) {
 // FUNCTION: fn_13113
 void UIGuildPositionManageWnd::OnWheel(int delta) {
   if (this->m_scrollable != 0) {
-    const int step = std::min(this->m_visibleRows - 1, 3);
+    const int step = std::min<int>(this->m_visibleRows - 1, kGuildWheelMaxRows);
     if (delta < 0) {
       this->SendMsg(this->m_scrollBar, UM_SCROLLVERT, step, 0, 0, 0);
     } else {
@@ -255,7 +257,7 @@ void UIGuildPositionManageWnd::OnWheel(int delta) {
 // FUNCTION: fn_13114
 void UIGuildSkillWnd::OnWheel(int delta) {
   if (this->m_scrollable != 0) {
-    const int step = std::min(this->m_visibleRows - 1, 3);
+    const int step = std::min<int>(this->m_visibleRows - 1, kGuildWheelMaxRows);
     if (delta < 0) {
       this->SendMsg(this->m_scrollBar, UM_SCROLLVERT, step, 0, 0, 0);
     } else {
@@ -268,7 +270,7 @@ void UIGuildSkillWnd::OnWheel(int delta) {
 // FUNCTION: fn_13115
 void UIGuildTotalInfoWnd::OnWheel(int delta) {
   if (this->m_scrollable != 0) {
-    const int step = std::min(this->m_visibleRows - 1, 3);
+    const int step = std::min<int>(this->m_visibleRows - 1, kGuildWheelMaxRows);
     if (delta < 0) {
       this->SendMsg(this->m_scrollBar, UM_SCROLLVERT, step, 0, 0, 0);
     } else {
