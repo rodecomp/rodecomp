@@ -760,7 +760,7 @@ public:
   void HideChatWnd();
   bool DropAt(int x, int y, ModeDragState* drag);
   const char* ChatInputText();
-  void FocusWindow01C8Edit();
+  void FocusChatEdit();
   void SetFocus(UIWindow* value);
   void OnChatWndCreated();
   void RefreshItemWindows();
@@ -772,7 +772,7 @@ public:
   void FocusPrevious();
   UIWindow* GetPreviousFocus();
   void SetPressedWindowRoot(UIWindow* window);
-  bool IsHoverOnWindow01C8Button();
+  bool IsHoverOnChatEdit();
   void SelectWhisperName(const char* name);
   void AddWhisperName(const char* name);
   int ShowWhisperFrom(const char* name, const char* text, int color, std::uint32_t accountId);
@@ -792,7 +792,7 @@ public:
   void DrawLoginOverlay();
   void DrawWindows();
   void DrawOverlays();
-  void RefreshWindow01C8Edits();
+  void ResetHoveredChatEdit();
   void SetBackgroundSurface(CBitmapRes* bitmap);
   void DrawBitmapResource(int x, int y, const CBitmapRes* bitmap);
   void SendFlagEffect(int hotkey);
@@ -806,7 +806,7 @@ public:
   void CycleWindowVisibility(int unused);
   void CycleWindowVisibilityTwice();
   bool ShowWindowById(int id, int visible);
-  void BroadcastMessage21();
+  void SendRightPush();
   // OFFSET: 0x007D5250
   // FUNCTION: fn_09589
   bool HasModalWindow() {

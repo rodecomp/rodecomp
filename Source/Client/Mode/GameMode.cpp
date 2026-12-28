@@ -6189,22 +6189,22 @@ unsigned CGameMode::ReadReplayActors(const std::vector<unsigned char>& data) {
       case REPLAY_CHUNK_ACTORS_CHAT_ROOM:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorMessage32(record.data());
+        this->ReceiveChatRoomEntry(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STORE:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorTitle(record.data());
+        this->ReceiveVendingStoreEntry(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_PROGRESS:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceivePlayerMessage82(record.data());
+        this->ReceiveProgress(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_BUYING_STORE:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
         offset += header.bytes;
-        this->ReceiveActorText(record.data());
+        this->ReceiveBuyingStoreEntry(record.data());
         break;
       case REPLAY_CHUNK_ACTORS_STATUS_CHANGE:
         std::memcpy(record.data(), data.data() + offset, header.bytes);
@@ -8286,7 +8286,7 @@ void CGameMode::InitializeState() {
   g_session.m_mercenaryAid = INVALID_AID;
   g_session.mercenaryAlive = 0;
   g_session.ResetMercenaryStats();
-  g_windowMgr.FocusWindow01C8Edit();
+  g_windowMgr.FocusChatEdit();
   g_windowMgr.replayControlWnd = nullptr;
   const int replayState = Replay::Instance().state;
   if (g_replayAnimationScaling) {

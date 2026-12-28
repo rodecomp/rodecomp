@@ -242,7 +242,7 @@ struct SubChatWndInfo {
   SubChatWndInfo& operator=(const SubChatWndInfo& other);
 };
 
-struct SessionEntry00A4 {
+struct SkillTreePosition {
   /* 0000 */ std::string name;
   /* 0018 */ int skillId;
   /* 001C */ int position;
@@ -297,7 +297,7 @@ public:
   /* 008C */ std::list<CSkillInfo> m_mercSkills;
   /* 0094 */ std::list<ShortcutCooldownIcon> m_mainCooldownIcons;
   /* 009C */ std::list<ShortcutCooldownIcon> m_alternateCooldownIcons;
-  /* 00A4 */ std::map<std::string, SessionEntry00A4> m_skillTreePositions;
+  /* 00A4 */ std::map<std::string, SkillTreePosition> m_skillTreePositions;
   /* 00AC */ std::map<std::string, std::string> m_jobInheritance;
   /* 00B4 */ int m_simplifiedSkillList;
   /* 00B8 */ int m_showSkillDescription;
@@ -886,7 +886,7 @@ public:
   SessionShop* FindShop(const int& shopId);
   int FindShopId(std::string name);
   CSkillInfo* FindGroupedSkill(std::uint32_t id);
-  SessionEntry00A4* FindSkillTreePosition(std::string jobName, int skillId);
+  SkillTreePosition* FindSkillTreePosition(std::string jobName, int skillId);
   CSkillInfo* FindOwnedSkill(std::uint32_t id);
   void AddFriend(MessengerMember& member);
   void AddPartyMember(MessengerMember& member);
@@ -1228,13 +1228,13 @@ public:
   void AddMerchantMirrorItem(const ITEM_INFO& item);
   bool Equip(const ITEM_INFO& item);
   void AppendShopItem(const ITEM_INFO& item);
-  void MergeItem1718ByName(const ITEM_INFO& item);
-  void MergeItem1720ByName(const ITEM_INFO& item);
+  void MergeShopItemByName(const ITEM_INFO& item);
+  void MergePurchaseItemByName(const ITEM_INFO& item);
   void MergePurchaseItem(const ITEM_INFO& item);
   void AddStorageItem(const ITEM_INFO& item);
   void MergeShopItem(const ITEM_INFO& item);
   bool AddCartItem(const ITEM_INFO& item, unsigned char refresh);
-  void RemoveItem1758ByItemId(ITEM_INFO& item);
+  void RemoveMerchantPurchaseItemByItemId(ITEM_INFO& item);
   void RemoveInventoryItem(std::uint32_t id, int quantity);
   bool AddExchangeItem(ITEM_INFO item);
   void PutExchangeItem(ITEM_INFO item);
@@ -1245,9 +1245,9 @@ public:
   void RemoveMerchantPurchaseItem(ITEM_INFO& item);
   void RemoveMerchantHopeToSellItem(const ITEM_INFO& item);
   void RemoveMerchantMirrorItem(const ITEM_INFO& item);
-  void RemoveItem1718ByItemId(const ITEM_INFO& item);
+  void RemoveShopItemByItemId(const ITEM_INFO& item);
   void RemoveShopItem(const ITEM_INFO& item);
-  void RemoveItem1720ByName(const ITEM_INFO& item);
+  void RemovePurchaseItemByName(const ITEM_INFO& item);
   void RemovePurchaseItem(const ITEM_INFO& item);
   void RemoveStorageItem(const ITEM_INFO& item);
   void ReduceShopItemQuantity(const ITEM_INFO& item);
@@ -1428,7 +1428,7 @@ public:
   void GetSkillActionInfo2(int skillId, int& effectId, int& motion);
   bool IsNumberWithCommas(char* text);
   bool AreInventoryCategoriesEmpty() const;
-  bool HasItem1740Number(int value) const;
+  bool HasMerchantShopItemId(int value) const;
   bool IsRobeDrawOnTop(int action, int frame, bool riding);
   int GetPlayerSkillMode() const;
   int FindSkillEffectId(int key) const;
@@ -1517,12 +1517,12 @@ public:
   int GetBodyStyleJob(int job);
   int GetSessionIndex() const;
   void RefreshMessengerGroupWindow();
-  void RefreshItem1740Window();
-  void RefreshItem1750Window(int type);
-  void RefreshItem1768Window(unsigned char alternate, int argument);
+  void RefreshMerchantItemWindow();
+  void RefreshMerchantMirrorItemWindow(int type);
+  void RefreshMerchantShopMakeWindow(unsigned char alternate, int argument);
   void UpdateMonsterInfoEnabled(int enabled);
   void RefreshPartyWindows();
-  void RefreshItem1738Window();
+  void RefreshItemStoreWindow();
   void RefreshHpSpWindows();
   CSession();
   ~CSession();
@@ -1541,7 +1541,7 @@ public:
   void SaveMiniPartyInfo();
   void LoadMiniPartyInfo();
   void ClearPartyMembers();
-  void SetItem1768Quantity(int index, int quantity);
+  void SetMerchantPurchaseSavedItemQuantity(int index, int quantity);
   void SetReplayPacketMode(int value);
   void UpdateFriendName(std::uint32_t characterId, const char* name);
   void UnequipSwapEquippedItem(const ITEM_INFO& item);
@@ -1586,7 +1586,7 @@ static_assert(sizeof(SessionRecord6144) == 0x38);
 static_assert(sizeof(SessionRecord6178) == 0x2C);
 static_assert(sizeof(ProhibitionLogEntry) == 0x54);
 static_assert(sizeof(SubChatWndInfo) == 0x44);
-static_assert(sizeof(SessionEntry00A4) == 0x30);
+static_assert(sizeof(SkillTreePosition) == 0x30);
 static_assert(offsetof(SubChatWndInfo, x) == 0x34);
 static_assert(offsetof(CSession, m_timeAttackCountdown) == 0x7A4);
 static_assert(offsetof(CSession, m_timeAttackStart) == 0x7A8);

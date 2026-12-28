@@ -183,17 +183,17 @@ LRESULT CALLBACK WindowProc(HWND window, UINT message, WPARAM wParam, LPARAM lPa
       return 0;
     }
     if (!g_windowMgr.imeInputActive) {
-      g_windowMgr.RefreshWindow01C8Edits();
+      g_windowMgr.ResetHoveredChatEdit();
       return 0;
     }
-    if (g_windowMgr.IsHoverOnWindow01C8Button() && g_serviceType != ServiceVietnam && g_windowMgr.ProcessDialogKey(wParam, lParam)) {
+    if (g_windowMgr.IsHoverOnChatEdit() && g_serviceType != ServiceVietnam && g_windowMgr.ProcessDialogKey(wParam, lParam)) {
       return 0;
     }
     if (!g_windowMgr.GetHoverWindow() || g_windowMgr.GetHoverWindow()->SendMsg(nullptr, WM_KEYDOWN, wParam, lParam, 0, 0) != 3) {
       g_serverLanguage->KeyDown(wParam, lParam);
     }
     if (g_session.quitBlocked && !g_session.quitAllowed) {
-      g_windowMgr.RefreshWindow01C8Edits();
+      g_windowMgr.ResetHoveredChatEdit();
     }
     return 0;
   case WM_SYSKEYDOWN:

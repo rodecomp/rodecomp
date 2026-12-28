@@ -2534,7 +2534,7 @@ int GetPureJob(lua_State* state) {
 
 // OFFSET: 0x00E16520
 // FUNCTION: fn_52095
-SessionEntry00A4* CSession::FindSkillTreePosition(std::string jobName, int skillId) {
+SkillTreePosition* CSession::FindSkillTreePosition(std::string jobName, int skillId) {
   for (auto it = this->m_skillTreePositions.begin(); it != this->m_skillTreePositions.end(); ++it) {
     if (it->first == jobName && it->second.skillId == skillId) {
       return &it->second;

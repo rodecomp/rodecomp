@@ -366,7 +366,7 @@ void ApplyServiceOptionAskOnDisable(TALKTYPE id, bool value, bool notify, MSGSTR
 
 // OFFSET: 0x006C5FC0
 // FUNCTION: fn_06371
-void ApplyServiceOptionWindow159(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionQuickSlotWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.EnsureWindow(WID_QUIKSLOTWND)) {
@@ -376,7 +376,7 @@ void ApplyServiceOptionWindow159(TALKTYPE id, bool value, bool notify, MSGSTRING
 
 // OFFSET: 0x006C60F0
 // FUNCTION: fn_06375
-void ApplyServiceOptionWindow190(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionCashCallWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_NCASH_CALLWND)) {
@@ -386,7 +386,7 @@ void ApplyServiceOptionWindow190(TALKTYPE id, bool value, bool notify, MSGSTRING
 
 // OFFSET: 0x006C6150
 // FUNCTION: fn_06376
-void ApplyServiceOptionWindow267(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionMileageWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_MILEAGEWND)) {
@@ -414,7 +414,7 @@ void ApplyServiceOptionNotifyWindow(TALKTYPE id, bool value, bool notify, MSGSTR
 
 // OFFSET: 0x006C6260
 // FUNCTION: fn_06379
-void ApplyServiceOptionWindow268(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
+void ApplyServiceOptionRouletteWindow(TALKTYPE id, bool value, bool notify, MSGSTRINGID enabledMessage, MSGSTRINGID disabledMessage) {
   ApplyServiceOption(id, value, notify, enabledMessage, disabledMessage);
 
   if (UIWindow* window = g_windowMgr.LookupWindow(WID_OPENROULLETTEWND)) {
@@ -479,7 +479,7 @@ void ApplyServiceOptionWeatherFlag(TALKTYPE id, bool value, bool notify, MSGSTRI
 
 // OFFSET: 0x006C5AD0
 // FUNCTION: fn_06364
-void ApplyServiceOptionWindow27() {
+void OpenChatRoomMakeWindow() {
   if (g_windowMgr.merchantItemMyShopWnd != 0) {
     g_windowMgr.Confirm(LookupMessage(MSI_CANT_OPEN_STORE_WHILE_CHAT), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
     return;
@@ -596,15 +596,15 @@ void CGameSettingsMgr::Init_Func() {
   this->actions[0x3C] = &ApplyServiceOptionMapFog;
   this->actions[0xF1] = &ApplyServiceOptionJitterScale;
   this->actions[0x10F] = &ApplyServiceOptionCursorClip;
-  this->actions[0x10E] = &ApplyServiceOptionWindow159;
+  this->actions[0x10E] = &ApplyServiceOptionQuickSlotWindow;
   this->actions[0x108] = &ApplyItemWndServiceOption;
   this->actions[0x128] = &ApplyServiceOptionAskOnDisable;
   this->actions[0x6C] = &ApplyServiceOptionFlags;
   this->actions[0x8D] = &ApplyServiceOptionAndSnap;
   this->actions[0xC9] = &ApplyServiceOptionHideWindow;
-  this->actions[0xDA] = &ApplyServiceOptionWindow190;
-  this->actions[0xDB] = &ApplyServiceOptionWindow267;
-  this->actions[0xDC] = &ApplyServiceOptionWindow268;
+  this->actions[0xDA] = &ApplyServiceOptionCashCallWindow;
+  this->actions[0xDB] = &ApplyServiceOptionMileageWindow;
+  this->actions[0xDC] = &ApplyServiceOptionRouletteWindow;
   this->actions[0xDF] = &ApplyServiceOptionNotifyWindow;
   this->actions[0xE5] = &ApplyServiceOptionSessionFlag;
   this->actions[0xE7] = &SendConfigServiceOption;
@@ -614,7 +614,7 @@ void CGameSettingsMgr::Init_Func() {
   this->functions[0x97] = &GreetFriends;
   this->functions[0x0E] = &ShowHelpMessages;
   this->functions[0x16] = &RequestPlayerAction31;
-  this->functions[0x17] = &ApplyServiceOptionWindow27;
+  this->functions[0x17] = &OpenChatRoomMakeWindow;
   this->functions[0x18] = &RequestModeAction48;
   this->functions[0x1B] = &RequestModeAction61;
   this->functions[0x09] = &ShowPlayerLocation;

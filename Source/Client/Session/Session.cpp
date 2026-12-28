@@ -2874,7 +2874,7 @@ void CSession::RefreshMessengerGroupWindow() {
 
 // OFFSET: 0x00DFF080
 // FUNCTION: fn_23607
-void CSession::RefreshItem1740Window() {
+void CSession::RefreshMerchantItemWindow() {
   if (UIWindow* window = g_windowMgr.merchantItemWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
@@ -2882,7 +2882,7 @@ void CSession::RefreshItem1740Window() {
 
 // OFFSET: 0x00DFF0A0
 // FUNCTION: fn_23608
-void CSession::RefreshItem1750Window(int type) {
+void CSession::RefreshMerchantMirrorItemWindow(int type) {
   UIWindow* window;
   if (type == MERCHANT_MIRROR_BUYING) {
     window = g_windowMgr.buyingShopMirrorItemWnd;
@@ -2910,7 +2910,7 @@ void CSession::RefreshPartyWindows() {
 
 // OFFSET: 0x00DFF180
 // FUNCTION: fn_23612
-void CSession::RefreshItem1738Window() {
+void CSession::RefreshItemStoreWindow() {
   if (UIWindow* window = g_windowMgr.itemStoreWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
   }
@@ -2953,7 +2953,7 @@ void CSession::SaveMiniPartyInfo() {
 
 // OFFSET: 0x00DFF480
 // FUNCTION: fn_23617
-void CSession::SetItem1768Quantity(int index, int quantity) {
+void CSession::SetMerchantPurchaseSavedItemQuantity(int index, int quantity) {
   int position = 0;
   for (ITEM_INFO& item : this->m_merchantPurchaseSavedItems) {
     if (position == index) {
@@ -3478,7 +3478,7 @@ bool CSession::AreInventoryCategoriesEmpty() const {
 
 // OFFSET: 0x00DFA3C0
 // FUNCTION: fn_23573
-bool CSession::HasItem1740Number(int value) const {
+bool CSession::HasMerchantShopItemId(int value) const {
   std::list<ITEM_INFO>::const_iterator it = std::find_if(this->m_merchantShopItems.begin(), this->m_merchantShopItems.end(), [value](const ITEM_INFO& item) {
     return value == std::atoi(item.itemId.c_str());
   });
@@ -5256,7 +5256,7 @@ void CSession::AddSellItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD76D0
 // FUNCTION: fn_23293
-void CSession::MergeItem1718ByName(const ITEM_INFO& item) {
+void CSession::MergeShopItemByName(const ITEM_INFO& item) {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     if (it->itemId == item.itemId) {
       it->quantity = it->quantity == -1 ? -1 : it->quantity + item.quantity;
@@ -5269,7 +5269,7 @@ void CSession::MergeItem1718ByName(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DD7770
 // FUNCTION: fn_23294
-void CSession::MergeItem1720ByName(const ITEM_INFO& item) {
+void CSession::MergePurchaseItemByName(const ITEM_INFO& item) {
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
     if (it->itemId == item.itemId) {
       it->quantity += item.quantity;

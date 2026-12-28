@@ -144,7 +144,7 @@ void UIWindowMgr::ShowWindows189(unsigned char show) {
 
 // OFFSET: 0x00AA8F50
 // FUNCTION: fn_17252
-void UIWindowMgr::BroadcastMessage21() {
+void UIWindowMgr::SendRightPush() {
   if (this->changeNameWnd) {
     this->changeNameWnd->SendMsg(nullptr, UM_RIGHTPUSH, 0, 0, 0, 0);
   } else if (this->bookWnd) {

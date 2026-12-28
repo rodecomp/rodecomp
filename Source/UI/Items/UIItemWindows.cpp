@@ -7122,7 +7122,7 @@ int UIItemShopWnd2::SendMsg(UIWindow* sender, int message, std::intptr_t a, std:
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
       item.Assign(drag);
-      g_session.RemoveItem1720ByName(item);
+      g_session.RemovePurchaseItemByName(item);
       if (g_windowMgr.itemPurchaseWnd) {
         g_windowMgr.itemPurchaseWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
@@ -7237,7 +7237,7 @@ int UIItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::
       ModeDragState& drag = mode->drag;
       ITEM_INFO item;
       item.Assign(drag);
-      g_session.RemoveItem1720ByName(item);
+      g_session.RemovePurchaseItemByName(item);
       if (g_windowMgr.itemPurchaseWnd) {
         g_windowMgr.itemPurchaseWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       }
@@ -10679,7 +10679,7 @@ int UIMerchantShopMakeWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
             g_windowMgr.Confirm(LookupMessage(MSI_CAN_INPUT_NUMBER_ONLY), 0, true, false, 0, "메시지", 280, 120, 0);
             return 0;
           }
-          g_session.SetItem1768Quantity(i, quantity);
+          g_session.SetMerchantPurchaseSavedItemQuantity(i, quantity);
         }
         if (this->itemsSet == 1) {
           this->SetSuspended(1);

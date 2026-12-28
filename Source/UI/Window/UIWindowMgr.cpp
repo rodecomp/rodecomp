@@ -1783,7 +1783,7 @@ bool UIWindowMgr::ProcessKeyDown(int key, int keyData, int pressed) {
         return true;
       }
       if (this->ProcessShortcutKey(action)) {
-        if (this->IsHoverParentVisible() || this->IsHoverOnWindow01C8Button()) {
+        if (this->IsHoverParentVisible() || this->IsHoverOnChatEdit()) {
           this->imeInputActive = 0;
         }
         return true;
@@ -2127,7 +2127,7 @@ int UIWindowMgr::SendNotice(int selector, std::intptr_t a, std::intptr_t b, std:
 
 // OFFSET: 0x00AB1120
 // FUNCTION: fn_17332
-bool UIWindowMgr::IsHoverOnWindow01C8Button() {
+bool UIWindowMgr::IsHoverOnChatEdit() {
   const UIWindow* window = this->chatWnd;
   if (window) {
     const UINewChatWnd* const chat = static_cast<const UINewChatWnd*>(window);
@@ -2575,7 +2575,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
       const auto it = this->windowHistory.begin();
       return it != this->windowHistory.end() && *it == 1;
     };
-    if ((this->IsHoverOnWindow01C8Button() || hoverHistoryCheck()) && this->inputSuggestionsEnabled != 0 &&
+    if ((this->IsHoverOnChatEdit() || hoverHistoryCheck()) && this->inputSuggestionsEnabled != 0 &&
         this->chatModeChanged != 0) {
       UINewChatWnd* suggestions = this->chatWnd;
       if (suggestions && suggestions->SuggestionsVisible()) {
@@ -2778,7 +2778,7 @@ bool UIWindowMgr::ProcessHotkeyAction(int action, int pressed) {
     break;
 
   case VK_RIGHT:
-    this->BroadcastMessage21();
+    this->SendRightPush();
     break;
 
   case VK_SNAPSHOT:
@@ -4721,7 +4721,7 @@ bool UIWindowMgr::ProcessShortcutKey(int action) {
     g_session.m_showEffects = 1 - g_session.m_showEffects;
     break;
   case HK_CHATMODE_ONOFF + 100:
-    if (this->basicInfoWnd && this->chatModeChanged && this->chatWnd && (this->IsHoverOnWindow01C8Button() || this->hoverWindow == nullptr)) {
+    if (this->basicInfoWnd && this->chatModeChanged && this->chatWnd && (this->IsHoverOnChatEdit() || this->hoverWindow == nullptr)) {
       this->chatWnd->ToggleInput();
       if (this->hoverWindow) {
         this->hoverWindow->SendMsg(nullptr, UM_DEFPUSH, 0, 0, 0, 0);

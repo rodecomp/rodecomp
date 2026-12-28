@@ -837,7 +837,7 @@ int CSession::IsDifferentName(const char* name, const char* other) {
 
 // OFFSET: 0x00DDA470
 // FUNCTION: fn_23338
-void CSession::RemoveItem1758ByItemId(ITEM_INFO& item) {
+void CSession::RemoveMerchantPurchaseItemByItemId(ITEM_INFO& item) {
   for (auto it = this->m_merchantPurchaseItems.begin(); it != this->m_merchantPurchaseItems.end(); ++it) {
     const int itemId = std::atoi(it->itemId.c_str());
     if (itemId == std::atoi(item.itemId.c_str())) {
@@ -875,7 +875,7 @@ void CSession::RemoveInventoryItem(std::uint32_t id, int quantity) {
 
 // OFFSET: 0x00DFF0E0
 // FUNCTION: fn_23609
-void CSession::RefreshItem1768Window(unsigned char alternate, int argument) {
+void CSession::RefreshMerchantShopMakeWindow(unsigned char alternate, int argument) {
   if (UIWindow* window = alternate ? g_windowMgr.buyingShopMakeWnd : g_windowMgr.merchantShopMakeWnd) {
     window->SendMsg(nullptr, UM_REFRESHITEM, argument, 0, 0, 0);
   }
@@ -889,23 +889,23 @@ bool CSession::RemoveMerchantPurchaseSavedItem(const ITEM_INFO& item, unsigned c
     if (it->itemIndex == item.itemIndex) {
       if (alternate) {
         this->m_merchantPurchaseSavedItems.erase(it);
-        this->RefreshItem1768Window(1, 0);
+        this->RefreshMerchantShopMakeWindow(1, 0);
         return true;
       }
       it->quantity -= item.quantity;
       if (it->quantity <= 0) {
         this->m_merchantPurchaseSavedItems.erase(it);
-        this->RefreshItem1768Window(0, index + 1);
+        this->RefreshMerchantShopMakeWindow(0, index + 1);
         return true;
       }
-      this->RefreshItem1768Window(0, 0);
+      this->RefreshMerchantShopMakeWindow(0, 0);
       return true;
     }
   }
   if (alternate) {
-    this->RefreshItem1768Window(1, 0);
+    this->RefreshMerchantShopMakeWindow(1, 0);
   } else {
-    this->RefreshItem1768Window(0, 0);
+    this->RefreshMerchantShopMakeWindow(0, 0);
   }
   return false;
 }
@@ -983,7 +983,7 @@ void CSession::RemoveMerchantMirrorItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDA9C0
 // FUNCTION: fn_23345
-void CSession::RemoveItem1718ByItemId(const ITEM_INFO& item) {
+void CSession::RemoveShopItemByItemId(const ITEM_INFO& item) {
   for (auto it = this->m_shopItems.begin(); it != this->m_shopItems.end(); ++it) {
     const int itemId = std::atoi(it->itemId.c_str());
     if (itemId == std::atoi(item.itemId.c_str())) {
@@ -1016,7 +1016,7 @@ void CSession::RemoveShopItem(const ITEM_INFO& item) {
 
 // OFFSET: 0x00DDAAB0
 // FUNCTION: fn_23347
-void CSession::RemoveItem1720ByName(const ITEM_INFO& item) {
+void CSession::RemovePurchaseItemByName(const ITEM_INFO& item) {
   for (auto it = this->m_purchaseItems.begin(); it != this->m_purchaseItems.end(); ++it) {
     if (it->itemId == item.itemId) {
       it->quantity -= item.quantity;

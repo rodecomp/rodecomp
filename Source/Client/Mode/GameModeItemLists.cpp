@@ -151,7 +151,7 @@ static int CountItemOptions(const ItemRandomOption* options) {
 
 // OFFSET: 0x00D1F5A0
 // FUNCTION: fn_21640
-void CGameMode::ReceiveItem1738Add(const unsigned char* data) {
+void CGameMode::ReceiveStorageItemAdd2(const unsigned char* data) {
   auto AddCartPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
     ITEM_INFO item;
     item.itemIndex = index;
@@ -254,7 +254,7 @@ void CGameMode::ReceiveItemSlotOptions(const unsigned char* data) {
 
 // OFFSET: 0x00D1FDA0
 // FUNCTION: fn_21644
-void CGameMode::ReceiveItem1740Add(const unsigned char* data) {
+void CGameMode::ReceiveCartItemAdd2(const unsigned char* data) {
   auto AddMerchantShopPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
     ITEM_INFO item;
     item.itemIndex = index;
@@ -285,7 +285,7 @@ void CGameMode::ReceiveItem1740Add(const unsigned char* data) {
 
 // OFFSET: 0x00D1FF70
 // FUNCTION: fn_21645
-void CGameMode::ReceiveItem1740AddOptions(const unsigned char* data) {
+void CGameMode::ReceiveCartItemAdd3(const unsigned char* data) {
   auto AddMerchantShopPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
     ITEM_INFO item;
     item.itemIndex = index;
@@ -315,7 +315,7 @@ void CGameMode::ReceiveItem1740AddOptions(const unsigned char* data) {
 
 // OFFSET: 0x00D20180
 // FUNCTION: fn_21646
-void CGameMode::ReceiveItem1740AddGrade(const unsigned char* data) {
+void CGameMode::ReceiveCartItemAdd4(const unsigned char* data) {
   auto AddMerchantShopPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
     ITEM_INFO item;
     item.itemIndex = index;
@@ -345,7 +345,7 @@ void CGameMode::ReceiveItem1740AddGrade(const unsigned char* data) {
 
 // OFFSET: 0x00D204B0
 // FUNCTION: fn_21647
-void CGameMode::ReceiveItem1738AddOptions(const unsigned char* data) {
+void CGameMode::ReceiveStorageItemAdd3(const unsigned char* data) {
   auto AddCartPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
     ITEM_INFO item;
     item.itemIndex = index;
@@ -375,7 +375,7 @@ void CGameMode::ReceiveItem1738AddOptions(const unsigned char* data) {
 
 // OFFSET: 0x00D206C0
 // FUNCTION: fn_21648
-void CGameMode::ReceiveItem1738AddGrade(const unsigned char* data) {
+void CGameMode::ReceiveStorageItemAdd4(const unsigned char* data) {
   auto AddCartPacketItem = [](std::int16_t index, int amount, int itemId, unsigned char type, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3, std::uint32_t card4, ItemRandomOptions options, std::int16_t grade) {
     ITEM_INFO item;
     item.itemIndex = index;
@@ -720,7 +720,7 @@ void CGameMode::RefreshItemListWindow(unsigned char listType, bool partial) {
     g_windowMgr.RefreshItemWindows();
     break;
   case INVTYPE_CART:
-    g_session.RefreshItem1740Window();
+    g_session.RefreshMerchantItemWindow();
     break;
   }
 }

@@ -554,7 +554,7 @@ void UIEditCtrl::TextColor(int red, int green, int blue, std::uint32_t secondary
 // OFFSET: 0x00856EB0
 // FUNCTION: fn_10756
 void UIEditCtrl3::DrawBlinkingCaret(const std::uint32_t& color) {
-  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsHoverOnWindow01C8Button() && !g_windowMgr.inputSuggestionsEnabled)) {
+  if (1 == timeGetTime() / 500 % 2 || (g_windowMgr.IsHoverOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled)) {
     return;
   }
 
@@ -1335,7 +1335,7 @@ int UIEditCtrl_Currency::SendMsg(UIWindow* sender, int message, std::intptr_t a,
 // OFFSET: 0x00859200
 // FUNCTION: fn_10774
 bool IsInputSuggestionAllowed() {
-  return !(g_windowMgr.IsHoverOnWindow01C8Button() && !g_windowMgr.inputSuggestionsEnabled);
+  return !(g_windowMgr.IsHoverOnChatEdit() && !g_windowMgr.inputSuggestionsEnabled);
 }
 
 // OFFSET: 0x00860080
@@ -1693,7 +1693,7 @@ int UIItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
 
     if (item.quantity > 0) {
       if (budget >= cost) {
-        g_session.MergeItem1720ByName(item);
+        g_session.MergePurchaseItemByName(item);
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
       } else {
         g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
@@ -2007,8 +2007,8 @@ int UIParaItemPurchaseWnd::SendMsg(UIWindow* sender, int message, std::intptr_t 
           g_session.RemoveShopItem(item);
           g_session.MergePurchaseItem(item);
         } else {
-          g_session.RemoveItem1718ByItemId(item);
-          g_session.MergeItem1720ByName(item);
+          g_session.RemoveShopItemByItemId(item);
+          g_session.MergePurchaseItemByName(item);
         }
 
         this->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -2170,8 +2170,8 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
         g_session.RemovePurchaseItem(item);
         g_session.MergeShopItem(item);
       } else {
-        g_session.RemoveItem1720ByName(item);
-        g_session.MergeItem1718ByName(item);
+        g_session.RemovePurchaseItemByName(item);
+        g_session.MergeShopItemByName(item);
       }
 
       dynamic_cast<UIParaItemPurchaseWnd*>(g_windowMgr.LookupWindow(WID_PARAITEMPURCHASEWND))->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);

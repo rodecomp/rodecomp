@@ -1398,7 +1398,7 @@ void UIWindowMgr::SaveUIRectInfo() {
 
 // OFFSET: 0x00AA9F70
 // FUNCTION: fn_17264
-void UIWindowMgr::RefreshWindow01C8Edits() {
+void UIWindowMgr::ResetHoveredChatEdit() {
   if (this->chatWnd) {
     if (this->hoverWindow == this->chatWnd->m_chatEdit) {
       this->chatWnd->m_chatEdit->SetText("");
@@ -1516,7 +1516,7 @@ bool UIWindowMgr::DropAt(int x, int y, ModeDragState* drag) {
 
 // OFFSET: 0x00A8FD30
 // FUNCTION: fn_17150
-void UIWindowMgr::FocusWindow01C8Edit() {
+void UIWindowMgr::FocusChatEdit() {
   if (!this->chatWnd) {
     return;
   }

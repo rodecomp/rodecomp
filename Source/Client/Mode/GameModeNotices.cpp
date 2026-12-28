@@ -261,7 +261,7 @@ struct AccountRequestPacket {
   /* 0002 */ std::uint32_t aid;
 };
 
-struct Window227ResultPacket {
+struct MergeItemResultPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::uint16_t index;
   /* 0004 */ std::uint16_t quantity;
@@ -690,7 +690,7 @@ void CGameMode::NotifyInventoryExpansionResult(const unsigned char* packet) {
 
 // OFFSET: 0x00D698F0
 // FUNCTION: fn_22053
-void CGameMode::IgnoreRemovedPacket6() {
+void CGameMode::IgnoreRodexListFailure() {
 }
 
 // OFFSET: 0x00D69900
@@ -834,7 +834,7 @@ void CGameMode::NotifyPrivateAirplaneResult(int result) {
 
 // OFFSET: 0x00D6B950
 // FUNCTION: fn_22071
-void CGameMode::ReceiveNamedResult(std::uint32_t, std::string name, int result) {
+void CGameMode::ReceiveMacroReportResult(std::uint32_t, std::string name, int result) {
   switch (result) {
   case MACRO_REPORT_COUNT_LIMIT:
     g_windowMgr.SendNotice(
@@ -888,7 +888,7 @@ void CGameMode::ReceiveNamedResult(std::uint32_t, std::string name, int result) 
 
 // OFFSET: 0x00D6BBC0
 // FUNCTION: fn_22073
-void CGameMode::ReceiveBasicInfoResult(unsigned char result) {
+void CGameMode::ReceiveTakeOffAllEquipResult(unsigned char result) {
   switch (result) {
   case TAKEOFF_EQUIP_ALL_FAILED:
   case TAKEOFF_EQUIP_ALL_UNKNOWN_2:
@@ -945,7 +945,7 @@ void CGameMode::ReceiveRodexComposeResult(const unsigned char* data) {
 
 // OFFSET: 0x00D6BFA0
 // FUNCTION: fn_22077
-void CGameMode::ReceiveWindow154Result(std::int16_t value) {
+void CGameMode::ReceiveAccountLimitedSaleAddResult(std::int16_t value) {
   switch (value) {
   case ACCOUNT_LIMITED_APPLY_SUCCESS: {
     UIWindow* window = g_windowMgr.LookupWindow(WID_ACCOUNTLIMITEDTOOLWND);
@@ -978,7 +978,7 @@ void CGameMode::ReceiveWindow154Result(std::int16_t value) {
 
 // OFFSET: 0x00D6D200
 // FUNCTION: fn_22087
-void CGameMode::ReceiveResultNotice(int result) {
+void CGameMode::ReceiveSellingSlotResult(int result) {
   switch (result) {
   case SELLING_SLOT_SUCCESS:
     g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_SELLINGSLOT_SUCCESS)), 0xFF, CHAT_MESSAGE_STANDARD, 0, 0);
@@ -1034,7 +1034,7 @@ void CGameMode::ReceiveActorPairFreeze(const unsigned char* data) {
 
 // OFFSET: 0x00D6E100
 // FUNCTION: fn_22096
-void CGameMode::RefreshWindow16(const unsigned char*) {
+void CGameMode::ClearSayDialog(const unsigned char*) {
   UIWindow* window = g_windowMgr.LookupWindow(WID_SAYDIALOGWND);
   if (window) {
     window->SendMsg(nullptr, UM_CLEAR_ITEM, 0, 0, 0, 0);
@@ -1060,7 +1060,7 @@ void CGameMode::ReceiveEffectRemove(const unsigned char* data) {
 
 // OFFSET: 0x00D6E930
 // FUNCTION: fn_22107
-void CGameMode::ReceiveToggle128(int enabled) {
+void CGameMode::ReceivePetInfoAlert(int enabled) {
   g_session.SetPetInfoAlert(enabled != 0);
 }
 
@@ -1094,7 +1094,7 @@ void CGameMode::ReceiveCoupleName(const unsigned char* data) {
 
 // OFFSET: 0x00D6E9F0
 // FUNCTION: fn_22110
-void CGameMode::ReceiveWindow154Close(std::int16_t value) {
+void CGameMode::ReceiveAccountLimitedSaleDeleteResult(std::int16_t value) {
   if (value == 0) {
     UIWindow* window = g_windowMgr.LookupWindow(WID_ACCOUNTLIMITEDTOOLWND);
     if (window) {
@@ -1105,7 +1105,7 @@ void CGameMode::ReceiveWindow154Close(std::int16_t value) {
 
 // OFFSET: 0x00D6EA30
 // FUNCTION: fn_22111
-void CGameMode::SetWindow16Align(unsigned char align) {
+void CGameMode::SetSayDialogAlign(unsigned char align) {
   UISayDialogWnd* window = static_cast<UISayDialogWnd*>(g_windowMgr.LookupWindow(WID_SAYDIALOGWND));
   if (window) {
     window->m_viewer->SetAlign(align);
@@ -1114,7 +1114,7 @@ void CGameMode::SetWindow16Align(unsigned char align) {
 
 // OFFSET: 0x00D6EA60
 // FUNCTION: fn_22112
-void CGameMode::PlaceWindow16(unsigned int xPercent, unsigned int yPercent) {
+void CGameMode::PlaceSayDialog(unsigned int xPercent, unsigned int yPercent) {
   UIWindow* window = g_windowMgr.LookupWindow(WID_SAYDIALOGWND);
   if (window) {
     window->Move(
@@ -1125,7 +1125,7 @@ void CGameMode::PlaceWindow16(unsigned int xPercent, unsigned int yPercent) {
 
 // OFFSET: 0x00D6EB00
 // FUNCTION: fn_22113
-void CGameMode::MoveWindow16(int x, int y) {
+void CGameMode::MoveSayDialog(int x, int y) {
   UIWindow* window = g_windowMgr.LookupWindow(WID_SAYDIALOGWND);
   if (window) {
     window->Move(x, y);
@@ -1134,7 +1134,7 @@ void CGameMode::MoveWindow16(int x, int y) {
 
 // OFFSET: 0x00D6EB20
 // FUNCTION: fn_22114
-void CGameMode::ResizeWindow16(int width, int height) {
+void CGameMode::ResizeSayDialog(int width, int height) {
   UIWindow* window = g_windowMgr.LookupWindow(WID_SAYDIALOGWND);
   if (window) {
     window->Resize(width, height);
@@ -1405,7 +1405,7 @@ struct MessageBoxPacket {
   /* 000A */ int textArgument;
 };
 
-struct Item1784Entry {
+struct AccountLimitedSaleEntry {
   /* 0000 */ int itemId;
   /* 0004 */ int quantity;
   /* 0008 */ std::uint32_t purchaseCount;
@@ -1414,11 +1414,11 @@ struct Item1784Entry {
   /* 0014 */ std::uint32_t endTime;
 };
 
-struct Item1784ListPacket {
+struct AccountLimitedSaleListPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
   /* 0004 */ std::int16_t flag;
-  /* 0006 */ Item1784Entry entries[1];
+  /* 0006 */ AccountLimitedSaleEntry entries[1];
 };
 
 struct ShortcutPagePacket {
@@ -1534,19 +1534,19 @@ void CGameMode::NotifyCaptchaRegistered() {
 
 // OFFSET: 0x00D6ECB0
 // FUNCTION: fn_22120
-void CGameMode::ReceiveItem1784List(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const Item1784ListPacket*>(data);
+void CGameMode::ReceiveAccountLimitedSaleList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const AccountLimitedSaleListPacket*>(data);
   if (g_session.m_launchPassCommandLine || packet->flag != 0) {
     return;
   }
 
-  const unsigned int count = (packet->length - offsetof(Item1784ListPacket, entries)) / sizeof(Item1784Entry);
+  const unsigned int count = (packet->length - offsetof(AccountLimitedSaleListPacket, entries)) / sizeof(AccountLimitedSaleEntry);
   g_session.ClearInventoryCategoryItems(9);
   char name[256];
   std::memset(name, 0, sizeof(name));
   int capacity = sizeof(name);
   for (unsigned int i = 0; i < count; ++i) {
-    Item1784Entry entry;
+    AccountLimitedSaleEntry entry;
     memcpy_s(&entry, sizeof(entry), &packet->entries[i], sizeof(entry));
     ITEM_INFO item;
     item.itemIndex = -1;
@@ -1668,7 +1668,7 @@ void CGameMode::ReceiveRefineResult(const unsigned char* data) {
 
 // OFFSET: 0x00D4A650
 // FUNCTION: fn_21862
-void CGameMode::ReceiveItemEffectResult(const unsigned char* data) {
+void CGameMode::ReceiveItemMakingResult(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ItemEffectResultPacket*>(data);
   ITEM_INFO item;
   item.SetItemId(packet->itemId);
@@ -1851,7 +1851,7 @@ void CGameMode::ReceiveCaptchaImageData(const char* key, const void* data, unsig
 
 // OFFSET: 0x00D6D180
 // FUNCTION: fn_22086
-void CGameMode::ReceiveWindow99Values(int count, const int* values) {
+void CGameMode::ReceiveAutoSpellList2(int count, const int* values) {
   if (count <= 0 || !values) {
     return;
   }
@@ -2035,7 +2035,7 @@ void CGameMode::OpenServiceWindow(unsigned char type) {
 
 // OFFSET: 0x00D693E0
 // FUNCTION: fn_22047
-void CGameMode::ReceiveWindow328Result(int result, int value) {
+void CGameMode::ReceiveAttendanceCheckResult(int result, int value) {
   if (result == ATTENDANCE_CHECK_SUCCESS) {
     UIWindow* window = g_windowMgr.LookupWindow(WID_CHECKATTENDANCEWND);
     if (window) {
@@ -2069,8 +2069,8 @@ void CGameMode::ReceiveRouletteClose(const unsigned char* packet) {
 
 // OFFSET: 0x00D6A920
 // FUNCTION: fn_22059
-void CGameMode::ReceiveWindow227Result(const unsigned char* packet) {
-  const auto* result = reinterpret_cast<const Window227ResultPacket*>(packet);
+void CGameMode::ReceiveMergeItemResult(const unsigned char* packet) {
+  const auto* result = reinterpret_cast<const MergeItemResultPacket*>(packet);
   const int index = result->index;
   const int quantity = result->quantity;
 
@@ -2591,7 +2591,7 @@ struct ExtraInventoryResultPacket {
 
 // OFFSET: 0x00D1A1C0
 // FUNCTION: fn_21616
-void CGameMode::ReceiveTypedNotice(const unsigned char* data) {
+void CGameMode::ReceiveRankingPointUpdate(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const TypedNoticePacket*>(data);
   switch (packet->type) {
   case RANKING_POINT_BLACKSMITH:
@@ -2678,7 +2678,7 @@ void CGameMode::ReceiveRodexMailReturn(const unsigned char* data) {
 
 // OFFSET: 0x00D73E00
 // FUNCTION: fn_22144
-void CGameMode::ReceiveActorStatusValuePacket(const unsigned char* data) {
+void CGameMode::ReceiveNotifyEffect3(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const ActorStatusValuePacket*>(data);
   this->ReceiveActorStatusValue(packet->aid, packet->status, packet->value);
 }
@@ -2827,7 +2827,7 @@ void CGameMode::ReceiveExtraInventoryResult(const unsigned char* data) {
 
 // OFFSET: 0x00D6FEA0
 // FUNCTION: fn_22128
-void CGameMode::ReceiveWindow348Result(unsigned char result, std::int16_t index) {
+void CGameMode::ReceiveItemReformResult(unsigned char result, std::int16_t index) {
   switch (result) {
   case ITEM_REFORM_SUCCESS: {
     g_windowMgr.CloseWindow(WID_ITEMREFORMWND);
@@ -3478,7 +3478,7 @@ void CGameMode::ReceiveStorageEquipList(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D46000
@@ -3510,7 +3510,7 @@ void CGameMode::ReceiveStorageEquipList2(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // INLINED
@@ -3549,7 +3549,7 @@ void CGameMode::ReceiveStorageEquipList3(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // INLINED
@@ -3609,7 +3609,7 @@ void CGameMode::ReceiveStorageEquipList4(const unsigned char* data) {
     );
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D46A20
@@ -3632,7 +3632,7 @@ void CGameMode::ReceiveStorageEquipList5(const unsigned char* data) {
     );
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D46EE0
@@ -3664,7 +3664,7 @@ void CGameMode::ReceiveStorageNormalList(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D470E0
@@ -3696,7 +3696,7 @@ void CGameMode::ReceiveStorageNormalList2(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D6DEF0
@@ -3719,7 +3719,7 @@ void CGameMode::ReceiveItemUpgrade(std::uint16_t index, std::uint16_t refine, It
 
 // OFFSET: 0x00D6E640
 // FUNCTION: fn_22103
-void CGameMode::ReceiveFeedConfig(bool state, bool option) {
+void CGameMode::ReceiveConfigNotify2(bool state, bool option) {
   g_session.m_allowEquipView = state;
   if (state) {
     g_windowMgr.SendNotice(
@@ -3742,7 +3742,7 @@ void CGameMode::ReceiveFeedConfig(bool state, bool option) {
 
 // OFFSET: 0x00D6E6F0
 // FUNCTION: fn_22104
-void CGameMode::ReceiveFeedConfig2(bool state, bool option, bool petAutoFeed) {
+void CGameMode::ReceiveConfigNotify3(bool state, bool option, bool petAutoFeed) {
   g_session.m_allowEquipView = state;
   if (state) {
     g_windowMgr.SendNotice(
@@ -3766,7 +3766,7 @@ void CGameMode::ReceiveFeedConfig2(bool state, bool option, bool petAutoFeed) {
 
 // OFFSET: 0x00D6E7A0
 // FUNCTION: fn_22105
-void CGameMode::ReceiveFeedConfig3(bool state, bool option, bool petAutoFeed, bool homunculusAutoFeed) {
+void CGameMode::ReceiveConfigNotify4(bool state, bool option, bool petAutoFeed, bool homunculusAutoFeed) {
   g_session.m_allowEquipView = state;
   if (state) {
     g_windowMgr.SendNotice(
@@ -3791,7 +3791,7 @@ void CGameMode::ReceiveFeedConfig3(bool state, bool option, bool petAutoFeed, bo
 
 // OFFSET: 0x00D6E860
 // FUNCTION: fn_22106
-void CGameMode::ReceiveFeedConfig4(bool state, bool option, bool petAutoFeed, bool homunculusAutoFeed, int value) {
+void CGameMode::ReceiveConfigNotify5(bool state, bool option, bool petAutoFeed, bool homunculusAutoFeed, int value) {
   g_session.m_allowEquipView = state;
   if (state) {
     g_windowMgr.SendNotice(
@@ -3985,7 +3985,7 @@ struct TypedItemListPacket {
 
 // OFFSET: 0x00D1B690
 // FUNCTION: fn_21619
-void CGameMode::ReceiveTypedItemList(const unsigned char* data) {
+void CGameMode::ReceiveSchedulerCashItemList(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const TypedItemListPacket*>(data);
   if (g_session.m_launchPassCommandLine) {
     return;
@@ -4727,7 +4727,7 @@ struct StatusChangeExtendedPacket {
   /* 0015 */ int value3;
 };
 
-struct Window227EntriesPacket {
+struct MergeItemListPacket {
   /* 0000 */ std::int16_t id;
   /* 0002 */ std::int16_t length;
   /* 0004 */ std::uint16_t entries[1];
@@ -4736,7 +4736,7 @@ struct Window227EntriesPacket {
 
 // OFFSET: 0x00D6EB70
 // FUNCTION: fn_22116
-void CGameMode::ReceiveStatusChangeList(const unsigned char* data) {
+void CGameMode::ReceiveEquipmentEffect(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const StatusChangeListPacket*>(data);
   const int count = (packet->length - offsetof(StatusChangeListPacket, values)) / sizeof(std::uint16_t);
   const std::uint16_t* values = packet->values;
@@ -4777,9 +4777,9 @@ void CGameMode::ReceiveStatusChangeExtended(const unsigned char* data) {
 
 // OFFSET: 0x00D71790
 // FUNCTION: fn_22137
-void CGameMode::ReceiveWindow227Entries(const unsigned char* data) {
-  const auto* packet = reinterpret_cast<const Window227EntriesPacket*>(data);
-  const unsigned int count = (packet->length - offsetof(Window227EntriesPacket, entries)) / sizeof(std::uint16_t);
+void CGameMode::ReceiveMergeItemList(const unsigned char* data) {
+  const auto* packet = reinterpret_cast<const MergeItemListPacket*>(data);
+  const unsigned int count = (packet->length - offsetof(MergeItemListPacket, entries)) / sizeof(std::uint16_t);
   if (count == 0) {
     PacketIdOnly request;
     request.id = ID_CZ_CANCEL_MERGE_ITEM;
@@ -5768,7 +5768,7 @@ struct SpecialBroadcastPacket {
 
 // OFFSET: 0x00D44F50
 // FUNCTION: fn_21838
-void CGameMode::ReceiveSpecialBroadcast(const unsigned char* data) {
+void CGameMode::ReceiveStarSkill(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const SpecialBroadcastPacket*>(data);
   CPlayer* player = this->scene->player;
   UIBroadcastBalloon* balloon = this->EnsureBroadcastBalloon();
@@ -8267,7 +8267,7 @@ void CGameMode::ProcessWhisper(int shortcutId, std::string name, std::string tex
 
 // OFFSET: 0x00D69530
 // FUNCTION: fn_22050
-void CGameMode::ReceiveStoreResult(unsigned char kind, unsigned char result) {
+void CGameMode::ReceiveStoreAssistantResult(unsigned char kind, unsigned char result) {
   if (kind == STORE_ASSISTANT_VENDING) {
     switch (result) {
     case STORE_ASSISTANT_SUCCESS:

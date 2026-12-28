@@ -193,7 +193,7 @@ constexpr int kMsPerHour = 60 * kMsPerMinute;
 
 // OFFSET: 0x00D7AF70
 // FUNCTION: fn_22198
-void CGameMode::ReceiveItemDisappear(std::uint32_t itemAid) {
+void CGameMode::ReceiveStoreAssistantDisappear(std::uint32_t itemAid) {
   if (this->scene->RemoveItem(itemAid) == true) {
     this->SendMsg(MM_DELETEREGISTERPOS, static_cast<int>(itemAid), 0, 0, 0);
   }
@@ -272,7 +272,7 @@ namespace {
     /* 0002 */ std::int16_t length;
   };
 
-  struct Item1740Record {
+  struct CartEquipExpiryRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -288,7 +288,7 @@ namespace {
     /* 001E */ std::uint32_t expireTime;
   };
 
-  struct Item1740LegacyRecord {
+  struct CartLegacyRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -303,7 +303,7 @@ namespace {
     /* 001A */ std::uint32_t card3;
   };
 
-  struct Item1740EquipFlagsRecord {
+  struct CartEquipFlagsRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -319,7 +319,7 @@ namespace {
     /* 0024 */ unsigned char placeEtcTab : 1;
   };
 
-  struct Item1740FlagsRecord {
+  struct CartNormalFlagsRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -331,7 +331,7 @@ namespace {
     /* 001F */ unsigned char placeEtcTab : 1;
   };
 
-  struct Item1740ListCardRecord {
+  struct CartNormalCardRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -344,7 +344,7 @@ namespace {
     /* 0018 */ std::uint32_t card3;
   };
 
-  struct Item1740ListCardExpiryRecord {
+  struct CartNormalCardExpiryRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -358,7 +358,7 @@ namespace {
     /* 001C */ std::uint32_t expireTime;
   };
 
-  struct Item1740EquipRecord {
+  struct CartEquipBindRecord {
     /* 0000 */ std::int16_t index;
     /* 0002 */ int itemId;
     /* 0006 */ unsigned char type;
@@ -449,21 +449,21 @@ namespace {
     /* 0002 */ int value;
   };
 
-  struct ChatTextEntry {
+  struct WarpListEntry {
     /* 0000 */ char text[16];
   };
 
-  struct ChatEntryListPacket {
+  struct WarpListPacket {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::int16_t length;
     /* 0004 */ std::uint16_t skillId;
-    /* 0006 */ ChatTextEntry entries[1];
+    /* 0006 */ WarpListEntry entries[1];
   };
 
-  struct WindowTextEntriesPacket {
+  struct ShowWarpListPacket {
     /* 0000 */ std::uint16_t packetType;
     /* 0002 */ std::int16_t length;
-    /* 0004 */ ChatTextEntry entries[1];
+    /* 0004 */ WarpListEntry entries[1];
   };
 
   struct ActorValuePacket {
@@ -498,14 +498,14 @@ namespace {
     /* 000C */ std::int16_t expType;
   };
 
-  struct Item1758Record {
+  struct OpenedBuyingStoreItemRecord {
     /* 0000 */ std::int32_t price;
     /* 0004 */ std::int16_t quantity;
     /* 0006 */ unsigned char type;
     /* 0007 */ std::int32_t itemId;
   };
 
-  struct Item1758StoreRecord {
+  struct OpenedVendingItemRecord {
     /* 0000 */ std::uint32_t price;
     /* 0004 */ std::int16_t index;
     /* 0006 */ std::int16_t amount;
@@ -518,7 +518,7 @@ namespace {
     /* 0020 */ StoreItemOption options[5];
   };
 
-  struct Item1718Record {
+  struct NpcMarketItemRecord {
     /* 0000 */ std::int32_t itemId;
     /* 0004 */ unsigned char type;
     /* 0005 */ std::uint32_t price;
@@ -527,7 +527,7 @@ namespace {
     /* 000F */ std::uint32_t itemFlags;
   };
 
-  struct Item1748Record {
+  struct VendingStoreItemRecord {
     /* 0000 */ std::uint32_t price;
     /* 0004 */ std::int16_t amount;
     /* 0006 */ std::int16_t index;
@@ -549,15 +549,15 @@ namespace {
   static_assert(sizeof(StoreEquipOptionRecord) == 0x43);
   static_assert(sizeof(StoreNormalRecord) == 0x22);
   static_assert(sizeof(PacketLengthHeader) == 0x04);
-  static_assert(sizeof(Item1740Record) == 0x22);
-  static_assert(sizeof(Item1740EquipRecord) == 0x26);
-  static_assert(sizeof(Item1740EquipFlagsRecord) == 0x25);
-  static_assert(sizeof(Item1740FlagsRecord) == 0x20);
-  static_assert(sizeof(Item1740ListCardRecord) == 0x1C);
-  static_assert(sizeof(Item1740ListCardExpiryRecord) == 0x20);
+  static_assert(sizeof(CartEquipExpiryRecord) == 0x22);
+  static_assert(sizeof(CartEquipBindRecord) == 0x26);
+  static_assert(sizeof(CartEquipFlagsRecord) == 0x25);
+  static_assert(sizeof(CartNormalFlagsRecord) == 0x20);
+  static_assert(sizeof(CartNormalCardRecord) == 0x1C);
+  static_assert(sizeof(CartNormalCardExpiryRecord) == 0x20);
   static_assert(sizeof(ValuePacket) == 0x06);
-  static_assert(sizeof(ChatTextEntry) == 0x10);
-  static_assert(sizeof(ChatEntryListPacket) == 0x16);
+  static_assert(sizeof(WarpListEntry) == 0x10);
+  static_assert(sizeof(WarpListPacket) == 0x16);
   static_assert(sizeof(ActorValuePacket) == 0x08);
 
   // INLINED
@@ -640,10 +640,10 @@ namespace {
   static_assert(sizeof(DevotionListPacket) == 0x1C);
   static_assert(sizeof(FormatStringMessagePacket) == 6);
   static_assert(sizeof(NotifyExpPacket) == 0xE);
-  static_assert(sizeof(Item1758Record) == 0xB);
-  static_assert(sizeof(Item1758StoreRecord) == 0x39);
-  static_assert(sizeof(Item1718Record) == 0x13);
-  static_assert(sizeof(Item1748Record) == 0x3F);
+  static_assert(sizeof(OpenedBuyingStoreItemRecord) == 0xB);
+  static_assert(sizeof(OpenedVendingItemRecord) == 0x39);
+  static_assert(sizeof(NpcMarketItemRecord) == 0x13);
+  static_assert(sizeof(VendingStoreItemRecord) == 0x3F);
   static_assert(sizeof(SimulationPacketHeader) == 0x24);
   static_assert(sizeof(EnchantSimulationRecord) == 0x1C);
   static_assert(sizeof(PackageSimulationRecord) == 0x32);
@@ -651,7 +651,7 @@ namespace {
 
 // OFFSET: 0x00D1F540
 // FUNCTION: fn_21638
-void CGameMode::IgnoreRemovedPacket3(const unsigned char*) {
+void CGameMode::IgnoreWhisperAck(const unsigned char*) {
 }
 
 // OFFSET: 0x00D208F0
@@ -661,7 +661,7 @@ void CGameMode::IgnoreRemovedPacket4(const unsigned char*) {
 
 // OFFSET: 0x00D21210
 // FUNCTION: fn_21653
-void CGameMode::IgnoreRemovedPacket5(const unsigned char*) {
+void CGameMode::IgnoreAccountId(const unsigned char*) {
 }
 
 // OFFSET: 0x00D21D00
@@ -749,7 +749,7 @@ namespace {
 
 // OFFSET: 0x00D1D690
 // FUNCTION: fn_21630
-void CGameMode::ReceiveNamedActionResult(const unsigned char* packet) {
+void CGameMode::ReceivePartyJoinReply(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PARTY_JOIN_REQ_ACK*>(packet);
   g_windowMgr.SendNotice(UIM_OPENCHATWND, 0, 0, 0, 0, 0);
   const std::string name = p->characterName;
@@ -891,7 +891,7 @@ namespace {
 
 // OFFSET: 0x00D24430
 // FUNCTION: fn_21666
-void CGameMode::ReceiveActorText(const unsigned char* packet) {
+void CGameMode::ReceiveBuyingStoreEntry(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_BUYING_STORE_ENTRY*>(packet);
   char text[81];
   std::strncpy(text, p->storeName, 80);
@@ -1044,7 +1044,7 @@ namespace {
 
 // OFFSET: 0x00D27060
 // FUNCTION: fn_21686
-void CGameMode::ReceiveActorSignal(const unsigned char* packet) {
+void CGameMode::ReceiveBuyingStoreDisappear(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_DISAPPEAR_BUYING_STORE_ENTRY*>(packet);
   if (CRenderObject* actor = this->scene->GetGameActorByAID(p->makerAid)) {
     actor->SendMsg(nullptr, AM_DELETE_BUYING_SHOP_TITLE, 0, 0, 0, 0, 0, 0);
@@ -1169,7 +1169,7 @@ static inline void SetItemStoreTitle(UIItemStoreWnd* window, std::string title) 
 
 // OFFSET: 0x00D2B710
 // FUNCTION: fn_21710
-void CGameMode::ReceiveItem1738EquipList(const unsigned char* data) {
+void CGameMode::ReceiveGuildStorageEquipList(const unsigned char* data) {
   const ItemStoreListHeader* packet = reinterpret_cast<const ItemStoreListHeader*>(data);
   UIItemStoreWnd* window = static_cast<UIItemStoreWnd*>(g_windowMgr.EnsureWindow(WID_ITEMSTOREWND));
   if (packet->title[0] != '\0') {
@@ -1187,12 +1187,12 @@ void CGameMode::ReceiveItem1738EquipList(const unsigned char* data) {
     );
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D2BA50
 // FUNCTION: fn_21711
-void CGameMode::ReceiveItem1738EquipListOptions(const unsigned char* data) {
+void CGameMode::ReceiveGuildStorageEquipListOptions(const unsigned char* data) {
   const ItemStoreListHeader* packet = reinterpret_cast<const ItemStoreListHeader*>(data);
   UIItemStoreWnd* window = static_cast<UIItemStoreWnd*>(g_windowMgr.EnsureWindow(WID_ITEMSTOREWND));
   if (packet->title[0] != '\0') {
@@ -1210,12 +1210,12 @@ void CGameMode::ReceiveItem1738EquipListOptions(const unsigned char* data) {
     );
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D2BDF0
 // FUNCTION: fn_21712
-void CGameMode::ReceiveItem1738NormalList(const unsigned char* data) {
+void CGameMode::ReceiveGuildStorageNormalList(const unsigned char* data) {
   const ItemStoreListHeader* packet = reinterpret_cast<const ItemStoreListHeader*>(data);
   UIItemStoreWnd* window = static_cast<UIItemStoreWnd*>(g_windowMgr.EnsureWindow(WID_ITEMSTOREWND));
   if (packet->title[0] != '\0') {
@@ -1242,7 +1242,7 @@ void CGameMode::ReceiveItem1738NormalList(const unsigned char* data) {
     g_session.AddCartItem(item, 0);
   }
 
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D2C190
@@ -1710,7 +1710,7 @@ void CGameMode::ReceiveHpSpRecovery(const unsigned char* packet, int variant) {
 
 // OFFSET: 0x00D50580
 // FUNCTION: fn_21884
-void CGameMode::IgnoreRemovedPacket7(const unsigned char*) {
+void CGameMode::IgnoreOtherGuildList(const unsigned char*) {
 }
 
 namespace {
@@ -1817,9 +1817,9 @@ void CGameMode::ClearItemLists(const unsigned char* packet) {
   this->inventoryChanged = 1;
   g_windowMgr.RefreshItemWindows();
   g_session.UnflagMerchantShopItem(p->itemIndex);
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
   g_session.UnflagCartItem(p->itemIndex);
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 namespace {
@@ -1976,7 +1976,7 @@ namespace {
 
 // OFFSET: 0x00D320D0
 // FUNCTION: fn_21740
-void CGameMode::ReceiveWindow17Entries(const unsigned char* packet) {
+void CGameMode::ReceiveMenuList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_MENU_LIST*>(packet);
   this->isOnQuest = 1;
   g_windowMgr.CloseWindow(WID_CHOOSEWND);
@@ -2004,7 +2004,7 @@ void CGameMode::IgnorePacket473(const unsigned char*) {
 
 // OFFSET: 0x00D33970
 // FUNCTION: fn_21750
-void CGameMode::IgnorePacket474(const unsigned char*) {
+void CGameMode::IgnoreActorUpdate(const unsigned char*) {
 }
 
 // OFFSET: 0x00D34040
@@ -2167,7 +2167,7 @@ namespace {
 
 // OFFSET: 0x00D272A0
 // FUNCTION: fn_21688
-void CGameMode::ReceiveActorStatusBlock(const unsigned char* packet) {
+void CGameMode::ReceiveElementalInfo(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_EL_INIT*>(packet);
   g_session.SetElementalGid(p->gid);
   g_session.elementalHp = p->hp;
@@ -2181,7 +2181,7 @@ void CGameMode::ReceiveActorStatusBlock(const unsigned char* packet) {
 
 // OFFSET: 0x00D27320
 // FUNCTION: fn_21689
-void CGameMode::ReceiveActorStatusUpdate(const unsigned char* packet) {
+void CGameMode::ReceiveElementalProperty(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const HomunculusPropertyPacket*>(packet);
   if (g_session.elementalGid == -1) {
     return;
@@ -2222,7 +2222,7 @@ namespace {
 
 // OFFSET: 0x00D51A90
 // FUNCTION: fn_21890
-void CGameMode::ReceiveActorTitle(const unsigned char* packet) {
+void CGameMode::ReceiveVendingStoreEntry(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_STORE_ENTRY*>(packet);
   char text[81];
   std::strncpy(text, p->storeName, 80);
@@ -2249,7 +2249,7 @@ namespace {
 
 // OFFSET: 0x00D61340
 // FUNCTION: fn_21981
-void CGameMode::ReceiveActorInt8(const unsigned char* packet) {
+void CGameMode::ReceiveMonsterHpTiny(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_HP_INFO_TINY*>(packet);
   if (CRenderObject* actor = this->scene->GetGameActorByAID(p->gid)) {
     const std::int64_t value = p->hp;
@@ -2274,7 +2274,7 @@ namespace {
 
 // OFFSET: 0x00D612F0
 // FUNCTION: fn_21980
-void CGameMode::ReceiveActorInt64Pair(const unsigned char* packet) {
+void CGameMode::ReceiveMonsterHp(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const packet_monster_hp*>(packet);
   if (CRenderObject* actor = this->scene->GetGameActorByAID(p->gid)) {
     const std::int64_t first = p->hp;
@@ -2285,7 +2285,7 @@ void CGameMode::ReceiveActorInt64Pair(const unsigned char* packet) {
 
 // OFFSET: 0x00D24C40
 // FUNCTION: fn_21670
-void CGameMode::ReceiveItem1740EquipList(const unsigned char* packet) {
+void CGameMode::ReceiveCartEquipList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(StoreEquipRecord);
   const StoreEquipRecord* records = reinterpret_cast<const StoreEquipRecord*>(p + 1);
@@ -2301,12 +2301,12 @@ void CGameMode::ReceiveItem1740EquipList(const unsigned char* packet) {
     );
   }
 
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D24EF0
 // FUNCTION: fn_21671
-void CGameMode::ReceiveItem1740EquipListOptions(const unsigned char* packet) {
+void CGameMode::ReceiveCartEquipListOptions(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(StoreEquipOptionRecord);
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
@@ -2322,7 +2322,7 @@ void CGameMode::ReceiveItem1740EquipListOptions(const unsigned char* packet) {
     );
   }
 
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 namespace {
@@ -2645,7 +2645,7 @@ void CGameMode::ProcessBuyingStorePurchase(int updateTime, int itemId, int amoun
   item.price = zeny;
   UIWindow* window = g_windowMgr.EnsureWindow(WID_MERCHANTITEMLOGWND_MODE_1);
   window->SendMsg(nullptr, UM_REFRESHITEM, reinterpret_cast<std::intptr_t>(&item), charId, updateTime, 0);
-  g_session.RemoveItem1758ByItemId(item);
+  g_session.RemoveMerchantPurchaseItemByItemId(item);
   UIWindow* shopWnd = g_windowMgr.buyingShopMyItemsWnd;
   if (g_windowMgr.itemWnd != nullptr) {
     g_windowMgr.itemWnd->SendMsg(nullptr, UM_REFRESHITEM, 0, 0, 0, 0);
@@ -2696,12 +2696,12 @@ void CGameMode::ReceiveBuyingStorePurchase(const unsigned char* packet) {
 
 // OFFSET: 0x00D246B0
 // FUNCTION: fn_21668
-void CGameMode::ReceiveItem1740BasicList(const unsigned char* data) {
+void CGameMode::ReceiveCartEquipListOld2(const unsigned char* data) {
   const PacketLengthHeader* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(Item1740Record);
-  const Item1740Record* records = reinterpret_cast<const Item1740Record*>(packet + 1);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CartEquipExpiryRecord);
+  const CartEquipExpiryRecord* records = reinterpret_cast<const CartEquipExpiryRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
-    const Item1740Record* record = &records[i];
+    const CartEquipExpiryRecord* record = &records[i];
     ITEM_INFO item;
     item.itemType = record->type;
     item.location = record->location;
@@ -2720,17 +2720,17 @@ void CGameMode::ReceiveItem1740BasicList(const unsigned char* data) {
     g_session.AddMerchantShopItem(item);
   }
 
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D24810
 // FUNCTION: fn_21669
-void CGameMode::ReceiveItem1740BasicListBind(const unsigned char* data) {
+void CGameMode::ReceiveCartEquipListOld3(const unsigned char* data) {
   const PacketLengthHeader* packet = reinterpret_cast<const PacketLengthHeader*>(data);
-  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(Item1740EquipRecord);
-  const Item1740EquipRecord* records = reinterpret_cast<const Item1740EquipRecord*>(packet + 1);
+  const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CartEquipBindRecord);
+  const CartEquipBindRecord* records = reinterpret_cast<const CartEquipBindRecord*>(packet + 1);
   for (int i = 0; i < count; ++i) {
-    const Item1740EquipRecord* record = &records[i];
+    const CartEquipBindRecord* record = &records[i];
     ITEM_INFO item;
     item.itemType = record->type;
     item.location = record->location;
@@ -2751,7 +2751,7 @@ void CGameMode::ReceiveItem1740BasicListBind(const unsigned char* data) {
     g_session.AddMerchantShopItem(item);
   }
 
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D2D770
@@ -2997,7 +2997,7 @@ namespace {
 
 // OFFSET: 0x00D7A0E0
 // FUNCTION: fn_22187
-void CGameMode::ReceiveActorMessage7(const unsigned char* packet) {
+void CGameMode::ReceiveShowScript(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_SHOWSCRIPT*>(packet);
   const int length = p->length - offsetof(PACKET_ZC_SHOWSCRIPT, text);
   if (length == 0) {
@@ -3223,7 +3223,7 @@ void CGameMode::ApplyActorStatusEffects(std::uint32_t aid, int state, int flag, 
 
 // OFFSET: 0x00D7B350
 // FUNCTION: fn_22201
-void CGameMode::ReceivePlayerRouteClear(const unsigned char*) {
+void CGameMode::ReceiveSyncAttackedPosition(const unsigned char*) {
   this->scene->player->SendMsg(nullptr, AM_CLEAR_ROUTE, 0, 0, 0, 0, 0, 0);
 }
 
@@ -3522,9 +3522,9 @@ void CGameMode::ReceiveCashShopBanner(int cashPoints, int kafraPoints, int tab) 
 
 // OFFSET: 0x00D7A180
 // FUNCTION: fn_22188
-void CGameMode::ReceiveWindow308TextEntries(unsigned char* packet) {
-  auto* p = reinterpret_cast<WindowTextEntriesPacket*>(packet);
-  const int count = (p->length - static_cast<int>(offsetof(WindowTextEntriesPacket, entries))) / static_cast<int>(sizeof(ChatTextEntry));
+void CGameMode::ReceiveShowWarpList(unsigned char* packet) {
+  auto* p = reinterpret_cast<ShowWarpListPacket*>(packet);
+  const int count = (p->length - static_cast<int>(offsetof(ShowWarpListPacket, entries))) / static_cast<int>(sizeof(WarpListEntry));
   g_windowMgr.CloseWindow(WID_SHOWWARPWND);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_SHOWWARPWND);
   for (int i = 0; i < count; ++i) {
@@ -3538,7 +3538,7 @@ void CGameMode::ReceiveWindow308TextEntries(unsigned char* packet) {
 
 // OFFSET: 0x00D7B390
 // FUNCTION: fn_22202
-void CGameMode::ReceiveActorStateValue(std::uint32_t aid, int unused, std::int16_t value) {
+void CGameMode::ReceiveTargetSpirits(std::uint32_t aid, int unused, std::int16_t value) {
   if (aid == 0 || !g_serviceOptions.Get(TT_EFFECT_ON_OFF)) {
     return;
   }
@@ -3560,14 +3560,14 @@ void CGameMode::ReceiveActorStateValue(std::uint32_t aid, int unused, std::int16
 
 // OFFSET: 0x00D898B0
 // FUNCTION: fn_22209
-void CGameMode::ReceiveChatEntries(unsigned char* data) {
-  ChatEntryListPacket* packet = reinterpret_cast<ChatEntryListPacket*>(data);
-  const int count = (packet->length - static_cast<int>(offsetof(ChatEntryListPacket, entries))) / static_cast<int>(sizeof(ChatTextEntry));
+void CGameMode::ReceiveWarpList2(unsigned char* data) {
+  WarpListPacket* packet = reinterpret_cast<WarpListPacket*>(data);
+  const int count = (packet->length - static_cast<int>(offsetof(WarpListPacket, entries))) / static_cast<int>(sizeof(WarpListEntry));
   g_windowMgr.CloseWindow(WID_CHOOSEWARPWND);
   UIWindow* window = g_windowMgr.EnsureWindow(WID_CHOOSEWARPWND);
   window->SendMsg(nullptr, UM_SETSKID, packet->skillId, 0, 0, 0);
   for (int i = 0; i < count; ++i) {
-    ChatTextEntry* entry = &packet->entries[i];
+    WarpListEntry* entry = &packet->entries[i];
     entry->text[15] = '\0';
     if (std::strlen(entry->text) != 0) {
       window->SendMsg(nullptr, UM_SETCHOOSE, reinterpret_cast<std::intptr_t>(entry->text), 0, 0, 0);
@@ -3704,7 +3704,7 @@ void CGameMode::ReceiveInventoryItemUpdate(const unsigned char* packet) {
 
 // OFFSET: 0x00D78030
 // FUNCTION: fn_22157
-void CGameMode::OpenWindow154() {
+void CGameMode::OpenAccountLimitedToolWindow() {
   if (g_windowMgr.LookupWindow(WID_ACCOUNTLIMITEDTOOLWND) == nullptr) {
     g_windowMgr.EnsureWindow(WID_ACCOUNTLIMITEDTOOLWND);
   }
@@ -4467,7 +4467,7 @@ void CGameMode::ReceiveActorSkillMessage(const unsigned char* packet) {
 
 // OFFSET: 0x00D25310
 // FUNCTION: fn_21672
-void CGameMode::ReceiveItem1740List(const unsigned char* packet) {
+void CGameMode::ReceiveCartNormalList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(StoreNormalRecord);
   const auto* records = reinterpret_cast<const StoreNormalRecord*>(p + 1);
@@ -4489,7 +4489,7 @@ void CGameMode::ReceiveItem1740List(const unsigned char* packet) {
     g_session.AddMerchantShopItem(item);
   }
 
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D270B0
@@ -4539,7 +4539,7 @@ namespace {
 
 // OFFSET: 0x00D32E10
 // FUNCTION: fn_21748
-void CGameMode::ReceiveItem1758List(const unsigned char* packet) {
+void CGameMode::ReceiveOpenedBuyingStoreItemList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_MYITEMLIST_BUYING_STORE*>(packet);
   if (g_replayAnimationScaling == 0) {
     g_windowMgr.buyingShopMakeWnd->PrintBuyList();
@@ -4550,9 +4550,9 @@ void CGameMode::ReceiveItem1758List(const unsigned char* packet) {
   g_windowMgr.CloseWindow(WID_MERCHANTMIRRORITEMWND_MODE_1);
   g_session.ClearMerchantPurchaseItems();
 
-  const int count = (p->length - sizeof(PACKET_ZC_MYITEMLIST_BUYING_STORE)) / sizeof(Item1758Record);
+  const int count = (p->length - sizeof(PACKET_ZC_MYITEMLIST_BUYING_STORE)) / sizeof(OpenedBuyingStoreItemRecord);
   for (int index = 0; index < count; ++index) {
-    const Item1758Record entry = reinterpret_cast<const Item1758Record*>(p + 1)[index];
+    const OpenedBuyingStoreItemRecord entry = reinterpret_cast<const OpenedBuyingStoreItemRecord*>(p + 1)[index];
     ITEM_INFO item;
     item.price = entry.price;
     item.realPrice = entry.price;
@@ -4594,7 +4594,7 @@ void CGameMode::ReceiveOpenedVendingItemList(const unsigned char* packet) {
 
   g_session.ClearMerchantPurchaseItems();
 
-  const int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_MYITEMLIST)) / sizeof(Item1758StoreRecord);
+  const int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_MYITEMLIST)) / sizeof(OpenedVendingItemRecord);
   if (count == 0) {
     this->SendMsg(MM_RELEASE_QUEST, 0, 0, 0, 0);
     g_windowMgr.CloseWindow(WID_MERCHANTITEMSHOPWND);
@@ -4604,7 +4604,7 @@ void CGameMode::ReceiveOpenedVendingItemList(const unsigned char* packet) {
   }
 
   for (int i = 0; i < count; ++i) {
-    const Item1758StoreRecord entry = reinterpret_cast<const Item1758StoreRecord*>(p + 1)[i];
+    const OpenedVendingItemRecord entry = reinterpret_cast<const OpenedVendingItemRecord*>(p + 1)[i];
     ITEM_INFO item;
     item.price = entry.price;
     item.realPrice = entry.price;
@@ -4641,15 +4641,15 @@ namespace {
 
 // OFFSET: 0x00D50590
 // FUNCTION: fn_21885
-void CGameMode::ReceiveItem1748List(const unsigned char* packet) {
+void CGameMode::ReceiveVendingStoreItemList(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC*>(packet);
   g_session.ClearMerchantMirrorItems();
   g_session.ClearMerchantHopeToSellItems();
 
-  const Item1748Record* records = reinterpret_cast<const Item1748Record*>(p + 1);
-  const int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC)) / sizeof(Item1748Record);
+  const VendingStoreItemRecord* records = reinterpret_cast<const VendingStoreItemRecord*>(p + 1);
+  const int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC)) / sizeof(VendingStoreItemRecord);
   for (int i = 0; i < count; ++i) {
-    const Item1748Record record = records[i];
+    const VendingStoreItemRecord record = records[i];
     ITEM_INFO item;
     item.itemIndex = record.index;
     item.price = record.price;
@@ -4740,15 +4740,15 @@ void CGameMode::ReceiveActorStatusValue(std::uint32_t aid, int status, std::int6
 
 // OFFSET: 0x00D39BB0
 // FUNCTION: fn_21773
-void CGameMode::ReceiveItem1718List(const unsigned char* packet) {
+void CGameMode::ReceiveNpcMarketItemList2(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   g_session.ClearTradeItems();
 
-  const std::int64_t count = (static_cast<std::int64_t>(p->length) - sizeof(PacketLengthHeader)) / sizeof(Item1718Record);
-  const Item1718Record* record = reinterpret_cast<const Item1718Record*>(p + 1);
+  const std::int64_t count = (static_cast<std::int64_t>(p->length) - sizeof(PacketLengthHeader)) / sizeof(NpcMarketItemRecord);
+  const NpcMarketItemRecord* record = reinterpret_cast<const NpcMarketItemRecord*>(p + 1);
 
   for (std::int64_t index = 0; index < count; ++index) {
-    Item1718Record entry;
+    NpcMarketItemRecord entry;
     memcpy_s(&entry, sizeof(entry), &record[index], sizeof(entry));
 
     RawItemBasic item = {};
@@ -4776,7 +4776,7 @@ void CGameMode::ReceiveItem1718List(const unsigned char* packet) {
 
 // OFFSET: 0x00D77C90
 // FUNCTION: fn_22154
-void CGameMode::ReceiveTradeItems(int count, const TradeItemRecord* records) {
+void CGameMode::ReceiveMarketGearItemList(int count, const TradeItemRecord* records) {
   g_session.ClearTradeItems();
   int i = 0;
 
@@ -5250,7 +5250,7 @@ namespace {
 
 // OFFSET: 0x00D4CAD0
 // FUNCTION: fn_21869
-void CGameMode::ReceiveStatusBonus(const unsigned char* data) {
+void CGameMode::ReceiveCoupleStatus(const unsigned char* data) {
   const StatusBonusPacket* packet = reinterpret_cast<const StatusBonusPacket*>(data);
   int* traitBonus = g_session.m_traitBonus;
   switch (packet->type) {
@@ -5553,7 +5553,7 @@ namespace {
 
 // OFFSET: 0x00D3A630
 // FUNCTION: fn_21778
-void CGameMode::ReceiveOpenStore(const unsigned char* packet) {
+void CGameMode::ReceiveBuyingStoreOpen(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_OPEN_BUYING_STORE*>(packet);
   CGameMode* mode = g_modeMgr.GetGameMode();
   if (mode) {
@@ -7639,7 +7639,7 @@ void CGameMode::ReceiveObjectsDisappear(int count, const std::uint32_t* aids) {
 
 // OFFSET: 0x00D795B0
 // FUNCTION: fn_22171
-void CGameMode::ReceiveWindow107List(const unsigned char* packet) {
+void CGameMode::ReceiveRepairItemList2(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   const std::int64_t count = (p->length - sizeof(PacketLengthHeader)) / sizeof(UIItemRepairEntry);
   if (count == 0) {
@@ -7774,7 +7774,7 @@ struct ParaResultEntry {
 
 // OFFSET: 0x00D77E70
 // FUNCTION: fn_22155
-void CGameMode::ReceiveParaItemResult(unsigned char success, int count, const unsigned char* data) {
+void CGameMode::ReceiveMarketGearPurchaseResult(unsigned char success, int count, const unsigned char* data) {
   UIParaResultWnd* window = static_cast<UIParaResultWnd*>(g_windowMgr.EnsureWindow(WID_PARARESULTWND));
   if (window == nullptr) {
     return;
@@ -7825,7 +7825,7 @@ namespace {
 
 // OFFSET: 0x00D79700
 // FUNCTION: fn_22173
-void CGameMode::ReceiveResultNotice4327(const unsigned char* packet) {
+void CGameMode::ReceivePartyPenaltyResult(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ACK_DEBUFF_REMOVE_RESULT*>(packet);
   std::string text;
   switch (p->result) {
@@ -8722,8 +8722,8 @@ void CGameMode::ReceiveEquipWindowMicroscope2(const unsigned char* packet) {
   g_session.ResetEquipped();
   g_session.ResetAlternateCostumeItems();
 
-  const int count = (p->length - sizeof(PACKET_ZC_EQUIPWIN_MICROSCOPE)) / sizeof(Item1740EquipRecord);
-  const auto* entries = reinterpret_cast<const Item1740EquipRecord*>(p + 1);
+  const int count = (p->length - sizeof(PACKET_ZC_EQUIPWIN_MICROSCOPE)) / sizeof(CartEquipBindRecord);
+  const auto* entries = reinterpret_cast<const CartEquipBindRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const auto* entry = &entries[index];
     ITEM_INFO item;
@@ -8993,7 +8993,7 @@ namespace {
 
 // OFFSET: 0x00D25AC0
 // FUNCTION: fn_21675
-void CGameMode::ReceiveActorMessage34(const unsigned char* packet) {
+void CGameMode::ReceiveChatRoomChange(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ROOM_NEWENTRY*>(packet);
   this->chatRoomActorIds[p->id] = p->owner;
   ChatRoomTitleInfo message;
@@ -9451,7 +9451,7 @@ namespace {
 
 // OFFSET: 0x00D21220
 // FUNCTION: fn_21654
-void CGameMode::ReceiveBroadcastText(const unsigned char* data) {
+void CGameMode::ReceiveAllyChat(const unsigned char* data) {
   const auto* p = reinterpret_cast<const PACKET_ZC_ALLY_CHAT*>(data);
   const int length = p->length - sizeof(PACKET_ZC_ALLY_CHAT);
   if (length <= 0 || length > 361) {
@@ -9489,7 +9489,7 @@ namespace {
 
 // OFFSET: 0x00D219D0
 // FUNCTION: fn_21656
-void CGameMode::ReceiveActorBroadcastText(const unsigned char* data) {
+void CGameMode::ReceiveBattlefieldChat(const unsigned char* data) {
   const auto* p = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_CHAT*>(data);
   const int length = p->length - sizeof(PACKET_ZC_BATTLEFIELD_CHAT);
   if (length <= 0 || length > 256) {
@@ -11882,7 +11882,7 @@ static_assert(sizeof(EffectNumberPacket) == 0xE);
 
 // OFFSET: 0x00D37700
 // FUNCTION: fn_21764
-void CGameMode::ReceiveEffectNumber(const unsigned char* data) {
+void CGameMode::ReceiveActorRanking(const unsigned char* data) {
   const EffectNumberPacket* packet = reinterpret_cast<const EffectNumberPacket*>(data);
   if (g_session.m_isPvpZone == 0 && this->scene->isPKZone == 0) {
     return;
@@ -13380,7 +13380,7 @@ namespace {
 
 // OFFSET: 0x00D39F20
 // FUNCTION: fn_21774
-void CGameMode::ReceiveParaResultList(const unsigned char* packet) {
+void CGameMode::ReceiveNpcMarketPurchaseResult(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_NPC_MARKET_PURCHASE_RESULT*>(packet);
   int count = (p->packetLength - sizeof(PACKET_ZC_NPC_MARKET_PURCHASE_RESULT)) / sizeof(ParaResultRecord);
   switch (p->result) {
@@ -13509,14 +13509,14 @@ void CGameMode::ReceiveEquipItemListFlags(const unsigned char* packet) {
 
 // OFFSET: 0x00D27EC0
 // FUNCTION: fn_21692
-void CGameMode::ReceiveEquipItemList34(const unsigned char* packet) {
+void CGameMode::ReceiveEquipItemListOld2(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
-  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(Item1740Record);
-  const auto* records = reinterpret_cast<const Item1740Record*>(p + 1);
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(CartEquipExpiryRecord);
+  const auto* records = reinterpret_cast<const CartEquipExpiryRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
-    const Item1740Record* record = &records[i];
+    const CartEquipExpiryRecord* record = &records[i];
     ITEM_INFO item;
     item.itemType = record->type;
     item.location = record->location;
@@ -13591,15 +13591,15 @@ void CGameMode::ReceiveEquipItemListOld(const unsigned char* data) {
 
 // OFFSET: 0x00D280B0
 // FUNCTION: fn_21693
-void CGameMode::ReceiveEquipItemList38(const unsigned char* packet) {
+void CGameMode::ReceiveEquipItemListOld3(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PacketLengthHeader*>(packet);
   g_session.RemoveEquipment();
   g_session.ResetEquipment();
   g_session.ResetCostumeItems();
-  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(Item1740EquipRecord);
-  const auto* records = reinterpret_cast<const Item1740EquipRecord*>(p + 1);
+  const int count = (p->length - sizeof(PacketLengthHeader)) / sizeof(CartEquipBindRecord);
+  const auto* records = reinterpret_cast<const CartEquipBindRecord*>(p + 1);
   for (int i = 0; i < count; ++i) {
-    const Item1740EquipRecord* record = &records[i];
+    const CartEquipBindRecord* record = &records[i];
     ITEM_INFO item;
     item.itemType = record->type;
     item.location = record->location;
@@ -13922,7 +13922,7 @@ void CGameMode::SpawnMirrorActor(unsigned long aid, std::uint32_t owner, short x
 }
 
 #pragma pack(push, 1)
-struct Item1748Record2 {
+struct VendingStoreItemRecord4 {
   /* 0000 */ std::uint32_t price;
   /* 0004 */ std::int16_t amount;
   /* 0006 */ std::int16_t index;
@@ -13938,7 +13938,7 @@ struct Item1748Record2 {
   /* 003F */ unsigned char grade;
 };
 
-struct Item1758StoreRecord2 {
+struct OpenedVendingItemRecord3 {
   /* 0000 */ std::uint32_t price;
   /* 0004 */ std::int16_t index;
   /* 0006 */ std::int16_t amount;
@@ -13953,19 +13953,19 @@ struct Item1758StoreRecord2 {
 };
 #pragma pack(pop)
 
-static_assert(sizeof(Item1748Record2) == 0x40);
-static_assert(sizeof(Item1758StoreRecord2) == 0x3A);
+static_assert(sizeof(VendingStoreItemRecord4) == 0x40);
+static_assert(sizeof(OpenedVendingItemRecord3) == 0x3A);
 
 // OFFSET: 0x00D782F0
 // FUNCTION: fn_22161
-void CGameMode::ReceiveItem1748List2(const unsigned char* packet) {
+void CGameMode::ReceiveVendingStoreItemList4(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC*>(packet);
-  const std::int64_t count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC)) / sizeof(Item1748Record2);
+  const std::int64_t count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_ITEMLIST_FROMMC)) / sizeof(VendingStoreItemRecord4);
   std::vector<ITEM_INFO> items;
   items.reserve(static_cast<std::size_t>(count));
   for (std::int64_t i = 0; i < count; ++i) {
-    Item1748Record2 record;
-    memcpy_s(&record, sizeof(record), reinterpret_cast<const Item1748Record2*>(p + 1) + i, sizeof(record));
+    VendingStoreItemRecord4 record;
+    memcpy_s(&record, sizeof(record), reinterpret_cast<const VendingStoreItemRecord4*>(p + 1) + i, sizeof(record));
 
     ITEM_INFO item;
     item.itemIndex = record.index;
@@ -14082,14 +14082,14 @@ void CGameMode::ReceiveBroadcast(const unsigned char* packet) {
 
 // OFFSET: 0x00D787E0
 // FUNCTION: fn_22162
-void CGameMode::ReceiveItem1758StoreList(const unsigned char* packet) {
+void CGameMode::ReceiveOpenedVendingItemList3(const unsigned char* packet) {
   const auto* p = reinterpret_cast<const PACKET_ZC_PC_PURCHASE_MYITEMLIST*>(packet);
-  const unsigned int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_MYITEMLIST)) / sizeof(Item1758StoreRecord2);
+  const unsigned int count = (p->length - sizeof(PACKET_ZC_PC_PURCHASE_MYITEMLIST)) / sizeof(OpenedVendingItemRecord3);
   std::vector<ITEM_INFO> items;
   items.reserve(count);
   for (std::int64_t i = 0; i < count; ++i) {
-    Item1758StoreRecord2 record;
-    memcpy_s(&record, sizeof(record), reinterpret_cast<const Item1758StoreRecord2*>(p + 1) + i, sizeof(record));
+    OpenedVendingItemRecord3 record;
+    memcpy_s(&record, sizeof(record), reinterpret_cast<const OpenedVendingItemRecord3*>(p + 1) + i, sizeof(record));
 
     ITEM_INFO item;
     item.itemIndex = record.index;
@@ -22105,7 +22105,7 @@ void CGameMode::HandleCameraInfo(const unsigned char* data) {
 
 // OFFSET: 0x00D24980
 // FUNCTION: fn_48420
-void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
+void CGameMode::ReceiveCartEquipListOld(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(EquipItemRecord);
   const EquipItemRecord *records = reinterpret_cast<const EquipItemRecord*>(packet + 1);
@@ -22125,12 +22125,12 @@ void CGameMode::ReceiveItem1740BasicListOld(const unsigned char* data) {
     item.refiningLevel = records[i].refine;
     g_session.AddMerchantShopItem(item);
   }
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D24AD0
 // FUNCTION: fn_48421
-void CGameMode::ReceiveItem1740EquipFlags(const unsigned char* data) {
+void CGameMode::ReceiveCartEquipListFlags(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageEquipItemRecord);
   for (int i = 0; i < count; ++i) {
@@ -22154,12 +22154,12 @@ void CGameMode::ReceiveItem1740EquipFlags(const unsigned char* data) {
     item.placeEtcTab = record->placeEtcTab;
     g_session.AddMerchantShopItem(item);
   }
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D251D0
 // FUNCTION: fn_48422
-void CGameMode::ReceiveItem1740Flags(const unsigned char* data) {
+void CGameMode::ReceiveCartNormalListFlags(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(StorageNormalItemRecord);
   for (int i = 0; i < count; ++i) {
@@ -22181,12 +22181,12 @@ void CGameMode::ReceiveItem1740Flags(const unsigned char* data) {
     item.placeEtcTab = record->placeEtcTab;
     g_session.AddMerchantShopItem(item);
   }
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D25460
 // FUNCTION: fn_48423
-void CGameMode::ReceiveItem1740ListCard(const unsigned char* data) {
+void CGameMode::ReceiveCartNormalListOld2(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemRecord);
   const CardItemRecord *records = reinterpret_cast<const CardItemRecord*>(packet + 1);
@@ -22206,12 +22206,12 @@ void CGameMode::ReceiveItem1740ListCard(const unsigned char* data) {
     item.refiningLevel = 0;
     g_session.AddMerchantShopItem(item);
   }
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D255B0
 // FUNCTION: fn_48424
-void CGameMode::ReceiveItem1740ListCardExpiry(const unsigned char* data) {
+void CGameMode::ReceiveCartNormalListOld3(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(CardItemExpiryRecord);
   const CardItemExpiryRecord *entries = reinterpret_cast<const CardItemExpiryRecord*>(packet + 1);
@@ -22232,12 +22232,12 @@ void CGameMode::ReceiveItem1740ListCardExpiry(const unsigned char* data) {
     item.expireTime = entries[i].expireTime;
     g_session.AddMerchantShopItem(item);
   }
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 // OFFSET: 0x00D25700
 // FUNCTION: fn_48425
-void CGameMode::ReceiveItem1740ListNormal(const unsigned char* data) {
+void CGameMode::ReceiveCartNormalListOld(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const PacketLengthHeader*>(data);
   const int count = (packet->length - sizeof(PacketLengthHeader)) / sizeof(NormalItemRecord);
   const NormalItemRecord* records = reinterpret_cast<const NormalItemRecord*>(packet + 1);
@@ -22257,7 +22257,7 @@ void CGameMode::ReceiveItem1740ListNormal(const unsigned char* data) {
     g_session.AddMerchantShopItem(item);
   }
 
-  g_session.RefreshItem1740Window();
+  g_session.RefreshMerchantItemWindow();
 }
 
 struct ActorMoveRoute {
@@ -24021,7 +24021,7 @@ void CGameMode::ReceiveFriendState(const unsigned char* data) {
 
 // OFFSET: 0x00D2DB50
 // FUNCTION: fn_48409
-void CGameMode::ReceiveItemDisappear(const unsigned char* data) {
+void CGameMode::ReceiveStoreAssistantDisappear(const unsigned char* data) {
   const auto* packet = reinterpret_cast<const DispelPacket*>(data);
   this->scene->RemoveGroundItem(packet->aid);
   this->RemovePendingItemPickup(packet->aid);
@@ -24045,7 +24045,7 @@ void CGameMode::ReceiveOpenEditDialogString(const unsigned char* data) {
 
 // OFFSET: 0x00D3D2F0
 // FUNCTION: fn_21801
-void CGameMode::ReceivePlayerMessage82(const unsigned char* packet) {
+void CGameMode::ReceiveProgress(const unsigned char* packet) {
   const auto* value = reinterpret_cast<const PACKET_ZC_PROGRESS*>(packet);
   CPlayer* player = this->scene->player;
   if (!player) {
@@ -26079,7 +26079,7 @@ void CGameMode::ReceiveStorageEquipListOld(const unsigned char* data) {
     item.refiningLevel = records[i].refine;
     g_session.AddCartItem(item, 0);
   }
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D462E0
@@ -26109,7 +26109,7 @@ void CGameMode::ReceiveStorageItemListEquip(const unsigned char* data) {
     item.placeEtcTab = record->placeEtcTab;
     g_session.AddCartItem(item, 0);
   }
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D46D90
@@ -26137,7 +26137,7 @@ void CGameMode::ReceiveStorageItemListNormal(const unsigned char* data) {
     item.placeEtcTab = record->placeEtcTab;
     g_session.AddCartItem(item, 0);
   }
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D472E0
@@ -26163,7 +26163,7 @@ void CGameMode::ReceiveStorageNormalListOld2(const unsigned char* data) {
     item.refiningLevel = 0;
     g_session.AddCartItem(item, 0);
   }
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D47440
@@ -26190,7 +26190,7 @@ void CGameMode::ReceiveStorageNormalListOld3(const unsigned char* data) {
     item.expireTime = entries[i].expireTime;
     g_session.AddCartItem(item, 0);
   }
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D475A0
@@ -26214,7 +26214,7 @@ void CGameMode::ReceiveStorageNormalListOld(const unsigned char* data) {
     item.refiningLevel = 0;
     g_session.AddCartItem(item, 0);
   }
-  g_session.RefreshItem1738Window();
+  g_session.RefreshItemStoreWindow();
 }
 
 // OFFSET: 0x00D476E0
@@ -26564,17 +26564,17 @@ void CGameMode::IgnoreRemovedPacket1(const unsigned char*) {
 
 // OFFSET: 0x00D3E0B0
 // FUNCTION: fn_21808
-void CGameMode::IgnoreRemovedPacket2(const unsigned char*) {
+void CGameMode::IgnoreQuitAck(const unsigned char*) {
 }
 
 // OFFSET: 0x00D197D0
 // FUNCTION: fn_21608
-void CGameMode::IgnoreRemovedPacket13(const unsigned char*) {
+void CGameMode::IgnoreCloseBankingAck(const unsigned char*) {
 }
 
 // OFFSET: 0x00D197E0
 // FUNCTION: fn_21609
-void CGameMode::IgnoreRemovedPacket14(const unsigned char*) {
+void CGameMode::IgnoreOpenBankingAck(const unsigned char*) {
 }
 
 // OFFSET: 0x00D08600
@@ -26661,20 +26661,20 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_ZC_NOTIFY_UPDATECHAR:
     case ID_ZC_NOTIFY_UPDATEPLAYER:
     case ID_ZC_NOTIFY_ACTENTRY:
-      this->IgnorePacket474(&g_gameModePacketBuffer[0]);
+      this->IgnoreActorUpdate(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_ZC_ACCEPT_QUIT:
     case ID_ZC_REFUSE_QUIT:
-      this->IgnoreRemovedPacket2(&g_gameModePacketBuffer[0]);
+      this->IgnoreQuitAck(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_ZC_ACK_WHISPER:
-      this->IgnoreRemovedPacket3(&g_gameModePacketBuffer[0]);
+      this->IgnoreWhisperAck(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_ZC_OTHER_GUILD_LIST:
-      this->IgnoreRemovedPacket7(&g_gameModePacketBuffer[0]);
+      this->IgnoreOtherGuildList(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_CZ_PING:
@@ -26692,7 +26692,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
 
     case ID_ZC_AID:
-      this->IgnoreRemovedPacket5(&g_gameModePacketBuffer[0]);
+      this->IgnoreAccountId(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_ZC_GPK_DYNCODE:
@@ -26703,11 +26703,11 @@ void CGameMode::ProcessIncomingPackets() {
       break;
 
     case ID_ZC_ACK_OPEN_BANKING:
-      this->IgnoreRemovedPacket14(&g_gameModePacketBuffer[0]);
+      this->IgnoreOpenBankingAck(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_ZC_ACK_CLOSE_BANKING:
-      this->IgnoreRemovedPacket13(&g_gameModePacketBuffer[0]);
+      this->IgnoreCloseBankingAck(&g_gameModePacketBuffer[0]);
       break;
 
     case ID_ZC_SECRETSCAN_DATA:
@@ -26726,10 +26726,10 @@ void CGameMode::ProcessIncomingPackets() {
     case ID_UNKNOWN_0xC35:
       break;
     case ID_ZC_NOTIFY_ACTORINIT:
-      this->ReceiveDeferredReset(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorInit(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_GUILD_POSITIONNAME:
-      this->ReceiveActorClanName(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorGuildPositionName(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_VIEW_CAMERAINFO:
       this->HandleCameraInfo(&g_gameModePacketBuffer[0]);
@@ -26990,7 +26990,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveEquipItemListFlags(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_ITEMLIST_NORMAL:
-      this->ReceiveItem1740Flags(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartNormalListFlags(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REASSEMBLY_AUTH80: {
       std::uint16_t packet[1] = {0};
@@ -26999,7 +26999,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_CART_ITEMLIST_EQUIP:
-      this->ReceiveItem1740EquipFlags(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartEquipListFlags(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_STORE_ITEMLIST_NORMAL:
       this->ReceiveStorageItemListNormal(&g_gameModePacketBuffer[0]);
@@ -27117,7 +27117,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveCloseDialog2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_MENU_LIST:
-      this->ReceiveWindow17Entries(&g_gameModePacketBuffer[0]);
+      this->ReceiveMenuList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_RESTART_ACK:
       this->ReceiveRestartAck(&g_gameModePacketBuffer[0]);
@@ -27156,7 +27156,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveRankingList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_UPDATE_RANKING_POINT:
-      this->ReceiveTypedNotice(&g_gameModePacketBuffer[0]);
+      this->ReceiveRankingPointUpdate(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_NEWENTRY:
       this->ReceiveActorStandEntryOld0(&g_gameModePacketBuffer[0]);
@@ -27171,13 +27171,13 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceivePcPurchaseItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_PURCHASE_ITEMLIST2:
-      this->ReceiveItem1718BasicList(&g_gameModePacketBuffer[0]);
+      this->ReceivePcPurchaseItemList2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_SELL_ITEMLIST:
-      this->ReceiveItem1718IndexList(&g_gameModePacketBuffer[0]);
+      this->ReceivePcSellItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_PURCHASE_RESULT:
-      this->ReceiveItem1718Result(&g_gameModePacketBuffer[0]);
+      this->ReceivePcPurchaseResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_SELL_RESULT:
       this->ReceiveSellResult(&g_gameModePacketBuffer[0]);
@@ -27186,10 +27186,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveNpcMarketItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NPC_MARKET_OPEN2:
-      this->ReceiveItem1718List(&g_gameModePacketBuffer[0]);
+      this->ReceiveNpcMarketItemList2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NPC_MARKET_PURCHASE_RESULT_V2:
-      this->ReceiveParaResultList(&g_gameModePacketBuffer[0]);
+      this->ReceiveNpcMarketPurchaseResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NPC_BARTER_MARKET_ITEMINFO:
       this->ReceiveBarterMarketItemInfo(&g_gameModePacketBuffer[0]);
@@ -27207,7 +27207,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveWhisperFilterResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SETTING_WHISPER_PC2:
-      this->ReceiveNamedResultNotice(&g_gameModePacketBuffer[0]);
+      this->ReceiveNamedWhisperFilterResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SETTING_WHISPER_STATE:
       this->ReceiveWhisperSettingResult(&g_gameModePacketBuffer[0]);
@@ -27219,7 +27219,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveChatRoomCreateAck(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ROOM_NEWENTRY:
-      this->ReceiveActorMessage32(&g_gameModePacketBuffer[0]);
+      this->ReceiveChatRoomEntry(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_DESTROY_ROOM:
       this->ReceiveDestroyRoom(&g_gameModePacketBuffer[0]);
@@ -27240,7 +27240,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveChatRoomEntryFailure(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CHANGE_CHATROOM:
-      this->ReceiveActorMessage34(&g_gameModePacketBuffer[0]);
+      this->ReceiveChatRoomChange(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REQ_EXCHANGE_ITEM:
       this->ReceiveExchangeItemRequest(&g_gameModePacketBuffer[0]);
@@ -27317,7 +27317,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ACK_REQ_JOIN_GROUP:
     case ID_ZC_PARTY_JOIN_REQ_ACK:
-      this->ReceiveNamedActionResult(&g_gameModePacketBuffer[0]);
+      this->ReceivePartyJoinReply(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REQ_JOIN_GROUP:
     case ID_ZC_PARTY_JOIN_REQ:
@@ -27388,7 +27388,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->LoadCooldownSnapshot(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PROGRESS:
-      this->ReceivePlayerMessage82(&g_gameModePacketBuffer[0]);
+      this->ReceiveProgress(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PROGRESS_ACTOR:
       this->ReceiveActorProgress(&g_gameModePacketBuffer[0]);
@@ -27397,7 +27397,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveProgressCancel(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_BATTLEFIELD_CHAT:
-      this->ReceiveActorBroadcastText(&g_gameModePacketBuffer[0]);
+      this->ReceiveBattlefieldChat(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_BATTLEFIELD_NOTIFY_POINT:
       this->ReceiveBattlefieldPoint(&g_gameModePacketBuffer[0]);
@@ -27412,7 +27412,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveNotifyHpToGroupmR2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_STARSKILL:
-      this->ReceiveSpecialBroadcast(&g_gameModePacketBuffer[0]);
+      this->ReceiveStarSkill(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_STATUS_GM:
       this->ReceiveStatDump(&g_gameModePacketBuffer[0]);
@@ -27438,7 +27438,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_NOTIFY_HPSP_TO_GROUPM_R2: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_BATTLEFIELD_NOTIFY_HPSP*>(&g_gameModePacketBuffer[0]);
-      this->IgnoreRemovedPacket12(packet->aid,
+      this->IgnorePartyMemberHpSp(packet->aid,
                                   packet->hp, packet->maxHp,
                                   packet->sp, packet->maxSp);
       break;
@@ -27520,7 +27520,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveMsgSkill(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SKILLMSG:
-      this->ReceiveStatusNotice(&g_gameModePacketBuffer[0]);
+      this->ReceiveSkillMessage(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_BABYMSG:
       this->ReceiveBabyMessage(&g_gameModePacketBuffer[0]);
@@ -27578,16 +27578,16 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveCartItemCountInfo(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_NORMAL_ITEMLIST:
-      this->ReceiveItem1740ListNormal(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartNormalListOld(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_NORMAL_ITEMLIST2:
-      this->ReceiveItem1740ListCard(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartNormalListOld2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_NORMAL_ITEMLIST3:
-      this->ReceiveItem1740ListCardExpiry(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartNormalListOld3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_EQUIPMENT_ITEMLIST:
-      this->ReceiveItem1740BasicListOld(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartEquipListOld(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CARTOFF:
       this->ReceiveCartOff(&g_gameModePacketBuffer[0]);
@@ -27609,10 +27609,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveCashShopUpdate(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_SCHEDULER_CASHITEM:
-      this->ReceiveTypedItemList(&g_gameModePacketBuffer[0]);
+      this->ReceiveSchedulerCashItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SE_PC_BUY_CASHITEM_RESULT:
-      this->ReceiveRequestResult(&g_gameModePacketBuffer[0]);
+      this->ReceiveCashItemPurchaseResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_OPENSTORE:
       this->ReceiveOpenStoreRequest(&g_gameModePacketBuffer[0]);
@@ -27621,14 +27621,14 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveOpenStoreAck2(reinterpret_cast<const PACKET_ZC_ACK_OPENSTORE2*>(&g_gameModePacketBuffer[0])->result);
       break;
     case ID_ZC_STORE_ENTRY:
-      this->ReceiveActorTitle(&g_gameModePacketBuffer[0]);
+      this->ReceiveVendingStoreEntry(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_DISAPPEAR_ENTRY:
       this->ReceiveDisappearEntry(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_PURCHASE_ITEMLIST_FROMMC:
     case ID_ZC_PC_PURCHASE_ITEMLIST_FROMMC2:
-      this->ReceiveItem1748List(&g_gameModePacketBuffer[0]);
+      this->ReceiveVendingStoreItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_PURCHASE_RESULT_FROMMC:
       this->ReceiveVendingPurchaseResult(&g_gameModePacketBuffer[0]);
@@ -27673,7 +27673,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceivePartyInfoChange(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_COUPLESTATUS:
-      this->ReceiveStatusBonus(&g_gameModePacketBuffer[0]);
+      this->ReceiveCoupleStatus(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_OPEN_EDITDLG:
       this->ReceiveOpenEditDialog(&g_gameModePacketBuffer[0]);
@@ -27766,7 +27766,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveGuildChat(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ALLY_CHAT:
-      this->ReceiveBroadcastText(&g_gameModePacketBuffer[0]);
+      this->ReceiveAllyChat(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REQ_ALLY_GUILD:
       this->ReceiveGuildAllyRequest(&g_gameModePacketBuffer[0]);
@@ -27882,7 +27882,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveAckItemRepair(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_REQMAKINGITEM:
-      this->ReceiveItemEffectResult(&g_gameModePacketBuffer[0]);
+      this->ReceiveItemMakingResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_TALKBOX_CHATCONTENTS:
       this->ReceiveTalkboxChatContents(&g_gameModePacketBuffer[0]);
@@ -27915,7 +27915,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveMapPropertyNotice(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_RANKING:
-      this->ReceiveEffectNumber(&g_gameModePacketBuffer[0]);
+      this->ReceiveActorRanking(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_EFFECT:
       this->ReceivePartyMemberEffect(&g_gameModePacketBuffer[0]);
@@ -27924,10 +27924,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveNotifyEffect(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_EFFECT3:
-      this->ReceiveActorStatusValuePacket(&g_gameModePacketBuffer[0]);
+      this->ReceiveNotifyEffect3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_EFFECT4:
-      this->ReceiveActorStatusValuePacket2(&g_gameModePacketBuffer[0]);
+      this->ReceiveNotifyEffect4(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_START_CAPTURE:
       this->Zc_Start_Capture(&g_gameModePacketBuffer[0]);
@@ -28003,16 +28003,16 @@ void CGameMode::ProcessIncomingPackets() {
       this->ApplyAdditionalSkillPacket(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ADD_ITEM_TO_STORE2:
-      this->ReceiveItem1738Add(&g_gameModePacketBuffer[0]);
+      this->ReceiveStorageItemAdd2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ADD_ITEM_TO_CART2:
-      this->ReceiveItem1740Add(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartItemAdd2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ADD_ITEM_TO_STORE3:
-      this->ReceiveItem1738AddOptions(&g_gameModePacketBuffer[0]);
+      this->ReceiveStorageItemAdd3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ADD_ITEM_TO_CART3:
-      this->ReceiveItem1740AddOptions(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartItemAdd3(&g_gameModePacketBuffer[0]);
       break;
     case ID_SC_ACK_ENCRYPTION:
       this->ReceiveEncryptionAck(&g_gameModePacketBuffer[0]);
@@ -28197,10 +28197,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveHuntingList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PCBANG_EFFECT:
-      this->ReceiveBroadcastBalloonNotice(&g_gameModePacketBuffer[0]);
+      this->ReceivePcBangEffect(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_CASH_POINT_ITEMLIST:
-      this->ReceivePendingItem1718List(&g_gameModePacketBuffer[0]);
+      this->ReceiveCashPointItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_CASH_POINT_UPDATE:
       this->ReceiveCashPointUpdate(&g_gameModePacketBuffer[0]);
@@ -28218,13 +28218,13 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveBookOpen(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_EQUIPMENT_ITEMLIST2:
-      this->ReceiveEquipItemList34(&g_gameModePacketBuffer[0]);
+      this->ReceiveEquipItemListOld2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_STORE_EQUIPMENT_ITEMLIST2:
       this->ReceiveStorageEquipList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_EQUIPMENT_ITEMLIST2:
-      this->ReceiveItem1740BasicList(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartEquipListOld2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CASH_TIME_COUNTER:
       this->ReceiveRentalItemTime(&g_gameModePacketBuffer[0]);
@@ -28236,13 +28236,13 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveItemPickupAck2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_EQUIPMENT_ITEMLIST3:
-      this->ReceiveEquipItemList38(&g_gameModePacketBuffer[0]);
+      this->ReceiveEquipItemListOld3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_STORE_EQUIPMENT_ITEMLIST3:
       this->ReceiveStorageEquipList2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_EQUIPMENT_ITEMLIST3:
-      this->ReceiveItem1740BasicListBind(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartEquipListOld3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ITEM_PICKUP_ACK3:
       this->ReceiveItemPickupAck3(&g_gameModePacketBuffer[0]);
@@ -28412,28 +28412,28 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceivePartyBookingUpdate(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_EL_INIT:
-      this->ReceiveActorStatusBlock(&g_gameModePacketBuffer[0]);
+      this->ReceiveElementalInfo(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_EL_PAR_CHANGE:
-      this->ReceiveActorStatusUpdate(&g_gameModePacketBuffer[0]);
+      this->ReceiveElementalProperty(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_BROADCAST4:
       this->ReceiveColoredNotice(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_OPEN_BUYING_STORE:
-      this->ReceiveOpenStore(&g_gameModePacketBuffer[0]);
+      this->ReceiveBuyingStoreOpen(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_FAILED_OPEN_BUYING_STORE_TO_BUYER:
       this->ReceiveBuyingStoreOpenResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_MYITEMLIST_BUYING_STORE:
-      this->ReceiveItem1758List(&g_gameModePacketBuffer[0]);
+      this->ReceiveOpenedBuyingStoreItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_BUYING_STORE_ENTRY:
-      this->ReceiveActorText(&g_gameModePacketBuffer[0]);
+      this->ReceiveBuyingStoreEntry(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_DISAPPEAR_BUYING_STORE_ENTRY:
-      this->ReceiveActorSignal(&g_gameModePacketBuffer[0]);
+      this->ReceiveBuyingStoreDisappear(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_ITEMLIST_BUYING_STORE:
       this->ReceiveBuyingStoreItemList(&g_gameModePacketBuffer[0]);
@@ -28457,7 +28457,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveSearchStoreItemsOld(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SEARCH_STORE_INFO_FAILED:
-      this->ReceiveWindow181Message(&g_gameModePacketBuffer[0]);
+      this->ReceiveSearchStoreFailure(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_OPEN_SEARCH_STORE_INFO:
       this->ReceiveSearchStoreOpen(&g_gameModePacketBuffer[0]);
@@ -28496,7 +28496,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveItemNameListNotice(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SHOWSCRIPT:
-      this->ReceiveActorMessage7(&g_gameModePacketBuffer[0]);
+      this->ReceiveShowScript(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REASSEMBLY_AUTH77: {
       std::uint16_t packet[1] = {0};
@@ -28533,7 +28533,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveActorCharm(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CLEAR_DIALOG:
-      this->RefreshWindow16(&g_gameModePacketBuffer[0]);
+      this->ClearSayDialog(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_ENTRY_QUEUE_APPLY:
       g_entryQueueMgr->OnApplyResult(reinterpret_cast<const EntryQueueApplyResult *>(&g_gameModePacketBuffer[0]));
@@ -28677,10 +28677,10 @@ void CGameMode::ProcessIncomingPackets() {
       SendPacketHeader2(ID_CZ_REASSEMBLY_AUTH71);
       break;
     case ID_ZC_MERGE_ITEM_OPEN:
-      this->ReceiveWindow227Entries(&g_gameModePacketBuffer[0]);
+      this->ReceiveMergeItemList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_MERGE_ITEM:
-      this->ReceiveWindow227Result(&g_gameModePacketBuffer[0]);
+      this->ReceiveMergeItemResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_MOVEENTRY11:
       this->ReceiveActorMoveEntryBody(&g_gameModePacketBuffer[0]);
@@ -28710,13 +28710,13 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveActorStateEntryLegacy(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_HP_INFO:
-      this->ReceiveActorInt64Pair(&g_gameModePacketBuffer[0]);
+      this->ReceiveMonsterHp(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_HP_INFO_TINY:
-      this->ReceiveActorInt8(&g_gameModePacketBuffer[0]);
+      this->ReceiveMonsterHpTiny(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SELECTCART:
-      this->ReceiveWindow95Data(&g_gameModePacketBuffer[0]);
+      this->ReceiveSelectCartList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_MSG_STATE_CHANGE3:
       this->ReceiveStatusChangeEffect2(&g_gameModePacketBuffer[0]);
@@ -28765,10 +28765,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveInventoryEquipList2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_ITEMLIST_NORMAL_V5:
-      this->ReceiveItem1740List(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartNormalList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_ITEMLIST_EQUIP_V5:
-      this->ReceiveItem1740EquipList(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartEquipList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_STORE_ITEMLIST_NORMAL_V5:
       this->ReceiveStorageNormalList2(&g_gameModePacketBuffer[0]);
@@ -28780,10 +28780,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveStorageEquipList5(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_CART_ITEMLIST_EQUIP_V6:
-      this->ReceiveItem1740EquipListOptions(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartEquipListOptions(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_GUILDSTORAGE_ITEMLIST_EQUIP_V6:
-      this->ReceiveItem1738EquipListOptions(&g_gameModePacketBuffer[0]);
+      this->ReceiveGuildStorageEquipListOptions(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_WEAR_EQUIP_V5: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_WEAR_EQUIP_V5*>(&g_gameModePacketBuffer[0]);
@@ -28834,10 +28834,10 @@ void CGameMode::ProcessIncomingPackets() {
       ReceiveGuildStorageOpenAck(reinterpret_cast<const PACKET_ZC_ACK_OPEN_GUILD_STORAGE *>(&g_gameModePacketBuffer[0]));
       break;
     case ID_ZC_GUILDSTORAGE_ITEMLIST_NORMAL_V5:
-      this->ReceiveItem1738NormalList(&g_gameModePacketBuffer[0]);
+      this->ReceiveGuildStorageNormalList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_GUILDSTORAGE_ITEMLIST_EQUIP_V5:
-      this->ReceiveItem1738EquipList(&g_gameModePacketBuffer[0]);
+      this->ReceiveGuildStorageEquipList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_CLOSE_GUILD_STORAGE:
       ReceiveStorageClose(reinterpret_cast<const AchievementStatePacket *>(&g_gameModePacketBuffer[0]));
@@ -28854,7 +28854,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_DRESSROOM_OPEN:
-      this->EnsureWindow259(&g_gameModePacketBuffer[0]);
+      this->OpenSecondCostumeWindow(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_NOTIFY_UNREAD_RODEX:
       this->ReceiveMailboxAvailability(&g_gameModePacketBuffer[0]);
@@ -28963,7 +28963,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveSimulationResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_EQUIPMENT_EFFECT:
-      this->ReceiveStatusChangeList(&g_gameModePacketBuffer[0]);
+      this->ReceiveEquipmentEffect(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_UPDATE_CARDSLOT:
       this->ReceiveEquipCardChange(&g_gameModePacketBuffer[0]);
@@ -29061,7 +29061,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ACK_CREATE_ASSISTANT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_CREATE_ASSISTANT*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveStoreResult(packet->result, packet->type);
+      this->ReceiveStoreAssistantResult(packet->result, packet->type);
       break;
     }
     case ID_ZC_STORE_ASSISTANT_ENTRY: {
@@ -29092,7 +29092,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_STORE_ASSISTANT_DISAPPEAR: {
       const auto* packet = reinterpret_cast<const DispelPacket*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveItemDisappear(packet->aid);
+      this->ReceiveStoreAssistantDisappear(packet->aid);
       break;
     }
     case ID_ZC_ITEMLIST_FROM_ASSISTANT_VENDING: {
@@ -29152,12 +29152,12 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_CONFIG_NOTIFY2: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_CONFIG_NOTIFY2*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveFeedConfig(packet->type, packet->flag);
+      this->ReceiveConfigNotify2(packet->type, packet->flag);
       break;
     }
     case ID_ZC_CONFIG_NOTIFY3: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_CONFIG_NOTIFY3*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveFeedConfig2(packet->type, packet->flag, packet->value);
+      this->ReceiveConfigNotify3(packet->type, packet->flag, packet->value);
       break;
     }
     case ID_ZC_ADD_EXCHANGE_ITEM4:
@@ -29199,13 +29199,13 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_NPC_MARKETGEAR_OPEN: {
       const auto* packet = reinterpret_cast<const PacketLengthHeader*>(&g_gameModePacketBuffer[0]);
-      ReceiveTradeItems(static_cast<unsigned int>(packet->length - 4) / sizeof(TradeItemRecord),
+      ReceiveMarketGearItemList(static_cast<unsigned int>(packet->length - 4) / sizeof(TradeItemRecord),
                         reinterpret_cast<const TradeItemRecord*>(packet + 1));
       break;
     }
     case ID_ZC_NPC_MARKETGEAR_PURCHASE_RESULT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_SPLIT_SEND_ITEMLIST_NORMAL*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveParaItemResult(packet->type,
+      this->ReceiveMarketGearPurchaseResult(packet->type,
                                   static_cast<unsigned int>(packet->length - 5) / 29,
                                   reinterpret_cast<const unsigned char*>(packet + 1));
       break;
@@ -29229,7 +29229,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceivePartyJobLevel(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SYNC_ATTACKED_POS:
-      this->ReceivePlayerRouteClear(&g_gameModePacketBuffer[0]);
+      this->ReceiveSyncAttackedPosition(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_RANDOM_UPGRADE_ITEM_UI_OPEN: {
       const auto* packet = reinterpret_cast<const ValuePacket*>(&g_gameModePacketBuffer[0]);
@@ -29249,16 +29249,16 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     }
     case ID_ZC_WARPLIST2:
-      this->ReceiveChatEntries(&g_gameModePacketBuffer[0]);
+      this->ReceiveWarpList2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_SHOW_WARPLIST:
-      this->ReceiveWindow308TextEntries(&g_gameModePacketBuffer[0]);
+      this->ReceiveShowWarpList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_ALL_RODEX_LIST:
       this->ReceiveRodexMailList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_FAILED_ALL_RODEX_LIST:
-      this->IgnoreRemovedPacket6();
+      this->IgnoreRodexListFailure();
       break;
     case ID_ZC_LONGLONGPAR_CHANGE:
       this->ReceiveLongParChange(&g_gameModePacketBuffer[0]);
@@ -29280,7 +29280,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_CONFIG_NOTIFY4: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_CONFIG_NOTIFY4*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveFeedConfig3(packet->type, packet->flag, packet->value, packet->option);
+      this->ReceiveConfigNotify4(packet->type, packet->flag, packet->value, packet->option);
       break;
     }
     case ID_ZC_ITEM_FALL_ENTRY5:
@@ -29311,7 +29311,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_UI_OPEN_V2: {
       const auto* packet = reinterpret_cast<const FeedResultPacket*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveServiceRequest(packet->result, packet->itemId);
+      this->ReceiveUiOpen2(packet->result, packet->itemId);
       break;
     }
     case ID_ZC_SET_CLAIRVOYANCE: {
@@ -29321,7 +29321,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ACK_CHECK_ATTENDANCE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_CHECK_ATTENDANCE*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveWindow328Result(packet->result, packet->count);
+      this->ReceiveAttendanceCheckResult(packet->result, packet->count);
       break;
     }
     case ID_ZC_ACK_REQNAME_BYGID2:
@@ -29332,7 +29332,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_AUTOSPELLLIST2: {
       const auto* packet = reinterpret_cast<const PacketLengthHeader*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveWindow99Values((static_cast<unsigned int>(packet->length - 4) >> 2),
+      this->ReceiveAutoSpellList2((static_cast<unsigned int>(packet->length - 4) >> 2),
                                   reinterpret_cast<const int*>(packet + 1));
       break;
     }
@@ -29436,19 +29436,19 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ADD_ACCOUNT_LIMTIED_SALE_ITEM: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ADD_ACCOUNT_LIMTIED_SALE_ITEM*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveWindow154Result(packet->result);
+      this->ReceiveAccountLimitedSaleAddResult(packet->result);
       break;
     }
     case ID_ZC_DEL_ACCOUNT_LIMTIED_SALE_ITEM: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DEL_ACCOUNT_LIMTIED_SALE_ITEM*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveWindow154Close(packet->result);
+      this->ReceiveAccountLimitedSaleDeleteResult(packet->result);
       break;
     }
     case ID_ZC_GET_ACCOUNT_LIMTIED_SALE_LIST:
-      this->ReceiveItem1784List(&g_gameModePacketBuffer[0]);
+      this->ReceiveAccountLimitedSaleList(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_OPEN_ACCOUNT_LIMTIED_SALE_TOOL:
-      this->OpenWindow154();
+      this->OpenAccountLimitedToolWindow();
       break;
     case ID_ZC_CLOSE_ACCOUNT_LIMTIED_SALE_TOOL:
       this->CloseAccountLimitedTool();
@@ -29463,10 +29463,10 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveItemSlotAddGrade(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ADD_ITEM_TO_STORE4:
-      this->ReceiveItem1738AddGrade(&g_gameModePacketBuffer[0]);
+      this->ReceiveStorageItemAdd4(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ADD_ITEM_TO_CART4:
-      this->ReceiveItem1740AddGrade(&g_gameModePacketBuffer[0]);
+      this->ReceiveCartItemAdd4(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_GRADE_ENCHANT_MATERIAL_LIST:
       this->ReceiveGradeEnchantInfo(&g_gameModePacketBuffer[0]);
@@ -29478,16 +29478,16 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveGradeEnchantBroadcast(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_REPAIRITEMLIST2:
-      this->ReceiveWindow107List(&g_gameModePacketBuffer[0]);
+      this->ReceiveRepairItemList2(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ITEM_PICKUP_PARTY2:
       this->ReceivePartyItemPickup(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_PURCHASE_ITEMLIST_FROMMC4:
-      this->ReceiveItem1748List2(&g_gameModePacketBuffer[0]);
+      this->ReceiveVendingStoreItemList4(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_PC_PURCHASE_MYITEMLIST3:
-      this->ReceiveItem1758StoreList(&g_gameModePacketBuffer[0]);
+      this->ReceiveOpenedVendingItemList3(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ABR_INIT:
       this->ReceiveSummonHpInit(&g_gameModePacketBuffer[0]);
@@ -29497,7 +29497,7 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_TARGET_SPIRITS: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_TARGET_SPIRITS*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveActorStateValue(packet->aid,
+      this->ReceiveTargetSpirits(packet->aid,
                                    packet->targetId,
                                    packet->amount);
       break;
@@ -29531,7 +29531,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_ITEM_REFORM_ACK: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ITEM_REFORM_ACK*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveWindow348Result(packet->result, packet->index);
+      this->ReceiveItemReformResult(packet->result, packet->index);
       break;
     }
     case ID_ZC_SET_USERCONFIG_ACK: {
@@ -29569,28 +29569,28 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_DIALOG_TEXT_ALIGN: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DIALOG_TEXT_ALIGN*>(&g_gameModePacketBuffer[0]);
-      this->SetWindow16Align(packet->align);
+      this->SetSayDialogAlign(packet->align);
       break;
     }
     case ID_ZC_DIALOG_WINDOW_SIZE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DIALOG_WINDOW_SIZE*>(&g_gameModePacketBuffer[0]);
-      this->ResizeWindow16(packet->height, packet->width);
+      this->ResizeSayDialog(packet->height, packet->width);
       break;
     }
     case ID_ZC_DIALOG_WINDOW_POS: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DIALOG_WINDOW_POS*>(&g_gameModePacketBuffer[0]);
-      this->MoveWindow16(packet->x, packet->y);
+      this->MoveSayDialog(packet->x, packet->y);
       break;
     }
     case ID_ZC_DIALOG_WINDOW_POS2: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_DIALOG_WINDOW_POS2*>(&g_gameModePacketBuffer[0]);
-      this->PlaceWindow16(packet->x,
+      this->PlaceSayDialog(packet->x,
                           packet->y);
       break;
     }
     case ID_ZC_ACK_TAKEOFF_EQUIP_ALL: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_ACK_TAKEOFF_EQUIP_ALL*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveBasicInfoResult(packet->result);
+      this->ReceiveTakeOffAllEquipResult(packet->result);
       break;
     }
     case ID_ZC_RESULT_DDUKDDAKBOX_TEST:
@@ -29689,12 +29689,12 @@ void CGameMode::ProcessIncomingPackets() {
       break;
     case ID_ZC_RUNE_UI_TOGGLE: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_WINDOW_REQUEST*>(&g_gameModePacketBuffer[0]);
-      this->ToggleWindow169(packet->result);
+      this->ToggleRuneSystemWindow(packet->result);
       break;
     }
     case ID_ZC_RUNE_UI_OPEN_REQUEST: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_WINDOW_REQUEST*>(&g_gameModePacketBuffer[0]);
-      this->RequestWindow169(packet->result);
+      this->RequestRuneSystemWindow(packet->result);
       break;
     }
     case ID_ZC_RUNESET_REWARD_STEPS:
@@ -29708,18 +29708,18 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_CONFIG_NOTIFY5: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_CONFIG_NOTIFY5*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveFeedConfig4(packet->type, packet->flag, packet->value, packet->option,
+      this->ReceiveConfigNotify5(packet->type, packet->flag, packet->value, packet->option,
                                packet->remaining);
       break;
     }
     case ID_ZC_PET_INFO_ALERT: {
       const auto* packet = reinterpret_cast<const ValuePacket*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveToggle128(packet->value);
+      this->ReceivePetInfoAlert(packet->value);
       break;
     }
     case ID_ZC_MACRO_REPORT_USER_RESULT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_NAMED_RESULT*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveNamedResult(packet->aid, packet->name,
+      this->ReceiveMacroReportResult(packet->aid, packet->name,
                                packet->result);
       break;
     }
@@ -29731,7 +29731,7 @@ void CGameMode::ProcessIncomingPackets() {
     }
     case ID_ZC_SELLING_SLOT_RESULT: {
       const auto* packet = reinterpret_cast<const PACKET_ZC_RESULT_NOTICE*>(&g_gameModePacketBuffer[0]);
-      this->ReceiveResultNotice(packet->result);
+      this->ReceiveSellingSlotResult(packet->result);
       break;
     }
     case ID_ZC_GM_CHECKER: {
@@ -29749,7 +29749,7 @@ void CGameMode::ProcessIncomingPackets() {
       this->ReceiveDebuffRemovalResult(&g_gameModePacketBuffer[0]);
       break;
     case ID_ZC_ACK_DEBUFF_REMOVE_RESULT:
-      this->ReceiveResultNotice4327(&g_gameModePacketBuffer[0]);
+      this->ReceivePartyPenaltyResult(&g_gameModePacketBuffer[0]);
       break;
     default:
       GetRagConnection().ResetQueue();

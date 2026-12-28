@@ -152,7 +152,7 @@ __forceinline void UITextViewer::Activate(UITextButton* button, int id) {
   case LINE_SEGMENT_QUEST:
     if (button) {
       const int value = std::atoi(button->GetLine(0).c_str());
-      static_cast<CGameMode*>(g_modeMgr.GetGameMode())->ReceiveServiceRequest(6, value);
+      static_cast<CGameMode*>(g_modeMgr.GetGameMode())->ReceiveUiOpen2(6, value);
     }
 
     break;

@@ -1969,7 +1969,7 @@ bool CTagMgr::HasUnownedItemLink(std::string text) {
         continue;
       }
     }
-    if (!(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.HasItemId(itemId) || g_session.HasItem1740Number(itemId))) {
+    if (!(g_session.LookupClientItem(itemId, 0).itemIndex > 0 || g_session.HasItemId(itemId) || g_session.HasMerchantShopItemId(itemId))) {
       g_windowMgr.SendNotice(UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(LookupMessage(MSI_MSG_IS_ILLEGAL_TAG_MSG)), 0xFF, 0, 0, 0);
       break;
     }
@@ -2059,7 +2059,7 @@ void RequestTextButtonService(UITextButton* button) {
   }
 
   const int value = std::atoi(button->GetLine(0).c_str());
-  g_modeMgr.GetGameMode()->ReceiveServiceRequest(6, value);
+  g_modeMgr.GetGameMode()->ReceiveUiOpen2(6, value);
 }
 
 // OFFSET: 0x00909D20

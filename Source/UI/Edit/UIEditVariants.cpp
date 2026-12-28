@@ -617,7 +617,7 @@ void UIEditCtrl3::PaintText() {
     }
 
     const DWORD now = timeGetTime();
-    if ((now / 500 & 1) == 0 && (!g_windowMgr.IsHoverOnWindow01C8Button() || g_windowMgr.inputSuggestionsEnabled)) {
+    if ((now / 500 & 1) == 0 && (!g_windowMgr.IsHoverOnChatEdit() || g_windowMgr.inputSuggestionsEnabled)) {
       this->DrawTextAt(x - 2 + caretX, (wrapped - first + this->textY) * lineHeight, caret_pipe, 0, 0, 12, color, 0, 0);
 
       if (this->manualScroll == 0) {

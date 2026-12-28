@@ -7232,7 +7232,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
       ITEM_INFO item;
       item.Assign(drag);
       item.bindOnEquip = static_cast<std::uint16_t>(this->m_dragTab);
-      g_session.MergeItem1720ByName(item);
+      g_session.MergePurchaseItemByName(item);
       this->m_totalPrice += item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() >= 4 && g_session.GetNumPurchaseItems() < 8) {
         if (g_session.GetNumPurchaseItems() == 4) {
@@ -7251,7 +7251,7 @@ int UInCashWnd::SendMsg(UIWindow* sender, int message, std::intptr_t argument1, 
     case DRAG_ITEM_PURCHASE_CART: {
       ITEM_INFO item;
       item.Assign(drag);
-      g_session.RemoveItem1720ByName(item);
+      g_session.RemovePurchaseItemByName(item);
       this->m_totalPrice -= item.realPrice * item.quantity;
       if (g_session.GetNumPurchaseItems() == 3) {
         this->m_firstOther = 0;
@@ -10898,7 +10898,7 @@ void UInCashWnd::OnLBtnDblClk(int x, int y) {
 
   g_modeMgr.GetGameMode();
   this->m_selected = ~this->m_selected;
-  g_session.RemoveItem1720ByName(item);
+  g_session.RemovePurchaseItemByName(item);
   this->m_totalPrice -= item.realPrice * item.quantity;
   this->m_otherItems.erase(this->m_otherItems.begin(), this->m_otherItems.end());
 

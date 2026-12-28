@@ -82,8 +82,8 @@ void UIMerchantShopMakeWnd::Refresh() {
     }
   }
 
-  g_session.RefreshItem1768Window(this->mode != 0, 0);
-  g_session.RefreshItem1750Window(this->mode);
+  g_session.RefreshMerchantShopMakeWindow(this->mode != 0, 0);
+  g_session.RefreshMerchantMirrorItemWindow(this->mode);
   UIBasicButton* button = this->actionButton;
   button->SetDisabled(0);
   button->Invalidate();
