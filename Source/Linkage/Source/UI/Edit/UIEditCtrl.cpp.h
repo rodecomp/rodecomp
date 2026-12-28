@@ -1,5 +1,15 @@
 #pragma once
 #include <string>
+#include "Contents/Items/ItemInfo.h"
+#include "UI/RuneSystem/UIRuneSystemWnd.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+#include "UI/Items/UIEquipmentPropertiesWnd.h"
+#include "UI/Replay/UISelectReplayDataWnd.h"
+#include "UI/Replay/UIReplayListBox.h"
+#include "Resource/Bitmap/EmblemResource.h"
+#include "Contents/Actors/ActorNameCard.h"
+#include "UI/Text/UINameBalloonText.h"
+#include "UI/Text/UIBalloonText.h"
 #include <xmemory>
 template <>
 template <>

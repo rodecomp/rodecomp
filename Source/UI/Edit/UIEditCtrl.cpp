@@ -1,3 +1,13 @@
+#include "Contents/Items/ItemInfo.h"
+#include "UI/RuneSystem/UIRuneSystemWnd.h"
+#include "Contents/Messenger/EquipmentPropertiesMgr.h"
+#include "UI/Items/UIEquipmentPropertiesWnd.h"
+#include "UI/Replay/UISelectReplayDataWnd.h"
+#include "UI/Replay/UIReplayListBox.h"
+#include "Resource/Bitmap/EmblemResource.h"
+#include "Contents/Actors/ActorNameCard.h"
+#include "UI/Text/UINameBalloonText.h"
+#include "UI/Text/UIBalloonText.h"
 #include "Contents/Items/ItemDescription.h"
 #include "UI/Items/ThreadFormatBuffer.h"
 #include "Network/Packets/InventoryTabPacket.h"
@@ -2228,4 +2238,251 @@ int UIParaItemShopWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, s
   }
 
   return 0;
+}
+
+// INLINED
+static int LargerHeight(std::size_t imageHeight, std::size_t textHeight) {
+  return static_cast<int>(textHeight < imageHeight ? imageHeight : textHeight);
+}
+
+// OFFSET: 0x00865EB0
+// FUNCTION: fn_10940
+void UINameBalloonText::SetName(const CActorNameCard& info, bool stripHash, unsigned char monsterType) {
+  this->m_lines.clear();
+
+  std::string name = info.name;
+  if (stripHash) {
+    const std::size_t hash = name.find('#');
+    if (hash != std::string::npos) {
+      name.resize(hash);
+    }
+  }
+
+  if (g_serviceFlag05) {
+    if (*(info.displayName.begin()+0) != '\0') {
+      this->m_lines.push_back(&*(info.displayName.begin()+0));
+    }
+
+    if (*(info.clanName.begin()+0) == '\0') {
+      this->nameWidth = 0;
+    } else {
+      char position[260];
+      std::memset(position, 0, sizeof(position));
+      strncpy_s(position, sizeof(position), &*(info.clanName.begin()+0), info.clanName.size());
+      if (g_forbiddenWords.Contains(position) == true) {
+        std::string masked = "";
+        g_forbiddenWords.Mask(position, &masked);
+      }
+      this->m_lines.push_back(position);
+    }
+
+    this->m_lines.push_back(&*(name.begin()+0));
+  } else {
+    if (*(info.displayName.begin()+0) != '\0') {
+      this->m_lines.push_back(&*(info.displayName.begin()+0));
+    }
+
+    if (*(info.title.begin()+0) != '\0') {
+      name = static_cast<const std::string&>(FormatOwnedString("[%s] %s", &*(info.title.begin()+0), &*(name.begin()+0)));
+    }
+
+    if (*(info.partyName.begin()+0) == '\0') {
+      this->m_lines.push_back(&*(name.begin()+0));
+    } else {
+      char party[260];
+      std::memset(party, 0, sizeof(party));
+      strncpy_s(party, sizeof(party), &*(info.partyName.begin()+0), info.partyName.size());
+      if (g_forbiddenWords.Contains(party) == true) {
+        std::string masked = "";
+        g_forbiddenWords.Mask(party, &masked);
+      }
+
+      char line[260];
+      std::memset(line, 0, sizeof(line));
+      if (g_serviceType == ServiceKorea) {
+        sprintf_s(line, sizeof(line), "%s『%s』", &*(name.begin()+0), party);
+      } else {
+        sprintf_s(line, sizeof(line), "%s (%s)", &*(name.begin()+0), party);
+      }
+      this->m_lines.push_back(line);
+    }
+
+    if (info.guildName[0] != '\0') {
+      char guild[260];
+      std::memset(guild, 0, sizeof(guild));
+      strncpy_s(guild, sizeof(guild), info.guildName.c_str(), info.guildName.size());
+      if (g_forbiddenWords.Contains(guild) == true) {
+        std::string masked = "";
+        g_forbiddenWords.Mask(guild, &masked);
+      }
+
+      char position[260];
+      std::memset(position, 0, sizeof(position));
+      strncpy_s(position, sizeof(position), info.clanName.c_str(), info.clanName.size());
+      if (g_forbiddenWords.Contains(position) == true) {
+        std::string masked = "";
+        g_forbiddenWords.Mask(position, &masked);
+      }
+
+      char line[260];
+      std::memset(line, 0, sizeof(line));
+      if (g_serviceType == ServiceKorea) {
+        sprintf_s(line, sizeof(line), "%s『%s』", guild, position);
+      } else {
+        sprintf_s(line, sizeof(line), "%s [%s]", guild, position);
+      }
+      this->m_lines.push_back(line);
+    }
+  }
+
+  int width = 32;
+  for (auto line = this->m_lines.begin(); line != this->m_lines.end(); ++line) {
+    const std::string text = *line;
+    const int lineWidth = this->TextWidth(text.c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06, 0) + 8;
+    width = std::max(lineWidth, width);
+  }
+
+  this->nameWidth = width;
+  this->monsterType = monsterType;
+  if (monsterType == MONSTER_BALLOON_NO_ICON || info.groupIconId != 0) {
+    this->Resize(width, static_cast<int>(this->m_lines.size()) * (g_nameBalloonFontHeight + 2) + 6);
+  } else {
+    const char* path = nullptr;
+    if (monsterType == MONSTER_BALLOON_BOSS) {
+      path = "유저인터페이스\\montype_boss.bmp";
+    } else if (monsterType == MONSTER_BALLOON_MVP) {
+      path = "유저인터페이스\\montype_mvp.bmp";
+    }
+
+    if (path) {
+      CBitmapRes* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
+      if (bitmap) {
+        this->Resize(
+          bitmap->image.width + this->nameWidth, LargerHeight(bitmap->image.height, this->m_lines.size() * (g_nameBalloonFontHeight + 2) + 6)
+        );
+      }
+    }
+  }
+
+  this->Invalidate();
+}
+
+// OFFSET: 0x00866DE0
+// FUNCTION: fn_10941
+void UINameBalloonText::AddNameLine(const char* text) {
+  if (this->m_lines.size() != 0 && this->m_lines.front() == text) {
+    return;
+  }
+
+  this->m_lines.clear();
+  this->m_lines.push_back(text);
+  this->nameWidth = std::max(
+    this->TextWidth(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06, 0) + 8, 32
+  );
+  this->Resize(this->nameWidth, g_nameBalloonFontHeight + 8);
+  this->Invalidate();
+}
+
+// OFFSET: 0x00867740
+// FUNCTION: fn_10942
+void UIVerticalNameBalloonText::AddNameLine(const char* text) {
+  if (this->m_lines.size() != 0 && this->m_lines.front() == text) {
+    return;
+  }
+
+  this->m_lines.clear();
+  this->m_lines.push_back(text);
+  const int textHeight = this->VerticalTextHeight(this->m_lines.back().c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06);
+  this->textHeight = std::max(textHeight + 8, 32);
+  this->Resize(g_nameBalloonFontHeight + 8, this->textHeight);
+  this->Invalidate();
+}
+
+// OFFSET: 0x00867000
+// FUNCTION: fn_45651
+void UIVerticalNameBalloonText::SetNameLines(const CActorNameCard& info, bool stripHash) {
+  this->m_lines.clear();
+
+  std::string name = info.name;
+  if (stripHash) {
+    const std::size_t hash = name.find('#');
+    if (hash != std::string::npos) {
+      name.resize(hash);
+    }
+  }
+
+  if (g_serviceFlag05) {
+    if (info.clanName[0] == '\0') {
+      this->textHeight = 0;
+    } else {
+      this->m_lines.push_back(info.clanName.c_str());
+      this->textHeight = std::max(
+        this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
+      );
+    }
+    this->m_lines.push_back(name.c_str());
+    this->textHeight = std::max(
+      this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+    );
+  } else {
+    if (info.partyName[0] == '\0') {
+      this->m_lines.push_back(name.c_str());
+    } else {
+      char line[256];
+      std::sprintf(line, "%s (%s)", name.c_str(), info.partyName.c_str());
+      this->m_lines.push_back(line);
+    }
+    this->textHeight = std::max(
+      this->VerticalTextHeight(this->m_lines.back().c_str(), this->m_lines.back().size(), 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, 32
+    );
+
+    if (info.guildName[0] != '\0') {
+      char line[256];
+      std::sprintf(line, "%s [%s]", info.guildName.c_str(), info.clanName.c_str());
+      this->m_lines.push_back(line);
+      this->textHeight = std::max(
+        this->VerticalTextHeight(this->m_lines.rbegin()->c_str(), 0, 0, g_nameBalloonFontHeight, g_serviceFlag06) + 8, this->textHeight
+      );
+    }
+  }
+
+  this->Resize(this->textHeight, static_cast<int>(this->m_lines.size()) * (g_nameBalloonFontHeight + 2) + 6);
+  this->Invalidate();
+}
+
+// OFFSET: 0x00A0F370
+// FUNCTION: fn_15171
+void CUIEquipmentPropertiesWnd::SetTab(const int& tab) {
+  this->currentTab = tab;
+  std::list<std::string> lines;
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->GetDescriptions(static_cast<int>(this->currentTab), lines);
+
+  if (this->list->data != lines) {
+    auto* listBox = this->list;
+    std::swap(listBox->data, lines);
+    listBox->UpdateScrollBar();
+  }
+}
+
+// OFFSET: 0x0081C510
+// FUNCTION: fn_10207
+void UIRuneSetReWard::OnMouseHover(int, int) {
+  if (!this->m_itemId) {
+    return;
+  }
+
+  ITEM_INFO item;
+  item.SetItemId(this->m_itemId);
+  if (std::string("Unknown Item") == item.DisplayName(0)) {
+    return;
+  }
+
+  item.identified = 1;
+  int x = 0;
+  int y = 0;
+  this->ToScreen(x, y);
+  CMode* tooltip = g_modeMgr.currentMode;
+  if (tooltip) {
+    tooltip->ShowTooltip(item.DisplayName(0).c_str(), x, y - 10, 0xFFFFFF, 0, 1);
+  }
 }
