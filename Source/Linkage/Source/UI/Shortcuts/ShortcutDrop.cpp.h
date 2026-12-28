@@ -1,6 +1,13 @@
 #pragma once
 
 #include "UI/Skill/UINewSkillListWnd.h"
+#include "UI/Window/UIWindowMgr.h"
+#include "UI/Dialogs/UIMessageBoxAutoreturn.h"
+#include "UI/Dialogs/UIMessageBox.h"
+#include "Client/Session/SessionOptionId.h"
+#include "Client/Mode/CLoginMode.h"
+#include "Client/Mode/CGameMode.h"
+#include "Client/Application/ApplicationWindow.h"
 
 #include "Contents/Items/ItemType.h"
 #include "Client/Mode/ModeMessage.h"
