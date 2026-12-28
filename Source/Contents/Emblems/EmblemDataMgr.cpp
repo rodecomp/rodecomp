@@ -38,8 +38,7 @@ bool CEmblemDataMgr::Initialize() {
   }
 
   if (!g_emblemDataMgr->m_enabled) {
-    delete g_emblemDataMgr;
-    g_emblemDataMgr = nullptr;
+    Shutdown();
     return false;
   }
 
