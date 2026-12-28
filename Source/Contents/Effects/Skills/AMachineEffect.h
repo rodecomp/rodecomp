@@ -19,7 +19,7 @@ public:
   void Close() override;
   bool IsAlive() override;
   void PlayAttack();
-  __declspec(noinline) void SetState(int state);
+  void SetState(int state);
 
   /* 00CC */ std::map<int, CEZ2STRParticle*> stateParticles;
   /* 00D4 */ int state;

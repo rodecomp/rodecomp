@@ -117,13 +117,7 @@ bool CAMachineEffect::IsAlive() {
 // OFFSET: 0x006F7070
 // FUNCTION: fn_06855
 void CAMachineEffect::PlayAttack() {
-  CEZ2STRParticle* particle = this->FindStateParticle(A_MACHINE_ATTACK);
-  if (!particle) {
-    return;
-  }
-
-  particle->Restart();
-  this->state = A_MACHINE_ATTACK;
+  this->SetState(A_MACHINE_ATTACK);
 }
 
 // OFFSET: 0x006F70E0
