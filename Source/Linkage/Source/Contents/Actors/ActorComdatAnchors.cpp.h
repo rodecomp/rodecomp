@@ -97,3 +97,6 @@ template std::vector<char>::vector(const std::size_t, const char&, const std::al
 #include <algorithm>
 #include "UI/Shortcuts/ShortcutDropPredicates.h"
 template std::list<CooldownState>::iterator std::list<CooldownState>::erase(std::list<CooldownState>::const_iterator) noexcept;
+
+#include "UI/GameSettings/GameSettingsUI.h"
+template void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectItem(CUIListItem*);

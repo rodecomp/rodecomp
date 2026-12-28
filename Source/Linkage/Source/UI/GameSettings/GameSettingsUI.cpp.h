@@ -73,7 +73,7 @@ inline std::function<void __cdecl(GameSettingsUI::CUIOptionItem *,TALKTYPE const
 template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderAdapterInfo>::SelectItem(CUIListItem*);
 template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderResolutionInfo>::SelectItem(CUIListItem*);
 template void CUIListBoxEx<GameSettingsUI::CUIComboItem, RenderSystemInfo>::SelectItem(CUIListItem*);
-template __declspec(noinline) void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectItem(CUIListItem*);
+extern template void CUIListBoxEx<GameSettingsUI::CUIComboItem, std::string>::SelectItem(CUIListItem*);
 extern template std::list<RenderAdapterInfo>::~list() noexcept;
 extern template std::list<RenderResolutionInfo>::~list() noexcept;
 extern template std::list<RenderSystemInfo>::~list() noexcept;
