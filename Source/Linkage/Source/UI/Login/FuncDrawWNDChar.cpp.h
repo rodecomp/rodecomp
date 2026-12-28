@@ -31,8 +31,8 @@ template __forceinline std::_Tree_temp_node<CharacterResourceMap::_Mybase::_Alno
 
 template __forceinline std::pair<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*, bool>
 std::map<int, SpriteLayerResources>::_Try_emplace<const int&>(const int&);
-template __forceinline std::_Tree<std::_Tmap_traits<int, SpriteLayerResources, std::less<int>, std::allocator<std::pair<const int, SpriteLayerResources>>, false>>::~_Tree() noexcept;
-template __forceinline void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(
+template std::_Tree<std::_Tmap_traits<int, SpriteLayerResources, std::less<int>, std::allocator<std::pair<const int, SpriteLayerResources>>, false>>::~_Tree() noexcept;
+template void std::_Tree_val<std::_Tree_simple_types<std::pair<const int, SpriteLayerResources>>>::_Erase_head(
   std::allocator<std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>>&
 ) noexcept;
 extern template std::_Tree_node<std::pair<const int, SpriteLayerResources>, void*>*
