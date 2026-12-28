@@ -519,14 +519,12 @@ void UIGuildMemberManageWnd::UpdateScroll() {
   this->m_scrollable = range != 0;
   if (range != 0) {
     this->m_scrollBar->SetRange(range, visible, rows);
-    int top = this->m_scrollTop;
+    int& top = this->m_scrollTop;
     if (top < 0) {
-      this->m_scrollTop = 0;
       top = 0;
     }
     const int last = rows - this->m_visibleRows;
     if (top > last) {
-      this->m_scrollTop = last;
       top = last;
     }
     this->m_scrollBar->SetPosition(top);
@@ -552,14 +550,12 @@ void UIGuildPositionManageWnd::UpdateScroll() {
   this->m_scrollable = range != 0;
   if (range != 0) {
     this->m_scrollBar->SetRange(range, visible, rows);
-    int top = this->m_scrollTop;
+    int& top = this->m_scrollTop;
     if (top < 0) {
-      this->m_scrollTop = 0;
       top = 0;
     }
     const int last = rows - this->m_visibleRows;
     if (top > last) {
-      this->m_scrollTop = last;
       top = last;
     }
     this->m_scrollBar->SetPosition(top);
@@ -585,14 +581,12 @@ void UIGuildSkillWnd::UpdateScroll() {
   this->m_scrollable = range != 0;
   if (range != 0) {
     this->m_scrollBar->SetRange(range, visible, rows);
-    int top = this->m_scrollTop;
+    int& top = this->m_scrollTop;
     if (top < 0) {
-      this->m_scrollTop = 0;
       top = 0;
     }
     const int last = rows - this->m_visibleRows;
     if (top > last) {
-      this->m_scrollTop = last;
       top = last;
     }
     this->m_scrollBar->SetPosition(top);
@@ -763,14 +757,12 @@ void UIGuildBanishedMemberWnd::UpdateScroll() {
   this->m_scrollable = range != 0;
   if (range != 0) {
     this->m_scrollBar->SetRange(range, visible, rows);
-    int top = this->m_scrollTop;
+    int& top = this->m_scrollTop;
     if (top < 0) {
-      this->m_scrollTop = 0;
       top = 0;
     }
     const int last = rows - this->m_visibleRows;
     if (top > last) {
-      this->m_scrollTop = last;
       top = last;
     }
     this->m_scrollBar->SetPosition(top);
@@ -884,14 +876,12 @@ void UIGuildTotalInfoWnd::UpdateScroll() {
   this->m_scrollable = range != 0;
   if (range != 0) {
     this->m_scrollBar->SetRange(range, visible, rows);
-    int top = this->m_scrollTop;
+    int& top = this->m_scrollTop;
     if (top < 0) {
-      this->m_scrollTop = 0;
       top = 0;
     }
     const int last = rows - this->m_visibleRows;
     if (top > last) {
-      this->m_scrollTop = last;
       top = last;
     }
     this->m_scrollBar->SetPosition(top);
