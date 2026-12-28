@@ -291,10 +291,7 @@ void UIAchievementWnd::SetTabLabel(int messageId, int group, int sub, bool alway
 void UIAchUpperWnd::OnCreate(int, int) {
   UICustomGageBar* gauge = new (std::nothrow) UICustomGageBar();
   this->levelGauge = gauge;
-  gauge->OnCreate(84, 10);
-  gauge->Resize(84, 10);
-  gauge->value = 0;
-  gauge->maximum = 100;
+  gauge->Create(84, 10, 0, 100);
   this->levelGauge->Move(47, 24);
   gauge = this->levelGauge;
   const char* nextGrade = LookupMessage(MSI_ACHIEVEMENT_NEXT_GRADE);
@@ -303,10 +300,7 @@ void UIAchUpperWnd::OnCreate(int, int) {
 
   gauge = new (std::nothrow) UICustomGageBar();
   this->completionGauge = gauge;
-  gauge->OnCreate(124, 8);
-  gauge->Resize(124, 8);
-  gauge->value = 0;
-  gauge->maximum = 100;
+  gauge->Create(124, 8, 0, 100);
   this->completionGauge->Move(613, 29);
   this->AddChild(this->completionGauge);
 
@@ -357,10 +351,7 @@ void UIAchViewWnd::OnCreate(int, int) {
   for (int index = 0; index < 10; ++index) {
     UICustomGageBar* gauge = new (std::nothrow) UICustomGageBar();
     this->gauges[index] = gauge;
-    gauge->OnCreate(254, 10);
-    gauge->Resize(254, 10);
-    gauge->value = 0;
-    gauge->maximum = 100;
+    gauge->Create(254, 10, 0, 100);
     this->gauges[index]->barColor = 0xC78A71;
     this->gauges[index]->backgroundColor = 0xFFFFFF;
     this->gauges[index]->outerBorderColor = 0xFFFFFF;
@@ -1249,16 +1240,10 @@ void UIAchSummaryWnd::OnCreate(int, int) {
   for (int index = 0; index < this->visibleCount; ++index) {
     UICustomGageBar* gauge = new (std::nothrow) UICustomGageBar();
     if (index == 0) {
-      gauge->OnCreate(558, 10);
-      gauge->Resize(558, 10);
-      gauge->value = 0;
-      gauge->maximum = 100;
+      gauge->Create(558, 10, 0, 100);
       gauge->Move(43, 49);
     } else {
-      gauge->OnCreate(254, 10);
-      gauge->Resize(254, 10);
-      gauge->value = 0;
-      gauge->maximum = 100;
+      gauge->Create(254, 10, 0, 100);
       gauge->Move((index - 1) % 2 * 304 + 43, (index - 1) / 2 * 50 + 123);
     }
     gauge->barColor = 0xC78A71;
