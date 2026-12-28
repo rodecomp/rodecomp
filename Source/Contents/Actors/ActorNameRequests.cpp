@@ -93,3 +93,64 @@ void CActorNameCardHolder::ProcessRequests() {
 bool CActorNameCardHolder::Contains(std::uint32_t id) const {
   return this->cards.end() != this->cards.find(id);
 }
+
+#include <cstring>
+
+#pragma pack(push, 1)
+struct ActorNameCardRecord {
+  /* 0000 */ std::uint32_t id;
+  /* 0004 */ int nameLength;
+};
+
+struct ActorNameStringRecord {
+  /* 0000 */ int length;
+};
+#pragma pack(pop)
+
+// OFFSET: 0x005C05B0
+// FUNCTION: fn_03506
+std::size_t CActorNameCardHolder::Load(const std::vector<unsigned char>& input) {
+  if (input.empty()) {
+    return 0;
+  }
+
+  this->cards.clear();
+  std::size_t offset = 4;
+  int count;
+  std::memcpy(&count, input.data(), sizeof(count));
+  std::string text;
+  for (int index = 0; index < count; ++index) {
+    const int id = reinterpret_cast<const ActorNameCardRecord*>(input.data() + offset)->id;
+    this->cards[id].Reset();
+
+    int length = reinterpret_cast<const ActorNameCardRecord*>(input.data() + offset)->nameLength;
+    offset += sizeof(ActorNameCardRecord);
+    if (length > 0) {
+      this->cards[id].name.assign(reinterpret_cast<const char*>(&input[offset]), length);
+      offset += length;
+    }
+
+    std::memcpy(&length, input.data() + offset, sizeof(length));
+    offset += sizeof(ActorNameStringRecord);
+    if (length > 0) {
+      this->cards[id].partyName.assign(reinterpret_cast<const char*>(&input[offset]), length);
+      offset += length;
+    }
+
+    std::memcpy(&length, &*(input.begin() + offset), sizeof(length));
+    offset += sizeof(ActorNameStringRecord);
+    if (length > 0) {
+      this->cards[id].guildName.assign(reinterpret_cast<const char*>(&input[offset]), length);
+      offset += length;
+    }
+
+    std::memcpy(&length, input.data() + offset, sizeof(length));
+    offset += sizeof(ActorNameStringRecord);
+    if (length > 0) {
+      this->cards[id].clanName.assign(reinterpret_cast<const char*>(&input[offset]), length);
+      offset += length;
+    }
+  }
+
+  return this->cards.size();
+}
