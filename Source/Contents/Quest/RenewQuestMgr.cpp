@@ -576,7 +576,7 @@ void CRenewQuestMgr::AddOngoingQuest(unsigned long id, RenewQuestOngoingInfo& in
   }
 
   this->m_ongoingQuests.erase(id);
-  this->m_ongoingQuests.insert(std::pair<const unsigned long, RenewQuestOngoingInfo>(id, info));
+  this->m_ongoingQuests.insert({id, info});
   g_session.m_hotkeyScript->Call("GetOngoingDescription", "d", id);
   g_session.m_hotkeyScript->Call("GetOngoingRewardInfo", "d", id);
 }
@@ -585,7 +585,7 @@ void CRenewQuestMgr::AddOngoingQuest(unsigned long id, RenewQuestOngoingInfo& in
 // FUNCTION: fn_05452
 void CRenewQuestMgr::AddRecommendedQuest(unsigned long id, const RenewQuestRecommendedInfo& info) {
   this->m_recommendedQuests.erase(id);
-  this->m_recommendedQuests.insert(std::pair<const unsigned long, RenewQuestRecommendedInfo>(id, info));
+  this->m_recommendedQuests.insert({id, info});
 }
 
 // OFFSET: 0x0067AEB0
