@@ -181,3 +181,5 @@ template std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char
 template std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_New_node(std::_Node_type);
 
 template int& std::map<int, int>::operator[](const int&);
+
+template decltype(auto) std::list<unsigned int>::emplace_back<unsigned int&>(unsigned int&);

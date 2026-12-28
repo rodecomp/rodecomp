@@ -2560,7 +2560,7 @@ inline void std::list<MessengerMember>::push_back(const MessengerMember& _Val) {
   _Emplace(_Mypair._Myval2._Myhead, _Val);
 }
 
-template __declspec(noinline) decltype(auto) std::list<unsigned int>::emplace_back<unsigned int&>(unsigned int&);
+extern template decltype(auto) std::list<unsigned int>::emplace_back<unsigned int&>(unsigned int&);
 
 
 template <>
