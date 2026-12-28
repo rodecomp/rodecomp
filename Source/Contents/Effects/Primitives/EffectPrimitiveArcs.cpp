@@ -12,29 +12,8 @@
 #include "Utility/Math/AffineMatrix.h"
 #include "Contents/Actors/GameActor.h"
 
-// GLOBAL: gl_25993
-float g_fireflyGroundOffset = 20.0f;
-
-// GLOBAL: gl_26005
-float g_fireflyArcStep33 = 33.0f;
-
-// GLOBAL: gl_26006
-float g_fireflyArcStep46 = 46.0f;
-
-// GLOBAL: gl_26007
-float g_fireflyArcStep59 = 59.0f;
-
-// GLOBAL: gl_26008
-float g_fireflyArcStep71 = 71.0f;
-
-// GLOBAL: gl_26009
-float g_fireflyArcStep84 = 84.0f;
-
 // GLOBAL: gl_25995
 float g_fireflyModeFive = 5.0f;
-
-// GLOBAL: gl_28558
-float g_fireflyModeTwelve = 12.0f;
 
 // INLINED
 static void ZeroVector(vector3d& v) {
@@ -182,7 +161,7 @@ void CEffectPrim::RenderGroundArc(matrix& wtm) {
       curB.z = this->slots[ec].distance * sine;
       curT.x = this->slots[ec].height[i] * g_cosTable[this->slots[ec].riseAngle] * cosine + curB.x;
       curT.z = this->slots[ec].height[i] * g_cosTable[this->slots[ec].riseAngle] * sine + curB.z;
-      curT.y = g_fireflyModeFive - this->slots[ec].height[i] * g_sinTable[this->slots[ec].riseAngle];
+      curT.y = 5.0f - this->slots[ec].height[i] * g_sinTable[this->slots[ec].riseAngle];
 
       if (i > 0) {
         this->RenderTeiRect(
@@ -236,7 +215,7 @@ void CEffectPrim::RenderGroundArc2(matrix& wtm) {
       curB.z = this->slots[ec].distance * sine;
       curT.x = this->slots[ec].height[i] * g_cosTable[this->slots[ec].riseAngle] * cosine + curB.x;
       curT.z = this->slots[ec].height[i] * g_cosTable[this->slots[ec].riseAngle] * sine + curB.z;
-      curT.y = g_fireflyModeFive - this->slots[ec].height[i] * g_sinTable[this->slots[ec].riseAngle];
+      curT.y = 5.0f - this->slots[ec].height[i] * g_sinTable[this->slots[ec].riseAngle];
 
       if (i > 0) {
         this->RenderTeiRect(
@@ -1017,7 +996,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend1.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep33;
+        remain = dist - 33.0f;
       }
       vector3d bend2;
       if (dist > 46.0f) {
@@ -1026,7 +1005,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend2.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep46;
+        remain = dist - 46.0f;
       }
       vector3d bend3;
       if (dist > 59.0f) {
@@ -1035,7 +1014,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend3.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep59;
+        remain = dist - 59.0f;
       }
       vector3d bend4;
       if (dist > 71.0f) {
@@ -1044,7 +1023,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend4.Set(g_cosTable[dir] * 12.0f, 0.0f, g_sinTable[dir] * 12.0f);
-        remain = dist - g_fireflyArcStep71;
+        remain = dist - 71.0f;
       }
       vector3d bend5;
       if (dist > 84.0f) {
@@ -1053,7 +1032,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend5.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep84;
+        remain = dist - 84.0f;
       }
       if (dist > 20.0f) {
         dir += 5;
@@ -1181,7 +1160,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend1.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep33;
+        remain = dist - 33.0f;
       }
       vector3d bend2;
       if (dist > 46.0f) {
@@ -1190,7 +1169,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend2.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep46;
+        remain = dist - 46.0f;
       }
       vector3d bend3;
       if (dist > 59.0f) {
@@ -1199,7 +1178,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend3.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep59;
+        remain = dist - 59.0f;
       }
       vector3d bend4;
       if (dist > 71.0f) {
@@ -1208,7 +1187,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend4.Set(g_cosTable[dir] * 12.0f, 0.0f, g_sinTable[dir] * 12.0f);
-        remain = dist - g_fireflyArcStep71;
+        remain = dist - 71.0f;
       }
       vector3d bend5;
       if (dist > 84.0f) {
@@ -1217,7 +1196,7 @@ void CEffectPrim::RenderCurvedFanTrail(matrix& wtm) {
           dir -= 360;
         }
         bend5.Set(g_cosTable[dir] * 13.0f, 0.0f, g_sinTable[dir] * 13.0f);
-        remain = dist - g_fireflyArcStep84;
+        remain = dist - 84.0f;
       }
       if (dist > 20.0f) {
         dir += 5;

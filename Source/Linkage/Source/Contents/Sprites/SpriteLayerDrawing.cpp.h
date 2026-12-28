@@ -18,7 +18,6 @@
 #include "Contents/Sprites/SpriteRidingOffset.h"
 #include "Contents/Sprites/SpriteRidingPolicy.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Resource/Sprites/ImfResource.h"
 #include "Resource/Bitmap/PaletteResource.h"

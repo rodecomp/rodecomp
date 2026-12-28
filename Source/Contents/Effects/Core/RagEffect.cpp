@@ -29,7 +29,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotion.h"
 #include "Resource/Effects/EZeffectResource.h"
 #include "Resource/World/TerrainResource.h"
@@ -409,7 +408,7 @@ void CRagEffect::FireSparks() {
   forward.z = z + m[11];
   CEffectPrim& moving = *this->lastPrim;
   moving.deltaPos2.x = forward.x + 0.0f;
-  moving.deltaPos2.y = forward.y - g_projectionDepthOffset;
+  moving.deltaPos2.y = forward.y - 10.0f;
   moving.deltaPos2.z = forward.z + 0.0f;
   this->lastPrim->chCnt = ClampedRandom(25) + 5;
   this->lastPrim->size = static_cast<float>(ClampedRandom(70) + 30) / 100.0f;
@@ -508,13 +507,13 @@ void CRagEffect::FrostDiver(char type) {
     this->lastPrim->slots[0].flag1[0] = 0;
   }
   const int angle = ClampedRandom(360);
-  const float distance = static_cast<float>(ClampedRandom(10) + 5) / g_projectionDepthOffset;
+  const float distance = static_cast<float>(ClampedRandom(10) + 5) / 10.0f;
   const float sine = ClientSine(angle);
   const float cosine = ClientCosine(angle);
   this->lastPrim->deltaPos2.Set(distance * sine, 30.0f, -distance * cosine);
   this->lastPrim->deltaPos2 += this->deltaPos3;
   this->lastPrim->size = static_cast<float>(ClampedRandom(40) + 60) / 100.0f;
-  this->lastPrim->heightSize = static_cast<float>(ClampedRandom(30) + 150) / g_projectionDepthOffset;
+  this->lastPrim->heightSize = static_cast<float>(ClampedRandom(30) + 150) / 10.0f;
   this->lastPrim->longitude = static_cast<float>(ClampedRandom(360));
   this->lastPrim->latitude = static_cast<float>(ClampedRandom(30) + 75);
   this->lastPrim->transform.MakeXRotation(GetRadian(static_cast<int>(this->lastPrim->latitude)));
@@ -749,7 +748,7 @@ void CRagEffect::Hit1() {
   this->lastPrim->transform.AppendYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
   this->lastPrim->deltaPos2 = {0.0f, -10.0f, 0.0f};
   this->lastPrim->speed = 0.7f;
-  this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+  this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
   this->lastPrim->outerSize = 10.0f;
   this->lastPrim->innerSize = 5.0f;
   this->lastPrim->heightSize = 3.5f;
@@ -772,7 +771,7 @@ void CRagEffect::Hit1() {
     this->lastPrim->deltaPos2 = {this->lastPrim->deltaPos3.x + 0.0f, this->lastPrim->deltaPos3.y - 10.0f, this->lastPrim->deltaPos3.z + 0.0f};
     this->lastPrim->speed = static_cast<float>(ClampedRandom(90) + 60) / 100.0f;
     this->lastPrim->duration = ClampedRandom(24) + 6;
-    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
     this->lastPrim->size = static_cast<float>(ClampedRandom(100) + 60) / 100.0f;
     this->lastPrim->fadeOutCnt = 0;
     this->lastPrim->SetSpriteName("이팩트\\particle1.spr");
@@ -793,7 +792,7 @@ void CRagEffect::Hit1() {
     this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
     this->lastPrim->duration = ClampedRandom(24) + 6;
     this->lastPrim->speed = static_cast<float>(ClampedRandom(90) + 60) / 100.0f;
-    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
     this->lastPrim->gravSpeed = -static_cast<float>(ClampedRandom(90) + 30) / 100.0f;
     this->lastPrim->gravAccel = -(this->lastPrim->gravSpeed / static_cast<float>(this->lastPrim->duration) * 2.0f);
     this->lastPrim->size = static_cast<float>(ClampedRandom(100) + 60) / 100.0f;
@@ -831,7 +830,7 @@ __declspec(safebuffers) void CRagEffect::Hit2(int option) {
     this->lastPrim->longitude = heading;
     this->lastPrim->speed = static_cast<float>(ClampedRandom(45) + 5) / 10.0f;
     CEffectPrim& moving = *this->lastPrim;
-    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * g_depthAverageHalf;
+    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * 0.5f;
     this->lastPrim->widthSize = static_cast<float>(ClampedRandom(15) + 5);
     this->lastPrim->heightSize = static_cast<float>(ClampedRandom(20) + 20);
     CEffectPrim& narrowing = *this->lastPrim;
@@ -885,7 +884,7 @@ void CRagEffect::Hit3() {
   this->lastPrim->deltaPos2 = {0.0f, -10.0f, 0.0f};
   this->lastPrim->speed = 0.7f;
   CEffectPrim& smallRing = *this->lastPrim;
-  smallRing.accel = -(smallRing.speed / static_cast<float>(smallRing.duration)) * g_depthAverageHalf;
+  smallRing.accel = -(smallRing.speed / static_cast<float>(smallRing.duration)) * 0.5f;
   this->lastPrim->outerSize = 1.5f;
   this->lastPrim->innerSize = 1.5f;
   this->lastPrim->heightSpeed = 0.5f;
@@ -903,7 +902,7 @@ void CRagEffect::Hit3() {
   this->lastPrim->deltaPos2 = {0.0f, -10.0f, 0.0f};
   this->lastPrim->speed = 0.7f;
   CEffectPrim& wideRing = *this->lastPrim;
-  wideRing.accel = -(wideRing.speed / static_cast<float>(wideRing.duration)) * g_depthAverageHalf;
+  wideRing.accel = -(wideRing.speed / static_cast<float>(wideRing.duration)) * 0.5f;
   this->lastPrim->outerSize = 4.0f;
   this->lastPrim->innerSize = 1.5f;
   this->lastPrim->heightSpeed = 0.25f;
@@ -925,7 +924,7 @@ void CRagEffect::Hit3() {
     this->lastPrim->speed = static_cast<float>(ClampedRandom(120) + 80) / 100.0f;
     this->lastPrim->duration = ClampedRandom(24) + 6;
     CEffectPrim& braking = *this->lastPrim;
-    braking.accel = -(braking.speed / static_cast<float>(braking.duration)) * g_depthAverageHalf;
+    braking.accel = -(braking.speed / static_cast<float>(braking.duration)) * 0.5f;
     this->lastPrim->size = static_cast<float>(ClampedRandom(100) + 60) / 100.0f;
     CEffectPrim& fading = *this->lastPrim;
     fading.sizeSpeed = -(fading.size / static_cast<float>(fading.duration));
@@ -1796,7 +1795,7 @@ void CRagEffect::Bash() {
   this->lastPrim->radius = 100.0f;
   this->lastPrim->alpha = 0.0f;
   this->lastPrim->maxAlpha = 170.0f;
-  this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / g_effectPrimitiveOuterSpan;
+  this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / 6.0f;
   this->lastPrim->fadeOutCnt = this->lastPrim->duration - 10;
   this->lastPrim->textures = new CTexture*[this->lastPrim->totalTexture];
   this->lastPrim->textures[0] = g_texMgr.Load("effect\\alpha_down.tga", 0, false, true, false);
@@ -2028,7 +2027,7 @@ void CRagEffect::Steal() {
     this->lastPrim->duration = this->duration;
     this->lastPrim->speed = static_cast<float>(ClampedRandom(50) + 50) / 100.0f;
     CEffectPrim& braking = *this->lastPrim;
-    braking.accel = -(braking.speed / static_cast<float>(braking.duration)) * g_depthAverageHalf;
+    braking.accel = -(braking.speed / static_cast<float>(braking.duration)) * 0.5f;
     this->lastPrim->gravSpeed = -static_cast<float>(ClampedRandom(90) + 60) / 100.0f;
     CEffectPrim& falling = *this->lastPrim;
     falling.gravAccel = -(falling.gravSpeed / static_cast<float>(falling.duration)) * 2.0f;
@@ -2304,7 +2303,7 @@ void CRagEffect::PoisonDrip() {
   this->lastPrim->deltaPos2.y = -20.0f;
   this->lastPrim->speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f * -1.0f;
   this->lastPrim->accel =
-    -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
   this->lastPrim->size = static_cast<float>(ClampedRandom(50) + 40) / 100.0f;
   this->lastPrim->rollSpeed = 3.0f;
   this->lastPrim->alpha = 0.0f;
@@ -3076,7 +3075,7 @@ void CRagEffect::WaterBallBurst() {
   this->lastPrim->latitude = 90.0f;
   this->lastPrim->radiusSpeed = 1.75f;
   CEffectPrim& firstRing = *this->lastPrim;
-  firstRing.radiusAccel = -(firstRing.radiusSpeed / static_cast<float>(firstRing.duration)) * g_depthAverageHalf;
+  firstRing.radiusAccel = -(firstRing.radiusSpeed / static_cast<float>(firstRing.duration)) * 0.5f;
   this->lastPrim->innerSize = 12.0f;
   this->lastPrim->alpha = 0.0f;
   this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / 15.0f;
@@ -3089,7 +3088,7 @@ void CRagEffect::WaterBallBurst() {
   this->lastPrim->duration = 30;
   this->lastPrim->radiusSpeed = 1.15f;
   CEffectPrim& droplets = *this->lastPrim;
-  droplets.radiusAccel = -(droplets.radiusSpeed / static_cast<float>(droplets.duration)) * g_depthAverageHalf;
+  droplets.radiusAccel = -(droplets.radiusSpeed / static_cast<float>(droplets.duration)) * 0.5f;
   this->lastPrim->longSpeed = 3.0f;
   this->lastPrim->alpha = 0.0f;
   this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / 15.0f;
@@ -3103,7 +3102,7 @@ void CRagEffect::WaterBallBurst() {
   this->lastPrim->latitude = 90.0f;
   this->lastPrim->radiusSpeed = 1.75f;
   CEffectPrim& secondRing = *this->lastPrim;
-  secondRing.radiusAccel = -(secondRing.radiusSpeed / static_cast<float>(secondRing.duration)) * g_depthAverageHalf;
+  secondRing.radiusAccel = -(secondRing.radiusSpeed / static_cast<float>(secondRing.duration)) * 0.5f;
   this->lastPrim->innerSize = 12.0f;
   this->lastPrim->alpha = 0.0f;
   this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / 15.0f;
@@ -3229,7 +3228,7 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     if (kind == 0 || kind == 10 || kind == 20) {
       this->lastPrim->slots[index].maxHeight = static_cast<float>(index) + 30.0f;
     } else {
-      this->lastPrim->slots[index].maxHeight = static_cast<float>(index) + g_fireflyGroundOffset;
+      this->lastPrim->slots[index].maxHeight = static_cast<float>(index) + 20.0f;
     }
 
     if (kind == 0 || kind == 10) {
@@ -3275,7 +3274,7 @@ void CRagEffect::TexturedFourRing(const char* name, char kind) {
     if (kind == 0 || kind == 10 || kind == 20) {
       this->lastPrim->slots[index].maxHeight = static_cast<float>(index) + 30.0f;
     } else {
-      this->lastPrim->slots[index].maxHeight = static_cast<float>(index) + g_fireflyGroundOffset;
+      this->lastPrim->slots[index].maxHeight = static_cast<float>(index) + 20.0f;
     }
 
     if (kind == 10 || kind == 20) {
@@ -4427,7 +4426,7 @@ void CRagEffect::TexturedSlashCross(const char* name) {
       this->lastPrim->slots[index].vecBNow.z = this->placement.position.z - 5.0f;
     }
 
-    this->lastPrim->slots[index].vecBNow.y = static_cast<float>(ClampedRandom(5)) + (this->placement.position.y - g_projectionDepthOffset);
+    this->lastPrim->slots[index].vecBNow.y = static_cast<float>(ClampedRandom(5)) + (this->placement.position.y - 10.0f);
     this->lastPrim->slots[index].rotStart = static_cast<std::int16_t>(ClampedRandom(360));
     this->lastPrim->slots[index].riseAngle = static_cast<std::int16_t>(index);
     int slot = index;
@@ -8125,7 +8124,7 @@ void CRagEffect::ScatterItemIcons(char kind) {
       terrain->Height(
         this->lastPrim->slots[i].vecBNow.x + this->placement.position.x, this->lastPrim->slots[i].vecBNow.z + this->placement.position.z
       ) -
-      g_fireflyModeFive - static_cast<float>(drop);
+      5.0f - static_cast<float>(drop);
     this->lastPrim->slots[i].vecBNow.x = this->placement.position.x + this->lastPrim->slots[i].vecBNow.x;
     this->lastPrim->slots[i].vecBNow.z = this->placement.position.z + this->lastPrim->slots[i].vecBNow.z;
     this->lastPrim->slots[i].height[0] = static_cast<float>(ClampedRandomAtZero(360));
@@ -8213,7 +8212,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
 
   const float x = this->placement.position.x;
   const float z = this->placement.position.z;
-  const float y = this->placement.position.y - g_fireflyModeFive;
+  const float y = this->placement.position.y - 5.0f;
   for (int i = 0; i < 4; ++i) {
     EffectPrimitiveSlot& slot = particle.slots[i];
     slot.life = 1;
@@ -8221,7 +8220,7 @@ void CRagEffect::TexturedSpinShards(const char* name, char kind) {
     if (kind == 3) {
       slot.distance = static_cast<float>(ClampedRandom(41)) * 0.1f + 1.0f;
     } else {
-      slot.distance = static_cast<float>(ClampedRandom(21)) * 0.1f + g_masterReachDistance;
+      slot.distance = static_cast<float>(ClampedRandom(21)) * 0.1f + 3.0f;
     }
 
     slot.process = 0;
@@ -9493,7 +9492,7 @@ void CRagEffect::NapalmFragments() {
   const float angle = static_cast<float>(ClampedRandomAtZero(360));
   this->lastPrim->deltaPos2.x = ClientSine(static_cast<int>(angle)) * radius;
   this->lastPrim->deltaPos2.y = ClientCosine(static_cast<int>(angle)) * -static_cast<float>(distance);
-  this->lastPrim->deltaPos2.y -= g_fireflyGroundOffset;
+  this->lastPrim->deltaPos2.y -= 20.0f;
   const float size = static_cast<float>(ClampedRandomAtZero(40) + 20);
   this->lastPrim->heightSize = size;
   this->lastPrim->widthSize = size;
@@ -9997,9 +9996,9 @@ void CRagEffect::SkyCloud(char kind) {
                                                              this->lastPrim->slots[index].vecBNow.x + this->placement.position.x,
                                                              this->lastPrim->slots[index].vecBNow.z + this->placement.position.z
                                                            ) -
-                                                           g_fireflyGroundOffset - static_cast<float>(ClampedRandomAtZero(5));
+                                                           20.0f - static_cast<float>(ClampedRandomAtZero(5));
     } else if (kind == 5) {
-      this->lastPrim->slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) + g_fireflyGroundOffset;
+      this->lastPrim->slots[index].vecBNow.y = static_cast<float>(ClampedRandomAtZero(10)) + 20.0f;
       this->lastPrim->slots[index].vecBNow.x = static_cast<float>(ClampedRandomAtZero(300) - 150);
       this->lastPrim->slots[index].vecBNow.z = static_cast<float>(ClampedRandomAtZero(300) - 150);
     } else if (kind == 9 || kind == 15) {
@@ -11573,7 +11572,7 @@ void CRagEffect::HitDark() {
   this->lastPrim->transform.AppendYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
   this->lastPrim->deltaPos2 = {0.0f, -10.0f, 0.0f};
   this->lastPrim->speed = 0.7f;
-  this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+  this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
   this->lastPrim->outerSize = 10.0f;
   this->lastPrim->innerSize = 5.0f;
   this->lastPrim->heightSize = 3.5f;
@@ -11592,7 +11591,7 @@ void CRagEffect::HitDark() {
     this->lastPrim->deltaPos2 = {this->lastPrim->deltaPos3.x + 0.0f, this->lastPrim->deltaPos3.y - 10.0f, this->lastPrim->deltaPos3.z + 0.0f};
     this->lastPrim->speed = static_cast<float>(ClampedRandom(90) + 60) / 100.0f;
     this->lastPrim->duration = ClampedRandom(24) + 6;
-    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
     this->lastPrim->size = static_cast<float>(ClampedRandom(100) + 60) / 100.0f;
     this->lastPrim->red = 20;
     this->lastPrim->green = 20;
@@ -11616,7 +11615,7 @@ void CRagEffect::HitDark() {
     this->lastPrim->transform.MakeYRotation(GetRadian(static_cast<int>(this->lastPrim->longitude)));
     this->lastPrim->duration = ClampedRandom(24) + 6;
     this->lastPrim->speed = static_cast<float>(ClampedRandom(90) + 60) / 100.0f;
-    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    this->lastPrim->accel = -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
     this->lastPrim->gravSpeed = -static_cast<float>(ClampedRandom(90) + 30) / 100.0f;
     this->lastPrim->gravAccel = -(this->lastPrim->gravSpeed / static_cast<float>(this->lastPrim->duration) * 2.0f);
     this->lastPrim->size = static_cast<float>(ClampedRandom(100) + 60) / 100.0f;
@@ -12426,7 +12425,7 @@ void CRagEffect::Detoxication() {
       this->lastPrim->transform.MakeXRotation(GetRadian(90));
       this->lastPrim->speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f;
       this->lastPrim->accel =
-        -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+        -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
       this->lastPrim->size = static_cast<float>(ClampedRandom(50) + 40) / 100.0f;
       this->lastPrim->rollSpeed = 3.0f;
       this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / 10.0f;
@@ -12450,7 +12449,7 @@ void CRagEffect::Detoxication() {
       this->lastPrim->transform.MakeXRotation(GetRadian(90));
       this->lastPrim->speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f;
       this->lastPrim->accel =
-        -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+        -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
       this->lastPrim->size = static_cast<float>(ClampedRandom(50) + 40) / 100.0f;
       this->lastPrim->rollSpeed = 3.0f;
       this->lastPrim->alphaSpeed = this->lastPrim->maxAlpha / 10.0f;
@@ -12486,7 +12485,7 @@ void CRagEffect::EnchantPoison2() {
 
   this->lastPrim->speed = static_cast<float>(ClampedRandom(50) + 30) / 100.0f;
   this->lastPrim->accel =
-    -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
   this->lastPrim->size = static_cast<float>(ClampedRandom(20) + 20) / 100.0f;
   this->lastPrim->rollSpeed = 3.0f;
   this->lastPrim->alpha = 0.0f;
@@ -12523,7 +12522,7 @@ void CRagEffect::PoisonAttack(char flag) {
     this->lastPrim->transform.MakeXRotation(GetRadian(90));
     this->lastPrim->speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f;
     this->lastPrim->accel =
-      -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+      -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
     this->lastPrim->size = static_cast<float>(ClampedRandom(50) + 40) / 170.0f;
     this->lastPrim->rollSpeed = 3.0f;
     this->lastPrim->alpha = 0.0f;
@@ -12551,7 +12550,7 @@ void CRagEffect::PoisonAttack(char flag) {
   this->lastPrim->transform.MakeXRotation(GetRadian(90));
   this->lastPrim->speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f;
   this->lastPrim->accel =
-    -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * g_depthAverageHalf;
+    -(this->lastPrim->speed / static_cast<float>(this->lastPrim->duration)) * 0.5f;
   this->lastPrim->size = static_cast<float>(ClampedRandom(50) + 40) / 100.0f;
   this->lastPrim->rollSpeed = 3.0f;
   this->lastPrim->alpha = 0.0f;
@@ -15713,7 +15712,7 @@ void CRagEffect::LineStreakLayered(short kind) {
       this->lastPrim->slots[i].flag1[0] = static_cast<char>(ClampedRandom(3));
       this->lastPrim->slots[i].height[3] = static_cast<float>(ClampedRandom(21)) * 0.1f + 1.5f;
     } else if (kind < 20) {
-      this->lastPrim->slots[i].maxHeight = static_cast<float>(ClampedRandom(6)) * 0.1f + g_depthAverageHalf;
+      this->lastPrim->slots[i].maxHeight = static_cast<float>(ClampedRandom(6)) * 0.1f + 0.5f;
       this->lastPrim->slots[i].height[2] = static_cast<float>(ClampedRandom(31)) + 40.0f;
       this->lastPrim->slots[i].flag1[0] = static_cast<char>(ClampedRandom(3) + 10);
       this->lastPrim->slots[i].height[3] = static_cast<float>(ClampedRandom(11)) * 0.1f + 1.0f;
@@ -16181,7 +16180,7 @@ void CRagEffect::TexturedGroundRing(const char* name, char flag, float unused1, 
   this->lastPrim->slots[0].maxHeight = 15.0f;
   this->lastPrim->slots[0].rotStart = static_cast<std::int16_t>(ClampedRandomAtZero(360));
   this->lastPrim->slots[0].alphaB = static_cast<std::int16_t>(ClampedRandomAtZero(100));
-  this->lastPrim->slots[0].distance = static_cast<float>(this->stateCnt * 2) + g_depthAverageHalf;
+  this->lastPrim->slots[0].distance = static_cast<float>(this->stateCnt * 2) + 0.5f;
   this->lastPrim->slots[0].vecTNow.x = this->lastPrim->slots[0].distance;
   this->lastPrim->slots[0].distance -= static_cast<float>(rand() % 21) * 0.1f;
   this->lastPrim->slots[0].riseAngle = 80;
@@ -17549,7 +17548,7 @@ void CRagEffect::TorchDust(char kind) {
   float distance = this->param[0];
   EffectPrimitiveSlot& slot = stored()->slots[0];
   if (distance <= 0.0f) {
-    distance = g_fireflyGroundOffset;
+    distance = 20.0f;
   }
   slot.distance = distance;
   stored()->slots[0].vecBPre.y = this->placement.position.y - 10.0f;
@@ -22448,7 +22447,7 @@ void CRagEffect::ReadyPortal() {
     this->lastPrim->transform.MakeXRotation(GetRadian(static_cast<int>(this->lastPrim->latitude)));
     this->lastPrim->radiusSpeed = 1.0f;
     CEffectPrim& ring = *this->lastPrim;
-    ring.radiusAccel = -(ring.radiusSpeed / static_cast<float>(ring.duration)) * g_depthAverageHalf;
+    ring.radiusAccel = -(ring.radiusSpeed / static_cast<float>(ring.duration)) * 0.5f;
     CEffectPrim& fade = *this->lastPrim;
     fade.fadeOutCnt = fade.duration - fade.duration / 2;
     this->lastPrim->InitSegment();
@@ -22662,7 +22661,7 @@ void CRagEffect::TerrainVenomDust() {
     this->lastPrim->transform.MakeXRotation(GetRadian(90));
     this->lastPrim->speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
     CEffectPrim& moving = *this->lastPrim;
-    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * g_depthAverageHalf;
+    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * 0.5f;
     this->lastPrim->size = 0.8f;
     this->lastPrim->rollSpeed = 3.0f;
     this->lastPrim->alpha = 70.0f;
@@ -22792,7 +22791,7 @@ void CRagEffect::VenomDust2() {
     this->lastPrim->transform.MakeXRotation(GetRadian(90));
     this->lastPrim->speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
     CEffectPrim& moving = *this->lastPrim;
-    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * g_depthAverageHalf;
+    moving.accel = -(moving.speed / static_cast<float>(moving.duration)) * 0.5f;
     this->lastPrim->size = 0.8f;
     this->lastPrim->rollSpeed = 3.0f;
     this->lastPrim->alpha = 70.0f;

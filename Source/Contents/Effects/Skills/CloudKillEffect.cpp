@@ -53,7 +53,7 @@ void CCloudKillEffect::AddParticle() {
   rotation.MakeXRotation(GetRadian(90));
   const float speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
   particle->frameDelay = speed;
-  particle->acceleration = -(speed / 10.0f) * g_depthAverageHalf;
+  particle->acceleration = -(speed / 10.0f) * 0.5f;
   particle->scale = 0.8f;
   particle->spin = 3.0f;
   particle->alpha = 70;
@@ -82,7 +82,7 @@ void CCloudKillEffect::AddSprites() {
       particle->origin = origin;
       rotation.MakeXRotation(GetRadian(90));
       const float speed = static_cast<float>(ClampedRandom(30) + 30) / 100.0f;
-      const float acceleration = -(speed / 40.0f) * g_depthAverageHalf;
+      const float acceleration = -(speed / 40.0f) * 0.5f;
       const float scale = static_cast<float>(ClampedRandom(50) + 40) / 170.0f;
       particle->frameDelay = speed;
       particle->acceleration = acceleration;
@@ -196,7 +196,7 @@ void CCloudKillEffect::OnProcess() {
     rotation.MakeXRotation(GetRadian(90));
     const float speed = static_cast<float>(ClampedRandom(20) + 20) / 80.0f;
     particle->frameDelay = speed;
-    particle->acceleration = -(speed / 10.0f) * g_depthAverageHalf;
+    particle->acceleration = -(speed / 10.0f) * 0.5f;
     particle->scale = 0.8f;
     particle->spin = 3.0f;
     particle->alpha = 70;

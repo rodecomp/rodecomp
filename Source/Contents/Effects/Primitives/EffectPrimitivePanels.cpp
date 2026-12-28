@@ -1,35 +1,7 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Map/MapSkyMgr.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Utility/Math/AffineMatrix.h"
-
-// GLOBAL: gl_28560
-float g_foldingRibbonHalfWidth = 32.0f;
-
-// GLOBAL: gl_28549
-float g_effectHoverLowerY = -4.0f;
-
-// GLOBAL: gl_28551
-float g_effectHoverBaseAlpha = 50.0f;
-
-// GLOBAL: gl_26018
-float g_effectHoverUpperY = -0.5f;
-
-// GLOBAL: gl_26019
-float g_effectHoverAlphaScale = -100.0f;
-
-// GLOBAL: gl_26164
-float g_standingPanelHalfWidthNegative = -0.47f;
-
-// GLOBAL: gl_28553
-float g_standingPanelHalfWidthPositive = 0.47f;
-
-// GLOBAL: gl_28554
-float g_standingPanelHeightScale = -0.6f;
-
-// GLOBAL: gl_28555
-float g_standingPanelNegativeZero = -0.0f;
 
 // INLINED
 static vector3d Sum(const vector3d& left, const vector3d& right) {

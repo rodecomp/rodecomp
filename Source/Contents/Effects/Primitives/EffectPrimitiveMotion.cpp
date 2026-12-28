@@ -28,7 +28,6 @@
 #include "Contents/Actors/RenderObjectState.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 #include "Render/Primitives/RenderPrimitive.h"
 
@@ -40,12 +39,6 @@
 #include <string>
 
 #include <timeapi.h>
-
-// GLOBAL: gl_25988
-float g_cameraYawOffset = 90.0f;
-
-// GLOBAL: gl_26027
-float g_effectPrimitiveOuterSpan = 6.0f;
 
 namespace {
   // INLINED
@@ -163,7 +156,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
   }
 
   if ((this->pattern & 0x400u) != 0) {
-    if (g_masterReachDistance >= this->CalcDist(this->master->deltaPos.x, this->master->deltaPos.z)) {
+    if (3.0f >= this->CalcDist(this->master->deltaPos.x, this->master->deltaPos.z)) {
       this->masterReached = 1;
       return false;
     }
@@ -188,7 +181,7 @@ bool CEffectPrim::MoveEffectPrimitive() {
     this->rotTransform.AppendYRotation(GetRadian(static_cast<int>(this->render.angle)));
   } else if ((this->pattern & 0x40u) != 0) {
     const CGameMode* mode = g_modeMgr.GetGameMode();
-    this->longitude = mode->camera->camera.yaw + g_cameraYawOffset;
+    this->longitude = mode->camera->camera.yaw + 90.0f;
     this->roll = mode->camera->camera.pitch;
     this->rotTransform.MakeXRotation(GetRadian(static_cast<int>(this->latitude)));
     this->rotTransform.AppendZRotation(GetRadian(static_cast<int>(this->roll)));
@@ -2563,7 +2556,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
   }
 
   if ((this->pattern & 0x400u) != 0) {
-    if (g_masterReachDistance >= this->CalcDist(this->master->deltaPos.x, this->master->deltaPos.z)) {
+    if (3.0f >= this->CalcDist(this->master->deltaPos.x, this->master->deltaPos.z)) {
       this->masterReached = 1;
       return false;
     }
@@ -2587,7 +2580,7 @@ bool CEffectPrim::Prim3DTextureNoMaster() {
     this->rotTransform.AppendYRotation(GetRadian(static_cast<int>(this->render.angle)));
   } else if ((this->pattern & 0x40u) != 0) {
     const CGameMode* mode = g_modeMgr.GetGameMode();
-    this->longitude = mode->camera->camera.yaw + g_cameraYawOffset;
+    this->longitude = mode->camera->camera.yaw + 90.0f;
     this->roll = mode->camera->camera.pitch;
     this->rotTransform.MakeXRotation(GetRadian(static_cast<int>(this->latitude)));
     this->rotTransform.AppendZRotation(GetRadian(static_cast<int>(this->roll)));
@@ -2765,8 +2758,8 @@ bool CEffectPrim::Prim3DParticleNoMaster() {
 
   if ((this->pattern & 8u) != 0) {
     if (this->stateCnt % this->chCnt == 0) {
-      this->longitude = (this->longitude - g_fireflyModeFive) + static_cast<float>(ClampedRandom(10));
-      this->latitude = (this->latitude - g_fireflyModeFive) + static_cast<float>(ClampedRandom(10));
+      this->longitude = (this->longitude - 5.0f) + static_cast<float>(ClampedRandom(10));
+      this->latitude = (this->latitude - 5.0f) + static_cast<float>(ClampedRandom(10));
       this->transform.MakeXRotation(GetRadian(static_cast<int>(this->latitude)));
       this->transform.AppendYRotation(GetRadian(static_cast<int>(this->longitude)));
       this->chCnt = ClampedRandom(15) + 5;
@@ -4733,7 +4726,7 @@ bool CEffectPrim::PrimFieldFireflies() {
       if (this->slots[index].height[7] == static_cast<float>(FIELD_FIREFLY_TERRAIN_FOG)) {
         this->slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->slots[index].height[0])] * 0.015f;
         this->slots[index].vecBNow.z += g_sinTable[static_cast<int>(this->slots[index].height[2])] * 0.015f;
-      } else if (this->slots[index].height[7] == g_effectIconRadius) {
+      } else if (this->slots[index].height[7] == 4.0f) {
         if (g_sinTable[static_cast<int>(this->slots[index].height[0])] > 0.0f) {
           this->slots[index].vecBNow.x += g_sinTable[static_cast<int>(this->slots[index].height[0])] * 0.2f;
         } else {

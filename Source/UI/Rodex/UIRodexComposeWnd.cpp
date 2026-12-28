@@ -674,13 +674,13 @@ void UIRodexComposeWnd::OnCreate(int, int) {
     const int textWidth = this->TextWidth(LookupMessage(MSI_RODEX_BUTTON_CONFIRM_ID), 0, 0, 12, 0, 0);
     const int textX = static_cast<int>(
       static_cast<float>(this->m_confirmRecipientButton->geometry.width - textWidth) *
-      g_depthAverageHalf
+      0.5f
     );
     const int textY = static_cast<int>(
       static_cast<float>(
         this->m_confirmRecipientButton->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_BUTTON_CONFIRM_ID), 0, 0, 12, 0, 0)
       ) *
-      g_depthAverageHalf
+      0.5f
     );
     this->m_confirmRecipientButton->AddTextStyle(BUTTON_STATE_NORMAL, 12, 0x313131, 0, 0, textX, textY);
     this->m_confirmRecipientButton->AddTextStyle(BUTTON_STATE_HOVER, 12, 0x313131, 0, 0, textX, textY);

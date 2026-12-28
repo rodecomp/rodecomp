@@ -23,8 +23,8 @@ void CWorld::CellOrigin(int column, int row, float& x, float& z) const {
 // FUNCTION: fn_46288
 void CWorld::CellToWorld(float column, float row, float& x, float& z) const {
   const C3dAttr* terrain = this->terrain;
-  x = (column - static_cast<float>(terrain->width) * g_depthAverageHalf) * static_cast<float>(terrain->cellSize);
-  z = (row - static_cast<float>(terrain->height) * g_depthAverageHalf) * static_cast<float>(terrain->cellSize);
+  x = (column - static_cast<float>(terrain->width) * 0.5f) * static_cast<float>(terrain->cellSize);
+  z = (row - static_cast<float>(terrain->height) * 0.5f) * static_cast<float>(terrain->cellSize);
 }
 
 // OFFSET: 0x00AC83E0

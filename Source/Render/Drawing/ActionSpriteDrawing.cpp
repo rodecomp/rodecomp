@@ -202,12 +202,12 @@ void CMode::DrawTexture(const RECT& rect, int angle, float rhw, std::uint32_t co
     const float sine = ClientSine(angle);
     const float width = static_cast<float>(rect.right - rect.left);
     const float height = static_cast<float>(rect.bottom - rect.top);
-    const float centerX = static_cast<float>(rect.left) + width * g_depthAverageHalf;
-    const float centerY = static_cast<float>(rect.top) + height * g_depthAverageHalf;
-    const float left = -width * g_depthAverageHalf;
-    const float top = -height * g_depthAverageHalf;
-    const float right = width * g_depthAverageHalf;
-    const float bottom = height * g_depthAverageHalf;
+    const float centerX = static_cast<float>(rect.left) + width * 0.5f;
+    const float centerY = static_cast<float>(rect.top) + height * 0.5f;
+    const float left = -width * 0.5f;
+    const float top = -height * 0.5f;
+    const float right = width * 0.5f;
+    const float bottom = height * 0.5f;
 
     vertices[0].x = left * cosine - top * sine + centerX;
     vertices[0].y = top * cosine + left * sine + centerY;

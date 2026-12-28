@@ -78,7 +78,6 @@
 #include "Contents/Actors/ActorNameCard.h"
 #include "Contents/Actors/GroundScope.h"
 #include "Contents/Actors/MercenaryAI.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Resource/MSGSTRINGID.h"
 #include "Contents/Effects/Skills/PartyMemberEffects.h"
 #include "Contents/Effects/Skills/WhirlwindEffect.h"
@@ -5054,7 +5053,7 @@ int CRenderObject::HoverHeight() {
   }
 
   height = this->render.hoverHeight;
-  height += g_sinTable[this->render.hoverAngle] * g_effectIconRadius;
+  height += g_sinTable[this->render.hoverAngle] * 4.0f;
   const unsigned short scaled = static_cast<short>(height * (400.0f / g_modeMgr.GetGameMode()->camera->camera.desiredDistance));
   return static_cast<short>(scaled) < 0 ? 0 : scaled;
 }
@@ -6035,7 +6034,7 @@ void CRenderObject::RenderAura(
       phase -= 20.0f;
     }
 
-    const std::uint16_t alpha = static_cast<std::uint16_t>(100.0f - phase * g_fireflyModeFive);
+    const std::uint16_t alpha = static_cast<std::uint16_t>(100.0f - phase * 5.0f);
     CGameMode* mode = g_modeMgr.GetGameMode();
     const float spread = 400.0f / mode->camera->camera.desiredDistance * phase;
 
@@ -6799,12 +6798,12 @@ void CRenderObject::ScaleByFadePulse(float& scale) const {
   if (0 != (this->render.flags & 0x10)) {
     int index = this->render.shrinkPhase * 4 + 90;
     if (index > 270) {
-      scale = scale * g_depthAverageHalf;
+      scale = scale * 0.5f;
     } else {
       if (index < 90) {
         index = 90;
       }
-      scale = ((g_sinTable[index] + 1.0f) * 0.25f + g_depthAverageHalf) * scale;
+      scale = ((g_sinTable[index] + 1.0f) * 0.25f + 0.5f) * scale;
     }
   }
 }
@@ -8953,7 +8952,7 @@ void CRenderObject::ProcessMotion() {
         float elapsed = frame;
         motion = static_cast<int>(frame / this->render.speed);
         if (motion == 2 || motion == 3) {
-          elapsed = this->render.speed * g_effectIconRadius;
+          elapsed = this->render.speed * 4.0f;
           motion = 4;
         }
         progress = elapsed / this->render.speed;
@@ -9076,7 +9075,7 @@ bool CGameActor::ProcessState() {
           angle = (static_cast<float>(std::atan2(static_cast<double>(this->placement.position.x - old.x),
                                                  static_cast<double>(-(this->placement.position.z - old.z)))) /
                    3.141592f) *
-                  g_angleDivisor;
+                  180.0f;
           if (angle >= 360.0f) {
             angle -= 360.0f;
           }
@@ -9787,7 +9786,7 @@ float CGameActor::GetNameOffset() {
       if (index < 90) {
         index = 90;
       }
-      scale = (g_sinTable[index] + 1.0f) * 0.25f + g_depthAverageHalf;
+      scale = (g_sinTable[index] + 1.0f) * 0.25f + 0.5f;
     }
   }
 
@@ -9835,7 +9834,7 @@ float CGameActor::GetNameOffset() {
 
   if (g_session.IsBabyJob(this->GetEffectiveJob(-1))) {
     if (this->isRiding) {
-      return g_effectIconRadius;
+      return 4.0f;
     }
     return -1.0f;
   }

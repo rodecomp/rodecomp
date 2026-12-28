@@ -1,5 +1,4 @@
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Utility/Math/RayTriangle.h"
 #include "Utility/Math/Vector3d.h"
 
@@ -539,9 +538,9 @@ ModelQuaternionKey matrix::GetRotation() const {
   ModelQuaternionKey result;
   const float trace = ((this->values[0] + 1.0f) + this->values[4]) + this->values[8];
   const float root = SquareRoot(trace);
-  const float w = root * g_depthAverageHalf;
+  const float w = root * 0.5f;
   result.w = w;
-  const float divisor = w * g_effectIconRadius;
+  const float divisor = w * 4.0f;
   result.x = (this->values[7] - this->values[5]) / divisor;
   result.y = (this->values[2] - this->values[6]) / divisor;
   result.z = (this->values[3] - this->values[1]) / divisor;

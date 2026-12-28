@@ -2179,7 +2179,7 @@ void UIRune_Decom::Paint() {
 
   if (this->m_itemName.size()) {
     const int nameWidth = this->TextWidth(this->m_itemName.c_str(), this->m_itemName.size(), 0, 13, 0, 0);
-    const int nameX = static_cast<int>(static_cast<float>(this->geometry.width - nameWidth) * g_depthAverageHalf);
+    const int nameX = static_cast<int>(static_cast<float>(this->geometry.width - nameWidth) * 0.5f);
     this->DrawTextAt(nameX, 25, this->m_itemName.c_str(), 0, 0, 13, 0xFFF0E1, 1, 0);
     this->DrawTextAt(nameX - 1, 26, this->m_itemName.c_str(), 0, 0, 13, 0x864D43, 1, 0);
   }

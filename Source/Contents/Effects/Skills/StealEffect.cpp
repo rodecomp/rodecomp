@@ -37,7 +37,7 @@ void CSteal::SpawnParticles() {
 
     const int frameDelayRoll = rand() % 50;
     const float frameDelay = static_cast<float>((frameDelayRoll >= 0 ? frameDelayRoll : 0) + 50) / 100.0f;
-    const float shrink = -(frameDelay / static_cast<float>(life)) * g_depthAverageHalf;
+    const float shrink = -(frameDelay / static_cast<float>(life)) * 0.5f;
 
     const int liftRoll = rand() % 90;
     const float lift = -static_cast<float>((liftRoll >= 0 ? liftRoll : 0) + 60) / 100.0f;

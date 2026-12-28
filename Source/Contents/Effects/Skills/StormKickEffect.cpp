@@ -335,7 +335,7 @@ void CStormKickEffect::AdvanceStorm(CParticle* particle) {
 void CStormKickEffect::AdvanceCloud(CParticle* particle) {
   if (particle != nullptr) {
     float rotation = particle->angle;
-    const float nextRotation = static_cast<float>(static_cast<int>(rotation + g_fireflyModeFive) % 360);
+    const float nextRotation = static_cast<float>(static_cast<int>(rotation + 5.0f) % 360);
     int spread = particle->angleParameter + 3;
     if (spread > 180) {
       spread = 180;
@@ -370,7 +370,7 @@ void CStormKickEffect::AdvanceCloud(CParticle* particle) {
 
     const int segment = particle->columnIndex;
     const float radius = particle->animationParameter;
-    const int angle = static_cast<int>(static_cast<int>(spread / g_fireflyGroundOffset) * segment + nextRotation) % 360;
+    const int angle = static_cast<int>(static_cast<int>(spread / 20.0f) * segment + nextRotation) % 360;
     const int tilt = particle->phaseParameter;
     const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
     const float vertical = radius * g_sinTable[tilt];
@@ -455,7 +455,7 @@ void CStormKickEffect::OnProcess() {
 
       const int segment = particle->columnIndex;
       const float radius = particle->animationParameter;
-      const int angle = static_cast<int>(static_cast<int>(spread / g_fireflyGroundOffset) * segment + nextRotation) % 360;
+      const int angle = static_cast<int>(static_cast<int>(spread / 20.0f) * segment + nextRotation) % 360;
       const int tilt = particle->phaseParameter;
       const float offsetX = radius * g_cosTable[tilt] * g_cosTable[angle];
       const float vertical = radius * g_sinTable[tilt];

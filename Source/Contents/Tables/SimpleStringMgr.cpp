@@ -15,9 +15,6 @@ CSimpleStringMgr* g_simpleStringMgr = nullptr;
 // GLOBAL: gl_24863
 static CCommonObject g_simpleStringObject;
 
-// GLOBAL: gl_28814
-const char g_emptyText[] = "";
-
 // OFFSET: 0x007A9580
 // FUNCTION: fn_09076
 bool CSimpleStringMgr::Create() {
@@ -73,7 +70,7 @@ const char* CSimpleStringMgr::GetStringOrEmpty(const char* key) const {
       result = table->second.end() != entry ? entry->second.c_str() : nullptr;
     }
   }
-  return result != nullptr ? result : g_emptyText;
+  return result != nullptr ? result : "";
 }
 
 // OFFSET: 0x007A9DA0

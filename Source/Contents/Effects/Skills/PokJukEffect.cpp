@@ -331,7 +331,7 @@ void CPokJukEffect::RenderParticle(CParticle* particle) {
       particle->sourceBlend = 5;
       particle->Render(false, 0.0f, 1.0f, 0.0f, 1.0f, false, true);
       particle->alpha = alpha;
-      shrink += layer == 0 ? g_depthAverageHalf : 0.25f;
+      shrink += layer == 0 ? 0.5f : 0.25f;
     }
   }
 }

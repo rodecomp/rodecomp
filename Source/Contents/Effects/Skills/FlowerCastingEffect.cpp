@@ -170,7 +170,7 @@ void CFlowerCastingEffect::UpdateSegmentVertices(CParticle* particle) {
   radius = (std::max)(radius, 0.0f);
 
   const float baseAngle = particle->angle;
-  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * segment + baseAngle) % 360;
+  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + baseAngle) % 360;
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
@@ -293,7 +293,7 @@ void CFlowerCastingEffect::UpdateSegment(CParticle* particle) {
   radius = (std::max)(radius, 0.0f);
 
   const float baseAngle = particle->angle;
-  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * segment + baseAngle) % 360;
+  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + baseAngle) % 360;
   const int tilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];

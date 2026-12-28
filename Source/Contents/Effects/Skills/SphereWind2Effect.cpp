@@ -29,9 +29,6 @@ int Random(int range) {
 }
 }
 
-// GLOBAL: gl_29584
-float g_pokjukScaleFactor = 1.01f;
-
 // OFFSET: 0x00B76DF0
 // FUNCTION: fn_46041
 CSphereWind2Effect::CSphereWind2Effect() : CEffect(EF_BABY) {

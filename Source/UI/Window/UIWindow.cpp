@@ -81,7 +81,6 @@
 #include "Contents/Map/MapSkyMgr.h"
 #include "Resource/MSGSTRINGID.h"
 #include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Textures/SpriteAtlas.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Utility/Text/TextTokens.h"
@@ -1535,7 +1534,7 @@ static int AlignedTextLeft(int x, int width, int textWidth, int align) {
     x -= textWidth;
     break;
   case TA_CENTER:
-    x = static_cast<int>((width - textWidth) * g_depthAverageHalf + x);
+    x = static_cast<int>((width - textWidth) * 0.5f + x);
     break;
   }
 

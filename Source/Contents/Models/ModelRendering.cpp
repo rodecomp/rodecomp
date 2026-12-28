@@ -70,12 +70,12 @@ bool C3dNodeV2::TransformTexture(int texture, float& u, float& v) {
 
   const ModelTextureTransform& transform = found->second;
   enum TextureTransformIndex : int { translationU, translationV, scaleU, scaleV, rotationAngle };
-  const float cosineU = ClientCos(transform.values[rotationAngle]) * (u - g_depthAverageHalf);
-  const float rotatedU = cosineU - ClientSin(transform.values[rotationAngle]) * (v - g_depthAverageHalf);
-  const float resultU = rotatedU * transform.values[scaleU] + g_depthAverageHalf + transform.values[translationU];
-  const float sineV = ClientSin(transform.values[rotationAngle]) * (u - g_depthAverageHalf);
-  const float rotatedV = sineV + ClientCos(transform.values[rotationAngle]) * (v - g_depthAverageHalf);
-  const float resultV = rotatedV * transform.values[scaleV] + g_depthAverageHalf + transform.values[translationV];
+  const float cosineU = ClientCos(transform.values[rotationAngle]) * (u - 0.5f);
+  const float rotatedU = cosineU - ClientSin(transform.values[rotationAngle]) * (v - 0.5f);
+  const float resultU = rotatedU * transform.values[scaleU] + 0.5f + transform.values[translationU];
+  const float sineV = ClientSin(transform.values[rotationAngle]) * (u - 0.5f);
+  const float rotatedV = sineV + ClientCos(transform.values[rotationAngle]) * (v - 0.5f);
+  const float resultV = rotatedV * transform.values[scaleV] + 0.5f + transform.values[translationV];
 
   u = resultU;
   v = resultV;

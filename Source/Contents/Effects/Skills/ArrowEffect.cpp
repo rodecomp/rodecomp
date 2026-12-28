@@ -7,7 +7,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Render/Projection/RenderProjection.h"
 
 #include <windows.h>
 #include <timeapi.h>
@@ -58,7 +57,7 @@ __declspec(safebuffers) bool CArrowEffect::OnProcess() {
       target = this->targetPos;
     }
 
-    target.y -= g_projectionDepthOffset;
+    target.y -= 10.0f;
     vector3d delta{target.x - this->placement.position.x, target.y - this->placement.position.y, target.z - this->placement.position.z};
     this->velocity.x = delta.x;
     this->velocity.y = delta.y;

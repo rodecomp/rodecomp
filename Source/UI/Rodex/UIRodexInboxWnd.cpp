@@ -172,10 +172,10 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->returnTab->SetLabel(LookupMessage(MSI_RODEX_TAB_RETURN));
   {
     const int textX = static_cast<int>(
-      static_cast<float>(this->returnTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+      static_cast<float>(this->returnTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0)) * 0.5f
     );
     const int textY = static_cast<int>(
-      static_cast<float>(this->returnTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+      static_cast<float>(this->returnTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_RETURN), 0, 0, 12, 0, 0) - 3) * 0.5f
     );
     this->returnTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->returnTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
@@ -192,10 +192,10 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->accountTab->SetLabel(LookupMessage(MSI_RODEX_TAB_ADMIN));
   {
     const int textX = static_cast<int>(
-      static_cast<float>(this->accountTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+      static_cast<float>(this->accountTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0)) * 0.5f
     );
     const int textY = static_cast<int>(
-      static_cast<float>(this->accountTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+      static_cast<float>(this->accountTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_ADMIN), 0, 0, 12, 0, 0) - 3) * 0.5f
     );
     this->accountTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->accountTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
@@ -212,10 +212,10 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->mailTab->SetLabel(LookupMessage(MSI_RODEX_TAB_DEFAULT));
   {
     const int textX = static_cast<int>(
-      static_cast<float>(this->mailTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+      static_cast<float>(this->mailTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0)) * 0.5f
     );
     const int textY = static_cast<int>(
-      static_cast<float>(this->mailTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+      static_cast<float>(this->mailTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_DEFAULT), 0, 0, 12, 0, 0) - 3) * 0.5f
     );
     this->mailTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->mailTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);
@@ -374,10 +374,10 @@ void UIRodexInboxWnd::OnCreate(int width, int height) {
   this->searchTab->SetLabel(LookupMessage(MSI_RODEX_TAB_SEARCH));
   {
     const int textX = static_cast<int>(
-      static_cast<float>(this->searchTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0)) * g_depthAverageHalf
+      static_cast<float>(this->searchTab->geometry.width - this->TextWidth(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0)) * 0.5f
     );
     const int textY = static_cast<int>(
-      static_cast<float>(this->searchTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0) - 3) * g_depthAverageHalf
+      static_cast<float>(this->searchTab->geometry.height - this->TextHeight(LookupMessage(MSI_RODEX_TAB_SEARCH), 0, 0, 12, 0, 0) - 3) * 0.5f
     );
     this->searchTab->AddText(0, 12, 0xCCB5AD, true, false, textX, textY);
     this->searchTab->AddText(1, 12, 0x9C3E1F, true, false, textX, textY);

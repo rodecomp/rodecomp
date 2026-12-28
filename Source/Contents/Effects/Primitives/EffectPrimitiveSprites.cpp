@@ -9,7 +9,6 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/World/World.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Projection/RendererViewport.h"
 #include "Render/Renderer.h"
 #include "Render/Drawing/SpriteGeometry.h"

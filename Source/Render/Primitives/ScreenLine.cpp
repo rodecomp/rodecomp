@@ -175,7 +175,7 @@ void UISubChatHisWnd::DrawTransBox() {
 // OFFSET: 0x009189C0
 // FUNCTION: fn_12595
 void UIRoMapWnd::DrawKafraIcon(ScreenPoint point) {
-  const float scale = static_cast<float>(g_worldViewMgr.screenScale) * 0.2f + g_depthAverageHalf;
+  const float scale = static_cast<float>(g_worldViewMgr.screenScale) * 0.2f + 0.5f;
   CSprRes* sprite = dynamic_cast<CSprRes*>(ResourceMgr::Instance().Load("npc\\4_f_kafra6.spr"));
   CActRes* action = dynamic_cast<CActRes*>(ResourceMgr::Instance().Load("npc\\4_f_kafra6.act"));
   if (!sprite || !action) {
@@ -232,7 +232,7 @@ void UIRoMapWnd::DrawKafraIcon(ScreenPoint point) {
   }
 
   const int height = static_cast<int>(image->height * scale);
-  const int halfWidth = static_cast<int>(image->width * scale * g_depthAverageHalf);
+  const int halfWidth = static_cast<int>(image->width * scale * 0.5f);
   RenderPrimitive* primitive = g_renderer->AcquirePrimitive();
   RenderVertex* vertices = primitive->vertices;
   vertices[0].x = point.x - static_cast<float>(halfWidth);
@@ -336,10 +336,10 @@ void UIRoMapWnd::DrawArrow(
   if (progress < 1.0f) {
     const float width = static_cast<float>(bodyWidth);
     const float size = static_cast<float>(headWidth);
-    tip.x = (offset.x * g_depthAverageHalf + mid.x) - width * dirX;
-    tip.y = (offset.y * g_depthAverageHalf + mid.y) - width * dirY;
-    const float halfX = size * normalX * g_depthAverageHalf;
-    const float halfY = size * normalY * g_depthAverageHalf;
+    tip.x = (offset.x * 0.5f + mid.x) - width * dirX;
+    tip.y = (offset.y * 0.5f + mid.y) - width * dirY;
+    const float halfX = size * normalX * 0.5f;
+    const float halfY = size * normalY * 0.5f;
     left = {tip.x - halfX, tip.y - halfY};
     right = {tip.x + halfX, tip.y + halfY};
     point = {size * dirX + tip.x, size * dirY + tip.y};

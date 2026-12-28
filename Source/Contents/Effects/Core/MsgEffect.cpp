@@ -419,7 +419,7 @@ bool CMsgEffect::OnProcess() {
       CActRes* action = this->GetActRes();
       if (this->render.curMotion < action->FrameCount(this->render.previousAnimation) - 1) {
         const int frames = action->FrameCount(this->render.previousAnimation);
-        this->render.curMotion = static_cast<int>(elapsed * g_depthAverageHalf) % frames;
+        this->render.curMotion = static_cast<int>(elapsed * 0.5f) % frames;
       }
       this->SetColor(static_cast<int>(255.0f - elapsed * 3.45f), -1, -1, -1);
       if (elapsed > 70.0f) {

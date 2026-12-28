@@ -38,9 +38,6 @@
 #include <list>
 #include <string>
 
-// GLOBAL: gl_26176
-extern const char g_gradeBLiteral[] = "B";
-
 #pragma pack(push, 1)
 struct RefiningSelectPacket {
   /* 0000 */ std::int16_t id;
@@ -1161,13 +1158,13 @@ void UIRefiningWnd::Paint() {
     break;
   case REFINING_STATE_READY:
     background = static_cast<const std::string&>(
-      FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_ready_%02d.bmp", this->catalystCount > 0 ? "A" : g_gradeBLiteral, this->frame)
+      FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_ready_%02d.bmp", this->catalystCount > 0 ? "A" : "B", this->frame)
     );
     break;
   case REFINING_STATE_PROCESS:
     if (this->frame <= 8) {
       background = static_cast<const std::string&>(
-        FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_process_%02d.bmp", this->catalystEnabled == 1 ? "A" : g_gradeBLiteral, this->frame)
+        FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining%s_process_%02d.bmp", this->catalystEnabled == 1 ? "A" : "B", this->frame)
       );
     } else {
       background = static_cast<const std::string&>(FormatOwnedString("유저인터페이스\\refining_renewal\\bg_refining_process_%02d.bmp", this->frame));

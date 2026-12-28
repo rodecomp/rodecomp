@@ -22,13 +22,11 @@
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/Texture.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Contents/Models/ModelAnimation.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Utility/Text/FormatString.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
@@ -492,7 +490,7 @@ void CStemSpearEffect::OnProcess() {
       vector3d position;
       position.x = this->positionVector.x + velocity.x;
       position.z = this->positionVector.z + velocity.z;
-      position.y = this->positionVector.y - g_projectionDepthOffset;
+      position.y = this->positionVector.y - 10.0f;
       emitter->position = position;
 
       if (this->frame >= 10) {
@@ -1427,7 +1425,7 @@ CEZ2STRParticle* CFootprintStrEffect::CreateBottomEmitter(vector3d position) {
     CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
     if (particle) {
       const float angle =
-        this->adjustAngle ? ScreenAngle(&this->lastPosition.x, &position.x, g_modeMgr.GetGameMode()->camera->frame.view.values) + g_cameraYawOffset : 0.0f;
+        this->adjustAngle ? ScreenAngle(&this->lastPosition.x, &position.x, g_modeMgr.GetGameMode()->camera->frame.view.values) + 90.0f : 0.0f;
       particle->Open(file);
       particle->m_scale = static_cast<float>(this->bottomScale);
       particle->m_angle = angle;
@@ -2487,7 +2485,7 @@ void CNewCloudKillEffect::UpdateMistParticle(CParticle* particle) {
 
   matrix rotation;
   rotation.MakeXRotation(
-      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+      g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
   );
 
   matrix transform;
@@ -2550,9 +2548,9 @@ void CNewCloudKillEffect::UpdateCloudParticle(CParticle* particle) {
   particle->angle = static_cast<float>(angle);
 
   matrix rotation;
-  rotation.MakeZRotation(static_cast<float>(angle) / g_angleDivisor * 3.141592f);
+  rotation.MakeZRotation(static_cast<float>(angle) / 180.0f * 3.141592f);
   rotation.AppendXRotation(
-      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+      g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
   );
 
   matrix scale;
@@ -2579,9 +2577,9 @@ void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
   scale.SetScale(particle->scale, particle->scale, 1.0f);
 
   matrix rotation;
-  rotation.MakeZRotation(particle->angle / g_angleDivisor * 3.141592f);
+  rotation.MakeZRotation(particle->angle / 180.0f * 3.141592f);
   rotation.AppendXRotation(
-      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+      g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
   );
 
   matrix transform;
@@ -2589,7 +2587,7 @@ void CNewCloudKillEffect::UpdateLightningParticle(CParticle* particle) {
   particle->transform = transform;
 
   matrix yaw;
-  yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
+  yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
 
   vector3d position;
   const vector3d& offset = particle->offset;
@@ -2633,7 +2631,7 @@ void CNewCloudKillEffect::UpdateSmokeParticle(CParticle* particle) {
 
   matrix rotation;
   rotation.MakeXRotation(
-      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+      g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
   );
 
   matrix transform;
@@ -2656,9 +2654,9 @@ void CNewCloudKillEffect::UpdateLightningParticleForProcess(CParticle* particle)
   scale.SetScale(particle->scale, particle->scale, 1.0f);
 
   matrix rotation;
-  rotation.MakeZRotation(particle->angle / g_angleDivisor * 3.141592f);
+  rotation.MakeZRotation(particle->angle / 180.0f * 3.141592f);
   rotation.AppendXRotation(
-      g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f
+      g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f
   );
 
   matrix transform;
@@ -2666,7 +2664,7 @@ void CNewCloudKillEffect::UpdateLightningParticleForProcess(CParticle* particle)
   particle->transform = transform;
 
   matrix yaw;
-  yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / g_angleDivisor * 3.141592f);
+  yaw.MakeYRotation(g_modeMgr.GetGameMode()->camera->camera.yaw / 180.0f * 3.141592f);
 
   vector3d position;
   const float offsetY = particle->offset.y;
@@ -3152,7 +3150,7 @@ void CRandomOptEffect::UpdateRingVertices(CParticle* particle) {
   const float height = g_sinTable[segment * 9] * particle->speedParameter;
   const float baseAngle = particle->angle;
   const int angle =
-      static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * segment + baseAngle) % 360;
+      static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * segment + baseAngle) % 360;
   const int ringTilt = particle->phaseParameter;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
@@ -4365,7 +4363,7 @@ void CSevereRainStorm::SpawnCrossRainDrop() {
   vector3d position = this->positionVector;
   const int range = static_cast<int>(spread) + 1;
   const int offsetX = ClampedRandom(range);
-  const float half = static_cast<float>(spread) * g_depthAverageHalf;
+  const float half = static_cast<float>(spread) * 0.5f;
   position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
   position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + position.z;
 
@@ -4385,10 +4383,10 @@ void CSevereRainStorm::SpawnCrossRain() {
 
   const int range = spread + 1;
   const int offsetX = ClampedRandom(range);
-  const float half = static_cast<float>(spread) * g_depthAverageHalf;
+  const float half = static_cast<float>(spread) * 0.5f;
   position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
   position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + position.z;
-  position.y -= g_projectionDepthOffset;
+  position.y -= 10.0f;
 
   CEZ2STRParticle* particle = static_cast<CEZ2STRParticle*>(CreateEZ2STRParticle(&position, 5));
   particle->Load(std::string("IMPERIAL_GUARD\\IG_CROSS_RAIN\\new_crossrain\\new_cross_rain\\new_cross_rain.str"));
@@ -4537,7 +4535,7 @@ void CSevereRainStorm::SpawnStarCannon() {
   const float baseZ = position.z;
   const int range = static_cast<int>(spread) + 1;
   const int offsetX = ClampedRandom(range);
-  const float half = static_cast<float>(spread) * g_depthAverageHalf;
+  const float half = static_cast<float>(spread) * 0.5f;
   position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
   position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + baseZ;
 
@@ -4568,7 +4566,7 @@ void CSevereRainStorm::SpawnGalaxyStar() {
   const float baseZ = position.z;
   const int range = static_cast<int>(spread) + 1;
   const int offsetX = ClampedRandom(range);
-  const float half = static_cast<float>(spread) * g_depthAverageHalf;
+  const float half = static_cast<float>(spread) * 0.5f;
   position.x = (static_cast<float>(offsetX) - half) * 0.1f + position.x;
   position.z = (static_cast<float>(ClampedRandom(range)) - half) * 0.1f + baseZ;
 
@@ -5357,7 +5355,7 @@ void CGravityControlEffect::OnProcess() {
     return;
   }
 
-  this->heightOffset = std::max(this->heightOffset - g_depthAverageHalf, this->minimumHeightOffset);
+  this->heightOffset = std::max(this->heightOffset - 0.5f, this->minimumHeightOffset);
 
   CGameMode* mode = g_modeMgr.GetGameMode();
   const float z = actor->placement.position.z;

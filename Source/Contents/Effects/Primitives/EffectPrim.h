@@ -461,19 +461,6 @@ static_assert(offsetof(CEffectPrim, alphaCycle) == 0x154);
 static_assert(offsetof(CEffectPrim, slots) == 0x3E8);
 #endif
 
-extern float g_zeroValue;
 extern int g_overrideColor;
-extern float g_effectIconRadius;
-extern float g_effectHoverLowerY;
-extern float g_effectHoverBaseAlpha;
-extern float g_effectHoverUpperY;
-extern float g_effectHoverAlphaScale;
-extern float g_heightSpeedSign;
-extern float g_fireflyGroundOffset;
-extern float g_masterReachDistance;
-extern float g_foldingRibbonHalfWidth;
-extern float g_fireflyModeTwelve;
-extern float g_ribbonNegativeTwelve;
-extern float g_attackMotionTimeMultiplier;
 
 #endif

@@ -65,8 +65,8 @@ void SetRoMapMarker(std::string name, const WorldViewArea& area, RoMapMarker& ma
 void SetRoMapMarker(std::string name, const WorldViewArea& area, RoMapMarker& marker) {
   const float width = static_cast<float>(area.right - area.left);
   const float height = static_cast<float>(area.bottom - area.top);
-  const float centerX = width * g_depthAverageHalf + static_cast<float>(area.left);
-  const float centerY = height * g_depthAverageHalf + static_cast<float>(area.top);
+  const float centerX = width * 0.5f + static_cast<float>(area.left);
+  const float centerY = height * 0.5f + static_cast<float>(area.top);
 
   marker.name = name;
   marker.area = area;
@@ -144,7 +144,7 @@ bool UIRoMapWnd::PopulateFieldNames(int x, int y) {
 // OFFSET: 0x00917070
 // FUNCTION: fn_51100
 int UIRoMapWnd::CenteredTextX(std::string text, int fontHeight, int bold, int left, int right) {
-  return std::abs(static_cast<int>(static_cast<float>(this->TextWidth(text.c_str(), 0, 0, fontHeight, bold, 0) - left - right) * g_depthAverageHalf));
+  return std::abs(static_cast<int>(static_cast<float>(this->TextWidth(text.c_str(), 0, 0, fontHeight, bold, 0) - left - right) * 0.5f));
 }
 
 // OFFSET: 0x00919B50
@@ -438,12 +438,12 @@ void UIRoMapWnd::DrawMarks() {
       const int* previous = g_worldViewMgr.MarkAreaAt(index - 1, true);
       if (previous != nullptr) {
         const ScreenPoint start(
-          static_cast<float>(previous[2] - previous[0]) * g_depthAverageHalf + static_cast<float>(previous[0]),
-          static_cast<float>(previous[3] - previous[1]) * g_depthAverageHalf + static_cast<float>(previous[1])
+          static_cast<float>(previous[2] - previous[0]) * 0.5f + static_cast<float>(previous[0]),
+          static_cast<float>(previous[3] - previous[1]) * 0.5f + static_cast<float>(previous[1])
         );
         const ScreenPoint end(
-          static_cast<float>(area[2] - area[0]) * g_depthAverageHalf + static_cast<float>(area[0]),
-          static_cast<float>(area[3] - area[1]) * g_depthAverageHalf + static_cast<float>(area[1])
+          static_cast<float>(area[2] - area[0]) * 0.5f + static_cast<float>(area[0]),
+          static_cast<float>(area[3] - area[1]) * 0.5f + static_cast<float>(area[1])
         );
         DrawScreenLine(start, end, 5, g_texMgr.Load("유저인터페이스\\worldview_interface\\wv_Airf2.bmp", 0, false, true, false), 0x99FFFFFF);
       }
@@ -461,10 +461,10 @@ void UIRoMapWnd::DrawMarks() {
             const std::uint32_t textureHeight = texture->Height();
             const std::uint32_t textureWidth = texture->Width();
             const int drawY = static_cast<int>(
-              static_cast<float>(height) * g_depthAverageHalf + static_cast<float>(y) - static_cast<float>(texture->Height())
+              static_cast<float>(height) * 0.5f + static_cast<float>(y) - static_cast<float>(texture->Height())
             );
             const int drawX = static_cast<int>(
-              static_cast<float>(width) * g_depthAverageHalf + static_cast<float>(x) - static_cast<float>(texture->Width())
+              static_cast<float>(width) * 0.5f + static_cast<float>(x) - static_cast<float>(texture->Width())
             );
             DrawTexturedRectangle(drawX, drawY, textureWidth, textureHeight, 0xCCFFFFFF, texture);
           }

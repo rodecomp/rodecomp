@@ -1,7 +1,6 @@
 #include "Contents/Models/ModelAnimation.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
-#include "Render/Projection/RenderProjection.h"
 
 #include <cmath>
 #include <cstring>

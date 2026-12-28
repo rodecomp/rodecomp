@@ -27,7 +27,6 @@
 #include "UI/Window/UIWindow.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
@@ -73,9 +72,6 @@ inline const char* TimeFontSpriteName() {
 
 // GLOBAL: gl_25107
 CFile g_whisperFile;
-
-// GLOBAL: gl_26029
-float g_angleDivisor = 180.0f;
 
 // OFFSET: 0x00CCFCE0
 // FUNCTION: fn_21246
@@ -410,9 +406,9 @@ void CGameMode::DrawMiniMapMarker(
   }
 
   const float mapWidthF = static_cast<float>(mapWidth);
-  const double marginX = (scale - mapWidthF) * g_depthAverageHalf;
+  const double marginX = (scale - mapWidthF) * 0.5f;
   const float mapHeightF = static_cast<float>(mapHeight);
-  const double marginY = (scale - mapHeightF) * g_depthAverageHalf;
+  const double marginY = (scale - mapHeightF) * 0.5f;
   const double offsetX = (static_cast<float>(x) * mapWidthF / widthF + marginX) / (view.right - view.left);
   const double offsetY = (mapHeight - static_cast<float>(y) * mapHeightF / heightF + marginY) / (view.bottom - view.top);
   double drawX = originX - 64.0 - scale * view.left / (view.right - view.left) + offsetX;
@@ -492,7 +488,7 @@ void CGameMode::DrawMiniMapMarker(
     white = g_texMgr.Default();
     this->DrawTexture(vertical, 0, 0.0999f, color, white, TextureRegion{0.0f, 0.0f, 1.0f, 1.0f});
   } else if (kind == MINIMAP_MARKER_PLAYER) {
-    const int angle = static_cast<int>(g_angleDivisor - this->scene->player->render.angle);
+    const int angle = static_cast<int>(180.0f - this->scene->player->render.angle);
     RECT shadow;
     shadow.left = rect.left - 2;
     shadow.top = rect.top - 2;

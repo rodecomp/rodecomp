@@ -13,7 +13,6 @@
 #include "Contents/Skills/SkillUnitId.h"
 
 #include "Client/Mode/CGameMode.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
 #include "Contents/Actors/ActorStateFlags.h"
@@ -56,7 +55,6 @@
 #include "Render/Primitives/LightmappedPrimitive.h"
 #include "Render/Primitives/RenderPrimitive.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Primitives/SpriteQuad.h"
 #include "Render/Primitives/TextureQuad.h"
@@ -1557,7 +1555,7 @@ void CPc::ApplyLayerEffects(
       this->render.wavePhase = 0;
     }
 
-    float wave = g_sinTable[this->render.wavePhase] + g_masterReachDistance;
+    float wave = g_sinTable[this->render.wavePhase] + 3.0f;
     CGameMode* mode = g_modeMgr.GetGameMode();
     float spread = 400.0f / mode->camera->camera.desiredDistance * wave;
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
@@ -1582,7 +1580,7 @@ void CPc::ApplyLayerEffects(
 
     wave = g_sinTable[this->render.wavePhase];
     mode = g_modeMgr.GetGameMode();
-    spread = 400.0f / mode->camera->camera.desiredDistance * (wave + wave + g_fireflyModeFive);
+    spread = 400.0f / mode->camera->camera.desiredDistance * (wave + wave + 5.0f);
     jitter.top = static_cast<float>(box->top) - spread - static_cast<float>(hover);
     jitter.bottom = static_cast<float>(box->bottom) + spread - static_cast<float>(hover);
     jitter.right = static_cast<float>(box->right) + shiftX;
@@ -1642,7 +1640,7 @@ void CPc::ApplyLayerEffects(
       jitter.left = left;
       jitter.right = right;
       jitter.top = top - static_cast<float>(hover);
-      jitter.bottom = (static_cast<float>(box->top) - top) * g_depthAverageHalf + bottom - static_cast<float>(hover);
+      jitter.bottom = (static_cast<float>(box->top) - top) * 0.5f + bottom - static_cast<float>(hover);
       jitter.bottomRhw = static_cast<float>(depth) * 0.000005f + bottomRhw + 0.00001f;
       jitter.topRhw = static_cast<float>(depth) * 0.000005f + topRhw + 0.00001f;
       if ((this->render.flags & 0x800) != 0) {
@@ -2541,7 +2539,7 @@ granny_world_pose* CGrannyPc::UpdateAnimation(C3dGrannyModelRes* model) {
     this->controls[this->motion] = model->PlayAnimation(this->motion, GrannyInstantiateModel(model->model), this->controls[this->motion], 0);
   }
 
-  return model->Animate(this->animationTime * g_depthAverageHalf, this->instance);
+  return model->Animate(this->animationTime * 0.5f, this->instance);
 }
 
 // OFFSET: 0x00DAC030
@@ -2573,7 +2571,7 @@ void CGrannyPc::RenderCached(const matrix& view, int layer, C3dGrannyModelRes* m
   bool attached = false;
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
-  rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
+  rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   vector3d position;
   position = this->placement.position;
@@ -4857,7 +4855,7 @@ void CGrannyPc::RenderModel(
 
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
-  const float radians = (this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f;
+  const float radians = (this->angle + 180.0f) / 180.0f * 3.141592f;
   rotation.AppendYRotation(radians);
   rotation.AppendScale(0.3f, 0.3f, 0.3f);
   ZeroVector3d position;

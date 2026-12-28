@@ -199,7 +199,7 @@ void WorldSpatialTree::RefreshBounds(int depth) {
     }
 
     WorldSpatialTree* node = this;
-    const float averageHalf = g_depthAverageHalf;
+    const float averageHalf = 0.5f;
     do {
       if (node->minimum.y > this->minimum.y) {
         node->minimum.y = this->minimum.y;
@@ -1773,6 +1773,6 @@ void CWorld::AddModel(C3dActor* model) {
 void CWorld::WorldCellCenter(const float& x, const float& z, float& centerX, float& centerZ) const {
   int column = 0;
   int row = 0;
-  g_modeMgr.GetGameMode()->WorldCell(x + g_depthAverageHalf, z + g_depthAverageHalf, column, row);
+  g_modeMgr.GetGameMode()->WorldCell(x + 0.5f, z + 0.5f, column, row);
   g_modeMgr.GetGameMode()->CellCenter(column, row, centerX, centerZ);
 }

@@ -115,7 +115,7 @@ void CLevel99Effect::UpdateRingVertices(CParticle* particle) {
   const int index = particle->columnIndex;
   const float radius = g_sinTable[index * 9] * particle->speedParameter;
   const float baseAngle = particle->angle;
-  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / g_fireflyGroundOffset) * index + baseAngle) % 360;
+  const int angle = static_cast<int>(static_cast<int>(particle->angleParameter / 20.0f) * index + baseAngle) % 360;
   const float cosine = g_cosTable[angle];
   const float sine = g_sinTable[angle];
   const float spread = radius * g_cosTable[particle->phaseParameter];

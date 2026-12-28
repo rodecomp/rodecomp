@@ -9,8 +9,8 @@ float C3dAttr::PlaneHeight(float x, float z) const {
   const float size = static_cast<float>(this->cellSize);
   const int columns = this->width;
   const int rows = this->height;
-  const int column = static_cast<int>(((static_cast<float>(columns) * size) * g_depthAverageHalf + x) / size);
-  const int row = static_cast<int>(((static_cast<float>(rows) * size) * g_depthAverageHalf + z) / size);
+  const int column = static_cast<int>(((static_cast<float>(columns) * size) * 0.5f + x) / size);
+  const int row = static_cast<int>(((static_cast<float>(rows) * size) * 0.5f + z) / size);
   const TerrainHeightCell* cell = this->CellAt(column, row);
 
   if (!cell) {

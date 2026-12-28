@@ -211,8 +211,8 @@ void CSpriteParticle::Draw(char mode) {
 
     const float width = static_cast<float>(image->width);
     const float height = static_cast<float>(image->height);
-    const float halfWidth = width * g_depthAverageHalf;
-    const float halfHeight = height * g_depthAverageHalf;
+    const float halfWidth = width * 0.5f;
+    const float halfHeight = height * 0.5f;
     const float cellScaleX = (scaleDistance * cell.scaleX) / (distance * g_renderer->viewport.scaleX);
     const float cellScaleY = (scaleDistance * cell.scaleY) / (distance * g_renderer->viewport.scaleY);
 

@@ -116,7 +116,6 @@
 #include "UI/Shortcuts/UIShortCutWnd.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Models/ModelAnimation.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Contents/Camera/Camera.h"
 
 // OFFSET: 0x004CCFF0
@@ -4368,9 +4367,9 @@ void CGameMode::ReceiveNotifyGroundSkill(const unsigned char* data) {
       int delay = 0;
       for (int degrees = 0; degrees < 1080; degrees += 72) {
         const int spread = std::rand() % 20;
-        const float radius = static_cast<float>(spread >= 0 ? spread : 0) + g_fireflyModeFive;
+        const float radius = static_cast<float>(spread >= 0 ? spread : 0) + 5.0f;
         matrix rotation;
-        rotation.MakeYRotation(static_cast<float>(degrees) / g_angleDivisor * 3.141592f);
+        rotation.MakeYRotation(static_cast<float>(degrees) / 180.0f * 3.141592f);
         vector3d position;
         position.x = rotation.values[0] * radius + rotation.values[3] * 0.0f + rotation.values[6] * 0.0f + rotation.values[9] + center.x;
         position.y = rotation.values[1] * radius + rotation.values[4] * 0.0f + rotation.values[7] * 0.0f + rotation.values[10] + center.y;

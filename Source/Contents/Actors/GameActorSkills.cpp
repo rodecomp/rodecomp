@@ -791,7 +791,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
 
   if (type == DMG_SPLASH) {
     if (skillId == SC_STARTMARK || skillId == NPC_FATALMENACE) {
-      this->SetAnimationSpeed(static_cast<float>(attackSpeed) / 432.0f * g_effectIconRadius);
+      this->SetAnimationSpeed(static_cast<float>(attackSpeed) / 432.0f * 4.0f);
     }
 
     g_session.PlaySkillEffect(skillId, hitCount, this, static_cast<CGameActor*>(target));
@@ -855,7 +855,7 @@ void CGameActor::ProcessSkillMessage(CGameObject*, const ActorSkillInfo* info, i
     break;
   }
 
-  unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+  unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
   if (this->GetEffectiveJob(-1) == JT_ARCHER_SKELETON || this->GetEffectiveJob(-1) == JT_G_ARCHER_SKELETON) {
     delay += 0xC0;
   }
@@ -1309,7 +1309,7 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
   if (target != nullptr) {
     if (!this->IsSkillWithoutAction(skillId)) {
       const float speed = static_cast<float>(motionSpeed) / 288.0f;
-      unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+      unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
       int effect = -1;
       int followEffect = -1;
       if (skillId >= AG_DESTRUCTIVE_HURRICANE && skillId <= NPC_BO_WOODEN_ATTACK) {
@@ -1370,7 +1370,7 @@ bool CGameActor::SendSplashSkillDamage(CGameActor* target, int skillId, int moti
 bool CGameActor::SendSplashEndureSkillDamage(CGameActor* target, int skillId, int motionSpeed, int damage, int cellX, int cellY, int level) {
   if (target != nullptr) {
     if (!this->IsSkillWithoutAction(skillId)) {
-      unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * g_attackMotionTimeMultiplier);
+      unsigned delay = static_cast<unsigned>(this->attackMotion * this->render.speed * 24.0f);
       ActorDamageMessage message(
         0x61, damage, delay + timeGetTime(), this->hitTargetAid, this->render.accountId, cellX, cellY, -1, -1, level, static_cast<float>(motionSpeed) / 288.0f,
         skillId

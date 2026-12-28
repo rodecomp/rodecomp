@@ -558,7 +558,7 @@ void SpriteLayerRenderer::DrawLayer(
     if (layer == SPRITE_LAYER_BODY) {
       const float depthScale = (quad.bottomRhw - quad.topRhw) / (quad.bottom - quad.top);
       this->depthScale = depthScale;
-      this->depthBias = ((quad.topRhw + quad.bottomRhw) - (quad.top + quad.bottom) * depthScale) * g_depthAverageHalf;
+      this->depthBias = ((quad.topRhw + quad.bottomRhw) - (quad.top + quad.bottom) * depthScale) * 0.5f;
     }
 
     if (pcRef->hover.translucentOther[0] == 1) {

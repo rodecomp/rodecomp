@@ -2,7 +2,6 @@
 
 #include "Client/Application/ErrorDialog.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/DX7/RendererFogDX7.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DeviceContext/DCSurface.h"
@@ -51,8 +50,8 @@ void CRendererDX7::ApplyFog() {
     else
       capsPair[1] = capsPair[0];
     const D3DDEVICEDESC7& caps = capsPair[1];
-    const float start = g_depthStart * 1490.0f + g_projectionDepthOffset;
-    const float end = g_depthEnd * 1490.0f + g_projectionDepthOffset;
+    const float start = g_depthStart * 1490.0f + 10.0f;
+    const float end = g_depthEnd * 1490.0f + 10.0f;
     const int vertexFog = (caps.dpcTriCaps.dwRasterCaps & D3DPRASTERCAPS_FOGVERTEX) != 0;
 
     {

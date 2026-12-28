@@ -1,7 +1,6 @@
 #include "Contents/Models/ModelActor.h"
 #include "Contents/Models/ModelAnimation.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 
 #include <array>
 #include <cmath>
@@ -10,7 +9,7 @@
 namespace {
   // INLINED
   float Radians(float degrees) {
-    return degrees / g_angleDivisor * 3.141592f;
+    return degrees / 180.0f * 3.141592f;
   }
 }
 

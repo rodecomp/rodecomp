@@ -11,7 +11,6 @@
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Utility/Math/AffineMatrix.h"
 
 #include <cmath>
@@ -161,7 +160,7 @@ void CAcidifiedThrow::OnProcess() {
       rotation.MakeYRotation(2.0943947f);
     }
 
-    actorView.y -= g_projectionDepthOffset;
+    actorView.y -= 10.0f;
 
     const matrix& inverse = g_modeMgr.GetGameMode()->camera->frame.inverse;
     const vector3d world = TransformPoint(inverse, actorView);

@@ -1,4 +1,3 @@
-#include "Utility/Math/ClientAngles.h"
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/GrannyCorpse.h"
 #include "Contents/Actors/GrannyGameActor.h"
@@ -694,7 +693,7 @@ void C3dGrannyGameActor::RenderCached(const matrix& view) {
   CView* camera = g_modeMgr.GetGameMode()->camera;
   matrix rotation;
   rotation.MakeXRotation(1.570796f);
-  rotation.AppendYRotation((this->angle + g_angleDivisor) / g_angleDivisor * 3.141592f);
+  rotation.AppendYRotation((this->angle + 180.0f) / 180.0f * 3.141592f);
   vector3d position;
   position = this->placement.position;
   position.x -= 2.0f;

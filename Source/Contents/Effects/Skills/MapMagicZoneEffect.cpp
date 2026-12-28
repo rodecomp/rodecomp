@@ -197,7 +197,7 @@ static inline void UpdateRibbonInlined(CMapMagicZoneEffect* effect, CParticle* p
 
     const int segment = particle->columnIndex;
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-    const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+    const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int angle = static_cast<int>(step * segment + particle->angle) % 360;
     const float flat = wave * g_cosTable[particle->phaseParameter];
     const float rise = wave * g_sinTable[particle->phaseParameter];
@@ -310,7 +310,7 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
   if (particle) {
     const int segment = particle->columnIndex;
     const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-    const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+    const int step = static_cast<int>(particle->angleParameter / 20.0f);
     const int angle = static_cast<int>(step * segment + particle->angle) % 360;
     const float cosine = g_cosTable[angle];
     const float sine = g_sinTable[angle];
@@ -359,7 +359,7 @@ void CMapMagicZoneEffect::UpdateRibbonVertices(CParticle* particle) {
 // FUNCTION: fn_46082
 void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
   if (particle) {
-    particle->angle = static_cast<float>(static_cast<int>(particle->rowIndex + particle->angle + g_masterReachDistance));
+    particle->angle = static_cast<float>(static_cast<int>(particle->rowIndex + particle->angle + 3.0f));
 
     {
       matrix rotation;
@@ -371,7 +371,7 @@ void CMapMagicZoneEffect::UpdateRibbon(CParticle* particle) {
     {
       const int segment = particle->columnIndex;
       const float wave = g_sinTable[segment * 9] * particle->speedParameter;
-      const int step = static_cast<int>(particle->angleParameter / g_fireflyGroundOffset);
+      const int step = static_cast<int>(particle->angleParameter / 20.0f);
       const int angle = static_cast<int>(step * segment + particle->angle) % 360;
       const float cosine = g_cosTable[angle];
       const float sine = g_sinTable[angle];

@@ -11,10 +11,8 @@
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 #include "Contents/Effects/Core/RagEffectState.h"
 #include "Render/Renderer.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
@@ -39,29 +37,8 @@
 
 enum : int { kEffectSlotCount = std::extent_v<decltype(CEffectPrim::slots)> };
 
-// GLOBAL: gl_28552
-float g_zeroValue = 0.0f;
-
 // GLOBAL: gl_24499
 int g_overrideColor = 0;
-
-// GLOBAL: gl_28556
-float g_ribbonNegativeTwelve = -12.0f;
-
-// GLOBAL: gl_28557
-float g_attackMotionTimeMultiplier = 24.0f;
-
-// GLOBAL: gl_25975
-float g_effectIconRadius = 4.0f;
-
-// GLOBAL: gl_25989
-float g_heightSpeedSign = -1.0f;
-
-// GLOBAL: gl_25990
-float g_fullCircleAngle = 360.0f;
-
-// GLOBAL: gl_25987
-float g_masterReachDistance = 3.0f;
 
 // INLINED
 static inline void MatrixMult(vector3d& result, const vector3d& v, const matrix& m) {
@@ -869,7 +846,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     }
   } else if (extra == 3) {
     RagEffectFaceVertex vertex = TransformVert(wtm, this->placement.position);
-    const float width = std::fabs(this->triangles[*rpCnt].vertices[0].x - this->triangles[*rpCnt].vertices[1].x) * g_depthAverageHalf;
+    const float width = std::fabs(this->triangles[*rpCnt].vertices[0].x - this->triangles[*rpCnt].vertices[1].x) * 0.5f;
     this->triangles[*rpCnt].vertices[0].x = vertex.x + width;
     this->triangles[*rpCnt].vertices[1].x = vertex.x - width;
     this->triangles[*rpCnt].vertices[2].x = vertex.x - width;
@@ -925,7 +902,7 @@ __declspec(safebuffers) void CEffectPrim::RenderTeiRect(
     }
   } else if (extra == 3) {
     RagEffectFaceVertex vertex = TransformVert(wtm, this->placement.position);
-    const float width = std::fabs(this->triangles[*rpCnt].vertices[0].x - this->triangles[*rpCnt].vertices[1].x) * g_depthAverageHalf;
+    const float width = std::fabs(this->triangles[*rpCnt].vertices[0].x - this->triangles[*rpCnt].vertices[1].x) * 0.5f;
     this->triangles[*rpCnt].vertices[0].x = vertex.x + width;
     this->triangles[*rpCnt].vertices[1].x = vertex.x - width;
     this->triangles[*rpCnt].vertices[2].x = vertex.x + width;
@@ -2258,7 +2235,7 @@ void CEffectPrim::RenderHitLine3(matrix& wtm) {
 
       if (this->slots[ec].alphaT >= 3) {
         for (int i = 0; i <= 3; ++i) {
-          const float radius = this->slots[ec].maxHeight * g_effectIconRadius;
+          const float radius = this->slots[ec].maxHeight * 4.0f;
           const float tx = radius * g_cosTable[i * 120];
           const float ry = radius * g_sinTable[i * 120] - 5.0f;
           vec2.Set(vecA.x + (tx * g_cosTable[angle]), vecA.y + ry, vecA.z + (tx * g_sinTable[angle]));
@@ -3392,8 +3369,8 @@ __declspec(safebuffers) void CEffectPrim::RenderTrailSquares(matrix& wtm) {
       }
 
       if (step == 0) {
-        shrink += g_depthAverageHalf;
-      } else {
+        shrink += 0.5f;
+      } else if (step < 2) {
         shrink += 0.25f;
       }
     }
@@ -3421,7 +3398,7 @@ void CEffectPrim::RenderColorPanel(matrix& wtm) {
     const int opposite = angle >= 180 ? angle - 180 : angle + 180;
     float sn = g_sinTable[angle];
     float cs = g_cosTable[angle];
-    const float half = size * g_depthAverageHalf;
+    const float half = size * 0.5f;
     this->slots[ec].vecBPre.x = half * cs - sn * 0.0f;
     this->slots[ec].vecBPre.z = half * sn + cs * 0.0f;
     this->slots[ec].vecBPre.y = half - this->slots[ec].height[4];
@@ -3938,7 +3915,7 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
     angle = this->slots[ec].fullDisplayAngle;
     rx = this->slots[ec].distance;
 
-    if (this->slots[ec].height[8] >= g_fullCircleAngle || this->slots[ec].height[8] < 0.0f) {
+    if (this->slots[ec].height[8] >= 360.0f || this->slots[ec].height[8] < 0.0f) {
       this->slots[ec].height[8] = 0.0f;
     }
 
@@ -3983,11 +3960,11 @@ void CEffectPrim::RenderFieldPanel(matrix& wtm) {
     vec4.z = sn1 * rx;
     vec4.y = 0.0f;
 
-    if (this->slots[ec].height[9] == g_projectionDepthOffset) {
-      vec1.x += g_effectIconRadius;
-      vec2.x += g_effectIconRadius;
-      vec3.x += g_effectIconRadius;
-      vec4.x += g_effectIconRadius;
+    if (this->slots[ec].height[9] == 10.0f) {
+      vec1.x += 4.0f;
+      vec2.x += 4.0f;
+      vec3.x += 4.0f;
+      vec4.x += 4.0f;
     }
 
     this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
@@ -5745,7 +5722,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
   }
   {
       if (this->slots[ec].flag1[0] == DRIFTING_ORB_STYLE_TWO_EXTRA_GLOWS) {
-        rx = this->slots[ec].distance * g_masterReachDistance;
+        rx = this->slots[ec].distance * 3.0f;
         rx += g_sinTable[static_cast<int>(this->slots[ec].height[8])] * this->slots[ec].distance * 0.05f;
 
         vec1.x = g_cosTable[angle] * rx;
@@ -5868,7 +5845,7 @@ void CEffectPrim::RenderLayeredGlow(matrix& wtm) {
       }
 
       auto& slot = this->slots[ec];
-      rx = slot.distance * g_depthAverageHalf;
+      rx = slot.distance * 0.5f;
       rx += g_sinTable[static_cast<int>(slot.height[8])] * slot.distance * 0.05f;
 
       vec1.x = g_cosTable[angle] * rx;
@@ -7293,7 +7270,7 @@ __declspec(safebuffers) void CEffectPrim::RenderRecordRings(matrix& wtm) {
   vector3d vec3;
   vector3d vec4;
 
-  maxAngle = g_fullCircleAngle - this->arcAngle;
+  maxAngle = 360.0f - this->arcAngle;
 
   for (int j = 0; j < this->numSegment; ++j) {
     i = 0.0f;
@@ -7919,11 +7896,11 @@ void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * this->slots[ec].flag1[1];
     } else {
       alpha = 50;
-      if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
+      if (vec1.y < -4.0f) {
+        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
       }
-      if (g_effectHoverUpperY < vec1.y) {
-        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+      if (-0.5f < vec1.y) {
+        alpha = static_cast<int>(vec1.y * -100.0f);
       }
     }
 
@@ -7978,11 +7955,11 @@ void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * this->slots[ec].flag1[2];
     } else {
       alpha = 50;
-      if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
+      if (vec1.y < -4.0f) {
+        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
       }
-      if (g_effectHoverUpperY < vec1.y) {
-        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+      if (-0.5f < vec1.y) {
+        alpha = static_cast<int>(vec1.y * -100.0f);
       }
     }
 
@@ -8035,11 +8012,11 @@ void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * this->slots[ec].flag1[3];
     } else {
       alpha = 50;
-      if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
+      if (vec1.y < -4.0f) {
+        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
       }
-      if (g_effectHoverUpperY < vec1.y) {
-        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+      if (-0.5f < vec1.y) {
+        alpha = static_cast<int>(vec1.y * -100.0f);
       }
     }
 
@@ -8093,11 +8070,11 @@ void CEffectPrim::RenderGroundFog(matrix& wtm) {
       alpha = 255 - 2 * this->slots[ec].flag1[4];
     } else {
       alpha = 50;
-      if (vec1.y < g_effectHoverLowerY) {
-        alpha = static_cast<int>((vec1.y + g_effectIconRadius) * 15.0f + g_effectHoverBaseAlpha);
+      if (vec1.y < -4.0f) {
+        alpha = static_cast<int>((vec1.y + 4.0f) * 15.0f + 50.0f);
       }
-      if (g_effectHoverUpperY < vec1.y) {
-        alpha = static_cast<int>(vec1.y * g_effectHoverAlphaScale);
+      if (-0.5f < vec1.y) {
+        alpha = static_cast<int>(vec1.y * -100.0f);
       }
     }
 
@@ -8642,7 +8619,7 @@ __declspec(safebuffers) void CEffectPrim::RenderChemical(matrix& wtm) {
 
       this->Tei_TowardScreen(vec1, vec2, vec3, vec4, this->slots[0].alphaT, this->slots[1].alphaT);
 
-      angle = static_cast<int>(alpha * g_depthAverageHalf);
+      angle = static_cast<int>(alpha * 0.5f);
 
       this->RenderTeiRect(&rpCnt, static_cast<short>(angle), vec1, vec2, vec3, vec4, wtm, 0, 0, 0, 255, 255, 255, 0.0f, 1.0f, 0.0f, 1.0f, 0);
 
@@ -9435,13 +9412,13 @@ void CEffectPrim::RenderSphere(matrix& wtm) {
   vector3d vec3;
   vector3d vec4;
   int rpCnt = 0;
-  float incU = 1.0f / (g_fullCircleAngle / this->arcAngle);
-  float incV = 1.0f / (g_angleDivisor / this->arcAngle);
+  float incU = 1.0f / (360.0f / this->arcAngle);
+  float incV = 1.0f / (180.0f / this->arcAngle);
   float uVal;
   float vVal = 0.0f;
 
-  maxAngle = g_fullCircleAngle - this->arcAngle;
-  maxLatitude = g_cameraYawOffset - this->arcAngle;
+  maxAngle = 360.0f - this->arcAngle;
+  maxLatitude = 90.0f - this->arcAngle;
 
   for (i = -90.0f; i <= maxLatitude; i += this->arcAngle) {
     uVal = 0.0f;

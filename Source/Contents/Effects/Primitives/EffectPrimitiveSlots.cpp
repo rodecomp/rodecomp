@@ -7,7 +7,6 @@
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
 #include "Contents/Effects/Core/RagEffect.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 
 #include <cstdlib>
@@ -770,8 +769,8 @@ void CEffectPrim::PrimHoverFollow() {
 
       this->slots[index].vecBNow.x = this->placement.position.x;
       this->slots[index].vecBNow.z = this->placement.position.z;
-      this->slots[index].vecBPre.y = this->placement.position.y - g_effectPrimitiveOuterSpan;
-      this->slots[index].vecBNow.y = g_sinTable[this->slots[index].rotStart] * g_masterReachDistance + this->slots[index].vecBPre.y;
+      this->slots[index].vecBPre.y = this->placement.position.y - 6.0f;
+      this->slots[index].vecBNow.y = g_sinTable[this->slots[index].rotStart] * 3.0f + this->slots[index].vecBPre.y;
     }
   }
 }

@@ -8,7 +8,6 @@
 #include "Contents/Effects/Particles/Particle.h"
 #include "Contents/Models/ModelAnimation.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 
 #include <algorithm>
 #include <cstdlib>

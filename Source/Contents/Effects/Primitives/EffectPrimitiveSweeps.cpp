@@ -1,7 +1,6 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveMotionHelpers.h"
 #include "Contents/Effects/Primitives/EffectPrimitiveState.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Utility/Math/AffineMatrix.h"
 
 #include <algorithm>
@@ -30,7 +29,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquares(matrix& wtm) {
     float tilt = slot.height[tiltHeightIndex];
     const int angle1 = slot.fullDisplayAngle;
     float radius = slot.distance;
-    if (tilt >= g_fullCircleAngle || tilt < 0.0f) {
+    if (tilt >= 360.0f || tilt < 0.0f) {
       slot.height[tiltHeightIndex] = 0.0f;
       tilt = 0.0f;
     }
@@ -101,7 +100,7 @@ __declspec(safebuffers) void CEffectPrim::RenderSpinSquare(
   const float scaled = distance * scale;
   float tilt = slot.height[8];
   const int angle1 = slot.fullDisplayAngle;
-  if (tilt >= g_fullCircleAngle || tilt < 0.0f) {
+  if (tilt >= 360.0f || tilt < 0.0f) {
     slot.height[8] = 0.0f;
     tilt = 0.0f;
   }

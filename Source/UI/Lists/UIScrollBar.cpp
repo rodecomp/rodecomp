@@ -829,8 +829,8 @@ void UIEditCtrl_Custom::PaintText() {
     if (this->labelAlignment == 1) {
       x = this->geometry.width - x - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0);
     } else if (this->labelAlignment == 2) {
-      const float center = this->geometry.width * g_depthAverageHalf;
-      x = static_cast<int>(center - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0) * g_depthAverageHalf);
+      const float center = this->geometry.width * 0.5f;
+      x = static_cast<int>(center - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0) * 0.5f);
     }
     const int left = begin ? this->TextWidth(display.c_str(), begin, 0, 12, 0, 0) : 0;
     const int right = end ? this->TextWidth(display.c_str(), end, 0, 12, 0, 0) : 0;
@@ -861,8 +861,8 @@ void UIEditCtrl_Custom::PaintText() {
     if (this->labelAlignment == 1) {
       x = this->geometry.width - x - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0);
     } else if (this->labelAlignment == 2) {
-      const float center = this->geometry.width * g_depthAverageHalf;
-      x = static_cast<int>(center - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0) * g_depthAverageHalf);
+      const float center = this->geometry.width * 0.5f;
+      x = static_cast<int>(center - this->TextWidth(display.c_str(), 0, 0, 12, this->labelBold, 0) * 0.5f);
     }
     this->DrawLabel(x, y, display.c_str());
   }

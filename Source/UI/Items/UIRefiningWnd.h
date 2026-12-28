@@ -11,8 +11,6 @@
 #include <string>
 #include <vector>
 
-extern const char g_gradeBLiteral[];
-
 enum RefiningState : int {
   REFINING_STATE_WAIT = 0,
   REFINING_STATE_READY = 1,

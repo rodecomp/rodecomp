@@ -2622,7 +2622,7 @@ void UIWindowMgr::DrawLoginOverlay() {
   rect.left = static_cast<int>(this->loginButtonPanelOffset.x + static_cast<float>(quarter) * 3.1f);
   rect.top = static_cast<int>(this->loginButtonPanelOffset.y + static_cast<float>(third) * 2.4f);
   rect.right = quarter + rect.left;
-  const float half = static_cast<float>(third) * g_depthAverageHalf;
+  const float half = static_cast<float>(third) * 0.5f;
   rect.bottom = static_cast<int>(static_cast<float>(rect.top) + half);
   g_modeMgr.GetGameMode()->DrawTexture(rect, 0, 0.0999f, 0xFFFFFFFF, g_texMgr.Load("유저인터페이스\\T_중력성인.tga", 0, false, true, false), region);
 
@@ -7733,7 +7733,7 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
       window = new UIPreviewEquipWnd();
       window->SetSize(280, 260);
       window->Move(
-        static_cast<int>((g_renderer->viewport.width - 280) * g_depthAverageHalf), static_cast<int>((g_renderer->viewport.height - 260) * g_depthAverageHalf)
+        static_cast<int>((g_renderer->viewport.width - 280) * 0.5f), static_cast<int>((g_renderer->viewport.height - 260) * 0.5f)
       );
       window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&this->previewEquipWndInfo), 0, 0, 0);
       this->AddRendered(window);
@@ -7742,8 +7742,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     break;
   case WID_REFININGWND: {
-    const int x = static_cast<int>((g_renderer->viewport.width - 264) * g_depthAverageHalf);
-    const int y = static_cast<int>((g_renderer->viewport.height - 346) * g_depthAverageHalf);
+    const int x = static_cast<int>((g_renderer->viewport.width - 264) * 0.5f);
+    const int y = static_cast<int>((g_renderer->viewport.height - 346) * 0.5f);
     this->EnsureWindow(WID_ITEMWND);
     if (this->itemWnd) {
       this->itemWnd->Move(x + 264, y - this->itemWnd->geometry.height + 346);
@@ -7966,8 +7966,8 @@ UIWindow* UIWindowMgr::EnsureWindow(int id) {
     }
     break;
   case WID_GRADEENCHANTWND: {
-    const int x = static_cast<int>((g_renderer->viewport.width - 400) * g_depthAverageHalf - 100.0f);
-    const int y = static_cast<int>((g_renderer->viewport.height - 330) * g_depthAverageHalf);
+    const int x = static_cast<int>((g_renderer->viewport.width - 400) * 0.5f - 100.0f);
+    const int y = static_cast<int>((g_renderer->viewport.height - 330) * 0.5f);
     this->EnsureWindow(WID_ITEMWND);
     if (this->itemWnd) {
       this->itemWnd->Move(x + 400, y - this->itemWnd->geometry.height + 330);

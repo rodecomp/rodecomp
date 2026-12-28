@@ -12,7 +12,6 @@
 #include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Models/ModelAnimation.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Utility/Math/Vector3d.h"
 
 #include <algorithm>
@@ -344,7 +343,7 @@ inline void CLightSphereEffect::UpdateSphere(CParticle* particle) {
 
     matrix rotation;
     rotation.Identity();
-    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / g_angleDivisor * 3.141592f);
+    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
 
     matrix scaling;
     scaling.Identity();

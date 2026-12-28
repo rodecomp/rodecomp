@@ -1,6 +1,5 @@
 #include "Contents/Actors/ActorEnums.h"
 #include "Contents/Actors/EffectActors.h"
-#include "Render/Projection/RenderProjection.h"
 #include "Client/Mode/GameModeResultEnums.h"
 #include "Client/Mode/ModeDragState.h"
 #include "Contents/Ground/TerrainHeight.h"
@@ -8396,7 +8395,7 @@ void CGameMode::ProcessRightButtonDrag() {
 
     if (!HIBYTE(GetAsyncKeyState(VK_MENU)) && HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
       const int delta = (g_mouse.y - this->oldMouseY) / 2;
-      float range = g_projectionDepthOffset;
+      float range = 10.0f;
       if (this->canRotateView) {
         range = 20.0f;
       }
@@ -8493,7 +8492,7 @@ void CGameMode::ProcessMouseWheel(int requireControl) {
 
   if (HIBYTE(GetAsyncKeyState(VK_SHIFT))) {
     const float step = g_mouse.wheel > 0 ? -5.0f : 5.0f;
-    float range = g_projectionDepthOffset;
+    float range = 10.0f;
     if (this->canRotateView) {
       range = 20.0f;
     }
@@ -9678,8 +9677,8 @@ void CGameMode::UpdateCursorOffset(ActorPickInfo* pick, int handled) {
     }
     if (offset) {
       const float bottom = pick->corners[1].y;
-      const float halfHeight = (pick->corners[0].y - bottom) * g_depthAverageHalf;
-      this->cursorOffsetX = (pick->corners[0].x - pick->corners[1].x) * g_depthAverageHalf + pick->corners[1].x - static_cast<float>(g_mouse.x);
+      const float halfHeight = (pick->corners[0].y - bottom) * 0.5f;
+      this->cursorOffsetX = (pick->corners[0].x - pick->corners[1].x) * 0.5f + pick->corners[1].x - static_cast<float>(g_mouse.x);
       this->cursorOffsetY = halfHeight + bottom - static_cast<float>(g_mouse.y);
     }
   }

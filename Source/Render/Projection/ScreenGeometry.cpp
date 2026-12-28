@@ -74,7 +74,7 @@ static ScreenPoint operator+(const ScreenPoint& a, const ScreenPoint& b) {
 }
 
 // INLINED
-static ScreenPoint operator*(const ScreenPoint& a, float s) {
+static ScreenPoint operator*(const ScreenPoint& a, const float& s) {
   return ScreenPoint(a.x * s, a.y * s);
 }
 
@@ -106,7 +106,7 @@ void DrawDashedScreenLine(
     return;
   }
 
-  const ScreenPoint halfDash = dashStep * g_depthAverageHalf;
+  const ScreenPoint halfDash = dashStep * 0.5f;
   ScreenPoint p0;
   ScreenPoint p1;
   ScreenPoint p2;

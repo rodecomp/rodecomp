@@ -207,7 +207,6 @@ constexpr std::vector<RenderPrimitive *, std::allocator<RenderPrimitive *>>::~ve
 #include <string>
 #include <windows.h>
 #include <timeapi.h>
-#include "Render/Projection/RenderProjection.h"
 #include "Render/Textures/SpriteAtlas.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Render/DeviceContext/DeviceContext.h"

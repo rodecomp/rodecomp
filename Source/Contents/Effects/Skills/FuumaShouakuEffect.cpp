@@ -52,7 +52,7 @@ void CFuumaShouakuEffect::Open() {
   const float* target = this->sourcePosition;
   const float* origin = this->position;
   const vector3d direction{target[0] - origin[0], target[1] - origin[1], target[2] - origin[2]};
-  this->travelFrames = static_cast<int>(SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z) * g_depthAverageHalf);
+  this->travelFrames = static_cast<int>(SquareRoot(direction.y * direction.y + direction.x * direction.x + direction.z * direction.z) * 0.5f);
 
   const float velocityX = target[0] - origin[0];
   const float velocityY = target[1] - origin[1];

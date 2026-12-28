@@ -17,7 +17,6 @@
 #include "Contents/Sound/SoundMgr.h"
 #include "Contents/World/World.h"
 #include "Render/Textures/TextureCache.h"
-#include "Render/Projection/RenderProjection.h"
 
 #include <algorithm>
 #include <bit>
@@ -2416,9 +2415,9 @@ void CRagEffect::TexturedPulseKind(const char* name, char kind) {
 
     if (kind == 0) {
       if (g_serviceOptions.Get(TT_MIN_EFFECT_ON_OFF) != 0) {
-        this->lastPrim->slots[ec].maxHeight = g_projectionDepthOffset;
+        this->lastPrim->slots[ec].maxHeight = 10.0f;
       } else {
-        this->lastPrim->slots[ec].maxHeight = g_effectHoverBaseAlpha;
+        this->lastPrim->slots[ec].maxHeight = 50.0f;
       }
     } else if (kind == 1) {
       this->lastPrim->slots[ec].maxHeight = 16.0f;

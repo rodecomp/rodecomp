@@ -5,7 +5,6 @@
 #include "Contents/Effects/Core/EffectMemoryMgr.h"
 #include "Contents/Effects/Particles/Particle.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Utility/Math/ClientAngles.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Effects/Primitives/EffectPrim.h"
 
@@ -201,7 +200,7 @@ void CEmitterEffect::MoveParticle(CParticle* particle) {
     matrix rotation;
     rotation.Identity();
     const CView* view = g_modeMgr.GetGameMode()->camera;
-    rotation.MakeXRotation(view->camera.pitch / g_angleDivisor * 3.141592f);
+    rotation.MakeXRotation(view->camera.pitch / 180.0f * 3.141592f);
     matrix scale;
     scale.Identity();
     scale.SetScale(particle->scale * this->width, particle->scale * this->height, 1.0f);
@@ -286,7 +285,7 @@ void CEmitterEffect::UpdateParticle(CParticle* particle) {
         matrix rotation;
         rotation.Identity();
         const CView* view = g_modeMgr.GetGameMode()->camera;
-        rotation.MakeXRotation(view->camera.pitch / g_angleDivisor * 3.141592f);
+        rotation.MakeXRotation(view->camera.pitch / 180.0f * 3.141592f);
         matrix scale;
         scale.Identity();
         scale.SetScale(particle->scale * this->width, particle->scale * this->height, 1.0f);
