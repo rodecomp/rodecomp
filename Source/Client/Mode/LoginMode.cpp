@@ -2224,11 +2224,9 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
   case PINCODE_OK:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     g_session.m_passwordWndMode = PASSWORDWND_MODE_OK;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_PASSED:
     g_session.m_passwordWndMode = PASSWORDWND_MODE_PASSED;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_WRONG: {
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
@@ -2243,38 +2241,34 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
         120, 0
       );
     }
-    break;
+    return;
   }
   case PINCODE_ILLEGAL:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_RESTRICT_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    break;
+    return;
   case PINCODE_KSSN:
     g_windowMgr.CloseWindow(WID_SECONDPASSWORDINPUTWND);
     this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     g_windowMgr.Confirm(LookupMessage(MSI_SECOND_PASSWORD_EDIT_PERSONALNUM_PW), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
-    break;
+    return;
   case PINCODE_NOTSET:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_NOTSET;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_EXPIRED:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_EXPIRED;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_NEW:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_NEW;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_ASK:
     g_session.m_passwordWndAccountId = packet->value;
     g_session.m_passwordWndMode = PASSWORDWND_MODE_ASK;
     this->passwordRetryCount = 0;
-    this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
     break;
   case PINCODE_UNKNOWN_9: {
     const char* text = LookupMessage(MSI_TAREN_LOGINREFUSE_FAIL_SYSTEM);
@@ -2282,7 +2276,7 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
     g_windowMgr.Confirm(
       FormatString(OBFUSCATE_DECRYPT(0x49D33529F1556333ULL, source), text, PINCODE_UNKNOWN_9), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0
     );
-    break;
+    return;
   }
   case PINCODE_UNKNOWN_10: {
     const char* text = LookupMessage(MSI_TAREN_LOGINREFUSE_FAIL_SYSTEM);
@@ -2290,7 +2284,7 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
     g_windowMgr.Confirm(
       FormatString(OBFUSCATE_DECRYPT(0x01CB4F1DF9D3F931ULL, source), text, PINCODE_UNKNOWN_10), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0
     );
-    break;
+    return;
   }
   case PINCODE_UNKNOWN_11: {
     const char* text = LookupMessage(MSI_TAREN_LOGINREFUSE_FAIL_SYSTEM);
@@ -2298,9 +2292,12 @@ void CLoginMode::ReceiveSecondPasswordLogin(const PasswordModePacket* packet) {
     g_windowMgr.Confirm(
       FormatString(OBFUSCATE_DECRYPT(0xC5B1BBCD9BC9C997ULL, source), text, PINCODE_UNKNOWN_11), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0
     );
-    break;
+    return;
   }
+  default:
+    return;
   }
+  this->pendingCursorType = LOGIN_STATE_SELECT_CHARACTER;
 }
 
 // OFFSET: 0x00D97410
