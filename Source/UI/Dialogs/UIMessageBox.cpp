@@ -1739,8 +1739,7 @@ void UIFrameWnd::OnLBtnDown(int x, int y) {
   this->ToScreen(screen[1], screen[0]);
   this->m_dragX = screen[1];
   this->m_dragY = screen[0];
-  this->m_originX = this->geometry.x;
-  this->m_originY = this->geometry.y;
+  this->UIFrameWnd::StoreMoveOrigin();
   this->geometry.targetAlpha = 128;
   this->geometry.alphaStart = timeGetTime();
   g_snapMgr.CaptureOrigins(this);
