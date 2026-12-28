@@ -97,13 +97,7 @@ void CUIVScrollBar::SetThumbImages(const std::string& top, const std::string& mi
   this->thumb->Move(0, this->upButton->geometry.height);
   this->thumb->Show(WINDOW_VISIBLE);
 
-  CUIThumb* bar = this->thumb;
-  bar->resizable = 1;
-  bar->topName = top;
-  bar->middleName = middle;
-  bar->bottomName = bottom;
-  bar->LoadSkin(0);
-  bar->Invalidate();
+  this->thumb->SetImages(top, middle, bottom);
   this->Invalidate();
 }
 
@@ -118,11 +112,7 @@ void CUIVScrollBar::SetThumbImage(const std::string& name) {
     this->thumb->Move(0, this->upButton->geometry.height);
     this->thumb->Show(WINDOW_VISIBLE);
 
-    CUIThumb* bar = this->thumb;
-    bar->resizable = 0;
-    bar->middleName = name;
-    bar->LoadSkin(0);
-    bar->Invalidate();
+    this->thumb->SetImage(name);
   }
 
   this->Invalidate();
