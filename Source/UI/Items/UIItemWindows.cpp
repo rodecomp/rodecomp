@@ -9416,7 +9416,7 @@ bool UIItemStoreFindWnd::UpdateItemNames() {
     char* cursor = text;
     std::vector<const char*> breaks;
     ITEM_INFO item = *it;
-    int remaining = 0x100;
+    int remaining = sizeof(text);
     int highlightColor;
     this->BuildItemName(&item, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
     it->SetName(text);
@@ -9437,7 +9437,7 @@ bool UIItemStoreSubWnd::UpdateItemNames2() {
     char* cursor = text;
     std::vector<const char*> breaks;
     ITEM_INFO item = *it;
-    int remaining = 0x100;
+    int remaining = sizeof(text);
     int highlightColor;
     this->BuildItemName(&item, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
     it->SetName(text);
@@ -9458,7 +9458,7 @@ bool UIItemStoreWnd::UpdateItemNames() {
     char* cursor = text;
     std::vector<const char*> breaks;
     ITEM_INFO item = *it;
-    int remaining = 0x100;
+    int remaining = sizeof(text);
     int highlightColor;
     this->BuildItemName(&item, &highlightColor, &breaks, &cursor, &remaining, &highlight, 1, 0);
     it->SetName(text);
