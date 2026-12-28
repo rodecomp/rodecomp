@@ -9538,32 +9538,6 @@ namespace {
 
   static_assert(sizeof(EquipWindowGradeRecord) == 0x44);
 
-  // INLINED
-  __forceinline void EquipWindowItem(const ITEM_INFO& item) {
-    if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      g_session.petEggIndex = item.itemIndex;
-    }
-
-    if (item.wearLocation != 0) {
-      if (g_session.IsCostumeLocation(item.wearLocation)) {
-        g_session.EquipAlternateCostumeItem(item);
-      } else {
-        g_session.Equip(item);
-      }
-    }
-
-    if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
-      const int petEgg = std::atoi(g_session.LookupClientItemByIdentity(g_session.petEggIndex).itemId.c_str());
-      if (!g_petEvolutionMgr->IsAutoFeeding(petEgg) && g_session.m_petAutoFeed == true) {
-        g_session.SendPetAutoFeedOption(0);
-      }
-
-      EquipmentProperties::CEquipmentPropertiesMgr* manager = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
-      const int itemId = std::atoi(item.itemId.c_str());
-      const int kind = EQUIP_EXPANSION_PET;
-      manager->AddExpansion(kind, itemId, false);
-    }
-  }
 }
 
 // OFFSET: 0x00D28950
@@ -9577,11 +9551,75 @@ void CGameMode::ReceiveEquipWindowMicroscope4(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddStoreEquipItem<2>(
-      record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
-      record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
-      record->options, 0, EquipWindowItem
-    );
+    {
+      std::int16_t grade = 0;
+      PickupItemOptions options = record->options;
+      bool placeEtcTab = (record->flags >> 2) & 1;
+      std::uint16_t sprite = record->sprite;
+      std::uint16_t bindOnEquip = record->bindOnEquip;
+      std::uint32_t expireTime = record->expireTime;
+      unsigned char refine = record->refine;
+      bool damaged = (record->flags >> 1) & 1;
+      bool identified = record->flags & 1;
+      int itemId = record->itemId;
+      std::uint32_t card3 = record->cards[3];
+      std::uint32_t card2 = record->cards[2];
+      std::uint32_t card1 = record->cards[1];
+      std::uint32_t card0 = record->cards[0];
+      std::uint32_t wearState = record->wearState;
+      std::int16_t index = record->index;
+      std::uint32_t location = record->location;
+      unsigned char type = record->type;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = wearState;
+      item.quantity = 1;
+      item.cards[0] = card0;
+      item.cards[1] = card1;
+      item.cards[2] = card2;
+      item.cards[3] = card3;
+      item.SetItemId(itemId);
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.sprite = sprite;
+      item.placeEtcTab = placeEtcTab;
+      item.optionCount = CountStoreItemOptions(options.options);
+      item.grade = grade;
+      for (int i = 0; i < item.optionCount; ++i) {
+        item.options[i] = options.options[i];
+      }
+      
+      if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
+        g_session.petEggIndex = item.itemIndex;
+      }
+
+      if (item.wearLocation != 0) {
+        if (g_session.IsCostumeLocation(item.wearLocation)) {
+          g_session.EquipAlternateCostumeItem(item);
+        } else {
+          g_session.Equip(item);
+        }
+      }
+
+      if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
+        const int petEgg = std::atoi(g_session.LookupClientItemByIdentity(g_session.petEggIndex).itemId.c_str());
+        if (!g_petEvolutionMgr->IsAutoFeeding(petEgg) && g_session.m_petAutoFeed == true) {
+          g_session.SendPetAutoFeedOption(0);
+        }
+
+        EquipmentProperties::CEquipmentPropertiesMgr* manager = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
+        const int itemId = std::atoi(item.itemId.c_str());
+        const int kind = EQUIP_EXPANSION_PET;
+        manager->AddExpansion(kind, itemId, false);
+      }
+
+
+    }
   }
 
   g_windowMgr.RefreshItemWindows();
@@ -9636,11 +9674,75 @@ void CGameMode::ReceiveEquipWindowMicroscope5(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddStoreEquipItem<3>(
-      record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
-      record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
-      record->options, 0, EquipWindowItem
-    );
+    {
+      std::int16_t grade = 0;
+      PickupItemOptions options = record->options;
+      bool placeEtcTab = (record->flags >> 2) & 1;
+      std::uint16_t sprite = record->sprite;
+      std::uint16_t bindOnEquip = record->bindOnEquip;
+      std::uint32_t expireTime = record->expireTime;
+      unsigned char refine = record->refine;
+      bool damaged = (record->flags >> 1) & 1;
+      bool identified = record->flags & 1;
+      int itemId = record->itemId;
+      std::uint32_t card3 = record->cards[3];
+      std::uint32_t card2 = record->cards[2];
+      std::uint32_t card1 = record->cards[1];
+      std::uint32_t card0 = record->cards[0];
+      std::uint32_t wearState = record->wearState;
+      std::int16_t index = record->index;
+      std::uint32_t location = record->location;
+      unsigned char type = record->type;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = wearState;
+      item.quantity = 1;
+      item.cards[0] = card0;
+      item.cards[1] = card1;
+      item.cards[2] = card2;
+      item.cards[3] = card3;
+      item.SetItemId(itemId);
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.sprite = sprite;
+      item.placeEtcTab = placeEtcTab;
+      item.optionCount = CountStoreItemOptions(options.options);
+      item.grade = grade;
+      for (int i = 0; i < item.optionCount; ++i) {
+        item.options[i] = options.options[i];
+      }
+      
+      if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
+        g_session.petEggIndex = item.itemIndex;
+      }
+
+      if (item.wearLocation != 0) {
+        if (g_session.IsCostumeLocation(item.wearLocation)) {
+          g_session.EquipAlternateCostumeItem(item);
+        } else {
+          g_session.Equip(item);
+        }
+      }
+
+      if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
+        const int petEgg = std::atoi(g_session.LookupClientItemByIdentity(g_session.petEggIndex).itemId.c_str());
+        if (!g_petEvolutionMgr->IsAutoFeeding(petEgg) && g_session.m_petAutoFeed == true) {
+          g_session.SendPetAutoFeedOption(0);
+        }
+
+        EquipmentProperties::CEquipmentPropertiesMgr* manager = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
+        const int itemId = std::atoi(item.itemId.c_str());
+        const int kind = EQUIP_EXPANSION_PET;
+        manager->AddExpansion(kind, itemId, false);
+      }
+
+
+    }
   }
 
   g_windowMgr.RefreshItemWindows();
@@ -9672,11 +9774,75 @@ void CGameMode::ReceiveEquipWindowMicroscope6(const unsigned char* packet) {
   const EquipWindowGradeRecord* records = reinterpret_cast<const EquipWindowGradeRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const EquipWindowGradeRecord* record = &records[index];
-    AddStoreEquipItem<4>(
-      record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
-      record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
-      record->options, record->grade, EquipWindowItem
-    );
+    {
+      std::int16_t grade = record->grade;
+      PickupItemOptions options = record->options;
+      bool placeEtcTab = (record->flags >> 2) & 1;
+      std::uint16_t sprite = record->sprite;
+      std::uint16_t bindOnEquip = record->bindOnEquip;
+      std::uint32_t expireTime = record->expireTime;
+      unsigned char refine = record->refine;
+      bool damaged = (record->flags >> 1) & 1;
+      bool identified = record->flags & 1;
+      int itemId = record->itemId;
+      std::uint32_t card3 = record->cards[3];
+      std::uint32_t card2 = record->cards[2];
+      std::uint32_t card1 = record->cards[1];
+      std::uint32_t card0 = record->cards[0];
+      std::uint32_t wearState = record->wearState;
+      std::int16_t index = record->index;
+      std::uint32_t location = record->location;
+      unsigned char type = record->type;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = wearState;
+      item.quantity = 1;
+      item.cards[0] = card0;
+      item.cards[1] = card1;
+      item.cards[2] = card2;
+      item.cards[3] = card3;
+      item.SetItemId(itemId);
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.sprite = sprite;
+      item.placeEtcTab = placeEtcTab;
+      item.optionCount = CountStoreItemOptions(options.options);
+      item.grade = grade;
+      for (int i = 0; i < item.optionCount; ++i) {
+        item.options[i] = options.options[i];
+      }
+      
+      if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
+        g_session.petEggIndex = item.itemIndex;
+      }
+
+      if (item.wearLocation != 0) {
+        if (g_session.IsCostumeLocation(item.wearLocation)) {
+          g_session.EquipAlternateCostumeItem(item);
+        } else {
+          g_session.Equip(item);
+        }
+      }
+
+      if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
+        const int petEgg = std::atoi(g_session.LookupClientItemByIdentity(g_session.petEggIndex).itemId.c_str());
+        if (!g_petEvolutionMgr->IsAutoFeeding(petEgg) && g_session.m_petAutoFeed == true) {
+          g_session.SendPetAutoFeedOption(0);
+        }
+
+        EquipmentProperties::CEquipmentPropertiesMgr* manager = EquipmentProperties::CEquipmentPropertiesMgr::GetInstance();
+        const int itemId = std::atoi(item.itemId.c_str());
+        const int kind = EQUIP_EXPANSION_PET;
+        manager->AddExpansion(kind, itemId, false);
+      }
+
+
+    }
   }
 
   g_windowMgr.RefreshItemWindows();
@@ -9699,7 +9865,36 @@ void CGameMode::ReceiveEquipWindowMicroscope6(const unsigned char* packet) {
 
 namespace {
   // INLINED
-  __forceinline void AddInventoryEquipItem(const ITEM_INFO& item) {
+  template <int Site>
+  void AddInventoryEquipListItem(
+    unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card0, std::uint32_t card1, std::uint32_t card2,
+    std::uint32_t card3, int itemId, bool identified, bool damaged, unsigned char refine, std::uint32_t expireTime, std::uint16_t bindOnEquip,
+    std::uint16_t sprite, bool placeEtcTab, PickupItemOptions options, std::int16_t grade
+  ) {
+    ITEM_INFO item;
+    item.itemType = type;
+    item.location = location;
+    item.itemIndex = index;
+    item.wearLocation = wearState;
+    item.quantity = 1;
+    item.cards[0] = card0;
+    item.cards[1] = card1;
+    item.cards[2] = card2;
+    item.cards[3] = card3;
+    item.SetItemId(itemId);
+    item.identified = identified;
+    item.damaged = damaged;
+    item.refiningLevel = refine;
+    item.expireTime = expireTime;
+    item.bindOnEquip = bindOnEquip;
+    item.sprite = sprite;
+    item.placeEtcTab = placeEtcTab;
+    item.optionCount = CountStoreItemOptions(options.options);
+    item.grade = grade;
+    for (int i = 0; i < item.optionCount; ++i) {
+      item.options[i] = options.options[i];
+    }
+    
     if (g_session.IsPetEgg(std::atoi(item.itemId.c_str())) && item.damaged) {
       g_session.petEggIndex = item.itemIndex;
     }
@@ -9728,6 +9923,8 @@ namespace {
       const int kind = EQUIP_EXPANSION_PET;
       manager->AddExpansion(kind, itemId, false);
     }
+
+
   }
 }
 
@@ -9744,11 +9941,9 @@ void CGameMode::ReceiveInventoryEquipList(const unsigned char* packet) {
   PickupItemOptions options = {0};
   for (int index = 0; index < count; ++index) {
     const StoreEquipRecord* record = &records[index];
-    AddStoreEquipItem<5>(
+    AddInventoryEquipListItem<5>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
-      record->identified, record->damaged, record->refine, record->expireTime, record->bindOnEquip, record->sprite, record->placeEtcTab, options, 0,
-      AddInventoryEquipItem
-    );
+      record->identified, record->damaged, record->refine, record->expireTime, record->bindOnEquip, record->sprite, record->placeEtcTab, options, 0);
   }
 
   g_windowMgr.RefreshItemWindows();
@@ -9766,11 +9961,10 @@ void CGameMode::ReceiveInventoryEquipList2(const unsigned char* packet) {
   const StoreEquipOptionRecord* records = reinterpret_cast<const StoreEquipOptionRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const StoreEquipOptionRecord* record = &records[index];
-    AddStoreEquipItem<6>(
+    AddInventoryEquipListItem<6>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
-      record->options, 0, AddInventoryEquipItem
-    );
+      record->options, 0);
   }
 
   g_windowMgr.RefreshItemWindows();
@@ -9973,11 +10167,10 @@ void CGameMode::ReceiveInventoryEquipList3(const unsigned char* packet) {
   const EquipWindowGradeRecord* records = reinterpret_cast<const EquipWindowGradeRecord*>(p + 1);
   for (int index = 0; index < count; ++index) {
     const EquipWindowGradeRecord* record = &records[index];
-    AddStoreEquipItem<7>(
+    AddInventoryEquipListItem<7>(
       record->type, record->location, record->index, record->wearState, record->cards[0], record->cards[1], record->cards[2], record->cards[3], record->itemId,
       record->flags & 1, (record->flags >> 1) & 1, record->refine, record->expireTime, record->bindOnEquip, record->sprite, (record->flags >> 2) & 1,
-      record->options, record->grade, AddInventoryEquipItem
-    );
+      record->options, record->grade);
   }
 
   g_windowMgr.RefreshItemWindows();
@@ -10379,120 +10572,7 @@ void CGameMode::ReceiveItemPickupAck(const unsigned char* data) {
 
 namespace {
 
-  // INLINED
-  __forceinline void AddPickedUpItem(
-    std::uint16_t index, std::uint16_t amount, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, ItemCardSlots slots,
-    std::uint32_t location, unsigned char type, std::uint32_t expireTime, std::uint16_t bindOnEquip, PickupItemOptions options
-  ) {
-    ITEM_INFO item;
-    item.itemType = type;
-    item.location = location;
-    item.itemIndex = index;
-    item.wearLocation = 0;
-    item.quantity = amount;
-    item.SetItemId(itemId);
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = slots.cards[card];
-    }
-    item.identified = identified;
-    item.damaged = damaged;
-    item.refiningLevel = refine;
-    item.expireTime = expireTime;
-    item.bindOnEquip = bindOnEquip;
-    item.selected = 1;
-    item.optionCount = CountStoreItemOptions(options.options);
-    for (int option = 0; option < item.optionCount; ++option) {
-      item.options[option] = options.options[option];
-    }
-    if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
-      g_modeMgr.GetGameMode()->lastPickItemTime = 0;
-    }
-    if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.wearLocation = 0x8000;
-    }
 
-    g_session.AddInventoryItem(item, 1);
-    g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
-      0xFFFF00, 6, 0, 0
-    );
-
-    UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
-    window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
-    window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, amount, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
-    window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
-    if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
-    }
-  }
-
-  // INLINED
-  __forceinline void UpdateReceivedItem(
-    std::uint16_t index, std::uint16_t amount, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, ItemCardSlots slots,
-    std::uint32_t location, unsigned char type, std::uint32_t expireTime, std::uint16_t bindOnEquip, PickupItemOptions options
-  ) {
-    ITEM_INFO item;
-    item.itemType = type;
-    item.location = location;
-    item.itemIndex = index;
-    item.wearLocation = 0;
-    item.quantity = amount;
-    item.SetItemId(itemId);
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = slots.cards[card];
-    }
-    item.identified = identified;
-    item.damaged = damaged;
-    item.refiningLevel = refine;
-    item.expireTime = expireTime;
-    item.bindOnEquip = bindOnEquip;
-    item.selected = 1;
-    item.optionCount = CountStoreItemOptions(options.options);
-    for (int option = 0; option < item.optionCount; ++option) {
-      item.options[option] = options.options[option];
-    }
-    if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
-      g_modeMgr.GetGameMode()->lastPickItemTime = 0;
-    }
-    if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.wearLocation = 0x8000;
-    }
-    switch (type) {
-    case TYPE_ARMOR:
-    case TYPE_WEAPON:
-    case TYPE_BOW:
-    case TYPE_BOTHHAND:
-    case TYPE_ARMORTM:
-    case TYPE_ARMORTB:
-    case TYPE_ARMORMB:
-    case TYPE_ARMORTMB:
-    case TYPE_GUN:
-      break;
-    default:
-      item.location = 0;
-      break;
-    }
-
-    const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
-    const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
-    g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()),
-      0xFFFF00, 6, 0, 0
-    );
-
-    UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
-    window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
-    window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, count, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
-    window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
-    if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
-      g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
-    }
-    g_session.UpdateInventoryItem(item, 1);
-    if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
-    }
-  }
 }
 
 // OFFSET: 0x00D2F200
@@ -10506,7 +10586,61 @@ void CGameMode::ReceiveItemPickupAck5(
   switch (result) {
   case PICKUP_SUCCEED: {
     PickupItemOptions options = {0};
-    AddPickedUpItem(index, amount, itemId, identified, damaged, refine, slots, location, type, expireTime, bindOnEquip, options);
+    {
+    PickupItemOptions optionsValue = options;
+    std::uint16_t bindOnEquipValue = bindOnEquip;
+    std::uint32_t expireTimeValue = expireTime;
+    unsigned char typeValue = type;
+    std::uint32_t locationValue = location;
+    ItemCardSlots slotsValue = slots;
+    unsigned char refineValue = refine;
+    unsigned char damagedValue = damaged;
+    unsigned char identifiedValue = identified;
+    int itemIdValue = itemId;
+    std::uint16_t amountValue = amount;
+    std::uint16_t indexValue = index;
+      ITEM_INFO item;
+      item.itemType = typeValue;
+      item.location = locationValue;
+      item.itemIndex = indexValue;
+      item.wearLocation = 0;
+      item.quantity = amountValue;
+      item.SetItemId(itemIdValue);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slotsValue.cards[card];
+      }
+      item.identified = identifiedValue;
+      item.damaged = damagedValue;
+      item.refiningLevel = refineValue;
+      item.expireTime = expireTimeValue;
+      item.bindOnEquip = bindOnEquipValue;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(optionsValue.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = optionsValue.options[option];
+      }
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (typeValue == TYPE_ARROW || typeValue == TYPE_AMMO || typeValue == TYPE_THROWWEAPON || typeValue == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+
+      g_session.AddInventoryItem(item, 1);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amountValue).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, amountValue, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
       quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
     }
@@ -10514,7 +10648,82 @@ void CGameMode::ReceiveItemPickupAck5(
   }
   case RECEIVE_ITEM: {
     PickupItemOptions options = {0};
-    UpdateReceivedItem(index, amount, itemId, identified, damaged, refine, slots, location, type, expireTime, bindOnEquip, options);
+    {
+    PickupItemOptions optionsValue = options;
+    std::uint16_t bindOnEquipValue = bindOnEquip;
+    std::uint32_t expireTimeValue = expireTime;
+    unsigned char typeValue = type;
+    std::uint32_t locationValue = location;
+    ItemCardSlots slotsValue = slots;
+    unsigned char refineValue = refine;
+    unsigned char damagedValue = damaged;
+    unsigned char identifiedValue = identified;
+    int itemIdValue = itemId;
+    std::uint16_t amountValue = amount;
+    std::uint16_t indexValue = index;
+      ITEM_INFO item;
+      item.itemType = typeValue;
+      item.location = locationValue;
+      item.itemIndex = indexValue;
+      item.wearLocation = 0;
+      item.quantity = amountValue;
+      item.SetItemId(itemIdValue);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slotsValue.cards[card];
+      }
+      item.identified = identifiedValue;
+      item.damaged = damagedValue;
+      item.refiningLevel = refineValue;
+      item.expireTime = expireTimeValue;
+      item.bindOnEquip = bindOnEquipValue;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(optionsValue.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = optionsValue.options[option];
+      }
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (typeValue == TYPE_ARROW || typeValue == TYPE_AMMO || typeValue == TYPE_THROWWEAPON || typeValue == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+      switch (typeValue) {
+      case TYPE_ARMOR:
+      case TYPE_WEAPON:
+      case TYPE_BOW:
+      case TYPE_BOTHHAND:
+      case TYPE_ARMORTM:
+      case TYPE_ARMORTB:
+      case TYPE_ARMORMB:
+      case TYPE_ARMORTMB:
+      case TYPE_GUN:
+        break;
+      default:
+        item.location = 0;
+        break;
+      }
+
+      const ITEM_INFO current = g_session.LookupClientItemByIdentity(indexValue);
+      const int count = current.itemIndex > 0 ? amountValue - current.quantity : amountValue;
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, count, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
+        g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
+        g_session.ResetSlots();
+      }
+      g_session.UpdateInventoryItem(item, 1);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     break;
   }
   default:
@@ -10531,16 +10740,139 @@ void CGameMode::ReceiveItemPickupAck7(const unsigned char* data) {
 
   switch (packet->result) {
   case PICKUP_SUCCEED:
-    AddPickedUpItem(
-      packet->index, packet->amount, packet->itemId, packet->identified, packet->damaged, packet->refine, packet->cards,
-      packet->location, packet->type, packet->expireTime, packet->bindOnEquip, packet->options
-    );
+    {
+    PickupItemOptions options = packet->options;
+    std::uint16_t bindOnEquip = packet->bindOnEquip;
+    std::uint32_t expireTime = packet->expireTime;
+    unsigned char type = packet->type;
+    std::uint32_t location = packet->location;
+    ItemCardSlots slots = packet->cards;
+    unsigned char refine = packet->refine;
+    unsigned char damaged = packet->damaged;
+    unsigned char identified = packet->identified;
+    int itemId = packet->itemId;
+    std::uint16_t amount = packet->amount;
+    std::uint16_t index = packet->index;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = 0;
+      item.quantity = amount;
+      item.SetItemId(itemId);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slots.cards[card];
+      }
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(options.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = options.options[option];
+      }
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+
+      g_session.AddInventoryItem(item, 1);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, amount, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     break;
   case RECEIVE_ITEM:
-    UpdateReceivedItem(
-      packet->index, packet->amount, packet->itemId, packet->identified, packet->damaged, packet->refine, packet->cards,
-      packet->location, packet->type, packet->expireTime, packet->bindOnEquip, packet->options
-    );
+    {
+    PickupItemOptions options = packet->options;
+    std::uint16_t bindOnEquip = packet->bindOnEquip;
+    std::uint32_t expireTime = packet->expireTime;
+    unsigned char type = packet->type;
+    std::uint32_t location = packet->location;
+    ItemCardSlots slots = packet->cards;
+    unsigned char refine = packet->refine;
+    unsigned char damaged = packet->damaged;
+    unsigned char identified = packet->identified;
+    int itemId = packet->itemId;
+    std::uint16_t amount = packet->amount;
+    std::uint16_t index = packet->index;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = 0;
+      item.quantity = amount;
+      item.SetItemId(itemId);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slots.cards[card];
+      }
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(options.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = options.options[option];
+      }
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+      switch (type) {
+      case TYPE_ARMOR:
+      case TYPE_WEAPON:
+      case TYPE_BOW:
+      case TYPE_BOTHHAND:
+      case TYPE_ARMORTM:
+      case TYPE_ARMORTB:
+      case TYPE_ARMORMB:
+      case TYPE_ARMORTMB:
+      case TYPE_GUN:
+        break;
+      default:
+        item.location = 0;
+        break;
+      }
+
+      const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
+      const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, count, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
+        g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
+        g_session.ResetSlots();
+      }
+      g_session.UpdateInventoryItem(item, 1);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     break;
   default:
     this->NotifyItemResult(packet->result);
@@ -11583,128 +11915,7 @@ namespace {
 }
 
 namespace {
-  // INLINED
-  __forceinline void AddPickedUpItemEx(
-    std::uint16_t index, std::uint16_t amount, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, ItemCardSlots slots,
-    std::uint32_t location, unsigned char type, std::uint32_t expireTime, std::uint16_t bindOnEquip, PickupItemOptions options, unsigned char favorite,
-    std::uint16_t look, std::int16_t grade
-  ) {
-    ITEM_INFO item;
-    item.itemType = type;
-    item.location = location;
-    item.itemIndex = index;
-    item.wearLocation = 0;
-    item.quantity = amount;
-    item.SetItemId(itemId);
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = slots.cards[card];
-    }
-    item.identified = identified;
-    item.damaged = damaged;
-    item.refiningLevel = refine;
-    item.expireTime = expireTime;
-    item.bindOnEquip = bindOnEquip;
-    item.selected = 1;
-    item.optionCount = CountStoreItemOptions(options.options);
-    for (int option = 0; option < item.optionCount; ++option) {
-      item.options[option] = options.options[option];
-    }
-    item.placeEtcTab = favorite;
-    if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
-      g_modeMgr.GetGameMode()->lastPickItemTime = 0;
-    }
-    if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.wearLocation = 0x8000;
-    }
-    item.sprite = look;
-    item.grade = grade;
 
-    g_session.AddInventoryItem(item, 1);
-    g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
-      0xFFFF00, 6, 0, 0
-    );
-
-    UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
-    window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
-    window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, amount, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
-    window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
-    if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
-    }
-  }
-
-  // INLINED
-  __forceinline void UpdateReceivedItemEx(
-    std::uint16_t index, std::uint16_t amount, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, ItemCardSlots slots,
-    std::uint32_t location, unsigned char type, std::uint32_t expireTime, std::uint16_t bindOnEquip, PickupItemOptions options, unsigned char favorite,
-    std::uint16_t look, std::int16_t grade
-  ) {
-    ITEM_INFO item;
-    item.itemType = type;
-    item.location = location;
-    item.itemIndex = index;
-    item.wearLocation = 0;
-    item.quantity = amount;
-    item.SetItemId(itemId);
-    for (int card = 0; card < 4; ++card) {
-      item.cards[card] = slots.cards[card];
-    }
-    item.identified = identified;
-    item.damaged = damaged;
-    item.refiningLevel = refine;
-    item.expireTime = expireTime;
-    item.bindOnEquip = bindOnEquip;
-    item.selected = 1;
-    item.optionCount = CountStoreItemOptions(options.options);
-    for (int option = 0; option < item.optionCount; ++option) {
-      item.options[option] = options.options[option];
-    }
-    item.placeEtcTab = favorite;
-    if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
-      g_modeMgr.GetGameMode()->lastPickItemTime = 0;
-    }
-    if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
-      item.wearLocation = 0x8000;
-    }
-    switch (type) {
-    case TYPE_ARMOR:
-    case TYPE_WEAPON:
-    case TYPE_BOW:
-    case TYPE_BOTHHAND:
-    case TYPE_ARMORTM:
-    case TYPE_ARMORTB:
-    case TYPE_ARMORMB:
-    case TYPE_ARMORTMB:
-    case TYPE_GUN:
-      break;
-    default:
-      item.location = 0;
-      break;
-    }
-    item.sprite = look;
-    item.grade = grade;
-
-    const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
-    const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
-    g_windowMgr.SendNotice(
-      UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()),
-      0xFFFF00, 6, 0, 0
-    );
-
-    UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
-    window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
-    window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, count, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
-    window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
-    if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
-      g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
-      g_session.ResetSlots();
-    }
-    g_session.UpdateInventoryItem(item, 1);
-    if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
-      quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
-    }
-  }
 }
 
 // OFFSET: 0x00D30130
@@ -11715,18 +11926,151 @@ void CGameMode::ReceiveItemPickupAck8(const unsigned char* data) {
 
   switch (packet->result) {
   case PICKUP_SUCCEED:
-    AddPickedUpItemEx(
-      packet->index, packet->amount, packet->itemId, packet->identified, packet->damaged, packet->refine, packet->cards,
-      packet->location, packet->type, packet->expireTime, packet->bindOnEquip, packet->options, packet->favorite,
-      packet->look, 0
-    );
+    {
+    std::int16_t grade = 0;
+    std::uint16_t look = packet->look;
+    unsigned char favorite = packet->favorite;
+    PickupItemOptions options = packet->options;
+    std::uint16_t bindOnEquip = packet->bindOnEquip;
+    std::uint32_t expireTime = packet->expireTime;
+    unsigned char type = packet->type;
+    std::uint32_t location = packet->location;
+    ItemCardSlots slots = packet->cards;
+    unsigned char refine = packet->refine;
+    unsigned char damaged = packet->damaged;
+    unsigned char identified = packet->identified;
+    int itemId = packet->itemId;
+    std::uint16_t amount = packet->amount;
+    std::uint16_t index = packet->index;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = 0;
+      item.quantity = amount;
+      item.SetItemId(itemId);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slots.cards[card];
+      }
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(options.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = options.options[option];
+      }
+      item.placeEtcTab = favorite;
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+      item.sprite = look;
+      item.grade = grade;
+
+      g_session.AddInventoryItem(item, 1);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, amount, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     break;
   case RECEIVE_ITEM:
-    UpdateReceivedItemEx(
-      packet->index, packet->amount, packet->itemId, packet->identified, packet->damaged, packet->refine, packet->cards,
-      packet->location, packet->type, packet->expireTime, packet->bindOnEquip, packet->options, packet->favorite,
-      packet->look, 0
-    );
+    {
+    std::int16_t grade = 0;
+    std::uint16_t look = packet->look;
+    unsigned char favorite = packet->favorite;
+    PickupItemOptions options = packet->options;
+    std::uint16_t bindOnEquip = packet->bindOnEquip;
+    std::uint32_t expireTime = packet->expireTime;
+    unsigned char type = packet->type;
+    std::uint32_t location = packet->location;
+    ItemCardSlots slots = packet->cards;
+    unsigned char refine = packet->refine;
+    unsigned char damaged = packet->damaged;
+    unsigned char identified = packet->identified;
+    int itemId = packet->itemId;
+    std::uint16_t amount = packet->amount;
+    std::uint16_t index = packet->index;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = 0;
+      item.quantity = amount;
+      item.SetItemId(itemId);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slots.cards[card];
+      }
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(options.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = options.options[option];
+      }
+      item.placeEtcTab = favorite;
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+      switch (type) {
+      case TYPE_ARMOR:
+      case TYPE_WEAPON:
+      case TYPE_BOW:
+      case TYPE_BOTHHAND:
+      case TYPE_ARMORTM:
+      case TYPE_ARMORTB:
+      case TYPE_ARMORMB:
+      case TYPE_ARMORTMB:
+      case TYPE_GUN:
+        break;
+      default:
+        item.location = 0;
+        break;
+      }
+      item.sprite = look;
+      item.grade = grade;
+
+      const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
+      const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, count, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
+        g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
+        g_session.ResetSlots();
+      }
+      g_session.UpdateInventoryItem(item, 1);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     break;
   default:
     this->NotifyItemResult(packet->result);
@@ -11742,11 +12086,67 @@ void CGameMode::ReceiveItemPickupAck9(const unsigned char* data) {
 
   switch (packet->result) {
   case PICKUP_SUCCEED:
-    AddPickedUpItemEx(
-      packet->index, packet->amount, packet->itemId, packet->identified, packet->damaged, packet->refine, packet->cards,
-      packet->location, packet->type, packet->expireTime, packet->bindOnEquip, packet->options, packet->favorite,
-      packet->look, packet->grade
-    );
+    {
+    std::int16_t grade = packet->grade;
+    std::uint16_t look = packet->look;
+    unsigned char favorite = packet->favorite;
+    PickupItemOptions options = packet->options;
+    std::uint16_t bindOnEquip = packet->bindOnEquip;
+    std::uint32_t expireTime = packet->expireTime;
+    unsigned char type = packet->type;
+    std::uint32_t location = packet->location;
+    ItemCardSlots slots = packet->cards;
+    unsigned char refine = packet->refine;
+    unsigned char damaged = packet->damaged;
+    unsigned char identified = packet->identified;
+    int itemId = packet->itemId;
+    std::uint16_t amount = packet->amount;
+    std::uint16_t index = packet->index;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = 0;
+      item.quantity = amount;
+      item.SetItemId(itemId);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slots.cards[card];
+      }
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(options.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = options.options[option];
+      }
+      item.placeEtcTab = favorite;
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+      item.sprite = look;
+      item.grade = grade;
+
+      g_session.AddInventoryItem(item, 1);
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), amount).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, amount, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
 
     if (this->recordItemPickups == 1) {
       auto found = this->itemPickupCounts.find(packet->itemId);
@@ -11758,11 +12158,88 @@ void CGameMode::ReceiveItemPickupAck9(const unsigned char* data) {
     }
     break;
   case RECEIVE_ITEM:
-    UpdateReceivedItemEx(
-      packet->index, packet->amount, packet->itemId, packet->identified, packet->damaged, packet->refine, packet->cards,
-      packet->location, packet->type, packet->expireTime, packet->bindOnEquip, packet->options, packet->favorite,
-      packet->look, packet->grade
-    );
+    {
+    std::int16_t grade = packet->grade;
+    std::uint16_t look = packet->look;
+    unsigned char favorite = packet->favorite;
+    PickupItemOptions options = packet->options;
+    std::uint16_t bindOnEquip = packet->bindOnEquip;
+    std::uint32_t expireTime = packet->expireTime;
+    unsigned char type = packet->type;
+    std::uint32_t location = packet->location;
+    ItemCardSlots slots = packet->cards;
+    unsigned char refine = packet->refine;
+    unsigned char damaged = packet->damaged;
+    unsigned char identified = packet->identified;
+    int itemId = packet->itemId;
+    std::uint16_t amount = packet->amount;
+    std::uint16_t index = packet->index;
+      ITEM_INFO item;
+      item.itemType = type;
+      item.location = location;
+      item.itemIndex = index;
+      item.wearLocation = 0;
+      item.quantity = amount;
+      item.SetItemId(itemId);
+      for (int card = 0; card < 4; ++card) {
+        item.cards[card] = slots.cards[card];
+      }
+      item.identified = identified;
+      item.damaged = damaged;
+      item.refiningLevel = refine;
+      item.expireTime = expireTime;
+      item.bindOnEquip = bindOnEquip;
+      item.selected = 1;
+      item.optionCount = CountStoreItemOptions(options.options);
+      for (int option = 0; option < item.optionCount; ++option) {
+        item.options[option] = options.options[option];
+      }
+      item.placeEtcTab = favorite;
+      if (std::atoi(item.itemId.c_str()) == ITEMID_YGGDRASILBERRY) {
+        g_modeMgr.GetGameMode()->lastPickItemTime = 0;
+      }
+      if (type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON || type == TYPE_CANNONBALL) {
+        item.wearLocation = 0x8000;
+      }
+      switch (type) {
+      case TYPE_ARMOR:
+      case TYPE_WEAPON:
+      case TYPE_BOW:
+      case TYPE_BOTHHAND:
+      case TYPE_ARMORTM:
+      case TYPE_ARMORTB:
+      case TYPE_ARMORMB:
+      case TYPE_ARMORTMB:
+      case TYPE_GUN:
+        break;
+      default:
+        item.location = 0;
+        break;
+      }
+      item.sprite = look;
+      item.grade = grade;
+
+      const ITEM_INFO current = g_session.LookupClientItemByIdentity(index);
+      const int count = current.itemIndex > 0 ? amount - current.quantity : amount;
+      g_windowMgr.SendNotice(
+        UIM_PUSHINTOCHATHISTORY, reinterpret_cast<std::intptr_t>(FormatOwnedString(LookupMessage(MSI_GET_ITEM), item.DisplayName(0).c_str(), count).c_str()),
+        0xFFFF00, 6, 0, 0
+      );
+
+      UIWindow* window = g_windowMgr.EnsureWindow(WID_NOTIFYITEMOBTAINWND);
+      window->SendMsg(nullptr, UM_SET_IDENTIFIY_INFO, item.identified, 0, 0, 0);
+      window->SendMsg(nullptr, UM_SETTITLE, ITEM_OBTAIN_NOTICE_ITEM, count, reinterpret_cast<std::intptr_t>(item.itemId.c_str()), 0);
+      window->SendMsg(nullptr, UM_SETINFO, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+      if (g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem != 0) {
+        g_modeMgr.GetGameMode()->isWaitingCancelExchangeItem = 0;
+        g_session.ResetSlots();
+      }
+      g_session.UpdateInventoryItem(item, 1);
+      if (UIWindow* quest = g_windowMgr.LookupWindow(WID_MENUICONWND)) {
+        quest->SendMsg(nullptr, UM_COMMAND, ID_NOTICE, 0xC2, 1, 0);
+      }
+
+    }
     break;
   default:
     this->NotifyItemResult(packet->result);
