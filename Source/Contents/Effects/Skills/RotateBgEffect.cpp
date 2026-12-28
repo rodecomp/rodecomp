@@ -43,10 +43,9 @@ inline void CRotateBgEffect::CreateRings() {
         particle->alpha = 0;
         particle->scale = 2.0f;
         particle->SetColor(50, 50, 255);
-        float* values = &particle->animationParameter;
-        values[0] = 40.0f;
-        values[1] = 30.0f;
-        values[2] = 5.0f;
+        particle->animationValues[0] = 40.0f;
+        particle->animationValues[1] = 30.0f;
+        particle->animationValues[2] = 5.0f;
         particle->phaseParameter = start;
         this->particles.push_back(particle);
       }
@@ -125,18 +124,17 @@ void CRotateBgEffect::UpdateRing(CParticle* particle) {
     particle->alpha = alpha;
     if (alpha > 0) {
       const int index = particle->columnIndex;
-      const float* values = &particle->animationParameter;
       float height;
       if (index == 0) {
-        this->height = -values[1];
-        this->radius = values[0];
+        this->height = -particle->animationValues[1];
+        this->radius = particle->animationValues[0];
         const int roll = rand() % 3;
         const int step = roll >= 0 ? roll : 0;
         this->angle = (particle->phaseParameter + 3 + step) % 360;
         particle->phaseParameter = this->angle;
         height = this->height;
       } else {
-        this->height = values[2] + this->height;
+        this->height = particle->animationValues[2] + this->height;
         height = this->height;
         this->radius = this->radius - (2.2f - static_cast<float>(index) * 0.2f) * particle->scale;
       }
