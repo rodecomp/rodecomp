@@ -5003,10 +5003,9 @@ void CGameActor::SetPkModeOrPetPerformance(int value) {
 // OFFSET: 0x00CBF970
 // FUNCTION: fn_21117
 void CGameActor::SetAction(int animation, int motion, int repeat) {
-  if (this->objectType == NPC_PET_TYPE) {
-    if (!this->render.action || static_cast<int>(this->render.action->animations.size()) <= animation) {
-      return;
-    }
+  if (this->objectType == NPC_PET_TYPE &&
+      (!this->render.action || static_cast<int>(this->render.action->animations.size()) <= animation)) {
+    return;
   }
 
   CRenderObject::SetAction(animation, motion, repeat);
