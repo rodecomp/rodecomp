@@ -1570,12 +1570,14 @@ std::string UINavigationV4Wnd::ObjectLabel(int type, void* object) {
   std::string label;
 
   if (type == NAVIGATION_TARGET_NPC) {
-    label.assign(static_cast<CNavi_Object*>(object)->GetInfo()->GetName());
-    std::sprintf(suffix, " [%d,%d]", static_cast<CNavi_Object*>(object)->GetCell().first, static_cast<CNavi_Object*>(object)->GetCell().second);
+    CNavi_Object* target = static_cast<CNavi_Object*>(object);
+    label.assign(target->GetInfo()->GetName());
+    std::sprintf(suffix, " [%d,%d]", target->GetCell().first, target->GetCell().second);
     label.append(suffix);
   } else if (type == NAVIGATION_TARGET_MOB) {
-    label.assign(static_cast<CNavi_Object*>(object)->GetInfo()->GetName());
-    const int level = static_cast<CNavi_Object*>(object)->GetFlag();
+    CNavi_Object* target = static_cast<CNavi_Object*>(object);
+    label.assign(target->GetInfo()->GetName());
+    const int level = target->GetFlag();
     if (level > 0) {
       std::string text(LookupMessage(MSI_NAVIGATION_NUM5));
       if (level > 99) {
