@@ -685,7 +685,7 @@ namespace {
 
 // OFFSET: 0x006D95D0
 // FUNCTION: fn_52149
-__forceinline int ITEM_INFO::WriteText(char* output, int& capacity, const char* text, unsigned char consume) const {
+int ITEM_INFO::WriteText(char* output, int& capacity, const char* text, unsigned char consume) const {
   const int error = strncpy_s(output, capacity, text, _TRUNCATE);
   if (error != 0 && error != 80) {
     return 0;
@@ -1453,22 +1453,33 @@ static_assert(sizeof(ForgedItemCards) == sizeof(ITEM_INFO::cards));
 // OFFSET: 0x006D6AA0
 // FUNCTION: fn_06583
 int ITEM_INFO::Element(char* output, int& capacity, unsigned char consume) const {
+  auto WriteText = [](char* output, int& capacity, const char* text, unsigned char consume) {
+    const int error = strncpy_s(output, capacity, text, _TRUNCATE);
+    if (error != 0 && error != 80) {
+      return 0;
+    }
+    const int written = !output ? 0 : static_cast<int>(strnlen(output, capacity));
+    if (consume) {
+      capacity -= written;
+    }
+    return written;
+  };
   switch (reinterpret_cast<const ForgedItemCards*>(this->cards)->element) {
   case ELE_NEUTRAL: {
     const int id = std::atoi(this->itemId.c_str());
     if (id == 2634 || id == 2635) {
-      return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_MARRIAGERING_ITEM), consume);
+      return WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_MARRIAGERING_ITEM), consume);
     }
-    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_NORMAL_ITEM), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_NORMAL_ITEM), consume);
   }
   case ELE_WATER:
-    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_ICE_ITEM), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_ICE_ITEM), consume);
   case ELE_EARTH:
-    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_EARTH_ITEM), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_EARTH_ITEM), consume);
   case ELE_FIRE:
-    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_FIRE_ITEM), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_FIRE_ITEM), consume);
   case ELE_WIND:
-    return this->WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_WIND_ITEM), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_MANUFACTURED_WIND_ITEM), consume);
   default:
     return 0;
   }
@@ -1477,13 +1488,24 @@ int ITEM_INFO::Element(char* output, int& capacity, unsigned char consume) const
 // OFFSET: 0x006D6B90
 // FUNCTION: fn_06584
 int ITEM_INFO::Star(char* output, int& capacity, unsigned char consume) const {
+  auto WriteText = [](char* output, int& capacity, const char* text, unsigned char consume) {
+    const int error = strncpy_s(output, capacity, text, _TRUNCATE);
+    if (error != 0 && error != 80) {
+      return 0;
+    }
+    const int written = !output ? 0 : static_cast<int>(strnlen(output, capacity));
+    if (consume) {
+      capacity -= written;
+    }
+    return written;
+  };
   switch (reinterpret_cast<const ForgedItemCards*>(this->cards)->star) {
   case 5:
-    return this->WriteText(output, capacity, LookupMessage(MSI_ONE_STARPIECE), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_ONE_STARPIECE), consume);
   case 10:
-    return this->WriteText(output, capacity, LookupMessage(MSI_TWO_STARPIECE), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_TWO_STARPIECE), consume);
   case 15:
-    return this->WriteText(output, capacity, LookupMessage(MSI_THREE_STARPIECE), consume);
+    return WriteText(output, capacity, LookupMessage(MSI_THREE_STARPIECE), consume);
   default:
     return 0;
   }
