@@ -6724,12 +6724,12 @@ void UIItemStoreFindWnd::OnMouseHover(int x, int y) {
     int tooltipY = row * 32 + 1;
     this->ToScreen(tooltipX, tooltipY);
 
-    if (item.identified == 1 && item.optionCount != 0) {
-      CMode* mode = g_modeMgr.currentMode;
+    const bool showOptions = item.identified == 1 && item.optionCount != 0;
+    CMode* mode = g_modeMgr.currentMode;
+    if (showOptions) {
       mode->ShowTooltip(FormatOwnedString(LookupMessage(MSI_EA6), item.DisplayName(0).c_str(), item.optionCount).c_str(), tooltipX, tooltipY,
                         g_session.GetItemNameColor(item), 0, 1);
     } else {
-      CMode* mode = g_modeMgr.currentMode;
       mode->ShowTooltip(item.DisplayName(0).c_str(), tooltipX, tooltipY, g_session.GetItemNameColor(item), 0, 1);
     }
   }
@@ -6746,12 +6746,12 @@ void UIItemStoreSubWnd::OnMouseHover(int x, int y) {
     int tooltipY = row * 32 + 1;
     this->ToScreen(tooltipX, tooltipY);
 
-    if (item.identified == 1 && item.optionCount != 0) {
-      CMode* mode = g_modeMgr.currentMode;
+    const bool showOptions = item.identified == 1 && item.optionCount != 0;
+    CMode* mode = g_modeMgr.currentMode;
+    if (showOptions) {
       mode->ShowTooltip(FormatOwnedString(LookupMessage(MSI_EA6), item.DisplayName(0).c_str(), item.optionCount).c_str(), tooltipX, tooltipY,
                         g_session.GetItemNameColor(item), 0, 1);
     } else {
-      CMode* mode = g_modeMgr.currentMode;
       mode->ShowTooltip(item.DisplayName(0).c_str(), tooltipX, tooltipY, g_session.GetItemNameColor(item), 0, 1);
     }
   }
@@ -6768,12 +6768,12 @@ void UIItemStoreWnd::OnMouseHover(int x, int y) {
     int tooltipY = row * 32 + 1;
     this->ToScreen(tooltipX, tooltipY);
 
-    if (item.identified == 1 && item.optionCount != 0) {
-      CMode* mode = g_modeMgr.currentMode;
+    const bool showOptions = item.identified == 1 && item.optionCount != 0;
+    CMode* mode = g_modeMgr.currentMode;
+    if (showOptions) {
       mode->ShowTooltip(FormatOwnedString(LookupMessage(MSI_EA6), item.DisplayName(0).c_str(), item.optionCount).c_str(), tooltipX, tooltipY,
                         g_session.GetItemNameColor(item), 0, 1);
     } else {
-      CMode* mode = g_modeMgr.currentMode;
       mode->ShowTooltip(item.DisplayName(0).c_str(), tooltipX, tooltipY, g_session.GetItemNameColor(item), 0, 1);
     }
   }
@@ -6866,12 +6866,12 @@ void UIMerchantItemShopWnd::OnMouseHover(int x, int y) {
     int tooltipY = row * 32 + 1;
     this->ToScreen(tooltipX, tooltipY);
 
-    if (item.identified == 1 && item.optionCount != 0) {
-      CMode* mode = g_modeMgr.currentMode;
+    const bool showOptions = item.identified == 1 && item.optionCount != 0;
+    CMode* mode = g_modeMgr.currentMode;
+    if (showOptions) {
       mode->ShowTooltip(FormatOwnedString(LookupMessage(MSI_EA6), item.DisplayName(0).c_str(), item.optionCount).c_str(), tooltipX, tooltipY,
                         g_session.GetItemNameColor(item), 0, 1);
     } else {
-      CMode* mode = g_modeMgr.currentMode;
       mode->ShowTooltip(item.DisplayName(0).c_str(), tooltipX, tooltipY, g_session.GetItemNameColor(item), 0, 1);
     }
   } else {
@@ -6884,12 +6884,12 @@ void UIMerchantItemShopWnd::OnMouseHover(int x, int y) {
     int tooltipY = (y - 17) / 32 * 32 + 1;
     this->ToScreen(tooltipX, tooltipY);
 
-    if (item.identified == 1 && item.optionCount != 0) {
-      CMode* mode = g_modeMgr.currentMode;
+    const bool showOptions = item.identified == 1 && item.optionCount != 0;
+    CMode* mode = g_modeMgr.currentMode;
+    if (showOptions) {
       mode->ShowTooltip(FormatOwnedString(LookupMessage(MSI_EA6), item.DisplayName(0).c_str(), item.optionCount).c_str(), tooltipX - 2, tooltipY + 24,
                         g_session.GetItemNameColor(item), 0, 1);
     } else {
-      CMode* mode = g_modeMgr.currentMode;
       mode->ShowTooltip(item.DisplayName(0).c_str(), tooltipX - 2, tooltipY + 24, g_session.GetItemNameColor(item), 0, 1);
     }
   }
