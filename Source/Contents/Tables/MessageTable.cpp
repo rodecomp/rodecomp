@@ -4907,13 +4907,7 @@ bool CCommonObject::LoadCsv(const char* name, std::function<std::vector<std::str
 using MessageMap = std::unordered_map<int, std::string, MessageIdHash>;
 using MessageBucket = MessageMap::_Unchecked_iterator;
 
-// OFFSET: 0x00B00360
-// FUNCTION: fn_18368
-__declspec(noinline) void FillMessageBuckets(MessageBucket* first, MessageBucket* last, const MessageBucket& value) {
-  for (; first != last; ++first) {
-    *first = value;
-  }
-}
+void FillMessageBuckets(MessageBucket* first, MessageBucket* last, const MessageBucket& value);
 
 // INLINED
 template <> inline void MessageMap::_Mybase::clear() noexcept {

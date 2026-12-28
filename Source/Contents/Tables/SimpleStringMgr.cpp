@@ -1,4 +1,5 @@
 #include "Contents/Tables/SimpleStringMgr.h"
+#include "Contents/Tables/MessageTable.h"
 #include "File/CommonObject.h"
 #include "Utility/Text/StringUtil.h"
 
@@ -150,5 +151,16 @@ void CSimpleStringMgr::AddString(STR_TYPE type, const char* key, const char* val
     this->m_tables.emplace(type, std::move(entries));
   } else {
     table->second.try_emplace(std::string(key), value);
+  }
+}
+
+using MessageMap = std::unordered_map<int, std::string, MessageIdHash>;
+using MessageBucket = MessageMap::_Unchecked_iterator;
+
+// OFFSET: 0x00B00360
+// FUNCTION: fn_18368
+void FillMessageBuckets(MessageBucket* first, MessageBucket* last, const MessageBucket& value) {
+  for (; first != last; ++first) {
+    *first = value;
   }
 }
