@@ -17,28 +17,28 @@ inline std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_va
 template <>
 // OFFSET: 0x005971F0
 // FUNCTION: fn_02921
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<int, CashEmotionData, CashEmotionKeyHash>>>>>>>::~_Hash_vec() {
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const int, std::unordered_map<int, CashEmotionData, CashEmotionKeyHash>>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 
 template <>
 // OFFSET: 0x005973A0
 // FUNCTION: fn_02924
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, int>>>>>>::~_Hash_vec() {
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, int>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 
 template <>
 // OFFSET: 0x00597430
 // FUNCTION: fn_02925
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, CashEmotionCommand*>>>>>>::~_Hash_vec() {
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, CashEmotionCommand*>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 
 template <>
 // OFFSET: 0x005974C0
 // FUNCTION: fn_02926
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, std::pair<int, int>>>>>>>::~_Hash_vec() {
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<const std::string, std::pair<int, int>>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 
@@ -504,14 +504,14 @@ void std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<
 // OFFSET: 0x005970D0
 // FUNCTION: fn_02919
 template <>
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionPack>>>>>>::~_Hash_vec() {
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, CashEmotionPack>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 
 // OFFSET: 0x00597280
 // FUNCTION: fn_02922
 template <>
-__declspec(noinline) std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, std::vector<int, std::allocator<int>>>>>>>>::~_Hash_vec() {
+std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<int const, std::vector<int, std::allocator<int>>>>>>>>::~_Hash_vec() {
   this->_Tidy();
 }
 
