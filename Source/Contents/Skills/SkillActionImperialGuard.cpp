@@ -432,7 +432,7 @@ EfstActionMessage CEfstAction_REBOUND_S::GetEfstEndMessage() {
 // FUNCTION: fn_08616
 void CSkillAction_IG_ULTIMATE_SACRIFICE::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
     g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
 }
@@ -1069,7 +1069,7 @@ void CEfstAction_IG_GRAND_JUDGEMENT::OnEfstUpdate(int efstId, int value, int arg
 // FUNCTION: fn_08589
 void CSkillAction_IG_GUARDIAN_SHIELD::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
     g_soundMgr->PlayWave("effect\\EF_BeginSpell.wav", 0.0f, 0.0f, 0.0f, 250, 40, 1.0f, 0);
   }
 }
