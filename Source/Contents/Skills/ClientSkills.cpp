@@ -306,28 +306,7 @@ void CSession::UpdateGroupedSkill(CSkillInfo value, unsigned char notify) {
       this->NotifySkillWindows();
     }
   } else if (value.available) {
-    if (CSkillInfo* extra = this->m_skillBundle.FindExtra(value.id)) {
-      extra->level = value.level;
-      extra->spCost = value.spCost;
-      extra->range = value.range;
-      extra->upgradable = value.upgradable;
-      extra->type = value.type;
-      extra->apCost = value.apCost;
-      if (notify == 1) {
-        this->NotifySkillWindows();
-      }
-    } else if (value.available) {
-      value.treePosition = -1;
-      value.canPlanLevel = 0;
-      this->m_skillBundle.AddExtra(value);
-    }
-
-    if (CSkillInfo::UsesLevel(value.id) && value.level != 0) {
-      const int saved = this->UseLevel(value.id);
-      if (saved <= 0 || saved > value.level) {
-        this->m_skillBundle.SetSkillValue(value.id, value.level);
-      }
-    }
+    this->UpdateExtraSkill(value, notify);
   }
 }
 
