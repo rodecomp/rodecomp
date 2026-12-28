@@ -306,8 +306,7 @@ void UILapineUpgradeBoxWnd::SetIngredient(int id) {
 
   {
     std::vector<const char*> breaks;
-    char name[0x104];
-    std::memset(name, 0, sizeof(name));
+    char name[260] = {};
     char* highlight = nullptr;
     char* cursor = name;
     ITEM_INFO item;
@@ -532,8 +531,7 @@ bool UILapineUpgradeBoxWnd::SelectItem(std::uint32_t identity) {
 
   {
     std::vector<const char*> breaks;
-    char name[260];
-    std::memset(name, 0, sizeof(name));
+    char name[260] = {};
     char* highlight = nullptr;
     int remaining = sizeof(name);
     char* cursor = name;
@@ -592,8 +590,7 @@ void UILapineUpgradeBox_IngredientInfoWnd::SetItem(std::uint32_t identity) {
   this->item = g_session.LookupClientItemByIdentity(identity);
 
   std::vector<const char*> breaks;
-  char name[0x104];
-  std::memset(name, 0, sizeof(name));
+  char name[260] = {};
   char* highlight = nullptr;
   int remaining = sizeof(name);
   char* cursor = name;
