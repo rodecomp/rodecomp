@@ -12742,10 +12742,8 @@ void CRagEffect::ElementalOrbit(char kind) {
       this->lastPrim->slots[0].height[7] = -15.0f;
       this->lastPrim->slots[0].distance = 1.0f;
 
-      if (this->deltaPos.x > 5.0f) {
-        if (this->deltaPos.x - static_cast<float>(index) >= 6.0f) {
-          this->lastPrim->slots[0].distance = 2.0f;
-        }
+      if (this->deltaPos.x > 5.0f && this->deltaPos.x - static_cast<float>(index) >= 6.0f) {
+        this->lastPrim->slots[0].distance = 2.0f;
       }
 
       this->lastPrim->slots[0].height[10] = 0.0f;
@@ -23513,10 +23511,9 @@ bool CRagEffect::OnProcess() {
           this->parent->render.angle -= 360.0f;
         }
       }
-      if (this->stateCnt >= 30 && this->stateCnt <= 50 && this->stateCnt % 10 < 5) {
-        if ((this->parent->render.flags & 1) == 0) {
-          this->parent->render.flags += 1;
-        }
+      if (this->stateCnt >= 30 && this->stateCnt <= 50 && this->stateCnt % 10 < 5 &&
+          (this->parent->render.flags & 1) == 0) {
+        this->parent->render.flags += 1;
       }
       break;
     case EF_CLOAKING:
@@ -23901,10 +23898,8 @@ bool CRagEffect::OnProcess() {
       for (int phase = 0; phase < 8; ++phase) {
         this->TexturedQuadSpin("effect\\alpha_center.tga", static_cast<char>(phase), 2);
       }
-      if (this->stateCnt >= 5 && this->stateCnt <= 35) {
-        if ((this->parent->render.flags & 1) == 0) {
-          this->parent->render.flags += 1;
-        }
+      if (this->stateCnt >= 5 && this->stateCnt <= 35 && (this->parent->render.flags & 1) == 0) {
+        this->parent->render.flags += 1;
       }
       break;
     case EF_ASSUMPTIO:
