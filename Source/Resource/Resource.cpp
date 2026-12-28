@@ -50,7 +50,7 @@ std::uint32_t CRes::Lock() {
 // OFFSET: 0x00AF0BE0
 // FUNCTION: fn_18194
 std::uint32_t CRes::Unlock() {
-  this->lastUse = timeGetTime();
+  this->Touch();
   return --this->references;
 }
 
@@ -65,7 +65,7 @@ const char* CRes::GetName() {
 void CRes::SetName(const char* name, int type) {
   this->name.Assign(name);
   this->type = type;
-  this->lastUse = timeGetTime();
+  this->Touch();
 }
 
 // OFFSET: 0x00AF0C30
