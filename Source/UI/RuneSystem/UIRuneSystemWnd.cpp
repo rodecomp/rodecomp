@@ -1558,18 +1558,14 @@ UIRuneSystemTab::UIRuneSystemTab() : UIWindow(0), m_count(4), m_bitmapFormat("�
 // OFFSET: 0x00815870
 // FUNCTION: fn_51117
 UIRuneSystemWnd::~UIRuneSystemWnd() {
-  RuneSystemOpenPacket packet;
-  packet.id = ID_CZ_RUNE_UI_OPEN;
-  packet.open = 0;
+  const RuneSystemOpenPacket packet = {ID_CZ_RUNE_UI_OPEN, false};
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
 }
 
 // OFFSET: 0x00814D40
 // FUNCTION: fn_10137
 UIRuneSystemWnd::UIRuneSystemWnd() : UIFrameWnd(0), m_nextTick(0) {
-  RuneSystemOpenPacket packet;
-  packet.id = ID_CZ_RUNE_UI_OPEN;
-  packet.open = 1;
+  const RuneSystemOpenPacket packet = {ID_CZ_RUNE_UI_OPEN, true};
   GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
 }
 
@@ -1838,11 +1834,7 @@ int UIRune_Decom::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
           g_windowMgr.Confirm(LookupMessage(MSI_RUNESYSTEM_FAILED_ITEMCREATE), MESSAGE_BOX_OK, true, false, 0, "메시지", 280, 120, 0);
         } else {
           ITEM_INFO item = g_session.LookupClientItem(this->m_itemId, 0);
-          RuneDecomRequestPacket packet;
-          packet.id = ID_CZ_RUNE_REQ_DECOMPOSE;
-          packet.itemId = item.GetItemId();
-          packet.itemIndex = item.itemIndex;
-          packet.decomType = this->m_decomType + 1;
+          const RuneDecomRequestPacket packet = {ID_CZ_RUNE_REQ_DECOMPOSE, item.GetItemId(), item.itemIndex, static_cast<int>(this->m_decomType + 1)};
           GetRagConnection().Send(GetRagConnection().GetPacketSize(packet.id), &packet);
           CRuneSystemMgr::GetInstance()->SetRequestPending(true);
         }
