@@ -320,7 +320,6 @@ inline std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> 
     return _Link_node(new _Node_capture(_Idx));
 }
 
-template __declspec(noinline) std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_Begin_capture_group(unsigned int);
 
 
 template <>
@@ -349,7 +348,6 @@ inline std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> 
     return _Link_node(new std::_Node_base(_Kind));
 }
 
-template __declspec(noinline) std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_New_node(std::_Node_type);
 
 
 template <>
@@ -359,7 +357,6 @@ inline void std::_Parser<const char *,char,std::regex_traits<char> >::_Error(std
     std::_Xregex_error(_Code);
 }
 
-template __declspec(noinline) void std::_Parser<const char *,char,std::regex_traits<char> >::_Error(std::regex_constants::error_type);
 
 
 template <>
@@ -388,7 +385,6 @@ inline void std::_Parser<const char *,char,std::regex_traits<char> >::_Disjuncti
     }
 }
 
-template __declspec(noinline) void std::_Parser<const char *,char,std::regex_traits<char> >::_Disjunction();
 
 
 template <>
