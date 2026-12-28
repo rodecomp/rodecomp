@@ -39,8 +39,7 @@ bool CAdventurerAgencyMgr::Initialize() {
   }
 
   if (!g_adventurerAgencyMgr->enabled) {
-    delete g_adventurerAgencyMgr;
-    g_adventurerAgencyMgr = nullptr;
+    Shutdown();
     return false;
   }
 
