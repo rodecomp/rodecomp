@@ -52,11 +52,7 @@ namespace myGPack {
   // OFFSET: 0x00AECE80
   // FUNCTION: fn_18147
   bool PakName::operator!=(const PakName& other) const {
-    if (this->m_hash != other.m_hash) {
-      return true;
-    }
-
-    return std::strcmp(this->m_name, other.m_name) != 0;
+    return !(*this == other);
   }
 
   // OFFSET: 0x00AECEE0
