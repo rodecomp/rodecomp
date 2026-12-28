@@ -94,3 +94,6 @@ template void std::vector<NaviCell>::_Change_array(NaviCell* const, const std::s
 template void std::vector<NaviCell>::_Umove_if_noexcept(NaviCell*, NaviCell*, NaviCell*);
 template NaviCell* std::vector<NaviCell>::_Umove(NaviCell*, NaviCell*, NaviCell*);
 template std::vector<char>::vector(const std::size_t, const char&, const std::allocator<char>&);
+#include <algorithm>
+#include "UI/Shortcuts/ShortcutDropPredicates.h"
+template std::list<CooldownState>::iterator std::list<CooldownState>::erase(std::list<CooldownState>::const_iterator) noexcept;
