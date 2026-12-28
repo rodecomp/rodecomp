@@ -331,17 +331,7 @@ void CRendererDX7::FlushRenderList() {
     if (g_multitexture) {
       this->device->SetRenderState(D3DRENDERSTATE_COLORKEYENABLE, FALSE);
       this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_MODULATEALPHA_ADDCOLOR);
-      std::sort(this->lightmappedFirst.begin(), this->lightmappedFirst.end(), LightmappedPrimitiveTextureLess());
-
-      for (auto it = this->lightmappedFirst.begin(); it != this->lightmappedFirst.end(); ++it) {
-        LightmappedPrimitive* command = *it;
-
-        if (command->vertexCount > 0) {
-          this->BindTexture(static_cast<CTextureDX7*>(command->texture));
-          this->BindLightmap(static_cast<CTextureDX7*>(command->lightmap));
-          command->DrawLightmapped(this->device);
-        }
-      }
+      this->DrawLightmappedQueue();
 
       this->device->SetRenderState(D3DRENDERSTATE_COLORKEYENABLE, TRUE);
       this->device->SetTextureStageState(1, D3DTSS_COLOROP, D3DTOP_DISABLE);
