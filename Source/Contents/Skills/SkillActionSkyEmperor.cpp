@@ -184,7 +184,7 @@ int CSkillAction_SKE_ALL_IN_THE_SKY::GetSkillAttackMotion() {
 // FUNCTION: fn_08817
 void CSkillAction_SKE_ALL_IN_THE_SKY::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N8, level / 16);
   }
 }
 
@@ -201,7 +201,7 @@ void CSkillAction_SKE_ALL_IN_THE_SKY::OnTargetSkillCast(CGameActor* source, CGam
 // FUNCTION: fn_08819
 void CSkillAction_SKE_ENCHANTING_SKY::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL_N2, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL_N2, level / 16);
   }
 }
 
@@ -594,7 +594,7 @@ int CSkillAction_SKE_MIDNIGHT_KICK::GetSkillAttackMotion() {
 // FUNCTION: fn_08857
 void CSkillAction_SKE_MIDNIGHT_KICK::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
   }
 }
 
@@ -617,7 +617,7 @@ int CSkillAction_SKE_DAWN_BREAK::GetSkillAttackMotion() {
 // FUNCTION: fn_08860
 void CSkillAction_SKE_DAWN_BREAK::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BEGINSPELL6, level / 16);
+    source->LaunchEffect(EF_BEGINSPELL6, level / 16);
   }
 }
 
@@ -646,7 +646,7 @@ bool CSkillAction_SKE_TWINKLING_GALAXY::KeepSkillAttackSpeed() {
 // FUNCTION: fn_08864
 void CSkillAction_SKE_TWINKLING_GALAXY::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, level / 16);
   }
 }
 
@@ -668,7 +668,7 @@ bool CSkillAction_SKE_STAR_BURST::KeepSkillAttackMotion(int argument) {
 // FUNCTION: fn_08867
 void CSkillAction_SKE_STAR_BURST::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, level / 16);
   }
 }
 
@@ -710,7 +710,7 @@ bool CSkillAction_SKE_STAR_CANNON::KeepSkillAttackSpeed() {
 // FUNCTION: fn_08873
 void CSkillAction_SKE_STAR_CANNON::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLUECASTING, level / 16);
+    source->LaunchEffect(EF_BLUECASTING, level / 16);
   }
 }
 
