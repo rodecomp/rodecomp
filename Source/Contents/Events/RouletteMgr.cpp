@@ -18,7 +18,8 @@ CRoulletteMgr* g_rouletteMgr = nullptr;
 
 // OFFSET: 0x0080A310
 // FUNCTION: fn_10070
-CRoulletteMgr::CRoulletteMgr() {
+CRoulletteMgr::CRoulletteMgr()
+    : m_currentQuad(RouletteQuadTag<0>()), m_startQuad(RouletteQuadTag<1>()), m_targetQuad(RouletteQuadTag<2>()) {
   this->m_valid = 0;
   RouletteVertex* current = this->m_currentQuad.vertices;
   std::memset(current, 0, sizeof(RouletteVertex) * 6);
