@@ -188,16 +188,7 @@ inline std::_Tree<std::_Tmap_traits<std::uint64_t, EquipmentPropertyDefinition *
   scary->_Erase_head(this->_Getal());
 }
 
-// OFFSET: 0x006897F0
-// FUNCTION: fn_05590
-template <>
-template <>
-inline void std::_Tree_val<std::_Tree_simple_types<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > > > >::_Erase_tree<std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> > >(std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> > & _Al, _Nodeptr _Rootnode) noexcept {
-  while (!_Rootnode->_Isnil) {
-    _Erase_tree(_Al, _Rootnode->_Right);
-    std::allocator<std::_Tree_node<std::pair<unsigned int const ,std::map<unsigned int,EquipmentProperties::CEquipmentProperties *,std::less<unsigned int>,std::allocator<std::pair<unsigned int const ,EquipmentProperties::CEquipmentProperties *> > > >,void *> > ::value_type::_Freenode(_Al, std::exchange(_Rootnode, _Rootnode->_Left));
-  }
-}
+extern template void std::_Tree_val<std::_Tree_simple_types<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>>>::_Erase_tree(std::allocator<std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>>&, std::_Tree_node<std::pair<const unsigned int, std::map<unsigned int, EquipmentProperties::CEquipmentProperties*>>, void*>*) noexcept;
 
 // OFFSET: 0x00689980
 // FUNCTION: fn_05593
