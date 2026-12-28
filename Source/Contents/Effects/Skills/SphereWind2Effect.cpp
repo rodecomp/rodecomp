@@ -189,36 +189,6 @@ static bool IsSegmentActive(const CParticle* particle) {
   return particle->elapsedFrames > 0;
 }
 
-// INLINED
-static __forceinline void AdvanceSegment(CParticle* particle, SegmentState& state) {
-  int alpha = particle->alpha;
-  if (particle->elapsedFrames <= 25) {
-    alpha += 2;
-  } else if (particle->elapsedFrames > 70) {
-    alpha -= 2;
-  }
-  if (alpha < 0) {
-    alpha = 0;
-  }
-  particle->alpha = alpha;
-
-  int angle = particle->phaseParameter + 1;
-  if (angle >= 360) {
-    angle -= 360;
-  }
-  particle->phaseParameter = angle;
-  particle->scale *= 1.01f;
-
-  state.texPart = particle->columnIndex;
-  state.angle = angle;
-  state.scale = particle->scale;
-  if (particle->animationParameters[0] + particle->angle >= 360.0f) {
-    state.rotation = particle->animationParameters[0] + particle->angle - 360.0f;
-  } else {
-    state.rotation = particle->animationParameters[0] + particle->angle;
-  }
-  particle->angle = state.rotation;
-}
 
 // INLINED
 static void SetSegmentAxes(const CParticle* particle, int angle, int pitch, float scale, vector3d (&points)[4]) {
@@ -262,6 +232,35 @@ static void BuildSegment(CSphereWind2Effect& effect, CParticle* particle, int te
 void CSphereWind2Effect::UpdateSegment(CParticle* particle) {
   if (IsSegmentActive(particle)) {
     SegmentState state;
+    auto AdvanceSegment = [](CParticle* particle, SegmentState& state) {
+        int alpha = particle->alpha;
+        if (particle->elapsedFrames <= 25) {
+          alpha += 2;
+        } else if (particle->elapsedFrames > 70) {
+          alpha -= 2;
+        }
+        if (alpha < 0) {
+          alpha = 0;
+        }
+        particle->alpha = alpha;
+
+        int angle = particle->phaseParameter + 1;
+        if (angle >= 360) {
+          angle -= 360;
+        }
+        particle->phaseParameter = angle;
+        particle->scale *= 1.01f;
+
+        state.texPart = particle->columnIndex;
+        state.angle = angle;
+        state.scale = particle->scale;
+        if (particle->animationParameters[0] + particle->angle >= 360.0f) {
+          state.rotation = particle->animationParameters[0] + particle->angle - 360.0f;
+        } else {
+          state.rotation = particle->animationParameters[0] + particle->angle;
+        }
+        particle->angle = state.rotation;
+    };
     AdvanceSegment(particle, state);
     BuildSegment(*this, particle, state.texPart, state.angle, state.scale, state.rotation);
   }
@@ -309,6 +308,35 @@ void CSphereWind2Effect::OnProcess() {
     particle->position = this->positionVector;
     if (IsSegmentActive(particle)) {
       SegmentState state;
+      auto AdvanceSegment = [](CParticle* particle, SegmentState& state) {
+          int alpha = particle->alpha;
+          if (particle->elapsedFrames <= 25) {
+            alpha += 2;
+          } else if (particle->elapsedFrames > 70) {
+            alpha -= 2;
+          }
+          if (alpha < 0) {
+            alpha = 0;
+          }
+          particle->alpha = alpha;
+
+          int angle = particle->phaseParameter + 1;
+          if (angle >= 360) {
+            angle -= 360;
+          }
+          particle->phaseParameter = angle;
+          particle->scale *= 1.01f;
+
+          state.texPart = particle->columnIndex;
+          state.angle = angle;
+          state.scale = particle->scale;
+          if (particle->animationParameters[0] + particle->angle >= 360.0f) {
+            state.rotation = particle->animationParameters[0] + particle->angle - 360.0f;
+          } else {
+            state.rotation = particle->animationParameters[0] + particle->angle;
+          }
+          particle->angle = state.rotation;
+      };
       AdvanceSegment(particle, state);
       BuildProcessedSegment(*this, particle, state.texPart, state.angle, state.scale, state.rotation);
     }
