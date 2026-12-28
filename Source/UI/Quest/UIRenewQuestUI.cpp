@@ -45,8 +45,6 @@
 #include <cstring>
 #include <format>
 
-// GLOBAL: gl_25249
-static bool s_recommendedTabFirstSelect = true;
 
 template <>
 int CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddData(const unsigned long& value, bool refresh);
@@ -54,7 +52,7 @@ int CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::AddData(const unsig
 // OFFSET: 0x00A67CE0
 // FUNCTION: fn_16631
 template <>
-__declspec(noinline) bool CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectIndex(int index) {
+bool CUIListBoxEx<RenewQuestUI::CUIQuestItem, unsigned long>::SelectIndex(int index) {
   this->scrollBar->SetPosition(this->rowHeight * index);
   for (RenewQuestUI::CUIQuestItem* item : this->items) {
     if (index == item->index) {
@@ -402,29 +400,6 @@ void RenewQuestUI::CUIQuestItem::SetSelected(bool selected) {
   CUIListItem::SetSelected(selected);
 }
 
-// OFFSET: 0x00A67D40
-// FUNCTION: fn_16632
-int CUIRenewQuestUI::SendMsg(UIWindow* sender, int message, std::intptr_t a, std::intptr_t b, std::intptr_t c, std::intptr_t d) {
-  switch (message) {
-  case UM_COMMAND:
-    if (a == ID_CHECK) {
-      const bool checked = b != 0;
-      CUICheckBox* checkBox = this->checkBox;
-      checkBox->checked = checked;
-      checkBox->Invalidate();
-      this->RecordValues(6, a, b != 0, 0, 0);
-      if (UIWindow* window = g_windowMgr.LookupWindow(WID_QUESTDISPLAY)) {
-        window->Show(checked);
-      }
-    }
-    break;
-  case UM_TAB:
-    this->tab->SelectIndex(static_cast<int>(std::log2(static_cast<double>(a))));
-    break;
-  }
-
-  return CUIFrameWnd::SendMsg(sender, message, a, b, c, d);
-}
 
 // OFFSET: 0x00A5C380
 // FUNCTION: fn_16433
@@ -1207,24 +1182,6 @@ void CUIRenewQuestUI::OnProcessTabClick() {
   }
 }
 
-// OFFSET: 0x00A67EE0
-// FUNCTION: fn_45516
-void CUIRenewQuestUI::OnRecommendedTabClick() {
-  this->RecordValues(0x16, RENEW_QUEST_LIST_RECOMMENDED, 0, 0, 0);
-  for (RenewQuestUI::CUIQuestList* list : this->questLists) {
-    if (list->type == RENEW_QUEST_LIST_RECOMMENDED) {
-      if (list->list) {
-        if (s_recommendedTabFirstSelect) {
-          list->list->SelectIndex(0);
-          s_recommendedTabFirstSelect = false;
-          return;
-        }
-        list->list->scrollBar->SetPosition(0);
-      }
-      return;
-    }
-  }
-}
 
 // OFFSET: 0x00A67E40
 // FUNCTION: fn_45517
