@@ -1899,10 +1899,7 @@ void UIRuneSystemWnd::OnCreate(int, int) {
   this->m_lists[0] = new UIRuneSetList();
   this->AddChild(this->m_lists[0]);
   UIRuneSetList* list = this->m_lists[0];
-  list->vertical = SCROLLBAR_VERTICAL;
-  list->UIWindow::Resize(283, 345);
-  list->OnCreate(283, 345);
-  list->OnSize(283, 345);
+  list->Create(283, 345);
   this->m_lists[0]->Move(0, this->m_equipRuneSet->geometry.height + this->m_tagList->geometry.height + top);
   int count = CRuneSystemMgr::GetInstance()->GetTag(-1)->GetRuneCount(0);
   this->m_lists[0]->SetRange(std::max(count - 5, 0), 5, count);
@@ -1910,10 +1907,7 @@ void UIRuneSystemWnd::OnCreate(int, int) {
   this->m_lists[1] = new UIRuneList();
   this->AddChild(this->m_lists[1]);
   list = this->m_lists[1];
-  list->vertical = SCROLLBAR_VERTICAL;
-  list->UIWindow::Resize(283, 427);
-  list->OnCreate(283, 427);
-  list->OnSize(283, 427);
+  list->Create(283, 427);
   this->m_lists[1]->Move(0, this->m_tagList->geometry.height + top);
   count = CRuneSystemMgr::GetInstance()->GetTag(-1)->GetRuneCount(1);
   this->m_lists[1]->SetRange(std::max(count - 9, 0), 9, count);
@@ -1921,10 +1915,7 @@ void UIRuneSystemWnd::OnCreate(int, int) {
   this->m_lists[2] = new UIDecomlist();
   this->AddChild(this->m_lists[2]);
   list = this->m_lists[2];
-  list->vertical = SCROLLBAR_VERTICAL;
-  list->UIWindow::Resize(283, 459);
-  list->OnCreate(283, 459);
-  list->OnSize(283, 459);
+  list->Create(283, 459);
   this->m_lists[2]->Move(0, top);
 
   this->m_runeSetInfo = new UIRuneSet_Info();
@@ -2033,10 +2024,7 @@ void UIRuneSet_Info::OnCreate(int, int) {
   this->m_infoList = new UIRuneSetinfoList();
   this->AddChild(this->m_infoList);
   UIRuneSetinfoList* infoList = this->m_infoList;
-  infoList->vertical = SCROLLBAR_VERTICAL;
-  infoList->UIWindow::Resize(249, 402);
-  infoList->OnCreate(249, 402);
-  infoList->OnSize(249, 402);
+  infoList->Create(249, 402);
   this->m_infoList->Move(377, 72);
   this->m_infoList->ClearLines();
 
