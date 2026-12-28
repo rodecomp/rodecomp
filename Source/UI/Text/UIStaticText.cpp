@@ -82,48 +82,6 @@ void UIStaticText::SetColor(int redValue, int greenValue, int blueValue) {
   this->Invalidate();
 }
 
-// OFFSET: 0x00868880
-// FUNCTION: fn_10965
-void UIStaticText::SetTextFitted(const char* value) {
-  this->tooltip = value;
-  this->tooltipEnabled = 0;
-
-  if (this->geometry.surface != nullptr) {
-    int width = this->TextWidth(value, 0, this->fontFamily, this->fontHeight, this->bold, 0);
-    this->TextWidth("...", 0, this->fontFamily, this->fontHeight, this->bold, 0);
-
-    if (this->geometry.width >= width) {
-      this->text = value;
-    } else {
-      this->tooltipEnabled = 1;
-      this->text = value;
-      std::string truncated = value;
-      while (this->geometry.width < width) {
-        if (truncated.size() <= 1) {
-          this->text = truncated + "...";
-          break;
-        }
-
-        if (truncated.size() >= 2) {
-          const std::size_t size = truncated.size();
-          if (truncated[size - 2] < 0 && truncated[size - 1] < 0) {
-            truncated.resize(size - 2);
-          } else {
-            truncated.resize(size - 1);
-          }
-        }
-
-        this->text = truncated + "...";
-        width = this->TextWidth(this->text.c_str(), 0, this->fontFamily, this->fontHeight, this->bold, 0);
-      }
-    }
-  } else {
-    this->text = value;
-  }
-
-  this->Invalidate();
-}
-
 // OFFSET: 0x00868C00
 // FUNCTION: fn_10966
 void UIStaticText::SetTextFittedCodePage(const char* value) {
