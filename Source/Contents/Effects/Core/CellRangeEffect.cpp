@@ -34,42 +34,6 @@ CCellRangeEffect::CCellRangeEffect() : CEffect(EF_NONE), cellSize(5.0f) {
 CCellRangeEffect::~CCellRangeEffect() {
 }
 
-// OFFSET: 0x00B431B0
-// FUNCTION: fn_18876
-void CCellRangeEffect::SetCellTexture(CParticle* particle) {
-  if (!particle) {
-    return;
-  }
-
-  const int frame = (particle->elapsedFrames + particle->columnIndex) / 10 % 3 + 1;
-  std::string name("");
-  switch (this->id) {
-  case EF_KO_ZENKAI_WATER:
-    name = static_cast<const std::string&>(FormatOwnedString("effect\\water-%d.bmp", frame));
-    break;
-  case EF_KO_ZENKAI_LAND:
-    name = static_cast<const std::string&>(FormatOwnedString("effect\\stone-%d.bmp", frame));
-    break;
-  case EF_KO_ZENKAI_FIRE:
-    name = static_cast<const std::string&>(FormatOwnedString("effect\\fire-%d.bmp", frame));
-    break;
-  case EF_KO_ZENKAI_WIND:
-    name = static_cast<const std::string&>(FormatOwnedString("effect\\lightning-%d.bmp", frame));
-    break;
-  case EF_KO_MAKIBISHI:
-    name = "effect\\makibishi.bmp";
-    particle->scale = 2.5f;
-    particle->destinationBlend = 6;
-    break;
-  default:
-    break;
-  }
-
-  if (!name.empty()) {
-    particle->SetTexture(name);
-  }
-}
-
 // OFFSET: 0x00B433E0
 // FUNCTION: fn_18877
 void CCellRangeEffect::Close() {
