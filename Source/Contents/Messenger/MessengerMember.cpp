@@ -896,7 +896,8 @@ void UIMessengerGroupWnd::OnLBtnDown(int x, int y) {
                                   ? gameMode->scene->player
                                   : gameMode->scene->GetGameActorByAID(it->accountId);
             if (actor) {
-              window->SetGaugeValues(this->gauges[index]->current, this->gauges[index]->maximum);
+              const UIPcGage& gauge = *this->gauges[index];
+              window->SetGaugeValues(gauge.current, gauge.maximum);
             } else {
               window->RemoveGauge();
             }
