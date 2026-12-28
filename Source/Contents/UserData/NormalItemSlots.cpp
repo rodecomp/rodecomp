@@ -70,11 +70,7 @@ int AchTracingWndInfo::IsValid() const {
 // OFFSET: 0x009A5120
 // FUNCTION: fn_13621
 int BasicInfoWndInfo::IsValid() {
-  if (this->width != 220) {
-    return 0;
-  }
-
-  if (this->height != 55 && this->height != 134 && this->height != 71 && this->height != 149) {
+  if (this->width != 220 || (this->height != 55 && this->height != 134 && this->height != 71 && this->height != 149)) {
     return 0;
   }
 
@@ -154,10 +150,10 @@ int EquipWndInfo::IsValid() const {
   if (g_session.m_swapEquipmentMode == 1) {
     extraHeight = 158;
   }
-  if (this->height != 167 && this->height != 17 && this->height != 187 && this->height != 187 + extraHeight) {
-    return 0;
-  }
-  if (this->contentHeight != 167 && this->contentHeight != 187) {
+  if (
+    (this->height != 167 && this->height != 17 && this->height != 187 && this->height != 187 + extraHeight) ||
+    (this->contentHeight != 167 && this->contentHeight != 187)
+  ) {
     return 0;
   }
 
