@@ -248,7 +248,7 @@ void CUIEditCtrlEx::Synchronize() {
     this->WrapLines(lines);
   } else {
     lines.push_back(fullText);
-    breaks.push_back(false);
+    breaks.emplace_back(false);
   }
 
   this->lines.clear();

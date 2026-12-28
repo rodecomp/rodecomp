@@ -104,8 +104,3 @@ constexpr auto std::vector<EditLine,std::allocator<EditLine> >::_Emplace_realloc
   return _Newvec + _Whereoff;
 }
 
-template __forceinline std::vector<bool>::iterator std::vector<bool>::end() noexcept;
-template __forceinline std::vector<bool>::iterator std::vector<bool>::_Insert_n(const_iterator, size_type, const bool&);
-template __forceinline void std::fill(std::vector<bool>::iterator, std::vector<bool>::iterator, const bool&);
-template __forceinline void std::_Fill_vbool(std::vector<bool>::iterator, std::vector<bool>::iterator, const bool&);
-template __forceinline std::vector<bool>::iterator std::vector<bool>::insert(const_iterator, const bool&);
