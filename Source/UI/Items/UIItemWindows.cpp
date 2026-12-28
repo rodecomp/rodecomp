@@ -10492,10 +10492,7 @@ int UIItemStoreFindWnd::SendMsg(UIWindow* sender, int message, std::intptr_t a, 
     }
     break;
   case UM_SEARCH_ITEMS:
-    if (this->searchText.empty()) {
-      return 0;
-    }
-    if (!this->FilterByName(this->searchText)) {
+    if (this->searchText.empty() || !this->FilterByName(this->searchText)) {
       return 0;
     }
     break;
