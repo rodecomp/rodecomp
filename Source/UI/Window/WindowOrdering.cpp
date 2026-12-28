@@ -137,7 +137,11 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
             if (companion != -1) {
               for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
                 if ((*it)->geometry.id == companion) {
-                  RaiseEntry(*this, it);
+                  [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+                    UIWindow* window = *entry;
+                    mgr.rendered.erase(entry);
+                    mgr.rendered.push_back(window);
+                  }(*this, it);
                   break;
                 }
               }
@@ -177,7 +181,11 @@ void UIWindowMgr::RebuildMiniPartyWindows() {
           if (companion != -1) {
             for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
               if ((*it)->geometry.id == companion) {
-                RaiseEntry(*this, it);
+                [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+                  UIWindow* window = *entry;
+                  mgr.rendered.erase(entry);
+                  mgr.rendered.push_back(window);
+                }(*this, it);
                 break;
               }
             }
@@ -306,7 +314,11 @@ void UIWindowMgr::Promote(UIWindow* window) {
   if (companion != -1) {
     for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
       if ((*it)->geometry.id == companion) {
-        RaiseEntry(*this, it);
+        [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+          UIWindow* window = *entry;
+          mgr.rendered.erase(entry);
+          mgr.rendered.push_back(window);
+        }(*this, it);
         break;
       }
     }
@@ -352,7 +364,11 @@ bool UIWindowMgr::RaiseOverlays() {
     return entry->geometry.id == ID_PAY_CONFIRM_WND;
   });
   if (this->rendered.end() != topEntry) {
-    RaiseEntry(*this, topEntry);
+    [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+      UIWindow* window = *entry;
+      mgr.rendered.erase(entry);
+      mgr.rendered.push_back(window);
+    }(*this, topEntry);
     return true;
   }
 
@@ -379,7 +395,11 @@ void UIWindowMgr::RaiseCompanion(UIWindow* window) {
   if (companion != -1) {
     for (auto it = this->rendered.begin(); it != this->rendered.end(); ++it) {
       if ((*it)->geometry.id == companion) {
-        RaiseEntry(*this, it);
+        [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+          UIWindow* window = *entry;
+          mgr.rendered.erase(entry);
+          mgr.rendered.push_back(window);
+        }(*this, it);
         break;
       }
     }

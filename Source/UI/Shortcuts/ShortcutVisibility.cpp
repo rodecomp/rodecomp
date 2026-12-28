@@ -33,7 +33,50 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     UIWindow* window = this->chatWnd;
 
     if (visible != 0) {
-      PromoteWindow(g_windowMgr, window);
+      [&](UIWindowMgr& mgr, UIWindow* window) {
+        if (!window || (mgr.roMapWnd != nullptr && mgr.navigationWnd != window)) {
+          return;
+        }
+
+        if (mgr.LookupWindow(WID_NEWMAKECHARWND) || mgr.LookupWindow(WID_MAKECHARWND) || mgr.LookupWindow(WID_SECONDPASSWORDINPUTWND) || mgr.LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+          return;
+        }
+
+        const int id = window->geometry.id;
+        int companion = -1;
+
+        if (id == WID_ITEMCOLLECTIONWND) {
+          companion = 234;
+        }
+        if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+          companion = 250;
+        }
+
+        if (companion != -1) {
+          for (auto it = mgr.rendered.begin(); it != mgr.rendered.end(); ++it) {
+            if ((*it)->geometry.id == companion) {
+              [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+
+                UIWindow* window = *entry;
+
+                mgr.rendered.erase(entry);
+
+                mgr.rendered.push_back(window);
+
+              }(mgr, it);
+              break;
+            }
+          }
+        }
+
+        const auto end = mgr.rendered.end();
+        const auto entry = std::find(mgr.rendered.begin(), end, window);
+
+        if (entry != end) {
+          mgr.rendered.erase(entry);
+          mgr.rendered.push_back(window);
+        }
+      }(g_windowMgr, window);
     } else {
       window->StoreInfo();
     }
@@ -49,7 +92,50 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     }
 
     if (visible != 0) {
-      PromoteWindow(g_windowMgr, this->itemDropCntWnd);
+      [&](UIWindowMgr& mgr, UIWindow* window) {
+        if (!window || (mgr.roMapWnd != nullptr && mgr.navigationWnd != window)) {
+          return;
+        }
+
+        if (mgr.LookupWindow(WID_NEWMAKECHARWND) || mgr.LookupWindow(WID_MAKECHARWND) || mgr.LookupWindow(WID_SECONDPASSWORDINPUTWND) || mgr.LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+          return;
+        }
+
+        const int id = window->geometry.id;
+        int companion = -1;
+
+        if (id == WID_ITEMCOLLECTIONWND) {
+          companion = 234;
+        }
+        if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+          companion = 250;
+        }
+
+        if (companion != -1) {
+          for (auto it = mgr.rendered.begin(); it != mgr.rendered.end(); ++it) {
+            if ((*it)->geometry.id == companion) {
+              [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+
+                UIWindow* window = *entry;
+
+                mgr.rendered.erase(entry);
+
+                mgr.rendered.push_back(window);
+
+              }(mgr, it);
+              break;
+            }
+          }
+        }
+
+        const auto end = mgr.rendered.end();
+        const auto entry = std::find(mgr.rendered.begin(), end, window);
+
+        if (entry != end) {
+          mgr.rendered.erase(entry);
+          mgr.rendered.push_back(window);
+        }
+      }(g_windowMgr, this->itemDropCntWnd);
     }
 
     return false;
@@ -64,7 +150,50 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     this->shortCutWnd->Show(visible);
 
     if (visible != 0) {
-      PromoteWindow(g_windowMgr, this->shortCutWnd);
+      [&](UIWindowMgr& mgr, UIWindow* window) {
+        if (!window || (mgr.roMapWnd != nullptr && mgr.navigationWnd != window)) {
+          return;
+        }
+
+        if (mgr.LookupWindow(WID_NEWMAKECHARWND) || mgr.LookupWindow(WID_MAKECHARWND) || mgr.LookupWindow(WID_SECONDPASSWORDINPUTWND) || mgr.LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+          return;
+        }
+
+        const int id = window->geometry.id;
+        int companion = -1;
+
+        if (id == WID_ITEMCOLLECTIONWND) {
+          companion = 234;
+        }
+        if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+          companion = 250;
+        }
+
+        if (companion != -1) {
+          for (auto it = mgr.rendered.begin(); it != mgr.rendered.end(); ++it) {
+            if ((*it)->geometry.id == companion) {
+              [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+
+                UIWindow* window = *entry;
+
+                mgr.rendered.erase(entry);
+
+                mgr.rendered.push_back(window);
+
+              }(mgr, it);
+              break;
+            }
+          }
+        }
+
+        const auto end = mgr.rendered.end();
+        const auto entry = std::find(mgr.rendered.begin(), end, window);
+
+        if (entry != end) {
+          mgr.rendered.erase(entry);
+          mgr.rendered.push_back(window);
+        }
+      }(g_windowMgr, this->shortCutWnd);
     }
 
     if (g_serviceOptions.Get(TT_QUICK_SLOT_ON_OFF)) {
@@ -75,7 +204,50 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
       companion->Show(visible);
 
       if (visible != 0) {
-        PromoteWindow(g_windowMgr, companion);
+        [&](UIWindowMgr& mgr, UIWindow* window) {
+          if (!window || (mgr.roMapWnd != nullptr && mgr.navigationWnd != window)) {
+            return;
+          }
+
+          if (mgr.LookupWindow(WID_NEWMAKECHARWND) || mgr.LookupWindow(WID_MAKECHARWND) || mgr.LookupWindow(WID_SECONDPASSWORDINPUTWND) || mgr.LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+            return;
+          }
+
+          const int id = window->geometry.id;
+          int companion = -1;
+
+          if (id == WID_ITEMCOLLECTIONWND) {
+            companion = 234;
+          }
+          if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+            companion = 250;
+          }
+
+          if (companion != -1) {
+            for (auto it = mgr.rendered.begin(); it != mgr.rendered.end(); ++it) {
+              if ((*it)->geometry.id == companion) {
+                [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+
+                  UIWindow* window = *entry;
+
+                  mgr.rendered.erase(entry);
+
+                  mgr.rendered.push_back(window);
+
+                }(mgr, it);
+                break;
+              }
+            }
+          }
+
+          const auto end = mgr.rendered.end();
+          const auto entry = std::find(mgr.rendered.begin(), end, window);
+
+          if (entry != end) {
+            mgr.rendered.erase(entry);
+            mgr.rendered.push_back(window);
+          }
+        }(g_windowMgr, companion);
       }
     }
 
@@ -100,7 +272,50 @@ bool UIWindowMgr::ShowWindowById(int id, int visible) {
     UIWindow* window = this->skillDescribeWnd;
 
     if (visible != 0) {
-      PromoteWindow(g_windowMgr, window);
+      [&](UIWindowMgr& mgr, UIWindow* window) {
+        if (!window || (mgr.roMapWnd != nullptr && mgr.navigationWnd != window)) {
+          return;
+        }
+
+        if (mgr.LookupWindow(WID_NEWMAKECHARWND) || mgr.LookupWindow(WID_MAKECHARWND) || mgr.LookupWindow(WID_SECONDPASSWORDINPUTWND) || mgr.LookupWindow(WID_SECONDPASSWORDEDITWND)) {
+          return;
+        }
+
+        const int id = window->geometry.id;
+        int companion = -1;
+
+        if (id == WID_ITEMCOLLECTIONWND) {
+          companion = 234;
+        }
+        if (id == WID_COMBINEDCARDITEMCOLLECTIONWND) {
+          companion = 250;
+        }
+
+        if (companion != -1) {
+          for (auto it = mgr.rendered.begin(); it != mgr.rendered.end(); ++it) {
+            if ((*it)->geometry.id == companion) {
+              [&](UIWindowMgr& mgr, std::list<UIWindow*>::iterator entry) {
+
+                UIWindow* window = *entry;
+
+                mgr.rendered.erase(entry);
+
+                mgr.rendered.push_back(window);
+
+              }(mgr, it);
+              break;
+            }
+          }
+        }
+
+        const auto end = mgr.rendered.end();
+        const auto entry = std::find(mgr.rendered.begin(), end, window);
+
+        if (entry != end) {
+          mgr.rendered.erase(entry);
+          mgr.rendered.push_back(window);
+        }
+      }(g_windowMgr, window);
     } else {
       window->StoreInfo();
     }
