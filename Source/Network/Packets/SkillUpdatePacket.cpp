@@ -71,3 +71,72 @@ void CGameMode::ReceiveLearnedSkill(
 
   g_session.UpdateSkill(value, 1, 0);
 }
+
+// OFFSET: 0x00E07540
+// FUNCTION: fn_23746
+bool CSession::UpdateSkill(const CSkillInfo& value, unsigned char notify, unsigned char updateType) {
+  {
+    CSkillInfo snapshot(value);
+    const auto update = [](CSkillInfo& target, const CSkillInfo& source, bool copyType, bool copyLearnedLevel) {
+      target.level = source.level;
+      target.spCost = source.spCost;
+      target.range = source.range;
+      target.upgradable = source.upgradable;
+
+      if (copyType) {
+        target.type = source.type;
+      }
+
+      if (copyLearnedLevel) {
+        target.learnedLevel = source.learnedLevel;
+      }
+
+      target.apCost = source.apCost;
+    };
+
+    bool known = true;
+    if (CSkillInfo* grouped = this->m_skillBundle.FindGrouped(snapshot.id)) {
+      update(*grouped, snapshot, true, true);
+    } else if (!snapshot.available) {
+      known = false;
+    } else if (CSkillInfo* extra = this->m_skillBundle.FindExtra(snapshot.id)) {
+      update(*extra, snapshot, true, false);
+    } else if (snapshot.available) {
+      snapshot.treePosition = -1;
+      snapshot.canPlanLevel = 0;
+      this->m_skillBundle.AddExtra(snapshot);
+    }
+
+    if (known) {
+      if (CSkillInfo::UsesLevel(snapshot.id) && snapshot.level != 0) {
+        const int saved = this->UseLevel(snapshot.id);
+        if (saved <= 0 || saved > snapshot.level) {
+          this->m_skillBundle.SetSkillValue(snapshot.id, snapshot.level);
+        }
+      }
+    }
+  }
+
+  if (CSkillInfo* existing = this->m_skillBundle.Find(value.id)) {
+    existing->level = value.level;
+    existing->spCost = value.spCost;
+    existing->range = value.range;
+    existing->upgradable = value.upgradable;
+
+    existing->type = updateType == 1 ? value.type : existing->type;
+    existing->learnedLevel = value.learnedLevel;
+    existing->apCost = value.apCost;
+    if (notify == 1) {
+      this->NotifySkillWindows();
+    }
+
+    return false;
+  }
+
+  this->m_skillBundle.Add(value);
+  if (notify != 0) {
+    this->NotifySkillWindows();
+  }
+
+  return true;
+}
