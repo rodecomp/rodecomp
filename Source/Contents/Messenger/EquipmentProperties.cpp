@@ -622,3 +622,14 @@ EquipmentProperties::CEquipmentWearable::CEquipmentWearable(const ITEM_INFO* ite
     }
   }
 }
+
+// OFFSET: 0x00DD85B0
+// FUNCTION: fn_23309
+void CSession::ResetEquipment() {
+  for (int index = 0; index < 10; ++index) {
+    this->equippedItems[index].Reset();
+  }
+  this->RequestBasicInfoRefresh();
+  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->Clear();
+  g_windowMgr.InvalidateFrames();
+}

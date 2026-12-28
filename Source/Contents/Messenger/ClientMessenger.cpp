@@ -146,7 +146,7 @@ EquipmentProperties::CEquipmentPropertiesMgr::CEquipmentPropertiesMgr()
 
 // OFFSET: 0x006ABE90
 // FUNCTION: fn_06170
-__declspec(noinline) void EquipmentProperties::CEquipmentPropertiesMgr::Clear() {
+void EquipmentProperties::CEquipmentPropertiesMgr::Clear() {
   [](EquipmentProperties::CEquipmentPropertiesMgr* manager) {
     manager->currentEquipment = 0;
     manager->activeItems.clear();
@@ -3369,16 +3369,6 @@ bool CGameMode::IsValidCell(int x, int y) {
   return this->CanFindPath(column, row, subColumn, subRow, x, y) && !this->IsRegisterCell(x, y);
 }
 
-// OFFSET: 0x00DD85B0
-// FUNCTION: fn_23309
-void CSession::ResetEquipment() {
-  for (int index = 0; index < 10; ++index) {
-    this->equippedItems[index].Reset();
-  }
-  this->RequestBasicInfoRefresh();
-  EquipmentProperties::CEquipmentPropertiesMgr::GetInstance()->Clear();
-  g_windowMgr.InvalidateFrames();
-}
 
 // OFFSET: 0x00DDF8B0
 // FUNCTION: fn_23428
