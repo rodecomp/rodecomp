@@ -41,21 +41,13 @@ int WorldRayQuery::Intersects(const float* bounds) const {
       }
     }
 
-    if (entry > exit) {
-      return 0;
-    }
-
-    if (exit < 0.0f) {
+    if (entry > exit || exit < 0.0f) {
       return 0;
     }
   } else {
     const float scaled = extent.x * 0.7f;
 
-    if (-offset.x - scaled > 0.0f) {
-      return 0;
-    }
-
-    if (scaled - offset.x < 0.0f) {
+    if (-offset.x - scaled > 0.0f || scaled - offset.x < 0.0f) {
       return 0;
     }
   }
@@ -83,21 +75,13 @@ int WorldRayQuery::Intersects(const float* bounds) const {
       }
     }
 
-    if (entry > exit) {
-      return 0;
-    }
-
-    if (exit < 0.0f) {
+    if (entry > exit || exit < 0.0f) {
       return 0;
     }
   } else {
     const float scaled = extent.y * 0.7f;
 
-    if (-offset.y - scaled > 0.0f) {
-      return 0;
-    }
-
-    if (scaled - offset.y < 0.0f) {
+    if (-offset.y - scaled > 0.0f || scaled - offset.y < 0.0f) {
       return 0;
     }
   }
@@ -125,21 +109,13 @@ int WorldRayQuery::Intersects(const float* bounds) const {
       }
     }
 
-    if (entry > exit) {
-      return 0;
-    }
-
-    if (exit < 0.0f) {
+    if (entry > exit || exit < 0.0f) {
       return 0;
     }
   } else {
     const float scaled = extent.z * 0.7f;
 
-    if (-offset.z - scaled > 0.0f) {
-      return 0;
-    }
-
-    if (scaled - offset.z < 0.0f) {
+    if (-offset.z - scaled > 0.0f || scaled - offset.z < 0.0f) {
       return 0;
     }
   }
