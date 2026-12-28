@@ -424,11 +424,7 @@ int CRuneSystemMgr::GetItemListCount(int listId) {
 // FUNCTION: fn_08134
 RuneData* CRuneSystemMgr::GetCurrentRune(int type, int index) {
   CTagData* tag = this->GetTag(-1);
-  if (tag == nullptr) {
-    return nullptr;
-  }
-
-  if (index < 0 || tag->m_runes[type].size() <= static_cast<unsigned int>(index)) {
+  if (tag == nullptr || index < 0 || tag->m_runes[type].size() <= static_cast<unsigned int>(index)) {
     return nullptr;
   }
 
