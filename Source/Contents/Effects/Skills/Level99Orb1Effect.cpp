@@ -88,6 +88,71 @@ bool CLevel99Orb1Effect::IsAlive() {
   return this->ActorExists();
 }
 
+// INLINED
+template <int Site>
+static inline void ResetOrbParticle(CLevel99Orb1Effect* self, CParticle* particle, int index) {
+  EffectPoint offset;
+  offset.y = static_cast<float>(Random(100));
+  self->offsets[index] = offset;
+
+  for (int i = 0; i < 4; ++i) {
+    particle->animationValues[i] = static_cast<float>(Random(360));
+  }
+
+  particle->alpha = 0;
+}
+
+// INLINED
+template <int Site>
+static inline void AdvanceOrbParticle(CLevel99Orb1Effect* self, CParticle* particle, int index, float speed) {
+  for (int i = 0; i < 2; ++i) {
+    const int current = static_cast<int>(particle->animationValues[i]);
+    const int delta = static_cast<int>(particle->animationValues[i + 2]) - current;
+    particle->animationValues[i] = static_cast<float>(current + (delta > 0 ? 3 : -2));
+    if (std::abs(delta) < 3) {
+      int target;
+      if (delta > 0) {
+        target = Random(current);
+      } else {
+        target = 359 - Random(current);
+      }
+      particle->animationValues[i + 2] = static_cast<float>(target);
+    }
+  }
+
+  self->offsets[index].x += speed * g_sinTable[static_cast<int>(particle->animationValues[0])];
+  self->offsets[index].z += speed * g_sinTable[static_cast<int>(particle->animationValues[1])];
+  if (self->offsets[index].y < -20.0f) {
+    const int alpha = particle->alpha - 4;
+    particle->alpha = alpha >= 0 ? alpha : 0;
+  } else if (particle->alpha != 255) {
+    particle->alpha = 255;
+  }
+}
+
+// INLINED
+template <int Site>
+static inline void BuildOrbTransform(CLevel99Orb1Effect* self, CParticle* particle, int index) {
+  matrix rotation;
+  rotation.Identity();
+  rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
+
+  matrix translation;
+  translation.Identity();
+  const EffectPoint& position = self->offsets[index];
+  translation.MakeTranslate(position.x, position.y, position.z);
+
+  matrix scale;
+  scale.Identity();
+  scale.SetScale(particle->scale, particle->scale, 1.0f);
+
+  matrix scaled;
+  scaled.Compose(scale, rotation);
+  matrix result;
+  result.Compose(scaled, translation);
+  particle->transform = result;
+}
+
 // OFFSET: 0x00B6B530
 // FUNCTION: fn_19094
 void CLevel99Orb1Effect::OnProcess() {
@@ -95,75 +160,40 @@ void CLevel99Orb1Effect::OnProcess() {
     CParticle* particle = *it;
     vector3d& position = (*it)->position;
     position = this->positionVector;
-    this->UpdateParticle(particle);
+    if (particle) {
+      const int index = particle->columnIndex + particle->rowIndex * 4;
+      const float speed = particle->speedParameter;
+      if (this->offsets[index].y < 0.0f) {
+        if (this->offsets[index].y < -30.0f) {
+          ResetOrbParticle<0>(this, particle, index);
+        } else {
+          AdvanceOrbParticle<0>(this, particle, index, speed);
+        }
+      }
+
+      this->offsets[index].y -= speed;
+      BuildOrbTransform<0>(this, particle, index);
+    }
     ++particle->elapsedFrames;
   }
 }
 
 // OFFSET: 0x00B6B960
 // FUNCTION: fn_46230
-inline void CLevel99Orb1Effect::UpdateParticle(CParticle* particle) {
+void CLevel99Orb1Effect::UpdateParticle(CParticle* particle) {
   if (particle) {
     const int index = particle->columnIndex + particle->rowIndex * 4;
     const float speed = particle->speedParameter;
     if (this->offsets[index].y < 0.0f) {
       if (this->offsets[index].y < -30.0f) {
-        EffectPoint offset;
-        offset.y = static_cast<float>(Random(100));
-        this->offsets[index] = offset;
-
-        for (int i = 0; i < 4; ++i) {
-          particle->animationValues[i] = static_cast<float>(Random(360));
-        }
-
-        particle->alpha = 0;
+        ResetOrbParticle<1>(this, particle, index);
       } else {
-        for (int i = 0; i < 2; ++i) {
-          const int current = static_cast<int>(particle->animationValues[i]);
-          const int delta = static_cast<int>(particle->animationValues[i + 2]) - current;
-          particle->animationValues[i] = static_cast<float>(current + (delta > 0 ? 3 : -2));
-          if (std::abs(delta) < 3) {
-            int target;
-            if (delta > 0) {
-              target = Random(current);
-            } else {
-              target = 359 - Random(current);
-            }
-            particle->animationValues[i + 2] = static_cast<float>(target);
-          }
-        }
-
-        this->offsets[index].x += speed * g_sinTable[static_cast<int>(particle->animationValues[0])];
-        this->offsets[index].z += speed * g_sinTable[static_cast<int>(particle->animationValues[1])];
-        if (this->offsets[index].y < -20.0f) {
-          const int alpha = particle->alpha - 4;
-          particle->alpha = alpha >= 0 ? alpha : 0;
-        } else if (particle->alpha != 255) {
-          particle->alpha = 255;
-        }
+        AdvanceOrbParticle<1>(this, particle, index, speed);
       }
     }
 
     this->offsets[index].y -= speed;
-
-    matrix rotation;
-    rotation.Identity();
-    rotation.MakeXRotation(g_modeMgr.GetGameMode()->camera->camera.pitch / 180.0f * 3.141592f);
-
-    matrix translation;
-    translation.Identity();
-    const EffectPoint& position = this->offsets[index];
-    translation.MakeTranslate(position.x, position.y, position.z);
-
-    matrix scale;
-    scale.Identity();
-    scale.SetScale(particle->scale, particle->scale, 1.0f);
-
-    matrix scaled;
-    scaled.Compose(scale, rotation);
-    matrix result;
-    result.Compose(scaled, translation);
-    particle->transform = result;
+    BuildOrbTransform<1>(this, particle, index);
   }
 }
 
