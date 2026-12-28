@@ -31,8 +31,7 @@ UIStaticItem_Illust::~UIStaticItem_Illust() {
 // FUNCTION: fn_51825
 void UIStaticItem::Configure(const ITEM_INFO& item) {
   this->m_item = item;
-  char path[260];
-  std::memset(path, 0, sizeof(path));
+  char path[260] = {};
   g_session.IconPath(this->m_item.itemId.c_str(), path, this->m_item.identified);
   auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
   if (!bitmap) {
@@ -46,8 +45,7 @@ void UIStaticItem::Configure(const ITEM_INFO& item) {
 void UIStaticItem::Configure(int itemId, bool identified) {
   this->m_item.SetItemId(itemId);
   this->m_item.identified = identified;
-  char path[260];
-  std::memset(path, 0, sizeof(path));
+  char path[260] = {};
   g_session.IconPath(this->m_item.itemId.c_str(), path, this->m_item.identified);
   auto* bitmap = static_cast<CBitmapRes*>(ResourceMgr::Instance().Load(Resolve(path)));
   if (!bitmap) {
