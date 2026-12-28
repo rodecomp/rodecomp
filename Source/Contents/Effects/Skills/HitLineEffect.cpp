@@ -91,18 +91,16 @@ void CHitLineEffect::UpdateParticle(CParticle* particle) {
     }
     brightness = 0 <= level ? level : static_cast<short>(0);
 
-    float* turns = &particle->animationParameter;
-    signed char* halfTurns = &particle->animationState;
-    float turn = turns[0] + 8.0f;
+    float turn = particle->animationValues[0] + 8.0f;
     if (turn > 180.0f) {
-      ++halfTurns[0];
+      ++particle->animationStates[0];
       turn -= 180.0f;
     }
-    turns[0] = turn;
+    particle->animationValues[0] = turn;
 
     for (int index = 0; index < 20; ++index) {
-      turns[20 - index] = turns[19 - index];
-      halfTurns[20 - index] = halfTurns[19 - index];
+      particle->animationValues[20 - index] = particle->animationValues[19 - index];
+      particle->animationStates[20 - index] = particle->animationStates[19 - index];
     }
   }
 }
