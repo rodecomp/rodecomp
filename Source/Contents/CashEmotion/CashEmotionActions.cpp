@@ -233,3 +233,53 @@ void UICashEmotionPack_Unpurchase::SetPressed(bool pressed, bool force) {
 
 
 
+
+// OFFSET: 0x007C52F0
+// FUNCTION: fn_09371
+void UICashEmotionListChildWnd_Purchase::UpdateExpiry(int packId, Timestamp* expiry) {
+  auto it = this->m_items.begin();
+  for (; it != this->m_items.end(); ++it) {
+    if (packId == (*it)->packId) {
+      break;
+    }
+  }
+
+  if (this->m_items.end() != it) {
+    (*it)->UpdateExpiry(expiry);
+  }
+}
+
+// OFFSET: 0x007C6B50
+// FUNCTION: fn_52366
+void UICashEmotionListChildWnd_UnPurchased::UpdateExpiry(int packId, Timestamp* expiry) {
+  auto it = this->m_items.begin();
+  for (; it != this->m_items.end(); ++it) {
+    if (packId == (*it)->packId) {
+      break;
+    }
+  }
+
+  if (this->m_items.end() != it) {
+    (*it)->UpdateExpiry(expiry);
+  }
+}
+
+// OFFSET: 0x007CC290
+// FUNCTION: fn_09493
+void UICashEmotionScrollBar::SetDisabled(bool disabled) {
+  if (disabled != this->m_disabled) {
+    this->m_disabled = disabled;
+    this->Invalidate();
+  }
+}
+
+// OFFSET: 0x007CC2B0
+// FUNCTION: fn_09494
+UICashEmotionScrollWnd::UICashEmotionScrollWnd(int width, int height, unsigned char cached)
+    : UIScrollWnd(width, height, cached) {
+  this->RemoveChild(this->horizontalBar, 1);
+  this->RemoveChild(this->scrollBar, 1);
+  this->horizontalBar = nullptr;
+  this->scrollBar = nullptr;
+  this->scrollBarWidth = 11;
+}

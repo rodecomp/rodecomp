@@ -2,20 +2,146 @@
 #define RAGNAROK_SOURCE_UI_CASHEMOTION_UICASHEMOTIONLISTWND_H
 
 #include "Contents/UserData/NormalItemSlots.h"
+#include "UI/CashEmotion/UICashEmotionPack.h"
+#include "UI/CashEmotion/UICashEmotionPackDerived.h"
+#include "UI/Lists/UIScrollBar.h"
+#include "UI/Lists/UIScrollWnd.h"
 #include "UI/Window/UIFrameWnd.h"
 
 #include <cstdint>
+#include <list>
 #include <map>
+#include <string>
+#include <utility>
+#include <vector>
 
 class Timestamp;
+class UICashEmotionPack_Search;
 class UIBitmapButton;
-class UICashEmotionListChildWnd_Abstract;
-class UICashEmotionListChildWnd_Basic;
-class UICashEmotionListChildWnd_Purchase;
-class UICashEmotionListChildWnd_Search;
-class UICashEmotionListChildWnd_UnPurchased;
 class UIEditCtrl;
 class UIStaticText;
+
+enum CashEmotionSearchPackKind : char {
+  CASH_EMOTION_SEARCH_PACK_BASIC = 1,
+  CASH_EMOTION_SEARCH_PACK_OWNED = 2,
+  CASH_EMOTION_SEARCH_PACK_UNOWNED = 3,
+};
+
+class UICashEmotionScrollBar : public UIScrollBar {
+public:
+  explicit UICashEmotionScrollBar();
+  ~UICashEmotionScrollBar() override;
+
+  void Paint() override;
+
+  void SetDisabled(bool disabled);
+
+protected:
+  /* 00B4 */ bool m_disabled;
+};
+
+class UICashEmotionScrollWnd : public UIScrollWnd {
+public:
+  UICashEmotionScrollWnd(int width, int height, unsigned char cached);
+  ~UICashEmotionScrollWnd() override;
+  void OnCreate(int width, int height) override;
+  void UpdateScrollRange() override;
+
+  void Create(int width, int height);
+  void AddChild(UIWindow* child);
+  void UpdateScrollBars();
+};
+
+class UICashEmotionListChildWnd_Abstract : public UICashEmotionScrollWnd {
+public:
+  __declspec(noinline) UICashEmotionListChildWnd_Abstract(int width, int height, unsigned char cached);
+  // OFFSET: 0x007C3800
+  // FUNCTION: fn_52466
+  ~UICashEmotionListChildWnd_Abstract() override {
+  }
+  void OnWheel(int delta) override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  virtual void Refresh(const char* filter) = 0;
+  virtual const char* Filter() = 0;
+};
+
+class UICashEmotionListChildWnd_Basic : public UICashEmotionListChildWnd_Abstract {
+public:
+  __declspec(noinline) UICashEmotionListChildWnd_Basic(int width, int height, unsigned char cached);
+  ~UICashEmotionListChildWnd_Basic() override;
+  void OnCreate(int width, int height) override;
+  void OnProcess() override;
+  void Paint() override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  void Refresh(const char* filter) override;
+  const char* Filter() override;
+
+  void Create(int width, int height);
+
+protected:
+  /* 00B0 */ std::vector<UICashEmotionPiece*> m_items;
+  /* 00BC */ ICashEmotionAction* m_selectAction;
+  /* 00C0 */ ICashEmotionAction* m_playAction;
+};
+
+class UICashEmotionListChildWnd_Purchase : public UICashEmotionListChildWnd_Abstract {
+public:
+  __declspec(noinline) UICashEmotionListChildWnd_Purchase(int width, int height);
+  ~UICashEmotionListChildWnd_Purchase() override;
+  void OnCreate(int width, int height) override;
+  void Paint() override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  void Refresh(const char* filter) override;
+  const char* Filter() override;
+
+  void Create(int width, int height);
+  UICashEmotionPack* FindPack(std::list<UICashEmotionPack*>& packs, int packId);
+  void UpdateExpiry(int packId, Timestamp* expiry);
+
+protected:
+  /* 00B0 */ std::vector<UICashEmotionPack*> m_items;
+  /* 00BC */ ICashEmotionAction* playAction;
+  /* 00C0 */ std::string m_filter;
+};
+
+class UICashEmotionListChildWnd_Search : public UICashEmotionListChildWnd_Abstract {
+public:
+  __declspec(noinline) UICashEmotionListChildWnd_Search(int width, int height);
+  ~UICashEmotionListChildWnd_Search() override;
+  void OnCreate(int width, int height) override;
+  void Paint() override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  void Refresh(const char* filter) override;
+  const char* Filter() override;
+
+  void Create(int width, int height);
+  void AddResults(char type, const std::vector<std::pair<int, int>>& results, int& y);
+
+protected:
+  /* 00B0 */ std::vector<UICashEmotionPack_Search*> m_items;
+  /* 00BC */ ICashEmotionAction* m_action;
+  /* 00C0 */ std::string m_filter;
+};
+
+class UICashEmotionListChildWnd_UnPurchased : public UICashEmotionListChildWnd_Abstract {
+public:
+  __declspec(noinline) UICashEmotionListChildWnd_UnPurchased(int width, int height);
+  ~UICashEmotionListChildWnd_UnPurchased() override;
+  void OnCreate(int width, int height) override;
+  void Paint() override;
+  int SendMsg(UIWindow* sender, int message, std::intptr_t argument1, std::intptr_t argument2, std::intptr_t argument3, std::intptr_t argument4) override;
+  void Refresh(const char* filter) override;
+  const char* Filter() override;
+
+  void Create(int width, int height);
+  UICashEmotionPack_Unpurchase* FindPack(std::list<UICashEmotionPack_Unpurchase*>& packs, int packId);
+  void UpdateExpiry(int packId, Timestamp* expiry);
+  void SelectPack(int packId);
+
+protected:
+  /* 00B0 */ std::vector<UICashEmotionPack_Unpurchase*> m_items;
+  /* 00BC */ std::string m_filter;
+};
 
 class UICashEmotionListWnd : public UIFrameWnd {
 public:
