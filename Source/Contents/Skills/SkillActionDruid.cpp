@@ -280,10 +280,7 @@ int CSkillAction_DR_WERERAPTOR::GetSkillAttackMotion() {
 // OFFSET: 0x0061FF80
 // FUNCTION: fn_04459
 void CSkillAction_DR_WERERAPTOR::OnSkillEffect(int level, CGameActor* source, CGameActor* target) {
-  if (!source) {
-    return;
-  }
-  if (this->IsInForm(source) == true) {
+  if (!source || this->IsInForm(source) == true) {
     return;
   }
 
