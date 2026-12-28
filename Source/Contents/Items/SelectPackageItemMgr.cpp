@@ -39,7 +39,7 @@ void CSelectPackageItemMgr::AddTab(int packageId, int tabIndex, const std::strin
   }
 
   this->m_packages[packageId][tabIndex].name = name;
-  this->m_packages[packageId][tabIndex].items.resize(itemCount);
+  this->GetItems(packageId, tabIndex).resize(itemCount);
 }
 
 // OFFSET: 0x0061EF60
