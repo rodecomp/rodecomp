@@ -270,3 +270,14 @@ template <>
 inline constexpr void std::vector<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::resize(const size_type _Newsize, const value_type& _Val) {
   _Resize(_Newsize, _Val);
 }
+
+#include <memory>
+#include "Render/DX7/SurfaceDX7.h"
+
+template <>
+// OFFSET: 0x0056B3F0
+// FUNCTION: fn_02312
+inline std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(shared_ptr&& _Right) noexcept {
+  shared_ptr(std::move(_Right)).swap(*this);
+  return *this;
+}

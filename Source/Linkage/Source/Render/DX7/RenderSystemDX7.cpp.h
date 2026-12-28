@@ -18,17 +18,8 @@ inline std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(shared_pt
 #include <new>
 
 extern template std::vector<RenderAdapterInfo>::~vector();
-template __declspec(noinline) std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(std::shared_ptr<CSurface>&&) noexcept;
 template __declspec(noinline) std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=<CSurfaceDX7>(std::shared_ptr<CSurfaceDX7>&&) noexcept;
 
-
-template <>
-// OFFSET: 0x0056B3F0
-// FUNCTION: fn_02312
-inline std::shared_ptr<CSurface>& std::shared_ptr<CSurface>::operator=(shared_ptr&& _Right) noexcept {
-  shared_ptr(std::move(_Right)).swap(*this);
-  return *this;
-}
 
 template <>
 // OFFSET: 0x0056B2C0
