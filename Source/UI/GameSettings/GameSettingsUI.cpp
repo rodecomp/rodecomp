@@ -2675,12 +2675,7 @@ void CUIGameSettingsUI::ResetToDefaults() {
     static_cast<GameSettingsUI::CUIGroup*>(child)->Apply();
   }
   CGameSettingsMgr::GetInstance()->ResetToDefaults();
-  for (UIWindow* child : this->m_currentPage->m_children) {
-    static_cast<GameSettingsUI::CUIGroup*>(child)->Refresh();
-  }
-  for (GameSettingsUI::CUIListPage* page : this->m_pages) {
-    page->RefreshOptions();
-  }
+  this->RefreshOptions();
 }
 
 namespace GameSettingsUI {
