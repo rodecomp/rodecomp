@@ -128,7 +128,7 @@ void NFileLog::SetEnabled(bool enabled) {
 }
 
 // INLINED
-__forceinline void NFileLog::BuildFileName(char* filename, std::size_t size, int index, int year, int month, int day) {
+void NFileLog::BuildFileName(char* filename, std::size_t size, int index, int year, int month, int day) {
   char base[1024]{};
   StringFormat(base, sizeof(base), static_cast<std::size_t>(-1), "%s\\%s(%04d%02d%02d)", this->directory, this->prefix, year, month, day);
   if (index == 0) {
@@ -152,8 +152,8 @@ __forceinline void NFileLog::Append(const char* file, int line, const char* mess
   int index = this->fileIndex;
   int& loggedYear = this->year;
   const int year = currentTime.wYear;
-  const int month = currentTime.wMonth;
   const int day = currentTime.wDay;
+  const int month = currentTime.wMonth;
   if (loggedYear != year || this->month != month || this->day != day) {
     loggedYear = year;
     this->month = month;
@@ -163,7 +163,17 @@ __forceinline void NFileLog::Append(const char* file, int line, const char* mess
     index = 0;
   }
 
-  this->BuildFileName(filename, sizeof(filename), index, currentTime.wYear, currentTime.wMonth, currentTime.wDay);
+  {
+
+  char base[1024]{};
+  StringFormat(base, sizeof(base), static_cast<std::size_t>(-1), "%s\\%s(%04d%02d%02d)", this->directory, this->prefix, year, month, day);
+  if (index == 0) {
+    StringFormat(filename, sizeof(filename), static_cast<std::size_t>(-1), "%s.txt", base);
+  } else {
+    StringFormat(filename, sizeof(filename), static_cast<std::size_t>(-1), "%s-%04d.txt", base, index);
+  }
+
+  }
 
   FILE* output = nullptr;
   if (fopen_s(&output, filename, "a") == 0 && output != nullptr) {
