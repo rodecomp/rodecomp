@@ -80,13 +80,65 @@ bool CAxeBoomerang::IsAlive() {
 // OFFSET: 0x006F5CE0
 // FUNCTION: fn_06842
 void CAxeBoomerang::OnProcess() {
-  this->UpdateParticle(this->emitter);
+  CEZ2STRParticle* emitter = this->emitter;
+  if (emitter) {
+  CRenderObject* actor = FindRenderObject(this->actor);
+  if (!actor) {
+    this->alive = 0;
+  } else {
+
+  CRenderObject* sourceActor = FindRenderObject(this->sourceActor);
+  if (sourceActor) {
+    this->launchPosition = sourceActor->placement.position;
+  }
+
+  float scale;
+  float angle;
+  if (this->returning == 0) {
+    this->trajectoryTime -= 0.05f;
+    if (this->trajectoryTime <= 0.0f) {
+      this->returning = 1;
+    }
+    scale = 20.0f;
+    angle = 1.745329f;
+  } else {
+    this->trajectoryTime += 0.02f;
+    scale = 40.0f;
+    angle = 4.537855f;
+  }
+
+  matrix rotation;
+  rotation.MakeYRotation(angle);
+
+  const vector3d delta{
+    this->launchPosition.x - actor->placement.position.x, this->launchPosition.y - actor->placement.position.y,
+    this->launchPosition.z - actor->placement.position.z
+  };
+  const float invDist = 1.0f / SquareRoot(delta.y * delta.y + delta.x * delta.x + delta.z * delta.z);
+  const vector3d target = actor->placement.position;
+  const vector3d launch = this->launchPosition;
+
+  vector3d offset{invDist * delta.x * scale, invDist * delta.y * scale, invDist * delta.z * scale};
+  const vector3d control{
+      offset.x * rotation.values[0] + offset.y * rotation.values[3] + offset.z * rotation.values[6] + rotation.values[9] + this->launchPosition.x,
+      offset.x * rotation.values[1] + offset.y * rotation.values[4] + offset.z * rotation.values[7] + rotation.values[10] + this->launchPosition.y,
+      offset.x * rotation.values[2] + offset.y * rotation.values[5] + offset.z * rotation.values[8] + rotation.values[11] + this->launchPosition.z};
+  this->particlePosition = this->EvaluateTrajectory(launch, control, target, this->trajectoryTime);
+
+  if (1.0f <= this->trajectoryTime) {
+    this->alive = 0;
+  }
+
+  emitter->position = this->particlePosition;
+  emitter->Process(0.0f, 0.0f, 0.0f);
+  }
+  }
   ++this->processCount;
 }
 
 // OFFSET: 0x006F6060
 // FUNCTION: fn_46151
-__forceinline void CAxeBoomerang::UpdateParticle(CEZ2STRParticle* emitter) {
+void CAxeBoomerang::UpdateParticle(CEZ2STRParticle* emitter) {
   if (!emitter) {
     return;
   }
