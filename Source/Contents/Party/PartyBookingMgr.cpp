@@ -48,8 +48,7 @@ PartyBookingMgr::PartyBookingMgr() : seekWindowOpen(0) {
   this->m_lastIndex = -1;
   this->m_regionNames.clear();
   this->m_maps.clear();
-  this->m_entries.clear();
-  this->m_pending.clear();
+  this->Clear();
   this->m_filterLevel = -1;
   this->m_filterMap = -1;
   this->m_filterJob = -1;
@@ -260,8 +259,7 @@ void PartyBookingMgr::Reset() {
   this->m_lastPage = true;
   this->m_lastIndex = -1;
   this->seekWindowOpen = 0;
-  this->m_entries.clear();
-  this->m_pending.clear();
+  this->Clear();
 }
 
 // OFFSET: 0x00B17CA0
