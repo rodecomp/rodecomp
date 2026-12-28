@@ -273,8 +273,8 @@ int CSkillAction_SS_KAGEAKUMU::GetSkillAttackMotion() {
 // FUNCTION: fn_08802
 void CSkillAction_SS_KAGEAKUMU::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLACKBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
+    source->LaunchEffect(EF_BLACKBODY, vector3d{}, 0.0f);
+    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
   }
 }
 
@@ -303,8 +303,8 @@ int CSkillAction_SS_HITOUAKUMU::GetSkillAttackMotion() {
 // FUNCTION: fn_08806
 void CSkillAction_SS_HITOUAKUMU::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLACKBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
+    source->LaunchEffect(EF_BLACKBODY, vector3d{}, 0.0f);
+    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
   }
 }
 
@@ -352,8 +352,8 @@ int CSkillAction_SS_ANKOKURYUUAKUMU::GetSkillAttackMotion() {
 // FUNCTION: fn_08810
 void CSkillAction_SS_ANKOKURYUUAKUMU::OnSkillCast(int level, CGameActor* source) {
   if (source) {
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_BLACKBODY, vector3d{0.0f, 0.0f, 0.0f}, 0.0f);
-    static_cast<CAbleToMakeEffect*>(source)->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
+    source->LaunchEffect(EF_BLACKBODY, vector3d{}, 0.0f);
+    source->LaunchEffect(EF_NEW_EPICLESIS_CAST, level / 16);
   }
 }
 
