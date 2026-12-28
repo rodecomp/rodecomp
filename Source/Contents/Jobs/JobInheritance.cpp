@@ -1517,25 +1517,15 @@ int CSession::GetMapProperty0F() const {
 // OFFSET: 0x00E1DB20
 // FUNCTION: fn_23868
 bool CSession::IsEquipItemType(int type) const {
-  if (
-    type == TYPE_ARMOR || type == TYPE_ARMORTM || type == TYPE_ARMORTB || type == TYPE_ARMORMB || type == TYPE_ARMORTMB || type == TYPE_WEAPON ||
-    type == TYPE_BOW || type == TYPE_BOTHHAND || type == TYPE_GUN
-  ) {
-    return true;
-  }
-  return false;
+  return type == TYPE_ARMOR || type == TYPE_ARMORTM || type == TYPE_ARMORTB || type == TYPE_ARMORMB || type == TYPE_ARMORTMB || type == TYPE_WEAPON ||
+         type == TYPE_BOW || type == TYPE_BOTHHAND || type == TYPE_GUN;
 }
 
 // OFFSET: 0x00E1DB60
 // FUNCTION: fn_23869
 bool CSession::IsMiscItemType(int type) const {
-  if (
-    type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON ||
-    type == TYPE_CANNONBALL
-  ) {
-    return true;
-  }
-  return false;
+  return type == TYPE_CARD || type == TYPE_EVENT || type == TYPE_PETEGG || type == TYPE_ARROW || type == TYPE_AMMO || type == TYPE_THROWWEAPON ||
+         type == TYPE_CANNONBALL;
 }
 
 // OFFSET: 0x00E1DBA0
@@ -1721,11 +1711,8 @@ bool CSession::IsBabyJob(int job) const {
   if (job >= JT_NINJA_B && job <= JT_STAR2_B) {
     return true;
   }
-  if (job == JT_STAR_EMPEROR_B || job == JT_SOUL_REAPER_B || job == JT_STAR2_EMPEROR_B || job == JT_HAETAE_STAR_EMPEROR_B ||
-      job == JT_HAETAE_SOUL_REAPER_B || job == JT_DRUID_B || job == JT_KARNOS_B) {
-    return true;
-  }
-  return false;
+  return job == JT_STAR_EMPEROR_B || job == JT_SOUL_REAPER_B || job == JT_STAR2_EMPEROR_B || job == JT_HAETAE_STAR_EMPEROR_B ||
+      job == JT_HAETAE_SOUL_REAPER_B || job == JT_DRUID_B || job == JT_KARNOS_B;
 }
 
 // OFFSET: 0x00E1DC30
