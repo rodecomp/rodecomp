@@ -435,7 +435,8 @@ namespace {
   static_assert(sizeof(EquipItemListRecord) == 0x44);
 
   // INLINED
-  __forceinline void AddStorageEquipItem(
+  template <int Site>
+  void AddStorageEquipItem(
     unsigned char type, std::uint32_t location, std::int16_t index, std::uint32_t wearState, std::uint32_t card1, std::uint32_t card2, std::uint32_t card3,
     std::uint32_t card4, int itemId, unsigned char identified, unsigned char damaged, unsigned char refine, std::uint32_t expireTime,
     std::uint16_t bindOnEquip, std::uint16_t sprite, unsigned char placeEtcTab, ItemRandomOptions options, std::int16_t grade
@@ -543,7 +544,7 @@ void CGameMode::ReceiveEquipListPart(unsigned char listType, int count, const un
   case INVTYPE_GUILD_STORAGE:
     for (int i = 0; i < count; ++i) {
       const EquipListRecord& record = records[i];
-      AddStorageEquipItem(
+      AddStorageEquipItem<0>(
         record.type, record.location, record.index, record.wearState, record.cards[0], record.cards[1], record.cards[2], record.cards[3], record.itemId,
         record.identified, record.damaged, record.refine, record.expireTime, record.bindOnEquip, record.sprite, record.etcTab, record.options, 0
       );
@@ -611,7 +612,7 @@ void CGameMode::ReceiveEquipItemList(const unsigned char* packet) {
   case INVTYPE_GUILD_STORAGE:
     for (std::int64_t i = 0; i < count; ++i) {
       const EquipItemListRecord& record = records[i];
-      AddStorageEquipItem(
+      AddStorageEquipItem<1>(
         record.type, record.location, record.index, record.wearState, record.cards[0], record.cards[1], record.cards[2], record.cards[3], record.itemId,
         record.identified, record.damaged, record.refine, record.expireTime, record.bindOnEquip, record.sprite, record.placeEtcTab, record.options, record.grade
       );
