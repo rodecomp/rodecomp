@@ -196,3 +196,11 @@ template <>
 constexpr std::vector<CSprRes *,std::allocator<CSprRes *> >::~vector() noexcept {
   _Tidy();
 }
+template <>
+// OFFSET: 0x0080D060
+// FUNCTION: fn_10097
+constexpr std::vector<CActRes *,std::allocator<CActRes *> >::vector(const size_type _Count, CActRes * const& _Val, const std::allocator<CActRes *>& _Al)
+  : _Mypair(std::_One_then_variadic_args_t{}, _Al) {
+  _Construct_n_copies_of_ty(_Count, _Val);
+}
+template std::vector<CActRes*>::vector(const size_type, CActRes* const&, const std::allocator<CActRes*>&);

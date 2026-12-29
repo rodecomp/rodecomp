@@ -52,13 +52,6 @@ template <>
 // FUNCTION: fn_10096
 inline auto std::_Tree<std::_Tmap_traits<int,SpriteLayerQuad,std::less<int>,std::allocator<std::pair<int const ,SpriteLayerQuad> >,0>>::emplace<std::pair<int,SpriteLayerQuad> >(std::pair<int,SpriteLayerQuad>&& _Vals) -> std::pair<iterator, bool>;
 
-template <>
-// OFFSET: 0x0080D060
-// FUNCTION: fn_10097
-constexpr std::vector<CActRes *,std::allocator<CActRes *> >::vector(const size_type _Count, CActRes * const& _Val, const std::allocator<CActRes *>& _Al)
-  : _Mypair(std::_One_then_variadic_args_t{}, _Al) {
-  _Construct_n_copies_of_ty(_Count, _Val);
-}
 
 template <>
 // OFFSET: 0x0080D180
@@ -68,9 +61,9 @@ constexpr std::vector<CSprRes *,std::allocator<CSprRes *> >::vector(const size_t
   _Construct_n_copies_of_ty(_Count, _Val);
 }
 
-template __declspec(noinline) std::vector<CActRes*>::vector(const size_type, CActRes* const&, const std::allocator<CActRes*>&);
+extern template std::vector<CActRes*>::vector(const size_type, CActRes* const&, const std::allocator<CActRes*>&);
 template __declspec(noinline) std::vector<CSprRes*>::vector(const size_type, CSprRes* const&, const std::allocator<CSprRes*>&);
-template std::vector<CActRes*>::~vector() noexcept;
+extern template std::vector<CActRes*>::~vector() noexcept;
 template std::vector<CSprRes*>::~vector() noexcept;
 template void std::list<CharacterRenderDrawItem>::push_back(const CharacterRenderDrawItem&);
 template std::map<int, SpriteLayerQuad>::_Mybase::~_Tree() noexcept;
