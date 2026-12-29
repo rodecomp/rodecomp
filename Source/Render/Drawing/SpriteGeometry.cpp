@@ -1,5 +1,3 @@
-#include "Render/Drawing/SpriteGeometry.h"
-
 // GLOBAL: gl_24537
 float g_tangent = 0.16f;
 // GLOBAL: gl_24577

@@ -1,5 +1,4 @@
 #include "Render/DX9/DeviceOwnerDX9.h"
-#include "Render/DX9/DeviceStateDX9.h"
 #include "Render/DX9/RendererDX9.h"
 
 // OFFSET: 0x00568E90

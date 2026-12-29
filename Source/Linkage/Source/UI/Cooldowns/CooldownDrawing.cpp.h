@@ -1,14 +1,6 @@
 #pragma once
 
-#include "Render/Primitives/RenderCommandPool.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
-#include "Render/DX9/RendererDX9.h"
-#include "Render/Textures/TextureCache.h"
-#include "UI/Cooldowns/CooldownOwner.h"
-#include <vector>
-
-
 
 template <>
 template <>

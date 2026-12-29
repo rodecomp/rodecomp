@@ -2,9 +2,6 @@
 #include "Utility/Text/FormatString.h"
 #include "Utility/Threading/NSyncObject.h"
 
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
 #include <ctime>
 #include <io.h>
 

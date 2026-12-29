@@ -1,11 +1,7 @@
 #include "Render/DX9/DeviceOwnerDX9.h"
-#include "Render/DX9/DeviceStateDX9.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/DX9/TextureDX9.h"
 
 #include <algorithm>
-#include <cstdint>
 
 // OFFSET: 0x005666E0
 // FUNCTION: fn_02225

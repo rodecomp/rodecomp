@@ -5,13 +5,7 @@
 #include "Render/Textures/TextureCache.h"
 #include "Resource/Models/AnimatedModelResource.h"
 #include "Resource/Models/GrannyModelResource.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceByteReader.h"
 #include "Resource/ResourceMgr.h"
-
-#include <cstdlib>
-#include <cstring>
-#include <string>
 
 // GLOBAL: gl_24742
 GrannyAnimationLibrary g_grannyAnimationLibrary;
@@ -470,18 +464,10 @@ C3dGrannyModelRes::C3dGrannyModelRes(const char* extension, const char* prefix) 
 // GLOBAL: gl_25559
 C3dGrannyModelRes g_gr2Prototype("gr2", "model\\3dmob\\");
 
-#include "Client/Replay/Replay.h"
 #include "UI/Window/UIEnums.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Client/Mode/ModeDragState.h"
-#include "Contents/Items/ItemId.h"
-#include "Client/Session/Session.h"
 #include "Client/Input/InputCharset.h"
-#include "File/File.h"
-#include "Contents/Items/ItemDescription.h"
 #include "Contents/Items/ItemNaming.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Shop/UIMerchantMirrorItemWnd.h"
 #include "Contents/Items/ItemType.h"
 #include "Contents/CombatTypes.h"
@@ -490,19 +476,9 @@ C3dGrannyModelRes g_gr2Prototype("gr2", "model\\3dmob\\");
 #include "Utility/Text/FormatString.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Actors/PlayerNameDictionary.h"
-#include "UI/Text/UITextViewer.h"
 #include "Resource/MSGSTRINGID.h"
-#include "Client/Application/ErrorDialog.h"
-#include "File/CommonObject.h"
 #include "File/ResourcePath.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Contents/Items/ItemInfoMgr.h"
-
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <list>
-#include <vector>
 
 static_assert(sizeof(ReplayTaggedRecordHeader) == 6);
 

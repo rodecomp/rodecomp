@@ -1,15 +1,8 @@
 #include "Client/Application/ErrorDialog.h"
 #include "File/File.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/Bitmap/GifResource.h"
 #include "Resource/ResourceMgr.h"
-
-#include <algorithm>
-#include <cstring>
-#include <windows.h>
-#include <string>
-#include <timeapi.h>
 
 // OFFSET: 0x00749580
 // FUNCTION: fn_07847

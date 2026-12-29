@@ -1,20 +1,10 @@
 #include "Resource/Json/JsonCppLoader.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
-#include "UI/Window/InputFocus.h"
 #include "UI/Navigation/NavigationLink.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Buttons/UINaviLinkButton.h"
 #include "UI/Window/UIEnums.h"
-
-#include <algorithm>
-#include <cstring>
-#include <mbstring.h>
-#include <new>
 
 // OFFSET: 0x00854470
 // FUNCTION: fn_10748

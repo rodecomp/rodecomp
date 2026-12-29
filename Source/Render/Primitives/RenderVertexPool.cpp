@@ -1,7 +1,5 @@
 #include "Render/Primitives/RenderVertexPool.h"
 
-#include <algorithm>
-
 // OFFSET: 0x00559AA0
 // FUNCTION: fn_02070
 RenderVertexPool::Block& RenderVertexPool::Activate(unsigned capacity) {

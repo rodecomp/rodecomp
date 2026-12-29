@@ -1,6 +1,4 @@
 #include "Contents/Items/ItemInfoInline.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Items/ItemId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Items/UIItemReformWnd.h"
 
@@ -8,38 +6,21 @@
 #include "Client/Input/Mouse.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Items/ItemReformMgr.h"
 #include "Contents/Items/SelectPackageItemMgr.h"
 #include "Contents/Items/ItemType.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Text/CreateLineInfo.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <new>
-#include <string>
-#include <vector>
 
 #pragma pack(push, 1)
 struct PACKET_CZ_CLOSE_REFORM_UI {

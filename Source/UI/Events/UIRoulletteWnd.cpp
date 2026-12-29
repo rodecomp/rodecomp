@@ -1,38 +1,24 @@
-#include "UI/Window/WindowId.h"
 #include "UI/Events/UIRoulletteWnd.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Input/InputCharset.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Contents/Events/RouletteMgr.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UISpriteButton.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstdio>
 
 // GLOBAL: gl_24881
 unsigned int g_effectDetailLevel;

@@ -1,37 +1,6 @@
 #pragma once
 
-#include <cstddef>
-#include <string>
-#include "UI/Window/UIEnums.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Items/UIEquipmentPropertiesWnd.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Messenger/ClientMessenger.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Text/StringUtil.h"
-#include "Resource/MSGSTRINGID.h"
-#include <array>
-#include <cstdint>
-#include <cstring>
-#include <list>
-#include <map>
-#include <new>
-#include <windows.h>
-
-#include <functional>
-#include <vector>
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>

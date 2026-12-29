@@ -1,6 +1,5 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "UI/GameSettings/TalkType.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/CashShop/UIMileageWnd.h"
 #include "Client/Session/Session.h"
 #include "Client/Mode/ModeMgr.h"
@@ -11,17 +10,10 @@
 #include "Network/Packets/PacketId.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Text/ColoredText.h"
 #include "Utility/Text/FormatString.h"
-#include "Client/Mode/CMode.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Window/UIEnums.h"
-#include <cstddef>
-#include <cstdint>
-#include <windows.h>
-#include <timeapi.h>
 
 namespace {
 #pragma pack(push, 1)

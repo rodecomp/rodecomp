@@ -1,12 +1,5 @@
-#include "Contents/Effects/Core/EffectLists.h"
 #include "Render/DX9/DeviceOwnerDX9.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderCommandPool.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Render/Primitives/RenderVertexPool.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Security/ThemidaMgr.h"
 #include "UI/Window/UIWindowMgr.h"
 

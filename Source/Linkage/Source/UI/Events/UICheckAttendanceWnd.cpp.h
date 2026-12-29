@@ -1,49 +1,10 @@
 #pragma once
 
-#include <cstddef>
 #include <string>
 
 extern template std::string::basic_string(std::_String_constructor_concat_tag, const std::string&, const char*, std::size_t, const char*, std::size_t);
-#include <vector>
 #include "UI/Events/UICheckAttendanceWnd.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Buttons/ButtonState.h"
-#include "Client/Mode/ModeMessage.h"
 #include "Render/Text/FontCache.h"
-#include "UI/Window/UIEnums.h"
-#include "Render/Text/TextContext.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Events/CheckAttendanceMgr.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Render/Renderer.h"
-#include "Render/Projection/ScreenRectangle.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Script/LuaScript.h"
-#include "UI/Buttons/UIBmpRadioBtn.h"
-#include "UI/Buttons/UIBmpTextButton.h"
-#include "UI/Shop/ItemDrawing.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <windows.h>
-#include <shellapi.h>
-#include <timeapi.h>
-#include <algorithm>
-#include <cstring>
-#include <ctime>
-#include <list>
 
 template <>
 // OFFSET: 0x007DC8F0

@@ -4,8 +4,6 @@
 #include "Render/Device/Direct3DErrors.h"
 #include "UI/GameSettings/GameSettingsUI.h"
 
-#include <algorithm>
-#include <cstring>
 #include <fmt/core.h>
 #include <format>
 

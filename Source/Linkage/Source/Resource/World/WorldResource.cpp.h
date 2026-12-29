@@ -27,16 +27,7 @@ inline std::list<WorldSoundRecord*>::~list() noexcept {
   this->_Tidy();
 }
 
-#include "Client/Application/ErrorDialog.h"
-#include "File/File.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Resource/World/WorldResource.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Resource/ResourceMgr.h"
-#include <compare>
-#include <cstdio>
-#include <cstring>
-#include <tuple>
 
 template <>
 // OFFSET: 0x00763690

@@ -2,16 +2,8 @@
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Camera/Camera.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/World/World.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <cmath>
-#include <vector>
 
 // INLINED
 static void SetScreenQuadVertex(RenderVertex& vertex, float x, float y, std::uint32_t color, float u, float v) {

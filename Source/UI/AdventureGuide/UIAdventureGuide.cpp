@@ -2,39 +2,27 @@
 #include "Client/Session/Session.h"
 #include "Contents/CombatTypes.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/AdventureGuide/AdventureGuideMgr.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemType.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Navigation/NavigationManager.h"
 #include "Contents/Quest/RenewQuestMgr.h"
 #include "Contents/Tables/TipBoxTitles.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "UI/AdventureGuide/UIAdventureGuide.h"
 #include "UI/Navigation/UINavigationV4Wnd.h"
-#include "UI/Lists/UIListBoxTemplate.h"
-#include "Render/Renderer.h"
-#include "UI/Lists/UIVScrollBar.h"
 #include "UI/Text/UIStaticTextControl.h"
 #include "UI/Text/UITextViewerControl.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/StringUtil.h"
 #include "Contents/Items/ItemDescription.h"
 #include "UI/Window/UIRegisterMgr.h"
 #include "Resource/MSGSTRINGID.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
-#include <cstring>
 #include <format>
-#include <list>
 #include <regex>
-#include <utility>
 
 class CUIListBoxItemSelector {
 public:

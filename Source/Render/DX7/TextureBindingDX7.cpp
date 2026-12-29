@@ -1,4 +1,3 @@
-#include "Render/DX7/RenderSystemDX7.h"
 #include "Render/DX7/QueuedDrawingDX7.h"
 
 // OFFSET: 0x0055F7D0

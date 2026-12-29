@@ -1,7 +1,5 @@
 #include "Resource/Bitmap/GifResource.h"
 
-#include <cstdlib>
-
 namespace {
   struct GifLzwEntry {
     /* 0000 */ unsigned char value;

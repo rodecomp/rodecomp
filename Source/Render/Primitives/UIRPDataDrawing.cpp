@@ -1,4 +1,3 @@
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/Renderer.h"
 #include "Render/Primitives/UIRPData.h"
 #include "Render/Textures/Texture.h"

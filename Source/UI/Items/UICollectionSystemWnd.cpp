@@ -1,25 +1,15 @@
 #include "Render/DeviceContext/DCSurface.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Items/UICollectionSystemWnd.h"
 #include "UI/Items/UIRefiningWnd.h"
 
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/SpritePixels.h"
-#include "Render/Textures/Texture.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
 #include "UI/Window/WindowManagerWindows.h"
-
-#include <windows.h>
-#include <timeapi.h>
 
 // OFFSET: 0x00910890
 // FUNCTION: fn_12504

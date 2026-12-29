@@ -4,10 +4,7 @@
 
 extern "C" {
 #include <lauxlib.h>
-#include <lua.h>
 }
-#include <memory>
-#include <utility>
 
 // GLOBAL: gl_24849
 CTableMng* g_tableMng = nullptr;

@@ -1,8 +1,6 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DX7/RendererDX7.h"
 
-#include <cstring>
-
 // OFFSET: 0x0055A080
 // FUNCTION: fn_02075
 void CRendererDX7::CaptureBackBuffer() {

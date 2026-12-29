@@ -2,14 +2,8 @@
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
-#include "Render/RendererBackBuffer.h"
 #include "Render/DX7/RendererDX7.h"
 #include "Render/Text/TextContext.h"
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
-#include <timeapi.h>
-#include <utility>
 
 // OFFSET: 0x0055B000
 // FUNCTION: fn_02087

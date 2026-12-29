@@ -1,7 +1,6 @@
 #include "Render/DX7/QueuedDrawingDX7.h"
 
 #include <algorithm>
-#include <cstdint>
 
 // OFFSET: 0x0055BE40
 // FUNCTION: fn_02093

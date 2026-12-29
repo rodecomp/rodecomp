@@ -1,8 +1,6 @@
-#include "Network/Packets/GameTickPacket.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Security/NProtectGameGuardMgr.h"
 #include "Network/Packets/PacketId.h"
 

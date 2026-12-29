@@ -1,4 +1,3 @@
-#include "Script/LuaFileOperations.h"
 #include "Script/LuaScript.h"
 #include "File/File.h"
 #include "File/FileCreation.h"
@@ -7,10 +6,8 @@ extern "C" {
 #include <lauxlib.h>
 }
 
-#include <cstdio>
 #include <io.h>
 #include <regex>
-#include <string>
 
 // OFFSET: 0x00AFE7D0
 // FUNCTION: fn_18339

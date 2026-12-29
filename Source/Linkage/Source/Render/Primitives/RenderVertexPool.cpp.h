@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Render/Primitives/RenderVertexPool.h"
-#include <algorithm>
-#include <vector>
 
 template <>
 // OFFSET: 0x00560470

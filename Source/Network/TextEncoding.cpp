@@ -1,17 +1,8 @@
 #include "Network/Http/CURLMgr.h"
-#include "Network/TextEncoding.h"
 
 #include <algorithm>
 #include <atlconv.h>
-#include <cctype>
 #include <chrono>
-
-#include <cstdlib>
-#include <cstring>
-#include <cwctype>
-#include <malloc.h>
-#include <oleauto.h>
-#include <thread>
 
 // STATIC: 0x016D3A78
 // GLOBAL: gl_24375

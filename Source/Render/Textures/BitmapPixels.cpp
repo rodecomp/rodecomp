@@ -1,22 +1,8 @@
-#include "Contents/Configuration/ServiceConfiguration.h"
 #include "Render/DeviceContext/DCBitmap.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/Textures/BitmapPixels.h"
-#include "Render/RenderSystemBase.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/Surface.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-
-#include <algorithm>
-#include <array>
-#include <climits>
-#include <cstring>
-#include <vector>
 
 // INLINED
 BitmapPixels::BitmapPixels(int newWidth, int newHeight) : dc(CreateCompatibleDC(nullptr)), bitmap(nullptr), previous(nullptr), pixels(nullptr) {

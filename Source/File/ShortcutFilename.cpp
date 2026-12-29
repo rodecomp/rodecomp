@@ -1,4 +1,3 @@
-#include "File/ShortcutFilename.h"
 #include "Client/Session/Session.h"
 
 // OFFSET: 0x00DD9430

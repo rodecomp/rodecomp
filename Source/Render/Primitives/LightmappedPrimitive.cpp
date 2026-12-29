@@ -1,13 +1,8 @@
 #include "Render/Primitives/DepthAlpha.h"
 #include "Render/Primitives/LightmappedBuffer.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
 #include "Render/Renderer.h"
 
-#include <cstdlib>
-#include <cstring>
-#include <windows.h>
 #include <d3d9types.h>
-#include <new>
 
 // OFFSET: 0x005690E0
 // FUNCTION: fn_02248

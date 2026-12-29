@@ -1,12 +1,5 @@
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
 #include "Network/TextEncoding.h"
-#include "UI/Edit/UIEditCtrl.h"
-
-#include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
 
 // OFFSET: 0x00862FB0
 // FUNCTION: fn_10905

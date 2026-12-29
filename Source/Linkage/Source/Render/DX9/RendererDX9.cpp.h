@@ -1,18 +1,7 @@
 #pragma once
 
-#include "Render/DX9/DeviceOwnerDX9.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Contents/World/World.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include <memory>
-#include <vector>
 
 template <>
 template <>

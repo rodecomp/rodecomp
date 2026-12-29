@@ -1,26 +1,14 @@
 #include "UI/Items/UIGameItem.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Text/ColoredText.h"
 #include "Client/Input/InputCharset.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
 #include "Resource/ResourceMgr.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Utility/Text/FormatString.h"
-#include "Client/Mode/CMode.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdlib>
 #include <format>
-#include <string>
 
 // OFFSET: 0x009E72A0
 // FUNCTION: fn_14476

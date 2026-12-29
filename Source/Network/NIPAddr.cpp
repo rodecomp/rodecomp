@@ -5,7 +5,6 @@
 
 #include <array>
 #include <map>
-#include <windows.h>
 
 // OFFSET: 0x007352B0
 // FUNCTION: fn_47505

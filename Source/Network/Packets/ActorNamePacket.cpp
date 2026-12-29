@@ -7,8 +7,6 @@
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <string>
 
 // OFFSET: 0x00D1DFB0
 // FUNCTION: fn_21632

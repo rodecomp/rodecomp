@@ -8,22 +8,14 @@
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Utility/Cipher/XorBytes.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Threading/NSyncObject.h"
 #include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
 #include "Utility/Cipher/Obfuscate.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <array>
-#include <cstdint>
-#include <cstring>
-#include <malloc.h>
-#include <new>
-#include <string>
 
 // GLOBAL: gl_24848
 CNProtectGameGuardMgr* g_nProtectGameGuardMgr;

@@ -3,9 +3,6 @@
 #include "Render/Device/DisplayMode.h"
 #include "Render/Device/RenderBackends.h"
 
-#include <fmt/core.h>
-#include <format>
-
 // OFFSET: 0x00569AF0
 // FUNCTION: fn_52644
 template <>

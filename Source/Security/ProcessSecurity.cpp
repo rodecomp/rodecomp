@@ -3,8 +3,6 @@
 #include "Security/ProcessSecurity.h"
 
 #include <cstdarg>
-#include <cstdio>
-#include <cstring>
 #include <io.h>
 #include <psapi.h>
 

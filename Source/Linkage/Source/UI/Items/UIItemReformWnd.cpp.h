@@ -1,46 +1,9 @@
 #pragma once
 
-#include <vector>
-
 class UIWindow;
 
-#include <vector>
-#include "UI/Window/WindowId.h"
-#include "Contents/Items/ItemId.h"
-#include "UI/Window/UIEnums.h"
 #include "UI/Items/UIItemReformWnd.h"
-#include "Client/Input/InputCharset.h"
-#include "Client/Input/Mouse.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Items/ItemReformMgr.h"
-#include "Contents/Items/SelectPackageItemMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIBasicButton.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Text/CreateLineInfo.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <new>
-#include <string>
 
 extern template std::vector<int>::~vector();
 template <>
@@ -61,8 +24,6 @@ constexpr void std::vector<UIWindow *,std::allocator<UIWindow *>>::_Tidy() noexc
     _Myend = nullptr;
   }
 }
-
-#include "Linkage/Source/UI/Items/ItemInfoVectorGrowth.h"
 
 template <>
 template <>
@@ -106,45 +67,6 @@ constexpr auto std::vector<UIItemReformWnd_Item *,std::allocator<UIItemReformWnd
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
-#include "UI/Window/WindowId.h"
-#include "Contents/Items/ItemId.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Items/UIItemReformWnd.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Input/InputCharset.h"
-#include "Client/Input/Mouse.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Items/ItemReformMgr.h"
-#include "Contents/Items/SelectPackageItemMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIBasicButton.h"
-#include "UI/Shop/ItemDrawing.h"
-#include "UI/Text/CreateLineInfo.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <new>
-#include <string>
-#include <vector>
 
 template <>
 // OFFSET: 0x005FBF00

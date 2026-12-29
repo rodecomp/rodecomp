@@ -1,15 +1,8 @@
 #include "Client/Application/ErrorDialog.h"
-#include "File/File.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Resource/World/WorldResource.h"
 #include "Contents/Map/MapSkyMgr.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Resource/ResourceMgr.h"
-
-#include <compare>
-#include <cstdio>
-#include <cstring>
-#include <tuple>
 
 namespace {
   struct WorldModelFileRecord {

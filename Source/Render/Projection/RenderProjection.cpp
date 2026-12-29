@@ -1,8 +1,4 @@
-#include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitive.h"
 #include "Render/Renderer.h"
-
-#include <bit>
 
 // OFFSET: 0x0055D650
 // FUNCTION: fn_02106

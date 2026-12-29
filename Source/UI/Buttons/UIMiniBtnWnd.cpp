@@ -5,7 +5,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x0092CE50
 // FUNCTION: fn_12666

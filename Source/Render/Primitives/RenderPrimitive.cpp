@@ -1,10 +1,7 @@
 #include "Render/Primitives/DepthAlpha.h"
-#include "Render/Primitives/RenderPrimitive.h"
 #include "Render/Renderer.h"
 
-#include <cstring>
 #include <d3d9types.h>
-#include <new>
 
 // GLOBAL: gl_24481
 CRenderer* g_renderer;

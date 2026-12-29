@@ -1,12 +1,7 @@
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
 #include "Render/Projection/ScreenGeometry.h"
 #include "Render/Textures/Texture.h"
 
-#include <bit>
-#include <cstring>
-#include <windows.h>
 #include <timeapi.h>
 
 // STATIC: 0x01312DE0

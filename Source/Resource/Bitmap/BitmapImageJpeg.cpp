@@ -1,8 +1,6 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/Bitmap/IJL15Runtime.h"
 
-#include <cstdlib>
-
 // INLINED
 inline unsigned long Pack32Bit8888(int a, int r, int g, int b) {
   return ((a & 0xFF) << 24) + ((r & 0xFF) << 16) + ((g & 0xFF) << 8) + (b & 0xFF);

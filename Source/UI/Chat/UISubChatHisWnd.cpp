@@ -1,25 +1,16 @@
 #include "Contents/Configuration/ServiceEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Chat/UISubChatHisWnd.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Client/Session/Session.h"
 
-#include "Network/TextEncoding.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Window/InputFocus.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Window/UIResizer.h"
-#include "UI/Window/UIWindowMgr.h"
 
-#include <cstring>
-#include <string>
 #include "Contents/Configuration/ServiceConfiguration.h"
 
 // OFFSET: 0x009312E0

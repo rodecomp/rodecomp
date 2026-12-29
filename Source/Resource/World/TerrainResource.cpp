@@ -1,10 +1,7 @@
 #include "Client/Application/ErrorDialog.h"
 #include "File/File.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Resource/World/TerrainResource.h"
 #include "Resource/ResourceMgr.h"
-
-#include <cstring>
 
 // OFFSET: 0x00748A70
 // FUNCTION: fn_07833

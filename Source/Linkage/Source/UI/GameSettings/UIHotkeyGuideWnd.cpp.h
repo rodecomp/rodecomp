@@ -1,10 +1,6 @@
 #pragma once
 
 #include "UI/GameSettings/UIHotkeyGuideWnd.h"
-#include <map>
-
-#include <cstddef>
-#include <string>
 
 template <>
 // OFFSET: 0x00966AB0
@@ -82,28 +78,6 @@ std::_Tree_val<std::_Tree_simple_types<std::pair<int const,HotkeyGuideLabel>>>::
   _Head->_Parent->_Color = _Black;
   return _Newnode;
 }
-
-#include <vector>
-#include "Script/LuaScript.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Session/Session.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/ButtonState.h"
-#include "UI/Buttons/UIBasicButton.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIBmpTextButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
 
 template <>
 // OFFSET: 0x00966880

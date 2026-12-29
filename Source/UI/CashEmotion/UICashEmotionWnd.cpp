@@ -1,7 +1,6 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "UI/Window/UIEnums.h"
-#include "Render/Textures/Texture.h"
 #include "Resource/Bitmap/PaletteResource.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
@@ -16,13 +15,10 @@
 #include "UI/CashEmotion/UICashEmotionListWnd.h"
 #include "UI/CashEmotion/UICashEmotionMiniWnd.h"
 #include "UI/CashEmotion/UICashEmotionSprBtn.h"
-#include "UI/CashEmotion/UICashEmotionPack.h"
-#include "UI/CashEmotion/UICashEmotionPackDerived.h"
 #include "UI/Chat/UINewChatWnd.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Items/UILapineScrollBar.h"
 #include "UI/Dialogs/UINormalMB.h"
 #include "Utility/Text/FormatString.h"
 #include "Contents/Schedule/EmotionSchedule.h"
@@ -31,33 +27,11 @@
 #include "Resource/MSGSTRINGID.h"
 #include "Contents/CashEmotion/CashEmotionActions.h"
 #include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Session/Session.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Render/Renderer.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/UISpriteButton.h"
 #include "UI/Buttons/ButtonState.h"
-#include "UI/CashEmotion/UICashEmotionPiece.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/ScrollBarState.h"
-#include "UI/Window/UIFrameWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Emotion/UIEmotionWnd.h"
 
-#include <algorithm>
-#include <array>
-#include <cstring>
 #include <fmt/core.h>
-#include <format>
-#include <list>
-#include <map>
-#include <new>
-#include <string>
-#include <utility>
-#include <vector>
 
 namespace {
 

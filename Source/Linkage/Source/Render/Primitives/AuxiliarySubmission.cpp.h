@@ -1,9 +1,6 @@
 #pragma once
 
-#include "Render/Primitives/AuxiliarySubmission.h"
 #include "Render/Renderer.h"
-#include "Render/Primitives/DepthAlpha.h"
-#include <vector>
 
 template <>
 template <>

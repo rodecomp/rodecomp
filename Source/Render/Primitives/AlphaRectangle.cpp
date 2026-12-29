@@ -1,8 +1,4 @@
-#include "Render/Primitives/AlphaRectangle.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Render/Textures/TextureCache.h"
 
 // OFFSET: 0x0054E460

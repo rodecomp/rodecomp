@@ -1,7 +1,5 @@
 #include "Network/Http/CURLMgr.h"
 
-#include <new>
-
 // STATIC: 0x013898CC
 // GLOBAL: gl_24354
 CCURLMgr* g_curlMgr;

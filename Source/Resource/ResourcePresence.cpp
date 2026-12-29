@@ -2,8 +2,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Utility/Text/GroupedInteger.h"
 
-#include <string>
-#include <windows.h>
 #include <timeapi.h>
 
 namespace {

@@ -3,12 +3,7 @@
 
 #include <jsoncons_ext/bson/bson.hpp>
 
-#include <cstdarg>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include <fstream>
-#include <locale>
 #include <regex>
 
 struct FacetGuardHolder {

@@ -1,11 +1,8 @@
 #include "UI/Buttons/ButtonState.h"
-#include "Render/Text/TextContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBasicButton.h"
-
-#include <cstring>
 
 // OFFSET: 0x0084EA20
 // FUNCTION: fn_10649

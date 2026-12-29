@@ -1,12 +1,7 @@
 #pragma once
 
-#include "Client/Application/ErrorDialog.h"
-#include "File/File.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Resource/World/TerrainResource.h"
-#include "Resource/ResourceMgr.h"
-#include <cstring>
-#include <vector>
 
 template <>
 template <>

@@ -1,17 +1,9 @@
 #include "UI/Buttons/ButtonState.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "Client/Replay/Replay.h"
-#include "UI/Window/WindowPolicy.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Mode/ModeEvents.h"
 #include "UI/Buttons/UITextureButton.h"
 #include "UI/Window/UIWindowMgr.h"
-
-#include "Resource/MSGSTRINGID.h"
 
 // OFFSET: 0x008506F0
 // FUNCTION: fn_45632

@@ -1,39 +1,23 @@
-#include "UI/Lists/UIComboBoxEx.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include <algorithm>
 #include "UI/Buttons/ButtonState.h"
 #include "Client/Input/InputCharset.h"
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Render/Renderer.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Client/Replay/Replay.h"
-#include "UI/Window/WindowPolicy.h"
-#include "Render/Text/FontCache.h"
-#include "Render/DeviceContext/DeviceContext.h"
 #include "UI/Gauges/UIBarGraph.h"
 #include "UI/Buttons/UIBmpRadioBtn.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Buttons/UIItemTagButton.h"
 #include "UI/Items/UIItemMoveInfo.h"
-#include "UI/Buttons/UITextButton.h"
 #include "UI/Lists/UIImgMenu.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Lists/UITreeView.h"
 #include "UI/Buttons/UIStaticItem.h"
 #include "Client/Session/Session.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/Skills/ClientSkills.h"
 #include "UI/Window/UIBasicCtrl.h"
-#include "Utility/Text/FormatString.h"
 #include "UI/Lists/UIMemberListBox.h"
 #include "UI/Buttons/UIBitmapButton2.h"
 #include "UI/Buttons/UISlotBmpButton.h"
@@ -46,7 +30,6 @@ IdListLineTree::_Find_lower_bound<int>(const int&) const;
 #include "UI/Lists/UIComboBoxV2Wnd.h"
 #include "UI/Items/UIItemStoreComboBox.h"
 #include "UI/SelectPackageItemBox/UIPackageBoxNameList.h"
-#include "UI/Lists/UIListBoxEx.h"
 #include "UI/Lists/UIListBoxID.h"
 #include "UI/Lists/ScrollBarState.h"
 #include "UI/Lists/UIScrollBarVariants.h"
@@ -54,21 +37,11 @@ IdListLineTree::_Find_lower_bound<int>(const int&) const;
 #include "UI/Text/UITransBalloonText.h"
 #include "UI/Text/UIString.h"
 #include "UI/Edit/UIEditCtrl_Currency.h"
-#include "Client/Input/Language.h"
 #include "Utility/Text/GroupedInteger.h"
 #include "Client/Input/Mouse.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Navigation/UIListBoxNavi.h"
 #include "UI/Text/ColoredText.h"
-#include "UI/Window/WindowBorder.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 #include "Resource/MSGSTRINGID.h"
 
 enum TextButtonSurfaceColor : std::uint32_t {
@@ -2572,7 +2545,6 @@ void UIItemTagCtrl::PlaceTagButton(UIWindow*, const std::string&, const int&, co
 }
 
 #include "UI/Login/UIDescriptRace.h"
-#include "UI/Window/InputFocus.h"
 
 // OFFSET: 0x008901E0
 // FUNCTION: fn_11405
@@ -2697,14 +2669,11 @@ void UIScrollBar_Custom::SetThumbBitmaps(std::string top, std::string middle, st
 }
 
 #include "UI/Edit/UIItemTagCtrl.h"
-#include "UI/Rodex/UIRodexComposeWnd.h"
 #include "UI/Dialogs/UINpcEditDialogWnd.h"
 #include "UI/Dialogs/UITipboxWnd.h"
-#include "UI/Lists/UIComboBoxDefWnd.h"
 #include "Client/Mode/CLoginMode.h"
 
 #include <fmt/core.h>
-#include <format>
 
 // OFFSET: 0x00884720
 // FUNCTION: fn_11310
@@ -2869,8 +2838,6 @@ void UISlotBmpButton::SetSlot(int slot, int fallback) {
   this->icon->Show(WINDOW_VISIBLE);
   this->icon->SetBitmap(path);
 }
-
-#include "Network/TextEncoding.h"
 
 // OFFSET: 0x0088BCD0
 // FUNCTION: fn_11368
@@ -3108,8 +3075,6 @@ void UIImgMenu::OnLBtnUp(int x, int y) {
   }
 }
 
-#include "Contents/Items/ItemInfo.h"
-
 // OFFSET: 0x00890EE0
 // FUNCTION: fn_11441
 void UIString::OnLBtnUp(int, int) {
@@ -3258,7 +3223,6 @@ UITVTextButton::UITVTextButton() : UIButton() {
 
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Tables/TipOfTheDay.h"
 
 // OFFSET: 0x008894B0
 // FUNCTION: fn_11347
@@ -3377,7 +3341,6 @@ int UISlotBmpButton::SendMsg(
 }
 
 #include "UI/Text/TextWrapping.h"
-#include "Utility/Timestamp.h"
 
 // OFFSET: 0x0088EBC0
 // FUNCTION: fn_11385
@@ -3643,10 +3606,8 @@ void UISwapEquipmentWnd::GetLayerOrder(int* order) {
 }
 
 extern "C" {
-#include <lualib.h>
 }
 #include "Contents/Messenger/EquipmentProperties.h"
-#include "UI/Chat/UINewChatWnd.h"
 
 // GLOBAL: gl_24770
 const COLORREF g_equipmentClearColor = RGB(255, 0, 0);
@@ -4076,36 +4037,11 @@ void CSession::ResetEquipment() {
   g_windowMgr.InvalidateFrames();
 }
 
-#include "UI/Gauges/UIBarGraph.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "Utility/Text/FormatString.h"
-#include <algorithm>
 #include "Security/SecondPwdRandom.h"
 #include "UI/Login/UIPasswordWnd.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Session/Session.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Contents/Tables/MessageTable.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
-#include "UI/Text/UITextViewer.h"
-#include "Resource/MSGSTRINGID.h"
 #include "UI/Skill/UIGraffiStrboxWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/ButtonState.h"
-#include "UI/Items/UIItemStoreComboBox.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/UIWindow.h"
-
-#include <cstdio>
-#include <string>
 
 // OFFSET: 0x0086D530
 // FUNCTION: fn_11047
@@ -4589,43 +4525,12 @@ void UIBarGraphPlayerAP::Paint() {
 
   this->DrawCenteredText(0, -2, FormatOwnedString("%3I64d  /  %3I64d", current, maximum).c_str(), this->geometry.width, 1, 13, 0, 0);
 }
-#include "UI/Window/WindowId.h"
 #include "Contents/Sprites/SpriteLayerOrder.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Replay/Replay.h"
-#include "UI/Window/WindowPolicy.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/ButtonState.h"
-#include "UI/Lists/UIComboBoxDefWnd.h"
-#include "UI/Items/UIItemStoreComboBox.h"
-#include "UI/Lists/UIListBox.h"
-#include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Lists/UIComboBoxWnd.h"
-#include <cstdio>
-#include "UI/Text/UITextViewer.h"
-#include "UI/Text/UIString.h"
-#include "UI/Login/UIDescriptRace.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Client/Input/InputCharset.h"
-#include "Client/Session/Session.h"
 #include "Contents/Actors/Pc.h"
 #include "Contents/Jobs/JobId.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Sprites/SpriteRidingOffset.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/Texture.h"
 #include "Resource/Sprites/ImfResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-#include "UI/Text/TextWrapping.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Resource/MSGSTRINGID.h"
-#include <timeapi.h>
 
 // OFFSET: 0x0086CC20
 // FUNCTION: fn_11035

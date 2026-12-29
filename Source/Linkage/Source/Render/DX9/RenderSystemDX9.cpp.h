@@ -1,14 +1,6 @@
 #pragma once
 
-#include "Render/DX9/RenderSystemDX9.h"
 #include "UI/GameSettings/GameSettingsUI.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Device/DeviceSelection.h"
-#include "Render/Device/DisplayMode.h"
-#include "Render/Device/RenderAdapter.h"
-#include <new>
-#include <utility>
-#include <vector>
 #include "Render/DX9/SurfaceDX9.h"
 #include "Render/DX9/DeviceOwnerDX9.h"
 

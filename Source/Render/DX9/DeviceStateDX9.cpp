@@ -1,6 +1,5 @@
 #include "Render/DX9/DeviceOwnerDX9.h"
 
-#include <cstdio>
 #include <cstring>
 
 namespace {

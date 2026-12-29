@@ -1,7 +1,5 @@
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Tables/ForbiddenWords.h"
@@ -9,15 +7,11 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Chat/UIChatRoomTitle.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Text/ColoredText.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <string>
 
 // OFFSET: 0x0084EF70
 // FUNCTION: fn_10655

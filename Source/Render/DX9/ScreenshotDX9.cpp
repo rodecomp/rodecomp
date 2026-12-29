@@ -1,10 +1,7 @@
 #include "Render/DX9/D3DX9Runtime.h"
 #include "Render/DX9/DeviceOwnerDX9.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Render/Primitives/UIRPData.h"
-
-#include <cstdint>
 
 // OFFSET: 0x005680A0
 // FUNCTION: fn_02236

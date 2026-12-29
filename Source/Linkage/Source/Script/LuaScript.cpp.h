@@ -1,45 +1,11 @@
 #pragma once
 
-#include <string>
-#include "UI/Window/WindowId.h"
-#include "Contents/Effects/Core/EffectMessageId.h"
 #include "Script/LuaScript.h"
-#include "Archive/PakRegistry.h"
 #include "Client/Session/Session.h"
-#include "Contents/Configuration/GameSettingsMgr.h"
-#include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Particles/EmitterEffect.h"
-#include "Contents/Effects/Skills/EvilsPawEffect.h"
-#include "Contents/Effects/Skills/WindEffect.h"
-#include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Skills/SkillTreeScript.h"
-#include "File/File.h"
-#include "File/ResourcePath.h"
-#include "Script/LuaFileOperations.h"
 #include "UI/CashShop/UICashShopWnd.h"
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Events/UICheckAttendanceWnd.h"
-#include "UI/Items/UILapineScrollBar.h"
-#include "UI/Items/UILapineUpgradeBoxWnd.h"
-#include "UI/Window/UIWindowMgr.h"
 extern "C" {
-#include <lauxlib.h>
-#include <lualib.h>
 }
-#include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <utility>
-#include <vector>
-#include <windows.h>
-#include "UI/GameSettings/TalkType.h"
 
 template __declspec(noinline) std::string& std::string::insert(std::string::size_type, const char*, std::string::size_type);
 template SubChatWndInfo& std::map<int, SubChatWndInfo>::operator[](int&&);
@@ -286,44 +252,6 @@ constexpr auto std::vector<std::pair<char const *,int>,std::allocator<std::pair<
   return _Newvec + _Whereoff;
 }
 
-#include "UI/Window/WindowId.h"
-#include "Contents/Effects/Core/EffectMessageId.h"
-#include "Script/LuaScript.h"
-#include "Archive/PakRegistry.h"
-#include "Client/Session/Session.h"
-#include "Contents/Configuration/GameSettingsMgr.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/EntryQueue/EntryQueueMgr.h"
-#include "Contents/Effects/Core/EffectLists.h"
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "Contents/Effects/Particles/EmitterEffect.h"
-#include "Contents/Effects/Skills/EvilsPawEffect.h"
-#include "Contents/Effects/Skills/WindEffect.h"
-#include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Skills/SkillTreeScript.h"
-#include "File/File.h"
-#include "File/ResourcePath.h"
-#include "Script/LuaFileOperations.h"
-#include "UI/CashShop/UICashShopWnd.h"
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/GameSettings/TalkType.h"
-#include "UI/Events/UICheckAttendanceWnd.h"
-#include "UI/Items/UILapineScrollBar.h"
-#include "UI/Items/UILapineUpgradeBoxWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include <lauxlib.h>
-#include <lualib.h>
-#include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <string>
-#include <utility>
-#include <vector>
-#include <windows.h>
 template int std::_Traits_compare<std::char_traits<char>>(const char* const, const std::size_t, const char* const, const std::size_t) noexcept;
 
 template <>

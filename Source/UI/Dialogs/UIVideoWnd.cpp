@@ -1,20 +1,15 @@
-#include "Render/Renderer.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Dialogs/UIVideoWnd.h"
 
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/Movies/BinkMovie.h"
 #include "Contents/Sound/SoundMgr.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <string>
 
 // OFFSET: 0x00AB40C0
 // FUNCTION: fn_17437

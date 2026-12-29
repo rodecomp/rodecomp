@@ -1,13 +1,7 @@
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Render/DX9/DeviceOwnerDX9.h"
-#include "Render/DX9/RenderSystemDX9.h"
-#include "Render/Device/RenderAdapter.h"
 #include "Render/DeviceContext/DCSurface.h"
 #include "Render/Device/DeviceSelection.h"
 #include "Render/DX7/RenderSystemDX7.h"
 #include "UI/GameSettings/GameSettingsUI.h"
-
-#include <cstring>
 
 // OFFSET: 0x005699A0
 // FUNCTION: fn_02268

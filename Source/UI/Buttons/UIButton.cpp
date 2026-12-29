@@ -4,26 +4,17 @@
 #include "UI/Buttons/UINoneVisibleButton.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMessage.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
-#include "UI/Window/WindowPolicy.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Mode/ModeEvents.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Script/LuaScript.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UISpriteButton.h"
 #include "UI/Buttons/UITextureButton.h"
 
-#include "Resource/MSGSTRINGID.h"
 #include "UI/Status/UIBasicInfoWnd.h"
-#include <cstring>
 
 // OFFSET: 0x0084EDD0
 // FUNCTION: fn_10653

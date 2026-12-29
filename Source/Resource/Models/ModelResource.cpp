@@ -1,27 +1,15 @@
 #include "Client/Application/ErrorDialog.h"
-#include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Client/Session/Session.h"
 #include "Contents/Jobs/JobId.h"
 #include "File/File.h"
 #include "File/ResourcePath.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-#include "Contents/Map/MapSkyMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/Models/AnimatedModelResource.h"
 #include "Resource/Models/GrannyModelResource.h"
-#include "Resource/Models/ModelResource.h"
-#include "Utility/Math/AffineMatrix.h"
 #include "Resource/ResourceMgr.h"
 
 #include <algorithm>
-#include <cmath>
-#include <cstdio>
-#include <cstring>
-#include <list>
-#include <string>
 
 // GLOBAL: gl_28812
 char g_modelFilePath[MAX_PATH];

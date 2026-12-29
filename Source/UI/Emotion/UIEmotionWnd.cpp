@@ -1,30 +1,18 @@
 #include "UI/Emotion/UIEmotionWnd.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 
 #include "Client/Session/Session.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "UI/CashEmotion/UICashEmotionListWnd.h"
 #include "Contents/Hotkeys/HotkeyInfo.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Contents/UserData/AccountLinkedUserDataMgr.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
-#include "Contents/Async/AsyncWorkMgr.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Script/LuaScript.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
 #include "UI/Text/UIStaticText.h"
-#include "UI/Window/InputFocus.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <cstring>
 
 // OFFSET: 0x00A8A0C0
 // FUNCTION: fn_45790

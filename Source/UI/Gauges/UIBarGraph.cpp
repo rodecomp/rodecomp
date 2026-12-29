@@ -1,15 +1,5 @@
 #include "UI/Gauges/UIBarGraph.h"
 #include "UI/Lists/TableBox.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "Utility/Text/FormatString.h"
-
-#include <cstdio>
-#include <string>
-#include <windows.h>
 
 // OFFSET: 0x0086C2B0
 // FUNCTION: fn_45614

@@ -8,13 +8,6 @@
 #include "Utility/Text/GroupedInteger.h"
 #include "Utility/Threading/CSyncObject.h"
 
-#include <algorithm>
-#include <cstdint>
-#include <cstdio>
-#include <cstring>
-#include <set>
-#include <string>
-#include <windows.h>
 #include <timeapi.h>
 
 namespace {

@@ -2,23 +2,16 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "Client/Session/Session.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 #include "Contents/Clan/ClanInfo.h"
 #include "Contents/Map/MapInfoMgr.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Text/UIStaticText.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
 
 // OFFSET: 0x0084CCD0
 // FUNCTION: fn_51240

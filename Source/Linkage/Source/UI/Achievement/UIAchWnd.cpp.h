@@ -13,34 +13,7 @@ inline std::map<int, std::string>::_Mybase::~_Tree() noexcept {
   const auto scary = this->_Get_scary();
   scary->_Erase_head(this->_Getal());
 }
-#include "Script/LuaScript.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIRadioBtn.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Achievement/UIAchWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "Utility/Text/FormatString.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <new>
-#include <vector>
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 extern template std::string& std::string::insert(std::string::size_type, const char*, std::string::size_type);
@@ -101,34 +74,6 @@ constexpr auto std::vector<UICustomGageBar *,std::allocator<UICustomGageBar *> >
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
-#include "Script/LuaScript.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIRadioBtn.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Achievement/UIAchWnd.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
-#include "Utility/Text/FormatString.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstring>
-#include <new>
 
 template <>
 template <>

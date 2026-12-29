@@ -1,5 +1,4 @@
 #include "Render/DeviceContext/DCBitmap.h"
-#include "Render/Textures/SpritePixels.h"
 
 // OFFSET: 0x005459F0
 // FUNCTION: fn_46355

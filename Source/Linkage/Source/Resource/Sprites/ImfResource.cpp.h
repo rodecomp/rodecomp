@@ -1,9 +1,6 @@
 #pragma once
 
 #include "Resource/Sprites/ImfResource.h"
-#include "File/File.h"
-#include "Resource/ResourceMgr.h"
-#include <vector>
 
 template <>
 template <>

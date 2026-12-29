@@ -10,7 +10,6 @@
 
 #include "Resource/MSGSTRINGID.h"
 #include "UI/Window/UIEnums.h"
-#include <string>
 
 // OFFSET: 0x0094B410
 // FUNCTION: fn_12891

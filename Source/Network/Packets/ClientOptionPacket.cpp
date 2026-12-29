@@ -1,10 +1,6 @@
-#include "Network/Packets/ClientOptionPacket.h"
 #include "Client/Session/Session.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/PacketId.h"
-
-#include <cstdint>
 
 namespace {
 #pragma pack(push, 1)

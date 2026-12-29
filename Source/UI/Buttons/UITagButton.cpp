@@ -4,8 +4,6 @@
 
 #include "UI/Window/UIWindowMgr.h"
 
-#include <windows.h>
-
 // OFFSET: 0x004083F0
 // FUNCTION: fn_49557
 // GLOBAL: gl_24936

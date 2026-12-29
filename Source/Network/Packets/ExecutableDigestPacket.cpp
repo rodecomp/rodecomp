@@ -1,16 +1,10 @@
-#include "Network/Packets/ExecutableDigestPacket.h"
 #include "Client/Mode/CLoginMode.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Utility/Hash/Md5State.h"
 #include "Network/Packets/PacketId.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Client/Application/Launcher.h"
-
-#include <cstdio>
-#include <cstdint>
-#include <cstring>
 
 namespace {
 #pragma pack(push, 1)

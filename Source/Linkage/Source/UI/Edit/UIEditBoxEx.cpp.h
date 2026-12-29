@@ -1,22 +1,6 @@
 #pragma once
 
 #include "UI/Edit/UIEditBoxEx.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/UIEnums.h"
-#include "Network/TextEncoding.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Lists/UIScrollBar.h"
-#include <algorithm>
-#include <cstdlib>
-#include <windows.h>
-#include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Window/InputFocus.h"
-#include <chrono>
-#include <vector>
-
 
 template <>
 template <>

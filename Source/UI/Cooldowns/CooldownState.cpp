@@ -1,12 +1,7 @@
 #include "UI/Cooldowns/CooldownState.h"
-#include "Client/Replay/Replay.h"
 #include "UI/Cooldowns/CooldownClock.h"
 
 #include <cmath>
-#include <cstring>
-#include <new>
-#include <windows.h>
-#include <timeapi.h>
 
 namespace {
   struct CooldownVertex : RenderVertex {

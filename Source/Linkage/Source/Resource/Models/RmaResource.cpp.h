@@ -6,17 +6,8 @@ struct RmaAction;
 template <>
 constexpr auto std::vector<RmaAction,std::allocator<RmaAction> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer;
 
-#include <string>
-#include <vector>
 #include "Resource/Models/RmaResource.h"
-#include "Client/Application/ErrorDialog.h"
-#include "File/File.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Utility/Text/Tokenizer.h"
-#include "Resource/ResourceMgr.h"
-#include <cstdlib>
-#include <strstream>
-#include <cstring>
 
 extern template void std::vector<std::string>::resize(std::size_t);
 template void std::vector<int>::resize(std::size_t);
@@ -66,16 +57,6 @@ template <>
 constexpr void std::vector<int,std::allocator<int> >::resize(const size_type _Newsize) {
   _Resize(_Newsize, std::_Value_init_tag{});
 }
-
-#include "Resource/Models/RmaResource.h"
-#include "Client/Application/ErrorDialog.h"
-#include "File/File.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Utility/Text/Tokenizer.h"
-#include "Resource/ResourceMgr.h"
-#include <cstdlib>
-#include <strstream>
-#include <cstring>
 
 template <>
 // OFFSET: 0x00747920

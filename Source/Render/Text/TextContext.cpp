@@ -1,16 +1,9 @@
-#include "Render/DeviceContext/DeviceContext.h"
 #include "Render/Text/FontCache.h"
 #include "Render/Text/TextContext.h"
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Utility/Text/TextTokens.h"
-
-#include <algorithm>
-#include <bit>
-#include <cstdlib>
-#include <cstring>
-#include <malloc.h>
 
 namespace {
   // STATIC: 0x01311F30

@@ -4,8 +4,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 
-#include <cstring>
-
 // OFFSET: 0x0086E970
 // FUNCTION: fn_11079
 UIStaticItem::UIStaticItem()

@@ -1,13 +1,7 @@
-#include <d3d9.h>
 #include "Render/DX9/D3DX9Runtime.h"
-#include "Render/DX9/DeviceStateDX9.h"
-#include "Render/DX9/RendererFogDX9.h"
 #include "Render/DX9/RendererDX9.h"
 #include "Render/DX9/DeviceOwnerDX9.h"
-#include "Render/DX9/TextureDX9.h"
 #include "Render/Primitives/TextureQuad.h"
-
-#include <bit>
 
 // INLINED
 static inline DWORD FtoDW(float value) {

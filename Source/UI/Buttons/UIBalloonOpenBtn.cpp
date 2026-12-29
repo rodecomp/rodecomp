@@ -1,16 +1,11 @@
 #include "UI/Buttons/UIBalloonOpenBtn.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 
 #include "Client/Session/Session.h"
 #include "Contents/Events/SpecialPopupMgr.h"
-#include "Render/Renderer.h"
 #include "UI/Text/UITransBalloonText.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
-
-#include <windows.h>
-#include <timeapi.h>
 
 // OFFSET: 0x0094D250
 // FUNCTION: fn_12902

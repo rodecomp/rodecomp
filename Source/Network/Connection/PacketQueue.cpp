@@ -1,8 +1,5 @@
 #include "Network/Connection/PacketQueue.h"
 
-#include <algorithm>
-#include <cstring>
-
 // OFFSET: 0x00C7EE90
 // FUNCTION: fn_51894
 CPacketQueue::CPacketQueue(unsigned bytes) {

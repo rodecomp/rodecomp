@@ -1,37 +1,18 @@
-#include <algorithm>
-#include "UI/Text/UIStaticText.h"
-#include "Security/SecondPwdRandom.h"
-#include "UI/Login/UIPasswordWnd.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "Client/Session/Session.h"
-#include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
-#include "Client/Mode/CMode.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Network/Packets/NoticeEnums.h"
-#include "Render/Renderer.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Client/Mode/ModeEvents.h"
-#include "Client/Replay/Replay.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "File/ShortcutFilename.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/ButtonState.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
 #include "UI/Text/UITextViewer.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstring>
 #include <format>
 
 namespace {

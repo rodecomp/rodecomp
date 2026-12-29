@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Resource/Models/ModelMesh.h"
-#include "Utility/Math/AffineMatrix.h"
-#include <algorithm>
 #include <map>
 
 template <>

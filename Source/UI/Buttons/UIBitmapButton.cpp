@@ -5,12 +5,10 @@
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UITextureButton.h"
 #include "UI/Buttons/UIBitmapButton2.h"
 #include "UI/Buttons/UISlotBitmap.h"
 #include "UI/Window/UIEnums.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 
 // OFFSET: 0x0084EAB0

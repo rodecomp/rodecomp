@@ -12,18 +12,6 @@ inline std::list<AnimatedModelNode*>::~list() noexcept {
 }
 
 #include "Client/Application/ErrorDialog.h"
-#include "File/File.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/Models/AnimatedModelResource.h"
-#include "Resource/Models/GrannyModelResource.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceByteReader.h"
-#include "Resource/ResourceMgr.h"
-#include <cstdlib>
-#include <cstring>
-#include <string>
 
 extern template void std::list<std::string>::push_back(std::string&&);
 template __declspec(noinline) std::string std::operator+(std::string&&, std::string&&);
@@ -36,45 +24,13 @@ constexpr __declspec(allocator) std::_List_node<AnimatedModelNode *,void *>* std
   return static_cast<std::_List_node<AnimatedModelNode *,void *>*>(std::_Allocate<std::_New_alignof<value_type>>(std::_Get_size_of_n<sizeof(value_type)>(_Count)));
 }
 
-#include "Client/Replay/Replay.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Contents/Items/ItemId.h"
-#include "Client/Input/InputCharset.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Shop/UIMerchantMirrorItemWnd.h"
-#include "Contents/Items/ItemType.h"
-#include "Contents/CombatTypes.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Utility/Text/FormatString.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "UI/Text/UITextViewer.h"
-#include "File/CommonObject.h"
-#include "File/ResourcePath.h"
-#include "Contents/Items/ItemInfoMgr.h"
-#include <cstddef>
-#include <vector>
 #include "Client/Mode/ModeMessage.h"
-#include "Contents/World/WorldViewData.h"
 #include "Client/Application/ApplicationWindow.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Render/Renderer.h"
 #include "Script/LuaScript.h"
 #include "UI/Navigation/UIRoMapWnd.h"
-#include "Resource/MSGSTRINGID.h"
-#include <cstdio>
 
-#include <cstddef>
-#include <map>
-#include <vector>
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemNaming.h"
 
 extern template void std::vector<unsigned char>::_Buy_raw(const std::size_t);

@@ -1,30 +1,7 @@
 #pragma once
 
-#include <string>
-#include <vector>
 #include "UI/Enchant/EnchantUI.h"
-#include "UI/Window/WindowId.h"
-#include "Client/Session/Session.h"
 #include "Contents/Items/EnchantMgr.h"
-#include "Render/Renderer.h"
-#include "UI/Buttons/UIRadioButton.h"
-#include "UI/Lists/UIVScrollBar.h"
-#include "UI/Text/UITextViewerControl.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include <algorithm>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <format>
-#include <iterator>
-#include <new>
-
-#include <functional>
-#include <map>
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 template <>

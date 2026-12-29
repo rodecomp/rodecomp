@@ -1,10 +1,6 @@
 #include "UI/Dialogs/UIRPImageWnd.h"
 #include "UI/SkillDelayInfo/SkillDelayInfo.h"
 #include "Contents/Skills/SkillId.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Resource/MSGSTRINGID.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "Utility/Text/StringUtil.h"
 
 // OFFSET: 0x0086E310
 // FUNCTION: fn_11068

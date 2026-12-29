@@ -1,12 +1,9 @@
 #include "Client/Mode/CLoginMode.h"
 #include "Client/Session/Session.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Network/Packets/PacketId.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-
-#include <timeapi.h>
 
 namespace {
 #pragma pack(push, 1)

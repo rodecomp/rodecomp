@@ -1,27 +1,16 @@
 #include "UI/Window/UIEnums.h"
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Render/Text/FontCache.h"
-#include "Render/Text/TextContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UIItemTagButton.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIItemTagCtrl.h"
-#include "UI/Lists/UIScrollBar.h"
 #include "UI/Lists/UIScrollBarVariants.h"
 #include "Network/TextEncoding.h"
 #include "Utility/Text/FormatString.h"
 #include "Utility/Text/StringUtil.h"
-#include <cstring>
-#include <windows.h>
 #include <timeapi.h>
 
 // OFFSET: 0x0084F250
@@ -1258,8 +1247,6 @@ UIShowAndEditTimeCtrl::UIShowAndEditTimeCtrl() : UIWindow(0) {
   this->minute = 0;
   this->second = 0;
 }
-
-#include "UI/Edit/UIEditPaint.inl"
 
 // OFFSET: 0x0085C4F0
 // FUNCTION: fn_10801

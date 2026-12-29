@@ -1,33 +1,21 @@
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/ReplayChunkTag.h"
 #include "UI/Items/UIItemRepairWnd.h"
 
-#include "Client/Input/InputCharset.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Client/Replay/Replay.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Actors/PlayerNameDictionary.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "Contents/Tables/MessageTable.h"
 #include "UI/Items/UIMakeTargetListWnd.h"
 #include "UI/Items/UIMakeTargetProcessWnd.h"
 #include "UI/Items/UIMakeTargetResultWnd.h"
 #include "UI/Items/UIWeaponRefineWnd.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Lists/UIListBox.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstdint>
-#include <cstring>
-#include <string>
 
 // INLINED
 static void AppendReplayRecord(std::vector<unsigned char>& records, const std::vector<unsigned char>& record) {

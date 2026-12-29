@@ -2,9 +2,6 @@
 #include "UI/Dialogs/UINoticeWnd.h"
 #include "UI/Lists/UIScrollBar.h"
 
-#include <cstdio>
-#include <cstring>
-
 // OFFSET: 0x008BB0D0
 // FUNCTION: fn_11795
 void UINoticeWnd::LoadNotice() {

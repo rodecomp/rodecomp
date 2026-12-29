@@ -1,19 +1,11 @@
 #include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
 #include "Render/DX9/DeviceOwnerDX9.h"
 #include "Render/DX9/D3DX9Runtime.h"
 #include "Render/DX9/SurfaceDX9.h"
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include "Render/Primitives/RenderQueues.h"
-#include "Render/Textures/SpritePixels.h"
 #include "Render/DX9/TextureDX9.h"
 
-#include <algorithm>
 #include <atlbase.h>
-#include <cstring>
 #include <memory>
-#include <tuple>
-#include <wrl/client.h>
 
 namespace {
   // OFFSET: 0x00573170

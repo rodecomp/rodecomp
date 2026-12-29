@@ -3,16 +3,12 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "UI/Dialogs/UINormalMB.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Render/Renderer.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Text/UITextViewer.h"
 #include "UI/Buttons/UIStaticBitmap.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <windows.h>
 
 // OFFSET: 0x00946C00
 // FUNCTION: fn_12851

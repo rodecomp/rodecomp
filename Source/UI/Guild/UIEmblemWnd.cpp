@@ -2,17 +2,13 @@
 #include "Contents/Actors/GameActor.h"
 #include "UI/GameSettings/TalkType.h"
 #include "UI/Window/UIEnums.h"
-#include "Contents/Actors/RenderObject.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Guild/GuildMgr.h"
-#include "Render/Renderer.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/Bitmap/EmblemResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Guild/UIEmblemWnd.h"
 
-#include <string>
 #include "UI/Window/WindowManagerWindows.h"
 
 // OFFSET: 0x00851910

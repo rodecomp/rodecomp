@@ -2,8 +2,6 @@
 #include "Network/Packets/NoticeEnums.h"
 #include "Utility/Math/Int64Math.h"
 
-#include <algorithm>
-
 // OFFSET: 0x0086D2D0
 // FUNCTION: fn_11044
 UIGage::UIGage() : UIWindow(0) {

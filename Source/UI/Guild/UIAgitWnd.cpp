@@ -2,28 +2,19 @@
 #include "Contents/Skin/SkinMgr.h"
 #include "UI/Guild/UIAgitWnd.h"
 #include "UI/Window/UIEnums.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Guild/GuildInfo.h"
-#include "Contents/Guild/GuildMgr.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Render/Renderer.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "Script/LuaScript.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstddef>
-#include <cstring>
-#include <windows.h>
 
 enum AgitMenuAction : std::intptr_t {
   AGIT_MENU_MOVE = 0,

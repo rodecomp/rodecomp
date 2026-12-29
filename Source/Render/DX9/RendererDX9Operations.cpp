@@ -1,21 +1,12 @@
 #include "Render/DX9/DeviceOwnerDX9.h"
-#include "Render/Drawing/BlendColor.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/World/World.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/DX9/DeviceStateDX9.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/DX9/TextureDX9.h"
 
 #include <algorithm>
 #include <atlbase.h>
-#include <bit>
-#include <functional>
-#include <new>
 
 // OFFSET: 0x00568460
 // FUNCTION: fn_02240

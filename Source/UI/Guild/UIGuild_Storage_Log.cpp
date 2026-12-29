@@ -1,6 +1,5 @@
 #include "UI/Guild/UIGuild_Storage_Log.h"
 #include "Client/Session/Session.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Resource/Bitmap/BitmapResource.h"
@@ -11,10 +10,6 @@
 #include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <algorithm>
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
 
 // OFFSET: 0x009469D0
 // FUNCTION: fn_12849

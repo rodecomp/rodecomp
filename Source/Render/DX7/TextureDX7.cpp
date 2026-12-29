@@ -2,14 +2,7 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/Textures/SpritePixels.h"
 #include "Render/DX7/TextureDX7.h"
-#include "Render/DX7/TextureAllocationDX7.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/Renderer.h"
-#include "Render/Primitives/TextureQuad.h"
-
-#include <cstring>
-#include <memory>
-#include <new>
 
 namespace {
   // STATIC: 0x01387270

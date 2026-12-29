@@ -20,70 +20,26 @@ public:
 template <>
 inline std::string::const_iterator std::_Matcher<std::string::const_iterator,char,std::regex_traits<char>,std::string::const_iterator>::_Skip(std::string::const_iterator _First_arg, std::string::const_iterator _Last, std::_Node_base* _Node_arg);
 
-#include <regex>
 template <>
 inline std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_Begin_capture_group(unsigned int _Idx);
-#include <regex>
 template <>
 inline void std::_Builder<const char *,char,std::regex_traits<char> >::_End_group(std::_Node_base* _Back);
-#include <regex>
 template <>
 inline std::_Node_base* std::_Builder<const char *,char,std::regex_traits<char> >::_New_node(std::_Node_type _Kind);
-#include <regex>
 template <>
 inline void std::_Parser<const char *,char,std::regex_traits<char> >::_Error(std::regex_constants::error_type _Code);
-#include <regex>
 template <>
 inline void std::_Parser<const char *,char,std::regex_traits<char> >::_Disjunction();
-#include <regex>
 template <>
 inline void std::regex::_Tidy() noexcept;
 
-#include <string>
 template <>
 constexpr size_t std::_Traits_find_first_not_of<std::char_traits<char>>(
   const char* const _Haystack, const size_t _Hay_size, const size_t _Start_at, const char* const _Needle, const size_t _Needle_size, std::true_type
 ) noexcept;
 
 #include "Client/Session/Session.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/AdventureGuide/AdventureGuideMgr.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Navigation/NavigationManager.h"
-#include "Contents/Quest/RenewQuestMgr.h"
-#include "Contents/Tables/TipBoxTitles.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
 #include "UI/AdventureGuide/UIAdventureGuide.h"
-#include "UI/Lists/UIListBoxTemplate.h"
-#include "Render/Renderer.h"
-#include "UI/Lists/UIVScrollBar.h"
-#include "UI/Text/UIStaticTextControl.h"
-#include "UI/Text/UITextViewerControl.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Text/FormatString.h"
-#include "Utility/Text/StringUtil.h"
-#include "Contents/Items/ItemDescription.h"
-#include "UI/Window/UIRegisterMgr.h"
-#include "Resource/MSGSTRINGID.h"
-#include "Utility/Cipher/LocalEncryptedName.h"
-#include "Utility/Cipher/CryptName.h"
-#include <cstring>
-#include <format>
-#include <list>
-#include <regex>
-#include <utility>
-#include "Utility/Cipher/Obfuscate.h"
-
-#include <functional>
-#include "Contents/CombatTypes.h"
-#include "Contents/Items/ItemType.h"
-#include "UI/Navigation/UINavigationV4Wnd.h"
-#include <vector>
 
 extern template std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> *>,std::_Tree_node<std::pair<int const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,void *> * const) noexcept;
 extern template std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,AdventureGuide::CUIPage *> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> *>,std::_Tree_node<std::pair<int const ,AdventureGuide::CUIPage *>,void *> * const) noexcept;

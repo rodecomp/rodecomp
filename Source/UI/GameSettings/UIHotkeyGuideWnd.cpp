@@ -1,28 +1,18 @@
-#include "Script/LuaScript.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Session/Session.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/GameSettings/UIHotkeyGuideWnd.h"
-#include "UI/Items/UIRefiningWnd.h"
 
 #include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Contents/Tables/MessageTable.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Buttons/UIBasicButton.h"
-#include "UI/Buttons/UIBitmapButton.h"
 #include "UI/Buttons/UIBmpTextButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-
-#include <algorithm>
 
 template <>
 // OFFSET: 0x009666A0

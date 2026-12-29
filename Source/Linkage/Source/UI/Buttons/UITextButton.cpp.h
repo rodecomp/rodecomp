@@ -13,96 +13,16 @@ template <>
 template <>
 inline auto std::_Tree<std::_Tmap_traits<int,IdListLine,std::less<int>,std::allocator<std::pair<int const ,IdListLine> >,0> >::_Find_lower_bound<int>(const int& _Keyval) const -> std::_Tree_find_result<_Nodeptr>;
 
-#include "Client/Input/InputCharset.h"
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Render/Renderer.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Client/Replay/Replay.h"
-#include "UI/Window/WindowPolicy.h"
 #include "Render/Text/FontCache.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "UI/Gauges/UIBarGraph.h"
 #include "UI/Buttons/UIBmpRadioBtn.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "UI/Buttons/UIItemTagButton.h"
-#include "UI/Items/UIItemMoveInfo.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Lists/UIImgMenu.h"
-#include "UI/Lists/UITabControl.h"
-#include "UI/Lists/UITreeView.h"
-#include "UI/Buttons/UIStaticItem.h"
 #include "Client/Session/Session.h"
-#include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "UI/Window/UIBasicCtrl.h"
-#include "Utility/Text/FormatString.h"
-#include "UI/Lists/UIMemberListBox.h"
-#include "UI/Buttons/UIBitmapButton2.h"
-#include "UI/Buttons/UISlotBmpButton.h"
-#include "UI/Buttons/UIStaticBitmap.h"
-#include "UI/Buttons/UITVBitmapButton.h"
-#include "UI/Buttons/UITVTextButton.h"
-#include "UI/Lists/UIComboBox.h"
-#include "UI/Lists/UIComboBoxV2Wnd.h"
 #include "UI/Items/UIItemStoreComboBox.h"
-#include "UI/SelectPackageItemBox/UIPackageBoxNameList.h"
-#include "UI/Lists/UIListBoxEx.h"
 #include "UI/Lists/UIListBoxID.h"
-#include "UI/Lists/UIScrollBarVariants.h"
-#include "UI/Lists/TableBox.h"
-#include "UI/Text/UITransBalloonText.h"
 #include "UI/Text/UIString.h"
-#include "UI/Edit/UIEditCtrl_Currency.h"
-#include "Client/Input/Language.h"
-#include "Utility/Text/GroupedInteger.h"
-#include "Client/Input/Mouse.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Navigation/UIListBoxNavi.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Window/WindowBorder.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include "Resource/MSGSTRINGID.h"
 #include <format>
-#include "Contents/Skin/SkinMgr.h"
-#include "UI/Buttons/ButtonState.h"
-#include "UI/Lists/ScrollBarState.h"
-#include "UI/Login/UIDescriptRace.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Buttons/UINaviLinkButton.h"
 #include "UI/Edit/UIItemTagCtrl.h"
-#include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Dialogs/UINpcEditDialogWnd.h"
-#include "UI/Dialogs/UITipboxWnd.h"
-#include "UI/Lists/UIComboBoxDefWnd.h"
 #include "UI/Text/UIStaticText.h"
-#include "Client/Mode/CLoginMode.h"
-#include <fmt/core.h>
-#include "Network/TextEncoding.h"
-#include "UI/Gauges/UIPcGage.h"
-#include "Contents/Items/ItemInfo.h"
-#include "UI/Text/UITextViewer.h"
-#include "UI/Dialogs/UIRPImageWnd.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Tables/TipOfTheDay.h"
-#include "UI/Text/TextWrapping.h"
-#include "Utility/Timestamp.h"
-#include <vector>
 
 extern template std::_Tree_node<std::pair<int const ,IdListLine>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,IdListLine> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,IdListLine>,void *> *>,std::_Tree_node<std::pair<int const ,IdListLine>,void *> * const) noexcept;
 extern template std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> * std::_Tree_val<std::_Tree_simple_types<std::pair<int const ,ExtendedListLine> > >::_Insert_node(std::_Tree_id<std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> *>,std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> * const) noexcept;
@@ -163,99 +83,6 @@ constexpr auto std::vector<UIBmpRadioBtnText,std::allocator<UIBmpRadioBtnText> >
   _Change_array(_Newvec, _Newsize, _Newcapacity);
   return _Newvec + _Whereoff;
 }
-
-#include "UI/Buttons/ButtonState.h"
-#include "Client/Input/InputCharset.h"
-#include "Contents/Skin/SkinMgr.h"
-#include "Client/Mode/ModeMessage.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "UI/Window/UIEnums.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Render/Renderer.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Client/Replay/Replay.h"
-#include "UI/Window/WindowPolicy.h"
-#include "Render/Text/FontCache.h"
-#include "Render/DeviceContext/DeviceContext.h"
-#include "UI/Gauges/UIBarGraph.h"
-#include "UI/Buttons/UIBmpRadioBtn.h"
-#include "Render/Text/TextContext.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Buttons/UIItemTagButton.h"
-#include "UI/Items/UIItemMoveInfo.h"
-#include "UI/Buttons/UITextButton.h"
-#include "UI/Lists/UIImgMenu.h"
-#include "UI/Lists/UITabControl.h"
-#include "UI/Lists/UITreeView.h"
-#include "UI/Buttons/UIStaticItem.h"
-#include "Client/Session/Session.h"
-#include "Contents/Hotkeys/HotkeyInfo.h"
-#include "Contents/Items/ItemNaming.h"
-#include "Contents/Tables/MessageTable.h"
-#include "Contents/Skills/ClientSkills.h"
-#include "UI/Window/UIBasicCtrl.h"
-#include "Utility/Text/FormatString.h"
-#include "UI/Lists/UIMemberListBox.h"
-#include "UI/Buttons/UIBitmapButton2.h"
-#include "UI/Buttons/UISlotBmpButton.h"
-#include "UI/Buttons/UIStaticBitmap.h"
-#include "UI/Buttons/UITVBitmapButton.h"
-#include "UI/Buttons/UITVTextButton.h"
-#include "UI/Lists/UIComboBox.h"
-#include "UI/Lists/UIComboBoxV2Wnd.h"
-#include "UI/Items/UIItemStoreComboBox.h"
-#include "UI/SelectPackageItemBox/UIPackageBoxNameList.h"
-#include "UI/Lists/UIListBoxEx.h"
-#include "UI/Lists/UIListBoxID.h"
-#include "UI/Lists/ScrollBarState.h"
-#include "UI/Lists/UIScrollBarVariants.h"
-#include "UI/Lists/TableBox.h"
-#include "UI/Text/UITransBalloonText.h"
-#include "UI/Text/UIString.h"
-#include "UI/Edit/UIEditCtrl_Currency.h"
-#include "Client/Input/Language.h"
-#include "Utility/Text/GroupedInteger.h"
-#include "Client/Input/Mouse.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Navigation/UIListBoxNavi.h"
-#include "UI/Text/ColoredText.h"
-#include "UI/Window/WindowBorder.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include <cstdio>
-#include <cstdlib>
-#include <cstring>
-#include "Resource/MSGSTRINGID.h"
-#include "UI/Login/UIDescriptRace.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Buttons/UINaviLinkButton.h"
-#include "UI/Edit/UIItemTagCtrl.h"
-#include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Dialogs/UINpcEditDialogWnd.h"
-#include "UI/Dialogs/UITipboxWnd.h"
-#include "UI/Lists/UIComboBoxDefWnd.h"
-#include "UI/Login/UINewSelectCharWnd.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/CLoginMode.h"
-#include <fmt/core.h>
-#include <format>
-#include "Network/TextEncoding.h"
-#include "UI/Gauges/UIPcGage.h"
-#include "Contents/Items/ItemInfo.h"
-#include "UI/Text/UITextViewer.h"
-#include "UI/Dialogs/UIRPImageWnd.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Tables/TipOfTheDay.h"
-#include "UI/Text/TextWrapping.h"
-#include "Utility/Timestamp.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/CLoginMode.h"
 
 template <>
 // OFFSET: 0x009B52A0
@@ -321,83 +148,13 @@ constexpr void std::vector<UIString*>::_Tidy() noexcept {
     _Myend = nullptr;
   }
 }
-#include "UI/Lists/UIListBox.h"
-#include <algorithm>
 #include "UI/Items/UISwapEquipmentWnd.h"
 #include "Script/LuaScript.h"
 
-#include "Network/Packets/NoticeEnums.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
-#include "Contents/Items/ItemType.h"
-#include "Contents/CombatTypes.h"
-#include "Contents/Messenger/ClientMessenger.h"
-#include "Utility/Cipher/EncryptedName.h"
-#include "Contents/Effects/Core/EffectActor.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Session/Session.h"
-#include "Contents/Actors/ActorStateFlags.h"
-#include "Contents/Actors/GameActor.h"
-#include "Contents/ClientState.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Jobs/JobId.h"
-#include "Script/LuaInstance.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Buttons/UITextButton.h"
-#include "Resource/World/TerrainResource.h"
-#include "Contents/Actors/Pc.h"
-#include "Client/Application/ErrorDialog.h"
-#include "UI/CashShop/UIMileageWnd.h"
-#include "Network/TextEncoding.h"
 #include "Utility/Text/StringUtil.h"
-#include "Contents/World/World.h"
-#include "Contents/RuneSystem/RuneSystem.h"
-#include "Contents/Skills/SkillInfo.h"
-#include "Contents/Tables/SimpleStringMgr.h"
-#include "Contents/Configuration/GameSettingsMgr.h"
-#include "Contents/CashEmotion/CashEmotionMgr.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Items/ItemInfoMgr.h"
-#include "Contents/Map/MapInfoMgr.h"
-#include "Contents/Events/SpecialPopupMgr.h"
-#include "Contents/Tables/TipBoxTitles.h"
-#include "Render/Text/EmbedFont.h"
-#include "Utility/Cipher/XorBytes.h"
-#include "Utility/Cipher/CryptName.h"
-#include <algorithm>
-#include <array>
-#include <cstddef>
-#include <cstdint>
-#include <cstring>
-#include <cstdlib>
-#include <ctime>
-#include <format>
-#include <list>
-#include <map>
-#include <new>
-#include <set>
-#include <string>
-#include <string_view>
-#include <unordered_map>
-#include <utility>
-#include <vector>
 extern "C" {
-#include <lualib.h>
 }
-#include "Contents/Effects/Core/EffectTypes.h"
-#include "UI/Party/UIMiniPartyWnd.h"
-#include "UI/Gauges/UIPcGage.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Utility/Cipher/Obfuscate.h"
-#include "Contents/Messenger/MessengerWindows.h"
-#include "Contents/Messenger/EquipmentPropertyStore.h"
-#include "Contents/Messenger/EquipmentPropertiesMgr.h"
-#include <fmt/format.h>
 #include <fmt/xchar.h>
-#include "Client/Mode/ModeDragState.h"
 #include "Contents/Messenger/EquipmentProperties.h"
 extern template std::_Hash_vec<std::allocator<std::_List_unchecked_iterator<std::_List_val<std::_List_simple_types<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > > > >::~_Hash_vec();
 extern template std::_Tree_node<
@@ -1071,19 +828,7 @@ constexpr std::pair<
   pair(std::piecewise_construct_t, std::tuple<unsigned int const&> _Val1, std::tuple<> _Val2)
     : pair(_Val1, _Val2, std::index_sequence_for<unsigned int const &>{}, std::index_sequence_for<>{}) {}
 
-#include <map>
-
 struct ExtendedListLine;
-
-
-#include <cstddef>
-#include <string>
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Items/UIItemStoreComboBox.h"
-#include "UI/Text/UIStaticText.h"
-#include "UI/Window/UIEnums.h"
-#include "UI/Window/UIWindow.h"
-#include <cstdio>
 
 
 class UIString;
@@ -1096,20 +841,6 @@ constexpr __declspec(allocator) UIString ** std::allocator<UIString *>::allocate
 template <>
 constexpr __declspec(allocator) std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *>* std::allocator<std::_Tree_node<std::pair<int const ,ExtendedListLine>,void *> >::allocate(const size_t _Count);
 
-#include "UI/Lists/UIComboBoxWnd.h"
-#include "Contents/Sprites/SpriteRidingOffset.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/Texture.h"
-#include "Resource/Sprites/ImfResource.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include <timeapi.h>
-
-
-#include "Contents/Sprites/SpriteLayerOrder.h"
-
-
 template <>
 // OFFSET: 0x00872230
 // FUNCTION: fn_11115
@@ -1118,17 +849,6 @@ inline ExtendedListLine & std::map<int,ExtendedListLine,std::less<int>,std::allo
 }
 
 extern template std::size_t std::_Traits_find<std::char_traits<char>>(const char* const, const std::size_t, const std::size_t, const char* const, const std::size_t) noexcept;
-
-#include "Contents/Sprites/SpriteLayerOrder.h"
-#include "UI/Lists/UIComboBoxWnd.h"
-#include "Contents/Sprites/SpriteRidingOffset.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include "Render/Textures/Texture.h"
-#include "Resource/Sprites/ImfResource.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include <timeapi.h>
 
 template <>
 template <>

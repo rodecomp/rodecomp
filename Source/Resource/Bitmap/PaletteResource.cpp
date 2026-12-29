@@ -5,9 +5,6 @@
 #include "Resource/Sprites/SpriteResource.h"
 #include "Resource/ResourceMgr.h"
 
-#include <cstring>
-#include <string>
-
 // OFFSET: 0x0075DB60
 // FUNCTION: fn_08043
 CPaletteRes::CPaletteRes() : sourcePalette{}, palette{} {

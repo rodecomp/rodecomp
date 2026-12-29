@@ -1,9 +1,6 @@
 #include "Client/Application/ErrorDialog.h"
 #include "Resource/Resource.h"
 
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
 #include <timeapi.h>
 
 // OFFSET: 0x00AEDA10

@@ -1,11 +1,6 @@
 #pragma once
 
-#include "Render/Primitives/DepthAlpha.h"
-#include "Render/Primitives/RenderCommandPool.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Renderer.h"
-#include <algorithm>
-#include <vector>
 
 template <>
 // OFFSET: 0x00560930

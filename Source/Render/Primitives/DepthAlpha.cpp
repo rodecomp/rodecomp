@@ -1,6 +1,4 @@
-#include "Render/Primitives/DepthAlpha.h"
 #include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitive.h"
 #include "Render/Primitives/TextureQuad.h"
 
 std::uint32_t DepthAlpha(float reciprocalDepth);

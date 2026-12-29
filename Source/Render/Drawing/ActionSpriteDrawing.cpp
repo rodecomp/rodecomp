@@ -1,13 +1,7 @@
-#include "Render/Primitives/RenderPrimitivePool.h"
-#include <new>
 #include "Client/Input/Mouse.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Client/Mode/CMode.h"
 #include "Client/Session/Session.h"
-#include "Render/Renderer.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/SpriteAtlas.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
@@ -15,11 +9,7 @@
 #include "UI/Window/UIEnums.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "Utility/Math/AffineMatrix.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/Textures/Texture.h"
-
-#include <windows.h>
-#include <timeapi.h>
 
 // INLINED
 template <int Site>

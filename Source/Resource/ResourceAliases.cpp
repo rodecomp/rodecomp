@@ -1,10 +1,4 @@
 #include "Resource/ResourceMgr.h"
-#include "File/File.h"
-
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <string>
 
 // OFFSET: 0x00AEFAE0
 // FUNCTION: fn_18184

@@ -1,8 +1,6 @@
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Text/ColoredText.h"
-#include "Resource/ResourceMgr.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "UI/Buttons/UIColorButton.h"
 
 // OFFSET: 0x0084F190

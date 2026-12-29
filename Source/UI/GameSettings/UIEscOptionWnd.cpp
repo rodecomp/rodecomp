@@ -1,4 +1,3 @@
-#include "UI/Window/WindowId.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/GameSettings/UIEscOptionWnd.h"
 #include "UI/Window/UIEnums.h"
@@ -6,14 +5,11 @@
 #include "Client/Session/Session.h"
 #include "Contents/Effects/Core/EffectTypes.h"
 #include "Contents/Tables/MessageTable.h"
-#include "File/ShortcutFilename.h"
 #include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/ButtonState.h"
 #include "UI/Dialogs/MessageBoxType.h"
 #include "Utility/Text/FormatString.h"
 
-#include <string>
 #include "Resource/MSGSTRINGID.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"

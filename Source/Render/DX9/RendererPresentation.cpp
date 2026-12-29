@@ -2,7 +2,6 @@
 #include "Render/DX9/RendererDX9.h"
 #include "UI/Window/UIWindowMgr.h"
 
-#include <windows.h>
 #include <timeapi.h>
 
 // OFFSET: 0x00567F30

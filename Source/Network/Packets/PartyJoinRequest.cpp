@@ -2,8 +2,6 @@
 #include "Network/Packets/PartyJoinPacket.h"
 #include "UI/Party/UIRequestJoinPartyMgr.h"
 
-#include <cstring>
-
 // OFFSET: 0x00D3BCE0
 // FUNCTION: fn_21789
 void CGameMode::ReceivePartyMasterJoinRequest(const unsigned char* data) {

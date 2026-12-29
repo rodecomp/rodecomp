@@ -2,11 +2,6 @@
 
 #include "Archive/GPak.h"
 
-#include <atomic>
-#include <new>
-#include <random>
-#include <windows.h>
-
 // GLOBAL: gl_24891
 CThemidaMgr* g_themidaMgr;
 

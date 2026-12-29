@@ -1,6 +1,5 @@
 #include "UI/Window/UIWindowMgr.h"
 #include "Contents/Skin/SkinMgr.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "UI/GameSettings/UIBattleMsgOptionWnd.h"
 
@@ -8,16 +7,11 @@
 #include "Contents/Tables/MessageTable.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Buttons/UICheckBox.h"
 #include "UI/Lists/UIScrollBar.h"
-#include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstring>
-#include <windows.h>
 
 // OFFSET: 0x009335E0
 // FUNCTION: fn_12726

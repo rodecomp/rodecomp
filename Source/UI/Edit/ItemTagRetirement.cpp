@@ -1,28 +1,13 @@
 #include "UI/Lists/UIChatHisBox.h"
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemLink.h"
-#include "Contents/Items/ItemNaming.h"
 #include "Resource/Json/JsonCppLoader.h"
 #include "UI/Buttons/UIItemTagButton.h"
-#include "UI/Chat/UINewChatWnd.h"
 #include "UI/Dialogs/UINpcEditDialogWnd.h"
-#include "UI/Window/InputFocus.h"
-#include "UI/Edit/ItemTagRetirement.h"
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Rodex/UIRodexComposeWnd.h"
-#include "UI/Text/UITextViewer.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/UIWindow.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
-
-#include <algorithm>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <string>
 
 // OFFSET: 0x00896EB0
 // FUNCTION: fn_11519

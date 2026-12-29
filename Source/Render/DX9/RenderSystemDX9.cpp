@@ -1,20 +1,12 @@
 #include "Render/DX9/RenderSystemDX9.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Render/DX7/RenderSystemDX7.h"
-#include "Render/Device/DeviceSelection.h"
 #include "Render/Device/DisplayMode.h"
 #include "Render/Device/RenderAdapter.h"
-#include "UI/GameSettings/GameSettingsUI.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Device/RenderBackends.h"
 
-#include <new>
 #include <algorithm>
 #include <atlbase.h>
 #include <fmt/core.h>
 #include <format>
-#include <utility>
-#include <vector>
 
 // OFFSET: 0x0056CF60
 // FUNCTION: fn_02353

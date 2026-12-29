@@ -4,10 +4,7 @@
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Camera/Camera.h"
 #include "Contents/World/World.h"
-#include "UI/Buttons/UIButton.h"
 #include "Utility/Text/FormatString.h"
-
-#include <string>
 
 // OFFSET: 0x00A78B00
 // FUNCTION: fn_16892

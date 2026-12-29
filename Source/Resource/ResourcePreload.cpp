@@ -1,6 +1,4 @@
 #include "Client/Session/Session.h"
-#include "Resource/ResourcePreload.h"
-#include "Resource/Resource.h"
 #include "Resource/ResourceMgr.h"
 
 // GLOBAL: gl_25068

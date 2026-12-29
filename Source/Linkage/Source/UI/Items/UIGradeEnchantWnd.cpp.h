@@ -1,40 +1,16 @@
 #pragma once
 
-#include <string>
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/WindowId.h"
-#include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Login/UINewSelectCharWnd.h"
-#include "UI/Shop/ItemDrawing.h"
 #include "UI/Items/UIGradeEnchantWnd.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Application/ApplicationWindow.h"
 #include "Client/Mode/CGameMode.h"
-#include "Client/Mode/ModeDragState.h"
-#include "Client/Mode/ModeMgr.h"
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
-#include "Contents/Tables/MessageTable.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketLengths.h"
-#include "Network/Packets/ModeResultEnums.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Json/JsonCppLoader.h"
-#include "Resource/Bitmap/TextureNames.h"
-#include "UI/Buttons/ButtonState.h"
-#include "UI/Buttons/UIBasicButton.h"
-#include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
-#include "Utility/Text/FormatString.h"
-#include "Resource/MSGSTRINGID.h"
-#include "Network/Packets/PacketId.h"
-#include <cstring>
-#include <windows.h>
-#include <shellapi.h>
-#include <timeapi.h>
-#include <vector>
 
 template <>
 // OFFSET: 0x007E9A40

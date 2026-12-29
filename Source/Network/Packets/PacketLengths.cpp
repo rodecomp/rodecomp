@@ -1,5 +1,4 @@
 #include "Network/Packets/PacketLengths.h"
-#include "Network/Packets/PacketId.h"
 
 // GLOBAL: gl_24489
 PacketLengths g_packetLengths;

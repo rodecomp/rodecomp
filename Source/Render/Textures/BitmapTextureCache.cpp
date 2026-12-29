@@ -1,11 +1,5 @@
 #include "Render/DeviceContext/DCBitmap.h"
-#include "Render/Textures/BitmapPixels.h"
-#include "Render/RenderSystemBase.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
-
-#include <algorithm>
-#include <climits>
 
 // OFFSET: 0x00548380
 // FUNCTION: fn_01854

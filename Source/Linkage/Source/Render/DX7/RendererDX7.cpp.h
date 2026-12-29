@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Render/DX7/RendererDX7.h"
-#include <timeapi.h>
-#include <vector>
 
 template <>
 // OFFSET: 0x005600B0

@@ -5,7 +5,6 @@
 #include "UI/Lists/UIScrollBar.h"
 #include "UI/Text/UIStaticText_LF.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 
 #include "Resource/MSGSTRINGID.h"
 

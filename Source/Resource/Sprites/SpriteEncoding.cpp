@@ -1,7 +1,5 @@
 #include "Resource/Sprites/SpriteResource.h"
 
-#include <cstddef>
-
 // OFFSET: 0x00761070
 // FUNCTION: fn_08063
 std::uint8_t* CSprRes::EncodeSpriteRuns(const std::uint8_t* pixels, int width, int height, std::uint16_t& bytes) {

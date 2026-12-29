@@ -2,9 +2,6 @@
 #include "Render/DX7/SurfaceDX7.h"
 #include "Resource/Bitmap/IJL15Runtime.h"
 
-#include <algorithm>
-#include <cstring>
-
 namespace {
   // INLINED
   std::uint32_t AlignDimension(int value) {

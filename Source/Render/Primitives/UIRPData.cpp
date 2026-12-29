@@ -1,10 +1,6 @@
-#include "Render/Primitives/RenderPrimitivePool.h"
 #include "Render/Renderer.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Primitives/UIRPData.h"
-
-#include <algorithm>
-#include <bit>
 
 // OFFSET: 0x00812780
 // FUNCTION: fn_10117

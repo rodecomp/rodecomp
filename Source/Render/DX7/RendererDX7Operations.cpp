@@ -1,24 +1,16 @@
-#include "Render/DX7/RenderSystemDX7.h"
 #include "Contents/Effects/Core/EffectLists.h"
-#include "Render/Drawing/SpriteGeometry.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/World/World.h"
-#include "Render/Drawing/BlendColor.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DX7/QueuedDrawingDX7.h"
-#include "Render/Primitives/LightmappedPrimitive.h"
-#include "Render/Primitives/RenderPrimitive.h"
-#include "Render/DX7/RendererDX7.h"
 #include "Render/Primitives/TextureQuad.h"
 #include "Security/ThemidaMgr.h"
 #include "UI/Window/UIWindowMgr.h"
 
 #include <algorithm>
-#include <bit>
-#include <cstdint>
 
 enum PrimitiveVertexFormat : DWORD {
   texturedVertexFormat = D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX1,

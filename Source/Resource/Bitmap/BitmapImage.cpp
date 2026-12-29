@@ -1,6 +1,5 @@
 #include "Resource/Bitmap/BitmapResource.h"
 
-#include <cstdlib>
 #include <cstring>
 #include <windows.h>
 

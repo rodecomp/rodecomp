@@ -1,16 +1,10 @@
 #include "Render/DX9/DeviceOwnerDX9.h"
 #include "UI/GameSettings/TalkType.h"
 #include "Contents/Configuration/ServiceOptions.h"
-#include "Render/DX9/DeviceStateDX9.h"
-#include "Render/Primitives/RenderQueues.h"
 #include "Render/DX9/RendererDX9.h"
-#include "Render/DX9/TextureDX9.h"
 #include "Render/Primitives/TextureQuad.h"
 
 #include <algorithm>
-#include <tuple>
-#include <bit>
-#include <cstdint>
 
 // OFFSET: 0x00566D60
 // FUNCTION: fn_02227

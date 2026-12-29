@@ -1,6 +1,4 @@
-#include "Render/Renderer.h"
 #include "UI/GameSettings/TalkType.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/GameModeEnums.h"
 #include "Client/Mode/ModeMgr.h"
@@ -9,19 +7,11 @@
 #include "Contents/Configuration/ServiceEnums.h"
 #include "Contents/Configuration/ServiceOptions.h"
 #include "Contents/Jobs/JobInheritance.h"
-#include "Contents/Map/MapSkyMgr.h"
 #include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Sprites/ActionResource.h"
 #include "Resource/Sprites/SpriteResource.h"
-
-#include <algorithm>
-#include <bit>
-#include <cstdlib>
-#include <cstring>
-#include <windows.h>
 
 enum HourlyBannerState : char {
   HOURLY_BANNER_HIDDEN = 0,

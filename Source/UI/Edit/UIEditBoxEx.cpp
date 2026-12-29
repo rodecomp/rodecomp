@@ -1,12 +1,7 @@
 #include "UI/Edit/UIEditBoxEx.h"
 #include "UI/Window/UIEnums.h"
 #include "Network/TextEncoding.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Lists/UIScrollBar.h"
-
-#include <algorithm>
-#include <cstdlib>
-#include <windows.h>
 
 // OFFSET: 0x00489E50
 // FUNCTION: fn_48967
@@ -225,8 +220,6 @@ void CUIEditCtrlEx::UpdateScrollBar() {
 }
 
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
-#include "UI/Window/UIWindowMgr.h"
 
 // OFFSET: 0x009E5050
 // FUNCTION: fn_14446
@@ -393,9 +386,6 @@ void CUIEditBoxEx::SetBackgroundColor(std::uint32_t color) {
   this->backgroundColor = color;
   this->Invalidate();
 }
-
-#include "UI/Chat/UINewChatWnd.h"
-#include "UI/Window/InputFocus.h"
 
 // INLINED
 static int SelectionLength(const CLanguage& language) {
@@ -710,8 +700,6 @@ void CUIEditCtrlEx::SetText(const char* value) {
 
   this->selectedAll = 1;
 }
-
-#include <chrono>
 
 // OFFSET: 0x009E4410
 // FUNCTION: fn_14432

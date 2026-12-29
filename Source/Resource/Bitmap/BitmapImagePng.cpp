@@ -1,10 +1,7 @@
 #include "Resource/Bitmap/BitmapResource.h"
 
-#include <cstdlib>
-#include <cstring>
 #include <iostream>
 #include <png.h>
-#include <streambuf>
 
 namespace {
   struct membuf : std::streambuf {

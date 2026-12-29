@@ -4,13 +4,7 @@
 #include "Render/Primitives/TextureQuad.h"
 #include "Render/DX7/RendererFogDX7.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Render/DX7/RendererDX7.h"
-#include "Utility/Math/AffineMatrix.h"
-
-#include <bit>
-#include <cmath>
-#include <xmmintrin.h>
 
 // INLINED
 static D3DDEVICEDESC7 SelectFogCaps(D3DDEVICEDESC7 empty) {

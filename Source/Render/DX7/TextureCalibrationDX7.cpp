@@ -1,15 +1,10 @@
 #include "Contents/Effects/Primitives/EffectPrim.h"
 #include "Render/DX7/DeviceOwnerDX7.h"
-#include "Render/DX7/RendererFogDX7.h"
-#include "Utility/Math/AffineMatrix.h"
-#include "Render/Primitives/RenderPrimitive.h"
 #include "Render/DX7/SurfaceDX7.h"
 #include "Render/DX7/TextureDX7.h"
 #include "Render/Projection/ScreenGeometry.h"
 
-#include <bit>
 #include <cmath>
-#include <cstring>
 
 // OFFSET: 0x0054A740
 // FUNCTION: fn_45916

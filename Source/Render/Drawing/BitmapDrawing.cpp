@@ -1,4 +1,3 @@
-#include "Render/Drawing/BitmapDrawing.h"
 #include "Render/DeviceContext/DCBitmap.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "UI/Window/UIWindowMgr.h"

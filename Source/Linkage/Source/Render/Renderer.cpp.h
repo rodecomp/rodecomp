@@ -4,34 +4,7 @@ struct SpriteAtlasPage;
 template <>
 inline std::forward_list<SpriteAtlasPage,std::allocator<SpriteAtlasPage> >::~forward_list() noexcept;
 
-#include "Render/Primitives/RenderVertexPool.h"
-#include "Render/Textures/SpriteAtlas.h"
-#include <list>
-#include <unordered_map>
-#include <vector>
 #include "Render/Renderer.h"
-#include "UI/GameSettings/TalkType.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Mode/CGameMode.h"
-#include "Client/Mode/GameModeEnums.h"
-#include "Client/Mode/ModeMgr.h"
-#include "Client/Session/Session.h"
-#include "Contents/Configuration/ServiceConfiguration.h"
-#include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Configuration/ServiceOptions.h"
-#include "Contents/Jobs/JobInheritance.h"
-#include "Render/Primitives/TextureQuad.h"
-#include "Render/Textures/Texture.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Sprites/ActionResource.h"
-#include "Resource/Sprites/SpriteResource.h"
-#include <algorithm>
-#include <bit>
-#include <cstdlib>
-#include <cstring>
-#include <windows.h>
-#include <deque>
 
 extern template std::deque<RenderPrimitive, std::allocator<RenderPrimitive>>::~deque() noexcept;
 template <>

@@ -1,20 +1,14 @@
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/ReplayChunkTag.h"
-#include "Client/Mode/CMode.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Client/Mode/ModeEvents.h"
 #include "Client/Replay/Replay.h"
-#include "UI/Buttons/UIButton.h"
 #include "UI/Acceptance/UIJoinPartyAcceptWnd.h"
 #include "UI/Text/UITextViewer.h"
-#include "UI/Login/UINewSelectCharWnd.h"
 #include "UI/Window/WindowManagerWindows.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <cstring>
 
 // OFFSET: 0x008FE780
 // FUNCTION: fn_12353

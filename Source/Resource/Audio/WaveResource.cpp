@@ -5,10 +5,6 @@
 #include "Resource/ResourceMgr.h"
 #include "Resource/Audio/WaveResource.h"
 
-#include <cstdlib>
-#include <new>
-#include <string>
-
 extern "C" __declspec(dllimport) void __stdcall AIL_mem_free_lock(void* ptr);
 extern "C" __declspec(dllimport) int __stdcall AIL_file_type(const void* data, unsigned int size);
 extern "C" __declspec(dllimport) int __stdcall AIL_WAV_info(const void* data, MilesSoundInfo* info);

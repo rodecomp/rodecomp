@@ -1,7 +1,6 @@
 #include "UI/Items/UIItemMoveInfo.h"
 #include "UI/Achievement/UIAchWnd.h"
 
-#include <algorithm>
 #include "UI/Items/UIEquipmentPropertiesWnd.h"
 
 // OFFSET: 0x0086D4D0

@@ -1,7 +1,6 @@
 #include "Render/Renderer.h"
 #include "Utility/Math/AffineMatrix.h"
 #include "Utility/Math/RayTriangle.h"
-#include "Utility/Math/Vector3d.h"
 
 // OFFSET: 0x0055A090
 // FUNCTION: fn_02076

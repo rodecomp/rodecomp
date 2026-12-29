@@ -1,4 +1,3 @@
-#include "Render/Renderer.h"
 #include "UI/Dialogs/UIRPImageWnd2.h"
 
 // OFFSET: 0x0094EAF0

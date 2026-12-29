@@ -20,5 +20,4 @@ constexpr void std::vector<RenderAdapterInfo>::_Tidy() noexcept {
     _Myend = nullptr;
   }
 }
-#include <string>
 template std::basic_string<char>::~basic_string();

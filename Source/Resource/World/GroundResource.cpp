@@ -1,8 +1,6 @@
 #include "Resource/World/GroundResource.h"
 #include "Resource/ResourceMgr.h"
 
-#include <cstring>
-
 // OFFSET: 0x0074E1C0
 // FUNCTION: fn_07906
 CGndRes::CGndRes() {

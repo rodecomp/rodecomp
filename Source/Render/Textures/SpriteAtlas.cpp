@@ -1,16 +1,10 @@
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Render/RenderSystemBase.h"
 #include "Render/Textures/SpriteAtlas.h"
 #include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/ResourceMgr.h"
 
-#include <bit>
-#include <cstring>
-#include <utility>
-#include <list>
-#include <windows.h>
 #include <timeapi.h>
 
 namespace {

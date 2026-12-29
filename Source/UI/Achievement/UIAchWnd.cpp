@@ -1,14 +1,9 @@
 #include "Script/LuaScript.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
 #include "Client/Session/Session.h"
-#include "Contents/Items/ItemDescription.h"
-#include "Contents/Items/ItemInfo.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
@@ -16,17 +11,12 @@
 #include "UI/Buttons/UIRadioBtn.h"
 #include "UI/Buttons/UITextButton.h"
 #include "UI/Buttons/ButtonState.h"
-#include "UI/Text/ColoredText.h"
 #include "UI/Achievement/UIAchWnd.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowBorder.h"
 #include "Utility/Text/FormatString.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Resource/MSGSTRINGID.h"
-#include "UI/Lists/UIScrollBar.h"
 #include <algorithm>
-#include <cstring>
-#include <new>
 
 #pragma pack(push, 1)
 struct PACKET_CZ_REQ_ACH_REWARD {

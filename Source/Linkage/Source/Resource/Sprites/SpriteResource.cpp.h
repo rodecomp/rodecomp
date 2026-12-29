@@ -1,20 +1,8 @@
 #pragma once
 
-#include "Client/Application/ErrorDialog.h"
 #include "File/File.h"
-#include "Render/RenderSystemBase.h"
 #include "Render/Textures/Texture.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/ResourceByteReader.h"
-#include "Resource/Sprites/SpriteResource.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/Textures/TextureCache.h"
-#include "Resource/ResourcePreload.h"
-#include "Resource/ResourceMgr.h"
-#include <cstdlib>
-#include <cstring>
-#include <string>
-#include <vector>
 
 template <>
 template <>

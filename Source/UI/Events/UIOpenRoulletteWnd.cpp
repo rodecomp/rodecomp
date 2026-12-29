@@ -3,11 +3,8 @@
 #include "UI/Buttons/ButtonState.h"
 #include "Network/Connection/Connection.h"
 #include "Network/Packets/PacketId.h"
-#include "Network/Packets/PacketLengths.h"
 #include "UI/Window/UIWindowMgr.h"
 #include "UI/Window/UIEnums.h"
-
-#include <cstdint>
 
 namespace {
 #pragma pack(push, 1)

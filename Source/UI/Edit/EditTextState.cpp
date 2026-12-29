@@ -1,10 +1,5 @@
 #include "Client/Input/InputCharset.h"
-#include "Client/Input/Language.h"
 #include "Network/TextEncoding.h"
-#include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/UIWindowMgr.h"
-
-#include <cstring>
 
 // OFFSET: 0x00868450
 // FUNCTION: fn_10959

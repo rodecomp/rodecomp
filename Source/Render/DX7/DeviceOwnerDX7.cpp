@@ -1,15 +1,8 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Client/Application/ApplicationWindow.h"
 #include "Render/DX7/DirectDrawEnumeration.h"
-#include "Render/DX7/RenderSystemDX7.h"
 #include "Render/DX7/TextureAllocationDX7.h"
-#include "Render/DeviceContext/DCBitmap.h"
-#include "Render/Textures/Surface.h"
-#include "Render/Renderer.h"
 #include "UI/GameSettings/GameSettingsUI.h"
-
-#include <cstdio>
-#include <cstring>
 
 // GLOBAL: gl_30414
 static std::uint32_t g_transparentPaletteColor = 0x421;

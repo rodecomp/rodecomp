@@ -3,17 +3,10 @@
 #include "Contents/Movies/BinkMovies.h"
 #include "Contents/World/World.h"
 #include "Render/DeviceContext/DCSurface.h"
-#include "Render/RenderSystemBase.h"
-#include "Render/Textures/Texture.h"
 #include "Render/Textures/TextureCache.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
 #include "Resource/Bitmap/TextureNames.h"
-
-#include <cstring>
-#include <string>
-#include <windows.h>
-#include <timeapi.h>
 
 // GLOBAL: gl_24639
 int g_textureReduction = 1;

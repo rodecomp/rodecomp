@@ -1,30 +1,16 @@
 #include "UI/Guild/UIGuildHelperWnd.h"
-#include "Contents/Skin/SkinMgr.h"
 #include "Client/Mode/ModeMessage.h"
-#include "UI/Window/WindowId.h"
 #include "UI/Window/UIEnums.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/CGameMode.h"
 #include "Client/Mode/ModeMgr.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Contents/UserData/NormalItemSlots.h"
-#include "UI/Buttons/UIBitmapButton.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/ButtonState.h"
 #include "UI/Edit/UIEditCtrl.h"
-#include "UI/Window/InputFocus.h"
 #include "UI/Window/UIWindowMgr.h"
-#include "UI/Window/WindowManagerWindows.h"
 #include "UI/Text/UIStaticText.h"
 #include "Contents/Guild/GuildTip.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "UI/Text/UITextViewer.h"
 
 #include "Resource/MSGSTRINGID.h"
 #include <mbstring.h>
-#include <string>
-#include <windows.h>
 #include <timeapi.h>
 
 // OFFSET: 0x00480320

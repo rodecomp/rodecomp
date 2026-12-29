@@ -5,8 +5,6 @@ extern "C" {
 #include <lauxlib.h>
 #include <lualib.h>
 }
-#include <cstdlib>
-#include <windows.h>
 
 // STATIC: 0x010D9630
 // STRING: st_00223

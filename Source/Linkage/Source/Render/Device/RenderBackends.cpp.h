@@ -1,10 +1,6 @@
 #pragma once
 #include "Render/Device/RenderBackends.h"
 
-#include <string>
-
-
-
 template <>
 template <>
 // OFFSET: 0x00569600

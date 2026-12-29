@@ -1,16 +1,8 @@
 #include "Render/DeviceContext/DCSurface.h"
 #include "Render/DeviceContext/DCBitmap.h"
-#include "Render/RenderSystemBase.h"
-#include "Render/Textures/Surface.h"
 #include "Render/DX7/RenderSystemDX7.h"
 #include "Render/DX9/RenderSystemDX9.h"
-#include "Render/Text/TextContext.h"
-#include "Client/Session/Session.h"
 #include "Script/LuaScript.h"
-
-#include <algorithm>
-#include <cstring>
-#include <utility>
 
 // OFFSET: 0x0056A500
 // FUNCTION: fn_02290

@@ -1,9 +1,6 @@
 #include "Archive/PakRegistry.h"
-#include "File/ResourcePath.h"
 #include "Utility/Hash/GGHashMgr.h"
-#include <cstring>
 #include <shlwapi.h>
-#include <string>
 
 // STRING: st_14242
 static char g_dataDirectory[] = "data\\";

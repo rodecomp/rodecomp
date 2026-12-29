@@ -1,11 +1,7 @@
 #include "UI/Buttons/UISlotBitmap.h"
 #include "Resource/Bitmap/TextureNames.h"
-#include "Render/DeviceContext/DeviceContext.h"
 #include "Resource/Bitmap/BitmapResource.h"
 #include "Resource/ResourceMgr.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Buttons/UIStaticBitmap.h"
-#include "Client/Mode/CMode.h"
 #include "Client/Mode/ModeMgr.h"
 
 enum StaticBitmapState : unsigned int {

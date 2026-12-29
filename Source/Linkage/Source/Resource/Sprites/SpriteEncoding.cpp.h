@@ -1,8 +1,6 @@
 #pragma once
 
 #include "Resource/Sprites/SpriteResource.h"
-#include <cstddef>
-#include <vector>
 
 template <>
 template <>

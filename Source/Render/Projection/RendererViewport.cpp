@@ -1,8 +1,4 @@
-#include "Render/Drawing/SpriteGeometry.h"
 #include "Render/Renderer.h"
-
-#include <bit>
-#include <cmath>
 
 // OFFSET: 0x0055F6A0
 // FUNCTION: fn_02118

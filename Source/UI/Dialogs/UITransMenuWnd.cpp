@@ -1,7 +1,5 @@
 #include "UI/Dialogs/UITransMenuWnd.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Buttons/UIButton.h"
-#include <cstring>
 
 // OFFSET: 0x00947C80
 // FUNCTION: fn_51248

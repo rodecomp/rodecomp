@@ -2,8 +2,6 @@
 #include "Render/DX9/DeviceOwnerDX9.h"
 
 #include <algorithm>
-#include <cstring>
-#include <memory>
 
 namespace {
   // OFFSET: 0x00570970

@@ -3,47 +3,33 @@
 template <>
 constexpr int
 std::_Traits_compare<std::char_traits<char>>(const char* const _Left, const size_t _Left_size, const char* const _Right, const size_t _Right_size) noexcept;
-#include <string>
 template <>
 constexpr bool
 std::_Traits_equal<std::char_traits<char>>(const char* const _Left, const size_t _Left_size, const char* const _Right, const size_t _Right_size) noexcept;
-#include <string>
 template <>
 inline char* std::_UIntegral_to_buff<char,unsigned int>(char* _RNext, unsigned int _UVal);
-#include <string>
 template <>
 constexpr std::basic_string_view<char, std::char_traits<char>>::const_pointer std::basic_string_view<char, std::char_traits<char>>::data() const noexcept;
-#include <string>
 template <>
 constexpr std::basic_string_view<char,std::char_traits<char> >::size_type std::basic_string_view<char,std::char_traits<char> >::length() const noexcept;
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const basic_string& _Right);
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const char* const _Ptr);
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append(const size_type _Count, const char _Ch);
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append(const char* const _Ptr, const size_type _Count);
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> >& std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(const char* const _Ptr, const size_type _Count);
-#include <string>
 template <>
 constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::clear() noexcept;
-#include <string>
 template <>
 constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::push_back(const char _Ch);
-#include <string>
 template <>
 constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::reserve(const size_type _Newcap);
-#include <string>
 template <>
 constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::resize(const size_type _Newsize, const char _Ch);
-#include <string>
 template <>
 constexpr std::basic_string<char,std::char_traits<char>,std::allocator<char> > std::basic_string<char,std::char_traits<char>,std::allocator<char> >::substr(const size_type _Off, const size_type _Count) const;
 
@@ -52,7 +38,6 @@ template <>
 inline const std::codecvt<char,char,_Mbstatet>& __cdecl std::use_facet<std::codecvt<char,char,_Mbstatet>>(const std::locale& _Loc);
 
 #include <map>
-#include <string>
 template <>
 template <>
 inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int> >,0> >::_Emplace<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>>(std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,int>&& _Val) -> std::pair<_Nodeptr, bool>;
@@ -65,10 +50,6 @@ template <>
 constexpr std::vector<unsigned char,std::allocator<unsigned char> >::~vector() noexcept;
 
 #include "Resource/Json/JsonCppLoader.h"
-#include "Contents/Effects/EffectResourceSwitcher.h"
-
-#include <memory>
-#include <vector>
 
 template <>
 // OFFSET: 0x004F9500
@@ -528,13 +509,6 @@ constexpr void std::vector<unsigned char,std::allocator<unsigned char> >::_Resiz
   _Change_array(_Newvec, _Newsize, _Newcapacity);
 }
 
-#include "Resource/Json/JsonCppLoader.h"
-#include <jsoncons_ext/bson/bson.hpp>
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <fstream>
-
 template <>
 template <>
 // OFFSET: 0x00511980
@@ -578,12 +552,6 @@ constexpr auto std::vector<unsigned char,std::allocator<unsigned char> >::_Empla
   return _Newvec + _Whereoff;
 }
 
-#include "Resource/Json/JsonCppLoader.h"
-#include <jsoncons_ext/bson/bson.hpp>
-#include <cstdarg>
-#include <cstdio>
-#include <cstring>
-#include <fstream>
 extern template void std::vector<char>::_Buy_raw(size_type);
 
 template <>
@@ -987,10 +955,6 @@ inline auto std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits
   return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
 }
 
-#include <jsoncons/detail/string_wrapper.hpp>
-#include <memory>
-#include <vector>
-
 template <>
 // OFFSET: 0x004F0DC0
 // FUNCTION: fn_52506
@@ -1014,9 +978,6 @@ template <>
 // FUNCTION: fn_52507
 constexpr std::vector<bool, std::allocator<bool>>::~vector() noexcept {
 }
-
-#include <jsoncons/json.hpp>
-#include <map>
 
 // OFFSET: 0x004F0A50
 // FUNCTION: fn_52799

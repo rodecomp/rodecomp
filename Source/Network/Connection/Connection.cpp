@@ -1,19 +1,10 @@
 #include "Client/Application/ErrorDialog.h"
 #include "Client/Session/Session.h"
-#include "Client/Session/SessionOptionId.h"
 #include "Network/Connection/Connection.h"
-#include "Network/Connection/ConnectionRuntime.h"
 #include "Network/Packets/PacketId.h"
-#include "Render/DeviceContext/DCSurface.h"
 #include "Security/ReassemblyPacketMgr.h"
 #include "Utility/Cipher/EncryptedName.h"
 #include "Utility/Cipher/Obfuscate.h"
-
-#include <algorithm>
-#include <cstdlib>
-#include <windows.h>
-#include <timeapi.h>
-#include <string>
 
 // OFFSET: 0x00C7C970
 // FUNCTION: fn_20391

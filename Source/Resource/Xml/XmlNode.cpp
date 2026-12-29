@@ -1,8 +1,5 @@
 #include "Resource/Xml/XmlNode.h"
 
-#include <cstdlib>
-#include <cstring>
-
 // OFFSET: 0x00AFA470
 // FUNCTION: fn_18291
 XmlNode::XmlNode(const char* name) : name(name), sourceBegin(0), sourceEnd(0), sibling(nullptr), child(nullptr) {

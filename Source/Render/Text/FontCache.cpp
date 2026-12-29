@@ -3,9 +3,6 @@
 
 #include <algorithm>
 #include <atlconv.h>
-#include <cstring>
-#include <iterator>
-#include <string>
 
 namespace {
   // STATIC: 0x01311F00

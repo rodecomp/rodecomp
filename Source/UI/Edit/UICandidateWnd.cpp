@@ -4,16 +4,8 @@
 #include "Client/Input/InputCharset.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Resource/ResourceMgr.h"
-#include "Resource/Bitmap/SkinPalette.h"
-#include "UI/Buttons/UIButton.h"
-#include "UI/Window/WindowBorder.h"
 #include "Utility/Text/FormatString.h"
 #include "UI/Window/UIEnums.h"
-
-#include <cstdio>
-#include <cstring>
-#include <windows.h>
 
 // OFFSET: 0x0096D300
 // FUNCTION: fn_13194

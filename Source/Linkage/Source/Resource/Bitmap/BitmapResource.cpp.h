@@ -4,22 +4,10 @@ template <>
 template <>
 constexpr void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Construct<const unsigned char*>(const unsigned char* _First, const unsigned char* const _Last, std::input_iterator_tag);
 
-#include <string>
-
 extern template void std::string::reserve(const std::size_t);
 
 
-#include "Client/Application/ErrorDialog.h"
 #include "File/File.h"
-#include "Render/DeviceContext/DCSurface.h"
-#include "Resource/Bitmap/BitmapResource.h"
-#include "Resource/Bitmap/GifResource.h"
-#include "Resource/ResourceMgr.h"
-#include <algorithm>
-#include <cstring>
-#include <windows.h>
-#include <string>
-#include <timeapi.h>
 
 template <>
 template <>

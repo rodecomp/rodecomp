@@ -3,18 +3,13 @@
 #include <vector>
 template <>
 constexpr void std::vector<float, std::allocator<float>>::_Change_array(const pointer _Newvec, const size_type _Newsize, const size_type _Newcapacity);
-#include <xmemory>
 template <>
 constexpr float* std::allocator<float>::allocate(const size_t _Count);
 struct GroundWater;
-#include <xmemory>
 template <>
 constexpr GroundWater* std::allocator<GroundWater>::allocate(const size_t _Count);
-#include <vector>
 
 #include "Resource/World/GroundResource.h"
-#include "Resource/ResourceMgr.h"
-#include <cstring>
 
 // OFFSET: 0x0074E2F0
 // FUNCTION: fn_07907

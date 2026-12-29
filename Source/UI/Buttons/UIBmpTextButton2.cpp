@@ -4,7 +4,6 @@
 #include "Resource/Bitmap/TextureNames.h"
 #include "UI/Buttons/UIBmpTextButton2.h"
 
-#include <cstddef>
 #include <sstream>
 
 // OFFSET: 0x00851270

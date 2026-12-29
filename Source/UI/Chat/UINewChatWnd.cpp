@@ -2,42 +2,24 @@
 #include "UI/Chat/UINewChatWnd.h"
 #include "Client/Mode/ModeMessage.h"
 #include "UI/Window/UIEnums.h"
-#include "UI/Window/WindowId.h"
 
 #include "Client/Input/Mouse.h"
-#include "Client/Mode/CMode.h"
-#include "Client/Replay/Replay.h"
 #include "Client/Session/Session.h"
 #include "Contents/Configuration/ServiceConfiguration.h"
 #include "Contents/Configuration/ServiceEnums.h"
-#include "Contents/Jobs/JobInheritance.h"
 #include "Contents/Tables/MessageTable.h"
-#include "Network/TextEncoding.h"
-#include "Render/Renderer.h"
-#include "UI/Buttons/UITextButton.h"
 #include "UI/Chat/UISubChatHisWnd.h"
 #include "UI/Dialogs/MessageBoxType.h"
-#include "UI/Edit/UIEditCtrl.h"
 #include "UI/Edit/UIItemTagCtrl.h"
 #include "UI/Lists/UIChatHisBox.h"
 #include "UI/Lists/UITabControl.h"
 #include "UI/Navigation/NavigationLink.h"
-#include "UI/Text/TextMarkup.h"
 #include "UI/Text/TextWrapping.h"
-#include "UI/Text/UITextViewer.h"
 #include "Client/Mode/ModeMgr.h"
-#include "UI/Window/UIWindowMgr.h"
 #include "Utility/Text/FormatString.h"
 
 #include "Resource/MSGSTRINGID.h"
-#include <windows.h>
 #include <mbstring.h>
-
-#include <cstdlib>
-#include <cstring>
-#include <map>
-#include <string>
-#include <vector>
 
 enum ChatMenuMode : int {
   CHAT_MENU_WHISPER_HISTORY = 0,

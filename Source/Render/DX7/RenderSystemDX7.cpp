@@ -3,13 +3,8 @@
 #include "Render/DX7/DeviceOwnerDX7.h"
 #include "Render/DX7/DirectDrawEnumeration.h"
 #include "Render/DX7/SurfaceDX7.h"
-#include "Render/DX7/TextureAllocationDX7.h"
 #include "Render/DX7/TextureDX7.h"
-#include "Render/Device/DeviceSelection.h"
 #include "Render/Device/RenderAdapter.h"
-
-#include <new>
-#include <memory>
 
 // GLOBAL: gl_24503
 DeviceOwnerDX7* g_deviceOwnerDX7;
