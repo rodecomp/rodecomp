@@ -742,7 +742,7 @@ public:
   CSkillAction* CreateSkillAction(int skillId);
   CEfstAction* CreateEfstAction(int efstId);
   CSkillObjectAction* CreateSkillObjectAction(int skillId);
-  __declspec(noinline) bool IsSupportAction(int skillId);
+  bool IsSupportAction(int skillId);
   std::pair<bool, int> GetSkillCastMotion(int skillId);
   std::pair<bool, int> GetSkillAttackMotion(int skillId);
   int GetSkillScopeType(int skillId);
