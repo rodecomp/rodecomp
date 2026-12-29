@@ -463,3 +463,35 @@ const char* CSession::GetPetTalkName(int job) {
   }
   }
 }
+
+#include "Contents/Pet/PetEnums.h"
+// OFFSET: 0x00E0AD10
+// FUNCTION: fn_23805
+const char* CSession::GetPetTalkActionName(int action) {
+  switch (action) {
+  case PM_FEEDING:
+    return "feeding";
+  case PM_HUNTING:
+    return "hunting";
+  case PM_DANGER:
+    return "danger";
+  case PM_DEAD:
+    return "dead";
+  case PM_NORMAL:
+    return "stand";
+  case PM_CONNENCT:
+    return "connect";
+  case PM_LEVELUP:
+    return "levelup";
+  case PM_PERFORMANCE1:
+    return "perfor_1";
+  case PM_PERFORMANCE2:
+    return "perfor_2";
+  case PM_PERFORMANCE3:
+    return "perfor_3";
+  case PM_PERFORMANCE_S:
+    return "perfor_s";
+  default:
+    return "normal";
+  }
+}

@@ -1029,7 +1029,7 @@ public:
   bool ToggleTrackedAchievement(int id);
   void RefreshTrackedAchievement(int id);
   const char* GetPetTalkName(int job);
-  __declspec(noinline) const char* GetPetTalkActionName(int action);
+  const char* GetPetTalkActionName(int action);
   void GetPetTalkText(int job, int hungerState, int action, char* text);
   const char* GetStateName(int event);
   void GetMonsterTalkText(int job, int event, int skill, char* text, std::uint32_t aid);
