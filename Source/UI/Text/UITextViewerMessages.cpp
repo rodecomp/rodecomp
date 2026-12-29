@@ -47,8 +47,9 @@ std::string UIWindow::ExpandTextEscapes(const std::string& text) {
   return result;
 }
 
+
 // INLINED
-__forceinline void UITextViewer::Activate(UITextButton* button, int id) {
+void UITextViewer::Activate(UITextButton* button, int id) {
   switch (id) {
   case LINE_SEGMENT_URL:
     if (button) {
@@ -293,9 +294,121 @@ int UITextViewer::SendMsg(UIWindow* sender, int message, std::intptr_t argument1
     break;
   }
 
-  case UM_TEXT_LBTN_UP:
-    this->Activate(static_cast<UITextButton*>(sender), static_cast<int>(argument1));
+  case UM_TEXT_LBTN_UP: {
+    UITextButton* button = static_cast<UITextButton*>(sender);
+    const int id = static_cast<int>(argument1);
+  switch (id) {
+  case LINE_SEGMENT_URL:
+    if (button) {
+      const std::string& url = button->GetLine(0);
+
+      if (!url.empty()) {
+        ShellExecuteA(hWnd, "open", url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+      }
+    }
+
     break;
+  case LINE_SEGMENT_TIPBOX:
+    if (button && button->GetLinesCount() != 0) {
+      const std::string& tip = button->GetLine(0);
+
+      if (UIWindow* window = g_windowMgr.EnsureWindow(WID_TIPBOXWND)) {
+        static_cast<UITipboxWnd*>(window)->ShowTip(std::atoi(tip.c_str()));
+      }
+    }
+
+    break;
+  case LINE_SEGMENT_NAVI: {
+    if (!button) {
+      break;
+    }
+
+    const int count = button->GetLinesCount();
+
+    if (count == 0) {
+      break;
+    }
+
+    const std::string& map = button->GetLine(0);
+    const int x = std::atoi(button->GetLine(1).c_str());
+    const int y = std::atoi(button->GetLine(2).c_str());
+
+    if (count > 3) {
+      const int type = std::atoi(button->GetLine(3).c_str());
+      int policy = std::atoi(button->GetLine(4).c_str());
+
+      if (policy == -222) {
+        std::string name = "$$DB ";
+
+        if (type != NAVIGATION_SEARCH_MOB) {
+          name.clear();
+        }
+
+        name += map;
+        g_navigationManager.SearchNavigation(name, type, 0);
+        break;
+      }
+
+      const int option = std::atoi(button->GetLine(5).c_str());
+      const int target = std::atoi(button->GetLine(6).c_str());
+      unsigned char flag = 0;
+
+      if (policy >= 100) {
+        flag = 1;
+        policy -= 100;
+      }
+
+      if (policy >= 10) {
+        flag += 2;
+        policy -= 10;
+      }
+
+      if (policy >= 1) {
+        flag += 4;
+      }
+
+      g_navigationManager.StartNavigation(map.c_str(), type, flag, option == 0, x, y, target);
+    } else {
+      g_navigationManager.StartNavigation(map.c_str(), 2, 5, false, x, y, 1002);
+    }
+
+    break;
+  }
+  case LINE_SEGMENT_ITEM: {
+    if (!button || button->GetLinesCount() == 0) {
+      break;
+    }
+
+    int idValue = 0;
+
+    if (!button->GetLine(1).empty()) {
+      idValue = std::atoi(button->GetLine(1).c_str());
+    }
+
+    ITEM_INFO item;
+    item.identified = 1;
+    item.itemType = static_cast<unsigned>(idValue);
+    item.refiningLevel = 0;
+    item.itemId = button->GetLine(0);
+
+    if (UIWindow* window = g_windowMgr.EnsureWindow(WID_ITEMCOLLECTIONWND)) {
+      window->SendMsg(nullptr, UM_ITEMEXPLANATION, reinterpret_cast<std::intptr_t>(&item), 0, 0, 0);
+    }
+
+    break;
+  }
+  case LINE_SEGMENT_QUEST:
+    if (button) {
+      const int value = std::atoi(button->GetLine(0).c_str());
+      static_cast<CGameMode*>(g_modeMgr.GetGameMode())->ReceiveUiOpen2(6, value);
+    }
+
+    break;
+  default:
+    break;
+  }
+    break;
+  }
 
   default:
     return UIListBox::SendMsg(sender, message, argument1, argument2, argument3, argument4);
