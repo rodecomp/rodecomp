@@ -58,7 +58,7 @@ constexpr void std::vector<UIButton*>::push_back(const value_type& _Val) {
 }
 
 template __forceinline UIButton** std::allocator<UIButton*>::allocate(const std::size_t);
-template __forceinline void std::vector<UIButton*>::_Change_array(UIButton** const, const std::size_t, const std::size_t);
+template void std::vector<UIButton*>::_Change_array(UIButton** const, const std::size_t, const std::size_t);
 
 
 template <>
@@ -100,7 +100,16 @@ constexpr auto std::vector<UIButton *,std::allocator<UIButton *> >::_Emplace_rea
   _RERAISE;
   _CATCH_END
 
-  _Change_array(_Newvec, _Newsize, _Newcapacity);
+  {
+    auto& _Data = _Mypair._Myval2;
+    if (_Data._Myfirst) {
+      _Destroy(_Data._Myfirst, _Data._Mylast);
+      _Getal().deallocate(_Data._Myfirst, static_cast<size_type>(_Data._Myend - _Data._Myfirst));
+    }
+    _Data._Myfirst = _Newvec;
+    _Data._Mylast = _Newvec + _Newsize;
+    _Data._Myend = _Newvec + _Newcapacity;
+  }
   return _Newvec + _Whereoff;
 }
 
