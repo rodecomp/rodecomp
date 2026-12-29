@@ -23,7 +23,8 @@ one of the headers it included (recorded with /showIncludes) changed; a project
 file whose mtime moved but whose content did not (checkout, branch switch) does
 not count. Objects go through a machine-wide cache (~/.clank/cache/exe, native
 toolchains only; RODECOMP_OBJECT_CACHE=off or =<dir>), so a fresh worktree reuses
-what another checkout compiled. Compilers take machine-wide slots shared with td
+what another checkout compiled; once a day a build deletes the entries unused for
+7 days. Compilers take machine-wide slots shared with td
 (~/.clank/slots; TD_COMPILE_SLOTS, default one per CPU), so several builds at
 once do not oversubscribe the machine. Nothing recompiled and an exe from the
 same link inputs present: the link is skipped.
@@ -496,9 +497,12 @@ class ObjectCache:
     of the checkout that compiled it; code and data are the same.
 
     RODECOMP_OBJECT_CACHE=off disables it, =<dir> moves it (default ~/.clank/cache/exe).
+    A file's mtime is its last use; prune() goes by it.
     """
 
     MAX_ENTRIES = 8
+    MAX_AGE = 7 * 86400
+    PRUNE_INTERVAL = 86400
 
     def __init__(self, tc, hash_file):
         setting = os.environ.get("RODECOMP_OBJECT_CACHE", "")
@@ -555,6 +559,7 @@ class ObjectCache:
                 try:
                     shutil.copyfile(src, obj)
                     os.utime(src)  # LRU mark
+                    os.utime(self._manifest(key))
                 except OSError:
                     continue
                 return [str(ROOT / rel) for rel in entry["deps"]]
@@ -575,12 +580,53 @@ class ObjectCache:
             data = obj.read_bytes()
             out = _sha(data)
             dst = self.dir / "objects" / out[:2] / f"{out}.obj"
-            if not dst.exists():
+            try:
+                os.utime(dst)
+            except FileNotFoundError:
                 _write_atomic(dst, data)
             entries = [e for e in self._entries(key) if e["out"] != out and e["deps"] != deps]
             _write_atomic(self._manifest(key), json.dumps([{"out": out, "deps": deps}, *entries][:self.MAX_ENTRIES]).encode())
         except OSError:
             pass  # a full disk or a racing writer must not fail the build
+
+    def prune(self):
+        """Deletes the entries unused for MAX_AGE, at most once per PRUNE_INTERVAL and machine."""
+        if not self.dir:
+            return
+        now = time.time()
+        marker = self.dir / "pruned"
+        try:
+            if now - marker.stat().st_mtime < self.PRUNE_INTERVAL:
+                return
+        except OSError:
+            pass
+        try:
+            _write_atomic(marker, b"")  # before the scan, so that concurrent builds skip it
+        except OSError:
+            return
+        cutoff = now - self.MAX_AGE
+
+        def prune_directory(directory):
+            freed = 0
+            try:
+                with os.scandir(directory) as entries:
+                    for entry in entries:
+                        try:
+                            info = entry.stat()
+                            if info.st_mtime < cutoff and entry.name.endswith((".obj", ".json", ".tmp")):
+                                os.unlink(entry.path)
+                                freed += info.st_size
+                        except OSError:
+                            pass  # in use, or already gone
+            except OSError:
+                pass
+            return freed
+
+        directories = [d for kind in ("objects", "manifests") for d in (self.dir / kind).glob("??")]
+        with concurrent.futures.ThreadPoolExecutor(32) as pool:
+            freed = sum(pool.map(prune_directory, directories))
+        if freed:
+            print(f"object cache: pruned {freed / 1e9:.2f} GB unused for {self.MAX_AGE // 86400} days", flush=True)
 
 
 def _write_atomic(path, data):
@@ -706,6 +752,8 @@ def compile_units(tc, config, out_dir, jobs):
             results[pending[future]] = result
             progress.update(result)
     progress.finish()
+    for cache in caches.values():
+        cache.prune()
     failures = [r for r in results if r[2] != 0]
     for unit, _, _, output, _ in failures:
         print(f"== {unit}")
