@@ -5,13 +5,6 @@
 #include <windows.h>
 
 namespace {
-  // INLINED
-  __forceinline unsigned int FoldDigest(const unsigned char* digest) {
-    return MAKELONG(
-      MAKEWORD(digest[7] ^ digest[6] ^ digest[5] ^ digest[4], digest[3] ^ digest[2] ^ digest[1] ^ digest[0]),
-      MAKEWORD(digest[11] ^ digest[10] ^ digest[9] ^ digest[8], digest[15] ^ digest[14] ^ digest[13] ^ digest[12])
-    );
-  }
 
   // INLINED
   inline void Encode(unsigned char* output, const unsigned int* input, unsigned int length) {
@@ -239,7 +232,10 @@ unsigned char* MD5::DigestBuffer(const unsigned char* input, unsigned int length
 unsigned int MD5::HashBuffer(const unsigned char* input, unsigned int length) {
   unsigned char digest[16] = {0};
   DigestBuffer(input, length, digest);
-  return FoldDigest(digest);
+  return MAKELONG(
+      MAKEWORD(digest[4] ^ digest[5] ^ digest[6] ^ digest[7], digest[0] ^ digest[1] ^ digest[2] ^ digest[3]),
+      MAKEWORD(digest[8] ^ digest[9] ^ digest[10] ^ digest[11], digest[12] ^ digest[13] ^ digest[14] ^ digest[15])
+    );
 }
 
 // OFFSET: 0x00402640
@@ -249,7 +245,10 @@ unsigned int MD5::HashString(const char* text) {
   const unsigned int length = static_cast<unsigned int>(std::strlen(text));
 
   DigestBuffer(reinterpret_cast<const unsigned char*>(text), length, digest);
-  return FoldDigest(digest);
+  return MAKELONG(
+      MAKEWORD(digest[4] ^ digest[5] ^ digest[6] ^ digest[7], digest[0] ^ digest[1] ^ digest[2] ^ digest[3]),
+      MAKEWORD(digest[8] ^ digest[9] ^ digest[10] ^ digest[11], digest[12] ^ digest[13] ^ digest[14] ^ digest[15])
+    );
 }
 
 // OFFSET: 0x00402710
@@ -288,7 +287,10 @@ unsigned int MD5::HashFile(const wchar_t* filename) {
       if (view != NULL) {
         unsigned char digest[16] = {0};
         DigestBuffer(view, size.LowPart, digest);
-        result = FoldDigest(digest);
+        result = MAKELONG(
+      MAKEWORD(digest[4] ^ digest[5] ^ digest[6] ^ digest[7], digest[0] ^ digest[1] ^ digest[2] ^ digest[3]),
+      MAKEWORD(digest[8] ^ digest[9] ^ digest[10] ^ digest[11], digest[12] ^ digest[13] ^ digest[14] ^ digest[15])
+    );
         UnmapViewOfFile(view);
       }
       CloseHandle(mapping);
