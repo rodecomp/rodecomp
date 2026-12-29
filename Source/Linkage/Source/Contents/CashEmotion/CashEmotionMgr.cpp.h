@@ -269,13 +269,7 @@ extern template std::back_insert_iterator<std::vector<int>> std::copy(
 extern template std::vector<int>::vector(const std::vector<int>&);
 template std::unordered_map<std::string, CashEmotionCommand*>::iterator
 std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::find<void>(const std::string&);
-template std::pair<std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Nodeptr, bool>
-std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Try_emplace<const std::string&, CashEmotionCommand*&>(
-  const std::string&, CashEmotionCommand*&
-);
 template std::size_t std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Min_load_factor_buckets(const std::size_t) const noexcept;
-template __forceinline std::size_t std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Desired_grow_bucket_count(const std::size_t) const noexcept;
-template __forceinline void std::unordered_map<std::string, CashEmotionCommand*>::_Mybase::_Rehash_for_1();
 template std::string fmt::format<int&>(fmt::format_string<int&>, int&);
 template std::vector<CashEmotionEntry>::~vector();
 template void std::vector<CashEmotionEntry>::_Tidy() noexcept;
@@ -1732,9 +1726,6 @@ inline std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_type
 }
 
 template __declspec(noinline) std::multimap<int, ITEM_INFO>::iterator std::multimap<int, ITEM_INFO>::_Mybase::erase(std::multimap<int, ITEM_INFO>::const_iterator) noexcept;
-template __forceinline std::_Tree_node<std::pair<const int, ITEM_INFO>, void*>* std::multimap<int, ITEM_INFO>::_Mybase::_Erase_unchecked(
-  std::_Tree_unchecked_const_iterator<std::_Tree_val<std::_Tree_simple_types<std::pair<const int, ITEM_INFO>>>, std::_Iterator_base0>
-) noexcept;
 // OFFSET: 0x005D7530
 // FUNCTION: fn_47476
 template std::map<int, int>::~map() noexcept;
@@ -2245,7 +2236,12 @@ template <>
 // FUNCTION: fn_03751
 inline auto std::_Tree<std::_Tmap_traits<int,ITEM_INFO,std::less<int>,std::allocator<std::pair<int const ,ITEM_INFO> >,1> >::erase(const_iterator _Where) noexcept -> iterator {
   const auto _Scary = _Get_scary();
-  return iterator(_Erase_unchecked(_Where._Unwrapped()), _Scary);
+  _Unchecked_const_iterator _Successor = _Where._Unwrapped();
+  ++_Successor;
+  _Nodeptr _Erasednode = _Scary->_Extract(_Where._Unwrapped());
+  _Scary->_Orphan_ptr(_Erasednode);
+  _Node::_Freenode(_Getal(), _Erasednode);
+  return iterator(_Successor._Ptr, _Scary);
 }
 
 template <>
@@ -2265,3 +2261,33 @@ template void std::unordered_map<int, int>::_Mybase::_Forced_rehash(size_type);
 
 template void std::vector<ITEM_INFO>::push_back(const ITEM_INFO&);
 template std::basic_string<char>::~basic_string();
+template <>
+template <>
+// INLINED
+inline auto std::_Hash<std::_Umap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,CashEmotionCommand *,std::_Uhash_compare<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::hash<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::equal_to<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CashEmotionCommand *> >,0> >::_Try_emplace<const std::string&, CashEmotionCommand*&>(const std::string& _Keyval_arg, CashEmotionCommand*& _Mapval) -> std::pair<_Nodeptr, bool> {
+  const auto& _Keyval = _Keyval_arg;
+  const auto _Hashval = _Traitsobj(_Keyval);
+  auto _Target = _Find_last(_Keyval, _Hashval);
+  if (_Target._Duplicate) {
+    return {_Target._Duplicate, false};
+  }
+  _Check_max_size();
+  std::_List_node_emplace_op2<_Alnode> _Newnode(_List._Getal(), std::piecewise_construct, std::forward_as_tuple(_Keyval_arg), std::forward_as_tuple(_Mapval));
+  if (_Check_rehash_required_1()) {
+    const auto _Oldsize = _List._Mypair._Myval2._Mysize;
+    const auto _Newsize = _Oldsize + 1;
+    const size_type _Old_buckets = bucket_count();
+    const size_type _Req_buckets = (std::max)(_Min_buckets, _Min_load_factor_buckets(_Newsize));
+    size_type _Buckets;
+    if (_Old_buckets >= _Req_buckets) {
+      _Buckets = _Old_buckets;
+    } else if (_Old_buckets < 512 && _Old_buckets * 8 >= _Req_buckets) {
+      _Buckets = _Old_buckets * 8;
+    } else {
+      _Buckets = _Req_buckets;
+    }
+    _Forced_rehash(_Buckets);
+    _Target = _Find_last(_Newnode._Ptr->_Myval.first, _Hashval);
+  }
+  return {_Insert_new_node_before(_Hashval, _Target._Insert_before, _Newnode._Release()), true};
+}
