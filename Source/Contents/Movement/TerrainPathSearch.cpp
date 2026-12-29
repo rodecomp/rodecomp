@@ -70,7 +70,8 @@ bool CPathFinder::FindPath(
       const int nextY = current->y + dy;
       const int nextX = current->x + dx;
       const int cost = dx != 0 && dy != 0 ? 14 : 10;
-      return !this->CanMove(current->x, current->y, nextX, nextY, flag) || this->AddNeighbor(current, cost, nextX, nextY, direction);
+      auto addNeighbor = &CPathFinder::AddNeighbor;
+      return !this->CanMove(current->x, current->y, nextX, nextY, flag) || (this->*addNeighbor)(current, cost, nextX, nextY, direction);
     };
 
     if (!tryNeighbor(1, -1, 5) || !tryNeighbor(1, 0, 6) || !tryNeighbor(1, 1, 7) || !tryNeighbor(0, 1, 0) ||
