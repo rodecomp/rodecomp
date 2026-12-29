@@ -435,3 +435,12 @@ jsoncons::detail::string_wrapper<char, std::allocator<char>>::~string_wrapper() 
 template <>
 jsoncons::detail::tagged_string_wrapper<unsigned char, std::allocator<char>>::~tagged_string_wrapper() noexcept;
 template jsoncons::json& jsoncons::json::at(const jsoncons::json::string_view_type&);
+
+#include "Contents/Movement/MovementRouteInterpolation.h"
+template <>
+// OFFSET: 0x00ADA340
+// FUNCTION: fn_17897
+constexpr auto std::vector<PathCell,std::allocator<PathCell> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
+  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
+}
+template std::vector<PathCell>::pointer std::vector<PathCell>::_Ufill(std::vector<PathCell>::pointer, std::vector<PathCell>::size_type, std::_Value_init_tag);

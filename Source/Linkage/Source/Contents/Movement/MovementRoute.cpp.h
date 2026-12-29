@@ -76,9 +76,3 @@ constexpr void std::vector<PathCell,std::allocator<PathCell> >::_Resize_realloca
 #include "Contents/Movement/TerrainPathSearch.h"
 #include "Utility/Math/AffineMatrix.h"
 
-template <>
-// OFFSET: 0x00ADA340
-// FUNCTION: fn_17897
-__declspec(noinline) constexpr auto std::vector<PathCell,std::allocator<PathCell> >::_Ufill(pointer _Dest, const size_type _Count, std::_Value_init_tag) -> pointer {
-  return std::_Uninitialized_value_construct_n(_Dest, _Count, _Getal());
-}
