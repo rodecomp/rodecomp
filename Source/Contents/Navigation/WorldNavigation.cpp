@@ -154,3 +154,17 @@ void CNavigationManager::ShowRouteResult(int result, int mode) {
 
 template CNavi_Link** std::allocator<CNavi_Link*>::allocate(const std::size_t);
 template void std::vector<CNavi_Link*>::_Change_array(CNavi_Link** const, const std::size_t, const std::size_t);
+
+template <>
+template <>
+// OFFSET: 0x00B92430
+// FUNCTION: fn_19549
+decltype(auto) std::vector<PathCell>::emplace_back<const PathCell&>(const PathCell& _Val) {
+  auto& _My_data = _Mypair._Myval2;
+  pointer& _Mylast = _My_data._Mylast;
+  if (_Mylast != _My_data._Myend) {
+    return _Emplace_back_with_unused_capacity(_Val);
+  }
+  return *_Emplace_reallocate(_Mylast, _Val);
+}
+

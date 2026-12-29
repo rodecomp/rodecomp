@@ -702,7 +702,7 @@ int CNavigationManager::RouteFromPlayer() {
       PathCell point{};
       point.x = player.first;
       point.y = player.second;
-      this->movementRoute.points.emplace_back(std::as_const(point));
+      this->movementRoute.points.emplace_back(point);
       this->CancelRoute();
       return NAVIGATION_RESULT_HERE;
     }

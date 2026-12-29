@@ -242,18 +242,6 @@ constexpr auto std::vector<NaviLink,std::allocator<NaviLink> >::_Emplace_realloc
   return _Newvec + _Whereoff;
 }
 
-template <>
-template <>
-// OFFSET: 0x00B92430
-// FUNCTION: fn_19549
-__declspec(noinline) constexpr decltype(auto) std::vector<PathCell>::emplace_back<const PathCell&>(const PathCell& _Val) {
-  auto& _My_data = _Mypair._Myval2;
-  pointer& _Mylast = _My_data._Mylast;
-  if (_Mylast != _My_data._Myend) {
-    return _Emplace_back_with_unused_capacity(_Val);
-  }
-  return *_Emplace_reallocate(_Mylast, _Val);
-}
 
 // OFFSET: 0x00B92B20
 // FUNCTION: fn_19555
