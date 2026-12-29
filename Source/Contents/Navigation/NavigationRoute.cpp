@@ -347,7 +347,7 @@ bool CNavigationManager::ParseFlags(const char* text, bool* first, bool* second,
 
 // OFFSET: 0x00B94B50
 // FUNCTION: fn_19569
-__declspec(noinline) std::vector<char> CNavigationManager::WriteObject(CNavi_Object* object) {
+std::vector<char> CNavigationManager::WriteObject(CNavi_Object* object) {
   std::vector<char> buffer;
   if (object != nullptr) {
     const int type = object->GetType();
@@ -484,30 +484,6 @@ CNavi_Object* CNavigationManager::ReadTargetObject(const char* record) {
   return nullptr;
 }
 
-// OFFSET: 0x00B94890
-// FUNCTION: fn_19568
-std::vector<char> CNavigationManager::WriteTarget(NavigationTarget target) {
-  std::vector<char> buffer;
-  if (target.object == nullptr) {
-    return buffer;
-  }
-
-  buffer.resize(sizeof(int), '\0');
-  reinterpret_cast<NaviTargetRecord*>(buffer.data())->type = target.type;
-
-  if (target.type == NAVIGATION_TARGET_MAP || target.type == NAVIGATION_TARGET_CELL) {
-    std::string name = static_cast<CNaviInfo*>(target.object)->GetName();
-    buffer.insert(buffer.end(), name.begin(), name.end());
-  } else if (target.type == NAVIGATION_TARGET_MOB) {
-    std::vector<char> object = this->WriteObject(static_cast<CNavi_Object*>(target.object));
-    buffer.insert(buffer.end(), object.begin(), object.end());
-  } else if (target.type == NAVIGATION_TARGET_NPC) {
-    std::vector<char> object = this->WriteObject(static_cast<CNavi_Object*>(target.object));
-    buffer.insert(buffer.end(), object.begin(), object.end());
-  }
-
-  return buffer;
-}
 
 // OFFSET: 0x00B93DE0
 // FUNCTION: fn_19566
