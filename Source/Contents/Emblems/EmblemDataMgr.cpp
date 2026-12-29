@@ -69,7 +69,7 @@ void CEmblemDataMgr::RefreshUrls() {
 // OFFSET: 0x005EB260
 // FUNCTION: fn_03972
 void CEmblemDataMgr::Download(std::uint32_t guildId, std::uint32_t version) {
-  const std::string token(g_session.m_webAuthToken, 16);
+  const std::string token(g_session.m_webAuthToken, g_session.m_webAuthToken + 16);
   CAsyncWorkMgr* workMgr = g_asyncWorkMgr;
   workMgr->DownloadEmblem(this->m_downloadUrl, g_session.m_aid, token, g_session.m_worldName, guildId, version);
 }
@@ -81,7 +81,7 @@ bool CEmblemDataMgr::Upload(std::uint32_t guildId, std::string path) {
     return false;
   }
 
-  std::string token(g_session.m_webAuthToken, 16);
+  std::string token(g_session.m_webAuthToken, g_session.m_webAuthToken + 16);
   CAsyncWorkMgr* workMgr = g_asyncWorkMgr;
   workMgr->UploadEmblem(this->m_uploadUrl, g_session.m_aid, token, g_session.m_worldName, guildId, path);
 
@@ -92,8 +92,8 @@ bool CEmblemDataMgr::Upload(std::uint32_t guildId, std::string path) {
 // FUNCTION: fn_02289
 std::vector<RenderSystemInfo> EnumerateRenderBackends() {
   std::vector<RenderSystemInfo> backends;
-  backends.push_back({RENDER_BACKEND_DX7, "DirectX 7"});
-  backends.push_back({RENDER_BACKEND_DX9, "DirectX 9"});
+  backends.push_back({RENDER_BACKEND_DX7, std::string("DirectX 7", "DirectX 7" + 9)});
+  backends.push_back({RENDER_BACKEND_DX9, std::string("DirectX 9", "DirectX 9" + 9)});
 
   return backends;
 }
