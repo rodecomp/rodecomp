@@ -77,7 +77,6 @@ constexpr __declspec(allocator) std::_List_node<AnimatedModelNode *,void *>* std
 #include "Contents/Items/ItemInfo.h"
 #include "Contents/Items/ItemNaming.h"
 
-template __declspec(noinline) bool std::_Traits_equal<std::char_traits<char>>(const char*, std::size_t, const char*, std::size_t) noexcept;
 extern template void std::vector<unsigned char>::_Buy_raw(const std::size_t);
 template void std::vector<unsigned char>::_Change_array(unsigned char* const, const std::size_t, const std::size_t);
 extern template void std::string::reserve(std::size_t);
