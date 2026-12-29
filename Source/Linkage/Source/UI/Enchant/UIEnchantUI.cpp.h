@@ -43,8 +43,62 @@ inline std::function<void __cdecl(EnchantUI::CUITargetItem *,ITEM_INFO const &)>
   return *this;
 }
 
-template __forceinline std::_Tree_find_result<std::_Tree_node<std::pair<const int, EnchantUI::CUISlot*>, void*>*>
-std::_Tree<std::_Tmap_traits<int, EnchantUI::CUISlot*, std::less<int>, std::allocator<std::pair<const int, EnchantUI::CUISlot*>>, false>>::_Find_lower_bound<int>(const int&) const;
+template <>
+template <>
+// INLINED
+inline auto std::map<int, EnchantUI::CUISlot*>::_Try_emplace<int>(int&& _Keyval) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary0 = _Mybase::_Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc{{_Scary0->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary0->_Myhead};
+  _Nodeptr _Trynode = _Loc._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Loc._Location._Parent = _Trynode;
+    if (_Getcomp()(_Trynode->_Myval.first, _Keyval)) {
+      _Loc._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Loc._Location._Child = std::_Tree_child::_Left;
+      _Loc._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+  if (!_Loc._Bound->_Isnil && !_Getcomp()(_Keyval, _Loc._Bound->_Myval.first)) {
+    return {_Loc._Bound, false};
+  }
+  _Mybase::_Check_grow_by_1();
+  const auto _Scary = _Mybase::_Get_scary();
+  const auto _Inserted = std::_Tree_temp_node<_Alnode>(_Mybase::_Getal(), _Scary->_Myhead, std::piecewise_construct,
+      std::forward_as_tuple(std::forward<int>(_Keyval)), std::forward_as_tuple())
+                             ._Release();
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+}
+template <>
+template <>
+// INLINED
+inline auto std::map<int, EnchantUI::CUISlot*>::_Try_emplace<int const&>(int const& _Keyval) -> std::pair<_Nodeptr, bool> {
+  const auto _Scary0 = _Mybase::_Get_scary();
+  std::_Tree_find_result<_Nodeptr> _Loc{{_Scary0->_Myhead->_Parent, std::_Tree_child::_Right}, _Scary0->_Myhead};
+  _Nodeptr _Trynode = _Loc._Location._Parent;
+  while (!_Trynode->_Isnil) {
+    _Loc._Location._Parent = _Trynode;
+    if (_Getcomp()(_Trynode->_Myval.first, _Keyval)) {
+      _Loc._Location._Child = std::_Tree_child::_Right;
+      _Trynode = _Trynode->_Right;
+    } else {
+      _Loc._Location._Child = std::_Tree_child::_Left;
+      _Loc._Bound = _Trynode;
+      _Trynode = _Trynode->_Left;
+    }
+  }
+  if (!_Loc._Bound->_Isnil && !_Getcomp()(_Keyval, _Loc._Bound->_Myval.first)) {
+    return {_Loc._Bound, false};
+  }
+  _Mybase::_Check_grow_by_1();
+  const auto _Scary = _Mybase::_Get_scary();
+  const auto _Inserted = std::_Tree_temp_node<_Alnode>(_Mybase::_Getal(), _Scary->_Myhead, std::piecewise_construct,
+      std::forward_as_tuple(std::forward<int const&>(_Keyval)), std::forward_as_tuple())
+                             ._Release();
+  return {_Scary->_Insert_node(_Loc._Location, _Inserted), true};
+}
 
 template <>
 // OFFSET: 0x009F88E0
