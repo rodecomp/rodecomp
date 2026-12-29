@@ -33,16 +33,15 @@ UIScrollWnd::UIScrollWnd(int width, int height, unsigned char cached)
 // OFFSET: 0x009AC830
 // FUNCTION: fn_45696
 void UIScrollWnd::DestroyScrollBars() {
-  if (this->horizontalBar) {
-    this->RemoveChild(this->horizontalBar, 0);
-    delete this->horizontalBar;
-    this->horizontalBar = nullptr;
-  }
-  if (this->scrollBar) {
-    this->RemoveChild(this->scrollBar, 0);
-    delete this->scrollBar;
-    this->scrollBar = nullptr;
-  }
+  auto destroyBar = [this](UIScrollBar*& bar) {
+    if (bar) {
+      this->RemoveChild(bar, 0);
+      delete bar;
+      bar = nullptr;
+    }
+  };
+  destroyBar(this->horizontalBar);
+  destroyBar(this->scrollBar);
 }
 
 // OFFSET: 0x009AC2B0
